@@ -1,0 +1,8 @@
+{
+  "id": 1585,
+  "title": "Check If String Is Transformable With Substring Sort Operations",
+  "slug": "check-if-string-is-transformable-with-substring-sort-operations",
+  "difficulty": "Hard",
+  "tags": ["String", "Greedy", "Sorting"],
+  "technique": "Greedy with a position queue per digit"
+}

@@ -1,0 +1,11 @@
+{
+  "function": "sumOddLengthSubarrays",
+  "cases": [
+    {"input": [[1, 4, 2, 5, 3]], "output": 58},
+    {"input": [[1, 2]], "output": 3},
+    {"input": [[10, 11, 12]], "output": 66},
+    {"input": [[7]], "output": 7},
+    {"input": [[1, 1, 1, 1]], "output": 10},
+    {"input": [[1000, 1000, 1000, 1000, 1000, 1000]], "output": 28000}
+  ]
+}

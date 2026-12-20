@@ -1,0 +1,15 @@
+{
+  "function": "isTransformable",
+  "cases": [
+    {"input": ["84532", "34852"], "output": true},
+    {"input": ["34521", "23415"], "output": true},
+    {"input": ["12345", "12435"], "output": false},
+    {"input": ["1", "1"], "output": true},
+    {"input": ["1", "2"], "output": false},
+    {"input": ["21", "12"], "output": true},
+    {"input": ["12", "21"], "output": false},
+    {"input": ["112", "121"], "output": false},
+    {"input": ["9876543210", "0123456789"], "output": true},
+    {"input": ["122", "112"], "output": false}
+  ]
+}

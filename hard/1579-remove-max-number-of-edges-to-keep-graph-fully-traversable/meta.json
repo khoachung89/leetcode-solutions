@@ -1,0 +1,8 @@
+{
+  "id": 1579,
+  "title": "Remove Max Number of Edges to Keep Graph Fully Traversable",
+  "slug": "remove-max-number-of-edges-to-keep-graph-fully-traversable",
+  "difficulty": "Hard",
+  "tags": ["Union-Find", "Graph Theory"],
+  "technique": "Two union-finds, shared edges first"
+}
