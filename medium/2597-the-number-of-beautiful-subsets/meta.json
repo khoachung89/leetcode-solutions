@@ -1,0 +1,8 @@
+{
+  "id": 2597,
+  "title": "The Number of Beautiful Subsets",
+  "slug": "the-number-of-beautiful-subsets",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Dynamic Programming", "Backtracking", "Sorting", "Combinatorics"],
+  "technique": "Group by remainder mod k + house-robber DP"
+}

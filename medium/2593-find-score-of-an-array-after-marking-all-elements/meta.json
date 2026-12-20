@@ -1,0 +1,8 @@
+{
+  "id": 2593,
+  "title": "Find Score of an Array After Marking All Elements",
+  "slug": "find-score-of-an-array-after-marking-all-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Sort indices by (value, index) and simulate marking"
+}

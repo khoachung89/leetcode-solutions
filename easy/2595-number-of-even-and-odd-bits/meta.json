@@ -1,0 +1,8 @@
+{
+  "id": 2595,
+  "title": "Number of Even and Odd Bits",
+  "slug": "number-of-even-and-odd-bits",
+  "difficulty": "Easy",
+  "tags": ["Bit Manipulation"],
+  "technique": "Bit scan with index parity"
+}

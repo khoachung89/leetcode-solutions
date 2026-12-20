@@ -1,0 +1,8 @@
+{
+  "id": 2594,
+  "title": "Minimum Time to Repair Cars",
+  "slug": "minimum-time-to-repair-cars",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer (time)"
+}
