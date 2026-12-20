@@ -1,0 +1,8 @@
+{
+  "id": 2395,
+  "title": "Find Subarrays With Equal Sum",
+  "slug": "find-subarrays-with-equal-sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Hash set of adjacent pair sums"
+}

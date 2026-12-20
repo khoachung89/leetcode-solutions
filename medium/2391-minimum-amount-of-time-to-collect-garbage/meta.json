@@ -1,0 +1,8 @@
+{
+  "id": 2391,
+  "title": "Minimum Amount of Time to Collect Garbage",
+  "slug": "minimum-amount-of-time-to-collect-garbage",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Prefix Sum"],
+  "technique": "Count units plus prefix travel to each kind's last house"
+}

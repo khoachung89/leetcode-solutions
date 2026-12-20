@@ -1,0 +1,11 @@
+{
+  "function": "garbageCollection",
+  "cases": [
+    {"input": [["G", "P", "GP", "GG"], [2, 4, 3]], "output": 21},
+    {"input": [["MMM", "PGM", "GP"], [3, 10]], "output": 37},
+    {"input": [["MPG", "", ""], [5, 7]], "output": 3},
+    {"input": [["", "", "M"], [1, 2]], "output": 4},
+    {"input": [["G", "G"], [100]], "output": 102},
+    {"input": [["P", "M", "G", "P"], [1, 1, 1]], "output": 10}
+  ]
+}

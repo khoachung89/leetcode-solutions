@@ -1,0 +1,11 @@
+{
+  "function": "removeStars",
+  "cases": [
+    {"input": ["leet**cod*e"], "output": "lecoe"},
+    {"input": ["erase*****"], "output": ""},
+    {"input": ["a"], "output": "a"},
+    {"input": ["ab*c*d"], "output": "ad"},
+    {"input": ["abc***xyz"], "output": "xyz"},
+    {"input": ["a*b*c*"], "output": ""}
+  ]
+}
