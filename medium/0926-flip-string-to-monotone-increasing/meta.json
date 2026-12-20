@@ -1,0 +1,8 @@
+{
+  "id": 926,
+  "title": "Flip String to Monotone Increasing",
+  "slug": "flip-string-to-monotone-increasing",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "One-pass DP with count of ones"
+}

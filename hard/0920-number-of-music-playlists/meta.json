@@ -1,0 +1,8 @@
+{
+  "id": 920,
+  "title": "Number of Music Playlists",
+  "slug": "number-of-music-playlists",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Combinatorics"],
+  "technique": "DP over length and distinct songs used"
+}

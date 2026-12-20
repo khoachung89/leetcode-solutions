@@ -1,0 +1,12 @@
+{
+  "function": "numUniqueEmails",
+  "cases": [
+    {"input": [["test.email+alex@leetcode.com", "test.e.mail+bob.cathy@leetcode.com", "testemail+david@lee.tcode.com"]], "output": 2},
+    {"input": [["a@leetcode.com", "b@leetcode.com", "c@leetcode.com"]], "output": 3},
+    {"input": [["only@one.com"]], "output": 1},
+    {"input": [["ab@x.com", "a.b@x.com", "ab+tag@x.com", "a.b+c.d@x.com"]], "output": 1},
+    {"input": [["a@b.com", "a@bcom.com", "a@bc.om"]], "output": 3},
+    {"input": [["a+b@x.com", "a@x.com", "b@x.com"]], "output": 2},
+    {"input": [["x.y.z@d.e.f", "xyz@d.e.f", "xyz@def"]], "output": 2}
+  ]
+}

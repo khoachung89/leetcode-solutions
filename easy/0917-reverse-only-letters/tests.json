@@ -1,0 +1,13 @@
+{
+  "function": "reverseOnlyLetters",
+  "cases": [
+    {"input": ["ab-cd"], "output": "dc-ba"},
+    {"input": ["a-bC-dEf-ghIj"], "output": "j-Ih-gfE-dCba"},
+    {"input": ["Test1ng-Leet=code-Q!"], "output": "Qedo1ct-eeLg=ntse-T!"},
+    {"input": ["7_28]"], "output": "7_28]"},
+    {"input": ["z"], "output": "z"},
+    {"input": ["-a-"], "output": "-a-"},
+    {"input": ["?ab?"], "output": "?ba?"},
+    {"input": ["AbC"], "output": "CbA"}
+  ]
+}

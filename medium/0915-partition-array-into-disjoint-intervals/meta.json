@@ -1,0 +1,8 @@
+{
+  "id": 915,
+  "title": "Partition Array into Disjoint Intervals",
+  "slug": "partition-array-into-disjoint-intervals",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "One pass tracking left-part max and running max"
+}

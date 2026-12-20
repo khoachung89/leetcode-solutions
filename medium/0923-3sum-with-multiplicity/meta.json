@@ -1,0 +1,8 @@
+{
+  "id": 923,
+  "title": "3Sum With Multiplicity",
+  "slug": "3sum-with-multiplicity",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Sorting", "Counting"],
+  "technique": "Count values, enumerate value triples, combinatorics"
+}
