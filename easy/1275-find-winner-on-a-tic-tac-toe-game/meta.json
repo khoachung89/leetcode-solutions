@@ -1,0 +1,8 @@
+{
+  "id": 1275,
+  "title": "Find Winner on a Tic Tac Toe Game",
+  "slug": "find-winner-on-a-tic-tac-toe-game",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Matrix", "Simulation"],
+  "technique": "Signed line counters (+1 for A, -1 for B)"
+}

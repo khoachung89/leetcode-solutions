@@ -1,0 +1,15 @@
+{
+  "function": "palindromePartition",
+  "cases": [
+    {"input": ["abc", 2], "output": 1},
+    {"input": ["aabbc", 3], "output": 0},
+    {"input": ["leetcode", 8], "output": 0},
+    {"input": ["a", 1], "output": 0},
+    {"input": ["abcd", 1], "output": 2},
+    {"input": ["abcde", 5], "output": 0},
+    {"input": ["racecarxyz", 2], "output": 1},
+    {"input": ["abcabcabca", 3], "output": 3},
+    {"input": ["abababababababababababababababababababababababababababababababababababababababababababababababababab", 1], "output": 50},
+    {"input": ["abababababababababababababababababababababababababababababababababababababababababababababababababab", 100], "output": 0}
+  ]
+}

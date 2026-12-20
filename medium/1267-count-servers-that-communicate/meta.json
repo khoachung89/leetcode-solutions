@@ -1,0 +1,8 @@
+{
+  "id": 1267,
+  "title": "Count Servers that Communicate",
+  "slug": "count-servers-that-communicate",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix", "Counting"],
+  "technique": "Row and column counts, two passes"
+}

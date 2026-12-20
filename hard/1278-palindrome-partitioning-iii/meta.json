@@ -1,0 +1,8 @@
+{
+  "id": 1278,
+  "title": "Palindrome Partitioning III",
+  "slug": "palindrome-partitioning-iii",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Interval cost table plus partition DP over (parts, prefix)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1277,
+  "title": "Count Square Submatrices with All Ones",
+  "slug": "count-square-submatrices-with-all-ones",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Largest-square DP; each cell's value counts the squares ending there"
+}
