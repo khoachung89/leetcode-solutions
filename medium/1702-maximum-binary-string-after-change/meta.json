@@ -1,0 +1,8 @@
+{
+  "id": 1702,
+  "title": "Maximum Binary String After Change",
+  "slug": "maximum-binary-string-after-change",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy: gather all zeros, keep exactly one"
+}
