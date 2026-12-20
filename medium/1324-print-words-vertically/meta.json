@@ -1,0 +1,8 @@
+{
+  "id": 1324,
+  "title": "Print Words Vertically",
+  "slug": "print-words-vertically",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Simulation"],
+  "technique": "Column-wise simulation with right trim"
+}

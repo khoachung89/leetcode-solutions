@@ -1,0 +1,8 @@
+{
+  "id": 1326,
+  "title": "Minimum Number of Taps to Open to Water a Garden",
+  "slug": "minimum-number-of-taps-to-open-to-water-a-garden",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Greedy"],
+  "technique": "Interval cover as Jump Game II greedy"
+}
