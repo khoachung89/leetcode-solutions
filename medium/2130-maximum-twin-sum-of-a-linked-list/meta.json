@@ -1,0 +1,8 @@
+{
+  "id": 2130,
+  "title": "Maximum Twin Sum of a Linked List",
+  "slug": "maximum-twin-sum-of-a-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Two Pointers", "Stack"],
+  "technique": "Slow/fast pointers, reverse the second half"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "longestPalindrome",
+  "cases": [
+    {"input": [["lc", "cl", "gg"]], "output": 6},
+    {"input": [["ab", "ty", "yt", "lc", "cl", "ab"]], "output": 8},
+    {"input": [["cc", "ll", "xx"]], "output": 2},
+    {"input": [["ab"]], "output": 0},
+    {"input": [["aa", "aa", "aa"]], "output": 6},
+    {"input": [["ab", "ba", "ab", "ba", "ab"]], "output": 8},
+    {"input": [["aa", "bb", "aa", "bb"]], "output": 8},
+    {"input": [["dd", "aa", "bb", "dd", "aa", "dd", "bb", "dd", "aa", "cc", "bb", "cc", "dd", "cc"]], "output": 22}
+  ]
+}

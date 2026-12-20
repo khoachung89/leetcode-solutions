@@ -1,0 +1,12 @@
+{
+  "function": "wordCount",
+  "cases": [
+    {"input": [["ant", "act", "tack"], ["tack", "act", "acti"]], "output": 2},
+    {"input": [["ab", "a"], ["abc", "abcd"]], "output": 1},
+    {"input": [["a"], ["a"]], "output": 0},
+    {"input": [["a"], ["ba", "ab", "b"]], "output": 2},
+    {"input": [["abc"], ["dcba", "bcad", "abcde"]], "output": 2},
+    {"input": [["xyz", "x"], ["zyxw", "xw", "wv"]], "output": 2},
+    {"input": [["g", "vf", "ylpuk", "nyf", "gdj", "j", "fyqzg", "sizec"], ["r", "am", "jg", "umhjo", "fov", "lujy", "b", "uz", "y"]], "output": 2}
+  ]
+}

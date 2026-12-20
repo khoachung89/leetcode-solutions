@@ -1,0 +1,8 @@
+{
+  "id": 2132,
+  "title": "Stamping the Grid",
+  "slug": "stamping-the-grid",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Matrix", "Prefix Sum"],
+  "technique": "Greedy placement with 2D prefix sums and a 2D difference array"
+}

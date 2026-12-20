@@ -1,0 +1,8 @@
+{
+  "id": 2133,
+  "title": "Check if Every Row and Column Contains All Numbers",
+  "slug": "check-if-every-row-and-column-contains-all-numbers",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Matrix"],
+  "technique": "Seen-array per row and column"
+}
