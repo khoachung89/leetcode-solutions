@@ -1,0 +1,8 @@
+{
+  "id": 1553,
+  "title": "Minimum Number of Days to Eat N Oranges",
+  "slug": "minimum-number-of-days-to-eat-n-oranges",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Memoization"],
+  "technique": "Memoized recursion on n/2 and n/3 only"
+}

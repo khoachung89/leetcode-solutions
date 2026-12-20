@@ -1,0 +1,8 @@
+{
+  "id": 1547,
+  "title": "Minimum Cost to Cut a Stick",
+  "slug": "minimum-cost-to-cut-a-stick",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Sorting"],
+  "technique": "Interval DP over sorted cut positions"
+}

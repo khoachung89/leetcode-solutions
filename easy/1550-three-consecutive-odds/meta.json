@@ -1,0 +1,8 @@
+{
+  "id": 1550,
+  "title": "Three Consecutive Odds",
+  "slug": "three-consecutive-odds",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Single pass counting the current run of odd values"
+}

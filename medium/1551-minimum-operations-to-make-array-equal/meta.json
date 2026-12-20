@@ -1,0 +1,8 @@
+{
+  "id": 1551,
+  "title": "Minimum Operations to Make Array Equal",
+  "slug": "minimum-operations-to-make-array-equal",
+  "difficulty": "Medium",
+  "tags": ["Math"],
+  "technique": "Closed form: sum of distances to the mean"
+}

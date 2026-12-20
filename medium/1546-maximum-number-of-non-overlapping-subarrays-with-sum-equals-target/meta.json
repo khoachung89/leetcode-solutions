@@ -1,0 +1,8 @@
+{
+  "id": 1546,
+  "title": "Maximum Number of Non-Overlapping Subarrays With Sum Equals Target",
+  "slug": "maximum-number-of-non-overlapping-subarrays-with-sum-equals-target",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy", "Prefix Sum"],
+  "technique": "Greedy earliest end with a resettable prefix-sum set"
+}
