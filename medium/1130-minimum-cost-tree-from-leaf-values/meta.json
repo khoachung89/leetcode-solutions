@@ -1,0 +1,8 @@
+{
+  "id": 1130,
+  "title": "Minimum Cost Tree From Leaf Values",
+  "slug": "minimum-cost-tree-from-leaf-values",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Stack", "Greedy", "Monotonic Stack", "Cartesian Tree"],
+  "technique": "Greedy: remove the smallest leaf first, with a decreasing monotonic stack"
+}

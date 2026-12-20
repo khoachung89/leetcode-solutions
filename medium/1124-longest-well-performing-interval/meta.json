@@ -1,0 +1,8 @@
+{
+  "id": 1124,
+  "title": "Longest Well-Performing Interval",
+  "slug": "longest-well-performing-interval",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Stack", "Monotonic Stack", "Prefix Sum"],
+  "technique": "+1/-1 prefix sums with a map of first occurrences"
+}
