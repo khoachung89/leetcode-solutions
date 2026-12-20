@@ -1,0 +1,8 @@
+{
+  "id": 1675,
+  "title": "Minimize Deviation in Array",
+  "slug": "minimize-deviation-in-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Double the odds, then keep halving the maximum with a max-heap"
+}

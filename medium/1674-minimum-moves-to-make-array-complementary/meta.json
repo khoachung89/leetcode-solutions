@@ -1,0 +1,8 @@
+{
+  "id": 1674,
+  "title": "Minimum Moves to Make Array Complementary",
+  "slug": "minimum-moves-to-make-array-complementary",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Difference array over every possible target sum"
+}
