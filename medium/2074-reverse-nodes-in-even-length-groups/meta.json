@@ -1,0 +1,8 @@
+{
+  "id": 2074,
+  "title": "Reverse Nodes in Even Length Groups",
+  "slug": "reverse-nodes-in-even-length-groups",
+  "difficulty": "Medium",
+  "tags": ["Linked List"],
+  "technique": "Count each group, then reverse it in place when its length is even"
+}

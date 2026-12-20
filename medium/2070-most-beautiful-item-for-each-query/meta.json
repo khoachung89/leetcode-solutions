@@ -1,0 +1,8 @@
+{
+  "id": 2070,
+  "title": "Most Beautiful Item for Each Query",
+  "slug": "most-beautiful-item-for-each-query",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Sorting"],
+  "technique": "Sort by price, prefix maximum of beauty, binary search each query"
+}

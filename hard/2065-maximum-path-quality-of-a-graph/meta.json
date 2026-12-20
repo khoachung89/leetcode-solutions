@@ -1,0 +1,8 @@
+{
+  "id": 2065,
+  "title": "Maximum Path Quality of a Graph",
+  "slug": "maximum-path-quality-of-a-graph",
+  "difficulty": "Hard",
+  "tags": ["Array", "Backtracking", "Graph Theory"],
+  "technique": "Backtracking DFS bounded by the time budget, with visit counts"
+}
