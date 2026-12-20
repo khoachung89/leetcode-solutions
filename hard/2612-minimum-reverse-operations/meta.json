@@ -1,0 +1,8 @@
+{
+  "id": 2612,
+  "title": "Minimum Reverse Operations",
+  "slug": "minimum-reverse-operations",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Breadth-First Search", "Union-Find", "Ordered Set"],
+  "technique": "BFS with next-unvisited pointers per parity"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2606,
+  "title": "Find the Substring With Maximum Cost",
+  "slug": "find-the-substring-with-maximum-cost",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Dynamic Programming"],
+  "technique": "Kadane's maximum subarray over character values"
+}

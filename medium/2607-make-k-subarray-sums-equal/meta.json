@@ -1,0 +1,8 @@
+{
+  "id": 2607,
+  "title": "Make K-Subarray Sums Equal",
+  "slug": "make-k-subarray-sums-equal",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy", "Sorting", "Number Theory"],
+  "technique": "Split into gcd(n, k) cyclic classes, move each to its median"
+}

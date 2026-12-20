@@ -1,0 +1,8 @@
+{
+  "id": 2611,
+  "title": "Mice and Cheese",
+  "slug": "mice-and-cheese",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Give mouse 2 everything, then switch the k largest differences"
+}

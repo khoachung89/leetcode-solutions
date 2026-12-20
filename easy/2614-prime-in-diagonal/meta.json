@@ -1,0 +1,8 @@
+{
+  "id": 2614,
+  "title": "Prime In Diagonal",
+  "slug": "prime-in-diagonal",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Matrix", "Number Theory"],
+  "technique": "Trial division on both diagonals"
+}

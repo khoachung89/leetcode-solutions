@@ -1,0 +1,8 @@
+{
+  "id": 2615,
+  "title": "Sum of Distances",
+  "slug": "sum-of-distances",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Group indices by value, prefix sums of indices"
+}

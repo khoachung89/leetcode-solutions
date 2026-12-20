@@ -1,0 +1,14 @@
+{
+  "function": "findTheLongestBalancedSubstring",
+  "cases": [
+    {"input": ["01000111"], "output": 6},
+    {"input": ["00111"], "output": 4},
+    {"input": ["111"], "output": 0},
+    {"input": ["0"], "output": 0},
+    {"input": ["10"], "output": 0},
+    {"input": ["01"], "output": 2},
+    {"input": ["0011100011"], "output": 4},
+    {"input": ["000"], "output": 0},
+    {"input": ["0101"], "output": 2}
+  ]
+}

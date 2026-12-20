@@ -1,0 +1,8 @@
+{
+  "id": 2605,
+  "title": "Form Smallest Number From Two Digit Arrays",
+  "slug": "form-smallest-number-from-two-digit-arrays",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Enumeration"],
+  "technique": "Common digit if any, otherwise the two minimum digits"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2602,
+  "title": "Minimum Operations to Make All Array Elements Equal",
+  "slug": "minimum-operations-to-make-all-array-elements-equal",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Sorting", "Prefix Sum"],
+  "technique": "Sort, prefix sums and binary search per query"
+}
