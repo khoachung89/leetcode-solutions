@@ -219,6 +219,26 @@ are dozens of deviations off. Example (380):
 `{"ops": ["RandomizedSet", "insert", "insert", "getRandom", "$sample"], "args": [[], [1], [2], [], ["getRandom", 20000]],
 "output": [null, true, true, {"$oneOf": [1, 2]}, {"$uniformOver": [1, 2]}]}`.
 
+### Many valid answers: named validators (`$check`)
+
+When a problem has too many valid answers to list in `accept`, judge the result by a property with
+`{"$check": [name, ...params]}`, again anywhere in `output` or `accept`. The validators live in the
+`VALIDATORS` table of `tools/run_tests.py` (judging runs in Python only, so a new validator works for all
+four languages at once); add new ones there, document them here and in the `run_tests.py` docstring.
+A failing case names the validator and says what is wrong (for example
+`$check respectsOrder: got "cabd": 'b' at index 2 comes after 'a' at index 1, but 'b' is before 'a' in order "cba"`);
+a malformed check (unknown name, wrong number of params) fails the case as `bad check in tests.json: ...`.
+
+| Validator | Accepts |
+| --- | --- |
+| `["deBruijn", n, k]` | a string of length `k^n + n - 1` over the digits `0..k-1` whose `n`-digit windows are all distinct, so it holds every `n`-digit code exactly once (753) |
+| `["noAdjacentEqual", s]` | a rearrangement of `s` with no two equal neighbours; when none exists (a character occurs more than `ceil(len(s) / 2)` times) only `""` (767). A plain `"output": ""` for the impossible cases works too |
+| `["respectsOrder", order, s]` | a rearrangement of `s` in which the characters of `order` keep `order`'s relative order; characters not in `order` may stand anywhere (791) |
+| `["uniformInts", lo, hi, excluded]` | a `$sample` histogram whose values are all integers in `lo..hi` not in `excluded`, every such integer equally likely. With at most 100 allowed integers each is its own cell; otherwise `lo..hi` is cut into 16 equal-width buckets weighted by their allowed integers, so a huge range (710 with `n = 10^9`) needs no list of values. Takes `"sigmas"` like the distribution checks |
+
+Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
+`"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.
+
 Each problem has the LeetCode sample cases (rewritten as data) plus edge cases of our own:
 empty or single-element inputs, duplicates, negatives, limits of the constraints, and so on.
 

@@ -1,0 +1,8 @@
+{
+  "id": 753,
+  "title": "Cracking the Safe",
+  "slug": "cracking-the-safe",
+  "difficulty": "Hard",
+  "tags": ["String", "Depth-First Search", "Graph Theory", "Eulerian Circuit", "Eulerian Path", "Eulerian Graph"],
+  "technique": "Euler circuit on the de Bruijn graph (Hierholzer)"
+}

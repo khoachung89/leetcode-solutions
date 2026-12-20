@@ -1,0 +1,8 @@
+{
+  "id": 710,
+  "title": "Random Pick with Blacklist",
+  "slug": "random-pick-with-blacklist",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Binary Search", "Sorting", "Randomized"],
+  "technique": "Draw from a shrunk range and remap blacklisted numbers to the tail"
+}

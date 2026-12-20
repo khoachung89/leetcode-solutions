@@ -1,0 +1,8 @@
+{
+  "id": 731,
+  "title": "My Calendar II",
+  "slug": "my-calendar-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Design", "Segment Tree", "Prefix Sum", "Ordered Set"],
+  "technique": "Keep bookings and their pairwise overlaps; reject anything touching an overlap"
+}
