@@ -1,0 +1,8 @@
+{
+  "id": 761,
+  "title": "Special Binary String",
+  "slug": "special-binary-string",
+  "difficulty": "Hard",
+  "tags": ["String", "Divide and Conquer", "Sorting"],
+  "technique": "Divide and conquer: split into top-level special blocks, recurse, sort descending"
+}

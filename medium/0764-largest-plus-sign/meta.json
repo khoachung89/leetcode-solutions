@@ -1,0 +1,8 @@
+{
+  "id": 764,
+  "title": "Largest Plus Sign",
+  "slug": "largest-plus-sign",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Four-direction DP of consecutive ones arm lengths"
+}

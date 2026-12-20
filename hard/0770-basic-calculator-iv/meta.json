@@ -1,0 +1,8 @@
+{
+  "id": 770,
+  "title": "Basic Calculator IV",
+  "slug": "basic-calculator-iv",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Math", "String", "Stack", "Recursion"],
+  "technique": "Recursive descent parser over polynomials keyed by sorted variable lists"
+}

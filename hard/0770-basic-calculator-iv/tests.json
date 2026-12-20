@@ -1,0 +1,18 @@
+{
+  "function": "basicCalculatorIV",
+  "cases": [
+    {"input": ["e + 8 - a + 5", ["e"], [1]], "output": ["-1*a", "14"]},
+    {"input": ["e - 8 + temperature - pressure", ["e", "temperature"], [1, 12]], "output": ["-1*pressure", "5"]},
+    {"input": ["(e + 8) * (e - 8)", [], []], "output": ["1*e*e", "-64"]},
+    {"input": ["7 - 7", [], []], "output": []},
+    {"input": ["a * b * c + b * a * c * 4", [], []], "output": ["5*a*b*c"]},
+    {"input": ["((a - b) * (b - c) + (c - a)) * ((a - b) + (b - c) * (c - a))", [], []], "output": ["-1*a*a*b*b", "2*a*a*b*c", "-1*a*a*c*c", "1*a*b*b*b", "-1*a*b*b*c", "-1*a*b*c*c", "1*a*c*c*c", "-1*b*b*b*c", "2*b*b*c*c", "-1*b*c*c*c", "2*a*a*b", "-2*a*a*c", "-2*a*b*b", "2*a*c*c", "1*b*b*b", "-1*b*b*c", "1*b*c*c", "-1*c*c*c", "-1*a*a", "1*a*b", "1*a*c", "-1*b*c"]},
+    {"input": ["42", [], []], "output": ["42"]},
+    {"input": ["x", ["x"], [0]], "output": []},
+    {"input": ["a - a + b * 0", [], []], "output": []},
+    {"input": ["ab * a + b * a * c - (bc * a)", [], []], "output": ["1*a*b*c", "1*a*ab", "-1*a*bc"]},
+    {"input": ["(x + y) * (x + y) * (x + y)", ["y"], [2]], "output": ["1*x*x*x", "6*x*x", "12*x", "8"]},
+    {"input": ["0 - (a * 3) + 10 * b * b", ["b"], [-2]], "output": ["-3*a", "40"]},
+    {"input": ["ab * c + b * a", [], []], "output": ["1*a*b", "1*ab*c"]}
+  ]
+}

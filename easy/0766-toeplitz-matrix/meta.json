@@ -1,0 +1,8 @@
+{
+  "id": 766,
+  "title": "Toeplitz Matrix",
+  "slug": "toeplitz-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Compare each cell with its upper-left neighbour"
+}

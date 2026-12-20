@@ -1,0 +1,8 @@
+{
+  "id": 765,
+  "title": "Couples Holding Hands",
+  "slug": "couples-holding-hands",
+  "difficulty": "Hard",
+  "tags": ["Greedy", "Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "Greedy swap with a position index (cycles of couples)"
+}

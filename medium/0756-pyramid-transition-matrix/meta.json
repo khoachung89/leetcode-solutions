@@ -1,0 +1,8 @@
+{
+  "id": 756,
+  "title": "Pyramid Transition Matrix",
+  "slug": "pyramid-transition-matrix",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Backtracking", "Bit Manipulation"],
+  "technique": "DFS building each row from allowed blocks, memoizing failed rows"
+}
