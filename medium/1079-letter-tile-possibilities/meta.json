@@ -1,0 +1,8 @@
+{
+  "id": 1079,
+  "title": "Letter Tile Possibilities",
+  "slug": "letter-tile-possibilities",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Backtracking", "Counting"],
+  "technique": "Backtracking over letter counts"
+}

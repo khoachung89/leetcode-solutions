@@ -1,0 +1,14 @@
+{
+  "function": "braceExpansionII",
+  "cases": [
+    {"input": ["{a,b}{c,{d,e}}"], "output": ["ac", "ad", "ae", "bc", "bd", "be"]},
+    {"input": ["{{a,z},a{b,c},{ab,z}}"], "output": ["a", "ab", "ac", "z"]},
+    {"input": ["a"], "output": ["a"]},
+    {"input": ["abc"], "output": ["abc"]},
+    {"input": ["{a,a}"], "output": ["a"]},
+    {"input": ["{a,b}c{d,e}f"], "output": ["acdf", "acef", "bcdf", "bcef"]},
+    {"input": ["{a,{b,{c,d}}}"], "output": ["a", "b", "c", "d"]},
+    {"input": ["{a,ab}{b,bb}"], "output": ["ab", "abb", "abbb"]},
+    {"input": ["{z,y}{x}"], "output": ["yx", "zx"]}
+  ]
+}

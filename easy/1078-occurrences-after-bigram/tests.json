@@ -1,0 +1,12 @@
+{
+  "function": "findOcurrences",
+  "cases": [
+    {"input": ["alice is a good girl she is a good student", "a", "good"], "output": ["girl", "student"]},
+    {"input": ["we will we will rock you", "we", "will"], "output": ["we", "rock"]},
+    {"input": ["a b", "a", "b"], "output": []},
+    {"input": ["a a a a", "a", "a"], "output": ["a", "a"]},
+    {"input": ["x y z", "y", "z"], "output": []},
+    {"input": ["one two three one two four", "one", "two"], "output": ["three", "four"]},
+    {"input": ["hello", "hello", "hello"], "output": []}
+  ]
+}

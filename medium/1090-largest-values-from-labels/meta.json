@@ -1,0 +1,8 @@
+{
+  "id": 1090,
+  "title": "Largest Values From Labels",
+  "slug": "largest-values-from-labels",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy", "Sorting", "Counting"],
+  "technique": "Sort by value, greedily take items whose label still has room"
+}

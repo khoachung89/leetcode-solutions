@@ -1,0 +1,8 @@
+{
+  "id": 1091,
+  "title": "Shortest Path in Binary Matrix",
+  "slug": "shortest-path-in-binary-matrix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Matrix"],
+  "technique": "BFS over the 8-connected grid"
+}

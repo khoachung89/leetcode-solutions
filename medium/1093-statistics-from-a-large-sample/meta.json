@@ -1,0 +1,8 @@
+{
+  "id": 1093,
+  "title": "Statistics from a Large Sample",
+  "slug": "statistics-from-a-large-sample",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Probability and Statistics"],
+  "technique": "Statistics straight from the frequency table, median by cumulative counts"
+}
