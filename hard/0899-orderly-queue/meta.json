@@ -1,0 +1,8 @@
+{
+  "id": 899,
+  "title": "Orderly Queue",
+  "slug": "orderly-queue",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Sorting", "Lexicographically Minimal String Rotation"],
+  "technique": "Case split: k = 1 gives the minimal rotation, k >= 2 allows sorting"
+}

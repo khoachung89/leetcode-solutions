@@ -1,0 +1,8 @@
+{
+  "id": 897,
+  "title": "Increasing Order Search Tree",
+  "slug": "increasing-order-search-tree",
+  "difficulty": "Easy",
+  "tags": ["Stack", "Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "In-order traversal relinking nodes onto a tail pointer"
+}

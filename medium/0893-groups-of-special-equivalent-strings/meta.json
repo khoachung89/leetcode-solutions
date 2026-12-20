@@ -1,0 +1,8 @@
+{
+  "id": 893,
+  "title": "Groups of Special-Equivalent Strings",
+  "slug": "groups-of-special-equivalent-strings",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Sorting"],
+  "technique": "Canonical key: sorted even-index letters plus sorted odd-index letters"
+}

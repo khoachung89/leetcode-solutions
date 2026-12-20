@@ -1,0 +1,8 @@
+{
+  "id": 885,
+  "title": "Spiral Matrix III",
+  "slug": "spiral-matrix-iii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Simulate the spiral with run lengths 1,1,2,2,3,3,... and keep only in-grid cells"
+}

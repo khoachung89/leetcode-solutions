@@ -1,0 +1,8 @@
+{
+  "id": 890,
+  "title": "Find and Replace Pattern",
+  "slug": "find-and-replace-pattern",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Two hash maps to check a letter bijection"
+}

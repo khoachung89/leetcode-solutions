@@ -1,0 +1,8 @@
+{
+  "id": 891,
+  "title": "Sum of Subsequence Widths",
+  "slug": "sum-of-subsequence-widths",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Sorting"],
+  "technique": "Sort, then count each element's contribution as max minus as min with powers of two"
+}

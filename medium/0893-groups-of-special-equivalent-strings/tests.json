@@ -1,0 +1,12 @@
+{
+  "function": "numSpecialEquivGroups",
+  "cases": [
+    {"input": [["abcd", "cdab", "cbad", "xyzz", "zzxy", "zzyx"]], "output": 3},
+    {"input": [["abc", "acb", "bac", "bca", "cab", "cba"]], "output": 3},
+    {"input": [["a"]], "output": 1},
+    {"input": [["a", "b", "a"]], "output": 2},
+    {"input": [["ab", "ba"]], "output": 2},
+    {"input": [["abcd", "cbad", "adcb", "cdab"]], "output": 1},
+    {"input": [["aa", "aa", "aa"]], "output": 1}
+  ]
+}

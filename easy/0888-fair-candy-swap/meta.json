@@ -1,0 +1,8 @@
+{
+  "id": 888,
+  "title": "Fair Candy Swap",
+  "slug": "fair-candy-swap",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Binary Search", "Sorting"],
+  "technique": "Fixed difference y - x from the sums, then a hash-set lookup"
+}

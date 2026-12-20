@@ -1,0 +1,8 @@
+{
+  "id": 887,
+  "title": "Super Egg Drop",
+  "slug": "super-egg-drop",
+  "difficulty": "Hard",
+  "tags": ["Math", "Binary Search", "Dynamic Programming"],
+  "technique": "Reverse DP: floors coverable with m moves and j eggs"
+}

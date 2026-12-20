@@ -1,0 +1,8 @@
+{
+  "id": 886,
+  "title": "Possible Bipartition",
+  "slug": "possible-bipartition",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory", "Graph Coloring", "Bipartite Graph"],
+  "technique": "BFS two-coloring of the dislike graph"
+}
