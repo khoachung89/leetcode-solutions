@@ -1,0 +1,17 @@
+{
+  "function": "isPossible",
+  "cases": [
+    {"input": [[9, 3, 5]], "output": true},
+    {"input": [[1, 1, 1, 2]], "output": false},
+    {"input": [[8, 5]], "output": true},
+    {"input": [[1]], "output": true},
+    {"input": [[2]], "output": false},
+    {"input": [[1, 1000000000]], "output": true},
+    {"input": [[1000000000, 1000000000]], "output": false},
+    {"input": [[2, 900000001]], "output": true},
+    {"input": [[1, 1, 1]], "output": true},
+    {"input": [[5, 50]], "output": false},
+    {"input": [[1, 1, 1, 1, 999999997]], "output": true},
+    {"input": [[1, 1, 2]], "output": false}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1357,
+  "title": "Apply Discount Every n Orders",
+  "slug": "apply-discount-every-n-orders",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Design"],
+  "technique": "Price lookup table plus a customer counter"
+}
