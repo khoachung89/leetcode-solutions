@@ -1,0 +1,8 @@
+{
+  "id": 218,
+  "title": "The Skyline Problem",
+  "slug": "the-skyline-problem",
+  "difficulty": "Hard",
+  "tags": ["Array", "Divide and Conquer", "Binary Indexed Tree", "Segment Tree", "Sweep Line", "Sorting", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Divide and conquer: merge two skylines like merge sort"
+}

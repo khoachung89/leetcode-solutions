@@ -1,0 +1,8 @@
+{
+  "id": 212,
+  "title": "Word Search II",
+  "slug": "word-search-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Backtracking", "Trie", "Matrix"],
+  "technique": "Trie-guided backtracking with branch pruning"
+}

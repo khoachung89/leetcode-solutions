@@ -1,0 +1,15 @@
+{
+  "function": "shortestPalindrome",
+  "cases": [
+    {"input": ["aacecaaa"], "output": "aaacecaaa"},
+    {"input": ["abcd"], "output": "dcbabcd"},
+    {"input": [""], "output": ""},
+    {"input": ["a"], "output": "a"},
+    {"input": ["aba"], "output": "aba"},
+    {"input": ["aaaa"], "output": "aaaa"},
+    {"input": ["ab"], "output": "bab"},
+    {"input": ["aabba"], "output": "abbaabba"},
+    {"input": ["abab"], "output": "babab"},
+    {"input": ["aaabaaa"], "output": "aaabaaa"}
+  ]
+}

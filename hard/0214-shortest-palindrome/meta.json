@@ -1,0 +1,8 @@
+{
+  "id": 214,
+  "title": "Shortest Palindrome",
+  "slug": "shortest-palindrome",
+  "difficulty": "Hard",
+  "tags": ["String", "Rolling Hash", "String Matching", "Hash Function", "Manacher", "Z Algorithm", "Knuth–Morris–Pratt Algorithm"],
+  "technique": "KMP failure function on s + '#' + reverse(s)"
+}
