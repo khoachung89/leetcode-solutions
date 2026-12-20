@@ -1,0 +1,8 @@
+{
+  "id": 1032,
+  "title": "Stream of Characters",
+  "slug": "stream-of-characters",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Design", "Trie", "Data Stream", "Aho–Corasick Algorithm"],
+  "technique": "Trie of reversed words, walked from the newest letter"
+}
