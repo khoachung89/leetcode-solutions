@@ -1,0 +1,8 @@
+{
+  "id": 1515,
+  "title": "Best Position for a Service Centre",
+  "slug": "best-position-for-a-service-centre",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Geometry", "Randomized"],
+  "technique": "Nested ternary search on a convex function"
+}

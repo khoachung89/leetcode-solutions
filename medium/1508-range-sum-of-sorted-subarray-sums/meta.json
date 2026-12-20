@@ -1,0 +1,8 @@
+{
+  "id": 1508,
+  "title": "Range Sum of Sorted Subarray Sums",
+  "slug": "range-sum-of-sorted-subarray-sums",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Sorting", "Prefix Sum"],
+  "technique": "Binary search on the k-th sum with a sliding window over prefix sums"
+}

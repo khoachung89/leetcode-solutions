@@ -1,0 +1,8 @@
+{
+  "id": 1507,
+  "title": "Reformat Date",
+  "slug": "reformat-date",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Split into parts and map the month name to its number"
+}

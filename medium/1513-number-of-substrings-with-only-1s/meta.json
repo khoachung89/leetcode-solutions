@@ -1,0 +1,8 @@
+{
+  "id": 1513,
+  "title": "Number of Substrings With Only 1s",
+  "slug": "number-of-substrings-with-only-1s",
+  "difficulty": "Medium",
+  "tags": ["Math", "String"],
+  "technique": "Count substrings ending at each position from the current run length"
+}
