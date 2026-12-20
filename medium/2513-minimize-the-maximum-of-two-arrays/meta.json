@@ -1,0 +1,8 @@
+{
+  "id": 2513,
+  "title": "Minimize the Maximum of Two Arrays",
+  "slug": "minimize-the-maximum-of-two-arrays",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search", "Number Theory", "Least Common Multiple", "Inclusion-Exclusion Principle"],
+  "technique": "Binary search on the answer + inclusion-exclusion counting"
+}

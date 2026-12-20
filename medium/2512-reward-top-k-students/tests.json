@@ -1,0 +1,11 @@
+{
+  "function": "topStudents",
+  "cases": [
+    {"input": [["smart", "brilliant", "studious"], ["not"], ["this student is studious", "the student is smart"], [1, 2], 2], "output": [1, 2]},
+    {"input": [["smart", "brilliant", "studious"], ["not"], ["this student is not studious", "the student is smart"], [1, 2], 2], "output": [2, 1]},
+    {"input": [["good"], ["bad"], ["bad bad bad", "nothing here", "good bad"], [7, 3, 5], 1], "output": [5]},
+    {"input": [["good"], ["bad"], ["bad bad bad", "nothing here", "good bad"], [7, 3, 5], 3], "output": [5, 3, 7]},
+    {"input": [["a"], ["b"], ["c", "d", "e"], [30, 10, 20], 2], "output": [10, 20]},
+    {"input": [["great"], ["poor"], ["great great", "great great", "poor"], [9, 4, 1], 2], "output": [4, 9]}
+  ]
+}

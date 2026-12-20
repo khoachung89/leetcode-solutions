@@ -1,0 +1,8 @@
+{
+  "id": 2514,
+  "title": "Count Anagrams",
+  "slug": "count-anagrams",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Math", "String", "Combinatorics", "Counting", "Fermat's Little Theorem"],
+  "technique": "Multinomial coefficients with modular inverse factorials"
+}

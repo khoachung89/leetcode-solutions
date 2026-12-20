@@ -1,0 +1,8 @@
+{
+  "id": 2506,
+  "title": "Count Pairs Of Similar Strings",
+  "slug": "count-pairs-of-similar-strings",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String", "Bit Manipulation", "Counting"],
+  "technique": "Bitmask of letters + counting equal masks"
+}

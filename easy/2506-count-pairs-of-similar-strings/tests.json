@@ -1,0 +1,11 @@
+{
+  "function": "similarPairs",
+  "cases": [
+    {"input": [["aba", "aabb", "abcd", "bac", "aabc"]], "output": 2},
+    {"input": [["aabb", "ab", "ba"]], "output": 3},
+    {"input": [["nba", "cba", "dba"]], "output": 0},
+    {"input": [["a"]], "output": 0},
+    {"input": [["z", "zz", "zzz", "zzzz"]], "output": 6},
+    {"input": [["abc", "cab", "xyz", "zyx", "a"]], "output": 2}
+  ]
+}
