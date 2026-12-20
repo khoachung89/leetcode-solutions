@@ -1,0 +1,8 @@
+{
+  "id": 1851,
+  "title": "Minimum Interval to Include Each Query",
+  "slug": "minimum-interval-to-include-each-query",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Sweep Line", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Offline sweep over sorted queries with a min-heap of interval sizes"
+}

@@ -1,0 +1,17 @@
+{
+  "function": "splitString",
+  "cases": [
+    {"input": ["1234"], "output": false},
+    {"input": ["050043"], "output": true},
+    {"input": ["9080701"], "output": false},
+    {"input": ["10009998"], "output": true},
+    {"input": ["1"], "output": false},
+    {"input": ["10"], "output": true},
+    {"input": ["00"], "output": false},
+    {"input": ["0090089"], "output": true},
+    {"input": ["10000000000999999999"], "output": true},
+    {"input": ["99999999999999999998"], "output": true},
+    {"input": ["99999999999999999999"], "output": false},
+    {"input": ["54321"], "output": true}
+  ]
+}

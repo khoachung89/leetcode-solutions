@@ -1,0 +1,8 @@
+{
+  "id": 1850,
+  "title": "Minimum Adjacent Swaps to Reach the Kth Smallest Number",
+  "slug": "minimum-adjacent-swaps-to-reach-the-kth-smallest-number",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Greedy"],
+  "technique": "Next permutation k times, then greedy bubbling of the nearest matching digit"
+}

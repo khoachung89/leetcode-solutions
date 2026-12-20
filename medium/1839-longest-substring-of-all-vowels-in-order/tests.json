@@ -1,0 +1,13 @@
+{
+  "function": "longestBeautifulSubstring",
+  "cases": [
+    {"input": ["aeiaaioaaaaeiiiiouuuooaauuaeiu"], "output": 13},
+    {"input": ["aeeeiiiioooauuuaeiou"], "output": 5},
+    {"input": ["a"], "output": 0},
+    {"input": ["aeiou"], "output": 5},
+    {"input": ["uoiea"], "output": 0},
+    {"input": ["aeiouaeiou"], "output": 5},
+    {"input": ["aaeeiioouuaaa"], "output": 10},
+    {"input": ["aeiuuoo"], "output": 0}
+  ]
+}

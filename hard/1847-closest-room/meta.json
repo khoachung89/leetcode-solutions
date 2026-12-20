@@ -1,0 +1,8 @@
+{
+  "id": 1847,
+  "title": "Closest Room",
+  "slug": "closest-room",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Sorting", "Ordered Set"],
+  "technique": "Offline queries by size descending; Fenwick tree as an ordered set of room ids"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1839,
+  "title": "Longest Substring Of All Vowels in Order",
+  "slug": "longest-substring-of-all-vowels-in-order",
+  "difficulty": "Medium",
+  "tags": ["String", "Sliding Window"],
+  "technique": "One pass over non-decreasing runs, counting vowel kinds"
+}
