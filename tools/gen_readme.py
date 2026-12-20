@@ -54,6 +54,8 @@ def skip_reason(p):
         return "SQL only (no Python/JS/TS/C# version)"
     if tags and tags <= {"Shell"}:
         return "Shell only (no Python/JS/TS/C# version)"
+    if tags and tags <= {"Concurrency"}:
+        return "Concurrency only (thread puzzle, no JS/TS version)"
     return None
 
 
