@@ -1,0 +1,14 @@
+{
+  "function": "findRepeatedDnaSequences",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT"], "output": ["AAAAACCCCC", "CCCCCAAAAA"]},
+    {"input": ["AAAAAAAAAAAAA"], "output": ["AAAAAAAAAA"]},
+    {"input": ["A"], "output": []},
+    {"input": ["AAAAAAAAAA"], "output": []},
+    {"input": ["AAAAAAAAAAA"], "output": ["AAAAAAAAAA"]},
+    {"input": ["ACGTACGTACGTACGT"], "output": ["ACGTACGTAC", "CGTACGTACG", "GTACGTACGT"]},
+    {"input": ["ACGTTGCAACGTTGCA"], "output": []},
+    {"input": ["TTTTTTTTTTGTTTTTTTTTT"], "output": ["TTTTTTTTTT"]}
+  ]
+}

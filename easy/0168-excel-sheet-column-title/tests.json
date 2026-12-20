@@ -1,0 +1,14 @@
+{
+  "function": "convertToTitle",
+  "cases": [
+    {"input": [1], "output": "A"},
+    {"input": [28], "output": "AB"},
+    {"input": [701], "output": "ZY"},
+    {"input": [26], "output": "Z"},
+    {"input": [27], "output": "AA"},
+    {"input": [52], "output": "AZ"},
+    {"input": [702], "output": "ZZ"},
+    {"input": [703], "output": "AAA"},
+    {"input": [2147483647], "output": "FXSHRXW"}
+  ]
+}

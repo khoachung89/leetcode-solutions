@@ -1,0 +1,8 @@
+{
+  "id": 168,
+  "title": "Excel Sheet Column Title",
+  "slug": "excel-sheet-column-title",
+  "difficulty": "Easy",
+  "tags": ["Math", "String"],
+  "technique": "Bijective base-26 conversion (subtract 1 before each digit)"
+}

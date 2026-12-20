@@ -1,0 +1,8 @@
+{
+  "id": 187,
+  "title": "Repeated DNA Sequences",
+  "slug": "repeated-dna-sequences",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Bit Manipulation", "Sliding Window", "Rolling Hash", "Hash Function", "Z Algorithm", "Boyer–Moore String-Search Algorithm"],
+  "technique": "Sliding window with a 2-bit rolling encoding and hash sets"
+}

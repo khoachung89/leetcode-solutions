@@ -1,0 +1,13 @@
+{
+  "function": "titleToNumber",
+  "cases": [
+    {"input": ["A"], "output": 1},
+    {"input": ["AB"], "output": 28},
+    {"input": ["ZY"], "output": 701},
+    {"input": ["Z"], "output": 26},
+    {"input": ["AA"], "output": 27},
+    {"input": ["ZZ"], "output": 702},
+    {"input": ["AAA"], "output": 703},
+    {"input": ["FXSHRXW"], "output": 2147483647}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 174,
+  "title": "Dungeon Game",
+  "slug": "dungeon-game",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Backward DP from the goal, one row of state"
+}
