@@ -1,0 +1,10 @@
+{
+  "function": "maximizeSum",
+  "cases": [
+    {"input": [[1, 2, 3, 4, 5], 3], "output": 18},
+    {"input": [[5, 5, 5], 2], "output": 11},
+    {"input": [[7], 1], "output": 7},
+    {"input": [[1], 100], "output": 5050},
+    {"input": [[100, 3, 99], 5], "output": 510}
+  ]
+}

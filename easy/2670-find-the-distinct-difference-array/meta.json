@@ -1,0 +1,8 @@
+{
+  "id": 2670,
+  "title": "Find the Distinct Difference Array",
+  "slug": "find-the-distinct-difference-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Prefix and suffix distinct counts with sets"
+}

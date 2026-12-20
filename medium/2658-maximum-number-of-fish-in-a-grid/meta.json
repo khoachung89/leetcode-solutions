@@ -1,0 +1,8 @@
+{
+  "id": 2658,
+  "title": "Maximum Number of Fish in a Grid",
+  "slug": "maximum-number-of-fish-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Flood fill (iterative DFS) summing each water component"
+}

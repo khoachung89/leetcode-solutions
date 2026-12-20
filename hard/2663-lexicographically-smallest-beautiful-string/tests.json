@@ -1,0 +1,13 @@
+{
+  "function": "smallestBeautifulString",
+  "cases": [
+    {"input": ["abcz", 26], "output": "abda"},
+    {"input": ["dc", 4], "output": ""},
+    {"input": ["a", 4], "output": "b"},
+    {"input": ["d", 4], "output": ""},
+    {"input": ["abcd", 4], "output": "abda"},
+    {"input": ["dcbd", 4], "output": ""},
+    {"input": ["cbdc", 4], "output": "cdab"},
+    {"input": ["acbd", 4], "output": "acda"}
+  ]
+}
