@@ -1,0 +1,8 @@
+{
+  "id": 330,
+  "title": "Patching Array",
+  "slug": "patching-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy reach of covered sums [1, miss)"
+}

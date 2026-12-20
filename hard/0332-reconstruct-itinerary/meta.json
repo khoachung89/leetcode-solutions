@@ -1,0 +1,8 @@
+{
+  "id": 332,
+  "title": "Reconstruct Itinerary",
+  "slug": "reconstruct-itinerary",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Depth-First Search", "Graph Theory", "Sorting", "Heap (Priority Queue)", "Eulerian Circuit", "Eulerian Path", "Semi-Eulerian Graph"],
+  "technique": "Hierholzer's Eulerian path with sorted adjacency"
+}

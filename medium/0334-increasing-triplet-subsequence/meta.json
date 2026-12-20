@@ -1,0 +1,8 @@
+{
+  "id": 334,
+  "title": "Increasing Triplet Subsequence",
+  "slug": "increasing-triplet-subsequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Longest Increasing Subsequence"],
+  "technique": "Greedy: track smallest first and second"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 322,
+  "title": "Coin Change",
+  "slug": "coin-change",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Breadth-First Search", "Knapsack Problem", "Complete Knapsack"],
+  "technique": "Bottom-up DP over amounts (unbounded knapsack)"
+}
