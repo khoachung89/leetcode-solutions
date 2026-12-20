@@ -1,0 +1,8 @@
+{
+  "id": 1192,
+  "title": "Critical Connections in a Network",
+  "slug": "critical-connections-in-a-network",
+  "difficulty": "Hard",
+  "tags": ["Depth-First Search", "Graph Theory", "Biconnected Component", "Bridge (Graph)"],
+  "technique": "Tarjan's bridge finding (discovery time and low-link, iterative DFS)"
+}

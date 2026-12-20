@@ -1,0 +1,8 @@
+{
+  "id": 1189,
+  "title": "Maximum Number of Balloons",
+  "slug": "maximum-number-of-balloons",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Letter counting, bottleneck letter"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "maxNumberOfBalloons",
+  "cases": [
+    {"input": ["nlaebolko"], "output": 1},
+    {"input": ["loonbalxballpoon"], "output": 2},
+    {"input": ["leetcode"], "output": 0},
+    {"input": ["a"], "output": 0},
+    {"input": ["balon"], "output": 0},
+    {"input": ["balloonballoonballoon"], "output": 3},
+    {"input": ["bbbbbaaaaallllloooon"], "output": 1},
+    {"input": ["balloonballoonlo"], "output": 2}
+  ]
+}

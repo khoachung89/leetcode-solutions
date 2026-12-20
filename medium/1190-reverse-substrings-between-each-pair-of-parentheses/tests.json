@@ -1,0 +1,14 @@
+{
+  "function": "reverseParentheses",
+  "cases": [
+    {"input": ["(abcd)"], "output": "dcba"},
+    {"input": ["(u(love)i)"], "output": "iloveu"},
+    {"input": ["(ed(et(oc))el)"], "output": "leetcode"},
+    {"input": ["abc"], "output": "abc"},
+    {"input": ["()"], "output": ""},
+    {"input": ["a(bc)d(ef)g"], "output": "acbdfeg"},
+    {"input": ["((ab))"], "output": "ab"},
+    {"input": ["x(a(b(c)d)e)y"], "output": "xebcday"},
+    {"input": ["(()a)"], "output": "a"}
+  ]
+}
