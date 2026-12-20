@@ -84,6 +84,7 @@ flowchart TD
 | 1718 | [Construct the Lexicographically Largest Valid Sequence](#p1718) | Trung bình | Backtracking left to right, trying the largest number first |
 | 1723 | [Find Minimum Time to Finish All Jobs](#p1723) | Khó | Binary search on the answer with a pruned backtracking feasibility check |
 | 1774 | [Closest Dessert Cost](#p1774) | Trung bình | Backtracking over 0/1/2 of each topping with pruning |
+| 1849 | [Splitting a String Into Descending Consecutive Values](#p1849) | Trung bình | Try every first piece, then backtrack with the next value forced |
 
 ---
 
@@ -1032,7 +1033,7 @@ Lưu ý khi tự viết: lấy kích thước `result` **trước** khi thêm (h
 ### Bài nâng cao gợi ý
 
 - [90. Subsets II](#p0090): tập con khi mảng có giá trị lặp lại.
-- [1863. Sum of All Subset XOR Totals](https://leetcode.com/problems/sum-of-all-subset-xor-totals/): duyệt mọi tập con (hoặc dùng tính chất bit) để tính tổng XOR.
+- [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863): duyệt mọi tập con (hoặc dùng tính chất bit) để tính tổng XOR.
 - [698. Partition to K Equal Sum Subsets](#p0698): quay lui/bitmask trên tập con với ràng buộc tổng, khó hơn nhiều.
 - [89. Gray Code](05-toan-va-bit.md#p0089): mã Gray, một cách khác để đi qua mọi bitmask, mỗi bước đổi đúng một bit.
 
@@ -3319,12 +3320,12 @@ Một yêu cầu từ tòa về chính nó không làm thay đổi `balance` nà
 
 ### Bài liên quan (cùng tag)
 
+- [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
 - [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation)
-- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -3596,3 +3597,97 @@ flowchart TD
 - [322. Coin Change](10-quy-hoach-dong.md#p0322) (Array, Dynamic Programming, Knapsack Problem)
 - [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416) (Array, Dynamic Programming, Knapsack Problem)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Dynamic Programming)
+
+---
+
+## <a id="p1849"></a>1849. Splitting a String Into Descending Consecutive Values
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/splitting-a-string-into-descending-consecutive-values/) · [Lời giải 4 ngôn ngữ](../../medium/1849-splitting-a-string-into-descending-consecutive-values/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ số. Hỏi có thể cắt nó thành **ít nhất hai** đoạn sao cho giá trị số của các đoạn (cho phép số 0 đứng đầu) **giảm đúng 1** từ đoạn này sang đoạn kế tiếp hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt vết cắt: có 2^(n-1) cách, với `n ≤ 20` là khoảng nửa triệu, mỗi cách lại phải kiểm tra. Chạy được nhưng thô.
+- **Câu hỏi then chốt:** trong một cách cắt hợp lệ, có bao nhiêu thứ thật sự "được chọn"? Chỉ **đoạn đầu tiên**. Khi biết giá trị đầu là `v`, đoạn sau **bắt buộc** bằng `v - 1`, rồi `v - 2`... Mọi thứ sau đó bị ép.
+- Vậy chỉ cần thử mọi tiền tố làm đoạn đầu (trừ cả chuỗi), rồi kiểm tra phần còn lại.
+- **Cắt tỉa:** khi đọc thêm chữ số, giá trị chỉ **tăng hoặc giữ nguyên** (giữ nguyên khi đang đọc các số 0 đứng đầu). Nên vừa vượt quá giá trị cần tìm là dừng ngay.
+- Vì sao vẫn cần **quay lui**? Do số 0 đứng đầu: `"0090"` và `"090"` cùng có giá trị 90, nên có thể có nhiều vị trí cắt cho cùng giá trị cần tìm; vị trí đầu tiên chưa chắc dẫn tới lời giải.
+- **Bẫy tràn số:** đoạn đầu có thể dài 19 chữ số, vượt `long` có dấu (khoảng 9,22·10¹⁸). Python không lo; JS/TS dùng `BigInt`; C# dùng `decimal`.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking) cơ bản: thử, đệ quy, quay lại.
+- Đọc số từ chuỗi từng chữ số: `val = val * 10 + d`.
+- Giới hạn kiểu số nguyên và cách tránh tràn.
+- Bài chia chuỗi tương tự: [93. Restore IP Addresses](#p0093).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "050043"`: thử đoạn đầu `"0"` (0), `"05"` (5)...
+
+```mermaid
+flowchart TD
+    R["s = 050043"] --> A["đầu = 0<br/>cần -1: không thể"]
+    R --> B["đầu = 05 = 5<br/>cần 4"]
+    B --> B1["đọc 0: 0 ≤ 4"]
+    B1 --> B2["đọc 00: 0 ≤ 4"]
+    B2 --> B3["đọc 004: bằng 4<br/>cần 3"]
+    B3 --> B4["đọc 3: bằng 3<br/>hết chuỗi"]
+    B4 --> OK(["true"])
+```
+
+Logic của hàm kiểm tra phần còn lại:
+
+```mermaid
+flowchart TD
+    S["restFits(i, prev)"] --> E{"i == n?"}
+    E -- "Có" --> T(["true"])
+    E -- "Không" --> L["Đọc thêm một chữ số vào val"]
+    L --> G{"val > prev - 1?"}
+    G -- "Có" --> F(["false: dừng sớm"])
+    G -- "Không" --> Q{"val == prev - 1?"}
+    Q -- "Có" --> REC{"restFits(j + 1, val)?"}
+    REC -- "Có" --> T
+    REC -- "Không" --> L
+    Q -- "Không" --> L
+```
+
+### Các bước giải
+
+1. Với mỗi điểm kết thúc `j` của đoạn đầu (chừa lại ít nhất một ký tự), tính giá trị `first`.
+2. Gọi `restFits(j + 1, first)`:
+   - Nếu đã hết chuỗi, thành công.
+   - Đọc từng chữ số vào `val`; nếu `val > prev - 1` thì dừng; nếu `val == prev - 1` thì đệ quy từ vị trí kế tiếp với `val`.
+3. Nếu có đoạn đầu nào thành công, trả về true; ngược lại false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) về số cặp (đoạn đầu, vị trí cắt) đáng kể; nhờ cắt tỉa nên rất nhỏ với `n ≤ 20`.
+- **Bộ nhớ:** O(n) cho độ sâu đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Trong bài quay lui, hãy tìm xem **bao nhiêu lựa chọn thật sự tự do**. Thường chỉ lựa chọn đầu tiên tự do, phần sau bị ép, làm không gian tìm kiếm co lại rất nhiều.
+- Tính **đơn điệu** (đọc thêm chữ số không làm số nhỏ đi) cho phép dừng sớm.
+- Số 0 đứng đầu là nguồn gây lỗi kinh điển trong các bài chia chuỗi số.
+- Luôn ước lượng độ lớn số trước khi chọn kiểu dữ liệu: 20 chữ số không vừa `long`.
+- Nhớ điều kiện "ít nhất hai đoạn": đoạn đầu không được là cả chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [842. Split Array into Fibonacci Sequence](04-xu-ly-chuoi.md#p0842): chọn hai đoạn đầu, phần sau bị ép theo quy luật Fibonacci.
+- [306. Additive Number](04-xu-ly-chuoi.md#p0306): cùng ý tưởng, chỉ hỏi có/không.
+- [93. Restore IP Addresses](#p0093): chia chuỗi thành địa chỉ IP, có ràng buộc số 0 đứng đầu.
+- [131. Palindrome Partitioning](#p0131): quay lui chia chuỗi thành các đoạn đối xứng.
+
+### Bài liên quan (cùng tag)
+
+- [816. Ambiguous Coordinates](04-xu-ly-chuoi.md#p0816) (Backtracking, Enumeration, String)
+- [949. Largest Time for Given Digits](#p0949) (Backtracking, Enumeration, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [22. Generate Parentheses](#p0022) (Backtracking, String)
+- [79. Word Search](#p0079) (Backtracking, String)
+- [93. Restore IP Addresses](#p0093) (Backtracking, String)

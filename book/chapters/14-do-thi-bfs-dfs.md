@@ -149,6 +149,7 @@ flowchart TD
 | 1765 | [Map of Highest Peak](#p1765) | Trung bình | Multi-source BFS from all water cells |
 | 1782 | [Count Pairs Of Nodes](#p1782) | Khó | Two pointers on sorted degrees, then correct connected pairs |
 | 1786 | [Number of Restricted Paths From First to Last Node](#p1786) | Trung bình | Dijkstra from the last node, then DP in order of distance |
+| 1857 | [Largest Color Value in a Directed Graph](#p1857) | Khó | Topological sort with per-color DP |
 
 ---
 
@@ -3852,7 +3853,7 @@ flowchart TD
 - [207. Course Schedule](#p0207): thuật toán Kahn để phát hiện chu trình.
 - [329. Longest Increasing Path in a Matrix](#p0329): DP trên DAG ẩn trong lưới, DFS có ghi nhớ.
 - [802. Find Eventual Safe States](#p0802): phân tích đồ thị có hướng theo thứ tự topo ngược.
-- [1857. Largest Color Value in a Directed Graph](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/): DP theo thứ tự topo với nhiều giá trị mỗi đỉnh.
+- [1857. Largest Color Value in a Directed Graph](#p1857): DP theo thứ tự topo với nhiều giá trị mỗi đỉnh.
 
 ### Bài liên quan (cùng tag)
 
@@ -5940,7 +5941,7 @@ Một thứ tự nhóm hợp lệ: 0, 1, 2, 4, 3. Bên trong nhóm 0 lấy 6, 3,
 
 - [210. Course Schedule II](#p0210): sắp xếp tô-pô một tầng, nền tảng của bài này.
 - [2392. Build a Matrix With Conditions](https://leetcode.com/problems/build-a-matrix-with-conditions/): hai lần sắp xếp tô-pô độc lập (hàng và cột) rồi ghép kết quả.
-- [1857. Largest Color Value in a Directed Graph](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/): Kahn kết hợp quy hoạch động trên DAG, vẫn phải phát hiện chu trình.
+- [1857. Largest Color Value in a Directed Graph](#p1857): Kahn kết hợp quy hoạch động trên DAG, vẫn phải phát hiện chu trình.
 - [802. Find Eventual Safe States](#p0802): phân tích chu trình trên đồ thị có hướng bằng Kahn trên đồ thị ngược.
 
 ### Bài liên quan (cùng tag)
@@ -6650,7 +6651,7 @@ Ví dụ `arr = [3, 0, 2, 1, 2]`, `start = 2`: từ 2 tới 0 và 4; từ 0 ch�
 
 - [1345. Jump Game IV](#p1345): thêm cạnh nối các chỉ số cùng giá trị, cần BFS và mẹo xóa nhóm sau khi dùng để giữ O(n).
 - [1340. Jump Game V](10-quy-hoach-dong.md#p1340): nhảy có điều kiện chiều cao, chuyển thành DP trên DAG.
-- [1871. Jump Game VII](https://leetcode.com/problems/jump-game-vii/): nhảy trong một khoảng, cần BFS kết hợp cửa sổ trượt hoặc tổng tiền tố.
+- [1871. Jump Game VII](10-quy-hoach-dong.md#p1871): nhảy trong một khoảng, cần BFS kết hợp cửa sổ trượt hoặc tổng tiền tố.
 - [45. Jump Game II](11-tham-lam.md#p0045): số bước nhảy ít nhất, ý tưởng BFS theo tầng trên mảng.
 
 ### Bài liên quan (cùng tag)
@@ -9708,3 +9709,92 @@ flowchart TD
 - [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p1857"></a>1857. Largest Color Value in a Directed Graph
+
+**Độ khó:** Khó · **Tag:** Hash Table, String, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Counting, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/) · [Lời giải 4 ngôn ngữ](../../hard/1857-largest-color-value-in-a-directed-graph/)
+
+### Bài toán hỏi gì
+
+Mỗi đỉnh của một đồ thị có hướng được tô một màu (một chữ cái thường). Giá trị của một đường đi là số lần xuất hiện của màu xuất hiện nhiều nhất trên đường đó. Hãy tìm giá trị lớn nhất trên mọi đường đi, hoặc trả về -1 nếu đồ thị có chu trình.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi đường đi. Số đường đi trong DAG có thể tăng theo cấp số mũ, không khả thi.
+- **Câu hỏi đầu tiên:** nếu biết trước màu thắng là `c`, bài toán thành "đường đi có nhiều đỉnh màu `c` nhất", một bài **quy hoạch động trên DAG** quen thuộc: giá trị tại `u` bằng max của các đỉnh cha cộng thêm 1 nếu `u` có màu `c`.
+- Nhưng ta không biết màu thắng. **Mấu chốt:** chỉ có 26 màu, nên tính **đồng thời cả 26** bài toán: `best[u][c]` = số đỉnh màu `c` nhiều nhất trên một đường đi kết thúc tại `u`. Đáp án là max của `best[u][màu của u]` trên mọi `u`.
+- Công thức cần mọi đỉnh cha xong trước con: đó là **thứ tự tô-pô**. Thuật toán Kahn (BFS theo bậc vào) vừa cho thứ tự, vừa **phát hiện chu trình**: nếu số đỉnh được lấy ra ít hơn `n`, có đỉnh nằm trên (hoặc phía sau) một chu trình, trả về -1.
+- Vì sao chỉ cần đường đi **kết thúc** tại `u`? Mọi đường đi đều kết thúc ở đâu đó, nên lấy max trên mọi điểm cuối là đủ.
+
+### Kiến thức cần có trước
+
+- Sắp xếp tô-pô bằng thuật toán Kahn và phát hiện chu trình: [207. Course Schedule](#p0207), [210. Course Schedule II](#p0210).
+- Quy hoạch động trên DAG: giá trị của đỉnh tính từ các đỉnh đi vào nó.
+- Biểu diễn đồ thị bằng danh sách kề.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `colors = "abaca"`, cạnh `0→1, 0→2, 2→3, 3→4`. Đỉnh 0, 2, 4 màu `a`, đỉnh 1 màu `b`, đỉnh 3 màu `c`.
+
+```mermaid
+flowchart LR
+    N0["0 (a)<br/>a=1"] --> N1["1 (b)<br/>a=1, b=1"]
+    N0 --> N2["2 (a)<br/>a=2"]
+    N2 --> N3["3 (c)<br/>a=2, c=1"]
+    N3 --> N4["4 (a)<br/>a=3, c=1"]
+```
+
+Mỗi đỉnh mang một bảng 26 số; khi đi theo cạnh, bảng của cha được "đẩy" sang con bằng phép max từng màu, rồi đến lượt con thì cộng 1 cho màu của chính nó. Đáp án là 3 (đường 0→2→3→4 có ba đỉnh màu `a`).
+
+Luồng xử lý của Kahn kèm quy hoạch động:
+
+```mermaid
+flowchart TD
+    I["Đưa mọi đỉnh bậc vào 0 vào hàng đợi"] --> Q{"Hàng đợi rỗng?"}
+    Q -- "Chưa" --> P["Lấy u, seen++<br/>best[u][màu u] += 1<br/>cập nhật đáp án"]
+    P --> E["Với mỗi cạnh u → v:<br/>best[v][k] = max(best[v][k], best[u][k])<br/>bậc vào của v giảm 1"]
+    E --> Z{"bậc vào v = 0?"}
+    Z -- "Có" --> PV["Đưa v vào hàng đợi"] --> Q
+    Z -- "Không" --> Q
+    Q -- "Rồi" --> C{"seen == n?"}
+    C -- "Có" --> R(["Trả về đáp án"])
+    C -- "Không" --> F(["Có chu trình: -1"])
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề và mảng bậc vào.
+2. Đưa các đỉnh bậc vào 0 vào hàng đợi.
+3. Lấy `u` ra: đếm `seen`, tăng `best[u][màu của u]`, cập nhật đáp án.
+4. Với mỗi cạnh `u → v`: lấy max từng màu từ `u` sang `v`, giảm bậc vào của `v`, đưa `v` vào hàng đợi khi bậc vào về 0.
+5. Nếu `seen < n` trả về -1, ngược lại trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26 · (n + m)), mỗi cạnh đẩy một bảng 26 số.
+- **Bộ nhớ:** O(26 · n + m) cho bảng quy hoạch động và danh sách kề.
+
+### Sau bài này bạn nên biết
+
+- Khi một tham số chưa biết (ở đây là màu thắng) chỉ có **ít giá trị**, hãy giải song song cho mọi giá trị thay vì đoán.
+- **Kahn = thứ tự tô-pô + kiểm tra chu trình**: đếm số đỉnh được lấy ra là đủ để biết có chu trình hay không, kể cả khuyên `u → u`.
+- Quy hoạch động trên DAG luôn cần thứ tự tô-pô (hoặc DFS có ghi nhớ kèm đánh dấu ba trạng thái để bắt chu trình).
+- Dùng mảng phẳng `n · 26` thay vì mảng của mảng để tiết kiệm bộ nhớ và chạy nhanh hơn.
+
+### Bài nâng cao gợi ý
+
+- [210. Course Schedule II](#p0210): nền tảng thuật toán Kahn, trả về thứ tự tô-pô.
+- [329. Longest Increasing Path in a Matrix](#p0329): quy hoạch động trên DAG ẩn trong lưới.
+- [2050. Parallel Courses III](https://leetcode.com/problems/parallel-courses-iii/): quy hoạch động theo thứ tự tô-pô với trọng số thời gian.
+- [802. Find Eventual Safe States](#p0802): phân biệt đỉnh nằm trên/dẫn tới chu trình bằng Kahn trên đồ thị ngược.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Directed Acyclic Graph, Dynamic Programming, Graph Theory, Memoization, Topological Sort)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Dynamic Programming, Hash Table, Memoization, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Dynamic Programming, Hash Table, Memoization, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Dynamic Programming, Hash Table, Memoization, String)
+- [913. Cat and Mouse](10-quy-hoach-dong.md#p0913) (Dynamic Programming, Graph Theory, Memoization, Topological Sort)
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Counting, Dynamic Programming, Hash Table, String)

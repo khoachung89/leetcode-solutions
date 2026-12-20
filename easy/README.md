@@ -1,6 +1,6 @@
 # Easy problems
 
-336 solved. Back to the [main index](../README.md).
+354 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -340,3 +340,21 @@
 | 1791 | [Find Center of Star Graph](1791-find-center-of-star-graph/solution.md) | Easy | Graph Theory | Common endpoint of two edges |
 | 1796 | [Second Largest Digit in a String](1796-second-largest-digit-in-a-string/solution.md) | Easy | Hash Table, String | Track the top two distinct values |
 | 1800 | [Maximum Ascending Subarray Sum](1800-maximum-ascending-subarray-sum/solution.md) | Easy | Array | One pass, reset the running sum on a non-increase |
+| 1805 | [Number of Different Integers in a String](1805-number-of-different-integers-in-a-string/solution.md) | Easy | Hash Table, String | Split on letters, strip leading zeros, hash set |
+| 1812 | [Determine Color of a Chessboard Square](1812-determine-color-of-a-chessboard-square/solution.md) | Easy | Math, String | Parity of file plus rank |
+| 1816 | [Truncate Sentence](1816-truncate-sentence/solution.md) | Easy | Array, String | Count spaces until the k-th one |
+| 1822 | [Sign of the Product of an Array](1822-sign-of-the-product-of-an-array/solution.md) | Easy | Array, Math | Track the sign only, never the product |
+| 1827 | [Minimum Operations to Make the Array Increasing](1827-minimum-operations-to-make-the-array-increasing/solution.md) | Easy | Array, Greedy | Greedy: raise each element to just above its predecessor |
+| 1832 | [Check if the Sentence Is Pangram](1832-check-if-the-sentence-is-pangram/solution.md) | Easy | Hash Table, String | 26-bit letter mask |
+| 1837 | [Sum of Digits in Base K](1837-sum-of-digits-in-base-k/solution.md) | Easy | Math | Repeated division by the base |
+| 1844 | [Replace All Digits with Characters](1844-replace-all-digits-with-characters/solution.md) | Easy | String | Simulation: shift the previous letter by the digit |
+| 1848 | [Minimum Distance to the Target Element](1848-minimum-distance-to-the-target-element/solution.md) | Easy | Array | Expand outwards from start until the target is hit |
+| 1854 | [Maximum Population Year](1854-maximum-population-year/solution.md) | Easy | Array, Counting, Prefix Sum | Difference array over years |
+| 1859 | [Sorting the Sentence](1859-sorting-the-sentence/solution.md) | Easy | String, Sorting, Bubble Sort | Place words by their index digit |
+| 1863 | [Sum of All Subset XOR Totals](1863-sum-of-all-subset-xor-totals/solution.md) | Easy | Array, Math, Backtracking, Bit Manipulation, Combinatorics, Enumeration | Bitwise OR times 2^(n-1) |
+| 1869 | [Longer Contiguous Segments of Ones than Zeros](1869-longer-contiguous-segments-of-ones-than-zeros/solution.md) | Easy | String | One pass tracking the current run length |
+| 1876 | [Substrings of Size Three with Distinct Characters](1876-substrings-of-size-three-with-distinct-characters/solution.md) | Easy | Hash Table, String, Sliding Window, Counting | Fixed-size sliding window |
+| 1880 | [Check if Word Equals Summation of Two Words](1880-check-if-word-equals-summation-of-two-words/solution.md) | Easy | String | Read each word as a base-10 number (Horner's rule) |
+| 1886 | [Determine Whether Matrix Can Be Obtained By Rotation](1886-determine-whether-matrix-can-be-obtained-by-rotation/solution.md) | Easy | Array, Matrix | Compare all four rotations through index formulas in one pass |
+| 1893 | [Check if All the Integers in a Range Are Covered](1893-check-if-all-the-integers-in-a-range-are-covered/solution.md) | Easy | Array, Hash Table, Prefix Sum | Difference array with a running prefix sum |
+| 1897 | [Redistribute Characters to Make All Strings Equal](1897-redistribute-characters-to-make-all-strings-equal/solution.md) | Easy | Hash Table, String, Counting | Count letters, check divisibility by the word count |

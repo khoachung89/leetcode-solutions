@@ -57,6 +57,11 @@ flowchart TD
 | 1705 | [Maximum Number of Eaten Apples](#p1705) | Trung bình | Greedy: min-heap by rot day, eat the apple that rots first |
 | 1738 | [Find Kth Largest XOR Coordinate Value](#p1738) | Trung bình | 2D prefix XOR, then sort the values |
 | 1792 | [Maximum Average Pass Ratio](#p1792) | Trung bình | Greedy with a max-heap on marginal gain |
+| 1801 | [Number of Orders in the Backlog](#p1801) | Trung bình | Order book with a max-heap of buys and a min-heap of sells |
+| 1834 | [Single-Threaded CPU](#p1834) | Trung bình | Event simulation with a min-heap |
+| 1847 | [Closest Room](#p1847) | Khó | Offline queries by size descending; Fenwick tree as an ordered set of room ids |
+| 1851 | [Minimum Interval to Include Each Query](#p1851) | Khó | Offline sweep over sorted queries with a min-heap of interval sizes |
+| 1882 | [Process Tasks Using Servers](#p1882) | Trung bình | Two heaps (free and busy servers) with a time jump |
 
 ---
 
@@ -1611,8 +1616,8 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1882. Process Tasks Using Servers](https://leetcode.com/problems/process-tasks-using-servers/): cùng mẫu hai heap, máy rảnh được chọn theo trọng số rồi chỉ số.
-- [1834. Single-Threaded CPU](https://leetcode.com/problems/single-threaded-cpu/): mô phỏng lịch xử lý tác vụ với heap theo thời gian xử lý.
+- [1882. Process Tasks Using Servers](#p1882): cùng mẫu hai heap, máy rảnh được chọn theo trọng số rồi chỉ số.
+- [1834. Single-Threaded CPU](#p1834): mô phỏng lịch xử lý tác vụ với heap theo thời gian xử lý.
 - [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): phòng họp thay cho máy chủ, có thêm việc hoãn cuộc họp khi hết phòng.
 - [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857): heap kết hợp sắp xếp để giữ tập tốt nhất trong khi duyệt.
 
@@ -1622,8 +1627,8 @@ flowchart TD
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Heap (Priority Queue), Ordered Set)
 - [1675. Minimize Deviation in Array](#p1675) (Array, Heap (Priority Queue), Ordered Set)
+- [1801. Number of Orders in the Backlog](#p1801) (Array, Heap (Priority Queue), Simulation)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 
 ---
 
@@ -1872,9 +1877,9 @@ flowchart TD
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Matrix, Prefix Sum, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
-- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix, Sorting)
 
 ---
 
@@ -1959,3 +1964,445 @@ flowchart LR
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
 - [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
 - [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p1801"></a>1801. Number of Orders in the Backlog
+
+**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-orders-in-the-backlog/) · [Lời giải 4 ngôn ngữ](../../medium/1801-number-of-orders-in-the-backlog/)
+
+### Bài toán hỏi gì
+
+Các lô lệnh mua và lệnh bán lần lượt đổ vào một sàn giao dịch, mỗi lô có giá và số lượng. Lô mới khớp với những lệnh tốt nhất đang chờ ở phía đối diện chừng nào giá còn cho phép; phần còn thừa nằm lại trong sổ chờ (backlog). Sau khi xử lý hết, cho biết tổng số lệnh lẻ còn chờ, lấy dư cho 1e9 + 7.
+
+### Cách nghĩ
+
+- **Mô phỏng ngây thơ:** lưu mọi lệnh chờ trong một danh sách, mỗi lô mới thì duyệt cả danh sách tìm lệnh giá tốt nhất. Với 1e5 lô, mỗi lần tìm O(n) thì tổng O(n²), quá chậm. Tệ hơn nữa nếu ta tách mỗi lô thành từng lệnh lẻ: số lượng lên tới 1e9, không thể đẩy từng lệnh một.
+- **Câu hỏi then chốt:** khi một lô mua tới, nó cần biết gì? Chỉ cần biết **lệnh bán rẻ nhất** đang chờ. Nếu lệnh rẻ nhất đắt hơn giá mua thì mọi lệnh bán khác cũng đắt hơn, dừng ngay. Tương tự, lô bán chỉ cần **lệnh mua trả giá cao nhất**. Mỗi phía chỉ cần truy cập nhanh phần tử "tốt nhất" và thêm, bớt phần tử: đó chính là **đống (heap)**.
+  - phía mua: đống **max** theo giá;
+  - phía bán: đống **min** theo giá.
+- **Gộp lệnh theo lô:** mỗi phần tử trong đống là một cặp `[giá, số lượng còn lại]` chứ không phải từng lệnh lẻ. Khi khớp, ta trừ `min(số cần, số đang có ở đỉnh)` ở cả hai bên; đỉnh hết hàng thì bỏ ra. Giá ở đỉnh không đổi nên được phép sửa số lượng ngay tại chỗ mà không phá cấu trúc đống.
+- **Vì sao vòng khớp không làm chậm?** Mỗi lượt lặp hoặc làm lô mới hết hàng (thoát vòng), hoặc bỏ hẳn một phần tử khỏi đống. Mỗi lô được đẩy vào đống tối đa một lần nên cũng bị lấy ra tối đa một lần. Tổng số lượt lặp vì thế là O(n), mỗi lượt O(log n).
+- Cuối cùng cộng số lượng còn lại ở cả hai đống. Tổng có thể tới 1e14, phải dùng số nguyên 64 bit (JS/TS vẫn an toàn vì nhỏ hơn 2^53).
+
+### Kiến thức cần có trước
+
+- Đống nhị phân và hàng đợi ưu tiên: `heapq` trong Python (đống min, lưu giá âm để làm đống max), `PriorityQueue<TElement, TPriority>` trong C#; JS/TS phải tự viết một đống nhỏ.
+- Phân tích khấu hao (amortized): đếm tổng số lần mỗi phần tử vào và ra khỏi đống thay vì nhân số vòng lặp lồng nhau.
+- Phép lấy dư với số lớn, tràn số 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Hai đống quay "đỉnh" về phía nhau như hai bên của một sổ lệnh:
+
+```mermaid
+flowchart LR
+    B["buys (đống max)<br/>giá cao nhất ở đỉnh"] -- "lô bán mới: khớp khi<br/>đỉnh buys ≥ giá bán" --> X(["khớp lệnh"])
+    S["sells (đống min)<br/>giá thấp nhất ở đỉnh"] -- "lô mua mới: khớp khi<br/>đỉnh sells ≤ giá mua" --> X
+```
+
+Lần theo ví dụ `[[10,5,mua],[15,2,bán],[25,1,bán],[30,4,mua]]`:
+
+```mermaid
+flowchart TD
+    A["mua 10 × 5: sells rỗng<br/>buys = {10:5}"] --> B["bán 15 × 2: đỉnh buys 10 < 15<br/>sells = {15:2}"]
+    B --> C["bán 25 × 1: đỉnh buys 10 < 25<br/>sells = {15:2, 25:1}"]
+    C --> D["mua 30 × 4: khớp 2 ở giá 15, 1 ở giá 25<br/>còn 1, buys = {30:1, 10:5}"]
+    D --> E(["còn chờ: 1 + 5 = 6"])
+```
+
+Vòng khớp cho một lô mua (lô bán đối xứng):
+
+```mermaid
+flowchart TD
+    S0["lô mua (giá p, số a)"] --> Q{"a > 0 và sells có đỉnh<br/>với giá ≤ p?"}
+    Q -- "Có" --> T["lấy t = min(a, số ở đỉnh)<br/>a -= t, đỉnh -= t<br/>đỉnh bằng 0 thì bỏ ra"]
+    T --> Q
+    Q -- "Không" --> R{"a > 0?"}
+    R -- "Có" --> P(["đẩy [p, a] vào buys"])
+    R -- "Không" --> Z(["xong"])
+```
+
+### Các bước giải
+
+1. Tạo `buys` (đống max theo giá) và `sells` (đống min theo giá), mỗi phần tử là `[giá, số lượng]`.
+2. Với lô mua `(p, a)`: trong khi `a > 0` và đỉnh `sells` có giá `≤ p`, khớp `t = min(a, số ở đỉnh)`, trừ cả hai bên, bỏ đỉnh nếu về 0. Còn dư thì đẩy `[p, a]` vào `buys`.
+3. Với lô bán `(p, a)`: làm đối xứng với đỉnh `buys` có giá `≥ p`; còn dư thì đẩy vào `sells`.
+4. Cộng số lượng của mọi phần tử trong hai đống bằng số 64 bit, trả về tổng dư cho 1e9 + 7.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi lô vào và ra khỏi đống nhiều nhất một lần, mỗi thao tác đống O(log n).
+- **Bộ nhớ:** O(n) cho hai đống.
+
+### Sau bài này bạn nên biết
+
+- **Sổ lệnh = hai đống quay đỉnh vào nhau**, giống mẫu hai đống của bài trung vị: mỗi phía chỉ cần phần tử tốt nhất của nó.
+- **Gộp số lượng vào một phần tử** thay vì nhân bản: khi số lượng khổng lồ (1e9), đây là khác biệt giữa chạy được và không chạy được.
+- Được phép sửa dữ liệu của phần tử ở đỉnh đống **miễn là khóa ưu tiên không đổi**; nếu khóa đổi thì phải lấy ra rồi đẩy lại.
+- Khi có vòng `while` lồng trong `for`, hãy đếm khấu hao theo số lần phần tử rời khỏi cấu trúc, đừng vội kết luận O(n²).
+- Lấy dư **ở cuối** là đủ vì tổng thật nằm gọn trong 64 bit; nhớ ép kiểu đúng ở C#.
+
+### Bài nâng cao gợi ý
+
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): cùng ý tưởng hai đống đối diện nhau, nhưng phải cân bằng kích thước.
+- [1882. Process Tasks Using Servers](#p1882): mô phỏng với hai đống (máy rảnh, máy bận) và thời gian, khó hơn ở chỗ quản lý sự kiện.
+- [1834. Single-Threaded CPU](#p1834): mô phỏng lập lịch, đống chọn việc ngắn nhất trong số việc đã tới.
+- [502. IPO](11-tham-lam.md#p0502): hai đống phối hợp, một đống mở khóa dần phần tử cho đống kia.
+
+### Bài liên quan (cùng tag)
+
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
+- [1606. Find Servers That Handled Most Number of Requests](#p1606) (Array, Heap (Priority Queue), Simulation)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [215. Kth Largest Element in an Array](#p0215) (Array, Heap (Priority Queue))
+
+---
+
+## <a id="p1834"></a>1834. Single-Threaded CPU
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/single-threaded-cpu/) · [Lời giải 4 ngôn ngữ](../../medium/1834-single-threaded-cpu/)
+
+### Bài toán hỏi gì
+
+Có n công việc, mỗi việc có thời điểm xuất hiện và thời gian xử lý. Một CPU đơn luồng, mỗi khi rảnh, chọn trong các việc đã xuất hiện việc có thời gian xử lý ngắn nhất (hòa thì chọn chỉ số nhỏ hơn) và chạy trọn vẹn; nếu chưa có việc nào thì ngồi chờ. Trả về thứ tự chỉ số các việc được chạy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần CPU rảnh, quét toàn bộ danh sách tìm việc đã xuất hiện, chưa chạy, ngắn nhất. O(n) mỗi lần, O(n²) tổng: quá chậm với 10^5 việc.
+- **Tách hai câu hỏi:**
+  1. *Việc nào đã xuất hiện tính tới thời điểm hiện tại?* Thời gian chỉ tăng, nên sắp xếp việc theo thời điểm xuất hiện rồi dùng một con trỏ "nhả" dần các việc vào hàng chờ.
+  2. *Trong hàng chờ, việc nào được chọn?* Luôn là phần tử nhỏ nhất theo khóa `(thời gian xử lý, chỉ số)`: đúng việc của **min-heap**.
+- **Mô phỏng theo sự kiện, không theo từng giây:** đồng hồ chỉ nhảy tới thời điểm có chuyện xảy ra: lúc một việc kết thúc, hoặc khi hàng chờ rỗng thì nhảy thẳng tới thời điểm xuất hiện của việc kế tiếp.
+- Khóa của heap mã hóa luôn luật hòa (chỉ số nhỏ hơn), nên không cần xử lý riêng trường hợp bằng nhau.
+
+### Kiến thức cần có trước
+
+- Heap / hàng đợi ưu tiên (`heapq` trong Python, `PriorityQueue` trong C#; JS/TS phải tự viết heap nhị phân).
+- Sắp xếp chỉ số theo một khóa.
+- Tư duy mô phỏng sự kiện rời rạc.
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp mô phỏng:
+
+```mermaid
+flowchart TD
+    A{"Heap rỗng và việc kế tiếp<br/>xuất hiện sau time?"} -- "Có" --> J["time = thời điểm xuất hiện<br/>của việc kế tiếp"]
+    A -- "Không" --> P
+    J --> P["Đẩy mọi việc có enqueue <= time<br/>vào heap theo (xử lý, chỉ số)"]
+    P --> Q["Lấy việc nhỏ nhất khỏi heap<br/>ghi chỉ số, time += xử lý"]
+    Q --> D{"Đã chạy đủ n việc?"}
+    D -- "Chưa" --> A
+    D -- "Rồi" --> R(["Trả về thứ tự"])
+```
+
+Ví dụ `tasks = [[1,2],[2,4],[3,2],[4,1]]` (dạng `[xuất hiện, xử lý]`):
+
+```mermaid
+flowchart LR
+    T0["time 0: heap rỗng<br/>nhảy tới 1"] --> T1["time 1: heap {0}<br/>chạy 0, time = 3"]
+    T1 --> T3["time 3: heap {1:4, 2:2}<br/>chạy 2, time = 5"]
+    T3 --> T5["time 5: heap {1:4, 3:1}<br/>chạy 3, time = 6"]
+    T5 --> T6["time 6: heap {1:4}<br/>chạy 1, time = 10"]
+    T6 --> R(["[0, 2, 3, 1]"])
+```
+
+### Các bước giải
+
+1. Tạo mảng chỉ số, sắp xếp theo thời điểm xuất hiện; `time = 0`, con trỏ `j = 0`.
+2. Lặp cho tới khi chạy đủ n việc:
+   - Nếu heap rỗng và việc tại `j` xuất hiện sau `time`, đặt `time` bằng thời điểm đó.
+   - Đẩy mọi việc có thời điểm xuất hiện `<= time` vào heap với khóa `(xử lý, chỉ số)`.
+   - Lấy việc nhỏ nhất ra, ghi chỉ số, cộng thời gian xử lý vào `time`.
+3. Trả về danh sách chỉ số.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): sắp xếp một lần, mỗi việc vào và ra heap một lần.
+- **Bộ nhớ:** O(n) cho mảng chỉ số và heap.
+
+### Sau bài này bạn nên biết
+
+- **Mẫu "sắp xếp theo thời điểm đến + heap theo độ ưu tiên"** là khung chuẩn cho các bài lập lịch, phục vụ khách, phân việc cho máy chủ.
+- **Nhảy đồng hồ** khi rảnh thay vì tăng từng đơn vị; nếu không sẽ lặp tới 10^9 lần.
+- Nhét luật hòa vào khóa so sánh (tuple) thay vì viết điều kiện riêng.
+- **Tràn số:** tổng thời gian có thể tới cỡ 10^14, vượt `int` 32 bit; C# phải dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1882. Process Tasks Using Servers](#p1882): hai heap (máy rảnh, máy bận) với cùng kỹ thuật nhảy đồng hồ.
+- [621. Task Scheduler](11-tham-lam.md#p0621): lập lịch có thời gian nghỉ giữa các việc cùng loại, giải bằng heap hoặc công thức đếm.
+- [502. IPO](11-tham-lam.md#p0502): cùng mẫu "nhả dần phần tử đủ điều kiện vào heap" sau khi sắp xếp.
+- [630. Course Schedule III](11-tham-lam.md#p0630): sắp xếp theo hạn chót, heap để bỏ việc tốn thời gian nhất, tham lam khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Array, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue), Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p1847"></a>1847. Closest Room
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-room/) · [Lời giải 4 ngôn ngữ](../../hard/1847-closest-room/)
+
+### Bài toán hỏi gì
+
+Mỗi phòng có một mã số riêng và một diện tích. Mỗi truy vấn cho một mã phòng mong muốn và một diện tích tối thiểu; cần trả về mã của phòng **đủ rộng** có mã **gần nhất** với mã mong muốn (hòa thì lấy mã nhỏ hơn), hoặc -1 nếu không phòng nào đủ rộng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, quét mọi phòng: O(n·k), tới 10⁵ × 10⁴ = 10⁹ phép tính. Quá chậm.
+- Mỗi truy vấn có **hai điều kiện** cùng lúc: diện tích (lọc) và mã (tìm gần nhất). Xử lý cả hai trong một cấu trúc là khó. Mẹo là **loại bỏ một chiều bằng cách sắp xếp**.
+- **Câu hỏi then chốt:** nếu trả lời truy vấn theo diện tích tối thiểu **giảm dần**, tập phòng đủ rộng thay đổi thế nào? Nó chỉ **lớn lên**, không bao giờ mất phòng. Đây là kỹ thuật **truy vấn ngoại tuyến (offline)**: ta được phép trả lời theo thứ tự mình chọn, rồi ghi đáp án về đúng chỗ.
+- Còn lại một bài con: duy trì một tập mã phòng chỉ thêm vào, và hỏi "phần tử gần `preferred` nhất". Câu trả lời luôn là **phần tử lớn nhất ≤ preferred** hoặc **phần tử nhỏ nhất > preferred**. Đó là việc của một **tập có thứ tự** (cây cân bằng, `SortedSet`...).
+- Để cả bốn ngôn ngữ dùng chung một thuật toán (JS/TS không có tập có thứ tự sẵn), ta dùng **cây Fenwick** trên danh sách mã đã sắp xếp: đánh dấu 1 ở hạng của mỗi phòng được mở. Số phòng mở có mã ≤ `preferred` là một tổng tiền tố `c`; phòng thứ `c` và thứ `c + 1` (tìm bằng "nhảy nhị phân" trên cây Fenwick) chính là hai ứng viên dưới và trên.
+
+### Kiến thức cần có trước
+
+- Sắp xếp kèm chỉ số gốc (để trả lời ngoại tuyến).
+- Tìm kiếm nhị phân cận trên (`bisect_right`).
+- Cây Fenwick (Binary Indexed Tree): cập nhật điểm, tổng tiền tố, tìm phần tử thứ k.
+- Hoặc tập có thứ tự (`SortedSet` trong C#, `SortedList` trong Python).
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý tổng thể:
+
+```mermaid
+flowchart TD
+    A["Sắp phòng theo diện tích giảm dần"] --> C["Lấy truy vấn tiếp theo<br/>theo minSize giảm dần"]
+    B["Sắp truy vấn theo minSize giảm dần"] --> C
+    C --> D["Mở mọi phòng có diện tích ≥ minSize<br/>(thêm mã vào Fenwick)"]
+    D --> E["c = số phòng mở có mã ≤ preferred"]
+    E --> F{"Có phòng mở?"}
+    F -- "Không" --> N(["-1"])
+    F -- "Có" --> G["Ứng viên dưới: phòng thứ c<br/>Ứng viên trên: phòng thứ c + 1"]
+    G --> H(["Chọn mã gần hơn, hòa lấy mã dưới"])
+```
+
+Ví dụ phòng `(1,4) (2,3) (3,5) (4,1) (5,2)`, truy vấn `(2,3) (2,4) (2,5)`:
+
+```mermaid
+flowchart LR
+    Q1["minSize 5: mở phòng 3<br/>gần 2 nhất: 3"] --> Q2["minSize 4: mở thêm phòng 1<br/>1 và 3 cách đều 2: lấy 1"]
+    Q2 --> Q3["minSize 3: mở thêm phòng 2<br/>trùng mã: 2"]
+    Q3 --> R(["Đáp án theo thứ tự gốc: 2, 1, 3"])
+```
+
+### Các bước giải
+
+1. Sắp xếp mọi mã phòng, ánh xạ mỗi mã sang hạng (1-based). Tạo cây Fenwick rỗng.
+2. Sắp phòng theo diện tích giảm dần; sắp chỉ số truy vấn theo diện tích tối thiểu giảm dần.
+3. Với mỗi truy vấn: mở mọi phòng có diện tích ≥ diện tích tối thiểu (cộng 1 tại hạng của nó).
+4. Nếu chưa có phòng nào mở, đáp án -1.
+5. Tìm `c` = tổng tiền tố đến vị trí `bisect_right(ids, preferred)`.
+6. Nếu `c > 0`, ứng viên dưới là phòng mở thứ `c`; nếu `c` nhỏ hơn số phòng đã mở, ứng viên trên là phòng thứ `c + 1`. Chọn phòng gần hơn, hòa thì lấy ứng viên dưới.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + k) log n + k log k): sắp xếp, mỗi lần thêm và mỗi lần hỏi đều O(log n).
+- **Bộ nhớ:** O(n + k).
+
+### Sau bài này bạn nên biết
+
+- **Truy vấn ngoại tuyến:** khi truy vấn có điều kiện ngưỡng, sắp xếp truy vấn theo ngưỡng để tập dữ liệu chỉ thêm (hoặc chỉ bớt) một chiều.
+- "Gần nhất trong một tập" luôn quy về **tiền nhiệm và kế nhiệm**: hai ứng viên là đủ.
+- Cây Fenwick trên **hạng** (sau khi nén tọa độ) có thể thay cho tập có thứ tự khi ngôn ngữ không có sẵn.
+- Cẩn thận quy tắc hòa: ứng viên dưới thắng khi khoảng cách bằng nhau.
+
+### Bài nâng cao gợi ý
+
+- [1851. Minimum Interval to Include Each Query](#p1851): truy vấn ngoại tuyến sắp theo giá trị, kết hợp với heap.
+- [1707. Maximum XOR With an Element From Array](16-cay-tien-to-trie.md#p1707): sắp truy vấn theo ngưỡng, thêm dần phần tử vào trie.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): cây Fenwick trên tọa độ đã nén.
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220): tìm phần tử gần nhất trong một tập có thứ tự trượt.
+
+### Bài liên quan (cùng tag)
+
+- [1818. Minimum Absolute Sum Difference](08-tim-kiem-nhi-phan.md#p1818) (Array, Binary Search, Ordered Set, Sorting)
+- [218. The Skyline Problem](#p0218) (Array, Ordered Set, Sorting)
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set)
+
+---
+
+## <a id="p1851"></a>1851. Minimum Interval to Include Each Query
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sweep Line, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-interval-to-include-each-query/) · [Lời giải 4 ngôn ngữ](../../hard/1851-minimum-interval-to-include-each-query/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách đoạn đóng `[left, right]` (độ dài tính là `right - left + 1`) và các điểm truy vấn. Với mỗi điểm, tìm độ dài của **đoạn ngắn nhất chứa điểm đó**, hoặc -1 nếu không đoạn nào chứa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, quét mọi đoạn: O(n·k), tới 10¹⁰ phép tính. Không chạy được.
+- **Đổi góc nhìn sang quét (sweep line):** nếu xử lý các điểm truy vấn theo thứ tự **tăng dần**, mỗi đoạn có "vòng đời" rõ ràng: nó trở thành ứng viên khi điểm quét vượt qua `left`, và **vĩnh viễn** hết là ứng viên khi điểm quét vượt qua `right`.
+- Như vậy tập ứng viên chỉ thay đổi theo hai sự kiện: **thêm** (theo `left` tăng dần) và **loại** (theo `right`). Ta cần lấy ứng viên **nhỏ nhất theo độ dài** ở mỗi truy vấn: đó là việc của **min-heap**.
+- **Mẹo xóa lười (lazy deletion):** heap không xóa được phần tử ở giữa. Nhưng ta không cần xóa ngay: chỉ khi một đoạn đã hết hạn **nằm ở đỉnh heap** thì nó mới gây sai, lúc đó mới bỏ nó đi. Đoạn hết hạn nằm sâu bên dưới vô hại, sẽ bị bỏ khi nổi lên.
+- Vì sao bỏ đi là an toàn? Truy vấn sau còn lớn hơn, nên đoạn đã kết thúc trước điểm hiện tại cũng không chứa được các điểm sau.
+
+### Kiến thức cần có trước
+
+- Sắp xếp kèm chỉ số gốc, trả lời truy vấn ngoại tuyến.
+- Hàng đợi ưu tiên (min-heap): thêm, xem đỉnh, lấy đỉnh trong O(log n).
+- Ý tưởng quét đường thẳng trên các đoạn, ví dụ [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý một truy vấn `x`:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn x (theo thứ tự tăng)"] --> A["Đẩy mọi đoạn có left ≤ x<br/>vào heap dạng (độ dài, right)"]
+    A --> B{"Đỉnh heap có right < x?"}
+    B -- "Có" --> P["Bỏ đỉnh"] --> B
+    B -- "Không" --> C{"Heap rỗng?"}
+    C -- "Có" --> N(["Đáp án -1"])
+    C -- "Không" --> Y(["Đáp án = độ dài ở đỉnh"])
+```
+
+Ví dụ đoạn `[1,4] [2,4] [3,6] [4,4]`, truy vấn `2, 3, 4, 5`:
+
+```mermaid
+flowchart LR
+    X2["x = 2: thêm [1,4] dài 4, [2,4] dài 3<br/>đỉnh 3"] --> X3["x = 3: thêm [3,6] dài 4<br/>đỉnh 3"]
+    X3 --> X4["x = 4: thêm [4,4] dài 1<br/>đỉnh 1"]
+    X4 --> X5["x = 5: bỏ các đoạn hết hạn<br/>khi chúng lên đỉnh, đỉnh [3,6] dài 4"]
+    X5 --> R(["3, 3, 1, 4"])
+```
+
+### Các bước giải
+
+1. Sắp các đoạn theo `left`; sắp chỉ số truy vấn theo giá trị.
+2. Với mỗi truy vấn `x` theo thứ tự tăng:
+   - Đẩy mọi đoạn có `left ≤ x` vào heap với khóa là độ dài, kèm `right`.
+   - Lấy bỏ đỉnh heap chừng nào `right < x`.
+   - Nếu heap còn phần tử, đáp án là độ dài ở đỉnh; ngược lại -1.
+3. Ghi đáp án vào đúng chỉ số gốc của truy vấn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + k log k): mỗi đoạn vào và ra heap tối đa một lần, cộng chi phí sắp xếp.
+- **Bộ nhớ:** O(n + k) cho heap và mảng thứ tự.
+
+### Sau bài này bạn nên biết
+
+- **Quét + heap** là bộ đôi kinh điển cho câu hỏi "trong các đối tượng đang hoạt động tại điểm x, cái nào tốt nhất".
+- **Xóa lười** giúp heap xử lý được phần tử hết hạn mà không cần thao tác xóa tùy ý.
+- Truy vấn ngoại tuyến: sắp truy vấn để tập ứng viên thay đổi đơn điệu, rồi ghi đáp án về vị trí gốc. Nhớ xử lý truy vấn trùng giá trị.
+- Độ dài đoạn đóng là `right - left + 1`, đừng quên `+ 1`.
+
+### Bài nâng cao gợi ý
+
+- [1847. Closest Room](#p1847): cũng sắp truy vấn ngoại tuyến, nhưng dùng tập có thứ tự thay cho heap.
+- [1834. Single-Threaded CPU](#p1834): sắp theo thời điểm bắt đầu, chọn việc ngắn nhất bằng heap.
+- [2251. Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/): đếm số đoạn chứa mỗi điểm, quét hoặc tìm nhị phân.
+- [218. The Skyline Problem](#p0218): quét đường thẳng với heap và xóa lười ở mức khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue), Sorting, Sweep Line)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [1268. Search Suggestions System](16-cay-tien-to-trie.md#p1268) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [1337. The K Weakest Rows in a Matrix](#p1337) (Array, Binary Search, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p1882"></a>1882. Process Tasks Using Servers
+
+**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/process-tasks-using-servers/) · [Lời giải 4 ngôn ngữ](../../medium/1882-process-tasks-using-servers/)
+
+### Bài toán hỏi gì
+
+Có một dãy máy chủ, mỗi máy có trọng số, và một dãy công việc: công việc `j` xuất hiện ở giây `j` và chạy trong một số giây cho trước. Công việc đang chờ được xử lý theo thứ tự đến, mỗi công việc giao cho máy rảnh có trọng số nhỏ nhất (hoà thì chỉ số nhỏ nhất). Trả về máy nhận từng công việc.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng giây, mỗi lần cần máy thì quét toàn bộ danh sách máy để tìm máy rảnh tốt nhất: O(m · n) cho phép chọn, chưa kể thời gian có thể kéo tới hàng tỉ giây nếu đếm từng giây. Quá chậm.
+- **Câu hỏi 1:** ta lặp đi lặp lại thao tác nào? "Lấy máy rảnh nhỏ nhất theo (trọng số, chỉ số)" và "máy nào được rảnh sớm nhất". Cả hai đều là "lấy phần tử nhỏ nhất" trong một tập thay đổi liên tục, dấu hiệu kinh điển của **hàng đợi ưu tiên (heap)**.
+- Vậy dùng **hai heap**: `free` sắp theo `(trọng số, chỉ số)`, `busy` sắp theo thời điểm rảnh.
+- **Câu hỏi 2:** có cần mô phỏng từng giây không? Không. Chỉ có hai loại sự kiện: công việc đến (giây `j`) và máy được giải phóng. Khi không còn máy rảnh, **nhảy thẳng** thời gian tới lúc máy sớm nhất được giải phóng.
+- **Bẫy:** trước khi chọn máy, phải đưa **mọi** máy có thời điểm rảnh `≤ t` về `free`, không chỉ một máy. Một máy nhẹ vừa rảnh đúng lúc `t` phải thắng một máy nặng đã rảnh từ trước.
+- Vì công việc luôn được xử lý theo thứ tự và thời gian `t` chỉ tăng, ta không cần hàng đợi công việc riêng: công việc `j` bắt đầu ở `t = max(t, j)` hoặc muộn hơn nếu phải chờ.
+
+### Kiến thức cần có trước
+
+- Heap / hàng đợi ưu tiên: `heapq` (Python), `PriorityQueue` (C#); JS/TS phải tự viết heap nhị phân.
+- So sánh bộ (tuple) theo thứ tự từ điển để phá hoà.
+- Mô phỏng hướng sự kiện: nhảy thời gian thay vì đếm từng đơn vị.
+
+### Ý tưởng và sơ đồ
+
+Mỗi công việc đi qua các bước sau:
+
+```mermaid
+flowchart TD
+    A["Công việc j, thời lượng d"] --> B["t = max(t, j)"]
+    B --> C{"free rỗng?"}
+    C -- "Có" --> D["t = thời điểm rảnh sớm nhất trong busy"]
+    C -- "Không" --> E["Đưa mọi máy busy có thời điểm ≤ t về free"]
+    D --> E
+    E --> F["Lấy máy tốt nhất (trọng số, chỉ số) từ free"]
+    F --> G["Ghi kết quả, đẩy máy vào busy với thời điểm t + d"]
+```
+
+Ví dụ `servers = [3, 3, 2]`, `tasks = [1, 2, 3, 2, 1, 2]`:
+
+```mermaid
+flowchart LR
+    T0["t=0: free 2,0,1<br/>chọn máy 2, rảnh lúc 1"] --> T1["t=1: máy 2 rảnh lại<br/>chọn máy 2, rảnh lúc 3"]
+    T1 --> T2["t=2: chọn máy 0<br/>rảnh lúc 5"]
+    T2 --> T3["t=3: máy 2 rảnh lại<br/>chọn máy 2, rảnh lúc 5"]
+    T3 --> T4["t=4: chỉ còn máy 1<br/>chọn máy 1, rảnh lúc 5"]
+    T4 --> T5["t=5: cả ba rảnh<br/>chọn máy 2"]
+    T5 --> R(["[2, 2, 0, 2, 1, 2]"])
+```
+
+### Các bước giải
+
+1. Đưa mọi máy vào `free` dưới dạng `(trọng số, chỉ số)`; `busy` rỗng; `t = 0`.
+2. Với công việc `j` thời lượng `d`:
+   1. `t = max(t, j)`; nếu `free` rỗng thì `t = max(t, đỉnh busy)`.
+   2. Lấy khỏi `busy` mọi máy có thời điểm rảnh `≤ t`, đẩy vào `free`.
+   3. Lấy máy tốt nhất khỏi `free`, ghi lại, đẩy vào `busy` với thời điểm `t + d`.
+3. Trả về danh sách máy đã ghi.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log n): mỗi máy vào/ra heap một lần cho mỗi công việc nó nhận.
+- **Bộ nhớ:** O(n + m) cho hai heap và mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **hai heap "rảnh / bận"**: rất hay gặp trong bài lập lịch tài nguyên (phòng họp, ghế, CPU).
+- **Nhảy thời gian** tới sự kiện kế tiếp thay vì đếm từng giây.
+- Giải phóng **tất cả** tài nguyên đã rảnh trước khi chọn, nếu không quy tắc phá hoà sẽ sai.
+- Thời điểm có thể vượt 2³¹ (2·10⁵ công việc, mỗi việc tới 2·10⁵ giây): dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [1834. Single-Threaded CPU](#p1834): một CPU, chọn công việc ngắn nhất trong số đã đến, cũng dùng heap và nhảy thời gian.
+- [1942. The Number of the Smallest Unoccupied Chair](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/): hai heap ghế trống / ghế đang dùng, rất giống bài này.
+- [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): lập lịch phòng họp có trì hoãn, phiên bản khó hơn của mẫu hai heap.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Array, Heap (Priority Queue))
+- [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue))
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Heap (Priority Queue))
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue))
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue))
+- [373. Find K Pairs with Smallest Sums](#p0373) (Array, Heap (Priority Queue))

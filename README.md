@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 336 |
-| Medium | 741 |
-| Hard | 303 |
-| **Total** | **1380** |
+| Easy | 354 |
+| Medium | 780 |
+| Hard | 322 |
+| **Total** | **1456** |
 
-Covered so far: problems 1 to 1800. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 1900. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -1420,6 +1420,82 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1798 | [Maximum Number of Consecutive Values You Can Make](medium/1798-maximum-number-of-consecutive-values-you-can-make/solution.md) | Medium | Array, Greedy, Sorting | Sort and grow the reachable prefix |
 | 1799 | [Maximize Score After N Operations](hard/1799-maximize-score-after-n-operations/solution.md) | Hard | Array, Math, Dynamic Programming, Backtracking, Bit Manipulation, Number Theory, Bitmask | Bitmask DP over used elements |
 | 1800 | [Maximum Ascending Subarray Sum](easy/1800-maximum-ascending-subarray-sum/solution.md) | Easy | Array | One pass, reset the running sum on a non-increase |
+| 1801 | [Number of Orders in the Backlog](medium/1801-number-of-orders-in-the-backlog/solution.md) | Medium | Array, Heap (Priority Queue), Simulation | Order book with a max-heap of buys and a min-heap of sells |
+| 1802 | [Maximum Value at a Given Index in a Bounded Array](medium/1802-maximum-value-at-a-given-index-in-a-bounded-array/solution.md) | Medium | Math, Binary Search, Greedy | Binary search on the answer with arithmetic-series sums |
+| 1803 | [Count Pairs With XOR in a Range](hard/1803-count-pairs-with-xor-in-a-range/solution.md) | Hard | Array, Bit Manipulation, Trie | Binary trie counting pairs with XOR below a limit |
+| 1805 | [Number of Different Integers in a String](easy/1805-number-of-different-integers-in-a-string/solution.md) | Easy | Hash Table, String | Split on letters, strip leading zeros, hash set |
+| 1806 | [Minimum Number of Operations to Reinitialize a Permutation](medium/1806-minimum-number-of-operations-to-reinitialize-a-permutation/solution.md) | Medium | Array, Math, Simulation | Track one index through the inverse permutation |
+| 1807 | [Evaluate the Bracket Pairs of a String](medium/1807-evaluate-the-bracket-pairs-of-a-string/solution.md) | Medium | Array, Hash Table, String | Single scan with a hash map for bracket keys |
+| 1808 | [Maximize Number of Nice Divisors](hard/1808-maximize-number-of-nice-divisors/solution.md) | Hard | Math, Recursion, Number Theory | Integer break into threes with fast modular power |
+| 1812 | [Determine Color of a Chessboard Square](easy/1812-determine-color-of-a-chessboard-square/solution.md) | Easy | Math, String | Parity of file plus rank |
+| 1813 | [Sentence Similarity III](medium/1813-sentence-similarity-iii/solution.md) | Medium | Array, Two Pointers, String | Common prefix and suffix of word lists |
+| 1814 | [Count Nice Pairs in an Array](medium/1814-count-nice-pairs-in-an-array/solution.md) | Medium | Array, Hash Table, Math, Counting | Hash map counting of x - rev(x) |
+| 1815 | [Maximum Number of Groups Getting Fresh Donuts](hard/1815-maximum-number-of-groups-getting-fresh-donuts/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Memoization, Bitmask | Remainder counts, greedy pairing, memoized search |
+| 1816 | [Truncate Sentence](easy/1816-truncate-sentence/solution.md) | Easy | Array, String | Count spaces until the k-th one |
+| 1817 | [Finding the Users Active Minutes](medium/1817-finding-the-users-active-minutes/solution.md) | Medium | Array, Hash Table | Hash map of sets, then count by set size |
+| 1818 | [Minimum Absolute Sum Difference](medium/1818-minimum-absolute-sum-difference/solution.md) | Medium | Array, Binary Search, Sorting, Ordered Set | Sorted copy and binary search for the best single replacement |
+| 1819 | [Number of Different Subsequences GCDs](hard/1819-number-of-different-subsequences-gcds/solution.md) | Hard | Array, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor | Enumerate each candidate gcd over its multiples (harmonic sum) |
+| 1822 | [Sign of the Product of an Array](easy/1822-sign-of-the-product-of-an-array/solution.md) | Easy | Array, Math | Track the sign only, never the product |
+| 1823 | [Find the Winner of the Circular Game](medium/1823-find-the-winner-of-the-circular-game/solution.md) | Medium | Array, Math, Recursion, Queue, Simulation | Josephus recurrence, iterative |
+| 1824 | [Minimum Sideway Jumps](medium/1824-minimum-sideway-jumps/solution.md) | Medium | Array, Dynamic Programming, Greedy | Rolling DP over three lanes |
+| 1825 | [Finding MK Average](hard/1825-finding-mk-average/solution.md) | Hard | Design, Queue, Heap (Priority Queue), Data Stream, Ordered Set, Treap | Sliding window with Fenwick trees of counts and sums over values |
+| 1827 | [Minimum Operations to Make the Array Increasing](easy/1827-minimum-operations-to-make-the-array-increasing/solution.md) | Easy | Array, Greedy | Greedy: raise each element to just above its predecessor |
+| 1828 | [Queries on Number of Points Inside a Circle](medium/1828-queries-on-number-of-points-inside-a-circle/solution.md) | Medium | Array, Math, Geometry | Squared-distance check per query |
+| 1829 | [Maximum XOR for Each Query](medium/1829-maximum-xor-for-each-query/solution.md) | Medium | Array, Bit Manipulation, Prefix Sum | Running XOR with a bit mask |
+| 1830 | [Minimum Number of Operations to Make String Sorted](hard/1830-minimum-number-of-operations-to-make-string-sorted/solution.md) | Hard | Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem | Permutation rank with multiset counting |
+| 1832 | [Check if the Sentence Is Pangram](easy/1832-check-if-the-sentence-is-pangram/solution.md) | Easy | Hash Table, String | 26-bit letter mask |
+| 1833 | [Maximum Ice Cream Bars](medium/1833-maximum-ice-cream-bars/solution.md) | Medium | Array, Greedy, Sorting, Counting Sort | Greedy cheapest-first with counting sort |
+| 1834 | [Single-Threaded CPU](medium/1834-single-threaded-cpu/solution.md) | Medium | Array, Sorting, Heap (Priority Queue) | Event simulation with a min-heap |
+| 1835 | [Find XOR Sum of All Pairs Bitwise AND](hard/1835-find-xor-sum-of-all-pairs-bitwise-and/solution.md) | Hard | Array, Math, Bit Manipulation | AND distributes over XOR |
+| 1837 | [Sum of Digits in Base K](easy/1837-sum-of-digits-in-base-k/solution.md) | Easy | Math | Repeated division by the base |
+| 1838 | [Frequency of the Most Frequent Element](medium/1838-frequency-of-the-most-frequent-element/solution.md) | Medium | Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum | Sort and sliding window on raise cost |
+| 1839 | [Longest Substring Of All Vowels in Order](medium/1839-longest-substring-of-all-vowels-in-order/solution.md) | Medium | String, Sliding Window | One pass over non-decreasing runs, counting vowel kinds |
+| 1840 | [Maximum Building Height](hard/1840-maximum-building-height/solution.md) | Hard | Array, Math, Sorting | Sort limits, propagate them left and right, then peak between neighbours |
+| 1844 | [Replace All Digits with Characters](easy/1844-replace-all-digits-with-characters/solution.md) | Easy | String | Simulation: shift the previous letter by the digit |
+| 1845 | [Seat Reservation Manager](medium/1845-seat-reservation-manager/solution.md) | Medium | Design, Heap (Priority Queue) | Min-heap of returned seats plus a counter for untouched ones |
+| 1846 | [Maximum Element After Decreasing and Rearranging](medium/1846-maximum-element-after-decreasing-and-rearranging/solution.md) | Medium | Array, Greedy, Sorting | Sort, then greedily climb by at most one per element |
+| 1847 | [Closest Room](hard/1847-closest-room/solution.md) | Hard | Array, Binary Search, Sorting, Ordered Set | Offline queries by size descending; Fenwick tree as an ordered set of room ids |
+| 1848 | [Minimum Distance to the Target Element](easy/1848-minimum-distance-to-the-target-element/solution.md) | Easy | Array | Expand outwards from start until the target is hit |
+| 1849 | [Splitting a String Into Descending Consecutive Values](medium/1849-splitting-a-string-into-descending-consecutive-values/solution.md) | Medium | String, Backtracking, Enumeration | Try every first piece, then backtrack with the next value forced |
+| 1850 | [Minimum Adjacent Swaps to Reach the Kth Smallest Number](medium/1850-minimum-adjacent-swaps-to-reach-the-kth-smallest-number/solution.md) | Medium | Two Pointers, String, Greedy | Next permutation k times, then greedy bubbling of the nearest matching digit |
+| 1851 | [Minimum Interval to Include Each Query](hard/1851-minimum-interval-to-include-each-query/solution.md) | Hard | Array, Binary Search, Sweep Line, Sorting, Heap (Priority Queue) | Offline sweep over sorted queries with a min-heap of interval sizes |
+| 1854 | [Maximum Population Year](easy/1854-maximum-population-year/solution.md) | Easy | Array, Counting, Prefix Sum | Difference array over years |
+| 1855 | [Maximum Distance Between a Pair of Values](medium/1855-maximum-distance-between-a-pair-of-values/solution.md) | Medium | Array, Two Pointers, Binary Search | Two pointers |
+| 1856 | [Maximum Subarray Min-Product](medium/1856-maximum-subarray-min-product/solution.md) | Medium | Array, Stack, Monotonic Stack, Prefix Sum, Cartesian Tree | Monotonic stack with prefix sums |
+| 1857 | [Largest Color Value in a Directed Graph](hard/1857-largest-color-value-in-a-directed-graph/solution.md) | Hard | Hash Table, String, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Counting, Directed Acyclic Graph | Topological sort with per-color DP |
+| 1859 | [Sorting the Sentence](easy/1859-sorting-the-sentence/solution.md) | Easy | String, Sorting, Bubble Sort | Place words by their index digit |
+| 1860 | [Incremental Memory Leak](medium/1860-incremental-memory-leak/solution.md) | Medium | Math, Simulation | Simulation |
+| 1861 | [Rotating the Box](medium/1861-rotating-the-box/solution.md) | Medium | Array, Two Pointers, Matrix | Per-row gravity scan while rotating |
+| 1862 | [Sum of Floored Pairs](hard/1862-sum-of-floored-pairs/solution.md) | Hard | Array, Math, Binary Search, Counting, Enumeration, Prefix Sum | Counting with prefix sums over multiples |
+| 1863 | [Sum of All Subset XOR Totals](easy/1863-sum-of-all-subset-xor-totals/solution.md) | Easy | Array, Math, Backtracking, Bit Manipulation, Combinatorics, Enumeration | Bitwise OR times 2^(n-1) |
+| 1864 | [Minimum Number of Swaps to Make the Binary String Alternating](medium/1864-minimum-number-of-swaps-to-make-the-binary-string-alternating/solution.md) | Medium | String, Greedy | Count mismatches against both alternating patterns |
+| 1865 | [Finding Pairs With a Certain Sum](medium/1865-finding-pairs-with-a-certain-sum/solution.md) | Medium | Array, Hash Table, Design | Hash map of the long array's values, scan the short array |
+| 1866 | [Number of Ways to Rearrange Sticks With K Sticks Visible](hard/1866-number-of-ways-to-rearrange-sticks-with-k-sticks-visible/solution.md) | Hard | Math, Dynamic Programming, Combinatorics | DP placing the shortest stick last (Stirling numbers of the first kind) |
+| 1869 | [Longer Contiguous Segments of Ones than Zeros](easy/1869-longer-contiguous-segments-of-ones-than-zeros/solution.md) | Easy | String | One pass tracking the current run length |
+| 1870 | [Minimum Speed to Arrive on Time](medium/1870-minimum-speed-to-arrive-on-time/solution.md) | Medium | Array, Binary Search | Binary search on the answer |
+| 1871 | [Jump Game VII](medium/1871-jump-game-vii/solution.md) | Medium | String, Dynamic Programming, Sliding Window, Prefix Sum | Reachability DP with a sliding-window count |
+| 1872 | [Stone Game VIII](hard/1872-stone-game-viii/solution.md) | Hard | Array, Math, Dynamic Programming, Minimax, Prefix Sum, Game Theory, Zero-Sum Game | Minimax DP over prefix sums, suffix maximum |
+| 1876 | [Substrings of Size Three with Distinct Characters](easy/1876-substrings-of-size-three-with-distinct-characters/solution.md) | Easy | Hash Table, String, Sliding Window, Counting | Fixed-size sliding window |
+| 1877 | [Minimize Maximum Pair Sum in Array](medium/1877-minimize-maximum-pair-sum-in-array/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting | Sort, then pair smallest with largest (two pointers) |
+| 1878 | [Get Biggest Three Rhombus Sums in a Grid](medium/1878-get-biggest-three-rhombus-sums-in-a-grid/solution.md) | Medium | Array, Math, Sorting, Heap (Priority Queue), Matrix, Prefix Sum | Enumerate every rhombus, keep the top three distinct sums |
+| 1879 | [Minimum XOR Sum of Two Arrays](hard/1879-minimum-xor-sum-of-two-arrays/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Bitmask, Hungarian Algorithm, Bipartite Graph, Successive Shortest Path Algorithm | Bitmask DP over the used elements of the second array |
+| 1880 | [Check if Word Equals Summation of Two Words](easy/1880-check-if-word-equals-summation-of-two-words/solution.md) | Easy | String | Read each word as a base-10 number (Horner's rule) |
+| 1881 | [Maximum Value after Insertion](medium/1881-maximum-value-after-insertion/solution.md) | Medium | String, Greedy | Greedy: insert at the first digit the new digit beats |
+| 1882 | [Process Tasks Using Servers](medium/1882-process-tasks-using-servers/solution.md) | Medium | Array, Heap (Priority Queue) | Two heaps (free and busy servers) with a time jump |
+| 1883 | [Minimum Skips to Arrive at Meeting On Time](hard/1883-minimum-skips-to-arrive-at-meeting-on-time/solution.md) | Hard | Array, Dynamic Programming | DP on (roads done, skips used) with integer-scaled time |
+| 1884 | [Egg Drop With 2 Eggs and N Floors](medium/1884-egg-drop-with-2-eggs-and-n-floors/solution.md) | Medium | Math, Dynamic Programming | Reverse question: floors covered by k drops is k(k+1)/2 |
+| 1886 | [Determine Whether Matrix Can Be Obtained By Rotation](easy/1886-determine-whether-matrix-can-be-obtained-by-rotation/solution.md) | Easy | Array, Matrix | Compare all four rotations through index formulas in one pass |
+| 1887 | [Reduction Operations to Make the Array Elements Equal](medium/1887-reduction-operations-to-make-the-array-elements-equal/solution.md) | Medium | Array, Sorting | Sort, then count distinct values below each element |
+| 1888 | [Minimum Number of Flips to Make the Binary String Alternating](medium/1888-minimum-number-of-flips-to-make-the-binary-string-alternating/solution.md) | Medium | String, Dynamic Programming, Sliding Window | Sliding window of length n over s + s |
+| 1889 | [Minimum Space Wasted From Packaging](hard/1889-minimum-space-wasted-from-packaging/solution.md) | Hard | Array, Binary Search, Sorting, Prefix Sum | Sort and binary-search package ranges per box size |
+| 1893 | [Check if All the Integers in a Range Are Covered](easy/1893-check-if-all-the-integers-in-a-range-are-covered/solution.md) | Easy | Array, Hash Table, Prefix Sum | Difference array with a running prefix sum |
+| 1894 | [Find the Student that Will Replace the Chalk](medium/1894-find-the-student-that-will-replace-the-chalk/solution.md) | Medium | Array, Binary Search, Simulation, Prefix Sum | Skip full rounds with modulo, then one scan |
+| 1895 | [Largest Magic Square](medium/1895-largest-magic-square/solution.md) | Medium | Array, Matrix, Prefix Sum | Row and column prefix sums, sizes tried largest first |
+| 1896 | [Minimum Cost to Change the Final Value of Expression](hard/1896-minimum-cost-to-change-the-final-value-of-expression/solution.md) | Hard | Math, String, Dynamic Programming, Stack | Stack evaluation of (value, flip cost) pairs |
+| 1897 | [Redistribute Characters to Make All Strings Equal](easy/1897-redistribute-characters-to-make-all-strings-equal/solution.md) | Easy | Hash Table, String, Counting | Count letters, check divisibility by the word count |
+| 1898 | [Maximum Number of Removable Characters](medium/1898-maximum-number-of-removable-characters/solution.md) | Medium | Array, Two Pointers, String, Binary Search | Binary search on the answer with a two-pointer subsequence check |
+| 1899 | [Merge Triplets to Form Target Triplet](medium/1899-merge-triplets-to-form-target-triplet/solution.md) | Medium | Array, Greedy | Greedy: keep only triplets bounded by the target |
+| 1900 | [The Earliest and Latest Rounds Where Players Compete](hard/1900-the-earliest-and-latest-rounds-where-players-compete/solution.md) | Hard | Dynamic Programming, Memoization | Memoized DP on (players left, two positions), enumerating match outcomes |
 
 ## Skipped
 
@@ -1845,3 +1921,27 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1789 | [Primary Department for Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) | Easy | SQL only (no Python/JS/TS/C# version) |
 | 1794 | [Count Pairs of Equal Substrings With Minimum Difference](https://leetcode.com/problems/count-pairs-of-equal-substrings-with-minimum-difference/) | Medium | Premium only |
 | 1795 | [Rearrange Products Table](https://leetcode.com/problems/rearrange-products-table/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1804 | [Implement Trie II (Prefix Tree)](https://leetcode.com/problems/implement-trie-ii-prefix-tree/) | Medium | Premium only |
+| 1809 | [Ad-Free Sessions](https://leetcode.com/problems/ad-free-sessions/) | Easy | Premium only |
+| 1810 | [Minimum Path Cost in a Hidden Grid](https://leetcode.com/problems/minimum-path-cost-in-a-hidden-grid/) | Medium | Premium only |
+| 1811 | [Find Interview Candidates](https://leetcode.com/problems/find-interview-candidates/) | Medium | Premium only |
+| 1820 | [Maximum Number of Accepted Invitations](https://leetcode.com/problems/maximum-number-of-accepted-invitations/) | Medium | Premium only |
+| 1821 | [Find Customers With Positive Revenue this Year](https://leetcode.com/problems/find-customers-with-positive-revenue-this-year/) | Easy | Premium only |
+| 1826 | [Faulty Sensor](https://leetcode.com/problems/faulty-sensor/) | Easy | Premium only |
+| 1831 | [Maximum Transaction Each Day](https://leetcode.com/problems/maximum-transaction-each-day/) | Medium | Premium only |
+| 1836 | [Remove Duplicates From an Unsorted Linked List](https://leetcode.com/problems/remove-duplicates-from-an-unsorted-linked-list/) | Medium | Premium only |
+| 1841 | [League Statistics](https://leetcode.com/problems/league-statistics/) | Medium | Premium only |
+| 1842 | [Next Palindrome Using Same Digits](https://leetcode.com/problems/next-palindrome-using-same-digits/) | Hard | Premium only |
+| 1843 | [Suspicious Bank Accounts](https://leetcode.com/problems/suspicious-bank-accounts/) | Medium | Premium only |
+| 1852 | [Distinct Numbers in Each Subarray](https://leetcode.com/problems/distinct-numbers-in-each-subarray/) | Medium | Premium only |
+| 1853 | [Convert Date Format](https://leetcode.com/problems/convert-date-format/) | Easy | Premium only |
+| 1858 | [Longest Word With All Prefixes](https://leetcode.com/problems/longest-word-with-all-prefixes/) | Medium | Premium only |
+| 1867 | [Orders With Maximum Quantity Above Average](https://leetcode.com/problems/orders-with-maximum-quantity-above-average/) | Medium | Premium only |
+| 1868 | [Product of Two Run-Length Encoded Arrays](https://leetcode.com/problems/product-of-two-run-length-encoded-arrays/) | Medium | Premium only |
+| 1873 | [Calculate Special Bonus](https://leetcode.com/problems/calculate-special-bonus/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1874 | [Minimize Product Sum of Two Arrays](https://leetcode.com/problems/minimize-product-sum-of-two-arrays/) | Medium | Premium only |
+| 1875 | [Group Employees of the Same Salary](https://leetcode.com/problems/group-employees-of-the-same-salary/) | Medium | Premium only |
+| 1885 | [Count Pairs in Two Arrays](https://leetcode.com/problems/count-pairs-in-two-arrays/) | Medium | Premium only |
+| 1890 | [The Latest Login in 2020](https://leetcode.com/problems/the-latest-login-in-2020/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1891 | [Cutting Ribbons](https://leetcode.com/problems/cutting-ribbons/) | Medium | Premium only |
+| 1892 | [Page Recommendations II](https://leetcode.com/problems/page-recommendations-ii/) | Hard | Premium only |

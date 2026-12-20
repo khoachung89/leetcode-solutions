@@ -115,6 +115,9 @@ flowchart TD
 | 1750 | [Minimum Length of String After Deleting Similar Ends](#p1750) | Trung bình | Two pointers trimming equal runs from both ends |
 | 1764 | [Form Array by Concatenating Subarrays of Another Array](#p1764) | Trung bình | Greedy earliest match of each group in order |
 | 1793 | [Maximum Score of a Good Subarray](#p1793) | Khó | Greedy two pointers expanding from k |
+| 1813 | [Sentence Similarity III](#p1813) | Trung bình | Common prefix and suffix of word lists |
+| 1855 | [Maximum Distance Between a Pair of Values](#p1855) | Trung bình | Two pointers |
+| 1877 | [Minimize Maximum Pair Sum in Array](#p1877) | Trung bình | Sort, then pair smallest with largest (two pointers) |
 
 ---
 
@@ -3063,8 +3066,8 @@ flowchart TD
 - [942. DI String Match](#p0942) (Greedy, String, Two Pointers)
 - [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
 - [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)
+- [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](05-toan-va-bit.md#p1850) (Greedy, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
-- [11. Container With Most Water](#p0011) (Greedy, Two Pointers)
 
 ---
 
@@ -3866,7 +3869,7 @@ flowchart LR
 
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048): xoay ma trận bằng chuyển vị rồi lật hàng.
 - [867. Transpose Matrix](12-ma-tran-khoang-mo-phong.md#p0867): một phép biến đổi ma trận cơ bản khác.
-- [1886. Determine Whether Matrix Can Be Obtained By Rotation](https://leetcode.com/problems/determine-whether-matrix-can-be-obtained-by-rotation/): kết hợp các phép xoay và so sánh ma trận.
+- [1886. Determine Whether Matrix Can Be Obtained By Rotation](05-toan-va-bit.md#p1886): kết hợp các phép xoay và so sánh ma trận.
 
 ### Bài liên quan (cùng tag)
 
@@ -5892,7 +5895,7 @@ Ngược lại với `s = "12345"`, `t = "12435"`: tới `t[2] = 4` (vị trí 3
 - [1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits](11-tham-lam.md#p1505): cũng đưa chữ số ra trước bằng đổi chỗ kề nhau, cần cây Fenwick để đếm chi phí.
 - [777. Swap Adjacent in LR String](#p0777): mỗi ký tự chỉ di chuyển theo một hướng, kiểm tra bằng bất biến vị trí.
 - [2337. Move Pieces to Obtain a String](https://leetcode.com/problems/move-pieces-to-obtain-a-string/): biến thể gần với bài trên, so khớp từng quân theo thứ tự.
-- [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](https://leetcode.com/problems/minimum-adjacent-swaps-to-reach-the-kth-smallest-number/): đếm số lần đổi chỗ kề nhau giữa hai chuỗi chữ số.
+- [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](05-toan-va-bit.md#p1850): đếm số lần đổi chỗ kề nhau giữa hai chuỗi chữ số.
 
 ### Bài liên quan (cùng tag)
 
@@ -6224,7 +6227,7 @@ flowchart LR
 
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): bài gốc "min × độ dài" không có ràng buộc chứa `k`, giải bằng ngăn xếp đơn điệu.
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085): đưa bài biểu đồ cột lên ma trận 0/1.
-- [1856. Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/): thay độ dài bằng tổng đoạn, cần thêm tổng tiền tố.
+- [1856. Maximum Subarray Min-Product](07-ngan-xep.md#p1856): thay độ dài bằng tổng đoạn, cần thêm tổng tiền tố.
 - [907. Sum of Subarray Minimums](07-ngan-xep.md#p0907): cùng kỹ thuật tìm phạm vi mà mỗi phần tử là min.
 
 ### Bài liên quan (cùng tag)
@@ -6235,3 +6238,255 @@ flowchart LR
 - [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Binary Search, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
 - [654. Maximum Binary Tree](13-cay-nhi-phan.md#p0654) (Array, Cartesian Tree, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1813"></a>1813. Sentence Similarity III
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/sentence-similarity-iii/) · [Lời giải 4 ngôn ngữ](../../medium/1813-sentence-similarity-iii/)
+
+### Bài toán hỏi gì
+
+Hai câu (các từ cách nhau một dấu cách) được gọi là tương tự nếu có thể chèn **một khối từ liên tiếp** (có thể rỗng) vào một câu để được câu kia. Xác định hai câu cho trước có tương tự không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí chèn và mọi độ dài khối chèn vào câu ngắn, so với câu dài: O(L²) hoặc tệ hơn.
+- **Đảo góc nhìn:** chèn một khối vào câu ngắn `a` để được câu dài `b` nghĩa là `b` = (một **tiền tố** của `a`) + (khối chèn) + (phần **hậu tố** còn lại của `a`). Nói cách khác, các từ của `a` phải khớp với **đầu** của `b` và **cuối** của `b`, phần giữa của `b` tùy ý.
+- **Tham lam từ hai đầu:** khớp từ đầu càng nhiều càng tốt (tiền tố chung dài nhất), rồi khớp từ cuối càng nhiều càng tốt. Nếu tồn tại một cách chia hợp lệ, thì việc lấy tiền tố dài nhất không làm mất cách chia đó, vì phần còn lại vẫn phải khớp từ cuối.
+- **Điều kiện:** tổng số từ khớp ở đầu và ở cuối phủ hết các từ của `a`. Phải giới hạn phần khớp cuối không chồng lên phần khớp đầu bên trong `a`.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi thành mảng từ.
+- Kỹ thuật hai con trỏ từ hai đầu mảng.
+- Tiền tố chung dài nhất ([14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014)).
+
+### Ý tưởng và sơ đồ
+
+Với `a = "My Haley"` và `b = "My name is Haley"`:
+
+```mermaid
+flowchart LR
+    subgraph B["Câu dài b"]
+        b0["My"] --- b1["name"] --- b2["is"] --- b3["Haley"]
+    end
+    subgraph A["Câu ngắn a"]
+        a0["My"] --- a1["Haley"]
+    end
+    a0 -. "khớp đầu, i = 1" .-> b0
+    a1 -. "khớp cuối, j = 1" .-> b3
+```
+
+`i + j = 2 = len(a)`, nên hai câu tương tự (khối chèn là `"name is"`).
+
+Quy trình:
+
+```mermaid
+flowchart TD
+    S["Tách từ, a là mảng ngắn hơn"] --> P["i = số từ khớp từ đầu"]
+    P --> Q["j = số từ khớp từ cuối<br/>(j < len(a) - i)"]
+    Q --> C{"i + j == len(a)?"}
+    C -- "Có" --> T(["true"])
+    C -- "Không" --> F(["false"])
+```
+
+Ví dụ ngược: `a = "of"`, `b = "A lot of words"`. Từ `"of"` không khớp ở đầu (`"A"`) cũng không khớp ở cuối (`"words"`), nên `i + j = 0 < 1`: không tương tự, dù `"of"` có nằm trong `b`.
+
+### Các bước giải
+
+1. Tách hai câu thành mảng từ; gọi `a` là mảng ngắn hơn, `b` là mảng dài hơn.
+2. Tăng `i` khi `a[i] == b[i]`.
+3. Tăng `j` khi `j < len(a) - i` và từ thứ `j` tính từ cuối của hai mảng bằng nhau.
+4. Trả về `i + j == len(a)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), L là tổng độ dài hai câu (tách từ và so sánh).
+- **Bộ nhớ:** O(L) cho các mảng từ.
+
+### Sau bài này bạn nên biết
+
+- Bài "chèn/xóa một khối liên tiếp" thường quy về **tiền tố chung + hậu tố chung**.
+- Hai con trỏ từ hai đầu là cách gọn để tìm cả hai phần đó.
+- Bẫy: so sánh theo **từ**, không theo ký tự (`"Luky"` và `"Lucccky"` không tương tự); và chặn phần khớp cuối để không đếm một từ hai lần, ví dụ `a = "A"`, `b = "A b A"`.
+
+### Bài nâng cao gợi ý
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014): tiền tố chung dài nhất, nền tảng của bài này.
+- [1662. Check If Two String Arrays are Equivalent](01-mang-va-bang-bam.md#p1662): so sánh hai dãy mảnh chuỗi bằng con trỏ.
+- [925. Long Pressed Name](#p0925): hai con trỏ trên hai chuỗi với quy tắc khớp đặc biệt.
+- [884. Uncommon Words from Two Sentences](01-mang-va-bang-bam.md#p0884): một bài khác về so sánh từ giữa hai câu, dùng bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [522. Longest Uncommon Subsequence II](#p0522) (Array, String, Two Pointers)
+- [524. Longest Word in Dictionary through Deleting](#p0524) (Array, String, Two Pointers)
+- [809. Expressive Words](#p0809) (Array, String, Two Pointers)
+- [821. Shortest Distance to a Character](#p0821) (Array, String, Two Pointers)
+- [942. DI String Match](#p0942) (Array, String, Two Pointers)
+- [1023. Camelcase Matching](#p1023) (Array, String, Two Pointers)
+
+---
+
+## <a id="p1855"></a>1855. Maximum Distance Between a Pair of Values
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-distance-between-a-pair-of-values/) · [Lời giải 4 ngôn ngữ](../../medium/1855-maximum-distance-between-a-pair-of-values/)
+
+### Bài toán hỏi gì
+
+Có hai mảng, mỗi mảng đều **không tăng** (giảm dần hoặc đứng yên). Một cặp chỉ số `(i, j)` hợp lệ khi `i <= j` và phần tử thứ `i` của mảng thứ nhất không lớn hơn phần tử thứ `j` của mảng thứ hai. Hãy tìm khoảng cách `j - i` lớn nhất trong các cặp hợp lệ (0 nếu không có).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(i, j)`: O(n · m), quá chậm với 10^5 phần tử mỗi mảng.
+- **Cải tiến thứ nhất:** cố định `i`, vì `nums2` giảm dần nên các `j` thỏa `nums2[j] >= nums1[i]` tạo thành một **tiền tố**; tìm điểm cuối tiền tố đó bằng tìm kiếm nhị phân. Được O(n log m).
+- **Câu hỏi mở khóa:** khi `i` tăng, `nums1[i]` chỉ giảm (hoặc giữ nguyên), nên điều kiện trở nên **dễ** thỏa hơn: tiền tố hợp lệ của `nums2` chỉ dài ra. Nghĩa là `j` không bao giờ phải lùi lại. Đây là dấu hiệu của **hai con trỏ cùng chiều**.
+- Quy tắc di chuyển:
+  - `nums1[i] > nums2[j]`: `j` này và mọi `j` sau đều quá nhỏ cho `i`, bỏ `i` (tăng `i`).
+  - Ngược lại: cặp hợp lệ, ghi nhận `j - i` rồi tăng `j` để thử kéo dài.
+- Cặp có `j < i` cho khoảng cách âm, không bao giờ vượt `best = 0`, nên không cần kiểm tra riêng điều kiện `i <= j`.
+
+### Kiến thức cần có trước
+
+- Mảng đã sắp xếp và tính đơn điệu.
+- Kỹ thuật hai con trỏ, ví dụ [167. Two Sum II - Input Array Is Sorted](#p0167) hay [11. Container With Most Water](#p0011).
+- Tìm kiếm nhị phân (cho lời giải O(n log m) thay thế).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums1 = [55, 30, 5, 4, 2]`, `nums2 = [100, 20, 10, 10, 5]`:
+
+```mermaid
+flowchart TD
+    A["i=0, j=0: 55 ≤ 100<br/>best = 0, j++"] --> B["i=0, j=1: 55 > 20<br/>i++"]
+    B --> C["i=1, j=1: 30 > 20<br/>i++"]
+    C --> D["i=2, j=1: 5 ≤ 20<br/>(j nhỏ hơn i, không tính), j++"]
+    D --> E["i=2, j=2..4: 5 ≤ 10, 10, 5<br/>best = 2"]
+    E --> R(["j hết mảng: trả về 2"])
+```
+
+Sơ đồ quyết định ở mỗi bước, mỗi bước đúng một con trỏ tiến:
+
+```mermaid
+flowchart LR
+    S["So nums1[i] với nums2[j]"] --> Q{"nums1[i] > nums2[j]?"}
+    Q -- "Có" --> I["i++<br/>(i này hết hy vọng)"]
+    Q -- "Không" --> J["best = max(best, j - i)<br/>j++"]
+    I --> S
+    J --> S
+```
+
+### Các bước giải
+
+1. `i = j = best = 0`.
+2. Khi cả hai con trỏ còn trong mảng: nếu `nums1[i] > nums2[j]` thì tăng `i`; ngược lại cập nhật `best` với `j - i` và tăng `j`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m), mỗi con trỏ chỉ đi tới, không quay lại.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi cả hai dãy đều **đơn điệu**, hãy hỏi: "nếu tăng con trỏ này thì con trỏ kia có phải lùi không?". Nếu không, hai con trỏ cùng chiều cho O(n + m).
+- Tìm kiếm nhị phân cho mỗi `i` là bước trung gian hợp lý; hai con trỏ là phiên bản "khấu hao" của nó.
+- Bỏ qua kiểm tra `i <= j` được vì cặp sai luôn có khoảng cách âm, nhưng phải khởi tạo `best = 0` chứ không phải số âm.
+
+### Bài nâng cao gợi ý
+
+- [1385. Find the Distance Value Between Two Arrays](08-tim-kiem-nhi-phan.md#p1385): so sánh hai mảng, giải bằng sắp xếp rồi tìm kiếm nhị phân hoặc hai con trỏ.
+- [11. Container With Most Water](#p0011): hai con trỏ ngược chiều, lập luận "bỏ phía nào thì không mất nghiệm".
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): cửa sổ trượt, cũng là hai con trỏ không bao giờ lùi.
+
+### Bài liên quan (cùng tag)
+
+- [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
+- [287. Find the Duplicate Number](#p0287) (Array, Binary Search, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Two Pointers)
+
+---
+
+## <a id="p1877"></a>1877. Minimize Maximum Pair Sum in Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/) · [Lời giải 4 ngôn ngữ](../../medium/1877-minimize-maximum-pair-sum-in-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng có số phần tử chẵn. Chia mảng thành các cặp, mỗi phần tử thuộc đúng một cặp, sao cho **tổng cặp lớn nhất** nhỏ nhất có thể. Trả về giá trị nhỏ nhất đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách ghép cặp. Số cách ghép `n` phần tử là `(n - 1)·(n - 3)·...·1`, tăng nhanh khủng khiếp.
+- **Câu hỏi mở khóa:** phần tử lớn nhất `L` bắt buộc phải ghép với ai đó, và cặp của nó dễ là cặp "nguy hiểm" nhất. Ghép `L` với ai thì tốt nhất? Trực giác: với phần tử **nhỏ nhất** `s`, để "pha loãng" nó.
+- **Chứng minh bằng hoán đổi:** giả sử trong một cách ghép, `L` đi với `x` và `s` đi với `y`. Đổi thành `(L, s)` và `(x, y)`:
+  - `L + s <= L + x` vì `s` nhỏ nhất;
+  - `x + y <= L + x` vì `y <= L`.
+  Cả hai tổng mới đều không vượt `L + x`, nên tổng lớn nhất không tăng. Vậy luôn tồn tại cách ghép tối ưu có cặp `(L, s)`.
+- Bỏ cặp đó ra, phần còn lại là bài toán y hệt nhưng nhỏ hơn: lặp lại lập luận. Sau khi **sắp xếp**, đó chính là hai con trỏ đi từ hai đầu vào giữa.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Hai con trỏ từ hai đầu, như [11. Container With Most Water](#p0011) hoặc [167. Two Sum II - Input Array Is Sorted](#p0167).
+- Lập luận tham lam bằng **hoán đổi** (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 5, 4, 2, 4, 6]`, sắp xếp thành `[2, 3, 4, 4, 5, 6]`:
+
+```mermaid
+flowchart LR
+    A["Cặp (2, 6)<br/>tổng 8"] --> B["Cặp (3, 5)<br/>tổng 8"]
+    B --> C["Cặp (4, 4)<br/>tổng 8"]
+    C --> R(["max = 8"])
+```
+
+Lập luận hoán đổi cho thấy ghép lớn nhất với nhỏ nhất không bao giờ làm tệ hơn:
+
+```mermaid
+flowchart TD
+    O["Cách ghép bất kỳ:<br/>(L, x) và (s, y)"] --> S["Đổi thành (L, s) và (x, y)"]
+    S --> C1["L + s ≤ L + x<br/>vì s nhỏ nhất"]
+    S --> C2["x + y ≤ L + x<br/>vì y ≤ L"]
+    C1 --> K(["Tổng lớn nhất không tăng"])
+    C2 --> K
+```
+
+### Các bước giải
+
+1. Sắp xếp một bản sao của mảng.
+2. Đặt `i = 0`, `j = n - 1`, `best = 0`.
+3. Khi `i < j`: `best = max(best, a[i] + a[j])`, tăng `i`, giảm `j`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp; hai con trỏ chỉ O(n).
+- **Bộ nhớ:** O(n) cho bản sao (O(1) thêm nếu được sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- **Lập luận hoán đổi** là cách chuẩn để chứng minh một lựa chọn tham lam: lấy lời giải tối ưu bất kỳ, đổi về dạng tham lam mà không làm tệ hơn.
+- "Ghép lớn nhất với nhỏ nhất" xuất hiện ở nhiều bài cân bằng cặp; nếu muốn **tối đa** tổng nhỏ nhất thì lại ghép ngược.
+- Sắp xếp rồi hai con trỏ từ hai đầu là cặp đôi kinh điển cho bài ghép cặp.
+
+### Bài nâng cao gợi ý
+
+- [881. Boats to Save People](#p0881): ghép người nặng nhất với người nhẹ nhất nếu vừa thuyền, cùng hai con trỏ.
+- [561. Array Partition](05-toan-va-bit.md#p0561): ghép cặp để tối đa tổng các giá trị nhỏ; tham lam là ghép các phần tử kề nhau sau khi sắp xếp.
+- [1679. Max Number of K-Sum Pairs](01-mang-va-bang-bam.md#p1679): đếm cặp có tổng bằng `k` bằng hai con trỏ hoặc bảng băm.
+- [2491. Divide Players Into Teams of Equal Skill](https://leetcode.com/problems/divide-players-into-teams-of-equal-skill/): cùng cách ghép hai đầu, kiểm tra mọi cặp có tổng bằng nhau.
+
+### Bài liên quan (cùng tag)
+
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
+- [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
+- [881. Boats to Save People](#p0881) (Array, Greedy, Sorting, Two Pointers)

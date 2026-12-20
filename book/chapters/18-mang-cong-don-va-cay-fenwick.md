@@ -78,6 +78,9 @@ flowchart TD
 | 1744 | [Can You Eat Your Favorite Candy on Your Favorite Day?](#p1744) | Trung bình | Prefix sums and interval overlap |
 | 1749 | [Maximum Absolute Sum of Any Subarray](#p1749) | Trung bình | Prefix sums: largest prefix minus smallest prefix |
 | 1769 | [Minimum Number of Operations to Move All Balls to Each Box](#p1769) | Trung bình | Two sweeps carrying ball count and running cost |
+| 1854 | [Maximum Population Year](#p1854) | Dễ | Difference array over years |
+| 1862 | [Sum of Floored Pairs](#p1862) | Khó | Counting with prefix sums over multiples |
+| 1893 | [Check if All the Integers in a Range Are Covered](#p1893) | Dễ | Difference array with a running prefix sum |
 
 ---
 
@@ -1544,11 +1547,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
+- [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
-- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1618,7 +1621,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1094. Car Pooling](#p1094): cùng kỹ thuật, kiểm tra tải lớn nhất không vượt sức chứa.
-- [1854. Maximum Population Year](https://leetcode.com/problems/maximum-population-year/): mảng hiệu theo năm để tìm năm đông dân nhất.
+- [1854. Maximum Population Year](#p1854): mảng hiệu theo năm để tìm năm đông dân nhất.
 - [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu trên chuỗi, mỗi đoạn dịch chữ tiến hoặc lùi.
 - [732. My Calendar III](#p0732): đếm độ chồng lấn lớn nhất khi các khoảng đến dần, cần cấu trúc động hơn.
 
@@ -1711,11 +1714,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [496. Next Greater Element I](07-ngan-xep.md#p0496) (Array, Hash Table, Monotonic Stack, Stack)
+- [1856. Maximum Subarray Min-Product](07-ngan-xep.md#p1856) (Array, Monotonic Stack, Prefix Sum, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
-- [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -1970,8 +1973,8 @@ Các truy vấn của ví dụ: `[0, 1]` cho `2 ^ 0 = 2`, `[1, 2]` cho `6 ^ 1 = 
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Bit Manipulation, Prefix Sum)
 - [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Bit Manipulation, Prefix Sum)
 - [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Bit Manipulation, Prefix Sum)
+- [1829. Maximum XOR for Each Query](05-toan-va-bit.md#p1829) (Array, Bit Manipulation, Prefix Sum)
 - [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
-- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
 
 ---
 
@@ -2462,11 +2465,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Dynamic Programming, Math, Prefix Sum)
+- [1872. Stone Game VIII](10-quy-hoach-dong.md#p1872) (Array, Dynamic Programming, Math, Prefix Sum)
 - [313. Super Ugly Number](17-sap-xep-heap-chia-de-tri.md#p0313) (Array, Dynamic Programming, Math)
 - [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Dynamic Programming, Math)
 - [396. Rotate Function](05-toan-va-bit.md#p0396) (Array, Dynamic Programming, Math)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Prefix Sum)
-- [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Dynamic Programming, Math)
 
 ---
 
@@ -2720,12 +2723,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Greedy, Prefix Sum, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
 - [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452) (Array, Greedy, Sorting)
-- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
 
 ---
 
@@ -3482,3 +3485,259 @@ flowchart TD
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+
+---
+
+## <a id="p1854"></a>1854. Maximum Population Year
+
+**Độ khó:** Dễ · **Tag:** Array, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-population-year/) · [Lời giải 4 ngôn ngữ](../../easy/1854-maximum-population-year/)
+
+### Bài toán hỏi gì
+
+Mỗi người có một năm sinh và một năm mất; họ được tính là còn sống từ năm sinh đến **trước** năm mất. Hãy tìm năm sớm nhất mà số người đang sống là nhiều nhất. Các năm đều nằm trong khoảng 1950 đến 2050.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi người, cộng 1 vào từng năm họ còn sống. Mỗi người tốn tới 100 bước, tổng O(n · 100). Với dữ liệu nhỏ thì vẫn chạy, nhưng đây là thói quen xấu khi khoảng năm lớn lên.
+- **Đặt câu hỏi đúng:** dân số chỉ **thay đổi** ở hai thời điểm: năm có người sinh (+1) và năm có người mất (-1). Giữa hai mốc đó, dân số đứng yên.
+- Vậy chỉ cần ghi lại các **thay đổi** vào một mảng hiệu (difference array), rồi cộng dồn từ trái sang phải để khôi phục dân số từng năm. Đây chính là kỹ thuật "quét đường thẳng" (sweep line) trên miền rời rạc nhỏ.
+- Muốn lấy **năm sớm nhất** khi hòa: chỉ cập nhật khi dân số **lớn hơn hẳn** kỷ lục cũ.
+- Chi tiết dễ sai: người mất trong năm `death` **không** được tính ở năm đó, nên -1 đặt đúng tại `death`, không phải `death + 1`.
+
+### Kiến thức cần có trước
+
+- Mảng và chỉ số; dịch chỉ số `year - 1950` để mảng bắt đầu từ 0.
+- Tổng tiền tố (prefix sum): mảng hiệu là "đạo hàm", cộng dồn là "tích phân" trở lại.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ba người `[1950, 1961]`, `[1960, 1971]`, `[1970, 1981]`. Mảng hiệu chỉ có vài ô khác 0; cộng dồn cho ra dân số:
+
+```mermaid
+flowchart LR
+    A["1950: +1<br/>sống = 1, kỷ lục 1950"] --> B["1960: +1<br/>sống = 2, kỷ lục 1960"]
+    B --> C["1961: -1<br/>sống = 1"]
+    C --> D["1970: +1 -1<br/>sống = 1"]
+    D --> E["1971: -1 ... 1981: -1"]
+    E --> R(["Trả về 1960"])
+```
+
+Tại 1970 có một người sinh và một người mất cùng năm, hai thay đổi triệt tiêu nhau. Đó là lý do ta gom thay đổi vào cùng một ô rồi mới cộng dồn, thay vì xử lý từng sự kiện riêng lẻ.
+
+```mermaid
+flowchart TD
+    L["Mỗi log [b, d]"] --> P["delta[b] += 1<br/>delta[d] -= 1"]
+    P --> S["Duyệt năm i = 0..100<br/>alive += delta[i]"]
+    S --> Q{"alive > best?"}
+    Q -- "Có" --> U["best = alive<br/>year = 1950 + i"]
+    Q -- "Không (kể cả bằng)" --> S
+    U --> S
+```
+
+### Các bước giải
+
+1. Tạo mảng `delta` 101 phần tử, chỉ số là `năm - 1950`.
+2. Với mỗi `[birth, death]`: `delta[birth] += 1`, `delta[death] -= 1`.
+3. Duyệt các năm theo thứ tự, cộng dồn vào `alive`.
+4. Nếu `alive` lớn hơn hẳn kỷ lục, ghi nhận năm hiện tại.
+5. Trả về năm đã ghi nhận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + R) với R = 101 năm: mỗi log hai thao tác, rồi một lượt cộng dồn.
+- **Bộ nhớ:** O(R) cho mảng hiệu.
+
+### Sau bài này bạn nên biết
+
+- **Mảng hiệu:** khi nhiều đoạn cùng "cộng 1 trên khoảng", chỉ đánh dấu hai đầu rồi cộng dồn một lần.
+- Cẩn thận với **đầu mút mở/đóng**: ở đây năm mất không tính, nên -1 đặt tại `death`. Nếu đầu mút phải là đóng thì -1 phải đặt tại `death + 1`.
+- Muốn lấy kết quả **sớm nhất** khi hòa thì so sánh `>`; muốn lấy **muộn nhất** thì `>=`.
+- Khi miền giá trị lớn (ví dụ 10^9), thay mảng bằng danh sách sự kiện đã sắp xếp hoặc bảng băm có thứ tự.
+
+### Bài nâng cao gợi ý
+
+- [1094. Car Pooling](#p1094): cùng mảng hiệu, nhưng kiểm tra sức chứa thay vì tìm cực đại.
+- [1109. Corporate Flight Bookings](#p1109): cộng một lượng tùy ý trên nhiều đoạn, trả về cả mảng kết quả.
+- [732. My Calendar III](#p0732): đếm độ chồng lấp lớn nhất khi các đoạn đến dần, cần cấu trúc động.
+
+### Bài liên quan (cùng tag)
+
+- [1862. Sum of Floored Pairs](#p1862) (Array, Counting, Prefix Sum)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+
+---
+
+## <a id="p1862"></a>1862. Sum of Floored Pairs
+
+**Độ khó:** Khó · **Tag:** Array, Math, Binary Search, Counting, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-floored-pairs/) · [Lời giải 4 ngôn ngữ](../../hard/1862-sum-of-floored-pairs/)
+
+### Bài toán hỏi gì
+
+Với mọi cặp có thứ tự `(i, j)` trong một mảng số nguyên dương (kể cả `i = j`), lấy phần nguyên của phép chia `nums[i] / nums[j]`. Hãy trả về tổng tất cả các giá trị đó theo modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi cặp, O(n²) = 10^10 phép tính với n = 10^5. Quá chậm.
+- **Cải tiến nhỏ:** sắp xếp rồi, với mỗi mẫu số, tìm kiếm nhị phân các khoảng thương. Vẫn cần ý tưởng gom nhóm bên dưới.
+- **Đổi vai trò:** thay vì hỏi "tử số `x` chia cho từng mẫu số ra bao nhiêu", hãy **cố định mẫu số `d`** và hỏi "những tử số nào cho cùng một thương `k`?". Câu trả lời: mọi `x` trong khối `[k·d, (k+1)·d - 1]`. Cả khối đóng góp `k × (số phần tử rơi vào khối)`.
+- "Bao nhiêu phần tử rơi vào khoảng `[lo, hi]`" được trả lời O(1) bằng **đếm tần suất + tổng tiền tố** trên miền giá trị (tối đa 10^5).
+- **Vì sao đủ nhanh?** Với mẫu số `d` có `max / d` khối. Cộng trên mọi `d`: `max · (1 + 1/2 + 1/3 + ...)` ≈ `max · ln(max)`, chuỗi điều hòa. Khoảng 1,2 · 10^6 bước với max = 10^5.
+- Các mẫu số trùng nhau xử lý một lần rồi nhân với số lần xuất hiện `count[d]`. Thương bằng 0 (tử nhỏ hơn mẫu) không đóng góp gì nên khối bắt đầu từ `k = 1`.
+
+### Kiến thức cần có trước
+
+- Mảng đếm tần suất và tổng tiền tố trên miền giá trị.
+- Chuỗi điều hòa: `n/1 + n/2 + ... + n/n = O(n log n)`, cùng lập luận với sàng Eratosthenes ([204. Count Primes](05-toan-va-bit.md#p0204)).
+- Lấy modulo trong quá trình cộng dồn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 5, 9]`, `top = 9`, tiền tố đếm `prefix[v]` = số phần tử `≤ v`:
+
+```mermaid
+flowchart TD
+    D2["Mẫu d = 2"] --> K1["k=1: [2,3] có 1 số (2)<br/>+1"]
+    D2 --> K2["k=2: [4,5] có 1 số (5)<br/>+2"]
+    D2 --> K3["k=3: [6,7] có 0 số"]
+    D2 --> K4["k=4: [8,9] có 1 số (9)<br/>+4"]
+    D5["Mẫu d = 5"] --> K5["k=1: [5,9] có 2 số (5, 9)<br/>+2"]
+    D9["Mẫu d = 9"] --> K9["k=1: [9,9] có 1 số<br/>+1"]
+    K1 --> T(["Tổng = 1+2+4+2+1 = 10"])
+    K2 --> T
+    K4 --> T
+    K5 --> T
+    K9 --> T
+```
+
+Sơ đồ chung cho mỗi mẫu số:
+
+```mermaid
+flowchart LR
+    S["d có count[d] > 0"] --> K["k = 1"]
+    K --> Q{"k·d ≤ top?"}
+    Q -- "Có" --> B["lo = k·d<br/>hi = min((k+1)·d - 1, top)"]
+    B --> A["total += count[d] · k · (prefix[hi] - prefix[lo-1])"]
+    A --> N["k += 1"] --> Q
+    Q -- "Không" --> X(["Sang d tiếp theo"])
+```
+
+### Các bước giải
+
+1. `top = max(nums)`; đếm `count[v]` và dựng `prefix[v]` = số phần tử `≤ v`.
+2. Với mỗi `d` từ 1 đến `top` mà `count[d] > 0`, duyệt `k = 1, 2, ...` khi `k·d ≤ top`.
+3. Mỗi khối `[k·d, min((k+1)·d - 1, top)]` cộng `count[d] · k · (số phần tử trong khối)` vào tổng, lấy modulo.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + M log M), M là giá trị lớn nhất, nhờ chuỗi điều hòa.
+- **Bộ nhớ:** O(M) cho mảng đếm và tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cố định mẫu số, gom tử số theo thương"**: các hàm như `floor(x / d)` là hằng trên từng khối dài `d`.
+- Duyệt **bội số** của mọi `d` tốn O(M log M), không phải O(M²): nhận ra chuỗi điều hòa là chìa khóa.
+- Khi giá trị bị giới hạn nhỏ (10^5) mà số phần tử lớn, hãy nghĩ đến **làm việc trên miền giá trị** thay vì trên chỉ số.
+- Kiểm tra tràn số: `count[d] · k · (số trong khối)` tối đa khoảng 10^10, cần `long` (C#) hoặc vẫn an toàn với số thực 64-bit trong JS.
+
+### Bài nâng cao gợi ý
+
+- [204. Count Primes](05-toan-va-bit.md#p0204): sàng trên bội số, cùng chi phí chuỗi điều hòa.
+- [1819. Number of Different Subsequences GCDs](05-toan-va-bit.md#p1819): duyệt mọi `d` và các bội số của nó trên miền giá trị.
+- [2183. Count Array Pairs Divisible by K](https://leetcode.com/problems/count-array-pairs-divisible-by-k/): đếm cặp dựa trên ước và bội, gom nhóm theo giá trị thay vì theo cặp.
+
+### Bài liên quan (cùng tag)
+
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Math, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Math, Prefix Sum)
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration, Math)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+
+---
+
+## <a id="p1893"></a>1893. Check if All the Integers in a Range Are Covered
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/) · [Lời giải 4 ngôn ngữ](../../easy/1893-check-if-all-the-integers-in-a-range-are-covered/)
+
+### Bài toán hỏi gì
+
+Cho một số đoạn số nguyên đóng `[a, b]` và một khoảng `[left, right]`. Hỏi mọi số nguyên trong `[left, right]` có đều nằm trong ít nhất một đoạn hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi số `x` trong `[left, right]`, duyệt mọi đoạn xem có chứa `x` không. Giá trị chỉ tới 50 nên cách này vẫn chạy, nhưng nó không mở rộng được khi miền giá trị lớn.
+- **Cách đánh dấu trực tiếp:** với mỗi đoạn, đánh dấu từng số trong nó. Đúng, nhưng mỗi đoạn tốn chi phí bằng độ dài của nó.
+- **Câu hỏi mở khóa:** thay vì ghi "số này được phủ", hãy chỉ ghi **nơi độ phủ thay đổi**. Một đoạn `[a, b]` làm độ phủ tăng 1 tại `a` và giảm 1 ngay sau `b`, tức tại `b + 1`.
+- Đó là **mảng hiệu (difference array)**: mỗi đoạn chỉ tốn O(1) để ghi. Cộng dồn (tổng tiền tố) mảng hiệu từ trái sang phải sẽ khôi phục số đoạn phủ mỗi vị trí.
+- Khi đã có độ phủ tại từng `x`, chỉ cần kiểm tra không có `x` nào trong `[left, right]` có độ phủ bằng 0.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: `prefix[x] = prefix[x-1] + a[x]`.
+- Mảng hiệu là "phép ngược" của tổng tiền tố: cập nhật cả đoạn bằng hai điểm.
+- Bài trộn đoạn [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) để quen tư duy về đoạn số.
+
+### Ý tưởng và sơ đồ
+
+Với các đoạn `[1, 2]`, `[3, 4]`, `[5, 6]` và cần kiểm tra `[2, 5]`:
+
+```mermaid
+flowchart LR
+    D["Mảng hiệu:<br/>+1 tại 1, −1 tại 3<br/>+1 tại 3, −1 tại 5<br/>+1 tại 5, −1 tại 7"] --> C["Cộng dồn x = 1..6:<br/>1 1 1 1 1 1"]
+    C --> K{"Có x trong [2, 5]<br/>với độ phủ 0?"}
+    K -- "Không" --> T(["true"])
+```
+
+Tại `x = 3`, đoạn đầu kết thúc (−1) và đoạn hai bắt đầu (+1) cùng lúc, nên độ phủ vẫn là 1. Vòng kiểm tra:
+
+```mermaid
+flowchart TD
+    S["cover = 0, x = 1"] --> A["cover += diff[x]"]
+    A --> Q{"x ≥ left và cover = 0?"}
+    Q -- "Có" --> F(["false"])
+    Q -- "Không" --> N{"x = right?"}
+    N -- "Chưa" --> I["x += 1"] --> A
+    N -- "Rồi" --> T(["true"])
+```
+
+### Các bước giải
+
+1. Tạo mảng hiệu `diff` đủ lớn (tới chỉ số 51).
+2. Với mỗi đoạn `[a, b]`: `diff[a] += 1`, `diff[b + 1] -= 1`.
+3. Duyệt `x` từ 1 tới `right`, cộng dồn `cover += diff[x]`.
+4. Nếu `x ≥ left` mà `cover = 0` thì trả về false.
+5. Hết vòng lặp thì trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + V) với n là số đoạn và V = 50 là miền giá trị.
+- **Bộ nhớ:** O(V) cho mảng hiệu.
+
+### Sau bài này bạn nên biết
+
+- **Mảng hiệu:** cộng một giá trị lên cả đoạn bằng hai thao tác điểm, rồi cộng dồn một lần để đọc kết quả. Rất hợp khi có nhiều cập nhật đoạn và chỉ đọc một lần ở cuối.
+- **Lỗi lệch một:** đoạn đóng `[a, b]` thì điểm trừ là `b + 1`, nên mảng cần dư một ô.
+- Phải bắt đầu cộng dồn từ đầu miền giá trị (không phải từ `left`), vì các đoạn bắt đầu trước `left` vẫn phủ tới `left`.
+- Khi miền giá trị rất lớn, thay mảng bằng cách sắp xếp các mốc (sweep line).
+
+### Bài nâng cao gợi ý
+
+- [1109. Corporate Flight Bookings](#p1109): mảng hiệu ở dạng thuần nhất, cộng số ghế cho cả đoạn chuyến bay.
+- [1094. Car Pooling](#p1094): mảng hiệu theo thời gian, kiểm tra sức chứa không bị vượt.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): trộn các đoạn chồng nhau bằng sắp xếp, một cách khác để trả lời câu hỏi "có bị hở không".
+- [2406. Divide Intervals Into Minimum Number of Groups](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/): độ phủ lớn nhất của các đoạn chính là số nhóm cần, giải bằng quét mốc.
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)

@@ -93,6 +93,10 @@ flowchart TD
 | 1727 | [Largest Submatrix With Rearrangements](#p1727) | Trung bình | Column heights per row, sorted descending |
 | 1732 | [Find the Highest Altitude](#p1732) | Dễ | Running prefix sum with a maximum |
 | 1779 | [Find Nearest Point That Has the Same X or Y Coordinate](#p1779) | Dễ | Linear scan keeping the best index |
+| 1860 | [Incremental Memory Leak](#p1860) | Trung bình | Simulation |
+| 1861 | [Rotating the Box](#p1861) | Trung bình | Per-row gravity scan while rotating |
+| 1878 | [Get Biggest Three Rhombus Sums in a Grid](#p1878) | Trung bình | Enumerate every rhombus, keep the top three distinct sums |
+| 1895 | [Largest Magic Square](#p1895) | Trung bình | Row and column prefix sums, sizes tried largest first |
 
 ---
 
@@ -162,7 +166,7 @@ Khi chuyển vị, chỉ duyệt các ô **phía trên đường chéo** (`j > i
 ### Bài nâng cao gợi ý
 
 - [867. Transpose Matrix](#p0867): bước chuyển vị riêng lẻ, cho cả ma trận chữ nhật (cần ma trận mới).
-- [1886. Determine Whether Matrix Can Be Obtained By Rotation](https://leetcode.com/problems/determine-whether-matrix-can-be-obtained-by-rotation/): áp dụng phép xoay nhiều lần rồi so sánh.
+- [1886. Determine Whether Matrix Can Be Obtained By Rotation](05-toan-va-bit.md#p1886): áp dụng phép xoay nhiều lần rồi so sánh.
 - [54. Spiral Matrix](#p0054): cũng xử lý ma trận theo từng lớp (vòng) từ ngoài vào trong.
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): một bài "tại chỗ" khác trên ma trận, dùng hàng và cột đầu làm bộ nhớ đánh dấu.
 
@@ -2508,7 +2512,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1823. Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/): mô phỏng loại bỏ vòng tròn bằng hàng đợi (bài toán Josephus).
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823): mô phỏng loại bỏ vòng tròn bằng hàng đợi (bài toán Josephus).
 - [649. Dota2 Senate](11-tham-lam.md#p0649): hàng đợi mô phỏng các lượt luân phiên.
 - [406. Queue Reconstruction by Height](11-tham-lam.md#p0406): dựng lại một thứ tự từ mô tả về vị trí, cần chọn đúng thứ tự xử lý.
 
@@ -2516,10 +2520,10 @@ flowchart TD
 
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Simulation, Sorting)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Queue, Simulation)
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823) (Array, Queue, Simulation)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
-- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 
 ---
 
@@ -2763,7 +2767,7 @@ flowchart TD
 - [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Math, Sorting)
 - [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973) (Array, Geometry, Math, Sorting)
 - [1610. Maximum Number of Visible Points](05-toan-va-bit.md#p1610) (Array, Geometry, Math, Sorting)
-- [48. Rotate Image](#p0048) (Array, Math, Matrix)
+- [1878. Get Biggest Three Rhombus Sums in a Grid](#p1878) (Array, Math, Matrix, Sorting)
 
 ---
 
@@ -4125,3 +4129,343 @@ Bước cuối minh hoạ vì sao phải so sánh **nhỏ hơn hẳn**: điểm 
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p1860"></a>1860. Incremental Memory Leak
+
+**Độ khó:** Trung bình · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/incremental-memory-leak/) · [Lời giải 4 ngôn ngữ](../../medium/1860-incremental-memory-leak/)
+
+### Bài toán hỏi gì
+
+Hai thanh nhớ có lượng bộ nhớ trống ban đầu cho trước. Ở giây thứ `i` (bắt đầu từ 1), một chương trình lấy `i` đơn vị từ thanh đang trống nhiều hơn (hòa thì lấy thanh thứ nhất). Khi thanh được chọn không đủ `i` đơn vị, chương trình sập. Hãy trả về giây sập và lượng trống còn lại của hai thanh.
+
+### Cách nghĩ
+
+- **Phản xạ đầu tiên:** mô phỏng từng giây. Câu hỏi duy nhất là: có quá chậm không?
+- **Ước lượng số bước:** sau `k` giây, tổng đã lấy là `1 + 2 + ... + k = k(k + 1) / 2`. Tổng bộ nhớ tối đa khoảng 2 · 2^31 ≈ 4,3 · 10^9, nên `k` chỉ khoảng `sqrt(2 · 4,3 · 10^9)` ≈ 9,3 · 10^4. Mô phỏng chưa tới 10^5 bước là rất nhanh.
+- Bài học ở đây là **ước lượng trước khi tối ưu**: lượng tiêu thụ tăng tuyến tính theo thời gian thì tổng tăng theo bình phương, nên số bước chỉ là căn bậc hai của tổng tài nguyên.
+- Có thể tìm công thức đóng bằng giải phương trình bậc hai, nhưng việc chọn thanh xen kẽ làm công thức rắc rối và dễ sai; mô phỏng vừa đúng vừa đơn giản.
+- Kiểu số: giá trị ban đầu tối đa 2^31 - 1, vẫn vừa `int` có dấu; ta chỉ trừ đi nên không tràn.
+
+### Kiến thức cần có trước
+
+- Tổng cấp số cộng `1 + 2 + ... + k = k(k + 1) / 2`.
+- Viết vòng lặp mô phỏng với điều kiện dừng rõ ràng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `memory1 = 8`, `memory2 = 11`:
+
+```mermaid
+flowchart LR
+    A["i=1: thanh 2<br/>(8, 10)"] --> B["i=2: thanh 2<br/>(8, 8)"]
+    B --> C["i=3: hòa, thanh 1<br/>(5, 8)"]
+    C --> D["i=4: thanh 2<br/>(5, 4)"]
+    D --> E["i=5: thanh 1<br/>(0, 4)"]
+    E --> F["i=6: thanh 2 chỉ có 4<br/>sập"]
+    F --> R(["Trả về [6, 0, 4]"])
+```
+
+```mermaid
+flowchart TD
+    S["i = 1"] --> Q{"memory1 ≥ memory2?"}
+    Q -- "Có" --> A{"memory1 ≥ i?"}
+    Q -- "Không" --> B{"memory2 ≥ i?"}
+    A -- "Có" --> A2["memory1 -= i"]
+    B -- "Có" --> B2["memory2 -= i"]
+    A -- "Không" --> X(["Trả về [i, memory1, memory2]"])
+    B -- "Không" --> X
+    A2 --> N["i += 1"] --> Q
+    B2 --> N
+```
+
+### Các bước giải
+
+1. Đặt `i = 1`.
+2. Chọn thanh trống nhiều hơn (hòa chọn thanh 1).
+3. Nếu thanh đó có ít hơn `i` đơn vị thì dừng; ngược lại trừ `i` và tăng `i`.
+4. Trả về `[i, memory1, memory2]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(sqrt(memory1 + memory2)), vì tổng `1 + ... + k` tăng như `k²`.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Ước lượng số bước trước khi viết code**: nhiều bài "trông như phải dùng công thức" thực ra mô phỏng là đủ.
+- Lượng tiêu thụ tăng dần đều thì số bước là căn bậc hai của tổng tài nguyên, một mẫu hay gặp.
+- Đọc kỹ quy tắc hòa và điều kiện dừng: sập xảy ra khi **thanh được chọn** thiếu, không cần xét thanh còn lại.
+
+### Bài nâng cao gợi ý
+
+- [441. Arranging Coins](08-tim-kiem-nhi-phan.md#p0441): tìm `k` lớn nhất với `k(k + 1) / 2 ≤ n`, cùng phép ước lượng tổng cấp số cộng.
+- [2079. Watering Plants](https://leetcode.com/problems/watering-plants/): mô phỏng với tài nguyên cạn dần và quay về nạp lại.
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823): mô phỏng đơn giản, sau đó có thể tối ưu bằng công thức truy hồi.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation)
+- [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Simulation)
+- [412. Fizz Buzz](#p0412) (Math, Simulation)
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation)
+- [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation)
+
+---
+
+## <a id="p1861"></a>1861. Rotating the Box
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/rotating-the-box/) · [Lời giải 4 ngôn ngữ](../../medium/1861-rotating-the-box/)
+
+### Bài toán hỏi gì
+
+Một chiếc hộp nhìn từ bên cạnh là một lưới gồm đá `'#'`, vật cản cố định `'*'` và ô trống `'.'`. Xoay hộp 90 độ theo chiều kim đồng hồ, rồi để trọng lực kéo mọi viên đá rơi xuống cho đến khi chạm vật cản, đá khác hoặc đáy. Hãy trả về lưới kết quả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xoay lưới trước, rồi với mỗi cột, cho từng viên đá rơi từng ô một. Một viên có thể rơi O(m) ô, tổng có thể tới O(m² · n). Vẫn qua được với lưới 500 × 500 nhưng lãng phí.
+- **Quan sát 1:** khi xoay theo chiều kim đồng hồ, **đầu phải** của mỗi hàng cũ trở thành **đáy** của một cột mới. Vậy "rơi xuống" sau khi xoay chính là "trượt sang phải" trong hàng cũ. Các hàng hoàn toàn độc lập với nhau.
+- **Quan sát 2:** trong một hàng, các vật cản chia hàng thành các khúc; trong mỗi khúc, đá dồn hết về đầu phải. Không cần mô phỏng từng bước, chỉ cần biết "ô thấp nhất còn trống" trong khúc hiện tại.
+- Từ đó ra kỹ thuật **một con trỏ "chỗ đáp"**: quét hàng từ phải sang trái, giữ `land` là ô xa nhất bên phải mà đá còn trượt tới được. Gặp vật cản thì `land` nhảy về ngay bên trái nó; gặp đá thì đặt đá tại `land` rồi lùi `land` một ô. Giống hệt kỹ thuật "dồn phần tử khác 0" trong [283. Move Zeroes](02-hai-con-tro.md#p0283).
+- Ghi thẳng vào lưới đã xoay theo công thức: ô `(i, j)` cũ sang ô `(j, m - 1 - i)` mới. Lưới mới khởi tạo toàn `'.'`, nên chỗ đá rời đi tự động trống.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận và công thức xoay 90 độ: `(i, j) → (j, m - 1 - i)`, như trong [48. Rotate Image](#p0048).
+- Kỹ thuật hai con trỏ "ghi/đọc" để dồn phần tử về một phía.
+
+### Ý tưởng và sơ đồ
+
+Xét một hàng `# . # . * # .` (chỉ số 0 đến 6), quét từ phải sang trái:
+
+```mermaid
+flowchart LR
+    A["j=6 '.': bỏ qua<br/>land = 6"] --> B["j=5 '#': đặt tại 6<br/>land = 5"]
+    B --> C["j=4 '*': giữ tại 4<br/>land = 3"]
+    C --> D["j=3 '.': bỏ qua"]
+    D --> E["j=2 '#': đặt tại 3<br/>land = 2"]
+    E --> F["j=1 '.': bỏ qua"]
+    F --> G["j=0 '#': đặt tại 2<br/>land = 1"]
+    G --> R(["Hàng sau khi dồn:<br/>. . # # * . #"])
+```
+
+Hàng đó sau đó được ghi thành một cột của lưới đã xoay: hàng `i` thành cột `m - 1 - i`, vị trí `j` trong hàng thành hàng `j` trong cột.
+
+```mermaid
+flowchart TD
+    S["Với mỗi hàng i:<br/>col = m - 1 - i, land = n - 1"] --> J["Quét j từ n - 1 về 0"]
+    J --> Q{"Ô (i, j) là gì?"}
+    Q -- "'*'" --> O["result[j][col] = '*'<br/>land = j - 1"]
+    Q -- "'#'" --> T["result[land][col] = '#'<br/>land -= 1"]
+    Q -- "'.'" --> J
+    O --> J
+    T --> J
+```
+
+### Các bước giải
+
+1. Tạo lưới kết quả `n × m` toàn `'.'`.
+2. Với mỗi hàng `i`: `col = m - 1 - i`, `land = n - 1`.
+3. Quét `j` từ `n - 1` về 0: vật cản giữ nguyên vị trí và đặt `land = j - 1`; đá đặt tại `land` rồi giảm `land`; ô trống bỏ qua.
+4. Trả về lưới kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô được xét một lần.
+- **Bộ nhớ:** O(m · n) cho lưới kết quả (ngoài đầu ra chỉ O(1)).
+
+### Sau bài này bạn nên biết
+
+- **Đổi hệ quy chiếu**: "xoay rồi cho rơi" tương đương "cho trượt rồi xoay", và trượt trong hàng gốc dễ hơn nhiều.
+- Mẫu **con trỏ ghi** dồn phần tử về một phía trong O(n), với "bức tường" (vật cản) đặt lại con trỏ.
+- Thuộc công thức xoay: chiều kim đồng hồ `(i, j) → (j, m - 1 - i)`; ngược chiều `(i, j) → (n - 1 - j, i)`.
+- Lưới không vuông thì kích thước đổi từ `m × n` thành `n × m`, không xoay tại chỗ được.
+
+### Bài nâng cao gợi ý
+
+- [48. Rotate Image](#p0048): xoay ma trận vuông tại chỗ.
+- [283. Move Zeroes](02-hai-con-tro.md#p0283): con trỏ ghi dồn phần tử về một phía, cùng tư duy với việc dồn đá.
+- [1886. Determine Whether Matrix Can Be Obtained By Rotation](05-toan-va-bit.md#p1886): luyện công thức xoay qua nhiều góc.
+- [289. Game of Life](#p0289): cập nhật lưới theo luật, cần cẩn thận để không ghi đè dữ liệu còn đang đọc.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Two Pointers)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Two Pointers)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Two Pointers)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](02-hai-con-tro.md#p0026) (Array, Two Pointers)
+
+---
+
+## <a id="p1878"></a>1878. Get Biggest Three Rhombus Sums in a Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Sorting, Heap (Priority Queue), Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/get-biggest-three-rhombus-sums-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/1878-get-biggest-three-rhombus-sums-in-a-grid/)
+
+### Bài toán hỏi gì
+
+Trong một lưới số, "hình thoi" là một hình vuông xoay 45 độ có bốn đỉnh nằm trên các ô; tổng của nó là tổng các ô **trên viền** (một ô đơn lẻ cũng là hình thoi kích thước 0). Trả về ba tổng **khác nhau** lớn nhất theo thứ tự giảm dần (ít hơn ba nếu không đủ).
+
+### Cách nghĩ
+
+- **Mô tả một hình thoi bằng con số:** chọn đỉnh trên `(r, c)` và nửa bề rộng `k`. Hai đỉnh bên là `(r + k, c - k)` và `(r + k, c + k)`, đỉnh dưới là `(r + 2k, c)`. Hình thoi hợp lệ khi ba đỉnh này nằm trong lưới. Có thể liệt kê đầy đủ mà không bỏ sót hay lặp.
+- **Ước lượng chi phí trước khi tối ưu:** lưới tối đa 50 x 50, `k` tối đa khoảng 25, mỗi viền có `4k` ô. Tổng cộng cỡ vài triệu phép cộng: duyệt trực tiếp là đủ nhanh. Đây là lúc nên chọn cách **đơn giản và chắc chắn đúng**.
+- **Đi viền không đếm trùng:** đi bốn cạnh, mỗi cạnh `k` bước, tính đỉnh xuất phát và bỏ đỉnh kết thúc (đỉnh đó là điểm xuất phát của cạnh sau). Tổng đúng `4k` ô, mỗi ô một lần.
+- **Chỉ cần ba giá trị lớn nhất khác nhau:** không lưu mọi tổng; giữ một danh sách tối đa 3 phần tử đã sắp xếp, bỏ qua giá trị đã có. Đây là phiên bản thu nhỏ của "top-k bằng heap".
+- **Tối ưu nếu lưới lớn hơn:** dùng tổng tiền tố theo hai đường chéo để tính mỗi cạnh trong O(1). Ở giới hạn này không cần.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo hàng, cột và theo đường chéo.
+- Giữ top-k phần tử phân biệt (với `k` nhỏ thì danh sách sắp xếp là đủ, `k` lớn thì dùng heap).
+- Ý tưởng tổng tiền tố (để biết cách tối ưu khi cần), như [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304).
+
+### Ý tưởng và sơ đồ
+
+Một hình thoi với đỉnh trên `(r, c)`, nửa bề rộng `k`, được đi theo bốn cạnh:
+
+```mermaid
+flowchart LR
+    T["Đỉnh trên<br/>(r, c)"] -- "k bước: hàng+1, cột+1" --> R["Đỉnh phải<br/>(r+k, c+k)"]
+    R -- "k bước: hàng+1, cột-1" --> B["Đỉnh dưới<br/>(r+2k, c)"]
+    B -- "k bước: hàng-1, cột-1" --> L["Đỉnh trái<br/>(r+k, c-k)"]
+    L -- "k bước: hàng-1, cột+1" --> T
+```
+
+Ví dụ lưới `[[1,2,3],[4,5,6],[7,8,9]]`: đỉnh trên `(0, 1)`, `k = 1` đi qua 2, 6, 8, 4 được 20; các hình thoi kích thước 0 cho 1..9. Ba giá trị khác nhau lớn nhất là `[20, 9, 8]`.
+
+Cập nhật danh sách ba giá trị lớn nhất:
+
+```mermaid
+flowchart TD
+    V["Tổng mới v"] --> Q{"v đã có trong top?"}
+    Q -- "Có" --> SKIP(["Bỏ qua"])
+    Q -- "Không" --> ADD["Thêm v, sắp xếp giảm dần"]
+    ADD --> C{"Quá 3 phần tử?"}
+    C -- "Có" --> POP["Bỏ phần tử nhỏ nhất"]
+    C -- "Không" --> OK(["Giữ nguyên"])
+```
+
+### Các bước giải
+
+1. Với mỗi ô `(r, c)`: thêm `grid[r][c]` (hình thoi kích thước 0).
+2. Với `k = 1, 2, ...` khi `r + 2k < m`, `c - k >= 0`, `c + k < n`: cộng `k` ô trên mỗi cạnh như sơ đồ, rồi thêm tổng vào danh sách top.
+3. Hàm thêm: bỏ qua nếu trùng, chèn rồi sắp xếp giảm dần, cắt còn 3 phần tử.
+4. Trả về danh sách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n · min(m, n)²): mỗi ô làm đỉnh trên, mỗi `k` tốn O(k).
+- **Bộ nhớ:** O(1) ngoài danh sách tối đa 3 phần tử.
+
+### Sau bài này bạn nên biết
+
+- **Tham số hóa hình học**: mô tả hình bằng vài con số (đỉnh, bán kính) giúp liệt kê đầy đủ và kiểm tra biên dễ dàng.
+- Đi viền đa giác: mỗi cạnh tính đầu, bỏ cuối để không đếm trùng đỉnh.
+- Luôn ước lượng số phép tính trước khi tối ưu; nếu vét cạn đủ nhanh thì code đơn giản ít lỗi hơn.
+- "Ba giá trị **khác nhau**": nhớ loại trùng, nếu không đáp án sẽ lặp số.
+
+### Bài nâng cao gợi ý
+
+- [1572. Matrix Diagonal Sum](#p1572): bài khởi động về duyệt đường chéo của ma trận.
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314): tổng tiền tố 2D để tính tổng vùng nhanh, ý tưởng dùng khi muốn tối ưu bài này.
+- [414. Third Maximum Number](01-mang-va-bang-bam.md#p0414): giữ ba giá trị lớn nhất khác nhau trong một lượt duyệt.
+
+### Bài liên quan (cùng tag)
+
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Heap (Priority Queue), Matrix, Prefix Sum, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix, Sorting)
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973) (Array, Heap (Priority Queue), Math, Sorting)
+- [1030. Matrix Cells in Distance Order](#p1030) (Array, Math, Matrix, Sorting)
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Heap (Priority Queue), Matrix, Sorting)
+
+---
+
+## <a id="p1895"></a>1895. Largest Magic Square
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-magic-square/) · [Lời giải 4 ngôn ngữ](../../medium/1895-largest-magic-square/)
+
+### Bài toán hỏi gì
+
+Trong một lưới số nguyên, tìm cạnh của hình vuông con lớn nhất mà mọi hàng, mọi cột và cả hai đường chéo của nó đều có cùng một tổng. Một ô đơn lẻ luôn thỏa, nên đáp án ít nhất là 1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mọi kích thước `k` và mọi góc trên-trái, cộng lại từng hàng, từng cột: mỗi hình vuông tốn O(k²). Tổng cộng O(m·n·min(m,n)³), với lưới 50×50 là khoảng 3·10^8: chậm.
+- **Câu hỏi mở khóa:** phần tốn kém là gì? Là **cộng lại cùng một đoạn hàng/cột nhiều lần**. Tổng một đoạn liên tiếp trên một hàng là bài toán kinh điển của **tổng tiền tố**: O(1) cho mỗi truy vấn.
+- Dựng tổng tiền tố theo **từng hàng** và theo **từng cột**. Khi đó kiểm tra `k` hàng và `k` cột của hình vuông chỉ còn O(k). Hai đường chéo cộng trực tiếp cũng O(k) (có thể dựng thêm tiền tố chéo, nhưng không cần).
+- **Thứ tự duyệt:** đề hỏi kích thước lớn nhất, nên thử `k` **từ lớn xuống nhỏ** và dừng ngay ở hình vuông đầu tiên đạt. Trong trường hợp tốt, ta kết thúc rất sớm.
+- Kiểm tra cũng nên **thoát sớm**: lấy tổng hàng đầu làm chuẩn, gặp tổng nào khác là bỏ.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố 1 chiều: tổng đoạn `[l, r)` = `prefix[r] − prefix[l]`.
+- Duyệt ma trận theo góc và kích thước hình vuông con.
+- Tổng tiền tố 2 chiều để thấy bức tranh rộng hơn, xem [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304).
+
+### Ý tưởng và sơ đồ
+
+Tổng tiền tố hàng `row[i][j]` là tổng `j` ô đầu của hàng `i`; tổng tiền tố cột `col[i][j]` là tổng `i` ô đầu của cột `j`. Kiểm tra hình vuông cạnh `k` tại góc `(r, c)`:
+
+```mermaid
+flowchart TD
+    T["target = row[r][c+k] − row[r][c]<br/>(tổng hàng đầu)"] --> H{"Mọi hàng r+1..r+k−1<br/>có tổng = target?"}
+    H -- "Không" --> N(["Không phải hình vuông thần kỳ"])
+    H -- "Có" --> C{"Mọi cột c..c+k−1:<br/>col[r+k][j] − col[r][j] = target?"}
+    C -- "Không" --> N
+    C -- "Có" --> D{"Hai đường chéo<br/>đều bằng target?"}
+    D -- "Không" --> N
+    D -- "Có" --> Y(["Thần kỳ: trả về k"])
+```
+
+Ví dụ hình vuông Lo Shu 3×3 `[[2,7,6],[9,5,1],[4,3,8]]`: mọi hàng, cột, chéo đều bằng 15. Vòng ngoài thử kích thước giảm dần:
+
+```mermaid
+flowchart LR
+    K["k = min(m, n)"] --> L["Thử mọi góc (r, c)<br/>còn vừa hình vuông k×k"]
+    L --> Q{"Có góc nào đạt?"}
+    Q -- "Có" --> R(["Trả về k"])
+    Q -- "Không, k > 2" --> D["k −= 1"] --> L
+    Q -- "Không, k = 2" --> O(["Trả về 1"])
+```
+
+### Các bước giải
+
+1. Dựng `row` (m hàng, n+1 cột) và `col` (m+1 hàng, n cột) bằng một lượt duyệt lưới.
+2. Với `k` từ `min(m, n)` giảm xuống 2, với mọi góc `(r, c)` mà `r + k ≤ m`, `c + k ≤ n`:
+   - lấy tổng hàng đầu làm `target`;
+   - so các tổng hàng còn lại, các tổng cột, rồi hai đường chéo với `target`;
+   - đạt hết thì trả về `k`.
+3. Không tìm thấy thì trả về 1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n·min(m,n)²): có O(m·n·min(m,n)) hình vuông ở mọi kích thước, mỗi cái kiểm tra trong O(k).
+- **Bộ nhớ:** O(m·n) cho hai bảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **Tiền tố theo hướng cần dùng:** không phải lúc nào cũng cần tiền tố 2 chiều; ở đây cần tổng **từng hàng** và **từng cột** riêng, nên dựng tiền tố 1 chiều cho mỗi hướng.
+- **Duyệt theo thứ tự đáp án:** khi hỏi "lớn nhất", thử từ lớn xuống và dừng sớm.
+- Chú ý chỉ số: đường chéo phụ của hình vuông tại `(r, c)` là các ô `(r+t, c+k−1−t)`.
+- Một ô đơn luôn thỏa, nên vòng lặp chỉ cần xét `k ≥ 2`.
+
+### Bài nâng cao gợi ý
+
+- [840. Magic Squares In Grid](01-mang-va-bang-bam.md#p0840): phiên bản cố định 3×3 với thêm điều kiện chữ số 1..9.
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2 chiều cho truy vấn hình chữ nhật bất kỳ.
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292): tìm hình vuông lớn nhất theo điều kiện tổng, kết hợp tiền tố 2 chiều và tìm kiếm.
+- [221. Maximal Square](10-quy-hoach-dong.md#p0221): hình vuông lớn nhất toàn số 1, giải bằng quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)

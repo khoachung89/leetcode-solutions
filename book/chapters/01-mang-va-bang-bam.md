@@ -178,6 +178,14 @@ flowchart TD
 | 1790 | [Check if One String Swap Can Make Strings Equal](#p1790) | Dễ | Collect mismatched positions |
 | 1791 | [Find Center of Star Graph](#p1791) | Dễ | Common endpoint of two edges |
 | 1796 | [Second Largest Digit in a String](#p1796) | Dễ | Track the top two distinct values |
+| 1805 | [Number of Different Integers in a String](#p1805) | Dễ | Split on letters, strip leading zeros, hash set |
+| 1814 | [Count Nice Pairs in an Array](#p1814) | Trung bình | Hash map counting of x - rev(x) |
+| 1817 | [Finding the Users Active Minutes](#p1817) | Trung bình | Hash map of sets, then count by set size |
+| 1832 | [Check if the Sentence Is Pangram](#p1832) | Dễ | 26-bit letter mask |
+| 1844 | [Replace All Digits with Characters](#p1844) | Dễ | Simulation: shift the previous letter by the digit |
+| 1848 | [Minimum Distance to the Target Element](#p1848) | Dễ | Expand outwards from start until the target is hit |
+| 1859 | [Sorting the Sentence](#p1859) | Dễ | Place words by their index digit |
+| 1897 | [Redistribute Characters to Make All Strings Equal](#p1897) | Dễ | Count letters, check divisibility by the word count |
 
 ---
 
@@ -339,8 +347,8 @@ Lời giải trong repo gộp "lặp trong khi còn vừa" thành một phép `d
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [423. Reconstruct Original Digits from English](#p0423) (Hash Table, Math, String)
 - [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Hash Table, Math, String)
+- [1830. Minimum Number of Operations to Make String Sorted](05-toan-va-bit.md#p1830) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -416,8 +424,8 @@ Một cách nghĩ tương đương: duyệt **từ phải sang trái**, giữ gi
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [423. Reconstruct Original Digits from English](#p0423) (Hash Table, Math, String)
 - [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Hash Table, Math, String)
+- [1830. Minimum Number of Operations to Make String Sorted](05-toan-va-bit.md#p1830) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -1892,7 +1900,7 @@ flowchart LR
 - [1051. Height Checker](17-sap-xep-heap-chia-de-tri.md#p1051) (Array, Counting Sort, Sorting)
 - [1122. Relative Sort Array](17-sap-xep-heap-chia-de-tri.md#p1122) (Array, Counting Sort, Sorting)
 - [1365. How Many Numbers Are Smaller Than the Current Number](#p1365) (Array, Counting Sort, Sorting)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [1833. Maximum Ice Cream Bars](11-tham-lam.md#p1833) (Array, Counting Sort, Sorting)
 
 ---
 
@@ -2694,8 +2702,8 @@ Ví dụ `"owoztneoer"`: đếm được `z = 1`, `w = 1`, `o = 3`. Vậy có m�
 - [13. Roman to Integer](#p0013) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Hash Table, Math, String)
+- [1830. Minimum Number of Operations to Make String Sorted](05-toan-va-bit.md#p1830) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -5045,7 +5053,7 @@ Ví dụ `[[4,3,8,4],[9,5,1,9],[2,7,6,2]]`: cửa sổ bắt đầu ở cột 0 
 ### Bài nâng cao gợi ý
 
 - [36. Valid Sudoku](#p0036): kiểm tra điều kiện "không trùng" theo hàng, cột và ô con.
-- [1895. Largest Magic Square](https://leetcode.com/problems/largest-magic-square/): ma phương kích thước bất kỳ, cần tổng tiền tố theo hàng, cột và đường chéo.
+- [1895. Largest Magic Square](12-ma-tran-khoang-mo-phong.md#p1895): ma phương kích thước bất kỳ, cần tổng tiền tố theo hàng, cột và đường chéo.
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2D để tính tổng vùng nhanh.
 
 ### Bài liên quan (cùng tag)
@@ -5602,12 +5610,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1819. Number of Different Subsequences GCDs](05-toan-va-bit.md#p1819) (Array, Counting, Euclidean Algorithm, Greatest Common Divisor, Math, Number Theory)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Euclidean Algorithm, Greatest Common Divisor, Hash Table, Math)
 - [1250. Check If It Is a Good Array](05-toan-va-bit.md#p1250) (Array, Euclidean Algorithm, Greatest Common Divisor, Math, Number Theory)
 - [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Hash Table, Math, Number Theory)
 - [1201. Ugly Number III](05-toan-va-bit.md#p1201) (Euclidean Algorithm, Greatest Common Divisor, Math, Number Theory)
 - [1447. Simplified Fractions](05-toan-va-bit.md#p1447) (Euclidean Algorithm, Greatest Common Divisor, Math, Number Theory)
-- [1512. Number of Good Pairs](#p1512) (Array, Counting, Hash Table, Math)
 
 ---
 
@@ -8255,8 +8263,8 @@ flowchart TD
 - [914. X of a Kind in a Deck of Cards](#p0914) (Counting, Hash Table, Math)
 - [1512. Number of Good Pairs](#p1512) (Counting, Hash Table, Math)
 - [1742. Maximum Number of Balls in a Box](#p1742) (Counting, Hash Table, Math)
-- [12. Integer to Roman](#p0012) (Hash Table, Math)
-- [13. Roman to Integer](#p0013) (Hash Table, Math)
+- [1814. Count Nice Pairs in an Array](#p1814) (Counting, Hash Table, Math)
+- [1830. Minimum Number of Operations to Make String Sorted](05-toan-va-bit.md#p1830) (Counting, Hash Table, Math)
 
 ---
 
@@ -8622,7 +8630,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1854. Maximum Population Year](https://leetcode.com/problems/maximum-population-year/): nhiều đoạn, tìm thời điểm có nhiều đoạn phủ nhất, dùng mảng hiệu.
+- [1854. Maximum Population Year](18-mang-cong-don-va-cay-fenwick.md#p1854): nhiều đoạn, tìm thời điểm có nhiều đoạn phủ nhất, dùng mảng hiệu.
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): sweep line với số khách lên xuống tại các điểm.
 - [2251. Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/): đúng bài này nhưng với nhiều truy vấn, cần sắp xếp và tìm kiếm nhị phân.
 - [57. Insert Interval](12-ma-tran-khoang-mo-phong.md#p0057): thao tác chèn đoạn vào danh sách đoạn đã sắp xếp.
@@ -9580,11 +9588,11 @@ Kiểm tra bằng công thức: giá trị 1 xuất hiện 3 lần cho `3` cặp
 ### Bài liên quan (cùng tag)
 
 - [914. X of a Kind in a Deck of Cards](#p0914) (Array, Counting, Hash Table, Math)
+- [1814. Count Nice Pairs in an Array](#p1814) (Array, Counting, Hash Table, Math)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [169. Majority Element](#p0169) (Array, Counting, Hash Table)
 - [229. Majority Element II](#p0229) (Array, Counting, Hash Table)
 - [268. Missing Number](#p0268) (Array, Hash Table, Math)
-- [347. Top K Frequent Elements](#p0347) (Array, Counting, Hash Table)
 
 ---
 
@@ -10045,7 +10053,7 @@ Trường hợp thứ hai tự nhiên đã tăng dần vì `finish < start`.
 
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): cộng theo đoạn bằng mảng hiệu, khi cần số đếm chính xác.
 - [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): một bài mảng hiệu kinh điển khác.
-- [1823. Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/): mô phỏng trên vòng tròn, có lời giải toán học gọn hơn mô phỏng.
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823): mô phỏng trên vòng tròn, có lời giải toán học gọn hơn mô phỏng.
 
 ### Bài liên quan (cùng tag)
 
@@ -10917,7 +10925,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1832. Check if the Sentence Is Pangram](https://leetcode.com/problems/check-if-the-sentence-is-pangram/): dựng mask 26 bit và kiểm tra đủ cả 26.
+- [1832. Check if the Sentence Is Pangram](#p1832): dựng mask 26 bit và kiểm tra đủ cả 26.
 - [318. Maximum Product of Word Lengths](05-toan-va-bit.md#p0318): so sánh tập chữ cái của hai từ bằng một phép AND.
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178): đếm mask của từ rồi duyệt các tập con của mask câu đố.
 - [771. Jewels and Stones](#p0771): cùng câu hỏi "chữ này có thuộc tập không".
@@ -10989,7 +10997,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1823. Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/): loại dần người chơi, nhưng phải biết **ai** còn lại chứ không chỉ đếm.
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823): loại dần người chơi, nhưng phải biết **ai** còn lại chứ không chỉ đếm.
 - [292. Nim Game](05-toan-va-bit.md#p0292): bài trò chơi có lời giải đóng nhờ quan sát bất biến.
 - [1025. Divisor Game](05-toan-va-bit.md#p1025): lại một bài "mô phỏng thì được, nhưng lập luận cho công thức O(1)".
 
@@ -11069,7 +11077,7 @@ Ví dụ học sinh `[1, 1, 1, 0, 0, 1]` (bốn em thích loại 1, hai em thíc
 ### Bài nâng cao gợi ý
 
 - [950. Reveal Cards In Increasing Order](12-ma-tran-khoang-mo-phong.md#p0950): mô phỏng hàng đợi theo chiều ngược để dựng thứ tự ban đầu.
-- [1823. Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/): hàng xoay vòng loại dần người chơi, có cả lời giải toán học.
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823): hàng xoay vòng loại dần người chơi, có cả lời giải toán học.
 - [2073. Time Needed to Buy Tickets](https://leetcode.com/problems/time-needed-to-buy-tickets/): lại là hàng xoay vòng mà có thể đếm thẳng thay vì mô phỏng.
 - [232. Implement Queue using Stacks](15-thiet-ke-cau-truc-du-lieu.md#p0232): ôn lại hàng đợi và ngăn xếp.
 
@@ -11080,7 +11088,7 @@ Ví dụ học sinh `[1, 1, 1, 0, 0, 1]` (bốn em thích loại 1, hai em thíc
 - [946. Validate Stack Sequences](07-ngan-xep.md#p0946) (Array, Simulation, Stack)
 - [950. Reveal Cards In Increasing Order](12-ma-tran-khoang-mo-phong.md#p0950) (Array, Queue, Simulation)
 - [1441. Build an Array With Stack Operations](07-ngan-xep.md#p1441) (Array, Simulation, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823) (Array, Queue, Simulation)
 
 ---
 
@@ -11401,8 +11409,8 @@ flowchart TD
 - [914. X of a Kind in a Deck of Cards](#p0914) (Counting, Hash Table, Math)
 - [1399. Count Largest Group](#p1399) (Counting, Hash Table, Math)
 - [1512. Number of Good Pairs](#p1512) (Counting, Hash Table, Math)
-- [12. Integer to Roman](#p0012) (Hash Table, Math)
-- [13. Roman to Integer](#p0013) (Hash Table, Math)
+- [1814. Count Nice Pairs in an Array](#p1814) (Counting, Hash Table, Math)
+- [1830. Minimum Number of Operations to Make String Sorted](05-toan-va-bit.md#p1830) (Counting, Hash Table, Math)
 
 ---
 
@@ -11852,3 +11860,632 @@ flowchart LR
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
 - [49. Group Anagrams](#p0049) (Hash Table, String)
+
+---
+
+## <a id="p1805"></a>1805. Number of Different Integers in a String
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-different-integers-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/1805-number-of-different-integers-in-a-string/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm chữ thường và chữ số. Mỗi dãy chữ số liên tiếp dài nhất được xem là một số nguyên; đếm xem có bao nhiêu số nguyên **khác nhau**, biết rằng các số 0 ở đầu không làm số khác đi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tách các dãy chữ số, chuyển sang kiểu số nguyên rồi bỏ vào tập hợp. Vấn đề: một dãy có thể dài hàng trăm chữ số, vượt xa `int` hay `long`. Python thì ổn, các ngôn ngữ khác sẽ tràn hoặc mất độ chính xác.
+- **Câu hỏi đúng:** ta có thật sự cần **giá trị** của số không? Không, ta chỉ cần biết hai số có **bằng nhau** không. Hai dãy chữ số biểu diễn cùng một số khi và chỉ khi chúng giống nhau sau khi bỏ số 0 ở đầu.
+- Vậy hãy **chuẩn hóa** mỗi dãy thành dạng chuỗi chuẩn (bỏ số 0 đầu, nhưng giữ lại ít nhất một chữ số để `"000"` thành `"0"`), rồi đếm bằng tập hợp chuỗi.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi bằng hai chỉ số để cắt ra các đoạn liên tiếp cùng loại.
+- Tập hợp băm (`set`, `Set`, `HashSet`) để đếm phần tử khác nhau.
+
+### Ý tưởng và sơ đồ
+
+Với `word = "a1b01c001"`:
+
+```mermaid
+flowchart LR
+    A["Dãy '1'"] --> N1["chuẩn hóa: '1'"]
+    B["Dãy '01'"] --> N2["chuẩn hóa: '1'"]
+    C["Dãy '001'"] --> N3["chuẩn hóa: '1'"]
+    N1 --> S["Tập hợp {'1'}"]
+    N2 --> S
+    N3 --> S
+    S --> R(["Kết quả 1"])
+```
+
+Quy trình xử lý từng vị trí:
+
+```mermaid
+flowchart TD
+    X["Đứng ở vị trí i"] --> Q{"word[i] là chữ số?"}
+    Q -- "Không" --> SKIP["i += 1"] --> X
+    Q -- "Có" --> J["Kéo j đến hết dãy chữ số"]
+    J --> Z["Bỏ số 0 đầu khi còn hơn 1 chữ số"]
+    Z --> ADD["Thêm word[i..j) vào tập"] --> NEXT["i = j"] --> X
+```
+
+### Các bước giải
+
+1. Tạo tập hợp rỗng.
+2. Duyệt chuỗi; gặp chữ cái thì bỏ qua.
+3. Gặp chữ số: tìm `j` là vị trí kết thúc dãy, dời `i` qua các số 0 đầu khi `i < j - 1`.
+4. Thêm chuỗi con `word[i..j)` vào tập, gán `i = j`.
+5. Trả về kích thước tập.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được xét một số lần không đổi (kể cả khi băm chuỗi con).
+- **Bộ nhớ:** O(n) cho tập hợp.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ cần **so sánh bằng nhau**, hãy chuẩn hóa về một dạng chuẩn thay vì tính giá trị: tránh được tràn số.
+- Ca biên của chuẩn hóa: dãy toàn số 0 phải thành `"0"`, không phải chuỗi rỗng.
+- Mẫu "cắt chuỗi thành các đoạn liên tiếp cùng loại" bằng hai chỉ số xuất hiện rất thường xuyên.
+
+### Bài nâng cao gợi ý
+
+- [1796. Second Largest Digit in a String](#p1796): cùng kiểu duyệt chuỗi lẫn chữ và số, đơn giản hơn.
+- [929. Unique Email Addresses](#p0929): chuẩn hóa chuỗi theo quy tắc rồi đếm bằng tập hợp.
+- [1985. Find the Kth Largest Integer in the Array](https://leetcode.com/problems/find-the-kth-largest-integer-in-the-array/): so sánh các số dạng chuỗi rất dài mà không chuyển sang số.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](#p0012) (Hash Table, String)
+- [13. Roman to Integer](#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [49. Group Anagrams](#p0049) (Hash Table, String)
+
+---
+
+## <a id="p1814"></a>1814. Count Nice Pairs in an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-nice-pairs-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/1814-count-nice-pairs-in-an-array/)
+
+### Bài toán hỏi gì
+
+Gọi `rev(x)` là số viết ngược của `x`. Đếm số cặp chỉ số `i < j` thỏa `nums[i] + rev(nums[j]) = nums[j] + rev(nums[i])`, lấy kết quả theo modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp, O(n²). Với `n` tới 10^5 là khoảng 5·10^9 cặp, quá chậm.
+- **Mẹo then chốt: tách biến.** Điều kiện trộn lẫn `i` và `j` ở cả hai vế. Chuyển vế để mỗi vế chỉ chứa một chỉ số: `nums[i] - rev(nums[i]) = nums[j] - rev(nums[j])`.
+- Giờ mỗi phần tử có một **khóa** riêng `key(x) = x - rev(x)`, và một cặp "đẹp" đúng khi hai phần tử có **cùng khóa**. Bài toán đếm cặp phức tạp biến thành bài **đếm cặp bằng nhau**, như [1512. Number of Good Pairs](#p1512).
+- Đếm cặp bằng nhau trong một lượt: khi gặp phần tử có khóa `k`, nó ghép được với mọi phần tử **trước đó** có cùng khóa. Bảng băm lưu số lần đã gặp mỗi khóa.
+
+### Kiến thức cần có trước
+
+- Đảo chữ số của một số bằng `% 10` và `/ 10`.
+- Bảng băm đếm tần suất.
+- Đếm cặp bằng nhau: một nhóm `c` phần tử cho `c(c-1)/2` cặp.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [42, 11, 1, 97]`:
+
+```mermaid
+flowchart LR
+    A["42: 42 - 24 = 18"] --> K18["khóa 18"]
+    D["97: 97 - 79 = 18"] --> K18
+    B["11: 11 - 11 = 0"] --> K0["khóa 0"]
+    C["1: 1 - 1 = 0"] --> K0
+    K18 --> R(["1 + 1 = 2 cặp"])
+    K0 --> R
+```
+
+Duyệt một lượt và cộng dồn:
+
+```mermaid
+flowchart TD
+    X["Lấy x"] --> K["key = x - rev(x)"]
+    K --> A["ans += seen[key]<br/>(ghép với các phần tử trước cùng khóa)"]
+    A --> U["seen[key] += 1"]
+    U --> N{"Còn phần tử?"}
+    N -- "Còn" --> X
+    N -- "Hết" --> R(["Trả về ans mod 10^9+7"])
+```
+
+### Các bước giải
+
+1. Tạo bảng băm `seen` (khóa → số lần đã gặp), `ans = 0`.
+2. Với mỗi `x`: tính `key = x - rev(x)`.
+3. Cộng `seen[key]` vào `ans` (lấy modulo), rồi tăng `seen[key]`.
+4. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · d), d ≤ 10 là số chữ số khi đảo số.
+- **Bộ nhớ:** O(n) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **tách biến**: khi điều kiện cặp có dạng `f(i, j) = g(i, j)`, hãy thử chuyển vế thành `h(i) = h(j)`. Khi đó đếm cặp chỉ còn là gom nhóm theo khóa.
+- Đếm cặp cùng khóa trong một lượt: "cộng số đã gặp rồi mới tăng" để mỗi cặp được đếm đúng một lần.
+- Bẫy: số cặp có thể vượt 32 bit (tới khoảng 5·10^9), nên lấy modulo khi cộng hoặc dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1512. Number of Good Pairs](#p1512): phiên bản cơ bản nhất của đếm cặp bằng nhau.
+- [2364. Count Number of Bad Pairs](https://leetcode.com/problems/count-number-of-bad-pairs/): cùng mẹo tách biến với khóa `nums[i] - i`.
+- [2342. Max Sum of a Pair With Equal Sum of Digits](https://leetcode.com/problems/max-sum-of-a-pair-with-equal-sum-of-digits/): gom nhóm theo khóa là tổng chữ số, rồi tối ưu trong mỗi nhóm.
+- [2006. Count Number of Pairs With Absolute Difference K](https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/): đếm cặp bằng bảng băm với điều kiện chênh lệch.
+
+### Bài liên quan (cùng tag)
+
+- [914. X of a Kind in a Deck of Cards](#p0914) (Array, Counting, Hash Table, Math)
+- [1512. Number of Good Pairs](#p1512) (Array, Counting, Hash Table, Math)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
+- [229. Majority Element II](#p0229) (Array, Counting, Hash Table)
+- [268. Missing Number](#p0268) (Array, Hash Table, Math)
+
+---
+
+## <a id="p1817"></a>1817. Finding the Users Active Minutes
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-the-users-active-minutes/) · [Lời giải 4 ngôn ngữ](../../medium/1817-finding-the-users-active-minutes/)
+
+### Bài toán hỏi gì
+
+Có một danh sách nhật ký, mỗi dòng gồm mã người dùng và phút họ thao tác. Số "phút hoạt động" của một người là số phút **khác nhau** mà họ xuất hiện. Trả về mảng độ dài `k`, ô thứ `j` (đếm từ 1) là số người có đúng `j` phút hoạt động.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi người, quét lại toàn bộ nhật ký để gom phút rồi loại trùng: O(n²).
+- **Hai câu hỏi tách rời:** (1) mỗi người có bao nhiêu phút khác nhau? (2) có bao nhiêu người cho mỗi con số đó?
+- Câu (1) là bài toán **gom nhóm theo khóa và loại trùng**: bảng băm từ người dùng đến một tập (set) các phút. Set tự xử lý chuyện cùng một phút xuất hiện nhiều lần.
+- Câu (2) là **đếm theo kích thước**: duyệt các set, tăng ô `size - 1`. Đề đảm bảo kích thước không vượt quá `k`.
+
+### Kiến thức cần có trước
+
+- Bảng băm và tập hợp (`dict`/`set`, `Map`/`Set`, `Dictionary`/`HashSet`).
+- Mẫu gom nhóm theo khóa như trong [49. Group Anagrams](#p0049).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ nhật ký `[[0,5],[1,2],[0,2],[0,5],[1,3]]`, `k = 5`:
+
+```mermaid
+flowchart LR
+    L["Nhật ký"] --> U0["người 0: {5, 2}<br/>(phút 5 lặp bị loại)"]
+    L --> U1["người 1: {2, 3}"]
+    U0 -- "kích thước 2" --> A["answer[1] += 1"]
+    U1 -- "kích thước 2" --> A
+    A --> R(["[0, 2, 0, 0, 0]"])
+```
+
+```mermaid
+flowchart TD
+    S["Mỗi dòng (user, phút)"] --> M["minutes[user].add(phút)"]
+    M --> D{"Hết nhật ký?"}
+    D -- "Chưa" --> S
+    D -- "Rồi" --> C["Với mỗi set: answer[size - 1]++"]
+    C --> R(["Trả về answer"])
+```
+
+### Các bước giải
+
+1. Tạo bảng băm `minutes`: mã người dùng → tập phút.
+2. Duyệt nhật ký, thêm phút vào tập của người tương ứng.
+3. Tạo mảng `answer` gồm `k` số 0.
+4. Với mỗi tập, tăng `answer[kích thước - 1]`.
+5. Trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trung bình, mỗi dòng nhật ký một thao tác băm.
+- **Bộ nhớ:** O(n) cho các tập.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"map của set"**: gom theo khóa đồng thời loại trùng trong một bước.
+- Mẫu **đếm tần suất của tần suất**: sau khi có số đo cho mỗi đối tượng, đếm xem mỗi số đo xuất hiện bao nhiêu lần.
+- Cẩn thận lệch chỉ số: ô `j` (đếm từ 1) nằm ở chỉ số `j - 1`.
+
+### Bài nâng cao gợi ý
+
+- [49. Group Anagrams](#p0049): gom nhóm theo khóa chuẩn hóa bằng bảng băm.
+- [347. Top K Frequent Elements](#p0347): đếm tần suất rồi gom theo tần suất (bucket).
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): cũng là đếm rồi xếp theo tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [49. Group Anagrams](#p0049) (Array, Hash Table)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p1832"></a>1832. Check if the Sentence Is Pangram
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-the-sentence-is-pangram/) · [Lời giải 4 ngôn ngữ](../../easy/1832-check-if-the-sentence-is-pangram/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chỉ gồm chữ thường tiếng Anh. Kiểm tra xem chuỗi có chứa đủ cả 26 chữ cái (mỗi chữ ít nhất một lần) hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với từng chữ từ `a` tới `z`, quét cả chuỗi xem có chữ đó không: O(26 · n). Vẫn chạy được, nhưng quét lặp lại 26 lần là thừa.
+- **Câu hỏi đúng:** ta chỉ cần biết mỗi chữ **có xuất hiện hay không**, không cần đếm bao nhiêu lần. Vậy chỉ cần một "tập" 26 cờ đúng/sai, cập nhật trong một lượt duyệt.
+- **Tập nhỏ cố định thì dùng bit:** 26 cờ vừa khít trong các bit của một số nguyên 32 bit. Bật bit `ch - 'a'` cho mỗi ký tự; cuối cùng chuỗi đủ chữ khi cả 26 bit thấp đều bật, tức `seen == 2^26 - 1`.
+- Có thể dùng `set` hay mảng boolean 26 phần tử: cùng ý tưởng. Mặt nạ bit chỉ gọn và nhanh hơn, và là kỹ thuật dùng lại ở nhiều bài khó.
+
+### Kiến thức cần có trước
+
+- Mã ký tự: `ch - 'a'` cho chỉ số 0..25.
+- Phép bit: dịch trái `1 << i`, OR `|`, so sánh với mặt nạ `(1 << 26) - 1`.
+- Ý niệm về tập hợp (hash set).
+
+### Ý tưởng và sơ đồ
+
+Mỗi ký tự bật một bit; bit đã bật thì bật lại không đổi gì:
+
+```mermaid
+flowchart TD
+    C["Lấy ký tự ch"] --> B["seen = seen | (1 << (ch - 'a'))"]
+    B --> M{"Còn ký tự?"}
+    M -- "Còn" --> C
+    M -- "Hết" --> Q{"seen == 2^26 - 1 ?"}
+    Q -- "Đúng" --> T(["true: đủ 26 chữ"])
+    Q -- "Sai" --> F(["false: thiếu chữ"])
+```
+
+Ví dụ thu nhỏ với bảng chữ chỉ 4 chữ `a..d` (mặt nạ đầy là `1111`), chuỗi `"badcab"`:
+
+```mermaid
+flowchart LR
+    S["0000"] --> A["b: 0010"] --> B["a: 0011"] --> C["d: 1011"] --> D["c: 1111"]
+    D --> R(["Đã đầy, các ký tự sau không đổi gì"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `seen = 0`.
+2. Với mỗi ký tự `ch`, thực hiện `seen |= 1 << (ch - 'a')`.
+3. Trả về `seen == (1 << 26) - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự xét một lần.
+- **Bộ nhớ:** O(1), chỉ một số nguyên.
+
+### Sau bài này bạn nên biết
+
+- **"Có hay không" thì dùng tập, không cần bộ đếm.** Đọc kỹ đề để chọn cấu trúc vừa đủ.
+- **Tập con của một tập nhỏ cố định (≤ 32 hoặc ≤ 64 phần tử) biểu diễn bằng mặt nạ bit**: hợp là `|`, giao là `&`, kiểm tra phần tử là `(mask >> i) & 1`.
+- Có thể dừng sớm ngay khi mặt nạ đầy, hữu ích khi chuỗi rất dài.
+- Bài giả định chỉ có chữ thường; nếu có chữ hoa hay ký tự khác phải chuẩn hóa hoặc lọc trước, nếu không phép dịch bit sẽ sai.
+
+### Bài nâng cao gợi ý
+
+- [242. Valid Anagram](#p0242): cũng đếm chữ cái, nhưng phải so sánh số lần xuất hiện chứ không chỉ có/không.
+- [318. Maximum Product of Word Lengths](05-toan-va-bit.md#p0318): mỗi từ thành một mặt nạ 26 bit, kiểm tra hai từ không chung chữ bằng `a & b == 0`.
+- [1915. Number of Wonderful Substrings](https://leetcode.com/problems/number-of-wonderful-substrings/): mặt nạ bit chẵn lẻ kết hợp tổng tiền tố, bước nâng cao của kỹ thuật này.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](#p0012) (Hash Table, String)
+- [13. Roman to Integer](#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [49. Group Anagrams](#p0049) (Hash Table, String)
+
+---
+
+## <a id="p1844"></a>1844. Replace All Digits with Characters
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-all-digits-with-characters/) · [Lời giải 4 ngôn ngữ](../../easy/1844-replace-all-digits-with-characters/)
+
+### Bài toán hỏi gì
+
+Chuỗi có chữ cái ở các vị trí chẵn và chữ số ở các vị trí lẻ. Thay mỗi chữ số bằng chữ cái đứng ngay trước nó **dịch tới** trong bảng chữ cái đúng bằng giá trị chữ số đó, rồi trả về chuỗi mới.
+
+### Cách nghĩ
+
+- Mỗi chữ số chỉ phụ thuộc vào **hàng xóm bên trái**, và hàng xóm đó luôn là một chữ cái gốc (chữ cái không bao giờ bị thay). Vì thế các vị trí độc lập với nhau, không có hiệu ứng dây chuyền.
+- Vậy chỉ cần đi qua các vị trí lẻ, mỗi vị trí làm một phép tính.
+- Phép "dịch chữ cái" chính là **cộng trên mã ký tự**: `'a'` có mã 97, `'a' + 3` là mã 100, tức `'d'`. Đề đảm bảo kết quả không vượt quá `'z'`, nên không cần quay vòng.
+- Điểm kỹ thuật duy nhất: chuỗi trong Python, JS, C# là **bất biến**, nên ta chép ra mảng ký tự, sửa rồi ghép lại, thay vì nối chuỗi từng bước.
+
+### Kiến thức cần có trước
+
+- Mã ký tự: `ord`/`chr` trong Python, `charCodeAt`/`String.fromCharCode` trong JS/TS, ép kiểu `(char)` trong C#.
+- Đổi chữ số thành số: `c - '0'`.
+- Chuỗi bất biến và cách dùng mảng ký tự để sửa.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "a1b2c3"`:
+
+```mermaid
+flowchart LR
+    S["a 1 b 2 c 3"] --> P1["i = 1: a + 1 = b"]
+    P1 --> P2["i = 3: b + 2 = d"]
+    P2 --> P3["i = 5: c + 3 = f"]
+    P3 --> R(["abbdcf"])
+```
+
+Quy tắc cho từng vị trí:
+
+```mermaid
+flowchart TD
+    X["Vị trí i"] --> Q{"i lẻ?"}
+    Q -- "Không" --> K["Giữ nguyên chữ cái"]
+    Q -- "Có" --> T["chars[i] = chr(code(chars[i-1]) + digit)"]
+```
+
+### Các bước giải
+
+1. Chép chuỗi vào mảng ký tự `chars`.
+2. Với mỗi chỉ số lẻ `i`, đặt `chars[i]` bằng ký tự có mã `mã(chars[i-1]) + chữ số chars[i]`.
+3. Ghép mảng thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi vị trí xử lý một lần.
+- **Bộ nhớ:** O(n) cho mảng ký tự (cần thiết vì chuỗi bất biến).
+
+### Sau bài này bạn nên biết
+
+- Phép biến đổi chữ cái (mã Caesar, dịch chữ) quy về **số học trên mã ký tự**.
+- Trước khi lo "hiệu ứng dây chuyền", hãy kiểm tra xem kết quả mới có bị dùng lại không. Ở đây không, nên một lượt là đủ.
+- Nối chuỗi trong vòng lặp có thể tốn O(n²) ở một số ngôn ngữ; dùng mảng ký tự hoặc `StringBuilder`.
+- Nếu đề cho phép vượt `'z'`, cần lấy dư 26 để quay vòng.
+
+### Bài nâng cao gợi ý
+
+- [848. Shifting Letters](18-mang-cong-don-va-cay-fenwick.md#p0848): mỗi chữ bị dịch nhiều lần, cần tổng hậu tố và quay vòng mod 26.
+- [1309. Decrypt String from Alphabet to Integer Mapping](04-xu-ly-chuoi.md#p1309): giải mã chuỗi số thành chữ cái, có ký hiệu đặc biệt.
+- [709. To Lower Case](04-xu-ly-chuoi.md#p0709): một phép biến đổi khác trên mã ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
+- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+- [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](#p0012) (String)
+
+---
+
+## <a id="p1848"></a>1848. Minimum Distance to the Target Element
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-distance-to-the-target-element/) · [Lời giải 4 ngôn ngữ](../../easy/1848-minimum-distance-to-the-target-element/)
+
+### Bài toán hỏi gì
+
+Cho mảng số nguyên, một giá trị đích chắc chắn có trong mảng, và một vị trí xuất phát `start`. Trả về khoảng cách nhỏ nhất `|i - start|` trong các vị trí `i` chứa giá trị đích.
+
+### Cách nghĩ
+
+- **Cách thẳng:** duyệt toàn bộ mảng, mỗi khi gặp giá trị đích thì cập nhật min của `|i - start|`. O(n), hoàn toàn đủ tốt.
+- **Câu hỏi hay hơn:** ta có cần nhìn hết mảng không? Nếu xét các vị trí theo **khoảng cách tăng dần** từ `start` (0, rồi 1, rồi 2...), thì lần đầu tiên gặp đích chính là đáp án, có thể dừng ngay.
+- Đây là ý tưởng "lan ra từ tâm", giống BFS trên một đường thẳng: mỗi "vòng" `d` chỉ có hai ô là `start - d` và `start + d`.
+- Trường hợp xấu nhất vẫn O(n), nhưng khi đích ở gần `start` thì nhanh hơn nhiều. Quan trọng hơn: cách nghĩ này dùng lại được cho các bài "tìm thứ gần nhất".
+
+### Kiến thức cần có trước
+
+- Duyệt mảng, kiểm tra chỉ số nằm trong biên.
+- Giá trị tuyệt đối và khái niệm khoảng cách trên trục số.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [5, 3, 6, 3, 5]`, đích `5`, `start = 2`:
+
+```mermaid
+flowchart LR
+    D0["d = 0: ô 2 là 6"] --> D1["d = 1: ô 1 là 3, ô 3 là 3"]
+    D1 --> D2["d = 2: ô 0 là 5"]
+    D2 --> R(["Trả về 2"])
+```
+
+Mỗi vòng kiểm tra hai phía, nhớ kiểm tra biên trước khi đọc:
+
+```mermaid
+flowchart TD
+    A["d = 0, 1, 2, ..."] --> L{"start - d hợp lệ<br/>và bằng đích?"}
+    L -- "Có" --> OK(["Trả về d"])
+    L -- "Không" --> R{"start + d hợp lệ<br/>và bằng đích?"}
+    R -- "Có" --> OK
+    R -- "Không" --> A
+```
+
+### Các bước giải
+
+1. Cho `d` chạy từ 0 đến `n - 1`.
+2. Nếu `start - d >= 0` và `nums[start - d]` bằng đích, trả về `d`.
+3. Nếu `start + d < n` và `nums[start + d]` bằng đích, trả về `d`.
+4. (Không bao giờ tới đây vì đích luôn tồn tại; trả về -1 để phòng.)
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trong trường hợp xấu nhất, thường ít hơn.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"lan ra từ tâm"**: khi cần phần tử gần nhất, duyệt theo khoảng cách tăng dần để dừng sớm.
+- Luôn kiểm tra biên **trước** khi truy cập mảng, nhất là khi đi về hai phía.
+- Với nhiều truy vấn trên cùng một mảng, nên tiền xử lý (ví dụ lưu danh sách vị trí của mỗi giá trị rồi tìm nhị phân) thay vì quét lại.
+
+### Bài nâng cao gợi ý
+
+- [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821): khoảng cách gần nhất cho **mọi** vị trí, giải bằng hai lượt trái và phải.
+- [1779. Find Nearest Point That Has the Same X or Y Coordinate](12-ma-tran-khoang-mo-phong.md#p1779): tìm điểm gần nhất theo khoảng cách Manhattan.
+- [2515. Shortest Distance to Target String in a Circular Array](https://leetcode.com/problems/shortest-distance-to-target-string-in-a-circular-array/): cùng ý tưởng nhưng trên mảng vòng.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p1859"></a>1859. Sorting the Sentence
+
+**Độ khó:** Dễ · **Tag:** String, Sorting, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sorting-the-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/1859-sorting-the-sentence/)
+
+### Bài toán hỏi gì
+
+Một câu có tối đa chín từ đã bị xáo trộn, và mỗi từ được gắn thêm ở cuối một chữ số cho biết vị trí ban đầu của nó (đếm từ 1). Hãy khôi phục câu gốc.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tách câu thành các từ, sắp xếp theo chữ số cuối, rồi bỏ chữ số và nối lại. O(k log k) với k từ, hoàn toàn chạy được.
+- **Câu hỏi tốt hơn:** ta có thực sự cần *so sánh* các từ với nhau không? Không: mỗi từ đã **tự khai** vị trí đích của nó. Khi khóa sắp xếp là các số nguyên nhỏ, khác nhau và phủ kín `1..k`, việc "sắp xếp" chỉ là **đặt mỗi phần tử vào đúng ô**.
+- Đây là tư tưởng của sắp xếp đếm (counting sort) ở dạng đơn giản nhất: khóa chính là chỉ số.
+- Chi tiết nhỏ: chữ số chỉ có một ký tự (vì tối đa 9 từ), nên vị trí là ký tự cuối, phần còn lại là từ gốc.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi theo dấu cách và nối mảng chuỗi.
+- Chuyển ký tự chữ số thành số (`int(c)`, `Number(c)`, `c - '0'`).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"is2 sentence4 This1 a3"`:
+
+```mermaid
+flowchart LR
+    W1["is2"] -- "ô 2" --> R2["[_, is, _, _]"]
+    W2["sentence4"] -- "ô 4" --> R4["[_, is, _, sentence]"]
+    W3["This1"] -- "ô 1" --> R1["[This, is, _, sentence]"]
+    W4["a3"] -- "ô 3" --> R3["[This, is, a, sentence]"]
+    R2 --> R4 --> R1 --> R3 --> OUT(["'This is a sentence'"])
+```
+
+```mermaid
+flowchart TD
+    S["Tách câu thành các từ"] --> L["Lấy từ w"]
+    L --> P["p = chữ số cuối của w"]
+    P --> PUT["result[p - 1] = w bỏ ký tự cuối"]
+    PUT --> Q{"Còn từ?"}
+    Q -- "Còn" --> L
+    Q -- "Hết" --> J(["Nối result bằng dấu cách"])
+```
+
+### Các bước giải
+
+1. Tách chuỗi thành mảng từ.
+2. Tạo mảng `result` cùng độ dài.
+3. Với mỗi từ, đọc ký tự cuối làm vị trí `p`, đặt phần còn lại vào `result[p - 1]`.
+4. Nối `result` bằng một dấu cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), L là độ dài chuỗi: mỗi ký tự được xử lý hằng số lần.
+- **Bộ nhớ:** O(L) cho các từ và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi khóa là **chỉ số đích** (hoán vị của `1..k`), sắp xếp chỉ là phân phối vào ô: O(k) thay vì O(k log k).
+- Nhớ chuyển vị trí đếm từ 1 sang chỉ số đếm từ 0.
+- Nếu vị trí có thể nhiều chữ số, phải tách phần số ở cuối cẩn thận (đọc ngược đến khi gặp ký tự không phải chữ số).
+
+### Bài nâng cao gợi ý
+
+- [1528. Shuffle String](#p1528): cùng ý tưởng "đặt mỗi ký tự vào ô chỉ số của nó".
+- [1451. Rearrange Words in a Sentence](04-xu-ly-chuoi.md#p1451): sắp xếp từ theo độ dài, cần sắp xếp ổn định thật sự.
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): thao tác tách và nối từ trong câu, xử lý dấu cách thừa.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Sorting, String)
+- [75. Sort Colors](02-hai-con-tro.md#p0075) (Bubble Sort, Sorting)
+- [179. Largest Number](11-tham-lam.md#p0179) (Sorting, String)
+- [242. Valid Anagram](#p0242) (Sorting, String)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Sorting, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Sorting, String)
+
+---
+
+## <a id="p1897"></a>1897. Redistribute Characters to Make All Strings Equal
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/redistribute-characters-to-make-all-strings-equal/) · [Lời giải 4 ngôn ngữ](../../easy/1897-redistribute-characters-to-make-all-strings-equal/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách chuỗi. Mỗi thao tác được lấy một ký tự từ chuỗi bất kỳ và chèn vào vị trí bất kỳ của chuỗi khác. Hỏi có thể làm cho tất cả các chuỗi giống hệt nhau hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tìm cách mô phỏng các bước di chuyển ký tự. Không cần thiết và rất rối.
+- **Câu hỏi mở khóa:** thao tác cho phép đặt ký tự **ở bất kỳ đâu**, vậy điều gì **không đổi** qua mọi thao tác? Tổng số lần xuất hiện của mỗi chữ cái trên toàn bộ danh sách. Thứ tự ký tự thì hoàn toàn tự do.
+- Cuối cùng, `n` chuỗi giống nhau nên mỗi chữ cái phải được chia **đều** cho `n` chuỗi. Điều kiện cần: số lần xuất hiện của mỗi chữ cái chia hết cho `n`.
+- Điều kiện này cũng đủ: nếu mọi chữ cái chia hết, ta chia mỗi chữ cái thành `n` phần bằng nhau và sắp xếp mỗi chuỗi theo cùng thứ tự.
+- Vậy bài toán chỉ còn là **đếm tần suất**.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất ký tự bằng mảng 26 ô (hoặc bảng băm), như [242. Valid Anagram](#p0242).
+- Tư duy **bất biến**: tìm đại lượng không đổi qua các thao tác.
+
+### Ý tưởng và sơ đồ
+
+Với `["abc", "aabc", "bc"]` (n = 3): `a` xuất hiện 3 lần, `b` 3 lần, `c` 3 lần, đều chia hết cho 3, mỗi chuỗi sẽ thành `"abc"`.
+
+```mermaid
+flowchart LR
+    W["abc, aabc, bc"] --> C["Đếm toàn bộ:<br/>a = 3, b = 3, c = 3"]
+    C --> Q{"Mọi số đếm<br/>chia hết cho n = 3?"}
+    Q -- "Có" --> T(["true: mỗi chuỗi là abc"])
+```
+
+Ngược lại với `["ab", "a"]` (n = 2): `a` = 2 chia hết, nhưng `b` = 1 thì không, nên trả về false.
+
+```mermaid
+flowchart TD
+    S["counts[26] = 0"] --> A["Với mỗi chuỗi, mỗi ký tự:<br/>counts[ký tự] += 1"]
+    A --> Q{"Có counts[x] mod n ≠ 0?"}
+    Q -- "Có" --> F(["false"])
+    Q -- "Không" --> T(["true"])
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của từng chữ cái trên mọi chuỗi.
+2. Gọi `n` là số chuỗi.
+3. Trả về true nếu mọi số đếm chia hết cho `n`, ngược lại false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), L là tổng độ dài các chuỗi.
+- **Bộ nhớ:** O(1), mảng 26 phần tử.
+
+### Sau bài này bạn nên biết
+
+- **Tìm bất biến:** khi thao tác cho phép sắp xếp lại tự do, chỉ còn tần suất là quan trọng.
+- Chứng minh cả hai chiều: điều kiện chia hết là **cần** (vì chia đều) và **đủ** (vì dựng được lời giải).
+- Đếm bằng mảng 26 ô nhanh và gọn hơn bảng băm khi bảng chữ cái nhỏ và cố định.
+
+### Bài nâng cao gợi ý
+
+- [242. Valid Anagram](#p0242): so sánh tần suất của hai chuỗi, mẫu đếm cơ bản nhất.
+- [383. Ransom Note](#p0383): kiểm tra một kho ký tự có đủ để ghép một chuỗi khác.
+- [1657. Determine if Two Strings Are Close](#p1657): bất biến phức tạp hơn, gồm tập chữ cái và đa tập các tần suất.
+- [1347. Minimum Number of Steps to Make Two Strings Anagram](#p1347): từ "có làm được không" sang "cần ít nhất bao nhiêu bước", vẫn dựa trên chênh lệch tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [299. Bulls and Cows](#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
+- [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)

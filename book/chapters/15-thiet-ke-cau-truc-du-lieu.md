@@ -77,6 +77,9 @@ flowchart TD
 | 1656 | [Design an Ordered Stream](#p1656) | Dễ | Array of slots with a moving pointer |
 | 1670 | [Design Front Middle Back Queue](#p1670) | Trung bình | Two balanced deques split at the middle |
 | 1797 | [Design Authentication Manager](#p1797) | Trung bình | Hash map in expiry order with lazy eviction |
+| 1825 | [Finding MK Average](#p1825) | Khó | Sliding window with Fenwick trees of counts and sums over values |
+| 1845 | [Seat Reservation Manager](#p1845) | Trung bình | Min-heap of returned seats plus a counter for untouched ones |
+| 1865 | [Finding Pairs With a Certain Sum](#p1865) | Trung bình | Hash map of the long array's values, scan the short array |
 
 ---
 
@@ -678,9 +681,9 @@ flowchart LR
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Heap (Priority Queue), Sorting, Two Pointers)
 - [703. Kth Largest Element in a Stream](#p0703) (Data Stream, Design, Heap (Priority Queue))
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Heap (Priority Queue), Sorting, Two Pointers)
+- [1825. Finding MK Average](#p1825) (Data Stream, Design, Heap (Priority Queue))
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Sorting, Two Pointers)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Sorting, Two Pointers)
 
 ---
 
@@ -1885,12 +1888,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1825. Finding MK Average](#p1825) (Design, Heap (Priority Queue), Ordered Set)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Heap (Priority Queue), Ordered Set)
 - [295. Find Median from Data Stream](#p0295) (Design, Heap (Priority Queue))
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Ordered Set)
 - [355. Design Twitter](#p0355) (Design, Heap (Priority Queue))
 - [703. Kth Largest Element in a Stream](#p0703) (Design, Heap (Priority Queue))
-- [715. Range Module](12-ma-tran-khoang-mo-phong.md#p0715) (Design, Ordered Set)
 
 ---
 
@@ -2129,11 +2132,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1670. Design Front Middle Back Queue](#p1670) (Data Stream, Design, Queue)
+- [1825. Finding MK Average](#p1825) (Data Stream, Design, Queue)
 - [225. Implement Stack using Queues](#p0225) (Design, Queue)
 - [232. Implement Queue using Stacks](#p0232) (Design, Queue)
 - [295. Find Median from Data Stream](#p0295) (Data Stream, Design)
 - [341. Flatten Nested List Iterator](#p0341) (Design, Queue)
-- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design)
 
 ---
 
@@ -3600,3 +3603,262 @@ Ví dụ với thời gian sống 5: tạo `aaa` lúc 2 (hạn 7); lúc 6 đếm
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
 - [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
+
+---
+
+## <a id="p1825"></a>1825. Finding MK Average
+
+**Độ khó:** Khó · **Tag:** Design, Queue, Heap (Priority Queue), Data Stream, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-mk-average/) · [Lời giải 4 ngôn ngữ](../../hard/1825-finding-mk-average/)
+
+### Bài toán hỏi gì
+
+Thiết kế một dòng dữ liệu với hai tham số `m` và `k`. Các số được thêm vào lần lượt; khi được hỏi, xét `m` số mới nhất, bỏ đi `k` số nhỏ nhất và `k` số lớn nhất, trả về phần nguyên của trung bình các số còn lại, hoặc `-1` nếu chưa đủ `m` số.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần hỏi, chép `m` số cuối, sắp xếp, cộng đoạn giữa: O(m log m) mỗi truy vấn. Với `m` và số truy vấn đều tới 1e5, đó là khoảng 1e10 thao tác.
+- **Cách của sách giáo khoa:** giữ ba tập có thứ tự (ordered set) cho phần nhỏ, phần giữa, phần lớn, mỗi lần thêm/bớt thì chuyển phần tử qua lại ở ranh giới và giữ tổng của phần giữa. Đúng và O(log m), nhưng phải xử lý rất nhiều trường hợp, và Python/JS không có sẵn tập có thứ tự.
+- **Câu hỏi then chốt:** đoạn giữa là gì nếu nhìn bằng tổng tiền tố trên thứ tự đã sắp xếp?
+  `tổng đoạn giữa = (tổng m − k số nhỏ nhất) − (tổng k số nhỏ nhất)`.
+  Vậy chỉ cần **một** câu hỏi duy nhất: "tổng của `t` số nhỏ nhất trong cửa sổ là bao nhiêu?", cùng với thêm và xóa một số.
+- **Khai thác ràng buộc giá trị:** các số nằm trong `1..1e5`. Thay vì sắp xếp phần tử, ta **đánh chỉ số theo giá trị**: mảng `cnt[v]` = số lần giá trị `v` có mặt trong cửa sổ, `sum[v]` = tổng của chúng. "`t` số nhỏ nhất" là một **tiền tố** theo giá trị. Cấu trúc cho tiền tố có cập nhật điểm là **cây Fenwick (BIT)**.
+- **Tìm tiền tố chứa đúng `t` phần tử** mà không cần tìm nhị phân bọc ngoài (sẽ là O(log²)): đi xuống cây Fenwick bằng **binary lifting**. Bắt đầu từ `pos = 0`, thử các bước lũy thừa 2 từ lớn đến nhỏ; nếu nút `pos + step` chứa ít hơn `t` phần tử còn thiếu thì nhảy tới, trừ số đếm và cộng tổng. Khi dừng, mọi giá trị `≤ pos` đã được lấy hết và vẫn còn thiếu `t'` phần tử, nên `t'` phần tử đó đều có giá trị `pos + 1`. Cộng thêm `t' × (pos + 1)`. Các giá trị trùng nhau được xử lý tự nhiên.
+- **Cửa sổ trượt:** một hàng đợi (vòng đệm kích thước `m`) giữ thứ tự đến. Khi quá `m`, số cũ nhất rời hàng đợi và được trừ khỏi hai cây.
+
+### Kiến thức cần có trước
+
+- Cây Fenwick: cập nhật điểm và tổng tiền tố trong O(log V); xem [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) và [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315).
+- Binary lifting trên Fenwick để tìm phần tử thứ `t` (order statistic).
+- Cửa sổ trượt bằng hàng đợi hoặc vòng đệm.
+- Số nguyên 64 bit: tổng tới 1e5 × 1e5 = 1e10.
+
+### Ý tưởng và sơ đồ
+
+Biến bài toán "cắt hai đầu" thành hiệu hai tổng tiền tố:
+
+```mermaid
+flowchart LR
+    W["cửa sổ m số<br/>(xếp theo giá trị)"] --> A["k nhỏ nhất<br/>bỏ"]
+    W --> M["m − 2k ở giữa<br/>cần tổng"]
+    W --> B["k lớn nhất<br/>bỏ"]
+    M --> F(["tổng giữa =<br/>S(m − k) − S(k)"])
+```
+
+Đi xuống cây Fenwick để tính `S(t)`, tổng `t` số nhỏ nhất:
+
+```mermaid
+flowchart TD
+    I["pos = 0, tổng = 0<br/>step = lũy thừa 2 lớn nhất ≤ 1e5"] --> Q{"pos + step ≤ 1e5 và<br/>cnt[pos + step] < t?"}
+    Q -- "Có" --> J["pos += step<br/>t -= cnt[pos], tổng += sum[pos]"]
+    Q -- "Không" --> K["giữ nguyên pos"]
+    J --> H["step = step / 2"]
+    K --> H
+    H --> C{"step > 0?"}
+    C -- "Có" --> Q
+    C -- "Không" --> R(["S(t) = tổng + t × (pos + 1)"])
+```
+
+Lần theo ví dụ `m = 3, k = 1`, thêm `3, 1, 10, 5, 5, 5`:
+
+```mermaid
+flowchart TD
+    A["thêm 3, 1: mới 2 số<br/>hỏi → -1"] --> B["thêm 10: cửa sổ {3, 1, 10}<br/>S(2) − S(1) = 4 − 1 = 3<br/>hỏi → 3 / 1 = 3"]
+    B --> C["thêm 5, 5, 5: các số cũ lần lượt rời cây<br/>cửa sổ {5, 5, 5}"]
+    C --> D["S(2) − S(1) = 10 − 5 = 5<br/>hỏi → 5"]
+```
+
+### Các bước giải
+
+1. Lưu `m`, `k`, một vòng đệm kích thước `m`, số phần tử đã thêm, và hai mảng Fenwick `cnt`, `sum` kích thước `1e5 + 1`.
+2. `update(v, c)`: với `i = v; i ≤ 1e5; i += i & -i`, cộng `c` vào `cnt[i]` và `c × v` vào `sum[i]`.
+3. `addElement(num)`: nếu cửa sổ đã đủ `m`, gọi `update(cũ nhất, -1)`; ghi `num` vào vòng đệm và gọi `update(num, +1)`.
+4. `S(t)`: đi xuống cây như sơ đồ trên.
+5. `calculateMKAverage()`: chưa đủ `m` số thì trả `-1`; ngược lại trả `(S(m − k) − S(k))` chia lấy nguyên cho `m − 2k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log V) cho mỗi thao tác, với V = 1e5 là giá trị lớn nhất.
+- **Bộ nhớ:** O(V + m) cho hai cây và cửa sổ.
+
+### Sau bài này bạn nên biết
+
+- **"Bỏ hai đầu" = hiệu hai tổng tiền tố trên thứ tự sắp xếp.** Nhiều bài thống kê có thứ hạng (trung bình cắt đuôi, tổng top-k) quy về câu hỏi "tổng `t` phần tử nhỏ nhất".
+- Khi **giá trị nhỏ**, đánh chỉ số theo giá trị biến tập có thứ tự thành mảng; Fenwick thay thế được treap hay ba multiset với mã ngắn hơn hẳn. Nếu giá trị lớn, nén tọa độ (offline) hoặc dùng tập có thứ tự.
+- **Binary lifting trên Fenwick** cho phần tử thứ `t` trong O(log V), tốt hơn tìm nhị phân bọc truy vấn tiền tố O(log² V).
+- Lỗi hay gặp: quên phần dư `t × (pos + 1)` khi nhiều phần tử có cùng giá trị ở ranh giới; dùng `int` cho tổng (tràn ở 1e10); gỡ phần tử cũ **trước** khi cửa sổ vượt `m`.
+- Mẫu hai đống/ba tập vẫn đáng biết: nó áp dụng khi giá trị không bị chặn.
+
+### Bài nâng cao gợi ý
+
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480): cửa sổ trượt cần trung vị, có thể giải bằng hai đống với xóa trễ hoặc cùng kỹ thuật Fenwick sau khi nén giá trị.
+- [295. Find Median from Data Stream](#p0295): phiên bản không có cửa sổ, nền tảng của mẫu hai đống.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): Fenwick đánh chỉ số theo giá trị để đếm thứ hạng.
+- [2102. Sequentially Ordinal Rank Tracker](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/): truy vấn phần tử thứ `i` trong một dòng dữ liệu, luyện tư duy thống kê thứ hạng động.
+
+### Bài liên quan (cùng tag)
+
+- [295. Find Median from Data Stream](#p0295) (Data Stream, Design, Heap (Priority Queue))
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Ordered Set)
+- [703. Kth Largest Element in a Stream](#p0703) (Data Stream, Design, Heap (Priority Queue))
+- [855. Exam Room](#p0855) (Design, Heap (Priority Queue), Ordered Set)
+- [933. Number of Recent Calls](#p0933) (Data Stream, Design, Queue)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Heap (Priority Queue), Ordered Set, Queue)
+
+---
+
+## <a id="p1845"></a>1845. Seat Reservation Manager
+
+**Độ khó:** Trung bình · **Tag:** Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/seat-reservation-manager/) · [Lời giải 4 ngôn ngữ](../../medium/1845-seat-reservation-manager/)
+
+### Bài toán hỏi gì
+
+Có `n` ghế đánh số từ 1 đến `n`, ban đầu đều trống. Thiết kế một bộ quản lý: mỗi lần đặt chỗ thì giao ghế trống có số nhỏ nhất, mỗi lần hủy thì nhận lại một ghế đã giao.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mảng đánh dấu ghế trống, mỗi lần đặt chỗ duyệt từ ghế 1: O(n) mỗi lần, với 1e5 thao tác là quá chậm.
+- **Cải tiến hiển nhiên:** đưa cả `n` ghế vào một **đống min**; đặt chỗ là lấy đỉnh, hủy là đẩy lại. Mỗi thao tác O(log n). Cách này đúng và đủ nhanh, nhưng hàm khởi tạo tốn O(n) thời gian và bộ nhớ dù có thể chỉ vài ghế được dùng.
+- **Quan sát then chốt:** ghế trống thuộc hai loại rất khác nhau.
+  - Ghế **chưa từng được giao**: chúng tạo thành một dãy liên tiếp `nextSeat, nextSeat + 1, ..., n`. Một con đếm là đủ mô tả cả dãy.
+  - Ghế **đã được trả lại**: rời rạc, cần một đống min.
+- Mọi ghế trả lại đều đã được giao trước đó, nên **luôn nhỏ hơn `nextSeat`**. Do đó nếu đống khác rỗng thì đỉnh đống chính là ghế trống nhỏ nhất toàn cục; nếu đống rỗng thì đáp án là `nextSeat`. Không cần so sánh hai nguồn.
+- Kết quả: khởi tạo O(1), đống chỉ chứa những ghế thực sự đã quay lại. Đây là mẫu "phần chưa đụng tới mô tả bằng con trỏ, phần đã xáo trộn mới cần cấu trúc dữ liệu".
+
+### Kiến thức cần có trước
+
+- Đống min / hàng đợi ưu tiên: `heapq` (Python), `PriorityQueue<int, int>` (C#), tự viết trong JS/TS.
+- Tư duy bất biến (invariant): phát biểu một điều luôn đúng giữa các thao tác rồi dựa vào nó để bỏ bớt kiểm tra.
+
+### Ý tưởng và sơ đồ
+
+Hai nguồn ghế trống và cách chọn:
+
+```mermaid
+flowchart TD
+    R["reserve()"] --> Q{"đống freed<br/>còn ghế?"}
+    Q -- "Có" --> H(["lấy đỉnh freed<br/>(luôn nhỏ hơn nextSeat)"])
+    Q -- "Không" --> N(["trả nextSeat<br/>rồi tăng nextSeat"])
+    U["unreserve(s)"] --> P(["đẩy s vào freed"])
+```
+
+Lần theo ví dụ với `n = 5`: đặt, đặt, hủy 2, rồi đặt bốn lần:
+
+```mermaid
+flowchart LR
+    A["reserve → 1<br/>next = 2"] --> B["reserve → 2<br/>next = 3"]
+    B --> C["unreserve(2)<br/>freed = {2}"]
+    C --> D["reserve → 2<br/>freed rỗng"]
+    D --> E["reserve → 3, 4, 5<br/>next = 6"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `nextSeat = 1` và đống min `freed` rỗng; không cần làm gì với `n`.
+2. `reserve()`: nếu `freed` không rỗng thì lấy và trả về đỉnh; ngược lại trả về `nextSeat` rồi tăng nó thêm 1.
+3. `unreserve(s)`: đẩy `s` vào `freed`.
+
+### Độ phức tạp
+
+- **Thời gian:** khởi tạo O(1); `reserve` và `unreserve` O(log q), với q là số ghế đang nằm trong đống.
+- **Bộ nhớ:** O(q), chỉ lưu những ghế đã được trả lại.
+
+### Sau bài này bạn nên biết
+
+- **Con trỏ + đống**: khi tập ứng viên ban đầu là một dãy liên tiếp, giữ phần "chưa đụng tới" bằng một con trỏ và chỉ đưa vào đống những phần tử quay lại. Mẫu này lặp lại ở nhiều bài cấp phát id, ghế, phòng.
+- Lập luận bất biến "mọi phần tử trong đống < con trỏ" giúp bỏ được phép so sánh hai nguồn. Nếu đề cho phép trả lại phần tử chưa từng giao (như tập vô hạn có thêm lại số), bất biến này mất và phải kiểm tra trùng.
+- Trong C#, `PriorityQueue` cần cả phần tử lẫn độ ưu tiên; với số nguyên thì truyền cùng một giá trị hai lần.
+
+### Bài nâng cao gợi ý
+
+- [2336. Smallest Number in Infinite Set](https://leetcode.com/problems/smallest-number-in-infinite-set/): gần như cùng bài nhưng tập vô hạn và được thêm lại số bất kỳ, phải chống trùng.
+- [1942. The Number of the Smallest Unoccupied Chair](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/): cấp ghế nhỏ nhất theo dòng thời gian, kết hợp đống ghế trống với đống người sắp rời đi.
+- [1882. Process Tasks Using Servers](17-sap-xep-heap-chia-de-tri.md#p1882): cấp máy chủ theo ưu tiên, máy bận quay lại đống rảnh theo thời gian.
+- [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): cấp phòng họp nhỏ nhất còn trống, phải xử lý cả việc trì hoãn cuộc họp.
+
+### Bài liên quan (cùng tag)
+
+- [295. Find Median from Data Stream](#p0295) (Design, Heap (Priority Queue))
+- [355. Design Twitter](#p0355) (Design, Heap (Priority Queue))
+- [703. Kth Largest Element in a Stream](#p0703) (Design, Heap (Priority Queue))
+- [855. Exam Room](#p0855) (Design, Heap (Priority Queue))
+- [1172. Dinner Plate Stacks](#p1172) (Design, Heap (Priority Queue))
+- [1825. Finding MK Average](#p1825) (Design, Heap (Priority Queue))
+
+---
+
+## <a id="p1865"></a>1865. Finding Pairs With a Certain Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-pairs-with-a-certain-sum/) · [Lời giải 4 ngôn ngữ](../../medium/1865-finding-pairs-with-a-certain-sum/)
+
+### Bài toán hỏi gì
+
+Thiết kế một đối tượng giữ hai mảng số nguyên. Một thao tác cộng thêm vào một phần tử của mảng thứ hai; thao tác kia hỏi có bao nhiêu cặp chỉ số `(i, j)` mà `nums1[i] + nums2[j]` bằng một tổng cho trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần hỏi duyệt mọi cặp: `nums1` tới 1000 phần tử, `nums2` tới 1e5, tức 1e8 phép cộng cho một truy vấn. Không ổn.
+- **Nhớ lại Two Sum:** đếm cặp có tổng `tot` thì với mỗi `x` chỉ cần biết **có bao nhiêu** phần tử bằng `tot - x` ở phía bên kia. Một bảng băm đếm tần suất trả lời câu đó trong O(1).
+- **Câu hỏi then chốt: lập bảng băm cho mảng nào?** Hai mảng lệch nhau rất nhiều, và chỉ `nums2` bị thay đổi. Nếu băm `nums2` thì:
+  - truy vấn chỉ duyệt mảng **ngắn** `nums1`: tối đa 1000 bước;
+  - cập nhật chỉ động vào **một** phần tử của `nums2`: chuyển một đơn vị đếm từ giá trị cũ sang giá trị mới, O(1).
+  Nếu làm ngược lại (băm `nums1`, duyệt `nums2`) thì truy vấn tốn 1e5 bước, chậm hơn trăm lần. Bài này dạy cách **để ràng buộc dẫn đường**: đọc kỹ kích thước và mảng nào thay đổi.
+- Để biết giá trị cũ khi cập nhật, ta vẫn giữ mảng `nums2` và ghi giá trị mới vào nó.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất: `Counter` (Python), `Map` (JS/TS), `Dictionary` (C#).
+- Mẫu "tìm phần bù" của [1. Two Sum](01-mang-va-bang-bam.md#p0001): với mỗi `x`, tra `target - x`.
+- Đọc ràng buộc để chọn độ phức tạp cho từng thao tác.
+
+### Ý tưởng và sơ đồ
+
+Phân vai cho hai mảng:
+
+```mermaid
+flowchart LR
+    N1["nums1 (≤ 1000 phần tử)<br/>không đổi"] -- "count: duyệt từng x" --> Q(["cộng freq[tot - x]"])
+    N2["nums2 (≤ 1e5 phần tử)<br/>bị add thay đổi"] -- "giữ dạng bảng đếm" --> F["freq: giá trị → số lần"]
+    F --> Q
+```
+
+Một lần `add(index, val)` chỉ di chuyển một đơn vị đếm. Ví dụ `nums2[3]` đang là 2, cộng thêm 2:
+
+```mermaid
+flowchart TD
+    A["old = nums2[3] = 2"] --> B["freq[2] -= 1"]
+    B --> C["nums2[3] = 4"]
+    C --> D["freq[4] += 1"]
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo lưu hai mảng và lập `freq`, bảng đếm các giá trị của `nums2`.
+2. `add(index, val)`: lấy `old = nums2[index]`, giảm `freq[old]`, gán `nums2[index] = old + val`, tăng `freq[old + val]`.
+3. `count(tot)`: duyệt từng `x` trong `nums1`, cộng `freq[tot - x]` (0 nếu không có), trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** khởi tạo O(n1 + n2); `add` O(1); `count` O(n1).
+- **Bộ nhớ:** O(n2) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Trong bài thiết kế, **mỗi thao tác có ngân sách riêng**: chọn cấu trúc sao cho thao tác được gọi nhiều hoặc đắt nhất rẻ nhất.
+- Khi hai tập lệch kích thước, **băm tập lớn, duyệt tập nhỏ**; nếu tập lớn còn bị cập nhật thì càng hợp, vì cập nhật bảng đếm chỉ O(1).
+- Cập nhật bảng đếm luôn gồm hai bước: bớt ở khóa cũ, thêm ở khóa mới. Quên bước bớt là lỗi kinh điển. Giá trị đếm về 0 có thể để nguyên hoặc xóa đi, kết quả như nhau.
+- Đáp án tối đa 1000 × 1e5 = 1e8 nên vẫn vừa kiểu `int`.
+
+### Bài nâng cao gợi ý
+
+- [454. 4Sum II](01-mang-va-bang-bam.md#p0454): đếm bộ bốn có tổng 0 bằng cách băm tổng của một nửa, cùng ý "đếm phần bù".
+- [1679. Max Number of K-Sum Pairs](01-mang-va-bang-bam.md#p1679): ghép cặp tổng `k` nhưng mỗi phần tử chỉ dùng một lần.
+- [1010. Pairs of Songs With Total Durations Divisible by 60](01-mang-va-bang-bam.md#p1010): đếm cặp theo phần dư thay vì theo tổng chính xác.
+
+### Bài liên quan (cùng tag)
+
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
+- [705. Design HashSet](#p0705) (Array, Design, Hash Table)
+- [706. Design HashMap](#p0706) (Array, Design, Hash Table)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
+- [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Array, Design, Hash Table)

@@ -1,6 +1,6 @@
 # Hard problems
 
-303 solved. Back to the [main index](../README.md).
+322 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -307,3 +307,22 @@
 | 1787 | [Make the XOR of All Segments Equal to Zero](1787-make-the-xor-of-all-segments-equal-to-zero/solution.md) | Hard | Array, Hash Table, Dynamic Programming, Bit Manipulation, Counting | DP over XOR values per residue group |
 | 1793 | [Maximum Score of a Good Subarray](1793-maximum-score-of-a-good-subarray/solution.md) | Hard | Array, Two Pointers, Binary Search, Stack, Monotonic Stack, Cartesian Tree | Greedy two pointers expanding from k |
 | 1799 | [Maximize Score After N Operations](1799-maximize-score-after-n-operations/solution.md) | Hard | Array, Math, Dynamic Programming, Backtracking, Bit Manipulation, Number Theory, Bitmask | Bitmask DP over used elements |
+| 1803 | [Count Pairs With XOR in a Range](1803-count-pairs-with-xor-in-a-range/solution.md) | Hard | Array, Bit Manipulation, Trie | Binary trie counting pairs with XOR below a limit |
+| 1808 | [Maximize Number of Nice Divisors](1808-maximize-number-of-nice-divisors/solution.md) | Hard | Math, Recursion, Number Theory | Integer break into threes with fast modular power |
+| 1815 | [Maximum Number of Groups Getting Fresh Donuts](1815-maximum-number-of-groups-getting-fresh-donuts/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Memoization, Bitmask | Remainder counts, greedy pairing, memoized search |
+| 1819 | [Number of Different Subsequences GCDs](1819-number-of-different-subsequences-gcds/solution.md) | Hard | Array, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor | Enumerate each candidate gcd over its multiples (harmonic sum) |
+| 1825 | [Finding MK Average](1825-finding-mk-average/solution.md) | Hard | Design, Queue, Heap (Priority Queue), Data Stream, Ordered Set, Treap | Sliding window with Fenwick trees of counts and sums over values |
+| 1830 | [Minimum Number of Operations to Make String Sorted](1830-minimum-number-of-operations-to-make-string-sorted/solution.md) | Hard | Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem | Permutation rank with multiset counting |
+| 1835 | [Find XOR Sum of All Pairs Bitwise AND](1835-find-xor-sum-of-all-pairs-bitwise-and/solution.md) | Hard | Array, Math, Bit Manipulation | AND distributes over XOR |
+| 1840 | [Maximum Building Height](1840-maximum-building-height/solution.md) | Hard | Array, Math, Sorting | Sort limits, propagate them left and right, then peak between neighbours |
+| 1847 | [Closest Room](1847-closest-room/solution.md) | Hard | Array, Binary Search, Sorting, Ordered Set | Offline queries by size descending; Fenwick tree as an ordered set of room ids |
+| 1851 | [Minimum Interval to Include Each Query](1851-minimum-interval-to-include-each-query/solution.md) | Hard | Array, Binary Search, Sweep Line, Sorting, Heap (Priority Queue) | Offline sweep over sorted queries with a min-heap of interval sizes |
+| 1857 | [Largest Color Value in a Directed Graph](1857-largest-color-value-in-a-directed-graph/solution.md) | Hard | Hash Table, String, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Counting, Directed Acyclic Graph | Topological sort with per-color DP |
+| 1862 | [Sum of Floored Pairs](1862-sum-of-floored-pairs/solution.md) | Hard | Array, Math, Binary Search, Counting, Enumeration, Prefix Sum | Counting with prefix sums over multiples |
+| 1866 | [Number of Ways to Rearrange Sticks With K Sticks Visible](1866-number-of-ways-to-rearrange-sticks-with-k-sticks-visible/solution.md) | Hard | Math, Dynamic Programming, Combinatorics | DP placing the shortest stick last (Stirling numbers of the first kind) |
+| 1872 | [Stone Game VIII](1872-stone-game-viii/solution.md) | Hard | Array, Math, Dynamic Programming, Minimax, Prefix Sum, Game Theory, Zero-Sum Game | Minimax DP over prefix sums, suffix maximum |
+| 1879 | [Minimum XOR Sum of Two Arrays](1879-minimum-xor-sum-of-two-arrays/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Bitmask, Hungarian Algorithm, Bipartite Graph, Successive Shortest Path Algorithm | Bitmask DP over the used elements of the second array |
+| 1883 | [Minimum Skips to Arrive at Meeting On Time](1883-minimum-skips-to-arrive-at-meeting-on-time/solution.md) | Hard | Array, Dynamic Programming | DP on (roads done, skips used) with integer-scaled time |
+| 1889 | [Minimum Space Wasted From Packaging](1889-minimum-space-wasted-from-packaging/solution.md) | Hard | Array, Binary Search, Sorting, Prefix Sum | Sort and binary-search package ranges per box size |
+| 1896 | [Minimum Cost to Change the Final Value of Expression](1896-minimum-cost-to-change-the-final-value-of-expression/solution.md) | Hard | Math, String, Dynamic Programming, Stack | Stack evaluation of (value, flip cost) pairs |
+| 1900 | [The Earliest and Latest Rounds Where Players Compete](1900-the-earliest-and-latest-rounds-where-players-compete/solution.md) | Hard | Dynamic Programming, Memoization | Memoized DP on (players left, two positions), enumerating match outcomes |

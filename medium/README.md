@@ -1,6 +1,6 @@
 # Medium problems
 
-741 solved. Back to the [main index](../README.md).
+780 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -745,3 +745,42 @@
 | 1792 | [Maximum Average Pass Ratio](1792-maximum-average-pass-ratio/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy with a max-heap on marginal gain |
 | 1797 | [Design Authentication Manager](1797-design-authentication-manager/solution.md) | Medium | Hash Table, Linked List, Design, Doubly-Linked List | Hash map in expiry order with lazy eviction |
 | 1798 | [Maximum Number of Consecutive Values You Can Make](1798-maximum-number-of-consecutive-values-you-can-make/solution.md) | Medium | Array, Greedy, Sorting | Sort and grow the reachable prefix |
+| 1801 | [Number of Orders in the Backlog](1801-number-of-orders-in-the-backlog/solution.md) | Medium | Array, Heap (Priority Queue), Simulation | Order book with a max-heap of buys and a min-heap of sells |
+| 1802 | [Maximum Value at a Given Index in a Bounded Array](1802-maximum-value-at-a-given-index-in-a-bounded-array/solution.md) | Medium | Math, Binary Search, Greedy | Binary search on the answer with arithmetic-series sums |
+| 1806 | [Minimum Number of Operations to Reinitialize a Permutation](1806-minimum-number-of-operations-to-reinitialize-a-permutation/solution.md) | Medium | Array, Math, Simulation | Track one index through the inverse permutation |
+| 1807 | [Evaluate the Bracket Pairs of a String](1807-evaluate-the-bracket-pairs-of-a-string/solution.md) | Medium | Array, Hash Table, String | Single scan with a hash map for bracket keys |
+| 1813 | [Sentence Similarity III](1813-sentence-similarity-iii/solution.md) | Medium | Array, Two Pointers, String | Common prefix and suffix of word lists |
+| 1814 | [Count Nice Pairs in an Array](1814-count-nice-pairs-in-an-array/solution.md) | Medium | Array, Hash Table, Math, Counting | Hash map counting of x - rev(x) |
+| 1817 | [Finding the Users Active Minutes](1817-finding-the-users-active-minutes/solution.md) | Medium | Array, Hash Table | Hash map of sets, then count by set size |
+| 1818 | [Minimum Absolute Sum Difference](1818-minimum-absolute-sum-difference/solution.md) | Medium | Array, Binary Search, Sorting, Ordered Set | Sorted copy and binary search for the best single replacement |
+| 1823 | [Find the Winner of the Circular Game](1823-find-the-winner-of-the-circular-game/solution.md) | Medium | Array, Math, Recursion, Queue, Simulation | Josephus recurrence, iterative |
+| 1824 | [Minimum Sideway Jumps](1824-minimum-sideway-jumps/solution.md) | Medium | Array, Dynamic Programming, Greedy | Rolling DP over three lanes |
+| 1828 | [Queries on Number of Points Inside a Circle](1828-queries-on-number-of-points-inside-a-circle/solution.md) | Medium | Array, Math, Geometry | Squared-distance check per query |
+| 1829 | [Maximum XOR for Each Query](1829-maximum-xor-for-each-query/solution.md) | Medium | Array, Bit Manipulation, Prefix Sum | Running XOR with a bit mask |
+| 1833 | [Maximum Ice Cream Bars](1833-maximum-ice-cream-bars/solution.md) | Medium | Array, Greedy, Sorting, Counting Sort | Greedy cheapest-first with counting sort |
+| 1834 | [Single-Threaded CPU](1834-single-threaded-cpu/solution.md) | Medium | Array, Sorting, Heap (Priority Queue) | Event simulation with a min-heap |
+| 1838 | [Frequency of the Most Frequent Element](1838-frequency-of-the-most-frequent-element/solution.md) | Medium | Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum | Sort and sliding window on raise cost |
+| 1839 | [Longest Substring Of All Vowels in Order](1839-longest-substring-of-all-vowels-in-order/solution.md) | Medium | String, Sliding Window | One pass over non-decreasing runs, counting vowel kinds |
+| 1845 | [Seat Reservation Manager](1845-seat-reservation-manager/solution.md) | Medium | Design, Heap (Priority Queue) | Min-heap of returned seats plus a counter for untouched ones |
+| 1846 | [Maximum Element After Decreasing and Rearranging](1846-maximum-element-after-decreasing-and-rearranging/solution.md) | Medium | Array, Greedy, Sorting | Sort, then greedily climb by at most one per element |
+| 1849 | [Splitting a String Into Descending Consecutive Values](1849-splitting-a-string-into-descending-consecutive-values/solution.md) | Medium | String, Backtracking, Enumeration | Try every first piece, then backtrack with the next value forced |
+| 1850 | [Minimum Adjacent Swaps to Reach the Kth Smallest Number](1850-minimum-adjacent-swaps-to-reach-the-kth-smallest-number/solution.md) | Medium | Two Pointers, String, Greedy | Next permutation k times, then greedy bubbling of the nearest matching digit |
+| 1855 | [Maximum Distance Between a Pair of Values](1855-maximum-distance-between-a-pair-of-values/solution.md) | Medium | Array, Two Pointers, Binary Search | Two pointers |
+| 1856 | [Maximum Subarray Min-Product](1856-maximum-subarray-min-product/solution.md) | Medium | Array, Stack, Monotonic Stack, Prefix Sum, Cartesian Tree | Monotonic stack with prefix sums |
+| 1860 | [Incremental Memory Leak](1860-incremental-memory-leak/solution.md) | Medium | Math, Simulation | Simulation |
+| 1861 | [Rotating the Box](1861-rotating-the-box/solution.md) | Medium | Array, Two Pointers, Matrix | Per-row gravity scan while rotating |
+| 1864 | [Minimum Number of Swaps to Make the Binary String Alternating](1864-minimum-number-of-swaps-to-make-the-binary-string-alternating/solution.md) | Medium | String, Greedy | Count mismatches against both alternating patterns |
+| 1865 | [Finding Pairs With a Certain Sum](1865-finding-pairs-with-a-certain-sum/solution.md) | Medium | Array, Hash Table, Design | Hash map of the long array's values, scan the short array |
+| 1870 | [Minimum Speed to Arrive on Time](1870-minimum-speed-to-arrive-on-time/solution.md) | Medium | Array, Binary Search | Binary search on the answer |
+| 1871 | [Jump Game VII](1871-jump-game-vii/solution.md) | Medium | String, Dynamic Programming, Sliding Window, Prefix Sum | Reachability DP with a sliding-window count |
+| 1877 | [Minimize Maximum Pair Sum in Array](1877-minimize-maximum-pair-sum-in-array/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting | Sort, then pair smallest with largest (two pointers) |
+| 1878 | [Get Biggest Three Rhombus Sums in a Grid](1878-get-biggest-three-rhombus-sums-in-a-grid/solution.md) | Medium | Array, Math, Sorting, Heap (Priority Queue), Matrix, Prefix Sum | Enumerate every rhombus, keep the top three distinct sums |
+| 1881 | [Maximum Value after Insertion](1881-maximum-value-after-insertion/solution.md) | Medium | String, Greedy | Greedy: insert at the first digit the new digit beats |
+| 1882 | [Process Tasks Using Servers](1882-process-tasks-using-servers/solution.md) | Medium | Array, Heap (Priority Queue) | Two heaps (free and busy servers) with a time jump |
+| 1884 | [Egg Drop With 2 Eggs and N Floors](1884-egg-drop-with-2-eggs-and-n-floors/solution.md) | Medium | Math, Dynamic Programming | Reverse question: floors covered by k drops is k(k+1)/2 |
+| 1887 | [Reduction Operations to Make the Array Elements Equal](1887-reduction-operations-to-make-the-array-elements-equal/solution.md) | Medium | Array, Sorting | Sort, then count distinct values below each element |
+| 1888 | [Minimum Number of Flips to Make the Binary String Alternating](1888-minimum-number-of-flips-to-make-the-binary-string-alternating/solution.md) | Medium | String, Dynamic Programming, Sliding Window | Sliding window of length n over s + s |
+| 1894 | [Find the Student that Will Replace the Chalk](1894-find-the-student-that-will-replace-the-chalk/solution.md) | Medium | Array, Binary Search, Simulation, Prefix Sum | Skip full rounds with modulo, then one scan |
+| 1895 | [Largest Magic Square](1895-largest-magic-square/solution.md) | Medium | Array, Matrix, Prefix Sum | Row and column prefix sums, sizes tried largest first |
+| 1898 | [Maximum Number of Removable Characters](1898-maximum-number-of-removable-characters/solution.md) | Medium | Array, Two Pointers, String, Binary Search | Binary search on the answer with a two-pointer subsequence check |
+| 1899 | [Merge Triplets to Form Target Triplet](1899-merge-triplets-to-form-target-triplet/solution.md) | Medium | Array, Greedy | Greedy: keep only triplets bounded by the target |

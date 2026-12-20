@@ -84,6 +84,8 @@ flowchart TD
 | 1673 | [Find the Most Competitive Subsequence](#p1673) | Trung bình | Monotonic increasing stack with a length budget |
 | 1696 | [Jump Game VI](#p1696) | Trung bình | DP with a monotonic deque over the last k states |
 | 1776 | [Car Fleet II](#p1776) | Khó | Monotonic stack from the front car backwards |
+| 1856 | [Maximum Subarray Min-Product](#p1856) | Trung bình | Monotonic stack with prefix sums |
+| 1896 | [Minimum Cost to Change the Final Value of Expression](#p1896) | Khó | Stack evaluation of (value, flip cost) pairs |
 
 ---
 
@@ -776,10 +778,10 @@ Ví dụ này cho thấy vì sao phải làm tròn về 0: `-3 // 2` trong Pytho
 
 - [224. Basic Calculator](#p0224) (Math, Stack, String)
 - [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Math, Stack, String)
+- [1896. Minimum Cost to Change the Final Value of Expression](#p1896) (Math, Stack, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
-- [32. Longest Valid Parentheses](#p0032) (Stack, String)
 
 ---
 
@@ -2297,7 +2299,7 @@ Lượt phải giống hệt nhưng đi từ cuối về đầu và pop khi `≥
 - [84. Largest Rectangle in Histogram](#p0084): cùng hai lượt ngăn xếp đơn điệu để tìm phạm vi mà mỗi cột là thấp nhất.
 - [2104. Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/): áp dụng kỹ thuật này hai lần (cho max và cho min).
 - [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828): kỹ thuật đóng góp trên chuỗi.
-- [1856. Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/): ngăn xếp đơn điệu kết hợp tổng tiền tố.
+- [1856. Maximum Subarray Min-Product](#p1856): ngăn xếp đơn điệu kết hợp tổng tiền tố.
 
 ### Bài liên quan (cùng tag)
 
@@ -3978,7 +3980,7 @@ flowchart LR
 - [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): bài gốc của hàng đợi đơn điệu.
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425): gần như cùng công thức, nhưng được phép bắt đầu và dừng ở bất kỳ đâu.
 - [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862): hàng đợi đơn điệu trên tổng tiền tố, khó hơn một bậc.
-- [1871. Jump Game VII](https://leetcode.com/problems/jump-game-vii/): nhảy trong một khoảng, tối ưu bằng cửa sổ trượt đếm số ô tới được.
+- [1871. Jump Game VII](10-quy-hoach-dong.md#p1871): nhảy trong một khoảng, tối ưu bằng cửa sổ trượt đếm số ô tới được.
 
 ### Bài liên quan (cùng tag)
 
@@ -4077,3 +4079,191 @@ Kết quả `[2, 1, 1.5, -1]`. Ở xe 0, ứng viên đúng là xe 3, đầu đo
 - [150. Evaluate Reverse Polish Notation](#p0150) (Array, Math, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1856"></a>1856. Maximum Subarray Min-Product
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack, Prefix Sum, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-min-product/) · [Lời giải 4 ngôn ngữ](../../medium/1856-maximum-subarray-min-product/)
+
+### Bài toán hỏi gì
+
+Với một đoạn con liên tiếp của mảng số dương, "tích min" là phần tử nhỏ nhất của đoạn nhân với tổng của đoạn. Hãy tìm tích min lớn nhất trên mọi đoạn khác rỗng, rồi trả về nó theo modulo 10^9 + 7 (so sánh trên giá trị thật, chỉ lấy modulo ở cuối).
+
+### Cách nghĩ
+
+- **Ngây thơ:** có O(n²) đoạn; duy trì min và tổng khi kéo dài đầu phải thì mỗi đoạn O(1), tổng O(n²). Với n = 10^5 là quá chậm.
+- **Đổi góc nhìn:** thay vì liệt kê đoạn, hãy **cố định phần tử đóng vai min**. Giả sử `nums[k]` là min. Đoạn nào cho tích lớn nhất?
+- Vì mọi số đều **dương**, tổng chỉ tăng khi đoạn rộng ra. Vậy với min là `nums[k]`, ta muốn đoạn **rộng nhất có thể** mà vẫn giữ `nums[k]` là min: kéo sang trái tới ngay sau phần tử nhỏ hơn gần nhất, kéo sang phải tới ngay trước phần tử nhỏ hơn gần nhất.
+- Bài toán thành: với mỗi phần tử, tìm "phần tử nhỏ hơn gần nhất" ở hai phía. Đó đúng là việc của **ngăn xếp đơn điệu**, giống hệt bài hình chữ nhật lớn nhất trong biểu đồ cột [84. Largest Rectangle in Histogram](#p0084) (ở đó nhân với độ rộng, ở đây nhân với tổng).
+- Tổng của đoạn lấy O(1) nhờ **tổng tiền tố**.
+- **Bẫy tràn số:** tích có thể tới 10^7 · 10^12 = 10^19, vượt `long` có dấu (khoảng 9,2 · 10^18). Python không lo; JS/TS dùng `BigInt` cho tích; C# dùng `ulong`. Và không được lấy modulo trước khi so sánh, vì modulo phá vỡ thứ tự.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng đoạn `[l, r]` là `prefix[r + 1] - prefix[l]`.
+- Ngăn xếp đơn điệu tìm phần tử nhỏ hơn gần nhất, như [84. Largest Rectangle in Histogram](#p0084) và [739. Daily Temperatures](#p0739).
+- Giới hạn kiểu số nguyên trong từng ngôn ngữ.
+
+### Ý tưởng và sơ đồ
+
+Ngăn xếp giữ các chỉ số có giá trị **tăng dần**. Khi gặp `nums[i]` không lớn hơn đỉnh, đỉnh `k` bị lấy ra: `i` chính là biên phải (phần tử nhỏ hơn hoặc bằng đầu tiên bên phải), còn phần tử ngay dưới `k` trong ngăn xếp là biên trái. Ta thêm một lính canh giá trị 0 ở cuối để mọi phần tử đều được lấy ra.
+
+Ví dụ `nums = [3, 1, 5, 6, 4, 2]`, tổng tiền tố `[0, 3, 4, 9, 15, 19, 21]`:
+
+```mermaid
+flowchart TD
+    A["i=1 (1): lấy 3, đoạn [0,0]<br/>3 × 3 = 9"] --> B["i=4 (4): lấy 6, đoạn [3,3]<br/>6 × 6 = 36"]
+    B --> C["i=4: lấy 5, đoạn [2,3]<br/>5 × 11 = 55"]
+    C --> D["i=5 (2): lấy 4, đoạn [2,4]<br/>4 × 15 = 60"]
+    D --> E["i=6 (lính canh 0): lấy 2, đoạn [2,5]<br/>2 × 17 = 34; lấy 1, đoạn [0,5]: 1 × 21"]
+    E --> R(["Lớn nhất: 60"])
+```
+
+Cơ chế lấy ra và xác định đoạn của một phần tử:
+
+```mermaid
+flowchart LR
+    X["Xét i, cur = nums[i]<br/>(0 nếu i = n)"] --> Q{"đỉnh có nums ≥ cur?"}
+    Q -- "Có" --> P["k = pop()<br/>left = đỉnh mới + 1 (hoặc 0)"]
+    P --> U["best = max(best,<br/>nums[k] × (prefix[i] - prefix[left]))"]
+    U --> Q
+    Q -- "Không" --> S["push(i)"]
+```
+
+Với các giá trị bằng nhau, bản sao đầu tiên bị lấy ra sớm nên đoạn của nó bị cắt ngắn, nhưng bản sao cuối cùng nhận đủ đoạn rộng nhất, nên đáp án không bị sót.
+
+### Các bước giải
+
+1. Tính tổng tiền tố.
+2. Duyệt `i` từ 0 đến `n` (tại `i = n` dùng giá trị lính canh 0).
+3. Khi đỉnh ngăn xếp có giá trị `>=` giá trị hiện tại: lấy `k` ra, tính biên trái, cập nhật `best` với `nums[k]` nhân tổng đoạn.
+4. Đẩy `i` vào ngăn xếp.
+5. Trả về `best % (10^9 + 7)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra ngăn xếp đúng một lần.
+- **Bộ nhớ:** O(n) cho tổng tiền tố và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cố định phần tử làm min (hoặc max)"**: biến bài toán trên mọi đoạn thành n bài toán "đoạn rộng nhất quanh mỗi phần tử".
+- Ngăn xếp đơn điệu cho **cả hai biên** trong một lượt: biên phải là phần tử đẩy nó ra, biên trái là phần tử nằm dưới nó.
+- Chọn `>=` hay `>` khi lấy ra quyết định cách xử lý giá trị trùng; ở bài tìm max thì cách nào cũng được, ở bài đếm tổng (như [907. Sum of Subarray Minimums](#p0907)) phải tránh đếm trùng.
+- Luôn ước lượng độ lớn kết quả trước khi chọn kiểu số; "modulo ở cuối" nghĩa là phải giữ giá trị thật khi so sánh.
+
+### Bài nâng cao gợi ý
+
+- [84. Largest Rectangle in Histogram](#p0084): cùng khung ngăn xếp đơn điệu, nhân min với độ rộng.
+- [907. Sum of Subarray Minimums](#p0907): cộng min của mọi đoạn, cần xử lý trùng cẩn thận.
+- [2104. Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/): áp dụng cùng kỹ thuật cho cả min và max.
+- [2281. Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/): bản khó, cộng tích min nhân tổng trên mọi đoạn, cần tổng tiền tố của tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [654. Maximum Binary Tree](13-cay-nhi-phan.md#p0654) (Array, Cartesian Tree, Monotonic Stack, Stack)
+- [1124. Longest Well-Performing Interval](18-mang-cong-don-va-cay-fenwick.md#p1124) (Array, Monotonic Stack, Prefix Sum, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Cartesian Tree, Monotonic Stack, Stack)
+- [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Cartesian Tree, Monotonic Stack, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1896"></a>1896. Minimum Cost to Change the Final Value of Expression
+
+**Độ khó:** Khó · **Tag:** Math, String, Dynamic Programming, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/) · [Lời giải 4 ngôn ngữ](../../hard/1896-minimum-cost-to-change-the-final-value-of-expression/)
+
+### Bài toán hỏi gì
+
+Cho một biểu thức logic gồm `0`, `1`, `&`, `|` và dấu ngoặc, tính từ trái sang phải (ngoặc trước, `&` và `|` ngang hàng nhau). Mỗi thao tác đổi một chữ số (0 ↔ 1) hoặc đổi một toán tử (`&` ↔ `|`). Tìm số thao tác ít nhất để **giá trị cuối cùng** của biểu thức bị đảo.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập ký tự bị đổi rồi tính lại biểu thức: số tập con là hàm mũ theo độ dài, hoàn toàn bất khả thi với chuỗi dài 10^5.
+- **Câu hỏi mở khóa:** để đảo một biểu thức con, ta cần biết gì về các phần của nó? Chỉ hai thứ: **giá trị hiện tại** và **chi phí nhỏ nhất để đảo** giá trị đó. Đây là tư duy quy hoạch động trên cây biểu thức: mỗi nút được tóm tắt bằng cặp `(giá trị, chi phí đảo)`.
+- Một chữ số: `(d, 1)`. Ghép hai cặp `(v1, c1)` và `(v2, c2)` bằng toán tử, ta suy luận theo từng trường hợp:
+  - `&`, cả hai bằng 1: kết quả 1; chỉ cần kéo một bên về 0, chi phí `min(c1, c2)`.
+  - `&`, cả hai bằng 0: kết quả 0; muốn ra 1 thì phải biến `&` thành `|` **và** một bên thành 1: `min(c1, c2) + 1`. (Đổi cả hai bên tốn `c1 + c2`, không bao giờ rẻ hơn vì mỗi chi phí ≥ 1.)
+  - `&`, hai bên khác nhau: kết quả 0; chỉ cần đổi `&` thành `|`: chi phí 1.
+  - `|` đối xứng: cả hai 0 tốn `min`, cả hai 1 tốn `min + 1`, khác nhau tốn 1.
+- **Đánh giá biểu thức:** vì không có độ ưu tiên, chỉ cần một ngăn xếp cho dấu ngoặc. Gặp `(` thì cất cặp hiện tại và toán tử đang chờ; gặp `)` thì biểu thức bên trong trở thành một toán hạng, ghép vào cặp vừa lấy ra.
+- Không cần dựng cây thật; ngăn xếp chính là cách duyệt cây theo thứ tự sau.
+
+### Kiến thức cần có trước
+
+- Đánh giá biểu thức có ngoặc bằng ngăn xếp, như [150. Evaluate Reverse Polish Notation](#p0150) hay [224. Basic Calculator](#p0224).
+- Phép logic AND/OR và bảng chân trị.
+- Tư duy quy hoạch động "mỗi bài toán con trả về một bản tóm tắt đủ dùng".
+
+### Ý tưởng và sơ đồ
+
+Biểu thức `1&(0|1)`: phần trong ngoặc `0|1` có giá trị 1, đảo tốn 1 (đổi `|` thành `&`). Sau đó `1 & 1`:
+
+```mermaid
+flowchart TD
+    R["1 AND (0 OR 1)<br/>giá trị 1, chi phí min(1, 1) = 1"] --> L["chữ số 1<br/>(1, 1)"]
+    R --> P["(0 OR 1)<br/>hai bên khác nhau: (1, 1)"]
+    P --> A["chữ số 0<br/>(0, 1)"]
+    P --> B["chữ số 1<br/>(1, 1)"]
+```
+
+Đáp án là 1: đổi một chữ số 1 thành 0, hoặc đổi `|` thành `&` trong ngoặc. Bảng quyết định khi ghép hai cặp:
+
+```mermaid
+flowchart LR
+    G["Ghép (v1, c1) op (v2, c2)"] --> Q{"v1 = v2?"}
+    Q -- "Khác nhau" --> X(["chi phí 1:<br/>chỉ đổi toán tử"])
+    Q -- "Bằng nhau" --> S{"Toán tử làm kết quả<br/>'bám' vào giá trị đó?<br/>AND với 1, OR với 0"}
+    S -- "Có" --> M(["chi phí min(c1, c2):<br/>đổi một bên là đủ"])
+    S -- "Không" --> P(["chi phí min(c1, c2) + 1:<br/>đổi toán tử và một bên"])
+```
+
+Vòng đọc biểu thức với ngăn xếp:
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự ch"] --> D{"ch là gì?"}
+    D -- "0 hoặc 1" --> E["toán hạng (d, 1)<br/>cur rỗng: cur = toán hạng<br/>ngược lại: cur = ghép(cur, op, toán hạng)"]
+    D -- "AND / OR" --> F["op = ch"]
+    D -- "(" --> G["đẩy (cur, op), bắt đầu tầng mới"]
+    D -- ")" --> H["toán hạng = cur<br/>lấy (cur, op) ra, ghép như trên"]
+```
+
+### Các bước giải
+
+1. Giữ `cur` (cặp của phần đã đọc ở tầng hiện tại, ban đầu rỗng), `op` (toán tử đang chờ) và ngăn xếp `saved`.
+2. Chữ số: tạo `(d, 1)` rồi gán hoặc ghép vào `cur`.
+3. Toán tử: lưu vào `op`.
+4. `(`: đẩy `(cur, op)` vào ngăn xếp, đặt lại tầng mới.
+5. `)`: lấy cặp bên trong làm toán hạng, lấy `(cur, op)` ngoài ra và ghép.
+6. Trả về chi phí của cặp cuối cùng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự xử lý một lần, mỗi phép ghép O(1).
+- **Bộ nhớ:** O(n) cho ngăn xếp khi lồng ngoặc sâu.
+
+### Sau bài này bạn nên biết
+
+- **DP trên cây biểu thức:** mỗi biểu thức con được tóm tắt bằng một bộ nhỏ (ở đây là giá trị và chi phí đảo); nút cha chỉ cần bộ của hai con.
+- **Phân tích theo trường hợp** là cốt lõi: liệt kê đủ các tổ hợp giá trị của hai bên và toán tử, chứng minh vì sao phương án được chọn là rẻ nhất.
+- Biểu thức **không có độ ưu tiên** chỉ cần một ngăn xếp cho ngoặc; nếu có ưu tiên (như `*` trước `+`), cần thêm ngăn xếp toán tử.
+- Chi phí của mỗi toán hạng luôn ≥ 1, đó là lý do "đổi toán tử + một bên" luôn không tệ hơn "đổi cả hai bên".
+
+### Bài nâng cao gợi ý
+
+- [1106. Parsing A Boolean Expression](#p1106): đánh giá biểu thức logic có ngoặc bằng ngăn xếp, nền tảng trực tiếp của bài này.
+- [224. Basic Calculator](#p0224): ngăn xếp cho ngoặc và dấu trong biểu thức số học.
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241): mỗi biểu thức con trả về tập kết quả, tư duy "tóm tắt bài toán con" tương tự.
+- [150. Evaluate Reverse Polish Notation](#p0150): đánh giá biểu thức hậu tố, bài khởi động cho kỹ thuật ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [32. Longest Valid Parentheses](#p0032) (Dynamic Programming, Stack, String)
+- [224. Basic Calculator](#p0224) (Math, Stack, String)
+- [227. Basic Calculator II](#p0227) (Math, Stack, String)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Math, String)
+- [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488) (Dynamic Programming, Stack, String)
+- [678. Valid Parenthesis String](#p0678) (Dynamic Programming, Stack, String)
