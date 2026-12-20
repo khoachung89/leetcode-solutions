@@ -1,0 +1,8 @@
+{
+  "id": 556,
+  "title": "Next Greater Element III",
+  "slug": "next-greater-element-iii",
+  "difficulty": "Medium",
+  "tags": ["Math", "Two Pointers", "String"],
+  "technique": "Next permutation of the digits"
+}

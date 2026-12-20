@@ -1,0 +1,8 @@
+{
+  "id": 553,
+  "title": "Optimal Division",
+  "slug": "optimal-division",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming"],
+  "technique": "Math observation: divide by the smallest denominator"
+}

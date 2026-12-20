@@ -1,0 +1,11 @@
+{
+  "function": "reverseWords",
+  "cases": [
+    {"input": ["Let's take LeetCode contest"], "output": "s'teL ekat edoCteeL tsetnoc"},
+    {"input": ["Mr Ding"], "output": "rM gniD"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["abc"], "output": "cba"},
+    {"input": ["a b c"], "output": "a b c"},
+    {"input": ["racecar level 12345"], "output": "racecar level 54321"}
+  ]
+}

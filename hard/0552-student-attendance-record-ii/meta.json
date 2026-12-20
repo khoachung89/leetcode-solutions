@@ -1,0 +1,8 @@
+{
+  "id": 552,
+  "title": "Student Attendance Record II",
+  "slug": "student-attendance-record-ii",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming"],
+  "technique": "Bottom-up DP over (absences, trailing lates) states"
+}

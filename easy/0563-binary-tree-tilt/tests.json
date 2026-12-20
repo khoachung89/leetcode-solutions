@@ -1,0 +1,13 @@
+{
+  "function": "findTilt",
+  "types": {"args": ["TreeNode"]},
+  "cases": [
+    {"input": [[1, 2, 3]], "output": 1},
+    {"input": [[4, 2, 9, 3, 5, null, 7]], "output": 15},
+    {"input": [[21, 7, 14, 1, 1, 2, 2, 3, 3]], "output": 9},
+    {"input": [[]], "output": 0},
+    {"input": [[5]], "output": 0},
+    {"input": [[1, -1000, 1000]], "output": 2000},
+    {"input": [[1, 2, null, 3, null, 4]], "output": 20}
+  ]
+}

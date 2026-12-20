@@ -1,0 +1,8 @@
+{
+  "id": 554,
+  "title": "Brick Wall",
+  "slug": "brick-wall",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Hash map counting brick-edge positions"
+}

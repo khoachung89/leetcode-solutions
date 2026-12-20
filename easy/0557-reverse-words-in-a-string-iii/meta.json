@@ -1,0 +1,8 @@
+{
+  "id": 557,
+  "title": "Reverse Words in a String III",
+  "slug": "reverse-words-in-a-string-iii",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers reversing each word"
+}

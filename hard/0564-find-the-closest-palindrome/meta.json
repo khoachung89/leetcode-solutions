@@ -1,0 +1,8 @@
+{
+  "id": 564,
+  "title": "Find the Closest Palindrome",
+  "slug": "find-the-closest-palindrome",
+  "difficulty": "Hard",
+  "tags": ["Math", "String"],
+  "technique": "Candidate palindromes from the mirrored left half"
+}
