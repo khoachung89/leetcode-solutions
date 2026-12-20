@@ -1,0 +1,8 @@
+{
+  "id": 2244,
+  "title": "Minimum Rounds to Complete All Tasks",
+  "slug": "minimum-rounds-to-complete-all-tasks",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy", "Counting"],
+  "technique": "Count each difficulty, then ceil(count / 3) rounds"
+}

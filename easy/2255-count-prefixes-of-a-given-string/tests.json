@@ -1,0 +1,11 @@
+{
+  "function": "countPrefixes",
+  "cases": [
+    {"input": [["a", "b", "c", "ab", "bc", "abc"], "abc"], "output": 3},
+    {"input": [["a", "a"], "aa"], "output": 2},
+    {"input": [["abcd"], "abc"], "output": 0},
+    {"input": [["abc", "abc", "ab"], "abc"], "output": 3},
+    {"input": [["x", "y"], "z"], "output": 0},
+    {"input": [["z"], "z"], "output": 1}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2245,
+  "title": "Maximum Trailing Zeros in a Cornered Path",
+  "slug": "maximum-trailing-zeros-in-a-cornered-path",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Prefix Sum"],
+  "technique": "Row and column prefix sums of factors 2 and 5; try 4 L-shapes per corner"
+}

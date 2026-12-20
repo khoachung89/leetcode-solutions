@@ -1,0 +1,8 @@
+{
+  "id": 2243,
+  "title": "Calculate Digit Sum of a String",
+  "slug": "calculate-digit-sum-of-a-string",
+  "difficulty": "Easy",
+  "tags": ["String", "Simulation"],
+  "technique": "Simulate rounds of grouping and summing digits"
+}

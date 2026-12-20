@@ -1,0 +1,12 @@
+{
+  "function": "countLatticePoints",
+  "cases": [
+    {"input": [[[2, 2, 1]]], "output": 5},
+    {"input": [[[2, 2, 2], [3, 4, 1]]], "output": 16},
+    {"input": [[[5, 5, 1]]], "output": 5},
+    {"input": [[[1, 1, 1], [1, 1, 1]]], "output": 5},
+    {"input": [[[10, 10, 3], [50, 50, 1]]], "output": 34},
+    {"input": [[[3, 3, 2], [3, 3, 1]]], "output": 13},
+    {"input": [[[100, 100, 100]]], "output": 31417}
+  ]
+}
