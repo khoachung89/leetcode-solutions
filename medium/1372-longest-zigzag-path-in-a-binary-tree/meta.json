@@ -1,0 +1,8 @@
+{
+  "id": 1372,
+  "title": "Longest ZigZag Path in a Binary Tree",
+  "slug": "longest-zigzag-path-in-a-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Tree", "Depth-First Search", "Binary Tree", "DP on Trees"],
+  "technique": "Top-down DFS carrying the zigzag length for each last direction"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "sortString",
+  "cases": [
+    {"input": ["aaaabbbbcccc"], "output": "abccbaabccba"},
+    {"input": ["rat"], "output": "art"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["zzz"], "output": "zzz"},
+    {"input": ["zyxa"], "output": "axyz"},
+    {"input": ["aabbz"], "output": "abzba"},
+    {"input": ["leetcode"], "output": "cdelotee"}
+  ]
+}

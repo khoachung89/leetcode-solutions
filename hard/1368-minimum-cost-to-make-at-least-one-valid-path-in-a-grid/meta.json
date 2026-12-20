@@ -1,0 +1,8 @@
+{
+  "id": 1368,
+  "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+  "slug": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+  "difficulty": "Hard",
+  "tags": ["Array", "Breadth-First Search", "Graph Theory", "Heap (Priority Queue)", "Matrix", "Shortest Path", "0-1 BFS", "Dijkstra's Algorithm"],
+  "technique": "0-1 BFS (deque shortest path with edge weights 0 and 1)"
+}

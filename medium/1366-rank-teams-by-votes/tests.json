@@ -1,0 +1,12 @@
+{
+  "function": "rankTeams",
+  "cases": [
+    {"input": [["ABC", "ACB", "ABC", "ACB", "ACB"]], "output": "ACB"},
+    {"input": [["WXYZ", "XYZW"]], "output": "XWYZ"},
+    {"input": [["ZMNAGUEDSJYLBOPHRQICWFXTVK"]], "output": "ZMNAGUEDSJYLBOPHRQICWFXTVK"},
+    {"input": [["A"]], "output": "A"},
+    {"input": [["BCA", "CAB", "ABC"]], "output": "ABC"},
+    {"input": [["ZYX", "ZYX", "XZY"]], "output": "ZXY"},
+    {"input": [["BA", "AB"]], "output": "AB"}
+  ]
+}

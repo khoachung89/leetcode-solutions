@@ -1,0 +1,14 @@
+{
+  "function": "closestDivisors",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [8], "output": [3, 3]},
+    {"input": [123], "output": [5, 25]},
+    {"input": [999], "output": [25, 40]},
+    {"input": [1], "output": [1, 2]},
+    {"input": [2], "output": [2, 2]},
+    {"input": [14], "output": [4, 4]},
+    {"input": [1000000000], "output": [23658, 42269]},
+    {"input": [999999999], "output": [31250, 32000]}
+  ]
+}

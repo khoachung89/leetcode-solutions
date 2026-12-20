@@ -1,0 +1,8 @@
+{
+  "id": 1373,
+  "title": "Maximum Sum BST in Binary Tree",
+  "slug": "maximum-sum-bst-in-binary-tree",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree", "DP on Trees"],
+  "technique": "Post-order DP returning (is BST, min, max, sum) per subtree"
+}
