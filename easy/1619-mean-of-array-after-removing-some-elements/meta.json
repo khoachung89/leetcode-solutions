@@ -1,0 +1,8 @@
+{
+  "id": 1619,
+  "title": "Mean of Array After Removing Some Elements",
+  "slug": "mean-of-array-after-removing-some-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting"],
+  "technique": "Sort, drop 5% at each end, average the rest"
+}

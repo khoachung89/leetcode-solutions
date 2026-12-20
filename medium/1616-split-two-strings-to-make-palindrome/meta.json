@@ -1,0 +1,8 @@
+{
+  "id": 1616,
+  "title": "Split Two Strings to Make Palindrome",
+  "slug": "split-two-strings-to-make-palindrome",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Greedy two pointers across both strings, then check the middle"
+}

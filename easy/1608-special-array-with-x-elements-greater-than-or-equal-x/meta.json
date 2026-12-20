@@ -1,0 +1,8 @@
+{
+  "id": 1608,
+  "title": "Special Array With X Elements Greater Than or Equal X",
+  "slug": "special-array-with-x-elements-greater-than-or-equal-x",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search", "Sorting"],
+  "technique": "Counting sort with values capped at n, suffix counts from n down"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1610,
+  "title": "Maximum Number of Visible Points",
+  "slug": "maximum-number-of-visible-points",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Geometry", "Sliding Window", "Sorting"],
+  "technique": "Polar angles sorted and doubled, sliding window of width angle"
+}
