@@ -1,0 +1,8 @@
+{
+  "id": 1143,
+  "title": "Longest Common Subsequence",
+  "slug": "longest-common-subsequence",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Longest Common Subsequence"],
+  "technique": "2D prefix DP compressed to one row"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1140,
+  "title": "Stone Game II",
+  "slug": "stone-game-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming", "Minimax", "Prefix Sum", "Game Theory", "Zero-Sum Game"],
+  "technique": "Minimax DP over (start index, M) with suffix sums"
+}

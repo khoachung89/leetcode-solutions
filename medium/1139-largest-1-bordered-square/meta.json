@@ -1,0 +1,8 @@
+{
+  "id": 1139,
+  "title": "Largest 1-Bordered Square",
+  "slug": "largest-1-bordered-square",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Prefix runs of 1s (left and up) per cell"
+}
