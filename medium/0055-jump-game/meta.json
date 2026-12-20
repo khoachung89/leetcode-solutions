@@ -1,0 +1,8 @@
+{
+  "id": 55,
+  "title": "Jump Game",
+  "slug": "jump-game",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy scan tracking the farthest reachable index"
+}

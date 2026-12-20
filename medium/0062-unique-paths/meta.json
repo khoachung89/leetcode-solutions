@@ -1,0 +1,8 @@
+{
+  "id": 62,
+  "title": "Unique Paths",
+  "slug": "unique-paths",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming", "Combinatorics"],
+  "technique": "Grid DP with a single rolling row: paths = from above + from the left"
+}

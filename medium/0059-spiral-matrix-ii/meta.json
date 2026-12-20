@@ -1,0 +1,8 @@
+{
+  "id": 59,
+  "title": "Spiral Matrix II",
+  "slug": "spiral-matrix-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Fill ring by ring with four shrinking boundaries"
+}

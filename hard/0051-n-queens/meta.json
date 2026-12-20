@@ -1,0 +1,8 @@
+{
+  "id": 51,
+  "title": "N-Queens",
+  "slug": "n-queens",
+  "difficulty": "Hard",
+  "tags": ["Array", "Backtracking", "Algorithm X"],
+  "technique": "Row-by-row backtracking with column and diagonal occupancy sets"
+}

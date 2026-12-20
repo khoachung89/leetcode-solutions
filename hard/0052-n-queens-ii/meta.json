@@ -1,0 +1,8 @@
+{
+  "id": 52,
+  "title": "N-Queens II",
+  "slug": "n-queens-ii",
+  "difficulty": "Hard",
+  "tags": ["Backtracking", "Algorithm X"],
+  "technique": "Row-by-row backtracking with bitmasks for attacked columns and diagonals"
+}

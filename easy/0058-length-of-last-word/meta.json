@@ -1,0 +1,8 @@
+{
+  "id": 58,
+  "title": "Length of Last Word",
+  "slug": "length-of-last-word",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Scan from the end: skip trailing spaces, then count letters"
+}

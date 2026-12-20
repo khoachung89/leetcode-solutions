@@ -1,0 +1,8 @@
+{
+  "id": 61,
+  "title": "Rotate List",
+  "slug": "rotate-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Two Pointers"],
+  "technique": "Measure length, reduce k mod length, cut at the new tail and relink"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 60,
+  "title": "Permutation Sequence",
+  "slug": "permutation-sequence",
+  "difficulty": "Hard",
+  "tags": ["Math", "Recursion"],
+  "technique": "Factorial number system: pick each digit by dividing the rank by (n-1)!"
+}

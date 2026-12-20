@@ -1,0 +1,8 @@
+{
+  "id": 56,
+  "title": "Merge Intervals",
+  "slug": "merge-intervals",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Quicksort"],
+  "technique": "Sort by start, then extend or open a new interval in one sweep"
+}

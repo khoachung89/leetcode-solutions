@@ -1,0 +1,8 @@
+{
+  "id": 57,
+  "title": "Insert Interval",
+  "slug": "insert-interval",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "Three-phase linear scan: copy before, absorb overlaps, copy after"
+}
