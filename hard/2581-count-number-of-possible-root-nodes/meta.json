@@ -1,0 +1,8 @@
+{
+  "id": 2581,
+  "title": "Count Number of Possible Root Nodes",
+  "slug": "count-number-of-possible-root-nodes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Dynamic Programming", "Tree", "Depth-First Search"],
+  "technique": "Rerooting: count for one root, adjust across each edge"
+}

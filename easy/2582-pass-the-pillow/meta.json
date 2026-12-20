@@ -1,0 +1,8 @@
+{
+  "id": 2582,
+  "title": "Pass the Pillow",
+  "slug": "pass-the-pillow",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Divide time into sweeps of length n - 1"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2583,
+  "title": "Kth Largest Sum in a Binary Tree",
+  "slug": "kth-largest-sum-in-a-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Breadth-First Search", "Sorting", "Binary Tree"],
+  "technique": "Level-order BFS, then sort the level sums"
+}
