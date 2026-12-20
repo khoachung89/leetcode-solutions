@@ -1,0 +1,8 @@
+{
+  "id": 2761,
+  "title": "Prime Pairs With Target Sum",
+  "slug": "prime-pairs-with-target-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Enumeration", "Number Theory"],
+  "technique": "Sieve of Eratosthenes, then scan x up to n/2"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2760,
+  "title": "Longest Even Odd Subarray With Threshold",
+  "slug": "longest-even-odd-subarray-with-threshold",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sliding Window"],
+  "technique": "One pass tracking the valid run ending here"
+}

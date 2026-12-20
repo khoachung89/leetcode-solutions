@@ -1,0 +1,13 @@
+{
+  "function": "survivedRobotsHealths",
+  "cases": [
+    {"input": [[5, 4, 3, 2, 1], [2, 17, 9, 15, 10], "RRRRR"], "output": [2, 17, 9, 15, 10]},
+    {"input": [[3, 5, 2, 6], [10, 10, 15, 12], "RLRL"], "output": [14]},
+    {"input": [[1, 2, 5, 6], [10, 10, 11, 11], "RLRL"], "output": []},
+    {"input": [[7], [4], "L"], "output": [4]},
+    {"input": [[1, 10], [5, 7], "LR"], "output": [5, 7]},
+    {"input": [[10, 1, 5], [3, 2, 9], "LRR"], "output": [2, 8]},
+    {"input": [[1, 2, 3, 4], [1, 1, 1, 10], "RRRL"], "output": [7]},
+    {"input": [[4, 1], [5, 3], "LR"], "output": [4]}
+  ]
+}

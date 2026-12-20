@@ -1,0 +1,8 @@
+{
+  "id": 2749,
+  "title": "Minimum Operations to Make the Integer Zero",
+  "slug": "minimum-operations-to-make-the-integer-zero",
+  "difficulty": "Medium",
+  "tags": ["Bit Manipulation", "Brainteaser", "Enumeration"],
+  "technique": "Enumerate the number of operations, check popcount bounds"
+}

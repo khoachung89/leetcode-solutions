@@ -1,0 +1,12 @@
+{
+  "function": "minimizeConcatenatedLength",
+  "cases": [
+    {"input": [["aa", "ab", "bc"]], "output": 4},
+    {"input": [["ab", "b"]], "output": 2},
+    {"input": [["aaa", "c", "aba"]], "output": 6},
+    {"input": [["z"]], "output": 1},
+    {"input": [["a", "a", "a", "a"]], "output": 1},
+    {"input": [["ab", "cd", "ef"]], "output": 6},
+    {"input": [["ba", "cb", "ac"]], "output": 4}
+  ]
+}
