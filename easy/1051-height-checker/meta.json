@@ -1,0 +1,8 @@
+{
+  "id": 1051,
+  "title": "Height Checker",
+  "slug": "height-checker",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Counting Sort", "Bubble Sort"],
+  "technique": "Counting sort, then compare position by position"
+}

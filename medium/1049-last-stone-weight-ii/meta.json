@@ -1,0 +1,8 @@
+{
+  "id": 1049,
+  "title": "Last Stone Weight II",
+  "slug": "last-stone-weight-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Knapsack Problem", "0-1 Knapsack"],
+  "technique": "0/1 knapsack subset-sum up to half the total"
+}

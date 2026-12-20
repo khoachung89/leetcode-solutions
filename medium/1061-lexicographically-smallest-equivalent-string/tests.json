@@ -1,0 +1,12 @@
+{
+  "function": "smallestEquivalentString",
+  "cases": [
+    {"input": ["parker", "morris", "parser"], "output": "makkek"},
+    {"input": ["hello", "world", "hold"], "output": "hdld"},
+    {"input": ["leetcode", "programs", "sourcecode"], "output": "aauaaaaada"},
+    {"input": ["a", "a", "z"], "output": "z"},
+    {"input": ["ab", "bc", "cccz"], "output": "aaaz"},
+    {"input": ["zy", "yx", "zyxw"], "output": "xxxw"},
+    {"input": ["abc", "abc", "cba"], "output": "cba"}
+  ]
+}
