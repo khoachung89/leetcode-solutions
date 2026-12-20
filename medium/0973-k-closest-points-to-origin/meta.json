@@ -1,0 +1,8 @@
+{
+  "id": 973,
+  "title": "K Closest Points to Origin",
+  "slug": "k-closest-points-to-origin",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Divide and Conquer", "Geometry", "Sorting", "Heap (Priority Queue)", "Quickselect", "K-D Tree"],
+  "technique": "Quickselect on squared distance"
+}

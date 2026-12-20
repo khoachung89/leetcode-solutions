@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["TimeMap", "set", "get", "get", "set", "get", "get"],
+     "args": [[], ["foo", "bar", 1], ["foo", 1], ["foo", 3], ["foo", "bar2", 4], ["foo", 4], ["foo", 5]],
+     "output": [null, null, "bar", "bar", null, "bar2", "bar2"]},
+    {"ops": ["TimeMap", "get", "set", "get", "get"],
+     "args": [[], ["missing", 10], ["a", "x", 5], ["a", 4], ["b", 5]],
+     "output": [null, "", null, "", ""]},
+    {"ops": ["TimeMap", "set", "set", "set", "get", "get", "get", "get", "get"],
+     "args": [[], ["k", "v1", 10], ["k", "v2", 20], ["k", "v3", 30], ["k", 9], ["k", 10], ["k", 25], ["k", 30], ["k", 10000000]],
+     "output": [null, null, null, null, "", "v1", "v2", "v3", "v3"]},
+    {"ops": ["TimeMap", "set", "set", "get", "get", "set", "get"],
+     "args": [[], ["love", "high", 10], ["love", "low", 20], ["love", 5], ["love", 15], ["hate", "mid", 30], ["love", 30]],
+     "output": [null, null, null, "", "high", null, "low"]},
+    {"ops": ["TimeMap", "set", "set", "get", "get"],
+     "args": [[], ["a", "one", 1], ["b", "two", 2], ["a", 2], ["b", 1]],
+     "output": [null, null, null, "one", ""]}
+  ]
+}

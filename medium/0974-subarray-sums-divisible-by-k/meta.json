@@ -1,0 +1,8 @@
+{
+  "id": 974,
+  "title": "Subarray Sums Divisible by K",
+  "slug": "subarray-sums-divisible-by-k",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Prefix sums counted by remainder mod k"
+}

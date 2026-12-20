@@ -1,0 +1,8 @@
+{
+  "id": 982,
+  "title": "Triples with Bitwise AND Equal To Zero",
+  "slug": "triples-with-bitwise-and-equal-to-zero",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Bit Manipulation"],
+  "technique": "Count pair ANDs, then sum over subsets for the third element"
+}
