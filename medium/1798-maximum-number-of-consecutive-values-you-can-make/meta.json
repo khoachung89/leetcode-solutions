@@ -1,0 +1,8 @@
+{
+  "id": 1798,
+  "title": "Maximum Number of Consecutive Values You Can Make",
+  "slug": "maximum-number-of-consecutive-values-you-can-make",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort and grow the reachable prefix"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1791,
+  "title": "Find Center of Star Graph",
+  "slug": "find-center-of-star-graph",
+  "difficulty": "Easy",
+  "tags": ["Graph Theory"],
+  "technique": "Common endpoint of two edges"
+}

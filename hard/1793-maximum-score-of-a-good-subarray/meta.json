@@ -1,0 +1,8 @@
+{
+  "id": 1793,
+  "title": "Maximum Score of a Good Subarray",
+  "slug": "maximum-score-of-a-good-subarray",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Stack", "Monotonic Stack", "Cartesian Tree"],
+  "technique": "Greedy two pointers expanding from k"
+}

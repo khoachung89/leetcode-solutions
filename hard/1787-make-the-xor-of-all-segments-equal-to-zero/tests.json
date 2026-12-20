@@ -1,0 +1,13 @@
+{
+  "function": "minChanges",
+  "cases": [
+    {"input": [[1, 2, 0, 3, 0], 1], "output": 3},
+    {"input": [[3, 4, 5, 2, 1, 7, 3, 4, 7], 3], "output": 3},
+    {"input": [[1, 2, 4, 1, 2, 5, 1, 2, 6], 3], "output": 3},
+    {"input": [[0], 1], "output": 0},
+    {"input": [[5], 1], "output": 1},
+    {"input": [[1, 2, 3, 1, 2, 3], 3], "output": 0},
+    {"input": [[7, 7, 7, 7], 2], "output": 0},
+    {"input": [[1023, 1, 1022, 0], 2], "output": 3}
+  ]
+}

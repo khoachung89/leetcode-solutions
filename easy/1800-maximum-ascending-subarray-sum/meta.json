@@ -1,0 +1,8 @@
+{
+  "id": 1800,
+  "title": "Maximum Ascending Subarray Sum",
+  "slug": "maximum-ascending-subarray-sum",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "One pass, reset the running sum on a non-increase"
+}
