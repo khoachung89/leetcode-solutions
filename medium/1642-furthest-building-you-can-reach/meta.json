@@ -1,0 +1,8 @@
+{
+  "id": 1642,
+  "title": "Furthest Building You Can Reach",
+  "slug": "furthest-building-you-can-reach",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy: ladders on the largest climbs via a min-heap"
+}

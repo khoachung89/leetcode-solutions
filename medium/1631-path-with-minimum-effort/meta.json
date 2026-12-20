@@ -1,0 +1,8 @@
+{
+  "id": 1631,
+  "title": "Path With Minimum Effort",
+  "slug": "path-with-minimum-effort",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Depth-First Search", "Breadth-First Search", "Union-Find", "Heap (Priority Queue)", "Matrix", "Dijkstra's Algorithm"],
+  "technique": "Dijkstra with max-edge path cost"
+}

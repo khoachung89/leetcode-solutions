@@ -1,0 +1,11 @@
+{
+  "function": "countVowelStrings",
+  "cases": [
+    {"input": [1], "output": 5},
+    {"input": [2], "output": 15},
+    {"input": [33], "output": 66045},
+    {"input": [3], "output": 35},
+    {"input": [10], "output": 1001},
+    {"input": [50], "output": 316251}
+  ]
+}
