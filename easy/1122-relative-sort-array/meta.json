@@ -1,0 +1,8 @@
+{
+  "id": 1122,
+  "title": "Relative Sort Array",
+  "slug": "relative-sort-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting", "Counting Sort", "Quicksort", "Bubble Sort"],
+  "technique": "Counting sort guided by the order of arr2"
+}

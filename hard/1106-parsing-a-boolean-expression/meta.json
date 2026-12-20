@@ -1,0 +1,8 @@
+{
+  "id": 1106,
+  "title": "Parsing A Boolean Expression",
+  "slug": "parsing-a-boolean-expression",
+  "difficulty": "Hard",
+  "tags": ["String", "Stack", "Recursion"],
+  "technique": "Stack: reduce each group when its ')' arrives"
+}

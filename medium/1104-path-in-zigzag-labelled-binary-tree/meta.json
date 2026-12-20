@@ -1,0 +1,8 @@
+{
+  "id": 1104,
+  "title": "Path In Zigzag Labelled Binary Tree",
+  "slug": "path-in-zigzag-labelled-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["Math", "Tree", "Binary Tree"],
+  "technique": "Mirror the label inside its row, then halve to climb"
+}

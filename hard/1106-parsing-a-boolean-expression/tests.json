@@ -1,0 +1,18 @@
+{
+  "function": "parseBoolExpr",
+  "cases": [
+    {"input": ["&(|(f))"], "output": false},
+    {"input": ["|(f,f,f,t)"], "output": true},
+    {"input": ["!(&(f,t))"], "output": true},
+    {"input": ["t"], "output": true},
+    {"input": ["f"], "output": false},
+    {"input": ["!(t)"], "output": false},
+    {"input": ["!(f)"], "output": true},
+    {"input": ["&(t,t,t)"], "output": true},
+    {"input": ["|(f)"], "output": false},
+    {"input": ["&(t,f,t)"], "output": false},
+    {"input": ["!(!(!(t)))"], "output": false},
+    {"input": ["|(&(t,f,t),!(t),&(t,|(f,t)))"], "output": true},
+    {"input": ["&(|(t,f),!(&(t,t)),t)"], "output": false}
+  ]
+}
