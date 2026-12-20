@@ -1,0 +1,8 @@
+{
+  "id": 1931,
+  "title": "Painting a Grid With Three Different Colors",
+  "slug": "painting-a-grid-with-three-different-colors",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Graph Coloring"],
+  "technique": "Column-by-column DP over valid column colourings"
+}

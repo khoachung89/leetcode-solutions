@@ -1,0 +1,15 @@
+{
+  "function": "sumGame",
+  "cases": [
+    {"input": ["5023"], "output": false},
+    {"input": ["25??"], "output": true},
+    {"input": ["?3295???"], "output": false},
+    {"input": ["??"], "output": false},
+    {"input": ["?1"], "output": true},
+    {"input": ["9?"], "output": true},
+    {"input": ["90??"], "output": false},
+    {"input": ["1234"], "output": true},
+    {"input": ["????????"], "output": false},
+    {"input": ["0??9"], "output": true}
+  ]
+}

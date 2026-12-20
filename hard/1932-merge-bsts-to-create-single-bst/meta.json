@@ -1,0 +1,8 @@
+{
+  "id": 1932,
+  "title": "Merge BSTs to Create Single BST",
+  "slug": "merge-bsts-to-create-single-bst",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "Pick the root that is no leaf, graft trees at matching leaves while checking BST bounds"
+}

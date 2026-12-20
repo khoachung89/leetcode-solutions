@@ -1,0 +1,12 @@
+{
+  "function": "canBeTypedWords",
+  "cases": [
+    {"input": ["hello world", "ad"], "output": 1},
+    {"input": ["leet code", "lt"], "output": 1},
+    {"input": ["leet code", "e"], "output": 0},
+    {"input": ["abc", ""], "output": 1},
+    {"input": ["a b c d", "abcdefghijklmnopqrstuvwxyz"], "output": 0},
+    {"input": ["one two three", "z"], "output": 3},
+    {"input": ["x", "x"], "output": 0}
+  ]
+}

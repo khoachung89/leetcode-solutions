@@ -1,0 +1,8 @@
+{
+  "id": 1936,
+  "title": "Add Minimum Number of Rungs",
+  "slug": "add-minimum-number-of-rungs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy per gap: (gap - 1) // dist extra rungs"
+}
