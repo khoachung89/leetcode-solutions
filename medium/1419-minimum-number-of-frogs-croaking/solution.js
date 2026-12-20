@@ -1,0 +1,26 @@
+/**
+ * @param {string} croakOfFrogs
+ * @return {number}
+ */
+var minNumberOfFrogs = function (croakOfFrogs) {
+  const stage = { c: 0, r: 1, o: 2, a: 3, k: 4 };
+  const waiting = [0, 0, 0, 0, 0]; // waiting[i] = frogs whose next letter is "croak"[i]
+  let active = 0;
+  let best = 0;
+  for (const ch of croakOfFrogs) {
+    const i = stage[ch];
+    if (i === undefined) return -1;
+    if (i === 0) {
+      active++; // a new croak starts (reusing a finished frog if any)
+      best = Math.max(best, active);
+    } else {
+      if (waiting[i] === 0) return -1; // no frog is ready to say this letter
+      waiting[i]--;
+    }
+    if (i === 4) active--; // croak finished; this frog is free again
+    else waiting[i + 1]++;
+  }
+  return active === 0 ? best : -1;
+};
+
+module.exports = { minNumberOfFrogs };

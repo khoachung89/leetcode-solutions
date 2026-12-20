@@ -1,0 +1,8 @@
+{
+  "id": 1425,
+  "title": "Constrained Subsequence Sum",
+  "slug": "constrained-subsequence-sum",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Queue", "Sliding Window", "Heap (Priority Queue)", "Monotonic Queue"],
+  "technique": "DP with a monotonic deque giving the best dp value in the last k positions"
+}

@@ -1,0 +1,11 @@
+{
+  "function": "displayTable",
+  "cases": [
+    {"input": [[["David", "3", "Ceviche"], ["Corina", "10", "Beef Burrito"], ["David", "3", "Fried Chicken"], ["Carla", "5", "Water"], ["Carla", "5", "Ceviche"], ["Rous", "3", "Ceviche"]]], "output": [["Table", "Beef Burrito", "Ceviche", "Fried Chicken", "Water"], ["3", "0", "2", "1", "0"], ["5", "0", "1", "0", "1"], ["10", "1", "0", "0", "0"]]},
+    {"input": [[["James", "12", "Fried Chicken"], ["Ratesh", "12", "Fried Chicken"], ["Amadeus", "12", "Fried Chicken"], ["Adam", "1", "Canadian Waffles"], ["Brianna", "1", "Canadian Waffles"]]], "output": [["Table", "Canadian Waffles", "Fried Chicken"], ["1", "2", "0"], ["12", "0", "3"]]},
+    {"input": [[["Laura", "2", "Bean Burrito"], ["Jhon", "2", "Beef Burrito"], ["Melissa", "2", "Soda"]]], "output": [["Table", "Bean Burrito", "Beef Burrito", "Soda"], ["2", "1", "1", "1"]]},
+    {"input": [[["Ann", "7", "Tea"]]], "output": [["Table", "Tea"], ["7", "1"]]},
+    {"input": [[["A", "500", "apple pie"], ["B", "9", "Zucchini"], ["C", "100", "Apple"], ["D", "9", "apple pie"], ["E", "100", "Zucchini"], ["F", "20", "Apple"]]], "output": [["Table", "Apple", "Zucchini", "apple pie"], ["9", "0", "1", "1"], ["20", "1", "0", "0"], ["100", "1", "1", "0"], ["500", "0", "0", "1"]]},
+    {"input": [[["A", "1", "Soup"], ["A", "1", "Soup"], ["B", "2", "Soup"], ["C", "11", "Soup"], ["D", "2", "Soup"]]], "output": [["Table", "Soup"], ["1", "2"], ["2", "2"], ["11", "1"]]}
+  ]
+}

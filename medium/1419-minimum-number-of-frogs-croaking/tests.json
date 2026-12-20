@@ -1,0 +1,15 @@
+{
+  "function": "minNumberOfFrogs",
+  "cases": [
+    {"input": ["croakcroak"], "output": 1},
+    {"input": ["crcoakroak"], "output": 2},
+    {"input": ["croakcrook"], "output": -1},
+    {"input": ["croa"], "output": -1},
+    {"input": ["kcroa"], "output": -1},
+    {"input": ["cccccrrrrroooooaaaaakkkkk"], "output": 5},
+    {"input": ["croakcroakcrcoakroak"], "output": 2},
+    {"input": ["ccroakroak"], "output": 2},
+    {"input": ["c"], "output": -1},
+    {"input": ["croakc"], "output": -1}
+  ]
+}

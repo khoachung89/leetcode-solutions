@@ -1,0 +1,8 @@
+{
+  "id": 1418,
+  "title": "Display Table of Food Orders in a Restaurant",
+  "slug": "display-table-of-food-orders-in-a-restaurant",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Sorting", "Ordered Set"],
+  "technique": "Count per (table, food) in nested hash maps, then sort tables numerically and foods by name"
+}

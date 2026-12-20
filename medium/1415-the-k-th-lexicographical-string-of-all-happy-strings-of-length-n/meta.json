@@ -1,0 +1,8 @@
+{
+  "id": 1415,
+  "title": "The k-th Lexicographical String of All Happy Strings of Length n",
+  "slug": "the-k-th-lexicographical-string-of-all-happy-strings-of-length-n",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking"],
+  "technique": "Direct construction by counting block sizes (2^(n-1) per first letter)"
+}

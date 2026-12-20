@@ -1,0 +1,8 @@
+{
+  "id": 1416,
+  "title": "Restore The Array",
+  "slug": "restore-the-array",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Suffix DP trying every next number of at most len(k) digits"
+}

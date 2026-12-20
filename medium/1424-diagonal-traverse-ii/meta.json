@@ -1,0 +1,8 @@
+{
+  "id": 1424,
+  "title": "Diagonal Traverse II",
+  "slug": "diagonal-traverse-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Bucket cells by row + col, filling rows from the bottom up"
+}
