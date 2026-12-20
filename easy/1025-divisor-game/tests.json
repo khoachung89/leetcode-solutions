@@ -1,0 +1,12 @@
+{
+  "function": "divisorGame",
+  "cases": [
+    {"input": [2], "output": true},
+    {"input": [3], "output": false},
+    {"input": [1], "output": false},
+    {"input": [4], "output": true},
+    {"input": [9], "output": false},
+    {"input": [999], "output": false},
+    {"input": [1000], "output": true}
+  ]
+}

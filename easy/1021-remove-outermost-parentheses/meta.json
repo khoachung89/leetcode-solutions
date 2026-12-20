@@ -1,0 +1,8 @@
+{
+  "id": 1021,
+  "title": "Remove Outermost Parentheses",
+  "slug": "remove-outermost-parentheses",
+  "difficulty": "Easy",
+  "tags": ["String", "Stack", "Bracket Sequences"],
+  "technique": "Depth counter instead of a stack"
+}

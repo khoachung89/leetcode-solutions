@@ -1,0 +1,8 @@
+{
+  "id": 1026,
+  "title": "Maximum Difference Between Node and Ancestor",
+  "slug": "maximum-difference-between-node-and-ancestor",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "DFS carrying the path's min and max"
+}

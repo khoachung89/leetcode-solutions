@@ -1,0 +1,8 @@
+{
+  "id": 1020,
+  "title": "Number of Enclaves",
+  "slug": "number-of-enclaves",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Flood fill from the border, count the land left unvisited"
+}

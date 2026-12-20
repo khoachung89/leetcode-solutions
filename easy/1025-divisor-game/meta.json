@@ -1,0 +1,8 @@
+{
+  "id": 1025,
+  "title": "Divisor Game",
+  "slug": "divisor-game",
+  "difficulty": "Easy",
+  "tags": ["Math", "Dynamic Programming", "Brainteaser", "Game Theory", "Impartial Game"],
+  "technique": "Parity argument (checked against a win/lose DP)"
+}
