@@ -1,0 +1,8 @@
+{
+  "id": 2430,
+  "title": "Maximum Deletions on a String",
+  "slug": "maximum-deletions-on-a-string",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Rolling Hash", "String Matching", "Hash Function"],
+  "technique": "Suffix DP with a longest-common-prefix table"
+}

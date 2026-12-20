@@ -1,0 +1,13 @@
+{
+  "function": "deleteString",
+  "cases": [
+    {"input": ["abcabcdabc"], "output": 2},
+    {"input": ["aaabaab"], "output": 4},
+    {"input": ["aaaaa"], "output": 5},
+    {"input": ["a"], "output": 1},
+    {"input": ["ab"], "output": 1},
+    {"input": ["abab"], "output": 2},
+    {"input": ["aabaab"], "output": 3},
+    {"input": ["abcd"], "output": 1}
+  ]
+}

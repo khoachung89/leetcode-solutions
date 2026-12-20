@@ -1,0 +1,8 @@
+{
+  "id": 2428,
+  "title": "Maximum Sum of an Hourglass",
+  "slug": "maximum-sum-of-an-hourglass",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Prefix Sum"],
+  "technique": "Enumerate every 3 x 3 window"
+}
