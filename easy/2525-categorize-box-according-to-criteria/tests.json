@@ -1,0 +1,12 @@
+{
+  "function": "categorizeBox",
+  "cases": [
+    {"input": [1000, 35, 700, 300], "output": "Heavy"},
+    {"input": [200, 50, 800, 50], "output": "Neither"},
+    {"input": [10000, 1, 1, 1], "output": "Bulky"},
+    {"input": [1000, 1000, 1000, 100], "output": "Both"},
+    {"input": [100000, 100000, 100000, 1000], "output": "Both"},
+    {"input": [999, 1000, 1000, 99], "output": "Neither"},
+    {"input": [1, 1, 1, 100], "output": "Heavy"}
+  ]
+}

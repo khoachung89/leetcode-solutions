@@ -1,0 +1,8 @@
+{
+  "id": 2522,
+  "title": "Partition String Into Substrings With Values at Most K",
+  "slug": "partition-string-into-substrings-with-values-at-most-k",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy: extend each piece as long as it stays <= k"
+}

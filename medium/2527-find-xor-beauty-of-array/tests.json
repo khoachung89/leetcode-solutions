@@ -1,0 +1,11 @@
+{
+  "function": "xorBeauty",
+  "cases": [
+    {"input": [[1, 4]], "output": 5},
+    {"input": [[15, 45, 20, 2, 34, 35, 5, 44, 32, 30]], "output": 34},
+    {"input": [[7]], "output": 7},
+    {"input": [[5, 5]], "output": 0},
+    {"input": [[1, 2, 3]], "output": 0},
+    {"input": [[1000000000, 1]], "output": 1000000001}
+  ]
+}

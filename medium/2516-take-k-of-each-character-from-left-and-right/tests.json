@@ -1,0 +1,12 @@
+{
+  "function": "takeCharacters",
+  "cases": [
+    {"input": ["aabaaaacaabc", 2], "output": 8},
+    {"input": ["a", 1], "output": -1},
+    {"input": ["abc", 0], "output": 0},
+    {"input": ["abc", 1], "output": 3},
+    {"input": ["aabbcc", 1], "output": 4},
+    {"input": ["ccbaab", 1], "output": 3},
+    {"input": ["aaabbb", 1], "output": -1}
+  ]
+}

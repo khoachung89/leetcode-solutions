@@ -1,0 +1,8 @@
+{
+  "id": 2517,
+  "title": "Maximum Tastiness of Candy Basket",
+  "slug": "maximum-tastiness-of-candy-basket",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy", "Sorting"],
+  "technique": "Binary search on the answer with a greedy check"
+}

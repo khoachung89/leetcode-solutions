@@ -1,0 +1,8 @@
+{
+  "id": 2527,
+  "title": "Find Xor-Beauty of Array",
+  "slug": "find-xor-beauty-of-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Bit Manipulation"],
+  "technique": "Symmetry cancels triples; answer is XOR of all values"
+}

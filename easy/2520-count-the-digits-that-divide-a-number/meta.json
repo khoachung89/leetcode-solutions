@@ -1,0 +1,8 @@
+{
+  "id": 2520,
+  "title": "Count the Digits That Divide a Number",
+  "slug": "count-the-digits-that-divide-a-number",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Peel digits with % 10 and test divisibility"
+}

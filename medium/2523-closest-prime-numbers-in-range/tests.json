@@ -1,0 +1,12 @@
+{
+  "function": "closestPrimes",
+  "cases": [
+    {"input": [10, 19], "output": [11, 13]},
+    {"input": [4, 6], "output": [-1, -1]},
+    {"input": [1, 1], "output": [-1, -1]},
+    {"input": [1, 3], "output": [2, 3]},
+    {"input": [19, 31], "output": [29, 31]},
+    {"input": [24, 29], "output": [-1, -1]},
+    {"input": [999900, 1000000], "output": [999959, 999961]}
+  ]
+}
