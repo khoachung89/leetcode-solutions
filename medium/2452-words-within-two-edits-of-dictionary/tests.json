@@ -1,0 +1,12 @@
+{
+  "function": "twoEditWords",
+  "cases": [
+    {"input": [["word", "note", "ants", "wood"], ["wood", "joke", "moat"]], "output": ["word", "note", "wood"]},
+    {"input": [["yes"], ["not"]], "output": []},
+    {"input": [["a"], ["z"]], "output": ["a"]},
+    {"input": [["abc", "xyz", "abz"], ["abq"]], "output": ["abc", "abz"]},
+    {"input": [["abcd", "abcd"], ["wxyz", "abxy"]], "output": ["abcd", "abcd"]},
+    {"input": [["abcde"], ["axcxe", "zzzde"]], "output": ["abcde"]},
+    {"input": [["abcde"], ["xbxdx"]], "output": []}
+  ]
+}

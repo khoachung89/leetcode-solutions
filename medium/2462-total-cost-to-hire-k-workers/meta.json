@@ -1,0 +1,8 @@
+{
+  "id": 2462,
+  "title": "Total Cost to Hire K Workers",
+  "slug": "total-cost-to-hire-k-workers",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Min-heap over two candidate ends with two pointers"
+}

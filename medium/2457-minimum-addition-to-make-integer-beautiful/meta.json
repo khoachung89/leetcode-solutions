@@ -1,0 +1,8 @@
+{
+  "id": 2457,
+  "title": "Minimum Addition to Make Integer Beautiful",
+  "slug": "minimum-addition-to-make-integer-beautiful",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy rounding up digit by digit"
+}

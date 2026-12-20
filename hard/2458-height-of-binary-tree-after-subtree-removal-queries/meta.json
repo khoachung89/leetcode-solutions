@@ -1,0 +1,8 @@
+{
+  "id": 2458,
+  "title": "Height of Binary Tree After Subtree Removal Queries",
+  "slug": "height-of-binary-tree-after-subtree-removal-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Per-depth top two heights after one DFS/BFS pass"
+}

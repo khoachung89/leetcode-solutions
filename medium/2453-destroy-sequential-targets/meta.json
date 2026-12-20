@@ -1,0 +1,8 @@
+{
+  "id": 2453,
+  "title": "Destroy Sequential Targets",
+  "slug": "destroy-sequential-targets",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Count values by remainder modulo space"
+}
