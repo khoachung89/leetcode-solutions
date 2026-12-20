@@ -1,0 +1,23 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["AuthenticationManager", "renew", "generate", "countUnexpiredTokens", "generate", "renew", "renew", "countUnexpiredTokens"],
+     "args": [[5], ["aaa", 1], ["aaa", 2], [6], ["bbb", 7], ["aaa", 8], ["bbb", 10], [15]],
+     "output": [null, null, null, 1, null, null, null, 0]},
+    {"ops": ["AuthenticationManager", "countUnexpiredTokens"],
+     "args": [[3], [1]],
+     "output": [null, 0]},
+    {"ops": ["AuthenticationManager", "generate", "countUnexpiredTokens", "countUnexpiredTokens", "renew", "countUnexpiredTokens"],
+     "args": [[1], ["x", 1], [1], [2], ["x", 3], [3]],
+     "output": [null, null, 1, 0, null, 0]},
+    {"ops": ["AuthenticationManager", "generate", "generate", "generate", "renew", "countUnexpiredTokens", "countUnexpiredTokens", "countUnexpiredTokens"],
+     "args": [[10], ["a", 1], ["b", 2], ["c", 3], ["a", 9], [11], [13], [19]],
+     "output": [null, null, null, null, null, 3, 1, 0]},
+    {"ops": ["AuthenticationManager", "generate", "renew", "countUnexpiredTokens", "renew", "countUnexpiredTokens"],
+     "args": [[4], ["t", 2], ["t", 6], [7], ["t", 9], [10]],
+     "output": [null, null, null, 0, null, 0]},
+    {"ops": ["AuthenticationManager", "generate", "renew", "renew", "countUnexpiredTokens", "countUnexpiredTokens"],
+     "args": [[100000000], ["k", 1], ["k", 50000000], ["k", 100000000], [199999999], [200000000]],
+     "output": [null, null, null, null, 1, 0]}
+  ]
+}

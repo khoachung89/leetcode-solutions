@@ -1,0 +1,8 @@
+{
+  "id": 1797,
+  "title": "Design Authentication Manager",
+  "slug": "design-authentication-manager",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Linked List", "Design", "Doubly-Linked List"],
+  "technique": "Hash map in expiry order with lazy eviction"
+}

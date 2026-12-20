@@ -1,0 +1,8 @@
+{
+  "id": 1701,
+  "title": "Average Waiting Time",
+  "slug": "average-waiting-time",
+  "difficulty": "Medium",
+  "tags": ["Array", "Simulation"],
+  "technique": "Simulate the chef's clock in one pass"
+}

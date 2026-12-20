@@ -1,0 +1,8 @@
+{
+  "id": 1776,
+  "title": "Car Fleet II",
+  "slug": "car-fleet-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Stack", "Heap (Priority Queue)", "Monotonic Stack"],
+  "technique": "Monotonic stack from the front car backwards"
+}
