@@ -1,0 +1,8 @@
+{
+  "id": 1526,
+  "title": "Minimum Number of Increments on Subarrays to Form a Target Array",
+  "slug": "minimum-number-of-increments-on-subarrays-to-form-a-target-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Stack", "Greedy", "Monotonic Stack"],
+  "technique": "Greedy: sum of the rises between neighbours"
+}

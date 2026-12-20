@@ -1,0 +1,8 @@
+{
+  "id": 1519,
+  "title": "Number of Nodes in the Sub-Tree With the Same Label",
+  "slug": "number-of-nodes-in-the-sub-tree-with-the-same-label",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Tree", "Depth-First Search", "Breadth-First Search", "Counting", "DP on Trees"],
+  "technique": "Iterative DFS: label counter before entering vs after leaving a node"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1524,
+  "title": "Number of Sub-arrays With Odd Sum",
+  "slug": "number-of-sub-arrays-with-odd-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Count prefix sums by parity"
+}

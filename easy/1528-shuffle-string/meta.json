@@ -1,0 +1,8 @@
+{
+  "id": 1528,
+  "title": "Shuffle String",
+  "slug": "shuffle-string",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Write each character directly into its target index"
+}

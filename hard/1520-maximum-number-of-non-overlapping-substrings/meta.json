@@ -1,0 +1,8 @@
+{
+  "id": 1520,
+  "title": "Maximum Number of Non-Overlapping Substrings",
+  "slug": "maximum-number-of-non-overlapping-substrings",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Greedy", "Sorting"],
+  "technique": "Closed intervals per letter, then greedy by earliest end"
+}

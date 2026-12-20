@@ -1,0 +1,14 @@
+{
+  "function": "numSplits",
+  "cases": [
+    {"input": ["aacaba"], "output": 2},
+    {"input": ["abcd"], "output": 1},
+    {"input": ["a"], "output": 0},
+    {"input": ["aa"], "output": 1},
+    {"input": ["ab"], "output": 1},
+    {"input": ["aaaa"], "output": 3},
+    {"input": ["abcabc"], "output": 1},
+    {"input": ["abac"], "output": 1},
+    {"input": ["abcde"], "output": 0}
+  ]
+}

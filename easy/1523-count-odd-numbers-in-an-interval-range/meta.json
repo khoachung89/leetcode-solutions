@@ -1,0 +1,8 @@
+{
+  "id": 1523,
+  "title": "Count Odd Numbers in an Interval Range",
+  "slug": "count-odd-numbers-in-an-interval-range",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Prefix count of odd numbers: (high + 1) / 2 - low / 2"
+}
