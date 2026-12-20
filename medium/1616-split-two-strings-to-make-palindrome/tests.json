@@ -1,0 +1,15 @@
+{
+  "function": "checkPalindromeFormation",
+  "cases": [
+    {"input": ["x", "y"], "output": true},
+    {"input": ["xbdef", "xecab"], "output": false},
+    {"input": ["ulacfd", "jizalu"], "output": true},
+    {"input": ["abdef", "fecab"], "output": true},
+    {"input": ["abda", "acmc"], "output": false},
+    {"input": ["ab", "ab"], "output": false},
+    {"input": ["abc", "xya"], "output": true},
+    {"input": ["abcd", "dcba"], "output": true},
+    {"input": ["racecarxyz", "qqqqqqqqqq"], "output": true},
+    {"input": ["pqrstuvw", "abcdtsqp"], "output": false}
+  ]
+}
