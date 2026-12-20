@@ -1,0 +1,13 @@
+{
+  "function": "matchReplacement",
+  "cases": [
+    {"input": ["fool3e7bar", "leet", [["e", "3"], ["t", "7"], ["t", "8"]]], "output": true},
+    {"input": ["fooleetbar", "f00l", [["o", "0"]]], "output": false},
+    {"input": ["Fool33tbaR", "leetd", [["e", "3"], ["t", "7"], ["t", "8"], ["d", "b"], ["p", "b"]]], "output": true},
+    {"input": ["abc", "abc", []], "output": true},
+    {"input": ["ab", "abc", [["c", "a"]]], "output": false},
+    {"input": ["xyz", "aaa", [["a", "x"], ["a", "y"], ["a", "z"]]], "output": true},
+    {"input": ["ba", "ab", [["b", "a"]]], "output": false},
+    {"input": ["zzzzzzzz9", "Z9", [["Z", "z"]]], "output": true}
+  ]
+}

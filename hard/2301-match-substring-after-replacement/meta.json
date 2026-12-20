@@ -1,0 +1,8 @@
+{
+  "id": 2301,
+  "title": "Match Substring After Replacement",
+  "slug": "match-substring-after-replacement",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "String Matching"],
+  "technique": "Brute-force window check with a replacement lookup table"
+}
