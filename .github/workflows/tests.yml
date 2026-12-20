@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - run: npm install -g typescript@5
+      - run: npm install -g typescript
       - run: python3 tools/run_tests.py --quiet
       - name: README is up to date
         run: |
