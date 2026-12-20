@@ -1,0 +1,14 @@
+{
+  "function": "pushDominoes",
+  "cases": [
+    {"input": ["RR.L"], "output": "RR.L"},
+    {"input": [".L.R...LR..L.."], "output": "LL.RR.LLRRLL.."},
+    {"input": ["."], "output": "."},
+    {"input": ["R..."], "output": "RRRR"},
+    {"input": ["...L"], "output": "LLLL"},
+    {"input": ["R...L"], "output": "RR.LL"},
+    {"input": ["R..L"], "output": "RRLL"},
+    {"input": ["L.R"], "output": "L.R"},
+    {"input": ["R.L"], "output": "R.L"}
+  ]
+}

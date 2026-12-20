@@ -1,0 +1,8 @@
+{
+  "id": 835,
+  "title": "Image Overlap",
+  "slug": "image-overlap",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix"],
+  "technique": "Count shift vectors between pairs of ones"
+}

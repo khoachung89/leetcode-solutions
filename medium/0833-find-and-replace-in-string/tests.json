@@ -1,0 +1,12 @@
+{
+  "function": "findReplaceString",
+  "cases": [
+    {"input": ["abcd", [0, 2], ["a", "cd"], ["eee", "ffff"]], "output": "eeebffff"},
+    {"input": ["abcd", [0, 2], ["ab", "ec"], ["eee", "ffff"]], "output": "eeecd"},
+    {"input": ["vmokgggqzp", [3, 5, 1], ["kg", "ggq", "mo"], ["s", "so", "bfr"]], "output": "vbfrssozp"},
+    {"input": ["a", [0], ["b"], ["c"]], "output": "a"},
+    {"input": ["a", [0], ["a"], ["xyz"]], "output": "xyz"},
+    {"input": ["abc", [2], ["cd"], ["z"]], "output": "abc"},
+    {"input": ["abcde", [4, 0], ["e", "abcd"], ["E", "x"]], "output": "xE"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 838,
+  "title": "Push Dominoes",
+  "slug": "push-dominoes",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Dynamic Programming"],
+  "technique": "Segments between pushed dominoes with virtual ends"
+}

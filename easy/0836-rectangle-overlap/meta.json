@@ -1,0 +1,8 @@
+{
+  "id": 836,
+  "title": "Rectangle Overlap",
+  "slug": "rectangle-overlap",
+  "difficulty": "Easy",
+  "tags": ["Math", "Geometry"],
+  "technique": "Intersect the x and y intervals separately"
+}

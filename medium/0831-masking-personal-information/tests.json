@@ -1,0 +1,13 @@
+{
+  "function": "maskPII",
+  "cases": [
+    {"input": ["LeetCode@LeetCode.com"], "output": "l*****e@leetcode.com"},
+    {"input": ["AB@qq.com"], "output": "a*****b@qq.com"},
+    {"input": ["1(234)567-890"], "output": "***-***-7890"},
+    {"input": ["86-(10)12345678"], "output": "+**-***-***-5678"},
+    {"input": ["+1 (234) 567-8901"], "output": "+*-***-***-8901"},
+    {"input": ["+(501321)-50-23431"], "output": "+***-***-***-3431"},
+    {"input": ["ZyX@Mail.ORG"], "output": "z*****x@mail.org"},
+    {"input": ["0123456789"], "output": "***-***-6789"}
+  ]
+}
