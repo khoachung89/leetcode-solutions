@@ -1,0 +1,8 @@
+{
+  "id": 2772,
+  "title": "Apply Operations to Make All Array Elements Equal to Zero",
+  "slug": "apply-operations-to-make-all-array-elements-equal-to-zero",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Greedy with a difference array"
+}

@@ -1,0 +1,10 @@
+{
+  "function": "theMaximumAchievableX",
+  "cases": [
+    {"input": [4, 1], "output": 6},
+    {"input": [3, 2], "output": 7},
+    {"input": [1, 1], "output": 3},
+    {"input": [50, 50], "output": 150},
+    {"input": [1, 50], "output": 101}
+  ]
+}

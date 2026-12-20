@@ -1,0 +1,8 @@
+{
+  "id": 2770,
+  "title": "Maximum Number of Jumps to Reach the Last Index",
+  "slug": "maximum-number-of-jumps-to-reach-the-last-index",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Longest path DP over forward jumps"
+}

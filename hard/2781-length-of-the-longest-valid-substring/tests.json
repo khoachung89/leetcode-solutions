@@ -1,0 +1,13 @@
+{
+  "function": "longestValidSubstring",
+  "cases": [
+    {"input": ["cbaaaabc", ["aaa", "cb"]], "output": 4},
+    {"input": ["leetcode", ["de", "le", "e"]], "output": 4},
+    {"input": ["a", ["a"]], "output": 0},
+    {"input": ["abc", ["d"]], "output": 3},
+    {"input": ["aaaa", ["a"]], "output": 0},
+    {"input": ["abcabc", ["abcabc"]], "output": 5},
+    {"input": ["ab", ["ab", "b"]], "output": 1},
+    {"input": ["zzzzzzzzzzzzzzzzzzzzzzzz", ["zzzzzzzzzz"]], "output": 9}
+  ]
+}

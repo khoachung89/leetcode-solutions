@@ -1,0 +1,8 @@
+{
+  "id": 2766,
+  "title": "Relocate Marbles",
+  "slug": "relocate-marbles",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Simulation"],
+  "technique": "Hash set of occupied positions"
+}

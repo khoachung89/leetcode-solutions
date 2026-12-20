@@ -1,0 +1,8 @@
+{
+  "id": 2768,
+  "title": "Number of Black Blocks",
+  "slug": "number-of-black-blocks",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Enumeration"],
+  "technique": "Hash map over the 2x2 blocks each black cell touches"
+}

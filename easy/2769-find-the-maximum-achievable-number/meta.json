@@ -1,0 +1,8 @@
+{
+  "id": 2769,
+  "title": "Find the Maximum Achievable Number",
+  "slug": "find-the-maximum-achievable-number",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Math: the gap closes by 2 per step"
+}

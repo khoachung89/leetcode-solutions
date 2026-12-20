@@ -1,0 +1,8 @@
+{
+  "id": 2780,
+  "title": "Minimum Index of a Valid Split",
+  "slug": "minimum-index-of-a-valid-split",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Majority vote and a prefix count sweep"
+}
