@@ -1,0 +1,8 @@
+{
+  "id": 2559,
+  "title": "Count Vowel Strings in Ranges",
+  "slug": "count-vowel-strings-in-ranges",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Prefix Sum"],
+  "technique": "Prefix sum over a 0/1 flag"
+}

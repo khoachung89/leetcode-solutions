@@ -1,0 +1,8 @@
+{
+  "id": 2564,
+  "title": "Substring XOR Queries",
+  "slug": "substring-xor-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Bit Manipulation"],
+  "technique": "XOR inversion plus a table of short substrings"
+}
