@@ -1,0 +1,8 @@
+{
+  "id": 1739,
+  "title": "Building Boxes",
+  "slug": "building-boxes",
+  "difficulty": "Hard",
+  "tags": ["Math", "Binary Search", "Greedy"],
+  "technique": "Greedy staircase pyramid in a corner"
+}

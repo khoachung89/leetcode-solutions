@@ -1,0 +1,8 @@
+{
+  "id": 1738,
+  "title": "Find Kth Largest XOR Coordinate Value",
+  "slug": "find-kth-largest-xor-coordinate-value",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Bit Manipulation", "Sorting", "Heap (Priority Queue)", "Matrix", "Prefix Sum", "Quickselect"],
+  "technique": "2D prefix XOR, then sort the values"
+}

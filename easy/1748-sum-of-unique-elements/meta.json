@@ -1,0 +1,8 @@
+{
+  "id": 1748,
+  "title": "Sum of Unique Elements",
+  "slug": "sum-of-unique-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Frequency count"
+}

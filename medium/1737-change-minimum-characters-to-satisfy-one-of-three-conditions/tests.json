@@ -1,0 +1,13 @@
+{
+  "function": "minCharacters",
+  "cases": [
+    {"input": ["aba", "caa"], "output": 2},
+    {"input": ["dabadd", "cda"], "output": 3},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["z", "z"], "output": 0},
+    {"input": ["a", "b"], "output": 0},
+    {"input": ["zz", "za"], "output": 1},
+    {"input": ["abc", "abc"], "output": 3},
+    {"input": ["y", "z"], "output": 0}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1737,
+  "title": "Change Minimum Characters to Satisfy One of Three Conditions",
+  "slug": "change-minimum-characters-to-satisfy-one-of-three-conditions",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting", "Prefix Sum"],
+  "technique": "Letter counts with prefix sums over every split letter"
+}
