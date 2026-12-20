@@ -1,0 +1,12 @@
+{
+  "function": "getKth",
+  "cases": [
+    {"input": [12, 15, 2], "output": 13},
+    {"input": [7, 11, 4], "output": 7},
+    {"input": [1, 1, 1], "output": 1},
+    {"input": [1, 1000, 1], "output": 1},
+    {"input": [1, 1000, 1000], "output": 871},
+    {"input": [10, 20, 5], "output": 13},
+    {"input": [999, 1000, 2], "output": 1000}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1383,
+  "title": "Maximum Performance of a Team",
+  "slug": "maximum-performance-of-a-team",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Sort by efficiency and keep top-k speeds in a min-heap"
+}

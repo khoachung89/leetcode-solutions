@@ -1,0 +1,8 @@
+{
+  "id": 1376,
+  "title": "Time Needed to Inform All Employees",
+  "slug": "time-needed-to-inform-all-employees",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search"],
+  "technique": "DFS over the management tree"
+}
