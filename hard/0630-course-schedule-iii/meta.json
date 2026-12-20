@@ -1,0 +1,8 @@
+{
+  "id": 630,
+  "title": "Course Schedule III",
+  "slug": "course-schedule-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Sort by deadline, max-heap of durations, drop the longest when late"
+}

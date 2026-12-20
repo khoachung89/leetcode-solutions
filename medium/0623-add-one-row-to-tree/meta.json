@@ -1,0 +1,8 @@
+{
+  "id": 623,
+  "title": "Add One Row to Tree",
+  "slug": "add-one-row-to-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Level-order walk to depth - 1, then splice new nodes between parents and children"
+}

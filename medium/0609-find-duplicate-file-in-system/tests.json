@@ -1,0 +1,13 @@
+{
+  "function": "findDuplicate",
+  "judge": {"mode": "unordered_nested"},
+  "cases": [
+    {"input": [["root/a 1.txt(abcd) 2.txt(efgh)", "root/c 3.txt(abcd)", "root/c/d 4.txt(efgh)", "root 4.txt(efgh)"]], "output": [["root/a/2.txt", "root/c/d/4.txt", "root/4.txt"], ["root/a/1.txt", "root/c/3.txt"]]},
+    {"input": [["root/a 1.txt(abcd) 2.txt(efgh)", "root/c 3.txt(abcd)", "root/c/d 4.txt(efgh)"]], "output": [["root/a/2.txt", "root/c/d/4.txt"], ["root/a/1.txt", "root/c/3.txt"]]},
+    {"input": [["root a.txt(x)"]], "output": []},
+    {"input": [["root a.txt(x) b.txt(y) c.txt(z)"]], "output": []},
+    {"input": [["dir x.txt(same) y.txt(same) z.txt(same)"]], "output": [["dir/x.txt", "dir/y.txt", "dir/z.txt"]]},
+    {"input": [["r/p f.txt(ab)", "r/q f.txt(abc)", "r/s f.txt(ab)"]], "output": [["r/p/f.txt", "r/s/f.txt"]]},
+    {"input": [["a 1.txt(AA)", "b 1.txt(aa)"]], "output": []}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 629,
+  "title": "K Inverse Pairs Array",
+  "slug": "k-inverse-pairs-array",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming"],
+  "technique": "DP over inserting the largest number, with a sliding-window sum"
+}

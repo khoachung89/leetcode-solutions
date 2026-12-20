@@ -1,0 +1,18 @@
+{
+  "function": "leastInterval",
+  "cases": [
+    {"input": [["A", "A", "A", "B", "B", "B"], 2], "output": 8},
+    {"input": [["A", "C", "A", "B", "D", "B"], 1], "output": 6},
+    {"input": [["A", "A", "A", "B", "B", "B"], 3], "output": 10},
+    {"input": [["A"], 0], "output": 1},
+    {"input": [["A"], 100], "output": 1},
+    {"input": [["A", "A", "A", "A"], 0], "output": 4},
+    {"input": [["A", "A", "A", "A"], 2], "output": 10},
+    {"input": [["A", "B", "C", "D", "E", "F", "G"], 3], "output": 7},
+    {"input": [["A", "A", "A", "B", "B", "B", "C", "C", "C", "D", "D", "E"], 2], "output": 12},
+    {"input": [["A", "A", "A", "A", "A", "A", "B", "C", "D", "E", "F", "G"], 2], "output": 16},
+    {"input": [["D", "B", "D", "E", "B", "B", "B", "B", "B", "B", "A"], 4], "output": 31},
+    {"input": [["B", "C", "E", "A", "A", "B", "D", "C", "A", "E", "B", "D", "C"], 1], "output": 13},
+    {"input": [["D", "B", "D", "B", "E", "B"], 5], "output": 13}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 605,
+  "title": "Can Place Flowers",
+  "slug": "can-place-flowers",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy left-to-right planting at every legal empty plot"
+}

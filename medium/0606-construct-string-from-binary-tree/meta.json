@@ -1,0 +1,8 @@
+{
+  "id": 606,
+  "title": "Construct String from Binary Tree",
+  "slug": "construct-string-from-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["String", "Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Preorder DFS that keeps empty () only before a right child"
+}

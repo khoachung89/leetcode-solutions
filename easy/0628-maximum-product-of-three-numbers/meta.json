@@ -1,0 +1,8 @@
+{
+  "id": 628,
+  "title": "Maximum Product of Three Numbers",
+  "slug": "maximum-product-of-three-numbers",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Sorting"],
+  "technique": "One pass tracking the three largest and two smallest values"
+}

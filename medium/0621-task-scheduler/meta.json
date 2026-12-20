@@ -1,0 +1,8 @@
+{
+  "id": 621,
+  "title": "Task Scheduler",
+  "slug": "task-scheduler",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy", "Sorting", "Heap (Priority Queue)", "Counting"],
+  "technique": "Counting formula: frames built around the most frequent task"
+}

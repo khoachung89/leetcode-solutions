@@ -1,0 +1,8 @@
+{
+  "id": 624,
+  "title": "Maximum Distance in Arrays",
+  "slug": "maximum-distance-in-arrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "One pass pairing each array's ends with the running min and max of earlier arrays"
+}

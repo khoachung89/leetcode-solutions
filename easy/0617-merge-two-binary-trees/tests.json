@@ -1,0 +1,13 @@
+{
+  "function": "mergeTrees",
+  "types": {"args": ["TreeNode", "TreeNode"], "return": "TreeNode"},
+  "cases": [
+    {"input": [[1, 3, 2, 5], [2, 1, 3, null, 4, null, 7]], "output": [3, 4, 5, 5, 4, null, 7]},
+    {"input": [[1], [1, 2]], "output": [2, 2]},
+    {"input": [[], []], "output": []},
+    {"input": [[], [1, 2, 3]], "output": [1, 2, 3]},
+    {"input": [[4, null, 5], []], "output": [4, null, 5]},
+    {"input": [[1, 2, null, 3], [1, null, 2, null, 3]], "output": [2, 2, 2, 3, null, null, 3]},
+    {"input": [[-5, 1], [5, -1, 2]], "output": [0, 0, 2]}
+  ]
+}
