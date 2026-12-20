@@ -1,0 +1,8 @@
+{
+  "id": 1859,
+  "title": "Sorting the Sentence",
+  "slug": "sorting-the-sentence",
+  "difficulty": "Easy",
+  "tags": ["String", "Sorting", "Bubble Sort"],
+  "technique": "Place words by their index digit"
+}

@@ -1,0 +1,11 @@
+{
+  "function": "sortSentence",
+  "cases": [
+    {"input": ["is2 sentence4 This1 a3"], "output": "This is a sentence"},
+    {"input": ["Myself2 Me1 I4 and3"], "output": "Me Myself and I"},
+    {"input": ["hello1"], "output": "hello"},
+    {"input": ["b2 a1"], "output": "a b"},
+    {"input": ["i9 h8 g7 f6 e5 d4 c3 b2 a1"], "output": "a b c d e f g h i"},
+    {"input": ["Already1 In2 Order3"], "output": "Already In Order"}
+  ]
+}

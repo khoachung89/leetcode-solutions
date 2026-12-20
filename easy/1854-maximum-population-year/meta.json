@@ -1,0 +1,8 @@
+{
+  "id": 1854,
+  "title": "Maximum Population Year",
+  "slug": "maximum-population-year",
+  "difficulty": "Easy",
+  "tags": ["Array", "Counting", "Prefix Sum"],
+  "technique": "Difference array over years"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1863,
+  "title": "Sum of All Subset XOR Totals",
+  "slug": "sum-of-all-subset-xor-totals",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Backtracking", "Bit Manipulation", "Combinatorics", "Enumeration"],
+  "technique": "Bitwise OR times 2^(n-1)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1860,
+  "title": "Incremental Memory Leak",
+  "slug": "incremental-memory-leak",
+  "difficulty": "Medium",
+  "tags": ["Math", "Simulation"],
+  "technique": "Simulation"
+}
