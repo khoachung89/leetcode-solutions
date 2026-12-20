@@ -1,0 +1,13 @@
+{
+  "function": "orderlyQueue",
+  "cases": [
+    {"input": ["cba", 1], "output": "acb"},
+    {"input": ["baaca", 3], "output": "aaabc"},
+    {"input": ["a", 1], "output": "a"},
+    {"input": ["dcba", 2], "output": "abcd"},
+    {"input": ["bab", 1], "output": "abb"},
+    {"input": ["zz", 1], "output": "zz"},
+    {"input": ["xyzabc", 6], "output": "abcxyz"},
+    {"input": ["abab", 1], "output": "abab"}
+  ]
+}

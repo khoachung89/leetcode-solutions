@@ -1,0 +1,12 @@
+{
+  "function": "findAndReplacePattern",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["abc", "deq", "mee", "aqq", "dkd", "ccc"], "abb"], "output": ["mee", "aqq"]},
+    {"input": [["a", "b", "c"], "a"], "output": ["a", "b", "c"]},
+    {"input": [["ccc", "abc", "xyz"], "abc"], "output": ["abc", "xyz"]},
+    {"input": [["aaa", "abc", "aab"], "zzz"], "output": ["aaa"]},
+    {"input": [["abab", "baba", "abba", "cdcd"], "xyxy"], "output": ["abab", "baba", "cdcd"]},
+    {"input": [["ab", "cd"], "aa"], "output": []}
+  ]
+}

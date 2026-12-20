@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["FreqStack", "push", "push", "push", "push", "push", "push", "pop", "pop", "pop", "pop"],
+     "args": [[], [5], [7], [5], [7], [4], [5], [], [], [], []],
+     "output": [null, null, null, null, null, null, null, 5, 7, 5, 4]},
+    {"ops": ["FreqStack", "push", "pop"],
+     "args": [[], [42], []],
+     "output": [null, null, 42]},
+    {"ops": ["FreqStack", "push", "push", "push", "pop", "pop", "pop"],
+     "args": [[], [1], [2], [3], [], [], []],
+     "output": [null, null, null, null, 3, 2, 1]},
+    {"ops": ["FreqStack", "push", "push", "push", "pop", "push", "pop", "pop", "pop"],
+     "args": [[], [0], [0], [1000000000], [], [1000000000], [], [], []],
+     "output": [null, null, null, null, 0, null, 1000000000, 1000000000, 0]},
+    {"ops": ["FreqStack", "push", "push", "pop", "push", "push", "pop", "pop", "pop"],
+     "args": [[], [3], [3], [], [9], [9], [], [], []],
+     "output": [null, null, null, 3, null, null, 9, 9, 3]}
+  ]
+}

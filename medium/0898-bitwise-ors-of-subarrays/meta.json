@@ -1,0 +1,8 @@
+{
+  "id": 898,
+  "title": "Bitwise ORs of Subarrays",
+  "slug": "bitwise-ors-of-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation"],
+  "technique": "Set of ORs of subarrays ending here (at most ~30 values), rolled forward"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 896,
+  "title": "Monotonic Array",
+  "slug": "monotonic-array",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "One pass with two flags (can still be non-decreasing / non-increasing)"
+}

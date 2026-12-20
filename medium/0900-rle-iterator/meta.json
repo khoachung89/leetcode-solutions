@@ -1,0 +1,8 @@
+{
+  "id": 900,
+  "title": "RLE Iterator",
+  "slug": "rle-iterator",
+  "difficulty": "Medium",
+  "tags": ["Array", "Design", "Counting", "Iterator"],
+  "technique": "Pointer into the run-length pairs, consuming counts in place"
+}
