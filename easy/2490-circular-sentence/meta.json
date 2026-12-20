@@ -1,0 +1,8 @@
+{
+  "id": 2490,
+  "title": "Circular Sentence",
+  "slug": "circular-sentence",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Check characters around each space"
+}

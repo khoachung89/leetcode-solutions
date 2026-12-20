@@ -1,0 +1,8 @@
+{
+  "id": 2492,
+  "title": "Minimum Score of a Path Between Two Cities",
+  "slug": "minimum-score-of-a-path-between-two-cities",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "Union-Find, then minimum edge in city 1's component"
+}

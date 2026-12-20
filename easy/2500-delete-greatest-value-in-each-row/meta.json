@@ -1,0 +1,8 @@
+{
+  "id": 2500,
+  "title": "Delete Greatest Value in Each Row",
+  "slug": "delete-greatest-value-in-each-row",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)", "Matrix", "Simulation"],
+  "technique": "Sort each row, sum column maxima"
+}
