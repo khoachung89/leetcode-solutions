@@ -79,6 +79,7 @@ flowchart TD
 | 1508 | [Range Sum of Sorted Subarray Sums](#p1508) | Trung bình | Binary search on the k-th sum with a sliding window over prefix sums |
 | 1539 | [Kth Missing Positive Number](#p1539) | Dễ | Binary search on the count of missing numbers before each index |
 | 1552 | [Magnetic Force Between Two Balls](#p1552) | Trung bình | Binary search on the answer with a greedy feasibility check |
+| 1648 | [Sell Diminishing-Valued Colored Balls](#p1648) | Trung bình | Binary search the price threshold, then sum arithmetic series |
 
 ---
 
@@ -171,8 +172,8 @@ Kiểm tra: gộp lại là `1 3 7 8 9 10 11`, phần tử giữa đúng là 8. 
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Divide and Conquer)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Divide and Conquer)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Search, Divide and Conquer)
+- [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Search, Divide and Conquer)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
-- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 
 ---
 
@@ -1085,7 +1086,7 @@ flowchart TD
 
 - [274. H-Index](01-mang-va-bang-bam.md#p0274): bản chưa sắp xếp, giải bằng sắp xếp đếm.
 - [35. Search Insert Position](#p0035): bài nhập môn tìm vị trí đầu tiên `>=` một giá trị.
-- [1608. Special Array With X Elements Greater Than or Equal X](https://leetcode.com/problems/special-array-with-x-elements-greater-than-or-equal-x/): cùng điều kiện "đếm phần tử `>=` x", giải được bằng sắp xếp rồi tìm kiếm nhị phân.
+- [1608. Special Array With X Elements Greater Than or Equal X](05-toan-va-bit.md#p1608): cùng điều kiện "đếm phần tử `>=` x", giải được bằng sắp xếp rồi tìm kiếm nhị phân.
 - [153. Find Minimum in Rotated Sorted Array](#p0153): một bài khác cần phát hiện vị từ đơn điệu ẩn trong mảng.
 
 ### Bài liên quan (cùng tag)
@@ -1424,12 +1425,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Dynamic Programming, Greedy)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Dynamic Programming)
-- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming)
 
 ---
 
@@ -2658,7 +2659,7 @@ flowchart TD
 - [1365. How Many Numbers Are Smaller Than the Current Number](01-mang-va-bang-bam.md#p1365): cùng mẫu đếm theo giá trị + tổng tiền tố trên miền giá trị nhỏ.
 - [1385. Find the Distance Value Between Two Arrays](#p1385): đếm phần tử thỏa điều kiện so sánh, giải gọn bằng sắp xếp + tìm kiếm nhị phân.
 - [2389. Longest Subsequence With Limited Sum](https://leetcode.com/problems/longest-subsequence-with-limited-sum/): sắp xếp, tổng tiền tố rồi tìm kiếm nhị phân cho từng truy vấn.
-- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): luyện thêm việc biến phần tử thành "tần suất" rồi xử lý trên đó.
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): luyện thêm việc biến phần tử thành "tần suất" rồi xử lý trên đó.
 
 ### Bài liên quan (cùng tag)
 
@@ -3088,9 +3089,9 @@ flowchart LR
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Binary Search, Heap (Priority Queue), Matrix)
+- [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
 - [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix)
 
 ---
 
@@ -3426,3 +3427,87 @@ Vậy đáp án là 3. Chú ý dùng `mid = (lo + hi + 1) / 2` (làm tròn lên)
 - [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
 - [436. Find Right Interval](#p0436) (Array, Binary Search, Sorting)
+
+---
+
+## <a id="p1648"></a>1648. Sell Diminishing-Valued Colored Balls
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/) · [Lời giải 4 ngôn ngữ](../../medium/1648-sell-diminishing-valued-colored-balls/)
+
+### Bài toán hỏi gì
+
+Mỗi màu có một số bóng trong kho, và một quả bóng bán được giá bằng số bóng cùng màu còn trong kho lúc bán. Cần bán đúng `orders` quả để tổng tiền lớn nhất, trả về theo modulo 1e9+7.
+
+### Cách nghĩ
+
+- **Tham lam rõ ràng:** mỗi lần bán, chọn màu đang còn nhiều bóng nhất (giá cao nhất). Dùng heap, mỗi lần lấy ra một quả: đúng, nhưng `orders` có thể tới 1e9, quá chậm.
+- **Nhìn hiệu ứng tổng thể:** bán theo tham lam giống như "gọt" các cột từ trên xuống. Sau khi bán xong, mọi cột cao hơn một mức `t` nào đó đều bị gọt xuống đúng `t`, còn vài quả ở mức `t` được bán thêm.
+- **Câu hỏi then chốt:** mức `t` là bao nhiêu? Số quả bán được nếu gọt mọi cột xuống `t` là `sold(t) = Σ max(0, x - t)`. Hàm này **giảm dần** khi `t` tăng: đó là dấu hiệu của **tìm kiếm nhị phân trên đáp án**.
+- Tìm `t` nhỏ nhất sao cho `sold(t) ≤ orders`. Phần bóng có giá trên `t` bán hết; mỗi cột là một **cấp số cộng** `t+1 + ... + x`, tính bằng công thức thay vì cộng từng quả.
+- Số đơn còn lại `orders - sold(t)` bán với giá đúng `t`. Vì `t` là nhỏ nhất thỏa điều kiện, `sold(t - 1) > orders`, nghĩa là số cột có giá trị ít nhất `t` nhiều hơn số đơn còn lại: đủ bóng giá `t` để bán.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án với hàm đơn điệu.
+- Tổng cấp số cộng: `a + ... + b = (a + b)(b - a + 1) / 2`.
+- Số học modulo và tràn số 64 bit.
+- Bài nền về heap/tham lam: [1642. Furthest Building You Can Reach](11-tham-lam.md#p1642).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `inventory = [2, 5]`, `orders = 4`. Tìm kiếm nhị phân cho `t = 2`, vì `sold(2) = 3 ≤ 4` còn `sold(1) = 5 > 4`:
+
+```mermaid
+flowchart TD
+    A["Kho: [2, 5], orders = 4"] --> B["Gọt xuống t = 2:<br/>màu 2 bán 5, 4, 3 (3 quả)"]
+    B --> C["Tiền: 5 + 4 + 3 = 12<br/>đã bán 3 quả"]
+    C --> D["Còn 4 - 3 = 1 đơn<br/>bán với giá t = 2"]
+    D --> R(["Tổng: 12 + 2 = 14"])
+```
+
+Tìm kiếm nhị phân trên `t`:
+
+```mermaid
+flowchart LR
+    L["lo = 0, hi = max(inventory)"] --> M["mid = (lo + hi) / 2"]
+    M --> Q{"sold(mid) ≤ orders?"}
+    Q -- "Có: thử mức thấp hơn" --> H["hi = mid"]
+    Q -- "Không: bán quá ít" --> LO["lo = mid + 1"]
+    H --> C{"lo < hi?"}
+    LO --> C
+    C -- "Có" --> M
+    C -- "Không" --> T(["t = lo"])
+```
+
+### Các bước giải
+
+1. Tìm kiếm nhị phân `t` trong `[0, max]` để có `t` nhỏ nhất với `Σ max(0, x - t) ≤ orders`.
+2. Với mỗi `x > t`: cộng `(x + t + 1)(x - t) / 2` vào tiền và cộng `x - t` vào số đã bán.
+3. Cộng thêm `(orders - đã bán) · t`.
+4. Trả về tổng modulo 1e9+7.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M), với `M` là số bóng lớn nhất của một màu.
+- **Bộ nhớ:** O(1) ngoài đầu vào.
+
+### Sau bài này bạn nên biết
+
+- Khi mô phỏng tham lam từng bước quá chậm, hãy hỏi: **trạng thái cuối cùng trông như thế nào?** Thường nó được mô tả bằng một tham số duy nhất có thể tìm nhị phân.
+- Thay cộng dồn từng phần tử bằng **công thức cấp số cộng**.
+- Tràn số: tích `(x + t + 1)(x - t)` có thể tới khoảng 1e18. C# dùng `long`; JavaScript phải dùng `BigInt` vì `Number` chỉ chính xác tới khoảng 9e15. Chỉ lấy modulo ở cuối mỗi phép cộng, **không** lấy modulo trước khi chia 2.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên đáp án với hàm đơn điệu, dạng nhập môn.
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): cùng khuôn "đáp án đơn điệu, kiểm tra bằng một lần duyệt".
+- [2233. Maximum Product After K Increments](https://leetcode.com/problems/maximum-product-after-k-increments/): tham lam trên phần tử nhỏ nhất, có thể tăng tốc bằng ý tưởng "san phẳng mức".
+
+### Bài liên quan (cùng tag)
+
+- [1686. Stone Game VI](11-tham-lam.md#p1686) (Array, Greedy, Heap (Priority Queue), Math, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)

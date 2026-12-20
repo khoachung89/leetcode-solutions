@@ -70,6 +70,7 @@ flowchart TD
 | 817 | [Linked List Components](#p0817) | Trung bình | Hash set plus counting where a run of wanted nodes ends |
 | 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](#p1171) | Trung bình | Prefix sums with a last-occurrence map, two passes |
 | 1290 | [Convert Binary Number in a Linked List to Integer](#p1290) | Dễ | Horner's rule while walking the list |
+| 1669 | [Merge In Between Linked Lists](#p1669) | Trung bình | Find the nodes around the cut and splice the second list in |
 
 ---
 
@@ -312,7 +313,7 @@ flowchart TD
 - [23. Merge k Sorted Lists](#p0023): trộn k danh sách; dùng lại đúng hàm trộn của bài này theo kiểu chia để trị.
 - [88. Merge Sorted Array](02-hai-con-tro.md#p0088): cùng ý tưởng trên mảng, trộn từ cuối về để không ghi đè.
 - [148. Sort List](#p0148): sắp xếp trộn cả danh sách liên kết, bài này là bước trộn.
-- [1669. Merge In Between Linked Lists](https://leetcode.com/problems/merge-in-between-linked-lists/): luyện thêm thao tác cắt và nối các đoạn danh sách.
+- [1669. Merge In Between Linked Lists](#p1669): luyện thêm thao tác cắt và nối các đoạn danh sách.
 
 ### Bài liên quan (cùng tag)
 
@@ -2596,3 +2597,84 @@ Hai biểu thức bằng nhau vì khai triển Horner chính là nhóm lại t�
 - [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
 - [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+
+---
+
+## <a id="p1669"></a>1669. Merge In Between Linked Lists
+
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-in-between-linked-lists/) · [Lời giải 4 ngôn ngữ](../../medium/1669-merge-in-between-linked-lists/)
+
+### Bài toán hỏi gì
+
+Cho hai danh sách liên kết. Hãy cắt bỏ đoạn nút từ vị trí `a` đến vị trí `b` (đánh số từ 0) của danh sách thứ nhất, rồi lắp nguyên danh sách thứ hai vào chỗ trống đó. Trả về đầu của danh sách thứ nhất sau khi ghép.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chép hết giá trị ra mảng, cắt ghép mảng, rồi dựng lại danh sách mới. Đúng, nhưng tốn O(n + m) bộ nhớ và bỏ phí ưu điểm lớn nhất của danh sách liên kết: nối lại chỉ cần đổi con trỏ.
+- **Câu hỏi then chốt:** để "khâu" một đoạn mới vào giữa, ta thực sự cần chạm vào những nút nào? Chỉ có **hai mối nối**: nút đứng ngay trước chỗ cắt (chỉ số `a - 1`) và nút đứng ngay sau chỗ cắt (chỉ số `b + 1`). Các nút bị cắt không cần xóa từng cái; chỉ cần không còn con trỏ nào trỏ tới chúng.
+- **Phía danh sách thứ hai** cũng chỉ có hai đầu quan trọng: đầu (để nối vào `before`) và đuôi (để nối sang `after`). Muốn có đuôi thì phải đi hết danh sách thứ hai một lần.
+- Vì đề đảm bảo `a ≥ 1`, nút `before` luôn tồn tại và đầu danh sách thứ nhất không bao giờ đổi, nên không cần nút giả (dummy).
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết đơn: duyệt bằng con trỏ, đổi `next` để nối lại ([21. Merge Two Sorted Lists](#p0021), [206. Reverse Linked List](#p0206)).
+- Kỹ năng đếm bước chính xác để đứng đúng nút thứ `k` (dễ sai lệch một đơn vị).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `list1 = 10 → 1 → 13 → 6 → 9 → 5`, `a = 3`, `b = 4`, `list2 = X → Y → Z`. Đoạn bị cắt là `6 → 9`; `before` là nút `13` (chỉ số 2), `after` là nút `5` (chỉ số 5).
+
+```mermaid
+flowchart LR
+    N0["10"] --> N1["1"] --> N2["13<br/>(before)"]
+    N2 -. "bỏ" .-> N3["6"] --> N4["9"] -. "bỏ" .-> N5["5<br/>(after)"]
+    N2 == "nối mới" ==> X["X"] --> Y["Y"] --> Z["Z<br/>(đuôi list2)"]
+    Z == "nối mới" ==> N5
+```
+
+Chỉ có đúng hai con trỏ bị sửa (hai mũi tên đậm). Thứ tự thao tác cũng quan trọng: phải tìm `after` **trước** khi đổi `before.next`, nếu không ta sẽ mất đường đi tới phần còn lại của danh sách thứ nhất.
+
+```mermaid
+flowchart TD
+    S["Đi a - 1 bước từ đầu: được before"] --> T["Đi tiếp b - a + 2 bước: được after"]
+    T --> U["before.next = đầu list2"]
+    U --> V["Đi tới đuôi list2"]
+    V --> W["đuôi.next = after"]
+    W --> R(["Trả về list1"])
+```
+
+### Các bước giải
+
+1. Từ đầu `list1`, đi `a - 1` bước để tới `before`.
+2. Từ `before`, đi thêm `b - a + 2` bước để tới `after` (chỉ số `b + 1`).
+3. Gán `before.next = list2`.
+4. Đi đến nút cuối của `list2`, gán `next` của nó bằng `after`.
+5. Trả về `list1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): đi tới vị trí `b + 1` trong danh sách thứ nhất và đi hết danh sách thứ hai.
+- **Bộ nhớ:** O(1): chỉ đổi con trỏ, không tạo nút mới.
+
+### Sau bài này bạn nên biết
+
+- Thao tác "cắt và ghép" trên danh sách liên kết quy về việc tìm **các mối nối** và đổi đúng vài con trỏ.
+- Luôn lưu lại nút "phía sau" trước khi ghi đè `next`, nếu không sẽ mất phần còn lại của danh sách.
+- Đếm bước: muốn đứng ở chỉ số `k` thì từ đầu đi `k` bước; muốn từ chỉ số `a - 1` tới chỉ số `b + 1` thì đi `b - a + 2` bước. Hãy thử tay với một ví dụ nhỏ để chắc không lệch một.
+- Nếu chỗ cắt có thể bắt đầu từ nút đầu tiên, hãy dùng nút giả để khỏi phải xử lý riêng trường hợp đổi đầu danh sách.
+
+### Bài nâng cao gợi ý
+
+- [92. Reverse Linked List II](#p0092): cũng tìm hai mối nối quanh một đoạn, nhưng phải đảo ngược đoạn giữa.
+- [25. Reverse Nodes in k-Group](#p0025): lặp lại thao tác cắt, đảo và khâu lại theo từng nhóm `k` nút.
+- [19. Remove Nth Node From End of List](#p0019): tìm nút đứng trước nút cần xóa, đếm từ cuối danh sách bằng hai con trỏ.
+- [1721. Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/): định vị hai nút theo vị trí từ đầu và từ cuối rồi hoán đổi.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List)
+- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List)
+- [23. Merge k Sorted Lists](#p0023) (Linked List)
+- [24. Swap Nodes in Pairs](#p0024) (Linked List)
+- [25. Reverse Nodes in k-Group](#p0025) (Linked List)

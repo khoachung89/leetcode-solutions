@@ -81,6 +81,8 @@ flowchart TD
 | 1441 | [Build an Array With Stack Operations](#p1441) | Trung bình | Simulation: push every number up to the last target, pop the unwanted ones |
 | 1475 | [Final Prices With a Special Discount in a Shop](#p1475) | Dễ | Monotonic stack of indexes waiting for a discount |
 | 1504 | [Count Submatrices With All Ones](#p1504) | Trung bình | Column heights per row plus a monotonic stack counting submatrices per bottom-right corner |
+| 1673 | [Find the Most Competitive Subsequence](#p1673) | Trung bình | Monotonic increasing stack with a length budget |
+| 1696 | [Jump Game VI](#p1696) | Trung bình | DP with a monotonic deque over the last k states |
 
 ---
 
@@ -1211,7 +1213,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [316. Remove Duplicate Letters](#p0316): cùng ngăn xếp đơn điệu, thêm điều kiện mỗi chữ cái xuất hiện đúng một lần.
-- [1673. Find the Most Competitive Subsequence](https://leetcode.com/problems/find-the-most-competitive-subsequence/): gần như cùng bài, giữ lại đúng k phần tử thay vì xóa k.
+- [1673. Find the Most Competitive Subsequence](#p1673): gần như cùng bài, giữ lại đúng k phần tử thay vì xóa k.
 - [321. Create Maximum Number](11-tham-lam.md#p0321): ghép hai dãy lớn nhất từ hai mảng, dùng mẫu này làm bước con.
 
 ### Bài liên quan (cùng tag)
@@ -1726,9 +1728,9 @@ flowchart TD
 - [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 
 ---
 
@@ -1809,9 +1811,9 @@ flowchart TD
 - [682. Baseball Game](#p0682) (Array, Simulation, Stack)
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 
 ---
 
@@ -2465,9 +2467,9 @@ flowchart TD
 - [682. Baseball Game](#p0682) (Array, Simulation, Stack)
 - [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 
 ---
 
@@ -2783,7 +2785,7 @@ Thứ tự "kiểm tra rồi tăng" với ngoặc mở và "giảm rồi kiểm 
 
 ### Bài nâng cao gợi ý
 
-- [1614. Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/): chính biến độ sâu, lấy giá trị lớn nhất.
+- [1614. Maximum Nesting Depth of the Parentheses](04-xu-ly-chuoi.md#p1614): chính biến độ sâu, lấy giá trị lớn nhất.
 - [921. Minimum Add to Make Parentheses Valid](#p0921): biến đếm độ sâu kèm đếm số lần nó muốn âm.
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856): điểm của mỗi cặp `()` phụ thuộc độ sâu của nó.
 
@@ -3069,7 +3071,7 @@ Cho một chuỗi ngoặc đúng, gán cho mỗi ký tự nhãn 0 hoặc 1 sao c
 ### Kiến thức cần có trước
 
 - Chuỗi ngoặc đúng và cách kiểm tra bằng bộ đếm hoặc ngăn xếp ([20. Valid Parentheses](#p0020)).
-- Khái niệm độ sâu lồng nhau của chuỗi ngoặc ([1614. Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/)).
+- Khái niệm độ sâu lồng nhau của chuỗi ngoặc ([1614. Maximum Nesting Depth of the Parentheses](04-xu-ly-chuoi.md#p1614)).
 - Phép chia lấy dư để phân loại chẵn lẻ.
 
 ### Ý tưởng và sơ đồ
@@ -3120,7 +3122,7 @@ Kết quả `[1, 0, 0, 0, 0, 1]`: chuỗi nhãn 1 là `"()"`, chuỗi nhãn 0 l�
 
 ### Bài nâng cao gợi ý
 
-- [1614. Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/): chỉ tính độ sâu, phần nền của bài này.
+- [1614. Maximum Nesting Depth of the Parentheses](04-xu-ly-chuoi.md#p1614): chỉ tính độ sâu, phần nền của bài này.
 - [921. Minimum Add to Make Parentheses Valid](#p0921): dùng bộ đếm độ sâu để đếm số ngoặc thiếu.
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856): tính điểm theo tầng lồng nhau, cùng cách nhìn theo độ sâu.
 - [32. Longest Valid Parentheses](#p0032): chuỗi ngoặc đúng dài nhất, khó hơn, cần ngăn xếp hoặc quy hoạch động.
@@ -3630,9 +3632,9 @@ flowchart TD
 - [682. Baseball Game](#p0682) (Array, Simulation, Stack)
 - [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 
 ---
 
@@ -3808,3 +3810,180 @@ flowchart TD
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1673"></a>1673. Find the Most Competitive Subsequence
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-most-competitive-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/1673-find-the-most-competitive-subsequence/)
+
+### Bài toán hỏi gì
+
+Chọn ra `k` phần tử của mảng, giữ nguyên thứ tự xuất hiện, sao cho dãy được chọn là **nhỏ nhất theo thứ tự từ điển**: so sánh từng vị trí từ trái sang, vị trí khác nhau đầu tiên quyết định dãy nào nhỏ hơn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tổ hợp `k` phần tử: C(n, k) cách, quá nhiều.
+- **Tham lam theo vị trí:** vị trí đầu tiên quan trọng hơn tất cả các vị trí sau cộng lại. Vậy ô đầu phải là số nhỏ nhất **còn chọn được**, tức nhỏ nhất trong đoạn mà sau nó vẫn còn đủ `k - 1` phần tử. Rồi lặp lại cho ô thứ hai... Cách này đúng nhưng mỗi ô tìm min trên một đoạn, dễ thành O(n · k).
+- **Câu hỏi then chốt:** khi đang duyệt và gặp `x` nhỏ hơn phần tử cuối đã chọn, giữ phần tử cuối đó có lợi gì không? Không: thay nó bằng `x` làm vị trí đó nhỏ đi, và vị trí đó đứng trước mọi thứ phía sau. Điều kiện duy nhất là **vẫn còn đủ phần tử** để lấp đủ `k` chỗ: `(số đang giữ - 1) + (số phần tử từ i trở đi) ≥ k`.
+- Thao tác "bỏ phần tử cuối khi gặp số nhỏ hơn" lặp nhiều lần chính là **ngăn xếp đơn điệu tăng**. Mỗi phần tử vào và ra ngăn xếp tối đa một lần nên tổng chi phí O(n).
+- Đây là bài "xóa `n - k` chữ số để được số nhỏ nhất" viết dưới dạng khác: ngân sách là độ dài cần giữ thay vì số lần được xóa.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và mẫu **ngăn xếp đơn điệu** ([84. Largest Rectangle in Histogram](#p0084), [402. Remove K Digits](#p0402)).
+- So sánh dãy theo thứ tự từ điển.
+- Lập luận tham lam bằng "đổi chỗ không làm tệ hơn" (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 4, 3, 3, 5, 4, 9, 6]`, `k = 4` (n = 8). Điều kiện được bỏ: `len(stack) - 1 + (n - i) ≥ 4`.
+
+```mermaid
+flowchart TD
+    A["i=0, x=2: push → [2]"] --> B["i=1, x=4: push → [2, 4]"]
+    B --> C["i=2, x=3: 4 > 3 và 1 + 6 ≥ 4<br/>bỏ 4, push → [2, 3]"]
+    C --> D["i=3, x=3: không lớn hơn<br/>push → [2, 3, 3]"]
+    D --> E["i=4, x=5: push → [2, 3, 3, 5]"]
+    E --> F["i=5, x=4: 5 > 4 và 3 + 3 ≥ 4<br/>bỏ 5, push → [2, 3, 3, 4]"]
+    F --> G["i=6, x=9: đã đủ 4, không push"]
+    G --> H["i=7, x=6: 4 < 6, đã đủ 4, không push"]
+    H --> R(["Kết quả [2, 3, 3, 4]"])
+```
+
+Quyết định tại mỗi phần tử:
+
+```mermaid
+flowchart TD
+    X["Xét x tại i"] --> Q{"Đỉnh ngăn xếp > x<br/>và vẫn đủ phần tử để lấp k?"}
+    Q -- "Có" --> P["Bỏ đỉnh"] --> Q
+    Q -- "Không" --> S{"Ngăn xếp chưa đủ k?"}
+    S -- "Có" --> PU["Đẩy x vào"]
+    S -- "Không" --> SK["Bỏ qua x"]
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng.
+2. Duyệt `i` từ 0 tới `n - 1` với `x = nums[i]`:
+   - khi ngăn xếp khác rỗng, đỉnh lớn hơn `x` và `len(stack) - 1 + (n - i) ≥ k` thì bỏ đỉnh;
+   - nếu ngăn xếp có ít hơn `k` phần tử thì đẩy `x`.
+3. Trả về ngăn xếp (đúng `k` phần tử).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi phần tử được đẩy và bỏ tối đa một lần.
+- **Bộ nhớ:** O(k) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- "Nhỏ nhất theo từ điển, giữ thứ tự" là tín hiệu mạnh của **ngăn xếp đơn điệu + ngân sách**.
+- Ngân sách phải được kiểm tra **mỗi lần bỏ**, không chỉ một lần; quên điều kiện này sẽ bỏ quá tay và không còn đủ `k` phần tử.
+- Phần tử bằng nhau thì **không** bỏ (so sánh `>` chứ không phải `≥`): giữ số bằng nhau sớm không bao giờ làm dãy tệ hơn.
+- Muốn dãy **lớn nhất** thì chỉ cần đảo chiều so sánh (ngăn xếp đơn điệu giảm).
+
+### Bài nâng cao gợi ý
+
+- [402. Remove K Digits](#p0402): cùng mẫu trên chuỗi chữ số, thêm xử lý số 0 ở đầu.
+- [316. Remove Duplicate Letters](#p0316): ngăn xếp đơn điệu với ràng buộc mỗi chữ xuất hiện đúng một lần.
+- [1081. Smallest Subsequence of Distinct Characters](#p1081): cùng bài với 316, luyện lại để thành phản xạ.
+- [321. Create Maximum Number](11-tham-lam.md#p0321): ghép hai dãy lớn nhất lấy từ hai mảng, dùng mẫu này làm bước con.
+
+### Bài liên quan (cùng tag)
+
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
+- [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Stack)
+- [769. Max Chunks To Make Sorted](#p0769) (Array, Greedy, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Greedy, Monotonic Stack, Stack)
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Greedy, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1696"></a>1696. Jump Game VI
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Queue, Heap (Priority Queue), Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/jump-game-vi/) · [Lời giải 4 ngôn ngữ](../../medium/1696-jump-game-vi/)
+
+### Bài toán hỏi gì
+
+Bắt đầu ở chỉ số 0 của một mảng số nguyên (có thể âm), mỗi bước nhảy tiến từ 1 đến `k` ô, và phải tới được ô cuối. Điểm là tổng giá trị các ô đã đặt chân (kể cả ô đầu và ô cuối). Tìm điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ (đệ quy):** thử mọi cách nhảy: số đường đi tăng theo hàm mũ.
+- **DP:** gọi `dp[i]` là điểm tốt nhất của một đường đi kết thúc tại `i`. Ô `i` chỉ có thể được nhảy tới từ một trong `k` ô ngay trước, nên `dp[i] = nums[i] + max(dp[i-k..i-1])`. Tính trực tiếp mất O(n·k), có thể tới 10^10 phép tính: vẫn quá chậm.
+- **Câu hỏi then chốt:** phần `max(dp[i-k..i-1])` là gì? Đó là **giá trị lớn nhất trong một cửa sổ trượt** độ dài `k` trên mảng `dp`. Bài [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) đã có lời giải O(n) cho đúng việc này: **hàng đợi hai đầu đơn điệu**.
+- **Ý tưởng hàng đợi đơn điệu:** nếu `j1 < j2` và `dp[j1] <= dp[j2]` thì `j1` vô dụng mãi mãi: nó rời cửa sổ sớm hơn mà lại không tốt hơn. Bỏ các chỉ số vô dụng đi, phần còn lại có `dp` **giảm dần** từ đầu tới cuối, và phần tử đầu chính là giá trị lớn nhất.
+- Có thể dùng heap (O(n log n)) cũng đạt, nhưng hàng đợi đơn điệu gọn và nhanh hơn.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động một chiều trên mảng, như trong [55. Jump Game](11-tham-lam.md#p0055) và [45. Jump Game II](11-tham-lam.md#p0045).
+- Hàng đợi hai đầu (deque).
+- Cửa sổ trượt lấy max: [239. Sliding Window Maximum](03-cua-so-truot.md#p0239).
+
+### Ý tưởng và sơ đồ
+
+Xử lý từng chỉ số `i` với deque chứa chỉ số có `dp` giảm dần:
+
+```mermaid
+flowchart TD
+    A["Chỉ số i"] --> B{"Đầu deque < i - k?"}
+    B -- "Có" --> C["Bỏ đầu deque<br/>(ra khỏi tầm nhảy)"] --> D
+    B -- "Không" --> D["dp[i] = nums[i] + dp[đầu deque]"]
+    D --> E{"dp[cuối deque] <= dp[i]?"}
+    E -- "Có" --> F["Bỏ cuối deque<br/>(bị i lấn át)"] --> E
+    E -- "Không" --> G["Đẩy i vào cuối deque"] --> A
+```
+
+Lần theo `nums = [1, -1, -2, 4, -7, 3]`, `k = 2` (deque ghi các cặp chỉ số:dp):
+
+```mermaid
+flowchart LR
+    S0["i=0: dp=1<br/>deque 0:1"] --> S1["i=1: dp=1-1=0<br/>deque 0:1, 1:0"]
+    S1 --> S2["i=2: dp=1-2=-1<br/>deque 0:1, 1:0, 2:-1"]
+    S2 --> S3["i=3: dp=0+4=4<br/>deque 3:4"]
+    S3 --> S4["i=4: dp=4-7=-3<br/>deque 3:4, 4:-3"]
+    S4 --> S5["i=5: dp=4+3=7<br/>deque 5:7"]
+    S5 --> R(["Đáp án 7"])
+```
+
+Ở `i = 2`, chỉ số 0 vẫn còn trong tầm (nhảy 2 ô) nên được dùng. Ở `i = 3`, chỉ số 0 bị loại vì `0 < 3 - 2`, đầu deque là chỉ số 1, và sau khi tính `dp[3] = 4` thì mọi chỉ số cũ đều bị lấn át.
+
+### Các bước giải
+
+1. `dp[0] = nums[0]`; deque chứa `0`.
+2. Với `i` từ 1 tới `n-1`:
+   - nếu chỉ số đầu deque nhỏ hơn `i - k` thì bỏ nó;
+   - `dp[i] = nums[i] + dp[đầu deque]`;
+   - bỏ từ cuối deque mọi chỉ số có `dp <= dp[i]`;
+   - đẩy `i` vào cuối.
+3. Trả về `dp[n-1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số vào và ra deque tối đa một lần.
+- **Bộ nhớ:** O(n) cho `dp` và deque (deque có thể giới hạn O(k)).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"DP + max trên cửa sổ trượt"**: khi công thức chuyển là `dp[i] = f(i) + max(dp[i-k..i-1])`, hãy tối ưu bằng hàng đợi đơn điệu để đưa O(n·k) về O(n).
+- Trong deque lưu **chỉ số** chứ không lưu giá trị, để biết khi nào phần tử ra khỏi cửa sổ.
+- Mỗi bước chỉ cần bỏ tối đa một phần tử ở đầu, vì `i` tăng đúng 1 mỗi lần.
+- Giá trị âm có mặt nên không thể "nhảy xa nhất có thể" theo tham lam; nhưng tổng có thể tới cỡ 10^9, vẫn vừa số nguyên 32 bit (C# dùng `long` cho an toàn).
+
+### Bài nâng cao gợi ý
+
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): bài gốc của hàng đợi đơn điệu.
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425): gần như cùng công thức, nhưng được phép bắt đầu và dừng ở bất kỳ đâu.
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862): hàng đợi đơn điệu trên tổng tiền tố, khó hơn một bậc.
+- [1871. Jump Game VII](https://leetcode.com/problems/jump-game-vii/): nhảy trong một khoảng, tối ưu bằng cửa sổ trượt đếm số ô tới được.
+
+### Bài liên quan (cùng tag)
+
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Dynamic Programming, Heap (Priority Queue), Monotonic Queue, Queue)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Heap (Priority Queue), Monotonic Queue, Queue)
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
+- [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918) (Array, Dynamic Programming, Monotonic Queue, Queue)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue)

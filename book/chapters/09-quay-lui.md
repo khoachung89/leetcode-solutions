@@ -80,6 +80,7 @@ flowchart TD
 | 1255 | [Maximum Score Words Formed by Letters](#p1255) | Khó | Backtracking over subsets of words with letter counts |
 | 1307 | [Verbal Arithmetic Puzzle](#p1307) | Khó | Column-by-column backtracking with carry, result digit forced |
 | 1593 | [Split a String Into the Max Number of Unique Substrings](#p1593) | Trung bình | Backtracking with a used set and pruning |
+| 1601 | [Maximum Number of Achievable Transfer Requests](#p1601) | Khó | Backtracking over request subsets with net-balance check and pruning |
 
 ---
 
@@ -1835,9 +1836,9 @@ flowchart LR
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Hash Table)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Hash Table)
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Hash Table)
+- [1655. Distribute Repeating Integers](10-quy-hoach-dong.md#p1655) (Array, Backtracking, Bit Manipulation, Hash Table)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking, Hash Table)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
-- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -2510,9 +2511,9 @@ flowchart TD
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table, Math)
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
+- [1655. Distribute Repeating Integers](10-quy-hoach-dong.md#p1655) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
-- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -2862,7 +2863,7 @@ flowchart LR
 - [78. Subsets](#p0078): sinh mọi tập con, khung quay lui của bài này.
 - [1255. Maximum Score Words Formed by Letters](#p1255): chọn tập con từ với ràng buộc số lượng chữ, cũng quay lui.
 - [1125. Smallest Sufficient Team](10-quy-hoach-dong.md#p1125): mặt nạ bit cho tập kỹ năng, DP trên mặt nạ.
-- [1601. Maximum Number of Achievable Transfer Requests](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/): duyệt tập con yêu cầu với n nhỏ.
+- [1601. Maximum Number of Achievable Transfer Requests](#p1601): duyệt tập con yêu cầu với n nhỏ.
 
 ### Bài liên quan (cùng tag)
 
@@ -3043,11 +3044,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table, String)
+- [1655. Distribute Repeating Integers](10-quy-hoach-dong.md#p1655) (Array, Backtracking, Bit Manipulation, Bitmask, Counting, Dynamic Programming, Hash Table)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming, Hash Table, String)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
-- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -3232,3 +3233,92 @@ flowchart TD
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Hash Table, String)
 - [756. Pyramid Transition Matrix](#p0756) (Backtracking, Hash Table, String)
 - [1079. Letter Tile Possibilities](#p1079) (Backtracking, Hash Table, String)
+
+---
+
+## <a id="p1601"></a>1601. Maximum Number of Achievable Transfer Requests
+
+**Độ khó:** Khó · **Tag:** Array, Backtracking, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/) · [Lời giải 4 ngôn ngữ](../../hard/1601-maximum-number-of-achievable-transfer-requests/)
+
+### Bài toán hỏi gì
+
+Có `n` tòa nhà và một danh sách yêu cầu chuyển chỗ, mỗi yêu cầu đưa một nhân viên từ tòa này sang tòa kia (có thể chính tòa đó). Hãy chọn được **nhiều yêu cầu nhất** sao cho sau khi thực hiện, số người ở mỗi tòa không đổi.
+
+### Cách nghĩ
+
+- **Diễn đạt lại điều kiện:** "số người mỗi tòa không đổi" nghĩa là với mỗi tòa, số yêu cầu được chọn **đi ra** bằng số yêu cầu được chọn **đi vào**. Gọi `balance[b]` là chênh lệch vào trừ ra; tập yêu cầu hợp lệ khi mọi `balance` bằng 0.
+- **Có cách tham lam nào không?** Nhìn theo đồ thị, mỗi yêu cầu là một cạnh có hướng, và tập hợp lệ là một tập cạnh mà mọi đỉnh có bậc vào bằng bậc ra, tức là hợp của các chu trình. Tìm tập cạnh lớn nhất như vậy trên đồ thị tổng quát là bài toán khó; không có quy tắc tham lam đơn giản nào đúng (chọn chu trình ngắn trước có thể chặn mất chu trình dài hơn).
+- **Nhìn ràng buộc:** số yêu cầu rất nhỏ (tối đa 16). Đây là tín hiệu rõ ràng: **duyệt mọi tập con**, 2^16 = 65.536 tập, hoàn toàn chạy được.
+- **Duyệt sao cho gọn:** thay vì với mỗi tập con lại cộng lại từ đầu, dùng **quay lui**: lần lượt quyết định "lấy" hay "bỏ" từng yêu cầu, cập nhật `balance` khi lấy và hoàn tác khi quay về. Đến lá chỉ cần kiểm tra mọi `balance` bằng 0.
+- **Cắt tỉa:** nếu số đã lấy cộng với số yêu cầu còn chưa xét vẫn không vượt được kết quả tốt nhất hiện có, nhánh đó vô ích. Thử "lấy" trước "bỏ" giúp sớm gặp các tập lớn, nên nhát cắt này hoạt động rất thường xuyên.
+
+### Kiến thức cần có trước
+
+- Sinh tập con bằng quay lui hoặc bằng mặt nạ bit ([78. Subsets](#p0078)).
+- Kỹ thuật "làm, gọi đệ quy, hoàn tác" của quay lui ([46. Permutations](#p0046)).
+- Khái niệm bậc vào, bậc ra trong đồ thị có hướng.
+
+### Ý tưởng và sơ đồ
+
+Mỗi yêu cầu là một cạnh. Ví dụ `n = 3`, yêu cầu: `0→1`, `1→2`, `0→2`, `2→0`. Có hai chu trình: `0→2→0` (2 yêu cầu) và `0→1→2→0` (3 yêu cầu). Không lấy được cả bốn vì tòa 0 sẽ có hai người ra mà chỉ một người vào. Đáp án là 3.
+
+```mermaid
+flowchart LR
+    B0["Tòa 0"] -- "y0" --> B1["Tòa 1"]
+    B1 -- "y1" --> B2["Tòa 2"]
+    B0 -- "y2" --> B2
+    B2 -- "y3" --> B0
+```
+
+Cây quyết định của quay lui, kèm nhát cắt tỉa:
+
+```mermaid
+flowchart TD
+    S["dfs(i, taken)"] --> P{"taken + (m - i) <= best?"}
+    P -- "Đúng" --> X(["Cắt nhánh"])
+    P -- "Sai" --> L{"i == m?"}
+    L -- "Đúng" --> C{"Mọi balance = 0?"}
+    C -- "Có" --> U(["best = taken"])
+    C -- "Không" --> X2(["Bỏ qua"])
+    L -- "Sai" --> T["Lấy yêu cầu i:<br/>balance[from] -1, balance[to] +1<br/>dfs(i+1, taken+1)"]
+    T --> R["Hoàn tác, rồi bỏ yêu cầu i:<br/>dfs(i+1, taken)"]
+```
+
+Một yêu cầu từ tòa về chính nó không làm thay đổi `balance` nào, nên luôn được lấy; thuật toán xử lý trường hợp này tự nhiên, không cần điều kiện riêng.
+
+### Các bước giải
+
+1. Khởi tạo `balance` toàn 0 và `best = 0`.
+2. Gọi `dfs(0, 0)`.
+3. Trong `dfs(i, taken)`: nếu `taken + (m - i) <= best` thì dừng.
+4. Nếu `i == m`: khi mọi `balance` bằng 0, gán `best = taken`.
+5. Ngược lại: áp yêu cầu `i`, gọi `dfs(i + 1, taken + 1)`, hoàn tác, rồi gọi `dfs(i + 1, taken)`.
+6. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^m · n) trong trường hợp xấu nhất (m ≤ 16 yêu cầu, n ≤ 20 tòa); cắt tỉa thường loại bỏ phần lớn nhánh.
+- **Bộ nhớ:** O(n + m) cho mảng `balance` và ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **Đọc ràng buộc để chọn thuật toán:** khi một chiều dữ liệu nhỏ cỡ 15 đến 20, duyệt 2^m tập con thường là lời giải mong đợi.
+- Điều kiện "cân bằng" (vào bằng ra) nên được mã hóa thành **một mảng hiệu số** cập nhật dần, thay vì tính lại từ đầu.
+- Quay lui có **cận trên** (`taken + phần còn lại`) là dạng nhánh cận đơn giản nhất; thứ tự thử nhánh ảnh hưởng mạnh đến hiệu quả cắt tỉa.
+- Cách khác tương đương: duyệt mặt nạ bit từ 0 đến 2^m - 1, bỏ qua mặt nạ có số bit 1 không vượt `best`.
+
+### Bài nâng cao gợi ý
+
+- [78. Subsets](#p0078): nền tảng sinh mọi tập con.
+- [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239): chọn tập con lớn nhất thỏa ràng buộc, cũng bằng quay lui có kiểm tra.
+- [1255. Maximum Score Words Formed by Letters](#p1255): duyệt tập con với một "ngân sách" chữ cái cần cân đối.
+- [698. Partition to K Equal Sum Subsets](#p0698): quay lui trên tập con với cắt tỉa mạnh hơn.
+
+### Bài liên quan (cùng tag)
+
+- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
+- [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation)

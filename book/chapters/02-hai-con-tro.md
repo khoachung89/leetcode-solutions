@@ -111,6 +111,7 @@ flowchart TD
 | 1537 | [Get the Maximum Score](#p1537) | Khó | Two pointers summing each array between common values, keeping the larger segment |
 | 1574 | [Shortest Subarray to be Removed to Make Array Sorted](#p1574) | Trung bình | Sorted prefix and suffix joined with two pointers |
 | 1585 | [Check If String Is Transformable With Substring Sort Operations](#p1585) | Khó | Greedy with a position queue per digit |
+| 1616 | [Split Two Strings to Make Palindrome](#p1616) | Trung bình | Greedy two pointers across both strings, then check the middle |
 
 ---
 
@@ -4027,7 +4028,7 @@ flowchart LR
 
 - [852. Peak Index in a Mountain Array](08-tim-kiem-nhi-phan.md#p0852): cả mảng là một núi, tìm đỉnh trong O(log n).
 - [941. Valid Mountain Array](#p0941): kiểm tra cả mảng có phải một núi, cùng kỹ thuật leo rồi xuống.
-- [1671. Minimum Number of Removals to Make Mountain Array](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/): núi không cần liên tiếp, dùng dãy con tăng dài nhất từ hai phía.
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671): núi không cần liên tiếp, dùng dãy con tăng dài nhất từ hai phía.
 - [42. Trapping Rain Water](#p0042): một bài khác về "địa hình" mảng, nhìn từ hai phía.
 
 ### Bài liên quan (cùng tag)
@@ -4183,7 +4184,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [11. Container With Most Water](#p0011): hai con trỏ từ hai đầu, lập luận "bỏ đầu nào là an toàn".
-- [1679. Max Number of K-Sum Pairs](https://leetcode.com/problems/max-number-of-k-sum-pairs/): ghép cặp có tổng đúng bằng k bằng sắp xếp và hai con trỏ.
+- [1679. Max Number of K-Sum Pairs](01-mang-va-bang-bam.md#p1679): ghép cặp có tổng đúng bằng k bằng sắp xếp và hai con trỏ.
 - [455. Assign Cookies](#p0455): ghép tham lam giữa hai danh sách đã sắp xếp.
 - [167. Two Sum II - Input Array Is Sorted](#p0167): bài hai con trỏ cơ bản trên mảng đã sắp xếp.
 
@@ -5799,8 +5800,8 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [581. Shortest Unsorted Continuous Subarray](#p0581): đoạn ngắn nhất cần **sắp xếp lại** thay vì xóa.
-- [1671. Minimum Number of Removals to Make Mountain Array](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/): xóa phần tử (không liên tiếp) để thành mảng núi, dùng LIS hai chiều.
-- [1658. Minimum Operations to Reduce X to Zero](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/): cũng là bài "giữ tiền tố và hậu tố", giải bằng cửa sổ trượt.
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671): xóa phần tử (không liên tiếp) để thành mảng núi, dùng LIS hai chiều.
+- [1658. Minimum Operations to Reduce X to Zero](03-cua-so-truot.md#p1658): cũng là bài "giữ tiền tố và hậu tố", giải bằng cửa sổ trượt.
 
 ### Bài liên quan (cùng tag)
 
@@ -5896,5 +5897,84 @@ Ngược lại với `s = "12345"`, `t = "12435"`: tới `t[2] = 4` (vị trí 3
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Sorting, String)
 - [1433. Check If a String Can Break Another String](04-xu-ly-chuoi.md#p1433) (Greedy, Sorting, String)
 - [1520. Maximum Number of Non-Overlapping Substrings](04-xu-ly-chuoi.md#p1520) (Greedy, Sorting, String)
+- [1647. Minimum Deletions to Make Character Frequencies Unique](11-tham-lam.md#p1647) (Greedy, Sorting, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Sorting, String)
+
+---
+
+## <a id="p1616"></a>1616. Split Two Strings to Make Palindrome
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/split-two-strings-to-make-palindrome/) · [Lời giải 4 ngôn ngữ](../../medium/1616-split-two-strings-to-make-palindrome/)
+
+### Bài toán hỏi gì
+
+Hai chuỗi `a` và `b` có cùng độ dài. Cắt cả hai tại cùng một vị trí (phần đầu hoặc phần cuối có thể rỗng), rồi ghép phần đầu của chuỗi này với phần cuối của chuỗi kia: `a_đầu + b_cuối` hoặc `b_đầu + a_cuối`. Hỏi có cách cắt nào tạo ra một chuỗi đối xứng (palindrome) không?
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí cắt (n + 1 vị trí), mỗi lần ghép chuỗi rồi kiểm tra đối xứng: O(n²). Với n tới 10⁵ thì quá chậm.
+- **Nhìn vào cấu trúc của kết quả:** xét `a_đầu + b_cuối`. Chuỗi kết quả đối xứng thì ký tự đầu phải khớp ký tự cuối, tức `a[0] = b[n-1]`, rồi `a[1] = b[n-2]`, ... chừng nào cả hai vị trí còn thuộc phần "ngoài" của mỗi chuỗi.
+- **Tham lam hai con trỏ:** cho `i` đi từ trái trên `a`, `j` đi từ phải trên `b`, tiến vào trong chừng nào `a[i] = b[j]`. Ghép được càng nhiều cặp ở vỏ ngoài càng tốt: phần giữa còn lại càng ngắn, càng dễ đối xứng. Không có lý do gì để dừng sớm.
+- **Khi hai con trỏ dừng** (gặp cặp không khớp, hoặc gặp nhau), vị trí cắt phải rơi vào đoạn `[i, j]`. Lúc đó phần giữa `[i..j]` của kết quả đến **hoàn toàn từ một chuỗi**: hoặc toàn bộ từ `a` (cắt sát `j`), hoặc toàn bộ từ `b` (cắt sát `i`). Chỉ cần một trong hai đoạn `a[i..j]`, `b[i..j]` đối xứng là đủ.
+- Làm tương tự cho trường hợp đổi vai `b_đầu + a_cuối`. Mỗi lần kiểm tra chỉ tốn O(n).
+
+### Kiến thức cần có trước
+
+- Kiểm tra chuỗi đối xứng bằng hai con trỏ ([125. Valid Palindrome](#p0125)).
+- Kỹ thuật hai con trỏ đi từ hai đầu vào giữa.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `a = "ulacfd"`, `b = "jizalu"`, thử `a_đầu + b_cuối`:
+
+```mermaid
+flowchart LR
+    S1["i=0, j=5<br/>a[0]='u' = b[5]='u' ✓"] --> S2["i=1, j=4<br/>a[1]='l' = b[4]='l' ✓"]
+    S2 --> S3["i=2, j=3<br/>a[2]='a' = b[3]='a' ✓"]
+    S3 --> S4["i=3, j=2<br/>i ≥ j: dừng"]
+    S4 --> R(["Phần giữa rỗng → đối xứng<br/>'ula' + 'alu' = 'ulaalu'"])
+```
+
+Khi dừng giữa chừng, phần giữa đến từ một chuỗi duy nhất:
+
+```mermaid
+flowchart TD
+    P["Hai con trỏ dừng tại i, j<br/>(vỏ ngoài đã khớp)"] --> Q1{"a[i..j] đối xứng?"}
+    Q1 -- "Có" --> T(["true: cắt ngay sau j,<br/>giữa lấy từ a"])
+    Q1 -- "Không" --> Q2{"b[i..j] đối xứng?"}
+    Q2 -- "Có" --> T2(["true: cắt ngay tại i,<br/>giữa lấy từ b"])
+    Q2 -- "Không" --> F(["Thử đổi vai a và b"])
+```
+
+### Các bước giải
+
+1. Viết hàm `works(x, y)`: `i = 0`, `j = n - 1`; khi `i < j` và `x[i] = y[j]` thì `i++`, `j--`.
+2. Trả về `true` nếu `x[i..j]` hoặc `y[i..j]` đối xứng.
+3. Đáp án là `works(a, b) || works(b, a)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi lần gọi `works` chỉ gồm vài lượt quét tuyến tính.
+- **Bộ nhớ:** O(1), không tạo chuỗi mới.
+
+### Sau bài này bạn nên biết
+
+- Bài toán "ghép rồi kiểm tra" thường giải được **mà không cần ghép thật**: suy luận trực tiếp trên chỉ số của hai chuỗi gốc.
+- **Tham lam ở vỏ ngoài:** với chuỗi đối xứng, khớp càng nhiều cặp ngoài cùng càng tốt; phần còn lại thu về bài toán nhỏ hơn.
+- Đừng quên **cả hai chiều ghép**; và trường hợp chuỗi độ dài 1 luôn cho `true`.
+
+### Bài nâng cao gợi ý
+
+- [125. Valid Palindrome](#p0125): nền tảng kiểm tra đối xứng bằng hai con trỏ.
+- [680. Valid Palindrome II](#p0680): được xóa tối đa một ký tự; cùng mẫu "khớp vỏ ngoài, rồi thử hai khả năng cho phần giữa".
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005): tìm chuỗi con đối xứng dài nhất, mở rộng từ tâm.
+- [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214): thêm ký tự vào đầu để thành đối xứng, cần KMP hoặc băm chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)

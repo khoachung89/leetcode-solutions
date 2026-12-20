@@ -52,6 +52,8 @@ flowchart TD
 | 1333 | [Filter Restaurants by Vegan-Friendly, Price and Distance](#p1333) | Trung bình | Filter, then sort by a composite key |
 | 1337 | [The K Weakest Rows in a Matrix](#p1337) | Dễ | Binary search soldier counts, sort by (count, index) |
 | 1569 | [Number of Ways to Reorder Array to Get Same BST](#p1569) | Khó | Divide and conquer with binomial interleavings |
+| 1606 | [Find Servers That Handled Most Number of Requests](#p1606) | Khó | Simulation with two heaps (busy by end time, free by rotated index) |
+| 1675 | [Minimize Deviation in Array](#p1675) | Khó | Double the odds, then keep halving the maximum with a max-heap |
 
 ---
 
@@ -310,9 +312,9 @@ flowchart LR
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [493. Reverse Pairs](#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
+- [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -715,7 +717,7 @@ Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ t�
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): chỉ lấy k phần tử nhiều nhất, cùng kỹ thuật xô hoặc heap.
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692): thêm luật hòa theo thứ tự từ điển, buộc phải nghĩ về so sánh tùy chỉnh hoặc heap.
 - [767. Reorganize String](11-tham-lam.md#p0767): dùng tần suất để xếp sao cho hai ký tự giống nhau không kề nhau, cần heap và lập luận tham lam.
-- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): sắp theo tần suất tăng, hòa thì theo giá trị giảm.
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): sắp theo tần suất tăng, hòa thì theo giá trị giảm.
 
 ### Bài liên quan (cùng tag)
 
@@ -800,16 +802,16 @@ flowchart LR
 
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế cho từng phần tử, merge sort kèm chỉ số.
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327): merge sort trên tổng tiền tố, đếm cặp trong một khoảng giá trị.
-- [1649. Create Sorted Array through Instructions](https://leetcode.com/problems/create-sorted-array-through-instructions/): đếm phần tử nhỏ hơn / lớn hơn bằng cây Fenwick.
+- [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649): đếm phần tử nhỏ hơn / lớn hơn bằng cây Fenwick.
 
 ### Bài liên quan (cùng tag)
 
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
+- [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
-- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -1211,7 +1213,7 @@ flowchart TD
 - [791. Custom Sort String](01-mang-va-bang-bam.md#p0791): cùng ý tưởng sắp theo thứ tự cho trước, trên các ký tự của chuỗi.
 - [75. Sort Colors](02-hai-con-tro.md#p0075): sắp xếp ba giá trị, có thể đếm hoặc dùng ba con trỏ trong một lượt.
 - [451. Sort Characters By Frequency](#p0451): đếm tần suất rồi sắp theo tần suất, có thể dùng thùng (bucket).
-- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): sắp xếp với khóa ghép (tần suất tăng, giá trị giảm).
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): sắp xếp với khóa ghép (tần suất tăng, giá trị giảm).
 
 ### Bài liên quan (cùng tag)
 
@@ -1360,7 +1362,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): sắp xếp hai tiêu chí ngược chiều nhau (tần suất tăng, giá trị giảm).
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): sắp xếp hai tiêu chí ngược chiều nhau (tần suất tăng, giá trị giảm).
 - [937. Reorder Data in Log Files](04-xu-ly-chuoi.md#p0937): hàm so sánh nhiều tầng với các nhóm phần tử khác nhau.
 - [179. Largest Number](11-tham-lam.md#p0179): hàm so sánh không tầm thường, so hai cách ghép chuỗi.
 
@@ -1534,3 +1536,170 @@ flowchart LR
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Binary Tree, Divide and Conquer, Tree)
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](13-cay-nhi-phan.md#p0106) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](13-cay-nhi-phan.md#p0109) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
+
+---
+
+## <a id="p1606"></a>1606. Find Servers That Handled Most Number of Requests
+
+**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue), Simulation, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/) · [Lời giải 4 ngôn ngữ](../../hard/1606-find-servers-that-handled-most-number-of-requests/)
+
+### Bài toán hỏi gì
+
+Có `k` máy chủ xếp thành vòng tròn. Yêu cầu thứ `i` đến vào một thời điểm và chiếm máy trong một khoảng thời gian; nó được giao cho máy `i % k` nếu máy đó rảnh, nếu không thì cho máy rảnh kế tiếp theo vòng tròn, và bị bỏ nếu mọi máy đều bận. Hãy trả về các máy xử lý **nhiều yêu cầu nhất** (thứ tự tùy ý).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi yêu cầu, đi vòng từ `i % k` để tìm máy rảnh đầu tiên. Mỗi yêu cầu tốn O(k), tổng O(n · k), quá chậm khi cả `n` và `k` đều tới 10^5.
+- **Tách làm hai câu hỏi:**
+  1. *Đến thời điểm `t`, những máy nào đã xong việc?* Máy bận nên nằm trong **heap nhỏ nhất theo thời điểm xong**: lấy ra dần các máy có thời điểm xong `<= t`.
+  2. *Trong các máy rảnh, máy nào là máy đầu tiên tính từ `i % k` theo vòng tròn?* Đây là phép "tìm phần tử nhỏ nhất `>= x`, nếu không có thì quay về đầu", lời giải quen thuộc là **tập có thứ tự** (TreeSet, SortedList).
+- **Vướng mắc:** JavaScript và TypeScript không có tập có thứ tự sẵn. Có cách nào chỉ dùng heap không?
+- **Mẹo "chỉ số ảo":** lưu máy rảnh `id` không bằng chính `id` mà bằng số `v = i + (id - i) mod k`, tức số nhỏ nhất `>= i` có cùng số dư với `id` khi chia `k`. Các số ảo trong đoạn `[i, i + k)` được sắp đúng theo thứ tự vòng tròn bắt đầu từ `i % k`. Vì vậy phần tử **nhỏ nhất** của heap chính là máy cần tìm, và `v % k` cho lại `id` thật.
+- Máy rảnh từ trước vẫn giữ số ảo cũ. Điều này vẫn đúng vì mỗi yêu cầu luôn lấy số ảo nhỏ nhất, nên một số ảo cũ luôn được dùng trước khi bộ đếm `i` vượt qua nó (kiểm chứng bằng mô phỏng vét cạn trên hàng nghìn bộ dữ liệu ngẫu nhiên).
+
+### Kiến thức cần có trước
+
+- Heap (hàng đợi ưu tiên) và các thao tác đẩy, lấy nhỏ nhất ([215. Kth Largest Element in an Array](#p0215)).
+- Mô phỏng sự kiện theo thời gian: giải phóng tài nguyên trước khi cấp phát.
+- Phép chia lấy dư với số âm: trong JS, TS, C# phải viết `((x % k) + k) % k`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `k = 3`, thời điểm đến `[1, 2, 3, 4, 5]`, thời gian xử lý `[5, 2, 3, 3, 3]`:
+
+```mermaid
+flowchart TD
+    R0["i=0, t=1: máy 0 rảnh → nhận, xong lúc 6"] --> R1["i=1, t=2: máy 1 rảnh → nhận, xong lúc 4"]
+    R1 --> R2["i=2, t=3: máy 2 rảnh → nhận, xong lúc 6"]
+    R2 --> R3["i=3, t=4: máy 1 vừa xong<br/>(máy 0 đang bận, máy 1 rảnh) → máy 1 nhận, xong lúc 7"]
+    R3 --> R4["i=4, t=5: cả ba máy đều bận → bỏ"]
+    R4 --> A(["Đếm: [1, 2, 1] → trả về [1]"])
+```
+
+Ở `i = 3`, máy 1 được đưa lại vào heap rảnh với số ảo `3 + (1 - 3) mod 3 = 4`; `4 % 3 = 1`. Luồng xử lý một yêu cầu:
+
+```mermaid
+flowchart TD
+    S["Yêu cầu i đến lúc t"] --> F{"Heap bận có máy xong <= t?"}
+    F -- "Có" --> P["Lấy máy id ra<br/>đẩy i + (id - i) mod k vào heap rảnh"] --> F
+    F -- "Không" --> E{"Heap rảnh rỗng?"}
+    E -- "Rỗng" --> D(["Bỏ yêu cầu"])
+    E -- "Không" --> G["v = lấy nhỏ nhất, id = v % k<br/>đếm[id] += 1<br/>đẩy (t + load, id) vào heap bận"]
+```
+
+### Các bước giải
+
+1. Heap rảnh chứa `0..k-1`; heap bận rỗng; mảng đếm toàn 0.
+2. Với yêu cầu `i` đến lúc `t`, thời gian `d`: lấy khỏi heap bận mọi máy xong `<= t`, đẩy số ảo `i + (id - i) mod k` của chúng vào heap rảnh.
+3. Nếu heap rảnh rỗng thì bỏ yêu cầu. Ngược lại lấy `v` nhỏ nhất, `id = v % k`, tăng đếm và đẩy `(t + d, id)` vào heap bận.
+4. Trả về mọi `id` có số đếm bằng giá trị lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log k + k): mỗi yêu cầu đẩy và lấy mỗi heap tối đa một lần, mỗi heap chứa tối đa `k` máy.
+- **Bộ nhớ:** O(k).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **hai heap cho mô phỏng tài nguyên**: một heap "đang bận" theo thời điểm xong, một heap "đang rảnh" theo thứ tự ưu tiên chọn.
+- Thứ tự **vòng tròn** có thể biến thành thứ tự tuyến tính bằng cách "dịch" chỉ số (số ảo cùng số dư), giúp heap thay được tập có thứ tự.
+- Luôn **giải phóng trước, cấp phát sau** tại cùng một thời điểm: máy xong đúng lúc `t` vẫn nhận được yêu cầu đến lúc `t`.
+- Thời điểm xong có thể tới 2 · 10^9: trong C#, Java phải dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1882. Process Tasks Using Servers](https://leetcode.com/problems/process-tasks-using-servers/): cùng mẫu hai heap, máy rảnh được chọn theo trọng số rồi chỉ số.
+- [1834. Single-Threaded CPU](https://leetcode.com/problems/single-threaded-cpu/): mô phỏng lịch xử lý tác vụ với heap theo thời gian xử lý.
+- [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): phòng họp thay cho máy chủ, có thêm việc hoãn cuộc họp khi hết phòng.
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857): heap kết hợp sắp xếp để giữ tập tốt nhất trong khi duyệt.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue), Ordered Set)
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Heap (Priority Queue), Ordered Set)
+- [1675. Minimize Deviation in Array](#p1675) (Array, Heap (Priority Queue), Ordered Set)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+
+---
+
+## <a id="p1675"></a>1675. Minimize Deviation in Array
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-deviation-in-array/) · [Lời giải 4 ngôn ngữ](../../hard/1675-minimize-deviation-in-array/)
+
+### Bài toán hỏi gì
+
+Mỗi bước được chia đôi một số chẵn hoặc nhân đôi một số lẻ trong mảng, làm bao nhiêu lần cũng được. Độ lệch của mảng là hiệu giữa số lớn nhất và số nhỏ nhất. Tìm độ lệch nhỏ nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi giá trị mỗi số có thể nhận rồi thử mọi tổ hợp: số tổ hợp tăng theo cấp số nhân.
+- **Quan sát 1, mỗi số có một "trần":** số lẻ `x` chỉ nhận được `x` hoặc `2x` (sau khi nhân đôi nó thành chẵn, chia đôi chỉ đưa về `x`). Số chẵn `x` nhận được chính nó và các giá trị khi chia đôi liên tiếp tới lúc lẻ. Trong mọi trường hợp, giá trị **lớn nhất** đạt được là `2x` nếu lẻ, `x` nếu chẵn.
+- **Quan sát 2, chỉ còn một chiều đi:** nếu đưa mọi số lên trần của nó ngay từ đầu, thì từ đó về sau các số chỉ có thể **giảm** (chia đôi số chẵn). Bài toán hai chiều trở thành một chiều.
+- **Quan sát 3, chỉ có một nước đi đáng làm:** độ lệch là `max - min`. Giảm một số không phải max thì max không đổi, min chỉ có thể giảm theo, nên độ lệch không tốt hơn. Nước đi duy nhất có thể giúp là **chia đôi số lớn nhất hiện tại**.
+- **Khi nào dừng:** khi số lớn nhất là số lẻ, nó không thể giảm nữa; mọi trạng thái sau đó có max ít nhất bằng nó và min không tăng, nên không thể tốt hơn. Ta dừng và trả về độ lệch tốt nhất đã ghi nhận.
+- Cần liên tục lấy ra số lớn nhất và đẩy lại giá trị mới, theo dõi min: **heap lớn nhất (max-heap)** cộng một biến `low`.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên / heap: lấy phần tử lớn nhất O(log n) ([1046. Last Stone Weight](#p1046)). Python `heapq` là min-heap nên lưu số âm; C# `PriorityQueue` dùng độ ưu tiên âm; JS/TS tự viết heap.
+- Lập luận tham lam "chỉ một nước đi có ích" và chứng minh điểm dừng.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 1, 5, 20, 3]`: nhân đôi các số lẻ được `[4, 2, 10, 20, 6]`, `low = 2`.
+
+```mermaid
+flowchart TD
+    A["heap: 20, 10, 6, 4, 2 · low = 2<br/>lệch = 18"] --> B["Chia 20 → 10<br/>heap: 10, 10, 6, 4, 2 · lệch = 8"]
+    B --> C["Chia 10 → 5<br/>heap: 10, 6, 5, 4, 2 · lệch = 8"]
+    C --> D["Chia 10 → 5<br/>heap: 6, 5, 5, 4, 2 · lệch = 4"]
+    D --> E["Chia 6 → 3<br/>heap: 5, 5, 4, 3, 2 · lệch = 3"]
+    E --> F{"max = 5 là số lẻ"}
+    F --> R(["Dừng, trả về 3"])
+```
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    S["Nhân đôi mọi số lẻ<br/>đẩy tất cả vào max-heap, low = min"] --> Q{"max của heap là số chẵn?"}
+    Q -- "Có" --> H["Lấy max ra, chia đôi<br/>low = min(low, max / 2)<br/>đẩy lại vào heap"]
+    H --> U["best = min(best, max mới - low)"] --> Q
+    Q -- "Không" --> R(["Trả về best"])
+```
+
+### Các bước giải
+
+1. Nhân đôi mọi số lẻ; đẩy tất cả vào max-heap; `low` là số nhỏ nhất.
+2. `best = max - low`.
+3. Khi số lớn nhất còn chẵn: lấy ra, chia đôi, cập nhật `low`, đẩy lại, cập nhật `best = min(best, max - low)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n · log M), với M là giá trị lớn nhất: mỗi số bị chia đôi tối đa log M lần, mỗi lần là một thao tác heap.
+- **Bộ nhớ:** O(n) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Khi các phép biến đổi đi theo **hai chiều** (tăng và giảm), hãy tìm cách chuẩn hóa về một chiều: đẩy mọi thứ lên trần (hoặc xuống đáy) trước.
+- Bài "thu hẹp khoảng `max - min`" thường chỉ có một nước đi có ích: tác động lên đầu mút. Heap giữ đầu mút đó.
+- Theo dõi `min` bằng một biến riêng là đủ, vì các giá trị chỉ giảm và giá trị mới duy nhất là `max / 2`.
+- Trong C#, `2 · x` với `x` lẻ lớn có thể gần giới hạn `int`; ở đây số lẻ lớn nhất là `10⁹ - 1` nên `2x` vẫn vừa, nhưng hãy luôn kiểm tra.
+
+### Bài nâng cao gợi ý
+
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632): cũng thu hẹp khoảng `max - min` bằng heap, mỗi danh sách góp một giá trị.
+- [1642. Furthest Building You Can Reach](11-tham-lam.md#p1642): tham lam với heap, luôn xử lý phần tử "đắt nhất".
+- [871. Minimum Number of Refueling Stops](11-tham-lam.md#p0871): heap lớn nhất để chọn nước đi tốt nhất đã bỏ qua.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue), Ordered Set)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))

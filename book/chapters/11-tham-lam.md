@@ -97,6 +97,15 @@ flowchart TD
 | 1540 | [Can Convert String in K Moves](#p1540) | Trung bình | Count positions per shift amount; repeated shifts wait 26 moves each |
 | 1561 | [Maximum Number of Coins You Can Get](#p1561) | Trung bình | Sort; give Bob the smallest third and take every second pile of the rest |
 | 1578 | [Minimum Time to Make Rope Colorful](#p1578) | Trung bình | Greedy: keep the costliest balloon of each run |
+| 1605 | [Find Valid Matrix Given Row and Column Sums](#p1605) | Trung bình | Greedy min(row, column) fill, northwest-corner walk |
+| 1619 | [Mean of Array After Removing Some Elements](#p1619) | Dễ | Sort, drop 5% at each end, average the rest |
+| 1637 | [Widest Vertical Area Between Two Points Containing No Points](#p1637) | Dễ | Sort x-coordinates, largest adjacent gap |
+| 1642 | [Furthest Building You Can Reach](#p1642) | Trung bình | Greedy: ladders on the largest climbs via a min-heap |
+| 1647 | [Minimum Deletions to Make Character Frequencies Unique](#p1647) | Trung bình | Greedy over sorted frequencies with a shrinking cap |
+| 1653 | [Minimum Deletions to Make String Balanced](#p1653) | Trung bình | One-pass DP: delete this 'a' or all earlier 'b's |
+| 1663 | [Smallest String With A Given Numeric Value](#p1663) | Trung bình | Greedy: start with all 'a', pour the rest into the right end |
+| 1665 | [Minimum Initial Energy to Finish Tasks](#p1665) | Khó | Greedy: sort by slack (minimum - actual), exchange argument |
+| 1686 | [Stone Game VI](#p1686) | Trung bình | Greedy by combined value a + b |
 
 ---
 
@@ -686,7 +695,7 @@ flowchart LR
 
 - [402. Remove K Digits](07-ngan-xep.md#p0402): bài con "chọn dãy nhỏ nhất bằng ngăn xếp" ở dạng thuần túy.
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316): ngăn xếp đơn điệu kèm điều kiện "phần tử này còn xuất hiện về sau không".
-- [1673. Find the Most Competitive Subsequence](https://leetcode.com/problems/find-the-most-competitive-subsequence/): đúng bước `pick` nhưng lấy dãy nhỏ nhất.
+- [1673. Find the Most Competitive Subsequence](07-ngan-xep.md#p1673): đúng bước `pick` nhưng lấy dãy nhỏ nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -1685,7 +1694,7 @@ flowchart TD
 
 - [621. Task Scheduler](#p0621): tham lam kết hợp mô phỏng theo chu kỳ.
 - [950. Reveal Cards In Increasing Order](12-ma-tran-khoang-mo-phong.md#p0950): mô phỏng thứ tự bằng hàng đợi chỉ số.
-- [1700. Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/): mô phỏng hàng đợi vòng và nhận ra điều kiện dừng.
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700): mô phỏng hàng đợi vòng và nhận ra điều kiện dừng.
 
 ### Bài liên quan (cùng tag)
 
@@ -2669,7 +2678,7 @@ Vì sao tham lam đúng? Giả sử lời giải tối ưu dùng `t` trạm. Sau
 
 ### Bài nâng cao gợi ý
 
-- [1642. Furthest Building You Can Reach](https://leetcode.com/problems/furthest-building-you-can-reach/): cùng ý "dùng tài nguyên quý cho những bước lớn nhất", quản lý bằng heap.
+- [1642. Furthest Building You Can Reach](#p1642): cùng ý "dùng tài nguyên quý cho những bước lớn nhất", quản lý bằng heap.
 - [630. Course Schedule III](#p0630): tham lam với heap, gặp xung đột thì bỏ lựa chọn tệ nhất đã nhận.
 - [502. IPO](#p0502): mở khóa dần các lựa chọn theo vốn, mỗi lần lấy lợi nhuận lớn nhất từ heap.
 - [134. Gas Station](#p0134): bài xăng xe kinh điển, tham lam một lượt.
@@ -2752,7 +2761,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1647. Minimum Deletions to Make Character Frequencies Unique](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/): cùng ý "làm cho các giá trị khác nhau", nhưng được giảm thay vì tăng.
+- [1647. Minimum Deletions to Make Character Frequencies Unique](#p1647): cùng ý "làm cho các giá trị khác nhau", nhưng được giảm thay vì tăng.
 - [1846. Maximum Element After Decreasing and Rearranging](https://leetcode.com/problems/maximum-element-after-decreasing-and-rearranging/): sắp xếp rồi tham lam giới hạn từng phần tử theo phần tử trước.
 - [453. Minimum Moves to Equal Array Elements](05-toan-va-bit.md#p0453): một bài đếm số bước khác, cần đổi góc nhìn để có công thức gọn.
 
@@ -3416,7 +3425,7 @@ Vì có nhiều ma trận đúng, bộ kiểm thử dùng bộ kiểm tra riêng
 
 ### Bài nâng cao gợi ý
 
-- [1605. Find Valid Matrix Given Row and Column Sums](https://leetcode.com/problems/find-valid-matrix-given-row-and-column-sums/): tổng quát lên nhiều hàng, giá trị không âm bất kỳ, tham lam theo `min(hàng, cột)`.
+- [1605. Find Valid Matrix Given Row and Column Sums](#p1605): tổng quát lên nhiều hàng, giá trị không âm bất kỳ, tham lam theo `min(hàng, cột)`.
 - [861. Score After Flipping Matrix](#p0861): tham lam trên ma trận nhị phân, xử lý cột đầu bị ép trước.
 - [406. Queue Reconstruction by Height](#p0406): dựng lại cấu hình từ ràng buộc đếm, chọn thứ tự xử lý khéo.
 
@@ -3425,9 +3434,9 @@ Vì có nhiều ma trận đúng, bộ kiểm thử dùng bộ kiểm tra riêng
 - [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
 - [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
 - [1536. Minimum Swaps to Arrange a Binary Grid](#p1536) (Array, Greedy, Matrix)
+- [1605. Find Valid Matrix Given Row and Column Sums](#p1605) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -3930,7 +3939,7 @@ Giải thích các nhánh:
 
 - [780. Reaching Points](05-toan-va-bit.md#p0780): cùng ý tưởng đi ngược kết hợp lấy dư, trên cặp số `(x, y)`.
 - [1046. Last Stone Weight](17-sap-xep-heap-chia-de-tri.md#p1046): mô phỏng liên tục lấy phần tử lớn nhất bằng max-heap, bản dễ hơn.
-- [1675. Minimize Deviation in Array](https://leetcode.com/problems/minimize-deviation-in-array/): heap kết hợp biến đổi giá trị theo một chiều.
+- [1675. Minimize Deviation in Array](17-sap-xep-heap-chia-de-tri.md#p1675): heap kết hợp biến đổi giá trị theo một chiều.
 
 ### Bài liên quan (cùng tag)
 
@@ -4346,7 +4355,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164): tìm khoảng cách lớn nhất giữa các phần tử kề nhau sau khi sắp xếp nhưng trong O(n), dùng ý tưởng bucket.
-- [1637. Widest Vertical Area Between Two Points Containing No Points](https://leetcode.com/problems/widest-vertical-area-between-two-points-containing-no-points/): chỉ một chiều của bài này, áp dụng trực tiếp mẫu khoảng trống lớn nhất.
+- [1637. Widest Vertical Area Between Two Points Containing No Points](#p1637): chỉ một chiều của bài này, áp dụng trực tiếp mẫu khoảng trống lớn nhất.
 - [11. Container With Most Water](02-hai-con-tro.md#p0011): diện tích lớn nhất khi chiều cao phụ thuộc cả hai cạnh, cần hai con trỏ thay vì tách chiều.
 
 ### Bài liên quan (cùng tag)
@@ -4446,7 +4455,7 @@ Nếu ở ngày 2 ta vội rút hồ 1 (vì nó đầy trước), kế hoạch v
 - [659. Split Array into Consecutive Subsequences](#p0659) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [1338. Reduce Array Size to The Half](#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue))
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Array, Binary Search, Greedy, Heap (Priority Queue))
 
 ---
 
@@ -4515,7 +4524,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1630. Arithmetic Subarrays](https://leetcode.com/problems/arithmetic-subarrays/): hỏi cùng câu này cho nhiều đoạn con; có thể dùng lại kiểm tra ở đây hoặc chuyển sang cách O(n) theo min/max.
+- [1630. Arithmetic Subarrays](12-ma-tran-khoang-mo-phong.md#p1630): hỏi cùng câu này cho nhiều đoạn con; có thể dùng lại kiểm tra ở đây hoặc chuyển sang cách O(n) theo min/max.
 - [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413): đếm các đoạn con liên tiếp là cấp số cộng, không được sắp xếp lại.
 - [1027. Longest Arithmetic Subsequence](10-quy-hoach-dong.md#p1027): tìm dãy con cấp số cộng dài nhất bằng quy hoạch động theo công sai.
 
@@ -4921,7 +4930,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1700. Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/): mô phỏng hàng đợi có thể thay bằng phép đếm.
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700): mô phỏng hàng đợi có thể thay bằng phép đếm.
 - [1503. Last Moment Before All Ants Fall Out of a Plank](05-toan-va-bit.md#p1503): một nhận xét thông minh thay cho mô phỏng va chạm.
 - [1823. Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/): trò chơi loại trừ vòng tròn, có công thức truy hồi.
 
@@ -5009,9 +5018,9 @@ flowchart LR
 - [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
 - [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
 - [1253. Reconstruct a 2-Row Binary Matrix](#p1253) (Array, Greedy, Matrix)
+- [1605. Find Valid Matrix Given Row and Column Sums](#p1605) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -5085,7 +5094,7 @@ flowchart TD
 
 - [848. Shifting Letters](18-mang-cong-don-va-cay-fenwick.md#p0848): dịch chữ cái theo modulo, kết hợp tổng hậu tố.
 - [945. Minimum Increment to Make Array Unique](#p0945): xử lý xung đột bằng cách đẩy giá trị lên.
-- [1647. Minimum Deletions to Make Character Frequencies Unique](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/): đếm tần suất rồi giải quyết các tần suất trùng nhau.
+- [1647. Minimum Deletions to Make Character Frequencies Unique](#p1647): đếm tần suất rồi giải quyết các tần suất trùng nhau.
 
 ### Bài liên quan (cùng tag)
 
@@ -5176,12 +5185,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1686. Stone Game VI](#p1686) (Array, Game Theory, Greedy, Math, Sorting)
 - [910. Smallest Range II](05-toan-va-bit.md#p0910) (Array, Greedy, Math, Sorting)
 - [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Greedy, Math, Sorting)
 - [1363. Largest Multiple of Three](05-toan-va-bit.md#p1363) (Array, Greedy, Math, Sorting)
+- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Array, Greedy, Math, Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Math, Sorting)
-- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 
 ---
 
@@ -5250,7 +5259,7 @@ flowchart TD
 
 - [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): xóa cặp kề nhau trùng, nhưng xóa xong có thể tạo cặp mới (dùng ngăn xếp).
 - [1209. Remove All Adjacent Duplicates in String II](07-ngan-xep.md#p1209): nhóm k ký tự kề nhau, ngăn xếp có đếm.
-- [1653. Minimum Deletions to Make String Balanced](https://leetcode.com/problems/minimum-deletions-to-make-string-balanced/): chọn xóa ít nhất để chuỗi thỏa ràng buộc thứ tự, DP/tham lam một lượt.
+- [1653. Minimum Deletions to Make String Balanced](#p1653): chọn xóa ít nhất để chuỗi thỏa ràng buộc thứ tự, DP/tham lam một lượt.
 - [1531. String Compression II](04-xu-ly-chuoi.md#p1531): bài khó hơn về xóa ký tự để tối ưu theo các đoạn cùng ký tự.
 
 ### Bài liên quan (cùng tag)
@@ -5261,3 +5270,724 @@ flowchart TD
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String)
+
+---
+
+## <a id="p1605"></a>1605. Find Valid Matrix Given Row and Column Sums
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Matrix, Flow Network · [Đề bài trên LeetCode](https://leetcode.com/problems/find-valid-matrix-given-row-and-column-sums/) · [Lời giải 4 ngôn ngữ](../../medium/1605-find-valid-matrix-given-row-and-column-sums/)
+
+### Bài toán hỏi gì
+
+Biết tổng của từng hàng và tổng của từng cột (hai danh sách có cùng tổng chung), hãy dựng **một** ma trận số nguyên không âm có đúng các tổng đó. Có nhiều đáp án, trả về bất kỳ đáp án nào cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử điền giá trị cho từng ô rồi quay lui khi sai. Số khả năng khổng lồ vì mỗi ô có thể nhận tới 10^8 giá trị.
+- **Đổi góc nhìn:** đây là bài "phân phối hàng": hàng `i` có `rowSum[i]` đơn vị cần gửi đi, cột `j` cần nhận `colSum[j]` đơn vị, ô `(i, j)` là lượng gửi từ `i` sang `j`. Tổng cung bằng tổng cầu, nên chắc chắn có lời giải.
+- **Câu hỏi then chốt:** ở ô `(i, j)`, nên đặt bao nhiêu? Đặt **nhiều nhất có thể**: `min(r[i], c[j])` với `r`, `c` là phần còn thiếu. Sau bước này ít nhất một trong hai về 0: hàng `i` đã đủ (phần còn lại của hàng toàn 0) hoặc cột `j` đã đủ.
+- **Vì sao không bao giờ kẹt?** Mỗi ô trừ cùng một lượng khỏi tổng hàng và tổng cột, nên tổng phần còn thiếu của hàng luôn bằng của cột. Khi bên này cạn thì bên kia cũng cạn. Giá trị đặt vào luôn là min của hai số không âm nên không âm.
+- Đây là **quy tắc góc tây bắc** trong bài toán vận tải: đi từ góc trên trái, mỗi bước xuống dưới hoặc sang phải, xong ngay sau tối đa `rows + cols - 1` ô.
+
+### Kiến thức cần có trước
+
+- Ma trận hai chiều và cách khởi tạo.
+- Tư duy tham lam: chọn cục bộ tốt nhất rồi chứng minh không làm hỏng phần còn lại.
+- Một bài dựng ma trận theo tổng hàng, cột đơn giản hơn: [1253. Reconstruct a 2-Row Binary Matrix](#p1253).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `rowSum = [5, 7, 10]`, `colSum = [8, 6, 8]`. Con trỏ `(i, j)` đi như sau:
+
+```mermaid
+flowchart LR
+    A["(0,0): min(5,8)=5<br/>r=[0,7,10], c=[3,6,8]<br/>hàng 0 đủ → xuống"] --> B["(1,0): min(7,3)=3<br/>r=[0,4,10], c=[0,6,8]<br/>cột 0 đủ → sang phải"]
+    B --> C["(1,1): min(4,6)=4<br/>r=[0,0,10], c=[0,2,8]<br/>hàng 1 đủ → xuống"]
+    C --> D["(2,1): min(10,2)=2<br/>c=[0,0,8] → sang phải"]
+    D --> E["(2,2): min(8,8)=8<br/>mọi tổng về 0"]
+```
+
+Kết quả `[[5,0,0],[3,4,0],[0,2,8]]`: mỗi hàng và cột đều khớp. Quy tắc chọn hướng đi:
+
+```mermaid
+flowchart TD
+    S["Ô (i, j): v = min(r[i], c[j])"] --> W["Ghi v, trừ v khỏi r[i] và c[j]"]
+    W --> Q{"r[i] == 0?"}
+    Q -- "Đúng" --> D["i += 1 (hàng xong)"]
+    Q -- "Sai" --> R["j += 1 (cột xong)"]
+    D --> L{"i < rows và j < cols?"}
+    R --> L
+    L -- "Còn" --> S
+    L -- "Hết" --> F(["Trả về ma trận"])
+```
+
+### Các bước giải
+
+1. Sao chép `rowSum`, `colSum` thành `r`, `c`; tạo ma trận toàn 0; đặt `i = j = 0`.
+2. Trong khi `i < rows` và `j < cols`: đặt `v = min(r[i], c[j])` vào ô `(i, j)`, trừ `v` khỏi `r[i]` và `c[j]`.
+3. Nếu `r[i] == 0` thì tăng `i`, ngược lại tăng `j`.
+4. Trả về ma trận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(rows · cols) để tạo ma trận kết quả; riêng vòng tham lam chỉ O(rows + cols).
+- **Bộ nhớ:** O(rows · cols) cho kết quả, O(rows + cols) phụ.
+
+### Sau bài này bạn nên biết
+
+- Khi đề cho "trả về bất kỳ đáp án hợp lệ", hãy tìm một **cách dựng có cấu trúc** thay vì tìm kiếm.
+- Kỹ thuật **"lấy min rồi tiến con trỏ đã cạn"** xuất hiện ở nhiều bài hai dãy (trộn, ghép cung cầu).
+- Chứng minh tham lam bằng **bất biến**: ở đây là "tổng còn thiếu của hàng bằng của cột".
+- Bài này là trường hợp đặc biệt của luồng cực đại; khi có thêm giới hạn trên cho từng ô, tham lam không còn đủ và cần thuật toán luồng.
+
+### Bài nâng cao gợi ý
+
+- [1253. Reconstruct a 2-Row Binary Matrix](#p1253): dựng ma trận theo tổng hàng, cột nhưng mỗi ô chỉ được 0 hoặc 1, phải ưu tiên cột khó trước.
+- [406. Queue Reconstruction by Height](#p0406): một bài "dựng lại cấu trúc từ thông tin tổng hợp" bằng tham lam.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): tư duy cung cầu theo thời gian, giữ con đếm còn lại.
+
+### Bài liên quan (cùng tag)
+
+- [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
+- [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
+- [1253. Reconstruct a 2-Row Binary Matrix](#p1253) (Array, Greedy, Matrix)
+- [1349. Maximum Students Taking Exam](10-quy-hoach-dong.md#p1349) (Array, Flow Network, Matrix)
+- [1536. Minimum Swaps to Arrange a Binary Grid](#p1536) (Array, Greedy, Matrix)
+- [1595. Minimum Cost to Connect Two Groups of Points](10-quy-hoach-dong.md#p1595) (Array, Flow Network, Matrix)
+
+---
+
+## <a id="p1619"></a>1619. Mean of Array After Removing Some Elements
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/mean-of-array-after-removing-some-elements/) · [Lời giải 4 ngôn ngữ](../../easy/1619-mean-of-array-after-removing-some-elements/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên có độ dài là bội của 20. Bỏ đi 5% phần tử nhỏ nhất và 5% phần tử lớn nhất, rồi trả về trung bình cộng của phần còn lại.
+
+### Cách nghĩ
+
+- "Nhỏ nhất" và "lớn nhất" là câu hỏi về **thứ tự**, nên phản xạ tự nhiên là **sắp xếp**. Sau khi sắp xếp, 5% nhỏ nhất là `n / 20` phần tử đầu và 5% lớn nhất là `n / 20` phần tử cuối.
+- Phần còn lại là một **đoạn liên tiếp** ở giữa mảng: chỉ cần cộng và chia.
+- Vì độ dài là bội của 20, `n / 20` là số nguyên chính xác, không phải lo làm tròn. Các phần tử bằng nhau ở biên cũng không gây rắc rối: bỏ phần tử nào trong số các giá trị bằng nhau thì tổng vẫn như nhau.
+- **Có nhanh hơn được không?** Về lý thuyết, dùng **quickselect** tìm hai mốc cắt trong O(n) trung bình rồi cộng các phần tử nằm giữa hai mốc. Nhưng với mảng tối đa 1000 phần tử, sắp xếp ngắn gọn và an toàn hơn.
+- Một chi tiết nhỏ: chia bằng **số thực**, và trong C# nên cộng bằng `long` cho chắc chắn.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Trung bình cộng và phép chia số thực (tránh chia nguyên).
+
+### Ý tưởng và sơ đồ
+
+Với `n = 20`, mỗi đầu bỏ `20 / 20 = 1` phần tử:
+
+```mermaid
+flowchart LR
+    A["Mảng gốc"] --> S["Sắp xếp"]
+    S --> L["Bỏ n/20 phần tử đầu<br/>(5% nhỏ nhất)"]
+    S --> R["Bỏ n/20 phần tử cuối<br/>(5% lớn nhất)"]
+    L --> M["Đoạn giữa<br/>n - 2·(n/20) phần tử"]
+    R --> M
+    M --> AVG(["Tổng / số phần tử"])
+```
+
+Ví dụ `[1, 2, 2, ..., 2, 3]` (một số 1, mười tám số 2, một số 3): bỏ số 1 và số 3, còn mười tám số 2, trung bình là `2.0`.
+
+```mermaid
+flowchart LR
+    X1["1 (bỏ)"] --- X2["2, 2, ..., 2<br/>(18 số, giữ lại)"] --- X3["3 (bỏ)"]
+```
+
+### Các bước giải
+
+1. Sắp xếp một bản sao của mảng.
+2. Tính `cut = n / 20`.
+3. Cộng các phần tử từ chỉ số `cut` đến `n - cut - 1`.
+4. Chia tổng cho `n - 2 · cut` (phép chia số thực) và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(1) nếu được phép sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- **Trung bình cắt bỏ (trimmed mean)** là một thống kê bền vững: loại bỏ giá trị ngoại lai ở hai đầu.
+- Câu hỏi "k phần tử nhỏ/lớn nhất" → sắp xếp, hoặc quickselect / heap khi cần nhanh hơn.
+- Cẩn thận **chia nguyên** trong các ngôn ngữ có kiểu tĩnh: ép kiểu sang số thực trước khi chia.
+
+### Bài nâng cao gợi ý
+
+- [1491. Average Salary Excluding the Minimum and Maximum Salary](01-mang-va-bang-bam.md#p1491): phiên bản đơn giản hơn, chỉ bỏ một phần tử nhỏ nhất và một lớn nhất, làm được không cần sắp xếp.
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): quickselect để tìm mốc cắt trong O(n) trung bình.
+- [643. Maximum Average Subarray I](03-cua-so-truot.md#p0643): một bài khác về trung bình, dùng cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p1637"></a>1637. Widest Vertical Area Between Two Points Containing No Points
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/widest-vertical-area-between-two-points-containing-no-points/) · [Lời giải 4 ngôn ngữ](../../easy/1637-widest-vertical-area-between-two-points-containing-no-points/)
+
+### Bài toán hỏi gì
+
+Cho các điểm trên mặt phẳng, tìm dải dọc (cao vô hạn) rộng nhất có hai mép đi qua các điểm và bên trong không chứa điểm nào. Trả về độ rộng của dải.
+
+### Cách nghĩ
+
+- **Đọc kỹ hình học:** dải kéo dài vô hạn theo chiều dọc, nên mọi điểm có hoành độ nằm giữa hai mép đều rơi vào trong dải, bất kể tung độ. Tung độ **không có vai trò gì**, bài toán thực chất là một chiều.
+- Chiếu tất cả điểm xuống trục hoành. Một dải rỗng là khoảng giữa hai hoành độ mà không có hoành độ nào nằm giữa, tức là hai giá trị **kề nhau sau khi sắp xếp**.
+- Vậy đáp án là **khoảng cách lớn nhất giữa hai phần tử liên tiếp** của dãy hoành độ đã sắp xếp.
+- Hai điểm cùng hoành độ cho khoảng cách 0, không ảnh hưởng gì, không cần xử lý riêng.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng số.
+- Duyệt cặp phần tử liên tiếp sau khi sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Với các điểm `(3,1), (9,0), (1,0), (1,4), (5,3), (8,8)`:
+
+```mermaid
+flowchart LR
+    A["Lấy hoành độ:<br/>3, 9, 1, 1, 5, 8"] --> B["Sắp xếp:<br/>1, 1, 3, 5, 8, 9"]
+    B --> C["Khoảng cách kề nhau:<br/>0, 2, 2, 3, 1"]
+    C --> D(["Lớn nhất = 3"])
+```
+
+```mermaid
+flowchart TD
+    P["Điểm 2D"] --> X["Bỏ tung độ<br/>(dải cao vô hạn)"]
+    X --> S["Sắp xếp hoành độ"]
+    S --> G["max(x[i] - x[i-1])"]
+```
+
+### Các bước giải
+
+1. Lấy hoành độ của mọi điểm và sắp xếp.
+2. Duyệt từ phần tử thứ hai, cập nhật hiệu lớn nhất giữa phần tử hiện tại và phần tử trước.
+3. Trả về hiệu lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp.
+- **Bộ nhớ:** O(n) cho mảng hoành độ.
+
+### Sau bài này bạn nên biết
+
+- Trước khi lao vào hình học, hãy hỏi **chiều nào thật sự quan trọng**; nhiều bài 2D rút về 1D.
+- "Khoảng trống lớn nhất" giữa các số chính là hiệu lớn nhất của các phần tử kề nhau sau sắp xếp.
+- Trong JavaScript, nhớ truyền hàm so sánh số `(a, b) => a - b`; `sort()` mặc định so sánh như chuỗi.
+- Có thể làm trong O(n) bằng ý tưởng chia ngăn (bucket) theo nguyên lý chuồng bồ câu, xem bài nâng cao bên dưới.
+
+### Bài nâng cao gợi ý
+
+- [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164): cùng câu hỏi "hiệu kề nhau lớn nhất" nhưng yêu cầu O(n), giải bằng bucket.
+- [1200. Minimum Absolute Difference](17-sap-xep-heap-chia-de-tri.md#p1200): ngược lại, tìm hiệu kề nhau nhỏ nhất sau sắp xếp.
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452): một bài khoảng trên trục số khác, sắp xếp rồi quét tham lam.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p1642"></a>1642. Furthest Building You Can Reach
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/furthest-building-you-can-reach/) · [Lời giải 4 ngôn ngữ](../../medium/1642-furthest-building-you-can-reach/)
+
+### Bài toán hỏi gì
+
+Đi dọc một dãy tòa nhà từ tòa đầu tiên. Bước sang tòa thấp hơn hoặc bằng thì miễn phí; bước lên cao hơn một khoảng `d` thì phải trả `d` viên gạch hoặc một cái thang. Với số gạch và số thang cho trước, trả về chỉ số của tòa xa nhất có thể tới.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tại mỗi lần leo, thử cả hai lựa chọn gạch hoặc thang, quay lui: 2^(số lần leo), quá chậm. Hoặc tìm kiếm nhị phân trên đáp án rồi kiểm tra từng đoạn đầu bằng cách sắp xếp, O(n log² n), được nhưng phức tạp.
+- **Quan sát tham lam:** thang có giá trị như nhau bất kể leo cao bao nhiêu, còn gạch tốn đúng bằng độ cao. Vậy với một đoạn đầu các lần leo cố định, cách tốt nhất là **đặt thang vào những lần leo lớn nhất**, phần còn lại trả bằng gạch.
+- **Câu hỏi mở khóa:** làm sao duy trì "k lần leo lớn nhất" khi đi dần về phía trước? Dùng một **min-heap** chứa các lần leo đang dùng thang. Mỗi lần leo mới đều cho vào heap; nếu heap có nhiều phần tử hơn số thang thì lần leo **nhỏ nhất** trong heap phải chuyển sang trả bằng gạch.
+- Ngay khi số gạch âm, bước hiện tại không thể thực hiện, và vì phân bổ hiện tại đã là tối ưu cho đoạn đầu này, không có cách nào tốt hơn. Trả về vị trí hiện tại.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên (min-heap) và các thao tác đẩy/lấy O(log k).
+- Lập luận tham lam bằng hoán đổi: nếu một thang đặt ở lần leo nhỏ trong khi lần leo lớn hơn dùng gạch, đổi chỗ sẽ tiết kiệm gạch.
+- Mẫu "giữ k phần tử lớn nhất bằng min-heap kích thước k", như [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347).
+
+### Ý tưởng và sơ đồ
+
+Quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    A["Bước i → i+1, d = h[i+1] - h[i]"] --> B{"d > 0?"}
+    B -- "Không" --> NX["Đi tiếp miễn phí"]
+    B -- "Có" --> C["Đẩy d vào min-heap"]
+    C --> D{"Heap nhiều hơn số thang?"}
+    D -- "Không" --> NX
+    D -- "Có" --> E["Lấy lần leo nhỏ nhất,<br/>trả bằng gạch"]
+    E --> F{"Gạch < 0?"}
+    F -- "Có" --> R(["Trả về i"])
+    F -- "Không" --> NX
+```
+
+Dò với `heights = [4, 2, 7, 6, 9, 14, 12]`, 5 gạch, 1 thang:
+
+```mermaid
+flowchart LR
+    S0["4 → 2: xuống"] --> S1["2 → 7: leo 5<br/>heap [5]"]
+    S1 --> S2["7 → 6: xuống"]
+    S2 --> S3["6 → 9: leo 3<br/>heap [3, 5] quá 1 thang<br/>gạch trả 3, còn 2"]
+    S3 --> S4["9 → 14: leo 5<br/>heap [5, 5]<br/>gạch trả 5, còn -3"]
+    S4 --> R(["Dừng ở tòa 4"])
+```
+
+### Các bước giải
+
+1. Tạo min-heap rỗng chứa các lần leo được gán thang.
+2. Duyệt `i` từ 0 tới `n - 2`; tính `d = heights[i+1] - heights[i]`. Nếu `d ≤ 0`, đi tiếp.
+3. Đẩy `d` vào heap. Nếu kích thước heap vượt số thang, lấy phần tử nhỏ nhất ra và trừ vào số gạch.
+4. Nếu số gạch âm, trả về `i`.
+5. Đi hết dãy thì trả về `n - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log L), với L là số thang; heap không bao giờ chứa quá L + 1 phần tử.
+- **Bộ nhớ:** O(L) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tham lam có hối hận"** (regret greedy): tạm thời dùng tài nguyên quý cho mọi thứ, khi thiếu thì rút lại khỏi lựa chọn kém giá trị nhất. Heap giúp tìm lựa chọn đó nhanh.
+- Min-heap kích thước k là cách chuẩn để giữ k phần tử lớn nhất trong một luồng dữ liệu.
+- Chỉ trả về `i` (tòa đang đứng), không phải `i + 1`: bước lên tòa `i + 1` là bước không thực hiện được.
+- Trường hợp không có thang (L = 0) vẫn chạy đúng: mỗi lần leo bị đẩy vào rồi lấy ra ngay, trả bằng gạch.
+
+### Bài nâng cao gợi ý
+
+- [871. Minimum Number of Refueling Stops](#p0871): cùng kiểu tham lam có hối hận, chỉ đổ xăng khi thực sự cần, chọn trạm nhiều xăng nhất bằng max-heap.
+- [630. Course Schedule III](#p0630): chọn khóa học, khi vượt hạn thì bỏ khóa dài nhất bằng heap.
+- [502. IPO](#p0502): tham lam với heap, mỗi bước chọn dự án lời nhất trong số dự án đủ vốn.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](#p0659) (Array, Greedy, Heap (Priority Queue))
+- [857. Minimum Cost to Hire K Workers](#p0857) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p1647"></a>1647. Minimum Deletions to Make Character Frequencies Unique
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/) · [Lời giải 4 ngôn ngữ](../../medium/1647-minimum-deletions-to-make-character-frequencies-unique/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường, hãy xóa ít ký tự nhất sao cho các chữ cái còn xuất hiện đều có số lần xuất hiện khác nhau từng đôi một (chữ bị xóa hết thì không còn tính).
+
+### Cách nghĩ
+
+- **Chỉ số đếm là quan trọng:** vị trí của các ký tự không ảnh hưởng gì. Bài toán thu về: cho một danh sách tần suất, giảm một số giá trị (tổng lượng giảm nhỏ nhất) để các giá trị dương đôi một khác nhau.
+- **Ngây thơ:** với mỗi tần suất bị trùng, thử giảm dần tới khi gặp một giá trị trống, dùng một tập các giá trị đã dùng. Cách này đúng và cũng nhanh, nhưng có một cách nhìn gọn hơn.
+- **Quan sát:** sắp các tần suất giảm dần. Tần suất lớn nhất giữ nguyên. Tần suất tiếp theo phải **nhỏ hơn hẳn** giá trị vừa giữ, nên được giữ tối đa `trước - 1`. Cứ thế, ta có một "trần" giảm dần.
+- **Vì sao tham lam đúng:** giữ càng nhiều càng tốt ở mỗi bước không làm hại các bước sau, vì trần của bước sau chỉ phụ thuộc vào giá trị vừa giữ, và giữ nhiều hơn cho trần cao hơn. Khi trần chạm 0, mọi chữ còn lại bị xóa hết.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 phần tử hoặc bảng băm.
+- Sắp xếp và lập luận tham lam.
+- Bài đếm tần suất: [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451).
+
+### Ý tưởng và sơ đồ
+
+Mỗi tần suất được kẹp bởi trần `allowed`, rồi trần hạ xuống thành `giữ - 1`:
+
+```mermaid
+flowchart TD
+    S["Sắp tần suất giảm dần<br/>allowed = độ dài chuỗi"] --> F["Lấy tần suất f"]
+    F --> K["keep = min(f, allowed)<br/>xóa thêm f - keep"]
+    K --> U["allowed = max(keep - 1, 0)"]
+    U --> Q{"Còn tần suất?"}
+    Q -- "Có" --> F
+    Q -- "Không" --> R(["Trả về tổng số lần xóa"])
+```
+
+Ví dụ `"aaabbbcc"`: tần suất `a = 3, b = 3, c = 2`.
+
+```mermaid
+flowchart LR
+    A["a: f = 3, trần 8<br/>giữ 3, xóa 0"] --> B["b: f = 3, trần 2<br/>giữ 2, xóa 1"]
+    B --> C["c: f = 2, trần 1<br/>giữ 1, xóa 1"]
+    C --> R(["Tổng xóa: 2"])
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của từng chữ, lấy các giá trị dương và sắp giảm dần.
+2. Đặt `allowed` bằng độ dài chuỗi, `deletions = 0`.
+3. Với mỗi tần suất `f`: `keep = min(f, allowed)`, cộng `f - keep` vào `deletions`, rồi `allowed = max(keep - 1, 0)`.
+4. Trả về `deletions`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để đếm, sắp xếp tối đa 26 giá trị là hằng số.
+- **Bộ nhớ:** O(1), chỉ 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi đề chỉ quan tâm "bao nhiêu lần", hãy **chuyển sang danh sách tần suất** ngay từ đầu.
+- Mẫu **"trần giảm dần sau khi sắp xếp"** để làm các giá trị đôi một khác nhau với chi phí nhỏ nhất.
+- Đừng quên kẹp trần ở 0: tần suất 0 nghĩa là chữ đó biến mất, và nhiều chữ có thể cùng biến mất mà không vi phạm điều kiện.
+
+### Bài nâng cao gợi ý
+
+- [945. Minimum Increment to Make Array Unique](#p0945): cùng ý "làm các giá trị khác nhau", nhưng được tăng thay vì giảm.
+- [767. Reorganize String](#p0767): một bài khác chỉ dựa vào tần suất của các chữ cái.
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): luyện đếm và sắp theo tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [767. Reorganize String](#p0767) (Greedy, Hash Table, Sorting, String)
+- [1520. Maximum Number of Non-Overlapping Substrings](04-xu-ly-chuoi.md#p1520) (Greedy, Hash Table, Sorting, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
+- [179. Largest Number](#p0179) (Greedy, Sorting, String)
+- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Hash Table, Sorting, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Hash Table, Sorting, String)
+
+---
+
+## <a id="p1653"></a>1653. Minimum Deletions to Make String Balanced
+
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-string-balanced/) · [Lời giải 4 ngôn ngữ](../../medium/1653-minimum-deletions-to-make-string-balanced/)
+
+### Bài toán hỏi gì
+
+Một chuỗi chỉ gồm `a` và `b`. Xóa ít ký tự nhất để không còn chữ `b` nào đứng trước chữ `a`, tức là chuỗi trở thành một đoạn `a` rồi tới một đoạn `b`.
+
+### Cách nghĩ
+
+- **Cách 1, chọn điểm cắt:** chuỗi kết quả có dạng `a...ab...b`, nên ta chọn một vị trí cắt: bên trái giữ `a` (xóa mọi `b`), bên phải giữ `b` (xóa mọi `a`). Với mỗi điểm cắt, chi phí là `số b bên trái + số a bên phải`. Dùng đếm tiền tố, thử mọi điểm cắt trong O(n). Đây đã là lời giải tốt.
+- **Cách 2, quy hoạch động một lượt:** gọi `best` là số lần xóa ít nhất để **tiền tố đã đọc** cân bằng, `bSeen` là số chữ `b` trong tiền tố đó.
+  - Gặp `b`: một chữ `b` ở cuối không bao giờ phá vỡ tiền tố cân bằng, nên `best` giữ nguyên, chỉ tăng `bSeen`.
+  - Gặp `a`: có đúng hai lựa chọn. **Xóa chữ `a` này** (chi phí `best + 1`), hoặc **giữ nó**, khi đó mọi chữ `b` đứng trước phải bị xóa (chi phí `bSeen`).
+- Lấy min hai lựa chọn. Ý tưởng then chốt: khi gặp xung đột, hỏi "ai phải đi: phần tử mới, hay mọi thứ đã cản nó?".
+
+### Kiến thức cần có trước
+
+- Đếm tiền tố / hậu tố.
+- Quy hoạch động với trạng thái gọn (O(1) biến), như [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121).
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi ký tự:
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự ch"] --> Q{"ch là b?"}
+    Q -- "Có" --> B["bSeen += 1<br/>best giữ nguyên"]
+    Q -- "Không, ch là a" --> A["best = min(best + 1, bSeen)<br/>xóa a này, hoặc xóa mọi b trước nó"]
+    B --> N["Ký tự tiếp theo"]
+    A --> N
+```
+
+Vết với `"aababbab"`:
+
+```mermaid
+flowchart LR
+    S["best 0, bSeen 0"] --> A1["a: min(1, 0) = 0"]
+    A1 --> A2["a: 0"]
+    A2 --> B1["b: bSeen 1"]
+    B1 --> A3["a: min(1, 1) = 1"]
+    A3 --> B2["b: bSeen 2"]
+    B2 --> B3["b: bSeen 3"]
+    B3 --> A4["a: min(2, 3) = 2"]
+    A4 --> B4["b: bSeen 4"]
+    B4 --> R(["Đáp án: 2"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `bSeen = 0`, `best = 0`.
+2. Duyệt từng ký tự: nếu là `b` thì tăng `bSeen`; nếu là `a` thì `best = min(best + 1, bSeen)`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài "biến chuỗi thành dạng đơn điệu" có hai cách nhìn tương đương: **chọn điểm cắt với đếm tiền tố**, hoặc **DP một lượt** với hai lựa chọn khi gặp xung đột.
+- Nhiều DP trên chuỗi chỉ cần vài biến, không cần cả bảng.
+- Cách nhìn khác: số ký tự giữ lại nhiều nhất là độ dài dãy con không giảm dài nhất; số cần xóa là phần còn lại.
+
+### Bài nâng cao gợi ý
+
+- [926. Flip String to Monotone Increasing](10-quy-hoach-dong.md#p0926): gần như cùng bài, lật bit thay vì xóa, cùng công thức DP.
+- [1525. Number of Good Ways to Split a String](01-mang-va-bang-bam.md#p1525): luyện kỹ thuật thử mọi điểm cắt với thông tin tiền tố và hậu tố.
+- [2222. Number of Ways to Select Buildings](https://leetcode.com/problems/number-of-ways-to-select-buildings/): đếm mẫu `010`/`101` bằng đếm tiền tố, cùng tinh thần duyệt một lượt.
+
+### Bài liên quan (cùng tag)
+
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, Stack, String)
+- [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488) (Dynamic Programming, Stack, String)
+- [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Dynamic Programming, Stack, String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+
+---
+
+## <a id="p1663"></a>1663. Smallest String With A Given Numeric Value
+
+**Độ khó:** Trung bình · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-string-with-a-given-numeric-value/) · [Lời giải 4 ngôn ngữ](../../medium/1663-smallest-string-with-a-given-numeric-value/)
+
+### Bài toán hỏi gì
+
+Mỗi chữ cái thường có giá trị từ 1 (`a`) đến 26 (`z`). Dựng chuỗi dài đúng `n` có tổng giá trị đúng bằng `k` và nhỏ nhất theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chuỗi độ dài n, quá nhiều. Hoặc quay lui từ trái sang phải với cắt tỉa: khả thi nhưng rườm rà.
+- **Thứ tự từ điển ưu tiên vị trí đầu:** chuỗi nhỏ nhất là chuỗi có ký tự đầu nhỏ nhất có thể, rồi ký tự thứ hai nhỏ nhất có thể, v.v. Đây là tín hiệu của **tham lam từ trái sang phải**.
+- **Ký tự ở vị trí i nhỏ nhất được là bao nhiêu?** Phần còn lại `n - i - 1` vị trí gánh tối đa `26 · (n - i - 1)`. Vậy ký tự ở i phải ít nhất là `k_còn - 26 · (n - i - 1)`, và ít nhất là 1.
+- **Nhìn ngược lại cho đơn giản:** "làm đầu nhỏ nhất" tương đương với "dồn hết giá trị về **cuối**". Bắt đầu với n chữ `a` (dùng n đơn vị), phần dư `k - n` đổ dần từ phải sang trái, mỗi ô nhận tối đa 25 (để thành `z`). Kết quả có dạng: một dãy `a`, tối đa một chữ "lưng chừng", rồi một dãy `z`.
+
+### Kiến thức cần có trước
+
+- Thứ tự từ điển của chuỗi.
+- Tư duy tham lam: chứng minh lựa chọn cục bộ tốt nhất không làm hỏng phần còn lại.
+- Chuyển đổi ký tự và số (`'a' + d`).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 5`, `k = 73`: khởi đầu `aaaaa`, còn dư 68.
+
+```mermaid
+flowchart LR
+    A["aaaaa<br/>dư 68"] --> B["ô 4 +25 → z<br/>aaaaz, dư 43"]
+    B --> C["ô 3 +25 → z<br/>aaazz, dư 18"]
+    C --> D["ô 2 +18 → s<br/>aaszz, dư 0"]
+    D --> R(["aaszz"])
+```
+
+Vì sao tham lam đúng:
+
+```mermaid
+flowchart TD
+    Q{"muốn ký tự đầu nhỏ nhất"} --> P["phần sau phải gánh nhiều nhất có thể"]
+    P --> Z["mỗi ô cuối nhận tối đa 25 thêm<br/>(thành z)"]
+    Z --> R["chữ đầu tiên không phải a<br/>chỉ nhận phần dư cuối cùng"]
+```
+
+### Các bước giải
+
+1. Tạo mảng n ký tự `a`, đặt `k = k - n`.
+2. Duyệt `i` từ `n - 1` về 0 khi `k > 0`: `add = min(25, k)`, đặt ký tự tại i là `'a' + add`, trừ `k` đi `add`.
+3. Ghép mảng thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Bài "nhỏ nhất theo từ điển với tổng cố định" thường giải bằng tham lam: **làm đầu nhỏ ⇔ đẩy giá trị về cuối**.
+- Kỹ thuật "cho mỗi ô giá trị tối thiểu trước, rồi phân phần dư" giúp tránh xử lý biên lằng nhằng.
+- Không nối chuỗi trong vòng lặp ở các ngôn ngữ có chuỗi bất biến; dùng mảng ký tự rồi ghép một lần.
+
+### Bài nâng cao gợi ý
+
+- [402. Remove K Digits](07-ngan-xep.md#p0402): tạo số nhỏ nhất bằng tham lam với ngăn xếp đơn điệu.
+- [738. Monotone Increasing Digits](05-toan-va-bit.md#p0738): tham lam trên chữ số, sửa từ phải sang trái.
+- [984. String Without AAA or BBB](04-xu-ly-chuoi.md#p0984): dựng chuỗi tham lam với ràng buộc, cần chọn thứ tự đặt ký tự khéo.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+- [420. Strong Password Checker](04-xu-ly-chuoi.md#p0420) (Greedy, String)
+
+---
+
+## <a id="p1665"></a>1665. Minimum Initial Energy to Finish Tasks
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/) · [Lời giải 4 ngôn ngữ](../../hard/1665-minimum-initial-energy-to-finish-tasks/)
+
+### Bài toán hỏi gì
+
+Mỗi nhiệm vụ tiêu tốn `actual` năng lượng, nhưng chỉ được bắt đầu khi đang có ít nhất `minimum` năng lượng. Được tự chọn thứ tự làm. Tìm năng lượng ban đầu nhỏ nhất để hoàn thành tất cả nhiệm vụ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị thứ tự, O(n!). Hoặc tìm nhị phân trên năng lượng ban đầu, nhưng vẫn phải biết thứ tự nào tốt nhất để kiểm tra.
+- **Phần nào cố định, phần nào phụ thuộc thứ tự?** Tổng `actual` luôn bị tiêu hết bất kể thứ tự. Thứ tự chỉ quyết định cần thêm bao nhiêu "đệm" để vượt qua các ngưỡng `minimum`.
+- **Đặt tên cho đại lượng then chốt:** `slack = minimum - actual` là năng lượng **phải còn lại** ngay sau khi làm xong nhiệm vụ đó (nếu bắt đầu đúng bằng ngưỡng). Nhiệm vụ có slack lớn đòi hỏi còn dư nhiều, nên làm **sớm**, khi năng lượng còn dồi dào.
+- **Lập luận đổi chỗ (exchange argument):** xét hai nhiệm vụ kề nhau A rồi B. Nếu slack của B lớn hơn của A, đổi thành B rồi A không bao giờ cần nhiều năng lượng ban đầu hơn. Lặp lại, thứ tự tối ưu là slack **giảm dần**. Đây là cách chứng minh chuẩn cho các bài tham lam "sắp xếp theo khóa".
+- **Tính đáp án theo chiều ngược:** đi từ nhiệm vụ làm **cuối cùng** ngược về đầu. Gọi `need` là năng lượng cần để làm xong phần đuôi. Trước một nhiệm vụ, ta cần đủ `need + actual` (làm nó xong vẫn còn `need`) và ít nhất `minimum` để được bắt đầu: `need = max(need + actual, minimum)`. Duyệt ngược thứ tự slack giảm dần chính là duyệt slack **tăng dần**.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa tùy chỉnh.
+- Tham lam và kỹ thuật chứng minh bằng đổi chỗ hai phần tử kề nhau (ví dụ [179. Largest Number](#p0179), sắp xếp theo phép so sánh ghép chuỗi).
+- Suy luận ngược từ cuối về đầu.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `tasks = [[1,2], [2,4], [4,8]]` (dạng [actual, minimum]); slack lần lượt là 1, 2, 4. Duyệt theo slack tăng dần (tức từ nhiệm vụ làm cuối cùng):
+
+```mermaid
+flowchart LR
+    S["need = 0"] --> A["[1,2]: max(0+1, 2) = 2"]
+    A --> B["[2,4]: max(2+2, 4) = 4"]
+    B --> C["[4,8]: max(4+4, 8) = 8"]
+    C --> R(["đáp án 8"])
+```
+
+Thứ tự thực hiện thật là [4,8] → [2,4] → [1,2]: bắt đầu 8, còn 4, còn 2, còn 1. Mọi ngưỡng đều được thỏa.
+
+Lập luận đổi chỗ cho hai nhiệm vụ kề nhau:
+
+```mermaid
+flowchart TD
+    P["hai nhiệm vụ kề nhau A rồi B"] --> Q{"slack(B) > slack(A)?"}
+    Q -- "Có" --> SW["đổi thành B rồi A<br/>năng lượng cần không tăng"]
+    Q -- "Không" --> K["giữ nguyên"]
+    SW --> F(["thứ tự tối ưu: slack giảm dần"])
+    K --> F
+```
+
+### Các bước giải
+
+1. Sắp xếp nhiệm vụ theo `minimum - actual` **tăng dần** (ngược với thứ tự thực hiện).
+2. `need = 0`.
+3. Với mỗi nhiệm vụ theo thứ tự đó: `need = max(need + actual, minimum)`.
+4. Trả về `need`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(log n) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Bài "chọn thứ tự tối ưu" thường có lời giải tham lam **sắp xếp theo một khóa**; tìm khóa bằng cách so sánh hai phần tử kề nhau (exchange argument).
+- **Suy luận ngược** từ cuối giúp biến ràng buộc "trước khi làm phải có ≥ minimum" thành một công thức `max` gọn gàng.
+- Dễ nhầm khóa sắp xếp: sắp theo `minimum` hoặc theo `actual` riêng lẻ đều sai; phải là hiệu `minimum - actual`.
+- Tổng năng lượng có thể tới khoảng 10^9, vẫn vừa số nguyên 32 bit, nhưng hãy luôn ước lượng biên trước khi chọn kiểu.
+
+### Bài nâng cao gợi ý
+
+- [179. Largest Number](#p0179): sắp xếp theo khóa so sánh tự định nghĩa, chứng minh bằng đổi chỗ.
+- [630. Course Schedule III](#p0630): chọn và sắp thứ tự công việc có hạn chót, tham lam kết hợp đống.
+- [1029. Two City Scheduling](#p1029): tham lam sắp theo hiệu chi phí, cùng tinh thần "khóa là một hiệu".
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1686"></a>1686. Stone Game VI
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy, Minimax, Sorting, Heap (Priority Queue), Game Theory, Zero-Sum Game · [Đề bài trên LeetCode](https://leetcode.com/problems/stone-game-vi/) · [Lời giải 4 ngôn ngữ](../../medium/1686-stone-game-vi/)
+
+### Bài toán hỏi gì
+
+Alice và Bob lần lượt nhặt một viên đá bất kỳ còn lại, Alice đi trước. Mỗi viên có giá trị khác nhau với mỗi người. Cả hai chơi tối ưu; trả về 1 nếu Alice được nhiều điểm hơn, -1 nếu Bob hơn, 0 nếu hòa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** minimax trên mọi tập đá còn lại: 2ⁿ trạng thái, bất khả thi với n = 10⁵.
+- **Tham lam sai lầm:** "mỗi người lấy viên mình thấy giá trị nhất". Phản ví dụ: `a = [1, 2]`, `b = [3, 1]`. Alice lấy viên 2 điểm, Bob lấy viên 3 điểm, Bob thắng. Nếu Alice lấy viên 1 điểm (thứ Bob rất muốn), kết quả hòa.
+- **Câu hỏi then chốt:** một viên đá thực sự "đáng giá" bao nhiêu đối với người lấy nó? Xét **hiệu điểm** Alice trừ Bob. Nếu Alice lấy viên `i`, hiệu tăng `a[i]`; nếu viên đó rơi vào tay Bob, hiệu giảm `b[i]`. Chênh lệch giữa hai kịch bản là `a[i] + b[i]`. Lấy một viên vừa **được** giá trị của mình vừa **tước** giá trị của đối thủ.
+- Vì vậy cả hai người đều nên lấy viên có `a + b` lớn nhất còn lại. Lập luận trao đổi: nếu ai đó lấy viên `j` thay vì viên `i` có `a[i] + b[i] > a[j] + b[j]`, đổi lại lựa chọn không làm họ thiệt.
+- Bài toán trò chơi biến thành: **sắp xếp theo `a + b` giảm dần, chia xen kẽ**.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa tùy chỉnh.
+- Khái niệm trò chơi tổng bằng không và hiệu điểm.
+- Lập luận trao đổi (exchange argument) để chứng minh tham lam.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `a = [2, 4, 3]`, `b = [1, 6, 7]`: tổng `a + b` = `[3, 10, 10]`.
+
+```mermaid
+flowchart LR
+    S["Thứ tự theo a + b giảm dần:<br/>đá 1 (10), đá 2 (10), đá 0 (3)"] --> T1["Lượt Alice: đá 1<br/>hiệu = +4"]
+    T1 --> T2["Lượt Bob: đá 2<br/>hiệu = 4 - 7 = -3"]
+    T2 --> T3["Lượt Alice: đá 0<br/>hiệu = -3 + 2 = -1"]
+    T3 --> R(["Hiệu âm, trả về -1"])
+```
+
+Vì sao `a + b` là thước đo đúng:
+
+```mermaid
+flowchart TD
+    V["Viên đá i"] --> A1["Alice lấy:<br/>hiệu += a[i]"]
+    V --> B1["Bob lấy:<br/>hiệu -= b[i]"]
+    A1 --> D["Chênh lệch giữa hai kịch bản<br/>= a[i] + b[i]"]
+    B1 --> D
+    D --> G(["Ai cũng giành viên có a + b lớn nhất"])
+```
+
+### Các bước giải
+
+1. Tạo mảng chỉ số, sắp xếp theo `a[i] + b[i]` giảm dần.
+2. Duyệt theo thứ tự đó: lượt chẵn cộng `a[i]` vào hiệu, lượt lẻ trừ `b[i]`.
+3. Trả về dấu của hiệu (1, 0 hoặc -1).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp.
+- **Bộ nhớ:** O(n) cho mảng chỉ số.
+
+### Sau bài này bạn nên biết
+
+- Trong trò chơi tổng bằng không, hãy nghĩ theo **hiệu điểm**: mỗi nước đi được đánh giá bằng mức nó làm thay đổi hiệu, gồm cả phần "tước của đối thủ".
+- Tham lam theo giá trị của riêng mình thường sai; tham lam theo **giá trị kép** `a + b` mới đúng. Luôn thử phản ví dụ nhỏ trước khi tin vào một tham lam.
+- Khi cách chọn không phụ thuộc vị trí (lấy viên nào cũng được), bài trò chơi thường sụp về sắp xếp. Khi chỉ được lấy ở hai đầu (như [877. Stone Game](10-quy-hoach-dong.md#p0877)), lại cần quy hoạch động theo đoạn.
+
+### Bài nâng cao gợi ý
+
+- [877. Stone Game](10-quy-hoach-dong.md#p0877): chỉ được lấy đá ở hai đầu, cần quy hoạch động theo đoạn.
+- [1690. Stone Game VII](10-quy-hoach-dong.md#p1690): hiệu điểm tối ưu với quy hoạch động theo đoạn và tổng tiền tố.
+- [1406. Stone Game III](10-quy-hoach-dong.md#p1406): lấy 1 đến 3 viên từ đầu hàng, quy hoạch động trên hiệu điểm.
+- [1561. Maximum Number of Coins You Can Get](#p1561): thêm một bài tham lam sau khi sắp xếp, chia phần theo lượt.
+
+### Bài liên quan (cùng tag)
+
+- [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
+- [877. Stone Game](10-quy-hoach-dong.md#p0877) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1406. Stone Game III](10-quy-hoach-dong.md#p1406) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1561. Maximum Number of Coins You Can Get](#p1561) (Array, Game Theory, Greedy, Math, Sorting)
+- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Array, Greedy, Heap (Priority Queue), Math, Sorting)

@@ -72,6 +72,10 @@ flowchart TD
 | 1476 | [Subrectangle Queries](#p1476) | Trung bình | Update log scanned newest first |
 | 1483 | [Kth Ancestor of a Tree Node](#p1483) | Khó | Binary lifting (jump pointers by powers of two) |
 | 1600 | [Throne Inheritance](#p1600) | Trung bình | Family tree with lazy death marks, preorder DFS |
+| 1603 | [Design Parking System](#p1603) | Dễ | One free-slot counter per car type |
+| 1622 | [Fancy Sequence](#p1622) | Khó | Global affine map with modular inverse |
+| 1656 | [Design an Ordered Stream](#p1656) | Dễ | Array of slots with a moving pointer |
+| 1670 | [Design Front Middle Back Queue](#p1670) | Trung bình | Two balanced deques split at the middle |
 
 ---
 
@@ -1455,17 +1459,17 @@ Lưu ý `deQueue` không cần xóa giá trị cũ trong mảng: ô đó đã n�
 
 - [641. Design Circular Deque](#p0641): cùng bộ đệm vòng nhưng thêm và bớt được ở cả hai đầu.
 - [232. Implement Queue using Stacks](#p0232): một cách khác để có hàng đợi O(1) khấu hao, từ hai ngăn xếp.
-- [1670. Design Front Middle Back Queue](https://leetcode.com/problems/design-front-middle-back-queue/): hàng đợi thêm và bớt được cả ở giữa, cần chia làm hai nửa.
+- [1670. Design Front Middle Back Queue](#p1670): hàng đợi thêm và bớt được cả ở giữa, cần chia làm hai nửa.
 - [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): ứng dụng hàng đợi hai đầu trong bài cửa sổ trượt.
 
 ### Bài liên quan (cùng tag)
 
 - [641. Design Circular Deque](#p0641) (Array, Design, Linked List, Queue)
+- [1670. Design Front Middle Back Queue](#p1670) (Array, Design, Linked List, Queue)
 - [705. Design HashSet](#p0705) (Array, Design, Linked List)
 - [706. Design HashMap](#p0706) (Array, Design, Linked List)
 - [1472. Design Browser History](#p1472) (Array, Design, Linked List)
 - [146. LRU Cache](#p0146) (Design, Linked List)
-- [225. Implement Stack using Queues](#p0225) (Design, Queue)
 
 ---
 
@@ -1541,17 +1545,17 @@ Trước mỗi thao tác thêm phải kiểm tra `count == k` (đầy), trước
 
 - [622. Design Circular Queue](#p0622): phiên bản một đầu, nên làm trước.
 - [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): hàng đợi đơn điệu trên deque, ứng dụng kinh điển nhất.
-- [1670. Design Front Middle Back Queue](https://leetcode.com/problems/design-front-middle-back-queue/): thêm thao tác ở giữa, giải bằng hai deque cân bằng.
+- [1670. Design Front Middle Back Queue](#p1670): thêm thao tác ở giữa, giải bằng hai deque cân bằng.
 - [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862): deque đơn điệu trên tổng tiền tố, bài khó.
 
 ### Bài liên quan (cùng tag)
 
 - [622. Design Circular Queue](#p0622) (Array, Design, Linked List, Queue)
+- [1670. Design Front Middle Back Queue](#p1670) (Array, Design, Linked List, Queue)
 - [705. Design HashSet](#p0705) (Array, Design, Linked List)
 - [706. Design HashMap](#p0706) (Array, Design, Linked List)
 - [1472. Design Browser History](#p1472) (Array, Design, Linked List)
 - [146. LRU Cache](#p0146) (Design, Linked List)
-- [225. Implement Stack using Queues](#p0225) (Design, Queue)
 
 ---
 
@@ -2123,12 +2127,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1670. Design Front Middle Back Queue](#p1670) (Data Stream, Design, Queue)
 - [225. Implement Stack using Queues](#p0225) (Design, Queue)
 - [232. Implement Queue using Stacks](#p0232) (Design, Queue)
 - [295. Find Median from Data Stream](#p0295) (Data Stream, Design)
 - [341. Flatten Nested List Iterator](#p0341) (Design, Queue)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design)
-- [622. Design Circular Queue](#p0622) (Design, Queue)
 
 ---
 
@@ -2902,12 +2906,12 @@ stateDiagram-v2
 
 ### Bài liên quan (cùng tag)
 
+- [1670. Design Front Middle Back Queue](#p1670) (Array, Data Stream, Design, Doubly-Linked List, Linked List)
 - [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Linked List)
 - [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Linked List)
 - [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Linked List)
 - [622. Design Circular Queue](#p0622) (Array, Design, Linked List)
 - [641. Design Circular Deque](#p0641) (Array, Design, Linked List)
-- [705. Design HashSet](#p0705) (Array, Design, Linked List)
 
 ---
 
@@ -3170,3 +3174,341 @@ flowchart TD
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Depth-First Search, Design, Tree)
 - [508. Most Frequent Subtree Sum](13-cay-nhi-phan.md#p0508) (Depth-First Search, Hash Table, Tree)
 - [652. Find Duplicate Subtrees](13-cay-nhi-phan.md#p0652) (Depth-First Search, Hash Table, Tree)
+
+---
+
+## <a id="p1603"></a>1603. Design Parking System
+
+**Độ khó:** Dễ · **Tag:** Design, Simulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/design-parking-system/) · [Lời giải 4 ngôn ngữ](../../easy/1603-design-parking-system/)
+
+### Bài toán hỏi gì
+
+Thiết kế một bãi đỗ xe có sẵn số chỗ cố định cho ba cỡ xe: lớn, vừa, nhỏ. Mỗi lần có xe đến (biết cỡ), trả lời xe đó có đỗ được không, và nếu được thì chiếm một chỗ đúng cỡ của nó.
+
+### Cách nghĩ
+
+- **Xác định trạng thái tối thiểu:** xe không bao giờ rời bãi và mỗi xe chỉ đỗ vào chỗ đúng cỡ. Vậy ta không cần biết xe nào đỗ ở đâu, chỉ cần biết **mỗi cỡ còn bao nhiêu chỗ trống**: ba con đếm độc lập.
+- **Thao tác:** xe đến thì nhìn con đếm của cỡ đó; còn chỗ thì giảm 1 và trả `true`, hết chỗ thì trả `false`.
+- **Mẹo nhỏ cho mã gọn:** loại xe đã là số 1, 2, 3, nên dùng mảng `free = [0, big, medium, small]` và lấy chính loại xe làm chỉ số. Không cần chuỗi `if/else` theo từng cỡ.
+- Bài dễ, nhưng bài học quan trọng của dạng "thiết kế" là: **chỉ lưu những gì các thao tác thật sự cần**.
+
+### Kiến thức cần có trước
+
+- Lớp (class), hàm khởi tạo và thuộc tính trong ngôn ngữ bạn dùng.
+- Mảng và truy cập theo chỉ số.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ bãi có 1 chỗ lớn, 1 chỗ vừa, 0 chỗ nhỏ; lần lượt đến xe cỡ 1, 2, 3, 1:
+
+```mermaid
+flowchart LR
+    S["free = [0, 1, 1, 0]"] --> A["addCar(1): còn 1<br/>→ true, free[1] = 0"]
+    A --> B["addCar(2): còn 1<br/>→ true, free[2] = 0"]
+    B --> C["addCar(3): còn 0<br/>→ false"]
+    C --> D["addCar(1): còn 0<br/>→ false"]
+```
+
+Logic của một lần gọi:
+
+```mermaid
+flowchart TD
+    X["addCar(carType)"] --> Q{"free[carType] > 0?"}
+    Q -- "Có" --> Y["free[carType] -= 1"] --> T(["Trả về true"])
+    Q -- "Không" --> F(["Trả về false"])
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo lưu `free = [0, big, medium, small]`.
+2. `addCar(carType)`: nếu `free[carType] == 0` thì trả về `false`.
+3. Ngược lại giảm `free[carType]` đi 1 và trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mỗi thao tác.
+- **Bộ nhớ:** O(1), chỉ ba con đếm.
+
+### Sau bài này bạn nên biết
+
+- Với bài thiết kế, hãy bắt đầu bằng câu hỏi: **trạng thái nhỏ nhất đủ để trả lời mọi thao tác là gì?**
+- Khi khóa là số nguyên nhỏ liên tiếp, **mảng thay cho bảng băm hoặc chuỗi if** giúp mã ngắn và nhanh.
+- Nếu đề mở rộng (xe rời bãi, xe nhỏ được đỗ chỗ lớn), con đếm vẫn là nền, chỉ thêm thao tác tăng lại hoặc quy tắc ưu tiên chỗ nhỏ nhất vừa.
+
+### Bài nâng cao gợi ý
+
+- [705. Design HashSet](#p0705): thiết kế cấu trúc dữ liệu từ mảng, cần nghĩ về phân bố khóa.
+- [1381. Design a Stack With Increment Operation](07-ngan-xep.md#p1381): thiết kế với một thao tác "lạ", cần chọn trạng thái khéo.
+- [1396. Design Underground System](#p1396): thiết kế với nhiều bảng băm phối hợp.
+
+### Bài liên quan (cùng tag)
+
+- [900. RLE Iterator](#p0900) (Counting, Design)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Simulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Simulation)
+
+---
+
+## <a id="p1622"></a>1622. Fancy Sequence
+
+**Độ khó:** Khó · **Tag:** Math, Design, Segment Tree, Number Theory, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/fancy-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/1622-fancy-sequence/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `Fancy` giữ một dãy số nguyên với bốn thao tác: thêm một số vào cuối, cộng một hằng số vào **mọi** phần tử, nhân **mọi** phần tử với một hằng số (từ 1 đến 100), và đọc giá trị tại một chỉ số theo modulo 10⁹ + 7 (trả về -1 nếu chỉ số chưa tồn tại).
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần `addAll` hoặc `multAll` thì duyệt cả dãy để cập nhật. Với 10⁵ thao tác và dãy dài 10⁵ phần tử, đó là 10¹⁰ phép tính, quá chậm.
+- **Cập nhật lười:** thay vì sửa từng phần tử, hãy ghi lại "phép biến đổi đã áp dụng" và chỉ tính giá trị thật khi được hỏi. Câu hỏi then chốt: chuỗi các phép cộng và nhân trông như thế nào khi gộp lại?
+- **Quan sát:** cộng `c` là ánh xạ `v → v + c`, nhân `m` là `v → m · v`. Cả hai đều là **hàm affine** `v → a·v + b`, và hợp của hai hàm affine vẫn là hàm affine. Vậy toàn bộ lịch sử thao tác gói gọn trong **một cặp (a, b)**: `addAll(c)` biến (a, b) thành (a, b + c), `multAll(m)` biến thành (a·m, b·m).
+- **Vướng mắc:** phần tử thêm vào **sau** không được chịu các phép biến đổi xảy ra **trước** nó. Cách đơn giản là mỗi phần tử nhớ cặp (a, b) lúc nó được thêm vào, rồi khi đọc thì "trừ" phần đã có. Cách gọn hơn: khi thêm `val`, ta lưu số `x` sao cho hàm hiện tại biến `x` thành `val`, tức `x = (val - b) · a⁻¹`. Về sau, giá trị thật luôn là `a·x + b` với cặp (a, b) **lúc đọc**.
+- **Phép chia trong modulo:** 10⁹ + 7 là số nguyên tố và mỗi hệ số nhân từ 1 đến 100 nên `a` không bao giờ chia hết cho modulo, nghịch đảo luôn tồn tại (định lý Fermat nhỏ). Để `append` cũng O(1), ta giữ sẵn `a⁻¹` và nhân thêm nghịch đảo của `m` (tính trước cho 1..100) mỗi lần `multAll`.
+- Một hướng khác là cây phân đoạn với lazy propagation, nhưng cặp affine toàn cục đơn giản và nhanh hơn nhiều.
+
+### Kiến thức cần có trước
+
+- Số học modulo, lũy thừa nhanh ([50. Pow(x, n)](05-toan-va-bit.md#p0050)) và nghịch đảo modulo qua định lý Fermat nhỏ.
+- Hàm affine và phép hợp hàm.
+- Ý tưởng cập nhật lười (lazy) trong thiết kế cấu trúc dữ liệu.
+
+### Ý tưởng và sơ đồ
+
+Trạng thái gồm danh sách `stored` và cặp toàn cục (a, b). Mỗi thao tác chỉ chạm vào vài biến:
+
+```mermaid
+flowchart TD
+    OP{"Thao tác?"} -- "append(val)" --> AP["stored.push((val - b) · a⁻¹)"]
+    OP -- "addAll(c)" --> AD["b = b + c"]
+    OP -- "multAll(m)" --> MU["a = a · m, b = b · m<br/>a⁻¹ = a⁻¹ · inv[m]"]
+    OP -- "getIndex(i)" --> GI{"i < số phần tử?"}
+    GI -- "Có" --> RV(["a · stored[i] + b"])
+    GI -- "Không" --> NEG(["-1"])
+```
+
+Dò ví dụ mẫu (bỏ qua modulo vì số nhỏ):
+
+```mermaid
+flowchart LR
+    S1["append(2)<br/>(a,b)=(1,0), lưu 2"] --> S2["addAll(3)<br/>(1,3)"]
+    S2 --> S3["append(7)<br/>lưu (7-3)/1 = 4"]
+    S3 --> S4["multAll(2)<br/>(2,6)"]
+    S4 --> S5["getIndex(0)<br/>2·2 + 6 = 10"]
+    S5 --> S6["addAll(3), append(10)<br/>(2,9), lưu (10-9)/2 = 1/2"]
+    S6 --> S7["multAll(2): (4,18)<br/>chỉ số 0,1,2 → 26, 34, 20"]
+```
+
+Giá trị "1/2" thực chất là nghịch đảo của 2 theo modulo; nó sống trong số học modulo chứ không phải số thực, và khi nhân lại với `a = 4` ta được đúng `2 + 18 = 20`.
+
+### Các bước giải
+
+1. Tính trước `inv[m] = m^(p-2) mod p` cho m = 1..100.
+2. Khởi tạo `stored = []`, `a = 1`, `b = 0`, `invA = 1`.
+3. `append(val)`: thêm `(val - b) · invA mod p`.
+4. `addAll(c)`: `b = (b + c) mod p`.
+5. `multAll(m)`: `a = a·m`, `b = b·m`, `invA = invA · inv[m]` (đều mod p).
+6. `getIndex(i)`: nếu `i` ngoài phạm vi trả -1, ngược lại trả `(a · stored[i] + b) mod p`.
+7. Trong JavaScript/TypeScript, phép nhân hai số gần 10⁹ vượt 2⁵³, nên tách một thừa số thành hai nửa 16 bit để nhân chính xác.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mỗi thao tác, cộng O(100 · log p) một lần để lập bảng nghịch đảo.
+- **Bộ nhớ:** O(n) cho các giá trị đã lưu.
+
+### Sau bài này bạn nên biết
+
+- Khi mọi phần tử chịu cùng một phép biến đổi, hãy giữ **một phép biến đổi toàn cục** thay vì cập nhật từng phần tử.
+- Phần tử thêm sau được "chuẩn hóa ngược" bằng **phép biến đổi nghịch đảo**; điều này đòi hỏi phép biến đổi khả nghịch (ở đây nhờ modulo nguyên tố và hệ số khác 0).
+- Hàm affine đóng với phép hợp: đây cũng là "nhãn lười" kinh điển của cây phân đoạn có cả cộng và nhân trên đoạn.
+- Cẩn thận tràn số: trong JS phải dùng `BigInt` hoặc tách nhân; trong C# dùng `long` và lấy modulo sau mỗi phép nhân.
+
+### Bài nâng cao gợi ý
+
+- [50. Pow(x, n)](05-toan-va-bit.md#p0050): lũy thừa nhanh, nền tảng để tính nghịch đảo modulo.
+- [372. Super Pow](05-toan-va-bit.md#p0372): lũy thừa modulo với số mũ rất lớn.
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): bước đầu với cây phân đoạn; hướng mở rộng tự nhiên là cập nhật cộng/nhân trên đoạn bằng nhãn lười.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): một dạng khác của cập nhật hàng loạt nhưng chỉ tính khi cần (mảng hiệu).
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
+- [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Design, Math)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Design, Math)
+- [384. Shuffle an Array](19-ngau-nhien-va-lay-mau.md#p0384) (Design, Math)
+
+---
+
+## <a id="p1656"></a>1656. Design an Ordered Stream
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Design, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-an-ordered-stream/) · [Lời giải 4 ngôn ngữ](../../easy/1656-design-an-ordered-stream/)
+
+### Bài toán hỏi gì
+
+Thiết kế một "dòng chảy có thứ tự": có `n` cặp (id, giá trị) với id từ 1 đến `n`, được đưa vào theo thứ tự lộn xộn, mỗi id đúng một lần. Sau mỗi lần chèn, trả về khối giá trị dài nhất có thể "nhả ra" theo đúng thứ tự id, bắt đầu từ id nhỏ nhất chưa được nhả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sau mỗi lần chèn, quét lại từ id 1 để tìm đoạn liên tiếp đã có giá trị. Mỗi lần chèn tốn O(n), tổng O(n²), và còn phải nhớ đoạn nào đã trả về rồi.
+- **Câu hỏi then chốt:** sau một lần chèn, điều gì có thể thay đổi? Chỉ một thứ: ô ngay tại "vạch xuất phát" (id nhỏ nhất chưa nhả) có thể vừa được lấp. Nếu ô đó vẫn trống thì không nhả được gì, dù các ô phía sau đã đầy.
+- Vậy chỉ cần một **con trỏ** `ptr` chỉ vào vạch xuất phát. Khi ô dưới con trỏ đầy, nhả nó ra và đẩy con trỏ tới, lặp cho tới khi gặp ô trống.
+- Id nằm gọn trong khoảng 1..n nên một **mảng** đánh chỉ số theo id là đủ, không cần bảng băm.
+- Con trỏ chỉ đi tới, không bao giờ lùi, nên tổng số bước của mọi lần gọi là n: đây là lập luận **khấu hao** (amortized).
+
+### Kiến thức cần có trước
+
+- Mảng và truy cập theo chỉ số.
+- Ý tưởng thiết kế lớp với trạng thái bên trong (xem [146. LRU Cache](#p0146) cho một bài thiết kế kinh điển).
+- Phân tích khấu hao: một vòng `while` bên trong vẫn có thể cho tổng chi phí tuyến tính.
+
+### Ý tưởng và sơ đồ
+
+Với `n = 5` và thứ tự chèn id 3, 1, 2, 5, 4:
+
+```mermaid
+flowchart TD
+    A["chèn id 3<br/>ptr = 1, ô 1 trống"] --> RA(["trả về []"])
+    RA --> B["chèn id 1<br/>ô 1 đầy, ô 2 trống"]
+    B --> RB(["trả về [v1], ptr = 2"])
+    RB --> C["chèn id 2<br/>ô 2, 3 đầy, ô 4 trống"]
+    C --> RC(["trả về [v2, v3], ptr = 4"])
+    RC --> D["chèn id 5<br/>ô 4 trống"]
+    D --> RD(["trả về []"])
+    RD --> E["chèn id 4<br/>ô 4, 5 đầy"]
+    E --> RE(["trả về [v4, v5], ptr = 6"])
+```
+
+Logic của mỗi lần `insert`:
+
+```mermaid
+flowchart LR
+    S["slots[id] = value"] --> Q{"ptr ≤ n và<br/>slots[ptr] đã có?"}
+    Q -- "Có" --> P["thêm slots[ptr] vào kết quả<br/>ptr = ptr + 1"] --> Q
+    Q -- "Không" --> R(["trả về khối đã gom"])
+```
+
+### Các bước giải
+
+1. Khởi tạo mảng `slots` kích thước `n + 1` (dùng chỉ số 1..n) và `ptr = 1`.
+2. `insert(id, value)`: gán `slots[id] = value`.
+3. Trong khi `ptr ≤ n` và `slots[ptr]` có giá trị: thêm vào kết quả, tăng `ptr`.
+4. Trả về danh sách vừa gom (có thể rỗng).
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) khấu hao mỗi lần chèn; tổng O(n) vì con trỏ chỉ tiến, mỗi ô được nhả đúng một lần.
+- **Bộ nhớ:** O(n) cho mảng ô.
+
+### Sau bài này bạn nên biết
+
+- Khi khóa là số nguyên trong khoảng nhỏ, liên tục, **mảng thay cho bảng băm** vừa nhanh vừa đơn giản.
+- Mẫu **"con trỏ chỉ tiến"**: vòng lặp lồng trông như O(n²) nhưng tổng số bước bị chặn bởi n. Đây là cùng tinh thần với cửa sổ trượt.
+- Cẩn thận lệch một (off-by-one): id bắt đầu từ 1, nên cấp phát `n + 1` ô hoặc trừ 1 khi truy cập.
+- Trong bài thiết kế, hãy hỏi "trạng thái tối thiểu cần nhớ là gì?": ở đây chỉ là các ô và một con trỏ.
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): thiết kế bộ nhớ đệm LRU, phối hợp bảng băm và danh sách liên kết đôi.
+- [295. Find Median from Data Stream](#p0295): một dòng dữ liệu khác, cần hai đống để trả lời trung vị.
+- [1670. Design Front Middle Back Queue](#p1670): bài thiết kế hàng đợi với thao tác ở giữa, rèn cách giữ cân bằng trạng thái.
+
+### Bài liên quan (cùng tag)
+
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
+- [705. Design HashSet](#p0705) (Array, Design, Hash Table)
+- [706. Design HashMap](#p0706) (Array, Design, Hash Table)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
+
+---
+
+## <a id="p1670"></a>1670. Design Front Middle Back Queue
+
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue, Doubly-Linked List, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-front-middle-back-queue/) · [Lời giải 4 ngôn ngữ](../../medium/1670-design-front-middle-back-queue/)
+
+### Bài toán hỏi gì
+
+Thiết kế một hàng đợi cho phép thêm và lấy phần tử ở **ba chỗ**: đầu, cuối và giữa. Khi số phần tử chẵn thì có hai vị trí "giữa", và ta luôn chọn vị trí gần đầu hơn. Lấy từ hàng đợi rỗng thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dùng một mảng, chèn hoặc xóa ở chỉ số giữa. Mỗi thao tác ở giữa (và ở đầu) phải dịch cả nửa mảng, tốn O(n).
+- **Câu hỏi then chốt:** cấu trúc nào làm thao tác ở **hai đầu** rẻ? Hàng đợi hai đầu (deque). Vậy làm sao biến "giữa" thành "một đầu"? Bằng cách **cắt hàng đợi làm đôi ngay tại giữa**: nửa trái `left` và nửa phải `right`. Khi đó "giữa" chính là đuôi của `left` hoặc đầu của `right`.
+- Để biết chính xác giữa nằm ở đâu, ta giữ một **bất biến về kích thước**: `left` chứa `⌊n/2⌋` phần tử đầu, `right` chứa `⌈n/2⌉` phần tử còn lại, tức `len(right) - len(left)` luôn là 0 hoặc 1.
+- Với bất biến này:
+  - chèn vào giữa (chỉ số `⌊n/2⌋`): nếu hai nửa bằng nhau thì đặt vào đầu `right`, ngược lại đặt vào đuôi `left`;
+  - lấy ở giữa (chỉ số `⌊(n-1)/2⌋`): nếu hai nửa bằng nhau thì lấy đuôi `left`, ngược lại lấy đầu `right`.
+- Thao tác ở đầu và cuối có thể làm lệch bất biến một đơn vị; chuyển **một** phần tử qua đường cắt là cân bằng lại. Ý tưởng "hai nửa cân bằng" này giống bài tìm trung vị của luồng dữ liệu, chỉ khác là ở đây thứ tự là thứ tự vị trí, không phải thứ tự giá trị.
+
+### Kiến thức cần có trước
+
+- Hàng đợi hai đầu: Python `collections.deque`, C# `LinkedList<T>`; JS/TS không có sẵn nên tự viết một deque nhỏ (ví dụ dùng `Map` với hai chỉ số đầu/cuối).
+- Tư duy giữ **bất biến** trong bài thiết kế ([155. Min Stack](#p0155), [146. LRU Cache](#p0146)).
+
+### Ý tưởng và sơ đồ
+
+Theo dõi chuỗi thao tác trong ví dụ mẫu: `pushFront(1)`, `pushBack(2)`, `pushMiddle(3)`, `pushMiddle(4)`, rồi lấy ra lần lượt.
+
+```mermaid
+flowchart TD
+    A["pushFront(1)<br/>left = [] · right = [1]"] --> B["pushBack(2)<br/>left = [] · right = [1, 2]<br/>lệch 2: chuyển 1 sang left<br/>left = [1] · right = [2]"]
+    B --> C["pushMiddle(3): hai nửa bằng nhau<br/>đặt vào đầu right<br/>left = [1] · right = [3, 2]"]
+    C --> D["pushMiddle(4): right dài hơn<br/>đặt vào đuôi left<br/>left = [1, 4] · right = [3, 2]"]
+    D --> E["popFront() = 1<br/>left = [4] · right = [3, 2]"]
+    E --> F["popMiddle(): right dài hơn<br/>lấy đầu right = 3"]
+    F --> G["popMiddle(): hai nửa bằng nhau<br/>lấy đuôi left = 4"]
+    G --> H["popBack() = 2, popFront() = -1"]
+```
+
+Hàng đợi đầy đủ ở bước D là `[1, 4, 3, 2]`: giữa phía đầu là `4`, nhưng sau `popFront` hàng còn `[4, 3, 2]` nên giữa là `3`, khớp với sơ đồ.
+
+Quy tắc cân bằng sau mỗi thao tác ở hai đầu:
+
+```mermaid
+flowchart TD
+    S{"So sánh kích thước"} -- "len(left) > len(right)" --> L["Đuôi left sang đầu right"]
+    S -- "len(right) > len(left) + 1" --> R["Đầu right sang đuôi left"]
+    S -- "chênh 0 hoặc 1" --> OK(["Giữ nguyên"])
+```
+
+### Các bước giải
+
+1. Giữ hai deque `left`, `right` với `len(right) - len(left)` thuộc `{0, 1}`.
+2. `pushFront`: thêm vào đầu `left`, cân bằng. `pushBack`: thêm vào cuối `right`, cân bằng.
+3. `pushMiddle`: hai nửa bằng nhau thì thêm vào đầu `right`, ngược lại thêm vào đuôi `left`.
+4. `popFront`: rỗng thì `-1`; lấy đầu `left` (hoặc đầu `right` nếu `left` rỗng), cân bằng.
+5. `popMiddle`: rỗng thì `-1`; hai nửa bằng nhau thì lấy đuôi `left`, ngược lại lấy đầu `right`.
+6. `popBack`: rỗng thì `-1`; lấy cuối `right`, cân bằng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mọi thao tác: mỗi lần cân bằng chỉ chuyển tối đa một phần tử.
+- **Bộ nhớ:** O(n) cho n phần tử đang lưu.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **chia đôi tại điểm cần truy cập**: một vị trí "khó" (giữa) trở thành "đầu" của một trong hai nửa.
+- Chọn bất biến kích thước rõ ràng (ở đây `right` bằng hoặc hơn `left` một phần tử) rồi suy ra mọi quy tắc từ nó; đừng đoán từng trường hợp.
+- Hàng đợi rỗng được nhận ra bằng `right` rỗng, vì theo bất biến `right` không bao giờ rỗng khi còn phần tử.
+- Cẩn thận định nghĩa "giữa" khi số phần tử chẵn: chèn và lấy dùng hai công thức chỉ số khác nhau.
+
+### Bài nâng cao gợi ý
+
+- [641. Design Circular Deque](#p0641): tự xây hàng đợi hai đầu trên mảng vòng, chính là viên gạch của bài này.
+- [295. Find Median from Data Stream](#p0295): cùng ý tưởng hai nửa cân bằng, nhưng theo giá trị nên dùng hai heap.
+- [232. Implement Queue using Stacks](#p0232): một bài thiết kế khác ghép hai cấu trúc để có thao tác rẻ.
+- [146. LRU Cache](#p0146): thiết kế kết hợp danh sách liên kết đôi với bảng băm để mọi thao tác O(1).
+
+### Bài liên quan (cùng tag)
+
+- [1472. Design Browser History](#p1472) (Array, Data Stream, Design, Doubly-Linked List, Linked List)
+- [622. Design Circular Queue](#p0622) (Array, Design, Linked List, Queue)
+- [641. Design Circular Deque](#p0641) (Array, Design, Linked List, Queue)
+- [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Linked List)
+- [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Linked List)
+- [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Linked List)

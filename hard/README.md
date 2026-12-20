@@ -1,6 +1,6 @@
 # Hard problems
 
-263 solved. Back to the [main index](../README.md).
+283 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -267,3 +267,23 @@
 | 1585 | [Check If String Is Transformable With Substring Sort Operations](1585-check-if-string-is-transformable-with-substring-sort-operations/solution.md) | Hard | String, Greedy, Sorting | Greedy with a position queue per digit |
 | 1591 | [Strange Printer II](1591-strange-printer-ii/solution.md) | Hard | Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph | Bounding boxes and topological sort |
 | 1595 | [Minimum Cost to Connect Two Groups of Points](1595-minimum-cost-to-connect-two-groups-of-points/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask, Bipartite Graph, Successive Shortest Path Algorithm, Matching (Graph), Minimum-Cost Flow, Flow Network | Bitmask DP over the smaller group |
+| 1601 | [Maximum Number of Achievable Transfer Requests](1601-maximum-number-of-achievable-transfer-requests/solution.md) | Hard | Array, Backtracking, Bit Manipulation, Enumeration | Backtracking over request subsets with net-balance check and pruning |
+| 1606 | [Find Servers That Handled Most Number of Requests](1606-find-servers-that-handled-most-number-of-requests/solution.md) | Hard | Array, Heap (Priority Queue), Simulation, Ordered Set | Simulation with two heaps (busy by end time, free by rotated index) |
+| 1610 | [Maximum Number of Visible Points](1610-maximum-number-of-visible-points/solution.md) | Hard | Array, Math, Geometry, Sliding Window, Sorting | Polar angles sorted and doubled, sliding window of width angle |
+| 1611 | [Minimum One Bit Operations to Make Integers Zero](1611-minimum-one-bit-operations-to-make-integers-zero/solution.md) | Hard | Math, Dynamic Programming, Bit Manipulation, Recursion, Memoization | Inverse Gray code (prefix XOR of right shifts) |
+| 1617 | [Count Subtrees With Max Distance Between Cities](1617-count-subtrees-with-max-distance-between-cities/solution.md) | Hard | Dynamic Programming, Bit Manipulation, Tree, Enumeration, Bitmask | Enumerate bitmask subsets, edge count for connectivity, Floyd-Warshall distances |
+| 1622 | [Fancy Sequence](1622-fancy-sequence/solution.md) | Hard | Math, Design, Segment Tree, Number Theory, Fermat's Little Theorem | Global affine map with modular inverse |
+| 1627 | [Graph Connectivity With Threshold](1627-graph-connectivity-with-threshold/solution.md) | Hard | Array, Math, Union-Find, Number Theory | Union-find over multiples (sieve style) |
+| 1632 | [Rank Transform of a Matrix](1632-rank-transform-of-a-matrix/solution.md) | Hard | Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix | Sort by value, union-find rows and columns per value |
+| 1639 | [Number of Ways to Form a Target String Given a Dictionary](1639-number-of-ways-to-form-a-target-string-given-a-dictionary/solution.md) | Hard | Array, String, Dynamic Programming | Column letter counts + 1D knapsack-style DP |
+| 1643 | [Kth Smallest Instructions](1643-kth-smallest-instructions/solution.md) | Hard | Array, Math, Dynamic Programming, Combinatorics | Build the answer letter by letter, counting paths with binomials |
+| 1649 | [Create Sorted Array through Instructions](1649-create-sorted-array-through-instructions/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set | Fenwick tree counting smaller and larger values |
+| 1655 | [Distribute Repeating Integers](1655-distribute-repeating-integers/solution.md) | Hard | Array, Hash Table, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask | Bitmask DP over customers with submask enumeration |
+| 1659 | [Maximize Grid Happiness](1659-maximize-grid-happiness/solution.md) | Hard | Dynamic Programming, Bit Manipulation, Memoization, Bitmask | Cell-by-cell DP with a base-3 profile of the last n cells |
+| 1665 | [Minimum Initial Energy to Finish Tasks](1665-minimum-initial-energy-to-finish-tasks/solution.md) | Hard | Array, Greedy, Sorting | Greedy: sort by slack (minimum - actual), exchange argument |
+| 1671 | [Minimum Number of Removals to Make Mountain Array](1671-minimum-number-of-removals-to-make-mountain-array/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Greedy | LIS from both sides with binary search, best peak |
+| 1675 | [Minimize Deviation in Array](1675-minimize-deviation-in-array/solution.md) | Hard | Array, Greedy, Heap (Priority Queue), Ordered Set | Double the odds, then keep halving the maximum with a max-heap |
+| 1681 | [Minimum Incompatibility](1681-minimum-incompatibility/solution.md) | Hard | Array, Hash Table, Dynamic Programming, Bit Manipulation, Bitmask | Bitmask DP over groups with precomputed valid subsets |
+| 1687 | [Delivering Boxes from Storage to Ports](1687-delivering-boxes-from-storage-to-ports/solution.md) | Hard | Array, Dynamic Programming, Segment Tree, Queue, Heap (Priority Queue), Prefix Sum, Monotonic Queue | DP with a monotonic deque over a sliding window |
+| 1691 | [Maximum Height by Stacking Cuboids](1691-maximum-height-by-stacking-cuboids/solution.md) | Hard | Array, Dynamic Programming, Sorting | Sort each cuboid and the list, then LIS-style DP |
+| 1697 | [Checking Existence of Edge Length Limited Paths](1697-checking-existence-of-edge-length-limited-paths/solution.md) | Hard | Array, Two Pointers, Union-Find, Graph Theory, Sorting | Offline queries sorted by limit with union-find |

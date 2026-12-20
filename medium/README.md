@@ -1,6 +1,6 @@
 # Medium problems
 
-671 solved. Back to the [main index](../README.md).
+705 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -675,3 +675,37 @@
 | 1594 | [Maximum Non Negative Product in a Matrix](1594-maximum-non-negative-product-in-a-matrix/solution.md) | Medium | Array, Dynamic Programming, Matrix | Grid DP tracking max and min products |
 | 1599 | [Maximum Profit of Operating a Centennial Wheel](1599-maximum-profit-of-operating-a-centennial-wheel/solution.md) | Medium | Array, Simulation | Step-by-step simulation tracking the best prefix |
 | 1600 | [Throne Inheritance](1600-throne-inheritance/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Design | Family tree with lazy death marks, preorder DFS |
+| 1604 | [Alert Using Same Key-Card Three or More Times in a One Hour Period](1604-alert-using-same-key-card-three-or-more-times-in-a-one-hour-period/solution.md) | Medium | Array, Hash Table, String, Sorting | Group times by name, sort, compare each time with the one two places back |
+| 1605 | [Find Valid Matrix Given Row and Column Sums](1605-find-valid-matrix-given-row-and-column-sums/solution.md) | Medium | Array, Greedy, Matrix, Flow Network | Greedy min(row, column) fill, northwest-corner walk |
+| 1609 | [Even Odd Tree](1609-even-odd-tree/solution.md) | Medium | Tree, Breadth-First Search, Binary Tree | Level-order BFS checking parity and strict order per level |
+| 1615 | [Maximal Network Rank](1615-maximal-network-rank/solution.md) | Medium | Graph Theory | Degrees plus adjacency matrix, try every pair |
+| 1616 | [Split Two Strings to Make Palindrome](1616-split-two-strings-to-make-palindrome/solution.md) | Medium | Two Pointers, String | Greedy two pointers across both strings, then check the middle |
+| 1620 | [Coordinate With Maximum Network Quality](1620-coordinate-with-maximum-network-quality/solution.md) | Medium | Array, Enumeration | Brute-force scan of every grid point |
+| 1621 | [Number of Sets of K Non-Overlapping Line Segments](1621-number-of-sets-of-k-non-overlapping-line-segments/solution.md) | Medium | Math, Dynamic Programming, Combinatorics, Prefix Sum | Stars and bars: binomial C(n + k - 1, 2k) |
+| 1625 | [Lexicographically Smallest String After Applying Operations](1625-lexicographically-smallest-string-after-applying-operations/solution.md) | Medium | String, Depth-First Search, Breadth-First Search, Enumeration | BFS over every reachable string |
+| 1626 | [Best Team With No Conflicts](1626-best-team-with-no-conflicts/solution.md) | Medium | Array, Dynamic Programming, Sorting, Longest Increasing Subsequence | Sort by age, then max-sum non-decreasing subsequence DP |
+| 1630 | [Arithmetic Subarrays](1630-arithmetic-subarrays/solution.md) | Medium | Array, Hash Table, Sorting | Min, max and a set per query (no sorting) |
+| 1631 | [Path With Minimum Effort](1631-path-with-minimum-effort/solution.md) | Medium | Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Dijkstra's Algorithm | Dijkstra with max-edge path cost |
+| 1638 | [Count Substrings That Differ by One Character](1638-count-substrings-that-differ-by-one-character/solution.md) | Medium | Hash Table, String, Dynamic Programming, Enumeration | Fix the mismatch, multiply left and right match runs |
+| 1641 | [Count Sorted Vowel Strings](1641-count-sorted-vowel-strings/solution.md) | Medium | Math, Dynamic Programming, Combinatorics | Stars and bars: C(n + 4, 4) |
+| 1642 | [Furthest Building You Can Reach](1642-furthest-building-you-can-reach/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy: ladders on the largest climbs via a min-heap |
+| 1647 | [Minimum Deletions to Make Character Frequencies Unique](1647-minimum-deletions-to-make-character-frequencies-unique/solution.md) | Medium | Hash Table, String, Greedy, Sorting | Greedy over sorted frequencies with a shrinking cap |
+| 1648 | [Sell Diminishing-Valued Colored Balls](1648-sell-diminishing-valued-colored-balls/solution.md) | Medium | Array, Math, Binary Search, Greedy, Sorting, Heap (Priority Queue) | Binary search the price threshold, then sum arithmetic series |
+| 1653 | [Minimum Deletions to Make String Balanced](1653-minimum-deletions-to-make-string-balanced/solution.md) | Medium | String, Dynamic Programming, Stack | One-pass DP: delete this 'a' or all earlier 'b's |
+| 1654 | [Minimum Jumps to Reach Home](1654-minimum-jumps-to-reach-home/solution.md) | Medium | Array, Hash Table, Breadth-First Search | BFS over (position, last move was backward) with a bounded range |
+| 1657 | [Determine if Two Strings Are Close](1657-determine-if-two-strings-are-close/solution.md) | Medium | Hash Table, String, Sorting, Counting | Compare letter sets and sorted frequency lists |
+| 1658 | [Minimum Operations to Reduce X to Zero](1658-minimum-operations-to-reduce-x-to-zero/solution.md) | Medium | Array, Hash Table, Binary Search, Sliding Window, Prefix Sum | Longest middle window with sum total - x |
+| 1663 | [Smallest String With A Given Numeric Value](1663-smallest-string-with-a-given-numeric-value/solution.md) | Medium | String, Greedy | Greedy: start with all 'a', pour the rest into the right end |
+| 1664 | [Ways to Make a Fair Array](1664-ways-to-make-a-fair-array/solution.md) | Medium | Array, Prefix Sum | Prefix sums by index parity; suffix parity flips |
+| 1669 | [Merge In Between Linked Lists](1669-merge-in-between-linked-lists/solution.md) | Medium | Linked List | Find the nodes around the cut and splice the second list in |
+| 1670 | [Design Front Middle Back Queue](1670-design-front-middle-back-queue/solution.md) | Medium | Array, Linked List, Design, Queue, Doubly-Linked List, Data Stream | Two balanced deques split at the middle |
+| 1673 | [Find the Most Competitive Subsequence](1673-find-the-most-competitive-subsequence/solution.md) | Medium | Array, Stack, Greedy, Monotonic Stack | Monotonic increasing stack with a length budget |
+| 1674 | [Minimum Moves to Make Array Complementary](1674-minimum-moves-to-make-array-complementary/solution.md) | Medium | Array, Hash Table, Prefix Sum | Difference array over every possible target sum |
+| 1679 | [Max Number of K-Sum Pairs](1679-max-number-of-k-sum-pairs/solution.md) | Medium | Array, Hash Table, Two Pointers, Sorting | Hash map of unmatched values (complement counting) |
+| 1680 | [Concatenation of Consecutive Binary Numbers](1680-concatenation-of-consecutive-binary-numbers/solution.md) | Medium | Math, Bit Manipulation, Simulation | Shift-and-add with modulo, bit length grows at powers of two |
+| 1685 | [Sum of Absolute Differences in a Sorted Array](1685-sum-of-absolute-differences-in-a-sorted-array/solution.md) | Medium | Array, Math, Prefix Sum | Prefix sums on a sorted array |
+| 1686 | [Stone Game VI](1686-stone-game-vi/solution.md) | Medium | Array, Math, Greedy, Minimax, Sorting, Heap (Priority Queue), Game Theory, Zero-Sum Game | Greedy by combined value a + b |
+| 1689 | [Partitioning Into Minimum Number Of Deci-Binary Numbers](1689-partitioning-into-minimum-number-of-deci-binary-numbers/solution.md) | Medium | String, Greedy | Greedy: the answer is the largest digit |
+| 1690 | [Stone Game VII](1690-stone-game-vii/solution.md) | Medium | Array, Math, Dynamic Programming, Minimax, Game Theory, Zero-Sum Game | Interval DP on the score difference with prefix sums |
+| 1695 | [Maximum Erasure Value](1695-maximum-erasure-value/solution.md) | Medium | Array, Hash Table, Sliding Window | Sliding window with a hash set and running sum |
+| 1696 | [Jump Game VI](1696-jump-game-vi/solution.md) | Medium | Array, Dynamic Programming, Queue, Heap (Priority Queue), Monotonic Queue | DP with a monotonic deque over the last k states |

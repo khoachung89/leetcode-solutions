@@ -153,6 +153,7 @@ flowchart TD
 | 1448 | [Count Good Nodes in Binary Tree](#p1448) | Trung bình | DFS passing down the path maximum |
 | 1457 | [Pseudo-Palindromic Paths in a Binary Tree](#p1457) | Trung bình | DFS carrying a parity bitmask |
 | 1530 | [Number of Good Leaf Nodes Pairs](#p1530) | Trung bình | Post-order DFS returning leaf counts per depth |
+| 1609 | [Even Odd Tree](#p1609) | Trung bình | Level-order BFS checking parity and strict order per level |
 
 ---
 
@@ -837,7 +838,7 @@ flowchart TD
 
 - [107. Binary Tree Level Order Traversal II](#p0107): thay đổi thứ tự của **các tầng** thay vì thứ tự **trong** tầng.
 - [199. Binary Tree Right Side View](#p0199): một biến thể khác của BFS theo tầng, chỉ giữ nút cuối.
-- [1609. Even Odd Tree](https://leetcode.com/problems/even-odd-tree/): kiểm tra điều kiện khác nhau ở tầng chẵn và tầng lẻ, cùng kiểu luân phiên theo tầng.
+- [1609. Even Odd Tree](#p1609): kiểm tra điều kiện khác nhau ở tầng chẵn và tầng lẻ, cùng kiểu luân phiên theo tầng.
 
 ### Bài liên quan (cùng tag)
 
@@ -9471,7 +9472,7 @@ flowchart LR
 - [543. Diameter of Binary Tree](#p0543): cũng xét đường đi rẽ tại một nút, nhưng chỉ cần độ sâu lớn nhất.
 - [863. All Nodes Distance K in Binary Tree](#p0863): tìm mọi nút cách một nút cho trước đúng `k` cạnh.
 - [124. Binary Tree Maximum Path Sum](#p0124): DP trên cây hậu thứ tự, ghép kết quả hai nhánh tại nút rẽ.
-- [1617. Count Subtrees With Max Distance Between Cities](https://leetcode.com/problems/count-subtrees-with-max-distance-between-cities/): đếm theo khoảng cách trên cây, khó hơn nhiều.
+- [1617. Count Subtrees With Max Distance Between Cities](14-do-thi-bfs-dfs.md#p1617): đếm theo khoảng cách trên cây, khó hơn nhiều.
 
 ### Bài liên quan (cùng tag)
 
@@ -9481,3 +9482,87 @@ flowchart LR
 - [543. Diameter of Binary Tree](#p0543) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [563. Binary Tree Tilt](#p0563) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [687. Longest Univalue Path](#p0687) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+
+---
+
+## <a id="p1609"></a>1609. Even Odd Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/even-odd-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1609-even-odd-tree/)
+
+### Bài toán hỏi gì
+
+Kiểm tra một cây nhị phân có thỏa luật "chẵn lẻ theo tầng" hay không: ở các tầng có chỉ số chẵn (0, 2, 4, ...) mọi giá trị đều lẻ và tăng ngặt từ trái sang phải; ở các tầng có chỉ số lẻ mọi giá trị đều chẵn và giảm ngặt từ trái sang phải.
+
+### Cách nghĩ
+
+- Luật được phát biểu **theo từng tầng, đọc từ trái sang phải**. Đó chính xác là thứ tự mà **duyệt theo chiều rộng (BFS)** cho ra, nên không cần nghĩ tới cách nào khác.
+- Với mỗi tầng, ta chỉ cần nhớ **giá trị đứng ngay trước** trên cùng tầng để so sánh tăng/giảm, cùng với **chỉ số tầng** để biết đang áp luật nào.
+- Duyệt từng tầng một (lấy hết các nút của tầng hiện tại rồi mới xây tầng kế) giúp việc "reset" giá trị trước đó ở đầu mỗi tầng trở nên tự nhiên.
+- Có thể dừng ngay khi gặp vi phạm đầu tiên: không cần duyệt hết cây.
+- DFS cũng làm được (lưu giá trị cuối cùng gặp ở mỗi tầng, duyệt trái trước phải), nhưng BFS bám sát đề bài hơn và dễ đọc hơn.
+
+### Kiến thức cần có trước
+
+- Cây nhị phân và duyệt theo tầng ([102. Binary Tree Level Order Traversal](#p0102)).
+- Hàng đợi hoặc danh sách tầng hiện tại / tầng kế tiếp.
+- Kiểm tra chẵn lẻ bằng `% 2`.
+
+### Ý tưởng và sơ đồ
+
+Với cây mẫu `[1, 10, 4, 3, null, 7, 9, 12, 8, 6, null, null, 2]`, các tầng là:
+
+```mermaid
+flowchart TD
+    L0["Tầng 0 (chẵn): 1<br/>lẻ, tăng ngặt ✓"] --> L1["Tầng 1 (lẻ): 10, 4<br/>chẵn, giảm ngặt ✓"]
+    L1 --> L2["Tầng 2 (chẵn): 3, 7, 9<br/>lẻ, tăng ngặt ✓"]
+    L2 --> L3["Tầng 3 (lẻ): 12, 8, 6, 2<br/>chẵn, giảm ngặt ✓"]
+    L3 --> R(["Trả về true"])
+```
+
+Quyết định cho mỗi nút:
+
+```mermaid
+flowchart TD
+    N["Nút có giá trị v ở tầng d<br/>prev = giá trị trước trên cùng tầng"] --> Q{"d chẵn?"}
+    Q -- "Có" --> E{"v lẻ và<br/>(chưa có prev hoặc v > prev)?"}
+    Q -- "Không" --> O{"v chẵn và<br/>(chưa có prev hoặc v < prev)?"}
+    E -- "Không" --> F(["Trả về false"])
+    O -- "Không" --> F
+    E -- "Có" --> U["prev = v<br/>đưa con trái, con phải vào tầng kế"]
+    O -- "Có" --> U
+```
+
+### Các bước giải
+
+1. Bắt đầu với tầng `[root]`, `depth = 0`.
+2. Với mỗi tầng: đặt `prev` rỗng; duyệt các nút từ trái sang phải và kiểm tra chẵn lẻ cùng thứ tự theo `depth`.
+3. Gặp vi phạm thì trả về `false` ngay.
+4. Gom các con (trái rồi phải) thành tầng kế, tăng `depth`.
+5. Duyệt hết mà không vi phạm thì trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được xét một lần.
+- **Bộ nhớ:** O(w), với w là số nút của tầng rộng nhất.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **BFS theo tầng** là khung chung cho mọi bài hỏi về "mỗi tầng": tổng, trung bình, lớn nhất, so sánh trong tầng.
+- Luôn **reset trạng thái** (ở đây là `prev`) ở đầu mỗi tầng.
+- Chú ý chữ **"ngặt"**: hai giá trị bằng nhau trên cùng tầng là vi phạm. Với số âm, `%` trong một số ngôn ngữ cho kết quả âm; ở bài này giá trị đều dương nên an toàn, nhưng nên nhớ điều đó.
+
+### Bài nâng cao gợi ý
+
+- [103. Binary Tree Zigzag Level Order Traversal](#p0103): duyệt theo tầng nhưng đổi chiều mỗi tầng, cùng ý tưởng "tầng chẵn/lẻ khác luật".
+- [515. Find Largest Value in Each Tree Row](#p0515): thống kê một đại lượng trên từng tầng.
+- [1161. Maximum Level Sum of a Binary Tree](#p1161): tính tổng từng tầng rồi chọn tầng tốt nhất.
+- [958. Check Completeness of a Binary Tree](#p0958): dùng BFS để kiểm tra một tính chất cấu trúc của cây.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Tree)
+- [102. Binary Tree Level Order Traversal](#p0102) (Binary Tree, Breadth-First Search, Tree)
+- [103. Binary Tree Zigzag Level Order Traversal](#p0103) (Binary Tree, Breadth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Tree)
+- [107. Binary Tree Level Order Traversal II](#p0107) (Binary Tree, Breadth-First Search, Tree)

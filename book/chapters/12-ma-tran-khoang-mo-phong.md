@@ -87,6 +87,8 @@ flowchart TD
 | 1572 | [Matrix Diagonal Sum](#p1572) | Dễ | Index arithmetic on both diagonals |
 | 1582 | [Special Positions in a Binary Matrix](#p1582) | Dễ | Precomputed row and column counts of ones |
 | 1583 | [Count Unhappy Friends](#p1583) | Trung bình | Preference rank table, check friends preferred over the partner |
+| 1630 | [Arithmetic Subarrays](#p1630) | Trung bình | Min, max and a set per query (no sorting) |
+| 1674 | [Minimum Moves to Make Array Complementary](#p1674) | Trung bình | Difference array over every possible target sum |
 
 ---
 
@@ -2112,9 +2114,9 @@ flowchart TD
 - [861. Score After Flipping Matrix](11-tham-lam.md#p0861) (Array, Greedy, Matrix)
 - [1253. Reconstruct a 2-Row Binary Matrix](11-tham-lam.md#p1253) (Array, Greedy, Matrix)
 - [1536. Minimum Swaps to Arrange a Binary Grid](11-tham-lam.md#p1536) (Array, Greedy, Matrix)
+- [1605. Find Valid Matrix Given Row and Column Sums](11-tham-lam.md#p1605) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -2509,11 +2511,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Simulation, Sorting)
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Queue, Simulation)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
 
 ---
 
@@ -2756,8 +2758,8 @@ flowchart TD
 - [892. Surface Area of 3D Shapes](05-toan-va-bit.md#p0892) (Array, Geometry, Math, Matrix)
 - [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Math, Sorting)
 - [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973) (Array, Geometry, Math, Sorting)
+- [1610. Maximum Number of Visible Points](05-toan-va-bit.md#p1610) (Array, Geometry, Math, Sorting)
 - [48. Rotate Image](#p0048) (Array, Math, Matrix)
-- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Geometry, Math)
 
 ---
 
@@ -3167,9 +3169,9 @@ flowchart LR
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
 - [1030. Matrix Cells in Distance Order](#p1030) (Array, Matrix, Sorting)
 - [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Matrix, Sorting)
+- [1632. Rank Transform of a Matrix](14-do-thi-bfs-dfs.md#p1632) (Array, Matrix, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 
 ---
 
@@ -3635,7 +3637,7 @@ flowchart LR
 
 - [1366. Rank Teams by Votes](01-mang-va-bang-bam.md#p1366): cũng xử lý bảng thứ hạng từ nhiều danh sách xếp hạng.
 - [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997): mô phỏng quan hệ hai chiều giữa các người bằng mảng đếm.
-- [1615. Maximal Network Rank](https://leetcode.com/problems/maximal-network-rank/): dựng bảng quan hệ giữa các cặp đỉnh để trả lời nhanh.
+- [1615. Maximal Network Rank](14-do-thi-bfs-dfs.md#p1615): dựng bảng quan hệ giữa các cặp đỉnh để trả lời nhanh.
 
 ### Bài liên quan (cùng tag)
 
@@ -3645,3 +3647,170 @@ flowchart LR
 - [289. Game of Life](#p0289) (Array, Simulation)
 - [495. Teemo Attacking](#p0495) (Array, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Simulation)
+
+---
+
+## <a id="p1630"></a>1630. Arithmetic Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/arithmetic-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/1630-arithmetic-subarrays/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên và nhiều truy vấn, mỗi truy vấn là một đoạn `[l, r]`. Với mỗi đoạn, cho biết các phần tử trong đó có thể **sắp xếp lại** thành một cấp số cộng (mọi cặp phần tử kề nhau chênh nhau cùng một lượng) hay không.
+
+### Cách nghĩ
+
+- **Cách hiển nhiên:** với mỗi truy vấn, sao chép đoạn, sắp xếp, rồi kiểm tra hiệu các phần tử kề nhau. Mất O(k log k) mỗi truy vấn, với ràng buộc của đề (n, m ≤ 500) là thừa đủ. Nhưng có thể bỏ bước sắp xếp nếu ta suy nghĩ thêm một chút.
+- **Câu hỏi then chốt:** nếu đoạn đúng là một cấp số cộng sau khi sắp xếp, thì công sai bằng bao nhiêu? Phần tử nhỏ nhất và lớn nhất phải là hai đầu, nên công sai **bị ép buộc**: `d = (max - min) / (k - 1)`. Nếu phép chia không chẵn thì chắc chắn sai.
+- **Kiểm tra không cần sắp xếp:** cấp số cộng có đúng `k` "nấc": `min, min + d, ..., max`. Đoạn có `k` phần tử. Đoạn hợp lệ khi và chỉ khi mọi phần tử **rơi đúng vào một nấc** (`(v - min) % d == 0`) và **không có hai phần tử trùng nấc** (dùng tập hợp). `k` phần tử phân biệt nằm trên `k` nấc thì lấp đủ mọi nấc.
+- **Trường hợp đặc biệt:** nếu `min == max` thì mọi phần tử bằng nhau, cấp số cộng với công sai 0, trả về đúng (và tránh chia cho 0).
+
+### Kiến thức cần có trước
+
+- Định nghĩa cấp số cộng và công sai.
+- Tập hợp (hash set) để phát hiện phần tử trùng.
+- Lời giải đơn giản hơn của [1502. Can Make Arithmetic Progression From Sequence](11-tham-lam.md#p1502) (sắp xếp rồi so hiệu).
+
+### Ý tưởng và sơ đồ
+
+Kiểm tra một đoạn:
+
+```mermaid
+flowchart TD
+    S["Đoạn k phần tử"] --> MM["Tìm min, max"]
+    MM --> E{"min == max?"}
+    E -- "Có" --> T(["true"])
+    E -- "Không" --> DV{"(max - min) chia hết cho k - 1?"}
+    DV -- "Không" --> F(["false"])
+    DV -- "Có" --> D["d = (max - min) / (k - 1)"]
+    D --> L{"Mọi v: (v - min) % d == 0<br/>và v chưa xuất hiện?"}
+    L -- "Có" --> T
+    L -- "Không" --> F
+```
+
+Ví dụ đoạn `[5, 9, 3, 7]`: min 3, max 9, k = 4 nên d = 6 / 3 = 2. Các nấc là 3, 5, 7, 9:
+
+```mermaid
+flowchart LR
+    N3["nấc 3 ← 3"] --> N5["nấc 5 ← 5"] --> N7["nấc 7 ← 7"] --> N9["nấc 9 ← 9"]
+    N9 --> R(["Mỗi nấc đúng một phần tử → true"])
+```
+
+Còn đoạn `[1, 3, 3, 5]`: d = 4 / 3 không nguyên, trả về false ngay.
+
+### Các bước giải
+
+1. Với mỗi truy vấn `(l[i], r[i])`, đặt `k = r - l + 1`.
+2. Tìm `min`, `max` trên đoạn. Nếu bằng nhau, trả lời true.
+3. Nếu `(max - min) % (k - 1) != 0`, trả lời false; ngược lại `d = (max - min) / (k - 1)`.
+4. Duyệt đoạn: nếu có phần tử không nằm trên nấc hoặc bị lặp, trả lời false.
+5. Ngược lại trả lời true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k) mỗi truy vấn, tổng O(n · m) với m truy vấn (so với O(n log n · m) khi sắp xếp).
+- **Bộ nhớ:** O(k) cho tập hợp.
+
+### Sau bài này bạn nên biết
+
+- Khi cấu trúc cần kiểm tra bị **ép buộc hoàn toàn** bởi vài đại lượng (ở đây là min, max, k), hãy tính chúng trước rồi kiểm tra từng phần tử, thay vì sắp xếp.
+- Lập luận "k phần tử phân biệt trên k vị trí thì lấp đủ" (nguyên lý chuồng bồ câu) giúp tránh sắp xếp.
+- Luôn xử lý riêng trường hợp công sai bằng 0 để không chia cho 0.
+
+### Bài nâng cao gợi ý
+
+- [1502. Can Make Arithmetic Progression From Sequence](11-tham-lam.md#p1502): phiên bản một truy vấn trên cả mảng.
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413): đếm các đoạn con **liên tiếp** (không sắp xếp lại) là cấp số cộng.
+- [1027. Longest Arithmetic Subsequence](10-quy-hoach-dong.md#p1027): dãy con cấp số cộng dài nhất bằng quy hoạch động với bảng băm theo công sai.
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): cùng ý tưởng dùng tập hợp để kiểm tra dãy liên tiếp mà không sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
+- [217. Contains Duplicate](01-mang-va-bang-bam.md#p0217) (Array, Hash Table, Sorting)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Hash Table, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Sorting)
+
+---
+
+## <a id="p1674"></a>1674. Minimum Moves to Make Array Complementary
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-make-array-complementary/) · [Lời giải 4 ngôn ngữ](../../medium/1674-minimum-moves-to-make-array-complementary/)
+
+### Bài toán hỏi gì
+
+Mảng có độ dài chẵn; phần tử thứ `i` bắt cặp với phần tử thứ `n - 1 - i`. Mỗi bước được thay một phần tử bằng một số bất kỳ trong khoảng `1..limit`. Tìm số bước ít nhất để **mọi cặp có cùng một tổng**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tổng chung `s` từ `2` đến `2 · limit`, với mỗi `s` duyệt mọi cặp để đếm số bước. Có `2 · limit` giá trị `s` và `n / 2` cặp: O(n · limit), quá chậm khi cả hai cỡ 10⁵.
+- **Nhìn từ phía một cặp:** với cặp `(a, b)`, đặt `lo = min(a, b)`, `hi = max(a, b)`. Chi phí của cặp này theo `s` chỉ có **ba mức**:
+  - `0` bước nếu `s = a + b`;
+  - `1` bước nếu `s` nằm trong `[lo + 1, hi + limit]`: giữ một số, đổi số kia thành `s - (số giữ)`, miễn là kết quả nằm trong `1..limit`;
+  - `2` bước với mọi `s` khác: đổi cả hai.
+- Vậy mỗi cặp đóng góp một **hàm bậc thang** theo `s`. Tổng chi phí là tổng các hàm bậc thang. Cộng một hằng số lên một **khoảng** `s` là thao tác mà **mảng hiệu (difference array)** làm trong O(1): tăng tại đầu khoảng, giảm ngay sau cuối khoảng.
+- Sau khi ghi mọi cặp, một lượt cộng dồn (tổng tiền tố) cho ra chi phí tại từng `s`; đáp án là giá trị nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và **mảng hiệu** để cộng trên khoảng ([1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094), [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109)).
+- Kỹ năng phân tích "với một đối tượng, đáp án thay đổi thế nào theo tham số" rồi cộng gộp.
+
+### Ý tưởng và sơ đồ
+
+Chi phí của một cặp `(a, b)` theo trục `s`:
+
+```mermaid
+flowchart LR
+    S1["s từ 2 đến lo<br/>2 bước"] --> S2["s từ lo+1 đến a+b-1<br/>1 bước"]
+    S2 --> S3["s = a+b<br/>0 bước"]
+    S3 --> S4["s từ a+b+1 đến hi+limit<br/>1 bước"]
+    S4 --> S5["s từ hi+limit+1 trở đi<br/>2 bước"]
+```
+
+Mỗi cặp ghi năm điểm vào mảng hiệu:
+
+```mermaid
+flowchart TD
+    P["Cặp (a, b), lo = min, hi = max"] --> D1["diff[2] += 2<br/>(mặc định 2 bước)"]
+    D1 --> D2["diff[lo + 1] -= 1<br/>(từ đây chỉ còn 1 bước)"]
+    D2 --> D3["diff[a + b] -= 1 và diff[a + b + 1] += 1<br/>(đúng tại a + b: 0 bước)"]
+    D3 --> D4["diff[hi + limit + 1] += 1<br/>(quá tầm: lại 2 bước)"]
+```
+
+Ví dụ `nums = [1, 2, 4, 3]`, `limit = 4`: cặp `(1, 3)` có tổng 4, cặp `(2, 4)` có tổng 6. Tại `s = 4`: cặp đầu 0 bước, cặp sau 1 bước (đổi 4 thành 2). Tại `s = 5`: mỗi cặp 1 bước. Tổng nhỏ nhất là 1.
+
+### Các bước giải
+
+1. Tạo `diff` cỡ `2 · limit + 2`.
+2. Với mỗi cặp `(a, b)`: ghi năm cập nhật như sơ đồ.
+3. Duyệt `s` từ `2` tới `2 · limit`, cộng dồn `diff[s]` vào `moves`, giữ giá trị nhỏ nhất.
+4. Trả về giá trị nhỏ nhất đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + limit): một lượt qua các cặp, một lượt qua các tổng.
+- **Bộ nhớ:** O(limit) cho mảng hiệu.
+
+### Sau bài này bạn nên biết
+
+- Khi phải "thử mọi giá trị tham số", hãy hỏi: **mỗi phần tử ảnh hưởng tới đáp án theo tham số như thế nào?** Nếu ảnh hưởng là hằng số trên từng khoảng, mảng hiệu gộp tất cả trong O(1) mỗi khoảng.
+- Đếm biên cẩn thận: mảng hiệu cần thêm một ô sau `2 · limit` vì có cập nhật tại `hi + limit + 1`.
+- Vì sao khoảng "1 bước" là `[lo + 1, hi + limit]`: giữ `lo` và đổi số kia thành một giá trị trong `1..limit` cho được mọi `s` trong `[lo + 1, lo + limit]`; giữ `hi` thì được `[hi + 1, hi + limit]`. Vì `hi ≤ limit` nên `lo + limit ≥ hi`, hai khoảng nối liền nhau, hợp lại đúng bằng `[lo + 1, hi + limit]`.
+
+### Bài nâng cao gợi ý
+
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): mảng hiệu cơ bản trên trục thời gian.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): nhiều cập nhật khoảng, rồi một lượt cộng dồn.
+- [798. Smallest Rotation with Highest Score](18-mang-cong-don-va-cay-fenwick.md#p0798): mỗi phần tử ghi điểm trên một khoảng phép xoay, cùng tư duy "đóng góp theo tham số".
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](18-mang-cong-don-va-cay-fenwick.md#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Hash Table, Prefix Sum)

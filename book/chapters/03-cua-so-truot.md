@@ -73,6 +73,8 @@ flowchart TD
 | 1493 | [Longest Subarray of 1's After Deleting One Element](#p1493) | Trung bình | Sliding window holding at most one zero |
 | 1499 | [Max Value of Equation](#p1499) | Khó | Monotonic deque of y - x over a window of width k |
 | 1566 | [Detect Pattern of Length M Repeated K or More Times](#p1566) | Dễ | Count a run of arr[i] == arr[i + m] reaching m * (k - 1) |
+| 1658 | [Minimum Operations to Reduce X to Zero](#p1658) | Trung bình | Longest middle window with sum total - x |
+| 1695 | [Maximum Erasure Value](#p1695) | Trung bình | Sliding window with a hash set and running sum |
 
 ---
 
@@ -420,9 +422,9 @@ flowchart LR
 - [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
-- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 
 ---
 
@@ -602,7 +604,7 @@ flowchart TD
 
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438): cửa sổ co giãn với hai deque đơn điệu cho min và max.
 - [862. Shortest Subarray with Sum at Least K](#p0862): deque đơn điệu trên tổng tiền tố, khi có số âm.
-- [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): quy hoạch động mà mỗi bước cần max của `k` trạng thái trước, tối ưu bằng deque đơn điệu.
+- [1696. Jump Game VI](07-ngan-xep.md#p1696): quy hoạch động mà mỗi bước cần max của `k` trạng thái trước, tối ưu bằng deque đơn điệu.
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): ngăn xếp đơn điệu, người anh em của deque đơn điệu.
 
 ### Bài liên quan (cùng tag)
@@ -611,8 +613,8 @@ flowchart TD
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
-- [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
-- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Heap (Priority Queue), Sliding Window)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
+- [1696. Jump Game VI](07-ngan-xep.md#p1696) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 
 ---
 
@@ -1275,9 +1277,9 @@ flowchart TD
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
-- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 
 ---
 
@@ -1448,8 +1450,8 @@ flowchart LR
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Prefix Sum, Queue)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sliding Window)
 
 ---
 
@@ -1612,11 +1614,11 @@ Lưu ý thứ tự: **tra trước, ghi sau**, để không ghép một tiền t
 ### Bài liên quan (cùng tag)
 
 - [1248. Count Number of Nice Subarrays](#p1248) (Array, Hash Table, Prefix Sum, Sliding Window)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 - [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
 - [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Array, Hash Table, Prefix Sum)
-- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525) (Array, Hash Table, Prefix Sum)
 
 ---
 
@@ -1961,9 +1963,9 @@ flowchart LR
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
-- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 
 ---
 
@@ -2134,12 +2136,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1610. Maximum Number of Visible Points](05-toan-va-bit.md#p1610) (Array, Math, Sliding Window, Sorting)
 - [220. Contains Duplicate III](#p0220) (Array, Sliding Window, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Math, Sorting)
 - [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Math, Sorting)
 - [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462) (Array, Math, Sorting)
 - [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Array, Math, Sorting)
-- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Sliding Window, Sorting)
 
 ---
 
@@ -2301,7 +2303,7 @@ flowchart TD
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Binary Search, Prefix Sum, Sliding Window)
 - [1004. Max Consecutive Ones III](#p1004) (Binary Search, Prefix Sum, Sliding Window)
 - [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044) (Binary Search, Sliding Window, String)
-- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Binary Search, Prefix Sum, Sliding Window)
 
 ---
 
@@ -2371,7 +2373,7 @@ Thay `"QQ"` bằng `"ER"` cho `"ERQW"`: cân bằng.
 ### Bài nâng cao gợi ý
 
 - [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự cho trước, khuôn mẫu gốc của bài này.
-- [1658. Minimum Operations to Reduce X to Zero](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/): cũng "lật" bài toán, tìm phần ở giữa thay vì phần bỏ đi hai đầu.
+- [1658. Minimum Operations to Reduce X to Zero](#p1658): cũng "lật" bài toán, tìm phần ở giữa thay vì phần bỏ đi hai đầu.
 - [424. Longest Repeating Character Replacement](#p0424): cửa sổ trượt với điều kiện "số ký tự phải thay" trong đoạn.
 
 ### Bài liên quan (cùng tag)
@@ -2463,9 +2465,9 @@ flowchart TD
 - [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Array, Hash Table, Math, Prefix Sum)
 - [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Hash Table, Math, Prefix Sum)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
-- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 
 ---
 
@@ -2783,9 +2785,9 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1658. Minimum Operations to Reduce X to Zero](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/): cũng lấy từ hai đầu, đảo thành tìm đoạn giữa dài nhất có tổng cho trước.
+- [1658. Minimum Operations to Reduce X to Zero](#p1658): cũng lấy từ hai đầu, đảo thành tìm đoạn giữa dài nhất có tổng cho trước.
 - [1052. Grumpy Bookstore Owner](#p1052): cửa sổ trượt kích thước cố định để chọn đoạn mang lại lợi ích lớn nhất.
-- [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): khi cửa sổ không chỉ cần tổng mà cần giá trị lớn nhất, phải dùng hàng đợi đơn điệu.
+- [1696. Jump Game VI](07-ngan-xep.md#p1696): khi cửa sổ không chỉ cần tổng mà cần giá trị lớn nhất, phải dùng hàng đợi đơn điệu.
 
 ### Bài liên quan (cùng tag)
 
@@ -2870,7 +2872,7 @@ flowchart TD
 - [239. Sliding Window Maximum](#p0239): bài gốc của hàng đợi đơn điệu với cửa sổ cố định.
 - [2762. Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/): cùng điều kiện max − min ≤ 2 nhưng đếm số đoạn thay vì tìm đoạn dài nhất.
 - [862. Shortest Subarray with Sum at Least K](#p0862): hàng đợi đơn điệu trên tổng tiền tố, khi có số âm.
-- [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): hàng đợi đơn điệu tăng tốc quy hoạch động.
+- [1696. Jump Game VI](07-ngan-xep.md#p1696): hàng đợi đơn điệu tăng tốc quy hoạch động.
 
 ### Bài liên quan (cùng tag)
 
@@ -2878,8 +2880,8 @@ flowchart TD
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Ordered Set)
-- [220. Contains Duplicate III](#p0220) (Array, Ordered Set, Sliding Window)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
+- [1696. Jump Game VI](07-ngan-xep.md#p1696) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 
 ---
 
@@ -3116,7 +3118,7 @@ flowchart LR
 
 - [239. Sliding Window Maximum](#p0239): bài gốc của hàng đợi đơn điệu.
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425): DP mà mỗi bước cần max trên cửa sổ `k` phần tử trước, dùng deque đơn điệu.
-- [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): cùng mẫu DP + deque đơn điệu.
+- [1696. Jump Game VI](07-ngan-xep.md#p1696): cùng mẫu DP + deque đơn điệu.
 - [862. Shortest Subarray with Sum at Least K](#p0862): deque đơn điệu trên tổng tiền tố, khó hơn một bậc.
 
 ### Bài liên quan (cùng tag)
@@ -3125,8 +3127,8 @@ flowchart LR
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
-- [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
-- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Heap (Priority Queue), Sliding Window)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
+- [1696. Jump Game VI](07-ngan-xep.md#p1696) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 
 ---
 
@@ -3192,7 +3194,7 @@ Mỗi mũi tên cần `m` lần khớp, có `k − 1` mũi tên, tổng `m · (k
 ### Bài nâng cao gợi ý
 
 - [459. Repeated Substring Pattern](04-xu-ly-chuoi.md#p0459): kiểm tra một chuỗi có phải là một khối lặp lại hay không.
-- [1668. Maximum Repeating Substring](https://leetcode.com/problems/maximum-repeating-substring/): đếm số lần lặp liên tiếp tối đa của một từ.
+- [1668. Maximum Repeating Substring](04-xu-ly-chuoi.md#p1668): đếm số lần lặp liên tiếp tối đa của một từ.
 - [686. Repeated String Match](04-xu-ly-chuoi.md#p0686): số lần lặp một chuỗi ít nhất để chứa chuỗi khác.
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): so khớp chuỗi, nền tảng cho các bài về chu kỳ như KMP.
 
@@ -3202,5 +3204,163 @@ Mỗi mũi tên cần `m` lần khớp, có `k − 1` mũi tên, tổng `m · (k
 - [845. Longest Mountain in Array](02-hai-con-tro.md#p0845) (Array, Enumeration)
 - [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Array, Enumeration)
 - [1534. Count Good Triplets](05-toan-va-bit.md#p1534) (Array, Enumeration)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [1601. Maximum Number of Achievable Transfer Requests](09-quay-lui.md#p1601) (Array, Enumeration)
+- [1620. Coordinate With Maximum Network Quality](05-toan-va-bit.md#p1620) (Array, Enumeration)
+
+---
+
+## <a id="p1658"></a>1658. Minimum Operations to Reduce X to Zero
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/) · [Lời giải 4 ngôn ngữ](../../medium/1658-minimum-operations-to-reduce-x-to-zero/)
+
+### Bài toán hỏi gì
+
+Cho mảng số nguyên dương và số `x`. Mỗi bước được lấy một phần tử ở **đầu trái** hoặc **đầu phải** của mảng rồi trừ nó khỏi `x`. Tìm số bước ít nhất để `x` về đúng 0, hoặc trả về -1 nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn lấy `l` phần tử bên trái và `r` phần tử bên phải, kiểm tra tổng bằng `x`. Với tổng tiền tố thì O(n²), vẫn quá chậm khi n tới 10^5. Đệ quy "lấy trái hay lấy phải" còn tệ hơn, O(2^n).
+- **Đảo góc nhìn:** thứ bị lấy đi luôn là một **tiền tố + một hậu tố**. Vậy thứ **còn lại** là một **đoạn con liên tiếp ở giữa**. Thay vì suy nghĩ về hai đầu, hãy suy nghĩ về phần giữa.
+- Phần bị lấy có tổng `x` khi và chỉ khi phần giữa có tổng `total - x`. Lấy ít phần tử nhất tương đương với giữ lại **đoạn giữa dài nhất** có tổng `target = total - x`.
+- Bài toán mới "đoạn con dài nhất có tổng bằng target" với **mọi số dương** là đất diễn của **cửa sổ trượt**: thêm phần tử thì tổng tăng, bỏ phần tử thì tổng giảm, nên khi tổng vượt target ta chỉ cần co mép trái.
+- Kỹ thuật "nhìn vào phần bù" này rất đáng nhớ: khi đề cho thao tác ở hai đầu, hãy thử xét phần ở giữa.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với hai con trỏ trên mảng số dương (xem [209. Minimum Size Subarray Sum](#p0209)).
+- Tổng tiền tố và mẫu "phần bù" từ [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+
+### Ý tưởng và sơ đồ
+
+Phép biến đổi bài toán:
+
+```mermaid
+flowchart LR
+    A["lấy tiền tố + hậu tố<br/>tổng = x, số phần tử ít nhất"] --> B["giữ lại đoạn giữa<br/>tổng = total - x, dài nhất"]
+    B --> C["cửa sổ trượt<br/>vì mọi số đều dương"]
+```
+
+Ví dụ `nums = [3, 2, 20, 1, 1, 3]`, `x = 10`. Tổng là 30 nên `target = 20`:
+
+```mermaid
+flowchart TD
+    S["right = 0..1: tổng 3, 5"] --> R2["right = 2: tổng 25 > 20<br/>bỏ 3, bỏ 2: tổng 20<br/>cửa sổ [20], dài 1"]
+    R2 --> R3["right = 3: tổng 21 > 20<br/>bỏ 20: tổng 1"]
+    R3 --> R5["right = 4, 5: tổng 2, 5"]
+    R5 --> K(["đoạn dài nhất = 1<br/>đáp án = 6 - 1 = 5"])
+```
+
+Tức là lấy 3 và 2 bên trái, cùng 1, 1, 3 bên phải: 5 bước.
+
+### Các bước giải
+
+1. Tính `target = total - x`. Nếu `target < 0`, trả về -1.
+2. Duyệt `right` từ 0 tới n - 1, cộng `nums[right]` vào tổng cửa sổ.
+3. Trong khi tổng lớn hơn `target`, trừ `nums[left]` và tăng `left`.
+4. Nếu tổng bằng `target`, cập nhật độ dài lớn nhất `right - left + 1`.
+5. Nếu chưa từng khớp, trả về -1; ngược lại trả về `n - dài nhất`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra khỏi cửa sổ tối đa một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"phần bù của thao tác hai đầu"**: tiền tố + hậu tố bị lấy đi ⇔ đoạn giữa được giữ lại.
+- Cửa sổ trượt cho "tổng bằng K" chỉ đúng khi **mọi phần tử không âm**. Nếu có số âm, phải dùng tổng tiền tố + bảng băm (như [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560)).
+- Trường hợp biên: `target = 0` cho cửa sổ rỗng, đáp án là n (lấy hết mảng). Khởi tạo "chưa tìm thấy" bằng -1 chứ không bằng 0 để phân biệt với cửa sổ rỗng hợp lệ.
+
+### Bài nâng cao gợi ý
+
+- [1423. Maximum Points You Can Obtain from Cards](#p1423): cũng lấy từ hai đầu, cũng giải bằng cửa sổ cố định ở giữa.
+- [209. Minimum Size Subarray Sum](#p0209): cửa sổ trượt trên số dương, tìm đoạn ngắn nhất.
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): khi có số âm, cửa sổ trượt không còn đúng, chuyển sang tổng tiền tố và bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Prefix Sum, Sliding Window)
+- [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1248. Count Number of Nice Subarrays](#p1248) (Array, Hash Table, Prefix Sum, Sliding Window)
+
+---
+
+## <a id="p1695"></a>1695. Maximum Erasure Value
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-erasure-value/) · [Lời giải 4 ngôn ngữ](../../medium/1695-maximum-erasure-value/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên dương. Trong các đoạn con liên tiếp **không có giá trị nào lặp lại**, tìm đoạn có tổng lớn nhất và trả về tổng đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi đoạn `i..j`, kiểm tra trùng lặp bằng tập hợp và tính tổng. O(n²) đoạn, mỗi đoạn kiểm tra thêm chi phí: quá chậm với n tới 10^5.
+- **Nhận dạng:** "đoạn con liên tiếp thỏa một điều kiện, điều kiện bị phá khi thêm phần tử và được khôi phục khi bỏ phần tử ở đầu" là dấu hiệu của **cửa sổ trượt**. Đây chính là bài [3. Longest Substring Without Repeating Characters](#p0003) (chuỗi con dài nhất không lặp ký tự), chỉ đổi thước đo từ *độ dài* sang *tổng*.
+- **Vì sao cửa sổ trượt đúng ở đây?** Với mỗi đầu phải `r`, đoạn không lặp dài nhất kết thúc tại `r` có đầu trái `left` nhỏ nhất có thể. Vì mọi phần tử đều dương, đoạn dài hơn thì tổng lớn hơn, nên đoạn dài nhất cũng là đoạn có tổng lớn nhất tại `r`. Hơn nữa `left` chỉ tiến, không bao giờ lùi.
+- **Duy trì tổng** song song với cửa sổ: thêm vào khi mở rộng phải, trừ đi khi thu hẹp trái, khỏi phải tính lại.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ / cửa sổ trượt: [3. Longest Substring Without Repeating Characters](#p0003).
+- Tập hợp băm (`set`) để kiểm tra phần tử có trong cửa sổ trong O(1).
+
+### Ý tưởng và sơ đồ
+
+Mỗi bước đưa phần tử mới `x` vào bên phải; nếu `x` đã có trong cửa sổ thì bỏ dần từ bên trái cho tới khi bản sao cũ của `x` ra ngoài:
+
+```mermaid
+flowchart TD
+    X["Lấy x = nums[r]"] --> Q{"x đã có trong seen?"}
+    Q -- "Có" --> SH["Bỏ nums[left] khỏi seen<br/>sum -= nums[left]<br/>left += 1"] --> Q
+    Q -- "Không" --> ADD["Thêm x vào seen<br/>sum += x"]
+    ADD --> B["best = max(best, sum)"] --> X
+```
+
+Lần theo ví dụ `[4, 2, 4, 5, 6]`:
+
+```mermaid
+flowchart LR
+    S1["r=0: [4]<br/>sum 4"] --> S2["r=1: [4,2]<br/>sum 6"]
+    S2 --> S3["r=2: 4 trùng<br/>bỏ 4 → [2,4]<br/>sum 6"]
+    S3 --> S4["r=3: [2,4,5]<br/>sum 11"]
+    S4 --> S5["r=4: [2,4,5,6]<br/>sum 17"]
+    S5 --> R(["best = 17"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `seen` rỗng, `left = 0`, `sum = 0`, `best = 0`.
+2. Với mỗi `x` từ trái sang phải: trong khi `x` thuộc `seen`, loại `nums[left]` khỏi `seen` và khỏi `sum`, rồi tăng `left`.
+3. Thêm `x` vào `seen`, cộng vào `sum`, cập nhật `best`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi phần tử vào cửa sổ đúng một lần và ra tối đa một lần.
+- **Bộ nhớ:** O(n) cho tập `seen` (hoặc O(giá trị lớn nhất) nếu dùng mảng đánh dấu).
+
+### Sau bài này bạn nên biết
+
+- Cùng một khung cửa sổ trượt giải được nhiều bài chỉ bằng cách đổi **đại lượng được tối ưu** (độ dài, tổng, số phần tử...).
+- Cửa sổ trượt cho tổng lớn nhất đúng là nhờ **mọi giá trị dương**; với số âm, đoạn dài nhất không chắc có tổng lớn nhất và lập luận phải thay đổi.
+- Thay cho vòng `while`, có thể lưu **vị trí xuất hiện gần nhất** của mỗi giá trị và nhảy `left` thẳng tới sau vị trí đó, kết hợp tổng tiền tố để tính tổng đoạn.
+
+### Bài nâng cao gợi ý
+
+- [3. Longest Substring Without Repeating Characters](#p0003): bài gốc của khung cửa sổ "không lặp".
+- [904. Fruit Into Baskets](#p0904): cửa sổ dài nhất chứa tối đa 2 giá trị khác nhau.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ dài nhất với ngân sách số phần tử "xấu" được phép.
+- [992. Subarrays with K Different Integers](#p0992): đếm đoạn có đúng K giá trị khác nhau bằng hiệu của hai cửa sổ "tối đa K".
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
+- [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)

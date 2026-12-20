@@ -1,6 +1,6 @@
 # Easy problems
 
-296 solved. Back to the [main index](../README.md).
+316 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -300,3 +300,23 @@
 | 1588 | [Sum of All Odd Length Subarrays](1588-sum-of-all-odd-length-subarrays/solution.md) | Easy | Array, Math, Prefix Sum | Count each element's odd-length subarrays (contribution) |
 | 1592 | [Rearrange Spaces Between Words](1592-rearrange-spaces-between-words/solution.md) | Easy | String | Count spaces, divide evenly |
 | 1598 | [Crawler Log Folder](1598-crawler-log-folder/solution.md) | Easy | Array, String, Stack | Depth counter as an implicit stack |
+| 1603 | [Design Parking System](1603-design-parking-system/solution.md) | Easy | Design, Simulation, Counting | One free-slot counter per car type |
+| 1608 | [Special Array With X Elements Greater Than or Equal X](1608-special-array-with-x-elements-greater-than-or-equal-x/solution.md) | Easy | Array, Binary Search, Sorting | Counting sort with values capped at n, suffix counts from n down |
+| 1614 | [Maximum Nesting Depth of the Parentheses](1614-maximum-nesting-depth-of-the-parentheses/solution.md) | Easy | String, Stack, Bracket Sequences | Counter of open brackets in place of a stack |
+| 1619 | [Mean of Array After Removing Some Elements](1619-mean-of-array-after-removing-some-elements/solution.md) | Easy | Array, Sorting | Sort, drop 5% at each end, average the rest |
+| 1624 | [Largest Substring Between Two Equal Characters](1624-largest-substring-between-two-equal-characters/solution.md) | Easy | Hash Table, String | Remember the first index of each letter |
+| 1629 | [Slowest Key](1629-slowest-key/solution.md) | Easy | Array, String | One pass tracking the longest duration |
+| 1636 | [Sort Array by Increasing Frequency](1636-sort-array-by-increasing-frequency/solution.md) | Easy | Array, Hash Table, Sorting | Count frequencies, sort with a two-key comparator |
+| 1637 | [Widest Vertical Area Between Two Points Containing No Points](1637-widest-vertical-area-between-two-points-containing-no-points/solution.md) | Easy | Array, Sorting | Sort x-coordinates, largest adjacent gap |
+| 1640 | [Check Array Formation Through Concatenation](1640-check-array-formation-through-concatenation/solution.md) | Easy | Array, Hash Table | Hash map from first value to piece |
+| 1646 | [Get Maximum in Generated Array](1646-get-maximum-in-generated-array/solution.md) | Easy | Array, Simulation | Simulate the recurrence and track the maximum |
+| 1652 | [Defuse the Bomb](1652-defuse-the-bomb/solution.md) | Easy | Array, Sliding Window | Circular sliding window sum |
+| 1656 | [Design an Ordered Stream](1656-design-an-ordered-stream/solution.md) | Easy | Array, Hash Table, Design, Data Stream | Array of slots with a moving pointer |
+| 1662 | [Check If Two String Arrays are Equivalent](1662-check-if-two-string-arrays-are-equivalent/solution.md) | Easy | Array, String | Two pointers over the concatenations |
+| 1668 | [Maximum Repeating Substring](1668-maximum-repeating-substring/solution.md) | Easy | String, Dynamic Programming, String Matching | Grow the repetition while it is still a substring |
+| 1672 | [Richest Customer Wealth](1672-richest-customer-wealth/solution.md) | Easy | Array, Matrix | Row sums, keep the maximum |
+| 1678 | [Goal Parser Interpretation](1678-goal-parser-interpretation/solution.md) | Easy | String | Single left-to-right scan over the tokens |
+| 1684 | [Count the Number of Consistent Strings](1684-count-the-number-of-consistent-strings/solution.md) | Easy | Array, Hash Table, String, Bit Manipulation, Counting | Bitmask of allowed letters |
+| 1688 | [Count of Matches in Tournament](1688-count-of-matches-in-tournament/solution.md) | Easy | Math, Simulation | Math: every match eliminates one team |
+| 1694 | [Reformat Phone Number](1694-reformat-phone-number/solution.md) | Easy | String | Split into blocks of 3, handle the last 4 digits as 2+2 |
+| 1700 | [Number of Students Unable to Eat Lunch](1700-number-of-students-unable-to-eat-lunch/solution.md) | Easy | Array, Stack, Queue, Simulation | Count preferences; stop at the first sandwich nobody wants |

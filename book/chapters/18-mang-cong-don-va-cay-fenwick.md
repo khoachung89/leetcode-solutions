@@ -70,6 +70,9 @@ flowchart TD
 | 1577 | [Number of Ways Where Square of Number Is Equal to Product of Two Numbers](#p1577) | Trung bình | Frequency map of the other array, pair counting |
 | 1589 | [Maximum Sum Obtained of Any Permutation](#p1589) | Trung bình | Difference array for index frequencies, then pair sorted values with sorted frequencies |
 | 1590 | [Make Sum Divisible by P](#p1590) | Trung bình | Prefix remainders in a hash map (latest index per remainder) |
+| 1649 | [Create Sorted Array through Instructions](#p1649) | Khó | Fenwick tree counting smaller and larger values |
+| 1664 | [Ways to Make a Fair Array](#p1664) | Trung bình | Prefix sums by index parity; suffix parity flips |
+| 1685 | [Sum of Absolute Differences in a Sorted Array](#p1685) | Trung bình | Prefix sums on a sorted array |
 
 ---
 
@@ -305,7 +308,7 @@ flowchart LR
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
+- [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 
 ---
 
@@ -377,16 +380,16 @@ flowchart TD
 
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp `i < j` với `nums[i] > 2 * nums[j]`, cùng kỹ thuật merge sort hoặc Fenwick.
 - [327. Count of Range Sum](#p0327): Fenwick hoặc merge sort trên tổng tiền tố.
-- [1649. Create Sorted Array through Instructions](https://leetcode.com/problems/create-sorted-array-through-instructions/): đếm phần tử nhỏ hơn và lớn hơn khi chèn, Fenwick trực tiếp.
+- [1649. Create Sorted Array through Instructions](#p1649): đếm phần tử nhỏ hơn và lớn hơn khi chèn, Fenwick trực tiếp.
 
 ### Bài liên quan (cùng tag)
 
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
+- [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
-- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -468,10 +471,10 @@ Hai cặp bên trong là `(0, -2)` ở nửa trái (đoạn `[-2]`) và `(3, 2)`
 
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
+- [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
-- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -1039,7 +1042,7 @@ flowchart TD
 - [1094. Car Pooling](#p1094): mảng hiệu trên trục thời gian để kiểm tra sức chứa.
 - [1109. Corporate Flight Bookings](#p1109): cộng giá trị trên nhiều đoạn, bài mảng hiệu kinh điển.
 - [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu kết hợp phép dịch vòng chữ cái.
-- [1674. Minimum Moves to Make Array Complementary](https://leetcode.com/problems/minimum-moves-to-make-array-complementary/): mảng hiệu trên miền đáp án, cùng tư duy "mỗi phần tử đóng góp cho một đoạn".
+- [1674. Minimum Moves to Make Array Complementary](12-ma-tran-khoang-mo-phong.md#p1674): mảng hiệu trên miền đáp án, cùng tư duy "mỗi phần tử đóng góp cho một đoạn".
 
 ### Bài liên quan (cùng tag)
 
@@ -2796,7 +2799,7 @@ Lưu ý thứ tự: tra cứu trước, ghi `last[prefix] = i` sau, để không
 - [974. Subarray Sums Divisible by K](#p0974): đếm số đoạn có tổng chia hết, cùng kỹ thuật số dư tiền tố.
 - [523. Continuous Subarray Sum](#p0523): tìm đoạn dài ít nhất 2 có tổng là bội của k, lưu chỉ số đầu tiên của mỗi số dư.
 - [560. Subarray Sum Equals K](#p0560): mẫu gốc tổng tiền tố + bảng băm.
-- [1658. Minimum Operations to Reduce X to Zero](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/): bỏ phần đầu và phần cuối, đưa về tìm đoạn giữa dài nhất có tổng cho trước.
+- [1658. Minimum Operations to Reduce X to Zero](03-cua-so-truot.md#p1658): bỏ phần đầu và phần cuối, đưa về tìm đoạn giữa dài nhất có tổng cho trước.
 
 ### Bài liên quan (cùng tag)
 
@@ -2806,3 +2809,258 @@ Lưu ý thứ tự: tra cứu trước, ghi `last[prefix] = i` sau, để không
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
 - [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p1649"></a>1649. Create Sorted Array through Instructions
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/create-sorted-array-through-instructions/) · [Lời giải 4 ngôn ngữ](../../hard/1649-create-sorted-array-through-instructions/)
+
+### Bài toán hỏi gì
+
+Chèn lần lượt các số vào một dãy luôn được giữ sắp xếp. Mỗi lần chèn tốn chi phí bằng số nhỏ hơn trong hai đại lượng: số phần tử đã có **nhỏ hơn hẳn** số mới, và số phần tử đã có **lớn hơn hẳn** số mới. Tính tổng chi phí theo modulo 1e9+7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ một mảng sắp xếp thật, tìm vị trí chèn bằng tìm kiếm nhị phân rồi chèn. Tìm thì nhanh nhưng **chèn** vào giữa mảng tốn O(n), tổng O(n²) với n = 1e5: quá chậm.
+- **Câu hỏi đúng:** ta có cần dãy sắp xếp thật không? Không, ta chỉ cần **hai con số đếm**. Và cả hai đều quy về một câu hỏi: "đã chèn bao nhiêu số **≤ v**?"
+  - `less = count(≤ x - 1)`
+  - `greater = (số đã chèn) - count(≤ x)`
+- Đó là **truy vấn tổng tiền tố** trên mảng đếm theo giá trị, xen kẽ với **cập nhật điểm** (tăng ô `x` thêm 1). Giá trị nhỏ (≤ 1e5), nên lập chỉ mục trực tiếp theo giá trị.
+- Cấu trúc làm cả hai việc trong O(log M) là **cây Fenwick** (Binary Indexed Tree). Cây phân đoạn cũng được, nhưng Fenwick ngắn gọn hơn.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: [303. Range Sum Query - Immutable](#p0303).
+- Cây Fenwick hoặc cây phân đoạn: [307. Range Sum Query - Mutable](#p0307).
+- Thủ thuật bit `i & -i` lấy bit thấp nhất.
+
+### Ý tưởng và sơ đồ
+
+Mỗi lần chèn là một truy vấn và một cập nhật:
+
+```mermaid
+flowchart TD
+    X["Số thứ i: x<br/>(đã có i số)"] --> L["less = prefix(x - 1)"]
+    X --> G["greater = i - prefix(x)"]
+    L --> C["cost += min(less, greater)"]
+    G --> C
+    C --> A["add(x): ô x tăng 1"]
+    A --> N["Sang số tiếp theo"]
+```
+
+Vết với `[1, 5, 6, 2]`:
+
+```mermaid
+flowchart LR
+    A["Chèn 1: đã có 0 số<br/>less 0, greater 0, +0"] --> B["Chèn 5: có {1}<br/>less 1, greater 0, +0"]
+    B --> C["Chèn 6: có {1, 5}<br/>less 2, greater 0, +0"]
+    C --> D["Chèn 2: có {1, 5, 6}<br/>less 1, greater 2, +1"]
+    D --> R(["Tổng chi phí: 1"])
+```
+
+Chú ý các số **bằng** `x` không tính vào bên nào: vì thế `greater` dùng `prefix(x)` chứ không phải `prefix(x - 1)`.
+
+### Các bước giải
+
+1. Tạo cây Fenwick kích thước `max(instructions)`.
+2. Với số thứ `i` (đếm từ 0) có giá trị `x`: tính `less = prefix(x - 1)`, `greater = i - prefix(x)`, cộng `min(less, greater)` vào tổng (lấy modulo).
+3. Gọi `add(x)`.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M), mỗi số một truy vấn và một cập nhật.
+- **Bộ nhớ:** O(M) cho cây, `M` là giá trị lớn nhất.
+
+### Sau bài này bạn nên biết
+
+- Câu hỏi "có bao nhiêu phần tử **đã xuất hiện** nhỏ hơn / lớn hơn x" gần như luôn là **Fenwick trên giá trị** (nén tọa độ nếu giá trị lớn).
+- Đếm "lớn hơn" bằng phần bù: tổng số trừ đi số `≤ x`.
+- Phân biệt "nhỏ hơn hẳn" và "nhỏ hơn hoặc bằng" khi có phần tử trùng.
+- Các lời giải thay thế: merge sort đếm nghịch thế, hoặc cấu trúc tập có thứ tự.
+
+### Bài nâng cao gợi ý
+
+- [315. Count of Smaller Numbers After Self](#p0315): cùng câu hỏi đếm, duyệt từ phải sang trái và cần nén tọa độ.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp với điều kiện `a > 2b`, luyện Fenwick hoặc merge sort.
+- [327. Count of Range Sum](#p0327): đếm trên tổng tiền tố, khó hơn một bậc.
+
+### Bài liên quan (cùng tag)
+
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p1664"></a>1664. Ways to Make a Fair Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/ways-to-make-a-fair-array/) · [Lời giải 4 ngôn ngữ](../../medium/1664-ways-to-make-a-fair-array/)
+
+### Bài toán hỏi gì
+
+Đếm xem có bao nhiêu chỉ số mà khi xóa phần tử tại đó, mảng còn lại (đánh số lại từ 0) có tổng các phần tử ở vị trí chẵn bằng tổng các phần tử ở vị trí lẻ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi chỉ số, xóa thử rồi tính lại hai tổng: O(n) mỗi lần, tổng O(n²). Với n tới 10^5 là quá chậm.
+- **Câu hỏi then chốt: xóa phần tử i ảnh hưởng tới ai?**
+  - Các phần tử **trước i** giữ nguyên vị trí, nên giữ nguyên tính chẵn lẻ.
+  - Các phần tử **sau i** lùi một bước, nên **đổi tính chẵn lẻ**: phần tử từng ở vị trí chẵn giờ ở vị trí lẻ và ngược lại.
+- Vậy tổng chẵn mới = (tổng chẵn bên trái i) + (tổng **lẻ** bên phải i), và tổng lẻ mới = (tổng lẻ bên trái i) + (tổng **chẵn** bên phải i).
+- Bốn đại lượng này đều lấy được trong O(1) nếu biết **tổng chẵn, tổng lẻ của cả mảng** và **tổng tiền tố theo tính chẵn lẻ**. Đây là tổng tiền tố "tách hai luồng".
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và ý tưởng "trái + phải = toàn bộ" (xem [724. Find Pivot Index](#p0724)).
+- Chỉ số chẵn/lẻ và phép `i % 2`.
+
+### Ý tưởng và sơ đồ
+
+Công thức tại chỉ số `i`:
+
+```mermaid
+flowchart LR
+    LE["chẵn bên trái"] --> NE["tổng chẵn mới"]
+    RO["lẻ bên phải"] --> NE
+    LO["lẻ bên trái"] --> NO["tổng lẻ mới"]
+    RE["chẵn bên phải"] --> NO
+    NE --> Q{"bằng nhau?"}
+    NO --> Q
+    Q -- "Có" --> C(["đếm i"])
+```
+
+Ví dụ `nums = [2, 1, 6, 4]`: tổng chẵn = 2 + 6 = 8, tổng lẻ = 1 + 4 = 5.
+
+```mermaid
+flowchart TD
+    I0["i = 0: trái (0,0), phải chẵn 6, lẻ 5<br/>mới: 0+5 vs 0+6 → không"] --> I1["i = 1: trái chẵn 2, lẻ 0; phải chẵn 6, lẻ 4<br/>mới: 2+4 vs 0+6 → bằng nhau"]
+    I1 --> I2["i = 2: trái chẵn 2, lẻ 1; phải chẵn 0, lẻ 4<br/>mới: 2+4 vs 1+0 → không"]
+    I2 --> I3["i = 3: trái chẵn 8, lẻ 1; phải 0, 0<br/>mới: 8 vs 1 → không"]
+    I3 --> R(["đáp án 1"])
+```
+
+Phần "bên phải" tính bằng: tổng toàn bộ cùng tính chẵn lẻ, trừ phần bên trái, trừ chính `nums[i]` nếu nó thuộc tính chẵn lẻ đó.
+
+### Các bước giải
+
+1. Tính `evenTotal` và `oddTotal` trên toàn mảng.
+2. Duyệt `i`, giữ `leftEven`, `leftOdd` là tổng chẵn/lẻ **trước** i.
+3. `rightEven = evenTotal - leftEven - (i chẵn ? nums[i] : 0)`; `rightOdd` tương tự.
+4. Nếu `leftEven + rightOdd == leftOdd + rightEven` thì tăng đếm.
+5. Cộng `nums[i]` vào `leftEven` hoặc `leftOdd` rồi sang chỉ số tiếp theo.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ vài biến tổng.
+
+### Sau bài này bạn nên biết
+
+- Khi xóa hoặc chèn một phần tử làm **dịch chỉ số**, hãy hỏi tính chất nào của phần bị dịch thay đổi (ở đây là tính chẵn lẻ).
+- Tổng tiền tố có thể tách theo **nhóm** (chẵn/lẻ, theo màu, theo lớp đồng dư) chứ không chỉ một luồng.
+- Không cần mảng tiền tố đầy đủ: một biến chạy cho phần trái cộng tổng toàn bộ là đủ suy ra phần phải.
+- Cẩn thận tràn số ở ngôn ngữ dùng số nguyên 32 bit khi tổng lớn; trong bài này tối đa khoảng 10^9 vẫn vừa, nhưng dùng 64 bit cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](#p0724): cùng mẫu "tổng trái so với tổng phải" ở dạng đơn giản nhất.
+- [1991. Find the Middle Index in Array](https://leetcode.com/problems/find-the-middle-index-in-array/): biến thể gần như giống hệt 724, luyện lại công thức trái/phải.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): tiền tố và hậu tố kết hợp, nhưng với phép nhân.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p1685"></a>1685. Sum of Absolute Differences in a Sorted Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/1685-sum-of-absolute-differences-in-a-sorted-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng đã sắp xếp không giảm. Với mỗi vị trí, tính tổng khoảng cách tuyệt đối từ phần tử đó tới tất cả các phần tử còn lại, và trả về mảng kết quả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `i`, cộng `|nums[i] - nums[j]|` cho mọi `j`: O(n²), quá chậm với n = 10⁵.
+- **Câu hỏi then chốt:** dấu giá trị tuyệt đối gây khó, nhưng mảng **đã sắp xếp** nói cho ta biết dấu của từng hiệu. Mọi phần tử bên trái `i` đều `≤ nums[i]`, mọi phần tử bên phải đều `≥ nums[i]`. Vậy:
+  - phần bên trái đóng góp `nums[i]·i - (tổng bên trái)`,
+  - phần bên phải đóng góp `(tổng bên phải) - nums[i]·(n - 1 - i)`.
+- Bài toán thu về việc biết **tổng một đoạn** thật nhanh, và đó chính là việc của **tổng tiền tố**. Chỉ cần một biến `left` cộng dồn và tổng toàn mảng `total`, vì tổng bên phải = `total - left - nums[i]`.
+- Hình dung hình học: các điểm trên trục số; khoảng cách tới các điểm bên trái là "diện tích" giữa cột cao `nums[i]` và các cột thấp hơn.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố (xem [303. Range Sum Query - Immutable](#p0303)).
+- Bỏ dấu giá trị tuyệt đối khi biết thứ tự hai số.
+- Đại số đơn giản: tách tổng theo hai phía.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 4, 6, 8, 10]`, `total = 29`. Xét `i = 2` (giá trị 6):
+
+```mermaid
+flowchart LR
+    L["Bên trái: 1, 4<br/>tổng = 5, có 2 số"] --> CL["6·2 - 5 = 7"]
+    R["Bên phải: 8, 10<br/>tổng = 18, có 2 số"] --> CR["18 - 6·2 = 6"]
+    CL --> A(["Kết quả tại i = 2: 7 + 6 = 13"])
+    CR --> A
+```
+
+Toàn bộ lượt duyệt, `left` cộng dồn:
+
+```mermaid
+flowchart TD
+    S["left = 0, total = 29"] --> I0["i = 0, x = 1: right = 28<br/>0 - 0 + 28 - 1·4 = 24"]
+    I0 --> I1["i = 1, x = 4: left = 1, right = 24<br/>4 - 1 + 24 - 12 = 15"]
+    I1 --> I2["i = 2, x = 6: left = 5, right = 18<br/>12 - 5 + 18 - 12 = 13"]
+    I2 --> I3["i = 3, x = 8: left = 11, right = 10<br/>24 - 11 + 10 - 8 = 15"]
+    I3 --> I4["i = 4, x = 10: left = 19, right = 0<br/>40 - 19 + 0 - 0 = 21"]
+    I4 --> R(["[24, 15, 13, 15, 21]"])
+```
+
+### Các bước giải
+
+1. Tính `total = sum(nums)`, đặt `left = 0`.
+2. Với mỗi `i`, `x = nums[i]`: `right = total - left - x`.
+3. Kết quả tại `i` là `x·i - left + right - x·(n - 1 - i)`.
+4. Cộng `x` vào `left`, sang phần tử tiếp theo.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Sắp xếp xóa được dấu giá trị tuyệt đối**: khi biết thứ tự, `|a - b|` thành `a - b` hoặc `b - a`, và tổng tách thành "số lượng × giá trị" trừ "tổng đoạn".
+- Mẫu "đóng góp của trái và phải" kết hợp với tổng tiền tố xuất hiện rất nhiều trong các bài tổng khoảng cách.
+- Nếu mảng chưa sắp xếp, cứ sắp xếp trước (O(n log n)) rồi áp dụng cùng công thức, nhớ giữ chỉ số gốc.
+- Kiểm tra tràn số: tổng có thể tới 10⁵ · 10⁴ = 10⁹, vẫn vừa `int` 32 bit nhưng sát giới hạn; trong C# lời giải dùng `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [1769. Minimum Number of Operations to Move All Balls to Each Box](https://leetcode.com/problems/minimum-number-of-operations-to-move-all-balls-to-each-box/): cùng ý "đóng góp trái + phải", tính bằng hai lượt quét.
+- [2615. Sum of Distances](https://leetcode.com/problems/sum-of-distances/): áp dụng công thức này cho từng nhóm chỉ số có cùng giá trị.
+- [2602. Minimum Operations to Make All Array Elements Equal](https://leetcode.com/problems/minimum-operations-to-make-all-array-elements-equal/): sắp xếp + tìm kiếm nhị phân + tổng tiền tố, trả lời nhiều truy vấn.
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): tổng khoảng cách tới một điểm nhỏ nhất khi điểm đó là trung vị.
+
+### Bài liên quan (cùng tag)
+
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Math, Prefix Sum)
+- [523. Continuous Subarray Sum](#p0523) (Array, Math, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Math, Prefix Sum)
+- [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Math, Prefix Sum)
+- [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248) (Array, Math, Prefix Sum)
+- [1352. Product of the Last K Numbers](15-thiet-ke-cau-truc-du-lieu.md#p1352) (Array, Math, Prefix Sum)
