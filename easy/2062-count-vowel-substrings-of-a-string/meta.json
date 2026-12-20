@@ -1,0 +1,8 @@
+{
+  "id": 2062,
+  "title": "Count Vowel Substrings of a String",
+  "slug": "count-vowel-substrings-of-a-string",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "One pass tracking the last index of each vowel and of the last consonant"
+}

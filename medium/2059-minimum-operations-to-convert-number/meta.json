@@ -1,0 +1,8 @@
+{
+  "id": 2059,
+  "title": "Minimum Operations to Convert Number",
+  "slug": "minimum-operations-to-convert-number",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search"],
+  "technique": "BFS over the values 0..1000"
+}
