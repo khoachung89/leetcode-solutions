@@ -1,0 +1,8 @@
+{
+  "id": 468,
+  "title": "Validate IP Address",
+  "slug": "validate-ip-address",
+  "difficulty": "Medium",
+  "tags": ["String"],
+  "technique": "Split on the separator and check each part"
+}

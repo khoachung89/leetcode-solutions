@@ -1,0 +1,12 @@
+{
+  "function": "totalHammingDistance",
+  "cases": [
+    {"input": [[4, 14, 2]], "output": 6},
+    {"input": [[4, 14, 4]], "output": 4},
+    {"input": [[0]], "output": 0},
+    {"input": [[7, 7, 7]], "output": 0},
+    {"input": [[0, 1000000000]], "output": 13},
+    {"input": [[1, 2, 4, 8]], "output": 12},
+    {"input": [[0, 0, 1073741823, 1073741823]], "output": 120}
+  ]
+}

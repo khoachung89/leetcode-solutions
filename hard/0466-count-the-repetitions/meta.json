@@ -1,0 +1,8 @@
+{
+  "id": 466,
+  "title": "Count The Repetitions",
+  "slug": "count-the-repetitions",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Dynamic Programming"],
+  "technique": "Greedy matching with cycle detection on the position in s2"
+}

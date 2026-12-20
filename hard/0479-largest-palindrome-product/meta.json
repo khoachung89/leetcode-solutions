@@ -1,0 +1,8 @@
+{
+  "id": 479,
+  "title": "Largest Palindrome Product",
+  "slug": "largest-palindrome-product",
+  "difficulty": "Hard",
+  "tags": ["Math", "Enumeration"],
+  "technique": "Enumerate palindromes from the top and solve a quadratic for the factors"
+}

@@ -1,0 +1,14 @@
+{
+  "function": "getMaxRepetitions",
+  "cases": [
+    {"input": ["acb", 4, "ab", 2], "output": 2},
+    {"input": ["acb", 1, "acb", 1], "output": 1},
+    {"input": ["aaa", 3, "aa", 1], "output": 4},
+    {"input": ["abc", 5, "d", 1], "output": 0},
+    {"input": ["ab", 1000000, "ba", 1], "output": 999999},
+    {"input": ["baba", 11, "baab", 1], "output": 7},
+    {"input": ["a", 1000000, "a", 1000000], "output": 1},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 1000000, "a", 1], "output": 100000000},
+    {"input": ["abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij", 1000000, "jihgfedcba", 3], "output": 370370}
+  ]
+}

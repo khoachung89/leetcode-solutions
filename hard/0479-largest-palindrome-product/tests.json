@@ -1,0 +1,13 @@
+{
+  "function": "largestPalindrome",
+  "cases": [
+    {"input": [2], "output": 987},
+    {"input": [1], "output": 9},
+    {"input": [3], "output": 123},
+    {"input": [4], "output": 597},
+    {"input": [5], "output": 677},
+    {"input": [6], "output": 1218},
+    {"input": [7], "output": 877},
+    {"input": [8], "output": 475}
+  ]
+}

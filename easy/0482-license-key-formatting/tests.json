@@ -1,0 +1,13 @@
+{
+  "function": "licenseKeyFormatting",
+  "cases": [
+    {"input": ["5F3Z-2e-9-w", 4], "output": "5F3Z-2E9W"},
+    {"input": ["2-5g-3-J", 2], "output": "2-5G-3J"},
+    {"input": ["---", 3], "output": ""},
+    {"input": ["a", 1], "output": "A"},
+    {"input": ["a-b-c", 1], "output": "A-B-C"},
+    {"input": ["abc", 5], "output": "ABC"},
+    {"input": ["-abcd-efgh-", 4], "output": "ABCD-EFGH"},
+    {"input": ["2-4A0r7-4k", 3], "output": "24-A0R-74K"}
+  ]
+}

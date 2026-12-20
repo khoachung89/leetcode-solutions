@@ -1,0 +1,8 @@
+{
+  "id": 476,
+  "title": "Number Complement",
+  "slug": "number-complement",
+  "difficulty": "Easy",
+  "tags": ["Bit Manipulation"],
+  "technique": "XOR with an all-ones mask of the same width"
+}

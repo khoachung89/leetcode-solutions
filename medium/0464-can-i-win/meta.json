@@ -1,0 +1,8 @@
+{
+  "id": 464,
+  "title": "Can I Win",
+  "slug": "can-i-win",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming", "Bit Manipulation", "Memoization", "Game Theory", "Bitmask"],
+  "technique": "Minimax over a bitmask of used numbers with memoization"
+}
