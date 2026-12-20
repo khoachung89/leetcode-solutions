@@ -1,0 +1,11 @@
+{
+  "function": "uniqueMorseRepresentations",
+  "cases": [
+    {"input": [["gin", "zen", "gig", "msg"]], "output": 2},
+    {"input": [["a"]], "output": 1},
+    {"input": [["a", "a", "a"]], "output": 1},
+    {"input": [["et", "n", "ab"]], "output": 3},
+    {"input": [["abc", "def", "xyz"]], "output": 3},
+    {"input": [["ee", "i"]], "output": 1}
+  ]
+}

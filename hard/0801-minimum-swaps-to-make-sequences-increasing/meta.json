@@ -1,0 +1,8 @@
+{
+  "id": 801,
+  "title": "Minimum Swaps To Make Sequences Increasing",
+  "slug": "minimum-swaps-to-make-sequences-increasing",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP with two states per index: keep or swap"
+}

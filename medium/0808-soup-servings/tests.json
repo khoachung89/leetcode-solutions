@@ -1,0 +1,16 @@
+{
+  "function": "soupServings",
+  "judge": {"mode": "float"},
+  "cases": [
+    {"input": [50], "output": 0.625},
+    {"input": [100], "output": 0.71875},
+    {"input": [0], "output": 0.5},
+    {"input": [1], "output": 0.625},
+    {"input": [25], "output": 0.625},
+    {"input": [26], "output": 0.625},
+    {"input": [200], "output": 0.796875},
+    {"input": [4799], "output": 0.9999949944},
+    {"input": [4800], "output": 1.0},
+    {"input": [1000000000], "output": 1.0}
+  ]
+}

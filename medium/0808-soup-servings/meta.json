@@ -1,0 +1,8 @@
+{
+  "id": 808,
+  "title": "Soup Servings",
+  "slug": "soup-servings",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming", "Probability and Statistics"],
+  "technique": "Probability DP in 25 ml units with a large-n cutoff"
+}

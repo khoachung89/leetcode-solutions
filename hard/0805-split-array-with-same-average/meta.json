@@ -1,0 +1,8 @@
+{
+  "id": 805,
+  "title": "Split Array With Same Average",
+  "slug": "split-array-with-same-average",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Dynamic Programming", "Bit Manipulation", "Meet in the Middle", "Bitmask"],
+  "technique": "Meet in the middle on shifted subset sums"
+}

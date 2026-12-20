@@ -1,0 +1,8 @@
+{
+  "id": 802,
+  "title": "Find Eventual Safe States",
+  "slug": "find-eventual-safe-states",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory", "Topological Sort", "Kosaraju's Algorithm", "Tarjan's SCC Algorithm"],
+  "technique": "Reverse-graph topological peeling (Kahn's algorithm)"
+}

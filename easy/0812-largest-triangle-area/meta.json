@@ -1,0 +1,8 @@
+{
+  "id": 812,
+  "title": "Largest Triangle Area",
+  "slug": "largest-triangle-area",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Geometry", "Polygons"],
+  "technique": "Brute force over triples with the shoelace formula"
+}

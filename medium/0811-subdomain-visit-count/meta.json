@@ -1,0 +1,8 @@
+{
+  "id": 811,
+  "title": "Subdomain Visit Count",
+  "slug": "subdomain-visit-count",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Counting"],
+  "technique": "Hash map counting over domain suffixes"
+}

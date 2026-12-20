@@ -1,0 +1,8 @@
+{
+  "id": 803,
+  "title": "Bricks Falling When Hit",
+  "slug": "bricks-falling-when-hit",
+  "difficulty": "Hard",
+  "tags": ["Array", "Union-Find", "Matrix"],
+  "technique": "Reverse the hits and union-find with a roof node"
+}

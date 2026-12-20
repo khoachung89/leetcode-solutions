@@ -1,0 +1,8 @@
+{
+  "id": 804,
+  "title": "Unique Morse Code Words",
+  "slug": "unique-morse-code-words",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Hash set of encoded strings"
+}

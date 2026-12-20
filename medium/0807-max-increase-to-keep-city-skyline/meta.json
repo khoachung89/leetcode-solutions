@@ -1,0 +1,8 @@
+{
+  "id": 807,
+  "title": "Max Increase to Keep City Skyline",
+  "slug": "max-increase-to-keep-city-skyline",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Matrix"],
+  "technique": "Row and column maxima"
+}

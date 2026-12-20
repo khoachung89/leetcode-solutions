@@ -1,0 +1,8 @@
+{
+  "id": 810,
+  "title": "Chalkboard XOR Game",
+  "slug": "chalkboard-xor-game",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Bit Manipulation", "Brainteaser", "Game Theory", "Zero-Sum Game", "Impartial Game"],
+  "technique": "Parity argument (game theory)"
+}

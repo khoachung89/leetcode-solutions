@@ -1,0 +1,12 @@
+{
+  "function": "expressiveWords",
+  "cases": [
+    {"input": ["heeellooo", ["hello", "hi", "helo"]], "output": 1},
+    {"input": ["zzzzzyyyyy", ["zzyy", "zy", "zyy"]], "output": 3},
+    {"input": ["abc", ["abc", "abcc", "ab"]], "output": 1},
+    {"input": ["aaa", ["a", "aa", "aaa", "aaaa"]], "output": 3},
+    {"input": ["aa", ["a", "aa"]], "output": 1},
+    {"input": ["heeelllooo", ["hello", "helo", "hlo", "heeelllooox"]], "output": 2},
+    {"input": ["dddiiiinnssssssoooo", ["dinnssoo", "ddinso", "ddiinnso", "ddiinnssoo", "ddiinso", "dinsoo", "ddiinsso", "dinssoo", "dinso"]], "output": 3}
+  ]
+}

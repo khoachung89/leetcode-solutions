@@ -1,0 +1,8 @@
+{
+  "id": 813,
+  "title": "Largest Sum of Averages",
+  "slug": "largest-sum-of-averages",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Interval-partition DP over suffixes with prefix sums"
+}
