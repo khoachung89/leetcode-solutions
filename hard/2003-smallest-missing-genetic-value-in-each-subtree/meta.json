@@ -1,0 +1,8 @@
+{
+  "id": 2003,
+  "title": "Smallest Missing Genetic Value in Each Subtree",
+  "slug": "smallest-missing-genetic-value-in-each-subtree",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Tree", "Depth-First Search", "Union-Find"],
+  "technique": "Walk up from the node holding 1, DFS new subtrees into a seen set"
+}

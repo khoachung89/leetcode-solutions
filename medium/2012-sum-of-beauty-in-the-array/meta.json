@@ -1,0 +1,8 @@
+{
+  "id": 2012,
+  "title": "Sum of Beauty in the Array",
+  "slug": "sum-of-beauty-in-the-array",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "Prefix maximum and suffix minimum arrays"
+}

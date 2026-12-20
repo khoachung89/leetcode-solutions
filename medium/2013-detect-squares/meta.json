@@ -1,0 +1,8 @@
+{
+  "id": 2013,
+  "title": "Detect Squares",
+  "slug": "detect-squares",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Design", "Counting", "Data Stream"],
+  "technique": "Point counts with diagonal enumeration"
+}
