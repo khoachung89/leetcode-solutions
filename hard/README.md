@@ -1,6 +1,6 @@
 # Hard problems
 
-224 solved. Back to the [main index](../README.md).
+244 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -228,3 +228,23 @@
 | 1388 | [Pizza With 3n Slices](1388-pizza-with-3n-slices/solution.md) | Hard | Array, Dynamic Programming, Greedy, Heap (Priority Queue) | Circular DP choosing non-adjacent slices |
 | 1392 | [Longest Happy Prefix](1392-longest-happy-prefix/solution.md) | Hard | String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm | KMP prefix function |
 | 1397 | [Find All Good Strings](1397-find-all-good-strings/solution.md) | Hard | String, Dynamic Programming, String Matching | Digit DP with a KMP automaton |
+| 1402 | [Reducing Dishes](1402-reducing-dishes/solution.md) | Hard | Array, Dynamic Programming, Greedy, Sorting | Sort descending, add dishes while the running suffix sum stays positive |
+| 1406 | [Stone Game III](1406-stone-game-iii/solution.md) | Hard | Array, Math, Dynamic Programming, Minimax, Game Theory, Zero-Sum Game | Suffix DP on score difference (minimax) |
+| 1411 | [Number of Ways to Paint N × 3 Grid](1411-number-of-ways-to-paint-n-3-grid/solution.md) | Hard | Dynamic Programming, Graph Coloring | Row-pattern DP with two classes (ABA and ABC) |
+| 1416 | [Restore The Array](1416-restore-the-array/solution.md) | Hard | String, Dynamic Programming | Suffix DP trying every next number of at most len(k) digits |
+| 1420 | [Build Array Where You Can Find The Maximum Exactly K Comparisons](1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons/solution.md) | Hard | Dynamic Programming, Prefix Sum | DP over (length, current max, cost) with a running prefix sum over smaller maxima |
+| 1425 | [Constrained Subsequence Sum](1425-constrained-subsequence-sum/solution.md) | Hard | Array, Dynamic Programming, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue | DP with a monotonic deque giving the best dp value in the last k positions |
+| 1434 | [Number of Ways to Wear Different Hats to Each Other](1434-number-of-ways-to-wear-different-hats-to-each-other/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Bitmask, Bipartite Graph, Matching (Graph), Perfect Matching | Bitmask DP over people, iterating over hats |
+| 1439 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](1439-find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/solution.md) | Hard | Array, Binary Search, Heap (Priority Queue), Matrix | Merge rows one by one, keeping only the k smallest partial sums |
+| 1444 | [Number of Ways of Cutting a Pizza](1444-number-of-ways-of-cutting-a-pizza/solution.md) | Hard | Array, Dynamic Programming, Memoization, Matrix, Prefix Sum | DP over remaining bottom-right piece with suffix apple counts |
+| 1449 | [Form Largest Integer With Digits That Add up to Target](1449-form-largest-integer-with-digits-that-add-up-to-target/solution.md) | Hard | Array, Dynamic Programming, Knapsack Problem, Complete Knapsack | Complete knapsack for max digit count, then greedy rebuild |
+| 1453 | [Maximum Number of Darts Inside of a Circular Dartboard](1453-maximum-number-of-darts-inside-of-a-circular-dartboard/solution.md) | Hard | Array, Math, Geometry | Candidate circles through pairs of points |
+| 1458 | [Max Dot Product of Two Subsequences](1458-max-dot-product-of-two-subsequences/solution.md) | Hard | Array, Dynamic Programming, Longest Common Subsequence | LCS-style 2D DP with rolling rows |
+| 1463 | [Cherry Pickup II](1463-cherry-pickup-ii/solution.md) | Hard | Array, Dynamic Programming, Matrix | Row-by-row DP over both robots' columns |
+| 1467 | [Probability of a Two Boxes Having The Same Number of Distinct Balls](1467-probability-of-a-two-boxes-having-the-same-number-of-distinct-balls/solution.md) | Hard | Array, Math, Dynamic Programming, Backtracking, Combinatorics, Probability and Statistics | Counting DP over colours with binomial weights |
+| 1473 | [Paint House III](1473-paint-house-iii/solution.md) | Hard | Array, Dynamic Programming | DP over (house, colour, neighbourhoods) with best/second-best |
+| 1478 | [Allocate Mailboxes](1478-allocate-mailboxes/solution.md) | Hard | Array, Math, Dynamic Programming, Sorting | Interval DP with median cost per group |
+| 1483 | [Kth Ancestor of a Tree Node](1483-kth-ancestor-of-a-tree-node/solution.md) | Hard | Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Design, Binary Lifting | Binary lifting (jump pointers by powers of two) |
+| 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](1489-find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/solution.md) | Hard | Union-Find, Graph Theory, Sorting, Minimum Spanning Tree, Strongly Connected Component, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm | Kruskal rerun per edge with that edge removed, then forced |
+| 1494 | [Parallel Courses II](1494-parallel-courses-ii/solution.md) | Hard | Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask, Directed Acyclic Graph | Bitmask DP over finished courses, taking all ready courses or a k-subset of them |
+| 1499 | [Max Value of Equation](1499-max-value-of-equation/solution.md) | Hard | Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue | Monotonic deque of y - x over a window of width k |

@@ -150,6 +150,8 @@ flowchart TD
 | 1373 | [Maximum Sum BST in Binary Tree](#p1373) | Khó | Post-order DP returning (is BST, min, max, sum) per subtree |
 | 1379 | [Find a Corresponding Node of a Binary Tree in a Clone of That Tree](#p1379) | Dễ | Lockstep DFS over both trees, matching target by identity |
 | 1382 | [Balance a Binary Search Tree](#p1382) | Trung bình | In-order to a sorted list, then rebuild from the middle out |
+| 1448 | [Count Good Nodes in Binary Tree](#p1448) | Trung bình | DFS passing down the path maximum |
+| 1457 | [Pseudo-Palindromic Paths in a Binary Tree](#p1457) | Trung bình | DFS carrying a parity bitmask |
 
 ---
 
@@ -2500,12 +2502,12 @@ Mỗi bước đi xuống một tầng, và mỗi bước tốn O(log n) để �
 
 ### Bài liên quan (cùng tag)
 
+- [1457. Pseudo-Palindromic Paths in a Binary Tree](#p1457) (Binary Tree, Bit Manipulation, Tree)
+- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Binary Search, Bit Manipulation, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Tree)
 - [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Tree, Tree)
-- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Tree)
-- [100. Same Tree](#p0100) (Binary Tree, Tree)
 
 ---
 
@@ -2856,7 +2858,7 @@ Với cách đệ quy, cây con gốc `2` nhận "có 7" từ trái và "có 4" 
 - [235. Lowest Common Ancestor of a Binary Search Tree](#p0235): phiên bản BST, có thể đi thẳng một đường.
 - [1650. Lowest Common Ancestor of a Binary Tree III](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/): nút có sẵn con trỏ cha, đúng là bài hai danh sách gặp nhau.
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123): LCA của cả một nhóm nút, cần kết hợp độ sâu khi đệ quy.
-- [1483. Kth Ancestor of a Tree Node](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/): nhập môn nhảy nhị phân, nền tảng cho LCA nhiều truy vấn.
+- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483): nhập môn nhảy nhị phân, nền tảng cho LCA nhiều truy vấn.
 
 ### Bài liên quan (cùng tag)
 
@@ -7550,7 +7552,7 @@ Tổng các lá: 4 + 5 + 6 + 7 = 22. Không cần lưu chuỗi `100`, `101`, ...
 
 - [129. Sum Root to Leaf Numbers](#p0129): cùng mẫu với cơ số 10.
 - [113. Path Sum II](#p0113): thay vì một con số, mang theo cả đường đi để liệt kê các đường có tổng cho trước.
-- [1457. Pseudo-Palindromic Paths in a Binary Tree](https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/): trạng thái mang xuống là mặt nạ bit chẵn lẻ của các chữ số.
+- [1457. Pseudo-Palindromic Paths in a Binary Tree](#p1457): trạng thái mang xuống là mặt nạ bit chẵn lẻ của các chữ số.
 - [257. Binary Tree Paths](#p0257): dựng chuỗi đường đi từ gốc đến lá.
 
 ### Bài liên quan (cùng tag)
@@ -9214,3 +9216,175 @@ Tại nút 2: cây con trái cao 1, cây con phải cao 2, chênh 1, hợp lệ.
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
 - [230. Kth Smallest Element in a BST](#p0230) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p1448"></a>1448. Count Good Nodes in Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1448-count-good-nodes-in-binary-tree/)
+
+### Bài toán hỏi gì
+
+Một nút của cây nhị phân gọi là "tốt" nếu trên đường đi từ gốc xuống nó không có nút nào mang giá trị lớn hơn nó. Đếm số nút tốt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, đi lại từ gốc xuống để tìm giá trị lớn nhất trên đường: O(n · h), tệ tới O(n²) với cây dạng chuỗi.
+- **Câu hỏi đúng:** để biết một nút có tốt không, ta cần **toàn bộ** đường đi hay chỉ cần **một con số**? Chỉ cần giá trị lớn nhất của các tổ tiên.
+- Con số đó dễ truyền xuống: con của nút `v` nhận `max(max của tổ tiên v, v.val)`. Đây là mẫu **truyền thông tin từ trên xuống** trong DFS, giống như truyền khoảng `(lo, hi)` khi kiểm tra cây BST.
+- Gốc luôn tốt vì không có tổ tiên (max ban đầu là âm vô cùng). Dấu so sánh là `>=`: giá trị **bằng** max vẫn là nút tốt.
+- Dùng ngăn xếp tường minh chứa cặp `(nút, max tổ tiên)` để tránh tràn ngăn xếp đệ quy trên cây rất sâu.
+
+### Kiến thức cần có trước
+
+- Duyệt cây nhị phân bằng DFS (đệ quy hoặc ngăn xếp).
+- Mẫu truyền tham số xuống cây như trong [98. Validate Binary Search Tree](#p0098) hoặc [112. Path Sum](#p0112).
+
+### Ý tưởng và sơ đồ
+
+Cây `[3, 1, 4, 3, null, 1, 5]`, mỗi nút ghi kèm max của tổ tiên:
+
+```mermaid
+flowchart TD
+    R["3 (max -∞): tốt"] --> L["1 (max 3): không"]
+    R --> Ri["4 (max 3): tốt"]
+    L --> LL["3 (max 3): tốt"]
+    Ri --> RL["1 (max 4): không"]
+    Ri --> RR["5 (max 4): tốt"]
+```
+
+Có 4 nút tốt. Chú ý nút `3` ở tầng dưới cùng vẫn tốt vì bằng max chứ không nhỏ hơn.
+
+Xử lý một phần tử lấy ra khỏi ngăn xếp:
+
+```mermaid
+flowchart TD
+    P["Lấy (node, best)"] --> Q{"node.val >= best?"}
+    Q -- "Có" --> G["Đếm thêm 1<br/>best = node.val"]
+    Q -- "Không" --> N["Giữ nguyên best"]
+    G --> C["Đẩy các con với best"]
+    N --> C
+```
+
+### Các bước giải
+
+1. Đẩy `(root, -∞)` vào ngăn xếp.
+2. Lấy ra `(node, best)`; nếu `node.val >= best` thì tăng bộ đếm và đặt `best = node.val`.
+3. Đẩy các con khác rỗng kèm `best`.
+4. Lặp đến khi ngăn xếp rỗng; trả về bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút xét một lần.
+- **Bộ nhớ:** O(h) đến O(n) cho ngăn xếp, với `h` là chiều cao cây.
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện của một nút phụ thuộc vào **đường đi từ gốc**, hãy nén đường đi thành một (vài) con số và truyền xuống.
+- Phân biệt thông tin **từ trên xuống** (tham số truyền cho con) và **từ dưới lên** (giá trị trả về từ con).
+- Cẩn thận với dấu bằng: đề tính nút bằng max là tốt.
+
+### Bài nâng cao gợi ý
+
+- [98. Validate Binary Search Tree](#p0098): truyền khoảng giá trị hợp lệ xuống cây.
+- [129. Sum Root to Leaf Numbers](#p0129): truyền giá trị số đang ghép xuống từng nhánh.
+- [1026. Maximum Difference Between Node and Ancestor](#p1026): truyền cả min và max của tổ tiên.
+- [112. Path Sum](#p0112): truyền tổng còn thiếu xuống tới lá.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p1457"></a>1457. Pseudo-Palindromic Paths in a Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1457-pseudo-palindromic-paths-in-a-binary-tree/)
+
+### Bài toán hỏi gì
+
+Mỗi nút của một cây nhị phân chứa một chữ số từ 1 đến 9. Đếm số đường đi từ gốc tới lá mà các chữ số trên đường đi đó **có thể sắp xếp lại** thành một dãy đối xứng (palindrome).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi đường đi gốc-lá, thu thập danh sách chữ số, thử mọi hoán vị xem có đối xứng không. Số hoán vị bùng nổ theo giai thừa, hoàn toàn không khả thi.
+- **Câu hỏi đúng:** khi nào một tập ký tự sắp xếp được thành palindrome? Khi **nhiều nhất một ký tự xuất hiện số lẻ lần** (ký tự đó đứng giữa, các ký tự còn lại chia đều hai bên). Thứ tự không quan trọng, ta chỉ cần **số lần xuất hiện**, mà thật ra chỉ cần **tính chẵn lẻ** của số lần đó.
+- Có 9 chữ số, nên tính chẵn lẻ của cả đường đi gói gọn trong **9 bit** của một số nguyên `mask`. Bước qua chữ số `d` thì đảo bit `d`: `mask ^= 1 << d`. Phép XOR tự xử lý chẵn lẻ: gặp lần hai thì bit về 0.
+- Tại lá, "nhiều nhất một bit bằng 1" kiểm tra bằng mẹo kinh điển `mask & (mask − 1) == 0` (phép này xóa bit 1 thấp nhất; nếu kết quả bằng 0 thì ban đầu có không quá một bit).
+- **DFS mang theo trạng thái:** mỗi nút con nhận một bản sao của `mask` (số nguyên được truyền theo giá trị), nên không cần bước "hoàn tác" khi quay lui.
+- **Cây có thể rất sâu** (tới 10⁵ nút thành một chuỗi): đệ quy dễ tràn ngăn xếp trong Python hoặc JS, nên dùng DFS lặp với ngăn xếp tự quản lý.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo chiều sâu từ gốc tới lá, như [112. Path Sum](#p0112) và [129. Sum Root to Leaf Numbers](#p0129).
+- Phép XOR và dịch bit; mẹo `x & (x − 1)`.
+- Điều kiện để hoán vị của một chuỗi là palindrome.
+
+### Ý tưởng và sơ đồ
+
+Cây `[2, 3, 1, 3, 1, null, 1]`, theo dõi `mask` (viết các chữ số có số lần lẻ):
+
+```mermaid
+flowchart TD
+    R["2<br/>lẻ: {2}"] --> A["3<br/>lẻ: {2, 3}"]
+    R --> B["1<br/>lẻ: {1, 2}"]
+    A --> C["3<br/>lẻ: {2}"]
+    A --> D["1<br/>lẻ: {1, 2, 3}"]
+    B --> E["1<br/>lẻ: {2}"]
+    C --> C1(["Lá: 1 lẻ → tính"])
+    D --> D1(["Lá: 3 lẻ → bỏ"])
+    E --> E1(["Lá: 1 lẻ → tính"])
+```
+
+Kết quả là 2. Quyết định tại mỗi nút:
+
+```mermaid
+flowchart TD
+    P["Lấy (node, mask) từ ngăn xếp"] --> X["mask = mask XOR (1 << node.val)"]
+    X --> L{"node là lá?"}
+    L -- "Có" --> Q{"mask & (mask − 1) == 0?"}
+    Q -- "Có" --> CNT["count += 1"]
+    Q -- "Không" --> SKIP["Bỏ qua"]
+    L -- "Không" --> PUSH["Đẩy các con (nếu có)<br/>cùng mask mới"]
+```
+
+### Các bước giải
+
+1. Nếu cây rỗng, trả về 0. Đẩy `(root, 0)` vào ngăn xếp.
+2. Lấy `(node, mask)` ra, cập nhật `mask ^= 1 << node.val`.
+3. Nếu `node` là lá: tăng `count` khi `mask & (mask − 1) == 0`.
+4. Nếu không: đẩy con trái và con phải (nếu tồn tại) cùng `mask` mới.
+5. Khi ngăn xếp rỗng, trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được thăm một lần với O(1) công việc.
+- **Bộ nhớ:** O(h) cho ngăn xếp, `h` là chiều cao cây (tệ nhất O(n)).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"mặt nạ chẵn lẻ"**: khi chỉ cần biết mỗi loại xuất hiện chẵn hay lẻ lần, gói tất cả vào các bit và cập nhật bằng XOR.
+- Mẹo `x & (x − 1) == 0` kiểm tra "không quá một bit bằng 1" (cũng là cách kiểm tra lũy thừa của 2 khi `x > 0`).
+- Trạng thái kiểu số nguyên truyền theo giá trị nên DFS không cần hoàn tác; với trạng thái kiểu mảng thì phải hoàn tác khi quay lui.
+- Chỉ kiểm tra điều kiện tại **lá** (nút không có con nào), không phải tại nút chỉ thiếu một con.
+
+### Bài nâng cao gợi ý
+
+- [112. Path Sum](#p0112): đường đi gốc-lá với trạng thái là tổng, nền tảng của bài này.
+- [129. Sum Root to Leaf Numbers](#p0129): DFS mang theo một giá trị tích lũy dọc đường đi.
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371): mặt nạ chẵn lẻ trên chuỗi, kết hợp bảng băm lưu vị trí đầu tiên của mỗi mặt nạ.
+- [1915. Number of Wonderful Substrings](https://leetcode.com/problems/number-of-wonderful-substrings/): đếm chuỗi con có nhiều nhất một ký tự lẻ lần, đúng điều kiện của bài này nhưng trên chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)

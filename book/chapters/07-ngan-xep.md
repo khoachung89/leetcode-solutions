@@ -78,6 +78,8 @@ flowchart TD
 | 1209 | [Remove All Adjacent Duplicates in String II](#p1209) | Trung bình | Stack of (character, run length) pairs |
 | 1249 | [Minimum Remove to Make Valid Parentheses](#p1249) | Trung bình | Stack of open-bracket indexes, drop unmatched brackets |
 | 1381 | [Design a Stack With Increment Operation](#p1381) | Trung bình | Lazy increments on an array stack |
+| 1441 | [Build an Array With Stack Operations](#p1441) | Trung bình | Simulation: push every number up to the last target, pop the unwanted ones |
+| 1475 | [Final Prices With a Special Discount in a Shop](#p1475) | Dễ | Monotonic stack of indexes waiting for a discount |
 
 ---
 
@@ -1722,10 +1724,10 @@ flowchart TD
 
 - [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
+- [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
 
 ---
 
@@ -1805,10 +1807,10 @@ flowchart TD
 
 - [682. Baseball Game](#p0682) (Array, Simulation, Stack)
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
+- [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
 
 ---
 
@@ -2213,12 +2215,12 @@ Nhờ "nuốt" ngày cũ, phần tử `(85, 6)` đại diện cho 6 ngày cùng 
 
 ### Bài liên quan (cùng tag)
 
+- [1472. Design Browser History](15-thiet-ke-cau-truc-du-lieu.md#p1472) (Data Stream, Design, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Monotonic Stack, Stack)
 - [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173) (Design, Stack)
-- [225. Implement Stack using Queues](15-thiet-ke-cau-truc-du-lieu.md#p0225) (Design, Stack)
 
 ---
 
@@ -2453,7 +2455,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1441. Build an Array With Stack Operations](https://leetcode.com/problems/build-an-array-with-stack-operations/): sinh ra chuỗi thao tác đẩy/lấy để đạt một mảng mục tiêu.
+- [1441. Build an Array With Stack Operations](#p1441): sinh ra chuỗi thao tác đẩy/lấy để đạt một mảng mục tiêu.
 - [331. Verify Preorder Serialization of a Binary Tree](04-xu-ly-chuoi.md#p0331): kiểm tra tính hợp lệ của một chuỗi bằng cách đếm "chỗ trống" như mô phỏng ngăn xếp.
 - [232. Implement Queue using Stacks](15-thiet-ke-cau-truc-du-lieu.md#p0232): hiểu sâu hơn hành vi LIFO khi ghép hai ngăn xếp.
 
@@ -2461,10 +2463,10 @@ flowchart TD
 
 - [682. Baseball Game](#p0682) (Array, Simulation, Stack)
 - [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
+- [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
 
 ---
 
@@ -3546,9 +3548,171 @@ stateDiagram-v2
 
 ### Bài liên quan (cùng tag)
 
+- [1472. Design Browser History](15-thiet-ke-cau-truc-du-lieu.md#p1472) (Array, Design, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Stack)
 - [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
 - [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155) (Design, Stack)
-- [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173) (Design, Stack)
+
+---
+
+## <a id="p1441"></a>1441. Build an Array With Stack Operations
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/build-an-array-with-stack-operations/) · [Lời giải 4 ngôn ngữ](../../medium/1441-build-an-array-with-stack-operations/)
+
+### Bài toán hỏi gì
+
+Các số 1, 2, 3, … lần lượt đến theo thứ tự; mỗi số đến chỉ có thể được đẩy vào ngăn xếp, và ta có thể lấy phần tử trên cùng ra. Cho một dãy đích tăng ngặt, hãy liệt kê chuỗi thao tác "Push"/"Pop" để ngăn xếp chứa đúng dãy đích, và dừng ngay khi đạt được.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: không cần tìm kiếm hay tối ưu, chỉ cần hiểu đúng luật chơi và làm theo.
+- **Luật quan trọng:** dòng số chỉ đi tới, không quay lại. Muốn "đi qua" một số, cách duy nhất là đẩy nó vào ngăn xếp.
+- **Hệ quả:** với mỗi số `cur` đến:
+  - nếu `cur` thuộc dãy đích: đẩy vào và giữ lại;
+  - nếu không: vẫn phải đẩy vào, rồi **lấy ra ngay**, để nó không nằm đè dưới các số cần giữ về sau.
+- Vì dãy đích tăng ngặt, ta xử lý các giá trị đích theo thứ tự: trước mỗi giá trị `t`, mọi số từ `cur` đến `t − 1` đều là "rác" và cần cặp Push, Pop.
+- Dừng khi đã đẩy giá trị đích cuối cùng; tham số `n` chỉ là giới hạn trên và không cần đi tới.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: đẩy vào, lấy ra phần tử trên cùng, như [20. Valid Parentheses](#p0020).
+- Mô phỏng quá trình theo từng bước với một con trỏ.
+
+### Ý tưởng và sơ đồ
+
+Với `target = [2, 4]`:
+
+```mermaid
+flowchart LR
+    A["cur = 1, không cần<br/>Push, Pop"] --> B["cur = 2, cần<br/>Push<br/>ngăn xếp: [2]"]
+    B --> C["cur = 3, không cần<br/>Push, Pop"]
+    C --> D["cur = 4, cần<br/>Push<br/>ngăn xếp: [2, 4]"]
+    D --> R(["Dừng: đã đủ dãy đích"])
+```
+
+Logic cho mỗi giá trị đích:
+
+```mermaid
+flowchart TD
+    S["Lấy giá trị đích t tiếp theo"] --> Q{"cur < t?"}
+    Q -- "Có" --> J["Ghi Push, Pop<br/>cur tăng 1"] --> Q
+    Q -- "Không" --> K["Ghi Push<br/>cur tăng 1"] --> S
+```
+
+### Các bước giải
+
+1. Khởi tạo `cur = 1` và danh sách thao tác rỗng.
+2. Với mỗi `t` trong dãy đích: trong khi `cur < t`, thêm "Push", "Pop" và tăng `cur`; sau đó thêm "Push" và tăng `cur`.
+3. Trả về danh sách thao tác.
+
+### Độ phức tạp
+
+- **Thời gian:** O(t_max), với t_max là giá trị đích cuối cùng; mỗi số tới đó sinh một hoặc hai thao tác.
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- Với bài mô phỏng, hãy viết rõ **luật chơi** trước (cái gì được làm, cái gì bắt buộc), lời giải thường tự hiện ra.
+- Không cần dựng ngăn xếp thật khi chỉ cần ghi lại thao tác; chỉ cần một biến `cur`.
+- Chú ý điều kiện dừng sớm: đừng sinh thêm thao tác sau khi đã đạt dãy đích.
+
+### Bài nâng cao gợi ý
+
+- [946. Validate Stack Sequences](#p0946): kiểm tra một dãy lấy ra có hợp lệ với một dãy đẩy vào không, cũng mô phỏng ngăn xếp.
+- [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155): thiết kế ngăn xếp trả về phần tử nhỏ nhất trong O(1).
+- [1381. Design a Stack With Increment Operation](#p1381): mô phỏng ngăn xếp có thêm thao tác cộng vào k phần tử đáy.
+
+### Bài liên quan (cùng tag)
+
+- [682. Baseball Game](#p0682) (Array, Simulation, Stack)
+- [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
+- [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+
+---
+
+## <a id="p1475"></a>1475. Final Prices With a Special Discount in a Shop
+
+**Độ khó:** Dễ · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/) · [Lời giải 4 ngôn ngữ](../../easy/1475-final-prices-with-a-special-discount-in-a-shop/)
+
+### Bài toán hỏi gì
+
+Mỗi món hàng có một giá. Món thứ `i` được giảm đúng bằng giá của món **gần nhất bên phải** có giá không lớn hơn nó; nếu không có món nào như vậy thì giữ nguyên giá. Trả về mảng giá sau khi giảm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi món, quét sang phải cho tới khi gặp giá `≤` giá của nó. Hai vòng lặp lồng nhau, O(n²). Với giới hạn nhỏ của bài thì vẫn chạy được, nhưng đây là cơ hội tốt để học một mẫu quan trọng.
+- **Nhận ra dạng bài:** "phần tử gần nhất bên phải thỏa điều kiện so sánh" chính là họ bài **next smaller / next greater element**. Dấu hiệu nhận biết: câu trả lời của mỗi vị trí là *phần tử đầu tiên* về một phía vượt qua (hoặc thấp hơn) nó.
+- **Đảo góc nhìn:** thay vì mỗi món đi *tìm* người giảm giá cho mình, hãy để mỗi món mới *đến* và hỏi: "những món nào đang chờ mà mình có thể giảm cho?". Các món đang chờ được giữ trong một **ngăn xếp**.
+- Vì sao ngăn xếp luôn tăng dần từ đáy lên đỉnh? Nếu một món mới có giá `p`, mọi món đang chờ có giá `≥ p` đều được giải quyết ngay và bị lấy ra. Món còn lại trên đỉnh chắc chắn có giá `< p`, rồi `p` được đẩy vào. Nhờ vậy, chỉ cần so với **đỉnh** là đủ: nếu đỉnh không được giảm thì các món bên dưới (rẻ hơn nữa) cũng không.
+- Mỗi chỉ số vào ngăn xếp một lần, ra một lần, nên tổng chi phí là O(n).
+
+### Kiến thức cần có trước
+
+- Ngăn xếp (stack): đẩy vào, lấy ra ở đỉnh, O(1).
+- Ý tưởng duyệt một lần và "giải quyết muộn" các phần tử đang chờ.
+- Bài mở đầu về ngăn xếp: [20. Valid Parentheses](#p0020).
+
+### Ý tưởng và sơ đồ
+
+Với `prices = [8, 4, 6, 2, 3]`, ngăn xếp lưu **chỉ số** của các món chưa tìm được người giảm giá:
+
+```mermaid
+flowchart LR
+    A["j=0, p=8<br/>stack: [0]"] --> B["j=1, p=4<br/>8 ≥ 4: món 0 = 8-4 = 4<br/>stack: [1]"]
+    B --> C["j=2, p=6<br/>4 < 6: dừng<br/>stack: [1, 2]"]
+    C --> D["j=3, p=2<br/>6 ≥ 2: món 2 = 4<br/>4 ≥ 2: món 1 = 2<br/>stack: [3]"]
+    D --> E["j=4, p=3<br/>2 < 3: dừng<br/>stack: [3, 4]"]
+    E --> R(["Kết quả: [4, 2, 4, 2, 3]"])
+```
+
+Hai món còn lại trong ngăn xếp (chỉ số 3 và 4) không có ai bên phải rẻ hơn hoặc bằng, nên giữ nguyên giá.
+
+Quy tắc xử lý mỗi món mới:
+
+```mermaid
+flowchart TD
+    N["Món mới j, giá p"] --> Q{"Ngăn xếp khác rỗng<br/>và giá ở đỉnh ≥ p?"}
+    Q -- "Có" --> P["Lấy đỉnh i ra<br/>ans[i] -= p"] --> Q
+    Q -- "Không" --> PUSH["Đẩy j vào ngăn xếp"] --> NEXT["Sang món tiếp theo"]
+```
+
+### Các bước giải
+
+1. Sao chép `prices` sang `ans`; tạo ngăn xếp rỗng chứa chỉ số.
+2. Duyệt `j` từ trái sang phải với giá `p = prices[j]`.
+3. Trong khi đỉnh ngăn xếp có giá `≥ p`: lấy chỉ số `i` ra và trừ `ans[i]` đi `p`.
+4. Đẩy `j` vào ngăn xếp.
+5. Trả về `ans` (các món còn trong ngăn xếp giữ nguyên giá).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số được đẩy và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp trong trường hợp giá tăng dần.
+
+### Sau bài này bạn nên biết
+
+- **Ngăn xếp đơn điệu** là công cụ chuẩn cho câu hỏi "phần tử gần nhất bên trái/phải lớn hơn/nhỏ hơn".
+- Chọn đúng dấu so sánh: ở đây là `≥` (giá *bằng* cũng được tính), nên ngăn xếp giữ thứ tự **tăng chặt**. Đổi `≥` thành `>` sẽ cho đáp án sai với các giá trùng nhau như `[5, 5, 5]`.
+- Lưu **chỉ số** chứ không lưu giá trị, để còn biết cần ghi kết quả vào đâu.
+- Phân tích khấu hao (amortized): vòng `while` bên trong trông như lồng nhau nhưng tổng số lần chạy chỉ là O(n).
+
+### Bài nâng cao gợi ý
+
+- [496. Next Greater Element I](#p0496): cùng mẫu, tìm phần tử lớn hơn tiếp theo kết hợp bảng băm.
+- [739. Daily Temperatures](#p0739): thay vì giá trị, trả về khoảng cách tới ngày ấm hơn; ngăn xếp đơn điệu giảm.
+- [901. Online Stock Span](#p0901): phiên bản trực tuyến, nhìn sang trái thay vì sang phải.
+- [84. Largest Rectangle in Histogram](#p0084): ứng dụng kinh điển, dùng cả "nhỏ hơn bên trái" và "nhỏ hơn bên phải" để tính diện tích lớn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)

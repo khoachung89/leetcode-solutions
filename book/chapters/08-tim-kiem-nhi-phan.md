@@ -74,6 +74,8 @@ flowchart TD
 | 1300 | [Sum of Mutated Array Closest to Target](#p1300) | Trung bình | Sort, then solve for the cap on the right segment |
 | 1351 | [Count Negative Numbers in a Sorted Matrix](#p1351) | Dễ | Staircase walk from the bottom-left corner |
 | 1385 | [Find the Distance Value Between Two Arrays](#p1385) | Dễ | Sorting and binary search |
+| 1439 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](#p1439) | Khó | Merge rows one by one, keeping only the k smallest partial sums |
+| 1482 | [Minimum Number of Days to Make m Bouquets](#p1482) | Trung bình | Binary search on the answer (day) |
 
 ---
 
@@ -1341,7 +1343,7 @@ flowchart LR
 - [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [1268. Search Suggestions System](16-cay-tien-to-trie.md#p1268) (Array, Binary Search, Heap (Priority Queue), Sorting)
-- [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
+- [1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows](#p1439) (Array, Binary Search, Heap (Priority Queue), Matrix)
 
 ---
 
@@ -1415,7 +1417,7 @@ flowchart LR
 
 - [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên tốc độ, cùng khung hàm kiểm tra.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): gần như cùng bài với cách kể khác.
-- [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/): tìm kiếm nhị phân trên thời gian, hàm kiểm tra đếm nhóm liên tiếp.
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm kiếm nhị phân trên thời gian, hàm kiểm tra đếm nhóm liên tiếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -2153,7 +2155,7 @@ flowchart TD
 
 - [1011. Capacity To Ship Packages Within D Days](#p1011): cùng khung, kiểm tra bằng cách chia mảng thành các đoạn liên tiếp.
 - [410. Split Array Largest Sum](#p0410): bản khó hơn của cùng ý tưởng.
-- [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/): tìm nhị phân trên số ngày, kiểm tra bằng đếm đoạn liên tiếp.
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm nhị phân trên số ngày, kiểm tra bằng đếm đoạn liên tiếp.
 - [69. Sqrt(x)](#p0069): bài nhập môn của tìm kiếm nhị phân trên đáp án.
 
 ### Bài liên quan (cùng tag)
@@ -2478,7 +2480,7 @@ flowchart TD
 
 - [875. Koko Eating Bananas](#p0875): cùng khuôn "tìm tốc độ nhỏ nhất", hàm kiểm tra là tổng các phép chia làm tròn lên.
 - [410. Split Array Largest Sum](#p0410): gần như cùng bài nhưng phát biểu dưới dạng chia mảng thành k đoạn; có thêm lời giải DP để so sánh.
-- [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/): tìm nhị phân trên số ngày, hàm kiểm tra đếm các đoạn hoa liên tiếp.
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm nhị phân trên số ngày, hàm kiểm tra đếm các đoạn hoa liên tiếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -2732,7 +2734,7 @@ flowchart TD
 
 - [875. Koko Eating Bananas](#p0875): gần như cùng bài, tìm tốc độ ăn nhỏ nhất với cùng phép làm tròn lên.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): hàm kiểm tra là mô phỏng tham lam thay vì một tổng.
-- [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/): tìm nhị phân trên số ngày, kiểm tra bằng đếm đoạn liên tiếp.
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm nhị phân trên số ngày, kiểm tra bằng đếm đoạn liên tiếp.
 - [410. Split Array Largest Sum](#p0410): bài khó hơn cùng khuôn mẫu, cực tiểu hóa giá trị lớn nhất.
 
 ### Bài liên quan (cùng tag)
@@ -3008,3 +3010,161 @@ flowchart LR
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Sorting, Two Pointers)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p1439"></a>1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/) · [Lời giải 4 ngôn ngữ](../../hard/1439-find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận mà mỗi hàng đã sắp xếp tăng dần. Từ mỗi hàng chọn đúng một phần tử và cộng lại; trong tất cả các cách chọn, tìm tổng nhỏ thứ `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi cách chọn: n^m tổng (tới 40^40), không thể.
+- **Thu hẹp câu hỏi:** ta chỉ cần `k` tổng nhỏ nhất, với `k ≤ 200`. Có cách nào chỉ giữ một lượng nhỏ thông tin mà vẫn đủ?
+- **Thêm từng hàng một.** Gọi `S` là danh sách tổng một phần sau khi đã chọn ở `i` hàng đầu. Khi thêm hàng tiếp theo, mỗi tổng mới là `s + x` với `s` trong `S` và `x` trong hàng mới.
+- **Quan sát then chốt:** một tổng một phần không nằm trong top-`k` của `S` thì **không bao giờ** đóng góp vào top-`k` cuối cùng. Lý do: có ít nhất `k` tổng một phần nhỏ hơn hoặc bằng nó; mỗi tổng đó cộng **cùng** các lựa chọn ở các hàng sau sẽ cho `k` tổng đầy đủ không lớn hơn. Vậy sau mỗi hàng, chỉ cần giữ `k` tổng nhỏ nhất.
+- Mỗi lần gộp: tối đa `k · n = 200 · 40 = 8000` ứng viên, sắp xếp rồi cắt lấy `k`. Làm 40 lần, rất nhanh.
+- **Các cách khác:** gộp hai danh sách đã sắp xếp bằng heap (như [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373)) để tránh sinh đủ `k · n` ứng viên; hoặc **tìm kiếm nhị phân trên đáp án**, đếm số cách chọn có tổng ≤ `mid` bằng DFS có cắt tỉa. Cách "sinh, sắp xếp, cắt" là đơn giản nhất và đủ nhanh.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và cắt mảng.
+- Lập luận "chỉ giữ top-k" (cắt tỉa trạng thái không bao giờ dẫn tới đáp án).
+- (Cho cách khác) Heap ưu tiên, tìm kiếm nhị phân trên đáp án.
+
+### Ý tưởng và sơ đồ
+
+Với `mat = [[1, 3, 11], [2, 4, 6]]`, `k = 5`:
+
+```mermaid
+flowchart TD
+    S["sums = [0]"] --> R1["Hàng 1: [1, 3, 11]<br/>sums = [1, 3, 11]"]
+    R1 --> R2["Hàng 2: [2, 4, 6]<br/>ứng viên: 3, 5, 7, 5, 7, 9, 13, 15, 17<br/>sắp xếp: 3, 5, 5, 7, 7, 9, 13, 15, 17<br/>giữ 5 đầu: 3, 5, 5, 7, 7"]
+    R2 --> A(["Tổng nhỏ thứ 5 = 7"])
+```
+
+Vì sao được phép cắt về `k` sau mỗi hàng:
+
+```mermaid
+flowchart LR
+    T["Tổng một phần t<br/>đứng sau k tổng khác"] --> C["k tổng nhỏ hơn đó<br/>cùng nối thêm các lựa chọn sau"]
+    C --> D["Tạo ra k tổng đầy đủ<br/>không lớn hơn tổng xây từ t"]
+    D --> E(["t không thể vào top-k cuối<br/>nên bỏ t an toàn"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `sums = [0]`.
+2. Với mỗi hàng: sinh mọi `s + x` (`s` trong `sums`, `x` trong hàng), sắp xếp, giữ `k` phần tử đầu.
+3. Trả về `sums[k − 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · k·n · log(k·n)), khoảng 40 · 8000 · 13 phép tính ở giới hạn.
+- **Bộ nhớ:** O(k · n) cho ứng viên của một hàng.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ cần top-`k` của một phép "tổ hợp nhiều tầng", hãy **cắt về `k` sau mỗi tầng**; chứng minh bằng lập luận "có `k` phương án tốt hơn đi cùng một đuôi".
+- Hai danh sách đã sắp xếp, tìm `k` tổng cặp nhỏ nhất là bài con kinh điển; bài này lặp lại nó `m − 1` lần.
+- Tìm kiếm nhị phân trên đáp án + đếm là lựa chọn khi `k` lớn nhưng giá trị nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373): bài con hai hàng, dùng heap để không phải sinh mọi cặp.
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378): phần tử nhỏ thứ k trong ma trận sắp xếp, dùng heap hoặc tìm kiếm nhị phân trên giá trị.
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): gộp k danh sách đã sắp xếp bằng heap, nền tảng của mọi bài "gộp có thứ tự".
+- [719. Find K-th Smallest Pair Distance](02-hai-con-tro.md#p0719): tìm kiếm nhị phân trên đáp án kết hợp đếm bằng hai con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue), Matrix)
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Binary Search, Heap (Priority Queue), Matrix)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
+- [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix)
+
+---
+
+## <a id="p1482"></a>1482. Minimum Number of Days to Make m Bouquets
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/) · [Lời giải 4 ngôn ngữ](../../medium/1482-minimum-number-of-days-to-make-m-bouquets/)
+
+### Bài toán hỏi gì
+
+Mỗi bông hoa trong một hàng nở vào một ngày cho trước. Một bó hoa cần `k` bông **liền kề** đã nở, mỗi bông chỉ dùng một lần. Tìm ngày sớm nhất có thể làm được `m` bó, hoặc -1 nếu không bao giờ làm được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng ngày từ nhỏ đến lớn, mỗi ngày quét cả hàng để đếm số bó. Số ngày có thể tới 10⁹, quá chậm. Chỉ thử các ngày nở khác nhau thì vẫn O(n²).
+- **Câu hỏi đúng:** nếu ngày `d` làm được `m` bó thì ngày `d + 1` thì sao? Hoa đã nở không tàn lại, nên chắc chắn vẫn làm được. Tính chất **đơn điệu** này biến bài toán "tìm ngày nhỏ nhất thỏa mãn" thành **tìm kiếm nhị phân trên đáp án**.
+- **Hàm kiểm tra cho một ngày cố định:** quét trái sang phải, đếm độ dài chuỗi hoa đã nở liên tiếp; đủ `k` thì cắt một bó và đếm lại từ 0, gặp hoa chưa nở thì đặt lại về 0. Cắt bó **ngay khi đủ** là tối ưu: chờ thêm không giúp gì vì bông thừa ở cuối chuỗi chỉ có thể nằm trong bó tiếp theo.
+- **Loại trừ sớm:** nếu `m · k` lớn hơn số hoa thì không bao giờ đủ, trả về -1. Lưu ý `m · k` có thể tới 10¹², vượt quá `int` 32 bit.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên mảng đã sắp xếp: [35. Search Insert Position](#p0035).
+- Tư duy "tìm kiếm nhị phân trên đáp án": tìm giá trị nhỏ nhất làm một điều kiện đơn điệu trở thành đúng.
+
+### Ý tưởng và sơ đồ
+
+Với `bloomDay = [7, 7, 7, 7, 12, 7, 7]`, `m = 2`, `k = 3`:
+
+```mermaid
+flowchart LR
+    D7["Ngày 7<br/>nở: ■■■■□■■<br/>chuỗi 4 → 1 bó, chuỗi 2 → 0 bó<br/>tổng 1 < 2"] --> D12["Ngày 12<br/>nở: ■■■■■■■<br/>chuỗi 7 → 2 bó<br/>tổng 2 ≥ 2"]
+    D12 --> R(["Đáp án 12"])
+```
+
+Vòng tìm kiếm nhị phân trên khoảng `[min, max]` của ngày nở:
+
+```mermaid
+flowchart TD
+    S["lo = min ngày, hi = max ngày"] --> L{"lo < hi?"}
+    L -- "Không" --> R(["Trả về lo"])
+    L -- "Có" --> M["mid = (lo + hi) / 2<br/>đếm số bó vào ngày mid"]
+    M --> Q{"số bó ≥ m?"}
+    Q -- "Có" --> H["hi = mid<br/>(mid có thể là đáp án)"] --> L
+    Q -- "Không" --> LO["lo = mid + 1"] --> L
+```
+
+### Các bước giải
+
+1. Nếu `m · k > n` (tính bằng số 64 bit), trả về -1.
+2. Đặt `lo = min(bloomDay)`, `hi = max(bloomDay)`.
+3. Trong khi `lo < hi`: lấy `mid`, đếm số bó làm được vào ngày `mid` bằng cách quét tham lam.
+4. Nếu đủ `m` bó thì `hi = mid`, ngược lại `lo = mid + 1`.
+5. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log D), với D là khoảng giá trị ngày nở (tối đa khoảng 30 vòng tìm kiếm).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Dấu hiệu của **tìm kiếm nhị phân trên đáp án**: đề hỏi "giá trị nhỏ nhất/lớn nhất sao cho ..." và điều kiện có tính đơn điệu theo giá trị đó.
+- Tách lời giải thành hai phần: hàm `feasible(x)` và khung tìm kiếm nhị phân. Khung luôn giống nhau, chỉ hàm kiểm tra thay đổi.
+- Dùng mẫu `lo < hi`, `hi = mid` / `lo = mid + 1` để tìm vị trí **đầu tiên** đúng mà không lo vòng lặp vô hạn.
+- Cẩn thận **tràn số** khi nhân `m · k`, và khi tính `mid` trong C# nên dùng `lo + (hi - lo) / 2`.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): tìm tốc độ ăn nhỏ nhất, cùng khung tìm kiếm nhị phân trên đáp án.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): hàm kiểm tra tham lam chia dãy thành các đoạn liên tiếp.
+- [410. Split Array Largest Sum](#p0410): cùng ý tưởng nhưng khó hơn, tối thiểu hóa tổng lớn nhất của các đoạn.
+- [1552. Magnetic Force Between Two Balls](https://leetcode.com/problems/magnetic-force-between-two-balls/): tìm kiếm nhị phân để **tối đa hóa** khoảng cách nhỏ nhất.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)

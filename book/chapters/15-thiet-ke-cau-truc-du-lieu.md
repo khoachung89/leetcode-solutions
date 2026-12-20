@@ -68,6 +68,9 @@ flowchart TD
 | 1352 | [Product of the Last K Numbers](#p1352) | Trung bình | Prefix products reset at every zero |
 | 1357 | [Apply Discount Every n Orders](#p1357) | Trung bình | Price lookup table plus a customer counter |
 | 1396 | [Design Underground System](#p1396) | Trung bình | Two hash maps: open trips and running totals per route |
+| 1472 | [Design Browser History](#p1472) | Trung bình | Array with a cursor and a live-end index |
+| 1476 | [Subrectangle Queries](#p1476) | Trung bình | Update log scanned newest first |
+| 1483 | [Kth Ancestor of a Tree Node](#p1483) | Khó | Binary lifting (jump pointers by powers of two) |
 
 ---
 
@@ -160,7 +163,7 @@ flowchart TD
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
 - [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
-- [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
+- [1472. Design Browser History](#p1472) (Design, Doubly-Linked List, Linked List)
 
 ---
 
@@ -1199,7 +1202,7 @@ flowchart TD
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
 - [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
-- [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
+- [1472. Design Browser History](#p1472) (Design, Doubly-Linked List, Linked List)
 
 ---
 
@@ -1290,7 +1293,7 @@ flowchart TD
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
 - [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
-- [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
+- [1472. Design Browser History](#p1472) (Design, Doubly-Linked List, Linked List)
 
 ---
 
@@ -1459,9 +1462,9 @@ Lưu ý `deQueue` không cần xóa giá trị cũ trong mảng: ô đó đã n�
 - [641. Design Circular Deque](#p0641) (Array, Design, Linked List, Queue)
 - [705. Design HashSet](#p0705) (Array, Design, Linked List)
 - [706. Design HashMap](#p0706) (Array, Design, Linked List)
+- [1472. Design Browser History](#p1472) (Array, Design, Linked List)
 - [146. LRU Cache](#p0146) (Design, Linked List)
 - [225. Implement Stack using Queues](#p0225) (Design, Queue)
-- [232. Implement Queue using Stacks](#p0232) (Design, Queue)
 
 ---
 
@@ -1545,9 +1548,9 @@ Trước mỗi thao tác thêm phải kiểm tra `count == k` (đầy), trước
 - [622. Design Circular Queue](#p0622) (Array, Design, Linked List, Queue)
 - [705. Design HashSet](#p0705) (Array, Design, Linked List)
 - [706. Design HashMap](#p0706) (Array, Design, Linked List)
+- [1472. Design Browser History](#p1472) (Array, Design, Linked List)
 - [146. LRU Cache](#p0146) (Design, Linked List)
 - [225. Implement Stack using Queues](#p0225) (Design, Queue)
-- [232. Implement Queue using Stacks](#p0232) (Design, Queue)
 
 ---
 
@@ -2564,8 +2567,8 @@ Tweet tại 30 và 200 nằm ngoài khoảng nên tìm kiếm nhị phân bỏ q
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Binary Search, Hash Table, Sorting, String)
 - [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981) (Binary Search, Design, Hash Table, String)
 - [1170. Compare Strings by Frequency of the Smallest Character](08-tim-kiem-nhi-phan.md#p1170) (Binary Search, Hash Table, Sorting, String)
+- [1418. Display Table of Food Orders in a Restaurant](01-mang-va-bang-bam.md#p1418) (Hash Table, Ordered Set, Sorting, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
-- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table, String)
 
 ---
 
@@ -2823,3 +2826,259 @@ sequenceDiagram
 - [677. Map Sum Pairs](16-cay-tien-to-trie.md#p0677) (Design, Hash Table, String)
 - [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Design, Hash Table, String)
 - [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981) (Design, Hash Table, String)
+
+---
+
+## <a id="p1472"></a>1472. Design Browser History
+
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Stack, Design, Doubly-Linked List, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-browser-history/) · [Lời giải 4 ngôn ngữ](../../medium/1472-design-browser-history/)
+
+### Bài toán hỏi gì
+
+Thiết kế lịch sử duyệt web của một tab: bắt đầu ở trang chủ, có thể **truy cập** trang mới (xóa toàn bộ lịch sử "tiến tới"), **lùi** hoặc **tiến** tối đa một số bước (dừng lại ở đầu hoặc cuối lịch sử) và trả về trang đang đứng sau khi di chuyển.
+
+### Cách nghĩ
+
+- **Cách tự nhiên 1, hai ngăn xếp:** một ngăn xếp "lùi", một ngăn xếp "tiến". Lùi `s` bước là chuyển `s` trang từ ngăn này sang ngăn kia. Đúng nhưng mỗi lần lùi/tiến tốn O(steps).
+- **Cách tự nhiên 2, danh sách liên kết đôi:** mỗi trang là một nút có `prev`/`next`. Đi `s` bước vẫn tốn O(steps).
+- **Câu hỏi đúng:** lịch sử thực chất là **một dãy thẳng** các trang và **một con trỏ**. Nếu lưu trong mảng thì "đi `s` bước" chỉ là **cộng trừ chỉ số** và kẹp vào biên, O(1).
+- Khó khăn duy nhất là thao tác truy cập phải "xóa" các trang phía trước. Thay vì xóa thật, ta giữ thêm chỉ số `last`, điểm cuối của phần lịch sử còn hiệu lực. Truy cập ghi trang mới vào `cur + 1` và đặt `last = cur + 1`; các ô phía sau trở thành rác và sẽ bị ghi đè sau này. Đây là kỹ thuật **xóa lười** (lazy deletion).
+
+### Kiến thức cần có trước
+
+- Mảng động và chỉ số; kẹp giá trị bằng `max`/`min`.
+- Bài thiết kế lớp có trạng thái, như [155. Min Stack](#p0155).
+- Ngăn xếp, để hiểu cách giải hai ngăn xếp làm mốc so sánh.
+
+### Ý tưởng và sơ đồ
+
+Trạng thái của mảng qua một chuỗi thao tác (`cur` là chỉ số trang đang đứng):
+
+```mermaid
+flowchart TD
+    A["visit google, facebook, youtube<br/>[leetcode, google, facebook, youtube]<br/>cur = 3, last = 3"] --> B["back(1) → facebook<br/>cur = 2"]
+    B --> C["back(1) → google<br/>cur = 1"]
+    C --> D["forward(1) → facebook<br/>cur = 2"]
+    D --> E["visit linkedin<br/>ghi đè ô 3: [leetcode, google, facebook, linkedin]<br/>cur = 3, last = 3"]
+    E --> F["forward(2) → linkedin<br/>cur = min(3, 5) = 3"]
+    F --> G["back(2) → google<br/>cur = 1"]
+    G --> H["back(7) → leetcode<br/>cur = max(0, -6) = 0"]
+```
+
+Ba thao tác đều là phép tính trên hai chỉ số:
+
+```mermaid
+stateDiagram-v2
+    [*] --> DangXem: khởi tạo cur = last = 0
+    DangXem --> DangXem: visit(url)<br/>cur++, pages[cur] = url, last = cur
+    DangXem --> DangXem: back(s)<br/>cur = max(0, cur - s)
+    DangXem --> DangXem: forward(s)<br/>cur = min(last, cur + s)
+```
+
+### Các bước giải
+
+1. Khởi tạo `pages = [homepage]`, `cur = last = 0`.
+2. `visit(url)`: tăng `cur`; nếu mảng đủ dài thì ghi đè `pages[cur]`, không thì thêm vào cuối; đặt `last = cur`.
+3. `back(steps)`: `cur = max(0, cur - steps)`, trả về `pages[cur]`.
+4. `forward(steps)`: `cur = min(last, cur + steps)`, trả về `pages[cur]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) mỗi thao tác (thêm vào cuối mảng là O(1) khấu hao).
+- **Bộ nhớ:** O(số lần truy cập).
+
+### Sau bài này bạn nên biết
+
+- Khi dữ liệu là **một dãy và một con trỏ**, mảng với chỉ số thường thắng danh sách liên kết: nhảy nhiều bước trở thành O(1).
+- **Xóa lười:** đánh dấu biên hợp lệ (`last`) thay vì xóa thật, để dữ liệu cũ bị ghi đè dần.
+- Phải đặt `last = cur` ở **mỗi** lần truy cập, kể cả khi ghi đè; quên bước này sẽ cho phép "tiến" tới trang đã bị xóa.
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): thiết kế cấu trúc O(1) kết hợp bảng băm và danh sách liên kết đôi.
+- [707. Design Linked List](06-danh-sach-lien-ket.md#p0707): luyện cài đặt danh sách liên kết, cách giải thay thế cho bài này.
+- [2296. Design a Text Editor](https://leetcode.com/problems/design-a-text-editor/): con trỏ di chuyển nhiều bước trên một dãy, giải gọn bằng hai ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Linked List)
+- [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Linked List)
+- [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Linked List)
+- [622. Design Circular Queue](#p0622) (Array, Design, Linked List)
+- [641. Design Circular Deque](#p0641) (Array, Design, Linked List)
+- [705. Design HashSet](#p0705) (Array, Design, Linked List)
+
+---
+
+## <a id="p1476"></a>1476. Subrectangle Queries
+
+**Độ khó:** Trung bình · **Tag:** Array, Design, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/subrectangle-queries/) · [Lời giải 4 ngôn ngữ](../../medium/1476-subrectangle-queries/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp bọc quanh một ma trận số nguyên, hỗ trợ hai thao tác: gán cùng một giá trị cho mọi ô trong một hình chữ nhật con, và đọc giá trị hiện tại của một ô.
+
+### Cách nghĩ
+
+- **Cách hiển nhiên:** khi cập nhật, tô lại từng ô của hình chữ nhật. Đọc một ô là O(1), nhưng cập nhật tốn O(số hàng × số cột). Cách này hoàn toàn được chấp nhận với giới hạn của bài (ma trận tối đa 100 × 100, tối đa 500 thao tác).
+- **Câu hỏi thiết kế:** thao tác nào nhiều hơn, cập nhật hay đọc? Nếu cập nhật thường phủ vùng rất lớn còn số lần đọc ít, việc tô từng ô là lãng phí: ta làm rất nhiều việc cho những ô có thể không bao giờ được đọc.
+- **Đảo góc nhìn: "làm biếng" (lazy).** Không sửa ma trận gì cả, chỉ **ghi nhật ký** mỗi lần cập nhật. Khi cần đọc ô `(r, c)`, hỏi: *lần cập nhật gần đây nhất nào phủ lên ô này?* Lần đó quyết định giá trị, vì mọi lần cũ hơn đã bị nó ghi đè.
+- Vậy đọc là quét nhật ký **từ mới về cũ** và dừng ở lần phủ đầu tiên; nếu không có, trả về giá trị gốc. Cập nhật thành O(1), đọc thành O(số lần cập nhật).
+- Bài học không nằm ở việc cách nào "đúng" mà ở chỗ: trong bài thiết kế, ta **chuyển chi phí** giữa các thao tác tùy theo cách dữ liệu được dùng.
+
+### Kiến thức cần có trước
+
+- Mảng hai chiều và kiểm tra một điểm nằm trong hình chữ nhật: `r1 ≤ r ≤ r2` và `c1 ≤ c ≤ c2`.
+- Khái niệm bài thiết kế lớp (class) với nhiều phương thức, như [146. LRU Cache](#p0146) hay [155. Min Stack](#p0155).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: ma trận 4 × 3, cập nhật toàn bộ thành 5, sau đó cập nhật hàng cuối thành 10. Nhật ký sau hai lần cập nhật:
+
+```mermaid
+flowchart LR
+    G["Ma trận gốc<br/>(không đổi)"] --- U1["#1: (0,0)-(3,2) = 5"]
+    U1 --- U2["#2: (3,0)-(3,2) = 10<br/>(mới nhất)"]
+```
+
+Đọc ô `(3, 1)`: quét từ #2 về #1. Lần #2 phủ ô này nên trả về 10. Đọc ô `(0, 2)`: #2 không phủ, #1 phủ, trả về 5.
+
+```mermaid
+flowchart TD
+    Q["getValue(r, c)"] --> L{"Còn lần cập nhật<br/>chưa xét (từ mới về cũ)?"}
+    L -- "Không" --> O(["Trả về giá trị gốc"])
+    L -- "Có" --> IN{"Hình chữ nhật<br/>chứa (r, c)?"}
+    IN -- "Có" --> V(["Trả về giá trị của lần đó"])
+    IN -- "Không" --> L
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo: lưu ma trận gốc và một danh sách `updates` rỗng.
+2. `updateSubrectangle`: thêm bộ `(row1, col1, row2, col2, newValue)` vào cuối danh sách.
+3. `getValue(row, col)`: duyệt `updates` từ cuối về đầu; gặp hình chữ nhật chứa ô thì trả về giá trị của nó.
+4. Nếu không có lần nào phủ, trả về `rectangle[row][col]`.
+
+### Độ phức tạp
+
+- **Thời gian:** cập nhật O(1); đọc O(u) với `u` là số lần cập nhật đã có.
+- **Bộ nhớ:** O(u) cho nhật ký.
+- So sánh: cách tô trực tiếp là cập nhật O(R·C), đọc O(1), bộ nhớ phụ O(1).
+
+### Sau bài này bạn nên biết
+
+- **Lười có chủ đích (lazy evaluation):** hoãn công việc tới khi thật sự cần kết quả. Ý tưởng này xuất hiện lại trong cây phân đoạn với lazy propagation.
+- Khi nhiều thao tác ghi đè lên nhau, **thao tác mới nhất thắng**, nên duyệt ngược thời gian và dừng sớm.
+- Trong bài thiết kế, hãy hỏi tỉ lệ đọc/ghi trước khi chọn cấu trúc dữ liệu.
+- Nếu bài đổi thành *cộng thêm* thay vì *gán*, nhật ký vẫn dùng được nhưng phải cộng mọi lần phủ (không dừng sớm); khi đó **mảng hiệu 2D** là lựa chọn tốt hơn.
+
+### Bài nâng cao gợi ý
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tiền xử lý tổng tiền tố 2D để trả lời truy vấn tổng hình chữ nhật trong O(1).
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): vừa cập nhật vừa truy vấn nhanh, cần cây Fenwick hoặc cây phân đoạn.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): cộng giá trị cho cả đoạn bằng mảng hiệu, phiên bản 1D của ý tưởng "đừng tô từng ô".
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Matrix)
+
+---
+
+## <a id="p1483"></a>1483. Kth Ancestor of a Tree Node
+
+**Độ khó:** Khó · **Tag:** Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Design, Binary Lifting · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) · [Lời giải 4 ngôn ngữ](../../hard/1483-kth-ancestor-of-a-tree-node/)
+
+### Bài toán hỏi gì
+
+Một cây có gốc được cho dưới dạng mảng cha (cha của gốc là -1). Thiết kế một lớp trả lời nhiều truy vấn dạng "đi lên `k` bước từ nút này thì tới nút nào?", trả về -1 nếu đường lên gốc ngắn hơn `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn đi lên từng bước theo mảng cha. Mất O(k) mỗi truy vấn; với cây dạng chuỗi dài 5·10⁴ và 5·10⁴ truy vấn thì tới khoảng 2.5·10⁹ bước, quá chậm.
+- **Cực đoan bên kia:** lưu sẵn tổ tiên ở mọi khoảng cách cho mọi nút. Truy vấn O(1) nhưng bộ nhớ O(n²), không chấp nhận được.
+- **Câu hỏi then chốt:** có cách nào lưu **ít** bước nhảy mà vẫn ghép được **mọi** khoảng cách? Có: mọi số `k` đều là tổng của các lũy thừa 2 khác nhau (chính là biểu diễn nhị phân của `k`). Nếu mỗi nút biết tổ tiên cách nó 1, 2, 4, 8, ... bước, thì đi `k` bước chỉ cần một lần nhảy cho mỗi bit 1 của `k`, tức O(log k) lần nhảy.
+- **Xây bảng nhảy thế nào?** Nhảy `2^j` bước bằng hai lần nhảy `2^(j-1)` bước: `up[j][v] = up[j-1][ up[j-1][v] ]`. Mỗi tầng được tính từ tầng ngay dưới, nên toàn bộ bảng là một quy hoạch động O(n log n).
+- Đây là kỹ thuật **nâng nhị phân (binary lifting)**: đánh đổi O(n log n) bộ nhớ và tiền xử lý để mỗi truy vấn chỉ còn O(log n).
+- Chi tiết nhỏ: -1 là "điểm hút". Nhảy từ -1 đi đâu cũng vẫn là -1, nên các trường hợp "đi quá gốc" tự động cho kết quả đúng mà không cần biết độ sâu.
+
+### Kiến thức cần có trước
+
+- Biểu diễn mảng cha của cây, duyệt từ nút lên gốc.
+- Biểu diễn nhị phân và thao tác bit: `k & 1`, `k >> 1`.
+- Quy hoạch động theo tầng (tầng `j` tính từ tầng `j - 1`).
+- Bài cây cơ bản về tổ tiên: [236. Lowest Common Ancestor of a Binary Tree](13-cay-nhi-phan.md#p0236).
+
+### Ý tưởng và sơ đồ
+
+Cây ví dụ với mảng cha `[-1, 0, 0, 1, 1, 2, 2]`: nút 0 là gốc, 1 và 2 là con của 0, 3 và 4 là con của 1, 5 và 6 là con của 2.
+
+```mermaid
+flowchart TD
+    N0["0 (gốc)"] --> N1["1"]
+    N0 --> N2["2"]
+    N1 --> N3["3"]
+    N1 --> N4["4"]
+    N2 --> N5["5"]
+    N2 --> N6["6"]
+```
+
+Bảng nhảy của nút 5: `up[0][5] = 2` (nhảy 1 bước), `up[1][5] = up[0][2] = 0` (nhảy 2 bước), `up[2][5] = up[1][0] = -1` (nhảy 4 bước).
+
+Truy vấn tổng quát trên một chuỗi dài, ví dụ `k = 13 = 8 + 4 + 1` (nhị phân `1101`): chỉ ba lần nhảy thay vì 13 bước.
+
+```mermaid
+flowchart LR
+    V["Nút v"] -- "bit 0 = 1<br/>nhảy 1" --> A["tổ tiên cách 1"]
+    A -- "bit 1 = 0<br/>bỏ qua" --> A2["vẫn ở đó"]
+    A2 -- "bit 2 = 1<br/>nhảy 4" --> B["tổ tiên cách 5"]
+    B -- "bit 3 = 1<br/>nhảy 8" --> C(["tổ tiên cách 13"])
+```
+
+Cách một tầng của bảng được dựng từ tầng dưới:
+
+```mermaid
+flowchart LR
+    X["v"] -- "up[j-1]: 2^(j-1) bước" --> Y["w = up[j-1][v]"]
+    Y -- "up[j-1]: 2^(j-1) bước" --> Z["up[j][v] = up[j-1][w]<br/>tổng 2^j bước"]
+```
+
+### Các bước giải
+
+1. Gọi `L` là số bit của `n` (không đường đi nào dài quá `n - 1` bước, nên không cần nhảy xa hơn `2^(L-1)`).
+2. `up[0] = parent`. Với `j = 1..L-1`: `up[j][v] = -1` nếu `up[j-1][v] = -1`, ngược lại `up[j][v] = up[j-1][up[j-1][v]]`.
+3. Truy vấn `(node, k)`: duyệt các bit của `k` từ thấp lên cao với chỉ số `j`; nếu bit bật thì `node = up[j][node]`.
+4. Dừng sớm khi `node = -1`. Nếu `k` còn bit ở tầng `≥ L` thì trả về -1.
+5. Trả về `node`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) để dựng bảng; O(log n) cho mỗi truy vấn.
+- **Bộ nhớ:** O(n log n) cho bảng nhảy.
+
+### Sau bài này bạn nên biết
+
+- **Nâng nhị phân** áp dụng cho mọi "hàm kế tiếp" (mỗi phần tử trỏ đến đúng một phần tử khác): tổ tiên trong cây, đi theo hoán vị, đồ thị hàm. Câu hỏi "đi `k` bước thì tới đâu" luôn giải được trong O(log k).
+- Mẫu tư duy: **phân rã `k` theo bit** và lưu sẵn kết quả cho các lũy thừa của 2, giống lũy thừa nhanh (`x^k` bằng bình phương liên tiếp).
+- Thứ tự các lần nhảy không quan trọng vì chúng cộng dồn khoảng cách; ở đây duyệt bit từ thấp lên cao cho tiện.
+- Bảng dựng **theo tầng** (mọi nút ở tầng `j - 1` trước tầng `j`) nên không phụ thuộc thứ tự đánh số nút: cha không nhất thiết có số nhỏ hơn con.
+- Nền tảng cho tìm **tổ tiên chung thấp nhất (LCA)** trong O(log n): đưa hai nút về cùng độ sâu rồi cùng nhảy lên.
+
+### Bài nâng cao gợi ý
+
+- [236. Lowest Common Ancestor of a Binary Tree](13-cay-nhi-phan.md#p0236): tìm tổ tiên chung; với nhiều truy vấn, nâng nhị phân là cách tăng tốc chuẩn.
+- [2836. Maximize Value of Function in a Ball Passing Game](https://leetcode.com/problems/maximize-value-of-function-in-a-ball-passing-game/): nâng nhị phân trên đồ thị hàm, vừa nhảy vừa cộng dồn giá trị.
+- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](https://leetcode.com/problems/minimum-edge-weight-equilibrium-queries-in-a-tree/): kết hợp LCA bằng nâng nhị phân với đếm tần suất trên đường đi.
+
+### Bài liên quan (cùng tag)
+
+- [297. Serialize and Deserialize Binary Tree](#p0297) (Breadth-First Search, Depth-First Search, Design, Tree)
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Breadth-First Search, Depth-First Search, Design, Tree)
+- [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Binary Lifting, Breadth-First Search, Depth-First Search, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](13-cay-nhi-phan.md#p1123) (Binary Lifting, Breadth-First Search, Depth-First Search, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](13-cay-nhi-phan.md#p1261) (Breadth-First Search, Depth-First Search, Design, Tree)
+- [1457. Pseudo-Palindromic Paths in a Binary Tree](13-cay-nhi-phan.md#p1457) (Bit Manipulation, Breadth-First Search, Depth-First Search, Tree)

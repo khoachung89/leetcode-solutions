@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 258 |
-| Medium | 595 |
-| Hard | 224 |
-| **Total** | **1077** |
+| Easy | 277 |
+| Medium | 634 |
+| Hard | 244 |
+| **Total** | **1155** |
 
-Covered so far: problems 1 to 1400. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 1499. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -1117,6 +1117,84 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1397 | [Find All Good Strings](hard/1397-find-all-good-strings/solution.md) | Hard | String, Dynamic Programming, String Matching | Digit DP with a KMP automaton |
 | 1399 | [Count Largest Group](easy/1399-count-largest-group/solution.md) | Easy | Hash Table, Math, Counting | Count group sizes by digit sum |
 | 1400 | [Construct K Palindrome Strings](medium/1400-construct-k-palindrome-strings/solution.md) | Medium | Hash Table, String, Greedy, Counting | Count letters with odd frequency |
+| 1401 | [Circle and Rectangle Overlapping](medium/1401-circle-and-rectangle-overlapping/solution.md) | Medium | Math, Geometry | Clamp the centre into the rectangle, compare squared distance |
+| 1402 | [Reducing Dishes](hard/1402-reducing-dishes/solution.md) | Hard | Array, Dynamic Programming, Greedy, Sorting | Sort descending, add dishes while the running suffix sum stays positive |
+| 1403 | [Minimum Subsequence in Non-Increasing Order](easy/1403-minimum-subsequence-in-non-increasing-order/solution.md) | Easy | Array, Greedy, Sorting | Sort descending, take largest until sum exceeds the rest |
+| 1404 | [Number of Steps to Reduce a Number in Binary Representation to One](medium/1404-number-of-steps-to-reduce-a-number-in-binary-representation-to-one/solution.md) | Medium | String, Bit Manipulation, Simulation | Right-to-left scan with a carry |
+| 1405 | [Longest Happy String](medium/1405-longest-happy-string/solution.md) | Medium | String, Greedy, Heap (Priority Queue) | Greedy: write the most plentiful letter that does not make a triple |
+| 1406 | [Stone Game III](hard/1406-stone-game-iii/solution.md) | Hard | Array, Math, Dynamic Programming, Minimax, Game Theory, Zero-Sum Game | Suffix DP on score difference (minimax) |
+| 1408 | [String Matching in an Array](easy/1408-string-matching-in-an-array/solution.md) | Easy | Array, String, String Matching | Check every word against every longer word |
+| 1409 | [Queries on a Permutation With Key](medium/1409-queries-on-a-permutation-with-key/solution.md) | Medium | Array, Binary Indexed Tree, Simulation, Sqrt Decomposition | Fenwick tree over slots with free space reserved at the front |
+| 1410 | [HTML Entity Parser](medium/1410-html-entity-parser/solution.md) | Medium | Hash Table, String | Single left-to-right scan matching entities at each '&' |
+| 1411 | [Number of Ways to Paint N × 3 Grid](hard/1411-number-of-ways-to-paint-n-3-grid/solution.md) | Hard | Dynamic Programming, Graph Coloring | Row-pattern DP with two classes (ABA and ABC) |
+| 1413 | [Minimum Value to Get Positive Step by Step Sum](easy/1413-minimum-value-to-get-positive-step-by-step-sum/solution.md) | Easy | Array, Prefix Sum | Minimum prefix sum |
+| 1414 | [Find the Minimum Number of Fibonacci Numbers Whose Sum Is K](medium/1414-find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k/solution.md) | Medium | Math, Greedy | Greedy: subtract the largest Fibonacci number that fits (Zeckendorf) |
+| 1415 | [The k-th Lexicographical String of All Happy Strings of Length n](medium/1415-the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/solution.md) | Medium | String, Backtracking | Direct construction by counting block sizes (2^(n-1) per first letter) |
+| 1416 | [Restore The Array](hard/1416-restore-the-array/solution.md) | Hard | String, Dynamic Programming | Suffix DP trying every next number of at most len(k) digits |
+| 1417 | [Reformat The String](easy/1417-reformat-the-string/solution.md) | Easy | String | Split letters and digits, interleave starting with the larger group |
+| 1418 | [Display Table of Food Orders in a Restaurant](medium/1418-display-table-of-food-orders-in-a-restaurant/solution.md) | Medium | Array, Hash Table, String, Sorting, Ordered Set | Count per (table, food) in nested hash maps, then sort tables numerically and foods by name |
+| 1419 | [Minimum Number of Frogs Croaking](medium/1419-minimum-number-of-frogs-croaking/solution.md) | Medium | String, Counting | Count frogs waiting at each stage of 'croak'; answer is the peak number of unfinished croaks |
+| 1420 | [Build Array Where You Can Find The Maximum Exactly K Comparisons](hard/1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons/solution.md) | Hard | Dynamic Programming, Prefix Sum | DP over (length, current max, cost) with a running prefix sum over smaller maxima |
+| 1422 | [Maximum Score After Splitting a String](easy/1422-maximum-score-after-splitting-a-string/solution.md) | Easy | String, Prefix Sum | Slide the cut left to right, updating zeros-left and ones-right counts |
+| 1423 | [Maximum Points You Can Obtain from Cards](medium/1423-maximum-points-you-can-obtain-from-cards/solution.md) | Medium | Array, Sliding Window, Prefix Sum | Complement: minimum-sum sliding window of the n - k cards left behind |
+| 1424 | [Diagonal Traverse II](medium/1424-diagonal-traverse-ii/solution.md) | Medium | Array, Sorting, Heap (Priority Queue) | Bucket cells by row + col, filling rows from the bottom up |
+| 1425 | [Constrained Subsequence Sum](hard/1425-constrained-subsequence-sum/solution.md) | Hard | Array, Dynamic Programming, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue | DP with a monotonic deque giving the best dp value in the last k positions |
+| 1431 | [Kids With the Greatest Number of Candies](easy/1431-kids-with-the-greatest-number-of-candies/solution.md) | Easy | Array | Compare each value against the maximum |
+| 1432 | [Max Difference You Can Get From Changing an Integer](medium/1432-max-difference-you-can-get-from-changing-an-integer/solution.md) | Medium | Math, Greedy | Greedy digit replacement for the largest and smallest values |
+| 1433 | [Check If a String Can Break Another String](medium/1433-check-if-a-string-can-break-another-string/solution.md) | Medium | String, Greedy, Sorting | Sort both strings (counting sort) and compare position by position |
+| 1434 | [Number of Ways to Wear Different Hats to Each Other](hard/1434-number-of-ways-to-wear-different-hats-to-each-other/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Bitmask, Bipartite Graph, Matching (Graph), Perfect Matching | Bitmask DP over people, iterating over hats |
+| 1436 | [Destination City](easy/1436-destination-city/solution.md) | Easy | Array, Hash Table, String | Hash set of starting cities; find the end city not in it |
+| 1437 | [Check If All 1's Are at Least Length K Places Away](easy/1437-check-if-all-1s-are-at-least-length-k-places-away/solution.md) | Easy | Array | One pass remembering the index of the previous 1 |
+| 1438 | [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](medium/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/solution.md) | Medium | Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queue | Sliding window with monotonic max and min deques |
+| 1439 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](hard/1439-find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/solution.md) | Hard | Array, Binary Search, Heap (Priority Queue), Matrix | Merge rows one by one, keeping only the k smallest partial sums |
+| 1441 | [Build an Array With Stack Operations](medium/1441-build-an-array-with-stack-operations/solution.md) | Medium | Array, Stack, Simulation | Simulation: push every number up to the last target, pop the unwanted ones |
+| 1442 | [Count Triplets That Can Form Two Arrays of Equal XOR](medium/1442-count-triplets-that-can-form-two-arrays-of-equal-xor/solution.md) | Medium | Array, Hash Table, Math, Bit Manipulation, Prefix Sum | Prefix XOR with count and index sum per value |
+| 1443 | [Minimum Time to Collect All Apples in a Tree](medium/1443-minimum-time-to-collect-all-apples-in-a-tree/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, DP on Trees | Count edges above subtrees that contain an apple |
+| 1444 | [Number of Ways of Cutting a Pizza](hard/1444-number-of-ways-of-cutting-a-pizza/solution.md) | Hard | Array, Dynamic Programming, Memoization, Matrix, Prefix Sum | DP over remaining bottom-right piece with suffix apple counts |
+| 1446 | [Consecutive Characters](easy/1446-consecutive-characters/solution.md) | Easy | String | Single pass tracking the current run length |
+| 1447 | [Simplified Fractions](medium/1447-simplified-fractions/solution.md) | Medium | Math, String, Number Theory, Euclidean Algorithm, Greatest Common Divisor | Enumerate pairs and keep those with gcd 1 |
+| 1448 | [Count Good Nodes in Binary Tree](medium/1448-count-good-nodes-in-binary-tree/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS passing down the path maximum |
+| 1449 | [Form Largest Integer With Digits That Add up to Target](hard/1449-form-largest-integer-with-digits-that-add-up-to-target/solution.md) | Hard | Array, Dynamic Programming, Knapsack Problem, Complete Knapsack | Complete knapsack for max digit count, then greedy rebuild |
+| 1450 | [Number of Students Doing Homework at a Given Time](easy/1450-number-of-students-doing-homework-at-a-given-time/solution.md) | Easy | Array | Count intervals containing the query point |
+| 1451 | [Rearrange Words in a Sentence](medium/1451-rearrange-words-in-a-sentence/solution.md) | Medium | String, Sorting | Stable sort of words by length |
+| 1452 | [People Whose List of Favorite Companies Is Not a Subset of Another List](medium/1452-people-whose-list-of-favorite-companies-is-not-a-subset-of-another-list/solution.md) | Medium | Array, Hash Table, String | Hash sets with pairwise subset checks |
+| 1453 | [Maximum Number of Darts Inside of a Circular Dartboard](hard/1453-maximum-number-of-darts-inside-of-a-circular-dartboard/solution.md) | Hard | Array, Math, Geometry | Candidate circles through pairs of points |
+| 1455 | [Check If a Word Occurs As a Prefix of Any Word in a Sentence](easy/1455-check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence/solution.md) | Easy | Two Pointers, String, String Matching | Split into words and test prefixes |
+| 1456 | [Maximum Number of Vowels in a Substring of Given Length](medium/1456-maximum-number-of-vowels-in-a-substring-of-given-length/solution.md) | Medium | String, Sliding Window | Fixed-size sliding window |
+| 1457 | [Pseudo-Palindromic Paths in a Binary Tree](medium/1457-pseudo-palindromic-paths-in-a-binary-tree/solution.md) | Medium | Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS carrying a parity bitmask |
+| 1458 | [Max Dot Product of Two Subsequences](hard/1458-max-dot-product-of-two-subsequences/solution.md) | Hard | Array, Dynamic Programming, Longest Common Subsequence | LCS-style 2D DP with rolling rows |
+| 1460 | [Make Two Arrays Equal by Reversing Subarrays](easy/1460-make-two-arrays-equal-by-reversing-subarrays/solution.md) | Easy | Array, Hash Table, Sorting | Compare value counts |
+| 1461 | [Check If a String Contains All Binary Codes of Size K](medium/1461-check-if-a-string-contains-all-binary-codes-of-size-k/solution.md) | Medium | Hash Table, String, Bit Manipulation, Rolling Hash, Hash Function, Directed Acyclic Graph | Rolling bitmask over fixed windows |
+| 1462 | [Course Schedule IV](medium/1462-course-schedule-iv/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort | Topological order with propagated reachability |
+| 1463 | [Cherry Pickup II](hard/1463-cherry-pickup-ii/solution.md) | Hard | Array, Dynamic Programming, Matrix | Row-by-row DP over both robots' columns |
+| 1464 | [Maximum Product of Two Elements in an Array](easy/1464-maximum-product-of-two-elements-in-an-array/solution.md) | Easy | Array, Sorting, Heap (Priority Queue) | One pass keeping the two largest values |
+| 1465 | [Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts](medium/1465-maximum-area-of-a-piece-of-cake-after-horizontal-and-vertical-cuts/solution.md) | Medium | Array, Greedy, Sorting | Sort cuts, multiply the widest gap in each direction |
+| 1466 | [Reorder Routes to Make All Paths Lead to the City Zero](medium/1466-reorder-routes-to-make-all-paths-lead-to-the-city-zero/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory | BFS from city 0 counting edges that point away |
+| 1467 | [Probability of a Two Boxes Having The Same Number of Distinct Balls](hard/1467-probability-of-a-two-boxes-having-the-same-number-of-distinct-balls/solution.md) | Hard | Array, Math, Dynamic Programming, Backtracking, Combinatorics, Probability and Statistics | Counting DP over colours with binomial weights |
+| 1470 | [Shuffle the Array](easy/1470-shuffle-the-array/solution.md) | Easy | Array | Interleave the two halves by index |
+| 1471 | [The k Strongest Values in an Array](medium/1471-the-k-strongest-values-in-an-array/solution.md) | Medium | Array, Two Pointers, Sorting | Sort, then two pointers from both ends |
+| 1472 | [Design Browser History](medium/1472-design-browser-history/solution.md) | Medium | Array, Linked List, Stack, Design, Doubly-Linked List, Data Stream | Array with a cursor and a live-end index |
+| 1473 | [Paint House III](hard/1473-paint-house-iii/solution.md) | Hard | Array, Dynamic Programming | DP over (house, colour, neighbourhoods) with best/second-best |
+| 1475 | [Final Prices With a Special Discount in a Shop](easy/1475-final-prices-with-a-special-discount-in-a-shop/solution.md) | Easy | Array, Stack, Monotonic Stack | Monotonic stack of indexes waiting for a discount |
+| 1476 | [Subrectangle Queries](medium/1476-subrectangle-queries/solution.md) | Medium | Array, Design, Matrix | Update log scanned newest first |
+| 1477 | [Find Two Non-overlapping Sub-arrays Each With Target Sum](medium/1477-find-two-non-overlapping-sub-arrays-each-with-target-sum/solution.md) | Medium | Array, Hash Table, Binary Search, Dynamic Programming, Sliding Window | Sliding window with best-length-so-far prefix array |
+| 1478 | [Allocate Mailboxes](hard/1478-allocate-mailboxes/solution.md) | Hard | Array, Math, Dynamic Programming, Sorting | Interval DP with median cost per group |
+| 1480 | [Running Sum of 1d Array](easy/1480-running-sum-of-1d-array/solution.md) | Easy | Array, Prefix Sum | In-place prefix sum |
+| 1481 | [Least Number of Unique Integers after K Removals](medium/1481-least-number-of-unique-integers-after-k-removals/solution.md) | Medium | Array, Hash Table, Greedy, Sorting, Counting | Count frequencies, remove the rarest values first |
+| 1482 | [Minimum Number of Days to Make m Bouquets](medium/1482-minimum-number-of-days-to-make-m-bouquets/solution.md) | Medium | Array, Binary Search | Binary search on the answer (day) |
+| 1483 | [Kth Ancestor of a Tree Node](hard/1483-kth-ancestor-of-a-tree-node/solution.md) | Hard | Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Design, Binary Lifting | Binary lifting (jump pointers by powers of two) |
+| 1486 | [XOR Operation in an Array](easy/1486-xor-operation-in-an-array/solution.md) | Easy | Math, Bit Manipulation | Simulate the XOR fold |
+| 1487 | [Making File Names Unique](medium/1487-making-file-names-unique/solution.md) | Medium | Array, Hash Table, String | Hash map remembering the next suffix to try for each name |
+| 1488 | [Avoid Flood in The City](medium/1488-avoid-flood-in-the-city/solution.md) | Medium | Array, Hash Table, Binary Search, Greedy, Heap (Priority Queue) | Greedy: earliest free dry day after the lake filled, found with union-find |
+| 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](hard/1489-find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/solution.md) | Hard | Union-Find, Graph Theory, Sorting, Minimum Spanning Tree, Strongly Connected Component, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm | Kruskal rerun per edge with that edge removed, then forced |
+| 1491 | [Average Salary Excluding the Minimum and Maximum Salary](easy/1491-average-salary-excluding-the-minimum-and-maximum-salary/solution.md) | Easy | Array, Sorting | One pass tracking sum, minimum and maximum |
+| 1492 | [The kth Factor of n](medium/1492-the-kth-factor-of-n/solution.md) | Medium | Math, Number Theory, Prime Factorization | Divisor pairs up to sqrt(n), small ones forward then large ones backward |
+| 1493 | [Longest Subarray of 1's After Deleting One Element](medium/1493-longest-subarray-of-1s-after-deleting-one-element/solution.md) | Medium | Array, Dynamic Programming, Sliding Window | Sliding window holding at most one zero |
+| 1494 | [Parallel Courses II](hard/1494-parallel-courses-ii/solution.md) | Hard | Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask, Directed Acyclic Graph | Bitmask DP over finished courses, taking all ready courses or a k-subset of them |
+| 1496 | [Path Crossing](easy/1496-path-crossing/solution.md) | Easy | Hash Table, String | Simulate the walk with a hash set of visited points |
+| 1497 | [Check If Array Pairs Are Divisible by k](medium/1497-check-if-array-pairs-are-divisible-by-k/solution.md) | Medium | Array, Hash Table, Counting | Count remainders and match r with k - r |
+| 1498 | [Number of Subsequences That Satisfy the Given Sum Condition](medium/1498-number-of-subsequences-that-satisfy-the-given-sum-condition/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sort, then two pointers counting 2^(right-left) subsets per minimum |
+| 1499 | [Max Value of Equation](hard/1499-max-value-of-equation/solution.md) | Hard | Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue | Monotonic deque of y - x over a window of width k |
 
 ## Skipped
 
@@ -1445,3 +1523,24 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1384 | [Total Sales Amount by Year](https://leetcode.com/problems/total-sales-amount-by-year/) | Hard | Premium only |
 | 1393 | [Capital Gain/Loss](https://leetcode.com/problems/capital-gainloss/) | Medium | SQL only (no Python/JS/TS/C# version) |
 | 1398 | [Customers Who Bought Products A and B but Not C](https://leetcode.com/problems/customers-who-bought-products-a-and-b-but-not-c/) | Medium | Premium only |
+| 1407 | [Top Travellers](https://leetcode.com/problems/top-travellers/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1412 | [Find the Quiet Students in All Exams](https://leetcode.com/problems/find-the-quiet-students-in-all-exams/) | Hard | Premium only |
+| 1421 | [NPV Queries](https://leetcode.com/problems/npv-queries/) | Easy | Premium only |
+| 1426 | [Counting Elements](https://leetcode.com/problems/counting-elements/) | Easy | Premium only |
+| 1427 | [Perform String Shifts](https://leetcode.com/problems/perform-string-shifts/) | Easy | Premium only |
+| 1428 | [Leftmost Column with at Least a One](https://leetcode.com/problems/leftmost-column-with-at-least-a-one/) | Medium | Premium only |
+| 1429 | [First Unique Number](https://leetcode.com/problems/first-unique-number/) | Medium | Premium only |
+| 1430 | [Check If a String Is a Valid Sequence from Root to Leaves Path in a Binary Tree](https://leetcode.com/problems/check-if-a-string-is-a-valid-sequence-from-root-to-leaves-path-in-a-binary-tree/) | Medium | Premium only |
+| 1435 | [Create a Session Bar Chart](https://leetcode.com/problems/create-a-session-bar-chart/) | Easy | Premium only |
+| 1440 | [Evaluate Boolean Expression](https://leetcode.com/problems/evaluate-boolean-expression/) | Medium | Premium only |
+| 1445 | [Apples & Oranges](https://leetcode.com/problems/apples-oranges/) | Medium | Premium only |
+| 1454 | [Active Users](https://leetcode.com/problems/active-users/) | Medium | Premium only |
+| 1459 | [Rectangles Area](https://leetcode.com/problems/rectangles-area/) | Medium | Premium only |
+| 1468 | [Calculate Salaries](https://leetcode.com/problems/calculate-salaries/) | Medium | Premium only |
+| 1469 | [Find All The Lonely Nodes](https://leetcode.com/problems/find-all-the-lonely-nodes/) | Easy | Premium only |
+| 1474 | [Delete N Nodes After M Nodes of a Linked List](https://leetcode.com/problems/delete-n-nodes-after-m-nodes-of-a-linked-list/) | Easy | Premium only |
+| 1479 | [Sales by Day of the Week](https://leetcode.com/problems/sales-by-day-of-the-week/) | Hard | Premium only |
+| 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1485 | [Clone Binary Tree With Random Pointer](https://leetcode.com/problems/clone-binary-tree-with-random-pointer/) | Medium | Premium only |
+| 1490 | [Clone N-ary Tree](https://leetcode.com/problems/clone-n-ary-tree/) | Medium | Premium only |
+| 1495 | [Friendly Movies Streamed Last Month](https://leetcode.com/problems/friendly-movies-streamed-last-month/) | Easy | Premium only |

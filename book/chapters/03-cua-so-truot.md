@@ -67,6 +67,11 @@ flowchart TD
 | 1297 | [Maximum Number of Occurrences of a Substring](#p1297) | Trung bình | Fixed window of minSize plus a substring count map |
 | 1343 | [Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](#p1343) | Trung bình | Fixed-size sliding window sum |
 | 1358 | [Number of Substrings Containing All Three Characters](#p1358) | Trung bình | Count by right end using the last position of each letter |
+| 1423 | [Maximum Points You Can Obtain from Cards](#p1423) | Trung bình | Complement: minimum-sum sliding window of the n - k cards left behind |
+| 1438 | [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) | Trung bình | Sliding window with monotonic max and min deques |
+| 1456 | [Maximum Number of Vowels in a Substring of Given Length](#p1456) | Trung bình | Fixed-size sliding window |
+| 1493 | [Longest Subarray of 1's After Deleting One Element](#p1493) | Trung bình | Sliding window holding at most one zero |
+| 1499 | [Max Value of Equation](#p1499) | Khó | Monotonic deque of y - x over a window of width k |
 
 ---
 
@@ -594,7 +599,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/): cửa sổ co giãn với hai deque đơn điệu cho min và max.
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438): cửa sổ co giãn với hai deque đơn điệu cho min và max.
 - [862. Shortest Subarray with Sum at Least K](#p0862): deque đơn điệu trên tổng tiền tố, khi có số âm.
 - [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): quy hoạch động mà mỗi bước cần max của `k` trạng thái trước, tối ưu bằng deque đơn điệu.
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): ngăn xếp đơn điệu, người anh em của deque đơn điệu.
@@ -602,11 +607,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Heap (Priority Queue), Sliding Window)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Heap (Priority Queue), Sliding Window)
-- [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918) (Array, Monotonic Queue, Queue)
-- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Queue, Sliding Window)
 
 ---
 
@@ -1094,7 +1099,7 @@ flowchart TD
 
 - [209. Minimum Size Subarray Sum](#p0209): cửa sổ trượt có kích thước thay đổi.
 - [239. Sliding Window Maximum](#p0239): cửa sổ cố định nhưng cần giá trị lớn nhất, dùng hàng đợi hai đầu đơn điệu.
-- [1456. Maximum Number of Vowels in a Substring of Given Length](https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/): cùng khung cửa sổ cố định trên chuỗi.
+- [1456. Maximum Number of Vowels in a Substring of Given Length](#p1456): cùng khung cửa sổ cố định trên chuỗi.
 
 ### Bài liên quan (cùng tag)
 
@@ -1352,11 +1357,11 @@ Nếu duyệt trái sang phải, `dp[j-1]` đã bị ghi giá trị của hàng 
 ### Bài liên quan (cùng tag)
 
 - [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044) (Binary Search, Hash Function, Rolling Hash, Sliding Window)
+- [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](10-quy-hoach-dong.md#p1477) (Array, Binary Search, Dynamic Programming, Sliding Window)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Sliding Window)
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Dynamic Programming)
 - [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming)
-- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Dynamic Programming)
 
 ---
 
@@ -1433,17 +1438,17 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [239. Sliding Window Maximum](#p0239): bài nền của hàng đợi đơn điệu.
-- [1499. Max Value of Equation](https://leetcode.com/problems/max-value-of-equation/): hàng đợi đơn điệu trên một biểu thức biến đổi từ cặp điểm.
-- [1425. Constrained Subsequence Sum](https://leetcode.com/problems/constrained-subsequence-sum/): quy hoạch động tối ưu bằng deque đơn điệu.
+- [1499. Max Value of Equation](#p1499): hàng đợi đơn điệu trên một biểu thức biến đổi từ cặp điểm.
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425): quy hoạch động tối ưu bằng deque đơn điệu.
 
 ### Bài liên quan (cùng tag)
 
 - [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sliding Window)
-- [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Prefix Sum, Queue, Sliding Window)
-- [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Prefix Sum, Sliding Window)
 
 ---
 
@@ -1699,8 +1704,8 @@ Giá trị lớn nhất xuất hiện là 5, ứng với đoạn `[4, 2, 10, 7, 
 - [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Dynamic Programming, Sliding Window)
 - [718. Maximum Length of Repeated Subarray](#p0718) (Array, Dynamic Programming, Sliding Window)
 - [1031. Maximum Sum of Two Non-Overlapping Subarrays](#p1031) (Array, Dynamic Programming, Sliding Window)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Dynamic Programming, Sliding Window)
+- [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](10-quy-hoach-dong.md#p1477) (Array, Dynamic Programming, Sliding Window)
 
 ---
 
@@ -1947,7 +1952,7 @@ flowchart LR
 
 - [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485): bản không được đổi, khởi động cho mẫu này.
 - [424. Longest Repeating Character Replacement](#p0424): cửa sổ được phép thay tối đa k ký tự khác ký tự chiếm đa số.
-- [1493. Longest Subarray of 1's After Deleting One Element](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/): cùng cửa sổ với k = 1 nhưng phải xoá đúng một phần tử.
+- [1493. Longest Subarray of 1's After Deleting One Element](#p1493): cùng cửa sổ với k = 1 nhưng phải xoá đúng một phần tử.
 - [3. Longest Substring Without Repeating Characters](#p0003): cửa sổ trượt với điều kiện không lặp ký tự.
 
 ### Bài liên quan (cùng tag)
@@ -2042,8 +2047,8 @@ flowchart TD
 - [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Dynamic Programming, Sliding Window)
 - [718. Maximum Length of Repeated Subarray](#p0718) (Array, Dynamic Programming, Sliding Window)
 - [978. Longest Turbulent Subarray](#p0978) (Array, Dynamic Programming, Sliding Window)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Dynamic Programming, Sliding Window)
+- [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](10-quy-hoach-dong.md#p1477) (Array, Dynamic Programming, Sliding Window)
 
 ---
 
@@ -2204,7 +2209,7 @@ Mỗi bước dịch: cộng khách của phút mới vào (nếu là phút cáu
 ### Bài nâng cao gợi ý
 
 - [643. Maximum Average Subarray I](#p0643): cửa sổ trượt kích thước cố định ở dạng đơn giản nhất.
-- [1423. Maximum Points You Can Obtain from Cards](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/): lấy bài ở hai đầu, quy về cửa sổ cố định ở giữa nhỏ nhất.
+- [1423. Maximum Points You Can Obtain from Cards](#p1423): lấy bài ở hai đầu, quy về cửa sổ cố định ở giữa nhỏ nhất.
 - [1004. Max Consecutive Ones III](#p1004): cửa sổ có kích thước thay đổi, cùng tinh thần "được sửa một số vị trí".
 
 ### Bài liên quan (cùng tag)
@@ -2456,10 +2461,10 @@ flowchart TD
 
 - [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Array, Hash Table, Math, Prefix Sum)
 - [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Prefix Sum, Sliding Window)
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Hash Table, Math, Prefix Sum)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 
 ---
 
@@ -2617,7 +2622,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [643. Maximum Average Subarray I](#p0643): cùng cửa sổ cố định, nhưng tìm trung bình lớn nhất.
-- [1456. Maximum Number of Vowels in a Substring of Given Length](https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/): cửa sổ cố định trên chuỗi, đếm nguyên âm.
+- [1456. Maximum Number of Vowels in a Substring of Given Length](#p1456): cửa sổ cố định trên chuỗi, đếm nguyên âm.
 - [2090. K Radius Subarray Averages](https://leetcode.com/problems/k-radius-subarray-averages/): tính trung bình cửa sổ tại mọi tâm.
 - [239. Sliding Window Maximum](#p0239): cửa sổ cố định nhưng cần giá trị lớn nhất, phải dùng hàng đợi đơn điệu.
 
@@ -2711,3 +2716,413 @@ flowchart TD
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
 - [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p1423"></a>1423. Maximum Points You Can Obtain from Cards
+
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/) · [Lời giải 4 ngôn ngữ](../../medium/1423-maximum-points-you-can-obtain-from-cards/)
+
+### Bài toán hỏi gì
+
+Các lá bài có điểm số xếp thành một hàng. Phải lấy đúng `k` lá, mỗi lần chỉ được lấy ở đầu trái hoặc đầu phải của hàng còn lại. Tìm tổng điểm lớn nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đệ quy thử "lấy trái" hay "lấy phải" ở mỗi bước: `2^k` nhánh. Thêm ghi nhớ theo (số lá lấy bên trái, số lá lấy bên phải) thì còn O(k²), vẫn thừa.
+- **Quan sát 1:** thứ tự lấy không quan trọng. Lấy `k` lá từ hai đầu thì kết quả luôn là **một tiền tố dài `i` cộng một hậu tố dài `k - i`**, với `i` từ 0 tới `k`. Chỉ có `k + 1` khả năng, và tổng tiền tố cho mỗi khả năng trong O(1).
+- **Quan sát 2 (đảo ngược bài toán):** phần **bị bỏ lại** luôn là một đoạn liên tiếp dài `n - k` ở giữa. Tối đa hóa phần lấy = tổng tất cả trừ đi **đoạn liên tiếp dài `n - k` có tổng nhỏ nhất**. Bài toán khó chịu với hai đầu trở thành bài cửa sổ trượt kích thước cố định quen thuộc.
+- Kỹ thuật "nhìn vào phần bù" rất đáng nhớ: khi đối tượng cần chọn nằm rải ở hai đầu, phần còn lại thường gọn gàng hơn.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước cố định: cộng phần tử vào, trừ phần tử ra.
+- Tổng tiền tố, xem [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303).
+- Tư duy phần bù: tối đa phần lấy ⇔ tối thiểu phần bỏ.
+
+### Ý tưởng và sơ đồ
+
+Với `cardPoints = [1, 2, 3, 4, 5, 6, 1]`, `k = 3`: tổng là 22, cửa sổ bỏ lại dài 4.
+
+```mermaid
+flowchart LR
+    W0["bỏ [1,2,3,4]<br/>tổng 10"] --> W1["bỏ [2,3,4,5]<br/>tổng 14"]
+    W1 --> W2["bỏ [3,4,5,6]<br/>tổng 18"]
+    W2 --> W3["bỏ [4,5,6,1]<br/>tổng 16"]
+    W3 --> R(["nhỏ nhất 10<br/>đáp án 22 - 10 = 12"])
+```
+
+Cửa sổ nhỏ nhất `[1, 2, 3, 4]` tương ứng với việc lấy ba lá bên phải `5, 6, 1`.
+
+Quan hệ giữa hai cách nhìn:
+
+```mermaid
+flowchart TD
+    A["Lấy i lá bên trái<br/>và k - i lá bên phải"] <--> B["Bỏ lại đoạn giữa<br/>từ vị trí i, dài n - k"]
+    B --> C["Tối đa tổng lấy<br/>= tổng - min tổng cửa sổ"]
+```
+
+### Các bước giải
+
+1. `window = n - k`, `total = tổng mọi lá`.
+2. Tính tổng `window` lá đầu làm `cur`, đặt `smallest = cur`.
+3. Trượt cửa sổ từng bước: cộng lá mới vào bên phải, trừ lá rời bên trái, cập nhật `smallest`.
+4. Trả về `total - smallest`. Khi `k = n`, cửa sổ rỗng, đáp án là `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt tính tổng và một lượt trượt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Lấy từ hai đầu" luôn tương đương "giữ lại một đoạn liên tiếp ở giữa".
+- **Đảo bài toán sang phần bù** thường biến bài lạ thành bài quen (ở đây là cửa sổ trượt cố định).
+- Tham lam "mỗi bước lấy lá lớn hơn ở hai đầu" là sai: với `[2, 100, 1, 3]`, `k = 2`, tham lam lấy 3 rồi 2 được 5, trong khi lấy 2 rồi 100 được 102. Phải xét mọi cách chia trái/phải.
+
+### Bài nâng cao gợi ý
+
+- [1658. Minimum Operations to Reduce X to Zero](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/): cũng lấy từ hai đầu, đảo thành tìm đoạn giữa dài nhất có tổng cho trước.
+- [1052. Grumpy Bookstore Owner](#p1052): cửa sổ trượt kích thước cố định để chọn đoạn mang lại lợi ích lớn nhất.
+- [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): khi cửa sổ không chỉ cần tổng mà cần giá trị lớn nhất, phải dùng hàng đợi đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Prefix Sum, Sliding Window)
+- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Prefix Sum, Sliding Window)
+
+---
+
+## <a id="p1438"></a>1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit
+
+**Độ khó:** Trung bình · **Tag:** Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) · [Lời giải 4 ngôn ngữ](../../medium/1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/)
+
+### Bài toán hỏi gì
+
+Cho mảng số nguyên và số `limit`. Tìm độ dài đoạn con liên tiếp dài nhất mà hiệu tuyệt đối giữa **hai phần tử bất kỳ** trong đoạn không vượt quá `limit`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn con, với mỗi đoạn tính max và min. O(n²) nếu cập nhật max/min khi mở rộng, vẫn quá chậm với n = 10^5.
+- **Đổi điều kiện:** "mọi cặp lệch nhau không quá `limit`" tương đương với **`max − min ≤ limit`**. Thay vì nghĩ về n² cặp, chỉ cần theo dõi hai giá trị.
+- **Tính đơn điệu:** nếu một đoạn thỏa điều kiện thì mọi đoạn con của nó cũng thỏa (bỏ bớt phần tử chỉ làm max giảm, min tăng). Đây chính là dấu hiệu của **cửa sổ trượt**: mở rộng bên phải, khi vi phạm thì co bên trái.
+- **Vấn đề còn lại:** cửa sổ thay đổi ở cả hai đầu, cần biết max và min của cửa sổ nhanh. Có hai lựa chọn:
+  - Cấu trúc có thứ tự (multiset, cây cân bằng) hoặc hai heap với xóa trễ: O(log n) mỗi bước.
+  - **Hàng đợi đơn điệu**: O(1) khấu hao. Đây là cách ta chọn.
+- **Ý tưởng hàng đợi đơn điệu cho max:** khi phần tử mới `x` vào, mọi phần tử cũ nhỏ hơn `x` sẽ **không bao giờ** còn là max nữa (vì `x` đến sau, nên rời cửa sổ sau chúng). Vứt chúng đi từ cuối hàng đợi. Hàng đợi vì thế giảm dần (không tăng), đầu hàng là max. Hàng đợi cho min làm ngược lại.
+- Giữ lại các giá trị **bằng nhau** (chỉ loại phần tử nhỏ hơn hẳn), để khi `nums[left]` rời cửa sổ, ta chỉ cần so nó với đầu hàng và bỏ đúng một bản.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt hai con trỏ với điều kiện đơn điệu, như [3. Longest Substring Without Repeating Characters](#p0003).
+- Hàng đợi hai đầu (deque).
+- Hàng đợi đơn điệu cho max cửa sổ, như [239. Sliding Window Maximum](#p0239).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [8, 2, 4, 7]`, `limit = 4` (hàng đợi ghi theo giá trị):
+
+```mermaid
+flowchart TD
+    A["right = 0, x = 8<br/>maxq = [8], minq = [8]<br/>8 − 8 = 0, độ dài 1"] --> B["right = 1, x = 2<br/>maxq = [8, 2], minq = [2]<br/>8 − 2 = 6 > 4: bỏ 8, left = 1<br/>độ dài 1"]
+    B --> C["right = 2, x = 4<br/>maxq = [4], minq = [2, 4]<br/>4 − 2 = 2, độ dài 2"]
+    C --> D["right = 3, x = 7<br/>maxq = [7], minq = [2, 4, 7]<br/>7 − 2 = 5 > 4: bỏ 2, left = 2<br/>7 − 4 = 3, độ dài 2"]
+    D --> R(["Đáp án 2"])
+```
+
+Một bước của thuật toán:
+
+```mermaid
+flowchart TD
+    S["Phần tử mới x"] --> P1["maxq: bỏ cuối khi cuối < x, rồi thêm x"]
+    P1 --> P2["minq: bỏ cuối khi cuối > x, rồi thêm x"]
+    P2 --> Q{"đầu maxq − đầu minq > limit?"}
+    Q -- "Có" --> SH["Nếu nums[left] là đầu hàng nào thì bỏ<br/>left tăng 1"] --> Q
+    Q -- "Không" --> U["Cập nhật đáp án với right − left + 1"]
+```
+
+### Các bước giải
+
+1. Khởi tạo hai deque rỗng `maxq`, `minq`, `left = 0`, `best = 0`.
+2. Với mỗi `right`: đưa `nums[right]` vào `maxq` (bỏ các phần tử cuối nhỏ hơn) và `minq` (bỏ các phần tử cuối lớn hơn).
+3. Trong khi `maxq[0] − minq[0] > limit`: nếu `nums[left]` bằng đầu `maxq` thì bỏ đầu `maxq`; tương tự với `minq`; tăng `left`.
+4. Cập nhật `best = max(best, right − left + 1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử vào và ra mỗi deque tối đa một lần.
+- **Bộ nhớ:** O(n) cho hai deque trong trường hợp xấu nhất.
+
+### Sau bài này bạn nên biết
+
+- "Mọi cặp lệch không quá L" ⇔ "max − min ≤ L": chuyển điều kiện trên cặp thành điều kiện trên hai đại lượng.
+- Điều kiện đơn điệu theo bao hàm ⇒ cửa sổ trượt.
+- Hàng đợi đơn điệu cho max/min của cửa sổ trong O(1) khấu hao; cẩn thận khi có giá trị trùng.
+- Trong JavaScript, `shift()` trên mảng là O(n); dùng chỉ số đầu hàng để tránh chậm.
+
+### Bài nâng cao gợi ý
+
+- [239. Sliding Window Maximum](#p0239): bài gốc của hàng đợi đơn điệu với cửa sổ cố định.
+- [2762. Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/): cùng điều kiện max − min ≤ 2 nhưng đếm số đoạn thay vì tìm đoạn dài nhất.
+- [862. Shortest Subarray with Sum at Least K](#p0862): hàng đợi đơn điệu trên tổng tiền tố, khi có số âm.
+- [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): hàng đợi đơn điệu tăng tốc quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Ordered Set)
+- [220. Contains Duplicate III](#p0220) (Array, Ordered Set, Sliding Window)
+
+---
+
+## <a id="p1456"></a>1456. Maximum Number of Vowels in a Substring of Given Length
+
+**Độ khó:** Trung bình · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/) · [Lời giải 4 ngôn ngữ](../../medium/1456-maximum-number-of-vowels-in-a-substring-of-given-length/)
+
+### Bài toán hỏi gì
+
+Trong tất cả các chuỗi con có độ dài **đúng bằng `k`** của một chuỗi chữ thường, tìm số nguyên âm (`a`, `e`, `i`, `o`, `u`) lớn nhất mà một chuỗi con như vậy có thể chứa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí bắt đầu, đếm lại số nguyên âm trong `k` ký tự. Có khoảng `n` cửa sổ, mỗi cửa sổ tốn O(k), tổng O(n·k); với `n = k/2 = 50 000` thì là hàng tỷ phép tính.
+- **Quan sát then chốt:** hai cửa sổ liền nhau **chung nhau k − 1 ký tự**. Khi dịch sang phải một bước, chỉ có đúng một ký tự rời đi ở bên trái và một ký tự đi vào ở bên phải. Vậy số nguyên âm thay đổi nhiều nhất là 1, và ta cập nhật được trong O(1) thay vì đếm lại.
+- Đây là mẫu **cửa sổ trượt kích thước cố định**: tính cho cửa sổ đầu, rồi "thêm phần tử mới, bớt phần tử cũ" khi trượt. Đặc trưng nhận biết: đề hỏi về **mọi đoạn liên tiếp có độ dài cố định** và đại lượng cần tính có thể cộng/trừ dần (tổng, số đếm).
+- **Dừng sớm (tùy chọn):** nếu số đếm đạt `k` thì không thể tốt hơn, có thể trả về ngay.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo chỉ số, kiểm tra ký tự thuộc một tập nhỏ.
+- Ý tưởng cửa sổ trượt; bài cửa sổ co giãn như [3. Longest Substring Without Repeating Characters](#p0003) là bước tiếp theo.
+- Tổng tiền tố cũng giải được, nhưng cửa sổ trượt gọn hơn và chỉ cần O(1) bộ nhớ.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abciiidef"`, `k = 3`:
+
+```mermaid
+flowchart LR
+    W0["'abc'<br/>đếm = 1"] -- "+i, −a" --> W1["'bci'<br/>đếm = 1"]
+    W1 -- "+i, −b" --> W2["'cii'<br/>đếm = 2"]
+    W2 -- "+i, −c" --> W3["'iii'<br/>đếm = 3"]
+    W3 -- "+d, −i" --> W4["'iid'<br/>đếm = 2"]
+    W4 --> R(["Lớn nhất = 3"])
+```
+
+Một bước trượt:
+
+```mermaid
+flowchart TD
+    A["Cửa sổ [i − k, i − 1], đếm = c"] --> B{"s[i] là nguyên âm?"}
+    B -- "Có" --> B1["c = c + 1"]
+    B -- "Không" --> C
+    B1 --> C{"s[i − k] là nguyên âm?"}
+    C -- "Có" --> C1["c = c − 1"]
+    C -- "Không" --> D
+    C1 --> D["best = max(best, c)<br/>cửa sổ mới [i − k + 1, i]"]
+```
+
+### Các bước giải
+
+1. Đếm số nguyên âm trong `k` ký tự đầu, gán cho `count` và `best`.
+2. Với `i` từ `k` tới `n − 1`: cộng 1 nếu `s[i]` là nguyên âm, trừ 1 nếu `s[i − k]` là nguyên âm.
+3. Cập nhật `best = max(best, count)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự vào và ra khỏi cửa sổ đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **cửa sổ trượt cố định**: khởi tạo cửa sổ đầu, rồi mỗi bước một phép thêm và một phép bớt.
+- Chú ý chỉ số: ký tự rời đi là `s[i − k]` khi ký tự đi vào là `s[i]`; sai một đơn vị là lỗi phổ biến nhất.
+- Kỹ thuật này áp dụng được cho mọi đại lượng "cộng trừ được" trên đoạn liên tiếp: tổng, số đếm, tần suất ký tự.
+
+### Bài nâng cao gợi ý
+
+- [643. Maximum Average Subarray I](#p0643): cùng mẫu cửa sổ cố định, nhưng với tổng thay vì số đếm.
+- [1343. Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](#p1343): cửa sổ cố định kết hợp điều kiện ngưỡng.
+- [3. Longest Substring Without Repeating Characters](#p0003): chuyển sang cửa sổ **co giãn**, khi độ dài không cố định.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ co giãn với số "lỗi" cho phép, bước tiếp theo tự nhiên.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Sliding Window, String)
+
+---
+
+## <a id="p1493"></a>1493. Longest Subarray of 1's After Deleting One Element
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/) · [Lời giải 4 ngôn ngữ](../../medium/1493-longest-subarray-of-1s-after-deleting-one-element/)
+
+### Bài toán hỏi gì
+
+Cho một mảng nhị phân, bắt buộc xóa đúng một phần tử. Trả về độ dài đoạn liên tiếp dài nhất chỉ gồm số 1 có thể còn lại sau khi xóa (0 nếu không có).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử xóa từng vị trí, rồi đếm đoạn 1 dài nhất. O(n²).
+- **Đổi góc nhìn:** sau khi xóa một phần tử, một đoạn toàn số 1 tương ứng với một **đoạn con liên tiếp của mảng gốc chứa tối đa một số 0** (số 0 đó chính là phần tử bị xóa). Độ dài kết quả là độ dài đoạn đó trừ 1.
+- "Đoạn con dài nhất thỏa một ràng buộc có thể duy trì khi mở rộng / thu hẹp" là dấu hiệu của **cửa sổ trượt**: mở rộng bên phải, khi vi phạm (có hai số 0) thì co bên trái.
+- **Bẫy:** mảng toàn số 1. Cửa sổ không chứa số 0 nào, nhưng ta **vẫn bắt buộc xóa** một phần tử, nên đáp án là `n - 1`. Công thức "độ dài cửa sổ trừ 1" tự động đúng cho cả trường hợp này, không cần xét riêng.
+- Cách khác tương đương: với mỗi số 0, cộng độ dài khối 1 bên trái và bên phải nó. Nhưng cửa sổ trượt tổng quát hơn: đổi "tối đa một số 0" thành "tối đa `k` số 0" là ra bài khác.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật cửa sổ trượt với hai con trỏ `left`, `right`.
+- [3. Longest Substring Without Repeating Characters](#p0003): mẫu cửa sổ trượt "dài nhất thỏa điều kiện".
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [0, 1, 1, 1, 0, 1, 1, 0, 1]`, theo dõi cửa sổ (chỉ số `left..right`):
+
+```mermaid
+flowchart TD
+    A["right = 0..3: cửa sổ 0..3<br/>một số 0, ứng viên 3"] --> B["right = 4: hai số 0<br/>co left qua chỉ số 0 → left = 1"]
+    B --> C["right = 6: cửa sổ 1..6<br/>một số 0 (chỉ số 4), ứng viên 5"]
+    C --> D["right = 7: hai số 0<br/>co left qua chỉ số 4 → left = 5"]
+    D --> E["right = 8: cửa sổ 5..8<br/>ứng viên 3"]
+    E --> R(["Đáp án 5"])
+```
+
+```mermaid
+flowchart LR
+    R1["Thêm nums[right]"] --> Z{"Cửa sổ có<br/>hơn một số 0?"}
+    Z -- "Có" --> SH["Bỏ nums[left], left++"] --> Z
+    Z -- "Không" --> UP["best = max(best, right - left)"]
+    UP --> R1
+```
+
+### Các bước giải
+
+1. `left = 0`, `zeros = 0`, `best = 0`.
+2. Với mỗi `right`: nếu `nums[right] == 0` thì tăng `zeros`.
+3. Khi `zeros > 1`: nếu `nums[left] == 0` thì giảm `zeros`; tăng `left`.
+4. Cập nhật `best = max(best, right - left)` (độ dài cửa sổ trừ phần tử bị xóa).
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi con trỏ chỉ tiến tối đa `n` bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Dịch đề bài về dạng "đoạn con liên tiếp dài nhất chứa tối đa `k` phần tử xấu" là chìa khóa của cả một họ bài.
+- Chú ý điều kiện **bắt buộc** (phải xóa đúng một phần tử) ảnh hưởng tới đáp án biên như mảng toàn 1.
+- Trong cửa sổ trượt "dài nhất", cập nhật đáp án **sau** khi đã co cửa sổ về trạng thái hợp lệ.
+
+### Bài nâng cao gợi ý
+
+- [1004. Max Consecutive Ones III](#p1004): tổng quát lên tối đa `k` số 0 được lật.
+- [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485): bản dễ nhất, đếm đoạn 1 dài nhất.
+- [424. Longest Repeating Character Replacement](#p0424): cùng mẫu cửa sổ "tối đa `k` phần tử khác", trên chuỗi.
+- [2024. Maximize the Confusion of an Exam](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/): chạy cửa sổ hai lần cho hai loại ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Dynamic Programming, Sliding Window)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Dynamic Programming, Sliding Window)
+- [718. Maximum Length of Repeated Subarray](#p0718) (Array, Dynamic Programming, Sliding Window)
+- [978. Longest Turbulent Subarray](#p0978) (Array, Dynamic Programming, Sliding Window)
+- [1031. Maximum Sum of Two Non-Overlapping Subarrays](#p1031) (Array, Dynamic Programming, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Dynamic Programming, Sliding Window)
+
+---
+
+## <a id="p1499"></a>1499. Max Value of Equation
+
+**Độ khó:** Khó · **Tag:** Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/max-value-of-equation/) · [Lời giải 4 ngôn ngữ](../../hard/1499-max-value-of-equation/)
+
+### Bài toán hỏi gì
+
+Cho các điểm trên mặt phẳng, đã sắp theo `x` tăng ngặt, và số `k`. Trong các cặp điểm có hoành độ cách nhau không quá `k`, tìm giá trị lớn nhất của `yi + yj + |xi - xj|`. Đề đảm bảo có ít nhất một cặp hợp lệ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp trong khoảng cách `k`, O(n²) khi điểm dày đặc.
+- **Gỡ dấu giá trị tuyệt đối:** vì mảng đã sắp theo `x`, với `i < j` ta có `|xi - xj| = xj - xi`. Biểu thức tách thành **(yj + xj) + (yi − xi)**. Phần đầu chỉ phụ thuộc `j`, phần sau chỉ phụ thuộc `i`.
+- **Câu hỏi mở khóa:** khi đứng ở `j`, ta chỉ cần **giá trị lớn nhất của `yi − xi`** trong các điểm trước đó có `xj − xi ≤ k`. Tập ứng viên là một **cửa sổ trượt** (đầu trái bị loại khi quá xa, đầu phải thêm điểm mới). "Max trên cửa sổ trượt" là đúng việc của **hàng đợi đơn điệu**.
+- **Vì sao được loại bỏ ở cuối deque:** khi điểm mới `j` có `yj − xj` lớn hơn hoặc bằng một ứng viên cũ, ứng viên cũ vừa **kém hơn** vừa **hết hạn sớm hơn** (x nhỏ hơn). Nó không bao giờ là đáp án tốt nhất nữa, nên vứt đi. Nhờ vậy deque luôn giảm dần theo `y − x` và đầu deque là ứng viên tốt nhất.
+- Thứ tự thao tác quan trọng: **truy vấn trước, rồi mới thêm** `j`, để không ghép một điểm với chính nó.
+
+### Kiến thức cần có trước
+
+- Biến đổi đại số để tách biến (tách biểu thức thành phần của `i` và phần của `j`).
+- Hàng đợi hai đầu (deque) và mẫu **hàng đợi đơn điệu** cho max trên cửa sổ trượt.
+- Heap (hàng đợi ưu tiên) như một cách thay thế.
+
+### Ý tưởng và sơ đồ
+
+Với `points = [[1, 3], [2, 0], [5, 10], [6, -10]]`, `k = 1`. Deque lưu `(y − x, x)`:
+
+```mermaid
+flowchart TD
+    A["(1, 3): deque rỗng, không truy vấn<br/>thêm (2, 1)"] --> B["(2, 0): đầu (2, 1) hợp lệ, 2 - 1 ≤ 1<br/>ứng viên 2 + 0 + 2 = 4<br/>-2 < 2, thêm (-2, 2)"]
+    B --> C["(5, 10): loại (2, 1) và (-2, 2) vì quá xa<br/>deque rỗng, thêm (5, 5)"]
+    C --> D["(6, -10): đầu (5, 5) hợp lệ<br/>ứng viên 5 + (-10) + 6 = 1"]
+    D --> R(["Đáp án 4"])
+```
+
+Vòng xử lý cho mỗi điểm:
+
+```mermaid
+flowchart LR
+    P["Điểm (x, y)"] --> F["Bỏ đầu deque<br/>khi x - đầu.x > k"]
+    F --> Q{"Deque còn phần tử?"}
+    Q -- "Có" --> UPD["best = max(best, đầu.diff + y + x)"]
+    Q -- "Không" --> BK
+    UPD --> BK["Bỏ cuối deque<br/>khi cuối.diff <= y - x"]
+    BK --> PUSH["Thêm (y - x, x) vào cuối"]
+```
+
+### Các bước giải
+
+1. Khởi tạo deque rỗng chứa cặp `(y − x, x)`, `best = −∞`.
+2. Với mỗi điểm `(x, y)` theo thứ tự:
+   - bỏ phần tử đầu khi `x − đầu.x > k`;
+   - nếu deque không rỗng, cập nhật `best` với `đầu.diff + y + x`;
+   - bỏ phần tử cuối khi `cuối.diff ≤ y − x`, rồi thêm `(y − x, x)`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi điểm vào và ra deque tối đa một lần.
+- **Bộ nhớ:** O(n) cho deque trong trường hợp xấu nhất.
+
+### Sau bài này bạn nên biết
+
+- Khi biểu thức có dạng `f(i) + g(j)` với ràng buộc cửa sổ trên `i`, hãy **tách biến** rồi tối ưu `f(i)` trên cửa sổ.
+- **Hàng đợi đơn điệu** cho max/min trên cửa sổ trượt trong O(1) khấu hao; quy tắc loại bỏ: "kém hơn và hết hạn sớm hơn thì vứt".
+- Dùng heap cũng được (O(n log n)), với kỹ thuật **xóa lười**: chỉ bỏ đỉnh heap khi nó đã ra ngoài cửa sổ.
+- Trong JS/TS, mô phỏng deque bằng mảng và một chỉ số `head` để tránh `shift()` tốn O(n).
+
+### Bài nâng cao gợi ý
+
+- [239. Sliding Window Maximum](#p0239): bài gốc của hàng đợi đơn điệu.
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425): DP mà mỗi bước cần max trên cửa sổ `k` phần tử trước, dùng deque đơn điệu.
+- [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): cùng mẫu DP + deque đơn điệu.
+- [862. Shortest Subarray with Sum at Least K](#p0862): deque đơn điệu trên tổng tiền tố, khó hơn một bậc.
+
+### Bài liên quan (cùng tag)
+
+- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Heap (Priority Queue), Sliding Window)

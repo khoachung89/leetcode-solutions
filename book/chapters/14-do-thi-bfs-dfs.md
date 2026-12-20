@@ -123,6 +123,10 @@ flowchart TD
 | 1376 | [Time Needed to Inform All Employees](#p1376) | Trung bình | DFS over the management tree |
 | 1377 | [Frog Position After T Seconds](#p1377) | Khó | BFS with path probabilities |
 | 1391 | [Check if There is a Valid Path in a Grid](#p1391) | Trung bình | DFS with two-way connection check |
+| 1443 | [Minimum Time to Collect All Apples in a Tree](#p1443) | Trung bình | Count edges above subtrees that contain an apple |
+| 1462 | [Course Schedule IV](#p1462) | Trung bình | Topological order with propagated reachability |
+| 1466 | [Reorder Routes to Make All Paths Lead to the City Zero](#p1466) | Trung bình | BFS from city 0 counting edges that point away |
+| 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489) | Khó | Kruskal rerun per edge with that edge removed, then forced |
 
 ---
 
@@ -665,7 +669,7 @@ Với đồ thị bên phải, ban đầu không môn nào có bậc vào 0, hà
 
 - [210. Course Schedule II](#p0210): cùng thuật toán, nhưng phải trả về chính thứ tự học.
 - [802. Find Eventual Safe States](#p0802): tìm các đỉnh không thể đi vào chu trình, làm Kahn trên đồ thị đảo chiều.
-- [1462. Course Schedule IV](https://leetcode.com/problems/course-schedule-iv/): trả lời nhiều truy vấn "môn này có phải điều kiện (gián tiếp) của môn kia", kết hợp tô-pô với lan truyền tập hợp.
+- [1462. Course Schedule IV](#p1462): trả lời nhiều truy vấn "môn này có phải điều kiện (gián tiếp) của môn kia", kết hợp tô-pô với lan truyền tập hợp.
 - [630. Course Schedule III](11-tham-lam.md#p0630): tên giống nhưng là bài tham lam với hàng đợi ưu tiên, hữu ích để thấy cùng bối cảnh có thể dẫn tới kỹ thuật khác hẳn.
 
 ### Bài liên quan (cùng tag)
@@ -758,7 +762,7 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
-- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [1462. Course Schedule IV](#p1462) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -840,7 +844,7 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
-- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [1462. Course Schedule IV](#p1462) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -3069,7 +3073,7 @@ flowchart TD
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
-- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [1462. Course Schedule IV](#p1462) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -3656,9 +3660,9 @@ Thăm dò `acckzz` chia ba ứng viên còn lại thành ba nhóm một phần t
 - [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Game Theory, Math, Minimax)
 - [877. Stone Game](10-quy-hoach-dong.md#p0877) (Array, Game Theory, Math, Minimax)
 - [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Game Theory, Math, Minimax)
+- [1406. Stone Game III](10-quy-hoach-dong.md#p1406) (Array, Game Theory, Math, Minimax)
 - [292. Nim Game](05-toan-va-bit.md#p0292) (Game Theory, Math, Minimax)
 - [375. Guess Number Higher or Lower II](10-quy-hoach-dong.md#p0375) (Game Theory, Math, Minimax)
-- [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Array, Math, String)
 
 ---
 
@@ -3741,12 +3745,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1494. Parallel Courses II](10-quy-hoach-dong.md#p1494) (Bit Manipulation, Bitmask, Dynamic Programming, Graph Theory)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Dynamic Programming, Graph Theory)
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [473. Matchsticks to Square](09-quay-lui.md#p0473) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](09-quay-lui.md#p0526) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Bit Manipulation, Bitmask, Dynamic Programming)
-- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -5733,7 +5737,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1568. Minimum Number of Days to Disconnect Island](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/): đáp án chỉ là 0, 1 hoặc 2; ô "khớp" (articulation point) cho biết khi nào là 1.
-- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/): cũng hỏi cạnh nào "then chốt", nhưng với cây khung nhỏ nhất.
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489): cũng hỏi cạnh nào "then chốt", nhưng với cây khung nhỏ nhất.
 - [547. Number of Provinces](#p0547): nền tảng đếm thành phần liên thông bằng DFS hoặc Union-Find.
 
 ### Bài liên quan (cùng tag)
@@ -6883,7 +6887,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [743. Network Delay Time](#p0743): đường đi ngắn nhất một nguồn với Dijkstra.
-- [1462. Course Schedule IV](https://leetcode.com/problems/course-schedule-iv/): dùng cùng khung Floyd–Warshall nhưng cho quan hệ "đến được" (bao đóng bắc cầu).
+- [1462. Course Schedule IV](#p1462): dùng cùng khung Floyd–Warshall nhưng cho quan hệ "đến được" (bao đóng bắc cầu).
 - [787. Cheapest Flights Within K Stops](#p0787): đường ngắn nhất có giới hạn số chặng, gần với Bellman–Ford.
 - [399. Evaluate Division](#p0399): đánh giá phép chia, có thể giải bằng Floyd–Warshall trên tích các tỉ số.
 
@@ -7227,7 +7231,7 @@ Thứ tự lấy ra không quan trọng: mỗi nút mang sẵn thời điểm c�
 ### Bài nâng cao gợi ý
 
 - [743. Network Delay Time](#p0743): cùng câu hỏi "khi nào nút cuối nhận tín hiệu" nhưng trên đồ thị có chu trình, cần Dijkstra.
-- [1443. Minimum Time to Collect All Apples in a Tree](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/): DFS trên cây dựng từ danh sách cạnh, cộng chi phí đi và về.
+- [1443. Minimum Time to Collect All Apples in a Tree](#p1443): DFS trên cây dựng từ danh sách cạnh, cộng chi phí đi và về.
 - [1377. Frog Position After T Seconds](#p1377): cũng lan từ gốc xuống, nhưng mang theo xác suất thay vì thời gian.
 
 ### Bài liên quan (cùng tag)
@@ -7319,7 +7323,7 @@ Với `t = 2, target = 4`: `d = 2 = t`, đáp án 1/6. Với `t = 1, target = 7`
 
 - [688. Knight Probability in Chessboard](10-quy-hoach-dong.md#p0688): lan xác suất theo từng bước trên lưới bằng quy hoạch động.
 - [837. New 21 Game](10-quy-hoach-dong.md#p0837): xác suất với cửa sổ trượt, khi các trạng thái chồng lấn nhau thay vì tạo thành cây.
-- [1443. Minimum Time to Collect All Apples in a Tree](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/): cũng treo cây tại đỉnh 0 rồi DFS, nhưng tính chi phí thay vì xác suất.
+- [1443. Minimum Time to Collect All Apples in a Tree](#p1443): cũng treo cây tại đỉnh 0 rồi DFS, nhưng tính chi phí thay vì xác suất.
 
 ### Bài liên quan (cùng tag)
 
@@ -7425,3 +7429,335 @@ flowchart TD
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p1443"></a>1443. Minimum Time to Collect All Apples in a Tree
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1443-minimum-time-to-collect-all-apples-in-a-tree/)
+
+### Bài toán hỏi gì
+
+Có một cây vô hướng `n` đỉnh, một số đỉnh có táo. Xuất phát từ đỉnh 0, mỗi lần đi qua một cạnh mất 1 giây; cần thu hết táo rồi quay về đỉnh 0. Tìm thời gian ngắn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đường đi, thử thứ tự thăm các quả táo: số thứ tự bùng nổ, và cũng không cần thiết.
+- **Câu hỏi đúng:** thay vì nghĩ về **đường đi**, hãy nghĩ về **từng cạnh**: cạnh nào bắt buộc phải đi, và đi mấy lần?
+- Gốc cây tại 0. Xét cạnh nối đỉnh `v` với cha của nó. Nếu cây con của `v` có táo, ta buộc phải đi xuống qua cạnh này và đi lên lại: đúng **2 lần**. Nếu cây con không có táo, không có lý do gì để đi xuống.
+- Một hành trình DFS chỉ đi vào các cây con có táo sẽ đi mỗi cạnh cần thiết đúng 2 lần, nên đây cũng là cận dưới đạt được. Đáp án là `2 ×` số đỉnh khác gốc có cây con chứa táo.
+- "Cây con có táo không?" là một thông tin **tổng hợp từ dưới lên**: đỉnh `v` cần nếu bản thân có táo hoặc một con của nó cần. Đây là DP trên cây đơn giản nhất.
+- Bẫy: cạnh cho dưới dạng `[a, b]` **không** đảm bảo `a` là cha. Phải dựng danh sách kề vô hướng và tự tìm cha bằng BFS/DFS từ 0.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây bằng danh sách kề, duyệt BFS/DFS để định gốc.
+- Ý tưởng DP trên cây: thông tin của cha được tính từ thông tin của các con, như trong [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124).
+- Xử lý thứ tự "con trước cha" bằng cách duyệt ngược thứ tự BFS (tránh đệ quy sâu).
+
+### Ý tưởng và sơ đồ
+
+Cây mẫu, đỉnh có táo được đánh dấu (táo):
+
+```mermaid
+flowchart TD
+    N0["0"] --> N1["1"]
+    N0 --> N2["2 (táo)"]
+    N1 --> N4["4 (táo)"]
+    N1 --> N5["5 (táo)"]
+    N2 --> N3["3"]
+    N2 --> N6["6"]
+```
+
+Các cạnh phía trên 1, 2, 4, 5 cần đi (cây con có táo); các cạnh phía trên 3 và 6 thì không. Đáp án: `4 × 2 = 8`.
+
+Quyết định cho từng đỉnh khi duyệt từ dưới lên:
+
+```mermaid
+flowchart TD
+    V["Đỉnh v (khác gốc), các con đã xử lý xong"] --> Q{"need[v]?<br/>(có táo hoặc con cần)"}
+    Q -- "Có" --> A["Cộng 2 giây<br/>đặt need[cha] = true"]
+    Q -- "Không" --> B["Bỏ qua cạnh này"]
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề vô hướng từ `edges`.
+2. BFS từ đỉnh 0 để có thứ tự duyệt và mảng `parent`.
+3. Khởi tạo `need = hasApple`.
+4. Duyệt thứ tự BFS **từ cuối về đầu**, bỏ qua gốc: nếu `need[v]` thì cộng 2 và đặt `need[parent[v]] = true`.
+5. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi đỉnh và cạnh được xét hằng số lần.
+- **Bộ nhớ:** O(n) cho danh sách kề và các mảng phụ.
+
+### Sau bài này bạn nên biết
+
+- Với bài "đi hết rồi quay về" trên cây, hãy đếm **mỗi cạnh** được đi bao nhiêu lần thay vì dựng đường đi.
+- Thông tin "cây con có chứa X" lan từ lá lên gốc: một mẫu DP trên cây rất phổ biến.
+- Duyệt ngược thứ tự BFS cho thứ tự "con trước cha" mà không cần đệ quy.
+- Đừng tin hướng của cạnh trong đầu vào; luôn tự định gốc.
+
+### Bài nâng cao gợi ý
+
+- [979. Distribute Coins in Binary Tree](13-cay-nhi-phan.md#p0979): cũng đếm lưu lượng qua từng cạnh, tính từ cây con.
+- [1377. Frog Position After T Seconds](#p1377): duyệt cây vô hướng từ gốc 0, cần tự xác định cha con.
+- [2603. Collect Coins in a Tree](https://leetcode.com/problems/collect-coins-in-a-tree/): phiên bản khó hơn, được thu từ khoảng cách 2 và được chọn điểm xuất phát.
+- [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124): DP trên cây kinh điển, gộp thông tin từ hai cây con.
+
+### Bài liên quan (cùng tag)
+
+- [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](13-cay-nhi-phan.md#p1123) (Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Tree)
+- [508. Most Frequent Subtree Sum](13-cay-nhi-phan.md#p0508) (DP on Trees, Depth-First Search, Hash Table, Tree)
+- [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [690. Employee Importance](#p0690) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [863. All Nodes Distance K in Binary Tree](13-cay-nhi-phan.md#p0863) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
+
+---
+
+## <a id="p1462"></a>1462. Course Schedule IV
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule-iv/) · [Lời giải 4 ngôn ngữ](../../medium/1462-course-schedule-iv/)
+
+### Bài toán hỏi gì
+
+Có `n` khóa học và các cặp điều kiện tiên quyết trực tiếp `[a, b]` (phải học `a` trước `b`), không có chu trình. Với mỗi truy vấn `[u, v]`, trả lời `u` có phải là điều kiện tiên quyết của `v` hay không, kể cả gián tiếp qua một chuỗi khóa học.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, chạy BFS/DFS từ `u` xem có tới được `v` không. Mỗi truy vấn O(n + E); với tới 10⁴ truy vấn và đồ thị dày (E tới khoảng 5 000) thì vẫn chạy được nhưng lặp lại rất nhiều công việc giống nhau.
+- **Quan sát:** đồ thị nhỏ (`n ≤ 100`) còn số truy vấn lớn. Đó là tín hiệu nên **tiền xử lý toàn bộ bảng "ai tới được ai"** (bao đóng bắc cầu) một lần, rồi trả lời mỗi truy vấn trong O(1). Bảng `n × n` chỉ có 10⁴ ô.
+- **Tính bảng thế nào?** Nếu biết đầy đủ tập tiên quyết của `u`, thì với cạnh `u → v`, tập tiên quyết của `v` nhận thêm `u` **và toàn bộ** tập của `u`. Vấn đề là phải xử lý `u` **sau khi** tập của nó đã đầy đủ, tức là theo **thứ tự tô-pô**. Thuật toán Kahn cho ta đúng thứ tự đó: một nút chỉ được lấy ra khi mọi cạnh đi vào nó đã được xử lý.
+- **Cách thay thế:** Floyd-Warshall cho bao đóng bắc cầu, `reach[i][j] |= reach[i][k] && reach[k][j]` với ba vòng lặp lồng nhau, O(n³) = 10⁶. Ngắn gọn và cũng đúng; cách tô-pô nhanh hơn khi đồ thị thưa.
+
+### Kiến thức cần có trước
+
+- Đồ thị có hướng, bậc vào, sắp xếp tô-pô bằng thuật toán Kahn: [207. Course Schedule](#p0207) và [210. Course Schedule II](#p0210).
+- Bao đóng bắc cầu và ý tưởng Floyd-Warshall.
+- Đánh đổi "tiền xử lý một lần, truy vấn O(1)".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 3`, các cạnh `1 → 2`, `1 → 0`, `2 → 0`. Thứ tự tô-pô là 1, 2, 0:
+
+```mermaid
+flowchart LR
+    C1["Khóa 1<br/>tiên quyết: {}"] --> C2["Khóa 2<br/>tiên quyết: {1}"]
+    C1 --> C0["Khóa 0<br/>tiên quyết: {1, 2}"]
+    C2 --> C0
+```
+
+Khi xử lý cạnh `2 → 0`, khóa 0 nhận `2` và toàn bộ tập của khóa 2 (tức là `1`). Truy vấn `[1, 0]` và `[1, 2]` đều trả về `true`.
+
+Vòng lặp chính của thuật toán:
+
+```mermaid
+flowchart TD
+    I["Đưa mọi khóa có bậc vào 0 vào hàng đợi"] --> P{"Hàng đợi rỗng?"}
+    P -- "Có" --> A(["Trả lời truy vấn [u, v]<br/>bằng pre[v][u]"])
+    P -- "Không" --> U["Lấy u ra<br/>(tập tiên quyết của u đã đầy đủ)"]
+    U --> E["Với mỗi cạnh u → v:<br/>pre[v][u] = true<br/>pre[v] |= pre[u]"]
+    E --> D["Giảm bậc vào của v;<br/>bằng 0 thì đưa v vào hàng đợi"]
+    D --> P
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề và mảng bậc vào từ các cặp tiên quyết.
+2. Tạo bảng `pre` kích thước `n × n` toàn `false`; đưa các khóa có bậc vào 0 vào hàng đợi.
+3. Lấy `u` ra; với mỗi `v` kề: đặt `pre[v][u] = true`, chép mọi ô `true` của hàng `pre[u]` sang hàng `pre[v]`, giảm bậc vào của `v` và đưa vào hàng đợi khi bằng 0.
+4. Trả lời mỗi truy vấn `[u, v]` bằng `pre[v][u]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·E + q): mỗi cạnh chép một hàng `n` ô; tệ nhất O(n³) khi đồ thị dày, cộng O(1) mỗi truy vấn.
+- **Bộ nhớ:** O(n²) cho bảng.
+
+### Sau bài này bạn nên biết
+
+- **Thứ tự tô-pô** đảm bảo khi xử lý một nút thì mọi thông tin "từ phía trước" đã đầy đủ: đây là nền tảng của DP trên DAG.
+- Khi đồ thị nhỏ mà truy vấn nhiều, **tiền xử lý bao đóng bắc cầu** rồi trả lời O(1).
+- Chú ý chiều của truy vấn: `[u, v]` hỏi `u` có đứng trước `v` không, tức là tra `pre[v][u]`, rất dễ nhầm chiều.
+- Có thể tăng tốc bằng bitset: mỗi hàng là một số nguyên lớn, phép "chép hàng" thành một phép OR.
+
+### Bài nâng cao gợi ý
+
+- [207. Course Schedule](#p0207): chỉ hỏi có chu trình hay không, bài nhập môn của sắp xếp tô-pô.
+- [210. Course Schedule II](#p0210): trả về chính thứ tự tô-pô.
+- [399. Evaluate Division](#p0399): truy vấn trên đồ thị có trọng số, có thể giải bằng Floyd-Warshall hoặc DFS.
+- [2192. All Ancestors of a Node in a Directed Acyclic Graph](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/): liệt kê tập tổ tiên của mọi nút, cùng kỹ thuật lan truyền theo thứ tự tô-pô.
+
+### Bài liên quan (cùng tag)
+
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+
+---
+
+## <a id="p1466"></a>1466. Reorder Routes to Make All Paths Lead to the City Zero
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/) · [Lời giải 4 ngôn ngữ](../../medium/1466-reorder-routes-to-make-all-paths-lead-to-the-city-zero/)
+
+### Bài toán hỏi gì
+
+Có `n` thành phố nối bởi `n - 1` con đường một chiều; nếu bỏ qua chiều thì các con đường tạo thành một cây. Hỏi phải đảo chiều ít nhất bao nhiêu con đường để từ mọi thành phố đều lái xe được về thành phố 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử đảo từng tập con đường rồi kiểm tra; số tập là 2^(n-1), bất khả thi. Hoặc với mỗi thành phố tìm đường về 0 rồi đếm cạnh sai, O(n²) và dễ đếm trùng.
+- **Quan sát mở khóa:** đồ thị vô hướng là **cây**, nên giữa 0 và mỗi thành phố có **đúng một** đường đi. Vì thế mỗi con đường có một chiều "đúng" duy nhất: chiều **hướng về 0**. Không có lựa chọn nào khác, nên không cần tối ưu gì cả, chỉ cần **đếm** những đường đang sai chiều.
+- Làm sao biết đường nào sai chiều? Đi từ 0 **ra ngoài** (BFS/DFS trên đồ thị vô hướng). Khi bước từ `u` (gần 0 hơn) sang `v` (xa hơn), nếu con đường gốc là `u → v` thì nó đang chỉ **ra xa** 0, phải đảo. Nếu gốc là `v → u` thì đã đúng.
+- Mẹo cài đặt: lưu mỗi đường hai lần trong danh sách kề, kèm cờ 1 nếu chiều lưu trùng chiều gốc, 0 nếu là chiều ngược. Khi duyệt từ 0 ra, cộng cờ là xong.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề; BFS hoặc DFS với mảng `seen`.
+- Tính chất của cây: n đỉnh, n - 1 cạnh, đường đi duy nhất giữa hai đỉnh.
+- Duyệt đồ thị cơ bản như trong [133. Clone Graph](#p0133) hoặc [200. Number of Islands](#p0200).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 6`, đường `0→1, 1→3, 2→3, 4→0, 4→5`. Duyệt từ 0 ra ngoài, đánh dấu đường nào phải đảo:
+
+```mermaid
+flowchart TD
+    C0(["0"]) -- "0→1: chỉ ra xa, đảo (+1)" --> C1["1"]
+    C0 -- "4→0: đã hướng về 0" --> C4["4"]
+    C1 -- "1→3: chỉ ra xa, đảo (+1)" --> C3["3"]
+    C4 -- "4→5: chỉ ra xa, đảo (+1)" --> C5["5"]
+    C3 -- "2→3: đã hướng về 0" --> C2["2"]
+```
+
+Tổng cộng 3 lần đảo. Quy tắc tại mỗi cạnh trong lúc duyệt:
+
+```mermaid
+flowchart LR
+    U["Đang ở u, gặp hàng xóm v chưa thăm"] --> Q{"Đường gốc là u → v ?"}
+    Q -- "Có (cờ 1)" --> F["Đếm +1 vì phải đảo"]
+    Q -- "Không (cờ 0)" --> K["Giữ nguyên"]
+    F --> P["Thăm v"]
+    K --> P
+```
+
+### Các bước giải
+
+1. Với mỗi đường `a → b`, thêm `(b, 1)` vào danh sách kề của `a` và `(a, 0)` vào của `b`.
+2. BFS từ 0, đánh dấu đã thăm.
+3. Khi đi từ `u` sang `v` chưa thăm, cộng cờ của cạnh đó vào kết quả.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi đỉnh và mỗi cạnh được xét hằng số lần.
+- **Bộ nhớ:** O(n) cho danh sách kề và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **Cây có hướng cố định:** khi đồ thị vô hướng là cây, đặt một gốc sẽ định nghĩa rõ "cha" và "con" cho mọi cạnh, biến nhiều bài "tối thiểu" thành bài **đếm**.
+- Mẹo **lưu cạnh hai chiều kèm cờ** cho phép duyệt như vô hướng nhưng vẫn nhớ chiều gốc.
+- Ưu tiên BFS hoặc DFS lặp khi `n` lớn để tránh tràn ngăn xếp đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [2858. Minimum Edge Reversals So Every Node Is Reachable](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/): hỏi cùng câu nhưng cho **mọi** gốc; dùng kỹ thuật đổi gốc (rerooting) từ đáp án của bài này.
+- [1376. Time Needed to Inform All Employees](#p1376): duyệt cây từ gốc, cộng dồn trọng số dọc đường.
+- [547. Number of Provinces](#p0547): luyện duyệt đồ thị vô hướng và đếm thành phần liên thông.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p1489"></a>1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree
+
+**Độ khó:** Khó · **Tag:** Union-Find, Graph Theory, Sorting, Minimum Spanning Tree, Strongly Connected Component, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) · [Lời giải 4 ngôn ngữ](../../hard/1489-find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị vô hướng liên thông có trọng số. Phân loại các cạnh (theo chỉ số): cạnh **thiết yếu** là cạnh có mặt trong mọi cây khung nhỏ nhất (MST); cạnh **bán thiết yếu** là cạnh có mặt trong ít nhất một MST nhưng không phải mọi MST.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi MST rồi đếm cạnh nào xuất hiện ở đâu. Số MST có thể bùng nổ theo cấp số mũ (ví dụ nhiều cạnh cùng trọng số), không khả thi.
+- **Đổi câu hỏi "mọi MST" thành phép thử:** cạnh `e` có mặt trong **mọi** MST khi và chỉ khi **bỏ `e` đi** thì không còn cây khung nào nặng bằng trọng số tối ưu `best` (hoặc đồ thị mất liên thông). Một câu hỏi về "tất cả" được biến thành **một lần chạy Kruskal**.
+- **Câu hỏi "ít nhất một MST" cũng thành phép thử:** cạnh `e` nằm trong một MST nào đó khi và chỉ khi **ép buộc chọn `e` trước**, rồi chạy Kruskal như thường, vẫn thu được tổng đúng bằng `best`. Lý do: Kruskal sau khi đã nối `e` cho ra cây khung nhẹ nhất **trong số các cây chứa `e`**; nếu cây đó nặng bằng `best` thì nó chính là một MST.
+- Với số cạnh E ≤ 200, làm hai lần Kruskal cho mỗi cạnh tốn O(E²·α), quá đủ nhanh. Đây là ví dụ đẹp của tư duy "giới hạn nhỏ thì cho phép chạy lại thuật toán chuẩn với một thay đổi nhỏ" thay vì tìm cấu trúc lý thuyết phức tạp (có lời giải O(E log E) dựa trên cầu trong đồ thị nhóm cạnh cùng trọng số, nhưng khó cài hơn nhiều).
+- Thứ tự sắp xếp cạnh theo trọng số chỉ cần làm **một lần** và dùng lại cho mọi lần chạy; chỉ Union-Find phải tạo mới.
+
+### Kiến thức cần có trước
+
+- Cây khung nhỏ nhất và thuật toán Kruskal.
+- Union-Find (Disjoint Set Union) với nén đường đi.
+- Sắp xếp chỉ số theo khóa (sắp mảng chỉ số thay vì sắp chính các cạnh, để giữ chỉ số gốc).
+
+### Ý tưởng và sơ đồ
+
+Mỗi cạnh trải qua tối đa hai phép thử:
+
+```mermaid
+flowchart TD
+    S["best = Kruskal(không ràng buộc)"] --> E["Xét cạnh i"]
+    E --> T1{"Kruskal bỏ cạnh i<br/>> best hoặc mất liên thông?"}
+    T1 -- "Có" --> C(["Thiết yếu"])
+    T1 -- "Không" --> T2{"Kruskal ép chọn cạnh i trước<br/>= best?"}
+    T2 -- "Có" --> P(["Bán thiết yếu"])
+    T2 -- "Không" --> N(["Không thuộc MST nào"])
+```
+
+Ví dụ nhỏ: 4 đỉnh, cạnh 0: (0–1, 2), cạnh 1: (1–2, 2), cạnh 2: (2–3, 7), cạnh 3: (0–2, 2). `best = 2 + 2 + 7 = 11`.
+
+```mermaid
+flowchart LR
+    A["Bỏ cạnh 2 (2–3, 7)<br/>đỉnh 3 bị cô lập"] --> A2(["Cạnh 2 thiết yếu"])
+    B["Bỏ cạnh 0<br/>vẫn có 1 + 3 + 2 = 11"] --> B2["Ép cạnh 0<br/>0 + 1 + 2 = 11"] --> B3(["Cạnh 0 bán thiết yếu"])
+    D["Tam giác 0–1–2 toàn trọng số 2<br/>chọn 2 trong 3 cạnh đều được"] --> D2(["Cạnh 0, 1, 3 cùng là bán thiết yếu"])
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng chỉ số cạnh theo trọng số tăng dần.
+2. Viết `mst(skip, force)`: tạo Union-Find mới; nếu có `force` thì nối hai đầu của nó và cộng trọng số; duyệt các cạnh đã sắp (trừ `skip` và `force`), nối nếu hai đầu khác thành phần; trả về tổng, hoặc vô cùng nếu dùng chưa đủ `n - 1` cạnh.
+3. `best = mst(không, không)`.
+4. Với mỗi cạnh `i` theo thứ tự chỉ số: nếu `mst(skip = i) > best` thì là thiết yếu; ngược lại nếu `mst(force = i) == best` thì là bán thiết yếu.
+5. Trả về `[thiết yếu, bán thiết yếu]` (cả hai đã tăng dần theo chỉ số).
+
+### Độ phức tạp
+
+- **Thời gian:** O(E log E + E²·α(n)): một lần sắp xếp, rồi mỗi cạnh hai lần Kruskal gần tuyến tính.
+- **Bộ nhớ:** O(n + E) cho Union-Find và mảng thứ tự.
+
+### Sau bài này bạn nên biết
+
+- Biến câu hỏi định tính ("có mặt trong mọi / một số lời giải tối ưu") thành **phép thử định lượng** bằng cách chạy lại thuật toán tối ưu với một ràng buộc thêm: cấm phần tử, hoặc ép chọn phần tử.
+- Kruskal rất dễ "tùy biến": ép trước một cạnh, bỏ qua một cạnh, dừng sớm khi đủ `n - 1` cạnh.
+- Thứ tự kiểm tra quan trọng: cạnh thiết yếu cũng thỏa phép thử "ép chọn", nên phải kiểm tra thiết yếu **trước** rồi mới xét bán thiết yếu.
+- Nhớ xử lý trường hợp bỏ cạnh làm đồ thị **mất liên thông** (trả về vô cùng), đó là các cạnh cầu.
+
+### Bài nâng cao gợi ý
+
+- [1584. Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/): MST trên đồ thị đầy đủ, luyện Kruskal và Prim.
+- [1192. Critical Connections in a Network](#p1192): tìm cầu bằng Tarjan, nền tảng cho lời giải nhanh hơn của bài này.
+- [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/): Union-Find với hai loại người dùng và thứ tự ưu tiên cạnh.
+- [684. Redundant Connection](#p0684): Union-Find phát hiện cạnh tạo chu trình.
+
+### Bài liên quan (cùng tag)
+
+- [332. Reconstruct Itinerary](#p0332) (Graph Theory, Sorting)
+- [399. Evaluate Division](#p0399) (Graph Theory, Union-Find)
+- [547. Number of Provinces](#p0547) (Graph Theory, Union-Find)
+- [684. Redundant Connection](#p0684) (Graph Theory, Union-Find)
+- [685. Redundant Connection II](#p0685) (Graph Theory, Union-Find)
+- [721. Accounts Merge](#p0721) (Sorting, Union-Find)

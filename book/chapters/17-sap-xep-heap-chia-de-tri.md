@@ -544,7 +544,7 @@ flowchart LR
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách liên kết, khuôn mẫu gốc của kỹ thuật heap này.
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): cùng bảng hàng/cột tăng, giải được bằng heap hoặc tìm nhị phân trên giá trị.
 - [719. Find K-th Smallest Pair Distance](02-hai-con-tro.md#p0719): phần tử thứ k trong tập cặp, dùng tìm nhị phân trên đáp án.
-- [1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/): mở rộng từ hai mảng lên nhiều hàng.
+- [1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows](08-tim-kiem-nhi-phan.md#p1439): mở rộng từ hai mảng lên nhiều hàng.
 
 ### Bài liên quan (cùng tag)
 
@@ -1447,4 +1447,4 @@ Hàng 0 và hàng 3 cùng 2 lính, hàng 0 có chỉ số nhỏ hơn nên đứn
 - [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [1268. Search Suggestions System](16-cay-tien-to-trie.md#p1268) (Array, Binary Search, Heap (Priority Queue), Sorting)
-- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
+- [1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows](08-tim-kiem-nhi-phan.md#p1439) (Array, Binary Search, Heap (Priority Queue), Matrix)

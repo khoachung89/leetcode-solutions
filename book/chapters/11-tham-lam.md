@@ -83,6 +83,10 @@ flowchart TD
 | 1354 | [Construct Target Array With Multiple Sums](#p1354) | Khó | Reverse simulation with a max-heap and modulo |
 | 1383 | [Maximum Performance of a Team](#p1383) | Khó | Sort by efficiency and keep top-k speeds in a min-heap |
 | 1386 | [Cinema Seat Allocation](#p1386) | Trung bình | Per-row bitmask of reserved seats |
+| 1402 | [Reducing Dishes](#p1402) | Khó | Sort descending, add dishes while the running suffix sum stays positive |
+| 1403 | [Minimum Subsequence in Non-Increasing Order](#p1403) | Dễ | Sort descending, take largest until sum exceeds the rest |
+| 1465 | [Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts](#p1465) | Trung bình | Sort cuts, multiply the widest gap in each direction |
+| 1488 | [Avoid Flood in The City](#p1488) | Trung bình | Greedy: earliest free dry day after the lake filled, found with union-find |
 
 ---
 
@@ -1090,9 +1094,9 @@ flowchart TD
 - [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy, Sorting)
 - [1262. Greatest Sum Divisible by Three](10-quy-hoach-dong.md#p1262) (Array, Dynamic Programming, Greedy, Sorting)
 - [1363. Largest Multiple of Three](05-toan-va-bit.md#p1363) (Array, Dynamic Programming, Greedy, Sorting)
+- [1402. Reducing Dishes](#p1402) (Array, Dynamic Programming, Greedy, Sorting)
 - [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
-- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -1766,8 +1770,8 @@ Với `[1, 2, 3, 4, 4, 5]`: sau dãy `1, 2, 3, 4`, bản `4` thứ hai không n�
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [1338. Reduce Array Size to The Half](#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [1488. Avoid Flood in The City](#p1488) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
-- [480. Sliding Window Median](03-cua-so-truot.md#p0480) (Array, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -2165,7 +2169,7 @@ flowchart TD
 - [621. Task Scheduler](#p0621): cùng ý "chữ nhiều nhất quyết định", nhưng khoảng cách bắt buộc là `n` và được chèn thời gian nghỉ.
 - [1054. Distant Barcodes](#p1054): gần như cùng bài trên mảng số, áp dụng thẳng mẹo rải chẵn/lẻ.
 - [984. String Without AAA or BBB](04-xu-ly-chuoi.md#p0984): tham lam với giới hạn không quá hai ký tự giống nhau liên tiếp.
-- [1405. Longest Happy String](https://leetcode.com/problems/longest-happy-string/): tham lam bằng heap với ba chữ cái và giới hạn liên tiếp.
+- [1405. Longest Happy String](04-xu-ly-chuoi.md#p1405): tham lam bằng heap với ba chữ cái và giới hạn liên tiếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -2747,9 +2751,9 @@ flowchart TD
 - [621. Task Scheduler](#p0621) (Array, Counting, Greedy, Sorting)
 - [1054. Distant Barcodes](#p1054) (Array, Counting, Greedy, Sorting)
 - [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Counting, Greedy, Sorting)
+- [1481. Least Number of Unique Integers after K Removals](01-mang-va-bang-bam.md#p1481) (Array, Counting, Greedy, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Sorting)
 
 ---
 
@@ -3234,7 +3238,7 @@ Trường hợp có hai giá trị cùng tần suất lớn nhất (ví dụ `[1
 - [767. Reorganize String](#p0767): cùng bài trên chuỗi, nhưng phải trả `""` khi không xếp được.
 - [621. Task Scheduler](#p0621): các tác vụ giống nhau phải cách nhau `n` bước; đếm "khung" theo tác vụ nhiều nhất.
 - [984. String Without AAA or BBB](04-xu-ly-chuoi.md#p0984): tham lam xen kẽ hai ký tự với giới hạn độ dài chuỗi lặp.
-- [1405. Longest Happy String](https://leetcode.com/problems/longest-happy-string/): mở rộng sang ba ký tự, dùng heap chọn ký tự nhiều nhất còn đặt được.
+- [1405. Longest Happy String](04-xu-ly-chuoi.md#p1405): mở rộng sang ba ký tự, dùng heap chọn ký tự nhiều nhất còn đặt được.
 
 ### Bài liên quan (cùng tag)
 
@@ -3731,7 +3735,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): đếm tần suất rồi lấy `k` giá trị lớn nhất, có thể dùng sắp xếp theo xô.
-- [1481. Least Number of Unique Integers after K Removals](https://leetcode.com/problems/least-number-of-unique-integers-after-k-removals/): bài ngược lại, tham lam lấy tần suất **nhỏ nhất** trước.
+- [1481. Least Number of Unique Integers after K Removals](01-mang-va-bang-bam.md#p1481): bài ngược lại, tham lam lấy tần suất **nhỏ nhất** trước.
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): đếm tần suất rồi sắp xếp theo tần suất.
 
 ### Bài liên quan (cùng tag)
@@ -4097,3 +4101,339 @@ Ví dụ 3 hàng, đặt (1,2), (1,3), (1,8), (2,6), (3,1), (3,10): hàng 1 bị
 - [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table)
 - [645. Set Mismatch](01-mang-va-bang-bam.md#p0645) (Array, Bit Manipulation, Hash Table)
+
+---
+
+## <a id="p1402"></a>1402. Reducing Dishes
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/reducing-dishes/) · [Lời giải 4 ngôn ngữ](../../hard/1402-reducing-dishes/)
+
+### Bài toán hỏi gì
+
+Mỗi món ăn có một độ hài lòng (có thể âm). Đầu bếp chọn một số món và nấu lần lượt, mỗi món mất một đơn vị thời gian; món nấu ở thời điểm `t` (bắt đầu từ 1) đóng góp `t` nhân độ hài lòng của nó. Hãy chọn món và thứ tự để tổng lớn nhất; không nấu món nào thì tổng là 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con món ăn, với mỗi tập thử mọi thứ tự: hoàn toàn bất khả thi.
+- **Bước 1, cố định tập món thì thứ tự là gì?** Hệ số thời gian tăng dần, nên món có giá trị lớn phải được nấu sau để nhận hệ số lớn (bất đẳng thức sắp xếp lại). Tập món đã chọn luôn được nấu theo thứ tự tăng dần.
+- **Bước 2, nên chọn những món nào?** Rõ ràng nếu bỏ một món mà giữ một món nhỏ hơn nó thì không lợi; tập tối ưu là **một số món lớn nhất**. Câu hỏi còn lại: lấy bao nhiêu món?
+- **Quan sát then chốt:** giả sử đã chọn vài món lớn nhất, tổng giá trị của chúng là `S`. Thêm một món `x` (nhỏ hơn tất cả) vào **đầu** lịch: mọi món cũ lùi một ô, mỗi món được cộng thêm đúng một lần giá trị của nó, tức tổng tăng `S`; còn `x` nấu ở thời điểm 1, đóng góp `x`. Vậy phần lợi là `S + x`, chính là **tổng chạy mới**.
+- Vì thêm món theo thứ tự giảm dần, tổng chạy chỉ đi xuống sau khi các giá trị bắt đầu âm. Ngay khi tổng chạy không còn dương, mọi món sau (còn nhỏ hơn) cũng không giúp được gì: dừng lại.
+- Kết quả: **sắp xếp giảm dần, cộng dồn các tổng tiền tố khi chúng còn dương**. Bài gắn nhãn Hard và DP, nhưng một quan sát tham lam đưa nó về O(n log n) với code vài dòng. Cách DP `dp[i][t]` (xét món thứ `i`, đã nấu `t` món) cũng đúng nhưng tốn O(n²).
+
+### Kiến thức cần có trước
+
+- Sắp xếp và bất đẳng thức sắp xếp lại: ghép lớn với lớn cho tổng tích lớn nhất.
+- Tổng tiền tố (xem [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) về ý tưởng "bỏ khi tổng chạy không còn có lợi").
+- Tư duy "thay đổi biên" (marginal gain): tính xem thêm một phần tử làm tổng thay đổi bao nhiêu.
+
+### Ý tưởng và sơ đồ
+
+Với `[-1, -8, 0, 5, -9]`, sắp giảm dần: `5, 0, -1, -8, -9`.
+
+```mermaid
+flowchart LR
+    S["suffix = 0<br/>total = 0"] --> A["+5: suffix = 5<br/>total = 5"]
+    A --> B["+0: suffix = 5<br/>total = 10"]
+    B --> C["-1: suffix = 4<br/>total = 14"]
+    C --> D["-8: suffix = -4<br/>không dương: dừng"]
+    D --> R(["Trả về 14"])
+```
+
+Kiểm tra lại: các món được chọn `-1, 0, 5` nấu theo thứ tự tăng: `-1·1 + 0·2 + 5·3 = 14`.
+
+Vì sao "thêm vào đầu" lại cộng đúng `S + x`:
+
+```mermaid
+flowchart TD
+    O["Lịch cũ: 0 ở t=1, 5 ở t=2<br/>tổng = 10, S = 5"] --> N["Thêm -1 vào đầu"]
+    N --> M["Lịch mới: -1 ở t=1, 0 ở t=2, 5 ở t=3"]
+    M --> G["Mỗi món cũ được cộng thêm 1 lần giá trị: +S = +5<br/>món mới: -1 · 1 = -1"]
+    G --> T(["Tổng mới = 10 + 5 - 1 = 14<br/>tăng đúng S + x = 4"])
+```
+
+### Các bước giải
+
+1. Sắp xếp các giá trị giảm dần.
+2. Khởi tạo `suffix = 0`, `total = 0`.
+3. Với mỗi giá trị `s`: `suffix += s`; nếu `suffix <= 0` thì dừng; ngược lại `total += suffix`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, vòng lặp chỉ O(n).
+- **Bộ nhớ:** O(1) ngoài phần sắp xếp (O(n) nếu sắp trên bản sao).
+
+### Sau bài này bạn nên biết
+
+- Khi bài có dạng "chọn tập con rồi xếp thứ tự", hãy tách hai câu hỏi: **thứ tự tối ưu cho một tập cố định** và **tập nào cần chọn**. Thường câu đầu có lời giải đóng (sắp xếp), câu sau trở thành bài một chiều.
+- Mẹo **lợi ích biên**: thay vì tính lại cả tổng, hỏi "thêm một phần tử làm tổng đổi bao nhiêu". Ở đây đổi đúng bằng tổng tiền tố mới.
+- Nhãn "Hard" hay "DP" không có nghĩa phải viết DP; DP O(n²) là phương án dự phòng khi chưa thấy quan sát tham lam.
+- Đáp án không bao giờ âm vì luôn được phép không nấu gì; tổng lớn nhất `1000 · (1 + ... + 500)` vẫn vừa kiểu `int`.
+
+### Bài nâng cao gợi ý
+
+- [1029. Two City Scheduling](#p1029): tham lam sau khi sắp xếp theo "chênh lệch lợi ích".
+- [1383. Maximum Performance of a Team](#p1383): sắp xếp theo một tiêu chí, duyệt và giữ phần tốt nhất của tiêu chí còn lại.
+- [1005. Maximize Sum Of Array After K Negations](#p1005): tham lam trên mảng đã sắp xếp, chú ý dấu âm dương.
+- [1751. Maximum Number of Events That Can Be Attended II](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/): chọn tập con có thứ tự thời gian, ở đây buộc phải dùng DP.
+
+### Bài liên quan (cùng tag)
+
+- [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy, Sorting)
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy, Sorting)
+- [1262. Greatest Sum Divisible by Three](10-quy-hoach-dong.md#p1262) (Array, Dynamic Programming, Greedy, Sorting)
+- [1363. Largest Multiple of Three](05-toan-va-bit.md#p1363) (Array, Dynamic Programming, Greedy, Sorting)
+- [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
+
+---
+
+## <a id="p1403"></a>1403. Minimum Subsequence in Non-Increasing Order
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/) · [Lời giải 4 ngôn ngữ](../../easy/1403-minimum-subsequence-in-non-increasing-order/)
+
+### Bài toán hỏi gì
+
+Chọn ra **ít phần tử nhất** từ mảng sao cho tổng các phần tử được chọn **lớn hơn hẳn** tổng phần còn lại. Nếu có nhiều cách cùng số phần tử, ưu tiên cách có tổng lớn nhất; kết quả trả về theo thứ tự không tăng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con, kiểm tra điều kiện, giữ tập nhỏ nhất: O(2ⁿ · n), không khả thi.
+- **Câu hỏi đúng:** muốn "vượt mặt" phần còn lại với ít quân nhất thì mỗi quân phải mạnh nhất có thể. Lấy một phần tử lớn hơn thay cho một phần tử nhỏ hơn chỉ làm tổng bên mình **tăng** và tổng bên kia **giảm**, không bao giờ làm hỏng điều kiện.
+- Vậy với mỗi số lượng `t`, tập tốt nhất luôn là `t` phần tử lớn nhất. Chỉ cần tăng `t` dần cho tới khi điều kiện đúng: đó là **tham lam sau khi sắp xếp giảm dần**.
+- Một mẹo nhỏ: điều kiện "tổng chọn > tổng còn lại" tương đương `taken > total - taken`, nên chỉ cần tính tổng toàn mảng một lần.
+- Tiêu chí phụ "tổng lớn nhất" và "thứ tự không tăng" được thỏa mãn miễn phí: ta lấy các số lớn nhất, theo đúng thứ tự đã sắp.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng (giảm dần) và độ phức tạp O(n log n).
+- Lập luận tham lam bằng **phép đổi chỗ (exchange argument)**: thay một lựa chọn bằng lựa chọn "tốt hơn" mà không làm xấu kết quả.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 3, 10, 9, 8]`, tổng = 34:
+
+```mermaid
+flowchart LR
+    S["Sắp giảm dần:<br/>10, 9, 8, 4, 3"] --> A["Lấy 10<br/>taken = 10, còn 24"]
+    A --> B["Lấy 9<br/>taken = 19, còn 15"]
+    B --> R(["19 > 15: trả về [10, 9]"])
+```
+
+Vòng lặp tham lam chỉ có một câu hỏi lặp lại:
+
+```mermaid
+flowchart TD
+    X["Lấy phần tử lớn nhất còn lại"] --> U["taken += x"]
+    U --> Q{"taken > total - taken?"}
+    Q -- "Đúng" --> OK(["Dừng, trả về các số đã lấy"])
+    Q -- "Chưa" --> X
+```
+
+### Các bước giải
+
+1. Tính `total` là tổng của mảng.
+2. Sắp xếp mảng giảm dần.
+3. Duyệt từng phần tử, thêm vào kết quả và cộng vào `taken`.
+4. Ngay khi `taken > total - taken`, dừng và trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), chi phí chủ yếu là sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi đề hỏi "ít phần tử nhất để đạt ngưỡng", hãy thử lấy các phần tử **mạnh nhất trước**; kiểm chứng bằng lập luận đổi chỗ.
+- Viết lại điều kiện so sánh hai phần bằng **tổng toàn cục** để khỏi tính lại phần còn lại.
+- Chú ý dấu **lớn hơn hẳn**: với `[2, 2]` phải lấy cả hai, vì 2 không lớn hơn 2.
+- Có thể thay sắp xếp bằng đếm (giá trị nhỏ, tối đa 100) để đạt O(n + V) nếu cần.
+
+### Bài nâng cao gợi ý
+
+- [455. Assign Cookies](02-hai-con-tro.md#p0455): tham lam sau khi sắp xếp, ghép phần tử nhỏ nhất đủ dùng.
+- [1005. Maximize Sum Of Array After K Negations](#p1005): tham lam trên mảng đã sắp, chọn phần tử nào để đổi dấu.
+- [881. Boats to Save People](02-hai-con-tro.md#p0881): sắp xếp rồi tham lam với hai con trỏ, tối thiểu số thuyền.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1465"></a>1465. Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-area-of-a-piece-of-cake-after-horizontal-and-vertical-cuts/) · [Lời giải 4 ngôn ngữ](../../medium/1465-maximum-area-of-a-piece-of-cake-after-horizontal-and-vertical-cuts/)
+
+### Bài toán hỏi gì
+
+Một chiếc bánh hình chữ nhật cao `h`, rộng `w` bị cắt theo một danh sách vị trí cắt ngang và một danh sách vị trí cắt dọc. Tìm diện tích miếng bánh lớn nhất sau khi cắt, lấy theo modulo `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi miếng bánh (mỗi cặp dải ngang × dải dọc) rồi tính diện tích, O(a · b) miếng. Với hàng trăm nghìn vết cắt mỗi chiều thì quá chậm.
+- **Câu hỏi đúng:** một miếng bánh được tạo thành từ đâu? Mỗi miếng là **giao của một dải ngang và một dải dọc**, và **mọi** dải ngang đều kết hợp được với **mọi** dải dọc. Nên diện tích lớn nhất chính là (dải ngang cao nhất) × (dải dọc rộng nhất).
+- Bài toán hai chiều tách thành **hai bài một chiều độc lập**: tìm khoảng trống lớn nhất giữa các vết cắt liên tiếp, tính cả hai mép bánh.
+- Tìm khoảng trống lớn nhất giữa các điểm thì cần sắp xếp; sau khi sắp xếp, khoảng trống chỉ có thể nằm giữa hai phần tử **kề nhau**.
+- **Bẫy:** chỉ lấy modulo ở **phép nhân cuối cùng**. Lấy modulo trước khi so sánh sẽ làm sai thứ tự. Và tích có thể tới khoảng 10^18, vượt phạm vi số nguyên chính xác của `double` trong JS, nên phải nhân bằng `BigInt` (hoặc `long` trong C#).
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng số (chú ý JS cần hàm so sánh `(a, b) => a - b`).
+- Khoảng cách giữa các phần tử kề nhau sau khi sắp xếp, như trong [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164).
+- Tràn số và phép modulo; `BigInt` trong JS/TS, `long` trong C#.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `h = 5`, cắt ngang tại `[1, 2, 4]`; `w = 4`, cắt dọc tại `[1, 3]`:
+
+```mermaid
+flowchart LR
+    subgraph NGANG["Chiều cao h = 5"]
+        H0["0"] -- "1" --> H1["1"] -- "1" --> H2["2"] -- "2" --> H4["4"] -- "1" --> H5["5"]
+    end
+    subgraph DOC["Chiều rộng w = 4"]
+        V0["0"] -- "1" --> V1["1"] -- "2" --> V3["3"] -- "1" --> V4["4"]
+    end
+    NGANG --> MH["Dải cao nhất = 2"]
+    DOC --> MW["Dải rộng nhất = 2"]
+    MH --> R(["Diện tích = 2 × 2 = 4"])
+    MW --> R
+```
+
+Quy trình cho một chiều:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp các vết cắt"] --> E["best = max(cắt đầu - 0, độ dài - cắt cuối)"]
+    E --> L["Duyệt i = 1..: best = max(best, cut[i] - cut[i-1])"]
+    L --> R(["Khoảng lớn nhất"])
+```
+
+### Các bước giải
+
+1. Sắp xếp `horizontalCuts`; khoảng cao nhất là max của vết cắt đầu, `h -` vết cắt cuối, và mọi hiệu hai vết kề nhau.
+2. Làm tương tự với `verticalCuts` và `w`.
+3. Nhân hai khoảng bằng số nguyên 64-bit (hoặc `BigInt`), lấy modulo `10^9 + 7`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(a log a + b log b) cho hai lần sắp xếp.
+- **Bộ nhớ:** O(a + b) cho bản sao đã sắp xếp (hoặc O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- **Tách chiều:** khi mọi lựa chọn ở chiều này kết hợp tự do với mọi lựa chọn ở chiều kia, cực trị của tích là tích các cực trị (với giá trị không âm).
+- Mẫu **"khoảng trống lớn nhất sau khi sắp xếp"**, nhớ thêm hai mép biên.
+- Modulo chỉ để báo kết quả, không dùng để so sánh. Kiểm tra tràn số khi nhân hai số cỡ 10^9.
+
+### Bài nâng cao gợi ý
+
+- [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164): tìm khoảng cách lớn nhất giữa các phần tử kề nhau sau khi sắp xếp nhưng trong O(n), dùng ý tưởng bucket.
+- [1637. Widest Vertical Area Between Two Points Containing No Points](https://leetcode.com/problems/widest-vertical-area-between-two-points-containing-no-points/): chỉ một chiều của bài này, áp dụng trực tiếp mẫu khoảng trống lớn nhất.
+- [11. Container With Most Water](02-hai-con-tro.md#p0011): diện tích lớn nhất khi chiều cao phụ thuộc cả hai cạnh, cần hai con trỏ thay vì tách chiều.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1488"></a>1488. Avoid Flood in The City
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/avoid-flood-in-the-city/) · [Lời giải 4 ngôn ngữ](../../medium/1488-avoid-flood-in-the-city/)
+
+### Bài toán hỏi gì
+
+Mỗi ngày hoặc trời mưa xuống đúng một hồ (hồ đó đầy nước), hoặc trời khô và ta được chọn rút cạn một hồ bất kỳ. Nếu mưa rơi xuống một hồ đang đầy thì xảy ra lũ. Hãy lập kế hoạch: ngày mưa ghi `-1`, ngày khô ghi số hồ cần rút, sao cho không bao giờ có lũ; không làm được thì trả về mảng rỗng. Kế hoạch hợp lệ nào cũng được chấp nhận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi ngày khô thử rút từng hồ đang đầy, quay lui: số khả năng bùng nổ theo cấp số mũ.
+- **Cố gắng tham lam ngay ở ngày khô** cũng khó: lúc đó ta chưa biết hồ nào sắp bị mưa lại. Rút nhầm hồ thì phí mất ngày khô.
+- **Đặt câu hỏi đúng:** nguy hiểm chỉ xuất hiện khi mưa rơi xuống một hồ **đang đầy**. Ngay lúc đó ta biết chính xác điều mình cần: một ngày khô **sau** lần hồ này đầy và **trước** hôm nay, dành cho hồ này. Vậy hãy **trì hoãn quyết định**: ngày khô cứ để trống, chỉ gán khi thật sự cần.
+- **Chọn ngày khô nào trong khoảng?** Ngày khô **sớm nhất** còn trống sau lần đầy trước. Lý do: các yêu cầu được xử lý theo thời điểm hết hạn tăng dần (ngày mưa hôm nay), nên mọi yêu cầu về sau đều có hạn muộn hơn; một ngày khô muộn hơn phục vụ được mọi yêu cầu mà ngày khô sớm hơn phục vụ được. Giữ lại ngày muộn không bao giờ thiệt.
+- **Tìm "ngày khô trống đầu tiên từ chỉ số i" thế nào cho nhanh?** Có hai cách quen thuộc: tập có thứ tự + tìm kiếm nhị phân, hoặc **union-find "con trỏ kế tiếp"**: mỗi ngày trỏ tới ứng viên tiếp theo, ngày mưa trỏ qua chính nó từ đầu, ngày khô bị dùng thì trỏ qua chính nó. Nén đường đi cho mỗi lần tìm gần như O(1).
+- Ngày khô không cần dùng vẫn phải ghi một số hồ: rút một hồ bất kỳ (ví dụ hồ 1) là vô hại, vì rút nước chỉ làm hồ cạn hơn.
+
+### Kiến thức cần có trước
+
+- Bảng băm lưu "hồ → ngày đầy gần nhất" (xem [1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+- Union-find với nén đường đi, hoặc tập có thứ tự với tìm kiếm nhị phân (xem [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)).
+- Tham lam theo hạn chót: xử lý yêu cầu theo thời điểm hết hạn, dùng tài nguyên sớm nhất có thể.
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý một ngày:
+
+```mermaid
+flowchart TD
+    D["Ngày day, rains[day] = lake"] --> Q0{"lake == 0?"}
+    Q0 -- "Khô" --> SKIP["Để trống, chờ khi cần<br/>(mặc định ghi 1)"]
+    Q0 -- "Mưa" --> Q1{"lake đang đầy?<br/>(có trong last)"}
+    Q1 -- "Không" --> REC["last[lake] = day"]
+    Q1 -- "Có" --> F["d = find(last[lake] + 1)<br/>ngày khô trống đầu tiên"]
+    F --> Q2{"d < day?"}
+    Q2 -- "Không" --> FAIL(["Lũ không tránh được: trả về []"])
+    Q2 -- "Có" --> USE["ans[d] = lake<br/>đánh dấu d đã dùng"] --> REC
+```
+
+Lần theo `rains = [1, 2, 0, 0, 2, 1]`:
+
+```mermaid
+flowchart LR
+    A["Ngày 0: mưa hồ 1<br/>last = {1: 0}"] --> B["Ngày 1: mưa hồ 2<br/>last = {1: 0, 2: 1}"]
+    B --> C2["Ngày 2, 3: khô<br/>để trống"]
+    C2 --> E["Ngày 4: mưa hồ 2, đang đầy<br/>khô trống đầu tiên sau 1: ngày 2<br/>ans[2] = 2"]
+    E --> F2["Ngày 5: mưa hồ 1, đang đầy<br/>khô trống đầu tiên sau 0: ngày 3<br/>ans[3] = 1"]
+    F2 --> R(["[-1, -1, 2, 1, -1, -1]"])
+```
+
+Nếu ở ngày 2 ta vội rút hồ 1 (vì nó đầy trước), kế hoạch vẫn ổn ở ví dụ này, nhưng với `[1, 2, 0, 2, 0, 1]` thì rút hồ 1 ở ngày 2 sẽ gây lũ ở hồ 2 vào ngày 3. Trì hoãn quyết định tránh được bẫy đó.
+
+### Các bước giải
+
+1. Tạo mảng `nxt` độ dài `n + 1`: ngày khô `nxt[i] = i`, ngày mưa `nxt[i] = i + 1`, phần tử canh `nxt[n] = n`.
+2. Khởi tạo `ans`: `-1` ở ngày mưa, `1` ở ngày khô; bảng băm `last` rỗng.
+3. Duyệt từng ngày mưa trên hồ `lake`:
+   - nếu `lake` có trong `last`: `d = find(last[lake] + 1)`; nếu `d >= day` trả về `[]`; ngược lại `ans[d] = lake`, `nxt[d] = d + 1`;
+   - cập nhật `last[lake] = day`.
+4. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·α(n)), gần như tuyến tính nhờ nén đường đi (dùng tập có thứ tự thì O(n log n)).
+- **Bộ nhớ:** O(n) cho `nxt`, bảng băm và kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Trì hoãn quyết định** đến khi có đủ thông tin là kỹ thuật tham lam mạnh: ngày khô chỉ được gán khi một trận mưa thực sự đòi hỏi.
+- Union-find "con trỏ tới phần tử trống kế tiếp" là cách gọn để mô phỏng tập có thứ tự chỉ cần thao tác "xóa" và "tìm phần tử ≥ i", trong ngôn ngữ không có sẵn cấu trúc đó (JS/TS).
+- Một cách giải khác cũng đúng: biết trước ngày mưa kế tiếp của mỗi hồ, mỗi ngày khô rút hồ đang đầy **sắp bị mưa sớm nhất** (heap theo hạn chót).
+- Bẫy: ngày khô dư vẫn phải ghi số hồ ≥ 1, không được ghi 0 hay -1; số hồ có thể tới 10⁹ nên dùng bảng băm, không dùng mảng đánh dấu.
+
+### Bài nâng cao gợi ý
+
+- [1353. Maximum Number of Events That Can Be Attended](#p1353): mỗi ngày phục vụ sự kiện có hạn sớm nhất, cùng tinh thần tham lam theo hạn chót.
+- [630. Course Schedule III](#p0630): lập lịch với hạn chót, dùng heap để sửa lựa chọn trước đó.
+- [1834. Single-Threaded CPU](https://leetcode.com/problems/single-threaded-cpu/): mô phỏng theo thời gian với heap chọn việc ưu tiên.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](#p0659) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [1338. Reduce Array Size to The Half](#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)

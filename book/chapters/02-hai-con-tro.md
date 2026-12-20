@@ -106,6 +106,8 @@ flowchart TD
 | 1089 | [Duplicate Zeros](#p1089) | Dễ | Count the shift, then copy backwards in place |
 | 1237 | [Find Positive Integer Solution for a Given Equation](#p1237) | Trung bình | Two pointers on a monotone grid (staircase walk) |
 | 1332 | [Remove Palindromic Subsequences](#p1332) | Dễ | Observation: answer is 1 if palindrome, else 2 |
+| 1471 | [The k Strongest Values in an Array](#p1471) | Trung bình | Sort, then two pointers from both ends |
+| 1498 | [Number of Subsequences That Satisfy the Given Sum Condition](#p1498) | Trung bình | Sort, then two pointers counting 2^(right-left) subsets per minimum |
 
 ---
 
@@ -5485,3 +5487,162 @@ flowchart LR
 - [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 - [165. Compare Version Numbers](#p0165) (String, Two Pointers)
 - [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p1471"></a>1471. The k Strongest Values in an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/the-k-strongest-values-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/1471-the-k-strongest-values-in-an-array/)
+
+### Bài toán hỏi gì
+
+Lấy trung vị `m` của mảng theo quy ước: phần tử ở chỉ số `(n - 1) / 2` (chia nguyên) sau khi sắp xếp. Một giá trị "mạnh hơn" giá trị khác nếu nó cách `m` xa hơn, hoặc cách bằng nhau nhưng lớn hơn. Trả về `k` giá trị mạnh nhất, thứ tự tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tính trung vị, rồi sắp xếp mảng theo khóa (khoảng cách tới `m` giảm dần, giá trị giảm dần) và lấy `k` phần tử đầu. Vẫn là O(n log n), hoàn toàn chấp nhận được, nhưng cần viết bộ so sánh hai tiêu chí.
+- **Quan sát:** để có `m` ta **đã phải sắp xếp** mảng. Trên mảng đã sắp xếp, khoảng cách tới `m` tăng dần khi đi **ra xa** trung vị về hai phía. Vậy giá trị mạnh nhất còn lại luôn nằm ở **một trong hai đầu** của đoạn chưa lấy.
+- Đó là tín hiệu của **hai con trỏ từ hai đầu**: so sánh đầu trái và đầu phải, lấy cái mạnh hơn, thu hẹp đoạn. Giống hệt bước trộn ngược của [977. Squares of a Sorted Array](#p0977).
+- **Hòa:** khi hai đầu cách `m` bằng nhau, đầu phải luôn có giá trị lớn hơn (hoặc bằng), nên ưu tiên đầu phải. Viết điều kiện lấy bên trái là `>` nghiêm ngặt là đủ.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và định nghĩa trung vị theo chỉ số.
+- Hai con trỏ chạy từ hai đầu, như [11. Container With Most Water](#p0011) hay [167. Two Sum II - Input Array Is Sorted](#p0167).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[6, 7, 11, 7, 6, 8]`, `k = 5`. Sắp xếp: `[6, 6, 7, 7, 8, 11]`, `m = sorted[2] = 7`.
+
+```mermaid
+flowchart TD
+    S["i = 0 (6), j = 5 (11)<br/>khoảng cách 1 vs 4"] -- "lấy 11" --> A["i = 0 (6), j = 4 (8)<br/>1 vs 1, hòa"]
+    A -- "hòa: lấy phải 8" --> B["i = 0 (6), j = 3 (7)<br/>1 vs 0"]
+    B -- "lấy 6" --> C["i = 1 (6), j = 3 (7)<br/>1 vs 0"]
+    C -- "lấy 6" --> D["i = 2 (7), j = 3 (7)<br/>0 vs 0, hòa"]
+    D -- "lấy phải 7" --> R(["[11, 8, 6, 6, 7]"])
+```
+
+Quy tắc chọn mỗi bước:
+
+```mermaid
+flowchart LR
+    Q{"m - a[i] > a[j] - m ?"} -- "Có" --> L["Lấy a[i], i++"]
+    Q -- "Không (kể cả hòa)" --> R["Lấy a[j], j--"]
+```
+
+### Các bước giải
+
+1. Sắp xếp bản sao của mảng, lấy `m = sorted[(n - 1) / 2]`.
+2. Đặt `i = 0`, `j = n - 1`.
+3. Lặp `k` lần: nếu `m - sorted[i] > sorted[j] - m` thì lấy `sorted[i]` và tăng `i`; ngược lại lấy `sorted[j]` và giảm `j`.
+4. Trả về danh sách đã lấy.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp; phần chọn chỉ O(k).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi "độ tốt" tăng dần về hai phía của một điểm trên mảng đã sắp xếp, **hai con trỏ từ hai đầu** cho các phần tử theo thứ tự độ tốt giảm dần.
+- Xử lý tiêu chí phụ khi hòa bằng cách chọn đúng phía, thay vì bộ so sánh phức tạp.
+- Đọc kỹ định nghĩa trung vị của đề: ở đây không lấy trung bình hai phần tử giữa.
+- Trong JS, nhớ dùng `sort((a, b) => a - b)` vì mặc định sắp xếp theo chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [658. Find K Closest Elements](#p0658): ngược lại, tìm `k` phần tử **gần** một giá trị nhất, thu hẹp cửa sổ từ hai đầu hoặc tìm kiếm nhị phân.
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973): top-k theo khoảng cách, luyện heap hoặc quickselect khi không có sẵn mảng sắp xếp.
+- [977. Squares of a Sorted Array](#p0977): cùng mẫu hai con trỏ từ hai đầu với "độ lớn" tăng ra hai phía.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p1498"></a>1498. Number of Subsequences That Satisfy the Given Sum Condition
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subsequences-that-satisfy-the-given-sum-condition/) · [Lời giải 4 ngôn ngữ](../../medium/1498-number-of-subsequences-that-satisfy-the-given-sum-condition/)
+
+### Bài toán hỏi gì
+
+Đếm số dãy con khác rỗng mà phần tử nhỏ nhất cộng phần tử lớn nhất không vượt quá `target`. Kết quả lấy modulo 10⁹ + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê 2ⁿ dãy con, với n tới 10⁵ là bất khả.
+- **Quan sát 1, thứ tự không quan trọng:** điều kiện chỉ dính tới min và max, mà min và max của một tập không phụ thuộc thứ tự. Dãy con được xác định bởi tập chỉ số, nên ta có thể **sắp xếp** mảng mà số lượng không đổi.
+- **Quan sát 2, cố định phần tử nhỏ nhất:** sau khi sắp xếp, giả sử phần tử nhỏ nhất được chọn là `a[left]`. Gọi `right` là chỉ số lớn nhất thỏa `a[left] + a[right] ≤ target`. Khi đó **mọi** tập con của các phần tử ở chỉ số `left+1 .. right` đều có thể đi kèm `a[left]` (max của chúng ≤ `a[right]`). Số dãy con là **2^(right − left)**, tính cả dãy chỉ có mình `a[left]`.
+- **Quan sát 3, hai con trỏ:** khi `left` tăng thì `a[left]` tăng, nên `right` hợp lệ lớn nhất chỉ có thể **giảm**. Hai con trỏ tiến về phía nhau, tổng O(n) bước.
+- Lũy thừa của 2 rất lớn, nên **tính trước** `pow2[i] mod (10⁹ + 7)`. Trong C# nhân bằng `long` để không tràn trước khi lấy modulo.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và kỹ thuật hai con trỏ trên mảng đã sắp ([15. 3Sum](#p0015)).
+- Đếm tổ hợp: một tập `m` phần tử có 2ᵐ tập con.
+- Lấy modulo khi cộng và nhân số lớn.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 5, 6, 7]`, `target = 9` (đã sắp):
+
+```mermaid
+flowchart TD
+    A["left = 0 (3), right = 3 (7)<br/>3 + 7 = 10 > 9 → right = 2"] --> B["3 + 6 = 9 ≤ 9<br/>cộng 2^(2-0) = 4, left = 1"]
+    B --> C["left = 1 (5), right = 2 (6)<br/>5 + 6 = 11 > 9 → right = 1"]
+    C --> D["5 + 5 = 10 > 9 → right = 0"]
+    D --> R(["left > right, đáp án 4"])
+```
+
+Bốn dãy con được đếm khi min là 3: `[3]`, `[3, 5]`, `[3, 6]`, `[3, 5, 6]`.
+
+```mermaid
+flowchart LR
+    S["Sắp xếp, tính pow2"] --> Q{"left <= right?"}
+    Q -- "Không" --> E(["Trả ans"])
+    Q -- "Có" --> C{"a[left] + a[right] <= target?"}
+    C -- "Có" --> ADD["ans += pow2[right - left]<br/>left++"] --> Q
+    C -- "Không" --> DEC["right--"] --> Q
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng tăng dần.
+2. Tính `pow2[0..n-1]` với `pow2[i] = 2 * pow2[i-1] mod M`.
+3. `left = 0`, `right = n - 1`, `ans = 0`.
+4. Khi `left ≤ right`: nếu `a[left] + a[right] ≤ target` thì cộng `pow2[right - left]` vào `ans` và tăng `left`; ngược lại giảm `right`.
+5. Trả về `ans mod M`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp; vòng hai con trỏ là O(n).
+- **Bộ nhớ:** O(n) cho bảng lũy thừa (và bản sao đã sắp trong JS, TS, C#).
+
+### Sau bài này bạn nên biết
+
+- Bài về **dãy con** mà điều kiện chỉ dính tới min/max (hoặc tổng) thường cho phép **sắp xếp** trước.
+- Mẫu **"cố định phần tử biên, đếm phần còn lại tự do"** biến đếm tổ hợp thành 2^(số phần tử tự do).
+- Tính trước lũy thừa theo modulo thay vì gọi hàm mũ nhiều lần; cẩn thận tràn số khi nhân.
+- Trường hợp `left == right` vẫn hợp lệ nếu `2 * a[left] ≤ target` (dãy con một phần tử).
+
+### Bài nâng cao gợi ý
+
+- [881. Boats to Save People](#p0881): hai con trỏ ghép phần tử nhẹ nhất với nặng nhất dưới một giới hạn.
+- [891. Sum of Subsequence Widths](05-toan-va-bit.md#p0891): cùng ý "mỗi phần tử là min/max của 2^i dãy con", đếm đóng góp.
+- [16. 3Sum Closest](#p0016): hai con trỏ trên mảng đã sắp để tìm tổng gần mục tiêu.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](#p0658) (Array, Binary Search, Sorting, Two Pointers)

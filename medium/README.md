@@ -1,6 +1,6 @@
 # Medium problems
 
-595 solved. Back to the [main index](../README.md).
+634 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -599,3 +599,42 @@
 | 1395 | [Count Number of Teams](1395-count-number-of-teams/solution.md) | Medium | Array, Dynamic Programming, Binary Indexed Tree, Segment Tree | Fix the middle element and count both sides |
 | 1396 | [Design Underground System](1396-design-underground-system/solution.md) | Medium | Hash Table, String, Design | Two hash maps: open trips and running totals per route |
 | 1400 | [Construct K Palindrome Strings](1400-construct-k-palindrome-strings/solution.md) | Medium | Hash Table, String, Greedy, Counting | Count letters with odd frequency |
+| 1401 | [Circle and Rectangle Overlapping](1401-circle-and-rectangle-overlapping/solution.md) | Medium | Math, Geometry | Clamp the centre into the rectangle, compare squared distance |
+| 1404 | [Number of Steps to Reduce a Number in Binary Representation to One](1404-number-of-steps-to-reduce-a-number-in-binary-representation-to-one/solution.md) | Medium | String, Bit Manipulation, Simulation | Right-to-left scan with a carry |
+| 1405 | [Longest Happy String](1405-longest-happy-string/solution.md) | Medium | String, Greedy, Heap (Priority Queue) | Greedy: write the most plentiful letter that does not make a triple |
+| 1409 | [Queries on a Permutation With Key](1409-queries-on-a-permutation-with-key/solution.md) | Medium | Array, Binary Indexed Tree, Simulation, Sqrt Decomposition | Fenwick tree over slots with free space reserved at the front |
+| 1410 | [HTML Entity Parser](1410-html-entity-parser/solution.md) | Medium | Hash Table, String | Single left-to-right scan matching entities at each '&' |
+| 1414 | [Find the Minimum Number of Fibonacci Numbers Whose Sum Is K](1414-find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k/solution.md) | Medium | Math, Greedy | Greedy: subtract the largest Fibonacci number that fits (Zeckendorf) |
+| 1415 | [The k-th Lexicographical String of All Happy Strings of Length n](1415-the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/solution.md) | Medium | String, Backtracking | Direct construction by counting block sizes (2^(n-1) per first letter) |
+| 1418 | [Display Table of Food Orders in a Restaurant](1418-display-table-of-food-orders-in-a-restaurant/solution.md) | Medium | Array, Hash Table, String, Sorting, Ordered Set | Count per (table, food) in nested hash maps, then sort tables numerically and foods by name |
+| 1419 | [Minimum Number of Frogs Croaking](1419-minimum-number-of-frogs-croaking/solution.md) | Medium | String, Counting | Count frogs waiting at each stage of 'croak'; answer is the peak number of unfinished croaks |
+| 1423 | [Maximum Points You Can Obtain from Cards](1423-maximum-points-you-can-obtain-from-cards/solution.md) | Medium | Array, Sliding Window, Prefix Sum | Complement: minimum-sum sliding window of the n - k cards left behind |
+| 1424 | [Diagonal Traverse II](1424-diagonal-traverse-ii/solution.md) | Medium | Array, Sorting, Heap (Priority Queue) | Bucket cells by row + col, filling rows from the bottom up |
+| 1432 | [Max Difference You Can Get From Changing an Integer](1432-max-difference-you-can-get-from-changing-an-integer/solution.md) | Medium | Math, Greedy | Greedy digit replacement for the largest and smallest values |
+| 1433 | [Check If a String Can Break Another String](1433-check-if-a-string-can-break-another-string/solution.md) | Medium | String, Greedy, Sorting | Sort both strings (counting sort) and compare position by position |
+| 1438 | [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](1438-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/solution.md) | Medium | Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queue | Sliding window with monotonic max and min deques |
+| 1441 | [Build an Array With Stack Operations](1441-build-an-array-with-stack-operations/solution.md) | Medium | Array, Stack, Simulation | Simulation: push every number up to the last target, pop the unwanted ones |
+| 1442 | [Count Triplets That Can Form Two Arrays of Equal XOR](1442-count-triplets-that-can-form-two-arrays-of-equal-xor/solution.md) | Medium | Array, Hash Table, Math, Bit Manipulation, Prefix Sum | Prefix XOR with count and index sum per value |
+| 1443 | [Minimum Time to Collect All Apples in a Tree](1443-minimum-time-to-collect-all-apples-in-a-tree/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, DP on Trees | Count edges above subtrees that contain an apple |
+| 1447 | [Simplified Fractions](1447-simplified-fractions/solution.md) | Medium | Math, String, Number Theory, Euclidean Algorithm, Greatest Common Divisor | Enumerate pairs and keep those with gcd 1 |
+| 1448 | [Count Good Nodes in Binary Tree](1448-count-good-nodes-in-binary-tree/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS passing down the path maximum |
+| 1451 | [Rearrange Words in a Sentence](1451-rearrange-words-in-a-sentence/solution.md) | Medium | String, Sorting | Stable sort of words by length |
+| 1452 | [People Whose List of Favorite Companies Is Not a Subset of Another List](1452-people-whose-list-of-favorite-companies-is-not-a-subset-of-another-list/solution.md) | Medium | Array, Hash Table, String | Hash sets with pairwise subset checks |
+| 1456 | [Maximum Number of Vowels in a Substring of Given Length](1456-maximum-number-of-vowels-in-a-substring-of-given-length/solution.md) | Medium | String, Sliding Window | Fixed-size sliding window |
+| 1457 | [Pseudo-Palindromic Paths in a Binary Tree](1457-pseudo-palindromic-paths-in-a-binary-tree/solution.md) | Medium | Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS carrying a parity bitmask |
+| 1461 | [Check If a String Contains All Binary Codes of Size K](1461-check-if-a-string-contains-all-binary-codes-of-size-k/solution.md) | Medium | Hash Table, String, Bit Manipulation, Rolling Hash, Hash Function, Directed Acyclic Graph | Rolling bitmask over fixed windows |
+| 1462 | [Course Schedule IV](1462-course-schedule-iv/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort | Topological order with propagated reachability |
+| 1465 | [Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts](1465-maximum-area-of-a-piece-of-cake-after-horizontal-and-vertical-cuts/solution.md) | Medium | Array, Greedy, Sorting | Sort cuts, multiply the widest gap in each direction |
+| 1466 | [Reorder Routes to Make All Paths Lead to the City Zero](1466-reorder-routes-to-make-all-paths-lead-to-the-city-zero/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory | BFS from city 0 counting edges that point away |
+| 1471 | [The k Strongest Values in an Array](1471-the-k-strongest-values-in-an-array/solution.md) | Medium | Array, Two Pointers, Sorting | Sort, then two pointers from both ends |
+| 1472 | [Design Browser History](1472-design-browser-history/solution.md) | Medium | Array, Linked List, Stack, Design, Doubly-Linked List, Data Stream | Array with a cursor and a live-end index |
+| 1476 | [Subrectangle Queries](1476-subrectangle-queries/solution.md) | Medium | Array, Design, Matrix | Update log scanned newest first |
+| 1477 | [Find Two Non-overlapping Sub-arrays Each With Target Sum](1477-find-two-non-overlapping-sub-arrays-each-with-target-sum/solution.md) | Medium | Array, Hash Table, Binary Search, Dynamic Programming, Sliding Window | Sliding window with best-length-so-far prefix array |
+| 1481 | [Least Number of Unique Integers after K Removals](1481-least-number-of-unique-integers-after-k-removals/solution.md) | Medium | Array, Hash Table, Greedy, Sorting, Counting | Count frequencies, remove the rarest values first |
+| 1482 | [Minimum Number of Days to Make m Bouquets](1482-minimum-number-of-days-to-make-m-bouquets/solution.md) | Medium | Array, Binary Search | Binary search on the answer (day) |
+| 1487 | [Making File Names Unique](1487-making-file-names-unique/solution.md) | Medium | Array, Hash Table, String | Hash map remembering the next suffix to try for each name |
+| 1488 | [Avoid Flood in The City](1488-avoid-flood-in-the-city/solution.md) | Medium | Array, Hash Table, Binary Search, Greedy, Heap (Priority Queue) | Greedy: earliest free dry day after the lake filled, found with union-find |
+| 1492 | [The kth Factor of n](1492-the-kth-factor-of-n/solution.md) | Medium | Math, Number Theory, Prime Factorization | Divisor pairs up to sqrt(n), small ones forward then large ones backward |
+| 1493 | [Longest Subarray of 1's After Deleting One Element](1493-longest-subarray-of-1s-after-deleting-one-element/solution.md) | Medium | Array, Dynamic Programming, Sliding Window | Sliding window holding at most one zero |
+| 1497 | [Check If Array Pairs Are Divisible by k](1497-check-if-array-pairs-are-divisible-by-k/solution.md) | Medium | Array, Hash Table, Counting | Count remainders and match r with k - r |
+| 1498 | [Number of Subsequences That Satisfy the Given Sum Condition](1498-number-of-subsequences-that-satisfy-the-given-sum-condition/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sort, then two pointers counting 2^(right-left) subsets per minimum |

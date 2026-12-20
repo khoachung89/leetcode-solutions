@@ -82,6 +82,7 @@ flowchart TD
 | 1275 | [Find Winner on a Tic Tac Toe Game](#p1275) | Dễ | Signed line counters (+1 for A, -1 for B) |
 | 1329 | [Sort the Matrix Diagonally](#p1329) | Trung bình | Collect, sort and write back each diagonal |
 | 1380 | [Lucky Numbers in a Matrix](#p1380) | Dễ | Row minima and column maxima |
+| 1424 | [Diagonal Traverse II](#p1424) | Trung bình | Bucket cells by row + col, filling rows from the bottom up |
 
 ---
 
@@ -1144,7 +1145,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [54. Spiral Matrix](#p0054): duyệt xoắn ốc, một kiểu thứ tự đặc biệt khác trên ma trận.
-- [1424. Diagonal Traverse II](https://leetcode.com/problems/diagonal-traverse-ii/): các hàng dài khác nhau, gom theo `r + c` bằng bảng băm hoặc BFS.
+- [1424. Diagonal Traverse II](#p1424): các hàng dài khác nhau, gom theo `r + c` bằng bảng băm hoặc BFS.
 - [48. Rotate Image](#p0048): xoay ma trận bằng các phép đối xứng theo đường chéo.
 
 ### Bài liên quan (cùng tag)
@@ -3242,3 +3243,81 @@ flowchart LR
 - [54. Spiral Matrix](#p0054) (Array, Matrix)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p1424"></a>1424. Diagonal Traverse II
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/diagonal-traverse-ii/) · [Lời giải 4 ngôn ngữ](../../medium/1424-diagonal-traverse-ii/)
+
+### Bài toán hỏi gì
+
+Cho một mảng hai chiều "răng cưa" (các hàng có thể dài ngắn khác nhau). Liệt kê mọi phần tử theo từng đường chéo ngược, bắt đầu từ góc trên trái; trong mỗi đường chéo, đọc từ ô dưới cùng bên trái lên ô trên cùng bên phải.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi đường chéo `d = 0, 1, 2, ...`, đi từ hàng lớn nhất lên hàng 0 và kiểm tra ô `(i, d - i)` có tồn tại không. Cách này phải duyệt cả một hình chữ nhật bao quanh. Mảng rất "răng cưa" (một hàng dài 10⁵, các hàng khác dài 1) sẽ khiến số ô kiểm tra vượt xa số ô thật, quá chậm.
+- **Quan sát:** mọi ô trên cùng một đường chéo ngược có chung **`i + j`**. Và trong một đường chéo, thứ tự đọc là **hàng giảm dần**.
+- Vậy chỉ cần chạm vào các ô **thật sự tồn tại**: bỏ mỗi giá trị vào "xô" số `i + j`. Có thể sắp mỗi xô theo hàng, nhưng còn gọn hơn: nếu ta duyệt các hàng **từ dưới lên**, mỗi xô tự nhận giá trị theo đúng thứ tự hàng giảm dần. Không cần sắp xếp.
+- Cách khác cũng O(N): BFS từ ô `(0, 0)`, mỗi ô đẩy ô bên dưới (chỉ khi ở cột 0) và ô bên phải. Thứ tự BFS chính là thứ tự đường chéo. Lời giải xô dễ chứng minh đúng hơn.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều và tính chất `i + j` không đổi trên đường chéo ngược (`i - j` không đổi trên đường chéo xuôi).
+- Sắp xếp theo xô (bucket) thay cho sắp xếp so sánh khi khóa là số nguyên nhỏ.
+- Bài nền: [498. Diagonal Traverse](#p0498) với ma trận chữ nhật.
+
+### Ý tưởng và sơ đồ
+
+Với ma trận `[[1,2,3],[4,5,6],[7,8,9]]`, ô `(i, j)` rơi vào xô `i + j`:
+
+```mermaid
+flowchart LR
+    B0["xô 0<br/>1"] --> B1["xô 1<br/>4, 2"]
+    B1 --> B2["xô 2<br/>7, 5, 3"]
+    B2 --> B3["xô 3<br/>8, 6"]
+    B3 --> B4["xô 4<br/>9"]
+    B4 --> R(["1 4 2 7 5 3 8 6 9"])
+```
+
+Vì sao duyệt hàng từ dưới lên lại cho đúng thứ tự trong xô:
+
+```mermaid
+flowchart TD
+    H2["Hàng 2 trước: 7 vào xô 2, 8 vào xô 3, 9 vào xô 4"] --> H1["Hàng 1: 4 vào xô 1, 5 vào xô 2 (sau 7), 6 vào xô 3 (sau 8)"]
+    H1 --> H0["Hàng 0: 1 vào xô 0, 2 vào xô 1 (sau 4), 3 vào xô 2 (sau 5)"]
+    H0 --> K(["Mỗi xô đã theo hàng giảm dần"])
+```
+
+### Các bước giải
+
+1. Tạo danh sách xô rỗng.
+2. Với `i` từ hàng cuối lên hàng 0, với mỗi `j` trong hàng đó: thêm `nums[i][j]` vào xô `i + j` (mở rộng danh sách xô nếu cần).
+3. Nối các xô theo thứ tự `0, 1, 2, ...` thành kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(N) với `N` là tổng số ô thật sự có.
+- **Bộ nhớ:** O(N) cho các xô.
+
+### Sau bài này bạn nên biết
+
+- Đường chéo ngược ⇔ `i + j` cố định; đường chéo xuôi ⇔ `i - j` cố định. Đây là chìa khóa của mọi bài duyệt chéo.
+- Khi dữ liệu thưa hoặc răng cưa, **chỉ duyệt phần tử có thật** thay vì duyệt khung bao.
+- Chọn thứ tự duyệt khéo léo có thể thay hẳn bước sắp xếp (sắp xếp ổn định "miễn phí").
+- Tag "Heap" của bài ám chỉ cách sắp theo `(i + j, -i)`; đúng nhưng tốn O(N log N), không cần thiết.
+
+### Bài nâng cao gợi ý
+
+- [498. Diagonal Traverse](#p0498): ma trận chữ nhật, nhưng đổi chiều đọc xen kẽ giữa các đường chéo.
+- [1329. Sort the Matrix Diagonally](#p1329): gom phần tử theo `i - j`, sắp xếp rồi đặt lại.
+- [54. Spiral Matrix](#p0054): duyệt xoắn ốc, luyện cách quản lý biên khi duyệt ma trận theo thứ tự đặc biệt.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Heap (Priority Queue), Sorting)

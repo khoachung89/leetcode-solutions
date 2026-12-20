@@ -63,6 +63,8 @@ flowchart TD
 | 1314 | [Matrix Block Sum](#p1314) | Trung bình | 2D prefix sums with clamped rectangle bounds |
 | 1371 | [Find the Longest Substring Containing Vowels in Even Counts](#p1371) | Trung bình | Prefix parity bitmask with first-occurrence table |
 | 1395 | [Count Number of Teams](#p1395) | Trung bình | Fix the middle element and count both sides |
+| 1409 | [Queries on a Permutation With Key](#p1409) | Trung bình | Fenwick tree over slots with free space reserved at the front |
+| 1413 | [Minimum Value to Get Positive Step by Step Sum](#p1413) | Dễ | Minimum prefix sum |
 
 ---
 
@@ -547,11 +549,11 @@ Chú ý nhánh "Không": ta **không** cập nhật `first[rem]`, vì vị trí 
 ### Bài liên quan (cùng tag)
 
 - [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248) (Array, Hash Table, Math, Prefix Sum)
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Hash Table, Math, Prefix Sum)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
-- [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
 
 ---
 
@@ -1944,7 +1946,7 @@ Các truy vấn của ví dụ: `[0, 1]` cho `2 ^ 0 = 2`, `[1, 2]` cho `6 ^ 1 = 
 
 ### Bài nâng cao gợi ý
 
-- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/): hai đoạn có XOR bằng nhau tương đương `prefix[i] == prefix[k + 1]`.
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442): hai đoạn có XOR bằng nhau tương đương `prefix[i] == prefix[k + 1]`.
 - [560. Subarray Sum Equals K](#p0560): cùng mẫu tiền tố kết hợp bảng băm, nhưng với tổng.
 - [1738. Find Kth Largest XOR Coordinate Value](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/): tiền tố XOR trên ma trận hai chiều.
 - [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421): tối ưu XOR, cần trie theo bit.
@@ -1953,10 +1955,10 @@ Các truy vấn của ví dụ: `[0, 1]` cho `2 ^ 0 = 2`, `[1, 2]` cho `6 ^ 1 = 
 
 - [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995) (Array, Bit Manipulation, Prefix Sum)
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Bit Manipulation, Prefix Sum)
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Bit Manipulation, Prefix Sum)
 - [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
 - [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
 - [136. Single Number](05-toan-va-bit.md#p0136) (Array, Bit Manipulation)
-- [137. Single Number II](05-toan-va-bit.md#p0137) (Array, Bit Manipulation)
 
 ---
 
@@ -2036,8 +2038,8 @@ Ví dụ ma trận 3 × 3 các số 1..9 với `k = 1`: ô giữa lấy cả lư
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Matrix, Prefix Sum)
 - [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -2211,3 +2213,163 @@ Một cặp (trái nhỏ hơn, phải lớn hơn) cho đội tăng; (trái lớn
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Segment Tree)
 - [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
+
+---
+
+## <a id="p1409"></a>1409. Queries on a Permutation With Key
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Indexed Tree, Simulation, Sqrt Decomposition · [Đề bài trên LeetCode](https://leetcode.com/problems/queries-on-a-permutation-with-key/) · [Lời giải 4 ngôn ngữ](../../medium/1409-queries-on-a-permutation-with-key/)
+
+### Bài toán hỏi gì
+
+Bắt đầu với dãy `1, 2, ..., m`. Với mỗi truy vấn là một giá trị, ghi lại **vị trí hiện tại** của giá trị đó trong dãy rồi **đưa nó lên đầu**. Trả về các vị trí đã ghi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng thẳng: tìm vị trí (O(m)), xóa, chèn lên đầu (O(m)). Tổng O(n · m). Với giới hạn của đề (m ≤ 1000) cách này vẫn qua, nhưng nó không mở rộng được.
+- **Câu hỏi đúng:** "vị trí của `v`" thực chất là gì? Đó là **số phần tử đang đứng trước `v`**. Câu hỏi "có bao nhiêu phần tử trước tôi" là một **truy vấn tổng tiền tố** trên các ô có người.
+- **Vướng mắc:** đưa lên đầu thì mọi phần tử khác dịch sang phải, sửa chỉ số của cả dãy. Làm sao tránh?
+- **Mẹo chừa chỗ trống:** đặt các phần tử lên một trục dài `n + m` ô. Chừa sẵn `n` ô trống ở đầu (mỗi truy vấn cần một ô), đặt giá trị `v` ở ô `n + v`. "Đưa lên đầu" = **dời sang ô trống ngay bên trái mọi người**: ô `n`, rồi `n - 1`, ... Không ai khác phải dịch chuyển.
+- Giờ mỗi truy vấn chỉ là: đếm số ô có người trước `pos[v]`, xóa đánh dấu ô cũ, đánh dấu ô mới. **Cây Fenwick (BIT)** làm cả hai việc trong O(log).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cây Fenwick: cập nhật điểm, truy vấn tiền tố O(log N).
+- Bài nền Fenwick: [307. Range Sum Query - Mutable](#p0307).
+- Ý tưởng "thay vì dịch cả mảng, đổi tọa độ của một phần tử".
+
+### Ý tưởng và sơ đồ
+
+Với `queries = [3, 1, 2, 1]`, `m = 5`, ta có `n = 4` ô trống (1..4), giá trị 1..5 nằm ở ô 5..9:
+
+```mermaid
+flowchart LR
+    S["Ô 5..9 chứa 1..5<br/>front = 4"] --> A["q = 3 ở ô 7<br/>trước nó 2 ô có người: 2<br/>dời 3 sang ô 4"]
+    A --> B["q = 1 ở ô 5<br/>trước nó chỉ có ô 4: 1<br/>dời 1 sang ô 3"]
+    B --> C["q = 2 ở ô 6<br/>trước nó ô 3, 4: 2<br/>dời 2 sang ô 2"]
+    C --> D["q = 1 ở ô 3<br/>trước nó ô 2: 1<br/>dời 1 sang ô 1"]
+    D --> R(["[2, 1, 2, 1]"])
+```
+
+Mỗi truy vấn là ba thao tác trên Fenwick:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn giá trị q"] --> P["ans = prefix(pos[q]) - 1"]
+    P --> U1["add(pos[q], -1): bỏ ô cũ"]
+    U1 --> U2["pos[q] = front; add(front, +1)"]
+    U2 --> F["front giảm 1"]
+    F --> N(["Sang truy vấn tiếp theo"])
+```
+
+### Các bước giải
+
+1. Tạo cây Fenwick kích thước `n + m`; với mỗi `v` từ 1 tới `m`, đặt `pos[v] = n + v` và đánh dấu ô đó.
+2. Gán `front = n`.
+3. Với mỗi truy vấn `q`: ghi `prefix(pos[q]) - 1`; bỏ đánh dấu `pos[q]`; đặt `pos[q] = front`, đánh dấu ô mới; giảm `front`.
+4. Trả về danh sách đã ghi.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log(n + m)): khởi tạo và mỗi truy vấn đều là vài thao tác Fenwick.
+- **Bộ nhớ:** O(n + m) cho cây và mảng `pos`.
+
+### Sau bài này bạn nên biết
+
+- "Vị trí trong danh sách động" = **đếm số phần tử đứng trước**, một truy vấn tiền tố.
+- Mẹo **chừa trước ô trống** biến thao tác "chèn lên đầu" thành cập nhật điểm, không phải dịch chuyển cả dãy. Mẹo này gặp lại khi mô phỏng hàng đợi, danh sách phát nhạc, bộ nhớ đệm LRU có đếm thứ hạng.
+- Chú ý `prefix` đếm cả chính ô của `q`, nên phải trừ 1.
+- Khi giới hạn nhỏ, mô phỏng thẳng cũng là lời giải hợp lệ; Fenwick là bước để hiểu cách mở rộng.
+
+### Bài nâng cao gợi ý
+
+- [307. Range Sum Query - Mutable](#p0307): luyện cây Fenwick hoặc cây phân đoạn cơ bản.
+- [315. Count of Smaller Numbers After Self](#p0315): đếm bằng Fenwick trên giá trị, cùng kiểu câu hỏi "có bao nhiêu phần tử thỏa điều kiện đứng trước".
+- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146): LRU Cache, cũng là "đưa phần tử vừa dùng lên đầu", nhưng dùng danh sách liên kết kép và bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Sqrt Decomposition)
+- [1157. Online Majority Element In Subarray](#p1157) (Array, Binary Indexed Tree, Sqrt Decomposition)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree)
+
+---
+
+## <a id="p1413"></a>1413. Minimum Value to Get Positive Step by Step Sum
+
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/) · [Lời giải 4 ngôn ngữ](../../easy/1413-minimum-value-to-get-positive-step-by-step-sum/)
+
+### Bài toán hỏi gì
+
+Tìm giá trị khởi đầu **dương nhỏ nhất** sao cho khi lần lượt cộng các phần tử của mảng vào nó, tổng đang chạy **không bao giờ nhỏ hơn 1**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử `s = 1, 2, 3, ...`, mỗi lần mô phỏng cả mảng. Đáp án có thể lên tới hàng chục nghìn, nên tốn O(n · đáp án).
+- **Câu hỏi đúng:** với giá trị khởi đầu `s`, tổng đang chạy sau `i` bước là gì? Là `s + P[i]` với `P[i]` là **tổng tiền tố**. Điều kiện "mọi tổng đang chạy ≥ 1" tương đương với **tổng nhỏ nhất ≥ 1**, tức `s + min(P) ≥ 1`.
+- Vậy chỉ có **một** điểm nguy hiểm: tiền tố nhỏ nhất. `s = 1 - min(P)`.
+- Đề còn yêu cầu `s ≥ 1`. Mẹo gọn: tính `min` có kèm tiền tố rỗng bằng 0, khi đó `1 - min ≥ 1` tự động.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố (running sum).
+- Biến đổi điều kiện "với mọi i" thành điều kiện trên giá trị nhỏ nhất.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [-3, 2, -3, 4, 2]`:
+
+```mermaid
+flowchart LR
+    P0["P = 0"] --> P1["-3: P = -3"]
+    P1 --> P2["+2: P = -1"]
+    P2 --> P3["-3: P = -4<br/>(nhỏ nhất)"]
+    P3 --> P4["+4: P = 0"]
+    P4 --> P5["+2: P = 2"]
+    P5 --> R(["s = 1 - (-4) = 5"])
+```
+
+Với `s = 5`, tổng đang chạy là 2, 4, 1, 5, 7: thấp nhất đúng bằng 1 tại chỗ tiền tố nhỏ nhất.
+
+```mermaid
+flowchart TD
+    A["Mọi i: s + P[i] ≥ 1"] --> B["s + min(P) ≥ 1"]
+    B --> C["s ≥ 1 - min(P)"]
+    C --> D(["Đáp án: 1 - min(0, P1, ..., Pn)"])
+```
+
+### Các bước giải
+
+1. Đặt `running = 0`, `lowest = 0`.
+2. Duyệt mảng: cộng phần tử vào `running`, cập nhật `lowest = min(lowest, running)`.
+3. Trả về `1 - lowest`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "tại mọi thời điểm" thường quy về **giá trị cực trị** của tổng tiền tố.
+- Đưa **tiền tố rỗng (0)** vào phép tính min/max là mẹo gọn để xử lý điều kiện ngay từ đầu.
+- Mẫu này xuất hiện trong các bài "số dư tài khoản không âm", "nhiên liệu không cạn", "độ cao không xuống dưới mực nước".
+
+### Bài nâng cao gợi ý
+
+- [1480. Running Sum of 1d Array](01-mang-va-bang-bam.md#p1480): bài khởi động về tổng tiền tố.
+- [134. Gas Station](11-tham-lam.md#p0134): Gas Station, dùng tiền tố nhỏ nhất để chọn điểm xuất phát trên vòng tròn.
+- [724. Find Pivot Index](#p0724): so sánh tổng tiền tố bên trái và bên phải.
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): tổng đoạn con lớn nhất, có thể nhìn như "tiền tố hiện tại trừ tiền tố nhỏ nhất trước đó".
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)

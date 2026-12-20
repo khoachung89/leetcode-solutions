@@ -1,6 +1,6 @@
 # Easy problems
 
-258 solved. Back to the [main index](../README.md).
+277 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -262,3 +262,22 @@
 | 1389 | [Create Target Array in the Given Order](1389-create-target-array-in-the-given-order/solution.md) | Easy | Array, Simulation | Simulate list insertions |
 | 1394 | [Find Lucky Integer in an Array](1394-find-lucky-integer-in-an-array/solution.md) | Easy | Array, Hash Table, Counting | Frequency count |
 | 1399 | [Count Largest Group](1399-count-largest-group/solution.md) | Easy | Hash Table, Math, Counting | Count group sizes by digit sum |
+| 1403 | [Minimum Subsequence in Non-Increasing Order](1403-minimum-subsequence-in-non-increasing-order/solution.md) | Easy | Array, Greedy, Sorting | Sort descending, take largest until sum exceeds the rest |
+| 1408 | [String Matching in an Array](1408-string-matching-in-an-array/solution.md) | Easy | Array, String, String Matching | Check every word against every longer word |
+| 1413 | [Minimum Value to Get Positive Step by Step Sum](1413-minimum-value-to-get-positive-step-by-step-sum/solution.md) | Easy | Array, Prefix Sum | Minimum prefix sum |
+| 1417 | [Reformat The String](1417-reformat-the-string/solution.md) | Easy | String | Split letters and digits, interleave starting with the larger group |
+| 1422 | [Maximum Score After Splitting a String](1422-maximum-score-after-splitting-a-string/solution.md) | Easy | String, Prefix Sum | Slide the cut left to right, updating zeros-left and ones-right counts |
+| 1431 | [Kids With the Greatest Number of Candies](1431-kids-with-the-greatest-number-of-candies/solution.md) | Easy | Array | Compare each value against the maximum |
+| 1436 | [Destination City](1436-destination-city/solution.md) | Easy | Array, Hash Table, String | Hash set of starting cities; find the end city not in it |
+| 1437 | [Check If All 1's Are at Least Length K Places Away](1437-check-if-all-1s-are-at-least-length-k-places-away/solution.md) | Easy | Array | One pass remembering the index of the previous 1 |
+| 1446 | [Consecutive Characters](1446-consecutive-characters/solution.md) | Easy | String | Single pass tracking the current run length |
+| 1450 | [Number of Students Doing Homework at a Given Time](1450-number-of-students-doing-homework-at-a-given-time/solution.md) | Easy | Array | Count intervals containing the query point |
+| 1455 | [Check If a Word Occurs As a Prefix of Any Word in a Sentence](1455-check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence/solution.md) | Easy | Two Pointers, String, String Matching | Split into words and test prefixes |
+| 1460 | [Make Two Arrays Equal by Reversing Subarrays](1460-make-two-arrays-equal-by-reversing-subarrays/solution.md) | Easy | Array, Hash Table, Sorting | Compare value counts |
+| 1464 | [Maximum Product of Two Elements in an Array](1464-maximum-product-of-two-elements-in-an-array/solution.md) | Easy | Array, Sorting, Heap (Priority Queue) | One pass keeping the two largest values |
+| 1470 | [Shuffle the Array](1470-shuffle-the-array/solution.md) | Easy | Array | Interleave the two halves by index |
+| 1475 | [Final Prices With a Special Discount in a Shop](1475-final-prices-with-a-special-discount-in-a-shop/solution.md) | Easy | Array, Stack, Monotonic Stack | Monotonic stack of indexes waiting for a discount |
+| 1480 | [Running Sum of 1d Array](1480-running-sum-of-1d-array/solution.md) | Easy | Array, Prefix Sum | In-place prefix sum |
+| 1486 | [XOR Operation in an Array](1486-xor-operation-in-an-array/solution.md) | Easy | Math, Bit Manipulation | Simulate the XOR fold |
+| 1491 | [Average Salary Excluding the Minimum and Maximum Salary](1491-average-salary-excluding-the-minimum-and-maximum-salary/solution.md) | Easy | Array, Sorting | One pass tracking sum, minimum and maximum |
+| 1496 | [Path Crossing](1496-path-crossing/solution.md) | Easy | Hash Table, String | Simulate the walk with a hash set of visited points |
