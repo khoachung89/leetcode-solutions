@@ -1,0 +1,15 @@
+{
+  "function": "decodeAtIndex",
+  "cases": [
+    {"input": ["leet2code3", 10], "output": "o"},
+    {"input": ["ha22", 5], "output": "h"},
+    {"input": ["a2345678999999999999999", 1], "output": "a"},
+    {"input": ["abc", 3], "output": "c"},
+    {"input": ["a2b3c4", 17], "output": "a"},
+    {"input": ["a2b3c4", 30], "output": "c"},
+    {"input": ["abc9999999999", 1000000000], "output": "a"},
+    {"input": ["vk6u5xhq9v", 554], "output": "k"},
+    {"input": ["a2345678999999999999999", 1000000000], "output": "a"},
+    {"input": ["z", 1], "output": "z"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 878,
+  "title": "Nth Magical Number",
+  "slug": "nth-magical-number",
+  "difficulty": "Hard",
+  "tags": ["Math", "Binary Search", "Least Common Multiple", "Inclusion-Exclusion Principle"],
+  "technique": "Binary search on the answer with inclusion-exclusion"
+}

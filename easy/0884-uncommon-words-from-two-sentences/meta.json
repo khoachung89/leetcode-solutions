@@ -1,0 +1,8 @@
+{
+  "id": 884,
+  "title": "Uncommon Words from Two Sentences",
+  "slug": "uncommon-words-from-two-sentences",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Word counting across both sentences"
+}

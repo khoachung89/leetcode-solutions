@@ -1,0 +1,8 @@
+{
+  "id": 873,
+  "title": "Length of Longest Fibonacci Subsequence",
+  "slug": "length-of-longest-fibonacci-subsequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Dynamic Programming"],
+  "technique": "DP on the last two elements with a value index"
+}

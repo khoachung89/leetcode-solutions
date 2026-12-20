@@ -1,0 +1,8 @@
+{
+  "id": 883,
+  "title": "Projection Area of 3D Shapes",
+  "slug": "projection-area-of-3d-shapes",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Geometry", "Matrix"],
+  "technique": "Count cells and row/column maxima"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "nthMagicalNumber",
+  "cases": [
+    {"input": [1, 2, 3], "output": 2},
+    {"input": [4, 2, 3], "output": 6},
+    {"input": [3, 6, 4], "output": 8},
+    {"input": [5, 2, 4], "output": 10},
+    {"input": [7, 5, 5], "output": 35},
+    {"input": [1000000000, 40000, 40000], "output": 999720007},
+    {"input": [1000000000, 39999, 40000], "output": 999860007},
+    {"input": [10, 3, 7], "output": 24}
+  ]
+}
