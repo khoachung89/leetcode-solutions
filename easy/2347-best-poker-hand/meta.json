@@ -1,0 +1,8 @@
+{
+  "id": 2347,
+  "title": "Best Poker Hand",
+  "slug": "best-poker-hand",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Check suits, then the highest rank count"
+}

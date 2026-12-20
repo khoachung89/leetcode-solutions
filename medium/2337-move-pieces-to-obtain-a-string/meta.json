@@ -1,0 +1,8 @@
+{
+  "id": 2337,
+  "title": "Move Pieces to Obtain a String",
+  "slug": "move-pieces-to-obtain-a-string",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers over the pieces, skipping blanks"
+}

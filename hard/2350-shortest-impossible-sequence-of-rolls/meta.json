@@ -1,0 +1,8 @@
+{
+  "id": 2350,
+  "title": "Shortest Impossible Sequence of Rolls",
+  "slug": "shortest-impossible-sequence-of-rolls",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Greedy"],
+  "technique": "Greedy: count blocks that contain every face"
+}
