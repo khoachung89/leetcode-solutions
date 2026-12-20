@@ -1,0 +1,11 @@
+export function maxProductDifference(nums: number[]): number {
+  // Track the two largest and the two smallest values in one pass.
+  let big1 = 0, big2 = 0, small1 = Infinity, small2 = Infinity;
+  for (const x of nums) {
+    if (x > big1) { big2 = big1; big1 = x; }
+    else if (x > big2) big2 = x;
+    if (x < small1) { small2 = small1; small1 = x; }
+    else if (x < small2) small2 = x;
+  }
+  return big1 * big2 - small1 * small2;
+}

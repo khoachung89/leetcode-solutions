@@ -1,0 +1,8 @@
+{
+  "id": 1913,
+  "title": "Maximum Product Difference Between Two Pairs",
+  "slug": "maximum-product-difference-between-two-pairs",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Quicksort"],
+  "technique": "One pass tracking the two largest and two smallest"
+}

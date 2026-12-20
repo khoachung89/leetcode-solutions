@@ -1,0 +1,8 @@
+{
+  "id": 1911,
+  "title": "Maximum Alternating Subsequence Sum",
+  "slug": "maximum-alternating-subsequence-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Two-state DP on the sign of the next pick"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1905,
+  "title": "Count Sub Islands",
+  "slug": "count-sub-islands",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Flood fill each island of grid2 and check it against grid1"
+}

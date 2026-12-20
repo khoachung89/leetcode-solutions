@@ -1,0 +1,7 @@
+class Solution:
+    def largestOddNumber(self, num: str) -> str:
+        # The longest prefix that ends in an odd digit is the answer.
+        for i in range(len(num) - 1, -1, -1):
+            if (ord(num[i]) - 48) % 2 == 1:
+                return num[: i + 1]
+        return ""
