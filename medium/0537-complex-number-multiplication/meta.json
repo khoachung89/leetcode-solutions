@@ -1,0 +1,8 @@
+{
+  "id": 537,
+  "title": "Complex Number Multiplication",
+  "slug": "complex-number-multiplication",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Simulation"],
+  "technique": "Parse both parts, apply (ac - bd) + (ad + bc)i"
+}

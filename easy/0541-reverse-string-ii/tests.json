@@ -1,0 +1,12 @@
+{
+  "function": "reverseStr",
+  "cases": [
+    {"input": ["abcdefg", 2], "output": "bacdfeg"},
+    {"input": ["abcd", 2], "output": "bacd"},
+    {"input": ["a", 1], "output": "a"},
+    {"input": ["abc", 5], "output": "cba"},
+    {"input": ["abcdef", 4], "output": "dcbaef"},
+    {"input": ["abcdefgh", 1], "output": "abcdefgh"},
+    {"input": ["abcdefghij", 3], "output": "cbadefihgj"}
+  ]
+}

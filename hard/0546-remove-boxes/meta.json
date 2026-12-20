@@ -1,0 +1,8 @@
+{
+  "id": 546,
+  "title": "Remove Boxes",
+  "slug": "remove-boxes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Memoization"],
+  "technique": "Interval DP with an extra 'glued boxes' dimension (memoized)"
+}

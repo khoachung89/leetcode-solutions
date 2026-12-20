@@ -1,0 +1,8 @@
+{
+  "id": 538,
+  "title": "Convert BST to Greater Tree",
+  "slug": "convert-bst-to-greater-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "Reverse in-order traversal with a running sum"
+}
