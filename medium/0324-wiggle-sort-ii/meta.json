@@ -1,0 +1,8 @@
+{
+  "id": 324,
+  "title": "Wiggle Sort II",
+  "slug": "wiggle-sort-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Greedy", "Sorting", "Quickselect"],
+  "technique": "Sort, then interleave both halves in reverse"
+}

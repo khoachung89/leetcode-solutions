@@ -1,0 +1,8 @@
+{
+  "id": 326,
+  "title": "Power of Three",
+  "slug": "power-of-three",
+  "difficulty": "Easy",
+  "tags": ["Math", "Recursion"],
+  "technique": "Divisor of the largest 32-bit power of three"
+}

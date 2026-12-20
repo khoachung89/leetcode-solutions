@@ -1,0 +1,8 @@
+{
+  "id": 329,
+  "title": "Longest Increasing Path in a Matrix",
+  "slug": "longest-increasing-path-in-a-matrix",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Depth-First Search", "Breadth-First Search", "Graph Theory", "Topological Sort", "Memoization", "Matrix", "Directed Acyclic Graph"],
+  "technique": "Topological sort by layers on the cell DAG"
+}

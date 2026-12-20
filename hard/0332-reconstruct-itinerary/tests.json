@@ -1,0 +1,12 @@
+{
+  "function": "findItinerary",
+  "cases": [
+    {"input": [[["MUC", "LHR"], ["JFK", "MUC"], ["SFO", "SJC"], ["LHR", "SFO"]]], "output": ["JFK", "MUC", "LHR", "SFO", "SJC"]},
+    {"input": [[["JFK", "SFO"], ["JFK", "ATL"], ["SFO", "ATL"], ["ATL", "JFK"], ["ATL", "SFO"]]], "output": ["JFK", "ATL", "JFK", "SFO", "ATL", "SFO"]},
+    {"input": [[["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]]], "output": ["JFK", "NRT", "JFK", "KUL"]},
+    {"input": [[["JFK", "AAA"]]], "output": ["JFK", "AAA"]},
+    {"input": [[["JFK", "ATL"], ["ATL", "JFK"], ["JFK", "ATL"], ["ATL", "JFK"]]], "output": ["JFK", "ATL", "JFK", "ATL", "JFK"]},
+    {"input": [[["JFK", "AAA"], ["AAA", "JFK"], ["JFK", "BBB"], ["JFK", "CCC"], ["CCC", "JFK"]]], "output": ["JFK", "AAA", "JFK", "CCC", "JFK", "BBB"]},
+    {"input": [[["EZE", "AXA"], ["TIA", "ANU"], ["ANU", "JFK"], ["JFK", "ANU"], ["ANU", "EZE"], ["TIA", "ANU"], ["AXA", "TIA"], ["TIA", "JFK"], ["ANU", "TIA"], ["JFK", "TIA"]]], "output": ["JFK", "ANU", "EZE", "AXA", "TIA", "ANU", "JFK", "TIA", "ANU", "TIA", "JFK"]}
+  ]
+}
