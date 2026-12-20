@@ -1,0 +1,8 @@
+{
+  "id": 18,
+  "title": "4Sum",
+  "slug": "4sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Sorting"],
+  "technique": "Sort, fix two values, two pointers for the rest, skipping duplicates"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 16,
+  "title": "3Sum Closest",
+  "slug": "3sum-closest",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Sorting"],
+  "technique": "Sort, then two pointers per anchor while tracking the nearest sum"
+}

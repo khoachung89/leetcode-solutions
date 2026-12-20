@@ -1,0 +1,8 @@
+{
+  "id": 22,
+  "title": "Generate Parentheses",
+  "slug": "generate-parentheses",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Backtracking", "Bracket Sequences"],
+  "technique": "Backtracking with open/close counters that only build valid prefixes"
+}

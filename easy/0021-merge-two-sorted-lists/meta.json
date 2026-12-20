@@ -1,0 +1,8 @@
+{
+  "id": 21,
+  "title": "Merge Two Sorted Lists",
+  "slug": "merge-two-sorted-lists",
+  "difficulty": "Easy",
+  "tags": ["Linked List", "Recursion"],
+  "technique": "Splice the smaller head onto a dummy-headed tail, then attach the rest"
+}

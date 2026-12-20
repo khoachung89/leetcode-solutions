@@ -1,0 +1,13 @@
+{
+  "function": "swapPairs",
+  "types": {"args": ["ListNode"], "return": "ListNode"},
+  "cases": [
+    {"input": [[1, 2, 3, 4]], "output": [2, 1, 4, 3]},
+    {"input": [[]], "accept": [[], null]},
+    {"input": [[1]], "output": [1]},
+    {"input": [[1, 2, 3]], "output": [2, 1, 3]},
+    {"input": [[1, 2]], "output": [2, 1]},
+    {"input": [[5, 4, 3, 2, 1]], "output": [4, 5, 2, 3, 1]},
+    {"input": [[0, 0, 100, 100]], "output": [0, 0, 100, 100]}
+  ]
+}

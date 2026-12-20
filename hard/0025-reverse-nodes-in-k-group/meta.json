@@ -1,0 +1,8 @@
+{
+  "id": 25,
+  "title": "Reverse Nodes in k-Group",
+  "slug": "reverse-nodes-in-k-group",
+  "difficulty": "Hard",
+  "tags": ["Linked List", "Recursion"],
+  "technique": "Check k nodes ahead, reverse that group in place, reconnect, repeat"
+}

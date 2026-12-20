@@ -1,0 +1,8 @@
+{
+  "id": 23,
+  "title": "Merge k Sorted Lists",
+  "slug": "merge-k-sorted-lists",
+  "difficulty": "Hard",
+  "tags": ["Linked List", "Divide and Conquer", "Heap (Priority Queue)", "Merge Sort", "Tournament Sort"],
+  "technique": "Divide and conquer: merge lists in pairs, doubling the gap each round"
+}

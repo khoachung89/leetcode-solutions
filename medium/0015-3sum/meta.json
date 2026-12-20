@@ -1,0 +1,8 @@
+{
+  "id": 15,
+  "title": "3Sum",
+  "slug": "3sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Sorting"],
+  "technique": "Sort, then two pointers around each anchor, skipping duplicates"
+}
