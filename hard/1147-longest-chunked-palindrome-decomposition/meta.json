@@ -1,0 +1,8 @@
+{
+  "id": 1147,
+  "title": "Longest Chunked Palindrome Decomposition",
+  "slug": "longest-chunked-palindrome-decomposition",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Dynamic Programming", "Greedy", "Rolling Hash", "Hash Function"],
+  "technique": "Greedy: match the shortest equal prefix and suffix, then recurse inward"
+}
