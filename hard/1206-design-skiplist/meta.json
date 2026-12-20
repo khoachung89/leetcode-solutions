@@ -1,0 +1,8 @@
+{
+  "id": 1206,
+  "title": "Design Skiplist",
+  "slug": "design-skiplist",
+  "difficulty": "Hard",
+  "tags": ["Linked List", "Design"],
+  "technique": "Skip list with randomized tower heights"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1210,
+  "title": "Minimum Moves to Reach Target with Rotations",
+  "slug": "minimum-moves-to-reach-target-with-rotations",
+  "difficulty": "Hard",
+  "tags": ["Array", "Breadth-First Search", "Matrix"],
+  "technique": "BFS over (row, col, orientation) states"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1217,
+  "title": "Minimum Cost to Move Chips to The Same Position",
+  "slug": "minimum-cost-to-move-chips-to-the-same-position",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Greedy"],
+  "technique": "Parity counting: odd vs even positions"
+}

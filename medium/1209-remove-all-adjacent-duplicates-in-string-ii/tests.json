@@ -1,0 +1,14 @@
+{
+  "function": "removeDuplicates",
+  "cases": [
+    {"input": ["abcd", 2], "output": "abcd"},
+    {"input": ["deeedbbcccbdaa", 3], "output": "aa"},
+    {"input": ["pbbcggttciiippooaais", 2], "output": "ps"},
+    {"input": ["aaa", 3], "output": ""},
+    {"input": ["a", 2], "output": "a"},
+    {"input": ["aabbaa", 2], "output": ""},
+    {"input": ["yfttttfbbbbnnnnffbgffffgbbbbgssssgthyyyy", 4], "output": "ybth"},
+    {"input": ["abbbaa", 3], "output": ""},
+    {"input": ["aaaa", 3], "output": "a"}
+  ]
+}
