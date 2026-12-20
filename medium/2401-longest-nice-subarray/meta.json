@@ -1,0 +1,8 @@
+{
+  "id": 2401,
+  "title": "Longest Nice Subarray",
+  "slug": "longest-nice-subarray",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Sliding Window"],
+  "technique": "Sliding window with an OR mask of used bits"
+}

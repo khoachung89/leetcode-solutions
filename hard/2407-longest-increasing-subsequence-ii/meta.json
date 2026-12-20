@@ -1,0 +1,8 @@
+{
+  "id": 2407,
+  "title": "Longest Increasing Subsequence II",
+  "slug": "longest-increasing-subsequence-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Divide and Conquer", "Dynamic Programming", "Binary Indexed Tree", "Segment Tree", "Queue", "Monotonic Queue"],
+  "technique": "DP over values with a max segment tree"
+}

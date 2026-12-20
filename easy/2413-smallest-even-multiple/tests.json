@@ -1,0 +1,11 @@
+{
+  "function": "smallestEvenMultiple",
+  "cases": [
+    {"input": [5], "output": 10},
+    {"input": [6], "output": 6},
+    {"input": [1], "output": 2},
+    {"input": [2], "output": 2},
+    {"input": [150], "output": 150},
+    {"input": [149], "output": 298}
+  ]
+}

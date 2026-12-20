@@ -1,0 +1,8 @@
+{
+  "id": 2413,
+  "title": "Smallest Even Multiple",
+  "slug": "smallest-even-multiple",
+  "difficulty": "Easy",
+  "tags": ["Math", "Number Theory"],
+  "technique": "Parity check (lcm with 2)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2411,
+  "title": "Smallest Subarrays With Maximum Bitwise OR",
+  "slug": "smallest-subarrays-with-maximum-bitwise-or",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Bit Manipulation", "Sliding Window"],
+  "technique": "Right-to-left scan keeping the nearest index of each bit"
+}

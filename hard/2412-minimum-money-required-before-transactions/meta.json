@@ -1,0 +1,8 @@
+{
+  "id": 2412,
+  "title": "Minimum Money Required Before Transactions",
+  "slug": "minimum-money-required-before-transactions",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy: total loss plus the worst final transaction"
+}
