@@ -1,0 +1,13 @@
+{
+  "function": "baseNeg2",
+  "cases": [
+    {"input": [2], "output": "110"},
+    {"input": [3], "output": "111"},
+    {"input": [4], "output": "100"},
+    {"input": [0], "output": "0"},
+    {"input": [1], "output": "1"},
+    {"input": [6], "output": "11010"},
+    {"input": [7], "output": "11011"},
+    {"input": [1000000000], "output": "1001100111011111101111000000000"}
+  ]
+}

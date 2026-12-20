@@ -1,0 +1,8 @@
+{
+  "id": 1012,
+  "title": "Numbers With Repeated Digits",
+  "slug": "numbers-with-repeated-digits",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Digit counting: count numbers with all distinct digits, subtract"
+}

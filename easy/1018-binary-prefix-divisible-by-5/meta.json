@@ -1,0 +1,8 @@
+{
+  "id": 1018,
+  "title": "Binary Prefix Divisible By 5",
+  "slug": "binary-prefix-divisible-by-5",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "Running remainder mod 5"
+}
