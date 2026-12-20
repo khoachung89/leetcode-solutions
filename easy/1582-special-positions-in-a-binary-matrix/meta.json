@@ -1,0 +1,8 @@
+{
+  "id": 1582,
+  "title": "Special Positions in a Binary Matrix",
+  "slug": "special-positions-in-a-binary-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Precomputed row and column counts of ones"
+}

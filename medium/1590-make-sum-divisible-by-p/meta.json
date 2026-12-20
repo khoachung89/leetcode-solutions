@@ -1,0 +1,8 @@
+{
+  "id": 1590,
+  "title": "Make Sum Divisible by P",
+  "slug": "make-sum-divisible-by-p",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Prefix remainders in a hash map (latest index per remainder)"
+}
