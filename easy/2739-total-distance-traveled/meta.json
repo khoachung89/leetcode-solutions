@@ -1,0 +1,8 @@
+{
+  "id": 2739,
+  "title": "Total Distance Traveled",
+  "slug": "total-distance-traveled",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Simulate in steps of five litres"
+}

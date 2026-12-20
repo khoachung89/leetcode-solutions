@@ -1,0 +1,8 @@
+{
+  "id": 2730,
+  "title": "Find the Longest Semi-Repetitive Substring",
+  "slug": "find-the-longest-semi-repetitive-substring",
+  "difficulty": "Medium",
+  "tags": ["String", "Sliding Window"],
+  "technique": "Sliding window allowing one equal adjacent pair"
+}

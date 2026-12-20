@@ -1,0 +1,11 @@
+{
+  "function": "findValueOfPartition",
+  "cases": [
+    {"input": [[1, 3, 2, 4]], "output": 1},
+    {"input": [[100, 1, 10]], "output": 9},
+    {"input": [[5, 5]], "output": 0},
+    {"input": [[1, 1000000000]], "output": 999999999},
+    {"input": [[7, 3, 20, 14, 9]], "output": 2},
+    {"input": [[2, 9, 2, 40]], "output": 0}
+  ]
+}

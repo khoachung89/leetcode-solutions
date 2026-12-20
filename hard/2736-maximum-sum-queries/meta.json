@@ -1,0 +1,8 @@
+{
+  "id": 2736,
+  "title": "Maximum Sum Queries",
+  "slug": "maximum-sum-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Stack", "Binary Indexed Tree", "Segment Tree", "Sorting", "Monotonic Stack"],
+  "technique": "Offline queries sorted by x with a monotonic stack and binary search"
+}

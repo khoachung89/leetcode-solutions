@@ -1,0 +1,13 @@
+{
+  "function": "smallestString",
+  "cases": [
+    {"input": ["cbabc"], "output": "baabc"},
+    {"input": ["aa"], "output": "az"},
+    {"input": ["acbbc"], "output": "abaab"},
+    {"input": ["leetcode"], "output": "kddsbncd"},
+    {"input": ["a"], "output": "z"},
+    {"input": ["b"], "output": "a"},
+    {"input": ["aabza"], "output": "aaaya"},
+    {"input": ["zzz"], "output": "yyy"}
+  ]
+}

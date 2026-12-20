@@ -1,0 +1,13 @@
+{
+  "function": "specialPerm",
+  "cases": [
+    {"input": [[2, 3, 6]], "output": 2},
+    {"input": [[1, 4, 3]], "output": 2},
+    {"input": [[1, 2]], "output": 2},
+    {"input": [[2, 3]], "output": 0},
+    {"input": [[1, 2, 4, 8, 16]], "output": 120},
+    {"input": [[3, 5, 7]], "output": 0},
+    {"input": [[2, 4, 8, 3, 6, 12]], "output": 34},
+    {"input": [[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192]], "output": 178290591}
+  ]
+}

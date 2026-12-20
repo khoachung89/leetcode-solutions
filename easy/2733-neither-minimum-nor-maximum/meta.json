@@ -1,0 +1,8 @@
+{
+  "id": 2733,
+  "title": "Neither Minimum nor Maximum",
+  "slug": "neither-minimum-nor-maximum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting"],
+  "technique": "Median of the first three elements"
+}

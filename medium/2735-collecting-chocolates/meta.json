@@ -1,0 +1,8 @@
+{
+  "id": 2735,
+  "title": "Collecting Chocolates",
+  "slug": "collecting-chocolates",
+  "difficulty": "Medium",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Enumerate the rotation count with running minimums"
+}
