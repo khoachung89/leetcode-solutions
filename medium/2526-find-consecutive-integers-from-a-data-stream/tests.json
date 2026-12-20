@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["DataStream", "consec", "consec", "consec", "consec"],
+     "args": [[4, 3], [4], [4], [4], [3]],
+     "output": [null, false, false, true, false]},
+    {"ops": ["DataStream", "consec", "consec", "consec"],
+     "args": [[1, 1], [1], [2], [1]],
+     "output": [null, true, false, true]},
+    {"ops": ["DataStream", "consec", "consec", "consec", "consec", "consec", "consec"],
+     "args": [[7, 2], [7], [7], [7], [0], [7], [7]],
+     "output": [null, false, true, true, false, false, true]},
+    {"ops": ["DataStream", "consec", "consec", "consec"],
+     "args": [[1000000000, 100000], [1000000000], [1000000000], [1]],
+     "output": [null, false, false, false]},
+    {"ops": ["DataStream", "consec", "consec", "consec", "consec"],
+     "args": [[0, 3], [1], [0], [0], [0]],
+     "output": [null, false, false, false, true]}
+  ]
+}

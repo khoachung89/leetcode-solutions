@@ -1,0 +1,8 @@
+{
+  "id": 2532,
+  "title": "Time to Cross a Bridge",
+  "slug": "time-to-cross-a-bridge",
+  "difficulty": "Hard",
+  "tags": ["Array", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Event simulation with four priority queues"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2502,
+  "title": "Design Memory Allocator",
+  "slug": "design-memory-allocator",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Design", "Simulation"],
+  "technique": "Owner array with a leftmost free-run scan"
+}
