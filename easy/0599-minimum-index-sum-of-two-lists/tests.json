@@ -1,0 +1,13 @@
+{
+  "function": "findRestaurant",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["Shogun", "Tapioca Express", "Burger King", "KFC"], ["Piatti", "The Grill at Torrey Pines", "Hungry Hunter Steakhouse", "Shogun"]], "output": ["Shogun"]},
+    {"input": [["Shogun", "Tapioca Express", "Burger King", "KFC"], ["KFC", "Shogun", "Burger King"]], "output": ["Shogun"]},
+    {"input": [["happy", "sad", "good"], ["sad", "happy", "good"]], "output": ["sad", "happy"]},
+    {"input": [["a"], ["a"]], "output": ["a"]},
+    {"input": [["a", "b", "c"], ["c", "b", "a"]], "output": ["a", "b", "c"]},
+    {"input": [["x", "y", "z"], ["w", "v", "z"]], "output": ["z"]},
+    {"input": [["A", "a"], ["a", "A"]], "output": ["a", "A"]}
+  ]
+}

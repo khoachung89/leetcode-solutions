@@ -1,0 +1,8 @@
+{
+  "id": 593,
+  "title": "Valid Square",
+  "slug": "valid-square",
+  "difficulty": "Medium",
+  "tags": ["Math", "Geometry"],
+  "technique": "Sort the six squared pairwise distances"
+}

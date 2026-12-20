@@ -1,0 +1,8 @@
+{
+  "id": 575,
+  "title": "Distribute Candies",
+  "slug": "distribute-candies",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Count distinct values with a hash set"
+}

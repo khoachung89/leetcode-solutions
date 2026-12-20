@@ -1,0 +1,24 @@
+{
+  "function": "isValid",
+  "cases": [
+    {"input": ["<DIV>This is the first line <![CDATA[<div>]]></DIV>"], "output": true},
+    {"input": ["<DIV>>>  ![cdata[]] <![CDATA[<div>]>]]>]]>>]</DIV>"], "output": true},
+    {"input": ["<A>  <B> </A>   </B>"], "output": false},
+    {"input": ["<DIV>  div tag is not closed  <DIV>"], "output": false},
+    {"input": ["<A></A>"], "output": true},
+    {"input": ["<A><B></B></A>"], "output": true},
+    {"input": ["<A></A><B></B>"], "output": false},
+    {"input": ["<AAAAAAAAA></AAAAAAAAA>"], "output": true},
+    {"input": ["<AAAAAAAAAA></AAAAAAAAAA>"], "output": false},
+    {"input": ["<A>"], "output": false},
+    {"input": ["<></>"], "output": false},
+    {"input": ["<A>abc</a>"], "output": false},
+    {"input": ["<A><</A>"], "output": false},
+    {"input": ["<![CDATA[wahaha]]]><![CDATA[]> wahaha]]>"], "output": false},
+    {"input": ["<A><![CDATA[</A>]]></A>"], "output": true},
+    {"input": ["<A><![CDATA[never closed</A>"], "output": false},
+    {"input": ["<A>x</A>y"], "output": false},
+    {"input": ["text"], "output": false},
+    {"input": ["<a></a>"], "output": false}
+  ]
+}

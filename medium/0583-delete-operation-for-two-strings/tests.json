@@ -1,0 +1,13 @@
+{
+  "function": "minDistance",
+  "cases": [
+    {"input": ["sea", "eat"], "output": 2},
+    {"input": ["leetcode", "etco"], "output": 4},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["a", "b"], "output": 2},
+    {"input": ["abc", "abc"], "output": 0},
+    {"input": ["abcde", "ace"], "output": 2},
+    {"input": ["aaaa", "aa"], "output": 2},
+    {"input": ["intention", "execution"], "output": 8}
+  ]
+}

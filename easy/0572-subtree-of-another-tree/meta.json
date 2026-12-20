@@ -1,0 +1,8 @@
+{
+  "id": 572,
+  "title": "Subtree of Another Tree",
+  "slug": "subtree-of-another-tree",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "String Matching", "Binary Tree", "Hash Function"],
+  "technique": "DFS over every node plus a same-tree check"
+}
