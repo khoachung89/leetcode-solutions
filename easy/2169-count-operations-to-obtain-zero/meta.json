@@ -1,0 +1,8 @@
+{
+  "id": 2169,
+  "title": "Count Operations to Obtain Zero",
+  "slug": "count-operations-to-obtain-zero",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Euclid-style division instead of repeated subtraction"
+}

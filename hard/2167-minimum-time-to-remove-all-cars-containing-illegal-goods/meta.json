@@ -1,0 +1,8 @@
+{
+  "id": 2167,
+  "title": "Minimum Time to Remove All Cars Containing Illegal Goods",
+  "slug": "minimum-time-to-remove-all-cars-containing-illegal-goods",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Prefix DP plus right-end suffix in one pass"
+}

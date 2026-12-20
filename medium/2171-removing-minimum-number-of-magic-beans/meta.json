@@ -1,0 +1,8 @@
+{
+  "id": 2171,
+  "title": "Removing Minimum Number of Magic Beans",
+  "slug": "removing-minimum-number-of-magic-beans",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Enumeration", "Prefix Sum"],
+  "technique": "Sort, then try each value as the common level"
+}

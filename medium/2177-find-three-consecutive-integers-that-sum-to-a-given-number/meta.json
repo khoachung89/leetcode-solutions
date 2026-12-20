@@ -1,0 +1,8 @@
+{
+  "id": 2177,
+  "title": "Find Three Consecutive Integers That Sum to a Given Number",
+  "slug": "find-three-consecutive-integers-that-sum-to-a-given-number",
+  "difficulty": "Medium",
+  "tags": ["Math", "Simulation"],
+  "technique": "Algebra: the middle number is num / 3"
+}
