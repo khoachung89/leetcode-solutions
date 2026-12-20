@@ -1,0 +1,11 @@
+{
+  "function": "maxPower",
+  "cases": [
+    {"input": ["leetcode"], "output": 2},
+    {"input": ["abbcccddddeeeeedcba"], "output": 5},
+    {"input": ["a"], "output": 1},
+    {"input": ["abc"], "output": 1},
+    {"input": ["zzzz"], "output": 4},
+    {"input": ["aabbbaa"], "output": 3}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1447,
+  "title": "Simplified Fractions",
+  "slug": "simplified-fractions",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Number Theory", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Enumerate pairs and keep those with gcd 1"
+}
