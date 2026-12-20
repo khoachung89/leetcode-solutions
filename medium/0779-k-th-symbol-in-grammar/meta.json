@@ -1,0 +1,8 @@
+{
+  "id": 779,
+  "title": "K-th Symbol in Grammar",
+  "slug": "k-th-symbol-in-grammar",
+  "difficulty": "Medium",
+  "tags": ["Math", "Bit Manipulation", "Recursion"],
+  "technique": "Parity of set bits in k - 1"
+}

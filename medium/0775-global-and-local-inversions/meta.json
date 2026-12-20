@@ -1,0 +1,8 @@
+{
+  "id": 775,
+  "title": "Global and Local Inversions",
+  "slug": "global-and-local-inversions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Distance of each value from its index"
+}

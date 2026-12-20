@@ -1,0 +1,8 @@
+{
+  "id": 783,
+  "title": "Minimum Distance Between BST Nodes",
+  "slug": "minimum-distance-between-bst-nodes",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "In-order traversal, compare neighbours"
+}

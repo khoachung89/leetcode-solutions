@@ -1,0 +1,8 @@
+{
+  "id": 781,
+  "title": "Rabbits in Forest",
+  "slug": "rabbits-in-forest",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Greedy"],
+  "technique": "Greedy grouping by answer value"
+}

@@ -1,0 +1,11 @@
+{
+  "function": "numJewelsInStones",
+  "cases": [
+    {"input": ["aA", "aAAbbbb"], "output": 3},
+    {"input": ["z", "ZZ"], "output": 0},
+    {"input": ["a", "aaaa"], "output": 4},
+    {"input": ["ABC", "abc"], "output": 0},
+    {"input": ["zZ", "zZzZ"], "output": 4},
+    {"input": ["b", "a"], "output": 0}
+  ]
+}
