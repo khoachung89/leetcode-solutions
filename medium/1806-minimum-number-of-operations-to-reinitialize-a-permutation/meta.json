@@ -1,0 +1,8 @@
+{
+  "id": 1806,
+  "title": "Minimum Number of Operations to Reinitialize a Permutation",
+  "slug": "minimum-number-of-operations-to-reinitialize-a-permutation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Simulation"],
+  "technique": "Track one index through the inverse permutation"
+}

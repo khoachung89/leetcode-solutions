@@ -1,0 +1,8 @@
+{
+  "id": 1805,
+  "title": "Number of Different Integers in a String",
+  "slug": "number-of-different-integers-in-a-string",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Split on letters, strip leading zeros, hash set"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "areSentencesSimilar",
+  "cases": [
+    {"input": ["My name is Haley", "My Haley"], "output": true},
+    {"input": ["of", "A lot of words"], "output": false},
+    {"input": ["Eating right now", "Eating"], "output": true},
+    {"input": ["Luky", "Lucccky"], "output": false},
+    {"input": ["same words", "same words"], "output": true},
+    {"input": ["A", "a A b A"], "output": true},
+    {"input": ["c h p Ny", "c BDQ r h p Ny"], "output": true},
+    {"input": ["x y", "y x"], "output": false}
+  ]
+}

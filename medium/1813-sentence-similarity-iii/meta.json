@@ -1,0 +1,8 @@
+{
+  "id": 1813,
+  "title": "Sentence Similarity III",
+  "slug": "sentence-similarity-iii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "String"],
+  "technique": "Common prefix and suffix of word lists"
+}

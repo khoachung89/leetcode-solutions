@@ -1,0 +1,8 @@
+{
+  "id": 1807,
+  "title": "Evaluate the Bracket Pairs of a String",
+  "slug": "evaluate-the-bracket-pairs-of-a-string",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Single scan with a hash map for bracket keys"
+}

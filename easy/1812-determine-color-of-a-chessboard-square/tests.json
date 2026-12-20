@@ -1,0 +1,12 @@
+{
+  "function": "squareIsWhite",
+  "cases": [
+    {"input": ["a1"], "output": false},
+    {"input": ["h3"], "output": true},
+    {"input": ["c7"], "output": false},
+    {"input": ["h8"], "output": false},
+    {"input": ["a8"], "output": true},
+    {"input": ["h1"], "output": true},
+    {"input": ["b1"], "output": true}
+  ]
+}
