@@ -1,0 +1,8 @@
+{
+  "id": 1694,
+  "title": "Reformat Phone Number",
+  "slug": "reformat-phone-number",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Split into blocks of 3, handle the last 4 digits as 2+2"
+}

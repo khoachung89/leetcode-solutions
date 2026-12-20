@@ -1,0 +1,8 @@
+{
+  "id": 1690,
+  "title": "Stone Game VII",
+  "slug": "stone-game-vii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming", "Minimax", "Game Theory", "Zero-Sum Game"],
+  "technique": "Interval DP on the score difference with prefix sums"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1691,
+  "title": "Maximum Height by Stacking Cuboids",
+  "slug": "maximum-height-by-stacking-cuboids",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Sorting"],
+  "technique": "Sort each cuboid and the list, then LIS-style DP"
+}
