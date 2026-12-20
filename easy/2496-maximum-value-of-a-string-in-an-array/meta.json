@@ -1,0 +1,8 @@
+{
+  "id": 2496,
+  "title": "Maximum Value of a String in an Array",
+  "slug": "maximum-value-of-a-string-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Direct evaluation"
+}

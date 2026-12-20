@@ -1,0 +1,8 @@
+{
+  "id": 2498,
+  "title": "Frog Jump II",
+  "slug": "frog-jump-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy"],
+  "technique": "Greedy: alternate stones, max gap of i to i+2"
+}

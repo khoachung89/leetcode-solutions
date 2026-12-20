@@ -1,0 +1,13 @@
+{
+  "function": "isCircularSentence",
+  "cases": [
+    {"input": ["leetcode exercises sound delightful"], "output": true},
+    {"input": ["eetcode"], "output": true},
+    {"input": ["Leetcode is cool"], "output": false},
+    {"input": ["a"], "output": true},
+    {"input": ["ab"], "output": false},
+    {"input": ["Aa"], "output": false},
+    {"input": ["ab ba"], "output": true},
+    {"input": ["ab cb"], "output": false}
+  ]
+}

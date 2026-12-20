@@ -1,0 +1,8 @@
+{
+  "id": 2497,
+  "title": "Maximum Star Sum of a Graph",
+  "slug": "maximum-star-sum-of-a-graph",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Graph Theory", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Greedy: top k positive neighbours per centre"
+}

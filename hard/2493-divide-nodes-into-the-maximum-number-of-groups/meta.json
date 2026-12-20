@@ -1,0 +1,8 @@
+{
+  "id": 2493,
+  "title": "Divide Nodes Into the Maximum Number of Groups",
+  "slug": "divide-nodes-into-the-maximum-number-of-groups",
+  "difficulty": "Hard",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "BFS from every node, best depth per component"
+}

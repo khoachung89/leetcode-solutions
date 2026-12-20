@@ -1,0 +1,8 @@
+{
+  "id": 2491,
+  "title": "Divide Players Into Teams of Equal Skill",
+  "slug": "divide-players-into-teams-of-equal-skill",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Sorting"],
+  "technique": "Sort and pair smallest with largest"
+}
