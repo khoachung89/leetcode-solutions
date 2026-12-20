@@ -1,0 +1,8 @@
+{
+  "id": 2181,
+  "title": "Merge Nodes in Between Zeros",
+  "slug": "merge-nodes-in-between-zeros",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Simulation"],
+  "technique": "One pass with a running sum, emit a node at each zero"
+}

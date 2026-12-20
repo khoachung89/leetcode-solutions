@@ -1,0 +1,8 @@
+{
+  "id": 2182,
+  "title": "Construct String With Repeat Limit",
+  "slug": "construct-string-with-repeat-limit",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Greedy", "Heap (Priority Queue)", "Counting"],
+  "technique": "Greedy over letter counts, largest letter first with one-letter separators"
+}

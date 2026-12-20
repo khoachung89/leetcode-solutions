@@ -1,0 +1,8 @@
+{
+  "id": 2188,
+  "title": "Minimum Time to Finish the Race",
+  "slug": "minimum-time-to-finish-the-race",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Precompute short no-change stints, then 1D DP over laps"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2183,
+  "title": "Count Array Pairs Divisible by K",
+  "slug": "count-array-pairs-divisible-by-k",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Counting", "Number Theory", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Group numbers by gcd with k, then pair the divisor classes"
+}

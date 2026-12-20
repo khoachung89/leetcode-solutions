@@ -1,0 +1,11 @@
+{"function": "repeatLimitedString", "cases": [
+    {"input": ["cczazcc", 3], "output": "zzcccac"},
+    {"input": ["aababab", 2], "output": "bbabaa"},
+    {"input": ["a", 1], "output": "a"},
+    {"input": ["aaaa", 2], "output": "aa"},
+    {"input": ["zzzzza", 1], "output": "zaz"},
+    {"input": ["abc", 1], "output": "cba"},
+    {"input": ["bbbbbbaa", 2], "output": "bbabbabb"},
+    {"input": ["zyxzyxzz", 1], "output": "zyzyzxzx"}
+  ]
+}
