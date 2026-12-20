@@ -1,0 +1,8 @@
+{
+  "id": 71,
+  "title": "Simplify Path",
+  "slug": "simplify-path",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack"],
+  "technique": "Split on slashes and keep a stack of directory names"
+}

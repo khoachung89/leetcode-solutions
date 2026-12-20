@@ -1,0 +1,16 @@
+{
+  "function": "fullJustify",
+  "cases": [
+    {"input": [["This", "is", "an", "example", "of", "text", "justification."], 16], "output": ["This    is    an", "example  of text", "justification.  "]},
+    {"input": [["What", "must", "be", "acknowledgment", "shall", "be"], 16], "output": ["What   must   be", "acknowledgment  ", "shall be        "]},
+    {"input": [["Science", "is", "what", "we", "understand", "well", "enough", "to", "explain", "to", "a", "computer.", "Art", "is", "everything", "else", "we", "do"], 20], "output": ["Science  is  what we", "understand      well", "enough to explain to", "a  computer.  Art is", "everything  else  we", "do                  "]},
+    {"input": [["a"], 1], "output": ["a"]},
+    {"input": [["a"], 3], "output": ["a  "]},
+    {"input": [["hello"], 5], "output": ["hello"]},
+    {"input": [["a", "b", "c", "d", "e"], 3], "output": ["a b", "c d", "e  "]},
+    {"input": [["ab", "c", "d", "efgh"], 6], "output": ["ab c d", "efgh  "]},
+    {"input": [["a", "b", "c", "d"], 8], "output": ["a b c d "]},
+    {"input": [["word", "x", "longword", "y"], 10], "output": ["word     x", "longword y"]},
+    {"input": [["a", "b", "c", "longer"], 6], "output": ["a  b c", "longer"]}
+  ]
+}

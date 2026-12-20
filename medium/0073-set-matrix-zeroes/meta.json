@@ -1,0 +1,8 @@
+{
+  "id": 73,
+  "title": "Set Matrix Zeroes",
+  "slug": "set-matrix-zeroes",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Matrix"],
+  "technique": "First row and column as zero markers (O(1) extra space)"
+}

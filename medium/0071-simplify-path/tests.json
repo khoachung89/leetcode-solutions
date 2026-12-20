@@ -1,0 +1,17 @@
+{
+  "function": "simplifyPath",
+  "cases": [
+    {"input": ["/home/"], "output": "/home"},
+    {"input": ["/home//foo/"], "output": "/home/foo"},
+    {"input": ["/home/user/Documents/../Pictures"], "output": "/home/user/Pictures"},
+    {"input": ["/../"], "output": "/"},
+    {"input": ["/.../a/../b/c/../d/./"], "output": "/.../b/d"},
+    {"input": ["/"], "output": "/"},
+    {"input": ["/a/./b/../../c/"], "output": "/c"},
+    {"input": ["/a/../../b/../c//.//"], "output": "/c"},
+    {"input": ["/a//b////c/d//././/.."], "output": "/a/b/c"},
+    {"input": ["/..hidden/.x/..."], "output": "/..hidden/.x/..."},
+    {"input": ["/../../.."], "output": "/"},
+    {"input": ["///a_b.c///"], "output": "/a_b.c"}
+  ]
+}

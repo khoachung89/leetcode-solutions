@@ -1,0 +1,8 @@
+{
+  "id": 65,
+  "title": "Valid Number",
+  "slug": "valid-number",
+  "difficulty": "Hard",
+  "tags": ["String"],
+  "technique": "Single scan with flags for digit, dot and exponent"
+}

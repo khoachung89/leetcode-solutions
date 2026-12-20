@@ -1,0 +1,8 @@
+{
+  "id": 64,
+  "title": "Minimum Path Sum",
+  "slug": "minimum-path-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Grid DP over one rolling row: min of top and left plus the cell"
+}

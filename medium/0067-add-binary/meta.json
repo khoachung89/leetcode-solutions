@@ -1,0 +1,8 @@
+{
+  "id": 67,
+  "title": "Add Binary",
+  "slug": "add-binary",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Bit Manipulation", "Simulation"],
+  "technique": "Column addition from the right with a carry bit"
+}

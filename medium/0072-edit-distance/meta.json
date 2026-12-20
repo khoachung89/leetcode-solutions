@@ -1,0 +1,8 @@
+{
+  "id": 72,
+  "title": "Edit Distance",
+  "slug": "edit-distance",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Levenshtein DP over prefixes, one rolling row"
+}
