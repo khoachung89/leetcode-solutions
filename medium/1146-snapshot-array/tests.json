@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["SnapshotArray", "set", "snap", "set", "get"],
+     "args": [[3], [0, 5], [], [0, 6], [0, 0]],
+     "output": [null, null, 0, null, 5]},
+    {"ops": ["SnapshotArray", "get", "snap", "get", "snap", "get"],
+     "args": [[1], [0, 0], [], [0, 0], [], [0, 1]],
+     "output": [null, 0, 0, 0, 1, 0]},
+    {"ops": ["SnapshotArray", "set", "set", "set", "snap", "set", "snap", "snap", "get", "get", "get", "get"],
+     "args": [[2], [1, 4], [1, 7], [1, 9], [], [1, 3], [], [], [1, 0], [1, 1], [1, 2], [0, 2]],
+     "output": [null, null, null, null, 0, null, 1, 2, 9, 3, 3, 0]},
+    {"ops": ["SnapshotArray", "snap", "snap", "set", "snap", "get", "get", "get"],
+     "args": [[4], [], [], [3, 1000000000], [], [3, 0], [3, 1], [3, 2]],
+     "output": [null, 0, 1, null, 2, 0, 0, 1000000000]},
+    {"ops": ["SnapshotArray", "set", "snap", "set", "snap", "set", "snap", "get", "get", "get"],
+     "args": [[1], [0, 1], [], [0, 0], [], [0, 2], [], [0, 0], [0, 1], [0, 2]],
+     "output": [null, null, 0, null, 1, null, 2, 1, 0, 2]}
+  ]
+}

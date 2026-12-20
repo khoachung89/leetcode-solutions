@@ -1,0 +1,8 @@
+{
+  "id": 1155,
+  "title": "Number of Dice Rolls With Target Sum",
+  "slug": "number-of-dice-rolls-with-target-sum",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming"],
+  "technique": "DP over sums, one die at a time, with a sliding window sum"
+}

@@ -1,0 +1,14 @@
+{
+  "function": "maxRepOpt1",
+  "cases": [
+    {"input": ["ababa"], "output": 3},
+    {"input": ["aaabaaa"], "output": 6},
+    {"input": ["aaaaa"], "output": 5},
+    {"input": ["a"], "output": 1},
+    {"input": ["ab"], "output": 1},
+    {"input": ["aaabaaac"], "output": 6},
+    {"input": ["aaabaaaca"], "output": 7},
+    {"input": ["abbaab"], "output": 3},
+    {"input": ["aabba"], "output": 3}
+  ]
+}

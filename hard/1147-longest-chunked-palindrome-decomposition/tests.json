@@ -1,0 +1,14 @@
+{
+  "function": "longestDecomposition",
+  "cases": [
+    {"input": ["ghiabcdefhelloadamhelloabcdefghi"], "output": 7},
+    {"input": ["merchant"], "output": 1},
+    {"input": ["antaprezatepzapreanta"], "output": 11},
+    {"input": ["a"], "output": 1},
+    {"input": ["aa"], "output": 2},
+    {"input": ["aaaaaa"], "output": 6},
+    {"input": ["abab"], "output": 2},
+    {"input": ["abcab"], "output": 3},
+    {"input": ["elvtoelvto"], "output": 2}
+  ]
+}
