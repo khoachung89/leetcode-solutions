@@ -1,0 +1,8 @@
+{
+  "id": 2312,
+  "title": "Selling Pieces of Wood",
+  "slug": "selling-pieces-of-wood",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Memoization"],
+  "technique": "2D interval DP over every cut"
+}

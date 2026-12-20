@@ -1,0 +1,8 @@
+{
+  "id": 2318,
+  "title": "Number of Distinct Roll Sequences",
+  "slug": "number-of-distinct-roll-sequences",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Memoization"],
+  "technique": "DP over the last two rolls"
+}

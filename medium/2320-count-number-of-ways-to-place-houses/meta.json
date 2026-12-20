@@ -1,0 +1,8 @@
+{
+  "id": 2320,
+  "title": "Count Number of Ways to Place Houses",
+  "slug": "count-number-of-ways-to-place-houses",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming"],
+  "technique": "Fibonacci DP for one side, then square"
+}

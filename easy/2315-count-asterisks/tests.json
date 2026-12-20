@@ -1,0 +1,12 @@
+{
+  "function": "countAsterisks",
+  "cases": [
+    {"input": ["l|*e*et|c**o|*de|"], "output": 2},
+    {"input": ["iamprogrammer"], "output": 0},
+    {"input": ["yo|uar|e**|b|e***au|tifu|l"], "output": 5},
+    {"input": ["*"], "output": 1},
+    {"input": ["|*|"], "output": 0},
+    {"input": ["*|**|*|*|*"], "output": 3},
+    {"input": ["||**||"], "output": 2}
+  ]
+}

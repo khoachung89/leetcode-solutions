@@ -1,0 +1,8 @@
+{
+  "id": 2315,
+  "title": "Count Asterisks",
+  "slug": "count-asterisks",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Single scan with an inside-pair flag"
+}
