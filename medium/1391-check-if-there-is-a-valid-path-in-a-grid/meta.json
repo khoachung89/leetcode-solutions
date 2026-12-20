@@ -1,0 +1,8 @@
+{
+  "id": 1391,
+  "title": "Check if There is a Valid Path in a Grid",
+  "slug": "check-if-there-is-a-valid-path-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "DFS with two-way connection check"
+}

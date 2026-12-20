@@ -1,0 +1,13 @@
+{
+  "function": "sumFourDivisors",
+  "cases": [
+    {"input": [[21, 4, 7]], "output": 32},
+    {"input": [[21, 21]], "output": 64},
+    {"input": [[1, 2, 3, 4, 5]], "output": 0},
+    {"input": [[1]], "output": 0},
+    {"input": [[8]], "output": 15},
+    {"input": [[6, 10, 12, 16, 27]], "output": 70},
+    {"input": [[99998, 99997]], "output": 150000},
+    {"input": [[99999, 100000]], "output": 0}
+  ]
+}

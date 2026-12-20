@@ -1,0 +1,8 @@
+{
+  "id": 1397,
+  "title": "Find All Good Strings",
+  "slug": "find-all-good-strings",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "String Matching"],
+  "technique": "Digit DP with a KMP automaton"
+}

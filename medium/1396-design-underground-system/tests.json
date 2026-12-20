@@ -1,0 +1,21 @@
+{
+  "design": true,
+  "judge": {"mode": "float"},
+  "cases": [
+    {"ops": ["UndergroundSystem", "checkIn", "checkIn", "checkIn", "checkOut", "checkOut", "checkOut", "getAverageTime", "getAverageTime", "checkIn", "getAverageTime", "checkOut", "getAverageTime"],
+     "args": [[], [45, "Leyton", 3], [32, "Paradise", 8], [27, "Leyton", 10], [45, "Waterloo", 15], [27, "Waterloo", 20], [32, "Cambridge", 22], ["Paradise", "Cambridge"], ["Leyton", "Waterloo"], [10, "Leyton", 24], ["Leyton", "Waterloo"], [10, "Waterloo", 38], ["Leyton", "Waterloo"]],
+     "output": [null, null, null, null, null, null, null, 14.0, 11.0, null, 11.0, null, 12.0]},
+    {"ops": ["UndergroundSystem", "checkIn", "checkOut", "getAverageTime", "checkIn", "checkOut", "getAverageTime", "checkIn", "checkOut", "getAverageTime"],
+     "args": [[], [10, "Leyton", 3], [10, "Paradise", 8], ["Leyton", "Paradise"], [5, "Leyton", 10], [5, "Paradise", 16], ["Leyton", "Paradise"], [2, "Leyton", 21], [2, "Paradise", 30], ["Leyton", "Paradise"]],
+     "output": [null, null, null, 5.0, null, null, 5.5, null, null, 6.666666666666667]},
+    {"ops": ["UndergroundSystem", "checkIn", "checkOut", "checkIn", "checkOut", "getAverageTime", "getAverageTime"],
+     "args": [[], [1, "A", 1], [1, "B", 4], [1, "B", 10], [1, "A", 20], ["A", "B"], ["B", "A"]],
+     "output": [null, null, null, null, null, 3.0, 10.0]},
+    {"ops": ["UndergroundSystem", "checkIn", "checkIn", "checkOut", "checkOut", "getAverageTime"],
+     "args": [[], [7, "X", 0], [8, "X", 0], [8, "Y", 1000000], [7, "Y", 1], ["X", "Y"]],
+     "output": [null, null, null, null, null, 500000.5]},
+    {"ops": ["UndergroundSystem", "checkIn", "checkOut", "checkIn", "checkOut", "checkIn", "checkOut", "getAverageTime", "getAverageTime"],
+     "args": [[], [3, "North", 2], [3, "South", 9], [3, "North", 12], [3, "East", 13], [4, "North", 20], [4, "South", 22], ["North", "South"], ["North", "East"]],
+     "output": [null, null, null, null, null, null, null, 4.5, 1.0]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1389,
+  "title": "Create Target Array in the Given Order",
+  "slug": "create-target-array-in-the-given-order",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Simulate list insertions"
+}
