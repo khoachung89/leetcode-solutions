@@ -1,0 +1,8 @@
+{
+  "id": 657,
+  "title": "Robot Return to Origin",
+  "slug": "robot-return-to-origin",
+  "difficulty": "Easy",
+  "tags": ["String", "Simulation"],
+  "technique": "Track the net displacement on both axes"
+}

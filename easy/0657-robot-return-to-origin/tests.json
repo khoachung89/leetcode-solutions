@@ -1,0 +1,12 @@
+{
+  "function": "judgeCircle",
+  "cases": [
+    {"input": ["UD"], "output": true},
+    {"input": ["LL"], "output": false},
+    {"input": ["U"], "output": false},
+    {"input": ["LRUD"], "output": true},
+    {"input": ["RRDDLLUU"], "output": true},
+    {"input": ["UR"], "output": false},
+    {"input": ["UUDDLRLRD"], "output": false}
+  ]
+}

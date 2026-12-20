@@ -1,0 +1,8 @@
+{
+  "id": 667,
+  "title": "Beautiful Arrangement II",
+  "slug": "beautiful-arrangement-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Constructive: ascending prefix, then a low-high zigzag for k distinct gaps"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 654,
+  "title": "Maximum Binary Tree",
+  "slug": "maximum-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Stack", "Tree", "Monotonic Stack", "Binary Tree", "Cartesian Tree"],
+  "technique": "Monotonic decreasing stack building a Cartesian tree in one pass"
+}

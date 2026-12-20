@@ -1,0 +1,8 @@
+{
+  "id": 664,
+  "title": "Strange Printer",
+  "slug": "strange-printer",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Interval DP: the last letter joins the turn of an earlier equal letter"
+}
