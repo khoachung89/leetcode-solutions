@@ -1,0 +1,12 @@
+{
+  "function": "bagOfTokensScore",
+  "cases": [
+    {"input": [[100], 50], "output": 0},
+    {"input": [[200, 100], 150], "output": 1},
+    {"input": [[100, 200, 300, 400], 200], "output": 2},
+    {"input": [[], 10], "output": 0},
+    {"input": [[5], 5], "output": 1},
+    {"input": [[71, 55, 82], 54], "output": 0},
+    {"input": [[10, 20, 30, 40, 50], 25], "output": 2}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "function": "isAlienSorted",
+  "cases": [
+    {"input": [["hello", "leetcode"], "hlabcdefgijkmnopqrstuvwxyz"], "output": true},
+    {"input": [["word", "world", "row"], "worldabcefghijkmnpqstuvxyz"], "output": false},
+    {"input": [["apple", "app"], "abcdefghijklmnopqrstuvwxyz"], "output": false},
+    {"input": [["solo"], "abcdefghijklmnopqrstuvwxyz"], "output": true},
+    {"input": [["app", "app", "apple"], "abcdefghijklmnopqrstuvwxyz"], "output": true},
+    {"input": [["abc", "abd"], "zyxwvutsrqponmlkjihgfedcba"], "output": false},
+    {"input": [["z", "y", "x"], "zyxwvutsrqponmlkjihgfedcba"], "output": true}
+  ]
+}

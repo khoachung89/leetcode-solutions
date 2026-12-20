@@ -1,0 +1,8 @@
+{
+  "id": 953,
+  "title": "Verifying an Alien Dictionary",
+  "slug": "verifying-an-alien-dictionary",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Rank map and adjacent-pair comparison"
+}

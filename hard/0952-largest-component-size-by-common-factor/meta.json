@@ -1,0 +1,8 @@
+{
+  "id": 952,
+  "title": "Largest Component Size by Common Factor",
+  "slug": "largest-component-size-by-common-factor",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Union-Find", "Number Theory", "Prime Factorization"],
+  "technique": "Union-find through prime factors"
+}

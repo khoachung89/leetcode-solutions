@@ -1,0 +1,8 @@
+{
+  "id": 956,
+  "title": "Tallest Billboard",
+  "slug": "tallest-billboard",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Meet in the Middle", "Knapsack Problem", "0-1 Knapsack"],
+  "technique": "DP over height difference (0-1 knapsack)"
+}
