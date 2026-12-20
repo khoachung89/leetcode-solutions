@@ -1,0 +1,8 @@
+{
+  "id": 1043,
+  "title": "Partition Array for Maximum Sum",
+  "slug": "partition-array-for-maximum-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Prefix DP over the length of the last block"
+}

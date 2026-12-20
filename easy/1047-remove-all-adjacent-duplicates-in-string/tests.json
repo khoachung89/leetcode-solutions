@@ -1,0 +1,13 @@
+{
+  "function": "removeDuplicates",
+  "cases": [
+    {"input": ["abbaca"], "output": "ca"},
+    {"input": ["azxxzy"], "output": "ay"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["aa"], "output": ""},
+    {"input": ["aaa"], "output": "a"},
+    {"input": ["abccba"], "output": ""},
+    {"input": ["abcd"], "output": "abcd"},
+    {"input": ["aabbccd"], "output": "d"}
+  ]
+}

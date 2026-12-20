@@ -1,0 +1,8 @@
+{
+  "id": 1039,
+  "title": "Minimum Score Triangulation of Polygon",
+  "slug": "minimum-score-triangulation-of-polygon",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Triangulation", "Polygons"],
+  "technique": "Interval DP over the triangle on edge (i, j)"
+}

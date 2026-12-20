@@ -1,0 +1,8 @@
+{
+  "id": 1040,
+  "title": "Moving Stones Until Consecutive II",
+  "slug": "moving-stones-until-consecutive-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Sliding Window", "Sorting"],
+  "technique": "Sort, sliding window of width n for the minimum, gap counting for the maximum"
+}

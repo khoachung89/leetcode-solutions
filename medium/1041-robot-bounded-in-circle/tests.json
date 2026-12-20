@@ -1,0 +1,14 @@
+{
+  "function": "isRobotBounded",
+  "cases": [
+    {"input": ["GGLLGG"], "output": true},
+    {"input": ["GG"], "output": false},
+    {"input": ["GL"], "output": true},
+    {"input": ["L"], "output": true},
+    {"input": ["G"], "output": false},
+    {"input": ["GRGL"], "output": false},
+    {"input": ["GLGLGLG"], "output": true},
+    {"input": ["RRGG"], "output": true},
+    {"input": ["LLLLG"], "output": false}
+  ]
+}

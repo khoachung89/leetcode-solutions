@@ -1,0 +1,8 @@
+{
+  "id": 1048,
+  "title": "Longest String Chain",
+  "slug": "longest-string-chain",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Two Pointers", "String", "Dynamic Programming", "Sorting"],
+  "technique": "Sort by length, DP over words with a hash map of predecessors"
+}

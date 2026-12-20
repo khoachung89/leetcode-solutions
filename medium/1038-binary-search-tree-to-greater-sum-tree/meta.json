@@ -1,0 +1,8 @@
+{
+  "id": 1038,
+  "title": "Binary Search Tree to Greater Sum Tree",
+  "slug": "binary-search-tree-to-greater-sum-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "Reverse in-order traversal with a running sum"
+}

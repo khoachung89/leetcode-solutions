@@ -1,0 +1,8 @@
+{
+  "id": 1041,
+  "title": "Robot Bounded In Circle",
+  "slug": "robot-bounded-in-circle",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Simulation"],
+  "technique": "Simulate one pass, then check position and heading"
+}
