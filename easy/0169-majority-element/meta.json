@@ -1,0 +1,8 @@
+{
+  "id": 169,
+  "title": "Majority Element",
+  "slug": "majority-element",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Divide and Conquer", "Sorting", "Counting", "Boyer–Moore Majority Vote Algorithm"],
+  "technique": "Boyer-Moore majority vote"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 171,
+  "title": "Excel Sheet Column Number",
+  "slug": "excel-sheet-column-number",
+  "difficulty": "Easy",
+  "tags": ["Math", "String"],
+  "technique": "Horner's rule in bijective base 26"
+}

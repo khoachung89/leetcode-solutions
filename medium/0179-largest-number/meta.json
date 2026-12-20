@@ -1,0 +1,8 @@
+{
+  "id": 179,
+  "title": "Largest Number",
+  "slug": "largest-number",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Greedy", "Sorting"],
+  "technique": "Sort by the concatenation comparator a+b vs b+a"
+}
