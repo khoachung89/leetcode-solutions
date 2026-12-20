@@ -265,16 +265,16 @@ flowchart LR
 
 - [315. Count of Smaller Numbers After Self](#p0315): dùng Fenwick để **đếm** thay vì cộng tổng, kèm nén tọa độ.
 - [327. Count of Range Sum](#p0327): đếm đoạn con có tổng trong khoảng, Fenwick hoặc merge sort trên tổng tiền tố.
-- [493. Reverse Pairs](https://leetcode.com/problems/reverse-pairs/): đếm cặp nghịch thế có điều kiện, cùng họ với bài 315.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp nghịch thế có điều kiện, cùng họ với bài 315.
 
 ### Bài liên quan (cùng tag)
 
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
-- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Divide and Conquer)
-- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Divide and Conquer)
 
 ---
 
@@ -344,18 +344,18 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [493. Reverse Pairs](https://leetcode.com/problems/reverse-pairs/): đếm cặp `i < j` với `nums[i] > 2 * nums[j]`, cùng kỹ thuật merge sort hoặc Fenwick.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp `i < j` với `nums[i] > 2 * nums[j]`, cùng kỹ thuật merge sort hoặc Fenwick.
 - [327. Count of Range Sum](#p0327): Fenwick hoặc merge sort trên tổng tiền tố.
 - [1649. Create Sorted Array through Instructions](https://leetcode.com/problems/create-sorted-array-through-instructions/): đếm phần tử nhỏ hơn và lớn hơn khi chèn, Fenwick trực tiếp.
 
 ### Bài liên quan (cùng tag)
 
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search, Divide and Conquer)
 - [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Divide and Conquer)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -430,14 +430,14 @@ Hai cặp bên trong là `(0, -2)` ở nửa trái (đoạn `[-2]`) và `(3, 2)`
 ### Bài nâng cao gợi ý
 
 - [315. Count of Smaller Numbers After Self](#p0315): cùng kỹ thuật merge sort đếm cặp, kết quả theo từng phần tử.
-- [493. Reverse Pairs](https://leetcode.com/problems/reverse-pairs/): đếm cặp với điều kiện `nums[i] > 2 · nums[j]`, khuôn mẫu gần như y hệt.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp với điều kiện `nums[i] > 2 · nums[j]`, khuôn mẫu gần như y hệt.
 - [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): phiên bản "bằng đúng k", chỉ cần bảng băm trên tổng tiền tố.
 
 ### Bài liên quan (cùng tag)
 
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search, Divide and Conquer)
 - [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Divide and Conquer)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Ordered Set)

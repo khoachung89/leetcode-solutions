@@ -1,6 +1,6 @@
 # Hard problems
 
-57 solved. Back to the [main index](../README.md).
+73 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -61,3 +61,19 @@
 | 363 | [Max Sum of Rectangle No Larger Than K](0363-max-sum-of-rectangle-no-larger-than-k/solution.md) | Hard | Array, Binary Search, Matrix, Prefix Sum, Ordered Set | Row band compression + sorted prefix sums with binary search |
 | 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](0381-insert-delete-getrandom-o1-duplicates-allowed/solution.md) | Hard | Array, Hash Table, Math, Design, Randomized | Array plus value-to-index-set map, swap with last on delete |
 | 391 | [Perfect Rectangle](0391-perfect-rectangle/solution.md) | Hard | Array, Hash Table, Math, Geometry, Sweep Line | Area sum plus odd-corner set |
+| 403 | [Frog Jump](0403-frog-jump/solution.md) | Hard | Array, Dynamic Programming | DP over (stone, last jump) with hash sets |
+| 407 | [Trapping Rain Water II](0407-trapping-rain-water-ii/solution.md) | Hard | Array, Breadth-First Search, Heap (Priority Queue), Matrix | Min-heap flood fill from the border inward |
+| 410 | [Split Array Largest Sum](0410-split-array-largest-sum/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Greedy, Prefix Sum | Binary search on the answer with a greedy check |
+| 420 | [Strong Password Checker](0420-strong-password-checker/solution.md) | Hard | String, Greedy, Heap (Priority Queue) | Case analysis on length with greedy deletions on runs by length mod 3 |
+| 432 | [All O`one Data Structure](0432-all-oone-data-structure/solution.md) | Hard | Hash Table, Linked List, Design, Doubly-Linked List | Hash map into a doubly linked list of count buckets |
+| 440 | [K-th Smallest in Lexicographical Order](0440-k-th-smallest-in-lexicographical-order/solution.md) | Hard | Trie | Walk an implicit denary trie, skipping whole subtrees by size |
+| 446 | [Arithmetic Slices II - Subsequence](0446-arithmetic-slices-ii-subsequence/solution.md) | Hard | Array, Dynamic Programming | DP over (end index, difference) with hash maps |
+| 458 | [Poor Pigs](0458-poor-pigs/solution.md) | Hard | Math, Dynamic Programming, Combinatorics | Math: each pig is a base-(T+1) digit |
+| 460 | [LFU Cache](0460-lfu-cache/solution.md) | Hard | Hash Table, Linked List, Design, Doubly-Linked List | Hash maps of key nodes and frequency lists |
+| 466 | [Count The Repetitions](0466-count-the-repetitions/solution.md) | Hard | Two Pointers, String, Dynamic Programming | Greedy matching with cycle detection on the position in s2 |
+| 472 | [Concatenated Words](0472-concatenated-words/solution.md) | Hard | Array, String, Dynamic Programming, Depth-First Search, Trie, Sorting | Sort by length, then word-break DP against shorter words |
+| 479 | [Largest Palindrome Product](0479-largest-palindrome-product/solution.md) | Hard | Math, Enumeration | Enumerate palindromes from the top and solve a quadratic for the factors |
+| 480 | [Sliding Window Median](0480-sliding-window-median/solution.md) | Hard | Array, Hash Table, Sliding Window, Heap (Priority Queue), Treap | Two heaps with lazy deletion |
+| 483 | [Smallest Good Base](0483-smallest-good-base/solution.md) | Hard | Math, Binary Search | Try each digit count, binary search the base |
+| 488 | [Zuma Game](0488-zuma-game/solution.md) | Hard | String, Dynamic Programming, Stack, Breadth-First Search, Memoization | BFS over board states with pruned insertions |
+| 493 | [Reverse Pairs](0493-reverse-pairs/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap | Merge sort counting across halves |

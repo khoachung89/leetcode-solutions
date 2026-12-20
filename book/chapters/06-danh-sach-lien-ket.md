@@ -63,6 +63,8 @@ flowchart TD
 | 234 | [Palindrome Linked List](#p0234) | Dễ | Fast/slow pointers to the middle, reverse the second half, compare |
 | 237 | [Delete Node in a Linked List](#p0237) | Trung bình | Copy the next node's value, then unlink the next node |
 | 328 | [Odd Even Linked List](#p0328) | Trung bình | Two interleaved chains, then link odd tail to even head |
+| 430 | [Flatten a Multilevel Doubly Linked List](#p0430) | Trung bình | Splice each child level in place while walking (O(1) extra space) |
+| 445 | [Add Two Numbers II](#p0445) | Trung bình | Stacks to add from the least significant digit, prepend result nodes |
 
 ---
 
@@ -134,10 +136,10 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [445. Add Two Numbers II](https://leetcode.com/problems/add-two-numbers-ii/): chữ số hàng cao đứng đầu; cần ngăn xếp hoặc đảo danh sách trước khi cộng.
+- [445. Add Two Numbers II](#p0445): chữ số hàng cao đứng đầu; cần ngăn xếp hoặc đảo danh sách trước khi cộng.
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067): cùng phép cộng có nhớ, nhưng trên chuỗi nhị phân.
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043): nhân hai số lớn dạng chuỗi, mở rộng ý tưởng "tính theo từng chữ số, mang số nhớ".
-- [415. Add Strings](https://leetcode.com/problems/add-strings/): cộng hai số dạng chuỗi thập phân, bản trên mảng của bài này.
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415): cộng hai số dạng chuỗi thập phân, bản trên mảng của bài này.
 
 ### Bài liên quan (cùng tag)
 
@@ -1085,7 +1087,7 @@ Thứ tự lượt 2 và 3 không đảo được: nếu tách trước, mối l
 
 - [133. Clone Graph](14-do-thi-bfs-dfs.md#p0133): deep copy cho đồ thị, cùng tư duy bảng gốc → bản sao.
 - [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146): kết hợp bảng băm và danh sách liên kết đôi, luyện thao tác con trỏ.
-- [430. Flatten a Multilevel Doubly Linked List](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/): thêm một loại con trỏ phụ (`child`) và phải nối lại cẩn thận.
+- [430. Flatten a Multilevel Doubly Linked List](#p0430): thêm một loại con trỏ phụ (`child`) và phải nối lại cẩn thận.
 
 ### Bài liên quan (cùng tag)
 
@@ -1094,7 +1096,7 @@ Thứ tự lượt 2 và 3 không đảo được: nếu tách trước, mối l
 - [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Hash Table, Linked List)
 - [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List)
 - [355. Design Twitter](15-thiet-ke-cau-truc-du-lieu.md#p0355) (Hash Table, Linked List)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Hash Table)
+- [432. All O`one Data Structure](15-thiet-ke-cau-truc-du-lieu.md#p0432) (Hash Table, Linked List)
 
 ---
 
@@ -1172,9 +1174,9 @@ flowchart TD
 - [142. Linked List Cycle II](#p0142) (Floyd's Cycle Finding Algorithm, Hash Table, Linked List, Two Pointers)
 - [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List, Two Pointers)
 - [202. Happy Number](05-toan-va-bit.md#p0202) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
+- [457. Circular Array Loop](02-hai-con-tro.md#p0457) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [61. Rotate List](#p0061) (Linked List, Two Pointers)
-- [82. Remove Duplicates from Sorted List II](#p0082) (Linked List, Two Pointers)
 
 ---
 
@@ -1253,9 +1255,9 @@ flowchart TD
 - [141. Linked List Cycle](#p0141) (Floyd's Cycle Finding Algorithm, Hash Table, Linked List, Two Pointers)
 - [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List, Two Pointers)
 - [202. Happy Number](05-toan-va-bit.md#p0202) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
+- [457. Circular Array Loop](02-hai-con-tro.md#p0457) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [61. Rotate List](#p0061) (Linked List, Two Pointers)
-- [82. Remove Duplicates from Sorted List II](#p0082) (Linked List, Two Pointers)
 
 ---
 
@@ -2011,3 +2013,171 @@ flowchart TD
 - [23. Merge k Sorted Lists](#p0023) (Linked List)
 - [24. Swap Nodes in Pairs](#p0024) (Linked List)
 - [25. Reverse Nodes in k-Group](#p0025) (Linked List)
+
+---
+
+## <a id="p0430"></a>430. Flatten a Multilevel Doubly Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Depth-First Search, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0430-flatten-a-multilevel-doubly-linked-list/)
+
+### Bài toán hỏi gì
+
+Mỗi nút của một danh sách liên kết đôi có thể trỏ (qua `child`) tới đầu một danh sách liên kết đôi khác, và danh sách đó lại có thể có con. Hãy nối lại các nút **tại chỗ** thành một danh sách liên kết đôi duy nhất, trong đó danh sách con của một nút đứng ngay sau nút đó và trước `next` cũ của nó; mọi con trỏ `child` phải về `null`. Trả về đầu danh sách.
+
+LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `MultilevelNode` (`val`, `prev`, `next`, `child`).
+
+### Cách nghĩ
+
+- **Nhận dạng thứ tự:** kết quả là "nút, rồi toàn bộ những gì nằm dưới `child` của nó, rồi mới tới `next`". Xoay cấu trúc 90 độ, `child` giống con trái và `next` giống con phải: đó là **duyệt tiền thứ tự** (pre-order) của một cây nhị phân, giống hệt [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114).
+- **Cách thẳng:** DFS đệ quy trả về đuôi của đoạn đã làm phẳng, hoặc dùng ngăn xếp cất các `next` đang chờ. Đúng, nhưng tốn O(độ sâu) bộ nhớ.
+- **Câu hỏi then chốt:** có cần nhớ `next` đang chờ không, nếu ta **chèn ngay** cả tầng con vào giữa `node` và `node.next`? Khi chèn xong, `next` cũ không mất: nó đã được móc vào sau đuôi của tầng con. Việc "nhớ" được giao cho chính danh sách.
+- Sau khi chèn, ta cứ tiếp tục đi theo `next`: nút kế tiếp giờ là đầu tầng con, nên các con sâu hơn sẽ được gặp và chèn theo đúng thứ tự tiền thứ tự. Không cần ngăn xếp, bộ nhớ thêm O(1).
+- Có lo O(n²) vì phải đi tìm đuôi tầng con không? Mỗi nút chỉ bị đi qua khi tìm đuôi **của tầng chứa nó** đúng một lần, cộng một lần của vòng đi chính: tổng vẫn O(n).
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết đôi: mỗi thao tác nối phải sửa **cả hai chiều** `next` và `prev`.
+- Duyệt tiền thứ tự cây nhị phân, và bài làm phẳng cây [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114).
+- Kỹ thuật chèn một đoạn danh sách vào giữa hai nút.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: `1-2-3-4`, nút 2 có con `5-6`, nút 5 có con `7`. Bốn phép gán khi chèn tầng con của `node`:
+
+```mermaid
+flowchart LR
+    N["node (2)"] -- "1. node.next = child" --> C["child (5)"]
+    C -- "2. child.prev = node" --> N
+    T["tail (6)"] -- "3. tail.next = next cũ" --> X["next cũ (3)"]
+    X -- "4. next cũ.prev = tail" --> T
+```
+
+Diễn biến của vòng đi chính:
+
+```mermaid
+flowchart TD
+    A["node = 1: không có con"] --> B["node = 2: có con 5-6<br/>đuôi là 6; chèn → 1-2-5-6-3-4"]
+    B --> C["node = 5: có con 7<br/>đuôi là 7; chèn → 1-2-5-7-6-3-4"]
+    C --> D["node = 7, 6, 3, 4: không có con"]
+    D --> E(["kết quả 1-2-5-7-6-3-4, mọi child = null"])
+```
+
+Lưu ý thứ tự gán: phải đọc `node.next` (next cũ) **trước** khi ghi đè `node.next = child`, và nhớ đặt `node.child = null`.
+
+### Các bước giải
+
+1. `node = head`.
+2. Khi `node` khác `null`: nếu `node.child` tồn tại thì
+   - `child = node.child`, đi theo `next` từ `child` để tìm `tail`;
+   - `tail.next = node.next`; nếu `node.next` tồn tại thì `node.next.prev = tail`;
+   - `node.next = child`, `child.prev = node`, `node.child = null`.
+3. `node = node.next` rồi lặp lại.
+4. Trả `head`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được thăm một số lần cố định.
+- **Bộ nhớ:** O(1) thêm (bản đệ quy hoặc dùng ngăn xếp cần O(độ sâu)).
+
+### Sau bài này bạn nên biết
+
+- Nhìn cấu trúc "con + kế tiếp" như **cây nhị phân xoay**: nhiều bài danh sách nhiều tầng thực chất là duyệt tiền thứ tự.
+- Mẹo **"chèn ngay, khỏi nhớ"**: thay ngăn xếp bằng việc sửa cấu trúc sao cho phần việc còn lại nằm sẵn trên đường đi.
+- Với danh sách liên kết đôi, mọi lần nối đều có **hai** con trỏ cần sửa; bộ kiểm thử của repo kiểm tra từng `prev` và báo lỗi nếu còn `child` nào chưa xóa.
+- Cẩn thận trường hợp nút có con nằm ở **cuối** danh sách (`node.next` là `null`) và danh sách rỗng.
+
+### Bài nâng cao gợi ý
+
+- [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114): làm phẳng cây nhị phân thành danh sách theo tiền thứ tự, cùng mẹo nối tại chỗ với bộ nhớ O(1).
+- [341. Flatten Nested List Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0341): làm phẳng cấu trúc lồng nhau nhưng theo kiểu lười, dùng ngăn xếp.
+- [138. Copy List with Random Pointer](#p0138): một bài khác về danh sách có con trỏ phụ, buộc phải giữ đúng mọi liên kết khi sao chép.
+
+### Bài liên quan (cùng tag)
+
+- [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114) (Depth-First Search, Linked List)
+- [116. Populating Next Right Pointers in Each Node](13-cay-nhi-phan.md#p0116) (Depth-First Search, Linked List)
+- [117. Populating Next Right Pointers in Each Node II](13-cay-nhi-phan.md#p0117) (Depth-First Search, Linked List)
+- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Doubly-Linked List, Linked List)
+- [432. All O`one Data Structure](15-thiet-ke-cau-truc-du-lieu.md#p0432) (Doubly-Linked List, Linked List)
+- [460. LFU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0460) (Doubly-Linked List, Linked List)
+
+---
+
+## <a id="p0445"></a>445. Add Two Numbers II
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/add-two-numbers-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0445-add-two-numbers-ii/)
+
+### Bài toán hỏi gì
+
+Hai số nguyên không âm được lưu dưới dạng danh sách liên kết, mỗi nút một chữ số, **chữ số hàng cao nhất đứng đầu**. Trả về tổng của chúng dưới dạng danh sách cùng định dạng, không đảo ngược danh sách đầu vào.
+
+### Cách nghĩ
+
+- **Khác biệt với [2. Add Two Numbers](#p0002):** ở bài đó chữ số hàng đơn vị đứng đầu, nên cộng ngay khi duyệt. Ở đây phép cộng phải bắt đầu từ **cuối** danh sách, mà danh sách liên kết đơn chỉ đi được về phía trước.
+- **Cách đơn giản nhất:** đảo hai danh sách, cộng như [2. Add Two Numbers](#p0002), rồi đảo kết quả. Nhưng đề yêu cầu không sửa đầu vào.
+- **Câu hỏi đúng:** cấu trúc nào cho ta đọc lại các phần tử **theo thứ tự ngược**? **Ngăn xếp**: đẩy hết chữ số vào, lấy ra sẽ là từ hàng đơn vị trở lên.
+- **Dựng kết quả:** các chữ số của tổng sinh ra theo thứ tự hàng đơn vị trước. Nếu mỗi nút mới được **chèn vào đầu** danh sách kết quả, thì danh sách cuối cùng tự nhiên có hàng cao nhất đứng đầu, không cần đảo thêm lần nào.
+- Có thể làm không cần ngăn xếp bằng cách đếm độ dài rồi đệ quy, nhưng đệ quy cũng chính là ngăn xếp ngầm.
+
+### Kiến thức cần có trước
+
+- Cộng hai số theo từng chữ số với biến nhớ, như ở [2. Add Two Numbers](#p0002).
+- Ngăn xếp: vào sau ra trước.
+- Chèn nút vào đầu danh sách liên kết.
+
+### Ý tưởng và sơ đồ
+
+Với `7243 + 564`:
+
+```mermaid
+flowchart LR
+    S["s1 = [7,2,4,3]<br/>s2 = [5,6,4]"] --> A["3 + 4 = 7<br/>nhớ 0<br/>kết quả: 7"]
+    A --> B["4 + 6 = 10<br/>nhớ 1<br/>kết quả: 0 → 7"]
+    B --> C["2 + 5 + 1 = 8<br/>nhớ 0<br/>kết quả: 8 → 0 → 7"]
+    C --> D["7 + 0 = 7<br/>kết quả: 7 → 8 → 0 → 7"]
+```
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    Q{"Còn s1, s2<br/>hoặc carry?"} -- "Không" --> R(["trả về head"])
+    Q -- "Có" --> P["total = carry + pop(s1) + pop(s2)<br/>(stack rỗng thì lấy 0)"]
+    P --> N["carry = total / 10<br/>node = ListNode(total % 10, head)"]
+    N --> H["head = node"]
+    H --> Q
+```
+
+### Các bước giải
+
+1. Đẩy các chữ số của `l1` vào ngăn xếp `s1`, của `l2` vào `s2`.
+2. `head = null`, `carry = 0`.
+3. Khi còn chữ số trong một ngăn xếp hoặc còn nhớ: lấy mỗi ngăn xếp một chữ số (rỗng thì 0), cộng với `carry`.
+4. Tạo nút mới mang `total % 10`, trỏ tới `head` cũ, rồi đặt làm `head`; cập nhật `carry = total / 10`.
+5. Trả về `head`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + n).
+- **Bộ nhớ:** O(m + n) cho hai ngăn xếp (chưa kể danh sách kết quả).
+
+### Sau bài này bạn nên biết
+
+- Cần duyệt danh sách liên kết đơn **theo chiều ngược** mà không sửa nó → dùng **ngăn xếp** (hoặc đệ quy).
+- **Chèn vào đầu** là cách dựng danh sách theo thứ tự ngược với thứ tự sinh ra.
+- Bẫy: quên vòng lặp cho phần nhớ cuối cùng, ví dụ `5 + 5` phải ra `1 → 0`.
+
+### Bài nâng cao gợi ý
+
+- [2. Add Two Numbers](#p0002): phiên bản chữ số ngược, nền tảng của bài này.
+- [206. Reverse Linked List](#p0206): kỹ thuật đảo danh sách, cách giải thay thế khi được phép sửa đầu vào.
+- [234. Palindrome Linked List](#p0234): một bài khác cần đọc danh sách theo chiều ngược.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List, Math)
+- [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114) (Linked List, Stack)
+- [143. Reorder List](#p0143) (Linked List, Stack)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Math, Stack)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Stack)
+- [227. Basic Calculator II](07-ngan-xep.md#p0227) (Math, Stack)

@@ -52,6 +52,10 @@ flowchart TD
 | 352 | [Data Stream as Disjoint Intervals](#p0352) | Khó | Sorted list of disjoint intervals, binary search and merge with neighbours |
 | 363 | [Max Sum of Rectangle No Larger Than K](#p0363) | Khó | Row band compression + sorted prefix sums with binary search |
 | 391 | [Perfect Rectangle](#p0391) | Khó | Area sum plus odd-corner set |
+| 412 | [Fizz Buzz](#p0412) | Dễ | Simulation by concatenating labels |
+| 419 | [Battleships in a Board](#p0419) | Trung bình | Count ship heads in one pass |
+| 495 | [Teemo Attacking](#p0495) | Dễ | Add the non-overlapping part of each interval |
+| 498 | [Diagonal Traverse](#p0498) | Trung bình | Walk diagonals by r + c, alternating direction |
 
 ---
 
@@ -214,16 +218,16 @@ flowchart TD
 - [59. Spiral Matrix II](#p0059): cùng đường xoắn ốc nhưng ghi số vào thay vì đọc ra.
 - [885. Spiral Matrix III](https://leetcode.com/problems/spiral-matrix-iii/): xoắn ốc mở rộng ra ngoài, có thể đi ra khỏi lưới; dùng mảng hướng và độ dài bước tăng dần.
 - [2326. Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/): điền ma trận xoắn ốc từ danh sách liên kết.
-- [498. Diagonal Traverse](https://leetcode.com/problems/diagonal-traverse/): một kiểu đường đi đặc biệt khác trên ma trận, đổi hướng ở biên.
+- [498. Diagonal Traverse](#p0498): một kiểu đường đi đặc biệt khác trên ma trận, đổi hướng ở biên.
 
 ### Bài liên quan (cùng tag)
 
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
-- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
 
 ---
 
@@ -290,18 +294,18 @@ Dùng `max` vì một khoảng có thể nằm **trọn trong** khoảng trướ
 ### Bài nâng cao gợi ý
 
 - [57. Insert Interval](#p0057): danh sách đã sắp sẵn, chỉ chèn một khoảng; làm được trong O(n) không cần sắp.
-- [435. Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/): xóa ít khoảng nhất để không còn chồng lấn; tham lam sắp theo điểm cuối.
-- [452. Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/): cùng họ bài khoảng, sắp theo điểm cuối.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): xóa ít khoảng nhất để không còn chồng lấn; tham lam sắp theo điểm cuối.
+- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452): cùng họ bài khoảng, sắp theo điểm cuối.
 - [986. Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/): giao hai danh sách khoảng đã sắp bằng hai con trỏ.
 
 ### Bài liên quan (cùng tag)
 
 - [75. Sort Colors](02-hai-con-tro.md#p0075) (Array, Quicksort, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Quicksort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
 
 ---
 
@@ -474,10 +478,10 @@ Với `n` chẵn, vòng cuối là khung 2 x 2, đủ bốn lượt và không c
 
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
-- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
 
 ---
 
@@ -561,10 +565,10 @@ Ví dụ hàng `[1, 1, 1]` (lưới 1×3): hai ô ở mép chỉ có 1 hàng xó
 
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
-- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
 
 ---
 
@@ -732,12 +736,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Matrix)
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
-- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -822,4 +826,306 @@ flowchart TD
 - [335. Self Crossing](05-toan-va-bit.md#p0335) (Array, Geometry, Math)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [447. Number of Boomerangs](01-mang-va-bang-bam.md#p0447) (Array, Hash Table, Math)
+
+---
+
+## <a id="p0412"></a>412. Fizz Buzz
+
+**Độ khó:** Dễ · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/fizz-buzz/) · [Lời giải 4 ngôn ngữ](../../easy/0412-fizz-buzz/)
+
+### Bài toán hỏi gì
+
+Với mỗi số từ 1 đến `n`, ghi "Fizz" nếu chia hết cho 3, "Buzz" nếu chia hết cho 5, "FizzBuzz" nếu chia hết cho cả hai, còn lại ghi chính số đó dưới dạng chuỗi.
+
+### Cách nghĩ
+
+- **Cách viết thường gặp:** chuỗi `if / else if` với bốn nhánh. Bẫy kinh điển: nếu kiểm tra "chia hết cho 3" **trước** "chia hết cho 15", số 15 sẽ bị gán "Fizz" và không bao giờ tới nhánh "FizzBuzz". Thứ tự các nhánh trở thành chỗ dễ sai.
+- **Quan sát:** "FizzBuzz" chính là "Fizz" nối với "Buzz". Các điều kiện **độc lập** với nhau, vậy hãy xây nhãn bằng cách **nối**: chia hết cho 3 thì thêm "Fizz", chia hết cho 5 thì thêm "Buzz". Bội của 15 tự nhiên có cả hai, không cần nhánh riêng.
+- Nhãn rỗng nghĩa là không có quy tắc nào khớp, khi đó in số.
+- Cách nối còn dễ mở rộng: thêm quy tắc "7 → Bazz" chỉ là thêm một dòng, không phải viết lại tổ hợp các nhánh.
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư `%`.
+- Nối chuỗi, chuyển số thành chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Xây nhãn cho mỗi số:
+
+```mermaid
+flowchart TD
+    I["Số i"] --> W["word = ''"]
+    W --> Q3{"i % 3 == 0?"}
+    Q3 -- "Có" --> F["word += 'Fizz'"]
+    Q3 -- "Không" --> Q5
+    F --> Q5{"i % 5 == 0?"}
+    Q5 -- "Có" --> B["word += 'Buzz'"]
+    Q5 -- "Không" --> E
+    B --> E{"word rỗng?"}
+    E -- "Có" --> N(["Ghi str(i)"])
+    E -- "Không" --> O(["Ghi word"])
+```
+
+Một vài giá trị:
+
+```mermaid
+flowchart LR
+    A["3 → Fizz"] --> B["5 → Buzz"] --> C["7 → 7"] --> D["15 → Fizz + Buzz = FizzBuzz"]
+```
+
+### Các bước giải
+
+1. Với `i` từ 1 đến `n`: tạo `word` rỗng.
+2. Nếu `i % 3 == 0` thêm "Fizz"; nếu `i % 5 == 0` thêm "Buzz".
+3. Thêm `word` vào kết quả nếu khác rỗng, ngược lại thêm chuỗi của `i`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi các điều kiện độc lập và kết quả là **tổ hợp** của chúng, hãy xây kết quả từng phần thay vì liệt kê mọi tổ hợp bằng `if / else`.
+- Trong chuỗi `if / else if`, điều kiện **cụ thể hơn** phải đứng trước điều kiện tổng quát hơn.
+- Bài dễ nhưng hay dùng để xem bạn viết mã có dễ mở rộng và không lặp lại hay không.
+
+### Bài nâng cao gợi ý
+
+- [1195. Fizz Buzz Multithreaded](https://leetcode.com/problems/fizz-buzz-multithreaded/): cùng quy tắc nhưng in bằng bốn luồng, luyện đồng bộ hóa.
+- [728. Self Dividing Numbers](https://leetcode.com/problems/self-dividing-numbers/): duyệt một khoảng số và kiểm tra điều kiện chia hết theo từng chữ số.
+- [258. Add Digits](05-toan-va-bit.md#p0258): bài số học nhỏ, có lời giải O(1) bằng quan sát phép chia dư.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation, String)
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Simulation, String)
+
+---
+
+## <a id="p0419"></a>419. Battleships in a Board
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/battleships-in-a-board/) · [Lời giải 4 ngôn ngữ](../../medium/0419-battleships-in-a-board/)
+
+### Bài toán hỏi gì
+
+Trên một bàn cờ gồm ô tàu `'X'` và ô nước `'.'`, mỗi chiến hạm là một đoạn thẳng ngang hoặc dọc các ô `'X'`, và hai chiến hạm không bao giờ nằm kề nhau theo cạnh. Đếm số chiến hạm.
+
+### Cách nghĩ
+
+- **Hướng quen thuộc:** đây giống bài đếm đảo [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): gặp ô `'X'` chưa thăm thì tăng đếm và loang DFS đánh dấu cả con tàu. O(mn) thời gian, nhưng cần mảng đánh dấu (hoặc sửa bàn cờ) và ngăn xếp.
+- **Đề cho thêm hai đảm bảo mạnh:** tàu là **đoạn thẳng**, và các tàu **không chạm nhau**. Hãy tận dụng chúng.
+- **Quan sát then chốt:** mỗi con tàu có đúng một ô "đầu": ô trên cùng bên trái của nó. Ô đầu là ô `'X'` mà ô **phía trên** và ô **bên trái** đều không phải `'X'`. Mọi ô khác của tàu đều có "bạn đồng hành" ngay phía trên (tàu dọc) hoặc ngay bên trái (tàu ngang). Và vì các tàu không chạm nhau, một ô `'X'` ở phía trên hay bên trái chắc chắn thuộc cùng con tàu.
+- Vậy **đếm tàu = đếm đầu tàu**: một lượt duyệt, bộ nhớ O(1), không sửa bàn cờ. Đây chính là phần "follow-up" của đề.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận hai chiều, xử lý biên (hàng 0, cột 0).
+- Bài đếm thành phần liên thông trên lưới ([200. Number of Islands](14-do-thi-bfs-dfs.md#p0200)) để so sánh.
+
+### Ý tưởng và sơ đồ
+
+Kiểm tra cho mỗi ô:
+
+```mermaid
+flowchart TD
+    C["Ô (r, c)"] --> Q1{"Là 'X'?"}
+    Q1 -- "Không" --> N["Bỏ qua"]
+    Q1 -- "Có" --> Q2{"Ô phía trên là 'X'?"}
+    Q2 -- "Có" --> N2["Thân tàu dọc, bỏ qua"]
+    Q2 -- "Không" --> Q3{"Ô bên trái là 'X'?"}
+    Q3 -- "Có" --> N3["Thân tàu ngang, bỏ qua"]
+    Q3 -- "Không" --> H(["Đầu tàu: count++"])
+```
+
+Với bàn cờ 3 × 4: hàng 0 là `X . . X`, hàng 1 và 2 là `. . . X`:
+
+```mermaid
+flowchart LR
+    A["(0,0) X: trên, trái trống<br/>đầu tàu 1"] --> B["(0,3) X: trên, trái trống<br/>đầu tàu 2"]
+    B --> C["(1,3) X: phía trên là X<br/>thân tàu"]
+    C --> D["(2,3) X: phía trên là X<br/>thân tàu"]
+    D --> R(["Kết quả 2"])
+```
+
+### Các bước giải
+
+1. `count = 0`.
+2. Duyệt mọi ô `(r, c)`. Nếu ô là `'X'`, ô trên (nếu có) không phải `'X'` và ô trái (nếu có) không phải `'X'`, tăng `count`.
+3. Trả `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(mn), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đếm đối tượng bằng **một đại diện duy nhất** (ô đầu, phần tử nhỏ nhất...) thay vì loang toàn bộ đối tượng.
+- Đọc kỹ các đảm bảo của đề: chúng thường mở ra lời giải đơn giản hơn lời giải tổng quát.
+- Nếu tàu có thể chạm nhau hoặc có hình dạng bất kỳ, mẹo này sai; khi đó quay về DFS/BFS hoặc Union-Find.
+
+### Bài nâng cao gợi ý
+
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): đếm thành phần liên thông tổng quát bằng loang.
+- [695. Max Area of Island](https://leetcode.com/problems/max-area-of-island/): loang để đo diện tích từng thành phần.
+- [463. Island Perimeter](14-do-thi-bfs-dfs.md#p0463): một lượt duyệt, đếm cạnh dựa vào ô trên và ô trái, cùng tinh thần với bài này.
+
+### Bài liên quan (cùng tag)
+
+- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Depth-First Search, Matrix)
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200) (Array, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](14-do-thi-bfs-dfs.md#p0417) (Array, Depth-First Search, Matrix)
+- [463. Island Perimeter](14-do-thi-bfs-dfs.md#p0463) (Array, Depth-First Search, Matrix)
+
+---
+
+## <a id="p0495"></a>495. Teemo Attacking
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/teemo-attacking/) · [Lời giải 4 ngôn ngữ](../../easy/0495-teemo-attacking/)
+
+### Bài toán hỏi gì
+
+Mỗi đòn tấn công tại thời điểm `t` (các thời điểm tăng dần) làm mục tiêu trúng độc trong `duration` giây, và một đòn mới **đặt lại** đồng hồ độc. Tính tổng số giây mục tiêu bị trúng độc.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đánh dấu từng giây bị trúng độc vào một tập hợp rồi đếm. Thời gian và `duration` có thể tới 10⁷, nên tốn bộ nhớ và thời gian vô ích.
+- **Nhìn theo khoảng:** đòn thứ `i` tạo khoảng `[t[i], t[i] + duration)`. Đáp án là độ dài **hợp** của các khoảng này. Vì các khoảng đã sắp theo điểm đầu và có cùng độ dài, ta không cần thuật toán gộp khoảng tổng quát.
+- **Câu hỏi mở khóa:** *đòn `i` đóng góp thêm bao nhiêu giây mà không đòn nào khác đã tính?* Chỉ đòn kế tiếp mới có thể cắt ngang nó. Nếu đòn kế tiếp đến sau ít nhất `duration` giây, đòn `i` được tính trọn; nếu đến sớm hơn, chỉ phần trước đòn kế tiếp là mới. Vậy đóng góp là `min(duration, t[i+1] - t[i])`, và đòn cuối luôn được tính trọn `duration`.
+
+### Kiến thức cần có trước
+
+- Khoảng nửa mở và độ dài hợp các khoảng.
+- Duyệt cặp phần tử liền kề trong mảng.
+
+### Ý tưởng và sơ đồ
+
+Với `timeSeries = [1, 2, 3, 10]`, `duration = 3`:
+
+```mermaid
+flowchart LR
+    A["t=1: đòn kế ở t=2<br/>góp min(3, 1) = 1"] --> B["t=2: đòn kế ở t=3<br/>góp min(3, 1) = 1"]
+    B --> C["t=3: đòn kế ở t=10<br/>góp min(3, 7) = 3"]
+    C --> D["t=10: đòn cuối<br/>góp 3"]
+    D --> R(["Tổng = 1 + 1 + 3 + 3 = 8"])
+```
+
+Các giây trúng độc là 1, 2, 3, 4, 5 (từ ba đòn đầu chồng lên nhau) và 10, 11, 12: đúng 8 giây.
+
+### Các bước giải
+
+1. Nếu không có đòn nào, trả về 0.
+2. Với mỗi cặp đòn liền kề, cộng `min(duration, t[i+1] - t[i])`.
+3. Cộng thêm `duration` cho đòn cuối và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Tính độ dài hợp các khoảng đã sắp xếp: mỗi khoảng chỉ góp **phần không bị khoảng sau che**.
+- Đừng mô phỏng từng đơn vị thời gian khi có thể tính theo khoảng.
+- Cẩn thận ranh giới: khoảng `[t, t + duration)` có đúng `duration` giây, nên hai đòn cách nhau đúng `duration` không chồng nhau.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](#p0056): gộp các khoảng chồng nhau trong trường hợp tổng quát.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): bỏ ít khoảng nhất để không còn chồng lấn, tham lam theo điểm cuối.
+- [57. Insert Interval](#p0057): chèn một khoảng mới vào danh sách đã sắp và gộp lại.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+
+---
+
+## <a id="p0498"></a>498. Diagonal Traverse
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/diagonal-traverse/) · [Lời giải 4 ngôn ngữ](../../medium/0498-diagonal-traverse/)
+
+### Bài toán hỏi gì
+
+Đọc mọi ô của ma trận `m × n` theo các **đường chéo phụ** (từ dưới trái lên trên phải), xen kẽ chiều: đường chéo đầu đi lên, đường chéo sau đi xuống, rồi lại đi lên... và trả về một danh sách phẳng.
+
+### Cách nghĩ
+
+- **Mô phỏng trực tiếp:** đi từng bước theo hướng lên phải hoặc xuống trái, khi chạm biên thì "bật" sang đường chéo kế tiếp. Làm được, nhưng các luật bật ở 4 cạnh và 4 góc rất dễ sai (chạm góc trên phải thì đi xuống hay sang phải?).
+- **Câu hỏi mở khóa:** *các ô trên cùng một đường chéo phụ có chung điều gì?* Chúng có cùng **tổng `r + c = d`**. Có đúng `m + n - 1` đường chéo, `d` từ 0 tới `m + n - 2`.
+- Thứ tự đọc chỉ phụ thuộc tính chẵn lẻ của `d`: `d` chẵn đọc **lên** (hàng giảm), `d` lẻ đọc **xuống** (hàng tăng).
+- Việc còn lại là tìm **khoảng hàng hợp lệ** trên đường chéo `d`: hàng `r` phải thỏa `0 ≤ r < m` và cột `d - r` phải thỏa `0 ≤ d - r < n`. Đi lên thì bắt đầu ở `r = min(d, m - 1)`; đi xuống thì làm đối xứng với cột. Không còn luật bật biên nào.
+
+### Kiến thức cần có trước
+
+- Chỉ số hàng/cột trong ma trận và các bất biến của đường chéo (`r + c` không đổi trên đường chéo phụ, `r - c` không đổi trên đường chéo chính).
+- Duyệt ma trận theo thứ tự đặc biệt (xem [54. Spiral Matrix](#p0054)).
+
+### Ý tưởng và sơ đồ
+
+Ma trận 3 × 3 với giá trị 1..9, nhóm theo `d = r + c`:
+
+```mermaid
+flowchart LR
+    D0["d=0 (lên)<br/>1"] --> D1["d=1 (xuống)<br/>2, 4"]
+    D1 --> D2["d=2 (lên)<br/>7, 5, 3"]
+    D2 --> D3["d=3 (xuống)<br/>6, 8"]
+    D3 --> D4["d=4 (lên)<br/>9"]
+    D4 --> R(["1,2,4,7,5,3,6,8,9"])
+```
+
+Cách xác định điểm bắt đầu và điểm dừng trên một đường chéo:
+
+```mermaid
+flowchart TD
+    S["Đường chéo d"] --> Q{"d chẵn?"}
+    Q -- "Có: đi lên" --> U["r = min(d, m - 1)<br/>lặp khi r ≥ 0 và d - r < n<br/>lấy mat[r][d - r], r -= 1"]
+    Q -- "Không: đi xuống" --> W["c = min(d, n - 1)<br/>lặp khi c ≥ 0 và d - c < m<br/>lấy mat[d - c][c], c -= 1"]
+```
+
+### Các bước giải
+
+1. Với `d` từ 0 tới `m + n - 2`:
+   1. Nếu `d` chẵn: `r` chạy từ `min(d, m - 1)` giảm dần, khi `r ≥ 0` và `d - r < n`; thêm `mat[r][d - r]`.
+   2. Nếu `d` lẻ: `c` chạy từ `min(d, n - 1)` giảm dần, khi `c ≥ 0` và `d - c < m`; thêm `mat[d - c][c]`.
+2. Trả về danh sách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô được đọc đúng một lần.
+- **Bộ nhớ:** O(1) ngoài kết quả.
+
+### Sau bài này bạn nên biết
+
+- Đường chéo phụ được nhận diện bằng `r + c`, đường chéo chính bằng `r - c`: biến "đi theo đường chéo" thành "duyệt theo nhóm".
+- Thay vì mô phỏng va chạm biên, hãy **tính trực tiếp khoảng hợp lệ** của mỗi nhóm.
+- Thử với ma trận một hàng, một cột để bắt lỗi chỉ số.
+
+### Bài nâng cao gợi ý
+
+- [54. Spiral Matrix](#p0054): duyệt xoắn ốc, một kiểu thứ tự đặc biệt khác trên ma trận.
+- [1424. Diagonal Traverse II](https://leetcode.com/problems/diagonal-traverse-ii/): các hàng dài khác nhau, gom theo `r + c` bằng bảng băm hoặc BFS.
+- [48. Rotate Image](#p0048): xoay ma trận bằng các phép đối xứng theo đường chéo.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)

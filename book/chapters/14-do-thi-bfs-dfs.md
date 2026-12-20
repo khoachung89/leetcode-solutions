@@ -50,6 +50,11 @@ flowchart TD
 | 329 | [Longest Increasing Path in a Matrix](#p0329) | Khó | Topological sort by layers on the cell DAG |
 | 332 | [Reconstruct Itinerary](#p0332) | Khó | Hierholzer's Eulerian path with sorted adjacency |
 | 399 | [Evaluate Division](#p0399) | Trung bình | Weighted union-find (ratio to root) |
+| 407 | [Trapping Rain Water II](#p0407) | Khó | Min-heap flood fill from the border inward |
+| 417 | [Pacific Atlantic Water Flow](#p0417) | Trung bình | Reverse DFS uphill from each ocean, then intersect |
+| 433 | [Minimum Genetic Mutation](#p0433) | Trung bình | Level-by-level BFS over one-letter changes |
+| 463 | [Island Perimeter](#p0463) | Dễ | Count land cells and shared edges |
+| 488 | [Zuma Game](#p0488) | Khó | BFS over board states with pruned insertions |
 
 ---
 
@@ -130,17 +135,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [127. Word Ladder](#p0127): phiên bản chỉ hỏi độ dài, giải gọn bằng BFS hai chiều.
-- [433. Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/): cùng mô hình biến đổi từng ký tự với bảng chữ cái 4 ký tự.
+- [433. Minimum Genetic Mutation](#p0433): cùng mô hình biến đổi từng ký tự với bảng chữ cái 4 ký tự.
 - [752. Open the Lock](https://leetcode.com/problems/open-the-lock/): BFS trên không gian trạng thái được sinh ngầm, có các trạng thái bị cấm.
 
 ### Bài liên quan (cùng tag)
 
 - [127. Word Ladder](#p0127) (Bidirectional Search, Breadth-First Search, Hash Table, String)
+- [433. Minimum Genetic Mutation](#p0433) (Bidirectional Search, Breadth-First Search, Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
 - [301. Remove Invalid Parentheses](09-quay-lui.md#p0301) (Backtracking, Breadth-First Search, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 
 ---
 
@@ -224,17 +229,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [126. Word Ladder II](#p0126): liệt kê mọi chuỗi ngắn nhất; cần ghi cha theo tầng rồi quay lui.
-- [433. Minimum Genetic Mutation](https://leetcode.com/problems/minimum-genetic-mutation/): cùng bài với bảng chữ cái gồm 4 ký tự.
+- [433. Minimum Genetic Mutation](#p0433): cùng bài với bảng chữ cái gồm 4 ký tự.
 - [752. Open the Lock](https://leetcode.com/problems/open-the-lock/): BFS (có thể hai chiều) trên các trạng thái khóa số, có trạng thái cấm.
 
 ### Bài liên quan (cùng tag)
 
 - [126. Word Ladder II](#p0126) (Bidirectional Search, Breadth-First Search, Hash Table, String)
+- [433. Minimum Genetic Mutation](#p0433) (Bidirectional Search, Breadth-First Search, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
-- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
 
 ---
 
@@ -322,16 +327,16 @@ flowchart TD
 
 - [200. Number of Islands](#p0200): flood fill cơ bản, đếm số vùng.
 - [1020. Number of Enclaves](https://leetcode.com/problems/number-of-enclaves/): gần như cùng bài, đếm số ô đất không thoát ra mép được.
-- [417. Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/): loang ngược từ hai biên khác nhau rồi lấy giao.
+- [417. Pacific Atlantic Water Flow](#p0417): loang ngược từ hai biên khác nhau rồi lấy giao.
 
 ### Bài liên quan (cùng tag)
 
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -509,9 +514,9 @@ flowchart TD
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -931,11 +936,11 @@ Sắp xếp danh sách kề **giảm dần** để lấy phần tử nhỏ nhấ
 ### Bài liên quan (cùng tag)
 
 - [399. Evaluate Division](#p0399) (Array, Depth-First Search, Graph Theory, String)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Depth-First Search, Sorting, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Sorting, String)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1020,3 +1025,430 @@ flowchart TD
 - [332. Reconstruct Itinerary](#p0332) (Array, Depth-First Search, Graph Theory, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, String)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p0407"></a>407. Trapping Rain Water II
+
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/trapping-rain-water-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0407-trapping-rain-water-ii/)
+
+### Bài toán hỏi gì
+
+Cho một lưới độ cao của địa hình. Sau khi mưa, nước đọng lại trong các vùng trũng; tính tổng thể tích nước bị giữ lại.
+
+### Cách nghĩ
+
+- **Thử mở rộng bài 1 chiều [42. Trapping Rain Water](02-hai-con-tro.md#p0042):** ở đó mực nước tại một cột là `min(cao nhất bên trái, cao nhất bên phải)`. Sang 2 chiều, áp dụng `min` của bốn hướng là **sai**: nước có thể thoát theo đường quanh co, không theo đường thẳng.
+- **Đổi câu hỏi:** mực nước trên một ô bị giới hạn bởi điều gì? Bởi **chỗ thấp nhất của bức tường** bao quanh nó, tức điểm thấp nhất mà nước phải vượt qua để thoát ra ngoài. Nói cách khác: trên mọi đường từ ô ra biên, lấy độ cao lớn nhất dọc đường; mực nước là giá trị nhỏ nhất của các giá trị đó.
+- **Ý tưởng "nước dâng từ ngoài vào":** bức tường ban đầu là toàn bộ biên (biên không giữ nước). Luôn lấy ô **thấp nhất** của tường ra (dùng min-heap). Không có cách nào để nước thoát qua chỗ khác thấp hơn, nên mọi ô hàng xóm chưa thăm có mực nước chính là độ cao này. Nếu hàng xóm thấp hơn, nó chứa `level - h` nước; sau khi được lấp, nó trở thành một phần tường mới với độ cao `max(level, h)`.
+- Đây chính là **Dijkstra** với "khoảng cách" là độ cao lớn nhất trên đường đi (bài toán đường đi minimax), hàng đợi ưu tiên đảm bảo mỗi ô được chốt với giá trị nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên (min-heap).
+- BFS trên lưới, đánh dấu ô đã thăm ([200. Number of Islands](#p0200)).
+- Bài 1 chiều [42. Trapping Rain Water](02-hai-con-tro.md#p0042) và ý tưởng "mực nước bị chặn bởi bờ thấp hơn".
+- Dijkstra ở mức ý tưởng: luôn mở rộng đỉnh có giá trị nhỏ nhất.
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    A["Đưa mọi ô biên vào min-heap<br/>đánh dấu đã thăm"] --> B["Lấy ô thấp nhất (level, r, c)"]
+    B --> C{"Hàng xóm chưa thăm<br/>độ cao h"}
+    C -- "h < level" --> W["Cộng level - h nước<br/>đẩy (level, hàng xóm)"]
+    C -- "h >= level" --> P["Không có nước<br/>đẩy (h, hàng xóm)"]
+    W --> Q{"Heap rỗng?"}
+    P --> Q
+    Q -- "Chưa" --> B
+    Q -- "Rồi" --> R(["Trả tổng nước"])
+```
+
+Ví dụ nhỏ: lưới 3 × 3 tường cao 5, giữa sâu 0, nhưng một ô tường bên phải chỉ cao 1:
+
+```mermaid
+flowchart LR
+    W1["Tường: 5 5 5 / 5 . 1 / 5 5 5"] --> L["Ô thấp nhất của tường<br/>là ô cao 1"]
+    L --> M["Ô giữa (cao 0) được mở<br/>từ ô cao 1"]
+    M --> R(["Chứa 1 - 0 = 1 đơn vị<br/>nước tràn qua chỗ thấp"])
+```
+
+Ở ví dụ này, công thức lấy `min` theo bốn hướng thẳng tình cờ vẫn cho 1. Nhưng khi đường thoát quanh co (như một rãnh hình chữ L dẫn ra biên), công thức thẳng hướng cho kết quả quá lớn, còn heap thì luôn đúng.
+
+### Các bước giải
+
+1. Nếu lưới có ít hơn 3 hàng hoặc 3 cột, trả 0.
+2. Đẩy mọi ô biên vào min-heap theo độ cao, đánh dấu đã thăm.
+3. Lặp: lấy ô `(level, r, c)` thấp nhất; với mỗi hàng xóm chưa thăm độ cao `h`, đánh dấu, cộng `max(0, level - h)`, đẩy vào heap với độ cao `max(level, h)`.
+4. Trả tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(mn log(mn)), mỗi ô vào và ra heap một lần.
+- **Bộ nhớ:** O(mn) cho heap và mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Mở rộng bài 1 chiều sang 2 chiều thường đòi hỏi một ý tưởng mới; "hai phía" trở thành "bức tường bao quanh".
+- **Đường đi minimax** (tối thiểu hóa giá trị lớn nhất trên đường) giải bằng Dijkstra với phép `max` thay cho phép cộng.
+- Mẫu **BFS nhiều nguồn từ biên** vào trong xuất hiện ở nhiều bài lưới.
+- JS/TS không có heap sẵn: hãy tự viết heap nhị phân gọn gàng.
+
+### Bài nâng cao gợi ý
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): phiên bản 1 chiều, giải bằng hai con trỏ.
+- [778. Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water/): đường đi minimax trên lưới, cùng mẫu heap.
+- [1631. Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/): Dijkstra với chi phí là chênh lệch lớn nhất trên đường.
+- [417. Pacific Atlantic Water Flow](#p0417): cũng đi từ biên vào trong để xét nước chảy.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p0417"></a>417. Pacific Atlantic Water Flow
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/pacific-atlantic-water-flow/) · [Lời giải 4 ngôn ngữ](../../medium/0417-pacific-atlantic-water-flow/)
+
+### Bài toán hỏi gì
+
+Cho lưới độ cao. Nước chảy từ một ô sang ô kề có độ cao bằng hoặc thấp hơn. Thái Bình Dương chạm cạnh trên và cạnh trái, Đại Tây Dương chạm cạnh dưới và cạnh phải. Liệt kê mọi ô mà nước từ đó chảy được ra **cả hai** đại dương.
+
+### Cách nghĩ
+
+- **Ngây thơ:** từ mỗi ô chạy một DFS xuống dốc, xem có chạm được cạnh của từng đại dương không. Mỗi lần tìm kiếm O(mn), tổng O((mn)²), và lặp lại rất nhiều công việc.
+- **Câu hỏi then chốt: đi theo chiều nào?** Có mn ô xuất phát nhưng chỉ có **hai đích**. Khi nhiều nguồn cùng hỏi về ít đích, hãy **đảo chiều**: xuất phát từ đích và đi ngược lại.
+- Ngược chiều của "chảy xuống" là **"leo lên"**: từ các ô ven biển, đi sang ô kề có độ cao **lớn hơn hoặc bằng**. Mọi ô leo tới được đều có một đường chảy xuống ngược lại ra biển đó.
+- Làm hai lượt tìm kiếm nhiều nguồn: một lượt từ toàn bộ bờ Thái Bình Dương, một lượt từ bờ Đại Tây Dương. Đáp án là **giao** của hai tập ô đến được. Mỗi lượt thăm mỗi ô tối đa một lần, nên tổng chỉ O(mn).
+
+### Kiến thức cần có trước
+
+- DFS/BFS trên lưới và đánh dấu đã thăm ([200. Number of Islands](#p0200)).
+- Tìm kiếm nhiều nguồn: đưa mọi điểm xuất phát vào ngăn xếp/hàng đợi cùng lúc.
+- Mẫu "loang từ biên" của [130. Surrounded Regions](#p0130).
+
+### Ý tưởng và sơ đồ
+
+Toàn cảnh lời giải:
+
+```mermaid
+flowchart TD
+    P["Nguồn: hàng trên + cột trái"] --> PD["Leo lên: sang ô kề cao ≥ ô hiện tại<br/>đánh dấu pacific"]
+    A["Nguồn: hàng dưới + cột phải"] --> AD["Leo lên tương tự<br/>đánh dấu atlantic"]
+    PD --> I["Giao: ô có cả hai dấu"]
+    AD --> I
+    I --> R(["Danh sách [r, c]"])
+```
+
+Vì sao đảo chiều là đúng, trên một đường đi nhỏ:
+
+```mermaid
+flowchart LR
+    S["Bờ biển (cao 1)"] -- "leo: 3 ≥ 1" --> M["Ô cao 3"]
+    M -- "leo: 5 ≥ 3" --> T["Ô cao 5"]
+    T -. "nước chảy ngược lại<br/>5 → 3 → 1 ra biển" .-> S
+```
+
+Ví dụ: ô ở giữa một "lòng chảo" (thấp hơn mọi hàng xóm) không leo tới được từ biên nào, nên nước ở đó không chảy ra đâu cả và không thuộc đáp án.
+
+### Các bước giải
+
+1. Tạo hai mảng đánh dấu `pacific`, `atlantic`.
+2. DFS nhiều nguồn từ hàng 0 và cột 0, chỉ đi sang ô kề có độ cao `>=` ô hiện tại, đánh dấu `pacific`.
+3. Làm tương tự từ hàng cuối và cột cuối cho `atlantic`.
+4. Duyệt lưới, thu mọi `[r, c]` có cả hai dấu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(mn), mỗi lượt tìm kiếm thăm mỗi ô tối đa một lần.
+- **Bộ nhớ:** O(mn) cho hai mảng đánh dấu và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- **Nhiều nguồn, ít đích → đảo chiều** và tìm kiếm từ đích; quan hệ cạnh cũng đảo theo (xuống dốc thành lên dốc).
+- Điều kiện `>=` (không phải `>`): nước chảy được trên mặt phẳng bằng nhau.
+- Kết hợp nhiều lượt tìm kiếm rồi lấy **giao/hợp** là kỹ thuật gọn cho các câu hỏi "thỏa cả hai điều kiện".
+- DFS đệ quy trên lưới lớn có thể tràn ngăn xếp; dùng ngăn xếp tường minh hoặc BFS.
+
+### Bài nâng cao gợi ý
+
+- [130. Surrounded Regions](#p0130): loang từ biên để tìm vùng không bị bao kín.
+- [542. 01 Matrix](https://leetcode.com/problems/01-matrix/): BFS nhiều nguồn từ mọi ô 0 để tính khoảng cách.
+- [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/): BFS nhiều nguồn theo thời gian.
+- [407. Trapping Rain Water II](#p0407): cũng đi từ biên vào trong, nhưng cần heap để xét mực nước.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search)
+
+---
+
+## <a id="p0433"></a>433. Minimum Genetic Mutation
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-genetic-mutation/) · [Lời giải 4 ngôn ngữ](../../medium/0433-minimum-genetic-mutation/)
+
+### Bài toán hỏi gì
+
+Một gen là chuỗi 8 ký tự gồm A, C, G, T. Mỗi lần đột biến đổi đúng một ký tự, và mọi gen trung gian cũng như gen đích phải nằm trong một "ngân hàng" cho trước. Tìm số lần đột biến ít nhất để đi từ gen đầu tới gen đích, hoặc −1 nếu không thể.
+
+### Cách nghĩ
+
+- **Nhận diện mô hình:** coi mỗi gen là một đỉnh, nối hai gen khác nhau đúng một ký tự. "Số bước ít nhất" trên một đồ thị **không trọng số** là tín hiệu kinh điển của **BFS**.
+- **Không cần dựng đồ thị:** từ một gen, chỉ có 8 vị trí × 3 ký tự thay thế = 24 hàng xóm tiềm năng. Sinh từng hàng xóm rồi tra trong tập hợp băm của ngân hàng là đủ. Cách này rẻ hơn so sánh từng cặp gen trong ngân hàng.
+- **Đánh dấu đã thăm:** xóa gen khỏi tập ngay khi đưa vào hàng đợi. Vừa đánh dấu, vừa không cần thêm tập `visited`.
+- **Vì sao không dùng DFS?** DFS tìm được một đường đi, nhưng không đảm bảo ngắn nhất nếu không duyệt hết. BFS đi theo từng lớp khoảng cách, lần đầu gặp đích chính là khoảng cách nhỏ nhất.
+- Với tập dữ liệu lớn hơn có thể dùng **BFS hai chiều** (thẻ Bidirectional Search), nhưng ở đây ngân hàng nhỏ nên BFS một chiều là đủ.
+
+### Kiến thức cần có trước
+
+- BFS theo từng lớp với hàng đợi.
+- Tập hợp băm để tra cứu O(1).
+- Bài cùng khuôn mẫu nhưng lớn hơn: [127. Word Ladder](#p0127).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: đầu `AACCGGTT`, đích `AAACGGTA`, ngân hàng `{AACCGGTA, AACCGCTA, AAACGGTA}`:
+
+```mermaid
+flowchart LR
+    S["AACCGGTT<br/>lớp 0"] -- "T→A ở vị trí 7" --> A["AACCGGTA<br/>lớp 1"]
+    A -- "G→C ở vị trí 5" --> B["AACCGCTA<br/>lớp 2"]
+    A -- "C→A ở vị trí 2" --> E(["AAACGGTA<br/>lớp 2: đích"])
+```
+
+Vòng lặp BFS theo lớp:
+
+```mermaid
+flowchart TD
+    I["Hàng đợi = [đầu], steps = 0"] --> L{"Hàng đợi còn phần tử?"}
+    L -- "Không" --> F(["Trả về −1"])
+    L -- "Có" --> P["steps += 1<br/>xử lý cả lớp hiện tại"]
+    P --> G["Sinh 24 biến thể của mỗi gen"]
+    G --> Q{"Biến thể trong ngân hàng<br/>chưa thăm?"}
+    Q -- "Là đích" --> R(["Trả về steps"])
+    Q -- "Có, không phải đích" --> A["Xóa khỏi tập, cho vào hàng đợi"]
+    A --> L
+    Q -- "Không" --> L
+```
+
+### Các bước giải
+
+1. Nếu đầu bằng đích, trả về 0. Nếu đích không có trong ngân hàng, trả về −1.
+2. Đưa ngân hàng vào tập `unseen`; hàng đợi chứa gen đầu; `steps = 0`.
+3. Mỗi vòng: tăng `steps`, xử lý hết các gen trong lớp hiện tại.
+4. Với mỗi gen, thử đổi từng vị trí sang 3 ký tự còn lại; nếu biến thể có trong `unseen`: là đích thì trả `steps`, không thì xóa khỏi `unseen` và đưa vào hàng đợi.
+5. Hàng đợi cạn mà chưa gặp đích: trả về −1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(B · L · 4 · L) với B là kích thước ngân hàng, L = 8: mỗi gen được mở rộng một lần, mỗi biến thể tốn O(L) để tạo chuỗi.
+- **Bộ nhớ:** O(B · L) cho tập hợp và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- "Biến đổi từng bước, ít bước nhất" → dựng **đồ thị ngầm** và chạy BFS.
+- Sinh hàng xóm bằng cách thay từng ký tự thường rẻ hơn so sánh mọi cặp khi bảng chữ cái nhỏ.
+- Bẫy: gen đầu **không** cần nằm trong ngân hàng, còn gen đích thì bắt buộc phải có.
+
+### Bài nâng cao gợi ý
+
+- [127. Word Ladder](#p0127): cùng ý tưởng với bảng chữ cái 26 ký tự và dữ liệu lớn hơn; nên thử BFS hai chiều.
+- [752. Open the Lock](https://leetcode.com/problems/open-the-lock/): BFS trên trạng thái 4 chữ số với các trạng thái cấm.
+- [126. Word Ladder II](#p0126): không chỉ đếm bước mà phải liệt kê mọi đường ngắn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [126. Word Ladder II](#p0126) (Bidirectional Search, Breadth-First Search, Hash Table, String)
+- [127. Word Ladder](#p0127) (Bidirectional Search, Breadth-First Search, Hash Table, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+
+---
+
+## <a id="p0463"></a>463. Island Perimeter
+
+**Độ khó:** Dễ · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/island-perimeter/) · [Lời giải 4 ngôn ngữ](../../easy/0463-island-perimeter/)
+
+### Bài toán hỏi gì
+
+Cho một lưới gồm ô nước (0) và ô đất (1), trong đó đất tạo thành đúng một hòn đảo liền nhau theo cạnh. Tính độ dài đường viền của hòn đảo.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt DFS/BFS từ một ô đất, với mỗi ô đếm xem có bao nhiêu cạnh giáp nước hoặc giáp mép lưới. Cách này đúng, nhưng thật ra không cần "đi" theo hòn đảo.
+- **Câu hỏi đúng:** chu vi gồm những cạnh nào? Mỗi ô đất có 4 cạnh. Một cạnh **không** thuộc chu vi khi và chỉ khi hai bên của nó đều là đất.
+- Vậy chu vi = `4 × (số ô đất) − 2 × (số cặp ô đất kề nhau)`. Mỗi cặp kề nhau "giấu" mất một cạnh của mỗi ô, nên trừ 2.
+- Để không đếm một cặp hai lần, chỉ nhìn ô **phía trên** và ô **bên trái** của mỗi ô đất. Chỉ cần một lượt quét, không đệ quy, không mảng đánh dấu.
+- Đề bảo đảm đảo không có "hồ" bên trong. Nếu có, công thức vẫn đếm cả các cạnh quanh hồ, vì đó cũng là cạnh giữa đất và nước.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận hai chiều theo hàng và cột.
+- Khái niệm ô kề cạnh (4 hướng) trong lưới, như ở bài [200. Number of Islands](#p0200).
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi ô:
+
+```mermaid
+flowchart TD
+    C["Xét ô (r, c)"] --> L{"Là đất?"}
+    L -- "Không" --> N["Bỏ qua"]
+    L -- "Có" --> P["chu vi += 4"]
+    P --> U{"Ô phía trên là đất?"}
+    U -- "Có" --> U2["chu vi -= 2"]
+    U -- "Không" --> LE{"Ô bên trái là đất?"}
+    U2 --> LE
+    LE -- "Có" --> L2["chu vi -= 2"]
+    LE -- "Không" --> NX["Sang ô tiếp theo"]
+    L2 --> NX
+```
+
+Ví dụ một hàng đất dài 4 ô `[1, 1, 1, 1]`:
+
+```mermaid
+flowchart LR
+    A["4 ô đất<br/>4 × 4 = 16"] --> B["3 cặp kề nhau<br/>3 × 2 = 6"]
+    B --> C(["Chu vi = 16 − 6 = 10"])
+```
+
+Kiểm tra bằng mắt: hình chữ nhật 1 × 4 có chu vi `2 × (1 + 4) = 10`.
+
+### Các bước giải
+
+1. `perimeter = 0`.
+2. Duyệt từng ô `(r, c)`. Nếu là đất, cộng 4.
+3. Nếu `r > 0` và ô `(r − 1, c)` là đất, trừ 2.
+4. Nếu `c > 0` và ô `(r, c − 1)` là đất, trừ 2.
+5. Trả về `perimeter`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(R × C), mỗi ô xem đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Đếm theo đóng góp:** thay vì mô phỏng, hãy hỏi mỗi phần tử (ô, cạnh) đóng góp bao nhiêu vào kết quả rồi cộng lại.
+- Kỹ thuật **chỉ nhìn về một phía** (trên và trái) để đếm mỗi cặp đúng một lần, tránh đếm đôi.
+- Khi duyệt hàng xóm trong lưới, luôn kiểm tra biên (`r > 0`, `c > 0`) trước khi truy cập.
+- DFS/BFS vẫn hữu ích khi có nhiều đảo hoặc cần biết đảo nào; ở đây đề bảo đảm chỉ có một đảo nên không cần.
+
+### Bài nâng cao gợi ý
+
+- [200. Number of Islands](#p0200): đếm số đảo, lúc này thật sự cần DFS/BFS hoặc union-find.
+- [695. Max Area of Island](https://leetcode.com/problems/max-area-of-island/): tìm đảo có diện tích lớn nhất, cùng khung duyệt lưới.
+- [827. Making A Large Island](https://leetcode.com/problems/making-a-large-island/): được đổi một ô nước thành đất; kết hợp gán nhãn đảo và tính đóng góp.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search)
+
+---
+
+## <a id="p0488"></a>488. Zuma Game
+
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Stack, Breadth-First Search, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/zuma-game/) · [Lời giải 4 ngôn ngữ](../../hard/0488-zuma-game/)
+
+### Bài toán hỏi gì
+
+Có một hàng bi màu (tối đa 16 viên) và một nắm bi trên tay (tối đa 5 viên). Mỗi lượt chèn một viên từ tay vào bất kỳ vị trí nào của hàng; nhóm từ 3 viên cùng màu liền nhau trở lên sẽ biến mất, và việc biến mất có thể gây phản ứng dây chuyền. Tìm số lượt chèn ít nhất để xóa sạch hàng, hoặc -1 nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi viên trên tay ở mọi vị trí, đệ quy tiếp. Mỗi tầng có tới 17 × 5 nhánh, sâu 5 tầng: hàng tỷ trường hợp, và còn lặp lại cùng một trạng thái nhiều lần.
+- **Mô hình hóa:** mỗi tình huống là một **trạng thái** `(hàng bi, các viên trên tay)`. Hỏi "ít lượt nhất" trên đồ thị trạng thái mà mỗi cạnh có giá 1: đó chính là **BFS**. Viên trên tay chỉ là một đa tập, nên **sắp xếp** chuỗi tay để hai cách cầm giống nhau cho cùng một khóa trong tập đã thăm.
+- **Câu hỏi mở khóa:** *nước chèn nào thực sự khác nhau và có ích?* Ba luật cắt tỉa:
+  1. Hai viên cùng màu trên tay cho cùng kết quả: chỉ thử một.
+  2. Chèn viên màu X **ngay sau** một viên X giống hệt chèn **ngay trước** nó: chỉ xét vị trí đầu của một dãy cùng màu.
+  3. Chỉ chèn khi viên đó **cùng màu với viên bên phải** (làm dài nhóm), hoặc chèn **vào giữa hai viên cùng màu khác màu nó** (tách cặp).
+- Luật "tách cặp" nghe vô lý nhưng bắt buộc. Ví dụ `RRWWRRBBRR` với tay `WB`: phải tách một cặp `RR` để sau đó các mảnh rơi đúng thứ tự, đáp án là 2. Bỏ luật này thì thuật toán trả về -1 sai.
+- **Xóa dây chuyền:** dùng ngăn xếp các cặp `(màu, số lượng)`. Khi màu mới khác đỉnh mà đỉnh có ≥ 3 viên, bỏ đỉnh đi (có thể lặp), rồi gộp hoặc đẩy màu mới.
+
+### Kiến thức cần có trước
+
+- BFS tìm đường ngắn nhất trên đồ thị không trọng số (xem [127. Word Ladder](#p0127)).
+- Biểu diễn trạng thái bằng chuỗi để đưa vào tập băm.
+- Ngăn xếp để xử lý các nhóm liền kề (xem [20. Valid Parentheses](07-ngan-xep.md#p0020)).
+
+### Ý tưởng và sơ đồ
+
+Lời giải 2 lượt cho hàng `WWRRBBWW` với tay `WRBRW`, lượt thứ hai gây phản ứng dây chuyền:
+
+```mermaid
+flowchart LR
+    A["WWRRBBWW"] -- "chèn R cạnh RR" --> B["WW RRR BBWW"]
+    B -- "RRR biến mất" --> C["WWBBWW"]
+    C -- "chèn B cạnh BB" --> D["WW BBB WW"]
+    D -- "BBB biến mất" --> E["WWWW"]
+    E -- "dây chuyền: WWWW biến mất" --> F(["hàng rỗng sau 2 lượt"])
+```
+
+Quyết định cho một nước chèn viên `ball` vào vị trí `i`:
+
+```mermaid
+flowchart TD
+    S["ball ở vị trí i"] --> Q1{"cùng màu viên tay trước đó?"}
+    Q1 -- "Có" --> SKIP["Bỏ qua"]
+    Q1 -- "Không" --> Q2{"viên bên trái cùng màu ball?"}
+    Q2 -- "Có" --> SKIP
+    Q2 -- "Không" --> Q3{"viên bên phải cùng màu ball?"}
+    Q3 -- "Có" --> TRY["Chèn, xóa dây chuyền,<br/>đưa trạng thái mới vào hàng đợi"]
+    Q3 -- "Không" --> Q4{"hai viên kề bên cùng màu<br/>và khác màu ball?"}
+    Q4 -- "Có" --> TRY
+    Q4 -- "Không" --> SKIP
+```
+
+### Các bước giải
+
+1. Sắp xếp chuỗi tay; đưa `(hàng, tay, 0)` vào hàng đợi và tập đã thăm.
+2. Lấy một trạng thái ra. Với mỗi vị trí `i` và mỗi viên trên tay qua được ba luật cắt tỉa: tạo hàng mới, xóa dây chuyền, bỏ viên đó khỏi tay.
+3. Nếu hàng mới rỗng, trả về `bước + 1`.
+4. Nếu `(hàng mới, tay mới)` chưa thăm, đánh dấu và đưa vào hàng đợi với `bước + 1`.
+5. Hàng đợi cạn: trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** tỉ lệ với số trạng thái đạt được (hàng tối đa 21 viên, tay tối đa 5 viên), mỗi trạng thái mở rộng trong O((|hàng| + 1) · |tay| · |hàng|). Nhờ cắt tỉa, con số thực tế nhỏ.
+- **Bộ nhớ:** tỉ lệ với số trạng thái đã thăm.
+
+### Sau bài này bạn nên biết
+
+- Bài "ít bước nhất" với không gian trạng thái nhỏ: **BFS + tập đã thăm** trên biểu diễn chuẩn hóa (ở đây là tay đã sắp xếp).
+- Cắt tỉa phải **giữ đúng đáp án**: một luật cắt quá tay (bỏ nước "tách cặp") khiến lời giải sai trên các ca khó. Hãy kiểm tra luật cắt bằng cách so với vét cạn trên dữ liệu nhỏ.
+- Ngăn xếp `(giá trị, số lượng)` là công cụ chuẩn cho các bài xóa nhóm liền kề có dây chuyền.
+
+### Bài nâng cao gợi ý
+
+- [1209. Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/): ngăn xếp `(ký tự, số lượng)` để xóa nhóm `k` ký tự liền nhau.
+- [773. Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/): BFS trên trạng thái bàn cờ mã hóa thành chuỗi.
+- [546. Remove Boxes](https://leetcode.com/problems/remove-boxes/): bài xóa nhóm cùng màu khó hơn, giải bằng DP trên đoạn có thêm chiều.
+
+### Bài liên quan (cùng tag)
+
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, Stack, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Dynamic Programming, Memoization, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Dynamic Programming, Memoization, String)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Memoization, String)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Dynamic Programming, Memoization)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)

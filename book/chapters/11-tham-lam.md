@@ -45,6 +45,9 @@ flowchart TD
 | 330 | [Patching Array](#p0330) | Khó | Greedy reach of covered sums [1, miss) |
 | 334 | [Increasing Triplet Subsequence](#p0334) | Trung bình | Greedy: track smallest first and second |
 | 376 | [Wiggle Subsequence](#p0376) | Trung bình | Two-state DP (last step up / down) in O(1) space |
+| 406 | [Queue Reconstruction by Height](#p0406) | Trung bình | Sort tallest first, insert at index k |
+| 435 | [Non-overlapping Intervals](#p0435) | Trung bình | Greedy: sort by end, keep the earliest-ending compatible interval |
+| 452 | [Minimum Number of Arrows to Burst Balloons](#p0452) | Trung bình | Greedy by earliest end after sorting |
 
 ---
 
@@ -128,9 +131,9 @@ Mảng một phần tử trả về 0 vì vòng lặp không chạy lần nào.
 - [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
 - [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
+- [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
 
 ---
 
@@ -214,9 +217,9 @@ flowchart LR
 - [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
 - [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
+- [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
 
 ---
 
@@ -304,9 +307,9 @@ stateDiagram-v2
 - [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
 - [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
+- [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
 
 ---
 
@@ -543,7 +546,7 @@ Cặp `[121, 12]` cũng đáng chú ý: `'12112'` < `'12121'`, nên 12 đứng t
 
 ### Bài nâng cao gợi ý
 
-- [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/): tham lam trên các chữ số với ngăn xếp đơn điệu để tạo số nhỏ nhất.
+- [402. Remove K Digits](07-ngan-xep.md#p0402): tham lam trên các chữ số với ngăn xếp đơn điệu để tạo số nhỏ nhất.
 - [321. Create Maximum Number](#p0321): ghép hai mảng chữ số thành số lớn nhất; khó hơn nhiều, dùng lại ý so sánh chuỗi khi trộn.
 - [1029. Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/): một bài tham lam khác mà thứ tự sắp xếp đến từ lập luận trao đổi hai phần tử.
 
@@ -552,9 +555,9 @@ Cặp `[121, 12]` cũng đáng chú ý: `'12112'` < `'12121'`, nên 12 đứng t
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Sorting, String)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
 
 ---
 
@@ -632,7 +635,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/): bài con "chọn dãy nhỏ nhất bằng ngăn xếp" ở dạng thuần túy.
+- [402. Remove K Digits](07-ngan-xep.md#p0402): bài con "chọn dãy nhỏ nhất bằng ngăn xếp" ở dạng thuần túy.
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316): ngăn xếp đơn điệu kèm điều kiện "phần tử này còn xuất hiện về sau không".
 - [1673. Find the Most Competitive Subsequence](https://leetcode.com/problems/find-the-most-competitive-subsequence/): đúng bước `pick` nhưng lấy dãy nhỏ nhất.
 
@@ -643,7 +646,7 @@ flowchart LR
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Monotonic Stack, Stack)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -802,7 +805,7 @@ Lưu ý ở bước số 0: `first = 0` đứng sau `second = 4` về vị trí,
 ### Bài nâng cao gợi ý
 
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): tổng quát lên độ dài bất kỳ với `tails` và tìm nhị phân.
-- [456. 132 Pattern](https://leetcode.com/problems/132-pattern/): một mẫu ba phần tử khác, cần ngăn xếp đơn điệu.
+- [456. 132 Pattern](07-ngan-xep.md#p0456): một mẫu ba phần tử khác, cần ngăn xếp đơn điệu.
 - [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): dãy tăng dài nhất trên hai chiều.
 
 ### Bài liên quan (cùng tag)
@@ -894,6 +897,245 @@ Trong đoạn đơn điệu như `[1, 2, 3, 4]`, `up` cứ được gán lại `
 - [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
+- [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
+
+---
+
+## <a id="p0406"></a>406. Queue Reconstruction by Height
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Indexed Tree, Segment Tree, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/queue-reconstruction-by-height/) · [Lời giải 4 ngôn ngữ](../../medium/0406-queue-reconstruction-by-height/)
+
+### Bài toán hỏi gì
+
+Mỗi người được mô tả bằng cặp `[h, k]`: chiều cao `h`, và có đúng `k` người đứng trước cao **bằng hoặc hơn** mình. Danh sách đã bị xáo trộn; hãy dựng lại thứ tự hàng ban đầu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị rồi kiểm tra, O(n!·n²). Không khả thi.
+- **Câu hỏi then chốt: ai "nhìn thấy" ai?** Con số `k` của một người chỉ đếm người cao bằng hoặc hơn. Người **thấp hơn** hoàn toàn vô hình với họ. Vậy đứng ở đâu, xen vào chỗ nào, người thấp cũng không làm thay đổi `k` của người cao.
+- Điều đó gợi ý: **xếp người cao trước**. Khi đặt một người, mọi người đã có trong hàng đều cao bằng hoặc hơn họ, nên vị trí đúng chính là **chỉ số `k`**: chèn vào đó là có đúng `k` người cao hơn phía trước. Người được chèn sau đều thấp hơn nên không phá vỡ điều này.
+- Người cùng chiều cao thì sao? Người có `k` nhỏ đứng trước. Xếp họ theo `k` tăng dần: người chèn sau có `k` lớn hơn, rơi về phía sau người cùng chiều cao đã có, nên không làm tăng đếm của người trước.
+- Đây là **tham lam bằng sắp xếp**: chọn đúng thứ tự xử lý để mỗi quyết định không bị các quyết định sau phá vỡ.
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo nhiều khóa (giảm dần theo một khóa, tăng dần theo khóa kia).
+- Chèn phần tử vào giữa danh sách và chi phí O(n) của nó.
+- Tư duy tham lam: chứng minh một bước không bị các bước sau làm hỏng.
+
+### Ý tưởng và sơ đồ
+
+Với `people = [[7,0],[4,4],[7,1],[5,0],[6,1],[5,2]]`, sau khi sắp xếp: `[7,0],[7,1],[6,1],[5,0],[5,2],[4,4]`. Chèn lần lượt tại chỉ số `k`:
+
+```mermaid
+flowchart TD
+    A["[7,0] chèn ở 0<br/>[7,0]"] --> B["[7,1] chèn ở 1<br/>[7,0] [7,1]"]
+    B --> C["[6,1] chèn ở 1<br/>[7,0] [6,1] [7,1]"]
+    C --> D["[5,0] chèn ở 0<br/>[5,0] [7,0] [6,1] [7,1]"]
+    D --> E["[5,2] chèn ở 2<br/>[5,0] [7,0] [5,2] [6,1] [7,1]"]
+    E --> F["[4,4] chèn ở 4<br/>[5,0] [7,0] [5,2] [6,1] [4,4] [7,1]"]
+```
+
+Vì sao thứ tự sắp xếp phải như vậy:
+
+```mermaid
+flowchart LR
+    S["Sắp xếp"] --> H["Cao trước:<br/>người thấp chèn sau<br/>vô hình với người cao"]
+    S --> K["Cùng chiều cao, k nhỏ trước:<br/>người k lớn rơi ra sau"]
+    H --> OK(["Chèn ở chỉ số k luôn đúng"])
+    K --> OK
+```
+
+### Các bước giải
+
+1. Sắp xếp theo chiều cao giảm dần, cùng chiều cao thì `k` tăng dần.
+2. Tạo danh sách rỗng; với từng người, chèn vào chỉ số `k`.
+3. Trả về danh sách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) vì mỗi lần chèn dịch tối đa n phần tử (sắp xếp O(n log n)). Có thể đạt O(n log n) bằng cây Fenwick hoặc cây phân đoạn để tìm "ô trống thứ k", nhưng với n ≤ 2000 thì không cần.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi một ràng buộc chỉ "nhìn thấy" một phần phần tử, hãy xử lý phần **được nhìn thấy** trước để quyết định sau không ảnh hưởng quyết định trước.
+- Thứ tự phụ khi bằng nhau (tie-break) thường là chỗ dễ sai nhất của bài tham lam bằng sắp xếp.
+- Cách làm ngược lại (xếp người thấp trước, đặt vào ô trống thứ k) dẫn tới lời giải cây Fenwick, đáng thử sau.
+
+### Bài nâng cao gợi ý
+
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm phần tử nhỏ hơn bằng cây Fenwick, cùng công cụ cho phiên bản O(n log n).
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): sắp xếp hai khóa với chiều ngược nhau để bài toán con trở nên đúng.
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452): tham lam sau khi sắp xếp, chứng minh lựa chọn không bị phá vỡ.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree, Sorting)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Segment Tree)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+
+---
+
+## <a id="p0435"></a>435. Non-overlapping Intervals
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/non-overlapping-intervals/) · [Lời giải 4 ngôn ngữ](../../medium/0435-non-overlapping-intervals/)
+
+### Bài toán hỏi gì
+
+Cho một tập các khoảng `[start, end]`. Hãy xóa ít khoảng nhất sao cho các khoảng còn lại không chồng lên nhau (hai khoảng chỉ chạm nhau ở một đầu mút thì không tính là chồng).
+
+### Cách nghĩ
+
+- **Đổi góc nhìn:** xóa ít nhất ⇔ **giữ được nhiều nhất** các khoảng rời nhau. Đây là bài toán chọn hoạt động (activity selection) kinh điển.
+- **Ngây thơ:** thử mọi tập con, O(2ⁿ). Hoặc quy hoạch động sau khi sắp xếp theo điểm đầu, O(n²): `dp[i]` là số khoảng giữ được nhiều nhất kết thúc bằng khoảng `i`. Đúng nhưng chậm với n tới 10⁵.
+- **Câu hỏi then chốt:** nếu chỉ được chọn một khoảng để giữ đầu tiên, nên chọn khoảng nào? Khoảng **kết thúc sớm nhất**, vì nó để lại nhiều chỗ trống nhất cho phần còn lại.
+- **Vì sao tham lam đúng (lập luận đổi chỗ):** lấy một phương án tối ưu bất kỳ; khoảng đầu tiên của nó kết thúc không sớm hơn khoảng ta chọn. Thay nó bằng khoảng của ta thì mọi khoảng phía sau vẫn rời nhau, số lượng không đổi. Lặp lại lập luận cho phần còn lại.
+- Sắp theo điểm **đầu** thì tham lam không đúng: một khoảng bắt đầu sớm nhưng rất dài có thể nuốt nhiều khoảng ngắn.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa tùy chỉnh.
+- Làm quen với khoảng qua [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (gộp khoảng).
+- Lập luận tham lam bằng đổi chỗ (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Với `[[1,2], [2,3], [3,4], [1,3]]`, sắp theo điểm cuối được `[1,2], [2,3], [1,3], [3,4]`:
+
+```mermaid
+flowchart LR
+    A["[1,2]<br/>1 ≥ −∞: giữ<br/>lastEnd = 2"] --> B["[2,3]<br/>2 ≥ 2: giữ<br/>lastEnd = 3"]
+    B --> C["[1,3]<br/>1 nhỏ hơn 3: bỏ"]
+    C --> D["[3,4]<br/>3 ≥ 3: giữ<br/>lastEnd = 4"]
+    D --> R(["giữ 3, xóa 4 − 3 = 1"])
+```
+
+```mermaid
+flowchart TD
+    S["Sắp theo end tăng dần<br/>lastEnd = −∞"] --> X["Lấy khoảng tiếp theo"]
+    X --> Q{"start ≥ lastEnd?"}
+    Q -- "Có" --> K["Giữ, lastEnd = end"]
+    Q -- "Không" --> D["Xóa (chồng với khoảng đã giữ)"]
+    K --> X
+    D --> X
+```
+
+### Các bước giải
+
+1. Sắp xếp các khoảng theo điểm cuối tăng dần.
+2. `kept = 0`, `lastEnd = −∞`.
+3. Với mỗi khoảng: nếu `start ≥ lastEnd`, tăng `kept` và đặt `lastEnd = end`.
+4. Trả về `n − kept`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; lượt duyệt chỉ O(n).
+- **Bộ nhớ:** O(1) ngoài bộ nhớ của thuật toán sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- "Chọn nhiều khoảng rời nhau nhất" → **sắp theo điểm cuối, giữ khoảng kết thúc sớm nhất**.
+- Đổi bài toán "xóa ít nhất" thành "giữ nhiều nhất" thường làm lộ ra cấu trúc quen thuộc.
+- Bẫy: dùng `>` thay vì `≥` sẽ coi hai khoảng chạm nhau là chồng, cho đáp án sai.
+
+### Bài nâng cao gợi ý
+
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452): cùng tham lam theo điểm cuối, khác ở quy ước chạm nhau.
+- [646. Maximum Length of Pair Chain](https://leetcode.com/problems/maximum-length-of-pair-chain/): chính là bài chọn hoạt động dưới tên khác.
+- [1235. Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/): thêm trọng số cho mỗi khoảng, tham lam không còn đúng, cần quy hoạch động kết hợp tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Dynamic Programming, Sorting)
+
+---
+
+## <a id="p0452"></a>452. Minimum Number of Arrows to Burst Balloons
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) · [Lời giải 4 ngôn ngữ](../../medium/0452-minimum-number-of-arrows-to-burst-balloons/)
+
+### Bài toán hỏi gì
+
+Mỗi quả bóng chiếm một đoạn đóng trên trục hoành. Một mũi tên bắn thẳng đứng tại `x` làm nổ mọi quả bóng có đoạn chứa `x`. Tìm số mũi tên ít nhất để làm nổ hết bóng.
+
+### Cách nghĩ
+
+- **Diễn đạt lại:** chọn ít điểm nhất sao cho mỗi đoạn chứa ít nhất một điểm. Thử mọi tập điểm là bất khả thi; cần một lựa chọn tham lam có chứng minh.
+- **Bắt đầu từ đâu?** Hãy nhìn quả bóng **kết thúc sớm nhất**. Chắc chắn phải có một mũi tên trúng nó, tại một vị trí không muộn hơn điểm cuối của nó.
+- **Câu hỏi then chốt:** đặt mũi tên đó ở đâu trong đoạn của quả bóng này là tốt nhất? Càng **về phải** càng tốt: dời mũi tên tới đúng điểm cuối không làm mất quả bóng nào (mọi quả đang bị trúng và còn mở ở đó đều kết thúc không sớm hơn), mà còn có thể trúng thêm các quả bắt đầu muộn hơn. Vậy **bắn tại điểm cuối nhỏ nhất**.
+- Sau khi bắn, mọi quả bóng bắt đầu không muộn hơn vị trí mũi tên đã nổ (vì chúng kết thúc không sớm hơn). Bỏ chúng đi và lặp lại. Đây là bài **chọn đoạn theo điểm cuối sớm nhất**, anh em sinh đôi của bài xếp lịch không chồng nhau.
+- Sắp xếp theo điểm cuối biến tất cả thành **một lượt quét**: nhớ vị trí mũi tên gần nhất; quả bóng nào bắt đầu **sau** vị trí đó thì cần mũi tên mới tại điểm cuối của nó.
+- **Bẫy:** đoạn đóng, nên `[1, 2]` và `[2, 3]` chung điểm 2: so sánh phải là `start > arrow` (chặt). Tọa độ trải hết phạm vi 32 bit, nên bộ so sánh không được dùng phép trừ (tràn số trong C#/Java).
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa / bộ so sánh tùy chỉnh.
+- Bài xử lý đoạn cơ bản: [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (gộp đoạn).
+- Tư duy tham lam và lập luận "đổi chỗ" (exchange argument), như ở [455. Assign Cookies](02-hai-con-tro.md#p0455).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[[10,16], [2,8], [1,6], [7,12]]`, sắp theo điểm cuối: `[1,6], [2,8], [7,12], [10,16]`.
+
+```mermaid
+flowchart TD
+    A["[1,6]: chưa có mũi tên<br/>bắn tại 6 (mũi tên 1)"] --> B["[2,8]: 2 ≤ 6, đã nổ"]
+    B --> C["[7,12]: 7 > 6<br/>bắn tại 12 (mũi tên 2)"]
+    C --> D["[10,16]: 10 ≤ 12, đã nổ"]
+    D --> R(["Kết quả: 2"])
+```
+
+Quy tắc cho từng quả bóng trong lượt quét:
+
+```mermaid
+flowchart LR
+    X["Quả bóng [start, end]<br/>(theo thứ tự end tăng)"] --> Q{"start > arrow?"}
+    Q -- "Có" --> N["arrows += 1<br/>arrow = end"]
+    Q -- "Không" --> S["Đã bị mũi tên hiện tại làm nổ"]
+```
+
+### Các bước giải
+
+1. Sắp xếp các đoạn theo điểm cuối tăng dần.
+2. `arrows = 0`, `arrow = -∞` (nhỏ hơn mọi tọa độ).
+3. Với mỗi đoạn: nếu `start > arrow` thì tăng `arrows` và đặt `arrow = end`.
+4. Trả về `arrows`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho bước sắp xếp; lượt quét O(n).
+- **Bộ nhớ:** O(log n) tới O(n) tùy thuật toán sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"sắp theo điểm cuối, chọn tham lam"** giải cả họ bài: phủ đoạn bằng điểm, chọn nhiều đoạn không chồng nhau nhất, xóa ít đoạn nhất.
+- Lập luận **đẩy lựa chọn về biên** (dời mũi tên tới điểm cuối) là cách chứng minh tham lam phổ biến.
+- Phân biệt đoạn **đóng** và **nửa mở**: quyết định dùng `>` hay `>=`.
+- Không dùng `a - b` trong bộ so sánh khi giá trị gần giới hạn `int`; dùng `compare` / `CompareTo`.
+
+### Bài nâng cao gợi ý
+
+- [435. Non-overlapping Intervals](#p0435): cùng phép sắp theo điểm cuối; số đoạn phải xóa = n trừ số đoạn giữ được.
+- [646. Maximum Length of Pair Chain](https://leetcode.com/problems/maximum-length-of-pair-chain/): chọn chuỗi cặp dài nhất, lại là tham lam theo điểm cuối.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp đoạn chồng nhau, nhưng sắp theo điểm đầu; so sánh để hiểu khi nào sắp theo đầu, khi nào theo cuối.
+- [1288. Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/): một biến thể khác về quan hệ giữa các đoạn sau khi sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)

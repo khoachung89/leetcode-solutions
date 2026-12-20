@@ -55,6 +55,12 @@ flowchart TD
 | 331 | [Verify Preorder Serialization of a Binary Tree](#p0331) | Trung bình | Count open child slots |
 | 336 | [Palindrome Pairs](#p0336) | Khó | Hash map of reversed words, split each word at every cut |
 | 393 | [UTF-8 Validation](#p0393) | Trung bình | Count pending continuation bytes with bit masks |
+| 415 | [Add Strings](#p0415) | Dễ | Digit-by-digit addition with carry |
+| 420 | [Strong Password Checker](#p0420) | Khó | Case analysis on length with greedy deletions on runs by length mod 3 |
+| 434 | [Number of Segments in a String](#p0434) | Dễ | Count positions where a segment starts |
+| 459 | [Repeated Substring Pattern](#p0459) | Dễ | KMP prefix function |
+| 468 | [Validate IP Address](#p0468) | Trung bình | Split on the separator and check each part |
+| 482 | [License Key Formatting](#p0482) | Dễ | Strip dashes, then group from the right |
 
 ---
 
@@ -135,11 +141,11 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 ### Bài liên quan (cùng tag)
 
 - [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
+- [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (String, Two Pointers)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Dynamic Programming, Two Pointers)
 
 ---
 
@@ -207,7 +213,7 @@ Ghép các hàng: hàng 0 `PAHN`, hàng 1 `APLSIIG`, hàng 2 `YIR`, kết quả 
 
 ### Bài nâng cao gợi ý
 
-- [498. Diagonal Traverse](https://leetcode.com/problems/diagonal-traverse/): duyệt ma trận theo đường chéo, đổi hướng ở biên, cùng tư duy mô phỏng.
+- [498. Diagonal Traverse](12-ma-tran-khoang-mo-phong.md#p0498): duyệt ma trận theo đường chéo, đổi hướng ở biên, cùng tư duy mô phỏng.
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054): duyệt xoắn ốc, quản lý bốn biên thay vì hai.
 - [68. Text Justification](#p0068): một bài mô phỏng trình bày văn bản khác, nhiều quy tắc hơn.
 
@@ -300,7 +306,7 @@ flowchart TD
 
 - [65. Valid Number](#p0065): kiểm tra một chuỗi có phải số hợp lệ đầy đủ (dấu chấm, số mũ); máy trạng thái lớn hơn.
 - [7. Reverse Integer](05-toan-va-bit.md#p0007): đảo chữ số của số nguyên, cùng kỹ thuật chặn tràn.
-- [468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/): thêm một bài phân tích định dạng với nhiều trường hợp biên.
+- [468. Validate IP Address](#p0468): thêm một bài phân tích định dạng với nhiều trường hợp biên.
 
 ### Bài liên quan (cùng tag)
 
@@ -380,7 +386,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [459. Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/): dùng `lps[m-1]` để biết chuỗi có lặp từ một khối nhỏ hơn không.
+- [459. Repeated Substring Pattern](#p0459): dùng `lps[m-1]` để biết chuỗi có lặp từ một khối nhỏ hơn không.
 - [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): đáp án chính là `lps` của phần tử cuối.
 - [214. Shortest Palindrome](#p0214): chạy hàm tiền tố trên `s + '#' + reverse(s)`.
 - [686. Repeated String Match](https://leetcode.com/problems/repeated-string-match/): lặp văn bản đủ số lần rồi tìm mẫu, kết hợp với so khớp nhanh.
@@ -388,11 +394,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 - [5. Longest Palindromic Substring](#p0005) (String, Two Pointers)
 - [125. Valid Palindrome](02-hai-con-tro.md#p0125) (String, Two Pointers)
 - [151. Reverse Words in a String](02-hai-con-tro.md#p0151) (String, Two Pointers)
-- [165. Compare Version Numbers](02-hai-con-tro.md#p0165) (String, Two Pointers)
 
 ---
 
@@ -459,7 +465,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [443. String Compression](https://leetcode.com/problems/string-compression/): run-length encoding tại chỗ trên mảng ký tự, chỉ dùng O(1) bộ nhớ thêm.
+- [443. String Compression](02-hai-con-tro.md#p0443): run-length encoding tại chỗ trên mảng ký tự, chỉ dùng O(1) bộ nhớ thêm.
 - [1531. String Compression II](https://leetcode.com/problems/string-compression-ii/): được xóa tối đa k ký tự để chuỗi nén ngắn nhất; cần quy hoạch động.
 - [6. Zigzag Conversion](#p0006): một bài mô phỏng trên chuỗi khác, cũng xây kết quả bằng builder.
 
@@ -540,7 +546,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [415. Add Strings](https://leetcode.com/problems/add-strings/): phép cộng số lớn dạng chuỗi, nền tảng trước khi nhân.
+- [415. Add Strings](#p0415): phép cộng số lớn dạng chuỗi, nền tảng trước khi nhân.
 - [67. Add Binary](#p0067): cộng nhị phân theo cột, cùng mẫu số nhớ.
 - [989. Add to Array-Form of Integer](https://leetcode.com/problems/add-to-array-form-of-integer/): cộng một số vào mảng chữ số, xử lý số nhớ kéo dài.
 - [66. Plus One](01-mang-va-bang-bam.md#p0066): cộng 1 vào mảng chữ số, phiên bản đơn giản nhất của số nhớ.
@@ -548,11 +554,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [67. Add Binary](#p0067) (Math, Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
+- [415. Add Strings](#p0415) (Math, Simulation, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
 - [68. Text Justification](#p0068) (Simulation, String)
-- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Math, String)
-- [168. Excel Sheet Column Title](05-toan-va-bit.md#p0168) (Math, String)
 
 ---
 
@@ -717,7 +723,7 @@ Máy trạng thái "đầy đủ" có các trạng thái rõ ràng (dấu, phầ
 ### Bài nâng cao gợi ý
 
 - [8. String to Integer (atoi)](#p0008): phiên bản nhẹ hơn: đọc số nguyên kèm chặn tràn.
-- [468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/): kiểm tra hai định dạng IPv4 và IPv6 với nhiều quy tắc nhỏ.
+- [468. Validate IP Address](#p0468): kiểm tra hai định dạng IPv4 và IPv6 với nhiều quy tắc nhỏ.
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010): so khớp biểu thức chính quy tổng quát, cần quy hoạch động thay vì máy trạng thái cố định.
 
 ### Bài liên quan (cùng tag)
@@ -796,7 +802,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [415. Add Strings](https://leetcode.com/problems/add-strings/): cùng bài nhưng hệ 10.
+- [415. Add Strings](#p0415): cùng bài nhưng hệ 10.
 - [43. Multiply Strings](#p0043): nhân hai số dạng chuỗi, mở rộng mẫu số nhớ sang phép nhân.
 - [371. Sum of Two Integers](05-toan-va-bit.md#p0371): cộng hai số không dùng `+`, chỉ dùng XOR (tổng không nhớ) và AND dịch trái (số nhớ).
 - [989. Add to Array-Form of Integer](https://leetcode.com/problems/add-to-array-form-of-integer/): cộng một số nguyên vào mảng chữ số.
@@ -804,11 +810,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [43. Multiply Strings](#p0043) (Math, Simulation, String)
+- [405. Convert a Number to Hexadecimal](05-toan-va-bit.md#p0405) (Bit Manipulation, Math, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
+- [415. Add Strings](#p0415) (Math, Simulation, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
-- [29. Divide Two Integers](05-toan-va-bit.md#p0029) (Bit Manipulation, Math)
-- [68. Text Justification](#p0068) (Simulation, String)
-- [89. Gray Code](05-toan-va-bit.md#p0089) (Bit Manipulation, Math)
 
 ---
 
@@ -961,7 +967,7 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 ### Bài nâng cao gợi ý
 
 - [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): chính là giá trị cuối của hàm thất bại, luyện KMP thuần túy.
-- [459. Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/): dùng hàm thất bại để phát hiện chu kỳ của chuỗi.
+- [459. Repeated Substring Pattern](#p0459): dùng hàm thất bại để phát hiện chu kỳ của chuỗi.
 - [336. Palindrome Pairs](#p0336): ghép hai từ thành palindrome, phải xét tiền tố và hậu tố đối xứng của từng từ.
 - [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm mọi đoạn đối xứng, cửa ngõ vào thuật toán Manacher.
 
@@ -969,10 +975,10 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
+- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [5. Longest Palindromic Substring](#p0005) (Manacher, String)
 - [336. Palindrome Pairs](#p0336) (Hash Function, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [6. Zigzag Conversion](#p0006) (String)
 
 ---
 
@@ -1140,7 +1146,7 @@ flowchart TD
 
 - [842. Split Array into Fibonacci Sequence](https://leetcode.com/problems/split-array-into-fibonacci-sequence/): cùng ý tưởng nhưng phải trả về dãy và giới hạn trong 32 bit.
 - [93. Restore IP Addresses](09-quay-lui.md#p0093): tách chuỗi thành bốn số với luật số 0 đứng đầu, quay lui có cắt nhánh.
-- [415. Add Strings](https://leetcode.com/problems/add-strings/): luyện riêng phép cộng hai chuỗi số.
+- [415. Add Strings](#p0415): luyện riêng phép cộng hai chuỗi số.
 
 ### Bài liên quan (cùng tag)
 
@@ -1400,7 +1406,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [65. Valid Number](#p0065): kiểm tra một chuỗi có phải là số hợp lệ, máy trạng thái phức tạp hơn nhiều.
-- [468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/): thêm một bài đọc kỹ đặc tả và kiểm tra từng trường hợp.
+- [468. Validate IP Address](#p0468): thêm một bài đọc kỹ đặc tả và kiểm tra từng trường hợp.
 - [190. Reverse Bits](05-toan-va-bit.md#p0190): luyện tiếp các phép dịch và mặt nạ bit.
 
 ### Bài liên quan (cùng tag)
@@ -1411,3 +1417,501 @@ flowchart LR
 - [137. Single Number II](05-toan-va-bit.md#p0137) (Array, Bit Manipulation)
 - [260. Single Number III](05-toan-va-bit.md#p0260) (Array, Bit Manipulation)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation)
+
+---
+
+## <a id="p0415"></a>415. Add Strings
+
+**Độ khó:** Dễ · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/add-strings/) · [Lời giải 4 ngôn ngữ](../../easy/0415-add-strings/)
+
+### Bài toán hỏi gì
+
+Cộng hai số nguyên không âm được cho dưới dạng chuỗi chữ số thập phân và trả về tổng cũng dưới dạng chuỗi, không chuyển cả chuỗi thành số (chúng có thể dài hàng nghìn chữ số).
+
+### Cách nghĩ
+
+- **Ngây thơ:** `int(num1) + int(num2)`. Đề cấm, và trong C#/JS các số dài như vậy cũng tràn kiểu số thường.
+- **Làm như cộng tay ở tiểu học:** đặt hai số thẳng hàng theo **hàng đơn vị**, cộng từ phải sang trái, mỗi cột viết `tổng % 10` và nhớ `tổng / 10` sang cột kế tiếp.
+- Ba chi tiết cần lo:
+  - hai số dài khác nhau: số ngắn hết chữ số thì coi như góp 0;
+  - còn **nhớ** sau cột cuối (ví dụ 9999 + 1) thì thêm một chữ số;
+  - chữ số sinh ra từ phải sang trái, nên cuối cùng phải **đảo ngược**.
+- Gộp cả ba vào một điều kiện vòng lặp `while i >= 0 or j >= 0 or carry` cho mã gọn, không cần xử lý riêng phần đuôi.
+
+### Kiến thức cần có trước
+
+- Chuyển ký tự chữ số thành số: `c - '0'`.
+- Cộng có nhớ, cùng khung với cộng hai danh sách liên kết [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) và cộng nhị phân [67. Add Binary](#p0067).
+
+### Ý tưởng và sơ đồ
+
+Với `num1 = "456"`, `num2 = "77"`:
+
+```mermaid
+flowchart LR
+    A["Cột 1: 6 + 7 = 13<br/>viết 3, nhớ 1"] --> B["Cột 2: 5 + 7 + 1 = 13<br/>viết 3, nhớ 1"]
+    B --> C["Cột 3: 4 + 0 + 1 = 5<br/>viết 5, nhớ 0"]
+    C --> R(["Đảo '335' → '533'"])
+```
+
+Điều kiện tiếp tục vòng lặp:
+
+```mermaid
+flowchart TD
+    Q{"Còn chữ số ở num1<br/>hoặc num2, hoặc carry > 0?"} -- "Có" --> S["total = carry + chữ số có sẵn<br/>viết total % 10<br/>carry = total / 10"]
+    S --> Q
+    Q -- "Không" --> R(["Đảo ngược và trả về"])
+```
+
+### Các bước giải
+
+1. `i`, `j` trỏ vào chữ số cuối của hai chuỗi; `carry = 0`.
+2. Trong khi còn chữ số hoặc còn nhớ: cộng các chữ số có sẵn với `carry`, ghi `total % 10`, cập nhật `carry`, lùi `i`, `j`.
+3. Đảo ngược các chữ số đã ghi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(max(m, n)).
+- **Bộ nhớ:** O(max(m, n)) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khung **cộng có nhớ** dùng chung cho chuỗi, danh sách liên kết, mảng chữ số, nhị phân: chỉ đổi cơ số và cách đọc chữ số.
+- Đặt `carry` vào điều kiện vòng lặp để không quên chữ số nhớ cuối cùng.
+- Ghi vào cuối rồi đảo một lần nhanh hơn chèn vào đầu chuỗi mỗi bước (chèn đầu là O(n) mỗi lần).
+
+### Bài nâng cao gợi ý
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002): cộng hai số lưu ngược trong danh sách liên kết.
+- [67. Add Binary](#p0067): cùng khung với cơ số 2.
+- [43. Multiply Strings](#p0043): nhân hai chuỗi số, mở rộng phép cộng có nhớ thành nhân theo cột.
+- [989. Add to Array-Form of Integer](https://leetcode.com/problems/add-to-array-form-of-integer/): cộng một số nguyên vào mảng chữ số.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Math, Simulation, String)
+- [67. Add Binary](#p0067) (Math, Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [68. Text Justification](#p0068) (Simulation, String)
+
+---
+
+## <a id="p0420"></a>420. Strong Password Checker
+
+**Độ khó:** Khó · **Tag:** String, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/strong-password-checker/) · [Lời giải 4 ngôn ngữ](../../hard/0420-strong-password-checker/)
+
+### Bài toán hỏi gì
+
+Một mật khẩu được coi là mạnh khi dài từ 6 đến 20 ký tự, có ít nhất một chữ thường, một chữ hoa, một chữ số, và không có ký tự nào lặp lại ba lần liên tiếp. Cho một mật khẩu, tìm số thao tác ít nhất (chèn, xóa hoặc thay một ký tự) để nó trở thành mạnh.
+
+### Cách nghĩ
+
+- **Ngây thơ:** coi mỗi chuỗi là một trạng thái và chạy BFS theo từng thao tác. Không gian trạng thái bùng nổ theo cấp số mũ, không khả thi.
+- **Tách các "khuyết tật" ra:** có ba loại lỗi độc lập nhau: thiếu loại ký tự (`missing`, từ 0 đến 3), các dãy lặp dài (một dãy độ dài `L ≥ 3` cần `L // 3` lần thay để phá), và độ dài sai. Câu hỏi đúng là: *một thao tác có thể sửa đồng thời bao nhiêu lỗi?*
+- **Quá ngắn (n < 6):** mỗi lần chèn vừa tăng độ dài, vừa có thể bổ sung một loại ký tự còn thiếu, vừa có thể chèn vào giữa một dãy lặp để cắt nó. Chuỗi ngắn như vậy có nhiều nhất một dãy lặp dài (3 đến 5 ký tự), và các thao tác chèn/thay vốn bắt buộc phải làm luôn đặt được vào giữa dãy đó, nên dãy lặp không làm tăng đáp án: `max(missing, 6 - n)`.
+- **Độ dài vừa (6 ≤ n ≤ 20):** chèn hay xóa đều phí; thay một ký tự trong dãy lặp đồng thời có thể biến nó thành loại còn thiếu. Đáp án `max(missing, replace)`.
+- **Quá dài (n > 20):** bắt buộc phải xóa `n - 20` ký tự. Điểm tinh tế: xóa **bên trong dãy lặp** có thể làm giảm số lần thay cần thiết. Một dãy độ dài `L` cần `L // 3` lần thay; xóa một ký tự chỉ giảm con số này khi `L` đang là bội của 3. Vậy dãy có `L % 3 == 0` chỉ cần **1** lần xóa để tiết kiệm 1 lần thay, dãy có `L % 3 == 1` cần **2** lần, còn lại cần **3** lần. Tham lam: tiêu lượt xóa vào chỗ "rẻ" nhất trước.
+- Sau khi tiêu hết lượt xóa, phần thay còn lại vẫn có thể kiêm luôn việc bổ sung loại ký tự thiếu, nên cộng `delete + max(missing, replace)`.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo từng **dãy ký tự giống nhau** (run), giống cách đếm ở [38. Count and Say](#p0038).
+- Lập luận tham lam: chứng minh lựa chọn rẻ nhất trước không làm hỏng phương án tối ưu.
+- Kỹ năng phân tích theo trường hợp, như ở [8. String to Integer (atoi)](#p0008) hay [65. Valid Number](#p0065).
+
+### Ý tưởng và sơ đồ
+
+Toàn bộ lời giải là một cây phân nhánh theo độ dài:
+
+```mermaid
+flowchart TD
+    S["Đếm missing, replace,<br/>mod0, mod1"] --> Q{"Độ dài n?"}
+    Q -- "n nhỏ hơn 6" --> A(["max(missing, 6 - n)"])
+    Q -- "6 ≤ n ≤ 20" --> B(["max(missing, replace)"])
+    Q -- "n lớn hơn 20" --> C["delete = n - 20"]
+    C --> D["Dùng xóa cho dãy L%3==0<br/>1 xóa bớt 1 thay"]
+    D --> E["Rồi cho dãy L%3==1<br/>2 xóa bớt 1 thay"]
+    E --> F["Phần còn lại<br/>3 xóa bớt 1 thay"]
+    F --> G(["delete + max(missing, replace)"])
+```
+
+Vì sao phần dư theo 3 quan trọng? Xét số lần thay cần cho một dãy khi ta xóa dần:
+
+```mermaid
+flowchart LR
+    L6["L = 6<br/>cần 2 thay"] -- "xóa 1" --> L5["L = 5<br/>cần 1 thay"]
+    L5 -- "xóa 1" --> L4["L = 4<br/>cần 1 thay"]
+    L4 -- "xóa 1" --> L3["L = 3<br/>cần 1 thay"]
+    L3 -- "xóa 1" --> L2["L = 2<br/>cần 0 thay"]
+```
+
+Chỉ những bước đi qua một bội của 3 mới có lời. Dãy đang ở bội của 3 thì lời ngay ở lần xóa đầu tiên.
+
+### Các bước giải
+
+1. Tính `missing` = 3 trừ số loại ký tự (thường, hoa, số) đang có.
+2. Duyệt các dãy lặp; với dãy dài `L ≥ 3`: cộng `L // 3` vào `replace`, đếm `mod0` nếu `L % 3 == 0`, `mod1` nếu `L % 3 == 1`.
+3. Nếu `n < 6`: trả về `max(missing, 6 - n)`.
+4. Nếu `n ≤ 20`: trả về `max(missing, replace)`.
+5. Ngược lại `delete = n - 20`; giảm `replace` lần lượt `min(delete, mod0)`, rồi `min(còn lại, 2·mod1) // 2`, rồi `còn lại // 3`.
+6. Trả về `delete + max(missing, replace)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt để đếm.
+- **Bộ nhớ:** O(1), chỉ vài biến đếm.
+
+### Sau bài này bạn nên biết
+
+- Với bài "số thao tác tối thiểu" có nhiều loại lỗi, hãy hỏi **một thao tác sửa được mấy lỗi cùng lúc**; đáp án thường là `max(...)` của các nhu cầu.
+- Phân loại theo **số dư** (ở đây `L % 3`) là cách xếp hạng độ "rẻ" của từng lựa chọn tham lam.
+- Thẻ Heap trên LeetCode gợi ý một cách khác: luôn xóa ở dãy có `L % 3` nhỏ nhất bằng hàng đợi ưu tiên. Đếm `mod0`, `mod1` như trên cho cùng kết quả mà gọn hơn.
+- Bẫy: quên rằng thay ký tự có thể kiêm việc bổ sung loại thiếu, dẫn tới cộng dồn thay vì lấy `max`.
+
+### Bài nâng cao gợi ý
+
+- [1578. Minimum Time to Make Rope Colorful](https://leetcode.com/problems/minimum-time-to-make-rope-colorful/): cũng xử lý từng dãy ký tự giống nhau, quyết định xóa tham lam trong mỗi dãy.
+- [1576. Replace All ?'s to Avoid Consecutive Repeating Characters](https://leetcode.com/problems/replace-all-s-to-avoid-consecutive-repeating-characters/): phiên bản dễ của việc phá dãy lặp bằng cách thay ký tự.
+- [65. Valid Number](#p0065): luyện kỹ năng phân tích trường hợp cẩn thận trên chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Heap (Priority Queue), String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+
+---
+
+## <a id="p0434"></a>434. Number of Segments in a String
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-segments-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/0434-number-of-segments-in-a-string/)
+
+### Bài toán hỏi gì
+
+Đếm số "đoạn" trong một chuỗi, trong đó một đoạn là một dãy liên tiếp dài nhất gồm các ký tự không phải dấu cách.
+
+### Cách nghĩ
+
+- **Cách nhanh:** tách chuỗi theo khoảng trắng rồi đếm. Phải cẩn thận với dấu cách ở đầu, ở cuối và nhiều dấu cách liền nhau, vì một số hàm `split` sinh ra chuỗi rỗng; ngoài ra còn tốn bộ nhớ cho danh sách kết quả.
+- **Câu hỏi đúng:** mỗi đoạn được nhận diện bằng điều gì? Bằng **ký tự đầu tiên** của nó: một ký tự khác dấu cách mà đứng ở vị trí 0 hoặc ngay sau một dấu cách. Mỗi đoạn có đúng một điểm bắt đầu như vậy.
+- Đếm điểm bắt đầu thay vì đếm đoạn: không cần tách chuỗi, O(1) bộ nhớ, và tự động đúng với mọi kiểu khoảng trắng thừa.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo chỉ số và so sánh với ký tự đứng trước.
+- Bài cùng chủ đề "từ" trong chuỗi: [58. Length of Last Word](#p0058).
+
+### Ý tưởng và sơ đồ
+
+Với chuỗi `"  ab  c "`, mũi tên đánh dấu nơi một đoạn bắt đầu:
+
+```mermaid
+flowchart LR
+    S0["' '"] --> S1["' '"] --> A["'a'<br/>trước là ' '<br/>đếm = 1"] --> B["'b'<br/>trước là 'a'<br/>bỏ qua"] --> S4["' '"] --> S5["' '"] --> C["'c'<br/>trước là ' '<br/>đếm = 2"] --> S7["' '"]
+```
+
+Quy tắc tại mỗi vị trí:
+
+```mermaid
+flowchart TD
+    X["Ký tự s[i]"] --> Q{"s[i] khác ' ' và<br/>(i = 0 hoặc s[i−1] = ' ')?"}
+    Q -- "Có" --> C["đếm += 1"]
+    Q -- "Không" --> N["Sang i + 1"]
+    C --> N
+```
+
+### Các bước giải
+
+1. `count = 0`.
+2. Duyệt `i` từ 0 tới cuối chuỗi.
+3. Nếu `s[i]` không phải dấu cách và (`i == 0` hoặc `s[i−1]` là dấu cách), tăng `count`.
+4. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **đếm biên**: muốn đếm các khối liên tiếp, hãy đếm điểm bắt đầu (hoặc kết thúc) của khối.
+- Chuỗi rỗng và chuỗi toàn dấu cách đều có 0 đoạn; hãy luôn thử những trường hợp này.
+- Dấu câu như `,` hay `!` vẫn là một phần của đoạn; chỉ dấu cách mới phân tách.
+
+### Bài nâng cao gợi ý
+
+- [58. Length of Last Word](#p0058): độ dài từ cuối cùng, cũng phải xử lý dấu cách thừa.
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): đảo thứ tự các từ, cần tách đoạn chính xác.
+- [557. Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/): đảo từng từ tại chỗ, dựa trên việc nhận diện biên của từ.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0459"></a>459. Repeated Substring Pattern
+
+**Độ khó:** Dễ · **Tag:** String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/repeated-substring-pattern/) · [Lời giải 4 ngôn ngữ](../../easy/0459-repeated-substring-pattern/)
+
+### Bài toán hỏi gì
+
+Kiểm tra xem một chuỗi có được tạo bằng cách nối hai hay nhiều bản sao của **một chuỗi con** của nó hay không, ví dụ `"xyxyxy"` là ba lần `"xy"`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** độ dài khối lặp `L` phải chia hết `n` và nhỏ hơn `n`. Thử mọi ước `L` đó, so sánh chuỗi với `s[:L]` lặp lại. Mỗi lần thử O(n), số ước nhỏ, nên thực tế khá nhanh. Nhưng có một góc nhìn sâu hơn, dùng lại được ở nhiều bài chuỗi.
+- **Khái niệm chu kỳ:** chuỗi có chu kỳ `p` nếu `s[i] = s[i + p]` với mọi `i` hợp lệ, nghĩa là dịch chuỗi đi `p` vị trí thì phần chồng lên khớp nhau. Chuỗi là "khối lặp" khi và chỉ khi nó có chu kỳ `p < n` **chia hết** `n`.
+- **Câu hỏi then chốt:** làm sao tìm chu kỳ nhỏ nhất trong O(n)? Chu kỳ `p` tương ứng với một **đường biên** (border) dài `n - p`: tiền tố thật sự đồng thời là hậu tố. Đường biên **dài nhất** cho chu kỳ **nhỏ nhất**. Và đường biên dài nhất chính là giá trị cuối của **hàm tiền tố KMP**, `pi[n - 1]`.
+- Vậy chỉ cần: `border = pi[n - 1]`, `p = n - border`; trả về true khi `border > 0` và `n % p == 0`.
+- Vì sao chỉ cần chu kỳ **nhỏ nhất**? Nếu có một chu kỳ chia hết `n` thì chu kỳ nhỏ nhất cũng chia hết `n` (bổ đề Fine–Wilf), nên kiểm tra nó là đủ.
+- Mẹo đẹp tương đương: `s` là khối lặp khi và chỉ khi `s` xuất hiện trong `(s + s)` sau khi bỏ ký tự đầu và cuối.
+
+### Kiến thức cần có trước
+
+- Tìm chuỗi con ([28. Find the Index of the First Occurrence in a String](#p0028)) và ý tưởng của thuật toán KMP.
+- Hàm tiền tố: `pi[i]` = độ dài tiền tố thật dài nhất của `s[0..i]` cũng là hậu tố của nó.
+- Ước số và phép chia hết.
+
+### Ý tưởng và sơ đồ
+
+Hàm tiền tố của `"abcabcabcabc"` tăng dần sau khối đầu, và `pi[11] = 9`:
+
+```mermaid
+flowchart LR
+    S["s = abcabcabcabc<br/>n = 12"] --> P["pi = 0 0 0 1 2 3 4 5 6 7 8 9"]
+    P --> B["border = 9<br/>chu kỳ p = 12 - 9 = 3"]
+    B --> Q{"12 chia hết cho 3?"}
+    Q -- "Có" --> T(["true: 4 lần 'abc'"])
+```
+
+So sánh với `"abcabcab"` (n = 8): `pi[7] = 5`, chu kỳ 3, nhưng 8 không chia hết cho 3, nên false.
+
+Cách tính một bước của hàm tiền tố:
+
+```mermaid
+flowchart TD
+    A["k = pi[i - 1]"] --> Q{"k > 0 và s[i] != s[k]?"}
+    Q -- "Có" --> F["k = pi[k - 1]<br/>(lùi về đường biên ngắn hơn)"] --> Q
+    Q -- "Không" --> M{"s[i] == s[k]?"}
+    M -- "Có" --> I["k += 1"] --> W["pi[i] = k"]
+    M -- "Không" --> W
+```
+
+### Các bước giải
+
+1. Tính hàm tiền tố: với mỗi `i ≥ 1`, bắt đầu từ `k = pi[i - 1]`, lùi `k = pi[k - 1]` khi `s[i] != s[k]`, tăng `k` nếu khớp, lưu `pi[i] = k`.
+2. `border = pi[n - 1]`.
+3. Trả về `border > 0 && n % (n - border) == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), các bước lùi được "trả trước" bởi các bước tăng.
+- **Bộ nhớ:** O(n) cho mảng `pi`.
+
+### Sau bài này bạn nên biết
+
+- **Đường biên ↔ chu kỳ:** đường biên dài `b` nghĩa là chu kỳ `n - b`; đây là cầu nối giữa KMP và các bài về tính lặp của chuỗi.
+- Hàm tiền tố là công cụ đa năng: tìm mẫu, tìm chu kỳ, tìm tiền tố đối xứng dài nhất.
+- Mẹo `s in (s + s)[1:-1]` ngắn gọn, nhưng nên hiểu vì sao nó đúng (dịch vòng trùng với chính nó).
+- Trường hợp biên: chuỗi một ký tự không phải khối lặp (cần ít nhất hai bản sao).
+
+### Bài nâng cao gợi ý
+
+- [28. Find the Index of the First Occurrence in a String](#p0028): bài tìm chuỗi con, nơi KMP và hàm tiền tố xuất hiện lần đầu.
+- [214. Shortest Palindrome](#p0214): dùng hàm tiền tố trên `s + '#' + đảo(s)` để tìm tiền tố đối xứng dài nhất.
+- [686. Repeated String Match](https://leetcode.com/problems/repeated-string-match/): lặp một chuỗi bao nhiêu lần để chứa chuỗi kia, kết hợp tìm mẫu.
+- [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): hỏi thẳng đường biên dài nhất, chính là `pi[n - 1]`.
+
+### Bài liên quan (cùng tag)
+
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (String, Z Algorithm)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+
+---
+
+## <a id="p0468"></a>468. Validate IP Address
+
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/validate-ip-address/) · [Lời giải 4 ngôn ngữ](../../medium/0468-validate-ip-address/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi, hãy cho biết nó là địa chỉ IPv4 hợp lệ (`"IPv4"`), IPv6 hợp lệ (`"IPv6"`) hay không phải cả hai (`"Neither"`).
+
+### Cách nghĩ
+
+- Bài này không có mẹo thuật toán; cái khó là **không bỏ sót luật nào**. Cách tiếp cận đúng là biến mô tả bằng lời thành một **danh sách kiểm tra** rõ ràng cho từng phần.
+- **Tách theo dấu phân cách và giữ lại phần rỗng.** Nhờ vậy, dấu chấm thừa ở đầu, ở cuối hoặc hai dấu liền nhau (`"1..1.1"`, `"1.1.1.1."`) đều tạo ra một phần rỗng, và phần rỗng tự động trượt kiểm tra độ dài. Không cần viết luật riêng cho các trường hợp này.
+- **IPv4:** đúng 4 phần ngăn bởi `.`; mỗi phần dài 1 đến 3 ký tự, chỉ gồm chữ số thập phân, không có số 0 đứng đầu (trừ khi phần đó chính là `"0"`), và giá trị không vượt 255.
+- **IPv6:** đúng 8 phần ngăn bởi `:`; mỗi phần dài 1 đến 4 ký tự, chỉ gồm chữ số hệ 16 (`0-9`, `a-f`, `A-F`). Số 0 đứng đầu được phép; cách viết rút gọn `::` thì không.
+- **Bẫy thường gặp:** dùng hàm đổi chuỗi sang số có sẵn (`int()`, `parseInt`) mà không kiểm tra ký tự trước. `parseInt("1e1")` trả về 1, `int(" 1")` chấp nhận dấu cách... Hãy kiểm tra **mọi ký tự là chữ số** trước, rồi mới đổi sang số, và kiểm tra độ dài trước để số không quá lớn.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi (`split`) và hành vi giữ phần rỗng của nó trong từng ngôn ngữ.
+- Chữ số thập phân và thập lục phân.
+- Bài kiểm tra định dạng chuỗi kiểu [65. Valid Number](#p0065) (Valid Number) dùng cùng tư duy liệt kê luật.
+
+### Ý tưởng và sơ đồ
+
+Luồng quyết định tổng thể:
+
+```mermaid
+flowchart TD
+    S["queryIP"] --> A{"Tách theo '.'<br/>được đúng 4 phần?"}
+    A -- "Có" --> B{"Mọi phần hợp lệ<br/>kiểu IPv4?"}
+    B -- "Có" --> V4(["IPv4"])
+    A -- "Không" --> C{"Tách theo ':'<br/>được đúng 8 phần?"}
+    B -- "Không" --> C
+    C -- "Có" --> D{"Mọi phần hợp lệ<br/>kiểu IPv6?"}
+    D -- "Có" --> V6(["IPv6"])
+    C -- "Không" --> N(["Neither"])
+    D -- "Không" --> N
+```
+
+Danh sách kiểm tra một phần IPv4, theo thứ tự rẻ trước:
+
+```mermaid
+flowchart LR
+    P["phần p"] --> L{"1 ≤ độ dài ≤ 3?"}
+    L -- "Không" --> F(["Sai"])
+    L -- "Có" --> D{"Toàn chữ số?"}
+    D -- "Không" --> F
+    D -- "Có" --> Z{"Có số 0 đứng đầu<br/>và dài hơn 1?"}
+    Z -- "Có" --> F
+    Z -- "Không" --> V{"Giá trị ≤ 255?"}
+    V -- "Không" --> F
+    V -- "Có" --> T(["Đúng"])
+```
+
+Ví dụ: `"192.168.01.1"` trượt vì phần `"01"` có số 0 đứng đầu; `"2001:db8:85a3:0::8a2E:0370:7334"` trượt vì `::` tạo ra phần rỗng.
+
+### Các bước giải
+
+1. Tách theo `.`; nếu có đúng 4 phần và phần nào cũng qua kiểm tra IPv4 thì trả về `"IPv4"`.
+2. Tách theo `:`; nếu có đúng 8 phần và phần nào cũng qua kiểm tra IPv6 thì trả về `"IPv6"`.
+3. Còn lại trả về `"Neither"`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được xem một số lần không đổi.
+- **Bộ nhớ:** O(n) cho các phần sau khi tách.
+
+### Sau bài này bạn nên biết
+
+- Với bài kiểm tra định dạng: viết luật thành **danh sách kiểm tra cho từng phần**, kiểm tra rẻ trước (độ dài, ký tự), đắt sau (giá trị).
+- Đừng tin hàm đổi chuỗi sang số của thư viện: chúng thường dễ dãi hơn đề bài.
+- Tận dụng hành vi `split` giữ phần rỗng để bắt các dấu phân cách thừa.
+- Thử nghĩ ra các ca biên: chuỗi rỗng, dấu phân cách ở hai đầu, số 0 đứng đầu, `256`, chữ cái `g` trong IPv6, chữ hoa lẫn chữ thường.
+
+### Bài nâng cao gợi ý
+
+- [93. Restore IP Addresses](09-quay-lui.md#p0093): sinh mọi địa chỉ IPv4 hợp lệ từ một chuỗi chữ số, dùng lại đúng luật kiểm tra từng phần.
+- [65. Valid Number](#p0065): kiểm tra một chuỗi có phải số hợp lệ hay không, nhiều luật hơn hẳn; hợp với máy trạng thái.
+- [8. String to Integer (atoi)](#p0008): đổi chuỗi sang số nguyên, luyện xử lý ký tự và tràn số cẩn thận.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0482"></a>482. License Key Formatting
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/license-key-formatting/) · [Lời giải 4 ngôn ngữ](../../easy/0482-license-key-formatting/)
+
+### Bài toán hỏi gì
+
+Một mã khóa gồm chữ cái, chữ số và dấu gạch ngang. Hãy viết lại mã bằng chữ in hoa, chia thành các nhóm đúng `k` ký tự ngăn bởi một dấu gạch, trong đó chỉ **nhóm đầu tiên** được phép ngắn hơn (nhưng không rỗng).
+
+### Cách nghĩ
+
+- **Dấu gạch cũ không mang thông tin:** vị trí của chúng sẽ bị thay hoàn toàn. Bước đầu tiên là bỏ hết dấu gạch và đổi sang chữ in hoa.
+- **Điểm dễ sai:** nhóm ngắn nằm ở **đầu**, không phải ở cuối. Nghĩa là các nhóm được **canh theo đầu bên phải**. Nếu chia từ trái sang như thói quen, nhóm cuối sẽ bị ngắn, sai yêu cầu.
+- **Hai cách xử lý:**
+  - Duyệt từ **phải sang trái**, cứ đủ `k` ký tự thì chèn dấu gạch, cuối cùng đảo ngược.
+  - Hoặc tính trước **độ dài nhóm đầu** = `len % k` (nếu bằng 0 thì là `k`), cắt nhóm đầu, phần còn lại chia đều từng `k`. Lời giải của chúng ta dùng cách này vì không cần đảo chuỗi.
+- **Ca biên:** chuỗi chỉ gồm dấu gạch thì sau khi làm sạch là rỗng, đáp án là chuỗi rỗng (không được trả về một dấu gạch hay nhóm rỗng).
+- Khi ghép chuỗi trong vòng lặp, nên gom các nhóm vào danh sách rồi `join` một lần, tránh nối chuỗi lặp đi lặp lại tốn O(n²) ở một số ngôn ngữ.
+
+### Kiến thức cần có trước
+
+- Thao tác chuỗi cơ bản: thay thế, đổi chữ hoa, cắt chuỗi con, `join`.
+- Phép chia lấy dư để tính độ dài phần lẻ.
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý:
+
+```mermaid
+flowchart TD
+    S["Chuỗi gốc"] --> C["Bỏ dấu gạch, đổi chữ hoa"]
+    C --> E{"Rỗng?"}
+    E -- "Có" --> R0(["Trả về chuỗi rỗng"])
+    E -- "Không" --> F["first = len mod k<br/>nếu 0 thì first = k"]
+    F --> G["Nhóm đầu = first ký tự đầu<br/>phần còn lại cắt từng k"]
+    G --> J(["Nối các nhóm bằng '-'"])
+```
+
+Ví dụ `s = "2-5g-3-J"`, `k = 2`:
+
+```mermaid
+flowchart LR
+    A["Làm sạch: '25G3J'<br/>dài 5"] --> B["first = 5 mod 2 = 1"]
+    B --> C["Nhóm: '2' | '5G' | '3J'"]
+    C --> D(["'2-5G-3J'"])
+```
+
+### Các bước giải
+
+1. Bỏ mọi dấu `-` và đổi sang chữ in hoa, được `chars`.
+2. Nếu `chars` rỗng, trả về `""`.
+3. `first = len(chars) % k`, nếu bằng 0 thì `first = k`. Nhóm đầu là `chars[0:first]`.
+4. Cắt phần còn lại thành từng đoạn dài `k`, nối tất cả nhóm bằng `-`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được xử lý một số lần không đổi.
+- **Bộ nhớ:** O(n) cho chuỗi đã làm sạch và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi nhóm "lẻ" nằm ở đầu, hãy nghĩ tới **canh phải**: duyệt từ cuối hoặc tính trước độ dài phần lẻ bằng phép chia dư.
+- Mẫu `len % k or k` (độ dài phần lẻ, nhưng là `k` nếu chia hết) xuất hiện ở nhiều bài định dạng, ví dụ chèn dấu phân cách hàng nghìn vào số.
+- Gom phần tử vào danh sách rồi `join` thay vì nối chuỗi trong vòng lặp.
+- Luôn thử chuỗi đầu vào toàn ký tự phân cách.
+
+### Bài nâng cao gợi ý
+
+- [6. Zigzag Conversion](#p0006): Zigzag Conversion, một bài sắp xếp lại ký tự theo khuôn mẫu cố định.
+- [443. String Compression](02-hai-con-tro.md#p0443): ghi lại chuỗi theo nhóm ký tự liên tiếp bằng hai con trỏ.
+- [929. Unique Email Addresses](https://leetcode.com/problems/unique-email-addresses/): làm sạch chuỗi theo luật (bỏ dấu chấm, phần sau dấu cộng) trước khi so sánh.
+- [165. Compare Version Numbers](02-hai-con-tro.md#p0165): Compare Version Numbers, tách chuỗi theo dấu phân cách và xử lý từng phần.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)

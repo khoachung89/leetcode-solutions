@@ -54,6 +54,10 @@ flowchart TD
 | 278 | [First Bad Version](#p0278) | Dễ | Binary search for the first true of a monotone predicate |
 | 374 | [Guess Number Higher or Lower](#p0374) | Dễ | Binary search on a three-way answer |
 | 378 | [Kth Smallest Element in a Sorted Matrix](#p0378) | Trung bình | Binary search on the value + staircase count |
+| 410 | [Split Array Largest Sum](#p0410) | Khó | Binary search on the answer with a greedy check |
+| 436 | [Find Right Interval](#p0436) | Trung bình | Sort starts with indices, binary search each end |
+| 441 | [Arranging Coins](#p0441) | Dễ | Binary search on the number of full rows |
+| 483 | [Smallest Good Base](#p0483) | Khó | Try each digit count, binary search the base |
 
 ---
 
@@ -138,16 +142,16 @@ Kiểm tra: gộp lại là `1 3 7 8 9 10 11`, phần tử giữa đúng là 8. 
 - [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): trung vị khi dữ liệu đến liên tục, dùng hai heap thay vì binary search.
 - [2040. Kth Smallest Product of Two Sorted Arrays](https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/): binary search trên miền đáp án kết hợp đếm trên hai mảng đã sắp xếp.
 - [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): cùng tư duy "phần tử thứ k" giải bằng binary search trên giá trị và đếm.
-- [410. Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/): binary search trên đáp án, một bài khó kinh điển để luyện mẫu này.
+- [410. Split Array Largest Sum](#p0410): binary search trên đáp án, một bài khó kinh điển để luyện mẫu này.
 
 ### Bài liên quan (cùng tag)
 
 - [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Divide and Conquer)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Divide and Conquer)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Divide and Conquer)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Search, Divide and Conquer)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
-- [35. Search Insert Position](#p0035) (Array, Binary Search)
 
 ---
 
@@ -478,9 +482,9 @@ Về tràn số: `mid` có thể tới khoảng 10⁹, `mid * mid` khoảng 10¹
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
 - [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
 - [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
-- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
-- [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
-- [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
+- [441. Arranging Coins](#p0441) (Binary Search, Math)
+- [483. Smallest Good Base](#p0483) (Binary Search, Math)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Binary Search, Math)
 
 ---
 
@@ -1322,3 +1326,333 @@ flowchart LR
 - [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p0410"></a>410. Split Array Largest Sum
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-largest-sum/) · [Lời giải 4 ngôn ngữ](../../hard/0410-split-array-largest-sum/)
+
+### Bài toán hỏi gì
+
+Chia một mảng số nguyên không âm thành `k` đoạn liên tiếp, không rỗng, sao cho tổng lớn nhất trong các đoạn là nhỏ nhất có thể. Trả về giá trị nhỏ nhất đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt `k - 1` vách ngăn: C(n-1, k-1) cách, bùng nổ.
+- **Quy hoạch động:** `dp[i][j]` = kết quả tốt nhất khi chia `i` phần tử đầu thành `j` đoạn; chuyển trạng thái thử vị trí đoạn cuối. Đúng, nhưng O(k·n²), khá nặng.
+- **Đổi câu hỏi tối ưu thành câu hỏi có/không:** "Nếu mỗi đoạn được phép có tổng tối đa `limit`, có chia được thành không quá `k` đoạn không?" Câu hỏi này trả lời được bằng **tham lam** trong một lượt: cứ nhét phần tử vào đoạn hiện tại cho tới khi vượt `limit` thì mở đoạn mới. Nhồi đầy mỗi đoạn luôn dùng ít đoạn nhất.
+- **Tính đơn điệu:** nếu `limit` chia được thì mọi `limit` lớn hơn cũng chia được. Câu trả lời có dạng `không, không, ..., không, có, có, ...`. Vậy ta **tìm kiếm nhị phân trên đáp án** để tìm `limit` nhỏ nhất cho "có".
+- Khoảng tìm kiếm: ít nhất `max(nums)` (một đoạn phải chứa phần tử lớn nhất), nhiều nhất `sum(nums)` (một đoạn duy nhất).
+- Vì sao "không quá k đoạn" là đủ, dù đề đòi **đúng** k? Vì k không vượt quá số phần tử, nên luôn tách thêm một đoạn được mà không làm tăng tổng lớn nhất.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên miền giá trị, mẫu `lo < hi`, `hi = mid` ([35. Search Insert Position](#p0035), [69. Sqrt(x)](#p0069)).
+- Tham lam nhồi đầy từng nhóm.
+- Ý tưởng hàm kiểm tra đơn điệu.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [7, 2, 5, 10, 8]`, `k = 2`, khoảng tìm kiếm là `[10, 32]`:
+
+```mermaid
+flowchart TD
+    A["lo = 10, hi = 32"] --> B["mid = 21: [7,2,5] [10,8]<br/>2 đoạn ≤ 2 → hi = 21"]
+    B --> C["mid = 15: [7,2,5] [10] [8]<br/>3 đoạn > 2 → lo = 16"]
+    C --> D["mid = 18: [7,2,5] [10,8]<br/>2 đoạn → hi = 18"]
+    D --> E["mid = 17: [7,2,5] [10] [8]<br/>3 đoạn → lo = 18"]
+    E --> R(["lo = hi = 18"])
+```
+
+Hàm kiểm tra tham lam:
+
+```mermaid
+flowchart LR
+    X["Phần tử x"] --> Q{"current + x > limit?"}
+    Q -- "Có" --> N["Mở đoạn mới<br/>count++, current = 0"]
+    Q -- "Không" --> K["Giữ đoạn hiện tại"]
+    N --> ADD["current += x"]
+    K --> ADD
+```
+
+### Các bước giải
+
+1. `lo = max(nums)`, `hi = sum(nums)`.
+2. Khi `lo < hi`: `mid = (lo + hi) / 2`; đếm số đoạn tham lam cần với giới hạn `mid`.
+3. Nếu số đoạn ≤ `k` thì `hi = mid`, ngược lại `lo = mid + 1`.
+4. Trả `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log S), S là tổng mảng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tìm kiếm nhị phân trên đáp án"**: khi bài hỏi "giá trị nhỏ nhất sao cho làm được", hãy viết hàm `feasible(x)` rồi kiểm tra tính đơn điệu.
+- Cận dưới chọn sai (ví dụ 0 thay vì `max`) vẫn chạy đúng nhờ hàm kiểm tra, nhưng cận chặt giúp nhanh và dễ lý luận.
+- Trong C#/Java, tổng có thể vượt `int`; dùng `long`.
+- Phiên bản quy hoạch động vẫn đáng biết: nó áp dụng được khi không có tính đơn điệu.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): tìm kiếm nhị phân trên tốc độ, cùng khung hàm kiểm tra.
+- [1011. Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/): gần như cùng bài với cách kể khác.
+- [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/): tìm kiếm nhị phân trên thời gian, hàm kiểm tra đếm nhóm liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
+- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Dynamic Programming)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming)
+
+---
+
+## <a id="p0436"></a>436. Find Right Interval
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-right-interval/) · [Lời giải 4 ngôn ngữ](../../medium/0436-find-right-interval/)
+
+### Bài toán hỏi gì
+
+Cho các khoảng có điểm đầu đôi một khác nhau. Với mỗi khoảng, tìm khoảng có điểm đầu nhỏ nhất mà vẫn không nhỏ hơn điểm cuối của khoảng đang xét (có thể là chính nó), và trả về chỉ số của khoảng đó, hoặc −1 nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi khoảng, quét tất cả các khoảng khác để tìm điểm đầu phù hợp nhỏ nhất: O(n²).
+- **Nhìn lại câu hỏi:** với mỗi khoảng, ta hỏi "điểm đầu nhỏ nhất mà ≥ end là gì?". Đó chính là truy vấn **lower bound** trên tập các điểm đầu. Lower bound làm được bằng tìm kiếm nhị phân nếu tập đã **sắp xếp**.
+- **Vấn đề nhỏ:** sắp xếp làm mất chỉ số gốc. Vậy hãy sắp xếp **các chỉ số** theo điểm đầu (hoặc sắp các cặp `(start, index)`), để khi tìm được vị trí ta vẫn biết nó là khoảng nào.
+- Một lần sắp xếp O(n log n), n lần tìm kiếm O(log n): tổng O(n log n).
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân dạng "vị trí đầu tiên thỏa điều kiện", như ở [35. Search Insert Position](#p0035).
+- Sắp xếp kèm chỉ số gốc (argsort).
+
+### Ý tưởng và sơ đồ
+
+Với `[[3,4], [2,3], [1,2]]`, các điểm đầu đã sắp là `1 (chỉ số 2), 2 (chỉ số 1), 3 (chỉ số 0)`:
+
+```mermaid
+flowchart LR
+    A["[3,4]: end = 4<br/>điểm đầu ≥ 4? không có"] --> RA(["−1"])
+    B["[2,3]: end = 3<br/>đầu tiên ≥ 3 là 3"] --> RB(["chỉ số 0"])
+    C["[1,2]: end = 2<br/>đầu tiên ≥ 2 là 2"] --> RC(["chỉ số 1"])
+```
+
+Tìm kiếm nhị phân lower bound trên mảng thứ tự `order`:
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = n"] --> L{"lo nhỏ hơn hi?"}
+    L -- "Không" --> E["lo là vị trí đầu tiên có start ≥ end<br/>lo = n nghĩa là không có"]
+    L -- "Có" --> M["mid = (lo + hi) / 2"]
+    M --> Q{"start của order[mid]<br/>nhỏ hơn end?"}
+    Q -- "Có" --> R1["lo = mid + 1"]
+    Q -- "Không" --> R2["hi = mid"]
+    R1 --> L
+    R2 --> L
+```
+
+### Các bước giải
+
+1. Tạo `order`: các chỉ số 0..n−1 sắp theo điểm đầu tăng dần.
+2. Với mỗi khoảng `i`, tìm nhị phân vị trí đầu tiên `pos` trong `order` có điểm đầu ≥ `end_i`.
+3. Nếu `pos < n`, kết quả của `i` là `order[pos]`; ngược lại là −1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), một lần sắp xếp và n lần tìm kiếm nhị phân.
+- **Bộ nhớ:** O(n) cho mảng `order`.
+
+### Sau bài này bạn nên biết
+
+- "Phần tử nhỏ nhất ≥ x" = **lower bound**; câu hỏi lặp lại nhiều lần trên cùng một tập → sắp một lần, tìm nhiều lần.
+- Kỹ thuật **sắp xếp chỉ số** để giữ liên kết với vị trí gốc.
+- Bẫy: điều kiện là ≥ chứ không phải >, nên một khoảng độ dài 0 như `[5,5]` có thể tự trỏ vào chính nó.
+
+### Bài nâng cao gợi ý
+
+- [35. Search Insert Position](#p0035): lower bound ở dạng đơn giản nhất.
+- [1235. Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/): dùng đúng truy vấn "công việc tiếp theo bắt đầu sau khi việc này kết thúc" bên trong quy hoạch động.
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352): quản lý khoảng động, cần cấu trúc có thứ tự để tìm khoảng lân cận.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
+- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting)
+
+---
+
+## <a id="p0441"></a>441. Arranging Coins
+
+**Độ khó:** Dễ · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/arranging-coins/) · [Lời giải 4 ngôn ngữ](../../easy/0441-arranging-coins/)
+
+### Bài toán hỏi gì
+
+Xếp `n` đồng xu thành hình bậc thang: hàng thứ `i` cần đúng `i` đồng. Hỏi xếp được bao nhiêu hàng **đầy đủ**?
+
+### Cách nghĩ
+
+- **Ngây thơ:** trừ dần 1, 2, 3, ... cho tới khi không đủ. Mất O(√n) bước, với n cỡ 2·10⁹ là khoảng 65 nghìn bước: chạy được, nhưng chưa tận dụng cấu trúc bài toán.
+- **Quan sát:** `k` hàng đầy cần `1 + 2 + ... + k = k(k+1)/2` đồng. Hàm này **tăng dần** theo `k`. Ta cần `k` lớn nhất thỏa `k(k+1)/2 ≤ n`.
+- "Giá trị lớn nhất thỏa một điều kiện đơn điệu" là tín hiệu của **tìm kiếm nhị phân trên đáp án**: O(log n).
+- Cũng có công thức đóng `k = floor((√(8n + 1) − 1) / 2)` từ việc giải phương trình bậc hai. Nhanh, nhưng phép căn số thực có thể lệch một đơn vị ở gần số chính phương; tìm kiếm nhị phân trên số nguyên thì luôn chính xác.
+
+### Kiến thức cần có trước
+
+- Công thức tổng `1 + 2 + ... + k`.
+- Tìm kiếm nhị phân trên miền đáp án, giống [69. Sqrt(x)](#p0069).
+
+### Ý tưởng và sơ đồ
+
+Với `n = 8`: `3` hàng dùng 6 đồng, `4` hàng cần 10 đồng, nên đáp án 3.
+
+```mermaid
+flowchart LR
+    A["lo=0, hi=8<br/>mid=4: 10 vượt 8<br/>hi=3"] --> B["lo=0, hi=3<br/>mid=2: 3 ≤ 8<br/>lo=2"]
+    B --> C["lo=2, hi=3<br/>mid=3: 6 ≤ 8<br/>lo=3"]
+    C --> R(["lo = hi = 3"])
+```
+
+Vì sao lấy **trung vị lệch trên** `mid = (lo + hi + 1) / 2`? Khi nhánh đúng gán `lo = mid`, nếu `mid` lệch dưới thì với `hi = lo + 1` ta có `mid = lo` và vòng lặp không tiến.
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = n"] --> Q{"lo nhỏ hơn hi?"}
+    Q -- "Không" --> R(["trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi + 1) / 2"]
+    M --> C{"mid·(mid+1)/2 ≤ n?"}
+    C -- "Có" --> L["lo = mid"]
+    C -- "Không" --> H["hi = mid − 1"]
+    L --> Q
+    H --> Q
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n`.
+2. Khi `lo < hi`: `mid = (lo + hi + 1) / 2`.
+3. Nếu `mid·(mid+1)/2 ≤ n` thì `lo = mid`, ngược lại `hi = mid − 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhận ra **hàm đơn điệu** rồi tìm nhị phân trên đáp án.
+- Khi gán `lo = mid`, dùng trung vị lệch trên để tránh vòng lặp vô hạn.
+- Bẫy tràn số: `mid·(mid+1)` có thể vượt 32 bit; C# dùng `long`. Trong JavaScript số thực 64 bit đủ chính xác ở cỡ này.
+
+### Bài nâng cao gợi ý
+
+- [69. Sqrt(x)](#p0069): căn bậc hai nguyên, cùng khuôn tìm nhị phân "giá trị lớn nhất thỏa".
+- [367. Valid Perfect Square](05-toan-va-bit.md#p0367): kiểm tra số chính phương bằng tìm kiếm nhị phân.
+- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): tìm nhị phân trên đáp án với hàm kiểm tra phức tạp hơn.
+
+### Bài liên quan (cùng tag)
+
+- [69. Sqrt(x)](#p0069) (Binary Search, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
+- [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
+- [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
+- [483. Smallest Good Base](#p0483) (Binary Search, Math)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Binary Search, Math)
+
+---
+
+## <a id="p0483"></a>483. Smallest Good Base
+
+**Độ khó:** Khó · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-good-base/) · [Lời giải 4 ngôn ngữ](../../hard/0483-smallest-good-base/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên `n` rất lớn (dạng chuỗi, tới khoảng 10¹⁸). Tìm cơ số `k ≥ 2` nhỏ nhất sao cho khi viết `n` trong cơ số `k`, mọi chữ số đều là 1. Trả về `k` dưới dạng chuỗi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử lần lượt `k = 2, 3, 4, ...` và đổi `n` sang cơ số `k`. Với `n` cỡ 10¹⁸, đáp án có thể là `n - 1`, nên vòng lặp này vô vọng.
+- **Viết lại bằng công thức:** nếu `n` có `m + 1` chữ số 1 trong cơ số `k` thì `n = 1 + k + k² + ... + kᵐ`. Bài toán có **hai ẩn** `k` và `m`, nhưng chúng ràng buộc nhau chặt chẽ.
+- **Câu hỏi mở khóa:** *ẩn nào có miền giá trị nhỏ?* Vì `k ≥ 2` nên `2ᵐ ≤ n`, tức `m ≤ log₂ n < 60`. Chỉ có chưa tới 60 giá trị `m` để thử, trong khi `k` có thể tới 10¹⁸.
+- **Thứ tự thử:** cơ số càng nhỏ thì cần càng nhiều chữ số. Vậy thử `m` **từ lớn xuống nhỏ**: `m` đầu tiên có lời giải cho ra `k` nhỏ nhất, dừng ngay.
+- **Với `m` cố định, tìm `k` thế nào?** Tổng `1 + k + ... + kᵐ` **tăng nghiêm ngặt** theo `k`, nên chặt nhị phân `k`. Cận trên: từ `kᵐ < n` suy ra `k < n^(1/m)`; lấy `floor(n^(1/m)) + 1` để bù sai số dấu phẩy động.
+- **Lưới an toàn:** `m = 1` luôn có nghiệm `k = n - 1` (`n` viết là "11"), nên đó là đáp án dự phòng.
+- **Bẫy tràn số:** tính tổng phải **dừng ngay** khi vượt `n`. Trong C# với `ulong`, kiểm tra `power > (n - total) / k` trước khi nhân; trong JS/TS dùng `BigInt` vì `n` vượt 2⁵³.
+
+### Kiến thức cần có trước
+
+- Biểu diễn số trong một cơ số bất kỳ và tổng cấp số nhân.
+- Chặt nhị phân trên miền đáp án đơn điệu (xem [69. Sqrt(x)](#p0069), [35. Search Insert Position](#p0035)).
+- Kiểm soát tràn số khi nhân số lớn (xem [29. Divide Two Integers](05-toan-va-bit.md#p0029), [50. Pow(x, n)](05-toan-va-bit.md#p0050)).
+
+### Ý tưởng và sơ đồ
+
+Với `n = 4681`: `log₂ 4681 ≈ 12.2`, nên thử `m` từ 12 xuống.
+
+```mermaid
+flowchart TD
+    A["n = 4681"] --> M12["m = 12 ... 5:<br/>chặt nhị phân k, không có k nào cho tổng đúng bằng n"]
+    M12 --> M4["m = 4: k trong [2, floor(4681^(1/4)) + 1] = [2, 9]"]
+    M4 --> B1["k = 5: 1+5+25+125+625 = 781 < n, tăng k"]
+    B1 --> B2["k = 7: tổng 2801 < n, tăng k"]
+    B2 --> B3["k = 8: 1+8+64+512+4096 = 4681 = n"]
+    B3 --> R(["Trả về '8'"])
+```
+
+Khung tổng quát của thuật toán:
+
+```mermaid
+flowchart TD
+    S["m = bit_length(n) - 1"] --> Q{"m ≥ 2?"}
+    Q -- "Không" --> F(["Trả về n - 1"])
+    Q -- "Có" --> BS["Chặt nhị phân k trong [2, n^(1/m) + 1]"]
+    BS --> C{"Tổng 1 + k + ... + k^m so với n"}
+    C -- "Bằng" --> OK(["Trả về k"])
+    C -- "Nhỏ hơn" --> UP["lo = k + 1"] --> BS
+    C -- "Lớn hơn" --> DN["hi = k - 1"] --> BS
+    BS -- "hết khoảng" --> NX["m -= 1"] --> Q
+```
+
+### Các bước giải
+
+1. Đổi `n` sang số nguyên 64 bit (hoặc `BigInt`).
+2. Với `m` từ `bit_length(n) - 1` giảm về 2: chặt nhị phân `k` trong `[2, floor(n^(1/m)) + 1]`.
+3. Mỗi bước, cộng dồn `1 + k + ... + kᵐ`, dừng sớm nếu vượt `n`; nếu bằng `n` thì trả về `k`.
+4. Không `m` nào thành công: trả về `n - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log³ n): khoảng 60 giá trị `m`, mỗi lần chặt nhị phân O(log n) bước, mỗi bước cộng tối đa 60 số hạng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi bài toán có hai ẩn, hãy **liệt kê ẩn có miền nhỏ** và tìm ẩn còn lại bằng chặt nhị phân.
+- Thứ tự liệt kê có thể biến "tìm nhỏ nhất" thành "dừng ở nghiệm đầu tiên".
+- Dùng số thực chỉ để **ước lượng cận**, còn phép kiểm tra cuối cùng phải bằng số nguyên chính xác.
+- Cộng dồn có điểm dừng sớm là cách tự nhiên để tránh tràn số.
+
+### Bài nâng cao gợi ý
+
+- [69. Sqrt(x)](#p0069): chặt nhị phân căn bậc hai, nền tảng cho việc tìm `k` ở đây.
+- [372. Super Pow](05-toan-va-bit.md#p0372): lũy thừa lớn với số học modulo, luyện tư duy về số rất lớn.
+- [410. Split Array Largest Sum](#p0410): chặt nhị phân trên đáp án với hàm kiểm tra đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [69. Sqrt(x)](#p0069) (Binary Search, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
+- [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
+- [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
+- [441. Arranging Coins](#p0441) (Binary Search, Math)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Binary Search, Math)

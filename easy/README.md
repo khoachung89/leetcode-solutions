@@ -1,6 +1,6 @@
 # Easy problems
 
-73 solved. Back to the [main index](../README.md).
+94 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -77,3 +77,24 @@
 | 387 | [First Unique Character in a String](0387-first-unique-character-in-a-string/solution.md) | Easy | Hash Table, String, Queue, Counting | Two passes with a letter count |
 | 389 | [Find the Difference](0389-find-the-difference/solution.md) | Easy | Hash Table, String, Bit Manipulation, Sorting | XOR of all character codes |
 | 392 | [Is Subsequence](0392-is-subsequence/solution.md) | Easy | Two Pointers, String, Dynamic Programming | Greedy two pointers |
+| 401 | [Binary Watch](0401-binary-watch/solution.md) | Easy | Backtracking, Bit Manipulation | Enumerate all times and count set bits |
+| 404 | [Sum of Left Leaves](0404-sum-of-left-leaves/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS carrying an is-left-child flag |
+| 405 | [Convert a Number to Hexadecimal](0405-convert-a-number-to-hexadecimal/solution.md) | Easy | Math, String, Bit Manipulation | Read 4 bits at a time from the unsigned 32-bit value |
+| 409 | [Longest Palindrome](0409-longest-palindrome/solution.md) | Easy | Hash Table, String, Greedy | Count letters, use all pairs plus one center |
+| 412 | [Fizz Buzz](0412-fizz-buzz/solution.md) | Easy | Math, String, Simulation | Simulation by concatenating labels |
+| 414 | [Third Maximum Number](0414-third-maximum-number/solution.md) | Easy | Array, Sorting | One pass keeping the top three distinct values |
+| 415 | [Add Strings](0415-add-strings/solution.md) | Easy | Math, String, Simulation | Digit-by-digit addition with carry |
+| 434 | [Number of Segments in a String](0434-number-of-segments-in-a-string/solution.md) | Easy | String | Count positions where a segment starts |
+| 441 | [Arranging Coins](0441-arranging-coins/solution.md) | Easy | Math, Binary Search | Binary search on the number of full rows |
+| 448 | [Find All Numbers Disappeared in an Array](0448-find-all-numbers-disappeared-in-an-array/solution.md) | Easy | Array, Hash Table | In-place sign marking |
+| 455 | [Assign Cookies](0455-assign-cookies/solution.md) | Easy | Array, Two Pointers, Greedy, Sorting, Quicksort | Greedy two pointers after sorting |
+| 459 | [Repeated Substring Pattern](0459-repeated-substring-pattern/solution.md) | Easy | String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm | KMP prefix function |
+| 461 | [Hamming Distance](0461-hamming-distance/solution.md) | Easy | Bit Manipulation | XOR and bit count |
+| 463 | [Island Perimeter](0463-island-perimeter/solution.md) | Easy | Array, Depth-First Search, Breadth-First Search, Matrix | Count land cells and shared edges |
+| 476 | [Number Complement](0476-number-complement/solution.md) | Easy | Bit Manipulation | XOR with an all-ones mask of the same width |
+| 482 | [License Key Formatting](0482-license-key-formatting/solution.md) | Easy | String | Strip dashes, then group from the right |
+| 485 | [Max Consecutive Ones](0485-max-consecutive-ones/solution.md) | Easy | Array | Single pass counting the current run |
+| 492 | [Construct the Rectangle](0492-construct-the-rectangle/solution.md) | Easy | Math | Scan widths down from the square root |
+| 495 | [Teemo Attacking](0495-teemo-attacking/solution.md) | Easy | Array, Simulation | Add the non-overlapping part of each interval |
+| 496 | [Next Greater Element I](0496-next-greater-element-i/solution.md) | Easy | Array, Hash Table, Stack, Monotonic Stack | Monotonic stack plus hash map |
+| 500 | [Keyboard Row](0500-keyboard-row/solution.md) | Easy | Array, Hash Table, String | Map each letter to its keyboard row |

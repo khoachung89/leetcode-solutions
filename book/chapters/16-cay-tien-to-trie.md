@@ -38,6 +38,9 @@ flowchart TD
 | 211 | [Design Add and Search Words Data Structure](#p0211) | Trung bình | Trie with depth-first search branching on wildcards |
 | 212 | [Word Search II](#p0212) | Khó | Trie-guided backtracking with branch pruning |
 | 386 | [Lexicographical Numbers](#p0386) | Trung bình | Iterative pre-order walk of the implicit digit trie |
+| 421 | [Maximum XOR of Two Numbers in an Array](#p0421) | Trung bình | Greedy bit by bit with a hash set of prefixes |
+| 440 | [K-th Smallest in Lexicographical Order](#p0440) | Khó | Walk an implicit denary trie, skipping whole subtrees by size |
+| 472 | [Concatenated Words](#p0472) | Khó | Sort by length, then word-break DP against shorter words |
 
 ---
 
@@ -208,10 +211,10 @@ flowchart TD
 
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, String, Trie)
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Depth-First Search, Design, String)
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Depth-First Search, Design, String)
+- [472. Concatenated Words](#p0472) (Depth-First Search, String, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (String, Trie)
 - [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search, String)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (String, Trie)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (String, Trie)
 
 ---
 
@@ -296,7 +299,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [211. Design Add and Search Words Data Structure](#p0211): trie kết hợp tìm kiếm với ký tự đại diện, cùng tư duy "đi xuống trie theo từng bước".
-- [472. Concatenated Words](https://leetcode.com/problems/concatenated-words/): dùng trie hoặc tập hợp để tách một từ thành các từ khác trong danh sách.
+- [472. Concatenated Words](#p0472): dùng trie hoặc tập hợp để tách một từ thành các từ khác trong danh sách.
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336): trie trên chuỗi đảo ngược để ghép cặp nhanh.
 
 ### Bài liên quan (cùng tag)
@@ -384,15 +387,279 @@ Ví dụ tại `cur = 13` với `n = 13`: `130 > 13`, và `14 > 13` nên leo lê
 
 ### Bài nâng cao gợi ý
 
-- [440. K-th Smallest in Lexicographical Order](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/): cùng cây nhưng `n` tới 10⁹, phải đếm kích thước cây con để nhảy cóc.
+- [440. K-th Smallest in Lexicographical Order](#p0440): cùng cây nhưng `n` tới 10⁹, phải đếm kích thước cây con để nhảy cóc.
 - [208. Implement Trie (Prefix Tree)](#p0208): dựng trie thật, nền tảng cho tư duy cây tiền tố.
 - [144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144): duyệt tiền thứ tự bằng vòng lặp trên cây nhị phân.
 
 ### Bài liên quan (cùng tag)
 
 - [211. Design Add and Search Words Data Structure](#p0211) (Depth-First Search, Trie)
+- [472. Concatenated Words](#p0472) (Depth-First Search, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Trie)
 - [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Depth-First Search)
 - [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Depth-First Search)
-- [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Depth-First Search)
+
+---
+
+## <a id="p0421"></a>421. Maximum XOR of Two Numbers in an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0421-maximum-xor-of-two-numbers-in-an-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên không âm, chọn hai phần tử (có thể trùng nhau) sao cho phép XOR của chúng lớn nhất, và trả về giá trị XOR đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp, O(n²). Với n lên tới 2·10⁵ thì quá chậm.
+- **Quan sát then chốt:** bit cao giá trị hơn tất cả các bit thấp cộng lại (`2^k > 2^(k-1) + ... + 1`). Vậy ta có thể **quyết định đáp án từng bit, từ cao xuống thấp**: ở mỗi bit, nếu có cách đặt bit đó bằng 1 (giữ nguyên các bit cao đã chọn) thì chắc chắn nên đặt.
+- **Câu hỏi đúng ở mỗi bước:** đã biết tiền tố đáp án `best`, liệu có hai số mà phần bit cao của chúng XOR ra `candidate = best | (1 << bit)`? Ta chỉ cần nhìn **tiền tố** của các số (che bằng `mask`).
+- Tính chất của XOR: `a ^ b = c` tương đương `b = a ^ c`. Đây chính là mẫu "phần bù" của [1. Two Sum](01-mang-va-bang-bam.md#p0001), chỉ khác là phép cộng được thay bằng XOR. Bỏ hết tiền tố vào một tập hợp băm, rồi với mỗi tiền tố `p` hỏi `p ^ candidate` có trong tập không.
+- Cách khác cùng độ phức tạp: dựng **trie nhị phân** 31 tầng; với mỗi số, đi xuống trie và ưu tiên nhánh có bit ngược lại. Hai cách là hai mặt của cùng một ý: tham lam theo bit.
+
+### Kiến thức cần có trước
+
+- Phép XOR và các tính chất: `a ^ a = 0`, `a ^ b = c ⇔ b = a ^ c`; xem [136. Single Number](05-toan-va-bit.md#p0136).
+- Mẫu tra phần bù bằng bảng băm ở [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+- Trie (cây tiền tố) nếu muốn làm theo cách thứ hai.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 10, 5, 25, 2, 8]`, đáp án 28 = `11100`. Theo dõi 5 bit thấp (các bit cao hơn đều 0 nên không đặt được):
+
+```mermaid
+flowchart TD
+    B4["bit 4: thử best = 10000<br/>tiền tố 5 bit đầu có 25 = 1xxxx và 3 = 0xxxx<br/>được → best = 10000"] --> B3["bit 3: thử 11000<br/>tiền tố 11xxx và 00xxx: 25 và 5<br/>được → best = 11000"]
+    B3 --> B2["bit 2: thử 11100<br/>110xx (25) và 001xx (5)<br/>được → best = 11100"]
+    B2 --> B1["bit 1: thử 11110<br/>không có cặp nào<br/>giữ 11100"]
+    B1 --> B0["bit 0: thử 11101<br/>không có cặp nào<br/>giữ 11100"]
+    B0 --> R(["Đáp án 28"])
+```
+
+Tại mỗi bit, kiểm tra chỉ là một lượt tra bảng băm:
+
+```mermaid
+flowchart LR
+    M["mask thêm bit hiện tại"] --> P["prefixes = tập các x AND mask"]
+    P --> C["candidate = best OR bit"]
+    C --> Q{"Có p mà<br/>p XOR candidate<br/>thuộc prefixes?"}
+    Q -- "Có" --> Y["best = candidate"]
+    Q -- "Không" --> N["giữ best"]
+```
+
+### Các bước giải
+
+1. `best = 0`, `mask = 0`.
+2. Với `bit` từ 30 về 0: thêm bit vào `mask`; gom `x & mask` của mọi `x` vào tập `prefixes`.
+3. `candidate = best | (1 << bit)`; nếu tồn tại `p` trong tập mà `p ^ candidate` cũng trong tập, gán `best = candidate`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(31 · n), mỗi bit một lượt qua mảng.
+- **Bộ nhớ:** O(n) cho tập tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **Tham lam theo bit từ cao xuống thấp** là vũ khí chuẩn cho mọi bài "tối đa hóa XOR / AND / OR".
+- `a ^ b = c ⇔ b = a ^ c`: XOR tự nghịch đảo nên mẫu "phần bù" dùng được nguyên xi.
+- Trie nhị phân là cách tổng quát hơn khi có thêm ràng buộc (giới hạn giá trị, truy vấn trực tuyến).
+- Bẫy: trong JavaScript, toán tử bit làm việc trên số 32 bit có dấu; ở đây giá trị dưới 2³¹ nên an toàn, nhưng `1 << 31` sẽ ra số âm.
+
+### Bài nâng cao gợi ý
+
+- [1707. Maximum XOR With an Element From Array](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/): thêm giới hạn cho phần tử được chọn, cần trie kết hợp sắp xếp truy vấn ngoại tuyến.
+- [1803. Count Pairs With XOR in a Range](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/): đếm cặp có XOR trong một khoảng, đếm trên trie nhị phân.
+- [208. Implement Trie (Prefix Tree)](#p0208): nền tảng cài đặt trie trước khi làm trie nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, Trie)
+- [491. Non-decreasing Subsequences](09-quay-lui.md#p0491) (Array, Bit Manipulation, Hash Table)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+
+---
+
+## <a id="p0440"></a>440. K-th Smallest in Lexicographical Order
+
+**Độ khó:** Khó · **Tag:** Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) · [Lời giải 4 ngôn ngữ](../../hard/0440-k-th-smallest-in-lexicographical-order/)
+
+### Bài toán hỏi gì
+
+Viết các số từ 1 đến `n` dưới dạng chuỗi, sắp theo thứ tự từ điển, rồi trả về số đứng ở vị trí thứ `k`. `n` có thể lên tới 10⁹ nên không thể liệt kê ra.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh toàn bộ dãy theo thứ tự từ điển (như [386. Lexicographical Numbers](#p0386)) rồi lấy phần tử thứ `k`. O(n) thời gian, với n = 10⁹ là quá chậm.
+- **Mô hình hóa:** thứ tự từ điển chính là **duyệt tiền thứ tự** (preorder) một cây 10 nhánh ngầm: gốc có các con 1..9, mỗi số `x` có các con `10x .. 10x + 9` (chỉ những số ≤ n). Ta cần nút thứ `k` trong phép duyệt đó.
+- **Câu hỏi đúng:** ta không cần đi qua từng nút nếu biết **cây con dưới `x` có bao nhiêu nút**. Nếu cả cây con ấy nằm trọn trước vị trí `k`, ta **nhảy qua** nó sang anh em kế tiếp `x + 1`; nếu không, đáp án nằm bên trong, ta **đi xuống** con đầu tiên `10x`.
+- **Đếm kích thước cây con mà không dựng cây:** các số có tiền tố `x` nằm theo từng tầng trong các khoảng `[x, x]`, `[10x, 10x + 9]`, `[100x, 100x + 99]`, ... mỗi khoảng bị cắt bởi `n`. Cộng độ dài các khoảng, tối đa khoảng 10 tầng.
+- Đây là ý tưởng "đếm để nhảy" giống [60. Permutation Sequence](05-toan-va-bit.md#p0060): biết mỗi nhánh có bao nhiêu phần tử thì chọn nhánh đúng mà không liệt kê.
+
+### Kiến thức cần có trước
+
+- Trie và thứ tự duyệt tiền thứ tự.
+- Thứ tự từ điển trên số: [386. Lexicographical Numbers](#p0386).
+- Ý tưởng tìm phần tử thứ k bằng cách đếm kích thước nhánh, như ở [60. Permutation Sequence](05-toan-va-bit.md#p0060).
+
+### Ý tưởng và sơ đồ
+
+Một phần cây ngầm với `n = 13`; duyệt tiền thứ tự cho `1, 10, 11, 12, 13, 2, 3, ..., 9`:
+
+```mermaid
+flowchart TD
+    R(["gốc"]) --> A1["1"]
+    R --> A2["2"]
+    R --> A3["3 ... 9"]
+    A1 --> B10["10"]
+    A1 --> B11["11"]
+    A1 --> B12["12"]
+    A1 --> B13["13"]
+```
+
+Tìm `k = 6` với `n = 13`:
+
+```mermaid
+flowchart LR
+    S["cur = 1, k = 5 còn lại"] --> A["cây con của 1 có 5 nút<br/>5 ≤ 5: nhảy qua<br/>k = 0, cur = 2"]
+    A --> R(["k = 0: đáp án 2"])
+```
+
+Tìm `k = 2` với `n = 13`: cây con của 1 có 5 nút, lớn hơn `k = 1` còn lại, nên đi xuống `cur = 10`, `k = 0`, đáp án 10.
+
+Cách đếm kích thước cây con của `prefix`:
+
+```mermaid
+flowchart TD
+    I["first = last = prefix, count = 0"] --> Q{"first ≤ n?"}
+    Q -- "Có" --> A["count += min(n, last) − first + 1"]
+    A --> B["first = first·10<br/>last = last·10 + 9"]
+    B --> Q
+    Q -- "Không" --> R(["trả về count"])
+```
+
+### Các bước giải
+
+1. `cur = 1`, `k = k − 1` (đang đứng ở số đầu tiên).
+2. Khi `k > 0`: tính `size` = số nút trong cây con của `cur`.
+3. Nếu `size ≤ k`: `k −= size`, `cur += 1` (sang anh em).
+4. Ngược lại: `k −= 1`, `cur *= 10` (xuống con đầu).
+5. Trả về `cur`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log² n): mỗi tầng ta đi ngang tối đa khoảng 10 bước, có khoảng log n tầng, mỗi lần đếm mất O(log n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Thứ tự từ điển = duyệt tiền thứ tự trên **trie ngầm**; không phải lúc nào cũng cần dựng trie thật.
+- Mẫu **"đếm kích thước nhánh để nhảy"** giải các bài "phần tử thứ k" trong không gian khổng lồ.
+- Bẫy tràn số: `last·10 + 9` có thể vượt 32 bit khi gần 10⁹; C# dùng `long`.
+- Bẫy lệch một: nhớ trừ `k` đi 1 ngay từ đầu và khi bước xuống một tầng.
+
+### Bài nâng cao gợi ý
+
+- [386. Lexicographical Numbers](#p0386): liệt kê toàn bộ dãy, nền tảng để hiểu cây ngầm.
+- [60. Permutation Sequence](05-toan-va-bit.md#p0060): tìm hoán vị thứ k bằng cách đếm số hoán vị trong mỗi nhánh.
+- [208. Implement Trie (Prefix Tree)](#p0208): cài đặt trie tường minh.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Trie)
+- [208. Implement Trie (Prefix Tree)](#p0208) (Trie)
+- [211. Design Add and Search Words Data Structure](#p0211) (Trie)
+- [212. Word Search II](#p0212) (Trie)
+
+---
+
+## <a id="p0472"></a>472. Concatenated Words
+
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Depth-First Search, Trie, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/concatenated-words/) · [Lời giải 4 ngôn ngữ](../../hard/0472-concatenated-words/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách từ khác nhau, trả về (theo thứ tự bất kỳ) mọi từ có thể viết thành **hai từ khác trở lên** trong danh sách ghép liền nhau; một từ được phép dùng nhiều lần.
+
+### Cách nghĩ
+
+- **Với một từ**, câu hỏi "có cắt được thành các từ trong từ điển không?" chính là bài [139. Word Break](10-quy-hoach-dong.md#p0139) (Word Break): DP trên tiền tố, `ok[i]` đúng nếu `i` ký tự đầu cắt được.
+- **Ngây thơ:** với mỗi từ, chạy Word Break với từ điển là **mọi từ khác**. Phải loại chính nó khỏi từ điển và còn phải bảo đảm phép cắt dùng ít nhất hai mảnh, khá rườm rà.
+- **Nhận xét mấu chốt:** mỗi mảnh của một từ ghép đều **ngắn hơn hẳn** chính từ đó (vì mảnh không rỗng và có ít nhất hai mảnh). Vậy nếu xử lý các từ **từ ngắn tới dài** và chỉ dùng các từ đã gặp làm từ điển, thì:
+  - từ điển không chứa chính từ đang xét,
+  - mọi phép cắt thành công tự động dùng từ hai mảnh trở lên,
+  - và từ điển đã có đủ mọi mảnh có thể dùng.
+- Sắp xếp theo độ dài là một bước nhỏ nhưng nó biến bài "khó" thành Word Break thuần túy. Đây là mẫu **chọn thứ tự xử lý để các phụ thuộc đã sẵn sàng**.
+
+### Kiến thức cần có trước
+
+- DP Word Break: [139. Word Break](10-quy-hoach-dong.md#p0139).
+- Tập hợp băm để tra chuỗi con nhanh.
+- Sắp xếp theo khóa (độ dài).
+
+### Ý tưởng và sơ đồ
+
+Thứ tự xử lý với `["cat", "dog", "cats", "catsdogcats"]`:
+
+```mermaid
+flowchart LR
+    A["cat<br/>từ điển rỗng: không"] --> B["dog<br/>từ điển {cat}: không"]
+    B --> C["cats<br/>từ điển {cat, dog}: không"]
+    C --> D["catsdogcats<br/>từ điển {cat, dog, cats}: có"]
+```
+
+Bảng `ok` cho từ `"catsdogcats"` với từ điển `{cat, dog, cats}`:
+
+```mermaid
+flowchart LR
+    O0["ok[0] = đúng"] -- "'cat'" --> O3["ok[3] = đúng"]
+    O0 -- "'cats'" --> O4["ok[4] = đúng"]
+    O4 -- "'dog'" --> O7["ok[7] = đúng"]
+    O7 -- "'cat'" --> O10["ok[10] = đúng"]
+    O7 -- "'cats'" --> O11(["ok[11] = đúng: từ ghép"])
+```
+
+Mỗi mũi tên là một bước "từ điểm cắt `j` hợp lệ, đoạn `word[j..i)` nằm trong từ điển, nên `ok[i]` đúng". Nhánh từ `ok[3]` không đi tiếp được vì `"sdog..."` không bắt đầu bằng từ nào.
+
+### Các bước giải
+
+1. Sắp xếp các từ theo độ dài tăng dần.
+2. `known` là tập rỗng. Với mỗi từ theo thứ tự:
+   - `ok[0] = true`; với mỗi `i` từ 1 tới độ dài, `ok[i]` đúng nếu có `j < i` mà `ok[j]` đúng và `word[j..i)` thuộc `known`.
+   - Nếu `ok[len]` đúng thì thêm từ vào kết quả.
+   - Thêm từ vào `known`.
+3. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) để sắp xếp, cộng O(L³) cho mỗi từ độ dài L (L² cặp `(j, i)`, mỗi lần tạo và băm chuỗi con dài tới L). Với L ≤ 30 thì rất nhỏ.
+- **Bộ nhớ:** O(tổng độ dài) cho tập từ, O(L) cho mảng `ok`.
+
+### Sau bài này bạn nên biết
+
+- **Chọn thứ tự xử lý khéo** (ngắn trước, dài sau) có thể xóa bỏ các điều kiện phụ như "không dùng chính nó" và "ít nhất hai mảnh".
+- Word Break là khuôn DP trên tiền tố dùng lại được cho nhiều bài cắt chuỗi.
+- Có thể tối ưu bằng **trie** để duyệt các mảnh bắt đầu tại `j` mà không phải tạo chuỗi con, hữu ích khi từ dài.
+- Đề cũ có thể chứa từ rỗng: luôn bỏ qua từ rỗng, nếu không mọi thứ đều "ghép" được từ nó.
+
+### Bài nâng cao gợi ý
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139): Word Break gốc, nền tảng của bài này.
+- [140. Word Break II](10-quy-hoach-dong.md#p0140): liệt kê mọi cách cắt, cần quay lui kèm ghi nhớ.
+- [208. Implement Trie (Prefix Tree)](#p0208): cấu trúc dùng để tăng tốc việc tìm các mảnh khả dĩ.
+- [212. Word Search II](#p0212): dùng trie để tìm nhiều từ cùng lúc trên lưới.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String, Trie)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Depth-First Search, Sorting, String)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, String)

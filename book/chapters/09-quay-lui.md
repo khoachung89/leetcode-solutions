@@ -62,6 +62,8 @@ flowchart TD
 | 216 | [Combination Sum III](#p0216) | Trung bình | Backtracking over increasing digits with sum pruning |
 | 282 | [Expression Add Operators](#p0282) | Khó | Backtracking that tracks the running value and the last term |
 | 301 | [Remove Invalid Parentheses](#p0301) | Khó | Count the required removals, then backtrack keep/drop with a set |
+| 473 | [Matchsticks to Square](#p0473) | Trung bình | Backtracking into four sides, longest sticks first, skipping equal sides |
+| 491 | [Non-decreasing Subsequences](#p0491) | Trung bình | Backtracking with a per-level used set |
 
 ---
 
@@ -137,7 +139,7 @@ flowchart LR
 
 - [22. Generate Parentheses](#p0022): vẫn chọn một ký tự cho mỗi vị trí, nhưng có ràng buộc hợp lệ để cắt tỉa.
 - [784. Letter Case Permutation](https://leetcode.com/problems/letter-case-permutation/): mỗi chữ cái có hai lựa chọn hoa/thường, cùng khuôn tích Descartes.
-- [401. Binary Watch](https://leetcode.com/problems/binary-watch/): liệt kê có ràng buộc trên số bit bật, giải được bằng quay lui hoặc duyệt.
+- [401. Binary Watch](05-toan-va-bit.md#p0401): liệt kê có ràng buộc trên số bit bật, giải được bằng quay lui hoặc duyệt.
 - [39. Combination Sum](#p0039): chuyển từ "mỗi vị trí một nhóm cố định" sang tổ hợp có tổng đích.
 
 ### Bài liên quan (cùng tag)
@@ -663,7 +665,7 @@ flowchart LR
 
 - [31. Next Permutation](02-hai-con-tro.md#p0031): thuật toán hoán vị kế tiếp tự nhiên bỏ qua trùng lặp, cho một cách khác liệt kê hoán vị phân biệt.
 - [1079. Letter Tile Possibilities](https://leetcode.com/problems/letter-tile-possibilities/): đếm mọi dãy khác rỗng tạo từ các ô chữ có trùng, dùng bảng đếm tần suất.
-- [491. Non-decreasing Subsequences](https://leetcode.com/problems/non-decreasing-subsequences/): khử trùng ở từng tầng khi không được sắp xếp input.
+- [491. Non-decreasing Subsequences](#p0491): khử trùng ở từng tầng khi không được sắp xếp input.
 
 ### Bài liên quan (cùng tag)
 
@@ -837,7 +839,7 @@ Phép `and full` sau khi dịch trái loại bỏ các tấn công đã "trượ
 - [51. N-Queens](#p0051): bản liệt kê đầy đủ bàn cờ.
 - [37. Sudoku Solver](#p0037): dùng bitmask theo hàng, cột, khối để tìm chữ số hợp lệ cho Sudoku.
 - [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): quay lui trên bitmask các phần tử đã dùng, có thể ghi nhớ trạng thái.
-- [473. Matchsticks to Square](https://leetcode.com/problems/matchsticks-to-square/): cùng họ bài phân hoạch, luyện cắt tỉa và bitmask.
+- [473. Matchsticks to Square](#p0473): cùng họ bài phân hoạch, luyện cắt tỉa và bitmask.
 
 ### Bài liên quan (cùng tag)
 
@@ -1017,11 +1019,11 @@ Lưu ý khi tự viết: lấy kích thước `result` **trước** khi thêm (h
 ### Bài liên quan (cùng tag)
 
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
+- [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking)
 - [39. Combination Sum](#p0039) (Array, Backtracking)
 - [40. Combination Sum II](#p0040) (Array, Backtracking)
-- [46. Permutations](#p0046) (Array, Backtracking)
-- [47. Permutations II](#p0047) (Array, Backtracking)
 
 ---
 
@@ -1180,16 +1182,16 @@ flowchart LR
 
 - [40. Combination Sum II](#p0040): cùng mẫu khử trùng, thêm điều kiện tổng bằng đích.
 - [47. Permutations II](#p0047): khử trùng cho hoán vị, nơi không có `start` mà dùng mảng `used`.
-- [491. Non-decreasing Subsequences](https://leetcode.com/problems/non-decreasing-subsequences/): không được sắp xếp input, phải khử trùng mỗi tầng bằng một tập băm cục bộ.
+- [491. Non-decreasing Subsequences](#p0491): không được sắp xếp input, phải khử trùng mỗi tầng bằng một tập băm cục bộ.
 
 ### Bài liên quan (cùng tag)
 
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
+- [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking)
 - [39. Combination Sum](#p0039) (Array, Backtracking)
 - [40. Combination Sum II](#p0040) (Array, Backtracking)
-- [46. Permutations](#p0046) (Array, Backtracking)
-- [47. Permutations II](#p0047) (Array, Backtracking)
 
 ---
 
@@ -1265,7 +1267,7 @@ flowchart LR
 - [131. Palindrome Partitioning](#p0131): cùng khuôn "chọn vị trí cắt tiếp theo", điều kiện mỗi phần là palindrome.
 - [306. Additive Number](04-xu-ly-chuoi.md#p0306): chọn độ dài hai số đầu, phần còn lại bị xác định, kiểm tra luật số 0 đứng đầu.
 - [842. Split Array into Fibonacci Sequence](https://leetcode.com/problems/split-array-into-fibonacci-sequence/): cắt chuỗi thành dãy Fibonacci, quay lui với cắt tỉa theo giá trị.
-- [468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/): chỉ kiểm tra tính hợp lệ, nhưng phủ cả IPv6, luyện kỹ các điều kiện biên.
+- [468. Validate IP Address](04-xu-ly-chuoi.md#p0468): chỉ kiểm tra tính hợp lệ, nhưng phủ cả IPv6, luyện kỹ các điều kiện biên.
 
 ### Bài liên quan (cùng tag)
 
@@ -1535,7 +1537,7 @@ Ví dụ `1+2*3`: sau `1+2` có `value = 3`, `last = 2`. Gặp `*3`: bỏ `2` ra
 
 - [227. Basic Calculator II](07-ngan-xep.md#p0227): tính biểu thức có `+ - * /` bằng đúng ý tưởng giữ hạng tử cuối.
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241): cũng liệt kê mọi kết quả của biểu thức, nhưng chia để trị theo vị trí toán tử.
-- [494. Target Sum](https://leetcode.com/problems/target-sum/): gán dấu `+`/`-` cho từng số để đạt đích; từ quay lui chuyển sang quy hoạch động.
+- [494. Target Sum](10-quy-hoach-dong.md#p0494): gán dấu `+`/`-` cho từng số để đạt đích; từ quay lui chuyển sang quy hoạch động.
 - [224. Basic Calculator](07-ngan-xep.md#p0224): thêm dấu ngoặc, cần ngăn xếp để lưu trạng thái.
 
 ### Bài liên quan (cùng tag)
@@ -1644,3 +1646,179 @@ Với ví dụ trên, ta phải bỏ đúng một trong ba dấu `)` ở vị tr
 - [79. Word Search](#p0079) (Backtracking, String)
 - [93. Restore IP Addresses](#p0093) (Backtracking, String)
 - [127. Word Ladder](14-do-thi-bfs-dfs.md#p0127) (Breadth-First Search, String)
+
+---
+
+## <a id="p0473"></a>473. Matchsticks to Square
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/matchsticks-to-square/) · [Lời giải 4 ngôn ngữ](../../medium/0473-matchsticks-to-square/)
+
+### Bài toán hỏi gì
+
+Cho độ dài các que diêm. Hỏi có thể dùng **tất cả** các que (không bẻ, mỗi que dùng đúng một lần) để xếp thành bốn cạnh của một hình vuông hay không.
+
+### Cách nghĩ
+
+- **Đổi bài toán:** mỗi cạnh phải dài đúng `tổng / 4`. Vậy câu hỏi là: có chia được các que thành **4 nhóm cùng tổng** `side` không?
+- **Loại nhanh:** nếu tổng không chia hết cho 4, có ít hơn 4 que, hoặc một que dài hơn `side`, thì trả lời "không" ngay.
+- **Ngây thơ:** thử gán mỗi que vào một trong 4 cạnh: 4¹⁵ ≈ 10⁹ cách. Quá nhiều nếu không cắt tỉa.
+- **Cắt tỉa là trái tim của lời giải quay lui này:**
+  1. **Que dài đặt trước.** Que dài có ít chỗ hợp lệ, nên nhánh sai bị phát hiện ngay gần gốc cây, cắt được cả cây con lớn bên dưới.
+  2. **Không cạnh nào vượt `side`.**
+  3. **Đối xứng:** nếu hai cạnh đang dài bằng nhau, đặt que vào cạnh nào cũng cho ra tình huống giống hệt. Chỉ thử cạnh đầu tiên trong nhóm bằng nhau. Đặc biệt, que đầu tiên chỉ được thử ở một cạnh rỗng thay vì bốn.
+- Khi đặt xong mọi que mà không cạnh nào vượt `side`, bốn cạnh **tự động** bằng `side`, vì tổng của chúng bằng `4 · side`. Không cần kiểm tra lại ở cuối.
+- Có một hướng khác là bitmask DP trên tập que đã dùng (O(2ⁿ · n)), cũng hợp với n ≤ 15. Quay lui có cắt tỉa thường nhanh hơn trong thực tế và dễ giải thích hơn.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking): thử, đệ quy, hoàn tác.
+- Bài chia tập thành hai phần bằng nhau [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416) để hiểu dạng "chia nhóm cùng tổng".
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi que `i`:
+
+```mermaid
+flowchart TD
+    S["place(i)"] --> D{"Đã đặt hết que?"}
+    D -- "Có" --> OK(["Thành công"])
+    D -- "Chưa" --> L["Thử cạnh s = 0..3"]
+    L --> O{"sides[s] + que[i] > side?"}
+    O -- "Có" --> NX["Bỏ qua, thử cạnh kế"]
+    O -- "Không" --> E{"Có cạnh t < s<br/>dài bằng sides[s]?"}
+    E -- "Có" --> NX
+    E -- "Không" --> P["Đặt que vào cạnh s<br/>gọi place(i + 1)"]
+    P -- "Thành công" --> OK
+    P -- "Thất bại" --> U["Gỡ que ra"] --> NX
+    NX --> L
+    L -- "Hết cạnh" --> F(["Thất bại"])
+```
+
+Ví dụ `[1, 1, 2, 2, 2]`, tổng 8, `side = 2`. Sắp giảm dần: `[2, 2, 2, 1, 1]`:
+
+```mermaid
+flowchart LR
+    A["Que 2 → cạnh 0<br/>[2,0,0,0]"] --> B["Que 2 → cạnh 1<br/>(cạnh 0 đầy)<br/>[2,2,0,0]"]
+    B --> C["Que 2 → cạnh 2<br/>[2,2,2,0]"]
+    C --> D["Que 1 → cạnh 3<br/>[2,2,2,1]"]
+    D --> E(["Que 1 → cạnh 3<br/>[2,2,2,2]"])
+```
+
+Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lượt vào bốn cạnh rỗng, mà chỉ thử một lần.
+
+### Các bước giải
+
+1. Tính tổng; nếu không chia hết cho 4 hoặc ít hơn 4 que thì trả về `false`. `side = tổng / 4`.
+2. Sắp xếp giảm dần; nếu que dài nhất > `side` thì trả về `false`.
+3. Quay lui `place(i)` với mảng `sides[4]`, áp dụng hai luật cắt tỉa ở trên.
+4. Trả về `place(0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(4ⁿ) trong trường hợp xấu nhất, nhưng cắt tỉa làm thực tế nhỏ hơn rất nhiều với n ≤ 15.
+- **Bộ nhớ:** O(n) cho độ sâu đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Quay lui nhanh hay chậm phụ thuộc gần như hoàn toàn vào **cắt tỉa**: thứ tự thử (lớn trước) và loại các nhánh **đối xứng**.
+- Kiểm tra điều kiện cần (chia hết, que dài nhất) trước khi tìm kiếm.
+- Trong C#, tổng các que có thể gần 1.5 · 10⁹; dùng `long` để chắc chắn không tràn khi cộng.
+- Mẫu này tổng quát hóa thành "chia thành k nhóm cùng tổng".
+
+### Bài nâng cao gợi ý
+
+- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): tổng quát từ 4 cạnh lên k nhóm, cùng kỹ thuật cắt tỉa hoặc bitmask DP.
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): hai nhóm cùng tổng, giải bằng DP balo vì giá trị nhỏ.
+- [1723. Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/): chia việc cho k người để tối thiểu hóa tải lớn nhất, quay lui với cắt tỉa tương tự.
+- [2305. Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/): phiên bản nhỏ hơn của bài trên, tốt để luyện tập.
+
+### Bài liên quan (cùng tag)
+
+- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming)
+- [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
+- [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
+- [494. Target Sum](10-quy-hoach-dong.md#p0494) (Array, Backtracking, Dynamic Programming)
+
+---
+
+## <a id="p0491"></a>491. Non-decreasing Subsequences
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/non-decreasing-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/0491-non-decreasing-subsequences/)
+
+### Bài toán hỏi gì
+
+Liệt kê mọi dãy con (giữ nguyên thứ tự, không cần liền nhau) **khác nhau** của mảng có ít nhất hai phần tử và không bao giờ giảm. Thứ tự kết quả tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh cả 2ⁿ dãy con, lọc dãy không giảm, rồi bỏ trùng bằng tập băm chứa tuple. Đúng, nhưng sinh rất nhiều bản trùng rồi mới bỏ.
+- **Quay lui tự nhiên:** xây dãy từng phần tử; ở mỗi bước chọn phần tử tiếp theo trong các vị trí phía sau, miễn là không nhỏ hơn phần tử cuối của dãy đang xây. Mỗi nút của cây quay lui (có ≥ 2 phần tử) là một đáp án.
+- **Trùng lặp đến từ đâu?** Khi ở cùng một nút, ta chọn **cùng một giá trị** cho cùng một vị trí của dãy từ hai chỉ số khác nhau. Ví dụ `[4, 7, 7]`: từ `[4]`, chọn 7 ở chỉ số 1 hay chỉ số 2 đều cho `[4, 7]`.
+- Ở [90. Subsets II](#p0090) ta sắp xếp để các giá trị bằng nhau đứng cạnh nhau rồi bỏ qua. **Ở đây không được sắp xếp**, vì thứ tự là bản chất của dãy con.
+- **Mở khóa:** mỗi tầng đệ quy giữ một tập `used` riêng ghi các giá trị đã thử cho vị trí hiện tại. Gặp lại giá trị đó ở tầng này thì bỏ qua. Chọn chỉ số **đầu tiên** của một giá trị là đủ, vì nó để lại nhiều lựa chọn phía sau nhất.
+
+### Kiến thức cần có trước
+
+- Quay lui sinh tập con / tổ hợp ([78. Subsets](#p0078), [90. Subsets II](#p0090)).
+- Tập băm để kiểm tra "đã gặp chưa".
+
+### Ý tưởng và sơ đồ
+
+Cây quay lui với `nums = [4, 7, 7]` (nhánh gạch là nhánh bị `used` chặn):
+
+```mermaid
+flowchart TD
+    R["[]"] --> A["[4]"]
+    R --> B["[7] (chỉ số 1)"]
+    R -.-> X1["7 ở chỉ số 2: đã dùng ở tầng này"]
+    A --> A1["[4,7] ghi nhận"]
+    A -.-> X2["7 ở chỉ số 2: đã dùng"]
+    A1 --> A2["[4,7,7] ghi nhận"]
+    B --> B1["[7,7] ghi nhận"]
+```
+
+Quyết định tại mỗi chỉ số `i` trong một tầng:
+
+```mermaid
+flowchart LR
+    S["xét nums[i]"] --> Q1{"nums[i] < phần tử cuối?"}
+    Q1 -- "Có" --> SK["Bỏ qua"]
+    Q1 -- "Không" --> Q2{"nums[i] có trong used?"}
+    Q2 -- "Có" --> SK
+    Q2 -- "Không" --> GO["thêm vào used,<br/>đẩy vào dãy, đệ quy i + 1, gỡ ra"]
+```
+
+### Các bước giải
+
+1. Hàm `backtrack(start)`: nếu dãy đang xây dài ≥ 2, lưu một bản sao.
+2. Tạo tập rỗng `used` cho tầng này.
+3. Với `i` từ `start`: bỏ qua nếu `nums[i]` nhỏ hơn phần tử cuối hoặc đã có trong `used`; ngược lại thêm vào `used`, đẩy vào dãy, gọi `backtrack(i + 1)`, rồi gỡ ra.
+4. Gọi `backtrack(0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2ⁿ · n) trường hợp xấu nhất: tối đa 2ⁿ dãy con, mỗi dãy sao chép O(n).
+- **Bộ nhớ:** O(n) cho đệ quy và dãy đang xây (chưa kể kết quả).
+
+### Sau bài này bạn nên biết
+
+- Hai cách khử trùng trong quay lui: **sắp xếp + bỏ qua phần tử kề bằng nhau** (khi thứ tự không quan trọng) và **tập `used` theo từng tầng** (khi không được sắp xếp).
+- Tập `used` phải là **cục bộ của tầng**, không phải toàn cục: cùng giá trị vẫn được dùng ở tầng sâu hơn (như `[7, 7]`).
+- Ghi nhận đáp án ở **mọi nút** chứ không chỉ ở lá khi bài hỏi mọi dãy con.
+
+### Bài nâng cao gợi ý
+
+- [90. Subsets II](#p0090): khử trùng tập con bằng sắp xếp, đối chiếu với cách dùng `used` ở đây.
+- [47. Permutations II](#p0047): hoán vị có phần tử trùng, cũng phải khử trùng theo tầng.
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): thay vì liệt kê, chỉ hỏi độ dài dãy tăng dài nhất, giải bằng DP hoặc chặt nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking, Hash Table)
+- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Hash Table)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
+- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421) (Array, Bit Manipulation, Hash Table)

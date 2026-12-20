@@ -59,6 +59,15 @@ flowchart TD
 | 350 | [Intersection of Two Arrays II](#p0350) | Dễ | Count the shorter array, consume counts while scanning the other |
 | 383 | [Ransom Note](#p0383) | Dễ | Letter counting with a 26-slot array |
 | 387 | [First Unique Character in a String](#p0387) | Dễ | Two passes with a letter count |
+| 409 | [Longest Palindrome](#p0409) | Dễ | Count letters, use all pairs plus one center |
+| 414 | [Third Maximum Number](#p0414) | Dễ | One pass keeping the top three distinct values |
+| 423 | [Reconstruct Original Digits from English](#p0423) | Trung bình | Letter counting with letters unique to each digit word |
+| 442 | [Find All Duplicates in an Array](#p0442) | Trung bình | Mark seen values by flipping the sign at index value - 1 |
+| 447 | [Number of Boomerangs](#p0447) | Trung bình | Hash map of squared distances per anchor point |
+| 448 | [Find All Numbers Disappeared in an Array](#p0448) | Dễ | In-place sign marking |
+| 454 | [4Sum II](#p0454) | Trung bình | Hash map of pair sums (meet in the middle) |
+| 485 | [Max Consecutive Ones](#p0485) | Dễ | Single pass counting the current run |
+| 500 | [Keyboard Row](#p0500) | Dễ | Map each letter to its keyboard row |
 
 ---
 
@@ -218,10 +227,10 @@ Lời giải trong repo gộp "lặp trong khi còn vừa" thành một phép `d
 
 - [13. Roman to Integer](#p0013) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
+- [423. Reconstruct Original Digits from English](#p0423) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
-- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
 
 ---
 
@@ -295,10 +304,10 @@ Một cách nghĩ tương đương: duyệt **từ phải sang trái**, giữ gi
 
 - [12. Integer to Roman](#p0012) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
+- [423. Reconstruct Original Digits from English](#p0423) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
-- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
 
 ---
 
@@ -376,8 +385,8 @@ Nếu đi hết từ đầu tiên mà không gặp khác biệt, cả từ đầ
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, String, Trie)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, String, Trie)
 - [49. Group Anagrams](#p0049) (Array, String)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 
 ---
 
@@ -535,8 +544,8 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [268. Missing Number](#p0268): dạng dễ hơn, mảng chứa `0..n` thiếu đúng một số; có thể dùng tổng hoặc XOR.
-- [448. Find All Numbers Disappeared in an Array](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/): cùng ý "mảng làm bảng băm", tìm mọi số bị thiếu.
-- [442. Find All Duplicates in an Array](https://leetcode.com/problems/find-all-duplicates-in-an-array/): đánh dấu tại chỗ để tìm các số xuất hiện hai lần.
+- [448. Find All Numbers Disappeared in an Array](#p0448): cùng ý "mảng làm bảng băm", tìm mọi số bị thiếu.
+- [442. Find All Duplicates in an Array](#p0442): đánh dấu tại chỗ để tìm các số xuất hiện hai lần.
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): không được sửa mảng; nhìn mảng như danh sách liên kết và tìm chu trình.
 
 ### Bài liên quan (cùng tag)
@@ -620,7 +629,7 @@ Từ rỗng không cần xử lý riêng: mọi chuỗi rỗng có khóa `""` v�
 ### Bài nâng cao gợi ý
 
 - [242. Valid Anagram](#p0242): bài nền, kiểm tra hai từ có là anagram không bằng đếm tần suất.
-- [438. Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/): tìm mọi vị trí anagram bằng cửa sổ trượt và bộ đếm 26 chữ.
+- [438. Find All Anagrams in a String](03-cua-so-truot.md#p0438): tìm mọi vị trí anagram bằng cửa sổ trượt và bộ đếm 26 chữ.
 
 ### Bài liên quan (cùng tag)
 
@@ -701,7 +710,7 @@ Trong đa số trường hợp, vòng lặp dừng ngay ở chữ số cuối, n
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067): cộng hai số nhị phân dạng chuỗi, nhớ theo cơ số 2.
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002): cộng hai số lưu trong danh sách liên kết, chữ số thấp đứng đầu.
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043): nhân hai số dạng chuỗi, mở rộng phép nhớ cho phép nhân.
-- [415. Add Strings](https://leetcode.com/problems/add-strings/): cộng hai số thập phân dạng chuỗi tổng quát.
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415): cộng hai số thập phân dạng chuỗi tổng quát.
 
 ### Bài liên quan (cùng tag)
 
@@ -1283,12 +1292,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480) (Array, Hash Table, Sliding Window)
 - [1. Two Sum](#p0001) (Array, Hash Table)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, Sliding Window)
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window)
 - [36. Valid Sudoku](#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
-- [41. First Missing Positive](#p0041) (Array, Hash Table)
 
 ---
 
@@ -1543,8 +1552,8 @@ flowchart TD
 - [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Prefix Sum)
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
-- [1. Two Sum](#p0001) (Array)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Prefix Sum)
 
 ---
 
@@ -1615,7 +1624,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [49. Group Anagrams](#p0049): gom nhóm các chuỗi là đảo chữ của nhau, dùng bảng đếm hoặc chuỗi sắp xếp làm khóa.
-- [438. Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/): tìm mọi đoạn con là đảo chữ, kết hợp mảng đếm với cửa sổ trượt.
+- [438. Find All Anagrams in a String](03-cua-so-truot.md#p0438): tìm mọi đoạn con là đảo chữ, kết hợp mảng đếm với cửa sổ trượt.
 - [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/): biến thể chỉ cần trả lời có hay không.
 - [383. Ransom Note](#p0383): đếm tần suất nhưng chỉ cần một chiều "đủ dùng".
 
@@ -1623,10 +1632,10 @@ flowchart TD
 
 - [49. Group Anagrams](#p0049) (Hash Table, Sorting, String)
 - [389. Find the Difference](05-toan-va-bit.md#p0389) (Hash Table, Sorting, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Hash Table, Sorting, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](#p0012) (Hash Table, String)
 - [13. Roman to Integer](#p0013) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -1686,7 +1695,7 @@ Gom lại: `0, 1, 3` mỗi số xuất hiện hai lần (một lần là chỉ s
 
 - [41. First Missing Positive](#p0041): tìm số dương nhỏ nhất bị thiếu khi mảng có cả số rác; dùng chính mảng làm bảng băm.
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): đảo ngược bài toán (một số bị lặp) với ràng buộc không sửa mảng.
-- [448. Find All Numbers Disappeared in an Array](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/): nhiều số bị thiếu, đánh dấu bằng dấu âm ngay trong mảng.
+- [448. Find All Numbers Disappeared in an Array](#p0448): nhiều số bị thiếu, đánh dấu bằng dấu âm ngay trong mảng.
 - [260. Single Number III](05-toan-va-bit.md#p0260): XOR làm dính hai đáp án, cần tách theo một bit.
 
 ### Bài liên quan (cùng tag)
@@ -1942,10 +1951,10 @@ flowchart TD
 
 - [383. Ransom Note](#p0383) (Counting, Hash Table, String)
 - [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](#p0012) (Hash Table, String)
 - [13. Roman to Integer](#p0013) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -2013,17 +2022,17 @@ flowchart TD
 
 - [692. Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/): thêm tiêu chí phụ theo thứ tự từ điển, hợp với heap.
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): luyện quickselect và heap kích thước k.
-- [451. Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/): cùng bucket theo tần suất, xuất toàn bộ.
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): cùng bucket theo tần suất, xuất toàn bộ.
 - [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): top k theo khoảng cách.
 
 ### Bài liên quan (cùng tag)
 
 - [169. Majority Element](#p0169) (Array, Counting, Divide and Conquer, Hash Table, Sorting)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [229. Majority Element II](#p0229) (Array, Counting, Hash Table, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
-- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting)
 
 ---
 
@@ -2098,10 +2107,10 @@ flowchart TD
 
 - [350. Intersection of Two Arrays II](#p0350) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
 - [268. Missing Number](#p0268) (Array, Binary Search, Hash Table, Sorting)
+- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting, Two Pointers)
-- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting)
 
 ---
 
@@ -2173,10 +2182,10 @@ flowchart TD
 
 - [349. Intersection of Two Arrays](#p0349) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
 - [268. Missing Number](#p0268) (Array, Binary Search, Hash Table, Sorting)
+- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting, Two Pointers)
-- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting)
 
 ---
 
@@ -2246,17 +2255,17 @@ flowchart TD
 
 - [242. Valid Anagram](#p0242): hai chuỗi có cùng bộ đếm chữ cái hay không.
 - [387. First Unique Character in a String](#p0387): đếm tần suất rồi tìm chữ chỉ xuất hiện một lần.
-- [451. Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/): đếm rồi sắp xếp theo tần suất.
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): đếm rồi sắp xếp theo tần suất.
 - [76. Minimum Window Substring](03-cua-so-truot.md#p0076): cửa sổ trượt kết hợp bộ đếm "còn thiếu bao nhiêu", phiên bản khó của ý tưởng này.
 
 ### Bài liên quan (cùng tag)
 
 - [299. Bulls and Cows](#p0299) (Counting, Hash Table, String)
 - [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](#p0012) (Hash Table, String)
 - [13. Roman to Integer](#p0013) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -2327,14 +2336,708 @@ flowchart TD
 
 - [242. Valid Anagram](#p0242): cùng kỹ thuật mảng đếm 26 chữ cái, so sánh tần suất hai chuỗi.
 - [383. Ransom Note](#p0383): đếm chữ cái của một chuỗi rồi "tiêu" dần bằng chuỗi kia.
-- [451. Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/): đếm tần suất rồi sắp xếp theo số đếm.
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): đếm tần suất rồi sắp xếp theo số đếm.
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003): theo dõi ký tự lặp trong một cửa sổ trượt, bước tiếp theo sau bài đếm tần suất.
 
 ### Bài liên quan (cùng tag)
 
 - [299. Bulls and Cows](#p0299) (Counting, Hash Table, String)
 - [383. Ransom Note](#p0383) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](#p0012) (Hash Table, String)
+- [13. Roman to Integer](#p0013) (Hash Table, String)
+
+---
+
+## <a id="p0409"></a>409. Longest Palindrome
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-palindrome/) · [Lời giải 4 ngôn ngữ](../../easy/0409-longest-palindrome/)
+
+### Bài toán hỏi gì
+
+Từ các chữ cái của một chuỗi (phân biệt hoa thường, mỗi chữ dùng tối đa một lần), dựng được chuỗi đối xứng dài nhất là bao nhiêu ký tự?
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh các cách sắp xếp rồi kiểm tra đối xứng. Hoàn toàn không cần thiết.
+- **Câu hỏi then chốt:** ta được tự do sắp xếp, vậy **thứ tự không quan trọng**, chỉ **số lượng** mỗi chữ cái quan trọng. Một chuỗi đối xứng trông như thế nào nếu chỉ nhìn số lượng?
+- Nó gồm các **cặp** chữ giống nhau đặt đối xứng hai bên, cộng **tối đa một** chữ đơn ở chính giữa. Vậy:
+  - mỗi chữ cái đóng góp mọi cặp trọn vẹn của nó: `count - count % 2`;
+  - nếu còn ít nhất một chữ cái có số lượng lẻ, đặt một chữ thừa vào giữa: cộng thêm 1.
+- Đây là tham lam đơn giản: dùng được cặp nào thì dùng, vì thêm cặp không bao giờ làm hỏng tính đối xứng.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm hoặc mảng ([1. Two Sum](#p0001), [242. Valid Anagram](#p0242)).
+- Cấu trúc của chuỗi đối xứng ([125. Valid Palindrome](02-hai-con-tro.md#p0125)).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abccccdd"`:
+
+```mermaid
+flowchart LR
+    S["abccccdd"] --> C["Đếm: a=1, b=1, c=4, d=2"]
+    C --> P["Cặp: c góp 4, d góp 2<br/>a, b góp 0"]
+    P --> O["Có chữ lẻ (a hoặc b)<br/>thêm 1 ở giữa"]
+    O --> R(["6 + 1 = 7, ví dụ dccaccd"])
+```
+
+Quy tắc cho từng chữ cái:
+
+```mermaid
+flowchart TD
+    X["Chữ cái với số lượng cnt"] --> A["length += cnt - cnt % 2"]
+    A --> Q{"cnt lẻ?"}
+    Q -- "Có" --> F["hasOdd = true"]
+    Q -- "Không" --> N["Tiếp tục"]
+    F --> N
+    N --> E["Cuối cùng: length + (hasOdd ? 1 : 0)"]
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi ký tự.
+2. Cộng phần chẵn của mỗi số đếm vào `length`.
+3. Nếu có số đếm lẻ, cộng thêm 1.
+4. Trả `length`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1), bảng chữ cái cố định (52 chữ).
+
+### Sau bài này bạn nên biết
+
+- Khi được tự do sắp xếp, hãy nghĩ theo **tần suất**, bỏ qua thứ tự.
+- Chuỗi đối xứng = các cặp + tối đa một phần tử ở giữa; mẫu này dùng lại khi hỏi "có hoán vị nào đối xứng không" (tối đa một chữ lẻ).
+- Phân biệt hoa thường: `'A'` và `'a'` là hai ký tự khác nhau.
+
+### Bài nâng cao gợi ý
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005): chuỗi con đối xứng dài nhất, lần này phải giữ thứ tự, cần mở rộng từ tâm.
+- [516. Longest Palindromic Subsequence](https://leetcode.com/problems/longest-palindromic-subsequence/): dãy con đối xứng dài nhất, quy hoạch động trên khoảng.
+- [2131. Longest Palindrome by Concatenating Two Letter Words](https://leetcode.com/problems/longest-palindrome-by-concatenating-two-letter-words/): cùng ý "cặp + một phần tử giữa" nhưng với từ hai chữ cái.
+
+### Bài liên quan (cùng tag)
+
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](#p0012) (Hash Table, String)
 - [13. Roman to Integer](#p0013) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+
+---
+
+## <a id="p0414"></a>414. Third Maximum Number
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/third-maximum-number/) · [Lời giải 4 ngôn ngữ](../../easy/0414-third-maximum-number/)
+
+### Bài toán hỏi gì
+
+Trả về giá trị lớn thứ ba trong các giá trị **khác nhau** của một mảng số nguyên; nếu không có đủ ba giá trị khác nhau thì trả về giá trị lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** khử trùng lặp rồi sắp xếp giảm dần, lấy phần tử thứ ba. O(n log n), đúng, nhưng có thể làm tốt hơn.
+- **Quan sát:** ta chỉ cần **ba** giá trị lớn nhất, không cần thứ tự cả mảng. Giữ ba "ô" `first > second > third` và cập nhật trong một lượt, giống như chèn vào một danh sách đã sắp xếp dài 3.
+- **Hai bẫy:**
+  - **Trùng lặp:** `[2, 2, 3, 1]` có giá trị lớn thứ ba là 1, không phải 2. Gặp giá trị đã nằm trong một ô thì bỏ qua.
+  - **Giá trị canh gác:** khởi tạo ba ô bằng số nhỏ nhất của `int` là sai, vì chính `-2³¹` có thể là đáp án hợp lệ (`[1, 2, -2147483648]`). Dùng "ô rỗng" (`null`, `None`, `int?`) để phân biệt "chưa có" với "có giá trị nhỏ nhất".
+- Cách tổng quát cho "lớn thứ k" là min-heap kích thước k; với k = 3 cố định, ba biến là đủ và nhanh nhất.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng một lượt, cập nhật giá trị lớn nhất.
+- Kiểu có thể rỗng (nullable) trong từng ngôn ngữ.
+
+### Ý tưởng và sơ đồ
+
+Cập nhật ba ô khi gặp `x`:
+
+```mermaid
+flowchart TD
+    X["Giá trị x"] --> D{"x trùng một ô?"}
+    D -- "Có" --> SKIP["Bỏ qua"]
+    D -- "Không" --> Q1{"x > first<br/>(hoặc first rỗng)?"}
+    Q1 -- "Có" --> A["third = second<br/>second = first<br/>first = x"]
+    Q1 -- "Không" --> Q2{"x > second?"}
+    Q2 -- "Có" --> B["third = second<br/>second = x"]
+    Q2 -- "Không" --> Q3{"x > third?"}
+    Q3 -- "Có" --> C["third = x"]
+```
+
+Vết chạy với `[2, 2, 3, 1]`:
+
+```mermaid
+flowchart LR
+    S1["2: first=2"] --> S2["2: trùng, bỏ"]
+    S2 --> S3["3: first=3, second=2"]
+    S3 --> S4["1: third=1"]
+    S4 --> R(["third có giá trị: trả 1"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `first`, `second`, `third` rỗng.
+2. Với mỗi `x`: bỏ qua nếu trùng một ô đã có giá trị.
+3. Chèn `x` vào đúng ô, đẩy các ô nhỏ hơn xuống.
+4. Trả `third` nếu có, ngược lại trả `first`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Dùng **giá trị rỗng** thay cho giá trị canh gác khi canh gác có thể trùng dữ liệu thật.
+- "Khác nhau" là yêu cầu dễ bỏ sót; luôn hỏi lại đề có tính trùng lặp không.
+- Mẫu "giữ top k trong một lượt": k nhỏ cố định dùng biến, k tổng quát dùng heap.
+
+### Bài nâng cao gợi ý
+
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): lớn thứ k tổng quát, dùng heap hoặc Quickselect.
+- [703. Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/): giữ min-heap kích thước k khi dữ liệu đến liên tục.
+- [628. Maximum Product of Three Numbers](https://leetcode.com/problems/maximum-product-of-three-numbers/): giữ ba số lớn nhất và hai số nhỏ nhất trong một lượt.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p0423"></a>423. Reconstruct Original Digits from English
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reconstruct-original-digits-from-english/) · [Lời giải 4 ngôn ngữ](../../medium/0423-reconstruct-original-digits-from-english/)
+
+### Bài toán hỏi gì
+
+Một chuỗi được tạo bằng cách viết một số chữ số bằng tiếng Anh ("zero", "one", ..., "nine") rồi xáo trộn toàn bộ các chữ cái. Hãy khôi phục các chữ số và trả về chúng theo thứ tự tăng dần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quay lui, thử gỡ từng từ ra khỏi kho chữ cái. Đúng nhưng có thể rất chậm, và không cần thiết.
+- **Quan sát thứ nhất:** thứ tự chữ cái đã bị xáo, nên chỉ **số lần xuất hiện** của mỗi chữ cái là quan trọng. Bài toán trở thành giải một hệ phương trình đếm.
+- **Quan sát then chốt:** có những chữ cái chỉ thuộc đúng một từ: `z` chỉ có trong zero, `w` trong two, `u` trong four, `x` trong six, `g` trong eight. Đếm các chữ này là biết ngay số lượng 0, 2, 4, 6, 8.
+- **Bóc lớp:** khi đã biết các chữ số đó, lại có chữ cái trở thành "riêng": `h` chỉ còn ở three (eight đã biết), `f` ở five (four đã biết), `s` ở seven (six đã biết), `o` ở one (zero, two, four đã biết), `i` ở nine (five, six, eight đã biết). Đây giống như khử Gauss trên một hệ đã được sắp sẵn thứ tự.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất ký tự bằng mảng 26 phần tử, như ở [242. Valid Anagram](#p0242).
+- Ý tưởng "đồng nhất theo số đếm" của anagram ở [49. Group Anagrams](#p0049).
+
+### Ý tưởng và sơ đồ
+
+Thứ tự suy ra các chữ số, mỗi mũi tên nghĩa là "cần biết trước":
+
+```mermaid
+flowchart LR
+    Z["z → 0"] --> O["o − 0 − 2 − 4 → 1"]
+    W["w → 2"] --> O
+    U["u → 4"] --> O
+    U --> F["f − 4 → 5"]
+    X["x → 6"] --> S["s − 6 → 7"]
+    G["g → 8"] --> H["h − 8 → 3"]
+    F --> I["i − 5 − 6 − 8 → 9"]
+    X --> I
+    G --> I
+```
+
+Ví dụ `"owoztneoer"`: đếm được `z = 1`, `w = 1`, `o = 3`. Vậy có một 0, một 2, và số 1 bằng `3 − 1 − 1 − 0 = 1`. Kết quả `"012"`.
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của từng chữ cái.
+2. Gán `d0 = z`, `d2 = w`, `d4 = u`, `d6 = x`, `d8 = g`.
+3. Gán `d3 = h − d8`, `d5 = f − d4`, `d7 = s − d6`.
+4. Gán `d1 = o − d0 − d2 − d4`, `d9 = i − d5 − d6 − d8`.
+5. Ghép mỗi chữ số `i` lặp lại `d_i` lần, từ 0 đến 9.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để đếm, cộng độ dài đầu ra.
+- **Bộ nhớ:** O(1) ngoài chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi thứ tự bị xáo trộn, hãy nghĩ ngay tới **bảng tần suất**.
+- Tìm "đặc trưng duy nhất" rồi **bóc dần từng lớp** là cách giải các hệ đếm mà không cần quay lui.
+- Bẫy: chọn sai thứ tự suy luận (ví dụ tính `1` từ `o` trước khi biết `0, 2, 4`) sẽ cho kết quả âm hoặc sai.
+
+### Bài nâng cao gợi ý
+
+- [1189. Maximum Number of Balloons](https://leetcode.com/problems/maximum-number-of-balloons/): đếm chữ cái để biết ghép được bao nhiêu lần một từ.
+- [383. Ransom Note](#p0383): so sánh hai bảng tần suất.
+- [49. Group Anagrams](#p0049): nhóm các chuỗi theo chữ ký đếm ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](#p0012) (Hash Table, Math, String)
+- [13. Roman to Integer](#p0013) (Hash Table, Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+
+---
+
+## <a id="p0442"></a>442. Find All Duplicates in an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-duplicates-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0442-find-all-duplicates-in-an-array/)
+
+### Bài toán hỏi gì
+
+Một mảng dài `n` chứa các giá trị trong khoảng `1..n`, mỗi giá trị xuất hiện một hoặc hai lần. Hãy trả về các giá trị xuất hiện hai lần, với thời gian tuyến tính và bộ nhớ phụ hằng số (không tính mảng kết quả).
+
+### Cách nghĩ
+
+- **Cách thông thường:** dùng bảng băm hoặc mảng đếm, O(n) thời gian nhưng O(n) bộ nhớ. Sắp xếp rồi so sánh liền kề thì O(1) bộ nhớ nhưng O(n log n) thời gian. Đề muốn cả hai tốt.
+- **Quan sát then chốt:** giá trị nằm trong `1..n`, khớp hoàn hảo với chỉ số `0..n−1`. Vậy **chính mảng đầu vào** có thể đóng vai bảng đánh dấu: giá trị `v` "sở hữu" ô `v − 1`.
+- **Lưu thông tin ở đâu mà không làm mất dữ liệu?** Ở **dấu** của số. Các giá trị đều dương, nên dấu âm là một bit trống. Lần đầu gặp `v`, đổi `nums[v−1]` thành âm. Lần sau gặp `v`, ô đó đã âm: `v` là số trùng.
+- Vì ô có thể đã bị đổi dấu bởi giá trị khác, luôn đọc giá trị bằng `|x|`.
+
+### Kiến thức cần có trước
+
+- Ánh xạ giá trị → chỉ số khi miền giá trị là `1..n`, xem [41. First Missing Positive](#p0041).
+- Ý tưởng "đánh dấu đã gặp" của bảng băm ở [1. Two Sum](#p0001).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 3, 2, 7, 8, 2, 3, 1]`:
+
+```mermaid
+flowchart LR
+    A["4: ô 3 dương<br/>đổi âm"] --> B["3: ô 2 dương<br/>đổi âm"] --> C["2: ô 1 dương<br/>đổi âm"] --> D["7: ô 6 dương<br/>đổi âm"]
+    D --> E["8: ô 7 dương<br/>đổi âm"] --> F["|−2| = 2: ô 1 đã âm<br/>ghi 2"] --> G["|−3| = 3: ô 2 đã âm<br/>ghi 3"] --> H["|−1| = 1: ô 0 dương<br/>đổi âm"]
+    H --> R(["[2, 3]"])
+```
+
+```mermaid
+flowchart TD
+    X["Đọc x, v = |x|"] --> Q{"nums[v − 1] âm?"}
+    Q -- "Có: đã gặp v" --> D["Thêm v vào kết quả"]
+    Q -- "Không: lần đầu" --> M["nums[v − 1] = −nums[v − 1]"]
+```
+
+### Các bước giải
+
+1. Duyệt từng phần tử `x`, đặt `v = |x|`.
+2. Nếu `nums[v − 1] < 0`, thêm `v` vào kết quả.
+3. Ngược lại, đổi dấu `nums[v − 1]`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1) phụ, vì dùng lại mảng đầu vào làm nơi đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Khi giá trị nằm trong `1..n`, mảng chính là một **bảng băm tự nhiên**; dấu của phần tử là một bit nhớ miễn phí.
+- Các biến thể của kỹ thuật này: đánh dấu bằng dấu âm, cộng thêm `n`, hoặc đặt mỗi số về đúng vị trí của nó (cyclic sort).
+- Bẫy: luôn lấy trị tuyệt đối trước khi dùng làm chỉ số; và nhớ rằng mảng đầu vào bị thay đổi (khôi phục lại nếu bên gọi cần).
+
+### Bài nâng cao gợi ý
+
+- [448. Find All Numbers Disappeared in an Array](#p0448): cùng kỹ thuật đổi dấu, tìm các số bị thiếu.
+- [41. First Missing Positive](#p0041): đặt mỗi số về đúng vị trí để tìm số dương nhỏ nhất bị thiếu.
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): chỉ có một số trùng nhưng không được sửa mảng, cần ý tưởng chu trình của Floyd.
+- [645. Set Mismatch](https://leetcode.com/problems/set-mismatch/): vừa tìm số trùng vừa tìm số thiếu.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting)
+- [169. Majority Element](#p0169) (Array, Hash Table, Sorting)
+- [217. Contains Duplicate](#p0217) (Array, Hash Table, Sorting)
+- [229. Majority Element II](#p0229) (Array, Hash Table, Sorting)
+- [268. Missing Number](#p0268) (Array, Hash Table, Sorting)
+- [347. Top K Frequent Elements](#p0347) (Array, Hash Table, Sorting)
+
+---
+
+## <a id="p0447"></a>447. Number of Boomerangs
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-boomerangs/) · [Lời giải 4 ngôn ngữ](../../medium/0447-number-of-boomerangs/)
+
+### Bài toán hỏi gì
+
+Cho các điểm phân biệt trên mặt phẳng, đếm số bộ ba **có thứ tự** `(i, j, k)` sao cho khoảng cách từ `i` tới `j` bằng khoảng cách từ `i` tới `k`. Đổi chỗ `j` và `k` được tính là một bộ khác.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba, O(n³). Với vài trăm điểm vẫn tạm được, nhưng lãng phí.
+- **Điểm nào là "trung tâm" của bài?** Điểm `i`: nó là đỉnh mà hai cạnh bằng nhau cùng xuất phát. Khi **cố định `i`**, câu hỏi không còn là "bộ ba" nữa mà là: *có bao nhiêu cặp điểm khác cùng nằm trên một đường tròn tâm `i`?*
+- Câu hỏi "bao nhiêu điểm có cùng khoảng cách" là câu hỏi **nhóm theo khóa**, việc của **bảng băm đếm tần suất**: khóa là khoảng cách, giá trị là số điểm.
+- Nếu một nhóm có `c` điểm, số cặp **có thứ tự** chọn từ nhóm là `c · (c - 1)` (chọn `j` có `c` cách, `k` còn `c - 1` cách). Không cần liệt kê từng cặp.
+- **Tránh số thực:** so sánh **bình phương khoảng cách** `dx² + dy²`, luôn là số nguyên, nên không có sai số làm tròn.
+- Bản thân `i` rơi vào nhóm khoảng cách 0 một mình (các điểm phân biệt), góp `1 · 0 = 0`, nên không cần xử lý riêng.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất ([1. Two Sum](#p0001), [49. Group Anagrams](#p0049)).
+- Tổ hợp cơ bản: số cặp có thứ tự từ `c` phần tử là `c(c - 1)`.
+- Khoảng cách Euclid và mẹo dùng bình phương để giữ số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Năm điểm: tâm `O = (0,0)` và bốn điểm `(±1, 0)`, `(0, ±1)`. Lấy `O` làm điểm cố định:
+
+```mermaid
+flowchart LR
+    O["Điểm cố định O = (0,0)"] --> G0["khoảng cách² = 0: {O}<br/>c = 1 → 0 bộ"]
+    O --> G1["khoảng cách² = 1: 4 điểm<br/>c = 4 → 4 · 3 = 12 bộ"]
+```
+
+Với mỗi điểm ngoài, ví dụ `(1, 0)`: khoảng cách² tới `O` là 1, tới `(-1, 0)` là 4, tới `(0, 1)` và `(0, -1)` đều là 2, nên nhóm "2" góp `2 · 1 = 2`. Bốn điểm ngoài góp 8, tổng cộng 20.
+
+Quy trình cho mỗi điểm cố định:
+
+```mermaid
+flowchart TD
+    A["Chọn điểm cố định a"] --> B["Xóa bảng đếm"]
+    B --> C["Với mọi điểm b: d = (ax-bx)² + (ay-by)²<br/>count[d] += 1"]
+    C --> D["total += c · (c - 1) cho mọi c trong bảng"]
+    D --> E{"Còn điểm cố định?"}
+    E -- "Có" --> A
+    E -- "Không" --> R(["Trả về total"])
+```
+
+### Các bước giải
+
+1. `total = 0`.
+2. Với mỗi điểm `a`: tạo bảng băm `count` rỗng; với mỗi điểm `b`, tăng `count[khoảng cách² (a, b)]`.
+3. Cộng `c · (c - 1)` cho mọi giá trị `c` trong `count` vào `total`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), mỗi điểm cố định quét qua mọi điểm còn lại.
+- **Bộ nhớ:** O(n) cho bảng đếm của một điểm cố định.
+
+### Sau bài này bạn nên biết
+
+- **Cố định một phần tử "đặc biệt"** để biến bài đếm bộ ba thành bài đếm cặp, rồi bài đếm cặp thành bài đếm nhóm.
+- Đếm cặp trong nhóm bằng công thức (`c(c-1)` có thứ tự, `c(c-1)/2` không thứ tự) thay vì vòng lặp lồng.
+- Trong hình học tính toán, hãy giữ mọi thứ là **số nguyên** khi có thể (bình phương khoảng cách, tích chéo) để tránh sai số.
+- Đọc kỹ "có thứ tự hay không": nhân hay không nhân 2 là lỗi thường gặp.
+
+### Bài nâng cao gợi ý
+
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149): cũng cố định một điểm rồi nhóm các điểm khác bằng bảng băm, nhưng khóa là **độ dốc** (cần chuẩn hóa phân số).
+- [454. 4Sum II](#p0454): một bài "đếm bằng bảng băm" khác, ghép hai nửa bằng khóa là tổng.
+- [2001. Number of Pairs of Interchangeable Rectangles](https://leetcode.com/problems/number-of-pairs-of-interchangeable-rectangles/): nhóm theo một khóa tỉ lệ rồi đếm cặp trong mỗi nhóm.
+
+### Bài liên quan (cùng tag)
+
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [268. Missing Number](#p0268) (Array, Hash Table, Math)
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
+- [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
+- [1. Two Sum](#p0001) (Array, Hash Table)
+
+---
+
+## <a id="p0448"></a>448. Find All Numbers Disappeared in an Array
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/0448-find-all-numbers-disappeared-in-an-array/)
+
+### Bài toán hỏi gì
+
+Một mảng dài `n` chỉ chứa các giá trị từ 1 tới `n`, có giá trị lặp lại nên chắc chắn có giá trị bị thiếu. Liệt kê (theo thứ tự tăng dần) mọi giá trị trong đoạn `1..n` không xuất hiện, lý tưởng là không dùng thêm bộ nhớ ngoài kết quả.
+
+### Cách nghĩ
+
+- **Cách hiển nhiên:** cho mọi phần tử vào một tập hợp (hoặc mảng đánh dấu `seen` dài `n`), rồi duyệt `1..n` tìm giá trị chưa có. O(n) thời gian nhưng O(n) bộ nhớ phụ.
+- **Câu hỏi then chốt:** mảng đánh dấu `seen` có `n` ô, đánh chỉ số theo giá trị. Mảng đầu vào **cũng** có đúng `n` ô, và mọi giá trị đều là một chỉ số hợp lệ (trừ 1). Có thể **mượn chính mảng đầu vào** làm `seen` không?
+- Muốn mượn thì phải ghi thêm một bit thông tin vào mỗi ô **mà không làm mất** giá trị đang nằm ở đó (vì ta còn cần đọc nó). Mọi giá trị đều dương, nên **dấu** là một bit còn trống: đổi ô thành số âm nghĩa là "đã thấy", còn `abs` vẫn trả lại giá trị gốc.
+- Sau một lượt đánh dấu, ô nào **vẫn dương** là ô chưa ai chỉ tới, và chỉ số + 1 của nó là giá trị bị thiếu. Thứ tự tăng dần có sẵn vì ta quét chỉ số từ nhỏ tới lớn.
+
+### Kiến thức cần có trước
+
+- Mảng và chỉ số, quan hệ "giá trị ↔ chỉ số" khi giá trị nằm trong `1..n`.
+- Ý tưởng dùng tập hợp để đánh dấu đã thấy ([217. Contains Duplicate](#p0217)).
+- Bài cùng họ dùng hoán đổi tại chỗ: [41. First Missing Positive](#p0041).
+
+### Ý tưởng và sơ đồ
+
+Mỗi giá trị `v` "chỉ" vào ô `v - 1` và lật dấu ô đó (chỉ lật một lần):
+
+```mermaid
+flowchart LR
+    V["Đọc x tại vị trí bất kỳ"] --> I["i = |x| - 1"]
+    I --> Q{"nums[i] > 0?"}
+    Q -- "Có" --> F["nums[i] = -nums[i]<br/>(đánh dấu: giá trị i+1 đã xuất hiện)"]
+    Q -- "Không" --> S["Đã đánh dấu rồi, bỏ qua<br/>(giá trị lặp lại)"]
+```
+
+Lần theo `[4, 3, 2, 7, 8, 2, 3, 1]` (n = 8):
+
+```mermaid
+flowchart TD
+    A["Ban đầu: 4 3 2 7 8 2 3 1"] --> B["Đọc 4, 3, 2, 7: lật ô 3, 2, 1, 6<br/>4 -3 -2 -7 8 2 -3 1"]
+    B --> C["Đọc 8, 2, 3, 1: lật ô 7, (1 đã âm), (2 đã âm), 0<br/>-4 -3 -2 -7 8 2 -3 -1"]
+    C --> D["Ô còn dương: chỉ số 4 và 5"]
+    D --> R(["Thiếu: 5 và 6"])
+```
+
+### Các bước giải
+
+1. Với mỗi phần tử `x`: tính `i = |x| - 1`; nếu `nums[i] > 0` thì đổi thành `-nums[i]`.
+2. Duyệt `i` từ 0 tới `n - 1`; nếu `nums[i] > 0` thì thêm `i + 1` vào kết quả.
+3. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt quét.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả (đầu vào bị sửa đổi).
+
+### Sau bài này bạn nên biết
+
+- Khi giá trị nằm trong `1..n`, **mảng đầu vào có thể làm bảng băm** của chính nó: chỉ số = giá trị - 1.
+- Đánh dấu bằng **dấu âm** chỉ an toàn khi mọi giá trị dương; luôn đọc lại giá trị bằng `abs` vì ô có thể đã bị lật.
+- Một biến thể khác là cộng thêm `n` vào ô (rồi đọc bằng `% n`); hãy chọn cách mã hóa không phá hủy thông tin còn cần.
+- Đánh đổi: thuật toán sửa đầu vào. Nếu người gọi cần mảng nguyên vẹn, hãy lật dấu ngược lại sau khi xong.
+
+### Bài nâng cao gợi ý
+
+- [442. Find All Duplicates in an Array](#p0442): cùng kỹ thuật lật dấu, nhưng thu những giá trị gặp ô **đã âm**.
+- [41. First Missing Positive](#p0041): tìm số dương nhỏ nhất bị thiếu, giá trị không còn gọn trong `1..n`, cần đặt mỗi số về đúng ô của nó.
+- [645. Set Mismatch](https://leetcode.com/problems/set-mismatch/): một số bị lặp và một số bị thiếu cùng lúc, giải được bằng đúng mẹo này.
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): không được sửa mảng, phải chuyển sang tìm chu trình hoặc tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [49. Group Anagrams](#p0049) (Array, Hash Table)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p0454"></a>454. 4Sum II
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/4sum-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0454-4sum-ii/)
+
+### Bài toán hỏi gì
+
+Cho bốn mảng cùng độ dài `n`. Đếm số bộ chỉ số `(i, j, k, l)`, mỗi chỉ số lấy từ một mảng, sao cho tổng bốn giá trị tương ứng bằng 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** bốn vòng lặp lồng nhau, O(n⁴). Với `n = 200` là 1,6 tỉ bộ, quá chậm.
+- **Bớt một vòng:** cố định ba phần tử, tra phần tử thứ tư trong bảng băm: O(n³). Vẫn chậm.
+- **Câu hỏi then chốt:** đẳng thức `a + b + c + d = 0` có thể **tách đôi** không? Có: `a + b = -(c + d)`. Hai vế độc lập với nhau, mỗi vế chỉ có `n²` khả năng. Đây là kỹ thuật **gặp nhau ở giữa** (meet in the middle): thay vì duyệt `n⁴` tổ hợp, duyệt hai nửa `n²` rồi ghép chúng bằng tra cứu.
+- Ghép bằng gì? Đây chính là bài [1. Two Sum](#p0001) ("tìm phần bù") nhưng trên **tổng cặp**: đếm mọi tổng `a + b` vào bảng băm, rồi với mỗi `c + d` tra xem `-(c + d)` xuất hiện bao nhiêu lần.
+- Phải **đếm** chứ không chỉ "có hay không": các cặp chỉ số khác nhau cho cùng một tổng là những bộ khác nhau.
+- Đề chỉ hỏi **số lượng**, không cần liệt kê, nên không cần lo chuyện trùng lặp như ở [18. 4Sum](02-hai-con-tro.md#p0018).
+
+### Kiến thức cần có trước
+
+- Bảng băm và mẫu "phần bù" ([1. Two Sum](#p0001)).
+- Đếm tần suất bằng bảng băm.
+- Họ bài k-Sum ([15. 3Sum](02-hai-con-tro.md#p0015), [18. 4Sum](02-hai-con-tro.md#p0018)) để so sánh cách tiếp cận.
+
+### Ý tưởng và sơ đồ
+
+Hai nửa độc lập, ghép bằng bảng băm:
+
+```mermaid
+flowchart LR
+    subgraph H1["Nửa đầu: nums1, nums2"]
+        A["mọi a + b<br/>(n² tổng)"] --> M["pairSums: tổng → số lần"]
+    end
+    subgraph H2["Nửa sau: nums3, nums4"]
+        C["mọi c + d<br/>(n² tổng)"]
+    end
+    C -- "tra -(c + d)" --> M
+    M --> R["total += pairSums[-(c + d)]"]
+```
+
+Ví dụ `nums1 = [1, 2]`, `nums2 = [-2, -1]`, `nums3 = [-1, 2]`, `nums4 = [0, 2]`:
+
+```mermaid
+flowchart TD
+    P["Tổng nửa đầu: 1-2 = -1, 1-1 = 0, 2-2 = 0, 2-1 = 1<br/>pairSums = {-1: 1, 0: 2, 1: 1}"] --> Q["Nửa sau: -1+0 = -1 cần 1 → 1<br/>-1+2 = 1 cần -1 → 1<br/>2+0 = 2 cần -2 → 0<br/>2+2 = 4 cần -4 → 0"]
+    Q --> R(["Kết quả: 2"])
+```
+
+### Các bước giải
+
+1. Với mọi `a` trong `nums1` và `b` trong `nums2`, tăng `pairSums[a + b]`.
+2. Với mọi `c` trong `nums3` và `d` trong `nums4`, cộng `pairSums[-(c + d)]` (mặc định 0) vào `total`.
+3. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) cho mỗi nửa.
+- **Bộ nhớ:** O(n²) cho bảng băm các tổng cặp.
+
+### Sau bài này bạn nên biết
+
+- **Gặp nhau ở giữa:** chia bài toán thành hai nửa độc lập, liệt kê mỗi nửa, ghép bằng tra cứu; độ phức tạp từ `N` xuống khoảng `√N` mỗi nửa.
+- Mẫu "phần bù" của [1. Two Sum](#p0001) áp dụng được trên **bất kỳ đại lượng tổng hợp nào** (tổng cặp, tổng tiền tố...), không chỉ phần tử đơn.
+- Đếm bộ chỉ số (bài này) và liệt kê bộ giá trị khác nhau ([18. 4Sum](02-hai-con-tro.md#p0018)) là hai bài khác hẳn: cái đầu dùng bảng đếm, cái sau cần sắp xếp và khử trùng.
+- Đánh đổi bộ nhớ O(n²) lấy thời gian; với `n` vài trăm thì hoàn toàn chấp nhận được.
+
+### Bài nâng cao gợi ý
+
+- [18. 4Sum](02-hai-con-tro.md#p0018): liệt kê các bộ bốn giá trị khác nhau trong **một** mảng, cần sắp xếp và hai con trỏ.
+- [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): mẫu "phần bù trong bảng đếm" áp dụng lên tổng tiền tố.
+- [1. Two Sum](#p0001): bài gốc của mẫu phần bù.
+- [1755. Closest Subsequence Sum](https://leetcode.com/problems/closest-subsequence-sum/): gặp nhau ở giữa ở mức tập con, liệt kê 2^(n/2) tổng mỗi nửa.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [49. Group Anagrams](#p0049) (Array, Hash Table)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p0485"></a>485. Max Consecutive Ones
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/max-consecutive-ones/) · [Lời giải 4 ngôn ngữ](../../easy/0485-max-consecutive-ones/)
+
+### Bài toán hỏi gì
+
+Cho một mảng chỉ gồm 0 và 1, tìm độ dài đoạn liên tiếp dài nhất toàn số 1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí bắt đầu, đi sang phải đếm số 1 liên tiếp. Trường hợp xấu (toàn số 1) mất O(n²).
+- **Nhận xét:** độ dài đoạn số 1 **kết thúc tại vị trí `i`** chỉ phụ thuộc vào vị trí `i - 1`: nếu `nums[i] = 1` thì bằng độ dài trước đó cộng 1, ngược lại về 0.
+- Vậy chỉ cần một biến `run` mang thông tin "đoạn hiện tại dài bao nhiêu", và một biến `best` nhớ giá trị lớn nhất từng thấy. Đây là dạng đơn giản nhất của tư duy **trạng thái kết thúc tại i**, cùng gốc với thuật toán Kadane.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng một lượt và cập nhật giá trị lớn nhất.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 1, 0, 1, 1, 1]`:
+
+```mermaid
+flowchart LR
+    A["1: run=1<br/>best=1"] --> B["1: run=2<br/>best=2"]
+    B --> C["0: run=0<br/>best=2"]
+    C --> D["1: run=1<br/>best=2"]
+    D --> E["1: run=2<br/>best=2"]
+    E --> F["1: run=3<br/>best=3"]
+    F --> R(["Trả về 3"])
+```
+
+Quy tắc ở mỗi phần tử rất gọn: gặp 1 thì nối dài, gặp 0 thì cắt đứt.
+
+### Các bước giải
+
+1. Khởi tạo `best = 0`, `run = 0`.
+2. Duyệt từng phần tử `x`: nếu `x = 1` thì `run += 1`, ngược lại `run = 0`.
+3. Cập nhật `best = max(best, run)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đoạn kết thúc tại i"**: giữ trạng thái của đoạn đang mở thay vì xét lại mọi đoạn.
+- Cập nhật `best` **sau mỗi phần tử** (không chỉ khi gặp 0), nếu không sẽ bỏ sót đoạn nằm ở cuối mảng.
+- Khi được phép "lật" một số số 0, bài toán trở thành cửa sổ trượt.
+
+### Bài nâng cao gợi ý
+
+- [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/): được đổi tối đa `k` số 0, giải bằng cửa sổ trượt.
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): cùng tư duy "trạng thái kết thúc tại i" nhưng với tổng lớn nhất.
+- [674. Longest Continuous Increasing Subsequence](https://leetcode.com/problems/longest-continuous-increasing-subsequence/): đếm đoạn liên tiếp với điều kiện so sánh thay vì giá trị cố định.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p0500"></a>500. Keyboard Row
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/keyboard-row/) · [Lời giải 4 ngôn ngữ](../../easy/0500-keyboard-row/)
+
+### Bài toán hỏi gì
+
+Cho danh sách từ, trả về những từ có thể gõ chỉ bằng các chữ cái của **một hàng phím** trên bàn phím QWERTY (không phân biệt hoa thường). Thứ tự kết quả tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi từ, lần lượt thử từng hàng phím và kiểm tra mọi chữ có nằm trong chuỗi hàng đó không. Mỗi phép "nằm trong chuỗi" tốn thêm O(10), vẫn chạy được nhưng vụng.
+- **Đảo chiều câu hỏi:** thay vì hỏi "hàng này có chứa chữ này không", hãy hỏi "**chữ này thuộc hàng nào**". Lập sẵn bảng 26 chữ cái → số hàng (0, 1, 2).
+- Một từ hợp lệ khi mọi chữ (đã đổi về chữ thường) cho **cùng một số hàng**, tức tập số hàng của nó có đúng một phần tử.
+
+### Kiến thức cần có trước
+
+- Bảng băm / mảng 26 phần tử ánh xạ ký tự.
+- Đổi chữ hoa thành chữ thường.
+
+### Ý tưởng và sơ đồ
+
+Với `["Hello", "Alaska", "Dad", "Peace"]`:
+
+```mermaid
+flowchart TD
+    H["Hello → h:1, e:0, l:1, o:0<br/>hàng {0, 1}"] --> X1["loại"]
+    A["Alaska → a,l,s,k đều hàng 1<br/>hàng {1}"] --> K1["giữ"]
+    D["Dad → d, a đều hàng 1<br/>hàng {1}"] --> K2["giữ"]
+    P["Peace → p:0, e:0, a:1, c:2<br/>hàng {0, 1, 2}"] --> X2["loại"]
+    K1 --> R(["[Alaska, Dad]"])
+    K2 --> R
+```
+
+### Các bước giải
+
+1. Ánh xạ mỗi chữ của `qwertyuiop`, `asdfghjkl`, `zxcvbnm` tới 0, 1, 2.
+2. Với mỗi từ, đổi về chữ thường và gom tập số hàng của các chữ.
+3. Giữ từ nếu tập chỉ có một phần tử.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng số chữ cái của mọi từ).
+- **Bộ nhớ:** O(1) cho bảng 26 chữ, cộng kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Tiền xử lý** một bảng tra cứu nhỏ thường gọn hơn kiểm tra lặp đi lặp lại.
+- Đảo chiều câu hỏi ("chữ thuộc nhóm nào" thay vì "nhóm có chứa chữ không") là mẹo hay khi phân loại.
+- Nhớ chuẩn hóa chữ hoa / thường trước khi tra.
+
+### Bài nâng cao gợi ý
+
+- [242. Valid Anagram](#p0242): đếm tần suất ký tự bằng mảng 26 phần tử.
+- [1160. Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/): kiểm tra từ có gõ được từ một kho chữ cái, dùng bảng đếm.
+- [771. Jewels and Stones](https://leetcode.com/problems/jewels-and-stones/): tra cứu tập ký tự bằng bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String)
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)

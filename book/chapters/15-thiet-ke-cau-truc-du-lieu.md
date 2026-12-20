@@ -48,9 +48,8 @@ flowchart TD
 | 355 | [Design Twitter](#p0355) | Trung bình | Per-user timestamped tweet lists merged with a max-heap (k-way merge) |
 | 380 | [Insert Delete GetRandom O(1)](#p0380) | Trung bình | Array plus value-to-index map, swap with last on delete |
 | 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) | Khó | Array plus value-to-index-set map, swap with last on delete |
-| 382 | [Linked List Random Node](#p0382) | Trung bình | Reservoir sampling (keep the k-th item with probability 1/k) |
-| 384 | [Shuffle an Array](#p0384) | Trung bình | Fisher-Yates shuffle |
-| 398 | [Random Pick Index](#p0398) | Trung bình | Value-to-indexes hash map (reservoir sampling as the O(1)-memory variant) |
+| 432 | [All O`one Data Structure](#p0432) | Khó | Hash map into a doubly linked list of count buckets |
+| 460 | [LFU Cache](#p0460) | Khó | Hash maps of key nodes and frequency lists |
 
 ---
 
@@ -131,19 +130,19 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [460. LFU Cache](https://leetcode.com/problems/lfu-cache/): loại theo **tần suất** dùng ít nhất, hòa thì theo LRU; cần bảng băm từ tần suất tới danh sách đôi.
+- [460. LFU Cache](#p0460): loại theo **tần suất** dùng ít nhất, hòa thì theo LRU; cần bảng băm từ tần suất tới danh sách đôi.
 - [155. Min Stack](#p0155): một bài thiết kế khác, giữ thêm thông tin phụ để trả lời truy vấn trong O(1).
 - [706. Design HashMap](https://leetcode.com/problems/design-hashmap/): tự cài đặt bảng băm, phần nền của bài này.
 - [380. Insert Delete GetRandom O(1)](#p0380): lại ghép bảng băm với một cấu trúc khác (mảng) để mọi thao tác đều O(1).
 
 ### Bài liên quan (cùng tag)
 
+- [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
 - [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
 - [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
-- [160. Intersection of Two Linked Lists](06-danh-sach-lien-ket.md#p0160) (Hash Table, Linked List)
-- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
 
 ---
 
@@ -305,11 +304,11 @@ Quan sát: mỗi nút được đẩy vào đúng một lần và lấy ra đún
 ### Bài liên quan (cùng tag)
 
 - [341. Flatten Nested List Iterator](#p0341) (Design, Iterator, Stack, Tree)
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Search Tree, Binary Tree, Design, Tree)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Stack, Tree)
 - [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
 - [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Search Tree, Binary Tree, Tree)
-- [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -642,7 +641,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [480. Sliding Window Median](https://leetcode.com/problems/sliding-window-median/): trung vị của cửa sổ trượt; phải xóa phần tử cũ khỏi hai đống, thường dùng xóa lười.
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480): trung vị của cửa sổ trượt; phải xóa phần tử cũ khỏi hai đống, thường dùng xóa lười.
 - [703. Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/): chỉ cần một đống kích thước k, phiên bản đơn giản của ý tưởng "giữ ranh giới".
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): phần tử thứ k với dữ liệu tĩnh, so sánh đống với chọn nhanh (quickselect).
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004): trung vị của hai mảng đã sắp xếp, cũng là bài tìm "điểm cắt" nhưng bằng tìm kiếm nhị phân.
@@ -743,19 +742,19 @@ Bộ kiểm thử của repo kiểm tra theo kiểu khứ hồi giống LeetCode
 
 ### Bài nâng cao gợi ý
 
-- [449. Serialize and Deserialize BST](https://leetcode.com/problems/serialize-and-deserialize-bst/): với BST, chỉ cần thứ tự trước, không cần ký hiệu rỗng, nhờ tính chất trái nhỏ phải lớn.
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449): với BST, chỉ cần thứ tự trước, không cần ký hiệu rỗng, nhờ tính chất trái nhỏ phải lớn.
 - [428. Serialize and Deserialize N-ary Tree](https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/): mỗi nút có số con thay đổi, phải ghi thêm số con hoặc dấu kết thúc.
 - [331. Verify Preorder Serialization of a Binary Tree](04-xu-ly-chuoi.md#p0331): kiểm tra một chuỗi thứ tự trước có ký hiệu `#` có hợp lệ không, mà không dựng cây.
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105): dựng cây từ hai phép duyệt, cách tiếp cận đối lập với ký hiệu rỗng.
 
 ### Bài liên quan (cùng tag)
 
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Tree, Breadth-First Search, Depth-First Search, Design, String, Tree)
 - [100. Same Tree](13-cay-nhi-phan.md#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [112. Path Sum](13-cay-nhi-phan.md#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [116. Populating Next Right Pointers in Each Node](13-cay-nhi-phan.md#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -927,11 +926,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [146. LRU Cache](#p0146) (Design, Hash Table, Linked List)
+- [432. All O`one Data Structure](#p0432) (Design, Hash Table, Linked List)
+- [460. LFU Cache](#p0460) (Design, Hash Table, Linked List)
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023) (Heap (Priority Queue), Linked List)
 - [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
 - [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
-- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
-- [160. Intersection of Two Linked Lists](06-danh-sach-lien-ket.md#p0160) (Hash Table, Linked List)
 
 ---
 
@@ -1006,17 +1005,17 @@ Kiểm thử bài ngẫu nhiên thế nào? Không thể đòi một giá trị 
 
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381): cho phép trùng lặp, mỗi giá trị cần một tập chỉ số.
 - [146. LRU Cache](#p0146): LRU Cache, lại là bảng băm ghép với một cấu trúc khác (danh sách liên kết đôi).
-- [398. Random Pick Index](#p0398): chọn ngẫu nhiên đều một chỉ số mang giá trị cho trước.
+- [398. Random Pick Index](19-ngau-nhien-va-lay-mau.md#p0398): chọn ngẫu nhiên đều một chỉ số mang giá trị cho trước.
 - [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn ngẫu nhiên trừ một danh sách đen, dùng lại mẹo ánh xạ phần tử "xấu" sang phần tử ở cuối.
 
 ### Bài liên quan (cùng tag)
 
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table, Math, Randomized)
-- [384. Shuffle an Array](#p0384) (Array, Design, Math, Randomized)
+- [384. Shuffle an Array](19-ngau-nhien-va-lay-mau.md#p0384) (Array, Design, Math, Randomized)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
-- [398. Random Pick Index](#p0398) (Hash Table, Math, Randomized)
+- [398. Random Pick Index](19-ngau-nhien-va-lay-mau.md#p0398) (Hash Table, Math, Randomized)
 
 ---
 
@@ -1090,256 +1089,187 @@ Kiểm thử: một lần `getRandom` được chấp nhận nếu là một tro
 
 - [380. Insert Delete GetRandom O(1)](#p0380): phiên bản không trùng lặp, nên làm trước.
 - [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số khi không thể "trải" mỗi đơn vị trọng số thành một ô; dùng tổng tiền tố và tìm kiếm nhị phân.
-- [382. Linked List Random Node](#p0382): chọn ngẫu nhiên đều khi không truy cập được theo chỉ số.
+- [382. Linked List Random Node](19-ngau-nhien-va-lay-mau.md#p0382): chọn ngẫu nhiên đều khi không truy cập được theo chỉ số.
 - [146. LRU Cache](#p0146): thiết kế cấu trúc O(1) bằng bảng băm ghép danh sách liên kết.
 
 ### Bài liên quan (cùng tag)
 
 - [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table, Math, Randomized)
-- [384. Shuffle an Array](#p0384) (Array, Design, Math, Randomized)
+- [384. Shuffle an Array](19-ngau-nhien-va-lay-mau.md#p0384) (Array, Design, Math, Randomized)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
-- [398. Random Pick Index](#p0398) (Hash Table, Math, Randomized)
+- [398. Random Pick Index](19-ngau-nhien-va-lay-mau.md#p0398) (Hash Table, Math, Randomized)
 
 ---
 
-## <a id="p0382"></a>382. Linked List Random Node
+## <a id="p0432"></a>432. All O`one Data Structure
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-random-node/) · [Lời giải 4 ngôn ngữ](../../medium/0382-linked-list-random-node/)
+**Độ khó:** Khó · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/all-oone-data-structure/) · [Lời giải 4 ngôn ngữ](../../hard/0432-all-oone-data-structure/)
 
 ### Bài toán hỏi gì
 
-Cho đầu một danh sách liên kết đơn. Xây một đối tượng có `getRandom()` trả về giá trị của một nút được chọn ngẫu nhiên, mọi nút có xác suất như nhau. Câu hỏi mở rộng: nếu danh sách rất dài, không biết trước độ dài, và không được dùng thêm bộ nhớ thì sao?
+Thiết kế một bộ đếm cho các khóa chuỗi: tăng số đếm của một khóa, giảm số đếm (về 0 thì khóa biến mất), lấy ra một khóa có số đếm lớn nhất và một khóa có số đếm nhỏ nhất. Mọi thao tác phải chạy trong O(1) trung bình; khi rỗng thì hai truy vấn trả về chuỗi rỗng.
 
 ### Cách nghĩ
 
-- **Cách dễ nhất:** chép các giá trị vào một mảng trong hàm khởi tạo; `getRandom` lấy một chỉ số ngẫu nhiên, O(1). Tốn O(n) bộ nhớ.
-- **Cách thứ hai:** đếm độ dài `n`, chọn ngẫu nhiên `k`, đi tới nút thứ `k`. Không tốn bộ nhớ nhưng cần **biết `n`**, tức phải đi hết danh sách một lượt trước.
-- **Câu hỏi then chốt:** có chọn đều được trong **một lượt**, khi đang đi mà chưa biết còn bao nhiêu nút phía sau? Hãy nghĩ như người xem một dòng dữ liệu chảy qua: sau khi đã thấy `k` phần tử, ta muốn "lựa chọn hiện tại" là mỗi phần tử trong `k` phần tử đó với xác suất `1/k`.
-- **Quy nạp:** giả sử sau `k - 1` phần tử điều đó đúng. Phần tử thứ `k` đến: lấy nó với xác suất `1/k`, ngược lại giữ lựa chọn cũ. Mỗi phần tử cũ được giữ với xác suất `(1/(k-1)) * ((k-1)/k) = 1/k`. Bất biến được duy trì: đây là **lấy mẫu hồ chứa** (reservoir sampling) với hồ chứa cỡ 1.
-- Đánh đổi: mỗi lần gọi phải đi hết danh sách, O(n) thời gian, để đổi lấy O(1) bộ nhớ và không cần biết độ dài.
+- **Ngây thơ:** bảng băm khóa → số đếm, mỗi lần truy vấn max/min thì quét toàn bộ: O(n). Thêm một heap thì max/min nhanh nhưng tăng/giảm tốn O(log n) và phải xử lý phần tử lỗi thời.
+- **Quan sát then chốt:** số đếm chỉ thay đổi **đúng 1 đơn vị** mỗi lần. Một khóa đang ở mức `c` chỉ có thể sang `c + 1` hoặc `c − 1`, tức là sang **hàng xóm** trong danh sách các mức đếm đã sắp xếp. Không bao giờ cần "tìm chỗ chèn".
+- **Câu hỏi đúng:** cấu trúc nào giữ các mức đếm theo thứ tự, cho phép chèn một mức mới ngay cạnh một mức có sẵn và xóa một mức rỗng trong O(1)? Đó là **danh sách liên kết đôi**.
+- Thiết kế: danh sách liên kết đôi các **xô** (bucket), mỗi xô là một mức đếm và chứa tập các khóa có đúng mức đó; xô đầu có mức nhỏ nhất, xô cuối có mức lớn nhất. Một bảng băm ánh xạ khóa → xô của nó. Đây là cùng tinh thần "bảng băm + danh sách liên kết đôi" của [146. LRU Cache](#p0146).
 
 ### Kiến thức cần có trước
 
-- Duyệt danh sách liên kết ([206. Reverse Linked List](06-danh-sach-lien-ket.md#p0206)).
-- Xác suất cơ bản: biến cố độc lập, nhân xác suất.
-- Quy nạp toán học để chứng minh một bất biến.
+- Danh sách liên kết đôi với nút lính canh (sentinel) đầu và cuối.
+- Thiết kế LRU Cache ở [146. LRU Cache](#p0146): bảng băm trỏ thẳng vào nút để thao tác O(1).
+- Tập hợp băm (set) để thêm/xóa khóa trong một xô.
 
 ### Ý tưởng và sơ đồ
 
-Xác suất cuối cùng để nút thứ `k` được chọn: nó phải được lấy ở lượt của mình, rồi **sống sót** qua mọi nút sau:
+Trạng thái sau khi `inc("a")`, `inc("b")`, `inc("b")`, `inc("c")`:
 
 ```mermaid
 flowchart LR
-    A["lượt k: lấy<br/>1/k"] --> B["lượt k+1: không bị thay<br/>k/(k+1)"]
-    B --> C["lượt k+2: không bị thay<br/>(k+1)/(k+2)"]
-    C --> D["..."]
-    D --> E["lượt n: không bị thay<br/>(n-1)/n"]
-    E --> F(["tích rút gọn = 1/n"])
+    H(["head"]) --> B1["xô 1<br/>{a, c}"] --> B2["xô 2<br/>{b}"] --> T(["tail"])
 ```
 
-Một lần chạy trên danh sách `1 -> 2 -> 3`:
+Gọi `inc("a")`: `a` đang ở xô 1, xô kế tiếp có mức 2 = 1 + 1, nên chỉ cần chuyển `a` sang đó. Gọi tiếp `inc("b")`: xô kế tiếp của xô 2 là `tail`, nên tạo xô 3 mới ngay sau xô 2; xô 2 rỗng thì gỡ ra.
 
 ```mermaid
 flowchart TD
-    A["nút 1, k = 1<br/>xác suất lấy 1/1: chosen = 1"] --> B["nút 2, k = 2<br/>xác suất lấy 1/2: giả sử không lấy"]
-    B --> C["nút 3, k = 3<br/>xác suất lấy 1/3: giả sử lấy, chosen = 3"]
-    C --> D(["trả 3"])
+    S["inc(key)"] --> C["cur = xô của key<br/>(khóa mới: cur = head, mức 0)"]
+    C --> Q{"cur.next có mức<br/>cur.count + 1?"}
+    Q -- "Có" --> M["Chuyển key sang cur.next"]
+    Q -- "Không" --> N["Tạo xô mức cur.count + 1<br/>chèn ngay sau cur"] --> M
+    M --> E{"cur rỗng và<br/>không phải head?"}
+    E -- "Có" --> R["Gỡ cur khỏi danh sách"]
+    E -- "Không" --> OK(["Xong"])
+    R --> OK
 ```
 
-"Lấy với xác suất `1/k`" được viết là: sinh số nguyên ngẫu nhiên trong `0..k-1` và kiểm tra bằng `0`. Nút đầu tiên luôn được lấy (`1/1`), nên kết quả không bao giờ rỗng.
-
-Bộ kiểm thử chấp nhận một lần gọi nếu kết quả là giá trị của một nút, và có các ca gọi hàng chục nghìn lần để kiểm tra mỗi nút ra xấp xỉ như nhau (giá trị lặp ở nhiều nút thì ra nhiều hơn tương ứng).
+`dec` đối xứng: chuyển khóa sang xô mức `count − 1` ở ngay trước (tạo nếu chưa có), hoặc xóa hẳn khóa nếu mức đang là 1. `getMinKey` lấy một khóa bất kỳ của `head.next`, `getMaxKey` lấy một khóa bất kỳ của `tail.prev`.
 
 ### Các bước giải
 
-1. Khởi tạo: chỉ lưu `head`.
-2. `getRandom()`: `chosen = 0`, `k = 0`; với mỗi nút: `k += 1`; nếu `random(0..k-1) == 0` thì `chosen = node.val`.
-3. Trả `chosen`.
+1. Tạo hai xô lính canh `head`, `tail` nối nhau và bảng `where` (khóa → xô).
+2. `inc(key)`: lấy `cur` (hoặc `head` cho khóa mới). Nếu `cur.next` không có mức `cur.count + 1` thì chèn xô mới sau `cur`. Thêm khóa vào xô đó, cập nhật `where`, bỏ khóa khỏi `cur` và gỡ `cur` nếu rỗng.
+3. `dec(key)`: nếu mức là 1, xóa khóa khỏi `where`; ngược lại chèn (nếu cần) xô mức `count − 1` trước `cur` và chuyển khóa sang. Gỡ `cur` nếu rỗng.
+4. `getMaxKey` / `getMinKey`: danh sách rỗng thì trả `""`, ngược lại lấy một khóa của xô cuối / xô đầu.
 
 ### Độ phức tạp
 
-- **Thời gian:** O(1) khởi tạo, O(n) mỗi lần `getRandom`.
-- **Bộ nhớ:** O(1) thêm.
+- **Thời gian:** O(1) trung bình cho mọi thao tác (chỉ thao tác con trỏ và bảng băm).
+- **Bộ nhớ:** O(số khóa), số xô không vượt quá số khóa.
 
 ### Sau bài này bạn nên biết
 
-- **Lấy mẫu hồ chứa:** chọn đều một (hoặc `m`) phần tử từ một dòng dữ liệu độ dài không biết trước, trong một lượt, bộ nhớ O(m). Với hồ cỡ `m`: phần tử thứ `k > m` vào hồ với xác suất `m/k` và thay một ô ngẫu nhiên.
-- Chứng minh thuật toán ngẫu nhiên bằng **bất biến + quy nạp**, hoặc bằng **tích rút gọn**.
-- Biết cân nhắc: nhiều truy vấn trên dữ liệu cố định thì chép ra mảng (O(1) mỗi truy vấn); dữ liệu dạng dòng hoặc bộ nhớ hạn hẹp thì dùng hồ chứa.
-- Lỗi lệch một: `k` đếm từ 1, xác suất là `1/k` chứ không phải `1/(k+1)`.
+- Khi giá trị chỉ thay đổi **từng bước một**, danh sách liên kết sắp xếp sẵn thay thế được heap hay cây cân bằng.
+- Mẫu **"bảng băm trỏ vào nút của danh sách liên kết đôi"** là xương sống của nhiều bài thiết kế O(1).
+- Nút lính canh giúp bỏ hết các trường hợp đặc biệt khi chèn/xóa ở hai đầu.
+- Bẫy: quên gỡ xô rỗng thì `getMinKey` sẽ trả về khóa của một xô không còn ai; quên coi `head` như "mức 0" thì phải viết riêng nhánh cho khóa mới.
 
 ### Bài nâng cao gợi ý
 
-- [398. Random Pick Index](#p0398): chọn đều một chỉ số mang giá trị cho trước; hồ chứa chỉ đếm các phần tử khớp.
-- [384. Shuffle an Array](#p0384): hoán vị ngẫu nhiên đều, cùng kiểu lập luận "mỗi bước chọn đều trong phần còn lại".
-- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
-- [380. Insert Delete GetRandom O(1)](#p0380): chọn ngẫu nhiên đều trên một tập thay đổi liên tục.
+- [460. LFU Cache](#p0460): cũng là danh sách các mức tần suất, thêm yêu cầu loại bỏ theo tần suất rồi theo thời gian.
+- [380. Insert Delete GetRandom O(1)](#p0380): một thiết kế O(1) khác, kết hợp mảng và bảng băm.
+- [146. LRU Cache](#p0146): bài nền của mẫu bảng băm cộng danh sách liên kết đôi.
 
 ### Bài liên quan (cùng tag)
 
-- [398. Random Pick Index](#p0398) (Math, Randomized, Reservoir Sampling)
-- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Linked List, Math)
-- [380. Insert Delete GetRandom O(1)](#p0380) (Math, Randomized)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Math, Randomized)
-- [384. Shuffle an Array](#p0384) (Math, Randomized)
-- [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
+- [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
+- [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
+- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
 
 ---
 
-## <a id="p0384"></a>384. Shuffle an Array
+## <a id="p0460"></a>460. LFU Cache
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/shuffle-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0384-shuffle-an-array/)
-
-### Bài toán hỏi gì
-
-Thiết kế một lớp dựng từ một mảng số nguyên với hai thao tác: `shuffle()` trả về một cách sắp xếp ngẫu nhiên của mảng sao cho **mọi hoán vị có xác suất như nhau**, và `reset()` trả về mảng theo thứ tự ban đầu.
-
-### Cách nghĩ
-
-- **Ý tưởng tự nhiên:** rút ngẫu nhiên từng phần tử ra khỏi một "túi" và xếp lần lượt. Đúng và đều, nhưng xóa khỏi giữa mảng tốn O(n) mỗi lần, tổng O(n²).
-- **Làm "túi" rẻ hơn:** giữ phần đầu mảng `a[0..i]` là túi các phần tử chưa xếp. Rút một phần tử ngẫu nhiên `a[j]` với `j` trong `0..i`, **đổi chỗ** nó với `a[i]`: ô `i` đã xếp xong, túi co lại còn `a[0..i-1]`. Mỗi lần rút O(1). Đây là **Fisher-Yates**.
-- **Vì sao đều?** Các lựa chọn độc lập, có `n * (n-1) * ... * 1 = n!` dãy lựa chọn đồng khả năng, mỗi dãy cho một hoán vị khác nhau. Vậy mỗi hoán vị có xác suất đúng `1/n!`.
-- **Hai lỗi kinh điển, đều cho kết quả lệch:**
-  - với **mỗi** vị trí `i` (đủ `n` vị trí), đổi với một `j` chọn trong **toàn mảng** `0..n-1`: có `n^n` kết quả đồng khả năng, mà `n^n` không chia hết cho `n!` khi `n >= 3`, nên chắc chắn có hoán vị được ưu ái;
-  - chọn `j` trong `0..i-1` (bỏ `i`): phần tử không bao giờ được "đứng yên", chỉ sinh ra các hoán vị vòng (thuật toán Sattolo).
-- **`reset`:** giữ một bản sao của mảng gốc và không bao giờ sửa nó; mỗi lần `shuffle` làm trên một bản sao mới.
-
-### Kiến thức cần có trước
-
-- Hoán vị và số hoán vị `n!` ([46. Permutations](09-quay-lui.md#p0046)).
-- Sinh số nguyên ngẫu nhiên đều trong một đoạn, chú ý biên có bao gồm hay không.
-- Đổi chỗ hai phần tử trong mảng.
-
-### Ý tưởng và sơ đồ
-
-Một lần chạy trên `[1, 2, 3]` (phần đã xếp xong nằm bên phải dấu `|`):
-
-```mermaid
-flowchart TD
-    A["a = [1, 2, 3]<br/>i = 2: chọn j trong 0..2, giả sử j = 0"] --> B["đổi a[2], a[0]<br/>a = [3, 2 | 1]"]
-    B --> C["i = 1: chọn j trong 0..1, giả sử j = 1<br/>đứng yên: a = [3 | 2, 1]"]
-    C --> D(["kết quả [3, 2, 1]"])
-```
-
-So sánh số kết quả đồng khả năng của cách đúng và cách sai với `n = 3`:
-
-```mermaid
-flowchart LR
-    F["Fisher-Yates<br/>3 x 2 = 6 dãy lựa chọn"] --> G(["6 hoán vị, mỗi cái 1/6"])
-    N["Chọn j trong toàn mảng<br/>3 x 3 x 3 = 27 dãy"] --> H(["27 không chia hết cho 6<br/>một số hoán vị ra 5/27, số khác 4/27"])
-```
-
-Bộ kiểm thử không thể đòi một thứ tự cố định. Một lần `shuffle` được chấp nhận nếu là **một hoán vị** của mảng gốc; các ca lấy mẫu gọi `shuffle` hàng chục nghìn lần và kiểm tra **mọi hoán vị xuất hiện xấp xỉ như nhau**. Ngưỡng đủ rộng để lời giải đúng không bao giờ trượt, nhưng đủ chặt để bắt cả hai lỗi ở trên.
-
-### Các bước giải
-
-1. Khởi tạo: lưu bản sao `original`.
-2. `reset()`: trả một bản sao của `original`.
-3. `shuffle()`: `a = bản sao original`; với `i` từ `n - 1` xuống `1`: chọn `j` ngẫu nhiên đều trong `0..i`, đổi `a[i]` và `a[j]`; trả `a`.
-
-### Độ phức tạp
-
-- **Thời gian:** O(n) cho mỗi `shuffle` và `reset`.
-- **Bộ nhớ:** O(n) cho bản gốc và bản sao trả về.
-
-### Sau bài này bạn nên biết
-
-- **Fisher-Yates** là cách chuẩn để xáo trộn đều trong O(n); thuộc lòng biên `0..i` **có bao gồm `i`**.
-- Kiểm tra một thuật toán ngẫu nhiên có đều không bằng cách **đếm số kết quả đồng khả năng** và so với số kết quả mong muốn.
-- Xáo trộn bằng cách sắp xếp theo khóa ngẫu nhiên cũng đều nhưng tốn O(n log n); sắp xếp với hàm so sánh ngẫu nhiên thì **sai**.
-- Tách dữ liệu gốc khỏi dữ liệu làm việc để `reset` luôn đúng.
-
-### Bài nâng cao gợi ý
-
-- [382. Linked List Random Node](#p0382): chọn đều một phần tử trong một lượt, lập luận xác suất tương tự.
-- [380. Insert Delete GetRandom O(1)](#p0380): chọn ngẫu nhiên đều trên tập thay đổi.
-- [470. Implement Rand10() Using Rand7()](https://leetcode.com/problems/implement-rand10-using-rand7/): tạo phân phối đều mới từ một nguồn ngẫu nhiên khác, bằng phương pháp loại bỏ.
-- [46. Permutations](09-quay-lui.md#p0046): liệt kê mọi hoán vị, để thấy `n!` kết quả mà Fisher-Yates phải phủ đều.
-
-### Bài liên quan (cùng tag)
-
-- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Math, Randomized)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Math, Randomized)
-- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
-- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
-- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)
-- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
-
----
-
-## <a id="p0398"></a>398. Random Pick Index
-
-**Độ khó:** Trung bình · **Tag:** Hash Table, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-index/) · [Lời giải 4 ngôn ngữ](../../medium/0398-random-pick-index/)
+**Độ khó:** Khó · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/lfu-cache/) · [Lời giải 4 ngôn ngữ](../../hard/0460-lfu-cache/)
 
 ### Bài toán hỏi gì
 
-Cho một mảng số nguyên có thể có phần tử trùng. Xây một đối tượng có `pick(target)` trả về một chỉ số `i` với `nums[i] == target`, chọn ngẫu nhiên đều trong mọi chỉ số như vậy. Giá trị `target` luôn có trong mảng.
+Thiết kế bộ nhớ đệm khóa-giá trị có sức chứa cố định, `get` và `put` đều O(1) trung bình. Khi đầy mà cần thêm khóa mới, loại khóa được dùng **ít lần nhất**; nếu hòa, loại khóa có lần dùng gần nhất **cũ nhất**. Cả `get` lẫn `put` lên khóa đã có đều tính là một lần dùng.
 
 ### Cách nghĩ
 
-- **Ngây thơ:** mỗi lần `pick`, quét mảng gom các chỉ số khớp vào một danh sách tạm rồi chọn ngẫu nhiên. Đúng, nhưng tốn O(n) thời gian **và** O(n) bộ nhớ tạm cho mỗi lần gọi.
-- **Câu hỏi then chốt 1: dữ liệu có đổi không?** Không. Mảng cố định, chỉ có truy vấn lặp lại. Vậy những gì lần nào cũng tính lại thì nên **tính một lần trong hàm khởi tạo**: bảng băm `giá trị -> danh sách chỉ số`. Sau đó mỗi `pick` chỉ là một lần chọn ngẫu nhiên trong danh sách, O(1). Mỗi chỉ số khớp chiếm đúng một ô nên xác suất bằng nhau. Đây là lời giải của chúng ta.
-- **Câu hỏi then chốt 2: nếu bộ nhớ là ràng buộc?** Mảng rất lớn, hoặc dữ liệu là một dòng chảy không lưu được. Khi đó dùng **lấy mẫu hồ chứa** như [382. Linked List Random Node](#p0382): quét mảng, đếm số phần tử khớp đã gặp; ở phần tử khớp thứ `k`, lấy chỉ số của nó với xác suất `1/k`. Kết quả đều, bộ nhớ O(1), nhưng mỗi lần gọi O(n).
-- Bài này dạy cách **chọn giữa tiền xử lý và xử lý tại chỗ** dựa trên số truy vấn và giới hạn bộ nhớ; đó mới là điều người phỏng vấn muốn nghe.
+- **Ngây thơ:** lưu số lần dùng và thời điểm dùng cho mỗi khóa, khi cần loại thì quét tìm `(số lần nhỏ nhất, thời điểm cũ nhất)`: O(n) mỗi lần loại. Dùng heap thì O(log n), nhưng đề đòi O(1).
+- **Liệt kê thao tác cần O(1)**, như ở [146. LRU Cache](#p0146):
+  1. tìm một khóa → bảng băm;
+  2. tăng số lần dùng của một khóa và cập nhật độ "mới" của nó;
+  3. tìm khóa cần loại: trong **nhóm số lần nhỏ nhất**, khóa cũ nhất.
+- **Câu hỏi then chốt:** "khóa cũ nhất trong một nhóm" là gì? Chính là bài LRU thu nhỏ! Vậy hãy **chia khóa thành các nhóm theo số lần dùng**, mỗi nhóm là một danh sách giữ thứ tự gần đây như LRU. Bảng băm `số lần → nhóm`.
+- Một lần dùng chỉ **chuyển khóa từ nhóm `f` sang cuối nhóm `f + 1`**: O(1) nếu ta cầm sẵn nút (danh sách liên kết đôi, hoặc `OrderedDict` / `Set` giữ thứ tự chèn).
+- Còn "nhóm nhỏ nhất" thì sao, chẳng lẽ phải tìm? Không: giữ biến `minFreq`. Nó chỉ thay đổi trong hai tình huống, cả hai đều O(1):
+  - khóa vừa dùng là khóa cuối cùng của nhóm `f == minFreq` → `minFreq = f + 1`;
+  - thêm khóa mới → `minFreq = 1`. Việc loại bỏ chỉ xảy ra ngay trước khi thêm khóa mới, nên ta không bao giờ phải tính lại `minFreq` từ đầu.
 
 ### Kiến thức cần có trước
 
-- Bảng băm ánh xạ giá trị tới danh sách ([1. Two Sum](01-mang-va-bang-bam.md#p0001), [49. Group Anagrams](01-mang-va-bang-bam.md#p0049)).
-- Lấy mẫu hồ chứa cỡ 1 ([382. Linked List Random Node](#p0382)).
-- Sinh chỉ số ngẫu nhiên đều.
+- Bộ nhớ đệm LRU ([146. LRU Cache](#p0146)): bảng băm + danh sách liên kết đôi.
+- Cấu trúc giữ thứ tự chèn: `OrderedDict` (Python), `Map`/`Set` (JS), `LinkedList` với nút lưu sẵn (C#).
+- Tư duy thiết kế: ghép nhiều cấu trúc, mỗi cái lo một thao tác.
 
 ### Ý tưởng và sơ đồ
 
-Tiền xử lý `nums = [1, 2, 3, 3, 3]` rồi trả lời `pick(3)`:
+Bố cục dữ liệu: bảng khóa trỏ vào nút; các nhóm theo số lần dùng, trong mỗi nhóm khóa cũ nhất đứng đầu.
 
 ```mermaid
 flowchart LR
-    A["nums = [1, 2, 3, 3, 3]"] --> B["where:<br/>1 → [0]<br/>2 → [1]<br/>3 → [2, 3, 4]"]
-    B --> C["pick(3): danh sách [2, 3, 4]<br/>chọn ô ngẫu nhiên"]
-    C --> D(["2, 3 hoặc 4<br/>mỗi chỉ số 1/3"])
+    subgraph KEYS["Bảng khóa: key → (value, freq)"]
+        K1["1 → (1, 2)"]
+        K3["3 → (3, 1)"]
+        K4["4 → (4, 1)"]
+    end
+    subgraph GROUPS["Nhóm theo số lần dùng"]
+        F1["freq 1: [3, 4]<br/>3 cũ nhất"]
+        F2["freq 2: [1]"]
+    end
+    MF["minFreq = 1"] --> F1
 ```
 
-Chọn cách nào:
+Diễn biến với sức chứa 2:
 
 ```mermaid
 flowchart TD
-    Q{"Nhiều lần pick<br/>trên cùng một mảng?"} -- "Có, đủ bộ nhớ" --> H["bảng băm giá trị → chỉ số<br/>O(n) dựng, O(1) mỗi pick"]
-    Q -- "Bộ nhớ hạn hẹp<br/>hoặc dữ liệu dạng dòng" --> R["lấy mẫu hồ chứa<br/>O(1) bộ nhớ, O(n) mỗi pick"]
+    A["put(1,1), put(2,2)<br/>freq 1: [1, 2], minFreq = 1"] --> B["get(1) = 1<br/>freq 1: [2], freq 2: [1]"]
+    B --> C["put(3,3): đầy, loại đầu nhóm minFreq = 1 là 2<br/>freq 1: [3], freq 2: [1]"]
+    C --> D["get(2) = -1; get(3) = 3<br/>freq 2: [1, 3], minFreq = 2"]
+    D --> E["put(4,4): đầy, loại đầu nhóm 2 là 1 (cũ hơn 3)<br/>freq 1: [4], freq 2: [3], minFreq = 1"]
+    E --> F(["get(1) = -1, get(3) = 3, get(4) = 4"])
 ```
-
-Bộ kiểm thử chấp nhận một lần `pick` nếu kết quả là một trong các chỉ số đúng, và có các ca gọi `pick` hàng chục nghìn lần để kiểm tra mỗi chỉ số khớp xuất hiện xấp xỉ như nhau, với ngưỡng rộng để lời giải đúng không bao giờ trượt.
 
 ### Các bước giải
 
-1. Khởi tạo: với mỗi `i`, thêm `i` vào `where[nums[i]]`.
-2. `pick(target)`: `idxs = where[target]`; trả `idxs[chỉ số ngẫu nhiên trong 0..len-1]`.
+1. `touch(key)`: gỡ khóa khỏi nhóm `f`; nếu nhóm rỗng thì xóa nhóm và, nếu `f == minFreq`, đặt `minFreq = f + 1`; thêm khóa vào cuối nhóm `f + 1`, cập nhật `freq`.
+2. `get(key)`: không có thì trả về -1; có thì `touch` rồi trả về giá trị.
+3. `put(key, value)`: sức chứa 0 thì bỏ qua. Khóa đã có: cập nhật giá trị và `touch`. Khóa mới: nếu đầy, gỡ khóa đầu nhóm `minFreq` (xóa nhóm nếu rỗng) và xóa nó khỏi bảng khóa; thêm khóa với `freq = 1` vào cuối nhóm 1, đặt `minFreq = 1`.
 
 ### Độ phức tạp
 
-- **Thời gian:** O(n) để dựng, O(1) mỗi lần `pick`.
-- **Bộ nhớ:** O(n) cho bảng băm (biến thể hồ chứa: O(1) bộ nhớ nhưng O(n) mỗi lần `pick`).
+- **Thời gian:** O(1) trung bình cho mỗi thao tác.
+- **Bộ nhớ:** O(capacity) cho bảng khóa và các nhóm.
 
 ### Sau bài này bạn nên biết
 
-- Dữ liệu cố định + nhiều truy vấn: **tiền xử lý** một lần để mỗi truy vấn rẻ.
-- Dữ liệu không lưu được hoặc chỉ đọc một lượt: **lấy mẫu hồ chứa**, chỉ đếm những phần tử thỏa điều kiện.
-- "Mỗi ứng viên chiếm đúng một ô rồi chọn ô đều" là cách đơn giản nhất để có phân phối đều (hoặc tỉ lệ với tần suất).
-- Nêu được ưu nhược của cả hai cách thường quan trọng hơn chọn đúng một cách.
+- LFU = **LRU lồng trong các nhóm tần suất**; nhận ra bài cũ bên trong bài mới là kỹ năng thiết kế quan trọng.
+- Duy trì **cực trị một cách lười** (`minFreq`) khi biết chính xác lúc nào nó có thể thay đổi, thay vì dùng heap.
+- Lỗi kinh điển: quên rằng `put` lên khóa đã có cũng là một lần dùng; quên xóa nhóm rỗng; cập nhật `minFreq` sai khi nhóm nhỏ nhất vừa rỗng.
+- Thứ tự gỡ bỏ trước rồi mới thêm: khóa mới có `freq = 1` không bao giờ bị loại ngay lập tức.
 
 ### Bài nâng cao gợi ý
 
-- [382. Linked List Random Node](#p0382): lấy mẫu hồ chứa trên danh sách liên kết.
-- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
-- [380. Insert Delete GetRandom O(1)](#p0380): chọn ngẫu nhiên khi tập phần tử thay đổi.
-- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn đều trong một khoảng trừ các giá trị cấm, lại là bài tiền xử lý bằng bảng băm.
+- [146. LRU Cache](#p0146): nền tảng của bài này, nên làm trước.
+- [895. Maximum Frequency Stack](https://leetcode.com/problems/maximum-frequency-stack/): nhóm phần tử theo tần suất, mỗi nhóm là một ngăn xếp, giữ `maxFreq` theo cách tương tự `minFreq`.
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381): lại ghép bảng băm với một cấu trúc khác để mọi thao tác O(1), phải cẩn thận cập nhật cả hai phía khi xóa.
 
 ### Bài liên quan (cùng tag)
 
-- [380. Insert Delete GetRandom O(1)](#p0380) (Hash Table, Math, Randomized)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Hash Table, Math, Randomized)
-- [382. Linked List Random Node](#p0382) (Math, Randomized, Reservoir Sampling)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math)
-- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Hash Table, Math)
+- [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
+- [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
+- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)

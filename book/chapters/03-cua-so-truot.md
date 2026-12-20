@@ -42,6 +42,9 @@ flowchart TD
 | 209 | [Minimum Size Subarray Sum](#p0209) | Trung bình | Variable-size sliding window |
 | 220 | [Contains Duplicate III](#p0220) | Khó | Sliding window of value buckets of width valueDiff + 1 |
 | 239 | [Sliding Window Maximum](#p0239) | Khó | Monotonic deque of indices with decreasing values |
+| 424 | [Longest Repeating Character Replacement](#p0424) | Trung bình | Sliding window that never shrinks, tracking the top letter count |
+| 438 | [Find All Anagrams in a String](#p0438) | Trung bình | Fixed-size sliding window with a count of matched letters |
+| 480 | [Sliding Window Median](#p0480) | Khó | Two heaps with lazy deletion |
 
 ---
 
@@ -114,7 +117,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/): cửa sổ dài nhất nhưng điều kiện hợp lệ phức tạp hơn (được đổi tối đa k ký tự).
+- [424. Longest Repeating Character Replacement](#p0424): cửa sổ dài nhất nhưng điều kiện hợp lệ phức tạp hơn (được đổi tối đa k ký tự).
 - [904. Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/): cửa sổ dài nhất chứa tối đa hai loại phần tử, cần bảng đếm thay vì chỉ số cuối.
 - [992. Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/): đếm số đoạn có đúng K giá trị khác nhau bằng mẹo "tối đa K trừ tối đa K-1".
 - [76. Minimum Window Substring](#p0076): chiều ngược lại, tìm cửa sổ **ngắn nhất** thỏa điều kiện.
@@ -125,8 +128,8 @@ flowchart TD
 - [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+- [438. Find All Anagrams in a String](#p0438) (Hash Table, Sliding Window, String)
 
 ---
 
@@ -202,7 +205,7 @@ Xử lý khi một từ bị thừa: giả sử cần `{foo:1, bar:1}` mà cửa
 
 ### Bài nâng cao gợi ý
 
-- [438. Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/): cùng ý tưởng nhưng token là một ký tự và cửa sổ có độ dài cố định.
+- [438. Find All Anagrams in a String](#p0438): cùng ý tưởng nhưng token là một ký tự và cửa sổ có độ dài cố định.
 - [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/): phiên bản "có tồn tại không" của bài trên.
 - [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự cần, dùng bộ đếm "còn thiếu".
 
@@ -212,8 +215,8 @@ Xử lý khi một từ bị thừa: giả sử cần `{foo:1, bar:1}` mà cửa
 - [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+- [438. Find All Anagrams in a String](#p0438) (Hash Table, Sliding Window, String)
 
 ---
 
@@ -306,8 +309,8 @@ flowchart TD
 - [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+- [438. Find All Anagrams in a String](#p0438) (Hash Table, Sliding Window, String)
 
 ---
 
@@ -387,11 +390,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](08-tim-kiem-nhi-phan.md#p0033) (Array, Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034) (Array, Binary Search)
-- [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035) (Array, Binary Search)
-- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search)
 
 ---
 
@@ -576,9 +579,253 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Range Minimum/Maximum Query)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue))
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue))
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Sliding Window)
-- [220. Contains Duplicate III](#p0220) (Array, Sliding Window)
+
+---
+
+## <a id="p0424"></a>424. Longest Repeating Character Replacement
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-repeating-character-replacement/) · [Lời giải 4 ngôn ngữ](../../medium/0424-longest-repeating-character-replacement/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ hoa và số `k`. Được đổi tối đa `k` ký tự thành bất kỳ chữ nào, hãy tìm độ dài lớn nhất của một đoạn con liên tiếp có thể biến thành toàn một chữ cái.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi đoạn con, đếm chữ cái nhiều nhất, kiểm tra phần còn lại có ≤ k không. O(n²) đoạn.
+- **Điều kiện của một đoạn tốt:** giữ nguyên chữ cái xuất hiện nhiều nhất, đổi hết phần còn lại. Đoạn hợp lệ khi `độ dài − maxFreq ≤ k`. Nếu một đoạn hợp lệ thì mọi đoạn con của nó cũng hợp lệ: điều kiện **đơn điệu**, nên dùng được cửa sổ trượt.
+- **Mẹo làm bài này đẹp:** ta chỉ quan tâm cửa sổ **dài hơn** kỷ lục hiện tại. Vậy khi cửa sổ vi phạm, không cần thu nhỏ hẳn; chỉ cần **trượt** cả hai mép đi một bước, giữ nguyên độ dài. Cửa sổ không bao giờ co lại, và độ dài cuối cùng chính là đáp án.
+- Hệ quả bất ngờ: `maxFreq` không cần giảm khi bỏ ký tự ở mép trái. Giá trị cũ (có thể lỗi thời) chỉ khiến ta không mở rộng cửa sổ, mà để mở rộng thật sự thì cần một tần suất mới **lớn hơn** kỷ lục, và lúc đó `maxFreq` sẽ được cập nhật đúng.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt cơ bản ở [3. Longest Substring Without Repeating Characters](#p0003).
+- Đếm tần suất bằng mảng 26 phần tử.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "AABABBA"`, `k = 1`:
+
+```mermaid
+flowchart LR
+    A["r=0..3: 'AABA'<br/>maxFreq A=3<br/>4−3=1 ≤ k, dài 4"] --> B["r=4: 'AABAB'<br/>5−3=2 vượt k<br/>trượt: bỏ 'A', left=1"]
+    B --> C["r=5: 'ABABB'<br/>B=3, maxFreq 3<br/>5−3=2 vượt k, left=2"]
+    C --> D["r=6: 'BABBA'<br/>B=3, 5−3=2 vượt k<br/>left=3"]
+    D --> R(["n − left = 7 − 3 = 4"])
+```
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart TD
+    X["Thêm s[right], cập nhật maxFreq"] --> Q{"dài − maxFreq vượt k?"}
+    Q -- "Có" --> S["Bỏ s[left], left += 1<br/>(độ dài giữ nguyên)"]
+    Q -- "Không" --> G["Cửa sổ dài thêm 1"]
+    S --> X
+    G --> X
+```
+
+### Các bước giải
+
+1. Mảng đếm `count[26]`, `left = 0`, `maxFreq = 0`.
+2. Với mỗi `right`: tăng `count[s[right]]`, cập nhật `maxFreq`.
+3. Nếu `right − left + 1 − maxFreq > k`: giảm `count[s[left]]`, tăng `left` một lần.
+4. Trả về `n − left`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1), 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Dạng "đoạn dài nhất sao cho số phần tử cần sửa ≤ k" là cửa sổ trượt với điều kiện `độ dài − phần giữ lại ≤ k`.
+- Kỹ thuật **cửa sổ không co**: chỉ cần trượt khi vi phạm, vì ta tìm cực đại.
+- Bẫy: nếu viết theo kiểu co cửa sổ bằng `while`, phải tính lại `maxFreq` cho đúng; kiểu trượt một bước thì không cần.
+
+### Bài nâng cao gợi ý
+
+- [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/): cùng khuôn mẫu, mảng nhị phân, đổi tối đa k số 0.
+- [2024. Maximize the Confusion of an Exam](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/): gần như y hệt bài này với hai ký tự T/F.
+- [76. Minimum Window Substring](#p0076): cửa sổ trượt tìm đoạn ngắn nhất, điều kiện phức tạp hơn.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+- [438. Find All Anagrams in a String](#p0438) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p0438"></a>438. Find All Anagrams in a String
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-anagrams-in-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/0438-find-all-anagrams-in-a-string/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi chữ thường `s` và `p`, tìm tất cả các vị trí bắt đầu trong `s` mà đoạn con dài `len(p)` tại đó là một hoán vị (anagram) của `p`. Trả về các vị trí theo thứ tự tăng dần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí, cắt đoạn con rồi sắp xếp hoặc đếm lại từ đầu để so với `p`: O(n·m).
+- **Quan sát 1:** hai chuỗi là anagram khi và chỉ khi **bảng đếm ký tự** giống nhau (như [242. Valid Anagram](01-mang-va-bang-bam.md#p0242)).
+- **Quan sát 2:** mọi đoạn cần xét có **cùng độ dài** `m`. Hai đoạn liên tiếp chỉ khác nhau một ký tự ở đầu và một ký tự ở cuối. Đây là **cửa sổ trượt cố định kích thước**: thêm một ký tự bên phải, bỏ một ký tự bên trái, cập nhật bảng đếm trong O(1).
+- **Tối ưu so sánh:** so sánh hai bảng 26 ô mỗi bước tốn O(26), vẫn chấp nhận được. Gọn hơn nữa: giữ biến `matched` là số chữ cái có số đếm trong cửa sổ **bằng đúng** số cần. Mỗi lần một ô thay đổi 1 đơn vị, `matched` thay đổi tối đa 1. Cửa sổ là anagram khi `matched == 26`.
+
+### Kiến thức cần có trước
+
+- Bảng tần suất 26 ký tự, như [242. Valid Anagram](01-mang-va-bang-bam.md#p0242).
+- Cửa sổ trượt cơ bản ở [3. Longest Substring Without Repeating Characters](#p0003).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "cbaebabacd"`, `p = "abc"` (cửa sổ dài 3):
+
+```mermaid
+flowchart LR
+    W0["0: 'cba'<br/>khớp → ghi 0"] --> W1["1: 'bae'<br/>không"] --> W2["2: 'aeb'<br/>không"] --> W3["3: 'eba'<br/>không"]
+    W3 --> W4["4: 'bab'<br/>không"] --> W5["5: 'aba'<br/>không"] --> W6["6: 'bac'<br/>khớp → ghi 6"] --> W7["7: 'acd'<br/>không"]
+```
+
+Cập nhật `matched` khi một ô thay đổi:
+
+```mermaid
+flowchart TD
+    A["Thêm ký tự c: window[c] += 1"] --> Q1{"window[c] so với need[c]?"}
+    Q1 -- "vừa bằng" --> P1["matched += 1"]
+    Q1 -- "vừa vượt 1" --> M1["matched −= 1"]
+    R["Bỏ ký tự d: window[d] −= 1"] --> Q2{"window[d] so với need[d]?"}
+    Q2 -- "vừa bằng" --> P2["matched += 1"]
+    Q2 -- "vừa thiếu 1" --> M2["matched −= 1"]
+```
+
+### Các bước giải
+
+1. Nếu `len(p) > len(s)`, trả về rỗng.
+2. Đếm `p` vào `need`; `matched` khởi đầu bằng số chữ cái có `need = 0`.
+3. Duyệt `right`: thêm `s[right]` vào cửa sổ, cập nhật `matched`.
+4. Nếu cửa sổ dài hơn `m`, bỏ `s[right − m]`, cập nhật `matched`.
+5. Khi `matched == 26`, ghi vị trí `right − m + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m).
+- **Bộ nhớ:** O(1), hai mảng 26 phần tử.
+
+### Sau bài này bạn nên biết
+
+- "Mọi đoạn con dài đúng m có tính chất X" → **cửa sổ trượt cố định**.
+- Biến đếm `matched` biến phép so sánh hai bảng thành O(1); mẫu này dùng lại ở [76. Minimum Window Substring](#p0076).
+- Bẫy: cập nhật `matched` phải xét cả hai chiều (vừa bằng, vừa lệch khỏi bằng), nếu không sẽ đếm sai khi một chữ cái xuất hiện quá nhiều.
+
+### Bài nâng cao gợi ý
+
+- [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/): gần như cùng bài, chỉ hỏi có tồn tại hay không.
+- [76. Minimum Window Substring](#p0076): cửa sổ co giãn, tìm đoạn ngắn nhất chứa đủ ký tự cần.
+- [30. Substring with Concatenation of All Words](#p0030): cửa sổ trượt trên đơn vị là từ thay vì ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p0480"></a>480. Sliding Window Median
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sliding Window, Heap (Priority Queue), Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-window-median/) · [Lời giải 4 ngôn ngữ](../../hard/0480-sliding-window-median/)
+
+### Bài toán hỏi gì
+
+Trượt một cửa sổ kích thước `k` qua mảng, mỗi lần dịch một ô, và báo trung vị của mọi vị trí cửa sổ (với `k` chẵn, trung vị là trung bình của hai giá trị giữa).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí, sao chép cửa sổ và sắp xếp: O(n · k log k). Với n, k tới 10⁵ thì quá chậm.
+- **Câu hỏi đúng:** ta cần một cấu trúc hỗ trợ ba thao tác: **thêm** một giá trị, **xóa** một giá trị bất kỳ, **đọc giá trị giữa**. Mỗi bước trượt chỉ thêm một và xóa một.
+- **Hai heap** (như bài trung vị của luồng dữ liệu): heap max `low` giữ nửa nhỏ, heap min `high` giữ nửa lớn, `low` có bằng hoặc hơn `high` một phần tử. Trung vị nằm ở đỉnh: `low.top` hoặc trung bình hai đỉnh. Thêm và đọc đều nhanh.
+- **Vướng mắc:** heap không xóa được phần tử ở giữa. **Giải pháp: xóa lười (lazy deletion).** Khi một giá trị rời cửa sổ, chỉ ghi nó vào bảng `delayed` và giảm **kích thước thật** của nửa chứa nó (nó ở `low` nếu `<= low.top`, ngược lại ở `high`). Bản sao cũ vẫn nằm trong heap, nhưng nó chỉ gây hại khi nằm ở **đỉnh**, nên ta dọn nó đúng lúc nó nổi lên đỉnh.
+- Sau mỗi lần thêm/xóa: **cân bằng lại theo kích thước thật**, và dọn đỉnh của heap vừa mất phần tử. Nhờ vậy đỉnh hai heap luôn là giá trị còn sống.
+- Một hướng khác là dùng cây cân bằng có thứ tự (multiset, treap) để xóa trực tiếp; ý tưởng hai nửa vẫn y hệt.
+
+### Kiến thức cần có trước
+
+- Heap/hàng đợi ưu tiên; heap max bằng cách đổi dấu khóa.
+- Bài [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): hai heap cho trung vị khi chỉ thêm, không xóa.
+- Bảng băm để đếm số bản sao chờ xóa.
+
+### Ý tưởng và sơ đồ
+
+Một bước trượt:
+
+```mermaid
+flowchart TD
+    A["Thêm nums[i]:<br/>≤ low.top → low, ngược lại → high"] --> B["Cân bằng theo kích thước thật"]
+    B --> C{"i ≥ k?"}
+    C -- "Có" --> D["Xóa lười nums[i − k]:<br/>delayed[x] += 1, giảm kích thước nửa chứa x"]
+    D --> E{"x đang ở đỉnh heap của nó?"}
+    E -- "Có" --> F["Dọn đỉnh: bỏ mọi giá trị<br/>đang chờ xóa ở đỉnh"]
+    E -- "Không" --> G["Để đó, dọn sau"]
+    F --> H["Cân bằng lại"]
+    G --> H
+    C -- "Không" --> M
+    H --> M{"i ≥ k − 1?"}
+    M -- "Có" --> OUT(["Ghi trung vị từ hai đỉnh"])
+```
+
+Ví dụ `nums = [1, 3, -1, -3, 5]`, `k = 3`:
+
+```mermaid
+flowchart LR
+    W1["[1, 3, −1]<br/>low {1, −1}, high {3}<br/>trung vị 1"] --> W2["Thêm −3, xóa 1<br/>low {−1, −3}, high {3}<br/>trung vị −1"]
+    W2 --> W3["Thêm 5, xóa 3<br/>low {−1, −3}, high {5}<br/>trung vị −1"]
+```
+
+Ở bước hai, thêm −3 làm `low` dư phần tử nên đỉnh 1 được chuyển sang `high`. Khi 1 rời cửa sổ, nó đang là đỉnh của `high` nên được dọn ngay; nếu nó nằm sâu bên trong heap, nó sẽ ở lại cho tới khi nổi lên đỉnh.
+
+### Các bước giải
+
+1. Với mỗi chỉ số `i`, thêm `nums[i]` vào nửa phù hợp rồi cân bằng.
+2. Nếu `i >= k`, xóa lười `nums[i − k]` rồi cân bằng.
+3. Cân bằng: nếu `low` sống nhiều hơn `high` từ 2 trở lên, chuyển đỉnh `low` sang `high`; nếu `low` sống ít hơn `high`, chuyển ngược lại. Sau khi chuyển, dọn đỉnh heap vừa mất phần tử.
+4. Nếu `i >= k − 1`, ghi trung vị.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi giá trị được đẩy vào và lấy ra khỏi heap một số lần không đổi.
+- **Bộ nhớ:** O(n) trong trường hợp xấu nhất, vì giá trị chờ xóa có thể nằm lại trong heap.
+
+### Sau bài này bạn nên biết
+
+- **Xóa lười:** khi cấu trúc dữ liệu không hỗ trợ xóa ở giữa, hãy đánh dấu và chỉ dọn ở nơi gây ảnh hưởng (đỉnh).
+- Khi xóa lười, phải theo dõi **kích thước thật** riêng, không dùng kích thước của heap.
+- **Tràn số:** trung bình của hai số gần 2³¹ phải tính bằng số thực hoặc 64 bit; trong C# đổi dấu `int.MinValue` để làm heap max cũng tràn, nên dùng khóa `long`.
+- Giá trị trùng nhau không gây rắc rối: các bản sao bằng nhau hoán đổi được cho nhau, nên phân loại theo giá trị là đủ.
+
+### Bài nâng cao gợi ý
+
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): hai heap khi chỉ thêm, bước nền tảng.
+- [239. Sliding Window Maximum](#p0239): cửa sổ trượt với giá trị lớn nhất, giải bằng hàng đợi đơn điệu.
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004): trung vị của hai mảng đã sắp xếp, cách tiếp cận bằng tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window)

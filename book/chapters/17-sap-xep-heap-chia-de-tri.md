@@ -41,6 +41,8 @@ flowchart TD
 | 324 | [Wiggle Sort II](#p0324) | Trung bình | Sort, then interleave both halves in reverse |
 | 373 | [Find K Pairs with Smallest Sums](#p0373) | Trung bình | K-way merge with a min-heap |
 | 395 | [Longest Substring with At Least K Repeating Characters](#p0395) | Trung bình | Divide and conquer on letters that occur fewer than k times |
+| 451 | [Sort Characters By Frequency](#p0451) | Trung bình | Counting and bucket sort by frequency |
+| 493 | [Reverse Pairs](#p0493) | Khó | Merge sort counting across halves |
 
 ---
 
@@ -298,10 +300,10 @@ flowchart LR
 
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
 
 ---
 
@@ -384,10 +386,10 @@ flowchart TD
 
 - [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Dynamic Programming, Math)
 - [396. Rotate Function](05-toan-va-bit.md#p0396) (Array, Dynamic Programming, Math)
+- [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Dynamic Programming, Math)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
-- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
 
 ---
 
@@ -464,7 +466,7 @@ flowchart TD
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Sorting)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
 
 ---
 
@@ -619,7 +621,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/): cửa sổ trượt với điều kiện dựa trên tần suất chữ cái nhiều nhất.
+- [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424): cửa sổ trượt với điều kiện dựa trên tần suất chữ cái nhiều nhất.
 - [76. Minimum Window Substring](03-cua-so-truot.md#p0076): cửa sổ trượt với ràng buộc tần suất, mẫu chuẩn cần thuộc.
 - [992. Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/): kỹ thuật cố định số phần tử khác nhau, nâng cấp của ý tưởng "cố định thêm một tham số".
 
@@ -629,5 +631,173 @@ flowchart LR
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window, String)
 - [76. Minimum Window Substring](03-cua-so-truot.md#p0076) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424) (Hash Table, Sliding Window, String)
+- [438. Find All Anagrams in a String](03-cua-so-truot.md#p0438) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p0451"></a>451. Sort Characters By Frequency
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sorting, Heap (Priority Queue), Bucket Sort, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-characters-by-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/0451-sort-characters-by-frequency/)
+
+### Bài toán hỏi gì
+
+Sắp xếp lại các ký tự của một chuỗi sao cho ký tự xuất hiện nhiều hơn đứng trước, và mọi bản sao của cùng một ký tự đứng liền nhau. Các ký tự có cùng số lần xuất hiện được xếp theo thứ tự tùy ý, nên có thể có nhiều đáp án đúng.
+
+### Cách nghĩ
+
+- **Bước một luôn là đếm:** bảng băm `ký tự → số lần`. Sau đó bài toán chỉ còn là: *sắp các ký tự khác nhau theo số lần giảm dần*.
+- **Cách thông thường:** sắp xếp danh sách ký tự theo số lần, O(k log k) với k ký tự khác nhau; hoặc dùng heap lấy dần ký tự nhiều nhất. Cả hai đều ổn vì k nhỏ.
+- **Câu hỏi đáng hỏi:** khóa sắp xếp (số lần xuất hiện) có gì đặc biệt? Nó là **số nguyên nhỏ, bị chặn bởi độ dài chuỗi `n`**. Khi khóa là số nguyên trong một miền nhỏ, không cần so sánh: **sắp xếp theo xô** (bucket sort). Đặt ký tự vào xô có số hiệu bằng số lần xuất hiện, rồi đọc các xô từ lớn xuống nhỏ.
+- Cách này tuyến tính, và cho thấy một mẫu tư duy chung: khi gặp "sắp theo tần suất", hãy nghĩ tới xô vì tần suất không thể vượt quá `n`.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm ([242. Valid Anagram](01-mang-va-bang-bam.md#p0242), [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387)).
+- Sắp xếp theo xô / đếm phân phối.
+- Bài anh em dùng đúng kỹ thuật xô: [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347).
+
+### Ý tưởng và sơ đồ
+
+Với `"tree"`: đếm được `e:2, t:1, r:1`. Đặt vào các xô theo số lần:
+
+```mermaid
+flowchart LR
+    C["Bảng đếm<br/>e: 2, t: 1, r: 1"] --> B2["xô 2: [e]"]
+    C --> B1["xô 1: [t, r]"]
+    B2 --> O["Đọc xô 4 → 1<br/>'ee' + 't' + 'r'"]
+    B1 --> O
+    O --> R(["'eetr' (hoặc 'eert', cũng đúng)"])
+```
+
+Toàn bộ quy trình:
+
+```mermaid
+flowchart TD
+    A["Đếm số lần mỗi ký tự"] --> B["Tạo n + 1 xô rỗng"]
+    B --> C["Ký tự xuất hiện f lần → xô f"]
+    C --> D["f từ n xuống 1:<br/>với mỗi ký tự trong xô f, viết ký tự đó f lần"]
+    D --> E(["Nối lại thành chuỗi kết quả"])
+```
+
+Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ tự nào, bộ kiểm thử liệt kê mọi đáp án hợp lệ trong `accept`.
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của từng ký tự.
+2. Tạo `n + 1` xô; thêm mỗi ký tự vào `buckets[số lần]`.
+3. Duyệt `f` từ `n` về 1, nối mỗi ký tự trong `buckets[f]` lặp lại `f` lần.
+4. Trả về chuỗi đã nối.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): đếm O(n), `n + 1` xô, ghi ra đúng `n` ký tự.
+- **Bộ nhớ:** O(n) cho các xô và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Tần suất bị chặn bởi `n`**, nên "sắp theo tần suất" luôn làm được bằng xô trong thời gian tuyến tính.
+- Ba công cụ cho bài "theo tần suất": sắp xếp (đơn giản), heap (khi chỉ cần top k), xô (tuyến tính).
+- Xây chuỗi bằng cách gom mảnh rồi nối một lần (`join`, `StringBuilder`), tránh nối chuỗi lặp lại tốn O(n²).
+- Chữ hoa và chữ thường là **hai ký tự khác nhau** (`'A'` khác `'a'`).
+
+### Bài nâng cao gợi ý
+
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): chỉ lấy k phần tử nhiều nhất, cùng kỹ thuật xô hoặc heap.
+- [692. Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/): thêm luật hòa theo thứ tự từ điển, buộc phải nghĩ về so sánh tùy chỉnh hoặc heap.
+- [767. Reorganize String](https://leetcode.com/problems/reorganize-string/): dùng tần suất để xếp sao cho hai ký tự giống nhau không kề nhau, cần heap và lập luận tham lam.
+- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): sắp theo tần suất tăng, hòa thì theo giá trị giảm.
+
+### Bài liên quan (cùng tag)
+
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Counting, Hash Table, Sorting)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Counting, Hash Table, Sorting)
+- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Hash Table, Sorting, String)
+- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
+
+---
+
+## <a id="p0493"></a>493. Reverse Pairs
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-pairs/) · [Lời giải 4 ngôn ngữ](../../hard/0493-reverse-pairs/)
+
+### Bài toán hỏi gì
+
+Đếm số cặp chỉ số `i < j` mà `nums[i]` lớn hơn **hai lần** `nums[j]`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp, O(n²). Với n tới 5·10⁴ là khoảng 1,25 tỷ phép so sánh, quá chậm.
+- **Nhận ra họ hàng:** đây là bài **đếm nghịch thế** (cặp `i < j` mà `nums[i] > nums[j]`), chỉ đổi điều kiện thành `nums[i] > 2·nums[j]`. Đếm nghịch thế có lời giải kinh điển bằng **sắp xếp trộn (merge sort)**.
+- **Chia để trị:** cắt mảng làm đôi. Mỗi cặp hoặc nằm gọn trong nửa trái, hoặc gọn trong nửa phải, hoặc **vắt ngang** (i ở trái, j ở phải). Hai loại đầu đếm đệ quy.
+- **Câu hỏi mở khóa:** *đếm cặp vắt ngang nhanh thế nào?* Sau khi đệ quy, hai nửa đã **được sắp xếp**, và vị trí gốc vẫn đảm bảo mọi phần tử trái đứng trước mọi phần tử phải. Khi `left[i]` tăng, tập các `right[j]` thỏa `left[i] > 2·right[j]` chỉ **mở rộng thêm**. Vì vậy con trỏ `j` chỉ đi tới, tổng cộng O(n) cho mỗi tầng.
+- **Bẫy:** không gộp bước đếm vào bước trộn, vì trộn dùng điều kiện `<=` thường còn đếm dùng `> 2·`. Làm **hai lượt riêng**: đếm trước, trộn sau.
+- **Bẫy tràn số:** `2 · nums[j]` với `nums[j]` gần 2³¹ vượt kiểu `int` 32 bit; C# phải nhân dưới dạng `long`.
+
+### Kiến thức cần có trước
+
+- Sắp xếp trộn và bước trộn hai mảng đã sắp xếp ([88. Merge Sorted Array](02-hai-con-tro.md#p0088), [148. Sort List](06-danh-sach-lien-ket.md#p0148)).
+- Kỹ thuật hai con trỏ trên hai dãy đã sắp xếp.
+- Tràn số nguyên 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 4, 3, 5, 1]`, cây chia để trị (mỗi nút ghi số cặp vắt ngang đếm được khi gộp hai con của nó):
+
+```mermaid
+flowchart TD
+    R["[2,4,3,5,1]<br/>vắt ngang: 1"] --> L["[2,4]<br/>vắt ngang: 0"]
+    R --> RR["[3,5,1]<br/>vắt ngang: 1 (3 với 1)"]
+    L --> L1["[2]"]
+    L --> L2["[4]"]
+    RR --> R1["[3]"]
+    RR --> R2["[5,1]<br/>vắt ngang: 1 (5 với 1)"]
+    R --> T(["Tổng = 1 + 0 + 1 + 1 = 3"])
+```
+
+Bước đếm cặp vắt ngang ở gốc: trái đã sắp `[2, 4]`, phải đã sắp `[1, 3, 5]`:
+
+```mermaid
+flowchart LR
+    A["i: 2, j bắt đầu ở 1"] -- "2 > 2·1? Không" --> B["2 góp 0 cặp"]
+    B --> C["i: 4, j vẫn ở 1"]
+    C -- "4 > 2·1? Có, j tiến" --> D["4 > 2·3? Không"]
+    D --> E["4 góp 1 cặp"]
+    E --> F(["Gốc góp 1 cặp"])
+```
+
+### Các bước giải
+
+1. Sao chép mảng (để không làm thay đổi đầu vào) và gọi `sortCount(lo, hi)` trên khoảng `[lo, hi)`.
+2. Nếu khoảng có ≤ 1 phần tử, trả về 0.
+3. Chia đôi tại `mid`, cộng kết quả đệ quy của hai nửa (đồng thời hai nửa được sắp xếp).
+4. Với mỗi `i` ở nửa trái, đẩy `j` ở nửa phải tiến khi `a[i] > 2·a[j]`; cộng `j - mid`.
+5. Trộn hai nửa vào bộ đệm rồi chép lại; trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi tầng đếm và trộn O(n), có log n tầng.
+- **Bộ nhớ:** O(n) cho bộ đệm, cộng O(log n) cho đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đếm cặp i < j thỏa điều kiện"**: merge sort đếm phần vắt ngang khi hai nửa đã sắp xếp, hoặc dùng cây Fenwick / cây phân đoạn trên giá trị đã nén.
+- Tách **bước đếm** khỏi **bước trộn** khi điều kiện đếm khác điều kiện sắp xếp.
+- Luôn kiểm tra tràn khi nhân hai, cộng hai số gần giới hạn 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế cho từng phần tử, merge sort kèm chỉ số.
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327): merge sort trên tổng tiền tố, đếm cặp trong một khoảng giá trị.
+- [1649. Create Sorted Array through Instructions](https://leetcode.com/problems/create-sorted-array-through-instructions/): đếm phần tử nhỏ hơn / lớn hơn bằng cây Fenwick.
+
+### Bài liên quan (cùng tag)
+
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
+- [218. The Skyline Problem](#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search, Divide and Conquer)
+- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Divide and Conquer)

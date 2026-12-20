@@ -1,6 +1,6 @@
 # Medium problems
 
-183 solved. Back to the [main index](../README.md).
+228 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -187,3 +187,48 @@
 | 398 | [Random Pick Index](0398-random-pick-index/solution.md) | Medium | Hash Table, Math, Reservoir Sampling, Randomized | Value-to-indexes hash map (reservoir sampling as the O(1)-memory variant) |
 | 399 | [Evaluate Division](0399-evaluate-division/solution.md) | Medium | Array, String, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Shortest Path, Bellman–Ford Algorithm, Floyd–Warshall Algorithm | Weighted union-find (ratio to root) |
 | 400 | [Nth Digit](0400-nth-digit/solution.md) | Medium | Math, Binary Search | Skip blocks of equal-length numbers |
+| 402 | [Remove K Digits](0402-remove-k-digits/solution.md) | Medium | String, Stack, Greedy, Monotonic Stack | Greedy monotonic increasing stack |
+| 406 | [Queue Reconstruction by Height](0406-queue-reconstruction-by-height/solution.md) | Medium | Array, Binary Indexed Tree, Segment Tree, Sorting | Sort tallest first, insert at index k |
+| 413 | [Arithmetic Slices](0413-arithmetic-slices/solution.md) | Medium | Array, Dynamic Programming, Sliding Window | DP on slices ending at each index |
+| 416 | [Partition Equal Subset Sum](0416-partition-equal-subset-sum/solution.md) | Medium | Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack | 0/1 knapsack subset-sum DP on one array |
+| 417 | [Pacific Atlantic Water Flow](0417-pacific-atlantic-water-flow/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Matrix | Reverse DFS uphill from each ocean, then intersect |
+| 419 | [Battleships in a Board](0419-battleships-in-a-board/solution.md) | Medium | Array, Depth-First Search, Matrix | Count ship heads in one pass |
+| 421 | [Maximum XOR of Two Numbers in an Array](0421-maximum-xor-of-two-numbers-in-an-array/solution.md) | Medium | Array, Hash Table, Bit Manipulation, Trie | Greedy bit by bit with a hash set of prefixes |
+| 423 | [Reconstruct Original Digits from English](0423-reconstruct-original-digits-from-english/solution.md) | Medium | Hash Table, Math, String | Letter counting with letters unique to each digit word |
+| 424 | [Longest Repeating Character Replacement](0424-longest-repeating-character-replacement/solution.md) | Medium | Hash Table, String, Sliding Window | Sliding window that never shrinks, tracking the top letter count |
+| 427 | [Construct Quad Tree](0427-construct-quad-tree/solution.md) | Medium | Array, Divide and Conquer, Tree, Matrix | Divide and conquer, merging four equal leaves bottom-up |
+| 429 | [N-ary Tree Level Order Traversal](0429-n-ary-tree-level-order-traversal/solution.md) | Medium | Tree, Breadth-First Search | BFS one level at a time |
+| 430 | [Flatten a Multilevel Doubly Linked List](0430-flatten-a-multilevel-doubly-linked-list/solution.md) | Medium | Linked List, Depth-First Search, Doubly-Linked List | Splice each child level in place while walking (O(1) extra space) |
+| 433 | [Minimum Genetic Mutation](0433-minimum-genetic-mutation/solution.md) | Medium | Hash Table, String, Breadth-First Search, Bidirectional Search | Level-by-level BFS over one-letter changes |
+| 435 | [Non-overlapping Intervals](0435-non-overlapping-intervals/solution.md) | Medium | Array, Dynamic Programming, Greedy, Sorting | Greedy: sort by end, keep the earliest-ending compatible interval |
+| 436 | [Find Right Interval](0436-find-right-interval/solution.md) | Medium | Array, Binary Search, Sorting | Sort starts with indices, binary search each end |
+| 437 | [Path Sum III](0437-path-sum-iii/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | DFS with a hash map of prefix sums on the current path |
+| 438 | [Find All Anagrams in a String](0438-find-all-anagrams-in-a-string/solution.md) | Medium | Hash Table, String, Sliding Window | Fixed-size sliding window with a count of matched letters |
+| 442 | [Find All Duplicates in an Array](0442-find-all-duplicates-in-an-array/solution.md) | Medium | Array, Hash Table, Sorting | Mark seen values by flipping the sign at index value - 1 |
+| 443 | [String Compression](0443-string-compression/solution.md) | Medium | Two Pointers, String | Read and write pointers over runs, in place |
+| 445 | [Add Two Numbers II](0445-add-two-numbers-ii/solution.md) | Medium | Linked List, Math, Stack | Stacks to add from the least significant digit, prepend result nodes |
+| 447 | [Number of Boomerangs](0447-number-of-boomerangs/solution.md) | Medium | Array, Hash Table, Math | Hash map of squared distances per anchor point |
+| 449 | [Serialize and Deserialize BST](0449-serialize-and-deserialize-bst/solution.md) | Medium | String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Search Tree, Binary Tree | Preorder encoding rebuilt with value bounds |
+| 450 | [Delete Node in a BST](0450-delete-node-in-a-bst/solution.md) | Medium | Tree, Binary Search Tree, Binary Tree | Iterative BST search, replace with in-order successor |
+| 451 | [Sort Characters By Frequency](0451-sort-characters-by-frequency/solution.md) | Medium | Hash Table, String, Sorting, Heap (Priority Queue), Bucket Sort, Counting | Counting and bucket sort by frequency |
+| 452 | [Minimum Number of Arrows to Burst Balloons](0452-minimum-number-of-arrows-to-burst-balloons/solution.md) | Medium | Array, Greedy, Sorting | Greedy by earliest end after sorting |
+| 453 | [Minimum Moves to Equal Array Elements](0453-minimum-moves-to-equal-array-elements/solution.md) | Medium | Array, Math | Math: raise n-1 equals lower one |
+| 454 | [4Sum II](0454-4sum-ii/solution.md) | Medium | Array, Hash Table | Hash map of pair sums (meet in the middle) |
+| 456 | [132 Pattern](0456-132-pattern/solution.md) | Medium | Array, Binary Search, Stack, Monotonic Stack, Ordered Set | Monotonic stack from the right |
+| 457 | [Circular Array Loop](0457-circular-array-loop/solution.md) | Medium | Array, Hash Table, Two Pointers, Floyd's Cycle Finding Algorithm | Floyd cycle detection with direction check |
+| 462 | [Minimum Moves to Equal Array Elements II](0462-minimum-moves-to-equal-array-elements-ii/solution.md) | Medium | Array, Math, Sorting | Sort and move everything to the median |
+| 464 | [Can I Win](0464-can-i-win/solution.md) | Medium | Math, Dynamic Programming, Bit Manipulation, Memoization, Game Theory, Bitmask | Minimax over a bitmask of used numbers with memoization |
+| 467 | [Unique Substrings in Wraparound String](0467-unique-substrings-in-wraparound-string/solution.md) | Medium | String, Dynamic Programming | Longest consecutive run ending at each letter |
+| 468 | [Validate IP Address](0468-validate-ip-address/solution.md) | Medium | String | Split on the separator and check each part |
+| 470 | [Implement Rand10() Using Rand7()](0470-implement-rand10-using-rand7/solution.md) | Medium | Math, Rejection Sampling, Randomized, Probability and Statistics | Rejection sampling on a 7 x 7 grid, reusing the rejected remainder |
+| 473 | [Matchsticks to Square](0473-matchsticks-to-square/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask | Backtracking into four sides, longest sticks first, skipping equal sides |
+| 474 | [Ones and Zeroes](0474-ones-and-zeroes/solution.md) | Medium | Array, String, Dynamic Programming, Knapsack Problem, 0-1 Knapsack | 0/1 knapsack with two capacities |
+| 475 | [Heaters](0475-heaters/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sort both lists, two pointers to the nearest heater |
+| 477 | [Total Hamming Distance](0477-total-hamming-distance/solution.md) | Medium | Array, Math, Bit Manipulation | Count ones per bit position |
+| 478 | [Generate Random Point in a Circle](0478-generate-random-point-in-a-circle/solution.md) | Medium | Math, Geometry, Rejection Sampling, Randomized | Polar sampling with distance r * sqrt(u) (inverse transform) |
+| 481 | [Magical String](0481-magical-string/solution.md) | Medium | Two Pointers, String | Generate the string with a read pointer and a write end |
+| 486 | [Predict the Winner](0486-predict-the-winner/solution.md) | Medium | Array, Math, Dynamic Programming, Recursion, Minimax, Game Theory, Zero-Sum Game | Interval DP on score difference |
+| 491 | [Non-decreasing Subsequences](0491-non-decreasing-subsequences/solution.md) | Medium | Array, Hash Table, Backtracking, Bit Manipulation | Backtracking with a per-level used set |
+| 494 | [Target Sum](0494-target-sum/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Knapsack Problem, 0-1 Knapsack | Reduce to subset sum, 0/1 knapsack count |
+| 497 | [Random Point in Non-overlapping Rectangles](0497-random-point-in-non-overlapping-rectangles/solution.md) | Medium | Array, Math, Binary Search, Reservoir Sampling, Prefix Sum, Ordered Set, Randomized | Prefix sums of point counts plus binary search on one random ticket |
+| 498 | [Diagonal Traverse](0498-diagonal-traverse/solution.md) | Medium | Array, Matrix, Simulation | Walk diagonals by r + c, alternating direction |

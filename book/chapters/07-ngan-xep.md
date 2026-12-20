@@ -49,6 +49,9 @@ flowchart TD
 | 385 | [Mini Parser](#p0385) | Trung bình | Stack of open lists while scanning the string |
 | 388 | [Longest Absolute File Path](#p0388) | Trung bình | Stack of path lengths indexed by depth |
 | 394 | [Decode String](#p0394) | Trung bình | Stack of (prefix, count) frames |
+| 402 | [Remove K Digits](#p0402) | Trung bình | Greedy monotonic increasing stack |
+| 456 | [132 Pattern](#p0456) | Trung bình | Monotonic stack from the right |
+| 496 | [Next Greater Element I](#p0496) | Dễ | Monotonic stack plus hash map |
 
 ---
 
@@ -222,9 +225,9 @@ Chú ý bước `i=4`: đoạn `()()` được đo trọn vẹn vì rào chắn 
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
+- [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488) (Dynamic Programming, Stack, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Dynamic Programming, Stack)
 
 ---
 
@@ -394,9 +397,9 @@ Với các cột cao bằng nhau, lấy ra khi `>=` vẫn đúng: cột bị l�
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
 - [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
-- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Range Minimum/Maximum Query)
-- [316. Remove Duplicate Letters](#p0316) (Monotonic Stack, Stack)
 
 ---
 
@@ -823,17 +826,17 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [1081. Smallest Subsequence of Distinct Characters](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/): cùng bài với cách phát biểu khác.
-- [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/): ngăn xếp đơn điệu với ngân sách xóa k chữ số.
+- [402. Remove K Digits](#p0402): ngăn xếp đơn điệu với ngân sách xóa k chữ số.
 - [321. Create Maximum Number](11-tham-lam.md#p0321): ngăn xếp đơn điệu để chọn dãy con lớn nhất, rồi trộn hai dãy.
 
 ### Bài liên quan (cùng tag)
 
+- [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
-- [71. Simplify Path](#p0071) (Stack, String)
 
 ---
 
@@ -1106,3 +1109,247 @@ flowchart LR
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Recursion, String)
 - [71. Simplify Path](#p0071) (Stack, String)
+
+---
+
+## <a id="p0402"></a>402. Remove K Digits
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-k-digits/) · [Lời giải 4 ngôn ngữ](../../medium/0402-remove-k-digits/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên dạng chuỗi chữ số và số `k`. Xóa đúng `k` chữ số (giữ nguyên thứ tự các chữ số còn lại) sao cho số thu được nhỏ nhất, trả về không có số 0 ở đầu, hoặc `"0"` nếu không còn gì.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn `k` vị trí để xóa, có C(n, k) cách, quá lớn.
+- **Tham lam từng bước:** mỗi lần xóa một chữ số, xóa chữ số nào? So sánh hai số cùng độ dài thì **chữ số bên trái quyết định trước**. Vậy ta muốn chữ số đầu tiên nhỏ nhất có thể, rồi chữ số thứ hai, v.v.
+- **Quan sát then chốt:** nếu có một chỗ `a > b` với `b` đứng ngay sau `a`, thì xóa `a` làm số nhỏ đi ngay tại vị trí đó. Chỗ "đỉnh" đầu tiên (chữ số lớn hơn chữ số kế tiếp) là chữ số nên xóa.
+- Lặp lại "tìm đỉnh đầu tiên" k lần sẽ mất O(nk). Nhận xét thêm: sau khi xóa, phần bên trái luôn **không giảm**, nên ta chỉ cần nhìn chữ số cuối của phần đã giữ. Đó chính là **ngăn xếp đơn điệu tăng**: chữ số mới nhỏ hơn đỉnh ngăn xếp thì bật đỉnh ra (đó là một lần xóa), cho tới khi hết lượt xóa.
+- Nếu duyệt xong mà vẫn còn lượt xóa, dãy trong ngăn xếp không giảm, nên những chữ số lớn nhất nằm ở cuối: cắt bỏ `k` chữ số cuối.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và mẫu **ngăn xếp đơn điệu** ([84. Largest Rectangle in Histogram](#p0084), [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/)).
+- So sánh số dưới dạng chuỗi: cùng độ dài thì so từ trái sang.
+- Xử lý số 0 ở đầu chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Vết chạy với `num = "1432219"`, `k = 3`:
+
+```mermaid
+flowchart LR
+    A["1 → [1]"] --> B["4 → [1,4]"]
+    B --> C["3 < 4: bỏ 4 (k=2)<br/>[1,3]"]
+    C --> D["2 < 3: bỏ 3 (k=1)<br/>[1,2]"]
+    D --> E["2 → [1,2,2]"]
+    E --> F["1 < 2: bỏ 2 (k=0)<br/>[1,2,1]"]
+    F --> G["9 → [1,2,1,9]"]
+    G --> R(["Kết quả 1219"])
+```
+
+Quy tắc xử lý mỗi chữ số:
+
+```mermaid
+flowchart TD
+    X["Chữ số c"] --> Q{"k > 0 và đỉnh > c?"}
+    Q -- "Có" --> P["Bật đỉnh, k = k - 1"] --> Q
+    Q -- "Không" --> PUSH["Đẩy c vào ngăn xếp"]
+    PUSH --> DONE{"Hết chuỗi?"}
+    DONE -- "Chưa" --> X
+    DONE -- "Rồi" --> CUT["Cắt k chữ số cuối<br/>bỏ số 0 đầu, rỗng thì '0'"]
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng.
+2. Với mỗi chữ số `c`: khi còn `k > 0` và đỉnh lớn hơn `c`, bật đỉnh và giảm `k`. Sau đó đẩy `c`.
+3. Nếu `k` còn dư, bỏ `k` chữ số cuối.
+4. Bỏ các số 0 đầu; nếu rỗng trả `"0"`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chữ số vào và ra ngăn xếp tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Bài "chọn dãy con giữ thứ tự sao cho nhỏ nhất/lớn nhất theo thứ tự từ điển" gần như luôn dùng **ngăn xếp đơn điệu tham lam**.
+- Đừng quên hai trường hợp biên: còn lượt xóa sau khi duyệt (dãy đã không giảm) và số 0 ở đầu.
+- Không chuyển chuỗi sang số nguyên: chuỗi có thể dài hàng chục nghìn chữ số.
+
+### Bài nâng cao gợi ý
+
+- [316. Remove Duplicate Letters](#p0316): cùng ngăn xếp đơn điệu, thêm điều kiện mỗi chữ cái xuất hiện đúng một lần.
+- [1673. Find the Most Competitive Subsequence](https://leetcode.com/problems/find-the-most-competitive-subsequence/): gần như cùng bài, giữ lại đúng k phần tử thay vì xóa k.
+- [321. Create Maximum Number](11-tham-lam.md#p0321): ghép hai dãy lớn nhất từ hai mảng, dùng mẫu này làm bước con.
+
+### Bài liên quan (cùng tag)
+
+- [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+
+---
+
+## <a id="p0456"></a>456. 132 Pattern
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Stack, Monotonic Stack, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/132-pattern/) · [Lời giải 4 ngôn ngữ](../../medium/0456-132-pattern/)
+
+### Bài toán hỏi gì
+
+Kiểm tra xem mảng có ba vị trí `i < j < k` mà giá trị có "hình dạng 1-3-2" không: phần tử đầu nhỏ nhất, phần tử giữa lớn nhất, phần tử cuối nằm **chặt** giữa hai giá trị kia.
+
+### Cách nghĩ
+
+- **Ngây thơ:** ba vòng lặp, O(n³). Cải tiến dễ: cố định `j` làm "3", lấy "1" là giá trị nhỏ nhất bên trái `j` (tiền tố nhỏ nhất), rồi quét bên phải tìm "2": O(n²).
+- **Câu hỏi then chốt:** cố định phần tử nào thì thông tin cần nhớ là **đơn điệu**? Hãy quét **từ phải sang trái** và thử để mỗi phần tử làm "1". Khi đó ta chỉ cần biết: *trong các cặp `(3, 2)` ở bên phải, giá trị "2" lớn nhất có thể là bao nhiêu?* Gọi nó là `third`. Phần tử hiện tại là "1" hợp lệ nếu nó nhỏ hơn `third`.
+- Duy trì `third` bằng **ngăn xếp đơn điệu**: ngăn xếp giữ các giá trị đã gặp (bên phải), không tăng từ đáy lên đỉnh. Khi gặp `x` mới, mọi giá trị trên đỉnh nhỏ hơn `x` đều nằm bên phải `x` và nhỏ hơn nó, tức là "2" hợp lệ cho "3" là `x`. Bật hết chúng ra, và giá trị bật ra sau cùng (lớn nhất) thành `third`.
+- **Vì sao vứt được các giá trị đã bật?** Chúng đã được "tiêu thụ" làm "2"; còn vai trò "3" của chúng thì `x` (lớn hơn và nằm bên trái) làm tốt hơn. Mỗi phần tử vào và ra ngăn xếp một lần, nên tổng là O(n).
+- `third` chỉ có thể **tăng**: mọi giá trị còn trong ngăn xếp, hoặc được đẩy vào sau mà không kết thúc thuật toán, đều không nhỏ hơn `third` hiện tại.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu ([739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/), [496. Next Greater Element I](#p0496)).
+- Tư duy "cố định một vai trò, nhớ thông tin tốt nhất cho các vai trò còn lại".
+- Tiền tố nhỏ nhất ([121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121)) cho lời giải O(n²) trung gian.
+
+### Ý tưởng và sơ đồ
+
+Xử lý mỗi phần tử khi quét từ phải sang trái:
+
+```mermaid
+flowchart TD
+    X["Phần tử x (từ phải sang trái)"] --> Q1{"x < third?"}
+    Q1 -- "Có" --> T(["Tìm thấy: x là 1, third là 2"])
+    Q1 -- "Không" --> Q2{"Đỉnh stack < x?"}
+    Q2 -- "Có" --> P["third = pop()<br/>(x làm 3 cho giá trị đó)"] --> Q2
+    Q2 -- "Không" --> PU["push(x)"]
+```
+
+Lần theo `[3, 1, 4, 2]` (đọc từ phải sang trái):
+
+```mermaid
+flowchart LR
+    A["x = 2<br/>stack = [2]<br/>third = -∞"] --> B["x = 4: bật 2<br/>third = 2<br/>stack = [4]"]
+    B --> C["x = 1: 1 < 2"]
+    C --> R(["true: bộ (1, 4, 2)"])
+```
+
+### Các bước giải
+
+1. `third = -∞`, ngăn xếp rỗng.
+2. Duyệt `x` từ cuối mảng về đầu:
+   1. Nếu `x < third`, trả về true.
+   2. Khi đỉnh ngăn xếp nhỏ hơn `x`, bật ra và gán vào `third`.
+   3. Đẩy `x` vào ngăn xếp.
+3. Trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử được đẩy và bật tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Với bài tìm mẫu nhiều phần tử, hãy chọn **vai trò để cố định** và **hướng quét** sao cho thông tin cần nhớ là một giá trị tốt nhất đơn điệu.
+- Ngăn xếp đơn điệu không chỉ tìm "phần tử lớn hơn kế tiếp" mà còn duy trì được "cặp tốt nhất" như ở đây.
+- Giá trị khởi tạo `-∞` phải nhỏ hơn mọi phần tử; trong C# dùng `long.MinValue` để tránh trùng với `int.MinValue`.
+- Điều kiện là **chặt** (`1 < 2 < 3`): các giá trị bằng nhau không tạo mẫu.
+
+### Bài nâng cao gợi ý
+
+- [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu kinh điển, tìm biên trái phải gần nhất nhỏ hơn.
+- [503. Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/): ngăn xếp đơn điệu trên mảng vòng.
+- [334. Increasing Triplet Subsequence](11-tham-lam.md#p0334): mẫu "1-2-3" chỉ cần hai biến tham lam, so sánh để thấy vì sao "1-3-2" khó hơn.
+- [907. Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/): ngăn xếp đơn điệu để đếm đóng góp của mỗi phần tử.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set)
+
+---
+
+## <a id="p0496"></a>496. Next Greater Element I
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-i/) · [Lời giải 4 ngôn ngữ](../../easy/0496-next-greater-element-i/)
+
+### Bài toán hỏi gì
+
+Mảng `nums1` là tập con của `nums2`, các giá trị đều phân biệt. Với mỗi giá trị trong `nums1`, tìm giá trị **lớn hơn đầu tiên** nằm bên phải nó trong `nums2`; nếu không có thì trả về -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi giá trị của `nums1`, tìm vị trí của nó trong `nums2` rồi quét sang phải. Mất O(n · m).
+- **Tách bài toán:** câu hỏi thực chất là "phần tử lớn hơn kế tiếp" cho **mọi** phần tử của `nums2`; `nums1` chỉ chọn ra một số câu trả lời. Tính hết cho `nums2` một lần, lưu vào bảng băm, rồi tra cứu.
+- **Câu hỏi mở khóa:** *khi đọc một giá trị `x` mới, nó là đáp án cho ai?* Cho mọi phần tử đứng trước còn **chưa tìm được** đáp án và **nhỏ hơn `x`**. Những phần tử chưa có đáp án luôn tạo thành một dãy **giảm dần**: nếu một phần tử nhỏ đứng trước một phần tử lớn hơn nó, thì phần tử lớn hơn đó đã là đáp án của nó, và nó đã rời khỏi danh sách chờ.
+- Vì vậy giữ chúng trong một **ngăn xếp đơn điệu giảm**: phần tử mới `x` lần lượt "giải phóng" các đỉnh nhỏ hơn nó, rồi tự nằm vào ngăn xếp chờ.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp (xem [20. Valid Parentheses](#p0020)).
+- Bảng băm để tra cứu theo giá trị (xem [1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+
+### Ý tưởng và sơ đồ
+
+Duyệt `nums2 = [1, 3, 4, 2]`:
+
+```mermaid
+flowchart LR
+    A["x=1<br/>stack: [1]"] --> B["x=3: pop 1, next[1]=3<br/>stack: [3]"]
+    B --> C["x=4: pop 3, next[3]=4<br/>stack: [4]"]
+    C --> D["x=2: 4 > 2, không pop<br/>stack: [4, 2]"]
+    D --> E(["còn lại 4, 2: không có đáp án"])
+```
+
+Với `nums1 = [4, 1, 2]` ta tra bảng: `[-1, 3, -1]`.
+
+Quy tắc khi gặp phần tử mới:
+
+```mermaid
+flowchart TD
+    S["Đọc x"] --> Q{"stack khác rỗng và đỉnh < x?"}
+    Q -- "Có" --> P["pop đỉnh v, next[v] = x"] --> Q
+    Q -- "Không" --> U["push x"]
+```
+
+### Các bước giải
+
+1. Duyệt `nums2`. Với mỗi `x`: khi đỉnh ngăn xếp nhỏ hơn `x`, lấy ra và ghi `next[đỉnh] = x`. Sau đó đẩy `x` vào.
+2. Các giá trị còn lại trong ngăn xếp không có phần tử lớn hơn phía sau.
+3. Với mỗi giá trị của `nums1`, trả về `next` của nó hoặc -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): mỗi phần tử của `nums2` được đẩy vào và lấy ra tối đa một lần.
+- **Bộ nhớ:** O(m) cho ngăn xếp và bảng băm, với `m` là độ dài `nums2`.
+
+### Sau bài này bạn nên biết
+
+- **Ngăn xếp đơn điệu** là công cụ chuẩn cho câu hỏi "phần tử lớn hơn / nhỏ hơn gần nhất về một phía".
+- Phân tích **khấu hao**: vòng `while` bên trong không làm thuật toán thành O(n²), vì tổng số lần `pop` không vượt quá số lần `push`.
+- Tách "tính cho tất cả" khỏi "trả lời truy vấn" bằng bảng băm khi truy vấn là tập con.
+
+### Bài nâng cao gợi ý
+
+- [503. Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/): mảng vòng tròn, duyệt hai lượt với cùng ngăn xếp.
+- [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/): trả về khoảng cách tới phần tử lớn hơn, lưu chỉ số thay vì giá trị.
+- [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu tìm biên trái phải để tính diện tích hình chữ nhật lớn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)

@@ -61,6 +61,12 @@ flowchart TD
 | 344 | [Reverse String](#p0344) | Dễ | Two pointers swapping from both ends |
 | 345 | [Reverse Vowels of a String](#p0345) | Dễ | Two pointers that skip non-vowels and swap vowels |
 | 392 | [Is Subsequence](#p0392) | Dễ | Greedy two pointers |
+| 443 | [String Compression](#p0443) | Trung bình | Read and write pointers over runs, in place |
+| 455 | [Assign Cookies](#p0455) | Dễ | Greedy two pointers after sorting |
+| 457 | [Circular Array Loop](#p0457) | Trung bình | Floyd cycle detection with direction check |
+| 466 | [Count The Repetitions](#p0466) | Khó | Greedy matching with cycle detection on the position in s2 |
+| 475 | [Heaters](#p0475) | Trung bình | Sort both lists, two pointers to the nearest heater |
+| 481 | [Magical String](#p0481) | Trung bình | Generate the string with a read pointer and a write end |
 
 ---
 
@@ -144,11 +150,11 @@ Khi hai thành cao bằng nhau, dời bên nào cũng an toàn: mọi bể còn 
 ### Bài liên quan (cùng tag)
 
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
+- [455. Assign Cookies](#p0455) (Array, Greedy, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Two Pointers)
 - [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
-- [27. Remove Element](#p0027) (Array, Two Pointers)
 
 ---
 
@@ -388,7 +394,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [454. 4Sum II](https://leetcode.com/problems/4sum-ii/): bốn mảng riêng biệt, chỉ cần đếm; chia đôi và dùng bảng băm cho O(n²).
+- [454. 4Sum II](01-mang-va-bang-bam.md#p0454): bốn mảng riêng biệt, chỉ cần đếm; chia đôi và dùng bảng băm cho O(n²).
 - [15. 3Sum](#p0015): bài gốc của họ k-Sum.
 - [16. 3Sum Closest](#p0016): biến thể "gần nhất" của 3Sum.
 
@@ -718,7 +724,7 @@ Cập nhật cực đại **trước** khi cộng: nếu cột hiện tại là 
 
 - [11. Container With Most Water](#p0011): chỉ hai thành, cùng ý dời phía thấp hơn.
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): hình chữ nhật lớn nhất trong biểu đồ cột, dùng ngăn xếp đơn điệu.
-- [407. Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/): phiên bản 2D, thay hai con trỏ bằng hàng đợi ưu tiên từ biên vào trong.
+- [407. Trapping Rain Water II](14-do-thi-bfs-dfs.md#p0407): phiên bản 2D, thay hai con trỏ bằng hàng đợi ưu tiên từ biên vào trong.
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): cùng kỹ thuật kết hợp thông tin tiền tố và hậu tố.
 
 ### Bài liên quan (cùng tag)
@@ -726,9 +732,9 @@ Cập nhật cực đại **trước** khi cộng: nếu cột hiện tại là 
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](07-ngan-xep.md#p0496) (Array, Monotonic Stack, Stack)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
 
 ---
 
@@ -816,12 +822,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [455. Assign Cookies](#p0455) (Array, Quicksort, Sorting, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Quicksort, Sorting)
 - [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -1321,9 +1327,9 @@ flowchart TD
 - [287. Find the Duplicate Number](#p0287) (Array, Binary Search, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
 
 ---
 
@@ -1552,7 +1558,7 @@ Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát t�
 
 - [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): bản gốc tìm điểm vào chu trình trên danh sách liên kết thật.
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): dùng chính mảng làm bảng băm theo chỉ số (nhưng được phép sửa mảng).
-- [442. Find All Duplicates in an Array](https://leetcode.com/problems/find-all-duplicates-in-an-array/): tìm mọi giá trị lặp bằng kỹ thuật đánh dấu âm tại chỗ.
+- [442. Find All Duplicates in an Array](01-mang-va-bang-bam.md#p0442): tìm mọi giá trị lặp bằng kỹ thuật đánh dấu âm tại chỗ.
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268): bài "anh em" tìm giá trị thiếu, giải bằng tổng hoặc XOR.
 
 ### Bài liên quan (cùng tag)
@@ -1561,8 +1567,8 @@ Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát t�
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [457. Circular Array Loop](#p0457) (Array, Floyd's Cycle Finding Algorithm, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
 
 ---
 
@@ -1789,8 +1795,501 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String, Two Pointers)
+- [466. Count The Repetitions](#p0466) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
-- [42. Trapping Rain Water](#p0042) (Dynamic Programming, Two Pointers)
+
+---
+
+## <a id="p0443"></a>443. String Compression
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/string-compression/) · [Lời giải 4 ngôn ngữ](../../medium/0443-string-compression/)
+
+### Bài toán hỏi gì
+
+Nén một mảng ký tự **tại chỗ**: mỗi dãy ký tự giống nhau liên tiếp được thay bằng ký tự đó, kèm theo độ dài dãy (viết thành các chữ số) nếu độ dài lớn hơn 1. Trả về độ dài mới; phần nén phải nằm ở đầu mảng và chỉ dùng bộ nhớ phụ hằng số.
+
+### Cách nghĩ
+
+- **Cách dễ:** dựng một chuỗi kết quả mới rồi chép ngược vào mảng. Đúng, nhưng tốn O(n) bộ nhớ phụ, vi phạm yêu cầu.
+- **Câu hỏi then chốt:** ghi đè lên chính mảng đang đọc có an toàn không? Ta cần chắc rằng **vị trí ghi không bao giờ vượt vị trí đọc**, nếu không sẽ phá những ký tự chưa đọc.
+- **Lập luận:** một dãy dài `L` nén thành 1 ký tự (nếu `L = 1`) hoặc `1 + số chữ số của L` ký tự (nếu `L ≥ 2`). Với `L ≥ 2` thì `1 + số chữ số của L ≤ L` (ví dụ `L = 2` → 2 ký tự, `L = 10` → 3 ký tự). Vậy bản nén của mỗi dãy **không dài hơn** dãy đó, và con trỏ ghi luôn đi sau hoặc trùng con trỏ đọc.
+- Từ đó dùng **hai con trỏ**: `read` quét hết một dãy, `write` ghi bản nén của dãy ấy ở đầu mảng.
+
+### Kiến thức cần có trước
+
+- Mẫu hai con trỏ đọc/ghi tại chỗ, như [26. Remove Duplicates from Sorted Array](#p0026) và [27. Remove Element](#p0027).
+- Duyệt theo dãy ký tự giống nhau, như [38. Count and Say](04-xu-ly-chuoi.md#p0038).
+
+### Ý tưởng và sơ đồ
+
+Với `["a","a","b","b","c","c","c"]`:
+
+```mermaid
+flowchart LR
+    A["dãy 'aa'<br/>read: 0 → 2<br/>ghi 'a','2' tại 0..1"] --> B["dãy 'bb'<br/>read: 2 → 4<br/>ghi 'b','2' tại 2..3"]
+    B --> C["dãy 'ccc'<br/>read: 4 → 7<br/>ghi 'c','3' tại 4..5"]
+    C --> R(["trả về 6"])
+```
+
+Một dãy dài 12 như `"abbbbbbbbbbbb"` cho thấy số đếm có thể có nhiều chữ số: kết quả là `a`, `b`, `1`, `2`.
+
+```mermaid
+flowchart TD
+    S["read = write = 0"] --> Q{"read nhỏ hơn n?"}
+    Q -- "Không" --> R(["trả về write"])
+    Q -- "Có" --> A["ch = chars[read], start = read<br/>tiến read tới hết dãy"]
+    A --> W["chars[write] = ch, write += 1"]
+    W --> C{"read − start lớn hơn 1?"}
+    C -- "Có" --> D["ghi từng chữ số của độ dài"]
+    C -- "Không" --> Q
+    D --> Q
+```
+
+### Các bước giải
+
+1. `read = write = 0`.
+2. Khi `read < n`: ghi nhớ `ch = chars[read]`, `start = read`, tiến `read` qua hết dãy ký tự `ch`.
+3. Ghi `ch` tại `write`, tăng `write`.
+4. Nếu `read − start > 1`, ghi lần lượt từng chữ số của độ dài dãy.
+5. Trả về `write`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đọc một lần và ghi tối đa một lần.
+- **Bộ nhớ:** O(1) phụ (chuỗi chữ số của độ dài có tối đa vài ký tự).
+
+### Sau bài này bạn nên biết
+
+- Muốn ghi đè tại chỗ, hãy **chứng minh con trỏ ghi không vượt con trỏ đọc**; đó là điều kiện để thuật toán đúng.
+- Run-length encoding (RLE) là ý tưởng nén cơ bản, xuất hiện ở nhiều bài chuỗi.
+- Bẫy: dãy dài 1 không ghi số `1`; dãy dài ≥ 10 cần ghi **nhiều** ký tự số, không phải một.
+
+### Bài nâng cao gợi ý
+
+- [38. Count and Say](04-xu-ly-chuoi.md#p0038): sinh chuỗi bằng chính phép đếm dãy (run-length).
+- [394. Decode String](07-ngan-xep.md#p0394): chiều ngược lại, giải nén với số lặp và ngoặc lồng nhau.
+- [1531. String Compression II](https://leetcode.com/problems/string-compression-ii/): được xóa tối đa k ký tự để bản nén ngắn nhất, cần quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0455"></a>455. Assign Cookies
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Greedy, Sorting, Quicksort · [Đề bài trên LeetCode](https://leetcode.com/problems/assign-cookies/) · [Lời giải 4 ngôn ngữ](../../easy/0455-assign-cookies/)
+
+### Bài toán hỏi gì
+
+Mỗi đứa trẻ chỉ vui khi nhận một chiếc bánh có kích thước ít nhất bằng "độ thèm" của nó; mỗi đứa nhận tối đa một bánh và mỗi bánh chỉ cho một đứa. Tìm số trẻ vui nhiều nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách ghép bánh với trẻ là bùng nổ tổ hợp. Đây là bài ghép cặp có cấu trúc rất đơn giản (chỉ một chiều "đủ lớn"), nên nên nghĩ tới tham lam.
+- **Câu hỏi then chốt:** cho một đứa trẻ chiếc bánh **to hơn cần thiết** có hại gì? Có: phần thừa có thể là thứ một đứa thèm hơn đang cần. Vậy nên ghép **nhỏ với nhỏ**: đứa ít thèm nhất nên nhận chiếc bánh nhỏ nhất đủ cho nó.
+- Sắp xếp cả hai danh sách rồi duyệt bánh từ nhỏ tới lớn, giữ con trỏ tới đứa ít thèm nhất chưa được phục vụ:
+  - bánh đủ lớn cho đứa đó: cho nó, chuyển sang đứa kế tiếp;
+  - bánh không đủ: nó cũng không đủ cho **bất kỳ** đứa nào còn lại (chúng đều thèm ít nhất bằng), nên bỏ bánh đó.
+- **Vì sao đúng (lập luận đổi chỗ):** lấy một cách chia tối ưu bất kỳ. Nếu đứa ít thèm nhất được vui nhưng không nhận chiếc bánh nhỏ nhất đủ cho nó, ta đổi bánh của nó với chiếc nhỏ nhất đó; không ai mất niềm vui. Lặp lại, cách chia tối ưu biến thành đúng cách tham lam.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Hai con trỏ trên hai mảng đã sắp xếp ([88. Merge Sorted Array](#p0088)).
+- Ý niệm về thuật toán tham lam và chứng minh bằng đổi chỗ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `g = [1, 2]` (độ thèm), `s = [1, 2, 3]` (kích thước bánh), đã sắp xếp:
+
+```mermaid
+flowchart TD
+    A["bánh 1, trẻ thèm 1: đủ<br/>child = 1"] --> B["bánh 2, trẻ thèm 2: đủ<br/>child = 2"]
+    B --> C["bánh 3: hết trẻ để cho"]
+    C --> R(["Kết quả: 2"])
+```
+
+Quyết định với mỗi chiếc bánh:
+
+```mermaid
+flowchart LR
+    S["Bánh kế tiếp (nhỏ → lớn)"] --> Q{"Còn trẻ và<br/>size ≥ g[child]?"}
+    Q -- "Có" --> Y["Cho bánh, child += 1"]
+    Q -- "Không" --> N["Bỏ bánh: quá nhỏ cho mọi trẻ còn lại"]
+```
+
+### Các bước giải
+
+1. Sắp xếp `g` và `s` tăng dần.
+2. `child = 0`. Với mỗi kích thước bánh theo thứ tự tăng: nếu `child < len(g)` và `size >= g[child]` thì tăng `child`.
+3. Trả về `child`, số trẻ đã vui.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + m log m) cho việc sắp xếp; lượt ghép O(n + m).
+- **Bộ nhớ:** O(log n + log m) cho sắp xếp tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"sắp xếp cả hai phía rồi ghép tham lam bằng hai con trỏ"** cho bài ghép cặp một chiều.
+- Cách chứng minh tham lam bằng **đổi chỗ** (exchange argument): biến dần một lời giải tối ưu thành lời giải tham lam mà không làm tệ đi.
+- Bỏ phần tử "vô dụng" (bánh quá nhỏ) ngay khi chắc chắn nó không giúp được ai.
+- Có thể duyệt ngược (bánh lớn nhất cho đứa thèm nhất có thể) và vẫn đúng; chọn một chiều nhất quán.
+
+### Bài nâng cao gợi ý
+
+- [881. Boats to Save People](https://leetcode.com/problems/boats-to-save-people/): ghép người thành cặp trên thuyền, sắp xếp rồi hai con trỏ từ hai đầu.
+- [2410. Maximum Matching of Players With Trainers](https://leetcode.com/problems/maximum-matching-of-players-with-trainers/): gần như cùng bài với tên khác, luyện lại đúng mẫu.
+- [135. Candy](11-tham-lam.md#p0135): bài chia kẹo tham lam khó hơn, cần hai lượt quét theo hai chiều.
+- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452): một bài tham lam khác sau khi sắp xếp, chứng minh bằng "đẩy lựa chọn về biên".
+
+### Bài liên quan (cùng tag)
+
+- [75. Sort Colors](#p0075) (Array, Quicksort, Sorting, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Quicksort, Sorting)
+
+---
+
+## <a id="p0457"></a>457. Circular Array Loop
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/circular-array-loop/) · [Lời giải 4 ngôn ngữ](../../medium/0457-circular-array-loop/)
+
+### Bài toán hỏi gì
+
+Mỗi ô của một mảng vòng chứa một bước nhảy khác 0: dương là nhảy tới, âm là nhảy lùi, đi quá hai đầu thì vòng lại. Kiểm tra xem có tồn tại một **chu trình dài hơn một ô** mà mọi bước nhảy trong đó cùng một chiều hay không.
+
+### Cách nghĩ
+
+- **Nhận dạng cấu trúc:** mỗi ô có **đúng một** ô kế tiếp. Đó là một đồ thị hàm, giống danh sách liên kết: xuất phát từ đâu cũng sẽ rơi vào một chu trình. Câu hỏi "có chu trình không" trên danh sách liên kết có lời giải O(1) bộ nhớ quen thuộc: **thỏ và rùa** của Floyd ([141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141)).
+- **Hai luật riêng của bài:**
+  - **cùng chiều:** ngay khi bước đi sẽ dẫm lên ô có dấu khác với ô xuất phát, đường này không thể dẫn vào chu trình hợp lệ, dừng lại;
+  - **dài hơn 1:** nếu điểm gặp nhau nhảy về chính nó, đó là vòng tự thân, không tính.
+- **Ngây thơ:** chạy Floyd từ mọi ô, mỗi lần O(n), tổng O(n²). Câu hỏi then chốt: *thất bại từ một ô có cho ta biết gì về các ô khác không?* Có: mọi ô trên đoạn đường cùng chiều xuất phát từ ô đó đều dẫn tới **cùng một ngõ cụt**. Đánh dấu chúng bằng 0 ("tường"), các lần sau gặp 0 là dừng, và bỏ qua ô xuất phát đã là 0. Mỗi ô bị xóa tối đa một lần, nên tổng chi phí là O(n).
+- **Bẫy chia lấy dư:** chỉ số kế tiếp là `(i + nums[i]) mod n`; trong JS/TS/C# phép `%` có thể ra số âm, phải cộng thêm `n` rồi lấy dư lần nữa.
+
+### Kiến thức cần có trước
+
+- Phát hiện chu trình bằng hai con trỏ nhanh chậm ([141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141), [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142)).
+- Đồ thị hàm: mỗi nút có một cạnh ra.
+- Phép chia lấy dư với số âm trong từng ngôn ngữ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[2, -1, 1, 2, 2]` (n = 5): từ ô 0 đi `0 → 2 → 3 → 0`, mọi bước đều dương, độ dài 3, hợp lệ.
+
+```mermaid
+flowchart LR
+    N0["ô 0: +2"] --> N2["ô 2: +1"]
+    N2 --> N3["ô 3: +2"]
+    N3 --> N0
+    N1["ô 1: -1"] --> N0
+    N4["ô 4: +2"] --> N1
+```
+
+Xử lý một ô xuất phát:
+
+```mermaid
+flowchart TD
+    S["start khác 0, ghi nhớ chiều"] --> L{"fast và ô sau fast<br/>khác 0 và cùng chiều?"}
+    L -- "Có" --> M{"slow == fast?"}
+    M -- "Không" --> STEP["slow đi 1 bước, fast đi 2 bước"] --> L
+    M -- "Có" --> SELF{"Ô gặp nhau nhảy về chính nó?"}
+    SELF -- "Không" --> OK(["true"])
+    SELF -- "Có" --> CLR
+    L -- "Không" --> CLR["Xóa về 0 các ô cùng chiều<br/>trên đường từ start"]
+    CLR --> NX(["Sang start kế tiếp"])
+```
+
+### Các bước giải
+
+1. Với mỗi `start` mà `nums[start] != 0`, ghi nhớ chiều của nó.
+2. `slow = start`, `fast = next(start)`; khi `fast` và `next(fast)` đều khác 0 và cùng chiều: nếu `slow == fast` thì trả về true trừ khi đó là vòng tự thân (khi ấy dừng); ngược lại cho `slow` đi một bước, `fast` đi hai bước.
+3. Nếu không tìm thấy, đi lại từ `start` theo các ô khác 0 cùng chiều và gán chúng bằng 0 (tính ô kế tiếp **trước** khi xóa).
+4. Hết mọi ô xuất phát mà không thành công thì trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), vì mỗi ô bị xóa tối đa một lần và mỗi lượt đi chỉ đi qua các ô sắp bị xóa hoặc một chu trình tìm thấy.
+- **Bộ nhớ:** O(1), dùng chính mảng đầu vào để đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Nhận ra **đồ thị hàm** ẩn trong mảng ("mỗi ô chỉ tới một ô") là chìa khóa để mang Floyd vào.
+- **Ghi nhớ thất bại** (memoization bằng cách đánh dấu) biến O(n²) thành O(n): cái gì đã chứng minh là ngõ cụt thì không đi lại.
+- Kiểm tra ràng buộc phụ (cùng chiều, độ dài > 1) **trong lúc đi**, đừng đợi tới khi gặp nhau.
+- Chú ý `%` với số âm khác nhau giữa các ngôn ngữ (Python luôn không âm, C/Java/JS/C# giữ dấu số bị chia).
+
+### Bài nâng cao gợi ý
+
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): không chỉ phát hiện mà còn tìm điểm vào chu trình.
+- [287. Find the Duplicate Number](#p0287): coi mảng là đồ thị hàm và dùng Floyd để tìm số trùng.
+- [202. Happy Number](05-toan-va-bit.md#p0202): chu trình trong một dãy số sinh bởi hàm, lại là thỏ và rùa.
+- [2360. Longest Cycle in a Graph](https://leetcode.com/problems/longest-cycle-in-a-graph/): đồ thị mỗi nút có tối đa một cạnh ra, tìm chu trình dài nhất bằng đánh dấu thời điểm thăm.
+
+### Bài liên quan (cùng tag)
+
+- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
+- [202. Happy Number](05-toan-va-bit.md#p0202) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
+- [287. Find the Duplicate Number](#p0287) (Array, Floyd's Cycle Finding Algorithm, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Two Pointers)
+
+---
+
+## <a id="p0466"></a>466. Count The Repetitions
+
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-repetitions/) · [Lời giải 4 ngôn ngữ](../../hard/0466-count-the-repetitions/)
+
+### Bài toán hỏi gì
+
+Chuỗi `str1` là `s1` viết lặp `n1` lần, `str2` là `s2` viết lặp `n2` lần. Tìm số `m` lớn nhất sao cho `str2` lặp `m` lần là một **dãy con** của `str1` (thu được bằng cách xóa bớt ký tự của `str1`).
+
+### Cách nghĩ
+
+- **Bước 1: bỏ bớt một lớp.** `str2` lặp `m` lần chính là `s2` lặp `m · n2` lần. Vậy chỉ cần đếm xem trong `str1` chứa được bao nhiêu bản `s2` liên tiếp (dưới dạng dãy con), rồi chia nguyên cho `n2`.
+- **Bước 2: tham lam là tối ưu.** Để kiểm tra dãy con, đi dọc `str1` và tiến con trỏ trong `s2` mỗi khi ký tự khớp. Khớp sớm nhất có thể không bao giờ làm hại, giống bài [392. Is Subsequence](#p0392).
+- **Vấn đề:** `str1` dài tới 100 × 10⁶ = 10⁸ ký tự; mô phỏng từng ký tự là quá chậm.
+- **Câu hỏi mở khóa:** *sau mỗi bản `s1`, trạng thái của quá trình tham lam gồm những gì?* Chỉ có **vị trí `index` trong `s2`** (cộng với số bản `s2` đã khớp, là thứ ta cộng dồn). `index` chỉ nhận `len(s2)` giá trị, nên theo nguyên lý chuồng bồ câu, sau tối đa `len(s2) + 1` bản `s1` sẽ có một giá trị lặp lại.
+- Khi `index` lặp lại, mọi thứ sau đó **lặp lại y hệt**: cứ mỗi `p` bản `s1` thì khớp thêm `q` bản `s2`. Ta nhảy qua càng nhiều chu kỳ càng tốt bằng phép chia, rồi mô phỏng nốt phần dư ngắn.
+- Đây là mẫu **phát hiện chu trình trên một trạng thái hữu hạn**, giống như tìm chu kỳ của một dãy lặp.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng hai con trỏ ([392. Is Subsequence](#p0392)).
+- Bảng băm để ghi nhớ trạng thái đã gặp.
+- Ý tưởng phát hiện chu trình, ví dụ [202. Happy Number](05-toan-va-bit.md#p0202) hay [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142).
+
+### Ý tưởng và sơ đồ
+
+Với `s1 = "acb"`, `n1 = 4`, `s2 = "ab"`, `n2 = 2`. Theo dõi trạng thái sau mỗi bản `s1`:
+
+```mermaid
+flowchart LR
+    A["Sau bản 1<br/>index = 0, đã khớp 1"] --> B["Sau bản 2<br/>index = 0, đã khớp 2"]
+    B --> C{"index = 0 đã gặp<br/>sau bản 1"}
+    C --> D["Chu kỳ: 1 bản s1<br/>cho 1 bản s2"]
+    D --> E["Nhảy 2 chu kỳ:<br/>dùng 4 bản, khớp 4"]
+    E --> F(["4 / n2 = 2"])
+```
+
+Bức tranh tổng quát: một đoạn đầu, rồi một chu kỳ lặp đi lặp lại, rồi một phần dư.
+
+```mermaid
+flowchart TD
+    S["Mô phỏng từng bản s1,<br/>ghi index → (số bản s1 đã dùng, số bản s2 đã khớp)"] --> Q{"index đã có trong bảng?"}
+    Q -- "Chưa" --> SAVE["Lưu trạng thái"] --> S
+    Q -- "Rồi" --> P["Độ dài chu kỳ p = used − usedTrước<br/>lợi ích q = count − countTrước"]
+    P --> J["cycles = (n1 − used) / p<br/>used += cycles · p, count += cycles · q"]
+    J --> R["Mô phỏng nốt phần dư (< p bản)"]
+    R --> OUT(["Trả về count / n2"])
+```
+
+### Các bước giải
+
+1. `index = 0`, `count = 0`, `used = 0`, bảng `seen` rỗng.
+2. Khi `used < n1`: đi qua một bản `s1`, mỗi ký tự khớp `s2[index]` thì tăng `index`; nếu `index` chạm cuối `s2` thì về 0 và tăng `count`. Tăng `used`.
+3. Nếu `index` đã có trong `seen` với `(usedTrước, countTrước)`: tính `p`, `q`, số chu kỳ còn chứa được, cộng dồn, rồi xóa `seen` để phần dư chạy bình thường.
+4. Nếu chưa có, lưu `seen[index] = (used, count)`.
+5. Trả về `count / n2` (chia nguyên).
+
+### Độ phức tạp
+
+- **Thời gian:** O(len(s1) · len(s2)): trước khi nhảy mô phỏng tối đa `len(s2) + 1` bản, sau khi nhảy ít hơn một chu kỳ.
+- **Bộ nhớ:** O(len(s2)) cho bảng trạng thái.
+
+### Sau bài này bạn nên biết
+
+- Khi một quá trình lặp rất nhiều lần nhưng **trạng thái giữa các lần chỉ có ít giá trị**, chắc chắn sẽ có chu trình: ghi nhớ trạng thái và nhảy qua các chu kỳ.
+- Tách bài toán nhiều lớp (`n2`) ra khỏi phần lõi giúp lời giải gọn hơn: đếm bản `s2` rồi chia sau.
+- Cẩn thận khi `s2` có ký tự không xuất hiện trong `s1`: `count` giữ nguyên 0 và chu trình vẫn được phát hiện đúng.
+- Số bản `s2` khớp được có thể tới 10⁸, vẫn vừa kiểu `int`, nhưng trong C# dùng `long` cho an toàn khi nhân.
+
+### Bài nâng cao gợi ý
+
+- [392. Is Subsequence](#p0392): nền tảng kiểm tra dãy con bằng tham lam.
+- [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): kiểm tra nhiều chuỗi là dãy con cùng lúc, cần tổ chức con trỏ khéo léo.
+- [957. Prison Cells After N Days](https://leetcode.com/problems/prison-cells-after-n-days/): cùng mẫu "trạng thái hữu hạn → có chu kỳ → nhảy qua bằng phép chia dư".
+- [202. Happy Number](05-toan-va-bit.md#p0202): phát hiện chu trình trong một dãy lặp đơn giản.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String, Two Pointers)
+- [392. Is Subsequence](#p0392) (Dynamic Programming, String, Two Pointers)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+
+---
+
+## <a id="p0475"></a>475. Heaters
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/heaters/) · [Lời giải 4 ngôn ngữ](../../medium/0475-heaters/)
+
+### Bài toán hỏi gì
+
+Nhà và lò sưởi nằm ở các vị trí nguyên trên một đường thẳng. Mọi lò sưởi dùng chung một bán kính sưởi. Tìm bán kính nhỏ nhất để nhà nào cũng nằm trong tầm của ít nhất một lò sưởi.
+
+### Cách nghĩ
+
+- **Đổi góc nhìn:** một ngôi nhà ấm khi và chỉ khi **lò sưởi gần nó nhất** nằm trong bán kính. Vậy bán kính nhỏ nhất cần thiết chính là `max` (trên mọi nhà) của `khoảng cách tới lò sưởi gần nhất`. Bài toán "tối ưu" biến thành bài toán "tính một giá trị".
+- **Ngây thơ:** với mỗi nhà, xét mọi lò sưởi: O(n · m), tới 9 · 10⁸ phép so sánh khi n, m = 3 · 10⁴.
+- **Câu hỏi mở khóa:** *làm sao tìm lò sưởi gần nhất nhanh?* Sau khi sắp xếp lò sưởi, lò gần nhất của một nhà là một trong hai lò kẹp nhà đó, tìm được bằng **tìm kiếm nhị phân**: O(n log m).
+- **Tốt hơn nữa:** nếu sắp xếp **cả nhà**, thì lò gần nhất của nhà sau không bao giờ nằm bên trái lò gần nhất của nhà trước. Một con trỏ vào mảng lò sưởi **chỉ tiến, không lùi**: đó là kỹ thuật hai con trỏ, quét O(n + m).
+- Điều kiện tiến con trỏ: chừng nào lò kế tiếp gần nhà hiện tại **không kém** lò hiện tại (`<=`), thì tiến. Dấu `<=` quan trọng khi có lò trùng vị trí, để con trỏ không bị kẹt ở bản sao phía trước.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tìm kiếm nhị phân, ví dụ [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035) (vị trí chèn).
+- Kỹ thuật hai con trỏ trên hai mảng đã sắp xếp, như khi trộn ở [88. Merge Sorted Array](#p0088).
+
+### Ý tưởng và sơ đồ
+
+Con trỏ `h` chỉ tiến:
+
+```mermaid
+flowchart TD
+    H["Xét nhà x (theo thứ tự tăng)"] --> Q{"Còn lò h + 1 và<br/>|lò[h+1] − x| ≤ |lò[h] − x|?"}
+    Q -- "Có" --> A["h += 1"] --> Q
+    Q -- "Không" --> R["radius = max(radius, |lò[h] − x|)"]
+    R --> N["Sang nhà tiếp theo"] --> H
+```
+
+Ví dụ `houses = [1, 2, 3, 5, 15]`, `heaters = [2, 30]`:
+
+```mermaid
+flowchart LR
+    A["Nhà 1: lò 2<br/>khoảng cách 1"] --> B["Nhà 2: lò 2<br/>0"]
+    B --> C["Nhà 3: lò 2<br/>1"]
+    C --> D["Nhà 5: lò 2<br/>3"]
+    D --> E["Nhà 15: lò 2 (13)<br/>vẫn gần hơn lò 30 (15)"]
+    E --> R(["Bán kính = 13"])
+```
+
+### Các bước giải
+
+1. Sắp xếp `houses` và `heaters`.
+2. `h = 0`, `radius = 0`.
+3. Với mỗi nhà `x`: tiến `h` khi lò kế tiếp gần không kém; rồi `radius = max(radius, |heaters[h] − x|)`.
+4. Trả về `radius`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + m log m) để sắp xếp; phần quét chỉ O(n + m).
+- **Bộ nhớ:** O(n + m) cho các bản sao đã sắp xếp (O(1) thêm nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"giá trị nhỏ nhất đủ cho mọi phần tử = max của yêu cầu từng phần tử"**: khi các phần tử độc lập, tối ưu toàn cục chỉ là lấy max.
+- **Tính đơn điệu** sau khi sắp xếp cho phép thay tìm kiếm nhị phân bằng một con trỏ chỉ tiến.
+- Một hướng khác là **tìm kiếm nhị phân trên đáp án** (thử bán kính r, kiểm tra phủ hết không), cũng đúng nhưng ở đây thừa.
+- Chú ý dấu `<=` khi có phần tử trùng, và khoảng cách tới 10⁹ vẫn vừa kiểu `int`.
+
+### Bài nâng cao gợi ý
+
+- [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035): tìm vị trí chèn bằng nhị phân, chính là bước tìm hai lò kẹp một nhà.
+- [658. Find K Closest Elements](https://leetcode.com/problems/find-k-closest-elements/): tìm các phần tử gần một giá trị nhất trong mảng đã sắp xếp.
+- [1552. Magnetic Force Between Two Balls](https://leetcode.com/problems/magnetic-force-between-two-balls/): tối ưu khoảng cách trên trục số bằng tìm kiếm nhị phân trên đáp án.
+- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): luyện mẫu tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p0481"></a>481. Magical String
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/magical-string/) · [Lời giải 4 ngôn ngữ](../../medium/0481-magical-string/)
+
+### Bài toán hỏi gì
+
+Có một chuỗi vô hạn duy nhất gồm các chữ số 1 và 2 tự mô tả chính nó: nếu ghi lại độ dài của các nhóm chữ số giống nhau liên tiếp, ta lại được đúng chuỗi đó. Chuỗi bắt đầu `1 2 2 1 1 2 1 2 2 1 2 2 ...`. Đếm số chữ số 1 trong `n` chữ số đầu tiên.
+
+### Cách nghĩ
+
+- **Hiểu tính tự mô tả:** chia chuỗi thành nhóm: `1 | 22 | 11 | 2 | 1 | 22 | 1 | 22 | ...`. Độ dài các nhóm: `1, 2, 2, 1, 1, 2, 1, 2, ...`, chính là chuỗi ban đầu.
+- **Câu hỏi mở khóa:** *nếu biết phần đầu của chuỗi, làm sao viết tiếp?* Chữ số thứ `i` của chuỗi cho biết **độ dài nhóm thứ `i`**. Còn chữ số trong nhóm thì **luân phiên** 1, 2, 1, 2... Vậy ta vừa **đọc** chuỗi vừa **viết** chuỗi: một con trỏ đọc độ dài nhóm tiếp theo, đầu ghi nối thêm nhóm đó.
+- **Vì sao không bao giờ đọc phải chỗ chưa viết?** Mỗi nhóm dài ít nhất 1, nên đầu ghi luôn đi nhanh hơn (hoặc bằng) con trỏ đọc. Đây là mẫu **hai con trỏ chậm/nhanh trên cùng một mảng**.
+- Khởi đầu bằng `1 2 2` và con trỏ đọc ở vị trí 2 (ba chữ số đầu là trường hợp tự tham chiếu, cần gieo sẵn).
+- Nhóm cuối có thể vượt quá `n` một chữ số, nên chỉ đếm trong `n` chữ số đầu.
+
+### Kiến thức cần có trước
+
+- Mảng động và thao tác nối thêm phần tử.
+- Kỹ thuật hai con trỏ; dãy sinh theo luật như [38. Count and Say](04-xu-ly-chuoi.md#p0038) (Count and Say).
+
+### Ý tưởng và sơ đồ
+
+Một vòng sinh:
+
+```mermaid
+flowchart TD
+    S["s = [1, 2, 2], read = 2"] --> Q{"len(s) < n?"}
+    Q -- "Có" --> N["next = 3 − chữ số cuối<br/>(luân phiên 1 và 2)"]
+    N --> A["Nối s[read] chữ số next"]
+    A --> R["read += 1"] --> Q
+    Q -- "Không" --> C(["Đếm số 1 trong n chữ số đầu"])
+```
+
+Diễn biến vài bước đầu:
+
+```mermaid
+flowchart LR
+    A["read = 2, s[2] = 2<br/>nối '11'<br/>s = 12211"] --> B["read = 3, s[3] = 1<br/>nối '2'<br/>s = 122112"]
+    B --> C["read = 4, s[4] = 1<br/>nối '1'<br/>s = 1221121"]
+    C --> D["read = 5, s[5] = 2<br/>nối '22'<br/>s = 122112122"]
+```
+
+Với `n = 6`, sáu chữ số đầu `122112` có ba chữ số 1.
+
+### Các bước giải
+
+1. `s = [1, 2, 2]`, `read = 2`.
+2. Khi `len(s) < n`: `next = 3 − s[cuối]`; nối `s[read]` bản `next`; tăng `read`.
+3. Đếm số chữ số 1 trong `n` phần tử đầu và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chữ số được viết một lần và đọc tối đa một lần.
+- **Bộ nhớ:** O(n) cho phần chuỗi đã sinh.
+
+### Sau bài này bạn nên biết
+
+- **Dãy tự tham chiếu** thường sinh được bằng cách đọc phần đã có để viết phần tiếp theo; chỉ cần chứng minh con trỏ đọc không vượt đầu ghi.
+- Mẹo `3 − x` để luân phiên giữa 1 và 2 (tổng quát: `a + b − x` luân phiên giữa `a` và `b`).
+- Có thể đếm số 1 ngay khi nối để khỏi duyệt lại, nhưng phải cẩn thận với chữ số vượt quá `n`.
+
+### Bài nâng cao gợi ý
+
+- [38. Count and Say](04-xu-ly-chuoi.md#p0038): Count and Say, một dãy khác được sinh bằng cách mô tả độ dài các nhóm.
+- [443. String Compression](#p0443): nén nhóm ký tự liên tiếp tại chỗ bằng hai con trỏ đọc/ghi.
+- [264. Ugly Number II](10-quy-hoach-dong.md#p0264): sinh dãy từ chính các phần tử đã sinh, với nhiều con trỏ đọc.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
