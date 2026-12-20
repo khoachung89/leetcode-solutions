@@ -1,0 +1,8 @@
+{
+  "id": 2427,
+  "title": "Number of Common Factors",
+  "slug": "number-of-common-factors",
+  "difficulty": "Easy",
+  "tags": ["Math", "Enumeration", "Number Theory", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Count divisors of the GCD up to its square root"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2429,
+  "title": "Minimize XOR",
+  "slug": "minimize-xor",
+  "difficulty": "Medium",
+  "tags": ["Greedy", "Bit Manipulation"],
+  "technique": "Greedy bit placement from high to low"
+}

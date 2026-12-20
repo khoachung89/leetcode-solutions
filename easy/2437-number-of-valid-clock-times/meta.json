@@ -1,0 +1,8 @@
+{
+  "id": 2437,
+  "title": "Number of Valid Clock Times",
+  "slug": "number-of-valid-clock-times",
+  "difficulty": "Easy",
+  "tags": ["String", "Enumeration"],
+  "technique": "Count matching hours and minutes separately, then multiply"
+}

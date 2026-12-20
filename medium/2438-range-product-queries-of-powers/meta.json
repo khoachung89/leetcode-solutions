@@ -1,0 +1,8 @@
+{
+  "id": 2438,
+  "title": "Range Product Queries of Powers",
+  "slug": "range-product-queries-of-powers",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Prefix Sum"],
+  "technique": "Prefix sums of exponents of the set bits"
+}

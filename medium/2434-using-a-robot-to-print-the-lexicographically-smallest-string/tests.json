@@ -1,0 +1,12 @@
+{
+  "function": "robotWithString",
+  "cases": [
+    {"input": ["zza"], "output": "azz"},
+    {"input": ["bac"], "output": "abc"},
+    {"input": ["bdda"], "output": "addb"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["dcba"], "output": "abcd"},
+    {"input": ["abcd"], "output": "abcd"},
+    {"input": ["vzhofnpo"], "output": "fnohopzv"}
+  ]
+}
