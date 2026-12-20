@@ -1,0 +1,8 @@
+{
+  "id": 2321,
+  "title": "Maximum Score Of Spliced Array",
+  "slug": "maximum-score-of-spliced-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Kadane on the difference array"
+}

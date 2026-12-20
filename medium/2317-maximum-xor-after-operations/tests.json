@@ -1,0 +1,11 @@
+{
+  "function": "maximumXOR",
+  "cases": [
+    {"input": [[3, 2, 4, 6]], "output": 7},
+    {"input": [[1, 2, 3, 9, 2]], "output": 11},
+    {"input": [[0]], "output": 0},
+    {"input": [[5]], "output": 5},
+    {"input": [[7, 7, 7]], "output": 7},
+    {"input": [[100000000, 1]], "output": 100000001}
+  ]
+}

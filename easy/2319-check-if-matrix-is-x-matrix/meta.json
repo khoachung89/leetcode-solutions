@@ -1,0 +1,8 @@
+{
+  "id": 2319,
+  "title": "Check if Matrix Is X-Matrix",
+  "slug": "check-if-matrix-is-x-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Cell-by-cell diagonal check"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2316,
+  "title": "Count Unreachable Pairs of Nodes in an Undirected Graph",
+  "slug": "count-unreachable-pairs-of-nodes-in-an-undirected-graph",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "Union-Find component sizes"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2317,
+  "title": "Maximum XOR After Operations",
+  "slug": "maximum-xor-after-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Bit Manipulation"],
+  "technique": "Bitwise OR of all numbers"
+}
