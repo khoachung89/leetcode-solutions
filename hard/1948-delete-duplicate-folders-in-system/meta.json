@@ -1,0 +1,8 @@
+{
+  "id": 1948,
+  "title": "Delete Duplicate Folders in System",
+  "slug": "delete-duplicate-folders-in-system",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Depth-First Search", "Trie", "Sorting", "Hash Function"],
+  "technique": "Trie plus canonical subtree ids (sorted child signatures) counted in a hash map"
+}

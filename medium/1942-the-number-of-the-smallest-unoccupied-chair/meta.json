@@ -1,0 +1,8 @@
+{
+  "id": 1942,
+  "title": "The Number of the Smallest Unoccupied Chair",
+  "slug": "the-number-of-the-smallest-unoccupied-chair",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Heap (Priority Queue)"],
+  "technique": "Event sweep with two min-heaps (free chairs, leaving times)"
+}
