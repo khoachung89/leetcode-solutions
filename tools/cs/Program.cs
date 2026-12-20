@@ -112,6 +112,7 @@ public static class Harness
         if (t == typeof(ListNode)) return BuildList(node.AsArray());
         if (t == typeof(TreeNode)) return BuildTree(node.AsArray());
         if (t == typeof(ListNode[])) return node.AsArray().Select(x => BuildList(x.AsArray())).ToArray();
+        if (t == typeof(TreeNode[])) return node.AsArray().Select(x => BuildTree(x.AsArray())).ToArray();
         if (t == typeof(char) && node is JsonValue cv && cv.TryGetValue<string>(out var cs) && cs.Length == 1) return cs[0];
         return node == null ? null : JsonSerializer.Deserialize(node.ToJsonString(), t, Opts);
     }

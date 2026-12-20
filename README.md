@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 10 |
-| Medium | 30 |
-| Hard | 10 |
-| **Total** | **50** |
+| Easy | 18 |
+| Medium | 63 |
+| Hard | 19 |
+| **Total** | **100** |
 
-Covered so far: problems 1 to 50. Premium-only problems are skipped for now and listed at the end.
+Covered so far: problems 1 to 100. Premium-only problems are skipped for now and listed at the end.
 
 ## Running the tests
 
@@ -90,3 +90,53 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 48 | [Rotate Image](medium/0048-rotate-image/solution.md) | Medium | Array, Math, Matrix | Transpose, then reverse each row (in place) |
 | 49 | [Group Anagrams](medium/0049-group-anagrams/solution.md) | Medium | Array, Hash Table, String, Sorting | Hash map keyed by each word's sorted letters |
 | 50 | [Pow(x, n)](medium/0050-powx-n/solution.md) | Medium | Math, Recursion | Binary exponentiation (repeated squaring), negative n via 1/x |
+| 51 | [N-Queens](hard/0051-n-queens/solution.md) | Hard | Array, Backtracking, Algorithm X | Row-by-row backtracking with column and diagonal occupancy sets |
+| 52 | [N-Queens II](hard/0052-n-queens-ii/solution.md) | Hard | Backtracking, Algorithm X | Row-by-row backtracking with bitmasks for attacked columns and diagonals |
+| 53 | [Maximum Subarray](medium/0053-maximum-subarray/solution.md) | Medium | Array, Divide and Conquer, Dynamic Programming | Kadane's algorithm: best sum of a run ending at each index |
+| 54 | [Spiral Matrix](medium/0054-spiral-matrix/solution.md) | Medium | Array, Matrix, Simulation | Walk the outer ring with four shrinking boundaries |
+| 55 | [Jump Game](medium/0055-jump-game/solution.md) | Medium | Array, Dynamic Programming, Greedy | Greedy scan tracking the farthest reachable index |
+| 56 | [Merge Intervals](medium/0056-merge-intervals/solution.md) | Medium | Array, Sorting, Quicksort | Sort by start, then extend or open a new interval in one sweep |
+| 57 | [Insert Interval](medium/0057-insert-interval/solution.md) | Medium | Array | Three-phase linear scan: copy before, absorb overlaps, copy after |
+| 58 | [Length of Last Word](easy/0058-length-of-last-word/solution.md) | Easy | String | Scan from the end: skip trailing spaces, then count letters |
+| 59 | [Spiral Matrix II](medium/0059-spiral-matrix-ii/solution.md) | Medium | Array, Matrix, Simulation | Fill ring by ring with four shrinking boundaries |
+| 60 | [Permutation Sequence](hard/0060-permutation-sequence/solution.md) | Hard | Math, Recursion | Factorial number system: pick each digit by dividing the rank by (n-1)! |
+| 61 | [Rotate List](medium/0061-rotate-list/solution.md) | Medium | Linked List, Two Pointers | Measure length, reduce k mod length, cut at the new tail and relink |
+| 62 | [Unique Paths](medium/0062-unique-paths/solution.md) | Medium | Math, Dynamic Programming, Combinatorics | Grid DP with a single rolling row: paths = from above + from the left |
+| 63 | [Unique Paths II](medium/0063-unique-paths-ii/solution.md) | Medium | Array, Dynamic Programming, Matrix | Grid DP over one rolling row; blocked cells reset to zero |
+| 64 | [Minimum Path Sum](medium/0064-minimum-path-sum/solution.md) | Medium | Array, Dynamic Programming, Matrix | Grid DP over one rolling row: min of top and left plus the cell |
+| 65 | [Valid Number](hard/0065-valid-number/solution.md) | Hard | String | Single scan with flags for digit, dot and exponent |
+| 66 | [Plus One](easy/0066-plus-one/solution.md) | Easy | Array, Math | Carry from the last digit; all nines grow by one digit |
+| 67 | [Add Binary](medium/0067-add-binary/solution.md) | Medium | Math, String, Bit Manipulation, Simulation | Column addition from the right with a carry bit |
+| 68 | [Text Justification](hard/0068-text-justification/solution.md) | Hard | Array, String, Simulation | Greedy line packing, then spread spaces with divmod (extra to the left) |
+| 69 | [Sqrt(x)](easy/0069-sqrtx/solution.md) | Easy | Math, Binary Search, Newton's Method | Binary search for the largest r with r * r <= x |
+| 70 | [Climbing Stairs](easy/0070-climbing-stairs/solution.md) | Easy | Math, Dynamic Programming, Memoization | Fibonacci recurrence with two rolling variables |
+| 71 | [Simplify Path](medium/0071-simplify-path/solution.md) | Medium | String, Stack | Split on slashes and keep a stack of directory names |
+| 72 | [Edit Distance](medium/0072-edit-distance/solution.md) | Medium | String, Dynamic Programming | Levenshtein DP over prefixes, one rolling row |
+| 73 | [Set Matrix Zeroes](medium/0073-set-matrix-zeroes/solution.md) | Medium | Array, Hash Table, Matrix | First row and column as zero markers (O(1) extra space) |
+| 74 | [Search a 2D Matrix](medium/0074-search-a-2d-matrix/solution.md) | Medium | Array, Binary Search, Matrix | Binary search over the matrix read as one flat sorted array |
+| 75 | [Sort Colors](medium/0075-sort-colors/solution.md) | Medium | Array, Two Pointers, Sorting, Quicksort, Bubble Sort | Dutch national flag: three-way partition in one pass |
+| 76 | [Minimum Window Substring](hard/0076-minimum-window-substring/solution.md) | Hard | Hash Table, String, Sliding Window | Sliding window with a need-count table and a missing counter |
+| 77 | [Combinations](medium/0077-combinations/solution.md) | Medium | Backtracking | Backtracking over increasing numbers, pruned when too few remain |
+| 78 | [Subsets](medium/0078-subsets/solution.md) | Medium | Array, Backtracking, Bit Manipulation | Iterative doubling: copy every subset so far and add the next number |
+| 79 | [Word Search](medium/0079-word-search/solution.md) | Medium | Array, String, Backtracking, Depth-First Search, Matrix | DFS backtracking from every cell, marking cells on the current path |
+| 80 | [Remove Duplicates from Sorted Array II](medium/0080-remove-duplicates-from-sorted-array-ii/solution.md) | Medium | Array, Two Pointers | Read/write pointers: keep a value unless it equals the one two slots back |
+| 81 | [Search in Rotated Sorted Array II](medium/0081-search-in-rotated-sorted-array-ii/solution.md) | Medium | Array, Binary Search | Binary search on the sorted half, shrinking both ends when duplicates hide it |
+| 82 | [Remove Duplicates from Sorted List II](medium/0082-remove-duplicates-from-sorted-list-ii/solution.md) | Medium | Linked List, Two Pointers | Dummy head; unlink whole runs of repeated values |
+| 83 | [Remove Duplicates from Sorted List](easy/0083-remove-duplicates-from-sorted-list/solution.md) | Easy | Linked List | Single pass, unlinking a node when it repeats its predecessor |
+| 84 | [Largest Rectangle in Histogram](hard/0084-largest-rectangle-in-histogram/solution.md) | Hard | Array, Stack, Monotonic Stack, Range Minimum/Maximum Query | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
+| 85 | [Maximal Rectangle](hard/0085-maximal-rectangle/solution.md) | Hard | Array, Dynamic Programming, Stack, Matrix, Monotonic Stack | Row-by-row column heights, then largest rectangle in a histogram per row |
+| 86 | [Partition List](medium/0086-partition-list/solution.md) | Medium | Linked List, Two Pointers | Split into two dummy-headed lists (< x and >= x), then join them |
+| 87 | [Scramble String](hard/0087-scramble-string/solution.md) | Hard | String, Dynamic Programming | Interval DP over (length, start in s1, start in s2), trying every split kept or swapped |
+| 88 | [Merge Sorted Array](easy/0088-merge-sorted-array/solution.md) | Easy | Array, Two Pointers, Sorting | Three pointers filling nums1 from the back |
+| 89 | [Gray Code](medium/0089-gray-code/solution.md) | Medium | Math, Backtracking, Bit Manipulation | Reflected binary code: the i-th value is i XOR (i >> 1) |
+| 90 | [Subsets II](medium/0090-subsets-ii/solution.md) | Medium | Array, Backtracking, Bit Manipulation | Sort, then backtrack, skipping a repeated value at the same depth |
+| 91 | [Decode Ways](medium/0091-decode-ways/solution.md) | Medium | String, Dynamic Programming | Fibonacci-style DP over one- and two-digit endings |
+| 92 | [Reverse Linked List II](medium/0092-reverse-linked-list-ii/solution.md) | Medium | Linked List | Dummy head, then repeatedly move the next node to the front of the section |
+| 93 | [Restore IP Addresses](medium/0093-restore-ip-addresses/solution.md) | Medium | String, Backtracking | Backtrack over four 1-3 digit parts, pruning by remaining length |
+| 94 | [Binary Tree Inorder Traversal](easy/0094-binary-tree-inorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Tree | Iterative in-order walk with an explicit stack of left spines |
+| 95 | [Unique Binary Search Trees II](medium/0095-unique-binary-search-trees-ii/solution.md) | Medium | Dynamic Programming, Backtracking, Tree, Binary Search Tree, Binary Tree | Pick each root, combine all left and right subtrees of each value range (memoized) |
+| 96 | [Unique Binary Search Trees](medium/0096-unique-binary-search-trees/solution.md) | Medium | Math, Dynamic Programming, Tree, Binary Search Tree, Binary Tree | Catalan-number DP: sum over the root of left count times right count |
+| 97 | [Interleaving String](medium/0097-interleaving-string/solution.md) | Medium | String, Dynamic Programming | 2D prefix DP (rolled into one row): last char of s3 comes from s1 or s2 |
+| 98 | [Validate Binary Search Tree](medium/0098-validate-binary-search-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | DFS passing down the open (low, high) interval each node must fit in |
+| 99 | [Recover Binary Search Tree](medium/0099-recover-binary-search-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | Morris in-order walk finds the two inversions, then swap the values |
+| 100 | [Same Tree](easy/0100-same-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Walk both trees in lockstep, comparing paired nodes |

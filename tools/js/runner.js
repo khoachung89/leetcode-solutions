@@ -10,6 +10,7 @@ function toIn(value, type) {
   if (type === "ListNode") return S.buildList(value);
   if (type === "TreeNode") return S.buildTree(value);
   if (type === "ListNode[]") return value.map((v) => S.buildList(v));
+  if (type === "TreeNode[]") return value.map((v) => S.buildTree(v));
   return value;
 }
 

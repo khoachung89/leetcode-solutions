@@ -58,6 +58,8 @@ def _py_to_in(value, typ):
         return S.build_tree(value)
     if typ == "ListNode[]":
         return [S.build_list(v) for v in value]
+    if typ == "TreeNode[]":
+        return [S.build_tree(v) for v in value]
     return value
 
 

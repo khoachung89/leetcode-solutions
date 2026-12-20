@@ -48,7 +48,7 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
 ```
 
 - `input` is the argument list. `output` is the expected answer; use `accept` instead when several answers are valid.
-- `types` is only needed for `ListNode`, `TreeNode` and `ListNode[]` arguments or returns (written in LeetCode's array form).
+- `types` is only needed for `ListNode`, `TreeNode`, `ListNode[]` and `TreeNode[]` arguments or returns (written in LeetCode's array form).
 - `judge.mode`: `exact` (default), `float`, `unordered`, `unordered_nested`,
   `inplace` (compare argument `arg` after the call, for void functions),
   `k_prefix` (function returns k and leaves the answer in the first k items of argument `arg`; add `"sorted": true` when order does not matter).
