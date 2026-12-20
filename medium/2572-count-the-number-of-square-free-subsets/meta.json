@@ -1,0 +1,8 @@
+{
+  "id": 2572,
+  "title": "Count the Number of Square-Free Subsets",
+  "slug": "count-the-number-of-square-free-subsets",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming", "Bit Manipulation", "Number Theory", "Bitmask"],
+  "technique": "Bitmask DP over the ten primes below 30"
+}

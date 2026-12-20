@@ -1,0 +1,10 @@
+{
+  "function": "leftRightDifference",
+  "cases": [
+    {"input": [[10, 4, 8, 3]], "output": [15, 1, 11, 22]},
+    {"input": [[1]], "output": [0]},
+    {"input": [[5, 5]], "output": [5, 5]},
+    {"input": [[1, 2, 3, 4, 5]], "output": [14, 11, 6, 1, 10]},
+    {"input": [[100000, 100000, 100000]], "output": [200000, 0, 200000]}
+  ]
+}

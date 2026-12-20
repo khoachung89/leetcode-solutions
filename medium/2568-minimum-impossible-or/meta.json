@@ -1,0 +1,8 @@
+{
+  "id": 2568,
+  "title": "Minimum Impossible OR",
+  "slug": "minimum-impossible-or",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Brainteaser"],
+  "technique": "Smallest missing power of two"
+}

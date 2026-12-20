@@ -1,0 +1,8 @@
+{
+  "id": 2575,
+  "title": "Find the Divisibility Array of a String",
+  "slug": "find-the-divisibility-array-of-a-string",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "String"],
+  "technique": "Running remainder of a prefix number"
+}
