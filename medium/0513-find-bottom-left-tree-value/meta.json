@@ -1,0 +1,8 @@
+{
+  "id": 513,
+  "title": "Find Bottom Left Tree Value",
+  "slug": "find-bottom-left-tree-value",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Right-to-left BFS, the last node dequeued"
+}

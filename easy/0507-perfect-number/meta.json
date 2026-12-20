@@ -1,0 +1,8 @@
+{
+  "id": 507,
+  "title": "Perfect Number",
+  "slug": "perfect-number",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Sum divisors in pairs up to the square root"
+}

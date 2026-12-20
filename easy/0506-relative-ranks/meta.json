@@ -1,0 +1,8 @@
+{
+  "id": 506,
+  "title": "Relative Ranks",
+  "slug": "relative-ranks",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Sort indices by score, write each place back"
+}

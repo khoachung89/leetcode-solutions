@@ -1,0 +1,11 @@
+{
+  "function": "findRelativeRanks",
+  "cases": [
+    {"input": [[5, 4, 3, 2, 1]], "output": ["Gold Medal", "Silver Medal", "Bronze Medal", "4", "5"]},
+    {"input": [[10, 3, 8, 9, 4]], "output": ["Gold Medal", "5", "Bronze Medal", "Silver Medal", "4"]},
+    {"input": [[42]], "output": ["Gold Medal"]},
+    {"input": [[1, 2]], "output": ["Silver Medal", "Gold Medal"]},
+    {"input": [[0, 1000000, 7]], "output": ["Bronze Medal", "Gold Medal", "Silver Medal"]},
+    {"input": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], "output": ["11", "10", "9", "8", "7", "6", "5", "4", "Bronze Medal", "Silver Medal", "Gold Medal"]}
+  ]
+}

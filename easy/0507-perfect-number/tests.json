@@ -1,0 +1,14 @@
+{
+  "function": "checkPerfectNumber",
+  "cases": [
+    {"input": [28], "output": true},
+    {"input": [7], "output": false},
+    {"input": [1], "output": false},
+    {"input": [6], "output": true},
+    {"input": [496], "output": true},
+    {"input": [33550336], "output": true},
+    {"input": [100000000], "output": false},
+    {"input": [12], "output": false},
+    {"input": [16], "output": false}
+  ]
+}

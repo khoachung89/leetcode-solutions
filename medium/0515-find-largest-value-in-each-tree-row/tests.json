@@ -1,0 +1,13 @@
+{
+  "function": "largestValues",
+  "types": {"args": ["TreeNode"]},
+  "cases": [
+    {"input": [[1, 3, 2, 5, 3, null, 9]], "output": [1, 3, 9]},
+    {"input": [[1, 2, 3]], "output": [1, 3]},
+    {"input": [[]], "output": []},
+    {"input": [[-2147483648]], "output": [-2147483648]},
+    {"input": [[0, -5, -3, null, -7, -1]], "output": [0, -3, -1]},
+    {"input": [[1, null, 2, null, 3]], "output": [1, 2, 3]},
+    {"input": [[2147483647, 2147483647, -2147483648]], "output": [2147483647, 2147483647]}
+  ]
+}

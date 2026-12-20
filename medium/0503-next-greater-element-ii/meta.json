@@ -1,0 +1,8 @@
+{
+  "id": 503,
+  "title": "Next Greater Element II",
+  "slug": "next-greater-element-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Monotonic Stack"],
+  "technique": "Monotonic stack over two passes of the circular array"
+}

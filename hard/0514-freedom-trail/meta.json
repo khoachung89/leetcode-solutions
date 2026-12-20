@@ -1,0 +1,8 @@
+{
+  "id": 514,
+  "title": "Freedom Trail",
+  "slug": "freedom-trail",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Depth-First Search", "Breadth-First Search"],
+  "technique": "DP over key letters and ring positions of each letter"
+}

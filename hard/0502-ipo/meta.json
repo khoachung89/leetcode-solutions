@@ -1,0 +1,8 @@
+{
+  "id": 502,
+  "title": "IPO",
+  "slug": "ipo",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Greedy: sort by capital, max-heap of affordable profits"
+}

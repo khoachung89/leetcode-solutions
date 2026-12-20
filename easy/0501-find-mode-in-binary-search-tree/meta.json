@@ -1,0 +1,8 @@
+{
+  "id": 501,
+  "title": "Find Mode in Binary Search Tree",
+  "slug": "find-mode-in-binary-search-tree",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "In-order traversal counting runs of equal values"
+}
