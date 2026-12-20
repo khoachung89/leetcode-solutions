@@ -1,0 +1,8 @@
+{
+  "id": 2055,
+  "title": "Plates Between Candles",
+  "slug": "plates-between-candles",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Binary Search", "Prefix Sum"],
+  "technique": "Prefix sums plus nearest-candle arrays"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2056,
+  "title": "Number of Valid Move Combinations On Chessboard",
+  "slug": "number-of-valid-move-combinations-on-chessboard",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Backtracking", "Simulation"],
+  "technique": "Backtracking over each piece's moves with a per-second collision check"
+}

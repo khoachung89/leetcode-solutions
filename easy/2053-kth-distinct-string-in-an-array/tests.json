@@ -1,0 +1,12 @@
+{
+  "function": "kthDistinct",
+  "cases": [
+    {"input": [["d", "b", "c", "b", "c", "a"], 2], "output": "a"},
+    {"input": [["aaa", "aa", "a"], 1], "output": "aaa"},
+    {"input": [["a", "b", "a"], 3], "output": ""},
+    {"input": [["x"], 1], "output": "x"},
+    {"input": [["x", "x", "y", "y"], 1], "output": ""},
+    {"input": [["p", "q", "r", "q"], 2], "output": "r"},
+    {"input": [["ab", "ba", "ab", "c"], 1], "output": "ba"}
+  ]
+}

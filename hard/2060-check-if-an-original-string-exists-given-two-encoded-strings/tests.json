@@ -1,0 +1,16 @@
+{
+  "function": "possiblyEquals",
+  "cases": [
+    {"input": ["internationalization", "i18n"], "output": true},
+    {"input": ["l123e", "44"], "output": true},
+    {"input": ["a5b", "c5b"], "output": false},
+    {"input": ["112s", "g841"], "output": true},
+    {"input": ["ab", "a2"], "output": false},
+    {"input": ["a", "1"], "output": true},
+    {"input": ["a", "b"], "output": false},
+    {"input": ["123", "6"], "output": true},
+    {"input": ["123", "124"], "output": false},
+    {"input": ["999", "999"], "output": true},
+    {"input": ["11a", "b2a"], "output": false}
+  ]
+}

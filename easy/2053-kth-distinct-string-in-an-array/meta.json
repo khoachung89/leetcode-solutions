@@ -1,0 +1,8 @@
+{
+  "id": 2053,
+  "title": "Kth Distinct String in an Array",
+  "slug": "kth-distinct-string-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String", "Counting"],
+  "technique": "Count occurrences, then scan in order"
+}

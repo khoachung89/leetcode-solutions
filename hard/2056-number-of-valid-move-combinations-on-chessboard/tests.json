@@ -1,0 +1,14 @@
+{
+  "function": "countCombinations",
+  "cases": [
+    {"input": [["rook"], [[1, 1]]], "output": 15},
+    {"input": [["queen"], [[1, 1]]], "output": 22},
+    {"input": [["bishop"], [[4, 3]]], "output": 12},
+    {"input": [["rook", "rook"], [[1, 1], [8, 8]]], "output": 223},
+    {"input": [["queen", "bishop"], [[5, 7], [3, 4]]], "output": 281},
+    {"input": [["rook", "rook"], [[1, 1], [1, 2]]], "output": 196},
+    {"input": [["bishop", "bishop"], [[1, 1], [2, 2]]], "output": 51},
+    {"input": [["rook", "bishop", "rook", "rook"], [[1, 1], [8, 8], [1, 8], [8, 1]]], "output": 21173},
+    {"input": [["queen", "rook", "rook", "bishop"], [[4, 4], [1, 1], [8, 8], [5, 5]]], "output": 74604}
+  ]
+}

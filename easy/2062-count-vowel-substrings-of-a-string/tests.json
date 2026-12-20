@@ -1,0 +1,14 @@
+{
+  "function": "countVowelSubstrings",
+  "cases": [
+    {"input": ["aeiouu"], "output": 2},
+    {"input": ["unicornarihan"], "output": 0},
+    {"input": ["cuaieuouac"], "output": 7},
+    {"input": ["a"], "output": 0},
+    {"input": ["aeiou"], "output": 1},
+    {"input": ["aeioub"], "output": 1},
+    {"input": ["aeiouxaeiou"], "output": 2},
+    {"input": ["aaeiou"], "output": 2},
+    {"input": ["uoieaa"], "output": 2}
+  ]
+}

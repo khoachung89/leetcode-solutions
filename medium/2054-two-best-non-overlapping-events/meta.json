@@ -1,0 +1,8 @@
+{
+  "id": 2054,
+  "title": "Two Best Non-Overlapping Events",
+  "slug": "two-best-non-overlapping-events",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Sort by start, suffix maximum and binary search"
+}

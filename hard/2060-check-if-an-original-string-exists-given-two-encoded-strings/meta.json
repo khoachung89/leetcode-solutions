@@ -1,0 +1,8 @@
+{
+  "id": 2060,
+  "title": "Check if an Original String Exists Given Two Encoded Strings",
+  "slug": "check-if-an-original-string-exists-given-two-encoded-strings",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Memoized DFS on (i, j, length difference)"
+}
