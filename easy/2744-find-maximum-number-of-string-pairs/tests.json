@@ -1,0 +1,11 @@
+{
+  "function": "maximumNumberOfStringPairs",
+  "cases": [
+    {"input": [["cd", "ac", "dc", "ca", "zz"]], "output": 2},
+    {"input": [["ab", "ba", "cc"]], "output": 1},
+    {"input": [["aa", "ab"]], "output": 0},
+    {"input": [["xy"]], "output": 0},
+    {"input": [["zz", "ab", "cd"]], "output": 0},
+    {"input": [["ab", "cd", "ef", "fe", "dc", "ba"]], "output": 3}
+  ]
+}

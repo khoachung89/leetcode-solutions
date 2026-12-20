@@ -1,0 +1,8 @@
+{
+  "id": 2744,
+  "title": "Find Maximum Number of String Pairs",
+  "slug": "find-maximum-number-of-string-pairs",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String", "Simulation"],
+  "technique": "Hash set of words seen, look up each reversal"
+}

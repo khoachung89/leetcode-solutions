@@ -1,0 +1,8 @@
+{
+  "id": 2731,
+  "title": "Movement of Robots",
+  "slug": "movement-of-robots",
+  "difficulty": "Medium",
+  "tags": ["Array", "Brainteaser", "Sorting", "Prefix Sum"],
+  "technique": "Collisions as pass-through, then sorted prefix sums of pairwise distances"
+}

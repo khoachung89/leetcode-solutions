@@ -1,0 +1,13 @@
+{
+  "function": "findNonMinOrMax",
+  "cases": [
+    {"input": [[3, 2, 1, 4]], "accept": [3, 2]},
+    {"input": [[1, 2]], "output": -1},
+    {"input": [[2, 1, 3]], "accept": [2]},
+    {"input": [[7]], "output": -1},
+    {"input": [[5, 1, 9, 3, 7]], "accept": [5, 3, 7]},
+    {"input": [[100, 1]], "output": -1},
+    {"input": [[10, 20, 30, 40, 50, 60]], "accept": [20, 30, 40, 50]},
+    {"input": [[4, 3, 2, 1]], "accept": [3, 2]}
+  ]
+}
