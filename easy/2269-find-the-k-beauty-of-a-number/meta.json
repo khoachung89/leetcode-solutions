@@ -1,0 +1,8 @@
+{
+  "id": 2269,
+  "title": "Find the K-Beauty of a Number",
+  "slug": "find-the-k-beauty-of-a-number",
+  "difficulty": "Easy",
+  "tags": ["Math", "String", "Sliding Window"],
+  "technique": "Fixed-size window over the decimal digits"
+}

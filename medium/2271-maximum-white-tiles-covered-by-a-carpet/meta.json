@@ -1,0 +1,8 @@
+{
+  "id": 2271,
+  "title": "Maximum White Tiles Covered by a Carpet",
+  "slug": "maximum-white-tiles-covered-by-a-carpet",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy", "Sliding Window", "Sorting", "Prefix Sum"],
+  "technique": "Sort, then sliding window with the carpet starting at a tile"
+}

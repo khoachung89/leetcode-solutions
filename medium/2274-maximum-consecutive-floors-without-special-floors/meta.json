@@ -1,0 +1,8 @@
+{
+  "id": 2274,
+  "title": "Maximum Consecutive Floors Without Special Floors",
+  "slug": "maximum-consecutive-floors-without-special-floors",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting"],
+  "technique": "Sort and take the largest gap"
+}

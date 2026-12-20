@@ -1,0 +1,8 @@
+{
+  "id": 2266,
+  "title": "Count Number of Texts",
+  "slug": "count-number-of-texts",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "String", "Dynamic Programming"],
+  "technique": "Linear DP over the last letter's press count"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2272,
+  "title": "Substring With Largest Variance",
+  "slug": "substring-with-largest-variance",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Dynamic Programming", "Enumeration"],
+  "technique": "Kadane per letter pair with a must-contain flag"
+}

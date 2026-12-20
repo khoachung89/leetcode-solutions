@@ -1,0 +1,11 @@
+{
+  "function": "removeAnagrams",
+  "cases": [
+    {"input": [["abba", "baba", "bbaa", "cd", "cd"]], "output": ["abba", "cd"]},
+    {"input": [["a", "b", "c", "d", "e"]], "output": ["a", "b", "c", "d", "e"]},
+    {"input": [["x"]], "output": ["x"]},
+    {"input": [["ab", "ba", "ab", "ba"]], "output": ["ab"]},
+    {"input": [["ab", "cd", "ba", "dc"]], "output": ["ab", "cd", "ba", "dc"]},
+    {"input": [["a", "aa", "aaa", "aa"]], "output": ["a", "aa", "aaa", "aa"]}
+  ]
+}
