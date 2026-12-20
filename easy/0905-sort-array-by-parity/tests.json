@@ -1,0 +1,12 @@
+{
+  "function": "sortArrayByParity",
+  "cases": [
+    {"input": [[3, 1, 2, 4]], "output": {"$check": ["parityFirst", [3, 1, 2, 4]]}},
+    {"input": [[0]], "output": [0]},
+    {"input": [[1]], "output": [1]},
+    {"input": [[1, 3, 5, 7]], "output": {"$check": ["parityFirst", [1, 3, 5, 7]]}},
+    {"input": [[2, 4, 6, 0]], "output": {"$check": ["parityFirst", [2, 4, 6, 0]]}},
+    {"input": [[1, 2]], "output": [2, 1]},
+    {"input": [[5, 5, 4, 4, 3, 2, 2, 1, 0, 5000]], "output": {"$check": ["parityFirst", [5, 5, 4, 4, 3, 2, 2, 1, 0, 5000]]}}
+  ]
+}

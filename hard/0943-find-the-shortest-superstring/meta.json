@@ -1,0 +1,8 @@
+{
+  "id": 943,
+  "title": "Find the Shortest Superstring",
+  "slug": "find-the-shortest-superstring",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Dynamic Programming", "Bit Manipulation", "Bitmask", "Hamiltonian Path"],
+  "technique": "Bitmask DP over (used words, last word) maximizing overlap"
+}

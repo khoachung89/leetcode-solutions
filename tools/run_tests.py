@@ -159,6 +159,23 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    nums2[i] (the optimum is computed greedily from sorted copies) (870)
       ["treeOrders", pre, post]    (TreeNode return, read back in level order) a binary tree whose
                                    preorder and postorder traversals are pre and post (889)
+      ["parityFirst", nums]        a permutation of nums with every even value before every odd one (905)
+      ["parityByIndex", nums]      a permutation of nums with even values at even indexes and odd values
+                                   at odd indexes (922)
+      ["beautifulArray", n]        a permutation of 1..n with no i < k < j where 2 * a[k] = a[i] + a[j]
+                                   (O(n^2) check) (932)
+      ["stampSequence", stamp, target]  at most 10 * len(target) positions in 0..len(target) -
+                                   len(stamp) whose stamps, replayed in order on len(target) '?', give
+                                   target; [] only when impossible (decided by a backwards greedy) (936)
+      ["diStringMatch", s]         a permutation of 0..len(s) rising at each 'I', falling at each 'D' (942)
+      ["shortestSuperstring", words]  a string containing every word whose length is the minimum,
+                                   computed by a bitmask DP over the words (943)
+      ["pancakeFlips", arr]        at most 10 * len(arr) flip sizes, each in 1..len(arr), whose prefix
+                                   reversals, replayed in order, sort arr (969)
+      ["flipMatchVoyage", root, voyage]  (root in level order) the values of the fewest nodes whose
+                                   children, swapped, make the preorder equal voyage, in any order;
+                                   [-1] only when impossible (971)
+      ["noTripleRun", a, b]        a string of exactly a 'a's and b 'b's without "aaa" or "bbb" (984)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -896,6 +913,262 @@ def _v_tree_orders(got, params, sigmas):
     return None
 
 
+def _permutation_of(got, items, what):
+    """None when got is a list of integers that is a permutation of items, else a reason."""
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) != len(items) or sorted(got) != sorted(items):
+        return f"got {_short(got)}, not a permutation of {what}"
+    return None
+
+
+def _v_parity_first(got, params, sigmas):
+    """[nums]: a permutation of nums with every even value before every odd value (905)."""
+    (nums,) = params
+    why = _permutation_of(got, nums, f"nums = {_short(nums)}")
+    if why:
+        return why
+    for i in range(1, len(got)):
+        if got[i - 1] % 2 == 1 and got[i] % 2 == 0:
+            return f"got {_short(got)}: even {got[i]} at index {i} comes after odd {got[i - 1]}"
+    return None
+
+
+def _v_parity_by_index(got, params, sigmas):
+    """[nums]: a permutation of nums in which every index has the parity of its value: even values
+    at even indexes, odd values at odd indexes (922)."""
+    (nums,) = params
+    why = _permutation_of(got, nums, f"nums = {_short(nums)}")
+    if why:
+        return why
+    for i, x in enumerate(got):
+        if x % 2 != i % 2:
+            return f"got {_short(got)}: {x} at index {i} has the wrong parity"
+    return None
+
+
+def _v_beautiful_array(got, params, sigmas):
+    """[n]: a permutation of 1..n with no indexes i < k < j where 2 * got[k] == got[i] + got[j]
+    (932). Checked in O(n^2): for each pair (i, j) the middle value must not sit between them."""
+    (n,) = params
+    why = _permutation_of(got, list(range(1, n + 1)), f"1..{n}")
+    if why:
+        return why
+    pos = {x: i for i, x in enumerate(got)}
+    for i in range(n):
+        for j in range(i + 2, n):
+            s = got[i] + got[j]
+            if s % 2 == 0 and i < pos[s // 2] < j:
+                k = pos[s // 2]
+                return (f"got {_short(got)}: {got[k]} at index {k} is the average of {got[i]} at index {i} "
+                        f"and {got[j]} at index {j}")
+    return None
+
+
+def _stamp_moves(stamp, target):
+    """A list of stamp positions that builds target (LeetCode 936), or None when none exists.
+    Works backwards: a window that matches target wherever it is not yet erased (with at least one
+    letter left) can be the last stamp there; erase it and repeat. Erasing never hurts, so if this
+    gets stuck before everything is erased, no sequence of stamps exists."""
+    m, n = len(stamp), len(target)
+    t = list(target)
+    done = [False] * (n - m + 1)
+    moves, erased = [], 0
+    changed = True
+    while changed and erased < n:
+        changed = False
+        for p in range(n - m + 1):
+            if done[p]:
+                continue
+            fresh = 0
+            for q in range(m):
+                if t[p + q] == "?":
+                    continue
+                if t[p + q] != stamp[q]:
+                    break
+                fresh += 1
+            else:
+                if fresh:
+                    for q in range(m):
+                        if t[p + q] != "?":
+                            t[p + q] = "?"
+                            erased += 1
+                    done[p] = True
+                    moves.append(p)
+                    changed = True
+    return moves[::-1] if erased == n else None
+
+
+def _v_stamp_sequence(got, params, sigmas):
+    """[stamp, target]: a list of at most 10 * len(target) positions, each in 0..len(target) -
+    len(stamp), such that stamping in that order onto len(target) question marks gives target;
+    [] only when no such list exists (the validator decides with a backwards greedy) (936)."""
+    stamp, target = params
+    why = _int_list(got)
+    if why:
+        return why
+    n, m = len(target), len(stamp)
+    if not got:
+        moves = _stamp_moves(stamp, target)
+        return None if moves is None else f"got [], but {_short(target)} can be stamped, e.g. {_short(moves)}"
+    if len(got) > 10 * n:
+        return f"got {len(got)} moves, more than 10 * len(target) = {10 * n}"
+    s = ["?"] * n
+    for i, p in enumerate(got):
+        if not 0 <= p <= n - m:
+            return f"move {i} = {p} is outside 0..{n - m} (the stamp must fit inside the sequence)"
+        s[p:p + m] = stamp
+    have = "".join(s)
+    if have != target:
+        return f"got {_short(got)}: stamping in that order gives {_short(have)}, not {_short(target)}"
+    return None
+
+
+def _v_di_string_match(got, params, sigmas):
+    """[s]: a permutation of 0..len(s) that rises at every 'I' of s and falls at every 'D' (942)."""
+    (s,) = params
+    why = _permutation_of(got, list(range(len(s) + 1)), f"0..{len(s)}")
+    if why:
+        return why
+    for i, c in enumerate(s):
+        if (c == "I") != (got[i] < got[i + 1]):
+            return f"got {_short(got)}: {got[i]}, {got[i + 1]} at index {i} does not match {c!r}"
+    return None
+
+
+def _shortest_superstring_len(words):
+    """Length of the shortest string holding every word (943): drop words inside other words, then
+    a bitmask DP over (set of words used, last word) adding the non-overlapping tail of each word."""
+    ws = []
+    for i, w in enumerate(words):
+        if not any((w in v and (w != v or j < i)) for j, v in enumerate(words) if j != i):
+            ws.append(w)
+    k = len(ws)
+    if k == 0:
+        return 0
+
+    def overlap(a, b):
+        for o in range(min(len(a), len(b)) - 1, 0, -1):
+            if a.endswith(b[:o]):
+                return o
+        return 0
+
+    ov = [[overlap(a, b) for b in ws] for a in ws]
+    inf = float("inf")
+    dp = [[inf] * k for _ in range(1 << k)]
+    for i in range(k):
+        dp[1 << i][i] = len(ws[i])
+    for mask in range(1 << k):
+        for i in range(k):
+            cur = dp[mask][i]
+            if cur == inf:
+                continue
+            for j in range(k):
+                if not mask >> j & 1:
+                    nxt = cur + len(ws[j]) - ov[i][j]
+                    if nxt < dp[mask | 1 << j][j]:
+                        dp[mask | 1 << j][j] = nxt
+    return min(dp[(1 << k) - 1])
+
+
+def _v_shortest_superstring(got, params, sigmas):
+    """[words]: a string that contains every word as a substring and is as short as any such string
+    (943); the minimum length is computed by a bitmask DP over the words."""
+    (words,) = params
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    for w in words:
+        if w not in got:
+            return f"got {_short(got)}: it does not contain {_short(w)}"
+    best = _shortest_superstring_len(words)
+    if len(got) != best:
+        return f"got {_short(got)} of length {len(got)}, but a superstring of length {best} exists"
+    return None
+
+
+def _v_pancake_flips(got, params, sigmas):
+    """[arr]: a list of at most 10 * len(arr) flip sizes k, each in 1..len(arr), such that reversing
+    the first k items for each k in turn sorts arr ascending (969)."""
+    (arr,) = params
+    why = _int_list(got)
+    if why:
+        return why
+    n = len(arr)
+    if len(got) > 10 * n:
+        return f"got {len(got)} flips, more than 10 * len(arr) = {10 * n}"
+    a = list(arr)
+    for i, k in enumerate(got):
+        if not 1 <= k <= n:
+            return f"flip {i} = {k} is outside 1..{n}"
+        a[:k] = a[:k][::-1]
+    if a != sorted(arr):
+        return f"got {_short(got)}: the flips leave {_short(a)}, not sorted"
+    return None
+
+
+def _v_flip_match_voyage(got, params, sigmas):
+    """[root, voyage] (root in level order, distinct values): the values of a smallest set of nodes
+    whose children, swapped, make the tree's preorder equal voyage, in any order; [-1] only when no
+    set of swaps works (971). The answer as a set is unique: a node must be flipped exactly when it
+    has two children and its right child's value comes next in voyage."""
+    import structures as S
+    tree, voyage = params
+    why = _int_list(got)
+    if why:
+        return why
+    root = S.build_tree(tree)
+    # the forced flips: walk the tree in voyage order
+    need, stack, i, possible = [], [root] if root else [], 0, True
+    while stack:
+        node = stack.pop()
+        if i >= len(voyage) or node.val != voyage[i]:
+            possible = False
+            break
+        i += 1
+        if node.left and node.right and i < len(voyage) and node.right.val == voyage[i]:
+            need.append(node.val)
+            stack += [node.left, node.right]
+        else:
+            stack += [c for c in (node.right, node.left) if c]
+    possible = possible and i == len(voyage)
+    if got == [-1]:
+        return None if not possible else f"got [-1], but flipping {_short(sorted(need))} matches voyage"
+    if not possible:
+        return f"got {_short(got)}, but no set of flips matches voyage (want [-1])"
+    vals = {n.val for n in S.tree_nodes(root)}
+    if len(set(got)) != len(got):
+        return f"got {_short(got)}: a node is listed twice"
+    flips = set(got)
+    for v in got:
+        if v not in vals:
+            return f"got {_short(got)}: {v} is not a node of the tree"
+    order, stack = [], [root]
+    while stack:
+        node = stack.pop()
+        order.append(node.val)
+        kids = (node.right, node.left) if node.val in flips else (node.left, node.right)
+        stack += [c for c in reversed(kids) if c]
+    if order != voyage:
+        return f"got {_short(got)}: after those flips the preorder is {_short(order)}, not voyage"
+    if len(got) != len(need):
+        return f"got {len(got)} flips {_short(got)}, but {len(need)} are enough: {_short(sorted(need))}"
+    return None
+
+
+def _v_no_triple_run(got, params, sigmas):
+    """[a, b]: a string of exactly a 'a's and b 'b's with no "aaa" and no "bbb" in it (984)."""
+    a, b = params
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    if set(got) - {"a", "b"} or got.count("a") != a or got.count("b") != b:
+        return f"got {_short(got)}: want exactly {a} 'a' and {b} 'b' and nothing else"
+    for bad in ("aaa", "bbb"):
+        if bad in got:
+            return f"got {_short(got)}: {bad!r} at index {got.index(bad)}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -904,6 +1177,15 @@ VALIDATORS = {  # name -> (function, number of params)
     "fibonacciSplit": (_v_fibonacci_split, 1),
     "maxAdvantage": (_v_max_advantage, 2),
     "treeOrders": (_v_tree_orders, 2),
+    "parityFirst": (_v_parity_first, 1),
+    "parityByIndex": (_v_parity_by_index, 1),
+    "beautifulArray": (_v_beautiful_array, 1),
+    "stampSequence": (_v_stamp_sequence, 2),
+    "diStringMatch": (_v_di_string_match, 1),
+    "shortestSuperstring": (_v_shortest_superstring, 1),
+    "pancakeFlips": (_v_pancake_flips, 1),
+    "flipMatchVoyage": (_v_flip_match_voyage, 2),
+    "noTripleRun": (_v_no_triple_run, 2),
 }
 
 

@@ -247,6 +247,15 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["fibonacciSplit", num]` | a list of at least 3 integers in `0..2^31 - 1`, each the sum of the two before it, whose decimal forms written one after another give `num` (so no piece has a leading zero, except `"0"`); `[]` only when no such split exists (the validator searches for one) (842) |
 | `["maxAdvantage", nums1, nums2]` | a permutation of `nums1` that beats `nums2` at as many indexes as any permutation can (`got[i] > nums2[i]`); the optimum is computed greedily from sorted copies (870) |
 | `["treeOrders", preorder, postorder]` | with a `TreeNode` return (read back in level order): a binary tree whose preorder and postorder traversals are exactly the two lists, for problems where several trees fit (889) |
+| `["parityFirst", nums]` | a permutation of `nums` in which every even value comes before every odd value (905) |
+| `["parityByIndex", nums]` | a permutation of `nums` with even values at even indexes and odd values at odd indexes (922) |
+| `["beautifulArray", n]` | a permutation of `1..n` with no indexes `i < k < j` where `2 * a[k] == a[i] + a[j]` (checked in O(n^2), fine for `n <= 1000`) (932) |
+| `["stampSequence", stamp, target]` | a list of at most `10 * len(target)` positions, each in `0..len(target) - len(stamp)`, whose stamps replayed in order on `len(target)` question marks give `target`; `[]` only when that is impossible (the validator decides with the backwards greedy that un-stamps any window still matching) (936) |
+| `["diStringMatch", s]` | a permutation of `0..len(s)` that rises at every `'I'` of `s` and falls at every `'D'` (942) |
+| `["shortestSuperstring", words]` | a string that contains every word and has the smallest possible length, which the validator computes with a bitmask DP over the words (943) |
+| `["pancakeFlips", arr]` | a list of at most `10 * len(arr)` flip sizes, each in `1..len(arr)`, such that reversing that prefix for each one in turn sorts `arr` (969) |
+| `["flipMatchVoyage", root, voyage]` | (`root` in level order, distinct values) the values of the fewest nodes whose children, swapped, make the preorder equal `voyage`, in any order; `[-1]` only when no flips work (971). The minimal set is unique, so this is set equality with the forced flips |
+| `["noTripleRun", a, b]` | a string of exactly `a` `'a'`s and `b` `'b'`s with no `"aaa"` and no `"bbb"` (984) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

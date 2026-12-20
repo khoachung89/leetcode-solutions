@@ -1,0 +1,8 @@
+{
+  "id": 936,
+  "title": "Stamping The Sequence",
+  "slug": "stamping-the-sequence",
+  "difficulty": "Hard",
+  "tags": ["String", "Stack", "Greedy", "Queue"],
+  "technique": "Reverse greedy: un-stamp matching windows with a queue"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "diStringMatch",
+  "cases": [
+    {"input": ["IDID"], "output": {"$check": ["diStringMatch", "IDID"]}},
+    {"input": ["III"], "output": [0, 1, 2, 3]},
+    {"input": ["DDI"], "output": {"$check": ["diStringMatch", "DDI"]}},
+    {"input": ["I"], "output": [0, 1]},
+    {"input": ["D"], "output": [1, 0]},
+    {"input": ["DDDD"], "output": [4, 3, 2, 1, 0]},
+    {"input": ["IIDDIDDDII"], "output": {"$check": ["diStringMatch", "IIDDIDDDII"]}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "function": "movesToStamp",
+  "cases": [
+    {"input": ["abc", "ababc"], "output": {"$check": ["stampSequence", "abc", "ababc"]}},
+    {"input": ["abca", "aabcaca"], "output": {"$check": ["stampSequence", "abca", "aabcaca"]}},
+    {"input": ["abc", "abc"], "output": [0]},
+    {"input": ["a", "aaaa"], "output": {"$check": ["stampSequence", "a", "aaaa"]}},
+    {"input": ["abc", "abd"], "output": []},
+    {"input": ["ab", "ba"], "output": []},
+    {"input": ["aye", "eyeye"], "output": []},
+    {"input": ["ab", "aab"], "output": {"$check": ["stampSequence", "ab", "aab"]}},
+    {"input": ["mda", "mdadddaaaa"], "output": []},
+    {"input": ["zbs", "zbzbsbszbssbzbszbsss"], "output": {"$check": ["stampSequence", "zbs", "zbzbsbszbssbzbszbsss"]}},
+    {"input": ["oz", "ooozz"], "output": {"$check": ["stampSequence", "oz", "ooozz"]}}
+  ]
+}

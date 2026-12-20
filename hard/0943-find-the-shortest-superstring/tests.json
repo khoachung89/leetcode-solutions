@@ -1,0 +1,14 @@
+{
+  "function": "shortestSuperstring",
+  "cases": [
+    {"input": [["alex", "loves", "leetcode"]], "output": {"$check": ["shortestSuperstring", ["alex", "loves", "leetcode"]]}},
+    {"input": [["catg", "ctaagt", "gcta", "ttca", "atgcatc"]], "output": {"$check": ["shortestSuperstring", ["catg", "ctaagt", "gcta", "ttca", "atgcatc"]]}},
+    {"input": [["abc"]], "output": "abc"},
+    {"input": [["ab", "bc"]], "output": "abc"},
+    {"input": [["xab", "abx"]], "output": {"$check": ["shortestSuperstring", ["xab", "abx"]]}},
+    {"input": [["ab", "cd"]], "accept": ["abcd", "cdab"]},
+    {"input": [["aaa", "aab", "abb", "bbb"]], "output": {"$check": ["shortestSuperstring", ["aaa", "aab", "abb", "bbb"]]}},
+    {"input": [["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"]], "output": {"$check": ["shortestSuperstring", ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"]]}},
+    {"input": [["abcdefghijklmnopqrst", "lmnopqrstuvwxyzabcde", "uvwxyzaaaaaaaaaaaaab", "zyxwvut", "zzzzzzzzzzzzzzzzzzza", "hgfedcb", "qwertyuiopasdfghjklz", "ghjklzxcvbnm", "mnbvcxzlkjhgfdsapoiu", "poiuytrewq", "xyzxyzxyzxyzxyz", "rstuvwxyzabq"]], "output": {"$check": ["shortestSuperstring", ["abcdefghijklmnopqrst", "lmnopqrstuvwxyzabcde", "uvwxyzaaaaaaaaaaaaab", "zyxwvut", "zzzzzzzzzzzzzzzzzzza", "hgfedcb", "qwertyuiopasdfghjklz", "ghjklzxcvbnm", "mnbvcxzlkjhgfdsapoiu", "poiuytrewq", "xyzxyzxyzxyzxyz", "rstuvwxyzabq"]]}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "function": "beautifulArray",
+  "cases": [
+    {"input": [4], "output": {"$check": ["beautifulArray", 4]}},
+    {"input": [5], "output": {"$check": ["beautifulArray", 5]}},
+    {"input": [1], "output": [1]},
+    {"input": [2], "output": {"$check": ["beautifulArray", 2]}},
+    {"input": [3], "output": {"$check": ["beautifulArray", 3]}},
+    {"input": [7], "output": {"$check": ["beautifulArray", 7]}},
+    {"input": [64], "output": {"$check": ["beautifulArray", 64]}},
+    {"input": [1000], "output": {"$check": ["beautifulArray", 1000]}}
+  ]
+}

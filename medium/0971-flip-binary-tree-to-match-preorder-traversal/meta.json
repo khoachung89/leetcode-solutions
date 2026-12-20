@@ -1,0 +1,8 @@
+{
+  "id": 971,
+  "title": "Flip Binary Tree To Match Preorder Traversal",
+  "slug": "flip-binary-tree-to-match-preorder-traversal",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Preorder DFS that flips exactly when the right child is next in voyage"
+}
