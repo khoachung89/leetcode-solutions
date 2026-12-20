@@ -172,6 +172,8 @@ flowchart TD
 | 2538 | [Difference Between Maximum and Minimum Price Sum](#p2538) | Khó | Tree DP on paths with one end left out |
 | 2581 | [Count Number of Possible Root Nodes](#p2581) | Khó | Rerooting: count for one root, adjust across each edge |
 | 2583 | [Kth Largest Sum in a Binary Tree](#p2583) | Trung bình | Level-order BFS, then sort the level sums |
+| 2641 | [Cousins in Binary Tree II](#p2641) | Trung bình | Level-order BFS: next-level sum minus sibling sum |
+| 2673 | [Make Costs of Paths Equal in a Binary Tree](#p2673) | Trung bình | Bottom-up greedy: level each sibling pair |
 
 ---
 
@@ -7322,7 +7324,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [102. Binary Tree Level Order Traversal](#p0102): duyệt theo tầng cơ bản.
-- [2641. Cousins in Binary Tree II](https://leetcode.com/problems/cousins-in-binary-tree-ii/): thay mỗi nút bằng tổng giá trị các anh em họ, cần tổng theo tầng và tổng theo cha.
+- [2641. Cousins in Binary Tree II](#p2641): thay mỗi nút bằng tổng giá trị các anh em họ, cần tổng theo tầng và tổng theo cha.
 - [863. All Nodes Distance K in Binary Tree](#p0863): dùng thông tin cha để đi ngược lên cây.
 
 ### Bài liên quan (cùng tag)
@@ -9844,7 +9846,7 @@ flowchart LR
 - [2368. Reachable Nodes With Restrictions](14-do-thi-bfs-dfs.md#p2368) (Array, Depth-First Search, Tree, Union-Find)
 - [2538. Difference Between Maximum and Minimum Price Sum](#p2538) (Array, Depth-First Search, Dynamic Programming, Tree)
 - [2581. Count Number of Possible Root Nodes](#p2581) (Array, Depth-First Search, Dynamic Programming, Tree)
-- [124. Binary Tree Maximum Path Sum](#p0124) (Depth-First Search, Dynamic Programming, Tree)
+- [2646. Minimize the Total Price of the Trips](14-do-thi-bfs-dfs.md#p2646) (Array, Depth-First Search, Dynamic Programming, Tree)
 
 ---
 
@@ -11117,7 +11119,7 @@ flowchart TD
 
 - [1161. Maximum Level Sum of a Binary Tree](#p1161): cũng tính tổng từng tầng nhưng tìm tầng có tổng lớn nhất.
 - [637. Average of Levels in Binary Tree](#p0637): biến thể tính trung bình mỗi tầng.
-- [2641. Cousins in Binary Tree II](https://leetcode.com/problems/cousins-in-binary-tree-ii/): dùng tổng tầng để tính tổng các nút "anh em họ", khó hơn một bậc.
+- [2641. Cousins in Binary Tree II](#p2641): dùng tổng tầng để tính tổng các nút "anh em họ", khó hơn một bậc.
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): kỹ thuật chọn phần tử lớn thứ `k` bằng heap hoặc quickselect.
 
 ### Bài liên quan (cùng tag)
@@ -11128,3 +11130,167 @@ flowchart TD
 - [102. Binary Tree Level Order Traversal](#p0102) (Binary Tree, Breadth-First Search, Tree)
 - [103. Binary Tree Zigzag Level Order Traversal](#p0103) (Binary Tree, Breadth-First Search, Tree)
 - [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Tree)
+
+---
+
+## <a id="p2641"></a>2641. Cousins in Binary Tree II
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/cousins-in-binary-tree-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2641-cousins-in-binary-tree-ii/)
+
+### Bài toán hỏi gì
+
+Thay giá trị của mỗi nút trong cây nhị phân bằng **tổng giá trị ban đầu của các "anh em họ"** của nó: những nút cùng độ sâu nhưng có cha khác. Trả về cây sau khi sửa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, duyệt cả tầng của nó và cộng các nút khác cha: O(w²) mỗi tầng, tệ nhất O(n²).
+- **Đổi góc nhìn bằng phần bù:** "anh em họ" = "cả tầng" trừ đi "chính nó và anh em ruột". Vậy với nút `c` có cha `p`:
+  giá trị mới của `c` = (tổng cả tầng của `c`) - (tổng các con của `p`).
+- Cả hai đại lượng đều tính được khi **đứng ở tầng cha**: tổng tầng con là tổng các con của mọi nút trong tầng hiện tại, còn tổng các con của `p` thì `p` tự biết.
+- Vì vậy duyệt theo tầng (BFS) là tự nhiên: ở mỗi tầng, tính `nextSum` trước, rồi mới ghi đè giá trị các con. Ghi đè sau khi đã đọc xong nên không làm hỏng phép tính.
+- Gốc không có anh em họ nên bằng 0; tương tự, hai con duy nhất của một tầng cùng cha cũng thành 0.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo tầng [102. Binary Tree Level Order Traversal](#p0102) (Binary Tree Level Order Traversal).
+- Mẫu "phần bù": tổng của nhóm còn lại = tổng toàn bộ - tổng nhóm của mình.
+- Bài gốc [993. Cousins in Binary Tree](#p0993) để hiểu định nghĩa anh em họ.
+
+### Ý tưởng và sơ đồ
+
+Cây `[5, 4, 9, 1, 10, null, 7]`: tầng 2 gồm `1, 10` (cha 4) và `7` (cha 9), tổng tầng là 18.
+
+```mermaid
+flowchart TD
+    R["5 → 0"] --> A["4 → 0"]
+    R --> B["9 → 0"]
+    A --> C["1 → 18 - 11 = 7"]
+    A --> D["10 → 18 - 11 = 7"]
+    B --> E["7 → 18 - 7 = 11"]
+```
+
+Mỗi tầng được xử lý theo hai pha để không đọc nhầm giá trị đã sửa:
+
+```mermaid
+flowchart LR
+    L["Tầng hiện tại"] --> P1["Pha 1: nextSum = tổng<br/>các con của cả tầng"]
+    P1 --> P2["Pha 2: với mỗi nút,<br/>siblings = tổng con của nó<br/>con.val = nextSum - siblings"]
+    P2 --> N["Các con thành tầng mới"]
+    N --> L
+```
+
+### Các bước giải
+
+1. Gán `root.val = 0`, đặt `level = [root]`.
+2. Tính `nextSum` là tổng giá trị (ban đầu) của mọi con của các nút trong `level`.
+3. Với mỗi nút trong `level`: tính `siblings` = tổng giá trị các con của nó; gán mỗi con bằng `nextSum - siblings` và đưa con vào tầng mới.
+4. Chuyển sang tầng mới, lặp cho tới khi rỗng; trả về `root`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được đọc và ghi số lần hằng số.
+- **Bộ nhớ:** O(w), w là độ rộng tầng lớn nhất.
+
+### Sau bài này bạn nên biết
+
+- Bài toán "tổng của mọi phần tử khác nhóm mình" nên giải bằng **tổng toàn bộ trừ tổng nhóm**, không đi cộng từng nhóm khác.
+- Khi sửa dữ liệu tại chỗ, tách **pha đọc** và **pha ghi** để không dùng nhầm giá trị đã sửa.
+- BFS theo tầng cho phép xử lý thông tin "cùng độ sâu" một cách tự nhiên; DFS hai lượt (lượt một tính tổng mỗi độ sâu) cũng làm được.
+
+### Bài nâng cao gợi ý
+
+- [993. Cousins in Binary Tree](#p0993): kiểm tra hai nút có phải anh em họ, nền tảng của bài này.
+- [1161. Maximum Level Sum of a Binary Tree](#p1161): tính tổng theo từng tầng.
+- [1302. Deepest Leaves Sum](#p1302): cũng gom thông tin theo độ sâu bằng BFS.
+- [116. Populating Next Right Pointers in Each Node](#p0116): duyệt theo tầng và nối các nút cùng tầng.
+
+### Bài liên quan (cùng tag)
+
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [863. All Nodes Distance K in Binary Tree](#p0863) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+
+---
+
+## <a id="p2673"></a>2673. Make Costs of Paths Equal in a Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Greedy, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/make-costs-of-paths-equal-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/2673-make-costs-of-paths-equal-in-a-binary-tree/)
+
+### Bài toán hỏi gì
+
+Một cây nhị phân hoàn hảo `n` nút được lưu trong mảng (nút `i` có con `2i` và `2i + 1`, đánh số từ 1), mỗi nút có một chi phí. Mỗi thao tác tăng chi phí một nút thêm 1. Tìm số thao tác ít nhất để mọi đường từ gốc tới lá có tổng chi phí bằng nhau.
+
+### Cách nghĩ
+
+- **Chỉ được tăng, không được giảm:** vì vậy đích đến tự nhiên là đưa mọi đường lên bằng đường **đắt nhất**, nhưng tăng ở đâu cho rẻ?
+- **Nhìn từ hai lá anh em:** hai lá cùng cha có chung toàn bộ phần đường phía trên, nên chính hai lá phải bằng nhau. Cách rẻ nhất là nâng lá nhỏ lên bằng lá lớn: `|trái - phải|` thao tác.
+- **Vì sao không nâng thêm ở dưới:** nếu cả hai lá cần tăng thêm, tăng một lần ở **nút cha** có tác dụng bằng hai lần tăng ở hai lá. Tăng càng cao càng lợi, nên ở mỗi cặp anh em chỉ bù đúng phần chênh lệch.
+- **Gộp và lặp lên:** sau khi cân bằng, cặp anh em hành xử như một lá duy nhất có chi phí đường `cost[cha] + max(trái, phải)`. Lặp lại từ dưới lên tới gốc. Đây là tham lam trên cây theo thứ tự hậu tố (bottom-up).
+- Nhờ cây hoàn hảo lưu dạng mảng, duyệt `i` từ `n/2` về 1 chính là duyệt các nút trong theo thứ tự con trước cha, không cần đệ quy.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây nhị phân bằng mảng (như heap): con của `i` là `2i`, `2i + 1`.
+- Duyệt hậu tố / quy hoạch động trên cây: tính giá trị nút từ giá trị các con.
+- [112. Path Sum](#p0112): tổng đường đi từ gốc tới lá.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 7`, `cost = [1, 5, 2, 2, 3, 3, 1]` (nút 1..7).
+
+```mermaid
+flowchart TD
+    N1["Nút 1: 1"] --> N2["Nút 2: 5"]
+    N1 --> N3["Nút 3: 2"]
+    N2 --> N4["Lá 4: 2"]
+    N2 --> N5["Lá 5: 3"]
+    N3 --> N6["Lá 6: 3"]
+    N3 --> N7["Lá 7: 1"]
+```
+
+Xử lý từ dưới lên:
+
+```mermaid
+flowchart LR
+    A["Nút 3: lá 3 và 1<br/>+2 thao tác<br/>c[3] = 2 + 3 = 5"] --> B["Nút 2: lá 2 và 3<br/>+1 thao tác<br/>c[2] = 5 + 3 = 8"]
+    B --> C["Nút 1: con 8 và 5<br/>+3 thao tác<br/>c[1] = 1 + 8 = 9"]
+    C --> R(["Tổng 2 + 1 + 3 = 6"])
+```
+
+Mọi đường sau khi chỉnh đều có tổng 9.
+
+### Các bước giải
+
+1. Chép chi phí vào mảng `c` đánh số từ 1.
+2. Với `i` từ `n / 2` về 1: `left = c[2i]`, `right = c[2i + 1]`.
+3. Cộng `|left - right|` vào đáp án; gán `c[i] += max(left, right)`.
+4. Trả về tổng số thao tác.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi nút trong xử lý một lần.
+- **Bộ nhớ:** O(n) cho bản sao (O(1) nếu được sửa trực tiếp đầu vào).
+
+### Sau bài này bạn nên biết
+
+- Trên cây, các thao tác "tăng ở tổ tiên" có tác dụng lên nhiều lá cùng lúc, nên tham lam đẩy chi phí **lên cao** nhất có thể.
+- Mẫu bottom-up: tóm tắt mỗi cây con bằng một con số (ở đây là chi phí đường lớn nhất), rồi ghép ở nút cha.
+- Cây hoàn hảo dạng mảng cho phép duyệt hậu tố bằng một vòng lặp ngược.
+
+### Bài nâng cao gợi ý
+
+- [124. Binary Tree Maximum Path Sum](#p0124): tóm tắt cây con bằng một giá trị rồi ghép ở cha, có thêm biến toàn cục.
+- [979. Distribute Coins in Binary Tree](#p0979): tham lam bottom-up, mỗi cạnh tốn đúng phần chênh lệch phải chuyển qua.
+- [2477. Minimum Fuel Cost to Report to the Capital](14-do-thi-bfs-dfs.md#p2477): đếm chi phí trên cạnh theo kích thước cây con.
+
+### Bài liên quan (cùng tag)
+
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Binary Tree, Dynamic Programming, Tree)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
+- [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Dynamic Programming, Tree)
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Dynamic Programming, Tree)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Tree)

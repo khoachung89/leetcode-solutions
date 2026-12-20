@@ -2255,9 +2255,9 @@ flowchart LR
 - [1818. Minimum Absolute Sum Difference](08-tim-kiem-nhi-phan.md#p1818) (Array, Binary Search, Ordered Set, Sorting)
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Ordered Set, Sorting)
 - [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Ordered Set, Sorting)
+- [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Binary Search, Ordered Set, Sorting)
+- [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Ordered Set, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Ordered Set, Sorting)
-- [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set, Sorting)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
 
 ---
 
@@ -3891,18 +3891,18 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [2679. Sum in a Matrix](https://leetcode.com/problems/sum-in-a-matrix/): gần như cùng bài, cũng sắp xếp hàng rồi cộng max theo cột.
+- [2679. Sum in a Matrix](11-tham-lam.md#p2679): gần như cùng bài, cũng sắp xếp hàng rồi cộng max theo cột.
 - [1337. The K Weakest Rows in a Matrix](#p1337): kết hợp ma trận, sắp xếp và heap.
 - [2545. Sort the Students by Their Kth Score](#p2545): sắp xếp các hàng của ma trận theo một cột.
 
 ### Bài liên quan (cùng tag)
 
+- [2679. Sum in a Matrix](11-tham-lam.md#p2679) (Array, Heap (Priority Queue), Matrix, Simulation, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix, Sorting)
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation, Sorting)
 - [1337. The K Weakest Rows in a Matrix](#p1337) (Array, Heap (Priority Queue), Matrix, Sorting)
 - [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Heap (Priority Queue), Matrix, Sorting)
 - [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Matrix, Sorting)
-- [2146. K Highest Ranked Items Within a Price Range](14-do-thi-bfs-dfs.md#p2146) (Array, Heap (Priority Queue), Matrix, Sorting)
 
 ---
 
@@ -4305,7 +4305,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [1029. Two City Scheduling](11-tham-lam.md#p1029): chuyển chi phí thành hiệu số rồi sắp xếp để chọn tham lam.
-- [2611. Mice and Cheese](https://leetcode.com/problems/mice-and-cheese/): chọn k phần tử có chênh lệch lớn nhất, cùng mẫu tách đóng góp.
+- [2611. Mice and Cheese](11-tham-lam.md#p2611): chọn k phần tử có chênh lệch lớn nhất, cùng mẫu tách đóng góp.
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): một bài chia đoạn khác, nơi chi phí phụ thuộc cả đoạn nên phải dùng tìm kiếm nhị phân hoặc DP.
 
 ### Bài liên quan (cùng tag)

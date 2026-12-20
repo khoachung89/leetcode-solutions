@@ -1,6 +1,6 @@
 # Easy problems
 
-496 solved. Back to the [main index](../README.md).
+527 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -500,3 +500,34 @@
 | 2591 | [Distribute Money to Maximum Children](2591-distribute-money-to-maximum-children/solution.md) | Easy | Math, Greedy | Greedy: give 1 each, then 7 more, fix two corner cases |
 | 2595 | [Number of Even and Odd Bits](2595-number-of-even-and-odd-bits/solution.md) | Easy | Bit Manipulation | Bit scan with index parity |
 | 2600 | [K Items With the Maximum Sum](2600-k-items-with-the-maximum-sum/solution.md) | Easy | Math, Greedy | Greedy: ones, then zeros, then minus ones |
+| 2605 | [Form Smallest Number From Two Digit Arrays](2605-form-smallest-number-from-two-digit-arrays/solution.md) | Easy | Array, Hash Table, Enumeration | Common digit if any, otherwise the two minimum digits |
+| 2609 | [Find the Longest Balanced Substring of a Binary String](2609-find-the-longest-balanced-substring-of-a-binary-string/solution.md) | Easy | String | Scan runs of zeros followed by ones |
+| 2614 | [Prime In Diagonal](2614-prime-in-diagonal/solution.md) | Easy | Array, Math, Matrix, Number Theory | Trial division on both diagonals |
+| 2639 | [Find the Width of Columns of a Grid](2639-find-the-width-of-columns-of-a-grid/solution.md) | Easy | Array, Matrix | Column-wise maximum of string lengths |
+| 2643 | [Row With Maximum Ones](2643-row-with-maximum-ones/solution.md) | Easy | Array, Matrix | Count ones per row, keep the first maximum |
+| 2644 | [Find the Maximum Divisibility Score](2644-find-the-maximum-divisibility-score/solution.md) | Easy | Array | Brute-force count per divisor with tie-break |
+| 2651 | [Calculate Delayed Arrival Time](2651-calculate-delayed-arrival-time/solution.md) | Easy | Math | Modulo 24 arithmetic |
+| 2652 | [Sum Multiples](2652-sum-multiples/solution.md) | Easy | Math | Inclusion-exclusion with arithmetic series |
+| 2656 | [Maximum Sum With Exactly K Elements](2656-maximum-sum-with-exactly-k-elements/solution.md) | Easy | Array, Greedy | Greedy: always take the maximum (arithmetic series) |
+| 2660 | [Determine the Winner of a Bowling Game](2660-determine-the-winner-of-a-bowling-game/solution.md) | Easy | Array, Simulation | Simulation with a look-back of two turns |
+| 2670 | [Find the Distinct Difference Array](2670-find-the-distinct-difference-array/solution.md) | Easy | Array, Hash Table | Prefix and suffix distinct counts with sets |
+| 2678 | [Number of Senior Citizens](2678-number-of-senior-citizens/solution.md) | Easy | Array, String | Parse fixed-position digits |
+| 2682 | [Find the Losers of the Circular Game](2682-find-the-losers-of-the-circular-game/solution.md) | Easy | Array, Hash Table, Simulation | Simulation with a visited array |
+| 2696 | [Minimum String Length After Removing Substrings](2696-minimum-string-length-after-removing-substrings/solution.md) | Easy | String, Stack, Simulation | Stack cancels matching pairs |
+| 2697 | [Lexicographically Smallest Palindrome](2697-lexicographically-smallest-palindrome/solution.md) | Easy | Two Pointers, String, Greedy | Two pointers, keep the smaller letter of each pair |
+| 2706 | [Buy Two Chocolates](2706-buy-two-chocolates/solution.md) | Easy | Array, Greedy, Sorting | One pass for the two smallest values |
+| 2710 | [Remove Trailing Zeros From a String](2710-remove-trailing-zeros-from-a-string/solution.md) | Easy | String | Scan from the end past the zeros |
+| 2716 | [Minimize String Length](2716-minimize-string-length/solution.md) | Easy | Hash Table, String | Count distinct characters with a set |
+| 2717 | [Semi-Ordered Permutation](2717-semi-ordered-permutation/solution.md) | Easy | Array, Simulation | Find positions of 1 and n; subtract one swap when they cross |
+| 2729 | [Check if The Number is Fascinating](2729-check-if-the-number-is-fascinating/solution.md) | Easy | Hash Table, Math | Concatenate n, 2n, 3n and check the digits 1-9 appear once |
+| 2733 | [Neither Minimum nor Maximum](2733-neither-minimum-nor-maximum/solution.md) | Easy | Array, Sorting | Median of the first three elements |
+| 2739 | [Total Distance Traveled](2739-total-distance-traveled/solution.md) | Easy | Math, Simulation | Simulate in steps of five litres |
+| 2744 | [Find Maximum Number of String Pairs](2744-find-maximum-number-of-string-pairs/solution.md) | Easy | Array, Hash Table, String, Simulation | Hash set of words seen, look up each reversal |
+| 2748 | [Number of Beautiful Pairs](2748-number-of-beautiful-pairs/solution.md) | Easy | Array, Hash Table, Math, Counting, Number Theory | Count leading digits seen so far, check gcd against the last digit |
+| 2760 | [Longest Even Odd Subarray With Threshold](2760-longest-even-odd-subarray-with-threshold/solution.md) | Easy | Array, Sliding Window | One pass tracking the valid run ending here |
+| 2765 | [Longest Alternating Subarray](2765-longest-alternating-subarray/solution.md) | Easy | Array, Enumeration | Linear scan over maximal +1/-1 runs |
+| 2769 | [Find the Maximum Achievable Number](2769-find-the-maximum-achievable-number/solution.md) | Easy | Math | Math: the gap closes by 2 per step |
+| 2778 | [Sum of Squares of Special Elements](2778-sum-of-squares-of-special-elements/solution.md) | Easy | Array, Enumeration | Enumerate the divisors of n |
+| 2784 | [Check if Array is Good](2784-check-if-array-is-good/solution.md) | Easy | Array, Hash Table, Sorting | Counting with the length fixing the maximum |
+| 2788 | [Split Strings by Separator](2788-split-strings-by-separator/solution.md) | Easy | Array, String | Split each string and drop empty pieces |
+| 2798 | [Number of Employees Who Met the Target](2798-number-of-employees-who-met-the-target/solution.md) | Easy | Array | Single pass count |

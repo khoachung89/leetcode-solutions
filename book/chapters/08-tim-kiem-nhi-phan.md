@@ -108,6 +108,10 @@ flowchart TD
 | 2560 | [House Robber IV](#p2560) | Trung bình | Binary search on the answer with a greedy check |
 | 2563 | [Count the Number of Fair Pairs](#p2563) | Trung bình | Sort, then count pairs with sum at most X by two pointers |
 | 2594 | [Minimum Time to Repair Cars](#p2594) | Trung bình | Binary search on the answer (time) |
+| 2601 | [Prime Subtraction Operation](#p2601) | Trung bình | Greedy: subtract the largest prime that keeps the array increasing |
+| 2602 | [Minimum Operations to Make All Array Elements Equal](#p2602) | Trung bình | Sort, prefix sums and binary search per query |
+| 2616 | [Minimize the Maximum Difference of Pairs](#p2616) | Trung bình | Binary search on the answer with greedy adjacent pairing |
+| 2790 | [Maximum Number of Groups With Increasing Length](#p2790) | Khó | Sort and compare prefix sums with triangular numbers |
 
 ---
 
@@ -3535,10 +3539,10 @@ flowchart LR
 
 - [1686. Stone Game VI](11-tham-lam.md#p1686) (Array, Greedy, Heap (Priority Queue), Math, Sorting)
 - [2333. Minimum Sum of Squared Difference](11-tham-lam.md#p2333) (Array, Binary Search, Greedy, Heap (Priority Queue), Sorting)
+- [2790. Maximum Number of Groups With Increasing Length](#p2790) (Array, Binary Search, Greedy, Math, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
-- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 
 ---
 
@@ -3787,9 +3791,9 @@ flowchart TD
 - [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Binary Search, Greedy, Math)
 - [1739. Building Boxes](05-toan-va-bit.md#p1739) (Binary Search, Greedy, Math)
 - [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358) (Binary Search, Greedy, Math)
+- [2601. Prime Subtraction Operation](#p2601) (Binary Search, Greedy, Math)
+- [2790. Maximum Number of Groups With Increasing Length](#p2790) (Binary Search, Greedy, Math)
 - [69. Sqrt(x)](#p0069) (Binary Search, Math)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
-- [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
 
 ---
 
@@ -3867,9 +3871,9 @@ flowchart LR
 - [1847. Closest Room](17-sap-xep-heap-chia-de-tri.md#p1847) (Array, Binary Search, Ordered Set, Sorting)
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Ordered Set, Sorting)
 - [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Ordered Set, Sorting)
+- [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Binary Search, Ordered Set, Sorting)
+- [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Ordered Set, Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Sorting)
-- [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set, Sorting)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
 
 ---
 
@@ -5354,7 +5358,7 @@ flowchart TD
 
 - [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): phiên bản không trọng số, đích là trung vị.
 - [2033. Minimum Operations to Make a Uni-Value Grid](11-tham-lam.md#p2033): trung vị kèm điều kiện cùng số dư.
-- [2602. Minimum Operations to Make All Array Elements Equal](https://leetcode.com/problems/minimum-operations-to-make-all-array-elements-equal/): nhiều truy vấn đích, dùng sắp xếp, tổng tiền tố và tìm nhị phân.
+- [2602. Minimum Operations to Make All Array Elements Equal](#p2602): nhiều truy vấn đích, dùng sắp xếp, tổng tiền tố và tìm nhị phân.
 - [1478. Allocate Mailboxes](10-quy-hoach-dong.md#p1478): chia thành nhiều nhóm, mỗi nhóm dùng trung vị, kết hợp quy hoạch động.
 
 ### Bài liên quan (cùng tag)
@@ -5693,7 +5697,7 @@ Không cần biết **cách chọn** cụ thể, chỉ cần biết **có đạt
 ### Bài nâng cao gợi ý
 
 - [410. Split Array Largest Sum](#p0410): cực tiểu hóa tổng lớn nhất của các đoạn, cùng khuôn tìm nhị phân + tham lam.
-- [2616. Minimize the Maximum Difference of Pairs](https://leetcode.com/problems/minimize-the-maximum-difference-of-pairs/): rất giống: tìm nhị phân ngưỡng, tham lam ghép cặp kề nhau.
+- [2616. Minimize the Maximum Difference of Pairs](#p2616): rất giống: tìm nhị phân ngưỡng, tham lam ghép cặp kề nhau.
 - [875. Koko Eating Bananas](#p0875): bài nhập môn về tìm nhị phân trên đáp án.
 - [213. House Robber II](10-quy-hoach-dong.md#p0213): biến thể nhà xếp vòng tròn của bài cướp nhà gốc.
 
@@ -5702,9 +5706,9 @@ Không cần biết **cách chọn** cụ thể, chỉ cần biết **có đạt
 - [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Dynamic Programming, Greedy)
 - [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Dynamic Programming, Greedy)
 - [2439. Minimize Maximum of Array](#p2439) (Array, Binary Search, Dynamic Programming, Greedy)
+- [2616. Minimize the Maximum Difference of Pairs](#p2616) (Array, Binary Search, Dynamic Programming, Greedy)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
-- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -5868,3 +5872,347 @@ flowchart LR
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p2601"></a>2601. Prime Subtraction Operation
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Greedy, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/prime-subtraction-operation/) · [Lời giải 4 ngôn ngữ](../../medium/2601-prime-subtraction-operation/)
+
+### Bài toán hỏi gì
+
+Mỗi phần tử của mảng được phép trừ đi **tối đa một lần** một số nguyên tố nhỏ hơn hẳn nó. Hỏi có cách nào làm cho mảng trở thành **tăng nghiêm ngặt** hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi phần tử thử mọi số nguyên tố (hoặc không trừ), rồi kiểm tra mọi tổ hợp. Số tổ hợp tăng theo cấp số nhân, không khả thi.
+- **Câu hỏi đúng:** khi đi từ trái sang phải, phần tử hiện tại nên nhận giá trị nào? Ràng buộc duy nhất với các phần tử phía sau là "chúng phải lớn hơn phần tử này". Vậy phần tử này càng **nhỏ** thì càng để lại nhiều chỗ cho phía sau, không bao giờ thiệt.
+- **Tham lam:** với phần tử `x` và phần tử trước đó đã chốt là `prev`, ta muốn `x - p` nhỏ nhất nhưng vẫn `> prev`, tức là `p < x - prev`. Số nguyên tố **lớn nhất** thỏa điều kiện đó cho kết quả tốt nhất.
+- Không có số nguyên tố nào phù hợp thì giữ nguyên `x`. Nếu ngay cả khi giữ nguyên mà `x <= prev` thì không còn cách nào: trả về `false`.
+- Giá trị không quá 1000, nên sàng Eratosthenes một lần rồi **tìm kiếm nhị phân** trên danh sách số nguyên tố là gọn và nhanh.
+
+### Kiến thức cần có trước
+
+- Sàng Eratosthenes để liệt kê số nguyên tố.
+- Tìm kiếm nhị phân dạng lower bound, như trong [35. Search Insert Position](#p0035).
+- Lập luận tham lam "giữ giá trị hiện tại nhỏ nhất có thể" (tương tự khi xây dãy tăng).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [4, 9, 6, 10]`:
+
+```mermaid
+flowchart LR
+    A["x = 4, prev = 0<br/>cần p < 4 → p = 3<br/>4 - 3 = 1"] --> B["x = 9, prev = 1<br/>cần p < 8 → p = 7<br/>9 - 7 = 2"]
+    B --> C["x = 6, prev = 2<br/>cần p < 4 → p = 3<br/>6 - 3 = 3"]
+    C --> D["x = 10, prev = 3<br/>cần p < 7 → p = 5<br/>10 - 5 = 5"]
+    D --> R(["Mảng [1, 2, 3, 5]: true"])
+```
+
+Quyết định cho từng phần tử:
+
+```mermaid
+flowchart TD
+    X["Phần tử x, giá trị trước prev"] --> Q{"Có số nguyên tố p < x - prev?"}
+    Q -- "Có" --> SUB["Lấy p lớn nhất<br/>x = x - p"]
+    Q -- "Không" --> KEEP["Giữ nguyên x"]
+    SUB --> C{"x > prev?"}
+    KEEP --> C
+    C -- "Có" --> NEXT["prev = x, sang phần tử sau"]
+    C -- "Không" --> F(["Trả về false"])
+```
+
+Lưu ý: khi đã trừ số nguyên tố lớn nhất `p < x - prev` thì chắc chắn `x - p > prev`; nhánh kiểm tra chỉ có thể thất bại khi không trừ được gì.
+
+### Các bước giải
+
+1. Sàng các số nguyên tố đến `max(nums)`, lưu thành danh sách tăng dần.
+2. Đặt `prev = 0`.
+3. Với mỗi `x`: tìm nhị phân vị trí số nguyên tố đầu tiên `>= x - prev`, lùi một bước để được số lớn nhất `< x - prev`; nếu tồn tại thì trừ đi.
+4. Nếu `x <= prev` trả về `false`; ngược lại `prev = x`.
+5. Duyệt hết thì trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(M log log M + n log M) với `M = max(nums)`: sàng một lần, mỗi phần tử một lần tìm nhị phân.
+- **Bộ nhớ:** O(M) cho mảng sàng.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ có ràng buộc "phần sau lớn hơn phần trước", hãy giữ phần trước **nhỏ nhất có thể**: đây là tham lam an toàn.
+- Biến đổi điều kiện `x - p > prev` thành `p < x - prev` để đưa về bài tìm kiếm nhị phân quen thuộc.
+- Cạm bẫy: số nguyên tố phải **nhỏ hơn hẳn** `x`; với `x - prev` nhỏ (≤ 2) không có số nguyên tố nào phù hợp.
+
+### Bài nâng cao gợi ý
+
+- [204. Count Primes](05-toan-va-bit.md#p0204): luyện kỹ sàng Eratosthenes.
+- [2523. Closest Prime Numbers in Range](05-toan-va-bit.md#p2523): sàng rồi quét các số nguyên tố liên tiếp.
+- [1827. Minimum Operations to Make the Array Increasing](11-tham-lam.md#p1827): cùng mẫu "giữ dãy tăng" bằng tham lam từ trái sang phải.
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): dãy tăng kết hợp tìm kiếm nhị phân ở mức khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Math)
+- [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358) (Array, Binary Search, Greedy, Math)
+- [2607. Make K-Subarray Sums Equal](11-tham-lam.md#p2607) (Array, Greedy, Math, Number Theory)
+- [2790. Maximum Number of Groups With Increasing Length](#p2790) (Array, Binary Search, Greedy, Math)
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
+
+---
+
+## <a id="p2602"></a>2602. Minimum Operations to Make All Array Elements Equal
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-all-array-elements-equal/) · [Lời giải 4 ngôn ngữ](../../medium/2602-minimum-operations-to-make-all-array-elements-equal/)
+
+### Bài toán hỏi gì
+
+Cho một mảng và nhiều truy vấn. Với mỗi giá trị truy vấn `q`, tính tổng số bước tăng hoặc giảm 1 đơn vị cần để biến mọi phần tử thành `q`, tức là tổng `|x - q|` trên toàn mảng. Các truy vấn độc lập với nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn duyệt cả mảng, tốn O(n·m). Với n và m đến 10^5 thì quá chậm.
+- **Quan sát:** dấu giá trị tuyệt đối gây khó. Nhưng nếu biết phần tử nào nhỏ hơn `q` và phần tử nào lớn hơn, thì `|x - q|` trở thành `q - x` hoặc `x - q`, đều là biểu thức tuyến tính, cộng dồn được.
+- **Sắp xếp** mảng: các phần tử nhỏ hơn `q` tạo thành một **tiền tố**, phần còn lại là hậu tố. Vị trí ranh giới tìm bằng **tìm kiếm nhị phân**.
+- Tổng của tiền tố và hậu tố lấy từ **mảng tổng tiền tố** trong O(1). Vậy mỗi truy vấn chỉ còn O(log n).
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tìm kiếm nhị phân lower bound, như [35. Search Insert Position](#p0035).
+- Mảng tổng tiền tố.
+- Tràn số: kết quả có thể vượt 2^31, cần số nguyên 64 bit.
+
+### Ý tưởng và sơ đồ
+
+Với `i` là số phần tử nhỏ hơn `q`:
+
+- phần bên trái cần tăng lên: `q·i - prefix[i]`
+- phần bên phải cần giảm xuống: `(prefix[n] - prefix[i]) - q·(n - i)`
+
+Ví dụ `nums = [3, 1, 6, 8]` sắp xếp thành `[1, 3, 6, 8]`, `prefix = [0, 1, 4, 10, 18]`, truy vấn `q = 5`:
+
+```mermaid
+flowchart LR
+    S["Mảng đã sắp xếp<br/>[1, 3, 6, 8]"] --> B["Tìm nhị phân:<br/>i = 2 phần tử < 5"]
+    B --> L["Trái: 5·2 - 4 = 6"]
+    B --> R["Phải: (18 - 4) - 5·2 = 4"]
+    L --> T(["Tổng = 10"])
+    R --> T
+```
+
+Quy trình tổng thể:
+
+```mermaid
+flowchart TD
+    A["Sắp xếp nums"] --> P["Dựng prefix[0..n]"]
+    P --> Q["Lấy truy vấn q"]
+    Q --> BS["i = lower_bound(nums, q)"]
+    BS --> F["Đáp án = (q·i - prefix[i])<br/>+ (prefix[n] - prefix[i] - q·(n - i))"]
+    F --> Q
+```
+
+### Các bước giải
+
+1. Sao chép và sắp xếp `nums`; dựng `prefix` với `prefix[0] = 0`.
+2. Với mỗi truy vấn `q`, tìm `i` = số phần tử nhỏ hơn `q`.
+3. Tính phần trái và phần phải theo công thức trên, cộng lại, đưa vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log n): sắp xếp một lần, mỗi truy vấn một lần tìm nhị phân.
+- **Bộ nhớ:** O(n) cho bản sắp xếp và mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tổng khoảng cách tuyệt đối tới một điểm"**: sắp xếp + tách tại điểm đó + tổng tiền tố.
+- Nhiều truy vấn trên cùng một mảng tĩnh → tiền xử lý một lần (sắp xếp, tiền tố) rồi trả lời nhanh.
+- Cạm bẫy: tích `q·i` có thể tràn kiểu `int`; trong C# phải ép sang `long` trước khi nhân.
+
+### Bài nâng cao gợi ý
+
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): chọn điểm đích tốt nhất (trung vị) thay vì cho sẵn.
+- [1685. Sum of Absolute Differences in a Sorted Array](18-mang-cong-don-va-cay-fenwick.md#p1685): cùng công thức tiền tố, tính cho từng phần tử.
+- [2448. Minimum Cost to Make Array Equal](#p2448): có thêm trọng số, cần trung vị có trọng số.
+- [2615. Sum of Distances](18-mang-cong-don-va-cay-fenwick.md#p2615): cùng công thức nhưng trên các nhóm chỉ số.
+
+### Bài liên quan (cùng tag)
+
+- [1508. Range Sum of Sorted Subarray Sums](#p1508) (Array, Binary Search, Prefix Sum, Sorting)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Prefix Sum, Sorting)
+- [1889. Minimum Space Wasted From Packaging](#p1889) (Array, Binary Search, Prefix Sum, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Prefix Sum, Sorting)
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Prefix Sum, Sorting)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Prefix Sum, Sorting)
+
+---
+
+## <a id="p2616"></a>2616. Minimize the Maximum Difference of Pairs
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-the-maximum-difference-of-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/2616-minimize-the-maximum-difference-of-pairs/)
+
+### Bài toán hỏi gì
+
+Chọn ra `p` cặp chỉ số rời nhau (mỗi chỉ số dùng tối đa một lần) sao cho **độ chênh lớn nhất** trong các cặp là nhỏ nhất có thể, rồi trả về giá trị nhỏ nhất đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách ghép cặp, số cách bùng nổ theo cấp giai thừa. Ngay cả quy hoạch động trên bitmask cũng không chịu nổi n tới 10^5.
+- **Câu hỏi đảo chiều:** thay vì hỏi "đáp án nhỏ nhất là bao nhiêu?", hãy hỏi "với ngưỡng `d` cho trước, có ghép được `p` cặp mà mọi cặp chênh không quá `d` không?". Câu trả lời có tính **đơn điệu**: nếu `d` được thì mọi `d' > d` cũng được. Đó là tín hiệu của **tìm kiếm nhị phân trên đáp án**.
+- **Kiểm tra một ngưỡng thế nào?** Sắp xếp mảng. Một cặp tốt luôn có thể thay bằng hai phần tử **kề nhau** trong mảng đã sắp (cặp kề luôn chênh ít hơn hoặc bằng). Đi từ trái sang, gặp `a[i] - a[i-1] <= d` thì ghép ngay rồi nhảy hai bước.
+- **Vì sao tham lam ghép sớm là đúng?** Phần tử `a[i-1]` chỉ còn có thể ghép với `a[i]` (bên trái đã xử lý xong). Nếu bỏ qua cặp này để dành `a[i]` cho `a[i+1]`, ta cũng chỉ được một cặp, không lợi hơn. Vậy ghép sớm không bao giờ làm số cặp giảm.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tính chất "phần tử gần nhau nhất nằm kề nhau" sau khi sắp.
+- Tìm kiếm nhị phân cơ bản [704. Binary Search](#p0704) và dạng tìm biên trái.
+- Lập luận tham lam bằng phép hoán đổi (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [10, 1, 2, 7, 1, 3]`, `p = 2`. Sau khi sắp: `[1, 1, 2, 3, 7, 10]`.
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = 10 - 1 = 9"] --> M1["mid = 4: ghép (1,1), (2,3)<br/>2 cặp ≥ p → hi = 4"]
+    M1 --> M2["mid = 2: ghép (1,1), (2,3)<br/>2 cặp → hi = 2"]
+    M2 --> M3["mid = 1: ghép (1,1), (2,3)<br/>2 cặp → hi = 1"]
+    M3 --> M4["mid = 0: chỉ ghép (1,1)<br/>1 cặp < p → lo = 1"]
+    M4 --> R(["lo = hi = 1: trả về 1"])
+```
+
+Bên trong mỗi lần kiểm tra, con trỏ quét tham lam như sau:
+
+```mermaid
+flowchart LR
+    I["i = 1"] --> Q{"a[i] - a[i-1] <= d?"}
+    Q -- "Có" --> T["đếm += 1<br/>i += 2"]
+    Q -- "Không" --> K["i += 1"]
+    T --> C{"i < n?"}
+    K --> C
+    C -- "Có" --> Q
+    C -- "Không" --> R(["so sánh đếm với p"])
+```
+
+### Các bước giải
+
+1. Sắp xếp `nums`.
+2. Đặt `lo = 0`, `hi = max - min`.
+3. Khi `lo < hi`: lấy `mid`, đếm số cặp tham lam với ngưỡng `mid`.
+4. Nếu đếm được ít nhất `p` cặp thì `hi = mid`, ngược lại `lo = mid + 1`.
+5. Trả về `lo` (với `p = 0` đáp án tự nhiên là 0).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) để sắp xếp, cộng O(n log V) cho tìm nhị phân, V là khoảng giá trị.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp (hoặc O(1) nếu sắp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Dạng "**cực tiểu hoá giá trị lớn nhất**" (minimize the maximum) gần như luôn gợi ý tìm nhị phân trên đáp án kèm một hàm kiểm tra tham lam.
+- Sau khi sắp xếp, ghép cặp tối ưu thường chỉ cần xét phần tử kề nhau.
+- Viết hàm kiểm tra trả về **số lượng** (bao nhiêu cặp) thay vì chỉ đúng/sai giúp dễ suy luận tính đơn điệu.
+- Cẩn thận trường hợp `p = 0` và mảng một phần tử: khoảng tìm kiếm là `[0, 0]`.
+
+### Bài nâng cao gợi ý
+
+- [410. Split Array Largest Sum](#p0410): cùng khuôn "cực tiểu hoá giá trị lớn nhất" bằng tìm nhị phân trên đáp án.
+- [875. Koko Eating Bananas](#p0875): tìm nhị phân trên tốc độ với hàm kiểm tra đơn điệu.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): hàm kiểm tra tham lam theo thứ tự, rất giống bài này.
+- [2560. House Robber IV](#p2560): tìm nhị phân trên đáp án kết hợp tham lam "không lấy hai phần tử kề nhau".
+
+### Bài liên quan (cùng tag)
+
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming, Sorting)
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Dynamic Programming, Greedy)
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Dynamic Programming, Greedy, Sorting)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy, Sorting)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
+
+---
+
+## <a id="p2790"></a>2790. Maximum Number of Groups With Increasing Length
+
+**Độ khó:** Khó · **Tag:** Array, Math, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-groups-with-increasing-length/) · [Lời giải 4 ngôn ngữ](../../hard/2790-maximum-number-of-groups-with-increasing-length/)
+
+### Bài toán hỏi gì
+
+Số `i` được dùng trong tối đa `usageLimits[i]` nhóm. Mỗi nhóm gồm các số khác nhau, và mỗi nhóm phải **lớn hơn hẳn** nhóm trước về số phần tử. Tìm số nhóm nhiều nhất có thể tạo.
+
+### Cách nghĩ
+
+- **Đơn giản hóa kích thước:** nếu tạo được `k` nhóm thì cũng tạo được `k` nhóm với kích thước đúng `1, 2, ..., k` (bớt phần tử khỏi nhóm không phá ràng buộc nào). Vậy câu hỏi là: với `k` nào thì "cầu thang" `1, 2, ..., k` lấp được? Tổng số ô cần là `k(k+1)/2`.
+- **Hình dung:** mỗi nhóm là một cột cao `1..k`; số `i` đóng góp tối đa `usageLimits[i]` ô, không bao giờ hai ô trong cùng một cột.
+- **Cách 1, tìm kiếm nhị phân:** `k` khả thi thì `k - 1` cũng khả thi (tính đơn điệu), nên có thể tìm nhị phân trên `k` với một hàm kiểm tra. Đúng, nhưng cần viết hàm kiểm tra cẩn thận.
+- **Cách 2, tham lam gọn hơn:** sắp các giới hạn tăng dần, cộng dồn vào `total`. Mỗi khi `total` chạm số tam giác kế tiếp `(k+1)(k+2)/2`, mở thêm nhóm thứ `k + 1`.
+- **Vì sao tham lam đúng (trực giác):**
+  - Mỗi số mới mở tối đa một nhóm, nên `k` không vượt quá số lượng số đã xét: không cột nào cần hai ô của cùng một số.
+  - Phần dư chuyển tiếp được: số có giới hạn lớn đến sau có thể đổ phần dư vào các cột cao mà các số nhỏ không với tới. Vì đã sắp tăng dần, chỉ **tổng cộng dồn** là quan trọng.
+- Lời giải trong repo được đối chiếu với một vét cạn bằng luồng cực đại (max-flow) trên nhiều bộ dữ liệu ngẫu nhiên nhỏ.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tổng tiền tố.
+- Số tam giác `1 + 2 + ... + k = k(k+1)/2`.
+- Tư duy tham lam và tìm kiếm nhị phân trên đáp án.
+- Tràn số: tổng tới khoảng 10^14, dùng `long` trong C#.
+
+### Ý tưởng và sơ đồ
+
+Một bước của vòng lặp tham lam:
+
+```mermaid
+flowchart TD
+    A["Lấy u kế tiếp (đã sắp tăng)"] --> B["total = total + u"]
+    B --> Q{"total ≥ (k+1)(k+2)/2 ?"}
+    Q -- "Có" --> C["k = k + 1<br/>(mở nhóm mới)"]
+    Q -- "Không" --> D["Giữ k, phần dư để dành"]
+    C --> N["Sang u tiếp theo"]
+    D --> N
+```
+
+Lần theo `usageLimits = [1, 2, 5]`:
+
+```mermaid
+flowchart LR
+    S["total = 0, k = 0"] --> A["u = 1: total = 1 ≥ 1<br/>k = 1"]
+    A --> B["u = 2: total = 3 ≥ 3<br/>k = 2"]
+    B --> C["u = 5: total = 8 ≥ 6<br/>k = 3"]
+    C --> R(["3 nhóm: {2}, {1,2}, {0,1,2}"])
+```
+
+Với `[2, 1, 2]` (sắp thành `[1, 2, 2]`): `total` đi 1, 3, 5; lần cuối cần 6 nên chỉ được `k = 2`.
+
+### Các bước giải
+
+1. Sắp `usageLimits` tăng dần.
+2. `total = 0`, `k = 0`.
+3. Với mỗi `u`: `total += u`; nếu `total ≥ (k+1)(k+2)/2` thì tăng `k`.
+4. Trả về `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp (O(1) nếu sắp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- **Chuẩn hóa đáp án:** nếu có đáp án tốt thì có đáp án ở dạng đơn giản nhất (kích thước `1..k`); bước này thu hẹp không gian tìm kiếm rất nhiều.
+- So **tổng tiền tố của dãy đã sắp** với **số tam giác** là mẫu hay gặp trong các bài "phân phối tài nguyên thành bậc thang".
+- Khi tham lam khó chứng minh, hãy viết một vét cạn nhỏ (ở đây là max-flow) để đối chiếu.
+- Luôn kiểm tra kiểu số: `k(k+1)/2` và tổng các giới hạn đều vượt `int`.
+
+### Bài nâng cao gợi ý
+
+- [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358): bản dễ hơn, cũng là cầu thang kích thước tăng dần và số tam giác.
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838): sắp xếp và tổng tiền tố để kiểm tra khả thi.
+- [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576): tham lam sau khi sắp, kèm tìm kiếm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Math, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Math, Sorting)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)
+- [910. Smallest Range II](05-toan-va-bit.md#p0910) (Array, Greedy, Math, Sorting)

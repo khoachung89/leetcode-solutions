@@ -100,6 +100,14 @@ flowchart TD
 | 2516 | [Take K of Each Character From Left and Right](#p2516) | Trung bình | Complement: longest middle window to leave untaken |
 | 2537 | [Count the Number of Good Subarrays](#p2537) | Trung bình | Sliding window counting equal pairs |
 | 2555 | [Maximize Win From Two Segments](#p2555) | Trung bình | Sliding window + prefix best |
+| 2653 | [Sliding Subarray Beauty](#p2653) | Trung bình | Sliding window with a counting array over the small value range |
+| 2730 | [Find the Longest Semi-Repetitive Substring](#p2730) | Trung bình | Sliding window allowing one equal adjacent pair |
+| 2747 | [Count Zero Request Servers](#p2747) | Trung bình | Offline queries with a sliding time window |
+| 2760 | [Longest Even Odd Subarray With Threshold](#p2760) | Dễ | One pass tracking the valid run ending here |
+| 2762 | [Continuous Subarrays](#p2762) | Trung bình | Sliding window with monotonic max and min deques |
+| 2779 | [Maximum Beauty of an Array After Applying Operation](#p2779) | Trung bình | Sort and sliding window of width 2k |
+| 2781 | [Length of the Longest Valid Substring](#p2781) | Khó | Sliding window with a hash set of short suffixes |
+| 2799 | [Count Complete Subarrays in an Array](#p2799) | Trung bình | Sliding window counting valid start positions |
 
 ---
 
@@ -639,7 +647,7 @@ flowchart TD
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
-- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
+- [2762. Continuous Subarrays](#p2762) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 
 ---
 
@@ -2895,18 +2903,18 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [239. Sliding Window Maximum](#p0239): bài gốc của hàng đợi đơn điệu với cửa sổ cố định.
-- [2762. Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/): cùng điều kiện max − min ≤ 2 nhưng đếm số đoạn thay vì tìm đoạn dài nhất.
+- [2762. Continuous Subarrays](#p2762): cùng điều kiện max − min ≤ 2 nhưng đếm số đoạn thay vì tìm đoạn dài nhất.
 - [862. Shortest Subarray with Sum at Least K](#p0862): hàng đợi đơn điệu trên tổng tiền tố, khi có số âm.
 - [1696. Jump Game VI](07-ngan-xep.md#p1696): hàng đợi đơn điệu tăng tốc quy hoạch động.
 
 ### Bài liên quan (cùng tag)
 
+- [2762. Continuous Subarrays](#p2762) (Array, Heap (Priority Queue), Monotonic Queue, Ordered Set, Queue, Sliding Window)
 - [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
-- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 
 ---
 
@@ -3153,7 +3161,7 @@ flowchart LR
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
-- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
+- [2762. Continuous Subarrays](#p2762) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 
 ---
 
@@ -5104,7 +5112,7 @@ flowchart LR
 
 - [795. Number of Subarrays with Bounded Maximum](02-hai-con-tro.md#p0795): đếm mảng con có max trong một khoảng, cùng kỹ thuật chỉ số gần nhất.
 - [992. Subarrays with K Different Integers](#p0992): đếm mảng con "đúng bằng" bằng hiệu của hai lần đếm "nhiều nhất".
-- [2762. Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/): min và max thay đổi theo cửa sổ, cần hàng đợi đơn điệu thật sự.
+- [2762. Continuous Subarrays](#p2762): min và max thay đổi theo cửa sổ, cần hàng đợi đơn điệu thật sự.
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438): cửa sổ trượt với hai hàng đợi đơn điệu.
 
 ### Bài liên quan (cùng tag)
@@ -5353,7 +5361,7 @@ flowchart LR
 
 - [2962. Count Subarrays Where Max Element Appears at Least K Times](https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/): cùng mẫu "ít nhất K" với cửa sổ trượt.
 - [1358. Number of Substrings Containing All Three Characters](#p1358): cộng `n - right` khi cửa sổ thỏa điều kiện.
-- [2799. Count Complete Subarrays in an Array](https://leetcode.com/problems/count-complete-subarrays-in-an-array/): đếm mảng con theo số giá trị phân biệt bằng cửa sổ.
+- [2799. Count Complete Subarrays in an Array](#p2799): đếm mảng con theo số giá trị phân biệt bằng cửa sổ.
 - [992. Subarrays with K Different Integers](#p0992): "đúng K" = "nhiều nhất K" trừ "nhiều nhất K - 1".
 
 ### Bài liên quan (cùng tag)
@@ -5446,3 +5454,656 @@ flowchart LR
 - [718. Maximum Length of Repeated Subarray](#p0718) (Array, Binary Search, Sliding Window)
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Sliding Window)
 - [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Sliding Window)
+
+---
+
+## <a id="p2653"></a>2653. Sliding Subarray Beauty
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-subarray-beauty/) · [Lời giải 4 ngôn ngữ](../../medium/2653-sliding-subarray-beauty/)
+
+### Bài toán hỏi gì
+
+Với mỗi đoạn con liên tiếp dài `k`, tính "độ đẹp": nếu phần tử nhỏ thứ `x` của đoạn là số âm thì độ đẹp bằng nó, còn không thì bằng 0. Trả về độ đẹp của mọi đoạn theo thứ tự.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cửa sổ, sắp xếp rồi lấy phần tử thứ `x`: O(n · k log k), quá chậm khi `n`, `k` tới 10^5.
+- **Cửa sổ trượt** gợi ý cấu trúc dữ liệu cập nhật được: thêm một phần tử, bỏ một phần tử, và hỏi "phần tử nhỏ thứ `x`". Cấu trúc tổng quát (hai heap, cây cân bằng) làm được nhưng phức tạp.
+- **Quan sát then chốt:** giá trị chỉ nằm trong `[-50, 50]`, và **chỉ số âm** mới có thể là độ đẹp. Vậy chỉ cần một mảng đếm 50 ô cho các giá trị `-50..-1`.
+- **Tìm phần tử nhỏ thứ `x`:** đi từ -50 lên, cộng dồn số đếm; ô đầu tiên làm tổng đạt `x` chính là đáp án. Nếu đi hết 50 ô mà tổng vẫn nhỏ hơn `x`, cửa sổ có ít hơn `x` số âm, nên phần tử thứ `x` không âm và độ đẹp là 0.
+- Mỗi cửa sổ tốn 50 bước, một hằng số, nên tổng gần như tuyến tính.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật cửa sổ trượt kích thước cố định.
+- Sắp xếp đếm (counting sort) và tìm phần tử thứ `k` trên mảng đếm.
+- Dịch chỉ số: giá trị `v` lưu ở ô `v + 50`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, -1, -3, -2, 3]`, `k = 3`, `x = 2`:
+
+```mermaid
+flowchart LR
+    W1["[1, -1, -3]<br/>âm: -3, -1<br/>thứ 2 = -1"] --> W2["[-1, -3, -2]<br/>âm: -3, -2, -1<br/>thứ 2 = -2"]
+    W2 --> W3["[-3, -2, 3]<br/>âm: -3, -2<br/>thứ 2 = -2"]
+    W3 --> R(["[-1, -2, -2]"])
+```
+
+Mỗi bước trượt:
+
+```mermaid
+flowchart TD
+    A["Thêm nums[i]:<br/>nếu âm thì cnt[v + 50] += 1"] --> B["Nếu i >= k: bỏ nums[i - k]<br/>nếu âm thì cnt -= 1"]
+    B --> C{"i >= k - 1?"}
+    C -- "Có" --> D["Quét cnt từ -50 lên,<br/>cộng dồn tới khi đạt x"]
+    D --> E{"Đạt x?"}
+    E -- "Có, ở ô b" --> F["độ đẹp = b - 50"]
+    E -- "Không" --> G["độ đẹp = 0"]
+    C -- "Không" --> A
+```
+
+### Các bước giải
+
+1. Tạo mảng đếm `cnt` 50 ô.
+2. Với mỗi chỉ số `i`: thêm `nums[i]` nếu âm; nếu `i >= k`, bỏ `nums[i - k]` nếu âm.
+3. Khi cửa sổ đủ `k` phần tử (`i >= k - 1`), quét `cnt` với tổng dồn để tìm phần tử âm nhỏ thứ `x`, mặc định 0.
+4. Ghi độ đẹp vào kết quả và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 50) = O(n · R), R là số giá trị âm có thể có.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi miền giá trị **rất nhỏ**, mảng đếm thay thế được heap hay cây cân bằng, vừa nhanh vừa dễ viết.
+- Đọc kỹ đề để thu hẹp thêm: ở đây chỉ số âm mới quan trọng, nên mảng đếm chỉ cần nửa miền giá trị.
+- Cửa sổ trượt cố định: thêm phần tử mới **và** bỏ phần tử `i - k` trong cùng một bước, rồi chỉ ghi kết quả khi cửa sổ đã đủ dài.
+- Với miền giá trị lớn, cùng bài toán cần cây Fenwick trên giá trị đã nén hoặc hai heap.
+
+### Bài nâng cao gợi ý
+
+- [239. Sliding Window Maximum](#p0239): truy vấn cực trị trên cửa sổ trượt bằng hàng đợi đơn điệu.
+- [480. Sliding Window Median](#p0480): truy vấn thứ tự trên cửa sổ trượt khi miền giá trị lớn, cần hai heap.
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): nền tảng kỹ thuật hai heap cho truy vấn thứ tự.
+- [2090. K Radius Subarray Averages](#p2090): luyện cửa sổ trượt kích thước cố định.
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
+- [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p2730"></a>2730. Find the Longest Semi-Repetitive Substring
+
+**Độ khó:** Trung bình · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-semi-repetitive-substring/) · [Lời giải 4 ngôn ngữ](../../medium/2730-find-the-longest-semi-repetitive-substring/)
+
+### Bài toán hỏi gì
+
+Một chuỗi chữ số được gọi là "bán lặp" nếu trong nó có nhiều nhất **một** chỗ hai ký tự kề nhau giống nhau. Tìm độ dài chuỗi con liên tiếp dài nhất của `s` có tính chất này.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp đầu–cuối rồi đếm số cặp kề bằng nhau bên trong, mất O(n³), hoặc O(n²) nếu đếm cộng dồn. Với chuỗi ngắn thì được, nhưng ta muốn hiểu cấu trúc bài.
+- **Câu hỏi then chốt:** điều kiện "hợp lệ" phụ thuộc vào cái gì? Chỉ phụ thuộc vào **số chỗ kề bằng nhau** nằm trong đoạn. Thu hẹp một đoạn hợp lệ thì số chỗ đó chỉ giảm, nên đoạn con của đoạn hợp lệ vẫn hợp lệ.
+- Tính chất "co lại thì vẫn hợp lệ" chính là dấu hiệu của **cửa sổ trượt**: mở rộng mép phải từng bước, khi cửa sổ vượt quá giới hạn (từ hai chỗ kề bằng nhau trở lên) thì đẩy mép trái cho tới khi hợp lệ trở lại.
+- Mỗi cặp kề `(i, i+1)` chỉ cần được đếm khi mép phải đi qua `i+1`, và bỏ đếm khi mép trái vượt qua `i`. Vì thế cập nhật mỗi bước là O(1).
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với điều kiện "tối đa k lỗi", như [3. Longest Substring Without Repeating Characters](#p0003) hay [1004. Max Consecutive Ones III](#p1004).
+- Duyệt chuỗi theo chỉ số và so sánh hai ký tự liền nhau.
+
+### Ý tưởng và sơ đồ
+
+Gọi `pairs` là số chỗ `s[i] == s[i+1]` nằm trọn trong cửa sổ `[left, right]`. Ví dụ `s = "52233"`:
+
+```mermaid
+flowchart LR
+    A["right = 1: '52'<br/>pairs = 0, dài 2"] --> B["right = 2: '522'<br/>pairs = 1, dài 3"]
+    B --> C["right = 3: '5223'<br/>pairs = 1, dài 4"]
+    C --> D["right = 4: '52233'<br/>pairs = 2, quá giới hạn"]
+    D --> E["Đẩy left qua '5', qua '2'<br/>bỏ cặp '22': pairs = 1"]
+    E --> F(["Cửa sổ '233', đáp án tốt nhất 4"])
+```
+
+Vòng lặp chính cho mỗi bước của mép phải:
+
+```mermaid
+flowchart TD
+    R["Tăng right"] --> Q1{"s[right] == s[right-1]?"}
+    Q1 -- "Có" --> P["pairs += 1"] --> Q2
+    Q1 -- "Không" --> Q2{"pairs > 1?"}
+    Q2 -- "Có" --> L["Nếu s[left] == s[left+1] thì pairs -= 1<br/>left += 1"] --> Q2
+    Q2 -- "Không" --> U["best = max(best, right - left + 1)"] --> R
+```
+
+### Các bước giải
+
+1. Khởi tạo `left = 0`, `pairs = 0`, `best = 1` (một ký tự luôn hợp lệ).
+2. Với mỗi `right` từ 1: nếu `s[right] == s[right-1]` thì tăng `pairs`.
+3. Trong khi `pairs > 1`: nếu `s[left] == s[left+1]` thì giảm `pairs`; tăng `left`.
+4. Cập nhật `best` bằng độ dài cửa sổ hiện tại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi mép chỉ tiến về phía trước tối đa n bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu "cửa sổ dài nhất có tối đa k vi phạm": đếm vi phạm khi mở rộng, trả lại khi thu hẹp.
+- Ở đây "vi phạm" gắn với **cặp** phần tử kề nhau chứ không phải một phần tử, nên khi bỏ mép trái phải kiểm tra cặp `(left, left+1)`.
+- Một cách khác cùng O(n): nhớ vị trí của cặp kề bằng nhau gần nhất và nhảy `left` thẳng tới đó, tránh vòng `while`.
+
+### Bài nâng cao gợi ý
+
+- [1004. Max Consecutive Ones III](#p1004): cùng khung "tối đa k lỗi" với mảng nhị phân.
+- [424. Longest Repeating Character Replacement](#p0424): điều kiện hợp lệ phức tạp hơn, dựa trên tần suất ký tự nhiều nhất.
+- [1493. Longest Subarray of 1's After Deleting One Element](#p1493): cửa sổ cho phép đúng một số 0.
+- [2024. Maximize the Confusion of an Exam](#p2024): chạy cửa sổ "tối đa k lỗi" hai lần cho hai loại ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Sliding Window, String)
+
+---
+
+## <a id="p2747"></a>2747. Count Zero Request Servers
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-zero-request-servers/) · [Lời giải 4 ngôn ngữ](../../medium/2747-count-zero-request-servers/)
+
+### Bài toán hỏi gì
+
+Có `n` máy chủ và một danh sách nhật ký, mỗi dòng ghi một máy chủ nhận yêu cầu vào một thời điểm. Với mỗi truy vấn thời điểm `q`, đếm số máy chủ **không nhận yêu cầu nào** trong đoạn thời gian `[q - x, q]` (tính cả hai đầu).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, duyệt toàn bộ nhật ký và đánh dấu máy chủ nào có yêu cầu trong khoảng. Mất O(Q · L), với Q và L tới 10^5 là quá chậm.
+- **Quan sát:** mọi khoảng đều có cùng độ dài `x`. Nếu xử lý các truy vấn theo thứ tự thời gian tăng dần, cửa sổ `[q - x, q]` chỉ **trượt sang phải**: cả đầu trái lẫn đầu phải đều không lùi.
+- Thứ tự trả lời không quan trọng vì ta có thể lưu đáp án theo chỉ số gốc. Đây là kỹ thuật **xử lý truy vấn ngoại tuyến (offline)**: sắp xếp truy vấn để biến bài toán thành cửa sổ trượt.
+- Trong cửa sổ, cần biết "bao nhiêu máy chủ có ít nhất một yêu cầu". Giữ mảng đếm số yêu cầu của từng máy chủ và một biến `active`: tăng khi một số đếm đi từ 0 lên 1, giảm khi đi từ 1 về 0. Đáp án là `n - active`.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với hai con trỏ, như [3. Longest Substring Without Repeating Characters](#p0003).
+- Sắp xếp chỉ số theo giá trị (sắp truy vấn mà vẫn nhớ vị trí gốc).
+- Đếm phần tử phân biệt trong cửa sổ bằng mảng đếm.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 3`, nhật ký đã sắp theo thời gian `[(1,3), (1,5), (2,6)]`, `x = 5`, truy vấn `10` và `11`:
+
+```mermaid
+flowchart LR
+    Q1["q = 10, cửa sổ [5, 10]<br/>thêm (1,3), (1,5), (2,6)<br/>bỏ (1,3) vì 3 < 5"] --> R1["Đếm: máy 1 → 1, máy 2 → 1<br/>active = 2, đáp án 3 - 2 = 1"]
+    R1 --> Q2["q = 11, cửa sổ [6, 11]<br/>bỏ (1,5) vì 5 < 6"]
+    Q2 --> R2(["máy 1 → 0, active = 1<br/>đáp án 3 - 1 = 2"])
+```
+
+```mermaid
+flowchart TD
+    A["Lấy truy vấn q tiếp theo<br/>(theo thứ tự tăng dần)"] --> B["Con trỏ phải: thêm mọi log có time ≤ q<br/>cnt 0 → 1 thì active++"]
+    B --> C["Con trỏ trái: bỏ mọi log có time < q - x<br/>cnt 1 → 0 thì active--"]
+    C --> D["ans[chỉ số gốc] = n - active"]
+    D --> A
+```
+
+### Các bước giải
+
+1. Sắp nhật ký theo thời gian; sắp danh sách chỉ số truy vấn theo giá trị truy vấn.
+2. Khởi tạo `cnt` (theo máy chủ), `active = 0`, hai con trỏ `lo = hi = 0`.
+3. Với mỗi truy vấn theo thứ tự: đẩy `hi` qua các log có thời gian `≤ q`; đẩy `lo` qua các log có thời gian `< q - x`; cập nhật `cnt` và `active`.
+4. Ghi `n - active` vào vị trí gốc của truy vấn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L log L + Q log Q + n): sắp xếp là chính, mỗi log vào và ra cửa sổ đúng một lần.
+- **Bộ nhớ:** O(n + L + Q).
+
+### Sau bài này bạn nên biết
+
+- Khi các truy vấn độc lập và hỏi về khoảng có cùng độ dài, **sắp truy vấn** thường biến bài toán thành cửa sổ trượt.
+- Mẹo "đếm phân biệt": chỉ thay đổi `active` khi số đếm đi qua mốc 0.
+- Đừng nhầm biên: khoảng là đóng `[q - x, q]`, nên bỏ log khi `time < q - x` và thêm log khi `time ≤ q`.
+- Phải sắp **bản sao** chỉ số để trả đáp án đúng thứ tự gốc.
+
+### Bài nâng cao gợi ý
+
+- [1851. Minimum Interval to Include Each Query](17-sap-xep-heap-chia-de-tri.md#p1851): truy vấn ngoại tuyến kết hợp hàng đợi ưu tiên.
+- [2070. Most Beautiful Item for Each Query](08-tim-kiem-nhi-phan.md#p2070): sắp cả truy vấn lẫn dữ liệu rồi quét một lượt.
+- [992. Subarrays with K Different Integers](#p0992): đếm số giá trị phân biệt trong cửa sổ trượt, khó hơn một bậc.
+
+### Bài liên quan (cùng tag)
+
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window, Sorting)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
+- [217. Contains Duplicate](01-mang-va-bang-bam.md#p0217) (Array, Hash Table, Sorting)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p2760"></a>2760. Longest Even Odd Subarray With Threshold
+
+**Độ khó:** Dễ · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-even-odd-subarray-with-threshold/) · [Lời giải 4 ngôn ngữ](../../easy/2760-longest-even-odd-subarray-with-threshold/)
+
+### Bài toán hỏi gì
+
+Tìm đoạn con liên tiếp dài nhất thỏa ba điều kiện: phần tử đầu là số chẵn, hai phần tử kề nhau luôn khác tính chẵn lẻ, và không phần tử nào vượt quá `threshold`. Trả về độ dài đoạn đó (0 nếu không có).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi điểm đầu chẵn, kéo dài sang phải đến khi vi phạm. Mất O(n²) trong trường hợp xấu; với n ≤ 100 vẫn qua, nhưng có cách một lượt gọn hơn.
+- **Câu hỏi then chốt:** nếu biết đoạn hợp lệ dài nhất **kết thúc tại** `i - 1`, có suy ra được đoạn dài nhất kết thúc tại `i` không? Có, vì điều kiện chỉ ràng buộc **cặp kề nhau** và **từng phần tử riêng lẻ**.
+- Gọi `cur` là độ dài đoạn hợp lệ dài nhất kết thúc tại vị trí hiện tại. Với phần tử `x`:
+  - `x > threshold`: không đoạn nào chứa `x` hợp lệ, `cur = 0`.
+  - `cur > 0` và `x` khác tính chẵn lẻ với phần tử trước: nối dài, `cur + 1`.
+  - Ngược lại, `x` chỉ có thể **mở đầu** một đoạn mới, và điều đó cần `x` chẵn: `cur = 1`, nếu lẻ thì `cur = 0`.
+- Đây là dạng "cửa sổ trượt" đơn giản nhất: đầu trái chỉ nhảy tới, không bao giờ lùi, và ta chỉ cần lưu độ dài.
+
+### Kiến thức cần có trước
+
+- Tính chẵn lẻ bằng `x % 2`.
+- Mẫu "đoạn dài nhất kết thúc tại i", như trong [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (thuật toán Kadane).
+- Cửa sổ trượt cơ bản.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 2, 5, 4]`, `threshold = 5`:
+
+```mermaid
+flowchart LR
+    A["x = 3, lẻ<br/>không mở đầu được<br/>cur = 0"] --> B["x = 2, chẵn<br/>mở đầu<br/>cur = 1"]
+    B --> C["x = 5, đổi chẵn lẻ<br/>cur = 2"]
+    C --> D["x = 4, đổi chẵn lẻ<br/>cur = 3"]
+    D --> R(["best = 3"])
+```
+
+```mermaid
+flowchart TD
+    X["Phần tử x tại i"] --> T{"x > threshold?"}
+    T -- "Có" --> Z["cur = 0"]
+    T -- "Không" --> E{"cur > 0 và x khác<br/>chẵn lẻ với nums[i-1]?"}
+    E -- "Có" --> I["cur = cur + 1"]
+    E -- "Không" --> S{"x chẵn?"}
+    S -- "Có" --> O["cur = 1"]
+    S -- "Không" --> Z
+    Z --> B["best = max(best, cur)"]
+    I --> B
+    O --> B
+```
+
+Lưu ý trường hợp hai số chẵn liền nhau như `[2, 4, 5]`: tại `4`, không nối được, nhưng `4` chẵn nên mở đoạn mới, sau đó `5` nối thành độ dài 2.
+
+### Các bước giải
+
+1. Khởi tạo `best = cur = 0`.
+2. Duyệt từng phần tử, cập nhật `cur` theo ba trường hợp ở trên.
+3. Cập nhật `best = max(best, cur)` sau mỗi phần tử.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi mọi điều kiện của đoạn con chỉ là điều kiện **cục bộ** (từng phần tử, từng cặp kề nhau), đoạn dài nhất kết thúc tại `i` suy ra trực tiếp từ đoạn kết thúc tại `i - 1`.
+- Khi không nối được, đừng vội đặt `cur = 0`: phần tử hiện tại có thể tự mở đầu đoạn mới.
+- Điều kiện "phần tử đầu phải chẵn" chỉ áp dụng lúc mở đầu, không áp dụng lúc nối dài.
+
+### Bài nâng cao gợi ý
+
+- [2765. Longest Alternating Subarray](01-mang-va-bang-bam.md#p2765): cùng kiểu đoạn "luân phiên", nhưng luân phiên về hiệu +1, -1.
+- [978. Longest Turbulent Subarray](#p0978): đoạn có dấu so sánh đổi chiều liên tục, cùng mẫu "nối dài hoặc mở mới".
+- [674. Longest Continuous Increasing Subsequence](12-ma-tran-khoang-mo-phong.md#p0674): dạng đơn giản nhất của mẫu này.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Sliding Window)
+- [220. Contains Duplicate III](#p0220) (Array, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Sliding Window)
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Sliding Window)
+
+---
+
+## <a id="p2762"></a>2762. Continuous Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/continuous-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2762-continuous-subarrays/)
+
+### Bài toán hỏi gì
+
+Đếm số đoạn con liên tiếp mà trong đó hai phần tử bất kỳ chênh nhau không quá 2, tức là **max - min ≤ 2**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi điểm đầu, kéo dài sang phải và cập nhật max, min cho đến khi vi phạm. Trường hợp xấu (mọi phần tử gần bằng nhau) mất O(n²), với n tới 10^5 là quá chậm.
+- **Quan sát 1, tính đơn điệu:** nếu một đoạn hợp lệ thì mọi đoạn con của nó cũng hợp lệ (bỏ bớt phần tử không làm max tăng hay min giảm). Do đó với mỗi đầu phải `right`, có một đầu trái nhỏ nhất `left` sao cho `[left, right]` hợp lệ, và `left` **không bao giờ lùi** khi `right` tăng. Đây là dấu hiệu của **cửa sổ trượt**.
+- **Quan sát 2, cách đếm:** khi đã có `left` cho `right`, mọi điểm đầu trong `[left, right]` đều cho một đoạn hợp lệ kết thúc tại `right`. Cộng `right - left + 1` vào đáp án.
+- **Vấn đề còn lại:** biết max và min của cửa sổ trong O(1) khi cửa sổ cứ thêm bên phải, bớt bên trái. Dùng **hai hàng đợi đơn điệu**: một hàng giữ chỉ số với giá trị giảm dần (đầu hàng là max), một hàng giữ giá trị tăng dần (đầu hàng là min). Phần tử bị "đè" bởi phần tử mới tốt hơn sẽ không bao giờ là max/min nữa, nên bỏ đi.
+- Cách khác là dùng cây cân bằng hay bảng đếm (vì cửa sổ chỉ chứa tối đa 3 giá trị khác nhau), nhưng hàng đợi đơn điệu là mẫu tổng quát nhất.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt hai con trỏ, như [3. Longest Substring Without Repeating Characters](#p0003).
+- Hàng đợi đơn điệu, như trong [239. Sliding Window Maximum](#p0239).
+- Đếm số đoạn con bằng cách cộng `right - left + 1` cho mỗi đầu phải.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [5, 4, 2, 4]`:
+
+```mermaid
+flowchart LR
+    A["right = 0 (5)<br/>max 5, min 5<br/>left = 0, +1"] --> B["right = 1 (4)<br/>max 5, min 4<br/>left = 0, +2"]
+    B --> C["right = 2 (2)<br/>max 5, min 2: lệch 3<br/>left → 1: max 4, min 2<br/>+2"]
+    C --> D["right = 3 (4)<br/>max 4, min 2<br/>left = 1, +3"]
+    D --> R(["Tổng 8"])
+```
+
+Mỗi vòng lặp duy trì hai hàng đợi như sau:
+
+```mermaid
+flowchart TD
+    X["Thêm right"] --> M1["Hàng max: bỏ cuối khi nums[cuối] ≤ nums[right]<br/>rồi thêm right"]
+    M1 --> M2["Hàng min: bỏ cuối khi nums[cuối] ≥ nums[right]<br/>rồi thêm right"]
+    M2 --> Q{"nums[đầu max] - nums[đầu min] > 2?"}
+    Q -- "Có" --> L["left++<br/>bỏ đầu hàng nào có chỉ số < left"]
+    L --> Q
+    Q -- "Không" --> C["ans += right - left + 1"]
+```
+
+### Các bước giải
+
+1. Khởi tạo hai hàng đợi rỗng, `left = 0`, `ans = 0` (kiểu 64 bit).
+2. Với mỗi `right`: cập nhật hai hàng đợi đơn điệu với chỉ số `right`.
+3. Trong khi max - min của cửa sổ > 2, tăng `left` và loại bỏ các đầu hàng có chỉ số nhỏ hơn `left`.
+4. Cộng `right - left + 1` vào `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n); mỗi chỉ số vào và ra khỏi mỗi hàng đợi tối đa một lần, `left` chỉ tăng.
+- **Bộ nhớ:** O(n) cho hai hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "đóng với phép thu nhỏ" (đoạn hợp lệ thì đoạn con cũng hợp lệ) cho phép dùng cửa sổ trượt để **đếm** mọi đoạn con, không chỉ tìm đoạn dài nhất.
+- Cần max và min của cửa sổ trượt: dùng **hai hàng đợi đơn điệu**.
+- Đáp án có thể tới khoảng n²/2 ≈ 5 · 10^9, vượt 32 bit: dùng `long` trong C#.
+- Trong JS/TS, tránh `Array.shift()` (O(n)); dùng mảng với con trỏ đầu.
+
+### Bài nâng cao gợi ý
+
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438): cùng hai hàng đợi đơn điệu, nhưng tìm đoạn dài nhất với giới hạn tùy ý.
+- [239. Sliding Window Maximum](#p0239): hàng đợi đơn điệu ở dạng cơ bản.
+- [713. Subarray Product Less Than K](#p0713): cùng mẫu đếm `right - left + 1` trên cửa sổ trượt.
+- [2398. Maximum Number of Robots Within Budget](#p2398): cửa sổ trượt kết hợp hàng đợi đơn điệu cho max.
+
+### Bài liên quan (cùng tag)
+
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Ordered Set, Queue, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+
+---
+
+## <a id="p2779"></a>2779. Maximum Beauty of an Array After Applying Operation
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-beauty-of-an-array-after-applying-operation/) · [Lời giải 4 ngôn ngữ](../../medium/2779-maximum-beauty-of-an-array-after-applying-operation/)
+
+### Bài toán hỏi gì
+
+Mỗi phần tử được phép thay, nhiều nhất một lần, bằng bất kỳ giá trị nào cách nó không quá `k`. Sau khi thay, "độ đẹp" là độ dài dãy con dài nhất gồm các giá trị bằng nhau. Tìm độ đẹp lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi giá trị đích `t` và đếm số phần tử với `|x - t| ≤ k`. Giá trị có thể tới 10^5 cộng `k`, nhân với n phần tử là quá chậm.
+- **Đổi thành khoảng:** phần tử `x` có thể biến thành bất kỳ số nào trong đoạn `[x - k, x + k]`. Một nhóm phần tử cùng biến thành một giá trị chung khi và chỉ khi **các đoạn của chúng có điểm chung**.
+- Các đoạn đều dài `2k`, nên có điểm chung khi và chỉ khi `max - min ≤ 2k` trong nhóm. Bài toán trở thành: chọn nhiều phần tử nhất sao cho chênh lệch lớn nhất và nhỏ nhất không quá `2k`.
+- **Dãy con không cần liên tiếp** nên thứ tự ban đầu không quan trọng: **sắp xếp** mảng. Sau khi sắp xếp, nhóm tốt nhất luôn là một **đoạn liên tiếp** (nếu chọn a và c thì chọn luôn mọi b ở giữa cũng không làm hỏng điều kiện).
+- Tìm đoạn liên tiếp dài nhất có `values[right] - values[left] ≤ 2k`: **cửa sổ trượt** hai con trỏ kinh điển.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và lý do sắp xếp hợp lệ khi đề hỏi về dãy con (không phụ thuộc thứ tự).
+- Cửa sổ trượt với điều kiện đơn điệu, như [3. Longest Substring Without Repeating Characters](#p0003).
+- Giao của các khoảng: các khoảng cùng độ dài giao nhau khi tâm cách nhau không quá độ dài đó.
+
+### Ý tưởng và sơ đồ
+
+Từ phần tử sang khoảng, rồi sang cửa sổ:
+
+```mermaid
+flowchart TD
+    A["Phần tử x"] --> B["Khoảng [x-k, x+k]"]
+    B --> C{"Nhóm có điểm chung?"}
+    C --> D["max - min ≤ 2k"]
+    D --> E["Sắp xếp: nhóm là<br/>đoạn liên tiếp"]
+    E --> F(["Cửa sổ trượt dài nhất"])
+```
+
+Ví dụ `nums = [4, 6, 1, 2]`, `k = 2`, sau sắp xếp `[1, 2, 4, 6]`, ngưỡng `2k = 4`:
+
+```mermaid
+flowchart LR
+    W1["right = 1 (2)<br/>cửa sổ [1, 2]<br/>dài 2"] --> W2["right = 2 (4)<br/>4 - 1 = 3 ≤ 4<br/>dài 3"]
+    W2 --> W3["right = 3 (6)<br/>6 - 1 = 5 > 4: left sang 2<br/>6 - 2 = 4: dài 3"]
+    W3 --> R(["Đáp án 3"])
+```
+
+### Các bước giải
+
+1. Sắp xếp một bản sao của mảng.
+2. `left = 0`; với mỗi `right`, trong khi `values[right] - values[left] > 2k` thì tăng `left`.
+3. Cập nhật đáp án bằng `right - left + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp; cửa sổ trượt chỉ O(n) vì mỗi con trỏ đi tới một lần.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (O(log n) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- "Mỗi phần tử thay đổi trong ±k" → nghĩ về **khoảng**, rồi về điều kiện giao nhau.
+- Khi đề hỏi **dãy con** (không cần liên tiếp) và chỉ quan tâm tập giá trị, sắp xếp thường biến nó thành bài **đoạn liên tiếp**.
+- Cửa sổ trượt áp dụng được khi điều kiện đơn điệu: nới rộng cửa sổ chỉ làm chênh lệch lớn hơn.
+
+### Bài nâng cao gợi ý
+
+- [1838. Frequency of the Most Frequent Element](#p1838): sắp xếp rồi cửa sổ trượt, điều kiện là tổng chi phí tăng giá trị.
+- [2009. Minimum Number of Operations to Make Array Continuous](#p2009): sắp xếp, khử trùng rồi cửa sổ theo độ rộng giá trị.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt với ngân sách thay đổi phần tử.
+
+### Bài liên quan (cùng tag)
+
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window, Sorting)
+- [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Sliding Window, Sorting)
+- [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Sliding Window, Sorting)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Sliding Window)
+- [220. Contains Duplicate III](#p0220) (Array, Sliding Window, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+
+---
+
+## <a id="p2781"></a>2781. Length of the Longest Valid Substring
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/length-of-the-longest-valid-substring/) · [Lời giải 4 ngôn ngữ](../../hard/2781-length-of-the-longest-valid-substring/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi và danh sách các "từ cấm". Tìm độ dài chuỗi con liên tiếp dài nhất mà không chứa bất kỳ từ cấm nào bên trong (trả về 0 nếu không có chuỗi con nào hợp lệ).
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi chuỗi con (O(n²) chuỗi) và kiểm tra từng từ cấm bên trong. Với n tới 10^5 thì quá chậm.
+- **Tính đơn điệu:** nếu một chuỗi con hợp lệ thì mọi chuỗi con của nó cũng hợp lệ. Đây là dấu hiệu của **cửa sổ trượt**: giữ `[left, right]` luôn hợp lệ; khi mở rộng `right` mà vi phạm thì đẩy `left` sang phải.
+- **Khi `right` tăng một bước, cái gì mới xuất hiện?** Chỉ những chuỗi con **kết thúc tại `right`**. Mọi chuỗi con khác đã được kiểm tra trước đó.
+- **Quan sát quyết định:** từ cấm dài tối đa 10 ký tự. Vậy chỉ cần kiểm tra tối đa 10 chuỗi con kết thúc tại `right`, mỗi chuỗi tra trong một **tập băm** chứa các từ cấm.
+- **Đẩy `left` tới đâu?** Duyệt điểm bắt đầu `start` từ `right` lùi về trái. Gặp từ cấm đầu tiên (ngắn nhất) tại `start` thì phải có `left = start + 1`. Các từ cấm dài hơn bắt đầu xa hơn về bên trái nên cũng bị loại theo, ta dừng luôn. Và không cần lùi quá `left` hiện tại, vì những điểm đó đã nằm ngoài cửa sổ.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với điều kiện đơn điệu, như [3. Longest Substring Without Repeating Characters](#p0003) và [76. Minimum Window Substring](#p0076).
+- Tập băm của chuỗi; chi phí băm một chuỗi tỉ lệ với độ dài của nó.
+- Tận dụng ràng buộc nhỏ (độ dài từ cấm ≤ 10) để giới hạn công việc mỗi bước.
+
+### Ý tưởng và sơ đồ
+
+Kiểm tra tại mỗi vị trí `right`:
+
+```mermaid
+flowchart TD
+    R["right tăng 1"] --> S["start = right"]
+    S --> Q1{"start ≥ max(left, right-L+1)?"}
+    Q1 -- "Không" --> UP["best = max(best, right-left+1)"]
+    Q1 -- "Có" --> Q2{"word[start..right]<br/>là từ cấm?"}
+    Q2 -- "Có" --> L["left = start + 1"] --> UP
+    Q2 -- "Không" --> DEC["start -= 1"] --> Q1
+```
+
+Ví dụ `word = "cbaaaabc"`, từ cấm `["aaa", "cb"]`:
+
+```mermaid
+flowchart LR
+    A["right = 1: 'cb' cấm<br/>left = 1"] --> B["right = 4: 'aaa' cấm<br/>(start 2) left = 3"]
+    B --> C["right = 5: 'aaa' cấm<br/>(start 3) left = 4"]
+    C --> D["right = 7: cửa sổ<br/>'aabc', dài 4"]
+    D --> E(["Đáp án 4"])
+```
+
+### Các bước giải
+
+1. Đưa các từ cấm vào tập `banned`, ghi lại độ dài lớn nhất `L`.
+2. `left = 0`, `best = 0`. Với mỗi `right`:
+   - Với `start` từ `right` lùi về `max(left, right - L + 1)`: nếu `word[start..right]` thuộc `banned` thì `left = start + 1` và dừng.
+   - `best = max(best, right - left + 1)`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · L²) với L ≤ 10: mỗi vị trí tạo tối đa L chuỗi con, mỗi chuỗi dài tối đa L để băm (cộng chi phí dựng tập băm).
+- **Bộ nhớ:** O(tổng độ dài các từ cấm) cho tập băm.
+
+### Sau bài này bạn nên biết
+
+- "Chuỗi con hợp lệ thì chuỗi con của nó cũng hợp lệ" → cửa sổ trượt.
+- Khi mở rộng cửa sổ, chỉ kiểm tra **phần mới**: những chuỗi con kết thúc tại vị trí vừa thêm.
+- Ràng buộc nhỏ ẩn trong đề (từ dài ≤ 10) thường là chìa khoá độ phức tạp; hãy đọc kỹ giới hạn.
+- Nếu từ cấm dài hơn, có thể thay tập băm bằng **trie của các từ đảo ngược** hoặc Aho-Corasick để tránh băm lại nhiều lần.
+
+### Bài nâng cao gợi ý
+
+- [3. Longest Substring Without Repeating Characters](#p0003): cửa sổ trượt kinh điển, điều kiện "không lặp ký tự".
+- [1032. Stream of Characters](16-cay-tien-to-trie.md#p1032): kiểm tra hậu tố của luồng ký tự với tập từ, dùng trie đảo ngược.
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): cấu trúc dữ liệu để tăng tốc khi từ cấm dài.
+- [76. Minimum Window Substring](#p0076): cửa sổ trượt với điều kiện phức tạp hơn, tìm đoạn ngắn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+
+---
+
+## <a id="p2799"></a>2799. Count Complete Subarrays in an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-complete-subarrays-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/2799-count-complete-subarrays-in-an-array/)
+
+### Bài toán hỏi gì
+
+Gọi một mảng con liên tiếp là "đầy đủ" nếu nó chứa **mọi** giá trị phân biệt có trong cả mảng. Đếm số mảng con đầy đủ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi điểm đầu `i`, kéo dài điểm cuối và đếm số giá trị phân biệt bằng tập hợp, O(n²). Chạy được với n = 1000 của đề, nhưng có cách tốt hơn và tổng quát hơn.
+- **Quan sát đơn điệu:** nếu `nums[i..r]` đã đầy đủ thì mở rộng sang trái (`i' < i`) vẫn đầy đủ, vì chỉ thêm phần tử. Vậy với mỗi điểm cuối `r`, các điểm đầu hợp lệ là một **tiền tố** `0..left-1`.
+- Hơn nữa khi `r` tăng, ranh giới `left` chỉ tiến sang phải, không bao giờ lùi. Hai tính chất này là dấu hiệu của **cửa sổ trượt**.
+- Cách đếm: thêm `nums[r]` vào cửa sổ; **trong khi** cửa sổ `[left, r]` vẫn đủ `total` giá trị phân biệt thì bỏ `nums[left]` và tăng `left`. Khi dừng, mọi điểm đầu `0..left-1` đều cho mảng con đầy đủ kết thúc tại `r`, nên cộng `left` vào đáp án.
+- Mẹo này ("co cửa sổ đến khi vừa hết hợp lệ, rồi cộng `left`") đếm các mảng con **có ít nhất** một điều kiện, một biến thể rất hay gặp.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt hai con trỏ, như [3. Longest Substring Without Repeating Characters](#p0003) hay [76. Minimum Window Substring](#p0076).
+- Bảng băm đếm tần suất trong cửa sổ và biến `have` đếm số giá trị phân biệt.
+
+### Ý tưởng và sơ đồ
+
+Một bước của vòng lặp:
+
+```mermaid
+flowchart TD
+    A["Thêm nums[r] vào cửa sổ"] --> Q{"have == total?"}
+    Q -- "Có" --> D["Bỏ nums[left], left = left + 1"] --> Q
+    Q -- "Không" --> C["Cộng left vào đáp án"]
+    C --> N["r = r + 1"]
+```
+
+Lần theo `nums = [1, 3, 1, 2, 2]`, `total = 3`:
+
+```mermaid
+flowchart LR
+    R0["r = 0: {1}<br/>left = 0, +0"] --> R1["r = 1: {1,3}<br/>left = 0, +0"]
+    R1 --> R2["r = 2: {1,3}<br/>left = 0, +0"]
+    R2 --> R3["r = 3: đủ 3 giá trị<br/>co tới left = 2, +2"]
+    R3 --> R4["r = 4: [1,2,2] thiếu 3<br/>left = 2, +2"]
+    R4 --> T(["Tổng = 4"])
+```
+
+Ở `r = 3`, cửa sổ `[0..3]` và `[1..3]` đều đầy đủ; bỏ thêm `nums[1] = 3` thì mất giá trị 3, nên dừng ở `left = 2`: có 2 điểm đầu hợp lệ.
+
+### Các bước giải
+
+1. `total` = số giá trị phân biệt của cả mảng.
+2. Duy trì bảng đếm của cửa sổ và `have` = số giá trị phân biệt trong cửa sổ.
+3. Với mỗi `r`: thêm `nums[r]`; trong khi `have == total`, bỏ `nums[left]` và tăng `left`; cộng `left` vào đáp án.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra khỏi cửa sổ đúng một lần.
+- **Bộ nhớ:** O(n) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện **đơn điệu** theo việc mở rộng mảng con là chìa khóa để dùng cửa sổ trượt.
+- Hai cách đếm: "cộng `left` sau khi co" (đếm mảng con có ít nhất điều kiện) và "cộng `r - left + 1`" (đếm mảng con có nhiều nhất điều kiện).
+- Một bài "đúng bằng k" thường giải bằng `atMost(k) - atMost(k - 1)`.
+
+### Bài nâng cao gợi ý
+
+- [1358. Number of Substrings Containing All Three Characters](#p1358): y hệt mẫu "chứa đủ mọi loại", trên chuỗi.
+- [992. Subarrays with K Different Integers](#p0992): đúng `k` giá trị phân biệt, dùng hiệu của hai lần "nhiều nhất".
+- [2537. Count the Number of Good Subarrays](#p2537): cùng mẹo cộng `left`, nhưng điều kiện là số cặp bằng nhau.
+- [76. Minimum Window Substring](#p0076): cửa sổ nhỏ nhất chứa đủ ký tự, cùng cơ chế co cửa sổ.
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
+- [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)

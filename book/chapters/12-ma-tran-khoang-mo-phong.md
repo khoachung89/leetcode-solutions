@@ -123,6 +123,9 @@ flowchart TD
 | 2465 | [Number of Distinct Averages](#p2465) | Dễ | Sort, pair ends with two pointers, set of sums |
 | 2482 | [Difference Between Ones and Zeros in Row and Column](#p2482) | Trung bình | Precompute row and column counts of ones |
 | 2580 | [Count Ways to Group Overlapping Ranges](#p2580) | Trung bình | Sort and merge intervals, answer 2^blocks |
+| 2660 | [Determine the Winner of a Bowling Game](#p2660) | Dễ | Simulation with a look-back of two turns |
+| 2717 | [Semi-Ordered Permutation](#p2717) | Dễ | Find positions of 1 and n; subtract one swap when they cross |
+| 2739 | [Total Distance Traveled](#p2739) | Dễ | Simulate in steps of five litres |
 
 ---
 
@@ -807,8 +810,8 @@ flowchart LR
 - [731. My Calendar II](#p0731) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Binary Search, Matrix, Prefix Sum)
 - [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Ordered Set, Prefix Sum)
+- [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Matrix, Ordered Set)
 - [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
-- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 
 ---
 
@@ -6625,3 +6628,225 @@ flowchart TD
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
 - [56. Merge Intervals](#p0056) (Array, Sorting)
+
+---
+
+## <a id="p2660"></a>2660. Determine the Winner of a Bowling Game
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/determine-the-winner-of-a-bowling-game/) · [Lời giải 4 ngôn ngữ](../../easy/2660-determine-the-winner-of-a-bowling-game/)
+
+### Bài toán hỏi gì
+
+Hai người chơi bowling, mỗi người có danh sách số ki đổ ở từng lượt. Một lượt được tính gấp đôi nếu một trong hai lượt ngay trước đó của chính người đó đổ đủ 10 ki. So tổng điểm: trả về 1 hoặc 2 cho người cao hơn, 0 nếu hòa.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng thuần**: không có mẹo, chỉ cần cài đúng luật.
+- Điểm dễ sai: luật nhìn lại **hai** lượt trước, không chỉ một; và phải kiểm tra chỉ số không âm ở các lượt đầu.
+- Viết một hàm `score` dùng chung cho cả hai người, tránh lặp code và lặp lỗi.
+- Có thể thay việc nhìn lại bằng một biến đếm "còn bao nhiêu lượt được nhân đôi" (đặt về 2 sau mỗi lượt đổ 10), nhưng nhìn lại trực tiếp hai ô trước dễ đọc hơn.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng với điều kiện biên ở chỉ số `i - 1`, `i - 2`.
+- Viết hàm phụ để tái sử dụng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ người chơi 1: `[4, 10, 7, 9]`.
+
+```mermaid
+flowchart LR
+    A["i = 0: 4<br/>không có lượt trước<br/>tổng 4"] --> B["i = 1: 10<br/>lượt trước 4<br/>tổng 14"]
+    B --> C["i = 2: 7<br/>lượt trước là 10 → x2<br/>tổng 28"]
+    C --> D["i = 3: 9<br/>hai lượt trước có 10 → x2<br/>tổng 46"]
+```
+
+Người chơi 2 `[6, 5, 2, 3]` được 16 điểm, nên người 1 thắng.
+
+```mermaid
+flowchart TD
+    X["Lượt i, số ki x"] --> Q{"p[i-1] == 10 hoặc p[i-2] == 10?"}
+    Q -- "Có" --> D2["total += 2x"]
+    Q -- "Không" --> D1["total += x"]
+```
+
+### Các bước giải
+
+1. Hàm `score(p)`: duyệt từng lượt, nhân đôi khi một trong hai lượt trước (nếu tồn tại) bằng 10.
+2. Tính `a = score(player1)`, `b = score(player2)`.
+3. Trả về 1 nếu `a > b`, 2 nếu `b > a`, ngược lại 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài mô phỏng: đọc kỹ luật, liệt kê các trường hợp biên (lượt đầu, lượt thứ hai) trước khi code.
+- Luật "phụ thuộc k bước trước" có thể cài bằng nhìn lại trực tiếp hoặc bằng một bộ đếm trạng thái.
+- Tách hàm tính điểm giúp tránh sai khác giữa hai người chơi.
+
+### Bài nâng cao gợi ý
+
+- [682. Baseball Game](07-ngan-xep.md#p0682): tính điểm theo luật phụ thuộc các lượt trước, dùng ngăn xếp.
+- [495. Teemo Attacking](#p0495): mỗi sự kiện có hiệu lực trong một cửa sổ thời gian, phải xử lý chồng lấn.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)
+
+---
+
+## <a id="p2717"></a>2717. Semi-Ordered Permutation
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/semi-ordered-permutation/) · [Lời giải 4 ngôn ngữ](../../easy/2717-semi-ordered-permutation/)
+
+### Bài toán hỏi gì
+
+Cho một hoán vị của `1..n`. Chỉ được đổi chỗ hai phần tử kề nhau. Hỏi cần ít nhất bao nhiêu lần đổi để số 1 đứng đầu và số `n` đứng cuối (các số còn lại ở đâu cũng được).
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng: kéo số 1 về đầu từng bước, rồi kéo số `n` về cuối, đếm số bước. Cách này đúng và O(n), nhưng ta có thể tính thẳng bằng công thức.
+- **Quan sát 1:** mỗi lần đổi chỗ kề nhau chỉ dịch một phần tử đi một ô. Số 1 ở chỉ số `i` cần ít nhất `i` bước sang trái; số `n` ở chỉ số `j` cần ít nhất `n - 1 - j` bước sang phải.
+- **Quan sát 2:** hai hành trình này có dùng chung bước nào không? Chỉ khi số `n` đứng **trước** số 1 (`j < i`). Khi đó trên đường đi, hai số sẽ đứng cạnh nhau và **một** lần đổi chỗ đưa số 1 sang trái đồng thời đưa số `n` sang phải. Ta tiết kiệm đúng một bước.
+- Nếu `i < j`, hai số đi theo hai hướng xa nhau, không bao giờ gặp, nên không có bước chung.
+
+### Kiến thức cần có trước
+
+- Tìm chỉ số của một giá trị trong mảng.
+- Hiểu rằng một lần đổi chỗ kề nhau dịch mỗi phần tử tối đa một ô.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[2, 4, 1, 3]` (n = 4): số 1 ở chỉ số 2, số 4 ở chỉ số 1, tức `n` đứng trước 1.
+
+```mermaid
+flowchart LR
+    A["[2, 4, 1, 3]"] -- "đổi 4 và 1<br/>(bước chung)" --> B["[2, 1, 4, 3]"]
+    B -- "đổi 2 và 1" --> C["[1, 2, 4, 3]"]
+    C -- "đổi 4 và 3" --> D(["[1, 2, 3, 4]<br/>3 bước"])
+```
+
+Công thức: `i + (n - 1 - j) = 2 + 2 = 4`, trừ 1 vì `i > j`, được 3.
+
+```mermaid
+flowchart TD
+    S["i = vị trí của 1<br/>j = vị trí của n"] --> M["moves = i + (n - 1 - j)"]
+    M --> Q{"i lớn hơn j?"}
+    Q -- "Có" --> D["moves giảm 1<br/>(hai số đi qua nhau)"]
+    Q -- "Không" --> R(["Trả về moves"])
+    D --> R
+```
+
+### Các bước giải
+
+1. Tìm `i` là chỉ số của 1 và `j` là chỉ số của `n`.
+2. Tính `moves = i + (n - 1 - j)`.
+3. Nếu `i > j`, trừ đi 1.
+4. Trả về `moves`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để tìm hai vị trí.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Số lần đổi chỗ kề nhau tối thiểu để đưa một phần tử về vị trí đích bằng khoảng cách giữa hai vị trí.
+- Khi hai phần tử di chuyển ngược chiều và phải đi qua nhau, một lần đổi chỗ phục vụ cả hai: hãy trừ phần trùng lặp.
+- Tổng quát hơn, số lần đổi chỗ kề nhau để sắp xếp cả mảng bằng **số cặp nghịch thế**.
+
+### Bài nâng cao gợi ý
+
+- [1536. Minimum Swaps to Arrange a Binary Grid](11-tham-lam.md#p1536): đổi chỗ các hàng kề nhau, tham lam chọn hàng gần nhất thỏa điều kiện rồi kéo lên.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế, nền tảng để tính số lần đổi chỗ kề nhau khi sắp xếp toàn bộ.
+- [75. Sort Colors](02-hai-con-tro.md#p0075): sắp xếp ba giá trị tại chỗ bằng ba con trỏ, một bài luyện tư duy di chuyển phần tử.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)
+
+---
+
+## <a id="p2739"></a>2739. Total Distance Traveled
+
+**Độ khó:** Dễ · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/total-distance-traveled/) · [Lời giải 4 ngôn ngữ](../../easy/2739-total-distance-traveled/)
+
+### Bài toán hỏi gì
+
+Một xe tải đi 10 km cho mỗi lít trong bình chính. Cứ mỗi lần bình chính dùng hết đúng 5 lít, nếu bình phụ còn nhiên liệu thì 1 lít được chuyển sang bình chính. Tính quãng đường tối đa xe đi được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng lít một, đếm số lít đã dùng và chuyển nhiên liệu đúng lúc. Được, nhưng dễ nhầm điều kiện "đúng 5 lít".
+- **Gom theo khối 5 lít:** sự kiện thú vị chỉ xảy ra sau mỗi 5 lít. Vậy mỗi vòng: nếu bình chính còn ít nhất 5 lít, đốt 5 lít (đi 50 km) rồi nạp thêm 1 lít nếu bình phụ còn.
+- Khi bình chính còn dưới 5 lít, không bao giờ có thêm lần chuyển nào nữa, phần còn lại đổi thẳng ra km.
+- (Cũng có công thức đóng: số lần chuyển là `min(additionalTank, (mainTank - 1) / 4)`, nhưng vòng lặp rõ ràng hơn và đủ nhanh.)
+
+### Kiến thức cần có trước
+
+- Mô phỏng theo sự kiện thay vì theo từng đơn vị nhỏ nhất.
+- Phép chia nguyên, nếu muốn suy ra công thức đóng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `mainTank = 9`, `additionalTank = 2`:
+
+```mermaid
+flowchart LR
+    A["main 9, phụ 2"] -- "đốt 5, +50 km<br/>chuyển 1" --> B["main 5, phụ 1<br/>50 km"]
+    B -- "đốt 5, +50 km<br/>chuyển 1" --> C["main 1, phụ 0<br/>100 km"]
+    C -- "còn 1 lít" --> D(["100 + 10 = 110 km"])
+```
+
+```mermaid
+flowchart TD
+    S["Bắt đầu"] --> Q{"mainTank ≥ 5?"}
+    Q -- "Có" --> B["mainTank -= 5; quãng đường += 50"] --> P{"additionalTank > 0?"}
+    P -- "Có" --> T["additionalTank -= 1; mainTank += 1"] --> Q
+    P -- "Không" --> Q
+    Q -- "Không" --> R(["Trả về quãng đường + mainTank · 10"])
+```
+
+### Các bước giải
+
+1. Trong khi `mainTank ≥ 5`: trừ 5 lít, cộng 50 km; nếu bình phụ còn thì chuyển 1 lít.
+2. Cộng `mainTank * 10` cho phần còn lại và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(mainTank), mỗi vòng bình chính giảm ít nhất 4 lít.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mô phỏng theo **khối sự kiện** gọn và ít lỗi hơn mô phỏng từng bước nhỏ.
+- Bẫy hay gặp: lít vừa được chuyển sang cũng tính vào lần đếm 5 lít tiếp theo.
+- Với ràng buộc lớn hơn, hãy rút ra công thức đóng từ vòng lặp.
+
+### Bài nâng cao gợi ý
+
+- [1518. Water Bottles](01-mang-va-bang-bam.md#p1518): cùng dạng "dùng hết thì đổi lấy thêm", có công thức đóng tương tự.
+- [2335. Minimum Amount of Time to Fill Cups](11-tham-lam.md#p2335): mô phỏng tham lam rồi rút ra công thức.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation)
+- [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Simulation)
+- [412. Fizz Buzz](#p0412) (Math, Simulation)
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation)
+- [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation)

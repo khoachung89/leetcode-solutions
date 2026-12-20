@@ -219,6 +219,10 @@ flowchart TD
 | 2564 | [Substring XOR Queries](#p2564) | Trung bình | XOR inversion plus a table of short substrings |
 | 2573 | [Find the String with LCP](#p2573) | Khó | Greedy letter assignment, then DP verification of the LCP table |
 | 2586 | [Count the Number of Vowel Strings in Range](#p2586) | Dễ | Linear scan checking first and last character |
+| 2609 | [Find the Longest Balanced Substring of a Binary String](#p2609) | Dễ | Scan runs of zeros followed by ones |
+| 2710 | [Remove Trailing Zeros From a String](#p2710) | Dễ | Scan from the end past the zeros |
+| 2785 | [Sort Vowels in a String](#p2785) | Trung bình | Extract, sort and write back into the vowel slots |
+| 2800 | [Shortest String That Contains Three Strings](#p2800) | Trung bình | Try all 6 orders, merging with maximum overlap |
 
 ---
 
@@ -1055,8 +1059,8 @@ flowchart LR
 - [2011. Final Value of Variable After Performing Operations](01-mang-va-bang-bam.md#p2011) (Array, Simulation, String)
 - [2056. Number of Valid Move Combinations On Chessboard](09-quay-lui.md#p2056) (Array, Simulation, String)
 - [2109. Adding Spaces to a String](#p2109) (Array, Simulation, String)
+- [2744. Find Maximum Number of String Pairs](01-mang-va-bang-bam.md#p2744) (Array, Simulation, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
-- [43. Multiply Strings](#p0043) (Simulation, String)
 
 ---
 
@@ -5989,8 +5993,8 @@ flowchart TD
 - [2011. Final Value of Variable After Performing Operations](01-mang-va-bang-bam.md#p2011) (Array, Simulation, String)
 - [2056. Number of Valid Move Combinations On Chessboard](09-quay-lui.md#p2056) (Array, Simulation, String)
 - [2109. Adding Spaces to a String](#p2109) (Array, Simulation, String)
+- [2744. Find Maximum Number of String Pairs](01-mang-va-bang-bam.md#p2744) (Array, Simulation, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
-- [43. Multiply Strings](#p0043) (Simulation, String)
 
 ---
 
@@ -7772,7 +7776,7 @@ Chú ý `"aa"` không bị xoá: hai ký tự giống hệt nhau (cùng chữ th
 
 - [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): cùng mẫu, nhưng triệt tiêu hai ký tự giống hệt nhau.
 - [1209. Remove All Adjacent Duplicates in String II](07-ngan-xep.md#p1209): triệt tiêu khi có `k` ký tự giống nhau liên tiếp; ngăn xếp lưu cặp (ký tự, số lượng).
-- [2696. Minimum String Length After Removing Substrings](https://leetcode.com/problems/minimum-string-length-after-removing-substrings/): xoá lặp lại các chuỗi con "AB" và "CD", cũng giải bằng ngăn xếp.
+- [2696. Minimum String Length After Removing Substrings](07-ngan-xep.md#p2696): xoá lặp lại các chuỗi con "AB" và "CD", cũng giải bằng ngăn xếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -12954,12 +12958,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2800. Shortest String That Contains Three Strings](#p2800) (Enumeration, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 - [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
 - [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
-- [420. Strong Password Checker](#p0420) (Greedy, String)
 
 ---
 
@@ -13926,8 +13930,8 @@ flowchart TD
 - [1910. Remove All Occurrences of a Substring](07-ngan-xep.md#p1910) (Simulation, Stack, String)
 - [2211. Count Collisions on a Road](07-ngan-xep.md#p2211) (Simulation, Stack, String)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
+- [2696. Minimum String Length After Removing Substrings](07-ngan-xep.md#p2696) (Simulation, Stack, String)
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack, String)
 
 ---
 
@@ -14881,11 +14885,11 @@ Nếu thay ô cuối `lcp[3][3]` thành 3, bước dựng vẫn ra `abab`, nhưn
 ### Bài liên quan (cùng tag)
 
 - [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Dynamic Programming, Greedy, String)
+- [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Dynamic Programming, Matrix, Union-Find)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
-- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
 
 ---
 
@@ -14960,3 +14964,317 @@ flowchart TD
 - [1160. Find Words That Can Be Formed by Characters](01-mang-va-bang-bam.md#p1160) (Array, Counting, String)
 - [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Array, Counting, String)
 - [1366. Rank Teams by Votes](01-mang-va-bang-bam.md#p1366) (Array, Counting, String)
+
+---
+
+## <a id="p2609"></a>2609. Find the Longest Balanced Substring of a Binary String
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-balanced-substring-of-a-binary-string/) · [Lời giải 4 ngôn ngữ](../../easy/2609-find-the-longest-balanced-substring-of-a-binary-string/)
+
+### Bài toán hỏi gì
+
+Một xâu con nhị phân gọi là cân bằng nếu nó gồm một khối số 0 rồi tới một khối số 1 có cùng độ dài (mọi số 0 đứng trước mọi số 1). Tìm độ dài lớn nhất của một xâu con cân bằng; xâu rỗng cũng tính, nên đáp án ít nhất là 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi xâu con và kiểm tra có dạng `0...01...1` cân bằng không: O(n³), hoặc O(n²) nếu kiểm tra khéo.
+- **Câu hỏi đúng:** một xâu con cân bằng (khác rỗng) nằm ở đâu? Nó phải nằm vắt qua **ranh giới giữa một khối 0 và khối 1 ngay sau nó**. Không thể chứa hai ranh giới như thế, vì giữa chúng sẽ có số 1 đứng trước số 0.
+- Tại một ranh giới với khối 0 dài `z` và khối 1 dài `o`, ta lấy được nhiều nhất `min(z, o)` số mỗi loại, tức độ dài `2·min(z, o)`.
+- Vậy chỉ cần **duyệt xâu theo từng khối**, mỗi lần đọc một khối 0 rồi một khối 1.
+
+### Kiến thức cần có trước
+
+- Duyệt xâu theo các khối ký tự giống nhau liên tiếp (run-length).
+- Hàm `min`, `max` cơ bản.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "01000111"`:
+
+```mermaid
+flowchart LR
+    A["Khối '0' dài 1<br/>khối '1' dài 1<br/>→ 2"] --> B["Khối '000' dài 3<br/>khối '111' dài 3<br/>→ 6"]
+    B --> R(["Đáp án 6"])
+```
+
+Vòng lặp xử lý từng cặp khối:
+
+```mermaid
+flowchart TD
+    S["i = 0, best = 0"] --> Q{"i < n?"}
+    Q -- "Có" --> Z["Đếm số 0 liên tiếp: z"]
+    Z --> O["Đếm số 1 liên tiếp ngay sau: o"]
+    O --> U["best = max(best, 2·min(z, o))"] --> Q
+    Q -- "Không" --> R(["Trả về best"])
+```
+
+Khi xâu bắt đầu bằng `1`, lượt đầu có `z = 0` nên đóng góp 0; vòng lặp vẫn tiến vì phần đếm số 1 tiêu thụ các ký tự đó.
+
+### Các bước giải
+
+1. `i = 0`, `best = 0`.
+2. Trong khi `i < n`: đếm số 0 liên tiếp được `z`, rồi số 1 liên tiếp được `o`, đồng thời tăng `i`.
+3. Cập nhật `best = max(best, 2·min(z, o))`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đọc đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi cấu trúc cần tìm có dạng "khối A rồi khối B", hãy nghĩ theo **khối** chứ không theo từng ký tự.
+- Đáp án ở mỗi ranh giới chỉ phụ thuộc vào độ dài hai khối kề nhau.
+- Cạm bẫy: xâu chỉ toàn 0 hoặc toàn 1, xâu bắt đầu bằng 1; đều phải trả về 0 chứ không lỗi.
+
+### Bài nâng cao gợi ý
+
+- [696. Count Binary Substrings](02-hai-con-tro.md#p0696): cùng ý tưởng khối kề nhau, nhưng đếm số xâu con và cho phép cả `1...10...0`.
+- [1446. Consecutive Characters](#p1446): luyện duyệt theo khối ký tự.
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): xâu con hợp lệ dài nhất với cấu trúc ngoặc phức tạp hơn.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2710"></a>2710. Remove Trailing Zeros From a String
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-trailing-zeros-from-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/2710-remove-trailing-zeros-from-a-string/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên dương viết dưới dạng chuỗi chữ số. Trả về chuỗi đó sau khi xóa hết các chữ số 0 ở cuối.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chuyển chuỗi sang số rồi chia cho 10 tới khi hết chia hết. Không được, vì chuỗi có thể dài tới 1000 chữ số, vượt xa kiểu số nguyên thông thường.
+- **Quan sát:** chỉ phần **đuôi** của chuỗi bị ảnh hưởng. Ta không cần hiểu giá trị của số, chỉ cần biết các ký tự cuối là `'0'` hay không.
+- Vậy dùng một con trỏ đi lùi từ cuối, dừng ở ký tự khác `'0'` đầu tiên, rồi cắt lấy phần trước đó. Vì số dương nên chữ số đầu không phải 0, con trỏ chắc chắn dừng trước khi chuỗi rỗng.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo chỉ số, đặc biệt là duyệt ngược từ cuối.
+- Lấy chuỗi con (cắt tiền tố).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `num = "51230100"`:
+
+```mermaid
+flowchart LR
+    A["end = 8<br/>num[7] = '0'"] --> B["end = 7<br/>num[6] = '0'"]
+    B --> C["end = 6<br/>num[5] = '1', dừng"]
+    C --> R(["Trả về '512301'"])
+```
+
+```mermaid
+flowchart TD
+    S["end = độ dài chuỗi"] --> Q{"num[end - 1] là '0'?"}
+    Q -- "Có" --> D["end giảm 1"] --> Q
+    Q -- "Không" --> R(["Trả về num[0:end]"])
+```
+
+### Các bước giải
+
+1. Đặt `end` bằng độ dài chuỗi.
+2. Trong khi ký tự ở vị trí `end - 1` là `'0'`, giảm `end`.
+3. Trả về tiền tố độ dài `end`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được xét nhiều nhất một lần.
+- **Bộ nhớ:** O(1) ngoài chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Số "khổng lồ" cho dưới dạng chuỗi thì xử lý như chuỗi, đừng cố chuyển sang số.
+- Mẫu "con trỏ đi lùi từ cuối" hữu ích cho mọi câu hỏi về phần đuôi: từ cuối cùng, số 0 cuối, cộng một vào số lớn.
+- Hàm có sẵn như `rstrip('0')` trong Python làm đúng việc này; hiểu vòng lặp bên dưới giúp bạn dùng được trong mọi ngôn ngữ.
+
+### Bài nâng cao gợi ý
+
+- [58. Length of Last Word](#p0058): duyệt ngược từ cuối chuỗi để đo độ dài từ cuối cùng.
+- [66. Plus One](01-mang-va-bang-bam.md#p0066): cộng một vào số biểu diễn bằng mảng chữ số, xử lý từ cuối và lan nhớ.
+- [172. Factorial Trailing Zeroes](05-toan-va-bit.md#p0172): đếm số chữ số 0 ở cuối của n! mà không tính n! ra, bằng cách đếm thừa số 5.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2785"></a>2785. Sort Vowels in a String
+
+**Độ khó:** Trung bình · **Tag:** String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-vowels-in-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/2785-sort-vowels-in-a-string/)
+
+### Bài toán hỏi gì
+
+Giữ nguyên vị trí mọi phụ âm của chuỗi, và sắp lại các nguyên âm (cả hoa lẫn thường) sao cho đọc từ trái sang phải chúng tăng dần theo mã ký tự.
+
+### Cách nghĩ
+
+- **Quan sát chính:** tập các **vị trí** chứa nguyên âm không đổi; chỉ có việc nguyên âm nào ngồi ở vị trí nào là thay đổi. Vậy bài toán tách làm hai phần độc lập: sắp các nguyên âm, rồi rót chúng trở lại đúng những ô cũ.
+- Không cần sắp xếp "tại chỗ" phức tạp hay hoán đổi qua lại. Rút nguyên âm ra một danh sách, sắp, rồi duyệt chuỗi một lượt và thay lần lượt.
+- **Thứ tự theo mã ASCII:** mọi chữ hoa (`A`=65 ... `U`=85) đứng trước mọi chữ thường (`a`=97 ...). Sắp xếp mặc định trên ký tự cho đúng thứ tự này, không cần bộ so sánh riêng.
+- Muốn nhanh hơn O(k log k): chỉ có 10 loại nguyên âm, nên có thể **đếm tần suất** theo thứ tự `AEIOUaeiou` rồi rót ra, được O(n).
+
+### Kiến thức cần có trước
+
+- Chuỗi bất biến (Python, JS, C#): chuyển sang mảng ký tự để sửa.
+- Sắp xếp, và thứ tự mã ASCII của chữ hoa so với chữ thường.
+- Đếm tần suất trên tập giá trị nhỏ (tùy chọn).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "lEetcOde"`, nguyên âm theo vị trí là `E, e, O, e`; sắp theo mã được `E, O, e, e`.
+
+```mermaid
+flowchart LR
+    S["'lEetcOde'"] --> X["Rút nguyên âm<br/>E, e, O, e"]
+    X --> Y["Sắp theo mã ký tự<br/>E, O, e, e"]
+    Y --> Z["Rót lại vào ô 1, 2, 5, 7"]
+    Z --> R(["'lEOtcede'"])
+```
+
+Sơ đồ rót lại: một con trỏ `k` chạy trên danh sách đã sắp, chỉ tiến khi gặp ô nguyên âm.
+
+```mermaid
+flowchart TD
+    A["i = 0, k = 0"] --> B{"s[i] là nguyên âm?"}
+    B -- "Có" --> C["chars[i] = picked[k]<br/>k = k + 1"]
+    B -- "Không" --> D["giữ nguyên"]
+    C --> E["i = i + 1"]
+    D --> E
+    E --> F{"i < n?"}
+    F -- "Có" --> B
+    F -- "Không" --> G(["Ghép chars thành chuỗi"])
+```
+
+### Các bước giải
+
+1. Rút các nguyên âm của `s` ra danh sách `picked` và sắp theo mã ký tự.
+2. Chuyển `s` thành mảng ký tự; duyệt, gặp nguyên âm thì gán `picked[k]` rồi tăng `k`.
+3. Ghép mảng thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp (O(n) nếu dùng đếm 10 loại).
+- **Bộ nhớ:** O(n) cho mảng ký tự và danh sách nguyên âm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"rút ra, xử lý, rót lại"**: khi chỉ một nhóm phần tử thay đổi còn khung vị trí cố định.
+- Chữ hoa có mã nhỏ hơn chữ thường; nhớ điều này khi đề nói "theo ASCII".
+- Khi miền giá trị rất nhỏ, đếm tần suất thay được sắp xếp so sánh.
+
+### Bài nâng cao gợi ý
+
+- [345. Reverse Vowels of a String](02-hai-con-tro.md#p0345): cùng khung "chỉ động vào nguyên âm", nhưng đảo ngược bằng hai con trỏ.
+- [917. Reverse Only Letters](02-hai-con-tro.md#p0917): giữ nguyên ký tự không phải chữ cái, đảo phần còn lại.
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): sắp ký tự theo tần suất, dùng đếm rồi sắp hoặc bucket.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Sorting, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Sorting, String)
+- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Sorting, String)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Sorting, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Sorting, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Sorting, String)
+
+---
+
+## <a id="p2800"></a>2800. Shortest String That Contains Three Strings
+
+**Độ khó:** Trung bình · **Tag:** String, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-string-that-contains-three-strings/) · [Lời giải 4 ngôn ngữ](../../medium/2800-shortest-string-that-contains-three-strings/)
+
+### Bài toán hỏi gì
+
+Cho ba chuỗi, tìm chuỗi **ngắn nhất** chứa cả ba làm chuỗi con; nếu có nhiều chuỗi ngắn nhất, trả về chuỗi nhỏ nhất theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chuỗi theo độ dài tăng dần, quá chậm.
+- **Quan sát 1:** trong bất kỳ đáp án nào, ba chuỗi bắt đầu ở ba vị trí nào đó, nên chúng xuất hiện theo một **thứ tự** nào đó. Chỉ có 3! = 6 thứ tự: đủ ít để **liệt kê hết**.
+- **Quan sát 2:** với một thứ tự cố định, cách ghép ngắn nhất là ghép tham lam: khi thêm `t` vào chuỗi đã có `s`,
+  - nếu `t` đã nằm trong `s` thì giữ nguyên `s`;
+  - nếu không, chồng **hậu tố dài nhất** của `s` trùng **tiền tố** của `t`, rồi nối phần còn lại của `t`.
+- Lấy chuỗi ngắn nhất trong 6 ứng viên, hòa thì so từ điển. Liệt kê toàn bộ giúp ta khỏi phải lý luận tham lam chọn thứ tự nào, vốn rất dễ sai.
+- Bài tổng quát (nhiều chuỗi) là [943. Find the Shortest Superstring](10-quy-hoach-dong.md#p0943), NP-khó, phải dùng DP bitmask; với 3 chuỗi thì vét cạn là đủ.
+
+### Kiến thức cần có trước
+
+- Kiểm tra chuỗi con và so sánh hậu tố/tiền tố.
+- Liệt kê hoán vị.
+- So sánh hai chuỗi theo (độ dài, thứ tự từ điển).
+
+### Ý tưởng và sơ đồ
+
+Hàm `merge(s, t)`:
+
+```mermaid
+flowchart TD
+    A["merge(s, t)"] --> Q{"t nằm trong s?"}
+    Q -- "Có" --> R1(["Trả về s"])
+    Q -- "Không" --> K["k từ min(|s|, |t|) giảm về 1"]
+    K --> Q2{"s kết thúc bằng t[0..k)?"}
+    Q2 -- "Có" --> R2(["Trả về s + t[k..]"])
+    Q2 -- "Không, thử k nhỏ hơn" --> K
+    K -- "Hết k" --> R3(["Trả về s + t"])
+```
+
+Với `a = "abc"`, `b = "bca"`, `c = "aaa"`, thứ tự `(c, a, b)` cho đáp án:
+
+```mermaid
+flowchart LR
+    C["'aaa'"] --> M1["ghép 'abc': chồng 'a'<br/>'aaabc'"]
+    M1 --> M2["ghép 'bca': chồng 'bc'<br/>'aaabca'"]
+    M2 --> R(["độ dài 6, nhỏ nhất trong 6 thứ tự"])
+```
+
+### Các bước giải
+
+1. Viết `merge(s, t)` như trên.
+2. Với mỗi hoán vị `(x, y, z)` của `(a, b, c)`, tính `merge(merge(x, y), z)`.
+3. Giữ ứng viên có cặp `(độ dài, chuỗi)` nhỏ nhất và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L²) cho mỗi lần ghép với cách so hậu tố trực tiếp (L ≤ 300 là tổng độ dài), nhân 6 thứ tự: rất nhỏ.
+- **Bộ nhớ:** O(L).
+
+### Sau bài này bạn nên biết
+
+- Khi số đối tượng rất nhỏ (3 chuỗi), **liệt kê mọi thứ tự** an toàn hơn cố tìm tham lam thông minh.
+- Đừng quên trường hợp một chuỗi **đã nằm trong** chuỗi kia: chồng hậu tố/tiền tố không bắt được trường hợp này.
+- Yêu cầu phụ "nhỏ nhất theo từ điển" xử lý bằng cách so theo cặp `(độ dài, chuỗi)`; trong C# dùng `string.CompareOrdinal`.
+- Tìm chồng lấn dài nhất có thể tăng tốc bằng hàm tiền tố KMP trên `t + '#' + s`.
+
+### Bài nâng cao gợi ý
+
+- [943. Find the Shortest Superstring](10-quy-hoach-dong.md#p0943): bản tổng quát với nhiều chuỗi, DP bitmask trên thứ tự ghép.
+- [214. Shortest Palindrome](#p0214): tìm tiền tố dài nhất là palindrome, dùng KMP để tìm chồng lấn.
+- [28. Find the Index of the First Occurrence in a String](#p0028): tìm chuỗi con, nền tảng cho phép kiểm tra "t nằm trong s".
+- [1408. String Matching in an Array](#p1408): kiểm tra chuỗi nào là chuỗi con của chuỗi khác.
+
+### Bài liên quan (cùng tag)
+
+- [2259. Remove Digit From Number to Maximize Result](#p2259) (Enumeration, Greedy, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)

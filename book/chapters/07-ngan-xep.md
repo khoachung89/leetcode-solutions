@@ -99,6 +99,9 @@ flowchart TD
 | 2375 | [Construct Smallest Number From DI String](#p2375) | Trung bình | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
 | 2434 | [Using a Robot to Print the Lexicographically Smallest String](#p2434) | Trung bình | Greedy stack with suffix minimums |
 | 2454 | [Next Greater Element IV](#p2454) | Khó | Two monotonic stacks (waiting for first and second greater) |
+| 2696 | [Minimum String Length After Removing Substrings](#p2696) | Dễ | Stack cancels matching pairs |
+| 2736 | [Maximum Sum Queries](#p2736) | Khó | Offline queries sorted by x with a monotonic stack and binary search |
+| 2751 | [Robot Collisions](#p2751) | Khó | Sort by position, stack of right-moving robots |
 
 ---
 
@@ -527,11 +530,11 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 ### Bài liên quan (cùng tag)
 
 - [1504. Count Submatrices With All Ones](#p1504) (Array, Dynamic Programming, Matrix, Monotonic Stack, Stack)
+- [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Dynamic Programming, Matrix, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [907. Sum of Subarray Minimums](#p0907) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
-- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Monotonic Stack, Stack)
 
 ---
 
@@ -1321,8 +1324,8 @@ flowchart LR
 - [1574. Shortest Subarray to be Removed to Make Array Sorted](02-hai-con-tro.md#p1574) (Array, Binary Search, Monotonic Stack, Stack)
 - [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Binary Search, Monotonic Stack, Stack)
 - [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Monotonic Stack, Stack)
+- [2736. Maximum Sum Queries](#p2736) (Array, Binary Search, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -1668,7 +1671,7 @@ flowchart TD
 - [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
 - [1963. Minimum Number of Swaps to Make the String Balanced](#p1963) (Bracket Sequences, Greedy, Stack, String)
 - [2116. Check if a Parentheses String Can Be Valid](#p2116) (Bracket Sequences, Greedy, Stack, String)
-- [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
+- [2645. Minimum Additions to Make Valid String](10-quy-hoach-dong.md#p2645) (Dynamic Programming, Greedy, Stack, String)
 
 ---
 
@@ -1746,7 +1749,7 @@ flowchart TD
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
 - [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [2751. Robot Collisions](#p2751) (Array, Simulation, Stack)
 
 ---
 
@@ -1829,7 +1832,7 @@ flowchart TD
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
 - [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [2751. Robot Collisions](#p2751) (Array, Simulation, Stack)
 
 ---
 
@@ -2485,7 +2488,7 @@ flowchart TD
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
 - [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [2751. Robot Collisions](#p2751) (Array, Simulation, Stack)
 
 ---
 
@@ -3650,7 +3653,7 @@ flowchart TD
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
 - [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [2751. Robot Collisions](#p2751) (Array, Simulation, Stack)
 
 ---
 
@@ -3821,11 +3824,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Matrix, Monotonic Stack, Stack)
+- [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Dynamic Programming, Matrix, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [907. Sum of Subarray Minimums](#p0907) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
-- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Monotonic Stack, Stack)
 
 ---
 
@@ -4087,11 +4090,11 @@ Kết quả `[2, 1, 1.5, -1]`. Ở xe 0, ứng viên đúng là xe 3, đầu đo
 ### Bài liên quan (cùng tag)
 
 - [2454. Next Greater Element IV](#p2454) (Array, Heap (Priority Queue), Monotonic Stack, Stack)
+- [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Heap (Priority Queue), Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [150. Evaluate Reverse Polish Notation](#p0150) (Array, Math, Stack)
-- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -4363,8 +4366,8 @@ flowchart LR
 - [2211. Count Collisions on a Road](#p2211) (Simulation, Stack, String)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 - [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
+- [2696. Minimum String Length After Removing Substrings](#p2696) (Simulation, Stack, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
-- [32. Longest Valid Parentheses](#p0032) (Stack, String)
 
 ---
 
@@ -4865,8 +4868,8 @@ flowchart TD
 - [1910. Remove All Occurrences of a Substring](#p1910) (Simulation, Stack, String)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 - [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
+- [2696. Minimum String Length After Removing Substrings](#p2696) (Simulation, Stack, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
-- [32. Longest Valid Parentheses](#p0032) (Stack, String)
 
 ---
 
@@ -5122,12 +5125,12 @@ Phần tử còn lại trong ngăn xếp khi kết thúc có biên phải là `n
 
 ### Bài liên quan (cùng tag)
 
+- [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Monotonic Stack, Stack, Union-Find)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
-- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -5372,9 +5375,253 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2736. Maximum Sum Queries](#p2736) (Array, Binary Search, Monotonic Stack, Sorting, Stack)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [456. 132 Pattern](#p0456) (Array, Binary Search, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Sorting, Stack)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [768. Max Chunks To Make Sorted II](#p0768) (Array, Monotonic Stack, Sorting, Stack)
-- [769. Max Chunks To Make Sorted](#p0769) (Array, Monotonic Stack, Sorting, Stack)
+
+---
+
+## <a id="p2696"></a>2696. Minimum String Length After Removing Substrings
+
+**Độ khó:** Dễ · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-string-length-after-removing-substrings/) · [Lời giải 4 ngôn ngữ](../../easy/2696-minimum-string-length-after-removing-substrings/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ in hoa. Bạn được xoá bất kỳ chuỗi con `"AB"` hoặc `"CD"` nào, bao nhiêu lần tuỳ ý; sau mỗi lần xoá, các ký tự hai bên ghép lại có thể tạo cặp mới. Hãy tìm độ dài ngắn nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lặp lại việc tìm và xoá `"AB"` hoặc `"CD"` cho đến khi không còn. Mỗi lần tìm và dựng lại chuỗi tốn O(n), có thể lặp O(n) lần: O(n²).
+- **Nhận ra mẫu quen:** `A` như dấu mở ngoặc mà `B` đóng, `C` như dấu mở mà `D` đóng. Xoá một cặp làm lộ ra ký tự phía trước, đúng như khi khớp ngoặc lồng nhau: `"CABD"` → xoá `AB` → `"CD"` → xoá tiếp.
+- Mẫu "phần tử mới có thể triệt tiêu phần tử **gần nhất còn sót lại** bên trái" là dấu hiệu kinh điển của **ngăn xếp**: đỉnh ngăn xếp chính là ký tự gần nhất chưa bị xoá.
+- **Thứ tự xoá có quan trọng không?** Hai cặp không dùng chung chữ cái nào, và một ký tự chỉ có thể ghép với đúng một loại hàng xóm, nên không có xung đột lựa chọn. Xoá tham lam ngay khi gặp là tối ưu.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: đẩy vào, lấy ra, xem đỉnh.
+- Bài khớp ngoặc [20. Valid Parentheses](#p0020).
+
+### Ý tưởng và sơ đồ
+
+Lần theo `"ABFCACDB"`:
+
+```mermaid
+flowchart TD
+    S["Ngăn xếp rỗng"] --> A1["'A': đẩy → [A]"]
+    A1 --> A2["'B': đỉnh là A, xoá → []"]
+    A2 --> A3["'F': đẩy → [F]"]
+    A3 --> A4["'C', 'A', 'C': đẩy → [F, C, A, C]"]
+    A4 --> A5["'D': đỉnh là C, xoá → [F, C, A]"]
+    A5 --> A6["'B': đỉnh là A, xoá → [F, C]"]
+    A6 --> R(["Còn lại 2 ký tự"])
+```
+
+Quy tắc xử lý mỗi ký tự:
+
+```mermaid
+flowchart LR
+    X["Ký tự ch"] --> Q{"(đỉnh, ch) là (A, B) hoặc (C, D)?"}
+    Q -- "Có" --> P["Lấy đỉnh ra"]
+    Q -- "Không" --> U["Đẩy ch vào"]
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng.
+2. Với mỗi ký tự `ch`: nếu đỉnh là `A` và `ch` là `B`, hoặc đỉnh là `C` và `ch` là `D`, thì lấy đỉnh ra.
+3. Ngược lại đẩy `ch` vào.
+4. Trả về kích thước ngăn xếp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đẩy và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- "Xoá cặp kề nhau, lặp đến khi hết" hầu như luôn giải bằng **ngăn xếp** trong một lượt.
+- Ngăn xếp cho phép phản ứng dây chuyền mà không phải dựng lại chuỗi.
+- Hãy tự hỏi thứ tự xoá có ảnh hưởng không; ở đây không, nhưng với các luật xoá chồng chéo chữ cái thì có thể cần lập luận kỹ hơn.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](#p1047): xoá hai ký tự giống nhau kề nhau bằng ngăn xếp.
+- [1209. Remove All Adjacent Duplicates in String II](#p1209): xoá nhóm `k` ký tự giống nhau, ngăn xếp lưu thêm số lượng.
+- [1003. Check If Word Is Valid After Substitutions](#p1003): xoá lặp chuỗi `"abc"`, cùng ý tưởng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
+- [1910. Remove All Occurrences of a Substring](#p1910) (Simulation, Stack, String)
+- [2211. Count Collisions on a Road](#p2211) (Simulation, Stack, String)
+- [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
+- [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+
+---
+
+## <a id="p2736"></a>2736. Maximum Sum Queries
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2736-maximum-sum-queries/)
+
+### Bài toán hỏi gì
+
+Hai mảng cùng độ dài tạo thành các điểm `(nums1[j], nums2[j])`. Mỗi truy vấn `(x, y)` hỏi giá trị lớn nhất của `nums1[j] + nums2[j]` trong các điểm có `nums1[j] ≥ x` và `nums2[j] ≥ y`, hoặc `-1` nếu không có điểm nào thỏa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn duyệt mọi điểm, O(n · q), tới 10^10 phép tính. Không được.
+- **Hai điều kiện cùng lúc là khó.** Mẹo quen thuộc: **xử lý ngoại tuyến** (offline) để khử một điều kiện. Sắp các điểm giảm dần theo `nums1`, sắp truy vấn giảm dần theo `x`. Khi đi qua các truy vấn theo thứ tự đó, tập điểm thỏa `nums1 ≥ x` chỉ **lớn thêm**: ta chỉ cần thêm điểm, không bao giờ bỏ.
+- Còn lại một bài một chiều: trong các điểm đã thêm, điểm nào có `nums2 ≥ y` và tổng lớn nhất? Có thể dùng cây phân đoạn sau khi nén tọa độ, nhưng có cách gọn hơn.
+- **Quan sát về sự trội:** điểm mới `(a, b)` có `a` không lớn hơn mọi điểm đã thêm. Một điểm cũ có tổng `≤ a + b` thì `nums2` của nó cũng `≤ b`, nghĩa là điểm mới **trội hơn** hẳn: ở mọi truy vấn sau, hễ điểm cũ thỏa thì điểm mới cũng thỏa và tổng không kém. Bỏ điểm cũ đi.
+- Ngược lại, nếu đỉnh ngăn xếp đã có `nums2 ≥ b` với tổng lớn hơn, điểm mới vô dụng.
+- Kết quả: một **ngăn xếp đơn điệu** với `nums2` tăng dần và tổng giảm dần từ đáy lên đỉnh. Truy vấn `y` chỉ cần tìm nhị phân phần tử đầu tiên có `nums2 ≥ y`; tổng của nó là lớn nhất trong các phần tử thỏa.
+
+### Kiến thức cần có trước
+
+- Sắp xếp truy vấn để xử lý ngoại tuyến.
+- Ngăn xếp đơn điệu và khái niệm điểm bị trội (Pareto).
+- Tìm nhị phân cận dưới (lower bound).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums1 = [4, 3, 1, 2]`, `nums2 = [2, 4, 9, 5]`. Điểm theo `nums1` giảm dần: `(4,2), (3,4), (2,5), (1,9)`. Truy vấn theo `x` giảm dần: `(4,1), (2,5), (1,3)`.
+
+```mermaid
+flowchart TD
+    Q1["Truy vấn (4,1): thêm (4,2)<br/>ngăn xếp: [y=2, tổng 6]"] --> A1(["y ≥ 1 đầu tiên: tổng 6"])
+    Q1 --> Q2["Truy vấn (2,5): thêm (3,4) tổng 7 → bỏ tổng 6<br/>thêm (2,5) tổng 7 → bỏ tổng 7<br/>ngăn xếp: [y=5, tổng 7]"]
+    Q2 --> A2(["y ≥ 5 đầu tiên: tổng 7"])
+    Q2 --> Q3["Truy vấn (1,3): thêm (1,9) tổng 10 → bỏ tổng 7<br/>ngăn xếp: [y=9, tổng 10]"]
+    Q3 --> A3(["y ≥ 3 đầu tiên: tổng 10"])
+```
+
+Quy tắc khi thêm một điểm:
+
+```mermaid
+flowchart TD
+    P["Điểm mới (a, b), tổng s = a + b"] --> C1{"Đỉnh có tổng ≤ s?"}
+    C1 -- "Có" --> POP["Bỏ đỉnh (bị trội)"] --> C1
+    C1 -- "Không" --> C2{"Ngăn xếp rỗng hoặc<br/>y ở đỉnh < b?"}
+    C2 -- "Có" --> PUSH(["Đẩy (b, s)"])
+    C2 -- "Không" --> SKIP(["Bỏ qua điểm mới"])
+```
+
+### Các bước giải
+
+1. Sắp điểm giảm dần theo `nums1`; sắp chỉ số truy vấn giảm dần theo `x`.
+2. Với mỗi truy vấn: thêm mọi điểm chưa thêm có `nums1 ≥ x` theo quy tắc trên.
+3. Tìm nhị phân phần tử đầu tiên có `y ≥ y_query`; nếu có, đáp án là tổng của nó, ngược lại `-1`.
+4. Ghi đáp án vào đúng vị trí ban đầu của truy vấn.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q) log(n + q)): sắp xếp và tìm nhị phân; mỗi điểm vào và ra ngăn xếp nhiều nhất một lần.
+- **Bộ nhớ:** O(n + q).
+
+### Sau bài này bạn nên biết
+
+- Truy vấn hai điều kiện: sắp xếp ngoại tuyến để một điều kiện trở thành "tiền tố tăng dần".
+- Loại bỏ phần tử bị trội tạo ra cấu trúc đơn điệu, nhờ đó tìm nhị phân được.
+- Nhớ trả đáp án theo thứ tự gốc của truy vấn, lỗi hay gặp khi xử lý ngoại tuyến.
+- Tổng tới 2 * 10^9 vẫn vừa kiểu `int` 32 bit có dấu, nhưng sát giới hạn.
+
+### Bài nâng cao gợi ý
+
+- [2070. Most Beautiful Item for Each Query](08-tim-kiem-nhi-phan.md#p2070): truy vấn ngoại tuyến một điều kiện, bước khởi động tốt.
+- [1847. Closest Room](17-sap-xep-heap-chia-de-tri.md#p1847): sắp truy vấn theo một điều kiện, cấu trúc có thứ tự cho điều kiện còn lại.
+- [1851. Minimum Interval to Include Each Query](17-sap-xep-heap-chia-de-tri.md#p1851): truy vấn ngoại tuyến kết hợp hàng đợi ưu tiên.
+- [2940. Find Building Where Alice and Bob Can Meet](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/): truy vấn ngoại tuyến với ngăn xếp đơn điệu và tìm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Monotonic Stack, Sorting, Stack)
+- [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Binary Indexed Tree, Binary Search, Segment Tree, Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree, Sorting)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree, Sorting)
+
+---
+
+## <a id="p2751"></a>2751. Robot Collisions
+
+**Độ khó:** Khó · **Tag:** Array, Stack, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/robot-collisions/) · [Lời giải 4 ngôn ngữ](../../hard/2751-robot-collisions/)
+
+### Bài toán hỏi gì
+
+Các robot đứng ở những vị trí khác nhau trên một đường thẳng, mỗi robot có máu và hướng đi (trái hoặc phải), tất cả cùng tốc độ. Khi hai robot gặp nhau, robot yếu hơn bị hủy và robot mạnh hơn mất 1 máu; nếu bằng máu thì cả hai bị hủy. Trả về máu của các robot còn sống, **theo thứ tự trong dữ liệu vào**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng theo thời gian, mỗi đơn vị thời gian di chuyển mọi robot và kiểm tra va chạm. Vị trí tới 10^9 nên không thể mô phỏng từng bước.
+- **Quan sát 1:** chỉ có một kiểu va chạm: robot đi **phải** nằm bên trái một robot đi **trái**. Hai robot cùng hướng không bao giờ gặp (cùng tốc độ), robot đi trái nằm bên trái robot đi phải thì đi xa nhau.
+- **Quan sát 2:** khi sắp theo vị trí, một robot đi trái sẽ gặp trước tiên robot đi phải **gần nó nhất** về bên trái (còn sống). Đánh xong, nếu còn sống, nó gặp robot đi phải gần kế tiếp. Đây đúng là hành vi của **ngăn xếp**: robot đi phải được đẩy vào, robot đi trái "ăn" dần từ đỉnh.
+- Đây là bài [735. Asteroid Collision](#p0735) với thêm hai chi tiết: luật trừ máu, và phải trả về theo thứ tự gốc. Chi tiết thứ hai xử lý bằng cách sắp **chỉ số** thay vì sắp chính các robot, rồi cập nhật máu theo chỉ số gốc.
+- Thứ tự thời gian thực có thể khác thứ tự ta xử lý, nhưng kết quả không đổi: những va chạm giữa các cặp "phải–trái" lồng nhau xảy ra từ trong ra ngoài, đúng như ngăn xếp mô tả.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và mẫu "phần tử mới đánh bật đỉnh ngăn xếp", như [20. Valid Parentheses](#p0020).
+- Sắp xếp chỉ số theo một khóa (giữ nguyên vị trí gốc).
+- Bài [735. Asteroid Collision](#p0735).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ vị trí `[3, 5, 2, 6]`, máu `[10, 10, 15, 12]`, hướng `"RLRL"`. Sắp theo vị trí: robot 2 (vị trí 2, R, 15), robot 0 (3, R, 10), robot 1 (5, L, 10), robot 3 (6, L, 12).
+
+```mermaid
+flowchart LR
+    A["Đẩy robot 2 (15)<br/>Đẩy robot 0 (10)<br/>stack = [2, 0]"] --> B["Robot 1 (L, 10) gặp đỉnh 0 (10)<br/>bằng máu: cả hai bị hủy<br/>stack = [2]"]
+    B --> C["Robot 3 (L, 12) gặp đỉnh 2 (15)<br/>15 > 12: robot 3 bị hủy<br/>robot 2 còn 14"]
+    C --> R(["Còn sống: [14]"])
+```
+
+```mermaid
+flowchart TD
+    X["Robot i theo thứ tự vị trí"] --> D{"Hướng?"}
+    D -- "R" --> P["Đẩy i vào stack"]
+    D -- "L" --> W{"i còn sống và<br/>stack khác rỗng?"}
+    W -- "Không" --> NEXT["Robot tiếp theo"]
+    W -- "Có" --> C{"So máu với đỉnh j"}
+    C -- "h[j] < h[i]" --> C1["Hủy j, pop<br/>h[i] giảm 1"] --> W
+    C -- "h[j] > h[i]" --> C2["Hủy i<br/>h[j] giảm 1"] --> W
+    C -- "Bằng nhau" --> C3["Hủy cả hai, pop"] --> W
+    P --> NEXT
+```
+
+### Các bước giải
+
+1. Sao chép mảng máu; sắp các chỉ số theo vị trí.
+2. Duyệt theo thứ tự đó: robot đi phải thì đẩy vào ngăn xếp; robot đi trái thì đánh với đỉnh ngăn xếp cho đến khi nó chết hoặc ngăn xếp rỗng, áp dụng luật trừ máu.
+3. Duyệt mảng máu theo chỉ số gốc, lấy những giá trị còn lớn hơn 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp; mỗi trận đấu hủy ít nhất một robot nên tổng số trận là O(n).
+- **Bộ nhớ:** O(n) cho ngăn xếp và bản sao máu.
+
+### Sau bài này bạn nên biết
+
+- Va chạm "đi phải gặp đi trái" trên đường thẳng là dấu hiệu của **ngăn xếp**.
+- Khi đề yêu cầu trả kết quả theo thứ tự gốc, hãy **sắp chỉ số** và lưu trạng thái theo chỉ số, thay vì sắp chính dữ liệu.
+- Phân tích độ phức tạp kiểu "khấu hao": vòng `while` lồng trong `for` vẫn tuyến tính vì mỗi phần tử bị loại tối đa một lần.
+- Robot đi trái thắng một trận thì mất 1 máu, nên trận kế tiếp phải so với **máu mới**; máu của nó không bao giờ về 0 chỉ vì thắng (máu đối thủ ít nhất là 1, nên máu của nó trước trận ít nhất là 2).
+
+### Bài nâng cao gợi ý
+
+- [735. Asteroid Collision](#p0735): phiên bản gốc, không có trừ máu.
+- [2211. Count Collisions on a Road](#p2211): đếm va chạm, có thêm xe đứng yên.
+- [853. Car Fleet](#p0853): xe cùng hướng khác tốc độ, cũng sắp theo vị trí rồi dùng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Sorting, Stack)
+- [682. Baseball Game](#p0682) (Array, Simulation, Stack)
+- [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
+- [768. Max Chunks To Make Sorted II](#p0768) (Array, Sorting, Stack)
+- [769. Max Chunks To Make Sorted](#p0769) (Array, Sorting, Stack)
+- [853. Car Fleet](#p0853) (Array, Sorting, Stack)

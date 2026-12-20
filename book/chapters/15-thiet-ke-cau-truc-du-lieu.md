@@ -96,6 +96,7 @@ flowchart TD
 | 2424 | [Longest Uploaded Prefix](#p2424) | Trung bình | Boolean array with a pointer that only moves forward |
 | 2502 | [Design Memory Allocator](#p2502) | Trung bình | Owner array with a leftmost free-run scan |
 | 2526 | [Find Consecutive Integers from a Data Stream](#p2526) | Trung bình | Running streak counter |
+| 2671 | [Frequency Tracker](#p2671) | Trung bình | Two hash maps: value counts and counts of counts |
 
 ---
 
@@ -5260,3 +5261,82 @@ flowchart LR
 - [933. Number of Recent Calls](#p0933) (Data Stream, Design, Queue)
 - [1656. Design an Ordered Stream](#p1656) (Data Stream, Design, Hash Table)
 - [1670. Design Front Middle Back Queue](#p1670) (Data Stream, Design, Queue)
+
+---
+
+## <a id="p2671"></a>2671. Frequency Tracker
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/frequency-tracker/) · [Lời giải 4 ngôn ngữ](../../medium/2671-frequency-tracker/)
+
+### Bài toán hỏi gì
+
+Thiết kế một cấu trúc lưu các số, hỗ trợ thêm một số, xóa một bản sao của một số (không làm gì nếu số đó không có), và hỏi xem có số nào đang xuất hiện **đúng** `f` lần hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** một bảng băm `số → số lần`. Thêm và xóa O(1), nhưng câu hỏi "có số nào xuất hiện đúng `f` lần?" phải quét toàn bộ bảng: O(k) mỗi lần.
+- **Đảo ngược câu hỏi:** thay vì hỏi từng số có tần suất bao nhiêu, hãy duy trì luôn đáp án cho mọi tần suất: `freq[f]` = có bao nhiêu số khác nhau đang xuất hiện đúng `f` lần ("đếm của đếm").
+- **Mỗi thao tác chỉ làm thay đổi một số**, chuyển nó từ tần suất `old` sang `old ± 1`. Vì vậy chỉ hai ô của `freq` đổi: `freq[old]` giảm 1, `freq[new]` tăng 1 (bỏ qua tần suất 0, vì số không còn được lưu).
+- Truy vấn khi đó chỉ là một lần tra: `freq[f] > 0`.
+- **Bẫy:** `deleteOne` một số không có mặt phải không làm gì, nếu không tần suất sẽ âm và `freq` hỏng.
+
+### Kiến thức cần có trước
+
+- Bảng băm để đếm tần suất ([1. Two Sum](01-mang-va-bang-bam.md#p0001) cho thao tác tra cứu bảng băm).
+- Ý tưởng duy trì thông tin tổng hợp được cập nhật tăng dần thay vì tính lại từ đầu.
+
+### Ý tưởng và sơ đồ
+
+Hai bảng và cách một thao tác chạm vào chúng:
+
+```mermaid
+flowchart LR
+    OP["add(x) / deleteOne(x)"] --> C["count[x]: old → new"]
+    C --> D["freq[old] -= 1<br/>(nếu old > 0)"]
+    C --> I["freq[new] += 1<br/>(nếu new > 0)"]
+    Q["hasFrequency(f)"] --> L{"freq[f] > 0?"}
+```
+
+Lần theo chuỗi thao tác: thêm 3, thêm 3, thêm 5, xóa 3, rồi hỏi tần suất 1:
+
+```mermaid
+flowchart TD
+    A["add(3): count[3] 0→1<br/>freq = {1: 1}"] --> B["add(3): count[3] 1→2<br/>freq = {1: 0, 2: 1}"]
+    B --> C["add(5): count[5] 0→1<br/>freq = {1: 1, 2: 1}"]
+    C --> D["deleteOne(3): count[3] 2→1<br/>freq = {1: 2, 2: 0}"]
+    D --> E(["hasFrequency(1): freq[1] = 2 > 0 → true"])
+```
+
+### Các bước giải
+
+1. Giữ `count` (số → số bản sao) và `freq` (số bản sao → số lượng số).
+2. Hàm phụ `move(x, delta)`: `old = count[x]`, `new = old + delta`; giảm `freq[old]` nếu `old > 0`; tăng `freq[new]` nếu `new > 0`; lưu `count[x] = new`.
+3. `add(x)`: `move(x, +1)`.
+4. `deleteOne(x)`: chỉ khi `count[x] > 0` mới `move(x, -1)`.
+5. `hasFrequency(f)`: trả về `freq[f] > 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) trung bình cho mỗi thao tác.
+- **Bộ nhớ:** O(k) với k là số giá trị khác nhau từng được thêm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đếm của đếm"**: khi truy vấn hỏi về tần suất chứ không về giá trị, duy trì thêm một bảng tần suất → số lượng.
+- Thao tác nào chỉ thay đổi một phần tử thì chỉ cập nhật đúng những ô thông tin tổng hợp liên quan, giữ mọi thứ O(1).
+- Luôn xử lý trường hợp xóa phần tử không tồn tại trong các bài thiết kế.
+
+### Bài nâng cao gợi ý
+
+- [895. Maximum Frequency Stack](#p0895): cũng nhóm phần tử theo tần suất, thêm yêu cầu lấy ra phần tử mới nhất trong nhóm tần suất cao nhất.
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): bài khởi động về bảng đếm tần suất, sắp xếp theo số lần xuất hiện.
+- [1224. Maximum Equal Frequency](01-mang-va-bang-bam.md#p1224): dùng đúng cặp bảng `count` và `freq` để kiểm tra điều kiện trên từng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [146. LRU Cache](#p0146) (Design, Hash Table)
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table)
+- [355. Design Twitter](#p0355) (Design, Hash Table)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Design, Hash Table)

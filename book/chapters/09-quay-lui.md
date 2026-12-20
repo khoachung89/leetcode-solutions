@@ -92,6 +92,8 @@ flowchart TD
 | 2212 | [Maximum Points in an Archery Competition](#p2212) | Trung bình | Bitmask enumeration of the sections to win |
 | 2305 | [Fair Distribution of Cookies](#p2305) | Trung bình | Backtracking with branch-and-bound pruning |
 | 2397 | [Maximum Rows Covered by Columns](#p2397) | Trung bình | Enumerate column subsets as bitmasks |
+| 2698 | [Find the Punishment Number of an Integer](#p2698) | Trung bình | Backtracking over digit splits of i squared |
+| 2767 | [Partition String Into Minimum Beautiful Substrings](#p2767) | Trung bình | DP over cut positions with a set of powers |
 
 ---
 
@@ -698,11 +700,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [2597. The Number of Beautiful Subsets](10-quy-hoach-dong.md#p2597) (Array, Backtracking, Sorting)
+- [2708. Maximum Strength of a Group](11-tham-lam.md#p2708) (Array, Backtracking, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking)
-- [39. Combination Sum](#p0039) (Array, Backtracking)
 
 ---
 
@@ -1387,7 +1389,7 @@ flowchart LR
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Dynamic Programming, String)
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Dynamic Programming, String)
 - [2002. Maximum Product of the Length of Two Palindromic Subsequences](04-xu-ly-chuoi.md#p2002) (Backtracking, Dynamic Programming, String)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [2767. Partition String Into Minimum Beautiful Substrings](#p2767) (Backtracking, Dynamic Programming, String)
 
 ---
 
@@ -3332,7 +3334,7 @@ Một yêu cầu từ tòa về chính nó không làm thay đổi `balance` nà
 - [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2212. Maximum Points in an Archery Competition](#p2212) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2397. Maximum Rows Covered by Columns](#p2397) (Array, Backtracking, Bit Manipulation, Enumeration)
-- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [2708. Maximum Strength of a Group](11-tham-lam.md#p2708) (Array, Backtracking, Bit Manipulation, Enumeration)
 
 ---
 
@@ -3861,10 +3863,10 @@ flowchart LR
 
 - [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle, Sorting, Two Pointers)
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle)
+- [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Dynamic Programming, Ordered Set, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation, Sorting)
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -4131,7 +4133,7 @@ Ví dụ: `numArrows = 3`, Alice có 1 mũi tên ở vòng 2 và 2 mũi tên ở
 - [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2397. Maximum Rows Covered by Columns](#p2397) (Array, Backtracking, Bit Manipulation, Enumeration)
-- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [2708. Maximum Strength of a Group](11-tham-lam.md#p2708) (Array, Backtracking, Bit Manipulation, Enumeration)
 
 ---
 
@@ -4308,3 +4310,172 @@ flowchart TD
 - [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2212. Maximum Points in an Archery Competition](#p2212) (Array, Backtracking, Bit Manipulation, Enumeration)
+
+---
+
+## <a id="p2698"></a>2698. Find the Punishment Number of an Integer
+
+**Độ khó:** Trung bình · **Tag:** Math, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-punishment-number-of-an-integer/) · [Lời giải 4 ngôn ngữ](../../medium/2698-find-the-punishment-number-of-an-integer/)
+
+### Bài toán hỏi gì
+
+Gọi `i` là số "đặc biệt" nếu các chữ số của `i²` có thể cắt thành những đoạn liên tiếp mà tổng giá trị các đoạn bằng `i` (ví dụ 9² = 81 và 8 + 1 = 9). Cho `n`, hãy tính tổng `i²` của mọi số đặc biệt `i` từ 1 đến `n`.
+
+### Cách nghĩ
+
+- **Hai tầng của bài:** tầng ngoài duyệt `i` từ 1 đến `n` (n tới 1000, rất nhỏ); tầng trong kiểm tra một số `i²` có cắt được hay không. Toàn bộ độ khó nằm ở tầng trong.
+- **Kiểm tra bằng quay lui:** một chuỗi `d` chữ số có `d - 1` chỗ có thể cắt, tức `2^(d-1)` cách cắt. `i² ≤ 10^6` có tối đa 7 chữ số, nên tối đa 64 cách: thử hết là hoàn toàn được.
+- **Cắt bằng số học thay vì chuỗi:** đoạn cuối của `num` gồm `t` chữ số chính là `num % 10^t`, phần còn lại là `num / 10^t`. Đệ quy trên phần còn lại với mục tiêu giảm đi giá trị đoạn cuối. Không cần tạo chuỗi con.
+- **Cắt tỉa:** dừng khi mục tiêu âm; và nếu `num < target` thì chắc chắn thất bại, vì tổng các đoạn của một số không bao giờ vượt quá chính số đó.
+- Kết quả của mỗi `i` không đổi, nên có thể tính sẵn một lần; nhưng với `n ≤ 1000` thì tính trực tiếp đã đủ nhanh.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking): thử một lựa chọn, đệ quy, quay lại thử lựa chọn khác.
+- Tách chữ số bằng `% 10^t` và `/ 10^t`.
+- Bài sinh mọi cách cắt chuỗi, như [131. Palindrome Partitioning](#p0131).
+
+### Ý tưởng và sơ đồ
+
+Kiểm tra `i = 36`, `i² = 1296`. Cây quay lui (mỗi nhánh là một cách chọn đoạn cuối):
+
+```mermaid
+flowchart TD
+    R["canSplit(1296, 36)"] --> A["Đoạn cuối 6<br/>canSplit(129, 30)"]
+    R --> B["Đoạn cuối 96<br/>canSplit(12, -60): âm, dừng"]
+    R --> C["Đoạn cuối 296<br/>canSplit(1, -260): âm, dừng"]
+    A --> A1["Đoạn cuối 9<br/>canSplit(12, 21)<br/>12 < 21: dừng"]
+    A --> A2["Đoạn cuối 29<br/>canSplit(1, 1): bằng nhau"]
+    A2 --> OK(["Thành công: 1 + 29 + 6 = 36"])
+```
+
+Thực tế hàm trả về ngay khi gặp nhánh thành công đầu tiên, nên nhiều nhánh không cần thử. Logic của một lời gọi:
+
+```mermaid
+flowchart TD
+    S["canSplit(num, target)"] --> E{"num == target?"}
+    E -- "Có" --> T(["true"])
+    E -- "Không" --> P{"target < 0 hoặc num < target?"}
+    P -- "Có" --> F(["false"])
+    P -- "Không" --> L["Với p = 10, 100, ... ≤ num:<br/>thử canSplit(num / p, target - num % p)"]
+    L --> T2(["true nếu một nhánh đúng, ngược lại false"])
+```
+
+### Các bước giải
+
+1. Viết `canSplit(num, target)`: trả về `true` nếu `num == target`; `false` nếu `target < 0` hoặc `num < target`.
+2. Ngược lại, với `p = 10, 100, ...` khi `p ≤ num`, nếu `canSplit(num / p, target - num % p)` đúng thì trả về `true`.
+3. Hết lựa chọn thì trả về `false`.
+4. Cộng `i²` cho mọi `i` từ 1 đến `n` thoả `canSplit(i², i)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 2^d), với `d ≤ 7` là số chữ số của `n²`; thực tế gần O(n) nhờ cắt tỉa.
+- **Bộ nhớ:** O(d) cho độ sâu đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Khi không gian tìm kiếm nhỏ (ở đây 64 cách cắt), quay lui thẳng là lời giải đúng đắn, không cần tìm công thức.
+- Cắt số bằng phép chia và chia lấy dư nhanh và gọn hơn tạo chuỗi con.
+- Cận "tổng các đoạn ≤ chính số đó" là một nhận xét cắt tỉa đơn giản mà hiệu quả.
+- Đoạn có số 0 đứng đầu vẫn hợp lệ (ví dụ 100 → 10 + 0); cách cắt bằng `% p` tự nhiên xử lý được.
+
+### Bài nâng cao gợi ý
+
+- [1593. Split a String Into the Max Number of Unique Substrings](#p1593): quay lui trên mọi cách cắt chuỗi với ràng buộc khác.
+- [282. Expression Add Operators](#p0282): cắt chuỗi chữ số và chèn phép toán để đạt mục tiêu, không gian tìm kiếm lớn hơn nhiều.
+- [306. Additive Number](04-xu-ly-chuoi.md#p0306): cắt chuỗi chữ số thành dãy thoả quan hệ cộng, cũng quay lui trên vị trí cắt.
+
+### Bài liên quan (cùng tag)
+
+- [89. Gray Code](05-toan-va-bit.md#p0089) (Backtracking, Math)
+- [282. Expression Add Operators](#p0282) (Backtracking, Math)
+- [357. Count Numbers with Unique Digits](05-toan-va-bit.md#p0357) (Backtracking, Math)
+- [679. 24 Game](05-toan-va-bit.md#p0679) (Backtracking, Math)
+- [996. Number of Squareful Arrays](#p0996) (Backtracking, Math)
+- [1238. Circular Permutation in Binary Representation](05-toan-va-bit.md#p1238) (Backtracking, Math)
+
+---
+
+## <a id="p2767"></a>2767. Partition String Into Minimum Beautiful Substrings
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Dynamic Programming, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-string-into-minimum-beautiful-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/2767-partition-string-into-minimum-beautiful-substrings/)
+
+### Bài toán hỏi gì
+
+Cắt một chuỗi nhị phân thành ít mảnh nhất sao cho mỗi mảnh bắt đầu bằng `1` và, khi đọc như số nhị phân, là một luỹ thừa của 5. Trả về số mảnh ít nhất, hoặc `-1` nếu không cắt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách cắt. Chuỗi dài n có 2^(n-1) cách cắt; với n ≤ 15 thì vẫn chạy được, nhưng ta muốn một lời giải có cấu trúc, dùng lại được cho chuỗi dài hơn.
+- **Quan sát 1, tập từ hợp lệ rất nhỏ:** chuỗi tối đa 15 ký tự nên mỗi mảnh nhỏ hơn 2^15 = 32768. Chỉ có bảy luỹ thừa của 5 dưới ngưỡng đó: 1, 5, 25, 125, 625, 3125, 15625. Bỏ chúng vào một tập hợp để tra O(1).
+- **Quan sát 2, đây là Word Break:** "cắt chuỗi thành các từ thuộc một từ điển, ít từ nhất" là dạng quy hoạch động theo vị trí cắt. Gọi `dp[i]` là số mảnh ít nhất để phủ `i` ký tự đầu. Mảnh cuối cùng là `s[j..i-1]` với một `j` nào đó, nên `dp[i] = min(dp[j] + 1)` trên mọi `j` mà mảnh đó hợp lệ.
+- **Mẹo tính giá trị:** đi từ một điểm cắt `j` sang phải, cập nhật `value = value * 2 + bit`. Không cần cắt chuỗi con hay gọi hàm đổi cơ số.
+- **Số 0 đứng đầu:** mảnh bắt đầu bằng `0` luôn sai (kể cả mảnh `"0"`, vì 0 không phải luỹ thừa của 5), nên bỏ qua luôn những `j` có `s[j] == '0'`.
+
+### Kiến thức cần có trước
+
+- Đổi số nhị phân sang thập phân bằng cách dịch trái và cộng bit.
+- Quy hoạch động trên tiền tố của chuỗi, như [139. Word Break](10-quy-hoach-dong.md#p0139) (Word Break).
+- Tập băm để kiểm tra thuộc tập hợp trong O(1).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "1011"`: các mảnh hợp lệ có thể là `"1"` (1), `"101"` (5); `"1011"` là 11 nên không được.
+
+```mermaid
+flowchart LR
+    D0["dp[0] = 0"] -- "'1' = 1" --> D1["dp[1] = 1"]
+    D0 -- "'101' = 5" --> D3["dp[3] = 1"]
+    D1 -- "'0...' bị loại" --> X["không mở mảnh"]
+    D3 -- "'1' = 1" --> D4["dp[4] = 2"]
+    D4 --> R(["Đáp án 2"])
+```
+
+Luồng xử lý tại mỗi điểm cắt:
+
+```mermaid
+flowchart TD
+    J["Điểm cắt j"] --> Q1{"dp[j] hữu hạn<br/>và s[j] == '1'?"}
+    Q1 -- "Không" --> SKIP["Bỏ qua j"]
+    Q1 -- "Có" --> EXT["Kéo dài i = j, j+1, ...<br/>value = value*2 + bit"]
+    EXT --> Q2{"value là luỹ thừa của 5?"}
+    Q2 -- "Có" --> UP["dp[i+1] = min(dp[i+1], dp[j] + 1)"]
+    Q2 -- "Không" --> EXT
+    UP --> EXT
+```
+
+### Các bước giải
+
+1. Tạo tập các luỹ thừa của 5 nhỏ hơn 2^15.
+2. Khởi tạo `dp[0] = 0`, các ô khác là "vô cùng" (ví dụ `n + 1`).
+3. Với mỗi `j` có `dp[j]` hữu hạn và `s[j] == '1'`: cho `i` chạy từ `j` đến cuối, cập nhật `value`, nếu `value` thuộc tập thì cập nhật `dp[i + 1]`.
+4. Trả về `dp[n]`, hoặc `-1` nếu vẫn là vô cùng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi cặp (đầu mảnh, cuối mảnh) xét một lần.
+- **Bộ nhớ:** O(n) cho mảng `dp`.
+
+### Sau bài này bạn nên biết
+
+- "Chia chuỗi thành các mảnh hợp lệ, tối ưu số mảnh" gần như luôn là **DP theo điểm cắt** kiểu Word Break.
+- Khi ràng buộc nhỏ, hãy **liệt kê trước** tập giá trị hợp lệ thay vì kiểm tra tính chất mỗi lần.
+- Xây giá trị tăng dần khi kéo dài mảnh để tránh tạo chuỗi con mới.
+- Đừng quên các ràng buộc phụ như "không có số 0 đứng đầu": xử lý chúng sớm sẽ cắt bớt nhiều nhánh.
+
+### Bài nâng cao gợi ý
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139): Word Break, khung DP gốc của bài này.
+- [132. Palindrome Partitioning II](10-quy-hoach-dong.md#p0132): chia chuỗi thành ít đoạn đối xứng nhất, cùng dạng DP theo điểm cắt.
+- [326. Power of Three](05-toan-va-bit.md#p0326): kiểm tra một số có phải luỹ thừa của một cơ số.
+- [91. Decode Ways](10-quy-hoach-dong.md#p0091): đếm số cách giải mã chuỗi số, cũng là DP theo mảnh với điều kiện về số 0 đứng đầu.
+
+### Bài liên quan (cùng tag)
+
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Dynamic Programming, Hash Table, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Dynamic Programming, Hash Table, String)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Dynamic Programming, Hash Table, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
+- [22. Generate Parentheses](#p0022) (Backtracking, Dynamic Programming, String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)

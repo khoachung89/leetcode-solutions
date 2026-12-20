@@ -129,6 +129,7 @@ flowchart TD
 | 2562 | [Find the Array Concatenation Value](#p2562) | Dễ | Two pointers from both ends |
 | 2565 | [Subsequence With the Minimum Score](#p2565) | Khó | Prefix and suffix greedy matching with two pointers |
 | 2592 | [Maximize Greatness of an Array](#p2592) | Trung bình | Sort + two pointers greedy matching |
+| 2697 | [Lexicographically Smallest Palindrome](#p2697) | Dễ | Two pointers, keep the smaller letter of each pair |
 
 ---
 
@@ -7368,3 +7369,80 @@ flowchart TD
 - [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
 - [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
 - [881. Boats to Save People](#p0881) (Array, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p2697"></a>2697. Lexicographically Smallest Palindrome
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindrome/) · [Lời giải 4 ngôn ngữ](../../easy/2697-lexicographically-smallest-palindrome/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường. Hãy biến nó thành chuỗi đối xứng (palindrome) bằng **ít phép thay ký tự nhất**; nếu có nhiều kết quả cùng số phép thay, trả về chuỗi nhỏ nhất theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách thay ký tự rồi lọc ra palindrome: số khả năng bùng nổ.
+- **Cấu trúc palindrome:** vị trí `i` phải bằng vị trí `n - 1 - i`. Chuỗi chia thành các **cặp độc lập** (cộng thêm ký tự giữa nếu `n` lẻ, ký tự này luôn tự khớp).
+- **Số phép thay tối thiểu:** cặp đã khớp thì không cần thay; cặp lệch cần **đúng một** phép thay (sửa một bên cho giống bên kia). Không thể làm ít hơn, và làm nhiều hơn là thừa.
+- **Nhỏ nhất theo từ điển:** với cặp lệch, ta được chọn giữ ký tự nào. Giữ ký tự **nhỏ hơn** cho cả hai vị trí luôn tốt hơn. Vì các cặp không ảnh hưởng nhau, chọn tốt nhất từng cặp cho kết quả tốt nhất toàn cục: một lựa chọn **tham lam** an toàn.
+- Hai con trỏ từ hai đầu đi vào giữa là cách duyệt các cặp tự nhiên nhất.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ đi từ hai đầu, như trong [125. Valid Palindrome](#p0125).
+- So sánh thứ tự từ điển của chuỗi: chuỗi nhỏ hơn ở vị trí khác nhau đầu tiên thì nhỏ hơn.
+
+### Ý tưởng và sơ đồ
+
+Lần theo `"egcfe"`:
+
+```mermaid
+flowchart LR
+    P1["Cặp (0, 4): e, e<br/>đã khớp"] --> P2["Cặp (1, 3): g, f<br/>lệch, giữ f"]
+    P2 --> P3["Vị trí 2: c<br/>ký tự giữa, giữ nguyên"]
+    P3 --> R(["efcfe"])
+```
+
+Quyết định cho mỗi cặp:
+
+```mermaid
+flowchart TD
+    S["i = 0, j = n - 1"] --> Q{"i < j?"}
+    Q -- "Có" --> M["c = min(s[i], s[j])<br/>s[i] = s[j] = c"]
+    M --> N["i += 1, j -= 1"] --> Q
+    Q -- "Không" --> R(["Trả về chuỗi"])
+```
+
+### Các bước giải
+
+1. Chuyển chuỗi thành mảng ký tự (chuỗi bất biến trong nhiều ngôn ngữ).
+2. Đặt `i = 0`, `j = n - 1`.
+3. Khi `i < j`: gán cả hai vị trí bằng ký tự nhỏ hơn trong `s[i]`, `s[j]`, rồi dời hai con trỏ vào trong.
+4. Ghép mảng thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho mảng ký tự.
+
+### Sau bài này bạn nên biết
+
+- Palindrome = tập các **cặp đối xứng độc lập**; nhiều bài palindrome quy về xử lý từng cặp.
+- Khi các quyết định cục bộ không ảnh hưởng nhau, tham lam từng phần cho tối ưu toàn cục.
+- Với hai tiêu chí (ít thay nhất, rồi nhỏ nhất), hãy đảm bảo tiêu chí phụ không làm hỏng tiêu chí chính: ở đây thay bên nào cũng chỉ tốn một phép.
+
+### Bài nâng cao gợi ý
+
+- [680. Valid Palindrome II](#p0680): hai con trỏ nhưng được phép xoá tối đa một ký tự.
+- [1328. Break a Palindrome](04-xu-ly-chuoi.md#p1328): ngược lại, phá palindrome bằng một phép thay và vẫn muốn kết quả nhỏ nhất.
+- [2384. Largest Palindromic Number](04-xu-ly-chuoi.md#p2384): dựng palindrome lớn nhất từ các chữ số bằng tham lam theo cặp.
+
+### Bài liên quan (cùng tag)
+
+- [680. Valid Palindrome II](#p0680) (Greedy, String, Two Pointers)
+- [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, String, Two Pointers)
+- [942. DI String Match](#p0942) (Greedy, String, Two Pointers)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
+- [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)
+- [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](05-toan-va-bit.md#p1850) (Greedy, String, Two Pointers)

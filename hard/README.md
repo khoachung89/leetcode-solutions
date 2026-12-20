@@ -1,6 +1,6 @@
 # Hard problems
 
-462 solved. Back to the [main index](../README.md).
+483 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -466,3 +466,24 @@
 | 2584 | [Split the Array to Make Coprime Products](2584-split-the-array-to-make-coprime-products/solution.md) | Hard | Array, Hash Table, Math, Number Theory, Prime Factorization | Prime factorization + last occurrence of each prime (interval reach) |
 | 2585 | [Number of Ways to Earn Points](2585-number-of-ways-to-earn-points/solution.md) | Hard | Array, Dynamic Programming, Knapsack Problem, Multiple Knapsack | Bounded knapsack counting DP |
 | 2589 | [Minimum Time to Complete All Tasks](2589-minimum-time-to-complete-all-tasks/solution.md) | Hard | Array, Binary Search, Stack, Greedy, Sorting | Greedy by end time, fill latest free seconds |
+| 2603 | [Collect Coins in a Tree](2603-collect-coins-in-a-tree/solution.md) | Hard | Array, Tree, Graph Theory, Topological Sort | Prune coinless leaves, then trim two leaf layers |
+| 2608 | [Shortest Cycle in a Graph](2608-shortest-cycle-in-a-graph/solution.md) | Hard | Breadth-First Search, Graph Theory | BFS from every vertex; a non-tree edge closes a cycle |
+| 2612 | [Minimum Reverse Operations](2612-minimum-reverse-operations/solution.md) | Hard | Array, Hash Table, Breadth-First Search, Union-Find, Ordered Set | BFS with next-unvisited pointers per parity |
+| 2617 | [Minimum Number of Visited Cells in a Grid](2617-minimum-number-of-visited-cells-in-a-grid/solution.md) | Hard | Array, Dynamic Programming, Stack, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Monotonic Stack | BFS with per-row and per-column union-find to skip reached cells |
+| 2642 | [Design Graph With Shortest Path Calculator](2642-design-graph-with-shortest-path-calculator/solution.md) | Hard | Graph Theory, Design, Heap (Priority Queue), Shortest Path | Adjacency list with Dijkstra per query |
+| 2646 | [Minimize the Total Price of the Trips](2646-minimize-the-total-price-of-the-trips/solution.md) | Hard | Array, Dynamic Programming, Tree, Depth-First Search, Graph Theory | Count node usage along trip paths, then tree DP with halve/keep states |
+| 2659 | [Make Array Empty](2659-make-array-empty/solution.md) | Hard | Array, Binary Search, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Ordered Set | Sort positions by value; count wrap-arounds |
+| 2663 | [Lexicographically Smallest Beautiful String](2663-lexicographically-smallest-beautiful-string/solution.md) | Hard | String, Greedy | Greedy: bump the rightmost possible character, refill with the smallest letters |
+| 2681 | [Power of Heroes](2681-power-of-heroes/solution.md) | Hard | Array, Math, Dynamic Programming, Sorting, Prefix Sum | Sort, fix the maximum, running weighted sum of minima |
+| 2699 | [Modify Graph Edge Weights](2699-modify-graph-edge-weights/solution.md) | Hard | Graph Theory, Heap (Priority Queue), Shortest Path | Two Dijkstra passes, raising free edges on the fly |
+| 2709 | [Greatest Common Divisor Traversal](2709-greatest-common-divisor-traversal/solution.md) | Hard | Array, Math, Union-Find, Number Theory, Prime Factorization, Euclidean Algorithm, Greatest Common Divisor | Union-find joining each index with its prime factors (smallest-prime-factor sieve) |
+| 2713 | [Maximum Strictly Increasing Cells in a Matrix](2713-maximum-strictly-increasing-cells-in-a-matrix/solution.md) | Hard | Array, Hash Table, Binary Search, Dynamic Programming, Memoization, Sorting, Matrix, Ordered Set | Sort values, process equal-value groups with best-per-row and best-per-column |
+| 2719 | [Count of Integers](2719-count-of-integers/solution.md) | Hard | Math, String, Dynamic Programming | Digit DP: count(num2) - count(num1) plus a check of num1 |
+| 2732 | [Find a Good Subset of the Matrix](2732-find-a-good-subset-of-the-matrix/solution.md) | Hard | Array, Hash Table, Bit Manipulation, Matrix | Row bitmasks: an all-zero row or two disjoint masks |
+| 2736 | [Maximum Sum Queries](2736-maximum-sum-queries/solution.md) | Hard | Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack | Offline queries sorted by x with a monotonic stack and binary search |
+| 2742 | [Painting the Walls](2742-painting-the-walls/solution.md) | Hard | Array, Dynamic Programming | 0/1 knapsack on walls covered |
+| 2751 | [Robot Collisions](2751-robot-collisions/solution.md) | Hard | Array, Stack, Sorting, Simulation | Sort by position, stack of right-moving robots |
+| 2763 | [Sum of Imbalance Numbers of All Subarrays](2763-sum-of-imbalance-numbers-of-all-subarrays/solution.md) | Hard | Array, Hash Table, Enumeration | Extend each start, count runs of consecutive values incrementally |
+| 2781 | [Length of the Longest Valid Substring](2781-length-of-the-longest-valid-substring/solution.md) | Hard | Array, Hash Table, String, Sliding Window | Sliding window with a hash set of short suffixes |
+| 2790 | [Maximum Number of Groups With Increasing Length](2790-maximum-number-of-groups-with-increasing-length/solution.md) | Hard | Array, Math, Binary Search, Greedy, Sorting | Sort and compare prefix sums with triangular numbers |
+| 2791 | [Count Paths That Can Form a Palindrome in a Tree](2791-count-paths-that-can-form-a-palindrome-in-a-tree/solution.md) | Hard | Hash Table, Bit Manipulation, Tree, Depth-First Search | Root-to-node parity bitmasks counted in a hash map |
