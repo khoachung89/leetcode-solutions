@@ -1,0 +1,15 @@
+{
+  "function": "findAllRecipes",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["bread"], [["yeast", "flour"]], ["yeast", "flour", "corn"]], "output": ["bread"]},
+    {"input": [["bread", "sandwich"], [["yeast", "flour"], ["bread", "meat"]], ["yeast", "flour", "meat"]], "output": ["bread", "sandwich"]},
+    {"input": [["bread", "sandwich", "burger"], [["yeast", "flour"], ["bread", "meat"], ["sandwich", "meat", "bread"]], ["yeast", "flour", "meat"]], "output": ["bread", "sandwich", "burger"]},
+    {"input": [["a", "b"], [["b"], ["a"]], ["x"]], "output": []},
+    {"input": [["a", "b", "c"], [["b"], ["a"], ["x"]], ["x"]], "output": ["c"]},
+    {"input": [["cake"], [["egg", "milk"]], ["egg"]], "output": []},
+    {"input": [["d", "c", "b", "a"], [["c"], ["b"], ["a"], ["s"]], ["s"]], "output": ["a", "b", "c", "d"]},
+    {"input": [["p", "q"], [["s"], ["p", "s"]], ["s", "t"]], "output": ["p", "q"]},
+    {"input": [["tea", "chai", "latte"], [["water", "leaf"], ["tea", "milk", "spice"], ["coffee", "milk"]], ["water", "leaf", "milk"]], "output": ["tea"]}
+  ]
+}

@@ -310,6 +310,8 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["missingRolls", rolls, mean, n]` | a list of `n` values, each in `1..6`, that added to `rolls` make the mean of all `len(rolls) + n` values exactly `mean`; `[]` exactly when no such values exist (the missing total is below `n` or above `6 * n`) (2028) |
 | `["validArrangement", pairs]` | every pair of `pairs` exactly once (duplicates counted), in an order where each pair's end equals the next pair's start (2097) |
 | `["maxSumSubsequence", nums, k]` | a subsequence of `nums` (original order) of length `k` whose sum is the largest possible, the sum of the `k` largest values (2099) |
+| `["recoveredArray", nums]` | an array `arr` of `len(nums) / 2` integers for which some positive integer `k` makes the values `arr[i] - k` and `arr[i] + k` together equal `nums` as a multiset; the only `k` that can work is `min(arr) - min(nums)`, which the validator uses (2122) |
+| `["maxEvenSplit", finalSum]` | a list of distinct positive even integers summing to `finalSum` whose length is the largest possible, the largest `m` with `2 + 4 + ... + 2m = m * (m + 1) <= finalSum`; `[]` exactly when `finalSum` is odd (2178) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

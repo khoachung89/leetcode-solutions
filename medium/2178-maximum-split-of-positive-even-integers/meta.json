@@ -1,0 +1,8 @@
+{
+  "id": 2178,
+  "title": "Maximum Split of Positive Even Integers",
+  "slug": "maximum-split-of-positive-even-integers",
+  "difficulty": "Medium",
+  "tags": ["Math", "Backtracking", "Greedy"],
+  "technique": "Greedy: take 2, 4, 6, ... and fold the remainder into the last"
+}

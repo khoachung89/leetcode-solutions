@@ -1,0 +1,8 @@
+{
+  "id": 2150,
+  "title": "Find All Lonely Numbers in the Array",
+  "slug": "find-all-lonely-numbers-in-the-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Frequency map, check value and both neighbours"
+}

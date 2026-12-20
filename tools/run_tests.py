@@ -264,6 +264,12 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    equals the next pair's start (2097)
       ["maxSumSubsequence", nums, k]  a subsequence of nums (original order) of length k whose sum is
                                    the largest possible, that of the k largest values (2099)
+      ["recoveredArray", nums]     an array arr of len(nums) / 2 integers for which some positive k makes
+                                   {arr[i] - k} and {arr[i] + k} together equal nums as a multiset (k can
+                                   only be min(arr) - min(nums)) (2122)
+      ["maxEvenSplit", finalSum]   distinct positive even integers summing to finalSum, as many as
+                                   possible (the largest m with 2 + 4 + ... + 2m <= finalSum); [] exactly
+                                   when finalSum is odd (2178)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -1952,6 +1958,58 @@ def _v_max_sum_subsequence(got, params, sigmas):
     return None
 
 
+def _v_recovered_array(got, params, sigmas):
+    """[nums]: an array arr of len(nums) / 2 integers for which some positive integer k makes the
+    multiset {arr[i] - k} + {arr[i] + k} equal nums (2122). k can only be min(arr) - min(nums)."""
+    (nums,) = params
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) * 2 != len(nums):
+        return f"got {_short(got)}: {len(got)} values, want len(nums) / 2 = {len(nums) // 2}"
+    if not got:
+        return None
+    from collections import Counter
+    k = min(got) - min(nums)
+    if k <= 0:
+        return (f"got {_short(got)}: its smallest value {min(got)} is not above the smallest of nums "
+                f"{min(nums)}, so no positive k works")
+    have = Counter([x - k for x in got] + [x + k for x in got])
+    want = Counter(nums)
+    if have != want:
+        v = min(x for x in set(have) | set(want) if have[x] != want[x])
+        return (f"got {_short(got)}: with k = {k} (the only k that fits the smallest value) the values "
+                f"arr[i] - k and arr[i] + k hold {v} {have[v]} time(s), but nums holds it {want[v]} time(s)")
+    return None
+
+
+def _v_max_even_split(got, params, sigmas):
+    """[finalSum]: distinct positive even integers summing to finalSum, as many as possible: the
+    largest m with m * (m + 1) <= finalSum (2 + 4 + ... + 2m); [] exactly when finalSum is odd (2178)."""
+    (final_sum,) = params
+    why = _int_list(got)
+    if why:
+        return why
+    if final_sum % 2:
+        return None if got == [] else f"got {_short(got)}, want []: {final_sum} is odd"
+    m = int((final_sum) ** 0.5)
+    while m * (m + 1) > final_sum:
+        m -= 1
+    while (m + 1) * (m + 2) <= final_sum:
+        m += 1
+    bad = [x for x in got if x <= 0 or x % 2]
+    if bad:
+        return f"got {_short(got)}: {bad[0]} is not a positive even integer"
+    if len(set(got)) != len(got):
+        dup = next(x for x in got if got.count(x) > 1)
+        return f"got {_short(got)}: {dup} is used more than once"
+    if sum(got) != final_sum:
+        return f"got {_short(got)}: they sum to {sum(got)}, want {final_sum}"
+    if len(got) != m:
+        return f"got {_short(got)}: {len(got)} values, but {m} is possible (2 + 4 + ... + {2 * m} <= {final_sum})"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1996,6 +2054,8 @@ VALIDATORS = {  # name -> (function, number of params)
     "missingRolls": (_v_missing_rolls, 3),
     "validArrangement": (_v_valid_arrangement, 1),
     "maxSumSubsequence": (_v_max_sum_subsequence, 2),
+    "recoveredArray": (_v_recovered_array, 1),
+    "maxEvenSplit": (_v_max_even_split, 1),
 }
 
 

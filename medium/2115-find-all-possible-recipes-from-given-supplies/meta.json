@@ -1,0 +1,8 @@
+{
+  "id": 2115,
+  "title": "Find All Possible Recipes from Given Supplies",
+  "slug": "find-all-possible-recipes-from-given-supplies",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Graph Theory", "Topological Sort", "Directed Acyclic Graph"],
+  "technique": "Topological sort (Kahn's algorithm) from the supplies"
+}

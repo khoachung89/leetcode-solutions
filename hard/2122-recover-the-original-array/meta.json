@@ -1,0 +1,8 @@
+{
+  "id": 2122,
+  "title": "Recover the Original Array",
+  "slug": "recover-the-original-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Sorting", "Enumeration"],
+  "technique": "Enumerate 2k from the smallest value, then greedy two-pointer matching"
+}
