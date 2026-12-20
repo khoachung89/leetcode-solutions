@@ -280,6 +280,11 @@ function runCase(mod, spec, tc) {
     const [target, arr] = JSON.parse(JSON.stringify(tc.input));
     args = [target, new S.MountainArray(arr)];
     argTypes = [null, "Ignored"];
+  } else if (types.input === "CustomFunction") {
+    // LeetCode 1237: [function_id, z] -> findSolution(customfunction, z)
+    const { functionId, z } = S.checkCustomFunction(tc.input);
+    args = [new S.CustomFunction(functionId), z];
+    argTypes = ["Ignored", null];
   } else {
     args = buildArgs(JSON.parse(JSON.stringify(tc.input)), argTypes, ctx, null);
   }

@@ -1,0 +1,8 @@
+{
+  "id": 1238,
+  "title": "Circular Permutation in Binary Representation",
+  "slug": "circular-permutation-in-binary-representation",
+  "difficulty": "Medium",
+  "tags": ["Math", "Backtracking", "Bit Manipulation"],
+  "technique": "Gray code shifted by XOR with start"
+}

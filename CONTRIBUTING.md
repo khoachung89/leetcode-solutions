@@ -172,6 +172,15 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
     limit is 100) throws at once, so a linear scan fails fast, and so does an index outside `arr`; `length()` is free.
     An `arr` that is not a mountain (at least 3 integers, strictly rising to a peak inside it, then strictly falling)
     fails the case.
+  - `CustomFunction` (whole input, for LeetCode 1237): `"types": {"input": "CustomFunction"}` with `input` written as
+    `[function_id, z]`, LeetCode's own test form. The function is called with `(customfunction, z)`, where
+    `customfunction` is LeetCode's `CustomFunction` (provided in `tools/` in every language; in TypeScript
+    `import { CustomFunction } from "../../tools/ts/structures"` for the type; in C# the class `CustomFunction` with
+    `f`, alias `F`): `f(x, y)` evaluates LeetCode's hidden function number `function_id`: 1 `x + y`, 2 `x * y`,
+    3 `x^2 + y`, 4 `x + y^2`, 5 `x^2 + y^2`, 6 `(x + y)^2`, 7 `x^3 + y^3`, 8 `x^2 * y`, 9 `x * y^2`. An `x` or `y`
+    outside `1..1000` (LeetCode's range) throws at once. A `function_id` outside `1..9` or a `z` below 1 fails the
+    case. The result is the function's return value; use `"judge": {"mode": "unordered"}`, since the pairs may come
+    in any order.
   - With `inplace`, a typed argument is read back with its type after the call (a `CycleList` reads back as `[values, pos]`).
 - `judge.mode`: `exact` (default), `float`, `unordered`, `unordered_nested`,
   `inplace` (compare argument `arg` after the call, for void functions),
@@ -272,6 +281,10 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["splitParentheses", seq]` | a list of `len(seq)` labels, each `0` or `1`, such that the characters marked `0` and those marked `1` each form a valid parentheses string and the larger of their two depths is `ceil(depth(seq) / 2)`, the smallest possible (1111) |
 | `["alphabetBoardPath", target]` | a string of moves `U`, `D`, `L`, `R`, `!` that starts on `'a'` of LeetCode 1138's board (rows `abcde` ... `uvwxy`, then a last row holding only `z`), never leaves the board, spells `target` with its `!` marks and has the shortest length: the Manhattan distances between consecutive letters (starting from `'a'`) plus `len(target)` (1138) |
 | `["zeroSumRemoval", values]` | with a `ListNode` return (read back as its values): a list that repeatedly removing consecutive zero-sum runs from `values` can leave, with no zero-sum run left in it. Reachable means `values` with some gaps taken out, each gap (before the first kept item, between two kept items, after the last) summing to zero (1171) |
+| `["groupedTopoOrder", n, m, group, beforeItems]` | an order of the items `0..n-1` in which the items of each group (`group[i]` in `0..m-1`; `-1` means no group) stand next to each other and every `j` in `beforeItems[i]` comes before `i`; `[]` exactly when no such order exists, which the validator decides itself (the item graph and the graph between groups, each ungrouped item its own group, must both be acyclic) (1203) |
+| `["grayCycle", n, start]` | a permutation of `0..2^n - 1` that starts with `start`, in which every two neighbours, the last and the first included, differ in exactly one bit (1238) |
+| `["twoRowMatrix", upper, lower, colsum]` | a `2 x len(colsum)` matrix of 0s and 1s whose rows sum to `upper` and `lower` and whose column `j` sums to `colsum[j]`; `[]` exactly when none exists (the sums disagree, or more columns hold 2 than `upper` or `lower` allows) (1253) |
+| `["sizedGroups", groupSizes]` | a list of groups (lists of people `0..n-1`) holding every person exactly once, each group exactly as large as `groupSizes[p]` for every member `p` (1282) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

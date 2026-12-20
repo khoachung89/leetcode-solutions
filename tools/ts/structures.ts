@@ -213,3 +213,34 @@ export class MountainArray {
     return this.arr.length;
   }
 }
+
+// LeetCode 1237's CustomFunction API: f(x, y) evaluates the hidden function picked by function_id
+// (1: x + y, 2: x * y, 3: x^2 + y, 4: x + y^2, 5: x^2 + y^2, 6: (x + y)^2, 7: x^3 + y^3, 8: x^2 * y,
+// 9: x * y^2). The harness supplies the object (built from [function_id, z] by tools/js/structures.js);
+// x and y outside 1..1000 throw.
+export class CustomFunction {
+  private fn: (x: number, y: number) => number;
+  calls = 0;
+  constructor(functionId: number) {
+    const fns: Record<number, (x: number, y: number) => number> = {
+      1: (x, y) => x + y,
+      2: (x, y) => x * y,
+      3: (x, y) => x * x + y,
+      4: (x, y) => x + y * y,
+      5: (x, y) => x * x + y * y,
+      6: (x, y) => (x + y) * (x + y),
+      7: (x, y) => x * x * x + y * y * y,
+      8: (x, y) => x * x * y,
+      9: (x, y) => x * y * y,
+    };
+    if (!fns[functionId]) throw new Error("CustomFunction: function_id must be in 1..9");
+    this.fn = fns[functionId];
+  }
+  f(x: number, y: number): number {
+    this.calls++;
+    for (const [name, v] of [["x", x], ["y", y]] as [string, number][])
+      if (!(Number.isInteger(v) && v >= 1 && v <= 1000))
+        throw new Error("CustomFunction.f: " + name + " = " + v + " is outside 1..1000");
+    return this.fn(x, y);
+  }
+}

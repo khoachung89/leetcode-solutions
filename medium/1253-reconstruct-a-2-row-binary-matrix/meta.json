@@ -1,0 +1,8 @@
+{
+  "id": 1253,
+  "title": "Reconstruct a 2-Row Binary Matrix",
+  "slug": "reconstruct-a-2-row-binary-matrix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Matrix"],
+  "technique": "Greedy: place the forced 2-columns, then split the 1-columns"
+}

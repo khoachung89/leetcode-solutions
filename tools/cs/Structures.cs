@@ -287,3 +287,40 @@ public class MountainArray
 
     public int length() => Length();
 }
+
+// LeetCode 1237's CustomFunction: f(x, y) (F also works) evaluates the hidden function picked by
+// function_id (1: x + y, 2: x * y, 3: x^2 + y, 4: x + y^2, 5: x^2 + y^2, 6: (x + y)^2, 7: x^3 + y^3,
+// 8: x^2 * y, 9: x * y^2). x and y must be in 1..1000 (LeetCode's range), else f throws.
+public class CustomFunction
+{
+    public const int MaxArg = 1000;
+    private readonly int id;
+    public int Calls;
+
+    public CustomFunction(int functionId)
+    {
+        if (functionId < 1 || functionId > 9) throw new Exception("CustomFunction: function_id must be in 1..9");
+        id = functionId;
+    }
+
+    public int f(int x, int y)
+    {
+        Calls++;
+        if (x < 1 || x > MaxArg) throw new Exception($"CustomFunction.f: x = {x} is outside 1..{MaxArg}");
+        if (y < 1 || y > MaxArg) throw new Exception($"CustomFunction.f: y = {y} is outside 1..{MaxArg}");
+        return id switch
+        {
+            1 => x + y,
+            2 => x * y,
+            3 => x * x + y,
+            4 => x + y * y,
+            5 => x * x + y * y,
+            6 => (x + y) * (x + y),
+            7 => x * x * x + y * y * y,
+            8 => x * x * y,
+            _ => x * y * y,
+        };
+    }
+
+    public int F(int x, int y) => f(x, y);
+}

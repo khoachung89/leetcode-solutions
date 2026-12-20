@@ -1,0 +1,8 @@
+{
+  "id": 1261,
+  "title": "Find Elements in a Contaminated Binary Tree",
+  "slug": "find-elements-in-a-contaminated-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Tree", "Depth-First Search", "Breadth-First Search", "Design", "Binary Tree"],
+  "technique": "DFS recovery of heap-style values into a hash set"
+}

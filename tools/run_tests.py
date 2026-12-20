@@ -102,6 +102,13 @@ TYPES (arguments and return values; anything else is plain JSON)
                    the case fails. get calls are counted: the 101st (LeetCode's limit is 100) throws at
                    once, and so does an index outside arr; length() is free. The result is the return
                    value, judged as usual.
+  CustomFunction   whole input ("types": {"input": "CustomFunction"}, LeetCode 1237): [function_id, z] ->
+                   calls the function with (customfunction, z), where customfunction is LeetCode's
+                   CustomFunction (tools/structures in every language; C# f, alias F): f(x, y) evaluates
+                   LeetCode's hidden function number function_id (1: x + y, 2: x * y, 3: x^2 + y, 4: x + y^2,
+                   5: x^2 + y^2, 6: (x + y)^2, 7: x^3 + y^3, 8: x^2 * y, 9: x * y^2). x or y outside
+                   1..1000 (LeetCode's range) throws. function_id outside 1..9 or z < 1 fails the case.
+                   The result is the return value; judge the pairs with "unordered".
 
 DESIGN TYPES ("design": true)
   "types": {"ctor": [type, ...], "methods": {"name": {"args": [type, ...], "return": type}}}
@@ -201,6 +208,18 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["zeroSumRemoval", values]   (ListNode return, read back as values) a list left by removing
                                    consecutive zero-sum runs of values (values with gaps taken out,
                                    every gap summing to zero) that has no zero-sum run left (1171)
+      ["groupedTopoOrder", n, m, group, beforeItems]  an order of the items 0..n-1 with each group's
+                                   items (group[i] in 0..m-1, -1 = none) next to each other and every j
+                                   in beforeItems[i] before i; [] exactly when none exists (the validator
+                                   decides: the item graph and the graph between groups, each ungrouped
+                                   item its own group, must both be acyclic) (1203)
+      ["grayCycle", n, start]      a permutation of 0..2^n - 1 starting with start, every two neighbours
+                                   (the last and the first too) differing in exactly one bit (1238)
+      ["twoRowMatrix", upper, lower, colsum]  a 2 x len(colsum) 0/1 matrix with row sums upper and lower
+                                   and column sums colsum; [] exactly when none exists (sums disagree, or
+                                   more 2-columns than upper or lower) (1253)
+      ["sizedGroups", groupSizes]  a list of groups holding every person 0..n-1 exactly once, each group
+                                   as large as groupSizes[p] of each of its members p (1282)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -494,6 +513,9 @@ def _py_run_case(mod, spec, tc):
     elif whole == "MountainArray":
         target, arr = copy.deepcopy(tc["input"])
         args, arg_types = [target, S.MountainArray(arr)], [None, "Ignored"]
+    elif whole == "CustomFunction":
+        fid, z = S.check_custom_function(copy.deepcopy(tc["input"]))
+        args, arg_types = [S.CustomFunction(fid), z], ["Ignored", None]
     else:
         args = _py_build_args(copy.deepcopy(tc["input"]), arg_types, ctx)
     ret = getattr(mod.Solution(), spec["function"])(*args)
@@ -1393,6 +1415,119 @@ def _v_zero_sum_removal(got, params, sigmas):
     return None
 
 
+def _topo_order(nodes, edges):
+    """A topological order of nodes under edges [(a, b): a before b], or None when there is a cycle."""
+    indeg = {v: 0 for v in nodes}
+    out = {v: [] for v in nodes}
+    for a, b in edges:
+        out[a].append(b)
+        indeg[b] += 1
+    queue = [v for v in nodes if indeg[v] == 0]
+    for v in queue:
+        for w in out[v]:
+            indeg[w] -= 1
+            if indeg[w] == 0:
+                queue.append(w)
+    return queue if len(queue) == len(nodes) else None
+
+
+def _v_grouped_topo_order(got, params, sigmas):
+    """[n, m, group, beforeItems]: an order of the items 0..n-1 in which the items of each group
+    (group[i] in 0..m-1; -1 means no group) stand next to each other and every j in beforeItems[i]
+    comes before i; [] exactly when no such order exists, which the validator decides itself: the item
+    graph and the graph between groups (each ungrouped item its own group) must both be acyclic (1203)."""
+    n, m, group, before = params
+    if not (len(group) == n and len(before) == n):
+        raise ValueError("group and beforeItems must each have n entries")
+    gid = [g if g != -1 else m + i for i, g in enumerate(group)]
+    item_edges = [(j, i) for i in range(n) for j in before[i]]
+    group_edges = {(gid[j], gid[i]) for j, i in item_edges if gid[j] != gid[i]}
+    possible = (_topo_order(range(n), item_edges) is not None
+                and _topo_order(sorted(set(gid)), group_edges) is not None)
+    if not possible:
+        return None if got == [] else f"got {_short(got)}, want [] (the dependencies leave no valid order)"
+    why = _permutation_of(got, list(range(n)), f"0..{n - 1}")
+    if why:
+        return why
+    pos = {v: k for k, v in enumerate(got)}
+    for i in range(n):
+        for j in before[i]:
+            if pos[j] > pos[i]:
+                return (f"got {_short(got)}: item {j} must come before item {i}, but stands at index {pos[j]}, "
+                        f"after item {i} at index {pos[i]}")
+    first, last, size = {}, {}, {}
+    for k, v in enumerate(got):
+        g = group[v]
+        if g == -1:
+            continue
+        first.setdefault(g, k)
+        last[g] = k
+        size[g] = size.get(g, 0) + 1
+    for g in sorted(first):
+        if last[g] - first[g] + 1 != size[g]:
+            return (f"got {_short(got)}: the {size[g]} items of group {g} are spread over indexes "
+                    f"{first[g]}..{last[g]} instead of standing together")
+    return None
+
+
+def _v_gray_cycle(got, params, sigmas):
+    """[n, start]: a permutation of 0..2^n - 1 that starts with start and in which every two neighbours,
+    the last and the first included, differ in exactly one bit (1238)."""
+    n, start = params
+    size = 1 << n
+    if not 0 <= start < size:
+        raise ValueError(f"start = {start} is outside 0..{size - 1}")
+    why = _permutation_of(got, list(range(size)), f"0..{size - 1}")
+    if why:
+        return why
+    if got[0] != start:
+        return f"got {_short(got)}: it starts with {got[0]}, want start = {start}"
+    for k in range(size):
+        a, b = got[k], got[(k + 1) % size]
+        if size > 1 and bin(a ^ b).count("1") != 1:
+            return f"got {_short(got)}: neighbours {a} (index {k}) and {b} (index {(k + 1) % size}) differ in more than one bit"
+    return None
+
+
+def _v_two_row_matrix(got, params, sigmas):
+    """[upper, lower, colsum]: a 2 x len(colsum) matrix of 0s and 1s whose first row sums to upper, second
+    row to lower and column j to colsum[j]; [] exactly when none exists (the sums disagree, or more
+    columns hold 2 than upper or lower allows) (1253)."""
+    upper, lower, colsum = params
+    twos = sum(1 for c in colsum if c == 2)
+    if sum(colsum) != upper + lower or twos > min(upper, lower):
+        return None if got == [] else f"got {_short(got)}, want [] (no matrix has these sums)"
+    if not (isinstance(got, list) and len(got) == 2 and all(isinstance(r, list) and len(r) == len(colsum) for r in got)):
+        return f"got {_short(got)}, want 2 rows of {len(colsum)} values"
+    for r, row in enumerate(got):
+        for j, v in enumerate(row):
+            if v not in (0, 1) or isinstance(v, bool):
+                return f"got {_short(got)}: row {r}, column {j} holds {v!r}, want 0 or 1"
+    if sum(got[0]) != upper or sum(got[1]) != lower:
+        return f"got {_short(got)}: row sums {sum(got[0])} and {sum(got[1])}, want upper = {upper} and lower = {lower}"
+    for j, c in enumerate(colsum):
+        if got[0][j] + got[1][j] != c:
+            return f"got {_short(got)}: column {j} sums to {got[0][j] + got[1][j]}, want colsum[{j}] = {c}"
+    return None
+
+
+def _v_sized_groups(got, params, sigmas):
+    """[groupSizes]: a list of groups (lists of people 0..n-1) holding every person exactly once, in
+    which every group's size equals groupSizes[p] for each person p in it (1282)."""
+    (sizes,) = params
+    if not (isinstance(got, list) and all(_int_list(g) is None for g in got)):
+        return f"got {_short(got)}, want a list of lists of integers"
+    flat = [p for g in got for p in g]
+    why = _permutation_of(flat, list(range(len(sizes))), f"the people 0..{len(sizes) - 1}")
+    if why:
+        return f"every person must be in exactly one group: {why}"
+    for g in got:
+        for p in g:
+            if sizes[p] != len(g):
+                return f"got {_short(got)}: person {p} is in the group {_short(g)} of size {len(g)}, want size {sizes[p]}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1417,6 +1552,10 @@ VALIDATORS = {  # name -> (function, number of params)
     "splitParentheses": (_v_split_parentheses, 1),
     "alphabetBoardPath": (_v_alphabet_board_path, 1),
     "zeroSumRemoval": (_v_zero_sum_removal, 1),
+    "groupedTopoOrder": (_v_grouped_topo_order, 4),
+    "grayCycle": (_v_gray_cycle, 2),
+    "twoRowMatrix": (_v_two_row_matrix, 3),
+    "sizedGroups": (_v_sized_groups, 1),
 }
 
 

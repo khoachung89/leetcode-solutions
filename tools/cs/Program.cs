@@ -62,7 +62,8 @@ public static class Harness
         bool interactive = whole == "BadVersion" || whole == "GuessGame";
         bool master = whole == "Master";
         bool mountain = whole == "MountainArray";
-        int argCount = intersect || master || mountain ? 2 : whole == "ListAndNode" || interactive ? 1 : whole == "Rand7" ? 0 : input.Count;
+        bool custom = whole == "CustomFunction";
+        int argCount = intersect || master || mountain || custom ? 2 : whole == "ListAndNode" || interactive ? 1 : whole == "Rand7" ? 0 : input.Count;
         var method = type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
             .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == argCount)
             .FirstOrDefault() ?? throw new Exception("method not found: " + fname);
@@ -71,6 +72,7 @@ public static class Harness
         string retType = spec["types"]?["return"]?.GetValue<string>();
         string ArgType(int i) => intersect ? "ListNode" : whole == "ListAndNode" ? "ListAndNode" : interactive ? null
             : master || mountain ? (i == 1 ? "Ignored" : null)
+            : custom ? (i == 0 ? "Ignored" : null)
             : argTypes != null && i < argTypes.Count ? argTypes[i]?.GetValue<string>() : null;
         var ctx = new Ctx();
         var callArgs = new object[ps.Length];
@@ -125,6 +127,15 @@ public static class Harness
             var arr = input[1].AsArray().Select(x => x.GetValue<int>()).ToArray();
             callArgs[0] = input[0].GetValue<int>();
             callArgs[1] = new MountainArray(arr);
+        }
+        else if (custom)
+        {
+            // LeetCode 1237: [function_id, z] -> FindSolution(customfunction, z)
+            if (input.Count != 2) throw new Exception("CustomFunction: input must be [function_id, z]");
+            int z = input[1].GetValue<int>();
+            if (z < 1) throw new Exception("CustomFunction: z must be a positive integer");
+            callArgs[0] = new CustomFunction(input[0].GetValue<int>());
+            callArgs[1] = z;
         }
         else
             callArgs = BuildArgs(ps, input, i => ArgType(i), ctx);

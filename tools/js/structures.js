@@ -600,7 +600,49 @@ class MountainArray {
   }
 }
 
+// LeetCode 1237's hidden functions by function_id: each one strictly increases in x and in y.
+const CUSTOM_FUNCTIONS = {
+  1: (x, y) => x + y,
+  2: (x, y) => x * y,
+  3: (x, y) => x * x + y,
+  4: (x, y) => x + y * y,
+  5: (x, y) => x * x + y * y,
+  6: (x, y) => (x + y) * (x + y),
+  7: (x, y) => x * x * x + y * y * y,
+  8: (x, y) => x * x * y,
+  9: (x, y) => x * y * y,
+};
+const CUSTOM_FUNCTION_MAX = 1000; // LeetCode: the answers have 1 <= x, y <= 1000
+
+// [function_id, z] of LeetCode 1237: function_id in 1..9 and z a positive integer, else throws.
+function checkCustomFunction(value) {
+  if (!(Array.isArray(value) && value.length === 2 && value.every((v) => Number.isInteger(v))))
+    throw new Error("CustomFunction: input must be [function_id, z]");
+  const [functionId, z] = value;
+  if (!CUSTOM_FUNCTIONS[functionId]) throw new Error("CustomFunction: function_id must be in 1..9");
+  if (z < 1) throw new Error("CustomFunction: z must be a positive integer");
+  return { functionId, z };
+}
+
+// LeetCode 1237's CustomFunction: f(x, y) evaluates the hidden function picked by function_id.
+// x and y must be integers in 1..1000 (LeetCode's range), else f throws.
+class CustomFunction {
+  constructor(functionId) {
+    this._f = CUSTOM_FUNCTIONS[functionId];
+    this.calls = 0;
+  }
+  f(x, y) {
+    this.calls++;
+    for (const [name, v] of [["x", x], ["y", y]])
+      if (!(Number.isInteger(v) && v >= 1 && v <= CUSTOM_FUNCTION_MAX))
+        throw new Error("CustomFunction.f: " + name + " = " + v + " is outside 1.." + CUSTOM_FUNCTION_MAX);
+    return this._f(x, y);
+  }
+}
+
 module.exports = {
+  CustomFunction,
+  checkCustomFunction,
   MountainArray,
   checkMountain,
   Master,

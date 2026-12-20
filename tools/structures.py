@@ -666,3 +666,48 @@ def check_mountain(arr):
         i += 1
     if peak == 0 or peak == len(arr) - 1 or i != len(arr) - 1:
         raise ValueError("MountainArray: arr must rise strictly to a peak inside it, then fall strictly")
+
+
+# LeetCode 1237's hidden functions by function_id: each one strictly increases in x and in y.
+CUSTOM_FUNCTIONS = {
+    1: lambda x, y: x + y,
+    2: lambda x, y: x * y,
+    3: lambda x, y: x * x + y,
+    4: lambda x, y: x + y * y,
+    5: lambda x, y: x * x + y * y,
+    6: lambda x, y: (x + y) * (x + y),
+    7: lambda x, y: x ** 3 + y ** 3,
+    8: lambda x, y: x * x * y,
+    9: lambda x, y: x * y * y,
+}
+CUSTOM_FUNCTION_MAX = 1000  # LeetCode: the answers have 1 <= x, y <= 1000
+
+
+def check_custom_function(value):
+    """[function_id, z] of LeetCode 1237: function_id in 1..9 and z a positive integer, else ValueError."""
+    if not (isinstance(value, list) and len(value) == 2
+            and all(isinstance(v, int) and not isinstance(v, bool) for v in value)):
+        raise ValueError("CustomFunction: input must be [function_id, z]")
+    fid, z = value
+    if fid not in CUSTOM_FUNCTIONS:
+        raise ValueError("CustomFunction: function_id must be in 1..9")
+    if z < 1:
+        raise ValueError("CustomFunction: z must be a positive integer")
+    return fid, z
+
+
+class CustomFunction:
+    """LeetCode 1237's CustomFunction: f(x, y) evaluates the hidden function picked by function_id
+    (1: x + y, 2: x * y, 3: x^2 + y, 4: x + y^2, 5: x^2 + y^2, 6: (x + y)^2, 7: x^3 + y^3, 8: x^2 * y,
+    9: x * y^2). x and y must be integers in 1..1000 (LeetCode's range), else f raises."""
+
+    def __init__(self, function_id):
+        self._f = CUSTOM_FUNCTIONS[function_id]
+        self.calls = 0
+
+    def f(self, x: int, y: int) -> int:
+        self.calls += 1
+        for name, v in (("x", x), ("y", y)):
+            if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= CUSTOM_FUNCTION_MAX:
+                raise ValueError(f"CustomFunction.f: {name} = {v!r} is outside 1..{CUSTOM_FUNCTION_MAX}")
+        return self._f(x, y)

@@ -1,0 +1,13 @@
+{
+  "function": "circularPermutation",
+  "cases": [
+    {"input": [2, 3], "output": {"$check": ["grayCycle", 2, 3]}},
+    {"input": [3, 2], "output": {"$check": ["grayCycle", 3, 2]}},
+    {"input": [1, 0], "output": {"$check": ["grayCycle", 1, 0]}},
+    {"input": [1, 1], "output": {"$check": ["grayCycle", 1, 1]}},
+    {"input": [4, 0], "output": {"$check": ["grayCycle", 4, 0]}},
+    {"input": [5, 31], "output": {"$check": ["grayCycle", 5, 31]}},
+    {"input": [10, 700], "output": {"$check": ["grayCycle", 10, 700]}},
+    {"input": [16, 12345], "output": {"$check": ["grayCycle", 16, 12345]}}
+  ]
+}
