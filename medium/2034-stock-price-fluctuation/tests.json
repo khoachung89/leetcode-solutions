@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["StockPrice", "update", "update", "current", "maximum", "update", "maximum", "update", "minimum"],
+     "args": [[], [1, 10], [2, 5], [], [], [1, 3], [], [4, 2], []],
+     "output": [null, null, null, 5, 10, null, 5, null, 2]},
+    {"ops": ["StockPrice", "update", "current", "maximum", "minimum"],
+     "args": [[], [7, 42], [], [], []],
+     "output": [null, null, 42, 42, 42]},
+    {"ops": ["StockPrice", "update", "update", "update", "current", "update", "current", "maximum", "minimum"],
+     "args": [[], [5, 1], [3, 9], [4, 6], [], [5, 20], [], [], []],
+     "output": [null, null, null, null, 1, null, 20, 20, 6]},
+    {"ops": ["StockPrice", "update", "update", "update", "maximum", "minimum", "update", "update", "maximum", "minimum", "current"],
+     "args": [[], [1, 100], [2, 100], [3, 1], [], [], [1, 50], [2, 50], [], [], []],
+     "output": [null, null, null, null, 100, 1, null, null, 50, 1, 1]},
+    {"ops": ["StockPrice", "update", "update", "minimum", "update", "minimum", "maximum"],
+     "args": [[], [1000000000, 1], [1, 1000000000], [], [1000000000, 1000000000], [], []],
+     "output": [null, null, null, 1, null, 1000000000, 1000000000]}
+  ]
+}

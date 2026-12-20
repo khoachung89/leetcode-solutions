@@ -1,0 +1,13 @@
+{
+  "function": "winnerOfGame",
+  "cases": [
+    {"input": ["AAABABB"], "output": true},
+    {"input": ["AA"], "output": false},
+    {"input": ["ABBBBBBBAAA"], "output": false},
+    {"input": ["A"], "output": false},
+    {"input": ["AAA"], "output": true},
+    {"input": ["BBB"], "output": false},
+    {"input": ["AAAABBBB"], "output": false},
+    {"input": ["AAAAABBBB"], "output": true}
+  ]
+}

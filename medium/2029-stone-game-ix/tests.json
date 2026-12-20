@@ -1,0 +1,13 @@
+{
+  "function": "stoneGameIX",
+  "cases": [
+    {"input": [[2, 1]], "output": true},
+    {"input": [[2]], "output": false},
+    {"input": [[5, 1, 2, 4, 3]], "output": false},
+    {"input": [[3]], "output": false},
+    {"input": [[1, 1, 1, 1]], "output": false},
+    {"input": [[3, 1, 1, 1, 1]], "output": true},
+    {"input": [[3, 3, 1, 2]], "output": true},
+    {"input": [[3, 1, 2, 2]], "output": false}
+  ]
+}

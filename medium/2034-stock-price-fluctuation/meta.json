@@ -1,0 +1,8 @@
+{
+  "id": 2034,
+  "title": "Stock Price Fluctuation",
+  "slug": "stock-price-fluctuation",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Design", "Heap (Priority Queue)", "Data Stream", "Ordered Set"],
+  "technique": "Hash map plus two heaps with lazy deletion"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2033,
+  "title": "Minimum Operations to Make a Uni-Value Grid",
+  "slug": "minimum-operations-to-make-a-uni-value-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Sorting", "Matrix"],
+  "technique": "Same remainder check, then move everything to the median"
+}
