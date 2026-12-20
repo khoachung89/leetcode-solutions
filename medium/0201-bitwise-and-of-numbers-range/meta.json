@@ -1,0 +1,8 @@
+{
+  "id": 201,
+  "title": "Bitwise AND of Numbers Range",
+  "slug": "bitwise-and-of-numbers-range",
+  "difficulty": "Medium",
+  "tags": ["Bit Manipulation"],
+  "technique": "Common binary prefix of the two bounds"
+}

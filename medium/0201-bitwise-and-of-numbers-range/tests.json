@@ -1,0 +1,15 @@
+{
+  "function": "rangeBitwiseAnd",
+  "cases": [
+    {"input": [5, 7], "output": 4},
+    {"input": [0, 0], "output": 0},
+    {"input": [1, 2147483647], "output": 0},
+    {"input": [7, 7], "output": 7},
+    {"input": [2147483646, 2147483647], "output": 2147483646},
+    {"input": [1073741824, 2147483647], "output": 1073741824},
+    {"input": [0, 1], "output": 0},
+    {"input": [12, 15], "output": 12},
+    {"input": [8, 16], "output": 0},
+    {"input": [26, 30], "output": 24}
+  ]
+}

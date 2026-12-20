@@ -1,0 +1,8 @@
+{
+  "id": 205,
+  "title": "Isomorphic Strings",
+  "slug": "isomorphic-strings",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Two hash maps checking the character mapping in both directions"
+}

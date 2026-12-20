@@ -1,0 +1,14 @@
+{
+  "function": "hammingWeight",
+  "cases": [
+    {"input": [11], "output": 3},
+    {"input": [128], "output": 1},
+    {"input": [2147483645], "output": 30},
+    {"input": [0], "output": 0},
+    {"input": [1], "output": 1},
+    {"input": [4294967295], "output": 32},
+    {"input": [2147483648], "output": 1},
+    {"input": [4294967293], "output": 31},
+    {"input": [2863311530], "output": 16}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "function": "isIsomorphic",
+  "cases": [
+    {"input": ["egg", "add"], "output": true},
+    {"input": ["foo", "bar"], "output": false},
+    {"input": ["paper", "title"], "output": true},
+    {"input": ["badc", "baba"], "output": false},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["a", "b"], "output": true},
+    {"input": ["ab", "aa"], "output": false},
+    {"input": ["13", "42"], "output": true},
+    {"input": ["a b", "x!y"], "output": true},
+    {"input": ["abab", "baba"], "output": true}
+  ]
+}
