@@ -1,0 +1,8 @@
+{
+  "id": 217,
+  "title": "Contains Duplicate",
+  "slug": "contains-duplicate",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Hash set of values seen so far"
+}

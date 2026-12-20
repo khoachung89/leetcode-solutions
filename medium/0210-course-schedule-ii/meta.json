@@ -1,0 +1,8 @@
+{
+  "id": 210,
+  "title": "Course Schedule II",
+  "slug": "course-schedule-ii",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory", "Topological Sort"],
+  "technique": "Kahn's topological sort (BFS on in-degrees)"
+}
