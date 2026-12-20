@@ -1,0 +1,8 @@
+{
+  "id": 1379,
+  "title": "Find a Corresponding Node of a Binary Tree in a Clone of That Tree",
+  "slug": "find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Lockstep DFS over both trees, matching target by identity"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1374,
+  "title": "Generate a String With Characters That Have Odd Counts",
+  "slug": "generate-a-string-with-characters-that-have-odd-counts",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Parity case split: n of one letter, or n - 1 of one and 1 of another"
+}

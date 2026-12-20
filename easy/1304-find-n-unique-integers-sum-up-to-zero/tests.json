@@ -1,0 +1,13 @@
+{
+  "function": "sumZero",
+  "cases": [
+    {"input": [5], "output": {"$check": ["zeroSumDistinct", 5]}},
+    {"input": [3], "output": {"$check": ["zeroSumDistinct", 3]}},
+    {"input": [1], "output": {"$check": ["zeroSumDistinct", 1]}},
+    {"input": [2], "output": {"$check": ["zeroSumDistinct", 2]}},
+    {"input": [4], "output": {"$check": ["zeroSumDistinct", 4]}},
+    {"input": [6], "output": {"$check": ["zeroSumDistinct", 6]}},
+    {"input": [999], "output": {"$check": ["zeroSumDistinct", 999]}},
+    {"input": [1000], "output": {"$check": ["zeroSumDistinct", 1000]}}
+  ]
+}

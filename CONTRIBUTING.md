@@ -102,6 +102,15 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
     a node of that tree by identity (for example a new node with the same value) fails the case. Example:
     `"types": {"args": ["TreeNode", "TreeNodeRef", "TreeNodeRef"], "return": "TreeNodeRef"}`,
     `{"input": [[6, 2, 8], 2, 8], "output": 6}`.
+  - `ClonedTree` (whole input, for LeetCode 1379): `"types": {"input": "ClonedTree", "return": "ClonedNode"}` with
+    `input` written in LeetCode's form `[tree, target]`. The harness builds **two separate trees** from the same
+    level-order array and calls the function with `(original, cloned, node)`, where `node` is the first node (level
+    order) of `original` whose value is `target`. A `target` that is null or not in the tree fails the case.
+  - `ClonedNode` (return only, with a `ClonedTree` input): the result is the returned node's **value**, or null. It must
+    be the cloned tree's node at `node`'s level-order position, by identity; otherwise the case fails and says whether
+    the node belongs to the original tree, is another node of the clone (for example the first clone node with the
+    same value when values repeat), or belongs to neither. Example: `{"input": [[7, 4, 3, null, null, 6, 19], 3],
+    "output": 3}`.
   - `ListAndNode` (whole input, for LeetCode 237): `"types": {"input": "ListAndNode"}` with `input` written as
     `[values, nodeValue]`. The harness builds the list and calls the function with **only** the first node holding
     `nodeValue`. With `"judge": {"mode": "inplace", "arg": 0}`, argument 0 reads back as the whole list from the original
@@ -285,6 +294,10 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["grayCycle", n, start]` | a permutation of `0..2^n - 1` that starts with `start`, in which every two neighbours, the last and the first included, differ in exactly one bit (1238) |
 | `["twoRowMatrix", upper, lower, colsum]` | a `2 x len(colsum)` matrix of 0s and 1s whose rows sum to `upper` and `lower` and whose column `j` sums to `colsum[j]`; `[]` exactly when none exists (the sums disagree, or more columns hold 2 than `upper` or `lower` allows) (1253) |
 | `["sizedGroups", groupSizes]` | a list of groups (lists of people `0..n-1`) holding every person exactly once, each group exactly as large as `groupSizes[p]` for every member `p` (1282) |
+| `["zeroSumDistinct", n]` | a list of `n` distinct integers that sum to `0` (1304) |
+| `["noZeroPair", n]` | a pair `[a, b]` of positive integers, neither with a digit `0` in decimal, with `a + b = n` (1317) |
+| `["oddCounts", n]` | a string of `n` lowercase letters in which every letter that occurs occurs an odd number of times (1374) |
+| `["balancedBST", values]` | with a `TreeNode` return (read back in level order), `values` being the input tree in level order (nulls allowed): a binary tree whose in-order values are the non-null `values` sorted (so a BST with exactly those values) and in which, at every node, the two subtrees differ in height by at most 1 (1382) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

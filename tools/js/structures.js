@@ -363,6 +363,22 @@ function findTreeNode(root, value) {
   return node;
 }
 
+// LeetCode 1379's input [tree, target] -> { original, cloned, node, want, k }: two separate trees built
+// from the same level-order array; node is the first node (level order) of original whose value is
+// target, at level-order position k, and want is cloned's node at that same position.
+function buildClonedTree(spec) {
+  if (!Array.isArray(spec) || spec.length !== 2 || !Array.isArray(spec[0]))
+    throw new Error("ClonedTree: input must be [tree, target]");
+  const [values, target] = spec;
+  if (target === null || target === undefined)
+    throw new Error("ClonedTree: target must be the value of a node of the tree");
+  const original = buildTree(values);
+  const cloned = buildTree(values);
+  const k = treeNodes(original).findIndex((n) => n.val === target);
+  if (k < 0) throw new Error("ClonedTree: no node with value " + target + " in the tree");
+  return { original, cloned, node: treeNodes(original)[k], want: treeNodes(cloned)[k], k };
+}
+
 // LeetCode 237's input [values, nodeValue] -> { head, node }: node is the first node holding nodeValue.
 function buildListAndNode(spec) {
   const [values, nodeValue] = spec;
@@ -670,6 +686,7 @@ module.exports = {
   treeNodes,
   findTreeNode,
   buildListAndNode,
+  buildClonedTree,
   checkBadVersion,
   badVersionCallLimit,
   buildIntersectLists,

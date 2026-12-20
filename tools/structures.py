@@ -359,6 +359,24 @@ def find_tree_node(root, value):
     raise ValueError(f"TreeNodeRef: no node with value {value} in the tree argument")
 
 
+def build_cloned_tree(spec):
+    """LeetCode 1379's input [tree, target] -> (original, cloned, target_node, clone_target, k).
+
+    original and cloned are two separate trees built from the same level-order array; target_node is
+    the first node (level order) of original whose value is target, at level-order position k, and
+    clone_target is cloned's node at that same position."""
+    if not (isinstance(spec, list) and len(spec) == 2 and isinstance(spec[0], list)):
+        raise ValueError("ClonedTree: input must be [tree, target]")
+    values, target = spec
+    if target is None:
+        raise ValueError("ClonedTree: target must be the value of a node of the tree")
+    original, cloned = build_tree(values), build_tree(values)
+    for k, node in enumerate(tree_nodes(original)):
+        if node.val == target:
+            return original, cloned, node, tree_nodes(cloned)[k], k
+    raise ValueError(f"ClonedTree: no node with value {target} in the tree")
+
+
 def build_list_and_node(spec):
     """LeetCode 237's input [values, nodeValue] -> (head, node): node is the first node holding nodeValue."""
     values, node_value = spec

@@ -1,0 +1,14 @@
+{
+  "function": "getNoZeroIntegers",
+  "cases": [
+    {"input": [2], "output": {"$check": ["noZeroPair", 2]}},
+    {"input": [11], "output": {"$check": ["noZeroPair", 11]}},
+    {"input": [10], "output": {"$check": ["noZeroPair", 10]}},
+    {"input": [19], "output": {"$check": ["noZeroPair", 19]}},
+    {"input": [100], "output": {"$check": ["noZeroPair", 100]}},
+    {"input": [101], "output": {"$check": ["noZeroPair", 101]}},
+    {"input": [1010], "output": {"$check": ["noZeroPair", 1010]}},
+    {"input": [9999], "output": {"$check": ["noZeroPair", 9999]}},
+    {"input": [10000], "output": {"$check": ["noZeroPair", 10000]}}
+  ]
+}

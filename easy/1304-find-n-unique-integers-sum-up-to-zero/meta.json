@@ -1,0 +1,8 @@
+{
+  "id": 1304,
+  "title": "Find N Unique Integers Sum up to Zero",
+  "slug": "find-n-unique-integers-sum-up-to-zero",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Symmetric pairs k and -k, plus 0 when n is odd"
+}

@@ -39,6 +39,13 @@ TYPES (arguments and return values; anything else is plain JSON)
                    that value, in level order, of the first TreeNode argument of the call (in a design
                    case: the first TreeNode argument of the case); null -> null.
                    return: the returned node's value; it must be a node of that tree by identity; null -> null
+  ClonedTree       whole input ("types": {"input": "ClonedTree"}, LeetCode 1379): [tree, target] -> builds
+                   two separate trees from the same level-order array and calls the function with
+                   (original, cloned, node), node being the first node (level order) of original whose
+                   value is target. A target not in the tree (or null) fails the case
+  ClonedNode       return only, with a ClonedTree input: the returned node's value; it must be the cloned
+                   tree's node at node's level-order position, by identity, else the case fails saying
+                   whether it is a node of the original, another node of the clone, or neither
   ListAndNode      whole input ("types": {"input": "ListAndNode"}, LeetCode 237): [values, nodeValue] ->
                    builds the list and passes only its first node holding nodeValue; with "inplace",
                    argument 0 reads back as the whole list from the original head
@@ -220,6 +227,14 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    more 2-columns than upper or lower) (1253)
       ["sizedGroups", groupSizes]  a list of groups holding every person 0..n-1 exactly once, each group
                                    as large as groupSizes[p] of each of its members p (1282)
+      ["zeroSumDistinct", n]       a list of n distinct integers summing to 0 (1304)
+      ["noZeroPair", n]            a pair [a, b] of positive integers, neither with a digit 0, a + b = n (1317)
+      ["oddCounts", n]             a string of n lowercase letters in which every letter that occurs
+                                   occurs an odd number of times (1374)
+      ["balancedBST", values]      (TreeNode return, read back in level order; values: the input tree in
+                                   level order, nulls allowed) a tree whose in-order values are values'
+                                   non-null items sorted and in which every node's two subtrees differ in
+                                   height by at most 1 (1382)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -355,6 +370,8 @@ def _py_to_out(value, typ=None, ctx=None):
         if not any(n is value for n in S.tree_nodes(ctx.get("tree"))):
             raise RuntimeError("returned node is not a node of the input tree")
         return value.val
+    if typ == "ClonedNode":
+        return _py_cloned_node(value, ctx)
     if typ == "ListAndNode":
         return S.list_to_array(ctx.get("list_head"))
     if typ == "Ignored":
@@ -387,6 +404,26 @@ def _py_to_out(value, typ=None, ctx=None):
     if isinstance(value, dict):
         return {str(k): _py_to_out(v, None, ctx) for k, v in value.items()}
     return value
+
+
+def _py_cloned_node(value, ctx):
+    """ClonedNode return (with a ClonedTree input): the node of the cloned tree at the target's
+    position, read back as its value; any other node fails the case with a reason."""
+    import structures as S
+    if "clone_target" not in ctx:
+        raise RuntimeError('ClonedNode: the return type needs "types": {"input": "ClonedTree"}')
+    if value is None:
+        return None
+    want, k = ctx["clone_target"]
+    if value is want:
+        return value.val
+    if any(n is value for n in S.tree_nodes(ctx.get("tree"))):
+        raise RuntimeError("returned a node of the original tree, not of the cloned tree")
+    for i, n in enumerate(S.tree_nodes(ctx.get("clone"))):
+        if n is value:
+            raise RuntimeError(f"returned the cloned tree's node at level-order position {i} (value {n.val}), "
+                               f"want position {k}, where target is in the original")
+    raise RuntimeError("returned node is not a node of the cloned tree")
 
 
 def _py_seq(obj, calls, methods, ctx, results):
@@ -477,6 +514,10 @@ def _py_run_case(mod, spec, tc):
     if whole == "IntersectLists":
         head_a, head_b, ctx["intersect"] = S.build_intersect_lists(copy.deepcopy(tc["input"]))
         args, arg_types = [head_a, head_b], ["ListNode", "ListNode"]
+    elif whole == "ClonedTree":
+        original, cloned, node, want, k = S.build_cloned_tree(copy.deepcopy(tc["input"]))
+        ctx["tree"], ctx["clone"], ctx["clone_target"] = original, cloned, (want, k)
+        args, arg_types = [original, cloned, node], ["TreeNode", "TreeNode", "TreeNodeRef"]
     elif whole == "ListAndNode":
         ctx["list_head"], node = S.build_list_and_node(tc["input"])
         args, arg_types = [node], ["ListAndNode"]
@@ -1528,6 +1569,90 @@ def _v_sized_groups(got, params, sigmas):
     return None
 
 
+def _v_zero_sum_distinct(got, params, sigmas):
+    """[n]: a list of n distinct integers that sum to 0 (1304)."""
+    (n,) = params
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) != n:
+        return f"got {_short(got)}: {len(got)} values, want n = {n}"
+    if len(set(got)) != len(got):
+        dup = next(x for x in got if got.count(x) > 1)
+        return f"got {_short(got)}: {dup} appears more than once, want distinct values"
+    if sum(got) != 0:
+        return f"got {_short(got)}: the values sum to {sum(got)}, want 0"
+    return None
+
+
+def _v_no_zero_pair(got, params, sigmas):
+    """[n]: a pair [a, b] of positive integers, neither with a digit 0, with a + b = n (1317)."""
+    (n,) = params
+    why = _int_list(got, "a pair [a, b] of integers")
+    if why or len(got) != 2:
+        return why or f"got {_short(got)}, want a pair [a, b] of integers"
+    for x in got:
+        if x <= 0:
+            return f"got {_short(got)}: {x} is not a positive integer"
+        if "0" in str(x):
+            return f"got {_short(got)}: {x} has a digit 0"
+    if got[0] + got[1] != n:
+        return f"got {_short(got)}: {got[0]} + {got[1]} = {got[0] + got[1]}, want n = {n}"
+    return None
+
+
+def _v_odd_counts(got, params, sigmas):
+    """[n]: a string of n lowercase letters in which every letter that occurs occurs an odd number
+    of times (1374)."""
+    (n,) = params
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    if len(got) != n:
+        return f"got {_short(got)}: length {len(got)}, want n = {n}"
+    bad = sorted(set(c for c in got if not "a" <= c <= "z"))
+    if bad:
+        return f"got {_short(got)}: {bad[0]!r} is not a lowercase letter"
+    for c in sorted(set(got)):
+        if got.count(c) % 2 == 0:
+            return f"got {_short(got)}: {c!r} occurs {got.count(c)} times, an even count"
+    return None
+
+
+def _v_balanced_bst(got, params, sigmas):
+    """[values] (values: the input tree in level order, nulls allowed; TreeNode return, read back in
+    level order): a height-balanced binary search tree holding exactly the input's values: its in-order
+    values equal the input's values sorted, and at every node the heights of the two subtrees differ by
+    at most 1 (1382)."""
+    import structures as S
+    (values,) = params
+    want = sorted(v for v in values if v is not None)
+    if not isinstance(got, list):
+        return f"got {_short(got)}, want a tree in level order"
+    try:
+        root = S.build_tree(got)
+    except Exception as e:  # noqa: BLE001
+        return f"got {_short(got)}, not a tree in level order ({e})"
+    inorder, stack, cur = [], [], root
+    while stack or cur is not None:  # iterative, so a deep chain does not hit the recursion limit
+        while cur is not None:
+            stack.append(cur)
+            cur = cur.left
+        cur = stack.pop()
+        inorder.append(cur.val)
+        cur = cur.right
+    if inorder != want:
+        return f"got {_short(got)}: its in-order values are {_short(inorder)}, want the input's values sorted {_short(want)}"
+    height = {None: 0}
+    order = S.tree_nodes(root)
+    for node in reversed(order):  # children come after their parent in level order
+        hl, hr = height[node.left], height[node.right]
+        if abs(hl - hr) > 1:
+            return (f"got {_short(got)}: at the node {node.val} the left subtree has height {hl} and the right "
+                    f"subtree height {hr}, want a difference of at most 1")
+        height[node] = 1 + max(hl, hr)
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1556,6 +1681,10 @@ VALIDATORS = {  # name -> (function, number of params)
     "grayCycle": (_v_gray_cycle, 2),
     "twoRowMatrix": (_v_two_row_matrix, 3),
     "sizedGroups": (_v_sized_groups, 1),
+    "zeroSumDistinct": (_v_zero_sum_distinct, 1),
+    "noZeroPair": (_v_no_zero_pair, 1),
+    "oddCounts": (_v_odd_counts, 1),
+    "balancedBST": (_v_balanced_bst, 1),
 }
 
 

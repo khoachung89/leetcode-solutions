@@ -81,6 +81,21 @@ function checkDeepCopy(nodes, ctx) {
   }
 }
 
+// ClonedNode return (with a ClonedTree input): the node of the cloned tree at the target's position,
+// read back as its value; any other node fails the case with a reason.
+function clonedNodeOut(value, ctx) {
+  if (!ctx.cloneTarget) throw new Error('ClonedNode: the return type needs "types": {"input": "ClonedTree"}');
+  if (value === null || value === undefined) return null;
+  const { want, k } = ctx.cloneTarget;
+  if (value === want) return value.val;
+  if (S.treeNodes(ctx.tree).includes(value)) throw new Error("returned a node of the original tree, not of the cloned tree");
+  const i = S.treeNodes(ctx.clone).indexOf(value);
+  if (i >= 0)
+    throw new Error("returned the cloned tree's node at level-order position " + i + " (value " + value.val +
+      "), want position " + k + ", where target is in the original");
+  throw new Error("returned node is not a node of the cloned tree");
+}
+
 function toOut(value, type, ctx) {
   ctx = ctx || { inputs: new Set(), cycle: null };
   if (type === "CycleList") return S.cycleListToArray(ctx.cycle);
@@ -100,6 +115,7 @@ function toOut(value, type, ctx) {
     if (!S.treeNodes(ctx.tree).includes(value)) throw new Error("returned node is not a node of the input tree");
     return value.val;
   }
+  if (type === "ClonedNode") return clonedNodeOut(value, ctx);
   if (type === "ListAndNode") return S.listToArray(ctx.listHead);
   if (type === "Ignored") return null;
   if (value === undefined) return null;
@@ -227,6 +243,14 @@ function runCase(mod, spec, tc) {
     ctx.intersect = built.shared;
     args = [built.headA, built.headB];
     argTypes = ["ListNode", "ListNode"];
+  } else if (types.input === "ClonedTree") {
+    // LeetCode 1379: [tree, target] -> getTargetCopy(original, cloned, target)
+    const built = S.buildClonedTree(JSON.parse(JSON.stringify(tc.input)));
+    ctx.tree = built.original;
+    ctx.clone = built.cloned;
+    ctx.cloneTarget = { want: built.want, k: built.k };
+    args = [built.original, built.cloned, built.node];
+    argTypes = ["TreeNode", "TreeNode", "TreeNodeRef"];
   } else if (types.input === "ListAndNode") {
     const built = S.buildListAndNode(tc.input);
     ctx.listHead = built.head;

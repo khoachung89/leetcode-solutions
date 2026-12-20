@@ -1,0 +1,8 @@
+{
+  "id": 1382,
+  "title": "Balance a Binary Search Tree",
+  "slug": "balance-a-binary-search-tree",
+  "difficulty": "Medium",
+  "tags": ["Divide and Conquer", "Greedy", "Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "In-order to a sorted list, then rebuild from the middle out"
+}

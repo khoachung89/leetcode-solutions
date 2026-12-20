@@ -63,7 +63,8 @@ public static class Harness
         bool master = whole == "Master";
         bool mountain = whole == "MountainArray";
         bool custom = whole == "CustomFunction";
-        int argCount = intersect || master || mountain || custom ? 2 : whole == "ListAndNode" || interactive ? 1 : whole == "Rand7" ? 0 : input.Count;
+        bool clonedTree = whole == "ClonedTree";
+        int argCount = clonedTree ? 3 : intersect || master || mountain || custom ? 2 : whole == "ListAndNode" || interactive ? 1 : whole == "Rand7" ? 0 : input.Count;
         var method = type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
             .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == argCount)
             .FirstOrDefault() ?? throw new Exception("method not found: " + fname);
@@ -73,6 +74,7 @@ public static class Harness
         string ArgType(int i) => intersect ? "ListNode" : whole == "ListAndNode" ? "ListAndNode" : interactive ? null
             : master || mountain ? (i == 1 ? "Ignored" : null)
             : custom ? (i == 0 ? "Ignored" : null)
+            : clonedTree ? (i == 2 ? "TreeNodeRef" : "TreeNode")
             : argTypes != null && i < argTypes.Count ? argTypes[i]?.GetValue<string>() : null;
         var ctx = new Ctx();
         var callArgs = new object[ps.Length];
@@ -86,6 +88,20 @@ public static class Harness
             ctx.Intersect = shared;
             callArgs[0] = headA;
             callArgs[1] = headB;
+        }
+        else if (clonedTree)
+        {
+            // LeetCode 1379: [tree, target] -> GetTargetCopy(original, cloned, target)
+            var (original, cloned, node, want, k) = BuildClonedTree(input);
+            ctx.Tree = original;
+            ctx.HasTree = true;
+            ctx.Clone = cloned;
+            ctx.CloneTarget = want;
+            ctx.CloneIndex = k;
+            ctx.HasCloneTarget = true;
+            callArgs[0] = original;
+            callArgs[1] = cloned;
+            callArgs[2] = node;
         }
         else if (whole == "ListAndNode")
         {
@@ -350,6 +366,10 @@ public static class Harness
         public TreeNode Tree; // the first TreeNode argument, where TreeNodeRef values are looked up
         public bool HasTree;
         public ListNode ListHead; // head of a ListAndNode input
+        public TreeNode Clone; // the cloned tree of a ClonedTree input (Tree is the original)
+        public TreeNode CloneTarget; // the cloned tree's node at the target's level-order position
+        public int CloneIndex; // that position
+        public bool HasCloneTarget;
         public List<object> Results; // raw return values of a design case so far (for {"$ret": i})
     }
 
@@ -420,6 +440,7 @@ public static class Harness
                 if (o == null) return null;
                 if (!TreeNodes(ctx.Tree).Any(n => ReferenceEquals(n, o))) throw new Exception("returned node is not a node of the input tree");
                 return JsonValue.Create(((TreeNode)o).val);
+            case "ClonedNode": return ClonedNodeOut(o, ctx);
             case "ListAndNode": return ToOut(ctx.ListHead) ?? new JsonArray();
             case "NestedInteger": return NestedToJson((NestedInteger)o, 0);
             case "Ignored": return null;
@@ -685,6 +706,36 @@ public static class Harness
             if (order.Count > Limit) throw new Exception("tree too large (cycle?)");
         }
         return order;
+    }
+
+    // LeetCode 1379's input [tree, target] -> two separate trees built from the same level-order array,
+    // the first node (level order) of the original whose value is target, the cloned tree's node at the
+    // same level-order position, and that position.
+    static (TreeNode, TreeNode, TreeNode, TreeNode, int) BuildClonedTree(JsonArray spec)
+    {
+        if (spec.Count != 2 || spec[0] is not JsonArray values) throw new Exception("ClonedTree: input must be [tree, target]");
+        if (spec[1] == null) throw new Exception("ClonedTree: target must be the value of a node of the tree");
+        int target = spec[1].GetValue<int>();
+        var original = BuildTree(values);
+        var cloned = BuildTree(values);
+        var nodes = TreeNodes(original);
+        int k = nodes.FindIndex(n => n.val == target);
+        if (k < 0) throw new Exception($"ClonedTree: no node with value {target} in the tree");
+        return (original, cloned, nodes[k], TreeNodes(cloned)[k], k);
+    }
+
+    // ClonedNode return (with a ClonedTree input): the cloned tree's node at the target's position, read
+    // back as its value; any other node fails the case with a reason.
+    static JsonNode ClonedNodeOut(object o, Ctx ctx)
+    {
+        if (!ctx.HasCloneTarget) throw new Exception("ClonedNode: the return type needs \"types\": {\"input\": \"ClonedTree\"}");
+        if (o == null) return null;
+        if (ReferenceEquals(o, ctx.CloneTarget)) return JsonValue.Create(((TreeNode)o).val);
+        if (TreeNodes(ctx.Tree).Any(n => ReferenceEquals(n, o))) throw new Exception("returned a node of the original tree, not of the cloned tree");
+        int i = TreeNodes(ctx.Clone).FindIndex(n => ReferenceEquals(n, o));
+        if (i >= 0)
+            throw new Exception($"returned the cloned tree's node at level-order position {i} (value {((TreeNode)o).val}), want position {ctx.CloneIndex}, where target is in the original");
+        throw new Exception("returned node is not a node of the cloned tree");
     }
 
     // TreeNodeRef: the first node (level order) of the tree whose value is the given value; null stays null.
