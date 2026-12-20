@@ -1,0 +1,13 @@
+{
+  "function": "smallestNumber",
+  "cases": [
+    {"input": [310], "output": 103},
+    {"input": [-7605], "output": -7650},
+    {"input": [0], "output": 0},
+    {"input": [-5], "output": -5},
+    {"input": [1000], "output": 1000},
+    {"input": [20100], "output": 10002},
+    {"input": [-1000000000000000], "output": -1000000000000000},
+    {"input": [987654321098765], "output": 102345566778899}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2165,
+  "title": "Smallest Value of the Rearranged Number",
+  "slug": "smallest-value-of-the-rearranged-number",
+  "difficulty": "Medium",
+  "tags": ["Math", "Sorting"],
+  "technique": "Sort digits, then fix the leading zero"
+}

@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["Bitset", "fix", "fix", "flip", "all", "unfix", "flip", "one", "unfix", "count", "toString"],
+     "args": [[5], [3], [1], [], [], [0], [], [], [0], [], []],
+     "output": [null, null, null, null, false, null, null, true, null, 2, "01010"]},
+    {"ops": ["Bitset", "all", "one", "count", "toString", "fix", "all", "toString"],
+     "args": [[1], [], [], [], [], [0], [], []],
+     "output": [null, false, false, 0, "0", null, true, "1"]},
+    {"ops": ["Bitset", "fix", "fix", "count", "unfix", "unfix", "count", "toString"],
+     "args": [[3], [2], [2], [], [0], [2], [], []],
+     "output": [null, null, null, 1, null, null, 0, "000"]},
+    {"ops": ["Bitset", "flip", "all", "count", "flip", "one", "flip", "unfix", "toString", "count", "flip", "flip", "toString"],
+     "args": [[4], [], [], [], [], [], [], [1], [], [], [], [], []],
+     "output": [null, null, true, 4, null, false, null, null, "1011", 3, null, null, "1011"]},
+    {"ops": ["Bitset", "fix", "flip", "fix", "count", "toString", "flip", "toString", "all"],
+     "args": [[2], [0], [], [0], [], [], [], [], []],
+     "output": [null, null, null, null, 2, "11", null, "00", false]}
+  ]
+}
