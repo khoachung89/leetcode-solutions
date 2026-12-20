@@ -1,0 +1,8 @@
+{
+  "id": 1717,
+  "title": "Maximum Score From Removing Substrings",
+  "slug": "maximum-score-from-removing-substrings",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Greedy"],
+  "technique": "Greedy: remove the higher-scoring pair first, counting like a stack"
+}

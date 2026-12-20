@@ -1,0 +1,8 @@
+{
+  "id": 1722,
+  "title": "Minimize Hamming Distance After Swap Operations",
+  "slug": "minimize-hamming-distance-after-swap-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Union-Find"],
+  "technique": "Union-Find components, then match value counts inside each component"
+}

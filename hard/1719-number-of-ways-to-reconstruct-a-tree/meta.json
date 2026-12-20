@@ -1,0 +1,8 @@
+{
+  "id": 1719,
+  "title": "Number Of Ways To Reconstruct A Tree",
+  "slug": "number-of-ways-to-reconstruct-a-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Tree", "Graph Theory", "Simulation"],
+  "technique": "Degree ordering: each node's parent is its related node of smallest degree at least its own"
+}

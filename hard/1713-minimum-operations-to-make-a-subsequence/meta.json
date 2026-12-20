@@ -1,0 +1,8 @@
+{
+  "id": 1713,
+  "title": "Minimum Operations to Make a Subsequence",
+  "slug": "minimum-operations-to-make-a-subsequence",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Binary Search", "Greedy", "Longest Increasing Subsequence"],
+  "technique": "Map to target indices, then LIS with binary search"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1718,
+  "title": "Construct the Lexicographically Largest Valid Sequence",
+  "slug": "construct-the-lexicographically-largest-valid-sequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking"],
+  "technique": "Backtracking left to right, trying the largest number first"
+}
