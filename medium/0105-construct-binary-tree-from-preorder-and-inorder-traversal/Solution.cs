@@ -1,0 +1,29 @@
+/**
+ * Definition for a binary tree node (provided by tools/cs/Structures.cs):
+ * public class TreeNode { public int val; public TreeNode left; public TreeNode right; }
+ */
+public class Solution
+{
+    public TreeNode BuildTree(int[] preorder, int[] inorder)
+    {
+        var pos = new Dictionary<int, int>(); // value -> index in inorder
+        for (int i = 0; i < inorder.Length; i++) pos[inorder[i]] = i;
+        var dummy = new TreeNode(); // the real root becomes dummy.left
+        // Each task: build the subtree whose preorder starts at p and inorder starts at q,
+        // with `size` nodes, and hang it on `parent` (left or right side).
+        var stack = new Stack<(int p, int q, int size, TreeNode parent, bool isLeft)>();
+        stack.Push((0, 0, preorder.Length, dummy, true));
+        while (stack.Count > 0)
+        {
+            var (p, q, size, parent, isLeft) = stack.Pop();
+            if (size == 0) continue;
+            var node = new TreeNode(preorder[p]); // first in preorder = root of this range
+            if (isLeft) parent.left = node;
+            else parent.right = node;
+            int k = pos[node.val] - q; // nodes left of the root in inorder = left subtree size
+            stack.Push((p + 1, q, k, node, true));
+            stack.Push((p + 1 + k, q + k + 1, size - 1 - k, node, false));
+        }
+        return dummy.left;
+    }
+}

@@ -1,0 +1,22 @@
+const { TreeNode } = require("../../tools/js/structures");
+
+/**
+ * @param {TreeNode} root
+ * @return {number[][]}
+ */
+var levelOrderBottom = function (root) {
+  const result = [];
+  let level = root ? [root] : [];
+  while (level.length) {
+    result.push(level.map((node) => node.val));
+    const next = [];
+    for (const node of level) {
+      if (node.left) next.push(node.left);
+      if (node.right) next.push(node.right);
+    }
+    level = next;
+  }
+  return result.reverse(); // top-down levels, then flip once: O(number of levels)
+};
+
+module.exports = { levelOrderBottom };
