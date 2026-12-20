@@ -1,0 +1,8 @@
+{
+  "id": 1808,
+  "title": "Maximize Number of Nice Divisors",
+  "slug": "maximize-number-of-nice-divisors",
+  "difficulty": "Hard",
+  "tags": ["Math", "Recursion", "Number Theory"],
+  "technique": "Integer break into threes with fast modular power"
+}

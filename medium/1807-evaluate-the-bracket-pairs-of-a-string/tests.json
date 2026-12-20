@@ -1,0 +1,12 @@
+{
+  "function": "evaluate",
+  "cases": [
+    {"input": ["(name)is(age)yearsold", [["name", "bob"], ["age", "two"]]], "output": "bobistwoyearsold"},
+    {"input": ["hi(name)", [["a", "b"]]], "output": "hi?"},
+    {"input": ["(a)(a)(a)aaa", [["a", "yes"]]], "output": "yesyesyesaaa"},
+    {"input": ["nobrackets", [["x", "y"]]], "output": "nobrackets"},
+    {"input": ["(x)", [["x", "xyz"]]], "output": "xyz"},
+    {"input": ["(b)(a)", [["a", "1"]]], "output": "?1"},
+    {"input": ["a(bc)d", [["b", "q"], ["bc", "zz"]]], "output": "azzd"}
+  ]
+}

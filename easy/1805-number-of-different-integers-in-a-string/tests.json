@@ -1,0 +1,12 @@
+{
+  "function": "numDifferentIntegers",
+  "cases": [
+    {"input": ["a123bc34d8ef34"], "output": 3},
+    {"input": ["leet1234code234"], "output": 2},
+    {"input": ["a1b01c001"], "output": 1},
+    {"input": ["abc"], "output": 0},
+    {"input": ["0a00b000"], "output": 1},
+    {"input": ["123456789012345678901234567890x123456789012345678901234567891"], "output": 2},
+    {"input": ["7"], "output": 1}
+  ]
+}

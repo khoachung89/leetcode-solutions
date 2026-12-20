@@ -1,0 +1,8 @@
+{
+  "id": 1802,
+  "title": "Maximum Value at a Given Index in a Bounded Array",
+  "slug": "maximum-value-at-a-given-index-in-a-bounded-array",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search", "Greedy"],
+  "technique": "Binary search on the answer with arithmetic-series sums"
+}

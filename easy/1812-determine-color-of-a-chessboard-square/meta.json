@@ -1,0 +1,8 @@
+{
+  "id": 1812,
+  "title": "Determine Color of a Chessboard Square",
+  "slug": "determine-color-of-a-chessboard-square",
+  "difficulty": "Easy",
+  "tags": ["Math", "String"],
+  "technique": "Parity of file plus rank"
+}
