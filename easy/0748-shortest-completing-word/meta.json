@@ -1,0 +1,8 @@
+{
+  "id": 748,
+  "title": "Shortest Completing Word",
+  "slug": "shortest-completing-word",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Letter count comparison"
+}

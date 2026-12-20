@@ -1,0 +1,8 @@
+{
+  "id": 747,
+  "title": "Largest Number At Least Twice of Others",
+  "slug": "largest-number-at-least-twice-of-others",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting"],
+  "technique": "One pass tracking the largest and second largest"
+}

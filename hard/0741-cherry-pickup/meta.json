@@ -1,0 +1,8 @@
+{
+  "id": 741,
+  "title": "Cherry Pickup",
+  "slug": "cherry-pickup",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "DP on two simultaneous walkers by step count"
+}

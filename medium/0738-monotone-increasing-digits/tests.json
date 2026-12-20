@@ -1,0 +1,15 @@
+{
+  "function": "monotoneIncreasingDigits",
+  "cases": [
+    {"input": [10], "output": 9},
+    {"input": [1234], "output": 1234},
+    {"input": [332], "output": 299},
+    {"input": [0], "output": 0},
+    {"input": [7], "output": 7},
+    {"input": [100], "output": 99},
+    {"input": [120], "output": 119},
+    {"input": [668841], "output": 667999},
+    {"input": [1000000000], "output": 999999999},
+    {"input": [111111110], "output": 99999999}
+  ]
+}

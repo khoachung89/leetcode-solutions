@@ -1,0 +1,8 @@
+{
+  "id": 738,
+  "title": "Monotone Increasing Digits",
+  "slug": "monotone-increasing-digits",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy digit scan from the right"
+}
