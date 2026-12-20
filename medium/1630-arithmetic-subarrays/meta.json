@@ -1,0 +1,8 @@
+{
+  "id": 1630,
+  "title": "Arithmetic Subarrays",
+  "slug": "arithmetic-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Min, max and a set per query (no sorting)"
+}

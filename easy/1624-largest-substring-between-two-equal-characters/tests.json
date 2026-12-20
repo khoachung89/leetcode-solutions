@@ -1,0 +1,12 @@
+{
+  "function": "maxLengthBetweenEqualCharacters",
+  "cases": [
+    {"input": ["aa"], "output": 0},
+    {"input": ["abca"], "output": 2},
+    {"input": ["cbzxy"], "output": -1},
+    {"input": ["a"], "output": -1},
+    {"input": ["abcdefghijklmnopqrstuvwxyza"], "output": 25},
+    {"input": ["abab"], "output": 1},
+    {"input": ["mgntdygtxrvxjnwksqhxuxtrv"], "output": 18}
+  ]
+}

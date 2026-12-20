@@ -1,0 +1,8 @@
+{
+  "id": 1629,
+  "title": "Slowest Key",
+  "slug": "slowest-key",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "One pass tracking the longest duration"
+}

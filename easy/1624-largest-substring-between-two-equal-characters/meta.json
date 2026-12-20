@@ -1,0 +1,8 @@
+{
+  "id": 1624,
+  "title": "Largest Substring Between Two Equal Characters",
+  "slug": "largest-substring-between-two-equal-characters",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Remember the first index of each letter"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1622,
+  "title": "Fancy Sequence",
+  "slug": "fancy-sequence",
+  "difficulty": "Hard",
+  "tags": ["Math", "Design", "Segment Tree", "Number Theory", "Fermat's Little Theorem"],
+  "technique": "Global affine map with modular inverse"
+}

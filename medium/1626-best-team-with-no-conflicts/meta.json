@@ -1,0 +1,8 @@
+{
+  "id": 1626,
+  "title": "Best Team With No Conflicts",
+  "slug": "best-team-with-no-conflicts",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Sorting", "Longest Increasing Subsequence"],
+  "technique": "Sort by age, then max-sum non-decreasing subsequence DP"
+}

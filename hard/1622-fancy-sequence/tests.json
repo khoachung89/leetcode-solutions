@@ -1,0 +1,17 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["Fancy", "append", "addAll", "append", "multAll", "getIndex", "addAll", "append", "multAll", "getIndex", "getIndex", "getIndex"],
+     "args": [[], [2], [3], [7], [2], [0], [3], [10], [2], [0], [1], [2]],
+     "output": [null, null, null, null, null, 10, null, null, null, 26, 34, 20]},
+    {"ops": ["Fancy", "getIndex", "addAll", "multAll", "getIndex", "append", "getIndex", "getIndex"],
+     "args": [[], [0], [5], [3], [0], [1], [0], [1]],
+     "output": [null, -1, null, null, -1, null, 1, -1]},
+    {"ops": ["Fancy", "append", "multAll", "multAll", "multAll", "multAll", "multAll", "multAll", "multAll", "multAll", "multAll", "multAll", "addAll", "append", "getIndex", "getIndex"],
+     "args": [[], [100], [100], [100], [100], [100], [100], [100], [100], [100], [100], [100], [100], [1], [0], [1]],
+     "output": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 490100, 1]},
+    {"ops": ["Fancy", "addAll", "multAll", "append", "append", "getIndex", "multAll", "multAll", "getIndex", "append", "append", "addAll", "append", "getIndex", "multAll", "append", "multAll", "multAll", "append", "getIndex", "append", "getIndex", "addAll", "getIndex", "append", "getIndex", "addAll", "multAll", "getIndex", "multAll", "addAll", "multAll", "getIndex", "getIndex", "append", "multAll", "getIndex", "getIndex", "getIndex", "getIndex", "append", "multAll", "addAll", "multAll", "addAll", "addAll", "getIndex", "getIndex", "getIndex", "addAll", "multAll", "append", "getIndex", "append", "getIndex", "append", "getIndex", "multAll", "multAll", "addAll", "addAll"],
+     "args": [[], [45], [63], [16], [77], [0], [67], [14], [2], [73], [86], [15], [70], [3], [49], [26], [90], [93], [85], [2], [77], [3], [80], [8], [12], [8], [48], [97], [0], [15], [17], [51], [8], [5], [39], [31], [3], [5], [5], [4], [100], [76], [54], [24], [78], [37], [12], [5], [3], [6], [66], [48], [6], [72], [5], [84], [4], [52], [90], [23], [30]],
+     "output": [null, null, null, null, null, 16, null, null, -1, null, null, null, null, 101, null, null, null, null, null, 36091440, null, 41423130, null, -1, null, 12, null, null, 654158267, null, null, null, 4453167, 157991095, null, null, 198016451, 897723917, 897723917, 415740530, null, null, null, null, null, null, -1, 448414560, 182005508, null, null, null, 459677534, null, 595361153, null, 507706706, null, null, null, null]}
+  ]
+}
