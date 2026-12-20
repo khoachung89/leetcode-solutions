@@ -1,0 +1,8 @@
+{
+  "id": 1432,
+  "title": "Max Difference You Can Get From Changing an Integer",
+  "slug": "max-difference-you-can-get-from-changing-an-integer",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy digit replacement for the largest and smallest values"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "checkIfCanBreak",
+  "cases": [
+    {"input": ["abc", "xya"], "output": true},
+    {"input": ["abe", "acd"], "output": false},
+    {"input": ["leetcodee", "interview"], "output": true},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["a", "z"], "output": true},
+    {"input": ["az", "by"], "output": false},
+    {"input": ["aaaa", "bbbb"], "output": true},
+    {"input": ["zyx", "abc"], "output": true}
+  ]
+}

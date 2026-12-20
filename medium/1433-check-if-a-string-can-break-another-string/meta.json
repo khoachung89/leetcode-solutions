@@ -1,0 +1,8 @@
+{
+  "id": 1433,
+  "title": "Check If a String Can Break Another String",
+  "slug": "check-if-a-string-can-break-another-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy", "Sorting"],
+  "technique": "Sort both strings (counting sort) and compare position by position"
+}
