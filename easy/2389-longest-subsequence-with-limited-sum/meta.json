@@ -1,0 +1,8 @@
+{
+  "id": 2389,
+  "title": "Longest Subsequence With Limited Sum",
+  "slug": "longest-subsequence-with-limited-sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search", "Greedy", "Sorting", "Prefix Sum"],
+  "technique": "Sort, prefix sums, upper-bound binary search"
+}

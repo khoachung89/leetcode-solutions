@@ -1,0 +1,8 @@
+{
+  "id": 2398,
+  "title": "Maximum Number of Robots Within Budget",
+  "slug": "maximum-number-of-robots-within-budget",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Queue", "Sliding Window", "Heap (Priority Queue)", "Prefix Sum", "Monotonic Queue"],
+  "technique": "Sliding window with a monotonic deque for the maximum"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2397,
+  "title": "Maximum Rows Covered by Columns",
+  "slug": "maximum-rows-covered-by-columns",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking", "Bit Manipulation", "Matrix", "Enumeration"],
+  "technique": "Enumerate column subsets as bitmasks"
+}

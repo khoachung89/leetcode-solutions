@@ -1,0 +1,8 @@
+{
+  "id": 2399,
+  "title": "Check Distances Between Same Letters",
+  "slug": "check-distances-between-same-letters",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Remember each letter's first index"
+}

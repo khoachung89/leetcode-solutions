@@ -1,0 +1,8 @@
+{
+  "id": 2390,
+  "title": "Removing Stars From a String",
+  "slug": "removing-stars-from-a-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Simulation"],
+  "technique": "Stack of kept characters"
+}

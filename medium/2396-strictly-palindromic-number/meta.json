@@ -1,0 +1,8 @@
+{
+  "id": 2396,
+  "title": "Strictly Palindromic Number",
+  "slug": "strictly-palindromic-number",
+  "difficulty": "Medium",
+  "tags": ["Math", "Two Pointers", "Brainteaser"],
+  "technique": "Math proof: base n - 2 gives \"12\""
+}
