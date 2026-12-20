@@ -1,0 +1,8 @@
+{
+  "id": 2419,
+  "title": "Longest Subarray With Maximum Bitwise AND",
+  "slug": "longest-subarray-with-maximum-bitwise-and",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Brainteaser"],
+  "technique": "Longest run of the maximum value (AND never increases)"
+}

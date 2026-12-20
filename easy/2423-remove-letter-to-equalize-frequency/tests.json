@@ -1,0 +1,13 @@
+{
+  "function": "equalFrequency",
+  "cases": [
+    {"input": ["abcc"], "output": true},
+    {"input": ["aazz"], "output": false},
+    {"input": ["bac"], "output": true},
+    {"input": ["zz"], "output": true},
+    {"input": ["aaaabbbbccc"], "output": false},
+    {"input": ["abbcc"], "output": true},
+    {"input": ["aabbccc"], "output": true},
+    {"input": ["aaabbbccc"], "output": false}
+  ]
+}

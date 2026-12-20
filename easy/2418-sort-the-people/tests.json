@@ -1,0 +1,10 @@
+{
+  "function": "sortPeople",
+  "cases": [
+    {"input": [["Mary", "John", "Emma"], [180, 165, 170]], "output": ["Mary", "Emma", "John"]},
+    {"input": [["Alice", "Bob", "Bob"], [155, 185, 150]], "output": ["Bob", "Alice", "Bob"]},
+    {"input": [["Solo"], [100]], "output": ["Solo"]},
+    {"input": [["a", "b", "c", "d"], [1, 2, 3, 4]], "output": ["d", "c", "b", "a"]},
+    {"input": [["x", "y"], [100000, 1]], "output": ["x", "y"]}
+  ]
+}

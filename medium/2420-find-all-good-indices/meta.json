@@ -1,0 +1,8 @@
+{
+  "id": 2420,
+  "title": "Find All Good Indices",
+  "slug": "find-all-good-indices",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Precomputed run lengths from the left and from the right"
+}

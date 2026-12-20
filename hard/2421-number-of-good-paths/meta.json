@@ -1,0 +1,8 @@
+{
+  "id": 2421,
+  "title": "Number of Good Paths",
+  "slug": "number-of-good-paths",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Tree", "Union-Find", "Graph Theory", "Sorting"],
+  "technique": "Union-Find adding nodes in increasing value order"
+}

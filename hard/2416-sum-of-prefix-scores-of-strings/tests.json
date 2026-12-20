@@ -1,0 +1,11 @@
+{
+  "function": "sumPrefixScores",
+  "cases": [
+    {"input": [["abc", "ab", "bc", "b"]], "output": [5, 4, 3, 2]},
+    {"input": [["abcd"]], "output": [4]},
+    {"input": [["a", "a", "a"]], "output": [3, 3, 3]},
+    {"input": [["a", "b", "c"]], "output": [1, 1, 1]},
+    {"input": [["ab", "abc", "abcd", "x"]], "output": [6, 8, 9, 1]},
+    {"input": [["zz", "z", "zzz"]], "output": [5, 3, 6]}
+  ]
+}

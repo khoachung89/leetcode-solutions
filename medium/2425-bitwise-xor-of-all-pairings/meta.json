@@ -1,0 +1,8 @@
+{
+  "id": 2425,
+  "title": "Bitwise XOR of All Pairings",
+  "slug": "bitwise-xor-of-all-pairings",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Brainteaser"],
+  "technique": "XOR parity: count how often each element appears"
+}
