@@ -1,0 +1,13 @@
+{
+  "function": "regionsBySlashes",
+  "cases": [
+    {"input": [[" /", "/ "]], "output": 2},
+    {"input": [[" /", "  "]], "output": 1},
+    {"input": [["/\\", "\\/"]], "output": 5},
+    {"input": [[" "]], "output": 1},
+    {"input": [["/"]], "output": 2},
+    {"input": [["\\"]], "output": 2},
+    {"input": [["//", "//"]], "output": 4},
+    {"input": [["\\/", "/\\"]], "output": 4}
+  ]
+}

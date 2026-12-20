@@ -1,0 +1,8 @@
+{
+  "id": 965,
+  "title": "Univalued Binary Tree",
+  "slug": "univalued-binary-tree",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Iterative DFS comparing with the root value"
+}

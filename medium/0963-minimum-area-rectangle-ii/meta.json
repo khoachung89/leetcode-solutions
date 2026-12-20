@@ -1,0 +1,8 @@
+{
+  "id": 963,
+  "title": "Minimum Area Rectangle II",
+  "slug": "minimum-area-rectangle-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Geometry"],
+  "technique": "Group point pairs as diagonals by midpoint and length"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 958,
+  "title": "Check Completeness of a Binary Tree",
+  "slug": "check-completeness-of-a-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Breadth-First Search", "Binary Tree"],
+  "technique": "BFS that stops trusting nodes after the first gap"
+}

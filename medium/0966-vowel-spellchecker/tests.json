@@ -1,0 +1,11 @@
+{
+  "function": "spellchecker",
+  "cases": [
+    {"input": [["KiTe", "kite", "hare", "Hare"], ["kite", "Kite", "KiTe", "Hare", "HARE", "Hear", "hear", "keti", "keet", "keto"]], "output": ["kite", "KiTe", "KiTe", "Hare", "hare", "", "", "KiTe", "", "KiTe"]},
+    {"input": [["yellow"], ["YellOw"]], "output": ["yellow"]},
+    {"input": [["a"], ["a", "A", "e", "b"]], "output": ["a", "a", "a", ""]},
+    {"input": [["YellOw", "yollow"], ["yellow", "yollow", "YULLOW"]], "output": ["YellOw", "yollow", "YellOw"]},
+    {"input": [["abc"], ["abcd", "ab", "ABC", "ebc"]], "output": ["", "", "abc", "abc"]},
+    {"input": [["Bat", "bAt"], ["BIT", "bat"]], "output": ["Bat", "Bat"]}
+  ]
+}
