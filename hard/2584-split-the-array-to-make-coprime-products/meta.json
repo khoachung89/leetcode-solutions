@@ -1,0 +1,8 @@
+{
+  "id": 2584,
+  "title": "Split the Array to Make Coprime Products",
+  "slug": "split-the-array-to-make-coprime-products",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Number Theory", "Prime Factorization"],
+  "technique": "Prime factorization + last occurrence of each prime (interval reach)"
+}

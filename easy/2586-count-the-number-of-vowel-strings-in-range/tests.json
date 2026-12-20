@@ -1,0 +1,12 @@
+{
+  "function": "vowelStrings",
+  "cases": [
+    {"input": [["are", "amy", "u"], 0, 2], "output": 2},
+    {"input": [["hey", "aeo", "mu", "ooo", "artro"], 1, 4], "output": 3},
+    {"input": [["a"], 0, 0], "output": 1},
+    {"input": [["b"], 0, 0], "output": 0},
+    {"input": [["ae", "bob", "eye", "ia"], 1, 1], "output": 0},
+    {"input": [["ae", "bob", "eye", "ia"], 0, 3], "output": 3},
+    {"input": [["ab", "ba", "ece"], 0, 2], "output": 1}
+  ]
+}

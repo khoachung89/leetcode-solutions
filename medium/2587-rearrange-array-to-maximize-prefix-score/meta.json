@@ -1,0 +1,8 @@
+{
+  "id": 2587,
+  "title": "Rearrange Array to Maximize Prefix Score",
+  "slug": "rearrange-array-to-maximize-prefix-score",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Prefix Sum"],
+  "technique": "Greedy: sort descending, count positive prefix sums"
+}
