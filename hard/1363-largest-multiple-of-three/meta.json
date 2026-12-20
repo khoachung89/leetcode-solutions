@@ -1,0 +1,8 @@
+{
+  "id": 1363,
+  "title": "Largest Multiple of Three",
+  "slug": "largest-multiple-of-three",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Greedy", "Sorting"],
+  "technique": "Digit counting with greedy removal by remainder mod 3"
+}

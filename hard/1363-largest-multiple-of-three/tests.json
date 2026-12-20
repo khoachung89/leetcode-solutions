@@ -1,0 +1,16 @@
+{
+  "function": "largestMultipleOfThree",
+  "cases": [
+    {"input": [[8, 1, 9]], "output": "981"},
+    {"input": [[8, 6, 7, 1, 0]], "output": "8760"},
+    {"input": [[1]], "output": ""},
+    {"input": [[0, 0, 0]], "output": "0"},
+    {"input": [[0]], "output": "0"},
+    {"input": [[2, 2]], "output": ""},
+    {"input": [[2, 2, 1, 1, 1]], "output": "2211"},
+    {"input": [[5, 8]], "output": ""},
+    {"input": [[1, 1, 0]], "output": "0"},
+    {"input": [[4, 4, 3, 0]], "output": "30"},
+    {"input": [[9, 8, 6, 8, 6]], "output": "966"}
+  ]
+}

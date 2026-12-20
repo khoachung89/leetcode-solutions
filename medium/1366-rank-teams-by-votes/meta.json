@@ -1,0 +1,8 @@
+{
+  "id": 1366,
+  "title": "Rank Teams by Votes",
+  "slug": "rank-teams-by-votes",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Sorting", "Counting"],
+  "technique": "Per-position vote counts as a sort key"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1362,
+  "title": "Closest Divisors",
+  "slug": "closest-divisors",
+  "difficulty": "Medium",
+  "tags": ["Math", "Prime Factorization"],
+  "technique": "Scan divisors downward from the square root"
+}

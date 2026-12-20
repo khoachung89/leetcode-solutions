@@ -1,0 +1,8 @@
+{
+  "id": 1370,
+  "title": "Increasing Decreasing String",
+  "slug": "increasing-decreasing-string",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Letter counts swept up and down alternately"
+}

@@ -1,0 +1,15 @@
+{
+  "function": "findTheLongestSubstring",
+  "cases": [
+    {"input": ["eleetminicoworoep"], "output": 13},
+    {"input": ["leetcodeisgreat"], "output": 5},
+    {"input": ["bcbcbc"], "output": 6},
+    {"input": ["a"], "output": 0},
+    {"input": ["b"], "output": 1},
+    {"input": ["aeiou"], "output": 0},
+    {"input": ["aa"], "output": 2},
+    {"input": ["xaeiouaeioux"], "output": 12},
+    {"input": ["abab"], "output": 4},
+    {"input": ["abcbe"], "output": 3}
+  ]
+}
