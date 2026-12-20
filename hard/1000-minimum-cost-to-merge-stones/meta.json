@@ -1,0 +1,8 @@
+{
+  "id": 1000,
+  "title": "Minimum Cost to Merge Stones",
+  "slug": "minimum-cost-to-merge-stones",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Interval DP with splits stepping by k - 1 and prefix sums"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 992,
+  "title": "Subarrays with K Different Integers",
+  "slug": "subarrays-with-k-different-integers",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Counting"],
+  "technique": "Sliding window: atMost(k) - atMost(k - 1)"
+}

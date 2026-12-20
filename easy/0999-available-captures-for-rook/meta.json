@@ -1,0 +1,8 @@
+{
+  "id": 999,
+  "title": "Available Captures for Rook",
+  "slug": "available-captures-for-rook",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Scan the four directions from the rook"
+}

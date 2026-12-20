@@ -1,0 +1,14 @@
+{
+  "function": "equationsPossible",
+  "cases": [
+    {"input": [["a==b", "b!=a"]], "output": false},
+    {"input": [["b==a", "a==b"]], "output": true},
+    {"input": [["a!=a"]], "output": false},
+    {"input": [["a==a"]], "output": true},
+    {"input": [["a==b", "b==c", "a!=c"]], "output": false},
+    {"input": [["a!=c", "a==b", "b==c"]], "output": false},
+    {"input": [["a==b", "c==d", "a!=d"]], "output": true},
+    {"input": [["a!=b", "b!=c", "c!=a"]], "output": true},
+    {"input": [["x==y", "y==z", "z==w", "p!=q", "w!=p"]], "output": true}
+  ]
+}

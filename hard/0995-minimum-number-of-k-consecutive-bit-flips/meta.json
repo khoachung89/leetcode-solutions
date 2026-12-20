@@ -1,0 +1,8 @@
+{
+  "id": 995,
+  "title": "Minimum Number of K Consecutive Bit Flips",
+  "slug": "minimum-number-of-k-consecutive-bit-flips",
+  "difficulty": "Hard",
+  "tags": ["Array", "Bit Manipulation", "Queue", "Sliding Window", "Prefix Sum", "Brute-Force Search"],
+  "technique": "Greedy left-to-right flips with a difference array of active flips"
+}
