@@ -1,0 +1,8 @@
+{
+  "id": 2146,
+  "title": "K Highest Ranked Items Within a Price Range",
+  "slug": "k-highest-ranked-items-within-a-price-range",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Sorting", "Heap (Priority Queue)", "Matrix"],
+  "technique": "Level-by-level BFS, sort each level by (price, row, column)"
+}

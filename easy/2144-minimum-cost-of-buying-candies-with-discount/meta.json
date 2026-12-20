@@ -1,0 +1,8 @@
+{
+  "id": 2144,
+  "title": "Minimum Cost of Buying Candies With Discount",
+  "slug": "minimum-cost-of-buying-candies-with-discount",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort descending, every third item is free"
+}

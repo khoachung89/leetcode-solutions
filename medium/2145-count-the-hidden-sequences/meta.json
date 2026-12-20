@@ -1,0 +1,8 @@
+{
+  "id": 2145,
+  "title": "Count the Hidden Sequences",
+  "slug": "count-the-hidden-sequences",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Prefix sums: span of the shape versus the allowed range"
+}

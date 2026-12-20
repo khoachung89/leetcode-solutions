@@ -1,0 +1,8 @@
+{
+  "id": 2151,
+  "title": "Maximum Good People Based on Statements",
+  "slug": "maximum-good-people-based-on-statements",
+  "difficulty": "Hard",
+  "tags": ["Array", "Backtracking", "Bit Manipulation", "Enumeration"],
+  "technique": "Enumerate bitmasks of good people and check consistency"
+}

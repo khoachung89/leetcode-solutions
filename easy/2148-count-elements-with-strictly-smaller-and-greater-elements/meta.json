@@ -1,0 +1,8 @@
+{
+  "id": 2148,
+  "title": "Count Elements With Strictly Smaller and Greater Elements",
+  "slug": "count-elements-with-strictly-smaller-and-greater-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Counting"],
+  "technique": "Count values strictly between the minimum and maximum"
+}

@@ -1,0 +1,14 @@
+{
+  "function": "numberOfWays",
+  "cases": [
+    {"input": ["SSPPSPS"], "output": 3},
+    {"input": ["PPSPSP"], "output": 1},
+    {"input": ["S"], "output": 0},
+    {"input": ["PPPP"], "output": 0},
+    {"input": ["SSS"], "output": 0},
+    {"input": ["SS"], "output": 1},
+    {"input": ["SSSS"], "output": 1},
+    {"input": ["PSSPSSPPSSP"], "output": 6},
+    {"input": ["SPPPSPPS"], "output": 0}
+  ]
+}
