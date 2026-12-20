@@ -1,0 +1,8 @@
+{
+  "id": 1109,
+  "title": "Corporate Flight Bookings",
+  "slug": "corporate-flight-bookings",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Difference array, then a running prefix sum"
+}

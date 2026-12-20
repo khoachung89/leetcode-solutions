@@ -1,0 +1,8 @@
+{
+  "id": 1105,
+  "title": "Filling Bookcase Shelves",
+  "slug": "filling-bookcase-shelves",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Prefix DP: try every group of books for the last shelf"
+}

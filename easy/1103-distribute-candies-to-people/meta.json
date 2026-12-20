@@ -1,0 +1,8 @@
+{
+  "id": 1103,
+  "title": "Distribute Candies to People",
+  "slug": "distribute-candies-to-people",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Simulate the growing handouts round by round"
+}
