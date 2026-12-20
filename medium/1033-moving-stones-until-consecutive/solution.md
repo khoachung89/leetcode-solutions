@@ -4,7 +4,7 @@
 
 ## What is asked
 
-Three stones sit at distinct integer positions. A move takes an outer stone (smallest or largest position) and puts it on a free spot strictly between the other two. The game ends when the stones occupy three consecutive positions. Return the fewest and the most moves the game can take.
+Three stones sit at distinct integer positions. A move takes an outer stone (smallest or largest position) and puts it on a free integer spot strictly between the two outer positions. The game ends when the stones occupy three consecutive positions. Return the fewest and the most moves the game can take.
 
 ## Idea
 
