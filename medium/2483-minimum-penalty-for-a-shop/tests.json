@@ -1,0 +1,12 @@
+{
+  "function": "bestClosingTime",
+  "cases": [
+    {"input": ["YYNY"], "output": 2},
+    {"input": ["NNNNN"], "output": 0},
+    {"input": ["YYYY"], "output": 4},
+    {"input": ["Y"], "output": 1},
+    {"input": ["N"], "output": 0},
+    {"input": ["YNYN"], "output": 1},
+    {"input": ["NYY"], "output": 3}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2481,
+  "title": "Minimum Cuts to Divide a Circle",
+  "slug": "minimum-cuts-to-divide-a-circle",
+  "difficulty": "Easy",
+  "tags": ["Math", "Geometry"],
+  "technique": "Parity case analysis: diameters for even n, radii for odd n"
+}

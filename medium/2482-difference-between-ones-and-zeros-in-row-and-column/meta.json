@@ -1,0 +1,8 @@
+{
+  "id": 2482,
+  "title": "Difference Between Ones and Zeros in Row and Column",
+  "slug": "difference-between-ones-and-zeros-in-row-and-column",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Precompute row and column counts of ones"
+}

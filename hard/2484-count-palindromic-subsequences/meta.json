@@ -1,0 +1,8 @@
+{
+  "id": 2484,
+  "title": "Count Palindromic Subsequences",
+  "slug": "count-palindromic-subsequences",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Fix the middle; prefix and suffix digit-pair counts (10 x 10)"
+}

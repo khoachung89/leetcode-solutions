@@ -1,0 +1,8 @@
+{
+  "id": 2476,
+  "title": "Closest Nodes Queries in a Binary Search Tree",
+  "slug": "closest-nodes-queries-in-a-binary-search-tree",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "In-order traversal to a sorted array, then binary search per query"
+}

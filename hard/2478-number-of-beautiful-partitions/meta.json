@@ -1,0 +1,8 @@
+{
+  "id": 2478,
+  "title": "Number of Beautiful Partitions",
+  "slug": "number-of-beautiful-partitions",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Prefix Sum"],
+  "technique": "DP over legal cut points with a running prefix sum per layer"
+}
