@@ -1,0 +1,12 @@
+{
+  "function": "findLongestWord",
+  "cases": [
+    {"input": ["abpcplea", ["ale", "apple", "monkey", "plea"]], "output": "apple"},
+    {"input": ["abpcplea", ["a", "b", "c"]], "output": "a"},
+    {"input": ["abc", ["d", "xyz"]], "output": ""},
+    {"input": ["a", ["a"]], "output": "a"},
+    {"input": ["abce", ["abe", "abc"]], "output": "abc"},
+    {"input": ["aaa", ["aaa", "aa", "aaaa"]], "output": "aaa"},
+    {"input": ["bab", ["ba", "ab", "a", "b"]], "output": "ab"}
+  ]
+}

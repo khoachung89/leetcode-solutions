@@ -1,0 +1,8 @@
+{
+  "id": 526,
+  "title": "Beautiful Arrangement",
+  "slug": "beautiful-arrangement",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Bitmask"],
+  "technique": "Bitmask DP over the set of used numbers"
+}

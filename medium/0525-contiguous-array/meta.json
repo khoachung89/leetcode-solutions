@@ -1,0 +1,8 @@
+{
+  "id": 525,
+  "title": "Contiguous Array",
+  "slug": "contiguous-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Map 0 to -1, earliest index of each prefix sum"
+}
