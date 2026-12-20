@@ -21,7 +21,7 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 | Hard | 19 |
 | **Total** | **100** |
 
-Covered so far: problems 1 to 100. Premium-only problems are skipped for now and listed at the end.
+Covered so far: problems 1 to 100. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 

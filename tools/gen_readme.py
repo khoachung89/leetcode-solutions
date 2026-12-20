@@ -45,14 +45,27 @@ def table(rows, link_prefix=""):
     return "\n".join(out)
 
 
+def skip_reason(p):
+    """Why a catalog problem is not solved here, or None if it should be."""
+    if p.get("paidOnly"):
+        return "Premium only"
+    tags = set(p.get("tags", []))
+    if tags and tags <= {"Database"}:
+        return "SQL only (no Python/JS/TS/C# version)"
+    if tags and tags <= {"Shell"}:
+        return "Shell only (no Python/JS/TS/C# version)"
+    return None
+
+
 def main():
     solved = load_solved()
     catalog = load_catalog()
     solved_ids = {m["id"] for m in solved}
     max_done = max(solved_ids, default=0)
-    skipped = [p for p in catalog if p.get("paidOnly") and p["id"] <= max_done and p["id"] not in solved_ids]
+    skipped = [dict(p, reason=skip_reason(p)) for p in catalog
+               if skip_reason(p) and p["id"] <= max_done and p["id"] not in solved_ids]
     counts = {d: sum(1 for m in solved if m["difficulty"] == d) for d in DIFFS}
-    totals = {d: sum(1 for p in catalog if p["difficulty"] == d and not p.get("paidOnly")) for d in DIFFS}
+    totals = {d: sum(1 for p in catalog if p["difficulty"] == d and not skip_reason(p)) for d in DIFFS}
 
     lines = [
         "# LeetCode Solutions",
@@ -77,7 +90,7 @@ def main():
     for d in DIFFS:
         lines.append(f"| {d} | {counts[d]} |")
     lines += [f"| **Total** | **{len(solved)}** |", ""]
-    lines.append(f"Covered so far: problems 1 to {max_done}. Premium-only problems are skipped for now and listed at the end.")
+    lines.append(f"Covered so far: problems 1 to {max_done}. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.")
     lines += [
         "",
         "## Running the tests",
@@ -99,9 +112,9 @@ def main():
         "",
     ]
     if skipped:
-        lines += ["## Skipped (Premium only)", "", "| # | Title | Difficulty |", "|---:|---|---|"]
+        lines += ["## Skipped", "", "| # | Title | Difficulty | Reason |", "|---:|---|---|---|"]
         for p in skipped:
-            lines.append(f"| {p['id']} | [{esc(p['title'])}](https://leetcode.com/problems/{p['slug']}/) | {p['difficulty']} |")
+            lines.append(f"| {p['id']} | [{esc(p['title'])}](https://leetcode.com/problems/{p['slug']}/) | {p['difficulty']} | {p['reason']} |")
         lines.append("")
     open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8").write("\n".join(lines))
 
