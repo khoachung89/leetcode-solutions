@@ -8,7 +8,7 @@ Take all numbers from 1 to `2^p - 1`. We may repeatedly swap a bit at the same p
 
 ## Idea
 
-Swaps keep the number of 1 bits at each position unchanged, so the total sum is fixed. For a fixed sum, a product is smallest when the values are pushed as far apart as possible, but no number may become 0 (the product must stay non-zero). Pair every `x` with its complement `top - 1 - x` (where `top = 2^p - 1`): the pair `x` and `2^p - 2 - x` sums to `top - 1`, and bit swaps between them can turn the pair into `1` and `top - 1`. There are `2^(p-1) - 1` such pairs, and `top` itself is left alone. So the answer is `top * (top - 1)^(2^(p-1) - 1)`, computed with fast modular exponentiation (the exponent is huge, up to about 5.8 * 10^17). Reduce the bases modulo 10^9 + 7 before multiplying so that 64-bit products never overflow.
+Swaps keep the number of 1 bits at each position unchanged, so the total sum is fixed. For a fixed sum, a product is smallest when the values are pushed as far apart as possible, but no number may become 0 (the product must stay non-zero). Let `top = 2^p - 1` (all ones). Pair every `x` in `1..top-1` with its bitwise complement `top - x`: the two share no 1 bits, so we can move bits between them freely, and in particular turn the pair into `1` and `top - 1` (the sum `top` is kept). The `2^p - 2` numbers below `top` form `2^(p-1) - 1` such pairs, and `top` itself is left alone. So the answer is `top * (top - 1)^(2^(p-1) - 1)`, computed with fast modular exponentiation (the exponent is huge, up to about 5.8 * 10^17). Reduce the bases modulo 10^9 + 7 before multiplying so that 64-bit products never overflow.
 
 ## Steps
 
