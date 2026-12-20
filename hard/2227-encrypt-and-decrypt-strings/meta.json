@@ -1,0 +1,8 @@
+{
+  "id": 2227,
+  "title": "Encrypt and Decrypt Strings",
+  "slug": "encrypt-and-decrypt-strings",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Design", "Trie"],
+  "technique": "Encrypt the dictionary up front and count the results"
+}

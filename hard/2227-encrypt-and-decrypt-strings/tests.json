@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["Encrypter", "encrypt", "decrypt"],
+     "args": [[["a", "b", "c", "d"], ["ei", "zf", "ei", "am"], ["abcd", "acbd", "adbc", "badc", "dacb", "cadb", "cbda", "abad"]], ["abcd"], ["eizfeiam"]],
+     "output": [null, "eizfeiam", 2]},
+    {"ops": ["Encrypter", "encrypt", "encrypt", "decrypt", "decrypt", "decrypt"],
+     "args": [[["a", "b"], ["xy", "zw"], ["ab", "ba", "abc", "aa"]], ["abz"], ["ba"], ["zwxy"], ["xyzwxy"], ["xyx"]],
+     "output": [null, "", "zwxy", 1, 0, 0]},
+    {"ops": ["Encrypter", "decrypt", "decrypt", "encrypt"],
+     "args": [[["a", "b", "c"], ["aa", "aa", "aa"], ["a", "b", "c", "ab", "ca", "abc"]], ["aa"], ["aaaa"], ["cab"]],
+     "output": [null, 3, 2, "aaaaaa"]},
+    {"ops": ["Encrypter", "decrypt", "encrypt", "decrypt"],
+     "args": [[["z"], ["qq"], ["z", "zz", "zzz"]], ["qqqqqq"], ["zzzz"], ["qqqqqqqq"]],
+     "output": [null, 1, "qqqqqqqq", 0]},
+    {"ops": ["Encrypter", "decrypt", "decrypt"],
+     "args": [[["a"], ["ab"], ["b", "c"]], ["ab"], ["q"]],
+     "output": [null, 0, 0]}
+  ]
+}

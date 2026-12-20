@@ -1,0 +1,8 @@
+{
+  "id": 2241,
+  "title": "Design an ATM Machine",
+  "slug": "design-an-atm-machine",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Design"],
+  "technique": "Greedy from the largest note, commit only on success"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2212,
+  "title": "Maximum Points in an Archery Competition",
+  "slug": "maximum-points-in-an-archery-competition",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking", "Bit Manipulation", "Enumeration"],
+  "technique": "Bitmask enumeration of the sections to win"
+}

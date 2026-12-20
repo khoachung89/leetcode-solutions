@@ -270,6 +270,9 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["maxEvenSplit", finalSum]   distinct positive even integers summing to finalSum, as many as
                                    possible (the largest m with 2 + 4 + ... + 2m <= finalSum); [] exactly
                                    when finalSum is odd (2178)
+      ["archeryPlan", numArrows, aliceArrows]  12 non-negative counts summing to numArrows whose score
+                                   (k summed over the sections k where got[k] > aliceArrows[k]) is the
+                                   largest possible (the validator tries all 2^12 winning sets) (2212)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -2010,6 +2013,34 @@ def _v_max_even_split(got, params, sigmas):
     return None
 
 
+def _v_archery_plan(got, params, sigmas):
+    """[numArrows, aliceArrows]: Bob's 12 non-negative arrow counts summing to exactly numArrows whose
+    score (k summed over the sections k where Bob shot more arrows than Alice) is the largest possible;
+    the validator finds that maximum by trying all 2^12 sets of sections to win (2212)."""
+    num_arrows, alice = params
+    if len(alice) != 12:
+        raise ValueError(f"aliceArrows must hold 12 counts, got {len(alice)}")
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) != 12:
+        return f"got {_short(got)}: {len(got)} counts, want 12 (one per section 0..11)"
+    neg = [k for k, x in enumerate(got) if x < 0]
+    if neg:
+        return f"got {_short(got)}: section {neg[0]} has a negative count {got[neg[0]]}"
+    if sum(got) != num_arrows:
+        return f"got {_short(got)}: Bob shoots {sum(got)} arrows, want exactly numArrows = {num_arrows}"
+    best = 0
+    for mask in range(1 << 12):
+        need = sum(alice[k] + 1 for k in range(12) if mask >> k & 1)
+        if need <= num_arrows:
+            best = max(best, sum(k for k in range(12) if mask >> k & 1))
+    score = sum(k for k in range(12) if got[k] > alice[k])
+    if score != best:
+        return f"got {_short(got)}: Bob scores {score}, but {best} is possible"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -2056,6 +2087,7 @@ VALIDATORS = {  # name -> (function, number of params)
     "maxSumSubsequence": (_v_max_sum_subsequence, 2),
     "recoveredArray": (_v_recovered_array, 1),
     "maxEvenSplit": (_v_max_even_split, 1),
+    "archeryPlan": (_v_archery_plan, 2),
 }
 
 

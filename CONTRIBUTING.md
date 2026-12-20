@@ -312,6 +312,7 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["maxSumSubsequence", nums, k]` | a subsequence of `nums` (original order) of length `k` whose sum is the largest possible, the sum of the `k` largest values (2099) |
 | `["recoveredArray", nums]` | an array `arr` of `len(nums) / 2` integers for which some positive integer `k` makes the values `arr[i] - k` and `arr[i] + k` together equal `nums` as a multiset; the only `k` that can work is `min(arr) - min(nums)`, which the validator uses (2122) |
 | `["maxEvenSplit", finalSum]` | a list of distinct positive even integers summing to `finalSum` whose length is the largest possible, the largest `m` with `2 + 4 + ... + 2m = m * (m + 1) <= finalSum`; `[]` exactly when `finalSum` is odd (2178) |
+| `["archeryPlan", numArrows, aliceArrows]` | a list of 12 non-negative integers (Bob's arrows per section `0..11`) summing to exactly `numArrows` whose score, `k` summed over the sections `k` where `got[k] > aliceArrows[k]`, is the largest possible; the validator finds that maximum by trying all `2^12` sets of sections to win (2212) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

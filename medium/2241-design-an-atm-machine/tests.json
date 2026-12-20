@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["ATM", "deposit", "withdraw", "deposit", "withdraw", "withdraw"],
+     "args": [[], [[0, 0, 1, 2, 1]], [600], [[0, 1, 0, 1, 1]], [600], [550]],
+     "output": [null, null, [0, 0, 1, 0, 1], null, [-1], [0, 1, 0, 0, 1]]},
+    {"ops": ["ATM", "withdraw", "deposit", "withdraw", "withdraw", "withdraw"],
+     "args": [[], [20], [[3, 1, 0, 0, 0]], [60], [50], [60]],
+     "output": [null, [-1], null, [-1], [0, 1, 0, 0, 0], [3, 0, 0, 0, 0]]},
+    {"ops": ["ATM", "deposit", "deposit", "withdraw", "withdraw"],
+     "args": [[], [[1000000000, 1000000000, 1000000000, 1000000000, 1000000000]], [[1000000000, 1000000000, 1000000000, 1000000000, 1000000000]], [1000000000], [1000000000]],
+     "output": [null, null, null, [0, 0, 0, 0, 2000000], [0, 0, 0, 0, 2000000]]},
+    {"ops": ["ATM", "deposit", "withdraw", "withdraw", "withdraw", "withdraw"],
+     "args": [[], [[5, 0, 0, 0, 1]], [520], [120], [80], [20]],
+     "output": [null, null, [1, 0, 0, 0, 1], [-1], [4, 0, 0, 0, 0], [-1]]},
+    {"ops": ["ATM", "deposit", "withdraw", "withdraw"],
+     "args": [[], [[0, 2, 0, 0, 0]], [100], [100]],
+     "output": [null, null, [0, 2, 0, 0, 0], [-1]]}
+  ]
+}
