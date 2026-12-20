@@ -1,0 +1,14 @@
+{
+  "function": "largestInteger",
+  "cases": [
+    {"input": [1234], "output": 3412},
+    {"input": [65875], "output": 87655},
+    {"input": [1], "output": 1},
+    {"input": [1000000000], "output": 1000000000},
+    {"input": [13579], "output": 97531},
+    {"input": [24680], "output": 86420},
+    {"input": [987654321], "output": 987654321},
+    {"input": [123456789], "output": 987654321},
+    {"input": [10], "output": 10}
+  ]
+}

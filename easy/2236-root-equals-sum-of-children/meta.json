@@ -1,0 +1,8 @@
+{
+  "id": 2236,
+  "title": "Root Equals Sum of Children",
+  "slug": "root-equals-sum-of-children",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Binary Tree"],
+  "technique": "Direct comparison of the root with its two children"
+}

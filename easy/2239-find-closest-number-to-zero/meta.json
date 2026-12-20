@@ -1,0 +1,8 @@
+{
+  "id": 2239,
+  "title": "Find Closest Number to Zero",
+  "slug": "find-closest-number-to-zero",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Single pass keeping the best by (absolute value, then larger value)"
+}
