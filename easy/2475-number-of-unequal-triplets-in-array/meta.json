@@ -1,0 +1,8 @@
+{
+  "id": 2475,
+  "title": "Number of Unequal Triplets in Array",
+  "slug": "number-of-unequal-triplets-in-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Count values, then before x group x after for each group"
+}

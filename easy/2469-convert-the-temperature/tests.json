@@ -1,0 +1,12 @@
+{
+  "function": "convertTemperature",
+  "judge": {"mode": "float"},
+  "cases": [
+    {"input": [36.50], "output": [309.65, 97.7]},
+    {"input": [122.11], "output": [395.26, 251.798]},
+    {"input": [0], "output": [273.15, 32.0]},
+    {"input": [1000], "output": [1273.15, 1832.0]},
+    {"input": [100], "output": [373.15, 212.0]},
+    {"input": [0.01], "output": [273.16, 32.018]}
+  ]
+}

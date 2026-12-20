@@ -1,0 +1,14 @@
+{
+  "function": "splitMessage",
+  "cases": [
+    {"input": ["this is really a very awesome message", 9], "output": ["thi<1/14>", "s i<2/14>", "s r<3/14>", "eal<4/14>", "ly <5/14>", "a v<6/14>", "ery<7/14>", " aw<8/14>", "eso<9/14>", "me<10/14>", " m<11/14>", "es<12/14>", "sa<13/14>", "ge<14/14>"]},
+    {"input": ["short message", 15], "output": ["short mess<1/2>", "age<2/2>"]},
+    {"input": ["abc", 5], "output": []},
+    {"input": ["abc", 6], "output": ["a<1/3>", "b<2/3>", "c<3/3>"]},
+    {"input": ["a", 6], "output": ["a<1/1>"]},
+    {"input": ["hello world", 10], "output": ["hello<1/3>", " worl<2/3>", "d<3/3>"]},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 8], "output": ["aa<1/21>", "aa<2/21>", "aa<3/21>", "aa<4/21>", "aa<5/21>", "aa<6/21>", "aa<7/21>", "aa<8/21>", "aa<9/21>", "a<10/21>", "a<11/21>", "a<12/21>", "a<13/21>", "a<14/21>", "a<15/21>", "a<16/21>", "a<17/21>", "a<18/21>", "a<19/21>", "a<20/21>", "a<21/21>"]},
+    {"input": ["x", 1], "output": []},
+    {"input": ["a b c", 10000], "output": ["a b c<1/1>"]}
+  ]
+}
