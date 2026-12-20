@@ -1,0 +1,8 @@
+{
+  "id": 12,
+  "title": "Integer to Roman",
+  "slug": "integer-to-roman",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "String"],
+  "technique": "Greedy over a value table that includes the subtractive pairs"
+}

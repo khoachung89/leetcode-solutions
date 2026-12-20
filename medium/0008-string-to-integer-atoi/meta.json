@@ -1,0 +1,8 @@
+{
+  "id": 8,
+  "title": "String to Integer (atoi)",
+  "slug": "string-to-integer-atoi",
+  "difficulty": "Medium",
+  "tags": ["String"],
+  "technique": "Single left-to-right scan with an overflow clamp"
+}

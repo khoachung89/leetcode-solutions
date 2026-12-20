@@ -1,0 +1,14 @@
+{
+  "function": "longestCommonPrefix",
+  "cases": [
+    {"input": [["flower", "flow", "flight"]], "output": "fl"},
+    {"input": [["dog", "racecar", "car"]], "output": ""},
+    {"input": [["single"]], "output": "single"},
+    {"input": [[""]], "output": ""},
+    {"input": [["abc", ""]], "output": ""},
+    {"input": [["same", "same", "same"]], "output": "same"},
+    {"input": [["ab", "a"]], "output": "a"},
+    {"input": [["a", "ab", "abc"]], "output": "a"},
+    {"input": [["interview", "internet", "interval", "internal"]], "output": "inter"}
+  ]
+}

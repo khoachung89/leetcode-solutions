@@ -1,0 +1,8 @@
+{
+  "id": 10,
+  "title": "Regular Expression Matching",
+  "slug": "regular-expression-matching",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Recursion"],
+  "technique": "Bottom-up DP over suffixes of the string and the pattern"
+}

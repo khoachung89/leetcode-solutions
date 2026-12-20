@@ -1,0 +1,8 @@
+{
+  "id": 6,
+  "title": "Zigzag Conversion",
+  "slug": "zigzag-conversion",
+  "difficulty": "Medium",
+  "tags": ["String"],
+  "technique": "Simulate the row index bouncing between top and bottom"
+}

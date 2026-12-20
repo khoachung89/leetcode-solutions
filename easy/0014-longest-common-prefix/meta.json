@@ -1,0 +1,8 @@
+{
+  "id": 14,
+  "title": "Longest Common Prefix",
+  "slug": "longest-common-prefix",
+  "difficulty": "Easy",
+  "tags": ["Array", "String", "Trie"],
+  "technique": "Vertical scan, column by column against the first word"
+}

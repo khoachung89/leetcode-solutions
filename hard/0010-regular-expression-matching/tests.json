@@ -1,0 +1,19 @@
+{
+  "function": "isMatch",
+  "cases": [
+    {"input": ["aa", "a"], "output": false},
+    {"input": ["aa", "a*"], "output": true},
+    {"input": ["ab", ".*"], "output": true},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["a", "ab*"], "output": true},
+    {"input": ["aab", "c*a*b"], "output": true},
+    {"input": ["mississippi", "mis*is*p*."], "output": false},
+    {"input": ["mississippi", "mis*is*ip*."], "output": true},
+    {"input": ["ab", ".*c"], "output": false},
+    {"input": ["aaa", "a*a"], "output": true},
+    {"input": ["aaa", "ab*a*c*a"], "output": true},
+    {"input": ["a", ".*..a*"], "output": false},
+    {"input": ["bbbba", ".*a*a"], "output": true},
+    {"input": ["aaaaaaaaaaaaaaaaaaab", "a*a*a*a*a*a*a*a*a*c"], "output": false}
+  ]
+}

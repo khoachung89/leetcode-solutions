@@ -1,0 +1,13 @@
+{
+  "function": "convert",
+  "cases": [
+    {"input": ["PAYPALISHIRING", 3], "output": "PAHNAPLSIIGYIR"},
+    {"input": ["PAYPALISHIRING", 4], "output": "PINALSIGYAHRPI"},
+    {"input": ["A", 1], "output": "A"},
+    {"input": ["ABCDE", 1], "output": "ABCDE"},
+    {"input": ["AB", 5], "output": "AB"},
+    {"input": ["ABCDEF", 2], "output": "ACEBDF"},
+    {"input": ["ABCD", 4], "output": "ABCD"},
+    {"input": ["a,b.c", 3], "output": "ac,.b"}
+  ]
+}
