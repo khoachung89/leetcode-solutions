@@ -1,0 +1,8 @@
+{
+  "id": 1716,
+  "title": "Calculate Money in Leetcode Bank",
+  "slug": "calculate-money-in-leetcode-bank",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Closed-form sum of arithmetic series over full weeks and the remainder"
+}

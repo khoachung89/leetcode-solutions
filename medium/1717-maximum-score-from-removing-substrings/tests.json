@@ -1,0 +1,12 @@
+{
+  "function": "maximumGain",
+  "cases": [
+    {"input": ["cdbcbbaaabab", 4, 5], "output": 19},
+    {"input": ["aabbaaxybbaabb", 5, 4], "output": 20},
+    {"input": ["ab", 3, 3], "output": 3},
+    {"input": ["bbbaaa", 1, 10], "output": 30},
+    {"input": ["xyz", 5, 5], "output": 0},
+    {"input": ["abababab", 1, 2], "output": 7},
+    {"input": ["aabb", 10, 1], "output": 20}
+  ]
+}

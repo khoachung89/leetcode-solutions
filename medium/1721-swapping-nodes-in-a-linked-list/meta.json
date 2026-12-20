@@ -1,0 +1,8 @@
+{
+  "id": 1721,
+  "title": "Swapping Nodes in a Linked List",
+  "slug": "swapping-nodes-in-a-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Two Pointers"],
+  "technique": "Two pointers k apart to find the k-th node from the end, then swap values"
+}

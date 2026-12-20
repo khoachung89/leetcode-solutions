@@ -1,0 +1,8 @@
+{
+  "id": 1723,
+  "title": "Find Minimum Time to Finish All Jobs",
+  "slug": "find-minimum-time-to-finish-all-jobs",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Bitmask"],
+  "technique": "Binary search on the answer with a pruned backtracking feasibility check"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1720,
+  "title": "Decode XORed Array",
+  "slug": "decode-xored-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "XOR is its own inverse: rebuild each element from the previous one"
+}
