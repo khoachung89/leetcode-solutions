@@ -1,0 +1,11 @@
+{
+  "function": "oddString",
+  "cases": [
+    {"input": [["adc", "wzy", "abc"]], "output": "abc"},
+    {"input": [["aaa", "bob", "ccc", "ddd"]], "output": "bob"},
+    {"input": [["ab", "cd", "ba"]], "output": "ba"},
+    {"input": [["zz", "aa", "az"]], "output": "az"},
+    {"input": [["xyz", "abd", "bcd", "mno"]], "output": "abd"},
+    {"input": [["acd", "abc", "bcd", "cde"]], "output": "acd"}
+  ]
+}

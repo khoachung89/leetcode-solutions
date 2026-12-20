@@ -1,0 +1,8 @@
+{
+  "id": 2460,
+  "title": "Apply Operations to an Array",
+  "slug": "apply-operations-to-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers", "Simulation"],
+  "technique": "Simulation then stable zero compaction"
+}

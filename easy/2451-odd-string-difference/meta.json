@@ -1,0 +1,8 @@
+{
+  "id": 2451,
+  "title": "Odd String Difference",
+  "slug": "odd-string-difference",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Difference arrays as hash keys, find the unique one"
+}

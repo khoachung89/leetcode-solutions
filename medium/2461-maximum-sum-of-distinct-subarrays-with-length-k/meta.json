@@ -1,0 +1,8 @@
+{
+  "id": 2461,
+  "title": "Maximum Sum of Distinct Subarrays With Length K",
+  "slug": "maximum-sum-of-distinct-subarrays-with-length-k",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window"],
+  "technique": "Fixed-size sliding window with a count map"
+}
