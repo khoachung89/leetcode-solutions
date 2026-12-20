@@ -1,0 +1,8 @@
+{
+  "id": 1466,
+  "title": "Reorder Routes to Make All Paths Lead to the City Zero",
+  "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory"],
+  "technique": "BFS from city 0 counting edges that point away"
+}

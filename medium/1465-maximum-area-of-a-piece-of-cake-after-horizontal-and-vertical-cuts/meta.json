@@ -1,0 +1,8 @@
+{
+  "id": 1465,
+  "title": "Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts",
+  "slug": "maximum-area-of-a-piece-of-cake-after-horizontal-and-vertical-cuts",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort cuts, multiply the widest gap in each direction"
+}

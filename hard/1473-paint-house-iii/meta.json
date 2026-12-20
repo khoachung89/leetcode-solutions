@@ -1,0 +1,8 @@
+{
+  "id": 1473,
+  "title": "Paint House III",
+  "slug": "paint-house-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP over (house, colour, neighbourhoods) with best/second-best"
+}

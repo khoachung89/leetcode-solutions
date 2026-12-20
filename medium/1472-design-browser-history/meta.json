@@ -1,0 +1,8 @@
+{
+  "id": 1472,
+  "title": "Design Browser History",
+  "slug": "design-browser-history",
+  "difficulty": "Medium",
+  "tags": ["Array", "Linked List", "Stack", "Design", "Doubly-Linked List", "Data Stream"],
+  "technique": "Array with a cursor and a live-end index"
+}
