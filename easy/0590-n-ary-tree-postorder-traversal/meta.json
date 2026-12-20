@@ -1,0 +1,8 @@
+{
+  "id": 590,
+  "title": "N-ary Tree Postorder Traversal",
+  "slug": "n-ary-tree-postorder-traversal",
+  "difficulty": "Easy",
+  "tags": ["Stack", "Tree", "Depth-First Search"],
+  "technique": "Iterative DFS: mirrored preorder, then reverse"
+}

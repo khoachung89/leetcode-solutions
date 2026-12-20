@@ -1,0 +1,8 @@
+{
+  "id": 558,
+  "title": "Logical OR of Two Binary Grids Represented as Quad-Trees",
+  "slug": "logical-or-of-two-binary-grids-represented-as-quad-trees",
+  "difficulty": "Medium",
+  "tags": ["Divide and Conquer", "Tree"],
+  "technique": "Recursion on both trees, leaf shortcuts, merge four equal leaves"
+}

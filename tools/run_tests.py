@@ -95,7 +95,14 @@ DESIGN TYPES ("design": true)
                    (converted with the "next" method's return type)
   "$sample" op     args [method, count, ...methodArgs]: call the method count times (at most 10^6); its
                    output is a histogram [[value, times], ...] of the converted results, judged with the
-                   distribution checks below
+                   distribution checks below. With method "$seq", args ["$seq", count, [method, ...args],
+                   ...]: each of the count rounds runs those calls as one $seq, and the histogram counts
+                   the resulting lists (count * number of calls at most 10^6), e.g. every order of four
+                   flips followed by a reset (LeetCode 519), judged with $uniformPermutations
+  "$seq" op        args [[method, ...args], ...]: call the methods in order on the current object; its
+                   output is the list of their converted results, leaving out the calls whose method's
+                   return type is "Ignored" (such as reset). Judge it as one value, e.g. with
+                   $permutationOf to require distinct results (LeetCode 519's flips)
 
 CHECKS (randomized problems; any expected value, at any depth of "output" or "accept", may be one of
 these objects instead of a plain value; a dict with exactly one of these keys, plus optional "sigmas")
@@ -119,7 +126,10 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    rectangle is split at its middle into up to 2 x 2 boxes weighted by
                                    their own lattice points
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
-  is more than "sigmas" (default 7) standard deviations from n * p. With n * p in the thousands, a correct
+  is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
+  n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
+  distinct, none missing), e.g. 100 flips of a 4 x 25 grid with {"$uniformInRects": [[0, 0, 3, 24]],
+  "sigmas": 0} (each of the 100 points is its own cell). With n * p in the thousands, a correct
   solution fails with probability ~1e-11 per value (deterministic in practice), while biased solutions
   (naive shuffle, skipped elements, wrong weights) are far outside the bound.
 
@@ -280,11 +290,31 @@ def _py_to_out(value, typ=None, ctx=None):
     return value
 
 
+def _py_seq(obj, calls, methods, ctx, results):
+    """$seq: calls [[method, *args], ...] in order on the current object; returns the list of their
+    converted results, leaving out calls whose method's return type is "Ignored" (such as reset)."""
+    if not isinstance(calls, list) or not all(isinstance(c, list) and c and isinstance(c[0], str) for c in calls):
+        raise ValueError("$seq: args must be a list of calls [method, ...args]")
+    got = []
+    for call in calls:
+        mt = methods.get(call[0], {})
+        args = _py_build_args(copy.deepcopy(call[1:]), mt.get("args", []), ctx, results)
+        r = getattr(obj, call[0])(*args)
+        if mt.get("return") != "Ignored":
+            got.append(_py_to_out(r, mt.get("return"), ctx))
+    return got
+
+
 def _py_pseudo_op(obj, op, raw, methods, ctx, results):
     """$drain: call hasNext()/next() until hasNext() is false (LeetCode's driver for iterator problems)
     and return the produced list; args are optional method names [hasNext, next].
     $sample: args [method, count, *methodArgs]; call the method count times and return a histogram
-    [[value, times], ...] of the converted results (judged with $distribution and friends)."""
+    [[value, times], ...] of the converted results (judged with $distribution and friends).
+    With method "$seq" the rest of the args are calls [method, *args]: each of the count rounds runs
+    them all ($seq below) and the histogram counts the resulting lists.
+    $seq: args [[method, *args], ...]; run the calls in order and return the list of their results."""
+    if op == "$seq":
+        return _py_seq(obj, raw, methods, ctx, results)
     if op == "$drain":
         has_name, next_name = (raw + ["hasNext", "next"][len(raw):])[:2]
         rt = methods.get(next_name, {}).get("return")
@@ -297,11 +327,16 @@ def _py_pseudo_op(obj, op, raw, methods, ctx, results):
     name, count, margs = raw[0], raw[1], raw[2:]
     if not 0 < count <= PSEUDO_LIMIT:
         raise ValueError("$sample: count must be in 1..%d" % PSEUDO_LIMIT)
+    if name == "$seq" and count * max(1, len(margs)) > PSEUDO_LIMIT:
+        raise ValueError("$sample of $seq: count * calls must be at most %d" % PSEUDO_LIMIT)
     mt = methods.get(name, {})
     hist = {}
     for _ in range(count):
-        args = _py_build_args(copy.deepcopy(margs), mt.get("args", []), ctx, results)
-        v = _py_to_out(getattr(obj, name)(*args), mt.get("return"), ctx)
+        if name == "$seq":
+            v = _py_seq(obj, margs, methods, ctx, results)
+        else:
+            args = _py_build_args(copy.deepcopy(margs), mt.get("args", []), ctx, results)
+            v = _py_to_out(getattr(obj, name)(*args), mt.get("return"), ctx)
         k = json.dumps(v, sort_keys=True)
         if k in hist:
             hist[k][1] += 1
@@ -319,7 +354,7 @@ def _py_run_case(mod, spec, tc):
         cls = tc["ops"][0]
         for i, op in enumerate(tc["ops"]):
             raw = copy.deepcopy(tc["args"][i]) if i < len(tc["args"]) else []
-            if op in ("$drain", "$sample"):
+            if op in ("$drain", "$sample", "$seq"):
                 results.append(None)
                 out.append(_py_pseudo_op(obj, op, raw, methods, ctx, results))
                 continue

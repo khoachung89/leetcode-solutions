@@ -1,0 +1,8 @@
+{
+  "id": 535,
+  "title": "Encode and Decode TinyURL",
+  "slug": "encode-and-decode-tinyurl",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Design", "Hash Function"],
+  "technique": "Counter in base 62 with two hash maps"
+}

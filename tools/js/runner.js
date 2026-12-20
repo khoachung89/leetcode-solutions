@@ -129,7 +129,25 @@ const PSEUDO_LIMIT = 1000000; // most items a $drain may produce / calls a $samp
 // return the produced list; args are optional method names [hasNext, next].
 // $sample: args [method, count, ...methodArgs]; call the method count times and return a histogram
 // [[value, times], ...] of the converted results (judged with $distribution and friends).
+// With method "$seq" the rest of the args are calls [method, ...args]: each of the count rounds runs
+// them all (seq below) and the histogram counts the resulting lists.
+// $seq: args [[method, ...args], ...]; run the calls in order and return the list of their converted
+// results, leaving out calls whose method's return type is "Ignored" (such as reset).
+function seq(obj, calls, methods, ctx, results) {
+  if (!Array.isArray(calls) || !calls.every((c) => Array.isArray(c) && c.length && typeof c[0] === "string"))
+    throw new Error("$seq: args must be a list of calls [method, ...args]");
+  const got = [];
+  for (const call of calls) {
+    const mt = methods[call[0]] || {};
+    const args = buildArgs(JSON.parse(JSON.stringify(call.slice(1))), mt.args, ctx, results);
+    const r = obj[call[0]](...args);
+    if (mt.return !== "Ignored") got.push(toOut(r, mt.return || null, ctx));
+  }
+  return got;
+}
+
 function pseudoOp(obj, op, raw, methods, ctx, results) {
+  if (op === "$seq") return seq(obj, raw, methods, ctx, results);
   if (op === "$drain") {
     const hasName = raw[0] || "hasNext";
     const nextName = raw[1] || "next";
@@ -143,11 +161,17 @@ function pseudoOp(obj, op, raw, methods, ctx, results) {
   }
   const [name, count, ...margs] = raw;
   if (!(count > 0 && count <= PSEUDO_LIMIT)) throw new Error("$sample: count must be in 1.." + PSEUDO_LIMIT);
+  if (name === "$seq" && count * Math.max(1, margs.length) > PSEUDO_LIMIT)
+    throw new Error("$sample of $seq: count * calls must be at most " + PSEUDO_LIMIT);
   const mt = methods[name] || {};
   const hist = new Map();
   for (let k = 0; k < count; k++) {
-    const args = buildArgs(JSON.parse(JSON.stringify(margs)), mt.args, ctx, results);
-    const v = toOut(obj[name](...args), mt.return || null, ctx);
+    let v;
+    if (name === "$seq") v = seq(obj, margs, methods, ctx, results);
+    else {
+      const args = buildArgs(JSON.parse(JSON.stringify(margs)), mt.args, ctx, results);
+      v = toOut(obj[name](...args), mt.return || null, ctx);
+    }
     const key = JSON.stringify(v === undefined ? null : v);
     if (hist.has(key)) hist.get(key)[1]++;
     else hist.set(key, [v === undefined ? null : v, 1]);
@@ -164,7 +188,7 @@ function runCase(mod, spec, tc) {
     const ctx = { inputs: new Set(), cycle: null };
     const methods = types.methods || {};
     tc.ops.forEach((op, i) => {
-      if (op === "$drain" || op === "$sample") {
+      if (op === "$drain" || op === "$sample" || op === "$seq") {
         results.push(null);
         out.push(pseudoOp(obj, op, JSON.parse(JSON.stringify(tc.args[i] || [])), methods, ctx, results));
         return;
