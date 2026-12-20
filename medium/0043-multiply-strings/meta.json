@@ -1,0 +1,8 @@
+{
+  "id": 43,
+  "title": "Multiply Strings",
+  "slug": "multiply-strings",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Simulation"],
+  "technique": "Grade-school multiplication into an array of m + n digit positions"
+}

@@ -1,0 +1,19 @@
+{
+  "function": "isMatch",
+  "cases": [
+    {"input": ["aa", "a"], "output": false},
+    {"input": ["aa", "*"], "output": true},
+    {"input": ["cb", "?a"], "output": false},
+    {"input": ["", ""], "output": true},
+    {"input": ["", "*"], "output": true},
+    {"input": ["", "?"], "output": false},
+    {"input": ["a", ""], "output": false},
+    {"input": ["adceb", "*a*b"], "output": true},
+    {"input": ["acdcb", "a*c?b"], "output": false},
+    {"input": ["abc", "abc*"], "output": true},
+    {"input": ["mississippi", "m??*ss*?i*pi"], "output": false},
+    {"input": ["abcabczzzde", "*abc???de*"], "output": true},
+    {"input": ["aaaa", "***a"], "output": true},
+    {"input": ["ab", "*?*?*"], "output": true}
+  ]
+}
