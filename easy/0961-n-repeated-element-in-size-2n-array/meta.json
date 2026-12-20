@@ -1,0 +1,8 @@
+{
+  "id": 961,
+  "title": "N-Repeated Element in Size 2N Array",
+  "slug": "n-repeated-element-in-size-2n-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Pigeonhole Principle"],
+  "technique": "Hash set: first value seen twice"
+}

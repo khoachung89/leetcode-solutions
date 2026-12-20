@@ -1,0 +1,8 @@
+{
+  "id": 967,
+  "title": "Numbers With Same Consecutive Differences",
+  "slug": "numbers-with-same-consecutive-differences",
+  "difficulty": "Medium",
+  "tags": ["Backtracking", "Breadth-First Search"],
+  "technique": "BFS that appends one digit per level"
+}

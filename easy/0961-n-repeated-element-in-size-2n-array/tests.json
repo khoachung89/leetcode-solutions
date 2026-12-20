@@ -1,0 +1,11 @@
+{
+  "function": "repeatedNTimes",
+  "cases": [
+    {"input": [[1, 2, 3, 3]], "output": 3},
+    {"input": [[2, 1, 2, 5, 3, 2]], "output": 2},
+    {"input": [[5, 1, 5, 2, 5, 3, 5, 4]], "output": 5},
+    {"input": [[9, 5, 6, 9]], "output": 9},
+    {"input": [[0, 4, 0, 10000]], "output": 0},
+    {"input": [[1, 2, 3, 4, 10000, 10000, 10000, 10000]], "output": 10000}
+  ]
+}

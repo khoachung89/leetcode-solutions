@@ -1,0 +1,8 @@
+{
+  "id": 962,
+  "title": "Maximum Width Ramp",
+  "slug": "maximum-width-ramp",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Stack", "Monotonic Stack"],
+  "technique": "Decreasing stack of start candidates, scan ends from the right"
+}

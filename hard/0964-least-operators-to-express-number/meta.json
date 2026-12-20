@@ -1,0 +1,8 @@
+{
+  "id": 964,
+  "title": "Least Operators to Express Number",
+  "slug": "least-operators-to-express-number",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Memoization"],
+  "technique": "Digit DP in base x with exact and carry states"
+}

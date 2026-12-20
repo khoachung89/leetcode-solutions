@@ -1,0 +1,8 @@
+{
+  "id": 970,
+  "title": "Powerful Integers",
+  "slug": "powerful-integers",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "Enumeration"],
+  "technique": "Enumerate the few powers of each base into a set"
+}

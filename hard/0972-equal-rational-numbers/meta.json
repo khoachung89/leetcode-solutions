@@ -1,0 +1,8 @@
+{
+  "id": 972,
+  "title": "Equal Rational Numbers",
+  "slug": "equal-rational-numbers",
+  "difficulty": "Hard",
+  "tags": ["Math", "String"],
+  "technique": "Convert each decimal to an exact reduced fraction"
+}
