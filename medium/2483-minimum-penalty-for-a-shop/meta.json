@@ -1,0 +1,8 @@
+{
+  "id": 2483,
+  "title": "Minimum Penalty for a Shop",
+  "slug": "minimum-penalty-for-a-shop",
+  "difficulty": "Medium",
+  "tags": ["String", "Prefix Sum"],
+  "technique": "One-pass running balance (prefix sum of +1/-1)"
+}

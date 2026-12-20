@@ -1,0 +1,8 @@
+{
+  "id": 2487,
+  "title": "Remove Nodes From Linked List",
+  "slug": "remove-nodes-from-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Stack", "Recursion", "Monotonic Stack"],
+  "technique": "Reverse, keep nodes not below the running maximum, reverse back"
+}

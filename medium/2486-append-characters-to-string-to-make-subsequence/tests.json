@@ -1,0 +1,12 @@
+{
+  "function": "appendCharacters",
+  "cases": [
+    {"input": ["coaching", "coding"], "output": 4},
+    {"input": ["abcde", "a"], "output": 0},
+    {"input": ["z", "abcde"], "output": 5},
+    {"input": ["abc", "abc"], "output": 0},
+    {"input": ["a", "aaaa"], "output": 3},
+    {"input": ["xyzabc", "abcxyz"], "output": 3},
+    {"input": ["aaaa", "a"], "output": 0}
+  ]
+}

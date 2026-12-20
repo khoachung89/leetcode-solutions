@@ -1,0 +1,8 @@
+{
+  "id": 2477,
+  "title": "Minimum Fuel Cost to Report to the Capital",
+  "slug": "minimum-fuel-cost-to-report-to-the-capital",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Graph Theory"],
+  "technique": "Subtree sizes by DFS; each edge costs ceil(size / seats)"
+}
