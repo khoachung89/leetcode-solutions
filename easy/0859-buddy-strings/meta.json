@@ -1,0 +1,8 @@
+{
+  "id": 859,
+  "title": "Buddy Strings",
+  "slug": "buddy-strings",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Count mismatched positions; equal strings need a repeated letter"
+}

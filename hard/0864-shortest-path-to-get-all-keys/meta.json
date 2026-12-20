@@ -1,0 +1,8 @@
+{
+  "id": 864,
+  "title": "Shortest Path to Get All Keys",
+  "slug": "shortest-path-to-get-all-keys",
+  "difficulty": "Hard",
+  "tags": ["Array", "Bit Manipulation", "Breadth-First Search", "Matrix"],
+  "technique": "BFS over (cell, collected-keys bitmask) states"
+}

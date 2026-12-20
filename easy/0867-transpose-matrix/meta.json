@@ -1,0 +1,8 @@
+{
+  "id": 867,
+  "title": "Transpose Matrix",
+  "slug": "transpose-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Build the n x m result with result[j][i] = matrix[i][j]"
+}

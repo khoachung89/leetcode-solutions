@@ -1,0 +1,8 @@
+{
+  "id": 866,
+  "title": "Prime Palindrome",
+  "slug": "prime-palindrome",
+  "difficulty": "Medium",
+  "tags": ["Math", "Number Theory", "Primality Test"],
+  "technique": "Generate odd-length palindromes in increasing order and test primality"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 865,
+  "title": "Smallest Subtree with all the Deepest Nodes",
+  "slug": "smallest-subtree-with-all-the-deepest-nodes",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree", "Binary Lifting", "Lowest Common Ancestor", "DP on Trees"],
+  "technique": "Post-order DFS returning (depth, answer subtree) for each node"
+}

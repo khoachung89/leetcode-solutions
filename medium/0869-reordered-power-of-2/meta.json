@@ -1,0 +1,8 @@
+{
+  "id": 869,
+  "title": "Reordered Power of 2",
+  "slug": "reordered-power-of-2",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "Sorting", "Counting", "Enumeration"],
+  "technique": "Compare the sorted digit signature with every power of two"
+}

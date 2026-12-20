@@ -1,0 +1,8 @@
+{
+  "id": 862,
+  "title": "Shortest Subarray with Sum at Least K",
+  "slug": "shortest-subarray-with-sum-at-least-k",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Queue", "Sliding Window", "Heap (Priority Queue)", "Prefix Sum", "Monotonic Queue"],
+  "technique": "Prefix sums with a monotonic deque of increasing prefix values"
+}
