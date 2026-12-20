@@ -1,0 +1,13 @@
+{
+  "function": "predictPartyVictory",
+  "cases": [
+    {"input": ["RD"], "output": "Radiant"},
+    {"input": ["RDD"], "output": "Dire"},
+    {"input": ["R"], "output": "Radiant"},
+    {"input": ["D"], "output": "Dire"},
+    {"input": ["DDRRR"], "output": "Dire"},
+    {"input": ["RRDDD"], "output": "Radiant"},
+    {"input": ["DRRDRDRDRDDRDRDR"], "output": "Radiant"},
+    {"input": ["RDRDRDDRDRDRD"], "output": "Dire"}
+  ]
+}

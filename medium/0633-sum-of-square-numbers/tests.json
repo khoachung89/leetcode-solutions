@@ -1,0 +1,16 @@
+{
+  "function": "judgeSquareSum",
+  "cases": [
+    {"input": [5], "output": true},
+    {"input": [3], "output": false},
+    {"input": [0], "output": true},
+    {"input": [1], "output": true},
+    {"input": [2], "output": true},
+    {"input": [4], "output": true},
+    {"input": [21], "output": false},
+    {"input": [2147483646], "output": false},
+    {"input": [2147483600], "output": true},
+    {"input": [999999999], "output": false},
+    {"input": [2147483647], "output": false}
+  ]
+}

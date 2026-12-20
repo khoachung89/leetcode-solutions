@@ -1,0 +1,8 @@
+{
+  "id": 646,
+  "title": "Maximum Length of Pair Chain",
+  "slug": "maximum-length-of-pair-chain",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy", "Sorting", "Longest Increasing Subsequence"],
+  "technique": "Greedy by earliest right end (interval scheduling)"
+}

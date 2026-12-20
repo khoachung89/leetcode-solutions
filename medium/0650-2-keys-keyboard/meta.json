@@ -1,0 +1,8 @@
+{
+  "id": 650,
+  "title": "2 Keys Keyboard",
+  "slug": "2-keys-keyboard",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Sum of prime factors"
+}
