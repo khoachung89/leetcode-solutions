@@ -1,0 +1,12 @@
+{
+  "function": "countCharacters",
+  "cases": [
+    {"input": [["cat", "bt", "hat", "tree"], "atach"], "output": 6},
+    {"input": [["hello", "world", "leetcode"], "welldonehoneyr"], "output": 10},
+    {"input": [["a"], "a"], "output": 1},
+    {"input": [["aa", "a"], "a"], "output": 1},
+    {"input": [["xyz", "abc"], "q"], "output": 0},
+    {"input": [["abc", "cba", "bca", "abcd"], "cab"], "output": 9},
+    {"input": [["zzzz", "zz"], "zzz"], "output": 2}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1162,
+  "title": "As Far from Land as Possible",
+  "slug": "as-far-from-land-as-possible",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Breadth-First Search", "Matrix"],
+  "technique": "Multi-source BFS from all land cells"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "lastSubstring",
+  "cases": [
+    {"input": ["abab"], "output": "bab"},
+    {"input": ["leetcode"], "output": "tcode"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["zzzz"], "output": "zzzz"},
+    {"input": ["cacacb"], "output": "cb"},
+    {"input": ["abcabcabd"], "output": "d"},
+    {"input": ["zyxzyxzyz"], "output": "zyz"},
+    {"input": ["aaab"], "output": "b"}
+  ]
+}
