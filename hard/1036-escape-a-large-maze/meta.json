@@ -1,0 +1,8 @@
+{
+  "id": 1036,
+  "title": "Escape a Large Maze",
+  "slug": "escape-a-large-maze",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Depth-First Search", "Breadth-First Search", "Bidirectional Search"],
+  "technique": "BFS capped by the largest area the blocks can enclose, from both ends"
+}

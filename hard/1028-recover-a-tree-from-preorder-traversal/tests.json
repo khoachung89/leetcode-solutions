@@ -1,0 +1,14 @@
+{
+  "function": "recoverFromPreorder",
+  "types": {"args": [null], "return": "TreeNode"},
+  "cases": [
+    {"input": ["1-2--3--4-5--6--7"], "output": [1, 2, 5, 3, 4, 6, 7]},
+    {"input": ["1-2--3---4-5--6---7"], "output": [1, 2, 5, 3, null, 6, null, 4, null, 7]},
+    {"input": ["1-401--349---90--88"], "output": [1, 401, null, 349, 88, 90]},
+    {"input": ["7"], "output": [7]},
+    {"input": ["1000000000-1"], "output": [1000000000, 1]},
+    {"input": ["1-2--3---4----5"], "output": [1, 2, null, 3, null, 4, null, 5]},
+    {"input": ["5-5-5"], "output": [5, 5, 5]},
+    {"input": ["10-20--30-40"], "output": [10, 20, 40, 30]}
+  ]
+}

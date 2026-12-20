@@ -1,0 +1,8 @@
+{
+  "id": 1037,
+  "title": "Valid Boomerang",
+  "slug": "valid-boomerang",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Geometry"],
+  "technique": "Cross product is non-zero"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1033,
+  "title": "Moving Stones Until Consecutive",
+  "slug": "moving-stones-until-consecutive",
+  "difficulty": "Medium",
+  "tags": ["Math", "Brainteaser"],
+  "technique": "Case analysis on the two gaps"
+}

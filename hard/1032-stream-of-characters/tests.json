@@ -1,0 +1,26 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["StreamChecker", "query", "query", "query", "query", "query", "query", "query", "query", "query", "query", "query", "query"],
+     "args": [[["cd", "f", "kl"]], ["a"], ["b"], ["c"], ["d"], ["e"], ["f"], ["g"], ["h"], ["i"], ["j"], ["k"], ["l"]],
+     "output": [null, false, false, false, true, false, true, false, false, false, false, false, true]},
+    {"ops": ["StreamChecker", "query", "query", "query"],
+     "args": [[["abc", "xyz"]], ["a"], ["b"], ["c"]],
+     "output": [null, false, false, true]},
+    {"ops": ["StreamChecker", "query", "query", "query", "query", "query"],
+     "args": [[["a"]], ["b"], ["a"], ["a"], ["c"], ["a"]],
+     "output": [null, false, true, true, false, true]},
+    {"ops": ["StreamChecker", "query", "query", "query", "query", "query"],
+     "args": [[["ab", "ba", "aaab", "abab", "baa"]], ["a"], ["a"], ["a"], ["a"], ["a"]],
+     "output": [null, false, false, false, false, false]},
+    {"ops": ["StreamChecker", "query", "query", "query", "query", "query", "query", "query"],
+     "args": [[["ab", "ba", "aaab", "abab", "baa"]], ["a"], ["a"], ["a"], ["b"], ["a"], ["a"], ["b"]],
+     "output": [null, false, false, false, true, true, true, true]},
+    {"ops": ["StreamChecker", "query", "query", "query", "query"],
+     "args": [[["zzzz"]], ["z"], ["z"], ["z"], ["z"]],
+     "output": [null, false, false, false, true]},
+    {"ops": ["StreamChecker", "query", "query", "query", "query"],
+     "args": [[["xyz", "yz", "z"]], ["x"], ["y"], ["q"], ["z"]],
+     "output": [null, false, false, false, true]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1029,
+  "title": "Two City Scheduling",
+  "slug": "two-city-scheduling",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Hungarian Algorithm", "Successive Shortest Path Algorithm"],
+  "technique": "Greedy: sort by cost difference"
+}

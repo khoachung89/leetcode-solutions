@@ -1,0 +1,8 @@
+{
+  "id": 1028,
+  "title": "Recover a Tree From Preorder Traversal",
+  "slug": "recover-a-tree-from-preorder-traversal",
+  "difficulty": "Hard",
+  "tags": ["String", "Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Stack of the current path indexed by depth"
+}

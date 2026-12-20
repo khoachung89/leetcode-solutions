@@ -1,0 +1,8 @@
+{
+  "id": 1035,
+  "title": "Uncrossed Lines",
+  "slug": "uncrossed-lines",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Longest Common Subsequence"],
+  "technique": "Longest common subsequence DP (one row)"
+}
