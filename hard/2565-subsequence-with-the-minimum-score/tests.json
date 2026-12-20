@@ -1,0 +1,13 @@
+{
+  "function": "minimumScore",
+  "cases": [
+    {"input": ["abacaba", "bzaa"], "output": 1},
+    {"input": ["cde", "xyz"], "output": 3},
+    {"input": ["abc", "abc"], "output": 0},
+    {"input": ["a", "b"], "output": 1},
+    {"input": ["abc", "axc"], "output": 1},
+    {"input": ["abcd", "dcba"], "output": 3},
+    {"input": ["aaaa", "aaaaaa"], "output": 2},
+    {"input": ["ab", "ba"], "output": 1}
+  ]
+}

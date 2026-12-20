@@ -1,0 +1,8 @@
+{
+  "id": 2558,
+  "title": "Take Gifts From the Richest Pile",
+  "slug": "take-gifts-from-the-richest-pile",
+  "difficulty": "Easy",
+  "tags": ["Array", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Max-heap simulation"
+}

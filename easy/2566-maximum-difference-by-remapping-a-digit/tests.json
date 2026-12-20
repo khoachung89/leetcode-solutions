@@ -1,0 +1,12 @@
+{
+  "function": "minMaxDifference",
+  "cases": [
+    {"input": [11891], "output": 99009},
+    {"input": [90], "output": 99},
+    {"input": [9], "output": 9},
+    {"input": [1], "output": 9},
+    {"input": [99999999], "output": 99999999},
+    {"input": [123], "output": 900},
+    {"input": [1101], "output": 9909}
+  ]
+}

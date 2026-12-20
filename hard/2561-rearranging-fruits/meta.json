@@ -1,0 +1,8 @@
+{
+  "id": 2561,
+  "title": "Rearranging Fruits",
+  "slug": "rearranging-fruits",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Greedy", "Sort"],
+  "technique": "Count surplus, pair cheapest with dearest, or swap via the global minimum"
+}

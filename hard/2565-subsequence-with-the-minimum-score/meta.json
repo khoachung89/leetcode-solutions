@@ -1,0 +1,8 @@
+{
+  "id": 2565,
+  "title": "Subsequence With the Minimum Score",
+  "slug": "subsequence-with-the-minimum-score",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Binary Search"],
+  "technique": "Prefix and suffix greedy matching with two pointers"
+}
