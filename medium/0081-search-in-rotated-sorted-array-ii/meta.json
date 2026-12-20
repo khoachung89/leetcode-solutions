@@ -1,0 +1,8 @@
+{
+  "id": 81,
+  "title": "Search in Rotated Sorted Array II",
+  "slug": "search-in-rotated-sorted-array-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the sorted half, shrinking both ends when duplicates hide it"
+}

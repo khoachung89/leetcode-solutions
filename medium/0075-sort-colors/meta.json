@@ -1,0 +1,8 @@
+{
+  "id": 75,
+  "title": "Sort Colors",
+  "slug": "sort-colors",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Sorting", "Quicksort", "Bubble Sort"],
+  "technique": "Dutch national flag: three-way partition in one pass"
+}

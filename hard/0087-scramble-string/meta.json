@@ -1,0 +1,8 @@
+{
+  "id": 87,
+  "title": "Scramble String",
+  "slug": "scramble-string",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Interval DP over (length, start in s1, start in s2), trying every split kept or swapped"
+}

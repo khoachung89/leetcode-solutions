@@ -1,0 +1,16 @@
+{
+  "function": "exist",
+  "cases": [
+    {"input": [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "ABCCED"], "output": true},
+    {"input": [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "SEE"], "output": true},
+    {"input": [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "ABCB"], "output": false},
+    {"input": [[["a"]], "a"], "output": true},
+    {"input": [[["a"]], "b"], "output": false},
+    {"input": [[["a", "a"]], "aaa"], "output": false},
+    {"input": [[["a", "b"], ["c", "d"]], "abdc"], "output": true},
+    {"input": [[["a", "b"], ["c", "d"]], "abcd"], "output": false},
+    {"input": [[["C", "A", "A"], ["A", "A", "A"], ["B", "C", "D"]], "AAB"], "output": true},
+    {"input": [[["A", "A", "A", "A"], ["A", "A", "A", "A"], ["A", "A", "A", "A"]], "AAAAAAAAAAAAB"], "output": false},
+    {"input": [[["a", "A"], ["A", "a"]], "aA"], "output": true}
+  ]
+}

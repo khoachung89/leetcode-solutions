@@ -1,0 +1,15 @@
+{
+  "function": "minWindow",
+  "cases": [
+    {"input": ["ADOBECODEBANC", "ABC"], "output": "BANC"},
+    {"input": ["a", "a"], "output": "a"},
+    {"input": ["a", "aa"], "output": ""},
+    {"input": ["ab", "b"], "output": "b"},
+    {"input": ["abc", "d"], "output": ""},
+    {"input": ["aaflslflsldkalskaaa", "aaa"], "output": "aaa"},
+    {"input": ["bba", "ab"], "output": "ba"},
+    {"input": ["xyzAbCzzBA", "ABC"], "output": "CzzBA"},
+    {"input": ["a", "b"], "output": ""},
+    {"input": ["cabwefgewcwaefgcf", "cae"], "output": "cwae"}
+  ]
+}

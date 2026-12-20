@@ -1,0 +1,8 @@
+{
+  "id": 84,
+  "title": "Largest Rectangle in Histogram",
+  "slug": "largest-rectangle-in-histogram",
+  "difficulty": "Hard",
+  "tags": ["Array", "Stack", "Monotonic Stack", "Range Minimum/Maximum Query"],
+  "technique": "Increasing monotonic stack; each popped bar's width runs between its smaller neighbours"
+}
