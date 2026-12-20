@@ -1,0 +1,13 @@
+{
+  "function": "nthUglyNumber",
+  "cases": [
+    {"input": [10], "output": 12},
+    {"input": [1], "output": 1},
+    {"input": [2], "output": 2},
+    {"input": [7], "output": 8},
+    {"input": [11], "output": 15},
+    {"input": [100], "output": 1536},
+    {"input": [1000], "output": 51200000},
+    {"input": [1690], "output": 2123366400}
+  ]
+}

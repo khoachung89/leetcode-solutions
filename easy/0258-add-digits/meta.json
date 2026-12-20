@@ -1,0 +1,8 @@
+{
+  "id": 258,
+  "title": "Add Digits",
+  "slug": "add-digits",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation", "Number Theory"],
+  "technique": "Digital root formula (mod 9)"
+}

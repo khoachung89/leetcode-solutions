@@ -1,0 +1,8 @@
+{
+  "id": 263,
+  "title": "Ugly Number",
+  "slug": "ugly-number",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Divide out the factors 2, 3 and 5"
+}

@@ -1,0 +1,19 @@
+{
+  "function": "numberToWords",
+  "cases": [
+    {"input": [123], "output": "One Hundred Twenty Three"},
+    {"input": [12345], "output": "Twelve Thousand Three Hundred Forty Five"},
+    {"input": [1234567], "output": "One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven"},
+    {"input": [0], "output": "Zero"},
+    {"input": [7], "output": "Seven"},
+    {"input": [13], "output": "Thirteen"},
+    {"input": [20], "output": "Twenty"},
+    {"input": [100], "output": "One Hundred"},
+    {"input": [1000], "output": "One Thousand"},
+    {"input": [1000000], "output": "One Million"},
+    {"input": [1000010], "output": "One Million Ten"},
+    {"input": [100000000], "output": "One Hundred Million"},
+    {"input": [2000000001], "output": "Two Billion One"},
+    {"input": [2147483647], "output": "Two Billion One Hundred Forty Seven Million Four Hundred Eighty Three Thousand Six Hundred Forty Seven"}
+  ]
+}
