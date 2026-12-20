@@ -186,6 +186,10 @@ flowchart TD
 | 2477 | [Minimum Fuel Cost to Report to the Capital](#p2477) | Trung bình | Subtree sizes by DFS; each edge costs ceil(size / seats) |
 | 2492 | [Minimum Score of a Path Between Two Cities](#p2492) | Trung bình | Union-Find, then minimum edge in city 1's component |
 | 2493 | [Divide Nodes Into the Maximum Number of Groups](#p2493) | Khó | BFS from every node, best depth per component |
+| 2503 | [Maximum Number of Points From Grid Queries](#p2503) | Khó | Offline sorted queries + min-heap flood fill |
+| 2508 | [Add Edges to Make Degrees of All Nodes Even](#p2508) | Khó | Case analysis on the number of odd-degree nodes |
+| 2577 | [Minimum Time to Visit a Cell In a Grid](#p2577) | Khó | Dijkstra with parity-adjusted waiting |
+| 2596 | [Check Knight Tour Configuration](#p2596) | Trung bình | Position table + check each consecutive move |
 
 ---
 
@@ -1664,8 +1668,8 @@ flowchart TD
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [1162. As Far from Land as Possible](#p1162) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [2556. Disconnect Path in a Binary Matrix by at Most One Flip](10-quy-hoach-dong.md#p2556) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
-- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
 
 ---
 
@@ -2437,12 +2441,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2596. Check Knight Tour Configuration](#p2596) (Array, Breadth-First Search, Depth-First Search, Matrix, Simulation)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
 
 ---
 
@@ -3457,7 +3461,7 @@ Ví dụ khi sang đỉnh 2: bốn đỉnh `{2, 3, 4, 5}` gần hơn 1, hai đ�
 ### Bài nâng cao gợi ý
 
 - [310. Minimum Height Trees](#p0310): tìm gốc tốt nhất; giải được bằng bóc lá hoặc đổi gốc.
-- [2581. Count Number of Possible Root Nodes](https://leetcode.com/problems/count-number-of-possible-root-nodes/): đổi gốc với số dự đoán đúng thay cho khoảng cách.
+- [2581. Count Number of Possible Root Nodes](13-cay-nhi-phan.md#p2581): đổi gốc với số dự đoán đúng thay cho khoảng cách.
 - [2858. Minimum Edge Reversals So Every Node Is Reachable](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/): đổi gốc trên cây có hướng cạnh.
 - [979. Distribute Coins in Binary Tree](13-cay-nhi-phan.md#p0979): DP từ dưới lên, mỗi cạnh đóng góp theo "dòng chảy" qua nó.
 
@@ -4750,11 +4754,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1998. GCD Sort of an Array](05-toan-va-bit.md#p1998) (Array, Math, Number Theory, Prime Factorization, Union-Find)
+- [2521. Distinct Prime Factors of Product of Array](05-toan-va-bit.md#p2521) (Array, Hash Table, Math, Number Theory, Prime Factorization)
+- [2584. Split the Array to Make Coprime Products](05-toan-va-bit.md#p2584) (Array, Hash Table, Math, Number Theory, Prime Factorization)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Hash Table, Math, Number Theory)
 - [1627. Graph Connectivity With Threshold](#p1627) (Array, Math, Number Theory, Union-Find)
 - [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Math, Number Theory, Prime Factorization)
-- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Hash Table, Math, Number Theory)
-- [2001. Number of Pairs of Interchangeable Rectangles](01-mang-va-bang-bam.md#p2001) (Array, Hash Table, Math, Number Theory)
 
 ---
 
@@ -5710,8 +5714,8 @@ flowchart TD
 - [542. 01 Matrix](#p0542) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [2556. Disconnect Path in a Binary Matrix by at Most One Flip](10-quy-hoach-dong.md#p2556) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
-- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
 
 ---
 
@@ -7211,11 +7215,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (0-1 BFS, Array, Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [743. Network Delay Time](#p0743) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
 - [1514. Path with Maximum Probability](#p1514) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)
 
 ---
 
@@ -7903,7 +7907,7 @@ flowchart TD
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
-- [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, Heap (Priority Queue))
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -9048,9 +9052,9 @@ Cạnh dài đúng 13 **không** được thêm cho truy vấn `limit = 13`, vì
 - [1632. Rank Transform of a Matrix](#p1632) (Array, Graph Theory, Sorting, Union-Find)
 - [1782. Count Pairs Of Nodes](#p1782) (Array, Graph Theory, Sorting, Two Pointers)
 - [2421. Number of Good Paths](#p2421) (Array, Graph Theory, Sorting, Union-Find)
+- [2503. Maximum Number of Points From Grid Queries](#p2503) (Array, Sorting, Two Pointers, Union-Find)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting, Two Pointers)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -9646,7 +9650,7 @@ Kiểm tra lại: cặp (1, 2) chỉ chạm 3 cạnh; cặp (1, 3) và (2, 3) c�
 ### Bài nâng cao gợi ý
 
 - [1615. Maximal Network Rank](#p1615): cùng công thức `deg[a] + deg[b] − shared`, nhưng chỉ cần giá trị lớn nhất.
-- [2563. Count the Number of Fair Pairs](https://leetcode.com/problems/count-the-number-of-fair-pairs/): đếm cặp có tổng trong một khoảng bằng sắp xếp + hai con trỏ.
+- [2563. Count the Number of Fair Pairs](08-tim-kiem-nhi-phan.md#p2563): đếm cặp có tổng trong một khoảng bằng sắp xếp + hai con trỏ.
 - [881. Boats to Save People](02-hai-con-tro.md#p0881): hai con trỏ ghép cặp nặng nhẹ trên mảng đã sắp xếp.
 
 ### Bài liên quan (cùng tag)
@@ -11400,12 +11404,12 @@ Món ở `(2,2)` giá 5 cũng hợp lệ nhưng ở tầng 4, ta đã dừng tr�
 
 ### Bài liên quan (cùng tag)
 
+- [2503. Maximum Number of Points From Grid Queries](#p2503) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix, Sorting)
 - [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [675. Cut Off Trees for Golf Event](#p0675) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [1263. Minimum Moves to Move a Box to Their Target Location](#p1263) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
-- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Heap (Priority Queue), Matrix, Sorting)
 
 ---
 
@@ -11842,11 +11846,11 @@ Hai ô trống cuối cột phải được đẩy vào **đầu** deque nên đ
 ### Bài liên quan (cùng tag)
 
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (0-1 BFS, Array, Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [743. Network Delay Time](#p0743) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
 - [1514. Path with Maximum Probability](#p1514) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)
 
 ---
 
@@ -12986,3 +12990,346 @@ flowchart TD
 - [685. Redundant Connection II](#p0685) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [765. Couples Holding Hands](11-tham-lam.md#p0765) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [785. Is Graph Bipartite?](#p0785) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+
+---
+
+## <a id="p2503"></a>2503. Maximum Number of Points From Grid Queries
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Breadth-First Search, Union-Find, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2503-maximum-number-of-points-from-grid-queries/)
+
+### Bài toán hỏi gì
+
+Cho một lưới số và nhiều truy vấn. Với mỗi truy vấn `q`, xuất phát từ ô trên cùng bên trái, chỉ được bước sang ô kề cạnh có giá trị **nhỏ hơn hẳn** `q`; điểm của truy vấn là số ô khác nhau đi tới được (0 nếu ngay ô đầu đã không nhỏ hơn `q`). Trả về điểm cho từng truy vấn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn chạy một BFS mới: O(k · m · n). Với `k` tới 10^4 và lưới tới 10^5 ô, quá chậm.
+- **Quan sát then chốt:** tập ô đi tới được **chỉ lớn dần** khi `q` tăng. Ô nào tới được với `q = 5` thì cũng tới được với `q = 6`. Vậy nếu xử lý truy vấn theo thứ tự tăng dần, ta có thể **tiếp tục** vùng loang cũ thay vì làm lại từ đầu. Đây là kỹ thuật **xử lý offline**: sắp xếp truy vấn, trả lời theo thứ tự thuận tiện, rồi ghi kết quả về đúng vị trí ban đầu.
+- **Loang theo thứ tự nào?** Vùng hiện tại có một "biên" gồm các ô kề nhưng chưa vào. Với ngưỡng `q`, vùng mở rộng được khi và chỉ khi **ô biên nhỏ nhất** có giá trị `< q`. Câu hỏi "ô biên nhỏ nhất là ô nào?" chính là việc của **min-heap**. Kiểu loang này giống thuật toán Prim / Dijkstra với chi phí là giá trị ô.
+- Mỗi ô vào heap đúng một lần và ra đúng một lần trong **toàn bộ** quá trình, nên tổng chi phí loang chỉ là O(m·n·log(m·n)).
+- Cách khác: sắp xếp các ô theo giá trị và dùng Union-Find, mỗi truy vấn hợp các ô có giá trị `< q` rồi đếm kích thước thành phần chứa ô đầu. Heap thì trực tiếp hơn.
+
+### Kiến thức cần có trước
+
+- BFS/loang trên lưới với mảng đánh dấu đã thăm, như [200. Number of Islands](#p0200).
+- Min-heap (hàng đợi ưu tiên): lấy phần tử nhỏ nhất trong O(log n).
+- Sắp xếp chỉ số theo giá trị để xử lý truy vấn offline.
+
+### Ý tưởng và sơ đồ
+
+Lưới `[[1, 2, 3], [2, 5, 7], [3, 5, 1]]`, truy vấn `[5, 6, 2]` được xử lý theo thứ tự `2, 5, 6`:
+
+```mermaid
+flowchart LR
+    Q2["q = 2<br/>lấy ô 1 (0,0)<br/>biên nhỏ nhất = 2"] -- "đếm = 1" --> Q5["q = 5<br/>lấy 2, 2, 3, 3<br/>biên nhỏ nhất = 5"]
+    Q5 -- "đếm = 5" --> Q6["q = 6<br/>lấy 5, 5, 1<br/>biên nhỏ nhất = 7"]
+    Q6 -- "đếm = 8" --> R(["Ghi lại theo vị trí gốc:<br/>[5, 8, 1]"])
+```
+
+Vòng lặp chính cho mỗi truy vấn:
+
+```mermaid
+flowchart TD
+    S["Lấy truy vấn tiếp theo (đã sắp tăng)"] --> C{"heap không rỗng và<br/>đỉnh heap < q?"}
+    C -- "có" --> P["Lấy ô nhỏ nhất ra, đếm + 1"]
+    P --> N["Đẩy các ô kề chưa thăm vào heap,<br/>đánh dấu đã thăm"]
+    N --> C
+    C -- "không" --> W["answer[chỉ số gốc] = đếm"]
+    W --> S
+```
+
+### Các bước giải
+
+1. Sắp xếp chỉ số truy vấn theo giá trị truy vấn tăng dần.
+2. Đẩy ô `(0, 0)` vào min-heap (khóa là giá trị ô) và đánh dấu đã thăm; `count = 0`.
+3. Với mỗi truy vấn `q` theo thứ tự đã sắp: khi đỉnh heap `< q`, lấy ra, tăng `count`, đẩy các ô kề chưa thăm vào heap.
+4. Gán `answer[chỉ số gốc] = count`.
+5. Trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n·log(m·n) + k log k): mỗi ô vào/ra heap một lần, cộng việc sắp xếp truy vấn.
+- **Bộ nhớ:** O(m·n) cho heap và mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án của truy vấn **đơn điệu** theo tham số, hãy nghĩ tới **xử lý offline**: sắp xếp truy vấn, tái sử dụng công việc đã làm.
+- "Loang theo ô biên nhỏ nhất" bằng min-heap là mẫu chung cho các bài "đường đi có giá trị lớn nhất nhỏ nhất" trên lưới.
+- Đánh dấu đã thăm **khi đẩy vào heap**, không phải khi lấy ra, để một ô không bị đẩy nhiều lần.
+- Chú ý điều kiện **nhỏ hơn hẳn** (`<`), không phải `<=`; ô đầu tiên cũng phải thỏa điều kiện.
+- Trong JS/TS không có heap sẵn, cần tự viết một binary heap nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [778. Swim in Rising Water](#p0778): cùng ý tưởng loang theo ô nhỏ nhất bằng heap để tìm ngưỡng thấp nhất.
+- [1631. Path With Minimum Effort](#p1631): Dijkstra/Union-Find trên lưới với chi phí là độ chênh lớn nhất.
+- [1697. Checking Existence of Edge Length Limited Paths](#p1697): truy vấn offline sắp xếp + Union-Find, cùng tư duy "ngưỡng tăng dần".
+- [407. Trapping Rain Water II](#p0407): loang từ biên bằng min-heap trên lưới.
+
+### Bài liên quan (cùng tag)
+
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
+- [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
+- [2146. K Highest Ranked Items Within a Price Range](#p2146) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Sorting)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix, Union-Find)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix, Sorting)
+
+---
+
+## <a id="p2508"></a>2508. Add Edges to Make Degrees of All Nodes Even
+
+**Độ khó:** Khó · **Tag:** Hash Table, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/add-edges-to-make-degrees-of-all-nodes-even/) · [Lời giải 4 ngôn ngữ](../../hard/2508-add-edges-to-make-degrees-of-all-nodes-even/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị vô hướng (không có cạnh lặp, không có khuyên). Hỏi có thể thêm **tối đa hai cạnh mới** (cũng không lặp, không khuyên) để mọi đỉnh đều có bậc chẵn hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp cạnh có thể thêm: O(n⁴) lựa chọn, quá nhiều.
+- **Quan sát về tính chẵn lẻ:** thêm một cạnh `u-v` chỉ đổi tính chẵn lẻ bậc của **đúng hai đỉnh** `u` và `v`. Vậy ta chỉ quan tâm tới tập các đỉnh bậc lẻ; các đỉnh bậc chẵn muốn giữ nguyên.
+- Hai cạnh chạm tối đa bốn đỉnh, và số đỉnh bậc lẻ luôn chẵn (tổng bậc bằng hai lần số cạnh). Vậy chỉ có ba khả năng khả thi: **0, 2 hoặc 4** đỉnh lẻ; nhiều hơn là chắc chắn không được.
+- Mỗi trường hợp nhỏ, phân tích trực tiếp:
+  - **0 đỉnh lẻ:** xong.
+  - **2 đỉnh lẻ `a`, `b`:** nếu chưa có cạnh `a-b` thì thêm nó. Nếu đã có, cần "đi vòng" qua một đỉnh thứ ba `c` không kề cả `a` lẫn `b`: thêm `a-c` và `b-c`, bậc của `c` tăng 2 nên vẫn chẵn.
+  - **4 đỉnh lẻ:** phải ghép thành hai cặp, mỗi cặp một cạnh. Chỉ có **3 cách ghép**; thử cả ba.
+- Kiểm tra "đã có cạnh chưa" cần nhanh, nên dùng **tập kề** (hash set) cho từng đỉnh.
+
+### Kiến thức cần có trước
+
+- Bậc của đỉnh, định lý bắt tay: số đỉnh bậc lẻ luôn chẵn.
+- Danh sách kề dạng tập hợp băm để kiểm tra cạnh trong O(1).
+- Tư duy "phân tích theo trường hợp" khi số lựa chọn bị giới hạn rất nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định theo số đỉnh bậc lẻ:
+
+```mermaid
+flowchart TD
+    S["Đếm các đỉnh bậc lẻ"] --> K{"Có bao nhiêu?"}
+    K -- "0" --> T0(["true"])
+    K -- "2: a, b" --> A{"a và b chưa kề?"}
+    A -- "đúng" --> T1(["true: thêm a-b"])
+    A -- "sai" --> C{"Có c khác a, b<br/>không kề cả a lẫn b?"}
+    C -- "có" --> T2(["true: thêm a-c, b-c"])
+    C -- "không" --> F1(["false"])
+    K -- "4: a, b, c, d" --> P{"Một trong 3 cách ghép<br/>(ab,cd) (ac,bd) (ad,bc)<br/>dùng 2 cạnh chưa có?"}
+    P -- "có" --> T3(["true"])
+    P -- "không" --> F2(["false"])
+    K -- "khác" --> F3(["false"])
+```
+
+Ví dụ hai đỉnh lẻ đã kề nhau, đi vòng qua đỉnh `c`:
+
+```mermaid
+flowchart LR
+    A["a (lẻ)"] --- B["b (lẻ)"]
+    A -. "cạnh mới" .- C["c (chẵn, không kề a, b)"]
+    B -. "cạnh mới" .- C
+```
+
+Sau khi thêm, `a` và `b` mỗi đỉnh tăng 1 (thành chẵn), `c` tăng 2 (vẫn chẵn).
+
+### Các bước giải
+
+1. Dựng tập kề cho từng đỉnh và lấy danh sách đỉnh bậc lẻ.
+2. Nếu không có đỉnh lẻ: trả về `true`.
+3. Nếu có 2 đỉnh lẻ `a`, `b`: trả về `true` nếu `a-b` chưa có, hoặc tồn tại `c` khác `a`, `b` không kề cả hai; ngược lại `false`.
+4. Nếu có 4 đỉnh lẻ: trả về `true` nếu một trong ba cách ghép cặp dùng hai cạnh đều chưa có.
+5. Các trường hợp còn lại: `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): dựng tập kề, và trường hợp 2 đỉnh lẻ quét tất cả đỉnh một lần.
+- **Bộ nhớ:** O(n + m) cho các tập kề.
+
+### Sau bài này bạn nên biết
+
+- Bài toán về **tính chẵn lẻ của bậc** thường quy về tập đỉnh bậc lẻ; mỗi cạnh thêm vào lật đúng hai phần tử.
+- Khi số thao tác cho phép rất nhỏ (tối đa 2 cạnh), hãy liệt kê trường hợp thay vì tìm kiếm.
+- Đừng quên trường hợp "đi vòng qua đỉnh thứ ba": dễ bỏ sót khi hai đỉnh lẻ đã kề nhau.
+- Đỉnh `c` không được trùng `a` hoặc `b` (không tạo khuyên), và không được kề `a` hay `b` (không tạo cạnh lặp).
+- Đỉnh đánh số từ 1, chú ý kích thước mảng `n + 1`.
+
+### Bài nâng cao gợi ý
+
+- [332. Reconstruct Itinerary](#p0332): đường đi Euler, nơi điều kiện bậc chẵn/lẻ quyết định sự tồn tại.
+- [753. Cracking the Safe](#p0753): dựng chu trình Euler trên đồ thị de Bruijn.
+- [2497. Maximum Star Sum of a Graph](11-tham-lam.md#p2497): một bài đồ thị khác dựa trên danh sách kề và bậc của đỉnh.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Graph Theory, Hash Table)
+- [924. Minimize Malware Spread](#p0924) (Graph Theory, Hash Table)
+- [928. Minimize Malware Spread II](#p0928) (Graph Theory, Hash Table)
+- [947. Most Stones Removed with Same Row or Column](#p0947) (Graph Theory, Hash Table)
+- [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997) (Graph Theory, Hash Table)
+- [1311. Get Watched Videos by Your Friends](#p1311) (Graph Theory, Hash Table)
+
+---
+
+## <a id="p2577"></a>2577. Minimum Time to Visit a Cell In a Grid
+
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../hard/2577-minimum-time-to-visit-a-cell-in-a-grid/)
+
+### Bài toán hỏi gì
+
+Bắt đầu ở ô trên cùng bên trái tại thời điểm 0. Mỗi giây **bắt buộc** bước sang một ô kề cạnh, và chỉ được vào một ô khi đồng hồ đã đạt tới giá trị ghi trên ô đó. Tìm thời điểm sớm nhất tới được ô dưới cùng bên phải, hoặc -1 nếu không bao giờ tới được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS theo trạng thái `(ô, thời gian)`. Thời gian có thể tới 10^5 trên lưới 10^5 ô, số trạng thái quá lớn.
+- **Quan sát 1: đi qua đi lại để chờ.** Không được đứng yên, nhưng có thể bước sang một ô đã đi được rồi bước về, tốn 2 giây. Vậy chỉ cần **thực hiện được một bước đầu tiên**, ta có thể chờ bao lâu tùy ý (theo bước 2 giây). Trường hợp duy nhất bị kẹt là ngay từ đầu: cả hai ô kề ô xuất phát đều đòi thời điểm lớn hơn 1. Khi đó đáp án là -1; ngược lại mọi ô đều tới được.
+- **Quan sát 2: tính chẵn lẻ.** Lưới là đồ thị hai phía: mỗi bước đổi tính chẵn lẻ của `hàng + cột`, nên thời điểm có mặt ở ô `(r, c)` luôn cùng tính chẵn lẻ với `r + c`. Khi đến lượt sang ô kề có yêu cầu `g` mà `t + 1 < g`, ta đi qua đi lại cho tới khi đủ giờ: thời điểm vào ô là `g` nếu `g - (t + 1)` chẵn, ngược lại là `g + 1`.
+- **Quan sát 3: đây là đường đi ngắn nhất.** Mỗi "cạnh" có chi phí phụ thuộc vào thời điểm tới, nhưng đến sớm hơn không bao giờ làm đến ô kế tiếp muộn hơn (hàm tăng đơn điệu). Điều này đủ để **Dijkstra** đúng: lấy ô có thời điểm nhỏ nhất ra khỏi hàng đợi ưu tiên rồi nới lỏng các ô kề.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên (min-heap).
+- BFS trên lưới, bốn hướng di chuyển.
+- Đồ thị hai phía và lập luận chẵn lẻ trên bàn cờ.
+- Bài đường đi trên lưới có trọng số như [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064).
+
+### Ý tưởng và sơ đồ
+
+Tính thời điểm vào ô kề:
+
+```mermaid
+flowchart TD
+    A["Đang ở ô u tại thời điểm t<br/>ô kề v có yêu cầu g"] --> B{"t + 1 ≥ g?"}
+    B -- "Có" --> C(["Vào v lúc t + 1"])
+    B -- "Không" --> D{"g - (t + 1) chẵn?"}
+    D -- "Có" --> E(["Đi qua đi lại, vào v lúc g"])
+    D -- "Không" --> F(["Đi qua đi lại, vào v lúc g + 1"])
+```
+
+Toàn bộ thuật toán:
+
+```mermaid
+flowchart TD
+    S["grid[0][1] > 1 và grid[1][0] > 1?"] -- "Có" --> X(["Trả về -1"])
+    S -- "Không" --> H["Đẩy (0, ô xuất phát) vào heap"]
+    H --> P["Lấy ô có thời điểm nhỏ nhất"]
+    P --> T{"Là ô đích?"}
+    T -- "Có" --> R(["Trả về thời điểm"])
+    T -- "Không" --> N["Nới lỏng 4 ô kề theo công thức trên"]
+    N --> P
+```
+
+Ví dụ lưới `[[0,1],[2,5]]`: đến ô `(0,1)` lúc 1. Ô đích đòi 5, `t + 1 = 2`, hiệu 3 lẻ, nên vào lúc 6. Đúng với chẵn lẻ: ô `(1,1)` có `1 + 1` chẵn, thời điểm phải chẵn.
+
+### Các bước giải
+
+1. Nếu `grid[0][1] > 1` và `grid[1][0] > 1`, trả về -1.
+2. Khởi tạo `dist` bằng vô cực, `dist[0][0] = 0`, đẩy `(0, 0, 0)` vào heap.
+3. Lặp: lấy `(t, r, c)` nhỏ nhất; bỏ qua nếu `t > dist[r][c]`; nếu là ô đích, trả về `t`.
+4. Với mỗi ô kề `(nr, nc)` yêu cầu `g`: `nt = t + 1`; nếu `nt < g` thì `nt = g + ((g - nt) & 1)`. Nếu `nt < dist[nr][nc]`, cập nhật và đẩy vào heap.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n·log(m·n)), mỗi ô được đẩy vào heap một số lần giới hạn.
+- **Bộ nhớ:** O(m·n) cho `dist` và heap.
+
+### Sau bài này bạn nên biết
+
+- **Chờ bằng cách đi qua đi lại** chỉ thay đổi thời gian theo bước 2: tính chẵn lẻ là bất biến cần nắm.
+- Dijkstra vẫn đúng khi chi phí cạnh phụ thuộc thời điểm tới, miễn là "tới sớm hơn không bao giờ khiến đi tiếp muộn hơn" (tính FIFO).
+- Kiểm tra trường hợp kẹt **ở ô xuất phát** trước; sau đó mọi ô đều tới được nên không cần xử lý -1 ở nơi khác.
+- C# có sẵn `PriorityQueue`; JavaScript/TypeScript cần tự viết min-heap.
+
+### Bài nâng cao gợi ý
+
+- [778. Swim in Rising Water](#p0778): lưới có thời điểm mở ô, dùng Dijkstra hoặc tìm kiếm nhị phân.
+- [1631. Path With Minimum Effort](#p1631): Dijkstra trên lưới với chi phí là cực đại chênh lệch.
+- [743. Network Delay Time](#p0743): Dijkstra cơ bản trên đồ thị có trọng số.
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290): đường đi ngắn nhất trên lưới với trọng số 0/1.
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Graph Theory, Shortest Path)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [675. Cut Off Trees for Golf Event](#p0675) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+
+---
+
+## <a id="p2596"></a>2596. Check Knight Tour Configuration
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/check-knight-tour-configuration/) · [Lời giải 4 ngôn ngữ](../../medium/2596-check-knight-tour-configuration/)
+
+### Bài toán hỏi gì
+
+Một bàn cờ `n x n` chứa mỗi số từ `0` tới `n² - 1` đúng một lần; số trong ô cho biết quân mã đi tới ô đó ở bước thứ mấy. Kiểm tra xem đây có phải một hành trình hợp lệ của quân mã xuất phát từ góc trên bên trái hay không.
+
+### Cách nghĩ
+
+- **Cái bẫy:** thấy chữ "quân mã" và tag DFS/BFS, dễ nghĩ phải tìm đường đi. Nhưng đề **không** yêu cầu tìm hành trình: hành trình đã được ghi sẵn trên bàn cờ. Việc của ta chỉ là **kiểm tra**.
+- **Tra ngược vị trí:** bàn cờ cho "ô → bước", ta cần "bước → ô". Một lượt duyệt bàn cờ lập bảng `pos[v] = (hàng, cột)`. Không có bảng này, mỗi bước lại phải quét cả bàn cờ để tìm số kế tiếp, tốn O(n⁴).
+- **Điều kiện mỗi bước:** từ ô của bước `k - 1` sang ô của bước `k` phải là nước đi của mã: một tọa độ đổi 1, tọa độ kia đổi 2. Mẹo gọn: `|dr| · |dc| == 2`, vì tích bằng 2 chỉ xảy ra với cặp (1, 2) hoặc (2, 1).
+- **Đừng quên điểm xuất phát:** ô `(0, 0)` phải chứa số 0. Một bàn cờ có thể có mọi bước đều đúng nước mã nhưng xuất phát sai chỗ.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận hai chiều.
+- Bảng tra ngược (giá trị → vị trí).
+- Tám nước đi của quân mã trên bàn cờ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ bàn cờ 3 x 3 `[[0,3,6],[5,8,1],[2,7,4]]`: bước 0 ở `(0,0)`, bước 1 ở `(1,2)` (đổi 1 hàng, 2 cột: hợp lệ), bước 2 ở `(2,0)` (đổi 1 hàng, 2 cột: hợp lệ), ..., bước 7 ở `(2,1)` và bước 8 ở `(1,1)`: chỉ đổi 1 hàng, 0 cột, không phải nước mã, nên trả về sai.
+
+```mermaid
+flowchart TD
+    S{"grid[0][0] == 0?"} -- "Không" --> F(["false"])
+    S -- "Có" --> P["Lập pos[v] = (hàng, cột)<br/>cho mọi giá trị v"]
+    P --> L["k = 1 .. n² - 1"]
+    L --> Q{"|dr| · |dc| == 2<br/>giữa bước k - 1 và k?"}
+    Q -- "Không" --> F
+    Q -- "Có, còn bước" --> L
+    Q -- "Có, hết bước" --> T(["true"])
+```
+
+```mermaid
+flowchart LR
+    A["(dr, dc) = (1, 2)<br/>tích 2: hợp lệ"] --- B["(2, 1)<br/>tích 2: hợp lệ"]
+    B --- C["(1, 1)<br/>tích 1: sai"]
+    C --- D["(2, 2)<br/>tích 4: sai"]
+    D --- E["(0, 2)<br/>tích 0: sai"]
+```
+
+### Các bước giải
+
+1. Nếu `grid[0][0] != 0`, trả về `false`.
+2. Duyệt bàn cờ, lưu `row[v]`, `col[v]` cho mỗi giá trị `v`.
+3. Với `k` từ 1 tới `n² - 1`, tính `dr`, `dc` giữa bước `k - 1` và `k`; nếu `|dr| · |dc| != 2` thì trả về `false`.
+4. Trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): một lượt lập bảng, một lượt kiểm tra.
+- **Bộ nhớ:** O(n²) cho bảng vị trí.
+
+### Sau bài này bạn nên biết
+
+- Phân biệt bài **kiểm tra** một cấu hình với bài **tìm** cấu hình: kiểm tra thường chỉ là mô phỏng tuyến tính.
+- Khi cần đi theo thứ tự giá trị, hãy lập **bảng tra ngược** giá trị → vị trí.
+- Mẹo `|dr| · |dc| == 2` thay cho việc liệt kê tám hướng của quân mã.
+
+### Bài nâng cao gợi ý
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): một bài kiểm tra cấu hình bàn cờ khác (Sudoku hợp lệ).
+- [688. Knight Probability in Chessboard](10-quy-hoach-dong.md#p0688): quân mã đi ngẫu nhiên, quy hoạch động theo số bước.
+- [935. Knight Dialer](10-quy-hoach-dong.md#p0935): đếm số dãy nước mã trên bàn phím số bằng quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [749. Contain Virus](#p0749) (Array, Breadth-First Search, Depth-First Search, Matrix, Simulation)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)

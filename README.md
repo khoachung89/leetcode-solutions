@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 474 |
-| Medium | 1011 |
-| Hard | 441 |
-| **Total** | **1926** |
+| Easy | 496 |
+| Medium | 1056 |
+| Hard | 462 |
+| **Total** | **2014** |
 
-Covered so far: problems 1 to 2500. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 2600. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -1966,6 +1966,94 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 2498 | [Frog Jump II](medium/2498-frog-jump-ii/solution.md) | Medium | Array, Binary Search, Greedy | Greedy: alternate stones, max gap of i to i+2 |
 | 2499 | [Minimum Total Cost to Make Arrays Unequal](hard/2499-minimum-total-cost-to-make-arrays-unequal/solution.md) | Hard | Array, Hash Table, Greedy, Counting | Majority value among clashes, cheapest helpers greedily |
 | 2500 | [Delete Greatest Value in Each Row](easy/2500-delete-greatest-value-in-each-row/solution.md) | Easy | Array, Sorting, Heap (Priority Queue), Matrix, Simulation | Sort each row, sum column maxima |
+| 2501 | [Longest Square Streak in an Array](medium/2501-longest-square-streak-in-an-array/solution.md) | Medium | Array, Hash Table, Binary Search, Dynamic Programming, Sorting | Hash set: follow the chain x, x^2, x^4, ... |
+| 2502 | [Design Memory Allocator](medium/2502-design-memory-allocator/solution.md) | Medium | Array, Hash Table, Design, Simulation | Owner array with a leftmost free-run scan |
+| 2503 | [Maximum Number of Points From Grid Queries](hard/2503-maximum-number-of-points-from-grid-queries/solution.md) | Hard | Array, Two Pointers, Breadth-First Search, Union-Find, Sorting, Heap (Priority Queue), Matrix | Offline sorted queries + min-heap flood fill |
+| 2506 | [Count Pairs Of Similar Strings](easy/2506-count-pairs-of-similar-strings/solution.md) | Easy | Array, Hash Table, String, Bit Manipulation, Counting | Bitmask of letters + counting equal masks |
+| 2507 | [Smallest Value After Replacing With Sum of Prime Factors](medium/2507-smallest-value-after-replacing-with-sum-of-prime-factors/solution.md) | Medium | Math, Simulation, Number Theory, Prime Factorization, Primality Test, Sieve Theory, Prime Number Sieve | Simulation with trial-division factorisation |
+| 2508 | [Add Edges to Make Degrees of All Nodes Even](hard/2508-add-edges-to-make-degrees-of-all-nodes-even/solution.md) | Hard | Hash Table, Graph Theory | Case analysis on the number of odd-degree nodes |
+| 2509 | [Cycle Length Queries in a Tree](hard/2509-cycle-length-queries-in-a-tree/solution.md) | Hard | Array, Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor | LCA in a heap-numbered tree by halving labels |
+| 2511 | [Maximum Enemy Forts That Can Be Captured](easy/2511-maximum-enemy-forts-that-can-be-captured/solution.md) | Easy | Array, Two Pointers | One pass remembering the last non-zero cell |
+| 2512 | [Reward Top K Students](medium/2512-reward-top-k-students/solution.md) | Medium | Array, Hash Table, String, Sorting, Heap (Priority Queue) | Hash map of word weights + sort by (score desc, id asc) |
+| 2513 | [Minimize the Maximum of Two Arrays](medium/2513-minimize-the-maximum-of-two-arrays/solution.md) | Medium | Math, Binary Search, Number Theory, Least Common Multiple, Inclusion-Exclusion Principle | Binary search on the answer + inclusion-exclusion counting |
+| 2514 | [Count Anagrams](hard/2514-count-anagrams/solution.md) | Hard | Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem | Multinomial coefficients with modular inverse factorials |
+| 2515 | [Shortest Distance to Target String in a Circular Array](easy/2515-shortest-distance-to-target-string-in-a-circular-array/solution.md) | Easy | Array, String | Linear scan with circular distance min(d, n - d) |
+| 2516 | [Take K of Each Character From Left and Right](medium/2516-take-k-of-each-character-from-left-and-right/solution.md) | Medium | Hash Table, String, Sliding Window | Complement: longest middle window to leave untaken |
+| 2517 | [Maximum Tastiness of Candy Basket](medium/2517-maximum-tastiness-of-candy-basket/solution.md) | Medium | Array, Binary Search, Greedy, Sorting | Binary search on the answer with a greedy check |
+| 2518 | [Number of Great Partitions](hard/2518-number-of-great-partitions/solution.md) | Hard | Array, Dynamic Programming | Complement counting with a 0/1 knapsack over small sums |
+| 2520 | [Count the Digits That Divide a Number](easy/2520-count-the-digits-that-divide-a-number/solution.md) | Easy | Math | Peel digits with % 10 and test divisibility |
+| 2521 | [Distinct Prime Factors of Product of Array](medium/2521-distinct-prime-factors-of-product-of-array/solution.md) | Medium | Array, Hash Table, Math, Number Theory, Prime Factorization, Euclidean Algorithm, Primality Test, Greatest Common Divisor, Sieve Theory, Prime Number Sieve | Trial division of each number into a set of primes |
+| 2522 | [Partition String Into Substrings With Values at Most K](medium/2522-partition-string-into-substrings-with-values-at-most-k/solution.md) | Medium | String, Dynamic Programming, Greedy | Greedy: extend each piece as long as it stays <= k |
+| 2523 | [Closest Prime Numbers in Range](medium/2523-closest-prime-numbers-in-range/solution.md) | Medium | Math, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve | Sieve of Eratosthenes, then compare consecutive primes |
+| 2525 | [Categorize Box According to Criteria](easy/2525-categorize-box-according-to-criteria/solution.md) | Easy | Math | Two boolean flags, 64-bit volume |
+| 2526 | [Find Consecutive Integers from a Data Stream](medium/2526-find-consecutive-integers-from-a-data-stream/solution.md) | Medium | Hash Table, Design, Queue, Counting, Data Stream | Running streak counter |
+| 2527 | [Find Xor-Beauty of Array](medium/2527-find-xor-beauty-of-array/solution.md) | Medium | Array, Math, Bit Manipulation | Symmetry cancels triples; answer is XOR of all values |
+| 2528 | [Maximize the Minimum Powered City](hard/2528-maximize-the-minimum-powered-city/solution.md) | Hard | Array, Binary Search, Greedy, Queue, Sliding Window, Prefix Sum | Binary search on the answer, greedy placement with a difference array |
+| 2529 | [Maximum Count of Positive Integer and Negative Integer](easy/2529-maximum-count-of-positive-integer-and-negative-integer/solution.md) | Easy | Array, Binary Search, Counting | Two lower-bound binary searches (for 0 and for 1) |
+| 2530 | [Maximal Score After Applying K Operations](medium/2530-maximal-score-after-applying-k-operations/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy with a max-heap |
+| 2531 | [Make Number of Distinct Characters Equal](medium/2531-make-number-of-distinct-characters-equal/solution.md) | Medium | Hash Table, String, Counting | Try all 26 x 26 letter swaps on count arrays |
+| 2532 | [Time to Cross a Bridge](hard/2532-time-to-cross-a-bridge/solution.md) | Hard | Array, Heap (Priority Queue), Simulation | Event simulation with four priority queues |
+| 2535 | [Difference Between Element Sum and Digit Sum of an Array](easy/2535-difference-between-element-sum-and-digit-sum-of-an-array/solution.md) | Easy | Array, Math | Digit extraction with % 10 and / 10 |
+| 2536 | [Increment Submatrices by One](medium/2536-increment-submatrices-by-one/solution.md) | Medium | Array, Matrix, Prefix Sum | 2D difference array plus 2D prefix sum |
+| 2537 | [Count the Number of Good Subarrays](medium/2537-count-the-number-of-good-subarrays/solution.md) | Medium | Array, Hash Table, Sliding Window | Sliding window counting equal pairs |
+| 2538 | [Difference Between Maximum and Minimum Price Sum](hard/2538-difference-between-maximum-and-minimum-price-sum/solution.md) | Hard | Array, Dynamic Programming, Tree, Depth-First Search, DP on Trees | Tree DP on paths with one end left out |
+| 2540 | [Minimum Common Value](easy/2540-minimum-common-value/solution.md) | Easy | Array, Hash Table, Two Pointers, Binary Search | Two pointers on sorted arrays |
+| 2541 | [Minimum Operations to Make Array Equal II](medium/2541-minimum-operations-to-make-array-equal-ii/solution.md) | Medium | Array, Math, Greedy | Balance of surplus and deficit in steps of k |
+| 2542 | [Maximum Subsequence Score](medium/2542-maximum-subsequence-score/solution.md) | Medium | Array, Greedy, Sorting, Heap (Priority Queue) | Sort by the minimum factor, min-heap of the k largest sums |
+| 2543 | [Check if Point Is Reachable](hard/2543-check-if-point-is-reachable/solution.md) | Hard | Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor | GCD invariant: the gcd must be a power of two |
+| 2544 | [Alternating Digit Sum](easy/2544-alternating-digit-sum/solution.md) | Easy | Math | Digit extraction with an alternating sign |
+| 2545 | [Sort the Students by Their Kth Score](medium/2545-sort-the-students-by-their-kth-score/solution.md) | Medium | Array, Sorting, Matrix | Sort rows by a key column |
+| 2546 | [Apply Bitwise Operations to Make Strings Equal](medium/2546-apply-bitwise-operations-to-make-strings-equal/solution.md) | Medium | String, Bit Manipulation | Invariant: presence of a 1 |
+| 2547 | [Minimum Cost to Split an Array](hard/2547-minimum-cost-to-split-an-array/solution.md) | Hard | Array, Hash Table, Dynamic Programming, Counting | Partition DP with running duplicate count |
+| 2549 | [Count Distinct Numbers on Board](easy/2549-count-distinct-numbers-on-board/solution.md) | Easy | Array, Hash Table, Math, Simulation | Math: x - 1 always divides x mod (x - 1) = 1 |
+| 2550 | [Count Collisions of Monkeys on a Polygon](medium/2550-count-collisions-of-monkeys-on-a-polygon/solution.md) | Medium | Math, Recursion | Complement counting + fast modular power |
+| 2551 | [Put Marbles in Bags](hard/2551-put-marbles-in-bags/solution.md) | Hard | Array, Greedy, Sorting, Heap (Priority Queue) | Greedy: sort boundary pair sums |
+| 2552 | [Count Increasing Quadruplets](hard/2552-count-increasing-quadruplets/solution.md) | Hard | Array, Dynamic Programming, Binary Indexed Tree, Enumeration, Prefix Sum | O(n^2) DP counting 132-triplets per middle index |
+| 2553 | [Separate the Digits in an Array](easy/2553-separate-the-digits-in-an-array/solution.md) | Easy | Array, Simulation | Simulation: digits via decimal string |
+| 2554 | [Maximum Number of Integers to Choose From a Range I](medium/2554-maximum-number-of-integers-to-choose-from-a-range-i/solution.md) | Medium | Array, Hash Table, Binary Search, Greedy, Sorting | Greedy: take smallest allowed numbers first |
+| 2555 | [Maximize Win From Two Segments](medium/2555-maximize-win-from-two-segments/solution.md) | Medium | Array, Binary Search, Sliding Window | Sliding window + prefix best |
+| 2556 | [Disconnect Path in a Binary Matrix by at Most One Flip](medium/2556-disconnect-path-in-a-binary-matrix-by-at-most-one-flip/solution.md) | Medium | Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Matrix | Forward/backward reachability, anti-diagonal cut cell |
+| 2558 | [Take Gifts From the Richest Pile](easy/2558-take-gifts-from-the-richest-pile/solution.md) | Easy | Array, Heap (Priority Queue), Simulation | Max-heap simulation |
+| 2559 | [Count Vowel Strings in Ranges](medium/2559-count-vowel-strings-in-ranges/solution.md) | Medium | Array, String, Prefix Sum | Prefix sum over a 0/1 flag |
+| 2560 | [House Robber IV](medium/2560-house-robber-iv/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Greedy | Binary search on the answer with a greedy check |
+| 2561 | [Rearranging Fruits](hard/2561-rearranging-fruits/solution.md) | Hard | Array, Hash Table, Greedy, Sort | Count surplus, pair cheapest with dearest, or swap via the global minimum |
+| 2562 | [Find the Array Concatenation Value](easy/2562-find-the-array-concatenation-value/solution.md) | Easy | Array, Two Pointers, Simulation | Two pointers from both ends |
+| 2563 | [Count the Number of Fair Pairs](medium/2563-count-the-number-of-fair-pairs/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sort, then count pairs with sum at most X by two pointers |
+| 2564 | [Substring XOR Queries](medium/2564-substring-xor-queries/solution.md) | Medium | Array, Hash Table, String, Bit Manipulation | XOR inversion plus a table of short substrings |
+| 2565 | [Subsequence With the Minimum Score](hard/2565-subsequence-with-the-minimum-score/solution.md) | Hard | Two Pointers, String, Binary Search | Prefix and suffix greedy matching with two pointers |
+| 2566 | [Maximum Difference by Remapping a Digit](easy/2566-maximum-difference-by-remapping-a-digit/solution.md) | Easy | Math, Greedy | Greedy: change the most significant digit that can still change |
+| 2567 | [Minimum Score by Changing Two Elements](medium/2567-minimum-score-by-changing-two-elements/solution.md) | Medium | Array, Greedy, Sorting | Sort and try the three ways to drop two extremes |
+| 2568 | [Minimum Impossible OR](medium/2568-minimum-impossible-or/solution.md) | Medium | Array, Bit Manipulation, Brainteaser | Smallest missing power of two |
+| 2569 | [Handling Sum Queries After Update](hard/2569-handling-sum-queries-after-update/solution.md) | Hard | Array, Segment Tree | Segment tree with lazy range flip counting ones |
+| 2570 | [Merge Two 2D Arrays by Summing Values](easy/2570-merge-two-2d-arrays-by-summing-values/solution.md) | Easy | Array, Hash Table, Two Pointers | Two pointers merge of sorted lists |
+| 2571 | [Minimum Operations to Reduce an Integer to 0](medium/2571-minimum-operations-to-reduce-an-integer-to-0/solution.md) | Medium | Dynamic Programming, Greedy, Bit Manipulation | Greedy on runs of set bits |
+| 2572 | [Count the Number of Square-Free Subsets](medium/2572-count-the-number-of-square-free-subsets/solution.md) | Medium | Array, Math, Dynamic Programming, Bit Manipulation, Number Theory, Bitmask | Bitmask DP over the ten primes below 30 |
+| 2573 | [Find the String with LCP](hard/2573-find-the-string-with-lcp/solution.md) | Hard | Array, String, Dynamic Programming, Greedy, Union-Find, Matrix | Greedy letter assignment, then DP verification of the LCP table |
+| 2574 | [Left and Right Sum Differences](easy/2574-left-and-right-sum-differences/solution.md) | Easy | Array, Prefix Sum | Running left sum and remaining right sum |
+| 2575 | [Find the Divisibility Array of a String](medium/2575-find-the-divisibility-array-of-a-string/solution.md) | Medium | Array, Math, String | Running remainder of a prefix number |
+| 2576 | [Find the Maximum Number of Marked Indices](medium/2576-find-the-maximum-number-of-marked-indices/solution.md) | Medium | Array, Two Pointers, Binary Search, Greedy, Sorting | Sort, then greedily pair the smaller half with the larger half |
+| 2577 | [Minimum Time to Visit a Cell In a Grid](hard/2577-minimum-time-to-visit-a-cell-in-a-grid/solution.md) | Hard | Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path | Dijkstra with parity-adjusted waiting |
+| 2578 | [Split With Minimum Sum](easy/2578-split-with-minimum-sum/solution.md) | Easy | Math, Greedy, Sorting | Sort digits and deal them alternately |
+| 2579 | [Count Total Number of Colored Cells](medium/2579-count-total-number-of-colored-cells/solution.md) | Medium | Math | Closed formula: sum of diamond rings |
+| 2580 | [Count Ways to Group Overlapping Ranges](medium/2580-count-ways-to-group-overlapping-ranges/solution.md) | Medium | Array, Sorting | Sort and merge intervals, answer 2^blocks |
+| 2581 | [Count Number of Possible Root Nodes](hard/2581-count-number-of-possible-root-nodes/solution.md) | Hard | Array, Hash Table, Dynamic Programming, Tree, Depth-First Search | Rerooting: count for one root, adjust across each edge |
+| 2582 | [Pass the Pillow](easy/2582-pass-the-pillow/solution.md) | Easy | Math, Simulation | Divide time into sweeps of length n - 1 |
+| 2583 | [Kth Largest Sum in a Binary Tree](medium/2583-kth-largest-sum-in-a-binary-tree/solution.md) | Medium | Tree, Breadth-First Search, Sorting, Binary Tree | Level-order BFS, then sort the level sums |
+| 2584 | [Split the Array to Make Coprime Products](hard/2584-split-the-array-to-make-coprime-products/solution.md) | Hard | Array, Hash Table, Math, Number Theory, Prime Factorization | Prime factorization + last occurrence of each prime (interval reach) |
+| 2585 | [Number of Ways to Earn Points](hard/2585-number-of-ways-to-earn-points/solution.md) | Hard | Array, Dynamic Programming, Knapsack Problem, Multiple Knapsack | Bounded knapsack counting DP |
+| 2586 | [Count the Number of Vowel Strings in Range](easy/2586-count-the-number-of-vowel-strings-in-range/solution.md) | Easy | Array, String, Counting | Linear scan checking first and last character |
+| 2587 | [Rearrange Array to Maximize Prefix Score](medium/2587-rearrange-array-to-maximize-prefix-score/solution.md) | Medium | Array, Greedy, Sorting, Prefix Sum | Greedy: sort descending, count positive prefix sums |
+| 2588 | [Count the Number of Beautiful Subarrays](medium/2588-count-the-number-of-beautiful-subarrays/solution.md) | Medium | Array, Hash Table, Bit Manipulation, Prefix Sum | Prefix XOR with a hash map of counts |
+| 2589 | [Minimum Time to Complete All Tasks](hard/2589-minimum-time-to-complete-all-tasks/solution.md) | Hard | Array, Binary Search, Stack, Greedy, Sorting | Greedy by end time, fill latest free seconds |
+| 2591 | [Distribute Money to Maximum Children](easy/2591-distribute-money-to-maximum-children/solution.md) | Easy | Math, Greedy | Greedy: give 1 each, then 7 more, fix two corner cases |
+| 2592 | [Maximize Greatness of an Array](medium/2592-maximize-greatness-of-an-array/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting | Sort + two pointers greedy matching |
+| 2593 | [Find Score of an Array After Marking All Elements](medium/2593-find-score-of-an-array-after-marking-all-elements/solution.md) | Medium | Array, Hash Table, Sorting, Heap (Priority Queue), Simulation | Sort indices by (value, index) and simulate marking |
+| 2594 | [Minimum Time to Repair Cars](medium/2594-minimum-time-to-repair-cars/solution.md) | Medium | Array, Binary Search | Binary search on the answer (time) |
+| 2595 | [Number of Even and Odd Bits](easy/2595-number-of-even-and-odd-bits/solution.md) | Easy | Bit Manipulation | Bit scan with index parity |
+| 2596 | [Check Knight Tour Configuration](medium/2596-check-knight-tour-configuration/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Matrix, Simulation | Position table + check each consecutive move |
+| 2597 | [The Number of Beautiful Subsets](medium/2597-the-number-of-beautiful-subsets/solution.md) | Medium | Array, Hash Table, Math, Dynamic Programming, Backtracking, Sorting, Combinatorics | Group by remainder mod k + house-robber DP |
+| 2598 | [Smallest Missing Non-negative Integer After Operations](medium/2598-smallest-missing-non-negative-integer-after-operations/solution.md) | Medium | Array, Hash Table, Math, Greedy | Count residues mod value, greedily build 0, 1, 2, ... |
+| 2600 | [K Items With the Maximum Sum](easy/2600-k-items-with-the-maximum-sum/solution.md) | Easy | Math, Greedy | Greedy: ones, then zeros, then minus ones |
 
 ## Skipped
 
@@ -2545,3 +2633,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 2489 | [Number of Substrings With Fixed Ratio](https://leetcode.com/problems/number-of-substrings-with-fixed-ratio/) | Medium | Premium only |
 | 2494 | [Merge Overlapping Events in the Same Hall](https://leetcode.com/problems/merge-overlapping-events-in-the-same-hall/) | Hard | Premium only |
 | 2495 | [Number of Subarrays Having Even Product](https://leetcode.com/problems/number-of-subarrays-having-even-product/) | Medium | Premium only |
+| 2504 | [Concatenate the Name and the Profession](https://leetcode.com/problems/concatenate-the-name-and-the-profession/) | Easy | Premium only |
+| 2505 | [Bitwise OR of All Subsequence Sums](https://leetcode.com/problems/bitwise-or-of-all-subsequence-sums/) | Medium | Premium only |
+| 2510 | [Check if There is a Path With Equal Number of 0's And 1's](https://leetcode.com/problems/check-if-there-is-a-path-with-equal-number-of-0s-and-1s/) | Medium | Premium only |
+| 2519 | [Count the Number of K-Big Indices](https://leetcode.com/problems/count-the-number-of-k-big-indices/) | Hard | Premium only |
+| 2524 | [Maximum Frequency Score of a Subarray](https://leetcode.com/problems/maximum-frequency-score-of-a-subarray/) | Hard | Premium only |
+| 2533 | [Number of Good Binary Strings](https://leetcode.com/problems/number-of-good-binary-strings/) | Medium | Premium only |
+| 2534 | [Time Taken to Cross the Door](https://leetcode.com/problems/time-taken-to-cross-the-door/) | Hard | Premium only |
+| 2539 | [Count the Number of Good Subsequences](https://leetcode.com/problems/count-the-number-of-good-subsequences/) | Medium | Premium only |
+| 2548 | [Maximum Price to Fill a Bag](https://leetcode.com/problems/maximum-price-to-fill-a-bag/) | Medium | Premium only |
+| 2557 | [Maximum Number of Integers to Choose From a Range II](https://leetcode.com/problems/maximum-number-of-integers-to-choose-from-a-range-ii/) | Medium | Premium only |
+| 2590 | [Design a Todo List](https://leetcode.com/problems/design-a-todo-list/) | Medium | Premium only |
+| 2599 | [Make the Prefix Sum Non-negative](https://leetcode.com/problems/make-the-prefix-sum-non-negative/) | Medium | Premium only |

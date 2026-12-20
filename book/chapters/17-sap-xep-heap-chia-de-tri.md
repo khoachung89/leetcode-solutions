@@ -80,6 +80,13 @@ flowchart TD
 | 2456 | [Most Popular Video Creator](#p2456) | Trung bình | Hash maps of view totals and best video per creator |
 | 2462 | [Total Cost to Hire K Workers](#p2462) | Trung bình | Min-heap over two candidate ends with two pointers |
 | 2500 | [Delete Greatest Value in Each Row](#p2500) | Dễ | Sort each row, sum column maxima |
+| 2530 | [Maximal Score After Applying K Operations](#p2530) | Trung bình | Greedy with a max-heap |
+| 2532 | [Time to Cross a Bridge](#p2532) | Khó | Event simulation with four priority queues |
+| 2542 | [Maximum Subsequence Score](#p2542) | Trung bình | Sort by the minimum factor, min-heap of the k largest sums |
+| 2545 | [Sort the Students by Their Kth Score](#p2545) | Trung bình | Sort rows by a key column |
+| 2551 | [Put Marbles in Bags](#p2551) | Khó | Greedy: sort boundary pair sums |
+| 2558 | [Take Gifts From the Richest Pile](#p2558) | Dễ | Max-heap simulation |
+| 2593 | [Find Score of an Array After Marking All Elements](#p2593) | Trung bình | Sort indices by (value, index) and simulate marking |
 
 ---
 
@@ -2584,8 +2591,8 @@ Vì sao xử lý cả lô `t` đống cùng lúc là đúng? Các đống cùng 
 ### Bài nâng cao gợi ý
 
 - [1046. Last Stone Weight](#p1046): bài nhập môn về max-heap, lặp lấy hai phần tử lớn nhất.
-- [2558. Take Gifts From the Richest Pile](https://leetcode.com/problems/take-gifts-from-the-richest-pile/): gần như song sinh, thay "chia đôi" bằng "lấy căn bậc hai".
-- [2530. Maximal Score After Applying K Operations](https://leetcode.com/problems/maximal-score-after-applying-k-operations/): lấy phần tử lớn nhất k lần, cộng điểm rồi giảm nó xuống.
+- [2558. Take Gifts From the Richest Pile](#p2558): gần như song sinh, thay "chia đôi" bằng "lấy căn bậc hai".
+- [2530. Maximal Score After Applying K Operations](#p2530): lấy phần tử lớn nhất k lần, cộng điểm rồi giảm nó xuống.
 - [1354. Construct Target Array With Multiple Sums](11-tham-lam.md#p1354): max-heap chạy ngược quá trình, khó hơn nhiều.
 
 ### Bài liên quan (cùng tag)
@@ -2915,7 +2922,7 @@ Phía phải làm đối xứng: duyệt từ `2n - 1` về `n`, min-heap giữ 
 ### Bài nâng cao gợi ý
 
 - [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): hai heap đối xứng giữ hai nửa của dữ liệu.
-- [2542. Maximum Subsequence Score](https://leetcode.com/problems/maximum-subsequence-score/): duyệt theo một thứ tự và dùng heap giữ k phần tử có tổng lớn nhất.
+- [2542. Maximum Subsequence Score](#p2542): duyệt theo một thứ tự và dùng heap giữ k phần tử có tổng lớn nhất.
 - [1383. Maximum Performance of a Team](11-tham-lam.md#p1383): cùng mẫu "sắp xếp + heap giữ k phần tử tốt nhất".
 - [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123): chia mảng tại mỗi điểm và ghép kết quả tối ưu của tiền tố với hậu tố.
 
@@ -3077,7 +3084,7 @@ flowchart TD
 
 - [1046. Last Stone Weight](#p1046): mô phỏng với max-heap, mỗi bước lấy hai phần tử lớn nhất.
 - [1962. Remove Stones to Minimize the Total](#p1962): gần như cùng bài, giảm một nửa số lớn nhất k lần với số nguyên.
-- [2530. Maximal Score After Applying K Operations](https://leetcode.com/problems/maximal-score-after-applying-k-operations/): lấy max, cộng điểm, thay bằng phần nguyên trên của một phần ba.
+- [2530. Maximal Score After Applying K Operations](#p2530): lấy max, cộng điểm, thay bằng phần nguyên trên của một phần ba.
 
 ### Bài liên quan (cùng tag)
 
@@ -3502,11 +3509,11 @@ Bước cuối cho thấy vì sao cặp `(giờ kết thúc, số phòng)` quan 
 ### Bài liên quan (cùng tag)
 
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [2593. Find Score of an Array After Marking All Elements](#p2593) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting)
-- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Hash Table, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -3745,11 +3752,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting, String)
+- [2512. Reward Top K Students](01-mang-va-bang-bam.md#p2512) (Array, Hash Table, Heap (Priority Queue), Sorting, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting, String)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [451. Sort Characters By Frequency](#p0451) (Hash Table, Heap (Priority Queue), Sorting, String)
-- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
 
 ---
 
@@ -3886,7 +3893,7 @@ flowchart LR
 
 - [2679. Sum in a Matrix](https://leetcode.com/problems/sum-in-a-matrix/): gần như cùng bài, cũng sắp xếp hàng rồi cộng max theo cột.
 - [1337. The K Weakest Rows in a Matrix](#p1337): kết hợp ma trận, sắp xếp và heap.
-- [2545. Sort the Students by Their Kth Score](https://leetcode.com/problems/sort-the-students-by-their-kth-score/): sắp xếp các hàng của ma trận theo một cột.
+- [2545. Sort the Students by Their Kth Score](#p2545): sắp xếp các hàng của ma trận theo một cột.
 
 ### Bài liên quan (cùng tag)
 
@@ -3896,3 +3903,577 @@ flowchart LR
 - [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Heap (Priority Queue), Matrix, Sorting)
 - [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Matrix, Sorting)
 - [2146. K Highest Ranked Items Within a Price Range](14-do-thi-bfs-dfs.md#p2146) (Array, Heap (Priority Queue), Matrix, Sorting)
+
+---
+
+## <a id="p2530"></a>2530. Maximal Score After Applying K Operations
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximal-score-after-applying-k-operations/) · [Lời giải 4 ngôn ngữ](../../medium/2530-maximal-score-after-applying-k-operations/)
+
+### Bài toán hỏi gì
+
+Có một mảng số nguyên dương và đúng `k` lượt. Mỗi lượt chọn một phần tử, cộng giá trị hiện tại của nó vào điểm, rồi thay nó bằng một phần ba của chính nó (làm tròn lên). Tìm số điểm lớn nhất có thể đạt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lượt quét cả mảng tìm phần tử lớn nhất: O(n) mỗi lượt, tổng O(n·k). Với `n` và `k` cỡ 10^5 thì quá chậm.
+- **Có nên tham lam không?** Câu hỏi then chốt: lấy phần tử lớn nhất *ngay bây giờ* có bao giờ thiệt về sau không? Không. Một phần tử sau khi bị chia chỉ nhỏ đi, không bao giờ lớn lên. Nếu một phương án tối ưu nào đó bỏ qua phần tử lớn nhất ở lượt này, ta có thể đổi lượt đó cho phần tử lớn nhất mà tổng không giảm.
+- Vậy bài toán thực chất là: **k lần liên tiếp lấy max rồi đưa lại một giá trị mới vào tập**. Đó chính xác là việc của **heap cực đại (max-heap)**: lấy max O(log n), chèn lại O(log n).
+- Chi tiết nhỏ: `ceil(x / 3)` viết bằng số nguyên là `(x + 2) / 3`, tránh lỗi làm tròn của số thực.
+
+### Kiến thức cần có trước
+
+- Heap / hàng đợi ưu tiên: `heapq` trong Python (là min-heap, nên lưu số âm), `PriorityQueue` trong C#, tự cài heap trong JS/TS.
+- Lập luận tham lam bằng **đổi chỗ (exchange argument)**.
+- Bài cùng mẫu đơn giản hơn: [1046. Last Stone Weight](#p1046).
+
+### Ý tưởng và sơ đồ
+
+Mỗi lượt là một vòng "rút max → cộng điểm → đẩy lại phần ba":
+
+```mermaid
+flowchart TD
+    H["Max-heap chứa mọi phần tử"] --> P["Rút x = max"]
+    P --> S["score += x"]
+    S --> Q["Đẩy lại ceil(x / 3)"]
+    Q --> K{"Đã đủ k lượt?"}
+    K -- "Chưa" --> P
+    K -- "Rồi" --> R(["Trả về score"])
+```
+
+Lần theo ví dụ `nums = [1, 10, 3, 3, 3]`, `k = 3`:
+
+```mermaid
+flowchart LR
+    A["Heap: 10 3 3 3 1"] -- "lấy 10, đẩy 4" --> B["Heap: 4 3 3 3 1<br/>score = 10"]
+    B -- "lấy 4, đẩy 2" --> C["Heap: 3 3 3 2 1<br/>score = 14"]
+    C -- "lấy 3, đẩy 1" --> D(["score = 17"])
+```
+
+### Các bước giải
+
+1. Đưa mọi phần tử vào một max-heap.
+2. Lặp `k` lần: rút `x` lớn nhất, cộng `x` vào điểm, đẩy `(x + 2) / 3` trở lại heap.
+3. Trả về điểm (kiểu 64 bit vì tổng có thể vượt 2^31).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k log n): dựng heap O(n), mỗi lượt O(log n).
+- **Bộ nhớ:** O(n) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"lặp lại: lấy max, biến đổi, trả lại"** gần như luôn là heap.
+- Khi giá trị chỉ có thể giảm sau mỗi lần dùng, tham lam lấy lớn nhất hiện tại thường đúng; hãy tự chứng minh bằng đổi chỗ.
+- Cẩn thận tràn số: tổng `k` giá trị đến 10^9 cần kiểu `long`.
+- Làm tròn lên bằng số nguyên: `ceil(a / b) = (a + b - 1) / b` với `a, b` dương.
+
+### Bài nâng cao gợi ý
+
+- [2558. Take Gifts From the Richest Pile](#p2558): gần như cùng khuôn, thay "chia 3" bằng "lấy căn bậc hai".
+- [1962. Remove Stones to Minimize the Total](#p1962): mặt kia của cùng mẫu, tối thiểu hóa phần còn lại thay vì tối đa hóa điểm.
+- [2208. Minimum Operations to Halve Array Sum](#p2208): heap cực đại kết hợp điều kiện dừng theo tổng.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p2532"></a>2532. Time to Cross a Bridge
+
+**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-to-cross-a-bridge/) · [Lời giải 4 ngôn ngữ](../../hard/2532-time-to-cross-a-bridge/)
+
+### Bài toán hỏi gì
+
+`k` công nhân đứng ở bờ trái, cần mang `n` thùng hàng từ bờ phải về qua một cây cầu chỉ cho **một người** đi mỗi lúc. Công nhân `i` có bốn thời gian: sang phải, nhặt thùng, sang trái, đặt thùng. Ai được lên cầu tiếp theo do các luật ưu tiên cố định quyết định. Hỏi thời điểm thùng cuối cùng tới bờ trái.
+
+### Cách nghĩ
+
+- **Không có "mẹo" toán học** ở đây: luật ưu tiên quyết định hoàn toàn diễn biến, nên đáp án chỉ có thể đến từ **mô phỏng**. Cái khó là mô phỏng cho **đúng** và **nhanh**.
+- **Mô phỏng theo từng phút** thì dễ viết nhưng thời gian có thể lên tới hàng chục triệu phút. Thay vào đó, **mô phỏng theo sự kiện**: chỉ dừng lại ở những thời điểm có gì đó thay đổi (cầu rảnh, ai đó làm xong việc).
+- **Tài nguyên chung duy nhất là cây cầu.** Vậy vòng lặp chính chỉ cần trả lời: "ở thời điểm hiện tại, ai lên cầu?". Muốn trả lời nhanh, chia công nhân theo vị trí, mỗi nhóm một hàng đợi ưu tiên:
+  - `waitLeft`, `waitRight`: đang đứng chờ ở hai đầu cầu. Người đi trước là người **kém hiệu quả nhất**: `right + left` lớn hơn, hòa thì chỉ số lớn hơn. Đây là max-heap theo cặp `(right + left, i)`.
+  - `busyLeft`, `busyRight`: đang đặt hoặc nhặt thùng, sắp theo **thời điểm làm xong** (min-heap).
+- **Luật ưu tiên dịch thành code:** người chờ bên phải luôn được qua trước; chỉ khi bên phải không ai chờ **và còn thùng chưa có người nhận** thì mới cho người bên trái sang.
+- **Chi tiết dễ sai nhất:** đếm thùng còn lại ở thời điểm nào? Nếu chỉ giảm `n` khi thùng về tới bờ trái, sẽ có thêm người sang phải lấy những thùng đã có người lấy. Đúng ra phải giảm `n` ngay khi một công nhân **rời bờ trái**: người đó đã "nhận" một thùng.
+- **Điều kiện dừng:** một lượt qua trái mà sau đó không còn thùng chưa nhận, không ai chờ và không ai đang nhặt ở bờ phải, đó là thùng cuối. Thời gian đặt thùng cuối không tính.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên (heap) và cách đổi min-heap thành max-heap (đổi dấu khóa).
+- Mô phỏng theo sự kiện: nhảy thời gian tới sự kiện kế tiếp thay vì tăng từng đơn vị.
+- So sánh theo nhiều tiêu chí (khóa ghép, phá hòa).
+
+### Ý tưởng và sơ đồ
+
+Mỗi công nhân di chuyển vòng quanh bốn trạng thái; mũi tên qua cầu chỉ xảy ra khi cầu rảnh và người đó được ưu tiên:
+
+```mermaid
+flowchart LR
+    WL["waitLeft<br/>chờ ở bờ trái"] -- "qua phải, n giảm 1<br/>(+ right)" --> BR["busyRight<br/>đang nhặt thùng"]
+    BR -- "nhặt xong<br/>(+ pick)" --> WR["waitRight<br/>chờ ở bờ phải"]
+    WR -- "qua trái<br/>(+ left)" --> BL["busyLeft<br/>đang đặt thùng"]
+    BL -- "đặt xong<br/>(+ put)" --> WL
+```
+
+Quyết định tại mỗi bước của vòng lặp:
+
+```mermaid
+flowchart TD
+    A["Chuyển người đã làm xong (mốc <= now)<br/>từ busy sang wait cùng bên"] --> Q1{"waitRight có người?"}
+    Q1 -- "Có" --> R["Người kém hiệu quả nhất qua trái<br/>now += left"]
+    R --> Q3{"n == 0 và bờ phải<br/>không còn ai?"}
+    Q3 -- "Có" --> DONE(["Trả về now"])
+    Q3 -- "Không" --> PB["Đưa vào busyLeft<br/>mốc = now + put"] --> A
+    Q1 -- "Không" --> Q2{"n > 0 và<br/>waitLeft có người?"}
+    Q2 -- "Có" --> L["Người kém hiệu quả nhất qua phải<br/>now += right, n -= 1<br/>vào busyRight"] --> A
+    Q2 -- "Không" --> J["Cầu rảnh: nhảy now tới<br/>mốc nhỏ nhất của busyLeft, busyRight"] --> A
+```
+
+Ví dụ nhỏ: `n = 1`, ba công nhân cùng có `right = 1`, `left` lần lượt 2, 3, 4. Người 2 kém hiệu quả nhất (`1 + 4`) nên qua trước: tới bờ phải lúc 1, nhặt xong lúc 2, qua trái tới lúc 6. Không còn thùng và bờ phải trống, đáp án là 6.
+
+### Các bước giải
+
+1. Đưa mọi công nhân vào `waitLeft`; `now = 0`.
+2. Lặp: chuyển mọi người trong `busyLeft`, `busyRight` có mốc `<= now` sang `waitLeft`, `waitRight`.
+3. Nếu `waitRight` khác rỗng: lấy người `i`, `now += left_i`. Nếu `n == 0`, `waitRight` và `busyRight` đều rỗng thì trả về `now`; ngược lại đẩy `(now + put_i, i)` vào `busyLeft`.
+4. Ngược lại, nếu `n > 0` và `waitLeft` khác rỗng: lấy người `i`, `now += right_i`, `n -= 1`, đẩy `(now + pick_i, i)` vào `busyRight`.
+5. Ngược lại: đặt `now` bằng mốc nhỏ nhất trong hai heap `busy`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + k) log k): mỗi thùng gây ra một số hằng thao tác heap, mỗi thao tác O(log k); số lần "nhảy thời gian" không vượt quá số sự kiện.
+- **Bộ nhớ:** O(k) cho bốn heap.
+
+### Sau bài này bạn nên biết
+
+- Bài mô phỏng nhiều luật: xác định **tài nguyên bị tranh chấp** (ở đây là cây cầu) và cho vòng lặp xoay quanh câu hỏi "ai được dùng nó tiếp theo".
+- Mỗi trạng thái một heap: hai heap "đang chờ" sắp theo luật ưu tiên, hai heap "đang bận" sắp theo thời điểm xong việc. Đây là khuôn mẫu chung cho các bài lập lịch máy chủ, CPU.
+- Nhảy thời gian tới sự kiện kế tiếp thay vì tăng từng phút.
+- Bẫy: giảm số thùng còn lại quá muộn; quên chuyển người đã làm xong trước khi chọn; xử lý hòa sai chiều (ở bài này hòa thì **chỉ số lớn hơn** đi trước); cộng thêm thời gian đặt thùng cuối vào đáp án.
+- Khi đề có luật phức tạp, viết thêm một bản mô phỏng từng phút thật đơn giản và so sánh trên dữ liệu ngẫu nhiên nhỏ: cách rất hiệu quả để bắt lỗi luật.
+
+### Bài nâng cao gợi ý
+
+- [1834. Single-Threaded CPU](#p1834): lập lịch theo sự kiện với một heap chờ và nhảy thời gian khi rảnh.
+- [1882. Process Tasks Using Servers](#p1882): hai heap "rảnh" và "bận", gần như cùng khuôn với bài này.
+- [2402. Meeting Rooms III](#p2402): phân phòng họp với heap phòng trống và heap phòng đang bận, có luật hòa theo chỉ số.
+- [621. Task Scheduler](11-tham-lam.md#p0621): một bài lập lịch có thời gian chờ, giải được bằng mô phỏng với heap hoặc bằng công thức.
+
+### Bài liên quan (cùng tag)
+
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
+- [1606. Find Servers That Handled Most Number of Requests](#p1606) (Array, Heap (Priority Queue), Simulation)
+- [1801. Number of Orders in the Backlog](#p1801) (Array, Heap (Priority Queue), Simulation)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Heap (Priority Queue), Simulation)
+- [2402. Meeting Rooms III](#p2402) (Array, Heap (Priority Queue), Simulation)
+- [2462. Total Cost to Hire K Workers](#p2462) (Array, Heap (Priority Queue), Simulation)
+
+---
+
+## <a id="p2542"></a>2542. Maximum Subsequence Score
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subsequence-score/) · [Lời giải 4 ngôn ngữ](../../medium/2542-maximum-subsequence-score/)
+
+### Bài toán hỏi gì
+
+Có hai mảng cùng độ dài. Chọn đúng `k` chỉ số; điểm của lựa chọn là tổng các giá trị `nums1` được chọn nhân với giá trị `nums2` **nhỏ nhất** trong các chỉ số được chọn. Tìm điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tổ hợp `k` chỉ số: C(n, k), không khả thi.
+- **Hai đại lượng kéo nhau:** muốn tổng `nums1` lớn nhưng cũng muốn min `nums2` lớn. Mẹo kinh điển: **cố định một đại lượng, tối ưu đại lượng còn lại**.
+- **Cố định cái min:** giả sử chỉ số `i` là chỉ số mang `nums2` nhỏ nhất trong nhóm. Khi đó mọi chỉ số còn lại phải có `nums2 ≥ nums2[i]`, và trong số đó ta muốn `k - 1` giá trị `nums1` lớn nhất.
+- **Sắp xếp biến "các chỉ số có nums2 ≥ nums2[i]" thành một tiền tố:** duyệt chỉ số theo `nums2` giảm dần thì tập hợp đó chính là mọi chỉ số đã duyệt. Bài toán còn: "duy trì tổng `k` giá trị `nums1` lớn nhất trong một tập lớn dần", việc của **min-heap kích thước k**: thêm phần tử mới, nếu quá `k` thì loại phần tử nhỏ nhất.
+- **Chi tiết tinh tế:** nếu chỉ số `i` vừa thêm lại bị loại ngay khỏi heap thì `total * nums2[i]` vẫn hợp lệ? Khi đó heap gồm `k` chỉ số đều có `nums2 ≥ nums2[i]`, nên điểm thật của nhóm đó ≥ giá trị ta tính. Ta chỉ đánh giá thấp, không bao giờ đánh giá cao, nên đáp án vẫn đúng.
+
+### Kiến thức cần có trước
+
+- Sắp xếp chỉ số theo một khóa.
+- Heap cực tiểu giữ `k` phần tử lớn nhất (bài [215. Kth Largest Element in an Array](#p0215) dùng cùng ý).
+- Mẫu "cố định một chiều, tối ưu chiều còn lại".
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Sắp chỉ số theo nums2 giảm dần"] --> I["Lấy chỉ số i tiếp theo"]
+    I --> P["Đẩy nums1[i] vào min-heap<br/>total += nums1[i]"]
+    P --> O{"Heap có hơn k phần tử?"}
+    O -- "Có" --> D["total -= rút phần tử nhỏ nhất"]
+    O -- "Không" --> E
+    D --> E{"Heap có đúng k phần tử?"}
+    E -- "Có" --> U["best = max(best, total * nums2[i])"]
+    E -- "Không" --> M
+    U --> M{"Còn chỉ số?"}
+    M -- "Có" --> I
+    M -- "Không" --> R(["Trả về best"])
+```
+
+Lần theo `nums1 = [1, 3, 3, 2]`, `nums2 = [2, 1, 3, 4]`, `k = 3`. Thứ tự theo `nums2` giảm dần là chỉ số 3, 2, 0, 1:
+
+```mermaid
+flowchart LR
+    A["i = 3: heap {2}<br/>total = 2"] --> B["i = 2: heap {2, 3}<br/>total = 5"]
+    B --> C["i = 0: heap {1, 2, 3}<br/>total = 6, min nums2 = 2<br/>điểm 12"]
+    C --> D["i = 1: thêm 3, bỏ 1<br/>total = 8, min nums2 = 1<br/>điểm 8"]
+    D --> R(["best = 12"])
+```
+
+### Các bước giải
+
+1. Sắp xếp chỉ số theo `nums2` giảm dần.
+2. Với mỗi chỉ số `i`: đẩy `nums1[i]` vào min-heap, cộng vào `total`; nếu heap có hơn `k` phần tử, rút phần tử nhỏ nhất và trừ khỏi `total`.
+3. Khi heap có đúng `k` phần tử, cập nhật `best = max(best, total * nums2[i])`.
+4. Trả về `best` (kiểu 64 bit: tích có thể tới 10^15).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và các thao tác heap.
+- **Bộ nhớ:** O(n) cho mảng chỉ số và heap.
+
+### Sau bài này bạn nên biết
+
+- Mục tiêu dạng **"tổng × min"**: sắp xếp theo đại lượng min để nó trở thành phần tử hiện tại, phần còn lại là bài "k lớn nhất trong tiền tố".
+- Min-heap kích thước `k` là cấu trúc chuẩn để giữ `k` phần tử lớn nhất của một tập tăng dần.
+- Một giá trị ước lượng **không vượt** đáp án thật vẫn an toàn khi tìm max; hãy dùng lập luận này để bớt trường hợp đặc biệt.
+- Coi chừng tràn số khi nhân tổng với một hệ số.
+
+### Bài nâng cao gợi ý
+
+- [1383. Maximum Performance of a Team](11-tham-lam.md#p1383): gần như cùng bài ("tổng tốc độ × hiệu suất nhỏ nhất"), chọn tối đa k người.
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857): sắp xếp theo tỉ lệ rồi heap giữ k chất lượng nhỏ nhất.
+- [2462. Total Cost to Hire K Workers](#p2462): heap kết hợp hai con trỏ để chọn dần k phần tử.
+- [502. IPO](11-tham-lam.md#p0502): sắp xếp theo một chiều, heap theo chiều kia, chọn tham lam k lần.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Greedy, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2545"></a>2545. Sort the Students by Their Kth Score
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-students-by-their-kth-score/) · [Lời giải 4 ngôn ngữ](../../medium/2545-sort-the-students-by-their-kth-score/)
+
+### Bài toán hỏi gì
+
+Mỗi hàng của ma trận là bảng điểm của một học sinh qua nhiều kỳ thi. Hãy sắp xếp lại các hàng sao cho điểm ở cột `k` giảm dần từ trên xuống.
+
+### Cách nghĩ
+
+- **Nhận diện bài toán:** các hàng di chuyển như một khối nguyên vẹn, ta không động vào thứ tự các cột. Thứ duy nhất quyết định vị trí của một hàng là **một con số**: `row[k]`.
+- **Ngây thơ:** tự viết sắp xếp nổi bọt, mỗi lần đổi chỗ hai hàng. Đúng nhưng O(m²) và dễ sai.
+- **Câu hỏi đúng:** "sắp xếp theo khóa nào?". Hầu hết ngôn ngữ cho phép truyền **khóa** hoặc **hàm so sánh** vào hàm sắp xếp có sẵn. Khóa ở đây là `row[k]`, chiều giảm dần.
+- Đề đảm bảo các giá trị khác nhau nên không có hai hàng "hòa", ta không cần bận tâm đến tính ổn định (stable) của thuật toán sắp xếp.
+- Lưu ý: sắp xếp chỉ hoán đổi **tham chiếu** tới các hàng, không sao chép nội dung hàng, nên chi phí so sánh và di chuyển đều O(1).
+
+### Kiến thức cần có trước
+
+- Mảng hai chiều: mỗi phần tử của mảng ngoài là một mảng (một hàng).
+- Hàm sắp xếp có sẵn với khóa/hàm so sánh: `sorted(..., key=..., reverse=True)` trong Python, `sort((a, b) => b[k] - a[k])` trong JS/TS, `OrderByDescending` trong C#.
+
+### Ý tưởng và sơ đồ
+
+Với ba học sinh và `k = 2`, ta chỉ nhìn cột thứ ba để quyết định thứ tự:
+
+```mermaid
+flowchart LR
+    A["Hàng A: [10, 6, 9, 1]<br/>khóa = 9"] --> S{"Sắp xếp theo khóa<br/>giảm dần"}
+    B["Hàng B: [7, 5, 11, 2]<br/>khóa = 11"] --> S
+    C["Hàng C: [4, 8, 3, 15]<br/>khóa = 3"] --> S
+    S --> R(["B (11), A (9), C (3)"])
+```
+
+Hàm so sánh trả về số âm khi hàng thứ nhất phải đứng trước. Để có thứ tự giảm dần, ta viết `b[k] - a[k]` thay vì `a[k] - b[k]`:
+
+```mermaid
+flowchart TD
+    P["So sánh hai hàng a, b"] --> Q{"b[k] - a[k]"}
+    Q -- "âm: a[k] lớn hơn" --> X["a đứng trước"]
+    Q -- "dương: b[k] lớn hơn" --> Y["b đứng trước"]
+```
+
+### Các bước giải
+
+1. Gọi hàm sắp xếp có sẵn trên danh sách các hàng.
+2. Khóa so sánh là `row[k]`, chiều giảm dần.
+3. Trả về danh sách đã sắp xếp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log m) với `m` hàng; mỗi phép so sánh chỉ đọc một ô.
+- **Bộ nhớ:** O(m) cho danh sách tham chiếu mới (hoặc O(log m) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"sắp xếp theo khóa"**: khi đối tượng phức tạp nhưng thứ tự chỉ phụ thuộc một thuộc tính, hãy để thư viện làm việc và chỉ cung cấp khóa.
+- Cẩn thận với chiều sắp xếp: đảo `a` và `b` trong hàm so sánh là cách nhanh nhất để đổi tăng thành giảm.
+- Trong JS, `a - b` an toàn khi giá trị nhỏ; với số rất lớn hoặc chuỗi thì nên dùng phép so sánh tường minh.
+- Khi khóa có thể trùng, hãy nghĩ tới tính ổn định hoặc thêm khóa phụ.
+
+### Bài nâng cao gợi ý
+
+- [2418. Sort the People](#p2418): sắp xếp tên theo chiều cao, cùng ý tưởng "sắp theo một thuộc tính đi kèm".
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): khóa phức hợp gồm tần suất và giá trị, phải xử lý trường hợp hòa.
+- [179. Largest Number](11-tham-lam.md#p0179): hàm so sánh không tầm thường, so sánh hai cách ghép chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
+- [1030. Matrix Cells in Distance Order](12-ma-tran-khoang-mo-phong.md#p1030) (Array, Matrix, Sorting)
+- [1329. Sort the Matrix Diagonally](12-ma-tran-khoang-mo-phong.md#p1329) (Array, Matrix, Sorting)
+- [1337. The K Weakest Rows in a Matrix](#p1337) (Array, Matrix, Sorting)
+- [1632. Rank Transform of a Matrix](14-do-thi-bfs-dfs.md#p1632) (Array, Matrix, Sorting)
+- [1727. Largest Submatrix With Rearrangements](12-ma-tran-khoang-mo-phong.md#p1727) (Array, Matrix, Sorting)
+
+---
+
+## <a id="p2551"></a>2551. Put Marbles in Bags
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/put-marbles-in-bags/) · [Lời giải 4 ngôn ngữ](../../hard/2551-put-marbles-in-bags/)
+
+### Bài toán hỏi gì
+
+Chia một dãy viên bi (có trọng lượng) thành đúng `k` túi, mỗi túi là một đoạn liên tiếp khác rỗng. Điểm của một túi là trọng lượng viên đầu cộng viên cuối; điểm của cách chia là tổng điểm các túi. Tìm hiệu giữa điểm lớn nhất và nhỏ nhất có thể đạt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt `k - 1` vách ngăn, tức C(n-1, k-1) cách. Hoặc dùng DP phân hoạch O(n²·k). Cả hai đều quá chậm với n = 10^5.
+- **Đổi góc nhìn:** đừng nhìn vào túi, hãy nhìn vào **vách ngăn**. Viên đầu tiên của dãy và viên cuối cùng của dãy luôn được tính, bất kể chia thế nào.
+- Mỗi vách ngăn đặt giữa vị trí `i` và `i + 1` làm viên `i` trở thành viên cuối của một túi và viên `i + 1` thành viên đầu của túi sau. Vậy vách đó đóng góp đúng `w[i] + w[i+1]`, và đóng góp này **không phụ thuộc** các vách khác.
+- Bài toán biến thành: có `n - 1` "giá trị cặp", chọn `k - 1` cái. Điểm lớn nhất chọn `k - 1` cặp lớn nhất, điểm nhỏ nhất chọn `k - 1` cặp nhỏ nhất. Phần cố định `w[0] + w[n-1]` triệt tiêu khi lấy hiệu.
+- Đây là kiểu **tham lam sau khi tách đóng góp độc lập**: khi tổng được phân rã thành các phần độc lập, chỉ cần sắp xếp và chọn.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Ý tưởng tách tổng thành các đóng góp độc lập (như trong [1029. Two City Scheduling](11-tham-lam.md#p1029)).
+
+### Ý tưởng và sơ đồ
+
+Với `w = [1, 3, 5, 1]`, `k = 2` (một vách ngăn), các giá trị cặp là `4, 8, 6`:
+
+```mermaid
+flowchart LR
+    W["w = 1, 3, 5, 1"] --> P["Giá trị cặp<br/>1+3 = 4, 3+5 = 8, 5+1 = 6"]
+    P --> S["Sắp xếp: 4, 6, 8"]
+    S --> MX["Lớn nhất: chọn 8"]
+    S --> MN["Nhỏ nhất: chọn 4"]
+    MX --> R(["Hiệu = 8 - 4 = 4"])
+    MN --> R
+```
+
+Vì sao mỗi vách đóng góp độc lập:
+
+```mermaid
+flowchart LR
+    A["túi trước: ..., w[i]"] -- "vách giữa i và i+1" --> B["túi sau: w[i+1], ..."]
+    B --> C["điểm tăng thêm đúng w[i] + w[i+1]"]
+```
+
+### Các bước giải
+
+1. Tạo mảng `pairs` với `pairs[i] = w[i] + w[i+1]`, `i` từ 0 đến `n - 2`.
+2. Sắp xếp `pairs`.
+3. Cộng `k - 1` phần tử lớn nhất, trừ đi `k - 1` phần tử nhỏ nhất.
+4. Trả về hiệu (bằng 0 khi `k = 1`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp.
+- **Bộ nhớ:** O(n) cho mảng cặp.
+
+### Sau bài này bạn nên biết
+
+- Khi bài chia đoạn có chi phí chỉ phụ thuộc **biên** của đoạn, hãy chuyển sang nhìn các vách ngăn.
+- Mẫu **"phân rã thành đóng góp độc lập rồi sắp xếp"** thường biến bài trông như DP thành bài tham lam.
+- Tràn số: tổng có thể tới cỡ 10^14, cần `long` trong C# (JavaScript vẫn chính xác vì dưới 2^53).
+- Có thể dùng heap hoặc chọn phần tử thứ k để đạt O(n log k) hay O(n) trung bình, nhưng sắp xếp là đủ.
+
+### Bài nâng cao gợi ý
+
+- [1029. Two City Scheduling](11-tham-lam.md#p1029): chuyển chi phí thành hiệu số rồi sắp xếp để chọn tham lam.
+- [2611. Mice and Cheese](https://leetcode.com/problems/mice-and-cheese/): chọn k phần tử có chênh lệch lớn nhất, cùng mẫu tách đóng góp.
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): một bài chia đoạn khác, nơi chi phí phụ thuộc cả đoạn nên phải dùng tìm kiếm nhị phân hoặc DP.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Greedy, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2558"></a>2558. Take Gifts From the Richest Pile
+
+**Độ khó:** Dễ · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/take-gifts-from-the-richest-pile/) · [Lời giải 4 ngôn ngữ](../../easy/2558-take-gifts-from-the-richest-pile/)
+
+### Bài toán hỏi gì
+
+Có nhiều đống quà. Trong `k` lượt, mỗi lượt chọn đống **lớn nhất** và thu nhỏ nó về phần nguyên căn bậc hai của số quà hiện có. Sau `k` lượt, hỏi tổng số quà còn lại là bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lượt quét cả mảng để tìm max rồi sửa nó: O(k · n). Với giới hạn nhỏ thì vẫn chạy, nhưng đây là thao tác lặp lại "lấy max, sửa max" quá điển hình.
+- **Câu hỏi then chốt:** mỗi lượt ta cần gì? Chỉ cần **phần tử lớn nhất hiện tại**, và sau đó chỉ **một** giá trị thay đổi. Cấu trúc dữ liệu sinh ra cho đúng nhu cầu này là **heap (hàng đợi ưu tiên) cực đại**: xem đỉnh O(1), thay đỉnh rồi khôi phục O(log n).
+- **Dừng sớm:** khi đỉnh heap đã là 1 thì mọi đống đều là 1, căn bậc hai của 1 vẫn là 1, các lượt còn lại không đổi gì cả. Thoát vòng lặp ngay.
+- Cẩn thận với căn bậc hai: dùng `isqrt` (Python) hoặc `sqrt` số thực rồi chỉnh lại ±1 để chắc chắn lấy đúng phần nguyên.
+
+### Kiến thức cần có trước
+
+- Heap nhị phân: thao tác heapify, đẩy xuống (sift down), lấy đỉnh.
+- Mẹo "đảo dấu" để biến min-heap (Python `heapq`, C# `PriorityQueue`) thành max-heap.
+- Căn bậc hai nguyên và sai số của số thực dấu phẩy động.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `gifts = [25, 64, 9, 4, 100]`, `k = 4`:
+
+```mermaid
+flowchart LR
+    S["Heap: 100, 64, 25, 9, 4"] --> A["Lượt 1: lấy 100<br/>thay bằng 10"]
+    A --> B["Lượt 2: lấy 64<br/>thay bằng 8"]
+    B --> C["Lượt 3: lấy 25<br/>thay bằng 5"]
+    C --> D["Lượt 4: lấy 10<br/>thay bằng 3"]
+    D --> R(["Còn: 3 + 8 + 5 + 9 + 4 = 29"])
+```
+
+Mỗi lượt chỉ là một vòng của vòng lặp sau:
+
+```mermaid
+flowchart TD
+    T["Xem đỉnh heap: top"] --> Q{"top <= 1?"}
+    Q -- "Có" --> STOP(["Dừng: không còn gì thay đổi"])
+    Q -- "Không" --> REP["Thay đỉnh bằng isqrt(top)<br/>rồi đẩy xuống"]
+    REP --> K{"Đã đủ k lượt?"}
+    K -- "Chưa" --> T
+    K -- "Rồi" --> SUM(["Cộng toàn bộ heap"])
+```
+
+Thao tác "thay đỉnh rồi đẩy xuống" (`heapreplace`) nhanh hơn "lấy ra rồi đẩy vào" vì chỉ cần một lần sift.
+
+### Các bước giải
+
+1. Đưa mọi đống vào một max-heap.
+2. Lặp `k` lần: nếu đỉnh ≤ 1 thì dừng; ngược lại thay đỉnh bằng phần nguyên căn bậc hai và khôi phục heap.
+3. Trả về tổng các phần tử trong heap (dùng số 64 bit vì mỗi đống có thể tới 10^9).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k log n): heapify O(n), mỗi lượt một thao tác heap O(log n).
+- **Bộ nhớ:** O(n) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Dấu hiệu dùng heap: "lặp lại nhiều lần: lấy phần tử lớn nhất/nhỏ nhất rồi sửa nó và đưa trở lại".
+- Đảo dấu giá trị để có max-heap trong các thư viện chỉ có min-heap.
+- Tìm điểm dừng sớm khi trạng thái không còn thay đổi (ở đây là khi max bằng 1).
+- Tổng có thể vượt kiểu `int` 32 bit; chọn kiểu trả về `long` như LeetCode yêu cầu ở C#.
+
+### Bài nâng cao gợi ý
+
+- [1046. Last Stone Weight](#p1046): cùng mẫu "lấy hai phần tử lớn nhất, sửa, đưa lại" bằng heap.
+- [1962. Remove Stones to Minimize the Total](#p1962): gần như cùng bài, mỗi lượt giảm một nửa đống lớn nhất.
+- [2530. Maximal Score After Applying K Operations](#p2530): lấy max k lần, cộng điểm rồi thu nhỏ phần tử đó.
+
+### Bài liên quan (cùng tag)
+
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
+- [1606. Find Servers That Handled Most Number of Requests](#p1606) (Array, Heap (Priority Queue), Simulation)
+- [1801. Number of Orders in the Backlog](#p1801) (Array, Heap (Priority Queue), Simulation)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Heap (Priority Queue), Simulation)
+- [2402. Meeting Rooms III](#p2402) (Array, Heap (Priority Queue), Simulation)
+- [2462. Total Cost to Hire K Workers](#p2462) (Array, Heap (Priority Queue), Simulation)
+
+---
+
+## <a id="p2593"></a>2593. Find Score of an Array After Marking All Elements
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-score-of-an-array-after-marking-all-elements/) · [Lời giải 4 ngôn ngữ](../../medium/2593-find-score-of-an-array-after-marking-all-elements/)
+
+### Bài toán hỏi gì
+
+Lặp lại: chọn phần tử nhỏ nhất chưa bị đánh dấu (nếu bằng nhau thì lấy chỉ số nhỏ hơn), cộng nó vào điểm, rồi đánh dấu nó cùng hai phần tử kề bên. Khi mọi phần tử đã bị đánh dấu, trả về tổng điểm.
+
+### Cách nghĩ
+
+- **Mô phỏng ngây thơ:** mỗi lượt quét cả mảng tìm phần tử nhỏ nhất chưa đánh dấu: O(n) lượt nhân O(n) mỗi lượt, tức O(n²). Với n tới 10^5 là quá chậm.
+- **Câu hỏi then chốt:** thứ tự "nhỏ nhất, chỉ số nhỏ nhất" có bao giờ thay đổi trong quá trình chạy không? Không: việc đánh dấu chỉ **loại bớt** ứng viên, không làm thay đổi giá trị hay chỉ số của các phần tử còn lại.
+- Vậy thứ tự xét các phần tử được biết trước hoàn toàn: sắp xếp chỉ số theo cặp khóa `(giá trị, chỉ số)`. Duyệt theo thứ tự đó; gặp chỉ số đã bị đánh dấu thì bỏ qua, chưa bị thì lấy điểm và đánh dấu hàng xóm.
+- Một hàng đợi ưu tiên (heap) cũng cho cùng kết quả, nhưng vì không có phần tử mới chen vào, một lần sắp xếp là đủ và gọn hơn.
+- Tổng điểm có thể vượt 2^31 (10^5 phần tử, mỗi phần tử tới 10^6), nên phải dùng số nguyên 64 bit.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa kép (giá trị, rồi chỉ số).
+- Mảng đánh dấu (visited) trong mô phỏng.
+- Phân biệt khi nào cần heap (dữ liệu thay đổi động) và khi nào một lần sắp xếp là đủ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 1, 3, 4, 5, 2]`. Thứ tự theo `(giá trị, chỉ số)`: chỉ số 1, 0, 5, 2, 3, 4.
+
+```mermaid
+flowchart LR
+    A["i = 1 (giá trị 1)<br/>lấy, đánh dấu 0, 1, 2"] --> B["i = 0: đã đánh dấu<br/>bỏ qua"]
+    B --> C["i = 5 (giá trị 2)<br/>lấy, đánh dấu 4, 5"]
+    C --> D["i = 2: đã đánh dấu"]
+    D --> E["i = 3 (giá trị 4)<br/>lấy, đánh dấu 2, 3, 4"]
+    E --> F["i = 4: đã đánh dấu"]
+    F --> R(["Điểm = 1 + 2 + 4 = 7"])
+```
+
+```mermaid
+flowchart TD
+    X["Lấy chỉ số i tiếp theo<br/>theo (giá trị, chỉ số)"] --> Q{"marked[i]?"}
+    Q -- "Có" --> X
+    Q -- "Không" --> T["score += nums[i]<br/>đánh dấu i - 1, i, i + 1"] --> X
+```
+
+### Các bước giải
+
+1. Tạo danh sách chỉ số và sắp xếp theo `(nums[i], i)`.
+2. Tạo mảng `marked` dài `n + 1` (ô thừa bên phải giúp khỏi kiểm tra biên).
+3. Duyệt theo thứ tự đã sắp; bỏ qua chỉ số đã đánh dấu; còn lại thì cộng điểm và đánh dấu `i - 1`, `i`, `i + 1`.
+4. Trả về điểm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần duyệt O(n).
+- **Bộ nhớ:** O(n) cho danh sách chỉ số và mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Nếu một mô phỏng "liên tục lấy min" mà các phần tử chỉ **bị loại** chứ không đổi giá trị, hãy sắp xếp một lần thay vì dùng heap.
+- Quy tắc phá hòa (tie-break) phải được đưa vào khóa sắp xếp; trong JS nhớ dùng so sánh hai tầng `nums[a] - nums[b] || a - b`.
+- Luôn ước lượng biên của tổng để chọn kiểu dữ liệu (ở đây là `long`).
+
+### Bài nâng cao gợi ý
+
+- [2558. Take Gifts From the Richest Pile](#p2558): mô phỏng lấy max lặp lại, lần này giá trị thay đổi nên cần heap.
+- [1046. Last Stone Weight](#p1046): mô phỏng với heap khi phần tử mới được thêm vào.
+- [2530. Maximal Score After Applying K Operations](#p2530): heap cho bài "lấy max, cộng điểm, cập nhật".
+
+### Bài liên quan (cùng tag)
+
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [2402. Meeting Rooms III](#p2402) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting)

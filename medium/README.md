@@ -1,6 +1,6 @@
 # Medium problems
 
-1011 solved. Back to the [main index](../README.md).
+1056 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -1015,3 +1015,48 @@
 | 2492 | [Minimum Score of a Path Between Two Cities](2492-minimum-score-of-a-path-between-two-cities/solution.md) | Medium | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Union-Find, then minimum edge in city 1's component |
 | 2497 | [Maximum Star Sum of a Graph](2497-maximum-star-sum-of-a-graph/solution.md) | Medium | Array, Greedy, Graph Theory, Sorting, Heap (Priority Queue) | Greedy: top k positive neighbours per centre |
 | 2498 | [Frog Jump II](2498-frog-jump-ii/solution.md) | Medium | Array, Binary Search, Greedy | Greedy: alternate stones, max gap of i to i+2 |
+| 2501 | [Longest Square Streak in an Array](2501-longest-square-streak-in-an-array/solution.md) | Medium | Array, Hash Table, Binary Search, Dynamic Programming, Sorting | Hash set: follow the chain x, x^2, x^4, ... |
+| 2502 | [Design Memory Allocator](2502-design-memory-allocator/solution.md) | Medium | Array, Hash Table, Design, Simulation | Owner array with a leftmost free-run scan |
+| 2507 | [Smallest Value After Replacing With Sum of Prime Factors](2507-smallest-value-after-replacing-with-sum-of-prime-factors/solution.md) | Medium | Math, Simulation, Number Theory, Prime Factorization, Primality Test, Sieve Theory, Prime Number Sieve | Simulation with trial-division factorisation |
+| 2512 | [Reward Top K Students](2512-reward-top-k-students/solution.md) | Medium | Array, Hash Table, String, Sorting, Heap (Priority Queue) | Hash map of word weights + sort by (score desc, id asc) |
+| 2513 | [Minimize the Maximum of Two Arrays](2513-minimize-the-maximum-of-two-arrays/solution.md) | Medium | Math, Binary Search, Number Theory, Least Common Multiple, Inclusion-Exclusion Principle | Binary search on the answer + inclusion-exclusion counting |
+| 2516 | [Take K of Each Character From Left and Right](2516-take-k-of-each-character-from-left-and-right/solution.md) | Medium | Hash Table, String, Sliding Window | Complement: longest middle window to leave untaken |
+| 2517 | [Maximum Tastiness of Candy Basket](2517-maximum-tastiness-of-candy-basket/solution.md) | Medium | Array, Binary Search, Greedy, Sorting | Binary search on the answer with a greedy check |
+| 2521 | [Distinct Prime Factors of Product of Array](2521-distinct-prime-factors-of-product-of-array/solution.md) | Medium | Array, Hash Table, Math, Number Theory, Prime Factorization, Euclidean Algorithm, Primality Test, Greatest Common Divisor, Sieve Theory, Prime Number Sieve | Trial division of each number into a set of primes |
+| 2522 | [Partition String Into Substrings With Values at Most K](2522-partition-string-into-substrings-with-values-at-most-k/solution.md) | Medium | String, Dynamic Programming, Greedy | Greedy: extend each piece as long as it stays <= k |
+| 2523 | [Closest Prime Numbers in Range](2523-closest-prime-numbers-in-range/solution.md) | Medium | Math, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve | Sieve of Eratosthenes, then compare consecutive primes |
+| 2526 | [Find Consecutive Integers from a Data Stream](2526-find-consecutive-integers-from-a-data-stream/solution.md) | Medium | Hash Table, Design, Queue, Counting, Data Stream | Running streak counter |
+| 2527 | [Find Xor-Beauty of Array](2527-find-xor-beauty-of-array/solution.md) | Medium | Array, Math, Bit Manipulation | Symmetry cancels triples; answer is XOR of all values |
+| 2530 | [Maximal Score After Applying K Operations](2530-maximal-score-after-applying-k-operations/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy with a max-heap |
+| 2531 | [Make Number of Distinct Characters Equal](2531-make-number-of-distinct-characters-equal/solution.md) | Medium | Hash Table, String, Counting | Try all 26 x 26 letter swaps on count arrays |
+| 2536 | [Increment Submatrices by One](2536-increment-submatrices-by-one/solution.md) | Medium | Array, Matrix, Prefix Sum | 2D difference array plus 2D prefix sum |
+| 2537 | [Count the Number of Good Subarrays](2537-count-the-number-of-good-subarrays/solution.md) | Medium | Array, Hash Table, Sliding Window | Sliding window counting equal pairs |
+| 2541 | [Minimum Operations to Make Array Equal II](2541-minimum-operations-to-make-array-equal-ii/solution.md) | Medium | Array, Math, Greedy | Balance of surplus and deficit in steps of k |
+| 2542 | [Maximum Subsequence Score](2542-maximum-subsequence-score/solution.md) | Medium | Array, Greedy, Sorting, Heap (Priority Queue) | Sort by the minimum factor, min-heap of the k largest sums |
+| 2545 | [Sort the Students by Their Kth Score](2545-sort-the-students-by-their-kth-score/solution.md) | Medium | Array, Sorting, Matrix | Sort rows by a key column |
+| 2546 | [Apply Bitwise Operations to Make Strings Equal](2546-apply-bitwise-operations-to-make-strings-equal/solution.md) | Medium | String, Bit Manipulation | Invariant: presence of a 1 |
+| 2550 | [Count Collisions of Monkeys on a Polygon](2550-count-collisions-of-monkeys-on-a-polygon/solution.md) | Medium | Math, Recursion | Complement counting + fast modular power |
+| 2554 | [Maximum Number of Integers to Choose From a Range I](2554-maximum-number-of-integers-to-choose-from-a-range-i/solution.md) | Medium | Array, Hash Table, Binary Search, Greedy, Sorting | Greedy: take smallest allowed numbers first |
+| 2555 | [Maximize Win From Two Segments](2555-maximize-win-from-two-segments/solution.md) | Medium | Array, Binary Search, Sliding Window | Sliding window + prefix best |
+| 2556 | [Disconnect Path in a Binary Matrix by at Most One Flip](2556-disconnect-path-in-a-binary-matrix-by-at-most-one-flip/solution.md) | Medium | Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Matrix | Forward/backward reachability, anti-diagonal cut cell |
+| 2559 | [Count Vowel Strings in Ranges](2559-count-vowel-strings-in-ranges/solution.md) | Medium | Array, String, Prefix Sum | Prefix sum over a 0/1 flag |
+| 2560 | [House Robber IV](2560-house-robber-iv/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Greedy | Binary search on the answer with a greedy check |
+| 2563 | [Count the Number of Fair Pairs](2563-count-the-number-of-fair-pairs/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sort, then count pairs with sum at most X by two pointers |
+| 2564 | [Substring XOR Queries](2564-substring-xor-queries/solution.md) | Medium | Array, Hash Table, String, Bit Manipulation | XOR inversion plus a table of short substrings |
+| 2567 | [Minimum Score by Changing Two Elements](2567-minimum-score-by-changing-two-elements/solution.md) | Medium | Array, Greedy, Sorting | Sort and try the three ways to drop two extremes |
+| 2568 | [Minimum Impossible OR](2568-minimum-impossible-or/solution.md) | Medium | Array, Bit Manipulation, Brainteaser | Smallest missing power of two |
+| 2571 | [Minimum Operations to Reduce an Integer to 0](2571-minimum-operations-to-reduce-an-integer-to-0/solution.md) | Medium | Dynamic Programming, Greedy, Bit Manipulation | Greedy on runs of set bits |
+| 2572 | [Count the Number of Square-Free Subsets](2572-count-the-number-of-square-free-subsets/solution.md) | Medium | Array, Math, Dynamic Programming, Bit Manipulation, Number Theory, Bitmask | Bitmask DP over the ten primes below 30 |
+| 2575 | [Find the Divisibility Array of a String](2575-find-the-divisibility-array-of-a-string/solution.md) | Medium | Array, Math, String | Running remainder of a prefix number |
+| 2576 | [Find the Maximum Number of Marked Indices](2576-find-the-maximum-number-of-marked-indices/solution.md) | Medium | Array, Two Pointers, Binary Search, Greedy, Sorting | Sort, then greedily pair the smaller half with the larger half |
+| 2579 | [Count Total Number of Colored Cells](2579-count-total-number-of-colored-cells/solution.md) | Medium | Math | Closed formula: sum of diamond rings |
+| 2580 | [Count Ways to Group Overlapping Ranges](2580-count-ways-to-group-overlapping-ranges/solution.md) | Medium | Array, Sorting | Sort and merge intervals, answer 2^blocks |
+| 2583 | [Kth Largest Sum in a Binary Tree](2583-kth-largest-sum-in-a-binary-tree/solution.md) | Medium | Tree, Breadth-First Search, Sorting, Binary Tree | Level-order BFS, then sort the level sums |
+| 2587 | [Rearrange Array to Maximize Prefix Score](2587-rearrange-array-to-maximize-prefix-score/solution.md) | Medium | Array, Greedy, Sorting, Prefix Sum | Greedy: sort descending, count positive prefix sums |
+| 2588 | [Count the Number of Beautiful Subarrays](2588-count-the-number-of-beautiful-subarrays/solution.md) | Medium | Array, Hash Table, Bit Manipulation, Prefix Sum | Prefix XOR with a hash map of counts |
+| 2592 | [Maximize Greatness of an Array](2592-maximize-greatness-of-an-array/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting | Sort + two pointers greedy matching |
+| 2593 | [Find Score of an Array After Marking All Elements](2593-find-score-of-an-array-after-marking-all-elements/solution.md) | Medium | Array, Hash Table, Sorting, Heap (Priority Queue), Simulation | Sort indices by (value, index) and simulate marking |
+| 2594 | [Minimum Time to Repair Cars](2594-minimum-time-to-repair-cars/solution.md) | Medium | Array, Binary Search | Binary search on the answer (time) |
+| 2596 | [Check Knight Tour Configuration](2596-check-knight-tour-configuration/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Matrix, Simulation | Position table + check each consecutive move |
+| 2597 | [The Number of Beautiful Subsets](2597-the-number-of-beautiful-subsets/solution.md) | Medium | Array, Hash Table, Math, Dynamic Programming, Backtracking, Sorting, Combinatorics | Group by remainder mod k + house-robber DP |
+| 2598 | [Smallest Missing Non-negative Integer After Operations](2598-smallest-missing-non-negative-integer-after-operations/solution.md) | Medium | Array, Hash Table, Math, Greedy | Count residues mod value, greedily build 0, 1, 2, ... |

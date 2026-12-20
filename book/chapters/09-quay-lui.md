@@ -697,12 +697,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2597. The Number of Beautiful Subsets](10-quy-hoach-dong.md#p2597) (Array, Backtracking, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking)
 - [39. Combination Sum](#p0039) (Array, Backtracking)
-- [40. Combination Sum II](#p0040) (Array, Backtracking)
 
 ---
 

@@ -102,6 +102,12 @@ flowchart TD
 | 2389 | [Longest Subsequence With Limited Sum](#p2389) | Dễ | Sort, prefix sums, upper-bound binary search |
 | 2439 | [Minimize Maximum of Array](#p2439) | Trung bình | Prefix sum averages (ceil) |
 | 2448 | [Minimum Cost to Make Array Equal](#p2448) | Khó | Weighted median |
+| 2517 | [Maximum Tastiness of Candy Basket](#p2517) | Trung bình | Binary search on the answer with a greedy check |
+| 2528 | [Maximize the Minimum Powered City](#p2528) | Khó | Binary search on the answer, greedy placement with a difference array |
+| 2529 | [Maximum Count of Positive Integer and Negative Integer](#p2529) | Dễ | Two lower-bound binary searches (for 0 and for 1) |
+| 2560 | [House Robber IV](#p2560) | Trung bình | Binary search on the answer with a greedy check |
+| 2563 | [Count the Number of Fair Pairs](#p2563) | Trung bình | Sort, then count pairs with sum at most X by two pointers |
+| 2594 | [Minimum Time to Repair Cars](#p2594) | Trung bình | Binary search on the answer (time) |
 
 ---
 
@@ -358,7 +364,7 @@ Vì sao phải kiểm tra `first == n`? Khi mọi phần tử nhỏ hơn đích,
 ### Bài nâng cao gợi ý
 
 - [35. Search Insert Position](#p0035): bản một ranh giới của cùng ý tưởng.
-- [2529. Maximum Count of Positive Integer and Negative Integer](https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/): hai lần lower bound (quanh số 0) để đếm số âm và số dương.
+- [2529. Maximum Count of Positive Integer and Negative Integer](#p2529): hai lần lower bound (quanh số 0) để đếm số âm và số dương.
 - [275. H-Index II](#p0275): tìm ranh giới trên mảng sắp xếp với điều kiện phụ thuộc cả giá trị lẫn chỉ số.
 - [153. Find Minimum in Rotated Sorted Array](#p0153): tìm ranh giới khi mảng không còn sắp xếp hoàn toàn.
 
@@ -2267,11 +2273,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1201. Ugly Number III](05-toan-va-bit.md#p1201) (Binary Search, Inclusion-Exclusion Principle, Least Common Multiple, Math)
+- [2513. Minimize the Maximum of Two Arrays](05-toan-va-bit.md#p2513) (Binary Search, Inclusion-Exclusion Principle, Least Common Multiple, Math)
 - [69. Sqrt(x)](#p0069) (Binary Search, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
 - [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
 - [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
-- [441. Arranging Coins](#p0441) (Binary Search, Math)
 
 ---
 
@@ -3439,7 +3445,7 @@ Vậy đáp án là 3. Chú ý dùng `mid = (lo + hi + 1) / 2` (làm tròn lên)
 - [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên tốc độ, kiểm tra bằng một phép đếm.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): "cực tiểu của cực đại", kiểm tra tham lam theo ngày.
 - [410. Split Array Largest Sum](#p0410): cùng khuôn, dạng khó hơn.
-- [2517. Maximum Tastiness of Candy Basket](https://leetcode.com/problems/maximum-tastiness-of-candy-basket/): gần như cùng bài, đổi bối cảnh sang giá kẹo.
+- [2517. Maximum Tastiness of Candy Basket](#p2517): gần như cùng bài, đổi bối cảnh sang giá kẹo.
 
 ### Bài liên quan (cùng tag)
 
@@ -3617,11 +3623,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1488. Avoid Flood in The City](11-tham-lam.md#p1488) (Array, Binary Search, Greedy, Hash Table)
+- [2554. Maximum Number of Integers to Choose From a Range I](11-tham-lam.md#p2554) (Array, Binary Search, Greedy, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Longest Increasing Subsequence)
 - [334. Increasing Triplet Subsequence](11-tham-lam.md#p0334) (Array, Greedy, Longest Increasing Subsequence)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
 
 ---
 
@@ -4101,7 +4107,7 @@ flowchart TD
 - [392. Is Subsequence](02-hai-con-tro.md#p0392): phần kiểm tra cốt lõi, nên nắm vững trước.
 - [875. Koko Eating Bananas](#p0875): tìm nhị phân trên đáp án với hàm kiểm tra tuyến tính, cùng khuôn mẫu.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): thêm một bài tìm nhị phân trên đáp án kinh điển.
-- [2565. Subsequence With the Minimum Score](https://leetcode.com/problems/subsequence-with-the-minimum-score/): bài khó hơn về dãy con khi được xóa ký tự, kết hợp tiền tố/hậu tố khớp.
+- [2565. Subsequence With the Minimum Score](02-hai-con-tro.md#p2565): bài khó hơn về dãy con khi được xóa ký tự, kết hợp tiền tố/hậu tố khớp.
 
 ### Bài liên quan (cùng tag)
 
@@ -4624,9 +4630,9 @@ Ví dụ `tasks = [5, 9, 8, 5, 9]`, `workers = [1, 6, 4, 2, 6]`, 1 viên thuốc
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
-- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -5359,3 +5365,506 @@ flowchart TD
 - [2389. Longest Subsequence With Limited Sum](#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+
+---
+
+## <a id="p2517"></a>2517. Maximum Tastiness of Candy Basket
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-tastiness-of-candy-basket/) · [Lời giải 4 ngôn ngữ](../../medium/2517-maximum-tastiness-of-candy-basket/)
+
+### Bài toán hỏi gì
+
+Cho danh sách giá của các viên kẹo, chọn ra `k` viên khác nhau. Độ ngon của giỏ là **hiệu giá nhỏ nhất** giữa hai viên bất kỳ trong giỏ. Tìm độ ngon lớn nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập `k` viên, tính hiệu nhỏ nhất, lấy max. Số tập là tổ hợp chập `k` của `n`, không khả thi.
+- **Quan sát 1: sắp xếp.** Sau khi sắp xếp, hiệu nhỏ nhất của một tập chính là khoảng cách nhỏ nhất giữa **hai phần tử kề nhau** trong tập đó. Bài toán thành: chọn `k` điểm trên trục số sao cho khoảng cách kề nhau nhỏ nhất là lớn nhất.
+- **Quan sát 2: đổi câu hỏi tối ưu thành câu hỏi có/không.** "Có chọn được `k` viên với mọi khoảng cách kề nhau ≥ `d` không?" dễ trả lời hơn nhiều: chọn viên rẻ nhất, rồi luôn chọn viên **sớm nhất** cách viên vừa chọn ít nhất `d`. Chọn sớm không bao giờ thiệt vì nó để lại nhiều chỗ nhất cho các viên sau.
+- **Quan sát 3: tính đơn điệu.** Nếu làm được với `d` thì làm được với mọi `d` nhỏ hơn. Vậy tìm kiếm nhị phân trên `d` để lấy giá trị lớn nhất còn khả thi.
+- Cận trên: `k` viên chia đoạn `[min, max]` thành `k - 1` khoảng, nên `d ≤ (max - min) / (k - 1)`.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tìm kiếm nhị phân cơ bản: [35. Search Insert Position](#p0035).
+- Tìm kiếm nhị phân trên đáp án (bài "tối đa hóa cực tiểu" hoặc "tối thiểu hóa cực đại").
+- Lập luận tham lam "chọn sớm nhất có thể".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ giá `[13, 5, 1, 8, 21, 2]`, `k = 3`. Sau sắp xếp: `[1, 2, 5, 8, 13, 21]`. Kiểm tra `d = 8`:
+
+```mermaid
+flowchart LR
+    A(["chọn 1"]) -- "2, 5, 8 cách chưa đủ 8" --> B(["chọn 13<br/>(13 - 1 = 12 ≥ 8)"])
+    B -- "21 - 13 = 8 ≥ 8" --> C(["chọn 21"])
+    C --> OK["Đủ 3 viên: d = 8 khả thi"]
+```
+
+Với `d = 9`: chọn 1, rồi 13, nhưng 21 - 13 = 8 < 9 nên chỉ được 2 viên, không khả thi. Đáp án là 8.
+
+Khung tìm kiếm nhị phân trên đáp án:
+
+```mermaid
+flowchart TD
+    I["lo = 0, hi = (max - min) / (k - 1)"] --> L{"lo < hi?"}
+    L -- "Có" --> M["mid = (lo + hi + 1) / 2"]
+    M --> C{"Tham lam chọn được ≥ k viên<br/>với khoảng cách mid?"}
+    C -- "Được" --> U["lo = mid"] --> L
+    C -- "Không" --> D["hi = mid - 1"] --> L
+    L -- "Không" --> R(["Trả về lo"])
+```
+
+Lưu ý làm tròn **lên** khi tính `mid` vì ta gán `lo = mid`; làm tròn xuống sẽ lặp vô hạn khi `hi = lo + 1`.
+
+### Các bước giải
+
+1. Sắp xếp mảng giá.
+2. Đặt `lo = 0`, `hi = (max - min) / (k - 1)`.
+3. Tìm kiếm nhị phân: với `mid`, duyệt mảng đã sắp xếp, đếm số viên chọn được theo tham lam; nếu đạt `k` thì `lo = mid`, ngược lại `hi = mid - 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) để sắp xếp, cộng O(n log R) cho tìm kiếm nhị phân với R là khoảng giá.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tối đa hóa giá trị nhỏ nhất"**: đoán đáp án, kiểm tra bằng tham lam, tìm kiếm nhị phân trên đáp án.
+- Hàm kiểm tra phải **đơn điệu**; hãy tự hỏi "nếu đạt được `d` thì có chắc đạt được `d - 1` không".
+- Cẩn thận làm tròn `mid` cho đúng chiều để vòng lặp luôn thu hẹp.
+
+### Bài nâng cao gợi ý
+
+- [1552. Magnetic Force Between Two Balls](#p1552): gần như cùng bài, đặt bóng vào giỏ để khoảng cách nhỏ nhất lớn nhất.
+- [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn giản.
+- [410. Split Array Largest Sum](#p0410): phiên bản "tối thiểu hóa cực đại" của cùng kỹ thuật.
+- [2528. Maximize the Minimum Powered City](#p2528): cùng khung, nhưng hàm kiểm tra cần thêm mảng hiệu.
+
+### Bài liên quan (cùng tag)
+
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Sorting)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Sorting)
+- [2071. Maximum Number of Tasks You Can Assign](#p2071) (Array, Binary Search, Greedy, Sorting)
+- [2141. Maximum Running Time of N Computers](#p2141) (Array, Binary Search, Greedy, Sorting)
+
+---
+
+## <a id="p2528"></a>2528. Maximize the Minimum Powered City
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy, Queue, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [Lời giải 4 ngôn ngữ](../../hard/2528-maximize-the-minimum-powered-city/)
+
+### Bài toán hỏi gì
+
+Các thành phố nằm trên một hàng, mỗi thành phố có một số trạm điện. Một trạm phục vụ mọi thành phố cách nó không quá `r`; điện năng của một thành phố là số trạm phục vụ nó. Được xây thêm `k` trạm ở bất kỳ đâu. Tìm giá trị lớn nhất có thể của **điện năng thành phố yếu nhất**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt `k` trạm. Số cách khổng lồ, và `k` tới 10^9.
+- **Nhận dạng mẫu:** "tối đa hóa giá trị nhỏ nhất" + kiểm tra tính khả thi đơn điệu (đạt được mức `T` thì đạt được mọi mức thấp hơn) ⇒ **tìm kiếm nhị phân trên đáp án**. Câu hỏi còn lại: với mức `T` cho trước, kiểm tra thế nào trong O(n)?
+- **Tham lam từ trái sang phải:** quét các thành phố theo thứ tự. Khi gặp thành phố `i` còn thiếu `need`, mọi thành phố bên trái đã đủ, nên trạm mới chỉ cần lo cho `i` và các thành phố bên phải. Trong các vị trí phủ được `i` (từ `i - r` tới `i + r`), vị trí **xa nhất bên phải** `i + r` phủ đoạn `[i, i + 2r]`, tức phủ nhiều thành phố phía trước nhất. Đặt chỗ khác không bao giờ tốt hơn.
+- **Cập nhật nhanh:** đặt `need` trạm ở `i + r` làm tăng điện năng cả đoạn `[i, i + 2r]`. Cộng cả đoạn mỗi lần là O(n) và quá chậm; dùng **mảng hiệu**: tăng biến tích lũy `added` ngay, và ghi `-need` tại chỉ số `i + 2r + 1` để trừ đi khi ra khỏi vùng phủ.
+- **Điện năng ban đầu** của mỗi thành phố là tổng một cửa sổ độ dài `2r + 1`: dùng **tổng tiền tố**.
+- **Phạm vi tìm kiếm:** đáp án nằm trong `[min ban đầu, min ban đầu + k]`. Giá trị có thể tới khoảng `10^10`, cần số 64 bit.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án: [2517. Maximum Tastiness of Candy Basket](#p2517).
+- Tổng tiền tố để tính tổng đoạn trong O(1).
+- Mảng hiệu (difference array) để cộng một đoạn trong O(1): [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094).
+
+### Ý tưởng và sơ đồ
+
+Vì sao đặt trạm ở `i + r`:
+
+```mermaid
+flowchart LR
+    L["Các thành phố bên trái i<br/>đã đủ điện"] --- I["Thành phố i<br/>thiếu need"]
+    I --- P["Vị trí i + r<br/>(xa nhất vẫn phủ i)"]
+    P --- C["Phủ đoạn i đến i + 2r<br/>giúp nhiều thành phố phía trước nhất"]
+```
+
+Hàm kiểm tra mức `T`:
+
+```mermaid
+flowchart TD
+    S["i = 0, added = 0, còn lại = k"] --> A["added += extra[i]"]
+    A --> Q{"power[i] + added < T?"}
+    Q -- "Không" --> N["i tăng 1"]
+    Q -- "Có" --> NEED["need = T - power[i] - added"]
+    NEED --> E{"need > còn lại?"}
+    E -- "Có" --> F(["Không khả thi"])
+    E -- "Không" --> PUT["còn lại -= need, added += need<br/>extra[min(n, i + 2r + 1)] -= need"]
+    PUT --> N
+    N --> D{"Hết thành phố?"}
+    D -- "Chưa" --> A
+    D -- "Rồi" --> OK(["Khả thi"])
+```
+
+Ví dụ `stations = [1, 2, 4, 5, 0]`, `r = 1`, `k = 2`: điện năng ban đầu `[3, 7, 11, 9, 5]`. Kiểm tra `T = 5`: thành phố 0 thiếu 2, đặt 2 trạm ở vị trí 1, phủ thành phố 0 đến 2; các thành phố còn lại đã đủ. Khả thi. Kiểm tra `T = 6`: thành phố 0 thiếu 3 > 2 trạm, không khả thi. Đáp án 5.
+
+### Các bước giải
+
+1. Tính tổng tiền tố, rồi `power[i] = prefix[min(n, i + r + 1)] - prefix[max(0, i - r)]`.
+2. `lo = min(power)`, `hi = lo + k`.
+3. Tìm kiếm nhị phân (làm tròn `mid` lên): kiểm tra `mid` bằng tham lam với mảng hiệu như sơ đồ; khả thi thì `lo = mid`, ngược lại `hi = mid - 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log k): mỗi lần kiểm tra O(n), khoảng 31 lần lặp.
+- **Bộ nhớ:** O(n) cho tổng tiền tố, điện năng và mảng hiệu.
+
+### Sau bài này bạn nên biết
+
+- Tổ hợp kinh điển: **tìm kiếm nhị phân trên đáp án + tham lam quét trái sang phải + mảng hiệu**.
+- Trong tham lam quét một chiều, khi phải "vá" vị trí hiện tại, hãy đặt tài nguyên **càng xa về phía trước càng tốt** mà vẫn phủ được vị trí đó.
+- Mảng hiệu cho phép "cộng cả đoạn" trong O(1) khi ta chỉ đọc các giá trị theo thứ tự tăng dần.
+- Dùng 64 bit: tổng điện năng và `k` cộng lại có thể vượt 2^31.
+
+### Bài nâng cao gợi ý
+
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995): tham lam trái sang phải, buộc phải tác động khi gặp vị trí sai, theo dõi bằng mảng hiệu.
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
+- [410. Split Array Largest Sum](#p0410): một bài "tối thiểu hóa cực đại" kinh điển cùng khung.
+
+### Bài liên quan (cùng tag)
+
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Binary Search, Prefix Sum, Queue, Sliding Window)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](03-cua-so-truot.md#p2398) (Array, Binary Search, Prefix Sum, Queue, Sliding Window)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
+
+---
+
+## <a id="p2529"></a>2529. Maximum Count of Positive Integer and Negative Integer
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/) · [Lời giải 4 ngôn ngữ](../../easy/2529-maximum-count-of-positive-integer-and-negative-integer/)
+
+### Bài toán hỏi gì
+
+Cho một mảng **đã sắp xếp tăng dần** có thể chứa số âm, số 0 và số dương. Trả về giá trị lớn hơn giữa số lượng số âm và số lượng số dương (số 0 không thuộc loại nào).
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt cả mảng và đếm, O(n). Hoàn toàn chấp nhận được, nhưng bỏ phí thông tin "đã sắp xếp".
+- **Quan sát:** trong mảng tăng dần, các số âm tạo thành một **tiền tố**, các số dương tạo thành một **hậu tố**, số 0 (nếu có) nằm ở giữa. Chỉ cần tìm hai đường biên.
+- Biên thứ nhất: vị trí đầu tiên có giá trị ≥ 0. Chỉ số này chính là **số lượng số âm**.
+- Biên thứ hai: vị trí đầu tiên có giá trị ≥ 1. Số lượng số dương là `n` trừ chỉ số này.
+- Cả hai đều là bài **lower bound** (tìm vị trí đầu tiên ≥ một giá trị), giải bằng tìm kiếm nhị phân trong O(log n). Với số nguyên, "≥ 1" tương đương "> 0".
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân dạng lower bound: [35. Search Insert Position](#p0035).
+- Tìm biên trái và biên phải của một giá trị: [34. Find First and Last Position of Element in Sorted Array](#p0034).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [-3, -2, -1, 0, 0, 1, 2]`:
+
+```mermaid
+flowchart LR
+    N["Âm: -3, -2, -1<br/>chỉ số 0..2"] --> Z["Không: 0, 0<br/>chỉ số 3..4"]
+    Z --> P["Dương: 1, 2<br/>chỉ số 5..6"]
+    N -.- B1["lower_bound(0) = 3<br/>số âm = 3"]
+    P -.- B2["lower_bound(1) = 5<br/>số dương = 7 - 5 = 2"]
+```
+
+Đáp án `max(3, 2) = 3`.
+
+Vòng lặp lower bound trên nửa khoảng `[lo, hi)`:
+
+```mermaid
+flowchart TD
+    I["lo = 0, hi = n"] --> Q{"lo < hi?"}
+    Q -- "Có" --> M["mid = (lo + hi) / 2"]
+    M --> C{"nums[mid] < target?"}
+    C -- "Có" --> R["lo = mid + 1"] --> Q
+    C -- "Không" --> L["hi = mid"] --> Q
+    Q -- "Không" --> E(["Trả về lo"])
+```
+
+### Các bước giải
+
+1. `neg = lowerBound(0)`: vị trí đầu tiên có giá trị ≥ 0.
+2. `pos = n - lowerBound(1)`.
+3. Trả về `max(neg, pos)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), hai lần tìm kiếm nhị phân.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đếm số phần tử thỏa một điều kiện đơn điệu trong mảng đã sắp xếp = tìm **biên** bằng lower bound.
+- Dùng nửa khoảng `[lo, hi)` với `hi = n` giúp xử lý gọn trường hợp không có phần tử nào thỏa (kết quả là `n`).
+- Với số nguyên, "lớn hơn `x`" chính là "≥ `x + 1`": một lower bound là đủ cho cả hai biên.
+
+### Bài nâng cao gợi ý
+
+- [35. Search Insert Position](#p0035): lower bound cơ bản nhất.
+- [34. Find First and Last Position of Element in Sorted Array](#p0034): tìm cả biên trái và biên phải của một giá trị.
+- [1351. Count Negative Numbers in a Sorted Matrix](#p1351): đếm số âm trong ma trận sắp xếp theo hàng và cột.
+
+### Bài liên quan (cùng tag)
+
+- [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Counting)
+- [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Counting)
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+
+---
+
+## <a id="p2560"></a>2560. House Robber IV
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/house-robber-iv/) · [Lời giải 4 ngôn ngữ](../../medium/2560-house-robber-iv/)
+
+### Bài toán hỏi gì
+
+Trên một dãy nhà, chọn ít nhất `k` căn sao cho không có hai căn kề nhau. "Năng lực" của một cách chọn là giá trị lớn nhất trong các căn được chọn. Tìm năng lực nhỏ nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con không kề nhau có ít nhất `k` phần tử: số lượng bùng nổ theo hàm mũ. Thử DP theo kiểu [198. House Robber](10-quy-hoach-dong.md#p0198) với trạng thái "đã chọn bao nhiêu căn" thì tốn O(n · k), vẫn quá chậm khi cả hai cỡ 10^5.
+- **Dấu hiệu nhận dạng:** đề yêu cầu **cực tiểu hóa một giá trị lớn nhất**. Đây là tín hiệu kinh điển cho **tìm kiếm nhị phân trên đáp án**.
+- **Đổi câu hỏi:** thay vì "năng lực nhỏ nhất là bao nhiêu?", hãy hỏi "với ngưỡng `c`, có chọn được `k` căn không kề nhau, mỗi căn ≤ `c` không?". Nếu ngưỡng `c` làm được thì mọi ngưỡng lớn hơn cũng làm được: câu trả lời đơn điệu (sai, sai, ..., đúng, đúng), nên tìm nhị phân điểm chuyển được.
+- **Kiểm tra bằng tham lam:** duyệt trái sang phải, gặp căn nào ≤ `c` thì lấy ngay và bỏ qua căn kế tiếp. Vì sao đúng? Lấy căn sớm nhất có thể chỉ chặn đúng một căn bên phải; nếu một lời giải tối ưu bắt đầu muộn hơn, ta luôn đổi căn đầu tiên của nó sang căn sớm hơn mà không mất số lượng.
+- Đáp án luôn là một giá trị có trong mảng, nên chỉ cần tìm trong `[min, max]`.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên miền đáp án (dạng "nhỏ nhất thỏa điều kiện").
+- Bài nền về nhà kề nhau: [198. House Robber](10-quy-hoach-dong.md#p0198).
+- Lập luận "đổi chỗ" (exchange argument) để chứng minh tham lam.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 3, 5, 9]`, `k = 2`. Miền tìm kiếm là `[2, 9]`.
+
+```mermaid
+flowchart TD
+    S["lo = 2, hi = 9"] --> M1["mid = 5: lấy 2, bỏ 3, lấy 5<br/>được 2 căn: đạt"]
+    M1 --> S2["hi = 5"]
+    S2 --> M2["mid = 3: lấy 2, bỏ 3<br/>5, 9 vượt ngưỡng: chỉ 1 căn"]
+    M2 --> S3["lo = 4"]
+    S3 --> M3["mid = 4: lấy 2, bỏ 3<br/>chỉ 1 căn: không đạt"]
+    M3 --> S4["lo = 5 = hi"]
+    S4 --> R(["Đáp án 5"])
+```
+
+Hàm kiểm tra tham lam cho một ngưỡng `c`:
+
+```mermaid
+flowchart LR
+    I["Xét căn i"] --> Q{"nums[i] <= c?"}
+    Q -- "Có" --> T["Lấy căn i<br/>bỏ qua căn i + 1"] --> K{"Đủ k căn?"}
+    K -- "Rồi" --> Y(["Ngưỡng c đạt"])
+    K -- "Chưa" --> I
+    Q -- "Không" --> N["Sang căn i + 1"] --> I
+```
+
+Không cần biết **cách chọn** cụ thể, chỉ cần biết **có đạt hay không**: đó là sức mạnh của việc đổi bài toán tối ưu thành bài toán quyết định.
+
+### Các bước giải
+
+1. Đặt `lo = min(nums)`, `hi = max(nums)`.
+2. Khi `lo < hi`: lấy `mid`; nếu tham lam với ngưỡng `mid` chọn được `k` căn thì `hi = mid`, ngược lại `lo = mid + 1`.
+3. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M), M là giá trị lớn nhất: khoảng 30 lần kiểm tra, mỗi lần O(n).
+- **Bộ nhớ:** O(1) bộ nhớ phụ.
+
+### Sau bài này bạn nên biết
+
+- "Cực tiểu hóa giá trị lớn nhất" hoặc "cực đại hóa giá trị nhỏ nhất" gần như luôn gợi ý **tìm nhị phân đáp án**.
+- Khi đã cố định ngưỡng, bài toán thường trở nên dễ tới mức giải được bằng tham lam.
+- Viết đúng khuôn tìm nhị phân "giá trị nhỏ nhất thỏa điều kiện" (`hi = mid` / `lo = mid + 1`) để tránh lặp vô hạn.
+
+### Bài nâng cao gợi ý
+
+- [410. Split Array Largest Sum](#p0410): cực tiểu hóa tổng lớn nhất của các đoạn, cùng khuôn tìm nhị phân + tham lam.
+- [2616. Minimize the Maximum Difference of Pairs](https://leetcode.com/problems/minimize-the-maximum-difference-of-pairs/): rất giống: tìm nhị phân ngưỡng, tham lam ghép cặp kề nhau.
+- [875. Koko Eating Bananas](#p0875): bài nhập môn về tìm nhị phân trên đáp án.
+- [213. House Robber II](10-quy-hoach-dong.md#p0213): biến thể nhà xếp vòng tròn của bài cướp nhà gốc.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Dynamic Programming, Greedy)
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Dynamic Programming, Greedy)
+- [2439. Minimize Maximum of Array](#p2439) (Array, Binary Search, Dynamic Programming, Greedy)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
+- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
+
+---
+
+## <a id="p2563"></a>2563. Count the Number of Fair Pairs
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-fair-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/2563-count-the-number-of-fair-pairs/)
+
+### Bài toán hỏi gì
+
+Đếm số cặp chỉ số `i < j` mà tổng hai phần tử nằm trong đoạn đóng `[lower, upper]`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp: O(n²), quá chậm với `n` cỡ 10^5.
+- **Quan sát 1: được phép sắp xếp.** Điều kiện `i < j` chỉ để mỗi cặp được đếm một lần; tập các cặp phần tử không đổi khi ta xáo trộn mảng. Vậy sắp xếp không làm thay đổi đáp án.
+- **Quan sát 2: tách điều kiện hai phía thành hiệu hai điều kiện một phía.**
+  `số cặp có tổng trong [lower, upper] = số cặp tổng ≤ upper − số cặp tổng ≤ lower − 1`.
+  Đếm "tổng ≤ X" dễ hơn nhiều so với đếm trong một đoạn.
+- **Đếm tổng ≤ X trên mảng đã sắp xếp bằng hai con trỏ:** `i` ở trái, `j` ở phải. Nếu `a[i] + a[j] ≤ X` thì `a[i]` ghép được với **mọi** chỉ số trong `(i, j]` (các phần tử đó không lớn hơn `a[j]`): cộng `j − i` rồi tăng `i`. Ngược lại `a[j]` quá lớn với mọi đối tác còn lại: giảm `j`.
+- Có thể thay hai con trỏ bằng tìm nhị phân cho từng `i` (O(n log n)), nhưng hai con trỏ gọn hơn và chỉ O(n) sau khi sắp xếp.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và lý do vì sao được phép sắp xếp.
+- Hai con trỏ ngược chiều trên mảng đã sắp xếp: [15. 3Sum](02-hai-con-tro.md#p0015), [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167).
+- Kỹ thuật "đếm trong đoạn = hiệu hai lần đếm một phía" (cùng tinh thần với tổng tiền tố).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [0, 1, 7, 4, 4, 5]`, `lower = 3`, `upper = 6`. Sau khi sắp xếp: `a = [0, 1, 4, 4, 5, 7]`.
+
+Lượt quét `atMost(6)`:
+
+```mermaid
+flowchart TD
+    S["i = 0, j = 5: 0 + 7 = 7 > 6<br/>giảm j"] --> A["i = 0, j = 4: 0 + 5 = 5 <= 6<br/>cộng j - i = 4, tăng i"]
+    A --> B["i = 1, j = 4: 1 + 5 = 6 <= 6<br/>cộng 3, tăng i"]
+    B --> C["i = 2, j = 4: 4 + 5 = 9 > 6<br/>giảm j"]
+    C --> D["i = 2, j = 3: 4 + 4 = 8 > 6<br/>giảm j, i = j: dừng"]
+    D --> R(["atMost(6) = 7"])
+```
+
+Ghép hai lần đếm một phía:
+
+```mermaid
+flowchart LR
+    U["atMost(upper = 6) = 7"] --> H["7 - 1 = 6"]
+    L["atMost(lower - 1 = 2) = 1<br/>(chỉ cặp 0 + 1)"] --> H
+    H --> R(["6 cặp công bằng"])
+```
+
+### Các bước giải
+
+1. Sắp xếp bản sao của mảng.
+2. Viết hàm `atMost(X)` bằng hai con trỏ như trên.
+3. Trả về `atMost(upper) - atMost(lower - 1)`.
+
+Tổng hai phần tử có thể tới `2 · 10^9` và số cặp tới khoảng `5 · 10^9`, nên C# dùng `long`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, mỗi lượt quét O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án chỉ phụ thuộc **tập giá trị** chứ không phụ thuộc thứ tự, hãy sắp xếp trước.
+- "Đếm trong đoạn `[L, R]`" = "đếm ≤ R" − "đếm ≤ L − 1": biến điều kiện hai phía thành hai bài một phía dễ hơn.
+- Trong hai con trỏ đếm cặp, cộng cả khối `j − i` một lần thay vì đếm từng cặp.
+- Coi chừng tràn số khi cộng hai số lớn và khi đếm số cặp.
+
+### Bài nâng cao gợi ý
+
+- [2824. Count Pairs Whose Sum is Less than Target](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/): phiên bản một phía, đúng hàm `atMost`.
+- [15. 3Sum](02-hai-con-tro.md#p0015): cố định một phần tử rồi dùng hai con trỏ cho phần còn lại.
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327): đếm tổng đoạn con nằm trong `[lower, upper]`, khó hơn hẳn (merge sort hoặc cây chỉ số).
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p2594"></a>2594. Minimum Time to Repair Cars
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-repair-cars/) · [Lời giải 4 ngôn ngữ](../../medium/2594-minimum-time-to-repair-cars/)
+
+### Bài toán hỏi gì
+
+Mỗi thợ có hạng `r`; sửa `k` chiếc xe tốn `r · k²` phút. Mọi thợ làm song song. Hỏi thời gian ít nhất để cả nhóm sửa xong tổng số xe cho trước.
+
+### Cách nghĩ
+
+- **Hướng trực tiếp:** chia xe cho từng thợ sao cho người lâu nhất xong sớm nhất. Có thể dùng heap phân từng xe cho thợ "rảnh sớm nhất", nhưng số xe tới 10^6 và việc chia phức tạp.
+- **Đảo câu hỏi:** thay vì hỏi "thời gian tối thiểu là bao nhiêu", hãy hỏi "**trong `t` phút, cả nhóm sửa được bao nhiêu xe?**". Câu này rất dễ: thợ hạng `r` sửa được `k` xe khi `r · k² ≤ t`, tức `k = ⌊√(t / r)⌋`. Cộng lại cho mọi thợ.
+- Số xe sửa được **không giảm** khi `t` tăng. Một điều kiện đơn điệu "đủ hay chưa đủ" là dấu hiệu kinh điển của **tìm kiếm nhị phân trên đáp án**.
+- Cận trên: để thợ giỏi nhất (hạng nhỏ nhất) làm một mình, mất `min(r) · cars²`, tới 10^14 nên phải dùng số 64 bit.
+- Cạm bẫy: `sqrt` số thực có thể lệch 1 gần các số chính phương; cần hiệu chỉnh để có căn nguyên chính xác.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án (như [875. Koko Eating Bananas](#p0875)).
+- Căn bậc hai nguyên và phép chia nguyên.
+- Tràn số 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `ranks = [4, 2, 3, 1]`, `cars = 10`. Ở `t = 16`: thợ hạng 4 sửa ⌊√4⌋ = 2, hạng 2 sửa ⌊√8⌋ = 2, hạng 3 sửa ⌊√5⌋ = 2, hạng 1 sửa ⌊√16⌋ = 4, tổng 10, vừa đủ. Ở `t = 15`: 1 + 2 + 2 + 3 = 8, chưa đủ. Vậy đáp án là 16.
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = min(rank) · cars²"] --> Q{"lo < hi?"}
+    Q -- "Không" --> R(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi) / 2<br/>đếm = tổng ⌊√(mid / r)⌋"]
+    M --> C{"đếm ≥ cars?"}
+    C -- "Có" --> H["hi = mid"] --> Q
+    C -- "Không" --> L["lo = mid + 1"] --> Q
+```
+
+```mermaid
+flowchart LR
+    T15["t = 15<br/>1 + 2 + 2 + 3 = 8 xe<br/>chưa đủ"] --> T16["t = 16<br/>2 + 2 + 2 + 4 = 10 xe<br/>đủ"]
+    T16 --> A(["Ranh giới: 16"])
+```
+
+### Các bước giải
+
+1. Đặt `lo = 1`, `hi = min(ranks) · cars²`.
+2. Trong khi `lo < hi`: lấy `mid`, tính tổng `isqrt(mid / r)` trên mọi thợ.
+3. Nếu tổng ≥ `cars` thì `hi = mid`, ngược lại `lo = mid + 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · log(min(rank) · cars²)), khoảng 47 vòng nhị phân, mỗi vòng duyệt n thợ.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi "tính đáp án" khó nhưng "kiểm tra một đáp án" dễ và đơn điệu, hãy **tìm kiếm nhị phân trên đáp án**.
+- Chọn cận trên bằng một phương án khả thi đơn giản (một thợ giỏi nhất làm hết).
+- Căn nguyên: dùng `isqrt` (Python) hoặc hiệu chỉnh `k` sau `Math.sqrt` để tránh lệch do số thực.
+- Gom các thợ cùng hạng (hạng ≤ 100) có thể tăng tốc thêm, nhưng không bắt buộc.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): nhị phân trên tốc độ ăn với điều kiện đơn điệu.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): nhị phân trên tải trọng, kiểm tra bằng tham lam.
+- [2187. Minimum Time to Complete Trips](#p2187): gần như cùng khuôn: trong `t` đơn vị thời gian, mỗi xe buýt chạy được bao nhiêu chuyến.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)

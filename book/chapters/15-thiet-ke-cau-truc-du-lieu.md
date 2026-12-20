@@ -94,6 +94,8 @@ flowchart TD
 | 2353 | [Design a Food Rating System](#p2353) | Trung bình | Per-cuisine max-heaps with lazy deletion |
 | 2408 | [Design SQL](#p2408) | Trung bình | Hash map of tables, each an ordered map from row id to row |
 | 2424 | [Longest Uploaded Prefix](#p2424) | Trung bình | Boolean array with a pointer that only moves forward |
+| 2502 | [Design Memory Allocator](#p2502) | Trung bình | Owner array with a leftmost free-run scan |
+| 2526 | [Find Consecutive Integers from a Data Stream](#p2526) | Trung bình | Running streak counter |
 
 ---
 
@@ -2147,10 +2149,10 @@ flowchart TD
 
 - [1670. Design Front Middle Back Queue](#p1670) (Data Stream, Design, Queue)
 - [1825. Finding MK Average](#p1825) (Data Stream, Design, Queue)
+- [2526. Find Consecutive Integers from a Data Stream](#p2526) (Data Stream, Design, Queue)
 - [225. Implement Stack using Queues](#p0225) (Design, Queue)
 - [232. Implement Queue using Stacks](#p0232) (Design, Queue)
 - [295. Find Median from Data Stream](#p0295) (Data Stream, Design)
-- [341. Flatten Nested List Iterator](#p0341) (Design, Queue)
 
 ---
 
@@ -3266,7 +3268,7 @@ flowchart TD
 - [2043. Simple Bank System](#p2043) (Design, Simulation)
 - [2069. Walking Robot Simulation II](#p2069) (Design, Simulation)
 - [2296. Design a Text Editor](#p2296) (Design, Simulation)
-- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation)
+- [2502. Design Memory Allocator](#p2502) (Design, Simulation)
 
 ---
 
@@ -4160,11 +4162,11 @@ Thêm một bản sao `(11,2)` nữa thì `cnt[11][2] = 2` và kết quả thàn
 ### Bài liên quan (cùng tag)
 
 - [1656. Design an Ordered Stream](#p1656) (Array, Data Stream, Design, Hash Table)
+- [2526. Find Consecutive Integers from a Data Stream](#p2526) (Counting, Data Stream, Design, Hash Table)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table)
-- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
 
 ---
 
@@ -4327,12 +4329,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2502. Design Memory Allocator](#p2502) (Array, Design, Hash Table, Simulation)
 - [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
 - [705. Design HashSet](#p0705) (Array, Design, Hash Table)
 - [706. Design HashMap](#p0706) (Array, Design, Hash Table)
 - [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
-- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874) (Array, Hash Table, Simulation)
 
 ---
 
@@ -4420,9 +4422,9 @@ Ví dụ trên lưới `6 x 3`: đi 2, rồi 2 thì offset 4, vị trí `(4, 0)`
 - [1603. Design Parking System](#p1603) (Design, Simulation)
 - [2043. Simple Bank System](#p2043) (Design, Simulation)
 - [2296. Design a Text Editor](#p2296) (Design, Simulation)
+- [2502. Design Memory Allocator](#p2502) (Design, Simulation)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Simulation)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Simulation)
 
 ---
 
@@ -5092,3 +5094,169 @@ stateDiagram-v2
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Binary Indexed Tree, Binary Search, Ordered Set, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Binary Indexed Tree, Binary Search, Ordered Set, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Binary Search, Design, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p2502"></a>2502. Design Memory Allocator
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/design-memory-allocator/) · [Lời giải 4 ngôn ngữ](../../medium/2502-design-memory-allocator/)
+
+### Bài toán hỏi gì
+
+Mô phỏng một dãy `n` ô nhớ. Thao tác `allocate(size, mID)` phải cấp đoạn `size` ô trống liên tiếp **nằm bên trái nhất** cho mã `mID` và trả về vị trí bắt đầu (hoặc -1 nếu không có chỗ). Thao tác `freeMemory(mID)` giải phóng **mọi** ô đang thuộc mã đó (có thể nằm ở nhiều khối khác nhau) và trả về số ô đã giải phóng.
+
+### Cách nghĩ
+
+- **Đọc giới hạn trước khi thiết kế:** bộ nhớ tối đa 1000 ô, tối đa 1000 lời gọi. Một lần quét toàn bộ mảng tốn 1000 bước, nhân 1000 lời gọi là 10⁶ bước: quá nhỏ để phải dùng cây phân đoạn hay danh sách khối trống. Bài "thiết kế" này thực chất là bài **mô phỏng cho đúng**.
+- **Chọn cách biểu diễn:** lưu từng khối `(start, size, mID)` nghe có vẻ "chuyên nghiệp", nhưng một mã có thể được cấp nhiều lần, và khi giải phóng phải gom hết. Cách đơn giản hơn: mảng `mem` mà `mem[i]` là mã đang giữ ô `i` (0 nếu trống). Khi đó "giải phóng mọi ô của `mID`" chỉ là một vòng lặp xóa nhãn.
+- **Tìm đoạn trống trái nhất:** đi từ trái sang phải, đếm độ dài **chuỗi ô trống hiện tại** (`run`). Gặp ô bận thì `run` về 0. Khoảnh khắc đầu tiên `run == size`, đoạn kết thúc tại đây chính là đoạn trái nhất vừa khít: mọi đoạn bắt đầu sớm hơn đều đã bị một ô bận cắt ngang.
+- Kỹ thuật "đếm chuỗi liên tiếp, gặp phần tử xấu thì reset" xuất hiện rất nhiều, ví dụ ở [2526. Find Consecutive Integers from a Data Stream](#p2526).
+
+### Kiến thức cần có trước
+
+- Mảng và duyệt tuần tự.
+- Mẫu đếm độ dài chuỗi liên tiếp thỏa điều kiện (như [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485)).
+- Cách viết một lớp có trạng thái (bài thiết kế), ví dụ [146. LRU Cache](#p0146).
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý của `allocate`:
+
+```mermaid
+flowchart TD
+    S["run = 0, i = 0"] --> Q{"mem[i] == 0?"}
+    Q -- "Có" --> INC["run = run + 1"]
+    Q -- "Không" --> RST["run = 0"]
+    INC --> F{"run == size?"}
+    F -- "Có" --> FILL["Gán mID cho mem[i-size+1 .. i]"] --> RET(["Trả về i - size + 1"])
+    F -- "Không" --> NX["i = i + 1"]
+    RST --> NX
+    NX --> E{"i < n?"}
+    E -- "Có" --> Q
+    E -- "Không" --> NO(["Trả về -1"])
+```
+
+Một vết chạy với `n = 10` (dấu `.` là ô trống, chữ số là mã):
+
+```mermaid
+flowchart LR
+    A["allocate 1,1 / 1,2 / 1,3<br/>123......."] --> B["freeMemory(2) trả 1<br/>1.3......."]
+    B --> C["allocate(3, 4) trả 3<br/>1.3444...."]
+    C --> D["allocate(1,1) trả 1<br/>allocate(1,1) trả 6<br/>1134441..."]
+    D --> E2["freeMemory(1) trả 3<br/>..3444...."]
+```
+
+Chú ý bước `allocate(1, 1)` thứ hai: ô 1 vừa bị chiếm nên chuỗi trống đầu tiên đủ dài là ô 6. Và `freeMemory(1)` gom đủ cả ba ô 0, 1, 6 dù chúng thuộc ba lần cấp khác nhau, nhờ cách gắn nhãn theo từng ô.
+
+### Các bước giải
+
+1. Khởi tạo `mem` gồm `n` số 0.
+2. `allocate(size, mID)`: duyệt `i`, cập nhật `run` (tăng nếu ô trống, về 0 nếu bận). Khi `run == size`, gán `mID` cho đoạn `[i - size + 1, i]` và trả về điểm đầu. Hết vòng lặp thì trả về -1.
+3. `freeMemory(mID)`: duyệt mảng, ô nào bằng `mID` thì đặt về 0 và đếm. Trả về số đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) mỗi lời gọi, vì mỗi thao tác chỉ quét mảng một hoặc hai lần.
+- **Bộ nhớ:** O(n) cho mảng nhãn.
+
+### Sau bài này bạn nên biết
+
+- Đọc giới hạn để quyết định độ phức tạp cần thiết: đôi khi mô phỏng thẳng là lời giải tốt nhất, viết cấu trúc phức tạp chỉ thêm lỗi.
+- Gắn nhãn chủ sở hữu cho từng phần tử giúp thao tác "xóa tất cả của X" trở nên tầm thường, kể cả khi X sở hữu nhiều mảnh rời rạc.
+- Mẫu "đếm chuỗi liên tiếp với reset" cho phép tìm đoạn trái nhất trong một lượt.
+- Bẫy thường gặp: tính sai điểm bắt đầu (`i - size + 1`, không phải `i - size`), hoặc chỉ giải phóng khối đầu tiên của một mã.
+- Nếu giới hạn lớn hơn nhiều (10⁹ ô), cần cấu trúc quản lý khoảng như cây phân đoạn lưu "đoạn trống dài nhất", hoặc tập các khoảng trống có thứ tự.
+
+### Bài nâng cao gợi ý
+
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729): quản lý các khoảng đã đặt và kiểm tra chồng lấn.
+- [715. Range Module](12-ma-tran-khoang-mo-phong.md#p0715): thêm, xóa và truy vấn các khoảng; phiên bản "quy mô lớn" của việc theo dõi ô bận.
+- [2276. Count Integers in Intervals](12-ma-tran-khoang-mo-phong.md#p2276): gộp khoảng động và đếm số điểm được phủ.
+- [146. LRU Cache](#p0146): một bài thiết kế kinh điển khác, nơi việc chọn cấu trúc dữ liệu quyết định tất cả.
+
+### Bài liên quan (cùng tag)
+
+- [2043. Simple Bank System](#p2043) (Array, Design, Hash Table, Simulation)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
+- [705. Design HashSet](#p0705) (Array, Design, Hash Table)
+- [706. Design HashMap](#p0706) (Array, Design, Hash Table)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
+
+---
+
+## <a id="p2526"></a>2526. Find Consecutive Integers from a Data Stream
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Queue, Counting, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/find-consecutive-integers-from-a-data-stream/) · [Lời giải 4 ngôn ngữ](../../medium/2526-find-consecutive-integers-from-a-data-stream/)
+
+### Bài toán hỏi gì
+
+Các số nguyên đến lần lượt theo một luồng. Sau mỗi số, cho biết `k` số **gần nhất** (nếu đã có đủ `k` số) có cùng bằng một giá trị cố định `value` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ một hàng đợi chứa `k` số gần nhất, mỗi lần nhận số mới thì đẩy vào, bỏ số cũ ra, rồi kiểm tra cả hàng đợi. Mỗi lần kiểm tra tốn O(k), với `k` tới 10⁵ và 10⁵ lời gọi thì quá chậm.
+- **Cải tiến nửa vời:** vẫn giữ hàng đợi nhưng đếm số phần tử bằng `value` trong cửa sổ, tăng khi vào, giảm khi ra. Đã O(1) mỗi lời gọi nhưng vẫn tốn O(k) bộ nhớ.
+- **Câu hỏi mấu chốt:** "`k` số cuối cùng đều bằng `value`" có nghĩa là gì nếu nhìn từ cuối luồng ngược lại? Là **chuỗi `value` liên tiếp kết thúc tại số mới nhất dài ít nhất `k`**. Ta không cần nhớ các số, chỉ cần nhớ độ dài chuỗi đó.
+- Số mới bằng `value` thì chuỗi dài thêm 1; khác `value` thì chuỗi gãy, về 0. Trường hợp "chưa đủ `k` số" tự động đúng vì chuỗi không thể dài hơn số phần tử đã đến.
+
+### Kiến thức cần có trước
+
+- Cách viết một lớp có trạng thái giữa các lời gọi (bài thiết kế, luồng dữ liệu).
+- Mẫu đếm chuỗi liên tiếp như [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485).
+
+### Ý tưởng và sơ đồ
+
+Trạng thái duy nhất là `run`, chuyển đổi theo số vừa đến:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Dem
+    Dem --> Dem: num == value / run = run + 1
+    Dem --> Dem: num != value / run = 0
+    note right of Dem
+        Trả về run >= k sau mỗi số
+    end note
+```
+
+Vết chạy với `value = 4`, `k = 3`, luồng `4, 4, 4, 3`:
+
+```mermaid
+flowchart LR
+    A["nhận 4<br/>run = 1<br/>false"] --> B["nhận 4<br/>run = 2<br/>false"]
+    B --> C["nhận 4<br/>run = 3<br/>true"]
+    C --> D["nhận 3<br/>run = 0<br/>false"]
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo lưu `value`, `k` và đặt `run = 0`.
+2. `consec(num)`: nếu `num == value` thì `run += 1`, ngược lại `run = 0`.
+3. Trả về `run >= k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) mỗi lời gọi.
+- **Bộ nhớ:** O(1), không lưu lại số nào của luồng.
+
+### Sau bài này bạn nên biết
+
+- Khi câu hỏi về "cửa sổ gần nhất" chỉ cần biết **mọi phần tử đều thỏa** một điều kiện, hãy đổi sang "chuỗi thỏa điều kiện dài bao nhiêu"; cửa sổ biến mất, chỉ còn một bộ đếm.
+- Với bài luồng dữ liệu, luôn tự hỏi: trạng thái **tối thiểu** cần nhớ là gì?
+- Dùng `>= k` chứ không phải `== k`: khi chuỗi dài hơn `k`, `k` số cuối vẫn đều bằng `value`.
+- Thẻ "Queue" của bài gợi ý cách làm hàng đợi; đó là lời giải đúng nhưng không cần thiết. Tag chỉ là gợi ý, không phải yêu cầu.
+
+### Bài nâng cao gợi ý
+
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): chuỗi liên tiếp được phép "sửa" tối đa `k` phần tử, cần cửa sổ trượt thật sự.
+- [703. Kth Largest Element in a Stream](#p0703): một bài luồng dữ liệu khác, trạng thái tối thiểu là một heap kích thước `k`.
+- [2502. Design Memory Allocator](#p2502): dùng lại đúng mẫu đếm chuỗi có reset để tìm đoạn ô trống.
+
+### Bài liên quan (cùng tag)
+
+- [2013. Detect Squares](#p2013) (Counting, Data Stream, Design, Hash Table)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table)
+- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, Queue)
+- [933. Number of Recent Calls](#p0933) (Data Stream, Design, Queue)
+- [1656. Design an Ordered Stream](#p1656) (Data Stream, Design, Hash Table)
+- [1670. Design Front Middle Back Queue](#p1670) (Data Stream, Design, Queue)

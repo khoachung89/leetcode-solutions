@@ -214,6 +214,11 @@ flowchart TD
 | 2468 | [Split Message Based on Limit](#p2468) | Khó | Enumerate the part count with a running digit total, then cut greedily |
 | 2490 | [Circular Sentence](#p2490) | Dễ | Check characters around each space |
 | 2496 | [Maximum Value of a String in an Array](#p2496) | Dễ | Direct evaluation |
+| 2515 | [Shortest Distance to Target String in a Circular Array](#p2515) | Dễ | Linear scan with circular distance min(d, n - d) |
+| 2522 | [Partition String Into Substrings With Values at Most K](#p2522) | Trung bình | Greedy: extend each piece as long as it stays <= k |
+| 2564 | [Substring XOR Queries](#p2564) | Trung bình | XOR inversion plus a table of short substrings |
+| 2573 | [Find the String with LCP](#p2573) | Khó | Greedy letter assignment, then DP verification of the LCP table |
+| 2586 | [Count the Number of Vowel Strings in Range](#p2586) | Dễ | Linear scan checking first and last character |
 
 ---
 
@@ -4578,7 +4583,7 @@ flowchart TD
 - [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Greedy, String)
 - [1946. Largest Number After Mutating Substring](#p1946) (Array, Greedy, String)
 - [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Array, Greedy, String)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [2573. Find the String with LCP](#p2573) (Array, Greedy, String)
 
 ---
 
@@ -10069,7 +10074,7 @@ Nếu dừng ngay khi gặp `change[d] == d`, ta chỉ được `"22321"`, nhỏ
 - [955. Delete Columns to Make Sorted II](#p0955) (Array, Greedy, String)
 - [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Greedy, String)
 - [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Array, Greedy, String)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [2573. Find the String with LCP](#p2573) (Array, Greedy, String)
 
 ---
 
@@ -13750,10 +13755,10 @@ flowchart TD
 
 - [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Bit Manipulation, Counting, Hash Table, String)
 - [1684. Count the Number of Consistent Strings](01-mang-va-bang-bam.md#p1684) (Bit Manipulation, Counting, Hash Table, String)
+- [2506. Count Pairs Of Similar Strings](01-mang-va-bang-bam.md#p2506) (Bit Manipulation, Counting, Hash Table, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
 - [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
 - [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
-- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, String)
 
 ---
 
@@ -14402,7 +14407,7 @@ Với mẫu thứ hai, "short message" (13 ký tự) và `limit = 15`: `k = 1` c
 ### Bài nâng cao gợi ý
 
 - [68. Text Justification](#p0068): căn đều văn bản, một bài cắt chuỗi theo độ dài dòng với nhiều trường hợp biên.
-- [2522. Partition String Into Substrings With Values at Most K](https://leetcode.com/problems/partition-string-into-substrings-with-values-at-most-k/): chia chuỗi thành ít đoạn nhất dưới một ràng buộc, giải bằng tham lam.
+- [2522. Partition String Into Substrings With Values at Most K](#p2522): chia chuỗi thành ít đoạn nhất dưới một ràng buộc, giải bằng tham lam.
 
 ### Bài liên quan (cùng tag)
 
@@ -14555,3 +14560,403 @@ flowchart TD
 - [79. Word Search](09-quay-lui.md#p0079) (Array, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p2515"></a>2515. Shortest Distance to Target String in a Circular Array
+
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-distance-to-target-string-in-a-circular-array/) · [Lời giải 4 ngôn ngữ](../../easy/2515-shortest-distance-to-target-string-in-a-circular-array/)
+
+### Bài toán hỏi gì
+
+Các từ được xếp thành một **vòng tròn**: sau từ cuối là từ đầu. Đứng ở một chỉ số cho trước, mỗi bước sang trái hoặc phải một ô; tìm số bước ít nhất để tới một từ bằng `target`, hoặc `-1` nếu `target` không có trong mảng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đi từng bước sang hai phía cho tới khi gặp `target`, hoặc chạy BFS trên vòng. Đúng, nhưng phải cẩn thận với chỉ số vòng.
+- **Câu hỏi đúng:** khoảng cách giữa hai vị trí `i` và `j` trên một vòng tròn kích thước `n` là bao nhiêu? Chỉ có **hai đường**: đi thẳng `d = |i - j|` bước, hoặc đi vòng qua đầu/cuối `n - d` bước. Vậy khoảng cách là `min(d, n - d)`.
+- Có công thức đóng cho khoảng cách, bài toán chỉ còn: duyệt mọi vị trí chứa `target`, lấy khoảng cách nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Mảng vòng: chỉ số tiếp theo `(i + 1) % n`, trước đó `(i - 1 + n) % n`.
+- Khoảng cách trên vòng tròn: `min(d, n - d)`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `words = ["hello", "i", "am", "leetcode", "hello"]`, `target = "hello"`, bắt đầu ở chỉ số 1, `n = 5`:
+
+```mermaid
+flowchart LR
+    S["Bắt đầu: chỉ số 1"] --> A["target ở chỉ số 0<br/>d = 1, n - d = 4<br/>khoảng cách 1"]
+    S --> B["target ở chỉ số 4<br/>d = 3, n - d = 2<br/>khoảng cách 2"]
+    A --> R(["Đáp án = min(1, 2) = 1"])
+    B --> R
+```
+
+Hai đường đi giữa chỉ số 1 và chỉ số 4 trên vòng:
+
+```mermaid
+flowchart LR
+    I1["1"] -- "đi thẳng" --> I2["2"] --> I3["3"] --> I4["4"]
+    I1 -- "đi vòng" --> I0["0"] --> I4
+```
+
+### Các bước giải
+
+1. Đặt `best = -1`.
+2. Với mỗi chỉ số `i` có `words[i] == target`: tính `d = |i - startIndex|` và `min(d, n - d)`; cập nhật `best` nếu nhỏ hơn (hoặc `best` còn là `-1`).
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · L), với `L` là độ dài tối đa khi so sánh chuỗi.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trên vòng tròn, khoảng cách giữa hai điểm luôn là `min(d, n - d)`: thay mô phỏng bằng công thức.
+- Một mẹo khác cho mảng vòng là "nhân đôi mảng" hoặc dùng chỉ số `% n`, hữu ích khi cần duyệt chứ không chỉ đo khoảng cách.
+- Nhớ trường hợp `target` nằm ngay ở `startIndex` (đáp án 0) và trường hợp không có `target` (đáp án `-1`).
+
+### Bài nâng cao gợi ý
+
+- [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821): khoảng cách tới ký tự gần nhất cho mọi vị trí, duyệt hai chiều.
+- [1848. Minimum Distance to the Target Element](01-mang-va-bang-bam.md#p1848): cùng bài nhưng trên mảng thẳng.
+- [503. Next Greater Element II](07-ngan-xep.md#p0503): xử lý mảng vòng bằng cách duyệt hai vòng với chỉ số `% n`.
+- [2516. Take K of Each Character From Left and Right](03-cua-so-truot.md#p2516): lấy từ hai đầu mảng, tư duy "vòng" qua cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p2522"></a>2522. Partition String Into Substrings With Values at Most K
+
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-string-into-substrings-with-values-at-most-k/) · [Lời giải 4 ngôn ngữ](../../medium/2522-partition-string-into-substrings-with-values-at-most-k/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ số từ `1` đến `9` và số `k`. Cắt chuỗi thành các đoạn liên tiếp sao cho giá trị số của mỗi đoạn không vượt quá `k`. Tìm số đoạn ít nhất, hoặc `-1` nếu không cắt được.
+
+### Cách nghĩ
+
+- **Khi nào không cắt được?** Mỗi đoạn có ít nhất một chữ số, nên nếu có chữ số nào lớn hơn `k` thì vô vọng. Ngược lại, cắt mỗi chữ số thành một đoạn luôn hợp lệ.
+- **Quy hoạch động:** `dp[i]` = số đoạn ít nhất cho tiền tố dài `i`, thử mọi đoạn cuối. Vì `k ≤ 10^9` nên đoạn dài tối đa 10 chữ số, DP chạy O(10n). Đúng, nhưng có cách gọn hơn.
+- **Quan sát then chốt: tham lam.** Kéo dài đoạn hiện tại hết mức có thể (chừng nào còn ≤ `k`), chỉ cắt khi bắt buộc.
+- **Vì sao tham lam đúng?** Gọi `f(i)` là số đoạn ít nhất cho hậu tố bắt đầu tại `i`. Bỏ bớt chữ số đầu của một đoạn chỉ làm giá trị nhỏ đi (không có chữ số 0), nên mọi cách cắt hậu tố dài vẫn cho ra cách cắt hợp lệ cho hậu tố ngắn hơn: `f` không tăng khi `i` tăng. Vậy đoạn đầu càng dài thì phần còn lại càng ngắn và càng dễ.
+- **Tràn số:** giá trị đoạn luôn ≤ `k ≤ 10^9`, nhưng phép thử `cur × 10 + d` có thể tới khoảng `10^10`: phải dùng số 64 bit (`long` trong C#).
+
+### Kiến thức cần có trước
+
+- Xây dựng số từ chuỗi chữ số: `cur = cur × 10 + d`.
+- Lập luận tham lam bằng tính đơn điệu của hàm chi phí.
+- Quy hoạch động chia chuỗi như [91. Decode Ways](10-quy-hoach-dong.md#p0091) (cách giải thay thế).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "165462"`, `k = 60`:
+
+```mermaid
+flowchart LR
+    A["1 → 16<br/>165 > 60: cắt"] --> B["5 → 54<br/>546 > 60: cắt"]
+    B --> C["6<br/>62 > 60: cắt"]
+    C --> D["2"]
+    D --> R(["4 đoạn: 16, 54, 6, 2"])
+```
+
+Quyết định tại mỗi chữ số:
+
+```mermaid
+flowchart TD
+    X["Đọc chữ số d"] --> Q1{"d > k?"}
+    Q1 -- "Có" --> F(["Trả về -1"])
+    Q1 -- "Không" --> Q2{"cur × 10 + d > k?"}
+    Q2 -- "Có" --> NEW["Mở đoạn mới: parts tăng 1, cur = d"]
+    Q2 -- "Không" --> EXT["Nối vào đoạn: cur = cur × 10 + d"]
+    NEW --> X
+    EXT --> X
+```
+
+### Các bước giải
+
+1. Đặt `parts = 1`, `cur = 0` (kiểu 64 bit).
+2. Với mỗi chữ số `d`: nếu `d > k` trả về `-1`.
+3. Nếu `cur × 10 + d > k` thì tăng `parts` và đặt `cur = d`; ngược lại `cur = cur × 10 + d`.
+4. Trả về `parts`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi cắt chuỗi với ràng buộc "mỗi phần không vượt ngưỡng" và ràng buộc đó **đóng dưới phép bỏ bớt**, tham lam "kéo dài tối đa" thường tối ưu.
+- Kiểm tra tràn số ở **phép thử**, không chỉ ở giá trị đã chấp nhận.
+- Nếu chuỗi có chữ số 0, lập luận vẫn đúng (bỏ chữ số đầu vẫn không làm giá trị tăng), nhưng hãy tự kiểm chứng lại.
+
+### Bài nâng cao gợi ý
+
+- [91. Decode Ways](10-quy-hoach-dong.md#p0091): chia chuỗi chữ số thành các đoạn hợp lệ, nhưng đếm số cách bằng quy hoạch động.
+- [1416. Restore The Array](10-quy-hoach-dong.md#p1416): đếm số cách chia chuỗi thành các số trong `[1, k]`, cần DP thay vì tham lam.
+- [2311. Longest Binary Subsequence Less Than or Equal to K](10-quy-hoach-dong.md#p2311): tham lam với ràng buộc giá trị ≤ `k` trên chuỗi nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
+- [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Dynamic Programming, Greedy, String)
+- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Dynamic Programming, Greedy, String)
+- [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Dynamic Programming, Greedy, String)
+- [2086. Minimum Number of Food Buckets to Feed the Hamsters](11-tham-lam.md#p2086) (Dynamic Programming, Greedy, String)
+- [2311. Longest Binary Subsequence Less Than or Equal to K](10-quy-hoach-dong.md#p2311) (Dynamic Programming, Greedy, String)
+
+---
+
+## <a id="p2564"></a>2564. Substring XOR Queries
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/substring-xor-queries/) · [Lời giải 4 ngôn ngữ](../../medium/2564-substring-xor-queries/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi nhị phân và nhiều truy vấn `[first, second]`. Với mỗi truy vấn, tìm chuỗi con **ngắn nhất** (nếu bằng nhau thì lấy cái bắt đầu sớm nhất) có giá trị nhị phân `v` thỏa `v XOR first = second`; trả về hai đầu mút của nó, hoặc `[-1, -1]` nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn duyệt mọi chuỗi con: O(n²) mỗi truy vấn, không khả thi.
+- **Quan sát 1: XOR tự đảo ngược.** `v XOR first = second` tương đương `v = first XOR second`. Vậy mỗi truy vấn chỉ là: "chuỗi con ngắn nhất có giá trị đúng bằng `t` nằm ở đâu?". Phần "XOR" của đề chỉ là lớp vỏ.
+- **Quan sát 2: chuỗi con cần xét rất ngắn.** Giá trị truy vấn nhỏ hơn `2^30`, nên chuỗi con khớp (không có số 0 đứng đầu) dài tối đa 30 ký tự.
+- **Quan sát 3: số 0 đứng đầu không bao giờ giúp ngắn hơn.** Bỏ chữ 0 đầu được chuỗi ngắn hơn có cùng giá trị. Ngoại lệ duy nhất là chuỗi `"0"` biểu diễn giá trị 0.
+- Từ đó: với mỗi vị trí bắt đầu, sinh tối đa 30 chuỗi con và ghi vào bảng băm `giá trị → vị trí tốt nhất`. Tổng cộng chỉ khoảng `30n` mục, sau đó trả lời mỗi truy vấn trong O(1).
+
+### Kiến thức cần có trước
+
+- Tính chất của XOR: `a XOR b XOR b = a`.
+- Đọc giá trị nhị phân dần từng bit: `val = val · 2 + bit`.
+- Bảng băm để tra cứu, ý tưởng "phần bù" như [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "101101"`, truy vấn `[0, 5]` và `[1, 2]`:
+
+```mermaid
+flowchart LR
+    Q1["[0, 5]: t = 0 XOR 5 = 5"] --> L1["Tra bảng: 5 là '101'<br/>ngắn nhất tại [0, 2]"]
+    Q2["[1, 2]: t = 1 XOR 2 = 3"] --> L2["Tra bảng: 3 là '11'<br/>ngắn nhất tại [2, 3]"]
+```
+
+Cách dựng bảng từ mỗi vị trí bắt đầu `i`:
+
+```mermaid
+flowchart TD
+    I["Vị trí bắt đầu i"] --> Z{"s[i] = '0'?"}
+    Z -- "Có" --> Z0["Ghi giá trị 0 tại [i, i]<br/>nếu chưa có, rồi sang i + 1"]
+    Z -- "Không" --> E["Kéo dài j = i .. i + 29<br/>val = val · 2 + s[j]"]
+    E --> C{"val chưa có<br/>hoặc chuỗi cũ dài hơn?"}
+    C -- "Đúng" --> W["Ghi best[val] = [i, j]"]
+    C -- "Sai" --> K["Giữ chuỗi cũ<br/>(ngắn hơn hoặc sớm hơn)"]
+```
+
+Vì duyệt `i` từ trái sang phải và chỉ ghi đè khi **ngắn hơn hẳn**, khi hai chuỗi dài bằng nhau ta tự động giữ chuỗi bắt đầu sớm hơn.
+
+### Các bước giải
+
+1. Với mỗi `i`: nếu `s[i] = '0'` thì ghi giá trị 0 ở `[i, i]` (chỉ lần đầu) và bỏ qua.
+2. Ngược lại kéo dài `j` từ `i` đến tối đa `i + 29`, cập nhật `val`, và ghi `[i, j]` nếu giá trị mới hoặc chuỗi đang lưu dài hơn.
+3. Với mỗi truy vấn, tra `first XOR second` trong bảng; không có thì trả `[-1, -1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(30 · n + q).
+- **Bộ nhớ:** O(30 · n) cho bảng băm trong trường hợp xấu nhất.
+
+### Sau bài này bạn nên biết
+
+- Phương trình với XOR thường "giải" được ngay: chuyển vế bằng cách XOR hai vế.
+- Ràng buộc nhỏ (giá trị < `2^30`) là gợi ý: số trường hợp cần xét bị chặn bởi hằng số 30.
+- Tiền xử lý toàn bộ đáp án có thể có, sau đó trả lời truy vấn bằng tra bảng.
+- Cẩn thận quy tắc chọn khi hòa (ngắn nhất, rồi trái nhất) và trường hợp đặc biệt của số 0.
+
+### Bài nâng cao gợi ý
+
+- [1310. XOR Queries of a Subarray](18-mang-cong-don-va-cay-fenwick.md#p1310): truy vấn XOR trên đoạn con bằng tiền tố XOR.
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442): khai thác tính chất `a XOR a = 0`.
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001): cùng tinh thần "tính giá trị cần tìm rồi tra bảng băm".
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Bit Manipulation, Hash Table, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Bit Manipulation, Hash Table, String)
+- [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, String)
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Array, Bit Manipulation, Hash Table, String)
+- [1684. Count the Number of Consistent Strings](01-mang-va-bang-bam.md#p1684) (Array, Bit Manipulation, Hash Table, String)
+- [2135. Count Words Obtained After Adding a Letter](05-toan-va-bit.md#p2135) (Array, Bit Manipulation, Hash Table, String)
+
+---
+
+## <a id="p2573"></a>2573. Find the String with LCP
+
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Greedy, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-string-with-lcp/) · [Lời giải 4 ngôn ngữ](../../hard/2573-find-the-string-with-lcp/)
+
+### Bài toán hỏi gì
+
+Cho ma trận `n x n` được cho là bảng **tiền tố chung dài nhất** (LCP) giữa mọi cặp hậu tố của một chuỗi chữ thường độ dài `n`: ô `lcp[i][j]` là độ dài phần đầu chung của hậu tố bắt đầu tại `i` và hậu tố bắt đầu tại `j`. Hãy dựng chuỗi nhỏ nhất theo thứ tự từ điển có đúng bảng này, hoặc trả về chuỗi rỗng nếu không tồn tại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chuỗi là bất khả thi (26ⁿ). Cần rút ra thông tin trực tiếp từ bảng.
+- **Quan sát 1, bảng nói gì về từng cặp ký tự?** `lcp[i][j] > 0` nghĩa là hai hậu tố có ít nhất ký tự đầu chung, tức `word[i] == word[j]`; `lcp[i][j] == 0` nghĩa là `word[i] != word[j]`. Vậy chỉ riêng **mẫu 0 / khác 0** đã chia các vị trí thành các nhóm ký tự bằng nhau.
+- **Quan sát 2, muốn nhỏ nhất theo từ điển:** đi từ trái sang phải. Vị trí đầu tiên chưa có chữ phải nhận chữ nhỏ nhất **chưa dùng**: nó không thể bằng chữ của nhóm nào trước đó (vì đã khác chúng), và dùng chữ nhỏ nhất còn lại là tốt nhất cho thứ tự từ điển. Mọi `j` phía sau có `lcp[i][j] > 0` nhận cùng chữ. Cần quá 26 nhóm thì vô nghiệm.
+- **Quan sát 3, phải kiểm tra lại toàn bộ:** bước tham lam chỉ đọc một phần bảng (một số hàng, và chỉ chuyện bằng 0 hay không). Bảng có thể sai ở độ dài, mất đối xứng, sai đường chéo... Bảng LCP thật của một chuỗi thỏa công thức quy hoạch động quen thuộc: `lcp[i][j] = lcp[i+1][j+1] + 1` nếu `word[i] == word[j]`, bằng 0 nếu khác (ở hàng hoặc cột cuối thì là 1 khi bằng). Tính từ góc dưới phải lên và so từng ô.
+- **Mẹo nhỏ khi kiểm tra:** ta dùng chính giá trị `lcp[i+1][j+1]` của đầu vào thay vì bảng tự tính. Vì duyệt từ dưới lên, ô đó đã được xác nhận đúng, nên không cần thêm bộ nhớ O(n²).
+
+### Kiến thức cần có trước
+
+- Khái niệm hậu tố và tiền tố chung dài nhất.
+- Quy hoạch động trên đường chéo như [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718).
+- Tư duy "các ràng buộc bằng nhau chia phần tử thành nhóm" như [990. Satisfiability of Equality Equations](14-do-thi-bfs-dfs.md#p0990) (union-find).
+- Tham lam theo thứ tự từ điển: chọn nhỏ nhất ở vị trí sớm nhất.
+
+### Ý tưởng và sơ đồ
+
+Toàn bộ lời giải là "dựng rồi kiểm":
+
+```mermaid
+flowchart TD
+    A["Duyệt i từ trái sang phải"] --> Q{"word[i] đã có chữ?"}
+    Q -- "Có" --> A
+    Q -- "Chưa" --> C{"Đã dùng đủ 26 chữ?"}
+    C -- "Có" --> X(["Trả về chuỗi rỗng"])
+    C -- "Chưa" --> G["Gán chữ mới cho i và mọi j > i<br/>có lcp[i][j] > 0"] --> A
+    A -- "Hết vòng" --> V["Kiểm tra mọi ô từ góc dưới phải:<br/>khác chữ thì 0, cùng chữ thì lcp[i+1][j+1] + 1"]
+    V --> OK{"Mọi ô khớp?"}
+    OK -- "Có" --> R(["Trả về word"])
+    OK -- "Không" --> X
+```
+
+Ví dụ bảng của `"abab"` (hàng `i`, cột `j`):
+
+```mermaid
+flowchart LR
+    M["Hàng 0: 4 0 2 0<br/>Hàng 1: 0 3 0 1<br/>Hàng 2: 2 0 2 0<br/>Hàng 3: 0 1 0 1"] --> S1["i = 0: chữ a<br/>lcp[0][2] = 2 > 0 nên vị trí 2 cũng là a"]
+    S1 --> S2["i = 1: chữ b<br/>lcp[1][3] = 1 > 0 nên vị trí 3 cũng là b"]
+    S2 --> S3["Kiểm tra: lcp[0][2] = lcp[1][3] + 1 = 2, đúng<br/>lcp[0][1] = 0 vì a khác b, đúng"]
+    S3 --> R2(["abab"])
+```
+
+Nếu thay ô cuối `lcp[3][3]` thành 3, bước dựng vẫn ra `abab`, nhưng bước kiểm tra phát hiện hậu tố cuối chỉ dài 1 nên trả về chuỗi rỗng. Đây là lý do bước kiểm tra là bắt buộc.
+
+### Các bước giải
+
+1. Tạo `word` gồm `n` vị trí chưa gán, `letter = 0`.
+2. Với mỗi `i` chưa gán: nếu `letter == 26` trả về `""`; gán chữ thứ `letter` cho mọi `j >= i` có `lcp[i][j] > 0`; tăng `letter`.
+3. Duyệt `i`, `j` từ `n - 1` về 0: giá trị mong đợi là 0 nếu `word[i] != word[j]`, là 1 nếu `i` hoặc `j` bằng `n - 1`, còn lại là `lcp[i+1][j+1] + 1`. Ô nào lệch thì trả về `""`.
+4. Trả về `word`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): bước dựng và bước kiểm tra đều quét bảng tối đa một lần.
+- **Bộ nhớ:** O(n) cho chuỗi kết quả, không tính đầu vào.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"dựng tham lam rồi kiểm tra"**: khi đầu vào có thể mâu thuẫn, hãy dùng một phần thông tin để dựng ứng viên duy nhất, sau đó kiểm chứng toàn bộ bằng định nghĩa.
+- Bảng LCP của hậu tố tuân theo quy hoạch động trên đường chéo `(i, j) -> (i+1, j+1)`; đây cũng là nền tảng của mảng LCP trong mảng hậu tố.
+- Chuỗi nhỏ nhất theo từ điển khi chỉ biết quan hệ bằng / khác: đánh số các nhóm theo thứ tự xuất hiện đầu tiên.
+- Bẫy: quên giới hạn 26 chữ; chỉ kiểm tra nửa trên của ma trận (bảng có thể không đối xứng); quên đường chéo phải bằng `n - i`, điều mà công thức kiểm tra đã tự bao hàm.
+
+### Bài nâng cao gợi ý
+
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718): chính công thức `dp[i][j] = dp[i+1][j+1] + 1` dùng để kiểm tra bảng ở bài này.
+- [990. Satisfiability of Equality Equations](14-do-thi-bfs-dfs.md#p0990): gom nhóm theo ràng buộc bằng nhau rồi kiểm tra ràng buộc khác nhau, cùng tinh thần "dựng rồi kiểm".
+- [1044. Longest Duplicate Substring](#p1044): một bài về tiền tố chung của các hậu tố, giải bằng băm chuỗi hoặc mảng hậu tố.
+- [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143): quy hoạch động hai chiều trên hai chuỗi, người anh em của bảng LCP.
+
+### Bài liên quan (cùng tag)
+
+- [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Dynamic Programming, Greedy, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
+
+---
+
+## <a id="p2586"></a>2586. Count the Number of Vowel Strings in Range
+
+**Độ khó:** Dễ · **Tag:** Array, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-vowel-strings-in-range/) · [Lời giải 4 ngôn ngữ](../../easy/2586-count-the-number-of-vowel-strings-in-range/)
+
+### Bài toán hỏi gì
+
+Trong các từ có chỉ số từ `left` đến `right` (tính cả hai đầu), đếm xem bao nhiêu từ vừa bắt đầu vừa kết thúc bằng một nguyên âm `a, e, i, o, u`.
+
+### Cách nghĩ
+
+- Mỗi từ được đánh giá chỉ dựa vào **ký tự đầu và ký tự cuối**, nên không cần đọc cả từ.
+- Kiểm tra "ký tự có phải nguyên âm" là phép tra cứu trong một tập 5 phần tử: O(1).
+- Vậy chỉ cần duyệt đúng đoạn chỉ số `[left, right]` một lần và đếm.
+- Trường hợp dễ quên: từ một chữ cái như `"u"`: chữ đầu và chữ cuối là cùng một ký tự, vẫn được tính.
+- Khi bài có **nhiều truy vấn** đoạn `[left, right]` trên cùng một mảng, ý tưởng sẽ đổi: đánh dấu mỗi từ 1/0 rồi dùng **tổng tiền tố** để trả lời mỗi truy vấn trong O(1).
+
+### Kiến thức cần có trước
+
+- Duyệt mảng theo đoạn chỉ số.
+- Truy cập ký tự đầu/cuối của chuỗi.
+- Tập hợp (`set`) để tra cứu nhanh.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `words = ["hey", "aeo", "mu", "ooo", "artro"]`, `left = 1`, `right = 4`:
+
+```mermaid
+flowchart LR
+    W1["'aeo'<br/>a ... o<br/>✓"] --> W2["'mu'<br/>m ... u<br/>✗"] --> W3["'ooo'<br/>o ... o<br/>✓"] --> W4["'artro'<br/>a ... o<br/>✓"] --> R(["Đếm = 3"])
+```
+
+```mermaid
+flowchart TD
+    X["Từ w tại chỉ số i, left ≤ i ≤ right"] --> Q1{"w[0] là nguyên âm?"}
+    Q1 -- "Không" --> SKIP["Bỏ qua"]
+    Q1 -- "Có" --> Q2{"Ký tự cuối là nguyên âm?"}
+    Q2 -- "Không" --> SKIP
+    Q2 -- "Có" --> C["count = count + 1"]
+```
+
+### Các bước giải
+
+1. Tạo tập nguyên âm `{a, e, i, o, u}`.
+2. Duyệt `i` từ `left` đến `right`; nếu ký tự đầu và ký tự cuối của `words[i]` đều thuộc tập, tăng bộ đếm.
+3. Trả về bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(right - left + 1), mỗi từ kiểm tra O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ điều kiện để chỉ xử lý phần dữ liệu cần thiết (ở đây chỉ hai ký tự của mỗi từ).
+- Đoạn chỉ số "tính cả hai đầu" nghĩa là vòng lặp dùng `<=`, và lát cắt Python là `words[left:right + 1]`.
+- Một truy vấn thì duyệt thẳng; nhiều truy vấn thì nghĩ ngay tới tổng tiền tố.
+
+### Bài nâng cao gợi ý
+
+- [2559. Count Vowel Strings in Ranges](18-mang-cong-don-va-cay-fenwick.md#p2559): cùng điều kiện nhưng có nhiều truy vấn; giải bằng tổng tiền tố.
+- [1704. Determine if String Halves Are Alike](#p1704): một bài đếm nguyên âm đơn giản khác.
+- [1456. Maximum Number of Vowels in a Substring of Given Length](03-cua-so-truot.md#p1456): đếm nguyên âm trong cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, String)
+- [811. Subdomain Visit Count](01-mang-va-bang-bam.md#p0811) (Array, Counting, String)
+- [819. Most Common Word](01-mang-va-bang-bam.md#p0819) (Array, Counting, String)
+- [1160. Find Words That Can Be Formed by Characters](01-mang-va-bang-bam.md#p1160) (Array, Counting, String)
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Array, Counting, String)
+- [1366. Rank Teams by Votes](01-mang-va-bang-bam.md#p1366) (Array, Counting, String)

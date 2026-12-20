@@ -168,6 +168,10 @@ flowchart TD
 | 2458 | [Height of Binary Tree After Subtree Removal Queries](#p2458) | Khó | Per-depth top two heights after one DFS/BFS pass |
 | 2471 | [Minimum Number of Operations to Sort a Binary Tree by Level](#p2471) | Trung bình | Level-order BFS, then count permutation cycles per level |
 | 2476 | [Closest Nodes Queries in a Binary Search Tree](#p2476) | Trung bình | In-order traversal to a sorted array, then binary search per query |
+| 2509 | [Cycle Length Queries in a Tree](#p2509) | Khó | LCA in a heap-numbered tree by halving labels |
+| 2538 | [Difference Between Maximum and Minimum Price Sum](#p2538) | Khó | Tree DP on paths with one end left out |
+| 2581 | [Count Number of Possible Root Nodes](#p2581) | Khó | Rerooting: count for one root, adjust across each edge |
+| 2583 | [Kth Largest Sum in a Binary Tree](#p2583) | Trung bình | Level-order BFS, then sort the level sums |
 
 ---
 
@@ -2882,8 +2886,8 @@ Với cách đệ quy, cây con gốc `2` nhận "có 7" từ trái và "có 4" 
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [2096. Step-By-Step Directions From a Binary Tree Node to Another](#p2096) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [2509. Cycle Length Queries in a Tree](#p2509) (Binary Lifting, Binary Tree, Lowest Common Ancestor, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
-- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -9838,9 +9842,9 @@ flowchart LR
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Dynamic Programming, Tree, Union-Find)
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
 - [2368. Reachable Nodes With Restrictions](14-do-thi-bfs-dfs.md#p2368) (Array, Depth-First Search, Tree, Union-Find)
+- [2538. Difference Between Maximum and Minimum Price Sum](#p2538) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2581. Count Number of Possible Root Nodes](#p2581) (Array, Depth-First Search, Dynamic Programming, Tree)
 - [124. Binary Tree Maximum Path Sum](#p0124) (Depth-First Search, Dynamic Programming, Tree)
-- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Depth-First Search, Union-Find)
-- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200) (Array, Depth-First Search, Union-Find)
 
 ---
 
@@ -10773,3 +10777,354 @@ Chỉ cần **một** lần tìm kiếm nhị phân cho cả hai đầu: trần 
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Search Tree, Binary Tree, Tree)
 - [230. Kth Smallest Element in a BST](#p0230) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p2509"></a>2509. Cycle Length Queries in a Tree
+
+**Độ khó:** Khó · **Tag:** Array, Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Đề bài trên LeetCode](https://leetcode.com/problems/cycle-length-queries-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/2509-cycle-length-queries-in-a-tree/)
+
+### Bài toán hỏi gì
+
+Các đỉnh của một cây nhị phân đầy đủ được đánh số kiểu heap: gốc là 1, đỉnh `v` có hai con `2v` và `2v + 1`. Với mỗi truy vấn, tạm nối thêm một cạnh giữa hai đỉnh và cho biết **độ dài chu trình** vừa tạo ra (cạnh đó bị gỡ trước truy vấn sau).
+
+### Cách nghĩ
+
+- **Chu trình gồm gì?** Trong cây, giữa hai đỉnh có đúng một đường đi. Thêm cạnh nối hai đầu đường đi đó tạo thành chu trình, nên độ dài = **khoảng cách trên cây + 1**.
+- **Khoảng cách trên cây** = số cạnh từ `a` lên tổ tiên chung thấp nhất (LCA) cộng số cạnh từ `b` lên LCA. Bài toán trở thành tìm LCA.
+- **Ngây thơ:** dựng cây thật (tới 2^30 đỉnh) rồi chạy LCA: không thể, cây quá lớn.
+- **Quan sát then chốt:** với cách đánh số heap, cha của `v` là `v / 2` (chia nguyên), và nhãn lớn hơn **không bao giờ ở tầng nông hơn** nhãn nhỏ hơn. Vậy cứ đưa nhãn lớn hơn lên cha của nó: mỗi bước đi đúng một cạnh, và hai nhãn sẽ gặp nhau đúng tại LCA.
+- Chiều cao cây là `n ≤ 30`, nên mỗi truy vấn tốn tối đa khoảng `2n` bước, không cần binary lifting hay tiền xử lý nào.
+
+### Kiến thức cần có trước
+
+- Đánh số cây nhị phân kiểu heap: con `2v`, `2v + 1`, cha `v / 2`.
+- Khái niệm tổ tiên chung thấp nhất (LCA), như [236. Lowest Common Ancestor of a Binary Tree](#p0236).
+- Trong cây, chu trình tạo bởi một cạnh thêm vào = đường đi duy nhất + cạnh đó.
+
+### Ý tưởng và sơ đồ
+
+Cây với `n = 3` (nhãn 1..7), truy vấn `a = 4`, `b = 7`:
+
+```mermaid
+flowchart TD
+    N1["1"] --> N2["2"]
+    N1 --> N3["3"]
+    N2 --> N4["4"]
+    N2 --> N5["5"]
+    N3 --> N6["6"]
+    N3 --> N7["7"]
+```
+
+Quá trình nâng nhãn lớn hơn:
+
+```mermaid
+flowchart LR
+    S["a = 4, b = 7"] -- "b lớn hơn: b = 3" --> T1["a = 4, b = 3<br/>bước = 1"]
+    T1 -- "a lớn hơn: a = 2" --> T2["a = 2, b = 3<br/>bước = 2"]
+    T2 -- "b lớn hơn: b = 1" --> T3["a = 2, b = 1<br/>bước = 3"]
+    T3 -- "a lớn hơn: a = 1" --> T4["a = 1, b = 1<br/>bước = 4"]
+    T4 --> R(["Chu trình = 4 + 1 = 5"])
+```
+
+### Các bước giải
+
+1. Với mỗi truy vấn `(a, b)`, đặt `edges = 0`.
+2. Khi `a != b`: chia đôi nhãn lớn hơn (lên cha), tăng `edges`.
+3. Ghi `edges + 1` vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) mỗi truy vấn vì mỗi nhãn có tối đa `n` tổ tiên; tổng O(q · n).
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Cây được đánh số kiểu heap **không cần dựng**: quan hệ cha con là phép toán số học.
+- Tìm LCA bằng cách "nâng đỉnh sâu hơn lên" là mẫu cơ bản; ở đây độ sâu so sánh được ngay qua độ lớn nhãn.
+- Nếu chỉ dùng so sánh nhãn thì phải đúng là nhãn kiểu heap; với cây tổng quát cần biết độ sâu, và với nhiều truy vấn trên cây sâu thì dùng binary lifting.
+- Đừng quên **+1** cho cạnh vừa thêm.
+- Có thể làm nhanh hơn bằng bit: độ sâu = số bit - 1, LCA là tiền tố bit chung; nhưng vòng lặp đơn giản đã đủ.
+
+### Bài nâng cao gợi ý
+
+- [236. Lowest Common Ancestor of a Binary Tree](#p0236): LCA trên cây nhị phân tổng quát bằng đệ quy.
+- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483): binary lifting, công cụ khi cây sâu và nhiều truy vấn.
+- [1104. Path In Zigzag Labelled Binary Tree](05-toan-va-bit.md#p1104): cũng dựa trên cách đánh số heap, có thêm đảo chiều theo tầng.
+- [662. Maximum Width of Binary Tree](#p0662): dùng chỉ số kiểu heap để đo độ rộng từng tầng.
+
+### Bài liên quan (cùng tag)
+
+- [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Lifting, Binary Tree, Lowest Common Ancestor, Tree)
+- [236. Lowest Common Ancestor of a Binary Tree](#p0236) (Binary Lifting, Binary Tree, Lowest Common Ancestor, Tree)
+- [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Lifting, Binary Tree, Lowest Common Ancestor, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Lowest Common Ancestor, Tree)
+- [2096. Step-By-Step Directions From a Binary Tree Node to Another](#p2096) (Binary Lifting, Binary Tree, Lowest Common Ancestor, Tree)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Tree)
+
+---
+
+## <a id="p2538"></a>2538. Difference Between Maximum and Minimum Price Sum
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/difference-between-maximum-and-minimum-price-sum/) · [Lời giải 4 ngôn ngữ](../../hard/2538-difference-between-maximum-and-minimum-price-sum/)
+
+### Bài toán hỏi gì
+
+Có một cây không gốc, mỗi đỉnh mang một giá dương. Nếu chọn một đỉnh làm gốc, "chi phí" của lựa chọn đó là tổng giá của đường đi đắt nhất xuất phát từ gốc trừ đi tổng giá của đường đi rẻ nhất xuất phát từ gốc. Tìm chi phí lớn nhất trên mọi cách chọn gốc.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng gốc, DFS tìm đường đắt nhất: O(n) mỗi gốc, tổng O(n²). Với `n = 10^5` không chạy nổi.
+- **Rút gọn đề:** giá đều dương nên đường rẻ nhất từ gốc là **chỉ riêng gốc**. Chi phí của gốc `r` là: (đường nặng nhất bắt đầu tại `r`) trừ `price[r]`.
+- **Đổi góc nhìn từ gốc sang đường đi:** đường nặng nhất từ `r` là một đường trong cây có một đầu là `r`. Trừ `price[r]` nghĩa là **bỏ đi một đầu mút**. Vậy đáp án là: trên mọi đường đi trong cây, lấy tổng giá trừ giá của một trong hai đầu, tìm giá trị lớn nhất. Không còn "chọn gốc" nữa.
+- Đây là biến thể của bài **đường kính cây có trọng số**: mọi đường đi có một đỉnh cao nhất `u`, tại đó tối đa hai nhánh đi xuống gặp nhau. Ta chỉ cần cho mỗi đỉnh hai giá trị:
+  - `full[u]`: đường đi xuống nặng nhất bắt đầu tại `u`, **tính** đầu xa;
+  - `cut[u]`: đường đi xuống nặng nhất bắt đầu tại `u`, **bỏ** đầu xa (lá thì `cut = 0`: đường chỉ có `u` và `u` bị bỏ).
+- Khi ghép hai nhánh tại `u`, đầu bị bỏ nằm ở **đúng một** nhánh: hoặc nhánh cũ đủ + nhánh mới bị cắt, hoặc nhánh cũ bị cắt + nhánh mới đủ. Giữ `f`, `c` là nhánh tốt nhất đã thấy (đã gồm `u`, khởi tạo `f = price[u]`, `c = 0`) là đủ, không cần thử mọi cặp con.
+
+### Kiến thức cần có trước
+
+- DFS trên cây, xử lý con trước cha (thứ tự hậu tự).
+- Bài đường kính cây: [543. Diameter of Binary Tree](#p0543) và [124. Binary Tree Maximum Path Sum](#p0124).
+- Khử đệ quy: dựng thứ tự DFS bằng ngăn xếp rồi duyệt ngược, tránh tràn ngăn xếp trên cây dạng đường thẳng.
+
+### Ý tưởng và sơ đồ
+
+Biến đổi bài toán:
+
+```mermaid
+flowchart LR
+    A["Chọn gốc r<br/>cost = maxPath(r) - minPath(r)"] --> B["Giá dương<br/>minPath(r) = price[r]"]
+    B --> C["cost = đường nặng nhất từ r<br/>trừ đầu mút r"]
+    C --> D(["Đáp án = đường nặng nhất trong cây<br/>bỏ đi một đầu mút"])
+```
+
+Gộp các con tại đỉnh `u`:
+
+```mermaid
+flowchart TD
+    I["f = price[u], c = 0"] --> V["Xét con v (đã có full[v], cut[v])"]
+    V --> U["ans = max(ans, f + cut[v], c + full[v])<br/>bỏ đầu ở nhánh v hoặc ở nhánh cũ"]
+    U --> X["f = max(f, full[v] + price[u])<br/>c = max(c, cut[v] + price[u])"]
+    X --> M{"Còn con?"}
+    M -- "Có" --> V
+    M -- "Không" --> S(["full[u] = f, cut[u] = c"])
+```
+
+Ví dụ đường thẳng `0 - 1 - 2` với giá `[1, 1, 1]`: đường dài nhất có tổng 3, bỏ một đầu còn 2, đúng bằng đáp án (gốc ở một đầu, đường đắt nhất 3, rẻ nhất 1).
+
+### Các bước giải
+
+1. Dựng danh sách kề; DFS lặp từ đỉnh 0 để lấy thứ tự và cha của từng đỉnh.
+2. Duyệt các đỉnh theo thứ tự ngược (con trước cha). Với đỉnh `u`: `f = price[u]`, `c = 0`.
+3. Với mỗi con `v`: cập nhật `ans` bằng `f + cut[v]` và `c + full[v]`, rồi mở rộng `f`, `c` bằng nhánh `v`.
+4. Lưu `full[u] = f`, `cut[u] = c`. Cuối cùng trả về `ans` (kiểu 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi cạnh được xét hai lần.
+- **Bộ nhớ:** O(n) cho danh sách kề, thứ tự và hai mảng DP.
+
+### Sau bài này bạn nên biết
+
+- Khi đề "thử mọi gốc", hãy tìm cách diễn đạt lại thành một đại lượng **trên đường đi**, thường tránh được rerooting.
+- Mẫu **DP trên cây với trạng thái kèm cờ** ("đã bỏ đầu mút hay chưa"): mỗi đỉnh trả về vài giá trị, ghép hai nhánh tại đỉnh cao nhất.
+- Ghép nhánh theo kiểu "nhánh tốt nhất đã thấy + nhánh mới" tránh O(số con²).
+- Giá dương là giả thiết quan trọng: nhờ nó đường rẻ nhất là một đỉnh và đường nặng nhất luôn kéo tới lá.
+- Cây có thể sâu 10^5 tầng: dùng DFS lặp.
+
+### Bài nâng cao gợi ý
+
+- [124. Binary Tree Maximum Path Sum](#p0124): đường đi tổng lớn nhất trên cây nhị phân, cùng kỹ thuật ghép hai nhánh tại đỉnh cao nhất.
+- [2246. Longest Path With Different Adjacent Characters](#p2246): đường dài nhất trên cây tổng quát với điều kiện trên cạnh.
+- [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834): bài kinh điển của kỹ thuật đổi gốc (rerooting), cách giải khác cho bài này.
+
+### Bài liên quan (cùng tag)
+
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [124. Binary Tree Maximum Path Sum](#p0124) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [337. House Robber III](#p0337) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [968. Binary Tree Cameras](#p0968) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [1372. Longest ZigZag Path in a Binary Tree](#p1372) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p2581"></a>2581. Count Number of Possible Root Nodes
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-possible-root-nodes/) · [Lời giải 4 ngôn ngữ](../../hard/2581-count-number-of-possible-root-nodes/)
+
+### Bài toán hỏi gì
+
+Cho một cây vô hướng `n` đỉnh và một danh sách dự đoán, mỗi dự đoán nói "`u` là cha của `v`" (hai đỉnh này kề nhau). Với mỗi cách chọn gốc, một số dự đoán sẽ đúng. Đếm xem có bao nhiêu đỉnh mà khi chọn làm gốc thì có ít nhất `k` dự đoán đúng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng đỉnh làm gốc, duyệt cả cây để xác định cha của từng đỉnh rồi đếm dự đoán đúng. Mỗi lần O(n), tổng O(n²): với `n = 10^5` là quá chậm.
+- **Đặt câu hỏi đúng:** khi đổi gốc từ `u` sang một đỉnh kề `v`, **cái gì thay đổi**? Chọn gốc tương đương với định hướng mọi cạnh "từ phía gần gốc ra xa gốc". Dời gốc qua cạnh `u–v` chỉ làm **đảo chiều đúng cạnh đó**; mọi cạnh khác vẫn giữ hướng, vì phía bên nào của cạnh chứa gốc không đổi.
+- Hệ quả: chỉ có hai dự đoán có thể đổi trạng thái: `(u, v)` (đang đúng, sẽ sai) và `(v, u)` (đang sai, sẽ đúng). Vậy
+
+  `correct(v) = correct(u) - [có dự đoán (u, v)] + [có dự đoán (v, u)]`.
+
+- Đây là kỹ thuật **đổi gốc (rerooting)**: tính đáp án cho một gốc bằng một lần duyệt, rồi "lan" đáp án sang mọi đỉnh khác theo thứ tự từ trên xuống, mỗi bước O(1). Tổng chi phí chỉ O(n).
+- Tra cứu dự đoán cần O(1), nên đưa các cặp `(cha, con)` vào **bảng băm** (mã hóa cặp thành một số `u · n + v`, trong C# dùng `long`).
+
+### Kiến thức cần có trước
+
+- Duyệt cây BFS/DFS, mảng cha, thứ tự từ trên xuống.
+- Bảng băm cho cặp số.
+- Kỹ thuật đổi gốc; bài mẫu kinh điển là [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây với các cạnh `0–1, 1–2, 1–3, 4–2` và dự đoán `(1,3), (0,1), (1,0), (2,4)`, `k = 3`.
+
+Gốc 0: các cạnh hướng `0→1, 1→2, 1→3, 2→4`. Dự đoán đúng: `(0,1), (1,3), (2,4)`, nên `correct(0) = 3`.
+
+```mermaid
+flowchart TD
+    R0["Gốc 0: correct = 3"] -- "dời qua cạnh 0–1<br/>mất (0,1), được (1,0)" --> R1["Gốc 1: 3 - 1 + 1 = 3"]
+    R1 -- "dời qua 1–2<br/>không có (1,2), không có (2,1)" --> R2["Gốc 2: 3"]
+    R1 -- "dời qua 1–3<br/>mất (1,3)" --> R3["Gốc 3: 2"]
+    R2 -- "dời qua 2–4<br/>mất (2,4)" --> R4["Gốc 4: 2"]
+```
+
+Các gốc 0, 1, 2 có ít nhất 3 dự đoán đúng, đáp án là 3.
+
+Vì sao chỉ một cạnh đổi chiều:
+
+```mermaid
+flowchart LR
+    subgraph G1["Gốc ở u"]
+        A1["phần cây phía u"] --- U1["u"] -- "u → v" --> V1["v"] --- B1["phần cây phía v"]
+    end
+    subgraph G2["Gốc ở v"]
+        A2["phần cây phía u"] --- U2["u"] -- "v → u" --> V2["v"] --- B2["phần cây phía v"]
+    end
+    G1 -- "chỉ cạnh u–v đảo chiều" --> G2
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề và bảng băm các cặp dự đoán `(u, v)`.
+2. BFS từ đỉnh 0, ghi `parent[]` và thứ tự duyệt `order`. Đếm các đỉnh `v ≠ 0` có `(parent[v], v)` nằm trong bảng: đó là `correct[0]`.
+3. Duyệt `order` từ đầu; với `v ≠ 0`, `u = parent[v]`: `correct[v] = correct[u] - [(u,v)] + [(v,u)]`.
+4. Đếm số đỉnh có `correct[v] ≥ k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + g), với `g` là số dự đoán.
+- **Bộ nhớ:** O(n + g) cho danh sách kề, bảng băm và các mảng.
+
+### Sau bài này bạn nên biết
+
+- Khi bài hỏi "với **mọi** gốc", hãy nghĩ tới **đổi gốc**: tính cho một gốc, rồi tìm công thức chuyển từ cha sang con.
+- Chìa khóa của đổi gốc là trả lời câu hỏi "dời gốc qua một cạnh thì thay đổi những gì?". Thay đổi càng cục bộ, công thức càng đơn giản.
+- Dùng BFS hoặc ngăn xếp tường minh thay cho đệ quy để tránh tràn ngăn xếp khi cây là một đường dài.
+- Mã hóa cặp `(u, v)` thành `u · n + v` cần 64 bit khi `n` tới 10^5.
+
+### Bài nâng cao gợi ý
+
+- [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834): bài đổi gốc kinh điển, công thức chuyển phụ thuộc kích thước cây con.
+- [2858. Minimum Edge Reversals So Every Node Is Reachable](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/): gần như cùng mô hình: đếm cạnh ngược chiều cho mọi gốc bằng đổi gốc.
+- [310. Minimum Height Trees](14-do-thi-bfs-dfs.md#p0310): chọn gốc tối ưu cho cả cây, có thể giải bằng đổi gốc hoặc bóc lá.
+- [2246. Longest Path With Different Adjacent Characters](#p2246): luyện DP trên cây, nền tảng trước khi học đổi gốc nâng cao.
+
+### Bài liên quan (cùng tag)
+
+- [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Hash Table, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Array, Depth-First Search, Hash Table, Tree)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [1932. Merge BSTs to Create Single BST](#p1932) (Array, Depth-First Search, Hash Table, Tree)
+- [1993. Operations on Tree](15-thiet-ke-cau-truc-du-lieu.md#p1993) (Array, Depth-First Search, Hash Table, Tree)
+- [2003. Smallest Missing Genetic Value in Each Subtree](#p2003) (Array, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p2583"></a>2583. Kth Largest Sum in a Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Sorting, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-largest-sum-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/2583-kth-largest-sum-in-a-binary-tree/)
+
+### Bài toán hỏi gì
+
+Cộng giá trị các nút trên từng tầng (cùng độ sâu) của một cây nhị phân. Trả về tổng tầng lớn thứ `k` (các tổng bằng nhau vẫn tính riêng), hoặc `-1` nếu cây có ít hơn `k` tầng.
+
+### Cách nghĩ
+
+- Bài gồm hai việc tách bạch: **(1)** tính tổng của mỗi tầng, **(2)** chọn phần tử lớn thứ `k` trong một danh sách số.
+- Việc (1): "theo từng tầng" là tín hiệu rõ ràng của **BFS theo tầng** như [102. Binary Tree Level Order Traversal](#p0102). Mỗi vòng xử lý đúng các nút đang có trong hàng đợi (một tầng), cộng giá trị của chúng, đồng thời đưa con của chúng vào cho tầng sau.
+- DFS cũng làm được (truyền độ sâu, cộng vào `sums[depth]`), nhưng cây có thể là một đường thẳng dài 10^5 nút, đệ quy dễ tràn ngăn xếp; BFS lặp thì an toàn.
+- Việc (2): số tầng `L` không quá `n`. Sắp xếp giảm dần rồi lấy chỉ số `k - 1` là đơn giản nhất. Nếu muốn tối ưu, dùng **heap nhỏ nhất kích thước `k`** như [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215), nhưng ở đây không cần.
+- Đừng quên trường hợp `k` lớn hơn số tầng: trả về `-1`.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo tầng bằng hàng đợi: [102. Binary Tree Level Order Traversal](#p0102).
+- Sắp xếp, hoặc heap để chọn phần tử lớn thứ `k`.
+- Tràn số khi cộng nhiều giá trị lớn.
+
+### Ý tưởng và sơ đồ
+
+Cây `[5, 8, 9, 2, 1, 3, 7, 4, 6]`, `k = 2`:
+
+```mermaid
+flowchart TD
+    N5["5"] --> N8["8"]
+    N5 --> N9["9"]
+    N8 --> N2["2"]
+    N8 --> N1["1"]
+    N9 --> N3["3"]
+    N9 --> N7["7"]
+    N2 --> N4["4"]
+    N2 --> N6["6"]
+```
+
+Tổng các tầng lần lượt là 5, 17, 13, 10. Sắp giảm dần: 17, 13, 10, 5; phần tử thứ 2 là **13**.
+
+Vòng lặp BFS xử lý trọn một tầng mỗi lần:
+
+```mermaid
+flowchart TD
+    Q["Hàng đợi chứa đúng các nút của một tầng"] --> S["Lấy hết size nút hiện có:<br/>cộng giá trị, đưa con vào hàng đợi"]
+    S --> A["Thêm tổng vào danh sách sums"]
+    A --> E{"Hàng đợi rỗng?"}
+    E -- "Chưa" --> Q
+    E -- "Rồi" --> K{"Số tầng ≥ k?"}
+    K -- "Không" --> M(["Trả về -1"])
+    K -- "Có" --> R(["Sắp giảm dần, trả về sums[k-1]"])
+```
+
+### Các bước giải
+
+1. Đưa gốc vào hàng đợi.
+2. Lặp khi hàng đợi chưa rỗng: lấy `size` nút hiện có, cộng giá trị thành tổng tầng, đưa con trái/phải vào hàng đợi; lưu tổng.
+3. Nếu số tổng ít hơn `k`, trả về `-1`.
+4. Sắp xếp giảm dần và trả về phần tử ở chỉ số `k - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + L log L), với `L` là số tầng.
+- **Bộ nhớ:** O(n) cho hàng đợi và danh sách tổng.
+
+### Sau bài này bạn nên biết
+
+- Mẫu "chụp kích thước hàng đợi đầu mỗi vòng" để tách BFS thành từng tầng.
+- Tách bài toán thành các bài con quen thuộc (duyệt tầng + chọn phần tử thứ `k`).
+- Một tầng có thể chứa tới 5·10^4 nút giá trị 10^6, tổng cỡ 5·10^10: trong C# phải dùng `long`, và kiểu trả về cũng là `long`.
+- "Lớn thứ `k`" không loại trùng: các tổng bằng nhau vẫn chiếm các vị trí khác nhau.
+
+### Bài nâng cao gợi ý
+
+- [1161. Maximum Level Sum of a Binary Tree](#p1161): cũng tính tổng từng tầng nhưng tìm tầng có tổng lớn nhất.
+- [637. Average of Levels in Binary Tree](#p0637): biến thể tính trung bình mỗi tầng.
+- [2641. Cousins in Binary Tree II](https://leetcode.com/problems/cousins-in-binary-tree-ii/): dùng tổng tầng để tính tổng các nút "anh em họ", khó hơn một bậc.
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): kỹ thuật chọn phần tử lớn thứ `k` bằng heap hoặc quickselect.
+
+### Bài liên quan (cùng tag)
+
+- [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Sorting, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Tree)
+- [102. Binary Tree Level Order Traversal](#p0102) (Binary Tree, Breadth-First Search, Tree)
+- [103. Binary Tree Zigzag Level Order Traversal](#p0103) (Binary Tree, Breadth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Tree)

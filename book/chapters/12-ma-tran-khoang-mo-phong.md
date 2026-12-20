@@ -122,6 +122,7 @@ flowchart TD
 | 2460 | [Apply Operations to an Array](#p2460) | Dễ | Simulation then stable zero compaction |
 | 2465 | [Number of Distinct Averages](#p2465) | Dễ | Sort, pair ends with two pointers, set of sums |
 | 2482 | [Difference Between Ones and Zeros in Row and Column](#p2482) | Trung bình | Precompute row and column counts of ones |
+| 2580 | [Count Ways to Group Overlapping Ranges](#p2580) | Trung bình | Sort and merge intervals, answer 2^blocks |
 
 ---
 
@@ -4318,11 +4319,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Two Pointers)
+- [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Matrix, Two Pointers)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Two Pointers)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Two Pointers)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Two Pointers)
-- [26. Remove Duplicates from Sorted Array](02-hai-con-tro.md#p0026) (Array, Two Pointers)
 
 ---
 
@@ -6542,3 +6543,85 @@ flowchart TD
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p2580"></a>2580. Count Ways to Group Overlapping Ranges
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-ways-to-group-overlapping-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2580-count-ways-to-group-overlapping-ranges/)
+
+### Bài toán hỏi gì
+
+Cho danh sách các đoạn số nguyên (tính cả hai đầu mút). Cần chia chúng vào hai nhóm (nhóm nào cũng có thể rỗng) sao cho hai đoạn có điểm chung luôn nằm cùng nhóm. Đếm số cách chia, lấy dư cho 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách gán `2^n` rồi kiểm tra từng cặp đoạn: hoàn toàn bất khả thi với `n` tới 10^5.
+- **Đặt câu hỏi đúng:** ràng buộc "chồng nhau thì cùng nhóm" có tính **bắc cầu**. Nếu A chồng B và B chồng C thì A, B, C phải cùng nhóm, kể cả khi A và C không chạm nhau. Vậy các đoạn kết thành những **khối liên thông**.
+- Hai khối khác nhau không có đoạn nào chồng nhau, nên mỗi khối được chọn nhóm **độc lập**: 2 lựa chọn cho mỗi khối. Đáp án là `2^(số khối)`.
+- Câu hỏi còn lại chỉ là: có bao nhiêu khối? Đây chính là bài **gộp đoạn** [56. Merge Intervals](#p0056): sắp theo điểm đầu, duy trì điểm cuối xa nhất `reach`. Đoạn nào bắt đầu sau `reach` thì mở một khối mới.
+- Đề tính cả hai đầu mút, nên `[1, 3]` và `[3, 5]` **có** chồng nhau (chung số 3). So sánh phải là `start > reach`, không phải `>=`.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và quét đoạn, như trong [56. Merge Intervals](#p0056).
+- Nguyên lý nhân: các lựa chọn độc lập thì nhân số cách với nhau.
+- Phép nhân lấy dư.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[[1,3],[10,20],[2,5],[4,8]]` sau khi sắp xếp: `[1,3], [2,5], [4,8], [10,20]`.
+
+```mermaid
+flowchart LR
+    A["[1,3]<br/>1 > -1: khối mới<br/>ways = 2, reach = 3"] --> B["[2,5]<br/>2 ≤ 3: cùng khối<br/>reach = 5"]
+    B --> C["[4,8]<br/>4 ≤ 5: cùng khối<br/>reach = 8"]
+    C --> D["[10,20]<br/>10 > 8: khối mới<br/>ways = 4"]
+    D --> R(["2 khối → 2² = 4 cách"])
+```
+
+Quyết định tại mỗi đoạn rất đơn giản:
+
+```mermaid
+flowchart TD
+    X["Xét đoạn [start, end] theo thứ tự start tăng"] --> Q{"start > reach?"}
+    Q -- "Có" --> N["Khối mới: ways = ways · 2 mod M"]
+    Q -- "Không" --> S["Nối vào khối hiện tại"]
+    N --> U["reach = max(reach, end)"]
+    S --> U
+    U --> X
+```
+
+### Các bước giải
+
+1. Sắp xếp các đoạn theo điểm đầu.
+2. Đặt `ways = 1`, `reach = -1`.
+3. Với mỗi đoạn: nếu `start > reach` thì nhân đôi `ways` (lấy dư). Sau đó `reach = max(reach, end)`.
+4. Trả về `ways`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần quét O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc "phải đi cùng nhau" có tính bắc cầu thì hãy nghĩ tới **thành phần liên thông**; với đoạn trên trục số, thành phần liên thông chính là kết quả của gộp đoạn.
+- Khi các khối độc lập, đáp án đếm thường có dạng **tích**, ở đây là lũy thừa của 2.
+- Cẩn thận với đầu mút: đoạn đóng thì chạm nhau ở một điểm vẫn tính là chồng.
+- Không cần tính `2^k` bằng hàm lũy thừa riêng: nhân đôi dần trong lúc quét là đủ và không tràn số.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](#p0056): bài gộp đoạn gốc, nền tảng của cách đếm khối ở đây.
+- [2406. Divide Intervals Into Minimum Number of Groups](17-sap-xep-heap-chia-de-tri.md#p2406): ngược lại, các đoạn chồng nhau phải **khác** nhóm; cần đếm độ chồng lớn nhất.
+- [2963. Count the Number of Good Partitions](https://leetcode.com/problems/count-the-number-of-good-partitions/): cùng ý tưởng "đếm khối rồi lấy lũy thừa của 2", nhưng khối sinh ra từ vị trí xuất hiện đầu và cuối của mỗi giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](#p0056) (Array, Sorting)

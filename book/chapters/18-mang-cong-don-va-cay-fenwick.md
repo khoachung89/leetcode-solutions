@@ -104,6 +104,11 @@ flowchart TD
 | 2426 | [Number of Pairs Satisfying Inequality](#p2426) | Khó | Rewrite as d[i] <= d[j] + diff, count with a Fenwick tree |
 | 2438 | [Range Product Queries of Powers](#p2438) | Trung bình | Prefix sums of exponents of the set bits |
 | 2483 | [Minimum Penalty for a Shop](#p2483) | Trung bình | One-pass running balance (prefix sum of +1/-1) |
+| 2536 | [Increment Submatrices by One](#p2536) | Trung bình | 2D difference array plus 2D prefix sum |
+| 2559 | [Count Vowel Strings in Ranges](#p2559) | Trung bình | Prefix sum over a 0/1 flag |
+| 2569 | [Handling Sum Queries After Update](#p2569) | Khó | Segment tree with lazy range flip counting ones |
+| 2574 | [Left and Right Sum Differences](#p2574) | Dễ | Running left sum and remaining right sum |
+| 2588 | [Count the Number of Beautiful Subarrays](#p2588) | Trung bình | Prefix XOR with a hash map of counts |
 
 ---
 
@@ -1161,7 +1166,7 @@ flowchart TD
 - [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
 - [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
 - [2391. Minimum Amount of Time to Collect Garbage](#p2391) (Array, Prefix Sum, String)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [2559. Count Vowel Strings in Ranges](#p2559) (Array, Prefix Sum, String)
 
 ---
 
@@ -3507,7 +3512,7 @@ flowchart TD
 - [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
 - [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
 - [2391. Minimum Amount of Time to Collect Garbage](#p2391) (Array, Prefix Sum, String)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [2559. Count Vowel Strings in Ranges](#p2559) (Array, Prefix Sum, String)
 
 ---
 
@@ -5202,7 +5207,7 @@ flowchart LR
 - [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
 - [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
 - [2391. Minimum Amount of Time to Collect Garbage](#p2391) (Array, Prefix Sum, String)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [2559. Count Vowel Strings in Ranges](#p2559) (Array, Prefix Sum, String)
 
 ---
 
@@ -5370,7 +5375,7 @@ flowchart LR
 - [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
 - [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
 - [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [2559. Count Vowel Strings in Ranges](#p2559) (Array, Prefix Sum, String)
 
 ---
 
@@ -5713,3 +5718,404 @@ flowchart TD
 - [1208. Get Equal Substrings Within Budget](03-cua-so-truot.md#p1208) (Prefix Sum, String)
 - [1371. Find the Longest Substring Containing Vowels in Even Counts](#p1371) (Prefix Sum, String)
 - [1422. Maximum Score After Splitting a String](04-xu-ly-chuoi.md#p1422) (Prefix Sum, String)
+
+---
+
+## <a id="p2536"></a>2536. Increment Submatrices by One
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/increment-submatrices-by-one/) · [Lời giải 4 ngôn ngữ](../../medium/2536-increment-submatrices-by-one/)
+
+### Bài toán hỏi gì
+
+Bắt đầu với một ma trận vuông `n × n` toàn số 0. Mỗi truy vấn cho một hình chữ nhật (góc trên trái và góc dưới phải), mọi ô trong đó tăng thêm 1. Trả về ma trận sau khi xử lý hết truy vấn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, cộng 1 vào từng ô của hình chữ nhật: O(n²) mỗi truy vấn, tổng O(q · n²). Với `n = 500` và `q = 10^4` là khoảng 2,5 tỉ phép tính.
+- **Nhớ lại bản 1 chiều:** để cộng 1 vào đoạn `[l, r]` của mảng, ta chỉ đánh dấu `+1` tại `l` và `-1` tại `r + 1`, cuối cùng lấy tổng tiền tố. Đó là **mảng hiệu (difference array)**.
+- **Mở rộng sang 2 chiều:** tổng tiền tố 2D tại ô `(i, j)` cộng mọi dấu ở phía trên bên trái. Một dấu `+1` tại góc trên trái sẽ "lan" sang phải và xuống dưới vô hạn. Muốn nó dừng đúng ở biên hình chữ nhật, đặt `-1` ngay bên phải cạnh phải và `-1` ngay bên dưới cạnh dưới. Vùng góc dưới phải bị trừ hai lần, nên cộng bù `+1` ở góc chéo. Đây chính là nguyên lý **bao hàm - loại trừ**.
+- Vậy mỗi truy vấn tốn O(1), và chỉ cần một lần tổng tiền tố O(n²) ở cuối.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố 1D và mảng hiệu 1D.
+- Tổng tiền tố 2D: `P[i][j] = a[i][j] + P[i-1][j] + P[i][j-1] - P[i-1][j-1]`.
+- Bao hàm - loại trừ trên hình chữ nhật.
+
+### Ý tưởng và sơ đồ
+
+Bốn dấu cho truy vấn `(r1, c1, r2, c2)`:
+
+```mermaid
+flowchart LR
+    A["diff[r1][c1] += 1<br/>bắt đầu vùng"] --> B["diff[r1][c2+1] -= 1<br/>cắt phía phải"]
+    B --> C["diff[r2+1][c1] -= 1<br/>cắt phía dưới"]
+    C --> D["diff[r2+1][c2+1] += 1<br/>bù vùng bị trừ hai lần"]
+```
+
+Quy trình tổng thể:
+
+```mermaid
+flowchart TD
+    Q["Danh sách truy vấn"] --> M["Mỗi truy vấn: 4 dấu O(1)<br/>trên lưới (n+1) x (n+1)"]
+    M --> P["Tổng tiền tố 2D<br/>mat = diff + trên + trái - chéo"]
+    P --> R(["Ma trận kết quả n x n"])
+```
+
+Ví dụ `n = 3`, truy vấn `[1,1,2,2]` và `[0,0,1,1]`: sau tổng tiền tố, ô `(1,1)` nằm trong cả hai hình nên bằng 2, kết quả `[[1,1,0],[1,2,1],[0,1,1]]`.
+
+### Các bước giải
+
+1. Tạo lưới hiệu `(n + 1) × (n + 1)` để các dấu ở `r2 + 1`, `c2 + 1` không tràn chỉ số.
+2. Với mỗi truy vấn, đặt bốn dấu như trên.
+3. Duyệt `i`, `j` từ 0 đến `n - 1`: `mat[i][j] = diff[i][j] + mat[i-1][j] + mat[i][j-1] - mat[i-1][j-1]` (số hạng ngoài lưới coi là 0).
+4. Trả về `mat`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² + q).
+- **Bộ nhớ:** O(n²).
+
+### Sau bài này bạn nên biết
+
+- **Mảng hiệu** là "nghịch đảo" của tổng tiền tố: cập nhật đoạn nhanh, đọc kết quả một lần ở cuối.
+- Bản 2D cần **bốn** dấu, và dấu thứ tư là do bao hàm - loại trừ.
+- Cấp thêm một hàng, một cột để khỏi phải kiểm tra biên khi đặt dấu.
+- Kỹ thuật này chỉ hợp khi mọi cập nhật xong rồi mới đọc; nếu cập nhật và truy vấn xen kẽ, cần cây Fenwick 2D.
+
+### Bài nâng cao gợi ý
+
+- [1109. Corporate Flight Bookings](#p1109): mảng hiệu bản 1 chiều, nền tảng của bài này.
+- [304. Range Sum Query 2D - Immutable](#p0304): tổng tiền tố 2D để truy vấn tổng hình chữ nhật.
+- [2132. Stamping the Grid](12-ma-tran-khoang-mo-phong.md#p2132): kết hợp tổng tiền tố 2D và mảng hiệu 2D trong cùng một bài.
+- [1094. Car Pooling](#p1094): mảng hiệu 1D trên trục thời gian.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](#p1314) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p2559"></a>2559. Count Vowel Strings in Ranges
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-vowel-strings-in-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2559-count-vowel-strings-in-ranges/)
+
+### Bài toán hỏi gì
+
+Một từ được gọi là "đẹp" nếu chữ cái đầu và chữ cái cuối đều là nguyên âm. Cho danh sách từ và nhiều truy vấn, mỗi truy vấn là một đoạn chỉ số `[l, r]`; với mỗi truy vấn hãy đếm số từ đẹp nằm trong đoạn đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn duyệt lại từ `l` đến `r`: O(n) mỗi truy vấn, tổng O(n · q). Khi cả `n` lẫn `q` cỡ 10^5 thì quá chậm.
+- **Quan sát:** tính chất "đẹp" của từng từ **không phụ thuộc vào truy vấn**. Ta có thể tính trước một lần, đổi mỗi từ thành cờ 0/1.
+- Khi đó "đếm số từ đẹp trong đoạn" chính là "**tổng một đoạn** của mảng 0/1". Mảng không đổi, nhiều truy vấn tổng đoạn: đây đúng là chỗ của **mảng tổng tiền tố**.
+- Với `prefix[i]` = số từ đẹp trong `words[0..i-1]`, tổng đoạn `[l, r]` bằng `prefix[r + 1] - prefix[l]`, chỉ O(1).
+
+### Kiến thức cần có trước
+
+- Mảng tổng tiền tố và công thức hiệu hai tiền tố.
+- Kiểm tra ký tự có thuộc một tập hợp nhỏ (tập nguyên âm).
+- Bài nền: [1. Two Sum](01-mang-va-bang-bam.md#p0001) cho tư duy "tính trước để tra cứu nhanh".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `words = ["aba", "bcb", "ece", "aa", "e"]`. Cờ là `[1, 0, 1, 1, 1]`, tiền tố là `[0, 1, 1, 2, 3, 4]`.
+
+```mermaid
+flowchart LR
+    W["words:<br/>aba, bcb, ece, aa, e"] --> F["Cờ đẹp:<br/>1, 0, 1, 1, 1"]
+    F --> P["prefix:<br/>0, 1, 1, 2, 3, 4"]
+    P --> Q1["Truy vấn [0, 2]:<br/>prefix[3] - prefix[0] = 2"]
+    P --> Q2["Truy vấn [1, 4]:<br/>prefix[5] - prefix[1] = 3"]
+    P --> Q3["Truy vấn [1, 1]:<br/>prefix[2] - prefix[1] = 0"]
+```
+
+Hiệu hai tiền tố "cắt" đúng phần giữa:
+
+```mermaid
+flowchart TD
+    A["prefix[r + 1]: đếm từ 0 đến r"] --> C["Hiệu = đếm từ l đến r"]
+    B["prefix[l]: đếm từ 0 đến l - 1"] --> C
+```
+
+Mảng tiền tố có độ dài `n + 1` với `prefix[0] = 0` để truy vấn bắt đầu từ chỉ số 0 không cần xử lý riêng.
+
+### Các bước giải
+
+1. Tạo `prefix` độ dài `n + 1`, `prefix[0] = 0`.
+2. Với mỗi từ `words[i]`, `prefix[i + 1] = prefix[i] + (1 nếu từ đẹp, ngược lại 0)`.
+3. Với mỗi truy vấn `[l, r]`, kết quả là `prefix[r + 1] - prefix[l]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q): một lượt dựng tiền tố, mỗi truy vấn O(1).
+- **Bộ nhớ:** O(n) cho mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Mẫu "**đổi điều kiện thành cờ 0/1 rồi lấy tổng tiền tố**" dùng để đếm số phần tử thỏa điều kiện trong mọi đoạn.
+- Quy ước `prefix` dài `n + 1` giúp tránh lỗi lệch một (off-by-one) ở biên trái.
+- Tách phần "không phụ thuộc truy vấn" ra tính trước là chìa khóa của mọi bài nhiều truy vấn.
+
+### Bài nâng cao gợi ý
+
+- [303. Range Sum Query - Immutable](#p0303): bài gốc về tổng đoạn bằng tiền tố.
+- [2055. Plates Between Candles](#p2055): tiền tố kết hợp với tìm vị trí gần nhất, khó hơn một bậc.
+- [1310. XOR Queries of a Subarray](#p1310): cùng ý tưởng nhưng với phép XOR thay cho phép cộng.
+
+### Bài liên quan (cùng tag)
+
+- [848. Shifting Letters](#p0848) (Array, Prefix Sum, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
+- [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
+- [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
+- [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
+- [2391. Minimum Amount of Time to Collect Garbage](#p2391) (Array, Prefix Sum, String)
+
+---
+
+## <a id="p2569"></a>2569. Handling Sum Queries After Update
+
+**Độ khó:** Khó · **Tag:** Array, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/handling-sum-queries-after-update/) · [Lời giải 4 ngôn ngữ](../../hard/2569-handling-sum-queries-after-update/)
+
+### Bài toán hỏi gì
+
+Có một mảng 0/1 và một mảng số. Các truy vấn gồm ba loại: đảo toàn bộ bit trong một đoạn của mảng thứ nhất; cộng `p` lần giá trị mảng thứ nhất vào từng vị trí tương ứng của mảng thứ hai; và hỏi tổng mảng thứ hai. Trả về kết quả của các truy vấn hỏi tổng theo thứ tự.
+
+### Cách nghĩ
+
+- **Ngây thơ:** làm đúng như mô tả, mỗi truy vấn đảo bit hay cộng đều duyệt cả đoạn, O(n) mỗi lần, tổng O(n·q) tới 10^10 phép tính. Quá chậm.
+- **Quan sát 1: không cần từng phần tử của `nums2`.** Ta chỉ bao giờ hỏi **tổng** của nó. Truy vấn loại 2 cộng `p` vào đúng những vị trí mà `nums1[i] = 1`, nên tổng tăng thêm `p × (số bit 1 trong nums1)`. Vậy `nums2` co lại thành một biến `total`.
+- **Quan sát 2: bài toán còn lại là đếm số bit 1 dưới các phép đảo đoạn.** Đây là bài kinh điển của **cây phân đoạn với lan truyền lười (lazy propagation)**. Mấu chốt: một đoạn dài `len` có `c` bit 1, sau khi đảo sẽ có `len - c` bit 1, tính được ngay mà không cần đi xuống con. Đảo hai lần thì như không đảo, nên cờ lười chỉ là một bit bật/tắt.
+- Sau hai quan sát, một bài "Hard" trở thành: một cây phân đoạn chuẩn + một dòng cộng dồn.
+- Lưu ý tràn số: `total` có thể vượt 2^31 (thậm chí lớn hơn nhiều), cần số nguyên 64 bit.
+
+### Kiến thức cần có trước
+
+- Cây phân đoạn (segment tree): dựng cây, cập nhật đoạn, truy vấn gốc.
+- Lan truyền lười: lưu thao tác chưa đẩy xuống con, đẩy khi cần đi sâu hơn.
+- Ý tưởng tổng tiền tố/tổng tích lũy: chỉ giữ thứ được hỏi.
+
+### Ý tưởng và sơ đồ
+
+Rút gọn bài toán:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn"] --> T{"Loại?"}
+    T -- "1: đảo đoạn l..r" --> U["Cây phân đoạn: đảo lười<br/>ones = len - ones"]
+    T -- "2: hệ số p" --> S["total += p × ones(gốc)"]
+    T -- "3: hỏi tổng" --> O(["Ghi total vào kết quả"])
+```
+
+Cập nhật lười tại một nút: nếu đoạn của nút nằm trọn trong `[l, r]` thì đảo ngay và đặt cờ; nếu chỉ giao một phần thì đẩy cờ xuống hai con rồi đi tiếp.
+
+```mermaid
+flowchart TD
+    N["Nút phủ đoạn lo..hi"] --> A{"lo..hi và l..r<br/>không giao nhau?"}
+    A -- "Đúng" --> R1(["Bỏ qua"])
+    A -- "Sai" --> B{"lo..hi nằm trọn<br/>trong l..r?"}
+    B -- "Đúng" --> C["ones = (hi - lo + 1) - ones<br/>đảo cờ lười"]
+    B -- "Sai" --> D["Đẩy cờ xuống hai con nếu có"]
+    D --> E["Đệ quy hai con"]
+    E --> F["ones = ones(trái) + ones(phải)"]
+```
+
+Ví dụ `nums1 = [1, 0, 1]`, `nums2 = [0, 0, 0]`: đảo vị trí 1 cho `[1, 1, 1]`, có 3 bit 1; truy vấn `p = 1` làm `total = 0 + 1 × 3 = 3`; truy vấn hỏi trả về 3.
+
+### Các bước giải
+
+1. Dựng cây phân đoạn trên `nums1`, mỗi nút lưu số bit 1 trong đoạn của nó.
+2. Đặt `total = sum(nums2)` bằng số nguyên 64 bit.
+3. Truy vấn `[1, l, r]`: cập nhật đảo đoạn có lan truyền lười.
+4. Truy vấn `[2, p, 0]`: `total += p × ones[gốc]`.
+5. Truy vấn `[3, 0, 0]`: thêm `total` vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q log n): dựng cây O(n), mỗi phép đảo O(log n), mỗi phép cộng và hỏi O(1).
+- **Bộ nhớ:** O(n) cho mảng cây kích thước 4n và mảng cờ.
+
+### Sau bài này bạn nên biết
+
+- **Chỉ giữ thứ được hỏi:** khi đề chỉ hỏi tổng, đừng duy trì từng phần tử. Rất nhiều bài "Hard" trở nên dễ nhờ bước rút gọn này.
+- **Lazy flip:** thao tác đảo có hai tính chất đẹp: tính được kết quả mới của cả đoạn từ thông tin tổng hợp (`len - ones`), và tự triệt tiêu khi áp hai lần (cờ dùng XOR).
+- **Nhớ đẩy cờ trước khi đi xuống** và cập nhật lại nút cha sau khi đi lên; quên một trong hai là lỗi phổ biến nhất của cây phân đoạn lười.
+- Dùng 64 bit cho `total`; trong JavaScript, số thường chính xác tới 2^53.
+
+### Bài nâng cao gợi ý
+
+- [307. Range Sum Query - Mutable](#p0307): cây phân đoạn (hoặc cây Fenwick) cơ bản với cập nhật điểm.
+- [715. Range Module](12-ma-tran-khoang-mo-phong.md#p0715): cập nhật cả đoạn kèm lan truyền lười trên các khoảng.
+- [699. Falling Squares](#p0699): cây phân đoạn với gán đoạn và truy vấn cực đại.
+- [2286. Booking Concert Tickets in Groups](#p2286): cây phân đoạn kết hợp tìm kiếm trên cây.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Segment Tree)
+- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Segment Tree)
+
+---
+
+## <a id="p2574"></a>2574. Left and Right Sum Differences
+
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/left-and-right-sum-differences/) · [Lời giải 4 ngôn ngữ](../../easy/2574-left-and-right-sum-differences/)
+
+### Bài toán hỏi gì
+
+Với mỗi vị trí trong mảng, lấy tổng các phần tử nằm hẳn bên trái nó và tổng các phần tử nằm hẳn bên phải nó, rồi ghi lại trị tuyệt đối của hiệu hai tổng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí, cộng lại cả bên trái và bên phải: O(n²). Với mảng nhỏ vẫn chạy, nhưng lặp lại cùng một phép cộng rất nhiều lần.
+- **Quan sát:** khi đi từ vị trí `i` sang `i + 1`, tổng trái chỉ **thêm** `nums[i]`, tổng phải chỉ **bớt** `nums[i + 1]`. Không cần tính lại từ đầu.
+- Vậy chỉ cần hai biến chạy: `left` bắt đầu từ 0, `right` bắt đầu từ tổng cả mảng. Ở mỗi vị trí, trước tiên bớt phần tử hiện tại khỏi `right` (nó không nằm bên phải chính nó), ghi `|left - right|`, rồi mới cộng phần tử vào `left`.
+- Thứ tự "bớt, ghi, cộng" là chỗ dễ sai nhất; đặt sai một bước là lệch một phần tử.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố (prefix sum).
+- Hiểu quan hệ `tổng phải = tổng toàn bộ - tổng trái - phần tử hiện tại`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [10, 4, 8, 3]`, tổng 25:
+
+```mermaid
+flowchart LR
+    A["i=0: left=0, right=15<br/>ghi 15"] --> B["i=1: left=10, right=11<br/>ghi 1"]
+    B --> C["i=2: left=14, right=3<br/>ghi 11"]
+    C --> D["i=3: left=22, right=0<br/>ghi 22"]
+```
+
+Thứ tự thao tác trong vòng lặp:
+
+```mermaid
+flowchart TD
+    S["Lấy x = nums[i]"] --> R["right -= x"]
+    R --> W["Ghi |left - right|"]
+    W --> L["left += x"]
+    L --> S
+```
+
+### Các bước giải
+
+1. `right = tổng của mảng`, `left = 0`.
+2. Với mỗi phần tử `x` theo thứ tự: `right -= x`; thêm `|left - right|` vào kết quả; `left += x`.
+3. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt tính tổng, một lượt duyệt.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Hai tổng chạy ngược chiều** (trái tăng, phải giảm) thay cho hai mảng tiền tố/hậu tố, tiết kiệm bộ nhớ.
+- Mẫu "trái của i và phải của i, không tính chính i" xuất hiện rất nhiều: điểm cân bằng, tích trừ chính nó, chia mảng làm hai.
+- Luôn tự hỏi phần tử hiện tại thuộc về bên nào để tránh lệch một (off-by-one).
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](#p0724): tìm vị trí mà tổng trái bằng tổng phải, cùng kỹ thuật.
+- [1991. Find the Middle Index in Array](#p1991): gần như giống bài trên, luyện lại mẫu.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): thay tổng bằng tích, cần tiền tố và hậu tố.
+- [2270. Number of Ways to Split Array](#p2270): so sánh tổng trái và tổng phải tại mỗi điểm cắt.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2588"></a>2588. Count the Number of Beautiful Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-beautiful-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2588-count-the-number-of-beautiful-subarrays/)
+
+### Bài toán hỏi gì
+
+Một thao tác chọn hai vị trí khác nhau trong mảng con cùng một bit đang bật ở cả hai, rồi tắt bit đó ở cả hai vị trí. Mảng con "đẹp" nếu có thể dùng các thao tác đưa mọi phần tử về 0. Đếm số mảng con đẹp.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi mảng con O(n²), với mỗi mảng con mô phỏng các thao tác: quá chậm, và mô phỏng cũng rắc rối.
+- **Đặt câu hỏi đúng:** thao tác làm gì với **từng bit riêng lẻ**? Nó xóa đúng **hai** lần xuất hiện của một bit, và các bit không ảnh hưởng nhau. Vậy bit `b` xóa hết được khi và chỉ khi nó bật ở **số chẵn** phần tử.
+- "Mọi bit đều bật số chẵn lần" chính là "**XOR của mảng con bằng 0**". Điều kiện thao tác phức tạp đã biến thành một điều kiện số học gọn gàng.
+- Mảng con `(i, j]` có XOR bằng `prefix[j] ^ prefix[i]`, bằng 0 khi và chỉ khi `prefix[i] == prefix[j]`. Bài toán thành: **đếm số cặp tiền tố XOR bằng nhau**.
+- Đây đúng là mẫu của [560. Subarray Sum Equals K](#p0560) (tổng tiền tố + bảng băm đếm), chỉ thay phép cộng bằng XOR. Khởi tạo bảng với `{0: 1}` cho tiền tố rỗng.
+
+### Kiến thức cần có trước
+
+- Phép XOR: `a ^ a = 0`, `a ^ 0 = a`, giao hoán, kết hợp.
+- Tổng tiền tố và mẹo đếm cặp bằng bảng băm như [560. Subarray Sum Equals K](#p0560).
+- Tư duy theo từng bit độc lập.
+
+### Ý tưởng và sơ đồ
+
+Từ điều kiện thao tác tới bài đếm cặp:
+
+```mermaid
+flowchart TD
+    A["Mỗi thao tác xóa 2 lần xuất hiện<br/>của cùng một bit"] --> B["Bit b xóa hết được<br/>⇔ bật ở số chẵn phần tử"]
+    B --> C["Mảng con đẹp<br/>⇔ XOR mảng con = 0"]
+    C --> D["⇔ prefix[i] = prefix[j]"]
+    D --> E(["Đếm cặp tiền tố XOR bằng nhau<br/>bằng bảng băm"])
+```
+
+Ví dụ `nums = [4, 3, 1, 2, 4]`:
+
+```mermaid
+flowchart LR
+    S["seen = {0:1}"] --> A["x=4<br/>prefix=4<br/>+0"] --> B["x=3<br/>prefix=7<br/>+0"] --> C["x=1<br/>prefix=6<br/>+0"] --> D["x=2<br/>prefix=4<br/>+1 (gặp 4)"] --> E["x=4<br/>prefix=0<br/>+1 (gặp 0)"]
+    E --> R(["count = 2"])
+```
+
+Hai mảng con đẹp tương ứng là `[3, 1, 2]` (giữa hai lần prefix = 4) và cả mảng (giữa prefix rỗng và prefix cuối, đều bằng 0).
+
+### Các bước giải
+
+1. `seen = {0: 1}`, `prefix = 0`, `count = 0`.
+2. Với mỗi `x`: `prefix ^= x`; cộng `seen[prefix]` (0 nếu chưa có) vào `count`; tăng `seen[prefix]`.
+3. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trung bình nhờ bảng băm.
+- **Bộ nhớ:** O(n) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác tác động lên bit, hãy xét **từng bit riêng**: thường sẽ lộ ra điều kiện chẵn lẻ, tức là XOR.
+- Mẫu "tiền tố + bảng băm" dùng được cho mọi phép toán có phần tử nghịch đảo: cộng (tổng), XOR (chính nó là nghịch đảo), lấy dư.
+- Nhớ khởi tạo `{0: 1}`, nếu không sẽ bỏ sót các mảng con bắt đầu từ chỉ số 0.
+- Số mảng con có thể tới khoảng 5·10^9, vượt `int`: C# trả về `long`.
+
+### Bài nâng cao gợi ý
+
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442): cũng quy về hai tiền tố XOR bằng nhau, nhưng đếm có trọng số theo độ dài.
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](#p1371): chẵn lẻ của nhiều đại lượng gói thành mặt nạ bit, rồi tìm hai tiền tố bằng nhau.
+- [1915. Number of Wonderful Substrings](05-toan-va-bit.md#p1915): đếm chuỗi con theo mặt nạ chẵn lẻ, cho phép lệch một bit.
+- [974. Subarray Sums Divisible by K](#p0974): cùng mẫu đếm cặp tiền tố, với phép lấy dư.
+
+### Bài liên quan (cùng tag)
+
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Bit Manipulation, Hash Table, Prefix Sum)
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Bit Manipulation, Hash Table, Prefix Sum)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
+- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421) (Array, Bit Manipulation, Hash Table)
+- [491. Non-decreasing Subsequences](09-quay-lui.md#p0491) (Array, Bit Manipulation, Hash Table)
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)

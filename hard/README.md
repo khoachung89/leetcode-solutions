@@ -1,6 +1,6 @@
 # Hard problems
 
-441 solved. Back to the [main index](../README.md).
+462 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -445,3 +445,24 @@
 | 2488 | [Count Subarrays With Median K](2488-count-subarrays-with-median-k/solution.md) | Hard | Array, Hash Table, Prefix Sum | Balance counting around k's position |
 | 2493 | [Divide Nodes Into the Maximum Number of Groups](2493-divide-nodes-into-the-maximum-number-of-groups/solution.md) | Hard | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | BFS from every node, best depth per component |
 | 2499 | [Minimum Total Cost to Make Arrays Unequal](2499-minimum-total-cost-to-make-arrays-unequal/solution.md) | Hard | Array, Hash Table, Greedy, Counting | Majority value among clashes, cheapest helpers greedily |
+| 2503 | [Maximum Number of Points From Grid Queries](2503-maximum-number-of-points-from-grid-queries/solution.md) | Hard | Array, Two Pointers, Breadth-First Search, Union-Find, Sorting, Heap (Priority Queue), Matrix | Offline sorted queries + min-heap flood fill |
+| 2508 | [Add Edges to Make Degrees of All Nodes Even](2508-add-edges-to-make-degrees-of-all-nodes-even/solution.md) | Hard | Hash Table, Graph Theory | Case analysis on the number of odd-degree nodes |
+| 2509 | [Cycle Length Queries in a Tree](2509-cycle-length-queries-in-a-tree/solution.md) | Hard | Array, Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor | LCA in a heap-numbered tree by halving labels |
+| 2514 | [Count Anagrams](2514-count-anagrams/solution.md) | Hard | Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem | Multinomial coefficients with modular inverse factorials |
+| 2518 | [Number of Great Partitions](2518-number-of-great-partitions/solution.md) | Hard | Array, Dynamic Programming | Complement counting with a 0/1 knapsack over small sums |
+| 2528 | [Maximize the Minimum Powered City](2528-maximize-the-minimum-powered-city/solution.md) | Hard | Array, Binary Search, Greedy, Queue, Sliding Window, Prefix Sum | Binary search on the answer, greedy placement with a difference array |
+| 2532 | [Time to Cross a Bridge](2532-time-to-cross-a-bridge/solution.md) | Hard | Array, Heap (Priority Queue), Simulation | Event simulation with four priority queues |
+| 2538 | [Difference Between Maximum and Minimum Price Sum](2538-difference-between-maximum-and-minimum-price-sum/solution.md) | Hard | Array, Dynamic Programming, Tree, Depth-First Search, DP on Trees | Tree DP on paths with one end left out |
+| 2543 | [Check if Point Is Reachable](2543-check-if-point-is-reachable/solution.md) | Hard | Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor | GCD invariant: the gcd must be a power of two |
+| 2547 | [Minimum Cost to Split an Array](2547-minimum-cost-to-split-an-array/solution.md) | Hard | Array, Hash Table, Dynamic Programming, Counting | Partition DP with running duplicate count |
+| 2551 | [Put Marbles in Bags](2551-put-marbles-in-bags/solution.md) | Hard | Array, Greedy, Sorting, Heap (Priority Queue) | Greedy: sort boundary pair sums |
+| 2552 | [Count Increasing Quadruplets](2552-count-increasing-quadruplets/solution.md) | Hard | Array, Dynamic Programming, Binary Indexed Tree, Enumeration, Prefix Sum | O(n^2) DP counting 132-triplets per middle index |
+| 2561 | [Rearranging Fruits](2561-rearranging-fruits/solution.md) | Hard | Array, Hash Table, Greedy, Sort | Count surplus, pair cheapest with dearest, or swap via the global minimum |
+| 2565 | [Subsequence With the Minimum Score](2565-subsequence-with-the-minimum-score/solution.md) | Hard | Two Pointers, String, Binary Search | Prefix and suffix greedy matching with two pointers |
+| 2569 | [Handling Sum Queries After Update](2569-handling-sum-queries-after-update/solution.md) | Hard | Array, Segment Tree | Segment tree with lazy range flip counting ones |
+| 2573 | [Find the String with LCP](2573-find-the-string-with-lcp/solution.md) | Hard | Array, String, Dynamic Programming, Greedy, Union-Find, Matrix | Greedy letter assignment, then DP verification of the LCP table |
+| 2577 | [Minimum Time to Visit a Cell In a Grid](2577-minimum-time-to-visit-a-cell-in-a-grid/solution.md) | Hard | Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path | Dijkstra with parity-adjusted waiting |
+| 2581 | [Count Number of Possible Root Nodes](2581-count-number-of-possible-root-nodes/solution.md) | Hard | Array, Hash Table, Dynamic Programming, Tree, Depth-First Search | Rerooting: count for one root, adjust across each edge |
+| 2584 | [Split the Array to Make Coprime Products](2584-split-the-array-to-make-coprime-products/solution.md) | Hard | Array, Hash Table, Math, Number Theory, Prime Factorization | Prime factorization + last occurrence of each prime (interval reach) |
+| 2585 | [Number of Ways to Earn Points](2585-number-of-ways-to-earn-points/solution.md) | Hard | Array, Dynamic Programming, Knapsack Problem, Multiple Knapsack | Bounded knapsack counting DP |
+| 2589 | [Minimum Time to Complete All Tasks](2589-minimum-time-to-complete-all-tasks/solution.md) | Hard | Array, Binary Search, Stack, Greedy, Sorting | Greedy by end time, fill latest free seconds |

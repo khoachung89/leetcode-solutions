@@ -1,6 +1,6 @@
 # Easy problems
 
-474 solved. Back to the [main index](../README.md).
+496 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -478,3 +478,25 @@
 | 2490 | [Circular Sentence](2490-circular-sentence/solution.md) | Easy | String | Check characters around each space |
 | 2496 | [Maximum Value of a String in an Array](2496-maximum-value-of-a-string-in-an-array/solution.md) | Easy | Array, String | Direct evaluation |
 | 2500 | [Delete Greatest Value in Each Row](2500-delete-greatest-value-in-each-row/solution.md) | Easy | Array, Sorting, Heap (Priority Queue), Matrix, Simulation | Sort each row, sum column maxima |
+| 2506 | [Count Pairs Of Similar Strings](2506-count-pairs-of-similar-strings/solution.md) | Easy | Array, Hash Table, String, Bit Manipulation, Counting | Bitmask of letters + counting equal masks |
+| 2511 | [Maximum Enemy Forts That Can Be Captured](2511-maximum-enemy-forts-that-can-be-captured/solution.md) | Easy | Array, Two Pointers | One pass remembering the last non-zero cell |
+| 2515 | [Shortest Distance to Target String in a Circular Array](2515-shortest-distance-to-target-string-in-a-circular-array/solution.md) | Easy | Array, String | Linear scan with circular distance min(d, n - d) |
+| 2520 | [Count the Digits That Divide a Number](2520-count-the-digits-that-divide-a-number/solution.md) | Easy | Math | Peel digits with % 10 and test divisibility |
+| 2525 | [Categorize Box According to Criteria](2525-categorize-box-according-to-criteria/solution.md) | Easy | Math | Two boolean flags, 64-bit volume |
+| 2529 | [Maximum Count of Positive Integer and Negative Integer](2529-maximum-count-of-positive-integer-and-negative-integer/solution.md) | Easy | Array, Binary Search, Counting | Two lower-bound binary searches (for 0 and for 1) |
+| 2535 | [Difference Between Element Sum and Digit Sum of an Array](2535-difference-between-element-sum-and-digit-sum-of-an-array/solution.md) | Easy | Array, Math | Digit extraction with % 10 and / 10 |
+| 2540 | [Minimum Common Value](2540-minimum-common-value/solution.md) | Easy | Array, Hash Table, Two Pointers, Binary Search | Two pointers on sorted arrays |
+| 2544 | [Alternating Digit Sum](2544-alternating-digit-sum/solution.md) | Easy | Math | Digit extraction with an alternating sign |
+| 2549 | [Count Distinct Numbers on Board](2549-count-distinct-numbers-on-board/solution.md) | Easy | Array, Hash Table, Math, Simulation | Math: x - 1 always divides x mod (x - 1) = 1 |
+| 2553 | [Separate the Digits in an Array](2553-separate-the-digits-in-an-array/solution.md) | Easy | Array, Simulation | Simulation: digits via decimal string |
+| 2558 | [Take Gifts From the Richest Pile](2558-take-gifts-from-the-richest-pile/solution.md) | Easy | Array, Heap (Priority Queue), Simulation | Max-heap simulation |
+| 2562 | [Find the Array Concatenation Value](2562-find-the-array-concatenation-value/solution.md) | Easy | Array, Two Pointers, Simulation | Two pointers from both ends |
+| 2566 | [Maximum Difference by Remapping a Digit](2566-maximum-difference-by-remapping-a-digit/solution.md) | Easy | Math, Greedy | Greedy: change the most significant digit that can still change |
+| 2570 | [Merge Two 2D Arrays by Summing Values](2570-merge-two-2d-arrays-by-summing-values/solution.md) | Easy | Array, Hash Table, Two Pointers | Two pointers merge of sorted lists |
+| 2574 | [Left and Right Sum Differences](2574-left-and-right-sum-differences/solution.md) | Easy | Array, Prefix Sum | Running left sum and remaining right sum |
+| 2578 | [Split With Minimum Sum](2578-split-with-minimum-sum/solution.md) | Easy | Math, Greedy, Sorting | Sort digits and deal them alternately |
+| 2582 | [Pass the Pillow](2582-pass-the-pillow/solution.md) | Easy | Math, Simulation | Divide time into sweeps of length n - 1 |
+| 2586 | [Count the Number of Vowel Strings in Range](2586-count-the-number-of-vowel-strings-in-range/solution.md) | Easy | Array, String, Counting | Linear scan checking first and last character |
+| 2591 | [Distribute Money to Maximum Children](2591-distribute-money-to-maximum-children/solution.md) | Easy | Math, Greedy | Greedy: give 1 each, then 7 more, fix two corner cases |
+| 2595 | [Number of Even and Odd Bits](2595-number-of-even-and-odd-bits/solution.md) | Easy | Bit Manipulation | Bit scan with index parity |
+| 2600 | [K Items With the Maximum Sum](2600-k-items-with-the-maximum-sum/solution.md) | Easy | Math, Greedy | Greedy: ones, then zeros, then minus ones |

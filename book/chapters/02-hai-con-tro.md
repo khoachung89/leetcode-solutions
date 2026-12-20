@@ -124,6 +124,11 @@ flowchart TD
 | 2149 | [Rearrange Array Elements by Sign](#p2149) | Trung bình | Two write pointers: even slots for positives, odd for negatives |
 | 2193 | [Minimum Number of Moves to Make Palindrome](#p2193) | Khó | Greedy two pointers: fix the outer pair, bubble the partner |
 | 2337 | [Move Pieces to Obtain a String](#p2337) | Trung bình | Two pointers over the pieces, skipping blanks |
+| 2511 | [Maximum Enemy Forts That Can Be Captured](#p2511) | Dễ | One pass remembering the last non-zero cell |
+| 2540 | [Minimum Common Value](#p2540) | Dễ | Two pointers on sorted arrays |
+| 2562 | [Find the Array Concatenation Value](#p2562) | Dễ | Two pointers from both ends |
+| 2565 | [Subsequence With the Minimum Score](#p2565) | Khó | Prefix and suffix greedy matching with two pointers |
+| 2592 | [Maximize Greatness of an Array](#p2592) | Trung bình | Sort + two pointers greedy matching |
 
 ---
 
@@ -2820,9 +2825,9 @@ flowchart LR
 - [826. Most Profit Assigning Work](#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
-- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -3812,9 +3817,9 @@ flowchart TD
 - [611. Valid Triangle Number](#p0611) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
-- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -6982,3 +6987,384 @@ flowchart TD
 - [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 - [165. Compare Version Numbers](#p0165) (String, Two Pointers)
 - [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p2511"></a>2511. Maximum Enemy Forts That Can Be Captured
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-enemy-forts-that-can-be-captured/) · [Lời giải 4 ngôn ngữ](../../easy/2511-maximum-enemy-forts-that-can-be-captured/)
+
+### Bài toán hỏi gì
+
+Mỗi ô của mảng là `1` (pháo đài của ta), `-1` (ô trống) hoặc `0` (pháo đài địch). Quân ta có thể đi từ một pháo đài của mình tới một ô trống theo một hướng, chỉ băng qua pháo đài địch và chiếm hết chúng. Tìm số pháo đài địch lớn nhất chiếm được trong một lần hành quân.
+
+### Cách nghĩ
+
+- **Ngây thơ:** từ mỗi ô `1`, đi sang trái và sang phải qua các số `0` xem có gặp `-1` không: O(n²) trong trường hợp xấu.
+- **Đổi góc nhìn:** một cuộc hành quân hợp lệ chính là **một đoạn toàn số 0** mà hai đầu là `1` và `-1` (thứ tự nào cũng được, vì đi được cả hai hướng).
+- Mỗi đoạn 0 tối đại bị chặn bởi **hai ô khác 0 gần nhất** hai bên. Vậy chỉ cần nhìn các cặp **ô khác 0 liên tiếp**: nếu chúng trái dấu, toàn bộ số 0 ở giữa bị chiếm được.
+- Điều này cho lời giải một lượt: nhớ vị trí ô khác 0 gần nhất phía trước. Đây là một dạng **hai con trỏ** rất nhẹ: con trỏ `last` và con trỏ duyệt `i`.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng một lượt và lưu "phần tử quan trọng gần nhất".
+- Tư duy đoạn con tối đại (maximal run), như đếm dãy số 1 liên tiếp dài nhất.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `forts = [1, 0, 0, -1, 0, 0, 0, 0, 1]`. Các ô khác 0 nằm ở chỉ số 0, 3, 8:
+
+```mermaid
+flowchart LR
+    A["chỉ số 0: 1"] -- "giữa có 2 số 0<br/>trái dấu: chiếm 2" --> B["chỉ số 3: -1"]
+    B -- "giữa có 4 số 0<br/>trái dấu: chiếm 4" --> C["chỉ số 8: 1"]
+    C --> R(["Đáp án = max(2, 4) = 4"])
+```
+
+Xử lý tại mỗi ô:
+
+```mermaid
+flowchart TD
+    S["Xét ô i"] --> Z{"forts[i] khác 0?"}
+    Z -- "không" --> S
+    Z -- "có" --> L{"last tồn tại và<br/>forts[last] = -forts[i]?"}
+    L -- "có" --> U["best = max(best, i - last - 1)"]
+    L -- "không" --> M["last = i"]
+    U --> M
+    M --> S
+```
+
+### Các bước giải
+
+1. Đặt `best = 0`, `last = -1` (chưa gặp ô khác 0).
+2. Duyệt `i` từ trái sang phải. Bỏ qua ô bằng 0.
+3. Ở ô khác 0: nếu `last >= 0` và `forts[last] == -forts[i]`, cập nhật `best` bằng `i - last - 1`.
+4. Gán `last = i`. Cuối cùng trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện chỉ liên quan tới **hai đầu của một đoạn**, hãy nghĩ tới việc duyệt các "mốc" liên tiếp thay vì mở rộng từ từng điểm.
+- Điều kiện trái dấu viết gọn `forts[last] == -forts[i]`; hai ô cùng dấu (`1 ... 1` hoặc `-1 ... -1`) không cho cuộc hành quân nào.
+- Cẩn thận với số 0 ở đầu hoặc cuối mảng: chúng không bị chặn ở một phía nên không bao giờ chiếm được.
+- Đoạn liền nhau `1, -1` cho 0 pháo đài, vẫn hợp lệ nhưng không làm tăng đáp án.
+
+### Bài nâng cao gợi ý
+
+- [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485): mẫu đếm đoạn liên tiếp tối đại cơ bản.
+- [821. Shortest Distance to a Character](#p0821): nhớ vị trí mốc gần nhất từ hai phía.
+- [1446. Consecutive Characters](04-xu-ly-chuoi.md#p1446): đoạn ký tự giống nhau dài nhất, cùng kiểu duyệt một lượt.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p2540"></a>2540. Minimum Common Value
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-common-value/) · [Lời giải 4 ngôn ngữ](../../easy/2540-minimum-common-value/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng đã sắp xếp không giảm. Tìm giá trị nhỏ nhất xuất hiện ở cả hai mảng; nếu không có giá trị chung thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi phần tử của mảng 1, quét cả mảng 2: O(n·m).
+- **Dùng bảng băm:** cho mảng 1 vào tập hợp, duyệt mảng 2 theo thứ tự tăng dần, phần tử đầu tiên có trong tập là đáp án. O(n + m) thời gian nhưng tốn O(n) bộ nhớ, và chưa tận dụng việc mảng đã sắp xếp.
+- **Tận dụng sắp xếp:** đặt một con trỏ ở đầu mỗi mảng. Nếu `nums1[i] < nums2[j]` thì `nums1[i]` không thể có trong mảng 2 nữa (mọi phần tử từ `j` trở đi đều ≥ `nums2[j]`), nên bỏ nó, tăng `i`. Đối xứng cho trường hợp ngược lại. Lần đầu hai giá trị bằng nhau chính là giá trị chung nhỏ nhất vì ta đi theo thứ tự tăng dần.
+- Đây đúng là bước **trộn (merge)** của merge sort, chỉ dừng sớm.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ trên hai mảng đã sắp xếp.
+- Bước trộn trong merge sort: [88. Merge Sorted Array](#p0088).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["i = 0, j = 0"] --> B{"Cả hai còn phần tử?"}
+    B -- "Không" --> N(["Trả về -1"])
+    B -- "Có" --> E{"nums1[i] == nums2[j]?"}
+    E -- "Có" --> R(["Trả về nums1[i]"])
+    E -- "Không" --> L{"nums1[i] < nums2[j]?"}
+    L -- "Có" --> I["i += 1"] --> B
+    L -- "Không" --> J["j += 1"] --> B
+```
+
+Ví dụ `[1, 2, 3, 6]` và `[2, 3, 4, 5]`: so `1` với `2`, bỏ `1`; so `2` với `2`, bằng nhau, trả về `2`.
+
+### Các bước giải
+
+1. Đặt `i = j = 0`.
+2. Trong khi cả hai con trỏ còn trong mảng: nếu hai giá trị bằng nhau thì trả về; nếu không, tăng con trỏ đang chỉ giá trị nhỏ hơn.
+3. Ra khỏi vòng lặp thì trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Hai mảng đã sắp xếp + câu hỏi về giao, hợp, trộn: nghĩ ngay tới **hai con trỏ**.
+- Lý do bỏ được phần tử nhỏ hơn là tính đơn điệu: nó không thể gặp phần tử bằng nó ở phía trước mảng kia.
+- Cách khác: với mỗi phần tử của mảng ngắn, tìm nhị phân trong mảng dài, O(n log m), có lợi khi một mảng rất ngắn.
+
+### Bài nâng cao gợi ý
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349): tìm toàn bộ giao, bằng tập hợp hoặc hai con trỏ.
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350): giao có tính bội, hai con trỏ sau khi sắp xếp.
+- [2570. Merge Two 2D Arrays by Summing Values](01-mang-va-bang-bam.md#p2570): trộn hai danh sách đã sắp theo khóa bằng hai con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Two Pointers)
+- [1346. Check If N and Its Double Exist](01-mang-va-bang-bam.md#p1346) (Array, Binary Search, Hash Table, Two Pointers)
+- [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Hash Table, Two Pointers)
+- [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
+
+---
+
+## <a id="p2562"></a>2562. Find the Array Concatenation Value
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-array-concatenation-value/) · [Lời giải 4 ngôn ngữ](../../easy/2562-find-the-array-concatenation-value/)
+
+### Bài toán hỏi gì
+
+Lặp lại việc lấy số đầu và số cuối của mảng, ghép chữ số của chúng lại (số đầu đứng trước) rồi cộng vào tổng; nếu chỉ còn một số ở giữa thì cộng chính nó. Trả về tổng cuối cùng.
+
+### Cách nghĩ
+
+- **Mô phỏng thật sự xóa phần tử** khỏi đầu mảng tốn O(n) mỗi lần (dịch mảng), tổng O(n²). Không cần thiết.
+- **Quan sát:** "lấy ở hai đầu và tiến dần vào giữa" chính là hình ảnh của **hai con trỏ** `i` (từ trái) và `j` (từ phải). Không xóa gì cả, chỉ di chuyển con trỏ.
+- **Ghép số:** ghép `a` và `b` tương đương `a · 10^d + b`, với `d` là số chữ số của `b`. Cách dễ hơn là đổi sang chuỗi, nối, rồi đổi lại số.
+- Phần tử giữa (khi `n` lẻ) được xử lý khi hai con trỏ gặp nhau: `i == j`.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ đi ngược chiều nhau.
+- Chuyển đổi giữa số và chuỗi; đếm số chữ số của một số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [5, 14, 13, 8, 12]`:
+
+```mermaid
+flowchart LR
+    A["i = 0, j = 4<br/>ghép 5 và 12 = 512"] --> B["i = 1, j = 3<br/>ghép 14 và 8 = 148"]
+    B --> C["i = j = 2<br/>cộng 13"]
+    C --> R(["Tổng = 512 + 148 + 13 = 673"])
+```
+
+Cách ghép bằng số học, không dùng chuỗi:
+
+```mermaid
+flowchart TD
+    G["Ghép a = 14 với b = 8"] --> D["b có 1 chữ số<br/>nên nhân a với 10"]
+    D --> V(["14 · 10 + 8 = 148"])
+```
+
+### Các bước giải
+
+1. Đặt `i = 0`, `j = n - 1`, `total = 0`.
+2. Khi `i < j`: cộng số ghép từ `nums[i]` và `nums[j]` vào `total`; tăng `i`, giảm `j`.
+3. Nếu `i == j`, cộng thêm `nums[i]`.
+4. Trả về `total` (kiểu `long` trong C#).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · D), D là số chữ số (tối đa 5), thực chất O(n).
+- **Bộ nhớ:** O(1) bộ nhớ phụ.
+
+### Sau bài này bạn nên biết
+
+- "Xóa ở hai đầu" gần như luôn thay được bằng hai con trỏ, tránh chi phí dịch mảng.
+- Ghép số bằng công thức `a · 10^d + b`; chú ý tràn số khi kết quả lớn (ví dụ `10000` ghép `10000` ra `1000010000`, vượt hai tỷ nếu số lớn hơn nữa).
+- Trường hợp `n` lẻ: phần tử giữa chỉ được cộng một lần.
+
+### Bài nâng cao gợi ý
+
+- [125. Valid Palindrome](#p0125): hai con trỏ từ hai đầu tiến vào giữa để so khớp.
+- [2160. Minimum Sum of Four Digit Number After Splitting Digits](05-toan-va-bit.md#p2160): luyện tách và ghép chữ số thành số.
+- [2269. Find the K-Beauty of a Number](03-cua-so-truot.md#p2269): làm việc với chuỗi chữ số con của một số.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](#p0832) (Array, Simulation, Two Pointers)
+- [2105. Watering Plants II](#p2105) (Array, Simulation, Two Pointers)
+- [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Array, Simulation, Two Pointers)
+- [2149. Rearrange Array Elements by Sign](#p2149) (Array, Simulation, Two Pointers)
+- [2161. Partition Array According to Given Pivot](12-ma-tran-khoang-mo-phong.md#p2161) (Array, Simulation, Two Pointers)
+- [2460. Apply Operations to an Array](12-ma-tran-khoang-mo-phong.md#p2460) (Array, Simulation, Two Pointers)
+
+---
+
+## <a id="p2565"></a>2565. Subsequence With the Minimum Score
+
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/subsequence-with-the-minimum-score/) · [Lời giải 4 ngôn ngữ](../../hard/2565-subsequence-with-the-minimum-score/)
+
+### Bài toán hỏi gì
+
+Ta được xóa một số ký tự khỏi chuỗi `t` sao cho phần còn lại là dãy con của `s`. "Điểm" là khoảng cách từ vị trí bị xóa đầu tiên tới vị trí bị xóa cuối cùng (tính cả hai đầu), bằng 0 nếu không xóa gì. Tìm điểm nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập ký tự bị xóa: hàm mũ. Thử mọi đoạn `[l, r]` rồi kiểm tra dãy con: O(m² · n), vẫn quá chậm.
+- **Quan sát 1: điểm chỉ phụ thuộc hai đầu mút.** Nếu đã xóa ở `l` và ở `r`, việc xóa **thêm** mọi ký tự ở giữa không làm điểm tăng, mà chỉ làm việc khớp dãy con dễ hơn. Vậy ta luôn xóa **một đoạn liên tiếp** `t[l..r]`, và bài toán trở thành: giữ một **tiền tố** và một **hậu tố** của `t` sao cho ghép lại vẫn là dãy con của `s`, với đoạn bỏ đi ngắn nhất.
+- **Quan sát 2: tiền tố và hậu tố khớp độc lập.** Tiền tố `t[0..i]` khớp tham lam từ trái sang, kết thúc ở vị trí **sớm nhất** có thể `pre[i]`. Hậu tố `t[j..]` khớp tham lam từ phải sang, bắt đầu ở vị trí **muộn nhất** có thể `suf[j]`. Hai phần ghép được khi và chỉ khi `pre[i] < suf[j]`.
+- **Quan sát 3: tính đơn điệu.** Khi `i` tăng thì `pre[i]` tăng, nên chỉ số `j` nhỏ nhất hợp lệ cũng chỉ tiến sang phải. Đây là hai con trỏ, tổng O(n + m). (Cũng có thể tìm nhị phân trên `suf`, đúng như thẻ "Binary Search" của bài.)
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng tham lam: [392. Is Subsequence](#p0392).
+- Mảng tiền tố/hậu tố ghi lại kết quả khớp từng phần.
+- Hai con trỏ cùng chiều dựa trên tính đơn điệu.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "abacaba"`, `t = "bzaa"`. Ký tự `z` không có trong `s`, nên nó buộc phải bị xóa.
+
+Khớp hậu tố từ phải sang: `t[3] = 'a'` ở vị trí 6, `t[2] = 'a'` ở vị trí 4, `t[1] = 'z'` không khớp được. Vậy `suf[2] = 4`, `suf[3] = 6`, `suf[4] = 7`, và `k = 2`.
+
+```mermaid
+flowchart TD
+    A["Không giữ tiền tố nào:<br/>xóa t[0..1] = 'bz', điểm 2"] --> B["Giữ 'b' (khớp tại vị trí 1)<br/>cần suf[r] > 1: r = 2 vì suf[2] = 4"]
+    B --> C["Xóa t[1..1] = 'z', điểm 1"]
+    C --> D["Giữ 'bz': 'z' không khớp được<br/>dừng"]
+    D --> R(["Đáp án 1"])
+```
+
+Hai mảng khớp tham lam gặp nhau ở giữa:
+
+```mermaid
+flowchart LR
+    P["Tiền tố t[0..i]<br/>khớp sớm nhất trong s<br/>kết thúc tại pos"] --> G{"suf[r] > pos?"}
+    G -- "Chưa" --> MV["Tăng r"] --> G
+    G -- "Rồi" --> S["Hậu tố t[r..]<br/>khớp muộn nhất trong s"]
+    S --> SC(["Điểm ứng viên = r - i - 1"])
+```
+
+### Các bước giải
+
+1. Dựng `suf` từ phải sang (`suf[m] = n`, vị trí không khớp được đặt `-1`). Gọi `k` là chỉ số nhỏ nhất có `suf` hợp lệ. Nếu `k = 0` thì `t` đã là dãy con: trả 0.
+2. Khởi tạo `best = k` (không giữ tiền tố nào).
+3. Duyệt `i` trên `t`, khớp `t[i]` tham lam trong `s` tại `pos`; không khớp được thì dừng.
+4. Đặt `r = max(r, i + 1)` rồi tăng `r` khi `suf[r] <= pos`. Cập nhật `best = min(best, r - i - 1)`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): mỗi con trỏ chỉ tiến, không lùi.
+- **Bộ nhớ:** O(m) cho mảng `suf`.
+
+### Sau bài này bạn nên biết
+
+- Khi chi phí chỉ phụ thuộc hai đầu mút, hãy "lấp đầy" phần giữa để đưa về bài xóa **một đoạn liên tiếp**.
+- Mẫu **tiền tố trái + hậu tố phải**: khớp tham lam từ hai phía rồi ghép bằng hai con trỏ hoặc tìm nhị phân.
+- Khớp sớm nhất từ trái và muộn nhất từ phải là hai lựa chọn "để lại nhiều chỗ nhất" cho phía bên kia.
+- Đừng quên trường hợp không cần xóa gì (điểm 0) và trường hợp phải xóa cả tiền tố.
+
+### Bài nâng cao gợi ý
+
+- [392. Is Subsequence](#p0392): nền tảng khớp dãy con tham lam.
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): kiểm tra dãy con cho nhiều chuỗi cùng lúc.
+- [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898): kết hợp tìm nhị phân với kiểm tra dãy con.
+
+### Bài liên quan (cùng tag)
+
+- [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898) (Binary Search, String, Two Pointers)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+
+---
+
+## <a id="p2592"></a>2592. Maximize Greatness of an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-greatness-of-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/2592-maximize-greatness-of-an-array/)
+
+### Bài toán hỏi gì
+
+Được phép xáo lại mảng thành một hoán vị `perm`. Đếm số vị trí mà `perm[i] > nums[i]`, và tìm số đếm lớn nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị, O(n!) – vô vọng.
+- **Bỏ vị trí đi:** vị trí không quan trọng, chỉ quan trọng **cặp ghép** (giá trị gốc, giá trị đặt lên nó). Mỗi giá trị trong mảng vừa là một "mục tiêu" cần bị vượt, vừa là một "người thách đấu" có thể vượt mục tiêu khác. Ta muốn nhiều cặp "người thách đấu > mục tiêu" nhất.
+- **Tham lam kiểu "ngựa Điền Kỵ":** sắp xếp tăng dần. Mục tiêu nhỏ nhất là dễ vượt nhất, nên dùng người thách đấu **nhỏ nhất đủ sức** để vượt nó, dành giá trị lớn cho mục tiêu khó hơn.
+- Cài đặt bằng hai con trỏ trên cùng một mảng đã sắp: con trỏ `matched` chỉ vào mục tiêu nhỏ nhất chưa bị vượt; duyệt từng giá trị `x` như người thách đấu, nếu `x > arr[matched]` thì ghép và tăng `matched`. Nếu không vượt được, `x` không vượt được mục tiêu nào đang chờ (chúng đều ≥ mục tiêu nhỏ nhất), nên bỏ qua.
+- Những giá trị không ghép được vẫn được đặt vào các vị trí còn lại, chỉ là không tính điểm.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và kỹ thuật hai con trỏ.
+- Lập luận tham lam "dùng thứ vừa đủ" (như [455. Assign Cookies](#p0455)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 3, 5, 2, 1, 3, 1]`, sắp xếp được `[1, 1, 1, 2, 3, 3, 5]`.
+
+```mermaid
+flowchart LR
+    A["x = 1, 1, 1<br/>không lớn hơn arr[0] = 1"] --> B["x = 2 > arr[0] = 1<br/>matched = 1"]
+    B --> C["x = 3 > arr[1] = 1<br/>matched = 2"]
+    C --> D["x = 3 > arr[2] = 1<br/>matched = 3"]
+    D --> E["x = 5 > arr[3] = 2<br/>matched = 4"]
+    E --> R(["Kết quả 4"])
+```
+
+```mermaid
+flowchart TD
+    X["Lấy x tiếp theo<br/>trong mảng đã sắp"] --> Q{"x > arr[matched]?"}
+    Q -- "Có" --> M["Ghép x với mục tiêu<br/>matched += 1"] --> X
+    Q -- "Không" --> S["x không vượt được ai đang chờ,<br/>bỏ qua"] --> X
+```
+
+### Các bước giải
+
+1. Sắp xếp bản sao của mảng.
+2. Đặt `matched = 0`.
+3. Duyệt từng `x` theo thứ tự tăng dần; nếu `x > arr[matched]` thì tăng `matched`.
+4. Trả về `matched`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; vòng duyệt O(n).
+- **Bộ nhớ:** O(n) cho bản sao (O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi đề cho "xáo tùy ý", hãy quên vị trí và nghĩ theo **cặp ghép giữa hai đa tập**.
+- Mẫu tham lam: mục tiêu dễ nhất được vượt bởi ứng viên **nhỏ nhất đủ sức**.
+- Phần tử trùng nhau phải **lớn hơn nghiêm ngặt** mới tính, nên điều kiện là `>` chứ không phải `>=`.
+
+### Bài nâng cao gợi ý
+
+- [870. Advantage Shuffle](11-tham-lam.md#p0870): cùng ý tưởng nhưng phải trả về hoán vị cụ thể so với một mảng khác.
+- [455. Assign Cookies](#p0455): ghép tham lam hai mảng đã sắp xếp.
+- [881. Boats to Save People](#p0881): hai con trỏ trên mảng đã sắp để ghép cặp.
+
+### Bài liên quan (cùng tag)
+
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
+- [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
+- [881. Boats to Save People](#p0881) (Array, Greedy, Sorting, Two Pointers)

@@ -97,6 +97,9 @@ flowchart TD
 | 2401 | [Longest Nice Subarray](#p2401) | Trung bình | Sliding window with an OR mask of used bits |
 | 2444 | [Count Subarrays With Fixed Bounds](#p2444) | Khó | Last-seen positions |
 | 2461 | [Maximum Sum of Distinct Subarrays With Length K](#p2461) | Trung bình | Fixed-size sliding window with a count map |
+| 2516 | [Take K of Each Character From Left and Right](#p2516) | Trung bình | Complement: longest middle window to leave untaken |
+| 2537 | [Count the Number of Good Subarrays](#p2537) | Trung bình | Sliding window counting equal pairs |
+| 2555 | [Maximize Win From Two Segments](#p2555) | Trung bình | Sliding window + prefix best |
 
 ---
 
@@ -1898,10 +1901,10 @@ flowchart TD
 
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Queue, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Prefix Sum, Queue, Sliding Window)
+- [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Prefix Sum, Queue, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [239. Sliding Window Maximum](#p0239) (Array, Queue, Sliding Window)
 - [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
-- [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
 
 ---
 
@@ -3465,10 +3468,10 @@ Vì sao cần `q`? Nếu dồn thẳng `p` về trung vị, các số 1 sẽ ch�
 
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Greedy, Prefix Sum, Sliding Window)
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Greedy, Prefix Sum, Sliding Window)
+- [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Greedy, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window)
-- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
 
 ---
 
@@ -3550,8 +3553,8 @@ flowchart LR
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Greedy, Prefix Sum)
 
 ---
 
@@ -4684,7 +4687,7 @@ Mỗi lần `i` tiến, ta trừ độ dài đoạn `i` khỏi tổng phủ tr�
 
 - [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt có biên phải chỉ tiến, giữ một bất biến trong cửa sổ.
 - [2379. Minimum Recolors to Get K Consecutive Black Blocks](#p2379): cửa sổ kích thước cố định trên dãy ô, phiên bản rời rạc đơn giản.
-- [2555. Maximize Win From Two Segments](https://leetcode.com/problems/maximize-win-from-two-segments/): hai đoạn có độ dài cố định thay vì một, kết hợp cửa sổ trượt với DP tiền tố.
+- [2555. Maximize Win From Two Segments](#p2555): hai đoạn có độ dài cố định thay vì một, kết hợp cửa sổ trượt với DP tiền tố.
 
 ### Bài liên quan (cùng tag)
 
@@ -4692,8 +4695,8 @@ Mỗi lần `i` tiến, ta trừ độ dài đoạn `i` khỏi tổng phủ tr�
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Greedy, Prefix Sum)
 
 ---
 
@@ -5196,3 +5199,250 @@ flowchart TD
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
 - [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
 - [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p2516"></a>2516. Take K of Each Character From Left and Right
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/take-k-of-each-character-from-left-and-right/) · [Lời giải 4 ngôn ngữ](../../medium/2516-take-k-of-each-character-from-left-and-right/)
+
+### Bài toán hỏi gì
+
+Có một chuỗi chỉ gồm ba chữ `a`, `b`, `c`. Mỗi phút ta được lấy đi một ký tự ở **đầu trái hoặc đầu phải** của chuỗi. Hỏi cần ít nhất bao nhiêu phút để trong tay có ít nhất `k` chữ mỗi loại; nếu lấy hết cả chuỗi vẫn không đủ thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chia "lấy `i` ký tự bên trái, `j` ký tự bên phải", đếm xem đủ chưa. Có O(n²) cặp `(i, j)`, quá chậm với chuỗi dài 10^5.
+- **Cải tiến nửa vời:** cố định số ký tự lấy bên trái, rồi tìm số ký tự bên phải ít nhất bằng hai con trỏ. Làm được, nhưng hai đầu cùng biến đổi khiến lập luận rối.
+- **Quan sát then chốt: đổi góc nhìn sang phần còn lại.** Lấy từ hai đầu thì phần **không bị lấy** luôn là một **đoạn liên tiếp ở giữa**. Thay vì chọn tiền tố và hậu tố, ta chọn đoạn giữa để giữ lại.
+- Đoạn giữa hợp lệ khi phần bên ngoài còn đủ `k` mỗi chữ, tức trong đoạn có **không quá `total[c] - k`** chữ `c`. Muốn lấy ít phút nhất ⇔ muốn đoạn giữa **dài nhất**.
+- "Đoạn liên tiếp dài nhất thỏa giới hạn số lần xuất hiện" là bài **cửa sổ trượt** kinh điển: nới phải, khi vi phạm thì co trái. Điều kiện có tính đơn điệu (co cửa sổ chỉ làm số đếm giảm), nên cửa sổ trượt đúng.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt hai con trỏ: [3. Longest Substring Without Repeating Characters](#p0003), [76. Minimum Window Substring](#p0076).
+- Đếm tần suất ký tự bằng mảng nhỏ.
+- Kỹ thuật "lấy phần bù": tối ưu phần bị lấy bằng cách tối ưu phần còn lại.
+
+### Ý tưởng và sơ đồ
+
+Phần bị lấy và phần còn lại bù trừ nhau:
+
+```mermaid
+flowchart LR
+    L["Lấy từ trái<br/>(tiền tố)"] --- M["Đoạn giữa giữ lại<br/>mỗi chữ c ≤ total[c] - k"] --- R["Lấy từ phải<br/>(hậu tố)"]
+    M --> A(["Đáp án = n - độ dài đoạn giữa dài nhất"])
+```
+
+Vòng lặp cửa sổ trượt cho mỗi vị trí `right`:
+
+```mermaid
+flowchart TD
+    S["Thêm s[right] vào cửa sổ"] --> Q{"Số chữ s[right] trong cửa sổ<br/>vượt total - k?"}
+    Q -- "Có" --> SH["Bỏ s[left] ra, left tăng 1"] --> Q
+    Q -- "Không" --> U["best = max(best, right - left + 1)"]
+    U --> N["right tăng 1"] --> S
+```
+
+Ví dụ `s = "ccbaab"`, `k = 1`: mỗi chữ xuất hiện 2 lần, nên đoạn giữa chứa tối đa 1 chữ mỗi loại. Đoạn dài nhất là `"cba"` (độ dài 3), vậy cần `6 - 3 = 3` phút.
+
+### Các bước giải
+
+1. Đếm `total[c]` cho cả chuỗi. Nếu có chữ nào ít hơn `k`, trả về `-1`.
+2. Đặt `limit[c] = total[c] - k`.
+3. Duyệt `right` từ trái sang phải, tăng số đếm của `s[right]` trong cửa sổ.
+4. Khi số đếm của chữ đó vượt `limit`, bỏ `s[left]` ra và tăng `left` cho tới khi hợp lệ.
+5. Cập nhật `best` là độ dài cửa sổ lớn nhất.
+6. Trả về `n - best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra khỏi cửa sổ đúng một lần.
+- **Bộ nhớ:** O(1), chỉ có ba bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ được lấy **từ hai đầu**, phần còn lại là một đoạn liên tiếp. Đổi bài toán "lấy ít nhất" thành "giữ đoạn giữa dài nhất" thường biến nó thành cửa sổ trượt.
+- Kiểm tra trường hợp không thể (`total[c] < k`) **trước**, nếu không `limit` âm sẽ khiến cửa sổ luôn rỗng và cho đáp án sai.
+- Với `k = 0` thì đoạn giữa là cả chuỗi, đáp án 0: công thức tự xử lý đúng.
+
+### Bài nâng cao gợi ý
+
+- [1658. Minimum Operations to Reduce X to Zero](#p1658): cùng mẹo lấy từ hai đầu, đổi thành tìm đoạn giữa dài nhất có tổng cố định.
+- [1423. Maximum Points You Can Obtain from Cards](#p1423): lấy đúng `k` lá từ hai đầu, đổi thành cửa sổ giữa có tổng nhỏ nhất.
+- [76. Minimum Window Substring](#p0076): cửa sổ trượt với điều kiện "đủ số lượng mỗi ký tự", phiên bản khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p2537"></a>2537. Count the Number of Good Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-good-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2537-count-the-number-of-good-subarrays/)
+
+### Bài toán hỏi gì
+
+Một mảng con (liên tiếp) được gọi là "tốt" nếu bên trong nó có ít nhất `k` cặp vị trí mang cùng giá trị. Đếm số mảng con tốt của mảng đã cho.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi mảng con O(n²), mỗi cái đếm số cặp bằng nhau. Kể cả khi đếm tăng dần thì vẫn O(n²), quá chậm với `n = 10^5`.
+- **Tính đơn điệu:** mở rộng một mảng con không bao giờ làm mất cặp nào. Vậy nếu `nums[left..right]` đã tốt thì mọi `nums[left..r]` với `r ≥ right` cũng tốt: có ngay `n - right` mảng con tốt bắt đầu tại `left`. Ngược lại, thu hẹp từ trái chỉ làm số cặp giảm.
+- Đơn điệu theo cả hai đầu là dấu hiệu của **cửa sổ trượt (sliding window)**: con trỏ phải đi tới, con trỏ trái đuổi theo, mỗi con trỏ đi tổng cộng n bước.
+- **Cập nhật số cặp O(1):** khi giá trị `x` bước vào cửa sổ đang có `c` bản sao của `x`, nó tạo thêm đúng `c` cặp mới. Khi một bản sao rời đi và còn lại `c` bản, ta mất đúng `c` cặp. Chỉ cần một bảng băm đếm tần suất.
+- Đây là mẫu "**đếm mảng con có ít nhất ...**": với mỗi `right`, thu hẹp `left` chừng nào còn tốt, và mỗi lần thu hẹp lại cộng `n - right` cho vị trí `left` hiện tại.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt hai con trỏ.
+- Bảng băm đếm tần suất.
+- Số cặp trong nhóm `c` phần tử bằng nhau là `c(c-1)/2`, tăng thêm `c` khi thêm phần tử thứ `c + 1`.
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    R["right tiến 1 bước, x = nums[right]"] --> A["pairs += cnt[x]<br/>cnt[x] += 1"]
+    A --> Q{"pairs >= k?"}
+    Q -- "Có" --> C["ans += n - right"]
+    C --> L["y = nums[left]<br/>cnt[y] -= 1, pairs -= cnt[y]<br/>left += 1"]
+    L --> Q
+    Q -- "Không" --> R
+```
+
+Lần theo `nums = [3, 1, 4, 3, 2, 2, 4]`, `k = 2`, `n = 7`:
+
+```mermaid
+flowchart LR
+    S0["right = 0..4<br/>chỉ có cặp (3,3): pairs = 1"] --> S1["right = 5, thêm 2<br/>pairs = 2, tốt"]
+    S1 --> S2["left = 0: ans += 2<br/>bỏ 3: pairs = 1"]
+    S2 --> S3["right = 6, thêm 4<br/>pairs = 2, tốt"]
+    S3 --> S4["left = 1: ans += 1<br/>left = 2: ans += 1<br/>bỏ 4: pairs = 1"]
+    S4 --> E(["ans = 4"])
+```
+
+### Các bước giải
+
+1. Khởi tạo bảng đếm rỗng, `pairs = 0`, `left = 0`, `ans = 0`.
+2. Với mỗi `right`: `pairs += cnt[x]`, rồi `cnt[x] += 1`.
+3. Trong khi `pairs >= k`: `ans += n - right`; giảm `cnt[nums[left]]`, trừ số đếm mới khỏi `pairs`, tăng `left`.
+4. Trả về `ans` (kiểu 64 bit vì có thể tới khoảng `n²/2`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số vào và ra cửa sổ đúng một lần.
+- **Bộ nhớ:** O(n) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"ít nhất K"** với cửa sổ trượt: khi cửa sổ đã đạt, mọi phần mở rộng sang phải đều đạt, nên cộng `n - right`.
+- Một cách khác tương đương: đếm số mảng con **không** tốt rồi lấy tổng trừ đi.
+- Số cặp được duy trì bằng **delta**: thêm thì cộng số bản sao đang có, bớt thì trừ số bản sao còn lại.
+- Đáp án có thể vượt 2^31, dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [2962. Count Subarrays Where Max Element Appears at Least K Times](https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/): cùng mẫu "ít nhất K" với cửa sổ trượt.
+- [1358. Number of Substrings Containing All Three Characters](#p1358): cộng `n - right` khi cửa sổ thỏa điều kiện.
+- [2799. Count Complete Subarrays in an Array](https://leetcode.com/problems/count-complete-subarrays-in-an-array/): đếm mảng con theo số giá trị phân biệt bằng cửa sổ.
+- [992. Subarrays with K Different Integers](#p0992): "đúng K" = "nhiều nhất K" trừ "nhiều nhất K - 1".
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
+- [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p2555"></a>2555. Maximize Win From Two Segments
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-win-from-two-segments/) · [Lời giải 4 ngôn ngữ](../../medium/2555-maximize-win-from-two-segments/)
+
+### Bài toán hỏi gì
+
+Các phần quà nằm trên trục số tại những vị trí đã sắp xếp (nhiều quà có thể chung một vị trí). Chọn hai đoạn, mỗi đoạn dài `k` (đầu mút nguyên, tính cả hai đầu), và nhận mọi phần quà nằm trong ít nhất một đoạn. Tìm số quà lớn nhất có thể nhận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp điểm bắt đầu cho hai đoạn, rồi đếm. Với n = 10^5 vị trí là O(n²) cặp, quá chậm.
+- **Bài một đoạn trước:** nếu chỉ có một đoạn, đây là cửa sổ trượt kinh điển: với mỗi đầu phải `right`, dời `left` tới khi `pos[right] - pos[left] ≤ k`; cửa sổ chứa `right - left + 1` quà.
+- **Hai đoạn chồng nhau không bao giờ có lợi hơn:** nếu hai đoạn giao nhau, có thể dời một đoạn ra xa mà không mất quà. Vậy giả sử chúng rời nhau, một đoạn nằm hoàn toàn bên trái đoạn kia.
+- **Câu hỏi then chốt:** cố định đoạn bên phải là cửa sổ `[left, right]`. Đoạn bên trái tốt nhất là gì? Chính là cửa sổ tốt nhất chỉ dùng các quà có chỉ số **nhỏ hơn `left`**. Giá trị này có thể ghi sẵn trong mảng `best[i]` = số quà tối đa một đoạn gom được trong `i` phần quà đầu tiên.
+- Đây là mẫu **"phần bên phải + tốt nhất bên trái"**, giống bài mua bán cổ phiếu hai lần.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt hai con trỏ trên mảng đã sắp xếp.
+- Mảng "tốt nhất tiền tố" (prefix max), như trong [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121) và [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123).
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc lời giải: mỗi cửa sổ vừa là ứng viên cho đoạn phải, vừa cập nhật bảng `best` cho các đoạn phải về sau:
+
+```mermaid
+flowchart TD
+    R["Với mỗi right: dời left<br/>tới khi pos[right] - pos[left] ≤ k"] --> W["window = right - left + 1"]
+    W --> A["ans = max(ans, window + best[left])"]
+    W --> B["best[right + 1] = max(best[right], window)"]
+    A --> N["right tiếp theo"]
+    B --> N
+```
+
+Lần theo `pos = [1, 1, 2, 2, 3, 3, 5]`, `k = 2`:
+
+```mermaid
+flowchart LR
+    S1["right = 5 (pos 3)<br/>left = 0, window = 6<br/>best[0] = 0, ans = 6"] --> S2["right = 6 (pos 5)<br/>left = 4 (pos 3), window = 3<br/>best[4] = 4, ans = 7"]
+    S2 --> R(["ans = 7: mọi quà đều được nhận"])
+```
+
+Đoạn phải `[3, 5]` gom ba quà cuối (chỉ số 4 đến 6), còn đoạn trái, ví dụ `[0, 2]`, gom bốn quà ở vị trí 1 và 2, đúng bằng `best[4] = 4`.
+
+### Các bước giải
+
+1. `best = [0] * (n + 1)`, `left = 0`, `ans = 0`.
+2. Với mỗi `right`: tăng `left` khi `pos[right] - pos[left] > k`.
+3. `window = right - left + 1`; `ans = max(ans, window + best[left])`.
+4. `best[right + 1] = max(best[right], window)`.
+5. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi con trỏ chỉ đi tới, tối đa n bước.
+- **Bộ nhớ:** O(n) cho mảng `best`.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"chọn hai đối tượng không giao nhau"**: duyệt đối tượng bên phải, tra bảng tốt nhất tiền tố cho đối tượng bên trái.
+- `best` dùng chỉ số lệch một (`best[i]` là `i` phần tử đầu) để biểu diễn "trước `left`" mà không phải xử lý trường hợp `left = 0` riêng.
+- Vị trí trùng nhau không gây khó khăn với cửa sổ trượt vì ta đếm theo chỉ số, không theo vị trí.
+- Có thể thay cửa sổ trượt bằng tìm kiếm nhị phân (`bisect`) để tìm `left`, độ phức tạp O(n log n).
+
+### Bài nâng cao gợi ý
+
+- [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123): hai giao dịch không chồng nhau, cùng ý tưởng "tốt nhất bên trái + hiện tại".
+- [1031. Maximum Sum of Two Non-Overlapping Subarrays](#p1031): hai đoạn con có độ dài cố định, dùng tổng tiền tố và max tiền tố.
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689): mở rộng lên ba đoạn với max từ hai phía.
+- [2054. Two Best Non-Overlapping Events](17-sap-xep-heap-chia-de-tri.md#p2054): chọn hai sự kiện không giao nhau, sắp xếp kết hợp max tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Sliding Window)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Sliding Window)
+- [718. Maximum Length of Repeated Subarray](#p0718) (Array, Binary Search, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Sliding Window)
+- [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Sliding Window)
