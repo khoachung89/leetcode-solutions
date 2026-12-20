@@ -1,0 +1,15 @@
+{
+  "function": "isSubtree",
+  "types": {"args": ["TreeNode", "TreeNode"]},
+  "cases": [
+    {"input": [[3, 4, 5, 1, 2], [4, 1, 2]], "output": true},
+    {"input": [[3, 4, 5, 1, 2, null, null, null, null, 0], [4, 1, 2]], "output": false},
+    {"input": [[1], [1]], "output": true},
+    {"input": [[1, 1], [1]], "output": true},
+    {"input": [[1, 2, 3], [1, 2]], "output": false},
+    {"input": [[12], [2]], "output": false},
+    {"input": [[1, 2, 3, null, 4], [3]], "output": true},
+    {"input": [[4, 4, null, 4, null, 4, 5], [4, 4, 5]], "output": true},
+    {"input": [[-1, -2, -3], [-3]], "output": true}
+  ]
+}

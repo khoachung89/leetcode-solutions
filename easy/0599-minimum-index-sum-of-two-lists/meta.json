@@ -1,0 +1,8 @@
+{
+  "id": 599,
+  "title": "Minimum Index Sum of Two Lists",
+  "slug": "minimum-index-sum-of-two-lists",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Hash map of first-list indices, track the minimum sum"
+}

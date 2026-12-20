@@ -1,0 +1,8 @@
+{
+  "id": 591,
+  "title": "Tag Validator",
+  "slug": "tag-validator",
+  "difficulty": "Hard",
+  "tags": ["String", "Stack"],
+  "technique": "Left-to-right parser with a stack of open tags"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 598,
+  "title": "Range Addition II",
+  "slug": "range-addition-ii",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Intersect the rectangles: min rows times min columns"
+}

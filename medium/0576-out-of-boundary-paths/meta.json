@@ -1,0 +1,8 @@
+{
+  "id": 576,
+  "title": "Out of Boundary Paths",
+  "slug": "out-of-boundary-paths",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming"],
+  "technique": "DP over moves: count ways per cell, layer by layer"
+}
