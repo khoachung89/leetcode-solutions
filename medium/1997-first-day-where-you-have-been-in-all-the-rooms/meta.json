@@ -1,0 +1,8 @@
+{
+  "id": 1997,
+  "title": "First Day Where You Have Been in All the Rooms",
+  "slug": "first-day-where-you-have-been-in-all-the-rooms",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP on first-arrival day with prefix reset"
+}

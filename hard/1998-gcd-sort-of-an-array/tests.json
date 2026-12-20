@@ -1,0 +1,16 @@
+{
+  "function": "gcdSort",
+  "cases": [
+    {"input": [[7, 21, 3]], "output": true},
+    {"input": [[5, 2, 6, 2]], "output": false},
+    {"input": [[10, 5, 9, 3, 15]], "output": true},
+    {"input": [[2]], "output": true},
+    {"input": [[3, 2]], "output": false},
+    {"input": [[1, 2, 3]], "output": true},
+    {"input": [[2, 1]], "output": false},
+    {"input": [[6, 4, 3, 2]], "output": true},
+    {"input": [[99991, 2, 99991]], "output": false},
+    {"input": [[100000, 7, 14, 50000]], "output": true},
+    {"input": [[5, 5, 5]], "output": true}
+  ]
+}

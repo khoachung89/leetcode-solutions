@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["LockingTree", "lock", "unlock", "unlock", "lock", "upgrade", "lock"],
+     "args": [[[-1, 0, 0, 1, 1, 2, 2]], [2, 2], [2, 3], [2, 2], [4, 5], [0, 1], [0, 1]],
+     "output": [null, true, false, true, true, true, false]},
+    {"ops": ["LockingTree", "upgrade", "lock", "upgrade", "unlock", "lock", "unlock"],
+     "args": [[[-1]], [0, 1], [0, 1], [0, 2], [0, 2], [0, 3], [0, 1]],
+     "output": [null, false, true, false, false, false, true]},
+    {"ops": ["LockingTree", "lock", "upgrade", "upgrade", "unlock", "upgrade", "lock", "lock"],
+     "args": [[[-1, 0, 1, 2]], [0, 1], [3, 2], [1, 2], [0, 1], [1, 2], [3, 4], [2, 4]],
+     "output": [null, true, false, false, true, false, true, true]},
+    {"ops": ["LockingTree", "lock", "lock", "lock", "upgrade", "unlock", "unlock", "unlock", "lock"],
+     "args": [[[-1, 0, 1, 1, 0]], [2, 7], [3, 8], [4, 9], [1, 5], [2, 7], [3, 8], [1, 5], [3, 1]],
+     "output": [null, true, true, true, true, false, false, true, true]},
+    {"ops": ["LockingTree", "lock", "upgrade", "lock", "unlock"],
+     "args": [[[-1, 0, 0]], [1, 3], [0, 4], [1, 3], [0, 4]],
+     "output": [null, true, true, true, true]}
+  ]
+}
