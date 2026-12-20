@@ -1,0 +1,8 @@
+{
+  "id": 1986,
+  "title": "Minimum Number of Work Sessions to Finish the Tasks",
+  "slug": "minimum-number-of-work-sessions-to-finish-the-tasks",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Bitmask"],
+  "technique": "Bitmask DP storing (sessions, time used in the last session)"
+}

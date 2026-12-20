@@ -1,0 +1,8 @@
+{
+  "id": 1984,
+  "title": "Minimum Difference Between Highest and Lowest of K Scores",
+  "slug": "minimum-difference-between-highest-and-lowest-of-k-scores",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sliding Window", "Sorting"],
+  "technique": "Sort, then slide a window of k consecutive values"
+}

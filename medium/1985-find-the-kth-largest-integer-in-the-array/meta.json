@@ -1,0 +1,8 @@
+{
+  "id": 1985,
+  "title": "Find the Kth Largest Integer in the Array",
+  "slug": "find-the-kth-largest-integer-in-the-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Divide and Conquer", "Sorting", "Heap (Priority Queue)", "Quickselect"],
+  "technique": "Sort numeric strings by (length, text) descending"
+}
