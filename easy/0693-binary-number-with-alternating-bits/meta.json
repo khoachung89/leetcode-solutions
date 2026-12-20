@@ -1,0 +1,8 @@
+{
+  "id": 693,
+  "title": "Binary Number with Alternating Bits",
+  "slug": "binary-number-with-alternating-bits",
+  "difficulty": "Easy",
+  "tags": ["Bit Manipulation"],
+  "technique": "XOR with a shifted copy, then all-ones test"
+}

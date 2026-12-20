@@ -1,0 +1,15 @@
+{
+  "function": "repeatedStringMatch",
+  "cases": [
+    {"input": ["abcd", "cdabcdab"], "output": 3},
+    {"input": ["a", "aa"], "output": 2},
+    {"input": ["abc", "abc"], "output": 1},
+    {"input": ["abc", "b"], "output": 1},
+    {"input": ["abc", "cab"], "output": 2},
+    {"input": ["abc", "acb"], "output": -1},
+    {"input": ["aaaaaaaaab", "ba"], "output": 2},
+    {"input": ["abab", "aba"], "output": 1},
+    {"input": ["ab", "bababab"], "output": 4},
+    {"input": ["xyz", "q"], "output": -1}
+  ]
+}

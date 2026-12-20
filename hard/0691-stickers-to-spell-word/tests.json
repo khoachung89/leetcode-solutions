@@ -1,0 +1,13 @@
+{
+  "function": "minStickers",
+  "cases": [
+    {"input": [["with", "example", "science"], "thehat"], "output": 3},
+    {"input": [["notice", "possible"], "basicbasic"], "output": -1},
+    {"input": [["a"], "a"], "output": 1},
+    {"input": [["a"], "aaaaaaaaaaaaaaa"], "output": 15},
+    {"input": [["ab", "bc"], "abc"], "output": 2},
+    {"input": [["abc", "ab", "c"], "abcabc"], "output": 2},
+    {"input": [["xyz"], "q"], "output": -1},
+    {"input": [["these", "guess", "about", "garden", "him"], "atomher"], "output": 3}
+  ]
+}

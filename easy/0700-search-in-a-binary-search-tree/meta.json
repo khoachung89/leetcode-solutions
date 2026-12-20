@@ -1,0 +1,8 @@
+{
+  "id": 700,
+  "title": "Search in a Binary Search Tree",
+  "slug": "search-in-a-binary-search-tree",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Binary Search Tree", "Binary Tree"],
+  "technique": "Walk down the BST, one side per step"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 696,
+  "title": "Count Binary Substrings",
+  "slug": "count-binary-substrings",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Run-length groups, add min of neighbouring runs"
+}
