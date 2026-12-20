@@ -1,0 +1,8 @@
+{
+  "id": 1671,
+  "title": "Minimum Number of Removals to Make Mountain Array",
+  "slug": "minimum-number-of-removals-to-make-mountain-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Greedy"],
+  "technique": "LIS from both sides with binary search, best peak"
+}

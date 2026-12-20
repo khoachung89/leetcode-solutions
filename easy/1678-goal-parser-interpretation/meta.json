@@ -1,0 +1,8 @@
+{
+  "id": 1678,
+  "title": "Goal Parser Interpretation",
+  "slug": "goal-parser-interpretation",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Single left-to-right scan over the tokens"
+}

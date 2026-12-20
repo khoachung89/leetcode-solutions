@@ -1,0 +1,8 @@
+{
+  "id": 1670,
+  "title": "Design Front Middle Back Queue",
+  "slug": "design-front-middle-back-queue",
+  "difficulty": "Medium",
+  "tags": ["Array", "Linked List", "Design", "Queue", "Doubly-Linked List", "Data Stream"],
+  "technique": "Two balanced deques split at the middle"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "interpret",
+  "cases": [
+    {"input": ["G()(al)"], "output": "Goal"},
+    {"input": ["G()()()()(al)"], "output": "Gooooal"},
+    {"input": ["(al)G(al)()()G"], "output": "alGalooG"},
+    {"input": ["G"], "output": "G"},
+    {"input": ["()"], "output": "o"},
+    {"input": ["(al)(al)"], "output": "alal"},
+    {"input": ["GGG()"], "output": "GGGo"}
+  ]
+}

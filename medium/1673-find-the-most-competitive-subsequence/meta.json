@@ -1,0 +1,8 @@
+{
+  "id": 1673,
+  "title": "Find the Most Competitive Subsequence",
+  "slug": "find-the-most-competitive-subsequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Greedy", "Monotonic Stack"],
+  "technique": "Monotonic increasing stack with a length budget"
+}
