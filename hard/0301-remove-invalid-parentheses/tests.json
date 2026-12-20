@@ -1,0 +1,16 @@
+{
+  "function": "removeInvalidParentheses",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["()())()"], "output": ["(())()", "()()()"]},
+    {"input": ["(a)())()"], "output": ["(a())()", "(a)()()"]},
+    {"input": [")("], "output": [""]},
+    {"input": ["(("], "output": [""]},
+    {"input": ["x("], "output": ["x"]},
+    {"input": ["()"], "output": ["()"]},
+    {"input": [")(f"], "output": ["f"]},
+    {"input": ["(()(()"], "output": ["(())", "()()"]},
+    {"input": ["))a((b)c)("], "output": ["a((b)c)"]},
+    {"input": ["()(((()(()"], "output": ["()(())", "()()()"]}
+  ]
+}

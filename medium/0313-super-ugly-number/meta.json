@@ -1,0 +1,8 @@
+{
+  "id": 313,
+  "title": "Super Ugly Number",
+  "slug": "super-ugly-number",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming"],
+  "technique": "One pointer per prime merging the sorted multiples (k-way merge DP)"
+}

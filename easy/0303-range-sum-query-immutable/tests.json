@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["NumArray", "sumRange", "sumRange", "sumRange"],
+     "args": [[[-2, 0, 3, -5, 2, -1]], [0, 2], [2, 5], [0, 5]],
+     "output": [null, 1, -1, -3]},
+    {"ops": ["NumArray", "sumRange"],
+     "args": [[[7]], [0, 0]],
+     "output": [null, 7]},
+    {"ops": ["NumArray", "sumRange", "sumRange", "sumRange", "sumRange"],
+     "args": [[[100000, -100000, 100000, -100000, 100000]], [0, 4], [1, 1], [1, 3], [3, 4]],
+     "output": [null, 100000, -100000, -100000, 0]},
+    {"ops": ["NumArray", "sumRange", "sumRange", "sumRange"],
+     "args": [[[0, 0, 0, 0]], [0, 3], [2, 2], [1, 2]],
+     "output": [null, 0, 0, 0]},
+    {"ops": ["NumArray", "sumRange", "sumRange", "sumRange"],
+     "args": [[[1, 2, 3, 4, 5]], [4, 4], [0, 4], [1, 3]],
+     "output": [null, 5, 15, 9]}
+  ]
+}

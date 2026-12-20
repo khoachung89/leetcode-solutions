@@ -1,0 +1,8 @@
+{
+  "id": 310,
+  "title": "Minimum Height Trees",
+  "slug": "minimum-height-trees",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory", "Topological Sort"],
+  "technique": "Trim leaves layer by layer (topological peeling) to reach the centre"
+}

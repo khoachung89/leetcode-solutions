@@ -1,0 +1,12 @@
+{
+  "function": "maxProduct",
+  "cases": [
+    {"input": [["abcw", "baz", "foo", "bar", "xtfn", "abcdef"]], "output": 16},
+    {"input": [["a", "ab", "abc", "d", "cd", "bcd", "abcd"]], "output": 4},
+    {"input": [["a", "aa", "aaa", "aaaa"]], "output": 0},
+    {"input": [["ab", "cd"]], "output": 4},
+    {"input": [["abc", "abc"]], "output": 0},
+    {"input": [["abcdefghijklm", "nopqrstuvwxyz", "z"]], "output": 169},
+    {"input": [["zz", "zzzz", "y"]], "output": 4}
+  ]
+}

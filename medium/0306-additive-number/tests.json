@@ -1,0 +1,17 @@
+{
+  "function": "isAdditive",
+  "cases": [
+    {"input": ["112358"], "output": true},
+    {"input": ["199100199"], "output": true},
+    {"input": ["1023"], "output": false},
+    {"input": ["000"], "output": true},
+    {"input": ["101"], "output": true},
+    {"input": ["0235813"], "output": false},
+    {"input": ["12"], "output": false},
+    {"input": ["1"], "output": false},
+    {"input": ["011"], "output": true},
+    {"input": ["198019823962"], "output": true},
+    {"input": ["5000000000500000000010000000000"], "output": true},
+    {"input": ["5000000000500000000010000000001"], "output": false}
+  ]
+}

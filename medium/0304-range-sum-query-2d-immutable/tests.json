@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["NumMatrix", "sumRegion", "sumRegion", "sumRegion"],
+     "args": [[[[3, 0, 1, 4, 2], [5, 6, 3, 2, 1], [1, 2, 0, 1, 5], [4, 1, 0, 1, 7], [1, 0, 3, 0, 5]]], [2, 1, 4, 3], [1, 1, 2, 2], [1, 2, 2, 4]],
+     "output": [null, 8, 11, 12]},
+    {"ops": ["NumMatrix", "sumRegion"],
+     "args": [[[[-7]]], [0, 0, 0, 0]],
+     "output": [null, -7]},
+    {"ops": ["NumMatrix", "sumRegion", "sumRegion", "sumRegion"],
+     "args": [[[[1, 2, 3, 4]]], [0, 0, 0, 3], [0, 1, 0, 2], [0, 3, 0, 3]],
+     "output": [null, 10, 5, 4]},
+    {"ops": ["NumMatrix", "sumRegion", "sumRegion"],
+     "args": [[[[1], [-2], [3]]], [0, 0, 2, 0], [1, 0, 2, 0]],
+     "output": [null, 2, 1]},
+    {"ops": ["NumMatrix", "sumRegion", "sumRegion", "sumRegion"],
+     "args": [[[[-100000, 100000], [100000, -100000]]], [0, 0, 1, 1], [0, 0, 0, 1], [1, 1, 1, 1]],
+     "output": [null, 0, 0, -100000]}
+  ]
+}

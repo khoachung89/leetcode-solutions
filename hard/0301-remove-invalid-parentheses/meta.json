@@ -1,0 +1,8 @@
+{
+  "id": 301,
+  "title": "Remove Invalid Parentheses",
+  "slug": "remove-invalid-parentheses",
+  "difficulty": "Hard",
+  "tags": ["String", "Backtracking", "Breadth-First Search"],
+  "technique": "Count the required removals, then backtrack keep/drop with a set"
+}
