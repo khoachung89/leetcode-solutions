@@ -1,0 +1,8 @@
+{
+  "id": 1307,
+  "title": "Verbal Arithmetic Puzzle",
+  "slug": "verbal-arithmetic-puzzle",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "String", "Backtracking"],
+  "technique": "Column-by-column backtracking with carry, result digit forced"
+}

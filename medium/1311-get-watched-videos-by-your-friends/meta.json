@@ -1,0 +1,8 @@
+{
+  "id": 1311,
+  "title": "Get Watched Videos by Your Friends",
+  "slug": "get-watched-videos-by-your-friends",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Breadth-First Search", "Graph Theory", "Sorting"],
+  "technique": "Level-by-level BFS, then count and sort by (frequency, name)"
+}

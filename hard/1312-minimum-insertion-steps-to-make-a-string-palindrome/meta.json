@@ -1,0 +1,8 @@
+{
+  "id": 1312,
+  "title": "Minimum Insertion Steps to Make a String Palindrome",
+  "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Interval DP on s[i..j] with a 1D rolling array"
+}

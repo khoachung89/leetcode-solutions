@@ -1,0 +1,8 @@
+{
+  "id": 1306,
+  "title": "Jump Game III",
+  "slug": "jump-game-iii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search"],
+  "technique": "BFS over indexes with a visited array"
+}

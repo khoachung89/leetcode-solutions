@@ -1,0 +1,12 @@
+{
+  "function": "freqAlphabets",
+  "cases": [
+    {"input": ["10#11#12"], "output": "jkab"},
+    {"input": ["1326#"], "output": "acz"},
+    {"input": ["1"], "output": "a"},
+    {"input": ["26#"], "output": "z"},
+    {"input": ["123456789"], "output": "abcdefghi"},
+    {"input": ["10#10#"], "output": "jj"},
+    {"input": ["1110#"], "output": "aaj"}
+  ]
+}

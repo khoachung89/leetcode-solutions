@@ -1,0 +1,8 @@
+{
+  "id": 1302,
+  "title": "Deepest Leaves Sum",
+  "slug": "deepest-leaves-sum",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "BFS level by level, keep the last level's sum"
+}

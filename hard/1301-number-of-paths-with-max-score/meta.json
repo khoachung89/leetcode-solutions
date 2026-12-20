@@ -1,0 +1,8 @@
+{
+  "id": 1301,
+  "title": "Number of Paths with Max Score",
+  "slug": "number-of-paths-with-max-score",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Grid DP storing (best score, count of best paths)"
+}

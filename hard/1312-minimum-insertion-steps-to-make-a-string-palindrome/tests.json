@@ -1,0 +1,19 @@
+{
+  "function": "minInsertions",
+  "cases": [
+    {"input": ["zzazz"], "output": 0},
+    {"input": ["mbadm"], "output": 2},
+    {"input": ["leetcode"], "output": 5},
+    {"input": ["a"], "output": 0},
+    {"input": ["ab"], "output": 1},
+    {"input": ["abcd"], "output": 3},
+    {"input": ["aaaaa"], "output": 0},
+    {"input": ["abcba"], "output": 0},
+    {"input": ["abcdexedcba"], "output": 0},
+    {"input": ["race"], "output": 3},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "output": 0},
+    {"input": ["abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"], "output": 1},
+    {"input": ["abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef"], "output": 461},
+    {"input": ["pbipqgbhkzkhloabwdygdwjdhcudyxslzkinfyijcmfhxpayjphbxxxyrgmvsdjpbwiaoedxchklhtpawxaskqmlkiugzsjoevassghasjchhgmvusgjxegyfdtstwxtphoujwictfsozrudvxulspqajarftfuzjmipttukegorrugxdtapfjragiwfimiculjwdthathizmozicpmpemvxprbymttbgqyvikqvflntztvvfmwwwhstztvbjyhnppqxfyzoppoushhkwwhecdyouoruzaveapwtvwedzbycnofdyakzynrvquykwhfpqpvrkbyskapbggriijhzvhovcspphkniglnakdzehkjyhlyhjdurpidrquibevzddojyerhkkfbnunmadiqwmxczdakjroexuelrjicnnqaopjxpdjqychnddshuqtmqgvvvpqqlgewaadtmnavokrhkpighppicictsrjwnbvobvfbhnqse"], "output": 345}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1310,
+  "title": "XOR Queries of a Subarray",
+  "slug": "xor-queries-of-a-subarray",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Prefix Sum"],
+  "technique": "Prefix XOR: range XOR = prefix[r+1] ^ prefix[l]"
+}

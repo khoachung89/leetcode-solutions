@@ -1,0 +1,8 @@
+{
+  "id": 1309,
+  "title": "Decrypt String from Alphabet to Integer Mapping",
+  "slug": "decrypt-string-from-alphabet-to-integer-mapping",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Left-to-right scan, look two characters ahead for '#'"
+}
