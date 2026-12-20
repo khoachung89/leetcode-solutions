@@ -1,0 +1,14 @@
+export function countGoodRectangles(rectangles: number[][]): number {
+  let best = 0;
+  let count = 0;
+  for (const [length, width] of rectangles) {
+    const side = Math.min(length, width); // largest square this rectangle can give
+    if (side > best) {
+      best = side;
+      count = 1;
+    } else if (side === best) {
+      count++;
+    }
+  }
+  return count;
+}

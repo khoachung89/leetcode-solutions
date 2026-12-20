@@ -1,0 +1,8 @@
+{
+  "id": 1736,
+  "title": "Latest Time by Replacing Hidden Digits",
+  "slug": "latest-time-by-replacing-hidden-digits",
+  "difficulty": "Easy",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy digit by digit, largest digit that keeps a valid time"
+}
