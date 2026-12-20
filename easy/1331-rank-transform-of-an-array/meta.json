@@ -1,0 +1,8 @@
+{
+  "id": 1331,
+  "title": "Rank Transform of an Array",
+  "slug": "rank-transform-of-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Sort distinct values, map value to rank"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1332,
+  "title": "Remove Palindromic Subsequences",
+  "slug": "remove-palindromic-subsequences",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Observation: answer is 1 if palindrome, else 2"
+}

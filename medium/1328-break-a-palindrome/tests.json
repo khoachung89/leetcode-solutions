@@ -1,0 +1,12 @@
+{
+  "function": "breakPalindrome",
+  "cases": [
+    {"input": ["abccba"], "output": "aaccba"},
+    {"input": ["a"], "output": ""},
+    {"input": ["aa"], "output": "ab"},
+    {"input": ["aba"], "output": "abb"},
+    {"input": ["zz"], "output": "az"},
+    {"input": ["aaaaa"], "output": "aaaab"},
+    {"input": ["z"], "output": ""}
+  ]
+}

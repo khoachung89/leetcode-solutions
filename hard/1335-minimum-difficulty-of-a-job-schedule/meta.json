@@ -1,0 +1,8 @@
+{
+  "id": 1335,
+  "title": "Minimum Difficulty of a Job Schedule",
+  "slug": "minimum-difficulty-of-a-job-schedule",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Partition DP over days with a running max"
+}
