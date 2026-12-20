@@ -1,0 +1,8 @@
+{
+  "id": 686,
+  "title": "Repeated String Match",
+  "slug": "repeated-string-match",
+  "difficulty": "Medium",
+  "tags": ["String", "String Matching", "Z Algorithm", "Knuth–Morris–Pratt Algorithm", "Boyer–Moore String-Search Algorithm"],
+  "technique": "KMP over the virtually repeated string"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 698,
+  "title": "Partition to K Equal Sum Subsets",
+  "slug": "partition-to-k-equal-sum-subsets",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Memoization", "Bitmask"],
+  "technique": "Bitmask DP filling buckets one at a time"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 687,
+  "title": "Longest Univalue Path",
+  "slug": "longest-univalue-path",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree", "DP on Trees"],
+  "technique": "Post-order DFS returning one-sided arm length"
+}

@@ -1,0 +1,15 @@
+{
+  "function": "hasAlternatingBits",
+  "cases": [
+    {"input": [5], "output": true},
+    {"input": [7], "output": false},
+    {"input": [11], "output": false},
+    {"input": [1], "output": true},
+    {"input": [2], "output": true},
+    {"input": [3], "output": false},
+    {"input": [10], "output": true},
+    {"input": [1431655765], "output": true},
+    {"input": [2147483647], "output": false},
+    {"input": [715827882], "output": true}
+  ]
+}

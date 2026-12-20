@@ -1,0 +1,12 @@
+{
+  "function": "topKFrequent",
+  "cases": [
+    {"input": [["i", "love", "leetcode", "i", "love", "coding"], 2], "output": ["i", "love"]},
+    {"input": [["the", "day", "is", "sunny", "the", "the", "the", "sunny", "is", "is"], 4], "output": ["the", "is", "sunny", "day"]},
+    {"input": [["solo"], 1], "output": ["solo"]},
+    {"input": [["b", "a", "c"], 3], "output": ["a", "b", "c"]},
+    {"input": [["aaa", "aa", "a"], 1], "output": ["a"]},
+    {"input": [["x", "y", "x", "y", "z"], 2], "output": ["x", "y"]},
+    {"input": [["ab", "abc", "ab", "abc", "b"], 3], "output": ["ab", "abc", "b"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "function": "canPartitionKSubsets",
+  "cases": [
+    {"input": [[4, 3, 2, 3, 5, 2, 1], 4], "output": true},
+    {"input": [[1, 2, 3, 4], 3], "output": false},
+    {"input": [[5], 1], "output": true},
+    {"input": [[1, 1, 1, 1], 4], "output": true},
+    {"input": [[2, 2, 2, 2, 3, 4, 5], 4], "output": false},
+    {"input": [[10, 10, 10, 7, 7, 7, 7, 7, 7, 6, 6, 6], 3], "output": true},
+    {"input": [[3, 3, 10, 2, 6, 5, 10, 6, 8, 3, 2, 1, 6, 10, 7, 2], 6], "output": false},
+    {"input": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 8], "output": true},
+    {"input": [[10000, 10000, 10000, 10000], 2], "output": true},
+    {"input": [[1, 5, 11, 5], 2], "output": true}
+  ]
+}

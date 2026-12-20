@@ -1,0 +1,8 @@
+{
+  "id": 685,
+  "title": "Redundant Connection II",
+  "slug": "redundant-connection-ii",
+  "difficulty": "Hard",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "Two-parent candidates plus union-find cycle check"
+}
