@@ -45,6 +45,7 @@ flowchart TD
 | 424 | [Longest Repeating Character Replacement](#p0424) | Trung bình | Sliding window that never shrinks, tracking the top letter count |
 | 438 | [Find All Anagrams in a String](#p0438) | Trung bình | Fixed-size sliding window with a count of matched letters |
 | 480 | [Sliding Window Median](#p0480) | Khó | Two heaps with lazy deletion |
+| 567 | [Permutation in String](#p0567) | Trung bình | Fixed-size sliding window with letter counts |
 
 ---
 
@@ -206,7 +207,7 @@ Xử lý khi một từ bị thừa: giả sử cần `{foo:1, bar:1}` mà cửa
 ### Bài nâng cao gợi ý
 
 - [438. Find All Anagrams in a String](#p0438): cùng ý tưởng nhưng token là một ký tự và cửa sổ có độ dài cố định.
-- [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/): phiên bản "có tồn tại không" của bài trên.
+- [567. Permutation in String](#p0567): phiên bản "có tồn tại không" của bài trên.
 - [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự cần, dùng bộ đếm "còn thiếu".
 
 ### Bài liên quan (cùng tag)
@@ -299,7 +300,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [209. Minimum Size Subarray Sum](#p0209): cùng mẫu cửa sổ ngắn nhất, điều kiện "đủ" là tổng không nhỏ hơn đích.
-- [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/): cửa sổ độ dài cố định với bảng đếm, kiểm tra hoán vị.
+- [567. Permutation in String](#p0567): cửa sổ độ dài cố định với bảng đếm, kiểm tra hoán vị.
 - [632. Smallest Range Covering Elements from K Lists](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/): cửa sổ ngắn nhất phủ đủ K nhóm, sau khi trộn và sắp xếp.
 - [239. Sliding Window Maximum](#p0239): cửa sổ cố định nhưng trạng thái là giá trị lớn nhất, cần hàng đợi đơn điệu.
 
@@ -385,16 +386,16 @@ flowchart LR
 - [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự, cùng khuôn co–giãn nhưng điều kiện phức tạp hơn.
 - [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): cùng câu hỏi nhưng có số âm, cần tổng tiền tố và hàng đợi đơn điệu.
 - [713. Subarray Product Less Than K](https://leetcode.com/problems/subarray-product-less-than-k/): cửa sổ trượt với tích, đếm số đoạn thay vì tìm độ dài.
-- [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): tổng đúng bằng K và có số âm, chuyển sang tổng tiền tố với bảng băm.
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): tổng đúng bằng K và có số âm, chuyển sang tổng tiền tố với bảng băm.
 
 ### Bài liên quan (cùng tag)
 
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](08-tim-kiem-nhi-phan.md#p0033) (Array, Binary Search)
-- [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034) (Array, Binary Search)
 
 ---
 
@@ -483,9 +484,9 @@ flowchart TD
 - [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164) (Array, Bucket Sort, Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Sorting)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Sliding Window, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 
 ---
 
@@ -729,7 +730,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/): gần như cùng bài, chỉ hỏi có tồn tại hay không.
+- [567. Permutation in String](#p0567): gần như cùng bài, chỉ hỏi có tồn tại hay không.
 - [76. Minimum Window Substring](#p0076): cửa sổ co giãn, tìm đoạn ngắn nhất chứa đủ ký tự cần.
 - [30. Substring with Concatenation of All Words](#p0030): cửa sổ trượt trên đơn vị là từ thay vì ký tự.
 
@@ -826,6 +827,93 @@ flowchart LR
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 - [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window)
-- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window)
+
+---
+
+## <a id="p0567"></a>567. Permutation in String
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Two Pointers, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/permutation-in-string/) · [Lời giải 4 ngôn ngữ](../../medium/0567-permutation-in-string/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi chữ thường `s1` và `s2`. Kiểm tra xem `s2` có chứa một **đoạn liên tiếp** là một cách sắp xếp lại các chữ của `s1` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi hoán vị của `s1` rồi tìm trong `s2`: số hoán vị là giai thừa, vô vọng. Cách đỡ hơn: với mỗi đoạn dài `len(s1)` của `s2`, sắp xếp rồi so với `s1` đã sắp xếp, tốn O(n·k log k).
+- **Câu hỏi then chốt:** "là hoán vị của nhau" nghĩa là gì? Là **cùng bảng đếm chữ cái**. Thứ tự không quan trọng.
+- Mọi đoạn cần xét đều có **độ dài cố định** `k = len(s1)`. Đi từ đoạn này sang đoạn kế tiếp, chỉ có một chữ vào và một chữ ra. Đây là dấu hiệu của **cửa sổ trượt kích thước cố định**: cập nhật bảng đếm O(1) mỗi bước thay vì đếm lại.
+- Còn việc so sánh hai bảng đếm 26 ô ở mỗi bước? Có thể làm O(26), nhưng tinh hơn là duy trì `diff` = số chữ cái mà hai bảng **còn lệch nhau**. Mỗi lần một ô thay đổi, `diff` chỉ thay đổi khi ô đó **rời khỏi 0** hoặc **về 0**. Cửa sổ khớp khi `diff == 0`.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 ô.
+- Cửa sổ trượt (xem chương Cửa sổ trượt, và [3. Longest Substring Without Repeating Characters](#p0003)).
+- Ý tưởng kiểm tra đảo chữ (anagram) bằng bảng đếm, như [242. Valid Anagram](01-mang-va-bang-bam.md#p0242).
+
+### Ý tưởng và sơ đồ
+
+Với `s1 = "ab"`, `s2 = "eidbaooo"`, cửa sổ dài 2 trượt qua `s2`:
+
+```mermaid
+flowchart LR
+    W0["'ei'<br/>diff = 4"] --> W1["'id'<br/>diff = 4"]
+    W1 --> W2["'db'<br/>diff = 2"]
+    W2 --> W3["'ba'<br/>diff = 0"]
+    W3 --> R(["true"])
+```
+
+(`diff` đếm số chữ cái có số lần xuất hiện trong `s1` khác trong cửa sổ.)
+
+Cập nhật một ô `need[c]` (`need` = đếm trong `s1` trừ đếm trong cửa sổ):
+
+```mermaid
+flowchart TD
+    A["Ô need[c] sắp thay đổi"] --> B{"Trước khi đổi, need[c] = 0?"}
+    B -- "Có" --> C["diff += 1 (sắp lệch)"]
+    B -- "Không" --> D["Giữ diff"]
+    C --> E["need[c] += delta"]
+    D --> E
+    E --> F{"Sau khi đổi, need[c] = 0?"}
+    F -- "Có" --> G["diff -= 1 (đã khớp)"]
+    F -- "Không" --> H["Giữ diff"]
+```
+
+Chữ vào cửa sổ có `delta = -1`, chữ ra khỏi cửa sổ có `delta = +1`.
+
+### Các bước giải
+
+1. Nếu `s1` dài hơn `s2`, trả về `false`.
+2. Cộng 1 vào `need` cho mỗi chữ của `s1`, trừ 1 cho mỗi chữ trong cửa sổ đầu tiên của `s2`; `diff` = số ô khác 0. Nếu `diff == 0`, trả về `true`.
+3. Với mỗi `i` từ `k` đến hết `s2`: cập nhật ô của `s2[i]` với `-1` và ô của `s2[i - k]` với `+1` theo sơ đồ trên.
+4. Ngay khi `diff == 0`, trả về `true`. Hết vòng lặp thì trả về `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(len(s1) + len(s2)), mỗi bước trượt tốn O(1).
+- **Bộ nhớ:** O(1), mảng 26 ô.
+
+### Sau bài này bạn nên biết
+
+- "Hoán vị / đảo chữ" ⇒ nghĩ ngay đến **bảng đếm**, không phải sinh hoán vị.
+- **Cửa sổ trượt cố định**: mỗi bước một phần tử vào, một phần tử ra.
+- Mẹo **đếm số ô lệch** (`diff`) biến phép so sánh hai bảng thành O(1); dùng lại được ở mọi bài "cửa sổ khớp bảng đếm".
+- Cẩn thận thứ tự cập nhật khi chữ vào và chữ ra trùng nhau: xử lý tuần tự từng ô như sơ đồ thì vẫn đúng.
+
+### Bài nâng cao gợi ý
+
+- [438. Find All Anagrams in a String](#p0438): cùng bài nhưng trả về mọi vị trí bắt đầu khớp.
+- [76. Minimum Window Substring](#p0076): cửa sổ trượt **thay đổi kích thước**, cũng duy trì số chữ cái còn thiếu.
+- [30. Substring with Concatenation of All Words](#p0030): thay chữ cái bằng cả từ, cửa sổ trượt trên các từ có độ dài bằng nhau.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)

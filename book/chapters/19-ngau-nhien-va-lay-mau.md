@@ -11,7 +11,7 @@ Chương này gom các kỹ thuật lấy mẫu hay gặp: chọn đều từ m�
 - **Xáo trộn Fisher–Yates:** với i từ cuối về đầu, đổi `a[i]` với `a[j]` cho `j` ngẫu nhiên trong `[0, i]`. Có đúng n! cách chạy, mỗi cách cho một hoán vị khác nhau, nên mọi hoán vị đều đồng xác suất ([384. Shuffle an Array](#p0384)).
 - **Lấy mẫu loại bỏ (rejection sampling):** sinh một kết quả trong một miền lớn hơn mà dễ sinh đều, nếu rơi ra ngoài miền cần thì bỏ và sinh lại. Các kết quả được giữ vẫn đều nhau ([470. Implement Rand10() Using Rand7()](#p0470)).
 - **Đổi biến khi diện tích không đều:** chọn bán kính đều trong `[0, r]` sẽ làm điểm dồn về tâm, vì vòng ngoài có diện tích lớn hơn. Phải lấy bán kính là `r * sqrt(u)` ([478. Generate Random Point in a Circle](#p0478)).
-- **Chọn theo trọng số:** dựng mảng cộng dồn các trọng số, rút một số ngẫu nhiên trong tổng, rồi tìm nhị phân xem nó rơi vào ô nào ([497. Random Point in Non-overlapping Rectangles](#p0497), [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/)).
+- **Chọn theo trọng số:** dựng mảng cộng dồn các trọng số, rút một số ngẫu nhiên trong tổng, rồi tìm nhị phân xem nó rơi vào ô nào ([497. Random Point in Non-overlapping Rectangles](#p0497), [528. Random Pick with Weight](#p0528)).
 
 ## Các mẫu tư duy thường gặp
 
@@ -44,6 +44,8 @@ flowchart TD
 | 470 | [Implement Rand10() Using Rand7()](#p0470) | Trung bình | Rejection sampling on a 7 x 7 grid, reusing the rejected remainder |
 | 478 | [Generate Random Point in a Circle](#p0478) | Trung bình | Polar sampling with distance r * sqrt(u) (inverse transform) |
 | 497 | [Random Point in Non-overlapping Rectangles](#p0497) | Trung bình | Prefix sums of point counts plus binary search on one random ticket |
+| 519 | [Random Flip Matrix](#p0519) | Trung bình | Virtual Fisher-Yates shuffle with a hash map of moved slots |
+| 528 | [Random Pick with Weight](#p0528) | Trung bình | Prefix sums plus binary search on one random ticket |
 
 ---
 
@@ -117,17 +119,17 @@ Bộ kiểm thử chấp nhận một lần gọi nếu kết quả là giá tr�
 
 - [398. Random Pick Index](#p0398): chọn đều một chỉ số mang giá trị cho trước; hồ chứa chỉ đếm các phần tử khớp.
 - [384. Shuffle an Array](#p0384): hoán vị ngẫu nhiên đều, cùng kiểu lập luận "mỗi bước chọn đều trong phần còn lại".
-- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
+- [528. Random Pick with Weight](#p0528): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380): chọn ngẫu nhiên đều trên một tập thay đổi liên tục.
 
 ### Bài liên quan (cùng tag)
 
 - [398. Random Pick Index](#p0398) (Math, Randomized, Reservoir Sampling)
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Math, Randomized, Reservoir Sampling)
+- [519. Random Flip Matrix](#p0519) (Math, Randomized, Reservoir Sampling)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Linked List, Math)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Math, Randomized)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Math, Randomized)
-- [384. Shuffle an Array](#p0384) (Math, Randomized)
 
 ---
 
@@ -206,9 +208,9 @@ Bộ kiểm thử không thể đòi một thứ tự cố định. Một lần 
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Design, Math, Randomized)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Design, Math, Randomized)
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Array, Math, Randomized)
+- [528. Random Pick with Weight](#p0528) (Array, Math, Randomized)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
 - [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
-- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)
 
 ---
 
@@ -274,18 +276,18 @@ Bộ kiểm thử chấp nhận một lần `pick` nếu kết quả là một t
 ### Bài nâng cao gợi ý
 
 - [382. Linked List Random Node](#p0382): lấy mẫu hồ chứa trên danh sách liên kết.
-- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
+- [528. Random Pick with Weight](#p0528): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380): chọn ngẫu nhiên khi tập phần tử thay đổi.
 - [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn đều trong một khoảng trừ các giá trị cấm, lại là bài tiền xử lý bằng bảng băm.
 
 ### Bài liên quan (cùng tag)
 
+- [519. Random Flip Matrix](#p0519) (Hash Table, Math, Randomized, Reservoir Sampling)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Hash Table, Math, Randomized)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Hash Table, Math, Randomized)
 - [382. Linked List Random Node](#p0382) (Math, Randomized, Reservoir Sampling)
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Math, Randomized, Reservoir Sampling)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math)
 
 ---
 
@@ -357,7 +359,7 @@ Bộ kiểm thử của repo gọi `rand10()` tới 200000 lần và kiểm tra 
 ### Bài nâng cao gợi ý
 
 - [478. Generate Random Point in a Circle](#p0478): lấy mẫu loại bỏ trong hình học (điểm trong hình vuông, bỏ nếu ngoài hình tròn).
-- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
+- [528. Random Pick with Weight](#p0528): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
 - [384. Shuffle an Array](#p0384): sinh hoán vị đều, cũng phải lập luận cẩn thận để không lệch phân phối.
 
 ### Bài liên quan (cùng tag)
@@ -434,7 +436,7 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm nằm trong hình tròn, v
 ### Bài nâng cao gợi ý
 
 - [497. Random Point in Non-overlapping Rectangles](#p0497): điểm đều trên nhiều hình chữ nhật, chọn hình theo trọng số.
-- [519. Random Flip Matrix](https://leetcode.com/problems/random-flip-matrix/): chọn ô ngẫu nhiên không lặp lại trong ma trận lớn, tiết kiệm bộ nhớ.
+- [519. Random Flip Matrix](#p0519): chọn ô ngẫu nhiên không lặp lại trong ma trận lớn, tiết kiệm bộ nhớ.
 - [470. Implement Rand10() Using Rand7()](#p0470): lấy mẫu loại bỏ trong bản rời rạc.
 
 ### Bài liên quan (cùng tag)
@@ -469,7 +471,7 @@ Cho vài hình chữ nhật song song trục tọa độ, không chồng lên nh
 - Tổng tiền tố ([303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303)).
 - Tìm kiếm nhị phân "vị trí đầu tiên thỏa điều kiện" ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)).
 - Đổi chỉ số phẳng sang hàng, cột của lưới (`i // w`, `i % w`).
-- Chọn theo trọng số ([528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/)).
+- Chọn theo trọng số ([528. Random Pick with Weight](#p0528)).
 
 ### Ý tưởng và sơ đồ
 
@@ -513,16 +515,180 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm là điểm nguyên nằm 
 
 ### Bài nâng cao gợi ý
 
-- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chính khuôn tổng tiền tố + tìm kiếm nhị phân, ở dạng tổng quát nhất.
+- [528. Random Pick with Weight](#p0528): chính khuôn tổng tiền tố + tìm kiếm nhị phân, ở dạng tổng quát nhất.
 - [478. Generate Random Point in a Circle](#p0478): điểm đều trong miền liên tục, cần biến đổi ngược hoặc loại bỏ.
 - [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn đều trên một khoảng trừ đi danh sách đen, ánh xạ lại các số bị cấm.
-- [519. Random Flip Matrix](https://leetcode.com/problems/random-flip-matrix/): chọn ô ngẫu nhiên không lặp lại, cũng dùng ý tưởng đánh số phẳng.
+- [519. Random Flip Matrix](#p0519): chọn ô ngẫu nhiên không lặp lại, cũng dùng ý tưởng đánh số phẳng.
 
 ### Bài liên quan (cùng tag)
 
+- [528. Random Pick with Weight](#p0528) (Array, Binary Search, Math, Prefix Sum, Randomized)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set)
+
+---
+
+## <a id="p0519"></a>519. Random Flip Matrix
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-flip-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0519-random-flip-matrix/)
+
+### Bài toán hỏi gì
+
+Một lưới `m x n` ban đầu toàn số 0. Thiết kế đối tượng có `flip()` chọn **ngẫu nhiên đều** một ô còn là 0, đổi nó thành 1 và trả về `[hàng, cột]`; `reset()` đưa mọi ô về 0. Lưới có thể tới 10^8 ô, còn số lần gọi thì ít, nên lời giải phải tốn bộ nhớ theo **số lần lật**, không theo số ô, và nên gọi hàm sinh số ngẫu nhiên càng ít càng tốt.
+
+### Cách nghĩ
+
+- **Cách ngây thơ 1: thử rồi bỏ.** Rút một ô bất kỳ, nếu đã lật thì rút lại. Kết quả đều, và khi lưới còn gần trống thì rất nhanh. Nhưng càng lật nhiều càng phải thử lại nhiều; ở giới hạn "lật gần hết lưới" thì rất chậm.
+- **Cách ngây thơ 2: rút rồi đi tới ô trống kế tiếp.** Luôn kết thúc, nhưng **không đều**: ô nằm ngay sau một dãy ô đã lật "hứng" luôn xác suất của cả dãy đó. Đây là lỗi tinh vi nhất của bài; bộ kiểm thử của repo đo được độ lệch này.
+- **Cách ngây thơ 3: giữ danh sách mọi ô trống và xáo trộn.** Đều và đúng, nhưng tốn O(m·n) bộ nhớ và thời gian khởi tạo, không chạy nổi với 10^8 ô.
+- **Câu hỏi then chốt:** nếu có mảng `a` các ô còn trống thì làm sao chọn đều và xóa trong O(1)? Đó là **một bước của Fisher-Yates**: đánh số ô `0 … m·n - 1`, rút `k` đều trong `left` ứng viên đầu, lấy `a[k]`, rồi đưa ứng viên cuối `a[left-1]` vào chỗ `k` và giảm `left`. Mỗi ô trống có đúng một vị trí trong `a[0 … left-1]`, nên xác suất như nhau, và mỗi lần chỉ cần **một** số ngẫu nhiên.
+- **Mảng ảo:** ta không thể tạo mảng 10^8 phần tử, nhưng gần như toàn bộ mảng vẫn ở trạng thái ban đầu `a[i] = i`. Chỉ cần ghi lại những vị trí **đã bị đổi** trong một bảng băm; vị trí không có trong bảng thì đọc là chính nó. Mỗi lần lật chỉ thay đổi nhiều nhất một vị trí, nên bảng tăng tối đa một mục mỗi lần.
+
+### Kiến thức cần có trước
+
+- Xáo trộn Fisher-Yates ([384. Shuffle an Array](#p0384)).
+- Ý tưởng "xóa O(1) bằng cách đổi chỗ với phần tử cuối" ([380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380)).
+- Đánh số phẳng ô lưới: ô số `c` là hàng `c // n`, cột `c % n`.
+- Bảng băm với giá trị mặc định.
+
+### Ý tưởng và sơ đồ
+
+Lưới 1 x 4 (ô 0..3). Mảng ảo ban đầu `a = [0, 1, 2, 3]`, bảng `moved` rỗng:
+
+```mermaid
+flowchart LR
+    S["left = 4, moved = {}"] -- "rút k = 1: trả ô 1<br/>a[3] = 3 về chỗ 1" --> A["left = 3, moved = {1: 3}<br/>a ảo = [0, 3, 2]"]
+    A -- "rút k = 1: trả ô 3<br/>a[2] = 2 về chỗ 1" --> B["left = 2, moved = {1: 2}<br/>a ảo = [0, 2]"]
+    B -- "rút k = 0: trả ô 0<br/>a[1] = 2 về chỗ 0" --> C["left = 1, moved = {0: 2}<br/>a ảo = [2]"]
+    C -- "rút k = 0: trả ô 2" --> D(["left = 0, moved = {}"])
+```
+
+Một lần `flip()`:
+
+```mermaid
+flowchart TD
+    F["rút k đều trong 0..left-1<br/>left = left - 1"] --> G["cell = moved.get(k, k)"]
+    G --> H["moved[k] = moved.get(left, left)"]
+    H --> I["xóa moved[left]<br/>(vị trí left không còn là ứng viên)"]
+    I --> J(["trả [cell // n, cell % n]"])
+```
+
+Bộ kiểm thử của repo kiểm tra ba điều: trên lưới nhỏ, lật hết lưới thì mỗi ô xuất hiện **đúng một lần**, kể cả sau `reset`; trên lưới 2 x 2, mọi **thứ tự** lật bốn ô (24 thứ tự) có tần suất như nhau qua hàng chục nghìn vòng lật rồi `reset`; và trên lưới 10^4 x 10^4, các ô rơi đều vào bốn phần tư lưới mà không tốn bộ nhớ theo số ô.
+
+### Các bước giải
+
+1. Khởi tạo `left = m·n`, `moved = {}`.
+2. `flip()`: rút `k` đều trong `0 … left - 1`, rồi `left -= 1`.
+3. `cell = moved.get(k, k)`; đặt `moved[k] = moved.get(left, left)`; xóa `moved[left]`.
+4. Trả `[cell // n, cell % n]`.
+5. `reset()`: `left = m·n`, xóa sạch `moved`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) trung bình mỗi `flip`; `reset` O(1) khi tạo bảng mới (O(f) nếu xóa từng mục).
+- **Bộ nhớ:** O(f), với `f` là số lần lật kể từ lần `reset` gần nhất.
+
+### Sau bài này bạn nên biết
+
+- **Fisher-Yates "lười":** chỉ lưu những vị trí đã bị đổi, phần còn lại ngầm hiểu là `a[i] = i`. Kỹ thuật này dùng được bất cứ khi nào cần chọn không lặp lại trên một không gian khổng lồ.
+- Chọn ngẫu nhiên rồi "trượt tới chỗ trống gần nhất" là **không đều**; muốn đều, mỗi ứng viên phải có đúng một "vé".
+- Nhớ dọn bảng khi `reset`; quên dọn sẽ làm ô bị trả lặp lại.
+- Xóa `moved[left]` giữ cho bảng nhỏ; đặc biệt khi `k == left`, mục vừa ghi cũng bị xóa, và điều đó đúng.
+
+### Bài nâng cao gợi ý
+
+- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): cùng tư duy "ánh xạ lại vài vị trí bị cấm" để chọn đều trên một khoảng lớn.
+- [384. Shuffle an Array](#p0384): Fisher-Yates đầy đủ, nền tảng của bài này.
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380): đổi chỗ với phần tử cuối để xóa O(1) và chọn đều.
+- [528. Random Pick with Weight](#p0528): chọn ngẫu nhiên khi các lựa chọn có trọng số khác nhau.
+
+### Bài liên quan (cùng tag)
+
+- [398. Random Pick Index](#p0398) (Hash Table, Math, Randomized, Reservoir Sampling)
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Hash Table, Math, Randomized)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Hash Table, Math, Randomized)
+- [382. Linked List Random Node](#p0382) (Math, Randomized, Reservoir Sampling)
+- [497. Random Point in Non-overlapping Rectangles](#p0497) (Math, Randomized, Reservoir Sampling)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
+
+---
+
+## <a id="p0528"></a>528. Random Pick with Weight
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Prefix Sum, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-with-weight/) · [Lời giải 4 ngôn ngữ](../../medium/0528-random-pick-with-weight/)
+
+### Bài toán hỏi gì
+
+Cho mảng trọng số dương `w`. Xây một đối tượng có `pickIndex()` trả về một chỉ số ngẫu nhiên `i`, với xác suất tỉ lệ thuận với `w[i]`, tức là `w[i] / tổng(w)`.
+
+### Cách nghĩ
+
+- **Cách ngây thơ 1:** tạo một mảng trong đó chỉ số `i` lặp lại `w[i]` lần, rồi chọn đều một phần tử. Đúng, nhưng tổng trọng số có thể tới hàng tỉ: không đủ bộ nhớ.
+- **Cách ngây thơ 2:** rút một số ngẫu nhiên, rồi đi từ đầu mảng cộng dồn trọng số tới khi vượt qua số đó. Đúng và không tốn bộ nhớ, nhưng mỗi lần chọn mất O(n).
+- **Hình dung then chốt:** đặt các trọng số **nối đuôi nhau trên một đoạn thẳng** dài `tổng`. Chỉ số `i` sở hữu một khúc dài đúng `w[i]`. Ném một "vé" đều trên đoạn thẳng: khúc nào hứng vé thì chỉ số đó được chọn, với xác suất bằng độ dài khúc chia tổng. Cách ngây thơ 1 chính là "vẽ đoạn thẳng ra thật"; ta chỉ cần biết **ranh giới** các khúc.
+- **Ranh giới là tổng tiền tố.** `prefix[i] = w[0] + … + w[i]`, nên chỉ số `i` giữ các vé `prefix[i-1] … prefix[i] - 1`. Vé `t` thuộc chỉ số nhỏ nhất có `prefix[i] > t`. Mảng tổng tiền tố tăng dần (trọng số dương), nên đây là bài **tìm kiếm nhị phân** "vị trí đầu tiên thỏa điều kiện": O(log n) mỗi lần chọn.
+- **Chỗ dễ sai:** lệch một. Nếu rút vé trong `0 … tổng - 1` thì so sánh phải là `>` chặt (tương đương `bisect_right`). Rút trong `1 … tổng` thì phải dùng `>=` (`bisect_left`). Trộn lẫn hai quy ước sẽ cho một chỉ số thêm hoặc bớt một vé, hoặc vượt khỏi mảng.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố ([303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303)).
+- Tìm kiếm nhị phân "vị trí đầu tiên thỏa điều kiện" ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)).
+- Sinh số nguyên ngẫu nhiên đều trong một khoảng.
+
+### Ý tưởng và sơ đồ
+
+Với `w = [1, 3]`: tổng 4, `prefix = [1, 4]`. Chỉ số 0 giữ vé `{0}`, chỉ số 1 giữ vé `{1, 2, 3}`:
+
+```mermaid
+flowchart LR
+    V0["vé 0<br/>chỉ số 0 (w = 1)"] --> V1["vé 1, 2, 3<br/>chỉ số 1 (w = 3)"]
+    V1 --> E(["P(0) = 1/4, P(1) = 3/4"])
+```
+
+Một lần `pickIndex()` với `w = [3, 14, 1, 7]` (`prefix = [3, 17, 18, 25]`):
+
+```mermaid
+flowchart TD
+    T["rút vé t đều trong 0..24"] --> Q{"i nhỏ nhất<br/>có prefix[i] > t?"}
+    Q -- "t = 2" --> A(["i = 0"])
+    Q -- "t = 17" --> B(["i = 2 (vé duy nhất của nó)"])
+    Q -- "t = 20" --> C(["i = 3"])
+```
+
+Bộ kiểm thử của repo gọi `pickIndex` hàng chục nghìn lần và so tần suất từng chỉ số với tỉ lệ trọng số; cách rút vé lệch một bị bắt ngay vì tỉ lệ sai rõ rệt.
+
+### Các bước giải
+
+1. Hàm tạo: tính `prefix[i] = w[0] + … + w[i]`.
+2. `pickIndex()`: rút `t` đều trong `0 … prefix[-1] - 1`.
+3. Tìm nhị phân chỉ số nhỏ nhất `i` với `prefix[i] > t`, trả `i`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) khởi tạo, O(log n) mỗi lần chọn.
+- **Bộ nhớ:** O(n) cho mảng tổng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **Chọn theo trọng số = tổng tiền tố + một vé ngẫu nhiên + tìm kiếm nhị phân.** Đây là khuôn tổng quát; nhiều bài "chọn đều trên các tập kích thước khác nhau" chỉ là trường hợp riêng.
+- Thống nhất một quy ước khoảng (nửa mở `[a, b)`) cho cả lúc rút vé lẫn lúc so sánh để tránh lệch một.
+- Tổng trọng số có thể vượt giới hạn số nguyên 32 bit ở một số đề: dùng kiểu số rộng (repo dùng `long` trong C#).
+
+### Bài nâng cao gợi ý
+
+- [497. Random Point in Non-overlapping Rectangles](#p0497): cùng khuôn, trọng số là số điểm nguyên của mỗi hình chữ nhật, sau đó đổi vé thành tọa độ.
+- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn đều trên một khoảng trừ danh sách đen bằng cách ánh xạ lại các số bị cấm.
+- [519. Random Flip Matrix](#p0519): chọn ngẫu nhiên không lặp lại trên một không gian rất lớn.
+- [384. Shuffle an Array](#p0384): một kỹ thuật ngẫu nhiên nền tảng khác, xáo trộn Fisher-Yates.
+
+### Bài liên quan (cùng tag)
+
+- [497. Random Point in Non-overlapping Rectangles](#p0497) (Array, Binary Search, Math, Prefix Sum, Randomized)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Math, Randomized)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Math, Randomized)

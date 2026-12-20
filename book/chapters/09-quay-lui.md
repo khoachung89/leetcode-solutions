@@ -64,6 +64,7 @@ flowchart TD
 | 301 | [Remove Invalid Parentheses](#p0301) | Khó | Count the required removals, then backtrack keep/drop with a set |
 | 473 | [Matchsticks to Square](#p0473) | Trung bình | Backtracking into four sides, longest sticks first, skipping equal sides |
 | 491 | [Non-decreasing Subsequences](#p0491) | Trung bình | Backtracking with a per-level used set |
+| 526 | [Beautiful Arrangement](#p0526) | Trung bình | Bitmask DP over the set of used numbers |
 
 ---
 
@@ -410,7 +411,7 @@ flowchart LR
 
 - [40. Combination Sum II](#p0040): mỗi phần tử dùng một lần và input có giá trị trùng.
 - [216. Combination Sum III](#p0216): thêm ràng buộc đúng `k` số.
-- [518. Coin Change II](https://leetcode.com/problems/coin-change-ii/): chỉ đếm số tổ hợp, giải bằng quy hoạch động thay vì liệt kê.
+- [518. Coin Change II](10-quy-hoach-dong.md#p0518): chỉ đếm số tổ hợp, giải bằng quy hoạch động thay vì liệt kê.
 - [377. Combination Sum IV](10-quy-hoach-dong.md#p0377): đếm số **dãy có thứ tự**, cho thấy khác biệt giữa tổ hợp và hoán vị trong DP.
 
 ### Bài liên quan (cùng tag)
@@ -1021,9 +1022,9 @@ Lưu ý khi tự viết: lấy kích thước `result` **trước** khi thêm (h
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
 - [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking)
 - [39. Combination Sum](#p0039) (Array, Backtracking)
-- [40. Combination Sum II](#p0040) (Array, Backtracking)
 
 ---
 
@@ -1189,9 +1190,9 @@ flowchart LR
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
 - [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking)
 - [39. Combination Sum](#p0039) (Array, Backtracking)
-- [40. Combination Sum II](#p0040) (Array, Backtracking)
 
 ---
 
@@ -1734,12 +1735,12 @@ Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lư�
 
 ### Bài liên quan (cùng tag)
 
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming)
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
-- [494. Target Sum](10-quy-hoach-dong.md#p0494) (Array, Backtracking, Dynamic Programming)
 
 ---
 
@@ -1822,3 +1823,90 @@ flowchart LR
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
 - [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421) (Array, Bit Manipulation, Hash Table)
+
+---
+
+## <a id="p0526"></a>526. Beautiful Arrangement
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/beautiful-arrangement/) · [Lời giải 4 ngôn ngữ](../../medium/0526-beautiful-arrangement/)
+
+### Bài toán hỏi gì
+
+Đếm số cách xếp các số `1..n` vào `n` vị trí (đánh số từ 1) sao cho ở mọi vị trí `i`, số đặt ở đó chia hết cho `i` hoặc `i` chia hết cho nó.
+
+### Cách nghĩ
+
+- **Vét cạn:** sinh mọi hoán vị (n! cách, với n = 15 là khoảng 1,3 nghìn tỷ) rồi kiểm tra. Không khả thi.
+- **Quay lui có cắt tỉa:** điền vị trí 1, 2, 3... và chỉ thử những số hợp lệ ở vị trí hiện tại. Điều kiện chia hết loại bỏ rất nhiều nhánh, nên với n ≤ 15 cách này đã chạy được. Nhưng vẫn còn lãng phí: cùng một tình huống được giải lại nhiều lần.
+- Câu hỏi mở khóa: *"Khi đã điền xong `p` vị trí đầu, phần còn lại phụ thuộc vào điều gì?"* Chỉ phụ thuộc vào **tập các số đã dùng**, không phụ thuộc thứ tự chúng được đặt. Vị trí tiếp theo luôn là `p + 1`, với `p` bằng số phần tử của tập.
+- Ví dụ: đặt `[1, 2]` hay `[2, 1]` vào hai vị trí đầu đều để lại cùng một bài toán con: xếp `{3, ..., n}` vào vị trí `3..n`. Quay lui giải bài con này hai lần; DP chỉ giải một lần.
+- Tập con của `n` phần tử biểu diễn bằng **bitmask** `n` bit, có 2ⁿ trạng thái (với n = 15 là 32768). Đây là **DP trên tập con** (bitmask DP).
+- Thêm một bit luôn làm mặt nạ lớn hơn, nên duyệt mặt nạ theo thứ tự tăng dần là đúng thứ tự tính.
+
+### Kiến thức cần có trước
+
+- Sinh hoán vị bằng quay lui: [46. Permutations](#p0046).
+- Thao tác bit: bật bit `1 << k`, kiểm tra `mask & bit`, đếm số bit 1 (popcount).
+
+### Ý tưởng và sơ đồ
+
+Nhiều nhánh quay lui hội tụ về cùng một trạng thái (n = 3):
+
+```mermaid
+flowchart TD
+    E["mask = {} (vị trí 1)"] --> A["{1} (vị trí 2)"]
+    E --> B["{2} (vị trí 2)"]
+    E --> C["{3} (vị trí 2)"]
+    A -- "đặt 2 ở vị trí 2" --> AB["{1, 2} (vị trí 3)"]
+    B -- "đặt 1 ở vị trí 2" --> AB
+    C -- "đặt 1 ở vị trí 2" --> AC["{1, 3} (vị trí 3)"]
+    AB -- "đặt 3 ở vị trí 3" --> F["{1, 2, 3}"]
+    AC -- "chỉ còn số 2, mà 2 và 3<br/>không chia hết nhau" --> X(["Bế tắc"])
+```
+
+Trạng thái `{1, 2}` được tới bằng hai đường, nên `dp[{1,2}] = 2`, rồi truyền tiếp một lần duy nhất. Với n = 3 có thêm cách `[3, 2, 1]` đi qua `{2, 3}`, tổng cộng 3 cách.
+
+Quy tắc chuyển trạng thái:
+
+```mermaid
+flowchart LR
+    M["dp[mask]<br/>pos = popcount(mask) + 1"] --> K{"số k chưa dùng và<br/>k % pos == 0 hoặc pos % k == 0?"}
+    K -- "Có" --> N["dp[mask | bit(k)] += dp[mask]"]
+    K -- "Không" --> S["bỏ qua k"]
+```
+
+### Các bước giải
+
+1. Mảng `dp` kích thước 2ⁿ, `dp[0] = 1`.
+2. Duyệt `mask` từ 0 đến 2ⁿ - 1; bỏ qua nếu `dp[mask] == 0`.
+3. `pos = popcount(mask) + 1`.
+4. Với mỗi số `k` chưa có trong `mask` thỏa điều kiện chia hết với `pos`, cộng `dp[mask]` vào `dp[mask | (1 << (k-1))]`.
+5. Trả về `dp[2ⁿ - 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2ⁿ · n), mỗi trạng thái thử n số.
+- **Bộ nhớ:** O(2ⁿ).
+
+### Sau bài này bạn nên biết
+
+- Dấu hiệu của **bitmask DP**: n nhỏ (khoảng ≤ 20), và trạng thái là "đã dùng những phần tử nào" chứ không cần thứ tự.
+- Khi quay lui giải lặp lại cùng một bài con, hãy tìm **trạng thái tối thiểu** để ghi nhớ.
+- Vị trí hiện tại suy ra từ popcount, không cần lưu riêng.
+- Quay lui có cắt tỉa cũng qua được bài này; bitmask DP ổn định hơn khi điều kiện cắt tỉa yếu.
+
+### Bài nâng cao gợi ý
+
+- [667. Beautiful Arrangement II](https://leetcode.com/problems/beautiful-arrangement-ii/): tên giống nhưng là bài xây dựng trực tiếp, không cần tìm kiếm.
+- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): bitmask DP / quay lui trên tập các phần tử đã dùng.
+- [847. Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/): BFS trên trạng thái (đỉnh, tập đã thăm), mở rộng của bitmask.
+- [46. Permutations](#p0046): hoán vị bằng quay lui, nền tảng cho cách vét cạn có cắt tỉa.
+
+### Bài liên quan (cùng tag)
+
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming)
+- [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
+- [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)

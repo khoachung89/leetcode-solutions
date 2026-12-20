@@ -1,6 +1,6 @@
 # Hard problems
 
-73 solved. Back to the [main index](../README.md).
+82 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -77,3 +77,12 @@
 | 483 | [Smallest Good Base](0483-smallest-good-base/solution.md) | Hard | Math, Binary Search | Try each digit count, binary search the base |
 | 488 | [Zuma Game](0488-zuma-game/solution.md) | Hard | String, Dynamic Programming, Stack, Breadth-First Search, Memoization | BFS over board states with pruned insertions |
 | 493 | [Reverse Pairs](0493-reverse-pairs/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap | Merge sort counting across halves |
+| 502 | [IPO](0502-ipo/solution.md) | Hard | Array, Greedy, Sorting, Heap (Priority Queue) | Greedy: sort by capital, max-heap of affordable profits |
+| 514 | [Freedom Trail](0514-freedom-trail/solution.md) | Hard | String, Dynamic Programming, Depth-First Search, Breadth-First Search | DP over key letters and ring positions of each letter |
+| 517 | [Super Washing Machines](0517-super-washing-machines/solution.md) | Hard | Array, Greedy | Greedy bound on boundary flow and per-machine surplus |
+| 546 | [Remove Boxes](0546-remove-boxes/solution.md) | Hard | Array, Dynamic Programming, Memoization | Interval DP with an extra 'glued boxes' dimension (memoized) |
+| 552 | [Student Attendance Record II](0552-student-attendance-record-ii/solution.md) | Hard | Dynamic Programming | Bottom-up DP over (absences, trailing lates) states |
+| 564 | [Find the Closest Palindrome](0564-find-the-closest-palindrome/solution.md) | Hard | Math, String | Candidate palindromes from the mirrored left half |
+| 587 | [Erect the Fence](0587-erect-the-fence/solution.md) | Hard | Array, Math, Geometry, Convex Hull, Polygons | Andrew's monotone chain keeping collinear points |
+| 591 | [Tag Validator](0591-tag-validator/solution.md) | Hard | String, Stack | Left-to-right parser with a stack of open tags |
+| 600 | [Non-negative Integers without Consecutive Ones](0600-non-negative-integers-without-consecutive-ones/solution.md) | Hard | Dynamic Programming | Digit DP on bits with Fibonacci counts |

@@ -1,6 +1,6 @@
 # Easy problems
 
-94 solved. Back to the [main index](../README.md).
+117 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -98,3 +98,26 @@
 | 495 | [Teemo Attacking](0495-teemo-attacking/solution.md) | Easy | Array, Simulation | Add the non-overlapping part of each interval |
 | 496 | [Next Greater Element I](0496-next-greater-element-i/solution.md) | Easy | Array, Hash Table, Stack, Monotonic Stack | Monotonic stack plus hash map |
 | 500 | [Keyboard Row](0500-keyboard-row/solution.md) | Easy | Array, Hash Table, String | Map each letter to its keyboard row |
+| 501 | [Find Mode in Binary Search Tree](0501-find-mode-in-binary-search-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal counting runs of equal values |
+| 504 | [Base 7](0504-base-7/solution.md) | Easy | Math, String | Repeated division by 7 |
+| 506 | [Relative Ranks](0506-relative-ranks/solution.md) | Easy | Array, Sorting, Heap (Priority Queue) | Sort indices by score, write each place back |
+| 507 | [Perfect Number](0507-perfect-number/solution.md) | Easy | Math | Sum divisors in pairs up to the square root |
+| 509 | [Fibonacci Number](0509-fibonacci-number/solution.md) | Easy | Math, Dynamic Programming, Recursion, Memoization | Bottom-up DP with two rolling variables |
+| 520 | [Detect Capital](0520-detect-capital/solution.md) | Easy | String | Count capitals and check the three allowed patterns |
+| 521 | [Longest Uncommon Subsequence I](0521-longest-uncommon-subsequence-i/solution.md) | Easy | String | Case analysis: equal strings or the longer string |
+| 530 | [Minimum Absolute Difference in BST](0530-minimum-absolute-difference-in-bst/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal comparing consecutive values |
+| 541 | [Reverse String II](0541-reverse-string-ii/solution.md) | Easy | Two Pointers, String | Step by 2k; reverse the first k of each block with two pointers |
+| 543 | [Diameter of Binary Tree](0543-diameter-of-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order depths; best left + right depth at any node |
+| 551 | [Student Attendance Record I](0551-student-attendance-record-i/solution.md) | Easy | String | One pass counting absences and the current late streak |
+| 557 | [Reverse Words in a String III](0557-reverse-words-in-a-string-iii/solution.md) | Easy | Two Pointers, String | Two pointers reversing each word |
+| 559 | [Maximum Depth of N-ary Tree](0559-maximum-depth-of-n-ary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search | BFS counting levels |
+| 561 | [Array Partition](0561-array-partition/solution.md) | Easy | Array, Greedy, Sorting, Counting Sort | Sort and sum every other element |
+| 563 | [Binary Tree Tilt](0563-binary-tree-tilt/solution.md) | Easy | Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order DFS returning subtree sums |
+| 566 | [Reshape the Matrix](0566-reshape-the-matrix/solution.md) | Easy | Array, Matrix, Simulation | Row-major index mapping |
+| 572 | [Subtree of Another Tree](0572-subtree-of-another-tree/solution.md) | Easy | Tree, Depth-First Search, String Matching, Binary Tree, Hash Function | DFS over every node plus a same-tree check |
+| 575 | [Distribute Candies](0575-distribute-candies/solution.md) | Easy | Array, Hash Table | Count distinct values with a hash set |
+| 589 | [N-ary Tree Preorder Traversal](0589-n-ary-tree-preorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search | Iterative DFS with an explicit stack |
+| 590 | [N-ary Tree Postorder Traversal](0590-n-ary-tree-postorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search | Iterative DFS: mirrored preorder, then reverse |
+| 594 | [Longest Harmonious Subsequence](0594-longest-harmonious-subsequence/solution.md) | Easy | Array, Hash Table, Sliding Window, Sorting, Counting | Count values, then pair each x with x + 1 |
+| 598 | [Range Addition II](0598-range-addition-ii/solution.md) | Easy | Array, Math | Intersect the rectangles: min rows times min columns |
+| 599 | [Minimum Index Sum of Two Lists](0599-minimum-index-sum-of-two-lists/solution.md) | Easy | Array, Hash Table, String | Hash map of first-list indices, track the minimum sum |

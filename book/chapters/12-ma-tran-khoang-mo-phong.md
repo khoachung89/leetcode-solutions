@@ -56,6 +56,8 @@ flowchart TD
 | 419 | [Battleships in a Board](#p0419) | Trung bình | Count ship heads in one pass |
 | 495 | [Teemo Attacking](#p0495) | Dễ | Add the non-overlapping part of each interval |
 | 498 | [Diagonal Traverse](#p0498) | Trung bình | Walk diagonals by r + c, alternating direction |
+| 529 | [Minesweeper](#p0529) | Trung bình | BFS flood fill that stops at numbered squares |
+| 566 | [Reshape the Matrix](#p0566) | Dễ | Row-major index mapping |
 
 ---
 
@@ -225,9 +227,9 @@ flowchart TD
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](#p0048) (Array, Matrix)
 
 ---
 
@@ -479,9 +481,9 @@ Với `n` chẵn, vòng cuối là khung 2 x 2, đủ bốn lượt và không c
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](#p0048) (Array, Matrix)
 
 ---
 
@@ -566,9 +568,9 @@ Ví dụ hàng `[1, 1, 1]` (lưới 1×3): hai ô ở mép chỉ có 1 hàng xó
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](#p0048) (Array, Matrix)
 
 ---
 
@@ -677,7 +679,7 @@ Cho một lưới số nguyên (có thể âm) và một ngưỡng `k`. Trong m�
 
 ### Kiến thức cần có trước
 
-- Tổng tiền tố một chiều và cách tính tổng đoạn bằng hiệu hai tiền tố ([53. Maximum Subarray](10-quy-hoach-dong.md#p0053), [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)).
+- Tổng tiền tố một chiều và cách tính tổng đoạn bằng hiệu hai tiền tố ([53. Maximum Subarray](10-quy-hoach-dong.md#p0053), [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560)).
 - Tìm nhị phân cận dưới trên mảng đã sắp xếp ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)).
 - Tập có thứ tự (ordered set): `SortedList` trong Python, `SortedSet` trong C#, hoặc tự duy trì mảng đã sắp xếp.
 
@@ -732,7 +734,7 @@ flowchart LR
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085): hình chữ nhật toàn số 1 lớn nhất, cũng dùng mẹo cố định hàng rồi đưa về bài một chiều (histogram).
 - [1074. Number of Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/): cùng khung "nén dải hàng", nhưng ràng buộc là **bằng** nên dùng bảng băm thay cho tập có thứ tự.
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2D, nền tảng cho lời giải vét cạn có kiểm soát.
-- [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): bài 1D gốc của mẫu "hiệu hai tiền tố".
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): bài 1D gốc của mẫu "hiệu hai tiền tố".
 
 ### Bài liên quan (cùng tag)
 
@@ -903,9 +905,9 @@ flowchart LR
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation, String)
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation, String)
 - [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation, String)
+- [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation, String)
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Simulation, String)
 
 ---
 
@@ -1051,7 +1053,7 @@ Các giây trúng độc là 1, 2, 3, 4, 5 (từ ba đòn đầu chồng lên nh
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
 - [289. Game of Life](#p0289) (Array, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Simulation)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [566. Reshape the Matrix](#p0566) (Array, Simulation)
 
 ---
 
@@ -1126,6 +1128,169 @@ flowchart TD
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](#p0048) (Array, Matrix)
+
+---
+
+## <a id="p0529"></a>529. Minesweeper
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minesweeper/) · [Lời giải 4 ngôn ngữ](../../medium/0529-minesweeper/)
+
+### Bài toán hỏi gì
+
+Cho bàn cờ dò mìn đang chơi dở (`M` là mìn chưa lộ, `E` là ô trống chưa mở, `B` là ô trống đã mở không có mìn xung quanh, chữ số là ô đã mở kèm số mìn kề, `X` là mìn đã lộ) và vị trí một cú nhấp. Trả về bàn cờ sau cú nhấp đó theo luật chơi quen thuộc.
+
+### Cách nghĩ
+
+- **Hai trường hợp ở ô được nhấp:**
+  - Ô là mìn: đổi thành `X`, xong.
+  - Ô trống chưa mở: phải "mở lan" theo luật.
+- **Luật mở lan:** một ô được mở sẽ đếm số mìn trong 8 ô xung quanh.
+  - Nếu có mìn: ghi chữ số, và **dừng lan** tại đây.
+  - Nếu không có: ghi `B` và mở tiếp mọi ô `E` xung quanh.
+- Câu hỏi mở khóa: *"Đây là bài toán gì trên lưới?"* Đó là **loang** (flood fill) với 8 hướng, giống tìm thành phần liên thông ở [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200), chỉ khác ở chỗ các ô có số là **biên** chặn đường loang.
+- BFS hay DFS đều được. BFS bằng hàng đợi tránh tràn ngăn xếp đệ quy trên bàn cờ lớn.
+- **Tránh thăm lại:** đánh dấu ô là `B` **ngay khi đưa vào hàng đợi**. Khi lấy ra, nếu nó có mìn kề thì ghi đè bằng chữ số. Việc đếm mìn chỉ nhìn ô `M`, nên dấu `B` tạm thời không làm sai kết quả.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới với các hướng lân cận và kiểm tra biên.
+- BFS bằng hàng đợi, loang trên lưới: [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130), [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200).
+
+### Ý tưởng và sơ đồ
+
+Xử lý một ô lấy ra từ hàng đợi:
+
+```mermaid
+flowchart TD
+    C["Nhấp vào (r, c)"] --> M{"Là mìn 'M'?"}
+    M -- "Có" --> X(["Đổi thành 'X', trả về"])
+    M -- "Không" --> Q["Đánh dấu 'B', đưa vào hàng đợi"]
+    Q --> P["Lấy ô (i, j) ra"]
+    P --> K{"Đếm mìn trong 8 ô kề"}
+    K -- "> 0" --> D["Ghi chữ số, không lan tiếp"]
+    K -- "= 0" --> N["Mỗi ô kề còn 'E':<br/>đánh dấu 'B', đưa vào hàng đợi"]
+    D --> P
+    N --> P
+```
+
+Ví dụ nhỏ: nhấp vào góc trái dưới của bàn 4 × 5 có một mìn ở hàng 1, cột 2. Vùng trống lan ra, dừng ở vòng các ô số bao quanh mìn:
+
+```mermaid
+flowchart LR
+    A["Ô nhấp (3, 0)<br/>0 mìn kề → 'B'"] --> B["Lan ra các ô kề<br/>xa mìn → 'B'"]
+    B --> C["Các ô sát mìn<br/>1 mìn kề → '1', dừng"]
+    C --> D(["Mìn và ô (0, 2) phía sau<br/>vẫn chưa mở"])
+```
+
+### Các bước giải
+
+1. Nếu ô nhấp là `M`, đổi thành `X` và trả về bàn cờ.
+2. Ngược lại, đánh dấu ô đó `B` và đưa vào hàng đợi.
+3. Lặp khi hàng đợi chưa rỗng: lấy ô ra, đếm `M` trong các ô kề nằm trong bàn cờ.
+4. Có mìn: ghi chữ số. Không có mìn: mọi ô kề đang là `E` được đổi thành `B` và đưa vào hàng đợi.
+5. Trả về bàn cờ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô vào hàng đợi tối đa một lần và xét 8 ô kề.
+- **Bộ nhớ:** O(m · n) cho hàng đợi trong trường hợp xấu nhất.
+
+### Sau bài này bạn nên biết
+
+- **Loang có điều kiện dừng:** mẫu flood fill có thể có "ô biên" vẫn được thăm nhưng không lan tiếp.
+- **Đánh dấu khi đưa vào hàng đợi**, không phải khi lấy ra, để mỗi ô vào hàng đợi đúng một lần.
+- Duyệt 8 hướng bằng hai vòng lặp `di, dj` trong `[-1, 1]`, bỏ trường hợp `(0, 0)`.
+- Đọc kỹ luật: ô số **không** lan, còn ô mìn chưa lộ không bao giờ bị mở bởi việc lan.
+
+### Bài nâng cao gợi ý
+
+- [733. Flood Fill](https://leetcode.com/problems/flood-fill/): phiên bản loang cơ bản nhất, 4 hướng.
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): đếm thành phần liên thông bằng loang.
+- [419. Battleships in a Board](#p0419): một bài khác về đọc và phân tích bàn cờ ký tự.
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130): loang từ biên để quyết định vùng nào bị lật.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](14-do-thi-bfs-dfs.md#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](14-do-thi-bfs-dfs.md#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
+
+---
+
+## <a id="p0566"></a>566. Reshape the Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reshape-the-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0566-reshape-the-matrix/)
+
+### Bài toán hỏi gì
+
+Cho ma trận `m x n` và kích thước mới `r x c`. Xếp lại các phần tử theo đúng thứ tự đọc từng hàng vào ma trận mới. Nếu số phần tử không khớp (`m·n ≠ r·c`) thì trả về ma trận cũ.
+
+### Cách nghĩ
+
+- **Cách trực quan:** trải phẳng ma trận thành một mảng một chiều, rồi cắt mảng đó thành `r` hàng, mỗi hàng `c` phần tử. Đúng, nhưng tốn thêm một mảng trung gian.
+- **Câu hỏi then chốt:** mảng một chiều đó có thật sự cần tồn tại không? Không. Ta chỉ cần biết phần tử **thứ `k`** (đếm theo thứ tự đọc hàng) nằm ở đâu:
+  - trong ma trận cũ: hàng `k / n`, cột `k % n`;
+  - trong ma trận mới: hàng `k / c`, cột `k % c`.
+- Một vòng lặp theo `k` là chép xong. Chỉ số `k` đóng vai trò "mảng phẳng ảo".
+- Đây là cùng một phép ánh xạ chỉ số dùng khi tìm nhị phân trên ma trận đã sắp xếp ([74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074)).
+
+### Kiến thức cần có trước
+
+- Ma trận lưu theo hàng (row-major order).
+- Phép chia nguyên và chia lấy dư.
+
+### Ý tưởng và sơ đồ
+
+Đổi `[[1, 2, 3, 4, 5, 6]]` (1 x 6) thành 3 x 2:
+
+```mermaid
+flowchart LR
+    K0["k = 0: (0,0) → (0,0)"] --> K1["k = 1: (0,1) → (0,1)"]
+    K1 --> K2["k = 2: (0,2) → (1,0)"]
+    K2 --> K3["k = 3: (0,3) → (1,1)"]
+    K3 --> K4["k = 4: (0,4) → (2,0)"]
+    K4 --> K5["k = 5: (0,5) → (2,1)"]
+    K5 --> R(["[[1,2],[3,4],[5,6]]"])
+```
+
+Mỗi ô ghi "vị trí cũ → vị trí mới": vị trí cũ tính với `n = 6`, vị trí mới tính với `c = 2`.
+
+### Các bước giải
+
+1. Nếu `m·n ≠ r·c`, trả về `mat`.
+2. Tạo ma trận kết quả `r x c`.
+3. Với `k` từ 0 đến `m·n - 1`: `result[k / c][k % c] = mat[k / n][k % n]` (chia nguyên).
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi phần tử chép một lần.
+- **Bộ nhớ:** O(m·n) cho ma trận kết quả (không tính thêm mảng trung gian nào).
+
+### Sau bài này bạn nên biết
+
+- Ánh xạ **chỉ số phẳng ↔ (hàng, cột)**: `k → (k / số cột, k % số cột)`. Rất hay dùng với ma trận và lưới.
+- Kiểm tra điều kiện "không thể" trước tiên để thoát sớm.
+- Trong JavaScript phải dùng `Math.floor` cho phép chia nguyên.
+
+### Bài nâng cao gợi ý
+
+- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074): tìm nhị phân trên ma trận bằng đúng phép ánh xạ chỉ số này.
+- [48. Rotate Image](#p0048): xoay ma trận tại chỗ, luyện tư duy về tọa độ trước và sau biến đổi.
+- [54. Spiral Matrix](#p0054): duyệt ma trận theo xoắn ốc, một kiểu thứ tự đọc khác.
+- [867. Transpose Matrix](https://leetcode.com/problems/transpose-matrix/): chuyển vị, phép biến đổi hình dạng ma trận đơn giản nhất.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)

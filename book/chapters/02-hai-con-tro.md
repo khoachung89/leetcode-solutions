@@ -67,6 +67,11 @@ flowchart TD
 | 466 | [Count The Repetitions](#p0466) | Khó | Greedy matching with cycle detection on the position in s2 |
 | 475 | [Heaters](#p0475) | Trung bình | Sort both lists, two pointers to the nearest heater |
 | 481 | [Magical String](#p0481) | Trung bình | Generate the string with a read pointer and a write end |
+| 522 | [Longest Uncommon Subsequence II](#p0522) | Trung bình | Check each whole string with a two-pointer subsequence test |
+| 524 | [Longest Word in Dictionary through Deleting](#p0524) | Trung bình | Two-pointer subsequence check, keep the best candidate |
+| 541 | [Reverse String II](#p0541) | Dễ | Step by 2k; reverse the first k of each block with two pointers |
+| 557 | [Reverse Words in a String III](#p0557) | Dễ | Two pointers reversing each word |
+| 581 | [Shortest Unsorted Continuous Subarray](#p0581) | Trung bình | Two passes with running max and running min |
 
 ---
 
@@ -151,10 +156,10 @@ Khi hai thành cao bằng nhau, dời bên nào cũng an toàn: mọi bể còn 
 
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Two Pointers)
-- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
 
 ---
 
@@ -636,7 +641,7 @@ Dùng `≥` khi tìm điểm xoay và `≤` khi tìm `j` là để xử lý đú
 - [46. Permutations](09-quay-lui.md#p0046): sinh mọi hoán vị bằng quay lui; so sánh với cách lặp `next permutation`.
 - [47. Permutations II](09-quay-lui.md#p0047): hoán vị có phần tử trùng; vòng lặp "hoán vị kế tiếp" tự tránh trùng.
 - [60. Permutation Sequence](05-toan-va-bit.md#p0060): tìm thẳng hoán vị thứ k mà không phải gọi "kế tiếp" k lần.
-- [556. Next Greater Element III](https://leetcode.com/problems/next-greater-element-iii/): áp nguyên thuật toán này lên các chữ số của một số nguyên, cộng kiểm tra tràn 32 bit.
+- [556. Next Greater Element III](05-toan-va-bit.md#p0556): áp nguyên thuật toán này lên các chữ số của một số nguyên, cộng kiểm tra tràn 32 bit.
 
 ### Bài liên quan (cùng tag)
 
@@ -731,10 +736,10 @@ Cập nhật cực đại **trước** khi cộng: nếu cột hiện tại là 
 
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Monotonic Stack, Stack)
 - [496. Next Greater Element I](07-ngan-xep.md#p0496) (Array, Monotonic Stack, Stack)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
 
 ---
 
@@ -1147,7 +1152,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [557. Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/): giữ thứ tự từ nhưng đảo ký tự trong từng từ; nửa còn lại của mẹo đảo hai lần.
+- [557. Reverse Words in a String III](#p0557): giữ thứ tự từ nhưng đảo ký tự trong từng từ; nửa còn lại của mẹo đảo hai lần.
 - [189. Rotate Array](#p0189): dùng đúng mẹo đảo toàn bộ rồi đảo từng phần để xoay mảng tại chỗ.
 - [58. Length of Last Word](04-xu-ly-chuoi.md#p0058): một bài quét ngược chuỗi rất ngắn, cùng kỹ thuật bỏ qua dấu cách cuối.
 
@@ -1328,8 +1333,8 @@ flowchart TD
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 - [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Two Pointers)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
 
 ---
 
@@ -1631,7 +1636,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [345. Reverse Vowels of a String](#p0345): cùng hai con trỏ nhưng chỉ dừng ở nguyên âm.
-- [541. Reverse String II](https://leetcode.com/problems/reverse-string-ii/): đảo từng khối k ký tự, luyện chỉ số biên.
+- [541. Reverse String II](#p0541): đảo từng khối k ký tự, luyện chỉ số biên.
 - [151. Reverse Words in a String](#p0151): đảo cả chuỗi rồi đảo từng từ.
 - [125. Valid Palindrome](#p0125): hai con trỏ đối đầu để kiểm tra palindrome.
 
@@ -1788,7 +1793,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): chính là câu hỏi mở rộng, nhiều chuỗi `s` trên một `t`.
-- [524. Longest Word in Dictionary through Deleting](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/): dùng hàm kiểm tra dãy con này cho cả một từ điển.
+- [524. Longest Word in Dictionary through Deleting](#p0524): dùng hàm kiểm tra dãy con này cho cả một từ điển.
 - [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): phiên bản tối ưu hóa, cần bảng quy hoạch động hai chiều.
 - [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số cách `s` xuất hiện như dãy con của `t`, quy hoạch động thay cho tham lam.
 
@@ -1955,11 +1960,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [75. Sort Colors](#p0075) (Array, Quicksort, Sorting, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
-- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Quicksort, Sorting)
 
 ---
 
@@ -2210,10 +2215,10 @@ flowchart LR
 
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
-- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -2293,3 +2298,393 @@ Với `n = 6`, sáu chữ số đầu `122112` có ba chữ số 1.
 - [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 - [165. Compare Version Numbers](#p0165) (String, Two Pointers)
 - [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0522"></a>522. Longest Uncommon Subsequence II
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-uncommon-subsequence-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0522-longest-uncommon-subsequence-ii/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách chuỗi. Tìm độ dài của chuỗi dài nhất là dãy con của **đúng một** chuỗi trong danh sách (không là dãy con của bất kỳ chuỗi nào khác). Nếu không có, trả về -1.
+
+### Cách nghĩ
+
+- **Vét cạn:** liệt kê mọi dãy con của mọi chuỗi rồi đếm xem mỗi dãy con thuộc bao nhiêu chuỗi. Số dãy con là hàm mũ, không ổn.
+- **Mượn ý từ bài [521. Longest Uncommon Subsequence I](04-xu-ly-chuoi.md#p0521):** ứng viên tốt nhất có lẽ là cả một chuỗi. Nhưng cần chứng minh cẩn thận hơn:
+  - Giả sử `x` là dãy con của `s` và `x` không nằm trong chuỗi nào khác.
+  - Khi đó `s` cũng không nằm trong chuỗi nào khác: nếu `s` là dãy con của `t` thì `x` (nằm trong `s`) cũng nằm trong `t`, mâu thuẫn.
+  - Và `s` dài ít nhất bằng `x`. Vậy luôn có thể thay `x` bằng chính `s` mà không thiệt.
+- Câu hỏi mở khóa: *"Chuỗi `s` có là dãy con của chuỗi nào khác trong danh sách không?"* Đây là phép kiểm tra **hai con trỏ** quen thuộc, O(độ dài).
+- **Chuỗi trùng nhau:** nếu `s` xuất hiện hai lần, mỗi bản là dãy con của bản kia, nên `s` bị loại. Vì vậy phải so với các **vị trí khác** `j != i`, không phải "các giá trị khác".
+- Danh sách nhỏ (tối đa vài chục chuỗi, mỗi chuỗi ngắn), nên kiểm tra mọi cặp là đủ. Có thể sắp xếp theo độ dài giảm dần để dừng sớm, nhưng không bắt buộc; ở đây chỉ cần bỏ qua chuỗi không thể vượt đáp án hiện tại.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng hai con trỏ: [392. Is Subsequence](#p0392).
+- Lập luận ở bài [521. Longest Uncommon Subsequence I](04-xu-ly-chuoi.md#p0521).
+
+### Ý tưởng và sơ đồ
+
+Phép kiểm tra hai con trỏ `isSubseq("abc", "aXbYc")`:
+
+```mermaid
+flowchart LR
+    S["i ở 'a' của chuỗi nhỏ"] --> A["gặp 'a': khớp, i sang 'b'"]
+    A --> B["gặp 'X': bỏ qua"]
+    B --> C["gặp 'b': khớp, i sang 'c'"]
+    C --> D["gặp 'Y': bỏ qua"]
+    D --> E["gặp 'c': khớp, i = 3"]
+    E --> R(["i == độ dài: là dãy con"])
+```
+
+Quy trình chọn đáp án:
+
+```mermaid
+flowchart TD
+    A["Lấy chuỗi s ở vị trí i"] --> P{"len(s) > best?"}
+    P -- "Không" --> NX["Sang chuỗi tiếp theo"]
+    P -- "Có" --> Q{"s là dãy con của strs[j]<br/>với j != i nào đó?"}
+    Q -- "Có" --> NX
+    Q -- "Không" --> U["best = len(s)"] --> NX
+    NX --> A
+```
+
+Ví dụ `["aabbcc", "aabbcc", "cb"]`: hai chuỗi `"aabbcc"` loại nhau; `"cb"` không là dãy con của `"aabbcc"` (chữ `b` không đứng sau chữ `c`), nên đáp án là 2.
+
+### Các bước giải
+
+1. `best = -1`.
+2. Với mỗi chuỗi `s` ở vị trí `i` mà `len(s) > best`:
+3. Kiểm tra bằng hai con trỏ xem `s` có là dãy con của chuỗi `strs[j]` nào với `j != i` không.
+4. Nếu không, gán `best = len(s)`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · L), với n chuỗi, mỗi chuỗi dài tối đa L.
+- **Bộ nhớ:** O(1) ngoài dữ liệu vào.
+
+### Sau bài này bạn nên biết
+
+- Lập luận **"thay thế bằng phần tử bao trùm"**: nếu một phần nhỏ thỏa điều kiện thì phần lớn chứa nó cũng thỏa, nên chỉ cần xét các phần lớn.
+- Với dữ liệu nhỏ, kiểm tra mọi cặp là hoàn toàn chấp nhận được; hãy đọc giới hạn trước khi tối ưu.
+- Cẩn thận với **chuỗi trùng**: so sánh theo vị trí, không theo giá trị.
+
+### Bài nâng cao gợi ý
+
+- [524. Longest Word in Dictionary through Deleting](#p0524): cùng phép kiểm tra dãy con, chọn từ tốt nhất theo hai tiêu chí.
+- [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): kiểm tra rất nhiều từ với một chuỗi, cần tăng tốc bằng nhóm theo ký tự chờ.
+- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): dãy con chung dài nhất, DP hai chiều.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Sorting, Two Pointers)
+- [524. Longest Word in Dictionary through Deleting](#p0524) (Array, Sorting, String, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Hash Table, Sorting, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p0524"></a>524. Longest Word in Dictionary through Deleting
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/) · [Lời giải 4 ngôn ngữ](../../medium/0524-longest-word-in-dictionary-through-deleting/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi `s` và một danh sách từ. Tìm từ **dài nhất** có thể tạo ra bằng cách xóa bớt một số ký tự của `s`; nếu nhiều từ cùng dài thì chọn từ nhỏ nhất theo thứ tự từ điển; nếu không có từ nào thì trả về chuỗi rỗng.
+
+### Cách nghĩ
+
+- "Tạo ra bằng cách xóa bớt ký tự của `s`" chính là "**là dãy con của `s`**". Kiểm tra điều đó cho một từ mất O(|s|) bằng **hai con trỏ**: đi dọc `s`, mỗi khi gặp ký tự cần tiếp theo của từ thì tiến con trỏ của từ.
+- **Cách 1:** sắp xếp danh sách theo (độ dài giảm, từ điển tăng) rồi trả về từ đầu tiên là dãy con. Rõ ràng, nhưng tốn O(d log d · L) cho việc sắp xếp.
+- **Cách 2 (dùng ở đây):** duyệt một lượt, giữ "từ tốt nhất hiện tại". Câu hỏi mở khóa: *"Từ này có thể thắng từ tốt nhất hiện tại không?"* Chỉ khi nó **dài hơn**, hoặc **cùng độ dài và nhỏ hơn** theo từ điển. Nếu không thể thắng, bỏ qua luôn, khỏi kiểm tra dãy con.
+- Thứ tự kiểm tra như vậy (so sánh rẻ trước, kiểm tra dãy con đắt sau) giúp bỏ được nhiều phép kiểm tra.
+- Vì sao **tham lam** trong phép kiểm tra dãy con là đúng: khớp ký tự của từ với lần xuất hiện **sớm nhất** trong `s` không bao giờ làm mất cơ hội cho các ký tự sau.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng hai con trỏ: [392. Is Subsequence](#p0392).
+- So sánh chuỗi theo thứ tự từ điển (trong C# dùng `string.CompareOrdinal` để so theo mã ký tự).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A["Lấy từ w"] --> Q{"w dài hơn best, hoặc<br/>cùng độ dài và nhỏ hơn?"}
+    Q -- "Không" --> NX["Bỏ qua, sang từ tiếp"]
+    Q -- "Có" --> S{"w là dãy con của s?"}
+    S -- "Không" --> NX
+    S -- "Có" --> U["best = w"] --> NX
+    NX --> A
+```
+
+Với `s = "abpcplea"` và danh sách `["ale", "apple", "monkey", "plea"]`:
+
+```mermaid
+flowchart LR
+    W1["'ale': dài hơn ''<br/>là dãy con → best = 'ale'"] --> W2["'apple': dài hơn<br/>a-p-p-l-e khớp → best = 'apple'"]
+    W2 --> W3["'monkey': dài hơn<br/>không có 'm' → bỏ"]
+    W3 --> W4["'plea': ngắn hơn → bỏ qua ngay"]
+    W4 --> R(["Đáp án 'apple'"])
+```
+
+### Các bước giải
+
+1. `best = ""`.
+2. Với mỗi từ `w`: nếu `w` dài hơn `best`, hoặc cùng độ dài và nhỏ hơn theo từ điển, thì kiểm tra `w` có là dãy con của `s`.
+3. Nếu có, gán `best = w`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d · (|s| + L)) với d từ, mỗi từ dài tối đa L.
+- **Bộ nhớ:** O(1) ngoài đáp án.
+
+### Sau bài này bạn nên biết
+
+- Dịch đề sang ngôn ngữ quen thuộc: "xóa ký tự" là **dãy con**.
+- Với tiêu chí chọn nhiều tầng (dài nhất, rồi nhỏ nhất), giữ một "ứng viên tốt nhất" và viết **một hàm so sánh** rõ ràng thay vì sắp xếp toàn bộ.
+- Đặt phép kiểm tra rẻ trước phép kiểm tra đắt.
+- Cẩn thận với so sánh chuỗi phụ thuộc ngôn ngữ (culture) trong C#: dùng so sánh theo mã ký tự.
+
+### Bài nâng cao gợi ý
+
+- [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): nhiều từ cùng kiểm tra trên một chuỗi, cần cách nhanh hơn từng từ một.
+- [720. Longest Word in Dictionary](https://leetcode.com/problems/longest-word-in-dictionary/): cũng chọn từ dài nhất rồi nhỏ nhất, nhưng điều kiện xây dựng từng chữ một (dùng Trie hoặc tập hợp).
+- [522. Longest Uncommon Subsequence II](#p0522): cùng công cụ kiểm tra dãy con, áp dụng giữa các chuỗi trong danh sách.
+
+### Bài liên quan (cùng tag)
+
+- [522. Longest Uncommon Subsequence II](#p0522) (Array, Sorting, String, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p0541"></a>541. Reverse String II
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-string-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0541-reverse-string-ii/)
+
+### Bài toán hỏi gì
+
+Chia chuỗi thành các khối liên tiếp dài `2k` ký tự. Trong mỗi khối, đảo ngược `k` ký tự đầu và giữ nguyên phần còn lại. Khối cuối nếu ngắn hơn `k` thì đảo hết; nếu dài từ `k` đến dưới `2k` thì chỉ đảo `k` ký tự đầu.
+
+### Cách nghĩ
+
+- Đề nghe có vẻ nhiều trường hợp (khối đủ, khối cuối ngắn hơn `k`, khối cuối giữa `k` và `2k`). Câu hỏi nên đặt: *có phải đây thực chất là một quy tắc duy nhất?*
+- Đúng vậy: trong mọi trường hợp, ta đảo đoạn từ `start` đến `min(start + k, n) - 1`. Khi còn đủ ký tự, đó là `k` ký tự đầu; khi không đủ, `min` tự cắt về cuối chuỗi. **Kẹp biên bằng `min`** xóa hết các nhánh đặc biệt.
+- Việc đảo một đoạn là bài [344. Reverse String](#p0344): hai con trỏ ở hai đầu, đổi chỗ rồi tiến vào giữa.
+- Chuỗi trong cả bốn ngôn ngữ là bất biến, nên làm việc trên mảng ký tự rồi ghép lại ở cuối.
+
+### Kiến thức cần có trước
+
+- Đảo một đoạn mảng bằng hai con trỏ ([344. Reverse String](#p0344)).
+- Vòng lặp có bước nhảy (`start += 2k`).
+- Chuỗi bất biến và chuyển đổi chuỗi ↔ mảng ký tự.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abcdefg"`, `k = 2`, các khối bắt đầu tại 0, 4 (bước `2k = 4`):
+
+```mermaid
+flowchart LR
+    B1["Khối 1: 'abcd'<br/>đảo 'ab' → 'ba'<br/>giữ 'cd'"] --> B2["Khối 2: 'efg'<br/>đảo 'ef' → 'fe'<br/>giữ 'g'"]
+    B2 --> R(["'bacdfeg'"])
+```
+
+Một quy tắc cho mọi khối:
+
+```mermaid
+flowchart TD
+    S["start = 0, 2k, 4k, ..."] --> J["i = start<br/>j = min(start + k, n) - 1"]
+    J --> Q{"i < j?"}
+    Q -- "Có" --> W["Đổi chỗ chars[i], chars[j]<br/>i++, j--"] --> Q
+    Q -- "Không" --> N["Sang khối tiếp theo"] --> S
+```
+
+### Các bước giải
+
+1. Chuyển chuỗi thành mảng ký tự.
+2. Với `start = 0, 2k, 4k, ...` khi `start < n`: đặt `i = start`, `j = min(start + k, n) - 1`, đổi chỗ và tiến vào trong khi `i < j`.
+3. Ghép mảng lại thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự bị đổi chỗ nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho mảng ký tự.
+
+### Sau bài này bạn nên biết
+
+- Khi đề liệt kê nhiều trường hợp biên, thử xem `min`/`max` có gộp chúng thành **một công thức** không.
+- Mẫu "duyệt theo khối với bước nhảy cố định" xuất hiện trong nhiều bài xử lý chuỗi và mảng.
+- Đảo đoạn bằng hai con trỏ là viên gạch cơ bản, tái sử dụng ở rất nhiều bài.
+
+### Bài nâng cao gợi ý
+
+- [557. Reverse Words in a String III](#p0557): đảo từng từ, ranh giới khối là dấu cách thay vì độ dài cố định.
+- [151. Reverse Words in a String](#p0151): đảo thứ tự các từ, kết hợp đảo toàn chuỗi rồi đảo từng từ.
+- [25. Reverse Nodes in k-Group](06-danh-sach-lien-ket.md#p0025): cùng ý tưởng đảo theo khối `k`, nhưng trên danh sách liên kết.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0557"></a>557. Reverse Words in a String III
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-words-in-a-string-iii/) · [Lời giải 4 ngôn ngữ](../../easy/0557-reverse-words-in-a-string-iii/)
+
+### Bài toán hỏi gì
+
+Cho một câu gồm các từ cách nhau đúng một dấu cách. Đảo ngược thứ tự chữ cái **bên trong mỗi từ**, nhưng giữ nguyên thứ tự các từ và các dấu cách.
+
+### Cách nghĩ
+
+- **Cách nhanh trong Python:** tách theo dấu cách, đảo từng từ, nối lại. Một dòng là xong, nhưng nó che mất kỹ thuật bên dưới.
+- **Câu hỏi then chốt:** mỗi từ là một **đoạn độc lập** giữa hai dấu cách. Đảo một đoạn tại chỗ là việc quen thuộc của **hai con trỏ** đi từ hai đầu vào giữa ([344. Reverse String](#p0344)).
+- Vậy bài toán chỉ còn: tìm ranh giới các đoạn trong một lượt duyệt, và mỗi khi gặp dấu cách (hoặc hết chuỗi) thì đảo đoạn vừa kết thúc.
+- Chuỗi trong cả bốn ngôn ngữ đều bất biến, nên ta chép sang mảng ký tự, đảo trên mảng rồi ghép lại.
+
+### Kiến thức cần có trước
+
+- Đảo mảng bằng hai con trỏ ([344. Reverse String](#p0344)).
+- Chuỗi bất biến và mảng ký tự.
+
+### Ý tưởng và sơ đồ
+
+Với `"Mr Ding"`:
+
+```mermaid
+flowchart LR
+    A["start = 0<br/>M r _ D i n g"] --> B["i = 2 gặp dấu cách<br/>đảo đoạn [0..1]: r M"]
+    B --> C["start = 3"]
+    C --> D["i = 7 hết chuỗi<br/>đảo đoạn [3..6]: g n i D"]
+    D --> R(["'rM gniD'"])
+```
+
+Điều kiện `i == độ dài` đóng vai trò "dấu cách ảo" ở cuối chuỗi, nhờ vậy từ cuối cùng không cần xử lý riêng.
+
+### Các bước giải
+
+1. Chép chuỗi sang mảng ký tự `chars`, đặt `start = 0`.
+2. Cho `i` chạy từ 0 đến hết độ dài (tính cả vị trí ngay sau ký tự cuối).
+3. Khi `i` là dấu cách hoặc bằng độ dài: đảo đoạn `chars[start..i-1]` bằng hai con trỏ, rồi đặt `start = i + 1`.
+4. Ghép mảng thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đọc và đổi chỗ không quá hằng số lần.
+- **Bộ nhớ:** O(n) cho mảng ký tự (cần thiết vì chuỗi bất biến).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **chia đoạn theo dấu phân cách** rồi xử lý từng đoạn; dùng "phân cách ảo" ở cuối để tránh lặp code.
+- Đảo một đoạn tại chỗ bằng hai con trỏ là viên gạch cho nhiều bài: xoay mảng, đảo từ trong câu.
+- Mẹo kinh điển: đảo **cả câu** rồi đảo **từng từ** sẽ đảo thứ tự các từ mà giữ nguyên chữ trong từ.
+
+### Bài nâng cao gợi ý
+
+- [151. Reverse Words in a String](#p0151): đảo thứ tự các từ, có thêm dấu cách thừa cần xử lý.
+- [541. Reverse String II](#p0541): đảo từng khối k ký tự, cùng mẫu "đảo từng đoạn".
+- [189. Rotate Array](#p0189): dùng mẹo đảo ba lần để xoay mảng tại chỗ.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0581"></a>581. Shortest Unsorted Continuous Subarray
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Stack, Greedy, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/0581-shortest-unsorted-continuous-subarray/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài của **đoạn con liên tiếp ngắn nhất** sao cho chỉ cần sắp xếp riêng đoạn đó là cả mảng thành không giảm. Nếu mảng đã sắp xếp thì trả về 0.
+
+### Cách nghĩ
+
+- **Cách dễ nghĩ:** sắp xếp một bản sao, so với mảng gốc; vị trí khác nhau đầu tiên và cuối cùng là hai mép của đoạn. Đúng, nhưng mất O(n log n) và O(n) bộ nhớ.
+- **Câu hỏi mở khóa:** một phần tử *chắc chắn* phải nằm trong đoạn cần sắp xếp khi nào? Khi nó **đứng sai chỗ** so với phần còn lại:
+  - có một số **lớn hơn nó ở bên trái** (nó phải dịch sang trái), hoặc
+  - có một số **nhỏ hơn nó ở bên phải** (nó phải dịch sang phải).
+- Phần tử ở bên phải nhất thỏa điều kiện thứ nhất là **mép phải**; phần tử ở bên trái nhất thỏa điều kiện thứ hai là **mép trái**. Mọi thứ nằm giữa đều phải sắp xếp lại vì đoạn cần liên tiếp.
+- "Có số lớn hơn ở bên trái" chỉ cần so với **max của tiền tố**; "có số nhỏ hơn ở bên phải" chỉ cần so với **min của hậu tố**. Hai lượt quét, O(1) bộ nhớ.
+- Tại sao các phần tử ngoài hai mép thì không phải động tới? Bên phải mép phải, mỗi phần tử đều ≥ mọi thứ đứng trước nó, nên đã ở đúng chỗ; tương tự cho bên trái mép trái.
+
+### Kiến thức cần có trước
+
+- Duy trì giá trị lớn nhất/nhỏ nhất chạy (running max/min) khi duyệt mảng.
+- Ý nghĩa của mảng "không giảm" (cho phép bằng nhau).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 6, 4, 8, 10, 9, 15]`:
+
+```mermaid
+flowchart LR
+    subgraph T["Quét trái sang phải với runMax"]
+        A1["2: max=2"] --> A2["6: max=6"] --> A3["4 nhỏ hơn 6<br/>hi = 2"] --> A4["8: max=8"] --> A5["10: max=10"] --> A6["9 nhỏ hơn 10<br/>hi = 5"] --> A7["15: max=15"]
+    end
+```
+
+```mermaid
+flowchart RL
+    subgraph P["Quét phải sang trái với runMin"]
+        B7["15: min=15"] --> B6["9: min=9"] --> B5["10 lớn hơn 9<br/>lo = 4"] --> B4["8: min=8"] --> B3["4: min=4"] --> B2["6 lớn hơn 4<br/>lo = 1"] --> B1["2: min=2"]
+    end
+```
+
+Đoạn cần sắp xếp là chỉ số 1..5, độ dài `5 - 1 + 1 = 5`.
+
+### Các bước giải
+
+1. Quét từ trái sang phải với `runMax`: nếu `nums[i] < runMax` thì `hi = i`, ngược lại cập nhật `runMax`.
+2. Nếu `hi` vẫn là -1 thì mảng đã sắp xếp, trả về 0.
+3. Quét từ phải sang trái với `runMin`: nếu `nums[i] > runMin` thì `lo = i`, ngược lại cập nhật `runMin`.
+4. Trả về `hi - lo + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt quét.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Câu hỏi "phần tử này có đứng đúng chỗ không" thường trả lời được bằng **max tiền tố / min hậu tố**, không cần sắp xếp.
+- Dùng so sánh **nghiêm ngặt** (`<` và `>`) để các giá trị bằng nhau ở mép (như `[1, 2, 3, 3, 3]`) không bị kéo vào đoạn.
+- Cách sắp xếp-rồi-so là một lời giải kiểm chứng tốt để viết test so sánh.
+- Ngăn xếp đơn điệu cũng giải được bài này (tìm vị trí xa nhất mà một phần tử phải lùi về), nhưng hai lượt quét gọn hơn.
+
+### Bài nâng cao gợi ý
+
+- [665. Non-decreasing Array](https://leetcode.com/problems/non-decreasing-array/): được sửa tối đa một phần tử để mảng không giảm; cũng là phân tích "chỗ gãy".
+- [1574. Shortest Subarray to be Removed to Make Array Sorted](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/): bỏ đi (thay vì sắp xếp) một đoạn ngắn nhất, kết hợp tiền tố/hậu tố đã sắp xếp và hai con trỏ.
+- [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/): luyện ngăn xếp đơn điệu, cách tiếp cận khác cho bài này.
+
+### Bài liên quan (cùng tag)
+
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack, Two Pointers)
+- [42. Trapping Rain Water](#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)

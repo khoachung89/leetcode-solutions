@@ -48,6 +48,8 @@ flowchart TD
 | 406 | [Queue Reconstruction by Height](#p0406) | Trung bình | Sort tallest first, insert at index k |
 | 435 | [Non-overlapping Intervals](#p0435) | Trung bình | Greedy: sort by end, keep the earliest-ending compatible interval |
 | 452 | [Minimum Number of Arrows to Burst Balloons](#p0452) | Trung bình | Greedy by earliest end after sorting |
+| 502 | [IPO](#p0502) | Khó | Greedy: sort by capital, max-heap of affordable profits |
+| 517 | [Super Washing Machines](#p0517) | Khó | Greedy bound on boundary flow and per-machine surplus |
 
 ---
 
@@ -641,12 +643,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack, Two Pointers)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy, Two Pointers)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Monotonic Stack, Stack)
-- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -1137,5 +1139,175 @@ flowchart LR
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 - [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
 - [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+- [561. Array Partition](05-toan-va-bit.md#p0561) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p0502"></a>502. IPO
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/ipo/) · [Lời giải 4 ngôn ngữ](../../hard/0502-ipo/)
+
+### Bài toán hỏi gì
+
+Bạn có số vốn ban đầu `w` và được làm tối đa `k` dự án, lần lượt từng cái. Mỗi dự án đòi hỏi vốn tối thiểu (không bị trừ đi) và đem lại một khoản lợi nhuận cộng vào vốn. Tìm số vốn lớn nhất có thể đạt được ở cuối.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự chọn `k` dự án, bùng nổ tổ hợp. Hoặc mỗi lượt quét toàn bộ dự án để tìm cái có lợi nhuận lớn nhất mà đủ vốn: O(k · n), quá chậm khi cả hai lên tới 10^5.
+- **Quan sát then chốt:** vốn **không bao giờ giảm**. Vì thế tập dự án "đủ vốn làm" chỉ **lớn dần**, không bao giờ mất đi dự án nào.
+- **Tham lam có cơ sở:** ở mỗi lượt, chọn dự án đủ vốn có **lợi nhuận lớn nhất**. Lựa chọn này làm vốn lớn nhất có thể, nên mở khóa được **ít nhất** mọi dự án mà một lựa chọn khác mở khóa. Không có lý do gì để "để dành" dự án tốt.
+- **Cấu trúc dữ liệu phù hợp:** cần hai thao tác:
+  1. "Thả" dần các dự án vào khi vốn đủ: sắp xếp theo vốn yêu cầu, dùng một con trỏ chạy tới.
+  2. "Lấy dự án lợi nhuận lớn nhất trong số đã thả": **max-heap**.
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo khóa, giữ một con trỏ trên mảng đã sắp xếp.
+- Hàng đợi ưu tiên (heap): thêm và lấy phần tử lớn nhất trong O(log n) (xem [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023)).
+- Lập luận tham lam: chứng minh lựa chọn cục bộ không làm hỏng lời giải tối ưu.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `k = 3`, `w = 0`, các dự án (vốn yêu cầu, lợi nhuận): `(0,5) (0,1) (6,4) (7,100)`:
+
+```mermaid
+flowchart LR
+    S["w=0<br/>thả (0,5),(0,1)<br/>heap: 5,1"] --> A["lấy 5<br/>w=5<br/>heap: 1"]
+    A --> B["không thả thêm<br/>lấy 1, w=6"]
+    B --> C["thả (6,4)<br/>lấy 4, w=10"]
+    C --> R(["hết k=3 lượt<br/>kết quả 10"])
+```
+
+Nếu `k = 4`, lượt thứ tư thả được `(7,100)` và vốn lên 110. Để ý dự án lợi nhuận 1 vẫn đáng làm: nó chính là "cây cầu" đưa vốn vượt ngưỡng 6.
+
+Vòng lặp mỗi lượt:
+
+```mermaid
+flowchart TD
+    L["Lượt mới, vốn w"] --> P{"còn dự án chưa thả<br/>có vốn yêu cầu <= w?"}
+    P -- "Có" --> PUSH["đẩy lợi nhuận vào max-heap"] --> P
+    P -- "Không" --> E{"heap rỗng?"}
+    E -- "Có" --> STOP(["dừng: không bao giờ<br/>làm thêm được"])
+    E -- "Không" --> POP["w += lấy đỉnh heap"] --> K{"đã đủ k lượt?"}
+    K -- "Chưa" --> L
+    K -- "Rồi" --> DONE(["trả về w"])
+```
+
+### Các bước giải
+
+1. Sắp xếp các dự án theo vốn yêu cầu tăng dần; đặt con trỏ `i = 0`.
+2. Lặp tối đa `k` lần:
+   - Trong khi dự án thứ `i` có vốn yêu cầu `<= w`, đẩy lợi nhuận của nó vào max-heap, tăng `i`.
+   - Nếu heap rỗng, dừng sớm.
+   - Lấy lợi nhuận lớn nhất ra và cộng vào `w`.
+3. Trả về `w`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + k log n): sắp xếp, mỗi dự án vào và ra heap tối đa một lần.
+- **Bộ nhớ:** O(n) cho mảng thứ tự và heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"sắp xếp theo ngưỡng + heap theo giá trị"**: một chiều quyết định *khi nào* phần tử trở nên khả dụng, chiều kia quyết định *chọn cái nào*. Mẫu này lặp lại trong rất nhiều bài lập lịch.
+- Tham lam đúng khi tài nguyên **đơn điệu** (vốn chỉ tăng): lựa chọn tốt nhất hiện tại không bao giờ đóng cửa cơ hội sau này.
+- Python chỉ có min-heap: lưu số âm để giả lập max-heap. C# dùng `PriorityQueue` với độ ưu tiên là `-profit`. JS/TS phải tự viết heap.
+- Nhớ điều kiện dừng sớm khi heap rỗng, tránh lấy phần tử từ heap rỗng.
+
+### Bài nâng cao gợi ý
+
+- [871. Minimum Number of Refueling Stops](https://leetcode.com/problems/minimum-number-of-refueling-stops/): cùng mẫu, thả các trạm xăng đã đi qua vào max-heap, chỉ đổ khi cần.
+- [630. Course Schedule III](https://leetcode.com/problems/course-schedule-iii/): sắp xếp theo hạn chót, dùng heap để bỏ khóa học tốn thời gian nhất.
+- [1353. Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/): sắp theo ngày bắt đầu, min-heap theo ngày kết thúc.
+- [857. Minimum Cost to Hire K Workers](https://leetcode.com/problems/minimum-cost-to-hire-k-workers/): sắp theo một tỉ lệ, heap giữ k phần tử tốt nhất.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p0517"></a>517. Super Washing Machines
+
+**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/super-washing-machines/) · [Lời giải 4 ngôn ngữ](../../hard/0517-super-washing-machines/)
+
+### Bài toán hỏi gì
+
+Có một dãy máy giặt xếp thành hàng, mỗi máy chứa một số quần áo. Mỗi lượt, ta chọn một nhóm máy bất kỳ và mỗi máy được chọn chuyển **một** món sang một máy kề bên. Tìm số lượt ít nhất để mọi máy có số quần áo bằng nhau, hoặc -1 nếu không làm được.
+
+### Cách nghĩ
+
+- **Điều kiện cần:** tổng phải chia hết cho số máy `n`, nếu không trả về -1. Gọi `avg` là số món mỗi máy cần có, và `diff[i] = machines[i] - avg` (dương là thừa, âm là thiếu).
+- **Mô phỏng** từng lượt rất khó vì mỗi lượt nhiều máy cùng hoạt động, và cách chọn ảnh hưởng nhau. Thay vào đó, hãy hỏi: *"Có những giới hạn nào mà không lời giải nào vượt qua được?"* Rồi chứng minh giới hạn lớn nhất luôn đạt được.
+- **Giới hạn 1, dòng chảy qua ranh giới:** xét vạch ngăn giữa máy `i` và `i + 1`. Phía trái đang thừa đúng `prefix = diff[0] + ... + diff[i]` món (âm là thiếu). Số món đó **bắt buộc** phải đi qua vạch này. Mỗi lượt, qua một vạch chỉ đi được tối đa một món (chỉ có hai máy hai bên vạch, và mỗi lượt chúng chỉ chuyển theo một chiều có ích). Vậy cần ít nhất `|prefix|` lượt.
+- **Giới hạn 2, máy thừa nhiều:** một máy chỉ gửi đi được **một** món mỗi lượt, dù nó có hai hàng xóm. Máy thừa `diff[i] > 0` cần ít nhất `diff[i]` lượt. Ví dụ `[0, 3, 0]`: các vạch chỉ cần 1, nhưng máy giữa phải gửi 2 món, nên cần 2 lượt.
+- **Vì sao máy thiếu không tạo giới hạn riêng:** một máy có thể **nhận** từ cả hai phía trong cùng một lượt, nên phần thiếu đã được giới hạn 1 bao quát.
+- Đáp án là giá trị lớn nhất trong các giới hạn trên; có thể chứng minh luôn có cách chuyển đạt đúng số đó. Đây là kiểu **tham lam bằng cận dưới**: tìm cận dưới chặt rồi khẳng định nó đạt được.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cách diễn giải nó như "lượng phải chảy qua một điểm".
+- Tư duy cận dưới (lower bound) trong bài tham lam, như ở [134. Gas Station](#p0134) hay [135. Candy](#p0135).
+
+### Ý tưởng và sơ đồ
+
+Với `machines = [1, 0, 5]`, `avg = 2`:
+
+```mermaid
+flowchart LR
+    M0["Máy 0<br/>diff = -1"] -- "vạch 0|1: prefix = -1<br/>1 món phải sang trái" --- M1["Máy 1<br/>diff = -2"]
+    M1 -- "vạch 1|2: prefix = -3<br/>3 món phải sang trái" --- M2["Máy 2<br/>diff = +3"]
+```
+
+Vạch giữa máy 1 và 2 phải cho 3 món đi qua, nên cần ít nhất 3 lượt; máy 2 cũng phải gửi 3 món. Đáp án là 3.
+
+Cách tính trong một vòng lặp:
+
+```mermaid
+flowchart TD
+    A["Tổng chia hết cho n?"] -- "Không" --> X(["Trả về -1"])
+    A -- "Có" --> B["Duyệt từng máy:<br/>diff = m - avg<br/>flow += diff"]
+    B --> C["ans = max(ans, |flow|, diff)"]
+    C --> B
+    C --> R(["Hết dãy: trả về ans"])
+```
+
+### Các bước giải
+
+1. Tính tổng; nếu không chia hết cho `n`, trả về -1.
+2. `avg = tổng / n`, `flow = 0`, `ans = 0`.
+3. Với mỗi máy: `diff = m - avg`, `flow += diff`, `ans = max(ans, |flow|, diff)`.
+4. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt tính tổng và một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi mô phỏng quá phức tạp, hãy tìm **các cận dưới bắt buộc** và kiểm tra xem cận lớn nhất có đạt được không.
+- **Tổng tiền tố = dòng chảy qua ranh giới**: một góc nhìn rất mạnh cho các bài phân phối lại tài nguyên trên đường thẳng hoặc trên cây.
+- Chú ý sự **bất đối xứng** giữa gửi và nhận: chi tiết nhỏ này quyết định dùng `diff` chứ không dùng `|diff|`.
+- Đề có tổng lớn: trong C# nên cộng bằng `long` để chắc chắn.
+
+### Bài nâng cao gợi ý
+
+- [979. Distribute Coins in Binary Tree](https://leetcode.com/problems/distribute-coins-in-binary-tree/): cùng ý tưởng "dòng chảy qua cạnh", nhưng trên cây.
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): làm các phần tử bằng nhau, đáp án dựa trên trung vị.
+- [453. Minimum Moves to Equal Array Elements](05-toan-va-bit.md#p0453): một bài "cân bằng" khác, giải bằng nhìn ngược thao tác.
+
+### Bài liên quan (cùng tag)
+
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)

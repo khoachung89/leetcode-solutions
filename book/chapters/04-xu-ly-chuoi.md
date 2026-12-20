@@ -61,6 +61,11 @@ flowchart TD
 | 459 | [Repeated Substring Pattern](#p0459) | Dễ | KMP prefix function |
 | 468 | [Validate IP Address](#p0468) | Trung bình | Split on the separator and check each part |
 | 482 | [License Key Formatting](#p0482) | Dễ | Strip dashes, then group from the right |
+| 520 | [Detect Capital](#p0520) | Dễ | Count capitals and check the three allowed patterns |
+| 521 | [Longest Uncommon Subsequence I](#p0521) | Dễ | Case analysis: equal strings or the longer string |
+| 537 | [Complex Number Multiplication](#p0537) | Trung bình | Parse both parts, apply (ac - bd) + (ad + bc)i |
+| 551 | [Student Attendance Record I](#p0551) | Dễ | One pass counting absences and the current late streak |
+| 591 | [Tag Validator](#p0591) | Khó | Left-to-right parser with a stack of open tags |
 
 ---
 
@@ -134,7 +139,7 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 ### Bài nâng cao gợi ý
 
 - [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm số đoạn palindrome; cùng cách mở rộng từ tâm, mỗi bước mở rộng là một đoạn.
-- [516. Longest Palindromic Subsequence](https://leetcode.com/problems/longest-palindromic-subsequence/): dãy con (không liên tiếp) nên phải dùng quy hoạch động.
+- [516. Longest Palindromic Subsequence](10-quy-hoach-dong.md#p0516): dãy con (không liên tiếp) nên phải dùng quy hoạch động.
 - [214. Shortest Palindrome](#p0214): thêm ký tự vào đầu chuỗi; giải đẹp bằng bảng LPS của KMP ([28. Find the Index of the First Occurrence in a String](#p0028)).
 - [131. Palindrome Partitioning](09-quay-lui.md#p0131): chia chuỗi thành các palindrome, kết hợp quay lui với bảng palindrome.
 
@@ -556,9 +561,9 @@ flowchart LR
 - [67. Add Binary](#p0067) (Math, Simulation, String)
 - [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
 - [415. Add Strings](#p0415) (Math, Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Math, Simulation, String)
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
-- [68. Text Justification](#p0068) (Simulation, String)
 
 ---
 
@@ -621,7 +626,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [151. Reverse Words in a String](02-hai-con-tro.md#p0151): tách và đảo thứ tự từ, xử lý dấu cách thừa ở mọi nơi.
-- [557. Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/): đảo ký tự trong từng từ, dùng cùng kỹ thuật tìm biên của từ.
+- [557. Reverse Words in a String III](02-hai-con-tro.md#p0557): đảo ký tự trong từng từ, dùng cùng kỹ thuật tìm biên của từ.
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014): một bài chuỗi dễ khác, so sánh theo cột giữa nhiều chuỗi.
 
 ### Bài liên quan (cùng tag)
@@ -813,8 +818,8 @@ flowchart LR
 - [405. Convert a Number to Hexadecimal](05-toan-va-bit.md#p0405) (Bit Manipulation, Math, String)
 - [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
 - [415. Add Strings](#p0415) (Math, Simulation, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [537. Complex Number Multiplication](#p0537) (Math, Simulation, String)
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
 
 ---
 
@@ -978,7 +983,7 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [5. Longest Palindromic Substring](#p0005) (Manacher, String)
 - [336. Palindrome Pairs](#p0336) (Hash Function, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [535. Encode and Decode TinyURL](15-thiet-ke-cau-truc-du-lieu.md#p0535) (Hash Function, String)
 
 ---
 
@@ -1492,9 +1497,9 @@ flowchart TD
 - [43. Multiply Strings](#p0043) (Math, Simulation, String)
 - [67. Add Binary](#p0067) (Math, Simulation, String)
 - [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Math, Simulation, String)
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
-- [68. Text Justification](#p0068) (Simulation, String)
 
 ---
 
@@ -1647,7 +1652,7 @@ flowchart TD
 
 - [58. Length of Last Word](#p0058): độ dài từ cuối cùng, cũng phải xử lý dấu cách thừa.
 - [151. Reverse Words in a String](02-hai-con-tro.md#p0151): đảo thứ tự các từ, cần tách đoạn chính xác.
-- [557. Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/): đảo từng từ tại chỗ, dựa trên việc nhận diện biên của từ.
+- [557. Reverse Words in a String III](02-hai-con-tro.md#p0557): đảo từng từ tại chỗ, dựa trên việc nhận diện biên của từ.
 
 ### Bài liên quan (cùng tag)
 
@@ -1915,3 +1920,401 @@ flowchart LR
 - [8. String to Integer (atoi)](#p0008) (String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0520"></a>520. Detect Capital
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/detect-capital/) · [Lời giải 4 ngôn ngữ](../../easy/0520-detect-capital/)
+
+### Bài toán hỏi gì
+
+Kiểm tra một từ có viết hoa "đúng kiểu" hay không. Chỉ có ba kiểu được chấp nhận: viết hoa toàn bộ, viết thường toàn bộ, hoặc chỉ viết hoa chữ cái đầu tiên.
+
+### Cách nghĩ
+
+- **Cách thẳng thắn:** viết ba hàm kiểm tra cho ba kiểu, rồi lấy "hoặc". Đúng, nhưng phải duyệt từ nhiều lần và dễ viết sai điều kiện biên (từ chỉ có một chữ).
+- **Câu hỏi mở khóa:** *"Có một con số nào mô tả được cả ba kiểu không?"* Có: **số chữ hoa**.
+  - Viết hoa toàn bộ: số chữ hoa bằng độ dài từ.
+  - Viết thường toàn bộ: số chữ hoa bằng 0.
+  - Chỉ viết hoa chữ đầu: số chữ hoa bằng 1 **và** chữ đầu là chữ hoa.
+- Như vậy chỉ cần **đếm một lần** rồi so sánh. Từ một chữ cái luôn thỏa (rơi vào kiểu 1 hoặc 2).
+- Bài dễ, nhưng bài học quan trọng là: thay vì kiểm tra từng hình dạng, hãy tìm **một đại lượng đặc trưng** (ở đây là số đếm) rồi diễn đạt điều kiện qua nó.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi và nhận biết chữ hoa (so sánh với khoảng `'A'..'Z'` hoặc dùng hàm có sẵn).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A["Đếm caps = số chữ hoa"] --> B{"caps == độ dài?"}
+    B -- "Có" --> T(["Đúng: toàn chữ hoa"])
+    B -- "Không" --> C{"caps == 0?"}
+    C -- "Có" --> T2(["Đúng: toàn chữ thường"])
+    C -- "Không" --> D{"caps == 1 và chữ đầu viết hoa?"}
+    D -- "Có" --> T3(["Đúng: chỉ hoa chữ đầu"])
+    D -- "Không" --> F(["Sai"])
+```
+
+Ví dụ: `"FlaG"` có 2 chữ hoa, không bằng 4, không bằng 0, không bằng 1, nên sai. `"Google"` có 1 chữ hoa ở đầu, nên đúng. `"mL"` có 1 chữ hoa nhưng không ở đầu, nên sai.
+
+### Các bước giải
+
+1. Đếm số chữ hoa `caps` trong từ.
+2. Trả về đúng nếu `caps == len(word)`, hoặc `caps == 0`, hoặc (`caps == 1` và `word[0]` là chữ hoa).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt đếm.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Rút gọn nhiều điều kiện hình dạng về **một đại lượng đếm** giúp lời giải ngắn và ít lỗi.
+- Luôn thử điều kiện với **trường hợp biên**: từ một chữ cái, từ toàn chữ hoa có độ dài 1.
+- Trong C#/JS, so sánh ký tự với `'A'..'Z'` là đủ khi đề chỉ có chữ Latinh; hàm như `isupper` xử lý được cả bảng chữ khác.
+
+### Bài nâng cao gợi ý
+
+- [709. To Lower Case](https://leetcode.com/problems/to-lower-case/): thao tác cơ bản với mã ký tự hoa/thường.
+- [2129. Capitalize the Title](https://leetcode.com/problems/capitalize-the-title/): chiều ngược lại, tự viết hoa theo quy tắc cho từng từ.
+- [125. Valid Palindrome](02-hai-con-tro.md#p0125): duyệt chuỗi có lọc ký tự và bỏ qua hoa/thường.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0521"></a>521. Longest Uncommon Subsequence I
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-uncommon-subsequence-i/) · [Lời giải 4 ngôn ngữ](../../easy/0521-longest-uncommon-subsequence-i/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi `a` và `b`. Tìm độ dài của chuỗi dài nhất là dãy con của **đúng một** trong hai chuỗi (là dãy con của chuỗi này nhưng không phải của chuỗi kia). Nếu không có, trả về -1.
+
+### Cách nghĩ
+
+- **Vét cạn:** liệt kê mọi dãy con của `a` và `b` (2ⁿ mỗi chuỗi), kiểm tra từng cái. Quá đắt và hoàn toàn không cần thiết.
+- **Câu hỏi mở khóa:** *"Ứng viên dài nhất có thể là gì?"* Dãy con dài nhất của một chuỗi là **chính chuỗi đó**. Vậy chỉ cần xét hai ứng viên: cả `a` và cả `b`.
+- Phân tích trường hợp:
+  - `a == b`: mọi dãy con của chuỗi này cũng là dãy con của chuỗi kia, nên không có đáp án: -1.
+  - Độ dài khác nhau: chuỗi dài hơn không thể nằm gọn trong chuỗi ngắn hơn, nên nó là đáp án.
+  - Cùng độ dài nhưng khác nhau: một dãy con có cùng độ dài với chuỗi chứa nó thì phải bằng chính chuỗi đó, mà hai chuỗi khác nhau, nên chuỗi nào cũng là đáp án.
+- Gộp lại: `a == b` thì -1, ngược lại là `max(len(a), len(b))`.
+- Đây là bài "đánh đố": thoạt nhìn giống DP về dãy con, nhưng **suy luận** đúng thì chỉ còn một dòng.
+
+### Kiến thức cần có trước
+
+- Định nghĩa dãy con (xóa bớt ký tự, giữ thứ tự).
+- Thói quen phân tích trường hợp trước khi viết thuật toán.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A["Hai chuỗi a, b"] --> Q{"a == b?"}
+    Q -- "Có" --> N(["-1: mọi dãy con đều chung"])
+    Q -- "Không" --> L{"Độ dài khác nhau?"}
+    L -- "Có" --> M(["Chuỗi dài hơn không nằm trong chuỗi ngắn"])
+    L -- "Không" --> E(["Cùng độ dài, khác nhau:<br/>không chuỗi nào chứa chuỗi kia"])
+    M --> R["Đáp án = max(len(a), len(b))"]
+    E --> R
+```
+
+### Các bước giải
+
+1. Nếu `a == b`, trả về -1.
+2. Ngược lại trả về `max(len(a), len(b))`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho phép so sánh hai chuỗi.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trước khi lao vào DP, hãy hỏi **"ứng viên tốt nhất có thể trông như thế nào?"**. Nhiều khi chỉ có vài ứng viên.
+- Lập luận "dãy con dài bằng chuỗi gốc thì là chính chuỗi gốc" sẽ được dùng lại ở phiên bản nhiều chuỗi.
+- Đừng để tên bài (dãy con dài nhất) dẫn mình đến lời giải phức tạp hơn mức cần.
+
+### Bài nâng cao gợi ý
+
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522): cùng ý tưởng nhưng với nhiều chuỗi, cần kiểm tra dãy con thật sự.
+- [392. Is Subsequence](02-hai-con-tro.md#p0392): kiểm tra dãy con bằng hai con trỏ, công cụ cho bài II.
+- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): bài "dãy con chung" thật sự cần DP.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0537"></a>537. Complex Number Multiplication
+
+**Độ khó:** Trung bình · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/complex-number-multiplication/) · [Lời giải 4 ngôn ngữ](../../medium/0537-complex-number-multiplication/)
+
+### Bài toán hỏi gì
+
+Hai số phức được cho dưới dạng chuỗi `"a+bi"` (phần thực và phần ảo đều là số nguyên, có thể âm, phần ảo âm được viết kiểu `"+-"`). Trả về tích của chúng, cũng dưới dạng chuỗi như vậy.
+
+### Cách nghĩ
+
+- Phần toán chỉ có một dòng: khai triển `(a + bi)(c + di) = ac + adi + bci + bd·i²`, và vì `i² = -1` nên kết quả là `(ac - bd) + (ad + bc)i`.
+- **Cái khó nằm ở chuỗi**, không ở toán. Câu hỏi đúng là: *tách phần thực và phần ảo ở đâu cho an toàn?*
+- Dấu `-` có thể đứng đầu chuỗi (phần thực âm) hoặc ngay sau `+` (phần ảo âm), nên không thể tách theo dấu `-`. Nhưng dấu `+` **chỉ xuất hiện đúng một lần**, làm dấu nối giữa hai phần. Tách tại dấu `+` đầu tiên là luôn đúng; phần sau bỏ ký tự `i` cuối là phần ảo.
+- Khi in kết quả, đề yêu cầu luôn có `+` kể cả khi phần ảo âm (`"0+-2i"`). Mẫu `"{thực}+{ảo}i"` tự cho đúng định dạng, không cần xử lý riêng.
+- Đây là bài "mô phỏng": hiểu đúng định dạng vào/ra quan trọng hơn mọi thuật toán.
+
+### Kiến thức cần có trước
+
+- Số phức và quy tắc `i² = -1`.
+- Thao tác chuỗi cơ bản: tìm vị trí ký tự, cắt chuỗi, chuyển chuỗi thành số (kể cả số âm).
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý cho `"1+-1i" × "1+-1i"`:
+
+```mermaid
+flowchart LR
+    S1["'1+-1i'"] --> P1["Tách tại '+' đầu tiên<br/>a = 1, b = -1"]
+    S2["'1+-1i'"] --> P2["Tách tại '+' đầu tiên<br/>c = 1, d = -1"]
+    P1 --> M["thực = ac - bd = 1 - 1 = 0<br/>ảo = ad + bc = -1 - 1 = -2"]
+    P2 --> M
+    M --> R(["'0+-2i'"])
+```
+
+Cách tách một chuỗi:
+
+```mermaid
+flowchart TD
+    A["Chuỗi 'a+bi'"] --> B["Tìm vị trí p của '+' đầu tiên"]
+    B --> C["Phần thực = chuỗi[0 .. p-1]<br/>có thể có '-' ở đầu"]
+    B --> D["Phần ảo = chuỗi[p+1 .. trước 'i']<br/>có thể có '-' ở đầu"]
+```
+
+### Các bước giải
+
+1. Với mỗi chuỗi, tìm dấu `+` đầu tiên; đổi phần trước nó thành `a` (hoặc `c`), phần giữa nó và ký tự `i` cuối thành `b` (hoặc `d`).
+2. Tính `ac - bd` và `ad + bc`.
+3. Ghép thành chuỗi `"{thực}+{ảo}i"`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), với L là độ dài hai chuỗi đầu vào.
+- **Bộ nhớ:** O(1) ngoài chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Trong bài phân tích chuỗi, hãy tìm **ký tự phân cách duy nhất** (ở đây là `+`) thay vì cố đoán theo ký tự có thể xuất hiện nhiều vị trí (`-`).
+- Đọc kỹ định dạng đầu ra: `"0+-2i"` trông lạ nhưng là yêu cầu bắt buộc.
+- Công thức nhân số phức `(ac - bd) + (ad + bc)i` cũng là cơ sở của các phép quay điểm trong hình học tọa độ.
+
+### Bài nâng cao gợi ý
+
+- [43. Multiply Strings](#p0043): nhân hai số lớn dạng chuỗi, phần "toán" phức tạp hơn nhiều.
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592): phân tích chuỗi phân số có dấu rồi cộng dồn.
+- [640. Solve the Equation](https://leetcode.com/problems/solve-the-equation/): phân tích biểu thức tuyến tính có dấu, gom hệ số.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Math, Simulation, String)
+- [67. Add Binary](#p0067) (Math, Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
+- [415. Add Strings](#p0415) (Math, Simulation, String)
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+
+---
+
+## <a id="p0551"></a>551. Student Attendance Record I
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/student-attendance-record-i/) · [Lời giải 4 ngôn ngữ](../../easy/0551-student-attendance-record-i/)
+
+### Bài toán hỏi gì
+
+Bảng điểm danh là chuỗi gồm `A` (vắng), `L` (muộn) và `P` (có mặt). Học sinh được khen nếu tổng số `A` ít hơn 2 và không bao giờ có từ 3 chữ `L` liên tiếp trở lên. Trả về học sinh có được khen hay không.
+
+### Cách nghĩ
+
+- Hai điều kiện có bản chất khác nhau: một là **đếm toàn cục** (tổng số `A`), một là **đếm cục bộ liên tiếp** (độ dài dải `L` hiện tại).
+- Cả hai đều kiểm tra được trong **một lượt duyệt** với hai bộ đếm:
+  - `absences` chỉ tăng, không bao giờ về 0;
+  - `lateStreak` tăng khi gặp `L` và **về 0** khi gặp ký tự khác, vì dải liên tiếp đã bị cắt.
+- Ngay khi một điều kiện bị vi phạm, kết luận được luôn, không cần đọc tiếp (dừng sớm).
+- Cách viết một dòng cũng đúng: `s.count('A') < 2 and 'LLL' not in s`. Nhưng mô hình "bộ đếm + đặt lại" mới là thứ dùng lại được ở bài khó hơn.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi từng ký tự.
+- Mẫu đếm dải liên tiếp (tăng khi khớp, đặt lại khi không khớp).
+
+### Ý tưởng và sơ đồ
+
+Duyệt `"PPALLL"`:
+
+```mermaid
+flowchart LR
+    A["P P<br/>A = 0, L liên tiếp = 0"] --> B["A<br/>A = 1, L = 0"]
+    B --> C["L L<br/>A = 1, L = 2"]
+    C --> D["L<br/>L = 3 → vi phạm"]
+    D --> R(["false"])
+```
+
+Xử lý một ký tự:
+
+```mermaid
+flowchart TD
+    X["Ký tự ch"] --> QA{"ch = 'A'?"}
+    QA -- "Có" --> IA["absences += 1"] --> CA{"absences >= 2?"}
+    CA -- "Có" --> F(["false"])
+    CA -- "Không" --> RS["lateStreak = 0"]
+    QA -- "Không" --> QL{"ch = 'L'?"}
+    QL -- "Có" --> IL["lateStreak += 1"] --> CL{"lateStreak >= 3?"}
+    CL -- "Có" --> F
+    QL -- "Không" --> RS
+```
+
+### Các bước giải
+
+1. `absences = 0`, `lateStreak = 0`.
+2. Với mỗi ký tự: gặp `A` thì tăng `absences`; gặp `L` thì tăng `lateStreak`, gặp ký tự khác thì đặt `lateStreak = 0`.
+3. Trả `false` ngay khi `absences >= 2` hoặc `lateStreak >= 3`; hết chuỗi thì trả `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Phân biệt điều kiện **toàn cục** (đếm tổng) và **liên tiếp** (đếm dải, cần đặt lại).
+- Dừng sớm khi đã có kết luận là thói quen tốt với bài kiểm tra điều kiện.
+- Bộ đếm trạng thái nhỏ (số `A`, độ dài dải `L`) chính là các "trạng thái" sẽ dùng trong phiên bản đếm số chuỗi hợp lệ bằng DP.
+
+### Bài nâng cao gợi ý
+
+- [552. Student Attendance Record II](10-quy-hoach-dong.md#p0552): đếm số chuỗi độ dài n được khen, DP với đúng hai bộ đếm trạng thái của bài này.
+- [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485): mẫu đếm dải liên tiếp và đặt lại.
+- [1446. Consecutive Characters](https://leetcode.com/problems/consecutive-characters/): độ dài dải ký tự giống nhau dài nhất.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0591"></a>591. Tag Validator
+
+**Độ khó:** Khó · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/tag-validator/) · [Lời giải 4 ngôn ngữ](../../hard/0591-tag-validator/)
+
+### Bài toán hỏi gì
+
+Kiểm tra một đoạn mã có hợp lệ theo một ngữ pháp kiểu XML thu nhỏ hay không: toàn bộ đoạn mã phải nằm trong **một** thẻ đóng mở đầy đủ; tên thẻ gồm 1 tới 9 chữ cái in hoa; các thẻ phải lồng nhau đúng thứ tự; vùng `CDATA` chứa văn bản thô không được phân tích; và một dấu `<` không mở ra thẻ hay `CDATA` hợp lệ nào thì làm đoạn mã sai.
+
+### Cách nghĩ
+
+- **Bản chất:** bỏ hết các luật phụ đi thì đây là bài **dấu ngoặc khớp nhau** ([20. Valid Parentheses](07-ngan-xep.md#p0020)), chỉ là "ngoặc" có tên. Ngăn xếp lưu tên các thẻ đang mở; gặp thẻ đóng thì so với đỉnh.
+- Cái khó của bài Hard này không nằm ở thuật toán mà ở **thứ tự xét các trường hợp**. Tại mỗi vị trí, hỏi "ở đây bắt đầu cái gì?" và thử mẫu **cụ thể nhất trước**:
+  1. `<![CDATA[`: phải thử trước vì nó cũng bắt đầu bằng `<`.
+  2. `</`: thẻ đóng.
+  3. `<`: thẻ mở.
+  4. còn lại: ký tự văn bản thường.
+- **Một thẻ bao ngoài duy nhất:** mã như `<A></A><B></B>` có các thẻ khớp nhau nhưng vẫn sai. Ta bắt điều này bằng một kiểm tra đơn giản: nếu sau vị trí 0 mà ngăn xếp đã rỗng thì đã ra khỏi thẻ ngoài cùng, không được có gì thêm. Kiểm tra này cũng loại luôn văn bản hay `CDATA` đứng ở đầu.
+- `CDATA` được nhảy qua nguyên khối: tìm `]]>` đầu tiên sau nó. Bên trong có `<`, `</A>` hay gì cũng không ảnh hưởng.
+- Một dấu `<` lạc (không theo sau bởi tên hợp lệ và `>`) sẽ rơi vào trường hợp 3 và bị bắt bởi phép kiểm tra tên, nên không cần luật riêng.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp cho bài khớp ngoặc: [20. Valid Parentheses](07-ngan-xep.md#p0020).
+- Thao tác chuỗi: kiểm tra tiền tố tại vị trí `i`, tìm chuỗi con từ một vị trí.
+
+### Ý tưởng và sơ đồ
+
+Bộ phân tích là một vòng lặp, mỗi vòng quyết định "ở `i` bắt đầu cái gì":
+
+```mermaid
+flowchart TD
+    S["Vị trí i"] --> G{"i lớn hơn 0 và<br/>ngăn xếp rỗng?"}
+    G -- "Có" --> F(["false: ngoài thẻ bao"])
+    G -- "Không" --> C{"Bắt đầu bằng CDATA?"}
+    C -- "Có" --> C1["Cần có thẻ đang mở<br/>nhảy tới sau dấu đóng CDATA"]
+    C -- "Không" --> E{"Bắt đầu bằng dấu mở thẻ đóng?"}
+    E -- "Có" --> E1["Tên phải bằng đỉnh ngăn xếp<br/>pop"]
+    E -- "Không" --> O{"Ký tự là dấu nhỏ hơn?"}
+    O -- "Có" --> O1["Tên 1..9 chữ in hoa<br/>push"]
+    O -- "Không" --> T1["Cần có thẻ đang mở<br/>i += 1"]
+    C1 --> S
+    E1 --> S
+    O1 --> S
+    T1 --> S
+```
+
+Lần theo ngăn xếp với mã `<A><B></B></A>`:
+
+```mermaid
+sequenceDiagram
+    participant P as Bộ phân tích
+    participant K as Ngăn xếp
+    P->>K: thẻ mở A: push A
+    P->>K: thẻ mở B: push B
+    P->>K: thẻ đóng B: đỉnh là B, pop
+    P->>K: thẻ đóng A: đỉnh là A, pop
+    Note over P,K: Hết chuỗi, ngăn xếp rỗng: hợp lệ
+```
+
+### Các bước giải
+
+1. `i = 0`, ngăn xếp rỗng.
+2. Trong khi `i < n`: nếu `i > 0` và ngăn xếp rỗng thì trả về `false`.
+3. Nếu tại `i` là `<![CDATA[`: cần ngăn xếp khác rỗng; tìm `]]>` phía sau, không có thì `false`; nhảy qua.
+4. Nếu là `</`: đọc tên tới `>` kế tiếp; tên phải bằng đỉnh ngăn xếp; pop.
+5. Nếu là `<`: đọc tên tới `>` kế tiếp; tên phải dài 1..9 và chỉ gồm `A`-`Z`; push.
+6. Ngược lại: cần ngăn xếp khác rỗng; `i += 1`.
+7. Hết chuỗi: hợp lệ khi chuỗi khác rỗng và ngăn xếp rỗng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi lần tìm `>` hay `]]>` bắt đầu từ vị trí hiện tại và con trỏ nhảy qua đoạn vừa tìm.
+- **Bộ nhớ:** O(n) cho ngăn xếp tên thẻ.
+
+### Sau bài này bạn nên biết
+
+- Bài "đặc tả dài" thường có lõi đơn giản; tách lõi (khớp ngoặc) khỏi các luật bề mặt.
+- Khi phân tích cú pháp, **thử mẫu dài/cụ thể trước mẫu ngắn/chung** nếu chúng có chung tiền tố.
+- Một bất biến gọn (ngăn xếp rỗng sau vị trí 0 là sai) có thể thay cho nhiều luật rời rạc.
+- Test các ca biên: tên 9 và 10 ký tự, chữ thường, `<` lạc, `CDATA` không đóng, văn bản sau thẻ ngoài cùng.
+
+### Bài nâng cao gợi ý
+
+- [20. Valid Parentheses](07-ngan-xep.md#p0020): khớp ngoặc, lõi của bài này.
+- [71. Simplify Path](07-ngan-xep.md#p0071): phân tích đường dẫn bằng ngăn xếp, cũng là bài "đọc từng token".
+- [394. Decode String](07-ngan-xep.md#p0394): phân tích cấu trúc lồng nhau bằng ngăn xếp.
+- [385. Mini Parser](07-ngan-xep.md#p0385): tự viết bộ phân tích cho một ngữ pháp lồng nhau nhỏ.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack, String)
+- [71. Simplify Path](07-ngan-xep.md#p0071) (Stack, String)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Stack, String)
+- [227. Basic Calculator II](07-ngan-xep.md#p0227) (Stack, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Stack, String)

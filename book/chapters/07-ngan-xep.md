@@ -52,6 +52,7 @@ flowchart TD
 | 402 | [Remove K Digits](#p0402) | Trung bình | Greedy monotonic increasing stack |
 | 456 | [132 Pattern](#p0456) | Trung bình | Monotonic stack from the right |
 | 496 | [Next Greater Element I](#p0496) | Dễ | Monotonic stack plus hash map |
+| 503 | [Next Greater Element II](#p0503) | Trung bình | Monotonic stack over two passes of the circular array |
 
 ---
 
@@ -399,7 +400,7 @@ Với các cột cao bằng nhau, lấy ra khi `>=` vẫn đúng: cột bị l�
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
 - [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
-- [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
+- [503. Next Greater Element II](#p0503) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -833,10 +834,10 @@ flowchart LR
 
 - [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 
 ---
 
@@ -1189,10 +1190,10 @@ flowchart TD
 
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 
 ---
 
@@ -1264,7 +1265,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu kinh điển, tìm biên trái phải gần nhất nhỏ hơn.
-- [503. Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/): ngăn xếp đơn điệu trên mảng vòng.
+- [503. Next Greater Element II](#p0503): ngăn xếp đơn điệu trên mảng vòng.
 - [334. Increasing Triplet Subsequence](11-tham-lam.md#p0334): mẫu "1-2-3" chỉ cần hai biến tham lam, so sánh để thấy vì sao "1-3-2" khó hơn.
 - [907. Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/): ngăn xếp đơn điệu để đếm đóng góp của mỗi phần tử.
 
@@ -1341,7 +1342,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [503. Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/): mảng vòng tròn, duyệt hai lượt với cùng ngăn xếp.
+- [503. Next Greater Element II](#p0503): mảng vòng tròn, duyệt hai lượt với cùng ngăn xếp.
 - [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/): trả về khoảng cách tới phần tử lớn hơn, lưu chỉ số thay vì giá trị.
 - [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu tìm biên trái phải để tính diện tích hình chữ nhật lớn nhất.
 
@@ -1352,4 +1353,92 @@ flowchart TD
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [503. Next Greater Element II](#p0503) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p0503"></a>503. Next Greater Element II
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0503-next-greater-element-ii/)
+
+### Bài toán hỏi gì
+
+Mảng được xem là **vòng tròn**: đi qua phần tử cuối thì quay lại phần tử đầu. Với mỗi vị trí, tìm giá trị **lớn hơn đầu tiên** gặp được khi đi tiếp về phía trước (có quay vòng); nếu không có thì là -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** từ mỗi vị trí, đi tiếp tối đa `n - 1` bước (theo chỉ số `% n`) để tìm số lớn hơn. O(n²).
+- **Nhớ lại bài không vòng tròn** ([496. Next Greater Element I](#p0496)): một ngăn xếp đơn điệu giữ các phần tử **còn đang chờ** đáp án; giá trị mới `x` trả lời cho mọi phần tử đang chờ nhỏ hơn nó. Mỗi phần tử vào ra một lần, O(n).
+- **Câu hỏi mở khóa:** *vòng tròn thay đổi điều gì?* Chỉ thêm một khả năng: phần tử ở cuối có thể tìm được đáp án **ở phía đầu mảng**. Vậy sau lượt đầu, những phần tử còn trong ngăn xếp chỉ cần "nhìn" thêm phần đầu mảng một lần nữa.
+- **Mẹo:** duyệt `2n` bước với chỉ số `i % n`, như thể nối mảng với chính nó. Lượt hai **chỉ trả lời**, không đẩy thêm, vì mọi vị trí đã nằm trong ngăn xếp từ lượt một.
+- Lưu **chỉ số** chứ không lưu giá trị, vì có thể có giá trị trùng và ta cần ghi đáp án vào đúng ô.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu cho "phần tử lớn hơn kế tiếp" (xem [496. Next Greater Element I](#p0496)).
+- Phép chia lấy dư để mô phỏng mảng vòng.
+
+### Ý tưởng và sơ đồ
+
+Mảng vòng được "trải phẳng" thành hai bản sao; lượt hai chỉ dùng để trả lời:
+
+```mermaid
+flowchart LR
+    subgraph L1["Lượt 1: trả lời và đẩy"]
+        a0["i=0"] --> a1["i=1"] --> a2["..."] --> a3["i=n-1"]
+    end
+    subgraph L2["Lượt 2: chỉ trả lời"]
+        b0["i=n (0)"] --> b1["i=n+1 (1)"] --> b2["..."] --> b3["i=2n-1 (n-1)"]
+    end
+    a3 --> b0
+```
+
+Lần theo `nums = [3, 1, 2, 3, 0]` (ngăn xếp ghi giá trị cho dễ đọc, thực tế lưu chỉ số):
+
+```mermaid
+flowchart TD
+    S1["i=0, x=3: đẩy<br/>stack: 3"] --> S2["i=1, x=1: đẩy<br/>stack: 3,1"]
+    S2 --> S3["i=2, x=2: pop 1, ans[1]=2<br/>stack: 3,2"]
+    S3 --> S4["i=3, x=3: pop 2, ans[2]=3<br/>3 không nhỏ hơn 3<br/>stack: 3,3"]
+    S4 --> S5["i=4, x=0: đẩy<br/>stack: 3,3,0"]
+    S5 --> S6["lượt 2, x=3: pop 0, ans[4]=3<br/>không đẩy"]
+    S6 --> R(["còn 3,3 trong stack: -1<br/>kết quả [-1,2,3,-1,3]"])
+```
+
+Hai số 3 đều không có số lớn **hơn hẳn**, nên giữ -1. Đó là lý do so sánh dùng dấu `<` chặt.
+
+### Các bước giải
+
+1. Khởi tạo `result` toàn -1, ngăn xếp chỉ số rỗng.
+2. Với `i` từ 0 đến `2n - 1`, đặt `x = nums[i % n]`.
+3. Trong khi giá trị tại chỉ số ở đỉnh ngăn xếp nhỏ hơn `x`: lấy chỉ số đó ra, ghi `result[chỉ số] = x`.
+4. Nếu `i < n`, đẩy `i` vào ngăn xếp.
+5. Trả về `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số được đẩy một lần và lấy ra tối đa một lần trong 2n bước.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- **Mảng vòng = duyệt hai lần với `i % n`**: mẹo chung, không cần thật sự sao chép mảng.
+- Khi có giá trị trùng hoặc cần ghi vào vị trí, hãy lưu **chỉ số** trong ngăn xếp đơn điệu.
+- Phân biệt `<` và `<=`: đề hỏi "lớn hơn hẳn" thì phần tử bằng nhau không trả lời cho nhau.
+- Phần tử còn lại cuối cùng trong ngăn xếp luôn là giá trị lớn nhất (hoặc bằng nó), đáp án -1 là hợp lý.
+
+### Bài nâng cao gợi ý
+
+- [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/): cùng ngăn xếp đơn điệu, trả về khoảng cách thay vì giá trị.
+- [901. Online Stock Span](https://leetcode.com/problems/online-stock-span/): ngăn xếp đơn điệu chạy trực tuyến, gộp các phần tử bị "nuốt".
+- [84. Largest Rectangle in Histogram](#p0084): dùng ngăn xếp đơn điệu để tìm biên nhỏ hơn ở hai phía của mỗi cột.
+- [556. Next Greater Element III](05-toan-va-bit.md#p0556): cùng tên nhưng là bài hoán vị kế tiếp của các chữ số.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)

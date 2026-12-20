@@ -50,6 +50,7 @@ flowchart TD
 | 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) | Khó | Array plus value-to-index-set map, swap with last on delete |
 | 432 | [All O`one Data Structure](#p0432) | Khó | Hash map into a doubly linked list of count buckets |
 | 460 | [LFU Cache](#p0460) | Khó | Hash maps of key nodes and frequency lists |
+| 535 | [Encode and Decode TinyURL](#p0535) | Trung bình | Counter in base 62 with two hash maps |
 
 ---
 
@@ -1088,7 +1089,7 @@ Kiểm thử: một lần `getRandom` được chấp nhận nếu là một tro
 ### Bài nâng cao gợi ý
 
 - [380. Insert Delete GetRandom O(1)](#p0380): phiên bản không trùng lặp, nên làm trước.
-- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số khi không thể "trải" mỗi đơn vị trọng số thành một ô; dùng tổng tiền tố và tìm kiếm nhị phân.
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528): chọn theo trọng số khi không thể "trải" mỗi đơn vị trọng số thành một ô; dùng tổng tiền tố và tìm kiếm nhị phân.
 - [382. Linked List Random Node](19-ngau-nhien-va-lay-mau.md#p0382): chọn ngẫu nhiên đều khi không truy cập được theo chỉ số.
 - [146. LRU Cache](#p0146): thiết kế cấu trúc O(1) bằng bảng băm ghép danh sách liên kết.
 
@@ -1273,3 +1274,88 @@ flowchart TD
 - [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
 - [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
 - [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
+
+---
+
+## <a id="p0535"></a>535. Encode and Decode TinyURL
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/encode-and-decode-tinyurl/) · [Lời giải 4 ngôn ngữ](../../medium/0535-encode-and-decode-tinyurl/)
+
+### Bài toán hỏi gì
+
+Thiết kế một dịch vụ rút gọn đường dẫn: `encode` biến một URL dài thành một URL ngắn, và `decode` phải trả lại đúng URL dài ban đầu cho mọi URL ngắn mà `encode` đã sinh ra. Định dạng URL ngắn do ta tự chọn.
+
+### Cách nghĩ
+
+- **Hiểu đúng yêu cầu:** đề không đòi "nén" URL. Không có cách nào nén mọi chuỗi dài thành chuỗi ngắn mà vẫn giải nén được (số chuỗi ngắn ít hơn số chuỗi dài). Vậy thông tin phải nằm ở **phía máy chủ**: URL ngắn chỉ là một **khóa** để tra bảng.
+- **Câu hỏi then chốt:** sinh khóa thế nào cho **duy nhất** và **ngắn**? Có ba hướng:
+  - Băm URL (ví dụ lấy vài ký tự đầu của một hàm băm): ngắn, nhưng hai URL có thể trùng khóa, phải phát hiện va chạm và xử lý.
+  - Sinh chuỗi ngẫu nhiên: cũng có thể trùng, phải thử lại khi trùng.
+  - **Bộ đếm tăng dần:** URL thứ `n` nhận khóa `n`. Duy nhất một cách hiển nhiên, không bao giờ va chạm.
+- Repo chọn bộ đếm, rồi viết số đó ở **hệ cơ số 62** (0-9, a-z, A-Z) để ngắn: 3 ký tự đã đủ cho hơn 200 nghìn URL, 6 ký tự cho hơn 56 tỉ.
+- Thêm một bảng ngược "URL dài → khóa" để mã hóa cùng một URL nhiều lần thì vẫn ra cùng một URL ngắn, không phí khóa mới.
+- **Đánh đổi thực tế:** khóa theo bộ đếm dễ đoán (người khác có thể dò lần lượt các URL ngắn). Dịch vụ thật có thể trộn thêm ngẫu nhiên; với bài này thì không cần.
+
+### Kiến thức cần có trước
+
+- Bảng băm hai chiều (khóa → giá trị và giá trị → khóa).
+- Đổi số sang hệ cơ số bất kỳ bằng chia lấy dư liên tiếp.
+- Ý tưởng "mã hóa rồi giải mã phải khôi phục đúng" ([297. Serialize and Deserialize Binary Tree](#p0297)).
+
+### Ý tưởng và sơ đồ
+
+Luồng mã hóa và giải mã:
+
+```mermaid
+flowchart LR
+    U["URL dài"] --> Q{"đã có khóa?"}
+    Q -- "có" --> K["dùng khóa cũ"]
+    Q -- "chưa" --> N["n = số khóa đã cấp<br/>khóa = n viết ở cơ số 62<br/>lưu vào hai bảng"]
+    N --> K
+    K --> S(["http://tinyurl.com/ + khóa"])
+    S -- "decode: bỏ tiền tố, tra bảng" --> U2(["URL dài ban đầu"])
+```
+
+Đổi `n = 125` sang cơ số 62:
+
+```mermaid
+flowchart LR
+    A["125 = 2·62 + 1"] --> B["chữ số cuối: 1 → '1'"]
+    B --> C["2 = 0·62 + 2"]
+    C --> D(["chữ số đầu: 2 → '2'<br/>khóa = '21'"])
+```
+
+Bộ kiểm thử của repo gọi `decode` trên chính giá trị mà `encode` trả về (không quan tâm URL ngắn trông thế nào), với nhiều URL xen kẽ, URL lặp lại, URL rất dài và URL chỉ khác nhau ở chữ hoa, chữ thường.
+
+### Các bước giải
+
+1. Giữ `by_code` (khóa → URL) và `by_url` (URL → khóa).
+2. `encode(url)`: nếu `url` chưa có khóa, lấy `n = len(by_code)`, đổi `n` sang cơ số 62 làm khóa, lưu vào cả hai bảng. Trả tiền tố cộng khóa.
+3. `decode(short)`: bỏ tiền tố, tra `by_code`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L) mỗi lần gọi với URL dài `L` (do phải băm chuỗi); khóa chỉ có O(log n) ký tự.
+- **Bộ nhớ:** O(tổng độ dài các URL đã lưu).
+
+### Sau bài này bạn nên biết
+
+- Rút gọn URL là **ánh xạ khóa → giá trị**, không phải nén; độ ngắn đến từ việc đánh số.
+- Bộ đếm + đổi cơ số cho khóa duy nhất và ngắn nhất có thể; băm hay ngẫu nhiên thì phải lo va chạm.
+- Với bài thiết kế kiểu "mã hóa / giải mã", tiêu chí đúng chỉ có một: `decode(encode(x)) == x`.
+
+### Bài nâng cao gợi ý
+
+- [297. Serialize and Deserialize Binary Tree](#p0297): mã hóa một cấu trúc thành chuỗi và khôi phục lại, lần này chuỗi phải tự mang đủ thông tin.
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449): tận dụng tính chất cây tìm kiếm để chuỗi mã hóa gọn hơn.
+- [706. Design HashMap](https://leetcode.com/problems/design-hashmap/): tự cài đặt bảng băm mà bài này dùng sẵn.
+- [380. Insert Delete GetRandom O(1)](#p0380): một bài thiết kế khác kết hợp bảng băm với mảng.
+
+### Bài liên quan (cùng tag)
+
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Hash Table, String)
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table, String)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Function, Hash Table, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)

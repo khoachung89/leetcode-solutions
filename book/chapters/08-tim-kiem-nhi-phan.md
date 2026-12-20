@@ -58,6 +58,7 @@ flowchart TD
 | 436 | [Find Right Interval](#p0436) | Trung bình | Sort starts with indices, binary search each end |
 | 441 | [Arranging Coins](#p0441) | Dễ | Binary search on the number of full rows |
 | 483 | [Smallest Good Base](#p0483) | Khó | Try each digit count, binary search the base |
+| 540 | [Single Element in a Sorted Array](#p0540) | Trung bình | Binary search on even indices by pair alignment |
 
 ---
 
@@ -1656,3 +1657,86 @@ flowchart TD
 - [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
 - [441. Arranging Coins](#p0441) (Binary Search, Math)
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Binary Search, Math)
+
+---
+
+## <a id="p0540"></a>540. Single Element in a Sorted Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/single-element-in-a-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0540-single-element-in-a-sorted-array/)
+
+### Bài toán hỏi gì
+
+Một mảng đã sắp xếp chứa mọi giá trị đúng hai lần, trừ một giá trị chỉ xuất hiện một lần. Tìm giá trị đó với thời gian O(log n) và bộ nhớ phụ O(1).
+
+### Cách nghĩ
+
+- **Ngây thơ:** XOR toàn bộ mảng (như [136. Single Number](05-toan-va-bit.md#p0136)), hoặc duyệt từng cặp. Đúng nhưng O(n), trong khi đề đòi O(log n). Yêu cầu O(log n) trên mảng sắp xếp là gợi ý mạnh về **tìm kiếm nhị phân**.
+- **Câu hỏi then chốt:** tìm nhị phân cần một tính chất đúng/sai **đổi đúng một lần** dọc theo mảng. Tính chất nào như vậy ở đây?
+- Nhìn vào cách các cặp "xếp hàng". **Bên trái** phần tử lẻ loi, mỗi cặp chiếm vị trí `(2j, 2j + 1)`: chỉ số chẵn luôn là phần tử đầu của cặp, nên `nums[2j] == nums[2j + 1]`. **Từ phần tử lẻ loi trở đi**, mọi thứ lệch một ô, nên tại chỉ số chẵn `nums[2j] != nums[2j + 1]`.
+- Vậy trên các chỉ số **chẵn**, phép thử "`nums[i] == nums[i + 1]`" cho đúng, đúng, ..., rồi sai từ phần tử lẻ loi trở đi. Đó là một tính chất đơn điệu; tìm nhị phân tìm chỉ số chẵn đầu tiên làm nó sai, và đó chính là đáp án.
+- Mẹo cài đặt: làm tròn `mid` xuống số chẵn, khi đó bước nhảy sang phải là `mid + 2`, và `lo`, `hi` luôn chẵn.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân dạng "tìm vị trí đầu tiên thỏa điều kiện" ([35. Search Insert Position](#p0035), [34. Find First and Last Position of Element in Sorted Array](#p0034)).
+- Tính chẵn lẻ của chỉ số.
+- Lời giải XOR của [136. Single Number](05-toan-va-bit.md#p0136) để so sánh.
+
+### Ý tưởng và sơ đồ
+
+Mảng `[1, 1, 2, 3, 3, 4, 4, 8, 8]`, xét các chỉ số chẵn:
+
+```mermaid
+flowchart LR
+    I0["i = 0<br/>1 = 1 ✓"] --> I2["i = 2<br/>2 ≠ 3 ✗"]
+    I2 --> I4["i = 4<br/>3 ≠ 4 ✗"]
+    I4 --> I6["i = 6<br/>4 ≠ 8 ✗"]
+    I6 --> I8["i = 8<br/>(cuối) ✗"]
+```
+
+Điểm chuyển từ ✓ sang ✗ là `i = 2`, nên đáp án là `nums[2] = 2`. Tại mỗi bước tìm nhị phân:
+
+```mermaid
+flowchart TD
+    M["mid = giữa lo và hi<br/>làm tròn xuống số chẵn"] --> Q{"nums[mid] == nums[mid + 1]?"}
+    Q -- "Có: các cặp còn thẳng hàng" --> R["Phần tử lẻ ở bên phải<br/>lo = mid + 2"]
+    Q -- "Không: đã lệch" --> L["Phần tử lẻ ở mid hoặc bên trái<br/>hi = mid"]
+    R --> C{"lo < hi?"}
+    L --> C
+    C -- "Có" --> M
+    C -- "Không" --> A(["Trả nums[lo]"])
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1` (n lẻ nên cả hai đều chẵn).
+2. Trong khi `lo < hi`: lấy `mid`, nếu lẻ thì trừ 1.
+   - Nếu `nums[mid] == nums[mid + 1]`: `lo = mid + 2`.
+   - Ngược lại: `hi = mid`.
+3. Trả về `nums[lo]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), mỗi bước loại một nửa số chỉ số chẵn.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Tìm nhị phân không chỉ để tìm một giá trị: nó tìm **điểm đổi** của bất kỳ tính chất đơn điệu nào.
+- Khi mảng có cấu trúc theo cặp, hãy nhìn **chẵn lẻ của chỉ số** để tìm tính chất đơn điệu.
+- Giữ `lo`, `hi` cùng tính chẵn và cập nhật `hi = mid` (không phải `mid - 1`) để không bỏ sót đáp án.
+
+### Bài nâng cao gợi ý
+
+- [153. Find Minimum in Rotated Sorted Array](#p0153): tìm điểm đổi trong mảng xoay, cũng dựa trên một tính chất đơn điệu ẩn.
+- [162. Find Peak Element](#p0162): tìm nhị phân trên mảng không sắp xếp, dựa vào hướng đi lên.
+- [136. Single Number](05-toan-va-bit.md#p0136): cùng câu hỏi nhưng mảng không sắp xếp, lời giải XOR O(n).
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)

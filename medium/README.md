@@ -1,6 +1,6 @@
 # Medium problems
 
-228 solved. Back to the [main index](../README.md).
+262 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -232,3 +232,37 @@
 | 494 | [Target Sum](0494-target-sum/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Knapsack Problem, 0-1 Knapsack | Reduce to subset sum, 0/1 knapsack count |
 | 497 | [Random Point in Non-overlapping Rectangles](0497-random-point-in-non-overlapping-rectangles/solution.md) | Medium | Array, Math, Binary Search, Reservoir Sampling, Prefix Sum, Ordered Set, Randomized | Prefix sums of point counts plus binary search on one random ticket |
 | 498 | [Diagonal Traverse](0498-diagonal-traverse/solution.md) | Medium | Array, Matrix, Simulation | Walk diagonals by r + c, alternating direction |
+| 503 | [Next Greater Element II](0503-next-greater-element-ii/solution.md) | Medium | Array, Stack, Monotonic Stack | Monotonic stack over two passes of the circular array |
+| 508 | [Most Frequent Subtree Sum](0508-most-frequent-subtree-sum/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order subtree sums counted in a hash map |
+| 513 | [Find Bottom Left Tree Value](0513-find-bottom-left-tree-value/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Right-to-left BFS, the last node dequeued |
+| 515 | [Find Largest Value in Each Tree Row](0515-find-largest-value-in-each-tree-row/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS keeping each row's maximum |
+| 516 | [Longest Palindromic Subsequence](0516-longest-palindromic-subsequence/solution.md) | Medium | String, Dynamic Programming | Interval DP with a rolling row |
+| 518 | [Coin Change II](0518-coin-change-ii/solution.md) | Medium | Array, Dynamic Programming, Knapsack Problem, Complete Knapsack | Unbounded knapsack counting, coins in the outer loop |
+| 519 | [Random Flip Matrix](0519-random-flip-matrix/solution.md) | Medium | Hash Table, Math, Reservoir Sampling, Randomized | Virtual Fisher-Yates shuffle with a hash map of moved slots |
+| 522 | [Longest Uncommon Subsequence II](0522-longest-uncommon-subsequence-ii/solution.md) | Medium | Array, Hash Table, Two Pointers, String, Sorting | Check each whole string with a two-pointer subsequence test |
+| 523 | [Continuous Subarray Sum](0523-continuous-subarray-sum/solution.md) | Medium | Array, Hash Table, Math, Prefix Sum, Pigeonhole Principle | Prefix sums modulo k with the earliest index per remainder |
+| 524 | [Longest Word in Dictionary through Deleting](0524-longest-word-in-dictionary-through-deleting/solution.md) | Medium | Array, Two Pointers, String, Sorting | Two-pointer subsequence check, keep the best candidate |
+| 525 | [Contiguous Array](0525-contiguous-array/solution.md) | Medium | Array, Hash Table, Prefix Sum | Map 0 to -1, earliest index of each prefix sum |
+| 526 | [Beautiful Arrangement](0526-beautiful-arrangement/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask | Bitmask DP over the set of used numbers |
+| 528 | [Random Pick with Weight](0528-random-pick-with-weight/solution.md) | Medium | Array, Math, Binary Search, Prefix Sum, Randomized | Prefix sums plus binary search on one random ticket |
+| 529 | [Minesweeper](0529-minesweeper/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Matrix | BFS flood fill that stops at numbered squares |
+| 532 | [K-diff Pairs in an Array](0532-k-diff-pairs-in-an-array/solution.md) | Medium | Array, Hash Table, Two Pointers, Binary Search, Sorting | Frequency map; look up x + k for each distinct value |
+| 535 | [Encode and Decode TinyURL](0535-encode-and-decode-tinyurl/solution.md) | Medium | Hash Table, String, Design, Hash Function | Counter in base 62 with two hash maps |
+| 537 | [Complex Number Multiplication](0537-complex-number-multiplication/solution.md) | Medium | Math, String, Simulation | Parse both parts, apply (ac - bd) + (ad + bc)i |
+| 538 | [Convert BST to Greater Tree](0538-convert-bst-to-greater-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | Reverse in-order traversal with a running sum |
+| 539 | [Minimum Time Difference](0539-minimum-time-difference/solution.md) | Medium | Array, Math, String, Sorting | Bucket the 1440 minutes; compare neighbours and the wrap-around gap |
+| 540 | [Single Element in a Sorted Array](0540-single-element-in-a-sorted-array/solution.md) | Medium | Array, Binary Search | Binary search on even indices by pair alignment |
+| 542 | [01 Matrix](0542-01-matrix/solution.md) | Medium | Array, Dynamic Programming, Breadth-First Search, Matrix | Multi-source BFS starting from every 0 |
+| 547 | [Number of Provinces](0547-number-of-provinces/solution.md) | Medium | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Union-Find; count successful unions |
+| 553 | [Optimal Division](0553-optimal-division/solution.md) | Medium | Array, Math, Dynamic Programming | Math observation: divide by the smallest denominator |
+| 554 | [Brick Wall](0554-brick-wall/solution.md) | Medium | Array, Hash Table | Hash map counting brick-edge positions |
+| 556 | [Next Greater Element III](0556-next-greater-element-iii/solution.md) | Medium | Math, Two Pointers, String | Next permutation of the digits |
+| 558 | [Logical OR of Two Binary Grids Represented as Quad-Trees](0558-logical-or-of-two-binary-grids-represented-as-quad-trees/solution.md) | Medium | Divide and Conquer, Tree | Recursion on both trees, leaf shortcuts, merge four equal leaves |
+| 560 | [Subarray Sum Equals K](0560-subarray-sum-equals-k/solution.md) | Medium | Array, Hash Table, Prefix Sum | Prefix sum with a hash map of counts |
+| 565 | [Array Nesting](0565-array-nesting/solution.md) | Medium | Array, Depth-First Search | Cycle decomposition of a permutation |
+| 567 | [Permutation in String](0567-permutation-in-string/solution.md) | Medium | Hash Table, Two Pointers, String, Sliding Window | Fixed-size sliding window with letter counts |
+| 576 | [Out of Boundary Paths](0576-out-of-boundary-paths/solution.md) | Medium | Dynamic Programming | DP over moves: count ways per cell, layer by layer |
+| 581 | [Shortest Unsorted Continuous Subarray](0581-shortest-unsorted-continuous-subarray/solution.md) | Medium | Array, Two Pointers, Stack, Greedy, Sorting, Monotonic Stack | Two passes with running max and running min |
+| 583 | [Delete Operation for Two Strings](0583-delete-operation-for-two-strings/solution.md) | Medium | String, Dynamic Programming, Longest Common Subsequence | Longest common subsequence DP (one row) |
+| 592 | [Fraction Addition and Subtraction](0592-fraction-addition-and-subtraction/solution.md) | Medium | Math, String, Simulation, Euclidean Algorithm, Greatest Common Divisor | Parse fractions and keep a reduced running sum with gcd |
+| 593 | [Valid Square](0593-valid-square/solution.md) | Medium | Math, Geometry | Sort the six squared pairwise distances |

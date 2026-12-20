@@ -55,6 +55,8 @@ flowchart TD
 | 433 | [Minimum Genetic Mutation](#p0433) | Trung bình | Level-by-level BFS over one-letter changes |
 | 463 | [Island Perimeter](#p0463) | Dễ | Count land cells and shared edges |
 | 488 | [Zuma Game](#p0488) | Khó | BFS over board states with pruned insertions |
+| 542 | [01 Matrix](#p0542) | Trung bình | Multi-source BFS starting from every 0 |
+| 547 | [Number of Provinces](#p0547) | Trung bình | Union-Find; count successful unions |
 
 ---
 
@@ -336,7 +338,7 @@ flowchart TD
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 - [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
+- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
 
 ---
 
@@ -420,7 +422,7 @@ Mỗi cạnh vô hướng xuất hiện hai lần (từ hai đầu), và mỗi l
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
+- [547. Number of Provinces](#p0547) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -506,7 +508,7 @@ flowchart TD
 
 - [695. Max Area of Island](https://leetcode.com/problems/max-area-of-island/): cùng khung loang, nhưng đếm diện tích từng đảo và lấy lớn nhất.
 - [130. Surrounded Regions](#p0130): loang từ biên để tìm vùng bị bao kín.
-- [547. Number of Provinces](https://leetcode.com/problems/number-of-provinces/): đếm thành phần liên thông trên ma trận kề, hợp với DFS hoặc Union-Find.
+- [547. Number of Provinces](#p0547): đếm thành phần liên thông trên ma trận kề, hợp với DFS hoặc Union-Find.
 - [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/): BFS nhiều nguồn trên lưới, đếm số bước lan.
 
 ### Bài liên quan (cùng tag)
@@ -516,7 +518,7 @@ flowchart TD
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 - [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
+- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
 
 ---
 
@@ -607,7 +609,7 @@ Với đồ thị bên phải, ban đầu không môn nào có bậc vào 0, hà
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
+- [547. Number of Provinces](#p0547) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -690,7 +692,7 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
+- [547. Number of Provinces](#p0547) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -763,7 +765,7 @@ flowchart TD
 
 - [207. Course Schedule](#p0207): sắp xếp topo Kahn trên đồ thị có hướng, cùng cơ chế đếm bậc.
 - [834. Sum of Distances in Tree](https://leetcode.com/problems/sum-of-distances-in-tree/): tính đại lượng theo mọi gốc bằng kỹ thuật đổi gốc (rerooting).
-- [543. Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/): tính đường kính cây bằng DFS, nền tảng cho quan sát của bài này.
+- [543. Diameter of Binary Tree](13-cay-nhi-phan.md#p0543): tính đường kính cây bằng DFS, nền tảng cho quan sát của bài này.
 
 ### Bài liên quan (cùng tag)
 
@@ -772,7 +774,7 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
+- [547. Number of Provinces](#p0547) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -1012,7 +1014,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [547. Number of Provinces](https://leetcode.com/problems/number-of-provinces/): union-find hoặc DFS cơ bản để đếm thành phần liên thông.
+- [547. Number of Provinces](#p0547): union-find hoặc DFS cơ bản để đếm thành phần liên thông.
 - [990. Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/): union-find trên các ràng buộc bằng và khác giữa biến.
 - [684. Redundant Connection](https://leetcode.com/problems/redundant-connection/): union-find phát hiện cạnh tạo chu trình.
 - [721. Accounts Merge](https://leetcode.com/problems/accounts-merge/): gộp nhóm theo khóa chuỗi, luyện union-find với bảng băm.
@@ -1023,8 +1025,8 @@ flowchart TD
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
 - [332. Reconstruct Itinerary](#p0332) (Array, Depth-First Search, Graph Theory, String)
+- [547. Number of Provinces](#p0547) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, String)
-- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -1181,7 +1183,7 @@ Ví dụ: ô ở giữa một "lòng chảo" (thấp hơn mọi hàng xóm) khô
 ### Bài nâng cao gợi ý
 
 - [130. Surrounded Regions](#p0130): loang từ biên để tìm vùng không bị bao kín.
-- [542. 01 Matrix](https://leetcode.com/problems/01-matrix/): BFS nhiều nguồn từ mọi ô 0 để tính khoảng cách.
+- [542. 01 Matrix](#p0542): BFS nhiều nguồn từ mọi ô 0 để tính khoảng cách.
 - [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/): BFS nhiều nguồn theo thời gian.
 - [407. Trapping Rain Water II](#p0407): cũng đi từ biên vào trong, nhưng cần heap để xét mực nước.
 
@@ -1191,8 +1193,8 @@ Ví dụ: ô ở giữa một "lòng chảo" (thấp hơn mọi hàng xóm) khô
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
-- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search)
 
 ---
 
@@ -1361,8 +1363,8 @@ Kiểm tra bằng mắt: hình chữ nhật 1 × 4 có chu vi `2 × (1 + 4) = 10
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
-- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search)
 
 ---
 
@@ -1442,7 +1444,7 @@ flowchart TD
 
 - [1209. Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/): ngăn xếp `(ký tự, số lượng)` để xóa nhóm `k` ký tự liền nhau.
 - [773. Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/): BFS trên trạng thái bàn cờ mã hóa thành chuỗi.
-- [546. Remove Boxes](https://leetcode.com/problems/remove-boxes/): bài xóa nhóm cùng màu khó hơn, giải bằng DP trên đoạn có thêm chiều.
+- [546. Remove Boxes](10-quy-hoach-dong.md#p0546): bài xóa nhóm cùng màu khó hơn, giải bằng DP trên đoạn có thêm chiều.
 
 ### Bài liên quan (cùng tag)
 
@@ -1451,4 +1453,168 @@ flowchart TD
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Dynamic Programming, Memoization, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Memoization, String)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Dynamic Programming, Memoization)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [514. Freedom Trail](10-quy-hoach-dong.md#p0514) (Breadth-First Search, Dynamic Programming, String)
+
+---
+
+## <a id="p0542"></a>542. 01 Matrix
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/01-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0542-01-matrix/)
+
+### Bài toán hỏi gì
+
+Cho một lưới gồm các ô 0 và 1 (có ít nhất một ô 0). Trả về lưới cùng kích thước, trong đó mỗi ô ghi số bước đi lên/xuống/trái/phải ít nhất để đến ô 0 gần nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** từ mỗi ô 1 chạy một BFS riêng để tìm ô 0 gần nhất. Mỗi BFS có thể duyệt cả lưới, tổng cộng O((m·n)²), quá chậm với lưới 10^4 ô.
+- **Đảo chiều câu hỏi:** thay vì mỗi ô 1 đi **tìm** ô 0, hãy để **mọi ô 0 cùng lan ra một lúc**, như nhiều viên đá ném xuống mặt nước cùng lúc. Gợn sóng nào chạm một ô trước thì gợn đó đến từ ô 0 gần nhất.
+- Đó là **BFS nhiều nguồn (multi-source BFS)**: cho tất cả ô 0 vào hàng đợi với khoảng cách 0 rồi chạy một BFS duy nhất. BFS xử lý các ô theo thứ tự khoảng cách tăng dần, nên lần **đầu tiên** một ô được chạm tới, khoảng cách của nó đã là nhỏ nhất và không bao giờ phải sửa.
+- Tương đương về mặt lý thuyết: thêm một "siêu nguồn" ảo nối với mọi ô 0, rồi BFS từ siêu nguồn đó.
+- Cách khác là DP hai lượt quét (trên-trái rồi dưới-phải), cũng O(m·n); BFS dễ hình dung hơn.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới và lý do BFS cho đường đi ngắn nhất khi mọi cạnh có trọng số 1.
+- Duyệt bốn hướng lân cận và kiểm tra biên lưới.
+- Đánh dấu ô đã thăm (ở đây dùng `-1` nghĩa là chưa có khoảng cách).
+
+### Ý tưởng và sơ đồ
+
+Lưới `[[0,0,0],[0,1,0],[1,1,1]]`. Các ô 0 là nguồn ở "lớp 0"; sóng lan ra theo từng lớp:
+
+```mermaid
+flowchart LR
+    L0["Lớp 0<br/>năm ô 0"] --> L1["Lớp 1<br/>(1,1), (2,0), (2,2)<br/>đều kề một ô 0"]
+    L1 --> L2["Lớp 2<br/>(2,1)<br/>chỉ kề các ô lớp 1"]
+    L2 --> R(["Kết quả<br/>0 0 0 / 0 1 0 / 1 2 1"])
+```
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    I["Mọi ô 0 vào hàng đợi, dist = 0<br/>ô 1: dist = -1"] --> Q{"Hàng đợi rỗng?"}
+    Q -- "Không" --> P["Lấy ô (r, c)"]
+    P --> N["Với mỗi ô kề trong lưới"]
+    N --> V{"dist = -1?"}
+    V -- "Có" --> S["dist = dist(r, c) + 1<br/>đưa vào hàng đợi"]
+    V -- "Không" --> N
+    S --> Q
+    Q -- "Có" --> R(["Trả về dist"])
+```
+
+### Các bước giải
+
+1. Tạo `dist`: ô 0 nhận 0 và vào hàng đợi; ô 1 nhận `-1`.
+2. Lấy từng ô ra khỏi hàng đợi; với mỗi ô kề nằm trong lưới và có `dist = -1`, gán `dist = dist hiện tại + 1` rồi đưa vào hàng đợi.
+3. Khi hàng đợi rỗng, trả về `dist`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô vào hàng đợi và được mở rộng đúng một lần.
+- **Bộ nhớ:** O(m·n) cho lưới kết quả và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- "Khoảng cách đến nguồn gần nhất trong nhiều nguồn" → **BFS nhiều nguồn**, khởi tạo hàng đợi bằng tất cả nguồn.
+- Đảo chiều câu hỏi (từ đích lan ra thay vì từ từng điểm đi tìm) thường biến O(N²) thành O(N).
+- Trong BFS với cạnh trọng số 1, lần chạm đầu tiên là khoảng cách cuối cùng: đánh dấu ngay khi **đưa vào** hàng đợi, không đợi lúc lấy ra.
+- Dùng chính mảng kết quả để đánh dấu đã thăm, đỡ tốn một mảng riêng.
+
+### Bài nâng cao gợi ý
+
+- [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/): BFS nhiều nguồn, đếm số lớp cần để lan hết lưới.
+- [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): cùng kỹ thuật, nhưng tìm ô xa đất liền nhất.
+- [934. Shortest Bridge](https://leetcode.com/problems/shortest-bridge/): tìm một hòn đảo bằng DFS rồi BFS nhiều nguồn từ cả hòn đảo đó.
+- [200. Number of Islands](#p0200): luyện duyệt lưới bốn hướng ở dạng cơ bản.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [174. Dungeon Game](10-quy-hoach-dong.md#p0174) (Array, Dynamic Programming, Matrix)
+
+---
+
+## <a id="p0547"></a>547. Number of Provinces
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-provinces/) · [Lời giải 4 ngôn ngữ](../../medium/0547-number-of-provinces/)
+
+### Bài toán hỏi gì
+
+Có `n` thành phố, cho bằng một ma trận kề đối xứng (ô `[i][j] = 1` nghĩa là hai thành phố nối trực tiếp). Các thành phố nối với nhau trực tiếp hoặc qua thành phố khác tạo thành một tỉnh. Đếm số tỉnh, tức số **thành phần liên thông** của đồ thị.
+
+### Cách nghĩ
+
+- Bài này không cần "mẹo": chỉ cần **nhận ra** nó là bài đếm thành phần liên thông, được ngụy trang bằng ngôn ngữ thành phố và tỉnh. Nhận dạng đúng mô hình là kỹ năng chính.
+- Có hai công cụ chuẩn:
+  - **DFS/BFS:** với mỗi thành phố chưa thăm, mở một lượt tìm kiếm và đánh dấu cả vùng; số lượt bắt đầu chính là số tỉnh.
+  - **Union-Find (tập hợp rời nhau):** ban đầu mỗi thành phố là một nhóm, có `n` nhóm. Mỗi cạnh `(i, j)` gộp nhóm của `i` và `j`; lần gộp nào thực sự nối hai nhóm khác nhau thì số nhóm giảm 1. Cạnh nằm trong cùng nhóm không đổi gì.
+- Lời giải dùng Union-Find vì nó tách biệt gọn "đọc cạnh" và "theo dõi nhóm", và là nền cho các bài cạnh đến dần (online).
+- Ma trận đối xứng và đường chéo luôn bằng 1, nên chỉ đọc nửa trên (`j > i`).
+
+### Kiến thức cần có trước
+
+- Đồ thị, ma trận kề, thành phần liên thông.
+- DFS/BFS trên đồ thị ([200. Number of Islands](#p0200) cho dạng lưới).
+- Union-Find với `find` có nén đường đi (path compression / path halving).
+
+### Ý tưởng và sơ đồ
+
+Ma trận `[[1,1,0],[1,1,0],[0,0,1]]`: chỉ có một cạnh `0–1`, thành phố 2 đứng riêng.
+
+```mermaid
+flowchart LR
+    S["3 nhóm<br/>{0} {1} {2}"] -- "cạnh 0–1: gộp" --> A["2 nhóm<br/>{0,1} {2}"]
+    A -- "hết cạnh" --> R(["Đáp án: 2"])
+```
+
+Xử lý mỗi cạnh trong Union-Find:
+
+```mermaid
+flowchart TD
+    E["Cạnh (i, j) với j > i"] --> F["a = find(i), b = find(j)"]
+    F --> Q{"a ≠ b?"}
+    Q -- "Có: hai nhóm khác nhau" --> U["parent[a] = b<br/>số tỉnh giảm 1"]
+    Q -- "Không: đã cùng nhóm" --> K["Bỏ qua"]
+```
+
+`find` đi theo con trỏ `parent` lên gốc; path halving cho mỗi nút trỏ thẳng lên ông của nó trên đường đi, giúp cây luôn nông.
+
+### Các bước giải
+
+1. `parent[i] = i` cho mọi thành phố; `provinces = n`.
+2. Với mỗi cặp `i < j` có `isConnected[i][j] = 1`: tìm gốc hai bên; nếu khác nhau thì nối và giảm `provinces`.
+3. Trả về `provinces`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · α(n)), đọc nửa ma trận, mỗi `find` gần như hằng số.
+- **Bộ nhớ:** O(n) cho mảng `parent`.
+
+### Sau bài này bạn nên biết
+
+- "Nhóm", "vùng", "liên minh", "tỉnh"... thường là cách nói khác của **thành phần liên thông**.
+- Mẹo đếm của Union-Find: bắt đầu từ `n` và trừ 1 mỗi lần gộp thành công.
+- Ma trận kề có O(n²) ô nên đọc nó đã tốn O(n²); không có cách nào nhanh hơn với dạng đầu vào này.
+- DFS đệ quy trên đồ thị lớn có thể tràn ngăn xếp; Union-Find không gặp vấn đề đó.
+
+### Bài nâng cao gợi ý
+
+- [684. Redundant Connection](https://leetcode.com/problems/redundant-connection/): Union-Find phát hiện cạnh đầu tiên tạo chu trình.
+- [721. Accounts Merge](https://leetcode.com/problems/accounts-merge/): gộp tài khoản qua email chung, Union-Find trên chuỗi.
+- [1319. Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/): đếm thành phần rồi suy ra số dây cần nối lại.
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): Union-Find (hoặc bảng băm) để gom các số liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [130. Surrounded Regions](#p0130) (Breadth-First Search, Depth-First Search, Union-Find)
+- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [200. Number of Islands](#p0200) (Breadth-First Search, Depth-First Search, Union-Find)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)

@@ -129,8 +129,8 @@ flowchart LR
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
 - [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Table, String, Trie)
+- [535. Encode and Decode TinyURL](15-thiet-ke-cau-truc-du-lieu.md#p0535) (Design, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 
 ---
 
