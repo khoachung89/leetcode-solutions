@@ -1,0 +1,8 @@
+{
+  "id": 1745,
+  "title": "Palindrome Partitioning IV",
+  "slug": "palindrome-partitioning-iv",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Palindrome DP table, then try both cut points"
+}

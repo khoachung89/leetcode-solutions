@@ -1,0 +1,14 @@
+{
+  "function": "checkPartitioning",
+  "cases": [
+    {"input": ["abcbdd"], "output": true},
+    {"input": ["bcbddxy"], "output": false},
+    {"input": ["aaa"], "output": true},
+    {"input": ["abc"], "output": true},
+    {"input": ["aba"], "output": true},
+    {"input": ["abcd"], "output": false},
+    {"input": ["aab"], "output": true},
+    {"input": ["abacabadd"], "output": true},
+    {"input": ["aabbccdd"], "output": false}
+  ]
+}

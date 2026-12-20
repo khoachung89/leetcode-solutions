@@ -1,0 +1,12 @@
+{
+  "function": "sumOfUnique",
+  "cases": [
+    {"input": [[1, 2, 3, 2]], "output": 4},
+    {"input": [[1, 1, 1, 1, 1]], "output": 0},
+    {"input": [[1, 2, 3, 4, 5]], "output": 15},
+    {"input": [[7]], "output": 7},
+    {"input": [[100, 100, 99]], "output": 99},
+    {"input": [[5, 5, 6, 6]], "output": 0},
+    {"input": [[1, 2, 2, 3, 3, 3, 4]], "output": 5}
+  ]
+}

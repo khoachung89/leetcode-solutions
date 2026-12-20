@@ -1,0 +1,8 @@
+{
+  "id": 1750,
+  "title": "Minimum Length of String After Deleting Similar Ends",
+  "slug": "minimum-length-of-string-after-deleting-similar-ends",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers trimming equal runs from both ends"
+}

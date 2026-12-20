@@ -1,0 +1,15 @@
+{
+  "function": "minimumLength",
+  "cases": [
+    {"input": ["ca"], "output": 2},
+    {"input": ["cabaabac"], "output": 0},
+    {"input": ["aabccabba"], "output": 3},
+    {"input": ["a"], "output": 1},
+    {"input": ["aa"], "output": 0},
+    {"input": ["aba"], "output": 1},
+    {"input": ["abba"], "output": 0},
+    {"input": ["abc"], "output": 3},
+    {"input": ["bbbbbbbbbb"], "output": 0},
+    {"input": ["cbc"], "output": 1}
+  ]
+}
