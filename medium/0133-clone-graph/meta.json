@@ -1,0 +1,8 @@
+{
+  "id": 133,
+  "title": "Clone Graph",
+  "slug": "clone-graph",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Depth-First Search", "Breadth-First Search", "Graph Theory"],
+  "technique": "BFS with an original-to-copy hash map"
+}

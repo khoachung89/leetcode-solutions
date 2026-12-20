@@ -1,0 +1,8 @@
+{
+  "id": 114,
+  "title": "Flatten Binary Tree to Linked List",
+  "slug": "flatten-binary-tree-to-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Stack", "Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Morris-style rewiring: splice the left subtree in before the right one"
+}

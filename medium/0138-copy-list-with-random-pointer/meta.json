@@ -1,0 +1,8 @@
+{
+  "id": 138,
+  "title": "Copy List with Random Pointer",
+  "slug": "copy-list-with-random-pointer",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Linked List"],
+  "technique": "Interleave copies with originals, then split (O(1) extra space)"
+}

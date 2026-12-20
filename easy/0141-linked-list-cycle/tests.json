@@ -1,0 +1,14 @@
+{
+  "function": "hasCycle",
+  "types": {"args": ["CycleList"]},
+  "cases": [
+    {"input": [[[3, 2, 0, -4], 1]], "output": true},
+    {"input": [[[1, 2], 0]], "output": true},
+    {"input": [[[1], -1]], "output": false},
+    {"input": [[[], -1]], "output": false},
+    {"input": [[[7], 0]], "output": true},
+    {"input": [[[1, 2, 3, 4, 5], -1]], "output": false},
+    {"input": [[[1, 2, 3, 4, 5], 4]], "output": true},
+    {"input": [[[1, 1, 1, 1], -1]], "output": false}
+  ]
+}

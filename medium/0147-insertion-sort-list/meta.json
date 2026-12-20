@@ -1,0 +1,8 @@
+{
+  "id": 147,
+  "title": "Insertion Sort List",
+  "slug": "insertion-sort-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Sorting"],
+  "technique": "Insertion sort with a dummy head and a sorted-tail shortcut"
+}

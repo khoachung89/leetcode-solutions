@@ -10,12 +10,28 @@ tests.json format
 -----------------
 {
   "function": "twoSum",                       # method name (C# matches it case-insensitively)
-  "types": {"args": ["ListNode", null], "return": "ListNode"},   # optional: ListNode, TreeNode, ListNode[]
-  "judge": {"mode": "exact"},                 # optional, see JUDGE MODES below
+  "types": {"args": ["ListNode", null], "return": "ListNode"},   # optional, see TYPES below
+  "judge": {"mode": "exact"},                 # optional, see TYPES (arguments and return values; anything else is plain JSON)
+  ListNode, TreeNode, ListNode[], TreeNode[]   LeetCode's array forms
+  TreeLinkNode     in: level-order array; out: levels read through next, each ended by "#"
+  RandomListNode   in/out: [[val, randomIndex or null], ...]; the result must be a deep copy
+  GraphNode        in/out: adjacency list, node i+1 has neighbours adj[i]; [] = null; deep copy
+  CycleList        argument only: [values, pos], tail linked to node pos (-1 = no cycle)
+  ListNodeIndex    return only: index of the returned node in the CycleList argument, null -> -1
+
+JUDGE MODES below
   "cases": [{"input": [[2, 7, 11, 15], 9], "output": [0, 1]}]
 }
 A case may carry "accept": [...] to list every acceptable answer instead of "output".
 Design problems use {"design": true, "cases": [{"ops": [...], "args": [[...], ...], "output": [...]}]}.
+
+TYPES (arguments and return values; anything else is plain JSON)
+  ListNode, TreeNode, ListNode[], TreeNode[]   LeetCode's array forms
+  TreeLinkNode     in: level-order array; out: levels read through next, each ended by "#"
+  RandomListNode   in/out: [[val, randomIndex or null], ...]; the result must be a deep copy
+  GraphNode        in/out: adjacency list, node i+1 has neighbours adj[i]; [] = null; deep copy
+  CycleList        argument only: [values, pos], tail linked to node pos (-1 = no cycle)
+  ListNodeIndex    return only: index of the returned node in the CycleList argument, null -> -1
 
 JUDGE MODES
   exact             return value must equal output
@@ -50,7 +66,7 @@ sys.path.insert(0, TOOLS)
 
 
 # ---------------------------------------------------------------- python worker
-def _py_to_in(value, typ):
+def _py_to_in(value, typ, ctx):
     import structures as S
     if typ == "ListNode":
         return S.build_list(value)
@@ -60,20 +76,58 @@ def _py_to_in(value, typ):
         return [S.build_list(v) for v in value]
     if typ == "TreeNode[]":
         return [S.build_tree(v) for v in value]
+    if typ == "TreeLinkNode":
+        return S.build_tree(value, S.TreeLinkNode)
+    if typ == "RandomListNode":
+        head = S.build_random_list(value)
+        ctx.setdefault("inputs", []).extend(S.random_list_nodes(head))
+        return head
+    if typ == "GraphNode":
+        node = S.build_graph(value)
+        ctx.setdefault("inputs", []).extend(S.graph_nodes(node))
+        return node
+    if typ == "CycleList":
+        head, nodes = S.build_cycle_list(value)
+        ctx.setdefault("cycle", nodes)
+        return head
     return value
 
 
-def _py_to_out(value, typ=None):
+def _check_deep_copy(nodes, ctx):
+    ids = {id(n) for n in ctx.get("inputs", [])}
+    if any(id(n) in ids for n in nodes):
+        raise RuntimeError("not a deep copy: the result reuses a node of the input")
+
+
+def _py_to_out(value, typ=None, ctx=None):
     import structures as S
+    ctx = ctx if ctx is not None else {}
+    if typ == "CycleList":
+        return S.cycle_list_to_array(ctx.get("cycle", []))
+    if typ == "ListNodeIndex":
+        if value is None:
+            return -1
+        for i, n in enumerate(ctx.get("cycle", [])):
+            if n is value:
+                return i
+        raise RuntimeError("returned node is not a node of the input list")
+    if typ == "TreeLinkNode" or isinstance(value, S.TreeLinkNode):
+        return S.link_tree_to_array(value)
+    if typ == "RandomListNode" or isinstance(value, S.RandomListNode):
+        _check_deep_copy(S.random_list_nodes(value), ctx)
+        return S.random_list_to_array(value)
+    if typ == "GraphNode" or isinstance(value, S.GraphNode):
+        _check_deep_copy(S.graph_nodes(value), ctx)
+        return S.graph_to_array(value)
     if isinstance(value, S.ListNode) or (value is None and typ == "ListNode"):
         return S.list_to_array(value)
     if isinstance(value, S.TreeNode) or (value is None and typ == "TreeNode"):
         return S.tree_to_array(value)
     if isinstance(value, (list, tuple, set, frozenset)):
         sub = typ[:-2] if typ and typ.endswith("[]") else None
-        return [_py_to_out(v, sub) for v in value]
+        return [_py_to_out(v, sub, ctx) for v in value]
     if isinstance(value, dict):
-        return {str(k): _py_to_out(v) for k, v in value.items()}
+        return {str(k): _py_to_out(v, None, ctx) for k, v in value.items()}
     return value
 
 
@@ -90,11 +144,14 @@ def _py_run_case(mod, spec, tc):
         return {"ret": out, "args": []}
     types = spec.get("types", {})
     arg_types = types.get("args", [])
-    args = [_py_to_in(v, arg_types[i] if i < len(arg_types) else None)
+    ctx = {}
+    args = [_py_to_in(v, arg_types[i] if i < len(arg_types) else None, ctx)
             for i, v in enumerate(copy.deepcopy(tc["input"]))]
     ret = getattr(mod.Solution(), spec["function"])(*args)
-    return {"ret": _py_to_out(ret, types.get("return")),
-            "args": [_py_to_out(a, arg_types[i] if i < len(arg_types) else None) for i, a in enumerate(args)]}
+    ret_out = _py_to_out(ret, types.get("return"), ctx)
+    arg_ctx = {"cycle": ctx.get("cycle", [])}  # arguments are read back without the deep-copy check
+    return {"ret": ret_out,
+            "args": [_py_to_out(a, arg_types[i] if i < len(arg_types) else None, arg_ctx) for i, a in enumerate(args)]}
 
 
 def py_worker(manifest_path):

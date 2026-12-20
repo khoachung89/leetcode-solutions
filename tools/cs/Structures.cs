@@ -22,3 +22,45 @@ public class TreeNode
         this.right = right;
     }
 }
+
+// Binary tree node with a next pointer (LeetCode calls it Node in 116/117).
+public class TreeLinkNode
+{
+    public int val;
+    public TreeLinkNode left;
+    public TreeLinkNode right;
+    public TreeLinkNode next;
+    public TreeLinkNode(int val = 0, TreeLinkNode left = null, TreeLinkNode right = null, TreeLinkNode next = null)
+    {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+        this.next = next;
+    }
+}
+
+// List node with a random pointer (LeetCode calls it Node in 138).
+public class RandomListNode
+{
+    public int val;
+    public RandomListNode next;
+    public RandomListNode random;
+    public RandomListNode(int val = 0)
+    {
+        this.val = val;
+        this.next = null;
+        this.random = null;
+    }
+}
+
+// Undirected graph node (LeetCode calls it Node in 133).
+public class GraphNode
+{
+    public int val;
+    public IList<GraphNode> neighbors;
+    public GraphNode(int val = 0, IList<GraphNode> neighbors = null)
+    {
+        this.val = val;
+        this.neighbors = neighbors ?? new List<GraphNode>();
+    }
+}

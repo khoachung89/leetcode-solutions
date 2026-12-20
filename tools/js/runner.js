@@ -6,11 +6,27 @@
 const fs = require("fs");
 const S = require("./structures");
 
-function toIn(value, type) {
+function toIn(value, type, ctx) {
   if (type === "ListNode") return S.buildList(value);
   if (type === "TreeNode") return S.buildTree(value);
   if (type === "ListNode[]") return value.map((v) => S.buildList(v));
   if (type === "TreeNode[]") return value.map((v) => S.buildTree(v));
+  if (type === "TreeLinkNode") return S.buildTree(value, S.TreeLinkNode);
+  if (type === "RandomListNode") {
+    const head = S.buildRandomList(value);
+    for (const n of S.randomListNodes(head)) ctx.inputs.add(n);
+    return head;
+  }
+  if (type === "GraphNode") {
+    const node = S.buildGraph(value);
+    for (const n of S.graphNodes(node)) ctx.inputs.add(n);
+    return node;
+  }
+  if (type === "CycleList") {
+    const { head, nodes } = S.buildCycleList(value);
+    if (!ctx.cycle) ctx.cycle = nodes;
+    return head;
+  }
   return value;
 }
 
@@ -21,12 +37,35 @@ function looksLikeTree(v) {
   return v && typeof v === "object" && "val" in v && "left" in v && "right" in v;
 }
 
-function toOut(value, type) {
+function checkDeepCopy(nodes, ctx) {
+  for (const n of nodes) {
+    if (ctx.inputs.has(n)) throw new Error("not a deep copy: the result reuses a node of the input");
+  }
+}
+
+function toOut(value, type, ctx) {
+  ctx = ctx || { inputs: new Set(), cycle: null };
+  if (type === "CycleList") return S.cycleListToArray(ctx.cycle);
+  if (type === "ListNodeIndex") {
+    if (value === null || value === undefined) return -1;
+    const i = (ctx.cycle || []).indexOf(value);
+    if (i < 0) throw new Error("returned node is not a node of the input list");
+    return i;
+  }
   if (value === undefined) return null;
+  if (type === "TreeLinkNode") return S.linkTreeToArray(value);
+  if (type === "RandomListNode") {
+    checkDeepCopy(S.randomListNodes(value), ctx);
+    return S.randomListToArray(value);
+  }
+  if (type === "GraphNode") {
+    checkDeepCopy(S.graphNodes(value), ctx);
+    return S.graphToArray(value);
+  }
   if (type === "ListNode" || looksLikeList(value)) return S.listToArray(value);
   if (type === "TreeNode" || looksLikeTree(value)) return S.treeToArray(value);
-  if (Array.isArray(value)) return value.map((v) => toOut(v, type && type.endsWith("[]") ? type.slice(0, -2) : null));
-  if (value instanceof Set) return [...value].map((v) => toOut(v, null));
+  if (Array.isArray(value)) return value.map((v) => toOut(v, type && type.endsWith("[]") ? type.slice(0, -2) : null, ctx));
+  if (value instanceof Set) return [...value].map((v) => toOut(v, null, ctx));
   if (typeof value === "bigint") return Number(value);
   return value;
 }
@@ -52,9 +91,12 @@ function runCase(mod, spec, tc) {
   const fn = mod[spec.function];
   if (typeof fn !== "function") throw new Error("function not exported: " + spec.function);
   const argTypes = types.args || [];
-  const args = JSON.parse(JSON.stringify(tc.input)).map((v, i) => toIn(v, argTypes[i]));
+  const ctx = { inputs: new Set(), cycle: null };
+  const args = JSON.parse(JSON.stringify(tc.input)).map((v, i) => toIn(v, argTypes[i], ctx));
   const ret = fn(...args);
-  return { ret: toOut(ret, types.return), args: args.map((a, i) => toOut(a, argTypes[i])) };
+  const retOut = toOut(ret, types.return, ctx);
+  const argCtx = { inputs: new Set(), cycle: ctx.cycle }; // arguments are read back without the deep-copy check
+  return { ret: retOut, args: args.map((a, i) => toOut(a, argTypes[i], argCtx)) };
 }
 
 const manifest = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));

@@ -1,0 +1,8 @@
+{
+  "id": 117,
+  "title": "Populating Next Right Pointers in Each Node II",
+  "slug": "populating-next-right-pointers-in-each-node-ii",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Level walk over next pointers, building the next level behind a dummy head"
+}

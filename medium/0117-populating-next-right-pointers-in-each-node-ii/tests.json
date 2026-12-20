@@ -1,0 +1,13 @@
+{
+  "function": "connect",
+  "types": {"args": ["TreeLinkNode"], "return": "TreeLinkNode"},
+  "cases": [
+    {"input": [[1, 2, 3, 4, 5, null, 7]], "output": [1, "#", 2, 3, "#", 4, 5, 7, "#"]},
+    {"input": [[]], "output": []},
+    {"input": [[5]], "output": [5, "#"]},
+    {"input": [[1, 2, null, 3, null, 4]], "output": [1, "#", 2, "#", 3, "#", 4, "#"]},
+    {"input": [[1, 2, 3, null, 4, 5, null, 6, null, null, 7]], "output": [1, "#", 2, 3, "#", 4, 5, "#", 6, 7, "#"]},
+    {"input": [[1, 2, 3, 4, null, null, 5]], "output": [1, "#", 2, 3, "#", 4, 5, "#"]},
+    {"input": [[1, 2, 3, 4, 5, 6, 7]], "output": [1, "#", 2, 3, "#", 4, 5, 6, 7, "#"]}
+  ]
+}

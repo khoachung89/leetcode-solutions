@@ -61,15 +61,23 @@ public static class Harness
             .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == input.Count)
             .FirstOrDefault() ?? throw new Exception("method not found: " + fname);
         var ps = method.GetParameters();
+        var argTypes = spec["types"]?["args"]?.AsArray();
+        string retType = spec["types"]?["return"]?.GetValue<string>();
+        string ArgType(int i) => argTypes != null && i < argTypes.Count ? argTypes[i]?.GetValue<string>() : null;
+        var ctx = new Ctx();
         var callArgs = new object[ps.Length];
-        for (int i = 0; i < ps.Length; i++) callArgs[i] = ToIn(input[i], ps[i].ParameterType);
+        for (int i = 0; i < ps.Length; i++) callArgs[i] = ToIn(input[i], ps[i].ParameterType, ArgType(i), ctx);
         object target = method.IsStatic ? null : Activator.CreateInstance(type);
         object ret = method.Invoke(target, callArgs);
+        var rt = method.ReturnType;
+        JsonNode retOut = rt == typeof(void) ? null
+            : retType != null ? ToOut(ret, retType, ctx)
+            : ret == null && (rt == typeof(ListNode) || rt == typeof(TreeNode) || rt == typeof(TreeLinkNode)
+                              || rt == typeof(RandomListNode) || rt == typeof(GraphNode)) ? new JsonArray()
+            : ToOut(ret, null, ctx);
+        var argCtx = new Ctx { Cycle = ctx.Cycle }; // arguments are read back without the deep-copy check
         var argsOut = new JsonArray();
-        foreach (var a in callArgs) argsOut.Add(ToOut(a));
-        JsonNode retOut = method.ReturnType == typeof(void) ? null
-            : ret == null && (method.ReturnType == typeof(ListNode) || method.ReturnType == typeof(TreeNode)) ? new JsonArray()
-            : ToOut(ret);
+        for (int i = 0; i < callArgs.Length; i++) argsOut.Add(ToOut(callArgs[i], ArgType(i), argCtx));
         return new JsonObject { ["ret"] = retOut, ["args"] = argsOut };
     }
 
@@ -107,14 +115,85 @@ public static class Harness
         return res;
     }
 
-    static object ToIn(JsonNode node, Type t)
+    // Per-call state: input nodes (for the deep-copy check) and the nodes of a CycleList argument.
+    sealed class Ctx
     {
+        public readonly HashSet<object> Inputs = new(ReferenceEqualityComparer.Instance);
+        public List<ListNode> Cycle;
+    }
+
+    static object ToIn(JsonNode node, Type t) => ToIn(node, t, null, new Ctx());
+
+    static object ToIn(JsonNode node, Type t, string typ, Ctx ctx)
+    {
+        if (typ == "CycleList")
+        {
+            var (head, nodes) = BuildCycleList(node.AsArray());
+            ctx.Cycle ??= nodes;
+            return head;
+        }
+        if (t == typeof(TreeLinkNode)) return BuildTree(node.AsArray(), v => new TreeLinkNode(v), (p, c) => p.left = c, (p, c) => p.right = c);
+        if (t == typeof(RandomListNode))
+        {
+            var head = BuildRandomList(node.AsArray());
+            foreach (var n in RandomListNodes(head)) ctx.Inputs.Add(n);
+            return head;
+        }
+        if (t == typeof(GraphNode))
+        {
+            var g = BuildGraph(node.AsArray());
+            foreach (var n in GraphNodes(g)) ctx.Inputs.Add(n);
+            return g;
+        }
         if (t == typeof(ListNode)) return BuildList(node.AsArray());
         if (t == typeof(TreeNode)) return BuildTree(node.AsArray());
         if (t == typeof(ListNode[])) return node.AsArray().Select(x => BuildList(x.AsArray())).ToArray();
         if (t == typeof(TreeNode[])) return node.AsArray().Select(x => BuildTree(x.AsArray())).ToArray();
         if (t == typeof(char) && node is JsonValue cv && cv.TryGetValue<string>(out var cs) && cs.Length == 1) return cs[0];
         return node == null ? null : JsonSerializer.Deserialize(node.ToJsonString(), t, Opts);
+    }
+
+    static JsonNode ToOut(object o, string typ, Ctx ctx)
+    {
+        switch (typ)
+        {
+            case "CycleList": return CycleListToArray(ctx.Cycle);
+            case "ListNodeIndex":
+                {
+                    if (o == null) return JsonValue.Create(-1);
+                    int i = ctx.Cycle == null ? -1 : ctx.Cycle.FindIndex(n => ReferenceEquals(n, o));
+                    if (i < 0) throw new Exception("returned node is not a node of the input list");
+                    return JsonValue.Create(i);
+                }
+            case "TreeLinkNode": return LinkTreeToArray((TreeLinkNode)o);
+            case "RandomListNode":
+                CheckDeepCopy(RandomListNodes((RandomListNode)o), ctx);
+                return RandomListToArray((RandomListNode)o);
+            case "GraphNode":
+                CheckDeepCopy(GraphNodes((GraphNode)o), ctx);
+                return GraphToArray((GraphNode)o);
+            case "ListNode" when o == null:
+            case "TreeNode" when o == null:
+                return new JsonArray();
+        }
+        switch (o)
+        {
+            case TreeLinkNode tl: return LinkTreeToArray(tl);
+            case RandomListNode rl:
+                CheckDeepCopy(RandomListNodes(rl), ctx);
+                return RandomListToArray(rl);
+            case GraphNode gn:
+                CheckDeepCopy(GraphNodes(gn), ctx);
+                return GraphToArray(gn);
+        }
+        return ToOut(o);
+    }
+
+    static void CheckDeepCopy<T>(IEnumerable<T> nodes, Ctx ctx)
+    {
+        if (ctx == null) return;
+        foreach (var n in nodes)
+            if (ctx.Inputs.Contains(n)) throw new Exception("not a deep copy: the result reuses a node of the input");
     }
 
     static JsonNode ToOut(object o)
@@ -134,6 +213,9 @@ public static class Harness
                     return arr;
                 }
             case TreeNode tr: return TreeToArray(tr);
+            case TreeLinkNode tl: return LinkTreeToArray(tl);
+            case RandomListNode rl: return RandomListToArray(rl);
+            case GraphNode gn: return GraphToArray(gn);
             case string s: return JsonValue.Create(s);
             case char ch: return JsonValue.Create(ch.ToString());
             case IDictionary: return JsonSerializer.SerializeToNode(o, Opts);
@@ -155,21 +237,150 @@ public static class Harness
         return dummy.next;
     }
 
-    static TreeNode BuildTree(JsonArray a)
+    static TreeNode BuildTree(JsonArray a) =>
+        BuildTree(a, v => new TreeNode(v), (p, c) => p.left = c, (p, c) => p.right = c);
+
+    static T BuildTree<T>(JsonArray a, Func<int, T> make, Action<T, T> setLeft, Action<T, T> setRight) where T : class
     {
         if (a.Count == 0 || a[0] == null) return null;
-        var root = new TreeNode(a[0].GetValue<int>());
-        var q = new List<TreeNode> { root };
+        var root = make(a[0].GetValue<int>());
+        var q = new List<T> { root };
         int head = 0, i = 1;
         while (head < q.Count && i < a.Count)
         {
             var node = q[head++];
-            if (i < a.Count && a[i] != null) { node.left = new TreeNode(a[i].GetValue<int>()); q.Add(node.left); }
+            if (i < a.Count && a[i] != null) { var c = make(a[i].GetValue<int>()); setLeft(node, c); q.Add(c); }
             i++;
-            if (i < a.Count && a[i] != null) { node.right = new TreeNode(a[i].GetValue<int>()); q.Add(node.right); }
+            if (i < a.Count && a[i] != null) { var c = make(a[i].GetValue<int>()); setRight(node, c); q.Add(c); }
             i++;
         }
         return root;
+    }
+
+    const int Limit = 1_000_000;
+
+    // LeetCode's output form for 116/117: each level read through next pointers, then "#".
+    static JsonArray LinkTreeToArray(TreeLinkNode root)
+    {
+        var arr = new JsonArray();
+        int steps = 0;
+        for (var level = root; level != null;)
+        {
+            TreeLinkNode nxt = null;
+            for (var cur = level; cur != null; cur = cur.next)
+            {
+                arr.Add(cur.val);
+                nxt ??= cur.left ?? cur.right;
+                if (++steps > Limit) throw new Exception("next pointers too long (cycle?)");
+            }
+            arr.Add("#");
+            level = nxt;
+        }
+        return arr;
+    }
+
+    // [[val, randomIndex or null], ...] -> head of a list with random pointers.
+    static RandomListNode BuildRandomList(JsonArray a)
+    {
+        var nodes = a.Select(p => new RandomListNode(p.AsArray()[0].GetValue<int>())).ToList();
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            if (i + 1 < nodes.Count) nodes[i].next = nodes[i + 1];
+            var r = a[i].AsArray()[1];
+            nodes[i].random = r == null ? null : nodes[r.GetValue<int>()];
+        }
+        return nodes.Count > 0 ? nodes[0] : null;
+    }
+
+    static List<RandomListNode> RandomListNodes(RandomListNode head)
+    {
+        var nodes = new List<RandomListNode>();
+        for (var c = head; c != null; c = c.next)
+        {
+            nodes.Add(c);
+            if (nodes.Count > Limit) throw new Exception("linked list too long (cycle?)");
+        }
+        return nodes;
+    }
+
+    static JsonArray RandomListToArray(RandomListNode head)
+    {
+        var nodes = RandomListNodes(head);
+        var index = new Dictionary<RandomListNode, int>(ReferenceEqualityComparer.Instance);
+        for (int i = 0; i < nodes.Count; i++) index[nodes[i]] = i;
+        var arr = new JsonArray();
+        foreach (var n in nodes)
+        {
+            JsonNode r = null;
+            if (n.random != null)
+            {
+                if (!index.TryGetValue(n.random, out int ri)) throw new Exception("random pointer leaves the returned list");
+                r = JsonValue.Create(ri);
+            }
+            arr.Add(new JsonArray(JsonValue.Create(n.val), r));
+        }
+        return arr;
+    }
+
+    // Adjacency list (node i+1 has neighbours adj[i]) -> node 1, or null for [].
+    static GraphNode BuildGraph(JsonArray adj)
+    {
+        var nodes = Enumerable.Range(1, adj.Count).Select(v => new GraphNode(v)).ToList();
+        for (int i = 0; i < adj.Count; i++)
+            foreach (var v in adj[i].AsArray()) nodes[i].neighbors.Add(nodes[v.GetValue<int>() - 1]);
+        return nodes.Count > 0 ? nodes[0] : null;
+    }
+
+    static List<GraphNode> GraphNodes(GraphNode node)
+    {
+        var order = new List<GraphNode>();
+        if (node == null) return order;
+        var seen = new HashSet<GraphNode>(ReferenceEqualityComparer.Instance) { node };
+        order.Add(node);
+        for (int h = 0; h < order.Count; h++)
+        {
+            foreach (var nb in order[h].neighbors)
+                if (seen.Add(nb)) order.Add(nb);
+            if (order.Count > Limit) throw new Exception("graph too large");
+        }
+        return order;
+    }
+
+    static JsonArray GraphToArray(GraphNode node)
+    {
+        var nodes = GraphNodes(node);
+        var byVal = new Dictionary<int, GraphNode>();
+        foreach (var n in nodes)
+            if (!byVal.TryAdd(n.val, n)) throw new Exception("two graph nodes have value " + n.val);
+        var arr = new JsonArray();
+        for (int v = 1; v <= nodes.Count; v++)
+        {
+            if (!byVal.TryGetValue(v, out var n)) throw new Exception("graph values are not 1..n");
+            var ns = new JsonArray();
+            foreach (var nb in n.neighbors) ns.Add(nb.val);
+            arr.Add(ns);
+        }
+        return arr;
+    }
+
+    // [values, pos] -> head and nodes: tail.next = nodes[pos] when pos >= 0.
+    static (ListNode, List<ListNode>) BuildCycleList(JsonArray spec)
+    {
+        var nodes = spec[0].AsArray().Select(v => new ListNode(v.GetValue<int>())).ToList();
+        for (int i = 0; i + 1 < nodes.Count; i++) nodes[i].next = nodes[i + 1];
+        int pos = spec.Count > 1 && spec[1] != null ? spec[1].GetValue<int>() : -1;
+        if (nodes.Count > 0 && pos >= 0) nodes[^1].next = nodes[pos];
+        return (nodes.Count > 0 ? nodes[0] : null, nodes);
+    }
+
+    // Read a CycleList argument back as [values, pos] from the nodes built for it.
+    static JsonArray CycleListToArray(List<ListNode> nodes)
+    {
+        if (nodes == null || nodes.Count == 0) return new JsonArray(new JsonArray(), JsonValue.Create(-1));
+        var tailNext = nodes[^1].next;
+        var vals = new JsonArray();
+        foreach (var n in nodes) vals.Add(n.val);
+        return new JsonArray(vals, JsonValue.Create(nodes.FindIndex(n => ReferenceEquals(n, tailNext))));
     }
 
     static JsonArray TreeToArray(TreeNode root)

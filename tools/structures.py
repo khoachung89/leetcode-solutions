@@ -15,6 +15,33 @@ class TreeNode:
         self.right = right
 
 
+class TreeLinkNode:
+    """Binary tree node with a next pointer (LeetCode calls it Node in 116/117)."""
+
+    def __init__(self, val=0, left=None, right=None, next=None):
+        self.val = val
+        self.left = left
+        self.right = right
+        self.next = next
+
+
+class RandomListNode:
+    """List node with a random pointer (LeetCode calls it Node in 138)."""
+
+    def __init__(self, x=0, next=None, random=None):
+        self.val = int(x)
+        self.next = next
+        self.random = random
+
+
+class GraphNode:
+    """Undirected graph node (LeetCode calls it Node in 133)."""
+
+    def __init__(self, val=0, neighbors=None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+
+
 def build_list(values: List[int]) -> Optional[ListNode]:
     dummy = ListNode()
     cur = dummy
@@ -36,11 +63,13 @@ def list_to_array(head: Optional[ListNode]) -> List[int]:
     return out
 
 
-def build_tree(values: List[Optional[int]]) -> Optional[TreeNode]:
-    """Build a tree from LeetCode's level-order array form, e.g. [1, null, 2]."""
+def build_tree(values: List[Optional[int]], cls=TreeNode):
+    """Build a tree from LeetCode's level-order array form, e.g. [1, null, 2].
+
+    cls is the node class (TreeNode, or TreeLinkNode for 116/117)."""
     if not values or values[0] is None:
         return None
-    root = TreeNode(values[0])
+    root = cls(values[0])
     queue = [root]
     i = 1
     head = 0
@@ -48,11 +77,11 @@ def build_tree(values: List[Optional[int]]) -> Optional[TreeNode]:
         node = queue[head]
         head += 1
         if i < len(values) and values[i] is not None:
-            node.left = TreeNode(values[i])
+            node.left = cls(values[i])
             queue.append(node.left)
         i += 1
         if i < len(values) and values[i] is not None:
-            node.right = TreeNode(values[i])
+            node.right = cls(values[i])
             queue.append(node.right)
         i += 1
     return root
@@ -74,3 +103,120 @@ def tree_to_array(root: Optional[TreeNode]) -> List[Optional[int]]:
     while out and out[-1] is None:
         out.pop()
     return out
+
+
+LIMIT = 1_000_000
+
+
+def link_tree_to_array(root) -> list:
+    """LeetCode's output form for 116/117: each level read through next pointers, then "#"."""
+    out: list = []
+    level = root
+    steps = 0
+    while level is not None:
+        nxt = None
+        cur = level
+        while cur is not None:
+            out.append(cur.val)
+            if nxt is None:
+                nxt = cur.left if cur.left is not None else cur.right
+            cur = cur.next
+            steps += 1
+            if steps > LIMIT:
+                raise RuntimeError("next pointers too long (cycle?)")
+        out.append("#")
+        level = nxt
+    return out
+
+
+def build_random_list(pairs) -> Optional[RandomListNode]:
+    """[[val, randomIndex or None], ...] -> head of a list with random pointers."""
+    nodes = [RandomListNode(v) for v, _ in pairs]
+    for i, (_, r) in enumerate(pairs):
+        if i + 1 < len(nodes):
+            nodes[i].next = nodes[i + 1]
+        nodes[i].random = nodes[r] if r is not None else None
+    return nodes[0] if nodes else None
+
+
+def random_list_nodes(head) -> list:
+    nodes = []
+    while head is not None:
+        nodes.append(head)
+        head = head.next
+        if len(nodes) > LIMIT:
+            raise RuntimeError("linked list too long (cycle?)")
+    return nodes
+
+
+def random_list_to_array(head) -> list:
+    nodes = random_list_nodes(head)
+    index = {id(n): i for i, n in enumerate(nodes)}
+    out = []
+    for n in nodes:
+        if n.random is None:
+            out.append([n.val, None])
+        elif id(n.random) in index:
+            out.append([n.val, index[id(n.random)]])
+        else:
+            raise RuntimeError("random pointer leaves the returned list")
+    return out
+
+
+def build_graph(adj) -> Optional[GraphNode]:
+    """Adjacency list (node i+1 has neighbours adj[i]) -> node 1, or None for []."""
+    nodes = [GraphNode(i + 1) for i in range(len(adj))]
+    for i, ns in enumerate(adj):
+        nodes[i].neighbors = [nodes[v - 1] for v in ns]
+    return nodes[0] if nodes else None
+
+
+def graph_nodes(node) -> list:
+    """Every node reachable from node, in BFS order."""
+    if node is None:
+        return []
+    seen = {id(node)}
+    order = [node]
+    head = 0
+    while head < len(order):
+        cur = order[head]
+        head += 1
+        for nb in cur.neighbors:
+            if id(nb) not in seen:
+                seen.add(id(nb))
+                order.append(nb)
+        if len(order) > LIMIT:
+            raise RuntimeError("graph too large")
+    return order
+
+
+def graph_to_array(node) -> list:
+    nodes = graph_nodes(node)
+    by_val = {}
+    for n in nodes:
+        if n.val in by_val:
+            raise RuntimeError(f"two graph nodes have value {n.val}")
+        by_val[n.val] = n
+    if sorted(by_val) != list(range(1, len(nodes) + 1)):
+        raise RuntimeError("graph values are not 1..n")
+    return [[nb.val for nb in by_val[v].neighbors] for v in range(1, len(nodes) + 1)]
+
+
+def build_cycle_list(spec):
+    """[values, pos] -> (head, nodes): tail.next = nodes[pos] when pos >= 0."""
+    values, pos = spec
+    nodes = [ListNode(v) for v in values]
+    for i in range(len(nodes) - 1):
+        nodes[i].next = nodes[i + 1]
+    if nodes and pos is not None and pos >= 0:
+        nodes[-1].next = nodes[pos]
+    return (nodes[0] if nodes else None), nodes
+
+
+def cycle_list_to_array(nodes) -> list:
+    """Read a CycleList argument back as [values, pos] from the nodes built for it."""
+    if not nodes:
+        return [[], -1]
+    tail_next = nodes[-1].next
+    pos = next((i for i, n in enumerate(nodes) if n is tail_next), -1)
+    return [[n.val for n in nodes], pos]

@@ -12,6 +12,29 @@ function TreeNode(val, left, right) {
   this.right = right === undefined ? null : right;
 }
 
+// Binary tree node with a next pointer (LeetCode calls it Node in 116/117).
+function TreeLinkNode(val, left, right, next) {
+  this.val = val === undefined ? 0 : val;
+  this.left = left === undefined ? null : left;
+  this.right = right === undefined ? null : right;
+  this.next = next === undefined ? null : next;
+}
+
+// List node with a random pointer (LeetCode calls it Node in 138).
+function RandomListNode(val, next, random) {
+  this.val = val === undefined ? 0 : val;
+  this.next = next === undefined ? null : next;
+  this.random = random === undefined ? null : random;
+}
+
+// Undirected graph node (LeetCode calls it Node in 133).
+function GraphNode(val, neighbors) {
+  this.val = val === undefined ? 0 : val;
+  this.neighbors = neighbors === undefined ? [] : neighbors;
+}
+
+const LIMIT = 1000000;
+
 function buildList(values) {
   const dummy = new ListNode();
   let cur = dummy;
@@ -32,21 +55,22 @@ function listToArray(head) {
   return out;
 }
 
-function buildTree(values) {
+function buildTree(values, Cls) {
+  Cls = Cls || TreeNode;
   if (!values || values.length === 0 || values[0] === null) return null;
-  const root = new TreeNode(values[0]);
+  const root = new Cls(values[0]);
   const queue = [root];
   let head = 0;
   let i = 1;
   while (head < queue.length && i < values.length) {
     const node = queue[head++];
     if (i < values.length && values[i] !== null) {
-      node.left = new TreeNode(values[i]);
+      node.left = new Cls(values[i]);
       queue.push(node.left);
     }
     i++;
     if (i < values.length && values[i] !== null) {
-      node.right = new TreeNode(values[i]);
+      node.right = new Cls(values[i]);
       queue.push(node.right);
     }
     i++;
@@ -72,4 +96,126 @@ function treeToArray(root) {
   return out;
 }
 
-module.exports = { ListNode, TreeNode, buildList, listToArray, buildTree, treeToArray };
+// LeetCode's output form for 116/117: each level read through next pointers, then "#".
+function linkTreeToArray(root) {
+  const out = [];
+  let level = root;
+  let steps = 0;
+  while (level) {
+    let nxt = null;
+    for (let cur = level; cur; cur = cur.next) {
+      out.push(cur.val);
+      if (!nxt) nxt = cur.left || cur.right || null;
+      if (++steps > LIMIT) throw new Error("next pointers too long (cycle?)");
+    }
+    out.push("#");
+    level = nxt;
+  }
+  return out;
+}
+
+// [[val, randomIndex or null], ...] -> head of a list with random pointers.
+function buildRandomList(pairs) {
+  const nodes = pairs.map(([v]) => new RandomListNode(v));
+  pairs.forEach(([, r], i) => {
+    if (i + 1 < nodes.length) nodes[i].next = nodes[i + 1];
+    nodes[i].random = r === null || r === undefined ? null : nodes[r];
+  });
+  return nodes.length ? nodes[0] : null;
+}
+
+function randomListNodes(head) {
+  const nodes = [];
+  for (let c = head; c; c = c.next) {
+    nodes.push(c);
+    if (nodes.length > LIMIT) throw new Error("linked list too long (cycle?)");
+  }
+  return nodes;
+}
+
+function randomListToArray(head) {
+  const nodes = randomListNodes(head);
+  const index = new Map(nodes.map((n, i) => [n, i]));
+  return nodes.map((n) => {
+    if (!n.random) return [n.val, null];
+    if (!index.has(n.random)) throw new Error("random pointer leaves the returned list");
+    return [n.val, index.get(n.random)];
+  });
+}
+
+// Adjacency list (node i+1 has neighbours adj[i]) -> node 1, or null for [].
+function buildGraph(adj) {
+  const nodes = adj.map((_, i) => new GraphNode(i + 1));
+  adj.forEach((ns, i) => {
+    nodes[i].neighbors = ns.map((v) => nodes[v - 1]);
+  });
+  return nodes.length ? nodes[0] : null;
+}
+
+function graphNodes(node) {
+  if (!node) return [];
+  const seen = new Set([node]);
+  const order = [node];
+  for (let h = 0; h < order.length; h++) {
+    for (const nb of order[h].neighbors) {
+      if (!seen.has(nb)) {
+        seen.add(nb);
+        order.push(nb);
+      }
+    }
+    if (order.length > LIMIT) throw new Error("graph too large");
+  }
+  return order;
+}
+
+function graphToArray(node) {
+  const nodes = graphNodes(node);
+  const byVal = new Map();
+  for (const n of nodes) {
+    if (byVal.has(n.val)) throw new Error("two graph nodes have value " + n.val);
+    byVal.set(n.val, n);
+  }
+  const out = [];
+  for (let v = 1; v <= nodes.length; v++) {
+    if (!byVal.has(v)) throw new Error("graph values are not 1..n");
+    out.push(byVal.get(v).neighbors.map((nb) => nb.val));
+  }
+  return out;
+}
+
+// [values, pos] -> { head, nodes }: tail.next = nodes[pos] when pos >= 0.
+function buildCycleList(spec) {
+  const [values, pos] = spec;
+  const nodes = values.map((v) => new ListNode(v));
+  for (let i = 0; i + 1 < nodes.length; i++) nodes[i].next = nodes[i + 1];
+  if (nodes.length && pos !== null && pos >= 0) nodes[nodes.length - 1].next = nodes[pos];
+  return { head: nodes.length ? nodes[0] : null, nodes };
+}
+
+// Read a CycleList argument back as [values, pos] from the nodes built for it.
+function cycleListToArray(nodes) {
+  if (!nodes || !nodes.length) return [[], -1];
+  const tailNext = nodes[nodes.length - 1].next;
+  return [nodes.map((n) => n.val), nodes.indexOf(tailNext)];
+}
+
+module.exports = {
+  ListNode,
+  TreeNode,
+  TreeLinkNode,
+  RandomListNode,
+  GraphNode,
+  buildList,
+  listToArray,
+  buildTree,
+  treeToArray,
+  linkTreeToArray,
+  buildRandomList,
+  randomListNodes,
+  randomListToArray,
+  buildGraph,
+  graphNodes,
+  graphToArray,
+  buildCycleList,
+  cycleListToArray,
+};

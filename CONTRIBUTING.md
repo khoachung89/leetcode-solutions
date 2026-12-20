@@ -26,6 +26,18 @@ The difficulty folder and the tags come from `data/problems.json`.
 - TypeScript: `import { ListNode, TreeNode } from "../../tools/ts/structures";`
 - C#: nothing to import; the classes are in the global namespace (`tools/cs/Structures.cs`)
 
+LeetCode calls several different classes `Node`. Here each one has its own name, available
+the same way in all four languages (say in the problem's solution.md that LeetCode calls it `Node`):
+
+| Class | Fields | LeetCode problems |
+| --- | --- | --- |
+| `TreeLinkNode` | `val`, `left`, `right`, `next` | 116, 117 |
+| `RandomListNode` | `val`, `next`, `random` | 138 |
+| `GraphNode` | `val`, `neighbors` (a list; `IList<GraphNode>` in C#) | 133 |
+
+Constructors: `TreeLinkNode(val, left, right, next)`, `RandomListNode(val, next, random)`
+(C#: `RandomListNode(val)`), `GraphNode(val, neighbors)`; every argument after `val` is optional.
+
 C# files are compiled with implicit usings (System, System.Linq, System.Collections.Generic, ...).
 Do not declare a namespace in `Solution.cs`; the runner wraps each file in its own namespace.
 Put any extra `using` lines at the top of the file.
@@ -48,7 +60,21 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
 ```
 
 - `input` is the argument list. `output` is the expected answer; use `accept` instead when several answers are valid.
-- `types` is only needed for `ListNode`, `TreeNode`, `ListNode[]` and `TreeNode[]` arguments or returns (written in LeetCode's array form).
+- `types` is only needed for the structure types below; everything else is plain JSON. `args` lists one type (or `null`) per argument, `return` the type of the result.
+  - `ListNode`, `TreeNode`, `ListNode[]`, `TreeNode[]`: LeetCode's array forms (`[1,2,3]`, level order `[1,null,2]`).
+  - `TreeLinkNode`: input is a level-order array like `TreeNode`. Output is LeetCode's form that reads each level
+    through `next` pointers and ends every level with `"#"`, e.g. `[1,"#",2,3,"#",4,5,7,"#"]`; an empty tree is `[]`.
+  - `RandomListNode`: input and output are `[[val, randomIndex or null], ...]`.
+  - `GraphNode`: input and output are an adjacency list in which node `i + 1` has the neighbours `adj[i]`
+    (values `1..n`); `[]` means null. The output lists the nodes reachable from the returned node.
+  - For a `RandomListNode` or `GraphNode` **return**, the result must be a deep copy: the case fails if any node of the
+    returned structure is one of the nodes the harness built for the arguments of that call.
+  - `CycleList` (argument only): `[values, pos]`. The harness builds a `ListNode` list from `values` and links its tail
+    to the node at index `pos`; `-1` means no cycle. The solution receives a plain `ListNode`.
+  - `ListNodeIndex` (return only, for a function that returns a `ListNode` of a `CycleList` argument): the result is
+    the **index** of the returned node in that list, compared by identity (so duplicate values are safe); null is `-1`,
+    and a node that is not in the list fails the case.
+  - With `inplace`, a typed argument is read back with its type after the call (a `CycleList` reads back as `[values, pos]`).
 - `judge.mode`: `exact` (default), `float`, `unordered`, `unordered_nested`,
   `inplace` (compare argument `arg` after the call, for void functions),
   `k_prefix` (function returns k and leaves the answer in the first k items of argument `arg`; add `"sorted": true` when order does not matter).
