@@ -69,6 +69,7 @@ flowchart TD
 | 981 | [Time Based Key-Value Store](#p0981) | Trung bình | Hash map of append-only timestamp lists with binary search |
 | 1011 | [Capacity To Ship Packages Within D Days](#p1011) | Trung bình | Binary search on the answer (capacity) with a greedy check |
 | 1095 | [Find in Mountain Array](#p1095) | Khó | Three binary searches |
+| 1170 | [Compare Strings by Frequency of the Smallest Character](#p1170) | Trung bình | Bucket counts of f(word) with suffix sums |
 
 ---
 
@@ -2312,12 +2313,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1146. Snapshot Array](15-thiet-ke-cau-truc-du-lieu.md#p1146) (Array, Binary Search, Design, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Design, Hash Table)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Design, Hash Table)
 
 ---
 
@@ -2387,7 +2388,7 @@ Ví dụ với `'love'`: `get('love', 15)` cho `lo = 1` (vì 20 > 15), trả `va
 
 ### Bài nâng cao gợi ý
 
-- [1146. Snapshot Array](https://leetcode.com/problems/snapshot-array/): mảng có ảnh chụp theo phiên bản, cùng kỹ thuật "danh sách phiên bản + tìm nhị phân".
+- [1146. Snapshot Array](15-thiet-ke-cau-truc-du-lieu.md#p1146): mảng có ảnh chụp theo phiên bản, cùng kỹ thuật "danh sách phiên bản + tìm nhị phân".
 - [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146): một bài thiết kế kinh điển kết hợp bảng băm với cấu trúc thứ hai.
 - [35. Search Insert Position](#p0035): luyện tìm kiếm nhị phân vị trí chèn, nền tảng của `get`.
 
@@ -2572,3 +2573,89 @@ Mỗi ngôn ngữ nhận API như LeetCode: một đối tượng truyền vào 
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+
+---
+
+## <a id="p1170"></a>1170. Compare Strings by Frequency of the Smallest Character
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/) · [Lời giải 4 ngôn ngữ](../../medium/1170-compare-strings-by-frequency-of-the-smallest-character/)
+
+### Bài toán hỏi gì
+
+Định nghĩa `f(s)` là số lần chữ cái **nhỏ nhất** (theo thứ tự bảng chữ cái) xuất hiện trong chuỗi `s`. Với mỗi chuỗi truy vấn, đếm xem có bao nhiêu từ trong danh sách `words` có giá trị `f` **lớn hơn hẳn** giá trị `f` của truy vấn đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, duyệt toàn bộ `words`, tính `f` rồi so sánh. Nếu có `q` truy vấn và `w` từ thì mất O(q · w) phép so sánh, chưa kể tính lại `f` nhiều lần.
+- **Tách hai việc ra:** việc tính `f` chỉ cần làm **một lần** cho mỗi chuỗi. Sau đó bài toán không còn liên quan gì đến chuỗi nữa: ta có một danh sách số nguyên (các `f(word)`) và nhiều câu hỏi "có bao nhiêu số lớn hơn `x`?".
+- Câu hỏi "đếm số phần tử lớn hơn `x`" có hai lời đáp kinh điển:
+  1. **Sắp xếp + tìm kiếm nhị phân:** sắp xếp các giá trị, mỗi truy vấn tìm vị trí đầu tiên lớn hơn `x`. O(w log w + q log w).
+  2. **Đếm theo giá trị + tổng hậu tố:** nếu miền giá trị nhỏ, đếm số từ cho mỗi giá trị rồi cộng dồn từ phải sang trái.
+- **Quan sát mở khóa:** chuỗi dài tối đa 10 ký tự, nên `f` chỉ nằm trong `1..10`. Miền giá trị nhỏ như vậy thì cách 2 thắng tuyệt đối: mảng đếm cỡ hằng số, mỗi truy vấn là một lần tra mảng O(1).
+- Tính `f` cũng không cần sắp xếp chuỗi: đi một lượt, giữ "chữ nhỏ nhất đang thấy" và số lần gặp nó; gặp chữ nhỏ hơn thì đặt lại bộ đếm về 1.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng (counting), như trong [1. Two Sum](01-mang-va-bang-bam.md#p0001) dùng bảng băm để ghi nhớ.
+- Tổng tiền tố / hậu tố (prefix / suffix sum).
+- Tìm kiếm nhị phân trên mảng đã sắp xếp, như [35. Search Insert Position](#p0035) (cách giải thay thế).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `words` có các giá trị `f` là `[1, 2, 3, 4]` (tức `a, aa, aaa, aaaa`). Ta đếm `cnt[v]` rồi tính `greater[v]` = số từ có `f > v` bằng cách cộng dồn từ phải sang trái:
+
+```mermaid
+flowchart RL
+    C4["cnt[4] = 1"] --> G3["greater[3] = 1"]
+    G3 --> G2["greater[2] = greater[3] + cnt[3] = 2"]
+    G2 --> G1["greater[1] = greater[2] + cnt[2] = 3"]
+    G1 --> G0["greater[0] = greater[1] + cnt[1] = 4"]
+```
+
+Khi đó truy vấn `"bbb"` có `f = 3` nên đáp án là `greater[3] = 1`; truy vấn `"cc"` có `f = 2` nên đáp án là `greater[2] = 2`.
+
+Toàn bộ luồng xử lý:
+
+```mermaid
+flowchart TD
+    W["Mỗi từ trong words"] --> FW["Tính f(word)<br/>một lượt duyệt"]
+    FW --> CNT["cnt[f]++"]
+    CNT --> SUF["Cộng dồn từ phải sang trái<br/>greater[v] = greater[v+1] + cnt[v+1]"]
+    Q["Mỗi truy vấn"] --> FQ["Tính f(query)"]
+    FQ --> ANS(["Đáp án = greater[f(query)]"])
+    SUF --> ANS
+```
+
+### Các bước giải
+
+1. Viết hàm `f(s)`: duyệt `s`, giữ chữ nhỏ nhất `best` và số lần `count`; gặp chữ nhỏ hơn thì `best = c, count = 1`, gặp chữ bằng thì `count++`.
+2. Tạo mảng `cnt` cỡ 12 (dư một chút cho an toàn), với mỗi từ tăng `cnt[f(word)]`.
+3. Tính `greater[v] = greater[v + 1] + cnt[v + 1]` cho `v` từ 10 về 0.
+4. Với mỗi truy vấn, trả về `greater[f(query)]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các chuỗi), vì mảng đếm có kích thước hằng số và mỗi truy vấn tra O(1).
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Tách phần "tính đặc trưng" khỏi phần "trả lời truy vấn":** biến mỗi đối tượng phức tạp thành một con số, rồi giải bài toán trên các con số đó.
+- **Miền giá trị nhỏ → đếm thay vì sắp xếp.** Luôn liếc qua giới hạn đề bài: nếu giá trị bị chặn bởi một hằng số nhỏ, mảng đếm + tổng dồn cho O(1) mỗi truy vấn.
+- Cẩn thận **"lớn hơn hẳn"** so với "lớn hơn hoặc bằng": `greater[v]` bắt đầu cộng từ `cnt[v + 1]`, không phải `cnt[v]`. Nếu dùng tìm kiếm nhị phân thì cần `upper_bound` (vị trí đầu tiên **lớn hơn**), không phải `lower_bound`.
+
+### Bài nâng cao gợi ý
+
+- [1365. How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/): cùng mẫu đếm theo giá trị + tổng tiền tố trên miền giá trị nhỏ.
+- [1385. Find the Distance Value Between Two Arrays](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/): đếm phần tử thỏa điều kiện so sánh, giải gọn bằng sắp xếp + tìm kiếm nhị phân.
+- [2389. Longest Subsequence With Limited Sum](https://leetcode.com/problems/longest-subsequence-with-limited-sum/): sắp xếp, tổng tiền tố rồi tìm kiếm nhị phân cho từng truy vấn.
+- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): luyện thêm việc biến phần tử thành "tần suất" rồi xử lý trên đó.
+
+### Bài liên quan (cùng tag)
+
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Hash Table, Sorting, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)

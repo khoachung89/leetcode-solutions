@@ -482,12 +482,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, Trie)
 - [491. Non-decreasing Subsequences](09-quay-lui.md#p0491) (Array, Bit Manipulation, Hash Table)
-- [645. Set Mismatch](01-mang-va-bang-bam.md#p0645) (Array, Bit Manipulation, Hash Table)
 
 ---
 

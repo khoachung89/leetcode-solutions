@@ -324,9 +324,9 @@ Dùng `max` vì một khoảng có thể nằm **trọn trong** khoảng trướ
 - [75. Sort Colors](02-hai-con-tro.md#p0075) (Array, Quicksort, Sorting)
 - [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Quicksort, Sorting)
 - [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Quicksort, Sorting)
+- [1122. Relative Sort Array](17-sap-xep-heap-chia-de-tri.md#p1122) (Array, Quicksort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 
 ---
 
@@ -1632,7 +1632,7 @@ flowchart TD
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Search, Ordered Set, Segment Tree)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set, Segment Tree)
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Segment Tree)
+- [1157. Online Majority Element In Subarray](18-mang-cong-don-va-cay-fenwick.md#p1157) (Array, Binary Search, Design, Segment Tree)
 
 ---
 
@@ -2019,7 +2019,7 @@ Ví dụ mọi chữ rộng 10, chuỗi 26 chữ cái: 10 chữ đầy dòng 1 (
 ### Bài nâng cao gợi ý
 
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068): căn đều văn bản, cũng xếp từ tham lam vào dòng nhưng phải chia khoảng trắng.
-- [1105. Filling Bookcase Shelves](https://leetcode.com/problems/filling-bookcase-shelves/): xếp sách lên kệ theo thứ tự, lần này tham lam không đủ mà cần DP.
+- [1105. Filling Bookcase Shelves](10-quy-hoach-dong.md#p1105): xếp sách lên kệ theo thứ tự, lần này tham lam không đủ mà cần DP.
 
 ### Bài liên quan (cùng tag)
 
@@ -2575,7 +2575,7 @@ flowchart LR
 
 - [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303): tổng đoạn trên mảng không đổi bằng tổng tiền tố.
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): vừa sửa phần tử vừa hỏi tổng đoạn, cần Fenwick tree hoặc segment tree.
-- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): nhiều cập nhật trên đoạn, xử lý bằng mảng hiệu.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): nhiều cập nhật trên đoạn, xử lý bằng mảng hiệu.
 
 ### Bài liên quan (cùng tag)
 
@@ -2737,7 +2737,7 @@ flowchart TD
 
 - [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973): lấy k điểm gần nhất; dùng heap hoặc quickselect thay vì sắp xếp toàn bộ.
 - [542. 01 Matrix](14-do-thi-bfs-dfs.md#p0542): khoảng cách đến ô 0 gần nhất cho mọi ô, BFS đa nguồn theo lớp.
-- [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): cũng là BFS đa nguồn với khoảng cách Manhattan trên lưới.
+- [1162. As Far from Land as Possible](14-do-thi-bfs-dfs.md#p1162): cũng là BFS đa nguồn với khoảng cách Manhattan trên lưới.
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): một ứng dụng khác của sắp xếp theo xô, với khóa là tần suất.
 
 ### Bài liên quan (cùng tag)

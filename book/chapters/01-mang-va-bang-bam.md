@@ -112,6 +112,10 @@ flowchart TD
 | 1010 | [Pairs of Songs With Total Durations Divisible by 60](#p1010) | Trung bình | Count remainders mod 60 and pair complements |
 | 1072 | [Flip Columns For Maximum Number of Equal Rows](#p1072) | Trung bình | Normalise each row (row or its complement) and count patterns in a hash map |
 | 1090 | [Largest Values From Labels](#p1090) | Trung bình | Sort by value, greedily take items whose label still has room |
+| 1128 | [Number of Equivalent Domino Pairs](#p1128) | Dễ | Normalize each domino to a sorted key and count earlier equal keys |
+| 1160 | [Find Words That Can Be Formed by Characters](#p1160) | Dễ | Letter count arrays |
+| 1169 | [Invalid Transactions](#p1169) | Trung bình | Group by name, pairwise check within each group |
+| 1189 | [Maximum Number of Balloons](#p1189) | Dễ | Letter counting, bottleneck letter |
 
 ---
 
@@ -1002,7 +1006,7 @@ flowchart LR
 
 - [229. Majority Element II](#p0229): tìm mọi giá trị xuất hiện hơn n/3 lần; mở rộng Boyer-Moore với hai ứng viên và bắt buộc có lượt xác nhận.
 - [136. Single Number](05-toan-va-bit.md#p0136): một ý tưởng "triệt tiêu" khác, dùng XOR để các cặp giống nhau tự khử nhau.
-- [1157. Online Majority Element In Subarray](https://leetcode.com/problems/online-majority-element-in-subarray/): hỏi phần tử đa số trên nhiều đoạn con, cần thêm cấu trúc dữ liệu.
+- [1157. Online Majority Element In Subarray](18-mang-cong-don-va-cay-fenwick.md#p1157): hỏi phần tử đa số trên nhiều đoạn con, cần thêm cấu trúc dữ liệu.
 
 ### Bài liên quan (cùng tag)
 
@@ -1501,7 +1505,7 @@ flowchart LR
 
 - [169. Majority Element](#p0169): phiên bản ngưỡng `n/2`, nền tảng của bài này.
 - [347. Top K Frequent Elements](#p0347): khi cần các phần tử xuất hiện nhiều nhất mà không có ngưỡng cố định, dùng đếm + heap hoặc bucket.
-- [1157. Online Majority Element In Subarray](https://leetcode.com/problems/online-majority-element-in-subarray/): truy vấn đa số trên nhiều đoạn con, kết hợp bỏ phiếu với cấu trúc dữ liệu.
+- [1157. Online Majority Element In Subarray](18-mang-cong-don-va-cay-fenwick.md#p1157): truy vấn đa số trên nhiều đoạn con, kết hợp bỏ phiếu với cấu trúc dữ liệu.
 
 ### Bài liên quan (cùng tag)
 
@@ -1824,9 +1828,9 @@ flowchart LR
 - [561. Array Partition](05-toan-va-bit.md#p0561) (Array, Counting Sort, Sorting)
 - [912. Sort an Array](17-sap-xep-heap-chia-de-tri.md#p0912) (Array, Counting Sort, Sorting)
 - [1051. Height Checker](17-sap-xep-heap-chia-de-tri.md#p1051) (Array, Counting Sort, Sorting)
+- [1122. Relative Sort Array](17-sap-xep-heap-chia-de-tri.md#p1122) (Array, Counting Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 
 ---
 
@@ -2618,7 +2622,7 @@ Ví dụ `"owoztneoer"`: đếm được `z = 1`, `w = 1`, `o = 3`. Vậy có m�
 
 ### Bài nâng cao gợi ý
 
-- [1189. Maximum Number of Balloons](https://leetcode.com/problems/maximum-number-of-balloons/): đếm chữ cái để biết ghép được bao nhiêu lần một từ.
+- [1189. Maximum Number of Balloons](#p1189): đếm chữ cái để biết ghép được bao nhiêu lần một từ.
 - [383. Ransom Note](#p0383): so sánh hai bảng tần suất.
 - [49. Group Anagrams](#p0049): nhóm các chuỗi theo chữ ký đếm ký tự.
 
@@ -3074,7 +3078,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [242. Valid Anagram](#p0242): đếm tần suất ký tự bằng mảng 26 phần tử.
-- [1160. Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/): kiểm tra từ có gõ được từ một kho chữ cái, dùng bảng đếm.
+- [1160. Find Words That Can Be Formed by Characters](#p1160): kiểm tra từ có gõ được từ một kho chữ cái, dùng bảng đếm.
 - [771. Jewels and Stones](#p0771): tra cứu tập ký tự bằng bảng băm.
 
 ### Bài liên quan (cùng tag)
@@ -3464,7 +3468,7 @@ flowchart TD
 
 - [217. Contains Duplicate](#p0217): bài tập băm cơ bản nhất, nền của việc đếm phân biệt.
 - [594. Longest Harmonious Subsequence](#p0594): cũng chỉ cần đếm tần suất giá trị, rồi ghép các giá trị liền kề.
-- [1189. Maximum Number of Balloons](https://leetcode.com/problems/maximum-number-of-balloons/): đáp án là cận nhỏ nhất trong nhiều cận tạo bởi tần suất ký tự, cùng kiểu lập luận `min`.
+- [1189. Maximum Number of Balloons](#p1189): đáp án là cận nhỏ nhất trong nhiều cận tạo bởi tần suất ký tự, cùng kiểu lập luận `min`.
 
 ### Bài liên quan (cùng tag)
 
@@ -4506,7 +4510,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): sắp theo tần suất, cũng dùng bảng đếm (hoặc bucket sort).
-- [1122. Relative Sort Array](https://leetcode.com/problems/relative-sort-array/): cùng ý tưởng trên mảng số, phần không có trong thứ tự thì sắp tăng dần.
+- [1122. Relative Sort Array](17-sap-xep-heap-chia-de-tri.md#p1122): cùng ý tưởng trên mảng số, phần không có trong thứ tự thì sắp tăng dần.
 - [953. Verifying an Alien Dictionary](#p0953): dùng bảng hạng tùy chỉnh để kiểm tra một danh sách từ đã đúng thứ tự chưa.
 
 ### Bài liên quan (cùng tag)
@@ -4755,10 +4759,10 @@ flowchart TD
 
 - [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table, String)
 - [819. Most Common Word](#p0819) (Array, Counting, Hash Table, String)
+- [1160. Find Words That Can Be Formed by Characters](#p1160) (Array, Counting, Hash Table, String)
 - [49. Group Anagrams](#p0049) (Array, Hash Table, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
-- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
 
 ---
 
@@ -4825,10 +4829,10 @@ Với đoạn văn mẫu có từ cấm `hit`: sau khi tách, `ball` xuất hi�
 
 - [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table, String)
 - [811. Subdomain Visit Count](#p0811) (Array, Counting, Hash Table, String)
+- [1160. Find Words That Can Be Formed by Characters](#p1160) (Array, Counting, Hash Table, String)
 - [49. Group Anagrams](#p0049) (Array, Hash Table, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
-- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
 
 ---
 
@@ -5062,7 +5066,7 @@ flowchart TD
 
 - [855. Exam Room](15-thiet-ke-cau-truc-du-lieu.md#p0855): cùng quy tắc chọn ghế, nhưng phải trả lời nhiều lần khi người vào ra.
 - [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821): khoảng cách tới ký tự gần nhất, mẫu hai lượt quét.
-- [1437. Check If All 1's Are at Least Length K Places Away](https://leetcode.com/problems/check-if-all-1-s-are-at-least-length-k-places-away/): cũng chỉ cần nhớ vị trí số 1 trước đó.
+- [1437. Check If All 1's Are at Least Length K Places Away](https://leetcode.com/problems/check-if-all-1s-are-at-least-length-k-places-away/): cũng chỉ cần nhớ vị trí số 1 trước đó.
 
 ### Bài liên quan (cùng tag)
 
@@ -5611,7 +5615,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [383. Ransom Note](#p0383): một phép so "đa tập con" duy nhất, bài khởi động cho kỹ thuật đếm.
-- [1160. Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/): chiều ngược lại, kiểm tra từ có ghép được từ một kho chữ.
+- [1160. Find Words That Can Be Formed by Characters](#p1160): chiều ngược lại, kiểm tra từ có ghép được từ một kho chữ.
 - [49. Group Anagrams](#p0049): dùng chữ ký tần suất chữ cái làm khóa để nhóm từ.
 
 ### Bài liên quan (cùng tag)
@@ -6348,7 +6352,7 @@ flowchart TD
 
 - [169. Majority Element](#p0169): tìm phần tử chiếm đa số, cũng là "chọn ứng viên rồi kiểm tra".
 - [229. Majority Element II](#p0229): mở rộng sang nhiều ứng viên với thuật toán bỏ phiếu.
-- [1128. Number of Equivalent Domino Pairs](https://leetcode.com/problems/number-of-equivalent-domino-pairs/): cùng chủ đề domino, chuẩn hoá quân bằng cách sắp hai mặt.
+- [1128. Number of Equivalent Domino Pairs](#p1128): cùng chủ đề domino, chuẩn hoá quân bằng cách sắp hai mặt.
 
 ### Bài liên quan (cùng tag)
 
@@ -6514,7 +6518,7 @@ flowchart TD
 
 - [49. Group Anagrams](#p0049): gom nhóm anagram bằng khóa chuẩn hóa, cùng mẫu tư duy.
 - [861. Score After Flipping Matrix](11-tham-lam.md#p0861): cũng lật hàng/cột trên ma trận 0/1, nhưng tối ưu tổng nhị phân bằng tham lam.
-- [1128. Number of Equivalent Domino Pairs](https://leetcode.com/problems/number-of-equivalent-domino-pairs/): chuẩn hóa mỗi quân domino rồi đếm cặp cùng khóa.
+- [1128. Number of Equivalent Domino Pairs](#p1128): chuẩn hóa mỗi quân domino rồi đếm cặp cùng khóa.
 
 ### Bài liên quan (cùng tag)
 
@@ -6604,3 +6608,322 @@ flowchart TD
 - [229. Majority Element II](#p0229) (Array, Counting, Hash Table, Sorting)
 - [347. Top K Frequent Elements](#p0347) (Array, Counting, Hash Table, Sorting)
 - [594. Longest Harmonious Subsequence](#p0594) (Array, Counting, Hash Table, Sorting)
+
+---
+
+## <a id="p1128"></a>1128. Number of Equivalent Domino Pairs
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-equivalent-domino-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/1128-number-of-equivalent-domino-pairs/)
+
+### Bài toán hỏi gì
+
+Hai quân domino được coi là giống nhau nếu chúng mang cùng hai con số, kể cả khi lật ngược. Hãy đếm số cặp vị trí `i < j` mà hai quân domino tại đó giống nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so mọi cặp `(i, j)`, mỗi cặp kiểm tra `(a, b) == (c, d)` hoặc `(a, b) == (d, c)`. Mất O(n²), chậm khi có tới 4 · 10⁴ quân.
+- **Câu hỏi đúng:** làm sao để hai quân giống nhau có **cùng một dạng biểu diễn**? Đưa mỗi quân về **dạng chuẩn**: số nhỏ đứng trước. Khi đó "giống nhau" chỉ còn là "khóa bằng nhau", và bài toán trở thành đếm cặp có khóa trùng.
+- **Khóa gọn:** các số chỉ từ 1 tới 9, nên `nhỏ * 10 + lớn` là một số có hai chữ số, đủ dùng một mảng 100 ô thay cho bảng băm.
+- **Đếm cặp trong một lượt:** khi gặp một quân, nó tạo cặp mới với mỗi quân cùng khóa đã xuất hiện trước đó. Vậy cộng số đếm hiện tại vào đáp án **rồi mới** tăng số đếm. Tổng cộng lại đúng bằng `k(k-1)/2` cho khóa xuất hiện `k` lần.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng hoặc bảng băm.
+- Công thức số cặp `k(k-1)/2`.
+- Ý tưởng chuẩn hóa dữ liệu thành khóa, giống [49. Group Anagrams](#p0049) sắp xếp chữ cái để gom từ đảo chữ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[[1,2], [2,1], [3,4], [5,6]]`:
+
+```mermaid
+flowchart LR
+    A["[1,2] → khóa 12<br/>pairs += 0, count[12]=1"] --> B["[2,1] → khóa 12<br/>pairs += 1, count[12]=2"]
+    B --> C["[3,4] → khóa 34<br/>pairs += 0"]
+    C --> D["[5,6] → khóa 56<br/>pairs += 0"]
+    D --> R(["Đáp án 1"])
+```
+
+Luồng xử lý mỗi quân:
+
+```mermaid
+flowchart TD
+    X["Quân (a, b)"] --> K["key = min(a,b) * 10 + max(a,b)"]
+    K --> P["pairs += count[key]"]
+    P --> C["count[key] += 1"]
+    C --> N["Quân tiếp theo"]
+```
+
+### Các bước giải
+
+1. Tạo mảng `count` 100 phần tử bằng 0 và `pairs = 0`.
+2. Với mỗi quân `(a, b)`, tính `key` từ số nhỏ và số lớn.
+3. Cộng `count[key]` vào `pairs`, rồi tăng `count[key]`.
+4. Trả về `pairs`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi quân xử lý O(1).
+- **Bộ nhớ:** O(1), mảng cố định 100 ô.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **chuẩn hóa rồi đếm**: khi "bằng nhau" có nghĩa lỏng (lật, hoán vị, xoay), hãy biến mỗi phần tử về một dạng chuẩn duy nhất.
+- Đếm cặp trong một lượt bằng "cộng trước, tăng sau" tránh được bước tính `k(k-1)/2` riêng và không bao giờ ghép một phần tử với chính nó.
+- Khi miền giá trị nhỏ, mảng đếm nhanh và gọn hơn bảng băm.
+
+### Bài nâng cao gợi ý
+
+- [1512. Number of Good Pairs](https://leetcode.com/problems/number-of-good-pairs/): cùng kỹ thuật đếm cặp bằng nhau, không cần chuẩn hóa.
+- [49. Group Anagrams](#p0049): chuẩn hóa mỗi từ thành khóa để gom nhóm.
+- [1. Two Sum](#p0001): cũng là đếm/tra "đã gặp chưa" trong một lượt bằng bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
+- [229. Majority Element II](#p0229) (Array, Counting, Hash Table)
+- [347. Top K Frequent Elements](#p0347) (Array, Counting, Hash Table)
+- [594. Longest Harmonious Subsequence](#p0594) (Array, Counting, Hash Table)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Hash Table)
+- [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p1160"></a>1160. Find Words That Can Be Formed by Characters
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/) · [Lời giải 4 ngôn ngữ](../../easy/1160-find-words-that-can-be-formed-by-characters/)
+
+### Bài toán hỏi gì
+
+Có một "kho" chữ cái và một danh sách từ. Một từ ghép được nếu mỗi chữ cái trong kho chỉ dùng tối đa một lần cho từ đó (mỗi từ được dùng lại toàn bộ kho). Hãy cộng độ dài của mọi từ ghép được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi từ, sao chép kho thành danh sách, rồi lần lượt tìm và xóa từng chữ cái. Mỗi lần tìm-xóa tốn O(|kho|), tổng khá chậm và dễ sai.
+- **Câu hỏi đúng:** thứ tự chữ cái có quan trọng không? Không. Chỉ **số lượng** của từng chữ cái quan trọng. Một từ ghép được khi và chỉ khi với mọi chữ `c`, số lần `c` xuất hiện trong từ không vượt quá số lần `c` có trong kho.
+- Bảng chữ cái chỉ có 26 chữ thường, nên "bảng băm" tốt nhất là **mảng đếm 26 ô**: nhanh, gọn, không phải băm.
+- Cải tiến nhỏ: đếm chữ của từ và so sánh ngay lúc tăng; vượt kho là dừng sớm.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 phần tử (`ord(c) - ord('a')`).
+- Ý tưởng "hai chuỗi so bằng nhau theo đa tập" như ở bài kiểm tra đảo chữ (anagram).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ kho `"atach"`: `a:2, t:1, c:1, h:1`. Xét các từ:
+
+```mermaid
+flowchart TD
+    K["have: a=2, t=1, c=1, h=1"] --> W1["'cat': c=1, a=1, t=1<br/>đều ≤ kho → +3"]
+    K --> W2["'bt': b=1 > 0<br/>dừng ngay → bỏ"]
+    K --> W3["'hat': h=1, a=1, t=1<br/>đều ≤ kho → +3"]
+    K --> W4["'tree': t=1, r=1 > 0<br/>dừng ngay → bỏ"]
+    W1 --> T(["Tổng = 6"])
+    W3 --> T
+```
+
+Kiểm tra từng chữ trong một từ:
+
+```mermaid
+flowchart LR
+    C["Lấy chữ c của từ"] --> I["need[c] += 1"]
+    I --> Q{"need[c] > have[c]?"}
+    Q -- "Có" --> X(["Từ không ghép được"])
+    Q -- "Không" --> N{"Còn chữ?"}
+    N -- "Còn" --> C
+    N -- "Hết" --> OK(["Cộng độ dài từ"])
+```
+
+### Các bước giải
+
+1. Đếm chữ cái của `chars` vào `have[26]`.
+2. Với mỗi từ, tạo `need[26]` toàn 0, duyệt từng chữ và tăng `need`.
+3. Nếu có chữ vượt `have`, bỏ từ này; nếu đi hết từ, cộng độ dài vào tổng.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|chars| + tổng độ dài các từ), cộng 26 thao tác khởi tạo cho mỗi từ.
+- **Bộ nhớ:** O(1), chỉ hai mảng 26 ô.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ số lượng quan trọng, **đếm** thay vì tìm-xóa.
+- Bảng chữ cái nhỏ và cố định → dùng mảng đếm thay bảng băm.
+- "A chứa được B" theo đa tập nghĩa là `countB[c] ≤ countA[c]` với mọi `c`; dừng sớm ngay khi một chữ vượt.
+- Nhớ tạo lại `need` cho mỗi từ (hoặc sao chép `have`): kho được dùng lại từ đầu cho từng từ.
+
+### Bài nâng cao gợi ý
+
+- [383. Ransom Note](#p0383): cùng phép kiểm tra "kho đủ chữ cho một chuỗi".
+- [242. Valid Anagram](#p0242): so sánh hai bảng đếm phải bằng nhau hoàn toàn.
+- [1189. Maximum Number of Balloons](#p1189): kho ghép được bao nhiêu lần một từ cố định, chia số lượng cho nhu cầu.
+- [438. Find All Anagrams in a String](03-cua-so-truot.md#p0438): bảng đếm kết hợp cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table, String)
+- [811. Subdomain Visit Count](#p0811) (Array, Counting, Hash Table, String)
+- [819. Most Common Word](#p0819) (Array, Counting, Hash Table, String)
+- [49. Group Anagrams](#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+
+---
+
+## <a id="p1169"></a>1169. Invalid Transactions
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/invalid-transactions/) · [Lời giải 4 ngôn ngữ](../../medium/1169-invalid-transactions/)
+
+### Bài toán hỏi gì
+
+Mỗi giao dịch là một chuỗi `tên,thời gian,số tiền,thành phố`. Một giao dịch bị coi là đáng ngờ nếu số tiền vượt 1000, hoặc cùng người đó có một giao dịch khác ở thành phố khác, cách nhau không quá 60 phút (trước hay sau đều tính). Trả về mọi giao dịch đáng ngờ, thứ tự tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so mọi cặp giao dịch, O(n²) với n tối đa 1000: khoảng một triệu phép so, thực ra vẫn chấp nhận được. Nhưng có thể làm gọn hơn.
+- **Quan sát:** quy tắc thứ hai chỉ so hai giao dịch **cùng tên**. Vậy hãy **nhóm theo tên** bằng bảng băm; chỉ so trong từng nhóm. Khi tên phân bố đều, số phép so giảm mạnh.
+- **Hai chi tiết dễ sai:**
+  - Một giao dịch bị đánh dấu bởi một cặp thì **cả hai** phía đều đáng ngờ; ta kiểm tra từ góc nhìn của từng giao dịch nên tự nhiên đánh dấu cả hai.
+  - Có thể có **chuỗi trùng nhau** hoàn toàn. Mỗi bản sao là một giao dịch riêng và phải xuất hiện trong kết quả. Vì vậy làm việc theo **chỉ số**, không dùng tập hợp chuỗi.
+- Nếu cần nhanh hơn nữa, có thể sắp xếp mỗi nhóm theo thời gian rồi dùng cửa sổ trượt 60 phút; nhưng với giới hạn của bài, so trong nhóm là đủ và dễ đúng.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi theo dấu phẩy, đổi chuỗi sang số.
+- Bảng băm ánh xạ khóa → danh sách (nhóm theo khóa), như [49. Group Anagrams](#p0049).
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho một giao dịch:
+
+```mermaid
+flowchart TD
+    T["Giao dịch t (tên, thời gian, tiền, thành phố)"] --> A{"tiền > 1000?"}
+    A -- "Có" --> BAD(["Đáng ngờ"])
+    A -- "Không" --> G["Xét các giao dịch cùng tên trong byName[tên]"]
+    G --> C{"có giao dịch khác thành phố<br/>và |Δ thời gian| ≤ 60?"}
+    C -- "Có" --> BAD
+    C -- "Không" --> OK(["Hợp lệ"])
+```
+
+Ví dụ với `["bob,100,5,paris", "bob,100,5,paris", "bob,130,7,rome", "ann,110,9,oslo"]`:
+
+```mermaid
+flowchart LR
+    N["byName:<br/>bob → 0, 1, 2<br/>ann → 3"] --> B0["0 (paris, 100) vs 2 (rome, 130)<br/>Δ = 30 → đáng ngờ"]
+    N --> B1["1: bản sao của 0<br/>cũng đáng ngờ"]
+    N --> B2["2 (rome) vs 0 (paris)<br/>→ đáng ngờ"]
+    N --> A3["3: ann chỉ có một giao dịch<br/>→ hợp lệ"]
+```
+
+Kết quả có hai lần chuỗi `"bob,100,5,paris"`: đó là lý do phải đánh dấu theo chỉ số.
+
+### Các bước giải
+
+1. Tách mỗi giao dịch thành bốn trường; thêm chỉ số vào `byName[tên]`.
+2. Với mỗi giao dịch `i`: nếu tiền > 1000 thì đánh dấu.
+3. Ngược lại, duyệt các chỉ số cùng tên; nếu có giao dịch khác thành phố với chênh lệch thời gian ≤ 60, đánh dấu.
+4. Trả về chuỗi gốc của mọi chỉ số bị đánh dấu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · g) với g là số giao dịch lớn nhất của một tên; xấu nhất O(n²) khi mọi giao dịch cùng tên.
+- **Bộ nhớ:** O(n) cho dữ liệu đã tách và các nhóm.
+
+### Sau bài này bạn nên biết
+
+- **Nhóm theo khóa** trước khi so cặp: chỉ những phần tử có cùng khóa mới cần so với nhau.
+- Đọc kỹ điều kiện "cách nhau không quá" là `≤`, và hai chiều thời gian đều tính (dùng giá trị tuyệt đối).
+- Có trùng lặp thì làm việc theo chỉ số, đừng gom vào tập hợp.
+- Khi giới hạn lớn hơn: sắp xếp nhóm theo thời gian và dùng cửa sổ trượt.
+
+### Bài nâng cao gợi ý
+
+- [49. Group Anagrams](#p0049): mẫu nhóm theo khóa bằng bảng băm.
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981): lưu theo khóa kèm mốc thời gian, tra cứu bằng tìm nhị phân.
+- [1604. Alert Using Same Key-Card Three or More Times in a One Hour Period](https://leetcode.com/problems/alert-using-same-key-card-three-or-more-times-in-a-one-hour-period/): nhóm theo tên, sắp xếp thời gian, xét cửa sổ một giờ.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
+- [692. Top K Frequent Words](#p0692) (Array, Hash Table, Sorting, String)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Sorting, String)
+- [792. Number of Matching Subsequences](#p0792) (Array, Hash Table, Sorting, String)
+
+---
+
+## <a id="p1189"></a>1189. Maximum Number of Balloons
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-balloons/) · [Lời giải 4 ngôn ngữ](../../easy/1189-maximum-number-of-balloons/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường. Mỗi ký tự chỉ được dùng một lần; hỏi ghép được tối đa bao nhiêu từ "balloon" hoàn chỉnh.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lặp lại việc "tìm và gạch bỏ" từng chữ của "balloon" trong chuỗi cho đến khi thiếu chữ. Mỗi lần ghép tốn O(n), tổng O(n²) và rườm rà.
+- **Câu hỏi mở khóa:** thứ tự các ký tự trong chuỗi có quan trọng không? **Không**: ta chỉ lấy ký tự ra để ghép, nên chỉ có **số lượng** mỗi chữ là đáng kể. Bài toán chuỗi biến thành bài toán đếm.
+- Từ "balloon" cần `b, a, n` mỗi chữ 1 lần, còn `l, o` mỗi chữ **2 lần**. Với chữ cần `k` lần mà chuỗi có `c` lần, chữ đó cho phép ghép `c / k` (chia lấy nguyên) từ.
+- Số từ ghép được bị giới hạn bởi chữ **khan hiếm nhất**: lấy `min` của các tỉ lệ đó. Đây là mẫu "nút cổ chai" (bottleneck), giống như số chiếc bánh nướng được bị giới hạn bởi nguyên liệu ít nhất.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất ký tự bằng mảng 26 phần tử hoặc bảng băm (xem [1. Two Sum](#p0001) cho bảng băm cơ bản).
+- Phép chia lấy phần nguyên.
+
+### Ý tưởng và sơ đồ
+
+Với chuỗi `"loonbalxballpoon"`:
+
+```mermaid
+flowchart LR
+    T["Đếm chuỗi<br/>b:2 a:2 l:4 o:4 n:2"] --> B["b: 2 / 1 = 2"]
+    T --> A["a: 2 / 1 = 2"]
+    T --> L["l: 4 / 2 = 2"]
+    T --> O["o: 4 / 2 = 2"]
+    T --> N["n: 2 / 1 = 2"]
+    B --> M(["min = 2"])
+    A --> M
+    L --> M
+    O --> M
+    N --> M
+```
+
+Nếu chuỗi có 3 chữ `l` thay vì 4, tỉ lệ của `l` là `3 / 2 = 1` và đáp án tụt xuống 1: một chữ `l` lẻ không ghép được gì.
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của từng chữ trong chuỗi.
+2. Với mỗi chữ của "balloon" và số lần cần `k`, tính `đếm / k`.
+3. Trả về giá trị nhỏ nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để đếm, phần còn lại là hằng số.
+- **Bộ nhớ:** O(1), tối đa 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ "lấy ra để dùng", thứ tự không quan trọng: hãy chuyển sang **đếm**.
+- Mẫu "nút cổ chai": số sản phẩm làm được = min qua mọi nguyên liệu của (số có / số cần).
+- Đừng quên chữ cần nhiều lần (`l`, `o`); chia sai ở đây là lỗi phổ biến nhất của bài.
+
+### Bài nâng cao gợi ý
+
+- [383. Ransom Note](#p0383): kiểm tra một chuỗi có ghép được từ các chữ của chuỗi khác không, cùng kỹ thuật đếm.
+- [1160. Find Words That Can Be Formed by Characters](#p1160): áp dụng cùng phép kiểm tra cho nhiều từ.
+- [49. Group Anagrams](#p0049): dùng bộ đếm (hoặc chuỗi đã sắp xếp) làm khóa để gom nhóm các từ đảo chữ.
+
+### Bài liên quan (cùng tag)
+
+- [299. Bulls and Cows](#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
+- [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)

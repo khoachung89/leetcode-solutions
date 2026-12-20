@@ -1285,11 +1285,11 @@ Cho hai mảng số nguyên. Tìm độ dài lớn nhất của một đoạn **
   - Nếu hai giá trị khác nhau, không đoạn chung nào kết thúc ở đây: `0`.
   - Nếu bằng nhau, đoạn đó là đoạn kết thúc ngay trước ở **cả hai** mảng, dài thêm 1: `dp[i-1][j-1] + 1`.
 - Đáp án là ô lớn nhất trong bảng. Đây là bài **xâu con chung dài nhất** (longest common substring) trên mảng.
-- So với LCS ([1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)): ở LCS, khi không khớp ta **mượn** giá trị từ ô trên hoặc trái, vì dãy con được phép bỏ qua phần tử. Ở đây đoạn phải liên tiếp nên không khớp là **về 0**. Một chữ "liên tiếp" làm thay đổi công thức.
+- So với LCS ([1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143)): ở LCS, khi không khớp ta **mượn** giá trị từ ô trên hoặc trái, vì dãy con được phép bỏ qua phần tử. Ở đây đoạn phải liên tiếp nên không khớp là **về 0**. Một chữ "liên tiếp" làm thay đổi công thức.
 
 ### Kiến thức cần có trước
 
-- Quy hoạch động trên hai dãy theo tiền tố ([72. Edit Distance](10-quy-hoach-dong.md#p0072), [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)).
+- Quy hoạch động trên hai dãy theo tiền tố ([72. Edit Distance](10-quy-hoach-dong.md#p0072), [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143)).
 - Kỹ thuật nén bảng 2D thành một hàng, duyệt ngược để không ghi đè ô cần đọc.
 
 ### Ý tưởng và sơ đồ
@@ -1338,7 +1338,7 @@ Nếu duyệt trái sang phải, `dp[j-1]` đã bị ghi giá trị của hàng 
 
 ### Bài nâng cao gợi ý
 
-- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): phiên bản dãy con, khác đúng một dòng công thức.
+- [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143): phiên bản dãy con, khác đúng một dòng công thức.
 - [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044): tìm kiếm nhị phân trên độ dài cộng băm cuộn, bắt buộc vì chuỗi rất dài.
 - [712. Minimum ASCII Delete Sum for Two Strings](10-quy-hoach-dong.md#p0712): một DP hai chuỗi khác với trọng số.
 - [72. Edit Distance](10-quy-hoach-dong.md#p0072): DP hai chuỗi kinh điển với ba thao tác.
@@ -1855,7 +1855,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [3191. Minimum Operations to Make Binary Array Elements Equal to One I](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/): trường hợp k = 3, cùng lập luận tham lam.
-- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): luyện mảng hiệu cho cập nhật đoạn.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): luyện mảng hiệu cho cập nhật đoạn.
 - [1529. Minimum Suffix Flips](https://leetcode.com/problems/minimum-suffix-flips/): đảo cả hậu tố, đếm số lần bit thay đổi, cùng tư duy "trạng thái đang bị đảo".
 
 ### Bài liên quan (cùng tag)
@@ -1941,7 +1941,7 @@ flowchart LR
 
 - [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485): bản không được đổi, khởi động cho mẫu này.
 - [424. Longest Repeating Character Replacement](#p0424): cửa sổ được phép thay tối đa k ký tự khác ký tự chiếm đa số.
-- [1493. Longest Subarray of 1's After Deleting One Element](https://leetcode.com/problems/longest-subarray-of-1-s-after-deleting-one-element/): cùng cửa sổ với k = 1 nhưng phải xoá đúng một phần tử.
+- [1493. Longest Subarray of 1's After Deleting One Element](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/): cùng cửa sổ với k = 1 nhưng phải xoá đúng một phần tử.
 - [3. Longest Substring Without Repeating Characters](#p0003): cửa sổ trượt với điều kiện không lặp ký tự.
 
 ### Bài liên quan (cùng tag)

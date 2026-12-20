@@ -1,6 +1,6 @@
 # Easy problems
 
-211 solved. Back to the [main index](../README.md).
+223 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -215,3 +215,15 @@
 | 1071 | [Greatest Common Divisor of Strings](1071-greatest-common-divisor-of-strings/solution.md) | Easy | Math, String, Euclidean Algorithm, Greatest Common Divisor | Concatenation test, then Euclid's gcd on the lengths |
 | 1078 | [Occurrences After Bigram](1078-occurrences-after-bigram/solution.md) | Easy | String | Split into words and slide a window of three |
 | 1089 | [Duplicate Zeros](1089-duplicate-zeros/solution.md) | Easy | Array, Two Pointers | Count the shift, then copy backwards in place |
+| 1103 | [Distribute Candies to People](1103-distribute-candies-to-people/solution.md) | Easy | Math, Simulation | Simulate the growing handouts round by round |
+| 1108 | [Defanging an IP Address](1108-defanging-an-ip-address/solution.md) | Easy | String | Build a new string, replacing each dot |
+| 1122 | [Relative Sort Array](1122-relative-sort-array/solution.md) | Easy | Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort | Counting sort guided by the order of arr2 |
+| 1128 | [Number of Equivalent Domino Pairs](1128-number-of-equivalent-domino-pairs/solution.md) | Easy | Array, Hash Table, Counting | Normalize each domino to a sorted key and count earlier equal keys |
+| 1137 | [N-th Tribonacci Number](1137-n-th-tribonacci-number/solution.md) | Easy | Math, Dynamic Programming, Memoization | Iterative DP with three rolling variables |
+| 1154 | [Day of the Year](1154-day-of-the-year/solution.md) | Easy | Math, String | Sum month lengths with the Gregorian leap-year rule |
+| 1160 | [Find Words That Can Be Formed by Characters](1160-find-words-that-can-be-formed-by-characters/solution.md) | Easy | Array, Hash Table, String, Counting | Letter count arrays |
+| 1175 | [Prime Arrangements](1175-prime-arrangements/solution.md) | Easy | Math, Primality Test, Sieve Theory, Prime Number Sieve | Sieve to count primes, then p! times (n - p)! modulo 1e9+7 |
+| 1184 | [Distance Between Bus Stops](1184-distance-between-bus-stops/solution.md) | Easy | Array | One direction's sum versus the total minus it |
+| 1185 | [Day of the Week](1185-day-of-the-week/solution.md) | Easy | Math | Count days from a known Friday (1971-01-01), modulo 7 |
+| 1189 | [Maximum Number of Balloons](1189-maximum-number-of-balloons/solution.md) | Easy | Hash Table, String, Counting | Letter counting, bottleneck letter |
+| 1200 | [Minimum Absolute Difference](1200-minimum-absolute-difference/solution.md) | Easy | Array, Sorting | Sort, then scan adjacent gaps |

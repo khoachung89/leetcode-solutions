@@ -101,6 +101,9 @@ flowchart TD
 | 1042 | [Flower Planting With No Adjacent](#p1042) | Trung bình | Greedy graph coloring |
 | 1061 | [Lexicographically Smallest Equivalent String](#p1061) | Trung bình | Union-find on 26 letters, rooted at the smallest letter |
 | 1091 | [Shortest Path in Binary Matrix](#p1091) | Trung bình | BFS over the 8-connected grid |
+| 1129 | [Shortest Path with Alternating Colors](#p1129) | Trung bình | BFS over (node, color of last edge) states |
+| 1162 | [As Far from Land as Possible](#p1162) | Trung bình | Multi-source BFS from all land cells |
+| 1192 | [Critical Connections in a Network](#p1192) | Khó | Tarjan's bridge finding (discovery time and low-link, iterative DFS) |
 
 ---
 
@@ -1569,7 +1572,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [994. Rotting Oranges](#p0994): BFS nhiều nguồn, đếm số lớp cần để lan hết lưới.
-- [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): cùng kỹ thuật, nhưng tìm ô xa đất liền nhất.
+- [1162. As Far from Land as Possible](#p1162): cùng kỹ thuật, nhưng tìm ô xa đất liền nhất.
 - [934. Shortest Bridge](#p0934): tìm một hòn đảo bằng DFS rồi BFS nhiều nguồn từ cả hòn đảo đó.
 - [200. Number of Islands](#p0200): luyện duyệt lưới bốn hướng ở dạng cơ bản.
 
@@ -1577,10 +1580,10 @@ flowchart TD
 
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [1162. As Far from Land as Possible](#p1162) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
 - [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
 
 ---
 
@@ -3633,10 +3636,10 @@ Thăm dò `acckzz` chia ba ứng viên còn lại thành ba nhóm một phần t
 
 - [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Game Theory, Math, Minimax)
 - [877. Stone Game](10-quy-hoach-dong.md#p0877) (Array, Game Theory, Math, Minimax)
+- [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Game Theory, Math, Minimax)
 - [292. Nim Game](05-toan-va-bit.md#p0292) (Game Theory, Math, Minimax)
 - [375. Guess Number Higher or Lower II](10-quy-hoach-dong.md#p0375) (Game Theory, Math, Minimax)
 - [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Array, Math, String)
-- [810. Chalkboard XOR Game](05-toan-va-bit.md#p0810) (Array, Game Theory, Math)
 
 ---
 
@@ -4400,7 +4403,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [924. Minimize Malware Spread](#p0924): phiên bản máy vẫn ở lại mạng, chỉ cần thành phần liên thông thường.
-- [1192. Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/): tìm cạnh mà xóa đi làm mất liên thông (cầu), bước tiếp theo khi nghĩ về "cửa ngõ".
+- [1192. Critical Connections in a Network](#p1192): tìm cạnh mà xóa đi làm mất liên thông (cầu), bước tiếp theo khi nghĩ về "cửa ngõ".
 - [547. Number of Provinces](#p0547): bài nền về thành phần liên thông trên ma trận kề.
 
 ### Bài liên quan (cùng tag)
@@ -4481,7 +4484,7 @@ flowchart LR
 
 - [994. Rotting Oranges](#p0994): BFS đa nguồn theo lớp, đếm số phút.
 - [542. 01 Matrix](#p0542): khoảng cách từ mỗi ô tới số 0 gần nhất, BFS đa nguồn từ mọi số 0.
-- [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): ngược lại, tìm ô nước xa đất nhất.
+- [1162. As Far from Land as Possible](#p1162): ngược lại, tìm ô nước xa đất nhất.
 - [827. Making A Large Island](#p0827): gán nhãn từng đảo rồi thử lấp một ô để nối nhiều đảo.
 
 ### Bài liên quan (cùng tag)
@@ -4919,7 +4922,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [542. 01 Matrix](#p0542): khoảng cách từ mỗi ô tới số 0 gần nhất, BFS đa nguồn kinh điển.
-- [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): BFS đa nguồn từ mọi ô đất, tìm ô nước xa nhất.
+- [1162. As Far from Land as Possible](#p1162): BFS đa nguồn từ mọi ô đất, tìm ô nước xa nhất.
 - [286. Walls and Gates](https://leetcode.com/problems/walls-and-gates/): cùng mẫu, nguồn là các cửa.
 - [934. Shortest Bridge](#p0934): BFS đa nguồn từ cả một hòn đảo.
 
@@ -5464,3 +5467,261 @@ flowchart TD
 - [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
 - [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
 - [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p1129"></a>1129. Shortest Path with Alternating Colors
+
+**Độ khó:** Trung bình · **Tag:** Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-with-alternating-colors/) · [Lời giải 4 ngôn ngữ](../../medium/1129-shortest-path-with-alternating-colors/)
+
+### Bài toán hỏi gì
+
+Một đồ thị có hướng với các đỉnh `0..n-1` có hai loại cạnh: đỏ và xanh (có thể có khuyên và cạnh song song). Với mỗi đỉnh, tìm độ dài đường đi ngắn nhất từ đỉnh 0 mà màu các cạnh **xen kẽ** nhau, hoặc `-1` nếu không tồn tại.
+
+### Cách nghĩ
+
+- **Thử BFS thường:** BFS trên đỉnh, đánh dấu mỗi đỉnh đã thăm một lần. Sai! Đến một đỉnh bằng cạnh đỏ và đến nó bằng cạnh xanh cho ra **các bước tiếp theo khác nhau**: lần trước chỉ đi tiếp được cạnh xanh, lần sau chỉ đi tiếp được cạnh đỏ. Nếu đánh dấu đỉnh ngay lần đầu, ta có thể chặn mất con đường duy nhất tới đỉnh khác.
+- **Câu hỏi mở khóa:** "điều gì quyết định tương lai của một bước đi?" Không chỉ đỉnh đang đứng mà còn **màu cạnh vừa đi**. Vậy hãy đưa màu đó vào trạng thái: `(đỉnh, màu cuối)`.
+- **Mở rộng đồ thị trạng thái:** có `2n` trạng thái; từ `(u, đỏ)` chỉ được đi cạnh xanh tới `(v, xanh)` và ngược lại. Mọi cạnh có độ dài 1, nên **BFS** trên đồ thị trạng thái cho khoảng cách ngắn nhất.
+- **Điểm xuất phát:** đỉnh 0 chưa đi cạnh nào, nên cạnh đầu tiên được chọn màu nào cũng được. Cách gọn nhất là cho cả `(0, đỏ)` và `(0, xanh)` vào hàng đợi từ đầu.
+- **Đáp án của một đỉnh** là khoảng cách của trạng thái đầu tiên (trong hai trạng thái của nó) được BFS chạm tới.
+
+### Kiến thức cần có trước
+
+- BFS và tính chất: lần đầu chạm tới một trạng thái là khoảng cách ngắn nhất (đồ thị không trọng số).
+- Danh sách kề cho đồ thị có hướng.
+- Kỹ thuật **mở rộng trạng thái** (state augmentation), như BFS trong lưới [1091. Shortest Path in Binary Matrix](#p1091) nhưng thêm một chiều thông tin.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 3`, cạnh đỏ `0 → 1`, cạnh xanh `1 → 2`. Đồ thị trạng thái mà BFS duyệt:
+
+```mermaid
+flowchart LR
+    R0["(0, đỏ)<br/>d=0"] -- "cần cạnh xanh từ 0" --> X1["không có cạnh nào"]
+    B0["(0, xanh)<br/>d=0"] -- "đỏ 0→1" --> R1["(1, đỏ)<br/>d=1"]
+    R1 -- "xanh 1→2" --> B2["(2, xanh)<br/>d=2"]
+```
+
+Kết quả `[0, 1, 2]`. Nếu cạnh `1 → 2` cũng là màu đỏ, từ `(1, đỏ)` không đi tiếp được và đỉnh 2 nhận `-1`.
+
+Vì sao phải giữ màu trong trạng thái: một đỉnh có thể cần được thăm hai lần.
+
+```mermaid
+flowchart TD
+    A["Đến đỉnh v bằng cạnh đỏ"] --> A2["Chỉ đi tiếp bằng cạnh xanh"]
+    B["Đến đỉnh v bằng cạnh xanh"] --> B2["Chỉ đi tiếp bằng cạnh đỏ"]
+    A2 --> C{"Đánh dấu theo đỉnh?"}
+    B2 --> C
+    C -- "Có" --> W(["Lần đến thứ hai bị bỏ:<br/>có thể mất đường đi"])
+    C -- "Theo (đỉnh, màu)" --> OK(["Giữ đủ cả hai khả năng"])
+```
+
+### Các bước giải
+
+1. Dựng hai danh sách kề: `adj[0]` cho cạnh đỏ, `adj[1]` cho cạnh xanh.
+2. Đánh dấu `(0, đỏ)` và `(0, xanh)` đã thăm, đưa cả hai vào hàng đợi với khoảng cách 0; `answer[0] = 0`, các đỉnh khác `-1`.
+3. Lấy `(u, last, d)` ra; màu tiếp theo là `nxt = 1 - last`. Với mỗi `v` trong `adj[nxt][u]` mà `(v, nxt)` chưa thăm: đánh dấu, gán `answer[v] = d + 1` nếu còn `-1`, rồi đưa vào hàng đợi.
+4. Khi hàng đợi rỗng, trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + r + b), mỗi trạng thái được mở rộng một lần và mỗi cạnh chỉ được xét từ một màu trạng thái.
+- **Bộ nhớ:** O(n + r + b) cho danh sách kề, bảng đã thăm và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Khi "được đi tiếp hay không" phụ thuộc vào **lịch sử gần nhất** (màu cạnh cuối, số lần phá tường còn lại, chìa khóa đang giữ...), hãy đưa thông tin đó vào trạng thái BFS.
+- Số trạng thái nhân lên theo kích thước thông tin thêm vào; ở đây chỉ gấp đôi nên vẫn rất rẻ.
+- Khuyên và cạnh song song không gây khó khăn vì đã có bảng đánh dấu theo trạng thái.
+
+### Bài nâng cao gợi ý
+
+- [1091. Shortest Path in Binary Matrix](#p1091): BFS cơ bản trên lưới để ôn lại nền tảng.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): trạng thái `(ô, số lần phá tường còn lại)`.
+- [864. Shortest Path to Get All Keys](#p0864): trạng thái `(ô, mặt nạ chìa khóa)`, mở rộng mạnh hơn.
+- [787. Cheapest Flights Within K Stops](#p0787): thêm số điểm dừng vào trạng thái, lần này có trọng số.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Breadth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Graph Theory)
+
+---
+
+## <a id="p1162"></a>1162. As Far from Land as Possible
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/as-far-from-land-as-possible/) · [Lời giải 4 ngôn ngữ](../../medium/1162-as-far-from-land-as-possible/)
+
+### Bài toán hỏi gì
+
+Cho lưới vuông gồm ô đất (1) và ô nước (0). Với mỗi ô nước, xét khoảng cách Manhattan đến ô đất gần nhất; hãy trả về giá trị lớn nhất của khoảng cách đó. Nếu lưới không có đất hoặc không có nước, trả `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô nước, chạy BFS (hoặc duyệt mọi ô đất) để tìm đất gần nhất. Có n² ô nước, mỗi lần tốn n², tổng O(n⁴): quá chậm khi n = 100.
+- **Đảo góc nhìn:** thay vì hỏi "từ ô nước này, đất gần nhất ở đâu?", hãy để **mọi ô đất cùng lan ra một lúc**, như nước loang từ nhiều nguồn. Mỗi ô nước bị chạm tới lần đầu đúng ở bước bằng khoảng cách đến đất gần nhất của nó.
+- Đó là **BFS đa nguồn**: cho tất cả ô đất vào hàng đợi với khoảng cách 0 ngay từ đầu. Vì BFS đi theo thứ tự khoảng cách không giảm, ô nước cuối cùng được chạm tới là ô xa đất nhất.
+- Vì sao bước BFS bằng khoảng cách Manhattan? Lưới không có vật cản, đi 4 hướng, nên đường ngắn nhất giữa hai ô đúng bằng `|dr| + |dc|`.
+- Thẻ DP cũng gợi ý một cách khác: hai lượt quét (trên-trái rồi dưới-phải) tính khoảng cách gần nhất; nhưng BFS đa nguồn trực quan hơn.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới 4 hướng, đánh dấu ô đã thăm.
+- Khoảng cách Manhattan.
+- BFS là thuật toán đường đi ngắn nhất khi mọi cạnh có trọng số 1.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới 3×3 chỉ có đất ở góc trên trái. Mỗi "sóng" gồm các ô có cùng khoảng cách đến đất:
+
+```mermaid
+flowchart LR
+    W0["Sóng 0:<br/>(0,0)"] --> W1["Sóng 1:<br/>(0,1), (1,0)"]
+    W1 --> W2["Sóng 2:<br/>(0,2), (1,1), (2,0)"]
+    W2 --> W3["Sóng 3:<br/>(1,2), (2,1)"]
+    W3 --> W4["Sóng 4:<br/>(2,2)"]
+    W4 --> R(["Ô cuối có khoảng cách 4 → trả 4"])
+```
+
+So sánh hai cách tư duy:
+
+```mermaid
+flowchart TD
+    Q{"Cần khoảng cách<br/>đến nguồn GẦN NHẤT<br/>cho nhiều ô?"} -- "BFS từ từng ô" --> S["n² lần BFS<br/>O(n⁴)"]
+    Q -- "BFS đa nguồn" --> F["Mọi nguồn vào hàng đợi cùng lúc<br/>một lần BFS, O(n²)"]
+```
+
+### Các bước giải
+
+1. Tạo mảng `dist` toàn `-1`; cho mọi ô đất vào hàng đợi với `dist = 0`.
+2. Nếu hàng đợi rỗng (không có đất) hoặc chứa đủ n² ô (không có nước), trả `-1`.
+3. Lấy ô ra theo thứ tự BFS; với mỗi ô kề chưa thăm, gán `dist` bằng `dist` hiện tại cộng 1, đưa vào hàng đợi, và ghi nhận làm đáp án.
+4. Khi hàng đợi rỗng, khoảng cách cuối cùng được gán là đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), mỗi ô vào hàng đợi đúng một lần.
+- **Bộ nhớ:** O(n²) cho `dist` và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **BFS đa nguồn**: khi cần "khoảng cách đến nguồn gần nhất" cho mọi ô, cho tất cả nguồn vào hàng đợi từ đầu.
+- Đảo chiều bài toán (từ đích lan ra thay vì từ từng ô đi tìm) thường giảm một bậc độ phức tạp.
+- Xử lý riêng hai trường hợp biên: không có nguồn, hoặc không có ô cần tính.
+- Đánh dấu đã thăm **ngay lúc đưa vào hàng đợi**, không đợi lúc lấy ra, để tránh một ô vào hàng đợi nhiều lần.
+
+### Bài nâng cao gợi ý
+
+- [994. Rotting Oranges](#p0994): BFS đa nguồn, đếm số phút đến khi lan hết.
+- [542. 01 Matrix](#p0542): cùng ý tưởng, nhưng trả về khoảng cách cho mọi ô.
+- [1765. Map of Highest Peak](https://leetcode.com/problems/map-of-highest-peak/): BFS đa nguồn từ ô nước để gán độ cao.
+- [934. Shortest Bridge](#p0934): tìm một đảo rồi BFS đa nguồn từ cả đảo sang đảo kia.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [542. 01 Matrix](#p0542) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
+
+---
+
+## <a id="p1192"></a>1192. Critical Connections in a Network
+
+**Độ khó:** Khó · **Tag:** Depth-First Search, Graph Theory, Biconnected Component, Bridge (Graph) · [Đề bài trên LeetCode](https://leetcode.com/problems/critical-connections-in-a-network/) · [Lời giải 4 ngôn ngữ](../../hard/1192-critical-connections-in-a-network/)
+
+### Bài toán hỏi gì
+
+Có `n` máy chủ nối với nhau thành một mạng vô hướng, liên thông. Một kết nối là "then chốt" nếu cắt nó đi thì có những máy không còn liên lạc được với nhau. Liệt kê mọi kết nối then chốt (thứ tự tùy ý). Trong lý thuyết đồ thị, đây chính là các **cầu (bridge)**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lần lượt bỏ từng cạnh rồi chạy BFS/DFS kiểm tra còn liên thông không: O(E · (V + E)). Với 10⁵ cạnh thì quá chậm.
+- **Câu hỏi mở khóa:** khi nào một cạnh **không** phải cầu? Khi nó nằm trên một **chu trình**: bỏ nó đi vẫn còn đường vòng. Vậy cầu là cạnh không thuộc chu trình nào. Làm sao phát hiện chu trình chỉ bằng **một** lượt DFS?
+- Chạy DFS, đánh số thứ tự thăm `disc[u]` (thời điểm phát hiện). Các cạnh DFS chia thành **cạnh cây** (đi xuống đỉnh mới) và **cạnh ngược** (nối tới một tổ tiên đã thăm). Mỗi cạnh ngược khép một chu trình.
+- Định nghĩa `low[u]`: thời điểm phát hiện **nhỏ nhất** mà cây con của `u` "với tới" được, khi đi xuống bằng cạnh cây và dùng tối đa **một** cạnh ngược (không đi ngược lại đúng cạnh vừa dùng để vào `u`).
+- **Điều kiện cầu:** cạnh cây `p → u` là cầu khi và chỉ khi `low[u] > disc[p]`. Nghĩa là: từ cây con của `u`, không có cách nào leo lên tới `p` hoặc cao hơn ngoài chính cạnh `p - u`. Cắt nó là cây con bị cô lập.
+- `low` được tính từ dưới lên: `low[u] = min(disc[u], disc[v] với mỗi cạnh ngược u - v, low[c] với mỗi con c)`. Đây là thuật toán **Tarjan** tìm cầu, chạy O(V + E).
+- **Chi tiết thực tế:** `n` tới 10⁵, một đồ thị dạng đường thẳng khiến đệ quy sâu 10⁵ tầng, dễ tràn ngăn xếp (Python mặc định giới hạn khoảng 1000). Lời giải trong repo viết DFS **bằng ngăn xếp tự quản**: mỗi khung lưu đỉnh, cạnh đã dùng để vào, và vị trí kế tiếp trong danh sách kề. Khi một khung bị lấy ra, ta "trả kết quả" `low[u]` cho đỉnh cha ngay trên ngăn xếp.
+- Bỏ qua cạnh cha theo **mã cạnh** thay vì theo đỉnh cha: an toàn cả khi đồ thị có cạnh song song (hai cạnh nối cùng hai đỉnh thì không cạnh nào là cầu).
+
+### Kiến thức cần có trước
+
+- DFS trên đồ thị vô hướng, danh sách kề: ví dụ [133. Clone Graph](#p0133) hoặc [200. Number of Islands](#p0200).
+- Khái niệm cạnh cây và cạnh ngược trong cây DFS.
+- Chuyển đệ quy thành vòng lặp với ngăn xếp tường minh (như duyệt cây không đệ quy ở [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094)).
+
+### Ý tưởng và sơ đồ
+
+Đồ thị mẫu: tam giác `0 - 1 - 2 - 0` và cạnh `1 - 3`. DFS từ 0 (đường liền là cạnh cây, đường chấm là cạnh ngược):
+
+```mermaid
+flowchart TD
+    N0["0<br/>disc=0, low=0"] --> N1["1<br/>disc=1, low=0"]
+    N1 --> N2["2<br/>disc=2, low=0"]
+    N2 -. "cạnh ngược tới 0" .-> N0
+    N1 --> N3["3<br/>disc=3, low=3"]
+```
+
+- Cạnh `1 → 2`: `low[2] = 0`, không lớn hơn `disc[1] = 1`, nên không phải cầu (2 leo được lên 0 qua cạnh ngược).
+- Cạnh `0 → 1`: `low[1] = 0`, không lớn hơn `disc[0] = 0`, không phải cầu.
+- Cạnh `1 → 3`: `low[3] = 3 > disc[1] = 1`: **cầu**. Đáp án `[[1, 3]]`.
+
+Xử lý mỗi bước trong DFS lặp:
+
+```mermaid
+flowchart TD
+    T["Khung đỉnh u trên đỉnh ngăn xếp"] --> Q{"u còn cạnh chưa xét?"}
+    Q -- "Có: cạnh e tới v" --> P{"e là cạnh vào u?"}
+    P -- "Có" --> T
+    P -- "Không" --> V{"v đã thăm?"}
+    V -- "Chưa" --> PUSH["disc[v] = low[v] = timer++<br/>đẩy khung v"] --> T
+    V -- "Rồi" --> BACK["low[u] = min(low[u], disc[v])"] --> T
+    Q -- "Hết" --> POP["Lấy khung u ra; cha là p"]
+    POP --> UPD["low[p] = min(low[p], low[u])"]
+    UPD --> B{"low[u] > disc[p]?"}
+    B -- "Có" --> BR["Ghi cầu [p, u]"]
+    B -- "Không" --> NX["Tiếp tục với khung p"]
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề lưu cặp `(đỉnh kề, mã cạnh)`.
+2. Với mỗi đỉnh chưa thăm, bắt đầu DFS: gán `disc = low = timer++`, đẩy khung `(đỉnh, -1, 0)`.
+3. Ở khung đỉnh `u`, xét cạnh kế tiếp `(v, e)`: bỏ qua nếu `e` là cạnh vào `u`; nếu `v` chưa thăm thì gán thời điểm và đẩy khung mới; nếu đã thăm thì `low[u] = min(low[u], disc[v])`.
+4. Khi `u` hết cạnh: lấy khung ra, cập nhật `low[p]` của cha, và ghi cầu `[p, u]` nếu `low[u] > disc[p]`.
+5. Trả về danh sách cầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(V + E), mỗi đỉnh vào và ra ngăn xếp một lần, mỗi cạnh được xét hai lần (mỗi đầu một lần).
+- **Bộ nhớ:** O(V + E) cho danh sách kề, các mảng `disc`, `low` và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Cầu là cạnh không nằm trên chu trình nào; DFS với `disc`/`low` phát hiện điều đó trong một lượt.
+- Cùng bộ `disc`/`low` tìm được **khớp (articulation point)**: đỉnh `p` (không phải gốc) là khớp khi có con `u` với `low[u] >= disc[p]`; gốc là khớp khi có từ hai con trong cây DFS trở lên. Chú ý `>=` cho khớp và `>` cho cầu.
+- Với đồ thị lớn, hãy viết DFS lặp hoặc tăng giới hạn đệ quy; đừng để lời giải đúng bị chết vì tràn ngăn xếp.
+- Bỏ qua cạnh cha theo mã cạnh để xử lý đúng cạnh song song.
+
+### Bài nâng cao gợi ý
+
+- [1568. Minimum Number of Days to Disconnect Island](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/): đáp án chỉ là 0, 1 hoặc 2; ô "khớp" (articulation point) cho biết khi nào là 1.
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/): cũng hỏi cạnh nào "then chốt", nhưng với cây khung nhỏ nhất.
+- [547. Number of Provinces](#p0547): nền tảng đếm thành phần liên thông bằng DFS hoặc Union-Find.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Depth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Depth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Depth-First Search, Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Depth-First Search, Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Depth-First Search, Graph Theory)
+- [332. Reconstruct Itinerary](#p0332) (Depth-First Search, Graph Theory)

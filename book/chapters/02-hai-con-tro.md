@@ -860,11 +860,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [455. Assign Cookies](#p0455) (Array, Quicksort, Sorting, Two Pointers)
+- [1122. Relative Sort Array](17-sap-xep-heap-chia-de-tri.md#p1122) (Array, Bubble Sort, Quicksort, Sorting)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Quicksort, Sorting)
-- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -1826,7 +1826,7 @@ flowchart TD
 
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): chính là câu hỏi mở rộng, nhiều chuỗi `s` trên một `t`.
 - [524. Longest Word in Dictionary through Deleting](#p0524): dùng hàm kiểm tra dãy con này cho cả một từ điển.
-- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): phiên bản tối ưu hóa, cần bảng quy hoạch động hai chiều.
+- [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143): phiên bản tối ưu hóa, cần bảng quy hoạch động hai chiều.
 - [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số cách `s` xuất hiện như dãy con của `t`, quy hoạch động thay cho tham lam.
 
 ### Bài liên quan (cùng tag)
@@ -1836,7 +1836,7 @@ flowchart TD
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [838. Push Dominoes](04-xu-ly-chuoi.md#p0838) (Dynamic Programming, String, Two Pointers)
 - [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Dynamic Programming, String, Two Pointers)
 
 ---
 
@@ -2169,7 +2169,7 @@ flowchart TD
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [838. Push Dominoes](04-xu-ly-chuoi.md#p0838) (Dynamic Programming, String, Two Pointers)
 - [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Dynamic Programming, String, Two Pointers)
 
 ---
 
@@ -2408,7 +2408,7 @@ Ví dụ `["aabbcc", "aabbcc", "cb"]`: hai chuỗi `"aabbcc"` loại nhau; `"cb"
 
 - [524. Longest Word in Dictionary through Deleting](#p0524): cùng phép kiểm tra dãy con, chọn từ tốt nhất theo hai tiêu chí.
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): kiểm tra rất nhiều từ với một chuỗi, cần tăng tốc bằng nhóm theo ký tự chờ.
-- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): dãy con chung dài nhất, DP hai chiều.
+- [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143): dãy con chung dài nhất, DP hai chiều.
 
 ### Bài liên quan (cùng tag)
 
@@ -3050,10 +3050,10 @@ flowchart TD
 
 - [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, String, Two Pointers)
 - [942. DI String Match](#p0942) (Greedy, String, Two Pointers)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [11. Container With Most Water](#p0011) (Greedy, Two Pointers)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 
 ---
 

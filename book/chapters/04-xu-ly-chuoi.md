@@ -97,6 +97,11 @@ flowchart TD
 | 1044 | [Longest Duplicate Substring](#p1044) | Khó | Binary search on length with a Rabin-Karp rolling hash |
 | 1071 | [Greatest Common Divisor of Strings](#p1071) | Dễ | Concatenation test, then Euclid's gcd on the lengths |
 | 1078 | [Occurrences After Bigram](#p1078) | Dễ | Split into words and slide a window of three |
+| 1108 | [Defanging an IP Address](#p1108) | Dễ | Build a new string, replacing each dot |
+| 1138 | [Alphabet Board Path](#p1138) | Trung bình | Grid coordinates with a safe move order |
+| 1147 | [Longest Chunked Palindrome Decomposition](#p1147) | Khó | Greedy: match the shortest equal prefix and suffix, then recurse inward |
+| 1156 | [Swap For Longest Repeated Character Substring](#p1156) | Trung bình | Group runs, then extend one run or join two runs split by one character |
+| 1163 | [Last Substring in Lexicographical Order](#p1163) | Khó | Two candidate starts with skip-ahead comparison |
 
 ---
 
@@ -181,7 +186,7 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [838. Push Dominoes](#p0838) (Dynamic Programming, String, Two Pointers)
 - [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Dynamic Programming, String, Two Pointers)
 
 ---
 
@@ -1014,7 +1019,7 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Z Algorithm)
-- [5. Longest Palindromic Substring](#p0005) (Manacher, String)
+- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Hash Function, Rolling Hash, String)
 
 ---
 
@@ -2081,7 +2086,7 @@ flowchart TD
 
 - [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522): cùng ý tưởng nhưng với nhiều chuỗi, cần kiểm tra dãy con thật sự.
 - [392. Is Subsequence](02-hai-con-tro.md#p0392): kiểm tra dãy con bằng hai con trỏ, công cụ cho bài II.
-- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): bài "dãy con chung" thật sự cần DP.
+- [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143): bài "dãy con chung" thật sự cần DP.
 
 ### Bài liên quan (cùng tag)
 
@@ -3031,7 +3036,7 @@ flowchart TD
 - [394. Decode String](07-ngan-xep.md#p0394) (Recursion, Stack, String)
 - [726. Number of Atoms](#p0726) (Hash Table, Stack, String)
 - [1096. Brace Expansion II](09-quay-lui.md#p1096) (Hash Table, Stack, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [1106. Parsing A Boolean Expression](07-ngan-xep.md#p1106) (Recursion, Stack, String)
 
 ---
 
@@ -3108,7 +3113,7 @@ flowchart LR
 - [179. Largest Number](11-tham-lam.md#p0179): ghép các mảnh để được số lớn nhất, cần bộ so sánh `x + y` với `y + x`.
 - [856. Score of Parentheses](#p0856): tính giá trị trên cấu trúc ngoặc lồng nhau bằng đệ quy hoặc ngăn xếp.
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): dùng số dư và ngăn xếp để tìm đoạn ngoặc hợp lệ dài nhất.
-- [1111. Maximum Nesting Depth of Two Valid Parentheses Strings](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/): chia một dãy ngoặc thành hai dãy hợp lệ dựa trên độ sâu.
+- [1111. Maximum Nesting Depth of Two Valid Parentheses Strings](07-ngan-xep.md#p1111): chia một dãy ngoặc thành hai dãy hợp lệ dựa trên độ sâu.
 
 ### Bài liên quan (cùng tag)
 
@@ -3608,7 +3613,7 @@ flowchart LR
 
 - [929. Unique Email Addresses](01-mang-va-bang-bam.md#p0929): chuẩn hóa email theo quy tắc rồi đếm.
 - [468. Validate IP Address](#p0468): phân tích trường hợp chuỗi phức tạp hơn nhiều.
-- [1108. Defanging an IP Address](https://leetcode.com/problems/defanging-an-ip-address/): biến đổi chuỗi theo khuôn, bản rất nhẹ.
+- [1108. Defanging an IP Address](#p1108): biến đổi chuỗi theo khuôn, bản rất nhẹ.
 
 ### Bài liên quan (cùng tag)
 
@@ -3787,7 +3792,7 @@ flowchart LR
 - [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Dynamic Programming, String, Two Pointers)
 
 ---
 
@@ -3961,7 +3966,7 @@ flowchart TD
 - [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Bracket Sequences, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921) (Bracket Sequences, Stack, String)
 - [1021. Remove Outermost Parentheses](07-ngan-xep.md#p1021) (Bracket Sequences, Stack, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
+- [1111. Maximum Nesting Depth of Two Valid Parentheses Strings](07-ngan-xep.md#p1111) (Bracket Sequences, Stack, String)
 
 ---
 
@@ -4123,7 +4128,7 @@ Ví dụ `k = 1`, `s = "cba"`: các phép xoay `cba`, `bac`, `acb`; nhỏ nhất
 ### Bài nâng cao gợi ý
 
 - [796. Rotate String](#p0796): kiểm tra một chuỗi có phải phép xoay của chuỗi kia không, mẹo `s + s`.
-- [1163. Last Substring in Lexicographical Order](https://leetcode.com/problems/last-substring-in-lexicographical-order/): so sánh hậu tố lớn nhất bằng hai con trỏ, gần với thuật toán xoay nhỏ nhất tuyến tính.
+- [1163. Last Substring in Lexicographical Order](#p1163): so sánh hậu tố lớn nhất bằng hai con trỏ, gần với thuật toán xoay nhỏ nhất tuyến tính.
 - [1625. Lexicographically Smallest String After Applying Operations](https://leetcode.com/problems/lexicographically-smallest-string-after-applying-operations/): lại phải mô tả tập trạng thái đạt được dưới hai loại thao tác.
 
 ### Bài liên quan (cùng tag)
@@ -4794,7 +4799,7 @@ flowchart TD
 - [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Binary Search, Hash Function, Rolling Hash, Sliding Window)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Sliding Window, String)
+- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Hash Function, Rolling Hash, String)
 
 ---
 
@@ -4938,3 +4943,433 @@ Kết quả là `["we", "rock"]`. Lưu ý từ `we` ở vị trí 2 vừa là **
 - [8. String to Integer (atoi)](#p0008) (String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p1108"></a>1108. Defanging an IP Address
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/defanging-an-ip-address/) · [Lời giải 4 ngôn ngữ](../../easy/1108-defanging-an-ip-address/)
+
+### Bài toán hỏi gì
+
+Cho một địa chỉ IPv4 dạng có dấu chấm, trả về chuỗi giống hệt nhưng mỗi dấu `.` được thay bằng `[.]`.
+
+### Cách nghĩ
+
+- Bài rất đơn giản, nhưng có một điểm đáng học: **chuỗi là bất biến** trong Python, JavaScript, TypeScript và C#. Không thể "sửa tại chỗ" một ký tự thành ba ký tự; ta phải **dựng chuỗi mới**.
+- **Cách dựng chuỗi kém:** nối từng mảnh bằng `s = s + ...` trong vòng lặp. Ở nhiều ngôn ngữ, mỗi phép nối tạo một chuỗi mới và sao chép toàn bộ, nên tổng chi phí có thể thành O(n²). Với chuỗi ngắn như địa chỉ IP thì không đáng kể, nhưng thói quen này gây hại ở bài lớn.
+- **Cách dựng chuỗi tốt:** gom các mảnh vào một danh sách (hoặc `StringBuilder` trong C#) rồi nối **một lần** ở cuối, O(n).
+- Thư viện chuẩn cũng có sẵn: `address.replace(".", "[.]")` (Python), `address.replaceAll(".", "[.]")` (JS/TS), `address.Replace(".", "[.]")` (C#). Trong thực tế dùng hàm có sẵn là hợp lý; lời giải viết vòng lặp để thấy rõ cơ chế.
+
+### Kiến thức cần có trước
+
+- Chuỗi bất biến và chi phí của phép nối chuỗi.
+- `StringBuilder` (C#) hoặc mẫu "gom vào mảng rồi `join`" (Python, JS).
+
+### Ý tưởng và sơ đồ
+
+Mỗi ký tự đi qua một quyết định đơn giản:
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự ch"] --> Q{"ch là '.'?"}
+    Q -- "Có" --> A["Thêm '[.]' vào danh sách"]
+    Q -- "Không" --> B["Thêm ch vào danh sách"]
+    A --> N["Ký tự tiếp theo"]
+    B --> N
+    N --> J(["Hết chuỗi: nối danh sách một lần"])
+```
+
+Ví dụ `1.1.1.1`:
+
+```mermaid
+flowchart LR
+    S["1 . 1 . 1 . 1"] --> P["1, [.], 1, [.], 1, [.], 1"]
+    P --> R(["1[.]1[.]1[.]1"])
+```
+
+### Các bước giải
+
+1. Tạo danh sách rỗng (hoặc `StringBuilder`).
+2. Duyệt từng ký tự: nếu là `.` thì thêm `[.]`, ngược lại thêm chính ký tự đó.
+3. Nối danh sách thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự xử lý một lần và nối một lần.
+- **Bộ nhớ:** O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Chuỗi bất biến: thay đổi độ dài nghĩa là dựng chuỗi mới.
+- Tránh nối chuỗi lặp đi lặp lại trong vòng lặp; dùng danh sách + `join` hoặc `StringBuilder`.
+- Biết các hàm thay thế có sẵn và để ý: một số hàm nhận **biểu thức chính quy**, trong đó dấu `.` khớp với mọi ký tự (ví dụ `replace` với regex trong JS phải viết `/\./g`).
+
+### Bài nâng cao gợi ý
+
+- [93. Restore IP Addresses](09-quay-lui.md#p0093): khôi phục mọi địa chỉ IP hợp lệ từ một chuỗi số, dùng quay lui.
+- [468. Validate IP Address](#p0468): kiểm tra một chuỗi là IPv4, IPv6 hay không hợp lệ; luyện tách chuỗi và xử lý trường hợp biên.
+- [929. Unique Email Addresses](01-mang-va-bang-bam.md#p0929): chuẩn hóa chuỗi theo quy tắc rồi đếm bằng tập hợp.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p1138"></a>1138. Alphabet Board Path
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/alphabet-board-path/) · [Lời giải 4 ngôn ngữ](../../medium/1138-alphabet-board-path/)
+
+### Bài toán hỏi gì
+
+Các chữ cái `a` đến `z` được xếp năm chữ một hàng, nên hàng cuối chỉ có mỗi `z`. Con trỏ bắt đầu ở `a`, có thể đi lên, xuống, trái, phải hoặc bấm `!` để gõ chữ đang đứng. Hãy tạo chuỗi thao tác ngắn nhất gõ ra một từ cho trước mà không bao giờ đi ra ngoài bảng; chuỗi ngắn nhất nào cũng được chấp nhận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chạy BFS trên bảng giữa mỗi cặp chữ liên tiếp để tìm đường ngắn nhất. Đúng nhưng thừa: bảng gần như là lưới chữ nhật đầy đủ.
+- **Quan sát:** chữ `ch` nằm ở hàng `(ch - 'a') / 5`, cột `(ch - 'a') % 5`. Trên lưới không vật cản, số bước ít nhất giữa hai ô là **khoảng cách Manhattan**, nên đáp án chỉ là một "cú nhảy thẳng" cho mỗi chữ cộng một `!`.
+- **Câu hỏi then chốt:** chỗ nào lưới không đầy đủ? Chỉ hàng cuối: ô `(5, 0)` là `z`, các ô `(5, 1..4)` không tồn tại. Đường đi chỉ hỏng nếu nó bước vào hàng 5 ở cột lớn hơn 0.
+- Hai tình huống nguy hiểm: **đi tới** `z` từ cột lớn (đi xuống trước sẽ rơi ra ngoài) và **rời khỏi** `z` sang cột lớn (đi phải trước sẽ rơi ra ngoài).
+- **Một thứ tự cố định giải quyết cả hai:** luôn đi **lên và trái trước**, **xuống và phải sau**. Đi lên hay trái chỉ làm toạ độ nhỏ đi nên không thể ra ngoài; khi bắt đầu đi xuống hàng 5 thì ta đã ở cột 0 rồi. Thứ tự đổi không làm đường dài thêm, nên vẫn là ngắn nhất.
+
+### Kiến thức cần có trước
+
+- Đổi chỉ số một chiều sang toạ độ lưới bằng phép chia nguyên và chia lấy dư.
+- Khoảng cách Manhattan trên lưới bốn hướng.
+- Lặp chuỗi ký tự (`"U" * k`, `repeat`, `StringBuilder.Append(c, k)`).
+
+### Ý tưởng và sơ đồ
+
+Mỗi chữ cái xử lý theo cùng một khuôn:
+
+```mermaid
+flowchart TD
+    S["Đang ở (r, c), chữ tiếp theo ở (nr, nc)"] --> U{"nr < r?"}
+    U -- "Có" --> UM["thêm 'U' × (r - nr)"]
+    U -- "Không" --> L
+    UM --> L{"nc < c?"}
+    L -- "Có" --> LM["thêm 'L' × (c - nc)"]
+    L -- "Không" --> D
+    LM --> D{"nr > r?"}
+    D -- "Có" --> DM["thêm 'D' × (nr - r)"]
+    D -- "Không" --> R
+    DM --> R{"nc > c?"}
+    R -- "Có" --> RM["thêm 'R' × (nc - c)"]
+    R -- "Không" --> P
+    RM --> P["thêm '!', cập nhật (r, c) = (nr, nc)"]
+```
+
+Vì sao thứ tự quan trọng: đi từ `e` ở `(0, 4)` tới `z` ở `(5, 0)`.
+
+```mermaid
+flowchart LR
+    E["e (0, 4)"] -- "sai: xuống trước" --> BAD["(5, 4): không tồn tại"]
+    E -- "đúng: trái 4 bước" --> A["a (0, 0)"]
+    A -- "xuống 5 bước" --> Z["z (5, 0)"]
+```
+
+Cả hai đường đều dài 9 bước, nhưng chỉ đường "trái trước, xuống sau" nằm trong bảng. Chiều ngược lại, từ `z` về `e`: "lên trước, phải sau".
+
+### Các bước giải
+
+1. Bắt đầu tại `(r, c) = (0, 0)`.
+2. Với mỗi chữ trong từ, tính `(nr, nc)`.
+3. Thêm các bước `U` nếu `nr < r`, rồi `L` nếu `nc < c`.
+4. Thêm các bước `D` nếu `nr > r`, rồi `R` nếu `nc > c`.
+5. Thêm `!` và gán `(r, c) = (nr, nc)`.
+6. Ghép tất cả thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chữ tốn tối đa 9 bước di chuyển cộng một `!`.
+- **Bộ nhớ:** O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi lưới gần như đầy đủ, đừng vội BFS: khoảng cách Manhattan đã cho đáp án, chỉ cần xử lý riêng **vùng khuyết**.
+- Mẹo **chọn thứ tự di chuyển an toàn** (giảm toạ độ trước, tăng sau) tránh được ô không tồn tại mà không cần thêm điều kiện đặc biệt cho `z`.
+- Trường hợp biên: chữ lặp lại (chỉ thêm `!`), từ bắt đầu bằng `a`, đi vào rồi ra khỏi `z` liên tiếp.
+- Bài có nhiều đáp án đúng; kiểm thử nên mô phỏng đường đi và so độ dài với tổng khoảng cách, không so với một chuỗi cố định.
+
+### Bài nâng cao gợi ý
+
+- [1320. Minimum Distance to Type a Word Using Two Fingers](https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/): cùng kiểu bảng chữ và khoảng cách Manhattan, nhưng hai ngón tay nên cần quy hoạch động.
+- [514. Freedom Trail](10-quy-hoach-dong.md#p0514): gõ chữ bằng vòng xoay, chọn vị trí tối ưu bằng quy hoạch động.
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874): mô phỏng di chuyển trên lưới có vật cản.
+- [657. Robot Return to Origin](#p0657): bài nhập môn về chuỗi lệnh U/D/L/R.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, String)
+
+---
+
+## <a id="p1147"></a>1147. Longest Chunked Palindrome Decomposition
+
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Dynamic Programming, Greedy, Rolling Hash, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [Lời giải 4 ngôn ngữ](../../hard/1147-longest-chunked-palindrome-decomposition/)
+
+### Bài toán hỏi gì
+
+Cắt một chuỗi thành nhiều mảnh nhất có thể sao cho dãy mảnh "đối xứng": mảnh đầu bằng mảnh cuối, mảnh thứ hai bằng mảnh áp chót, và cứ thế (mảnh ở giữa có thể đứng một mình). Trả về số mảnh lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quy hoạch động trên đoạn `[i, j)`: thử mọi độ dài cho cặp mảnh ngoài cùng rồi đệ quy vào trong. Có O(n) trạng thái (vì `i + j` luôn bằng `n`, đoạn còn lại luôn nằm giữa), mỗi trạng thái thử O(n) độ dài và so sánh O(n): O(n³). Chạy được nhưng nặng.
+- **Câu hỏi then chốt:** ở mỗi bước, có cần thử **mọi** độ dài không? Hay luôn chọn được cặp **ngắn nhất** khớp nhau?
+- **Lý do tham lam đúng:** giả sử phương án tốt nhất dùng cặp dài `P ... P`, trong khi tồn tại tiền tố ngắn hơn `p` bằng hậu tố cùng độ dài. Khi đó `p` vừa là tiền tố vừa là hậu tố của `P` (gọi là một **biên**, border, của `P`). Biên ngắn nhất của một chuỗi luôn không quá nửa độ dài chuỗi (nếu dài hơn, nó tự chồng lên mình và sinh ra một biên ngắn hơn). Vậy `P = p + giữa + p`, và ở mỗi đầu ta tách `P` thành ba mảnh `p`, `giữa`, `p` (hai mảnh `p`, `p` nếu `giữa` rỗng). Dãy mảnh vẫn đối xứng mà số mảnh chỉ tăng, nên chọn cặp ngắn nhất không bao giờ thiệt.
+- **Kết quả:** đi từ hai đầu vào trong, mỗi lần tìm độ dài nhỏ nhất `L` để tiền tố bằng hậu tố, cộng 2, thu hẹp. Không độ dài nào khớp thì phần giữa là một mảnh cuối. Với n ≤ 1000, so sánh trực tiếp cho O(n²) là đủ; băm cuộn (rolling hash) đưa mỗi lần so sánh về O(1).
+
+### Kiến thức cần có trước
+
+- Hai con trỏ đi từ hai đầu vào giữa, như [125. Valid Palindrome](02-hai-con-tro.md#p0125).
+- Khái niệm tiền tố, hậu tố và biên (border) của chuỗi; tiền đề cho KMP ở [28. Find the Index of the First Occurrence in a String](#p0028).
+- Tư duy tham lam và cách chứng minh "lựa chọn tham lam không làm hỏng phương án tối ưu".
+
+### Ý tưởng và sơ đồ
+
+Vết chạy trên `"ghiabcdefhelloadamhelloabcdefghi"`:
+
+```mermaid
+flowchart TD
+    S0["toàn chuỗi"] --> A["L = 3: 'ghi' = 'ghi'<br/>+2, còn 'abcdefhelloadamhelloabcdef'"]
+    A --> B["L = 6: 'abcdef' = 'abcdef'<br/>+2, còn 'helloadamhello'"]
+    B --> C["L = 5: 'hello' = 'hello'<br/>+2, còn 'adam'"]
+    C --> D["L = 1: 'a' vs 'm' khác<br/>L = 2: 'ad' vs 'am' khác<br/>2L vượt quá phần còn lại"]
+    D --> R(["'adam' là một mảnh: tổng 7"])
+```
+
+Vòng lặp tham lam ở mỗi bước:
+
+```mermaid
+flowchart TD
+    M["Phần giữa text[i:j]"] --> E{"i < j?"}
+    E -- "Không" --> DONE(["Trả số mảnh"])
+    E -- "Có" --> T["L = 1"]
+    T --> F{"2L ≤ j - i?"}
+    F -- "Không" --> ONE(["Cộng 1 cho phần giữa, dừng"])
+    F -- "Có" --> K{"text[i:i+L] = text[j-L:j]?"}
+    K -- "Có" --> P["Cộng 2, i += L, j -= L"] --> M
+    K -- "Không" --> INC["L += 1"] --> F
+```
+
+### Các bước giải
+
+1. Đặt `i = 0`, `j = n`, `count = 0`.
+2. Khi `i < j`: thử `L = 1, 2, ...` với `2L ≤ j - i`.
+3. Gặp `L` đầu tiên có `text[i:i+L] == text[j-L:j]`: `count += 2`, `i += L`, `j -= L`, quay lại bước 2.
+4. Không có `L` nào khớp: trả `count + 1`.
+5. Phần giữa rỗng: trả `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) trong trường hợp xấu, do so sánh chuỗi con trực tiếp; O(n) kỳ vọng với băm cuộn.
+- **Bộ nhớ:** O(n) cho các chuỗi con tạm (O(1) nếu so sánh tại chỗ như bản C#).
+
+### Sau bài này bạn nên biết
+
+- Bài gắn nhãn "Dynamic Programming" vẫn có thể có lời giải tham lam đẹp hơn; hãy luôn hỏi "lựa chọn nhỏ nhất có an toàn không?".
+- Cách chứng minh tham lam bằng **lập luận trao đổi**: biến một phương án tối ưu bất kỳ thành phương án bắt đầu bằng lựa chọn tham lam mà không tệ hơn.
+- Biên (border) của chuỗi là khái niệm trung tâm của KMP và hàm tiền tố; tính chất "biên ngắn nhất không quá nửa chuỗi" rất hữu ích.
+- Điều kiện `2L ≤ j - i` ngăn hai mảnh chồng nhau; quên nó sẽ đếm sai với chuỗi như `"aaa"`.
+
+### Bài nâng cao gợi ý
+
+- [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): tìm biên dài nhất của chuỗi bằng hàm tiền tố hoặc băm cuộn.
+- [214. Shortest Palindrome](#p0214): dùng tiền tố/hậu tố khớp nhau (KMP) để tìm tiền tố đối xứng dài nhất.
+- [1316. Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/): băm cuộn để so sánh hai nửa chuỗi con trong O(1).
+- [28. Find the Index of the First Occurrence in a String](#p0028): nền tảng so khớp chuỗi, nơi KMP xuất hiện lần đầu.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String, Two Pointers)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
+- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String)
+- [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
+- [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
+
+---
+
+## <a id="p1156"></a>1156. Swap For Longest Repeated Character Substring
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/swap-for-longest-repeated-character-substring/) · [Lời giải 4 ngôn ngữ](../../medium/1156-swap-for-longest-repeated-character-substring/)
+
+### Bài toán hỏi gì
+
+Được đổi chỗ hai ký tự của chuỗi nhiều nhất một lần. Trả về độ dài lớn nhất của một đoạn liên tiếp chỉ gồm một loại ký tự sau khi đổi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp vị trí để đổi (O(n²) cặp), mỗi lần đo đoạn dài nhất O(n): O(n³). Quá chậm với n tới 2·10⁴.
+- **Thu gọn chuỗi:** điều quan trọng không phải từng ký tự mà là các **khối liền nhau** (run) của cùng một ký tự. Ví dụ `"aaabaaa"` là `aaa | b | aaa`.
+- **Một lần đổi giúp được gì?** Chỉ hai kiểu:
+  1. **Nối dài một khối** thêm 1: mang một ký tự `c` từ chỗ khác đặt cạnh khối `c`. Được `len + 1`, nhưng chỉ khi còn ký tự `c` ở ngoài khối.
+  2. **Hàn hai khối** cách nhau đúng một ký tự khác (`ccc x ccc`): đổi `x` với một `c` ở chỗ khác, được `trái + phải + 1`. Nếu không còn `c` thứ ba, buộc phải lấy `c` từ chính một trong hai khối, chỉ được `trái + phải`.
+- **Mẹo gộp điều kiện:** cả hai trường hợp đều viết được là `min(ứng viên, tổng số c)`, vì ta không thể có đoạn `c` dài hơn số ký tự `c` hiện có. Một phép `min` xử lý gọn mọi trường hợp "không đủ ký tự để mượn".
+- Không đổi gì cũng đã được bao: `min(len + 1, tổng) ≥ len`.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm hoặc mảng 26 ô.
+- Nén chuỗi thành các khối (run-length encoding).
+- Tư duy cửa sổ trượt "cho phép một lỗi", như [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424).
+
+### Ý tưởng và sơ đồ
+
+Nén `"aaabaaa"` thành các khối và xét hai kiểu đổi:
+
+```mermaid
+flowchart LR
+    R1["a × 3"] --> R2["b × 1"] --> R3["a × 3"]
+    R2 -. "khối dài 1, hai bên cùng là 'a'" .-> J["Hàn: 3 + 3 + 1 = 7<br/>nhưng tổng 'a' = 6"]
+    J --> A(["min(7, 6) = 6"])
+```
+
+Với `"aaabaaaca"` có thêm một `a` ở cuối để mượn, nên hàn được trọn 3 + 3 + 1 = 7.
+
+Quyết định cho mỗi khối:
+
+```mermaid
+flowchart TD
+    K["Khối (c, len) ở vị trí i"] --> E["Ứng viên 1: min(len + 1, tổng[c])"]
+    K --> Q{"len = 1 và khối i-1, i+1<br/>cùng ký tự d?"}
+    Q -- "Có" --> J["Ứng viên 2:<br/>min(trái + phải + 1, tổng[d])"]
+    Q -- "Không" --> S["Bỏ qua"]
+    E --> B["Cập nhật đáp án"]
+    J --> B
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi ký tự.
+2. Nén chuỗi thành danh sách khối `(ký tự, độ dài)`.
+3. Với mỗi khối, cập nhật đáp án bằng `min(len + 1, tổng[ký tự])`.
+4. Với mỗi khối dài 1 mà hai khối hai bên cùng ký tự `d`, cập nhật bằng `min(trái + phải + 1, tổng[d])`.
+5. Trả đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt đếm, một lượt nén, một lượt duyệt khối.
+- **Bộ nhớ:** O(n) cho danh sách khối, O(1) cho bảng đếm 26 ô.
+
+### Sau bài này bạn nên biết
+
+- **Nén thành khối** thường biến bài chuỗi rối rắm thành vài trường hợp rõ ràng trên các khối.
+- Dùng `min(ứng viên, tổng số)` để xử lý gọn trường hợp "không có ký tự để mượn", thay vì nhiều nhánh `if`.
+- Cạm bẫy: chỉ hàn được hai khối khi khoảng cách giữa chúng **đúng một** ký tự; khoảng cách hai ký tự trở lên thì một lần đổi không đủ.
+- Cách khác là cửa sổ trượt cho mỗi ký tự với tối đa một ký tự lạ, rồi cũng chặn bằng tổng số ký tự đó.
+
+### Bài nâng cao gợi ý
+
+- [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424): thay tối đa `k` ký tự thay vì một lần đổi chỗ; cửa sổ trượt kinh điển.
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): cửa sổ trượt cho phép tối đa `k` số 0.
+- [2024. Maximize the Confusion of an Exam](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/): cùng mẫu cửa sổ với hai loại ký tự.
+- [1446. Consecutive Characters](https://leetcode.com/problems/consecutive-characters/): bài khởi động về đo khối ký tự liền nhau.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](03-cua-so-truot.md#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+- [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p1163"></a>1163. Last Substring in Lexicographical Order
+
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Lyndon Factorization · [Đề bài trên LeetCode](https://leetcode.com/problems/last-substring-in-lexicographical-order/) · [Lời giải 4 ngôn ngữ](../../hard/1163-last-substring-in-lexicographical-order/)
+
+### Bài toán hỏi gì
+
+Trong mọi chuỗi con của một chuỗi, hãy trả về chuỗi con đứng **cuối cùng** theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Quan sát đầu tiên:** đáp án luôn là một **hậu tố**. Nếu chuỗi con `s[i..j]` chưa chạm cuối chuỗi, kéo dài nó đến hết chuỗi chỉ làm nó lớn hơn (một chuỗi đứng sau tiền tố của nó trong từ điển). Vậy chỉ cần so sánh n hậu tố.
+- **Ngây thơ:** so từng hậu tố với hậu tố tốt nhất hiện tại. Mỗi lần so sánh tới O(n), tổng O(n²): với chuỗi như `"aaaa...a"` dài 4·10^5 thì quá chậm.
+- Cải tiến hiển nhiên: hậu tố tốt nhất phải bắt đầu bằng chữ cái lớn nhất. Nhưng khi chữ cái lớn nhất xuất hiện nhiều lần (`"zazbz..."`), vẫn phải so sánh nhiều ứng viên.
+- **Câu hỏi mở khóa:** khi so hai ứng viên `i` và `j` và thấy chúng giống nhau `k` ký tự rồi khác ở vị trí thứ `k`, ta học được gì *ngoài* việc ai thắng?
+  - Giả sử `s[i+k] < s[j+k]`, tức `j` thắng `i`. Xét bất kỳ điểm bắt đầu `i + t` với `0 ≤ t ≤ k`: nó có cùng phần còn lại như `j + t` cho tới vị trí khác biệt, rồi cũng thua ở đúng ký tự đó. Vậy **mọi điểm từ `i` đến `i + k` đều bị loại**, không chỉ riêng `i`.
+  - Ngược lại, mọi điểm từ `j` đến `j + k` đều bị loại.
+- Nhờ nhảy qua cả khối `k + 1` vị trí, tổng công việc là tuyến tính, giống tinh thần của KMP: không bao giờ so lại những gì đã biết.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi theo thứ tự từ điển.
+- Kỹ thuật hai con trỏ trên chuỗi.
+- (Không bắt buộc) ý tưởng "không so lại phần đã khớp" của KMP ([28. Find the Index of the First Occurrence in a String](#p0028)).
+
+### Ý tưởng và sơ đồ
+
+Ba biến: `i` (ứng viên tốt nhất), `j` (kẻ thách đấu), `k` (độ dài phần chung).
+
+```mermaid
+flowchart TD
+    S["i = 0, j = 1, k = 0"] --> L{"j + k < n?"}
+    L -- "Không" --> R(["trả s[i:]"])
+    L -- "Có" --> C{"so s[i+k] với s[j+k]"}
+    C -- "bằng" --> K["k += 1"] --> L
+    C -- "s[i+k] nhỏ hơn" --> A["loại i..i+k<br/>i = max(i+k+1, j)<br/>j = i+1, k = 0"] --> L
+    C -- "s[i+k] lớn hơn" --> B["loại j..j+k<br/>j = j+k+1, k = 0"] --> L
+```
+
+Lần theo `s = "cacacb"` (n = 6):
+
+```mermaid
+flowchart LR
+    P1["i=0, j=1<br/>'c' > 'a' → j = 2"] --> P2["i=0, j=2<br/>khớp 'cac' (k=3)<br/>s[3]='a' < s[5]='b'"]
+    P2 --> P3["loại 0..3<br/>i = max(4, 2) = 4, j = 5"]
+    P3 --> P4["i=4, j=5<br/>'c' > 'b' → j = 6"]
+    P4 --> P5(["j + k = 6 → trả 'cb'"])
+```
+
+Để ý bước P3: một lần so sánh thua đã loại cả bốn điểm bắt đầu 0, 1, 2, 3. Vì sao lấy `max(i+k+1, j)`? Nếu `j` nằm trong khối bị loại thì nhảy qua khối; nếu `j` nằm xa hơn (đã vượt qua) thì chính `j` là ứng viên tiếp theo tốt nhất.
+
+### Các bước giải
+
+1. Đặt `i = 0`, `j = 1`, `k = 0`.
+2. Khi `j + k < n`:
+   - Nếu `s[i+k] == s[j+k]`: tăng `k`.
+   - Nếu `s[i+k] < s[j+k]`: `i = max(i+k+1, j)`, `j = i+1`, `k = 0`.
+   - Ngược lại: `j = j+k+1`, `k = 0`.
+3. Trả về `s[i:]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n). Mỗi bước khớp làm tăng `k`, và lần nhảy sau đó đưa `i` hoặc `j` tiến ít nhất `k + 1`, nên tổng số bước bị chặn bởi khoảng 2n đến 3n.
+- **Bộ nhớ:** O(1) ngoài chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- "Chuỗi con lớn nhất theo từ điển" luôn là một **hậu tố**; thu gọn không gian tìm kiếm trước khi tối ưu.
+- Khi một phép so sánh thất bại sau `k` ký tự khớp, hãy hỏi: *thông tin này loại được những ứng viên nào khác?* Đây là gốc của các thuật toán tuyến tính trên chuỗi (KMP, Z-function, chuỗi xoay nhỏ nhất).
+- Thuật toán này là "anh em" của thuật toán tìm phép xoay nhỏ nhất (minimum rotation) và liên quan đến phân tích Lyndon.
+- Bẫy: quên `max(..., j)` khi cập nhật `i` có thể làm `i` lùi về vị trí đã bị loại.
+
+### Bài nâng cao gợi ý
+
+- [28. Find the Index of the First Occurrence in a String](#p0028): KMP, cùng tư tưởng không so lại phần đã khớp.
+- [899. Orderly Queue](#p0899): tìm chuỗi nhỏ nhất qua các phép xoay, liên quan trực tiếp đến kỹ thuật này.
+- [1754. Largest Merge Of Two Strings](https://leetcode.com/problems/largest-merge-of-two-strings/): quyết định tham lam dựa trên so sánh hậu tố.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](02-hai-con-tro.md#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](02-hai-con-tro.md#p0165) (String, Two Pointers)
+- [344. Reverse String](02-hai-con-tro.md#p0344) (String, Two Pointers)

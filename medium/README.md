@@ -1,6 +1,6 @@
 # Medium problems
 
-492 solved. Back to the [main index](../README.md).
+520 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -496,3 +496,31 @@
 | 1091 | [Shortest Path in Binary Matrix](1091-shortest-path-in-binary-matrix/solution.md) | Medium | Array, Breadth-First Search, Matrix | BFS over the 8-connected grid |
 | 1093 | [Statistics from a Large Sample](1093-statistics-from-a-large-sample/solution.md) | Medium | Array, Math, Probability and Statistics | Statistics straight from the frequency table, median by cumulative counts |
 | 1094 | [Car Pooling](1094-car-pooling/solution.md) | Medium | Array, Sorting, Heap (Priority Queue), Simulation, Prefix Sum | Difference array over positions, then a running prefix sum |
+| 1104 | [Path In Zigzag Labelled Binary Tree](1104-path-in-zigzag-labelled-binary-tree/solution.md) | Medium | Math, Tree, Binary Tree | Mirror the label inside its row, then halve to climb |
+| 1105 | [Filling Bookcase Shelves](1105-filling-bookcase-shelves/solution.md) | Medium | Array, Dynamic Programming | Prefix DP: try every group of books for the last shelf |
+| 1109 | [Corporate Flight Bookings](1109-corporate-flight-bookings/solution.md) | Medium | Array, Prefix Sum | Difference array, then a running prefix sum |
+| 1110 | [Delete Nodes And Return Forest](1110-delete-nodes-and-return-forest/solution.md) | Medium | Array, Hash Table, Tree, Depth-First Search, Binary Tree | DFS that detaches deleted nodes and collects new roots |
+| 1111 | [Maximum Nesting Depth of Two Valid Parentheses Strings](1111-maximum-nesting-depth-of-two-valid-parentheses-strings/solution.md) | Medium | String, Stack, Bracket Sequences | Split by parity of nesting level |
+| 1123 | [Lowest Common Ancestor of Deepest Leaves](1123-lowest-common-ancestor-of-deepest-leaves/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees | Post-order DFS returning (subtree height, LCA of its deepest leaves) |
+| 1124 | [Longest Well-Performing Interval](1124-longest-well-performing-interval/solution.md) | Medium | Array, Hash Table, Stack, Monotonic Stack, Prefix Sum | +1/-1 prefix sums with a map of first occurrences |
+| 1129 | [Shortest Path with Alternating Colors](1129-shortest-path-with-alternating-colors/solution.md) | Medium | Breadth-First Search, Graph Theory | BFS over (node, color of last edge) states |
+| 1130 | [Minimum Cost Tree From Leaf Values](1130-minimum-cost-tree-from-leaf-values/solution.md) | Medium | Array, Dynamic Programming, Stack, Greedy, Monotonic Stack, Cartesian Tree | Greedy: remove the smallest leaf first, with a decreasing monotonic stack |
+| 1131 | [Maximum of Absolute Value Expression](1131-maximum-of-absolute-value-expression/solution.md) | Medium | Array, Math | Expand absolute values into 4 sign cases, max minus min |
+| 1138 | [Alphabet Board Path](1138-alphabet-board-path/solution.md) | Medium | Hash Table, String | Grid coordinates with a safe move order |
+| 1139 | [Largest 1-Bordered Square](1139-largest-1-bordered-square/solution.md) | Medium | Array, Dynamic Programming, Matrix | Prefix runs of 1s (left and up) per cell |
+| 1140 | [Stone Game II](1140-stone-game-ii/solution.md) | Medium | Array, Math, Dynamic Programming, Minimax, Prefix Sum, Game Theory, Zero-Sum Game | Minimax DP over (start index, M) with suffix sums |
+| 1143 | [Longest Common Subsequence](1143-longest-common-subsequence/solution.md) | Medium | String, Dynamic Programming, Longest Common Subsequence | 2D prefix DP compressed to one row |
+| 1144 | [Decrease Elements To Make Array Zigzag](1144-decrease-elements-to-make-array-zigzag/solution.md) | Medium | Array, Greedy | Greedy: try both parities, lower each valley below its neighbours |
+| 1145 | [Binary Tree Coloring Game](1145-binary-tree-coloring-game/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Count the three regions around x and check if one holds a majority |
+| 1146 | [Snapshot Array](1146-snapshot-array/solution.md) | Medium | Array, Hash Table, Binary Search, Design, Persistent Data Structure | Per-index change history with binary search by snap id |
+| 1155 | [Number of Dice Rolls With Target Sum](1155-number-of-dice-rolls-with-target-sum/solution.md) | Medium | Dynamic Programming | DP over sums, one die at a time, with a sliding window sum |
+| 1156 | [Swap For Longest Repeated Character Substring](1156-swap-for-longest-repeated-character-substring/solution.md) | Medium | Hash Table, String, Sliding Window | Group runs, then extend one run or join two runs split by one character |
+| 1161 | [Maximum Level Sum of a Binary Tree](1161-maximum-level-sum-of-a-binary-tree/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS |
+| 1162 | [As Far from Land as Possible](1162-as-far-from-land-as-possible/solution.md) | Medium | Array, Dynamic Programming, Breadth-First Search, Matrix | Multi-source BFS from all land cells |
+| 1169 | [Invalid Transactions](1169-invalid-transactions/solution.md) | Medium | Array, Hash Table, String, Sorting | Group by name, pairwise check within each group |
+| 1170 | [Compare Strings by Frequency of the Smallest Character](1170-compare-strings-by-frequency-of-the-smallest-character/solution.md) | Medium | Array, Hash Table, String, Binary Search, Sorting | Bucket counts of f(word) with suffix sums |
+| 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](1171-remove-zero-sum-consecutive-nodes-from-linked-list/solution.md) | Medium | Hash Table, Linked List | Prefix sums with a last-occurrence map, two passes |
+| 1177 | [Can Make Palindrome from Substring](1177-can-make-palindrome-from-substring/solution.md) | Medium | Array, Hash Table, String, Bit Manipulation, Prefix Sum | Prefix XOR of letter-parity bitmasks |
+| 1186 | [Maximum Subarray Sum with One Deletion](1186-maximum-subarray-sum-with-one-deletion/solution.md) | Medium | Array, Dynamic Programming | Two-state Kadane DP (kept / one deleted) |
+| 1190 | [Reverse Substrings Between Each Pair of Parentheses](1190-reverse-substrings-between-each-pair-of-parentheses/solution.md) | Medium | String, Stack, Bracket Sequences | Stack-matched pairs, then a wormhole walk that flips direction |
+| 1191 | [K-Concatenation Maximum Sum](1191-k-concatenation-maximum-sum/solution.md) | Medium | Array, Dynamic Programming | Kadane on two copies plus (k - 2) times a positive total |

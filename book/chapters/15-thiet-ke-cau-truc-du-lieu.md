@@ -60,6 +60,8 @@ flowchart TD
 | 895 | [Maximum Frequency Stack](#p0895) | Khó | One stack per frequency level plus a count map |
 | 900 | [RLE Iterator](#p0900) | Trung bình | Pointer into the run-length pairs, consuming counts in place |
 | 933 | [Number of Recent Calls](#p0933) | Dễ | Queue as a sliding time window |
+| 1146 | [Snapshot Array](#p1146) | Trung bình | Per-index change history with binary search by snap id |
+| 1172 | [Dinner Plate Stacks](#p1172) | Khó | List of stacks plus a lazy min-heap of indexes with room |
 
 ---
 
@@ -940,7 +942,7 @@ flowchart TD
 - [460. LFU Cache](#p0460) (Design, Hash Table, Linked List)
 - [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
 - [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
-- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023) (Heap (Priority Queue), Linked List)
+- [1172. Dinner Plate Stacks](#p1172) (Design, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -1955,11 +1957,11 @@ stateDiagram-v2
 ### Bài liên quan (cùng tag)
 
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
+- [1172. Dinner Plate Stacks](#p1172) (Design, Hash Table, Stack)
 - [146. LRU Cache](#p0146) (Design, Hash Table)
 - [155. Min Stack](#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
 - [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
-- [225. Implement Stack using Queues](#p0225) (Design, Stack)
 
 ---
 
@@ -2117,3 +2119,182 @@ flowchart TD
 - [341. Flatten Nested List Iterator](#p0341) (Design, Queue)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design)
 - [622. Design Circular Queue](#p0622) (Design, Queue)
+
+---
+
+## <a id="p1146"></a>1146. Snapshot Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Persistent Data Structure · [Đề bài trên LeetCode](https://leetcode.com/problems/snapshot-array/) · [Lời giải 4 ngôn ngữ](../../medium/1146-snapshot-array/)
+
+### Bài toán hỏi gì
+
+Thiết kế một mảng ban đầu toàn số 0, hỗ trợ: ghi giá trị vào một vị trí, chụp ảnh nhanh (trả về mã ảnh tăng dần từ 0), và đọc giá trị của một vị trí **tại thời điểm** của một ảnh đã chụp.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần `snap` sao chép cả mảng. `get` khi đó là O(1), nhưng `snap` tốn O(length) thời gian và bộ nhớ; với độ dài và số lần chụp tới 5·10⁴ thì tổng có thể lên hàng tỉ ô nhớ.
+- **Quan sát:** giữa hai lần chụp, thường chỉ vài vị trí thay đổi. Sao chép những ô không đổi là lãng phí. Hãy **chỉ lưu thay đổi**.
+- **Đổi góc nhìn:** thay vì "mỗi ảnh là một mảng", hãy nghĩ "mỗi vị trí có một **lịch sử**": danh sách các cặp (mã ảnh lúc ghi, giá trị). Đây chính là ý tưởng của cấu trúc dữ liệu bền vững (persistent) ở mức đơn giản nhất.
+- **`get(i, s)` hỏi gì?** Giá trị của lần ghi cuối cùng **có mã ≤ s**. Các mã trong lịch sử tăng dần (vì ta chỉ nối vào cuối), nên đây là tìm kiếm nhị phân "phần tử cuối ≤ s", giống hệt [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981).
+- **Chi tiết nhỏ nhưng quan trọng:** nhiều lần `set` trong cùng một kỳ chụp chỉ cần giữ lần cuối, nên ghi đè lên mục cuối nếu nó cùng mã. Khởi tạo mỗi lịch sử bằng `(0, 0)` để trường hợp "chưa từng ghi" tự trả về 0 mà không cần xử lý riêng.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân dạng cận, như [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Thiết kế lớp có trạng thái, như [146. LRU Cache](#p0146).
+- Ý tưởng lưu phiên bản theo thời gian: [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981).
+
+### Ý tưởng và sơ đồ
+
+Lịch sử của từng vị trí sau chuỗi thao tác `set(1,4)`, `set(1,9)`, `snap()→0`, `set(1,3)`, `snap()→1`, `snap()→2`:
+
+```mermaid
+flowchart LR
+    I0["vị trí 0"] --> H0["(0, 0)"]
+    I1["vị trí 1"] --> H1["(0, 9)<br/>set(1,4) bị set(1,9) ghi đè"]
+    H1 --> H2["(1, 3)"]
+```
+
+Đọc `get(1, 2)`: tìm mục cuối có mã ≤ 2, đó là `(1, 3)`, trả 3. Đọc `get(1, 0)`: mục cuối có mã ≤ 0 là `(0, 9)`, trả 9.
+
+Luồng xử lý của `set`:
+
+```mermaid
+flowchart TD
+    S["set(i, v)"] --> Q{"mục cuối của i<br/>có mã = snapId hiện tại?"}
+    Q -- "Có" --> O["Ghi đè giá trị mục cuối"]
+    Q -- "Không" --> A["Nối thêm (snapId, v)"]
+```
+
+Và `get`:
+
+```mermaid
+flowchart TD
+    G["get(i, s)"] --> B["Tìm nhị phân trong lịch sử của i:<br/>mục cuối cùng có mã ≤ s"]
+    B --> R(["Trả giá trị của mục đó"])
+```
+
+Luôn tồn tại mục như vậy vì mục đầu tiên có mã 0.
+
+### Các bước giải
+
+1. Khởi tạo: mỗi vị trí có lịch sử `[(0, 0)]`; `snapId = 0`.
+2. `set(i, v)`: nếu mục cuối có mã bằng `snapId` thì ghi đè, ngược lại nối `(snapId, v)`.
+3. `snap()`: trả `snapId` rồi tăng nó lên 1.
+4. `get(i, s)`: tìm nhị phân mục cuối có mã ≤ `s`, trả giá trị.
+
+### Độ phức tạp
+
+- **Thời gian:** `set` và `snap` O(1); `get` O(log m), m là số thay đổi của vị trí đó.
+- **Bộ nhớ:** O(length + số lần `set`), không phụ thuộc số lần `snap`.
+
+### Sau bài này bạn nên biết
+
+- **Lưu thay đổi thay vì sao chép toàn bộ**: nền tảng của cấu trúc dữ liệu bền vững, hệ thống quản lý phiên bản, cơ sở dữ liệu nhiều phiên bản (MVCC).
+- "Giá trị tại thời điểm t" luôn quy về "mục cuối có thời gian ≤ t" trên một dãy tăng: tìm kiếm nhị phân.
+- Gộp các lần ghi trong cùng một kỳ giúp lịch sử gọn và mã trong lịch sử tăng **nghiêm ngặt**.
+- Lỗi hay gặp: quên rằng `snap` trả về mã **trước khi** tăng; hoặc so sánh `<` thay vì `≤` khi tìm kiếm nhị phân.
+
+### Bài nâng cao gợi ý
+
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981): cùng mẫu lịch sử + tìm kiếm nhị phân, nhưng với khóa chuỗi và mốc thời gian tùy ý.
+- [1157. Online Majority Element In Subarray](18-mang-cong-don-va-cay-fenwick.md#p1157): lưu danh sách vị trí của mỗi giá trị rồi tìm kiếm nhị phân để đếm trong một đoạn.
+- [146. LRU Cache](#p0146): một bài thiết kế kinh điển khác, kết hợp bảng băm với danh sách liên kết.
+
+### Bài liên quan (cùng tag)
+
+- [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Array, Binary Search, Design, Hash Table)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+
+---
+
+## <a id="p1172"></a>1172. Dinner Plate Stacks
+
+**Độ khó:** Khó · **Tag:** Hash Table, Stack, Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/dinner-plate-stacks/) · [Lời giải 4 ngôn ngữ](../../hard/1172-dinner-plate-stacks/)
+
+### Bài toán hỏi gì
+
+Thiết kế một dãy chồng đĩa (stack) xếp từ trái sang phải, mọi chồng có cùng sức chứa. Thao tác đẩy đặt đĩa lên **chồng trái nhất còn chỗ** (mở chồng mới bên phải nếu tất cả đã đầy); thao tác lấy thường lấy từ **chồng phải nhất còn đĩa**; thao tác lấy theo chỉ số lấy từ đúng chồng được chỉ định. Lấy không được thì trả về -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ danh sách các chồng; mỗi lần đẩy thì quét từ trái tìm chồng chưa đầy, mỗi lần lấy thì quét từ phải tìm chồng còn đĩa. Có tới 2·10^5 thao tác và số chồng cũng có thể lên tới cỡ đó, nên O(n) mỗi thao tác là quá chậm.
+- **Tách hai câu hỏi:** cấu trúc phải trả lời nhanh hai câu hỏi đối xứng nhưng bản chất khác nhau:
+  1. *Chồng phải nhất còn đĩa là chồng nào?*
+  2. *Chồng trái nhất còn chỗ là chồng nào?*
+- **Câu hỏi 2 khó hơn**, vì thao tác `popAtStack` có thể tạo ra chỗ trống **ở bất kỳ đâu** giữa dãy. Một con trỏ đơn không đủ; ta cần "tập các chỉ số còn chỗ, lấy ra được phần tử nhỏ nhất" → đó chính là **min-heap**.
+- **Câu hỏi 1 dễ hơn:** chỉ cần giữ bất biến "chồng cuối cùng của danh sách không bao giờ rỗng". Sau mỗi lần lấy, cắt bỏ các chồng rỗng ở đuôi. Khi đó chồng phải nhất còn đĩa luôn là chồng cuối.
+- **Mấu chốt thứ hai: xóa lười (lazy deletion).** Heap không hỗ trợ xóa phần tử ở giữa. Thay vì cố xóa chỉ số khi chồng đầy lên hoặc bị cắt khỏi đuôi, ta cứ để nó nằm đó. Khi cần dùng đỉnh heap, kiểm tra: chỉ số còn hợp lệ không (nằm trong danh sách) và chồng đó còn chỗ không? Nếu không thì bỏ đi và xem đỉnh tiếp theo.
+- Để xóa lười đúng, chỉ cần một **bất biến**: mọi chỉ số `i` trong danh sách mà chồng `i` chưa đầy đều có mặt trong heap ít nhất một lần. Một chồng chỉ "có chỗ" ở hai thời điểm: khi vừa được tạo, hoặc khi bị lấy đi một đĩa lúc đang đầy. Ta đẩy chỉ số vào heap đúng vào hai lúc đó.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và thiết kế lớp có nhiều thao tác, như [155. Min Stack](#p0155).
+- Hàng đợi ưu tiên (heap): đẩy, lấy nhỏ nhất O(log n).
+- Kỹ thuật xóa lười trong heap (bỏ qua phần tử "hết hạn" khi nó nổi lên đỉnh).
+
+### Ý tưởng và sơ đồ
+
+Sức chứa 2, đẩy `1..5`, rồi `popAtStack(0)`, rồi đẩy `20`, `21`:
+
+```mermaid
+flowchart TD
+    A["Đẩy 1..5<br/>chồng: [1,2] [3,4] [5]<br/>heap: {2}"] --> B["popAtStack(0) → 2<br/>chồng 0 đang đầy nên đẩy 0 vào heap<br/>chồng: [1] [3,4] [5]<br/>heap: {0, 2}"]
+    B --> C["Đẩy 20: đỉnh heap là 0, còn chỗ<br/>chồng: [1,20] [3,4] [5]"]
+    C --> D["Đẩy 21: đỉnh 0 đã đầy → bỏ<br/>đỉnh 2 còn chỗ<br/>chồng: [1,20] [3,4] [5,21]"]
+```
+
+Quyết định khi đẩy, với phần dọn đỉnh heap theo kiểu lười:
+
+```mermaid
+flowchart TD
+    P["push(val)"] --> T{"Heap rỗng?"}
+    T -- "Không" --> V{"Đỉnh i nằm ngoài danh sách<br/>hoặc chồng i đã đầy?"}
+    V -- "Có" --> DROP["Bỏ đỉnh heap"] --> T
+    V -- "Không" --> PUT(["Đặt val lên chồng i"])
+    T -- "Có" --> NEW["Mở chồng mới [val] ở cuối"]
+    NEW --> CAP{"Sức chứa > 1?"}
+    CAP -- "Có" --> PUSHI(["Đẩy chỉ số mới vào heap"])
+    CAP -- "Không" --> DONE(["Xong"])
+```
+
+Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các chỉ số của chồng bị cắt vẫn còn trong heap nhưng đã "hết hạn"; lần đẩy sau sẽ tự bỏ chúng nhờ phép kiểm tra `i >= số chồng`.
+
+### Các bước giải
+
+1. Trạng thái: `stacks` (danh sách các chồng, chồng cuối không rỗng), `free` (min-heap các chỉ số có thể còn chỗ), `cap`.
+2. `push(val)`: dọn đỉnh `free` khi nó vượt quá số chồng hoặc trỏ tới chồng đầy. Nếu còn đỉnh `i`, đặt `val` lên chồng `i`. Nếu không, thêm chồng mới `[val]` và (nếu `cap > 1`) đẩy chỉ số của nó vào `free`.
+3. `popAtStack(i)`: nếu `i` ngoài phạm vi hoặc chồng rỗng, trả về -1. Nếu chồng đang đầy, đẩy `i` vào `free`. Lấy giá trị ra, rồi cắt các chồng rỗng ở đuôi.
+4. `pop()`: nếu không còn chồng thì trả về -1, ngược lại gọi `popAtStack(chỉ số cuối)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) khấu hao mỗi thao tác: mỗi chỉ số được đẩy vào heap một lần cho mỗi lần "có chỗ" và bị bỏ ra nhiều nhất một lần; mỗi chồng bị cắt khỏi đuôi đều do một lần đẩy tạo ra.
+- **Bộ nhớ:** O(số đĩa đã đẩy) cho các chồng và heap.
+
+### Sau bài này bạn nên biết
+
+- **Xóa lười trong heap** là kỹ thuật cực kỳ hay dùng: thay vì cập nhật heap mỗi khi trạng thái đổi, kiểm tra tính hợp lệ khi phần tử nổi lên đỉnh. Điều kiện đúng là một **bất biến** rõ ràng ("mọi ứng viên hợp lệ đều có trong heap"), còn phần tử thừa hay trùng thì vô hại.
+- **Giữ bất biến ở đuôi** (chồng cuối không rỗng) biến câu hỏi "phải nhất còn đĩa" thành O(1) mà không cần cấu trúc thứ hai.
+- Bẫy hay gặp: quên đẩy chỉ số vào heap khi lấy từ một chồng **đang đầy**; quên trường hợp sức chứa bằng 1 (chồng mới đã đầy ngay); quên cắt chồng rỗng ở đuôi khiến `pop()` trả về -1 sai.
+- C# có sẵn `PriorityQueue`, Python có `heapq`; JavaScript/TypeScript phải tự viết heap nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [2336. Smallest Number in Infinite Set](https://leetcode.com/problems/smallest-number-in-infinite-set/): cùng ý "tập các chỗ trống, luôn lấy cái nhỏ nhất" bằng min-heap.
+- [895. Maximum Frequency Stack](#p0895): một thiết kế ngăn xếp khác, gom nhiều chồng theo tần suất.
+- [1381. Design a Stack With Increment Operation](https://leetcode.com/problems/design-a-stack-with-increment-operation/): luyện thiết kế ngăn xếp có thao tác đặc biệt với chi phí khấu hao thấp.
+- [155. Min Stack](#p0155): bài thiết kế ngăn xếp nền tảng, giữ thêm thông tin phụ cho mỗi tầng.
+
+### Bài liên quan (cùng tag)
+
+- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
+- [895. Maximum Frequency Stack](#p0895) (Design, Hash Table, Stack)
+- [146. LRU Cache](#p0146) (Design, Hash Table)
+- [155. Min Stack](#p0155) (Design, Stack)
+- [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)

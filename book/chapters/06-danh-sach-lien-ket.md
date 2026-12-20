@@ -68,6 +68,7 @@ flowchart TD
 | 707 | [Design Linked List](#p0707) | Trung bình | Singly linked list with a sentinel head and a size counter |
 | 725 | [Split Linked List in Parts](#p0725) | Trung bình | Count the length, then cut into sized parts |
 | 817 | [Linked List Components](#p0817) | Trung bình | Hash set plus counting where a run of wanted nodes ends |
+| 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](#p1171) | Trung bình | Prefix sums with a last-occurrence map, two passes |
 
 ---
 
@@ -2434,3 +2435,85 @@ flowchart TD
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
+
+---
+
+## <a id="p1171"></a>1171. Remove Zero Sum Consecutive Nodes from Linked List
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1171-remove-zero-sum-consecutive-nodes-from-linked-list/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách liên kết số nguyên, lặp lại việc cắt bỏ các đoạn nút liên tiếp có tổng bằng 0 cho tới khi không còn đoạn nào như vậy, rồi trả về đầu danh sách còn lại (có thể rỗng). Thứ tự cắt khác nhau có thể cho kết quả khác nhau; kết quả nào hợp lệ cũng được chấp nhận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút đầu, cộng dồn sang phải để tìm đoạn tổng 0, cắt đi rồi làm lại từ đầu. Mỗi lượt O(n²), có thể phải làm nhiều lượt.
+- **Đổi góc nhìn sang tổng tiền tố:** thêm một nút giả giá trị 0 ở đầu, gọi `P(x)` là tổng từ nút giả tới hết nút `x`. Đoạn từ sau `x` tới hết `y` có tổng 0 **khi và chỉ khi** `P(x) = P(y)`. Câu hỏi "có đoạn tổng 0 không" trở thành "có hai nút cùng tổng tiền tố không", một câu hỏi dành cho **bảng băm**.
+- **Câu hỏi then chốt:** nếu một tổng tiền tố xuất hiện ở nhiều nút, nên nhảy tới đâu? Nhảy tới **lần xuất hiện cuối cùng**: toàn bộ khúc giữa lần đầu và lần cuối có tổng 0, bỏ một lần là xong, kể cả các đoạn 0 lồng bên trong.
+- Vậy cần hai lượt: lượt 1 ghi lại nút **cuối** cho mỗi tổng tiền tố, lượt 2 đi từ nút giả và nối thẳng mỗi nút tới sau nút cuối có cùng tổng.
+- Sau khi nhảy, các nút còn lại có tổng tiền tố đôi một khác nhau (phần bị bỏ có tổng 0 nên tổng tiền tố của nút giữ lại không đổi), nên không còn đoạn tổng 0 nào.
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết và kỹ thuật nút giả (dummy) ở đầu ([2. Add Two Numbers](#p0002), [203. Remove Linked List Elements](#p0203)).
+- Tổng tiền tố: tổng một đoạn bằng hiệu hai tổng tiền tố.
+- Bảng băm ánh xạ giá trị → đối tượng ([1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+
+### Ý tưởng và sơ đồ
+
+Với `[1, 2, -3, 3, 1]` (thêm nút giả `D` giá trị 0):
+
+```mermaid
+flowchart LR
+    D["D<br/>P = 0"] --> A["1<br/>P = 1"] --> B["2<br/>P = 3"] --> C["-3<br/>P = 0"] --> E["3<br/>P = 3"] --> F["1<br/>P = 4"]
+```
+
+Lượt 1 ghi nút cuối cho mỗi tổng: `0 → -3`, `1 → 1`, `3 → 3` (nút giá trị 3), `4 → 1` (nút cuối). Lượt 2:
+
+```mermaid
+flowchart TD
+    S["Ở D, tổng 0"] --> J1["last[0] là nút -3<br/>D.next = nút 3"]
+    J1 --> S2["Ở nút 3, tổng 3"]
+    S2 --> J2["last[3] là chính nút 3<br/>next giữ nguyên"]
+    J2 --> S3["Ở nút 1, tổng 4"]
+    S3 --> J3["last[4] là chính nó<br/>next = null"]
+    J3 --> R(["Kết quả [3, 1]"])
+```
+
+Đoạn `1, 2, -3` (tổng 0) bị bỏ chỉ bằng một phép gán. Nếu cắt theo cách khác, bỏ đoạn `-3, 3`, ta được `[1, 2, 1]`, cũng là một đáp án hợp lệ.
+
+### Các bước giải
+
+1. Tạo nút giả `dummy` giá trị 0, trỏ tới `head`.
+2. Lượt 1: đi từ `dummy`, cộng dồn `sum`, gán `last[sum] = node` (lần sau ghi đè lần trước).
+3. Lượt 2: đi lại từ `dummy` với `sum` mới; tại mỗi nút, cộng `sum` rồi gán `node.next = last[sum].next`, sau đó sang `node.next`.
+4. Trả về `dummy.next`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): hai lượt duyệt, mỗi thao tác bảng băm O(1) trung bình.
+- **Bộ nhớ:** O(n) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- **"Hai tổng tiền tố bằng nhau ⇔ đoạn giữa có tổng 0"** là mẫu nền tảng cho rất nhiều bài về đoạn con.
+- Ghi **lần xuất hiện cuối** (thay vì đầu) để một phép nhảy xoá được cả khối lớn nhất, gồm các đoạn 0 lồng nhau.
+- Nút giả giá trị 0 vừa giúp xoá được cả các nút đầu danh sách, vừa đóng vai tổng tiền tố rỗng.
+- Kết quả không duy nhất; khi kiểm thử phải kiểm tra tính chất: là dãy con thu được bằng cách bỏ các khoảng có tổng 0, và không còn đoạn tổng 0 nào.
+
+### Bài nâng cao gợi ý
+
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): đếm đoạn con có tổng k bằng tổng tiền tố và bảng băm.
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): đổi 0 thành -1 rồi tìm đoạn dài nhất có tổng 0, cùng mẫu tiền tố bằng nhau.
+- [974. Subarray Sums Divisible by K](18-mang-cong-don-va-cay-fenwick.md#p0974): so tổng tiền tố theo số dư thay vì bằng nhau.
+- [82. Remove Duplicates from Sorted List II](#p0082): xoá nút trên danh sách liên kết với nút giả ở đầu.
+
+### Bài liên quan (cùng tag)
+
+- [138. Copy List with Random Pointer](#p0138) (Hash Table, Linked List)
+- [141. Linked List Cycle](#p0141) (Hash Table, Linked List)
+- [142. Linked List Cycle II](#p0142) (Hash Table, Linked List)
+- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Hash Table, Linked List)
+- [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List)
+- [355. Design Twitter](15-thiet-ke-cau-truc-du-lieu.md#p0355) (Hash Table, Linked List)

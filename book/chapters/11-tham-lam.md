@@ -73,6 +73,7 @@ flowchart TD
 | 1029 | [Two City Scheduling](#p1029) | Trung bình | Greedy: sort by cost difference |
 | 1053 | [Previous Permutation With One Swap](#p1053) | Trung bình | Greedy: rightmost descent, swap with the leftmost copy of the largest smaller value |
 | 1054 | [Distant Barcodes](#p1054) | Trung bình | Fill even then odd slots by frequency |
+| 1144 | [Decrease Elements To Make Array Zigzag](#p1144) | Trung bình | Greedy: try both parities, lower each valley below its neighbours |
 
 ---
 
@@ -671,7 +672,7 @@ flowchart LR
 - [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768) (Array, Greedy, Monotonic Stack, Stack)
 - [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769) (Array, Greedy, Monotonic Stack, Stack)
 - [962. Maximum Width Ramp](07-ngan-xep.md#p0962) (Array, Monotonic Stack, Stack, Two Pointers)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy, Two Pointers)
+- [1130. Minimum Cost Tree From Leaf Values](07-ngan-xep.md#p1130) (Array, Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -3234,3 +3235,83 @@ Trường hợp có hai giá trị cùng tần suất lớn nhất (ví dụ `[1
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [767. Reorganize String](#p0767) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Counting, Greedy, Hash Table, Sorting)
+
+---
+
+## <a id="p1144"></a>1144. Decrease Elements To Make Array Zigzag
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/decrease-elements-to-make-array-zigzag/) · [Lời giải 4 ngôn ngữ](../../medium/1144-decrease-elements-to-make-array-zigzag/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác giảm một phần tử đi 1. Tìm số thao tác ít nhất để mảng trở thành **zigzag**: các phần tử luân phiên lên xuống nghiêm ngặt, có thể bắt đầu bằng "lên" hoặc bắt đầu bằng "xuống".
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử các cách giảm từng phần tử rồi kiểm tra. Không gian tìm kiếm quá lớn.
+- **Quan sát 1:** zigzag chỉ có **hai hình dạng**: hoặc mọi chỉ số chẵn là "đáy" (nhỏ hơn hai bên), hoặc mọi chỉ số lẻ là đáy. Tính chi phí cho từng hình rồi lấy nhỏ hơn.
+- **Quan sát 2 (tham lam):** khi đã cố định hình dạng, có nên giảm một "đỉnh" không? Không bao giờ. Giảm đỉnh chỉ khiến các đáy bên cạnh phải xuống thấp hơn nữa, không giúp gì. Vậy **chỉ giảm các đáy**.
+- **Quan sát 3:** khi đỉnh giữ nguyên, mỗi đáy chỉ cần thấp hơn hai láng giềng của nó, tức là xuống tới `min(láng giềng) - 1`. Các đáy không ảnh hưởng nhau (láng giềng của chúng đều là đỉnh), nên chi phí cộng dồn độc lập: `max(0, nums[i] - min(trái, phải) + 1)`.
+- Ba quan sát biến bài thành một lượt quét O(n), không cần quy hoạch động.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng với xử lý biên (phần tử đầu và cuối chỉ có một láng giềng).
+- Lập luận tham lam: chứng minh một loại thao tác "không bao giờ có lợi" để loại bỏ nó.
+
+### Ý tưởng và sơ đồ
+
+Chia bài thành hai trường hợp theo tính chẵn lẻ của đáy:
+
+```mermaid
+flowchart TD
+    S["nums"] --> E["Hình 1: chỉ số chẵn là đáy<br/>cost[0]"]
+    S --> O["Hình 2: chỉ số lẻ là đáy<br/>cost[1]"]
+    E --> V["Với mỗi đáy i:<br/>cần = nums[i] - min(trái, phải) + 1<br/>cộng max(0, cần)"]
+    O --> V
+    V --> R(["Đáp án = min(cost[0], cost[1])"])
+```
+
+Ví dụ `nums = [9, 6, 1, 6, 2]`:
+
+```mermaid
+flowchart LR
+    A["Đáy chẵn<br/>i=0: 9 - 6 + 1 = 4<br/>i=2: 1 - 6 + 1 = -4 → 0<br/>i=4: 2 - 6 + 1 = -3 → 0<br/>cost[0] = 4"] --> R(["min(4, 12) = 4"])
+    B["Đáy lẻ<br/>i=1: 6 - 1 + 1 = 6<br/>i=3: 6 - 1 + 1 = 6<br/>cost[1] = 12"] --> R
+```
+
+Hình 1 chỉ cần hạ `9` xuống `5` (4 thao tác) để `[5, 6, 1, 6, 2]` thành zigzag. Hình 2 đắt hơn nhiều vì cả hai số `6` đều phải xuống dưới `1`.
+
+### Các bước giải
+
+1. Khởi tạo `cost = [0, 0]`.
+2. Với mỗi chỉ số `i`, lấy `trái = nums[i-1]` (hoặc vô cực nếu `i = 0`), `phải = nums[i+1]` (hoặc vô cực nếu ở cuối).
+3. Tính `cần = nums[i] - min(trái, phải) + 1`; nếu `cần > 0` thì cộng vào `cost[i % 2]`.
+4. Trả về `min(cost[0], cost[1])`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt quét.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án có **ít hình dạng khả dĩ**, liệt kê từng hình rồi lấy tốt nhất thường đơn giản hơn tìm một công thức chung.
+- Lập luận "thao tác này không bao giờ có lợi" (không giảm đỉnh) là bước rút gọn tham lam quan trọng.
+- Biên mảng: dùng vô cực cho láng giềng không tồn tại để khỏi viết nhánh riêng.
+- Điều kiện **nghiêm ngặt** (nhỏ hơn hẳn) là lý do có `+ 1`.
+
+### Bài nâng cao gợi ý
+
+- [376. Wiggle Subsequence](#p0376): chọn dãy con dài nhất có dạng lên xuống luân phiên.
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324): sắp xếp lại cả mảng thành dạng zigzag nghiêm ngặt.
+- [135. Candy](#p0135): tham lam với điều kiện so sánh hai láng giềng, xử lý bằng hai lượt quét.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)

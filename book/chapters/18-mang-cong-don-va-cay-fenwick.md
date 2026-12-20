@@ -55,6 +55,9 @@ flowchart TD
 | 974 | [Subarray Sums Divisible by K](#p0974) | Trung bình | Prefix sums counted by remainder mod k |
 | 1074 | [Number of Submatrices That Sum to Target](#p1074) | Khó | Fix a row band, then count 1D subarray sums with prefix sums and a hash map |
 | 1094 | [Car Pooling](#p1094) | Trung bình | Difference array over positions, then a running prefix sum |
+| 1109 | [Corporate Flight Bookings](#p1109) | Trung bình | Difference array, then a running prefix sum |
+| 1124 | [Longest Well-Performing Interval](#p1124) | Trung bình | +1/-1 prefix sums with a map of first occurrences |
+| 1157 | [Online Majority Element In Subarray](#p1157) | Khó | Segment tree of Boyer-Moore votes + binary search on positions |
 
 ---
 
@@ -285,12 +288,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1157. Online Majority Element In Subarray](#p1157) (Array, Binary Indexed Tree, Design, Segment Tree, Sqrt Decomposition)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
-- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673) (Array, Binary Indexed Tree, Segment Tree)
 
 ---
 
@@ -616,7 +619,7 @@ flowchart TD
 
 - [560. Subarray Sum Equals K](#p0560): đếm số đoạn có tổng k bằng tổng tiền tố và bảng đếm.
 - [523. Continuous Subarray Sum](#p0523): cùng mẫu vị trí sớm nhất, áp dụng trên phần dư.
-- [1124. Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/): cũng đổi thành +1/-1, nhưng cần tổng dương thay vì bằng 0.
+- [1124. Longest Well-Performing Interval](#p1124): cũng đổi thành +1/-1, nhưng cần tổng dương thay vì bằng 0.
 
 ### Bài liên quan (cùng tag)
 
@@ -625,7 +628,7 @@ flowchart TD
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
 - [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [1124. Longest Well-Performing Interval](#p1124) (Array, Hash Table, Prefix Sum)
 
 ---
 
@@ -706,7 +709,7 @@ flowchart TD
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
 - [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [1124. Longest Well-Performing Interval](#p1124) (Array, Hash Table, Prefix Sum)
 
 ---
 
@@ -1022,7 +1025,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1094. Car Pooling](#p1094): mảng hiệu trên trục thời gian để kiểm tra sức chứa.
-- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): cộng giá trị trên nhiều đoạn, bài mảng hiệu kinh điển.
+- [1109. Corporate Flight Bookings](#p1109): cộng giá trị trên nhiều đoạn, bài mảng hiệu kinh điển.
 - [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu kết hợp phép dịch vòng chữ cái.
 - [1674. Minimum Moves to Make Array Complementary](https://leetcode.com/problems/minimum-moves-to-make-array-complementary/): mảng hiệu trên miền đáp án, cùng tư duy "mỗi phần tử đóng góp cho một đoạn".
 
@@ -1102,17 +1105,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mỗi lần dịch phủ một đoạn bất kỳ và có thể dịch lùi, cần mảng hiệu.
-- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): cộng giá trị lên nhiều đoạn, cùng kỹ thuật mảng hiệu.
+- [1109. Corporate Flight Bookings](#p1109): cộng giá trị lên nhiều đoạn, cùng kỹ thuật mảng hiệu.
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): kết hợp tích tiền tố và tích hậu tố.
 
 ### Bài liên quan (cùng tag)
 
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
 
 ---
 
@@ -1364,7 +1367,7 @@ Lớp dư 4 có 4 tiền tố, cho C(4, 2) = 6 cặp; lớp dư 0 có 2 tiền t
 - [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [1124. Longest Well-Performing Interval](#p1124) (Array, Hash Table, Prefix Sum)
 
 ---
 
@@ -1514,7 +1517,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): đúng kỹ thuật mảng hiệu, trả về cả mảng tải.
+- [1109. Corporate Flight Bookings](#p1109): đúng kỹ thuật mảng hiệu, trả về cả mảng tải.
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp khoảng, nền tảng của tư duy quét theo đầu mút.
 - [732. My Calendar III](#p0732): đếm độ chồng lấn lớn nhất khi các khoảng đến dần.
 
@@ -1526,3 +1529,262 @@ flowchart TD
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
 - [502. IPO](11-tham-lam.md#p0502) (Array, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p1109"></a>1109. Corporate Flight Bookings
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/corporate-flight-bookings/) · [Lời giải 4 ngôn ngữ](../../medium/1109-corporate-flight-bookings/)
+
+### Bài toán hỏi gì
+
+Có `n` chuyến bay đánh số từ 1 tới `n`. Mỗi lượt đặt chỗ giữ cùng một số ghế trên **mọi** chuyến trong một đoạn liên tiếp `[first, last]`. Hãy cho biết tổng số ghế đã đặt trên từng chuyến bay.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi lượt đặt, cộng số ghế vào từng chuyến từ `first` tới `last`. Mỗi lượt tốn O(độ dài đoạn), tổng có thể lên O(n · số lượt) = 2 · 10⁴ · 2 · 10⁴ = 4 · 10⁸ phép tính, quá chậm.
+- **Câu hỏi then chốt:** một lượt đặt làm số ghế **thay đổi** ở đâu? Nếu đi lần lượt từ chuyến 1 tới chuyến `n`, lượt đặt đó chỉ tạo ra hai "bước nhảy": tăng thêm `seats` khi bước vào chuyến `first`, và giảm `seats` khi bước qua chuyến `last` (tức tại `last + 1`). Giữa hai điểm đó không có gì thay đổi.
+- Vậy chỉ cần ghi lại các bước nhảy vào một **mảng hiệu** `diff`, mỗi lượt đặt O(1). Cuối cùng một lượt **cộng dồn** (tổng tiền tố) trên `diff` sẽ khôi phục số ghế của mọi chuyến.
+- Mảng hiệu và tổng tiền tố là hai phép **ngược nhau**: tổng tiền tố biến "thay đổi" thành "giá trị", mảng hiệu làm điều ngược lại. Nhận ra cặp đôi này là chìa khóa của cả một họ bài toán "cập nhật đoạn nhiều lần, đọc một lần".
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: [303. Range Sum Query - Immutable](#p0303).
+- Mảng hiệu cho các khoảng, như ở [1094. Car Pooling](#p1094).
+- Chuyển chỉ số 1-based của đề sang 0-based của mảng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ba lượt đặt `[1, 2, 10]`, `[2, 3, 20]`, `[2, 5, 25]` với `n = 5`:
+
+```mermaid
+flowchart LR
+    B1["[1, 2, 10]<br/>diff[0] += 10, diff[2] -= 10"] --> D["diff = [10, 45, -10, -20, 0, -25]"]
+    B2["[2, 3, 20]<br/>diff[1] += 20, diff[3] -= 20"] --> D
+    B3["[2, 5, 25]<br/>diff[1] += 25, diff[5] -= 25"] --> D
+    D --> P["Cộng dồn 5 ô đầu:<br/>10, 55, 45, 25, 25"]
+```
+
+So sánh hai cách cập nhật một lượt đặt:
+
+```mermaid
+flowchart TD
+    A["Một lượt đặt [first, last, seats]"] --> N["Ngây thơ: cộng seats vào<br/>từng chuyến first..last<br/>O(độ dài đoạn)"]
+    A --> F["Mảng hiệu: diff[first-1] += seats<br/>diff[last] -= seats<br/>O(1)"]
+    F --> S["Một lượt cộng dồn cuối<br/>O(n) cho tất cả lượt đặt"]
+```
+
+Ô thừa `diff[n]` giúp lượt đặt có `last = n` không cần xử lý riêng; ta chỉ đọc `n` ô đầu.
+
+### Các bước giải
+
+1. Tạo `diff` gồm `n + 1` số 0.
+2. Với mỗi lượt đặt `[first, last, seats]`: `diff[first - 1] += seats`, `diff[last] -= seats`.
+3. Duyệt `i` từ 0 tới `n - 1`, cộng dồn `running += diff[i]`, gán `answer[i] = running`.
+4. Trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + số lượt đặt).
+- **Bộ nhớ:** O(n) cho mảng hiệu (và mảng kết quả).
+
+### Sau bài này bạn nên biết
+
+- **Nhiều phép cộng trên đoạn, đọc kết quả một lần** → mảng hiệu + tổng tiền tố.
+- Xác định chính xác đoạn đóng hay nửa mở: ở đây `last` vẫn được tính, nên trừ ở vị trí ngay sau `last`.
+- Cấp phát thêm một ô để khỏi kiểm tra biên.
+- Nếu cần xen kẽ cập nhật và truy vấn thì mảng hiệu không đủ; khi đó cần cây Fenwick hoặc cây phân đoạn.
+
+### Bài nâng cao gợi ý
+
+- [1094. Car Pooling](#p1094): cùng kỹ thuật, kiểm tra tải lớn nhất không vượt sức chứa.
+- [1854. Maximum Population Year](https://leetcode.com/problems/maximum-population-year/): mảng hiệu theo năm để tìm năm đông dân nhất.
+- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu trên chuỗi, mỗi đoạn dịch chữ tiến hoặc lùi.
+- [732. My Calendar III](#p0732): đếm độ chồng lấn lớn nhất khi các khoảng đến dần, cần cấu trúc động hơn.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p1124"></a>1124. Longest Well-Performing Interval
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Stack, Monotonic Stack, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-well-performing-interval/) · [Lời giải 4 ngôn ngữ](../../medium/1124-longest-well-performing-interval/)
+
+### Bài toán hỏi gì
+
+Mỗi ngày có một số giờ làm việc; ngày nào làm hơn 8 giờ là ngày "mệt". Tìm độ dài đoạn ngày liên tiếp dài nhất mà số ngày mệt **nhiều hơn hẳn** số ngày không mệt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn `[i, j]`, đếm ngày mệt và không mệt; với tổng tiền tố thì mỗi đoạn kiểm tra O(1), nhưng vẫn O(n²) đoạn.
+- **Đổi bài toán:** gán ngày mệt là `+1`, ngày không mệt là `-1`. "Mệt nhiều hơn" trở thành "tổng đoạn **dương**". Với tổng tiền tố `P` (có `P[-1] = 0`), đoạn `(j, i]` tốt khi và chỉ khi `P[i] > P[j]`.
+- **Với mỗi điểm cuối `i`,** ta muốn `j` sớm nhất có `P[j] < P[i]`:
+  - nếu `P[i] > 0` thì cả tiền tố từ đầu tới `i` đã tốt, đó là đoạn dài nhất kết thúc ở `i`;
+  - nếu không, câu hỏi là "tiền tố nhỏ hơn `P[i]` xuất hiện sớm nhất ở đâu?".
+- **Quan sát then chốt:** tổng tiền tố bắt đầu từ 0 và mỗi bước chỉ đổi đúng 1 đơn vị. Muốn xuống tới `P[i] - 2` thì trước đó bắt buộc đã đi qua `P[i] - 1`. Vậy vị trí sớm nhất có giá trị nhỏ hơn `P[i]` chính là **lần xuất hiện đầu tiên của `P[i] - 1`**. Chỉ cần một bảng băm "giá trị tiền tố → chỉ số đầu tiên".
+- Nếu các phần tử là số bất kỳ (không phải ±1), quan sát trên không còn đúng; khi đó dùng ngăn xếp đơn điệu giảm như bài [962. Maximum Width Ramp](07-ngan-xep.md#p0962).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cách biểu diễn tổng đoạn bằng hiệu hai tiền tố.
+- Bảng băm lưu lần xuất hiện **đầu tiên** của mỗi giá trị, như trong [525. Contiguous Array](#p0525).
+- Mẹo đổi dữ liệu nhị phân thành `+1 / -1` để so sánh "nhiều hơn" thành "tổng dương".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `hours = [9, 9, 6, 0, 6, 6, 9]`, đổi thành `[+1, +1, -1, -1, -1, -1, +1]`:
+
+```mermaid
+flowchart LR
+    A["i=0: P=1 > 0<br/>best = 1"] --> B["i=1: P=2 > 0<br/>best = 2"]
+    B --> C["i=2: P=1 > 0<br/>best = 3"]
+    C --> D["i=3: P=0<br/>cần P=-1: chưa có"]
+    D --> E["i=4: P=-1, lưu first[-1]=4<br/>cần P=-2: chưa có"]
+    E --> F["i=5: P=-2<br/>cần P=-3: chưa có"]
+    F --> G["i=6: P=-1<br/>cần P=-2 tại 5 → dài 1"]
+    G --> R(["Đáp án 3"])
+```
+
+Vì sao chỉ cần tra `P[i] - 1`:
+
+```mermaid
+flowchart TD
+    S["Tiền tố bắt đầu từ 0,<br/>mỗi bước +1 hoặc -1"] --> Q{"P[i] > 0?"}
+    Q -- "Có" --> W(["Cả đoạn [0, i] đều tốt"])
+    Q -- "Không" --> T["Mọi giá trị nhỏ hơn P[i]<br/>chỉ đạt được sau khi đi qua P[i] - 1"]
+    T --> U(["Chỉ số sớm nhất cần tìm<br/>= first[P[i] - 1]"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `score = 0`, `best = 0`, bảng băm `first` rỗng.
+2. Duyệt từng ngày, cộng `+1` nếu giờ làm > 8, ngược lại `-1`.
+3. Nếu `score > 0`, đặt `best = i + 1`.
+4. Ngược lại, nếu `score - 1` có trong `first` tại `j`, cập nhật `best = max(best, i - j)`.
+5. Nếu `score` chưa có trong `first`, lưu `first[score] = i` (chỉ lưu lần đầu để đoạn dài nhất).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt với thao tác bảng băm O(1).
+- **Bộ nhớ:** O(n) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **±1**: so sánh hai loại phần tử trong một đoạn trở thành xét dấu của tổng đoạn.
+- Muốn đoạn **dài nhất** thì lưu chỉ số **đầu tiên** của mỗi tiền tố; muốn ngắn nhất thì lưu chỉ số gần nhất.
+- Tính chất "bước nhảy đúng 1" của tiền tố là chìa khóa; khi giá trị tùy ý, phải dùng ngăn xếp đơn điệu hoặc tìm kiếm nhị phân.
+- Cẩn thận ngưỡng: đúng 8 giờ **không** tính là mệt.
+
+### Bài nâng cao gợi ý
+
+- [525. Contiguous Array](#p0525): đoạn dài nhất có số 0 và số 1 bằng nhau, cùng mẹo ±1 và lần xuất hiện đầu tiên.
+- [560. Subarray Sum Equals K](#p0560): đếm đoạn có tổng bằng k bằng tổng tiền tố và bảng băm.
+- [962. Maximum Width Ramp](07-ngan-xep.md#p0962): dạng tổng quát "cặp `j < i` xa nhất có `a[j] <= a[i]`", giải bằng ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [496. Next Greater Element I](07-ngan-xep.md#p0496) (Array, Hash Table, Monotonic Stack, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1157"></a>1157. Online Majority Element In Subarray
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Design, Binary Indexed Tree, Segment Tree, Sqrt Decomposition, Boyer–Moore Majority Vote Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/online-majority-element-in-subarray/) · [Lời giải 4 ngôn ngữ](../../hard/1157-online-majority-element-in-subarray/)
+
+### Bài toán hỏi gì
+
+Thiết kế một cấu trúc dữ liệu dựng sẵn trên một mảng cố định, rồi trả lời rất nhiều truy vấn: trong đoạn `[left, right]`, có giá trị nào xuất hiện ít nhất `threshold` lần không, với `threshold` luôn lớn hơn một nửa độ dài đoạn. Có thì trả giá trị đó, không thì trả `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn đếm tần suất trong đoạn bằng bảng băm, O(độ dài đoạn). Với hàng chục nghìn truy vấn trên mảng dài hàng chục nghìn phần tử, tổng cộng có thể tới 10^8–10^9 phép tính.
+- **Tách bài toán làm hai câu hỏi:** (1) *ai có thể là phần tử đa số?* và (2) *nó có thực sự đủ số lần không?* Câu (2) dễ: lưu danh sách vị trí đã sắp xếp của mỗi giá trị, hai lần tìm nhị phân cho ra số lần xuất hiện trong đoạn.
+- **Câu (1) mới là cái khó.** Vì `threshold` > nửa đoạn nên chỉ có tối đa **một** ứng viên. Thuật toán bỏ phiếu Boyer-Moore ([169. Majority Element](01-mang-va-bang-bam.md#p0169)) tìm được ứng viên đó trong một lượt, nhưng một lượt là O(độ dài đoạn), vẫn chậm.
+- **Câu hỏi mở khóa:** kết quả bỏ phiếu của hai đoạn liền nhau có **ghép lại** được không? Có! Tóm tắt mỗi đoạn bằng cặp `(ứng viên, số phiếu dư)`. Hai cặp cùng ứng viên thì cộng phiếu; khác ứng viên thì "triệt tiêu": bên nhiều phiếu hơn giữ ứng viên, phiếu dư là hiệu. Đây là phép gộp có tính kết hợp, nên đúng là thứ **cây phân đoạn** (segment tree) cần.
+- Ghép lại: cây phân đoạn đưa ra ứng viên trong O(log n), danh sách vị trí kiểm tra trong O(log n). Phải kiểm tra vì khi đoạn không có đa số, lá phiếu vẫn trả về *một* ứng viên nào đó, có thể sai.
+
+### Kiến thức cần có trước
+
+- Thuật toán bỏ phiếu Boyer-Moore: [169. Majority Element](01-mang-va-bang-bam.md#p0169).
+- Cây phân đoạn: dựng cây, truy vấn đoạn bằng cách gộp các nút con ([307. Range Sum Query - Mutable](#p0307)).
+- Tìm nhị phân cận dưới (`lower_bound`) để đếm phần tử trong khoảng: [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034).
+- Bài thiết kế: khởi tạo một lần, truy vấn nhiều lần.
+
+### Ý tưởng và sơ đồ
+
+Phép gộp hai cặp phiếu, ví dụ `arr = [1, 1, 2, 2, 1, 1]`:
+
+```mermaid
+flowchart TD
+    R["[0..5]: (1, 2)"] --> L["[0..2]: (1, 1)"]
+    R --> RR["[3..5]: (1, 1)"]
+    L --> L1["[0..1]: (1, 2)"]
+    L --> L2["[2]: (2, 1)"]
+    RR --> R1["[3..4]: (2, 0)"]
+    RR --> R2["[5]: (1, 1)"]
+    L1 -.- A["(1,1) + (1,1)<br/>cùng ứng viên: cộng"]
+    R1 -.- B["(2,1) + (1,1)<br/>khác ứng viên: triệt tiêu"]
+```
+
+Nút `[0..2]` gộp `(1, 2)` với `(2, 1)`: khác ứng viên, bên trái nhiều phiếu hơn nên còn `(1, 1)`. Gốc gộp `(1, 1)` với `(1, 1)` thành `(1, 2)`.
+
+Luồng xử lý một truy vấn:
+
+```mermaid
+flowchart LR
+    Q["query(left, right, threshold)"] --> S["Gộp O(log n) nút phủ đoạn<br/>→ ứng viên c"]
+    S --> C["Đếm c trong đoạn:<br/>lowerBound(pos[c], right+1)<br/>- lowerBound(pos[c], left)"]
+    C --> D{"đếm ≥ threshold?"}
+    D -- "Có" --> Y(["trả c"])
+    D -- "Không" --> N(["trả -1"])
+```
+
+Ví dụ truy vấn `(0, 3, 3)` trên mảng trên: đoạn `[1, 1, 2, 2]` cho ứng viên nào đó, nhưng không giá trị nào đạt 3 lần, nên bước kiểm tra trả `-1`. Đó là lý do không được tin mù quáng vào lá phiếu.
+
+### Các bước giải
+
+1. Duyệt mảng, ghi vị trí của mỗi giá trị vào `pos[giá trị]` (tự nhiên đã sắp xếp tăng).
+2. Dựng cây phân đoạn: lá là `(arr[i], 1)`, nút trong là phép gộp của hai con.
+3. Truy vấn: đi xuống cây, gộp kết quả các nút nằm gọn trong `[left, right]` để lấy ứng viên `c`.
+4. Đếm `c` trong đoạn bằng hai lần tìm nhị phân trên `pos[c]`.
+5. So với `threshold` để trả `c` hoặc `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** dựng O(n); mỗi truy vấn O(log n) cho cây cộng O(log n) cho hai lần tìm nhị phân.
+- **Bộ nhớ:** O(n) cho cây (4n nút) và các danh sách vị trí.
+
+### Sau bài này bạn nên biết
+
+- **Tìm ứng viên rồi kiểm chứng:** khi kiểm tra rẻ hơn tìm kiếm, hãy dùng một phương pháp nhanh nhưng "có thể sai" để thu hẹp, rồi kiểm tra chính xác.
+- **Bất cứ phép tóm tắt nào có tính kết hợp** (tổng, min, gcd, cặp phiếu Boyer-Moore...) đều đặt được lên cây phân đoạn.
+- Mẹo đếm số lần xuất hiện trong đoạn: danh sách vị trí + hai lần tìm nhị phân, không cần mảng tiền tố cho từng giá trị.
+- Cách khác: chọn ngẫu nhiên khoảng 20 vị trí trong đoạn làm ứng viên (xác suất trượt cực nhỏ vì đa số chiếm hơn nửa), nhưng kết quả không tất định; lời giải ở đây tất định.
+
+### Bài nâng cao gợi ý
+
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169): nền tảng của phép bỏ phiếu dùng ở đây.
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229): mở rộng bỏ phiếu cho ngưỡng n/3, giữ hai ứng viên.
+- [307. Range Sum Query - Mutable](#p0307): cây phân đoạn cơ bản có cập nhật điểm.
+- [315. Count of Smaller Numbers After Self](#p0315): thêm một bài dùng cây chỉ số/cây phân đoạn để trả lời truy vấn đếm.
+
+### Bài liên quan (cùng tag)
+
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Design, Segment Tree, Sqrt Decomposition)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Design, Segment Tree)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Design, Segment Tree)

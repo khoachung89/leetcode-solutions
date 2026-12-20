@@ -71,6 +71,10 @@ flowchart TD
 | 1021 | [Remove Outermost Parentheses](#p1021) | Dễ | Depth counter instead of a stack |
 | 1047 | [Remove All Adjacent Duplicates In String](#p1047) | Dễ | Stack of kept characters |
 | 1081 | [Smallest Subsequence of Distinct Characters](#p1081) | Trung bình | Greedy monotonic stack with last-occurrence indexes |
+| 1106 | [Parsing A Boolean Expression](#p1106) | Khó | Stack: reduce each group when its ')' arrives |
+| 1111 | [Maximum Nesting Depth of Two Valid Parentheses Strings](#p1111) | Trung bình | Split by parity of nesting level |
+| 1130 | [Minimum Cost Tree From Leaf Values](#p1130) | Trung bình | Greedy: remove the smallest leaf first, with a decreasing monotonic stack |
+| 1190 | [Reverse Substrings Between Each Pair of Parentheses](#p1190) | Trung bình | Stack-matched pairs, then a wormhole walk that flips direction |
 
 ---
 
@@ -158,7 +162,7 @@ flowchart TD
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Stack, String)
 - [1021. Remove Outermost Parentheses](#p1021) (Bracket Sequences, Stack, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
+- [1111. Maximum Nesting Depth of Two Valid Parentheses Strings](#p1111) (Bracket Sequences, Stack, String)
 
 ---
 
@@ -501,9 +505,9 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [907. Sum of Subarray Minimums](#p0907) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
 - [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -1117,7 +1121,7 @@ flowchart LR
 
 - [224. Basic Calculator](#p0224): cùng mẫu ngăn xếp lưu ngữ cảnh khi gặp ngoặc, áp dụng cho biểu thức có dấu.
 - [726. Number of Atoms](04-xu-ly-chuoi.md#p0726): ngoặc lồng nhau kèm hệ số nhân, gần như anh em sinh đôi của bài này.
-- [1190. Reverse Substrings Between Each Pair of Parentheses](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/): đảo chuỗi theo từng cấp ngoặc bằng ngăn xếp.
+- [1190. Reverse Substrings Between Each Pair of Parentheses](#p1190): đảo chuỗi theo từng cấp ngoặc bằng ngăn xếp.
 - [150. Evaluate Reverse Polish Notation](#p0150): tính biểu thức hậu tố, bài ngăn xếp cơ bản cần nắm.
 
 ### Bài liên quan (cùng tag)
@@ -1125,9 +1129,9 @@ flowchart LR
 - [224. Basic Calculator](#p0224) (Recursion, Stack, String)
 - [736. Parse Lisp Expression](04-xu-ly-chuoi.md#p0736) (Recursion, Stack, String)
 - [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Recursion, Stack, String)
+- [1106. Parsing A Boolean Expression](#p1106) (Recursion, Stack, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
-- [32. Longest Valid Parentheses](#p0032) (Stack, String)
 
 ---
 
@@ -1366,12 +1370,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1124. Longest Well-Performing Interval](18-mang-cong-don-va-cay-fenwick.md#p1124) (Array, Hash Table, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
-- [503. Next Greater Element II](#p0503) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -1970,7 +1974,7 @@ Hai khúc có cực đại 3 và 5 bị gộp với `x = 2`, vì sau khi sắp 2
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -2048,7 +2052,7 @@ flowchart TD
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -2291,9 +2295,9 @@ Lượt phải giống hệt nhưng đi từ cuối về đầu và pop khi `≥
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
-- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -2525,7 +2529,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1124. Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/): đưa về tổng tiền tố rồi tìm "con dốc" rộng nhất, cùng kỹ thuật ngăn xếp.
+- [1124. Longest Well-Performing Interval](18-mang-cong-don-va-cay-fenwick.md#p1124): đưa về tổng tiền tố rồi tìm "con dốc" rộng nhất, cùng kỹ thuật ngăn xếp.
 - [739. Daily Temperatures](#p0739): bài nhập môn về ngăn xếp đơn điệu.
 - [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu tìm biên trái phải cho từng cột.
 - [11. Container With Most Water](02-hai-con-tro.md#p0011): một bài "rộng nhất" khác giải bằng hai con trỏ.
@@ -2784,7 +2788,7 @@ Thứ tự "kiểm tra rồi tăng" với ngoặc mở và "giảm rồi kiểm 
 - [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Stack, String)
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Stack, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
+- [1111. Maximum Nesting Depth of Two Valid Parentheses Strings](#p1111) (Bracket Sequences, Stack, String)
 
 ---
 
@@ -2951,3 +2955,345 @@ Tại bước gặp `b` thứ hai, `d > b` nhưng `d` không xuất hiện nữa
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
 - [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 - [768. Max Chunks To Make Sorted II](#p0768) (Greedy, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1106"></a>1106. Parsing A Boolean Expression
+
+**Độ khó:** Khó · **Tag:** String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/parsing-a-boolean-expression/) · [Lời giải 4 ngôn ngữ](../../hard/1106-parsing-a-boolean-expression/)
+
+### Bài toán hỏi gì
+
+Tính giá trị của một chuỗi biểu thức logic gồm hằng `t` (đúng), `f` (sai), phép phủ định `!(x)`, phép AND nhiều ngôi `&(x, y, ...)` và phép OR nhiều ngôi `|(x, y, ...)`, có thể lồng nhau tùy ý.
+
+### Cách nghĩ
+
+- **Đệ quy tự nhiên:** biểu thức được định nghĩa đệ quy, nên một bộ phân tích đệ quy (recursive descent) là lời giải hiển nhiên: đọc toán tử, đọc dấu `(`, đọc từng biểu thức con ngăn bởi dấu phẩy, đọc `)`. Cách này đúng và O(n), nhưng phải quản lý vị trí đọc chung và độ sâu đệ quy có thể lớn (chuỗi dài 2 · 10⁴ toàn `!(!(...))`).
+- **Quan sát then chốt:** toán tử luôn đứng **trước** các toán hạng, và một nhóm hoàn tất đúng lúc gặp dấu `)` của nó. Khi đó mọi nhóm con bên trong đã đóng trước rồi, nên đã thu gọn thành một giá trị `t` hoặc `f`. Đây là dấu hiệu của **ngăn xếp**: cứ đẩy vào, gặp dấu đóng thì "rút gọn" phần trên cùng.
+- **Không cần lưu danh sách toán hạng:** với AND, OR, NOT ta chỉ cần biết hai điều: *có toán hạng nào là `t` không, có toán hạng nào là `f` không*. AND đúng khi không có `f`; OR đúng khi có `t`; NOT đúng khi toán hạng duy nhất là `f`.
+- Dấu phẩy chỉ để phân cách, có thể bỏ qua hoàn toàn vì mỗi toán hạng là một ký tự `t`/`f` sau khi rút gọn.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bài khớp ngoặc [20. Valid Parentheses](#p0020).
+- Tính biểu thức hậu tố bằng ngăn xếp: [150. Evaluate Reverse Polish Notation](#p0150).
+- Đệ quy trên cấu trúc lồng nhau (để so sánh hai cách làm).
+
+### Ý tưởng và sơ đồ
+
+Mỗi ký tự được xử lý theo một trong ba nhánh:
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự ch"] --> Q1{"ch là dấu phẩy?"}
+    Q1 -- "Có" --> SKIP["Bỏ qua"]
+    Q1 -- "Không" --> Q2{"ch là ')'?"}
+    Q2 -- "Không" --> PUSH["Đẩy ch vào ngăn xếp<br/>(toán tử, '(' , 't' hoặc 'f')"]
+    Q2 -- "Có" --> POP["Rút các giá trị tới '('<br/>ghi nhận hasTrue, hasFalse"]
+    POP --> OP["Rút '(' và toán tử op"]
+    OP --> EV["Tính: '!' → hasFalse<br/>'&' → không có f<br/>'|' → có t"]
+    EV --> BACK["Đẩy kết quả 't' hoặc 'f'"]
+```
+
+Lần theo biểu thức `|(&(t,f,t),!(t))`:
+
+```mermaid
+flowchart LR
+    A["Đẩy | ( & ( t f t<br/>ngăn xếp: | ( & ( t f t"] --> B["Gặp ')': nhóm & có f<br/>→ f; ngăn xếp: | ( f"]
+    B --> C["Đẩy ! ( t<br/>ngăn xếp: | ( f ! ( t"]
+    C --> D["Gặp ')': ! của t → f<br/>ngăn xếp: | ( f f"]
+    D --> E["Gặp ')': | không có t → f<br/>ngăn xếp: f"]
+    E --> R(["Kết quả: false"])
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng; duyệt từng ký tự.
+2. Gặp `,` thì bỏ qua; gặp ký tự khác `)` thì đẩy vào.
+3. Gặp `)`: rút dần tới `(`, đánh dấu `hasTrue` / `hasFalse`; rút `(` và toán tử.
+4. Tính giá trị theo toán tử, đẩy `t` hoặc `f` trở lại.
+5. Kết thúc, đỉnh ngăn xếp là đáp án: trả về `đỉnh == 't'`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đẩy và rút nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- **Biểu thức có ngoặc → ngăn xếp, rút gọn khi gặp dấu đóng.** Đây là cách khử đệ quy chuẩn cho các bài phân tích cú pháp.
+- Chỉ lưu đúng thông tin cần cho phép tính (hai cờ thay vì cả danh sách) giúp mã gọn và nhanh.
+- Ngăn xếp tường minh tránh được tràn ngăn xếp gọi hàm khi biểu thức lồng rất sâu.
+- Khi viết bản đệ quy, cẩn thận quản lý chỉ số đọc chung giữa các lời gọi.
+
+### Bài nâng cao gợi ý
+
+- [224. Basic Calculator](#p0224): biểu thức số học có ngoặc và dấu trừ một ngôi, cùng tư duy ngăn xếp.
+- [394. Decode String](#p0394): chuỗi lồng nhau dạng `k[...]`, rút gọn khi gặp `]`.
+- [736. Parse Lisp Expression](04-xu-ly-chuoi.md#p0736): phân tích biểu thức tiền tố có biến và phạm vi, phiên bản khó hơn nhiều.
+- [1096. Brace Expansion II](09-quay-lui.md#p1096): ngữ pháp lồng nhau với hai phép toán hợp và nối, luyện phân tích cú pháp đệ quy.
+
+### Bài liên quan (cùng tag)
+
+- [224. Basic Calculator](#p0224) (Recursion, Stack, String)
+- [394. Decode String](#p0394) (Recursion, Stack, String)
+- [736. Parse Lisp Expression](04-xu-ly-chuoi.md#p0736) (Recursion, Stack, String)
+- [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Recursion, Stack, String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+
+---
+
+## <a id="p1111"></a>1111. Maximum Nesting Depth of Two Valid Parentheses Strings
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/) · [Lời giải 4 ngôn ngữ](../../medium/1111-maximum-nesting-depth-of-two-valid-parentheses-strings/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi ngoặc đúng, gán cho mỗi ký tự nhãn 0 hoặc 1 sao cho các ký tự nhãn 0 ghép lại là chuỗi ngoặc đúng, các ký tự nhãn 1 cũng vậy, và độ sâu lồng nhau lớn hơn trong hai chuỗi là nhỏ nhất có thể. Mọi cách gán đạt mức nhỏ nhất đó đều được chấp nhận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách gán 0/1 cho n ký tự, kiểm tra từng cách: O(2ⁿ · n). Không khả thi.
+- **Tìm cận dưới trước:** nếu chuỗi gốc đạt độ sâu `D`, tại điểm sâu nhất có `D` dấu `(` đang mở cùng lúc. Chia `D` dấu đó cho hai chuỗi thì một chuỗi phải giữ ít nhất `⌈D/2⌉` dấu, nên không thể làm tốt hơn `⌈D/2⌉`.
+- **Câu hỏi then chốt:** có cách chia nào luôn đạt đúng cận đó không? Hãy nghĩ theo **tầng lồng nhau** thay vì theo từng ký tự: mỗi cặp ngoặc khớp nhau nằm ở một tầng. Nếu chia **xen kẽ các tầng** (tầng lẻ cho chuỗi này, tầng chẵn cho chuỗi kia), mỗi chuỗi chỉ nhận một nửa số tầng, nên độ sâu khoảng `D/2`.
+- Mỗi chuỗi vẫn đúng vì nó nhận **nguyên cặp** ngoặc khớp nhau: `(` và `)` của cùng một cặp luôn cùng tầng nên cùng nhãn.
+- Vậy chỉ cần biết tầng của từng ký tự, việc mà một bộ đếm độ sâu làm được trong một lượt, không cần ngăn xếp thật.
+
+### Kiến thức cần có trước
+
+- Chuỗi ngoặc đúng và cách kiểm tra bằng bộ đếm hoặc ngăn xếp ([20. Valid Parentheses](#p0020)).
+- Khái niệm độ sâu lồng nhau của chuỗi ngoặc ([1614. Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/)).
+- Phép chia lấy dư để phân loại chẵn lẻ.
+
+### Ý tưởng và sơ đồ
+
+Quy tắc đếm để `(` và `)` của cùng một cặp nhìn thấy cùng một số: gặp `(` thì **tăng rồi dùng**, gặp `)` thì **dùng rồi giảm**. Nhãn là số đó lấy dư 2.
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự ch"] --> Q{"ch là '('?"}
+    Q -- "Có" --> O["depth += 1<br/>nhãn = depth % 2"]
+    Q -- "Không" --> X["nhãn = depth % 2<br/>depth -= 1"]
+    O --> N["Sang ký tự tiếp theo"]
+    X --> N
+    N --> C
+```
+
+Vết chạy với `seq = "(()())"` (độ sâu 2, cận dưới là 1):
+
+```mermaid
+flowchart LR
+    A["'(' depth 1<br/>nhãn 1"] --> B["'(' depth 2<br/>nhãn 0"]
+    B --> C["')' depth 2<br/>nhãn 0"]
+    C --> D["'(' depth 2<br/>nhãn 0"]
+    D --> E["')' depth 2<br/>nhãn 0"]
+    E --> F["')' depth 1<br/>nhãn 1"]
+```
+
+Kết quả `[1, 0, 0, 0, 0, 1]`: chuỗi nhãn 1 là `"()"`, chuỗi nhãn 0 là `"()()"`, cả hai có độ sâu 1, đúng bằng cận `⌈2/2⌉`.
+
+### Các bước giải
+
+1. Đặt `depth = 0`, danh sách kết quả rỗng.
+2. Với mỗi `(`: tăng `depth`, ghi `depth % 2`.
+3. Với mỗi `)`: ghi `depth % 2`, rồi giảm `depth`.
+4. Trả về danh sách nhãn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), duyệt chuỗi một lần.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Với bài tối ưu, hãy **tìm cận dưới** trước; nếu dựng được lời giải đạt cận, bài toán xong mà không cần tìm kiếm.
+- Chuỗi ngoặc đúng có cấu trúc **tầng**; nhiều bài trở nên dễ khi nghĩ theo tầng thay vì theo ký tự.
+- Mẹo "tăng rồi dùng cho `(`, dùng rồi giảm cho `)`" giúp hai ngoặc khớp nhau cùng nhìn thấy một độ sâu; quên mẹo này sẽ làm `)` bị lệch một tầng và phá tính đúng của chuỗi con.
+- Đề cho phép nhiều đáp án; khi kiểm thử cần kiểm tra **tính chất** (hai chuỗi con đúng, độ sâu lớn nhất bằng cận) chứ không so với một đáp án cố định.
+
+### Bài nâng cao gợi ý
+
+- [1614. Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/): chỉ tính độ sâu, phần nền của bài này.
+- [921. Minimum Add to Make Parentheses Valid](#p0921): dùng bộ đếm độ sâu để đếm số ngoặc thiếu.
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856): tính điểm theo tầng lồng nhau, cùng cách nhìn theo độ sâu.
+- [32. Longest Valid Parentheses](#p0032): chuỗi ngoặc đúng dài nhất, khó hơn, cần ngăn xếp hoặc quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
+- [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Stack, String)
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Stack, String)
+- [1021. Remove Outermost Parentheses](#p1021) (Bracket Sequences, Stack, String)
+
+---
+
+## <a id="p1130"></a>1130. Minimum Cost Tree From Leaf Values
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/) · [Lời giải 4 ngôn ngữ](../../medium/1130-minimum-cost-tree-from-leaf-values/)
+
+### Bài toán hỏi gì
+
+Dựng một cây nhị phân mà mỗi nút trong có đúng hai con, các lá đọc từ trái sang phải đúng bằng mảng cho trước. Giá trị một nút trong là tích của lá lớn nhất bên trái và lá lớn nhất bên phải nó. Tìm tổng giá trị các nút trong nhỏ nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ (DP khoảng):** `dp[i][j]` là chi phí nhỏ nhất cho đoạn lá `i..j`; thử mọi điểm chia `k`: `dp[i][k] + dp[k+1][j] + max(i..k) * max(k+1..j)`. Đúng và chạy được với n ≤ 40, nhưng O(n³) và chưa cho thấy bản chất.
+- **Nhìn lại từ dưới lên:** tạo một nút trong từ hai phần kề nhau giống như **gộp hai phần tử kề nhau** của mảng: trả giá `a * b` và để lại `max(a, b)` (vì cha chỉ "nhìn thấy" lá lớn nhất). Mỗi lần gộp thực chất là **xóa phần tử nhỏ hơn**, trả giá bằng nó nhân với hàng xóm được ghép.
+- **Câu hỏi then chốt:** xóa phần tử nào trước? Phần tử **nhỏ nhất**: nó không bao giờ đại diện cho cây con nào lớn hơn, nên xóa sớm là rẻ nhất, và ghép nó với **hàng xóm nhỏ hơn** trong hai hàng xóm. Lập luận hoán đổi cho thấy tham lam này không làm kết quả tệ đi.
+- **Làm nhanh bằng ngăn xếp đơn điệu:** tìm phần tử nhỏ nhất rồi xóa lặp lại là O(n²). Thay vào đó giữ một ngăn xếp **giảm dần**: khi phần tử mới `a` lớn hơn hoặc bằng đỉnh `mid`, thì `mid` là một cực tiểu cục bộ, hai hàng xóm của nó là phần tử ngay dưới trong ngăn xếp và `a`. Xóa `mid` với giá `mid * min(dưới, a)`. Cuối cùng ngăn xếp giảm dần, mỗi phần tử còn lại gộp với hàng xóm bên trái.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu và ý nghĩa "phần tử lớn hơn gần nhất bên trái / bên phải", như [84. Largest Rectangle in Histogram](#p0084).
+- Quy hoạch động trên khoảng, để hiểu lời giải O(n³) và đối chiếu.
+- Lập luận tham lam bằng hoán đổi (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `arr = [6, 2, 4]`. Hai cây có thể dựng:
+
+```mermaid
+flowchart TD
+    T1["Cây 1: gộp (6,2) trước"] --> C1["6*2 = 12, còn [6, 4]<br/>rồi 6*4 = 24<br/>tổng 36"]
+    T2["Cây 2: gộp (2,4) trước"] --> C2["2*4 = 8, còn [6, 4]<br/>rồi 6*4 = 24<br/>tổng 32"]
+    C2 --> R(["Xóa 2 (nhỏ nhất) cùng hàng xóm nhỏ hơn là 4 → tối ưu 32"])
+```
+
+Ngăn xếp chạy trên cùng ví dụ (∞ là lính canh):
+
+```mermaid
+flowchart LR
+    S0["[∞]"] -- "đẩy 6" --> S1["[∞, 6]"]
+    S1 -- "đẩy 2" --> S2["[∞, 6, 2]"]
+    S2 -- "4 ≥ 2: bỏ 2<br/>cost += 2 * min(6, 4) = 8" --> S3["[∞, 6, 4]"]
+    S3 -- "kết thúc: bỏ 4<br/>cost += 4 * 6 = 24" --> S4(["cost = 32"])
+```
+
+### Các bước giải
+
+1. Khởi tạo ngăn xếp với một lính canh lớn hơn mọi giá trị, `cost = 0`.
+2. Với mỗi `a`: trong khi đỉnh `<= a`, lấy đỉnh ra làm `mid` và cộng `mid * min(đỉnh mới, a)`; sau đó đẩy `a`.
+3. Khi còn hơn một giá trị thật trong ngăn xếp, lấy đỉnh ra và cộng `đỉnh * đỉnh mới`.
+4. Trả về `cost`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử được đẩy và lấy ra một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- **Đổi góc nhìn**: dựng cây từ dưới lên tương đương gộp phần tử kề nhau; nhiều bài "cây" thực ra là bài trên mảng.
+- Cực tiểu cục bộ trong ngăn xếp đơn điệu giảm có sẵn hai hàng xóm lớn hơn gần nhất, đúng thứ tham lam cần.
+- Khi gặp giá trị bằng nhau, dùng `<=` để bỏ phần tử cũ; kết quả không đổi vì hai phần tử bằng nhau có thể gộp theo thứ tự nào cũng được.
+- Lời giải DP khoảng O(n³) vẫn đáng nhớ: nó là khuôn mẫu chung cho các bài "chia đoạn, gộp hai nửa".
+
+### Bài nâng cao gợi ý
+
+- [907. Sum of Subarray Minimums](#p0907): ngăn xếp đơn điệu để biết mỗi phần tử là cực tiểu của bao nhiêu đoạn.
+- [1000. Minimum Cost to Merge Stones](10-quy-hoach-dong.md#p1000): gộp đoạn kề nhau với chi phí, giải bằng DP khoảng.
+- [312. Burst Balloons](10-quy-hoach-dong.md#p0312): DP khoảng kinh điển, chọn phần tử "xử lý cuối cùng" trong đoạn.
+- [84. Largest Rectangle in Histogram](#p0084): nền tảng về ngăn xếp đơn điệu và hàng xóm nhỏ hơn gần nhất.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
+- [654. Maximum Binary Tree](13-cay-nhi-phan.md#p0654) (Array, Cartesian Tree, Monotonic Stack, Stack)
+- [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1190"></a>1190. Reverse Substrings Between Each Pair of Parentheses
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/1190-reverse-substrings-between-each-pair-of-parentheses/)
+
+### Bài toán hỏi gì
+
+Chuỗi gồm chữ thường và các cặp ngoặc tròn cân bằng. Đảo ngược phần chữ nằm trong mỗi cặp ngoặc, làm từ cặp trong cùng ra ngoài, rồi trả về chuỗi kết quả không còn dấu ngoặc.
+
+### Cách nghĩ
+
+- **Cách tự nhiên (dùng ngăn xếp):** gặp `(` thì mở một "tầng" mới; gặp `)` thì lấy tầng hiện tại ra, đảo ngược, nối vào tầng bên ngoài. Cách này đúng và dễ viết, nhưng mỗi ký tự có thể bị đảo lại một lần cho mỗi tầng ngoặc bao quanh nó: O(n²) khi lồng sâu.
+- **Câu hỏi mở khóa:** cuối cùng mỗi chữ nằm ở đâu? Một chữ nằm trong **lẻ** tầng ngoặc thì bị đọc ngược, **chẵn** tầng thì đọc xuôi. Thay vì thực sự đảo chuỗi, ta có thể **đọc** chuỗi theo đúng thứ tự cuối cùng.
+- Hãy hình dung một con trỏ có **hướng**. Khi nó chạm vào một dấu ngoặc, nó **nhảy sang dấu ngoặc ghép cặp** và **quay đầu**. Như đi qua một "lỗ sâu" (wormhole): vào ở cửa này, ra ở cửa kia, đi ngược chiều.
+- Vì sao đúng? Đi xuôi tới `(`, nhảy sang `)` tương ứng và đi ngược: ta đọc nội dung cặp ngoặc từ phải sang trái, đúng là phép đảo. Gặp cặp lồng bên trong khi đang đi ngược, ta nhảy và quay đầu lần nữa, nên phần bên trong được đọc xuôi: hai lần đảo triệt tiêu nhau.
+- Chỉ cần biết mỗi dấu ngoặc ghép với dấu nào: một lượt ngăn xếp như ở [20. Valid Parentheses](#p0020).
+
+### Kiến thức cần có trước
+
+- Ghép cặp ngoặc bằng ngăn xếp: [20. Valid Parentheses](#p0020).
+- Quan sát "đảo hai lần thì như không đảo" (tính chẵn lẻ).
+- Duyệt mảng với bước nhảy `+1` / `-1`.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "(u(love)i)"` (chỉ số 0..9), bảng ghép cặp: `0 ↔ 9`, `2 ↔ 7`.
+
+```mermaid
+flowchart LR
+    A["i=0 '('<br/>nhảy tới 9, đi ngược"] --> B["i=8 'i'<br/>ghi i"]
+    B --> C["i=7 ')'<br/>nhảy tới 2, đi xuôi"]
+    C --> D["i=3..6<br/>ghi l,o,v,e"]
+    D --> E["i=7 ')'<br/>nhảy tới 2, đi ngược"]
+    E --> F["i=1 'u'<br/>ghi u"]
+    F --> G["i=0 '('<br/>nhảy tới 9, đi xuôi"]
+    G --> H["i=10: hết chuỗi"]
+    H --> R(["iloveu"])
+```
+
+Quy tắc của con trỏ:
+
+```mermaid
+flowchart TD
+    S["Vị trí i, hướng step"] --> Q{"s[i] là dấu ngoặc?"}
+    Q -- "Có" --> J["i = vị trí ghép cặp<br/>step = -step"]
+    Q -- "Không" --> W["Ghi s[i] vào kết quả"]
+    J --> MOVE["i = i + step"]
+    W --> MOVE
+    MOVE --> C{"i còn trong chuỗi?"}
+    C -- "Có" --> S
+    C -- "Không" --> DONE(["Trả kết quả"])
+```
+
+Mỗi cặp ngoặc bị chạm đúng hai lần tính chung cho cả hai dấu (một lần mỗi chiều), mỗi chữ được ghi đúng một lần, nên tổng số bước là O(n).
+
+### Các bước giải
+
+1. Duyệt chuỗi với ngăn xếp chỉ số `(`; gặp `)` thì lấy chỉ số đỉnh ra và ghi `pair[i] = j`, `pair[j] = i`.
+2. Đặt `i = 0`, `step = 1`.
+3. Trong khi `i` còn trong chuỗi: nếu `s[i]` là ngoặc thì `i = pair[i]` và đổi dấu `step`; ngược lại ghi `s[i]`. Sau đó `i += step`.
+4. Trả về các chữ đã ghi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt ghép cặp và một lượt đi, mỗi vị trí được thăm số lần bị chặn.
+- **Bộ nhớ:** O(n) cho bảng ghép cặp, ngăn xếp và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Thay vì **biến đổi** dữ liệu nhiều lần, đôi khi chỉ cần **đọc** nó theo thứ tự đúng.
+- Đảo lồng nhau tuân theo tính chẵn lẻ: hai lần đảo triệt tiêu nhau.
+- Tiền xử lý "dấu ngoặc nào ghép với dấu nào" là một kỹ thuật dùng lại được ở nhiều bài phân tích chuỗi có ngoặc.
+- Lời giải ngăn xếp O(n²) vẫn đủ nhanh với đầu vào nhỏ; hãy biết cả hai và hiểu vì sao cách "lỗ sâu" tốt hơn.
+
+### Bài nâng cao gợi ý
+
+- [394. Decode String](#p0394): ngăn xếp theo tầng ngoặc, mỗi tầng lặp lại chuỗi bên trong.
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856): giá trị phụ thuộc độ sâu lồng nhau, có lời giải O(1) bộ nhớ nhờ đếm độ sâu.
+- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): ghép cặp bằng ngăn xếp để biết ngoặc nào thừa.
+- [32. Longest Valid Parentheses](#p0032): chuỗi ngoặc hợp lệ dài nhất, ngăn xếp chỉ số hoặc DP.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
+- [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Stack, String)
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Stack, String)
+- [1021. Remove Outermost Parentheses](#p1021) (Bracket Sequences, Stack, String)

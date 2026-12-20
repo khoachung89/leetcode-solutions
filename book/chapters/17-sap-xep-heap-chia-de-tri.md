@@ -47,6 +47,8 @@ flowchart TD
 | 973 | [K Closest Points to Origin](#p0973) | Trung bình | Quickselect on squared distance |
 | 1046 | [Last Stone Weight](#p1046) | Dễ | Max-heap simulation |
 | 1051 | [Height Checker](#p1051) | Dễ | Counting sort, then compare position by position |
+| 1122 | [Relative Sort Array](#p1122) | Dễ | Counting sort guided by the order of arr2 |
+| 1200 | [Minimum Absolute Difference](#p1200) | Dễ | Sort, then scan adjacent gaps |
 
 ---
 
@@ -1129,14 +1131,164 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [75. Sort Colors](02-hai-con-tro.md#p0075): sắp xếp mảng chỉ có ba giá trị; có thể đếm, hoặc làm trong một lượt với ba con trỏ.
-- [1122. Relative Sort Array](https://leetcode.com/problems/relative-sort-array/): sắp xếp đếm với thứ tự do một mảng khác quy định.
+- [1122. Relative Sort Array](#p1122): sắp xếp đếm với thứ tự do một mảng khác quy định.
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581): cũng so mảng với bản đã sắp, nhưng hỏi đoạn ngắn nhất cần sắp lại.
 
 ### Bài liên quan (cùng tag)
 
+- [1122. Relative Sort Array](#p1122) (Array, Bubble Sort, Counting Sort, Sorting)
 - [75. Sort Colors](02-hai-con-tro.md#p0075) (Array, Bubble Sort, Sorting)
 - [274. H-Index](01-mang-va-bang-bam.md#p0274) (Array, Counting Sort, Sorting)
 - [561. Array Partition](05-toan-va-bit.md#p0561) (Array, Counting Sort, Sorting)
 - [912. Sort an Array](#p0912) (Array, Counting Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+
+---
+
+## <a id="p1122"></a>1122. Relative Sort Array
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/relative-sort-array/) · [Lời giải 4 ngôn ngữ](../../easy/1122-relative-sort-array/)
+
+### Bài toán hỏi gì
+
+Sắp xếp lại mảng thứ nhất sao cho các giá trị có mặt trong mảng thứ hai đứng trước, theo đúng thứ tự xuất hiện trong mảng thứ hai (các bản sao của cùng giá trị đứng liền nhau); các giá trị còn lại xếp ở cuối theo thứ tự tăng dần.
+
+### Cách nghĩ
+
+- **Cách tổng quát:** đây là sắp xếp với một **khóa tùy biến**. Gán cho mỗi giá trị trong `arr2` thứ hạng bằng vị trí của nó; giá trị không có trong `arr2` nhận thứ hạng `len(arr2)` (đứng sau tất cả). Sắp xếp `arr1` theo cặp `(thứ hạng, giá trị)` là xong, O(n log n). Cách này luôn đúng, bất kể miền giá trị.
+- **Câu hỏi khai thác giới hạn:** giá trị chỉ nằm trong `0..1000`. Khi miền giá trị nhỏ, ta không cần so sánh mà chỉ cần **đếm**: đếm số lần xuất hiện của mỗi giá trị, rồi "in" chúng ra theo thứ tự mong muốn. Đó là **sắp xếp đếm (counting sort)**, O(n + R).
+- **Thứ tự in ra:** đầu tiên đi theo `arr2`, in mỗi giá trị đúng số lần đã đếm rồi xóa số đếm về 0. Sau đó quét mảng đếm từ 0 lên 1000: những giá trị còn số đếm chính là phần "thừa", và quét tăng dần thì chúng tự động đã được sắp xếp.
+- Bài học chung: **đọc kỹ giới hạn** có thể biến bài sắp xếp so sánh thành bài đếm tuyến tính.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa tùy biến (hàm `key`, hàm so sánh).
+- Sắp xếp đếm: mảng đếm theo giá trị, như trong [75. Sort Colors](02-hai-con-tro.md#p0075).
+- Bảng băm để tra thứ hạng (cho cách tổng quát).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `arr1 = [2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19]`, `arr2 = [2, 1, 4, 3, 9, 6]`:
+
+```mermaid
+flowchart LR
+    C["Đếm arr1:<br/>1:1, 2:3, 3:2, 4:1,<br/>6:1, 7:1, 9:1, 19:1"] --> A["Theo arr2:<br/>2,2,2, 1, 4, 3,3, 9, 6<br/>(xóa đếm các giá trị này)"]
+    A --> L["Quét 0..1000 phần còn lại:<br/>7, 19"]
+    L --> R(["[2,2,2,1,4,3,3,9,6,7,19]"])
+```
+
+Chọn cách nào tùy theo miền giá trị:
+
+```mermaid
+flowchart TD
+    Q{"Miền giá trị nhỏ?<br/>(ví dụ 0..1000)"} -- "Có" --> CS["Sắp xếp đếm<br/>O(n + R)"]
+    Q -- "Không" --> KS["Sắp xếp theo khóa<br/>(thứ hạng trong arr2, giá trị)<br/>O(n log n)"]
+```
+
+### Các bước giải
+
+1. Tạo mảng `count` kích thước 1001; đếm số lần xuất hiện của mỗi giá trị trong `arr1`.
+2. Duyệt `arr2`: với mỗi `x`, thêm `x` vào kết quả `count[x]` lần rồi đặt `count[x] = 0`.
+3. Duyệt `v` từ 0 tới 1000: thêm `v` vào kết quả `count[v]` lần.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m + R), với n, m là độ dài hai mảng và R = 1001 giá trị có thể có.
+- **Bộ nhớ:** O(R) cho mảng đếm (chưa kể mảng kết quả).
+
+### Sau bài này bạn nên biết
+
+- **Miền giá trị nhỏ → nghĩ tới đếm** thay vì so sánh; sắp xếp đếm phá được giới hạn O(n log n).
+- Sắp xếp theo khóa ghép `(ưu tiên, giá trị)` là công cụ tổng quát cho mọi kiểu "thứ tự tùy biến".
+- Nhớ xóa số đếm sau khi đã in theo `arr2`, nếu không các giá trị đó bị in lại ở phần cuối.
+
+### Bài nâng cao gợi ý
+
+- [791. Custom Sort String](01-mang-va-bang-bam.md#p0791): cùng ý tưởng sắp theo thứ tự cho trước, trên các ký tự của chuỗi.
+- [75. Sort Colors](02-hai-con-tro.md#p0075): sắp xếp ba giá trị, có thể đếm hoặc dùng ba con trỏ trong một lượt.
+- [451. Sort Characters By Frequency](#p0451): đếm tần suất rồi sắp theo tần suất, có thể dùng thùng (bucket).
+- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): sắp xếp với khóa ghép (tần suất tăng, giá trị giảm).
+
+### Bài liên quan (cùng tag)
+
+- [75. Sort Colors](02-hai-con-tro.md#p0075) (Array, Bubble Sort, Quicksort, Sorting)
+- [1051. Height Checker](#p1051) (Array, Bubble Sort, Counting Sort, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Quicksort, Sorting)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
+- [217. Contains Duplicate](01-mang-va-bang-bam.md#p0217) (Array, Hash Table, Sorting)
+
+---
+
+## <a id="p1200"></a>1200. Minimum Absolute Difference
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference/) · [Lời giải 4 ngôn ngữ](../../easy/1200-minimum-absolute-difference/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên đôi một khác nhau. Tìm hiệu nhỏ nhất giữa hai phần tử bất kỳ, rồi liệt kê mọi cặp `[a, b]` (với `a < b`) đạt đúng hiệu đó, theo thứ tự tăng dần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp, tính hiệu, giữ hiệu nhỏ nhất và các cặp đạt được: O(n²), lại phải sắp xếp kết quả.
+- **Câu hỏi mở khóa:** hai số gần nhau nhất có quan hệ gì sau khi sắp xếp? Chúng phải **đứng cạnh nhau**. Nếu có số `c` nằm giữa `a < c < b` thì `c - a` và `b - c` đều nhỏ hơn `b - a`, mâu thuẫn với việc `a, b` gần nhau nhất.
+- Vậy sau khi sắp xếp, chỉ cần xét `n - 1` cặp kề nhau thay vì `n²/2` cặp. Các cặp kề lấy theo thứ tự từ trái sang phải đã tự động **tăng dần**, đúng yêu cầu đầu ra.
+- Đây là mẫu quen thuộc: **sắp xếp để biến quan hệ "gần nhau" thành quan hệ "kề nhau"**.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng (và nhớ dùng hàm so sánh số trong JS: `(x, y) => x - y`).
+- Duyệt các cặp phần tử kề nhau.
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [3, 8, -10, 23, 19, -4, -14, 27]`:
+
+```mermaid
+flowchart LR
+    S["Sắp xếp:<br/>-14, -10, -4, 3, 8, 19, 23, 27"] --> G["Khoảng cách kề nhau:<br/>4, 6, 7, 5, 11, 4, 4"]
+    G --> M["Nhỏ nhất = 4"]
+    M --> R(["[-14,-10], [19,23], [23,27]"])
+```
+
+Vì sao chỉ cần xét cặp kề nhau:
+
+```mermaid
+flowchart TD
+    A["Giả sử a < c < b sau khi sắp xếp"] --> B["c - a < b - a và b - c < b - a"]
+    B --> C(["Cặp a, b không thể là cặp gần nhất<br/>nên cặp gần nhất luôn kề nhau"])
+```
+
+### Các bước giải
+
+1. Sắp xếp một bản sao của mảng.
+2. Duyệt các cặp kề nhau, tìm hiệu nhỏ nhất.
+3. Duyệt lần nữa, thu mọi cặp kề nhau có hiệu bằng giá trị đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; hai lượt duyệt là O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Sắp xếp biến bài "cặp gần nhất" từ O(n²) thành O(n log n).
+- Có thể làm trong một lượt: khi gặp hiệu nhỏ hơn thì xóa danh sách cũ, bằng thì thêm vào. Hai lượt thì dễ đọc hơn.
+- Trong JS/TS, `sort()` mặc định so sánh theo chuỗi: `[-10, 3, 23].sort()` cho thứ tự sai. Luôn truyền hàm so sánh.
+- Đề cho phần tử khác nhau nên hiệu nhỏ nhất luôn dương; nếu có trùng lặp, hiệu 0 sẽ xuất hiện và cách làm vẫn đúng.
+
+### Bài nâng cao gợi ý
+
+- [530. Minimum Absolute Difference in BST](13-cay-nhi-phan.md#p0530): duyệt trung thứ tự cây BST cho dãy đã sắp xếp, rồi so các phần tử kề nhau.
+- [539. Minimum Time Difference](05-toan-va-bit.md#p0539): cùng ý tưởng nhưng trên vòng tròn 24 giờ, phải xét thêm cặp cuối với đầu.
+- [164. Maximum Gap](#p0164): khoảng cách kề nhau lớn nhất trong thời gian tuyến tính bằng ý tưởng chia ngăn (bucket).
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)

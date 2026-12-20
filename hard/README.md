@@ -1,6 +1,6 @@
 # Hard problems
 
-177 solved. Back to the [main index](../README.md).
+186 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -181,3 +181,12 @@
 | 1092 | [Shortest Common Supersequence](1092-shortest-common-supersequence/solution.md) | Hard | String, Dynamic Programming, Longest Common Subsequence | LCS table and reconstruction |
 | 1095 | [Find in Mountain Array](1095-find-in-mountain-array/solution.md) | Hard | Array, Binary Search, Interactive, Ternary Search | Three binary searches |
 | 1096 | [Brace Expansion II](1096-brace-expansion-ii/solution.md) | Hard | Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting | Recursive descent parser: union of concatenation products of sets |
+| 1106 | [Parsing A Boolean Expression](1106-parsing-a-boolean-expression/solution.md) | Hard | String, Stack, Recursion | Stack: reduce each group when its ')' arrives |
+| 1125 | [Smallest Sufficient Team](1125-smallest-sufficient-team/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Bitmask | Bitmask DP over covered skill sets with parent pointers |
+| 1147 | [Longest Chunked Palindrome Decomposition](1147-longest-chunked-palindrome-decomposition/solution.md) | Hard | Two Pointers, String, Dynamic Programming, Greedy, Rolling Hash, Hash Function | Greedy: match the shortest equal prefix and suffix, then recurse inward |
+| 1157 | [Online Majority Element In Subarray](1157-online-majority-element-in-subarray/solution.md) | Hard | Array, Binary Search, Design, Binary Indexed Tree, Segment Tree, Sqrt Decomposition, Boyer–Moore Majority Vote Algorithm | Segment tree of Boyer-Moore votes + binary search on positions |
+| 1163 | [Last Substring in Lexicographical Order](1163-last-substring-in-lexicographical-order/solution.md) | Hard | Two Pointers, String, Lyndon Factorization | Two candidate starts with skip-ahead comparison |
+| 1172 | [Dinner Plate Stacks](1172-dinner-plate-stacks/solution.md) | Hard | Hash Table, Stack, Design, Heap (Priority Queue) | List of stacks plus a lazy min-heap of indexes with room |
+| 1178 | [Number of Valid Words for Each Puzzle](1178-number-of-valid-words-for-each-puzzle/solution.md) | Hard | Array, Hash Table, String, Bit Manipulation, Trie | Letter bitmasks counted in a hash map, then subset enumeration per puzzle |
+| 1187 | [Make Array Strictly Increasing](1187-make-array-strictly-increasing/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence | DP over last value with binary search in sorted arr2 |
+| 1192 | [Critical Connections in a Network](1192-critical-connections-in-a-network/solution.md) | Hard | Depth-First Search, Graph Theory, Biconnected Component, Bridge (Graph) | Tarjan's bridge finding (discovery time and low-link, iterative DFS) |

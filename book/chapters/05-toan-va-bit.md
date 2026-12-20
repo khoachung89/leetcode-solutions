@@ -160,6 +160,15 @@ flowchart TD
 | 1037 | [Valid Boomerang](#p1037) | Dễ | Cross product is non-zero |
 | 1073 | [Adding Two Negabinary Numbers](#p1073) | Trung bình | Column addition in base -2 with a carry of -(sum >> 1) |
 | 1093 | [Statistics from a Large Sample](#p1093) | Trung bình | Statistics straight from the frequency table, median by cumulative counts |
+| 1103 | [Distribute Candies to People](#p1103) | Dễ | Simulate the growing handouts round by round |
+| 1104 | [Path In Zigzag Labelled Binary Tree](#p1104) | Trung bình | Mirror the label inside its row, then halve to climb |
+| 1131 | [Maximum of Absolute Value Expression](#p1131) | Trung bình | Expand absolute values into 4 sign cases, max minus min |
+| 1154 | [Day of the Year](#p1154) | Dễ | Sum month lengths with the Gregorian leap-year rule |
+| 1175 | [Prime Arrangements](#p1175) | Dễ | Sieve to count primes, then p! times (n - p)! modulo 1e9+7 |
+| 1177 | [Can Make Palindrome from Substring](#p1177) | Trung bình | Prefix XOR of letter-parity bitmasks |
+| 1178 | [Number of Valid Words for Each Puzzle](#p1178) | Khó | Letter bitmasks counted in a hash map, then subset enumeration per puzzle |
+| 1184 | [Distance Between Bus Stops](#p1184) | Dễ | One direction's sum versus the total minus it |
+| 1185 | [Day of the Week](#p1185) | Dễ | Count days from a known Friday (1971-01-01), modulo 7 |
 
 ---
 
@@ -1650,16 +1659,16 @@ flowchart LR
 
 - [263. Ugly Number](#p0263): phân tích một số theo vài ước nguyên tố cố định.
 - [264. Ugly Number II](10-quy-hoach-dong.md#p0264): sinh dãy số theo thứ tự từ các ước nguyên tố, dùng nhiều con trỏ.
-- [1175. Prime Arrangements](https://leetcode.com/problems/prime-arrangements/): dùng chính phép đếm số nguyên tố của bài này rồi kết hợp tổ hợp.
+- [1175. Prime Arrangements](#p1175): dùng chính phép đếm số nguyên tố của bài này rồi kết hợp tổ hợp.
 
 ### Bài liên quan (cùng tag)
 
+- [1175. Prime Arrangements](#p1175) (Math, Primality Test, Prime Number Sieve, Sieve Theory)
 - [866. Prime Palindrome](#p0866) (Math, Number Theory, Primality Test)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
 - [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Math, Number Theory)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
 - [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
-- [149. Max Points on a Line](#p0149) (Array, Math)
 
 ---
 
@@ -2307,7 +2316,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1178. Number of Valid Words for Each Puzzle](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/): bitmask chữ cái kết hợp duyệt tập con của mask.
+- [1178. Number of Valid Words for Each Puzzle](#p1178): bitmask chữ cái kết hợp duyệt tập con của mask.
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187): mã hóa chuỗi DNA thành số nguyên bằng bit để so sánh nhanh.
 - [78. Subsets](09-quay-lui.md#p0078): liệt kê tập con bằng bitmask, nền tảng của tư duy "tập = số".
 
@@ -2315,10 +2324,10 @@ flowchart TD
 
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Bit Manipulation, String)
 - [943. Find the Shortest Superstring](10-quy-hoach-dong.md#p0943) (Array, Bit Manipulation, String)
+- [1177. Can Make Palindrome from Substring](#p1177) (Array, Bit Manipulation, String)
+- [1178. Number of Valid Words for Each Puzzle](#p1178) (Array, Bit Manipulation, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
-- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, String)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 
 ---
 
@@ -4637,7 +4646,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [70. Climbing Stairs](10-quy-hoach-dong.md#p0070): cùng công thức Fibonacci, khoác "áo" đếm số cách leo cầu thang.
-- [1137. N-th Tribonacci Number](https://leetcode.com/problems/n-th-tribonacci-number/): phụ thuộc ba số trước, giữ ba biến lăn.
+- [1137. N-th Tribonacci Number](10-quy-hoach-dong.md#p1137): phụ thuộc ba số trước, giữ ba biến lăn.
 - [746. Min Cost Climbing Stairs](10-quy-hoach-dong.md#p0746): truy hồi hai bước trước nhưng lấy min thay vì cộng.
 - [198. House Robber](10-quy-hoach-dong.md#p0198): truy hồi hai trạng thái trước với lựa chọn lấy hoặc bỏ.
 
@@ -4725,7 +4734,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164): khoảng cách lớn nhất giữa hai phần tử kề nhau sau sắp xếp, dùng ý tưởng chia ngăn (bucket).
-- [1200. Minimum Absolute Difference](https://leetcode.com/problems/minimum-absolute-difference/): cùng nhận xét "chỉ cặp kề nhau", nhưng liệt kê mọi cặp đạt giá trị nhỏ nhất.
+- [1200. Minimum Absolute Difference](17-sap-xep-heap-chia-de-tri.md#p1200): cùng nhận xét "chỉ cặp kề nhau", nhưng liệt kê mọi cặp đạt giá trị nhỏ nhất.
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220): tìm cặp gần nhau về giá trị trong một cửa sổ chỉ số, dùng ngăn.
 
 ### Bài liên quan (cùng tag)
@@ -5386,7 +5395,7 @@ flowchart TD
 
 - [836. Rectangle Overlap](#p0836): kiểm tra giao của hai hình chữ nhật bất kỳ bằng giao các khoảng.
 - [223. Rectangle Area](#p0223): tính diện tích hợp của hai hình chữ nhật qua phần giao.
-- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): nhiều thao tác cộng trên các khoảng bất kỳ, dùng mảng hiệu.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): nhiều thao tác cộng trên các khoảng bất kỳ, dùng mảng hiệu.
 
 ### Bài liên quan (cùng tag)
 
@@ -6959,8 +6968,8 @@ Ví dụ `[1, 1, 2]`: XOR = 2, số lượng lẻ, Alice thua. Thật vậy, xó
 - [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Game Theory, Math, Zero-Sum Game)
 - [877. Stone Game](10-quy-hoach-dong.md#p0877) (Array, Game Theory, Math, Zero-Sum Game)
 - [1025. Divisor Game](#p1025) (Brainteaser, Game Theory, Impartial Game, Math)
+- [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Game Theory, Math, Zero-Sum Game)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Math)
-- [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Game Theory, Math)
 
 ---
 
@@ -8644,7 +8653,7 @@ flowchart TD
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Dynamic Programming, Math, Memoization)
 - [509. Fibonacci Number](#p0509) (Dynamic Programming, Math, Memoization)
 - [913. Cat and Mouse](10-quy-hoach-dong.md#p0913) (Dynamic Programming, Math, Memoization)
-- [62. Unique Paths](10-quy-hoach-dong.md#p0062) (Dynamic Programming, Math)
+- [1137. N-th Tribonacci Number](10-quy-hoach-dong.md#p1137) (Dynamic Programming, Math, Memoization)
 
 ---
 
@@ -8872,7 +8881,7 @@ Với ví dụ này, `pair[0] = 2` (cặp `(2,1)` và `(1,2)`) và `sub[11] = 3`
 
 ### Bài nâng cao gợi ý
 
-- [1178. Number of Valid Words for Each Puzzle](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/): biểu diễn từ thành bitmask và đếm theo tập con, cùng tư duy "tập con của mặt nạ".
+- [1178. Number of Valid Words for Each Puzzle](#p1178): biểu diễn từ thành bitmask và đếm theo tập con, cùng tư duy "tập con của mặt nạ".
 - [338. Counting Bits](#p0338): quy hoạch động trên bit ở mức nhập môn.
 - [78. Subsets](09-quay-lui.md#p0078): liệt kê tập con, nền tảng để hiểu duyệt tập con bằng bitmask.
 
@@ -9947,3 +9956,769 @@ flowchart TD
 - [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
 - [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
 - [204. Count Primes](#p0204) (Array, Math)
+
+---
+
+## <a id="p1103"></a>1103. Distribute Candies to People
+
+**Độ khó:** Dễ · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/distribute-candies-to-people/) · [Lời giải 4 ngôn ngữ](../../easy/1103-distribute-candies-to-people/)
+
+### Bài toán hỏi gì
+
+Có `n` người đứng thành vòng tròn. Ta phát kẹo lần lượt: lần thứ nhất 1 viên, lần thứ hai 2 viên, lần thứ ba 3 viên... cứ thế đi vòng quanh nhiều lượt; lần phát cuối cùng chỉ đưa phần kẹo còn lại. Hỏi cuối cùng mỗi người nhận được bao nhiêu viên.
+
+### Cách nghĩ
+
+- **Mô phỏng trực tiếp có chậm không?** Câu hỏi đầu tiên với bài mô phỏng luôn là: *vòng lặp chạy bao nhiêu lần?* Số kẹo có thể tới 10⁹, nghe thì đáng sợ, nhưng ta không phát từng viên mà phát từng **lần**, và mỗi lần lớn hơn lần trước 1.
+- **Quan sát then chốt:** sau `k` lần phát, tổng đã phát là `1 + 2 + ... + k = k(k+1)/2`. Muốn tổng này đạt 10⁹ thì `k` chỉ cỡ `√(2 · 10⁹) ≈ 44 721`. Vậy mô phỏng chỉ tốn khoảng 45 nghìn bước, rất nhẹ.
+- **Có công thức đóng không?** Có: dùng căn bậc hai để biết đã phát trọn bao nhiêu lần, rồi cộng cấp số cộng cho từng người. Nhưng công thức dễ sai lệch một đơn vị (off-by-one) ở lần cuối và người cuối, trong khi không đem lại lợi ích thực tế ở giới hạn này. Đây là bài học đáng nhớ: **ước lượng số bước trước, rồi mới quyết định có cần toán hay không.**
+- Chi tiết duy nhất cần cẩn thận: lần phát cuối là `min(số cần phát, số còn lại)`.
+
+### Kiến thức cần có trước
+
+- Tổng cấp số cộng `1 + 2 + ... + k = k(k+1)/2`.
+- Phép chia lấy dư để đi vòng tròn: người nhận lần thứ `i` là `i mod n`.
+- Ước lượng độ phức tạp từ giới hạn đề bài.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 10 viên, 3 người:
+
+```mermaid
+flowchart LR
+    A["Lần 0: người 0 nhận 1<br/>còn 9"] --> B["Lần 1: người 1 nhận 2<br/>còn 7"]
+    B --> C["Lần 2: người 2 nhận 3<br/>còn 4"]
+    C --> D["Lần 3: người 0 cần 4<br/>nhận min(4, 4) = 4, còn 0"]
+    D --> R(["Kết quả [5, 2, 3]"])
+```
+
+Vòng lặp của lời giải:
+
+```mermaid
+flowchart TD
+    S["give = 1, i = 0"] --> Q{"Còn kẹo?"}
+    Q -- "Không" --> R(["Trả về result"])
+    Q -- "Có" --> M["amount = min(give, candies)"]
+    M --> U["result[i mod n] += amount<br/>candies -= amount"]
+    U --> N["give += 1, i += 1"] --> Q
+```
+
+Vì số lần phát chỉ là O(√candies), toàn bộ mô phỏng nhanh hơn cả việc khởi tạo một mảng kích thước bằng số kẹo.
+
+### Các bước giải
+
+1. Tạo mảng `result` gồm `n` số 0, đặt `give = 1`, `i = 0`.
+2. Khi còn kẹo: `amount = min(give, candies)`; cộng vào `result[i % n]`; trừ khỏi `candies`.
+3. Tăng `give` và `i` lên 1, lặp lại.
+4. Trả về `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(√candies + n), vì số lần phát tăng như căn bậc hai của tổng kẹo.
+- **Bộ nhớ:** O(n) cho mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Đừng hoảng trước con số 10⁹: hãy hỏi **vòng lặp thực sự chạy bao nhiêu lần**. Khi mỗi bước tăng dần, số bước thường chỉ cỡ căn bậc hai.
+- Tổng tam giác `k(k+1)/2` xuất hiện rất thường xuyên; nhận ra nó giúp ước lượng nhanh.
+- Khi mô phỏng đủ nhanh, ưu tiên mô phỏng: ít lỗi hơn công thức đóng.
+- Phần dư `i mod n` là cách chuẩn để đi vòng tròn qua mảng.
+
+### Bài nâng cao gợi ý
+
+- [441. Arranging Coins](08-tim-kiem-nhi-phan.md#p0441): cũng là tổng tam giác, nhưng phải tìm số hàng bằng công thức hoặc tìm kiếm nhị phân.
+- [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069): tính căn bậc hai nguyên, nền tảng nếu muốn viết lời giải bằng công thức đóng.
+- [575. Distribute Candies](01-mang-va-bang-bam.md#p0575): một bài chia kẹo khác, chuyển sang tư duy đếm số loại khác nhau bằng tập hợp.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation)
+- [258. Add Digits](#p0258) (Math, Simulation)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation)
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation)
+- [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation)
+
+---
+
+## <a id="p1104"></a>1104. Path In Zigzag Labelled Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Math, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/path-in-zigzag-labelled-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1104-path-in-zigzag-labelled-binary-tree/)
+
+### Bài toán hỏi gì
+
+Một cây nhị phân đầy đủ vô hạn được đánh số theo từng tầng bắt đầu từ 1, nhưng các tầng xen kẽ đổi chiều: tầng lẻ đánh từ trái sang phải, tầng chẵn đánh từ phải sang trái (kiểu "zigzag"). Cho một nhãn, liệt kê các nhãn trên đường đi từ gốc xuống nút đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng thật các tầng của cây tới tầng chứa nhãn, ghi lại vị trí của từng nhãn, rồi leo ngược lên. Nhãn tới 10⁶ thì cây có khoảng 2 · 10⁶ nút, tốn bộ nhớ và thời gian không cần thiết.
+- **Nhớ lại cây đánh số kiểu heap:** nếu đánh số bình thường (mọi tầng trái sang phải) thì cha của `x` đơn giản là `x / 2`, con là `2x` và `2x + 1`. Đây là cách lưu heap trong mảng.
+- **Câu hỏi then chốt:** zigzag khác cách đánh thường ở chỗ nào? Mỗi tầng `d` vẫn chứa **đúng tập nhãn** `2^d .. 2^(d+1) - 1`, chỉ là thứ tự bị **đảo ngược** ở một nửa số tầng. Đảo ngược trong đoạn `[start, end]` biến `x` thành **ảnh gương** `start + end - x`.
+- **Leo một tầng:** lấy ảnh gương của nhãn hiện tại (đổi sang số "thường"), chia đôi để ra cha trong cây thường. Vì tầng phía trên có chiều ngược lại, số vừa thu được chính là ảnh gương của nhãn zigzag của cha. Hai lần đảo gộp lại thành một công thức gọn: `cha = (start + end - nhãn) / 2`, với `start`, `end` là biên của tầng **hiện tại**.
+- Không cần biết tầng hiện tại là chẵn hay lẻ: công thức đúng cho mọi tầng, nhờ tính xen kẽ.
+
+### Kiến thức cần có trước
+
+- Đánh số cây nhị phân kiểu heap (cách lưu heap trong mảng): cha của `x` là `x / 2`, con là `2x` và `2x + 1`.
+- Lũy thừa của 2 và độ dài từng tầng của cây nhị phân đầy đủ.
+- Duyệt cây theo tầng kiểu zigzag: [103. Binary Tree Zigzag Level Order Traversal](13-cay-nhi-phan.md#p0103).
+
+### Ý tưởng và sơ đồ
+
+Bốn tầng đầu của cây zigzag (tầng thứ hai và thứ tư đánh số từ phải sang trái):
+
+```mermaid
+flowchart TD
+    N1["1"] --> N3["3"]
+    N1 --> N2["2"]
+    N3 --> N4["4"]
+    N3 --> N5["5"]
+    N2 --> N6["6"]
+    N2 --> N7["7"]
+    N4 --> N15["15"]
+    N4 --> N14["14"]
+    N5 --> N13["13"]
+    N5 --> N12["12"]
+```
+
+Leo từ nhãn 14 lên gốc bằng công thức ảnh gương:
+
+```mermaid
+flowchart LR
+    A["14 ở tầng [8, 15]<br/>(8 + 15 - 14) / 2 = 4"] --> B["4 ở tầng [4, 7]<br/>(4 + 7 - 4) / 2 = 3"]
+    B --> C["3 ở tầng [2, 3]<br/>(2 + 3 - 3) / 2 = 1"]
+    C --> D["1 ở tầng [1, 1]<br/>(1 + 1 - 1) / 2 = 0, dừng"]
+    D --> R(["Đảo ngược: [1, 3, 4, 14]"])
+```
+
+Mỗi bước, `start` giảm một nửa và `end = 2 · start - 1`, nên chỉ cần một biến để theo dõi tầng.
+
+### Các bước giải
+
+1. Tìm `start` là lũy thừa của 2 lớn nhất không vượt quá `label` (nhãn đầu tầng).
+2. Lặp khi `label ≥ 1`: ghi `label` vào đường đi; `end = 2 · start - 1`; `label = (start + end - label) / 2`; `start = start / 2`.
+3. Đảo ngược danh sách (ta thu từ dưới lên) và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log label), mỗi tầng một bước.
+- **Bộ nhớ:** O(log label) cho đường đi.
+
+### Sau bài này bạn nên biết
+
+- **Cây đầy đủ không cần dựng ra:** với cách đánh số kiểu heap, quan hệ cha con là phép tính số học.
+- Khi một cấu trúc "gần giống" cấu trúc quen thuộc, hãy tìm **phép biến đổi** đưa nó về cấu trúc quen thuộc (ở đây là phép lấy ảnh gương), giải ở đó rồi đổi ngược lại.
+- Ảnh gương của `x` trong đoạn `[a, b]` là `a + b - x`: một công cụ nhỏ dùng được rất nhiều nơi.
+- Cẩn thận tràn số khi tính `start + end` ở ngôn ngữ dùng `int` 32 bit với nhãn lớn; lời giải C# dùng `long` cho chắc chắn.
+
+### Bài nâng cao gợi ý
+
+- [103. Binary Tree Zigzag Level Order Traversal](13-cay-nhi-phan.md#p0103): duyệt cây theo tầng kiểu zigzag, phiên bản trên cây thật.
+- [662. Maximum Width of Binary Tree](13-cay-nhi-phan.md#p0662): dùng chỉ số kiểu heap (`2i`, `2i + 1`) để đo độ rộng từng tầng.
+- [222. Count Complete Tree Nodes](13-cay-nhi-phan.md#p0222): khai thác tính chất cây đầy đủ để đếm nút nhanh hơn O(n).
+- [236. Lowest Common Ancestor of a Binary Tree](13-cay-nhi-phan.md#p0236): tìm tổ tiên chung; trong cây đánh số heap chỉ cần chia đôi nhãn lớn hơn cho tới khi hai nhãn bằng nhau.
+
+### Bài liên quan (cùng tag)
+
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Math, Tree)
+- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Tree)
+- [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Tree, Tree)
+- [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Tree, Tree)
+- [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Binary Tree, Tree)
+- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Binary Tree, Tree)
+
+---
+
+## <a id="p1131"></a>1131. Maximum of Absolute Value Expression
+
+**Độ khó:** Trung bình · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-of-absolute-value-expression/) · [Lời giải 4 ngôn ngữ](../../medium/1131-maximum-of-absolute-value-expression/)
+
+### Bài toán hỏi gì
+
+Có hai mảng cùng độ dài. Với mỗi cặp chỉ số `i, j`, ta cộng ba khoảng cách: độ lệch giữa hai phần tử của mảng thứ nhất, độ lệch giữa hai phần tử của mảng thứ hai, và độ lệch giữa hai chỉ số (tất cả lấy trị tuyệt đối). Tìm tổng lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(i, j)`, O(n²). Với n tới 40 000 thì khoảng 1,6 tỉ phép tính, quá chậm.
+- **Cái gì làm khó?** Chính các dấu trị tuyệt đối: chúng trộn `i` và `j` vào nhau nên không tách được thành "phần của `i`" trừ "phần của `j`". Nếu không có trị tuyệt đối, `(a[i] - a[j]) + (b[i] - b[j]) + (i - j)` = `f(i) - f(j)` với `f(k) = a[k] + b[k] + k`, và bài toán chỉ còn là `max f - min f`, O(n).
+- **Câu hỏi mở khóa:** làm sao "gỡ" trị tuyệt đối? Dùng đẳng thức `|x| = max(x, -x)`. Tổng ba trị tuyệt đối bằng **max trên mọi cách chọn dấu** của tổng có dấu. Mỗi cách chọn dấu cho ra một biểu thức tách được thành `f(i) - f(j)`.
+- Có 8 cách chọn dấu, nhưng biểu thức đối xứng theo `i, j` nên có thể giả sử `i ≥ j`, cố định dấu của `|i - j|` là `+`. Còn lại 4 tổ hợp `(p, q)` với `p, q ∈ {+1, -1}`.
+- Với mỗi tổ hợp, `max f - min f` không bao giờ vượt quá đáp án thật (mỗi tổng có dấu ≤ tổng trị tuyệt đối), và tổ hợp "đúng dấu" của cặp tối ưu đạt đúng đáp án. Vì vậy lấy max của 4 giá trị là chính xác.
+
+Đây là mẹo kinh điển với **khoảng cách Manhattan**: `|dx| + |dy| = max(|dx + dy|, |dx - dy|)`, biến bài khoảng cách thành bài max/min trên các "tọa độ xoay".
+
+### Kiến thức cần có trước
+
+- Trị tuyệt đối và đẳng thức `|x| = max(x, -x)`.
+- Mẫu "max hiệu `f(i) - f(j)`" như trong [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): chỉ cần theo dõi max và min.
+- Khoảng cách Manhattan trên lưới.
+
+### Ý tưởng và sơ đồ
+
+Gỡ trị tuyệt đối biến một bài O(n²) thành bốn lượt quét O(n):
+
+```mermaid
+flowchart TD
+    E["|a_i - a_j| + |b_i - b_j| + |i - j|"] --> M["= max trên các dấu p, q<br/>của f(i) - f(j)"]
+    M --> F1["p=+1, q=+1<br/>f = a + b + k"]
+    M --> F2["p=+1, q=-1<br/>f = a - b + k"]
+    M --> F3["p=-1, q=+1<br/>f = -a + b + k"]
+    M --> F4["p=-1, q=-1<br/>f = -a - b + k"]
+    F1 --> R["Mỗi trường hợp: max f - min f"]
+    F2 --> R
+    F3 --> R
+    F4 --> R
+    R --> A(["Đáp án = lớn nhất trong 4 giá trị"])
+```
+
+Ví dụ nhỏ `a = [1, 2, 3, 4]`, `b = [-1, 4, 5, 6]`, xét trường hợp `p = +1, q = +1`:
+
+```mermaid
+flowchart LR
+    K0["k=0: f = 1 - 1 + 0 = 0"] --> K1["k=1: f = 2 + 4 + 1 = 7"]
+    K1 --> K2["k=2: f = 3 + 5 + 2 = 10"]
+    K2 --> K3["k=3: f = 4 + 6 + 3 = 13"]
+    K3 --> R(["max - min = 13 - 0 = 13"])
+```
+
+Kiểm tra lại: cặp `(0, 3)` cho `3 + 7 + 3 = 13`, đúng là đáp án.
+
+### Các bước giải
+
+1. Đặt `best = 0`.
+2. Với mỗi cặp dấu `(p, q)` trong `{(1,1), (1,-1), (-1,1), (-1,-1)}`:
+   1. Duyệt `k`, tính `f(k) = p·a[k] + q·b[k] + k`.
+   2. Cập nhật `hi = max(hi, f)` và `lo = min(lo, f)`.
+   3. `best = max(best, hi - lo)`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), bốn lượt quét tuyến tính.
+- **Bộ nhớ:** O(1), chỉ giữ `hi`, `lo` và `best`.
+
+### Sau bài này bạn nên biết
+
+- **Gỡ trị tuyệt đối bằng liệt kê dấu:** tổng `d` trị tuyệt đối thành max trên `2^d` tổng có dấu, mỗi tổng tách được theo biến. Với số chiều nhỏ, đây là cách nhanh nhất.
+- **Biểu thức tách được → max - min:** khi đáp án có dạng `f(i) - f(j)` và không ràng buộc thứ tự, chỉ cần max và min của `f`.
+- Tận dụng **đối xứng** (giả sử `i ≥ j`) để giảm số trường hợp từ 8 xuống 4.
+- Giá trị có thể tới khoảng 4·10⁶, vẫn vừa kiểu `int`; nhưng với ràng buộc lớn hơn nên nghĩ tới tràn số.
+
+### Bài nâng cao gợi ý
+
+- [1014. Best Sightseeing Pair](10-quy-hoach-dong.md#p1014): tách `values[i] + i` và `values[j] - j`, cùng tinh thần "tách biểu thức theo biến".
+- [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): phiên bản một chiều của "max hiệu", có thêm ràng buộc thứ tự.
+- [1584. Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/): dùng khoảng cách Manhattan giữa các điểm, nơi mẹo gỡ trị tuyệt đối rất hữu ích.
+
+### Bài liên quan (cùng tag)
+
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
+- [149. Max Points on a Line](#p0149) (Array, Math)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
+- [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
+- [204. Count Primes](#p0204) (Array, Math)
+
+---
+
+## <a id="p1154"></a>1154. Day of the Year
+
+**Độ khó:** Dễ · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/day-of-the-year/) · [Lời giải 4 ngôn ngữ](../../easy/1154-day-of-the-year/)
+
+### Bài toán hỏi gì
+
+Cho một ngày theo lịch Gregory dạng chuỗi `YYYY-MM-DD`, cho biết đó là ngày thứ mấy trong năm (ngày 1 tháng 1 là ngày thứ 1).
+
+### Cách nghĩ
+
+- **Phân rã câu hỏi:** "ngày thứ mấy trong năm" = (tổng số ngày của các tháng **đã trôi qua trọn vẹn**) + (ngày trong tháng hiện tại). Không cần thư viện ngày giờ.
+- **Chỗ duy nhất dễ sai:** tháng Hai có 29 ngày trong năm nhuận. Quy tắc Gregory có ba tầng: chia hết cho 4 thì nhuận, **trừ** năm tròn thế kỷ (chia hết cho 100), **nhưng** năm chia hết cho 400 lại nhuận. Vì thế 2000 nhuận còn 1900 thì không.
+- **Tách chuỗi:** định dạng cố định nên lấy năm, tháng, ngày theo vị trí ký tự là đủ, không cần tách theo dấu `-`.
+- Đây là bài dễ, nhưng là bài tập tốt về **xử lý trường hợp biên** và về việc biến quy tắc đời thực thành biểu thức logic chính xác.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi con và chuyển chuỗi thành số.
+- Phép chia lấy dư và kết hợp điều kiện bằng `and` / `or`.
+
+### Ý tưởng và sơ đồ
+
+Quy tắc năm nhuận dưới dạng cây quyết định:
+
+```mermaid
+flowchart TD
+    Y["Năm y"] --> A{"y chia hết cho 400?"}
+    A -- "Có" --> L1(["Nhuận"])
+    A -- "Không" --> B{"y chia hết cho 100?"}
+    B -- "Có" --> N1(["Không nhuận"])
+    B -- "Không" --> C{"y chia hết cho 4?"}
+    C -- "Có" --> L2(["Nhuận"])
+    C -- "Không" --> N2(["Không nhuận"])
+```
+
+Vết tính cho `2004-03-01` (2004 nhuận):
+
+```mermaid
+flowchart LR
+    P["Tách: y = 2004, m = 3, d = 1"] --> T["Tháng 2 = 29 ngày"]
+    T --> S["Tháng 1 + tháng 2<br/>= 31 + 29 = 60"]
+    S --> R(["60 + 1 = 61"])
+```
+
+Cùng ngày đó năm 2003 cho 31 + 28 + 1 = 60.
+
+### Các bước giải
+
+1. Lấy năm, tháng, ngày từ các vị trí cố định của chuỗi.
+2. Tạo bảng số ngày của 12 tháng; nếu năm nhuận thì đặt tháng Hai là 29.
+3. Cộng số ngày của các tháng từ 1 đến `tháng - 1`, cộng thêm ngày, trả kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), tối đa 11 phép cộng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Biểu thức năm nhuận chuẩn: `(y % 4 == 0 and y % 100 != 0) or y % 400 == 0`. Viết sai thứ tự điều kiện là lỗi kinh điển.
+- Mẹo **tổng tiền tố trên bảng tháng**: nếu cần trả lời nhiều truy vấn, lưu sẵn số ngày tích lũy đầu mỗi tháng.
+- Khi kiểm thử bài ngày tháng, luôn thử năm tròn thế kỷ (1900, 2000), ngày 1/1, ngày 31/12 và ngày ngay sau tháng Hai.
+
+### Bài nâng cao gợi ý
+
+- [1185. Day of the Week](#p1185): đếm số ngày từ một mốc rồi lấy dư cho 7.
+- [1360. Number of Days Between Two Dates](https://leetcode.com/problems/number-of-days-between-two-dates/): quy mỗi ngày thành "số ngày kể từ mốc" bằng chính kỹ thuật của bài này.
+- [1507. Reformat Date](https://leetcode.com/problems/reformat-date/): luyện tách và chuẩn hóa chuỗi ngày tháng.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, String)
+- [166. Fraction to Recurring Decimal](#p0166) (Math, String)
+- [168. Excel Sheet Column Title](#p0168) (Math, String)
+
+---
+
+## <a id="p1175"></a>1175. Prime Arrangements
+
+**Độ khó:** Dễ · **Tag:** Math, Primality Test, Sieve Theory, Prime Number Sieve · [Đề bài trên LeetCode](https://leetcode.com/problems/prime-arrangements/) · [Lời giải 4 ngôn ngữ](../../easy/1175-prime-arrangements/)
+
+### Bài toán hỏi gì
+
+Đếm số cách xếp các số từ 1 đến `n` thành một dãy sao cho mọi số nguyên tố đều đứng ở vị trí nguyên tố (vị trí đánh số từ 1). Kết quả lấy theo modulo 1 000 000 007.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi hoán vị rồi kiểm tra: n! hoán vị, với `n = 100` là con số khổng lồ. Không khả thi.
+- **Câu hỏi mở khóa:** điều kiện thực sự ép buộc điều gì? Gọi `p` là số số nguyên tố trong `1..n`. Vì các vị trí cũng chạy từ 1 đến `n`, nên số **vị trí** nguyên tố cũng đúng bằng `p`.
+- `p` số nguyên tố phải nằm trong `p` vị trí nguyên tố, nên chúng **lấp kín** các vị trí đó. Hệ quả: các số không nguyên tố bắt buộc nằm ở `n - p` vị trí còn lại. Điều kiện "số nguyên tố ở vị trí nguyên tố" hóa ra tương đương với "chia dãy thành hai nhóm tách biệt".
+- Hai nhóm được sắp xếp **độc lập** với nhau: nhóm nguyên tố có `p!` cách, nhóm còn lại có `(n - p)!` cách. Theo quy tắc nhân, đáp án là `p! · (n - p)!`.
+- Phần còn lại chỉ là kỹ thuật: đếm số nguyên tố bằng **sàng Eratosthenes**, và nhân giai thừa với phép modulo sau mỗi bước để không tràn số.
+
+### Kiến thức cần có trước
+
+- Quy tắc nhân trong tổ hợp, hoán vị `k!`.
+- Sàng Eratosthenes để đếm số nguyên tố nhỏ hơn hoặc bằng `n`.
+- Số học modulo: `(a · b) mod M = ((a mod M) · (b mod M)) mod M`.
+
+### Ý tưởng và sơ đồ
+
+Với `n = 5`: các số nguyên tố là 2, 3, 5 nên `p = 3`; các vị trí nguyên tố cũng là 2, 3, 5.
+
+```mermaid
+flowchart LR
+    N["n = 5"] --> S["Sàng: nguyên tố = {2, 3, 5}<br/>p = 3"]
+    S --> G1["Nhóm nguyên tố<br/>3 số vào 3 vị trí 2, 3, 5<br/>3! = 6 cách"]
+    S --> G2["Nhóm còn lại {1, 4}<br/>2 số vào vị trí 1, 4<br/>2! = 2 cách"]
+    G1 --> R(["6 · 2 = 12"])
+    G2 --> R
+```
+
+Sàng Eratosthenes: mỗi số nguyên tố `i` gạch bỏ các bội `i·i, i·i + i, ...`. Bắt đầu từ `i·i` vì các bội nhỏ hơn đã bị số nguyên tố nhỏ hơn gạch rồi.
+
+```mermaid
+flowchart TD
+    I["i = 2"] --> C{"i · i <= n?"}
+    C -- "Không" --> DONE(["Đếm các số còn đánh dấu nguyên tố"])
+    C -- "Có" --> P{"i còn là nguyên tố?"}
+    P -- "Có" --> X["Gạch i·i, i·i + i, ... đến n"] --> NX["i = i + 1"]
+    P -- "Không" --> NX
+    NX --> C
+```
+
+### Các bước giải
+
+1. Tạo mảng đánh dấu `isPrime[0..n]`, đặt 0 và 1 là không nguyên tố.
+2. Chạy sàng với `i` từ 2 khi `i · i <= n`, gạch các bội của mỗi số nguyên tố.
+3. Đếm `p` = số phần tử còn đánh dấu nguyên tố.
+4. Tính `ans = 1`, nhân lần lượt `2, 3, ..., p` rồi `2, 3, ..., n - p`, mỗi lần lấy modulo 10^9 + 7.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log log n) cho sàng, cộng O(n) cho hai giai thừa.
+- **Bộ nhớ:** O(n) cho mảng sàng.
+
+### Sau bài này bạn nên biết
+
+- **Đọc kỹ điều kiện để tìm cấu trúc ẩn:** một ràng buộc trông phức tạp có thể chỉ là "chia thành các nhóm độc lập", và khi đó đáp án là tích các cách xếp từng nhóm.
+- Sàng Eratosthenes là công cụ chuẩn khi cần biết tính nguyên tố của mọi số trong một khoảng.
+- **Tràn số khi nhân modulo:** hai số gần 10^9 nhân nhau vượt quá 2^53, nên trong JavaScript/TypeScript phải dùng `BigInt` (hoặc tách phép nhân); trong C# dùng `long`; Python thì không lo.
+- Trường hợp biên: `n = 1` không có số nguyên tố nào, đáp án là `0! · 1! = 1`.
+
+### Bài nâng cao gợi ý
+
+- [204. Count Primes](#p0204): luyện riêng sàng Eratosthenes và tối ưu của nó.
+- [2523. Closest Prime Numbers in Range](https://leetcode.com/problems/closest-prime-numbers-in-range/): dùng sàng rồi xử lý thêm trên danh sách số nguyên tố.
+- [1922. Count Good Numbers](https://leetcode.com/problems/count-good-numbers/): đếm tổ hợp theo vị trí, kết hợp lũy thừa nhanh theo modulo.
+- [46. Permutations](09-quay-lui.md#p0046): sinh hoán vị, để thấy rõ vì sao đếm bằng công thức nhanh hơn nhiều so với liệt kê.
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](#p0204) (Math, Primality Test, Prime Number Sieve, Sieve Theory)
+- [762. Prime Number of Set Bits in Binary Representation](#p0762) (Math, Primality Test)
+- [866. Prime Palindrome](#p0866) (Math, Primality Test)
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+
+---
+
+## <a id="p1177"></a>1177. Can Make Palindrome from Substring
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/can-make-palindrome-from-substring/) · [Lời giải 4 ngôn ngữ](../../medium/1177-can-make-palindrome-from-substring/)
+
+### Bài toán hỏi gì
+
+Mỗi truy vấn chỉ ra một đoạn con của chuỗi `s` và một ngân sách `k`. Được phép sắp xếp lại các ký tự của đoạn con tùy ý và thay tối đa `k` ký tự bằng chữ bất kỳ. Với mỗi truy vấn, hỏi có thể biến đoạn con thành một palindrome hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, đếm tần suất 26 chữ cái trong đoạn con. Mỗi truy vấn tốn O(độ dài đoạn), tổng có thể lên tới 10^5 · 10^5. Quá chậm.
+- **Câu hỏi thứ nhất: thật sự cần biết gì về đoạn con?** Vì được sắp xếp lại tùy ý, thứ tự không quan trọng, chỉ số lượng mỗi chữ. Một tập chữ cái xếp được thành palindrome khi và chỉ khi **tối đa một chữ có số lần lẻ** (chữ đó nằm giữa).
+- **Một lần thay giải quyết được hai chữ lẻ:** đổi một chữ lẻ `x` thành một chữ lẻ khác `y` thì cả `x` và `y` đều thành chẵn. Nếu có `odd` chữ lẻ, cần `odd / 2` (làm tròn xuống) lần thay; một chữ lẻ còn dư được đặt ở giữa. Vậy điều kiện là `odd / 2 <= k`.
+- **Câu hỏi thứ hai: chỉ cần tính chẵn lẻ, có gì rẻ hơn đếm?** Tính chẵn lẻ của 26 chữ vừa khít trong một số 26 bit, và "thêm một chữ" chính là **lật một bit**, tức phép XOR. XOR có tính chất giống phép cộng ở chỗ có thể "trừ" được: `x XOR x = 0`.
+- Vì vậy dùng **tổng tiền tố phiên bản XOR**: `prefix[i]` là mặt nạ chẵn lẻ của `s[0..i)`. Mặt nạ của đoạn `s[l..r]` là `prefix[r + 1] XOR prefix[l]`, phần chung bị triệt tiêu. Mỗi truy vấn chỉ còn một phép XOR và một lần đếm bit.
+
+### Kiến thức cần có trước
+
+- Điều kiện để một tập chữ xếp thành palindrome, như trong [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409).
+- Tổng tiền tố (prefix sum) và cách tính tổng đoạn bằng hiệu hai tiền tố.
+- Phép toán bit: XOR, dịch bit, đếm số bit 1 (popcount).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abcda"`, mặt nạ tiền tố (ghi bit theo thứ tự `e d c b a`):
+
+```mermaid
+flowchart LR
+    P0["prefix[0]<br/>00000"] -- "a" --> P1["prefix[1]<br/>00001"]
+    P1 -- "b" --> P2["prefix[2]<br/>00011"]
+    P2 -- "c" --> P3["prefix[3]<br/>00111"]
+    P3 -- "d" --> P4["prefix[4]<br/>01111"]
+    P4 -- "a" --> P5["prefix[5]<br/>01110"]
+```
+
+Truy vấn `(0, 3, 1)`, đoạn `"abcd"`: mặt nạ là `prefix[4] XOR prefix[0] = 01111`, có 4 chữ lẻ, cần 2 lần thay, ngân sách 1 nên **không được**. Truy vấn `(0, 4, 1)`, đoạn `"abcda"`: `prefix[5] XOR prefix[0] = 01110`, 3 chữ lẻ, cần 1 lần thay nên **được**.
+
+```mermaid
+flowchart TD
+    Q["Truy vấn (l, r, k)"] --> M["mask = prefix[r+1] XOR prefix[l]"]
+    M --> O["odd = số bit 1 của mask"]
+    O --> C{"odd / 2 <= k?"}
+    C -- "Có" --> T(["true"])
+    C -- "Không" --> F(["false"])
+```
+
+### Các bước giải
+
+1. Tạo `prefix` dài `n + 1`, `prefix[0] = 0`.
+2. Với mỗi `i`, `prefix[i + 1] = prefix[i] XOR (1 << (s[i] - 'a'))`.
+3. Với truy vấn `(l, r, k)`: `mask = prefix[r + 1] XOR prefix[l]`, `odd = popcount(mask)`.
+4. Ghi `odd / 2 <= k` vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q), popcount trên số 26 bit coi như hằng số.
+- **Bộ nhớ:** O(n) cho mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **Chỉ giữ đúng thông tin cần:** khi điều kiện chỉ phụ thuộc vào chẵn lẻ, nén 26 bộ đếm thành 26 bit.
+- **Tổng tiền tố không chỉ dành cho phép cộng:** bất kỳ phép toán nào có "phép ngược" (cộng/trừ, XOR/XOR) đều dùng được để tính nhanh giá trị một đoạn.
+- Lỗi lệch một hay gặp: đoạn `s[l..r]` bao gồm cả `r`, nên dùng `prefix[r + 1]`, không phải `prefix[r]`.
+- Nhớ làm tròn xuống `odd / 2`: một chữ lẻ đứng giữa là hợp lệ, không cần thay.
+
+### Bài nâng cao gợi ý
+
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/): cùng mặt nạ chẵn lẻ tiền tố, kết hợp bảng băm lưu vị trí đầu tiên.
+- [1542. Find Longest Awesome Substring](https://leetcode.com/problems/find-longest-awesome-substring/): đoạn con dài nhất xếp được thành palindrome, cũng dựa trên mặt nạ chẵn lẻ.
+- [1915. Number of Wonderful Substrings](https://leetcode.com/problems/number-of-wonderful-substrings/): đếm đoạn con có tối đa một chữ lẻ bằng mặt nạ tiền tố và bảng đếm.
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409): bài nền về điều kiện chẵn lẻ của palindrome.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Bit Manipulation, Hash Table, String)
+- [1178. Number of Valid Words for Each Puzzle](#p1178) (Array, Bit Manipulation, Hash Table, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
+
+---
+
+## <a id="p1178"></a>1178. Number of Valid Words for Each Puzzle
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/) · [Lời giải 4 ngôn ngữ](../../hard/1178-number-of-valid-words-for-each-puzzle/)
+
+### Bài toán hỏi gì
+
+Mỗi câu đố là một chuỗi gồm 7 chữ cái khác nhau. Một từ được coi là **khớp** với câu đố khi từ đó chứa chữ cái đầu tiên của câu đố và mọi chữ cái của từ đều có trong câu đố. Với mỗi câu đố, đếm số từ khớp với nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so mỗi từ với mỗi câu đố. Có tới 10^5 từ và 10^4 câu đố, tức 10^9 cặp, quá chậm dù mỗi lần so là nhanh.
+- **Bước 1: điều gì của một từ thực sự quan trọng?** Chỉ là **tập chữ cái** nó dùng; số lần lặp và thứ tự đều không ảnh hưởng. Tập con của 26 chữ cái biểu diễn gọn bằng **mặt nạ 26 bit**. Nhiều từ khác nhau có cùng mặt nạ (`"aaaa"` và `"a"`), nên ta gom chúng lại: bảng băm `count[mask]`.
+- **Bước 2: đảo chiều câu hỏi.** Thay vì hỏi "từ này khớp với câu đố nào?", hãy hỏi "từ khớp với câu đố này phải có mặt nạ như thế nào?". Câu trả lời: mặt nạ đó là **tập con** của 7 chữ cái trong câu đố và **chứa** chữ cái đầu.
+- **Quan sát mở khóa:** 7 chữ cái mà chữ đầu bắt buộc có, nên chỉ còn 6 chữ tự do, tức **2^6 = 64** tập con. Mỗi câu đố chỉ cần tra 64 mặt nạ trong bảng băm. Tổng chi phí là 64 · 10^4, rất nhỏ.
+- Đây là lúc chọn chiều duyệt phía "nhỏ": số tập con của câu đố là hằng số, còn số từ thì lớn. Lời khuyên chung: **duyệt phía có ít khả năng hơn, tra phía còn lại bằng bảng băm**.
+- Tối ưu nhỏ: từ có hơn 7 chữ cái khác nhau không bao giờ khớp với câu đố nào, bỏ qua ngay khi đếm.
+
+### Kiến thức cần có trước
+
+- Biểu diễn tập hợp bằng mặt nạ bit: hợp là `|`, kiểm tra phần tử là `&`.
+- Liệt kê mọi tập con, như [78. Subsets](09-quay-lui.md#p0078).
+- Bảng băm đếm tần suất.
+
+### Ý tưởng và sơ đồ
+
+Liệt kê mọi tập con của mặt nạ `rest` bằng mẹo `sub = (sub - 1) & rest`: trừ 1 làm bit thấp nhất đang bật tắt đi và bật tất cả bit thấp hơn, còn `& rest` giữ lại chỉ các bit thuộc `rest`. Ví dụ `rest` gồm hai chữ `b` và `c` (`110`):
+
+```mermaid
+flowchart LR
+    S1["sub = 110<br/>{b, c}"] --> S2["(110 - 1) & 110<br/>= 100 {c}"]
+    S2 --> S3["(100 - 1) & 110<br/>= 010 {b}"]
+    S3 --> S4["(010 - 1) & 110<br/>= 000 {}"]
+    S4 --> STOP(["sub = 0: dừng<br/>sau khi xử lý"])
+```
+
+Với mỗi `sub`, mặt nạ cần tra là `sub | first`, nên chữ cái đầu luôn có mặt.
+
+Toàn bộ quy trình:
+
+```mermaid
+flowchart TD
+    W["Mỗi từ"] --> MW["Tính mặt nạ chữ cái"]
+    MW --> B{"Số bit <= 7?"}
+    B -- "Có" --> CNT["count[mask]++"]
+    B -- "Không" --> SKIP["Bỏ qua"]
+    P["Mỗi câu đố"] --> F["first = bit chữ đầu<br/>rest = 6 chữ còn lại"]
+    F --> E["Duyệt 64 tập con sub của rest"]
+    E --> ADD["total += count[sub | first]"]
+    CNT --> ADD
+    ADD --> R(["Ghi total cho câu đố"])
+```
+
+Ví dụ: các từ `apple`, `pleas`, `please` có mặt nạ lần lượt `{a, e, l, p}`, `{a, e, l, p, s}`, `{a, e, l, p, s}`. Câu đố `saelpxy` (chữ đầu `s`) chỉ có một tập con chứa `s` trùng với mặt nạ có sẵn, đó là `{a, e, l, p, s}`, với `count` bằng 2. Từ `apple` không có `s` nên không khớp. Đáp án 2.
+
+### Các bước giải
+
+1. Với mỗi từ, tính mặt nạ; nếu số bit không quá 7 thì tăng `count[mask]`.
+2. Với mỗi câu đố, đặt `first = 1 << (p[0] - 'a')`, `rest` là mặt nạ của 6 chữ còn lại.
+3. Cho `sub = rest`, lặp: cộng `count[sub | first]` vào tổng; nếu `sub == 0` thì dừng; ngược lại `sub = (sub - 1) & rest`.
+4. Ghi tổng vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ + 64 · số câu đố).
+- **Bộ nhớ:** O(số từ) cho bảng đếm mặt nạ.
+
+### Sau bài này bạn nên biết
+
+- **Mặt nạ bit cho tập chữ cái** là cách chuẩn hóa mạnh: gom các đối tượng "tương đương" về cùng một khóa.
+- **Mẹo liệt kê tập con** `sub = (sub - 1) & mask` duyệt đúng 2^(số bit) tập con, theo thứ tự giảm dần. Nhớ xử lý cả tập rỗng trước khi dừng, nếu không sẽ bỏ sót trường hợp từ chỉ gồm chữ cái đầu.
+- **Đảo chiều câu hỏi** khi một phía có số khả năng nhỏ và bị chặn (ở đây 64), còn phía kia lớn.
+- Bài này còn có lời giải bằng trie, nhưng cách mặt nạ + bảng băm vừa gọn vừa nhanh.
+
+### Bài nâng cao gợi ý
+
+- [318. Maximum Product of Word Lengths](#p0318): dùng mặt nạ chữ cái để kiểm tra hai từ không chung chữ nào trong O(1).
+- [2135. Count Words Obtained After Adding a Letter](https://leetcode.com/problems/count-words-obtained-after-adding-a-letter/): mặt nạ chữ cái kết hợp bảng băm, thử thêm từng chữ.
+- [1255. Maximum Score Words Formed by Letters](https://leetcode.com/problems/maximum-score-words-formed-by-letters/): duyệt tập con các từ, kiểm tra ràng buộc số lượng chữ.
+- [2157. Groups of Strings](https://leetcode.com/problems/groups-of-strings/): mặt nạ chữ cái kết hợp hợp nhất tập hợp (union-find), khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
+- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421) (Array, Bit Manipulation, Hash Table, Trie)
+- [648. Replace Words](16-cay-tien-to-trie.md#p0648) (Array, Hash Table, String, Trie)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Bit Manipulation, Hash Table, String)
+
+---
+
+## <a id="p1184"></a>1184. Distance Between Bus Stops
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/distance-between-bus-stops/) · [Lời giải 4 ngôn ngữ](../../easy/1184-distance-between-bus-stops/)
+
+### Bài toán hỏi gì
+
+Các trạm xe buýt nằm trên một vòng tròn, `distance[i]` là độ dài đoạn đường từ trạm `i` đến trạm kế tiếp. Xe chạy được cả hai chiều; tìm quãng đường ngắn nhất giữa hai trạm cho trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng xe chạy theo chiều thuận từ `start` đến `destination` (có thể vòng qua chỉ số 0), rồi mô phỏng chiều ngược, so sánh. Làm được nhưng dễ sai vì phải xử lý chuyện quay vòng chỉ số theo cả hai chiều.
+- **Quan sát mở khóa:** trên một vòng tròn, giữa hai điểm chỉ có **đúng hai đường**, và chúng ghép lại thành **cả vòng**. Vậy chỉ cần tính một đường; đường kia là `tổng vòng - đường thứ nhất`.
+- **Đơn giản hóa chỉ số:** đặt `lo = min(start, destination)`, `hi = max(start, destination)`. Đường đi theo chỉ số tăng từ `lo` đến `hi` là tổng `distance[lo..hi)`, một đoạn liên tục, không cần quay vòng. Đổi chỗ `start` và `destination` không làm thay đổi đáp án vì đường đi hai chiều.
+- Mọi thứ gói gọn trong một vòng lặp: vừa cộng tổng vòng, vừa cộng phần thuộc đoạn `[lo, hi)`.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và tính tổng một đoạn.
+- Mảng vòng (circular array): phần tử cuối nối với phần tử đầu.
+
+### Ý tưởng và sơ đồ
+
+Với `distance = [1, 2, 3, 4]`, đi từ trạm 0 đến trạm 3:
+
+```mermaid
+flowchart LR
+    S0(["Trạm 0"]) -- "1" --> S1(["Trạm 1"])
+    S1 -- "2" --> S2(["Trạm 2"])
+    S2 -- "3" --> S3(["Trạm 3"])
+    S3 -- "4" --> S0
+```
+
+Chiều thuận 0 → 1 → 2 → 3 dài `1 + 2 + 3 = 6`; tổng vòng là 10 nên chiều ngược 0 → 3 dài `10 - 6 = 4`. Đáp án là 4.
+
+```mermaid
+flowchart TD
+    A["lo = min(start, destination)<br/>hi = max(start, destination)"] --> B["Duyệt i = 0 .. n - 1<br/>total += distance[i]"]
+    B --> C{"lo <= i < hi?"}
+    C -- "Có" --> D["clockwise += distance[i]"]
+    C -- "Không" --> B
+    D --> B
+    B -- "Duyệt xong" --> R(["min(clockwise, total - clockwise)"])
+```
+
+### Các bước giải
+
+1. Đặt `lo`, `hi` là giá trị nhỏ và lớn của hai trạm.
+2. Duyệt mảng, cộng mọi phần tử vào `total`, cộng phần tử có chỉ số trong `[lo, hi)` vào `clockwise`.
+3. Trả về `min(clockwise, total - clockwise)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Phần bù trên vòng tròn:** hai cung giữa hai điểm cộng lại bằng cả vòng, nên chỉ cần tính một cung. Đây là phiên bản "vòng" của mẫu "phần bù".
+- **Chuẩn hóa đầu vào** (sắp `lo`, `hi`) giúp tránh xử lý quay vòng chỉ số và loại bỏ cả một lớp lỗi lệch một.
+- Trường hợp biên: `start == destination` cho đoạn rỗng, đáp án 0; khoảng cách có thể bằng 0.
+
+### Bài nâng cao gợi ý
+
+- [1652. Defuse the Bomb](https://leetcode.com/problems/defuse-the-bomb/): tổng các đoạn trên mảng vòng, luyện xử lý chỉ số quay vòng.
+- [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918): dùng đúng ý "tổng vòng trừ phần bù" để xử lý đoạn con vòng qua đầu mảng.
+- [724. Find Pivot Index](18-mang-cong-don-va-cay-fenwick.md#p0724): mẫu "tổng toàn bộ trừ một phần" trên mảng thường.
+- [134. Gas Station](11-tham-lam.md#p0134): một bài kinh điển khác về đi vòng quanh các trạm.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p1185"></a>1185. Day of the Week
+
+**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/day-of-the-week/) · [Lời giải 4 ngôn ngữ](../../easy/1185-day-of-the-week/)
+
+### Bài toán hỏi gì
+
+Cho một ngày cụ thể (ngày, tháng, năm) nằm trong khoảng từ năm 1971 đến 2100, trả về tên thứ trong tuần của ngày đó bằng tiếng Anh, ví dụ `"Sunday"`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dùng thư viện ngày giờ có sẵn. Ngắn gọn, nhưng không học được gì, và một số môi trường phỏng vấn không cho phép.
+- **Câu hỏi mở khóa:** thứ trong tuần lặp lại theo chu kỳ 7. Nếu biết **một ngày mốc** là thứ mấy, thì thứ của ngày bất kỳ chỉ phụ thuộc vào **số ngày chênh lệch**, lấy modulo 7.
+- Chọn mốc thuận tiện: ngày 1 tháng 1 năm 1971 là **thứ Sáu**, và đó cũng là giới hạn dưới của đề, nên mọi ngày đầu vào đều nằm sau mốc, không phải xử lý số âm.
+- Việc còn lại là **đếm số ngày** từ mốc, chia theo ba tầng: các năm trọn vẹn, các tháng trọn vẹn trong năm hiện tại, và các ngày trong tháng hiện tại.
+- Chỗ duy nhất cần cẩn thận là **năm nhuận** theo lịch Gregory: chia hết cho 4, trừ các năm tròn thế kỷ, nhưng năm chia hết cho 400 thì vẫn nhuận. Trong khoảng đề cho, năm 2000 nhuận còn năm 2100 **không** nhuận, đây chính là bẫy.
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư và tính tuần hoàn.
+- Quy tắc năm nhuận của lịch Gregory.
+- Số ngày của từng tháng.
+
+### Ý tưởng và sơ đồ
+
+Đếm số ngày từ 1/1/1971 đến 31/8/2019:
+
+```mermaid
+flowchart LR
+    M["Mốc 1/1/1971<br/>thứ Sáu"] --> Y["Cộng các năm 1971..2018<br/>365 hoặc 366 mỗi năm"]
+    Y --> MO["Cộng tháng 1..7 của 2019<br/>2019 không nhuận"]
+    MO --> D["Cộng 31 - 1 = 30 ngày"]
+    D --> R(["days mod 7 lệch so với thứ Sáu<br/>→ Saturday"])
+```
+
+Quy tắc năm nhuận dưới dạng cây quyết định:
+
+```mermaid
+flowchart TD
+    Y["Năm y"] --> A{"y chia hết cho 4?"}
+    A -- "Không" --> N1(["Không nhuận"])
+    A -- "Có" --> B{"y chia hết cho 100?"}
+    B -- "Không" --> L1(["Nhuận"])
+    B -- "Có" --> C{"y chia hết cho 400?"}
+    C -- "Có" --> L2(["Nhuận, ví dụ 2000"])
+    C -- "Không" --> N2(["Không nhuận, ví dụ 2100"])
+```
+
+Với mảng tên đánh số từ `Sunday = 0`, thứ Sáu ứng với chỉ số 5, nên đáp án là `names[(5 + days) % 7]`.
+
+### Các bước giải
+
+1. Khởi tạo `days = 0`.
+2. Với mỗi năm `y` từ 1971 đến `year - 1`, cộng 366 nếu `y` nhuận, ngược lại 365.
+3. Với mỗi tháng `m` từ 1 đến `month - 1`, cộng số ngày của tháng đó; tháng 2 cộng thêm 1 nếu `year` nhuận.
+4. Cộng `day - 1`.
+5. Trả về `names[(5 + days) % 7]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(year - 1971 + 12), tối đa vài trăm bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Mẫu "mốc + độ lệch modulo"** dùng cho mọi đại lượng tuần hoàn: thứ trong tuần, giờ trên đồng hồ, vị trí trên vòng tròn.
+- **Quy tắc năm nhuận đầy đủ** có ba tầng; quên tầng "thế kỷ" sẽ sai ở năm 2100.
+- Lỗi lệch một: ngày mốc tương ứng `days = 0`, nên ngày trong tháng phải cộng `day - 1`, không phải `day`.
+- Có công thức đóng như công thức Zeller, nhưng cách đếm dễ kiểm chứng hơn và đủ nhanh với khoảng năm của đề.
+
+### Bài nâng cao gợi ý
+
+- [1154. Day of the Year](#p1154): cùng phần đếm ngày theo tháng và quy tắc năm nhuận.
+- [1360. Number of Days Between Two Dates](https://leetcode.com/problems/number-of-days-between-two-dates/): đổi mỗi ngày thành số ngày tính từ một mốc rồi lấy hiệu, đúng mẫu của bài này.
+- [2409. Count Days Spent Together](https://leetcode.com/problems/count-days-spent-together/): đổi ngày thành số thứ tự trong năm để so sánh khoảng.
+- [1507. Reformat Date](https://leetcode.com/problems/reformat-date/): luyện thêm xử lý chuỗi ngày tháng.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+- [29. Divide Two Integers](#p0029) (Math)

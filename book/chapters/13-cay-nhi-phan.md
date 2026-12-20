@@ -135,6 +135,10 @@ flowchart TD
 | 1028 | [Recover a Tree From Preorder Traversal](#p1028) | Khó | Stack of the current path indexed by depth |
 | 1038 | [Binary Search Tree to Greater Sum Tree](#p1038) | Trung bình | Reverse in-order traversal with a running sum |
 | 1080 | [Insufficient Nodes in Root to Leaf Paths](#p1080) | Trung bình | Post-order DFS that prunes children with no sufficient path |
+| 1110 | [Delete Nodes And Return Forest](#p1110) | Trung bình | DFS that detaches deleted nodes and collects new roots |
+| 1123 | [Lowest Common Ancestor of Deepest Leaves](#p1123) | Trung bình | Post-order DFS returning (subtree height, LCA of its deepest leaves) |
+| 1145 | [Binary Tree Coloring Game](#p1145) | Trung bình | Count the three regions around x and check if one holds a majority |
+| 1161 | [Maximum Level Sum of a Binary Tree](#p1161) | Trung bình | Level-order BFS |
 
 ---
 
@@ -1000,8 +1004,8 @@ Kết quả: cây `3` với con trái `9`, con phải `20`; `20` có con trái `
 - [889. Construct Binary Tree from Preorder and Postorder Traversal](#p0889) (Array, Binary Tree, Divide and Conquer, Hash Table, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Hash Table, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
 
 ---
 
@@ -1088,8 +1092,8 @@ flowchart LR
 - [889. Construct Binary Tree from Preorder and Postorder Traversal](#p0889) (Array, Binary Tree, Divide and Conquer, Hash Table, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Hash Table, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
 
 ---
 
@@ -1157,7 +1161,7 @@ flowchart TD
 - [102. Binary Tree Level Order Traversal](#p0102): bài gốc, nên làm trước.
 - [103. Binary Tree Zigzag Level Order Traversal](#p0103): thay đổi thứ tự trong từng tầng thay vì giữa các tầng.
 - [637. Average of Levels in Binary Tree](#p0637): thêm một phép gộp trên mỗi tầng.
-- [1161. Maximum Level Sum of a Binary Tree](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/): tìm tầng có tổng lớn nhất, cùng khung BFS theo tầng.
+- [1161. Maximum Level Sum of a Binary Tree](#p1161): tìm tầng có tổng lớn nhất, cùng khung BFS theo tầng.
 
 ### Bài liên quan (cùng tag)
 
@@ -2762,10 +2766,10 @@ Trường hợp `p = 2`, `q = 4`: tại nút `6` cả hai nhỏ hơn nên sang t
 
 - [236. Lowest Common Ancestor of a Binary Tree](#p0236) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [230. Kth Smallest Element in a BST](#p0230) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
-- [449. Serialize and Deserialize BST](#p0449) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -2840,17 +2844,17 @@ Với cách đệ quy, cây con gốc `2` nhận "có 7" từ trái và "có 4" 
 
 - [235. Lowest Common Ancestor of a Binary Search Tree](#p0235): phiên bản BST, có thể đi thẳng một đường.
 - [1650. Lowest Common Ancestor of a Binary Tree III](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/): nút có sẵn con trỏ cha, đúng là bài hai danh sách gặp nhau.
-- [1123. Lowest Common Ancestor of Deepest Leaves](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/): LCA của cả một nhóm nút, cần kết hợp độ sâu khi đệ quy.
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123): LCA của cả một nhóm nút, cần kết hợp độ sâu khi đệ quy.
 - [1483. Kth Ancestor of a Tree Node](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/): nhập môn nhảy nhị phân, nền tảng cho LCA nhiều truy vấn.
 
 ### Bài liên quan (cùng tag)
 
 - [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
-- [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -3720,11 +3724,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, DP on Trees, Depth-First Search, Hash Table, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, DP on Trees, Depth-First Search, Hash Table, Tree)
 - [124. Binary Tree Maximum Path Sum](#p0124) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [337. House Robber III](#p0337) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [543. Diameter of Binary Tree](#p0543) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [563. Binary Tree Tilt](#p0563) (Binary Tree, DP on Trees, Depth-First Search, Tree)
-- [652. Find Duplicate Subtrees](#p0652) (Binary Tree, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -3877,7 +3881,7 @@ flowchart LR
 - [637. Average of Levels in Binary Tree](#p0637): cùng khuôn, phép gộp là trung bình (chú ý tràn số khi cộng).
 - [199. Binary Tree Right Side View](#p0199): lấy phần tử cuối của mỗi tầng.
 - [513. Find Bottom Left Tree Value](#p0513): chỉ quan tâm tầng sâu nhất.
-- [1161. Maximum Level Sum of a Binary Tree](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/): tìm tầng có tổng lớn nhất.
+- [1161. Maximum Level Sum of a Binary Tree](#p1161): tìm tầng có tổng lớn nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -4798,7 +4802,7 @@ flowchart TD
 - [102. Binary Tree Level Order Traversal](#p0102): nền tảng duyệt theo tầng.
 - [199. Binary Tree Right Side View](#p0199): lấy phần tử cuối của mỗi tầng.
 - [515. Find Largest Value in Each Tree Row](#p0515): xử lý dữ liệu theo từng tầng.
-- [1161. Maximum Level Sum of a Binary Tree](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/): so sánh các tầng với nhau, cùng khung BFS.
+- [1161. Maximum Level Sum of a Binary Tree](#p1161): so sánh các tầng với nhau, cùng khung BFS.
 
 ### Bài liên quan (cùng tag)
 
@@ -4977,7 +4981,7 @@ flowchart LR
 - [863. All Nodes Distance K in Binary Tree](#p0863) (Binary Tree, Depth-First Search, Hash Table, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Depth-First Search, Hash Table, Tree)
 - [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Depth-First Search, Hash Table, Tree)
-- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Binary Tree, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -5144,7 +5148,7 @@ Lưu ý: khi `6` lấy `3` làm con trái, cả chuỗi `3 → 2 → 1` đi theo
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Divide and Conquer, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [889. Construct Binary Tree from Preorder and Postorder Traversal](#p0889) (Array, Binary Tree, Divide and Conquer, Tree)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](07-ngan-xep.md#p1130) (Array, Cartesian Tree, Monotonic Stack, Stack)
 
 ---
 
@@ -5964,9 +5968,9 @@ Nút 1 được tìm thấy nhờ cạnh đi lên `5 → 3`; đó chính là ph�
 - [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -6038,18 +6042,18 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1123. Lowest Common Ancestor of Deepest Leaves](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/): cùng một bài với cách phát biểu khác.
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123): cùng một bài với cách phát biểu khác.
 - [543. Diameter of Binary Tree](#p0543): DP trên cây kết hợp chiều cao hai bên.
 - [236. Lowest Common Ancestor of a Binary Tree](#p0236): LCA cho hai nút bất kỳ.
 
 ### Bài liên quan (cùng tag)
 
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Lowest Common Ancestor, Tree)
 - [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [236. Lowest Common Ancestor of a Binary Tree](#p0236) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, DP on Trees, Depth-First Search, Hash Table, Tree)
 - [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [863. All Nodes Distance K in Binary Tree](#p0863) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -6215,8 +6219,8 @@ flowchart LR
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Divide and Conquer, Hash Table, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Hash Table, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
 
 ---
 
@@ -7127,9 +7131,9 @@ Trường hợp cùng hàng cùng cột (ví dụ cây đầy đủ `[1..7]`, c�
 - [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [863. All Nodes Distance K in Binary Tree](#p0863) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -7898,3 +7902,350 @@ Kết quả: `[1, null, -3, 4]`. Nút `2` bị xóa dù tổng tới nó là 3, 
 - [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
 - [101. Symmetric Tree](#p0101) (Binary Tree, Depth-First Search, Tree)
 - [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p1110"></a>1110. Delete Nodes And Return Forest
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-nodes-and-return-forest/) · [Lời giải 4 ngôn ngữ](../../medium/1110-delete-nodes-and-return-forest/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân có các giá trị khác nhau và một danh sách giá trị cần xoá. Xoá hết các nút đó; phần còn lại vỡ thành nhiều cây nhỏ (một "rừng"). Trả về gốc của từng cây nhỏ, thứ tự nào cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xoá từng giá trị một: tìm nút, tách nó khỏi cha, đưa hai con vào danh sách gốc, rồi lặp lại. Mỗi lần xoá phải tìm nút và tìm cha, lại phải sửa danh sách gốc khi một gốc cũ bị xoá. Dễ sai và có thể tới O(n·d).
+- **Đặt câu hỏi đúng:** một nút còn sống trở thành **gốc** của một cây con khi nào? Đúng khi **cha của nó bị xoá** (hoặc nó là gốc ban đầu, coi như "cha đã mất"). Vậy chỉ cần truyền xuống một cờ duy nhất: *cha mình có bị xoá không?*
+- Câu hỏi thứ hai: làm sao **cắt cạnh** tới nút bị xoá? Hãy để hàm duyệt con **trả về** thứ cần treo dưới cha: chính nút con nếu nó sống, `null` nếu nó bị xoá. Phép gán `node.left = visit(node.left, ...)` vừa duyệt vừa cắt cạnh, không cần tìm cha riêng.
+- Kiểm tra "giá trị này có bị xoá không" lặp lại nhiều lần, nên đưa danh sách cần xoá vào **tập băm** để tra O(1).
+- Kết quả: một lượt DFS duy nhất, thông tin đi xuống (cờ cha bị xoá) và đi lên (nút trả về để treo).
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo chiều sâu bằng đệ quy ([104. Maximum Depth of Binary Tree](#p0104), [144. Binary Tree Preorder Traversal](#p0144)).
+- Kỹ thuật "hàm đệ quy trả về cây con đã sửa" để thay đổi cấu trúc cây tại chỗ (giống [450. Delete Node in a BST](#p0450)).
+- Tập băm (`set`, `Set`, `HashSet`).
+
+### Ý tưởng và sơ đồ
+
+Mỗi lần gọi `visit(node, parentGone)` làm ba việc: quyết định nút có bị xoá (`gone`), ghi nhận nó là gốc mới nếu cha đã mất mà nó còn sống, rồi gọi xuống hai con với cờ `gone` của chính nó.
+
+```mermaid
+flowchart TD
+    V["visit(node, parentGone)"] --> N{"node rỗng?"}
+    N -- "Có" --> R0(["trả về null"])
+    N -- "Không" --> G["gone = node.val có trong tập xoá"]
+    G --> Q{"parentGone và không gone?"}
+    Q -- "Có" --> ADD["thêm node vào rừng<br/>(gốc của cây mới)"]
+    Q -- "Không" --> CH
+    ADD --> CH["node.left = visit(left, gone)<br/>node.right = visit(right, gone)"]
+    CH --> RET{"gone?"}
+    RET -- "Có" --> RN(["trả về null: cha cắt cạnh"])
+    RET -- "Không" --> RS(["trả về node"])
+```
+
+Ví dụ cây `[1, 2, 3, 4, 5, 6, 7]`, xoá `{3, 5}`:
+
+```mermaid
+flowchart TD
+    A["1: cha giả đã mất, còn sống<br/>→ gốc mới"] --> B["2: còn sống, cha sống"]
+    A -. "cắt" .-> C["3: bị xoá"]
+    B --> D["4: còn sống"]
+    B -. "cắt" .-> E["5: bị xoá"]
+    C --> F["6: cha bị xoá<br/>→ gốc mới"]
+    C --> G["7: cha bị xoá<br/>→ gốc mới"]
+```
+
+Rừng kết quả: `[1, 2, null, 4]`, `[6]`, `[7]`. Nút 5 là lá bị xoá nên không sinh ra cây nào; nút 3 bị xoá làm hai con 6 và 7 thành gốc.
+
+### Các bước giải
+
+1. Đưa các giá trị cần xoá vào tập `doomed`; tạo danh sách `forest` rỗng.
+2. Viết `visit(node, parentGone)`: nếu `node` rỗng, trả về `null`.
+3. Tính `gone = node.val in doomed`. Nếu `parentGone` và không `gone`, thêm `node` vào `forest`.
+4. Gán `node.left = visit(node.left, gone)` và `node.right = visit(node.right, gone)`.
+5. Trả về `null` nếu `gone`, ngược lại trả về `node`.
+6. Gọi `visit(root, true)` và trả về `forest`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + d): mỗi nút được thăm một lần, mỗi giá trị cần xoá được đưa vào tập một lần.
+- **Bộ nhớ:** O(h + d): độ sâu đệ quy h và tập băm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cờ từ cha truyền xuống"**: tính chất của một nút (ở đây: có phải gốc mới không) thường chỉ phụ thuộc vào cha, nên truyền nó qua tham số đệ quy thay vì tìm lại cha.
+- Mẫu **"trả về cây con đã sửa"**: `node.left = f(node.left)` là cách gọn nhất để xoá hay thay nút trong cây mà không cần con trỏ cha.
+- Phải ghi nhận gốc mới **trước** khi cắt cạnh, và phải cắt cạnh tới nút bị xoá; nếu quên cắt, cây trả về vẫn "nhìn thấy" phần đã xoá.
+- Cách coi gốc ban đầu như có một "cha đã mất" giúp bỏ được trường hợp đặc biệt cho gốc.
+
+### Bài nâng cao gợi ý
+
+- [450. Delete Node in a BST](#p0450): xoá một nút trong cây tìm kiếm nhị phân, cũng dùng mẫu trả về cây con đã sửa.
+- [1325. Delete Leaves With a Given Value](https://leetcode.com/problems/delete-leaves-with-a-given-value/): xoá lá theo giá trị, lặp lại khi cha trở thành lá; duyệt hậu thứ tự xử lý gọn.
+- [979. Distribute Coins in Binary Tree](#p0979): thông tin đi lên từ con về cha trong một lượt DFS.
+- [114. Flatten Binary Tree to Linked List](#p0114): thay đổi cấu trúc cây tại chỗ thành danh sách liên kết.
+
+### Bài liên quan (cùng tag)
+
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Hash Table, Tree)
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Hash Table, Tree)
+- [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, Depth-First Search, Hash Table, Tree)
+- [652. Find Duplicate Subtrees](#p0652) (Binary Tree, Depth-First Search, Hash Table, Tree)
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Depth-First Search, Hash Table, Tree)
+- [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Hash Table, Tree)
+
+---
+
+## <a id="p1123"></a>1123. Lowest Common Ancestor of Deepest Leaves
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/) · [Lời giải 4 ngôn ngữ](../../medium/1123-lowest-common-ancestor-of-deepest-leaves/)
+
+### Bài toán hỏi gì
+
+Trong một cây nhị phân, xét các lá nằm ở độ sâu lớn nhất. Hãy trả về nút thấp nhất mà cây con của nó chứa **tất cả** các lá sâu nhất đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chạy BFS để tìm độ sâu lớn nhất và danh sách lá sâu nhất, rồi tìm tổ tiên chung thấp nhất (LCA) của cả nhóm, ví dụ bằng cách áp dụng LCA hai nút ([236. Lowest Common Ancestor of a Binary Tree](#p0236)) lặp lại. Làm được, nhưng phải đi cây nhiều lượt và cài đặt khá dài.
+- **Câu hỏi mở khóa:** đứng ở một nút, ta cần biết gì từ hai cây con để trả lời *cho riêng cây con của nút này*? Chỉ cần hai thứ: **chiều cao** của mỗi bên và **đáp án** của mỗi bên.
+- **So chiều cao là đủ:** nếu bên trái cao hơn, mọi lá sâu nhất đều nằm bên trái, nên đáp án chính là đáp án của bên trái. Ngược lại với bên phải. Nếu hai bên cao bằng nhau, lá sâu nhất có ở cả hai phía, và nút hiện tại là nơi thấp nhất "gom" được chúng.
+- Đây là mẫu **DP trên cây**: mỗi cây con trả lên một cặp `(chiều cao, đáp án)`, cha ghép lại trong O(1). Một lượt duyệt hậu thứ tự (post-order) là xong, không cần tách riêng bước tìm độ sâu và bước tìm LCA.
+
+### Kiến thức cần có trước
+
+- Duyệt cây hậu thứ tự: xử lý hai con trước rồi mới tới cha.
+- Chiều cao cây con, như trong [104. Maximum Depth of Binary Tree](#p0104).
+- Khái niệm tổ tiên chung thấp nhất (LCA).
+- Duyệt bằng ngăn xếp tường minh thay cho đệ quy khi cây có thể rất sâu.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây `[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]`: các lá sâu nhất là `7` và `4` (độ sâu 4). Mỗi nút trả lên cặp `(chiều cao, đáp án)`:
+
+```mermaid
+flowchart TD
+    N3["3: trái h=3, phải h=2<br/>→ (4, nút 2)"] --> N5["5: trái h=1, phải h=2<br/>→ (3, nút 2)"]
+    N3 --> N1["1: hai con h=1<br/>→ (2, nút 1)"]
+    N5 --> N6["6: lá → (1, nút 6)"]
+    N5 --> N2["2: hai con h=1<br/>→ (2, nút 2)"]
+    N2 --> N7["7: lá → (1, nút 7)"]
+    N2 --> N4["4: lá → (1, nút 4)"]
+    N1 --> N0["0: lá → (1, nút 0)"]
+    N1 --> N8["8: lá → (1, nút 8)"]
+```
+
+Đáp án của gốc là nút `2`, đúng là nơi thấp nhất chứa cả `7` và `4`.
+
+Quy tắc ghép tại mỗi nút:
+
+```mermaid
+flowchart TD
+    A["Nhận (lh, lnode) và (rh, rnode)<br/>con rỗng = (0, null)"] --> Q{"So sánh lh và rh"}
+    Q -- "lh > rh" --> L(["(lh + 1, lnode)"])
+    Q -- "rh > lh" --> R(["(rh + 1, rnode)"])
+    Q -- "bằng nhau" --> E(["(lh + 1, nút hiện tại)"])
+```
+
+Chú ý: một lá có hai con rỗng cao bằng nhau (0 = 0), nên đáp án của lá là chính nó, khớp tự nhiên với quy tắc chung, không cần xử lý riêng.
+
+### Các bước giải
+
+1. Quy ước con rỗng có chiều cao 0, đáp án `null`.
+2. Duyệt hậu thứ tự bằng ngăn xếp: mỗi nút được đẩy hai lần, lần đầu để đẩy hai con, lần sau để ghép kết quả.
+3. Khi ghép, đọc `(lh, lnode)` và `(rh, rnode)` của hai con rồi áp dụng quy tắc trên, lưu vào bảng băm theo nút.
+4. Trả về đáp án đã lưu của gốc.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được ghép đúng một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp và bảng kết quả của từng nút.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cây con trả lên một bộ giá trị"**: khi câu trả lời của cha chỉ phụ thuộc vào vài con số của hai con, hãy để hàm duyệt trả về cả bộ đó thay vì tính từng thứ bằng một lượt riêng.
+- Nút "gom" một nhóm lá luôn là nơi hai nhánh **cân bằng** về đại lượng đang xét; bên lệch thì đáp án nằm hẳn về một phía.
+- Cây có thể suy biến thành một chuỗi dài, nên đệ quy sâu có thể tràn ngăn xếp (Python mặc định khoảng 1000 tầng). Ngăn xếp tường minh tránh được điều này.
+- Bài này giống hệt [865. Smallest Subtree with all the Deepest Nodes](#p0865), chỉ khác cách diễn đạt.
+
+### Bài nâng cao gợi ý
+
+- [865. Smallest Subtree with all the Deepest Nodes](#p0865): cùng bài toán, dùng để luyện lại.
+- [236. Lowest Common Ancestor of a Binary Tree](#p0236): LCA của hai nút cho trước, nền tảng cho mọi bài LCA.
+- [1026. Maximum Difference Between Node and Ancestor](#p1026): lại là kiểu truyền thông tin giữa cha và con, lần này truyền min/max từ trên xuống.
+- [1110. Delete Nodes And Return Forest](#p1110): duyệt hậu thứ tự để quyết định tại mỗi nút dựa trên kết quả của hai con.
+
+### Bài liên quan (cùng tag)
+
+- [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Lifting, Binary Tree, Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Lowest Common Ancestor, Tree)
+- [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [236. Lowest Common Ancestor of a Binary Tree](#p0236) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, DP on Trees, Depth-First Search, Hash Table, Tree)
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [863. All Nodes Distance K in Binary Tree](#p0863) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+
+---
+
+## <a id="p1145"></a>1145. Binary Tree Coloring Game
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-coloring-game/) · [Lời giải 4 ngôn ngữ](../../medium/1145-binary-tree-coloring-game/)
+
+### Bài toán hỏi gì
+
+Hai người chơi lần lượt tô màu các nút của một cây nhị phân có `n` nút (n lẻ); mỗi nút mới phải kề với một nút mình đã tô. Người thứ nhất đã chọn nút có giá trị `x`. Hỏi người thứ hai có cách chọn nút xuất phát nào để chắc chắn tô được nhiều nút hơn không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi nút xuất phát cho người thứ hai rồi mô phỏng cả ván chơi với mọi nước đi của hai bên. Đó là bài toán trò chơi trên cây, không gian trạng thái bùng nổ theo cấp số mũ.
+- **Nhìn cấu trúc thay vì mô phỏng:** nút `x` có tối đa ba hàng xóm: con trái, con phải, cha. Bỏ `x` đi, cây vỡ thành **tối đa ba vùng** rời nhau, và mỗi vùng chỉ nối với `x` qua đúng một cửa là hàng xóm đó.
+- **Câu hỏi then chốt:** người thứ hai nên đứng ở đâu? Nếu đứng ngay tại một cửa, người thứ nhất không bao giờ vào được vùng phía sau cửa đó (mọi đường vào đều phải đi qua nút đã bị chiếm). Người thứ hai cứ thong thả tô hết vùng ấy. Đứng sâu hơn trong vùng chỉ tệ hơn, vì phần giữa cửa và chỗ đứng có thể bị người thứ nhất lấy.
+- **Kết luận:** người thứ hai chọn cửa dẫn vào **vùng lớn nhất**; thắng khi vùng đó chiếm quá nửa số nút: `vùng * 2 > n`. Bài toán trò chơi biến thành bài **đếm kích thước cây con**.
+- Kích thước ba vùng: `left`, `right` là kích thước hai cây con của `x`; vùng phía cha là `n - left - right - 1`. Một lần DFS hậu thứ tự là đủ.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo chiều sâu, hậu thứ tự (post-order): tính kích thước cây con từ dưới lên, như [104. Maximum Depth of Binary Tree](#p0104).
+- Ý niệm "cắt một nút khỏi cây thì cây vỡ thành các thành phần": số thành phần bằng bậc của nút.
+
+### Ý tưởng và sơ đồ
+
+Ba vùng quanh `x`, mỗi vùng có đúng một cửa:
+
+```mermaid
+flowchart TD
+    P["Vùng phía cha<br/>kích thước n - L - R - 1"] --- X(("x<br/>người 1"))
+    X --- A["Cây con trái<br/>kích thước L"]
+    X --- B["Cây con phải<br/>kích thước R"]
+```
+
+Ví dụ cây đầy đủ 11 nút `[1..11]`, `x = 3`: cây con trái của 3 là {6}, cây con phải là {7}, vùng phía cha có 11 - 1 - 1 - 1 = 8 nút. Người thứ hai đứng ở nút 1 (cha của 3) và giữ trọn 8 nút, 8 · 2 > 11 nên thắng.
+
+Quyết định cuối cùng:
+
+```mermaid
+flowchart LR
+    D["DFS hậu thứ tự<br/>trả về kích thước cây con"] --> G["Tại nút x: ghi L, R"]
+    G --> C["parent = n - L - R - 1"]
+    C --> Q{"max(L, R, parent) * 2 > n?"}
+    Q -- "Có" --> W(["Người 2 thắng"])
+    Q -- "Không" --> F(["Người 2 thua"])
+```
+
+Vì `n` lẻ nên không có hòa: vùng lớn nhất hoặc quá nửa, hoặc phần còn lại (gồm `x`) quá nửa.
+
+### Các bước giải
+
+1. Viết hàm DFS trả về kích thước cây con của một nút (0 cho nút rỗng).
+2. Khi DFS đang ở nút có giá trị `x`, lưu kích thước cây con trái `L` và phải `R`.
+3. Tính `parent = n - L - R - 1`.
+4. Trả về `max(L, R, parent) * 2 > n`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được thăm một lần.
+- **Bộ nhớ:** O(h) cho ngăn xếp đệ quy, `h` là chiều cao cây (tối đa n với cây lệch).
+
+### Sau bài này bạn nên biết
+
+- Bài toán trò chơi trên đồ thị đôi khi có lời giải "chặn cửa": nước đi tối ưu là cắt đối thủ khỏi một vùng, rồi chỉ cần so sánh kích thước.
+- Mẫu **"bỏ một nút, cây vỡ thành các phần"**: kích thước phần phía cha luôn là `n - (kích thước cây con)`, không cần duyệt lại cây.
+- Một lần DFS hậu thứ tự vừa tính kích thước, vừa "bắt" thông tin tại nút cần quan tâm: không cần tìm nút `x` riêng.
+- Cẩn thận với cây lệch dài: đệ quy sâu có thể tràn ngăn xếp ở một số ngôn ngữ khi n lớn (ở bài này n ≤ 100 nên an toàn).
+
+### Bài nâng cao gợi ý
+
+- [2049. Count Nodes With the Highest Score](https://leetcode.com/problems/count-nodes-with-the-highest-score/): cùng mẫu bỏ một nút tách cây thành trái, phải, phía cha, nhưng làm cho mọi nút.
+- [1339. Maximum Product of Splitted Binary Tree](https://leetcode.com/problems/maximum-product-of-splitted-binary-tree/): cắt một cạnh, dùng kích thước (tổng) cây con và phần bù `tổng - cây con`.
+- [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834): dùng kích thước cây con để "đổi gốc" (rerooting), bước tiếp theo của tư duy cây con và phần bù.
+- [979. Distribute Coins in Binary Tree](#p0979): DFS hậu thứ tự trả về một đại lượng của cây con để quyết định chi phí qua mỗi cạnh.
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p1161"></a>1161. Maximum Level Sum of a Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1161-maximum-level-sum-of-a-binary-tree/)
+
+### Bài toán hỏi gì
+
+Đánh số các tầng của một cây nhị phân từ 1 (gốc là tầng 1). Hãy tìm tầng có tổng giá trị các nút lớn nhất; nếu nhiều tầng cùng lớn nhất, lấy tầng nhỏ nhất.
+
+### Cách nghĩ
+
+- Bài hỏi về **tổng theo tầng**, nên câu hỏi đầu tiên là: cách duyệt nào đưa ta qua cây *từng tầng một*? Đó là **duyệt theo chiều rộng (BFS)** với hàng đợi, xử lý trọn một tầng mỗi vòng.
+- DFS cũng làm được: truyền độ sâu xuống, cộng vào `sums[depth]`. Nhưng BFS tự nhiên hơn vì mỗi vòng lặp ngoài chính là một tầng, không cần mảng phụ.
+- **Hai cái bẫy:**
+  - Giá trị nút có thể âm, nên tổng tốt nhất phải khởi tạo là âm vô cùng, không phải 0 (một cây chỉ gồm nút âm vẫn phải trả về tầng 1).
+  - Khi hòa, lấy tầng nhỏ nhất: chỉ cập nhật khi tổng **lớn hơn hẳn** (`>`), không phải `>=`.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo tầng bằng hàng đợi: [102. Binary Tree Level Order Traversal](#p0102).
+- Biểu diễn cây nhị phân và nút `TreeNode`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây `[1, 7, 0, 7, -8]`:
+
+```mermaid
+flowchart TD
+    N1["1"] --> N7["7"]
+    N1 --> N0["0"]
+    N7 --> N7b["7"]
+    N7 --> N8["-8"]
+```
+
+Mỗi vòng BFS xử lý trọn một tầng:
+
+```mermaid
+flowchart LR
+    T1["Tầng 1: [1]<br/>tổng 1 → tốt nhất (1, tầng 1)"] --> T2["Tầng 2: [7, 0]<br/>tổng 7 > 1 → (7, tầng 2)"]
+    T2 --> T3["Tầng 3: [7, -8]<br/>tổng -1, không hơn"]
+    T3 --> R(["Trả 2"])
+```
+
+Mấu chốt vận hành: ở đầu mỗi vòng, hàng đợi chứa **đúng** các nút của một tầng. Ta cộng chúng, đồng thời gom các con vào hàng đợi cho vòng sau.
+
+### Các bước giải
+
+1. Hàng đợi bắt đầu với gốc; `level = 0`, `bestSum = -∞`, `bestLevel = 0`.
+2. Khi hàng đợi còn nút: tăng `level`, cộng giá trị mọi nút hiện có, đưa các con vào hàng đợi tầng sau.
+3. Nếu tổng `> bestSum`, cập nhật `bestSum` và `bestLevel = level`.
+4. Trả về `bestLevel`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút vào và ra hàng đợi một lần.
+- **Bộ nhớ:** O(w) với w là độ rộng lớn nhất của một tầng (tối đa khoảng n/2).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **BFS theo tầng**: chốt kích thước hàng đợi (hoặc tạo danh sách mới) ở đầu mỗi vòng để tách tầng.
+- Khởi tạo giá trị tốt nhất là âm vô cùng khi dữ liệu có thể âm.
+- Quy tắc phá hòa quyết định dùng `>` hay `>=`; đọc kỹ đề.
+- Trong C#, tổng một tầng có thể lớn: dùng `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [102. Binary Tree Level Order Traversal](#p0102): bài gốc của duyệt theo tầng.
+- [199. Binary Tree Right Side View](#p0199): lấy nút cuối mỗi tầng thay vì tổng.
+- [515. Find Largest Value in Each Tree Row](#p0515): thay tổng bằng giá trị lớn nhất của tầng.
+- [637. Average of Levels in Binary Tree](#p0637): trung bình theo tầng, cùng khung BFS.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)

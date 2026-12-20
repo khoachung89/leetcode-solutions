@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 211 |
-| Medium | 492 |
-| Hard | 177 |
-| **Total** | **880** |
+| Easy | 223 |
+| Medium | 520 |
+| Hard | 186 |
+| **Total** | **929** |
 
-Covered so far: problems 1 to 1096. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 1200. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -920,6 +920,55 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1094 | [Car Pooling](medium/1094-car-pooling/solution.md) | Medium | Array, Sorting, Heap (Priority Queue), Simulation, Prefix Sum | Difference array over positions, then a running prefix sum |
 | 1095 | [Find in Mountain Array](hard/1095-find-in-mountain-array/solution.md) | Hard | Array, Binary Search, Interactive, Ternary Search | Three binary searches |
 | 1096 | [Brace Expansion II](hard/1096-brace-expansion-ii/solution.md) | Hard | Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting | Recursive descent parser: union of concatenation products of sets |
+| 1103 | [Distribute Candies to People](easy/1103-distribute-candies-to-people/solution.md) | Easy | Math, Simulation | Simulate the growing handouts round by round |
+| 1104 | [Path In Zigzag Labelled Binary Tree](medium/1104-path-in-zigzag-labelled-binary-tree/solution.md) | Medium | Math, Tree, Binary Tree | Mirror the label inside its row, then halve to climb |
+| 1105 | [Filling Bookcase Shelves](medium/1105-filling-bookcase-shelves/solution.md) | Medium | Array, Dynamic Programming | Prefix DP: try every group of books for the last shelf |
+| 1106 | [Parsing A Boolean Expression](hard/1106-parsing-a-boolean-expression/solution.md) | Hard | String, Stack, Recursion | Stack: reduce each group when its ')' arrives |
+| 1108 | [Defanging an IP Address](easy/1108-defanging-an-ip-address/solution.md) | Easy | String | Build a new string, replacing each dot |
+| 1109 | [Corporate Flight Bookings](medium/1109-corporate-flight-bookings/solution.md) | Medium | Array, Prefix Sum | Difference array, then a running prefix sum |
+| 1110 | [Delete Nodes And Return Forest](medium/1110-delete-nodes-and-return-forest/solution.md) | Medium | Array, Hash Table, Tree, Depth-First Search, Binary Tree | DFS that detaches deleted nodes and collects new roots |
+| 1111 | [Maximum Nesting Depth of Two Valid Parentheses Strings](medium/1111-maximum-nesting-depth-of-two-valid-parentheses-strings/solution.md) | Medium | String, Stack, Bracket Sequences | Split by parity of nesting level |
+| 1122 | [Relative Sort Array](easy/1122-relative-sort-array/solution.md) | Easy | Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort | Counting sort guided by the order of arr2 |
+| 1123 | [Lowest Common Ancestor of Deepest Leaves](medium/1123-lowest-common-ancestor-of-deepest-leaves/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees | Post-order DFS returning (subtree height, LCA of its deepest leaves) |
+| 1124 | [Longest Well-Performing Interval](medium/1124-longest-well-performing-interval/solution.md) | Medium | Array, Hash Table, Stack, Monotonic Stack, Prefix Sum | +1/-1 prefix sums with a map of first occurrences |
+| 1125 | [Smallest Sufficient Team](hard/1125-smallest-sufficient-team/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Bitmask | Bitmask DP over covered skill sets with parent pointers |
+| 1128 | [Number of Equivalent Domino Pairs](easy/1128-number-of-equivalent-domino-pairs/solution.md) | Easy | Array, Hash Table, Counting | Normalize each domino to a sorted key and count earlier equal keys |
+| 1129 | [Shortest Path with Alternating Colors](medium/1129-shortest-path-with-alternating-colors/solution.md) | Medium | Breadth-First Search, Graph Theory | BFS over (node, color of last edge) states |
+| 1130 | [Minimum Cost Tree From Leaf Values](medium/1130-minimum-cost-tree-from-leaf-values/solution.md) | Medium | Array, Dynamic Programming, Stack, Greedy, Monotonic Stack, Cartesian Tree | Greedy: remove the smallest leaf first, with a decreasing monotonic stack |
+| 1131 | [Maximum of Absolute Value Expression](medium/1131-maximum-of-absolute-value-expression/solution.md) | Medium | Array, Math | Expand absolute values into 4 sign cases, max minus min |
+| 1137 | [N-th Tribonacci Number](easy/1137-n-th-tribonacci-number/solution.md) | Easy | Math, Dynamic Programming, Memoization | Iterative DP with three rolling variables |
+| 1138 | [Alphabet Board Path](medium/1138-alphabet-board-path/solution.md) | Medium | Hash Table, String | Grid coordinates with a safe move order |
+| 1139 | [Largest 1-Bordered Square](medium/1139-largest-1-bordered-square/solution.md) | Medium | Array, Dynamic Programming, Matrix | Prefix runs of 1s (left and up) per cell |
+| 1140 | [Stone Game II](medium/1140-stone-game-ii/solution.md) | Medium | Array, Math, Dynamic Programming, Minimax, Prefix Sum, Game Theory, Zero-Sum Game | Minimax DP over (start index, M) with suffix sums |
+| 1143 | [Longest Common Subsequence](medium/1143-longest-common-subsequence/solution.md) | Medium | String, Dynamic Programming, Longest Common Subsequence | 2D prefix DP compressed to one row |
+| 1144 | [Decrease Elements To Make Array Zigzag](medium/1144-decrease-elements-to-make-array-zigzag/solution.md) | Medium | Array, Greedy | Greedy: try both parities, lower each valley below its neighbours |
+| 1145 | [Binary Tree Coloring Game](medium/1145-binary-tree-coloring-game/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Count the three regions around x and check if one holds a majority |
+| 1146 | [Snapshot Array](medium/1146-snapshot-array/solution.md) | Medium | Array, Hash Table, Binary Search, Design, Persistent Data Structure | Per-index change history with binary search by snap id |
+| 1147 | [Longest Chunked Palindrome Decomposition](hard/1147-longest-chunked-palindrome-decomposition/solution.md) | Hard | Two Pointers, String, Dynamic Programming, Greedy, Rolling Hash, Hash Function | Greedy: match the shortest equal prefix and suffix, then recurse inward |
+| 1154 | [Day of the Year](easy/1154-day-of-the-year/solution.md) | Easy | Math, String | Sum month lengths with the Gregorian leap-year rule |
+| 1155 | [Number of Dice Rolls With Target Sum](medium/1155-number-of-dice-rolls-with-target-sum/solution.md) | Medium | Dynamic Programming | DP over sums, one die at a time, with a sliding window sum |
+| 1156 | [Swap For Longest Repeated Character Substring](medium/1156-swap-for-longest-repeated-character-substring/solution.md) | Medium | Hash Table, String, Sliding Window | Group runs, then extend one run or join two runs split by one character |
+| 1157 | [Online Majority Element In Subarray](hard/1157-online-majority-element-in-subarray/solution.md) | Hard | Array, Binary Search, Design, Binary Indexed Tree, Segment Tree, Sqrt Decomposition, Boyer–Moore Majority Vote Algorithm | Segment tree of Boyer-Moore votes + binary search on positions |
+| 1160 | [Find Words That Can Be Formed by Characters](easy/1160-find-words-that-can-be-formed-by-characters/solution.md) | Easy | Array, Hash Table, String, Counting | Letter count arrays |
+| 1161 | [Maximum Level Sum of a Binary Tree](medium/1161-maximum-level-sum-of-a-binary-tree/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS |
+| 1162 | [As Far from Land as Possible](medium/1162-as-far-from-land-as-possible/solution.md) | Medium | Array, Dynamic Programming, Breadth-First Search, Matrix | Multi-source BFS from all land cells |
+| 1163 | [Last Substring in Lexicographical Order](hard/1163-last-substring-in-lexicographical-order/solution.md) | Hard | Two Pointers, String, Lyndon Factorization | Two candidate starts with skip-ahead comparison |
+| 1169 | [Invalid Transactions](medium/1169-invalid-transactions/solution.md) | Medium | Array, Hash Table, String, Sorting | Group by name, pairwise check within each group |
+| 1170 | [Compare Strings by Frequency of the Smallest Character](medium/1170-compare-strings-by-frequency-of-the-smallest-character/solution.md) | Medium | Array, Hash Table, String, Binary Search, Sorting | Bucket counts of f(word) with suffix sums |
+| 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](medium/1171-remove-zero-sum-consecutive-nodes-from-linked-list/solution.md) | Medium | Hash Table, Linked List | Prefix sums with a last-occurrence map, two passes |
+| 1172 | [Dinner Plate Stacks](hard/1172-dinner-plate-stacks/solution.md) | Hard | Hash Table, Stack, Design, Heap (Priority Queue) | List of stacks plus a lazy min-heap of indexes with room |
+| 1175 | [Prime Arrangements](easy/1175-prime-arrangements/solution.md) | Easy | Math, Primality Test, Sieve Theory, Prime Number Sieve | Sieve to count primes, then p! times (n - p)! modulo 1e9+7 |
+| 1177 | [Can Make Palindrome from Substring](medium/1177-can-make-palindrome-from-substring/solution.md) | Medium | Array, Hash Table, String, Bit Manipulation, Prefix Sum | Prefix XOR of letter-parity bitmasks |
+| 1178 | [Number of Valid Words for Each Puzzle](hard/1178-number-of-valid-words-for-each-puzzle/solution.md) | Hard | Array, Hash Table, String, Bit Manipulation, Trie | Letter bitmasks counted in a hash map, then subset enumeration per puzzle |
+| 1184 | [Distance Between Bus Stops](easy/1184-distance-between-bus-stops/solution.md) | Easy | Array | One direction's sum versus the total minus it |
+| 1185 | [Day of the Week](easy/1185-day-of-the-week/solution.md) | Easy | Math | Count days from a known Friday (1971-01-01), modulo 7 |
+| 1186 | [Maximum Subarray Sum with One Deletion](medium/1186-maximum-subarray-sum-with-one-deletion/solution.md) | Medium | Array, Dynamic Programming | Two-state Kadane DP (kept / one deleted) |
+| 1187 | [Make Array Strictly Increasing](hard/1187-make-array-strictly-increasing/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence | DP over last value with binary search in sorted arr2 |
+| 1189 | [Maximum Number of Balloons](easy/1189-maximum-number-of-balloons/solution.md) | Easy | Hash Table, String, Counting | Letter counting, bottleneck letter |
+| 1190 | [Reverse Substrings Between Each Pair of Parentheses](medium/1190-reverse-substrings-between-each-pair-of-parentheses/solution.md) | Medium | String, Stack, Bracket Sequences | Stack-matched pairs, then a wormhole walk that flips direction |
+| 1191 | [K-Concatenation Maximum Sum](medium/1191-k-concatenation-maximum-sum/solution.md) | Medium | Array, Dynamic Programming | Kadane on two copies plus (k - 2) times a positive total |
+| 1192 | [Critical Connections in a Network](hard/1192-critical-connections-in-a-network/solution.md) | Hard | Depth-First Search, Graph Theory, Biconnected Component, Bridge (Graph) | Tarjan's bridge finding (discovery time and low-link, iterative DFS) |
+| 1200 | [Minimum Absolute Difference](easy/1200-minimum-absolute-difference/solution.md) | Easy | Array, Sorting | Sort, then scan adjacent gaps |
 
 ## Skipped
 
@@ -1141,3 +1190,58 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1086 | [High Five](https://leetcode.com/problems/high-five/) | Easy | Premium only |
 | 1087 | [Brace Expansion](https://leetcode.com/problems/brace-expansion/) | Medium | Premium only |
 | 1088 | [Confusing Number II](https://leetcode.com/problems/confusing-number-ii/) | Hard | Premium only |
+| 1097 | [Game Play Analysis V](https://leetcode.com/problems/game-play-analysis-v/) | Hard | Premium only |
+| 1098 | [Unpopular Books](https://leetcode.com/problems/unpopular-books/) | Medium | Premium only |
+| 1099 | [Two Sum Less Than K](https://leetcode.com/problems/two-sum-less-than-k/) | Easy | Premium only |
+| 1100 | [Find K-Length Substrings With No Repeated Characters](https://leetcode.com/problems/find-k-length-substrings-with-no-repeated-characters/) | Medium | Premium only |
+| 1101 | [The Earliest Moment When Everyone Become Friends](https://leetcode.com/problems/the-earliest-moment-when-everyone-become-friends/) | Medium | Premium only |
+| 1102 | [Path With Maximum Minimum Value](https://leetcode.com/problems/path-with-maximum-minimum-value/) | Medium | Premium only |
+| 1107 | [New Users Daily Count](https://leetcode.com/problems/new-users-daily-count/) | Medium | Premium only |
+| 1112 | [Highest Grade For Each Student](https://leetcode.com/problems/highest-grade-for-each-student/) | Medium | Premium only |
+| 1113 | [Reported Posts](https://leetcode.com/problems/reported-posts/) | Easy | Premium only |
+| 1114 | [Print in Order](https://leetcode.com/problems/print-in-order/) | Easy | Concurrency only (thread puzzle, no JS/TS version) |
+| 1115 | [Print FooBar Alternately](https://leetcode.com/problems/print-foobar-alternately/) | Medium | Concurrency only (thread puzzle, no JS/TS version) |
+| 1116 | [Print Zero Even Odd](https://leetcode.com/problems/print-zero-even-odd/) | Medium | Concurrency only (thread puzzle, no JS/TS version) |
+| 1117 | [Building H2O](https://leetcode.com/problems/building-h2o/) | Medium | Concurrency only (thread puzzle, no JS/TS version) |
+| 1118 | [Number of Days in a Month](https://leetcode.com/problems/number-of-days-in-a-month/) | Easy | Premium only |
+| 1119 | [Remove Vowels from a String](https://leetcode.com/problems/remove-vowels-from-a-string/) | Easy | Premium only |
+| 1120 | [Maximum Average Subtree](https://leetcode.com/problems/maximum-average-subtree/) | Medium | Premium only |
+| 1121 | [Divide Array Into Increasing Sequences](https://leetcode.com/problems/divide-array-into-increasing-sequences/) | Hard | Premium only |
+| 1126 | [Active Businesses](https://leetcode.com/problems/active-businesses/) | Medium | Premium only |
+| 1127 | [User Purchase Platform](https://leetcode.com/problems/user-purchase-platform/) | Hard | Premium only |
+| 1132 | [Reported Posts II](https://leetcode.com/problems/reported-posts-ii/) | Medium | Premium only |
+| 1133 | [Largest Unique Number](https://leetcode.com/problems/largest-unique-number/) | Easy | Premium only |
+| 1134 | [Armstrong Number](https://leetcode.com/problems/armstrong-number/) | Easy | Premium only |
+| 1135 | [Connecting Cities With Minimum Cost](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) | Medium | Premium only |
+| 1136 | [Parallel Courses](https://leetcode.com/problems/parallel-courses/) | Medium | Premium only |
+| 1141 | [User Activity for the Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1142 | [User Activity for the Past 30 Days II](https://leetcode.com/problems/user-activity-for-the-past-30-days-ii/) | Easy | Premium only |
+| 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1149 | [Article Views II](https://leetcode.com/problems/article-views-ii/) | Medium | Premium only |
+| 1150 | [Check If a Number Is Majority Element in a Sorted Array](https://leetcode.com/problems/check-if-a-number-is-majority-element-in-a-sorted-array/) | Easy | Premium only |
+| 1151 | [Minimum Swaps to Group All 1's Together](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together/) | Medium | Premium only |
+| 1152 | [Analyze User Website Visit Pattern](https://leetcode.com/problems/analyze-user-website-visit-pattern/) | Medium | Premium only |
+| 1153 | [String Transforms Into Another String](https://leetcode.com/problems/string-transforms-into-another-string/) | Hard | Premium only |
+| 1158 | [Market Analysis I](https://leetcode.com/problems/market-analysis-i/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 1159 | [Market Analysis II](https://leetcode.com/problems/market-analysis-ii/) | Hard | Premium only |
+| 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 1165 | [Single-Row Keyboard](https://leetcode.com/problems/single-row-keyboard/) | Easy | Premium only |
+| 1166 | [Design File System](https://leetcode.com/problems/design-file-system/) | Medium | Premium only |
+| 1167 | [Minimum Cost to Connect Sticks](https://leetcode.com/problems/minimum-cost-to-connect-sticks/) | Medium | Premium only |
+| 1168 | [Optimize Water Distribution in a Village](https://leetcode.com/problems/optimize-water-distribution-in-a-village/) | Hard | Premium only |
+| 1173 | [Immediate Food Delivery I](https://leetcode.com/problems/immediate-food-delivery-i/) | Easy | Premium only |
+| 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 1176 | [Diet Plan Performance](https://leetcode.com/problems/diet-plan-performance/) | Easy | Premium only |
+| 1179 | [Reformat Department Table](https://leetcode.com/problems/reformat-department-table/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1180 | [Count Substrings with Only One Distinct Letter](https://leetcode.com/problems/count-substrings-with-only-one-distinct-letter/) | Easy | Premium only |
+| 1181 | [Before and After Puzzle](https://leetcode.com/problems/before-and-after-puzzle/) | Medium | Premium only |
+| 1182 | [Shortest Distance to Target Color](https://leetcode.com/problems/shortest-distance-to-target-color/) | Medium | Premium only |
+| 1183 | [Maximum Number of Ones](https://leetcode.com/problems/maximum-number-of-ones/) | Hard | Premium only |
+| 1188 | [Design Bounded Blocking Queue](https://leetcode.com/problems/design-bounded-blocking-queue/) | Medium | Premium only |
+| 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 1194 | [Tournament Winners](https://leetcode.com/problems/tournament-winners/) | Hard | Premium only |
+| 1195 | [Fizz Buzz Multithreaded](https://leetcode.com/problems/fizz-buzz-multithreaded/) | Medium | Concurrency only (thread puzzle, no JS/TS version) |
+| 1196 | [How Many Apples Can You Put into the Basket](https://leetcode.com/problems/how-many-apples-can-you-put-into-the-basket/) | Easy | Premium only |
+| 1197 | [Minimum Knight Moves](https://leetcode.com/problems/minimum-knight-moves/) | Medium | Premium only |
+| 1198 | [Find Smallest Common Element in All Rows](https://leetcode.com/problems/find-smallest-common-element-in-all-rows/) | Medium | Premium only |
+| 1199 | [Minimum Time to Build Blocks](https://leetcode.com/problems/minimum-time-to-build-blocks/) | Hard | Premium only |
