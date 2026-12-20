@@ -42,6 +42,22 @@ class GraphNode:
         self.neighbors = neighbors if neighbors is not None else []
 
 
+class Iterator:
+    """LeetCode 284's iterator interface: next() and hasNext() over a list of integers."""
+
+    def __init__(self, nums):
+        self._nums = list(nums)
+        self._i = 0
+
+    def hasNext(self) -> bool:
+        return self._i < len(self._nums)
+
+    def next(self) -> int:
+        v = self._nums[self._i]
+        self._i += 1
+        return v
+
+
 def build_list(values: List[int]) -> Optional[ListNode]:
     dummy = ListNode()
     cur = dummy
@@ -248,3 +264,53 @@ def build_intersect_lists(spec):
     else:
         head_b = shared
     return (nodes_a[0] if nodes_a else None), head_b, shared
+
+
+def tree_nodes(root) -> list:
+    """Every node of a tree, in level order."""
+    order = [root] if root is not None else []
+    head = 0
+    while head < len(order):
+        node = order[head]
+        head += 1
+        for child in (node.left, node.right):
+            if child is not None:
+                order.append(child)
+        if len(order) > LIMIT:
+            raise RuntimeError("tree too large (cycle?)")
+    return order
+
+
+def find_tree_node(root, value):
+    """TreeNodeRef: the first node (level order) of the tree whose value is value; None stays None."""
+    if value is None:
+        return None
+    for node in tree_nodes(root):
+        if node.val == value:
+            return node
+    raise ValueError(f"TreeNodeRef: no node with value {value} in the tree argument")
+
+
+def build_list_and_node(spec):
+    """LeetCode 237's input [values, nodeValue] -> (head, node): node is the first node holding nodeValue."""
+    values, node_value = spec
+    head = build_list(values)
+    cur = head
+    while cur is not None and cur.val != node_value:
+        cur = cur.next
+    if cur is None:
+        raise ValueError(f"ListAndNode: no node with value {node_value} in the list")
+    return head, cur
+
+
+def check_bad_version(spec):
+    """LeetCode 278's input [n, bad] -> (n, bad), with 1 <= bad <= n."""
+    n, bad = spec
+    if not 1 <= bad <= n:
+        raise ValueError("BadVersion: bad must be in 1..n")
+    return n, bad
+
+
+def bad_version_call_limit(n) -> int:
+    """Most isBadVersion calls a binary search may make for n versions (generous: twice the bits, plus 2)."""
+    return 2 * int(n).bit_length() + 2

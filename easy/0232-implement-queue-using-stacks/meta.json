@@ -1,0 +1,8 @@
+{
+  "id": 232,
+  "title": "Implement Queue using Stacks",
+  "slug": "implement-queue-using-stacks",
+  "difficulty": "Easy",
+  "tags": ["Stack", "Design", "Queue"],
+  "technique": "Inbox and outbox stacks, refill outbox only when empty"
+}

@@ -1,0 +1,14 @@
+{
+  "design": true,
+  "types": {"methods": {"serialize": {"args": ["TreeNode"], "return": "Ignored"}, "deserialize": {"return": "TreeNode"}}},
+  "cases": [
+    {"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[1, 2, 3, null, null, 4, 5]], [], [{"$ret": 1}]], "output": [null, null, null, [1, 2, 3, null, null, 4, 5]]},
+    {"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[]], [], [{"$ret": 1}]], "output": [null, null, null, []]},
+    {"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[1]], [], [{"$ret": 1}]], "output": [null, null, null, [1]]},
+    {"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[1, 2]], [], [{"$ret": 1}]], "output": [null, null, null, [1, 2]]},
+    {"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[1, null, 2, null, 3, null, 4]], [], [{"$ret": 1}]], "output": [null, null, null, [1, null, 2, null, 3, null, 4]]},
+    {"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[-1000, 1000, -1, null, 0]], [], [{"$ret": 1}]], "output": [null, null, null, [-1000, 1000, -1, null, 0]]},
+    {"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[5, 4, 7, 3, null, 2, null, -1, null, 9]], [], [{"$ret": 1}]], "output": [null, null, null, [5, 4, 7, 3, null, 2, null, -1, null, 9]]},
+    {"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[0, 0, 0, 0, null, null, 0]], [], [{"$ret": 1}]], "output": [null, null, null, [0, 0, 0, 0, null, null, 0]]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 297,
+  "title": "Serialize and Deserialize Binary Tree",
+  "slug": "serialize-and-deserialize-binary-tree",
+  "difficulty": "Hard",
+  "tags": ["String", "Tree", "Depth-First Search", "Breadth-First Search", "Design", "Binary Tree"],
+  "technique": "Level-order encoding with a null marker, rebuilt with a queue"
+}

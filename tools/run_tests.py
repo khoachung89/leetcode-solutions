@@ -35,10 +35,31 @@ TYPES (arguments and return values; anything else is plain JSON)
   IntersectLists   whole input ("types": {"input": "IntersectLists"}): [intersectVal, listA, listB,
                    skipA, skipB] -> two ListNode heads sharing listA's tail from skipA by identity
   IntersectNode    return only: value of the returned node, which must be that shared node; null -> null
+  TreeNodeRef      argument: a node value, resolved (after the other arguments) to the first node with
+                   that value, in level order, of the first TreeNode argument of the call (in a design
+                   case: the first TreeNode argument of the case); null -> null.
+                   return: the returned node's value; it must be a node of that tree by identity; null -> null
+  ListAndNode      whole input ("types": {"input": "ListAndNode"}, LeetCode 237): [values, nodeValue] ->
+                   builds the list and passes only its first node holding nodeValue; with "inplace",
+                   argument 0 reads back as the whole list from the original head
+  BadVersion       whole input ("types": {"input": "BadVersion"}, LeetCode 278): [n, bad] -> calls the
+                   function with n and supplies isBadVersion(v) = v >= bad the LeetCode way: a module
+                   global in Python, the factory solution(isBadVersion) in JS/TS (or else a global
+                   isBadVersion for an exported function), the base class VersionControl in C#.
+                   More than 2 * bits(n) + 2 calls fail the case.
+  Iterator         argument (LeetCode 284): an int array wrapped as LeetCode's iterator: an Iterator with
+                   hasNext()/next() (tools/structures) in py/js/ts, an IEnumerator<int> in C# that is
+                   already moved to the first element (MoveNext called once), as on LeetCode
+  Ignored          return only: the value is not checked (reads back as null)
 
 DESIGN TYPES ("design": true)
   "types": {"ctor": [type, ...], "methods": {"name": {"args": [type, ...], "return": type}}}
   converts constructor and method arguments / return values with the TYPES above (all optional)
+  {"$ret": i}      as a method argument: the raw (unconverted) value that op i of the same case returned,
+                   e.g. deserialize(serialize(root)) for codec problems (297)
+  class name again a later op equal to ops[0] builds a fresh object; the ops after it call the new one
+  JS/TS functions  if the class is not exported but every method op is an exported function (LeetCode's
+                   JS/TS form of 297), the ops call those functions
 
 JUDGE MODES
   exact             return value must equal output
@@ -97,7 +118,30 @@ def _py_to_in(value, typ, ctx):
         head, nodes = S.build_cycle_list(value)
         ctx.setdefault("cycle", nodes)
         return head
+    if typ == "TreeNodeRef":
+        return S.find_tree_node(ctx.get("tree"), value)
+    if typ == "Iterator":
+        return S.Iterator(value)
     return value
+
+
+def _py_build_args(raw, types, ctx, results=None):
+    """Convert one call's JSON arguments. TreeNodeRef arguments are resolved last, in the first
+    TreeNode argument built for this call (or earlier in a design case). {"$ret": i} is replaced
+    by the raw value op i returned (design cases only)."""
+    args = [None] * len(raw)
+    for j, v in enumerate(raw):
+        t = types[j] if j < len(types) else None
+        if isinstance(v, dict) and set(v) == {"$ret"} and results is not None:
+            args[j] = results[v["$ret"]]
+        elif t != "TreeNodeRef":
+            args[j] = _py_to_in(v, t, ctx)
+            if t == "TreeNode" and "tree" not in ctx:
+                ctx["tree"] = args[j]
+    for j, v in enumerate(raw):
+        if j < len(types) and types[j] == "TreeNodeRef":
+            args[j] = _py_to_in(v, "TreeNodeRef", ctx)
+    return args
 
 
 def _check_deep_copy(nodes, ctx):
@@ -124,6 +168,16 @@ def _py_to_out(value, typ=None, ctx=None):
         if value is ctx.get("intersect"):
             return value.val
         raise RuntimeError("returned node is not the node shared by both input lists")
+    if typ == "TreeNodeRef":
+        if value is None:
+            return None
+        if not any(n is value for n in S.tree_nodes(ctx.get("tree"))):
+            raise RuntimeError("returned node is not a node of the input tree")
+        return value.val
+    if typ == "ListAndNode":
+        return S.list_to_array(ctx.get("list_head"))
+    if typ == "Ignored":
+        return None
     if typ == "TreeLinkNode" or isinstance(value, S.TreeLinkNode):
         return S.link_tree_to_array(value)
     if typ == "RandomListNode" or isinstance(value, S.RandomListNode):
@@ -147,32 +201,52 @@ def _py_to_out(value, typ=None, ctx=None):
 def _py_run_case(mod, spec, tc):
     types = spec.get("types", {})
     if spec.get("design"):
-        out, obj, ctx = [], None, {}
+        out, obj, ctx, results = [], None, {}, []
         ctor_types = types.get("ctor", [])
         methods = types.get("methods", {})
+        cls = tc["ops"][0]
         for i, op in enumerate(tc["ops"]):
             raw = copy.deepcopy(tc["args"][i]) if i < len(tc["args"]) else []
-            mt = {"args": ctor_types} if i == 0 else methods.get(op, {})
-            at = mt.get("args", [])
-            args = [_py_to_in(v, at[j] if j < len(at) else None, ctx) for j, v in enumerate(raw)]
-            if i == 0:
+            is_ctor = i == 0 or op == cls  # the class name again builds a fresh object
+            mt = {"args": ctor_types} if is_ctor else methods.get(op, {})
+            args = _py_build_args(raw, mt.get("args", []), ctx, results)
+            if is_ctor:
                 obj = getattr(mod, op)(*args)
+                results.append(None)
                 out.append(None)
             else:
-                out.append(_py_to_out(getattr(obj, op)(*args), mt.get("return"), ctx))
+                r = getattr(obj, op)(*args)
+                results.append(r)
+                out.append(_py_to_out(r, mt.get("return"), ctx))
         return {"ret": out, "args": []}
+    import structures as S
     arg_types = types.get("args", [])
     ctx = {}
-    if types.get("input") == "IntersectLists":
-        import structures as S
+    whole = types.get("input")
+    calls = None
+    if whole == "IntersectLists":
         head_a, head_b, ctx["intersect"] = S.build_intersect_lists(copy.deepcopy(tc["input"]))
         args, arg_types = [head_a, head_b], ["ListNode", "ListNode"]
+    elif whole == "ListAndNode":
+        ctx["list_head"], node = S.build_list_and_node(tc["input"])
+        args, arg_types = [node], ["ListAndNode"]
+    elif whole == "BadVersion":
+        n, bad = S.check_bad_version(tc["input"])
+        calls = [0]
+
+        def isBadVersion(version):  # LeetCode defines it as a global of the solution's module
+            calls[0] += 1
+            return version >= bad
+        mod.isBadVersion = isBadVersion
+        args, arg_types = [n], [None]
     else:
-        args = [_py_to_in(v, arg_types[i] if i < len(arg_types) else None, ctx)
-                for i, v in enumerate(copy.deepcopy(tc["input"]))]
+        args = _py_build_args(copy.deepcopy(tc["input"]), arg_types, ctx)
     ret = getattr(mod.Solution(), spec["function"])(*args)
+    if calls is not None and calls[0] > S.bad_version_call_limit(args[0]):
+        raise RuntimeError(f"isBadVersion called {calls[0]} times, limit {S.bad_version_call_limit(args[0])}")
     ret_out = _py_to_out(ret, types.get("return"), ctx)
-    arg_ctx = {"cycle": ctx.get("cycle", [])}  # arguments are read back without the deep-copy check
+    # arguments are read back without the deep-copy check
+    arg_ctx = {"cycle": ctx.get("cycle", []), "tree": ctx.get("tree"), "list_head": ctx.get("list_head")}
     return {"ret": ret_out,
             "args": [_py_to_out(a, arg_types[i] if i < len(arg_types) else None, arg_ctx) for i, a in enumerate(args)]}
 

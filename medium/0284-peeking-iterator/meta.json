@@ -1,0 +1,8 @@
+{
+  "id": 284,
+  "title": "Peeking Iterator",
+  "slug": "peeking-iterator",
+  "difficulty": "Medium",
+  "tags": ["Array", "Design", "Iterator"],
+  "technique": "Read one item ahead into a buffer"
+}

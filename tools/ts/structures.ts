@@ -55,3 +55,19 @@ export class GraphNode {
     this.neighbors = neighbors === undefined ? [] : neighbors;
   }
 }
+
+// LeetCode 284's iterator interface: next() and hasNext() over a list of integers.
+// (A module-level name: it does not clash with the global Iterator<T> type.)
+export class Iterator {
+  private nums: number[];
+  private i = 0;
+  constructor(nums: number[]) {
+    this.nums = nums.slice();
+  }
+  hasNext(): boolean {
+    return this.i < this.nums.length;
+  }
+  next(): number {
+    return this.nums[this.i++];
+  }
+}

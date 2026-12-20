@@ -1,0 +1,13 @@
+{
+  "function": "deleteNode",
+  "types": {"input": "ListAndNode"},
+  "judge": {"mode": "inplace", "arg": 0},
+  "cases": [
+    {"input": [[4, 5, 1, 9], 5], "output": [4, 1, 9]},
+    {"input": [[4, 5, 1, 9], 1], "output": [4, 5, 9]},
+    {"input": [[1, 2], 1], "output": [2]},
+    {"input": [[1, 2, 3, 4], 3], "output": [1, 2, 4]},
+    {"input": [[7, 8, 9], 7], "output": [8, 9]},
+    {"input": [[-1000, 0, 1000], 0], "output": [-1000, 1000]}
+  ]
+}

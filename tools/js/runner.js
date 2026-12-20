@@ -27,7 +27,30 @@ function toIn(value, type, ctx) {
     if (!ctx.cycle) ctx.cycle = nodes;
     return head;
   }
+  if (type === "TreeNodeRef") return S.findTreeNode(ctx.tree, value);
+  if (type === "Iterator") return new S.Iterator(value);
   return value;
+}
+
+// Convert one call's JSON arguments. TreeNodeRef arguments are resolved last, in the first TreeNode
+// argument built for this call (or earlier in a design case). {"$ret": i} is replaced by the raw
+// value op i returned (design cases only).
+function buildArgs(raw, types, ctx, results) {
+  types = types || [];
+  const args = new Array(raw.length).fill(null);
+  raw.forEach((v, j) => {
+    const isRet = results && v && typeof v === "object" && !Array.isArray(v) &&
+      Object.keys(v).length === 1 && "$ret" in v;
+    if (isRet) args[j] = results[v.$ret];
+    else if (types[j] !== "TreeNodeRef") {
+      args[j] = toIn(v, types[j], ctx);
+      if (types[j] === "TreeNode" && ctx.tree === undefined) ctx.tree = args[j];
+    }
+  });
+  raw.forEach((v, j) => {
+    if (types[j] === "TreeNodeRef") args[j] = toIn(v, "TreeNodeRef", ctx);
+  });
+  return args;
 }
 
 function looksLikeList(v) {
@@ -57,6 +80,13 @@ function toOut(value, type, ctx) {
     if (value === ctx.intersect) return value.val;
     throw new Error("returned node is not the node shared by both input lists");
   }
+  if (type === "TreeNodeRef") {
+    if (value === null || value === undefined) return null;
+    if (!S.treeNodes(ctx.tree).includes(value)) throw new Error("returned node is not a node of the input tree");
+    return value.val;
+  }
+  if (type === "ListAndNode") return S.listToArray(ctx.listHead);
+  if (type === "Ignored") return null;
   if (value === undefined) return null;
   if (type === "TreeLinkNode") return S.linkTreeToArray(value);
   if (type === "RandomListNode") {
@@ -79,40 +109,73 @@ function runCase(mod, spec, tc) {
   const types = spec.types || {};
   if (spec.design) {
     const out = [];
+    const results = [];
     let obj = null;
     const ctx = { inputs: new Set(), cycle: null };
     const methods = types.methods || {};
     tc.ops.forEach((op, i) => {
-      const mt = i === 0 ? { args: types.ctor } : methods[op] || {};
-      const at = mt.args || [];
-      const args = JSON.parse(JSON.stringify(tc.args[i] || [])).map((v, j) => toIn(v, at[j], ctx));
-      if (i === 0) {
+      const isCtor = i === 0 || op === tc.ops[0]; // the class name again builds a fresh object
+      const mt = isCtor ? { args: types.ctor } : methods[op] || {};
+      const args = buildArgs(JSON.parse(JSON.stringify(tc.args[i] || [])), mt.args, ctx, results);
+      if (isCtor) {
         const Cls = mod[op];
-        if (!Cls) throw new Error("class not exported: " + op);
-        obj = new Cls(...args);
+        const methodOps = tc.ops.filter((o) => o !== tc.ops[0]);
+        if (Cls) obj = new Cls(...args);
+        // LeetCode's JS/TS form of some codec problems (297, 449) is plain functions, not a class:
+        // when the class is not exported but every method is an exported function, call those.
+        else if (methodOps.length && methodOps.every((o) => typeof mod[o] === "function")) obj = mod;
+        else throw new Error("class not exported: " + op);
+        results.push(null);
         out.push(null);
       } else {
-        out.push(toOut(obj[op](...args), mt.return || null, ctx));
+        const r = obj[op](...args);
+        results.push(r);
+        out.push(toOut(r, mt.return || null, ctx));
       }
     });
     return { ret: out, args: [] };
   }
-  const fn = mod[spec.function];
-  if (typeof fn !== "function") throw new Error("function not exported: " + spec.function);
+  let fn = mod[spec.function];
   let argTypes = types.args || [];
   const ctx = { inputs: new Set(), cycle: null, intersect: null };
   let args;
+  let calls = null;
   if (types.input === "IntersectLists") {
     const built = S.buildIntersectLists(JSON.parse(JSON.stringify(tc.input)));
     ctx.intersect = built.shared;
     args = [built.headA, built.headB];
     argTypes = ["ListNode", "ListNode"];
+  } else if (types.input === "ListAndNode") {
+    const built = S.buildListAndNode(tc.input);
+    ctx.listHead = built.head;
+    args = [built.node];
+    argTypes = ["ListAndNode"];
+  } else if (types.input === "BadVersion") {
+    const { n, bad } = S.checkBadVersion(tc.input);
+    calls = { count: 0 };
+    const isBadVersion = (version) => {
+      calls.count++;
+      return version >= bad;
+    };
+    // LeetCode's JS/TS form is the factory solution(isBadVersion) returning the function;
+    // a plain exported function may call a global isBadVersion instead.
+    if (typeof mod.solution === "function") fn = mod.solution(isBadVersion);
+    else globalThis.isBadVersion = isBadVersion;
+    args = [n];
+    argTypes = [null];
   } else {
-    args = JSON.parse(JSON.stringify(tc.input)).map((v, i) => toIn(v, argTypes[i], ctx));
+    args = buildArgs(JSON.parse(JSON.stringify(tc.input)), argTypes, ctx, null);
   }
+  if (typeof fn !== "function") throw new Error("function not exported: " + spec.function);
   const ret = fn(...args);
+  if (calls) {
+    delete globalThis.isBadVersion;
+    const limit = S.badVersionCallLimit(args[0]);
+    if (calls.count > limit) throw new Error("isBadVersion called " + calls.count + " times, limit " + limit);
+  }
   const retOut = toOut(ret, types.return, ctx);
-  const argCtx = { inputs: new Set(), cycle: ctx.cycle }; // arguments are read back without the deep-copy check
+  // arguments are read back without the deep-copy check
+  const argCtx = { inputs: new Set(), cycle: ctx.cycle, tree: ctx.tree, listHead: ctx.listHead };
   return { ret: retOut, args: args.map((a, i) => toOut(a, argTypes[i], argCtx)) };
 }
 

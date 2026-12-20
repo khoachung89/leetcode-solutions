@@ -82,6 +82,29 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
     `listB[skipB:]` and start with `intersectVal`) fails the case with an error that says so.
   - `IntersectNode` (return only, with an `IntersectLists` input): the result is the returned node's **value**, or null.
     A returned node that is not the shared node itself (for example a new node with the same value) fails the case.
+  - `TreeNodeRef` (for LeetCode 235/236, where `p` and `q` are nodes of the tree): as an argument, the input is a node
+    **value**; after the other arguments are built, the harness passes the first node (level order) with that value in the
+    first `TreeNode` argument of the call (in a design case, of the case), or null for null. A value not in the tree
+    fails the case. As a return type, the result is the returned node's value (null stays null), and a node that is not
+    a node of that tree by identity (for example a new node with the same value) fails the case. Example:
+    `"types": {"args": ["TreeNode", "TreeNodeRef", "TreeNodeRef"], "return": "TreeNodeRef"}`,
+    `{"input": [[6, 2, 8], 2, 8], "output": 6}`.
+  - `ListAndNode` (whole input, for LeetCode 237): `"types": {"input": "ListAndNode"}` with `input` written as
+    `[values, nodeValue]`. The harness builds the list and calls the function with **only** the first node holding
+    `nodeValue`. With `"judge": {"mode": "inplace", "arg": 0}`, argument 0 reads back as the whole list from the original
+    head, so `output` is the full list after the call.
+  - `BadVersion` (whole input, for LeetCode 278): `"types": {"input": "BadVersion"}` with `input` written as `[n, bad]`
+    (`1 <= bad <= n`). The function gets `n`, and the harness supplies `isBadVersion(v)` (true when `v >= bad`) the way
+    LeetCode does: a global of the solution's module in Python (`solution.py` calls `isBadVersion` without defining it);
+    in JS/TS the exported factory `solution(isBadVersion)` that returns the search function (if the module exports no
+    `solution`, the exported `function` is called with a global `isBadVersion`); in C# `Solution` derives from the base
+    class `VersionControl` (in `tools/cs/Structures.cs`) and calls `IsBadVersion`. A case fails if `isBadVersion` is
+    called more than `2 * bits(n) + 2` times (a binary search needs at most `bits(n)`).
+  - `Iterator` (argument, for LeetCode 284): the input array is wrapped in LeetCode's iterator. Python/JS/TS get an
+    `Iterator` with `hasNext()` and `next()` from `tools/` (`from structures import Iterator`,
+    `import { Iterator } from "../../tools/ts/structures"`); C# gets an `IEnumerator<int>` that, as on LeetCode, already
+    points at the first element (`MoveNext()` was called once, so read `Current` first).
+  - `Ignored` (return only): the value is not checked and reads back as null; use `null` in `output`.
   - With `inplace`, a typed argument is read back with its type after the call (a `CycleList` reads back as `[values, pos]`).
 - `judge.mode`: `exact` (default), `float`, `unordered`, `unordered_nested`,
   `inplace` (compare argument `arg` after the call, for void functions),
@@ -91,6 +114,15 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
     `"types": {"ctor": ["TreeNode"], "methods": {"name": {"args": [type, ...], "return": type}}}`.
     Every key is optional; untyped values stay plain JSON as before. Example (173 BST Iterator):
     `{"design": true, "types": {"ctor": ["TreeNode"]}, "cases": [{"ops": ["BSTIterator", "next"], "args": [[[2, 1, 3]], []], "output": [null, 1]}]}`.
+  - A method argument written as `{"$ret": i}` is replaced by the raw value that op `i` of the same case returned
+    (before any type conversion). A later op equal to the class name (`ops[0]`) builds a fresh object, and the ops after
+    it call the new one. Together they express round trips such as LeetCode 297, where one codec serializes and a new one
+    deserializes: `"ops": ["Codec", "serialize", "Codec", "deserialize"], "args": [[], [[1, 2]], [], [{"$ret": 1}]],
+    "output": [null, null, null, [1, 2]]` with `"methods": {"serialize": {"args": ["TreeNode"], "return": "Ignored"},
+    "deserialize": {"return": "TreeNode"}}`.
+  - JS/TS: when a design problem's LeetCode form is plain functions rather than a class (297's `serialize` and
+    `deserialize`), export the functions; if the class is not exported but every method op is an exported function,
+    the ops call those functions.
 
 Each problem has the LeetCode sample cases (rewritten as data) plus edge cases of our own:
 empty or single-element inputs, duplicates, negatives, limits of the constraints, and so on.

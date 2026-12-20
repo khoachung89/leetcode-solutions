@@ -1,0 +1,8 @@
+{
+  "id": 237,
+  "title": "Delete Node in a Linked List",
+  "slug": "delete-node-in-a-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List"],
+  "technique": "Copy the next node's value, then unlink the next node"
+}

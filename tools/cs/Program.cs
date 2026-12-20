@@ -57,18 +57,21 @@ public static class Harness
         var type = asm.GetType(ns + ".Solution") ?? throw new Exception("type not found: " + ns + ".Solution");
         string fname = spec["function"].GetValue<string>();
         var input = tc["input"].AsArray();
-        bool intersect = spec["types"]?["input"]?.GetValue<string>() == "IntersectLists";
-        int argCount = intersect ? 2 : input.Count;
+        string whole = spec["types"]?["input"]?.GetValue<string>();
+        bool intersect = whole == "IntersectLists";
+        int argCount = intersect ? 2 : whole == "ListAndNode" || whole == "BadVersion" ? 1 : input.Count;
         var method = type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
             .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == argCount)
             .FirstOrDefault() ?? throw new Exception("method not found: " + fname);
         var ps = method.GetParameters();
         var argTypes = spec["types"]?["args"]?.AsArray();
         string retType = spec["types"]?["return"]?.GetValue<string>();
-        string ArgType(int i) => intersect ? "ListNode"
+        string ArgType(int i) => intersect ? "ListNode" : whole == "ListAndNode" ? "ListAndNode" : whole == "BadVersion" ? null
             : argTypes != null && i < argTypes.Count ? argTypes[i]?.GetValue<string>() : null;
         var ctx = new Ctx();
         var callArgs = new object[ps.Length];
+        object target = method.IsStatic ? null : Activator.CreateInstance(type);
+        VersionControl versions = null;
         if (intersect)
         {
             var (headA, headB, shared) = BuildIntersectLists(input);
@@ -76,17 +79,37 @@ public static class Harness
             callArgs[0] = headA;
             callArgs[1] = headB;
         }
+        else if (whole == "ListAndNode")
+        {
+            var (head, node) = BuildListAndNode(input);
+            ctx.ListHead = head;
+            callArgs[0] = node;
+        }
+        else if (whole == "BadVersion")
+        {
+            var (n, bad) = CheckBadVersion(input);
+            versions = target as VersionControl ?? throw new Exception("BadVersion: Solution must derive from VersionControl");
+            versions.HarnessBadVersion = bad;
+            versions.HarnessCalls = 0;
+            callArgs[0] = n;
+        }
         else
-            for (int i = 0; i < ps.Length; i++) callArgs[i] = ToIn(input[i], ps[i].ParameterType, ArgType(i), ctx);
-        object target = method.IsStatic ? null : Activator.CreateInstance(type);
+            callArgs = BuildArgs(ps, input, i => ArgType(i), ctx);
         object ret = method.Invoke(target, callArgs);
+        if (versions != null)
+        {
+            int limit = BadVersionCallLimit((int)callArgs[0]);
+            if (versions.HarnessCalls > limit)
+                throw new Exception($"isBadVersion called {versions.HarnessCalls} times, limit {limit}");
+        }
         var rt = method.ReturnType;
         JsonNode retOut = rt == typeof(void) ? null
             : retType != null ? ToOut(ret, retType, ctx)
             : ret == null && (rt == typeof(ListNode) || rt == typeof(TreeNode) || rt == typeof(TreeLinkNode)
                               || rt == typeof(RandomListNode) || rt == typeof(GraphNode)) ? new JsonArray()
             : ToOut(ret, null, ctx);
-        var argCtx = new Ctx { Cycle = ctx.Cycle, Intersect = ctx.Intersect }; // arguments are read back without the deep-copy check
+        // arguments are read back without the deep-copy check
+        var argCtx = new Ctx { Cycle = ctx.Cycle, Intersect = ctx.Intersect, Tree = ctx.Tree, ListHead = ctx.ListHead };
         var argsOut = new JsonArray();
         for (int i = 0; i < callArgs.Length; i++) argsOut.Add(ToOut(callArgs[i], ArgType(i), argCtx));
         return new JsonObject { ["ret"] = retOut, ["args"] = argsOut };
@@ -101,38 +124,55 @@ public static class Harness
         string className = ops[0].GetValue<string>();
         var type = asm.GetType(ns + "." + className) ?? throw new Exception("type not found: " + className);
         var types = spec["types"]?.AsObject();
-        var ctx = new Ctx();
+        var ctx = new Ctx { Results = new List<object>() };
         object obj = null;
         for (int i = 0; i < ops.Count; i++)
         {
             var a = i < argLists.Count ? argLists[i]?.AsArray() ?? new JsonArray() : new JsonArray();
             string name = ops[i].GetValue<string>();
-            var mt = i == 0 ? null : types?["methods"]?[name]?.AsObject();
-            var at = i == 0 ? types?["ctor"]?.AsArray() : mt?["args"]?.AsArray();
+            bool isCtor = i == 0 || name == className; // the class name again builds a fresh object
+            var mt = isCtor ? null : types?["methods"]?[name]?.AsObject();
+            var at = isCtor ? types?["ctor"]?.AsArray() : mt?["args"]?.AsArray();
             string retType = mt?["return"]?.GetValue<string>();
-            if (i == 0)
+            if (isCtor)
             {
                 var ctor = type.GetConstructors().First(c => c.GetParameters().Length == a.Count);
                 obj = ctor.Invoke(ConvertArgs(ctor.GetParameters(), a, at, ctx));
+                ctx.Results.Add(null);
                 outArr.Add(null);
                 continue;
             }
             var m = type.GetMethods(BindingFlags.Public | BindingFlags.Instance)
                 .First(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase) && x.GetParameters().Length == a.Count);
             object r = m.Invoke(obj, ConvertArgs(m.GetParameters(), a, at, ctx));
+            ctx.Results.Add(r);
             outArr.Add(m.ReturnType == typeof(void) ? null : retType != null ? ToOut(r, retType, ctx) : ToOut(r));
         }
         return new JsonObject { ["ret"] = outArr, ["args"] = new JsonArray() };
     }
 
-    static object[] ConvertArgs(ParameterInfo[] ps, JsonArray a, JsonArray types, Ctx ctx)
+    static object[] ConvertArgs(ParameterInfo[] ps, JsonArray a, JsonArray types, Ctx ctx) =>
+        BuildArgs(ps, a, i => types != null && i < types.Count ? types[i]?.GetValue<string>() : null, ctx);
+
+    // Convert one call's JSON arguments. TreeNodeRef arguments are resolved last, in the first TreeNode
+    // argument built for this call (or earlier in a design case). In a design case {"$ret": i} is
+    // replaced by the raw value op i returned.
+    static object[] BuildArgs(ParameterInfo[] ps, JsonArray a, Func<int, string> typeOf, Ctx ctx)
     {
         var res = new object[ps.Length];
         for (int i = 0; i < ps.Length; i++)
         {
-            string typ = types != null && i < types.Count ? types[i]?.GetValue<string>() : null;
-            res[i] = ToIn(a[i], ps[i].ParameterType, typ, ctx);
+            string typ = typeOf(i);
+            if (ctx.Results != null && a[i] is JsonObject o && o.Count == 1 && o.ContainsKey("$ret"))
+                res[i] = ctx.Results[o["$ret"].GetValue<int>()];
+            else if (typ != "TreeNodeRef")
+            {
+                res[i] = ToIn(a[i], ps[i].ParameterType, typ, ctx);
+                if (ps[i].ParameterType == typeof(TreeNode) && !ctx.HasTree) { ctx.Tree = (TreeNode)res[i]; ctx.HasTree = true; }
+            }
         }
+        for (int i = 0; i < ps.Length; i++)
+            if (typeOf(i) == "TreeNodeRef") res[i] = FindTreeNode(ctx.Tree, a[i]);
         return res;
     }
 
@@ -142,12 +182,24 @@ public static class Harness
         public readonly HashSet<object> Inputs = new(ReferenceEqualityComparer.Instance);
         public List<ListNode> Cycle;
         public ListNode Intersect; // the shared node of an IntersectLists input (null: the lists do not meet)
+        public TreeNode Tree; // the first TreeNode argument, where TreeNodeRef values are looked up
+        public bool HasTree;
+        public ListNode ListHead; // head of a ListAndNode input
+        public List<object> Results; // raw return values of a design case so far (for {"$ret": i})
     }
 
     static object ToIn(JsonNode node, Type t) => ToIn(node, t, null, new Ctx());
 
     static object ToIn(JsonNode node, Type t, string typ, Ctx ctx)
     {
+        if (typ == "TreeNodeRef") return FindTreeNode(ctx.Tree, node);
+        if (typ == "Iterator")
+        {
+            // LeetCode's C# PeekingIterator gets an IEnumerator<int> already moved to the first element.
+            IEnumerator<int> it = node.AsArray().Select(v => v.GetValue<int>()).ToList().GetEnumerator();
+            it.MoveNext();
+            return it;
+        }
         if (typ == "CycleList")
         {
             var (head, nodes) = BuildCycleList(node.AsArray());
@@ -191,6 +243,12 @@ public static class Harness
                 if (o == null) return null;
                 if (ReferenceEquals(o, ctx.Intersect)) return JsonValue.Create(((ListNode)o).val);
                 throw new Exception("returned node is not the node shared by both input lists");
+            case "TreeNodeRef":
+                if (o == null) return null;
+                if (!TreeNodes(ctx.Tree).Any(n => ReferenceEquals(n, o))) throw new Exception("returned node is not a node of the input tree");
+                return JsonValue.Create(((TreeNode)o).val);
+            case "ListAndNode": return ToOut(ctx.ListHead) ?? new JsonArray();
+            case "Ignored": return null;
             case "TreeLinkNode": return LinkTreeToArray((TreeLinkNode)o);
             case "RandomListNode":
                 CheckDeepCopy(RandomListNodes((RandomListNode)o), ctx);
@@ -423,6 +481,51 @@ public static class Harness
         if (ownB.Count > 0) { ownB[^1].next = shared; headB = ownB[0]; }
         return (nodesA.Count > 0 ? nodesA[0] : null, headB, shared);
     }
+
+    // Every node of a tree, in level order.
+    static List<TreeNode> TreeNodes(TreeNode root)
+    {
+        var order = new List<TreeNode>();
+        if (root != null) order.Add(root);
+        for (int h = 0; h < order.Count; h++)
+        {
+            if (order[h].left != null) order.Add(order[h].left);
+            if (order[h].right != null) order.Add(order[h].right);
+            if (order.Count > Limit) throw new Exception("tree too large (cycle?)");
+        }
+        return order;
+    }
+
+    // TreeNodeRef: the first node (level order) of the tree whose value is the given value; null stays null.
+    static TreeNode FindTreeNode(TreeNode root, JsonNode value)
+    {
+        if (value == null) return null;
+        int v = value.GetValue<int>();
+        return TreeNodes(root).FirstOrDefault(n => n.val == v)
+            ?? throw new Exception($"TreeNodeRef: no node with value {v} in the tree argument");
+    }
+
+    // LeetCode 237's input [values, nodeValue] -> head and the first node holding nodeValue.
+    static (ListNode, ListNode) BuildListAndNode(JsonArray spec)
+    {
+        var head = BuildList(spec[0].AsArray());
+        int target = spec[1].GetValue<int>();
+        var cur = head;
+        while (cur != null && cur.val != target) cur = cur.next;
+        if (cur == null) throw new Exception($"ListAndNode: no node with value {target} in the list");
+        return (head, cur);
+    }
+
+    // LeetCode 278's input [n, bad], with 1 <= bad <= n.
+    static (int, int) CheckBadVersion(JsonArray spec)
+    {
+        int n = spec[0].GetValue<int>(), bad = spec[1].GetValue<int>();
+        if (bad < 1 || bad > n) throw new Exception("BadVersion: bad must be in 1..n");
+        return (n, bad);
+    }
+
+    // Most isBadVersion calls a binary search may make for n versions (generous: twice the bits, plus 2).
+    static int BadVersionCallLimit(int n) => 2 * (32 - System.Numerics.BitOperations.LeadingZeroCount((uint)n)) + 2;
 
     // Read a CycleList argument back as [values, pos] from the nodes built for it.
     static JsonArray CycleListToArray(List<ListNode> nodes)

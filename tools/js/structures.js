@@ -35,6 +35,20 @@ function GraphNode(val, neighbors) {
 
 const LIMIT = 1000000;
 
+// LeetCode 284's iterator interface: next() and hasNext() over a list of integers.
+class Iterator {
+  constructor(nums) {
+    this._nums = nums.slice();
+    this._i = 0;
+  }
+  hasNext() {
+    return this._i < this._nums.length;
+  }
+  next() {
+    return this._nums[this._i++];
+  }
+}
+
 function buildList(values) {
   const dummy = new ListNode();
   let cur = dummy;
@@ -225,7 +239,55 @@ function buildIntersectLists(spec) {
   return { headA: nodesA.length ? nodesA[0] : null, headB, shared };
 }
 
+// Every node of a tree, in level order.
+function treeNodes(root) {
+  const order = root ? [root] : [];
+  for (let h = 0; h < order.length; h++) {
+    const n = order[h];
+    if (n.left) order.push(n.left);
+    if (n.right) order.push(n.right);
+    if (order.length > LIMIT) throw new Error("tree too large (cycle?)");
+  }
+  return order;
+}
+
+// TreeNodeRef: the first node (level order) of the tree whose value is value; null stays null.
+function findTreeNode(root, value) {
+  if (value === null || value === undefined) return null;
+  const node = treeNodes(root).find((n) => n.val === value);
+  if (!node) throw new Error("TreeNodeRef: no node with value " + value + " in the tree argument");
+  return node;
+}
+
+// LeetCode 237's input [values, nodeValue] -> { head, node }: node is the first node holding nodeValue.
+function buildListAndNode(spec) {
+  const [values, nodeValue] = spec;
+  const head = buildList(values);
+  let cur = head;
+  while (cur && cur.val !== nodeValue) cur = cur.next;
+  if (!cur) throw new Error("ListAndNode: no node with value " + nodeValue + " in the list");
+  return { head, node: cur };
+}
+
+// LeetCode 278's input [n, bad] -> { n, bad }, with 1 <= bad <= n.
+function checkBadVersion(spec) {
+  const [n, bad] = spec;
+  if (!(bad >= 1 && bad <= n)) throw new Error("BadVersion: bad must be in 1..n");
+  return { n, bad };
+}
+
+// Most isBadVersion calls a binary search may make for n versions (generous: twice the bits, plus 2).
+function badVersionCallLimit(n) {
+  return 2 * n.toString(2).length + 2;
+}
+
 module.exports = {
+  Iterator,
+  treeNodes,
+  findTreeNode,
+  buildListAndNode,
+  checkBadVersion,
+  badVersionCallLimit,
   buildIntersectLists,
   ListNode,
   TreeNode,

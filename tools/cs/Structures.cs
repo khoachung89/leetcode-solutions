@@ -64,3 +64,17 @@ public class GraphNode
         this.neighbors = neighbors ?? new List<GraphNode>();
     }
 }
+
+// LeetCode 278's API base class: Solution derives from it and calls IsBadVersion.
+// The harness sets HarnessBadVersion before each call and reads HarnessCalls afterwards.
+public class VersionControl
+{
+    public int HarnessBadVersion = int.MaxValue;
+    public long HarnessCalls;
+
+    public bool IsBadVersion(int version)
+    {
+        HarnessCalls++;
+        return version >= HarnessBadVersion;
+    }
+}

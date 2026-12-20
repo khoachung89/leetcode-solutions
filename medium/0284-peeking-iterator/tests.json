@@ -1,0 +1,21 @@
+{
+  "design": true,
+  "types": {"ctor": ["Iterator"]},
+  "cases": [
+    {"ops": ["PeekingIterator", "next", "peek", "next", "next", "hasNext"],
+     "args": [[[1, 2, 3]], [], [], [], [], []],
+     "output": [null, 1, 2, 2, 3, false]},
+    {"ops": ["PeekingIterator", "hasNext", "peek", "peek", "next", "hasNext"],
+     "args": [[[7]], [], [], [], [], []],
+     "output": [null, true, 7, 7, 7, false]},
+    {"ops": ["PeekingIterator", "peek", "next", "peek", "next", "peek", "next", "hasNext"],
+     "args": [[[5, 5, 5]], [], [], [], [], [], [], []],
+     "output": [null, 5, 5, 5, 5, 5, 5, false]},
+    {"ops": ["PeekingIterator", "next", "next", "hasNext", "peek", "next", "hasNext"],
+     "args": [[[1, 1000, 0]], [], [], [], [], [], []],
+     "output": [null, 1, 1000, true, 0, 0, false]},
+    {"ops": ["PeekingIterator", "hasNext", "next", "hasNext", "next", "hasNext"],
+     "args": [[[4, 9]], [], [], [], [], []],
+     "output": [null, true, 4, true, 9, false]}
+  ]
+}

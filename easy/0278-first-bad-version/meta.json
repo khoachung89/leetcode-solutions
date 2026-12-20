@@ -1,0 +1,8 @@
+{
+  "id": 278,
+  "title": "First Bad Version",
+  "slug": "first-bad-version",
+  "difficulty": "Easy",
+  "tags": ["Binary Search", "Interactive"],
+  "technique": "Binary search for the first true of a monotone predicate"
+}

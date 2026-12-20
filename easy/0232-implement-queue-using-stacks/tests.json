@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["MyQueue", "push", "push", "peek", "pop", "empty"],
+     "args": [[], [1], [2], [], [], []],
+     "output": [null, null, null, 1, 1, false]},
+    {"ops": ["MyQueue", "empty", "push", "empty", "peek", "pop", "empty"],
+     "args": [[], [], [4], [], [], [], []],
+     "output": [null, true, null, false, 4, 4, true]},
+    {"ops": ["MyQueue", "push", "push", "pop", "push", "push", "pop", "peek", "pop", "pop", "empty"],
+     "args": [[], [1], [2], [], [3], [4], [], [], [], [], []],
+     "output": [null, null, null, 1, null, null, 2, 3, 3, 4, true]},
+    {"ops": ["MyQueue", "push", "push", "push", "pop", "peek"],
+     "args": [[], [9], [9], [1], [], []],
+     "output": [null, null, null, null, 9, 9]},
+    {"ops": ["MyQueue", "push", "pop", "push", "peek", "push", "pop", "pop", "empty"],
+     "args": [[], [5], [], [6], [], [7], [], [], []],
+     "output": [null, null, 5, null, 6, null, 6, 7, true]}
+  ]
+}
