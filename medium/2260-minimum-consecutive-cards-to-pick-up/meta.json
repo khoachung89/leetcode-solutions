@@ -1,0 +1,8 @@
+{
+  "id": 2260,
+  "title": "Minimum Consecutive Cards to Pick Up",
+  "slug": "minimum-consecutive-cards-to-pick-up",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window"],
+  "technique": "Hash map of last seen index per value"
+}

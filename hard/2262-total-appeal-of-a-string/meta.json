@@ -1,0 +1,8 @@
+{
+  "id": 2262,
+  "title": "Total Appeal of A String",
+  "slug": "total-appeal-of-a-string",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Dynamic Programming"],
+  "technique": "Contribution counting with the last index of each letter"
+}

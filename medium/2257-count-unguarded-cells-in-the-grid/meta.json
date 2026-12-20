@@ -1,0 +1,8 @@
+{
+  "id": 2257,
+  "title": "Count Unguarded Cells in the Grid",
+  "slug": "count-unguarded-cells-in-the-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Four directional sweeps with a 'currently seeing' flag"
+}
