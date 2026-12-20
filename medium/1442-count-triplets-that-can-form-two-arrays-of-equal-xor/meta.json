@@ -1,0 +1,8 @@
+{
+  "id": 1442,
+  "title": "Count Triplets That Can Form Two Arrays of Equal XOR",
+  "slug": "count-triplets-that-can-form-two-arrays-of-equal-xor",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Bit Manipulation", "Prefix Sum"],
+  "technique": "Prefix XOR with count and index sum per value"
+}

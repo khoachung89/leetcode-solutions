@@ -1,0 +1,12 @@
+{
+  "function": "ways",
+  "cases": [
+    {"input": [["A..", "AAA", "..."], 3], "output": 3},
+    {"input": [["A..", "AA.", "..."], 3], "output": 1},
+    {"input": [["A..", "A..", "..."], 1], "output": 1},
+    {"input": [["..."], 1], "output": 0},
+    {"input": [["A"], 2], "output": 0},
+    {"input": [["AA"], 2], "output": 1},
+    {"input": [["AAA", "AAA"], 3], "output": 5}
+  ]
+}

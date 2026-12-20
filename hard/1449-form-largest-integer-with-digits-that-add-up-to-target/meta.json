@@ -1,0 +1,8 @@
+{
+  "id": 1449,
+  "title": "Form Largest Integer With Digits That Add up to Target",
+  "slug": "form-largest-integer-with-digits-that-add-up-to-target",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Knapsack Problem", "Complete Knapsack"],
+  "technique": "Complete knapsack for max digit count, then greedy rebuild"
+}

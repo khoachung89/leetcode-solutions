@@ -1,0 +1,8 @@
+{
+  "id": 1444,
+  "title": "Number of Ways of Cutting a Pizza",
+  "slug": "number-of-ways-of-cutting-a-pizza",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Memoization", "Matrix", "Prefix Sum"],
+  "technique": "DP over remaining bottom-right piece with suffix apple counts"
+}

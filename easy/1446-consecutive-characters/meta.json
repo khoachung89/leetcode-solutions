@@ -1,0 +1,8 @@
+{
+  "id": 1446,
+  "title": "Consecutive Characters",
+  "slug": "consecutive-characters",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Single pass tracking the current run length"
+}
