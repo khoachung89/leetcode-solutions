@@ -1,0 +1,8 @@
+{
+  "id": 89,
+  "title": "Gray Code",
+  "slug": "gray-code",
+  "difficulty": "Medium",
+  "tags": ["Math", "Backtracking", "Bit Manipulation"],
+  "technique": "Reflected binary code: the i-th value is i XOR (i >> 1)"
+}

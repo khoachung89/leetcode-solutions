@@ -1,0 +1,15 @@
+{
+  "function": "isSameTree",
+  "types": {"args": ["TreeNode", "TreeNode"]},
+  "cases": [
+    {"input": [[1, 2, 3], [1, 2, 3]], "output": true},
+    {"input": [[1, 2], [1, null, 2]], "output": false},
+    {"input": [[1, 2, 1], [1, 1, 2]], "output": false},
+    {"input": [[], []], "output": true},
+    {"input": [[1], []], "output": false},
+    {"input": [[0], [0]], "output": true},
+    {"input": [[1, null, 2], [1, null, 2]], "output": true},
+    {"input": [[10, 5, 15], [10, 5, null, null, 15]], "output": false},
+    {"input": [[-10000, 10000], [-10000, 10000]], "output": true}
+  ]
+}

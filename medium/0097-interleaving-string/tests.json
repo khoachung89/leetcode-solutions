@@ -1,0 +1,18 @@
+{
+  "function": "isInterleave",
+  "cases": [
+    {"input": ["aabcc", "dbbca", "aadbbcbcac"], "output": true},
+    {"input": ["aabcc", "dbbca", "aadbbbaccc"], "output": false},
+    {"input": ["", "", ""], "output": true},
+    {"input": ["a", "", "a"], "output": true},
+    {"input": ["", "b", "a"], "output": false},
+    {"input": ["a", "b", "abc"], "output": false},
+    {"input": ["ab", "ab", "abab"], "output": true},
+    {"input": ["aa", "ab", "aaba"], "output": true},
+    {"input": ["abc", "def", "adbecf"], "output": true},
+    {"input": ["abc", "def", "adbefc"], "output": true},
+    {"input": ["aaaaaaaaaaaaaaaaaaaab", "aaaaaaaaaaaaaaaaaaaac", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabc"], "output": true},
+    {"input": ["aaaaaaaaaaaaaaaaaaaab", "aaaaaaaaaaaaaaaaaaaac", "aaaaaaaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaab"], "output": true},
+    {"input": ["xy", "xz", "xzyx"], "output": false}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 95,
+  "title": "Unique Binary Search Trees II",
+  "slug": "unique-binary-search-trees-ii",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Backtracking", "Tree", "Binary Search Tree", "Binary Tree"],
+  "technique": "Pick each root, combine all left and right subtrees of each value range (memoized)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 97,
+  "title": "Interleaving String",
+  "slug": "interleaving-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "2D prefix DP (rolled into one row): last char of s3 comes from s1 or s2"
+}

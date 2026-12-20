@@ -1,0 +1,8 @@
+{
+  "id": 91,
+  "title": "Decode Ways",
+  "slug": "decode-ways",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Fibonacci-style DP over one- and two-digit endings"
+}

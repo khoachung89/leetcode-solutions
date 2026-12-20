@@ -1,0 +1,8 @@
+{
+  "id": 93,
+  "title": "Restore IP Addresses",
+  "slug": "restore-ip-addresses",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking"],
+  "technique": "Backtrack over four 1-3 digit parts, pruning by remaining length"
+}

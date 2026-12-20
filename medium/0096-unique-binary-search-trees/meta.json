@@ -1,0 +1,8 @@
+{
+  "id": 96,
+  "title": "Unique Binary Search Trees",
+  "slug": "unique-binary-search-trees",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming", "Tree", "Binary Search Tree", "Binary Tree"],
+  "technique": "Catalan-number DP: sum over the root of left count times right count"
+}
