@@ -1,0 +1,8 @@
+{
+  "id": 707,
+  "title": "Design Linked List",
+  "slug": "design-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Design"],
+  "technique": "Singly linked list with a sentinel head and a size counter"
+}

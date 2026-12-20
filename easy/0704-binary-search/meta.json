@@ -1,0 +1,8 @@
+{
+  "id": 704,
+  "title": "Binary Search",
+  "slug": "binary-search",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Classic binary search on a closed interval"
+}

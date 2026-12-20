@@ -1,0 +1,8 @@
+{
+  "id": 712,
+  "title": "Minimum ASCII Delete Sum for Two Strings",
+  "slug": "minimum-ascii-delete-sum-for-two-strings",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Longest Common Subsequence"],
+  "technique": "LCS-style 2D DP on prefixes, kept in one row"
+}

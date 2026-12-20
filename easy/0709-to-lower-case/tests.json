@@ -1,0 +1,12 @@
+{
+  "function": "toLowerCase",
+  "cases": [
+    {"input": ["Hello"], "output": "hello"},
+    {"input": ["here"], "output": "here"},
+    {"input": ["LOVELY"], "output": "lovely"},
+    {"input": ["A"], "output": "a"},
+    {"input": ["Z@[`az{09 "], "output": "z@[`az{09 "},
+    {"input": ["MiXeD CaSe 123!"], "output": "mixed case 123!"},
+    {"input": ["~!#$%^&*()_+"], "output": "~!#$%^&*()_+"}
+  ]
+}

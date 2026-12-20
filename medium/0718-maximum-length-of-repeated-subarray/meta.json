@@ -1,0 +1,8 @@
+{
+  "id": 718,
+  "title": "Maximum Length of Repeated Subarray",
+  "slug": "maximum-length-of-repeated-subarray",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Sliding Window", "Rolling Hash", "Hash Function"],
+  "technique": "Longest common substring DP, one row filled right to left"
+}

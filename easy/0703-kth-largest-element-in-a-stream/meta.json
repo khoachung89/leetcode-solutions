@@ -1,0 +1,8 @@
+{
+  "id": 703,
+  "title": "Kth Largest Element in a Stream",
+  "slug": "kth-largest-element-in-a-stream",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Design", "Binary Search Tree", "Heap (Priority Queue)", "Binary Tree", "Data Stream"],
+  "technique": "Min-heap of size k"
+}

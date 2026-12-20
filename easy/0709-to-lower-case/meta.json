@@ -1,0 +1,8 @@
+{
+  "id": 709,
+  "title": "To Lower Case",
+  "slug": "to-lower-case",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "ASCII offset for 'A'..'Z'"
+}

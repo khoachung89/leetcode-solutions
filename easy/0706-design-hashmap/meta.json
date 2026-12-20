@@ -1,0 +1,8 @@
+{
+  "id": 706,
+  "title": "Design HashMap",
+  "slug": "design-hashmap",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Linked List", "Design", "Hash Function"],
+  "technique": "Bucket array with separate chaining of key-value pairs"
+}
