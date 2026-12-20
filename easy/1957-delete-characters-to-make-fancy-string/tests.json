@@ -1,0 +1,12 @@
+{
+  "function": "makeFancyString",
+  "cases": [
+    {"input": ["leeetcode"], "output": "leetcode"},
+    {"input": ["aaabaaaa"], "output": "aabaa"},
+    {"input": ["aab"], "output": "aab"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["aaaaaaa"], "output": "aa"},
+    {"input": ["abcabc"], "output": "abcabc"},
+    {"input": ["bbbaaabbb"], "output": "bbaabb"}
+  ]
+}

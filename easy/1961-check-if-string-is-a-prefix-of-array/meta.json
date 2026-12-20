@@ -1,0 +1,8 @@
+{
+  "id": 1961,
+  "title": "Check If String Is a Prefix of Array",
+  "slug": "check-if-string-is-a-prefix-of-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers", "String"],
+  "technique": "Match words one by one with a position pointer"
+}

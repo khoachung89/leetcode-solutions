@@ -1,0 +1,8 @@
+{
+  "id": 1960,
+  "title": "Maximum Product of the Length of Two Palindromic Substrings",
+  "slug": "maximum-product-of-the-length-of-two-palindromic-substrings",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Rolling Hash", "Hash Function", "Manacher", "Palindromic Tree"],
+  "technique": "Manacher plus best-prefix / best-suffix arrays"
+}

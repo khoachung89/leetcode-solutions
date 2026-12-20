@@ -1,0 +1,8 @@
+{
+  "id": 1952,
+  "title": "Three Divisors",
+  "slug": "three-divisors",
+  "difficulty": "Easy",
+  "tags": ["Math", "Enumeration", "Number Theory", "Prime Factorization", "Sieve Theory"],
+  "technique": "Square of a prime check"
+}
