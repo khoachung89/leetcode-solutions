@@ -1,0 +1,8 @@
+{
+  "id": 1015,
+  "title": "Smallest Integer Divisible by K",
+  "slug": "smallest-integer-divisible-by-k",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "Pigeonhole Principle"],
+  "technique": "Remainder iteration with the pigeonhole principle"
+}

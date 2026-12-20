@@ -1,0 +1,8 @@
+{
+  "id": 1017,
+  "title": "Convert to Base -2",
+  "slug": "convert-to-base-2",
+  "difficulty": "Medium",
+  "tags": ["Math"],
+  "technique": "Repeated division by -2 with non-negative remainders"
+}
