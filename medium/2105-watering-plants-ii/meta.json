@@ -1,0 +1,8 @@
+{
+  "id": 2105,
+  "title": "Watering Plants II",
+  "slug": "watering-plants-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Simulation"],
+  "technique": "Two pointers from both ends, simulate the cans"
+}

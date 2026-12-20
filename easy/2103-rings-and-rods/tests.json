@@ -1,0 +1,12 @@
+{
+  "function": "countPoints",
+  "cases": [
+    {"input": ["B0B6G0R6R0R6G9"], "output": 1},
+    {"input": ["B0R0G0R9R0B0G0"], "output": 1},
+    {"input": ["G4"], "output": 0},
+    {"input": ["R0G0B0R1G1B1R2G2B2R3G3B3R4G4B4R5G5B5R6G6B6R7G7B7R8G8B8R9G9B9"], "output": 10},
+    {"input": ["R5R5R5G5G5"], "output": 0},
+    {"input": ["B9G9R9"], "output": 1},
+    {"input": ["R1G2B3"], "output": 0}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2104,
+  "title": "Sum of Subarray Ranges",
+  "slug": "sum-of-subarray-ranges",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Monotonic Stack"],
+  "technique": "Monotonic stack: contribution of each element as max and as min"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2106,
+  "title": "Maximum Fruits Harvested After at Most K Steps",
+  "slug": "maximum-fruits-harvested-after-at-most-k-steps",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Sliding Window", "Prefix Sum"],
+  "technique": "Sliding window over positions with a turn-once step cost"
+}

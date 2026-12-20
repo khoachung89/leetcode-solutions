@@ -1,0 +1,8 @@
+{
+  "id": 2103,
+  "title": "Rings and Rods",
+  "slug": "rings-and-rods",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Colour bitmask per rod"
+}
