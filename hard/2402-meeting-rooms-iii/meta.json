@@ -1,0 +1,8 @@
+{
+  "id": 2402,
+  "title": "Meeting Rooms III",
+  "slug": "meeting-rooms-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Sorting", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Two heaps: free rooms by number, busy rooms by end time"
+}

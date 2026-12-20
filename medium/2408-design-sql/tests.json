@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["SQL", "ins", "sel", "ins", "exp", "rmv", "sel", "exp"],
+     "args": [[["one", "two", "three"], [2, 3, 1]], ["two", ["first", "second", "third"]], ["two", 1, 3], ["two", ["fourth", "fifth", "sixth"]], ["two"], ["two", 1], ["two", 2, 2], ["two"]],
+     "output": [null, true, "third", true, ["1,first,second,third", "2,fourth,fifth,sixth"], null, "fifth", ["2,fourth,fifth,sixth"]]},
+    {"ops": ["SQL", "ins", "sel", "rmv", "sel", "ins", "ins"],
+     "args": [[["one", "two", "three"], [2, 3, 1]], ["two", ["first", "second", "third"]], ["two", 1, 3], ["two", 1], ["two", 1, 2], ["two", ["fourth", "fifth"]], ["two", ["fourth", "fifth", "sixth"]]],
+     "output": [null, true, "third", null, "<null>", false, true]},
+    {"ops": ["SQL", "ins", "sel", "exp", "rmv", "sel", "sel"],
+     "args": [[["t"], [2]], ["missing", ["a", "b"]], ["missing", 1, 1], ["missing"], ["missing", 1], ["t", 1, 1], ["t", 7, 1]],
+     "output": [null, false, "<null>", [], null, "<null>", "<null>"]},
+    {"ops": ["SQL", "ins", "ins", "ins", "rmv", "rmv", "rmv", "ins", "exp", "sel", "sel", "sel"],
+     "args": [[["a", "b"], [1, 2]], ["a", ["x"]], ["a", ["y"]], ["b", ["p", "q"]], ["a", 1], ["a", 1], ["a", 9], ["a", ["z"]], ["a"], ["a", 3, 1], ["b", 1, 3], ["b", 1, 0]],
+     "output": [null, true, true, true, null, null, null, true, ["2,y", "3,z"], "z", "<null>", "<null>"]},
+    {"ops": ["SQL", "ins", "rmv", "exp", "ins", "exp", "sel"],
+     "args": [[["solo"], [1]], ["solo", ["only"]], ["solo", 1], ["solo"], ["solo", ["again"]], ["solo"], ["solo", 2, 1]],
+     "output": [null, true, null, [], true, ["2,again"], "again"]}
+  ]
+}

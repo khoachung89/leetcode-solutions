@@ -1,0 +1,8 @@
+{
+  "id": 2408,
+  "title": "Design SQL",
+  "slug": "design-sql",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Design"],
+  "technique": "Hash map of tables, each an ordered map from row id to row"
+}

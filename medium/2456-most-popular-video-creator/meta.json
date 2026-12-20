@@ -1,0 +1,8 @@
+{
+  "id": 2456,
+  "title": "Most Popular Video Creator",
+  "slug": "most-popular-video-creator",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Hash maps of view totals and best video per creator"
+}

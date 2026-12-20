@@ -1,0 +1,8 @@
+{
+  "id": 2424,
+  "title": "Longest Uploaded Prefix",
+  "slug": "longest-uploaded-prefix",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Binary Search", "Union-Find", "Design", "Binary Indexed Tree", "Segment Tree", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Boolean array with a pointer that only moves forward"
+}
