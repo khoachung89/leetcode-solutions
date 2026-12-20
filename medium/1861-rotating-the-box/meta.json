@@ -1,0 +1,8 @@
+{
+  "id": 1861,
+  "title": "Rotating the Box",
+  "slug": "rotating-the-box",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Matrix"],
+  "technique": "Per-row gravity scan while rotating"
+}

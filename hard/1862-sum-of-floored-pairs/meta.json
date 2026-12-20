@@ -1,0 +1,8 @@
+{
+  "id": 1862,
+  "title": "Sum of Floored Pairs",
+  "slug": "sum-of-floored-pairs",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Binary Search", "Counting", "Enumeration", "Prefix Sum"],
+  "technique": "Counting with prefix sums over multiples"
+}

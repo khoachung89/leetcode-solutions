@@ -1,0 +1,8 @@
+{
+  "id": 1857,
+  "title": "Largest Color Value in a Directed Graph",
+  "slug": "largest-color-value-in-a-directed-graph",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Dynamic Programming", "Graph Theory", "Topological Sort", "Memoization", "Counting", "Directed Acyclic Graph"],
+  "technique": "Topological sort with per-color DP"
+}
