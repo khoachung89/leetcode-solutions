@@ -1,0 +1,8 @@
+{
+  "id": 1298,
+  "title": "Maximum Candies You Can Get from Boxes",
+  "slug": "maximum-candies-you-can-get-from-boxes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Breadth-First Search", "Graph Theory"],
+  "technique": "BFS that opens a box once it is both held and unlockable"
+}

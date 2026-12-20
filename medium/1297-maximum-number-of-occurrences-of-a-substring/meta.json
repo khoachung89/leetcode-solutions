@@ -1,0 +1,8 @@
+{
+  "id": 1297,
+  "title": "Maximum Number of Occurrences of a Substring",
+  "slug": "maximum-number-of-occurrences-of-a-substring",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Sliding Window"],
+  "technique": "Fixed window of minSize plus a substring count map"
+}

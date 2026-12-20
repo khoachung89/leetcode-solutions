@@ -1,0 +1,8 @@
+{
+  "id": 1295,
+  "title": "Find Numbers with Even Number of Digits",
+  "slug": "find-numbers-with-even-number-of-digits",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Count digits by repeated division"
+}
