@@ -1,0 +1,14 @@
+{
+  "function": "partition",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["aab"], "output": [["a", "a", "b"], ["aa", "b"]]},
+    {"input": ["a"], "output": [["a"]]},
+    {"input": ["ab"], "output": [["a", "b"]]},
+    {"input": ["aaa"], "output": [["a", "a", "a"], ["a", "aa"], ["aa", "a"], ["aaa"]]},
+    {"input": ["abba"], "output": [["a", "b", "b", "a"], ["a", "bb", "a"], ["abba"]]},
+    {"input": ["efe"], "output": [["e", "f", "e"], ["efe"]]},
+    {"input": ["abc"], "output": [["a", "b", "c"]]},
+    {"input": ["cdd"], "output": [["c", "d", "d"], ["c", "dd"]]}
+  ]
+}

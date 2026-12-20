@@ -1,0 +1,8 @@
+{
+  "id": 126,
+  "title": "Word Ladder II",
+  "slug": "word-ladder-ii",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Backtracking", "Breadth-First Search", "Bidirectional Search"],
+  "technique": "Level BFS recording parents, then backtrack from the end word"
+}

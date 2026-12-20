@@ -1,0 +1,15 @@
+{
+  "function": "sumNumbers",
+  "types": {"args": ["TreeNode"]},
+  "cases": [
+    {"input": [[1, 2, 3]], "output": 25},
+    {"input": [[4, 9, 0, 5, 1]], "output": 1026},
+    {"input": [[0]], "output": 0},
+    {"input": [[7]], "output": 7},
+    {"input": [[1, 0]], "output": 10},
+    {"input": [[0, 1, 2]], "output": 3},
+    {"input": [[1, 2, null, 3, null, 4, null, 5, null, 6, null, 7, null, 8, null, 9]], "output": 123456789},
+    {"input": [[1, null, 0, null, 9]], "output": 109},
+    {"input": [[9, 9, 9, 9, 9, 9, 9]], "output": 3996}
+  ]
+}

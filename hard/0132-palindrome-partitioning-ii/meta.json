@@ -1,0 +1,8 @@
+{
+  "id": 132,
+  "title": "Palindrome Partitioning II",
+  "slug": "palindrome-partitioning-ii",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Prefix DP on minimum cuts, palindromes found by expanding around centers"
+}
