@@ -1,0 +1,8 @@
+{
+  "id": 1046,
+  "title": "Last Stone Weight",
+  "slug": "last-stone-weight",
+  "difficulty": "Easy",
+  "tags": ["Array", "Heap (Priority Queue)"],
+  "technique": "Max-heap simulation"
+}

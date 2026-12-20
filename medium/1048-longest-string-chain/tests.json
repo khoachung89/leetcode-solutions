@@ -1,0 +1,13 @@
+{
+  "function": "longestStrChain",
+  "cases": [
+    {"input": [["a", "b", "ba", "bca", "bda", "bdca"]], "output": 4},
+    {"input": [["xbc", "pcxbcf", "xb", "cxbc", "pcxbc"]], "output": 5},
+    {"input": [["abcd", "dbqca"]], "output": 1},
+    {"input": [["a"]], "output": 1},
+    {"input": [["a", "ab", "ac", "abc", "abcd", "x"]], "output": 4},
+    {"input": [["ab", "ba", "abc"]], "output": 2},
+    {"input": [["abcde", "abcd", "abc", "ab", "a"]], "output": 5},
+    {"input": [["a", "aa", "aaa", "aab", "aaab"]], "output": 4}
+  ]
+}
