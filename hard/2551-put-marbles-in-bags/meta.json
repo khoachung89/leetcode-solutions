@@ -1,0 +1,8 @@
+{
+  "id": 2551,
+  "title": "Put Marbles in Bags",
+  "slug": "put-marbles-in-bags",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Greedy: sort boundary pair sums"
+}

@@ -1,0 +1,41 @@
+{
+  "function": "monkeyMove",
+  "cases": [
+    {
+      "input": [
+        3
+      ],
+      "output": 6
+    },
+    {
+      "input": [
+        4
+      ],
+      "output": 14
+    },
+    {
+      "input": [
+        5
+      ],
+      "output": 30
+    },
+    {
+      "input": [
+        1000000000
+      ],
+      "output": 140624999
+    },
+    {
+      "input": [
+        500000003
+      ],
+      "output": 1000000006
+    },
+    {
+      "input": [
+        30
+      ],
+      "output": 73741815
+    }
+  ]
+}

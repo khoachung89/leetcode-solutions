@@ -1,0 +1,8 @@
+{
+  "id": 2545,
+  "title": "Sort the Students by Their Kth Score",
+  "slug": "sort-the-students-by-their-kth-score",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Matrix"],
+  "technique": "Sort rows by a key column"
+}

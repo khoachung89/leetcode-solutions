@@ -1,0 +1,8 @@
+{
+  "id": 2556,
+  "title": "Disconnect Path in a Binary Matrix by at Most One Flip",
+  "slug": "disconnect-path-in-a-binary-matrix-by-at-most-one-flip",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Depth-First Search", "Breadth-First Search", "Matrix"],
+  "technique": "Forward/backward reachability, anti-diagonal cut cell"
+}

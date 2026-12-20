@@ -1,0 +1,8 @@
+{
+  "id": 2552,
+  "title": "Count Increasing Quadruplets",
+  "slug": "count-increasing-quadruplets",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Binary Indexed Tree", "Enumeration", "Prefix Sum"],
+  "technique": "O(n^2) DP counting 132-triplets per middle index"
+}

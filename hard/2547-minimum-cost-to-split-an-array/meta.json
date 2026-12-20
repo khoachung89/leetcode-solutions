@@ -1,0 +1,8 @@
+{
+  "id": 2547,
+  "title": "Minimum Cost to Split an Array",
+  "slug": "minimum-cost-to-split-an-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Dynamic Programming", "Counting"],
+  "technique": "Partition DP with running duplicate count"
+}
