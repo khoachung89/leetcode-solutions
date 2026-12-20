@@ -1,0 +1,8 @@
+{
+  "id": 453,
+  "title": "Minimum Moves to Equal Array Elements",
+  "slug": "minimum-moves-to-equal-array-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Math: raise n-1 equals lower one"
+}

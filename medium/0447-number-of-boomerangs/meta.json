@@ -1,0 +1,8 @@
+{
+  "id": 447,
+  "title": "Number of Boomerangs",
+  "slug": "number-of-boomerangs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math"],
+  "technique": "Hash map of squared distances per anchor point"
+}

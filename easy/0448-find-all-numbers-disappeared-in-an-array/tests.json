@@ -1,0 +1,12 @@
+{
+  "function": "findDisappearedNumbers",
+  "cases": [
+    {"input": [[4, 3, 2, 7, 8, 2, 3, 1]], "output": [5, 6]},
+    {"input": [[1, 1]], "output": [2]},
+    {"input": [[1]], "output": []},
+    {"input": [[2, 1, 3]], "output": []},
+    {"input": [[5, 5, 5, 5, 5]], "output": [1, 2, 3, 4]},
+    {"input": [[2, 2]], "output": [1]},
+    {"input": [[6, 1, 6, 1, 3, 3]], "output": [2, 4, 5]}
+  ]
+}

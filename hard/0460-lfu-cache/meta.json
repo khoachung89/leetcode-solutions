@@ -1,0 +1,8 @@
+{
+  "id": 460,
+  "title": "LFU Cache",
+  "slug": "lfu-cache",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Linked List", "Design", "Doubly-Linked List"],
+  "technique": "Hash maps of key nodes and frequency lists"
+}
