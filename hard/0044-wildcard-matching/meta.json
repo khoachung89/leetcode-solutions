@@ -1,0 +1,8 @@
+{
+  "id": 44,
+  "title": "Wildcard Matching",
+  "slug": "wildcard-matching",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Greedy", "Recursion"],
+  "technique": "Greedy two pointers, backtracking only to the most recent '*'"
+}

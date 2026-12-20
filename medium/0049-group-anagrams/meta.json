@@ -1,0 +1,8 @@
+{
+  "id": 49,
+  "title": "Group Anagrams",
+  "slug": "group-anagrams",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Sorting"],
+  "technique": "Hash map keyed by each word's sorted letters"
+}

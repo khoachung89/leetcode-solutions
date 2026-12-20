@@ -1,0 +1,8 @@
+{
+  "id": 39,
+  "title": "Combination Sum",
+  "slug": "combination-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking"],
+  "technique": "Backtracking over sorted candidates, reusing the current index"
+}

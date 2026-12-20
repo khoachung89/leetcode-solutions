@@ -1,0 +1,8 @@
+{
+  "id": 47,
+  "title": "Permutations II",
+  "slug": "permutations-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking", "Sorting"],
+  "technique": "Sort, then backtrack using equal values only in index order"
+}

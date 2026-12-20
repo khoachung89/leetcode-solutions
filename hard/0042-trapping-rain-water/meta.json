@@ -1,0 +1,8 @@
+{
+  "id": 42,
+  "title": "Trapping Rain Water",
+  "slug": "trapping-rain-water",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Dynamic Programming", "Stack", "Monotonic Stack"],
+  "technique": "Two pointers moving in from the lower wall, tracking running maxima"
+}

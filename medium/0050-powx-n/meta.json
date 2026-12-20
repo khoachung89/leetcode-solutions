@@ -1,0 +1,8 @@
+{
+  "id": 50,
+  "title": "Pow(x, n)",
+  "slug": "powx-n",
+  "difficulty": "Medium",
+  "tags": ["Math", "Recursion"],
+  "technique": "Binary exponentiation (repeated squaring), negative n via 1/x"
+}

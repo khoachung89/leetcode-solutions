@@ -1,0 +1,8 @@
+{
+  "id": 48,
+  "title": "Rotate Image",
+  "slug": "rotate-image",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Matrix"],
+  "technique": "Transpose, then reverse each row (in place)"
+}

@@ -1,0 +1,14 @@
+{
+  "function": "groupAnagrams",
+  "judge": {"mode": "unordered_nested"},
+  "cases": [
+    {"input": [["eat", "tea", "tan", "ate", "nat", "bat"]], "output": [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]},
+    {"input": [[""]], "output": [[""]]},
+    {"input": [["a"]], "output": [["a"]]},
+    {"input": [["", ""]], "output": [["", ""]]},
+    {"input": [["abc", "bca", "abc"]], "output": [["abc", "bca", "abc"]]},
+    {"input": [["ab", "ba", "abc", "a", "b"]], "output": [["ab", "ba"], ["abc"], ["a"], ["b"]]},
+    {"input": [["ddddddddddg", "dgggggggggg"]], "output": [["ddddddddddg"], ["dgggggggggg"]]},
+    {"input": [["listen", "silent", "enlist", "google", "gogole", "x"]], "output": [["listen", "silent", "enlist"], ["google", "gogole"], ["x"]]}
+  ]
+}

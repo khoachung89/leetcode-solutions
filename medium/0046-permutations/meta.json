@@ -1,0 +1,8 @@
+{
+  "id": 46,
+  "title": "Permutations",
+  "slug": "permutations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking"],
+  "technique": "Backtracking with a used[] flag per position"
+}

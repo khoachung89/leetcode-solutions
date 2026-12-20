@@ -1,0 +1,8 @@
+{
+  "id": 41,
+  "title": "First Missing Positive",
+  "slug": "first-missing-positive",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table"],
+  "technique": "In-place cyclic placement: value v goes to index v - 1"
+}
