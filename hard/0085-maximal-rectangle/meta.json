@@ -1,0 +1,8 @@
+{
+  "id": 85,
+  "title": "Maximal Rectangle",
+  "slug": "maximal-rectangle",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Stack", "Matrix", "Monotonic Stack"],
+  "technique": "Row-by-row column heights, then largest rectangle in a histogram per row"
+}

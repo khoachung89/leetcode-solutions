@@ -1,0 +1,8 @@
+{
+  "id": 80,
+  "title": "Remove Duplicates from Sorted Array II",
+  "slug": "remove-duplicates-from-sorted-array-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers"],
+  "technique": "Read/write pointers: keep a value unless it equals the one two slots back"
+}

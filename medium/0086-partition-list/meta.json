@@ -1,0 +1,8 @@
+{
+  "id": 86,
+  "title": "Partition List",
+  "slug": "partition-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Two Pointers"],
+  "technique": "Split into two dummy-headed lists (< x and >= x), then join them"
+}

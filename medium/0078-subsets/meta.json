@@ -1,0 +1,8 @@
+{
+  "id": 78,
+  "title": "Subsets",
+  "slug": "subsets",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking", "Bit Manipulation"],
+  "technique": "Iterative doubling: copy every subset so far and add the next number"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 79,
+  "title": "Word Search",
+  "slug": "word-search",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Backtracking", "Depth-First Search", "Matrix"],
+  "technique": "DFS backtracking from every cell, marking cells on the current path"
+}

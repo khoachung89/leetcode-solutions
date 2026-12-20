@@ -1,0 +1,18 @@
+{
+  "function": "isScramble",
+  "cases": [
+    {"input": ["great", "rgeat"], "output": true},
+    {"input": ["abcde", "caebd"], "output": false},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["abcd", "bdac"], "output": false},
+    {"input": ["abcd", "dcba"], "output": true},
+    {"input": ["abb", "bba"], "output": true},
+    {"input": ["aabb", "abab"], "output": true},
+    {"input": ["abc", "bca"], "output": true},
+    {"input": ["eebaacbcbcadaaedceaaacadccd", "eadcaacabaddaceacbceaabeccd"], "output": false},
+    {"input": ["abcdefghijklmnopqrstuvwxyzabcd", "dcbazyxwvutsrqponmlkjihgfedcba"], "output": true},
+    {"input": ["abcdefghijklmnopqrstuvwxyzabcd", "bdacefghijklmnopqrstuvwxyzabcd"], "output": false},
+    {"input": ["abcdefghijklmnopqrstuvwxyzabcd", "pqrstuvwxyzabcdabcdefghijklmno"], "output": true},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "output": true}
+  ]
+}
