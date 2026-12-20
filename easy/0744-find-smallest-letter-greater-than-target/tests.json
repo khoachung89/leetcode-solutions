@@ -1,0 +1,12 @@
+{
+  "function": "nextGreatestLetter",
+  "cases": [
+    {"input": [["c", "f", "j"], "a"], "output": "c"},
+    {"input": [["c", "f", "j"], "c"], "output": "f"},
+    {"input": [["x", "x", "y", "y"], "z"], "output": "x"},
+    {"input": [["a", "b"], "z"], "output": "a"},
+    {"input": [["c", "f", "j"], "j"], "output": "c"},
+    {"input": [["e", "e", "e", "k", "q"], "e"], "output": "k"},
+    {"input": [["c", "f", "j"], "g"], "output": "j"}
+  ]
+}

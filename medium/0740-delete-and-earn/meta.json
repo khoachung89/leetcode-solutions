@@ -1,0 +1,8 @@
+{
+  "id": 740,
+  "title": "Delete and Earn",
+  "slug": "delete-and-earn",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Dynamic Programming"],
+  "technique": "Value buckets plus House Robber DP"
+}

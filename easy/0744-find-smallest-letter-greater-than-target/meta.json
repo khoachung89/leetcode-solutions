@@ -1,0 +1,8 @@
+{
+  "id": 744,
+  "title": "Find Smallest Letter Greater Than Target",
+  "slug": "find-smallest-letter-greater-than-target",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search for the first greater letter with wrap-around"
+}

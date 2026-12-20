@@ -1,0 +1,11 @@
+{
+  "function": "shortestCompletingWord",
+  "cases": [
+    {"input": ["1s3 PSt", ["step", "steps", "stripe", "stepple"]], "output": "steps"},
+    {"input": ["1s3 456", ["looks", "pest", "stew", "show"]], "output": "pest"},
+    {"input": ["AaBb", ["ab", "aabb", "bbaa", "aabbc"]], "output": "aabb"},
+    {"input": ["Z 1", ["az", "z", "zz"]], "output": "z"},
+    {"input": ["lL", ["l", "lll", "ll"]], "output": "ll"},
+    {"input": ["123", ["hello", "a"]], "output": "a"}
+  ]
+}

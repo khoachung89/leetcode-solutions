@@ -1,0 +1,8 @@
+{
+  "id": 752,
+  "title": "Open the Lock",
+  "slug": "open-the-lock",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Breadth-First Search", "Bidirectional Search"],
+  "technique": "Breadth-first search over lock states"
+}

@@ -1,0 +1,14 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["WordFilter", "f"], "args": [[["apple"]], ["a", "e"]], "output": [null, 0]},
+    {"ops": ["WordFilter", "f", "f", "f", "f", "f", "f"],
+     "args": [[["apple", "apply", "ape", "apex"]], ["ap", "e"], ["app", "y"], ["a", "x"], ["b", "e"], ["apple", "apple"], ["a", "p"]],
+     "output": [null, 2, 1, 3, -1, 0, -1]},
+    {"ops": ["WordFilter", "f", "f"], "args": [[["a"]], ["a", "a"], ["a", "b"]], "output": [null, 0, -1]},
+    {"ops": ["WordFilter", "f", "f"], "args": [[["abc", "abc"]], ["a", "c"], ["abc", "abc"]], "output": [null, 1, 1]},
+    {"ops": ["WordFilter", "f", "f", "f"],
+     "args": [[["aba", "ab", "bab"]], ["ab", "ab"], ["ab", "ba"], ["b", "b"]],
+     "output": [null, 1, 0, 2]}
+  ]
+}

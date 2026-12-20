@@ -1,0 +1,8 @@
+{
+  "id": 743,
+  "title": "Network Delay Time",
+  "slug": "network-delay-time",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory", "Heap (Priority Queue)", "Shortest Path", "Dijkstra's Algorithm"],
+  "technique": "Dijkstra's shortest paths (dense version)"
+}

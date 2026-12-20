@@ -1,0 +1,8 @@
+{
+  "id": 745,
+  "title": "Prefix and Suffix Search",
+  "slug": "prefix-and-suffix-search",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Design", "Trie"],
+  "technique": "Hash map of every prefix#suffix pair"
+}
