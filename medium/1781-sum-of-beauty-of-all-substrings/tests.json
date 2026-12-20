@@ -1,0 +1,11 @@
+{
+  "function": "beautySum",
+  "cases": [
+    {"input": ["aabcb"], "output": 5},
+    {"input": ["aabcbaa"], "output": 17},
+    {"input": ["a"], "output": 0},
+    {"input": ["aaaa"], "output": 0},
+    {"input": ["abc"], "output": 0},
+    {"input": ["aab"], "output": 1}
+  ]
+}

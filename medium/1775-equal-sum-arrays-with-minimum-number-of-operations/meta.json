@@ -1,0 +1,8 @@
+{
+  "id": 1775,
+  "title": "Equal Sum Arrays With Minimum Number of Operations",
+  "slug": "equal-sum-arrays-with-minimum-number-of-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy", "Counting"],
+  "technique": "Greedy on counted gains, largest first"
+}

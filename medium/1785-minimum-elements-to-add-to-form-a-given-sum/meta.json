@@ -1,0 +1,8 @@
+{
+  "id": 1785,
+  "title": "Minimum Elements to Add to Form a Given Sum",
+  "slug": "minimum-elements-to-add-to-form-a-given-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Ceiling division of the gap by the limit"
+}
