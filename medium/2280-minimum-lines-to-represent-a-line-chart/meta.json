@@ -1,0 +1,8 @@
+{
+  "id": 2280,
+  "title": "Minimum Lines to Represent a Line Chart",
+  "slug": "minimum-lines-to-represent-a-line-chart",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Geometry", "Sorting", "Number Theory"],
+  "technique": "Sort by x, compare consecutive slopes by exact cross-multiplication"
+}

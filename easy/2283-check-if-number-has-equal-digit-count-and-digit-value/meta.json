@@ -1,0 +1,8 @@
+{
+  "id": 2283,
+  "title": "Check if Number Has Equal Digit Count and Digit Value",
+  "slug": "check-if-number-has-equal-digit-count-and-digit-value",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Digit frequency array compared position by position"
+}

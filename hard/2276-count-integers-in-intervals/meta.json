@@ -1,0 +1,8 @@
+{
+  "id": 2276,
+  "title": "Count Integers in Intervals",
+  "slug": "count-integers-in-intervals",
+  "difficulty": "Hard",
+  "tags": ["Design", "Segment Tree", "Ordered Set"],
+  "technique": "Sorted disjoint intervals merged on insert with a running total"
+}

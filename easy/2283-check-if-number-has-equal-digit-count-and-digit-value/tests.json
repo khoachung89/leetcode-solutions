@@ -1,0 +1,13 @@
+{
+  "function": "digitCount",
+  "cases": [
+    {"input": ["1210"], "output": true},
+    {"input": ["030"], "output": false},
+    {"input": ["0"], "output": false},
+    {"input": ["1"], "output": false},
+    {"input": ["2020"], "output": true},
+    {"input": ["21200"], "output": true},
+    {"input": ["6210001000"], "output": true},
+    {"input": ["9999999999"], "output": false}
+  ]
+}

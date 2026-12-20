@@ -1,0 +1,8 @@
+{
+  "id": 2285,
+  "title": "Maximum Total Importance of Roads",
+  "slug": "maximum-total-importance-of-roads",
+  "difficulty": "Medium",
+  "tags": ["Greedy", "Graph Theory", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Greedy: larger values to higher-degree cities after sorting degrees"
+}

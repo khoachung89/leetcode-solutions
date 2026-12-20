@@ -1,0 +1,8 @@
+{
+  "id": 2284,
+  "title": "Sender With Largest Word Count",
+  "slug": "sender-with-largest-word-count",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Counting"],
+  "technique": "Hash map of word totals with a tie-break by name"
+}
