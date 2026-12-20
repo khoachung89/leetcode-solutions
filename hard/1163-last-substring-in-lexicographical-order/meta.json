@@ -1,0 +1,8 @@
+{
+  "id": 1163,
+  "title": "Last Substring in Lexicographical Order",
+  "slug": "last-substring-in-lexicographical-order",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Lyndon Factorization"],
+  "technique": "Two candidate starts with skip-ahead comparison"
+}

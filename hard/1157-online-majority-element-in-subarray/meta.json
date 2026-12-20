@@ -1,0 +1,8 @@
+{
+  "id": 1157,
+  "title": "Online Majority Element In Subarray",
+  "slug": "online-majority-element-in-subarray",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Design", "Binary Indexed Tree", "Segment Tree", "Sqrt Decomposition", "Boyer–Moore Majority Vote Algorithm"],
+  "technique": "Segment tree of Boyer-Moore votes + binary search on positions"
+}

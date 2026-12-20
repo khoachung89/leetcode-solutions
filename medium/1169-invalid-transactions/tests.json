@@ -1,0 +1,15 @@
+{
+  "function": "invalidTransactions",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["alice,20,800,mtv", "alice,50,100,beijing"]], "output": ["alice,20,800,mtv", "alice,50,100,beijing"]},
+    {"input": [["alice,20,800,mtv", "alice,50,1200,mtv"]], "output": ["alice,50,1200,mtv"]},
+    {"input": [["alice,20,800,mtv", "bob,50,1200,mtv"]], "output": ["bob,50,1200,mtv"]},
+    {"input": [["alice,20,1000,mtv"]], "output": []},
+    {"input": [["alice,0,10,mtv", "alice,61,10,nyc"]], "output": []},
+    {"input": [["alice,0,10,mtv", "alice,60,10,nyc"]], "output": ["alice,0,10,mtv", "alice,60,10,nyc"]},
+    {"input": [["bob,100,5,paris", "bob,100,5,paris", "bob,130,7,rome", "ann,110,9,oslo"]],
+     "output": ["bob,100,5,paris", "bob,100,5,paris", "bob,130,7,rome"]},
+    {"input": [["alice,20,800,mtv", "bob,50,100,beijing"]], "output": []}
+  ]
+}
