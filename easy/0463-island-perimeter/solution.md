@@ -8,7 +8,7 @@ A grid of 0s (water) and 1s (land) holds exactly one island made of edge-connect
 
 ## Idea
 
-Each land cell brings 4 sides. Every edge shared by two neighbouring land cells is not part of the outline, and it removes one side from each of the two cells, so it costs 2. Counting each shared edge once (look only up and left) gives the answer without any search. A lake inside the island is handled too, because the edges around it are counted as land-water edges just like the outer ones.
+Each land cell brings 4 sides. Every edge shared by two neighbouring land cells is not part of the outline, and it removes one side from each of the two cells, so it costs 2. Counting each shared edge once (look only up and left) gives the answer without any search.
 
 ## Steps
 
