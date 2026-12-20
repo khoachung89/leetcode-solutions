@@ -1,0 +1,8 @@
+{
+  "id": 1464,
+  "title": "Maximum Product of Two Elements in an Array",
+  "slug": "maximum-product-of-two-elements-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)"],
+  "technique": "One pass keeping the two largest values"
+}

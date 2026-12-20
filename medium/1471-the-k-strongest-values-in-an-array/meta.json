@@ -1,0 +1,8 @@
+{
+  "id": 1471,
+  "title": "The k Strongest Values in an Array",
+  "slug": "the-k-strongest-values-in-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Sorting"],
+  "technique": "Sort, then two pointers from both ends"
+}

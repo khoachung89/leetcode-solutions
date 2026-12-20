@@ -1,0 +1,17 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["BrowserHistory", "visit", "visit", "visit", "back", "back", "forward", "visit", "forward", "back", "back"],
+     "args": [["leetcode.com"], ["google.com"], ["facebook.com"], ["youtube.com"], [1], [1], [1], ["linkedin.com"], [2], [2], [7]],
+     "output": [null, null, null, null, "facebook.com", "google.com", "facebook.com", null, "linkedin.com", "google.com", "leetcode.com"]},
+    {"ops": ["BrowserHistory", "back", "forward"],
+     "args": [["home.com"], [5], [5]],
+     "output": [null, "home.com", "home.com"]},
+    {"ops": ["BrowserHistory", "visit", "visit", "visit", "back", "visit", "forward", "back", "forward", "forward"],
+     "args": [["a.com"], ["b.com"], ["c.com"], ["d.com"], [2], ["x.com"], [3], [1], [1], [100]],
+     "output": [null, null, null, null, "b.com", null, "x.com", "b.com", "x.com", "x.com"]},
+    {"ops": ["BrowserHistory", "visit", "back", "visit", "back", "forward", "back", "back"],
+     "args": [["start.com"], ["one.com"], [1], ["two.com"], [1], [1], [10], [1]],
+     "output": [null, null, "start.com", null, "start.com", "two.com", "start.com", "start.com"]}
+  ]
+}

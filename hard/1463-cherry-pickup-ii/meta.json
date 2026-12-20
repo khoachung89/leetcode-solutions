@@ -1,0 +1,8 @@
+{
+  "id": 1463,
+  "title": "Cherry Pickup II",
+  "slug": "cherry-pickup-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Row-by-row DP over both robots' columns"
+}

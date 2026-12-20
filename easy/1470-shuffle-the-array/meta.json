@@ -1,0 +1,8 @@
+{
+  "id": 1470,
+  "title": "Shuffle the Array",
+  "slug": "shuffle-the-array",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Interleave the two halves by index"
+}
