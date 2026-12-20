@@ -14,7 +14,7 @@ Why it is uniform: the choices are independent and there are `n * (n-1) * ... * 
 
 Two common mistakes produce a biased shuffle:
 
-- picking `j` from the whole array (`0..n-1`) at every step gives `n^n` equally likely outcomes, which is not a multiple of `n!` for `n >= 3`, so some orderings must be more likely than others;
+- swapping every position `i` (all `n` of them) with a random position of the whole array (`0..n-1`) gives `n^n` equally likely outcomes, which is not a multiple of `n!` for `n >= 3`, so some orderings must be more likely than others;
 - picking `j` from `0..i-1` (excluding `i`) never leaves an item where it is, so it only produces cyclic permutations (Sattolo's algorithm).
 
 Sorting by random keys also works but costs O(n log n).
