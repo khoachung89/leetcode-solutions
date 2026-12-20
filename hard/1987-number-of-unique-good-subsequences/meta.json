@@ -1,0 +1,8 @@
+{
+  "id": 1987,
+  "title": "Number of Unique Good Subsequences",
+  "slug": "number-of-unique-good-subsequences",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Count distinct subsequences by their last character"
+}

@@ -1,0 +1,11 @@
+{
+  "function": "minimumDifference",
+  "cases": [
+    {"input": [[90], 1], "output": 0},
+    {"input": [[9, 4, 1, 7], 2], "output": 2},
+    {"input": [[1, 5, 9], 3], "output": 8},
+    {"input": [[5, 5, 5], 2], "output": 0},
+    {"input": [[0, 100000], 2], "output": 100000},
+    {"input": [[87063, 61094, 44530, 21297, 95857, 93551, 9918], 6], "output": 74560}
+  ]
+}

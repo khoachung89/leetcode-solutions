@@ -1,0 +1,8 @@
+{
+  "id": 1977,
+  "title": "Number of Ways to Separate Numbers",
+  "slug": "number-of-ways-to-separate-numbers",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Suffix DP over (start, minimum length) with LCP comparisons and suffix sums"
+}

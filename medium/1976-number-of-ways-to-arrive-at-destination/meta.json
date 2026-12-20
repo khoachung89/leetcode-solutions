@@ -1,0 +1,8 @@
+{
+  "id": 1976,
+  "title": "Number of Ways to Arrive at Destination",
+  "slug": "number-of-ways-to-arrive-at-destination",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Graph Theory", "Topological Sort", "Shortest Path", "Dijkstra's Algorithm"],
+  "technique": "Dijkstra that also counts shortest paths per node"
+}

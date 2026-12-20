@@ -1,0 +1,8 @@
+{
+  "id": 1991,
+  "title": "Find the Middle Index in Array",
+  "slug": "find-the-middle-index-in-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Running prefix sum compared with total minus prefix"
+}
