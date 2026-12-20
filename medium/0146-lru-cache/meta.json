@@ -1,0 +1,8 @@
+{
+  "id": 146,
+  "title": "LRU Cache",
+  "slug": "lru-cache",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Linked List", "Design", "Doubly-Linked List"],
+  "technique": "Hash map plus doubly linked list ordered by recency"
+}

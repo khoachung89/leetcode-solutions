@@ -1,0 +1,8 @@
+{
+  "id": 136,
+  "title": "Single Number",
+  "slug": "single-number",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "XOR of all elements"
+}

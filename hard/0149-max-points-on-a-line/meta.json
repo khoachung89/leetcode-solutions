@@ -1,0 +1,8 @@
+{
+  "id": 149,
+  "title": "Max Points on a Line",
+  "slug": "max-points-on-a-line",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Geometry", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Fix an anchor point and count reduced slopes in a hash map"
+}

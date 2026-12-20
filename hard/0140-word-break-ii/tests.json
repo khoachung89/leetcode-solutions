@@ -1,0 +1,13 @@
+{
+  "function": "wordBreak",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["catsanddog", ["cat", "cats", "and", "sand", "dog"]], "output": ["cats and dog", "cat sand dog"]},
+    {"input": ["pineapplepenapple", ["apple", "pen", "applepen", "pine", "pineapple"]], "output": ["pine apple pen apple", "pineapple pen apple", "pine applepen apple"]},
+    {"input": ["catsandog", ["cats", "dog", "sand", "and", "cat"]], "output": []},
+    {"input": ["a", ["a"]], "output": ["a"]},
+    {"input": ["b", ["a"]], "output": []},
+    {"input": ["aaaa", ["a", "aa"]], "output": ["a a a a", "aa a a", "a aa a", "a a aa", "aa aa"]},
+    {"input": ["aaaaaaaaaaaaaaaaaab", ["a", "aa", "aaa", "aaaa"]], "output": []}
+  ]
+}

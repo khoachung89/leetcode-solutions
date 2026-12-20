@@ -1,0 +1,13 @@
+{
+  "function": "postorderTraversal",
+  "types": {"args": ["TreeNode"]},
+  "cases": [
+    {"input": [[1, null, 2, 3]], "output": [3, 2, 1]},
+    {"input": [[1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9]], "output": [4, 6, 7, 5, 2, 9, 8, 3, 1]},
+    {"input": [[]], "output": []},
+    {"input": [[1]], "output": [1]},
+    {"input": [[3, 2, null, 1]], "output": [1, 2, 3]},
+    {"input": [[1, null, 2, null, 3]], "output": [3, 2, 1]},
+    {"input": [[4, 2, 6, 1, 3, 5, 7]], "output": [1, 3, 2, 5, 7, 6, 4]}
+  ]
+}

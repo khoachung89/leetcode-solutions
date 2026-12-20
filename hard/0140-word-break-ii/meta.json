@@ -1,0 +1,8 @@
+{
+  "id": 140,
+  "title": "Word Break II",
+  "slug": "word-break-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Dynamic Programming", "Backtracking", "Trie", "Memoization"],
+  "technique": "Backtracking with memoization on the suffix start index"
+}

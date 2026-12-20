@@ -1,0 +1,8 @@
+{
+  "id": 135,
+  "title": "Candy",
+  "slug": "candy",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy"],
+  "technique": "Two greedy passes, left-to-right then right-to-left"
+}
