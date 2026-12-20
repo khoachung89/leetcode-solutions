@@ -1270,7 +1270,7 @@ flowchart LR
 
 - [131. Palindrome Partitioning](#p0131): cùng khuôn "chọn vị trí cắt tiếp theo", điều kiện mỗi phần là palindrome.
 - [306. Additive Number](04-xu-ly-chuoi.md#p0306): chọn độ dài hai số đầu, phần còn lại bị xác định, kiểm tra luật số 0 đứng đầu.
-- [842. Split Array into Fibonacci Sequence](https://leetcode.com/problems/split-array-into-fibonacci-sequence/): cắt chuỗi thành dãy Fibonacci, quay lui với cắt tỉa theo giá trị.
+- [842. Split Array into Fibonacci Sequence](04-xu-ly-chuoi.md#p0842): cắt chuỗi thành dãy Fibonacci, quay lui với cắt tỉa theo giá trị.
 - [468. Validate IP Address](04-xu-ly-chuoi.md#p0468): chỉ kiểm tra tính hợp lệ, nhưng phủ cả IPv6, luyện kỹ các điều kiện biên.
 
 ### Bài liên quan (cùng tag)
@@ -1742,8 +1742,8 @@ Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lư�
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
-- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -1902,7 +1902,7 @@ flowchart LR
 
 - [667. Beautiful Arrangement II](05-toan-va-bit.md#p0667): tên giống nhưng là bài xây dựng trực tiếp, không cần tìm kiếm.
 - [698. Partition to K Equal Sum Subsets](#p0698): bitmask DP / quay lui trên tập các phần tử đã dùng.
-- [847. Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/): BFS trên trạng thái (đỉnh, tập đã thăm), mở rộng của bitmask.
+- [847. Shortest Path Visiting All Nodes](14-do-thi-bfs-dfs.md#p0847): BFS trên trạng thái (đỉnh, tập đã thăm), mở rộng của bitmask.
 - [46. Permutations](#p0046): hoán vị bằng quay lui, nền tảng cho cách vét cạn có cắt tỉa.
 
 ### Bài liên quan (cùng tag)
@@ -1911,8 +1911,8 @@ flowchart LR
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
-- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -1988,7 +1988,7 @@ flowchart TD
 - [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): trường hợp k = 2, giải bằng DP tổng con.
 - [473. Matchsticks to Square](#p0473): chính là bài này với k = 4.
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691): DP bitmask theo tập vị trí đã phủ.
-- [847. Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/): bitmask kết hợp BFS trên đồ thị.
+- [847. Shortest Path Visiting All Nodes](14-do-thi-bfs-dfs.md#p0847): bitmask kết hợp BFS trên đồ thị.
 
 ### Bài liên quan (cùng tag)
 

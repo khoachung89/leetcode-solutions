@@ -77,6 +77,16 @@ flowchart TD
 | 761 | [Special Binary String](#p0761) | Khó | Divide and conquer: split into top-level special blocks, recurse, sort descending |
 | 770 | [Basic Calculator IV](#p0770) | Khó | Recursive descent parser over polynomials keyed by sorted variable lists |
 | 796 | [Rotate String](#p0796) | Dễ | Search goal inside s + s |
+| 816 | [Ambiguous Coordinates](#p0816) | Trung bình | Enumerate the comma split, then the valid decimal forms of each side |
+| 824 | [Goat Latin](#p0824) | Dễ | String simulation word by word |
+| 830 | [Positions of Large Groups](#p0830) | Dễ | Single scan over runs of equal letters |
+| 831 | [Masking Personal Information](#p0831) | Trung bình | Case analysis and string building |
+| 833 | [Find And Replace in String](#p0833) | Trung bình | Mark matches by position, then rebuild in one scan |
+| 838 | [Push Dominoes](#p0838) | Trung bình | Segments between pushed dominoes with virtual ends |
+| 842 | [Split Array into Fibonacci Sequence](#p0842) | Trung bình | Backtracking where the first two numbers fix the rest |
+| 856 | [Score of Parentheses](#p0856) | Trung bình | Count depth: each innermost "()" adds 2^depth |
+| 880 | [Decoded String at Index](#p0880) | Trung bình | Track decoded length, then unwind backwards with modulo |
+| 899 | [Orderly Queue](#p0899) | Khó | Case split: k = 1 gives the minimal rotation, k >= 2 allows sorting |
 
 ---
 
@@ -159,9 +169,9 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 - [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
 - [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
+- [838. Push Dominoes](#p0838) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
-- [28. Find the Index of the First Occurrence in a String](#p0028) (String, Two Pointers)
 
 ---
 
@@ -1160,7 +1170,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [842. Split Array into Fibonacci Sequence](https://leetcode.com/problems/split-array-into-fibonacci-sequence/): cùng ý tưởng nhưng phải trả về dãy và giới hạn trong 32 bit.
+- [842. Split Array into Fibonacci Sequence](#p0842): cùng ý tưởng nhưng phải trả về dãy và giới hạn trong 32 bit.
 - [93. Restore IP Addresses](09-quay-lui.md#p0093): tách chuỗi thành bốn số với luật số 0 đứng đầu, quay lui có cắt nhánh.
 - [415. Add Strings](#p0415): luyện riêng phép cộng hai chuỗi số.
 
@@ -2577,7 +2587,7 @@ Cuối cùng kiểm tra `x == 0` và `y == 0`.
 
 ### Bài nâng cao gợi ý
 
-- [874. Walking Robot Simulation](https://leetcode.com/problems/walking-robot-simulation/): robot có hướng quay và vật cản, phải mô phỏng thật.
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874): robot có hướng quay và vật cản, phải mô phỏng thật.
 - [1041. Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/): lặp lại chuỗi lệnh vô hạn lần, hỏi robot có bị giới hạn trong một vòng tròn không.
 - [1496. Path Crossing](https://leetcode.com/problems/path-crossing/): hỏi đường đi có đi qua một điểm hai lần không, khi đó thứ tự lại quan trọng.
 
@@ -3086,7 +3096,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [179. Largest Number](11-tham-lam.md#p0179): ghép các mảnh để được số lớn nhất, cần bộ so sánh `x + y` với `y + x`.
-- [856. Score of Parentheses](https://leetcode.com/problems/score-of-parentheses/): tính giá trị trên cấu trúc ngoặc lồng nhau bằng đệ quy hoặc ngăn xếp.
+- [856. Score of Parentheses](#p0856): tính giá trị trên cấu trúc ngoặc lồng nhau bằng đệ quy hoặc ngăn xếp.
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): dùng số dư và ngăn xếp để tìm đoạn ngoặc hợp lệ dài nhất.
 - [1111. Maximum Nesting Depth of Two Valid Parentheses Strings](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/): chia một dãy ngoặc thành hai dãy hợp lệ dựa trên độ sâu.
 
@@ -3267,3 +3277,850 @@ flowchart TD
 - [686. Repeated String Match](#p0686) (String, String Matching)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 - [5. Longest Palindromic Substring](#p0005) (String)
+
+---
+
+## <a id="p0816"></a>816. Ambiguous Coordinates
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/ambiguous-coordinates/) · [Lời giải 4 ngôn ngữ](../../medium/0816-ambiguous-coordinates/)
+
+### Bài toán hỏi gì
+
+Một điểm `(x, y)` bị viết lại sau khi xoá hết dấu phẩy, dấu cách và dấu thập phân, chỉ còn ngoặc và chữ số. Liệt kê mọi cách khôi phục hợp lệ, biết rằng số gốc không có chữ số 0 thừa (không có `01`, không có `1.0`, không có `.5`).
+
+### Cách nghĩ
+
+- **Tách quyết định:** có hai loại lựa chọn độc lập: dấu phẩy đặt ở đâu, và mỗi bên đặt dấu chấm ở đâu (hoặc không đặt). Bài toán liệt kê kiểu này giải bằng **vét cạn có cấu trúc**: thử mọi vị trí phẩy, với mỗi bên liệt kê các số hợp lệ, rồi ghép **tích Descartes** hai danh sách.
+- **Phần khó nằm ở luật số 0.** Thay vì sinh mọi cách đặt dấu chấm rồi kiểm tra từng chuỗi, hãy hỏi: *chuỗi chữ số `p` có thể là những số nào?* Câu trả lời chỉ phụ thuộc vào chữ số **đầu** và **cuối**:
+  - một chữ số: chính nó (kể cả `0`);
+  - đầu là 0 **và** cuối là 0 (dài từ 2): không có cách nào, vì `00` thừa 0 đầu còn `0.0` thừa 0 cuối;
+  - đầu là 0: chỉ có `0.` + phần còn lại;
+  - cuối là 0: chỉ có số nguyên `p`, vì số thập phân nào cũng sẽ kết thúc bằng 0;
+  - còn lại: số nguyên `p` và mọi cách chèn dấu chấm sau 1, 2, ..., len - 1 chữ số đầu.
+- Chuỗi ngắn (tối đa khoảng 10 chữ số), nên vét cạn là đủ; chi phí bằng kích thước đầu ra.
+
+### Kiến thức cần có trước
+
+- Duyệt mọi cách chia chuỗi thành hai phần, như khi liệt kê cách tách chuỗi ở [93. Restore IP Addresses](09-quay-lui.md#p0093).
+- Tích Descartes của hai danh sách (hai vòng lặp lồng nhau).
+- Định dạng số chuẩn: số 0 đứng đầu, số 0 đứng cuối phần thập phân.
+
+### Ý tưởng và sơ đồ
+
+Phân loại một phần chữ số `p` theo chữ số đầu và cuối:
+
+```mermaid
+flowchart TD
+    P["Phần chữ số p"] --> Q1{"len(p) = 1?"}
+    Q1 -- "Có" --> A1(["[p]"])
+    Q1 -- "Không" --> Q2{"Đầu 0 và cuối 0?"}
+    Q2 -- "Có" --> A2(["[] (không hợp lệ)"])
+    Q2 -- "Không" --> Q3{"Đầu là 0?"}
+    Q3 -- "Có" --> A3(["['0.' + phần sau]"])
+    Q3 -- "Không" --> Q4{"Cuối là 0?"}
+    Q4 -- "Có" --> A4(["[p]"])
+    Q4 -- "Không" --> A5(["p và mọi cách chèn dấu chấm"])
+```
+
+Với `"(0123)"`, chữ số là `0123`, thử ba vị trí phẩy:
+
+```mermaid
+flowchart LR
+    D["0123"] --> C1["0 | 123<br/>[0] × [1.23, 12.3, 123]<br/>3 kết quả"]
+    D --> C2["01 | 23<br/>[0.1] × [2.3, 23]<br/>2 kết quả"]
+    D --> C3["012 | 3<br/>[0.12] × [3]<br/>1 kết quả"]
+```
+
+Tổng cộng 6 tọa độ.
+
+### Các bước giải
+
+1. Bỏ hai dấu ngoặc để có chuỗi chữ số.
+2. Với mỗi vị trí cắt từ 1 tới len - 1, tính danh sách số hợp lệ của phần trái và phần phải.
+3. Ghép mọi cặp thành chuỗi `"(x, y)"` (có một dấu cách sau phẩy).
+4. Trả về danh sách (thứ tự không quan trọng).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n⁴) với n chữ số: n vị trí phẩy, O(n²) cặp mỗi vị trí, O(n) để dựng mỗi chuỗi; đây cũng là cỡ đầu ra.
+- **Bộ nhớ:** O(n) ngoài đầu ra.
+
+### Sau bài này bạn nên biết
+
+- Bài liệt kê có nhiều lựa chọn **độc lập** thì tách ra: liệt kê từng phần rồi lấy tích, thay vì quay lui chung một khối.
+- Thay "sinh rồi lọc" bằng "chỉ sinh cái hợp lệ" khi luật hợp lệ đơn giản (ở đây chỉ phụ thuộc chữ số đầu, cuối).
+- Cẩn thận định dạng đầu ra: dấu cách sau phẩy, và trường hợp số `0` đứng một mình vẫn hợp lệ.
+
+### Bài nâng cao gợi ý
+
+- [93. Restore IP Addresses](09-quay-lui.md#p0093): liệt kê cách chia chuỗi thành địa chỉ IP, cũng vướng luật số 0 đứng đầu.
+- [282. Expression Add Operators](09-quay-lui.md#p0282): chèn toán tử giữa các chữ số, quay lui với cùng bẫy số 0 đứng đầu.
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017): tích Descartes kinh điển giữa các nhóm lựa chọn.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Backtracking, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Backtracking, String)
+- [93. Restore IP Addresses](09-quay-lui.md#p0093) (Backtracking, String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, String)
+- [131. Palindrome Partitioning](09-quay-lui.md#p0131) (Backtracking, String)
+
+---
+
+## <a id="p0824"></a>824. Goat Latin
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/goat-latin/) · [Lời giải 4 ngôn ngữ](../../easy/0824-goat-latin/)
+
+### Bài toán hỏi gì
+
+Biến một câu gồm các từ cách nhau bởi dấu cách sang một "ngôn ngữ dê" theo luật: từ bắt đầu bằng nguyên âm giữ nguyên, từ bắt đầu bằng phụ âm chuyển chữ đầu xuống cuối; sau đó mọi từ thêm đuôi `ma`, và từ thứ k (đếm từ 1) thêm k chữ `a`.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: chỉ cần làm đúng từng luật. Mỗi từ biến đổi độc lập, chỉ dựa vào chính nó và **vị trí** của nó trong câu.
+- **Các điểm dễ sai:**
+  - nguyên âm phải xét cả chữ hoa (`A`, `E`, ...);
+  - từ một chữ cái bắt đầu bằng phụ âm thì sau khi chuyển vẫn như cũ;
+  - số chữ `a` thêm vào dựa trên chỉ số **bắt đầu từ 1**, không phải 0.
+- **Hiệu năng:** đừng cộng dồn vào một chuỗi đang lớn dần trong vòng lặp (mỗi lần cộng có thể sao chép lại toàn bộ). Gom các từ vào danh sách rồi `join`, hoặc dùng `StringBuilder`.
+
+### Kiến thức cần có trước
+
+- Tách và nối chuỗi, cắt chuỗi con.
+- Tập ký tự để kiểm tra nguyên âm, như trong [345. Reverse Vowels of a String](02-hai-con-tro.md#p0345).
+
+### Ý tưởng và sơ đồ
+
+Luật áp dụng cho từ thứ `i` (bắt đầu từ 0):
+
+```mermaid
+flowchart TD
+    W["Từ thứ i"] --> Q{"Chữ đầu là nguyên âm?<br/>(xét cả hoa và thường)"}
+    Q -- "Có" --> K["Giữ nguyên"]
+    Q -- "Không" --> M["Chuyển chữ đầu xuống cuối"]
+    K --> A["Thêm 'ma'"]
+    M --> A
+    A --> N(["Thêm i + 1 chữ 'a'"])
+```
+
+Ví dụ câu `I speak Goat Latin`:
+
+```mermaid
+flowchart LR
+    W1["I"] --> R1["Imaa"]
+    W2["speak"] --> R2["peaksmaaa"]
+    W3["Goat"] --> R3["oatGmaaaa"]
+    W4["Latin"] --> R4["atinLmaaaaa"]
+```
+
+### Các bước giải
+
+1. Tách câu theo dấu cách.
+2. Với từ thứ `i`: nếu chữ đầu là phụ âm, chuyển nó xuống cuối.
+3. Thêm `ma` và `i + 1` chữ `a`.
+4. Nối các từ lại bằng một dấu cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + w²), với n là độ dài câu và w là số từ; số hạng w² đến từ các chữ `a` thêm vào.
+- **Bộ nhớ:** O(n + w²) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Bài mô phỏng chuỗi: liệt kê đủ các luật và các trường hợp biên (chữ hoa, từ một ký tự, chỉ số từ 1) trước khi viết code.
+- Xây chuỗi kết quả bằng danh sách + `join` hoặc builder để giữ độ phức tạp tuyến tính.
+- Đầu ra có thể lớn hơn đầu vào nhiều (ở đây bậc hai theo số từ); phân tích độ phức tạp phải tính cả nó.
+
+### Bài nâng cao gợi ý
+
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): tách từ và xử lý dấu cách thừa, nối lại theo thứ tự ngược.
+- [557. Reverse Words in a String III](02-hai-con-tro.md#p0557): biến đổi từng từ độc lập rồi nối lại.
+- [58. Length of Last Word](#p0058): thao tác cơ bản trên từ cuối cùng của câu.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0830"></a>830. Positions of Large Groups
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/positions-of-large-groups/) · [Lời giải 4 ngôn ngữ](../../easy/0830-positions-of-large-groups/)
+
+### Bài toán hỏi gì
+
+Một chuỗi được chia thành các **nhóm** ký tự giống nhau liền nhau, mỗi nhóm dài tối đa có thể. Trả về vị trí bắt đầu và kết thúc của mọi nhóm có từ 3 ký tự trở lên, theo thứ tự xuất hiện.
+
+### Cách nghĩ
+
+- Ta không cần cấu trúc dữ liệu nào: chỉ cần biết **nhóm hiện tại bắt đầu ở đâu**.
+- **Câu hỏi then chốt:** khi nào một nhóm kết thúc? Khi ký tự tiếp theo khác ký tự đầu nhóm, hoặc khi hết chuỗi. Tại thời điểm đó độ dài nhóm đã biết, ta quyết định giữ hay bỏ.
+- Duyệt từ trái sang phải nên các nhóm tự nhiên đã đúng thứ tự, không cần sắp xếp.
+- Mẹo gọn: cho chỉ số chạy tới `n` (một bước sau cuối) và coi `i == n` là "ký tự khác". Nhờ vậy nhóm cuối cùng được xử lý trong cùng vòng lặp, không cần đoạn code riêng sau vòng lặp.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi với chỉ số.
+- Mẫu "đếm các đoạn chạy" (run-length), như ở [38. Count and Say](#p0038).
+
+### Ý tưởng và sơ đồ
+
+Với `"abbxxxxzzy"`:
+
+```mermaid
+flowchart LR
+    A["a: [0,0]<br/>dài 1, bỏ"] --> B["bb: [1,2]<br/>dài 2, bỏ"]
+    B --> X["xxxx: [3,6]<br/>dài 4, giữ"]
+    X --> Z["zz: [7,8]<br/>dài 2, bỏ"]
+    Z --> Y["y: [9,9]<br/>dài 1, bỏ"]
+    Y --> R(["Kết quả [[3,6]]"])
+```
+
+Quyết định tại mỗi bước:
+
+```mermaid
+flowchart TD
+    S["Xét i"] --> Q{"i == n hoặc s[i] ≠ s[start]?"}
+    Q -- "Không" --> N["nhóm còn tiếp, i++"]
+    Q -- "Có" --> L{"i - start ≥ 3?"}
+    L -- "Có" --> K["thêm [start, i-1]"]
+    L -- "Không" --> M["bỏ qua"]
+    K --> U["start = i"]
+    M --> U
+```
+
+### Các bước giải
+
+1. `start = 0`.
+2. Với `i` từ 1 đến `n` (tính cả `n`): nếu `i == n` hoặc `s[i] ≠ s[start]` thì nhóm `[start, i-1]` vừa kết thúc.
+3. Nếu `i - start ≥ 3`, thêm `[start, i-1]` vào kết quả; sau đó `start = i`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu "đoạn chạy": giữ chỉ số đầu đoạn, đóng đoạn khi giá trị đổi.
+- Cho vòng lặp chạy thêm một bước tới `n` là cách gọn để không quên đoạn cuối, lỗi rất hay gặp.
+- Độ dài đoạn `[start, i-1]` là `i - start`; cẩn thận lệch một đơn vị.
+
+### Bài nâng cao gợi ý
+
+- [443. String Compression](02-hai-con-tro.md#p0443): cùng mẫu đoạn chạy nhưng ghi đè tại chỗ.
+- [1446. Consecutive Characters](https://leetcode.com/problems/consecutive-characters/): chỉ cần độ dài đoạn chạy dài nhất.
+- [1869. Longer Contiguous Segments of Ones than Zeros](https://leetcode.com/problems/longer-contiguous-segments-of-ones-than-zeros/): so sánh đoạn chạy dài nhất của hai ký tự.
+- [38. Count and Say](#p0038): sinh chuỗi mới từ các đoạn chạy của chuỗi trước.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0831"></a>831. Masking Personal Information
+
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/masking-personal-information/) · [Lời giải 4 ngôn ngữ](../../medium/0831-masking-personal-information/)
+
+### Bài toán hỏi gì
+
+Đầu vào là **một** thông tin cá nhân: hoặc địa chỉ email, hoặc số điện thoại có lẫn các ký tự phân cách. Trả về dạng đã che theo một khuôn cố định: email thì viết thường và chỉ để lộ chữ đầu, chữ cuối của phần tên (giữa luôn là năm dấu sao); số điện thoại thì chỉ để lộ bốn số cuối, mã quốc gia (nếu có) thay bằng dấu sao.
+
+### Cách nghĩ
+
+- Đây là bài **phân tích trường hợp** thuần: không có thuật toán khó, cái khó là đọc kỹ quy tắc và không bỏ sót chi tiết.
+- **Câu hỏi đầu tiên:** làm sao phân biệt hai loại? Email luôn có `@`, số điện thoại thì không. Một phép tìm ký tự là đủ.
+- **Email:** tên có độ dài bao nhiêu thì vẫn che thành đúng `*****`, nên không cần đếm. Chỉ cần ký tự đầu, rồi `*****`, rồi phần từ **ký tự cuối của tên** (ngay trước `@`) tới hết. Viết thường toàn bộ trước để khỏi xử lý riêng.
+- **Số điện thoại:** bỏ hết ký tự không phải chữ số. Mười chữ số cuối là số nội hạt, phần còn lại (0 đến 3 chữ số) là mã quốc gia. Vậy số dấu sao của mã quốc gia là `số chữ số - 10`. Các ký tự phân cách ban đầu (`+`, `-`, `(`, `)`, dấu cách) không ảnh hưởng gì vì ta tự dựng lại khuôn.
+- **Bẫy:** khi không có mã quốc gia thì **không** có dấu `+` và dấu `-` đứng đầu.
+
+### Kiến thức cần có trước
+
+- Tìm ký tự, cắt chuỗi con, chuyển chữ thường.
+- Lọc ký tự số (`isdigit`, `char.IsDigit`, hoặc biểu thức chính quy `\D`).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Chuỗi s"] --> Q{"Có '@'?"}
+    Q -- "Có" --> E["Viết thường<br/>s[0] + '*****' + s[at-1:]"]
+    Q -- "Không" --> D["Lọc lấy chữ số"]
+    D --> L["local = '***-***-' + 4 số cuối"]
+    L --> C{"Số chữ số - 10 = 0?"}
+    C -- "Có" --> R1(["local"])
+    C -- "Không" --> R2(["'+' + sao·(số chữ số - 10) + '-' + local"])
+```
+
+Ví dụ số điện thoại `"86-(10)12345678"`:
+
+```mermaid
+flowchart LR
+    A["86-(10)12345678"] -- "lọc số" --> B["861012345678<br/>12 chữ số"]
+    B -- "mã quốc gia 2 số" --> C["+**-"]
+    B -- "4 số cuối 5678" --> D["***-***-5678"]
+    C --> R(["+**-***-***-5678"])
+    D --> R
+```
+
+### Các bước giải
+
+1. Tìm vị trí `at` của `@`.
+2. Nếu có: viết thường `s`, trả về `s[0] + "*****" + s[at-1:]`.
+3. Nếu không: lấy các chữ số; `local = "***-***-" + bốn số cuối`.
+4. Nếu có đúng 10 chữ số trả về `local`, ngược lại trả về `"+" + "*" · (số chữ số - 10) + "-" + local`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Bài "định dạng" thường dễ sai ở chi tiết nhỏ; hãy viết ra từng trường hợp (0, 1, 2, 3 chữ số mã quốc gia) và kiểm thử từng cái.
+- Chuẩn hóa đầu vào trước (viết thường, lọc ký tự) để phần còn lại đơn giản.
+- Khi đầu ra có khuôn cố định, dựng lại khuôn thay vì cố sửa chuỗi gốc.
+
+### Bài nâng cao gợi ý
+
+- [929. Unique Email Addresses](https://leetcode.com/problems/unique-email-addresses/): chuẩn hóa email theo quy tắc rồi đếm.
+- [468. Validate IP Address](#p0468): phân tích trường hợp chuỗi phức tạp hơn nhiều.
+- [1108. Defanging an IP Address](https://leetcode.com/problems/defanging-an-ip-address/): biến đổi chuỗi theo khuôn, bản rất nhẹ.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0833"></a>833. Find And Replace in String
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-and-replace-in-string/) · [Lời giải 4 ngôn ngữ](../../medium/0833-find-and-replace-in-string/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi `s` và một loạt thao tác thay thế, thao tác `k` gồm vị trí `indices[k]`, chuỗi nguồn `sources[k]` và chuỗi đích `targets[k]`. Nếu ở chuỗi **gốc**, tại vị trí đó có đúng chuỗi nguồn thì thay bằng chuỗi đích. Mọi thao tác diễn ra **đồng thời**, các vùng khớp không chồng nhau, và các vị trí có thể cho theo thứ tự bất kỳ.
+
+### Cách nghĩ
+
+- **Cách sai thường gặp:** thực hiện thay thế lần lượt trên chuỗi. Sau mỗi lần thay, độ dài thay đổi nên các vị trí phía sau bị lệch, và có thể khớp nhầm với phần chữ vừa chèn vào.
+- **Cách vá:** sắp xếp thao tác theo vị trí giảm dần rồi thay từ phải sang trái, để thay đổi phía sau không làm lệch phía trước. Đúng, nhưng mỗi lần thay tạo chuỗi mới nên có thể tốn O(n · số thao tác).
+- **Câu hỏi then chốt:** vì mọi phép kiểm tra đều nhìn vào chuỗi gốc, ta có thể **tách hai pha**: pha 1 chỉ kiểm tra và **đánh dấu** ở mỗi vị trí thao tác nào khớp; pha 2 dựng chuỗi mới trong một lượt từ trái sang phải.
+- Đánh dấu theo vị trí (mảng `match` dài `n`) thay cho việc sắp xếp: khi quét tới `i`, ta biết ngay có thao tác nào bắt đầu ở đây không.
+
+### Kiến thức cần có trước
+
+- So khớp chuỗi con tại một vị trí (`startswith` có tham số vị trí), như ở [28. Find the Index of the First Occurrence in a String](#p0028).
+- Dựng chuỗi bằng danh sách mảnh rồi nối (hoặc `StringBuilder`).
+- Mảng làm bảng tra theo chỉ số.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abcd"`, thao tác `(0, "a", "eee")` và `(2, "cd", "ffff")`:
+
+```mermaid
+flowchart LR
+    P1["Pha 1: đánh dấu<br/>match = [0, -1, 1, -1]"] --> I0["i = 0: thao tác 0<br/>ghi 'eee', nhảy 1"]
+    I0 --> I1["i = 1: không có<br/>chép 'b'"]
+    I1 --> I2["i = 2: thao tác 1<br/>ghi 'ffff', nhảy 2"]
+    I2 --> R(["'eeebffff'"])
+```
+
+Logic của pha 2:
+
+```mermaid
+flowchart TD
+    S["Xét vị trí i"] --> Q{"match[i] = k ≥ 0?"}
+    Q -- "Có" --> W["thêm targets[k]<br/>i += len(sources[k])"]
+    Q -- "Không" --> C["thêm s[i]<br/>i += 1"]
+    W --> N{"i < n?"}
+    C --> N
+    N -- "Có" --> S
+    N -- "Không" --> R(["nối các mảnh"])
+```
+
+Nếu đổi thao tác thứ hai thành `(2, "ec", ...)`, pha 1 không đánh dấu vị trí 2 vì `s` tại đó là `"cd"`, nên đoạn này được chép nguyên.
+
+### Các bước giải
+
+1. Tạo `match` dài `n`, toàn `-1`.
+2. Với mỗi thao tác `k`: nếu `s` có `sources[k]` bắt đầu tại `indices[k]` thì `match[indices[k]] = k`.
+3. Quét `i` từ 0: nếu `match[i] = k` thì thêm `targets[k]` và tăng `i` thêm `len(sources[k])`; ngược lại thêm `s[i]` và tăng `i` một.
+4. Nối các mảnh và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + tổng độ dài các chuỗi nguồn và đích).
+- **Bộ nhớ:** O(n) cho mảng đánh dấu và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Với các thao tác "đồng thời", hãy tách **pha quyết định** (đọc dữ liệu gốc) khỏi **pha áp dụng** (ghi dữ liệu mới).
+- Đánh dấu theo chỉ số thường thay được việc sắp xếp khi miền chỉ số nhỏ.
+- Sửa chuỗi tại chỗ khi độ dài thay đổi là nguồn lỗi lệch chỉ số; dựng chuỗi mới an toàn hơn.
+- Trong C# kiểm tra `index + len ≤ n` trước khi so sánh để không vượt biên.
+
+### Bài nâng cao gợi ý
+
+- [1528. Shuffle String](https://leetcode.com/problems/shuffle-string/): đặt ký tự theo chỉ số cho trước, bài khởi động cho ý "tra theo vị trí".
+- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): nhiều thao tác trên các đoạn, áp dụng một lần nhờ mảng hiệu.
+- [28. Find the Index of the First Occurrence in a String](#p0028): nền tảng so khớp chuỗi con.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Sorting, String)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Sorting, String)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Hash Table, Sorting, String)
+
+---
+
+## <a id="p0838"></a>838. Push Dominoes
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/push-dominoes/) · [Lời giải 4 ngôn ngữ](../../medium/0838-push-dominoes/)
+
+### Bài toán hỏi gì
+
+Một hàng domino được mô tả bằng chuỗi: `L` là quân bị đẩy sang trái, `R` là quân bị đẩy sang phải, `.` là quân đang đứng. Mỗi giây, quân đang đổ làm quân đứng kề nó (theo hướng đổ) đổ theo; quân bị đẩy từ cả hai phía cùng lúc thì vẫn đứng. Trả về trạng thái cuối cùng.
+
+### Cách nghĩ
+
+- **Mô phỏng từng giây:** mỗi giây quét cả chuỗi, có thể cần tới `n` giây, tổng O(n²).
+- **Câu hỏi then chốt:** số phận của một quân đứng phụ thuộc vào gì? Chỉ vào quân đã bị đẩy **gần nhất bên trái** và **gần nhất bên phải** của nó. Vậy chia chuỗi thành các đoạn dấu chấm nằm giữa hai chữ cái liên tiếp, và xử lý từng đoạn độc lập.
+- Có đúng bốn cặp (trái, phải):
+  - `R ... R`: mọi quân giữa đổ sang phải.
+  - `L ... L`: mọi quân giữa đổ sang trái.
+  - `R ... L`: nửa trái đổ sang phải, nửa phải đổ sang trái; nếu số quân lẻ, quân chính giữa bị đẩy từ hai phía cùng lúc nên đứng yên.
+  - `L ... R`: hai lực quay lưng nhau, không ai chạm tới đoạn giữa.
+- **Mẹo biên:** thêm một `L` ảo trước đầu chuỗi và một `R` ảo sau cuối chuỗi. Cả hai đều "đẩy ra ngoài", nên không làm thay đổi gì, nhưng giúp mọi đoạn đều có hai đầu và không cần xử lý riêng hai mép.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ đi vào giữa ([125. Valid Palindrome](02-hai-con-tro.md#p0125)).
+- Chia mảng thành các đoạn giữa những "mốc" đặc biệt.
+
+### Ý tưởng và sơ đồ
+
+Bảng quyết định cho một đoạn chấm giữa hai chữ cái:
+
+```mermaid
+flowchart TD
+    S["Đoạn chấm giữa a và b"] --> Q1{"a == b?"}
+    Q1 -- "Có" --> F1["tô cả đoạn bằng a"]
+    Q1 -- "Không" --> Q2{"a = R và b = L?"}
+    Q2 -- "Có" --> F2["hai con trỏ từ hai đầu<br/>ghi R bên trái, L bên phải<br/>quân giữa (nếu có) đứng"]
+    Q2 -- "Không" --> F3["a = L, b = R<br/>giữ nguyên"]
+```
+
+Áp dụng cho `".L.R...LR..L.."` (thêm `L` ảo ở đầu, `R` ảo ở cuối):
+
+```mermaid
+flowchart LR
+    A["L ảo . L<br/>L…L: 'L'"] --> B["L . R<br/>L…R: '.'"]
+    B --> C["R ... L<br/>R…L: 'R.L'"]
+    C --> D["L R<br/>không có chấm"]
+    D --> E["R .. L<br/>R…L: 'RL'"]
+    E --> F["L .. R ảo<br/>L…R: '..'"]
+    F --> R(["LL.RR.LLRRLL.."])
+```
+
+### Các bước giải
+
+1. Đặt `prev = -1`, `prevC = 'L'` (quân ảo bên trái).
+2. Với `j = 0..n`, lấy `c = s[j]`, hoặc `'R'` khi `j == n`; bỏ qua dấu chấm.
+3. Xử lý đoạn `(prev, j)` theo cặp `(prevC, c)`: cùng hướng thì tô hết; `R…L` thì hai con trỏ `lo`, `hi` đi vào, ghi `R` và `L` cho tới khi `lo ≥ hi`; `L…R` thì để nguyên.
+4. Gán `prev = j`, `prevC = c`. Cuối cùng nối mảng ký tự thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi vị trí được ghi tối đa một lần.
+- **Bộ nhớ:** O(n) cho bản sao có thể sửa.
+
+### Sau bài này bạn nên biết
+
+- Khi một mô phỏng "lan truyền" chỉ phụ thuộc vào nguồn gần nhất hai bên, hãy xử lý theo đoạn thay vì theo thời gian.
+- Phần tử canh ảo ở hai đầu xóa bỏ trường hợp biên.
+- Một cách khác cũng O(n): quét trái sang phải tính "lực" từ `R` giảm dần theo khoảng cách, quét phải sang trái cho `L`, rồi so sánh hai lực.
+- Đừng quên quân chính giữa của đoạn `R…L` có số chấm lẻ.
+
+### Bài nâng cao gợi ý
+
+- [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821): hai lượt quét trái và phải để tìm nguồn gần nhất.
+- [2211. Count Collisions on a Road](https://leetcode.com/problems/count-collisions-on-a-road/): phân tích theo hướng di chuyển, bỏ qua phần "thoát ra ngoài" ở hai mép.
+- [735. Asteroid Collision](07-ngan-xep.md#p0735): va chạm theo hướng, giải bằng ngăn xếp.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): kết hợp thông tin từ hai phía cho mỗi vị trí.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String, Two Pointers)
+- [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
+- [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+
+---
+
+## <a id="p0842"></a>842. Split Array into Fibonacci Sequence
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-into-fibonacci-sequence/) · [Lời giải 4 ngôn ngữ](../../medium/0842-split-array-into-fibonacci-sequence/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ số, hãy cắt nó thành ít nhất ba số sao cho từ số thứ ba trở đi, mỗi số bằng tổng hai số đứng ngay trước. Mỗi số phải vừa trong kiểu `int` 32 bit có dấu và không được có số 0 ở đầu (riêng số `0` đứng một mình thì được). Trả về một cách cắt bất kỳ, hoặc danh sách rỗng nếu không cắt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt "vết cắt" giữa các chữ số. Chuỗi dài `n` có `2^(n-1)` cách cắt, với `n` tới 200 thì không thể duyệt hết.
+- **Câu hỏi then chốt:** *có bao nhiêu thứ thật sự được tự do chọn?* Khi đã chọn xong hai số đầu, số thứ ba **bắt buộc** là tổng của chúng, số thứ tư bắt buộc là tổng số thứ hai và thứ ba... Cả dãy bị "khóa" bởi hai số đầu.
+- Vì mỗi số không vượt quá `2^31 - 1` (tối đa 10 chữ số), hai số đầu chỉ có khoảng 10 × 10 lựa chọn độ dài. Không gian tìm kiếm thật ra rất nhỏ.
+- **Quay lui** diễn đạt điều này tự nhiên: ở mỗi vị trí, đọc thêm từng chữ số vào giá trị hiện tại. Từ số thứ ba trở đi, ta so với tổng cần có: nhỏ hơn thì đọc tiếp, bằng thì nhận và đi sâu, lớn hơn thì dừng nhánh vì đọc thêm chỉ làm số lớn hơn. Nhờ vậy từ số thứ ba, mỗi vị trí có nhiều nhất **một** ứng viên, đệ quy không còn rẽ nhánh.
+- **Hai cái bẫy:** số 0 đứng đầu (một mẩu bắt đầu bằng `0` chỉ được là `0`) và tràn số (giá trị vượt `2^31 - 1` thì dừng; trong C# dùng `long` khi cộng hai số).
+
+### Kiến thức cần có trước
+
+- Quay lui: chọn, đi sâu, hoàn tác (xem [93. Restore IP Addresses](09-quay-lui.md#p0093) và [131. Palindrome Partitioning](09-quay-lui.md#p0131) về cắt chuỗi).
+- Chuyển chuỗi số thành số nguyên từng chữ một: `val = val * 10 + digit`.
+- Giới hạn của `int` 32 bit và cách phát hiện tràn số.
+
+### Ý tưởng và sơ đồ
+
+Với chuỗi `"1101111"`, sau khi thử `1, 1` thất bại, cặp `11, 0` khóa cả phần còn lại:
+
+```mermaid
+flowchart TD
+    S["Chuỗi '1101111'"] --> A["số 1 = 1"]
+    S --> B["số 1 = 11"]
+    A --> A1["số 2 = 1<br/>cần 2, gặp '0': thất bại"]
+    A --> A2["số 2 = 10<br/>cần 11, gặp '1' rồi '11': nhận 11<br/>cần 21, gặp '1','11': nhỏ hơn rồi hết chuỗi"]
+    B --> B1["số 2 = 0 (không đọc '01')"]
+    B1 --> B2["cần 11: đọc '1' nhỏ hơn, '11' bằng: nhận"]
+    B2 --> B3["cần 11: '11' bằng: nhận, hết chuỗi"]
+    B3 --> R(["[11, 0, 11, 11]"])
+```
+
+Quyết định tại mỗi bước đọc thêm một chữ số:
+
+```mermaid
+flowchart TD
+    D["Đọc thêm chữ số j vào val"] --> Z{"mẩu dài hơn 1 và bắt đầu bằng '0'?"}
+    Z -- "Có" --> STOP(["Dừng vòng lặp"])
+    Z -- "Không" --> O{"val > 2^31 - 1?"}
+    O -- "Có" --> STOP
+    O -- "Không" --> K{"đã có ít nhất 2 số?"}
+    K -- "Chưa" --> TRY["Nhận val, đệ quy từ j + 1"]
+    K -- "Rồi" --> C{"so val với tổng hai số cuối"}
+    C -- "nhỏ hơn" --> D
+    C -- "bằng" --> TRY
+    C -- "lớn hơn" --> STOP
+```
+
+### Các bước giải
+
+1. Hàm `dfs(i)`: nếu `i` bằng độ dài chuỗi, thành công khi dãy có ít nhất 3 số.
+2. Với `j` từ `i`, ghép chữ số thứ `j` vào `val`; dừng nếu gặp số 0 ở đầu hoặc tràn.
+3. Nếu đã có hai số trở lên: `val` nhỏ hơn tổng thì đọc tiếp, lớn hơn thì dừng.
+4. Thêm `val` vào dãy, gọi `dfs(j + 1)`; nếu thất bại thì bỏ `val` ra và đọc tiếp.
+5. Trả về dãy nếu `dfs(0)` thành công, ngược lại trả về `[]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(100 · n): khoảng 10 lựa chọn cho mỗi số trong hai số đầu, sau đó phần còn lại được kiểm tra tuyến tính vì không còn rẽ nhánh.
+- **Bộ nhớ:** O(n) cho dãy kết quả và ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **Tìm "bậc tự do" thật sự** trước khi quay lui: nếu vài lựa chọn đầu quyết định toàn bộ phần sau, không gian tìm kiếm co lại rất mạnh.
+- Cắt tỉa theo tính đơn điệu: đọc thêm chữ số chỉ làm số lớn lên, nên "lớn hơn tổng cần có" nghĩa là cả nhánh đó hết hy vọng.
+- Luôn xử lý riêng **số 0 đứng đầu** và **tràn số** trong các bài cắt chuỗi số.
+- Bài này có nhiều đáp án đúng; khi kiểm thử, hãy kiểm tra tính chất của đáp án (là dãy Fibonacci, ghép lại đúng chuỗi) thay vì so với một đáp án cố định.
+
+### Bài nâng cao gợi ý
+
+- [306. Additive Number](#p0306): cùng ý tưởng nhưng chỉ hỏi có cắt được hay không, và số có thể rất lớn.
+- [93. Restore IP Addresses](09-quay-lui.md#p0093): cắt chuỗi thành bốn phần với ràng buộc số 0 đứng đầu, luyện quay lui trên chuỗi.
+- [873. Length of Longest Fibonacci Subsequence](10-quy-hoach-dong.md#p0873): dãy kiểu Fibonacci trên mảng, giải bằng quy hoạch động theo cặp hai số cuối.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Backtracking, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Backtracking, String)
+- [93. Restore IP Addresses](09-quay-lui.md#p0093) (Backtracking, String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, String)
+- [131. Palindrome Partitioning](09-quay-lui.md#p0131) (Backtracking, String)
+
+---
+
+## <a id="p0856"></a>856. Score of Parentheses
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/score-of-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/0856-score-of-parentheses/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi ngoặc cân bằng. Điểm được tính theo ba luật: `()` được 1 điểm; hai chuỗi cân bằng đặt cạnh nhau thì cộng điểm; bọc một chuỗi cân bằng trong một cặp ngoặc thì nhân đôi điểm của nó. Tính điểm của chuỗi.
+
+### Cách nghĩ
+
+- **Cách 1, đệ quy theo định nghĩa:** tách chuỗi thành các khối cân bằng ở tầng ngoài cùng, mỗi khối `(X)` có điểm `2 · điểm(X)` (hoặc 1 nếu `X` rỗng). Đúng nhưng có thể O(n²) khi quét lại chuỗi con.
+- **Cách 2, ngăn xếp:** mỗi `(` mở một "khung điểm" mới bằng 0; mỗi `)` đóng khung trên cùng với giá trị `max(2 · v, 1)` và cộng vào khung bên dưới. O(n) thời gian, O(n) bộ nhớ.
+- **Cách 3, quan sát đẹp nhất:** khai triển các luật. Nhân đôi phân phối qua phép cộng: `2 · (A + B) = 2A + 2B`. Vậy điểm cuối cùng là **tổng đóng góp của các cặp lõi `()`**, chỗ duy nhất sinh ra giá trị, và mỗi cặp lõi bị nhân đôi **một lần cho mỗi cặp ngoặc bao quanh nó**. Một cặp lõi ở độ sâu `d` đóng góp `2^d`.
+- Nhận diện cặp lõi rất dễ: một `)` đứng **ngay sau** `(`. Sau khi đóng nó, biến `depth` đúng bằng số cặp bao quanh. Chỉ cần một biến đếm, không cần ngăn xếp.
+
+### Kiến thức cần có trước
+
+- Chuỗi ngoặc cân bằng và độ sâu lồng nhau, như trong [20. Valid Parentheses](07-ngan-xep.md#p0020).
+- Tính phân phối của phép nhân với phép cộng.
+- Dịch bit: `1 << d` bằng `2^d`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"(()(()))"`: có hai cặp lõi, ở độ sâu 1 và 2.
+
+```mermaid
+flowchart TD
+    R["( ... ) ngoài cùng: nhân 2"] --> A["() lõi, độ sâu 1<br/>đóng góp 2^1 = 2"]
+    R --> B["( ... ): nhân 2"]
+    B --> C["() lõi, độ sâu 2<br/>đóng góp 2^2 = 4"]
+    A --> S(["Tổng 2 + 4 = 6"])
+    C --> S
+```
+
+Kiểm tra với định nghĩa: `2 · (1 + 2 · 1) = 6`. Vòng xử lý từng ký tự:
+
+```mermaid
+flowchart TD
+    X["Ký tự s[i]"] --> Q{"s[i] == '('?"}
+    Q -- "Có" --> U["depth++"]
+    Q -- "Không" --> D["depth--"]
+    D --> C{"s[i-1] == '('?<br/>(cặp lõi)"}
+    C -- "Có" --> ADD["score += 2^depth"]
+    C -- "Không" --> SKIP["không cộng gì"]
+```
+
+### Các bước giải
+
+1. `depth = 0`, `score = 0`.
+2. Gặp `(`: tăng `depth`.
+3. Gặp `)`: giảm `depth`; nếu ký tự trước là `(`, cộng `2^depth` vào `score`.
+4. Trả về `score`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài định nghĩa đệ quy có thể giải bằng **ngăn xếp** (mô phỏng đệ quy) hoặc, nếu khai triển được công thức, bằng **đếm trực tiếp đóng góp** của từng phần tử.
+- Mẫu **"đóng góp"**: thay vì tính giá trị từ trong ra ngoài, hỏi mỗi phần tử nhỏ nhất đóng góp bao nhiêu vào tổng.
+- Với chuỗi ngoặc, **độ sâu** thường thay được ngăn xếp khi ta chỉ cần biết "đang ở tầng mấy".
+- Bẫy: chỉ cộng tại cặp **lõi**; một `)` đóng khung lớn không cộng thêm gì vì giá trị đã được tính qua các lõi bên trong.
+
+### Bài nâng cao gợi ý
+
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): chuỗi ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số hoặc đếm hai chiều.
+- [1021. Remove Outermost Parentheses](https://leetcode.com/problems/remove-outermost-parentheses/): dùng độ sâu để nhận diện cặp ngoặc ngoài cùng.
+- [394. Decode String](07-ngan-xep.md#p0394): ngăn xếp cho cấu trúc lồng nhau có phép nhân lặp.
+- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): đếm độ sâu để sửa chuỗi ngoặc.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Bracket Sequences, Stack, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Stack, String)
+- [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Bracket Sequences, Stack, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
+- [71. Simplify Path](07-ngan-xep.md#p0071) (Stack, String)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Stack, String)
+
+---
+
+## <a id="p0880"></a>880. Decoded String at Index
+
+**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/decoded-string-at-index/) · [Lời giải 4 ngôn ngữ](../../medium/0880-decoded-string-at-index/)
+
+### Bài toán hỏi gì
+
+Một chuỗi mã hóa được giải từ trái sang phải trên một "băng": gặp chữ cái thì viết thêm chữ đó vào cuối băng, gặp chữ số `d` thì băng được thay bằng `d` bản sao nối tiếp của chính nó. Cho `k`, trả về chữ cái thứ `k` (đếm từ 1) của băng sau khi giải. Băng có thể dài tới mức không thể lưu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giải mã thật rồi lấy ký tự. Với chuỗi như `a2345678999999999999999`, độ dài băng là con số khổng lồ: không bộ nhớ nào chứa nổi.
+- **Quan sát 1:** ta không cần nội dung băng, chỉ cần **độ dài** của nó sau mỗi bước. Độ dài thì tính được: chữ cái `+1`, chữ số `×d`.
+- **Quan sát 2, then chốt:** sau chữ số `d`, băng là `d` bản sao của băng ngắn hơn có độ dài `size / d`. Vậy vị trí `k` trên băng dài **giống hệt** vị trí `k mod (size / d)` trên băng ngắn. Ta có thể "tua ngược" từng bước, thu nhỏ `k` dần mà không đổi đáp án.
+- Khi tua ngược gặp một chữ cái mà `k` rơi đúng vào **cuối** băng hiện tại (`k mod size == 0`), thì ký tự đó chính là đáp án, vì chữ cái vừa được viết vào cuối băng.
+- **Mẹo an toàn:** lượt đi xuôi dừng ngay khi `size >= k`; phần sau không ảnh hưởng ký tự thứ `k`. Nhờ vậy `size` không vượt quá `9k`, vừa vặn trong số nguyên 64 bit (và trong số thực của JS).
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư và tư duy về chuỗi tuần hoàn: ký tự thứ `k` của chuỗi lặp chu kỳ `L` là ký tự thứ `k mod L`.
+- Bài giải mã chuỗi bằng ngăn xếp [394. Decode String](07-ngan-xep.md#p0394) để thấy cách tiếp cận "giải thật" và vì sao nó không dùng được ở đây.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "leet2code3"`, `k = 10`. Lượt xuôi: `l e e t` cho độ dài 4, `2` cho 8, rồi `c` cho 9, `o` cho 10 ≥ 10 nên dừng ngay tại `o`.
+
+```mermaid
+flowchart LR
+    A["Xuôi: size = 1, 2, 3, 4<br/>×2 = 8, rồi 9, 10"] --> B["Dừng tại 'o' (size = 10 ≥ 10)"]
+    B --> C["Ngược: 'o': k = 10 mod 10 = 0<br/>là chữ cái → đáp án 'o'"]
+```
+
+Một ví dụ cần tua qua chữ số: `s = "ha22"`, `k = 5`. Xuôi: `h` 1, `a` 2, `2` → 4, `2` → 8 ≥ 5, dừng ở chữ số cuối.
+
+```mermaid
+flowchart LR
+    A["'2' cuối: k = 5 mod 8 = 5<br/>size = 8 / 2 = 4"] --> B["'2' đầu: k = 5 mod 4 = 1<br/>size = 4 / 2 = 2"]
+    B --> C["'a': k = 1 mod 2 = 1<br/>size = 1"]
+    C --> D["'h': k = 1 mod 1 = 0<br/>→ đáp án 'h'"]
+```
+
+Quyết định ở mỗi bước tua ngược:
+
+```mermaid
+flowchart TD
+    S["Ký tự c, độ dài size"] --> M["k = k mod size"]
+    M --> Q{"k = 0 và c là chữ cái?"}
+    Q -- "Có" --> R(["Trả về c"])
+    Q -- "Không" --> D{"c là chữ số?"}
+    D -- "Có" --> X["size = size / d"]
+    D -- "Không" --> Y["size = size - 1"]
+    X --> N["Sang ký tự bên trái"]
+    Y --> N
+```
+
+### Các bước giải
+
+1. Đi xuôi, cập nhật `size` (chữ cái `+1`, chữ số `×d`), dừng tại chỉ số đầu tiên có `size >= k`.
+2. Từ chỉ số đó đi ngược về đầu: `k %= size`; nếu `k == 0` và ký tự là chữ cái thì trả về nó; ngược lại hoàn tác bước (`size /= d` hoặc `size -= 1`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự xét tối đa hai lần.
+- **Bộ nhớ:** O(1), không bao giờ dựng băng.
+
+### Sau bài này bạn nên biết
+
+- Khi đối tượng quá lớn để xây dựng, hãy **chỉ theo dõi kích thước** rồi **tua ngược** để định vị.
+- Phép `mod` "gấp" một vị trí trong chuỗi lặp về chu kỳ gốc.
+- `k mod size == 0` nghĩa là "phần tử cuối cùng", không phải "phần tử đầu": dễ lệch một đơn vị ở đây.
+- Dừng lượt xuôi sớm để tránh tràn số.
+
+### Bài nâng cao gợi ý
+
+- [394. Decode String](07-ngan-xep.md#p0394): giải mã chuỗi lồng nhau bằng ngăn xếp khi kết quả đủ nhỏ để dựng.
+- [779. K-th Symbol in Grammar](05-toan-va-bit.md#p0779): tìm ký tự thứ k của chuỗi tự sinh bằng đệ quy ngược, không dựng chuỗi.
+- [1545. Find Kth Bit in Nth Binary String](https://leetcode.com/problems/find-kth-bit-in-nth-binary-string/): cùng ý "chuỗi sinh theo quy tắc gấp đôi", định vị bằng đối xứng.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack, String)
+- [71. Simplify Path](07-ngan-xep.md#p0071) (Stack, String)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Stack, String)
+- [227. Basic Calculator II](07-ngan-xep.md#p0227) (Stack, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Stack, String)
+
+---
+
+## <a id="p0899"></a>899. Orderly Queue
+
+**Độ khó:** Khó · **Tag:** Math, String, Sorting, Lexicographically Minimal String Rotation · [Đề bài trên LeetCode](https://leetcode.com/problems/orderly-queue/) · [Lời giải 4 ngôn ngữ](../../hard/0899-orderly-queue/)
+
+### Bài toán hỏi gì
+
+Mỗi bước được chọn một trong `k` chữ cái đầu tiên của chuỗi và chuyển nó xuống cuối. Thực hiện bao nhiêu bước tùy ý, hỏi chuỗi nhỏ nhất theo thứ tự từ điển có thể đạt được là gì.
+
+### Cách nghĩ
+
+- **Ngây thơ:** coi mỗi chuỗi là một trạng thái, BFS qua các nước đi. Số trạng thái có thể tới `n!`, không khả thi.
+- **Câu hỏi then chốt:** với mỗi `k`, **tập các chuỗi đạt được** là gì? Đừng tìm đường đi, hãy mô tả tập đích.
+- **Trường hợp `k = 1`:** nước đi duy nhất là chuyển chữ đầu xuống cuối, tức là **xoay vòng**. Các chuỗi đạt được đúng là `n` phép xoay của `s`. Đáp án: phép xoay nhỏ nhất.
+- **Trường hợp `k ≥ 2`:** ta **hoán đổi được hai chữ liền kề bất kỳ**:
+  - xoay cho tới khi cặp `a b` cần đổi nằm ở đầu chuỗi;
+  - chuyển `b` xuống cuối (nó là chữ thứ hai, được phép vì `k ≥ 2`), rồi chuyển `a` xuống cuối: đuôi chuỗi giờ là `b a`;
+  - xoay tiếp phần còn lại cho đến khi về vị trí cũ.
+  Hoán đổi kề nhau sinh ra **mọi hoán vị** (đó chính là cách sắp xếp nổi bọt hoạt động). Vậy chuỗi đã sắp xếp đạt được, và hiển nhiên nó là nhỏ nhất.
+- Bài "Khó" nhưng lời giải hai dòng: độ khó nằm ở **lập luận**, không ở cài đặt.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi theo thứ tự từ điển.
+- Phép xoay chuỗi ([796. Rotate String](#p0796)).
+- Hoán đổi kề nhau sinh ra mọi hoán vị (sắp xếp nổi bọt).
+
+### Ý tưởng và sơ đồ
+
+Phân nhánh theo `k`:
+
+```mermaid
+flowchart TD
+    S["Chuỗi s, số k"] --> Q{"k == 1?"}
+    Q -- "Có" --> R1["Chỉ xoay được<br/>thử mọi phép xoay, lấy nhỏ nhất"]
+    Q -- "Không" --> R2["Hoán đổi kề nhau được<br/>mọi hoán vị đạt được"]
+    R2 --> R3(["Trả về s đã sắp xếp"])
+    R1 --> R4(["Trả về phép xoay nhỏ nhất"])
+```
+
+Vì sao `k = 2` hoán đổi được cặp đầu `a b` trong chuỗi `a b c d`:
+
+```mermaid
+flowchart LR
+    A["a b c d"] -- "chuyển b" --> B["a c d b"]
+    B -- "chuyển a" --> C["c d b a"]
+    C -- "chuyển c" --> D["d b a c"]
+    D -- "chuyển d" --> E["b a c d"]
+```
+
+Ví dụ `k = 1`, `s = "cba"`: các phép xoay `cba`, `bac`, `acb`; nhỏ nhất là `acb`.
+
+### Các bước giải
+
+1. Nếu `k == 1`: duyệt mọi `i`, tạo `s[i:] + s[:i]`, giữ chuỗi nhỏ nhất.
+2. Ngược lại: trả về các chữ của `s` sau khi sắp xếp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) khi `k = 1` (n phép xoay, so sánh O(n) mỗi phép); O(n log n) khi `k ≥ 2`.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Với bài "áp dụng thao tác bao nhiêu lần tùy ý", hãy hỏi **tập trạng thái đạt được** là gì, thay vì tìm kiếm.
+- Chỉ cần chứng minh thao tác cho phép **hoán đổi kề nhau** là suy ra được mọi hoán vị.
+- Tìm phép xoay nhỏ nhất có thuật toán tuyến tính (Booth, hoặc dùng chuỗi `s + s` với hai con trỏ), hữu ích khi `n` lớn; ở đây `n ≤ 1000` nên O(n²) là đủ.
+
+### Bài nâng cao gợi ý
+
+- [796. Rotate String](#p0796): kiểm tra một chuỗi có phải phép xoay của chuỗi kia không, mẹo `s + s`.
+- [1163. Last Substring in Lexicographical Order](https://leetcode.com/problems/last-substring-in-lexicographical-order/): so sánh hậu tố lớn nhất bằng hai con trỏ, gần với thuật toán xoay nhỏ nhất tuyến tính.
+- [1625. Lexicographically Smallest String After Applying Operations](https://leetcode.com/problems/lexicographically-smallest-string-after-applying-operations/): lại phải mô tả tập trạng thái đạt được dưới hai loại thao tác.
+
+### Bài liên quan (cùng tag)
+
+- [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Math, Sorting, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [43. Multiply Strings](#p0043) (Math, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Sorting, String)
+- [67. Add Binary](#p0067) (Math, String)

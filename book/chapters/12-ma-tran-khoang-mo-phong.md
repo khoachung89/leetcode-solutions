@@ -66,6 +66,12 @@ flowchart TD
 | 733 | [Flood Fill](#p0733) | Dễ | Iterative DFS on the grid |
 | 766 | [Toeplitz Matrix](#p0766) | Dễ | Compare each cell with its upper-left neighbour |
 | 794 | [Valid Tic-Tac-Toe State](#p0794) | Trung bình | Check move counts against who has a winning line |
+| 806 | [Number of Lines To Write String](#p0806) | Dễ | Greedy line filling simulation |
+| 807 | [Max Increase to Keep City Skyline](#p0807) | Trung bình | Row and column maxima |
+| 835 | [Image Overlap](#p0835) | Trung bình | Count shift vectors between pairs of ones |
+| 867 | [Transpose Matrix](#p0867) | Dễ | Build the n x m result with result[j][i] = matrix[i][j] |
+| 874 | [Walking Robot Simulation](#p0874) | Trung bình | Direction-vector simulation with a hash set of obstacles |
+| 885 | [Spiral Matrix III](#p0885) | Trung bình | Simulate the spiral with run lengths 1,1,2,2,3,3,... and keep only in-grid cells |
 
 ---
 
@@ -134,7 +140,7 @@ Khi chuyển vị, chỉ duyệt các ô **phía trên đường chéo** (`j > i
 
 ### Bài nâng cao gợi ý
 
-- [867. Transpose Matrix](https://leetcode.com/problems/transpose-matrix/): bước chuyển vị riêng lẻ, cho cả ma trận chữ nhật (cần ma trận mới).
+- [867. Transpose Matrix](#p0867): bước chuyển vị riêng lẻ, cho cả ma trận chữ nhật (cần ma trận mới).
 - [1886. Determine Whether Matrix Can Be Obtained By Rotation](https://leetcode.com/problems/determine-whether-matrix-can-be-obtained-by-rotation/): áp dụng phép xoay nhiều lần rồi so sánh.
 - [54. Spiral Matrix](#p0054): cũng xử lý ma trận theo từng lớp (vòng) từ ngoài vào trong.
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): một bài "tại chỗ" khác trên ma trận, dùng hàng và cột đầu làm bộ nhớ đánh dấu.
@@ -142,11 +148,11 @@ Khi chuyển vị, chỉ duyệt các ô **phía trên đường chéo** (`j > i
 ### Bài liên quan (cùng tag)
 
 - [782. Transform to Chessboard](05-toan-va-bit.md#p0782) (Array, Math, Matrix)
+- [840. Magic Squares In Grid](01-mang-va-bang-bam.md#p0840) (Array, Math, Matrix)
+- [883. Projection Area of 3D Shapes](05-toan-va-bit.md#p0883) (Array, Math, Matrix)
+- [892. Surface Area of 3D Shapes](05-toan-va-bit.md#p0892) (Array, Math, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [54. Spiral Matrix](#p0054) (Array, Matrix)
-- [59. Spiral Matrix II](#p0059) (Array, Matrix)
-- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
 
 ---
 
@@ -226,7 +232,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [59. Spiral Matrix II](#p0059): cùng đường xoắn ốc nhưng ghi số vào thay vì đọc ra.
-- [885. Spiral Matrix III](https://leetcode.com/problems/spiral-matrix-iii/): xoắn ốc mở rộng ra ngoài, có thể đi ra khỏi lưới; dùng mảng hướng và độ dài bước tăng dần.
+- [885. Spiral Matrix III](#p0885): xoắn ốc mở rộng ra ngoài, có thể đi ra khỏi lưới; dùng mảng hướng và độ dài bước tăng dần.
 - [2326. Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/): điền ma trận xoắn ốc từ danh sách liên kết.
 - [498. Diagonal Traverse](#p0498): một kiểu đường đi đặc biệt khác trên ma trận, đổi hướng ở biên.
 
@@ -237,7 +243,7 @@ flowchart TD
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Simulation)
 
 ---
 
@@ -481,7 +487,7 @@ Với `n` chẵn, vòng cuối là khung 2 x 2, đủ bốn lượt và không c
 ### Bài nâng cao gợi ý
 
 - [54. Spiral Matrix](#p0054): đọc ma trận chữ nhật theo xoắn ốc, có thêm trường hợp một hàng hoặc một cột.
-- [885. Spiral Matrix III](https://leetcode.com/problems/spiral-matrix-iii/): xoắn ốc mở rộng từ một điểm bất kỳ, độ dài mỗi cạnh tăng dần.
+- [885. Spiral Matrix III](#p0885): xoắn ốc mở rộng từ một điểm bất kỳ, độ dài mỗi cạnh tăng dần.
 - [2326. Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/): điền xoắn ốc từ danh sách liên kết, ô thừa điền -1.
 
 ### Bài liên quan (cùng tag)
@@ -491,7 +497,7 @@ Với `n` chẵn, vòng cuối là khung 2 x 2, đủ bốn lượt và không c
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Simulation)
 
 ---
 
@@ -578,7 +584,7 @@ Ví dụ hàng `[1, 1, 1]` (lưới 1×3): hai ô ở mép chỉ có 1 hàng xó
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Simulation)
 
 ---
 
@@ -663,9 +669,9 @@ flowchart LR
 - [729. My Calendar I](#p0729) (Binary Search, Design, Ordered Set)
 - [731. My Calendar II](#p0731) (Binary Search, Design, Ordered Set)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set)
+- [895. Maximum Frequency Stack](15-thiet-ke-cau-truc-du-lieu.md#p0895) (Design, Hash Table, Ordered Set)
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Hash Table, Union-Find)
 - [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Design, Hash Table)
-- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
 
 ---
 
@@ -825,8 +831,8 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [223. Rectangle Area](05-toan-va-bit.md#p0223): diện tích hợp của hai hình chữ nhật, luyện tính phần giao.
-- [836. Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/): kiểm tra hai hình chữ nhật có chồng lên nhau hay không.
-- [850. Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/): diện tích hợp của nhiều hình, cần nén tọa độ hoặc quét đường thẳng.
+- [836. Rectangle Overlap](05-toan-va-bit.md#p0836): kiểm tra hai hình chữ nhật có chồng lên nhau hay không.
+- [850. Rectangle Area II](18-mang-cong-don-va-cay-fenwick.md#p0850): diện tích hợp của nhiều hình, cần nén tọa độ hoặc quét đường thẳng.
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): quét đường thẳng kết hợp hàng đợi ưu tiên trên các hình chữ nhật.
 
 ### Bài liên quan (cùng tag)
@@ -1138,7 +1144,7 @@ flowchart TD
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Simulation)
 
 ---
 
@@ -1292,7 +1298,7 @@ Mỗi ô ghi "vị trí cũ → vị trí mới": vị trí cũ tính với `n =
 - [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074): tìm nhị phân trên ma trận bằng đúng phép ánh xạ chỉ số này.
 - [48. Rotate Image](#p0048): xoay ma trận tại chỗ, luyện tư duy về tọa độ trước và sau biến đổi.
 - [54. Spiral Matrix](#p0054): duyệt ma trận theo xoắn ốc, một kiểu thứ tự đọc khác.
-- [867. Transpose Matrix](https://leetcode.com/problems/transpose-matrix/): chuyển vị, phép biến đổi hình dạng ma trận đơn giản nhất.
+- [867. Transpose Matrix](#p0867): chuyển vị, phép biến đổi hình dạng ma trận đơn giản nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -1301,7 +1307,7 @@ Mỗi ô ghi "vị trí cũ → vị trí mới": vị trí cũ tính với `n =
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Simulation)
 
 ---
 
@@ -1949,3 +1955,467 @@ flowchart LR
 - [54. Spiral Matrix](#p0054) (Array, Matrix)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p0806"></a>806. Number of Lines To Write String
+
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-lines-to-write-string/) · [Lời giải 4 ngôn ngữ](../../easy/0806-number-of-lines-to-write-string/)
+
+### Bài toán hỏi gì
+
+Mỗi chữ cái có một độ rộng (tính bằng điểm ảnh), mỗi dòng chứa tối đa 100 điểm ảnh. Viết chuỗi từ trái sang phải; chữ nào không vừa phần còn lại của dòng thì xuống dòng mới. Trả về số dòng và độ rộng đã dùng ở dòng cuối.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng tham lam**: luôn nhét chữ vào dòng hiện tại nếu còn vừa. Đề đã cố định quy tắc nên không có lựa chọn nào khác để tối ưu.
+- Chỉ cần nhớ hai đại lượng: số dòng đã mở và độ rộng đã dùng ở dòng hiện tại.
+- Điểm dễ sai là điều kiện xuống dòng: chữ được phép làm dòng **vừa đúng** 100, nên chỉ xuống dòng khi `used + w > 100`, không phải `>= 100`.
+- Bắt đầu với 1 dòng (đề đảm bảo chuỗi khác rỗng).
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi, tra bảng theo chữ cái `ch - 'a'`.
+- Mô phỏng với biến trạng thái.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["lines = 1, used = 0"] --> A["Lấy chữ tiếp theo, độ rộng w"]
+    A --> Q{"used + w > 100?"}
+    Q -- "Có" --> N["lines += 1<br/>used = 0"] --> P["used += w"]
+    Q -- "Không" --> P
+    P --> M{"Còn chữ?"}
+    M -- "Có" --> A
+    M -- "Không" --> R(["Trả về [lines, used]"])
+```
+
+Ví dụ mọi chữ rộng 10, chuỗi 26 chữ cái: 10 chữ đầy dòng 1 (vừa đúng 100), 10 chữ đầy dòng 2, 6 chữ còn lại ở dòng 3 dùng 60. Kết quả `[3, 60]`.
+
+### Các bước giải
+
+1. Đặt `lines = 1`, `used = 0`.
+2. Với mỗi chữ có độ rộng `w`: nếu `used + w > 100` thì tăng `lines` và đặt `used = 0`.
+3. Cộng `w` vào `used`.
+4. Trả về `[lines, used]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt qua chuỗi.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài mô phỏng đơn giản vẫn cần cẩn thận với **biên** (`>` hay `>=`): dòng đầy đúng 100 vẫn hợp lệ.
+- Thứ tự "kiểm tra rồi mới cộng" giúp chữ không vừa được tính trọn vào dòng mới.
+- Kiểu "đóng gói tham lam theo dòng" là bước đầu của các bài trình bày văn bản phức tạp hơn.
+
+### Bài nâng cao gợi ý
+
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068): căn đều văn bản, cũng xếp từ tham lam vào dòng nhưng phải chia khoảng trắng.
+- [1105. Filling Bookcase Shelves](https://leetcode.com/problems/filling-bookcase-shelves/): xếp sách lên kệ theo thứ tự, lần này tham lam không đủ mà cần DP.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p0807"></a>807. Max Increase to Keep City Skyline
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/max-increase-to-keep-city-skyline/) · [Lời giải 4 ngôn ngữ](../../medium/0807-max-increase-to-keep-city-skyline/)
+
+### Bài toán hỏi gì
+
+Một lưới vuông cho chiều cao các tòa nhà. Hãy nâng các tòa nhà lên sao cho tổng phần tăng là lớn nhất, nhưng **đường chân trời** nhìn từ bốn phía không đổi (tức là giá trị lớn nhất của mỗi hàng và mỗi cột giữ nguyên).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử tăng từng tòa nhà một đơn vị, kiểm tra lại đường chân trời, lặp lại. Vừa chậm vừa rối.
+- **Dịch đề sang ngôn ngữ toán:** nhìn từ trái/phải thấy **max của từng hàng**; nhìn từ trước/sau thấy **max của từng cột**. Giữ nguyên đường chân trời nghĩa là không hàng nào, cột nào có max mới lớn hơn max cũ.
+- **Câu hỏi then chốt:** tòa nhà `(r, c)` được cao tối đa bao nhiêu? Nó không được vượt `rowMax[r]` và không được vượt `colMax[c]`, nên giới hạn là `min(rowMax[r], colMax[c])`.
+- **Vì sao tham lam đúng:** nâng một tòa nhà lên đúng giới hạn của nó không làm thay đổi max của hàng hay cột nào, nên không ảnh hưởng giới hạn của tòa khác. Các ô **độc lập** nhau, cứ cho mỗi ô lấy hết phần được phép.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo hàng và theo cột.
+- Ý tưởng tóm tắt ma trận bằng thông tin hàng/cột, như trong [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073).
+
+### Ý tưởng và sơ đồ
+
+Với lưới `[[3,0,8,4],[2,4,5,7],[9,2,6,3],[0,3,1,0]]`: `rowMax = [8, 7, 9, 3]`, `colMax = [9, 4, 8, 7]`.
+
+```mermaid
+flowchart LR
+    G["Lưới chiều cao"] --> RM["rowMax = [8, 7, 9, 3]<br/>(nhìn từ bên)"]
+    G --> CM["colMax = [9, 4, 8, 7]<br/>(nhìn từ trước)"]
+    RM --> L["Giới hạn ô (r, c) =<br/>min(rowMax[r], colMax[c])"]
+    CM --> L
+    L --> S(["Tổng (giới hạn - chiều cao) = 35"])
+```
+
+Một ô cụ thể, ví dụ `(0, 1)` cao 0:
+
+```mermaid
+flowchart TD
+    A["Ô (0, 1), cao 0"] --> B["rowMax[0] = 8, colMax[1] = 4"]
+    B --> C["Giới hạn min(8, 4) = 4"]
+    C --> D(["Tăng được 4"])
+```
+
+### Các bước giải
+
+1. Tính `rowMax[r]` cho mọi hàng và `colMax[c]` cho mọi cột.
+2. Cộng dồn `min(rowMax[r], colMax[c]) - grid[r][c]` qua mọi ô.
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), hai lượt duyệt lưới.
+- **Bộ nhớ:** O(n) cho hai mảng max.
+
+### Sau bài này bạn nên biết
+
+- Hãy dịch mô tả hình ảnh ("đường chân trời") sang đại lượng cụ thể (max hàng, max cột).
+- Khi ràng buộc lên mỗi phần tử chỉ phụ thuộc thông tin **tổng hợp không đổi**, các phần tử độc lập và tham lam từng ô là tối ưu.
+- Mẫu "tiền xử lý thống kê theo hàng/cột rồi dùng lại cho mỗi ô" giúp tránh tính lại O(n) cho từng ô.
+
+### Bài nâng cao gợi ý
+
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): dùng thông tin hàng/cột để biến đổi ma trận.
+- [1380. Lucky Numbers in a Matrix](https://leetcode.com/problems/lucky-numbers-in-a-matrix/): so sánh min của hàng với max của cột.
+- [2482. Difference Between Ones and Zeros in Row and Column](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/): lại là tiền xử lý thống kê theo hàng và cột cho từng ô.
+
+### Bài liên quan (cùng tag)
+
+- [861. Score After Flipping Matrix](11-tham-lam.md#p0861) (Array, Greedy, Matrix)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+
+---
+
+## <a id="p0835"></a>835. Image Overlap
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/image-overlap/) · [Lời giải 4 ngôn ngữ](../../medium/0835-image-overlap/)
+
+### Bài toán hỏi gì
+
+Cho hai ảnh vuông cùng kích thước gồm 0 và 1. Ta được trượt ảnh thứ nhất lên, xuống, trái, phải bao nhiêu ô cũng được (không xoay, phần trượt ra ngoài bị mất). Tìm số ô nhiều nhất mà cả hai ảnh cùng có 1 sau khi trượt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** có `(2n-1)²` cách trượt, mỗi cách so sánh tới `n²` ô: O(n⁴). Với `n ≤ 30` vẫn chạy được (khoảng 3 · 10⁶ phép so sánh), nhưng chi phí không phụ thuộc số ô 1, kể cả khi ảnh gần như trống.
+- **Đổi góc nhìn: nhìn từ các ô 1.** Một ô 1 ở `(r1, c1)` của ảnh thứ nhất rơi đúng lên ô 1 ở `(r2, c2)` của ảnh thứ hai khi và chỉ khi độ trượt là `(r2 - r1, c2 - c1)`. Mỗi **cặp** ô 1 vì thế "bỏ phiếu" cho đúng một độ trượt.
+- **Câu hỏi then chốt:** độ chồng của một độ trượt là gì? Chính là số cặp ô 1 bỏ phiếu cho nó. Vậy đáp án là số phiếu lớn nhất, một bài **đếm theo khóa** quen thuộc.
+- Độ trượt mỗi chiều nằm trong `[-(n-1), n-1]`, nên mã hóa thành một số nguyên `(dr + n) · 2n + (dc + n)` và đếm bằng mảng thay vì bảng băm.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất theo khóa bằng mảng hoặc bảng băm.
+- Phép tịnh tiến trên lưới: hiệu tọa độ là vector dịch chuyển.
+- Mã hóa cặp số thành một số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: ảnh 1 có ô 1 tại `(0,0), (0,1), (1,1), (2,1)`, ảnh 2 có ô 1 tại `(1,1), (1,2), (2,2)`. Một vài phiếu:
+
+```mermaid
+flowchart LR
+    A["(0,0) → (1,1)"] --> V1["độ trượt (1,1)"]
+    B["(0,1) → (1,2)"] --> V1
+    C["(1,1) → (2,2)"] --> V1
+    D["(0,0) → (1,2)"] --> V2["độ trượt (1,2)"]
+    E["(2,1) → (1,1)"] --> V3["độ trượt (-1,0)"]
+    V1 --> R(["(1,1) có 3 phiếu: đáp án 3"])
+```
+
+Quy trình tổng:
+
+```mermaid
+flowchart TD
+    S["Lấy danh sách ô 1 của mỗi ảnh"] --> P["Với mỗi cặp (ô ảnh 1, ô ảnh 2)"]
+    P --> K["key = (dr + n)·2n + (dc + n)"]
+    K --> C["votes[key]++<br/>cập nhật max"]
+    C --> P
+    C --> R(["Trả về max (0 nếu không có cặp)"])
+```
+
+### Các bước giải
+
+1. Liệt kê tọa độ các ô 1 của mỗi ảnh.
+2. Với mọi cặp (một ô của ảnh 1, một ô của ảnh 2), tính `(dr, dc)` và mã hóa thành `key`.
+3. Tăng `votes[key]` trong mảng kích thước `(2n)²`, đồng thời giữ giá trị lớn nhất.
+4. Trả về giá trị lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(A · B) với A, B là số ô 1 của hai ảnh; xấu nhất O(n⁴) nhưng rất nhanh khi ảnh thưa.
+- **Bộ nhớ:** O(n²) cho danh sách tọa độ và mảng phiếu.
+
+### Sau bài này bạn nên biết
+
+- "Thử mọi phép biến đổi rồi đếm" thường đảo được thành "mỗi cặp phần tử đóng góp vào đúng một phép biến đổi".
+- Hiệu tọa độ là cách tự nhiên để gom các cặp cùng phép tịnh tiến.
+- Mã hóa khóa nhiều chiều thành một số nguyên giúp đếm bằng mảng, nhanh và gọn ở mọi ngôn ngữ.
+
+### Bài nâng cao gợi ý
+
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149): gom các cặp điểm theo hệ số góc, cùng ý "đếm theo khóa sinh ra từ cặp".
+- [447. Number of Boomerangs](01-mang-va-bang-bam.md#p0447): đếm theo khoảng cách từ mỗi điểm.
+- [2013. Detect Squares](https://leetcode.com/problems/detect-squares/): đếm hình dựa trên tọa độ điểm đã lưu.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p0867"></a>867. Transpose Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/transpose-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0867-transpose-matrix/)
+
+### Bài toán hỏi gì
+
+Trả về ma trận chuyển vị của một ma trận (không nhất thiết vuông): hàng thành cột, cột thành hàng.
+
+### Cách nghĩ
+
+- Chuyển vị của ma trận `m x n` là ma trận `n x m` với `result[j][i] = matrix[i][j]`. Không có thuật toán phức tạp, chỉ cần đặt đúng chỉ số.
+- **Điểm cần suy nghĩ:** với ma trận vuông, ta quen hoán đổi tại chỗ qua đường chéo chính. Nhưng khi `m ≠ n` thì **kích thước thay đổi**, không thể làm tại chỗ; phải cấp phát ma trận mới có kích thước `n x m`.
+- Lỗi thường gặp là tạo kết quả với kích thước `m x n` (giữ nguyên) hoặc đảo nhầm chỉ số trong vòng lặp.
+
+### Kiến thức cần có trước
+
+- Mảng hai chiều và cách cấp phát (mảng răng cưa `int[][]` trong C#).
+- Duyệt ma trận theo hàng và cột: [54. Spiral Matrix](#p0054).
+
+### Ý tưởng và sơ đồ
+
+Ma trận `2 x 3` thành `3 x 2`:
+
+```mermaid
+flowchart LR
+    IN["Đầu vào 2 x 3<br/>hàng 0: 1 2 3<br/>hàng 1: 4 5 6"] -- "cột j thành hàng j" --> OUT["Kết quả 3 x 2<br/>hàng 0: 1 4<br/>hàng 1: 2 5<br/>hàng 2: 3 6"]
+```
+
+Mỗi ô di chuyển theo quy tắc:
+
+```mermaid
+flowchart TD
+    C["Ô (i, j) của đầu vào"] --> D["Ô (j, i) của kết quả"]
+    D --> E["Hàng của kết quả = cột của đầu vào"]
+```
+
+### Các bước giải
+
+1. Lấy `m = số hàng`, `n = số cột`.
+2. Tạo ma trận kết quả `n x m`.
+3. Với mọi `i < m`, `j < n`: gán `result[j][i] = matrix[i][j]`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m * n), mỗi ô được chép một lần.
+- **Bộ nhớ:** O(m * n) cho ma trận kết quả.
+
+### Sau bài này bạn nên biết
+
+- Chuyển vị tại chỗ chỉ dùng được cho ma trận vuông.
+- Chuyển vị là một khối xây dựng: xoay ma trận 90 độ = chuyển vị rồi đảo từng hàng ([48. Rotate Image](#p0048)).
+- Trong Python, `zip(*matrix)` cho chuyển vị rất gọn, nhưng nên hiểu vòng lặp chỉ số bên dưới.
+
+### Bài nâng cao gợi ý
+
+- [48. Rotate Image](#p0048): xoay ảnh tại chỗ bằng chuyển vị và đảo hàng.
+- [566. Reshape the Matrix](#p0566): đổi kích thước ma trận bằng cách ánh xạ chỉ số phẳng.
+- [498. Diagonal Traverse](#p0498): duyệt theo đường chéo, luyện tư duy chỉ số `i + j`.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p0874"></a>874. Walking Robot Simulation
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/walking-robot-simulation/) · [Lời giải 4 ngôn ngữ](../../medium/0874-walking-robot-simulation/)
+
+### Bài toán hỏi gì
+
+Một robot đứng ở gốc tọa độ, quay mặt về hướng bắc, và thực hiện lần lượt các lệnh: rẽ trái, rẽ phải, hoặc đi thẳng một số bước. Có những ô chướng ngại; nếu bước tới bị chặn thì robot đứng yên và bỏ phần còn lại của lệnh đó. Hãy trả về bình phương khoảng cách Euclid lớn nhất từ gốc mà robot từng đạt.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: không có mẹo thuật toán sâu, cái khó là mô phỏng gọn gàng và đúng.
+- **Hướng đi:** thay vì viết bốn nhánh `if` cho bắc, đông, nam, tây, hãy đánh số hướng `0..3` và dùng hai mảng vector `dx`, `dy`. Rẽ phải là `+1 mod 4`, rẽ trái là `+3 mod 4` (tương đương `-1`).
+- **Chướng ngại:** với mỗi bước phải hỏi "ô kế tiếp có bị chặn không?". Duyệt danh sách chướng ngại mỗi lần sẽ là O(số chướng ngại) mỗi bước: quá chậm. Câu hỏi "có nằm trong tập không?" là dấu hiệu dùng **tập băm**.
+- Vì mỗi lệnh đi tối đa 9 bước, đi từng ô một là đủ nhanh và đơn giản.
+- Khoảng cách lớn nhất chỉ có thể thay đổi khi robot di chuyển, nên kiểm tra sau mỗi lệnh đi.
+
+### Kiến thức cần có trước
+
+- Vector hướng trên lưới và phép quay bằng chỉ số modulo 4.
+- Tập băm lưu tọa độ (tuple, hoặc mã hóa cặp số thành một số/chuỗi).
+
+### Ý tưởng và sơ đồ
+
+Bốn hướng xoay vòng theo chiều kim đồng hồ khi rẽ phải:
+
+```mermaid
+stateDiagram-v2
+    Bac: Bắc (0, +1)
+    Dong: Đông (+1, 0)
+    Nam: Nam (0, -1)
+    Tay: Tây (-1, 0)
+    Bac --> Dong: rẽ phải
+    Dong --> Nam: rẽ phải
+    Nam --> Tay: rẽ phải
+    Tay --> Bac: rẽ phải
+```
+
+Xử lý một lệnh:
+
+```mermaid
+flowchart TD
+    C["Lệnh c"] --> T{"c là -2 hay -1?"}
+    T -- "-2" --> L["d = (d + 3) mod 4"]
+    T -- "-1" --> R["d = (d + 1) mod 4"]
+    T -- "số bước" --> S{"Còn bước và ô kế tiếp<br/>không bị chặn?"}
+    S -- "Có" --> M["Tiến một ô"] --> S
+    S -- "Không" --> B["best = max(best, x² + y²)"]
+```
+
+Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot lên `(0, 4)`, rẽ phải, đi đông nhưng bị chặn tại `(1, 4)`, rẽ trái, đi bắc tới `(1, 8)`. Đáp án `1 + 64 = 65`.
+
+### Các bước giải
+
+1. Đưa chướng ngại vào tập băm.
+2. `x = y = 0`, `d = 0` (bắc), `best = 0`.
+3. Với mỗi lệnh: rẽ nếu là -2/-1; nếu là số bước thì đi từng ô, dừng khi ô kế tiếp bị chặn; cập nhật `best`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng số bước + số chướng ngại), tổng số bước tối đa 9 lần số lệnh.
+- **Bộ nhớ:** O(số chướng ngại).
+
+### Sau bài này bạn nên biết
+
+- Mảng vector hướng + chỉ số modulo là cách chuẩn để mô phỏng di chuyển trên lưới.
+- Tọa độ làm khóa băm: tuple trong Python/C#, hoặc mã hóa thành một số trong JS (chọn độ lệch đủ lớn để không trùng).
+- Bẫy: chướng ngại có thể nằm ngay tại gốc; robot xuất phát ở đó bình thường, chỉ bị chặn nếu quay lại.
+
+### Bài nâng cao gợi ý
+
+- [1041. Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/): mô phỏng một lượt rồi lập luận về hướng để biết robot có quay vòng không.
+- [2069. Walking Robot Simulation II](https://leetcode.com/problems/walking-robot-simulation-ii/): robot chạy quanh viền lưới, cần rút gọn số bước bằng modulo chu vi.
+- [54. Spiral Matrix](#p0054): duyệt xoắn ốc, cũng dùng vector hướng và quay khi gặp "tường".
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table)
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+
+---
+
+## <a id="p0885"></a>885. Spiral Matrix III
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/spiral-matrix-iii/) · [Lời giải 4 ngôn ngữ](../../medium/0885-spiral-matrix-iii/)
+
+### Bài toán hỏi gì
+
+Đứng ở một ô cho trước trong lưới `rows × cols`, quay mặt về hướng đông, rồi đi theo hình xoắn ốc **theo chiều kim đồng hồ, loang dần ra ngoài**. Đường đi có thể ra khỏi lưới rồi quay lại. Liệt kê các ô của lưới theo thứ tự lần đầu được ghé tới, cho đến khi đủ mọi ô.
+
+### Cách nghĩ
+
+- **Ngây thơ:** cố gắng "đi xoắn ốc nhưng chỉ trong lưới", tức là phải tính chỗ rẽ, chỗ nhảy cóc khi đường xoắn ốc tạm ra ngoài biên. Rất dễ sai ở các góc và các trường hợp ô xuất phát nằm sát biên.
+- **Quan sát then chốt:** một vòng xoắn ốc mở rộng ra ngoài có **nhịp độ dài cố định**: 1 bước đông, 1 bước nam, 2 bước tây, 2 bước bắc, 3 bước đông, 3 bước nam, ... Mỗi độ dài dùng cho **hai lần rẽ** rồi tăng thêm 1.
+- **Đổi góc nhìn:** đừng tránh vùng ngoài lưới. Cứ đi trên **mặt phẳng vô hạn**, và chỉ **ghi lại** vị trí nào rơi vào trong lưới. Như thế logic đi chỉ còn là một vòng lặp đều đặn, còn phần "trong hay ngoài" là một phép kiểm tra đơn giản.
+- Vì xoắn ốc cứ lớn dần, sớm muộn nó sẽ phủ hết lưới; ta dừng khi đã gom đủ `rows * cols` ô.
+- Đây là mẫu **mô phỏng**: chọn một mô hình đơn giản hơn bài toán (mặt phẳng vô hạn) để quy luật lộ ra, rồi lọc kết quả.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo xoắn ốc kiểu cổ điển ([54. Spiral Matrix](#p0054)).
+- Biểu diễn hướng đi bằng mảng `(dr, dc)` và phép quay phải `d = (d + 1) % 4`.
+
+### Ý tưởng và sơ đồ
+
+Nhịp độ dài các đoạn thẳng của xoắn ốc:
+
+```mermaid
+flowchart LR
+    A["Đông 1"] --> B["Nam 1"] --> C["Tây 2"] --> D["Bắc 2"] --> E["Đông 3"] --> F["Nam 3"] --> G["Tây 4"] --> H["..."]
+```
+
+Mỗi bước nhỏ trong một đoạn được xử lý giống nhau:
+
+```mermaid
+flowchart TD
+    S["Bước 1 ô theo hướng hiện tại"] --> Q{"Ô mới nằm trong lưới?"}
+    Q -- "Có" --> ADD["Thêm vào kết quả"]
+    Q -- "Không" --> SKIP["Bỏ qua, vẫn đi tiếp"]
+    ADD --> C{"Đủ rows × cols ô?"}
+    SKIP --> C
+    C -- "Chưa" --> S
+    C -- "Đủ" --> R(["Trả kết quả"])
+```
+
+Ví dụ lưới `2 × 2`, bắt đầu ở `(1, 1)`: đông 1 bước ra `(1, 2)` (ngoài, bỏ), nam 1 bước ra `(2, 2)` (ngoài), tây 2 bước qua `(2, 1)`, `(2, 0)` (ngoài), bắc 2 bước qua `(1, 0)` (trong), `(0, 0)` (trong), rồi đông 3 bước qua `(0, 1)` (trong). Kết quả `[[1,1],[1,0],[0,0],[0,1]]`.
+
+### Các bước giải
+
+1. Đưa ô xuất phát vào kết quả; `step = 1`, hướng ban đầu là đông.
+2. Lặp khi kết quả chưa đủ `rows * cols` ô:
+   - lặp hai lần: đi `step` ô theo hướng hiện tại, thêm những ô nằm trong lưới; sau đó rẽ phải;
+   - tăng `step` thêm 1.
+3. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(max(rows, cols)²): xoắn ốc phải lan tới góc xa nhất, nên cạnh của nó cỡ `2 * max(rows, cols)`, tổng số bước đi tỉ lệ với bình phương cạnh.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi biên làm logic rối, hãy thử **bỏ qua biên trong lúc đi** và chỉ lọc khi ghi nhận.
+- Xoắn ốc ra ngoài có nhịp `1, 1, 2, 2, 3, 3, ...`; xoắn ốc thu vào (bài 54) thì ngược lại, độ dài giảm dần theo biên.
+- Điều kiện dừng nên dựa trên **số ô đã thu được**, không dựa trên vị trí, để tránh lặp vô hạn hoặc dừng sớm.
+
+### Bài nâng cao gợi ý
+
+- [54. Spiral Matrix](#p0054): xoắn ốc thu vào bên trong ma trận, quản lý bốn biên.
+- [59. Spiral Matrix II](#p0059): sinh ma trận xoắn ốc, cùng kỹ thuật biên.
+- [2326. Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/): điền danh sách liên kết vào ma trận theo xoắn ốc.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)

@@ -49,6 +49,8 @@ flowchart TD
 | 724 | [Find Pivot Index](#p0724) | Dễ | Prefix sum against the total |
 | 732 | [My Calendar III](#p0732) | Khó | Sweep line over a sorted map of +1/-1 events |
 | 798 | [Smallest Rotation with Highest Score](#p0798) | Khó | Difference array over rotations (each element scores on a cyclic range of k) |
+| 848 | [Shifting Letters](#p0848) | Trung bình | Suffix sum of shifts, kept modulo 26 |
+| 850 | [Rectangle Area II](#p0850) | Khó | Sweep line over x with coordinate-compressed y coverage counts |
 
 ---
 
@@ -1028,3 +1030,167 @@ flowchart TD
 - [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p0848"></a>848. Shifting Letters
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/shifting-letters/) · [Lời giải 4 ngôn ngữ](../../medium/0848-shifting-letters/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường và một mảng số dịch. Số dịch thứ `i` đẩy **mỗi** chữ trong `i + 1` chữ đầu tiên tiến lên trong bảng chữ cái từng ấy bước (quá `z` thì quay về `a`). Trả về chuỗi sau khi áp dụng hết các lần dịch.
+
+### Cách nghĩ
+
+- **Ngây thơ:** áp dụng từng lần dịch lên tiền tố tương ứng: lần thứ `i` sửa `i + 1` chữ, tổng O(n²). Với n tới 10⁵ là quá chậm.
+- **Đổi góc nhìn:** thay vì hỏi "lần dịch này ảnh hưởng chữ nào", hãy hỏi ngược lại: **chữ thứ `i` bị dịch tổng cộng bao nhiêu?** Nó nằm trong tiền tố của mọi lần dịch `j ≥ i`, nên tổng dịch là `shifts[i] + shifts[i+1] + ... + shifts[n-1]`, tức một **tổng hậu tố**.
+- Tổng hậu tố tính được trong một lượt từ phải sang trái, mỗi bước cộng thêm một phần tử.
+- **Chỉ cần phần dư 26:** dịch 26 bước là quay về chỗ cũ. Lấy `mod 26` sau mỗi lần cộng giữ biến tổng luôn nhỏ, tránh tràn số khi mỗi số dịch tới 10⁹ và có 10⁵ số (tổng tới 10¹⁴, vượt `int` 32 bit).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố / hậu tố, như trong [303. Range Sum Query - Immutable](#p0303).
+- Số học đồng dư: `(a + b) mod m = ((a mod m) + (b mod m)) mod m`.
+- Chuyển chữ cái sang số: `c - 'a'` và ngược lại.
+
+### Ý tưởng và sơ đồ
+
+Lần theo `s = "abc"`, `shifts = [3, 5, 9]`, đi từ phải sang trái:
+
+```mermaid
+flowchart RL
+    C["i = 2: total = 9<br/>c + 9 = l"] --> B["i = 1: total = 9 + 5 = 14<br/>b + 14 = p"]
+    B --> A["i = 0: total = 14 + 3 = 17<br/>a + 17 = r"]
+    A --> R(["'rpl'"])
+```
+
+Vì sao tổng hậu tố đúng: mỗi lần dịch phủ một tiền tố.
+
+```mermaid
+flowchart TD
+    S0["shifts[0] = 3 phủ chữ 0"] --> X0["chữ 0 nhận 3 + 5 + 9"]
+    S1["shifts[1] = 5 phủ chữ 0..1"] --> X0
+    S1 --> X1["chữ 1 nhận 5 + 9"]
+    S2["shifts[2] = 9 phủ chữ 0..2"] --> X0
+    S2 --> X1
+    S2 --> X2["chữ 2 nhận 9"]
+```
+
+### Các bước giải
+
+1. `total = 0`; duyệt `i` từ `n - 1` về 0.
+2. `total = (total + shifts[i]) mod 26`.
+3. Chữ mới tại `i` là `(s[i] - 'a' + total) mod 26 + 'a'`.
+4. Ghép các chữ lại thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(n) cho chuỗi kết quả (O(1) phụ trợ).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đảo chiều đóng góp"**: thay vì phát mỗi thao tác tới nhiều phần tử, hãy để mỗi phần tử gom tổng các thao tác chạm tới nó.
+- Thao tác trên **tiền tố** → tổng **hậu tố**; thao tác trên **đoạn bất kỳ** → mảng hiệu (difference array).
+- Bẫy tràn số: trong C#/Java, cộng dồn 10⁵ số cỡ 10⁹ sẽ tràn `int`; lấy mod ngay khi cộng.
+
+### Bài nâng cao gợi ý
+
+- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mỗi lần dịch phủ một đoạn bất kỳ và có thể dịch lùi, cần mảng hiệu.
+- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): cộng giá trị lên nhiều đoạn, cùng kỹ thuật mảng hiệu.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): kết hợp tích tiền tố và tích hậu tố.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p0850"></a>850. Rectangle Area II
+
+**Độ khó:** Khó · **Tag:** Array, Segment Tree, Sweep Line, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/rectangle-area-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0850-rectangle-area-ii/)
+
+### Bài toán hỏi gì
+
+Cho tối đa 200 hình chữ nhật song song với trục, tọa độ tới 10⁹, có thể chồng lên nhau. Tính diện tích phần hợp của chúng (mỗi điểm bị phủ chỉ tính một lần), lấy phần dư khi chia cho 10⁹ + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** tô từng ô vuông đơn vị: tọa độ tới 10⁹ nên không thể.
+- **Ngây thơ 2:** bao hàm - loại trừ (cộng từng hình, trừ giao từng cặp, cộng giao từng bộ ba...): có 2ⁿ số hạng, không khả thi với n = 200.
+- **Quan sát then chốt 1 (nén tọa độ):** chỉ có tối đa 400 giá trị x và 400 giá trị y "quan trọng" (các cạnh). Giữa hai giá trị liên tiếp, không có gì thay đổi. Vậy mặt phẳng được chia thành lưới tối đa 400 × 400 ô không đều, mỗi ô hoặc bị phủ hoàn toàn hoặc không.
+- **Quan sát then chốt 2 (đường quét):** cho một đường thẳng đứng quét từ trái sang phải. Giữa hai sự kiện x liên tiếp (cạnh trái hoặc cạnh phải của hình nào đó), tập hình cắt đường quét không đổi, nên phần bị phủ là một **dải** rộng `dx` và cao bằng **tổng độ dài bị phủ trên đường quét**. Diện tích hợp = tổng `độ dài phủ × dx` qua các dải.
+- **Duy trì độ dài phủ:** các giá trị y chia đường quét thành các đoạn sơ cấp; với mỗi đoạn giữ `cover[i]` = số hình đang mở phủ nó. Cạnh trái cộng 1, cạnh phải trừ 1. Độ dài phủ = tổng độ dài các đoạn có `cover > 0`. Với n = 200, cập nhật và cộng lại O(n) mỗi sự kiện là đủ nhanh; cây phân đoạn sẽ đưa xuống O(log n).
+- **Bẫy tràn số:** độ dài phủ và `dx` đều có thể tới 10⁹, tích tới 10¹⁸. C# `long` chứa được (tối đa ~9,2 · 10¹⁸) nhưng số thực của JavaScript chỉ chính xác tới 2⁵³ ≈ 9 · 10¹⁵, nên JS/TS phải nhân bằng `BigInt`. Lấy mod sau mỗi lần cộng.
+
+### Kiến thức cần có trước
+
+- Nén tọa độ: sắp xếp giá trị phân biệt, ánh xạ giá trị sang chỉ số.
+- Kỹ thuật đường quét với sự kiện mở/đóng, như trong [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218).
+- Số học modulo và giới hạn của kiểu số (int32, int64, double).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ba hình `[0,0,2,2]`, `[1,0,2,3]`, `[1,0,3,1]`. Sự kiện x: 0, 1, 2, 3. Các giá trị y: 0, 1, 2, 3.
+
+```mermaid
+flowchart LR
+    A["x = 0: mở hình 1<br/>phủ y 0..2, dài 2"] -- "dải x 0..1<br/>2 × 1 = 2" --> B["x = 1: mở hình 2, 3<br/>phủ y 0..3, dài 3"]
+    B -- "dải x 1..2<br/>3 × 1 = 3" --> C["x = 2: đóng hình 1, 2<br/>còn hình 3: y 0..1, dài 1"]
+    C -- "dải x 2..3<br/>1 × 1 = 1" --> D["x = 3: đóng hình 3"]
+    D --> R(["Tổng 2 + 3 + 1 = 6"])
+```
+
+Xử lý một sự kiện:
+
+```mermaid
+flowchart TD
+    E["Sự kiện (x, delta, y1, y2)"] --> ADD["area += covered × (x - prevX)<br/>(nhân 64 bit / BigInt, rồi mod)"]
+    ADD --> UP["prevX = x<br/>cover[i] += delta với mọi đoạn trong [y1, y2)"]
+    UP --> RE["covered = tổng độ dài đoạn có cover > 0"]
+    RE --> N["Sự kiện tiếp theo"]
+```
+
+Chú ý thứ tự: **cộng diện tích trước, cập nhật sau**, vì dải bên trái `x` thuộc về trạng thái cũ.
+
+### Các bước giải
+
+1. Gom và sắp xếp các giá trị y phân biệt; lập bảng giá trị → chỉ số.
+2. Mỗi hình tạo hai sự kiện `(x1, +1, y1, y2)` và `(x2, -1, y1, y2)`; sắp xếp theo x.
+3. Duyệt sự kiện: cộng `covered × (x - prevX)` vào đáp án (mod 10⁹ + 7), đặt `prevX = x`.
+4. Cộng `delta` vào `cover[i]` cho các đoạn từ chỉ số của `y1` tới trước chỉ số của `y2`; tính lại `covered`.
+5. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): 2n sự kiện, mỗi sự kiện cập nhật và cộng lại O(n) đoạn. Dùng cây phân đoạn thì còn O(n log n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- **Nén tọa độ + đường quét** là bộ đôi chuẩn cho bài hình học trên trục song song với tọa độ lớn.
+- Bài hai chiều thường quy về một chuỗi bài **một chiều** trên đường quét (ở đây: độ dài hợp các đoạn).
+- Luôn ước lượng độ lớn trung gian: 10⁹ × 10⁹ vượt độ chính xác của `double`. Trong JS dùng `BigInt` hoặc tách phép nhân.
+- Muốn nhanh hơn: cây phân đoạn lưu "số lần phủ" và "độ dài phủ" của mỗi nút, không cần đẩy lười.
+
+### Bài nâng cao gợi ý
+
+- [223. Rectangle Area](05-toan-va-bit.md#p0223): chỉ hai hình chữ nhật, tính bằng công thức giao.
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): đường quét với sự kiện mở/đóng và đống ưu tiên.
+- [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391): kiểm tra các hình có ghép khít thành một hình lớn không.
+- [732. My Calendar III](#p0732): đường quét một chiều đếm độ chồng lấn lớn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Segment Tree, Sweep Line)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Ordered Set, Segment Tree)
+- [699. Falling Squares](#p0699) (Array, Ordered Set, Segment Tree)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Ordered Set, Segment Tree)

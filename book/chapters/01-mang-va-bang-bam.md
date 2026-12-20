@@ -87,6 +87,17 @@ flowchart TD
 | 781 | [Rabbits in Forest](#p0781) | Trung bình | Greedy grouping by answer value |
 | 791 | [Custom Sort String](#p0791) | Trung bình | Counting sort over a custom alphabet |
 | 792 | [Number of Matching Subsequences](#p0792) | Trung bình | One scan of s with words waiting in buckets by their next letter |
+| 804 | [Unique Morse Code Words](#p0804) | Dễ | Hash set of encoded strings |
+| 811 | [Subdomain Visit Count](#p0811) | Trung bình | Hash map counting over domain suffixes |
+| 819 | [Most Common Word](#p0819) | Dễ | Normalize, split on non-letters, count with a hash map |
+| 822 | [Card Flipping Game](#p0822) | Trung bình | Hash set of numbers on both sides of a card; smallest other number |
+| 840 | [Magic Squares In Grid](#p0840) | Trung bình | Check every 3x3 window, filtering on the centre 5 |
+| 849 | [Maximize Distance to Closest Person](#p0849) | Trung bình | One pass over gaps between occupied seats, with the two walls as special cases |
+| 859 | [Buddy Strings](#p0859) | Dễ | Count mismatched positions; equal strings need a repeated letter |
+| 884 | [Uncommon Words from Two Sentences](#p0884) | Dễ | Word counting across both sentences |
+| 888 | [Fair Candy Swap](#p0888) | Dễ | Fixed difference y - x from the sums, then a hash-set lookup |
+| 890 | [Find and Replace Pattern](#p0890) | Trung bình | Two hash maps to check a letter bijection |
+| 893 | [Groups of Special-Equivalent Strings](#p0893) | Trung bình | Canonical key: sorted even-index letters plus sorted odd-index letters |
 
 ---
 
@@ -484,10 +495,10 @@ Nếu đi hết 81 ô mà không phát hiện trùng, bảng hợp lệ.
 
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
 - [73. Set Matrix Zeroes](#p0073) (Array, Hash Table, Matrix)
+- [840. Magic Squares In Grid](#p0840) (Array, Hash Table, Matrix)
 - [1. Two Sum](#p0001) (Array, Hash Table)
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
-- [49. Group Anagrams](#p0049) (Array, Hash Table)
 
 ---
 
@@ -657,7 +668,7 @@ Từ rỗng không cần xử lý riêng: mọi chuỗi rỗng có khóa `""` v�
 - [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String)
 - [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Sorting, String)
 - [792. Number of Matching Subsequences](#p0792) (Array, Hash Table, Sorting, String)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [833. Find And Replace in String](04-xu-ly-chuoi.md#p0833) (Array, Hash Table, Sorting, String)
 
 ---
 
@@ -814,10 +825,10 @@ flowchart TD
 
 - [36. Valid Sudoku](#p0036) (Array, Hash Table, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+- [840. Magic Squares In Grid](#p0840) (Array, Hash Table, Matrix)
 - [1. Two Sum](#p0001) (Array, Hash Table)
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
-- [49. Group Anagrams](#p0049) (Array, Hash Table)
 
 ---
 
@@ -900,11 +911,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Union-Find)
+- [839. Similar String Groups](14-do-thi-bfs-dfs.md#p0839) (Array, Hash Table, Union-Find)
 - [1. Two Sum](#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
-- [49. Group Anagrams](#p0049) (Array, Hash Table)
 
 ---
 
@@ -1145,7 +1156,7 @@ Nếu đi hết chuỗi mà không xung đột, trả về true.
 ### Bài nâng cao gợi ý
 
 - [290. Word Pattern](#p0290): cùng ý tưởng song ánh, nhưng giữa ký tự và từ.
-- [890. Find and Replace Pattern](https://leetcode.com/problems/find-and-replace-pattern/): áp dụng kiểm tra đẳng cấu cho nhiều từ với một mẫu.
+- [890. Find and Replace Pattern](#p0890): áp dụng kiểm tra đẳng cấu cho nhiều từ với một mẫu.
 - [49. Group Anagrams](#p0049): nhóm chuỗi theo một khóa chuẩn hóa, cùng tư duy "đưa về dạng chung".
 - [242. Valid Anagram](#p0242): một kiểu so sánh hai chuỗi khác, dựa trên đếm tần suất.
 
@@ -1877,7 +1888,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [205. Isomorphic Strings](#p0205): cùng ý tưởng song ánh, giữa ký tự và ký tự.
-- [890. Find and Replace Pattern](https://leetcode.com/problems/find-and-replace-pattern/): áp dụng kiểm tra song ánh cho cả một danh sách từ.
+- [890. Find and Replace Pattern](#p0890): áp dụng kiểm tra song ánh cho cả một danh sách từ.
 - [49. Group Anagrams](#p0049): gom nhóm theo một "chữ ký" chuẩn hóa, một cách nhìn khác về "cùng cấu trúc".
 
 ### Bài liên quan (cùng tag)
@@ -1973,7 +1984,7 @@ flowchart TD
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 - [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [811. Subdomain Visit Count](#p0811) (Counting, Hash Table, String)
 
 ---
 
@@ -2284,7 +2295,7 @@ flowchart TD
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 - [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [811. Subdomain Visit Count](#p0811) (Counting, Hash Table, String)
 
 ---
 
@@ -2365,7 +2376,7 @@ flowchart TD
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 - [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [811. Subdomain Visit Count](#p0811) (Counting, Hash Table, String)
 
 ---
 
@@ -4405,7 +4416,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [1282. Group the People Given the Group Size They Belong To](https://leetcode.com/problems/group-the-people-given-the-group-size-they-belong-to/): cùng ý gom người theo kích thước nhóm, nhưng phải xuất ra các nhóm cụ thể.
-- [846. Hand of Straights](https://leetcode.com/problems/hand-of-straights/): chia các lá bài thành các nhóm liên tiếp, tham lam kết hợp đếm tần suất.
+- [846. Hand of Straights](11-tham-lam.md#p0846): chia các lá bài thành các nhóm liên tiếp, tham lam kết hợp đếm tần suất.
 - [621. Task Scheduler](11-tham-lam.md#p0621): lập luận đếm theo nhóm và khe trống để tìm giá trị nhỏ nhất.
 
 ### Bài liên quan (cùng tag)
@@ -4578,3 +4589,864 @@ Lưu ý thay phòng `c` bằng phòng **mới** trước khi duyệt: từ như 
 - [692. Top K Frequent Words](#p0692) (Array, Hash Table, Sorting, String, Trie)
 - [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String, Trie)
 - [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting, String)
+
+---
+
+## <a id="p0804"></a>804. Unique Morse Code Words
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/unique-morse-code-words/) · [Lời giải 4 ngôn ngữ](../../easy/0804-unique-morse-code-words/)
+
+### Bài toán hỏi gì
+
+Mỗi chữ cái thường có một mã Morse. Viết mỗi từ thành chuỗi Morse bằng cách nối mã của từng chữ, rồi đếm xem có bao nhiêu chuỗi Morse **khác nhau**.
+
+### Cách nghĩ
+
+- Điều thú vị: hai từ khác nhau vẫn có thể cho **cùng** một chuỗi Morse, vì khi nối các mã lại ta không chèn dấu ngăn cách. Ví dụ `"gin"` và `"zen"` đều thành `--...-.`.
+- Vậy ta không thể đếm số từ khác nhau, mà phải đếm số **bản mã hóa** khác nhau.
+- "Đếm số giá trị khác nhau" là việc của **tập hợp băm**: mã hóa từng từ, cho vào tập, kích thước tập là đáp án.
+- Không cần mẹo gì thêm; bài này luyện thói quen **chuẩn hóa dữ liệu thành một khóa** rồi để bảng băm lo phần so sánh.
+
+### Kiến thức cần có trước
+
+- Bảng tra theo chữ cái: chỉ số `ch - 'a'`.
+- Tập hợp băm (`set`, `Set`, `HashSet`).
+- Ý tưởng "khóa chuẩn hóa" như trong [49. Group Anagrams](#p0049).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart LR
+    W1["gin"] --> C1["--. .. -."] --> K1["--...-."]
+    W2["zen"] --> C2["--.. . -."] --> K1
+    W3["gig"] --> C3["--. .. --."] --> K2["--...--."]
+    W4["msg"] --> C4["-- ... --."] --> K2
+    K1 --> S(["Tập có 2 phần tử"])
+    K2 --> S
+```
+
+Mỗi từ đi qua cùng một "máy mã hóa", và tập hợp tự loại bỏ trùng lặp:
+
+```mermaid
+flowchart TD
+    A["Lấy từ w"] --> B["Nối MORSE[ch] cho mọi ch trong w"]
+    B --> C["Thêm chuỗi vào tập codes"]
+    C --> Q{"Còn từ?"}
+    Q -- "Có" --> A
+    Q -- "Không" --> R(["Trả về số phần tử của codes"])
+```
+
+### Các bước giải
+
+1. Lưu 26 mã Morse trong một mảng theo thứ tự chữ cái.
+2. Với mỗi từ, nối mã của từng chữ thành một chuỗi.
+3. Thêm chuỗi vào tập hợp.
+4. Trả về kích thước tập hợp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), L là tổng số chữ cái (mỗi mã dài tối đa 4 ký hiệu).
+- **Bộ nhớ:** O(L) cho các chuỗi đã mã hóa.
+
+### Sau bài này bạn nên biết
+
+- Mã hóa không có dấu ngăn cách thì **không còn đơn ánh**: hai đầu vào khác nhau có thể trùng đầu ra.
+- Mẫu "biến mỗi phần tử thành một khóa chuẩn, rồi đếm hoặc gom nhóm theo khóa" xuất hiện rất thường xuyên.
+- Trong vòng lặp nối chuỗi dài, dùng `join` hoặc `StringBuilder` thay vì cộng chuỗi lặp lại.
+
+### Bài nâng cao gợi ý
+
+- [49. Group Anagrams](#p0049): gom các từ là hoán vị của nhau bằng khóa chuẩn hóa.
+- [290. Word Pattern](#p0290): kiểm tra ánh xạ một-một giữa chữ và từ.
+- [205. Isomorphic Strings](#p0205): cùng chủ đề ánh xạ ký tự, cần kiểm tra cả hai chiều.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String)
+- [500. Keyboard Row](#p0500) (Array, Hash Table, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, String)
+
+---
+
+## <a id="p0811"></a>811. Subdomain Visit Count
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/subdomain-visit-count/) · [Lời giải 4 ngôn ngữ](../../medium/0811-subdomain-visit-count/)
+
+### Bài toán hỏi gì
+
+Mỗi dòng dữ liệu cho số lượt truy cập và một tên miền như `a.b.c`. Một lượt truy cập vào tên miền cũng được tính cho mọi tên miền cha của nó (`b.c` và `c`). Trả về tổng lượt truy cập của từng tên miền dưới dạng chuỗi `"số tên_miền"`, thứ tự tùy ý.
+
+### Cách nghĩ
+
+- Bài này là **đếm gom nhóm**: cộng dồn số lượt theo khóa là tên miền. Câu hỏi duy nhất là mỗi dòng đóng góp vào **những khóa nào**.
+- Tên miền cha của `discuss.leetcode.com` là `leetcode.com` và `com`: chính là các **hậu tố** của tên miền bắt đầu ngay sau mỗi dấu chấm.
+- Vậy tách tên miền theo dấu `.`, rồi với mỗi vị trí bắt đầu `i`, ghép các phần từ `i` trở đi thành một khóa và cộng số lượt vào bảng băm.
+- Một tên miền có tối đa 3 phần, nên mỗi dòng chỉ sinh tối đa 3 khóa.
+
+### Kiến thức cần có trước
+
+- Tách và ghép chuỗi (`split`, `join`).
+- Bảng băm đếm tần suất (`Counter`, `Map`, `Dictionary`).
+
+### Ý tưởng và sơ đồ
+
+Một dòng sinh ra các khóa như sau:
+
+```mermaid
+flowchart LR
+    L["900 google.mail.com"] --> P["Các phần:<br/>google | mail | com"]
+    P --> K1["google.mail.com += 900"]
+    P --> K2["mail.com += 900"]
+    P --> K3["com += 900"]
+```
+
+Gộp nhiều dòng vào cùng một bảng:
+
+```mermaid
+flowchart TD
+    A["900 google.mail.com"] --> M["Bảng đếm"]
+    B["50 yahoo.com"] --> M
+    C["1 intel.mail.com"] --> M
+    D["5 wiki.org"] --> M
+    M --> R(["com: 951, mail.com: 901, google.mail.com: 900,<br/>yahoo.com: 50, wiki.org: 5, org: 5, intel.mail.com: 1"])
+```
+
+### Các bước giải
+
+1. Với mỗi dòng, tách thành số lượt và tên miền.
+2. Tách tên miền theo `.`; với mỗi chỉ số bắt đầu `i`, ghép các phần từ `i` tới cuối và cộng số lượt vào bảng.
+3. Duyệt bảng, sinh chuỗi `"số tên_miền"` cho mỗi khóa.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài dữ liệu vào), vì mỗi tên miền có tối đa 3 phần.
+- **Bộ nhớ:** O(số tên miền khác nhau).
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "phân cấp" (tên miền, đường dẫn thư mục, gói phần mềm) quy về **liệt kê mọi tiền tố hoặc hậu tố** rồi đếm.
+- Đọc kỹ cấu trúc chuỗi đầu vào: ở đây dấu cách ngăn số và tên miền, dấu chấm ngăn các cấp.
+- Khi đề cho trả về "thứ tự tùy ý", không cần sắp xếp, tiết kiệm O(k log k).
+
+### Bài nâng cao gợi ý
+
+- [609. Find Duplicate File in System](#p0609): phân tích chuỗi đường dẫn rồi gom nhóm bằng bảng băm.
+- [929. Unique Email Addresses](https://leetcode.com/problems/unique-email-addresses/): chuẩn hóa chuỗi theo quy tắc rồi đếm giá trị khác nhau.
+- [692. Top K Frequent Words](#p0692): đếm tần suất rồi chọn k phần tử lớn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table, String)
+- [819. Most Common Word](#p0819) (Array, Counting, Hash Table, String)
+- [49. Group Anagrams](#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p0819"></a>819. Most Common Word
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-common-word/) · [Lời giải 4 ngôn ngữ](../../easy/0819-most-common-word/)
+
+### Bài toán hỏi gì
+
+Cho một đoạn văn có chữ hoa, chữ thường và dấu câu, cùng danh sách từ bị cấm. Trả về từ (viết thường) xuất hiện nhiều nhất mà không bị cấm; đề đảm bảo đáp án duy nhất.
+
+### Cách nghĩ
+
+- Bài gồm hai phần rõ ràng: **chuẩn hoá** văn bản thành danh sách từ sạch, rồi **đếm tần suất**.
+- **Chuẩn hoá:** từ không phân biệt hoa thường, và mọi dấu câu đều là ranh giới giữa các từ. Vậy hạ hết về chữ thường và coi **mọi ký tự không phải chữ cái** là dấu phân cách.
+- **Bẫy thường gặp:** chỉ tách theo dấu cách. Khi đó `"b,b,b"` thành một từ duy nhất thay vì ba lần chữ `b`, và `"ball,"` khác `"ball"`.
+- **Đếm:** bảng băm `từ → số lần`; tập băm cho danh sách cấm để kiểm tra O(1). Có thể giữ luôn từ tốt nhất trong lúc đếm để khỏi duyệt lại bảng.
+
+### Kiến thức cần có trước
+
+- Bảng băm để đếm tần suất, như [242. Valid Anagram](#p0242).
+- Xử lý chuỗi cơ bản: chuyển chữ thường, tách chuỗi, biểu thức chính quy đơn giản.
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý:
+
+```mermaid
+flowchart LR
+    P["Đoạn văn gốc"] --> L["Hạ chữ thường"]
+    L --> S["Tách theo mọi<br/>ký tự không phải chữ"]
+    S --> F["Bỏ chuỗi rỗng<br/>và từ bị cấm"]
+    F --> C["Đếm bằng bảng băm"]
+    C --> M(["Từ có số đếm lớn nhất"])
+```
+
+Với đoạn văn mẫu có từ cấm `hit`: sau khi tách, `ball` xuất hiện 2 lần (`ball,` và `BALL`), `hit` 3 lần nhưng bị cấm, các từ khác 1 lần, nên đáp án là `ball`.
+
+### Các bước giải
+
+1. Đưa danh sách từ cấm vào tập băm.
+2. Hạ đoạn văn về chữ thường, tách theo các dãy ký tự không phải chữ cái, bỏ phần rỗng.
+3. Với mỗi từ không bị cấm, tăng số đếm và cập nhật từ tốt nhất nếu số đếm vượt kỷ lục.
+4. Trả về từ tốt nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(P + B), với P là độ dài đoạn văn và B là tổng độ dài các từ cấm.
+- **Bộ nhớ:** O(P + B) cho các từ, bảng đếm và tập cấm.
+
+### Sau bài này bạn nên biết
+
+- Bài xử lý văn bản hãy **chuẩn hoá trước** (hoa thường, dấu câu) rồi mới đếm; phần lớn lỗi nằm ở bước tách từ.
+- Mẫu **"đếm bằng bảng băm, lọc bằng tập băm"** dùng lại ở rất nhiều bài.
+- Khi tự cài bộ tách từ trong vòng lặp, nhớ xử lý từ cuối cùng (thêm ký tự phân cách "lính canh" ở cuối).
+
+### Bài nâng cao gợi ý
+
+- [692. Top K Frequent Words](#p0692): không chỉ một từ mà k từ, kèm luật phá hoà theo thứ tự từ điển.
+- [347. Top K Frequent Elements](#p0347): đếm tần suất rồi chọn k phần tử, dùng heap hoặc bucket sort.
+- [290. Word Pattern](#p0290): tách từ rồi kiểm tra song ánh bằng hai bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table, String)
+- [811. Subdomain Visit Count](#p0811) (Array, Counting, Hash Table, String)
+- [49. Group Anagrams](#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p0822"></a>822. Card Flipping Game
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/card-flipping-game/) · [Lời giải 4 ngôn ngữ](../../medium/0822-card-flipping-game/)
+
+### Bài toán hỏi gì
+
+Mỗi lá bài có một số ở mặt trước và một số ở mặt sau. Sau khi lật tùy ý các lá, một số được gọi là "tốt" nếu nó nằm ở mặt úp của ít nhất một lá và không nằm ở mặt ngửa của lá nào. Tìm số tốt nhỏ nhất có thể đạt được, hoặc 0 nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách lật, 2ⁿ khả năng. Không khả thi, và cũng không cần: đây là bài **lập luận**, không phải bài tìm kiếm.
+- **Đảo câu hỏi:** thay vì hỏi "số nào tốt được", hãy hỏi "số nào **không bao giờ** tốt được?". Nếu một lá có cùng số `x` ở cả hai mặt, thì dù lật thế nào `x` cũng ngửa lên, nên `x` bị loại vĩnh viễn.
+- **Chứng minh phần còn lại đều được:** lấy số `x` xuất hiện ở đâu đó và không bị loại. Lật mọi lá có chứa `x` sao cho `x` úp xuống. Không lá nào có `x` ở cả hai mặt, nên việc này không bao giờ đẩy `x` lên mặt ngửa; các lá khác không liên quan tới `x`. Vậy `x` tốt.
+- Kết luận: đáp án là số nhỏ nhất trên mọi mặt bài mà không thuộc tập "hai mặt giống nhau". Chỉ cần một tập băm và một lượt quét.
+
+### Kiến thức cần có trước
+
+- Tập băm để loại trừ phần tử, như [217. Contains Duplicate](#p0217).
+- Kỹ năng lập luận "điều kiện cần và đủ": chỉ ra cái gì bị cấm, rồi chứng minh mọi thứ khác đều làm được.
+
+### Ý tưởng và sơ đồ
+
+Với mặt trước `[1, 2, 4, 4, 7]`, mặt sau `[1, 3, 4, 1, 3]`:
+
+```mermaid
+flowchart TD
+    C["Các lá: (1,1) (2,3) (4,4) (4,1) (7,3)"] --> B["Hai mặt giống nhau:<br/>tập cấm = {1, 4}"]
+    C --> A["Mọi số xuất hiện:<br/>{1, 2, 3, 4, 7}"]
+    B --> F["Bỏ số cấm: {2, 3, 7}"]
+    A --> F
+    F --> R(["Nhỏ nhất: 2"])
+```
+
+Vì sao số 2 tốt được: lá `(2, 3)` lật cho 2 úp xuống, không lá nào khác có số 2 ngửa.
+
+```mermaid
+flowchart LR
+    X["Số x không bị cấm"] --> S["Lật mọi lá chứa x<br/>để x úp xuống"]
+    S --> Q{"Lá nào có x<br/>ở cả hai mặt?"}
+    Q -- "Không (vì x không bị cấm)" --> G(["x ngửa ở đâu cũng không có: x tốt"])
+```
+
+### Các bước giải
+
+1. Duyệt các lá, thu tập `both` gồm các số `x` có mặt trước bằng mặt sau.
+2. Duyệt mọi số ở mặt trước và mặt sau, giữ số nhỏ nhất không thuộc `both`.
+3. Trả về số đó, hoặc 0 nếu không có.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho tập băm.
+
+### Sau bài này bạn nên biết
+
+- Bài có đề dài và nhiều thao tác đôi khi rút về một **điều kiện đơn giản**; hãy tìm cái bị cấm tuyệt đối trước.
+- Luôn chứng minh chiều ngược lại ("mọi thứ không bị cấm đều đạt được") để tin rằng điều kiện là đủ.
+- Đọc kỹ định nghĩa: số tốt phải úp trên ít nhất một lá, nên chỉ xét các số thực sự xuất hiện.
+
+### Bài nâng cao gợi ý
+
+- [41. First Missing Positive](#p0041): tìm giá trị nhỏ nhất thỏa điều kiện "không có mặt", cần mẹo đánh dấu tại chỗ.
+- [645. Set Mismatch](#p0645): dùng tập băm hoặc đánh dấu để tìm số bị lặp và số bị thiếu.
+- [1. Two Sum](#p0001): bài khởi đầu của mẫu tập băm làm bộ lọc tra cứu.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [49. Group Anagrams](#p0049) (Array, Hash Table)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p0840"></a>840. Magic Squares In Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/magic-squares-in-grid/) · [Lời giải 4 ngôn ngữ](../../medium/0840-magic-squares-in-grid/)
+
+### Bài toán hỏi gì
+
+Cho một lưới số nguyên. Đếm số ô vuông con 3 × 3 là **ma phương**: chứa mỗi số từ 1 đến 9 đúng một lần, và tổng mỗi hàng, mỗi cột, hai đường chéo đều bằng nhau.
+
+### Cách nghĩ
+
+- Lưới tối đa 10 × 10 nên chỉ có tối đa 64 ô 3 × 3; kiểm tra trực tiếp từng ô là đủ. Thử thách nằm ở việc kiểm tra **đúng và đủ**, không sót điều kiện.
+- **Tổng chung là bao nhiêu?** `1 + 2 + … + 9 = 45`, chia đều cho ba hàng nên mỗi hàng (và mỗi cột, mỗi đường chéo) phải bằng 15.
+- **Câu hỏi then chốt: ô giữa có thể là gì?** Cộng hàng giữa, cột giữa và hai đường chéo: bốn đường này phủ ô giữa **bốn lần** và mỗi ô khác đúng một lần. Vậy `4 · 15 = 45 + 3 · giữa`, suy ra ô giữa bắt buộc là **5**. Đây là bộ lọc rẻ, loại ngay đa số ô.
+- **Bẫy:** tổng các đường bằng 15 chưa đủ. Ô `[[5,5,5],[5,5,5],[5,5,5]]` hay ô có số 0 và 10 vẫn cho tổng 15 ở mọi đường. Phải kiểm tra riêng điều kiện "đủ 1..9, không trùng". Lưới có thể chứa số tới 15 nên kiểm tra miền giá trị trước khi dùng làm chỉ số mảng.
+- Khi giữa là 5, một đường chéo bằng 15 khi và chỉ khi hai góc đối nhau cộng lại bằng 10.
+
+### Kiến thức cần có trước
+
+- Duyệt mọi cửa sổ cố định trên ma trận.
+- Đánh dấu đã gặp bằng mảng boolean, như khi kiểm tra Sudoku ở [36. Valid Sudoku](#p0036).
+- Lập luận đếm đơn giản (tổng các đường).
+
+### Ý tưởng và sơ đồ
+
+Vì sao ô giữa phải là 5:
+
+```mermaid
+flowchart LR
+    A["hàng giữa + cột giữa<br/>+ 2 đường chéo = 4 · 15"] --> B["phủ ô giữa 4 lần<br/>các ô khác 1 lần"]
+    B --> C["60 = 45 + 3 · giữa"]
+    C --> D(["giữa = 5"])
+```
+
+Thứ tự kiểm tra một cửa sổ (rẻ trước, đắt sau):
+
+```mermaid
+flowchart TD
+    S["Cửa sổ 3x3 tại (r, c)"] --> Q1{"Ô giữa = 5?"}
+    Q1 -- "Không" --> N(["Loại"])
+    Q1 -- "Có" --> Q2{"9 số khác nhau<br/>và đều trong 1..9?"}
+    Q2 -- "Không" --> N
+    Q2 -- "Có" --> Q3{"3 hàng, 3 cột = 15<br/>góc đối cộng = 10?"}
+    Q3 -- "Không" --> N
+    Q3 -- "Có" --> Y(["Đếm +1"])
+```
+
+Ví dụ `[[4,3,8,4],[9,5,1,9],[2,7,6,2]]`: cửa sổ bắt đầu ở cột 0 có giữa 5 và qua mọi kiểm tra; cửa sổ ở cột 1 có giữa 1 nên bị loại ngay. Đáp án 1.
+
+### Các bước giải
+
+1. Với mỗi góc trên trái `(r, c)` của cửa sổ 3 × 3:
+2. Loại nếu ô giữa khác 5.
+3. Loại nếu có số ngoài `1..9` hoặc có số lặp lại.
+4. Loại nếu một hàng hay một cột có tổng khác 15, hoặc một cặp góc đối có tổng khác 10.
+5. Đếm các cửa sổ còn lại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(R · C), mỗi cửa sổ tốn hằng số bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Một lập luận toán học nhỏ (ô giữa = 5) có thể trở thành bộ lọc mạnh.
+- Kiểm tra "là hoán vị của 1..9" và "các tổng bằng nhau" là hai điều kiện độc lập; thiếu cái nào cũng sai.
+- Đặt kiểm tra rẻ và hay loại trước để chương trình nhanh hơn.
+- Luôn kiểm tra miền giá trị trước khi dùng một số làm chỉ số mảng.
+
+### Bài nâng cao gợi ý
+
+- [36. Valid Sudoku](#p0036): kiểm tra điều kiện "không trùng" theo hàng, cột và ô con.
+- [1895. Largest Magic Square](https://leetcode.com/problems/largest-magic-square/): ma phương kích thước bất kỳ, cần tổng tiền tố theo hàng, cột và đường chéo.
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2D để tính tổng vùng nhanh.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](#p0036) (Array, Hash Table, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math, Matrix)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table, Matrix)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [268. Missing Number](#p0268) (Array, Hash Table, Math)
+
+---
+
+## <a id="p0849"></a>849. Maximize Distance to Closest Person
+
+**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-distance-to-closest-person/) · [Lời giải 4 ngôn ngữ](../../medium/0849-maximize-distance-to-closest-person/)
+
+### Bài toán hỏi gì
+
+Một dãy ghế, mỗi ghế có người (1) hoặc trống (0), có ít nhất một ghế mỗi loại. Chọn một ghế trống sao cho khoảng cách tới người ngồi gần nhất là **lớn nhất**, và trả về khoảng cách đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ghế trống, tìm người gần nhất bằng cách quét sang hai bên: O(n²). Cải tiến: tính trước khoảng cách tới người gần nhất bên trái và bên phải (hai mảng, hai lượt quét), rồi lấy min của hai: O(n) thời gian, O(n) bộ nhớ.
+- **Quan sát then chốt:** ghế trống tạo thành các **dãy trống liên tiếp**, và ghế tốt nhất trong mỗi dãy là hiển nhiên. Chỉ có ba loại dãy:
+  - Dãy **giữa** hai người tại `p` và `q`: ngồi chính giữa, khoảng cách `(q - p) / 2` (làm tròn xuống).
+  - Dãy **sát tường trái** trước người đầu tiên tại `q`: ngồi ghế 0, khoảng cách `q`.
+  - Dãy **sát tường phải** sau người cuối cùng tại `p`: ngồi ghế cuối, khoảng cách `n - 1 - p`.
+- Khác biệt giữa dãy giữa và dãy sát tường là điểm hay bị sai: ở tường chỉ có **một** người láng giềng, nên ta ngồi sát tường chứ không ngồi giữa.
+- Vì mỗi loại chỉ cần vị trí người ngồi trước đó, một lượt duyệt với biến `prev` là đủ, bộ nhớ O(1).
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và nhớ "phần tử đặc biệt gần nhất trước đó".
+- Phép chia nguyên và làm tròn xuống.
+
+### Ý tưởng và sơ đồ
+
+Với `seats = [1, 0, 0, 0, 1, 0, 1]`:
+
+```mermaid
+flowchart LR
+    P0(["người tại 0"]) --> G1["dãy trống 1..3<br/>ngồi 2, khoảng cách (4-0)/2 = 2"]
+    G1 --> P4(["người tại 4"])
+    P4 --> G2["dãy trống 5<br/>khoảng cách (6-4)/2 = 1"]
+    G2 --> P6(["người tại 6"])
+    P6 --> W["tường phải: n-1-6 = 0"]
+```
+
+Kết quả là 2. Ba loại ứng viên:
+
+```mermaid
+flowchart TD
+    X["Gặp người tại i"] --> Q{"prev == -1?<br/>(người đầu tiên)"}
+    Q -- "Có" --> L["Ứng viên tường trái: i"]
+    Q -- "Không" --> M["Ứng viên giữa: (i - prev) / 2"]
+    L --> U["prev = i"]
+    M --> U
+    U --> E["Sau vòng lặp:<br/>ứng viên tường phải n - 1 - prev"]
+```
+
+### Các bước giải
+
+1. `prev = -1`, `best = 0`.
+2. Với mỗi ghế có người `i`: nếu `prev == -1` thì `best = i`; ngược lại `best = max(best, (i - prev) / 2)`. Đặt `prev = i`.
+3. Trả về `max(best, n - 1 - prev)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài "khoảng cách tới phần tử gần nhất" thường giải bằng **hai lượt quét** (trái sang, phải sang) hoặc bằng cách **xét từng khoảng trống** giữa các phần tử đặc biệt.
+- Luôn kiểm tra riêng **hai đầu biên**: chúng chỉ có một láng giềng nên công thức khác với khoảng giữa.
+- Bài này là bản tĩnh của [855. Exam Room](15-thiet-ke-cau-truc-du-lieu.md#p0855), nơi người đến và đi liên tục.
+
+### Bài nâng cao gợi ý
+
+- [855. Exam Room](15-thiet-ke-cau-truc-du-lieu.md#p0855): cùng quy tắc chọn ghế, nhưng phải trả lời nhiều lần khi người vào ra.
+- [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821): khoảng cách tới ký tự gần nhất, mẫu hai lượt quét.
+- [1437. Check If All 1's Are at Least Length K Places Away](https://leetcode.com/problems/check-if-all-1-s-are-at-least-length-k-places-away/): cũng chỉ cần nhớ vị trí số 1 trước đó.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p0859"></a>859. Buddy Strings
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/buddy-strings/) · [Lời giải 4 ngôn ngữ](../../easy/0859-buddy-strings/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi `s` và `goal`. Hỏi có thể hoán đổi đúng một cặp ký tự ở hai vị trí khác nhau trong `s` để thu được `goal` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(i, j)`, đổi chỗ rồi so sánh với `goal`: O(n²) cặp, mỗi lần so sánh O(n), tổng O(n³).
+- **Câu hỏi then chốt:** một lần hoán đổi chạm vào **đúng hai vị trí**. Vậy các vị trí mà `s` và `goal` khác nhau phải nằm gọn trong hai vị trí đó. Chỉ cần so sánh từng vị trí một lần.
+- Có ba trường hợp tách bạch:
+  - Độ dài khác nhau: không bao giờ được.
+  - Hai chuỗi **đã bằng nhau**: vẫn bắt buộc phải đổi một lần, nên chỉ được khi đổi hai ký tự **giống nhau**, tức `s` có một chữ cái lặp lại. Đây là bẫy chính của bài.
+  - Ngược lại: phải có **đúng hai** vị trí lệch `i`, `j` và chúng phải "chéo nhau": `s[i] == goal[j]` và `s[j] == goal[i]`.
+
+### Kiến thức cần có trước
+
+- Duyệt và so sánh chuỗi theo chỉ số.
+- Tập hợp (set) để kiểm tra có phần tử lặp: [217. Contains Duplicate](#p0217).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A{"Cùng độ dài?"} -- "Không" --> F1(["false"])
+    A -- "Có" --> B{"s == goal?"}
+    B -- "Có" --> C{"s có chữ cái lặp?"}
+    C -- "Có" --> T1(["true: đổi hai chữ giống nhau"])
+    C -- "Không" --> F2(["false"])
+    B -- "Không" --> D["Ghi các vị trí lệch"]
+    D --> E{"Đúng 2 vị trí i, j<br/>và chéo nhau?"}
+    E -- "Có" --> T2(["true"])
+    E -- "Không" --> F3(["false"])
+```
+
+Ví dụ `s = "abcd"`, `goal = "badc"`: có bốn vị trí lệch, vượt quá hai nên dừng ngay với `false` (cần hai lần đổi chứ không phải một).
+
+### Các bước giải
+
+1. Nếu độ dài khác nhau, trả về `false`.
+2. Nếu `s == goal`, trả về `true` khi và chỉ khi `s` có chữ cái xuất hiện ít nhất hai lần.
+3. Duyệt song song, ghi lại các chỉ số lệch (dừng sớm khi vượt quá hai).
+4. Trả về `true` chỉ khi có đúng hai chỉ số và chúng chéo nhau.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1) ngoài tập chữ cái (tối đa 26 chữ).
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác chỉ thay đổi một số **ít** vị trí, hãy đếm chỗ khác biệt thay vì thử mọi thao tác.
+- Luôn kiểm tra trường hợp "đã bằng nhau nhưng vẫn bắt buộc thao tác": đề hỏi đổi **đúng một** lần, không phải "nhiều nhất một".
+- Dừng sớm khi số chỗ lệch vượt ngưỡng giúp tiết kiệm trên chuỗi dài.
+
+### Bài nâng cao gợi ý
+
+- [1790. Check if One String Swap Can Make Strings Equal](https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/): biến thể cho phép không đổi lần nào.
+- [242. Valid Anagram](#p0242): so sánh hai chuỗi theo tần số chữ cái thay vì theo vị trí.
+- [839. Similar String Groups](14-do-thi-bfs-dfs.md#p0839): dùng đúng phép kiểm tra "khác nhau ở hai vị trí" làm cạnh của đồ thị, rồi đếm thành phần liên thông.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](#p0012) (Hash Table, String)
+- [13. Roman to Integer](#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [49. Group Anagrams](#p0049) (Hash Table, String)
+
+---
+
+## <a id="p0884"></a>884. Uncommon Words from Two Sentences
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/uncommon-words-from-two-sentences/) · [Lời giải 4 ngôn ngữ](../../easy/0884-uncommon-words-from-two-sentences/)
+
+### Bài toán hỏi gì
+
+Cho hai câu, mỗi câu là các từ cách nhau bởi dấu cách. Một từ là "không chung" nếu nó xuất hiện đúng một lần ở một câu và không xuất hiện ở câu kia. Liệt kê mọi từ như vậy, theo thứ tự tùy ý.
+
+### Cách nghĩ
+
+- **Cách hiển nhiên:** đếm từ riêng cho mỗi câu bằng hai bảng băm, rồi kiểm tra từng từ: "đếm ở câu này bằng 1 và đếm ở câu kia bằng 0". Đúng, nhưng có thể gọn hơn.
+- **Quan sát then chốt:** điều kiện "đúng một lần ở câu này và không có ở câu kia" tương đương với "**tổng số lần xuất hiện ở cả hai câu bằng 1**". Thật vậy:
+  - xuất hiện một lần ở mỗi câu → tổng 2, bị loại;
+  - xuất hiện hai lần trong cùng một câu → tổng 2, bị loại;
+  - chỉ một lần ở đúng một câu → tổng 1, được chọn.
+- Vậy chỉ cần **ghép hai câu lại** và đếm trong một bảng băm duy nhất.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi theo dấu cách.
+- Đếm tần suất bằng bảng băm (`Counter`, `Map`, `Dictionary`), như [387. First Unique Character in a String](#p0387).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s1 = "this apple is sweet"`, `s2 = "this apple is sour"`:
+
+```mermaid
+flowchart LR
+    A["Ghép: this apple is sweet<br/>this apple is sour"] --> B["Đếm:<br/>this 2, apple 2, is 2<br/>sweet 1, sour 1"]
+    B --> C(["Giữ từ có số đếm 1:<br/>sweet, sour"])
+```
+
+Quy trình tổng quát:
+
+```mermaid
+flowchart TD
+    S["Tách s1 và s2 thành các từ"] --> C["Đếm mọi từ trong một bảng băm"]
+    C --> Q{"Số đếm của từ = 1?"}
+    Q -- "Có" --> K["Đưa vào kết quả"]
+    Q -- "Không" --> X["Bỏ qua"]
+```
+
+### Các bước giải
+
+1. Tách cả hai câu thành danh sách từ.
+2. Đếm số lần xuất hiện của mỗi từ trên cả hai danh sách trong cùng một bảng băm.
+3. Trả về các từ có số đếm bằng 1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), L là tổng độ dài hai câu.
+- **Bộ nhớ:** O(L) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Trước khi code nhiều điều kiện, hãy thử **viết lại điều kiện** cho gọn; ở đây hai điều kiện trên hai tập gộp thành một điều kiện trên hợp của chúng.
+- Đếm tần suất bằng bảng băm là công cụ nền của rất nhiều bài chuỗi.
+- Khi đề cho phép "thứ tự tùy ý", đừng tốn công sắp xếp kết quả.
+
+### Bài nâng cao gợi ý
+
+- [2085. Count Common Words With One Occurrence](https://leetcode.com/problems/count-common-words-with-one-occurrence/): biến thể ngược lại, đếm từ xuất hiện đúng một lần ở **mỗi** mảng.
+- [387. First Unique Character in a String](#p0387): đếm tần suất rồi tìm phần tử xuất hiện đúng một lần.
+- [819. Most Common Word](#p0819): đếm từ trong đoạn văn, có thêm bước làm sạch chuỗi và loại từ cấm.
+- [49. Group Anagrams](#p0049): nhóm các từ bằng bảng băm với khóa được chuẩn hóa.
+
+### Bài liên quan (cùng tag)
+
+- [299. Bulls and Cows](#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
+- [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
+
+---
+
+## <a id="p0888"></a>888. Fair Candy Swap
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/fair-candy-swap/) · [Lời giải 4 ngôn ngữ](../../easy/0888-fair-candy-swap/)
+
+### Bài toán hỏi gì
+
+Hai bạn mỗi người có vài hộp kẹo (cho dưới dạng số kẹo trong từng hộp), tổng số kẹo của hai người khác nhau. Mỗi người đưa cho người kia **đúng một hộp** sao cho sau khi đổi, tổng của hai người bằng nhau. Trả về kích thước hai hộp được đổi; nếu có nhiều đáp án, trả về đáp án nào cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp hộp `(x, y)`, mỗi cặp kiểm tra tổng mới. O(a · b), với 10^4 hộp mỗi bên là 10^8 phép thử.
+- **Câu hỏi then chốt:** điều kiện "tổng bằng nhau sau khi đổi" thực sự đòi hỏi gì ở `x` và `y`?
+  - Alice: `sumA - x + y`; Bob: `sumB - y + x`.
+  - Cho bằng nhau: `y - x = (sumB - sumA) / 2`. Gọi số này là `delta`.
+- Hóa ra điều kiện chỉ phụ thuộc vào **hiệu** `y - x`, một hằng số! Bài toán biến thành: tìm `x` của Alice sao cho `x + delta` có trong túi của Bob.
+- Đây chính là mẫu **"phần bù"** của Two Sum ([1. Two Sum](#p0001)): với mỗi `x`, giá trị cần tìm đã xác định, tra bằng tập băm trong O(1).
+
+### Kiến thức cần có trước
+
+- Biến đổi đại số đơn giản để rút điều kiện.
+- Tập băm (`set`, `Set`, `HashSet`) và mẫu phần bù trong [1. Two Sum](#p0001).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ Alice `[1, 2, 5]` (tổng 8), Bob `[2, 4]` (tổng 6): `delta = (6 - 8) / 2 = -1`, tức là Bob đưa hộp nhỏ hơn hộp nhận 1 kẹo.
+
+```mermaid
+flowchart TD
+    S["delta = (sumB - sumA) / 2 = -1<br/>bob = {2, 4}"] --> A["x = 1: cần 0, không có"]
+    A --> B["x = 2: cần 1, không có"]
+    B --> C["x = 5: cần 4, có"]
+    C --> R(["Trả về [5, 4]"])
+```
+
+Kiểm tra lại: Alice còn `8 - 5 + 4 = 7`, Bob còn `6 - 4 + 5 = 7`.
+
+```mermaid
+flowchart LR
+    X["Mỗi x của Alice"] --> Q{"x + delta có trong tập của Bob?"}
+    Q -- "Có" --> OK(["[x, x + delta]"])
+    Q -- "Không" --> NX["x tiếp theo"]
+```
+
+### Các bước giải
+
+1. Tính `delta = (tổng của Bob - tổng của Alice) / 2` (đề đảm bảo có đáp án nên hiệu này chẵn).
+2. Bỏ các kích thước hộp của Bob vào một tập băm.
+3. Duyệt từng `x` của Alice; nếu `x + delta` có trong tập, trả về `[x, x + delta]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(a + b): tính tổng, dựng tập và một lượt duyệt.
+- **Bộ nhớ:** O(b) cho tập băm.
+
+### Sau bài này bạn nên biết
+
+- Trước khi tìm kiếm, hãy **viết điều kiện thành phương trình**: nhiều bài "chọn một cặp" rút gọn về "hiệu cố định" hoặc "tổng cố định".
+- Khi điều kiện cố định một phía theo phía kia, dùng tập băm (hoặc sắp xếp + hai con trỏ / tìm kiếm nhị phân nếu muốn O(1) bộ nhớ thêm).
+- Bài có nhiều đáp án hợp lệ: đừng cố tìm "đáp án đẹp nhất" khi đề không yêu cầu.
+
+### Bài nâng cao gợi ý
+
+- [1. Two Sum](#p0001): gốc của mẫu phần bù với bảng băm.
+- [349. Intersection of Two Arrays](#p0349): luyện tra cứu chéo giữa hai mảng bằng tập băm.
+- [1013. Partition Array Into Three Parts With Equal Sum](https://leetcode.com/problems/partition-array-into-three-parts-with-equal-sum/): lại là bài rút điều kiện từ tổng trước khi duyệt.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](#p0268) (Array, Binary Search, Hash Table, Sorting)
+- [349. Intersection of Two Arrays](#p0349) (Array, Binary Search, Hash Table, Sorting)
+- [350. Intersection of Two Arrays II](#p0350) (Array, Binary Search, Hash Table, Sorting)
+- [532. K-diff Pairs in an Array](#p0532) (Array, Binary Search, Hash Table, Sorting)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Hash Table, Sorting)
+- [792. Number of Matching Subsequences](#p0792) (Array, Binary Search, Hash Table, Sorting)
+
+---
+
+## <a id="p0890"></a>890. Find and Replace Pattern
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-and-replace-pattern/) · [Lời giải 4 ngôn ngữ](../../medium/0890-find-and-replace-pattern/)
+
+### Bài toán hỏi gì
+
+Cho danh sách từ và một mẫu. Giữ lại những từ có cùng "hình dạng" với mẫu: tồn tại một cách đổi tên chữ cái **một-đối-một** biến mẫu thành từ đó. Thứ tự kết quả không quan trọng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đổi tên chữ cái (hoán vị của 26 chữ) rồi so sánh. Không khả thi.
+- **Quan sát:** ta không cần đoán cách đổi tên, vì nó **bị ép** theo từng vị trí: chữ thứ `i` của mẫu phải biến thành chữ thứ `i` của từ. Chỉ cần kiểm tra những ép buộc này có mâu thuẫn hay không.
+- **Hai loại mâu thuẫn:**
+  - một chữ của mẫu gặp hai chữ khác nhau trong từ (ví dụ mẫu `abb`, từ `abc`: `b` gặp cả `b` lẫn `c`);
+  - hai chữ khác nhau của mẫu gặp cùng một chữ của từ (mẫu `abc`, từ `ccc`).
+- Loại thứ hai rất hay bị quên. Một bảng băm chỉ chặn được loại thứ nhất, nên cần **hai bảng băm** (hai chiều), tức là kiểm tra một **song ánh**.
+
+### Kiến thức cần có trước
+
+- Bảng băm và thao tác "chèn nếu chưa có".
+- Khái niệm ánh xạ đơn ánh / song ánh.
+- Bài cùng mẫu: [205. Isomorphic Strings](#p0205).
+
+### Ý tưởng và sơ đồ
+
+Mẫu `abb` với hai từ `mee` và `ccc`:
+
+```mermaid
+flowchart LR
+    subgraph W1["Từ 'mee'"]
+        A1["m ↔ a"] --> A2["e ↔ b"] --> A3["e ↔ b: khớp"] --> R1(["Giữ"])
+    end
+    subgraph W2["Từ 'ccc'"]
+        B1["c ↔ a"] --> B2["c ↔ b?<br/>c đã ứng với a"] --> R2(["Loại"])
+    end
+```
+
+Quy trình kiểm tra tại mỗi vị trí:
+
+```mermaid
+flowchart TD
+    P["Cặp (chữ của từ w, chữ của mẫu p)"] --> Q1{"fwd[w] đã có và khác p?"}
+    Q1 -- "Có" --> F(["Không khớp"])
+    Q1 -- "Không" --> Q2{"back[p] đã có và khác w?"}
+    Q2 -- "Có" --> F
+    Q2 -- "Không" --> S["Ghi fwd[w] = p, back[p] = w<br/>sang vị trí kế"]
+```
+
+### Các bước giải
+
+1. Với mỗi từ (cùng độ dài với mẫu), tạo hai bảng `fwd` (chữ của từ → chữ của mẫu) và `back` (chiều ngược lại).
+2. Duyệt từng vị trí; nếu một bảng đã lưu đối tác khác với cặp hiện tại thì loại từ.
+3. Ghi nhận cặp mới; đi hết từ mà không mâu thuẫn thì giữ từ.
+4. Trả về danh sách từ được giữ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ).
+- **Bộ nhớ:** O(1) cho mỗi từ (tối đa 26 mục mỗi bảng), cộng kết quả.
+
+### Sau bài này bạn nên biết
+
+- "Cùng hình dạng" = tồn tại **song ánh**; kiểm tra bằng hai bảng băm hoặc bằng cách **chuẩn hóa**: thay mỗi chữ bằng chỉ số lần xuất hiện đầu tiên của nó (`abb` → `0 1 1`), rồi so sánh dạng chuẩn.
+- Cách chuẩn hóa còn cho phép **nhóm** nhiều từ theo hình dạng bằng một bảng băm, giống nhóm anagram trong [49. Group Anagrams](#p0049).
+- Quên chiều ngược là lỗi kinh điển của dạng bài này.
+
+### Bài nâng cao gợi ý
+
+- [205. Isomorphic Strings](#p0205): phiên bản hai chuỗi, cùng kỹ thuật hai chiều.
+- [290. Word Pattern](#p0290): song ánh giữa chữ cái và cả một từ.
+- [49. Group Anagrams](#p0049): nhóm theo khóa chuẩn hóa, ý tưởng mở rộng của dạng chuẩn.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String)
+- [500. Keyboard Row](#p0500) (Array, Hash Table, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, String)
+
+---
+
+## <a id="p0893"></a>893. Groups of Special-Equivalent Strings
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/groups-of-special-equivalent-strings/) · [Lời giải 4 ngôn ngữ](../../medium/0893-groups-of-special-equivalent-strings/)
+
+### Bài toán hỏi gì
+
+Một phép biến đổi được phép hoán đổi hai chữ cái nằm ở hai vị trí **cùng tính chẵn lẻ** (cùng chẵn hoặc cùng lẻ). Hai từ tương đương nếu biến đổi được từ này thành từ kia. Đếm số nhóm tương đương trong một danh sách các từ cùng độ dài.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cặp từ, thử tìm chuỗi phép hoán đổi; hoặc dùng Union-Find với một phép kiểm tra tương đương cho từng cặp. Vẫn cần một cách kiểm tra "tương đương" nhanh, và O(n²) cặp.
+- **Câu hỏi then chốt:** phép hoán đổi **giữ nguyên** điều gì? Một chữ ở vị trí chẵn chỉ có thể đi tới vị trí chẵn khác. Vậy **tập nhiều phần tử (multiset) các chữ ở vị trí chẵn** không đổi, tương tự cho vị trí lẻ. Đây là **bất biến**.
+- **Chiều ngược lại:** hoán đổi tùy ý trong một nhóm vị trí sinh ra **mọi** hoán vị của nhóm đó. Nên hai từ có cùng hai multiset thì chắc chắn biến đổi được sang nhau.
+- Kết luận: tương đương ⇔ cùng (multiset chẵn, multiset lẻ). Biến mỗi từ thành một **khóa chuẩn** rồi đếm số khóa khác nhau, không cần so từng cặp.
+
+### Kiến thức cần có trước
+
+- Nhóm anagram bằng khóa chuẩn: [49. Group Anagrams](#p0049).
+- Tập băm để đếm giá trị phân biệt.
+- Ý niệm "bất biến" của một phép biến đổi.
+
+### Ý tưởng và sơ đồ
+
+Từ `"abcd"`: vị trí chẵn có `a, c`, vị trí lẻ có `b, d`, khóa `"ac|bd"`. Từ `"cdab"`: chẵn `c, a` → `"ac"`, lẻ `d, b` → `"bd"`, cùng khóa.
+
+```mermaid
+flowchart LR
+    W1["abcd"] --> K1["ac | bd"]
+    W2["cdab"] --> K1
+    W3["cbad"] --> K1
+    W4["xyzz"] --> K2["xz | yz"]
+    W5["zzxy"] --> K2
+    W6["zzyx"] --> K3["yz | xz"]
+```
+
+Ba khóa khác nhau `ac|bd`, `xz|yz`, `yz|xz` nên có 3 nhóm. Chú ý `zzxy` và `zzyx` rơi vào hai nhóm khác nhau: tuy cùng bộ chữ nhưng phân bố chẵn/lẻ khác nhau.
+
+```mermaid
+flowchart TD
+    A["Từ w"] --> B["Tách chữ theo chỉ số chẵn / lẻ"]
+    B --> C["Sắp xếp mỗi phần"]
+    C --> D["Khóa = chẵn + '|' + lẻ"]
+    D --> E["Thêm vào tập"]
+    E --> F(["Số nhóm = kích thước tập"])
+```
+
+### Các bước giải
+
+1. Với mỗi từ, gom các chữ ở chỉ số chẵn và ở chỉ số lẻ thành hai danh sách.
+2. Sắp xếp từng danh sách, nối lại với một ký tự phân cách làm khóa.
+3. Thêm khóa vào tập băm.
+4. Trả về kích thước tập.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · L log L) với `n` từ dài `L`; đếm tần suất 26 chữ thay cho sắp xếp sẽ còn O(n · L).
+- **Bộ nhớ:** O(n · L) cho các khóa.
+
+### Sau bài này bạn nên biết
+
+- Bài "đếm lớp tương đương" thường giải bằng **khóa chuẩn**: tìm bất biến đặc trưng đầy đủ cho lớp, rồi băm.
+- Luôn kiểm tra **hai chiều**: bất biến phải được giữ (điều kiện cần) và đủ để biến đổi qua lại (điều kiện đủ).
+- Dấu phân cách trong khóa giúp tránh hai cặp khác nhau ghép thành cùng một chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [49. Group Anagrams](#p0049): nhóm anagram, khóa chuẩn là chuỗi đã sắp xếp.
+- [1657. Determine if Two Strings Are Close](https://leetcode.com/problems/determine-if-two-strings-are-close/): tìm đúng bất biến của hai phép biến đổi khác nhau.
+- [839. Similar String Groups](14-do-thi-bfs-dfs.md#p0839): tương đương **không** có khóa chuẩn đơn giản, phải dùng Union-Find.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
+- [692. Top K Frequent Words](#p0692) (Array, Hash Table, Sorting, String)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Sorting, String)
+- [792. Number of Matching Subsequences](#p0792) (Array, Hash Table, Sorting, String)

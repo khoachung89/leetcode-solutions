@@ -67,6 +67,7 @@ flowchart TD
 | 445 | [Add Two Numbers II](#p0445) | Trung bình | Stacks to add from the least significant digit, prepend result nodes |
 | 707 | [Design Linked List](#p0707) | Trung bình | Singly linked list with a sentinel head and a size counter |
 | 725 | [Split Linked List in Parts](#p0725) | Trung bình | Count the length, then cut into sized parts |
+| 817 | [Linked List Components](#p0817) | Trung bình | Hash set plus counting where a run of wanted nodes ends |
 
 ---
 
@@ -220,7 +221,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [876. Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/): hai con trỏ nhanh/chậm (bước 2 và bước 1) để tìm điểm giữa.
+- [876. Middle of the Linked List](02-hai-con-tro.md#p0876): hai con trỏ nhanh/chậm (bước 2 và bước 1) để tìm điểm giữa.
 - [141. Linked List Cycle](#p0141): con trỏ nhanh/chậm để phát hiện chu trình.
 - [61. Rotate List](#p0061): cũng phải tìm điểm cắt tính từ cuối danh sách.
 - [1721. Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/): cùng lúc cần nút thứ k từ đầu và thứ k từ cuối.
@@ -1168,7 +1169,7 @@ flowchart TD
 
 - [142. Linked List Cycle II](#p0142): không chỉ phát hiện mà còn tìm **điểm vào** của chu trình, dùng thêm một lập luận về khoảng cách.
 - [202. Happy Number](05-toan-va-bit.md#p0202): dãy số sinh bởi một hàm; dùng rùa và thỏ để phát hiện lặp mà không cần tập băm.
-- [876. Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/): cùng cặp con trỏ nhanh-chậm, dùng để tìm điểm giữa.
+- [876. Middle of the Linked List](02-hai-con-tro.md#p0876): cùng cặp con trỏ nhanh-chậm, dùng để tìm điểm giữa.
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): coi mảng như danh sách liên kết ngầm và áp dụng Floyd.
 
 ### Bài liên quan (cùng tag)
@@ -1339,7 +1340,7 @@ Nét đậm là con trỏ mới; vòng lặp dừng khi nửa sau hết nút. N�
 ### Bài nâng cao gợi ý
 
 - [234. Palindrome Linked List](#p0234): cùng bộ "tìm giữa + đảo nửa sau", rồi so sánh hai nửa.
-- [876. Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/): luyện riêng kỹ thuật nhanh/chậm và cách chọn nút giữa khi số nút chẵn.
+- [876. Middle of the Linked List](02-hai-con-tro.md#p0876): luyện riêng kỹ thuật nhanh/chậm và cách chọn nút giữa khi số nút chẵn.
 - [25. Reverse Nodes in k-Group](#p0025): đảo ngược theo từng nhóm k nút, thao tác con trỏ phức tạp hơn.
 - [148. Sort List](#p0148): lại "tìm giữa, xử lý hai nửa, trộn", lần này là sắp xếp trộn.
 
@@ -1511,7 +1512,7 @@ flowchart TD
 
 - [147. Insertion Sort List](#p0147): sắp xếp chèn trên danh sách, để so sánh O(n²) với O(n log n).
 - [23. Merge k Sorted Lists](#p0023): trộn k danh sách đã sắp xếp; có thể làm bằng cách trộn từng cặp giống các lượt ở đây.
-- [876. Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/): tìm điểm giữa bằng con trỏ nhanh-chậm, bước chia của bản từ trên xuống.
+- [876. Middle of the Linked List](02-hai-con-tro.md#p0876): tìm điểm giữa bằng con trỏ nhanh-chậm, bước chia của bản từ trên xuống.
 - [912. Sort an Array](https://leetcode.com/problems/sort-an-array/): viết sắp xếp trộn trên mảng để so sánh chỗ khác biệt về bộ nhớ.
 
 ### Bài liên quan (cùng tag)
@@ -1848,7 +1849,7 @@ Với độ dài lẻ, nút giữa chỉ thuộc nửa đã đảo, nên nửa �
 ### Bài nâng cao gợi ý
 
 - [143. Reorder List](#p0143): tìm giữa, đảo nửa sau rồi xen kẽ hai nửa; đúng ba viên gạch trên.
-- [876. Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/): luyện riêng kỹ thuật chậm/nhanh và quy ước nút giữa khi độ dài chẵn.
+- [876. Middle of the Linked List](02-hai-con-tro.md#p0876): luyện riêng kỹ thuật chậm/nhanh và quy ước nút giữa khi độ dài chẵn.
 - [92. Reverse Linked List II](#p0092): đảo một đoạn con của danh sách, rèn kỹ năng nối lại các đầu mối.
 - [9. Palindrome Number](05-toan-va-bit.md#p0009): cùng câu hỏi đối xứng nhưng trên một số nguyên, gợi ý "đảo nửa sau" tương tự.
 
@@ -2354,3 +2355,82 @@ flowchart TD
 - [23. Merge k Sorted Lists](#p0023) (Linked List)
 - [24. Swap Nodes in Pairs](#p0024) (Linked List)
 - [25. Reverse Nodes in k-Group](#p0025) (Linked List)
+
+---
+
+## <a id="p0817"></a>817. Linked List Components
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-components/) · [Lời giải 4 ngôn ngữ](../../medium/0817-linked-list-components/)
+
+### Bài toán hỏi gì
+
+Một danh sách liên kết chứa các giá trị khác nhau, và ta được cho một tập con các giá trị đó. Đếm số nhóm lớn nhất gồm các giá trị trong tập con nằm **liền nhau** trong danh sách.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng đồ thị nối hai giá trị kề nhau trong danh sách nếu cả hai thuộc tập con, rồi đếm thành phần liên thông bằng DFS hoặc Union-Find. Đúng, nhưng quá nặng cho một cấu trúc chỉ có một chiều.
+- **Quan sát then chốt:** danh sách là một đường thẳng, nên "thành phần liên thông" chỉ là các **đoạn chạy liên tiếp** các nút được chọn. Đếm số đoạn chạy thì không cần dựng gì cả: mỗi đoạn có đúng **một điểm kết thúc**, là nút được chọn mà nút kế tiếp không được chọn (hoặc không tồn tại).
+- Cách khác tương đương là đếm **điểm bắt đầu**; đếm điểm kết thúc tiện hơn vì khi đứng ở một nút ta nhìn được nút sau, còn nút trước thì không.
+- Để hỏi "giá trị này có được chọn không" trong O(1), đưa tập con vào **bảng băm**.
+
+### Kiến thức cần có trước
+
+- Duyệt danh sách liên kết, như trong [83. Remove Duplicates from Sorted List](#p0083).
+- Tập băm (`set`, `Set`, `HashSet`) cho truy vấn thành viên O(1).
+- Khái niệm thành phần liên thông, ví dụ [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200).
+
+### Ý tưởng và sơ đồ
+
+Danh sách `0 → 1 → 2 → 3 → 4`, tập con `{0, 1, 3, 4}`. Nhãn ghi rõ nút nào được chọn và điểm kết thúc nào được đếm:
+
+```mermaid
+flowchart LR
+    N0["0: chọn"] --> N1["1: chọn<br/>sau là 2 (không chọn)<br/>kết thúc, đếm 1"]
+    N1 --> N2["2: không chọn"]
+    N2 --> N3["3: chọn"]
+    N3 --> N4["4: chọn<br/>sau là null<br/>kết thúc, đếm 2"]
+```
+
+Quy tắc đếm tại mỗi nút:
+
+```mermaid
+flowchart TD
+    V["Nút hiện tại"] --> Q1{"val trong tập?"}
+    Q1 -- "Không" --> S["Bỏ qua"]
+    Q1 -- "Có" --> Q2{"next null hoặc<br/>next.val không trong tập?"}
+    Q2 -- "Có" --> C(["count += 1"])
+    Q2 -- "Không" --> S
+```
+
+### Các bước giải
+
+1. Đưa các giá trị của tập con vào tập băm `wanted`.
+2. Duyệt danh sách từ đầu.
+3. Tại mỗi nút, nếu giá trị thuộc `wanted` và nút sau rỗng hoặc không thuộc `wanted`, tăng bộ đếm.
+4. Trả về bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m) với n nút và m giá trị trong tập con.
+- **Bộ nhớ:** O(m) cho tập băm.
+
+### Sau bài này bạn nên biết
+
+- "Đếm số đoạn liên tiếp thỏa điều kiện" = đếm số **ranh giới** (điểm đầu hoặc điểm cuối của đoạn); không cần lưu đoạn.
+- Trên cấu trúc một chiều, đừng vội dùng công cụ đồ thị tổng quát; hãy tận dụng thứ tự sẵn có.
+- Mẫu "tập băm làm bộ lọc" giúp biến câu hỏi thành viên thành O(1).
+
+### Bài nâng cao gợi ý
+
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): tìm đoạn liên tiếp dài nhất trong tập số, cũng dùng ý "chỉ bắt đầu từ điểm đầu đoạn".
+- [547. Number of Provinces](14-do-thi-bfs-dfs.md#p0547): thành phần liên thông trên đồ thị tổng quát, cần DFS hoặc Union-Find thật sự.
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): đếm thành phần trên lưới hai chiều.
+
+### Bài liên quan (cùng tag)
+
+- [705. Design HashSet](15-thiet-ke-cau-truc-du-lieu.md#p0705) (Array, Hash Table, Linked List)
+- [706. Design HashMap](15-thiet-ke-cau-truc-du-lieu.md#p0706) (Array, Hash Table, Linked List)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)

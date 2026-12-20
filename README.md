@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 152 |
-| Medium | 343 |
-| Hard | 116 |
-| **Total** | **611** |
+| Easy | 174 |
+| Medium | 395 |
+| Hard | 142 |
+| **Total** | **711** |
 
-Covered so far: problems 1 to 799. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 900. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -651,6 +651,106 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 797 | [All Paths From Source to Target](medium/0797-all-paths-from-source-to-target/solution.md) | Medium | Backtracking, Depth-First Search, Breadth-First Search, Graph Theory, Directed Acyclic Graph | Backtracking DFS on a DAG |
 | 798 | [Smallest Rotation with Highest Score](hard/0798-smallest-rotation-with-highest-score/solution.md) | Hard | Array, Prefix Sum | Difference array over rotations (each element scores on a cyclic range of k) |
 | 799 | [Champagne Tower](medium/0799-champagne-tower/solution.md) | Medium | Dynamic Programming | Row-by-row simulation of the overflow (Pascal-triangle DP) |
+| 801 | [Minimum Swaps To Make Sequences Increasing](hard/0801-minimum-swaps-to-make-sequences-increasing/solution.md) | Hard | Array, Dynamic Programming | DP with two states per index: keep or swap |
+| 802 | [Find Eventual Safe States](medium/0802-find-eventual-safe-states/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm | Reverse-graph topological peeling (Kahn's algorithm) |
+| 803 | [Bricks Falling When Hit](hard/0803-bricks-falling-when-hit/solution.md) | Hard | Array, Union-Find, Matrix | Reverse the hits and union-find with a roof node |
+| 804 | [Unique Morse Code Words](easy/0804-unique-morse-code-words/solution.md) | Easy | Array, Hash Table, String | Hash set of encoded strings |
+| 805 | [Split Array With Same Average](hard/0805-split-array-with-same-average/solution.md) | Hard | Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Meet in the Middle, Bitmask | Meet in the middle on shifted subset sums |
+| 806 | [Number of Lines To Write String](easy/0806-number-of-lines-to-write-string/solution.md) | Easy | Array, String | Greedy line filling simulation |
+| 807 | [Max Increase to Keep City Skyline](medium/0807-max-increase-to-keep-city-skyline/solution.md) | Medium | Array, Greedy, Matrix | Row and column maxima |
+| 808 | [Soup Servings](medium/0808-soup-servings/solution.md) | Medium | Math, Dynamic Programming, Probability and Statistics | Probability DP in 25 ml units with a large-n cutoff |
+| 809 | [Expressive Words](medium/0809-expressive-words/solution.md) | Medium | Array, Two Pointers, String | Run-length comparison with two pointers |
+| 810 | [Chalkboard XOR Game](hard/0810-chalkboard-xor-game/solution.md) | Hard | Array, Math, Bit Manipulation, Brainteaser, Game Theory, Zero-Sum Game, Impartial Game | Parity argument (game theory) |
+| 811 | [Subdomain Visit Count](medium/0811-subdomain-visit-count/solution.md) | Medium | Array, Hash Table, String, Counting | Hash map counting over domain suffixes |
+| 812 | [Largest Triangle Area](easy/0812-largest-triangle-area/solution.md) | Easy | Array, Math, Geometry, Polygons | Brute force over triples with the shoelace formula |
+| 813 | [Largest Sum of Averages](medium/0813-largest-sum-of-averages/solution.md) | Medium | Array, Dynamic Programming, Prefix Sum | Interval-partition DP over suffixes with prefix sums |
+| 814 | [Binary Tree Pruning](medium/0814-binary-tree-pruning/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Post-order DFS that drops 0-leaves bottom-up |
+| 815 | [Bus Routes](hard/0815-bus-routes/solution.md) | Hard | Array, Hash Table, Breadth-First Search | Level BFS where one level is one bus ride; each route expanded once |
+| 816 | [Ambiguous Coordinates](medium/0816-ambiguous-coordinates/solution.md) | Medium | String, Backtracking, Enumeration | Enumerate the comma split, then the valid decimal forms of each side |
+| 817 | [Linked List Components](medium/0817-linked-list-components/solution.md) | Medium | Array, Hash Table, Linked List | Hash set plus counting where a run of wanted nodes ends |
+| 818 | [Race Car](hard/0818-race-car/solution.md) | Hard | Dynamic Programming, Heuristic Search, A* Search | Bottom-up DP over distance: overshoot to 2^n - 1 or stop at 2^(n-1) - 1 and back up |
+| 819 | [Most Common Word](easy/0819-most-common-word/solution.md) | Easy | Array, Hash Table, String, Counting | Normalize, split on non-letters, count with a hash map |
+| 820 | [Short Encoding of Words](medium/0820-short-encoding-of-words/solution.md) | Medium | Array, Hash Table, String, Trie | Hash set: drop every word that is a proper suffix of another |
+| 821 | [Shortest Distance to a Character](easy/0821-shortest-distance-to-a-character/solution.md) | Easy | Array, Two Pointers, String | Two passes: nearest occurrence on the left, then on the right |
+| 822 | [Card Flipping Game](medium/0822-card-flipping-game/solution.md) | Medium | Array, Hash Table | Hash set of numbers on both sides of a card; smallest other number |
+| 823 | [Binary Trees With Factors](medium/0823-binary-trees-with-factors/solution.md) | Medium | Array, Hash Table, Dynamic Programming, Sorting | DP over sorted values: trees(root) = 1 + sum trees(a) * trees(root / a) |
+| 824 | [Goat Latin](easy/0824-goat-latin/solution.md) | Easy | String | String simulation word by word |
+| 825 | [Friends Of Appropriate Ages](medium/0825-friends-of-appropriate-ages/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Counting sort by age plus prefix sums over the allowed age window |
+| 826 | [Most Profit Assigning Work](medium/0826-most-profit-assigning-work/solution.md) | Medium | Array, Two Pointers, Binary Search, Greedy, Sorting | Sort jobs and workers, sweep with a running best profit |
+| 827 | [Making A Large Island](hard/0827-making-a-large-island/solution.md) | Hard | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Label islands with their sizes, then try each water cell with its distinct neighbours |
+| 828 | [Count Unique Characters of All Substrings of a Given String](hard/0828-count-unique-characters-of-all-substrings-of-a-given-string/solution.md) | Hard | Hash Table, String, Dynamic Programming | Contribution counting with previous and next occurrence |
+| 829 | [Consecutive Numbers Sum](hard/0829-consecutive-numbers-sum/solution.md) | Hard | Math, Enumeration | Enumerate the length of the run up to sqrt(2n) |
+| 830 | [Positions of Large Groups](easy/0830-positions-of-large-groups/solution.md) | Easy | String | Single scan over runs of equal letters |
+| 831 | [Masking Personal Information](medium/0831-masking-personal-information/solution.md) | Medium | String | Case analysis and string building |
+| 832 | [Flipping an Image](easy/0832-flipping-an-image/solution.md) | Easy | Array, Two Pointers, Bit Manipulation, Matrix, Simulation | Two pointers per row with XOR inversion |
+| 833 | [Find And Replace in String](medium/0833-find-and-replace-in-string/solution.md) | Medium | Array, Hash Table, String, Sorting | Mark matches by position, then rebuild in one scan |
+| 834 | [Sum of Distances in Tree](hard/0834-sum-of-distances-in-tree/solution.md) | Hard | Dynamic Programming, Tree, Depth-First Search, Graph Theory, DP on Trees | Re-rooting DP with subtree sizes |
+| 835 | [Image Overlap](medium/0835-image-overlap/solution.md) | Medium | Array, Matrix | Count shift vectors between pairs of ones |
+| 836 | [Rectangle Overlap](easy/0836-rectangle-overlap/solution.md) | Easy | Math, Geometry | Intersect the x and y intervals separately |
+| 837 | [New 21 Game](medium/0837-new-21-game/solution.md) | Medium | Math, Dynamic Programming, Sliding Window, Probability and Statistics | Probability DP with a sliding window sum |
+| 838 | [Push Dominoes](medium/0838-push-dominoes/solution.md) | Medium | Two Pointers, String, Dynamic Programming | Segments between pushed dominoes with virtual ends |
+| 839 | [Similar String Groups](hard/0839-similar-string-groups/solution.md) | Hard | Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find | Union-find over all similar pairs |
+| 840 | [Magic Squares In Grid](medium/0840-magic-squares-in-grid/solution.md) | Medium | Array, Hash Table, Math, Matrix | Check every 3x3 window, filtering on the centre 5 |
+| 841 | [Keys and Rooms](medium/0841-keys-and-rooms/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory | Graph reachability with an iterative DFS |
+| 842 | [Split Array into Fibonacci Sequence](medium/0842-split-array-into-fibonacci-sequence/solution.md) | Medium | String, Backtracking | Backtracking where the first two numbers fix the rest |
+| 843 | [Guess the Word](hard/0843-guess-the-word/solution.md) | Hard | Array, Math, String, Minimax, Interactive, Game Theory | Minimax guess, then keep only words consistent with the reply |
+| 844 | [Backspace String Compare](easy/0844-backspace-string-compare/solution.md) | Easy | Two Pointers, String, Stack, Simulation | Two pointers from the end, skipping deleted characters |
+| 845 | [Longest Mountain in Array](medium/0845-longest-mountain-in-array/solution.md) | Medium | Array, Two Pointers, Dynamic Programming, Enumeration | One pass: climb up, then down, from each left foot |
+| 846 | [Hand of Straights](medium/0846-hand-of-straights/solution.md) | Medium | Array, Hash Table, Greedy, Sorting | Greedy: the smallest card left must start a group |
+| 847 | [Shortest Path Visiting All Nodes](hard/0847-shortest-path-visiting-all-nodes/solution.md) | Hard | Dynamic Programming, Bit Manipulation, Breadth-First Search, Graph Theory, Bitmask | Multi-source BFS over (node, visited bitmask) states |
+| 848 | [Shifting Letters](medium/0848-shifting-letters/solution.md) | Medium | Array, String, Prefix Sum | Suffix sum of shifts, kept modulo 26 |
+| 849 | [Maximize Distance to Closest Person](medium/0849-maximize-distance-to-closest-person/solution.md) | Medium | Array | One pass over gaps between occupied seats, with the two walls as special cases |
+| 850 | [Rectangle Area II](hard/0850-rectangle-area-ii/solution.md) | Hard | Array, Segment Tree, Sweep Line, Ordered Set | Sweep line over x with coordinate-compressed y coverage counts |
+| 851 | [Loud and Rich](medium/0851-loud-and-rich/solution.md) | Medium | Array, Depth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph | Topological order (Kahn) from richest down, propagating the quietest candidate |
+| 852 | [Peak Index in a Mountain Array](medium/0852-peak-index-in-a-mountain-array/solution.md) | Medium | Array, Binary Search, Ternary Search | Binary search on the slope: compare arr[mid] with arr[mid + 1] |
+| 853 | [Car Fleet](medium/0853-car-fleet/solution.md) | Medium | Array, Stack, Sorting, Monotonic Stack | Sort by position from the target back, count strictly slower arrival times |
+| 854 | [K-Similar Strings](hard/0854-k-similar-strings/solution.md) | Hard | Hash Table, String, Breadth-First Search | BFS over strings, only swapping to fix the first wrong position |
+| 855 | [Exam Room](medium/0855-exam-room/solution.md) | Medium | Design, Heap (Priority Queue), Ordered Set | Sorted list of taken seats; scan the gaps and the two ends on each seat |
+| 856 | [Score of Parentheses](medium/0856-score-of-parentheses/solution.md) | Medium | String, Stack, Bracket Sequences | Count depth: each innermost "()" adds 2^depth |
+| 857 | [Minimum Cost to Hire K Workers](hard/0857-minimum-cost-to-hire-k-workers/solution.md) | Hard | Array, Greedy, Sorting, Heap (Priority Queue) | Sort by wage/quality ratio, max-heap keeps the k smallest qualities |
+| 858 | [Mirror Reflection](medium/0858-mirror-reflection/solution.md) | Medium | Math, Geometry, Number Theory, Least Common Multiple, Greatest Common Divisor | Unfold the reflections: reduce p and q by their gcd and check parities |
+| 859 | [Buddy Strings](easy/0859-buddy-strings/solution.md) | Easy | Hash Table, String | Count mismatched positions; equal strings need a repeated letter |
+| 860 | [Lemonade Change](easy/0860-lemonade-change/solution.md) | Easy | Array, Greedy | Greedy change-making, paying back a 10 before two 5s |
+| 861 | [Score After Flipping Matrix](medium/0861-score-after-flipping-matrix/solution.md) | Medium | Array, Greedy, Bit Manipulation, Matrix | Greedy: make every row start with 1, then flip columns to a majority of 1s |
+| 862 | [Shortest Subarray with Sum at Least K](hard/0862-shortest-subarray-with-sum-at-least-k/solution.md) | Hard | Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue | Prefix sums with a monotonic deque of increasing prefix values |
+| 863 | [All Nodes Distance K in Binary Tree](medium/0863-all-nodes-distance-k-in-binary-tree/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree | Parent map turns the tree into a graph, then BFS k steps from the target |
+| 864 | [Shortest Path to Get All Keys](hard/0864-shortest-path-to-get-all-keys/solution.md) | Hard | Array, Bit Manipulation, Breadth-First Search, Matrix | BFS over (cell, collected-keys bitmask) states |
+| 865 | [Smallest Subtree with all the Deepest Nodes](medium/0865-smallest-subtree-with-all-the-deepest-nodes/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees | Post-order DFS returning (depth, answer subtree) for each node |
+| 866 | [Prime Palindrome](medium/0866-prime-palindrome/solution.md) | Medium | Math, Number Theory, Primality Test | Generate odd-length palindromes in increasing order and test primality |
+| 867 | [Transpose Matrix](easy/0867-transpose-matrix/solution.md) | Easy | Array, Matrix, Simulation | Build the n x m result with result[j][i] = matrix[i][j] |
+| 868 | [Binary Gap](easy/0868-binary-gap/solution.md) | Easy | Bit Manipulation | Scan the bits, tracking the position of the previous 1 |
+| 869 | [Reordered Power of 2](medium/0869-reordered-power-of-2/solution.md) | Medium | Hash Table, Math, Sorting, Counting, Enumeration | Compare the sorted digit signature with every power of two |
+| 870 | [Advantage Shuffle](medium/0870-advantage-shuffle/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting | Greedy: strongest beats strongest it can, else sacrifice the weakest |
+| 871 | [Minimum Number of Refueling Stops](hard/0871-minimum-number-of-refueling-stops/solution.md) | Hard | Array, Dynamic Programming, Greedy, Heap (Priority Queue) | Greedy with a max-heap of passed stations |
+| 872 | [Leaf-Similar Trees](easy/0872-leaf-similar-trees/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | DFS leaf sequence comparison |
+| 873 | [Length of Longest Fibonacci Subsequence](medium/0873-length-of-longest-fibonacci-subsequence/solution.md) | Medium | Array, Hash Table, Dynamic Programming | DP on the last two elements with a value index |
+| 874 | [Walking Robot Simulation](medium/0874-walking-robot-simulation/solution.md) | Medium | Array, Hash Table, Simulation | Direction-vector simulation with a hash set of obstacles |
+| 875 | [Koko Eating Bananas](medium/0875-koko-eating-bananas/solution.md) | Medium | Array, Binary Search | Binary search on the answer |
+| 876 | [Middle of the Linked List](easy/0876-middle-of-the-linked-list/solution.md) | Easy | Linked List, Two Pointers | Slow and fast pointers |
+| 877 | [Stone Game](medium/0877-stone-game/solution.md) | Medium | Array, Math, Dynamic Programming, Minimax, Game Theory, Zero-Sum Game | Interval DP on score difference |
+| 878 | [Nth Magical Number](hard/0878-nth-magical-number/solution.md) | Hard | Math, Binary Search, Least Common Multiple, Inclusion-Exclusion Principle | Binary search on the answer with inclusion-exclusion |
+| 879 | [Profitable Schemes](hard/0879-profitable-schemes/solution.md) | Hard | Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack | 0/1 knapsack DP with capped profit |
+| 880 | [Decoded String at Index](medium/0880-decoded-string-at-index/solution.md) | Medium | String, Stack | Track decoded length, then unwind backwards with modulo |
+| 881 | [Boats to Save People](medium/0881-boats-to-save-people/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting, Timsort | Sort and greedy two pointers |
+| 882 | [Reachable Nodes In Subdivided Graph](hard/0882-reachable-nodes-in-subdivided-graph/solution.md) | Hard | Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm | Dijkstra, then count partial walks along each edge |
+| 883 | [Projection Area of 3D Shapes](easy/0883-projection-area-of-3d-shapes/solution.md) | Easy | Array, Math, Geometry, Matrix | Count cells and row/column maxima |
+| 884 | [Uncommon Words from Two Sentences](easy/0884-uncommon-words-from-two-sentences/solution.md) | Easy | Hash Table, String, Counting | Word counting across both sentences |
+| 885 | [Spiral Matrix III](medium/0885-spiral-matrix-iii/solution.md) | Medium | Array, Matrix, Simulation | Simulate the spiral with run lengths 1,1,2,2,3,3,... and keep only in-grid cells |
+| 886 | [Possible Bipartition](medium/0886-possible-bipartition/solution.md) | Medium | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph | BFS two-coloring of the dislike graph |
+| 887 | [Super Egg Drop](hard/0887-super-egg-drop/solution.md) | Hard | Math, Binary Search, Dynamic Programming | Reverse DP: floors coverable with m moves and j eggs |
+| 888 | [Fair Candy Swap](easy/0888-fair-candy-swap/solution.md) | Easy | Array, Hash Table, Binary Search, Sorting | Fixed difference y - x from the sums, then a hash-set lookup |
+| 889 | [Construct Binary Tree from Preorder and Postorder Traversal](medium/0889-construct-binary-tree-from-preorder-and-postorder-traversal/solution.md) | Medium | Array, Hash Table, Divide and Conquer, Tree, Binary Tree | Divide and conquer: the left child's postorder index gives the subtree size |
+| 890 | [Find and Replace Pattern](medium/0890-find-and-replace-pattern/solution.md) | Medium | Array, Hash Table, String | Two hash maps to check a letter bijection |
+| 891 | [Sum of Subsequence Widths](hard/0891-sum-of-subsequence-widths/solution.md) | Hard | Array, Math, Sorting | Sort, then count each element's contribution as max minus as min with powers of two |
+| 892 | [Surface Area of 3D Shapes](easy/0892-surface-area-of-3d-shapes/solution.md) | Easy | Array, Math, Geometry, Matrix | Add each tower's area, subtract faces shared with right and lower neighbours |
+| 893 | [Groups of Special-Equivalent Strings](medium/0893-groups-of-special-equivalent-strings/solution.md) | Medium | Array, Hash Table, String, Sorting | Canonical key: sorted even-index letters plus sorted odd-index letters |
+| 894 | [All Possible Full Binary Trees](medium/0894-all-possible-full-binary-trees/solution.md) | Medium | Dynamic Programming, Tree, Recursion, Memoization, Binary Tree | Memoized recursion over odd left-subtree sizes |
+| 895 | [Maximum Frequency Stack](hard/0895-maximum-frequency-stack/solution.md) | Hard | Hash Table, Stack, Design, Ordered Set | One stack per frequency level plus a count map |
+| 896 | [Monotonic Array](easy/0896-monotonic-array/solution.md) | Easy | Array | One pass with two flags (can still be non-decreasing / non-increasing) |
+| 897 | [Increasing Order Search Tree](easy/0897-increasing-order-search-tree/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal relinking nodes onto a tail pointer |
+| 898 | [Bitwise ORs of Subarrays](medium/0898-bitwise-ors-of-subarrays/solution.md) | Medium | Array, Dynamic Programming, Bit Manipulation | Set of ORs of subarrays ending here (at most ~30 values), rolled forward |
+| 899 | [Orderly Queue](hard/0899-orderly-queue/solution.md) | Hard | Math, String, Sorting, Lexicographically Minimal String Rotation | Case split: k = 1 gives the minimal rotation, k >= 2 allows sorting |
+| 900 | [RLE Iterator](medium/0900-rle-iterator/solution.md) | Medium | Array, Design, Counting, Iterator | Pointer into the run-length pairs, consuming counts in place |
 
 ## Skipped
 
@@ -844,3 +944,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 772 | [Basic Calculator III](https://leetcode.com/problems/basic-calculator-iii/) | Hard | Premium only |
 | 774 | [Minimize Max Distance to Gas Station](https://leetcode.com/problems/minimize-max-distance-to-gas-station/) | Hard | Premium only |
 | 776 | [Split BST](https://leetcode.com/problems/split-bst/) | Medium | Premium only |
+| 800 | [Similar RGB Color](https://leetcode.com/problems/similar-rgb-color/) | Easy | Premium only |

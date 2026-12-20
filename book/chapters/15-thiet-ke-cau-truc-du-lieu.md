@@ -56,6 +56,9 @@ flowchart TD
 | 703 | [Kth Largest Element in a Stream](#p0703) | Dễ | Min-heap of size k |
 | 705 | [Design HashSet](#p0705) | Dễ | Bucket array with separate chaining |
 | 706 | [Design HashMap](#p0706) | Dễ | Bucket array with separate chaining of key-value pairs |
+| 855 | [Exam Room](#p0855) | Trung bình | Sorted list of taken seats; scan the gaps and the two ends on each seat |
+| 895 | [Maximum Frequency Stack](#p0895) | Khó | One stack per frequency level plus a count map |
+| 900 | [RLE Iterator](#p0900) | Trung bình | Pointer into the run-length pairs, consuming counts in place |
 
 ---
 
@@ -227,8 +230,8 @@ flowchart LR
 - [225. Implement Stack using Queues](#p0225) (Design, Stack)
 - [232. Implement Queue using Stacks](#p0232) (Design, Stack)
 - [341. Flatten Nested List Iterator](#p0341) (Design, Stack)
+- [895. Maximum Frequency Stack](#p0895) (Design, Stack)
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack)
 
 ---
 
@@ -312,9 +315,9 @@ Quan sát: mỗi nút được đẩy vào đúng một lần và lấy ra đún
 - [341. Flatten Nested List Iterator](#p0341) (Design, Iterator, Stack, Tree)
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Search Tree, Binary Tree, Design, Tree)
 - [703. Kth Largest Element in a Stream](#p0703) (Binary Search Tree, Binary Tree, Design, Tree)
+- [897. Increasing Order Search Tree](13-cay-nhi-phan.md#p0897) (Binary Search Tree, Binary Tree, Stack, Tree)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Stack, Tree)
 - [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Tree)
-- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -558,12 +561,12 @@ Lưu ý riêng cho C#: trên LeetCode, `IEnumerator<int>` được truyền vào
 
 ### Bài liên quan (cùng tag)
 
+- [900. RLE Iterator](#p0900) (Array, Design, Iterator)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Iterator)
 - [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Design)
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Design)
 - [341. Flatten Nested List Iterator](#p0341) (Design, Iterator)
-- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design)
 
 ---
 
@@ -1268,7 +1271,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [146. LRU Cache](#p0146): nền tảng của bài này, nên làm trước.
-- [895. Maximum Frequency Stack](https://leetcode.com/problems/maximum-frequency-stack/): nhóm phần tử theo tần suất, mỗi nhóm là một ngăn xếp, giữ `maxFreq` theo cách tương tự `minFreq`.
+- [895. Maximum Frequency Stack](#p0895): nhóm phần tử theo tần suất, mỗi nhóm là một ngăn xếp, giữ `maxFreq` theo cách tương tự `minFreq`.
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381): lại ghép bảng băm với một cấu trúc khác để mọi thao tác O(1), phải cẩn thận cập nhật cả hai phía khi xóa.
 
 ### Bài liên quan (cùng tag)
@@ -1526,7 +1529,7 @@ Trước mỗi thao tác thêm phải kiểm tra `count == k` (đầy), trước
 - [622. Design Circular Queue](#p0622): phiên bản một đầu, nên làm trước.
 - [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): hàng đợi đơn điệu trên deque, ứng dụng kinh điển nhất.
 - [1670. Design Front Middle Back Queue](https://leetcode.com/problems/design-front-middle-back-queue/): thêm thao tác ở giữa, giải bằng hai deque cân bằng.
-- [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): deque đơn điệu trên tổng tiền tố, bài khó.
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862): deque đơn điệu trên tổng tiền tố, bài khó.
 
 ### Bài liên quan (cùng tag)
 
@@ -1778,3 +1781,263 @@ flowchart TD
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
+
+---
+
+## <a id="p0855"></a>855. Exam Room
+
+**Độ khó:** Trung bình · **Tag:** Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/exam-room/) · [Lời giải 4 ngôn ngữ](../../medium/0855-exam-room/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp quản lý một dãy `n` ghế thi (n có thể tới 10⁹). `seat()` xếp một thí sinh mới vào ghế trống **xa người gần nhất nhất** (hòa thì chọn số ghế nhỏ nhất, phòng trống thì chọn ghế 0) và trả về số ghế; `leave(p)` cho thí sinh ở ghế `p` rời phòng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu mảng `n` ghế rồi quét mọi ghế trống mỗi lần `seat`: n tới 10⁹, không thể.
+- **Quan sát then chốt:** chỉ có **các ghế đã có người** là quan trọng. Ghế tốt nhất luôn thuộc một trong ba loại ứng viên (giống hệt [849. Maximize Distance to Closest Person](01-mang-va-bang-bam.md#p0849)):
+  - ghế 0, cách người đầu tiên `taken[0]`;
+  - điểm giữa của mỗi khoảng trống giữa hai người `a < b`: ghế `a + (b - a) / 2`, khoảng cách `(b - a) / 2`;
+  - ghế `n - 1`, cách người cuối `n - 1 - taken[-1]`.
+- **Lưu gì?** Một **danh sách đã sắp xếp** các ghế có người, với k phần tử (k ≤ số lần gọi, tối đa 10⁴). Không phụ thuộc n.
+- **Quy tắc hòa:** xét ứng viên **từ trái sang phải** và chỉ thay khi khoảng cách **lớn hơn ngặt**; làm tròn xuống khi chia đôi tự động chọn điểm giữa bên trái. Như vậy luôn ra ghế nhỏ nhất.
+- **Đánh đổi:** mỗi thao tác O(k) là đủ với giới hạn đề. Muốn O(log k) thì dùng đống ưu tiên các khoảng trống (ưu tiên khoảng cách lớn, rồi vị trí nhỏ) kèm xóa lười và bản đồ đầu mút; code dài và dễ sai hơn nhiều. Biết đủ là đủ: chọn lời giải đơn giản nhất đạt giới hạn.
+
+### Kiến thức cần có trước
+
+- Duy trì danh sách đã sắp xếp: chèn đúng chỗ, xóa bằng chặt nhị phân, như trong [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Bài tĩnh [849. Maximize Distance to Closest Person](01-mang-va-bang-bam.md#p0849): ba loại ứng viên và hai đầu biên.
+- Thiết kế lớp với trạng thái nội bộ.
+
+### Ý tưởng và sơ đồ
+
+Lần theo `n = 10`: `seat, seat, seat, seat, leave(4), seat`.
+
+```mermaid
+flowchart TD
+    A["taken = []<br/>seat → 0"] --> B["taken = [0]<br/>ghế 0: cách 0; ghế 9: cách 9<br/>seat → 9"]
+    B --> C["taken = [0, 9]<br/>giữa 0..9: ghế 4, cách 4<br/>seat → 4"]
+    C --> D["taken = [0, 4, 9]<br/>giữa 0..4: ghế 2 cách 2<br/>giữa 4..9: ghế 6 cách 2 (hòa, giữ 2)<br/>seat → 2"]
+    D --> E["leave(4)<br/>taken = [0, 2, 9]"]
+    E --> F["giữa 2..9: ghế 5, cách 3<br/>seat → 5"]
+```
+
+Cách chọn ghế trong `seat()`:
+
+```mermaid
+flowchart TD
+    S["seat()"] --> Q0{"taken rỗng?"}
+    Q0 -- "Có" --> Z(["Chọn 0"])
+    Q0 -- "Không" --> F["best = taken[0], ghế = 0"]
+    F --> G["Với mỗi cặp kề (a, b):<br/>d = (b - a) / 2"]
+    G --> Q1{"d > best?"}
+    Q1 -- "Có" --> U["best = d, ghế = a + d"] --> G
+    Q1 -- "Không" --> G
+    G --> L{"n - 1 - taken[-1] > best?"}
+    L -- "Có" --> LAST["ghế = n - 1"]
+    L -- "Không" --> KEEP["giữ ghế đã chọn"]
+    LAST --> INS(["Chèn vào taken, trả về"])
+    KEEP --> INS
+```
+
+### Các bước giải
+
+1. Lưu `n` và danh sách `taken` đã sắp xếp.
+2. `seat()`: nếu `taken` rỗng chọn 0; ngược lại bắt đầu với ghế 0 (khoảng cách `taken[0]`), thử điểm giữa từng khoảng, rồi thử ghế `n - 1`, chỉ thay khi lớn hơn ngặt. Chèn ghế đã chọn vào đúng vị trí và trả về.
+3. `leave(p)`: chặt nhị phân tìm `p` trong `taken` và xóa.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k) mỗi lần `seat` (quét các khoảng, chèn vào danh sách) và O(k) mỗi lần `leave` (xóa khỏi danh sách), k là số người đang ngồi.
+- **Bộ nhớ:** O(k).
+
+### Sau bài này bạn nên biết
+
+- Bài thiết kế thường là **phiên bản động** của một bài tĩnh: tìm lời giải tĩnh trước, rồi hỏi "cần lưu gì để trả lời lại nhanh?".
+- Khi miền giá trị khổng lồ (10⁹), chỉ lưu **các điểm đặc biệt** (ghế có người), không lưu cả miền.
+- Bẫy: hai đầu biên dùng công thức khác với khoảng giữa; quy tắc hòa phải kiểm tra kỹ (so sánh ngặt, duyệt trái sang phải, chia làm tròn xuống).
+- Nâng cấp O(log k): đống ưu tiên các khoảng + xóa lười, hoặc cây cân bằng (`SortedSet`/`TreeSet`) các khoảng.
+
+### Bài nâng cao gợi ý
+
+- [849. Maximize Distance to Closest Person](01-mang-va-bang-bam.md#p0849): bản tĩnh, một lần chọn ghế.
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352): duy trì tập khoảng khi dữ liệu đến dần.
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729): danh sách khoảng đã sắp xếp, chặt nhị phân tìm láng giềng.
+- [295. Find Median from Data Stream](#p0295): một bài thiết kế khác dùng đống để trả lời nhanh khi dữ liệu thay đổi.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Heap (Priority Queue), Ordered Set)
+- [295. Find Median from Data Stream](#p0295) (Design, Heap (Priority Queue))
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Ordered Set)
+- [355. Design Twitter](#p0355) (Design, Heap (Priority Queue))
+- [703. Kth Largest Element in a Stream](#p0703) (Design, Heap (Priority Queue))
+- [715. Range Module](12-ma-tran-khoang-mo-phong.md#p0715) (Design, Ordered Set)
+
+---
+
+## <a id="p0895"></a>895. Maximum Frequency Stack
+
+**Độ khó:** Khó · **Tag:** Hash Table, Stack, Design, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-stack/) · [Lời giải 4 ngôn ngữ](../../hard/0895-maximum-frequency-stack/)
+
+### Bài toán hỏi gì
+
+Thiết kế một cấu trúc giống ngăn xếp với hai thao tác: `push` thêm một giá trị, `pop` lấy ra giá trị **đang xuất hiện nhiều lần nhất**; nếu nhiều giá trị cùng tần suất cao nhất, lấy giá trị được thêm vào **gần đây nhất** trong số đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu cả dãy, mỗi lần `pop` đếm tần suất và quét tìm. O(n) mỗi thao tác.
+- **Cải tiến kiểu "hàng đợi ưu tiên":** đưa vào heap bộ `(tần suất, thời điểm, giá trị)` mỗi lần `push`; `pop` lấy đỉnh heap. Đúng và cho O(log n), nhưng còn có cách gọn hơn.
+- **Quan sát then chốt: tách theo "tầng".** Bản sao thứ nhất của giá trị `5` nằm ở tầng 1, bản sao thứ hai ở tầng 2, ... Mỗi tầng là một **ngăn xếp thường**.
+  - Các giá trị có tần suất cao nhất chính là những giá trị có mặt ở **tầng cao nhất** đang không rỗng.
+  - Trong tầng đó, phần tử trên đỉnh là phần tử được đẩy **muộn nhất**, đúng luật phá hòa.
+- Khi `pop` một giá trị ở tầng `f`, tần suất của nó giảm còn `f - 1`, và bản sao ở tầng `f - 1` **đã nằm sẵn đúng chỗ** (theo đúng thứ tự thời gian nó được đẩy). Không cần sắp xếp lại gì cả.
+- Tầng cao nhất chỉ tăng 1 khi `push` và giảm 1 khi một tầng rỗng, nên duy trì `maxFreq` là O(1).
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bảng băm.
+- Bài thiết kế cấu trúc dữ liệu O(1): [146. LRU Cache](#p0146), [155. Min Stack](#p0155).
+
+### Ý tưởng và sơ đồ
+
+Đẩy lần lượt `5, 7, 5, 7, 4, 5`:
+
+```mermaid
+flowchart TD
+    T3["Tầng 3: [5]"] --- T2["Tầng 2: [5, 7]"] --- T1["Tầng 1: [5, 7, 4]"]
+```
+
+Bốn lần `pop`:
+
+```mermaid
+flowchart LR
+    P1["pop: tầng 3 → 5<br/>tầng 3 rỗng, max = 2"] --> P2["pop: tầng 2 → 7"]
+    P2 --> P3["pop: tầng 2 → 5<br/>tầng 2 rỗng, max = 1"]
+    P3 --> P4["pop: tầng 1 → 4"]
+```
+
+Kết quả `5, 7, 5, 4`: lần thứ hai `5` và `7` cùng tần suất 2 nhưng `7` được đẩy muộn hơn nên ra trước.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Push
+    Push: push(v) → freq[v]++ → đẩy v vào tầng freq[v]
+    Pop: pop() → lấy đỉnh tầng maxFreq → freq[v]-- → tầng rỗng thì maxFreq--
+    Push --> Pop
+    Pop --> Push
+```
+
+### Các bước giải
+
+1. Lưu `freq` (giá trị → số bản sao đang có), `group[f]` (ngăn xếp của tầng `f`), và `maxFreq`.
+2. `push(v)`: tăng `freq[v]` thành `f`; nếu `f > maxFreq` thì cập nhật `maxFreq`; đẩy `v` vào `group[f]`.
+3. `pop()`: lấy `v` từ đỉnh `group[maxFreq]`; giảm `freq[v]`; nếu tầng đó rỗng thì giảm `maxFreq`; trả về `v`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mỗi thao tác.
+- **Bộ nhớ:** O(n): mỗi bản sao đã đẩy nằm trên đúng một tầng.
+
+### Sau bài này bạn nên biết
+
+- Khi cần "lớn nhất theo khóa A, phá hòa theo thời gian", hãy thử **gom nhóm theo khóa A**, mỗi nhóm là một ngăn xếp (thời gian tự sắp thứ tự).
+- Khóa nhảy từng đơn vị (+1, −1) thì không cần heap; chỉ cần một con trỏ tới nhóm cao nhất.
+- Không xóa giá trị khỏi các tầng thấp khi đẩy lên tầng cao: chính các bản sao đó giữ lịch sử cho những lần `pop` sau.
+
+### Bài nâng cao gợi ý
+
+- [460. LFU Cache](#p0460): cũng gom theo tần suất, kèm thứ tự sử dụng gần nhất trong mỗi nhóm.
+- [146. LRU Cache](#p0146): thiết kế O(1) với bảng băm và danh sách liên kết đôi.
+- [155. Min Stack](#p0155): ngăn xếp có thêm truy vấn min, bài khởi động của dạng "ngăn xếp tăng cường".
+
+### Bài liên quan (cùng tag)
+
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
+- [146. LRU Cache](#p0146) (Design, Hash Table)
+- [155. Min Stack](#p0155) (Design, Stack)
+- [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
+- [225. Implement Stack using Queues](#p0225) (Design, Stack)
+
+---
+
+## <a id="p0900"></a>900. RLE Iterator
+
+**Độ khó:** Trung bình · **Tag:** Array, Design, Counting, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/rle-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0900-rle-iterator/)
+
+### Bài toán hỏi gì
+
+Một dãy số được cho ở dạng nén theo **độ dài loạt (run-length)**: các cặp `(số lần, giá trị)`, nghĩa là `giá trị` lặp lại `số lần` lần. Thiết kế bộ lặp có hàm `next(n)`: bỏ qua `n` phần tử tiếp theo và trả về phần tử cuối cùng bị bỏ qua, hoặc `-1` nếu dãy hết trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giải nén ra mảng đầy đủ rồi dùng một chỉ số. Số lần có thể tới 10^9, nên giải nén là bất khả.
+- **Quan sát:** ta không bao giờ cần từng phần tử riêng lẻ, chỉ cần biết **loạt hiện tại còn bao nhiêu phần tử**. Giữ một con trỏ tới cặp hiện tại và coi `số lần` của nó là "số phần tử còn lại trong loạt".
+- Với `next(n)`:
+  - nếu loạt hiện tại còn ít nhất `n` phần tử, phần tử thứ `n` nằm trong loạt này: trừ `n` và trả về giá trị của loạt;
+  - nếu không, cả loạt bị tiêu hết: trừ số còn lại khỏi `n` và chuyển sang loạt kế.
+- Loạt có số lần bằng 0 tự động bị bỏ qua bởi nhánh thứ hai.
+- **Phân tích khấu hao:** con trỏ chỉ đi tới, mỗi cặp bị vượt qua tối đa một lần trong **toàn bộ** các lần gọi, nên tổng chi phí là O(số cặp + số lần gọi).
+
+### Kiến thức cần có trước
+
+- Mã hóa độ dài loạt (RLE).
+- Thiết kế bộ lặp có trạng thái ([173. Binary Search Tree Iterator](#p0173)).
+- Phân tích khấu hao với con trỏ chỉ tiến.
+
+### Ý tưởng và sơ đồ
+
+Mã hóa `[3, 8, 0, 9, 2, 5]` (tức dãy `8 8 8 5 5`), gọi `next(2)`, `next(1)`, `next(1)`, `next(2)`:
+
+```mermaid
+flowchart LR
+    A["next(2): loạt 8 còn 3 ≥ 2<br/>còn 1, trả 8"] --> B["next(1): loạt 8 còn 1 ≥ 1<br/>còn 0, trả 8"]
+    B --> C["next(1): loạt 8 còn 0 < 1, bỏ<br/>loạt 9 còn 0 < 1, bỏ<br/>loạt 5 còn 2 ≥ 1, trả 5"]
+    C --> D["next(2): loạt 5 còn 1 < 2, bỏ, n = 1<br/>hết dãy, trả -1"]
+```
+
+Vòng lặp bên trong `next(n)`:
+
+```mermaid
+flowchart TD
+    S["next(n)"] --> Q0{"Còn cặp?"}
+    Q0 -- "Không" --> F(["Trả -1"])
+    Q0 -- "Có" --> Q{"enc[i] ≥ n?"}
+    Q -- "Có" --> T["enc[i] -= n"] --> R(["Trả enc[i+1]"])
+    Q -- "Không" --> K["n -= enc[i]<br/>i += 2"] --> Q0
+```
+
+### Các bước giải
+
+1. Lưu bản sao của mảng mã hóa và con trỏ `i = 0` (luôn trỏ vào một `số lần`).
+2. `next(n)`: khi `i` còn trong mảng:
+   - nếu `enc[i] ≥ n`: `enc[i] -= n`, trả về `enc[i+1]`;
+   - ngược lại: `n -= enc[i]`, `i += 2`.
+3. Ra khỏi vòng lặp thì trả về `-1`; mọi lần gọi sau cũng trả `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + q) tổng cộng cho `m` cặp và `q` lần gọi, tức khấu hao O(1) mỗi lần gọi.
+- **Bộ nhớ:** O(m) cho bản sao mã hóa.
+
+### Sau bài này bạn nên biết
+
+- Làm việc trực tiếp trên **dạng nén**, đừng giải nén khi số lượng có thể rất lớn.
+- Con trỏ chỉ tiến cho chi phí khấu hao tuyến tính, dù một lần gọi riêng lẻ có thể vượt nhiều cặp.
+- Chú ý kiểu số: `số lần` và `n` có thể tới 10^9; phép trừ không tràn, nhưng nếu cộng dồn thì nên dùng kiểu 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [173. Binary Search Tree Iterator](#p0173): bộ lặp trên BST, trạng thái là một ngăn xếp thay vì một con trỏ.
+- [284. Peeking Iterator](#p0284): bọc một bộ lặp có sẵn để xem trước phần tử kế.
+- [341. Flatten Nested List Iterator](#p0341): bộ lặp trên cấu trúc lồng nhau, lại là bài "không trải phẳng trước".
+
+### Bài liên quan (cùng tag)
+
+- [284. Peeking Iterator](#p0284) (Array, Design, Iterator)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting)
+- [173. Binary Search Tree Iterator](#p0173) (Design, Iterator)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting)
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Design)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design)

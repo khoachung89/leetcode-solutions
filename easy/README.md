@@ -1,6 +1,6 @@
 # Easy problems
 
-152 solved. Back to the [main index](../README.md).
+174 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -156,3 +156,25 @@
 | 771 | [Jewels and Stones](0771-jewels-and-stones/solution.md) | Easy | Hash Table, String | Hash set membership count |
 | 783 | [Minimum Distance Between BST Nodes](0783-minimum-distance-between-bst-nodes/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal, compare neighbours |
 | 796 | [Rotate String](0796-rotate-string/solution.md) | Easy | String, String Matching | Search goal inside s + s |
+| 804 | [Unique Morse Code Words](0804-unique-morse-code-words/solution.md) | Easy | Array, Hash Table, String | Hash set of encoded strings |
+| 806 | [Number of Lines To Write String](0806-number-of-lines-to-write-string/solution.md) | Easy | Array, String | Greedy line filling simulation |
+| 812 | [Largest Triangle Area](0812-largest-triangle-area/solution.md) | Easy | Array, Math, Geometry, Polygons | Brute force over triples with the shoelace formula |
+| 819 | [Most Common Word](0819-most-common-word/solution.md) | Easy | Array, Hash Table, String, Counting | Normalize, split on non-letters, count with a hash map |
+| 821 | [Shortest Distance to a Character](0821-shortest-distance-to-a-character/solution.md) | Easy | Array, Two Pointers, String | Two passes: nearest occurrence on the left, then on the right |
+| 824 | [Goat Latin](0824-goat-latin/solution.md) | Easy | String | String simulation word by word |
+| 830 | [Positions of Large Groups](0830-positions-of-large-groups/solution.md) | Easy | String | Single scan over runs of equal letters |
+| 832 | [Flipping an Image](0832-flipping-an-image/solution.md) | Easy | Array, Two Pointers, Bit Manipulation, Matrix, Simulation | Two pointers per row with XOR inversion |
+| 836 | [Rectangle Overlap](0836-rectangle-overlap/solution.md) | Easy | Math, Geometry | Intersect the x and y intervals separately |
+| 844 | [Backspace String Compare](0844-backspace-string-compare/solution.md) | Easy | Two Pointers, String, Stack, Simulation | Two pointers from the end, skipping deleted characters |
+| 859 | [Buddy Strings](0859-buddy-strings/solution.md) | Easy | Hash Table, String | Count mismatched positions; equal strings need a repeated letter |
+| 860 | [Lemonade Change](0860-lemonade-change/solution.md) | Easy | Array, Greedy | Greedy change-making, paying back a 10 before two 5s |
+| 867 | [Transpose Matrix](0867-transpose-matrix/solution.md) | Easy | Array, Matrix, Simulation | Build the n x m result with result[j][i] = matrix[i][j] |
+| 868 | [Binary Gap](0868-binary-gap/solution.md) | Easy | Bit Manipulation | Scan the bits, tracking the position of the previous 1 |
+| 872 | [Leaf-Similar Trees](0872-leaf-similar-trees/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | DFS leaf sequence comparison |
+| 876 | [Middle of the Linked List](0876-middle-of-the-linked-list/solution.md) | Easy | Linked List, Two Pointers | Slow and fast pointers |
+| 883 | [Projection Area of 3D Shapes](0883-projection-area-of-3d-shapes/solution.md) | Easy | Array, Math, Geometry, Matrix | Count cells and row/column maxima |
+| 884 | [Uncommon Words from Two Sentences](0884-uncommon-words-from-two-sentences/solution.md) | Easy | Hash Table, String, Counting | Word counting across both sentences |
+| 888 | [Fair Candy Swap](0888-fair-candy-swap/solution.md) | Easy | Array, Hash Table, Binary Search, Sorting | Fixed difference y - x from the sums, then a hash-set lookup |
+| 892 | [Surface Area of 3D Shapes](0892-surface-area-of-3d-shapes/solution.md) | Easy | Array, Math, Geometry, Matrix | Add each tower's area, subtract faces shared with right and lower neighbours |
+| 896 | [Monotonic Array](0896-monotonic-array/solution.md) | Easy | Array | One pass with two flags (can still be non-decreasing / non-increasing) |
+| 897 | [Increasing Order Search Tree](0897-increasing-order-search-tree/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal relinking nodes onto a tail pointer |

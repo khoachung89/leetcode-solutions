@@ -60,6 +60,7 @@ flowchart TD
 | 739 | [Daily Temperatures](#p0739) | Trung bình | Monotonic decreasing stack of indices |
 | 768 | [Max Chunks To Make Sorted II](#p0768) | Khó | Monotonic stack of chunk maxima |
 | 769 | [Max Chunks To Make Sorted](#p0769) | Trung bình | Prefix maximum equals index |
+| 853 | [Car Fleet](#p0853) | Trung bình | Sort by position from the target back, count strictly slower arrival times |
 
 ---
 
@@ -144,10 +145,10 @@ flowchart TD
 
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
 - [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Stack, String)
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
 - [71. Simplify Path](#p0071) (Stack, String)
 - [224. Basic Calculator](#p0224) (Stack, String)
-- [227. Basic Calculator II](#p0227) (Stack, String)
 
 ---
 
@@ -235,7 +236,7 @@ Chú ý bước `i=4`: đoạn `()()` được đo trọn vẹn vì rào chắn 
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
 - [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488) (Dynamic Programming, Stack, String)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
 
 ---
 
@@ -1957,9 +1958,9 @@ Hai khúc có cực đại 3 và 5 bị gộp với `x = 2`, vì sau khi sắp 2
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [769. Max Chunks To Make Sorted](#p0769) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
+- [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
-- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -2035,6 +2036,85 @@ flowchart TD
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
+- [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p0853"></a>853. Car Fleet
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/car-fleet/) · [Lời giải 4 ngôn ngữ](../../medium/0853-car-fleet/)
+
+### Bài toán hỏi gì
+
+Nhiều xe trên một làn đường cùng chạy về một đích, mỗi xe có vị trí xuất phát và vận tốc riêng. Xe không được vượt xe phía trước; khi đuổi kịp thì nó chạy chậm lại và cả hai thành một **đoàn**. Đếm số đoàn xe về tới đích.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng theo thời gian, từng bước nhỏ: thời gian và độ chính xác đều có vấn đề.
+- **Quan sát 1:** chỉ có **thứ tự trên đường** là quan trọng, và nó không bao giờ đổi (không vượt). Hãy xét xe theo vị trí từ **gần đích nhất** trở về sau.
+- **Quan sát 2:** với mỗi xe, tính thời gian về đích nếu chạy tự do: `t = (target - position) / speed`. Xe phía sau bắt kịp xe phía trước trước hoặc đúng lúc về đích **khi và chỉ khi** thời gian tự do của nó **không lớn hơn**. Khi bắt kịp, nó nhập đoàn và thời gian về của đoàn vẫn là thời gian của xe dẫn đầu (xe chậm hơn quyết định).
+- **Hệ quả:** đi từ đích trở về, ta chỉ cần nhớ thời gian của **đoàn gần nhất**. Một xe có thời gian lớn hơn hẳn sẽ không bao giờ đuổi kịp ai ở phía trước, nên nó dẫn một đoàn mới. Đáp án là số lần thời gian **tăng ngặt** dọc theo thứ tự này. Đây là ngăn xếp đơn điệu thu gọn thành một biến.
+- **So sánh chính xác:** thời gian là phân số; so sánh `d1 / s1 > d2 / s2` bằng `d1 · s2 > d2 · s1` để tránh sai số số thực (tích tối đa 10¹², vẫn an toàn).
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo khóa và duyệt theo thứ tự.
+- Ngăn xếp đơn điệu, như trong [739. Daily Temperatures](#p0739).
+- So sánh phân số bằng nhân chéo (khi mẫu dương).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `target = 12`, vị trí `[10, 8, 0, 5, 3]`, vận tốc `[2, 4, 1, 1, 3]`. Sắp theo vị trí giảm dần và tính thời gian tự do:
+
+```mermaid
+flowchart LR
+    A["vị trí 10<br/>t = 1<br/>đoàn mới (1)"] --> B["vị trí 8<br/>t = 1<br/>không lớn hơn 1: nhập đoàn"]
+    B --> C["vị trí 5<br/>t = 7<br/>đoàn mới (2)"]
+    C --> D["vị trí 3<br/>t = 3<br/>nhập đoàn t = 7"]
+    D --> E["vị trí 0<br/>t = 12<br/>đoàn mới (3)"]
+    E --> R(["3 đoàn"])
+```
+
+Quyết định cho mỗi xe:
+
+```mermaid
+flowchart TD
+    X["Xe tiếp theo (từ đích trở về)<br/>t = (target - pos) / speed"] --> Q{"t > thời gian đoàn phía trước?"}
+    Q -- "Có" --> N["fleets++<br/>đoàn phía trước = xe này"]
+    Q -- "Không" --> J["Bắt kịp, nhập đoàn<br/>thời gian đoàn giữ nguyên"]
+```
+
+### Các bước giải
+
+1. Sắp xếp các xe theo vị trí giảm dần.
+2. Lưu khoảng cách và vận tốc của đoàn dẫn đầu gần nhất (ban đầu thời gian 0).
+3. Với mỗi xe: nếu thời gian của nó lớn hơn ngặt thời gian đoàn dẫn đầu, tăng số đoàn và đặt nó làm đoàn dẫn đầu.
+4. Trả về số đoàn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần duyệt O(n).
+- **Bộ nhớ:** O(n) cho thứ tự đã sắp.
+
+### Sau bài này bạn nên biết
+
+- Bài "va chạm, nhập lại, không vượt" thường giải bằng cách **duyệt từ phía bị chặn** (gần đích trước) và chỉ nhớ phần tử đang chặn.
+- Chuyển bài toán động học sang **thời gian về đích** giúp bỏ hẳn việc mô phỏng.
+- Bẫy: hai xe về **đúng cùng lúc** là một đoàn (dùng so sánh ngặt); dùng số thực có thể làm hai thời gian bằng nhau bị coi là khác nhau, nên nhân chéo an toàn hơn.
+
+### Bài nâng cao gợi ý
+
+- [1776. Car Fleet II](https://leetcode.com/problems/car-fleet-ii/): hỏi thời điểm mỗi xe va chạm, cần ngăn xếp đơn điệu thật sự.
+- [739. Daily Temperatures](#p0739): mẫu ngăn xếp đơn điệu cơ bản.
+- [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu để tìm phần tử chặn ở hai phía.
+
+### Bài liên quan (cùng tag)
+
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Sorting, Stack)
+- [768. Max Chunks To Make Sorted II](#p0768) (Array, Monotonic Stack, Sorting, Stack)
+- [769. Max Chunks To Make Sorted](#p0769) (Array, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)

@@ -1,6 +1,6 @@
 # Hard problems
 
-116 solved. Back to the [main index](../README.md).
+142 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -120,3 +120,29 @@
 | 782 | [Transform to Chessboard](0782-transform-to-chessboard/solution.md) | Hard | Array, Math, Bit Manipulation, Matrix | Row/column pattern checks and mismatch counting |
 | 793 | [Preimage Size of Factorial Zeroes Function](0793-preimage-size-of-factorial-zeroes-function/solution.md) | Hard | Math, Binary Search | Binary search on a monotone function (lower bounds of k and k + 1) |
 | 798 | [Smallest Rotation with Highest Score](0798-smallest-rotation-with-highest-score/solution.md) | Hard | Array, Prefix Sum | Difference array over rotations (each element scores on a cyclic range of k) |
+| 801 | [Minimum Swaps To Make Sequences Increasing](0801-minimum-swaps-to-make-sequences-increasing/solution.md) | Hard | Array, Dynamic Programming | DP with two states per index: keep or swap |
+| 803 | [Bricks Falling When Hit](0803-bricks-falling-when-hit/solution.md) | Hard | Array, Union-Find, Matrix | Reverse the hits and union-find with a roof node |
+| 805 | [Split Array With Same Average](0805-split-array-with-same-average/solution.md) | Hard | Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Meet in the Middle, Bitmask | Meet in the middle on shifted subset sums |
+| 810 | [Chalkboard XOR Game](0810-chalkboard-xor-game/solution.md) | Hard | Array, Math, Bit Manipulation, Brainteaser, Game Theory, Zero-Sum Game, Impartial Game | Parity argument (game theory) |
+| 815 | [Bus Routes](0815-bus-routes/solution.md) | Hard | Array, Hash Table, Breadth-First Search | Level BFS where one level is one bus ride; each route expanded once |
+| 818 | [Race Car](0818-race-car/solution.md) | Hard | Dynamic Programming, Heuristic Search, A* Search | Bottom-up DP over distance: overshoot to 2^n - 1 or stop at 2^(n-1) - 1 and back up |
+| 827 | [Making A Large Island](0827-making-a-large-island/solution.md) | Hard | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Label islands with their sizes, then try each water cell with its distinct neighbours |
+| 828 | [Count Unique Characters of All Substrings of a Given String](0828-count-unique-characters-of-all-substrings-of-a-given-string/solution.md) | Hard | Hash Table, String, Dynamic Programming | Contribution counting with previous and next occurrence |
+| 829 | [Consecutive Numbers Sum](0829-consecutive-numbers-sum/solution.md) | Hard | Math, Enumeration | Enumerate the length of the run up to sqrt(2n) |
+| 834 | [Sum of Distances in Tree](0834-sum-of-distances-in-tree/solution.md) | Hard | Dynamic Programming, Tree, Depth-First Search, Graph Theory, DP on Trees | Re-rooting DP with subtree sizes |
+| 839 | [Similar String Groups](0839-similar-string-groups/solution.md) | Hard | Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find | Union-find over all similar pairs |
+| 843 | [Guess the Word](0843-guess-the-word/solution.md) | Hard | Array, Math, String, Minimax, Interactive, Game Theory | Minimax guess, then keep only words consistent with the reply |
+| 847 | [Shortest Path Visiting All Nodes](0847-shortest-path-visiting-all-nodes/solution.md) | Hard | Dynamic Programming, Bit Manipulation, Breadth-First Search, Graph Theory, Bitmask | Multi-source BFS over (node, visited bitmask) states |
+| 850 | [Rectangle Area II](0850-rectangle-area-ii/solution.md) | Hard | Array, Segment Tree, Sweep Line, Ordered Set | Sweep line over x with coordinate-compressed y coverage counts |
+| 854 | [K-Similar Strings](0854-k-similar-strings/solution.md) | Hard | Hash Table, String, Breadth-First Search | BFS over strings, only swapping to fix the first wrong position |
+| 857 | [Minimum Cost to Hire K Workers](0857-minimum-cost-to-hire-k-workers/solution.md) | Hard | Array, Greedy, Sorting, Heap (Priority Queue) | Sort by wage/quality ratio, max-heap keeps the k smallest qualities |
+| 862 | [Shortest Subarray with Sum at Least K](0862-shortest-subarray-with-sum-at-least-k/solution.md) | Hard | Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue | Prefix sums with a monotonic deque of increasing prefix values |
+| 864 | [Shortest Path to Get All Keys](0864-shortest-path-to-get-all-keys/solution.md) | Hard | Array, Bit Manipulation, Breadth-First Search, Matrix | BFS over (cell, collected-keys bitmask) states |
+| 871 | [Minimum Number of Refueling Stops](0871-minimum-number-of-refueling-stops/solution.md) | Hard | Array, Dynamic Programming, Greedy, Heap (Priority Queue) | Greedy with a max-heap of passed stations |
+| 878 | [Nth Magical Number](0878-nth-magical-number/solution.md) | Hard | Math, Binary Search, Least Common Multiple, Inclusion-Exclusion Principle | Binary search on the answer with inclusion-exclusion |
+| 879 | [Profitable Schemes](0879-profitable-schemes/solution.md) | Hard | Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack | 0/1 knapsack DP with capped profit |
+| 882 | [Reachable Nodes In Subdivided Graph](0882-reachable-nodes-in-subdivided-graph/solution.md) | Hard | Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm | Dijkstra, then count partial walks along each edge |
+| 887 | [Super Egg Drop](0887-super-egg-drop/solution.md) | Hard | Math, Binary Search, Dynamic Programming | Reverse DP: floors coverable with m moves and j eggs |
+| 891 | [Sum of Subsequence Widths](0891-sum-of-subsequence-widths/solution.md) | Hard | Array, Math, Sorting | Sort, then count each element's contribution as max minus as min with powers of two |
+| 895 | [Maximum Frequency Stack](0895-maximum-frequency-stack/solution.md) | Hard | Hash Table, Stack, Design, Ordered Set | One stack per frequency level plus a count map |
+| 899 | [Orderly Queue](0899-orderly-queue/solution.md) | Hard | Math, String, Sorting, Lexicographically Minimal String Rotation | Case split: k = 1 gives the minimal rotation, k >= 2 allows sorting |

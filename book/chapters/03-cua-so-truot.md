@@ -51,6 +51,7 @@ flowchart TD
 | 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) | Khó | Window sums with best-left and best-right arrays |
 | 713 | [Subarray Product Less Than K](#p0713) | Trung bình | Variable-size sliding window on the product |
 | 718 | [Maximum Length of Repeated Subarray](#p0718) | Trung bình | Longest common substring DP, one row filled right to left |
+| 862 | [Shortest Subarray with Sum at Least K](#p0862) | Khó | Prefix sums with a monotonic deque of increasing prefix values |
 
 ---
 
@@ -389,18 +390,18 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự, cùng khuôn co–giãn nhưng điều kiện phức tạp hơn.
-- [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): cùng câu hỏi nhưng có số âm, cần tổng tiền tố và hàng đợi đơn điệu.
+- [862. Shortest Subarray with Sum at Least K](#p0862): cùng câu hỏi nhưng có số âm, cần tổng tiền tố và hàng đợi đơn điệu.
 - [713. Subarray Product Less Than K](#p0713): cửa sổ trượt với tích, đếm số đoạn thay vì tìm độ dài.
 - [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): tổng đúng bằng K và có số âm, chuyển sang tổng tiền tố với bảng băm.
 
 ### Bài liên quan (cùng tag)
 
 - [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window)
 
 ---
 
@@ -579,18 +580,18 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/): cửa sổ co giãn với hai deque đơn điệu cho min và max.
-- [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): deque đơn điệu trên tổng tiền tố, khi có số âm.
+- [862. Shortest Subarray with Sum at Least K](#p0862): deque đơn điệu trên tổng tiền tố, khi có số âm.
 - [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): quy hoạch động mà mỗi bước cần max của `k` trạng thái trước, tối ưu bằng deque đơn điệu.
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): ngăn xếp đơn điệu, người anh em của deque đơn điệu.
 
 ### Bài liên quan (cùng tag)
 
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Heap (Priority Queue), Sliding Window)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Heap (Priority Queue), Sliding Window)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Range Minimum/Maximum Query)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
-- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue))
 
 ---
 
@@ -1171,7 +1172,7 @@ flowchart TD
 - [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Dynamic Programming, Sliding Window)
 - [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
 - [718. Maximum Length of Repeated Subarray](#p0718) (Array, Dynamic Programming, Sliding Window)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [813. Largest Sum of Averages](10-quy-hoach-dong.md#p0813) (Array, Dynamic Programming, Prefix Sum)
 
 ---
 
@@ -1251,11 +1252,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window)
 
 ---
 
@@ -1341,3 +1342,90 @@ Nếu duyệt trái sang phải, `dp[j-1]` đã bị ghi giá trị của hàng 
 - [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Dynamic Programming)
 - [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Dynamic Programming, Sliding Window)
+
+---
+
+## <a id="p0862"></a>862. Shortest Subarray with Sum at Least K
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) · [Lời giải 4 ngôn ngữ](../../hard/0862-shortest-subarray-with-sum-at-least-k/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên (có thể âm) và số `k`. Tìm độ dài ngắn nhất của một đoạn con liên tiếp, khác rỗng, có tổng ít nhất bằng `k`; nếu không có đoạn nào thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi đoạn `[i, j]` với tổng cộng dồn: O(n²), quá chậm với `n = 10^5`.
+- **Cửa sổ trượt có dùng được không?** Với mảng toàn số dương ([209. Minimum Size Subarray Sum](#p0209)) thì được: mở rộng cửa sổ làm tổng tăng, thu hẹp làm tổng giảm. Nhưng ở đây có **số âm**, tính đơn điệu đó mất, cửa sổ trượt cho kết quả sai.
+- **Đổi góc nhìn sang tổng tiền tố** `P`: đoạn `(i, j]` có tổng `P[j] - P[i]`. Với mỗi điểm kết thúc `j`, ta cần điểm bắt đầu `i < j` **gần `j` nhất** sao cho `P[i] <= P[j] - k`.
+- **Câu hỏi then chốt:** điểm bắt đầu nào chắc chắn vô dụng?
+  1. Nếu `i1 < i2` mà `P[i1] >= P[i2]`, thì `i1` thua `i2` về mọi mặt: tổng nhỏ hơn **và** đoạn dài hơn. Bỏ `i1`. Sau khi bỏ hết các điểm như vậy, các ứng viên có chỉ số tăng **và** `P` tăng chặt: một **hàng đợi đơn điệu**.
+  2. Nếu điểm đầu hàng `i` đã thỏa `P[j] - P[i] >= k`, ta ghi nhận `j - i` rồi bỏ `i` luôn: các `j` sau chỉ cho đoạn dài hơn từ cùng điểm bắt đầu.
+- Mỗi chỉ số vào và ra deque nhiều nhất một lần, nên tổng thời gian tuyến tính.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303), [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560).
+- Cửa sổ trượt trên mảng dương: [209. Minimum Size Subarray Sum](#p0209).
+- Hàng đợi đơn điệu (deque): [239. Sliding Window Maximum](#p0239).
+
+### Ý tưởng và sơ đồ
+
+Mỗi bước `j` xử lý deque theo hai đầu:
+
+```mermaid
+flowchart TD
+    J["Xét P[j]"] --> F{"Deque khác rỗng và<br/>P[j] - P[front] ≥ k?"}
+    F -- "Có" --> G["Cập nhật best = j - front<br/>bỏ front"] --> F
+    F -- "Không" --> B{"P[back] ≥ P[j]?"}
+    B -- "Có" --> H["Bỏ back (bị j áp đảo)"] --> B
+    B -- "Không" --> P["Đẩy j vào cuối deque"]
+```
+
+Dò vết `nums = [2, -1, 2]`, `k = 3`, tổng tiền tố `P = [0, 2, 1, 3]`:
+
+```mermaid
+flowchart LR
+    A["j = 0: P = 0<br/>deque [0]"] --> B["j = 1: P = 2<br/>2 - 0 < 3<br/>deque [0, 1]"]
+    B --> C["j = 2: P = 1<br/>bỏ 1 vì P[1] = 2 ≥ 1<br/>deque [0, 2]"]
+    C --> D["j = 3: P = 3<br/>3 - P[0] = 3 ≥ 3: best = 3<br/>bỏ 0; 3 - P[2] = 2 < 3"]
+    D --> R(["Kết quả 3"])
+```
+
+Ở `j = 2`, chỉ số 1 bị loại vì bắt đầu từ chỉ số 2 vừa ngắn hơn vừa cho tổng lớn hơn: đó chính là hiệu ứng của số âm `-1`.
+
+### Các bước giải
+
+1. Tính `P[0..n]` với `P[0] = 0` (dùng kiểu 64 bit trong C# cho an toàn).
+2. Với `j` từ 0 tới `n`:
+   - khi đầu deque `i` thỏa `P[j] - P[i] >= k`, cập nhật đáp án `j - i` và bỏ `i`;
+   - khi cuối deque có `P >= P[j]`, bỏ nó;
+   - đẩy `j` vào cuối.
+3. Trả về đáp án nhỏ nhất, hoặc `-1` nếu chưa từng cập nhật.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra deque tối đa một lần.
+- **Bộ nhớ:** O(n) cho mảng tiền tố và deque.
+
+### Sau bài này bạn nên biết
+
+- Số âm phá vỡ cửa sổ trượt; tổng tiền tố cộng **hàng đợi đơn điệu** là cách sửa chuẩn.
+- Mẫu "loại ứng viên bị áp đảo": nếu một ứng viên vừa tệ hơn vừa cũ hơn ứng viên mới, nó không bao giờ được chọn nữa.
+- Deque ở đây bỏ phần tử ở **cả hai đầu** vì hai lý do khác nhau: đầu là "đã dùng xong", cuối là "bị áp đảo".
+- Trong JS có thể dùng mảng cố định với hai con trỏ `head`, `tail` thay cho `shift()` (vốn chậm O(n)).
+
+### Bài nâng cao gợi ý
+
+- [239. Sliding Window Maximum](#p0239): bài nền của hàng đợi đơn điệu.
+- [1499. Max Value of Equation](https://leetcode.com/problems/max-value-of-equation/): hàng đợi đơn điệu trên một biểu thức biến đổi từ cặp điểm.
+- [1425. Constrained Subsequence Sum](https://leetcode.com/problems/constrained-subsequence-sum/): quy hoạch động tối ưu bằng deque đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue))

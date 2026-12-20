@@ -62,6 +62,9 @@ flowchart TD
 | 668 | [Kth Smallest Number in Multiplication Table](#p0668) | Khó | Binary search on the answer, counting entries <= mid row by row |
 | 704 | [Binary Search](#p0704) | Dễ | Classic binary search on a closed interval |
 | 744 | [Find Smallest Letter Greater Than Target](#p0744) | Dễ | Binary search for the first greater letter with wrap-around |
+| 852 | [Peak Index in a Mountain Array](#p0852) | Trung bình | Binary search on the slope: compare arr[mid] with arr[mid + 1] |
+| 875 | [Koko Eating Bananas](#p0875) | Trung bình | Binary search on the answer |
+| 878 | [Nth Magical Number](#p0878) | Khó | Binary search on the answer with inclusion-exclusion |
 
 ---
 
@@ -478,7 +481,7 @@ Về tràn số: `mid` có thể tới khoảng 10⁹, `mid * mid` khoảng 10¹
 
 - [367. Valid Perfect Square](05-toan-va-bit.md#p0367): cùng cách tìm, chỉ khác câu hỏi cuối "có bằng đúng không".
 - [50. Pow(x, n)](05-toan-va-bit.md#p0050): phép lũy thừa nhanh, cũng dựa trên ý tưởng chia đôi số mũ.
-- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): binary search trên miền đáp án với điều kiện phức tạp hơn (tốc độ ăn đủ nhanh hay chưa).
+- [875. Koko Eating Bananas](#p0875): binary search trên miền đáp án với điều kiện phức tạp hơn (tốc độ ăn đủ nhanh hay chưa).
 - [1011. Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/): cùng khuôn "tìm giá trị nhỏ nhất thỏa điều kiện kiểm tra được bằng tham lam".
 
 ### Bài liên quan (cùng tag)
@@ -899,7 +902,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [852. Peak Index in a Mountain Array](https://leetcode.com/problems/peak-index-in-a-mountain-array/): trường hợp đặc biệt chỉ có một đỉnh, cùng phép thử độ dốc.
+- [852. Peak Index in a Mountain Array](#p0852): trường hợp đặc biệt chỉ có một đỉnh, cùng phép thử độ dốc.
 - [1095. Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array/): tìm đỉnh rồi binary search hai sườn núi.
 - [1901. Find a Peak Element II](https://leetcode.com/problems/find-a-peak-element-ii/): mở rộng lên ma trận hai chiều.
 - [153. Find Minimum in Rotated Sorted Array](#p0153): một bài binary search khác trên mảng không sắp xếp hoàn toàn.
@@ -1156,7 +1159,7 @@ Mỗi ngôn ngữ nhận `isBadVersion` theo cách của LeetCode: biến toàn 
 - [34. Find First and Last Position of Element in Sorted Array](#p0034): tìm vị trí đầu và cuối của một giá trị, chính là hai lần "tìm `true` đầu tiên".
 - [374. Guess Number Higher or Lower](#p0374): một bài tương tác khác, câu trả lời có ba trạng thái.
 - [153. Find Minimum in Rotated Sorted Array](#p0153): tìm điểm xoay của mảng đã xoay; mệnh đề đơn điệu là "phần tử nhỏ hơn hoặc bằng phần tử cuối".
-- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): tìm kiếm nhị phân trên đáp án, mệnh đề là "tốc độ này có kịp không".
+- [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên đáp án, mệnh đề là "tốc độ này có kịp không".
 
 ### Bài liên quan (cùng tag)
 
@@ -1401,7 +1404,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): tìm kiếm nhị phân trên tốc độ, cùng khung hàm kiểm tra.
+- [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên tốc độ, cùng khung hàm kiểm tra.
 - [1011. Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/): gần như cùng bài với cách kể khác.
 - [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/): tìm kiếm nhị phân trên thời gian, hàm kiểm tra đếm nhóm liên tiếp.
 
@@ -1562,7 +1565,7 @@ flowchart TD
 
 - [69. Sqrt(x)](#p0069): căn bậc hai nguyên, cùng khuôn tìm nhị phân "giá trị lớn nhất thỏa".
 - [367. Valid Perfect Square](05-toan-va-bit.md#p0367): kiểm tra số chính phương bằng tìm kiếm nhị phân.
-- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): tìm nhị phân trên đáp án với hàm kiểm tra phức tạp hơn.
+- [875. Koko Eating Bananas](#p0875): tìm nhị phân trên đáp án với hàm kiểm tra phức tạp hơn.
 
 ### Bài liên quan (cùng tag)
 
@@ -1990,3 +1993,245 @@ flowchart TD
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0852"></a>852. Peak Index in a Mountain Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Ternary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/peak-index-in-a-mountain-array/) · [Lời giải 4 ngôn ngữ](../../medium/0852-peak-index-in-a-mountain-array/)
+
+### Bài toán hỏi gì
+
+Mảng tăng ngặt tới một đỉnh duy nhất rồi giảm ngặt. Tìm chỉ số của đỉnh trong thời gian O(log n).
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét từ trái tới khi phần tử sau nhỏ hơn: O(n). Đúng, nhưng đề đòi O(log n), tức phải **chia đôi**.
+- **Câu hỏi then chốt:** nhìn vào một vị trí `mid` bất kỳ, ta biết được gì? So sánh `arr[mid]` với **láng giềng bên phải** `arr[mid + 1]`:
+  - Nếu `arr[mid] < arr[mid + 1]`: ta đang ở **sườn lên**, đỉnh nằm hẳn bên phải `mid`.
+  - Ngược lại: ta đang ở **sườn xuống** hoặc chính đỉnh, đỉnh nằm tại `mid` hoặc bên trái.
+- **Vì sao chặt nhị phân được:** mảng không được sắp xếp, nhưng câu hỏi "ở đây đang đi xuống không?" có dạng **sai, sai, ..., sai, đúng, đúng, ..., đúng** dọc theo mảng. Chặt nhị phân thực chất là tìm **điểm chuyển** của một tính chất đơn điệu, không cần mảng sắp xếp.
+- Đỉnh chính là vị trí **đầu tiên** mà tính chất "đi xuống" đúng.
+
+### Kiến thức cần có trước
+
+- Chặt nhị phân dạng "tìm vị trí đầu tiên thỏa mãn" với bất biến `lo < hi`, như trong [35. Search Insert Position](#p0035).
+- Bài cùng ý tưởng so sánh với láng giềng: [162. Find Peak Element](#p0162).
+
+### Ý tưởng và sơ đồ
+
+Lần theo `arr = [1, 3, 5, 7, 9, 8, 6, 4, 2, 0]` (đỉnh tại 4):
+
+```mermaid
+flowchart TD
+    A["lo=0, hi=9, mid=4<br/>9 > 8: sườn xuống → hi=4"] --> B["lo=0, hi=4, mid=2<br/>5 < 7: sườn lên → lo=3"]
+    B --> C["lo=3, hi=4, mid=3<br/>7 < 9: sườn lên → lo=4"]
+    C --> D(["lo = hi = 4: đỉnh"])
+```
+
+Quy tắc thu hẹp:
+
+```mermaid
+flowchart TD
+    M["mid = (lo + hi) / 2"] --> Q{"arr[mid] < arr[mid + 1]?"}
+    Q -- "Có: đang leo" --> R["lo = mid + 1"]
+    Q -- "Không: đang xuống hoặc ở đỉnh" --> L["hi = mid"]
+    R --> W{"lo < hi?"}
+    L --> W
+    W -- "Có" --> M
+    W -- "Không" --> E(["Trả về lo"])
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1`.
+2. Khi `lo < hi`: lấy `mid`; nếu `arr[mid] < arr[mid + 1]` thì `lo = mid + 1`, ngược lại `hi = mid`.
+3. Trả về `lo`.
+
+`mid + 1` luôn hợp lệ vì trong vòng lặp `mid < hi`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), mỗi bước loại một nửa.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Chặt nhị phân áp dụng cho **mọi tính chất đơn điệu**, không chỉ mảng sắp xếp. Hãy tìm câu hỏi có/không mà câu trả lời đổi chiều đúng một lần.
+- Khuôn `while (lo < hi)` với `hi = mid` / `lo = mid + 1` không cần biến kết quả phụ và không lặp vô hạn.
+- Bẫy: không dùng `hi = mid - 1` khi `mid` có thể chính là đáp án; trong C#/Java tính `mid = lo + (hi - lo) / 2` để tránh tràn số.
+
+### Bài nâng cao gợi ý
+
+- [162. Find Peak Element](#p0162): mảng có thể có nhiều đỉnh, cùng phép so sánh với láng giềng.
+- [1095. Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array/): tìm đỉnh, rồi chặt nhị phân trên từng sườn với chiều sắp xếp khác nhau.
+- [153. Find Minimum in Rotated Sorted Array](#p0153): tìm điểm xoay của mảng sắp xếp bị quay, cùng ý tưởng tìm điểm chuyển.
+- [845. Longest Mountain in Array](02-hai-con-tro.md#p0845): mảng có nhiều núi, tìm núi dài nhất bằng một lượt quét.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0875"></a>875. Koko Eating Bananas
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/koko-eating-bananas/) · [Lời giải 4 ngôn ngữ](../../medium/0875-koko-eating-bananas/)
+
+### Bài toán hỏi gì
+
+Có nhiều đống chuối và `h` giờ. Nếu ăn với tốc độ `k`, mỗi giờ ta ăn tối đa `k` quả từ **một** đống (đống còn ít hơn `k` thì ăn hết đống đó và chờ sang giờ sau). Tìm tốc độ nguyên nhỏ nhất để ăn hết trong `h` giờ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử `k = 1, 2, 3, ...` cho tới khi đủ nhanh. Với đống lớn tới 10^9 thì có thể phải thử cả tỷ giá trị, mỗi lần O(n): quá chậm.
+- **Quan sát then chốt:** với tốc độ `k`, đống `p` mất `ceil(p / k)` giờ. Tăng `k` thì số giờ **không bao giờ tăng**. Vậy câu hỏi "tốc độ `k` có kịp không?" có dạng `không, không, ..., không, có, có, ...`.
+- Một câu hỏi có/không đơn điệu theo đáp án là dấu hiệu của **tìm kiếm nhị phân trên đáp án**: ta không tìm trong mảng mà tìm trong khoảng giá trị có thể của `k`.
+- Khoảng tìm: từ 1 tới `max(piles)`. Tốc độ lớn hơn `max(piles)` không giúp gì thêm vì mỗi đống đã chỉ mất 1 giờ.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân, đặc biệt dạng "tìm vị trí đầu tiên thỏa điều kiện", xem [35. Search Insert Position](#p0035) và [69. Sqrt(x)](#p0069).
+- Phép chia làm tròn lên: `ceil(p / k) = (p + k - 1) // k`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `piles = [3, 6, 7, 11]`, `h = 8`:
+
+```mermaid
+flowchart LR
+    A["lo = 1, hi = 11<br/>mid = 6: 1+1+2+2 = 6 giờ ≤ 8"] -- "kịp: hi = 6" --> B["lo = 1, hi = 6<br/>mid = 3: 1+2+3+4 = 10 > 8"]
+    B -- "không kịp: lo = 4" --> C["lo = 4, hi = 6<br/>mid = 5: 1+2+2+3 = 8 ≤ 8"]
+    C -- "kịp: hi = 5" --> D["lo = 4, hi = 5<br/>mid = 4: 1+2+2+3 = 8 ≤ 8"]
+    D -- "kịp: hi = 4" --> R(["lo = hi = 4"])
+```
+
+Khung tìm kiếm nhị phân "giá trị nhỏ nhất thỏa điều kiện":
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = max(piles)"] --> Q{"lo < hi?"}
+    Q -- "Không" --> R(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi) // 2"]
+    M --> C{"hours(mid) ≤ h?"}
+    C -- "Có" --> H["hi = mid"] --> Q
+    C -- "Không" --> L["lo = mid + 1"] --> Q
+```
+
+### Các bước giải
+
+1. `lo = 1`, `hi = max(piles)`.
+2. Lặp khi `lo < hi`: tính tổng giờ ở tốc độ `mid`; kịp thì `hi = mid`, không thì `lo = mid + 1`.
+3. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M), M là đống lớn nhất.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Tìm kiếm nhị phân trên đáp án**: khi đề hỏi "giá trị nhỏ nhất/lớn nhất sao cho điều kiện X đúng" và X đơn điệu, hãy viết hàm kiểm tra X rồi tìm nhị phân.
+- Giữ bất biến rõ ràng: `hi` luôn là một giá trị kịp, đáp án nằm trong `[lo, hi]`.
+- Bẫy tràn số: tổng giờ ở tốc độ 1 có thể tới 10^13, C# phải dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1011. Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/): cùng khung, kiểm tra bằng cách chia mảng thành các đoạn liên tiếp.
+- [410. Split Array Largest Sum](#p0410): bản khó hơn của cùng ý tưởng.
+- [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/): tìm nhị phân trên số ngày, kiểm tra bằng đếm đoạn liên tiếp.
+- [69. Sqrt(x)](#p0069): bài nhập môn của tìm kiếm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0878"></a>878. Nth Magical Number
+
+**Độ khó:** Khó · **Tag:** Math, Binary Search, Least Common Multiple, Inclusion-Exclusion Principle · [Đề bài trên LeetCode](https://leetcode.com/problems/nth-magical-number/) · [Lời giải 4 ngôn ngữ](../../hard/0878-nth-magical-number/)
+
+### Bài toán hỏi gì
+
+Một số nguyên dương gọi là "kỳ diệu" nếu nó chia hết cho `a` **hoặc** cho `b`. Tìm số kỳ diệu thứ `n` (theo thứ tự tăng dần), lấy dư cho 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đi lần lượt 1, 2, 3, ... và đếm, hoặc trộn hai dãy bội số của `a` và `b` như trộn hai mảng đã sắp xếp. Cả hai đều mất O(n) với n tới 10^9: quá chậm.
+- **Đảo câu hỏi:** "số thứ n là gì?" khó, nhưng "có bao nhiêu số kỳ diệu `<= x`?" lại dễ: `x/a + x/b - x/lcm(a, b)` (chia nguyên). Số nào chia hết cho cả hai bị đếm hai lần nên trừ đi một lần: đó là **nguyên lý bao hàm và loại trừ**.
+- Hàm đếm này **không giảm** theo `x`. Vậy số kỳ diệu thứ n chính là `x` nhỏ nhất có `count(x) >= n`: **tìm kiếm nhị phân trên đáp án**.
+- Vì sao `x` tìm được chắc chắn là số kỳ diệu? Vì `count` chỉ tăng tại các số kỳ diệu: nếu `x` không kỳ diệu thì `count(x - 1) = count(x) >= n`, trái với tính nhỏ nhất.
+- Cận trên: số thứ n không vượt quá `n * min(a, b)` (chỉ tính bội của số nhỏ hơn đã đủ n số).
+
+### Kiến thức cần có trước
+
+- Ước chung lớn nhất (thuật toán Euclid) và bội chung nhỏ nhất: `lcm = a / gcd * b` (chia trước để tránh tràn).
+- Tìm kiếm nhị phân "giá trị nhỏ nhất thỏa điều kiện", như [875. Koko Eating Bananas](#p0875).
+- Nguyên lý bao hàm và loại trừ cho hai tập.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 4`, `a = 2`, `b = 3`: các số kỳ diệu là 2, 3, 4, 6, 8, 9, ... và `lcm = 6`.
+
+```mermaid
+flowchart LR
+    A["lo = 2, hi = 8<br/>mid = 5: 2 + 1 - 0 = 3 < 4"] -- "lo = 6" --> B["lo = 6, hi = 8<br/>mid = 7: 3 + 2 - 1 = 4 ≥ 4"]
+    B -- "hi = 7" --> C["lo = 6, hi = 7<br/>mid = 6: 3 + 2 - 1 = 4 ≥ 4"]
+    C -- "hi = 6" --> R(["Đáp án 6"])
+```
+
+Hàm đếm bằng bao hàm và loại trừ:
+
+```mermaid
+flowchart TD
+    X["Các số từ 1 tới x"] --> A["Bội của a: x / a"]
+    X --> B["Bội của b: x / b"]
+    A --> C["Bội chung (bị đếm 2 lần):<br/>x / lcm(a, b)"]
+    B --> C
+    C --> R(["count(x) = x/a + x/b - x/lcm"])
+```
+
+### Các bước giải
+
+1. Tính `g = gcd(a, b)`, `lcm = a / g * b`.
+2. `lo = min(a, b)`, `hi = n * min(a, b)`.
+3. Khi `lo < hi`: `mid = (lo + hi) / 2`; nếu `count(mid) >= n` thì `hi = mid`, ngược lại `lo = mid + 1`.
+4. Trả về `lo mod (10^9 + 7)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log(n · min(a, b))), khoảng 46 vòng lặp.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi "tìm phần tử thứ k" khó nhưng "đếm số phần tử `<= x`" dễ và đơn điệu, hãy tìm nhị phân trên `x`.
+- Bao hàm và loại trừ là cách đếm hợp của các tập bội số.
+- Tràn số: giá trị tới khoảng 4·10^13, C# cần `long`; JS vẫn chính xác vì dưới 2^53. Chỉ lấy dư ở bước cuối, không lấy dư trong lúc tìm kiếm.
+
+### Bài nâng cao gợi ý
+
+- [1201. Ugly Number III](https://leetcode.com/problems/ugly-number-iii/): cùng ý tưởng với ba số, bao hàm và loại trừ cho ba tập.
+- [668. Kth Smallest Number in Multiplication Table](#p0668): tìm nhị phân trên giá trị, đếm số phần tử `<= x` trong bảng.
+- [264. Ugly Number II](10-quy-hoach-dong.md#p0264): sinh dãy theo thứ tự bằng nhiều con trỏ, một cách tiếp cận khác khi n nhỏ.
+- [875. Koko Eating Bananas](#p0875): bài nhập môn của tìm kiếm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [69. Sqrt(x)](#p0069) (Binary Search, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
+- [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
+- [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
+- [441. Arranging Coins](#p0441) (Binary Search, Math)
+- [483. Smallest Good Base](#p0483) (Binary Search, Math)

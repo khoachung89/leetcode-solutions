@@ -291,7 +291,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [850. Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/): diện tích hợp các hình chữ nhật, đường quét kết hợp nén toạ độ hoặc cây phân đoạn.
+- [850. Rectangle Area II](18-mang-cong-don-va-cay-fenwick.md#p0850): diện tích hợp các hình chữ nhật, đường quét kết hợp nén toạ độ hoặc cây phân đoạn.
 - [699. Falling Squares](18-mang-cong-don-va-cay-fenwick.md#p0699): độ cao chồng khối theo thời gian, luyện cây phân đoạn trên khoảng.
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): một bài khác mà bước trộn của merge sort mang thêm thông tin.
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn nhiều danh sách đã sắp xếp, cùng ý tưởng trộn theo cặp hoặc dùng heap.
@@ -388,8 +388,8 @@ flowchart TD
 - [396. Rotate Function](05-toan-va-bit.md#p0396) (Array, Dynamic Programming, Math)
 - [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Dynamic Programming, Math)
 - [553. Optimal Division](05-toan-va-bit.md#p0553) (Array, Dynamic Programming, Math)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Dynamic Programming, Math)
+- [877. Stone Game](10-quy-hoach-dong.md#p0877) (Array, Dynamic Programming, Math)
 
 ---
 
