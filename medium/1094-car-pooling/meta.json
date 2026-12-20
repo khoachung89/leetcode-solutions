@@ -1,0 +1,8 @@
+{
+  "id": 1094,
+  "title": "Car Pooling",
+  "slug": "car-pooling",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)", "Simulation", "Prefix Sum"],
+  "technique": "Difference array over positions, then a running prefix sum"
+}

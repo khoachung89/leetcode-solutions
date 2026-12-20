@@ -1,0 +1,13 @@
+{
+  "function": "carPooling",
+  "cases": [
+    {"input": [[[2, 1, 5], [3, 3, 7]], 4], "output": false},
+    {"input": [[[2, 1, 5], [3, 3, 7]], 5], "output": true},
+    {"input": [[[2, 1, 5], [3, 5, 7]], 3], "output": true},
+    {"input": [[[1, 0, 1]], 1], "output": true},
+    {"input": [[[5, 0, 1000]], 4], "output": false},
+    {"input": [[[3, 2, 7], [3, 7, 9], [8, 3, 9]], 11], "output": true},
+    {"input": [[[2, 0, 10], [2, 0, 10], [2, 0, 10]], 5], "output": false},
+    {"input": [[[100, 999, 1000], [100, 0, 999]], 100], "output": true}
+  ]
+}

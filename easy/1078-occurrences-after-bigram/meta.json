@@ -1,0 +1,8 @@
+{
+  "id": 1078,
+  "title": "Occurrences After Bigram",
+  "slug": "occurrences-after-bigram",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Split into words and slide a window of three"
+}

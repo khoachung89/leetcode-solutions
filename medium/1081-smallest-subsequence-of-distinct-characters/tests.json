@@ -1,0 +1,13 @@
+{
+  "function": "smallestSubsequence",
+  "cases": [
+    {"input": ["bcabc"], "output": "abc"},
+    {"input": ["cbacdcbc"], "output": "acdb"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["aaaa"], "output": "a"},
+    {"input": ["zyxwvutsrqponmlkjihgfedcba"], "output": "zyxwvutsrqponmlkjihgfedcba"},
+    {"input": ["abacb"], "output": "abc"},
+    {"input": ["ecbacba"], "output": "eacb"},
+    {"input": ["leetcode"], "output": "letcod"}
+  ]
+}

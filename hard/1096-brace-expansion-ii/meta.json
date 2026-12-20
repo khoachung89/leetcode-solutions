@@ -1,0 +1,8 @@
+{
+  "id": 1096,
+  "title": "Brace Expansion II",
+  "slug": "brace-expansion-ii",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Backtracking", "Stack", "Breadth-First Search", "Sorting"],
+  "technique": "Recursive descent parser: union of concatenation products of sets"
+}

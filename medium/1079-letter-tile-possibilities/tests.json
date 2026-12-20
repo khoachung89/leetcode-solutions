@@ -1,0 +1,12 @@
+{
+  "function": "numTilePossibilities",
+  "cases": [
+    {"input": ["AAB"], "output": 8},
+    {"input": ["AAABBC"], "output": 188},
+    {"input": ["V"], "output": 1},
+    {"input": ["AAAAAAA"], "output": 7},
+    {"input": ["AB"], "output": 4},
+    {"input": ["ABCDEFG"], "output": 13699},
+    {"input": ["ZZ"], "output": 2}
+  ]
+}

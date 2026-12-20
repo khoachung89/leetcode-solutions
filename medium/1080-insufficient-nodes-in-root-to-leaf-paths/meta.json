@@ -1,0 +1,8 @@
+{
+  "id": 1080,
+  "title": "Insufficient Nodes in Root to Leaf Paths",
+  "slug": "insufficient-nodes-in-root-to-leaf-paths",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Post-order DFS that prunes children with no sufficient path"
+}
