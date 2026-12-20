@@ -1,0 +1,8 @@
+{
+  "id": 1224,
+  "title": "Maximum Equal Frequency",
+  "slug": "maximum-equal-frequency",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Counts of counts, checking three shapes per prefix"
+}

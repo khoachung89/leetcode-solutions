@@ -1,0 +1,8 @@
+{
+  "id": 1227,
+  "title": "Airplane Seat Assignment Probability",
+  "slug": "airplane-seat-assignment-probability",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming", "Brainteaser", "Probability and Statistics"],
+  "technique": "Symmetry argument (closed form)"
+}

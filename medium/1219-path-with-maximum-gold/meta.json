@@ -1,0 +1,8 @@
+{
+  "id": 1219,
+  "title": "Path with Maximum Gold",
+  "slug": "path-with-maximum-gold",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking", "Matrix"],
+  "technique": "Backtracking DFS from every gold cell"
+}
