@@ -164,6 +164,11 @@ flowchart TD
 | 2076 | [Process Restricted Friend Requests](#p2076) | Khó | Union-find, check every restriction before each merge |
 | 2092 | [Find All People With Secret](#p2092) | Khó | Union-find per time group, resetting people who did not learn it |
 | 2097 | [Valid Arrangement of Pairs](#p2097) | Khó | Eulerian path (Hierholzer's algorithm) |
+| 2101 | [Detonate the Maximum Bombs](#p2101) | Trung bình | Directed reach graph, DFS from every bomb |
+| 2115 | [Find All Possible Recipes from Given Supplies](#p2115) | Trung bình | Topological sort (Kahn's algorithm) from the supplies |
+| 2127 | [Maximum Employees to Be Invited to a Meeting](#p2127) | Khó | Functional graph: topological peel, largest cycle vs. 2-cycles with longest tails |
+| 2146 | [K Highest Ranked Items Within a Price Range](#p2146) | Trung bình | Level-by-level BFS, sort each level by (price, row, column) |
+| 2192 | [All Ancestors of a Node in a Directed Acyclic Graph](#p2192) | Trung bình | DFS from every node in increasing order |
 
 ---
 
@@ -713,10 +718,10 @@ Với đồ thị bên phải, ban đầu không môn nào có bậc vào 0, hà
 
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [2192. All Ancestors of a Node in a Directed Acyclic Graph](#p2192) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [797. All Paths From Source to Target](#p0797) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
-- [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -788,7 +793,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203): sắp xếp tô-pô hai tầng (giữa các nhóm và bên trong nhóm).
-- [2115. Find All Possible Recipes from Given Supplies](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/): Kahn trên đồ thị nguyên liệu → món ăn, với đỉnh là chuỗi.
+- [2115. Find All Possible Recipes from Given Supplies](#p2115): Kahn trên đồ thị nguyên liệu → món ăn, với đỉnh là chuỗi.
 - [329. Longest Increasing Path in a Matrix](#p0329): lưới ngầm là một DAG; có thể giải bằng Kahn theo lớp hoặc DFS có ghi nhớ.
 - [310. Minimum Height Trees](#p0310): cùng ý "bóc lớp theo bậc" nhưng trên cây vô hướng, bóc dần từ lá vào tâm.
 
@@ -1219,7 +1224,7 @@ flowchart LR
 - [1263. Minimum Moves to Move a Box to Their Target Location](#p1263) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [2146. K Highest Ranked Items Within a Price Range](#p2146) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 
 ---
 
@@ -1814,7 +1819,7 @@ flowchart TD
 - [1263. Minimum Moves to Move a Box to Their Target Location](#p1263) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [2146. K Highest Ranked Items Within a Price Range](#p2146) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 
 ---
 
@@ -3024,9 +3029,9 @@ flowchart TD
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
+- [2192. All Ancestors of a Node in a Directed Acyclic Graph](#p2192) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -3105,12 +3110,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2127. Maximum Employees to Be Invited to a Meeting](#p2127) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
-- [1462. Course Schedule IV](#p1462) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -5430,7 +5435,7 @@ flowchart TD
 - [839. Similar String Groups](#p0839) (String, Union-Find)
 - [990. Satisfiability of Equality Equations](#p0990) (String, Union-Find)
 - [1202. Smallest String With Swaps](#p1202) (String, Union-Find)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [2157. Groups of Strings](05-toan-va-bit.md#p2157) (String, Union-Find)
 
 ---
 
@@ -5962,10 +5967,10 @@ Một thứ tự nhóm hợp lệ: 0, 1, 2, 4, 3. Bên trong nhóm 0 lấy 6, 3,
 
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [2192. All Ancestors of a Node in a Directed Acyclic Graph](#p2192) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [797. All Paths From Source to Target](#p0797) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
-- [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -6223,7 +6228,7 @@ Tại sao đúng: mọi trạng thái trong tầng `d` đều có chi phí `d`, 
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [2146. K Highest Ranked Items Within a Price Range](#p2146) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 
 ---
 
@@ -7625,7 +7630,7 @@ flowchart TD
 - [207. Course Schedule](#p0207): chỉ hỏi có chu trình hay không, bài nhập môn của sắp xếp tô-pô.
 - [210. Course Schedule II](#p0210): trả về chính thứ tự tô-pô.
 - [399. Evaluate Division](#p0399): truy vấn trên đồ thị có trọng số, có thể giải bằng Floyd-Warshall hoặc DFS.
-- [2192. All Ancestors of a Node in a Directed Acyclic Graph](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/): liệt kê tập tổ tiên của mọi nút, cùng kỹ thuật lan truyền theo thứ tự tô-pô.
+- [2192. All Ancestors of a Node in a Directed Acyclic Graph](#p2192): liệt kê tập tổ tiên của mọi nút, cùng kỹ thuật lan truyền theo thứ tự tô-pô.
 
 ### Bài liên quan (cùng tag)
 
@@ -8430,7 +8435,7 @@ flowchart TD
 - [1632. Rank Transform of a Matrix](#p1632) (Array, Graph Theory, Matrix, Topological Sort)
 - [1728. Cat and Mouse II](#p1728) (Array, Graph Theory, Matrix, Topological Sort)
 - [2050. Parallel Courses III](#p2050) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
-- [207. Course Schedule](#p0207) (Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [2115. Find All Possible Recipes from Given Supplies](#p2115) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
 
 ---
 
@@ -9109,7 +9114,7 @@ flowchart LR
 
 - [1361. Validate Binary Tree Nodes](#p1361): kiểm tra một tập quan hệ có tạo thành đúng một cây không.
 - [1462. Course Schedule IV](#p1462): truy vấn quan hệ tổ tiên trong đồ thị có hướng.
-- [2192. All Ancestors of a Node in a Directed Acyclic Graph](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/): tính tập tổ tiên của từng nút.
+- [2192. All Ancestors of a Node in a Directed Acyclic Graph](#p2192): tính tập tổ tiên của từng nút.
 - [310. Minimum Height Trees](#p0310): một bài khác suy luận cấu trúc cây từ bậc của các nút.
 
 ### Bài liên quan (cùng tag)
@@ -9807,11 +9812,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [329. Longest Increasing Path in a Matrix](#p0329) (Directed Acyclic Graph, Dynamic Programming, Graph Theory, Memoization, Topological Sort)
+- [2115. Find All Possible Recipes from Given Supplies](#p2115) (Directed Acyclic Graph, Graph Theory, Hash Table, String, Topological Sort)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Dynamic Programming, Hash Table, Memoization, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Dynamic Programming, Hash Table, Memoization, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Dynamic Programming, Hash Table, Memoization, String)
 - [913. Cat and Mouse](10-quy-hoach-dong.md#p0913) (Dynamic Programming, Graph Theory, Memoization, Topological Sort)
-- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Counting, Dynamic Programming, Hash Table, String)
 
 ---
 
@@ -11026,3 +11031,448 @@ Ngõ cụt `3` được ghi **đầu tiên**, nên sau khi đảo nó nằm **cu
 - [399. Evaluate Division](#p0399) (Array, Depth-First Search, Graph Theory)
 - [851. Loud and Rich](#p0851) (Array, Depth-First Search, Graph Theory)
 - [924. Minimize Malware Spread](#p0924) (Array, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p2101"></a>2101. Detonate the Maximum Bombs
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Depth-First Search, Breadth-First Search, Graph Theory, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/detonate-the-maximum-bombs/) · [Lời giải 4 ngôn ngữ](../../medium/2101-detonate-the-maximum-bombs/)
+
+### Bài toán hỏi gì
+
+Mỗi quả bom có toạ độ tâm và bán kính nổ. Khi một quả nổ, mọi quả bom có tâm nằm trong (hoặc trên) vòng tròn nổ của nó cũng nổ theo, và dây chuyền cứ thế tiếp tục. Được kích nổ đúng một quả, hỏi tối đa bao nhiêu quả bom sẽ nổ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng trực tiếp: kích quả `s`, lặp lại "tìm quả nào trong vòng nổ của các quả đã nổ" cho tới khi không còn quả mới. Làm vậy cho mọi `s` vẫn ổn với n nhỏ, nhưng nếu mỗi lần lại tính khoảng cách từ đầu thì lãng phí và dễ viết rối.
+- **Đặt câu hỏi đúng:** "quả `i` nổ có kéo theo quả `j` không?" chỉ phụ thuộc vào cặp `(i, j)`, không phụ thuộc vào thứ tự nổ. Đó là một **cạnh của đồ thị**. Tính sẵn mọi cạnh một lần, phần còn lại là bài toán **tìm các đỉnh đến được** từ một đỉnh.
+- **Bẫy lớn nhất:** quan hệ này **có hướng**. Bom to với tới bom nhỏ, nhưng bom nhỏ chưa chắc với ngược lại. Nếu coi đồ thị là vô hướng rồi dùng Union-Find để gộp thành phần, đáp án sẽ sai. Vì vậy phải chạy DFS/BFS riêng từ từng quả.
+- **Tránh số thực:** so sánh `dx² + dy² ≤ r²` thay vì lấy căn. Với toạ độ và bán kính tới 10^5, các bình phương vượt 2^31, nên C# phải dùng `long`.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề.
+- DFS/BFS để đếm số đỉnh đến được, như trong [200. Number of Islands](#p0200) hay [841. Keys and Rooms](#p0841).
+- Khoảng cách Euclid và mẹo so sánh bình phương để tránh `sqrt`.
+- Phân biệt đồ thị có hướng và vô hướng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ba quả: A ở `(0,0)` bán kính 5, B ở `(3,4)` bán kính 1, C ở `(10,0)` bán kính 2. Khoảng cách A–B đúng bằng 5 nên A kéo theo B; B quá nhỏ để chạm A; C quá xa cả hai.
+
+```mermaid
+flowchart LR
+    A["A (0,0) r=5"] -- "d = 5 ≤ 5" --> B["B (3,4) r=1"]
+    B -. "d = 5 > 1: không nổ ngược" .-> A
+    C["C (10,0) r=2"]
+```
+
+Kích A thì nổ 2 quả, kích B hay C thì chỉ 1 quả. Nếu gộp A và B vào "một nhóm" theo kiểu vô hướng, ta sẽ tưởng kích B cũng được 2 quả, sai.
+
+Quy trình tổng thể:
+
+```mermaid
+flowchart TD
+    G["Dựng cạnh i → j khi<br/>(xi-xj)² + (yi-yj)² ≤ ri²"] --> L["Với mỗi quả s"]
+    L --> D["DFS từ s, đánh dấu seen"]
+    D --> C["count = số đỉnh đã thăm"]
+    C --> M["best = max(best, count)"]
+    M --> Q{"Còn quả s nào?"}
+    Q -- "Còn" --> L
+    Q -- "Hết" --> R(["Trả về best"])
+```
+
+### Các bước giải
+
+1. Với mọi cặp có thứ tự `(i, j)`, `i ≠ j`, thêm cạnh `i → j` nếu bình phương khoảng cách không vượt quá `ri²`.
+2. Với mỗi đỉnh xuất phát `s`, tạo mảng `seen` mới, chạy DFS bằng ngăn xếp và đếm số đỉnh thăm được.
+3. Trả về số đếm lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n³) trong trường hợp xấu nhất: dựng đồ thị O(n²), mỗi lần DFS duyệt tới O(n²) cạnh, làm n lần. Với n ≤ 100 thì rất nhẹ.
+- **Bộ nhớ:** O(n²) cho danh sách kề.
+
+### Sau bài này bạn nên biết
+
+- Khi một hiệu ứng "lan truyền" theo quan hệ cặp đôi cố định, hãy **dựng đồ thị trước**, rồi bài toán thành tìm tập đỉnh đến được.
+- Kiểm tra kỹ quan hệ có **đối xứng** không. Không đối xứng thì không dùng Union-Find, mà phải duyệt riêng từ từng đỉnh.
+- So sánh khoảng cách bằng **bình phương** để giữ số nguyên, và nhớ nguy cơ tràn số.
+- Đề hỏi "kích đúng một quả" nên đáp án nhỏ nhất là 1, kể cả khi không quả nào chạm nhau.
+
+### Bài nâng cao gợi ý
+
+- [841. Keys and Rooms](#p0841): cùng câu hỏi "đến được bao nhiêu phòng" trên đồ thị có hướng.
+- [547. Number of Provinces](#p0547): phiên bản vô hướng, ở đó Union-Find mới đúng; so sánh để thấy vì sao bài bom thì không.
+- [1971. Find if Path Exists in Graph](#p1971): bài tập cơ bản về tính liên thông bằng DFS/BFS.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Graph Theory, Math)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search)
+
+---
+
+## <a id="p2115"></a>2115. Find All Possible Recipes from Given Supplies
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) · [Lời giải 4 ngôn ngữ](../../medium/2115-find-all-possible-recipes-from-given-supplies/)
+
+### Bài toán hỏi gì
+
+Mỗi công thức nấu ăn cần một danh sách nguyên liệu, và một nguyên liệu có thể lại chính là một công thức khác. Ta có sẵn vô hạn một số nguyên liệu cơ bản. Hãy liệt kê mọi công thức có thể nấu được, theo thứ tự bất kỳ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với từng công thức, đệ quy kiểm tra xem mọi nguyên liệu của nó có làm được không. Phải nhớ kết quả để khỏi tính lại, và phải cẩn thận với vòng lặp (A cần B, B cần A) kẻo đệ quy chạy mãi. Làm được, nhưng dễ sai.
+- **Đổi góc nhìn:** thay vì hỏi "công thức này cần gì?", hãy hỏi ngược lại: *"khi vừa có thêm một thứ, những công thức nào được lợi?"*. Vẽ cạnh có hướng **nguyên liệu → công thức dùng nó**. Một công thức nấu được đúng khi mọi cạnh đi vào nó đều xuất phát từ thứ ta đã có.
+- Đó chính là **sắp xếp tô-pô theo Kahn**: mỗi công thức giữ một bộ đếm "còn thiếu bao nhiêu nguyên liệu" (bậc vào). Hàng đợi khởi đầu bằng các nguyên liệu sẵn có; lấy một thứ ra thì trừ bộ đếm của các công thức dùng nó; công thức nào về 0 thì nấu được và trở thành nguyên liệu mới, vào hàng đợi.
+- **Phần thưởng:** công thức nằm trong vòng lặp, hoặc cần một nguyên liệu không bao giờ có, đơn giản là **không bao giờ về 0**. Không cần phát hiện chu trình riêng.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị có hướng bằng bảng băm từ tên đỉnh tới danh sách đỉnh kề.
+- Bậc vào của đỉnh và thuật toán Kahn: [207. Course Schedule](#p0207), [210. Course Schedule II](#p0210).
+- Duyệt BFS bằng hàng đợi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: công thức `bread` cần `yeast, flour`; `sandwich` cần `bread, meat`; `burger` cần `sandwich, meat, bread`. Sẵn có `yeast, flour, meat`.
+
+```mermaid
+flowchart LR
+    Y["yeast"] --> B["bread (cần 2)"]
+    F["flour"] --> B
+    B --> S["sandwich (cần 2)"]
+    M["meat"] --> S
+    S --> G["burger (cần 3)"]
+    M --> G
+    B --> G
+```
+
+Hàng đợi chạy như sau:
+
+```mermaid
+flowchart TD
+    Q0["Hàng đợi: yeast, flour, meat"] --> A["Lấy yeast, flour: bread còn 0<br/>nấu bread, đưa vào hàng đợi"]
+    A --> B2["Lấy meat: sandwich còn 1, burger còn 2"]
+    B2 --> C["Lấy bread: sandwich còn 0, burger còn 1<br/>nấu sandwich"]
+    C --> D["Lấy sandwich: burger còn 0<br/>nấu burger"]
+    D --> R(["Kết quả: bread, sandwich, burger"])
+```
+
+Nếu thêm hai công thức `x` cần `y` và `y` cần `x`, bộ đếm của chúng mãi là 1: không ai đẩy chúng vào hàng đợi, nên chúng tự động bị loại.
+
+### Các bước giải
+
+1. Với mỗi công thức `r`: `need[r] = số nguyên liệu`; với mỗi nguyên liệu `ing` của nó, thêm `r` vào `users[ing]`.
+2. Đưa toàn bộ nguyên liệu sẵn có vào hàng đợi.
+3. Lấy từng phần tử ra; với mỗi công thức `r` trong `users[phần tử]`, giảm `need[r]`. Khi `need[r]` về 0, ghi `r` vào kết quả và đưa `r` vào hàng đợi.
+4. Trả về danh sách đã ghi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(R + I + S), với I là tổng số mục nguyên liệu: mỗi cạnh được xét một lần khi đỉnh nguồn rời hàng đợi.
+- **Bộ nhớ:** O(R + I) cho bộ đếm và danh sách kề ngược.
+
+### Sau bài này bạn nên biết
+
+- **Dấu hiệu Kahn:** "một thứ sẵn sàng khi mọi thứ nó phụ thuộc đã sẵn sàng" là sắp xếp tô-pô bằng bộ đếm bậc vào.
+- **Đảo chiều cạnh** (từ "cần gì" sang "ai dùng mình") biến bài toán đệ quy có nhớ thành một lượt BFS gọn gàng.
+- Kahn **tự xử lý chu trình**: đỉnh trong chu trình không bao giờ đạt bậc vào 0. Đây cũng là cách kiểm tra đồ thị có chu trình hay không.
+- Nguyên liệu không phải công thức và không có sẵn thì không bao giờ vào hàng đợi, nên mọi công thức cần nó bị chặn đúng như mong muốn.
+- Đỉnh ở đây là chuỗi, nên dùng bảng băm thay vì mảng chỉ số.
+
+### Bài nâng cao gợi ý
+
+- [207. Course Schedule](#p0207): cùng mô hình phụ thuộc, chỉ hỏi có hoàn thành được tất cả hay không.
+- [210. Course Schedule II](#p0210): trả về luôn thứ tự tô-pô, đúng thứ tự Kahn sinh ra.
+- [802. Find Eventual Safe States](#p0802): tìm các đỉnh không dẫn vào chu trình, giải bằng Kahn trên đồ thị đảo chiều.
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203): sắp xếp tô-pô hai tầng, giữa các nhóm và bên trong mỗi nhóm.
+
+### Bài liên quan (cùng tag)
+
+- [1857. Largest Color Value in a Directed Graph](#p1857) (Directed Acyclic Graph, Graph Theory, Hash Table, String, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [851. Loud and Rich](#p0851) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1591. Strange Printer II](#p1591) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [2050. Parallel Courses III](#p2050) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+
+---
+
+## <a id="p2127"></a>2127. Maximum Employees to Be Invited to a Meeting
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Depth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/) · [Lời giải 4 ngôn ngữ](../../hard/2127-maximum-employees-to-be-invited-to-a-meeting/)
+
+### Bài toán hỏi gì
+
+Mỗi nhân viên có đúng một đồng nghiệp yêu thích (không phải chính mình) và chỉ dự họp nếu được ngồi **cạnh** người đó ở một bàn tròn. Hãy tìm số nhân viên lớn nhất có thể mời sao cho ai cũng ngồi cạnh người mình yêu thích.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con và mọi cách xếp chỗ: không tưởng.
+- **Mô hình hoá:** vẽ mũi tên từ mỗi người tới người họ thích. Mỗi đỉnh có **đúng một** cạnh đi ra, nên đồ thị là **đồ thị hàm** (functional graph): mỗi thành phần liên thông là **một chu trình** với các cây treo vào nó.
+- **Câu hỏi then chốt:** một bàn hợp lệ trông như thế nào? Mỗi ghế chỉ có hai hàng xóm, nên có đúng hai kiểu bàn:
+  1. **Một chu trình dài ≥ 3:** mọi người ngồi theo vòng, ai cũng cạnh người mình thích. Hai hàng xóm của mỗi người đều đã là thành viên chu trình, nên **không ai khác chen vào được**, và cả bàn chỉ chứa được một chu trình như vậy. Ta lấy chu trình dài nhất.
+  2. **Cặp thích nhau (chu trình độ dài 2):** `a` và `b` ngồi cạnh nhau là đủ cho cả hai, nên mỗi người còn **một bên trống**. Bên `a` có thể nối một chuỗi dài nhất những người "chỉ vào" `a` (mỗi người ngồi cạnh người mình thích), tương tự bên `b`. Kết quả là một **đoạn thẳng** mà hai đầu không cần ai cả, nên đoạn của **mọi cặp** có thể xếp nối nhau quanh cùng một bàn.
+- Đáp án = `max(chu trình dài nhất có độ dài ≥ 3, tổng theo mọi cặp của (2 + chuỗi dài nhất vào a + chuỗi dài nhất vào b))`.
+- **Tính chuỗi dài nhất thế nào?** Bóc dần các lá bằng **sắp xếp tô-pô** (thuật toán Kahn): đỉnh có bậc vào 0 không nằm trên chu trình; khi gỡ nó, truyền `chain[v] = max(chain[v], chain[u] + 1)` sang đỉnh nó thích. Những đỉnh không bao giờ bị gỡ chính là các đỉnh trên chu trình, và `chain` của chúng là độ dài nhánh cây dài nhất đi vào.
+
+### Kiến thức cần có trước
+
+- Sắp xếp tô-pô bằng bậc vào (Kahn), như [207. Course Schedule](#p0207).
+- Cấu trúc đồ thị hàm: mỗi thành phần có đúng một chu trình.
+- Quy hoạch động trên DAG: độ dài đường đi dài nhất.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `favorite = [3, 0, 1, 4, 1]`: chu trình `0 → 3 → 4 → 1 → 0` dài 4, đỉnh 2 treo vào 1.
+
+```mermaid
+flowchart LR
+    N2["2"] --> N1["1"]
+    N1 --> N0["0"]
+    N0 --> N3["3"]
+    N3 --> N4["4"]
+    N4 --> N1
+```
+
+Đỉnh 2 bị bóc (bậc vào 0); còn lại một chu trình độ dài 4 ≥ 3, không có cặp nào, nên đáp án là 4. Đỉnh 2 không thể vào bàn vì cả hai bên của 1 đã có người trong chu trình.
+
+Kiểu bàn thứ hai, ví dụ `favorite = [1, 0, 0, 2, 1, 4]`: cặp `0 ↔ 1`, chuỗi `3 → 2 → 0` và `5 → 4 → 1`:
+
+```mermaid
+flowchart LR
+    N3["3"] --> N2["2"] --> N0["0"]
+    N0 <--> N1["1"]
+    N5["5"] --> N4["4"] --> N1
+```
+
+Xếp thành đoạn thẳng `3 - 2 - 0 - 1 - 4 - 5`: 6 người, cả hai đầu (3 và 5) đều ngồi cạnh người mình thích. Nhiều đoạn như vậy nối nhau được quanh cùng một bàn.
+
+Toàn bộ thuật toán:
+
+```mermaid
+flowchart TD
+    A["Tính bậc vào"] --> B["Đưa đỉnh bậc vào 0 vào hàng đợi"]
+    B --> C["Lấy u, v = favorite[u]<br/>chain[v] = max(chain[v], chain[u] + 1)<br/>giảm bậc vào của v"]
+    C --> D{"Hàng đợi rỗng?"}
+    D -- "Chưa" --> C
+    D -- "Rồi" --> E["Mỗi đỉnh còn lại: đi hết chu trình, đo độ dài L"]
+    E --> F{"L == 2?"}
+    F -- "Có" --> G["pairs += 2 + chain[a] + chain[b]"]
+    F -- "Không" --> H["best = max(best, L)"]
+    G --> R(["Trả về max(best, pairs)"])
+    H --> R
+```
+
+### Các bước giải
+
+1. Tính bậc vào của mọi đỉnh; đưa các đỉnh bậc vào 0 vào hàng đợi.
+2. Lấy `u` ra, cập nhật `chain[favorite[u]]`, giảm bậc vào của `favorite[u]` và đưa vào hàng đợi khi về 0.
+3. Duyệt các đỉnh còn bậc vào > 0: đi vòng theo `favorite`, đặt bậc vào về 0 để đánh dấu đã thăm, đếm độ dài `L`.
+4. `L == 2` thì cộng `2 + chain[i] + chain[favorite[i]]` vào tổng các cặp; ngược lại cập nhật chu trình dài nhất.
+5. Trả về giá trị lớn hơn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi đỉnh bị bóc hoặc được đi qua trên chu trình đúng một lần.
+- **Bộ nhớ:** O(n) cho bậc vào, `chain` và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- "Mỗi phần tử trỏ tới đúng một phần tử khác" ⇒ **đồ thị hàm**: chu trình + cây treo. Rất nhiều bài khó quy về cấu trúc này.
+- **Bóc lá bằng Kahn** vừa tách được các đỉnh chu trình, vừa tính DP độ sâu cây theo thứ tự tô-pô.
+- Phân tích theo **hình dạng lời giải** (vòng tròn kín hay đoạn thẳng mở) trước khi lập trình; chi tiết "các đoạn của mọi cặp cộng dồn được, còn chu trình lớn chỉ lấy một" là bẫy chính của bài.
+- Đánh dấu đã thăm bằng cách đặt bậc vào về 0 giúp tiết kiệm một mảng.
+
+### Bài nâng cao gợi ý
+
+- [207. Course Schedule](#p0207): sắp xếp tô-pô cơ bản, phát hiện chu trình.
+- [2360. Longest Cycle in a Graph](https://leetcode.com/problems/longest-cycle-in-a-graph/): tìm chu trình dài nhất trong đồ thị mỗi đỉnh có tối đa một cạnh ra.
+- [802. Find Eventual Safe States](#p0802): bóc đỉnh theo bậc (trên đồ thị đảo) để tách phần không thuộc chu trình.
+- [2050. Parallel Courses III](#p2050): DP đường đi dài nhất theo thứ tự tô-pô.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Depth-First Search, Dynamic Programming, Graph Theory, Topological Sort)
+- [802. Find Eventual Safe States](#p0802) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Graph Theory, Topological Sort)
+- [851. Loud and Rich](#p0851) (Array, Depth-First Search, Graph Theory, Topological Sort)
+- [1728. Cat and Mouse II](#p1728) (Array, Dynamic Programming, Graph Theory, Topological Sort)
+- [2050. Parallel Courses III](#p2050) (Array, Dynamic Programming, Graph Theory, Topological Sort)
+
+---
+
+## <a id="p2146"></a>2146. K Highest Ranked Items Within a Price Range
+
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/k-highest-ranked-items-within-a-price-range/) · [Lời giải 4 ngôn ngữ](../../medium/2146-k-highest-ranked-items-within-a-price-range/)
+
+### Bài toán hỏi gì
+
+Một lưới gồm tường (0), ô trống (1) và ô có hàng (số lớn hơn 1 là giá). Từ ô xuất phát, đi bốn hướng, hãy tìm tối đa `k` món hàng đi tới được và có giá trong một khoảng cho trước, xếp hạng theo: quãng đường ngắn hơn, rồi giá thấp hơn, rồi hàng nhỏ hơn, rồi cột nhỏ hơn. Trả về vị trí của chúng theo thứ hạng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS toàn bộ lưới để có khoảng cách mọi ô, gom mọi món hợp lệ thành bộ `(khoảng cách, giá, hàng, cột)`, sắp xếp rồi lấy `k` món đầu. Đúng, O(RC log RC), chấp nhận được, nhưng luôn duyệt hết lưới.
+- **Quan sát:** khoá xếp hạng đầu tiên là **khoảng cách ngắn nhất trên lưới không trọng số**, chính là thứ BFS sinh ra theo thứ tự tăng dần. Nếu BFS **theo từng tầng**, mọi ô trong một tầng có cùng khoảng cách, nên trong tầng chỉ cần sắp theo `(giá, hàng, cột)`.
+- Các tầng ra đời theo khoảng cách tăng dần, vì vậy ta nối kết quả của từng tầng vào đáp án và **dừng ngay** khi đủ `k` món, không phải duyệt phần còn lại của lưới.
+- Bẫy nhỏ: giá trị 1 là ô trống, không phải hàng, kể cả khi khoảng giá bắt đầu từ 1.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới, xem [1091. Shortest Path in Binary Matrix](#p1091).
+- BFS theo tầng (xử lý cả hàng đợi của một mức trước khi sang mức sau).
+- Sắp xếp theo nhiều khoá (so sánh bộ / tuple).
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp chính, mỗi lượt là một tầng khoảng cách:
+
+```mermaid
+flowchart TD
+    S["level = ô xuất phát<br/>đánh dấu đã thăm"] --> Q{"level rỗng<br/>hoặc đã đủ k?"}
+    Q -- "Có" --> R(["Trả về kết quả"])
+    Q -- "Không" --> F["Lọc ô có giá trong khoảng, khác 1"]
+    F --> SO["Sắp theo (giá, hàng, cột)<br/>nối vào kết quả tới khi đủ k"]
+    SO --> N["Tầng kế: hàng xóm chưa thăm, không phải tường"]
+    N --> Q
+```
+
+Ví dụ lưới `[[1,2,0,1],[1,3,0,1],[0,2,5,1]]`, giá `[2, 5]`, xuất phát `(0,0)`, `k = 3`:
+
+```mermaid
+flowchart LR
+    L0["Tầng 0: (0,0) giá 1, bỏ"] --> L1["Tầng 1: (0,1) giá 2, (1,0) trống"]
+    L1 --> L2["Tầng 2: (1,1) giá 3"]
+    L2 --> L3["Tầng 3: (2,1) giá 2"]
+    L3 --> R(["(0,1), (1,1), (2,1): đủ 3"])
+```
+
+Món ở `(2,2)` giá 5 cũng hợp lệ nhưng ở tầng 4, ta đã dừng trước đó.
+
+### Các bước giải
+
+1. Đánh dấu ô xuất phát; `level = [start]`, `result = []`.
+2. Khi `level` khác rỗng và `result` chưa đủ `k`:
+   - Lọc các ô trong `level` có giá trị khác 1 và nằm trong `[low, high]`; sắp theo `(giá, hàng, cột)`; nối vào `result` cho tới khi đủ `k`.
+   - Tạo tầng kế từ các hàng xóm chưa thăm, không phải tường; đánh dấu đã thăm khi đưa vào.
+3. Trả về `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(RC log RC) trong trường hợp xấu nhất do sắp xếp; phần BFS là O(RC).
+- **Bộ nhớ:** O(RC) cho mảng đã thăm và các tầng.
+
+### Sau bài này bạn nên biết
+
+- BFS theo tầng biến khoá "khoảng cách" thành **thứ tự tự nhiên**, chỉ còn sắp các khoá phụ trong từng tầng.
+- Đánh dấu đã thăm **khi đưa vào hàng đợi**, không phải khi lấy ra, để tránh một ô vào hàng đợi nhiều lần.
+- Đọc kỹ ý nghĩa giá trị đặc biệt (ô 1 là sàn trống) để không tính nhầm.
+- Có thể thay sắp xếp bằng heap kích thước `k` nếu cần tối ưu thêm.
+
+### Bài nâng cao gợi ý
+
+- [542. 01 Matrix](#p0542): BFS đa nguồn để có khoảng cách cho mọi ô.
+- [1926. Nearest Exit from Entrance in Maze](#p1926): BFS từ một ô, dừng ở mục tiêu gần nhất.
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692): lấy top k với khoá phụ phá hoà, có thể làm bằng heap.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix, Sorting)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [675. Cut Off Trees for Golf Event](#p0675) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [1263. Minimum Moves to Move a Box to Their Target Location](#p1263) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Heap (Priority Queue), Matrix, Sorting)
+
+---
+
+## <a id="p2192"></a>2192. All Ancestors of a Node in a Directed Acyclic Graph
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/) · [Lời giải 4 ngôn ngữ](../../medium/2192-all-ancestors-of-a-node-in-a-directed-acyclic-graph/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị có hướng không chu trình (DAG) với các đỉnh `0..n-1`. Với mỗi đỉnh, liệt kê tất cả các đỉnh có đường đi tới nó (tổ tiên của nó), theo thứ tự tăng dần.
+
+### Cách nghĩ
+
+- **Hướng thứ nhất: đi ngược.** Với mỗi đỉnh `v`, duyệt ngược các cạnh để tìm mọi đỉnh tới được `v`, rồi sắp xếp. Đúng, nhưng phải sắp xếp n danh sách.
+- **Hướng thứ hai: gộp theo thứ tự tô-pô.** Tổ tiên của `v` = các cha trực tiếp cộng tổ tiên của các cha. Dùng tập hợp để gộp, cuối cùng vẫn phải sắp xếp, và tốn bộ nhớ cho các tập.
+- **Đổi góc nhìn:** "`a` là tổ tiên của `v`" tương đương "`v` đi tới được từ `a`". Vậy hãy chạy DFS **xuôi** từ từng đỉnh `a` và ghi `a` vào danh sách của mọi đỉnh mà nó chạm tới.
+- Điểm đẹp: nếu chạy lần lượt `a = 0, 1, 2, ...` thì mỗi danh sách nhận tổ tiên **theo thứ tự tăng dần một cách tự nhiên**, không cần sắp xếp. Mảng `seen` riêng cho mỗi lượt DFS bảo đảm không ghi trùng.
+- Với n ≤ 1000 và số cạnh ≤ 2000, n lượt duyệt O(n + m) là hoàn toàn chấp nhận được.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề.
+- DFS/BFS lặp bằng ngăn xếp hoặc hàng đợi, có đánh dấu đã thăm.
+- Khái niệm DAG và thứ tự tô-pô, như trong [207. Course Schedule](#p0207) và [210. Course Schedule II](#p0210).
+
+### Ý tưởng và sơ đồ
+
+Một DAG nhỏ:
+
+```mermaid
+flowchart LR
+    N0(("0")) --> N3(("3"))
+    N0 --> N4(("4"))
+    N1(("1")) --> N3
+    N2(("2")) --> N4
+    N3 --> N5(("5"))
+    N3 --> N6(("6"))
+    N4 --> N6
+```
+
+Lần lượt chạy DFS từ 0, 1, 2 và ghi chủ của lượt duyệt vào các đỉnh chạm được:
+
+```mermaid
+flowchart TD
+    A["DFS từ 0: chạm 3, 4, 5, 6<br/>ghi 0 vào danh sách của chúng"] --> B["DFS từ 1: chạm 3, 5, 6<br/>ghi 1"]
+    B --> C["DFS từ 2: chạm 4, 6<br/>ghi 2"]
+    C --> D["DFS từ 3: chạm 5, 6<br/>ghi 3"]
+    D --> E["DFS từ 4: chạm 6<br/>ghi 4"]
+    E --> R(["Đỉnh 6: [0, 1, 2, 3, 4], đã tăng dần"])
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề theo chiều cạnh.
+2. Với `src` từ `0` đến `n - 1`: chạy DFS lặp từ `src`, đánh dấu `seen[v] = src` khi gặp đỉnh mới.
+3. Mỗi đỉnh mới `v` gặp được: thêm `src` vào `result[v]`.
+4. Trả về `result`.
+
+Mẹo cài đặt: thay vì tạo mảng `seen` mới cho mỗi lượt, lưu **mã lượt duyệt** vào `seen[v]`; `seen[v] == src` nghĩa là đã thăm trong lượt này.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · (n + m)): mỗi đỉnh là gốc của một lượt duyệt.
+- **Bộ nhớ:** O(n + m) cho đồ thị, cộng O(n²) cho kết quả trong trường hợp xấu nhất.
+
+### Sau bài này bạn nên biết
+
+- **Đảo quan hệ** (tổ tiên ↔ khả năng tới được) có thể biến bài toán khó thành duyệt đồ thị đơn giản.
+- **Thứ tự duyệt gốc quyết định thứ tự kết quả**: chọn khéo thì không cần sắp xếp.
+- Kỹ thuật đánh dấu bằng mã lượt duyệt giúp tránh khởi tạo lại mảng n lần.
+- Khi đồ thị lớn hơn nhiều, cân nhắc bitset hoặc gộp theo thứ tự tô-pô để giảm chi phí.
+
+### Bài nâng cao gợi ý
+
+- [1462. Course Schedule IV](#p1462): truy vấn "a có phải tiền đề của b" chính là quan hệ tổ tiên.
+- [797. All Paths From Source to Target](#p0797): duyệt mọi đường đi trong DAG.
+- [1557. Minimum Number of Vertices to Reach All Nodes](01-mang-va-bang-bam.md#p1557): các đỉnh không có tổ tiên nào.
+- [210. Course Schedule II](#p0210): sắp xếp tô-pô, nền tảng cho cách gộp tổ tiên theo thứ tự.
+
+### Bài liên quan (cùng tag)
+
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [797. All Paths From Source to Target](#p0797) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)

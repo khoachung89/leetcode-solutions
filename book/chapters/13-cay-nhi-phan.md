@@ -158,6 +158,7 @@ flowchart TD
 | 1932 | [Merge BSTs to Create Single BST](#p1932) | Khó | Pick the root that is no leaf, graft trees at matching leaves while checking BST bounds |
 | 2003 | [Smallest Missing Genetic Value in Each Subtree](#p2003) | Khó | Walk up from the node holding 1, DFS new subtrees into a seen set |
 | 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](#p2096) | Trung bình | Root-to-node paths, strip the common prefix (LCA) |
+| 2196 | [Create Binary Tree From Descriptions](#p2196) | Trung bình | Hash map of nodes; root is the parent that is never a child |
 
 ---
 
@@ -9914,3 +9915,86 @@ Nếu đích nằm trong cây con của nút xuất phát, phần còn lại c�
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [257. Binary Tree Paths](#p0257) (Binary Tree, Depth-First Search, String, Tree)
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Depth-First Search, String, Tree)
+
+---
+
+## <a id="p2196"></a>2196. Create Binary Tree From Descriptions
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/create-binary-tree-from-descriptions/) · [Lời giải 4 ngôn ngữ](../../medium/2196-create-binary-tree-from-descriptions/)
+
+### Bài toán hỏi gì
+
+Một cây nhị phân có các giá trị đôi một khác nhau được mô tả bằng danh sách các liên kết cha-con, mỗi liên kết cho biết con nằm bên trái hay bên phải. Hãy dựng lại cây và trả về gốc.
+
+### Cách nghĩ
+
+- **Khó khăn:** các liên kết đến theo thứ tự bất kỳ. Một nút có thể được nhắc tới như con trước khi xuất hiện như cha, và ngược lại. Không thể "dựng từ gốc xuống" vì chưa biết gốc là ai.
+- **Câu hỏi then chốt:** làm sao để mọi lần nhắc tới cùng một giá trị đều trỏ về **cùng một đối tượng nút**? Trả lời: bảng băm `giá trị → nút`, tạo nút ở lần gặp đầu tiên (mẫu "get or create").
+- Khi đã có bảng băm, mỗi mô tả chỉ là một phép gán `cha.left = con` hoặc `cha.right = con`, thứ tự xử lý không còn quan trọng.
+- **Tìm gốc:** gốc là nút duy nhất không có cha. Ghi lại mọi giá trị từng xuất hiện ở vai trò con; giá trị cha nào không nằm trong tập đó chính là gốc.
+
+### Kiến thức cần có trước
+
+- Cấu trúc `TreeNode` và cách gắn con trái/phải.
+- Bảng băm và tập hợp.
+- Ý niệm "nút không có cạnh vào là gốc" (bậc vào bằng 0), như khi kiểm tra cây ở [1361. Validate Binary Tree Nodes](14-do-thi-bfs-dfs.md#p1361).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ mô tả `[[20,15,1], [20,17,0], [50,20,1], [50,80,0], [80,19,1]]`:
+
+```mermaid
+flowchart TD
+    N50(("50")) -- "trái" --> N20(("20"))
+    N50 -- "phải" --> N80(("80"))
+    N20 -- "trái" --> N15(("15"))
+    N20 -- "phải" --> N17(("17"))
+    N80 -- "trái" --> N19(("19"))
+```
+
+Tập con là `{15, 17, 20, 80, 19}`. Các giá trị cha là 20, 50, 80; chỉ 50 không nằm trong tập con, nên 50 là gốc.
+
+Xử lý từng mô tả:
+
+```mermaid
+flowchart LR
+    D["[cha, con, isLeft]"] --> G["Lấy hoặc tạo nút cha và nút con"]
+    G --> Q{"isLeft == 1?"}
+    Q -- "Có" --> L["cha.left = con"]
+    Q -- "Không" --> R["cha.right = con"]
+    L --> C["Thêm con vào tập con"]
+    R --> C
+```
+
+### Các bước giải
+
+1. Với mỗi mô tả: lấy hoặc tạo hai nút, nối con vào đúng phía của cha, thêm giá trị con vào tập `children`.
+2. Duyệt lại các giá trị cha; trả về nút của giá trị đầu tiên không có trong `children`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m) với m là số mô tả; mỗi mô tả tốn O(1) trung bình.
+- **Bộ nhớ:** O(m) cho bảng băm và tập con.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"lấy hoặc tạo" bằng bảng băm** để dựng cấu trúc liên kết từ dữ liệu không theo thứ tự (cây, đồ thị, danh sách).
+- Gốc của cây = nút có **bậc vào bằng 0**; cùng ý tưởng dùng cho sắp xếp tô-pô.
+- Đề đảm bảo giá trị khác nhau nên có thể dùng giá trị làm khoá; nếu không, cần một định danh khác.
+- Nút lá không bao giờ xuất hiện ở vị trí cha, nên chỉ cần tìm gốc trong các giá trị cha.
+
+### Bài nâng cao gợi ý
+
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105): dựng cây từ duyệt tiền thứ tự và trung thứ tự.
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106): dựng cây từ duyệt trung thứ tự và hậu thứ tự.
+- [1361. Validate Binary Tree Nodes](14-do-thi-bfs-dfs.md#p1361): kiểm tra một tập liên kết có tạo thành đúng một cây không.
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297): chuyển cây thành chuỗi và dựng lại.
+
+### Bài liên quan (cùng tag)
+
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Hash Table, Tree)
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Hash Table, Tree)
+- [889. Construct Binary Tree from Preorder and Postorder Traversal](#p0889) (Array, Binary Tree, Hash Table, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Hash Table, Tree)
+- [1932. Merge BSTs to Create Single BST](#p1932) (Array, Binary Tree, Hash Table, Tree)
+- [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Tree)

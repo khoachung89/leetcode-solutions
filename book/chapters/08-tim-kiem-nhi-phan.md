@@ -93,6 +93,9 @@ flowchart TD
 | 2064 | [Minimized Maximum of Products Distributed to Any Store](#p2064) | Trung bình | Binary search on the answer with a ceiling-division count |
 | 2070 | [Most Beautiful Item for Each Query](#p2070) | Trung bình | Sort by price, prefix maximum of beauty, binary search each query |
 | 2071 | [Maximum Number of Tasks You Can Assign](#p2071) | Khó | Binary search on k with a greedy deque check |
+| 2111 | [Minimum Operations to Make the Array K-Increasing](#p2111) | Khó | Split into k chains, longest non-decreasing subsequence by patience sorting |
+| 2141 | [Maximum Running Time of N Computers](#p2141) | Khó | Greedy: retire oversized batteries, then average |
+| 2187 | [Minimum Time to Complete Trips](#p2187) | Trung bình | Binary search on the answer |
 
 ---
 
@@ -186,7 +189,7 @@ Kiểm tra: gộp lại là `1 3 7 8 9 10 11`, phần tử giữa đúng là 8. 
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Divide and Conquer)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Search, Divide and Conquer)
 - [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Search, Divide and Conquer)
-- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [2179. Count Good Triplets in an Array](18-mang-cong-don-va-cay-fenwick.md#p2179) (Array, Binary Search, Divide and Conquer)
 
 ---
 
@@ -3765,7 +3768,7 @@ flowchart TD
 - [875. Koko Eating Bananas](#p0875): tìm nhị phân trên tốc độ, hàm kiểm tra là một vòng cộng đơn giản.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): cùng khuôn "giá trị khả thi nhỏ nhất", hàm kiểm tra tham lam.
 - [1954. Minimum Garden Perimeter to Collect Enough Apples](05-toan-va-bit.md#p1954): tìm nhị phân kết hợp công thức tổng đóng, rất giống bài này.
-- [2141. Maximum Running Time of N Computers](https://leetcode.com/problems/maximum-running-time-of-n-computers/): tìm nhị phân trên đáp án với hàm kiểm tra tinh tế hơn.
+- [2141. Maximum Running Time of N Computers](#p2141): tìm nhị phân trên đáp án với hàm kiểm tra tinh tế hơn.
 
 ### Bài liên quan (cùng tag)
 
@@ -3925,7 +3928,7 @@ flowchart TD
 - [875. Koko Eating Bananas](#p0875): cùng khuôn "tốc độ nhỏ nhất để xong trong h giờ", cũng làm tròn lên.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): tìm nhị phân trên sức chứa, hàm kiểm tra là tham lam.
 - [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm nhị phân trên số ngày với hàm kiểm tra đếm đoạn liên tiếp.
-- [2187. Minimum Time to Complete Trips](https://leetcode.com/problems/minimum-time-to-complete-trips/): tìm nhị phân trên thời gian, chú ý cận trên và tràn số.
+- [2187. Minimum Time to Complete Trips](#p2187): tìm nhị phân trên thời gian, chú ý cận trên và tràn số.
 
 ### Bài liên quan (cùng tag)
 
@@ -4607,7 +4610,7 @@ Ví dụ `tasks = [5, 9, 8, 5, 9]`, `workers = [1, 6, 4, 2, 6]`, 1 viên thuốc
 
 - [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826): ghép công nhân với việc sau khi sắp xếp, phiên bản không có thuốc.
 - [881. Boats to Save People](02-hai-con-tro.md#p0881): tham lam hai con trỏ trên mảng đã sắp xếp, ghép phần tử nặng nhất với nhẹ nhất.
-- [2141. Maximum Running Time of N Computers](https://leetcode.com/problems/maximum-running-time-of-n-computers/): tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
+- [2141. Maximum Running Time of N Computers](#p2141): tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): bài nhập môn của mẫu tìm kiếm nhị phân trên đáp án.
 
 ### Bài liên quan (cùng tag)
@@ -4618,3 +4621,244 @@ Ví dụ `tasks = [5, 9, 8, 5, 9]`, `workers = [1, 6, 4, 2, 6]`, 1 viên thuốc
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting, Two Pointers)
 - [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p2111"></a>2111. Minimum Operations to Make the Array K-Increasing
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-the-array-k-increasing/) · [Lời giải 4 ngôn ngữ](../../hard/2111-minimum-operations-to-make-the-array-k-increasing/)
+
+### Bài toán hỏi gì
+
+Một mảng gọi là "k-tăng" nếu mỗi phần tử không lớn hơn phần tử đứng sau nó `k` vị trí. Mỗi thao tác được thay một phần tử bằng số nguyên dương bất kỳ. Tìm số thao tác ít nhất để mảng thành k-tăng.
+
+### Cách nghĩ
+
+- **Bước 1, tách bài:** điều kiện chỉ nối các chỉ số cách nhau đúng `k`. Vậy mảng tách thành `k` **dãy độc lập**: chỉ số `r, r + k, r + 2k, ...` với mỗi `r < k`. Mỗi dãy phải thành **không giảm**, và việc sửa dãy này không ảnh hưởng dãy kia. Đáp án là tổng chi phí của từng dãy.
+- **Bước 2, đổi "sửa ít nhất" thành "giữ nhiều nhất":** các phần tử không bị sửa phải tự chúng đã tạo thành một **dãy con không giảm**. Ngược lại, mọi dãy con không giảm đều giữ lại được, vì các phần tử bị sửa có thể gán giá trị kẹp giữa hai hàng xóm được giữ (đề cho phép số nguyên dương bất kỳ, và các giá trị bằng nhau được phép). Nên chi phí của một dãy = độ dài − **dãy con không giảm dài nhất**.
+- **Bước 3, tính nhanh:** dãy con tăng dài nhất bằng DP O(m²) là quá chậm với n tới 10^5. Dùng kỹ thuật **patience sorting**: giữ mảng `tails`, `tails[L]` là giá trị cuối nhỏ nhất có thể của một dãy con độ dài `L + 1`; mỗi phần tử mới tìm chỗ bằng tìm kiếm nhị phân.
+- **Bẫy:** vì cho phép **bằng nhau**, phải tìm vị trí đầu tiên có `tails` **lớn hơn ngặt** `x` (upper bound). Nếu dùng lower bound như bài tăng ngặt, dãy `[2, 2, 2]` sẽ chỉ được tính độ dài 1.
+
+### Kiến thức cần có trước
+
+- Dãy con tăng dài nhất bằng patience sorting, bài [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300).
+- Tìm kiếm nhị phân lower bound và upper bound.
+- Ý tưởng "tách bài toán thành các phần độc lập" khi ràng buộc chỉ nối một số chỉ số với nhau.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `arr = [4, 1, 5, 2, 6, 2]`, `k = 3`: ba dãy độc lập.
+
+```mermaid
+flowchart LR
+    A["arr = 4 1 5 2 6 2"] --> C0["r=0: chỉ số 0, 3 → [4, 2]<br/>dài nhất 1, sửa 1"]
+    A --> C1["r=1: chỉ số 1, 4 → [1, 6]<br/>dài nhất 2, sửa 0"]
+    A --> C2["r=2: chỉ số 2, 5 → [5, 2]<br/>dài nhất 1, sửa 1"]
+    C0 --> S(["Tổng: 2 thao tác"])
+    C1 --> S
+    C2 --> S
+```
+
+Cập nhật `tails` cho dãy `[2, 2, 1, 2, 2]` (k = 1):
+
+```mermaid
+flowchart TD
+    A["x=2: tails = [2]"] --> B["x=2: upper bound = 1 → tails = [2, 2]"]
+    B --> C["x=1: upper bound = 0 → tails = [1, 2]"]
+    C --> D["x=2: upper bound = 2 → tails = [1, 2, 2]"]
+    D --> E["x=2: upper bound = 3 → tails = [1, 2, 2, 2]"]
+    E --> R(["dài nhất 4, sửa 5 − 4 = 1"])
+```
+
+### Các bước giải
+
+1. Với mỗi `start` từ 0 đến `k − 1`, duyệt dãy `start, start + k, ...`.
+2. Với mỗi giá trị `x`: tìm vị trí đầu tiên trong `tails` có giá trị `> x`; thay bằng `x`, hoặc nối `x` vào cuối nếu không có.
+3. Cộng `độ dài dãy − len(tails)` vào đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log(n/k)): mỗi phần tử được đặt một lần với một lần tìm kiếm nhị phân trên dãy dài khoảng n/k.
+- **Bộ nhớ:** O(n/k) cho `tails`.
+
+### Sau bài này bạn nên biết
+
+- Khi ràng buộc chỉ nối các chỉ số cách nhau cố định, hãy **tách thành các dãy con độc lập**.
+- "Sửa ít nhất để có thứ tự" = độ dài − "giữ được nhiều nhất" = độ dài − dãy con có thứ tự dài nhất.
+- Không giảm dùng **upper bound**, tăng ngặt dùng **lower bound**; nhầm hai cái là sai với phần tử trùng.
+- `tails` không phải là một dãy con thực sự; nó chỉ cho đúng **độ dài**.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): nền tảng patience sorting.
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): LIS hai chiều, cần sắp xếp khéo để tránh phần tử bằng nhau.
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671): "xoá ít nhất" quy về LIS từ hai phía.
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): đếm số dãy con dài nhất, cần DP thay cho patience sorting.
+
+### Bài liên quan (cùng tag)
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Longest Increasing Subsequence)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Longest Increasing Subsequence)
+- [1187. Make Array Strictly Increasing](10-quy-hoach-dong.md#p1187) (Array, Binary Search, Longest Increasing Subsequence)
+- [1713. Minimum Operations to Make a Subsequence](#p1713) (Array, Binary Search, Longest Increasing Subsequence)
+- [1964. Find the Longest Valid Obstacle Course at Each Position](#p1964) (Array, Binary Search, Longest Increasing Subsequence)
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+
+---
+
+## <a id="p2141"></a>2141. Maximum Running Time of N Computers
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-running-time-of-n-computers/) · [Lời giải 4 ngôn ngữ](../../hard/2141-maximum-running-time-of-n-computers/)
+
+### Bài toán hỏi gì
+
+Có `n` máy tính và một số pin với dung lượng khác nhau. Mỗi phút, mỗi máy cần đúng một pin đang chạy; được tháo lắp pin giữa các máy tuỳ ý (không mất thời gian), nhưng một pin không thể chạy hai máy cùng lúc. Hỏi cả `n` máy chạy đồng thời được lâu nhất bao nhiêu phút.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng phút, mỗi phút chọn `n` pin còn nhiều nhất. Đúng nhưng số phút có thể tới 10^14, quá chậm.
+- **Câu hỏi đảo ngược:** thay vì hỏi "chạy được bao lâu", hỏi "**chạy được T phút không?**". Một pin dung lượng `b` đóng góp tối đa `min(b, T)` phút, vì nó không thể chạy hai máy cùng lúc. Có thể chứng minh: chạy được T phút khi và chỉ khi `sum(min(b, T)) >= n * T`. Điều kiện này đơn điệu theo T, nên tìm kiếm nhị phân được.
+- **Nhìn sâu hơn, có lời giải tham lam:** nếu mọi pin đều nhỏ hơn hoặc bằng "phần chia đều" `total / n`, thì nhờ tháo lắp tự do ta gộp tất cả thành một bể năng lượng chung và đạt đúng `total / n`. Chỉ pin **quá to** mới gây lãng phí: phần vượt quá thời gian chạy là vô dụng. Pin to như vậy nên dành riêng cho một máy suốt cả thời gian; bỏ pin đó và máy đó ra, ta được bài toán nhỏ hơn cùng dạng.
+- Vì phần chia đều chỉ giảm dần khi loại pin to, ta xét pin từ lớn xuống nhỏ, nên sắp xếp trước.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án, xem [875. Koko Eating Bananas](#p0875).
+- Lập luận tham lam bằng "trao đổi": vì sao dành riêng pin to cho một máy không làm kết quả tệ đi.
+- Tổng có thể tới 10^14: C# dùng `long`, JavaScript vẫn chính xác vì nhỏ hơn 2^53.
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp tham lam:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp pin, total = tổng"] --> Q{"Pin lớn nhất > total / n ?"}
+    Q -- "Có" --> R["Dành riêng cho 1 máy:<br/>total -= pin đó, n -= 1"]
+    R --> Q
+    Q -- "Không" --> A(["Đáp án = total / n"])
+```
+
+Lần vết với `n = 3`, pin `[3, 5, 10, 10]`:
+
+```mermaid
+flowchart LR
+    A["total = 28, n = 3<br/>chia đều 9, pin 10 > 9"] --> B["total = 18, n = 2<br/>chia đều 9, pin 10 > 9"]
+    B --> C["total = 8, n = 1<br/>chia đều 8, pin 5 ≤ 8"]
+    C --> D(["Đáp án 8"])
+```
+
+Hai pin 10 mỗi pin nuôi một máy; máy thứ ba dùng pin 3 rồi pin 5, tổng 8 phút. Hai máy kia có thể chạy 10 phút nhưng cả ba chỉ cùng chạy được 8.
+
+### Các bước giải
+
+1. Sắp xếp pin tăng dần, tính `total`.
+2. Trong khi pin lớn nhất còn lại lớn hơn `total / n` (chia nguyên): trừ nó khỏi `total`, giảm `n`, bỏ pin đó.
+3. Trả về `total / n`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log m) cho việc sắp xếp, vòng lặp chỉ O(m).
+- **Bộ nhớ:** O(m) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- "Tìm giá trị lớn nhất thoả điều kiện đơn điệu" gợi ý ngay **tìm kiếm nhị phân trên đáp án**; hàm kiểm tra ở đây là `sum(min(b, T)) >= n * T`.
+- Khi tài nguyên chia sẻ tự do, câu trả lời thường là **trung bình**, trừ khi có phần tử "ngoại lai" vượt trung bình; xử lý riêng các phần tử đó.
+- Cẩn thận tràn số khi nhân `n * T` hoặc cộng dung lượng.
+
+### Bài nâng cao gợi ý
+
+- [1011. Capacity To Ship Packages Within D Days](#p1011): tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
+- [410. Split Array Largest Sum](#p0410): cùng khung tìm kiếm nhị phân, khó hơn ở chỗ phải chia đoạn liên tiếp.
+- [2187. Minimum Time to Complete Trips](#p2187): kiểm tra một mốc thời gian bằng tổng đóng góp của từng phần tử.
+
+### Bài liên quan (cùng tag)
+
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Sorting)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Sorting)
+- [2071. Maximum Number of Tasks You Can Assign](#p2071) (Array, Binary Search, Greedy, Sorting)
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p2187"></a>2187. Minimum Time to Complete Trips
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-complete-trips/) · [Lời giải 4 ngôn ngữ](../../medium/2187-minimum-time-to-complete-trips/)
+
+### Bài toán hỏi gì
+
+Mỗi xe buýt mất một khoảng thời gian cố định cho mỗi chuyến, các xe chạy song song và chạy liên tục. Tìm thời điểm sớm nhất mà **tổng số chuyến** cả đội xe hoàn thành đạt ít nhất một con số cho trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tăng thời gian từng đơn vị một cho đến khi đủ chuyến. Đáp án có thể lên tới 10¹⁴, không thể đếm từng giây.
+- **Đảo câu hỏi:** thay vì "cần bao lâu?", hỏi "**cho trước thời gian `t`, có đủ chuyến không?**". Câu hỏi này dễ: xe `i` chạy được `t // time[i]` chuyến, cộng lại là xong, O(n).
+- **Tính đơn điệu:** nếu đủ chuyến ở thời điểm `t` thì chắc chắn cũng đủ ở mọi thời điểm sau `t`. Câu trả lời có dạng `sai, sai, ..., sai, đúng, đúng, ...`. Đây chính xác là điều kiện để **tìm kiếm nhị phân trên đáp án**: tìm điểm chuyển từ sai sang đúng.
+- **Chọn biên:** `lo = 1`; `hi = min(time) × totalTrips`, vì riêng chiếc xe nhanh nhất đã chạy đủ số chuyến trong thời gian đó, nên đáp án không thể lớn hơn.
+- **Chi tiết tràn số:** tổng số chuyến ở thời điểm lớn có thể khổng lồ; dừng cộng ngay khi đã đạt `totalTrips`.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân dạng "tìm giá trị nhỏ nhất thỏa điều kiện" (xem [35. Search Insert Position](#p0035)).
+- Chia nguyên để đếm số chuyến trong một khoảng thời gian.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `time = [1, 2, 3]`, cần 5 chuyến. Số chuyến theo thời gian:
+
+```mermaid
+flowchart LR
+    T1["t = 1<br/>1 + 0 + 0 = 1<br/>thiếu"] --> T2["t = 2<br/>2 + 1 + 0 = 3<br/>thiếu"]
+    T2 --> T3["t = 3<br/>3 + 1 + 1 = 5<br/>đủ"]
+    T3 --> T4["t = 4<br/>4 + 2 + 1 = 7<br/>đủ"]
+    T3 --> R(["Điểm chuyển: đáp án 3"])
+```
+
+Vòng tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = min(time) × totalTrips"] --> Q{"lo < hi?"}
+    Q -- "Không" --> OUT(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi) // 2<br/>đếm chuyến, dừng sớm khi đủ"]
+    M --> E{"Đủ chuyến tại mid?"}
+    E -- "Đủ" --> H["hi = mid"] --> Q
+    E -- "Thiếu" --> L["lo = mid + 1"] --> Q
+```
+
+### Các bước giải
+
+1. Đặt `lo = 1`, `hi = min(time) * totalTrips`.
+2. Trong khi `lo < hi`: lấy `mid`; nếu tổng `mid // time[i]` đạt `totalTrips` thì `hi = mid`, ngược lại `lo = mid + 1`.
+3. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log(min(time) · totalTrips)), khoảng 47 vòng, mỗi vòng O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **tìm kiếm nhị phân trên đáp án**: khi "kiểm tra một đáp án" dễ hơn "tìm đáp án" và việc kiểm tra có tính đơn điệu.
+- Biên trên nên là một đáp án **chắc chắn hợp lệ** mà dễ tính; biên càng chặt càng ít vòng nhưng đúng là quan trọng nhất.
+- Cẩn thận tràn số: đáp án và tích ở biên trên cần `long` trong C#; dừng cộng sớm để tổng không phình to.
+- Viết điều kiện vòng lặp `lo < hi` với `hi = mid` / `lo = mid + 1` để tránh lặp vô hạn.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): tìm tốc độ nhỏ nhất, kiểm tra bằng tổng các phép chia làm tròn lên.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): tìm sức chứa nhỏ nhất, kiểm tra bằng mô phỏng tham lam.
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm số ngày nhỏ nhất, kiểm tra bằng đếm đoạn liên tiếp.
+- [2064. Minimized Maximum of Products Distributed to Any Store](#p2064): cùng khuôn mẫu, cực tiểu hóa giá trị lớn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)

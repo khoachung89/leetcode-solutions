@@ -102,6 +102,10 @@ flowchart TD
 | 2018 | [Check if Word Can Be Placed In Crossword](#p2018) | Trung bình | Split rows and columns into '#'-bounded runs, match the word both ways |
 | 2022 | [Convert 1D Array Into 2D Array](#p2022) | Dễ | Size check, then slice row by row (index r * n + c) |
 | 2073 | [Time Needed to Buy Tickets](#p2073) | Dễ | Count each person's purchases before person k finishes, in one pass |
+| 2120 | [Execution of All Suffix Instructions Staying in a Grid](#p2120) | Trung bình | Simulate every suffix |
+| 2132 | [Stamping the Grid](#p2132) | Khó | Greedy placement with 2D prefix sums and a 2D difference array |
+| 2161 | [Partition Array According to Given Pivot](#p2161) | Trung bình | Stable partition with two write pointers |
+| 2164 | [Sort Even and Odd Indices Independently](#p2164) | Dễ | Split by index parity, sort, interleave |
 
 ---
 
@@ -2366,8 +2370,8 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 - [1562. Find Latest Group of Size M](#p1562) (Array, Hash Table, Simulation)
 - [1719. Number Of Ways To Reconstruct A Tree](14-do-thi-bfs-dfs.md#p1719) (Array, Hash Table, Simulation)
 - [2043. Simple Bank System](15-thiet-ke-cau-truc-du-lieu.md#p2043) (Array, Hash Table, Simulation)
+- [2154. Keep Multiplying Found Values by Two](01-mang-va-bang-bam.md#p2154) (Array, Hash Table, Simulation)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 
 ---
 
@@ -2528,7 +2532,7 @@ flowchart TD
 - [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823) (Array, Queue, Simulation)
 - [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Queue, Sorting)
 - [2073. Time Needed to Buy Tickets](#p2073) (Array, Queue, Simulation)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [2154. Keep Multiplying Found Values by Two](01-mang-va-bang-bam.md#p2154) (Array, Simulation, Sorting)
 
 ---
 
@@ -3570,7 +3574,7 @@ flowchart LR
 
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): cũng ghi nhớ thông tin theo hàng và cột, nhưng phải làm tại chỗ với O(1) bộ nhớ.
 - [1572. Matrix Diagonal Sum](#p1572): bài ma trận dễ khác, luyện cách đánh chỉ số.
-- [2133. Check if Every Row and Column Contains All Numbers](https://leetcode.com/problems/check-if-every-row-and-column-contains-all-numbers/): thống kê theo từng hàng và từng cột rồi kiểm tra điều kiện.
+- [2133. Check if Every Row and Column Contains All Numbers](01-mang-va-bang-bam.md#p2133): thống kê theo từng hàng và từng cột rồi kiểm tra điều kiện.
 
 ### Bài liên quan (cùng tag)
 
@@ -4874,3 +4878,339 @@ flowchart TD
 - [54. Spiral Matrix](#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](#p0059) (Array, Simulation)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+
+---
+
+## <a id="p2120"></a>2120. Execution of All Suffix Instructions Staying in a Grid
+
+**Độ khó:** Trung bình · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/execution-of-all-suffix-instructions-staying-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/2120-execution-of-all-suffix-instructions-staying-in-a-grid/)
+
+### Bài toán hỏi gì
+
+Một robot đứng ở một ô của lưới `n x n` và nhận chuỗi lệnh `L`, `R`, `U`, `D`. Với mỗi chỉ số `i`, cho robot xuất phát lại từ ô ban đầu và thực hiện các lệnh từ `i` trở đi; hãy đếm robot làm được bao nhiêu lệnh trước khi bước ra khỏi lưới (hoặc hết lệnh).
+
+### Cách nghĩ
+
+- **Đọc ràng buộc trước:** chuỗi lệnh dài tối đa vài trăm ký tự. Mô phỏng từng hậu tố tốn O(m) cho mỗi `i`, tổng O(m²), cỡ 250 nghìn bước: rất nhỏ.
+- Khi kích thước cho phép, **mô phỏng trực tiếp** là lời giải đúng đắn nhất: ít chỗ sai, dễ kiểm chứng.
+- Chi tiết cần cẩn thận: mỗi hậu tố bắt đầu lại từ `startPos` (không dùng tiếp vị trí của lượt trước), và ta dừng **ngay** ở lệnh đầu tiên đưa robot ra ngoài, lệnh đó không được tính.
+- **Nếu m lớn hơn nhiều** thì sao? Có lời giải O(m) đi ngược từ cuối: vị trí sau khi chạy hậu tố là `startPos + (tiền tố[j] - tiền tố[i])`; robot rời lưới ở bước `j` đầu tiên mà độ lệch hàng hoặc cột vượt biên, và ta tra bằng bảng băm "độ lệch này xuất hiện gần nhất ở đâu". Đó là bài tập nâng cao tốt, nhưng ở đây không cần.
+
+### Kiến thức cần có trước
+
+- Biểu diễn hướng đi bằng cặp `(dr, dc)`.
+- Kiểm tra ô nằm trong lưới: `0 ≤ r < n` và `0 ≤ c < n`.
+- Mô phỏng robot cơ bản như [657. Robot Return to Origin](04-xu-ly-chuoi.md#p0657).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 3`, `startPos = (0, 1)`, `s = "RRDDLU"`, xét hậu tố bắt đầu ở `i = 0`:
+
+```mermaid
+flowchart LR
+    S["(0,1)"] -- "R" --> A["(0,2) ✓ 1"]
+    A -- "R" --> B["(0,3) ra ngoài"]
+    B --> R(["answer[0] = 1"])
+```
+
+Và hậu tố từ `i = 1`:
+
+```mermaid
+flowchart LR
+    S["(0,1)"] -- "R" --> A["(0,2)"] -- "D" --> B["(1,2)"] -- "D" --> C["(2,2)"] -- "L" --> D["(2,1)"] -- "U" --> E["(1,1)"]
+    E --> R(["hết lệnh: answer[1] = 5"])
+```
+
+Vòng lặp cho mỗi hậu tố:
+
+```mermaid
+flowchart TD
+    I["Đặt robot tại startPos, count = 0"] --> J["Đọc lệnh s[j]"]
+    J --> M["Di chuyển một ô"]
+    M --> Q{"Còn trong lưới?"}
+    Q -- "Không" --> OUT(["answer[i] = count"])
+    Q -- "Có" --> C["count + 1"]
+    C --> H{"Còn lệnh?"}
+    H -- "Còn" --> J
+    H -- "Hết" --> OUT
+```
+
+### Các bước giải
+
+1. Với mỗi `i` từ 0 tới m − 1: đặt `(r, c) = startPos`, `count = 0`.
+2. Với `j` từ `i` tới m − 1: dịch `(r, c)` theo `s[j]`; nếu ra ngoài lưới thì dừng, nếu không thì `count++`.
+3. Ghi `answer[i] = count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m²), với m là độ dài chuỗi lệnh.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Đọc ràng buộc để chọn độ phức tạp**: m ≤ 500 cho phép O(m²) thoải mái; đừng tối ưu sớm.
+- Dùng bảng hướng `(dr, dc)` để code ngắn và tránh nhầm hàng/cột.
+- Biết hướng tối ưu (tổng tiền tố của độ dời + bảng băm) để dùng khi ràng buộc lớn hơn.
+
+### Bài nâng cao gợi ý
+
+- [657. Robot Return to Origin](04-xu-ly-chuoi.md#p0657): mô phỏng robot đơn giản nhất.
+- [874. Walking Robot Simulation](#p0874): mô phỏng có chướng ngại vật, cần tập hợp để tra nhanh.
+- [1041. Robot Bounded In Circle](#p1041): lập luận về chu kỳ thay vì mô phỏng vô hạn.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Simulation, String)
+- [412. Fizz Buzz](#p0412) (Simulation, String)
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Simulation, String)
+- [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Simulation, String)
+
+---
+
+## <a id="p2132"></a>2132. Stamping the Grid
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/stamping-the-grid/) · [Lời giải 4 ngôn ngữ](../../hard/2132-stamping-the-grid/)
+
+### Bài toán hỏi gì
+
+Cho một lưới nhị phân, ô 1 là ô bị chiếm, ô 0 là ô trống. Ta có tem hình chữ nhật kích thước cố định (không được xoay), được đặt nhiều lần, được chồng lên nhau, nhưng phải nằm trọn trong lưới và không được phủ lên ô bị chiếm nào. Hỏi có phủ kín được mọi ô trống hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử chọn tập vị trí đặt tem, hoặc với mỗi ô trống thử mọi vị trí tem có thể chứa nó và kiểm tra từng ô trong tem. Kiểm tra một vị trí tốn O(h·w), tổng cộng O(m·n·h·w), quá chậm khi lưới tới 10^5 ô.
+- **Quan sát quan trọng (tham lam):** tem được phép chồng lên nhau, nên đặt thêm một tem hợp lệ **không bao giờ có hại**. Vậy cứ đặt tem ở **mọi** vị trí hợp lệ. Nếu như thế mà vẫn còn ô trống chưa phủ, thì không cách nào phủ được nó. Bài toán quyết định biến thành bài toán tính toán.
+- Còn hai câu hỏi cần trả lời nhanh:
+  1. *Một hình chữ nhật có chứa ô bị chiếm nào không?* → **tổng tiền tố 2D** trên lưới trả lời trong O(1).
+  2. *Sau khi "cộng 1" vào rất nhiều hình chữ nhật, mỗi ô được phủ bao nhiêu lần?* → **mảng hiệu 2D**: mỗi hình chữ nhật chỉ cần 4 cập nhật ở góc, cuối cùng lấy tổng tiền tố 2D một lần.
+- Hai công cụ này là hai mặt của cùng một ý: tổng tiền tố để **truy vấn** tổng vùng, mảng hiệu để **cập nhật** cả vùng.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố 2D, như [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304).
+- Mảng hiệu 1D (cộng một đoạn bằng hai cập nhật), như [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094).
+- Công thức bao hàm - loại trừ cho hình chữ nhật.
+
+### Ý tưởng và sơ đồ
+
+Toàn bộ thuật toán gồm ba lượt quét lưới:
+
+```mermaid
+flowchart TD
+    A["Lượt 1: dựng pre<br/>(tổng tiền tố ô bị chiếm)"] --> B["Lượt 2: với mỗi góc trên-trái (i, j)<br/>tem có vừa lưới không?"]
+    B --> C{"Số ô bị chiếm trong tem = 0?<br/>(tra pre trong O(1))"}
+    C -- "Có" --> D["Đánh dấu 4 góc trong diff:<br/>+1, -1, -1, +1"]
+    C -- "Không" --> B
+    D --> B
+    B --> E["Lượt 3: tổng tiền tố của diff → cover"]
+    E --> F{"Có ô trống mà cover = 0?"}
+    F -- "Có" --> NO(["false"])
+    F -- "Không" --> YES(["true"])
+```
+
+Mảng hiệu 2D cho một tem phủ các hàng `i..i+h-1`, cột `j..j+w-1` (chỉ số dịch 1 cho tiện):
+
+```mermaid
+flowchart LR
+    TL["diff[i][j] += 1<br/>(bắt đầu vùng)"] --> TR["diff[i][j+w] -= 1<br/>(hết cột)"]
+    TL --> BL["diff[i+h][j] -= 1<br/>(hết hàng)"]
+    TR --> BR["diff[i+h][j+w] += 1<br/>(bù phần trừ hai lần)"]
+    BL --> BR
+```
+
+Ví dụ lưới chéo 4×4 có các ô 1 trên đường chéo chính, tem 2×2: mọi tem 2×2 đều chạm đường chéo, nên không có vị trí hợp lệ nào, các ô trống không được phủ, kết quả `false`.
+
+### Các bước giải
+
+1. Dựng `pre` kích thước `(m+1) × (n+1)` với `pre[i+1][j+1]` là số ô bị chiếm trong hình chữ nhật từ `(0,0)` tới `(i,j)`.
+2. Với mỗi `(i, j)` sao cho `i + h ≤ m` và `j + w ≤ n`: tính số ô bị chiếm trong tem bằng bao hàm - loại trừ. Nếu bằng 0, cập nhật 4 góc của `diff`.
+3. Tính tổng tiền tố 2D của `diff` thành `cover`. Gặp ô trống có `cover = 0` thì trả về `false`.
+4. Không gặp thì trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), ba lượt quét, mỗi ô O(1).
+- **Bộ nhớ:** O(m·n) cho `pre`, `diff`, `cover`.
+
+### Sau bài này bạn nên biết
+
+- Khi các thao tác được phép chồng lên nhau và không có chi phí, hãy hỏi: *"làm hết mọi thao tác hợp lệ có hại gì không?"*. Nếu không, bài toán tồn tại trở thành bài toán kiểm tra.
+- **Tổng tiền tố** (truy vấn vùng) và **mảng hiệu** (cập nhật vùng) là cặp đôi; trong 2D đều dùng bao hàm - loại trừ với 4 góc.
+- Cấp phát thêm một hàng và một cột (thậm chí hai) giúp tránh kiểm tra biên khi cập nhật `diff`.
+- Đừng quên trường hợp tem lớn hơn lưới: khi đó không đặt được tem nào, đáp án là `true` chỉ khi lưới không có ô trống.
+
+### Bài nâng cao gợi ý
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): nền tảng của tổng tiền tố 2D.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): mảng hiệu phiên bản 1D.
+- [221. Maximal Square](10-quy-hoach-dong.md#p0221): một bài trên lưới nhị phân khác, có thể kiểm tra hình vuông toàn 1 bằng tổng tiền tố trước khi học lời giải quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Matrix, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
+- [807. Max Increase to Keep City Skyline](#p0807) (Array, Greedy, Matrix)
+- [861. Score After Flipping Matrix](11-tham-lam.md#p0861) (Array, Greedy, Matrix)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p2161"></a>2161. Partition Array According to Given Pivot
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-according-to-given-pivot/) · [Lời giải 4 ngôn ngữ](../../medium/2161-partition-array-according-to-given-pivot/)
+
+### Bài toán hỏi gì
+
+Cho mảng `nums` và một giá trị `pivot` có trong mảng. Sắp lại mảng thành ba khối: các giá trị nhỏ hơn `pivot`, rồi mọi giá trị bằng `pivot`, rồi các giá trị lớn hơn. Trong khối "nhỏ hơn" và khối "lớn hơn", thứ tự tương đối ban đầu phải được giữ nguyên.
+
+### Cách nghĩ
+
+- **Phản xạ đầu tiên:** đây là phân hoạch ba phần kiểu cờ Hà Lan ([75. Sort Colors](02-hai-con-tro.md#p0075)). Nhưng phân hoạch bằng hoán đổi tại chỗ **không ổn định**: nó làm xáo trộn thứ tự các phần tử cùng khối. Đề lại yêu cầu ổn định.
+- **Cách thẳng thắn:** tạo ba danh sách `less`, `equal`, `greater`, duyệt một lượt rồi nối lại. Đúng, O(n), nhưng tốn ba mảng phụ.
+- **Gọn hơn: hai con trỏ ghi trên một mảng kết quả.**
+  - Các phần tử nhỏ hơn, đọc từ trái sang phải, ghi dần từ **đầu** mảng kết quả: giữ đúng thứ tự.
+  - Các phần tử lớn hơn, đọc từ **phải sang trái**, ghi dần từ **cuối** mảng kết quả: vì đọc ngược và ghi ngược nên thứ tự cũng được giữ.
+  - Phần còn lại ở giữa chắc chắn là khối bằng `pivot`. Chỉ cần khởi tạo cả mảng bằng `pivot` là xong.
+- Hai việc đọc này chạy trong **cùng một vòng lặp** (chỉ số `i` và `n - 1 - i`), nên chỉ một lượt duyệt.
+
+### Kiến thức cần có trước
+
+- Khái niệm **ổn định** (stable) trong sắp xếp và phân hoạch.
+- Kỹ thuật hai con trỏ ghi, như ở [26. Remove Duplicates from Sorted Array](02-hai-con-tro.md#p0026) hay [88. Merge Sorted Array](02-hai-con-tro.md#p0088) (ghi từ cuối mảng).
+- Phân hoạch Lomuto/Hoare trong quicksort, để thấy vì sao chúng không ổn định.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [9, 12, 5, 10, 14, 3, 10]`, `pivot = 10`:
+
+```mermaid
+flowchart LR
+    I["nums: 9 12 5 10 14 3 10"] --> L["đọc trái sang phải<br/>các số nhỏ hơn: 9, 5, 3<br/>ghi từ đầu"]
+    I --> G["đọc phải sang trái<br/>các số lớn hơn: 14, 12<br/>ghi từ cuối"]
+    L --> R(["kết quả: 9 5 3 10 10 12 14"])
+    G --> R
+    F["khởi tạo toàn pivot = 10"] --> R
+```
+
+Mỗi bước của vòng lặp làm hai việc độc lập:
+
+```mermaid
+flowchart TD
+    S["bước i, j = n - 1 - i"] --> Q1{"nums[i] < pivot?"}
+    Q1 -- "Có" --> W1["result[lo] = nums[i]; lo++"]
+    S --> Q2{"nums[j] > pivot?"}
+    Q2 -- "Có" --> W2["result[hi] = nums[j]; hi--"]
+```
+
+### Các bước giải
+
+1. Tạo `result` dài `n`, gán toàn bộ bằng `pivot`; `lo = 0`, `hi = n - 1`.
+2. Với `i` từ 0 đến `n - 1`:
+   - nếu `nums[i] < pivot` thì `result[lo++] = nums[i]`;
+   - với `j = n - 1 - i`, nếu `nums[j] > pivot` thì `result[hi--] = nums[j]`.
+3. Trả về `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một vòng lặp duy nhất.
+- **Bộ nhớ:** O(n) cho mảng kết quả (không cần mảng phụ khác).
+
+### Sau bài này bạn nên biết
+
+- Phân hoạch tại chỗ bằng hoán đổi **không ổn định**; khi đề đòi giữ thứ tự, hãy ghi sang mảng mới.
+- Ghi ngược từ cuối khi đọc ngược từ cuối vẫn giữ thứ tự tương đối: mẹo hữu ích khi hai khối cùng ghi vào một mảng.
+- Khối "bằng" thường không cần lưu riêng: đếm số lượng hoặc khởi tạo sẵn là đủ.
+
+### Bài nâng cao gợi ý
+
+- [75. Sort Colors](02-hai-con-tro.md#p0075): phân hoạch ba màu tại chỗ, O(1) bộ nhớ nhưng không ổn định.
+- [86. Partition List](06-danh-sach-lien-ket.md#p0086): phân hoạch ổn định trên danh sách liên kết, ở đó nối lại hai danh sách là O(1) bộ nhớ.
+- [2149. Rearrange Array Elements by Sign](02-hai-con-tro.md#p2149): giữ thứ tự hai nhóm và ghi xen kẽ bằng hai con trỏ ghi.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Simulation, Two Pointers)
+- [2105. Watering Plants II](02-hai-con-tro.md#p2105) (Array, Simulation, Two Pointers)
+- [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Array, Simulation, Two Pointers)
+- [2149. Rearrange Array Elements by Sign](02-hai-con-tro.md#p2149) (Array, Simulation, Two Pointers)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Two Pointers)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
+
+---
+
+## <a id="p2164"></a>2164. Sort Even and Odd Indices Independently
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-even-and-odd-indices-independently/) · [Lời giải 4 ngôn ngữ](../../easy/2164-sort-even-and-odd-indices-independently/)
+
+### Bài toán hỏi gì
+
+Sắp xếp lại một mảng sao cho các giá trị ở **vị trí chẵn** tăng dần (không giảm) khi xét riêng với nhau, còn các giá trị ở **vị trí lẻ** giảm dần (không tăng) khi xét riêng với nhau. Giá trị không được chuyển giữa vị trí chẵn và vị trí lẻ.
+
+### Cách nghĩ
+
+- **Quan sát chính:** hai nhóm vị trí chẵn và lẻ **không bao giờ tương tác**. Một giá trị ở vị trí chẵn chỉ đổi chỗ với giá trị ở vị trí chẵn khác. Vậy đây thực chất là **hai bài sắp xếp độc lập** đặt xen kẽ trên cùng một mảng.
+- **Cách làm tự nhiên:** tách thành hai danh sách, sắp xếp mỗi danh sách theo chiều riêng, rồi ghi trả lại: phần tử thứ `j` của nhóm chẵn về chỉ số `2j`, của nhóm lẻ về chỉ số `2j + 1`.
+- Có thể sắp xếp tại chỗ (ví dụ sắp xếp chèn chỉ trên các chỉ số cùng tính chẵn lẻ), nhưng không đáng: tách ra rồi dùng hàm sắp xếp có sẵn vừa gọn vừa nhanh.
+- Nếu giá trị nằm trong miền nhỏ, có thể dùng **sắp xếp đếm** để đạt O(n + miền giá trị).
+
+### Kiến thức cần có trước
+
+- Sắp xếp tăng / giảm dần với hàm so sánh (`sort((a, b) => a - b)` trong JS, `reverse=True` trong Python).
+- Cắt mảng theo bước (`nums[0::2]`, `nums[1::2]` trong Python) hoặc duyệt theo chỉ số chẵn lẻ.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 1, 2, 3]`:
+
+```mermaid
+flowchart LR
+    N["nums: 4 1 2 3"] --> E["vị trí chẵn: 4, 2"]
+    N --> O["vị trí lẻ: 1, 3"]
+    E --> ES["tăng dần: 2, 4"]
+    O --> OS["giảm dần: 3, 1"]
+    ES --> R(["ghép xen kẽ: 2 3 4 1"])
+    OS --> R
+```
+
+Ghi trả lại theo chỉ số:
+
+```mermaid
+flowchart TD
+    I["chỉ số i của kết quả"] --> Q{"i chẵn?"}
+    Q -- "Có" --> A["lấy even[i / 2]"]
+    Q -- "Không" --> B["lấy odd[i / 2]"]
+```
+
+### Các bước giải
+
+1. Tách `even` = các phần tử ở chỉ số chẵn, `odd` = các phần tử ở chỉ số lẻ.
+2. Sắp `even` tăng dần, `odd` giảm dần.
+3. Với mỗi chỉ số `i`: nếu chẵn lấy `even[i / 2]`, nếu lẻ lấy `odd[i / 2]` (chia nguyên).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho hai lần sắp xếp.
+- **Bộ nhớ:** O(n) cho hai danh sách và mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi các phần tử chia thành những nhóm **không tương tác**, hãy giải từng nhóm riêng rồi ghép lại.
+- Ánh xạ chỉ số giữa nhóm và mảng gốc: phần tử `j` của nhóm chẵn là `2j`, của nhóm lẻ là `2j + 1`; đừng nhầm khi mảng có độ dài lẻ (nhóm chẵn nhiều hơn một phần tử).
+- Sắp xếp đếm là lựa chọn tốt khi miền giá trị nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [922. Sort Array By Parity II](02-hai-con-tro.md#p0922): đưa giá trị chẵn về chỉ số chẵn, lẻ về chỉ số lẻ bằng hai con trỏ.
+- [1329. Sort the Matrix Diagonally](#p1329): cũng là nhiều nhóm độc lập (các đường chéo), tách ra sắp xếp rồi ghi trả.
+- [2149. Rearrange Array Elements by Sign](02-hai-con-tro.md#p2149): ghép xen kẽ hai nhóm vào các chỉ số chẵn và lẻ.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](#p0056) (Array, Sorting)

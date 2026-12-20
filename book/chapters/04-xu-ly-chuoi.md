@@ -177,6 +177,17 @@ flowchart TD
 | 2060 | [Check if an Original String Exists Given Two Encoded Strings](#p2060) | Khó | Memoized DFS on (i, j, length difference) |
 | 2063 | [Vowels of All Substrings](#p2063) | Trung bình | Contribution counting: each vowel appears in (i + 1) * (n - i) substrings |
 | 2075 | [Decode the Slanted Ciphertext](#p2075) | Trung bình | Read the matrix along diagonals, trim trailing spaces |
+| 2103 | [Rings and Rods](#p2103) | Dễ | Colour bitmask per rod |
+| 2108 | [Find First Palindromic String in the Array](#p2108) | Dễ | Two-pointer palindrome check |
+| 2109 | [Adding Spaces to a String](#p2109) | Trung bình | Copy slices between consecutive space indices |
+| 2114 | [Maximum Number of Words Found in Sentences](#p2114) | Dễ | Count spaces per sentence |
+| 2124 | [Check if All A's Appears Before All B's](#p2124) | Dễ | Look for the pattern "ba" |
+| 2129 | [Capitalize the Title](#p2129) | Dễ | Split, normalise case per word, join |
+| 2138 | [Divide a String Into Groups of Size k](#p2138) | Dễ | Chunk by k, pad the last chunk |
+| 2182 | [Construct String With Repeat Limit](#p2182) | Trung bình | Greedy over letter counts, largest letter first with one-letter separators |
+| 2185 | [Counting Words With a Given Prefix](#p2185) | Dễ | Check each word's prefix directly |
+| 2186 | [Minimum Number of Steps to Make Two Strings Anagram II](#p2186) | Trung bình | Letter count difference |
+| 2194 | [Cells in a Range on an Excel Sheet](#p2194) | Dễ | Nested loops over column and row characters |
 
 ---
 
@@ -1012,9 +1023,9 @@ flowchart LR
 - [1324. Print Words Vertically](#p1324) (Array, Simulation, String)
 - [2011. Final Value of Variable After Performing Operations](01-mang-va-bang-bam.md#p2011) (Array, Simulation, String)
 - [2056. Number of Valid Move Combinations On Chessboard](09-quay-lui.md#p2056) (Array, Simulation, String)
+- [2109. Adding Spaces to a String](#p2109) (Array, Simulation, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [43. Multiply Strings](#p0043) (Simulation, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 
 ---
 
@@ -1696,10 +1707,10 @@ Chỉ những bước đi qua một bội của 3 mới có lời. Dãy đang �
 
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Heap (Priority Queue), String)
 - [1405. Longest Happy String](#p1405) (Greedy, Heap (Priority Queue), String)
+- [2182. Construct String With Repeat Limit](#p2182) (Greedy, Heap (Priority Queue), String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
-- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Heap (Priority Queue), String)
 
 ---
 
@@ -2090,7 +2101,7 @@ Ví dụ: `"FlaG"` có 2 chữ hoa, không bằng 4, không bằng 0, không b�
 ### Bài nâng cao gợi ý
 
 - [709. To Lower Case](#p0709): thao tác cơ bản với mã ký tự hoa/thường.
-- [2129. Capitalize the Title](https://leetcode.com/problems/capitalize-the-title/): chiều ngược lại, tự viết hoa theo quy tắc cho từng từ.
+- [2129. Capitalize the Title](#p2129): chiều ngược lại, tự viết hoa theo quy tắc cho từng từ.
 - [125. Valid Palindrome](02-hai-con-tro.md#p0125): duyệt chuỗi có lọc ký tự và bỏ qua hoa/thường.
 
 ### Bài liên quan (cùng tag)
@@ -4540,8 +4551,8 @@ flowchart TD
 - [942. DI String Match](02-hai-con-tro.md#p0942) (Array, Greedy, String)
 - [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Greedy, String)
 - [1946. Largest Number After Mutating Substring](#p1946) (Array, Greedy, String)
+- [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Array, Greedy, String)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 
 ---
 
@@ -5529,10 +5540,10 @@ flowchart TD
 
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Greedy, String)
 - [1400. Construct K Palindrome Strings](#p1400) (Counting, Greedy, String)
+- [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Counting, Greedy, String)
+- [2182. Construct String With Repeat Limit](#p2182) (Counting, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
-- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, String)
-- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 
 ---
 
@@ -5946,9 +5957,9 @@ flowchart TD
 - [68. Text Justification](#p0068) (Array, Simulation, String)
 - [2011. Final Value of Variable After Performing Operations](01-mang-va-bang-bam.md#p2011) (Array, Simulation, String)
 - [2056. Number of Valid Move Combinations On Chessboard](09-quay-lui.md#p2056) (Array, Simulation, String)
+- [2109. Adding Spaces to a String](#p2109) (Array, Simulation, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [43. Multiply Strings](#p0043) (Simulation, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 
 ---
 
@@ -6270,11 +6281,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Greedy, Hash Table, String)
+- [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Counting, Greedy, Hash Table, String)
+- [2182. Construct String With Repeat Limit](#p2182) (Counting, Greedy, Hash Table, String)
 - [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
 - [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
 - [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, String)
-- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, Hash Table, String)
-- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 
 ---
 
@@ -6442,10 +6453,10 @@ flowchart LR
 
 - [420. Strong Password Checker](#p0420) (Greedy, Heap (Priority Queue), String)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Heap (Priority Queue), String)
+- [2182. Construct String With Repeat Limit](#p2182) (Greedy, Heap (Priority Queue), String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
-- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Heap (Priority Queue), String)
 
 ---
 
@@ -6521,11 +6532,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (Array, String, String Matching)
+- [2185. Counting Words With a Given Prefix](#p2185) (Array, String, String Matching)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (String, String Matching)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 - [68. Text Justification](#p0068) (Array, String)
-- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
 
 ---
 
@@ -7655,9 +7666,9 @@ flowchart TD
 - [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Bracket Sequences, Greedy, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921) (Bracket Sequences, Greedy, Stack, String)
 - [1963. Minimum Number of Swaps to Make the String Balanced](07-ngan-xep.md#p1963) (Bracket Sequences, Greedy, Stack, String)
+- [2116. Check if a Parentheses String Can Be Valid](07-ngan-xep.md#p2116) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Bracket Sequences, Stack, String)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Stack, String)
-- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Stack, String)
 
 ---
 
@@ -10031,8 +10042,8 @@ Nếu dừng ngay khi gặp `change[d] == d`, ta chỉ được `"22321"`, nhỏ
 - [942. DI String Match](02-hai-con-tro.md#p0942) (Array, Greedy, String)
 - [955. Delete Columns to Make Sorted II](#p0955) (Array, Greedy, String)
 - [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Greedy, String)
+- [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Array, Greedy, String)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 
 ---
 
@@ -10278,7 +10289,7 @@ flowchart TD
 - [28. Find the Index of the First Occurrence in a String](#p0028): tìm vị trí xuất hiện đầu tiên của chuỗi con, nền tảng của so khớp chuỗi.
 - [392. Is Subsequence](02-hai-con-tro.md#p0392): hai con trỏ trên hai chuỗi, nhưng cho phép bỏ ký tự.
 - [2255. Count Prefixes of a Given String](https://leetcode.com/problems/count-prefixes-of-a-given-string/): kiểm tra từ nào là tiền tố của một chuỗi.
-- [2185. Counting Words With a Given Prefix](https://leetcode.com/problems/counting-words-with-a-given-prefix/): ngược lại, đếm từ có một tiền tố cho trước.
+- [2185. Counting Words With a Given Prefix](#p2185): ngược lại, đếm từ có một tiền tố cho trước.
 
 ### Bài liên quan (cùng tag)
 
@@ -11544,3 +11555,887 @@ flowchart TD
 - [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Simulation, String)
 - [415. Add Strings](#p0415) (Simulation, String)
 - [537. Complex Number Multiplication](#p0537) (Simulation, String)
+
+---
+
+## <a id="p2103"></a>2103. Rings and Rods
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/rings-and-rods/) · [Lời giải 4 ngôn ngữ](../../easy/2103-rings-and-rods/)
+
+### Bài toán hỏi gì
+
+Có mười cây cột đánh số 0 đến 9 và các vòng màu đỏ, xanh lá, xanh dương được thả lên cột. Chuỗi đầu vào liệt kê từng vòng theo cặp "chữ màu + số cột". Đếm số cột có đủ cả ba màu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cột, lưu một tập hợp (set) các màu rồi kiểm tra kích thước bằng 3. Hoàn toàn đúng, nhưng có cách gọn hơn.
+- **Quan sát:** ta không quan tâm số lượng vòng, chỉ quan tâm **màu nào đã có mặt**. Với chỉ ba màu, tập hợp đó vừa khít trong **3 bit**: đỏ = 1, xanh lá = 2, xanh dương = 4.
+- Thêm một màu vào tập = phép **OR** bit. Cột đủ màu khi mặt nạ bằng `1 | 2 | 4 = 7`.
+- Đọc chuỗi theo bước 2: ký tự chẵn là màu, ký tự lẻ là số cột.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo cặp ký tự.
+- Phép toán bit `|` (OR) và ý tưởng dùng số nguyên làm tập hợp nhỏ.
+- Chuyển chữ số thành số: `c - '0'`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"B0B6G0R6R0R6G9"`:
+
+```mermaid
+flowchart LR
+    P["Cặp: B0 B6 G0 R6 R0 R6 G9"] --> C0["Cột 0: B|G|R = 4|2|1 = 7"]
+    P --> C6["Cột 6: B|R = 5"]
+    P --> C9["Cột 9: G = 2"]
+    C0 --> K(["Chỉ cột 0 bằng 7 → đáp án 1"])
+    C6 --> K
+    C9 --> K
+```
+
+Xử lý mỗi cặp:
+
+```mermaid
+flowchart TD
+    A["Đọc màu c = s[i], cột d = s[i+1]"] --> B["bit = 1 nếu R, 2 nếu G, 4 nếu B"]
+    B --> C["mask[d] |= bit"]
+    C --> D{"Còn cặp?"}
+    D -- "Còn" --> A
+    D -- "Hết" --> E(["Đếm mask bằng 7"])
+```
+
+### Các bước giải
+
+1. Tạo mảng 10 số nguyên `mask`, đều bằng 0.
+2. Duyệt `i = 0, 2, 4, ...`: lấy bit của màu `rings[i]`, OR vào `mask[rings[i+1]]`.
+3. Đếm số phần tử bằng 7.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) với n là độ dài chuỗi.
+- **Bộ nhớ:** O(1): đúng mười số nguyên.
+
+### Sau bài này bạn nên biết
+
+- Một tập hợp con của vài phần tử cố định có thể lưu bằng **mặt nạ bit**: thêm bằng OR, kiểm tra đủ bằng so sánh với "mặt nạ đầy".
+- OR là thao tác **luỹ đẳng**: thêm cùng một màu nhiều lần không làm sai kết quả, nên không cần kiểm tra trùng.
+- Khi khoá là một chữ số 0–9, mảng cố định nhanh và gọn hơn bảng băm.
+
+### Bài nâng cao gợi ý
+
+- [1832. Check if the Sentence Is Pangram](01-mang-va-bang-bam.md#p1832): cùng ý tưởng "đủ mọi phần tử" với 26 chữ cái, mặt nạ 26 bit.
+- [318. Maximum Product of Word Lengths](05-toan-va-bit.md#p0318): dùng mặt nạ chữ cái để kiểm tra hai từ không có chữ chung trong O(1).
+- [771. Jewels and Stones](01-mang-va-bang-bam.md#p0771): bài nhập môn về kiểm tra phần tử thuộc tập hợp.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, String)
+
+---
+
+## <a id="p2108"></a>2108. Find First Palindromic String in the Array
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-first-palindromic-string-in-the-array/) · [Lời giải 4 ngôn ngữ](../../easy/2108-find-first-palindromic-string-in-the-array/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách từ viết thường, trả về từ **đầu tiên** đọc xuôi và đọc ngược giống nhau. Nếu không có từ nào như vậy, trả về chuỗi rỗng.
+
+### Cách nghĩ
+
+- **Cách thẳng nhất:** với mỗi từ, so sánh nó với bản đảo ngược (`w == w[::-1]`). Đúng và ngắn, nhưng mỗi lần tạo thêm một chuỗi mới.
+- **Câu hỏi đúng:** một chuỗi là palindrome khi ký tự thứ `i` từ đầu bằng ký tự thứ `i` từ cuối, với mọi `i` tới giữa chuỗi. Đó đúng là việc của **hai con trỏ**: một ở đầu, một ở cuối, cùng tiến vào trong.
+- Hai con trỏ còn có lợi thế **dừng sớm**: gặp cặp đầu tiên khác nhau là biết ngay từ đó không phải palindrome, không cần đọc hết.
+- Vì đề hỏi từ **đầu tiên**, duyệt theo thứ tự và trả về ngay khi gặp.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi bằng chỉ số.
+- Mẫu hai con trỏ từ hai đầu, như trong [125. Valid Palindrome](02-hai-con-tro.md#p0125).
+
+### Ý tưởng và sơ đồ
+
+Kiểm tra từ `"racecar"`:
+
+```mermaid
+flowchart LR
+    A["i=0 'r', j=6 'r': bằng"] --> B["i=1 'a', j=5 'a': bằng"]
+    B --> C["i=2 'c', j=4 'c': bằng"]
+    C --> D["i=3, j=3: gặp nhau"]
+    D --> R(["palindrome"])
+```
+
+Luồng xử lý cả danh sách:
+
+```mermaid
+flowchart TD
+    W["Lấy từ w tiếp theo"] --> P["i = 0, j = len − 1"]
+    P --> Q{"i < j và w[i] == w[j]?"}
+    Q -- "Có" --> M["i++, j--"] --> Q
+    Q -- "Không" --> T{"i ≥ j?"}
+    T -- "Có" --> R(["Trả về w"])
+    T -- "Không" --> N{"Còn từ?"}
+    N -- "Còn" --> W
+    N -- "Hết" --> E(["Trả về chuỗi rỗng"])
+```
+
+### Các bước giải
+
+1. Với mỗi từ `w` theo thứ tự: đặt `i = 0`, `j = len(w) − 1`.
+2. Trong khi `i < j` và `w[i] == w[j]`, tiến `i`, lùi `j`.
+3. Nếu `i ≥ j`, mọi cặp đã khớp: trả về `w`.
+4. Hết danh sách mà chưa trả về thì trả về `""`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), với L là tổng độ dài các từ (mỗi ký tự được so sánh nhiều nhất một lần).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Kiểm tra palindrome bằng hai con trỏ là viên gạch nền cho rất nhiều bài chuỗi.
+- Điều kiện dừng `i ≥ j` xử lý gọn cả độ dài chẵn, lẻ và từ một ký tự.
+- Khi đề hỏi phần tử "đầu tiên" thoả điều kiện, hãy **trả về sớm** thay vì gom tất cả rồi lọc.
+
+### Bài nâng cao gợi ý
+
+- [125. Valid Palindrome](02-hai-con-tro.md#p0125): palindrome có thêm việc bỏ qua ký tự không phải chữ/số và không phân biệt hoa thường.
+- [680. Valid Palindrome II](02-hai-con-tro.md#p0680): được xoá tối đa một ký tự, hai con trỏ cộng một lần rẽ nhánh.
+- [9. Palindrome Number](05-toan-va-bit.md#p0009): kiểm tra palindrome trên số nguyên mà không đổi sang chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, String, Two Pointers)
+- [524. Longest Word in Dictionary through Deleting](02-hai-con-tro.md#p0524) (Array, String, Two Pointers)
+- [809. Expressive Words](02-hai-con-tro.md#p0809) (Array, String, Two Pointers)
+- [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821) (Array, String, Two Pointers)
+- [942. DI String Match](02-hai-con-tro.md#p0942) (Array, String, Two Pointers)
+- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (Array, String, Two Pointers)
+
+---
+
+## <a id="p2109"></a>2109. Adding Spaces to a String
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/adding-spaces-to-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/2109-adding-spaces-to-a-string/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi và danh sách chỉ số tăng ngặt. Chèn một dấu cách ngay trước ký tự ở mỗi chỉ số đã cho, trả về chuỗi kết quả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lần lượt chèn từng dấu cách vào chuỗi. Mỗi lần chèn phải dịch toàn bộ phần phía sau (và các chỉ số còn lại cũng bị lệch đi một), nên tổng chi phí là O(n · m), với chuỗi dài 3·10^5 thì quá chậm.
+- **Đổi góc nhìn:** đừng sửa chuỗi cũ, hãy **xây chuỗi mới một lần**. Các chỉ số cắt chuỗi thành những lát liên tiếp; kết quả chính là các lát đó nối với nhau bởi đúng một dấu cách.
+- Vì danh sách chỉ số đã tăng dần, ta chỉ cần một con trỏ `prev` trong chuỗi và duyệt danh sách chỉ số: đây là mẫu **hai con trỏ** đi song song trên hai dãy.
+- Chỉ số 0 tạo ra một lát rỗng ở đầu, và khi nối lại sẽ cho một dấu cách đứng đầu, đúng như yêu cầu, không cần xử lý riêng.
+
+### Kiến thức cần có trước
+
+- Cắt chuỗi (slice) và nối chuỗi.
+- Chi phí của việc nối chuỗi lặp lại: dùng `join` hoặc `StringBuilder` thay vì `+=` trong vòng lặp ở các ngôn ngữ có chuỗi bất biến.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "icodeinpython"`, `spaces = [1, 5, 7, 9]`:
+
+```mermaid
+flowchart LR
+    S["icodeinpython"] --> A["s[0:1] = 'i'"]
+    S --> B["s[1:5] = 'code'"]
+    S --> C["s[5:7] = 'in'"]
+    S --> D["s[7:9] = 'py'"]
+    S --> E["s[9:] = 'thon'"]
+    A --> J(["nối bằng ' ' → 'i code in py thon'"])
+    B --> J
+    C --> J
+    D --> J
+    E --> J
+```
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    P["prev = 0"] --> Q{"Còn chỉ số idx?"}
+    Q -- "Còn" --> A["thêm s[prev:idx]<br/>prev = idx"] --> Q
+    Q -- "Hết" --> T["thêm s[prev:]"] --> R(["nối các lát bằng một dấu cách"])
+```
+
+### Các bước giải
+
+1. `prev = 0`, danh sách `parts` rỗng (hoặc một `StringBuilder`).
+2. Với mỗi `idx` trong `spaces`: thêm `s[prev:idx]`, gán `prev = idx`.
+3. Thêm phần đuôi `s[prev:]`.
+4. Nối các phần bằng một dấu cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m), với n là độ dài chuỗi và m là số dấu cách.
+- **Bộ nhớ:** O(n + m) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi phải chèn hoặc xoá nhiều chỗ trong một chuỗi/mảng, hãy **xây kết quả mới trong một lượt** thay vì sửa tại chỗ từng lần.
+- Danh sách chỉ số đã sắp xếp cho phép duyệt song song bằng hai con trỏ, không cần tra cứu.
+- Lát rỗng là bạn, không phải kẻ thù: nó tự xử lý trường hợp chỉ số 0.
+
+### Bài nâng cao gợi ý
+
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): tách và ghép lại các từ với đúng một dấu cách.
+- [1592. Rearrange Spaces Between Words](01-mang-va-bang-bam.md#p1592): phân bổ lại dấu cách giữa các từ.
+- [88. Merge Sorted Array](02-hai-con-tro.md#p0088): hai con trỏ đi song song trên hai dãy đã sắp xếp để xây kết quả.
+
+### Bài liên quan (cùng tag)
+
+- [68. Text Justification](#p0068) (Array, Simulation, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, String, Two Pointers)
+- [524. Longest Word in Dictionary through Deleting](02-hai-con-tro.md#p0524) (Array, String, Two Pointers)
+- [809. Expressive Words](02-hai-con-tro.md#p0809) (Array, String, Two Pointers)
+- [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821) (Array, String, Two Pointers)
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Simulation, Two Pointers)
+
+---
+
+## <a id="p2114"></a>2114. Maximum Number of Words Found in Sentences
+
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/) · [Lời giải 4 ngôn ngữ](../../easy/2114-maximum-number-of-words-found-in-sentences/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách các câu, mỗi câu gồm các từ cách nhau đúng một dấu cách và không có dấu cách thừa ở hai đầu. Hãy cho biết câu dài nhất (tính theo số từ) có bao nhiêu từ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tách mỗi câu bằng `split(" ")` rồi lấy độ dài. Cách này đúng và cũng là O(tổng độ dài), nhưng tạo ra rất nhiều chuỗi con chỉ để đếm.
+- **Quan sát:** đề bảo đảm giữa hai từ liền kề có **đúng một** dấu cách và hai đầu không có dấu cách. Vậy số từ luôn bằng **số dấu cách + 1**, giống như số cột của hàng rào bằng số khoảng trống cộng một.
+- Bài toán quy về đếm một ký tự trong chuỗi, rồi lấy giá trị lớn nhất. Không cần cấu trúc dữ liệu nào.
+- Điều đáng học ở đây là **đọc kỹ ràng buộc định dạng**: chính lời bảo đảm "một dấu cách, không thừa ở đầu cuối" cho phép công thức đơn giản. Nếu đề cho phép nhiều dấu cách liên tiếp, công thức này sai và ta phải đếm "điểm bắt đầu từ" (xem [434. Number of Segments in a String](#p0434)).
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo từng ký tự.
+- Lấy giá trị lớn nhất khi duyệt một danh sách.
+
+### Ý tưởng và sơ đồ
+
+Với câu `"i think so too"`: có 3 dấu cách nên có 4 từ.
+
+```mermaid
+flowchart LR
+    S["i _ think _ so _ too"] --> C["đếm dấu cách: 3"]
+    C --> W["số từ = 3 + 1 = 4"]
+```
+
+Toàn bộ thuật toán là một vòng lặp cập nhật giá trị lớn nhất:
+
+```mermaid
+flowchart TD
+    A["best = 0"] --> B["Lấy câu tiếp theo"]
+    B --> C["words = số dấu cách + 1"]
+    C --> D{"words > best?"}
+    D -- "Có" --> E["best = words"]
+    D -- "Không" --> F{"Còn câu?"}
+    E --> F
+    F -- "Còn" --> B
+    F -- "Hết" --> R(["Trả về best"])
+```
+
+### Các bước giải
+
+1. Đặt `best = 0`.
+2. Với mỗi câu, đếm số dấu cách, cộng 1 để được số từ.
+3. Cập nhật `best` nếu số từ lớn hơn.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), với L là tổng độ dài các câu: mỗi ký tự được đọc một lần.
+- **Bộ nhớ:** O(1), không tạo chuỗi con nào.
+
+### Sau bài này bạn nên biết
+
+- Khi các phần tử được phân cách bởi **đúng một** dấu phân cách, số phần tử = số dấu phân cách + 1.
+- Luôn kiểm tra xem lời bảo đảm định dạng của đề có thật sự đúng không trước khi dùng công thức rút gọn; với dữ liệu "bẩn" (nhiều dấu cách, dấu cách đầu cuối) phải đếm theo ranh giới từ.
+- `split` tiện nhưng tốn bộ nhớ; với bài chỉ cần đếm, đếm trực tiếp là đủ.
+
+### Bài nâng cao gợi ý
+
+- [58. Length of Last Word](#p0058): tìm độ dài từ cuối cùng, phải xử lý dấu cách thừa ở cuối.
+- [434. Number of Segments in a String](#p0434): đếm từ khi có thể có nhiều dấu cách liên tiếp; đếm "vị trí bắt đầu một từ".
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): đảo thứ tự các từ, luyện tách từ cẩn thận khi định dạng không sạch.
+- [1816. Truncate Sentence](#p1816): giữ k từ đầu, cũng dựa trên việc đếm dấu cách.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p2124"></a>2124. Check if All A's Appears Before All B's
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/) · [Lời giải 4 ngôn ngữ](../../easy/2124-check-if-all-as-appears-before-all-bs/)
+
+### Bài toán hỏi gì
+
+Một chuỗi chỉ gồm chữ `a` và `b`. Hỏi có phải mọi chữ `a` đều đứng bên trái mọi chữ `b` không (chuỗi chỉ có một loại chữ cũng tính là đúng).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `a`, kiểm tra không có `b` nào đứng trước nó: O(n²).
+- **Cách tốt hơn:** chuỗi hợp lệ phải có dạng `aa...abb...b`. Ghi nhớ "đã gặp `b` chưa"; nếu đã gặp `b` mà lại thấy `a` thì sai. Một lần duyệt, O(n).
+- **Quan sát gọn hơn nữa:** nếu có một `a` đứng sau một `b`, thì đi từ chữ `b` đó tới chữ `a` đó, chắc chắn có một chỗ chuỗi **đổi từ `b` sang `a`**, tức là xuất hiện cặp liền kề `"ba"`. Ngược lại, có `"ba"` thì hiển nhiên vi phạm. Vậy câu trả lời chỉ là: *chuỗi không chứa `"ba"`*.
+- Đây là mẫu chung: điều kiện "toàn cục" về thứ tự trên một chuỗi hai loại ký tự thường tương đương với một điều kiện "cục bộ" giữa hai phần tử kề nhau.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi và so sánh ký tự kề nhau.
+- Hàm tìm chuỗi con có sẵn (`in`, `includes`, `Contains`).
+
+### Ý tưởng và sơ đồ
+
+Chuỗi hợp lệ chỉ đổi chữ đúng một lần, từ `a` sang `b`:
+
+```mermaid
+stateDiagram-v2
+    [*] --> DangA : bắt đầu
+    DangA --> DangA : gặp a
+    DangA --> DangB : gặp b
+    DangB --> DangB : gặp b
+    DangB --> Sai : gặp a (cặp ba)
+    DangA --> [*] : hết chuỗi, đúng
+    DangB --> [*] : hết chuỗi, đúng
+```
+
+Ví dụ `"abab"`: cặp `"ba"` xuất hiện ở vị trí 1-2 nên trả về `false`.
+
+```mermaid
+flowchart LR
+    A["a b a b"] --> B["các cặp kề: ab, ba, ab"]
+    B --> C{"có ba?"}
+    C -- "Có" --> F(["false"])
+```
+
+### Các bước giải
+
+1. Kiểm tra chuỗi có chứa `"ba"` hay không.
+2. Trả về `true` nếu không chứa, `false` nếu có.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): tìm một mẫu độ dài 2.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Chuỗi "được sắp xếp" (mọi `a` trước mọi `b`) tương đương với "không có cặp kề nào bị ngược", y như mảng đã sắp xếp khi mọi cặp kề đều đúng thứ tự.
+- Cách nghĩ bằng **máy trạng thái** nhỏ (đang ở vùng `a` / vùng `b`) giúp giải các biến thể khó hơn.
+- Khi điều kiện bị vi phạm, hãy hỏi: *đâu là chỗ nhỏ nhất mà vi phạm lộ ra?* Thường là một cặp kề.
+
+### Bài nâng cao gợi ý
+
+- [1784. Check if Binary String Has at Most One Segment of Ones](#p1784): cùng ý tưởng, kiểm tra một mẫu kề nhau.
+- [1653. Minimum Deletions to Make String Balanced](11-tham-lam.md#p1653): không chỉ kiểm tra mà phải xoá ít nhất để chuỗi có dạng `a...ab...b`.
+- [926. Flip String to Monotone Increasing](10-quy-hoach-dong.md#p0926): biến thể với phép lật bit, giải bằng DP hoặc tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2129"></a>2129. Capitalize the Title
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/capitalize-the-title/) · [Lời giải 4 ngôn ngữ](../../easy/2129-capitalize-the-title/)
+
+### Bài toán hỏi gì
+
+Cho một tiêu đề gồm các từ cách nhau bởi đúng một dấu cách. Viết lại tiêu đề sao cho từ ngắn (một hoặc hai chữ cái) viết thường toàn bộ, còn từ dài từ ba chữ cái trở lên thì viết hoa chữ đầu và viết thường phần còn lại.
+
+### Cách nghĩ
+
+- **Nhận ra tính độc lập:** cách viết của mỗi từ chỉ phụ thuộc vào chính từ đó (độ dài của nó), không phụ thuộc vị trí hay các từ xung quanh. Vậy bài toán tách thành "xử lý từng từ rồi ghép lại".
+- **Chuẩn hoá trước, sửa sau:** thay vì xét từng ký tự xem đang hoa hay thường, ta hạ toàn bộ từ xuống chữ thường trước. Khi đó chỉ còn một quyết định duy nhất: có viết hoa chữ cái đầu hay không, dựa vào độ dài.
+- **Cái bẫy nhỏ:** quy tắc là "độ dài ≤ 2 thì viết thường", nên từ ba chữ cái như `abc` phải thành `Abc`. Nhầm mốc 2 và 3 là lỗi phổ biến.
+- Không cần cấu trúc dữ liệu đặc biệt; điều đáng học là thói quen **chuẩn hoá dữ liệu về một dạng** trước khi áp quy tắc, giúp số trường hợp phải xét giảm hẳn.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi theo dấu cách và ghép lại (`split` / `join`).
+- Đổi hoa thường: `lower()` / `toLowerCase()` / `ToLowerInvariant()` và tương tự cho chữ hoa.
+- Chuỗi bất biến trong Python, JS, C#: mỗi lần "sửa" là tạo chuỗi mới, nên gom các mảnh rồi ghép một lần.
+
+### Ý tưởng và sơ đồ
+
+Mỗi từ đi qua cùng một "dây chuyền" nhỏ:
+
+```mermaid
+flowchart TD
+    W["Lấy một từ w"] --> L["w = chữ thường của w"]
+    L --> Q{"len(w) ≤ 2?"}
+    Q -- "Có" --> K["Giữ nguyên w"]
+    Q -- "Không" --> U["Viết hoa w[0]"]
+    K --> J["Đưa vào danh sách kết quả"]
+    U --> J
+```
+
+Ví dụ với tiêu đề `"i lOve leetcode"`:
+
+```mermaid
+flowchart LR
+    A["'i'<br/>độ dài 1"] --> A2["'i'"]
+    B["'lOve'<br/>độ dài 4"] --> B2["'Love'"]
+    C["'leetcode'<br/>độ dài 8"] --> C2["'Leetcode'"]
+    A2 --> R(["'i Love Leetcode'"])
+    B2 --> R
+    C2 --> R
+```
+
+### Các bước giải
+
+1. Tách tiêu đề theo dấu cách thành danh sách từ.
+2. Với mỗi từ: đổi toàn bộ sang chữ thường; nếu độ dài ≥ 3 thì viết hoa ký tự đầu.
+3. Ghép các từ lại bằng một dấu cách và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được xử lý một số lần cố định.
+- **Bộ nhớ:** O(n) cho danh sách từ và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi mỗi phần tử được xử lý độc lập, hãy viết một hàm nhỏ cho **một** phần tử rồi áp lên cả danh sách (`map`).
+- **Chuẩn hoá trước** (đưa về chữ thường) giúp giảm số nhánh `if`.
+- Đề đảm bảo các từ cách nhau đúng một dấu cách; nếu có nhiều dấu cách liên tiếp, `split(" ")` sẽ sinh ra từ rỗng, cần cẩn thận khi tái sử dụng mẫu này.
+- Trong C#, dùng các hàm `...Invariant` để kết quả không phụ thuộc ngôn ngữ của máy.
+
+### Bài nâng cao gợi ý
+
+- [520. Detect Capital](#p0520): kiểm tra ngược lại, một từ có dùng chữ hoa đúng quy tắc hay không.
+- [709. To Lower Case](#p0709): tự cài đặt phép hạ chữ thường để hiểu bản chất mã ký tự.
+- [1816. Truncate Sentence](#p1816): một bài tách từ và ghép lại khác, luyện cùng thao tác `split`/`join`.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2138"></a>2138. Divide a String Into Groups of Size k
+
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/) · [Lời giải 4 ngôn ngữ](../../easy/2138-divide-a-string-into-groups-of-size-k/)
+
+### Bài toán hỏi gì
+
+Cắt một xâu thành các nhóm liên tiếp, mỗi nhóm dài `k` ký tự. Nếu nhóm cuối không đủ `k` ký tự thì thêm ký tự lấp đầy cho trước vào bên phải cho đủ. Trả về danh sách các nhóm.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng** trực tiếp; điều đáng học là cách viết gọn và không sai biên.
+- **Có bao nhiêu nhóm?** `ceil(n / k)`, viết bằng số nguyên là `(n + k - 1) / k`. Công thức làm tròn lên này xuất hiện rất thường xuyên.
+- **Nhóm nào cần lấp đầy?** Chỉ nhóm cuối có thể thiếu. Thay vì viết nhánh `if` riêng cho nhóm cuối, ta luôn thêm `k - len(nhóm)` ký tự lấp đầy: với nhóm đủ thì con số này bằng 0, nên một công thức xử lý mọi trường hợp.
+- Các hàm cắt xâu (`s[i:i+k]`, `slice`) tự dừng ở cuối xâu nếu vượt quá, nên không cần `min` trong Python/JS; trong C#, `Substring` thì cần tính độ dài thật bằng `Math.Min`.
+
+### Kiến thức cần có trước
+
+- Cắt xâu con theo chỉ số.
+- Lặp với bước nhảy `k` (`range(0, n, k)`).
+- Phép chia làm tròn lên với số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "abcdefghij"`, `k = 3`, lấp bằng `'x'`:
+
+```mermaid
+flowchart LR
+    S["'abcdefghij'<br/>n = 10, k = 3"] --> G1["i = 0: 'abc'"]
+    S --> G2["i = 3: 'def'"]
+    S --> G3["i = 6: 'ghi'"]
+    S --> G4["i = 9: 'j'<br/>thiếu 2 → 'jxx'"]
+    G1 --> R(["['abc', 'def', 'ghi', 'jxx']"])
+    G2 --> R
+    G3 --> R
+    G4 --> R
+```
+
+Quy tắc cho mỗi nhóm:
+
+```mermaid
+flowchart TD
+    A["part = s[i : i + k]"] --> B["pad = k - len(part)"]
+    B --> C["Nhóm = part + fill × pad"]
+    C --> D{"Còn i < n?"}
+    D -- "Có, i += k" --> A
+    D -- "Không" --> E(["Trả về danh sách"])
+```
+
+### Các bước giải
+
+1. Duyệt `i = 0, k, 2k, ...` khi `i < n`.
+2. Lấy `part = s[i : i + k]` (tự cắt ngắn ở cuối xâu).
+3. Thêm `k - len(part)` ký tự `fill` vào cuối `part` và đưa vào kết quả.
+4. Trả về danh sách nhóm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k): mỗi ký tự được chép một lần, cộng tối đa `k - 1` ký tự lấp đầy.
+- **Bộ nhớ:** O(n + k) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Số nhóm khi chia `n` phần tử thành nhóm `k`: `(n + k - 1) / k`.
+- Viết một công thức dùng chung cho mọi nhóm (`pad` có thể bằng 0) thay vì nhánh riêng cho nhóm cuối giúp mã ngắn và ít lỗi.
+- Biết hàm cắt xâu của từng ngôn ngữ xử lý chỉ số vượt biên ra sao: Python/JS cắt ngắn, C# `Substring` ném lỗi.
+- C# có sẵn `PadRight(k, fill)`, Python/JS dùng phép nhân/`repeat` xâu.
+
+### Bài nâng cao gợi ý
+
+- [482. License Key Formatting](#p0482): chia nhóm từ phải sang trái và chèn dấu gạch, cần xử lý nhóm đầu ngắn.
+- [1694. Reformat Phone Number](#p1694): chia thành nhóm 3 nhưng có luật đặc biệt cho phần đuôi.
+- [68. Text Justification](#p0068): chia từ thành dòng và lấp khoảng trắng, phiên bản khó của việc "lấp đầy cho đủ độ dài".
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Simulation, String)
+- [67. Add Binary](#p0067) (Simulation, String)
+- [68. Text Justification](#p0068) (Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Simulation, String)
+- [415. Add Strings](#p0415) (Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Simulation, String)
+
+---
+
+## <a id="p2182"></a>2182. Construct String With Repeat Limit
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Greedy, Heap (Priority Queue), Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-string-with-repeat-limit/) · [Lời giải 4 ngôn ngữ](../../medium/2182-construct-string-with-repeat-limit/)
+
+### Bài toán hỏi gì
+
+Dùng các chữ cái của chuỗi `s` (mỗi chữ không quá số lần nó xuất hiện, không bắt buộc dùng hết), hãy ghép thành chuỗi **lớn nhất theo thứ tự từ điển** sao cho không chữ nào lặp liên tiếp quá `repeatLimit` lần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi cách sắp xếp rồi chọn chuỗi lớn nhất hợp lệ: bùng nổ giai thừa.
+- **Thứ tự từ điển thưởng cho vị trí đầu:** chuỗi lớn hơn là chuỗi có ký tự lớn hơn ở vị trí khác nhau **đầu tiên**. Vậy ở mỗi vị trí, đặt ký tự lớn nhất còn được phép đặt luôn là đúng, đây là tín hiệu của **tham lam**.
+- Áp dụng: viết chữ lớn nhất còn lại càng nhiều càng tốt, tức `min(số còn lại, repeatLimit)` lần.
+- **Câu hỏi then chốt:** nếu chữ lớn nhất vẫn còn mà đã chạm giới hạn thì sao? Bắt buộc chen một chữ nhỏ hơn. Chen **chữ nào** và **bao nhiêu**? Chen đúng **một** chữ, và là chữ lớn nhất trong các chữ nhỏ hơn còn lại; chen nhiều hơn một chữ chỉ làm chậm việc quay lại chữ lớn, khiến chuỗi nhỏ đi.
+- Nếu không còn chữ nhỏ hơn nào để chen, các bản sao còn lại của chữ lớn không thể đặt được nữa: dừng. Đây là lý do đề cho phép không dùng hết chữ cái.
+- Chỉ có 26 chữ cái, nên thay vì hàng đợi ưu tiên, dùng **mảng đếm** với một con trỏ `i` đi từ `z` xuống `a`.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 phần tử.
+- So sánh chuỗi theo thứ tự từ điển.
+- Tư duy tham lam "đặt thứ tốt nhất có thể ở mỗi vị trí", như ở bài sắp xếp lại chuỗi để không có hai ký tự kề nhau trùng nhau.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "cczazcc"`, `repeatLimit = 3`: đếm được `z:2, c:4, a:1`.
+
+```mermaid
+flowchart LR
+    A["Viết zz<br/>z hết"] --> B["Viết ccc<br/>c còn 1"]
+    B --> C["Chen một a<br/>a hết"]
+    C --> D["Viết c<br/>c hết"]
+    D --> R(["zzcccac"])
+```
+
+Vòng quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    S["i = chữ lớn nhất"] --> Q{"cnt[i] = 0?"}
+    Q -- "Có" --> DOWN["i giảm 1"] --> S
+    Q -- "Không" --> W["Viết min(cnt[i], limit) chữ i"]
+    W --> L{"cnt[i] còn?"}
+    L -- "Không" --> S
+    L -- "Còn" --> J{"Có chữ j nhỏ hơn i còn lại?"}
+    J -- "Không" --> STOP(["Dừng, trả về chuỗi"])
+    J -- "Có, lấy j lớn nhất" --> SEP["Viết đúng một chữ j"] --> S
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi chữ cái.
+2. `i = 25`. Trong khi `i >= 0`:
+   - nếu `cnt[i] = 0` thì giảm `i`;
+   - ngược lại viết `min(cnt[i], repeatLimit)` chữ `i`, trừ số đếm;
+   - nếu chữ `i` vẫn còn, tìm `j < i` lớn nhất có `cnt[j] > 0`; không có thì dừng, có thì viết một chữ `j`.
+3. Trả về chuỗi đã ghép.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26 · n) trong trường hợp xấu nhất (mỗi lần chen quét tối đa 26 chữ), thực tế gần O(n).
+- **Bộ nhớ:** O(1) ngoài chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Lớn nhất theo từ điển → tham lam từ trái sang phải**: chọn ký tự tốt nhất cho vị trí hiện tại mà vẫn không vi phạm ràng buộc.
+- Khi bị ràng buộc buộc phải "nhường", hãy nhường **ít nhất có thể** (một ký tự) để sớm quay lại lựa chọn tốt nhất.
+- Bảng chữ cái nhỏ (26) cho phép thay hàng đợi ưu tiên bằng mảng đếm và một con trỏ.
+- Bẫy hay gặp: quên trường hợp không còn chữ nhỏ hơn để chen, dẫn đến vòng lặp vô hạn hoặc vi phạm giới hạn.
+
+### Bài nâng cao gợi ý
+
+- [767. Reorganize String](11-tham-lam.md#p0767): không cho hai ký tự kề nhau trùng nhau, cùng ý tưởng xen kẽ ký tự nhiều nhất.
+- [984. String Without AAA or BBB](#p0984): giới hạn lặp liên tiếp với hai chữ cái, tham lam theo số lượng còn lại.
+- [1405. Longest Happy String](#p1405): mở rộng lên ba chữ cái với giới hạn lặp, dùng hàng đợi ưu tiên.
+- [621. Task Scheduler](11-tham-lam.md#p0621): ràng buộc khoảng cách giữa các tác vụ giống nhau, phải chen tác vụ khác hoặc thời gian nghỉ.
+
+### Bài liên quan (cùng tag)
+
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Greedy, Hash Table, Heap (Priority Queue), String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, Heap (Priority Queue), String)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Counting, Greedy, Hash Table, Heap (Priority Queue))
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Counting, Hash Table, Heap (Priority Queue), String)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Counting, Greedy, Hash Table, Heap (Priority Queue))
+- [1400. Construct K Palindrome Strings](#p1400) (Counting, Greedy, Hash Table, String)
+
+---
+
+## <a id="p2185"></a>2185. Counting Words With a Given Prefix
+
+**Độ khó:** Dễ · **Tag:** Array, String, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [Lời giải 4 ngôn ngữ](../../easy/2185-counting-words-with-a-given-prefix/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách từ và một chuỗi tiền tố, đếm xem có bao nhiêu từ **bắt đầu bằng** tiền tố đó.
+
+### Cách nghĩ
+
+- Mỗi từ chỉ cần trả lời một câu hỏi có/không: các ký tự đầu của nó có trùng với tiền tố không? Không có liên hệ nào giữa các từ, nên duyệt lần lượt là đủ.
+- Mọi ngôn ngữ đều có sẵn phép kiểm tra tiền tố (`startswith`, `startsWith`, `StartsWith`). Phép này tự xử lý trường hợp từ ngắn hơn tiền tố (trả về sai).
+- **Khi nào cần nhiều hơn?** Nếu phải hỏi **nhiều tiền tố khác nhau** trên cùng một danh sách từ, việc so sánh lại từng từ cho mỗi câu hỏi sẽ lặp công. Lúc đó hãy dựng **cây tiền tố (Trie)** một lần, mỗi nút lưu số từ đi qua nó; mỗi câu hỏi chỉ còn O(độ dài tiền tố). Với một câu hỏi duy nhất như bài này, Trie là thừa.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng chuỗi và so sánh ký tự.
+- Hàm kiểm tra tiền tố của thư viện chuẩn (C# nên dùng `StringComparison.Ordinal` để so sánh đúng từng ký tự).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ danh sách `pay, attention, practice, attend` với tiền tố `at`:
+
+```mermaid
+flowchart LR
+    A["pay: p khác a<br/>không"] --> B["attention: at<br/>có, đếm 1"]
+    B --> C["practice: p khác a<br/>không"]
+    C --> D["attend: at<br/>có, đếm 2"]
+    D --> R(["Kết quả 2"])
+```
+
+So sánh với hướng dùng Trie khi có nhiều truy vấn:
+
+```mermaid
+flowchart TD
+    Q{"Có bao nhiêu tiền tố cần hỏi?"} -- "Một" --> S["Duyệt từng từ, kiểm tra startsWith<br/>O(n · m)"]
+    Q -- "Rất nhiều" --> T["Dựng Trie, mỗi nút đếm số từ đi qua<br/>mỗi truy vấn O(m)"]
+```
+
+### Các bước giải
+
+1. `count = 0`.
+2. Với mỗi từ, nếu nó bắt đầu bằng `pref` thì tăng `count`.
+3. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m), n là số từ, m là độ dài tiền tố (mỗi lần so sánh dừng sau tối đa m ký tự).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Kiểm tra tiền tố chỉ cần so sánh m ký tự đầu, không phụ thuộc độ dài từ.
+- Chọn cấu trúc dữ liệu theo **số lượng truy vấn**: một truy vấn thì duyệt thẳng, nhiều truy vấn thì tiền xử lý (Trie).
+- Trong C#, `StartsWith(string)` mặc định so sánh theo văn hóa (culture); dùng `StringComparison.Ordinal` để vừa nhanh vừa đúng nghĩa.
+
+### Bài nâng cao gợi ý
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014): tìm tiền tố chung dài nhất của cả danh sách.
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): cấu trúc chuyên cho truy vấn tiền tố lặp lại.
+- [1455. Check If a Word Occurs As a Prefix of Any Word in a Sentence](#p1455): cùng phép kiểm tra tiền tố, trên các từ của một câu.
+
+### Bài liên quan (cùng tag)
+
+- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (Array, String, String Matching)
+- [1408. String Matching in an Array](#p1408) (Array, String, String Matching)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [28. Find the Index of the First Occurrence in a String](#p0028) (String, String Matching)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](#p0068) (Array, String)
+
+---
+
+## <a id="p2186"></a>2186. Minimum Number of Steps to Make Two Strings Anagram II
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2186-minimum-number-of-steps-to-make-two-strings-anagram-ii/)
+
+### Bài toán hỏi gì
+
+Mỗi bước được **thêm** một chữ cái bất kỳ vào cuối một trong hai chuỗi. Tìm số bước ít nhất để hai chuỗi trở thành đảo chữ (anagram) của nhau, tức có cùng số lượng mỗi chữ cái.
+
+### Cách nghĩ
+
+- **Đảo chữ chỉ quan tâm số lượng**, không quan tâm thứ tự. Vì vậy cả bài thu về hai bảng đếm 26 chữ cái.
+- **Câu hỏi then chốt:** với một chữ cái `c`, cần bao nhiêu bước? Ta chỉ được thêm, không được xóa. Nếu `s` có 3 chữ `e` còn `t` có 1, cách duy nhất để cân bằng là thêm 2 chữ `e` vào `t`. Thêm vào cả hai bên chỉ tốn thêm bước mà không có lợi.
+- Các chữ cái **độc lập** nhau: thêm chữ `e` không ảnh hưởng chữ `a`. Vậy đáp án là tổng `|đếm trong s - đếm trong t|` qua 26 chữ cái.
+- So sánh với bài phiên bản I (được thay ký tự trong một chuỗi cùng độ dài): ở đó mỗi bước sửa một chỗ thừa và một chỗ thiếu cùng lúc, nên đáp án chỉ bằng nửa tổng chênh lệch. Đọc kỹ "phép biến đổi được phép" quyết định công thức.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất ký tự bằng mảng 26 phần tử.
+- Khái niệm đảo chữ như ở [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) và bài kiểm tra hai chuỗi là đảo chữ của nhau.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "leetcode"`, `t = "coats"`: chênh lệch từng chữ (s trừ t).
+
+```mermaid
+flowchart LR
+    A["l: 1 - 0 = 1"] --> B["e: 3 - 0 = 3"]
+    B --> C["t: 1 - 1 = 0"]
+    C --> D["c: 1 - 1 = 0"]
+    D --> E["o: 1 - 1 = 0"]
+    E --> F["d: 1 - 0 = 1"]
+    F --> G["a: 0 - 1 = -1"]
+    G --> H["s: 0 - 1 = -1"]
+    H --> R(["Tổng trị tuyệt đối = 7"])
+```
+
+Một mảng `diff` duy nhất là đủ: cộng khi gặp chữ trong `s`, trừ khi gặp chữ trong `t`.
+
+```mermaid
+flowchart TD
+    S["diff = 26 số 0"] --> A["Duyệt s: diff[c] += 1"]
+    A --> B["Duyệt t: diff[c] -= 1"]
+    B --> C["Đáp án = tổng |diff[c]|"]
+```
+
+### Các bước giải
+
+1. Tạo mảng `diff` 26 phần tử bằng 0.
+2. Với mỗi ký tự của `s`, tăng `diff`; với mỗi ký tự của `t`, giảm `diff`.
+3. Trả về tổng giá trị tuyệt đối của `diff`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|s| + |t|), mỗi ký tự xử lý một lần.
+- **Bộ nhớ:** O(1), chỉ 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Bài về đảo chữ hầu như luôn quy về **so sánh bảng đếm**.
+- Một mảng chênh lệch (cộng bên này, trừ bên kia) gọn hơn hai bảng đếm riêng.
+- Khi các thành phần độc lập, đáp án tối ưu tổng thể là tổng các đáp án tối ưu từng thành phần.
+- Chú ý phép biến đổi: **thêm** (bài này) cho tổng chênh lệch, **thay thế** (bài phiên bản I) cho nửa tổng chênh lệch.
+
+### Bài nâng cao gợi ý
+
+- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242): kiểm tra hai chuỗi có phải đảo chữ, nền tảng của bảng đếm.
+- [1347. Minimum Number of Steps to Make Two Strings Anagram](01-mang-va-bang-bam.md#p1347): phiên bản I, mỗi bước thay một ký tự.
+- [438. Find All Anagrams in a String](03-cua-so-truot.md#p0438): so sánh bảng đếm trên cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
+
+---
+
+## <a id="p2194"></a>2194. Cells in a Range on an Excel Sheet
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/cells-in-a-range-on-an-excel-sheet/) · [Lời giải 4 ngôn ngữ](../../easy/2194-cells-in-a-range-on-an-excel-sheet/)
+
+### Bài toán hỏi gì
+
+Một vùng ô trên bảng tính được viết dạng `"B2:D5"` (cột một chữ cái, hàng một chữ số). Liệt kê mọi ô trong hình chữ nhật đó, đi hết cột này sang cột khác, trong mỗi cột thì từ hàng trên xuống hàng dưới.
+
+### Cách nghĩ
+
+- Chuỗi đầu vào có **khuôn cố định** `<cột><hàng>:<cột><hàng>`, nên không cần tách chuỗi phức tạp: bốn thông tin nằm ở các vị trí 0, 1, 3, 4.
+- Chữ cái `A..Z` và chữ số `1..9` đều **liên tiếp trong bảng mã ký tự**, nên có thể lặp trực tiếp trên mã ký tự thay vì đổi qua lại giữa số và chữ.
+- Thứ tự yêu cầu là "theo cột trước": vòng ngoài là cột, vòng trong là hàng. Đảo hai vòng sẽ cho thứ tự theo hàng, sai đề.
+
+### Kiến thức cần có trước
+
+- Mã ký tự: `ord`/`chr` trong Python, `charCodeAt`/`String.fromCharCode` trong JS, phép `++` trên `char` trong C#.
+- Hai vòng lặp lồng nhau và ảnh hưởng của thứ tự lồng tới thứ tự kết quả.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"K1:L2"`:
+
+```mermaid
+flowchart LR
+    S["K1:L2<br/>cột K..L, hàng 1..2"] --> C1["cột K: K1, K2"]
+    C1 --> C2["cột L: L1, L2"]
+    C2 --> R(["[K1, K2, L1, L2]"])
+```
+
+Cấu trúc vòng lặp:
+
+```mermaid
+flowchart TD
+    A["c = s[0]"] --> B{"c ≤ s[3]?"}
+    B -- "Không" --> E(["Trả về danh sách"])
+    B -- "Có" --> C["r = s[1]"]
+    C --> D{"r ≤ s[4]?"}
+    D -- "Có" --> F["thêm c + r, r += 1"]
+    F --> D
+    D -- "Không" --> G["c += 1"]
+    G --> B
+```
+
+### Các bước giải
+
+1. Đọc cột đầu `s[0]`, hàng đầu `s[1]`, cột cuối `s[3]`, hàng cuối `s[4]`.
+2. Với mỗi cột từ đầu tới cuối, với mỗi hàng từ đầu tới cuối: thêm chuỗi cột + hàng.
+3. Trả về danh sách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(C · R), mỗi ô kết quả một bước (tối đa 26 · 9).
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi định dạng đầu vào cố định, đọc thẳng theo vị trí đơn giản và ít lỗi hơn tách chuỗi.
+- Lặp trên mã ký tự là cách gọn để sinh dãy chữ cái hoặc chữ số liên tiếp.
+- Thứ tự lồng vòng lặp quyết định thứ tự "theo cột" hay "theo hàng" (column-major và row-major).
+
+### Bài nâng cao gợi ý
+
+- [168. Excel Sheet Column Title](05-toan-va-bit.md#p0168): đổi số thứ tự cột sang tên cột Excel nhiều chữ cái.
+- [171. Excel Sheet Column Number](05-toan-va-bit.md#p0171): chiều ngược lại, từ tên cột sang số.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)

@@ -89,6 +89,9 @@ flowchart TD
 | 1910 | [Remove All Occurrences of a Substring](#p1910) | Trung bình | Stack of characters, pop when the top spells the pattern |
 | 1944 | [Number of Visible People in a Queue](#p1944) | Khó | Monotonic decreasing stack scanned from the right |
 | 1963 | [Minimum Number of Swaps to Make the String Balanced](#p1963) | Trung bình | Greedy bracket matching: count unmatched closers |
+| 2104 | [Sum of Subarray Ranges](#p2104) | Trung bình | Monotonic stack: contribution of each element as max and as min |
+| 2116 | [Check if a Parentheses String Can Be Valid](#p2116) | Trung bình | Two greedy balance scans (left and right) |
+| 2197 | [Replace Non-Coprime Numbers in Array](#p2197) | Khó | Stack merging with gcd/lcm |
 
 ---
 
@@ -604,10 +607,10 @@ Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đú
 
 - [1776. Car Fleet II](#p1776) (Array, Math, Stack)
 - [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Array, Math, Stack)
+- [2197. Replace Non-Coprime Numbers in Array](#p2197) (Array, Math, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
 - [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
 
 ---
 
@@ -1657,8 +1660,8 @@ flowchart TD
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Greedy, Stack, String)
 - [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
 - [1963. Minimum Number of Swaps to Make the String Balanced](#p1963) (Bracket Sequences, Greedy, Stack, String)
+- [2116. Check if a Parentheses String Can Be Valid](#p2116) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
 
 ---
 
@@ -2300,7 +2303,7 @@ Lượt phải giống hệt nhưng đi từ cuối về đầu và pop khi `≥
 ### Bài nâng cao gợi ý
 
 - [84. Largest Rectangle in Histogram](#p0084): cùng hai lượt ngăn xếp đơn điệu để tìm phạm vi mà mỗi cột là thấp nhất.
-- [2104. Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/): áp dụng kỹ thuật này hai lần (cho max và cho min).
+- [2104. Sum of Subarray Ranges](#p2104): áp dụng kỹ thuật này hai lần (cho max và cho min).
 - [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828): kỹ thuật đóng góp trên chuỗi.
 - [1856. Maximum Subarray Min-Product](#p1856): ngăn xếp đơn điệu kết hợp tổng tiền tố.
 
@@ -2393,9 +2396,9 @@ flowchart LR
 - [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Greedy, Stack, String)
 - [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
 - [1963. Minimum Number of Swaps to Make the String Balanced](#p1963) (Bracket Sequences, Greedy, Stack, String)
+- [2116. Check if a Parentheses String Can Be Valid](#p2116) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
-- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
 
 ---
 
@@ -4160,7 +4163,7 @@ Với các giá trị bằng nhau, bản sao đầu tiên bị lấy ra sớm n�
 
 - [84. Largest Rectangle in Histogram](#p0084): cùng khung ngăn xếp đơn điệu, nhân min với độ rộng.
 - [907. Sum of Subarray Minimums](#p0907): cộng min của mọi đoạn, cần xử lý trùng cẩn thận.
-- [2104. Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/): áp dụng cùng kỹ thuật cho cả min và max.
+- [2104. Sum of Subarray Ranges](#p2104): áp dụng cùng kỹ thuật cho cả min và max.
 - [2281. Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/): bản khó, cộng tích min nhân tổng trên mọi đoạn, cần tổng tiền tố của tổng tiền tố.
 
 ### Bài liên quan (cùng tag)
@@ -4519,6 +4522,262 @@ flowchart TD
 - [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Greedy, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Greedy, Stack, String)
 - [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
+- [2116. Check if a Parentheses String Can Be Valid](#p2116) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
-- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
+
+---
+
+## <a id="p2104"></a>2104. Sum of Subarray Ranges
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2104-sum-of-subarray-ranges/)
+
+### Bài toán hỏi gì
+
+"Biên độ" của một mảng con là phần tử lớn nhất trừ phần tử nhỏ nhất. Tính tổng biên độ của tất cả các mảng con liên tiếp, khác rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** cố định đầu trái `i`, mở rộng đầu phải `j` và cập nhật max, min dần: O(n²). Với n ≤ 1000 thì đã đủ qua, và đó là lời giải nên nghĩ ra đầu tiên.
+- **Câu hỏi để đi xa hơn:** tổng của `(max − min)` bằng **(tổng các max) − (tổng các min)**. Hai tổng này tính độc lập được. Vậy câu hỏi trở thành: *mỗi phần tử là max của bao nhiêu mảng con?*
+- **Đổi góc nhìn sang "đóng góp":** phần tử `nums[j]` là max của mọi mảng con bắt đầu sau phần tử lớn hơn gần nhất bên trái (`left`) và kết thúc trước phần tử lớn hơn gần nhất bên phải (`right`). Số mảng con đó là `(j − left) × (right − j)`, nên nó đóng góp `nums[j] × (j − left) × (right − j)`.
+- "Phần tử lớn hơn gần nhất hai bên" là việc của **ngăn xếp đơn điệu**: khi một phần tử bị đẩy ra khỏi ngăn xếp, kẻ đẩy nó ra chính là biên phải, và phần tử nằm ngay dưới nó trong ngăn xếp là biên trái.
+- **Bẫy giá trị bằng nhau:** với `[3, 3]`, mảng con `[3, 3]` có hai "max". Để không đếm hai lần, một phía dùng so sánh ngặt, phía kia không ngặt. Ở đây ta pop khi `top ≤ nums[i]` (với max), nên biên phải dừng ở phần tử **≥**, biên trái dừng ở phần tử **>**.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu để tìm "phần tử lớn hơn gần nhất", như trong [84. Largest Rectangle in Histogram](#p0084).
+- Kỹ thuật đếm đóng góp: thay vì duyệt mọi mảng con, hỏi mỗi phần tử góp mặt bao nhiêu lần.
+- Tổng có thể vượt 2^31: C# cần `long`.
+
+### Ý tưởng và sơ đồ
+
+Biên của phần tử `nums[j]` khi nó là max:
+
+```mermaid
+flowchart LR
+    L["left: phần tử > nums[j]<br/>gần nhất bên trái"] --> J["nums[j] là max<br/>của mọi đoạn con trong (left, right)<br/>có chứa j"]
+    J --> R["right: phần tử ≥ nums[j]<br/>gần nhất bên phải"]
+    J --> F["đóng góp = nums[j] × (j − left) × (right − j)"]
+```
+
+Truy vết phần max với `nums = [3, 1, 2]` (chỉ số sentinel 3 đẩy hết ra):
+
+```mermaid
+flowchart TD
+    A["i=0: stack [0]"] --> B["i=1: 3 > 1, push → [0, 1]"]
+    B --> C["i=2: pop 1 (val 1), left=0, right=2<br/>+1×1×1 = 1 → stack [0, 2]"]
+    C --> D["i=3 sentinel: pop 2 (val 2), left=0<br/>+2×2×1 = 4"]
+    D --> E["pop 0 (val 3), left=-1<br/>+3×1×3 = 9"]
+    E --> S(["Tổng max = 14"])
+```
+
+Làm tương tự cho phần min: sáu mảng con `[3]`, `[1]`, `[2]`, `[3,1]`, `[1,2]`, `[3,1,2]` có min lần lượt 3, 1, 2, 1, 1, 1, tổng 9. Đáp án `14 − 9 = 5`.
+
+### Các bước giải
+
+1. Viết hàm `sumOfExtremes(nums, useMax)` duyệt `i` từ 0 đến `n` (chỉ số `n` là sentinel).
+2. Trong khi ngăn xếp không rỗng và (`i == n` hoặc đỉnh "thua" `nums[i]`): pop `j`, `left` là đỉnh mới (hoặc −1), cộng `nums[j] × (j − left) × (i − j)`.
+3. Push `i`.
+4. Trả về `sumOfExtremes(nums, max) − sumOfExtremes(nums, min)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số vào và ra ngăn xếp một lần trong mỗi lượt.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- **Tách tổng:** tổng của hiệu bằng hiệu của tổng; hãy tách để mỗi phần dễ tính hơn.
+- **Đếm đóng góp** với ngăn xếp đơn điệu là mẫu chung cho "tổng của max/min qua mọi mảng con".
+- Luôn quyết định rõ phía nào ngặt, phía nào không, để xử lý giá trị trùng.
+- Một chỉ số sentinel ở cuối giúp không phải viết thêm vòng lặp dọn ngăn xếp.
+
+### Bài nâng cao gợi ý
+
+- [907. Sum of Subarray Minimums](#p0907): một nửa của bài này, kèm lấy dư.
+- [84. Largest Rectangle in Histogram](#p0084): cùng ngăn xếp đơn điệu tìm biên trái phải của mỗi cột.
+- [1856. Maximum Subarray Min-Product](#p1856): biên của min kết hợp tổng tiền tố.
+- [2281. Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/): đóng góp của min nhân với tổng mảng con, cần tổng tiền tố của tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p2116"></a>2116. Check if a Parentheses String Can Be Valid
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/) · [Lời giải 4 ngôn ngữ](../../medium/2116-check-if-a-parentheses-string-can-be-valid/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi ngoặc và một chuỗi `locked` cùng độ dài. Vị trí có `locked = 1` bị khoá, giữ nguyên ký tự; vị trí có `locked = 0` được tự do đổi thành `(` hoặc `)`. Hỏi có cách chọn nào cho các vị trí tự do để cả chuỗi thành một dãy ngoặc hợp lệ không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách gán cho k ô tự do: 2^k khả năng, không khả thi khi k lên tới hàng chục nghìn.
+- **Điều kiện cần hiển nhiên:** độ dài lẻ thì không bao giờ cân bằng.
+- **Nhìn từ trái sang phải:** một `)` bị khoá cần một `(` nào đó **ở bên trái** để ghép. Nếu ở một tiền tố nào đó, số `)` bị khoá nhiều hơn số (`(` + ô tự do), thì dù chọn thế nào cũng có `)` không được ghép. Vậy: đếm số dư `bal` (ô tự do và `(` cộng 1, `)` khoá trừ 1), không được âm.
+- **Nhìn từ phải sang trái** một cách đối xứng: mỗi `(` bị khoá cần một `)` ở bên phải. Đếm ngược với vai trò đảo lại.
+- **Điểm mấu chốt:** hai điều kiện cần này cũng là **đủ** (khi độ dài chẵn). Trực giác: biến các ô tự do ở đầu thành `(` và ở cuối thành `)` theo đúng số lượng cần để tổng bằng 0; lượt trái bảo đảm tiền tố không âm ở phần đầu, lượt phải bảo đảm phần đuôi không làm số dư âm. Đây là dạng **tham lam với biên trên/biên dưới** quen thuộc của bài ngoặc có ký tự đại diện (giống [678. Valid Parenthesis String](#p0678)).
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy ngoặc hợp lệ bằng bộ đếm: [20. Valid Parentheses](#p0020) (bản một loại ngoặc chỉ cần đếm).
+- Ý tưởng "tiền tố không được âm, tổng cuối bằng 0".
+- Quét hai chiều (trái sang phải và phải sang trái).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "))()))"`, `locked = "010100"` (ô tự do ở vị trí 0, 2, 4, 5):
+
+```mermaid
+flowchart LR
+    A["vị trí: 0 1 2 3 4 5"] --> B["ký tự: ) ) ( ) ) )"]
+    B --> C["khoá: 0 1 0 1 0 0"]
+    C --> D["lượt trái: bal = 1, 0, 1, 0, 1, 2<br/>không âm"]
+    C --> E["lượt phải (từ 5 về 0): bal = 1, 2, 3, 4, 5, 6<br/>không âm"]
+    D --> R(["true, ví dụ (())()"])
+    E --> R
+```
+
+Quy tắc cập nhật cho mỗi lượt:
+
+```mermaid
+flowchart TD
+    X["Xét vị trí i"] --> F{"ô tự do?"}
+    F -- "Có" --> P["bal + 1"]
+    F -- "Không" --> G{"ký tự 'có lợi'?<br/>lượt trái: (<br/>lượt phải: )"}
+    G -- "Có" --> P
+    G -- "Không" --> M["bal - 1"]
+    M --> N{"bal < 0?"}
+    N -- "Có" --> NO(["false"])
+    N -- "Không" --> NEXT["sang vị trí kế"]
+    P --> NEXT
+```
+
+### Các bước giải
+
+1. Nếu độ dài lẻ, trả về `false`.
+2. Lượt trái sang phải: ô tự do hoặc `(` thì `bal++`, ngược lại `bal--`; nếu `bal < 0` trả về `false`.
+3. Lượt phải sang trái: ô tự do hoặc `)` thì `bal++`, ngược lại `bal--`; nếu `bal < 0` trả về `false`.
+4. Trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): hai lượt quét.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài ngoặc có "ký tự đại diện" thường giải bằng **hai lượt quét** hoặc **khoảng [min, max] số ngoặc mở**, không cần quay lui.
+- Kiểm tra độ dài lẻ trước: nó loại ngay những trường hợp mà hai lượt quét có thể để lọt (ví dụ một ô tự do duy nhất).
+- Hai điều kiện cần có thể cùng nhau thành điều kiện đủ; khi chứng minh, hãy thử xây dựng nghiệm tham lam.
+- Đừng nhầm: ô tự do được tính là "có lợi" ở **cả hai** lượt, vì ta chưa quyết định nó là ngoặc nào.
+
+### Bài nâng cao gợi ý
+
+- [678. Valid Parenthesis String](#p0678): `*` có thể là `(`, `)` hoặc rỗng; dùng khoảng số ngoặc mở thấp nhất và cao nhất.
+- [921. Minimum Add to Make Parentheses Valid](#p0921): đếm số ngoặc cần thêm, cùng bộ đếm số dư.
+- [1963. Minimum Number of Swaps to Make the String Balanced](#p1963): tham lam trên số dư âm lớn nhất.
+- [32. Longest Valid Parentheses](#p0032): đoạn ngoặc hợp lệ dài nhất, cũng có lời giải quét hai chiều.
+
+### Bài liên quan (cùng tag)
+
+- [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Greedy, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Greedy, Stack, String)
+- [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
+- [1963. Minimum Number of Swaps to Make the String Balanced](#p1963) (Bracket Sequences, Greedy, Stack, String)
+- [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
+
+---
+
+## <a id="p2197"></a>2197. Replace Non-Coprime Numbers in Array
+
+**Độ khó:** Khó · **Tag:** Array, Math, Stack, Number Theory, Least Common Multiple, Greatest Common Divisor · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-non-coprime-numbers-in-array/) · [Lời giải 4 ngôn ngữ](../../hard/2197-replace-non-coprime-numbers-in-array/)
+
+### Bài toán hỏi gì
+
+Liên tục chọn hai số kề nhau có ước chung lớn hơn 1 và thay cặp đó bằng bội chung nhỏ nhất của chúng, cho tới khi mọi cặp kề nhau đều nguyên tố cùng nhau. Trả về mảng cuối cùng (kết quả không phụ thuộc thứ tự gộp).
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét mảng, gặp cặp không nguyên tố cùng nhau thì gộp, rồi quét lại từ đầu. Mỗi lần gộp có thể phải quét lại cả mảng: O(n²) lần gọi gcd.
+- **Quan sát:** sau khi gộp, giá trị mới **lớn hơn** và có thể "dính" với phần tử bên trái nó. Ảnh hưởng chỉ lan ngược về phía trái, từng bước một, giống hệt bài xoá cặp ký tự kề nhau trùng nhau.
+- Đó là dấu hiệu của **ngăn xếp**: giữ phần đã xử lý trên ngăn xếp sao cho các phần tử kề nhau trong ngăn xếp luôn nguyên tố cùng nhau. Số mới `x` đến: so với đỉnh; nếu có ước chung thì lấy đỉnh ra, `x = lcm(đỉnh, x)`, và so tiếp với đỉnh mới. Khi không gộp được nữa thì đẩy `x` vào.
+- Mỗi phần tử vào ngăn xếp một lần và ra nhiều nhất một lần, nên tổng số thao tác là tuyến tính (nhân với chi phí gcd).
+- **Tính lcm an toàn:** `lcm(a, b) = a / gcd(a, b) * b`, chia trước rồi mới nhân để giá trị trung gian nhỏ. Đề đảm bảo kết quả cuối vừa 32 bit; trong C# dùng `long` cho trung gian cho chắc.
+
+### Kiến thức cần có trước
+
+- Thuật toán Euclid tính `gcd`, và công thức `lcm = a / gcd · b`.
+- Mẫu ngăn xếp "gộp với đỉnh cho tới khi ổn định", như [1047. Remove All Adjacent Duplicates In String](#p1047) hay [735. Asteroid Collision](#p0735).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [6, 4, 3, 2, 7, 6, 2]`:
+
+```mermaid
+flowchart TD
+    A["6 vào: ngăn xếp [6]"] --> B["4: gcd(6,4)=2, gộp → 12<br/>ngăn xếp [12]"]
+    B --> C["3: gcd(12,3)=3, gộp → 12<br/>[12]"]
+    C --> D["2: gcd(12,2)=2, gộp → 12<br/>[12]"]
+    D --> E["7: gcd(12,7)=1, đẩy vào<br/>[12, 7]"]
+    E --> F["6: gcd(7,6)=1, đẩy vào<br/>[12, 7, 6]"]
+    F --> G["2: gcd(6,2)=2, gộp → 6<br/>gcd(7,6)=1, dừng: [12, 7, 6]"]
+    G --> R(["Kết quả [12, 7, 6]"])
+```
+
+Vòng xử lý cho mỗi số mới:
+
+```mermaid
+flowchart TD
+    X["Số mới x"] --> Q{"Ngăn xếp rỗng?"}
+    Q -- "Có" --> P["Đẩy x vào"]
+    Q -- "Không" --> G{"g = gcd(đỉnh, x) > 1?"}
+    G -- "Không" --> P
+    G -- "Có" --> M["Lấy đỉnh ra<br/>x = đỉnh / g * x"]
+    M --> Q
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng.
+2. Với mỗi `x` trong `nums`: khi ngăn xếp khác rỗng và `g = gcd(đỉnh, x) > 1`, lấy đỉnh ra và đặt `x = đỉnh / g * x`.
+3. Đẩy `x` vào ngăn xếp.
+4. Trả về ngăn xếp từ đáy lên đỉnh.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log V): mỗi phần tử vào và ra ngăn xếp nhiều nhất một lần, mỗi lần gộp tốn một phép gcd trên giá trị tới V.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác gộp chỉ ảnh hưởng **lùi về bên trái từng bước**, ngăn xếp biến O(n²) thành gần tuyến tính.
+- Bất biến của ngăn xếp (ở đây: các phần tử kề nhau nguyên tố cùng nhau) là chìa khoá để lập luận tính đúng.
+- Tính lcm theo kiểu **chia trước, nhân sau** để tránh tràn số.
+- Số 1 nguyên tố cùng nhau với mọi số nên không bao giờ bị gộp, kể cả `[1, 1, 1]`.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](#p1047): phiên bản đơn giản nhất của mẫu "gộp với đỉnh".
+- [1209. Remove All Adjacent Duplicates in String II](#p1209): ngăn xếp lưu thêm số lần lặp.
+- [735. Asteroid Collision](#p0735): phần tử mới va chạm liên tiếp với đỉnh ngăn xếp.
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914): luyện thêm gcd trên một tập số.
+
+### Bài liên quan (cùng tag)
+
+- [858. Mirror Reflection](05-toan-va-bit.md#p0858) (Greatest Common Divisor, Least Common Multiple, Math, Number Theory)
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Greatest Common Divisor, Math, Number Theory)
+- [1201. Ugly Number III](05-toan-va-bit.md#p1201) (Greatest Common Divisor, Least Common Multiple, Math, Number Theory)
+- [1250. Check If It Is a Good Array](05-toan-va-bit.md#p1250) (Array, Greatest Common Divisor, Math, Number Theory)
+- [1819. Number of Different Subsequences GCDs](05-toan-va-bit.md#p1819) (Array, Greatest Common Divisor, Math, Number Theory)
+- [1979. Find Greatest Common Divisor of Array](05-toan-va-bit.md#p1979) (Array, Greatest Common Divisor, Math, Number Theory)

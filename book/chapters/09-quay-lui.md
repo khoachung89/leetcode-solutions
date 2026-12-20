@@ -3326,10 +3326,10 @@ Một yêu cầu từ tòa về chính nó không làm thay đổi `balance` nà
 
 - [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
-- [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
 
 ---
 

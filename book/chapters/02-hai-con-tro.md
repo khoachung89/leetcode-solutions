@@ -120,6 +120,9 @@ flowchart TD
 | 1877 | [Minimize Maximum Pair Sum in Array](#p1877) | Trung bình | Sort, then pair smallest with largest (two pointers) |
 | 1930 | [Unique Length-3 Palindromic Subsequences](#p1930) | Trung bình | First/last occurrence per letter, bitmask of distinct letters between |
 | 2091 | [Removing Minimum and Maximum From Array](#p2091) | Trung bình | Compare the three ways to reach both positions |
+| 2105 | [Watering Plants II](#p2105) | Trung bình | Two pointers from both ends, simulate the cans |
+| 2149 | [Rearrange Array Elements by Sign](#p2149) | Trung bình | Two write pointers: even slots for positives, odd for negatives |
+| 2193 | [Minimum Number of Moves to Make Palindrome](#p2193) | Khó | Greedy two pointers: fix the outer pair, bubble the partner |
 
 ---
 
@@ -1458,11 +1461,11 @@ Khi `k mod n = 0`, lần đảo thứ hai rỗng và lần thứ ba đảo lại
 ### Bài liên quan (cùng tag)
 
 - [1577. Number of Ways Where Square of Number Is Equal to Product of Two Numbers](18-mang-cong-don-va-cay-fenwick.md#p1577) (Array, Math, Two Pointers)
+- [2110. Number of Smooth Descent Periods of a Stock](01-mang-va-bang-bam.md#p2110) (Array, Math, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Two Pointers)
-- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
 
 ---
 
@@ -3958,9 +3961,9 @@ flowchart LR
 - [1910. Remove All Occurrences of a Substring](07-ngan-xep.md#p1910) (Simulation, Stack, String)
 - [1963. Minimum Number of Swaps to Make the String Balanced](07-ngan-xep.md#p1963) (Stack, String, Two Pointers)
 - [2000. Reverse Prefix of Word](01-mang-va-bang-bam.md#p2000) (Stack, String, Two Pointers)
+- [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Simulation, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
-- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 
 ---
 
@@ -4046,7 +4049,7 @@ flowchart LR
 - [1537. Get the Maximum Score](#p1537) (Array, Dynamic Programming, Two Pointers)
 - [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Dynamic Programming, Two Pointers)
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Dynamic Programming, Two Pointers)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
+- [2110. Number of Smooth Descent Periods of a Stock](01-mang-va-bang-bam.md#p2110) (Array, Dynamic Programming, Two Pointers)
 
 ---
 
@@ -4351,7 +4354,7 @@ Khi `j` đi hết mảng, vùng "chưa xét" rỗng, nên mảng đã chia xong.
 
 - [922. Sort Array By Parity II](#p0922): không chia hai nửa mà xen kẽ chẵn lẻ theo chỉ số.
 - [75. Sort Colors](#p0075): phân hoạch ba nhóm bằng ba con trỏ (thuật toán lá cờ Hà Lan).
-- [2149. Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/): xen kẽ âm dương nhưng phải giữ thứ tự, nên cần thêm bộ nhớ.
+- [2149. Rearrange Array Elements by Sign](#p2149): xen kẽ âm dương nhưng phải giữ thứ tự, nên cần thêm bộ nhớ.
 
 ### Bài liên quan (cùng tag)
 
@@ -4508,7 +4511,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [905. Sort Array By Parity](#p0905): phiên bản chia hai nửa, dễ hơn.
-- [2149. Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/): xen kẽ dương âm nhưng phải giữ thứ tự xuất hiện.
+- [2149. Rearrange Array Elements by Sign](#p2149): xen kẽ dương âm nhưng phải giữ thứ tự xuất hiện.
 - [75. Sort Colors](#p0075): phân hoạch ba nhóm tại chỗ bằng ba con trỏ.
 
 ### Bài liên quan (cùng tag)
@@ -6647,3 +6650,250 @@ flowchart LR
 - [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Greedy)
 - [134. Gas Station](11-tham-lam.md#p0134) (Array, Greedy)
 - [135. Candy](11-tham-lam.md#p0135) (Array, Greedy)
+
+---
+
+## <a id="p2105"></a>2105. Watering Plants II
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/watering-plants-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2105-watering-plants-ii/)
+
+### Bài toán hỏi gì
+
+Một hàng cây được tưới bởi hai người cùng tốc độ: Alice từ đầu trái, Bob từ đầu phải, mỗi người có bình nước dung tích cố định, ban đầu đầy. Trước mỗi cây, ai không đủ nước thì đổ đầy bình ngay. Nếu hai người gặp nhau ở cùng một cây, người còn nhiều nước hơn sẽ tưới (bằng nhau thì Alice). Đếm số lần đổ đầy.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: quy tắc đã xác định hoàn toàn mọi bước, không có lựa chọn nào để tối ưu. Việc của ta là mô phỏng đúng và đủ nhanh.
+- Hai người đi ngược chiều về phía nhau là hình ảnh của **hai con trỏ** `i` (trái) và `j` (phải). Mỗi bước cả hai tiến một cây, nên vòng lặp chạy khi `i < j`.
+- Mỗi người chỉ cần nhớ **lượng nước còn lại** của mình. Đổ đầy khi `còn < cây cần`, sau đó trừ đi.
+- **Chỗ dễ sai duy nhất** là cây giữa khi số cây lẻ (`i == j` sau vòng lặp): chỉ tưới một lần, bởi bình nhiều nước hơn. Cần đổ đầy khi và chỉ khi **ngay cả bình nhiều hơn** cũng không đủ: `max(a, b) < plants[i]`. Quy tắc "bằng nhau thì Alice" không ảnh hưởng tới số lần đổ đầy.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ đi từ hai đầu, như trong [11. Container With Most Water](#p0011).
+- Bài gốc một người tưới: [2079. Watering Plants](11-tham-lam.md#p2079).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `plants = [2, 2, 3, 3]`, dung tích Alice 3, Bob 4:
+
+```mermaid
+flowchart LR
+    S["a=3, b=4"] --> A1["i=0: a=3 ≥ 2, a=1<br/>j=3: b=4 ≥ 3, b=1"]
+    A1 --> A2["i=1: a=1 < 2, đổ đầy, a=1<br/>j=2: b=1 < 3, đổ đầy, b=1"]
+    A2 --> R(["i > j: dừng, 2 lần đổ đầy"])
+```
+
+Logic tại mỗi bước và ở cây giữa:
+
+```mermaid
+flowchart TD
+    L{"i < j?"} -- "Có" --> A{"a < plants[i]?"}
+    A -- "Có" --> AR["refill++, a = capA"] --> AW["a -= plants[i]"]
+    A -- "Không" --> AW
+    AW --> B{"b < plants[j]?"}
+    B -- "Có" --> BR["refill++, b = capB"] --> BW["b -= plants[j]"]
+    B -- "Không" --> BW
+    BW --> MV["i++, j--"] --> L
+    L -- "Không" --> M{"i == j và max(a, b) < plants[i]?"}
+    M -- "Có" --> X["refill++"] --> R(["Trả về refill"])
+    M -- "Không" --> R
+```
+
+### Các bước giải
+
+1. `i = 0`, `j = n − 1`, `a = capacityA`, `b = capacityB`, `refills = 0`.
+2. Khi `i < j`: xử lý Alice ở `i`, Bob ở `j` (đổ đầy nếu thiếu rồi trừ), sau đó `i++`, `j--`.
+3. Nếu `i == j` và `max(a, b) < plants[i]`, tăng `refills`.
+4. Trả về `refills`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi cây được xét một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài mô phỏng cần **đọc kỹ quy tắc biên**: ở đây là cây giữa và trường hợp hoà.
+- Hai con trỏ không chỉ để tìm kiếm; nó còn là cách mô phỏng tự nhiên hai tác nhân đi ngược chiều.
+- Trước khi viết công thức, hãy tự hỏi "quy tắc hoà có thực sự ảnh hưởng tới đáp án không?" để tránh xử lý thừa.
+- Cẩn thận với hàng chỉ có một cây: vòng lặp không chạy, mọi thứ dồn vào nhánh cây giữa.
+
+### Bài nâng cao gợi ý
+
+- [2079. Watering Plants](11-tham-lam.md#p2079): phiên bản một người, có tính cả bước đi về giếng.
+- [11. Container With Most Water](#p0011): hai con trỏ từ hai đầu với quyết định tham lam.
+- [881. Boats to Save People](#p0881): hai con trỏ từ hai đầu ghép cặp nặng nhẹ.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](#p0832) (Array, Simulation, Two Pointers)
+- [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Array, Simulation, Two Pointers)
+- [2149. Rearrange Array Elements by Sign](#p2149) (Array, Simulation, Two Pointers)
+- [2161. Partition Array According to Given Pivot](12-ma-tran-khoang-mo-phong.md#p2161) (Array, Simulation, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+
+---
+
+## <a id="p2149"></a>2149. Rearrange Array Elements by Sign
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-array-elements-by-sign/) · [Lời giải 4 ngôn ngữ](../../medium/2149-rearrange-array-elements-by-sign/)
+
+### Bài toán hỏi gì
+
+Một mảng có độ dài chẵn, gồm số dương và số âm với số lượng bằng nhau (không có số 0). Sắp lại sao cho dấu xen kẽ, bắt đầu bằng số dương, đồng thời các số dương giữ nguyên thứ tự ban đầu với nhau, các số âm cũng vậy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tách ra hai mảng dương và âm, rồi trộn xen kẽ. Đúng và đã là O(n), nhưng dùng thêm hai mảng phụ.
+- **Quan sát:** vị trí cuối cùng của mỗi số đã **được xác định hoàn toàn**: số dương thứ k (đếm từ 0) phải ở chỉ số `2k`, số âm thứ k ở chỉ số `2k + 1`. Không có gì phải "tìm", chỉ cần biết mỗi số là dương hay âm thứ mấy.
+- Vậy dùng **hai con trỏ ghi**: `pos` chạy trên các ô chẵn, `neg` chạy trên các ô lẻ của mảng kết quả. Quét đầu vào một lần, mỗi số rơi vào ô kế tiếp của loại mình. Thứ tự tương đối được giữ vì ta duyệt theo thứ tự gốc.
+- Làm tại chỗ trong O(1) bộ nhớ mà vẫn giữ thứ tự là bài khó hơn nhiều; đề bài cho phép trả về mảng mới.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ ghi vào mảng, xem [26. Remove Duplicates from Sorted Array](#p0026) (Remove Duplicates from Sorted Array).
+- Chỉ số chẵn / lẻ và bước nhảy 2.
+
+### Ý tưởng và sơ đồ
+
+Với `[3, 1, -2, -5, 2, -4]`:
+
+```mermaid
+flowchart LR
+    A["3 → ô 0<br/>pos = 2"] --> B["1 → ô 2<br/>pos = 4"]
+    B --> C["-2 → ô 1<br/>neg = 3"]
+    C --> D["-5 → ô 3<br/>neg = 5"]
+    D --> E["2 → ô 4<br/>pos = 6"]
+    E --> F["-4 → ô 5<br/>neg = 7"]
+    F --> R(["[3, -2, 1, -5, 2, -4]"])
+```
+
+Mỗi bước chỉ có một quyết định:
+
+```mermaid
+flowchart TD
+    X["Số x tiếp theo"] --> Q{"x > 0 ?"}
+    Q -- "Có" --> P["result[pos] = x<br/>pos += 2"]
+    Q -- "Không" --> N["result[neg] = x<br/>neg += 2"]
+```
+
+### Các bước giải
+
+1. Tạo mảng kết quả cùng độ dài; `pos = 0`, `neg = 1`.
+2. Duyệt từng số theo thứ tự: dương thì ghi vào `pos` và tăng 2, âm thì ghi vào `neg` và tăng 2.
+3. Trả về mảng kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(n) cho mảng kết quả (không tính thì O(1)).
+
+### Sau bài này bạn nên biết
+
+- Khi vị trí đích của mỗi phần tử **tính được ngay**, hãy ghi thẳng vào đó thay vì sắp xếp hay hoán đổi.
+- Duyệt theo thứ tự gốc và ghi tuần tự là cách đơn giản nhất để giữ **tính ổn định** (stable).
+- Phân biệt yêu cầu "giữ thứ tự tương đối" với các bài chỉ cần phân loại, nơi có thể hoán đổi tại chỗ.
+
+### Bài nâng cao gợi ý
+
+- [922. Sort Array By Parity II](#p0922): xếp theo chẵn lẻ của chỉ số, làm tại chỗ được vì không cần giữ thứ tự.
+- [905. Sort Array By Parity](#p0905): phân loại chẵn trước lẻ sau bằng hai con trỏ.
+- [283. Move Zeroes](#p0283): giữ thứ tự tương đối với một con trỏ ghi, làm tại chỗ.
+- [75. Sort Colors](#p0075): Sort Colors, phân loại ba nhóm bằng ba con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](#p0832) (Array, Simulation, Two Pointers)
+- [2105. Watering Plants II](#p2105) (Array, Simulation, Two Pointers)
+- [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Array, Simulation, Two Pointers)
+- [2161. Partition Array According to Given Pivot](12-ma-tran-khoang-mo-phong.md#p2161) (Array, Simulation, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+
+---
+
+## <a id="p2193"></a>2193. Minimum Number of Moves to Make Palindrome
+
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Greedy, Binary Indexed Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) · [Lời giải 4 ngôn ngữ](../../hard/2193-minimum-number-of-moves-to-make-palindrome/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường luôn có thể sắp lại thành palindrome. Mỗi bước được đổi chỗ hai ký tự **kề nhau**. Hỏi cần ít nhất bao nhiêu bước để chuỗi trở thành palindrome.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên mọi trạng thái chuỗi. Số trạng thái bùng nổ theo giai thừa, chỉ dùng được để kiểm tra với chuỗi rất ngắn.
+- **Giảm bài toán từ ngoài vào trong:** palindrome được quyết định bởi cặp ngoài cùng, rồi cặp kế tiếp... Nếu chốt được cặp ngoài cùng một cách tối ưu, phần còn lại là bài toán y hệt nhưng ngắn hơn 2 ký tự.
+- **Chọn cặp ngoài cùng thế nào?** Giữ nguyên ký tự trái `s[left]`, tìm bản sao **gần mép phải nhất** của nó (chỉ số `k`), rồi "nổi bọt" nó ra vị trí `right`, tốn `right - k` bước.
+- **Vì sao tham lam đúng?** Mọi lựa chọn khác cho cặp ngoài cùng đều phải kéo hai ký tự của nó vượt qua ít nhất những ký tự mà lựa chọn này phải vượt; đổi sang lựa chọn tham lam không bao giờ làm tăng tổng số bước (lập luận trao đổi). Thêm nữa, việc kéo một ký tự ra mép không làm xáo trộn thứ tự tương đối của các ký tự còn lại.
+- **Trường hợp đặc biệt:** nếu bản sao duy nhất của `s[left]` là chính nó, đây là ký tự lẻ phải nằm ở giữa. Đẩy nó sang phải một bước (tốn 1) rồi thử lại; ký tự kế tiếp trở thành ứng viên cho cặp ngoài, còn ký tự lẻ dần trôi vào tâm.
+- Với n ≤ 2000, mô phỏng O(n²) là đủ nhanh. Nếu n lớn hơn, có thể đếm số bước bằng cây Fenwick (Binary Indexed Tree) trong O(n log n), giống bài đếm nghịch thế.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ từ hai đầu, như [125. Valid Palindrome](#p0125).
+- Điều kiện để sắp lại thành palindrome: nhiều nhất một ký tự có số lần xuất hiện lẻ.
+- Ý tưởng "số phép đổi chỗ kề nhau = số nghịch thế" (nền tảng của lời giải dùng Fenwick).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "letelt"`:
+
+```mermaid
+flowchart TD
+    A["l e t e l t<br/>left = 0 ('l'), bản sao gần phải nhất ở 4"] --> B["đẩy 'l' từ 4 ra 5: 1 bước<br/>l e t e t l"]
+    B --> C["left = 1 ('e'), right = 4<br/>bản sao ở 3, đẩy ra 4: 1 bước<br/>l e t t e l"]
+    C --> D["left = 2, right = 3: 't' khớp 't', 0 bước"]
+    D --> R(["Tổng: 2 bước, kết quả 'lettel'"])
+```
+
+Quyết định tại mỗi vòng:
+
+```mermaid
+flowchart TD
+    S["Xét chars[left]"] --> F["k = chỉ số lớn nhất ≤ right có chars[k] == chars[left]"]
+    F --> Q{"k == left?"}
+    Q -- "Có: ký tự lẻ" --> W["Đổi chars[left] với chars[left+1]<br/>moves += 1, giữ nguyên left, right"]
+    Q -- "Không" --> M["Đẩy chars[k] ra right<br/>moves += right - k"]
+    M --> N["left += 1, right -= 1"]
+    W --> S
+    N --> S
+```
+
+### Các bước giải
+
+1. Chép chuỗi vào mảng ký tự; `left = 0`, `right = n - 1`, `moves = 0`.
+2. Khi `left < right`: dò `k` từ `right` xuống tới ký tự đầu tiên bằng `chars[left]`.
+3. Nếu `k == left`: đổi chỗ `chars[left]` và `chars[left + 1]`, cộng 1, lặp lại.
+4. Ngược lại: đổi chỗ liên tiếp để đưa `chars[k]` tới `right`, cộng `right - k`, rồi thu hẹp hai con trỏ.
+5. Trả về `moves`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi cặp ngoài tốn một lần dò và một lần dịch, mỗi việc O(n).
+- **Bộ nhớ:** O(n) cho mảng ký tự.
+
+### Sau bài này bạn nên biết
+
+- **Bóc vỏ từ ngoài vào** là chiến lược mạnh cho bài palindrome: chốt cặp ngoài, bài toán co lại.
+- Tham lam cần một **lập luận trao đổi** để tin là đúng; hãy kiểm tra bằng BFS trên chuỗi ngắn.
+- Ký tự lẻ không được kéo ngay ra giữa (vị trí giữa còn thay đổi); đẩy từng bước là cách an toàn.
+- Đổi chỗ kề nhau ↔ nghịch thế ↔ cây Fenwick: một chuỗi liên tưởng đáng nhớ.
+
+### Bài nâng cao gợi ý
+
+- [1312. Minimum Insertion Steps to Make a String Palindrome](10-quy-hoach-dong.md#p1312): palindrome bằng thao tác chèn, giải bằng DP.
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409): điều kiện đếm ký tự để tạo palindrome.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế bằng cây Fenwick hoặc merge sort.
+- [1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits](11-tham-lam.md#p1505): tham lam với đổi chỗ kề nhau, tăng tốc bằng Fenwick.
+
+### Bài liên quan (cùng tag)
+
+- [680. Valid Palindrome II](#p0680) (Greedy, String, Two Pointers)
+- [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, String, Two Pointers)
+- [942. DI String Match](#p0942) (Greedy, String, Two Pointers)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
+- [1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits](11-tham-lam.md#p1505) (Binary Indexed Tree, Greedy, String)
+- [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)

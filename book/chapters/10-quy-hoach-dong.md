@@ -240,6 +240,9 @@ flowchart TD
 | 1997 | [First Day Where You Have Been in All the Rooms](#p1997) | Trung bình | DP on first-arrival day with prefix reset |
 | 2008 | [Maximum Earnings From Taxi](#p2008) | Trung bình | DP over positions with rides grouped by end point |
 | 2088 | [Count Fertile Pyramids in a Land](#p2088) | Khó | DP on apex height from the three cells below, run twice |
+| 2140 | [Solving Questions With Brainpower](#p2140) | Trung bình | Backward DP: skip or solve and jump ahead |
+| 2167 | [Minimum Time to Remove All Cars Containing Illegal Goods](#p2167) | Khó | Prefix DP plus right-end suffix in one pass |
+| 2188 | [Minimum Time to Finish the Race](#p2188) | Khó | Precompute short no-change stints, then 1D DP over laps |
 
 ---
 
@@ -7064,7 +7067,7 @@ Kiểm tra lại bằng tay: các chuỗi con `A, B, A, AB, BA, ABA` có lần l
 
 - [907. Sum of Subarray Minimums](07-ngan-xep.md#p0907): cùng công thức `(i - p) · (q - i)`, nhưng rào chắn tìm bằng ngăn xếp đơn điệu.
 - [2262. Total Appeal of A String](https://leetcode.com/problems/total-appeal-of-a-string/): đếm chữ **khác nhau** thay vì chữ duy nhất, chỉ cần một rào chắn phía trước.
-- [2104. Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/): đóng góp của mỗi phần tử khi làm max và khi làm min.
+- [2104. Sum of Subarray Ranges](07-ngan-xep.md#p2104): đóng góp của mỗi phần tử khi làm max và khi làm min.
 
 ### Bài liên quan (cùng tag)
 
@@ -7167,9 +7170,9 @@ flowchart TD
 - [808. Soup Servings](#p0808) (Dynamic Programming, Math, Probability and Statistics)
 - [1227. Airplane Seat Assignment Probability](05-toan-va-bit.md#p1227) (Dynamic Programming, Math, Probability and Statistics)
 - [1467. Probability of a Two Boxes Having The Same Number of Distinct Balls](05-toan-va-bit.md#p1467) (Dynamic Programming, Math, Probability and Statistics)
+- [2110. Number of Smooth Descent Periods of a Stock](01-mang-va-bang-bam.md#p2110) (Dynamic Programming, Math, Sliding Window)
 - [62. Unique Paths](#p0062) (Dynamic Programming, Math)
 - [70. Climbing Stairs](#p0070) (Dynamic Programming, Math)
-- [96. Unique Binary Search Trees](#p0096) (Dynamic Programming, Math)
 
 ---
 
@@ -11538,7 +11541,7 @@ Ví dụ lưới 8 × 8 toàn ghế tốt: mỗi hàng xếp ở các cột 0, 2
 - [1659. Maximize Grid Happiness](#p1659): DP theo ô với trạng thái là hàng phía trên, khó hơn vì mỗi ô có ba lựa chọn.
 - [1931. Painting a Grid With Three Different Colors](#p1931): DP theo cột với trạng thái là cách tô cột trước.
 - [51. N-Queens](09-quay-lui.md#p0051): đặt quân hậu không ăn nhau, cũng dùng bitmask để kiểm tra cột và đường chéo.
-- [2172. Maximum AND Sum of Array](https://leetcode.com/problems/maximum-and-sum-of-array/): một bài DP bitmask khác, trạng thái là tập ô đã dùng.
+- [2172. Maximum AND Sum of Array](05-toan-va-bit.md#p2172): một bài DP bitmask khác, trạng thái là tập ô đã dùng.
 
 ### Bài liên quan (cùng tag)
 
@@ -15795,7 +15798,7 @@ Duyệt `j` từ lớn xuống nhỏ để khi tính `dp[j]`, ô `dp[j - 1]` v�
 
 - [1870. Minimum Speed to Arrive on Time](08-tim-kiem-nhi-phan.md#p1870): cùng bối cảnh nghỉ tới giờ chẵn, nhưng tìm kiếm nhị phân trên vận tốc.
 - [787. Cheapest Flights Within K Stops](14-do-thi-bfs-dfs.md#p0787): DP theo số lần dùng (số điểm dừng) với giới hạn k.
-- [2188. Minimum Time to Finish the Race](https://leetcode.com/problems/minimum-time-to-finish-the-race/): DP trên số vòng chạy, có lựa chọn "thay lốp" giống "nghỉ hay không".
+- [2188. Minimum Time to Finish the Race](#p2188): DP trên số vòng chạy, có lựa chọn "thay lốp" giống "nghỉ hay không".
 
 ### Bài liên quan (cùng tag)
 
@@ -16309,7 +16312,7 @@ Hai đường khác nhau cùng tới `011`; DP chỉ giữ đường có tổng 
 ### Bài nâng cao gợi ý
 
 - [1879. Minimum XOR Sum of Two Arrays](#p1879): cùng khuôn DP bitmask ghép cặp, chỉ đổi hàm điểm.
-- [2172. Maximum AND Sum of Array](https://leetcode.com/problems/maximum-and-sum-of-array/): phân phối vào các ô có sức chứa 2, dùng mask cơ số 3.
+- [2172. Maximum AND Sum of Array](05-toan-va-bit.md#p2172): phân phối vào các ô có sức chứa 2, dùng mask cơ số 3.
 - [1349. Maximum Students Taking Exam](#p1349): DP bitmask theo từng hàng với ràng buộc lân cận.
 - [1494. Parallel Courses II](#p1494): DP bitmask trên tập môn học đã học xong.
 
@@ -16821,3 +16824,266 @@ Thứ tự tính rất quan trọng: `h` của một hàng phụ thuộc hàng *
 - [174. Dungeon Game](#p0174) (Array, Dynamic Programming, Matrix)
 - [221. Maximal Square](#p0221) (Array, Dynamic Programming, Matrix)
 - [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Dynamic Programming, Matrix)
+
+---
+
+## <a id="p2140"></a>2140. Solving Questions With Brainpower
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/solving-questions-with-brainpower/) · [Lời giải 4 ngôn ngữ](../../medium/2140-solving-questions-with-brainpower/)
+
+### Bài toán hỏi gì
+
+Có một dãy câu hỏi theo thứ tự cố định, mỗi câu cho một số điểm và một "mức tốn sức". Nếu trả lời câu `i`, bạn được điểm của nó nhưng phải bỏ qua đúng bấy nhiêu câu kế tiếp. Hãy chọn các câu để tổng điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi câu, thử "làm" hoặc "bỏ", tức là duyệt mọi tập con: O(2^n), không khả thi với n tới 10^5.
+- **Quan sát:** tại câu `i`, chỉ có hai lựa chọn, và mỗi lựa chọn đưa ta tới một **bài toán con cùng dạng**: bỏ câu `i` thì còn lại "tốt nhất từ `i + 1`"; làm câu `i` thì được `points[i]` cộng "tốt nhất từ `i + power[i] + 1`". Bài toán con chỉ phụ thuộc vào **chỉ số bắt đầu**, nên số trạng thái chỉ là n.
+- **Chọn chiều duyệt:** nếu đi từ trái sang phải, quyết định ở câu `i` ảnh hưởng tới các câu phía sau, rất khó ghi lại "đang bị cấm tới đâu". Đi **từ phải sang trái** thì mọi thứ gọn gàng: khi tính `dp[i]`, cả `dp[i + 1]` lẫn `dp[i + power + 1]` đều đã biết.
+- Đây là họ hàng của House Robber: "lấy thì phải nhảy qua vài phần tử", chỉ khác là bước nhảy thay đổi theo từng câu.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động một chiều, ví dụ [70. Climbing Stairs](#p0070) (Climbing Stairs).
+- Định nghĩa trạng thái theo **hậu tố** ("tốt nhất từ i trở đi") thay vì tiền tố.
+- Tràn số: tổng điểm có thể vượt 2^31 (10^5 câu × 10^5 điểm), C# phải dùng `long`.
+
+### Ý tưởng và sơ đồ
+
+Định nghĩa `dp[i]` = điểm lớn nhất khi chỉ xét các câu từ `i` tới cuối; `dp[n] = 0`.
+
+```mermaid
+flowchart TD
+    I["Đang ở câu i"] --> Q{"Làm hay bỏ?"}
+    Q -- "Bỏ" --> S["dp[i + 1]"]
+    Q -- "Làm" --> T["points[i] + dp[i + power[i] + 1]<br/>(0 nếu vượt cuối)"]
+    S --> M(["dp[i] = max của hai nhánh"])
+    T --> M
+```
+
+Lần vết với `questions = [[3,2],[4,3],[4,4],[2,5]]` (điền từ phải sang trái):
+
+```mermaid
+flowchart RL
+    D4["dp[4] = 0"] --> D3["dp[3] = max(0, 2) = 2"]
+    D3 --> D2["dp[2] = max(2, 4) = 4"]
+    D2 --> D1["dp[1] = max(4, 4) = 4"]
+    D1 --> D0["dp[0] = max(4, 3 + dp[3]) = 5"]
+```
+
+Ở `dp[0]`, làm câu 0 thì phải bỏ câu 1 và 2, nhảy tới câu 3: `3 + dp[3] = 5`.
+
+### Các bước giải
+
+1. Tạo mảng `dp` dài `n + 1`, toàn số 0.
+2. Duyệt `i` từ `n - 1` về 0: tính `next = i + power[i] + 1`, `take = points[i] + (next < n ? dp[next] : 0)`.
+3. Gán `dp[i] = max(dp[i + 1], take)`.
+4. Trả về `dp[0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi câu tính một lần với hai phép tra cứu.
+- **Bộ nhớ:** O(n) cho mảng `dp` (không giảm được xuống O(1) dễ dàng vì bước nhảy có thể xa).
+
+### Sau bài này bạn nên biết
+
+- Khi một lựa chọn **ảnh hưởng tới tương lai**, hãy thử định nghĩa trạng thái theo hậu tố và duyệt ngược; khi đó các phụ thuộc đều trỏ về phía đã tính.
+- Mẫu "chọn hoặc bỏ, chọn thì nhảy" xuất hiện rất nhiều: House Robber, lập lịch công việc, nhận chuyến taxi.
+- Cẩn thận chỉ số `i + power + 1` có thể vượt `n` rất xa: kiểm tra biên trước khi đọc mảng.
+
+### Bài nâng cao gợi ý
+
+- [198. House Robber](#p0198): trường hợp riêng với bước nhảy luôn bằng 1.
+- [740. Delete and Earn](#p0740): biến đổi về House Robber trên miền giá trị.
+- [2008. Maximum Earnings From Taxi](#p2008): chọn chuyến thì nhảy tới điểm kết thúc, cần thêm tra cứu theo vị trí.
+- [1235. Maximum Profit in Job Scheduling](#p1235): bước nhảy tìm bằng tìm kiếm nhị phân trên thời điểm bắt đầu.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p2167"></a>2167. Minimum Time to Remove All Cars Containing Illegal Goods
+
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-remove-all-cars-containing-illegal-goods/) · [Lời giải 4 ngôn ngữ](../../hard/2167-minimum-time-to-remove-all-cars-containing-illegal-goods/)
+
+### Bài toán hỏi gì
+
+Một đoàn tàu được mô tả bởi chuỗi nhị phân, toa `'1'` chứa hàng cấm và phải bị bỏ đi. Bỏ toa ở hai đầu tốn 1 đơn vị thời gian, bỏ toa ở giữa tốn 2. Tìm tổng thời gian nhỏ nhất để bỏ hết các toa `'1'`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn "bỏ bao nhiêu toa từ đầu trái" và "bao nhiêu toa từ đầu phải", phần ở giữa thì bỏ lẻ từng toa `'1'` với giá 2. Có O(n²) cặp, mỗi cặp đếm số `'1'` ở giữa (dùng tổng tiền tố thì O(1)), tổng O(n²): với n = 2·10^5 là quá chậm.
+- **Quan sát cấu trúc:** mọi phương án tối ưu đều chia đoàn tàu thành **ba đoạn**: tiền tố bỏ từ trái (giá = độ dài), đoạn giữa bỏ lẻ (giá = 2 × số `'1'`), hậu tố bỏ từ phải (giá = độ dài). Bỏ một toa `'0'` ở giữa không bao giờ có lợi.
+- **Câu hỏi then chốt:** nếu cố định điểm `i` là nơi hậu tố bắt đầu sau đó, thì phần `s[0..i]` cần chi phí tốt nhất bao nhiêu? Gọi đó là `left(i)`. Toa `i` hoặc thuộc tiền tố bỏ từ trái (khi đó cả `s[0..i]` bỏ hết, giá `i + 1`), hoặc thuộc đoạn giữa (giá `left(i-1)` cộng 2 nếu toa là `'1'`). Vậy:
+
+  `left(i) = min(left(i-1) + 2·[s[i] = '1'], i + 1)`
+
+- Đáp án là `min(n, min_i (left(i) + n - 1 - i))`, trong đó `n` là phương án bỏ hết từ phải.
+- Nhìn kỹ, đây là biến thể của **Kadane**: ta chọn một đoạn giữa sao cho "tiết kiệm" nhiều nhất so với việc bỏ hết toa.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động một chiều với hai lựa chọn tại mỗi bước.
+- Thuật toán Kadane trong [53. Maximum Subarray](#p0053).
+- Kỹ thuật chia mảng thành tiền tố / đoạn giữa / hậu tố.
+
+### Ý tưởng và sơ đồ
+
+Ba đoạn của một phương án:
+
+```mermaid
+flowchart LR
+    L["Tiền tố<br/>bỏ từ trái<br/>giá = độ dài"] --> M["Đoạn giữa<br/>mỗi '1' giá 2<br/>'0' giữ lại"] --> R["Hậu tố<br/>bỏ từ phải<br/>giá = độ dài"]
+```
+
+Chuyển trạng thái tại mỗi toa `i`:
+
+```mermaid
+flowchart TD
+    P["left(i-1)"] --> C{"Toa i là gì?"}
+    C -- "'1'" --> A["left(i-1) + 2"]
+    C -- "'0'" --> B["left(i-1)"]
+    A --> MIN["left(i) = min(lựa chọn, i + 1)"]
+    B --> MIN
+    MIN --> ANS["best = min(best, left(i) + n - 1 - i)"]
+```
+
+Lần theo `s = "1100101"` (n = 7):
+
+| i | s[i] | left(i) | left + (n-1-i) |
+|---|---|---|---|
+| 0 | 1 | 1 | 7 |
+| 1 | 1 | 2 | 7 |
+| 2 | 0 | 2 | 6 |
+| 3 | 0 | 2 | 5 |
+| 4 | 1 | 4 | 6 |
+| 5 | 0 | 4 | 5 |
+| 6 | 1 | 6 | 6 |
+
+Đáp án 5: bỏ 2 toa đầu từ trái, toa `'1'` ở vị trí 4 bỏ lẻ (giá 2), và toa cuối bỏ từ phải (giá 1).
+
+### Các bước giải
+
+1. Đặt `best = n`, `left = 0`.
+2. Với mỗi `i`, cập nhật `left = min(left + (s[i] == '1' ? 2 : 0), i + 1)`.
+3. Cập nhật `best = min(best, left + n - 1 - i)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ giữ hai biến.
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác chỉ có thể diễn ra ở **hai đầu hoặc ở giữa**, hãy mô hình hoá lời giải thành **tiền tố + giữa + hậu tố** và cố định một điểm cắt.
+- DP với lựa chọn "bắt đầu lại" (`i + 1`) hoặc "kéo dài" (`left + chi phí`) chính là khung của Kadane.
+- Đừng quên phương án biên: bỏ hết từ một phía (giá `n`), hoặc chuỗi toàn `'0'` (giá 0).
+- Có thể làm cách khác: tính `left` và `right` riêng bằng hai lượt rồi ghép tại mọi điểm cắt; cách một lượt chỉ gộp lại cho gọn.
+
+### Bài nâng cao gợi ý
+
+- [53. Maximum Subarray](#p0053): Kadane gốc, cùng kiểu "kéo dài hoặc bắt đầu lại".
+- [926. Flip String to Monotone Increasing](#p0926): DP một lượt trên chuỗi nhị phân với điểm cắt.
+- [1653. Minimum Deletions to Make String Balanced](11-tham-lam.md#p1653): cùng mẫu điểm cắt trái/phải trên chuỗi hai ký tự.
+- [121. Best Time to Buy and Sell Stock](#p0121): duy trì giá trị tốt nhất của tiền tố trong một lượt duyệt.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+- [44. Wildcard Matching](#p0044) (Dynamic Programming, String)
+- [72. Edit Distance](#p0072) (Dynamic Programming, String)
+
+---
+
+## <a id="p2188"></a>2188. Minimum Time to Finish the Race
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-finish-the-race/) · [Lời giải 4 ngôn ngữ](../../hard/2188-minimum-time-to-finish-the-race/)
+
+### Bài toán hỏi gì
+
+Mỗi loại lốp `[f, r]` chạy vòng đầu mất `f` giây, mỗi vòng sau chậm gấp `r` lần vòng trước. Có thể thay một lốp mới (loại bất kỳ, không giới hạn số lượng) với chi phí cố định `changeTime`. Tìm tổng thời gian nhỏ nhất để chạy đủ số vòng yêu cầu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quy hoạch động theo trạng thái (số vòng đã chạy, lốp đang dùng, đã chạy bao nhiêu vòng trên lốp này). Trạng thái quá nhiều, và thời gian vòng tăng theo hàm mũ nên số rất lớn.
+- **Chia cuộc đua thành các "chặng":** mỗi chặng là một dãy vòng liên tiếp trên **một lốp mới**. Đáp án là tổng chi phí các chặng cộng `changeTime` giữa chúng. Đây là bài toán **cắt một đoạn dài thành các mảnh**, giống bài đổi tiền hay cắt thanh gỗ.
+- **Câu hỏi then chốt: một chặng dài được bao nhiêu?** Vòng thứ `k` của lốp tốn `f · r^(k-1)`, với `r ≥ 2` tăng gấp đôi trở lên mỗi vòng. Khi chi phí vòng tiếp theo đã từ `changeTime + f` trở lên, thay ngay một lốp mới cùng loại chắc chắn không tệ hơn. Vì `changeTime ≤ 10⁵`, ngưỡng này đạt được sau khoảng 18 vòng. Vậy **mọi chặng hữu ích đều ngắn**, dù tổng số vòng lên tới 1000.
+- Từ đó tách bài toán làm hai tầng:
+  1. `best[k]` = chặng `k` vòng rẻ nhất trong mọi loại lốp (k tối đa khoảng 18).
+  2. `dp[i] = min(dp[i - k] + changeTime + best[k])`: chọn chặng cuối dài `k`.
+- **Mẹo biên:** mỗi chặng đều "trả" `changeTime` trước khi chạy, nhưng chặng đầu tiên không cần thay lốp. Đặt `dp[0] = -changeTime` để triệt tiêu lần trả thừa đó, công thức chuyển trạng thái giữ nguyên dạng.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động một chiều kiểu "chọn mảnh cuối" như [70. Climbing Stairs](#p0070) và bài đổi tiền.
+- Cấp số nhân và đánh giá tốc độ tăng của hàm mũ.
+- Tiền xử lý để giảm số lựa chọn trong bước chuyển trạng thái.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `tires = [[2, 3], [3, 4]]`, `changeTime = 5`, cần 4 vòng. Lốp `[2, 3]` có các vòng 2, 6, 18, ... nên `best[1] = 2`, `best[2] = 8`; vòng thứ ba tốn 18 ≥ 5 + 2 nên dừng. Phương án tốt nhất là hai chặng 2 vòng:
+
+```mermaid
+flowchart LR
+    A["Chặng 1: lốp 2,3<br/>2 + 6 = 8"] --> B["Thay lốp<br/>+5"]
+    B --> C["Chặng 2: lốp 2,3<br/>2 + 6 = 8"]
+    C --> R(["Tổng 8 + 5 + 8 = 21"])
+```
+
+Hai tầng của lời giải:
+
+```mermaid
+flowchart TD
+    T["Mỗi lốp f, r"] --> B["Cộng dồn f, f·r, f·r², ...<br/>cập nhật best[k]"]
+    B --> S{"Vòng kế tiếp ≥ changeTime + f?"}
+    S -- "Chưa" --> B
+    S -- "Rồi" --> X["Dừng lốp này"]
+    X --> D["dp[0] = -changeTime"]
+    D --> F["dp[i] = min theo k: dp[i-k] + changeTime + best[k]"]
+    F --> OUT(["Trả về dp[numLaps]"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `best[k] = ∞` cho `k = 1..numLaps`.
+2. Với mỗi lốp `[f, r]`: cộng dồn thời gian các vòng, cập nhật `best[k]`; dừng khi vòng tiếp theo tốn từ `changeTime + f` trở lên.
+3. `dp[0] = -changeTime`; với `i = 1..numLaps`, thử mọi `k ≤ i` có `best[k]` hữu hạn: `dp[i] = min(dp[i], dp[i - k] + changeTime + best[k])`.
+4. Trả về `dp[numLaps]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(T · L + numLaps · L), T là số loại lốp, L khoảng 18 là độ dài chặng hữu ích tối đa.
+- **Bộ nhớ:** O(numLaps) cho `best` và `dp`.
+
+### Sau bài này bạn nên biết
+
+- **Phân rã thành các mảnh độc lập** (ở đây là chặng) thường biến bài nhiều trạng thái thành DP một chiều "chọn mảnh cuối".
+- Khi chi phí tăng theo hàm mũ, số mảnh "đáng dùng" rất nhỏ; hãy tìm **ngưỡng cắt** để giới hạn lựa chọn.
+- Mẹo khởi tạo `dp[0]` bằng giá trị âm để bù một chi phí không phải trả ở lần đầu.
+- Cẩn thận tràn số khi nhân `r` liên tục: dừng trước khi vòng quá đắt, và dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [322. Coin Change](#p0322): DP "chọn mảnh cuối" với số mảnh không giới hạn, khuôn mẫu gốc của bước tổng hợp.
+- [983. Minimum Cost For Tickets](#p0983): chọn loại vé phủ một đoạn ngày, cùng ý tưởng ghép các đoạn có chi phí.
+- [1105. Filling Bookcase Shelves](#p1105): chia dãy thành các đoạn liên tiếp với chi phí mỗi đoạn, DP theo đoạn cuối.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)

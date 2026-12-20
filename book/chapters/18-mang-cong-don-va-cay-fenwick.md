@@ -88,6 +88,9 @@ flowchart TD
 | 2025 | [Maximum Number of Ways to Partition an Array](#p2025) | Khó | Prefix-sum gaps in two hash maps, split by the changed index |
 | 2055 | [Plates Between Candles](#p2055) | Trung bình | Prefix sums plus nearest-candle arrays |
 | 2100 | [Find Good Days to Rob the Bank](#p2100) | Trung bình | Run lengths from both sides (prefix/suffix DP) |
+| 2148 | [Count Elements With Strictly Smaller and Greater Elements](#p2148) | Dễ | Count values strictly between the minimum and maximum |
+| 2155 | [All Divisions With the Highest Score of a Binary Array](#p2155) | Trung bình | Running score updated one split at a time |
+| 2179 | [Count Good Triplets in an Array](#p2179) | Khó | Fix the middle element, count both sides with a Fenwick tree |
 
 ---
 
@@ -402,9 +405,9 @@ flowchart TD
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2179. Count Good Triplets in an Array](#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -487,9 +490,9 @@ Hai cặp bên trong là `(0, -2)` ở nửa trái (đoạn `[-2]`) và `(3, 2)`
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2179. Count Good Triplets in an Array](#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -2731,11 +2734,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Greedy, Prefix Sum, Sorting)
+- [2171. Removing Minimum Number of Magic Beans](11-tham-lam.md#p2171) (Array, Greedy, Prefix Sum, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
-- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452) (Array, Greedy, Sorting)
 
 ---
 
@@ -2906,9 +2909,9 @@ Chú ý các số **bằng** `x` không tính vào bên nào: vì thế `greater
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2179. Count Good Triplets in an Array](#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -3655,7 +3658,7 @@ flowchart LR
 
 - [204. Count Primes](05-toan-va-bit.md#p0204): sàng trên bội số, cùng chi phí chuỗi điều hòa.
 - [1819. Number of Different Subsequences GCDs](05-toan-va-bit.md#p1819): duyệt mọi `d` và các bội số của nó trên miền giá trị.
-- [2183. Count Array Pairs Divisible by K](https://leetcode.com/problems/count-array-pairs-divisible-by-k/): đếm cặp dựa trên ước và bội, gom nhóm theo giá trị thay vì theo cặp.
+- [2183. Count Array Pairs Divisible by K](05-toan-va-bit.md#p2183): đếm cặp dựa trên ước và bội, gom nhóm theo giá trị thay vì theo cặp.
 
 ### Bài liên quan (cùng tag)
 
@@ -4353,3 +4356,243 @@ flowchart TD
 - [1000. Minimum Cost to Merge Stones](10-quy-hoach-dong.md#p1000) (Array, Dynamic Programming, Prefix Sum)
 - [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Dynamic Programming, Prefix Sum)
 - [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Dynamic Programming, Prefix Sum)
+
+---
+
+## <a id="p2148"></a>2148. Count Elements With Strictly Smaller and Greater Elements
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-elements-with-strictly-smaller-and-greater-elements/) · [Lời giải 4 ngôn ngữ](../../easy/2148-count-elements-with-strictly-smaller-and-greater-elements/)
+
+### Bài toán hỏi gì
+
+Đếm số phần tử của mảng mà trong mảng có ít nhất một giá trị nhỏ hơn hẳn nó và ít nhất một giá trị lớn hơn hẳn nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi phần tử, quét cả mảng tìm một số nhỏ hơn và một số lớn hơn: O(n²).
+- **Đặt câu hỏi đúng:** khi nào **không** có số nào nhỏ hơn `x`? Chính là khi `x` là giá trị nhỏ nhất. Tương tự, không có số nào lớn hơn khi `x` là giá trị lớn nhất.
+- Vậy phần tử được đếm khi và chỉ khi `min < x < max`. Chỉ cần biết hai con số min và max, không cần sắp xếp.
+- Các bản sao của min hoặc max đều bị loại; nếu mọi phần tử bằng nhau thì đáp án là 0.
+
+### Kiến thức cần có trước
+
+- Tìm min và max trong một lượt duyệt.
+- Phân biệt so sánh "nhỏ hơn hẳn" (`<`) với "nhỏ hơn hoặc bằng" (`<=`).
+
+### Ý tưởng và sơ đồ
+
+Với `[-3, 3, 3, 90]`: min là -3, max là 90.
+
+```mermaid
+flowchart LR
+    A["-3: bằng min, loại"] --> B["3: nằm giữa, đếm"]
+    B --> C["3: nằm giữa, đếm"]
+    C --> D["90: bằng max, loại"]
+    D --> R(["Đáp án 2"])
+```
+
+Quyết định cho mỗi phần tử:
+
+```mermaid
+flowchart TD
+    X["Phần tử x"] --> Q{"min < x < max ?"}
+    Q -- "Có" --> Y["count += 1"]
+    Q -- "Không" --> N["Bỏ qua"]
+```
+
+### Các bước giải
+
+1. Duyệt một lượt tìm `lo = min`, `hi = max`.
+2. Duyệt lần hai, đếm phần tử thoả `lo < x < hi`.
+3. Trả về số đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhiều câu hỏi "tồn tại phần tử nào nhỏ hơn / lớn hơn" chỉ cần **giá trị cực trị**, không cần so từng cặp.
+- Dù thẻ ghi "Sorting", không phải lúc nào cũng cần sắp xếp; tìm min/max là O(n).
+- Cẩn thận với phần tử trùng nhau ở hai đầu.
+
+### Bài nâng cao gợi ý
+
+- [414. Third Maximum Number](01-mang-va-bang-bam.md#p0414): theo dõi nhiều cực trị phân biệt trong một lượt.
+- [1491. Average Salary Excluding the Minimum and Maximum Salary](01-mang-va-bang-bam.md#p1491): cũng loại min và max, rồi tính trung bình.
+- [2089. Find Target Indices After Sorting Array](01-mang-va-bang-bam.md#p2089): đếm số phần tử nhỏ hơn để biết vị trí mà không cần sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Sorting)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Sorting)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Sorting)
+
+---
+
+## <a id="p2155"></a>2155. All Divisions With the Highest Score of a Binary Array
+
+**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/all-divisions-with-the-highest-score-of-a-binary-array/) · [Lời giải 4 ngôn ngữ](../../medium/2155-all-divisions-with-the-highest-score-of-a-binary-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng chỉ gồm 0 và 1, có `n + 1` vị trí cắt (trước phần tử đầu, giữa hai phần tử, sau phần tử cuối). Điểm của một vị trí cắt là số số 0 ở phần bên trái cộng số số 1 ở phần bên phải. Trả về tất cả vị trí cắt đạt điểm cao nhất, thứ tự tuỳ ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí cắt, đếm lại số 0 bên trái và số 1 bên phải: O(n) mỗi vị trí, tổng O(n²).
+- **Cách tốt hơn quen thuộc:** dùng mảng tiền tố đếm số 0 và hậu tố đếm số 1, mỗi điểm tính O(1). Đã là O(n) nhưng tốn O(n) bộ nhớ.
+- **Câu hỏi then chốt:** *khi dời vị trí cắt sang phải một bước, điều gì thay đổi?* Chỉ đúng một phần tử `nums[i]` chuyển từ phần phải sang phần trái.
+  - Nếu nó là 0: bây giờ nó được tính ở bên trái → điểm **tăng 1**.
+  - Nếu nó là 1: nó không còn được tính ở bên phải → điểm **giảm 1**.
+- Vậy chỉ cần điểm của vị trí 0 (bằng tổng số số 1) rồi cập nhật dần, O(1) mỗi bước, không cần mảng phụ. Đây là mẫu **"điểm chạy" (running score)**: thay vì tính lại từ đầu, chỉ tính phần chênh lệch.
+- Vì cần **tất cả** vị trí đạt max, ta giữ danh sách kết quả: gặp điểm cao hơn thì làm mới danh sách, gặp điểm bằng thì thêm vào.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và ý tưởng tính phần trái/phải của một điểm chia, như [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238).
+- Mẫu "theo dõi max kèm danh sách các vị trí đạt max".
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [0, 0, 1, 0]`: điểm ở vị trí 0 bằng số số 1 = 1.
+
+```mermaid
+flowchart LR
+    D0["cắt 0<br/>điểm 1"] -- "nums[0]=0: +1" --> D1["cắt 1<br/>điểm 2"]
+    D1 -- "nums[1]=0: +1" --> D2["cắt 2<br/>điểm 3"]
+    D2 -- "nums[2]=1: -1" --> D3["cắt 3<br/>điểm 2"]
+    D3 -- "nums[3]=0: +1" --> D4["cắt 4<br/>điểm 3"]
+    D4 --> R(["max = 3 tại [2, 4]"])
+```
+
+Cập nhật danh sách kết quả ở mỗi bước:
+
+```mermaid
+flowchart TD
+    A["score mới của vị trí i + 1"] --> Q{"score so với best?"}
+    Q -- "lớn hơn" --> N["best = score<br/>result = [i + 1]"]
+    Q -- "bằng" --> E["thêm i + 1 vào result"]
+    Q -- "nhỏ hơn" --> K["bỏ qua"]
+```
+
+### Các bước giải
+
+1. `score` = tổng số số 1 (điểm của vị trí cắt 0); `best = score`, `result = [0]`.
+2. Duyệt `i` từ 0 đến `n - 1`: nếu `nums[i] == 0` thì `score += 1`, ngược lại `score -= 1`.
+3. So `score` với `best`: lớn hơn thì đặt lại `result = [i + 1]`; bằng thì thêm `i + 1`.
+4. Trả về `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt đếm số 1 và một lượt cập nhật.
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi duyệt qua các điểm chia liên tiếp, hãy hỏi "dời một bước thì thay đổi gì?"; thường chỉ là một phần tử, nên cập nhật O(1).
+- Có `n + 1` vị trí cắt chứ không phải `n`: đừng quên vị trí cuối (toàn bộ mảng ở bên trái).
+- Khi cần tất cả vị trí đạt cực trị, "làm mới khi lớn hơn, thêm khi bằng" là mẫu chuẩn, tránh phải duyệt hai lượt.
+
+### Bài nâng cao gợi ý
+
+- [1422. Maximum Score After Splitting a String](04-xu-ly-chuoi.md#p1422): gần như cùng bài, nhưng mỗi phần phải khác rỗng.
+- [2483. Minimum Penalty for a Shop](https://leetcode.com/problems/minimum-penalty-for-a-shop/): cùng kỹ thuật điểm chạy qua các vị trí cắt, tìm cực tiểu thay vì cực đại.
+- [724. Find Pivot Index](#p0724): so sánh tổng trái và tổng phải tại mỗi vị trí bằng một tổng chạy.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p2179"></a>2179. Count Good Triplets in an Array
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-triplets-in-an-array/) · [Lời giải 4 ngôn ngữ](../../hard/2179-count-good-triplets-in-an-array/)
+
+### Bài toán hỏi gì
+
+Hai mảng cùng chứa một hoán vị của `0..n-1` nhưng xếp theo thứ tự khác nhau. Hãy đếm số bộ ba giá trị mà thứ tự xuất hiện của chúng **giống nhau ở cả hai mảng**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba, O(n³); với n lên tới 10⁵ thì không thể. Thử mọi cặp rồi đếm phần còn lại cũng vẫn O(n²).
+- **Đổi về một mảng:** gọi `p = vị trí trong nums2` của từng giá trị khi đi theo thứ tự của `nums1`. Một bộ ba "tốt" chính là một **dãy con tăng độ dài 3** trong mảng vị trí này. Bài toán hai mảng trở thành bài toán đếm trên một mảng.
+- **Câu hỏi mở khóa:** đếm bộ ba thì nên cố định phần tử nào? Cố định phần tử **ở giữa**. Khi đã chọn phần tử giữa `v`, phần tử đầu chỉ cần "đứng trước `v` ở cả hai mảng", phần tử cuối chỉ cần "đứng sau `v` ở cả hai mảng", và hai lựa chọn này **độc lập** với nhau. Vậy `v` đóng góp đúng `trái × phải` bộ ba.
+- Còn lại là đếm `trái` cho nhanh: khi đi trong `nums1` từ trái sang phải, các giá trị đã đi qua chính là những giá trị đứng trước trong `nums1`. Trong số đó, bao nhiêu cái có vị trí trong `nums2` nhỏ hơn `p`? Đây là truy vấn "đếm số phần tử nhỏ hơn" trên một tập đang lớn dần, việc của **cây Fenwick (BIT)**.
+- `phải` thì không cần truy vấn thêm: có `n - 1 - p` giá trị đứng sau `p` trong `nums2`; trong đó `j - trái` giá trị đã đi qua (đứng trước trong `nums1`), nên `phải = (n - 1 - p) - (j - trái)`.
+
+### Kiến thức cần có trước
+
+- Mảng vị trí (đảo ngược hoán vị): `pos2[giá trị] = chỉ số`.
+- Cây Fenwick: cập nhật điểm và truy vấn tổng tiền tố trong O(log n).
+- Mẹo đếm bộ ba bằng cách cố định phần tử giữa (giống bài đếm đội ba người có xếp hạng tăng dần).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums1 = [4, 0, 1, 3, 2]`, `nums2 = [4, 1, 0, 2, 3]`. Đổi sang vị trí trong `nums2`: `p = [0, 2, 1, 4, 3]`. Đếm, với mỗi `j`, số phần tử trước nhỏ hơn (`trái`) và số phần tử sau lớn hơn (`phải`):
+
+```mermaid
+flowchart LR
+    A["j=0, p=0<br/>trái 0, phải 4<br/>góp 0"] --> B["j=1, p=2<br/>trái 1, phải 2<br/>góp 2"]
+    B --> C["j=2, p=1<br/>trái 1, phải 2<br/>góp 2"]
+    C --> D["j=3, p=4<br/>trái 3, phải 0<br/>góp 0"]
+    D --> E["j=4, p=3<br/>trái 3, phải 0<br/>góp 0"]
+    E --> R(["Tổng = 4"])
+```
+
+Mỗi bước là một truy vấn rồi một cập nhật trên cây Fenwick:
+
+```mermaid
+flowchart TD
+    S["Lấy giá trị nums1[j], p = pos2[giá trị]"] --> Q["trái = số vị trí đã đánh dấu nhỏ hơn p<br/>(truy vấn tiền tố trên BIT)"]
+    Q --> P["phải = (n - 1 - p) - (j - trái)"]
+    P --> ADD["Cộng trái × phải vào đáp án"]
+    ADD --> M["Đánh dấu p trên BIT"]
+    M --> N{"Còn phần tử?"}
+    N -- "Còn" --> S
+    N -- "Hết" --> OUT(["Trả về đáp án"])
+```
+
+### Các bước giải
+
+1. Lập `pos2[v]` = chỉ số của `v` trong `nums2`.
+2. Khởi tạo cây Fenwick kích thước `n`, đáp án `total = 0`.
+3. Với `j` từ 0 đến `n - 1`: `p = pos2[nums1[j]]`, `trái = prefix(p)`, `phải = (n - 1 - p) - (j - trái)`; cộng `trái * phải` vào `total`; đánh dấu `p`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), mỗi phần tử một truy vấn và một cập nhật trên cây Fenwick.
+- **Bộ nhớ:** O(n) cho mảng vị trí và cây.
+
+### Sau bài này bạn nên biết
+
+- **Đếm bộ ba → cố định phần tử giữa**: khi hai đầu độc lập nhau, đáp án là tổng các tích `trái × phải`, chỉ cần O(n) lần đếm thay vì liệt kê.
+- **Hai hoán vị → một mảng**: so sánh thứ tự giữa hai hoán vị bằng cách thay giá trị bằng vị trí của nó ở hoán vị kia; bài toán trở thành đếm dãy con tăng.
+- Đại lượng thứ hai thường **suy ra được** từ đại lượng thứ nhất bằng phép trừ, tránh phải dựng thêm cấu trúc dữ liệu.
+- Đáp án có thể vượt 32 bit (cỡ n³/6): dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [1395. Count Number of Teams](#p1395): đếm bộ ba tăng hoặc giảm trên một mảng, đúng mẹo cố định phần tử giữa, bản dễ hơn.
+- [315. Count of Smaller Numbers After Self](#p0315): truy vấn "bao nhiêu phần tử nhỏ hơn" bằng cây Fenwick hoặc sắp xếp trộn.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp theo điều kiện so sánh, luyện chia để trị và cây Fenwick.
+
+### Bài liên quan (cùng tag)
+
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)

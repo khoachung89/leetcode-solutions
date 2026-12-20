@@ -85,6 +85,10 @@ flowchart TD
 | 2024 | [Maximize the Confusion of an Exam](#p2024) | Trung bình | Sliding window while the rarer letter count stays at most k |
 | 2062 | [Count Vowel Substrings of a String](#p2062) | Dễ | One pass tracking the last index of each vowel and of the last consonant |
 | 2090 | [K Radius Subarray Averages](#p2090) | Trung bình | Fixed-size sliding window sum |
+| 2106 | [Maximum Fruits Harvested After at Most K Steps](#p2106) | Khó | Sliding window over positions with a turn-once step cost |
+| 2134 | [Minimum Swaps to Group All 1's Together II](#p2134) | Trung bình | Fixed-size sliding window on a circular array |
+| 2156 | [Find Substring With Given Hash Value](#p2156) | Khó | Rolling hash slid from right to left |
+| 2200 | [Find All K-Distant Indices in an Array](#p2200) | Dễ | Merge the windows around each key with a moving pointer |
 
 ---
 
@@ -434,7 +438,7 @@ flowchart LR
 - [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [2106. Maximum Fruits Harvested After at Most K Steps](#p2106) (Array, Binary Search, Prefix Sum, Sliding Window)
 
 ---
 
@@ -1289,7 +1293,7 @@ flowchart TD
 - [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [2106. Maximum Fruits Harvested After at Most K Steps](#p2106) (Array, Binary Search, Prefix Sum, Sliding Window)
 
 ---
 
@@ -1975,7 +1979,7 @@ flowchart LR
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [2106. Maximum Fruits Harvested After at Most K Steps](#p2106) (Array, Binary Search, Prefix Sum, Sliding Window)
 
 ---
 
@@ -3446,7 +3450,7 @@ Vì sao cần `q`? Nếu dồn thẳng `p` về trung vị, các số 1 sẽ ch�
 ### Bài nâng cao gợi ý
 
 - [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): bài gốc về trung vị và tổng khoảng cách.
-- [2134. Minimum Swaps to Group All 1's Together II](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/): gom các số 1 nhưng đổi chỗ tùy ý, giải bằng cửa sổ trượt trên mảng vòng.
+- [2134. Minimum Swaps to Group All 1's Together II](#p2134): gom các số 1 nhưng đổi chỗ tùy ý, giải bằng cửa sổ trượt trên mảng vòng.
 - [2968. Apply Operations to Maximize Frequency Score](https://leetcode.com/problems/apply-operations-to-maximize-frequency-score/): cửa sổ trượt kết hợp chi phí dồn về trung vị bằng tổng tiền tố, đúng kỹ thuật của bài này.
 
 ### Bài liên quan (cùng tag)
@@ -3786,7 +3790,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1758. Minimum Changes To Make Alternating Binary String](04-xu-ly-chuoi.md#p1758): bản không có phép xoay, nền tảng của bài này.
-- [2134. Minimum Swaps to Group All 1's Together II](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/): mảng vòng tròn, cũng dùng cửa sổ trượt trên mảng nhân đôi.
+- [2134. Minimum Swaps to Group All 1's Together II](#p2134): mảng vòng tròn, cũng dùng cửa sổ trượt trên mảng nhân đôi.
 - [796. Rotate String](04-xu-ly-chuoi.md#p0796): kiểm tra một chuỗi có phải phép xoay của chuỗi kia, dùng ý tưởng `s + s`.
 
 ### Bài liên quan (cùng tag)
@@ -4196,3 +4200,328 @@ flowchart TD
 - [239. Sliding Window Maximum](#p0239) (Array, Sliding Window)
 - [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Sliding Window)
 - [480. Sliding Window Median](#p0480) (Array, Sliding Window)
+
+---
+
+## <a id="p2106"></a>2106. Maximum Fruits Harvested After at Most K Steps
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-fruits-harvested-after-at-most-k-steps/) · [Lời giải 4 ngôn ngữ](../../hard/2106-maximum-fruits-harvested-after-at-most-k-steps/)
+
+### Bài toán hỏi gì
+
+Các đống trái cây nằm ở những vị trí khác nhau trên trục số (đã sắp theo vị trí). Đứng ở `startPos`, ta được đi tổng cộng tối đa `k` bước sang trái hoặc phải và nhặt hết trái cây ở mọi vị trí đi qua. Hỏi nhặt được nhiều nhất bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi lộ trình. Số lộ trình là vô hạn về mặt hình thức (đi tới đi lui), nên cần thu gọn không gian tìm kiếm trước.
+- **Quan sát 1:** dù đi thế nào, tập vị trí đã đi qua là **một đoạn liên tục** `[L, R]` chứa `startPos`. Vậy số trái cây nhặt được chỉ phụ thuộc vào đoạn đó, tức là một **dãy đống liên tiếp** trong mảng.
+- **Quan sát 2:** để phủ đoạn `[L, R]` với ít bước nhất, ta **quay đầu tối đa một lần**: đi tới đầu gần hơn trước, rồi quét sang đầu kia. Chi phí là
+  `(R − L) + min(|startPos − L|, |R − startPos|)`.
+  Công thức này vẫn đúng khi cả đoạn nằm về một phía của `startPos` (khi đó nó bằng khoảng cách tới đầu xa).
+- **Quan sát 3:** chi phí tăng khi `R` dịch phải và giảm (hoặc giữ nguyên) khi `L` dịch phải. Đây chính là điều kiện để dùng **cửa sổ trượt**: mở rộng phải, co trái cho tới khi hợp lệ, và biên trái không bao giờ phải lùi.
+- Cách khác là thử mọi số bước đi sang trái rồi dùng tổng tiền tố với tìm kiếm nhị phân; cửa sổ trượt cho cùng kết quả mà gọn hơn, O(n).
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước thay đổi, ví dụ [1004. Max Consecutive Ones III](#p1004).
+- Tư duy "lộ trình tối ưu chỉ quay đầu một lần" trên trục số.
+- Hàm chi phí đơn điệu là điều kiện để hai con trỏ chỉ tiến, không lùi.
+
+### Ý tưởng và sơ đồ
+
+Hai cách phủ đoạn `[L, R]` khi `startPos` nằm giữa:
+
+```mermaid
+flowchart LR
+    S["startPos"] -- "|startPos − L|" --> L["L"]
+    L -- "R − L" --> R["R"]
+    S2["startPos"] -- "|R − startPos|" --> R2["R"]
+    R2 -- "R − L" --> L2["L"]
+    R --> C(["chi phí = (R − L) + min của hai đoạn đầu"])
+    L2 --> C
+```
+
+Truy vết với `fruits = [[2,8],[6,3],[8,6]]`, `startPos = 5`, `k = 4`:
+
+```mermaid
+flowchart TD
+    A["r=0: [2..2], chi phí 3 ≤ 4, tổng 8"] --> B["r=1: [2..6], chi phí 4 + min(3,1) = 5 > 4<br/>bỏ đống ở 2 → [6..6], chi phí 1, tổng 3"]
+    B --> C["r=2: [6..8], chi phí 2 + min(1,3) = 3 ≤ 4<br/>tổng 3 + 6 = 9"]
+    C --> R(["Đáp án 9"])
+```
+
+### Các bước giải
+
+1. Định nghĩa `steps(L, R) = (R − L) + min(|startPos − L|, |R − startPos|)`.
+2. Duy trì cửa sổ `[l, r]` trên mảng đống và tổng trái cây trong cửa sổ.
+3. Với mỗi `r`: cộng đống `r`; trong khi `l ≤ r` và `steps(pos[l], pos[r]) > k`, trừ đống `l` và tăng `l`.
+4. Cập nhật đáp án bằng tổng hiện tại (cửa sổ rỗng có tổng 0).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi đống vào và ra khỏi cửa sổ một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Rút gọn "mọi lộ trình" thành "mọi **đoạn** được phủ" là bước then chốt; sau đó mới có cấu trúc để khai thác.
+- Trên trục số, lộ trình tối ưu phủ một đoạn chỉ **quay đầu một lần**, và nên đi về phía gần hơn trước.
+- Cửa sổ trượt dùng được khi chi phí của đoạn **đơn điệu** theo cả hai biên.
+- Cửa sổ có thể rỗng (mọi đống đều quá xa); đừng quên đáp án 0.
+
+### Bài nâng cao gợi ý
+
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt với ràng buộc ngân sách, mẫu cơ bản.
+- [1423. Maximum Points You Can Obtain from Cards](#p1423): chọn một phần bên trái và một phần bên phải, cùng tinh thần "chia ngân sách cho hai phía".
+- [904. Fruit Into Baskets](#p0904): cửa sổ trượt với ràng buộc số loại trái cây.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Prefix Sum, Sliding Window)
+
+---
+
+## <a id="p2134"></a>2134. Minimum Swaps to Group All 1's Together II
+
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2134-minimum-swaps-to-group-all-1s-together-ii/)
+
+### Bài toán hỏi gì
+
+Cho một mảng nhị phân **vòng tròn** (phần tử cuối kề phần tử đầu). Mỗi lần ta được đổi chỗ hai phần tử bất kỳ. Tìm số lần đổi chỗ ít nhất để mọi số 1 nằm liền nhau thành một khối (khối có thể vắt qua chỗ nối cuối - đầu).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí bắt đầu của khối kết quả, với mỗi vị trí đếm lại số 0 bên trong. Có `n` vị trí, mỗi lần đếm O(k), tổng O(n·k), có thể tới O(n²).
+- **Câu hỏi then chốt 1:** khối kết quả dài bao nhiêu? Đúng bằng `k`, **tổng số chữ số 1**. Vậy kết quả là một cửa sổ vòng dài `k` nào đó.
+- **Câu hỏi then chốt 2:** đã chọn cửa sổ thì cần bao nhiêu lần đổi? Mỗi số 0 trong cửa sổ phải đổi với một số 1 ở ngoài cửa sổ, và một lần đổi xử lý đúng một số 0. Vậy chi phí = **số 0 trong cửa sổ** = `k - (số 1 trong cửa sổ)`.
+- Bài toán quy về: tìm cửa sổ vòng dài `k` có **nhiều số 1 nhất**. Đây là **cửa sổ trượt kích thước cố định**: dịch một bước thì chỉ có một phần tử vào, một phần tử ra.
+- **Xử lý vòng:** dùng chỉ số `(start + k - 1) % n` cho phần tử đi vào, khỏi phải nhân đôi mảng.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước cố định, như [643. Maximum Average Subarray I](#p0643).
+- Chỉ số modulo để mô phỏng mảng vòng.
+- Lập luận "một lần đổi sửa được một chỗ sai" để đếm số thao tác.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[0,1,1,1,0,0,1,1,0]`: `k = 5`. Một vài trong chín cửa sổ vòng dài 5:
+
+```mermaid
+flowchart LR
+    W0["start = 0<br/>0 1 1 1 0<br/>3 số 1"] --> W4["start = 4<br/>0 0 1 1 0<br/>2 số 1"]
+    W4 --> W6["start = 6 (vắt vòng)<br/>1 1 0 0 1<br/>3 số 1"]
+    W6 --> W8["start = 8 (vắt vòng)<br/>0 0 1 1 1<br/>3 số 1"]
+    W8 --> B(["Tốt nhất 3 số 1<br/>đáp án 5 - 3 = 2"])
+```
+
+Mỗi bước trượt chỉ cần hai phép tính:
+
+```mermaid
+flowchart TD
+    S["Cửa sổ [start-1, start+k-2] có ones số 1"] --> OUT["ones -= nums[start - 1]<br/>(phần tử rời cửa sổ)"]
+    OUT --> IN["ones += nums[(start + k - 1) % n]<br/>(phần tử vào, có thể vắt vòng)"]
+    IN --> MX["best = max(best, ones)"]
+```
+
+### Các bước giải
+
+1. Đếm `k` = số chữ số 1. Nếu `k = 0`, trả về 0.
+2. Đếm số 1 trong cửa sổ đầu tiên `nums[0..k-1]`, gán cho `ones` và `best`.
+3. Với `start` từ 1 đến `n - 1`: trừ `nums[start - 1]`, cộng `nums[(start + k - 1) % n]`, cập nhật `best`.
+4. Trả về `k - best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi vị trí bắt đầu xử lý O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi kết quả cuối có **độ dài xác định trước**, hãy nghĩ tới cửa sổ trượt kích thước cố định.
+- Đếm số thao tác đổi chỗ: thường bằng số phần tử "sai chỗ" trong vùng đích.
+- Mảng vòng: dùng `% n` hoặc nhân đôi mảng; `% n` tiết kiệm bộ nhớ.
+- Trường hợp biên: không có số 1 nào, hoặc toàn số 1 (`k = n`, mọi cửa sổ là cả mảng, đáp án 0).
+
+### Bài nâng cao gợi ý
+
+- [1423. Maximum Points You Can Obtain from Cards](#p1423): lấy từ hai đầu tương đương với một cửa sổ cố định ở giữa, cùng tư duy "vòng".
+- [1658. Minimum Operations to Reduce X to Zero](#p1658): đảo góc nhìn, tìm đoạn giữa dài nhất thay vì hai đầu.
+- [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918): đoạn con trên mảng vòng nhưng độ dài không cố định.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt kích thước thay đổi trên mảng nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Sliding Window)
+- [220. Contains Duplicate III](#p0220) (Array, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Sliding Window)
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Sliding Window)
+
+---
+
+## <a id="p2156"></a>2156. Find Substring With Given Hash Value
+
+**Độ khó:** Khó · **Tag:** String, Sliding Window, Rolling Hash, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/find-substring-with-given-hash-value/) · [Lời giải 4 ngôn ngữ](../../hard/2156-find-substring-with-given-hash-value/)
+
+### Bài toán hỏi gì
+
+Mỗi chữ cái có giá trị từ 1 (`a`) đến 26 (`z`). Hàm băm của một chuỗi độ dài `k` là tổng của giá trị ký tự thứ `j` nhân `power^j`, lấy dư cho `modulo`. Tìm chuỗi con độ dài `k` **đầu tiên** (vị trí nhỏ nhất) trong `s` có hàm băm bằng `hashValue`; đề đảm bảo luôn có đáp án.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tính lại hàm băm cho từng cửa sổ độ dài `k`: O(k) mỗi cửa sổ, tổng O(n·k), quá chậm khi cả hai cỡ 10^4 đến 2·10^4.
+- **Băm cuộn (rolling hash):** khi cửa sổ trượt một bước, chỉ một ký tự vào và một ký tự ra; nếu cập nhật được trong O(1) thì tổng là O(n).
+- **Cái bẫy:** ở đây ký tự **bên trái** có trọng số nhỏ nhất (`power^0`). Nếu trượt từ trái sang phải, ký tự bên trái rời đi và mọi ký tự còn lại phải **giảm** một bậc trọng số, tức là **chia** cho `power` theo modulo. Nhưng `modulo` không nhất thiết nguyên tố và `power` có thể không khả nghịch, nên phép chia không làm được.
+- **Đổi chiều:** trượt từ **phải sang trái**. Khi cửa sổ lùi sang trái một bước:
+  - mọi ký tự cũ tăng một bậc trọng số → **nhân** với `power` (luôn làm được);
+  - ký tự mới ở đầu trái vào với trọng số `power^0 = 1`;
+  - ký tự ở đầu phải rời đi, nó đang có trọng số `power^k` (sau khi nhân), ta trừ đi `val · power^k`.
+- Vì duyệt từ phải sang, vị trí khớp **cuối cùng** ta gặp chính là vị trí **nhỏ nhất**, đúng là "chuỗi con đầu tiên" mà đề yêu cầu.
+
+### Kiến thức cần có trước
+
+- Số học modulo: `(a + b) mod m`, `(a · b) mod m`, và cách đưa số âm về `[0, m)`.
+- Cửa sổ trượt độ dài cố định.
+- Thuật toán Rabin-Karp cho bài tìm chuỗi con, như [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028).
+- Tràn số: tích hai số cỡ 10^9 là 10^18, vừa `long` 64 bit nhưng vượt độ chính xác của `number` trong JS (cần `BigInt`).
+
+### Ý tưởng và sơ đồ
+
+Cập nhật khi cửa sổ lùi từ `[i+1, i+k]` về `[i, i+k-1]`:
+
+```mermaid
+flowchart LR
+    A["h của cửa sổ [i+1, i+k]"] --> B["h · power<br/>(mọi trọng số tăng một bậc)"]
+    B --> C["+ val(s[i])<br/>(ký tự mới, trọng số 1)"]
+    C --> D["- val(s[i+k]) · power^k<br/>(ký tự rời khỏi đầu phải)"]
+    D --> E["mod modulo, đưa về không âm"]
+    E --> F(["h của cửa sổ [i, i+k-1]"])
+```
+
+Vì sao không trượt từ trái sang phải:
+
+```mermaid
+flowchart TD
+    Q{"Chiều trượt?"} -- "Trái sang phải" --> L["Bỏ ký tự trọng số 1<br/>rồi phải chia cho power"]
+    L --> X["Cần nghịch đảo modulo<br/>không tồn tại khi modulo bất kỳ"]
+    Q -- "Phải sang trái" --> R["Chỉ cần nhân với power<br/>và trừ val · power^k"]
+    R --> OK(["Luôn làm được, O(1) mỗi bước"])
+```
+
+### Các bước giải
+
+1. Tính `pk = power^k mod modulo`.
+2. Đặt `h = 0`, duyệt `i` từ `n - 1` về 0: `h = (h · power + val(s[i])) mod modulo`.
+3. Nếu `i + k < n`, trừ `val(s[i+k]) · pk` rồi đưa `h` về `[0, modulo)`.
+4. Khi cửa sổ `[i, i+k)` đã đủ (`i + k ≤ n`) và `h == hashValue`, ghi `best = i`.
+5. Trả về `s[best : best + k]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k): tính `pk` mất O(k) (hoặc O(log k) bằng luỹ thừa nhanh), mỗi bước trượt O(1).
+- **Bộ nhớ:** O(1) ngoài chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Băm cuộn chỉ cần **nhân** nếu ta trượt theo chiều làm trọng số tăng; hãy chọn chiều trượt để tránh phép chia theo modulo.
+- Khi duyệt ngược mà cần vị trí nhỏ nhất, cứ ghi đè mỗi lần khớp: lần ghi cuối là đáp án.
+- Phép trừ theo modulo có thể ra số âm (đặc biệt trong C#, JS); luôn cộng thêm `modulo` rồi lấy dư lần nữa.
+- Kiểm tra tràn số: `h · power` và `val · pk` đều có thể tới 10^18.
+
+### Bài nâng cao gợi ý
+
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187): băm cuộn (hoặc mã hoá bit) cho các cửa sổ độ dài cố định.
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044): băm cuộn kết hợp tìm kiếm nhị phân theo độ dài.
+- [1316. Distinct Echo Substrings](04-xu-ly-chuoi.md#p1316): so sánh nhanh hai nửa chuỗi con bằng băm tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, Sliding Window, String)
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044) (Hash Function, Rolling Hash, Sliding Window, String)
+- [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214) (Hash Function, Rolling Hash, String)
+- [718. Maximum Length of Repeated Subarray](#p0718) (Hash Function, Rolling Hash, Sliding Window)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Hash Function, Rolling Hash, String)
+- [1316. Distinct Echo Substrings](04-xu-ly-chuoi.md#p1316) (Hash Function, Rolling Hash, String)
+
+---
+
+## <a id="p2200"></a>2200. Find All K-Distant Indices in an Array
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-k-distant-indices-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2200-find-all-k-distant-indices-in-an-array/)
+
+### Bài toán hỏi gì
+
+Trả về, theo thứ tự tăng dần, mọi chỉ số nằm cách một vị trí chứa giá trị `key` không quá `k` bước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi chỉ số `i`, quét mọi `j` để xem có `nums[j] == key` với `|i - j| ≤ k` không: O(n²). Với n ≤ 1000 vẫn qua, nhưng có cách gọn hơn.
+- **Đổi góc nhìn:** thay vì hỏi "chỉ số `i` có gần một `key` nào không", hãy hỏi "mỗi `key` ở vị trí `j` **phủ** những chỉ số nào?". Câu trả lời là đoạn `[j - k, j + k]`, cắt theo biên mảng.
+- Đáp án là **hợp của các đoạn**. Vì duyệt `j` từ trái sang phải nên các đoạn có đầu mút trái tăng dần, đúng là tình huống gộp khoảng đã sắp xếp như [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+- Chỉ cần một con trỏ `next` = chỉ số nhỏ nhất chưa được thêm. Với mỗi đoạn, bắt đầu từ `max(next, j - k)` để không thêm trùng, rồi đẩy `next` qua cuối đoạn. Mỗi chỉ số được thêm nhiều nhất một lần và tự nhiên theo thứ tự tăng.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và cắt chỉ số theo biên bằng `max`/`min`.
+- Gộp các khoảng đã sắp xếp, như [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 4, 9, 1, 3, 9, 5]`, `key = 9`, `k = 1`:
+
+```mermaid
+flowchart LR
+    A["key ở j = 2<br/>đoạn [1, 3]<br/>thêm 1, 2, 3; next = 4"] --> B["key ở j = 5<br/>đoạn [4, 6]<br/>bắt đầu từ max(4, 4)<br/>thêm 4, 5, 6; next = 7"]
+    B --> R(["[1, 2, 3, 4, 5, 6]"])
+```
+
+Khi hai đoạn chồng nhau, con trỏ `next` cắt bỏ phần đã thêm:
+
+```mermaid
+flowchart TD
+    J["Gặp key ở j"] --> L["lo = max(next, j - k)<br/>hi = min(n - 1, j + k)"]
+    L --> Q{"lo ≤ hi?"}
+    Q -- "Có" --> A["Thêm lo..hi vào kết quả"]
+    Q -- "Không" --> S["Không thêm gì"]
+    A --> N["next = max(next, hi + 1)"]
+    S --> N
+```
+
+### Các bước giải
+
+1. `next = 0`, kết quả rỗng.
+2. Với mỗi `j` có `nums[j] == key`: thêm mọi chỉ số từ `max(next, j - k)` tới `min(n - 1, j + k)`, rồi đặt `next` là vị trí ngay sau đoạn đó.
+3. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt duyệt, mỗi chỉ số được thêm nhiều nhất một lần.
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- Đảo câu hỏi từ "điểm này có gần mục tiêu không" sang "mục tiêu phủ những điểm nào" thường biến O(n²) thành O(n).
+- **Hợp các đoạn đã sắp xếp** chỉ cần một con trỏ "đã phủ tới đâu".
+- Nhớ cắt đoạn theo biên `0` và `n - 1`; `k` có thể lớn hơn độ dài mảng.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các khoảng chồng nhau, mẫu tổng quát của bài này.
+- [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821): khoảng cách từ mỗi vị trí tới ký tự đích gần nhất, quét hai chiều.
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219): điều kiện "cách nhau không quá k" với cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Two Pointers)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Two Pointers)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](02-hai-con-tro.md#p0026) (Array, Two Pointers)
+- [27. Remove Element](02-hai-con-tro.md#p0027) (Array, Two Pointers)

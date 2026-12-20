@@ -75,6 +75,8 @@ flowchart TD
 | 2058 | [Find the Minimum and Maximum Number of Nodes Between Critical Points](#p2058) | Trung bình | One pass remembering the first and previous critical index |
 | 2074 | [Reverse Nodes in Even Length Groups](#p2074) | Trung bình | Count each group, then reverse it in place when its length is even |
 | 2095 | [Delete the Middle Node of a Linked List](#p2095) | Trung bình | Slow and fast pointers with a head start |
+| 2130 | [Maximum Twin Sum of a Linked List](#p2130) | Trung bình | Slow/fast pointers, reverse the second half |
+| 2181 | [Merge Nodes in Between Zeros](#p2181) | Trung bình | One pass with a running sum, emit a node at each zero |
 
 ---
 
@@ -1354,11 +1356,11 @@ Nét đậm là con trỏ mới; vòng lặp dừng khi nửa sau hết nút. N�
 ### Bài liên quan (cùng tag)
 
 - [234. Palindrome Linked List](#p0234) (Linked List, Recursion, Stack, Two Pointers)
+- [2130. Maximum Twin Sum of a Linked List](#p2130) (Linked List, Stack, Two Pointers)
 - [2. Add Two Numbers](#p0002) (Linked List, Recursion)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
 - [24. Swap Nodes in Pairs](#p0024) (Linked List, Recursion)
-- [25. Reverse Nodes in k-Group](#p0025) (Linked List, Recursion)
 
 ---
 
@@ -1863,11 +1865,11 @@ Với độ dài lẻ, nút giữa chỉ thuộc nửa đã đảo, nên nửa �
 ### Bài liên quan (cùng tag)
 
 - [143. Reorder List](#p0143) (Linked List, Recursion, Stack, Two Pointers)
+- [2130. Maximum Twin Sum of a Linked List](#p2130) (Linked List, Stack, Two Pointers)
 - [2. Add Two Numbers](#p0002) (Linked List, Recursion)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
 - [24. Swap Nodes in Pairs](#p0024) (Linked List, Recursion)
-- [25. Reverse Nodes in k-Group](#p0025) (Linked List, Recursion)
 
 ---
 
@@ -3012,3 +3014,163 @@ flowchart TD
 - [86. Partition List](#p0086) (Linked List, Two Pointers)
 - [141. Linked List Cycle](#p0141) (Linked List, Two Pointers)
 - [142. Linked List Cycle II](#p0142) (Linked List, Two Pointers)
+
+---
+
+## <a id="p2130"></a>2130. Maximum Twin Sum of a Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2130-maximum-twin-sum-of-a-linked-list/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách liên kết có số nút chẵn. Ghép nút thứ `i` tính từ đầu với nút thứ `i` tính từ cuối thành một cặp "song sinh"; hãy tìm tổng lớn nhất của một cặp như vậy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chép các giá trị vào mảng, rồi dùng hai chỉ số `i` và `n - 1 - i`. Đơn giản, O(n) thời gian nhưng tốn O(n) bộ nhớ. Một biến thể là đẩy nửa đầu vào ngăn xếp rồi rút ra khi đi nửa sau, cũng O(n) bộ nhớ.
+- **Câu hỏi then chốt:** vì sao mảng dễ? Vì ta đi được **từ cuối ngược lại**. Danh sách đơn không đi ngược được, nhưng ta có thể **đảo chiều nửa sau** để nửa sau "chạy ngược".
+- Khi nửa sau đã đảo, nút đầu của nửa sau đảo chính là nút cuối của danh sách gốc, nút thứ hai là nút áp chót... Đi song song hai nửa là gặp đúng từng cặp song sinh.
+- Để biết nửa sau bắt đầu ở đâu mà không đếm trước, dùng cặp con trỏ **chậm/nhanh**: khi nhanh đi hết, chậm đứng ở nút đầu tiên của nửa sau (với số nút chẵn).
+- Kết quả: ba thao tác kinh điển của danh sách liên kết ghép lại, O(1) bộ nhớ phụ.
+
+### Kiến thức cần có trước
+
+- Con trỏ chậm/nhanh để tìm giữa danh sách, như [876. Middle of the Linked List](02-hai-con-tro.md#p0876).
+- Đảo ngược danh sách liên kết tại chỗ, như [206. Reverse Linked List](#p0206).
+- Kiểu dữ liệu `ListNode` dùng chung trong repo.
+
+### Ý tưởng và sơ đồ
+
+Ba pha xử lý:
+
+```mermaid
+flowchart LR
+    P1["Pha 1: chậm/nhanh<br/>tìm đầu nửa sau"] --> P2["Pha 2: đảo nửa sau<br/>prev = đầu nửa đảo"]
+    P2 --> P3["Pha 3: a từ head, b từ prev<br/>cùng tiến, lấy max(a + b)"]
+```
+
+Ví dụ `5 → 4 → 2 → 1`. Chậm/nhanh dừng khi chậm ở nút `2`. Đảo nửa `2 → 1` thành `1 → 2`, rồi đi song song:
+
+```mermaid
+flowchart TD
+    S["Nửa đầu: 5 → 4<br/>Nửa sau đã đảo: 1 → 2"] --> C1["Cặp 1: 5 + 1 = 6"]
+    C1 --> C2["Cặp 2: 4 + 2 = 6"]
+    C2 --> R(["Lớn nhất = 6"])
+```
+
+Lưu ý: sau pha 2, nút cuối của nửa đầu (`4`) vẫn trỏ vào `2`, nhưng ta dừng vòng lặp theo `b` (nửa sau), nên không bị đi lạc.
+
+### Các bước giải
+
+1. Đặt `slow = fast = head`; khi `fast` và `fast.next` còn, cho `slow` đi 1 bước, `fast` đi 2 bước.
+2. Đảo danh sách bắt đầu từ `slow`; gọi đầu mới là `prev`.
+3. Cho `a = head`, `b = prev`; khi `b` còn, cập nhật `best = max(best, a.val + b.val)` rồi cùng tiến.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi pha đi qua tối đa n nút.
+- **Bộ nhớ:** O(1) phụ trợ (danh sách bị sửa tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- "Ghép đầu với cuối" trên danh sách đơn gần như luôn là: **tìm giữa → đảo nửa sau → đi song song**.
+- Cách này sửa danh sách đầu vào. Nếu người gọi cần giữ nguyên, hãy đảo lại nửa sau sau khi tính xong.
+- Với số nút chẵn, vòng `while fast and fast.next` cho `slow` ở nút đầu nửa sau; với số nút lẻ thì `slow` ở đúng nút giữa, cần nghĩ lại điều kiện nếu tái sử dụng.
+- Khi bộ nhớ không quan trọng, dùng mảng hoặc ngăn xếp là lời giải dễ đúng hơn; hãy biết cả hai.
+
+### Bài nâng cao gợi ý
+
+- [234. Palindrome Linked List](#p0234): cùng ba pha, nhưng so sánh bằng nhau thay vì tính tổng.
+- [143. Reorder List](#p0143): tìm giữa, đảo nửa sau rồi **đan xen** hai nửa.
+- [2095. Delete the Middle Node of a Linked List](#p2095): biến thể chậm/nhanh dừng sớm một nút để xoá nút giữa.
+
+### Bài liên quan (cùng tag)
+
+- [143. Reorder List](#p0143) (Linked List, Stack, Two Pointers)
+- [234. Palindrome Linked List](#p0234) (Linked List, Stack, Two Pointers)
+- [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Stack, Two Pointers)
+- [61. Rotate List](#p0061) (Linked List, Two Pointers)
+- [82. Remove Duplicates from Sorted List II](#p0082) (Linked List, Two Pointers)
+
+---
+
+## <a id="p2181"></a>2181. Merge Nodes in Between Zeros
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-nodes-in-between-zeros/) · [Lời giải 4 ngôn ngữ](../../medium/2181-merge-nodes-in-between-zeros/)
+
+### Bài toán hỏi gì
+
+Một danh sách liên kết bắt đầu và kết thúc bằng số 0, giữa đó các số 0 chia danh sách thành từng đoạn (không có hai số 0 liền nhau). Hãy thay mỗi đoạn bằng **một nút duy nhất mang tổng của đoạn**, bỏ hết các số 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** gom các giá trị ra mảng, tách mảng theo số 0, cộng từng phần rồi dựng lại danh sách. Đúng, nhưng tốn bộ nhớ trung gian và nhiều bước không cần thiết.
+- **Quan sát:** số 0 đóng vai trò **dấu phân cách**. Ta chỉ cần một biến "tổng đang chạy": gặp số khác 0 thì cộng vào, gặp số 0 thì "chốt" đoạn hiện tại thành một nút kết quả rồi đặt lại tổng về 0.
+- Số 0 đầu tiên chỉ là dấu mở đầu, nên bắt đầu duyệt từ `head.next`. Vì không có hai số 0 liền nhau, mỗi lần chốt luôn có một đoạn khác rỗng, không bao giờ sinh nút mang giá trị 0.
+- Kết quả là một danh sách mới xây dần, nên dùng nút giả và con trỏ `tail` như ở bài cộng hai số.
+
+### Kiến thức cần có trước
+
+- Duyệt danh sách liên kết một lượt.
+- Kỹ thuật nút giả + `tail` để nối nút mới (xem [2. Add Two Numbers](#p0002)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `0 → 3 → 1 → 0 → 4 → 5 → 2 → 0`:
+
+```mermaid
+flowchart LR
+    A["Bỏ qua 0 đầu<br/>tổng = 0"] --> B["3: tổng 3"] --> C["1: tổng 4"]
+    C --> D["0: chốt nút 4<br/>tổng về 0"]
+    D --> E["4, 5, 2: tổng 11"]
+    E --> F["0: chốt nút 11"]
+    F --> R(["Kết quả: 4 → 11"])
+```
+
+Máy trạng thái của mỗi bước:
+
+```mermaid
+flowchart TD
+    S["node = head.next, total = 0"] --> Q{"node còn?"}
+    Q -- "Không" --> OUT(["Trả về dummy.next"])
+    Q -- "Có" --> Z{"node.val = 0?"}
+    Z -- "Có" --> E["Nối nút mới total vào tail<br/>total = 0"]
+    Z -- "Không" --> P["total += node.val"]
+    E --> NX["node = node.next"]
+    P --> NX
+    NX --> Q
+```
+
+### Các bước giải
+
+1. Tạo `dummy`, `tail = dummy`, `total = 0`.
+2. Duyệt từ `head.next`: nếu giá trị khác 0 thì cộng vào `total`; nếu bằng 0 thì nối nút mới mang `total` vào sau `tail`, tiến `tail`, đặt `total = 0`.
+3. Trả về `dummy.next`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tích lũy rồi chốt tại dấu phân cách"**: giống tách chuỗi theo ký tự phân cách, chỉ cần một biến trạng thái.
+- Đọc kỹ các bảo đảm của đề (bắt đầu và kết thúc bằng 0, không có hai số 0 liền nhau) để bỏ được các trường hợp biên.
+- Có thể làm tại chỗ bằng cách ghi tổng vào chính nút 0 rồi nối tắt, tiết kiệm bộ nhớ nhưng khó đọc hơn; với danh sách, xây danh sách mới bằng nút giả thường an toàn hơn.
+
+### Bài nâng cao gợi ý
+
+- [1171. Remove Zero Sum Consecutive Nodes from Linked List](#p1171): cũng làm việc với tổng các đoạn liên tiếp trên danh sách, nhưng cần tổng tiền tố và bảng băm.
+- [86. Partition List](#p0086): chia danh sách thành hai phần theo điều kiện, luyện nhiều con trỏ `tail`.
+- [725. Split Linked List in Parts](#p0725): chia danh sách thành các đoạn theo độ dài.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List)
+- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List)
+- [23. Merge k Sorted Lists](#p0023) (Linked List)
+- [24. Swap Nodes in Pairs](#p0024) (Linked List)
+- [25. Reverse Nodes in k-Group](#p0025) (Linked List)

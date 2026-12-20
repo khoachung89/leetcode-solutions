@@ -1,6 +1,6 @@
 # Hard problems
 
-359 solved. Back to the [main index](../README.md).
+380 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -363,3 +363,24 @@
 | 2088 | [Count Fertile Pyramids in a Land](2088-count-fertile-pyramids-in-a-land/solution.md) | Hard | Array, Dynamic Programming, Matrix | DP on apex height from the three cells below, run twice |
 | 2092 | [Find All People With Secret](2092-find-all-people-with-secret/solution.md) | Hard | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Sorting | Union-find per time group, resetting people who did not learn it |
 | 2097 | [Valid Arrangement of Pairs](2097-valid-arrangement-of-pairs/solution.md) | Hard | Array, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph | Eulerian path (Hierholzer's algorithm) |
+| 2102 | [Sequentially Ordinal Rank Tracker](2102-sequentially-ordinal-rank-tracker/solution.md) | Hard | Design, Heap (Priority Queue), Data Stream, Ordered Set | Two heaps split at the query rank |
+| 2106 | [Maximum Fruits Harvested After at Most K Steps](2106-maximum-fruits-harvested-after-at-most-k-steps/solution.md) | Hard | Array, Binary Search, Sliding Window, Prefix Sum | Sliding window over positions with a turn-once step cost |
+| 2111 | [Minimum Operations to Make the Array K-Increasing](2111-minimum-operations-to-make-the-array-k-increasing/solution.md) | Hard | Array, Binary Search, Longest Increasing Subsequence | Split into k chains, longest non-decreasing subsequence by patience sorting |
+| 2117 | [Abbreviating the Product of a Range](2117-abbreviating-the-product-of-a-range/solution.md) | Hard | Math, Number Theory | Count 2s and 5s, track last digits mod 10^5 and leading digits as a float |
+| 2122 | [Recover the Original Array](2122-recover-the-original-array/solution.md) | Hard | Array, Hash Table, Two Pointers, Sorting, Enumeration | Enumerate 2k from the smallest value, then greedy two-pointer matching |
+| 2127 | [Maximum Employees to Be Invited to a Meeting](2127-maximum-employees-to-be-invited-to-a-meeting/solution.md) | Hard | Array, Dynamic Programming, Depth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm | Functional graph: topological peel, largest cycle vs. 2-cycles with longest tails |
+| 2132 | [Stamping the Grid](2132-stamping-the-grid/solution.md) | Hard | Array, Greedy, Matrix, Prefix Sum | Greedy placement with 2D prefix sums and a 2D difference array |
+| 2136 | [Earliest Possible Day of Full Bloom](2136-earliest-possible-day-of-full-bloom/solution.md) | Hard | Array, Greedy, Sorting | Greedy: sort by grow time descending (exchange argument) |
+| 2141 | [Maximum Running Time of N Computers](2141-maximum-running-time-of-n-computers/solution.md) | Hard | Array, Binary Search, Greedy, Sorting | Greedy: retire oversized batteries, then average |
+| 2147 | [Number of Ways to Divide a Long Corridor](2147-number-of-ways-to-divide-a-long-corridor/solution.md) | Hard | Math, String, Dynamic Programming | Counting: multiply the gap choices between seat pairs |
+| 2151 | [Maximum Good People Based on Statements](2151-maximum-good-people-based-on-statements/solution.md) | Hard | Array, Backtracking, Bit Manipulation, Enumeration | Enumerate bitmasks of good people and check consistency |
+| 2156 | [Find Substring With Given Hash Value](2156-find-substring-with-given-hash-value/solution.md) | Hard | String, Sliding Window, Rolling Hash, Hash Function | Rolling hash slid from right to left |
+| 2157 | [Groups of Strings](2157-groups-of-strings/solution.md) | Hard | Array, Hash Table, String, Bit Manipulation, Union-Find | Bitmask union-find with one-letter-removed keys |
+| 2163 | [Minimum Difference in Sums After Removal of Elements](2163-minimum-difference-in-sums-after-removal-of-elements/solution.md) | Hard | Array, Dynamic Programming, Heap (Priority Queue) | Prefix min-sums and suffix max-sums with heaps |
+| 2167 | [Minimum Time to Remove All Cars Containing Illegal Goods](2167-minimum-time-to-remove-all-cars-containing-illegal-goods/solution.md) | Hard | String, Dynamic Programming | Prefix DP plus right-end suffix in one pass |
+| 2172 | [Maximum AND Sum of Array](2172-maximum-and-sum-of-array/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Bitmask | Bitmask DP over seats (two per slot) |
+| 2179 | [Count Good Triplets in an Array](2179-count-good-triplets-in-an-array/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set | Fix the middle element, count both sides with a Fenwick tree |
+| 2183 | [Count Array Pairs Divisible by K](2183-count-array-pairs-divisible-by-k/solution.md) | Hard | Array, Hash Table, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor | Group numbers by gcd with k, then pair the divisor classes |
+| 2188 | [Minimum Time to Finish the Race](2188-minimum-time-to-finish-the-race/solution.md) | Hard | Array, Dynamic Programming | Precompute short no-change stints, then 1D DP over laps |
+| 2193 | [Minimum Number of Moves to Make Palindrome](2193-minimum-number-of-moves-to-make-palindrome/solution.md) | Hard | Two Pointers, String, Greedy, Binary Indexed Tree | Greedy two pointers: fix the outer pair, bubble the partner |
+| 2197 | [Replace Non-Coprime Numbers in Array](2197-replace-non-coprime-numbers-in-array/solution.md) | Hard | Array, Math, Stack, Number Theory, Least Common Multiple, Greatest Common Divisor | Stack merging with gcd/lcm |

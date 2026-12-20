@@ -1,6 +1,6 @@
 # Medium problems
 
-856 solved. Back to the [main index](../README.md).
+894 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -860,3 +860,41 @@
 | 2095 | [Delete the Middle Node of a Linked List](2095-delete-the-middle-node-of-a-linked-list/solution.md) | Medium | Linked List, Two Pointers | Slow and fast pointers with a head start |
 | 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](2096-step-by-step-directions-from-a-binary-tree-node-to-another/solution.md) | Medium | String, Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor | Root-to-node paths, strip the common prefix (LCA) |
 | 2100 | [Find Good Days to Rob the Bank](2100-find-good-days-to-rob-the-bank/solution.md) | Medium | Array, Dynamic Programming, Prefix Sum | Run lengths from both sides (prefix/suffix DP) |
+| 2101 | [Detonate the Maximum Bombs](2101-detonate-the-maximum-bombs/solution.md) | Medium | Array, Math, Depth-First Search, Breadth-First Search, Graph Theory, Geometry | Directed reach graph, DFS from every bomb |
+| 2104 | [Sum of Subarray Ranges](2104-sum-of-subarray-ranges/solution.md) | Medium | Array, Stack, Monotonic Stack | Monotonic stack: contribution of each element as max and as min |
+| 2105 | [Watering Plants II](2105-watering-plants-ii/solution.md) | Medium | Array, Two Pointers, Simulation | Two pointers from both ends, simulate the cans |
+| 2109 | [Adding Spaces to a String](2109-adding-spaces-to-a-string/solution.md) | Medium | Array, Two Pointers, String, Simulation | Copy slices between consecutive space indices |
+| 2110 | [Number of Smooth Descent Periods of a Stock](2110-number-of-smooth-descent-periods-of-a-stock/solution.md) | Medium | Array, Math, Two Pointers, Dynamic Programming, Sliding Window | Count runs ending at each day |
+| 2115 | [Find All Possible Recipes from Given Supplies](2115-find-all-possible-recipes-from-given-supplies/solution.md) | Medium | Array, Hash Table, String, Graph Theory, Topological Sort, Directed Acyclic Graph | Topological sort (Kahn's algorithm) from the supplies |
+| 2116 | [Check if a Parentheses String Can Be Valid](2116-check-if-a-parentheses-string-can-be-valid/solution.md) | Medium | String, Stack, Greedy, Bracket Sequences | Two greedy balance scans (left and right) |
+| 2120 | [Execution of All Suffix Instructions Staying in a Grid](2120-execution-of-all-suffix-instructions-staying-in-a-grid/solution.md) | Medium | String, Simulation | Simulate every suffix |
+| 2121 | [Intervals Between Identical Elements](2121-intervals-between-identical-elements/solution.md) | Medium | Array, Hash Table, Prefix Sum | Group indices by value, prefix sums of indices |
+| 2125 | [Number of Laser Beams in a Bank](2125-number-of-laser-beams-in-a-bank/solution.md) | Medium | Array, Math, String, Matrix | Multiply device counts of consecutive non-empty rows |
+| 2126 | [Destroying Asteroids](2126-destroying-asteroids/solution.md) | Medium | Array, Greedy, Sorting | Sort and absorb the smallest first (greedy) |
+| 2130 | [Maximum Twin Sum of a Linked List](2130-maximum-twin-sum-of-a-linked-list/solution.md) | Medium | Linked List, Two Pointers, Stack | Slow/fast pointers, reverse the second half |
+| 2131 | [Longest Palindrome by Concatenating Two Letter Words](2131-longest-palindrome-by-concatenating-two-letter-words/solution.md) | Medium | Array, Hash Table, String, Greedy, Counting | Count words, pair each with its reverse |
+| 2134 | [Minimum Swaps to Group All 1's Together II](2134-minimum-swaps-to-group-all-1s-together-ii/solution.md) | Medium | Array, Sliding Window | Fixed-size sliding window on a circular array |
+| 2135 | [Count Words Obtained After Adding a Letter](2135-count-words-obtained-after-adding-a-letter/solution.md) | Medium | Array, Hash Table, String, Bit Manipulation, Sorting | Letter-set bitmasks in a hash set, remove one letter from each target |
+| 2139 | [Minimum Moves to Reach Target Score](2139-minimum-moves-to-reach-target-score/solution.md) | Medium | Math, Greedy | Greedy backwards: halve when even, else subtract one |
+| 2140 | [Solving Questions With Brainpower](2140-solving-questions-with-brainpower/solution.md) | Medium | Array, Dynamic Programming | Backward DP: skip or solve and jump ahead |
+| 2145 | [Count the Hidden Sequences](2145-count-the-hidden-sequences/solution.md) | Medium | Array, Prefix Sum | Prefix sums: span of the shape versus the allowed range |
+| 2146 | [K Highest Ranked Items Within a Price Range](2146-k-highest-ranked-items-within-a-price-range/solution.md) | Medium | Array, Breadth-First Search, Sorting, Heap (Priority Queue), Matrix | Level-by-level BFS, sort each level by (price, row, column) |
+| 2149 | [Rearrange Array Elements by Sign](2149-rearrange-array-elements-by-sign/solution.md) | Medium | Array, Two Pointers, Simulation | Two write pointers: even slots for positives, odd for negatives |
+| 2150 | [Find All Lonely Numbers in the Array](2150-find-all-lonely-numbers-in-the-array/solution.md) | Medium | Array, Hash Table, Counting | Frequency map, check value and both neighbours |
+| 2155 | [All Divisions With the Highest Score of a Binary Array](2155-all-divisions-with-the-highest-score-of-a-binary-array/solution.md) | Medium | Array | Running score updated one split at a time |
+| 2161 | [Partition Array According to Given Pivot](2161-partition-array-according-to-given-pivot/solution.md) | Medium | Array, Two Pointers, Simulation | Stable partition with two write pointers |
+| 2162 | [Minimum Cost to Set Cooking Time](2162-minimum-cost-to-set-cooking-time/solution.md) | Medium | Math, Enumeration | Enumerate the minute/second readings |
+| 2165 | [Smallest Value of the Rearranged Number](2165-smallest-value-of-the-rearranged-number/solution.md) | Medium | Math, Sorting | Sort digits, then fix the leading zero |
+| 2166 | [Design Bitset](2166-design-bitset/solution.md) | Medium | Array, Hash Table, String, Design | Lazy flip flag with a running count of ones |
+| 2170 | [Minimum Operations to Make the Array Alternating](2170-minimum-operations-to-make-the-array-alternating/solution.md) | Medium | Array, Hash Table, Greedy, Counting | Top-two frequencies on even and odd positions |
+| 2171 | [Removing Minimum Number of Magic Beans](2171-removing-minimum-number-of-magic-beans/solution.md) | Medium | Array, Greedy, Sorting, Enumeration, Prefix Sum | Sort, then try each value as the common level |
+| 2177 | [Find Three Consecutive Integers That Sum to a Given Number](2177-find-three-consecutive-integers-that-sum-to-a-given-number/solution.md) | Medium | Math, Simulation | Algebra: the middle number is num / 3 |
+| 2178 | [Maximum Split of Positive Even Integers](2178-maximum-split-of-positive-even-integers/solution.md) | Medium | Math, Backtracking, Greedy | Greedy: take 2, 4, 6, ... and fold the remainder into the last |
+| 2181 | [Merge Nodes in Between Zeros](2181-merge-nodes-in-between-zeros/solution.md) | Medium | Linked List, Simulation | One pass with a running sum, emit a node at each zero |
+| 2182 | [Construct String With Repeat Limit](2182-construct-string-with-repeat-limit/solution.md) | Medium | Hash Table, String, Greedy, Heap (Priority Queue), Counting | Greedy over letter counts, largest letter first with one-letter separators |
+| 2186 | [Minimum Number of Steps to Make Two Strings Anagram II](2186-minimum-number-of-steps-to-make-two-strings-anagram-ii/solution.md) | Medium | Hash Table, String, Counting | Letter count difference |
+| 2187 | [Minimum Time to Complete Trips](2187-minimum-time-to-complete-trips/solution.md) | Medium | Array, Binary Search | Binary search on the answer |
+| 2191 | [Sort the Jumbled Numbers](2191-sort-the-jumbled-numbers/solution.md) | Medium | Array, Sorting | Precompute mapped keys, then stable sort |
+| 2192 | [All Ancestors of a Node in a Directed Acyclic Graph](2192-all-ancestors-of-a-node-in-a-directed-acyclic-graph/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph | DFS from every node in increasing order |
+| 2195 | [Append K Integers With Minimal Sum](2195-append-k-integers-with-minimal-sum/solution.md) | Medium | Array, Math, Greedy, Sorting | Sort distinct values and slide the 1..k window (arithmetic series) |
+| 2196 | [Create Binary Tree From Descriptions](2196-create-binary-tree-from-descriptions/solution.md) | Medium | Array, Hash Table, Tree, Binary Tree | Hash map of nodes; root is the parent that is never a child |

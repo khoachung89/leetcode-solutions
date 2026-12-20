@@ -1,6 +1,6 @@
 # Easy problems
 
-393 solved. Back to the [main index](../README.md).
+413 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -397,3 +397,23 @@
 | 2089 | [Find Target Indices After Sorting Array](2089-find-target-indices-after-sorting-array/solution.md) | Easy | Array, Binary Search, Sorting | Counting smaller and equal values instead of sorting |
 | 2094 | [Finding 3-Digit Even Numbers](2094-finding-3-digit-even-numbers/solution.md) | Easy | Array, Hash Table, Recursion, Sorting, Enumeration | Enumerate the 450 candidates and check digit counts |
 | 2099 | [Find Subsequence of Length K With the Largest Sum](2099-find-subsequence-of-length-k-with-the-largest-sum/solution.md) | Easy | Array, Hash Table, Sorting, Heap (Priority Queue) | Pick the k largest by index, then restore original order |
+| 2103 | [Rings and Rods](2103-rings-and-rods/solution.md) | Easy | Hash Table, String | Colour bitmask per rod |
+| 2108 | [Find First Palindromic String in the Array](2108-find-first-palindromic-string-in-the-array/solution.md) | Easy | Array, Two Pointers, String | Two-pointer palindrome check |
+| 2114 | [Maximum Number of Words Found in Sentences](2114-maximum-number-of-words-found-in-sentences/solution.md) | Easy | Array, String | Count spaces per sentence |
+| 2119 | [A Number After a Double Reversal](2119-a-number-after-a-double-reversal/solution.md) | Easy | Math | Trailing-zero check |
+| 2124 | [Check if All A's Appears Before All B's](2124-check-if-all-as-appears-before-all-bs/solution.md) | Easy | String | Look for the pattern "ba" |
+| 2129 | [Capitalize the Title](2129-capitalize-the-title/solution.md) | Easy | String | Split, normalise case per word, join |
+| 2133 | [Check if Every Row and Column Contains All Numbers](2133-check-if-every-row-and-column-contains-all-numbers/solution.md) | Easy | Array, Hash Table, Matrix | Seen-array per row and column |
+| 2138 | [Divide a String Into Groups of Size k](2138-divide-a-string-into-groups-of-size-k/solution.md) | Easy | String, Simulation | Chunk by k, pad the last chunk |
+| 2144 | [Minimum Cost of Buying Candies With Discount](2144-minimum-cost-of-buying-candies-with-discount/solution.md) | Easy | Array, Greedy, Sorting | Sort descending, every third item is free |
+| 2148 | [Count Elements With Strictly Smaller and Greater Elements](2148-count-elements-with-strictly-smaller-and-greater-elements/solution.md) | Easy | Array, Sorting, Counting | Count values strictly between the minimum and maximum |
+| 2154 | [Keep Multiplying Found Values by Two](2154-keep-multiplying-found-values-by-two/solution.md) | Easy | Array, Hash Table, Sorting, Simulation | Hash set lookup while doubling |
+| 2160 | [Minimum Sum of Four Digit Number After Splitting Digits](2160-minimum-sum-of-four-digit-number-after-splitting-digits/solution.md) | Easy | Math, Greedy, Sorting | Sort digits, smallest two in the tens places |
+| 2164 | [Sort Even and Odd Indices Independently](2164-sort-even-and-odd-indices-independently/solution.md) | Easy | Array, Sorting | Split by index parity, sort, interleave |
+| 2169 | [Count Operations to Obtain Zero](2169-count-operations-to-obtain-zero/solution.md) | Easy | Math, Simulation | Euclid-style division instead of repeated subtraction |
+| 2176 | [Count Equal and Divisible Pairs in an Array](2176-count-equal-and-divisible-pairs-in-an-array/solution.md) | Easy | Array | Check every pair |
+| 2180 | [Count Integers With Even Digit Sum](2180-count-integers-with-even-digit-sum/solution.md) | Easy | Math, Simulation | Simulate: sum the digits of every number |
+| 2185 | [Counting Words With a Given Prefix](2185-counting-words-with-a-given-prefix/solution.md) | Easy | Array, String, String Matching | Check each word's prefix directly |
+| 2190 | [Most Frequent Number Following Key In an Array](2190-most-frequent-number-following-key-in-an-array/solution.md) | Easy | Array, Hash Table, Counting | Count the successors of key with a hash map |
+| 2194 | [Cells in a Range on an Excel Sheet](2194-cells-in-a-range-on-an-excel-sheet/solution.md) | Easy | String | Nested loops over column and row characters |
+| 2200 | [Find All K-Distant Indices in an Array](2200-find-all-k-distant-indices-in-an-array/solution.md) | Easy | Array, Two Pointers | Merge the windows around each key with a moving pointer |

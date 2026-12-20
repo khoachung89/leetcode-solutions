@@ -690,7 +690,7 @@ flowchart LR
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Heap (Priority Queue), Sorting, Two Pointers)
 - [1825. Finding MK Average](#p1825) (Data Stream, Design, Heap (Priority Queue))
 - [2034. Stock Price Fluctuation](#p2034) (Data Stream, Design, Heap (Priority Queue))
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Sorting, Two Pointers)
+- [2102. Sequentially Ordinal Rank Tracker](17-sap-xep-heap-chia-de-tri.md#p2102) (Data Stream, Design, Heap (Priority Queue))
 
 ---
 
@@ -1898,9 +1898,9 @@ flowchart TD
 - [1825. Finding MK Average](#p1825) (Design, Heap (Priority Queue), Ordered Set)
 - [1912. Design Movie Rental System](#p1912) (Design, Heap (Priority Queue), Ordered Set)
 - [2034. Stock Price Fluctuation](#p2034) (Design, Heap (Priority Queue), Ordered Set)
+- [2102. Sequentially Ordinal Rank Tracker](17-sap-xep-heap-chia-de-tri.md#p2102) (Design, Heap (Priority Queue), Ordered Set)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Heap (Priority Queue), Ordered Set)
 - [295. Find Median from Data Stream](#p0295) (Design, Heap (Priority Queue))
-- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Ordered Set)
 
 ---
 
@@ -3700,16 +3700,16 @@ flowchart TD
 - [480. Sliding Window Median](03-cua-so-truot.md#p0480): cửa sổ trượt cần trung vị, có thể giải bằng hai đống với xóa trễ hoặc cùng kỹ thuật Fenwick sau khi nén giá trị.
 - [295. Find Median from Data Stream](#p0295): phiên bản không có cửa sổ, nền tảng của mẫu hai đống.
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): Fenwick đánh chỉ số theo giá trị để đếm thứ hạng.
-- [2102. Sequentially Ordinal Rank Tracker](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/): truy vấn phần tử thứ `i` trong một dòng dữ liệu, luyện tư duy thống kê thứ hạng động.
+- [2102. Sequentially Ordinal Rank Tracker](17-sap-xep-heap-chia-de-tri.md#p2102): truy vấn phần tử thứ `i` trong một dòng dữ liệu, luyện tư duy thống kê thứ hạng động.
 
 ### Bài liên quan (cùng tag)
 
 - [2034. Stock Price Fluctuation](#p2034) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
+- [2102. Sequentially Ordinal Rank Tracker](17-sap-xep-heap-chia-de-tri.md#p2102) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
 - [295. Find Median from Data Stream](#p0295) (Data Stream, Design, Heap (Priority Queue))
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Ordered Set)
 - [703. Kth Largest Element in a Stream](#p0703) (Data Stream, Design, Heap (Priority Queue))
 - [855. Exam Room](#p0855) (Design, Heap (Priority Queue), Ordered Set)
-- [933. Number of Recent Calls](#p0933) (Data Stream, Design, Queue)
 
 ---
 
@@ -4242,9 +4242,9 @@ Ví dụ: `update(1, 10)`, `update(2, 5)`, rồi sửa `update(1, 3)`. Heap max 
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table, Ordered Set)
 - [1825. Finding MK Average](#p1825) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
 - [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2102. Sequentially Ordinal Rank Tracker](17-sap-xep-heap-chia-de-tri.md#p2102) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
 - [295. Find Median from Data Stream](#p0295) (Data Stream, Design, Heap (Priority Queue))
 - [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
-- [703. Kth Largest Element in a Stream](#p0703) (Data Stream, Design, Heap (Priority Queue))
 
 ---
 

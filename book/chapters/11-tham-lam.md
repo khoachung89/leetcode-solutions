@@ -133,6 +133,14 @@ flowchart TD
 | 2086 | [Minimum Number of Food Buckets to Feed the Hamsters](#p2086) | Trung bình | Greedy: prefer the empty cell to the right |
 | 2087 | [Minimum Cost Homecoming of a Robot in a Grid](#p2087) | Trung bình | Greedy: sum the rows and columns that must be entered |
 | 2099 | [Find Subsequence of Length K With the Largest Sum](#p2099) | Dễ | Pick the k largest by index, then restore original order |
+| 2126 | [Destroying Asteroids](#p2126) | Trung bình | Sort and absorb the smallest first (greedy) |
+| 2131 | [Longest Palindrome by Concatenating Two Letter Words](#p2131) | Trung bình | Count words, pair each with its reverse |
+| 2136 | [Earliest Possible Day of Full Bloom](#p2136) | Khó | Greedy: sort by grow time descending (exchange argument) |
+| 2139 | [Minimum Moves to Reach Target Score](#p2139) | Trung bình | Greedy backwards: halve when even, else subtract one |
+| 2145 | [Count the Hidden Sequences](#p2145) | Trung bình | Prefix sums: span of the shape versus the allowed range |
+| 2171 | [Removing Minimum Number of Magic Beans](#p2171) | Trung bình | Sort, then try each value as the common level |
+| 2178 | [Maximum Split of Positive Even Integers](#p2178) | Trung bình | Greedy: take 2, 4, 6, ... and fold the remainder into the last |
+| 2195 | [Append K Integers With Minimal Sum](#p2195) | Trung bình | Sort distinct values and slide the 1..k window (arithmetic series) |
 
 ---
 
@@ -2223,8 +2231,8 @@ flowchart TD
 - [621. Task Scheduler](#p0621) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [1054. Distant Barcodes](#p1054) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [2182. Construct String With Repeat Limit](04-xu-ly-chuoi.md#p2182) (Counting, Greedy, Hash Table, Heap (Priority Queue), String)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Counting, Hash Table, Heap (Priority Queue), Sorting)
-- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Greedy, Hash Table, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -4643,12 +4651,12 @@ Luôn có ít nhất một chữ số tốn 0 (chữ số đang đứng đầu),
 
 ### Bài liên quan (cùng tag)
 
+- [2193. Minimum Number of Moves to Make Palindrome](02-hai-con-tro.md#p2193) (Binary Indexed Tree, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](#p0179) (Greedy, String)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Binary Indexed Tree, Segment Tree)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Binary Indexed Tree, Segment Tree)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Binary Indexed Tree, Segment Tree)
-- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 
 ---
 
@@ -5206,7 +5214,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [561. Array Partition](05-toan-va-bit.md#p0561): ghép cặp sau khi sắp xếp để tối đa tổng các phần tử nhỏ.
-- [2144. Minimum Cost of Buying Candies With Discount](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/): cùng ý tưởng nhóm ba phần tử sau khi sắp xếp.
+- [2144. Minimum Cost of Buying Candies With Discount](17-sap-xep-heap-chia-de-tri.md#p2144): cùng ý tưởng nhóm ba phần tử sau khi sắp xếp.
 - [1029. Two City Scheduling](#p1029): tham lam sau sắp xếp với lập luận trao đổi.
 - [877. Stone Game](10-quy-hoach-dong.md#p0877): bước vào thế giới trò chơi hai người, nơi đối thủ cũng chơi tối ưu.
 
@@ -6332,8 +6340,8 @@ flowchart TD
 - [1054. Distant Barcodes](#p1054) (Array, Counting, Greedy, Hash Table)
 - [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Counting, Greedy, Hash Table)
 - [1481. Least Number of Unique Integers after K Removals](01-mang-va-bang-bam.md#p1481) (Array, Counting, Greedy, Hash Table)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
+- [2131. Longest Palindrome by Concatenating Two Letter Words](#p2131) (Array, Counting, Greedy, Hash Table)
+- [2170. Minimum Operations to Make the Array Alternating](01-mang-va-bang-bam.md#p2170) (Array, Counting, Greedy, Hash Table)
 
 ---
 
@@ -7303,7 +7311,7 @@ flowchart TD
 - [767. Reorganize String](#p0767): cùng điều kiện "tần suất lớn nhất ≤ phần còn lại + 1", nhưng phải dựng ra chuỗi cụ thể.
 - [1054. Distant Barcodes](#p1054): dựng một cách sắp xếp không có hai giá trị giống nhau kề nhau.
 - [621. Task Scheduler](#p0621): mở rộng với khoảng nghỉ bắt buộc `n` giữa hai lần cùng loại, công thức dựa trên tác vụ nhiều nhất.
-- [2141. Maximum Running Time of N Computers](https://leetcode.com/problems/maximum-running-time-of-n-computers/): lập luận "phần tử lớn áp đảo" tương tự, kết hợp tìm kiếm nhị phân.
+- [2141. Maximum Running Time of N Computers](08-tim-kiem-nhi-phan.md#p2141): lập luận "phần tử lớn áp đảo" tương tự, kết hợp tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
@@ -7383,7 +7391,7 @@ flowchart TD
 
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324): răng cưa chặt khi có giá trị trùng, cần chọn trung vị và chia ba phần.
 - [932. Beautiful Array](05-toan-va-bit.md#p0932): cấm cả trung bình của hai phần tử **không kề nhau**; dùng chia để trị theo chẵn lẻ.
-- [2149. Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/): một bài xen kẽ hai nhóm khác, theo dấu thay vì theo độ lớn.
+- [2149. Rearrange Array Elements by Sign](02-hai-con-tro.md#p2149): một bài xen kẽ hai nhóm khác, theo dấu thay vì theo độ lớn.
 
 ### Bài liên quan (cùng tag)
 
@@ -7953,7 +7961,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [2105. Watering Plants II](https://leetcode.com/problems/watering-plants-ii/): hai người tưới từ hai đầu, kết hợp mô phỏng với hai con trỏ.
+- [2105. Watering Plants II](02-hai-con-tro.md#p2105): hai người tưới từ hai đầu, kết hợp mô phỏng với hai con trỏ.
 - [2073. Time Needed to Buy Tickets](12-ma-tran-khoang-mo-phong.md#p2073): mô phỏng hàng đợi nhưng tính bằng công thức cho từng người.
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): theo dõi sức chứa dọc đường đi, dùng mảng hiệu.
 
@@ -8119,7 +8127,7 @@ flowchart TD
 
 - [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064): đường đi chi phí nhỏ nhất trên lưới khi chỉ đi phải/xuống, cần quy hoạch động.
 - [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631): chi phí phụ thuộc cặp ô liền kề, phải dùng Dijkstra hoặc tìm nhị phân.
-- [2120. Execution of All Suffix Instructions Staying in a Grid](https://leetcode.com/problems/execution-of-all-suffix-instructions-staying-in-a-grid/): mô phỏng robot trên lưới theo chuỗi lệnh.
+- [2120. Execution of All Suffix Instructions Staying in a Grid](12-ma-tran-khoang-mo-phong.md#p2120): mô phỏng robot trên lưới theo chuỗi lệnh.
 
 ### Bài liên quan (cùng tag)
 
@@ -8207,3 +8215,657 @@ flowchart TD
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [1054. Distant Barcodes](#p1054) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [1338. Reduce Array Size to The Half](#p1338) (Array, Hash Table, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2126"></a>2126. Destroying Asteroids
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/destroying-asteroids/) · [Lời giải 4 ngôn ngữ](../../medium/2126-destroying-asteroids/)
+
+### Bài toán hỏi gì
+
+Một hành tinh có khối lượng ban đầu cho trước, có thể va chạm với các tiểu hành tinh theo **bất kỳ thứ tự nào**. Nếu khối lượng hành tinh không nhỏ hơn tiểu hành tinh, nó phá huỷ và hấp thụ khối lượng đó; ngược lại hành tinh bị phá huỷ. Hỏi có thứ tự nào phá huỷ được tất cả không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị: n! cách, vô vọng.
+- **Quan sát 1:** phá huỷ một tiểu hành tinh **không bao giờ gây hại**: hành tinh chỉ nặng thêm. Vậy không có lý do gì để "để dành" một tiểu hành tinh dễ.
+- **Quan sát 2:** nếu hành tinh phá được bất kỳ tiểu hành tinh nào lúc này, nó chắc chắn phá được tiểu hành tinh **nhỏ nhất**. Chọn cái nhỏ nhất vừa an toàn nhất, vừa cho khối lượng mới mà mọi lựa chọn khác cũng không làm tốt hơn về khả năng tiếp tục.
+- **Lập luận trao đổi:** giả sử có một thứ tự thành công nào đó. Đổi chỗ để cái nhỏ nhất lên đầu vẫn thành công, vì mỗi tiểu hành tinh sau đó gặp một hành tinh nặng ít nhất bằng trước. Lặp lại, ta được thứ tự tăng dần.
+- Ngược lại, nếu hành tinh thua tiểu hành tinh nhỏ nhất còn lại thì nó thua mọi cái còn lại: có thể dừng ngay và trả `false`.
+- Vậy: **sắp xếp tăng dần rồi hấp thụ lần lượt**.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Ý tưởng tham lam và lập luận trao đổi (exchange argument), như ở [455. Assign Cookies](02-hai-con-tro.md#p0455).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `mass = 10`, `asteroids = [3, 9, 19, 5, 21]`, sau khi sắp xếp: `[3, 5, 9, 19, 21]`:
+
+```mermaid
+flowchart LR
+    M0["10"] -- "≥ 3" --> M1["13"] -- "≥ 5" --> M2["18"] -- "≥ 9" --> M3["27"] -- "≥ 19" --> M4["46"] -- "≥ 21" --> M5(["67: true"])
+```
+
+Ví dụ thất bại `mass = 5`, `asteroids = [4, 9, 23, 4]` → `[4, 4, 9, 23]`:
+
+```mermaid
+flowchart LR
+    A["5"] -- "≥ 4" --> B["9"] -- "≥ 4" --> C["13"] -- "≥ 9" --> D["22"] -- "22 < 23" --> F(["false"])
+```
+
+Quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    S["Lấy tiểu hành tinh nhỏ nhất còn lại a"] --> Q{"mass ≥ a?"}
+    Q -- "Không" --> F(["false: mọi cái còn lại đều ≥ a"])
+    Q -- "Có" --> U["mass += a"]
+    U --> H{"Còn tiểu hành tinh?"}
+    H -- "Còn" --> S
+    H -- "Hết" --> T(["true"])
+```
+
+### Các bước giải
+
+1. Sắp xếp `asteroids` tăng dần.
+2. Với mỗi `a`: nếu `mass < a` trả về `false`; ngược lại `mass += a`.
+3. Trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp; vòng lặp O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(1) thêm nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi một hành động **chỉ làm trạng thái tốt lên**, hãy làm những hành động dễ nhất trước: đó là tín hiệu của tham lam theo thứ tự tăng dần.
+- **Lập luận trao đổi** là công cụ chuẩn để chứng minh một thứ tự tham lam là tối ưu.
+- **Tràn số:** khối lượng có thể lên tới khoảng 10^5 + 10^5 · 10^5 ≈ 10^10, vượt `int`; C# dùng `long`, JS/TS an toàn vì số thực 64 bit biểu diễn chính xác số nguyên tới 2^53.
+
+### Bài nâng cao gợi ý
+
+- [455. Assign Cookies](02-hai-con-tro.md#p0455): tham lam sau khi sắp xếp, ghép nhỏ với nhỏ.
+- [1798. Maximum Number of Consecutive Values You Can Make](#p1798): cùng mẫu "khối lượng tích luỹ hấp thụ phần tử nhỏ nhất".
+- [330. Patching Array](#p0330): mẫu "tầm với tích luỹ" ở mức khó, phải tự thêm phần tử khi bị hụt.
+- [502. IPO](#p0502): cũng tích luỹ vốn, nhưng phải chọn bằng hàng đợi ưu tiên.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p2131"></a>2131. Longest Palindrome by Concatenating Two Letter Words
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-palindrome-by-concatenating-two-letter-words/) · [Lời giải 4 ngôn ngữ](../../medium/2131-longest-palindrome-by-concatenating-two-letter-words/)
+
+### Bài toán hỏi gì
+
+Cho nhiều từ, mỗi từ đúng hai chữ cái. Chọn một số từ (mỗi từ dùng tối đa một lần), sắp theo thứ tự tuỳ ý rồi nối lại để được một xâu đối xứng (palindrome). Tìm độ dài lớn nhất có thể; nếu không ghép được gì thì trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con và mọi thứ tự, rồi kiểm tra đối xứng. Số khả năng bùng nổ theo cấp giai thừa, không khả thi.
+- **Nhìn vào cấu trúc kết quả:** xâu kết quả được chia thành các "khối" hai chữ cái. Xâu đối xứng nghĩa là khối thứ `i` từ trái phải là **đảo ngược** của khối thứ `i` từ phải. Vậy các khối đi theo **cặp gương**: `xy` ở bên trái thì `yx` ở vị trí đối xứng bên phải.
+- Câu hỏi trở thành: *có bao nhiêu cặp gương ta lập được?* Đây là bài toán **đếm**, không phải bài toán sắp xếp. Thứ tự các cặp không quan trọng.
+- Hai loại từ:
+  - `xy` với `x ≠ y`: chỉ ghép được với `yx`. Số cặp là `min(cnt[xy], cnt[yx])`.
+  - `xx` (hai chữ giống nhau): tự là gương của chính nó, nên ghép hai bản `xx` với nhau, được `cnt[xx] // 2` cặp.
+- **Phần giữa:** một từ `xx` đứng một mình ở chính giữa vẫn đối xứng. Nếu có loại `xx` nào còn dư một bản (số lượng lẻ), ta được thêm 2 ký tự, nhưng **chỉ một lần**, vì chính giữa chỉ có một chỗ.
+- Tham lam ở đây an toàn: lập càng nhiều cặp càng tốt không bao giờ chặn đường các cặp khác, vì mỗi loại từ chỉ ghép với đúng một loại.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm (`Counter`, `Map`, `Dictionary`).
+- Tính chất xâu đối xứng, như [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (cùng ý "cặp + một phần tử ở giữa").
+
+### Ý tưởng và sơ đồ
+
+Phân loại mỗi từ khi duyệt bảng đếm:
+
+```mermaid
+flowchart TD
+    W["Từ w với số lượng c"] --> Q{"w[0] == w[1]?"}
+    Q -- "Có (dạng xx)" --> A["Cộng 4 × (c // 2)"]
+    A --> O{"c lẻ?"}
+    O -- "Có" --> M["Đánh dấu: có thể đặt ở giữa"]
+    Q -- "Không (dạng xy)" --> X{"x < y?"}
+    X -- "Có" --> P["Cộng 4 × min(c, cnt[yx])"]
+    X -- "Không" --> S["Bỏ qua: đã tính ở yx"]
+```
+
+Ví dụ `["ab","ty","yt","lc","cl","ab"]`: cặp `ty/yt` và `lc/cl` mỗi cặp góp 4; `ab` không có `ba` nên không góp gì. Kết quả 8, chẳng hạn `"tylcclyt"`.
+
+```mermaid
+flowchart LR
+    L1["ty"] --- L2["lc"] --- MID["(giữa trống)"] --- R2["cl"] --- R1["yt"]
+```
+
+Điều kiện `x < y` giúp mỗi cặp gương chỉ được tính **một lần**: khi gặp `yx` sau đó, ta bỏ qua.
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi từ.
+2. Với từ `xy` có `x < y`: cộng `4 * min(cnt[xy], cnt[yx])`.
+3. Với từ `xx`: cộng `4 * (cnt // 2)`; nếu `cnt` lẻ, đánh dấu có phần giữa.
+4. Nếu có phần giữa, cộng thêm 2. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt đếm và một lượt duyệt bảng (tối đa 26 × 26 khoá).
+- **Bộ nhớ:** O(min(n, 676)) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Bài "sắp xếp để thành palindrome" thường quy về **đếm cặp + tối đa một phần tử giữa**.
+- Khi một đối tượng chỉ ghép được với đúng một loại khác, tham lam theo `min` là tối ưu.
+- Cẩn thận đếm đôi: dùng một quy ước thứ tự (`x < y`) để mỗi cặp chỉ cộng một lần.
+- Phần giữa chỉ cộng **một** lần dù có nhiều loại `xx` với số lượng lẻ.
+
+### Bài nâng cao gợi ý
+
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409): cùng tư duy trên từng ký tự thay vì từng khối hai chữ.
+- [1400. Construct K Palindrome Strings](04-xu-ly-chuoi.md#p1400): đếm số ký tự lẻ để biết chia được bao nhiêu xâu đối xứng.
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336): ghép hai từ độ dài bất kỳ thành palindrome, cần thêm tra cứu tiền tố/hậu tố.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Counting, Greedy, Hash Table)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, String)
+- [767. Reorganize String](#p0767) (Counting, Greedy, Hash Table, String)
+- [811. Subdomain Visit Count](01-mang-va-bang-bam.md#p0811) (Array, Counting, Hash Table, String)
+- [819. Most Common Word](01-mang-va-bang-bam.md#p0819) (Array, Counting, Hash Table, String)
+- [1054. Distant Barcodes](#p1054) (Array, Counting, Greedy, Hash Table)
+
+---
+
+## <a id="p2136"></a>2136. Earliest Possible Day of Full Bloom
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-possible-day-of-full-bloom/) · [Lời giải 4 ngôn ngữ](../../hard/2136-earliest-possible-day-of-full-bloom/)
+
+### Bài toán hỏi gì
+
+Có `n` hạt giống; mỗi hạt cần một số ngày công để gieo (một người làm, mỗi ngày làm cho một hạt, có thể xen kẽ giữa các hạt), sau khi gieo xong thì tự lớn thêm một số ngày rồi nở hoa. Tìm ngày sớm nhất mà mọi hạt đều đã nở.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự gieo (n!), hoặc thậm chí mọi cách xen kẽ ngày công. Không khả thi.
+- **Bước 1: bỏ việc xen kẽ.** Nếu đang gieo dở hạt A mà chuyển sang hạt B, thì gieo trọn A trước rồi mới tới B làm A xong sớm hơn và B không trễ hơn. Vậy chỉ cần chọn **thứ tự** gieo từng hạt trọn vẹn.
+- **Bước 2: cái gì cố định, cái gì thay đổi?** Tổng số ngày gieo luôn bằng `sum(plantTime)` dù thứ tự thế nào: người làm vườn không bao giờ nghỉ. Thứ thay đổi là thời gian lớn của mỗi hạt **chồng lên** thời gian gieo các hạt sau được bao nhiêu.
+- **Trực giác:** hạt lớn lâu nên gieo sớm, để nó lớn trong lúc ta gieo các hạt khác. Hạt lớn nhanh để cuối, phần "đuôi" sau khi gieo xong toàn bộ là ngắn nhất.
+- **Chứng minh bằng hoán đổi (exchange argument):** giả sử hai hạt kề nhau A rồi B với `grow[A] < grow[B]`, và B gieo xong ở ngày `t`. Khi đó A nở ở `t - plant[B] + grow[A]`, B nở ở `t + grow[B]`; cặp xong lúc `t + grow[B]`. Đổi thành B rồi A: B nở ở `t - plant[A] + grow[B]`, A nở ở `t + grow[A]`, cả hai đều **sớm hơn** `t + grow[B]`. Các hạt khác không bị ảnh hưởng. Vậy đổi chỗ không bao giờ làm tệ hơn, và thứ tự **giảm dần theo thời gian lớn** là tối ưu.
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo khoá tuỳ chỉnh (sắp chỉ số theo mảng khác).
+- Lập luận tham lam bằng hoán đổi hai phần tử kề nhau, như trong [1029. Two City Scheduling](#p1029).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `plant = [1, 4, 3]`, `grow = [2, 3, 1]`. Sắp theo `grow` giảm dần: hạt 1 (grow 3), hạt 0 (grow 2), hạt 2 (grow 1):
+
+```mermaid
+flowchart LR
+    H1["Gieo hạt 1: ngày 1-4<br/>nở ngày 4 + 3 = 7"] --> H0["Gieo hạt 0: ngày 5<br/>nở ngày 5 + 2 = 7"]
+    H0 --> H2["Gieo hạt 2: ngày 6-8<br/>nở ngày 8 + 1 = 9"]
+    H2 --> R(["max = 9"])
+```
+
+Nếu đảo ngược thứ tự (lớn nhanh trước), phần lớn lâu nhất rơi vào cuối: hạt 1 gieo xong ngày 8 rồi lớn thêm 3, nở ngày 11. Sơ đồ so sánh hai cách xếp một cặp hạt:
+
+```mermaid
+flowchart TD
+    Q{"Cặp kề nhau A, B<br/>với grow[A] < grow[B]"} --> AB["Thứ tự A → B<br/>cặp xong ở t + grow[B]"]
+    Q --> BA["Thứ tự B → A<br/>B xong t - plant[A] + grow[B]<br/>A xong t + grow[A]"]
+    AB --> C{"So sánh"}
+    BA --> C
+    C --> W(["B → A không bao giờ muộn hơn<br/>⇒ sắp grow giảm dần"])
+```
+
+### Các bước giải
+
+1. Tạo danh sách chỉ số và sắp theo `growTime` giảm dần.
+2. Duyệt theo thứ tự đó, cộng dồn `day += plantTime[i]` (ngày gieo xong hạt `i`).
+3. Hạt `i` nở ở `day + growTime[i]`; cập nhật giá trị lớn nhất.
+4. Trả về giá trị lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần duyệt O(n).
+- **Bộ nhớ:** O(n) cho mảng chỉ số.
+
+### Sau bài này bạn nên biết
+
+- Với bài lập lịch "một máy làm tuần tự, sau đó việc tự chạy song song", tham lam theo **phần tự chạy giảm dần** là mẫu kinh điển.
+- Cách chứng minh tham lam phổ biến nhất: **hoán đổi hai phần tử kề nhau** và chỉ ra không tệ hơn.
+- Thời gian gieo không ảnh hưởng tới thứ tự tối ưu, một điều thoạt nghe có vẻ lạ; hãy tự kiểm tra bằng ví dụ nhỏ.
+- Khi sắp chỉ số theo mảng khác trong JS/TS, nhớ truyền hàm so sánh số (`b - a`), vì `sort` mặc định so sánh chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [1029. Two City Scheduling](#p1029): tham lam theo hiệu chi phí, chứng minh bằng hoán đổi.
+- [1665. Minimum Initial Energy to Finish Tasks](#p1665): sắp xếp công việc theo một hiệu số, cùng kiểu lập luận.
+- [630. Course Schedule III](#p0630): lập lịch có hạn chót, tham lam kết hợp hàng đợi ưu tiên.
+- [621. Task Scheduler](#p0621): lập lịch với thời gian nghỉ bắt buộc giữa các việc cùng loại.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p2139"></a>2139. Minimum Moves to Reach Target Score
+
+**Độ khó:** Trung bình · **Tag:** Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-reach-target-score/) · [Lời giải 4 ngôn ngữ](../../medium/2139-minimum-moves-to-reach-target-score/)
+
+### Bài toán hỏi gì
+
+Bắt đầu từ số 1, mỗi bước được cộng thêm 1 hoặc nhân đôi, nhưng nhân đôi chỉ được dùng tối đa `maxDoubles` lần. Tìm số bước ít nhất để đạt đúng giá trị `target`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên trạng thái (giá trị, số lần nhân đôi đã dùng). Với `target` tới 10^9, số trạng thái quá lớn.
+- **Đi xuôi khó, đi ngược dễ:** từ 1 đi lên, mỗi bước có hai lựa chọn và không rõ nên nhân đôi lúc nào. Đi ngược từ `target` về 1, hai phép thành "trừ 1" và "chia đôi" (chỉ khi chẵn). Lúc này lựa chọn gần như bị **ép buộc**: số lẻ thì chỉ có thể trừ 1.
+- **Khi nào nên dùng phép chia đôi?** Chia đôi một số lớn tiết kiệm nhiều bước hơn chia đôi một số nhỏ (từ `2x` về `x` bỏ qua `x` lần trừ 1). Đi ngược thì số đang lớn nhất ở đầu, nên **dùng chia đôi ngay khi có thể** là tham lam đúng.
+- **Khi hết lượt chia đôi:** chỉ còn trừ 1, và số bước còn lại là `target - 1`, cộng thẳng một lần thay vì lặp tới 10^9 lần. Đây là chi tiết quyết định thời gian chạy.
+- **Trường hợp số lẻ:** trừ 1 để thành chẵn rồi mới chia; mỗi lần chia đôi tốn tối đa 2 bước, nên vòng lặp chạy O(min(maxDoubles, log target)) lần.
+
+### Kiến thức cần có trước
+
+- Tư duy "đi ngược từ đích" để biến lựa chọn thành bắt buộc, như [991. Broken Calculator](05-toan-va-bit.md#p0991).
+- Tính chất chẵn/lẻ và phép chia nguyên.
+
+### Ý tưởng và sơ đồ
+
+Quy tắc ở mỗi bước khi đi ngược:
+
+```mermaid
+flowchart TD
+    S{"target > 1 và<br/>còn lượt chia đôi?"} -- "Không" --> E(["Trả về moves + target - 1"])
+    S -- "Có" --> P{"target lẻ?"}
+    P -- "Có" --> M["target -= 1"]
+    P -- "Không" --> H["target /= 2<br/>maxDoubles -= 1"]
+    M --> C["moves += 1"]
+    H --> C
+    C --> S
+```
+
+Ví dụ `target = 19`, `maxDoubles = 2`:
+
+```mermaid
+flowchart LR
+    A["19 (lẻ)"] -- "trừ 1" --> B["18"]
+    B -- "chia đôi" --> C["9 (lẻ)"]
+    C -- "trừ 1" --> D["8"]
+    D -- "chia đôi<br/>hết lượt" --> E["4"]
+    E -- "trừ 1 ba lần" --> F(["1: tổng 4 + 3 = 7 bước"])
+```
+
+### Các bước giải
+
+1. Đặt `moves = 0`.
+2. Khi `target > 1` và `maxDoubles > 0`: nếu `target` lẻ thì trừ 1; nếu chẵn thì chia đôi và giảm `maxDoubles`. Mỗi lần tăng `moves`.
+3. Trả về `moves + (target - 1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(min(maxDoubles, log target)): mỗi lần chia đôi kèm tối đa một lần trừ 1.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi đi xuôi có nhiều lựa chọn, thử **đi ngược**: các phép nghịch đảo thường có ràng buộc (chỉ chia được khi chẵn) làm lựa chọn trở nên hiển nhiên.
+- Tham lam "dùng tài nguyên quý (phép nhân đôi) ở nơi giá trị lớn nhất".
+- Đừng mô phỏng từng bước một khi phần còn lại có công thức đóng (`target - 1`); đó là khác biệt giữa O(log n) và O(n).
+- Điều kiện `target > 1` cần đứng cùng điều kiện còn lượt, nếu không sẽ chia `1` hoặc trả về số âm.
+
+### Bài nâng cao gợi ý
+
+- [991. Broken Calculator](05-toan-va-bit.md#p0991): cùng ý đi ngược với phép nhân đôi và trừ 1, không giới hạn số lần.
+- [397. Integer Replacement](05-toan-va-bit.md#p0397): đi về 1 với số lẻ được chọn cộng hoặc trừ 1, tham lam tinh tế hơn.
+- [1342. Number of Steps to Reduce a Number to Zero](05-toan-va-bit.md#p1342): phiên bản nhập môn của chia đôi / trừ 1.
+- [650. 2 Keys Keyboard](10-quy-hoach-dong.md#p0650): tối thiểu thao tác sao chép/dán, quy về phân tích thừa số.
+
+### Bài liên quan (cùng tag)
+
+- [670. Maximum Swap](05-toan-va-bit.md#p0670) (Greedy, Math)
+- [738. Monotone Increasing Digits](05-toan-va-bit.md#p0738) (Greedy, Math)
+- [781. Rabbits in Forest](01-mang-va-bang-bam.md#p0781) (Greedy, Math)
+- [910. Smallest Range II](05-toan-va-bit.md#p0910) (Greedy, Math)
+- [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Greedy, Math)
+- [991. Broken Calculator](05-toan-va-bit.md#p0991) (Greedy, Math)
+
+---
+
+## <a id="p2145"></a>2145. Count the Hidden Sequences
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-hidden-sequences/) · [Lời giải 4 ngôn ngữ](../../medium/2145-count-the-hidden-sequences/)
+
+### Bài toán hỏi gì
+
+Ta biết hiệu giữa từng cặp số liên tiếp của một dãy số nguyên bị giấu, và biết mọi số trong dãy phải nằm trong đoạn `[lower, upper]`. Đếm xem có bao nhiêu dãy hợp lệ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi giá trị đầu từ `lower` tới `upper`, mỗi lần dựng lại cả dãy và kiểm tra: O((upper - lower) · n), có thể tới 10^10 phép tính.
+- **Quan sát then chốt:** các hiệu đã cố định **hình dạng** của dãy. Đổi giá trị đầu chỉ **tịnh tiến** cả dãy lên hoặc xuống, hình dạng không đổi. Vậy câu hỏi trở thành: có bao nhiêu cách đặt một "khối" có chiều cao cố định vào trong một "khung" cho trước?
+- Đặt số đầu bằng 0, tổng tiền tố cho ta toàn bộ hình dạng. Khối trải từ giá trị nhỏ nhất `lo` tới lớn nhất `hi`, chiều cao `hi - lo`. Khung cao `upper - lower`. Số vị trí đặt được là `(upper - lower) - (hi - lo) + 1`, hoặc 0 nếu khối cao hơn khung.
+- Không cần lưu cả dãy, chỉ cần theo dõi tổng chạy, min và max.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố (prefix sum).
+- Đếm số số nguyên trong một đoạn: đoạn `[a, b]` có `b - a + 1` số.
+- Tràn số: tổng tiền tố có thể tới 10^10, C# dùng `long`.
+
+### Ý tưởng và sơ đồ
+
+Với hiệu `[1, -3, 4]`, `lower = 1`, `upper = 6`. Cố định số đầu là 0:
+
+```mermaid
+flowchart LR
+    A["0"] -- "+1" --> B["1"]
+    B -- "-3" --> C["-2"]
+    C -- "+4" --> D["2"]
+    D --> R["lo = -2, hi = 2<br/>chiều cao 4"]
+```
+
+So chiều cao của khối với chiều cao của khung:
+
+```mermaid
+flowchart TD
+    H["Khối cao hi - lo = 4<br/>Khung cao upper - lower = 5"] --> Q{"4 > 5 ?"}
+    Q -- "Có" --> Z(["0 dãy"])
+    Q -- "Không" --> K(["5 - 4 + 1 = 2 dãy"])
+```
+
+Hai dãy đó là `[3, 4, 1, 5]` và `[4, 5, 2, 6]`.
+
+### Các bước giải
+
+1. Khởi tạo `cur = lo = hi = 0`.
+2. Với mỗi hiệu `d`: `cur += d`, cập nhật `lo`, `hi`.
+3. Nếu `hi - lo > upper - lower` thì trả về 0 ngay (chiều cao chỉ có thể tăng).
+4. Trả về `(upper - lower) - (hi - lo) + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi dữ liệu chỉ xác định **hiệu**, đáp án thường "đúng tới một phép tịnh tiến": cố định một điểm bằng 0 rồi suy ra phần còn lại.
+- Chuyển bài toán đếm thành **hình học một chiều**: đặt đoạn dài L vào đoạn dài M có `M - L + 1` cách.
+- Dừng sớm khi điều kiện đã chắc chắn thất bại giúp tránh tràn số trong ngôn ngữ dùng `int`.
+
+### Bài nâng cao gợi ý
+
+- [1413. Minimum Value to Get Positive Step by Step Sum](18-mang-cong-don-va-cay-fenwick.md#p1413): cùng ý tưởng theo dõi min của tổng tiền tố để chọn giá trị đầu.
+- [1732. Find the Highest Altitude](12-ma-tran-khoang-mo-phong.md#p1732): phiên bản dễ, chỉ cần max của tổng tiền tố.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): mảng hiệu và tổng tiền tố để kiểm tra giới hạn sức chứa.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2171"></a>2171. Removing Minimum Number of Magic Beans
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/removing-minimum-number-of-magic-beans/) · [Lời giải 4 ngôn ngữ](../../medium/2171-removing-minimum-number-of-magic-beans/)
+
+### Bài toán hỏi gì
+
+Có nhiều túi đậu. Ta chỉ được bớt đậu ra (không thêm vào) sao cho mọi túi còn đậu đều có số hạt bằng nhau. Tìm số hạt phải bớt ít nhất.
+
+### Cách nghĩ
+
+- **Đổi góc nhìn:** bớt ít nhất tương đương **giữ lại nhiều nhất**. Đáp án = tổng số hạt − số hạt giữ lại lớn nhất.
+- **Cố định mức chung `L`:** túi nào ít hơn `L` buộc phải đổ hết; túi nào có từ `L` trở lên thì bớt xuống còn đúng `L`. Số hạt giữ lại là `L × (số túi có ít nhất L hạt)`.
+- **Ứng viên của `L`:** chỉ cần thử `L` bằng đúng kích thước một túi nào đó. Nếu `L` nằm giữa hai kích thước, nâng `L` lên kích thước túi kế tiếp vẫn giữ nguyên tập túi được giữ mà lại giữ được nhiều hạt hơn.
+- **Ngây thơ:** với mỗi ứng viên, đếm số túi có ít nhất `L` hạt mất O(n), tổng O(n²).
+- **Sắp xếp giải quyết việc đếm:** sau khi sắp tăng dần, với `L = beans[i]` thì đúng `n - i` túi (từ `i` tới cuối) có ít nhất `L` hạt. Số hạt giữ lại là `beans[i] × (n - i)`, tính O(1).
+
+### Kiến thức cần có trước
+
+- Sắp xếp và ý nghĩa của chỉ số trong mảng đã sắp.
+- Mẫu "liệt kê ứng viên" (enumeration): đáp án tối ưu nằm trong một tập nhỏ giá trị.
+- Tránh tràn số: tổng và tích có thể tới khoảng 10^10, cần số 64-bit.
+
+### Ý tưởng và sơ đồ
+
+Sau khi sắp, mỗi vị trí `i` là một ứng viên:
+
+```mermaid
+flowchart TD
+    A["Sắp beans tăng dần, tính total"] --> B["Duyệt i từ 0 tới n-1"]
+    B --> C["Chọn L = beans[i]:<br/>các túi trước i đổ hết<br/>các túi từ i trở đi còn L hạt"]
+    C --> D["keep = max(keep, beans[i] × (n - i))"]
+    D --> B
+    B -- "xong" --> R(["total - keep"])
+```
+
+Ví dụ `beans = [4, 1, 6, 5]`, sắp thành `[1, 4, 5, 6]`, `total = 16`:
+
+```mermaid
+flowchart LR
+    I0["i=0, L=1<br/>giữ 1 × 4 = 4"] --> I1["i=1, L=4<br/>giữ 4 × 3 = 12"]
+    I1 --> I2["i=2, L=5<br/>giữ 5 × 2 = 10"]
+    I2 --> I3["i=3, L=6<br/>giữ 6 × 1 = 6"]
+    I3 --> R(["giữ tối đa 12, bớt 16 - 12 = 4"])
+```
+
+### Các bước giải
+
+1. Sắp xếp `beans` tăng dần, tính tổng `total`.
+2. Với mỗi `i`, tính `beans[i] × (n - i)` và giữ giá trị lớn nhất `keep`.
+3. Trả về `total - keep`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; phần còn lại O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp (hoặc O(1) nếu sắp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- **Tối thiểu bớt = tối đa giữ**: lật bài toán thường làm công thức gọn hơn.
+- Khi đáp án phụ thuộc vào một "ngưỡng", hãy chứng minh ngưỡng tối ưu thuộc **tập giá trị đầu vào**, rồi liệt kê.
+- Sau khi sắp xếp, "số phần tử ≥ a[i]" chính là `n - i`: mẹo này xuất hiện ở nhiều bài (ví dụ H-Index).
+- Dùng `long`/64-bit cho tổng và tích để tránh tràn.
+
+### Bài nâng cao gợi ý
+
+- [274. H-Index](01-mang-va-bang-bam.md#p0274): cũng sắp xếp rồi dùng `n - i` làm số phần tử đủ lớn.
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838): chỉ được tăng thay vì giảm, kết hợp sắp xếp với cửa sổ trượt.
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): đưa mọi phần tử về một giá trị chung, mức tối ưu là trung vị.
+- [1846. Maximum Element After Decreasing and Rearranging](05-toan-va-bit.md#p1846): sắp xếp rồi tham lam khi chỉ được giảm.
+
+### Bài liên quan (cùng tag)
+
+- [1589. Maximum Sum Obtained of Any Permutation](18-mang-cong-don-va-cay-fenwick.md#p1589) (Array, Greedy, Prefix Sum, Sorting)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Greedy, Prefix Sum, Sorting)
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p2178"></a>2178. Maximum Split of Positive Even Integers
+
+**Độ khó:** Trung bình · **Tag:** Math, Backtracking, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-split-of-positive-even-integers/) · [Lời giải 4 ngôn ngữ](../../medium/2178-maximum-split-of-positive-even-integers/)
+
+### Bài toán hỏi gì
+
+Viết một số nguyên dương thành tổng của các số chẵn dương **đôi một khác nhau**, sao cho số lượng số hạng nhiều nhất có thể. Trả về một cách viết như vậy, hoặc danh sách rỗng nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quay lui thử mọi tập số chẵn có tổng bằng `finalSum`. Với `finalSum` tới 10^10 thì hoàn toàn bất khả thi.
+- **Loại trừ trước:** tổng các số chẵn luôn chẵn, nên số lẻ trả về rỗng ngay.
+- **Câu hỏi then chốt:** *muốn nhiều số hạng nhất thì mỗi số hạng nên lớn hay nhỏ?* Càng nhỏ càng tốt. Với `m` số chẵn khác nhau, tổng nhỏ nhất có thể là `2 + 4 + ... + 2m = m(m + 1)`. Vậy `m` không thể vượt quá số lớn nhất thỏa `m(m + 1) <= finalSum`: đây là **chặn trên**.
+- **Đạt được chặn trên bằng tham lam:** lấy lần lượt 2, 4, 6, ... chừng nào phần còn lại vẫn ít nhất bằng số tiếp theo. Phần dư cuối cùng nhỏ hơn số tiếp theo lẽ ra được lấy, và vẫn chẵn. **Cộng dồn phần dư vào số hạng lớn nhất**: số đó chỉ lớn thêm, nên vẫn khác mọi số khác, và tổng khớp chính xác.
+- Bài thuộc dạng "chứng minh chặn trên rồi xây dựng cách đạt nó", rất hay gặp ở các bài tham lam có yếu tố toán.
+
+### Kiến thức cần có trước
+
+- Tổng cấp số cộng: `2 + 4 + ... + 2m = m(m + 1)`.
+- Lập luận tham lam bằng chặn trên.
+- Số nguyên 64 bit (C# dùng `long`) vì `finalSum` có thể tới 10^10.
+
+### Ý tưởng và sơ đồ
+
+Với `finalSum = 28`:
+
+```mermaid
+flowchart TD
+    S["còn 28"] --> A["lấy 2, còn 26"]
+    A --> B["lấy 4, còn 22"]
+    B --> C["lấy 6, còn 16"]
+    C --> D["lấy 8, còn 8"]
+    D --> Q{"8 >= 10?"}
+    Q -- "Không" --> F["cộng 8 vào số cuối:<br/>2, 4, 6, 16"]
+    F --> R(["4 số hạng, đúng bằng chặn trên<br/>vì 4 x 5 = 20 <= 28 < 30 = 5 x 6"])
+```
+
+Tại sao không đặt phần dư thành một số hạng riêng? Vì nó có thể trùng với số đã lấy (ở đây là 8). Cộng vào số lớn nhất luôn an toàn:
+
+```mermaid
+flowchart LR
+    P["Phần dư r nhỏ hơn số tiếp theo 2m + 2"] --> Q1["Số cuối 2m thành 2m + r"]
+    Q1 --> Q2["2m + r > 2m - 2 >= mọi số khác"]
+    Q2 --> Q3(["Vẫn khác nhau, vẫn chẵn, tổng đúng"])
+```
+
+### Các bước giải
+
+1. Nếu `finalSum` lẻ, trả về danh sách rỗng.
+2. Đặt `next = 2`. Khi `finalSum >= next`: thêm `next` vào danh sách, trừ `finalSum` đi `next`, tăng `next` thêm 2.
+3. Cộng phần còn lại của `finalSum` vào phần tử cuối và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(√finalSum): số số hạng là `m`, với `m(m + 1) <= finalSum`.
+- **Bộ nhớ:** O(√finalSum) cho danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Chặn trên rồi xây dựng:** chứng minh không thể làm tốt hơn một mức, rồi chỉ ra một cách đạt đúng mức đó.
+- Muốn **nhiều phần nhất**, hãy dùng các phần **nhỏ nhất**; phần dư được dồn vào phần lớn nhất để giữ tính khác nhau.
+- Kiểm tra tính chẵn lẻ trước là cách loại trường hợp vô nghiệm rẻ nhất.
+- Cẩn thận tràn số: `finalSum` tới 10^10 vượt `int` 32 bit.
+- Đề cho nhãn "Quay lui" nhưng quay lui là sai hướng với dữ liệu lớn; nhận diện cấu trúc toán học trước khi tìm kiếm.
+
+### Bài nâng cao gợi ý
+
+- [441. Arranging Coins](08-tim-kiem-nhi-phan.md#p0441): cùng câu hỏi "m lớn nhất sao cho 1 + 2 + ... + m không vượt n".
+- [216. Combination Sum III](09-quay-lui.md#p0216): chọn các số khác nhau có tổng cho trước, nhưng cỡ nhỏ nên dùng quay lui.
+- [39. Combination Sum](09-quay-lui.md#p0039): tổ hợp có tổng cho trước, phiên bản cho phép lặp lại, giải bằng quay lui.
+
+### Bài liên quan (cùng tag)
+
+- [89. Gray Code](05-toan-va-bit.md#p0089) (Backtracking, Math)
+- [282. Expression Add Operators](09-quay-lui.md#p0282) (Backtracking, Math)
+- [357. Count Numbers with Unique Digits](05-toan-va-bit.md#p0357) (Backtracking, Math)
+- [670. Maximum Swap](05-toan-va-bit.md#p0670) (Greedy, Math)
+- [679. 24 Game](05-toan-va-bit.md#p0679) (Backtracking, Math)
+- [738. Monotone Increasing Digits](05-toan-va-bit.md#p0738) (Greedy, Math)
+
+---
+
+## <a id="p2195"></a>2195. Append K Integers With Minimal Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/append-k-integers-with-minimal-sum/) · [Lời giải 4 ngôn ngữ](../../medium/2195-append-k-integers-with-minimal-sum/)
+
+### Bài toán hỏi gì
+
+Chọn `k` số nguyên dương **khác nhau**, không trùng với bất kỳ số nào trong `nums`, sao cho tổng của chúng nhỏ nhất; trả về tổng đó.
+
+### Cách nghĩ
+
+- **Tham lam hiển nhiên:** lấy `k` số nguyên dương nhỏ nhất còn trống. Khó khăn duy nhất là `k` có thể tới 10^8, nên không thể duyệt từng số một.
+- **Đếm theo khối:** giả sử ban đầu ta lấy cửa sổ `[1, top]` với `top = k`, tổng là `k(k+1)/2` (công thức cấp số cộng).
+- Bây giờ duyệt các giá trị **khác nhau** của `nums` theo thứ tự tăng. Nếu `x ≤ top`, `x` đang nằm trong cửa sổ nhưng không được dùng: bỏ `x` ra và kéo số kế tiếp ngoài cửa sổ, `top + 1`, vào thay. Tổng thay đổi `(top + 1) - x`, và `top` tăng 1.
+- Nếu `top + 1` cũng nằm trong `nums` thì sao? Khi đó nó chính là giá trị kế tiếp trong danh sách đã sắp, và lần lặp sau sẽ đổi nó ra bằng `top + 2`. Vì vậy khi vòng lặp dừng, cửa sổ chỉ còn chứa các số trống.
+- Ngay khi gặp `x > top`, mọi giá trị sau còn lớn hơn, nên dừng.
+- **Bẫy trùng lặp:** nếu không khử trùng, một giá trị lặp lại sẽ bị "đổi ra" hai lần và kết quả sai.
+
+### Kiến thức cần có trước
+
+- Tổng cấp số cộng `1 + 2 + ... + k = k(k+1)/2`.
+- Sắp xếp và khử trùng (tập hợp).
+- Ý tưởng "số dương nhỏ nhất bị thiếu" như [41. First Missing Positive](01-mang-va-bang-bam.md#p0041).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 4, 25, 10, 25]`, `k = 2`:
+
+```mermaid
+flowchart TD
+    S["Cửa sổ [1, 2], tổng = 3, top = 2"] --> A["x = 1 ≤ top<br/>bỏ 1, thêm 3: tổng = 3 - 1 + 3 = 5<br/>top = 3"]
+    A --> B["x = 4 > top = 3"]
+    B --> R(["Dừng: tổng = 5 (chọn 2 và 3)"])
+```
+
+Cửa sổ trượt khi gặp số bị chiếm:
+
+```mermaid
+flowchart LR
+    W["Cửa sổ [1, top]"] --> Q{"x ≤ top?"}
+    Q -- "Có" --> U["tổng += (top + 1) - x<br/>top += 1"]
+    U --> W
+    Q -- "Không" --> E(["Kết thúc"])
+```
+
+### Các bước giải
+
+1. `total = k(k+1)/2`, `top = k`.
+2. Với mỗi `x` khác nhau của `nums` theo thứ tự tăng: nếu `x > top` thì dừng; ngược lại `total += top + 1 - x`, `top += 1`.
+3. Trả về `total` (số nguyên 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp các giá trị khác nhau.
+- **Bộ nhớ:** O(n) cho tập giá trị.
+
+### Sau bài này bạn nên biết
+
+- Khi số lượng cần chọn rất lớn, hãy **đếm theo khối** bằng công thức thay vì lặp từng phần tử.
+- Mẫu "cửa sổ `[1, top]` trượt dần" xử lý gọn việc né các giá trị bị chiếm.
+- **Tràn số:** kết quả có thể tới khoảng 5 · 10^15, cần `long` trong C#. Trong JS, `k * (k + 1)` gần 10^16, vượt `2^53`; nên chia đôi thừa số chẵn trước khi nhân để giữ phép tính chính xác.
+- Luôn tự hỏi "có phần tử trùng không?" trước khi áp công thức đếm.
+
+### Bài nâng cao gợi ý
+
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): tìm số dương nhỏ nhất bị thiếu trong O(n) và O(1) bộ nhớ.
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268): dùng tổng cấp số cộng để tìm số bị thiếu.
+- [1539. Kth Missing Positive Number](08-tim-kiem-nhi-phan.md#p1539): tìm số dương bị thiếu thứ k, có thể bằng tìm kiếm nhị phân.
+- [330. Patching Array](#p0330): tham lam thêm số để phủ một khoảng, cùng tinh thần "kéo dài cửa sổ".
+
+### Bài liên quan (cùng tag)
+
+- [910. Smallest Range II](05-toan-va-bit.md#p0910) (Array, Greedy, Math, Sorting)
+- [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Greedy, Math, Sorting)
+- [1363. Largest Multiple of Three](05-toan-va-bit.md#p1363) (Array, Greedy, Math, Sorting)
+- [1561. Maximum Number of Coins You Can Get](#p1561) (Array, Greedy, Math, Sorting)
+- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Array, Greedy, Math, Sorting)
+- [1686. Stone Game VI](#p1686) (Array, Greedy, Math, Sorting)

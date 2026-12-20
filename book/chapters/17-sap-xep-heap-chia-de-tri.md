@@ -65,6 +65,10 @@ flowchart TD
 | 1942 | [The Number of the Smallest Unoccupied Chair](#p1942) | Trung bình | Event sweep with two min-heaps (free chairs, leaving times) |
 | 1962 | [Remove Stones to Minimize the Total](#p1962) | Trung bình | Greedy: always halve the largest pile (bucket counts as a max-heap) |
 | 2054 | [Two Best Non-Overlapping Events](#p2054) | Trung bình | Sort by start, suffix maximum and binary search |
+| 2102 | [Sequentially Ordinal Rank Tracker](#p2102) | Khó | Two heaps split at the query rank |
+| 2144 | [Minimum Cost of Buying Candies With Discount](#p2144) | Dễ | Sort descending, every third item is free |
+| 2163 | [Minimum Difference in Sums After Removal of Elements](#p2163) | Khó | Prefix min-sums and suffix max-sums with heaps |
+| 2191 | [Sort the Jumbled Numbers](#p2191) | Trung bình | Precompute mapped keys, then stable sort |
 
 ---
 
@@ -324,8 +328,8 @@ flowchart LR
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [493. Reverse Pairs](#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
+- [2179. Count Good Triplets in an Array](18-mang-cong-don-va-cay-fenwick.md#p2179) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
-- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 
 ---
 
@@ -820,9 +824,9 @@ flowchart LR
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2179. Count Good Triplets in an Array](18-mang-cong-don-va-cay-fenwick.md#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -2664,3 +2668,335 @@ Chú ý điều kiện là `start > end`, **không phải** `>=`: đầu mút đ
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
 - [1187. Make Array Strictly Increasing](10-quy-hoach-dong.md#p1187) (Array, Binary Search, Dynamic Programming, Sorting)
+
+---
+
+## <a id="p2102"></a>2102. Sequentially Ordinal Rank Tracker
+
+**Độ khó:** Khó · **Tag:** Design, Heap (Priority Queue), Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/) · [Lời giải 4 ngôn ngữ](../../hard/2102-sequentially-ordinal-rank-tracker/)
+
+### Bài toán hỏi gì
+
+Thiết kế một bộ theo dõi các địa điểm du lịch, mỗi địa điểm có tên và điểm số. Địa điểm được thêm dần dần; lần gọi truy vấn thứ `i` phải trả về địa điểm tốt thứ `i` trong số đã thêm, với "tốt hơn" nghĩa là điểm cao hơn, và nếu bằng điểm thì tên nhỏ hơn theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ danh sách đã sắp xếp, chèn mỗi địa điểm mới vào đúng chỗ (O(n) mỗi lần chèn với mảng), rồi đọc phần tử thứ `i`. Với tới 4·10^4 thao tác thì vẫn có thể chạy, nhưng chèn vào giữa mảng là chi phí tuyến tính, và ta muốn một cách tổng quát hơn.
+- **Quan sát then chốt:** hạng được hỏi **chỉ tăng đúng 1 sau mỗi lần truy vấn**. Đây là dấu hiệu của mẫu **"hai đống cắt tại một vị trí"**, giống bài tìm trung vị trong luồng dữ liệu: ta không cần sắp xếp toàn bộ, chỉ cần biết ranh giới giữa "nhóm `i` phần tử tốt nhất" và "phần còn lại".
+- Chia các địa điểm thành hai đống:
+  - `shown`: `i` địa điểm tốt nhất (`i` là số lần đã truy vấn), đỉnh đống là **phần tử tệ nhất** trong nhóm.
+  - `rest`: tất cả phần còn lại, đỉnh đống là **phần tử tốt nhất** trong nhóm.
+- Khi đó câu trả lời cho truy vấn thứ `i + 1` chính là đỉnh của `rest`.
+- **Thêm** một địa điểm: nó có thể chen vào nhóm tốt nhất. Đẩy vào `shown`, rồi lấy phần tử tệ nhất của `shown` chuyển sang `rest`. Kích thước `shown` vẫn là `i`, ranh giới vẫn đúng.
+- **Truy vấn:** lấy đỉnh `rest` chuyển sang `shown` (giờ có `i + 1` phần tử) và trả về tên của nó.
+- Cái khó còn lại là **thứ tự so sánh hai chiều**: điểm giảm dần nhưng tên tăng dần. Viết một hàm `better(x, y)` duy nhất rồi dùng nó (hoặc đảo ngược nó) cho cả hai đống để tránh nhầm lẫn.
+
+### Kiến thức cần có trước
+
+- Đống nhị phân (heap / priority queue) và cách tuỳ biến hàm so sánh.
+- Mẫu "phần tử lớn thứ k trong luồng" như [703. Kth Largest Element in a Stream](15-thiet-ke-cau-truc-du-lieu.md#p0703).
+- So sánh chuỗi theo thứ tự từ điển (C# nên dùng `string.CompareOrdinal`).
+
+### Ý tưởng và sơ đồ
+
+Hai đống luôn giữ bất biến: mọi phần tử của `shown` đều tốt hơn mọi phần tử của `rest`, và `shown` có đúng `i` phần tử.
+
+```mermaid
+flowchart LR
+    subgraph S["shown: i địa điểm tốt nhất"]
+        SW["đỉnh = tệ nhất trong nhóm"]
+    end
+    subgraph R["rest: phần còn lại"]
+        RB["đỉnh = tốt nhất trong nhóm"]
+    end
+    N["add(name, score)"] --> S
+    SW -- "đẩy kẻ thua sang" --> R
+    RB -- "get(): chuyển lên và trả về" --> S
+```
+
+Truy vết ngắn: thêm `bradford 2`, `branford 3`, rồi `get`.
+
+```mermaid
+flowchart TD
+    A["add bradford 2<br/>shown = {} → rest = {bradford}"] --> B["add branford 3<br/>shown = {} → rest = {branford, bradford}"]
+    B --> C["get: đỉnh rest = branford<br/>shown = {branford}"]
+    C --> D["add alps 2<br/>alps vào shown, kẻ tệ nhất là alps → rest"]
+    D --> E["get: đỉnh rest = alps (2, tên nhỏ hơn bradford)<br/>shown = {branford, alps}"]
+```
+
+### Các bước giải
+
+1. Định nghĩa `better(x, y)`: điểm của `x` lớn hơn, hoặc bằng điểm và tên `x` nhỏ hơn.
+2. `shown` là đống có đỉnh là phần tử **kém** nhất theo `better`; `rest` là đống có đỉnh là phần tử **tốt** nhất.
+3. `add(name, score)`: đẩy vào `shown`, lấy đỉnh `shown` ra, đẩy vào `rest`.
+4. `get()`: lấy đỉnh `rest`, đẩy vào `shown`, trả về tên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) mỗi thao tác, vì mỗi lần chỉ có hằng số thao tác trên đống.
+- **Bộ nhớ:** O(n) để lưu mọi địa điểm.
+
+### Sau bài này bạn nên biết
+
+- Khi vị trí cần hỏi **di chuyển đơn điệu từng bước**, hai đống đối đầu nhau (một đống "max", một đống "min") giữ được ranh giới với chi phí log.
+- Thao tác "đẩy vào rồi lấy ra" (`heappushpop`) là cách gọn để một phần tử mới tự tìm đúng phía của ranh giới.
+- Khi khoá so sánh có hai thành phần ngược chiều nhau (số giảm, chuỗi tăng), đừng cố "đổi dấu chuỗi"; hãy viết hàm so sánh riêng hoặc lớp bọc có `__lt__`.
+- Một cách khác là cây có thứ tự (SortedList) kèm con trỏ; hai đống đơn giản hơn và không cần thư viện ngoài.
+
+### Bài nâng cao gợi ý
+
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): mẫu hai đống kinh điển, ranh giới ở giữa thay vì ở vị trí tăng dần.
+- [703. Kth Largest Element in a Stream](15-thiet-ke-cau-truc-du-lieu.md#p0703): chỉ cần một đống vì `k` cố định.
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480): hai đống cộng thêm việc xoá phần tử khỏi cửa sổ, khó hơn hẳn.
+- [2353. Design a Food Rating System](https://leetcode.com/problems/design-a-food-rating-system/): cũng xếp hạng theo điểm rồi theo tên, có thêm cập nhật điểm.
+
+### Bài liên quan (cùng tag)
+
+- [1825. Finding MK Average](15-thiet-ke-cau-truc-du-lieu.md#p1825) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
+- [2034. Stock Price Fluctuation](15-thiet-ke-cau-truc-du-lieu.md#p2034) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295) (Data Stream, Design, Heap (Priority Queue))
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Ordered Set)
+- [703. Kth Largest Element in a Stream](15-thiet-ke-cau-truc-du-lieu.md#p0703) (Data Stream, Design, Heap (Priority Queue))
+- [855. Exam Room](15-thiet-ke-cau-truc-du-lieu.md#p0855) (Design, Heap (Priority Queue), Ordered Set)
+
+---
+
+## <a id="p2144"></a>2144. Minimum Cost of Buying Candies With Discount
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/) · [Lời giải 4 ngôn ngữ](../../easy/2144-minimum-cost-of-buying-candies-with-discount/)
+
+### Bài toán hỏi gì
+
+Cửa hàng kẹo khuyến mãi: cứ mua hai cái thì được tặng một cái, với điều kiện cái được tặng không đắt hơn cái rẻ hơn trong hai cái đã mua. Bạn muốn lấy hết số kẹo; tính số tiền ít nhất phải trả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chia kẹo thành nhóm "mua hai tặng một": số cách bùng nổ, không khả thi.
+- **Đặt câu hỏi đúng:** muốn trả ít nhất tức là muốn **tổng giá các cái được tặng lớn nhất**. Cái được tặng phải "đứng sau" hai cái ít nhất bằng nó về giá. Vậy cái kẹo đắt nhất không thể được tặng, cái đắt nhì cũng không; cái đắt thứ ba thì có thể.
+- **Tham lam:** sắp giá giảm dần, chia thành từng nhóm ba liên tiếp. Trong mỗi nhóm, hai cái đầu mua, cái thứ ba (rẻ nhất nhóm) được tặng. Lập luận trao đổi: bất kỳ cách nhóm nào khác đều tặng ra một cái không đắt hơn ở vị trí tương ứng.
+- Phần dư cuối (1 hoặc 2 cái) phải trả đủ.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và duyệt theo chỉ số.
+- Ý tưởng tham lam với lập luận trao đổi (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Với giá `[6, 5, 7, 9, 2, 2]`, sắp giảm dần thành `[9, 7, 6, 5, 2, 2]`:
+
+```mermaid
+flowchart LR
+    G1["Nhóm 1: 9, 7 mua<br/>6 tặng"] --> G2["Nhóm 2: 5, 2 mua<br/>2 tặng"]
+    G2 --> R(["Trả 9 + 7 + 5 + 2 = 23"])
+```
+
+Quy tắc chọn cho từng vị trí trong mảng đã sắp xếp:
+
+```mermaid
+flowchart TD
+    X["Phần tử ở chỉ số i<br/>(mảng giảm dần)"] --> Q{"i mod 3 == 2 ?"}
+    Q -- "Có" --> F["Miễn phí"]
+    Q -- "Không" --> P["Cộng vào tổng tiền"]
+```
+
+### Các bước giải
+
+1. Sắp xếp giá giảm dần.
+2. Duyệt với chỉ số `i`; cộng giá vào tổng nếu `i % 3 != 2`.
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi khuyến mãi phụ thuộc vào **thứ tự giá**, sắp xếp gần như luôn là bước đầu tiên.
+- Mẫu "chia nhóm cố định sau khi sắp xếp" và chọn phần tử ở vị trí nhất định trong nhóm.
+- Đừng quên phần dư không đủ một nhóm.
+
+### Bài nâng cao gợi ý
+
+- [1561. Maximum Number of Coins You Can Get](11-tham-lam.md#p1561): cũng nhóm ba sau khi sắp xếp, nhưng cách ghép nhóm khác.
+- [455. Assign Cookies](02-hai-con-tro.md#p0455): tham lam sau khi sắp xếp cả hai mảng.
+- [1029. Two City Scheduling](11-tham-lam.md#p1029): tham lam theo hiệu chi phí, lập luận trao đổi tinh tế hơn.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p2163"></a>2163. Minimum Difference in Sums After Removal of Elements
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-difference-in-sums-after-removal-of-elements/) · [Lời giải 4 ngôn ngữ](../../hard/2163-minimum-difference-in-sums-after-removal-of-elements/)
+
+### Bài toán hỏi gì
+
+Cho mảng gồm `3n` phần tử. Xoá đúng `n` phần tử bất kỳ; `2n` phần tử còn lại giữ nguyên thứ tự và được chia thành nửa đầu `n` phần tử và nửa sau `n` phần tử. Tìm giá trị nhỏ nhất của (tổng nửa đầu) trừ (tổng nửa sau).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn `n` phần tử để xoá: C(3n, n) cách, bùng nổ tổ hợp.
+- **Câu hỏi then chốt:** sau khi xoá, nửa đầu kết thúc ở đâu trong mảng gốc? Có một **đường ranh** `k` (với `n ≤ k ≤ 2n`) sao cho nửa đầu gồm `n` phần tử lấy từ `nums[0..k)` và nửa sau gồm `n` phần tử lấy từ `nums[k..)`. Đường ranh phải nằm trong `[n, 2n]` vì mỗi bên cần ít nhất `n` phần tử.
+- **Cố định ranh giới thì hai bên độc lập.** Muốn hiệu nhỏ nhất, bên trái chọn `n` phần tử **nhỏ nhất** của tiền tố, bên phải chọn `n` phần tử **lớn nhất** của hậu tố. Những phần tử không được chọn chính là `n` phần tử bị xoá.
+- **Vậy bài toán tách thành hai mảng:** `left[k]` = tổng nhỏ nhất của `n` phần tử trong `nums[0..k)`, `right[k]` = tổng lớn nhất của `n` phần tử trong `nums[k..)`. Đáp án = `min(left[k] - right[k])`.
+- **Tính `left` khi tiền tố lớn dần:** đây là mẫu "giữ `n` phần tử tốt nhất" bằng **heap**. Giữ `n` phần tử nhỏ nhất trong một max-heap; phần tử mới nhỏ hơn đỉnh heap thì thay đỉnh, cập nhật tổng. Mỗi bước O(log n). Tương tự với `right`, duyệt từ phải sang và dùng min-heap.
+- Đây là sự kết hợp **tiền tố/hậu tố + heap**, họ hàng của kỹ thuật chia mảng làm hai phía như [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123).
+
+### Kiến thức cần có trước
+
+- Heap (hàng đợi ưu tiên): min-heap, max-heap, thao tác đẩy và lấy đỉnh O(log n).
+- Mẫu "giữ k phần tử lớn nhất / nhỏ nhất" như [215. Kth Largest Element in an Array](#p0215).
+- Ý tưởng tính thông tin tiền tố và hậu tố rồi ghép tại mỗi điểm chia, như [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [7, 9, 5, 8, 1, 3]` (`n = 2`), ranh giới `k` từ 2 đến 4:
+
+```mermaid
+flowchart LR
+    K2["k = 2<br/>trái {7, 9}: 16<br/>phải lớn nhất {8, 5}: 13<br/>hiệu 3"] --> K3["k = 3<br/>trái {7, 5}: 12<br/>phải {8, 3}: 11<br/>hiệu 1"]
+    K3 --> K4["k = 4<br/>trái {7, 5}: 12<br/>phải {1, 3}: 4<br/>hiệu 8"]
+    K4 --> R(["min = 1"])
+```
+
+Cập nhật `left` bằng max-heap khi tiền tố dài thêm một phần tử:
+
+```mermaid
+flowchart TD
+    X["phần tử mới x = nums[k]"] --> Q{"x < đỉnh max-heap?"}
+    Q -- "Có" --> S["tổng += x - đỉnh<br/>thay đỉnh bằng x"]
+    Q -- "Không" --> K["giữ nguyên"]
+    S --> L["left[k + 1] = tổng"]
+    K --> L
+```
+
+Phía phải làm đối xứng: duyệt từ `2n - 1` về `n`, min-heap giữ `n` phần tử lớn nhất, phần tử mới lớn hơn đỉnh thì thay.
+
+### Các bước giải
+
+1. Đưa `nums[0..n)` vào max-heap, `left[n]` = tổng của chúng.
+2. Với `k` từ `n` đến `2n - 1`: nếu `nums[k]` nhỏ hơn đỉnh, thay đỉnh và cập nhật tổng; ghi `left[k + 1]`.
+3. Đưa `nums[2n..3n)` vào min-heap, `right[2n]` = tổng của chúng.
+4. Với `k` từ `2n - 1` về `n`: nếu `nums[k]` lớn hơn đỉnh, thay đỉnh và cập nhật tổng; ghi `right[k]`.
+5. Trả về `min(left[k] - right[k])` với `k` trong `[n, 2n]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi phần tử vào heap tối đa một lần ở mỗi lượt.
+- **Bộ nhớ:** O(n) cho hai heap và hai mảng `left`, `right`.
+
+### Sau bài này bạn nên biết
+
+- Bài "xoá k phần tử rồi chia đôi" thường quy về **chọn ranh giới**: cố định ranh giới thì hai bên độc lập.
+- **Heap giữ k phần tử tốt nhất** trên một tiền tố lớn dần cho tổng tốt nhất ở mọi tiền tố trong O(n log k).
+- Muốn giữ phần tử **nhỏ nhất** thì dùng **max-heap** (để biết phần tử tệ nhất mà loại), và ngược lại; đây là chỗ hay nhầm.
+- Tổng có thể tới cỡ 10^10, vượt `int` 32 bit: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): hai heap đối xứng giữ hai nửa của dữ liệu.
+- [2542. Maximum Subsequence Score](https://leetcode.com/problems/maximum-subsequence-score/): duyệt theo một thứ tự và dùng heap giữ k phần tử có tổng lớn nhất.
+- [1383. Maximum Performance of a Team](11-tham-lam.md#p1383): cùng mẫu "sắp xếp + heap giữ k phần tử tốt nhất".
+- [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123): chia mảng tại mỗi điểm và ghép kết quả tối ưu của tiền tố với hậu tố.
+
+### Bài liên quan (cùng tag)
+
+- [871. Minimum Number of Refueling Stops](11-tham-lam.md#p0871) (Array, Dynamic Programming, Heap (Priority Queue))
+- [1388. Pizza With 3n Slices](10-quy-hoach-dong.md#p1388) (Array, Dynamic Programming, Heap (Priority Queue))
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Dynamic Programming, Heap (Priority Queue))
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Heap (Priority Queue))
+- [1696. Jump Game VI](07-ngan-xep.md#p1696) (Array, Dynamic Programming, Heap (Priority Queue))
+- [2054. Two Best Non-Overlapping Events](#p2054) (Array, Dynamic Programming, Heap (Priority Queue))
+
+---
+
+## <a id="p2191"></a>2191. Sort the Jumbled Numbers
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-jumbled-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/2191-sort-the-jumbled-numbers/)
+
+### Bài toán hỏi gì
+
+Có một bảng ánh xạ mỗi chữ số thập phân sang một chữ số khác. Sắp xếp các số theo giá trị chúng nhận được sau khi thay từng chữ số qua bảng; các số có giá trị ánh xạ bằng nhau giữ nguyên thứ tự ban đầu. Kết quả trả về là các số gốc, không phải số đã ánh xạ.
+
+### Cách nghĩ
+
+- Đây là dạng **sắp xếp theo khoá dẫn xuất**: thứ tự không do giá trị gốc quyết định mà do một hàm `f(x)`.
+- **Ngây thơ:** tính `f(x)` bên trong hàm so sánh. Mỗi phần tử bị so sánh O(log n) lần, nên phép biến đổi chữ số bị lặp lại nhiều lần một cách vô ích.
+- **Tốt hơn:** tính khoá **một lần** cho mỗi phần tử, lưu lại, rồi sắp xếp chỉ số theo khoá (mẫu "decorate-sort-undecorate").
+- Yêu cầu "bằng nhau thì giữ thứ tự cũ" chính là định nghĩa của **sắp xếp ổn định**. `sorted` của Python, `Array.prototype.sort` của JS (từ ES2019) và `OrderBy` của LINQ đều ổn định, nên không cần thêm chỉ số làm khoá phụ.
+- Cách tính khoá: dựng lại số từ hàng đơn vị lên, `value += mapping[d] * place`. Các chữ số 0 ở đầu kết quả tự biến mất vì chúng nhân với số 0.
+- Trường hợp dễ quên: số `0` có một chữ số, khoá của nó là `mapping[0]`, nhưng vòng `while x > 0` sẽ không chạy, nên phải xử lý riêng.
+
+### Kiến thức cần có trước
+
+- Tách chữ số bằng `x % 10` và `x / 10`.
+- Sắp xếp với hàm khoá hoặc hàm so sánh; khái niệm sắp xếp ổn định.
+- Bài [179. Largest Number](11-tham-lam.md#p0179) cũng là sắp xếp theo một tiêu chí do ta tự định nghĩa.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `mapping = [8, 9, 4, 0, 2, 1, 3, 5, 7, 6]`, `nums = [991, 338, 38]`:
+
+```mermaid
+flowchart LR
+    A["991 → 6 6 9 → 669"] --> S["Sắp xếp ổn định theo khoá"]
+    B["338 → 0 0 7 → 7"] --> S
+    C["38 → 0 7 → 7"] --> S
+    S --> R(["338, 38, 991<br/>(338 và 38 cùng khoá 7, giữ thứ tự cũ)"])
+```
+
+Tính khoá cho một số:
+
+```mermaid
+flowchart TD
+    X["x"] --> Z{"x == 0?"}
+    Z -- "Có" --> M0(["khoá = mapping[0]"])
+    Z -- "Không" --> L["value = 0, place = 1"]
+    L --> D["d = x % 10<br/>value += mapping[d] * place<br/>place *= 10, x = x / 10"]
+    D --> Q{"x > 0?"}
+    Q -- "Có" --> D
+    Q -- "Không" --> K(["khoá = value"])
+```
+
+### Các bước giải
+
+1. Tính mảng `keys` với `keys[i] = f(nums[i])`.
+2. Sắp xếp ổn định các chỉ số `0..n-1` theo `keys[i]`.
+3. Trả về `nums` theo thứ tự chỉ số vừa sắp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + n · d), với d ≤ 10 là số chữ số.
+- **Bộ nhớ:** O(n) cho mảng khoá và mảng chỉ số.
+
+### Sau bài này bạn nên biết
+
+- **Tính khoá trước, sắp sau** khi khoá đắt: tránh lặp lại công việc trong hàm so sánh.
+- Biết ngôn ngữ của mình có sắp xếp ổn định hay không; nếu không, thêm chỉ số làm khoá phụ.
+- Số `0` là trường hợp biên kinh điển của mọi vòng lặp tách chữ số.
+- Trong C#, dùng `long` cho khoá là thói quen an toàn dù ở đây giá trị vẫn vừa `int`.
+
+### Bài nâng cao gợi ý
+
+- [179. Largest Number](11-tham-lam.md#p0179): sắp xếp bằng một phép so sánh tự định nghĩa trên chuỗi số.
+- [1356. Sort Integers by The Number of 1 Bits](05-toan-va-bit.md#p1356): sắp xếp theo khoá dẫn xuất (số bit 1), hoà thì theo giá trị.
+- [791. Custom Sort String](01-mang-va-bang-bam.md#p0791): thứ tự do một bảng cho trước quyết định.
+- [1122. Relative Sort Array](#p1122): kết hợp thứ tự tuỳ chỉnh với thứ tự tự nhiên.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
