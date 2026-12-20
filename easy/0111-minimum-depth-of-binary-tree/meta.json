@@ -1,0 +1,8 @@
+{
+  "id": 111,
+  "title": "Minimum Depth of Binary Tree",
+  "slug": "minimum-depth-of-binary-tree",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Level-order BFS that stops at the first leaf"
+}

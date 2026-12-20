@@ -1,0 +1,8 @@
+{
+  "id": 115,
+  "title": "Distinct Subsequences",
+  "slug": "distinct-subsequences",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Prefix-count DP on a 1D array, updated right to left"
+}
