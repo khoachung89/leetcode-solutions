@@ -1,0 +1,8 @@
+{
+  "id": 2120,
+  "title": "Execution of All Suffix Instructions Staying in a Grid",
+  "slug": "execution-of-all-suffix-instructions-staying-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["String", "Simulation"],
+  "technique": "Simulate every suffix"
+}

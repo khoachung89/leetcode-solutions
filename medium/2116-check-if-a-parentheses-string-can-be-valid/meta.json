@@ -1,0 +1,8 @@
+{
+  "id": 2116,
+  "title": "Check if a Parentheses String Can Be Valid",
+  "slug": "check-if-a-parentheses-string-can-be-valid",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Greedy", "Bracket Sequences"],
+  "technique": "Two greedy balance scans (left and right)"
+}

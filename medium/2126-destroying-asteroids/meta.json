@@ -1,0 +1,8 @@
+{
+  "id": 2126,
+  "title": "Destroying Asteroids",
+  "slug": "destroying-asteroids",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort and absorb the smallest first (greedy)"
+}

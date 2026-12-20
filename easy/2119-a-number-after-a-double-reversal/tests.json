@@ -1,0 +1,13 @@
+{
+  "function": "isSameAfterReversals",
+  "cases": [
+    {"input": [526], "output": true},
+    {"input": [1800], "output": false},
+    {"input": [0], "output": true},
+    {"input": [10], "output": false},
+    {"input": [7], "output": true},
+    {"input": [1000000], "output": false},
+    {"input": [999999], "output": true},
+    {"input": [101], "output": true}
+  ]
+}
