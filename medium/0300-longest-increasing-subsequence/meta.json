@@ -1,0 +1,8 @@
+{
+  "id": 300,
+  "title": "Longest Increasing Subsequence",
+  "slug": "longest-increasing-subsequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Longest Increasing Subsequence"],
+  "technique": "Patience sorting: smallest tails plus binary search"
+}

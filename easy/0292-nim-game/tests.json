@@ -1,0 +1,13 @@
+{
+  "function": "canWinNim",
+  "cases": [
+    {"input": [4], "output": false},
+    {"input": [1], "output": true},
+    {"input": [2], "output": true},
+    {"input": [3], "output": true},
+    {"input": [5], "output": true},
+    {"input": [8], "output": false},
+    {"input": [2147483647], "output": true},
+    {"input": [2147483644], "output": false}
+  ]
+}

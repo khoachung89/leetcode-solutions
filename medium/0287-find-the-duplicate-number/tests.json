@@ -1,0 +1,14 @@
+{
+  "function": "findDuplicate",
+  "cases": [
+    {"input": [[1, 3, 4, 2, 2]], "output": 2},
+    {"input": [[3, 1, 3, 4, 2]], "output": 3},
+    {"input": [[3, 3, 3, 3, 3]], "output": 3},
+    {"input": [[1, 1]], "output": 1},
+    {"input": [[2, 2, 2]], "output": 2},
+    {"input": [[1, 4, 4, 2, 4]], "output": 4},
+    {"input": [[2, 5, 9, 6, 9, 3, 8, 9, 7, 1]], "output": 9},
+    {"input": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 9]], "output": 9},
+    {"input": [[1, 1, 2, 3, 4]], "output": 1}
+  ]
+}
