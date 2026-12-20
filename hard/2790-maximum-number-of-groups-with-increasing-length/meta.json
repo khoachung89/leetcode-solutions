@@ -1,0 +1,8 @@
+{
+  "id": 2790,
+  "title": "Maximum Number of Groups With Increasing Length",
+  "slug": "maximum-number-of-groups-with-increasing-length",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Binary Search", "Greedy", "Sorting"],
+  "technique": "Sort and compare prefix sums with triangular numbers"
+}

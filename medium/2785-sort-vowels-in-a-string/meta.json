@@ -1,0 +1,8 @@
+{
+  "id": 2785,
+  "title": "Sort Vowels in a String",
+  "slug": "sort-vowels-in-a-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Sorting"],
+  "technique": "Extract, sort and write back into the vowel slots"
+}

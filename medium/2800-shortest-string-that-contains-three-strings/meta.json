@@ -1,0 +1,8 @@
+{
+  "id": 2800,
+  "title": "Shortest String That Contains Three Strings",
+  "slug": "shortest-string-that-contains-three-strings",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy", "Enumeration"],
+  "technique": "Try all 6 orders, merging with maximum overlap"
+}

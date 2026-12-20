@@ -1,0 +1,14 @@
+{
+  "function": "minimumString",
+  "cases": [
+    {"input": ["abc", "bca", "aaa"], "output": "aaabca"},
+    {"input": ["ab", "ba", "aba"], "output": "aba"},
+    {"input": ["a", "a", "a"], "output": "a"},
+    {"input": ["abc", "b", "c"], "output": "abc"},
+    {"input": ["x", "y", "z"], "output": "xyz"},
+    {"input": ["ca", "a", "b"], "output": "bca"},
+    {"input": ["ab", "bc", "ca"], "output": "abca"},
+    {"input": ["aab", "ba", "bba"], "output": "aabba"},
+    {"input": ["cab", "abc", "bca"], "output": "abcab"}
+  ]
+}

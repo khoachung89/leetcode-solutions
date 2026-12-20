@@ -1,0 +1,8 @@
+{
+  "id": 2788,
+  "title": "Split Strings by Separator",
+  "slug": "split-strings-by-separator",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Split each string and drop empty pieces"
+}

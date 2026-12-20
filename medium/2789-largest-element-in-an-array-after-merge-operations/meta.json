@@ -1,0 +1,8 @@
+{
+  "id": 2789,
+  "title": "Largest Element in an Array after Merge Operations",
+  "slug": "largest-element-in-an-array-after-merge-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy right-to-left accumulation"
+}
