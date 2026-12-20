@@ -1,0 +1,13 @@
+{
+  "function": "removeOccurrences",
+  "cases": [
+    {"input": ["daabcbaabcbc", "abc"], "output": "dab"},
+    {"input": ["axxxxyyyyb", "xy"], "output": "ab"},
+    {"input": ["abc", "abc"], "output": ""},
+    {"input": ["aaaa", "aa"], "output": ""},
+    {"input": ["aaa", "aa"], "output": "a"},
+    {"input": ["hello", "xyz"], "output": "hello"},
+    {"input": ["a", "a"], "output": ""},
+    {"input": ["ababab", "ba"], "output": "ab"}
+  ]
+}

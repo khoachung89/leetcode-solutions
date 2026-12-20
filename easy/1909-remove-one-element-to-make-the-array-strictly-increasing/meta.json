@@ -1,0 +1,8 @@
+{
+  "id": 1909,
+  "title": "Remove One Element to Make the Array Strictly Increasing",
+  "slug": "remove-one-element-to-make-the-array-strictly-increasing",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "One pass, decide which side of the first drop to remove"
+}

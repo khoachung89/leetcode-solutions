@@ -1,0 +1,8 @@
+{
+  "id": 1912,
+  "title": "Design Movie Rental System",
+  "slug": "design-movie-rental-system",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Design", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Min-heaps with lazy deletion"
+}

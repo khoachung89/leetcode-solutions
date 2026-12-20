@@ -1,0 +1,8 @@
+{
+  "id": 1906,
+  "title": "Minimum Absolute Difference Queries",
+  "slug": "minimum-absolute-difference-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Prefix counts per value over a small value range"
+}
