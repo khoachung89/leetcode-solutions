@@ -1,0 +1,8 @@
+{
+  "id": 940,
+  "title": "Distinct Subsequences II",
+  "slug": "distinct-subsequences-ii",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "DP counting distinct subsequences by last letter"
+}

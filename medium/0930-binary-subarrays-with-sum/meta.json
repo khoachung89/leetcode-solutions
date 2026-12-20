@@ -1,0 +1,8 @@
+{
+  "id": 930,
+  "title": "Binary Subarrays With Sum",
+  "slug": "binary-subarrays-with-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Prefix Sum"],
+  "technique": "Prefix sums with a count of earlier prefixes"
+}

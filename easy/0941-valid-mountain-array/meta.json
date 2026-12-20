@@ -1,0 +1,8 @@
+{
+  "id": 941,
+  "title": "Valid Mountain Array",
+  "slug": "valid-mountain-array",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Walk up, then walk down"
+}

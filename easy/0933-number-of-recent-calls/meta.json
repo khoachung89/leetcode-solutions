@@ -1,0 +1,8 @@
+{
+  "id": 933,
+  "title": "Number of Recent Calls",
+  "slug": "number-of-recent-calls",
+  "difficulty": "Easy",
+  "tags": ["Design", "Queue", "Data Stream"],
+  "technique": "Queue as a sliding time window"
+}

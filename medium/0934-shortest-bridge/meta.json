@@ -1,0 +1,8 @@
+{
+  "id": 934,
+  "title": "Shortest Bridge",
+  "slug": "shortest-bridge",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Matrix"],
+  "technique": "DFS to mark one island, then multi-source BFS"
+}
