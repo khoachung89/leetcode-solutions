@@ -1,0 +1,8 @@
+{
+  "id": 793,
+  "title": "Preimage Size of Factorial Zeroes Function",
+  "slug": "preimage-size-of-factorial-zeroes-function",
+  "difficulty": "Hard",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Binary search on a monotone function (lower bounds of k and k + 1)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 798,
+  "title": "Smallest Rotation with Highest Score",
+  "slug": "smallest-rotation-with-highest-score",
+  "difficulty": "Hard",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Difference array over rotations (each element scores on a cyclic range of k)"
+}

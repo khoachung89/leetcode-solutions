@@ -1,0 +1,13 @@
+{
+  "function": "preimageSizeFZF",
+  "cases": [
+    {"input": [0], "output": 5},
+    {"input": [5], "output": 0},
+    {"input": [3], "output": 5},
+    {"input": [1], "output": 5},
+    {"input": [6], "output": 5},
+    {"input": [30], "output": 0},
+    {"input": [1000000000], "output": 5},
+    {"input": [79], "output": 0}
+  ]
+}

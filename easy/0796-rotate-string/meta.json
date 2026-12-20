@@ -1,0 +1,8 @@
+{
+  "id": 796,
+  "title": "Rotate String",
+  "slug": "rotate-string",
+  "difficulty": "Easy",
+  "tags": ["String", "String Matching"],
+  "technique": "Search goal inside s + s"
+}

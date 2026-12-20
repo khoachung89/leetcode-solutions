@@ -1,0 +1,8 @@
+{
+  "id": 792,
+  "title": "Number of Matching Subsequences",
+  "slug": "number-of-matching-subsequences",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Binary Search", "Dynamic Programming", "Trie", "Sorting"],
+  "technique": "One scan of s with words waiting in buckets by their next letter"
+}

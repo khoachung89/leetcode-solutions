@@ -1,0 +1,8 @@
+{
+  "id": 790,
+  "title": "Domino and Tromino Tiling",
+  "slug": "domino-and-tromino-tiling",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming"],
+  "technique": "Linear DP with the recurrence f(n) = 2 f(n-1) + f(n-3)"
+}

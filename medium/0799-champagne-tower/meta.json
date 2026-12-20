@@ -1,0 +1,8 @@
+{
+  "id": 799,
+  "title": "Champagne Tower",
+  "slug": "champagne-tower",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming"],
+  "technique": "Row-by-row simulation of the overflow (Pascal-triangle DP)"
+}

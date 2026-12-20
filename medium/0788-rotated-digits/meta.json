@@ -1,0 +1,8 @@
+{
+  "id": 788,
+  "title": "Rotated Digits",
+  "slug": "rotated-digits",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "DP on numbers: classify x from x / 10 and its last digit"
+}

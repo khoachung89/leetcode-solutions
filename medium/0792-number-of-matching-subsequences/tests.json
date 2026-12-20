@@ -1,0 +1,11 @@
+{
+  "function": "numMatchingSubseq",
+  "cases": [
+    {"input": ["abcde", ["a", "bb", "acd", "ace"]], "output": 3},
+    {"input": ["dsahjpjauf", ["ahjpjau", "ja", "ahbwzgqnuk", "tnmlanowax"]], "output": 2},
+    {"input": ["a", ["a", "b", "aa"]], "output": 1},
+    {"input": ["aaa", ["a", "a", "aa", "aaa", "aaaa"]], "output": 4},
+    {"input": ["abc", ["abc", "cba", "ac", "c"]], "output": 3},
+    {"input": ["xyz", ["zyx", "q"]], "output": 0}
+  ]
+}

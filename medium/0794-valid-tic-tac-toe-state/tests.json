@@ -1,0 +1,15 @@
+{
+  "function": "validTicTacToe",
+  "cases": [
+    {"input": [["O  ", "   ", "   "]], "output": false},
+    {"input": [["XOX", " X ", "   "]], "output": false},
+    {"input": [["XOX", "O O", "XOX"]], "output": true},
+    {"input": [["   ", "   ", "   "]], "output": true},
+    {"input": [["XXX", "   ", "OOO"]], "output": false},
+    {"input": [["XXX", "OO ", "   "]], "output": true},
+    {"input": [["XXX", "OOO", "X  "]], "output": false},
+    {"input": [["OOO", "XX ", "X  "]], "output": true},
+    {"input": [["XOX", "OXO", "XOX"]], "output": true},
+    {"input": [["XXO", "XOX", "OXO"]], "output": false}
+  ]
+}

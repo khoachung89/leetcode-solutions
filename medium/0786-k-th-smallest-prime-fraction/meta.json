@@ -1,0 +1,8 @@
+{
+  "id": 786,
+  "title": "K-th Smallest Prime Fraction",
+  "slug": "k-th-smallest-prime-fraction",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Binary search on the fraction value with a two-pointer count"
+}
