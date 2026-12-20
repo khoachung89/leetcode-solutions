@@ -1,0 +1,8 @@
+{
+  "id": 1752,
+  "title": "Check if Array Is Sorted and Rotated",
+  "slug": "check-if-array-is-sorted-and-rotated",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Count descents around the circle"
+}

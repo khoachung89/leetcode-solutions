@@ -1,0 +1,8 @@
+{
+  "id": 1758,
+  "title": "Minimum Changes To Make Alternating Binary String",
+  "slug": "minimum-changes-to-make-alternating-binary-string",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Count mismatches against one alternating pattern"
+}

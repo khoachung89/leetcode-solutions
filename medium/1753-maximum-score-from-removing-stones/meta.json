@@ -1,0 +1,8 @@
+{
+  "id": 1753,
+  "title": "Maximum Score From Removing Stones",
+  "slug": "maximum-score-from-removing-stones",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy math: largest pile versus the other two"
+}
