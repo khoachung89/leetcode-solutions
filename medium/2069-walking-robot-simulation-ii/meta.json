@@ -1,0 +1,8 @@
+{
+  "id": 2069,
+  "title": "Walking Robot Simulation II",
+  "slug": "walking-robot-simulation-ii",
+  "difficulty": "Medium",
+  "tags": ["Design", "Simulation"],
+  "technique": "Track the position as an offset along the perimeter, modulo its length"
+}

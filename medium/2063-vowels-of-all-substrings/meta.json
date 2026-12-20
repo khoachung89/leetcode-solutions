@@ -1,0 +1,8 @@
+{
+  "id": 2063,
+  "title": "Vowels of All Substrings",
+  "slug": "vowels-of-all-substrings",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Dynamic Programming", "Combinatorics"],
+  "technique": "Contribution counting: each vowel appears in (i + 1) * (n - i) substrings"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "checkAlmostEquivalent",
+  "cases": [
+    {"input": ["aaaa", "bccb"], "output": false},
+    {"input": ["abcdeef", "abaaacc"], "output": true},
+    {"input": ["cccddabba", "babababab"], "output": true},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["aaa", "bbb"], "output": true},
+    {"input": ["zzzz", "yyyy"], "output": false},
+    {"input": ["abcabcabcz", "zzzzabcabc"], "output": true}
+  ]
+}

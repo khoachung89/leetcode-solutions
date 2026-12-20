@@ -1,0 +1,8 @@
+{
+  "id": 2064,
+  "title": "Minimized Maximum of Products Distributed to Any Store",
+  "slug": "minimized-maximum-of-products-distributed-to-any-store",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy"],
+  "technique": "Binary search on the answer with a ceiling-division count"
+}

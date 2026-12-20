@@ -1,0 +1,8 @@
+{
+  "id": 2073,
+  "title": "Time Needed to Buy Tickets",
+  "slug": "time-needed-to-buy-tickets",
+  "difficulty": "Easy",
+  "tags": ["Array", "Queue", "Simulation"],
+  "technique": "Count each person's purchases before person k finishes, in one pass"
+}

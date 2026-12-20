@@ -1,0 +1,8 @@
+{
+  "id": 2068,
+  "title": "Check Whether Two Strings are Almost Equivalent",
+  "slug": "check-whether-two-strings-are-almost-equivalent",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "One 26-slot array of count differences"
+}
