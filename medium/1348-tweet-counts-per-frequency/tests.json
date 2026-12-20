@@ -1,0 +1,30 @@
+{
+  "design": true,
+  "cases": [
+    {
+      "ops": ["TweetCounts", "recordTweet", "recordTweet", "recordTweet", "getTweetCountsPerFrequency", "getTweetCountsPerFrequency", "recordTweet", "getTweetCountsPerFrequency"],
+      "args": [[], ["tweet3", 0], ["tweet3", 60], ["tweet3", 10], ["minute", "tweet3", 0, 59], ["minute", "tweet3", 0, 60], ["tweet3", 120], ["hour", "tweet3", 0, 210]],
+      "output": [null, null, null, null, [2], [2, 1], null, [4]]
+    },
+    {
+      "ops": ["TweetCounts", "getTweetCountsPerFrequency", "recordTweet", "getTweetCountsPerFrequency"],
+      "args": [[], ["minute", "nobody", 0, 130], ["other", 5], ["minute", "nobody", 0, 130]],
+      "output": [null, [0, 0, 0], null, [0, 0, 0]]
+    },
+    {
+      "ops": ["TweetCounts", "recordTweet", "recordTweet", "recordTweet", "recordTweet", "getTweetCountsPerFrequency", "getTweetCountsPerFrequency"],
+      "args": [[], ["a", 100], ["a", 100], ["a", 30], ["a", 200], ["minute", "a", 40, 160], ["minute", "a", 100, 100]],
+      "output": [null, null, null, null, null, [0, 2, 0], [2]]
+    },
+    {
+      "ops": ["TweetCounts", "recordTweet", "recordTweet", "recordTweet", "getTweetCountsPerFrequency", "getTweetCountsPerFrequency"],
+      "args": [[], ["x", 0], ["x", 86399], ["x", 86400], ["day", "x", 0, 86400], ["hour", "x", 82800, 90000]],
+      "output": [null, null, null, null, [2, 1], [1, 1, 0]]
+    },
+    {
+      "ops": ["TweetCounts", "recordTweet", "recordTweet", "getTweetCountsPerFrequency", "getTweetCountsPerFrequency"],
+      "args": [[], ["p", 1000000000], ["p", 999999940], ["minute", "p", 999999900, 1000000000], ["hour", "p", 0, 7199]],
+      "output": [null, null, null, [1, 1], [0, 0]]
+    }
+  ]
+}

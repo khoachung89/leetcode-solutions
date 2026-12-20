@@ -1,0 +1,8 @@
+{
+  "id": 1346,
+  "title": "Check If N and Its Double Exist",
+  "slug": "check-if-n-and-its-double-exist",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Hash set of seen values, look up double and half"
+}
