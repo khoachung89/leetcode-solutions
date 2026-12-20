@@ -1,0 +1,8 @@
+{
+  "id": 2216,
+  "title": "Minimum Deletions to Make Array Beautiful",
+  "slug": "minimum-deletions-to-make-array-beautiful",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Greedy"],
+  "technique": "Greedy scan tracking the shifted index parity"
+}

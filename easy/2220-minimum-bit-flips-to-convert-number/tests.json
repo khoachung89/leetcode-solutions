@@ -1,0 +1,11 @@
+{
+  "function": "minBitFlips",
+  "cases": [
+    {"input": [10, 7], "output": 3},
+    {"input": [3, 4], "output": 3},
+    {"input": [0, 0], "output": 0},
+    {"input": [5, 5], "output": 0},
+    {"input": [0, 1000000000], "output": 13},
+    {"input": [1073741823, 0], "output": 30}
+  ]
+}
