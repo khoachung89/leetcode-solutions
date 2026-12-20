@@ -1,0 +1,12 @@
+{
+  "function": "getFolderNames",
+  "cases": [
+    {"input": [["pes", "fifa", "gta", "pes(2019)"]], "output": ["pes", "fifa", "gta", "pes(2019)"]},
+    {"input": [["gta", "gta(1)", "gta", "avalon"]], "output": ["gta", "gta(1)", "gta(2)", "avalon"]},
+    {"input": [["onepiece", "onepiece(1)", "onepiece(2)", "onepiece(3)", "onepiece"]], "output": ["onepiece", "onepiece(1)", "onepiece(2)", "onepiece(3)", "onepiece(4)"]},
+    {"input": [["a"]], "output": ["a"]},
+    {"input": [["kaido", "kaido(1)", "kaido", "kaido(1)"]], "output": ["kaido", "kaido(1)", "kaido(2)", "kaido(1)(1)"]},
+    {"input": [["x", "x", "x(1)", "x"]], "output": ["x", "x(1)", "x(1)(1)", "x(2)"]},
+    {"input": [["b(1)", "b", "b", "b"]], "output": ["b(1)", "b", "b(2)", "b(3)"]}
+  ]
+}

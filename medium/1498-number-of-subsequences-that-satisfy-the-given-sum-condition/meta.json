@@ -1,0 +1,8 @@
+{
+  "id": 1498,
+  "title": "Number of Subsequences That Satisfy the Given Sum Condition",
+  "slug": "number-of-subsequences-that-satisfy-the-given-sum-condition",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Sort, then two pointers counting 2^(right-left) subsets per minimum"
+}
