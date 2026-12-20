@@ -1,0 +1,8 @@
+{
+  "id": 289,
+  "title": "Game of Life",
+  "slug": "game-of-life",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "In-place simulation storing the next state in a second bit"
+}

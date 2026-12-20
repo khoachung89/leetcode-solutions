@@ -1,0 +1,8 @@
+{
+  "id": 290,
+  "title": "Word Pattern",
+  "slug": "word-pattern",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Two hash maps enforcing a one-to-one mapping"
+}

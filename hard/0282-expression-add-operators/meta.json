@@ -1,0 +1,8 @@
+{
+  "id": 282,
+  "title": "Expression Add Operators",
+  "slug": "expression-add-operators",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Backtracking"],
+  "technique": "Backtracking that tracks the running value and the last term"
+}

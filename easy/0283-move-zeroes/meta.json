@@ -1,0 +1,8 @@
+{
+  "id": 283,
+  "title": "Move Zeroes",
+  "slug": "move-zeroes",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers"],
+  "technique": "Read/write pointers, swapping non-zeros forward"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 292,
+  "title": "Nim Game",
+  "slug": "nim-game",
+  "difficulty": "Easy",
+  "tags": ["Math", "Brainteaser", "Minimax", "Game Theory", "Nim Game", "Impartial Game"],
+  "technique": "Game theory: losing positions are multiples of 4"
+}

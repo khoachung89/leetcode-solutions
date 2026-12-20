@@ -1,0 +1,8 @@
+{
+  "id": 299,
+  "title": "Bulls and Cows",
+  "slug": "bulls-and-cows",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "One pass with a signed digit balance"
+}
