@@ -1,0 +1,8 @@
+{
+  "id": 109,
+  "title": "Convert Sorted List to Binary Search Tree",
+  "slug": "convert-sorted-list-to-binary-search-tree",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Divide and Conquer", "Tree", "Binary Search Tree", "Binary Tree"],
+  "technique": "Inorder simulation: build the tree by position while walking the list once"
+}

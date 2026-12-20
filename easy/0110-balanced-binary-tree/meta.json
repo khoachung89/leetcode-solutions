@@ -1,0 +1,8 @@
+{
+  "id": 110,
+  "title": "Balanced Binary Tree",
+  "slug": "balanced-binary-tree",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Post-order DFS computing heights bottom-up, stopping at the first imbalance"
+}

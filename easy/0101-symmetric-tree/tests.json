@@ -1,0 +1,15 @@
+{
+  "function": "isSymmetric",
+  "types": {"args": ["TreeNode"]},
+  "cases": [
+    {"input": [[1, 2, 2, 3, 4, 4, 3]], "output": true},
+    {"input": [[1, 2, 2, null, 3, null, 3]], "output": false},
+    {"input": [[1]], "output": true},
+    {"input": [[]], "output": true},
+    {"input": [[1, 2]], "output": false},
+    {"input": [[1, 2, 2, 2, null, 2]], "output": false},
+    {"input": [[1, 2, 2, null, 3, 3, null]], "output": true},
+    {"input": [[1, 2, 3]], "output": false},
+    {"input": [[-100, -50, -50, 7, null, null, 7]], "output": true}
+  ]
+}

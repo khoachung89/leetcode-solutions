@@ -1,0 +1,14 @@
+{
+  "function": "sortedListToBST",
+  "types": {"args": ["ListNode"], "return": "TreeNode"},
+  "cases": [
+    {"input": [[]], "accept": [[], null]},
+    {"input": [[-10, -3, 0, 5, 9]], "accept": [[-3, -10, 5, null, null, 0, 9], [0, -10, 5, null, -3, null, 9], [0, -10, 9, null, -3, 5], [0, -3, 5, -10, null, null, 9], [0, -3, 9, -10, null, 5], [5, -3, 9, -10, 0]]},
+    {"input": [[1, 3]], "accept": [[1, null, 3], [3, 1]]},
+    {"input": [[5]], "accept": [[5]]},
+    {"input": [[-3, -2, -1, 0]], "accept": [[-2, -3, -1, null, null, null, 0], [-2, -3, 0, null, null, -1], [-1, -3, 0, null, -2], [-1, -2, 0, -3]]},
+    {"input": [[0, 1, 2, 3, 4, 5]], "accept": [[2, 0, 4, null, 1, 3, 5], [2, 1, 4, 0, null, 3, 5], [3, 1, 4, 0, 2, null, 5], [3, 1, 5, 0, 2, 4]]},
+    {"input": [[1, 2, 3, 4, 5, 6, 7]], "accept": [[3, 1, 5, null, 2, 4, 6, null, null, null, null, null, 7], [3, 1, 5, null, 2, 4, 7, null, null, null, null, 6], [3, 1, 6, null, 2, 4, 7, null, null, null, 5], [3, 1, 6, null, 2, 5, 7, null, null, 4], [3, 2, 5, 1, null, 4, 6, null, null, null, null, null, 7], [3, 2, 5, 1, null, 4, 7, null, null, null, null, 6], [3, 2, 6, 1, null, 4, 7, null, null, null, 5], [3, 2, 6, 1, null, 5, 7, null, null, 4], [4, 2, 6, 1, 3, 5, 7], [5, 2, 6, 1, 3, null, 7, null, null, null, 4], [5, 2, 7, 1, 3, 6, null, null, null, null, 4], [5, 2, 6, 1, 4, null, 7, null, null, 3], [5, 2, 7, 1, 4, 6, null, null, null, 3], [5, 3, 6, 1, 4, null, 7, null, 2], [5, 3, 7, 1, 4, 6, null, null, 2], [5, 3, 6, 2, 4, null, 7, 1], [5, 3, 7, 2, 4, 6, null, 1]]},
+    {"input": [[-10000, 10000]], "accept": [[-10000, null, 10000], [10000, -10000]]}
+  ]
+}
