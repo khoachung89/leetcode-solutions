@@ -1,0 +1,12 @@
+{
+  "function": "makeSmallestPalindrome",
+  "cases": [
+    {"input": ["egcfe"], "output": "efcfe"},
+    {"input": ["abcd"], "output": "abba"},
+    {"input": ["seven"], "output": "neven"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["za"], "output": "aa"},
+    {"input": ["racecar"], "output": "racecar"},
+    {"input": ["zyxwv"], "output": "vwxwv"}
+  ]
+}

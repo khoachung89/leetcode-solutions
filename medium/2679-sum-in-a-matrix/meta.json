@@ -1,0 +1,8 @@
+{
+  "id": 2679,
+  "title": "Sum in a Matrix",
+  "slug": "sum-in-a-matrix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)", "Matrix", "Simulation"],
+  "technique": "Sort each row, then take column maxima"
+}

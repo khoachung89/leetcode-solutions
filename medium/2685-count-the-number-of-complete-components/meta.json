@@ -1,0 +1,8 @@
+{
+  "id": 2685,
+  "title": "Count the Number of Complete Components",
+  "slug": "count-the-number-of-complete-components",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "Union-Find, compare edge count with v(v-1)/2"
+}

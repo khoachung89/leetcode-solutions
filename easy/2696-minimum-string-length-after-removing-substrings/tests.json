@@ -1,0 +1,12 @@
+{
+  "function": "minLength",
+  "cases": [
+    {"input": ["ABFCACDB"], "output": 2},
+    {"input": ["ACBBD"], "output": 5},
+    {"input": ["A"], "output": 1},
+    {"input": ["ACDB"], "output": 0},
+    {"input": ["ABAB"], "output": 0},
+    {"input": ["CABD"], "output": 0},
+    {"input": ["BA"], "output": 2}
+  ]
+}

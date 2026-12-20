@@ -1,0 +1,8 @@
+{
+  "id": 2706,
+  "title": "Buy Two Chocolates",
+  "slug": "buy-two-chocolates",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "One pass for the two smallest values"
+}

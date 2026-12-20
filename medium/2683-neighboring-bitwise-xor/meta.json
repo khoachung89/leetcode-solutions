@@ -1,0 +1,8 @@
+{
+  "id": 2683,
+  "title": "Neighboring Bitwise XOR",
+  "slug": "neighboring-bitwise-xor",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "XOR of all values must be zero"
+}
