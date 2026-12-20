@@ -1,0 +1,12 @@
+{
+  "function": "rotateString",
+  "cases": [
+    {"input": ["abcde", "cdeab"], "output": true},
+    {"input": ["abcde", "abced"], "output": false},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["ab", "abab"], "output": false},
+    {"input": ["aa", "a"], "output": false},
+    {"input": ["abcabc", "bcabca"], "output": true},
+    {"input": ["abc", "abc"], "output": true}
+  ]
+}

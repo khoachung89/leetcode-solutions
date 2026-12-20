@@ -1,0 +1,8 @@
+{
+  "id": 794,
+  "title": "Valid Tic-Tac-Toe State",
+  "slug": "valid-tic-tac-toe-state",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix"],
+  "technique": "Check move counts against who has a winning line"
+}

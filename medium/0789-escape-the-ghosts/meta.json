@@ -1,0 +1,8 @@
+{
+  "id": 789,
+  "title": "Escape The Ghosts",
+  "slug": "escape-the-ghosts",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Compare Manhattan distances to the target"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 795,
+  "title": "Number of Subarrays with Bounded Maximum",
+  "slug": "number-of-subarrays-with-bounded-maximum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers"],
+  "technique": "One pass tracking the last too-big and last in-range index"
+}

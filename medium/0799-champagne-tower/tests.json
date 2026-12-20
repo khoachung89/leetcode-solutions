@@ -1,0 +1,15 @@
+{
+  "function": "champagneTower",
+  "judge": {"mode": "float"},
+  "cases": [
+    {"input": [1, 1, 1], "output": 0.0},
+    {"input": [2, 1, 1], "output": 0.5},
+    {"input": [100000009, 33, 17], "output": 1.0},
+    {"input": [0, 0, 0], "output": 0.0},
+    {"input": [1, 0, 0], "output": 1.0},
+    {"input": [4, 2, 1], "output": 0.5},
+    {"input": [4, 2, 0], "output": 0.25},
+    {"input": [25, 6, 1], "output": 0.1875},
+    {"input": [1000000000, 99, 0], "output": 0.0}
+  ]
+}
