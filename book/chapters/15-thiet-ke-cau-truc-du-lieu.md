@@ -87,6 +87,8 @@ flowchart TD
 | 2043 | [Simple Bank System](#p2043) | Trung bình | Array of balances with validity checks before each change |
 | 2069 | [Walking Robot Simulation II](#p2069) | Trung bình | Track the position as an offset along the perimeter, modulo its length |
 | 2080 | [Range Frequency Queries](#p2080) | Trung bình | Index lists per value plus binary search |
+| 2241 | [Design an ATM Machine](#p2241) | Trung bình | Greedy from the largest note, commit only on success |
+| 2296 | [Design a Text Editor](#p2296) | Khó | Two stacks split at the cursor |
 
 ---
 
@@ -2584,7 +2586,7 @@ Tweet tại 30 và 200 nằm ngoài khoảng nên tìm kiếm nhị phân bỏ q
 - [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981) (Binary Search, Design, Hash Table, String)
 - [1170. Compare Strings by Frequency of the Smallest Character](08-tim-kiem-nhi-phan.md#p1170) (Binary Search, Hash Table, Sorting, String)
 - [1418. Display Table of Food Orders in a Restaurant](01-mang-va-bang-bam.md#p1418) (Hash Table, Ordered Set, Sorting, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Binary Search, Hash Table, Ordered Set, Sorting)
 
 ---
 
@@ -2913,16 +2915,16 @@ stateDiagram-v2
 
 - [146. LRU Cache](#p0146): thiết kế cấu trúc O(1) kết hợp bảng băm và danh sách liên kết đôi.
 - [707. Design Linked List](06-danh-sach-lien-ket.md#p0707): luyện cài đặt danh sách liên kết, cách giải thay thế cho bài này.
-- [2296. Design a Text Editor](https://leetcode.com/problems/design-a-text-editor/): con trỏ di chuyển nhiều bước trên một dãy, giải gọn bằng hai ngăn xếp.
+- [2296. Design a Text Editor](#p2296): con trỏ di chuyển nhiều bước trên một dãy, giải gọn bằng hai ngăn xếp.
 
 ### Bài liên quan (cùng tag)
 
 - [1670. Design Front Middle Back Queue](#p1670) (Array, Data Stream, Design, Doubly-Linked List, Linked List)
+- [2296. Design a Text Editor](#p2296) (Design, Doubly-Linked List, Linked List, Stack)
 - [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Linked List)
 - [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Linked List)
 - [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Linked List)
 - [622. Design Circular Queue](#p0622) (Array, Design, Linked List)
-- [641. Design Circular Deque](#p0641) (Array, Design, Linked List)
 
 ---
 
@@ -3258,8 +3260,8 @@ flowchart TD
 - [2013. Detect Squares](#p2013) (Counting, Design)
 - [2043. Simple Bank System](#p2043) (Design, Simulation)
 - [2069. Walking Robot Simulation II](#p2069) (Design, Simulation)
+- [2296. Design a Text Editor](#p2296) (Design, Simulation)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Simulation)
 
 ---
 
@@ -4412,10 +4414,10 @@ Ví dụ trên lưới `6 x 3`: đi 2, rồi 2 thì offset 4, vị trí `(4, 0)`
 
 - [1603. Design Parking System](#p1603) (Design, Simulation)
 - [2043. Simple Bank System](#p2043) (Design, Simulation)
+- [2296. Design a Text Editor](#p2296) (Design, Simulation)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Simulation)
-- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation)
 
 ---
 
@@ -4494,3 +4496,176 @@ flowchart LR
 - [1146. Snapshot Array](#p1146) (Array, Binary Search, Design, Hash Table)
 - [1157. Online Majority Element In Subarray](18-mang-cong-don-va-cay-fenwick.md#p1157) (Array, Binary Search, Design, Segment Tree)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+
+---
+
+## <a id="p2241"></a>2241. Design an ATM Machine
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-an-atm-machine/) · [Lời giải 4 ngôn ngữ](../../medium/2241-design-an-atm-machine/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `ATM` lưu năm loại tiền 20, 50, 100, 200, 500. `deposit` nạp thêm số tờ mỗi loại. `withdraw` phải rút đúng theo cách của chiếc máy này: luôn lấy nhiều tờ mệnh giá lớn nhất có thể rồi mới xuống mệnh giá nhỏ hơn. Nếu cách đó không ra đúng số tiền thì từ chối, trả về `[-1]` và không tờ nào rời máy; nếu được thì trả về số tờ đã dùng của từng loại.
+
+### Cách nghĩ
+
+- **Đọc kỹ đề trước khi tối ưu:** đây không phải bài "đổi tiền tối ưu" như Coin Change. Đề đã quy định sẵn thuật toán của máy: tham lam từ mệnh giá lớn. Nhiệm vụ chỉ là **mô phỏng đúng**.
+- **Không duyệt từng tờ:** số tờ có thể tới hàng tỷ. Với mỗi mệnh giá, số tờ lấy được tính thẳng bằng `min(số tờ đang có, số tiền còn lại / mệnh giá)`. Năm mệnh giá, năm phép tính.
+- **Điểm mấu chốt là tính nguyên tử (atomic):** một lần rút thất bại không được làm mất tờ nào. Nếu vừa tính vừa trừ kho, khi phát hiện thất bại ở cuối ta phải hoàn tác. Cách sạch hơn: **lập kế hoạch trước** vào mảng `take`, chỉ khi phần dư bằng 0 mới **trừ kho**. Cùng nguyên tắc "kiểm tra trước, thay đổi sau" như bài ngân hàng.
+- **Tham lam không phải lúc nào cũng tối ưu:** có một tờ 50 và ba tờ 20, rút 60 thì máy lấy tờ 50 trước, còn 10, thất bại, dù ba tờ 20 đủ trả. Nhưng đó chính là hành vi đề yêu cầu, nên ta không "sửa" nó.
+- **Tràn số:** nạp nhiều lần mỗi lần tới 10^9 tờ, tổng có thể vượt `int` 32 bit; C# dùng `long` cho kho.
+
+### Kiến thức cần có trước
+
+- Thuật toán tham lam với tiền tệ và giới hạn của nó.
+- Bài thiết kế lớp có trạng thái và giao dịch: [2043. Simple Bank System](#p2043).
+
+### Ý tưởng và sơ đồ
+
+Kho có `[0, 0, 1, 2, 1]` (một tờ 100, hai tờ 200, một tờ 500), rút 600:
+
+```mermaid
+flowchart TD
+    S["còn 600"] --> A["500: lấy min(1, 600/500)=1, còn 100"]
+    A --> B["200: lấy min(2, 100/200)=0, còn 100"]
+    B --> C["100: lấy min(1, 100/100)=1, còn 0"]
+    C --> D["50 và 20: lấy 0"]
+    D --> Q{"còn 0?"}
+    Q -- "Có" --> OK(["trừ kho, trả về [0, 0, 1, 0, 1]"])
+```
+
+Luồng tổng quát của `withdraw`, nhấn mạnh việc chỉ chạm vào kho ở nhánh thành công:
+
+```mermaid
+flowchart LR
+    W["withdraw(amount)"] --> P["lập kế hoạch take<br/>từ 500 xuống 20"]
+    P --> Q{"phần dư = 0?"}
+    Q -- "Không" --> F(["trả về [-1]<br/>kho giữ nguyên"])
+    Q -- "Có" --> U["count -= take"]
+    U --> R(["trả về take"])
+```
+
+### Các bước giải
+
+1. Giữ mảng `count[5]` số tờ mỗi loại theo thứ tự 20, 50, 100, 200, 500.
+2. `deposit`: cộng từng phần tử vào `count`.
+3. `withdraw(amount)`: duyệt mệnh giá từ lớn xuống nhỏ, `take[i] = min(count[i], amount / note[i])`, trừ `take[i] * note[i]` khỏi `amount`.
+4. Nếu `amount` khác 0, trả về `[-1]`. Ngược lại trừ `take` khỏi `count` và trả về `take`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) mỗi lần gọi: chỉ có năm mệnh giá.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Mô phỏng đúng đặc tả** quan trọng hơn tìm lời giải "tốt hơn": nếu đề quy định thuật toán, hãy làm theo nó.
+- **Lập kế hoạch rồi mới cam kết** là cách đơn giản nhất để có thao tác nguyên tử, không cần hoàn tác.
+- Dùng phép chia nguyên để lấy "nhiều nhất có thể" một lần, thay vì lặp từng tờ.
+- Tham lam đổi tiền chỉ tối ưu với một số hệ mệnh giá; với hệ bất kỳ cần quy hoạch động.
+- Để ý tràn số khi trạng thái được cộng dồn qua nhiều lần gọi.
+
+### Bài nâng cao gợi ý
+
+- [322. Coin Change](10-quy-hoach-dong.md#p0322): đổi tiền với số đồng ít nhất, nơi tham lam có thể sai và cần quy hoạch động.
+- [518. Coin Change II](10-quy-hoach-dong.md#p0518): đếm số cách đổi tiền, quy hoạch động cái túi không giới hạn.
+- [860. Lemonade Change](11-tham-lam.md#p0860): trả tiền thối bằng tham lam từ tờ lớn, cùng ý tưởng với máy ATM.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Greedy)
+- [134. Gas Station](11-tham-lam.md#p0134) (Array, Greedy)
+- [135. Candy](11-tham-lam.md#p0135) (Array, Greedy)
+
+---
+
+## <a id="p2296"></a>2296. Design a Text Editor
+
+**Độ khó:** Khó · **Tag:** Linked List, String, Stack, Design, Simulation, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-text-editor/) · [Lời giải 4 ngôn ngữ](../../hard/2296-design-a-text-editor/)
+
+### Bài toán hỏi gì
+
+Thiết kế một trình soạn thảo nhỏ có con trỏ: chèn văn bản tại con trỏ, xoá tối đa `k` ký tự bên trái con trỏ (trả về số ký tự đã xoá), và dời con trỏ sang trái hoặc phải tối đa `k` vị trí (trả về tối đa 10 ký tự nằm ngay bên trái con trỏ sau khi dời). Con trỏ không bao giờ ra ngoài văn bản.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ cả văn bản trong một xâu và một chỉ số con trỏ. Chèn hay xoá ở giữa xâu buộc phải dời toàn bộ phần phía sau, O(độ dài văn bản) mỗi thao tác. Với hàng chục nghìn thao tác trên văn bản dài, quá chậm.
+- **Quan sát:** **mọi** thao tác đều xảy ra **ngay tại con trỏ**: chèn ở đó, xoá ở đó, dời từng bước qua ký tự kề đó, và cái cần trả về cũng là các ký tự kề con trỏ. Phần văn bản ở xa con trỏ không bao giờ bị chạm tới.
+- Khi mọi hoạt động diễn ra ở "một điểm", hãy cắt cấu trúc tại điểm đó thành **hai ngăn xếp** có đỉnh quay vào con trỏ:
+  - `left`: các ký tự bên trái con trỏ, ký tự sát con trỏ ở đỉnh;
+  - `right`: các ký tự bên phải, ký tự sát con trỏ ở đỉnh.
+- Khi đó: gõ chữ = đẩy vào `left`; xoá lùi = lấy ra khỏi `left`; dời con trỏ một bước = lấy một ký tự từ ngăn này đẩy sang ngăn kia; 10 ký tự cần trả về = 10 phần tử trên đỉnh `left`. Không còn gì phải dời hàng loạt.
+- Cách khác là danh sách liên kết đôi với một nút "con trỏ" (đúng như nhãn Doubly-Linked List của bài), nhưng hai ngăn xếp đơn giản hơn và nhanh hơn trong thực tế.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: đẩy, lấy, xem đỉnh trong O(1).
+- Bài thiết kế lớp với nhiều phương thức, như [155. Min Stack](#p0155) hay [146. LRU Cache](#p0146).
+
+### Ý tưởng và sơ đồ
+
+Hình dung văn bản `leet|practice` (dấu `|` là con trỏ) được giữ như sau:
+
+```mermaid
+flowchart LR
+    L["left (đáy → đỉnh)<br/>l · e · e · t"] -- "đỉnh t sát con trỏ" --> C(["con trỏ"])
+    R["right (đỉnh → đáy)<br/>p · r · a · c · t · i · c · e"] -- "đỉnh p sát con trỏ" --> C
+```
+
+Dò ví dụ mẫu của đề, mỗi ô ghi văn bản sau thao tác và giá trị trả về:
+
+```mermaid
+flowchart TD
+    A["addText('leetcode')<br/>leetcode|"] --> B["deleteText(4) → 4<br/>leet|"]
+    B --> C["addText('practice')<br/>leetpractice|"]
+    C --> D["cursorRight(3) → 'etpractice'<br/>(bên phải rỗng, con trỏ đứng yên)"]
+    D --> E["cursorLeft(8) → 'leet'<br/>leet|practice"]
+    E --> F["deleteText(10) → 4<br/>|practice"]
+    F --> G["cursorLeft(2) → ''<br/>|practice"]
+    G --> H["cursorRight(6) → 'practi'<br/>practi|ce"]
+```
+
+Một bước dời con trỏ sang trái:
+
+```mermaid
+flowchart LR
+    S["left: ...t | right: p..."] --> M["Lấy 't' khỏi left<br/>đẩy 't' vào right"]
+    M --> T["left: ...e | right: tp..."]
+```
+
+### Các bước giải
+
+1. `addText(text)`: đẩy lần lượt từng ký tự của `text` vào `left`.
+2. `deleteText(k)`: `d = min(k, |left|)`; lấy `d` ký tự khỏi `left`; trả về `d`.
+3. `cursorLeft(k)`: chuyển `min(k, |left|)` ký tự, từng cái một, từ `left` sang `right`; trả về `min(10, |left|)` ký tự cuối của `left`.
+4. `cursorRight(k)`: đối xứng, chuyển từ `right` sang `left`; trả về như trên.
+
+### Độ phức tạp
+
+- **Thời gian:** `addText` O(|text|); `deleteText`, `cursorLeft`, `cursorRight` O(k), cộng thêm O(10) để dựng xâu trả về.
+- **Bộ nhớ:** O(tổng số ký tự đã gõ) cho hai ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"hai ngăn xếp quay mặt vào nhau"** (gap buffer) cho mọi cấu trúc có một "điểm hoạt động" duy nhất: con trỏ soạn thảo, lịch sử trình duyệt tiến/lùi.
+- Luôn kẹp `k` bằng `min(k, kích thước)`: đề cho phép xoá hay dời quá giới hạn.
+- Trả về đúng **tối đa 10** ký tự, có thể ít hơn hoặc là xâu rỗng.
+- Trong Python, xoá cuối danh sách bằng `del left[-d:]` nhưng nhớ trường hợp `d = 0` (vì `left[-0:]` là cả danh sách!).
+
+### Bài nâng cao gợi ý
+
+- [1472. Design Browser History](#p1472): cùng ý tưởng điểm hoạt động, lịch sử lùi/tiến.
+- [155. Min Stack](#p0155): thiết kế ngăn xếp kèm thông tin phụ.
+- [1146. Snapshot Array](#p1146): một bài thiết kế khác đòi hỏi tránh sao chép toàn bộ dữ liệu.
+
+### Bài liên quan (cùng tag)
+
+- [1472. Design Browser History](#p1472) (Design, Doubly-Linked List, Linked List, Stack)
+- [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Linked List)
+- [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Linked List)
+- [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Linked List)
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
+- [1670. Design Front Middle Back Queue](#p1670) (Design, Doubly-Linked List, Linked List)

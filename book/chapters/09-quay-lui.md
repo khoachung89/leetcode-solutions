@@ -89,6 +89,7 @@ flowchart TD
 | 2035 | [Partition Array Into Two Arrays to Minimize Sum Difference](#p2035) | Khó | Meet in the middle grouped by subset size, binary search |
 | 2056 | [Number of Valid Move Combinations On Chessboard](#p2056) | Khó | Backtracking over each piece's moves with a per-second collision check |
 | 2065 | [Maximum Path Quality of a Graph](#p2065) | Khó | Backtracking DFS bounded by the time budget, with visit counts |
+| 2212 | [Maximum Points in an Archery Competition](#p2212) | Trung bình | Bitmask enumeration of the sections to win |
 
 ---
 
@@ -3327,9 +3328,9 @@ Một yêu cầu từ tòa về chính nó không làm thay đổi `balance` nà
 - [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2212. Maximum Points in an Archery Competition](#p2212) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
-- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -4041,3 +4042,91 @@ flowchart LR
 - [46. Permutations](#p0046) (Array, Backtracking)
 - [47. Permutations II](#p0047) (Array, Backtracking)
 - [51. N-Queens](#p0051) (Array, Backtracking)
+
+---
+
+## <a id="p2212"></a>2212. Maximum Points in an Archery Competition
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-points-in-an-archery-competition/) · [Lời giải 4 ngôn ngữ](../../medium/2212-maximum-points-in-an-archery-competition/)
+
+### Bài toán hỏi gì
+
+Bia có 12 vòng, vòng `k` đáng giá `k` điểm. Alice đã bắn xong và ta biết số mũi tên của cô ở từng vòng. Bob giành được một vòng chỉ khi bắn vào đó **nhiều hơn hẳn** Alice. Hãy chia toàn bộ `numArrows` mũi tên của Bob vào 12 vòng sao cho tổng điểm của Bob lớn nhất, và trả về cách chia đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chia `numArrows` mũi tên vào 12 vòng. Số cách chia là tổ hợp có lặp, với 100.000 mũi tên thì không thể duyệt.
+- **Câu hỏi then chốt:** *ở mỗi vòng, Bob có lý do gì để bắn nhiều hơn mức `aliceArrows[k] + 1` không?* Không. Bắn ít hơn thì thua vòng đó, bắn nhiều hơn thì phí mũi tên mà điểm không tăng. Vậy mỗi vòng chỉ có **hai lựa chọn có ý nghĩa**: bỏ (0 mũi tên) hoặc thắng (đúng `aliceArrows[k] + 1` mũi tên).
+- Đến đây bài toán đã thành **cái túi 0/1**: 12 món đồ, món `k` nặng `aliceArrows[k] + 1`, giá trị `k`, sức chứa `numArrows`. Bình thường cái túi giải bằng quy hoạch động theo sức chứa, nhưng sức chứa tới 10^5 trong khi **chỉ có 12 món**.
+- Khi số món nhỏ như vậy, cách gọn nhất là **duyệt mọi tập con**: `2^12 = 4096` tập, mỗi tập biểu diễn bằng một số nguyên 12 bit (bitmask), bit `k` bật nghĩa là "thắng vòng `k`". Với mỗi mask tính tổng chi phí và tổng điểm, giữ mask tốt nhất mà chi phí không vượt `numArrows`.
+- **Chi tiết dễ quên:** đề đòi dùng **hết** mũi tên. Số mũi tên thừa cứ đổ vào vòng 0 (vòng không có điểm); đổ vào vòng nào cũng không làm giảm điểm, nên có nhiều đáp án đúng.
+
+### Kiến thức cần có trước
+
+- Phép toán bit: kiểm tra bit `(mask >> k) & 1`, duyệt `mask` từ `0` tới `2^n - 1`.
+- Liệt kê tập con, như [78. Subsets](#p0078) (Subsets).
+- Bài toán cái túi 0/1 ở mức ý tưởng.
+
+### Ý tưởng và sơ đồ
+
+Mô hình hóa mỗi vòng thành một quyết định nhị phân:
+
+```mermaid
+flowchart LR
+    K["Vòng k"] --> Q{"Thắng vòng k?"}
+    Q -- "Không" --> Z["0 mũi tên<br/>0 điểm"]
+    Q -- "Có" --> W["aliceArrows[k] + 1 mũi tên<br/>k điểm"]
+    Z --> M["12 quyết định = 12 bit<br/>4096 mask"]
+    W --> M
+```
+
+Vòng lặp chính trên các mask và bước dựng đáp án:
+
+```mermaid
+flowchart TD
+    S["mask = 0 .. 4095"] --> C["cost = tổng aliceArrows[k] + 1<br/>score = tổng k<br/>trên các bit k đang bật"]
+    C --> F{"cost <= numArrows<br/>và score > best?"}
+    F -- "Có" --> U["best = score, bestMask = mask"]
+    F -- "Không" --> N["mask tiếp theo"]
+    U --> N
+    N --> S
+    N -- "hết mask" --> B["bob[k] = aliceArrows[k] + 1 với bit k của bestMask<br/>mũi tên thừa dồn vào bob[0]"]
+    B --> R(["trả về bob"])
+```
+
+Ví dụ: `numArrows = 3`, Alice có 1 mũi tên ở vòng 2 và 2 mũi tên ở vòng 11. Thắng vòng 11 tốn 3 mũi tên, được 11 điểm. Thắng ba vòng 8, 9, 10 cũng tốn 3 mũi tên (mỗi vòng 1) nhưng được 27 điểm, nên đó là lựa chọn tốt nhất.
+
+### Các bước giải
+
+1. Với mỗi `mask` từ 0 đến 4095, tính `cost` và `score` theo các bit bật.
+2. Nếu `cost <= numArrows` và `score` lớn hơn kỷ lục, lưu `mask`.
+3. Dựng mảng `bob`: vòng thuộc mask tốt nhất nhận `aliceArrows[k] + 1`, phần còn lại cộng vào `bob[0]`.
+4. Trả về `bob`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^12 · 12), khoảng 49.000 bước, là hằng số không phụ thuộc `numArrows`.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả 12 phần tử.
+
+### Sau bài này bạn nên biết
+
+- **Rút gọn lựa chọn:** trước khi tìm kiếm, hãy hỏi "giá trị nào của biến này mới có ý nghĩa?". Ở đây vô số cách bắn rút về đúng hai lựa chọn mỗi vòng.
+- **Số món nhỏ thì duyệt bitmask:** khi `n` khoảng 20 trở xuống, `2^n` tập con vẫn chạy nhanh và mã đơn giản hơn quy hoạch động.
+- Quy hoạch động cái túi theo sức chứa ở đây cũng làm được (O(12 · numArrows)) nhưng phải truy vết để dựng đáp án; bitmask cho đáp án ngay.
+- Đừng quên điều kiện "dùng hết mũi tên": thiếu bước dồn phần thừa thì tổng không khớp.
+- Bài có nhiều đáp án đúng, nên khi so kết quả phải kiểm tra tính chất (tổng mũi tên, điểm tối đa) chứ không so một mảng cố định.
+
+### Bài nâng cao gợi ý
+
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): cái túi 0/1 dạng tổng con, khi số món lớn hơn nên phải dùng quy hoạch động.
+- [474. Ones and Zeroes](10-quy-hoach-dong.md#p0474): cái túi 0/1 với hai chiều sức chứa.
+- [1255. Maximum Score Words Formed by Letters](#p1255): ít món, chọn tập con tối ưu dưới ràng buộc tài nguyên, giải bằng quay lui hoặc bitmask.
+
+### Bài liên quan (cùng tag)
+
+- [1601. Maximum Number of Achievable Transfer Requests](#p1601) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)

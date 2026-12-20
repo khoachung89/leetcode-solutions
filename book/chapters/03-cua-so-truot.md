@@ -89,6 +89,8 @@ flowchart TD
 | 2134 | [Minimum Swaps to Group All 1's Together II](#p2134) | Trung bình | Fixed-size sliding window on a circular array |
 | 2156 | [Find Substring With Given Hash Value](#p2156) | Khó | Rolling hash slid from right to left |
 | 2200 | [Find All K-Distant Indices in an Array](#p2200) | Dễ | Merge the windows around each key with a moving pointer |
+| 2269 | [Find the K-Beauty of a Number](#p2269) | Dễ | Fixed-size window over the decimal digits |
+| 2271 | [Maximum White Tiles Covered by a Carpet](#p2271) | Trung bình | Sort, then sliding window with the carpet starting at a tile |
 
 ---
 
@@ -3456,11 +3458,11 @@ Vì sao cần `q`? Nếu dồn thẳng `p` về trung vị, các số 1 sẽ ch�
 ### Bài liên quan (cùng tag)
 
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Greedy, Prefix Sum, Sliding Window)
+- [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Greedy, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window)
 - [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
-- [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
 
 ---
 
@@ -3538,12 +3540,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Greedy, Prefix Sum)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window, Sorting)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window, Sorting)
-- [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
 
 ---
 
@@ -4525,3 +4527,164 @@ flowchart TD
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Two Pointers)
 - [26. Remove Duplicates from Sorted Array](02-hai-con-tro.md#p0026) (Array, Two Pointers)
 - [27. Remove Element](02-hai-con-tro.md#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p2269"></a>2269. Find the K-Beauty of a Number
+
+**Độ khó:** Dễ · **Tag:** Math, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-k-beauty-of-a-number/) · [Lời giải 4 ngôn ngữ](../../easy/2269-find-the-k-beauty-of-a-number/)
+
+### Bài toán hỏi gì
+
+Viết số `num` dưới dạng thập phân, xét mọi khối gồm `k` chữ số liên tiếp (đọc thành số nguyên, chấp nhận số 0 ở đầu) và đếm xem bao nhiêu khối là ước khác 0 của `num`.
+
+### Cách nghĩ
+
+- Bài này nhỏ: `num` có tối đa 10 chữ số, nên chỉ có tối đa 10 khối. Cách trực tiếp đã đủ nhanh.
+- Điều cần nhận ra là cấu trúc: "mọi khối `k` phần tử liên tiếp" chính là **cửa sổ trượt kích thước cố định**. Chuyển số thành chuỗi giúp lấy từng cửa sổ dễ dàng.
+- Hai bẫy nhỏ: khối có thể bằng 0 (ví dụ `"00"`), phải bỏ qua để tránh chia cho 0; và khối có số 0 ở đầu như `"04"` vẫn hợp lệ, có giá trị 4.
+- Nếu muốn tránh chuyển chuỗi, có thể tính giá trị cửa sổ bằng số học: bỏ chữ số đầu, nhân 10, cộng chữ số mới, đúng như kỹ thuật băm lăn. Với 10 chữ số thì không cần.
+
+### Kiến thức cần có trước
+
+- Chuyển số thành chuỗi và ngược lại.
+- Phép chia lấy dư và điều kiện chia hết.
+- Ý niệm cửa sổ trượt kích thước cố định.
+
+### Ý tưởng và sơ đồ
+
+Với `num = 240`, `k = 2`:
+
+```mermaid
+flowchart LR
+    S["s = '240'"] --> W1["cửa sổ '24'<br/>240 % 24 = 0<br/>đếm = 1"]
+    W1 --> W2["cửa sổ '40'<br/>240 % 40 = 0<br/>đếm = 2"]
+    W2 --> R(["Trả về 2"])
+```
+
+Mỗi cửa sổ đi qua cùng một phép kiểm tra:
+
+```mermaid
+flowchart TD
+    P["part = giá trị của s[i..i+k-1]"] --> Z{"part == 0?"}
+    Z -- "Có" --> SKIP["bỏ qua"]
+    Z -- "Không" --> D{"num % part == 0?"}
+    D -- "Có" --> C["đếm + 1"]
+    D -- "Không" --> SKIP
+```
+
+### Các bước giải
+
+1. `s = str(num)`, `count = 0`.
+2. Với mỗi `i` từ 0 đến `len(s) - k`: đọc `part = int(s[i:i+k])`.
+3. Nếu `part != 0` và `num % part == 0` thì tăng `count`.
+4. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d · k) với `d` là số chữ số (tối đa 10), thực tế là hằng số.
+- **Bộ nhớ:** O(d) cho chuỗi.
+
+### Sau bài này bạn nên biết
+
+- "Mọi đoạn liên tiếp độ dài `k`" là tín hiệu của cửa sổ trượt kích thước cố định.
+- Luôn kiểm tra mẫu số bằng 0 trước khi chia hoặc lấy dư.
+- Khi dữ liệu nhỏ, lời giải đơn giản và rõ ràng là lựa chọn tốt; hãy để dành kỹ thuật phức tạp cho dữ liệu lớn.
+
+### Bài nâng cao gợi ý
+
+- [643. Maximum Average Subarray I](#p0643): cửa sổ trượt kích thước cố định trên mảng, cập nhật tổng trong O(1).
+- [1456. Maximum Number of Vowels in a Substring of Given Length](#p1456): cùng mẫu cửa sổ cố định trên chuỗi.
+- [1461. Check If a String Contains All Binary Codes of Size K](04-xu-ly-chuoi.md#p1461): cửa sổ cố định kết hợp tính giá trị cửa sổ bằng phép dịch bit.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Sliding Window, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, String)
+
+---
+
+## <a id="p2271"></a>2271. Maximum White Tiles Covered by a Carpet
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-white-tiles-covered-by-a-carpet/) · [Lời giải 4 ngôn ngữ](../../medium/2271-maximum-white-tiles-covered-by-a-carpet/)
+
+### Bài toán hỏi gì
+
+Các ô trắng tạo thành những đoạn rời nhau trên trục số. Đặt một tấm thảm có độ dài cố định ở bất kỳ đâu; hỏi tấm thảm phủ được nhiều nhất bao nhiêu ô trắng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí đặt thảm. Tọa độ lên tới 10^9 nên không thể duyệt từng vị trí.
+- **Thu hẹp ứng viên:** có cần thử mọi vị trí không? Nếu thảm bắt đầu trong một khoảng trống, dịch nó sang phải tới đầu đoạn trắng kế tiếp: bên trái chỉ mất ô trống, bên phải chỉ có thể thêm ô trắng. Nếu thảm bắt đầu giữa một đoạn trắng, dịch sang trái về đầu đoạn đó: bên trái thêm ô trắng, bên phải mất tối đa từng ấy ô. Vậy **luôn có một lời giải tối ưu bắt đầu đúng ở đầu một đoạn trắng**: chỉ còn `n` ứng viên.
+- **Tính nhanh mỗi ứng viên:** sắp xếp các đoạn. Thảm bắt đầu ở đầu đoạn `i` kết thúc tại `last = start_i + len - 1`. Các đoạn `i..j-1` nằm trọn trong thảm, đoạn `j` có thể bị cắt một phần.
+- Khi chuyển sang đoạn `i + 1`, `last` chỉ tăng nên `j` chỉ tiến sang phải. Đó là **cửa sổ trượt hai con trỏ** với tổng chạy các đoạn được phủ trọn.
+
+### Kiến thức cần có trước
+
+- Sắp xếp các đoạn theo điểm đầu, như trong [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+- Kỹ thuật hai con trỏ / cửa sổ trượt trên mảng đã sắp xếp.
+- Lập luận "dịch nghiệm tối ưu" để giảm số ứng viên (một dạng lập luận tham lam).
+
+### Ý tưởng và sơ đồ
+
+Lập luận vì sao chỉ cần thử đầu các đoạn:
+
+```mermaid
+flowchart TD
+    P["Một vị trí đặt thảm bất kỳ"] --> Q{"Điểm đầu thảm nằm ở đâu?"}
+    Q -- "Trong khoảng trống" --> R1["Dịch phải tới đầu đoạn kế tiếp<br/>không mất ô trắng nào"]
+    Q -- "Giữa một đoạn trắng" --> R2["Dịch trái về đầu đoạn đó<br/>thêm bao nhiêu thì mất tối đa bấy nhiêu"]
+    Q -- "Đúng đầu một đoạn" --> OK(["Đã là ứng viên"])
+    R1 --> OK
+    R2 --> OK
+```
+
+Với các đoạn `[1,5] [10,11] [12,18] [20,25] [30,32]` và thảm dài 10:
+
+```mermaid
+flowchart LR
+    A["i = 0: thảm [1, 10]<br/>trọn [1,5] = 5<br/>cắt [10,11]: 1<br/>tổng 6"] --> B["i = 1: thảm [10, 19]<br/>trọn [10,11], [12,18] = 9<br/>cắt [20,25]: 0<br/>tổng 9"]
+    B --> C["i = 2: thảm [12, 21]<br/>trọn [12,18] = 7<br/>cắt [20,25]: 2<br/>tổng 9"]
+    C --> D["i = 3, 4: không tốt hơn"]
+    D --> R(["Trả về 9"])
+```
+
+Mỗi lần `i` tiến, ta trừ độ dài đoạn `i` khỏi tổng phủ trọn; `j` không bao giờ lùi.
+
+### Các bước giải
+
+1. Sắp xếp các đoạn theo điểm đầu.
+2. Với mỗi `i`: tính `last = start_i + carpetLen - 1`; trong khi đoạn `j` kết thúc không quá `last`, cộng độ dài của nó vào `covered` và tăng `j`.
+3. Ứng viên = `covered` + `max(0, last - start_j + 1)` nếu còn đoạn `j`. Cập nhật đáp án; nếu đạt `carpetLen` thì dừng sớm.
+4. Bỏ đoạn `i` khỏi `covered` (nếu `j == i` thì đặt `j = i + 1`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần cửa sổ là O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi vị trí liên tục quá nhiều, hãy chứng minh rằng nghiệm tối ưu có thể "dịch" về một tập ứng viên rời rạc nhỏ.
+- Hai con trỏ cùng chiều hoạt động được khi biên phải chỉ tăng theo biên trái.
+- Chú ý trường hợp một đoạn dài hơn cả thảm: khi đó `j == i`, phần cắt chính là cả thảm.
+- Cách khác: tổng tiền tố độ dài các đoạn và tìm kiếm nhị phân đoạn chứa `last`, cùng độ phức tạp.
+
+### Bài nâng cao gợi ý
+
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt có biên phải chỉ tiến, giữ một bất biến trong cửa sổ.
+- [2379. Minimum Recolors to Get K Consecutive Black Blocks](https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/): cửa sổ kích thước cố định trên dãy ô, phiên bản rời rạc đơn giản.
+- [2555. Maximize Win From Two Segments](https://leetcode.com/problems/maximize-win-from-two-segments/): hai đoạn có độ dài cố định thay vì một, kết hợp cửa sổ trượt với DP tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Greedy, Prefix Sum)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window, Sorting)

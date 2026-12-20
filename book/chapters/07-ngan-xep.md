@@ -92,6 +92,9 @@ flowchart TD
 | 2104 | [Sum of Subarray Ranges](#p2104) | Trung bình | Monotonic stack: contribution of each element as max and as min |
 | 2116 | [Check if a Parentheses String Can Be Valid](#p2116) | Trung bình | Two greedy balance scans (left and right) |
 | 2197 | [Replace Non-Coprime Numbers in Array](#p2197) | Khó | Stack merging with gcd/lcm |
+| 2211 | [Count Collisions on a Road](#p2211) | Trung bình | Trim escaping cars at both ends, count the remaining movers |
+| 2281 | [Sum of Total Strength of Wizards](#p2281) | Khó | Monotonic stack for each minimum's range plus prefix sums of prefix sums |
+| 2289 | [Steps to Make Array Non-decreasing](#p2289) | Trung bình | Monotonic stack storing the step each value is removed |
 
 ---
 
@@ -1738,8 +1741,8 @@ flowchart TD
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
+- [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 
 ---
 
@@ -1813,7 +1816,7 @@ flowchart TD
 
 - [739. Daily Temperatures](#p0739): ngăn xếp đơn điệu, phần tử mới "đánh bật" các phần tử nhỏ hơn.
 - [496. Next Greater Element I](#p0496): cùng khuôn ngăn xếp đơn điệu.
-- [2211. Count Collisions on a Road](https://leetcode.com/problems/count-collisions-on-a-road/): biến thể va chạm trên đường thẳng, đếm số lần va chạm.
+- [2211. Count Collisions on a Road](#p2211): biến thể va chạm trên đường thẳng, đếm số lần va chạm.
 
 ### Bài liên quan (cùng tag)
 
@@ -1821,8 +1824,8 @@ flowchart TD
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
+- [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 
 ---
 
@@ -2477,8 +2480,8 @@ flowchart TD
 - [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
 - [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
+- [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 
 ---
 
@@ -2717,12 +2720,12 @@ Chú ý dấu so sánh **ngặt** `<`: hai giá trị bằng nhau không trả l
 
 ### Bài liên quan (cùng tag)
 
+- [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Linked List, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
-- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -3642,8 +3645,8 @@ flowchart TD
 - [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
 - [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
+- [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 
 ---
 
@@ -4074,7 +4077,7 @@ Kết quả `[2, 1, 1.5, -1]`. Ở xe 0, ứng viên đúng là xe 3, đầu đo
 
 - [853. Car Fleet](#p0853): phiên bản dễ hơn, chỉ đếm số đoàn tới đích; cũng sắp theo vị trí và xét từ đầu đoàn.
 - [735. Asteroid Collision](#p0735): va chạm giữa các vật thể mô phỏng bằng ngăn xếp.
-- [2211. Count Collisions on a Road](https://leetcode.com/problems/count-collisions-on-a-road/): đếm va chạm của xe đi hai chiều, luyện lập luận "ai sẽ dừng lại".
+- [2211. Count Collisions on a Road](#p2211): đếm va chạm của xe đi hai chiều, luyện lập luận "ai sẽ dừng lại".
 - [84. Largest Rectangle in Histogram](#p0084): bài kinh điển của ngăn xếp đơn điệu, cùng ý loại bỏ ứng viên vô dụng.
 
 ### Bài liên quan (cùng tag)
@@ -4164,7 +4167,7 @@ Với các giá trị bằng nhau, bản sao đầu tiên bị lấy ra sớm n�
 - [84. Largest Rectangle in Histogram](#p0084): cùng khung ngăn xếp đơn điệu, nhân min với độ rộng.
 - [907. Sum of Subarray Minimums](#p0907): cộng min của mọi đoạn, cần xử lý trùng cẩn thận.
 - [2104. Sum of Subarray Ranges](#p2104): áp dụng cùng kỹ thuật cho cả min và max.
-- [2281. Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/): bản khó, cộng tích min nhân tổng trên mọi đoạn, cần tổng tiền tố của tổng tiền tố.
+- [2281. Sum of Total Strength of Wizards](#p2281): bản khó, cộng tích min nhân tổng trên mọi đoạn, cần tổng tiền tố của tổng tiền tố.
 
 ### Bài liên quan (cùng tag)
 
@@ -4172,8 +4175,8 @@ Với các giá trị bằng nhau, bản sao đầu tiên bị lấy ra sớm n�
 - [1124. Longest Well-Performing Interval](18-mang-cong-don-va-cay-fenwick.md#p1124) (Array, Monotonic Stack, Prefix Sum, Stack)
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Cartesian Tree, Monotonic Stack, Stack)
 - [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Cartesian Tree, Monotonic Stack, Stack)
+- [2281. Sum of Total Strength of Wizards](#p2281) (Array, Monotonic Stack, Prefix Sum, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -4353,11 +4356,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
+- [2211. Count Collisions on a Road](#p2211) (Simulation, Stack, String)
+- [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
-- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation, String)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Simulation, String)
 
 ---
 
@@ -4598,7 +4601,7 @@ Làm tương tự cho phần min: sáu mảng con `[3]`, `[1]`, `[2]`, `[3,1]`, 
 - [907. Sum of Subarray Minimums](#p0907): một nửa của bài này, kèm lấy dư.
 - [84. Largest Rectangle in Histogram](#p0084): cùng ngăn xếp đơn điệu tìm biên trái phải của mỗi cột.
 - [1856. Maximum Subarray Min-Product](#p1856): biên của min kết hợp tổng tiền tố.
-- [2281. Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/): đóng góp của min nhân với tổng mảng con, cần tổng tiền tố của tổng tiền tố.
+- [2281. Sum of Total Strength of Wizards](#p2281): đóng góp của min nhân với tổng mảng con, cần tổng tiền tố của tổng tiền tố.
 
 ### Bài liên quan (cùng tag)
 
@@ -4781,3 +4784,261 @@ flowchart TD
 - [1250. Check If It Is a Good Array](05-toan-va-bit.md#p1250) (Array, Greatest Common Divisor, Math, Number Theory)
 - [1819. Number of Different Subsequences GCDs](05-toan-va-bit.md#p1819) (Array, Greatest Common Divisor, Math, Number Theory)
 - [1979. Find Greatest Common Divisor of Array](05-toan-va-bit.md#p1979) (Array, Greatest Common Divisor, Math, Number Theory)
+
+---
+
+## <a id="p2211"></a>2211. Count Collisions on a Road
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-collisions-on-a-road/) · [Lời giải 4 ngôn ngữ](../../medium/2211-count-collisions-on-a-road/)
+
+### Bài toán hỏi gì
+
+Các xe trên một đường thẳng, mỗi xe đi sang trái (`L`), sang phải (`R`) hoặc đứng yên (`S`), cùng tốc độ. Hai xe chạy ngược chiều đâm nhau được 2 điểm, một xe chạy đâm vào xe đứng yên được 1 điểm, và xe đã va chạm thì dừng tại chỗ. Tính tổng điểm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng thời điểm, hoặc dùng ngăn xếp như bài va chạm thiên thạch. Làm được, nhưng phải xử lý nhiều trường hợp.
+- **Đổi câu hỏi:** thay vì theo dõi *các vụ va chạm*, hãy hỏi *mỗi xe góp bao nhiêu điểm*. Va chạm hai xe chạy được 2 = mỗi xe chạy 1 điểm; xe chạy đâm xe đứng được 1 = xe chạy 1 điểm. Và sau va chạm đầu tiên xe dừng hẳn, không góp thêm. Vậy **tổng điểm = số xe đang chạy mà sẽ va chạm**.
+- **Xe nào thoát được?** Chỉ có các xe `L` ở **đầu** dãy (bên trái không còn ai) và các xe `R` ở **cuối** dãy (bên phải không còn ai).
+- **Mọi xe chạy khác đều va chạm:** một xe `L` không thuộc khối đầu thì phía trái nó có một xe `S` hoặc `R`. Xe `S` đứng yên chờ sẵn; xe `R` thì hoặc đâm vào xe `L` này, hoặc va chạm thứ khác và dừng lại trước. Dù thế nào xe `L` cũng gặp một vật đứng yên. Lý luận đối xứng cho xe `R`.
+- Kết quả: cắt bỏ `L` ở đầu và `R` ở cuối, rồi đếm các ký tự khác `S`.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi bằng hai con trỏ từ hai đầu.
+- Tư duy "đóng góp của từng phần tử" thay cho mô phỏng sự kiện.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `directions = "RLRSLL"`:
+
+```mermaid
+flowchart LR
+    A["RLRSLL"] -- "không có L ở đầu<br/>không có R ở cuối" --> B["Giữ nguyên RLRSLL"]
+    B --> C["Đếm ký tự khác S:<br/>R, L, R, L, L = 5"]
+    C --> R(["Đáp án 5"])
+```
+
+Kiểm tra bằng mô phỏng: `R` và `L` đầu đâm nhau (2), `R` thứ hai đâm `S` (1), hai xe `L` cuối lần lượt đâm vào khối đã dừng (1 + 1). Tổng 5.
+
+Ví dụ có xe thoát, `"LRSRL"`:
+
+```mermaid
+flowchart TD
+    S0["LRSRL"] --> S1["Bỏ L ở đầu: RSRL"]
+    S1 --> S2["Không có R ở cuối"]
+    S2 --> S3["Ký tự khác S: R, R, L = 3"]
+    S3 --> R(["Đáp án 3"])
+```
+
+### Các bước giải
+
+1. Tăng `lo` khi `directions[lo] == 'L'`.
+2. Giảm `hi` khi `directions[hi] == 'R'` (và `hi ≥ lo`).
+3. Đếm các ký tự khác `'S'` trong `directions[lo..hi]` và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đếm **đóng góp của từng phần tử** thường đơn giản hơn nhiều so với mô phỏng sự kiện.
+- Hỏi "phần tử nào **không** tham gia" đôi khi dễ trả lời hơn "phần tử nào tham gia".
+- Bài va chạm trên đường thẳng thường có lời giải ngăn xếp; nếu chỉ cần con số tổng, hãy tìm một bất biến gọn hơn.
+
+### Bài nâng cao gợi ý
+
+- [735. Asteroid Collision](#p0735): va chạm có kích thước, cần ngăn xếp để biết ai sống sót.
+- [853. Car Fleet](#p0853): các xe đuổi kịp nhau và gộp thành đoàn, sắp xếp theo vị trí.
+- [1503. Last Moment Before All Ants Fall Out of a Plank](05-toan-va-bit.md#p1503): mẹo "va chạm rồi quay đầu cũng như đi xuyên qua nhau".
+- [838. Push Dominoes](04-xu-ly-chuoi.md#p0838): lực đẩy hai chiều trên một hàng, xử lý từng đoạn giữa các quân đã đẩy.
+
+### Bài liên quan (cùng tag)
+
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
+- [1910. Remove All Occurrences of a Substring](#p1910) (Simulation, Stack, String)
+- [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
+
+---
+
+## <a id="p2281"></a>2281. Sum of Total Strength of Wizards
+
+**Độ khó:** Khó · **Tag:** Array, Stack, Monotonic Stack, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [Lời giải 4 ngôn ngữ](../../hard/2281-sum-of-total-strength-of-wizards/)
+
+### Bài toán hỏi gì
+
+Với mọi mảng con liên tiếp của một mảng số dương, lấy phần tử nhỏ nhất nhân với tổng của mảng con đó; cộng tất cả các tích này lại và trả về kết quả theo modulo `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi cặp `(a, b)`, duy trì min và tổng khi mở rộng `b`: O(n²). Với n tới 10^5 là quá chậm.
+- **Đổi góc nhìn:** thay vì hỏi "mảng con này có min là gì", hãy hỏi ngược lại: **"phần tử `i` là min của những mảng con nào?"**. Đây là mẫu "đóng góp" (contribution technique) quen thuộc từ bài tổng các min của mảng con.
+- Gọi `l` là chỉ số gần nhất bên trái có giá trị **nhỏ hơn hẳn**, `r` là chỉ số gần nhất bên phải có giá trị **nhỏ hơn hoặc bằng**. Khi đó `strength[i]` là min của đúng các mảng con `[a, b]` với `l < a <= i <= b < r`. Sự lệch nhau "nhỏ hơn hẳn / nhỏ hơn hoặc bằng" đảm bảo mảng con có nhiều min bằng nhau chỉ được tính một lần (cho min nằm bên phải nhất). Cả `l` và `r` tìm được bằng **ngăn xếp đơn điệu** trong một lượt.
+- Khác với bài tổng các min, ở đây mỗi mảng con còn nhân với **tổng** của nó, nên cần tổng của tất cả các tổng mảng con trong vùng `(l, r)` chứa `i`. Dùng tổng tiền tố `pre[k] = strength[0] + ... + strength[k-1]`: tổng mảng con `[a, b]` là `pre[b+1] - pre[a]`.
+- Cộng trên mọi cặp `(a, b)`: mỗi `pre[b+1]` xuất hiện với `i - l` lựa chọn của `a`, mỗi `pre[a]` xuất hiện với `r - i` lựa chọn của `b`. Vậy
+  `tổng = (i - l) · Σ pre[i+1..r] - (r - i) · Σ pre[l+1..i]`.
+- Hai tổng bên phải là tổng một đoạn của mảng `pre`, nên lại dùng **tổng tiền tố lần hai** `pp[k] = pre[0] + ... + pre[k-1]` để trả lời O(1). Đây là điểm mấu chốt của bài: tiền tố của tiền tố.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu để tìm phần tử nhỏ hơn gần nhất hai phía, như [84. Largest Rectangle in Histogram](#p0084).
+- Kỹ thuật đóng góp: [907. Sum of Subarray Minimums](#p0907).
+- Tổng tiền tố và số học modulo (xử lý số âm khi trừ).
+
+### Ý tưởng và sơ đồ
+
+Phạm vi mà phần tử `i` làm min, và cách các tổng mảng con được gom lại:
+
+```mermaid
+flowchart LR
+    L["l: nhỏ hơn hẳn<br/>(biên trái, không tính)"] --> A["a chạy trong (l, i]<br/>i - l lựa chọn"]
+    A --> I["i: phần tử min"]
+    I --> B["b chạy trong [i, r)<br/>r - i lựa chọn"]
+    B --> R["r: nhỏ hơn hoặc bằng<br/>(biên phải, không tính)"]
+```
+
+Ví dụ `strength = [1, 3, 1, 2]`, xét `i = 2` (giá trị 1): `l = -1` (không có gì nhỏ hơn hẳn bên trái), `r = 4`. Phần tử 1 ở chỉ số 0 bằng nó, nên mảng con chứa cả hai số 1 được tính cho chỉ số 2; còn ở chỉ số 0 thì `r = 2`, chỉ được các mảng con `[0..0]`, `[0..1]`.
+
+```mermaid
+flowchart TD
+    P["pre = [0, 1, 4, 5, 7]"] --> Q["pp = [0, 0, 1, 5, 10, 17]"]
+    Q --> C["i = 2, l = -1, r = 4<br/>(i - l) = 3, (r - i) = 2"]
+    C --> S1["Σ pre[3..4] = pp[5] - pp[3] = 12"]
+    C --> S2["Σ pre[0..2] = pp[3] - pp[0] = 5"]
+    S1 --> T["3·12 - 2·5 = 26<br/>đóng góp = 1 · 26"]
+    S2 --> T
+```
+
+Kiểm tra: các mảng con nhận chỉ số 2 làm min là `[0..2], [0..3], [1..2], [1..3], [2..2], [2..3]` với tổng 5 + 7 + 4 + 6 + 1 + 3 = 26. Khớp.
+
+### Các bước giải
+
+1. Dùng ngăn xếp đơn điệu: `left[i]` = chỉ số trước gần nhất có giá trị nhỏ hơn hẳn (hoặc -1), `right[i]` = chỉ số sau gần nhất có giá trị nhỏ hơn hoặc bằng (hoặc n).
+2. Tính `pre` (độ dài n+1) và `pp` (độ dài n+2), đều lấy modulo M.
+3. Với mỗi `i`, cộng `strength[i] · ((i - l)·(pp[r+1] - pp[i+1]) - (r - i)·(pp[i+1] - pp[l+1]))` vào kết quả, lấy modulo và đưa về số không âm.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số vào và ra ngăn xếp một lần, cộng vài lượt tuyến tính.
+- **Bộ nhớ:** O(n) cho các biên và hai mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"mỗi phần tử là min của bao nhiêu mảng con"** biến bài O(n²) thành O(n) với ngăn xếp đơn điệu.
+- Xử lý **phần tử bằng nhau** bằng cách dùng "nhỏ hơn hẳn" một bên và "nhỏ hơn hoặc bằng" bên kia, tránh đếm trùng.
+- **Tiền tố của tiền tố** cho phép cộng tổng của rất nhiều đoạn con trong O(1).
+- Số học modulo: sau phép trừ phải cộng lại M; trong JS tích hai số dưới 10^9 + 7 vượt 2^53 nên phải dùng `BigInt`, trong C# dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [907. Sum of Subarray Minimums](#p0907): phiên bản đơn giản hơn, chỉ cộng các min; nên làm trước bài này.
+- [2104. Sum of Subarray Ranges](#p2104): áp dụng kỹ thuật đóng góp cho cả max và min.
+- [1856. Maximum Subarray Min-Product](#p1856): min nhân tổng nhưng tìm giá trị lớn nhất thay vì cộng tất cả.
+- [84. Largest Rectangle in Histogram](#p0084): Largest Rectangle in Histogram, nền tảng của ngăn xếp đơn điệu tìm biên hai phía.
+
+### Bài liên quan (cùng tag)
+
+- [1124. Longest Well-Performing Interval](18-mang-cong-don-va-cay-fenwick.md#p1124) (Array, Monotonic Stack, Prefix Sum, Stack)
+- [1856. Maximum Subarray Min-Product](#p1856) (Array, Monotonic Stack, Prefix Sum, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p2289"></a>2289. Steps to Make Array Non-decreasing
+
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Dynamic Programming, Stack, Monotonic Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/steps-to-make-array-non-decreasing/) · [Lời giải 4 ngôn ngữ](../../medium/2289-steps-to-make-array-non-decreasing/)
+
+### Bài toán hỏi gì
+
+Mỗi bước, **đồng thời** xoá mọi phần tử nhỏ hơn hẳn phần tử đứng ngay bên trái nó. Hỏi cần bao nhiêu bước thì mảng thôi thay đổi (tức đã không giảm).
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng bước. Mỗi bước O(n), nhưng có thể cần tới gần n bước (ví dụ `[10, 1, 2, 3, ..., n]` mỗi bước chỉ xoá được một phần tử), nên tổng O(n²).
+- **Đổi góc nhìn:** thay vì hỏi "sau mỗi bước mảng ra sao", hãy hỏi cho **từng phần tử**: *nó bị xoá ở bước thứ mấy?* (0 nếu không bao giờ bị xoá). Đáp án là giá trị lớn nhất trong các con số đó.
+- **Ai xoá `x`?** Chính là phần tử **lớn hơn `x` gần nhất bên trái**. Những phần tử nằm giữa hai số này đều `≤ x`, nên chừng nào còn một trong số chúng đứng ngay trái `x`, `x` vẫn an toàn. Khi kẻ cuối cùng trong số đó biến mất, `x` kề sát số lớn hơn và bị xoá ngay bước sau. Vậy:
+  `bước(x) = 1 + max(bước của các phần tử nằm giữa)`, với max của tập rỗng là 0; và `bước(x) = 0` nếu bên trái không có số nào lớn hơn.
+- "Phần tử lớn hơn gần nhất bên trái" là dấu hiệu của **ngăn xếp đơn điệu giảm**. Điều tuyệt vời là khi `x` đến, những phần tử bị lấy ra khỏi ngăn xếp (các giá trị `≤ x`) chính là những phần tử "nằm giữa" còn có ý nghĩa, nên ta lấy max bước của chúng ngay lúc lấy ra. Phần tử nằm giữa nhưng đã bị lấy ra trước đó thì bước của nó đã được "gộp" vào một phần tử vẫn còn trên ngăn xếp.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu để tìm phần tử lớn hơn gần nhất, như [739. Daily Temperatures](#p0739) hay [503. Next Greater Element II](#p0503).
+- Ý tưởng quy hoạch động: giá trị của một phần tử tính từ giá trị của các phần tử trước nó.
+
+### Ý tưởng và sơ đồ
+
+Ngăn xếp lưu cặp `(giá trị, bước bị xoá)`, giá trị giảm dần từ đáy lên đỉnh. Vòng xử lý cho mỗi số mới:
+
+```mermaid
+flowchart TD
+    X["Số mới x, steps = 0"] --> Q{"Đỉnh ngăn xếp ≤ x?"}
+    Q -- "Có" --> P["Lấy đỉnh ra<br/>steps = max(steps, bước của đỉnh)"]
+    P --> Q
+    Q -- "Không, hoặc rỗng" --> E{"Ngăn xếp rỗng?"}
+    E -- "Có" --> Z["steps = 0 (x không bao giờ bị xoá)"]
+    E -- "Không" --> O["steps = steps + 1"]
+    Z --> PUSH["Đẩy (x, steps); cập nhật đáp án"]
+    O --> PUSH
+```
+
+Dò trên `[5, 3, 4, 4, 7, 3, 6, 11, 8, 5, 11]` (cặp `giá trị:bước`):
+
+```mermaid
+flowchart LR
+    A["5 → 5:0"] --> B["3 → 3:1"]
+    B --> C["4: lấy 3:1<br/>→ 4:2"]
+    C --> D["4: lấy 4:2<br/>→ 4:3"]
+    D --> E["7: lấy hết<br/>→ 7:0"]
+    E --> F["3 → 3:1"]
+    F --> G["6: lấy 3:1<br/>→ 6:2"]
+    G --> H["11: lấy hết<br/>→ 11:0"]
+    H --> I["8 → 8:1, 5 → 5:1<br/>11 → 11:0"]
+    I --> R(["max = 3"])
+```
+
+Kiểm tra bằng mô phỏng: bước 1 xoá `3, 3, 8, 5`; bước 2 xoá số `4` đầu và `6`; bước 3 xoá số `4` thứ hai. Đúng 3 bước, và đúng số `4` thứ hai mang nhãn 3.
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng các cặp `(giá trị, bước)`; `answer = 0`.
+2. Với mỗi `x`: `steps = 0`; khi đỉnh có giá trị `≤ x`, lấy ra và `steps = max(steps, bước của nó)`.
+3. Nếu ngăn xếp rỗng thì `steps = 0`, ngược lại `steps += 1`.
+4. `answer = max(answer, steps)`; đẩy `(x, steps)`.
+5. Trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi phần tử được đẩy vào và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Bài "mô phỏng nhiều vòng đồng thời" thường giải được bằng cách tính **thời điểm** mỗi phần tử bị ảnh hưởng, rồi lấy max.
+- Ngăn xếp đơn điệu không chỉ tìm "phần tử lớn hơn gần nhất" mà còn **gom thông tin** (ở đây là max bước) của các phần tử bị lấy ra.
+- Chú ý dấu so sánh: lấy ra khi `≤ x` (số bằng nhau không xoá nhau), còn số lớn hơn hẳn mới xoá được `x`.
+- Kiểm tra lời giải bằng mô phỏng ngây thơ trên mảng ngẫu nhiên nhỏ là cách tốt để bắt lỗi ở dạng bài này.
+
+### Bài nâng cao gợi ý
+
+- [739. Daily Temperatures](#p0739): nền tảng của ngăn xếp đơn điệu.
+- [1944. Number of Visible People in a Queue](#p1944): vừa lấy ra vừa đếm thông tin từ các phần tử bị lấy ra.
+- [2211. Count Collisions on a Road](#p2211): một bài "mô phỏng đồng thời" khác có thể quy về quan sát đơn giản.
+- [1673. Find the Most Competitive Subsequence](#p1673): ngăn xếp đơn điệu với quyết định xoá phần tử.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [907. Sum of Subarray Minimums](#p0907) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [1019. Next Greater Node In Linked List](#p1019) (Array, Linked List, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)

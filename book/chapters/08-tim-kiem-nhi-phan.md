@@ -96,6 +96,8 @@ flowchart TD
 | 2111 | [Minimum Operations to Make the Array K-Increasing](#p2111) | Khó | Split into k chains, longest non-decreasing subsequence by patience sorting |
 | 2141 | [Maximum Running Time of N Computers](#p2141) | Khó | Greedy: retire oversized batteries, then average |
 | 2187 | [Minimum Time to Complete Trips](#p2187) | Trung bình | Binary search on the answer |
+| 2226 | [Maximum Candies Allocated to K Children](#p2226) | Trung bình | Binary search on the answer |
+| 2300 | [Successful Pairs of Spells and Potions](#p2300) | Trung bình | Sort potions, binary search the ceiling threshold per spell |
 
 ---
 
@@ -1443,10 +1445,10 @@ flowchart LR
 
 - [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Dynamic Programming, Greedy)
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
-- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
-- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 
 ---
 
@@ -3020,7 +3022,7 @@ flowchart LR
 
 - [475. Heaters](02-hai-con-tro.md#p0475): với mỗi ngôi nhà tìm lò sưởi gần nhất bằng tìm kiếm nhị phân, rồi lấy max.
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658): tìm vị trí chèn rồi mở rộng hai phía, hoặc tìm nhị phân trực tiếp trên cửa sổ.
-- [2300. Successful Pairs of Spells and Potions](https://leetcode.com/problems/successful-pairs-of-spells-and-potions/): sắp một mảng, với mỗi phần tử mảng kia đếm bằng một lần lower bound.
+- [2300. Successful Pairs of Spells and Potions](#p2300): sắp một mảng, với mỗi phần tử mảng kia đếm bằng một lần lower bound.
 
 ### Bài liên quan (cùng tag)
 
@@ -3266,12 +3268,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Prefix Sum, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Sorting, Two Pointers)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -3517,7 +3519,7 @@ flowchart LR
 
 - [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên đáp án với hàm đơn điệu, dạng nhập môn.
 - [1482. Minimum Number of Days to Make m Bouquets](#p1482): cùng khuôn "đáp án đơn điệu, kiểm tra bằng một lần duyệt".
-- [2233. Maximum Product After K Increments](https://leetcode.com/problems/maximum-product-after-k-increments/): tham lam trên phần tử nhỏ nhất, có thể tăng tốc bằng ý tưởng "san phẳng mức".
+- [2233. Maximum Product After K Increments](17-sap-xep-heap-chia-de-tri.md#p2233): tham lam trên phần tử nhỏ nhất, có thể tăng tốc bằng ý tưởng "san phẳng mức".
 
 ### Bài liên quan (cùng tag)
 
@@ -3854,10 +3856,10 @@ flowchart LR
 
 - [1847. Closest Room](17-sap-xep-heap-chia-de-tri.md#p1847) (Array, Binary Search, Ordered Set, Sorting)
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Ordered Set, Sorting)
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Ordered Set, Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Sorting)
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
-- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -4014,17 +4016,17 @@ flowchart TD
 
 - [34. Find First and Last Position of Element in Sorted Array](#p0034): luyện chắc tìm cận dưới và cận trên trên mảng đã sắp xếp, công cụ chính của bài này.
 - [2389. Longest Subsequence With Limited Sum](https://leetcode.com/problems/longest-subsequence-with-limited-sum/): sắp xếp, tổng tiền tố rồi tìm nhị phân cho từng truy vấn, cùng tinh thần "mỗi truy vấn một lần tìm nhị phân".
-- [2251. Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/): sắp xếp hai danh sách mốc rồi đếm bằng tìm nhị phân cho từng người xem.
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): sắp xếp hai danh sách mốc rồi đếm bằng tìm nhị phân cho từng người xem.
 - [1300. Sum of Mutated Array Closest to Target](#p1300): kết hợp sắp xếp, tổng tiền tố và tìm kiếm trên giá trị.
 
 ### Bài liên quan (cùng tag)
 
 - [1508. Range Sum of Sorted Subarray Sums](#p1508) (Array, Binary Search, Prefix Sum, Sorting)
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Prefix Sum, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Prefix Sum, Sorting)
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Prefix Sum, Sorting)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Prefix Sum, Sorting)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
 
 ---
 
@@ -4518,7 +4520,7 @@ flowchart TD
 
 - [2054. Two Best Non-Overlapping Events](17-sap-xep-heap-chia-de-tri.md#p2054): sắp xếp theo thời gian, max hậu tố và tìm kiếm nhị phân để ghép hai sự kiện.
 - [1847. Closest Room](17-sap-xep-heap-chia-de-tri.md#p1847): truy vấn offline, sắp xếp truy vấn theo ngưỡng rồi thêm dần phần tử vào cấu trúc có thứ tự.
-- [2251. Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/): trả lời nhiều truy vấn thời điểm bằng hai mảng đã sắp xếp và tìm kiếm nhị phân.
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): trả lời nhiều truy vấn thời điểm bằng hai mảng đã sắp xếp và tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
@@ -4617,10 +4619,10 @@ Ví dụ `tasks = [5, 9, 8, 5, 9]`, `workers = [1, 6, 4, 2, 6]`, 1 viên thuốc
 
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting, Two Pointers)
-- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -4780,7 +4782,7 @@ Hai pin 10 mỗi pin nuôi một máy; máy thứ ba dùng pin 3 rồi pin 5, t�
 - [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Sorting)
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Sorting)
 - [2071. Maximum Number of Tasks You Can Assign](#p2071) (Array, Binary Search, Greedy, Sorting)
-- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting)
 
 ---
 
@@ -4862,3 +4864,163 @@ flowchart TD
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p2226"></a>2226. Maximum Candies Allocated to K Children
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-candies-allocated-to-k-children/) · [Lời giải 4 ngôn ngữ](../../medium/2226-maximum-candies-allocated-to-k-children/)
+
+### Bài toán hỏi gì
+
+Có nhiều đống kẹo; mỗi đống có thể chia nhỏ thành các đống con nhưng không được gộp hai đống. Phải phát cho `k` em mỗi em đúng một đống con có cùng số kẹo. Tìm số kẹo lớn nhất mỗi em có thể nhận (0 nếu không làm được).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi kích thước `x` từ lớn nhất xuống 1, mỗi lần kiểm tra đủ `k` phần không. Kích thước có thể tới 10⁷, nhân với n = 10⁵ đống: quá chậm.
+- **Câu hỏi kiểm tra dễ:** nếu cố định kích thước `x`, đống `c` cho được `c / x` phần (chia nguyên). Vậy `x` khả thi khi và chỉ khi `Σ c / x ≥ k`. Kiểm tra mất O(n).
+- **Tính đơn điệu:** khi `x` tăng, mỗi `c / x` chỉ giảm hoặc giữ nguyên, nên tổng số phần cũng giảm. Nếu `x` khả thi thì mọi kích thước nhỏ hơn cũng khả thi. Các giá trị khả thi tạo thành một đoạn `[0, đáp án]`.
+- Đơn điệu + kiểm tra nhanh là dấu hiệu của **tìm kiếm nhị phân trên đáp án**: tìm giá trị khả thi lớn nhất trong `[0, max(candies)]`.
+- Chú ý `k` tới 10¹², nên tổng số phần phải dùng số 64 bit, hoặc dừng sớm ngay khi đếm đủ `k`.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân, như [35. Search Insert Position](#p0035) hay [69. Sqrt(x)](#p0069).
+- Mẫu "tìm giá trị lớn nhất thoả điều kiện đơn điệu" và cách tránh vòng lặp vô hạn khi làm tròn lên.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `candies = [5, 8, 6]`, `k = 3`:
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = 8"] --> A["mid = 4: 1+2+1 = 4 ≥ 3<br/>khả thi → lo = 4"]
+    A --> B["mid = 6: 0+1+1 = 2 < 3<br/>không → hi = 5"]
+    B --> C["mid = 5: 1+1+1 = 3 ≥ 3<br/>khả thi → lo = 5"]
+    C --> R(["lo = hi = 5"])
+```
+
+Vì sao tìm kiếm nhị phân dùng được:
+
+```mermaid
+flowchart LR
+    X1["x = 1..5<br/>đủ k phần"] -- "ranh giới" --> X2["x = 6..8<br/>không đủ"]
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = max(candies)`.
+2. Khi `lo < hi`: `mid = (lo + hi + 1) / 2` (làm tròn lên).
+3. Đếm `Σ c / mid`; nếu `≥ k` thì `lo = mid`, ngược lại `hi = mid - 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M), với `M` là đống lớn nhất.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Tìm giá trị lớn nhất/nhỏ nhất sao cho điều kiện thoả" + điều kiện đơn điệu ⇒ **tìm kiếm nhị phân trên đáp án**.
+- Khi tìm giá trị khả thi **lớn nhất** với `lo = mid`, phải làm tròn `mid` lên, nếu không vòng lặp có thể kẹt.
+- Bắt đầu `lo = 0` giúp tránh chia cho 0 (ta không bao giờ kiểm tra `mid = 0`) và tự xử lý trường hợp không đủ kẹo.
+- Coi chừng tràn số khi cộng dồn với `k` cỡ 10¹².
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): tìm tốc độ nhỏ nhất, cùng kiểu kiểm tra bằng phép chia làm tròn.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): tìm sức chứa nhỏ nhất, kiểm tra bằng tham lam.
+- [410. Split Array Largest Sum](#p0410): tối thiểu hoá tổng lớn nhất khi chia mảng, bản khó của mẫu này.
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm kiếm nhị phân theo ngày với kiểm tra đếm đoạn liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p2300"></a>2300. Successful Pairs of Spells and Potions
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/successful-pairs-of-spells-and-potions/) · [Lời giải 4 ngôn ngữ](../../medium/2300-successful-pairs-of-spells-and-potions/)
+
+### Bài toán hỏi gì
+
+Có một danh sách sức mạnh câu thần chú và một danh sách sức mạnh lọ thuốc. Một cặp (thần chú, thuốc) thành công nếu tích hai sức mạnh đạt ít nhất `success`. Với mỗi câu thần chú, đếm số lọ thuốc ghép với nó thành công.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi thần chú, duyệt mọi lọ thuốc: O(n·m), tới 10¹⁰ phép tính khi cả hai cỡ 10⁵. Quá chậm.
+- **Quan sát đơn điệu:** cố định thần chú `s`, điều kiện `s · p ≥ success` **đơn điệu** theo `p`: một lọ đã đủ mạnh thì mọi lọ mạnh hơn cũng đủ. Vậy nếu **sắp xếp** các lọ thuốc, những lọ thành công luôn là một **đoạn cuối** của danh sách.
+- Chỉ cần tìm **điểm bắt đầu** của đoạn cuối đó: lọ nhỏ nhất có `p ≥ ⌈success / s⌉`. Đây là bài toán **lower bound** kinh điển, giải bằng tìm kiếm nhị phân O(log m). Số lọ thành công là `m − chỉ số tìm được`.
+- **Vì sao dùng ngưỡng thay vì tích?** `success` có thể tới 10¹⁰, vượt `int` 32 bit. Tính ngưỡng `(success + s − 1) / s` bằng số nguyên chỉ cần một phép chia, rồi so sánh với `p` nhỏ, tránh được cả tràn số lẫn sai số thực.
+- **Cách khác:** sắp xếp cả thần chú, rồi dùng **hai con trỏ** (thần chú mạnh dần thì ngưỡng giảm dần). Cùng độ phức tạp, nhưng phải nhớ chỉ số gốc để trả kết quả đúng thứ tự.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tìm kiếm nhị phân dạng lower bound, như [35. Search Insert Position](#p0035) hay [34. Find First and Last Position of Element in Sorted Array](#p0034).
+- Làm tròn lên khi chia số nguyên: `⌈a / b⌉ = (a + b − 1) // b` với `a, b > 0`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `spells = [5, 1, 3]`, `potions = [1, 2, 3, 4, 5]` (đã sắp xếp), `success = 7`:
+
+```mermaid
+flowchart TD
+    S5["s = 5: ngưỡng ⌈7/5⌉ = 2"] --> B5["lower bound của 2 → chỉ số 1"] --> R5(["5 − 1 = 4 lọ"])
+    S1["s = 1: ngưỡng 7"] --> B1["không lọ nào ≥ 7 → chỉ số 5"] --> R1(["5 − 5 = 0 lọ"])
+    S3["s = 3: ngưỡng ⌈7/3⌉ = 3"] --> B3["lower bound của 3 → chỉ số 2"] --> R3(["5 − 2 = 3 lọ"])
+```
+
+Tìm kiếm nhị phân lower bound (tìm chỉ số đầu tiên có `p[i] ≥ need`):
+
+```mermaid
+flowchart TD
+    I["lo = 0, hi = m"] --> Q{"lo < hi?"}
+    Q -- "Không" --> D(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi) / 2"]
+    M --> C{"p[mid] < need?"}
+    C -- "Có" --> U["lo = mid + 1"]
+    C -- "Không" --> H["hi = mid"]
+    U --> Q
+    H --> Q
+```
+
+### Các bước giải
+
+1. Sắp xếp `potions` (độ dài `m`).
+2. Với mỗi thần chú `s`: `need = (success + s − 1) // s`.
+3. Tìm kiếm nhị phân chỉ số đầu tiên có lọ thuốc `≥ need`; thêm `m − chỉ số` vào kết quả.
+4. Trả về danh sách kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log m): sắp xếp một lần, mỗi thần chú một lần tìm kiếm nhị phân.
+- **Bộ nhớ:** O(m) cho bản sao đã sắp xếp (O(1) ngoài kết quả nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện **đơn điệu** + dữ liệu **đã sắp xếp** = đếm bằng tìm kiếm nhị phân thay vì duyệt.
+- Biến "tích ≥ ngưỡng" thành "phần tử ≥ ⌈ngưỡng / s⌉" để tránh tràn số; nhớ công thức làm tròn lên.
+- Trong C#, `success` phải là `long`; trong JS số tới 10¹⁰ vẫn chính xác, nhưng dùng `Math.floor` khi chia.
+- Lower bound (chỉ số đầu tiên `≥`) và upper bound (đầu tiên `>`) khác nhau đúng ở trường hợp bằng; ở đây tích **bằng** `success` vẫn tính là thành công.
+
+### Bài nâng cao gợi ý
+
+- [2389. Longest Subsequence With Limited Sum](https://leetcode.com/problems/longest-subsequence-with-limited-sum/): sắp xếp, tổng tiền tố rồi tìm kiếm nhị phân cho từng truy vấn.
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): đếm bằng hai lần tìm kiếm nhị phân trên mảng đã sắp xếp.
+- [1855. Maximum Distance Between a Pair of Values](02-hai-con-tro.md#p1855): hai con trỏ hoặc tìm kiếm nhị phân trên mảng đơn điệu.
+- [1385. Find the Distance Value Between Two Arrays](#p1385): sắp xếp một mảng, tìm kiếm nhị phân cho từng phần tử mảng kia.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sorting, Two Pointers)

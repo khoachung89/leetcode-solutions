@@ -1,6 +1,6 @@
 # Easy problems
 
-413 solved. Back to the [main index](../README.md).
+434 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -417,3 +417,24 @@
 | 2190 | [Most Frequent Number Following Key In an Array](2190-most-frequent-number-following-key-in-an-array/solution.md) | Easy | Array, Hash Table, Counting | Count the successors of key with a hash map |
 | 2194 | [Cells in a Range on an Excel Sheet](2194-cells-in-a-range-on-an-excel-sheet/solution.md) | Easy | String | Nested loops over column and row characters |
 | 2200 | [Find All K-Distant Indices in an Array](2200-find-all-k-distant-indices-in-an-array/solution.md) | Easy | Array, Two Pointers | Merge the windows around each key with a moving pointer |
+| 2206 | [Divide Array Into Equal Pairs](2206-divide-array-into-equal-pairs/solution.md) | Easy | Array, Hash Table, Bit Manipulation, Counting | Counting: every value must occur an even number of times |
+| 2210 | [Count Hills and Valleys in an Array](2210-count-hills-and-valleys-in-an-array/solution.md) | Easy | Array | One pass, comparing each run of equal values with its neighbours |
+| 2215 | [Find the Difference of Two Arrays](2215-find-the-difference-of-two-arrays/solution.md) | Easy | Array, Hash Table | Hash sets |
+| 2220 | [Minimum Bit Flips to Convert Number](2220-minimum-bit-flips-to-convert-number/solution.md) | Easy | Bit Manipulation | XOR then count set bits |
+| 2224 | [Minimum Number of Operations to Convert Time](2224-minimum-number-of-operations-to-convert-time/solution.md) | Easy | String, Greedy | Greedy with the largest step first |
+| 2231 | [Largest Number After Digit Swaps by Parity](2231-largest-number-after-digit-swaps-by-parity/solution.md) | Easy | Sorting, Heap (Priority Queue) | Sort each parity's digits descending and refill their positions |
+| 2235 | [Add Two Integers](2235-add-two-integers/solution.md) | Easy | Math | Direct arithmetic |
+| 2236 | [Root Equals Sum of Children](2236-root-equals-sum-of-children/solution.md) | Easy | Tree, Binary Tree | Direct comparison of the root with its two children |
+| 2239 | [Find Closest Number to Zero](2239-find-closest-number-to-zero/solution.md) | Easy | Array | Single pass keeping the best by (absolute value, then larger value) |
+| 2243 | [Calculate Digit Sum of a String](2243-calculate-digit-sum-of-a-string/solution.md) | Easy | String, Simulation | Simulate rounds of grouping and summing digits |
+| 2248 | [Intersection of Multiple Arrays](2248-intersection-of-multiple-arrays/solution.md) | Easy | Array, Hash Table, Sorting, Counting | Count occurrences over all arrays; keep values seen in every array |
+| 2255 | [Count Prefixes of a Given String](2255-count-prefixes-of-a-given-string/solution.md) | Easy | Array, String | Check each word with a prefix test |
+| 2259 | [Remove Digit From Number to Maximize Result](2259-remove-digit-from-number-to-maximize-result/solution.md) | Easy | String, Greedy, Enumeration | Greedy: first occurrence followed by a larger digit, else the last one |
+| 2264 | [Largest 3-Same-Digit Number in String](2264-largest-3-same-digit-number-in-string/solution.md) | Easy | String | Scan every window of three characters |
+| 2269 | [Find the K-Beauty of a Number](2269-find-the-k-beauty-of-a-number/solution.md) | Easy | Math, String, Sliding Window | Fixed-size window over the decimal digits |
+| 2273 | [Find Resultant Array After Removing Anagrams](2273-find-resultant-array-after-removing-anagrams/solution.md) | Easy | Array, Hash Table, String, Sorting | Compare sorted-letter keys with the last kept word |
+| 2278 | [Percentage of Letter in String](2278-percentage-of-letter-in-string/solution.md) | Easy | String | Count then integer division |
+| 2283 | [Check if Number Has Equal Digit Count and Digit Value](2283-check-if-number-has-equal-digit-count-and-digit-value/solution.md) | Easy | Hash Table, String, Counting | Digit frequency array compared position by position |
+| 2287 | [Rearrange Characters to Make Target String](2287-rearrange-characters-to-make-target-string/solution.md) | Easy | Hash Table, String, Counting | Letter counts, minimum ratio over needed letters |
+| 2293 | [Min Max Game](2293-min-max-game/solution.md) | Easy | Array, Simulation | In-place round-by-round simulation |
+| 2299 | [Strong Password Checker II](2299-strong-password-checker-ii/solution.md) | Easy | String | Single scan with category flags |

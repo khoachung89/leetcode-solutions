@@ -169,6 +169,10 @@ flowchart TD
 | 2127 | [Maximum Employees to Be Invited to a Meeting](#p2127) | Khó | Functional graph: topological peel, largest cycle vs. 2-cycles with longest tails |
 | 2146 | [K Highest Ranked Items Within a Price Range](#p2146) | Trung bình | Level-by-level BFS, sort each level by (price, row, column) |
 | 2192 | [All Ancestors of a Node in a Directed Acyclic Graph](#p2192) | Trung bình | DFS from every node in increasing order |
+| 2203 | [Minimum Weighted Subgraph With the Required Paths](#p2203) | Khó | Three Dijkstra runs (one on the reversed graph), meet at a node |
+| 2242 | [Maximum Score of a Node Sequence](#p2242) | Khó | Enumerate the middle edge; keep the top 3 neighbours of each node |
+| 2258 | [Escape the Spreading Fire](#p2258) | Khó | Two BFS passes (fire, person) and the slack at the safehouse |
+| 2290 | [Minimum Obstacle Removal to Reach Corner](#p2290) | Khó | 0-1 BFS with a deque on a grid |
 
 ---
 
@@ -2336,10 +2340,10 @@ flowchart TD
 
 - [787. Cheapest Flights Within K Stops](#p0787) (Breadth-First Search, Depth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
 - [778. Swim in Rising Water](#p0778) (Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, Heap (Priority Queue))
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
-- [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -2602,9 +2606,9 @@ Bộ kiểm thử của repo không so với một chuỗi cố định (có r�
 - [332. Reconstruct Itinerary](#p0332) (Depth-First Search, Eulerian Circuit, Eulerian Path, Graph Theory, String)
 - [2097. Valid Arrangement of Pairs](#p2097) (Depth-First Search, Eulerian Circuit, Eulerian Path, Graph Theory)
 - [399. Evaluate Division](#p0399) (Depth-First Search, Graph Theory, String)
+- [2246. Longest Path With Different Adjacent Characters](13-cay-nhi-phan.md#p2246) (Depth-First Search, Graph Theory, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search, String)
 - [133. Clone Graph](#p0133) (Depth-First Search, Graph Theory)
-- [207. Course Schedule](#p0207) (Depth-First Search, Graph Theory)
 
 ---
 
@@ -2948,7 +2952,7 @@ flowchart TD
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
-- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -4136,8 +4140,8 @@ Ví dụ: cạnh `(0, 1, 10)`, `(0, 2, 1)`, `(1, 2, 2)`, `maxMoves = 6`. Dijkstr
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
-- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 
 ---
 
@@ -6217,7 +6221,7 @@ Tại sao đúng: mọi trạng thái trong tầng `d` đều có chi phí `d`, 
 ### Bài nâng cao gợi ý
 
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368): bài 0-1 BFS kinh điển trên lưới.
-- [2290. Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/): 0-1 BFS, phá chướng ngại tốn 1, đi qua ô trống tốn 0.
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290): 0-1 BFS, phá chướng ngại tốn 1, đi qua ô trống tốn 0.
 - [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng (ô, số lần phá còn lại).
 - [864. Shortest Path to Get All Keys](#p0864): BFS với trạng thái (ô, tập chìa khoá dạng bitmask).
 
@@ -6495,7 +6499,7 @@ Ví dụ lưới 5 x 3 với `k = 1` (hàng 2 là `1 1 0`, hàng 4 là `0 1 1`):
 
 - [864. Shortest Path to Get All Keys](#p0864): trạng thái là (ô, tập chìa khóa dạng bitmask), cùng tư duy mở rộng trạng thái.
 - [787. Cheapest Flights Within K Stops](#p0787): đường rẻ nhất với giới hạn số chặng, tài nguyên "số lần dừng" giống "số lần phá".
-- [2290. Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/): tối thiểu số tường phải phá (không giới hạn), giải bằng 0-1 BFS.
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290): tối thiểu số tường phải phá (không giới hạn), giải bằng 0-1 BFS.
 
 ### Bài liên quan (cùng tag)
 
@@ -7186,19 +7190,19 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [2290. Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/): phá chướng ngại vật tốn 1, ô trống tốn 0; BFS 0-1 kinh điển.
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290): phá chướng ngại vật tốn 1, ô trống tốn 0; BFS 0-1 kinh điển.
 - [1631. Path With Minimum Effort](#p1631): đường đi trên lưới với chi phí là chênh lệch lớn nhất; Dijkstra hoặc tìm kiếm nhị phân.
 - [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng (số lần phá còn lại).
 - [743. Network Delay Time](#p0743): Dijkstra cơ bản để so sánh với BFS 0-1.
 
 ### Bài liên quan (cùng tag)
 
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (0-1 BFS, Array, Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [743. Network Delay Time](#p0743) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
 - [1514. Path with Maximum Probability](#p1514) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)
-- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Graph Theory, Shortest Path)
 
 ---
 
@@ -7882,11 +7886,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, Heap (Priority Queue))
-- [399. Evaluate Division](#p0399) (Array, Graph Theory, Shortest Path)
 
 ---
 
@@ -7973,7 +7977,7 @@ flowchart LR
 
 - [1443. Minimum Time to Collect All Apples in a Tree](#p1443): cùng dạng cây cho bằng cạnh vô hướng, gộp thông tin từ cây con lên cha.
 - [834. Sum of Distances in Tree](#p0834): DP trên cây hai lượt (từ dưới lên rồi từ trên xuống), bước tiếp theo tự nhiên.
-- [2246. Longest Path With Different Adjacent Characters](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/): cây có nhãn chữ cái, kết hợp DFS với điều kiện trên nhãn.
+- [2246. Longest Path With Different Adjacent Characters](13-cay-nhi-phan.md#p2246): cây có nhãn chữ cái, kết hợp DFS với điều kiện trên nhãn.
 - [2421. Number of Good Paths](https://leetcode.com/problems/number-of-good-paths/): đếm đường đi theo nhãn/giá trị trên cây, khó hơn nhiều (DSU).
 
 ### Bài liên quan (cùng tag)
@@ -9458,17 +9462,17 @@ Bậc của bộ ba = `3 + 3 + 3 - 6 = 3`, đúng bằng ba cạnh tới `4`, `5
 ### Bài nâng cao gợi ý
 
 - [1615. Maximal Network Rank](#p1615): cũng dùng công thức tổng bậc trừ cạnh chung, cho cặp đỉnh.
-- [2242. Maximum Score of a Node Sequence](https://leetcode.com/problems/maximum-score-of-a-node-sequence/): duyệt cạnh làm trục giữa rồi chọn đỉnh hai đầu, cùng tư duy "cạnh + láng giềng".
+- [2242. Maximum Score of a Node Sequence](#p2242): duyệt cạnh làm trục giữa rồi chọn đỉnh hai đầu, cùng tư duy "cạnh + láng giềng".
 - [1782. Count Pairs Of Nodes](#p1782): đếm cặp đỉnh theo tổng bậc, có hiệu chỉnh cho các cạnh chung.
 
 ### Bài liên quan (cùng tag)
 
+- [2242. Maximum Score of a Node Sequence](#p2242) (Enumeration, Graph Theory)
 - [133. Clone Graph](#p0133) (Graph Theory)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Enumeration)
 - [207. Course Schedule](#p0207) (Graph Theory)
 - [210. Course Schedule II](#p0210) (Graph Theory)
 - [310. Minimum Height Trees](#p0310) (Graph Theory)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Graph Theory)
 
 ---
 
@@ -10513,10 +10517,10 @@ flowchart TD
 
 - [743. Network Delay Time](#p0743) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Shortest Path)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Graph Theory, Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Breadth-First Search, Graph Theory, Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
-- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 
 ---
 
@@ -10592,7 +10596,7 @@ flowchart LR
 
 - [1339. Maximum Product of Splitted Binary Tree](13-cay-nhi-phan.md#p1339): cắt một cạnh để tích tổng hai phần lớn nhất, cùng mẹo "phần bù".
 - [834. Sum of Distances in Tree](#p0834): DP trên cây hai lượt (lên rồi xuống) dùng kích thước cây con.
-- [2246. Longest Path With Different Adjacent Characters](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/): DP trên cây cho dạng mảng cha, kết hợp thông tin từ các con.
+- [2246. Longest Path With Different Adjacent Characters](13-cay-nhi-phan.md#p2246): DP trên cây cho dạng mảng cha, kết hợp thông tin từ các con.
 - [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124): kết hợp kết quả từ hai cây con tại mỗi nút, nền tảng của DP trên cây nhị phân.
 
 ### Bài liên quan (cùng tag)
@@ -11200,7 +11204,7 @@ Nếu thêm hai công thức `x` cần `y` và `y` cần `x`, bộ đếm của 
 - [851. Loud and Rich](#p0851) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1591. Strange Printer II](#p1591) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [2050. Parallel Courses III](#p2050) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [2246. Longest Path With Different Adjacent Characters](13-cay-nhi-phan.md#p2246) (Array, Graph Theory, String, Topological Sort)
 
 ---
 
@@ -11476,3 +11480,357 @@ Mẹo cài đặt: thay vì tạo mảng `seen` mới cho mỗi lượt, lưu **
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [797. All Paths From Source to Target](#p0797) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
+
+---
+
+## <a id="p2203"></a>2203. Minimum Weighted Subgraph With the Required Paths
+
+**Độ khó:** Khó · **Tag:** Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) · [Lời giải 4 ngôn ngữ](../../hard/2203-minimum-weighted-subgraph-with-the-required-paths/)
+
+### Bài toán hỏi gì
+
+Cho đồ thị **có hướng**, trọng số dương, cùng ba đỉnh `src1`, `src2`, `dest`. Chọn một tập cạnh có tổng trọng số nhỏ nhất sao cho cả `src1` lẫn `src2` đều đi tới được `dest` chỉ bằng các cạnh đã chọn. Trả về tổng đó, hoặc -1 nếu không làm được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** cộng đường ngắn nhất `src1 → dest` với `src2 → dest`. Sai, vì hai đường có thể **dùng chung** cạnh, và cạnh chung chỉ được tính một lần. Đi chung một đoạn dài có thể rẻ hơn hai đường riêng.
+- **Câu hỏi mấu chốt:** lời giải tối ưu có hình dạng gì? Nếu hai đường đã gặp nhau ở một đỉnh `m`, thì từ `m` trở đi chúng nên đi chung hoàn toàn (đi riêng chỉ tốn thêm). Vậy lời giải tối ưu có dạng chữ **Y**: `src1 → m`, `src2 → m`, rồi `m → dest`.
+- Ta không biết `m` là đỉnh nào, nhưng có thể **thử mọi `m`**, miễn là biết nhanh ba khoảng cách:
+  - `d1[m]`: ngắn nhất từ `src1` tới `m`, một lần Dijkstra từ `src1`;
+  - `d2[m]`: ngắn nhất từ `src2` tới `m`, một lần Dijkstra từ `src2`;
+  - `d3[m]`: ngắn nhất từ `m` **tới** `dest`. Đây là "nhiều nguồn, một đích"; mẹo là **đảo chiều mọi cạnh** rồi chạy Dijkstra từ `dest`.
+- Ba lần Dijkstra cho mọi thứ cần thiết; đáp án là `min(d1[m] + d2[m] + d3[m])`.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên (min-heap), như ở [743. Network Delay Time](#p0743).
+- Biểu diễn đồ thị bằng danh sách kề, và đồ thị đảo chiều.
+- Tràn số: tổng có thể tới khoảng 3 · 10^10, cần `long` trong C#.
+
+### Ý tưởng và sơ đồ
+
+Hình dạng chữ Y của lời giải:
+
+```mermaid
+flowchart LR
+    S1["src1"] -- "d1[m]" --> M["m (điểm gặp)"]
+    S2["src2"] -- "d2[m]" --> M
+    M -- "d3[m]<br/>(Dijkstra từ dest<br/>trên đồ thị đảo)" --> D["dest"]
+```
+
+`m` có thể trùng `src1`, `src2` hoặc `dest`: ví dụ khi `src2` nằm trên đường từ `src1` tới `dest` thì `m = src2` và `d2[m] = 0`.
+
+Ví dụ nhỏ: cạnh `0→2 (1)`, `1→2 (1)`, `2→3 (10)`, `0→3 (4)`, `1→3 (4)`, với `src1 = 0`, `src2 = 1`, `dest = 3`:
+
+```mermaid
+flowchart TD
+    A["m = 2: d1 = 1, d2 = 1, d3 = 10<br/>tổng 12"] --> R(["Nhỏ nhất: 8"])
+    B["m = 3: d1 = 4, d2 = 4, d3 = 0<br/>tổng 8"] --> R
+    C["m = 0: d2 = ∞<br/>bỏ qua"] -.-> R
+```
+
+Ở đây đi chung qua đỉnh 2 lại đắt hơn đi riêng, và việc thử mọi `m` tự động chọn đúng.
+
+### Các bước giải
+
+1. Dựng danh sách kề `fwd` và danh sách kề đảo `rev`.
+2. Chạy Dijkstra từ `src1` và `src2` trên `fwd`, từ `dest` trên `rev`.
+3. Với mỗi đỉnh `m` mà cả ba khoảng cách hữu hạn, cập nhật `best = min(best, d1[m] + d2[m] + d3[m])`.
+4. Trả về `best`, hoặc -1 nếu không có đỉnh nào thoả.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + E) log E) cho ba lần Dijkstra, cộng O(n) để thử mọi `m`.
+- **Bộ nhớ:** O(n + E) cho hai danh sách kề và các mảng khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- **Đảo chiều đồ thị** biến bài "từ mọi đỉnh tới một đích" thành "từ một nguồn tới mọi đỉnh".
+- Mẫu **"chạy nhiều lần từ các điểm đặc biệt rồi ghép tại một đỉnh trung gian"** rất mạnh: thay vì tìm cấu trúc phức tạp, hãy đoán hình dạng lời giải tối ưu rồi liệt kê điểm nối.
+- Trong Dijkstra dùng heap, bỏ qua phần tử lấy ra nếu khoảng cách của nó đã cũ (`d > dist[u]`).
+- Cẩn thận với giá trị vô cực: trong C#, cộng ba `long.MaxValue` sẽ tràn; hãy kiểm tra hữu hạn trước khi cộng hoặc dùng vô cực nhỏ hơn.
+
+### Bài nâng cao gợi ý
+
+- [743. Network Delay Time](#p0743): Dijkstra cơ bản từ một nguồn.
+- [1976. Number of Ways to Arrive at Destination](#p1976): Dijkstra kèm đếm số đường ngắn nhất.
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334): khoảng cách giữa mọi cặp đỉnh.
+- [2045. Second Minimum Time to Reach Destination](#p2045): biến thể đường đi ngắn thứ hai.
+
+### Bài liên quan (cùng tag)
+
+- [743. Network Delay Time](#p0743) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p2242"></a>2242. Maximum Score of a Node Sequence
+
+**Độ khó:** Khó · **Tag:** Array, Graph Theory, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-of-a-node-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/2242-maximum-score-of-a-node-sequence/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị vô hướng, mỗi đỉnh có một điểm. Tìm một đường đi gồm **đúng 4 đỉnh phân biệt** (hai đỉnh liền kề phải có cạnh nối) có tổng điểm lớn nhất. Nếu không tồn tại thì trả về -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ 4 đỉnh, hoặc từ mỗi đỉnh đi DFS độ sâu 3. Với 5 × 10^4 đỉnh và cạnh, số đường đi có thể bùng nổ (một đỉnh bậc cao tạo ra rất nhiều cặp).
+- **Câu hỏi then chốt 1: cố định cái gì?** Đường `x − a − b − y` có một **cạnh ở giữa** `(a, b)`. Nếu liệt kê cạnh giữa (chỉ E cạnh), việc còn lại là chọn `x` kề `a` và `y` kề `b`.
+- Nhưng thử mọi cặp hàng xóm vẫn có thể là O(bậc²) cho mỗi cạnh. **Câu hỏi then chốt 2: cần xét bao nhiêu ứng viên?** Các ràng buộc chỉ là: `x ≠ b`, `y ≠ a`, `x ≠ y`. Với `x`, chỉ có **tối đa 2 đỉnh bị cấm** (`b` và `y`). Vậy trong **3 hàng xóm điểm cao nhất** của `a`, luôn còn ít nhất một đỉnh hợp lệ, và nó tốt ít nhất bằng mọi lựa chọn hợp lệ khác. Lập luận tương tự cho `y`.
+- Kết luận: mỗi đỉnh chỉ cần giữ **top 3 hàng xóm** theo điểm, mỗi cạnh chỉ cần 3 × 3 = 9 phép thử.
+
+### Kiến thức cần có trước
+
+- Danh sách kề của đồ thị vô hướng.
+- Sắp xếp theo khóa, hoặc giữ k phần tử lớn nhất.
+- Kỹ thuật **liệt kê phần trung tâm** của một cấu trúc (cạnh giữa, đỉnh giữa) rồi mở rộng hai phía.
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc của đường đi 4 đỉnh, với cạnh giữa được liệt kê:
+
+```mermaid
+flowchart LR
+    X["x<br/>top 3 hàng xóm của a<br/>x ≠ b, x ≠ y"] --- A["a"]
+    A --- B["b"]
+    B --- Y["y<br/>top 3 hàng xóm của b<br/>y ≠ a, y ≠ x"]
+```
+
+Vì sao 3 là đủ: các đỉnh có thể bị cấm đối với `x` chỉ có `b` và `y`.
+
+```mermaid
+flowchart TD
+    T["Top 3 hàng xóm của a:<br/>n1 ≥ n2 ≥ n3"] --> Q{"Bao nhiêu đỉnh bị cấm?"}
+    Q -- "tối đa 2 (b và y)" --> K["Ít nhất 1 trong n1, n2, n3 hợp lệ"]
+    K --> O(["Đỉnh hợp lệ tốt nhất<br/>luôn nằm trong top 3"])
+```
+
+Ví dụ `scores = [5, 2, 9, 8, 4]`, các cạnh `0-1, 1-2, 2-3, 0-2, 1-3, 2-4`. Xét cạnh giữa `(0, 2)`: hàng xóm của 0 là {1, 2}, bỏ 2 còn `x = 1`; hàng xóm của 2 xếp theo điểm là 3 (8), 0 (5), 4 (4), bỏ 0 còn `y = 3`. Đường `1 − 0 − 2 − 3` có tổng 2 + 5 + 9 + 8 = 24, là đáp án.
+
+### Các bước giải
+
+1. Xây danh sách kề; với mỗi đỉnh, sắp xếp hàng xóm theo điểm giảm dần và chỉ giữ 3 đỉnh đầu.
+2. Với mỗi cạnh `(a, b)`:
+   - Với mỗi `x` trong `top[a]` mà `x ≠ b`,
+   - với mỗi `y` trong `top[b]` mà `y ≠ a` và `y ≠ x`,
+   - cập nhật đáp án với `scores[x] + scores[a] + scores[b] + scores[y]`.
+3. Trả về đáp án (giữ -1 nếu không tìm được đường nào).
+
+### Độ phức tạp
+
+- **Thời gian:** O(E log E) cho việc sắp xếp danh sách kề (có thể O(E) nếu chỉ chọn top 3), cộng O(E) cho 9 phép thử mỗi cạnh.
+- **Bộ nhớ:** O(V + E) cho danh sách kề.
+
+### Sau bài này bạn nên biết
+
+- Với đường đi / cấu trúc có độ dài cố định, **liệt kê phần ở giữa** thường giảm độ phức tạp nhiều nhất.
+- Mẫu "**chỉ cần top k ứng viên**": nếu mỗi lựa chọn bị cấm bởi tối đa `k − 1` phần tử khác, giữ `k` ứng viên tốt nhất là đủ để không bỏ lỡ tối ưu.
+- Nhớ kiểm tra đủ các điều kiện phân biệt (`x ≠ b`, `y ≠ a`, `x ≠ y`); thiếu một điều kiện sẽ tạo ra "đường đi" lặp đỉnh.
+- Tổng tối đa 4 × 10^8 vẫn nằm trong `int` 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [1615. Maximal Network Rank](#p1615): liệt kê cặp đỉnh và dùng bậc, cũng chỉ cần xét vài ứng viên bậc cao nhất.
+- [1761. Minimum Degree of a Connected Trio in a Graph](#p1761): tìm cấu trúc 3 đỉnh trong đồ thị bằng cách liệt kê cạnh và đỉnh thứ ba.
+
+### Bài liên quan (cùng tag)
+
+- [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, Sorting)
+- [1311. Get Watched Videos by Your Friends](#p1311) (Array, Graph Theory, Sorting)
+- [1632. Rank Transform of a Matrix](#p1632) (Array, Graph Theory, Sorting)
+- [1697. Checking Existence of Edge Length Limited Paths](#p1697) (Array, Graph Theory, Sorting)
+- [1782. Count Pairs Of Nodes](#p1782) (Array, Graph Theory, Sorting)
+- [2094. Finding 3-Digit Even Numbers](01-mang-va-bang-bam.md#p2094) (Array, Enumeration, Sorting)
+
+---
+
+## <a id="p2258"></a>2258. Escape the Spreading Fire
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/escape-the-spreading-fire/) · [Lời giải 4 ngôn ngữ](../../hard/2258-escape-the-spreading-fire/)
+
+### Bài toán hỏi gì
+
+Trên lưới gồm cỏ, lửa và tường, bạn đứng ở góc trên trái và cần tới nhà an toàn ở góc dưới phải. Mỗi phút bạn đi một bước, sau đó lửa lan sang mọi ô cỏ kề bên. Hỏi bạn có thể đứng chờ ở vị trí xuất phát nhiều nhất bao nhiêu phút mà vẫn thoát được: trả về `-1` nếu không thể thoát, `10^9` nếu chờ bao lâu cũng được. Tới nhà an toàn cùng lúc với lửa vẫn tính là thoát, còn ở các ô khác bạn phải tới trước lửa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng thời gian chờ `t`, mỗi lần mô phỏng lửa và người. Mỗi lần mô phỏng O(m·n), số giá trị `t` cũng tới O(m·n): quá chậm.
+- **Bước một, nhận ra tính đơn điệu:** chờ `t` phút mà thoát được thì chờ ít hơn cũng thoát được. Vậy có thể **tìm kiếm nhị phân trên `t`**, mỗi lần kiểm tra bằng BFS. Đó là lời giải phổ biến, O(m·n·log(m·n)).
+- **Bước hai, bỏ hẳn tìm kiếm nhị phân:** lửa lan không phụ thuộc vào bạn. Một BFS đa nguồn từ mọi ô lửa cho `fire[c]` = phút lửa tới ô `c`. Một BFS từ ô xuất phát cho `me[c]` = thời gian đi bộ ngắn nhất tới `c`.
+- **Câu hỏi then chốt:** nếu chờ `slack = fire[đích] - me[đích]` phút rồi đi theo đường ngắn nhất, lửa có thể chặn bạn ở giữa đường không? Giả sử lửa tới ô `c` trên đường không muộn hơn bạn. Lửa từ `c` đi tiếp tới đích mất không quá `dist(c, đích)`, đúng bằng quãng bạn còn phải đi. Vậy lửa tới đích không muộn hơn bạn, mâu thuẫn với việc đích còn dư thời gian. Nghĩa là trên đường ngắn nhất, **chỉ có thể "hoà" với lửa ở ô ngay trước đích**.
+- Hoà ở ô trước đích là không được phép (chỉ đích mới cho hoà). Đích có đúng hai ô kề (trên và trái). Nếu đi vào qua một ô kề mà lửa tới đó **muộn hơn hẳn** so với độ dư `slack`, ta dùng được trọn `slack`. Nếu không, lửa bám sát ngay sau lưng ở bước cuối và phải chờ bớt một phút: `slack - 1`.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới, đặc biệt **BFS đa nguồn**, xem [994. Rotting Oranges](#p0994).
+- Tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu (lời giải thay thế).
+- Lập luận bất đẳng thức tam giác trên khoảng cách BFS: `dist(a, c) <= dist(a, b) + dist(b, c)`.
+
+### Ý tưởng và sơ đồ
+
+Toàn bộ quyết định sau hai lượt BFS:
+
+```mermaid
+flowchart TD
+    A["BFS lửa: fire[c]<br/>BFS người: me[c]"] --> B{"me[đích] = INF?"}
+    B -- "Có" --> M1(["-1"])
+    B -- "Không" --> C{"fire[đích] = INF?"}
+    C -- "Có" --> BIG(["10^9"])
+    C -- "Không" --> D["slack = fire[đích] - me[đích]"]
+    D --> E{"slack < 0?"}
+    E -- "Có" --> M2(["-1"])
+    E -- "Không" --> F{"Có ô kề đích với<br/>fire - me > slack?"}
+    F -- "Có" --> S(["slack"])
+    F -- "Không" --> S1(["slack - 1"])
+```
+
+Ví dụ nhỏ (S xuất phát, D đích, F lửa, W tường):
+
+```
+S . .
+. W .
+F W D
+```
+
+```mermaid
+flowchart LR
+    A["Người: tới D sau 4 bước<br/>Lửa: F → trái giữa → S → ... → D lúc 6"] --> B["slack = 6 - 4 = 2"]
+    B --> C["Ô kề duy nhất là ô trên D:<br/>me = 3, fire = 5, chênh 2"]
+    C --> D{"2 > slack = 2?"}
+    D -- "Không" --> E(["Đáp án 2 - 1 = 1"])
+```
+
+Chờ 2 phút thì bạn và lửa cùng bước vào ô ngay trên đích ở phút 5: không được phép. Chờ 1 phút thì kịp.
+
+Vì sao "lửa không bao giờ tới đích" nghĩa là an toàn mãi mãi? Mọi ô trên đường đi của bạn đều nối với đích qua cỏ; nếu lửa chạm được một ô trong đó thì cũng lan được tới đích.
+
+### Các bước giải
+
+1. BFS đa nguồn từ mọi ô lửa (chỉ đi qua cỏ) để có `fire`; BFS từ `(0, 0)` để có `me`; ô không tới được mang giá trị INF.
+2. Không tới được đích: trả về `-1`. Lửa không tới đích: trả về `10^9`.
+3. Tính `slack`; âm thì trả về `-1`.
+4. Với hai ô kề đích, nếu ô đó người tới được và `fire - me > slack`, trả về `slack`.
+5. Ngược lại trả về `slack - 1` (có thể bằng `-1`, vẫn đúng nghĩa).
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n): hai lượt BFS và vài phép so sánh.
+- **Bộ nhớ:** O(m·n) cho hai bảng khoảng cách và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **Tách các tác nhân độc lập:** lửa không phụ thuộc người, nên tính trước thời điểm lửa tới mọi ô bằng một BFS duy nhất.
+- Khi đáp án đơn điệu, tìm kiếm nhị phân là lời giải an toàn; nhưng hãy thử hỏi tiếp "điều kiện kiểm tra có dạng đóng không" để bỏ được log.
+- Cẩn thận ranh giới "tới trước" và "tới cùng lúc": chính quy tắc riêng của ô đích sinh ra trường hợp `slack - 1`.
+- Dùng INF là số nguyên lớn (không dùng vô cực thực) để phép trừ `fire - me` không ra kết quả vô nghĩa.
+
+### Bài nâng cao gợi ý
+
+- [1765. Map of Highest Peak](#p1765): BFS đa nguồn để tính khoảng cách từ mọi ô tới nguồn gần nhất.
+- [2812. Find the Safest Path in a Grid](https://leetcode.com/problems/find-the-safest-path-in-a-grid/): BFS đa nguồn từ kẻ trộm rồi tìm đường tối đa hoá khoảng cách nhỏ nhất.
+- [778. Swim in Rising Water](#p0778): tìm kiếm nhị phân trên thời gian kết hợp BFS, cùng kiểu "chờ bao lâu thì đi được".
+- [1631. Path With Minimum Effort](#p1631): tìm kiếm nhị phân trên đáp án cho đường đi trên lưới.
+
+### Bài liên quan (cùng tag)
+
+- [778. Swim in Rising Water](#p0778) (Array, Binary Search, Breadth-First Search, Matrix)
+- [1631. Path With Minimum Effort](#p1631) (Array, Binary Search, Breadth-First Search, Matrix)
+- [1970. Last Day Where You Can Still Cross](#p1970) (Array, Binary Search, Breadth-First Search, Matrix)
+- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p2290"></a>2290. Minimum Obstacle Removal to Reach Corner
+
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [Lời giải 4 ngôn ngữ](../../hard/2290-minimum-obstacle-removal-to-reach-corner/)
+
+### Bài toán hỏi gì
+
+Trên một lưới gồm ô trống (0) và chướng ngại (1), đi theo bốn hướng từ góc trên trái tới góc dưới phải. Hỏi phải dỡ bỏ ít nhất bao nhiêu chướng ngại để có đường đi.
+
+### Cách nghĩ
+
+- **Mô hình hoá:** "dỡ một chướng ngại rồi bước lên nó" chẳng khác gì **trả 1 đồng để vào ô đó**; vào ô trống thì miễn phí. Bài toán thành tìm **đường đi ngắn nhất** trên đồ thị lưới, trọng số cạnh là giá trị của ô đích: 0 hoặc 1.
+- **BFS thường** không dùng được: BFS chỉ đúng khi mọi cạnh cùng trọng số.
+- **Dijkstra với heap** dùng được, O(mn log(mn)). Nhưng ta có thể tốt hơn nhờ một quan sát: chỉ có **hai** loại trọng số.
+- **0-1 BFS:** dùng hàng đợi hai đầu (deque). Đi qua cạnh nặng 0 thì ô mới có cùng khoảng cách với ô hiện tại, nên đẩy vào **đầu** deque; cạnh nặng 1 thì xa hơn đúng 1, đẩy vào **cuối**. Như vậy deque luôn chứa nhiều nhất hai mức khoảng cách liên tiếp và đã được sắp xếp, đúng vai trò của heap mà không tốn log.
+- Có thể dừng ngay khi lấy góc đích ra khỏi deque: lúc đó khoảng cách của nó đã là tối ưu, giống Dijkstra.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới (bốn hướng, kiểm tra biên).
+- Ý tưởng của Dijkstra: lấy ra đỉnh có khoảng cách nhỏ nhất, "nới lỏng" các cạnh.
+- Hàng đợi hai đầu (`deque` trong Python, `LinkedList` trong C#, vòng đệm trong JS/TS).
+
+### Ý tưởng và sơ đồ
+
+Quy tắc đẩy vào deque khi xét một ô láng giềng:
+
+```mermaid
+flowchart TD
+    P["Lấy ô u ở đầu deque<br/>(khoảng cách d)"] --> T{"u là góc đích?"}
+    T -- "Có" --> R(["Trả về d"])
+    T -- "Không" --> N["Xét láng giềng v, w = grid[v]"]
+    N --> B{"d + w < dist[v]?"}
+    B -- "Không" --> N
+    B -- "Có" --> U["dist[v] = d + w"]
+    U --> W{"w = 0?"}
+    W -- "Có" --> F["Đẩy v vào ĐẦU deque"]
+    W -- "Không" --> L["Đẩy v vào CUỐI deque"]
+```
+
+Với lưới `[[0,1,1],[1,1,0],[1,1,0]]`, khoảng cách tốt nhất tới từng ô (số chướng ngại phải dỡ):
+
+```mermaid
+flowchart LR
+    A["(0,0): 0"] --> B["(0,1): 1"]
+    A --> C["(1,0): 1"]
+    B --> D["(0,2): 2"]
+    B --> E["(1,1): 2"]
+    D --> F["(1,2): 2<br/>ô trống, miễn phí"]
+    F --> G["(2,2): 2<br/>ô trống, miễn phí"]
+    G --> R(["Đáp án: 2"])
+```
+
+Hai ô trống cuối cột phải được đẩy vào **đầu** deque nên được xử lý ngay ở mức khoảng cách 2, trước mọi ô ở mức 3.
+
+### Các bước giải
+
+1. `dist` = vô cùng, trừ `dist[0][0] = 0`; đẩy ô xuất phát vào deque.
+2. Lấy ô ở đầu deque; nếu là góc đích thì trả về khoảng cách của nó.
+3. Với mỗi láng giềng trong lưới, chi phí vào là `grid[v]`. Nếu cải thiện được `dist[v]`, cập nhật và đẩy vào đầu (chi phí 0) hoặc cuối (chi phí 1).
+4. Lặp tới khi deque rỗng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n): mỗi ô vào deque nhiều nhất hai lần, mỗi lần xét 4 láng giềng.
+- **Bộ nhớ:** O(m·n) cho mảng khoảng cách và deque.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "ít thao tác nhất trên lưới" thực chất là **đường đi ngắn nhất** với trọng số nằm ở ô đích.
+- Trọng số chỉ gồm 0 và 1 thì dùng **0-1 BFS** thay cho Dijkstra: đơn giản hơn và bỏ được log.
+- Một ô có thể được đẩy hai lần (lần đầu qua cạnh 1, sau đó tốt hơn qua cạnh 0); điều kiện `d + w < dist[v]` lo việc này, không cần mảng "đã thăm" riêng.
+- Trong JS/TS không có deque sẵn; `Array.unshift` là O(n), hãy tự viết vòng đệm.
+
+### Bài nâng cao gợi ý
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368): 0-1 BFS kinh điển, trọng số nằm ở việc đổi hướng mũi tên.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): giới hạn số chướng ngại được phá, cần thêm chiều trạng thái.
+- [1631. Path With Minimum Effort](#p1631): trọng số tuỳ ý, dùng Dijkstra.
+- [778. Swim in Rising Water](#p0778): đường đi tối ưu theo kiểu "max trên đường", Dijkstra hoặc tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (0-1 BFS, Array, Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [743. Network Delay Time](#p0743) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
+- [1514. Path with Maximum Probability](#p1514) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)

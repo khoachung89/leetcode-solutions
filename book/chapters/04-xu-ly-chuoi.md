@@ -188,6 +188,16 @@ flowchart TD
 | 2185 | [Counting Words With a Given Prefix](#p2185) | Dễ | Check each word's prefix directly |
 | 2186 | [Minimum Number of Steps to Make Two Strings Anagram II](#p2186) | Trung bình | Letter count difference |
 | 2194 | [Cells in a Range on an Excel Sheet](#p2194) | Dễ | Nested loops over column and row characters |
+| 2207 | [Maximize Number of Subsequences in a String](#p2207) | Trung bình | Count pairs in one pass; insert at the front or the end |
+| 2223 | [Sum of Scores of Built Strings](#p2223) | Khó | Z-function |
+| 2232 | [Minimize Result by Adding Parentheses to Expression](#p2232) | Trung bình | Enumerate both parenthesis positions |
+| 2243 | [Calculate Digit Sum of a String](#p2243) | Dễ | Simulate rounds of grouping and summing digits |
+| 2255 | [Count Prefixes of a Given String](#p2255) | Dễ | Check each word with a prefix test |
+| 2259 | [Remove Digit From Number to Maximize Result](#p2259) | Dễ | Greedy: first occurrence followed by a larger digit, else the last one |
+| 2264 | [Largest 3-Same-Digit Number in String](#p2264) | Dễ | Scan every window of three characters |
+| 2278 | [Percentage of Letter in String](#p2278) | Dễ | Count then integer division |
+| 2288 | [Apply Discount to Prices](#p2288) | Trung bình | Word-by-word parsing with exact integer cents |
+| 2299 | [Strong Password Checker II](#p2299) | Dễ | Single scan with category flags |
 
 ---
 
@@ -524,8 +534,8 @@ flowchart TD
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [2223. Sum of Scores of Built Strings](#p2223) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
-- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (String, String Matching, Two Pointers)
 
 ---
 
@@ -1101,11 +1111,11 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 ### Bài liên quan (cùng tag)
 
 - [1392. Longest Happy Prefix](#p1392) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Z Algorithm)
 
 ---
 
@@ -1866,8 +1876,8 @@ flowchart TD
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [2223. Sum of Scores of Built Strings](#p2223) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (String, Z Algorithm)
-- [796. Rotate String](#p0796) (String, String Matching)
 
 ---
 
@@ -2782,8 +2792,8 @@ flowchart TD
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [2223. Sum of Scores of Built Strings](#p2223) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
-- [1044. Longest Duplicate Substring](#p1044) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 
 ---
 
@@ -3867,7 +3877,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821): hai lượt quét trái và phải để tìm nguồn gần nhất.
-- [2211. Count Collisions on a Road](https://leetcode.com/problems/count-collisions-on-a-road/): phân tích theo hướng di chuyển, bỏ qua phần "thoát ra ngoài" ở hai mép.
+- [2211. Count Collisions on a Road](07-ngan-xep.md#p2211): phân tích theo hướng di chuyển, bỏ qua phần "thoát ra ngoài" ở hai mép.
 - [735. Asteroid Collision](07-ngan-xep.md#p0735): va chạm theo hướng, giải bằng ngăn xếp.
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042): kết hợp thông tin từ hai phía cho mỗi vị trí.
 
@@ -4883,9 +4893,9 @@ flowchart TD
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, Hash Function, Rolling Hash, Sliding Window, String, Z Algorithm)
 - [1316. Distinct Echo Substrings](#p1316) (Hash Function, Rolling Hash, String, Suffix Array, Suffix Automaton, Suffix Tree)
 - [1923. Longest Common Subpath](05-toan-va-bit.md#p1923) (Binary Search, Hash Function, Rolling Hash, Suffix Array, Suffix Automaton, Suffix Tree)
+- [2223. Sum of Scores of Built Strings](#p2223) (Binary Search, Hash Function, Rolling Hash, String, Suffix Array, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Binary Search, Hash Function, Rolling Hash, Sliding Window)
-- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String, Z Algorithm)
 
 ---
 
@@ -5873,10 +5883,10 @@ Ví dụ `"aaaa"`: các chuỗi dạng `xx` là `"aa"` (ở 0, 1, 2) và `"aaaa"
 
 - [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Suffix Array, Suffix Automaton, Suffix Tree)
 - [1923. Longest Common Subpath](05-toan-va-bit.md#p1923) (Hash Function, Rolling Hash, Suffix Array, Suffix Automaton, Suffix Tree)
+- [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Rolling Hash, String, Suffix Array)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
 - [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String)
 - [336. Palindrome Pairs](#p0336) (Hash Function, String, Trie)
-- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Hash Function, Rolling Hash, String)
 
 ---
 
@@ -6198,11 +6208,11 @@ Ví dụ `s = "aabaaab"`: tới `i = 5`, `k = 2` ("aa") nhưng `s[5] = 'a'` khá
 ### Bài liên quan (cùng tag)
 
 - [214. Shortest Palindrome](#p0214) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Z Algorithm)
 
 ---
 
@@ -8222,12 +8232,12 @@ Ba cặp đó là `("a", "b")` ở `t[0]`, `("ab", "bb")`, và `("a", "b")` ở 
 
 ### Bài liên quan (cùng tag)
 
+- [2272. Substring With Largest Variance](10-quy-hoach-dong.md#p2272) (Dynamic Programming, Enumeration, Hash Table, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Dynamic Programming, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Dynamic Programming, Hash Table, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Dynamic Programming, Hash Table, String)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Dynamic Programming, Hash Table, String)
 - [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828) (Dynamic Programming, Hash Table, String)
-- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, Hash Table, String)
 
 ---
 
@@ -9163,7 +9173,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828): tổng trên mọi chuỗi con, nhưng cần đổi góc nhìn sang đóng góp của từng ký tự để đạt O(n).
-- [2262. Total Appeal of A String](https://leetcode.com/problems/total-appeal-of-a-string/): cùng kiểu "tổng trên mọi chuỗi con", giải O(n) bằng đóng góp.
+- [2262. Total Appeal of A String](10-quy-hoach-dong.md#p2262): cùng kiểu "tổng trên mọi chuỗi con", giải O(n) bằng đóng góp.
 - [1638. Count Substrings That Differ by One Character](#p1638): duyệt cặp chuỗi con bằng cách mở rộng dần, tránh tính lại.
 
 ### Bài liên quan (cùng tag)
@@ -9785,7 +9795,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [2264. Largest 3-Same-Digit Number in String](https://leetcode.com/problems/largest-3-same-digit-number-in-string/): cũng tìm chuỗi con số lớn nhất thỏa điều kiện, luyện so sánh chuỗi số.
+- [2264. Largest 3-Same-Digit Number in String](#p2264): cũng tìm chuỗi con số lớn nhất thỏa điều kiện, luyện so sánh chuỗi số.
 - [1323. Maximum 69 Number](05-toan-va-bit.md#p1323): tham lam trên chữ số, thay đổi chữ số có trọng số cao nhất.
 - [402. Remove K Digits](07-ngan-xep.md#p0402): nâng cao hơn, dùng ngăn xếp đơn điệu để tạo số nhỏ nhất từ các chữ số.
 
@@ -9869,7 +9879,7 @@ Ví dụ `21:30` đến `03:00`: start = 1290, finish = 180 + 1440 = 1620; first
 ### Bài nâng cao gợi ý
 
 - [539. Minimum Time Difference](05-toan-va-bit.md#p0539): cũng chuẩn hóa giờ ra phút và xử lý vòng qua nửa đêm.
-- [2224. Minimum Number of Operations to Convert Time](https://leetcode.com/problems/minimum-number-of-operations-to-convert-time/): làm việc với chênh lệch phút và các bước nhảy cố định.
+- [2224. Minimum Number of Operations to Convert Time](11-tham-lam.md#p2224): làm việc với chênh lệch phút và các bước nhảy cố định.
 - [1736. Latest Time by Replacing Hidden Digits](#p1736): luyện xử lý chuỗi giờ `"HH:MM"` và ràng buộc của từng chữ số.
 
 ### Bài liên quan (cùng tag)
@@ -9949,7 +9959,7 @@ flowchart TD
 
 - [258. Add Digits](05-toan-va-bit.md#p0258): lặp cộng chữ số tới khi còn một chữ số, có công thức O(1).
 - [1629. Slowest Key](#p1629): một bài mô phỏng chuỗi dễ khác để luyện tay.
-- [2243. Calculate Digit Sum of a String](https://leetcode.com/problems/calculate-digit-sum-of-a-string/): mô phỏng cộng chữ số theo nhóm, khó hơn một chút.
+- [2243. Calculate Digit Sum of a String](#p2243): mô phỏng cộng chữ số theo nhóm, khó hơn một chút.
 
 ### Bài liên quan (cùng tag)
 
@@ -10034,7 +10044,7 @@ Nếu dừng ngay khi gặp `change[d] == d`, ta chỉ được `"22321"`, nhỏ
 - [670. Maximum Swap](05-toan-va-bit.md#p0670): một lần hoán đổi để được số lớn nhất, cùng tư duy ưu tiên chữ số cao.
 - [402. Remove K Digits](07-ngan-xep.md#p0402): xóa chữ số để được số nhỏ nhất, tham lam với ngăn xếp đơn điệu.
 - [1053. Previous Permutation With One Swap](11-tham-lam.md#p1053): tham lam theo vị trí để được hoán vị liền trước.
-- [2259. Remove Digit From Number to Maximize Result](https://leetcode.com/problems/remove-digit-from-number-to-maximize-result/): xóa một chữ số để được số lớn nhất.
+- [2259. Remove Digit From Number to Maximize Result](#p2259): xóa một chữ số để được số lớn nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -10288,7 +10298,7 @@ flowchart TD
 
 - [28. Find the Index of the First Occurrence in a String](#p0028): tìm vị trí xuất hiện đầu tiên của chuỗi con, nền tảng của so khớp chuỗi.
 - [392. Is Subsequence](02-hai-con-tro.md#p0392): hai con trỏ trên hai chuỗi, nhưng cho phép bỏ ký tự.
-- [2255. Count Prefixes of a Given String](https://leetcode.com/problems/count-prefixes-of-a-given-string/): kiểm tra từ nào là tiền tố của một chuỗi.
+- [2255. Count Prefixes of a Given String](#p2255): kiểm tra từ nào là tiền tố của một chuỗi.
 - [2185. Counting Words With a Given Prefix](#p2185): ngược lại, đếm từ có một tiền tố cho trước.
 
 ### Bài liên quan (cùng tag)
@@ -10460,9 +10470,9 @@ Hàng LCP chỉ cần một mảng: duyệt `j` **tăng dần** thì `lcp[j + 1]
 - [903. Valid Permutations for DI Sequence](10-quy-hoach-dong.md#p0903) (Dynamic Programming, Prefix Sum, String)
 - [1525. Number of Good Ways to Split a String](01-mang-va-bang-bam.md#p1525) (Dynamic Programming, Prefix Sum, String)
 - [1871. Jump Game VII](10-quy-hoach-dong.md#p1871) (Dynamic Programming, Prefix Sum, String)
+- [2209. Minimum White Tiles After Covering With Carpets](10-quy-hoach-dong.md#p2209) (Dynamic Programming, Prefix Sum, String)
+- [2222. Number of Ways to Select Buildings](10-quy-hoach-dong.md#p2222) (Dynamic Programming, Prefix Sum, String)
 - [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 
 ---
 
@@ -11457,7 +11467,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828): vẫn là đóng góp, nhưng phạm vi của mỗi ký tự bị chặn bởi lần xuất hiện trước và sau của chính nó.
-- [2262. Total Appeal of A String](https://leetcode.com/problems/total-appeal-of-a-string/): biến thể gần, chỉ tính ký tự khác nhau, giải bằng vị trí xuất hiện gần nhất.
+- [2262. Total Appeal of A String](10-quy-hoach-dong.md#p2262): biến thể gần, chỉ tính ký tự khác nhau, giải bằng vị trí xuất hiện gần nhất.
 - [907. Sum of Subarray Minimums](07-ngan-xep.md#p0907): đóng góp của mỗi phần tử khi nó là nhỏ nhất, phạm vi tìm bằng ngăn xếp đơn điệu.
 
 ### Bài liên quan (cùng tag)
@@ -12430,6 +12440,813 @@ flowchart TD
 
 - [168. Excel Sheet Column Title](05-toan-va-bit.md#p0168): đổi số thứ tự cột sang tên cột Excel nhiều chữ cái.
 - [171. Excel Sheet Column Number](05-toan-va-bit.md#p0171): chiều ngược lại, từ tên cột sang số.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2207"></a>2207. Maximize Number of Subsequences in a String
+
+**Độ khó:** Trung bình · **Tag:** String, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-number-of-subsequences-in-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/2207-maximize-number-of-subsequences-in-a-string/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi `text` và một mẫu gồm hai ký tự `pattern = xy`. Được chèn **đúng một** ký tự (là `x` hoặc `y`) vào bất kỳ vị trí nào của `text`. Hãy làm cho số lần `xy` xuất hiện dưới dạng dãy con (không cần liền kề) là lớn nhất, và trả về con số đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử chèn từng ký tự vào từng vị trí (2 · (n + 1) cách), mỗi lần đếm lại dãy con trong O(n): tổng O(n²), quá chậm với n = 10^5.
+- **Câu hỏi 1, đếm cặp có sẵn:** số dãy con `xy` bằng số cặp chỉ số `i < j` với `text[i] = x`, `text[j] = y`. Đi từ trái sang phải, giữ `cntX` = số `x` đã gặp; mỗi khi gặp `y`, nó ghép được với `cntX` chữ `x` phía trước. Đây là mẫu **"đóng góp của từng phần tử"**: không liệt kê cặp, chỉ cộng số lượng.
+- **Câu hỏi 2, chèn ở đâu:** chèn thêm một `x` tạo ra thêm đúng số `y` nằm **sau** nó. Muốn tối đa thì đặt ở **đầu chuỗi**, được thêm `cntY`. Tương tự, chèn `y` ở **cuối chuỗi** được thêm `cntX`. Chọn cái lớn hơn: tham lam ở đây là hiển nhiên vì vị trí cực biên luôn thấy nhiều nhất.
+- **Ca bẫy `x = y`:** ví dụ mẫu `"aa"`. Một ký tự không được ghép với chính nó, nên khi xử lý ký tự hiện tại phải **kiểm tra vai trò `y` trước**, rồi mới tính nó vào `cntX`. Khi đó kết quả là C(m, 2) + m = C(m + 1, 2), đúng với việc thêm một chữ `a`.
+
+### Kiến thức cần có trước
+
+- Đếm dãy con độ dài 2 bằng một lượt quét kèm bộ đếm (tư duy tổng tiền tố).
+- Kiểu `long` trong C#: đáp án có thể vượt 2^31 (tới khoảng 5 · 10^9).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `text = "abdcdbc"`, `pattern = "ac"`:
+
+```mermaid
+flowchart LR
+    A["a: cntX = 1"] --> B["b, d: bỏ qua"]
+    B --> C["c: pairs += 1 → 1<br/>cntY = 1"]
+    C --> D["d, b: bỏ qua"]
+    D --> E["c: pairs += 1 → 2<br/>cntY = 2"]
+    E --> R(["2 + max(cntX = 1, cntY = 2) = 4"])
+```
+
+Chèn `a` ở đầu chuỗi tạo thêm 2 cặp (với hai chữ `c`), tốt hơn chèn `c` ở cuối (chỉ thêm 1 cặp).
+
+Thứ tự kiểm tra cho mỗi ký tự:
+
+```mermaid
+flowchart TD
+    X["Ký tự ch"] --> Q1{"ch == pattern[1]?"}
+    Q1 -- "Có" --> P["pairs += cntX<br/>cntY++"] --> Q2
+    Q1 -- "Không" --> Q2{"ch == pattern[0]?"}
+    Q2 -- "Có" --> C["cntX++"]
+    Q2 -- "Không" --> N(["Ký tự tiếp theo"])
+    C --> N
+```
+
+### Các bước giải
+
+1. `pairs = cntX = cntY = 0`.
+2. Với mỗi ký tự `ch`: nếu `ch == pattern[1]` thì `pairs += cntX`, `cntY++`; sau đó nếu `ch == pattern[0]` thì `cntX++`.
+3. Trả về `pairs + max(cntX, cntY)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt quét.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đếm dãy con `xy` = tổng, trên mỗi `y`, số `x` đứng trước nó. Mở rộng cho dãy con dài hơn bằng chuỗi bộ đếm (`x`, `xy`, `xyz`...).
+- Khi chèn một phần tử để tối đa đóng góp, hãy hỏi "nó đóng góp với những phần tử nào" rồi đặt ở vị trí thấy nhiều phần tử đó nhất.
+- Luôn thử ca hai ký tự trùng nhau; thứ tự cập nhật bộ đếm quyết định đúng sai.
+
+### Bài nâng cao gợi ý
+
+- [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số lần một chuỗi bất kỳ xuất hiện dưới dạng dãy con, tổng quát hoá bằng quy hoạch động.
+- [2222. Number of Ways to Select Buildings](10-quy-hoach-dong.md#p2222): đếm dãy con độ dài 3 như "010", "101" bằng bộ đếm tiền tố.
+- [1930. Unique Length-3 Palindromic Subsequences](02-hai-con-tro.md#p1930): dãy con độ dài 3, kết hợp vị trí xuất hiện đầu và cuối.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Greedy, Prefix Sum)
+
+---
+
+## <a id="p2223"></a>2223. Sum of Scores of Built Strings
+
+**Độ khó:** Khó · **Tag:** String, Binary Search, Rolling Hash, Suffix Array, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-scores-of-built-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2223-sum-of-scores-of-built-strings/)
+
+### Bài toán hỏi gì
+
+Chuỗi được dựng bằng cách lần lượt thêm ký tự vào **đầu**, nên các chuỗi trung gian chính là các hậu tố của chuỗi cuối. Điểm của mỗi hậu tố là độ dài tiền tố chung dài nhất giữa nó và chuỗi đầy đủ. Tính tổng điểm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi hậu tố, so từng ký tự với chuỗi gốc. Tệ nhất (chuỗi toàn `a`) mất O(n²), với n = 10⁵ là 5·10⁹ phép so sánh.
+- **Nhận diện:** "độ dài tiền tố chung dài nhất của `s` và `s[i:]`" chính là định nghĩa của **mảng Z**, `z[i]`. Đáp án là `n + Σ z[i]` (hậu tố ở vị trí 0 là cả chuỗi, điểm `n`).
+- **Vì sao thuật toán Z nhanh:** giữ "cửa sổ" `[left, right)` là đoạn khớp với tiền tố mà vươn xa nhất về bên phải. Với `i` nằm trong cửa sổ, đoạn `s[i..right)` giống hệt `s[i-left..right-left)`, nên ta đã biết trước ít nhất `min(right - i, z[i - left])` ký tự khớp mà không cần so. Chỉ những ký tự vượt quá `right` mới phải so thật, và mỗi lần so thành công thì `right` tiến lên, nên tổng số phép so là O(n).
+- **Cách khác:** băm cuộn + tìm kiếm nhị phân cho mỗi `i` (O(n log n), có rủi ro va chạm), hoặc KMP với chuỗi tiền tố. Z-algorithm là gọn và chính xác nhất cho câu hỏi "khớp với tiền tố".
+
+### Kiến thức cần có trước
+
+- Khái niệm tiền tố, hậu tố.
+- So khớp chuỗi cơ bản: [28. Find the Index of the First Occurrence in a String](#p0028). Biết KMP hoặc hàm tiền tố là lợi thế.
+- Phân tích khấu hao: một con trỏ chỉ tiến, không lùi.
+
+### Ý tưởng và sơ đồ
+
+Mảng Z cho `s = "babab"`:
+
+```mermaid
+flowchart LR
+    S["s = b a b a b"] --> Z0["i=0: cả chuỗi, điểm 5"]
+    S --> Z1["i=1: 'abab' vs 'babab' → 0"]
+    S --> Z2["i=2: 'bab' khớp 3 → z=3<br/>cửa sổ [2, 5)"]
+    S --> Z3["i=3: trong cửa sổ<br/>z[1]=0 → z=0"]
+    S --> Z4["i=4: trong cửa sổ<br/>min(1, z[2]=3)=1 → z=1"]
+    Z0 --> T(["Tổng 5+0+3+0+1 = 9"])
+    Z1 --> T
+    Z2 --> T
+    Z3 --> T
+    Z4 --> T
+```
+
+Quyết định tại mỗi `i`:
+
+```mermaid
+flowchart TD
+    I["Xét i"] --> Q{"i < right?"}
+    Q -- "Có" --> C["z[i] = min(right - i, z[i - left])"]
+    Q -- "Không" --> Z["z[i] = 0"]
+    C --> E["So tiếp: s[z[i]] == s[i + z[i]]?<br/>khớp thì tăng z[i]"]
+    Z --> E
+    E --> U{"i + z[i] > right?"}
+    U -- "Có" --> W["left = i, right = i + z[i]"]
+    U -- "Không" --> A["total += z[i]"]
+    W --> A
+```
+
+### Các bước giải
+
+1. `total = n`, `left = right = 0`, mảng `z` toàn 0.
+2. Với `i` từ 1 tới `n - 1`: nếu `i < right` thì `z[i] = min(right - i, z[i - left])`.
+3. Kéo dài `z[i]` khi ký tự tiếp theo còn khớp với tiền tố.
+4. Nếu `i + z[i] > right`, dời cửa sổ về `[i, i + z[i])`.
+5. Cộng `z[i]` vào `total`; trả về `total` (kiểu 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phép so thành công đẩy `right` lên một bước.
+- **Bộ nhớ:** O(n) cho mảng Z.
+
+### Sau bài này bạn nên biết
+
+- Câu hỏi "khớp bao xa với **tiền tố**" tại mọi vị trí là tín hiệu dùng **Z-function**.
+- Mẫu "cửa sổ vươn xa nhất" tái sử dụng kết quả cũ, giống thuật toán Manacher cho palindrome.
+- Tổng có thể cỡ n²/2 ≈ 5·10⁹, vượt 32 bit: dùng `long`.
+- Z-function và hàm tiền tố KMP chuyển đổi được cho nhau; nắm một cái là hiểu cái kia.
+
+### Bài nâng cao gợi ý
+
+- [28. Find the Index of the First Occurrence in a String](#p0028): tìm mẫu trong chuỗi; ghép `pattern + '#' + text` rồi dùng mảng Z.
+- [214. Shortest Palindrome](#p0214): tìm tiền tố đối xứng dài nhất bằng KMP hoặc Z trên chuỗi ghép.
+- [1392. Longest Happy Prefix](#p1392): tiền tố đồng thời là hậu tố, dùng hàm tiền tố hoặc Z.
+- [459. Repeated Substring Pattern](#p0459): kiểm tra chu kỳ của chuỗi bằng hàm tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [214. Shortest Palindrome](#p0214) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [1044. Longest Duplicate Substring](#p1044) (Binary Search, Hash Function, Rolling Hash, String, Suffix Array, Z Algorithm)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
+- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+
+---
+
+## <a id="p2232"></a>2232. Minimize Result by Adding Parentheses to Expression
+
+**Độ khó:** Trung bình · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-result-by-adding-parentheses-to-expression/) · [Lời giải 4 ngôn ngữ](../../medium/2232-minimize-result-by-adding-parentheses-to-expression/)
+
+### Bài toán hỏi gì
+
+Cho một biểu thức dạng `A+B` với hai số nguyên dương. Chèn một dấu `(` vào trước hoặc bên trong `A` và một dấu `)` vào bên trong hoặc sau `B` (dấu `+` phải nằm giữa hai ngoặc). Các chữ số dính vào ngoặc từ bên ngoài được hiểu là phép nhân. Tìm cách chèn cho giá trị nhỏ nhất và trả về biểu thức đã chèn ngoặc.
+
+### Cách nghĩ
+
+- Thoạt nhìn giống bài phân tích biểu thức, dễ nghĩ tới ngăn xếp hay đệ quy. Nhưng hãy đếm **có bao nhiêu cách đặt ngoặc**: ngoặc trái có tối đa `len(A)` vị trí, ngoặc phải có tối đa `len(B)` vị trí. Biểu thức dài tối đa 10 ký tự, nên chỉ có vài chục cách. **Liệt kê tất cả** là lời giải đúng đắn.
+- Việc còn lại là mô tả giá trị của một cách đặt ngoặc thật gọn. Ngoặc trái cắt `A` thành **tiền tố ngoài** `p` và **phần trong** `a`; ngoặc phải cắt `B` thành **phần trong** `b` và **hậu tố ngoài** `s`. Giá trị là `p × (a + b) × s`.
+- Chi tiết dễ sai: khi `p` hoặc `s` **rỗng** thì không có phép nhân, tức là nhân với **1**, chứ không phải 0. Còn `a` và `b` không bao giờ rỗng vì mỗi bên ngoặc phải chứa ít nhất một chữ số.
+- Khi tìm được giá trị nhỏ hơn, ta lưu luôn chuỗi kết quả. Nếu nhiều cách cùng nhỏ nhất, trả về cách nào cũng được.
+
+### Kiến thức cần có trước
+
+- Cắt chuỗi (slice / substring) và chuyển chuỗi chữ số thành số.
+- Tư duy **liệt kê toàn bộ** (brute force) khi không gian tìm kiếm nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Một cách đặt ngoặc chia biểu thức thành bốn mảnh:
+
+```mermaid
+flowchart LR
+    P["p: tiền tố ngoài của A<br/>(rỗng = 1)"] --> M["( a + b )<br/>phần trong ngoặc"]
+    M --> S["s: hậu tố ngoài của B<br/>(rỗng = 1)"]
+    S --> V(["Giá trị = p × (a + b) × s"])
+```
+
+Với `"12+34"`, liệt kê đủ 2 × 2 = 4 cách:
+
+```mermaid
+flowchart TD
+    E["12+34"] --> C1["(12+3)4 = 15 × 4 = 60"]
+    E --> C2["(12+34) = 46"]
+    E --> C3["1(2+3)4 = 1 × 5 × 4 = 20"]
+    E --> C4["1(2+34) = 1 × 36 = 36"]
+    C3 --> R(["Nhỏ nhất: 1(2+3)4"])
+```
+
+Để ý cách `1(2+3)4` thắng vì nhân với 1 không làm tăng giá trị, còn việc thu nhỏ tổng bên trong (5 thay vì 46) có lợi hơn hệ số nhân 4 bên ngoài.
+
+### Các bước giải
+
+1. Tìm vị trí `plus` của dấu `+`.
+2. Với mỗi `i` từ 0 tới `plus - 1` (ngoặc trái đặt trước ký tự `i`) và mỗi `j` từ `plus + 2` tới `n` (ngoặc phải đặt trước ký tự `j`):
+   - `p` = số tạo từ `expression[0..i)` hoặc 1 nếu rỗng; `a` = `expression[i..plus)`.
+   - `b` = `expression[plus+1..j)`; `s` = `expression[j..n)` hoặc 1 nếu rỗng.
+   - Tính `p × (a + b) × s`; nếu nhỏ hơn giá trị tốt nhất thì lưu lại cùng chuỗi đã chèn ngoặc.
+3. Trả về chuỗi tốt nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n³): O(n²) cách đặt ngoặc, mỗi cách tốn O(n) để cắt chuỗi và đổi sang số; với n ≤ 10 là rất nhỏ.
+- **Bộ nhớ:** O(n) cho các chuỗi tạm.
+
+### Sau bài này bạn nên biết
+
+- **Đọc giới hạn trước khi nghĩ thuật toán**: n ≤ 10 là tín hiệu rằng liệt kê toàn bộ là đủ, đừng phức tạp hóa.
+- Biểu diễn mỗi lựa chọn bằng vài tham số (`i`, `j`) rồi viết công thức giá trị theo tham số giúp code ngắn và ít lỗi.
+- Phần tử trung lập của phép nhân là **1**: "không có thừa số" nghĩa là nhân 1.
+
+### Bài nâng cao gợi ý
+
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241): đặt ngoặc theo mọi cách cho biểu thức nhiều toán tử, cần chia để trị.
+- [282. Expression Add Operators](09-quay-lui.md#p0282): liệt kê cách chèn toán tử vào chuỗi chữ số, quay lui có xử lý thứ tự ưu tiên của phép nhân.
+- [227. Basic Calculator II](07-ngan-xep.md#p0227): tính giá trị biểu thức có `+ - * /`, nền tảng cho các bài phân tích biểu thức.
+
+### Bài liên quan (cùng tag)
+
+- [816. Ambiguous Coordinates](#p0816) (Enumeration, String)
+- [906. Super Palindromes](05-toan-va-bit.md#p0906) (Enumeration, String)
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Enumeration, String)
+- [1625. Lexicographically Smallest String After Applying Operations](#p1625) (Enumeration, String)
+- [1638. Count Substrings That Differ by One Character](#p1638) (Enumeration, String)
+- [1849. Splitting a String Into Descending Consecutive Values](09-quay-lui.md#p1849) (Enumeration, String)
+
+---
+
+## <a id="p2243"></a>2243. Calculate Digit Sum of a String
+
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-digit-sum-of-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/2243-calculate-digit-sum-of-a-string/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ số và số `k`. Lặp lại thao tác: chia chuỗi thành từng khối `k` ký tự liên tiếp (khối cuối có thể ngắn hơn), thay mỗi khối bằng tổng các chữ số của nó viết dưới dạng thập phân, rồi nối lại. Dừng khi độ dài chuỗi không vượt quá `k` và trả về chuỗi đó.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: đề đã mô tả sẵn quy trình, việc của ta là làm đúng từng bước, không cần mẹo.
+- Câu hỏi đáng đặt ra trước khi viết vòng lặp `while`: **vòng lặp có chắc dừng không, và dừng nhanh không?** Một khối `k` chữ số có tổng tối đa `9k`, số này chỉ có khoảng `log10(9k) + 1` chữ số. Với `k ≥ 3`, mỗi vòng chuỗi ngắn đi rất nhiều. Với `k = 2`, khối `"99"` thành `"18"` (giữ nguyên độ dài) nhưng vòng sau `"18"` lại thành `"9"`, nên chuỗi vẫn co lại sau vài vòng.
+- Chi tiết dễ sai: **khối cuối ngắn hơn `k`** vẫn phải được cộng. Dùng `min(i + k, len)` hoặc cắt chuỗi `s[i:i+k]` là an toàn.
+- Một chi tiết nữa: tổng được ghi lại **dưới dạng chuỗi**, nên tổng `0` của khối `"000"` vẫn là ký tự `"0"`, không bị mất.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo bước nhảy `k`, cắt chuỗi con.
+- Chuyển ký tự chữ số thành số (`c - '0'`) và số thành chuỗi.
+- Bài cộng chữ số lặp lại tương tự: [2180. Count Integers With Even Digit Sum](05-toan-va-bit.md#p2180) hay [258. Add Digits](05-toan-va-bit.md#p0258).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "11111222223"`, `k = 3`:
+
+```mermaid
+flowchart TD
+    A["'11111222223'<br/>khối: 111 | 112 | 222 | 23"] --> B["tổng: 3 | 4 | 6 | 5<br/>chuỗi mới '3465'"]
+    B --> C["độ dài 4 > 3<br/>khối: 346 | 5"]
+    C --> D["tổng: 13 | 5<br/>chuỗi mới '135'"]
+    D --> E(["độ dài 3 ≤ 3: trả về '135'"])
+```
+
+Mỗi vòng lặp làm đúng một việc:
+
+```mermaid
+flowchart LR
+    S{"len(s) > k?"} -- "Không" --> R(["trả về s"])
+    S -- "Có" --> G["cắt thành khối k ký tự"]
+    G --> T["cộng chữ số từng khối"]
+    T --> J["nối các tổng thành chuỗi mới"]
+    J --> S
+```
+
+### Các bước giải
+
+1. Trong khi `len(s) > k`:
+   1. Duyệt `i = 0, k, 2k, ...`.
+   2. Cộng các chữ số của `s[i : i + k]`, nối tổng (dạng chuỗi) vào chuỗi mới.
+   3. Gán `s` bằng chuỗi mới.
+2. Trả về `s`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho vòng đầu; các vòng sau làm việc trên chuỗi ngắn dần nên tổng cộng vẫn cỡ O(n) (n ≤ 100).
+- **Bộ nhớ:** O(n) cho chuỗi mới của mỗi vòng.
+
+### Sau bài này bạn nên biết
+
+- Với bài mô phỏng, hãy tự hỏi **điều kiện dừng có đảm bảo không** trước khi viết `while`; đây là nơi dễ sinh vòng lặp vô hạn.
+- Luôn xử lý **khối cuối không đủ độ dài** khi chia mảng/chuỗi thành nhóm.
+- Trong C#/Java, nối chuỗi trong vòng lặp nên dùng `StringBuilder` để tránh tạo nhiều chuỗi tạm.
+- Đếm chữ số của tổng giúp ước lượng nhanh tốc độ co lại của dữ liệu.
+
+### Bài nâng cao gợi ý
+
+- [258. Add Digits](05-toan-va-bit.md#p0258): cộng chữ số lặp đến khi còn một chữ số, có lời giải O(1) bằng đồng dư 9.
+- [1945. Sum of Digits of String After Convert](#p1945): biến đổi chuỗi rồi cộng chữ số nhiều lần.
+- [2180. Count Integers With Even Digit Sum](05-toan-va-bit.md#p2180): dùng tổng chữ số làm tiêu chí đếm.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Simulation, String)
+- [67. Add Binary](#p0067) (Simulation, String)
+- [68. Text Justification](#p0068) (Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Simulation, String)
+- [415. Add Strings](#p0415) (Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Simulation, String)
+
+---
+
+## <a id="p2255"></a>2255. Count Prefixes of a Given String
+
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefixes-of-a-given-string/) · [Lời giải 4 ngôn ngữ](../../easy/2255-count-prefixes-of-a-given-string/)
+
+### Bài toán hỏi gì
+
+Cho danh sách từ (có thể lặp) và chuỗi `s`. Đếm số từ trong danh sách là tiền tố của `s`, từ lặp được tính riêng từng lần.
+
+### Cách nghĩ
+
+- Một từ `w` là tiền tố của `s` khi `len(w) ≤ len(s)` và `w` trùng với `len(w)` ký tự đầu của `s`. Hàm có sẵn `startsWith` kiểm tra đúng điều này.
+- Mỗi từ được kiểm tra độc lập, nên chỉ cần một vòng lặp và một bộ đếm.
+- **Khi nào cần nghĩ sâu hơn?** Nếu có rất nhiều chuỗi `s` truy vấn, ta sẽ dựng **cây tiền tố (trie)** từ danh sách từ và đi dọc `s` một lần để đếm. Với một chuỗi `s` duy nhất, kiểm tra trực tiếp đã tối ưu về độ phức tạp.
+- Chi tiết: từ dài hơn `s` không bao giờ là tiền tố; `startsWith` tự xử lý trường hợp này. Trong C# nên truyền `StringComparison.Ordinal` để so sánh từng ký tự, không phụ thuộc văn hoá.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi và khái niệm tiền tố.
+- Tiền tố chung dài nhất: [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `words = ["a","b","c","ab","bc","abc"]`, `s = "abc"`:
+
+```mermaid
+flowchart LR
+    W1["'a'"] -- "khớp" --> C(["đếm = 3"])
+    W4["'ab'"] -- "khớp" --> C
+    W6["'abc'"] -- "khớp" --> C
+    W2["'b'"] -. "không" .-> X["bỏ qua"]
+    W3["'c'"] -. "không" .-> X
+    W5["'bc'"] -. "không" .-> X
+```
+
+```mermaid
+flowchart TD
+    S["với mỗi từ w"] --> Q{"s bắt đầu bằng w?"}
+    Q -- "Có" --> I["đếm += 1"]
+    Q -- "Không" --> N["bỏ qua"]
+```
+
+### Các bước giải
+
+1. Khởi tạo bộ đếm bằng 0.
+2. Với mỗi từ, nếu `s` bắt đầu bằng từ đó thì tăng bộ đếm.
+3. Trả về bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ), mỗi lần kiểm tra so sánh tối đa `len(w)` ký tự.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Dùng hàm `startsWith` của thư viện thay vì cắt chuỗi con (`s[:len(w)]` tạo chuỗi mới).
+- Khi số truy vấn lớn, chuyển sang **trie** để chia sẻ phần tiền tố chung.
+- Đề nói "tính cả lặp" thì không khử trùng danh sách từ.
+
+### Bài nâng cao gợi ý
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014): tiền tố chung dài nhất của một tập chuỗi.
+- [2185. Counting Words With a Given Prefix](#p2185): chiều ngược lại, đếm từ có một tiền tố cho trước.
+- [1455. Check If a Word Occurs As a Prefix of Any Word in a Sentence](#p1455): kiểm tra tiền tố trong câu.
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): cấu trúc dữ liệu cho truy vấn tiền tố số lượng lớn.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p2259"></a>2259. Remove Digit From Number to Maximize Result
+
+**Độ khó:** Dễ · **Tag:** String, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-digit-from-number-to-maximize-result/) · [Lời giải 4 ngôn ngữ](../../easy/2259-remove-digit-from-number-to-maximize-result/)
+
+### Bài toán hỏi gì
+
+Cho một số dưới dạng chuỗi chữ số và một chữ số có xuất hiện trong đó. Xoá đúng một lần xuất hiện của chữ số này sao cho số còn lại lớn nhất, trả về dưới dạng chuỗi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử xoá từng vị trí chứa chữ số đó, so sánh các chuỗi kết quả (cùng độ dài nên so sánh chuỗi chính là so sánh số). O(n²) nhưng n chỉ tới 100 nên vẫn chạy được. Tuy vậy, hiểu vì sao có lời giải tham lam mới là bài học.
+- **Câu hỏi then chốt:** xoá ở vị trí `i` thay đổi số như thế nào? Mọi thứ bên trái `i` giữ nguyên, còn ô `i` bây giờ chứa `number[i + 1]`. Hai kết quả cùng độ dài được quyết định ở **vị trí khác nhau đầu tiên**.
+- Nếu `number[i + 1] > digit`, xoá ở `i` làm số **tăng** ngay tại vị trí `i`. Tăng càng sớm (càng bên trái) càng có lợi, nên lần xuất hiện **đầu tiên** thoả điều kiện này là đáp án.
+- Nếu không có vị trí nào như vậy, xoá ở đâu cũng làm số không tăng tại chỗ xoá. Khi đó nên xoá **càng về bên phải càng tốt**, để phần đầu giữ nguyên lâu nhất: chọn lần xuất hiện **cuối cùng**.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi theo thứ tự từ điển; với chuỗi số cùng độ dài, thứ tự từ điển trùng với thứ tự giá trị.
+- Lập luận tham lam bằng "vị trí khác nhau đầu tiên".
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A["Duyệt i từ trái sang phải"] --> B{"number[i] = digit?"}
+    B -- "Không" --> A
+    B -- "Có" --> C["last = i"]
+    C --> D{"number[i + 1] > digit?"}
+    D -- "Có" --> E(["Xoá tại i ngay"])
+    D -- "Không" --> A
+    A -- "Hết chuỗi" --> F(["Xoá tại last"])
+```
+
+Hai ví dụ:
+
+```mermaid
+flowchart LR
+    subgraph X["number = 1231, digit = 1"]
+        X1["i = 0: sau là 2 > 1"] --> X2(["Xoá i = 0: 231"])
+    end
+    subgraph Y["number = 551, digit = 5"]
+        Y1["i = 0: sau là 5, không lớn hơn"] --> Y2["i = 1: sau là 1, không lớn hơn"] --> Y3(["Xoá last = 1: 51"])
+    end
+```
+
+### Các bước giải
+
+1. Duyệt chuỗi, mỗi khi gặp `digit` thì ghi `last = i`.
+2. Nếu ký tự kế tiếp lớn hơn `digit`, dừng lại ngay.
+3. Trả về chuỗi bỏ đi ký tự tại `last`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt duyệt và một lần cắt ghép chuỗi.
+- **Bộ nhớ:** O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Với số nhiều chữ số, **vị trí khác nhau đầu tiên** quyết định thứ tự: tối ưu chữ số bên trái trước.
+- Mẫu "xoá chữ số khi chữ số sau lớn hơn" là hạt nhân của bài xoá k chữ số bằng ngăn xếp đơn điệu.
+- Trường hợp không tìm được vị trí làm tăng: đừng quên quy tắc dự phòng "xoá lần cuối".
+
+### Bài nâng cao gợi ý
+
+- [402. Remove K Digits](07-ngan-xep.md#p0402): xoá k chữ số để số nhỏ nhất, tổng quát hoá bằng ngăn xếp đơn điệu.
+- [1323. Maximum 69 Number](05-toan-va-bit.md#p1323): đổi một chữ số để số lớn nhất, cùng nguyên tắc ưu tiên bên trái.
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316): tham lam theo thứ tự từ điển với ngăn xếp, khó hơn nhiều.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+- [420. Strong Password Checker](#p0420) (Greedy, String)
+
+---
+
+## <a id="p2264"></a>2264. Largest 3-Same-Digit Number in String
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-3-same-digit-number-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/2264-largest-3-same-digit-number-in-string/)
+
+### Bài toán hỏi gì
+
+Trong một chuỗi chữ số, tìm chuỗi con dài 3 gồm cùng một chữ số lặp lại mà có giá trị lớn nhất; nếu không có thì trả về chuỗi rỗng.
+
+### Cách nghĩ
+
+- Mọi ứng viên đều dài đúng 3, nên chỉ cần xét **mọi cửa sổ 3 ký tự liên tiếp**: n - 2 cửa sổ, mỗi cửa sổ kiểm tra O(1).
+- So sánh ứng viên: hai chuỗi `"ddd"` cùng độ dài, nên chuỗi có chữ số lớn hơn thì lớn hơn. Chỉ cần nhớ **chữ số lớn nhất** đã gặp.
+- Bẫy duy nhất: `"000"` là một đáp án hợp lệ. Nếu dùng "chữ số lớn nhất = 0" làm giá trị khởi đầu thì không phân biệt được "tìm thấy 000" với "không tìm thấy gì". Hãy khởi đầu bằng `-1` hoặc chuỗi rỗng.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi với cửa sổ kích thước cố định.
+- So sánh chuỗi cùng độ dài theo thứ tự từ điển.
+
+### Ý tưởng và sơ đồ
+
+Với `num = "6777133339"`:
+
+```mermaid
+flowchart LR
+    A["677: không"] --> B["777: có, best = 7"]
+    B --> C["771, 713, 133: không"]
+    C --> D["333: có, 3 < 7"]
+    D --> E["333, 339: giữ 7"]
+    E --> R(["Đáp án 777"])
+```
+
+Quy tắc cho mỗi cửa sổ:
+
+```mermaid
+flowchart TD
+    W["Cửa sổ num[i..i+2]"] --> Q{"Ba ký tự bằng nhau?"}
+    Q -- "Không" --> N["Sang i + 1"]
+    Q -- "Có" --> M["best = max(best, num[i])"]
+    M --> N
+    N -- "Hết" --> F{"best = -1?"}
+    F -- "Có" --> E1(["Chuỗi rỗng"])
+    F -- "Không" --> E2(["best lặp 3 lần"])
+```
+
+### Các bước giải
+
+1. Đặt `best = -1` (chưa tìm thấy).
+2. Với mỗi `i` sao cho `i + 2 < n`, nếu `num[i] == num[i+1] == num[i+2]` thì cập nhật `best` bằng chữ số lớn hơn.
+3. Trả về chữ số `best` lặp ba lần, hoặc chuỗi rỗng nếu `best = -1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài có ứng viên **độ dài cố định** thường chỉ cần quét mọi cửa sổ, không cần thuật toán phức tạp.
+- Chọn giá trị khởi đầu **nằm ngoài miền** đáp án (`-1`, rỗng, null) để phân biệt "không có" với giá trị nhỏ nhất hợp lệ.
+- Có thể dừng sớm nếu gặp `"999"`, nhưng không thay đổi độ phức tạp.
+
+### Bài nâng cao gợi ý
+
+- [1446. Consecutive Characters](#p1446): độ dài đoạn ký tự giống nhau dài nhất, đếm theo nhóm.
+- [830. Positions of Large Groups](#p0830): liệt kê các nhóm ký tự giống nhau dài từ 3 trở lên.
+- [1869. Longer Contiguous Segments of Ones than Zeros](#p1869): so sánh đoạn liên tiếp dài nhất của hai loại ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2278"></a>2278. Percentage of Letter in String
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/percentage-of-letter-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/2278-percentage-of-letter-in-string/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi và một chữ cái, tính xem chữ cái đó chiếm bao nhiêu phần trăm số ký tự của chuỗi, làm tròn xuống thành số nguyên.
+
+### Cách nghĩ
+
+- Chỉ cần hai con số: số lần chữ cái xuất hiện (`cnt`) và độ dài chuỗi (`n`). Một lượt duyệt là đủ.
+- Điểm duy nhất cần cẩn thận là **thứ tự nhân và chia**. Nếu chia trước (`cnt / n`) bằng phép chia nguyên thì kết quả gần như luôn là 0. Hãy **nhân 100 trước rồi mới chia**: `cnt * 100 / n`.
+- Phép chia nguyên của số không âm vốn đã làm tròn xuống, nên không cần `floor` hay số thực (trong JS/TS thì phép chia ra số thực, nên dùng `Math.floor`).
+- Tránh dùng số thực rồi làm tròn kiểu `floor(cnt / n * 100)`: sai số dấu phẩy động có thể biến 57 thành 56,99999 và làm tròn xuống sai.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi và đếm ký tự.
+- Phép chia nguyên và cách nó làm tròn ở từng ngôn ngữ (Python `//`, C# `/` trên `int`, JS cần `Math.floor`).
+
+### Ý tưởng và sơ đồ
+
+Với chuỗi `"foobar"` và chữ `'o'`:
+
+```mermaid
+flowchart LR
+    A["Đếm 'o' trong 'foobar'<br/>cnt = 2"] --> B["Nhân trước: 2 * 100 = 200"]
+    B --> C["Chia nguyên cho n = 6<br/>200 / 6 = 33 (dư 2)"]
+    C --> R(["Kết quả 33"])
+```
+
+So sánh hai cách viết công thức:
+
+```mermaid
+flowchart TD
+    X["cnt = 2, n = 6"] --> P{"Thứ tự phép tính?"}
+    P -- "Chia trước: 2 / 6 = 0" --> W["0 * 100 = 0 (sai)"]
+    P -- "Nhân trước: 200 / 6" --> OK["33 (đúng)"]
+```
+
+### Các bước giải
+
+1. Đếm số ký tự bằng `letter` trong `s`.
+2. Trả về `cnt * 100 / len(s)` bằng phép chia nguyên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), duyệt chuỗi một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi tính phần trăm hay tỉ lệ bằng số nguyên: **nhân trước, chia sau** để không mất phần lẻ.
+- Phép chia nguyên trên số không âm là làm tròn xuống; với số âm thì mỗi ngôn ngữ làm tròn khác nhau (Python về âm vô cùng, C#/Java về 0).
+- Tránh số thực khi bài toán yêu cầu kết quả nguyên chính xác.
+
+### Bài nâng cao gợi ý
+
+- [2283. Check if Number Has Equal Digit Count and Digit Value](01-mang-va-bang-bam.md#p2283): đếm tần suất bằng mảng nhỏ rồi so sánh theo vị trí.
+- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387): đếm tần suất ký tự rồi duyệt lại lần hai.
+- [1897. Redistribute Characters to Make All Strings Equal](01-mang-va-bang-bam.md#p1897): đếm ký tự và kiểm tra tính chia hết.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2288"></a>2288. Apply Discount to Prices
+
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-discount-to-prices/) · [Lời giải 4 ngôn ngữ](../../medium/2288-apply-discount-to-prices/)
+
+### Bài toán hỏi gì
+
+Trong một câu, một từ được coi là **giá tiền** khi nó gồm dấu `$` rồi tới ít nhất một chữ số và không có gì khác. Giảm mọi giá tiền theo một tỉ lệ phần trăm cho trước, viết lại với đúng hai chữ số thập phân; các từ khác giữ nguyên.
+
+### Cách nghĩ
+
+Bài chia làm hai việc độc lập, và cả hai đều có bẫy:
+
+- **Nhận diện giá tiền.** Phải kiểm tra trọn vẹn cả từ: ký tự đầu là `$`, độ dài ít nhất 2, và **mọi** ký tự còn lại là chữ số. Các từ như `$`, `$1a`, `5$`, `$10$` đều không phải giá. Dùng biểu thức chính quy kiểu "tìm số sau dấu `$`" trên cả câu rất dễ bắt nhầm, nên tách câu thành từ rồi xét từng từ.
+- **Tính và định dạng.** Cách ngây thơ là `price * (1 - d/100)` bằng số thực rồi làm tròn 2 chữ số. Với giá tới 10 chữ số, số thực dấu phẩy động có thể sai ở chữ số cuối, và mỗi ngôn ngữ làm tròn một kiểu.
+- **Câu hỏi mở khoá:** có cách nào tính **chính xác** không? Có: đổi sang **xu**. Giá gốc là `price * 100` xu; giữ lại `(100 - d) / 100` phần, số 100 triệt tiêu, nên giá mới bằng đúng `price * (100 - d)` xu, một số nguyên. Phần nguyên là `cents // 100`, hai chữ số lẻ là `cents % 100` (đệm số 0 ở đầu). Không còn làm tròn gì cả.
+- Kiểm tra độ lớn: `price < 10^10`, nhân với tối đa 100 được dưới `10^12`; vừa `long` của C# và vẫn chính xác trong `number` của JavaScript (tới khoảng `9·10^15`).
+
+### Kiến thức cần có trước
+
+- Tách xâu theo dấu cách và ghép lại.
+- Kiểm tra một ký tự có phải chữ số.
+- Ý tưởng "dùng số nguyên cho tiền" (đơn vị nhỏ nhất là xu) để tránh sai số dấu phẩy động.
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho từng từ:
+
+```mermaid
+flowchart TD
+    W["Từ w"] --> A{"w[0] là '$' và độ dài ≥ 2?"}
+    A -- "Không" --> K["Giữ nguyên"]
+    A -- "Có" --> B{"Mọi ký tự sau '$' đều là chữ số?"}
+    B -- "Không" --> K
+    B -- "Có" --> C["cents = price × (100 − d)"]
+    C --> F["'$' + cents // 100 + '.' + cents % 100 (2 chữ số)"]
+```
+
+Một vài ví dụ với `d = 50` và `d = 33`:
+
+```mermaid
+flowchart LR
+    P1["$1, d = 50"] --> Q1["cents = 1 × 50 = 50"] --> R1(["$0.50"])
+    P2["$2, d = 50"] --> Q2["cents = 2 × 50 = 100"] --> R2(["$1.00"])
+    P3["$3, d = 33"] --> Q3["cents = 3 × 67 = 201"] --> R3(["$2.01"])
+```
+
+### Các bước giải
+
+1. Tách câu theo dấu cách thành danh sách từ.
+2. Với mỗi từ là giá tiền: đọc `price` (số nguyên 64 bit), tính `cents = price * (100 - discount)`, thay từ bằng `$` + `cents // 100` + `.` + `cents % 100` đệm thành 2 chữ số.
+3. Ghép các từ bằng một dấu cách và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) theo độ dài câu: mỗi ký tự được xét một số lần không đổi.
+- **Bộ nhớ:** O(n) cho danh sách từ và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Với tiền tệ, hãy tính bằng **số nguyên đơn vị nhỏ nhất** thay vì số thực; định dạng chỉ là chia và lấy dư.
+- Khi đề định nghĩa "một từ hợp lệ", kiểm tra **toàn bộ** từ, đừng chỉ tìm mẫu con.
+- Cẩn thận tràn số: 10 chữ số đã vượt `int` 32 bit, phải dùng `long`.
+- Nhớ đệm số 0: 5 xu phải in thành `.05`, không phải `.5`.
+
+### Bài nâng cao gợi ý
+
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592): lại tính chính xác bằng số nguyên (phân số) thay cho số thực.
+- [2042. Check if Numbers Are Ascending in a Sentence](#p2042): tách câu và nhận diện từ là số.
+- [1592. Rearrange Spaces Between Words](01-mang-va-bang-bam.md#p1592): luyện thêm tách và ghép từ.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2299"></a>2299. Strong Password Checker II
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/strong-password-checker-ii/) · [Lời giải 4 ngôn ngữ](../../easy/2299-strong-password-checker-ii/)
+
+### Bài toán hỏi gì
+
+Kiểm tra một mật khẩu có "mạnh" hay không: dài ít nhất 8 ký tự, có ít nhất một chữ thường, một chữ hoa, một chữ số và một ký tự đặc biệt thuộc tập `!@#$%^&*()-+`, đồng thời không có hai ký tự giống nhau đứng cạnh nhau.
+
+### Cách nghĩ
+
+- Đây là bài **kiểm tra nhiều điều kiện**. Cách viết vụng là mỗi điều kiện một vòng lặp (hoặc một biểu thức chính quy), vừa dài vừa dễ sót.
+- **Quan sát:** mọi điều kiện đều **cục bộ**: điều kiện "có loại ký tự X" chỉ cần nhìn từng ký tự, điều kiện "không lặp kề nhau" chỉ cần so ký tự với ký tự ngay trước. Vậy **một lượt quét** là đủ, với bốn cờ boolean ghi nhận loại ký tự đã gặp.
+- **Dừng sớm:** điều kiện độ dài kiểm tra ngay từ đầu; gặp hai ký tự kề nhau giống nhau thì trả `false` luôn, không cần quét tiếp.
+- Cẩn thận định nghĩa "ký tự đặc biệt": chỉ những ký tự trong tập đề cho; ký tự khác (ví dụ dấu cách hay `?`) không đánh dấu cờ nào, nhưng cũng không làm mật khẩu sai.
+
+### Kiến thức cần có trước
+
+- Duyệt xâu và so sánh ký tự với ký tự trước nó.
+- Phân loại ký tự: `islower`/`isupper`/`isdigit` hoặc so khoảng `'a'..'z'`, `'A'..'Z'`, `'0'..'9'`.
+
+### Ý tưởng và sơ đồ
+
+Luồng kiểm tra:
+
+```mermaid
+flowchart TD
+    S["Mật khẩu p"] --> L{"|p| ≥ 8?"}
+    L -- "Không" --> F(["false"])
+    L -- "Có" --> X["Duyệt từng ký tự ch"]
+    X --> A{"ch giống ký tự trước?"}
+    A -- "Có" --> F
+    A -- "Không" --> C["Bật cờ: thường / hoa / số / đặc biệt"]
+    C --> M{"Còn ký tự?"}
+    M -- "Có" --> X
+    M -- "Không" --> K{"Cả 4 cờ đều bật?"}
+    K -- "Có" --> T(["true"])
+    K -- "Không" --> F
+```
+
+Vài ví dụ:
+
+```mermaid
+flowchart LR
+    P1["'aB3!aB3!'"] --> R1(["true: đủ 4 loại, không lặp kề"])
+    P2["'Me+You--IsMyDream'"] --> R2(["false: '--' lặp kề, cũng thiếu chữ số"])
+    P3["'abcdefG1'"] --> R3(["false: thiếu ký tự đặc biệt"])
+```
+
+### Các bước giải
+
+1. Nếu độ dài nhỏ hơn 8, trả về `false`.
+2. Duyệt các ký tự; nếu ký tự bằng ký tự ngay trước, trả về `false`.
+3. Bật cờ tương ứng: chữ thường, chữ hoa, chữ số, hoặc đặc biệt (chỉ khi thuộc tập đã cho).
+4. Cuối cùng trả về `true` khi và chỉ khi cả bốn cờ đều bật.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt quét.
+- **Bộ nhớ:** O(1), bốn cờ và tập ký tự đặc biệt cố định.
+
+### Sau bài này bạn nên biết
+
+- Gộp nhiều điều kiện cục bộ vào **một lượt quét với các cờ**: gọn, nhanh và dễ đọc.
+- Kiểm tra điều kiện rẻ nhất (độ dài) trước, và **dừng sớm** khi đã chắc chắn sai.
+- Định nghĩa "đặc biệt" theo **tập cho trước**, không phải "mọi ký tự không phải chữ hay số".
+- Trong C#, `char.IsLower`/`IsUpper` nhận cả chữ Unicode; so khoảng ASCII tường minh an toàn hơn khi đề chỉ nói về chữ cái Latin.
+
+### Bài nâng cao gợi ý
+
+- [420. Strong Password Checker](#p0420): phiên bản khó, hỏi số thao tác tối thiểu để mật khẩu thành mạnh.
+- [1784. Check if Binary String Has at Most One Segment of Ones](#p1784): luyện so sánh ký tự với ký tự trước.
+- [2309. Greatest English Letter in Upper and Lower Case](https://leetcode.com/problems/greatest-english-letter-in-upper-and-lower-case/): phân loại chữ hoa/thường trong một lượt.
 
 ### Bài liên quan (cùng tag)
 

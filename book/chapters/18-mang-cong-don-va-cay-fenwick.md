@@ -91,6 +91,12 @@ flowchart TD
 | 2148 | [Count Elements With Strictly Smaller and Greater Elements](#p2148) | Dễ | Count values strictly between the minimum and maximum |
 | 2155 | [All Divisions With the Highest Score of a Binary Array](#p2155) | Trung bình | Running score updated one split at a time |
 | 2179 | [Count Good Triplets in an Array](#p2179) | Khó | Fix the middle element, count both sides with a Fenwick tree |
+| 2213 | [Longest Substring of One Repeating Character](#p2213) | Khó | Segment tree storing prefix, suffix and best run per node |
+| 2250 | [Count Number of Rectangles Containing Each Point](#p2250) | Trung bình | Bucket rectangles by height; binary search sorted lengths per bucket |
+| 2251 | [Number of Flowers in Full Bloom](#p2251) | Khó | Sort starts and ends separately; started minus finished via binary search |
+| 2256 | [Minimum Average Difference](#p2256) | Trung bình | Running prefix sum against the total |
+| 2270 | [Number of Ways to Split Array](#p2270) | Trung bình | Running prefix sum against the total |
+| 2286 | [Booking Concert Tickets in Groups](#p2286) | Khó | Segment tree of max and sum of free seats per row, with a first-non-full-row pointer |
 
 ---
 
@@ -1725,10 +1731,10 @@ flowchart TD
 
 - [496. Next Greater Element I](07-ngan-xep.md#p0496) (Array, Hash Table, Monotonic Stack, Stack)
 - [1856. Maximum Subarray Min-Product](07-ngan-xep.md#p1856) (Array, Monotonic Stack, Prefix Sum, Stack)
+- [2281. Sum of Total Strength of Wizards](07-ngan-xep.md#p2281) (Array, Monotonic Stack, Prefix Sum, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
-- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -2729,16 +2735,16 @@ flowchart LR
 - [1109. Corporate Flight Bookings](#p1109): mảng hiệu ở dạng thuần nhất.
 - [1094. Car Pooling](#p1094): mảng hiệu để kiểm tra sức chứa theo thời gian.
 - [561. Array Partition](05-toan-va-bit.md#p0561): một bài "sắp xếp rồi ghép cặp" khác, chứng minh bằng đổi chỗ.
-- [2251. Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/): đếm số đoạn phủ một điểm, giải bằng sự kiện đã sắp hoặc tìm kiếm nhị phân.
+- [2251. Number of Flowers in Full Bloom](#p2251): đếm số đoạn phủ một điểm, giải bằng sự kiện đã sắp hoặc tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Greedy, Prefix Sum, Sorting)
 - [2171. Removing Minimum Number of Magic Beans](11-tham-lam.md#p2171) (Array, Greedy, Prefix Sum, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Greedy, Prefix Sum, Sorting)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Greedy, Prefix Sum, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
-- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
-- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
 
 ---
 
@@ -3156,17 +3162,17 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [1013. Partition Array Into Three Parts With Equal Sum](11-tham-lam.md#p1013): chia ba phần bằng nhau, bản dễ hơn của bài này.
-- [2270. Number of Ways to Split Array](https://leetcode.com/problems/number-of-ways-to-split-array/): đếm cách chia hai phần với tổng tiền tố.
+- [2270. Number of Ways to Split Array](#p2270): đếm cách chia hai phần với tổng tiền tố.
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): chia mảng thành nhiều đoạn, tìm kiếm nhị phân trên đáp án.
 
 ### Bài liên quan (cùng tag)
 
 - [1508. Range Sum of Sorted Subarray Sums](08-tim-kiem-nhi-phan.md#p1508) (Array, Binary Search, Prefix Sum, Two Pointers)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Prefix Sum, Two Pointers)
 - [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167) (Array, Binary Search, Two Pointers)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 
 ---
 
@@ -3665,9 +3671,9 @@ flowchart LR
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Math, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Math, Prefix Sum)
 - [2025. Maximum Number of Ways to Partition an Array](#p2025) (Array, Counting, Enumeration, Prefix Sum)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Enumeration, Prefix Sum)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration, Math)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
 
 ---
 
@@ -3922,12 +3928,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2251. Number of Flowers in Full Bloom](#p2251) (Array, Hash Table, Prefix Sum, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
 - [217. Contains Duplicate](01-mang-va-bang-bam.md#p0217) (Array, Hash Table, Sorting)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Hash Table, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Sorting)
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Sorting)
 
 ---
 
@@ -4168,7 +4174,7 @@ Kiểm chứng: đổi `nums[0]` thành 3 được `[3, -1, 2]`. Chia sau phần
 ### Bài nâng cao gợi ý
 
 - [724. Find Pivot Index](#p0724): tìm điểm chia cân bằng, nền tảng của bài này.
-- [2270. Number of Ways to Split Array](https://leetcode.com/problems/number-of-ways-to-split-array/): đếm điểm chia theo so sánh tổng trái và tổng phải.
+- [2270. Number of Ways to Split Array](#p2270): đếm điểm chia theo so sánh tổng trái và tổng phải.
 - [1013. Partition Array Into Three Parts With Equal Sum](11-tham-lam.md#p1013): chia thành ba phần bằng tổng tiền tố.
 - [560. Subarray Sum Equals K](#p0560): bảng băm tần suất của tổng tiền tố để đếm đoạn con.
 
@@ -4596,3 +4602,520 @@ flowchart TD
 - [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+
+---
+
+## <a id="p2213"></a>2213. Longest Substring of One Repeating Character
+
+**Độ khó:** Khó · **Tag:** Array, String, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-substring-of-one-repeating-character/) · [Lời giải 4 ngôn ngữ](../../hard/2213-longest-substring-of-one-repeating-character/)
+
+### Bài toán hỏi gì
+
+Một chuỗi nhận lần lượt nhiều thao tác cập nhật: đặt ký tự tại vị trí `i` thành `c`. Sau mỗi thao tác, cho biết độ dài của đoạn liên tiếp dài nhất gồm toàn một ký tự lặp lại trong cả chuỗi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sau mỗi cập nhật quét lại cả chuỗi để tìm đoạn dài nhất: O(n) mỗi lần, tổng O(n · k), tới 10^10 khi n, k = 10^5. Quá chậm.
+- **Câu hỏi mấu chốt:** đáp án cho cả chuỗi có thể **ghép từ hai nửa** không? Đoạn dài nhất của chuỗi `A + B` hoặc nằm gọn trong `A`, hoặc nằm gọn trong `B`, hoặc **vắt qua chỗ nối**: là phần đuôi của `A` nối với phần đầu của `B` (khi ký tự cuối của `A` bằng ký tự đầu của `B`).
+- Một đại lượng ghép được từ hai nửa, trên mảng có **cập nhật điểm**, là dấu hiệu kinh điển của **cây phân đoạn (segment tree)**. Cập nhật một lá chỉ làm thay đổi O(log n) tổ tiên của nó.
+- **Mỗi nút cần lưu gì để ghép được?** Phải đủ để trả lời ba khả năng trên:
+  - `len`: độ dài đoạn;
+  - `pre`: đoạn lặp dài nhất bắt đầu ở mép trái;
+  - `suf`: đoạn lặp dài nhất kết thúc ở mép phải;
+  - `best`: đoạn lặp dài nhất bên trong;
+  - ký tự đầu và ký tự cuối.
+- Đây chính là cùng ý tưởng ghép "tiền tố, hậu tố, tốt nhất" như khi giải [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) bằng chia để trị.
+
+### Kiến thức cần có trước
+
+- Cây phân đoạn với cập nhật điểm, như [307. Range Sum Query - Mutable](#p0307).
+- Tư duy chia để trị: thông tin nào cần lưu để ghép hai nửa.
+- Cài cây phân đoạn dạng mảng: con của nút `v` là `2v` và `2v + 1`, lá ở `size + i`.
+
+### Ý tưởng và sơ đồ
+
+Quy tắc ghép hai nút con `A` (trái) và `B` (phải):
+
+```mermaid
+flowchart TD
+    J{"Ký tự cuối của A<br/>== ký tự đầu của B?"}
+    J -- "Không" --> N["pre = A.pre<br/>suf = B.suf<br/>best = max(A.best, B.best)"]
+    J -- "Có" --> Y1["pre = A.pre + B.pre nếu A toàn một ký tự<br/>ngược lại A.pre"]
+    Y1 --> Y2["suf = B.suf + A.suf nếu B toàn một ký tự<br/>ngược lại B.suf"]
+    Y2 --> Y3["best = max(A.best, B.best, A.suf + B.pre)"]
+```
+
+Ví dụ `s = "babacc"`, cập nhật vị trí 1 thành `'b'` cho `"bbbacc"`. Chỉ đường từ lá 1 lên gốc được tính lại (sơ đồ chia đôi theo kiểu đệ quy cho dễ nhìn; bản cài đặt dùng cây kích thước lũy thừa của 2 nhưng quy tắc ghép y hệt):
+
+```mermaid
+flowchart TD
+    R["Gốc 'bbbacc'<br/>pre 3, suf 2, best 3"] --> L["'bbb'<br/>pre 3, suf 3, best 3"]
+    R --> RR["'acc'<br/>pre 1, suf 2, best 2"]
+    L --> L1["'bb'<br/>pre 2, suf 2"]
+    L --> L2["'b'"]
+    L1 --> A["'b'"]
+    L1 --> B["'b' (vừa cập nhật)"]
+```
+
+Nút `'bbb'` được ghép từ `'bb'` và `'b'`: ký tự nối trùng nhau và `'bb'` toàn một ký tự, nên `pre = 2 + 1 = 3`. Đáp án sau cập nhật là `best` của gốc, bằng 3.
+
+Khi kích thước cây làm tròn lên lũy thừa của 2, các lá đệm có `len = 0` và không bao giờ được ghép, nên không ảnh hưởng kết quả.
+
+### Các bước giải
+
+1. Chọn `size` là lũy thừa của 2 không nhỏ hơn `n`; mỗi lá thật là một đoạn dài 1 (`pre = suf = best = 1`).
+2. Dựng các nút cha từ dưới lên bằng quy tắc ghép.
+3. Với mỗi truy vấn: ghi đè lá `i`, rồi đi lên tính lại từng tổ tiên tới gốc.
+4. Ghi lại `best` của gốc vào mảng kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k log n): dựng cây O(n), mỗi truy vấn O(log n).
+- **Bộ nhớ:** O(n) cho các mảng của cây.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tiền tố / hậu tố / tốt nhất"** cho mọi bài "đoạn liên tiếp dài nhất (hoặc tổng lớn nhất) thoả điều kiện" trên mảng có cập nhật.
+- Để thiết kế nút cây phân đoạn, hãy hỏi: *khi ghép hai nửa, đáp án có thể nằm ở đâu, và cần biết gì về mỗi nửa?*
+- Điều kiện "nửa trái toàn một ký tự" (`pre == len`) là chi tiết dễ quên khi ghép.
+- Cách khác: lưu các đoạn lặp tối đại trong một tập có thứ tự, tách và gộp đoạn khi cập nhật. Cũng O(log n) mỗi truy vấn nhưng nhiều trường hợp biên hơn.
+
+### Bài nâng cao gợi ý
+
+- [307. Range Sum Query - Mutable](#p0307): cây phân đoạn cơ bản với cập nhật điểm và truy vấn khoảng.
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): tổng đoạn con lớn nhất; lời giải chia để trị dùng đúng bộ "tiền tố, hậu tố, tốt nhất".
+- [699. Falling Squares](#p0699): cây phân đoạn với cập nhật khoảng, theo dõi chiều cao lớn nhất.
+- [2407. Longest Increasing Subsequence II](https://leetcode.com/problems/longest-increasing-subsequence-ii/): cây phân đoạn trên miền giá trị để tối ưu quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Ordered Set, Segment Tree)
+- [699. Falling Squares](#p0699) (Array, Ordered Set, Segment Tree)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p2250"></a>2250. Count Number of Rectangles Containing Each Point
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Binary Indexed Tree, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/) · [Lời giải 4 ngôn ngữ](../../medium/2250-count-number-of-rectangles-containing-each-point/)
+
+### Bài toán hỏi gì
+
+Mỗi hình chữ nhật có góc dưới trái ở gốc toạ độ, cho bởi chiều dài và chiều cao. Với mỗi điểm truy vấn, đếm số hình chữ nhật chứa điểm đó (tính cả biên).
+
+### Cách nghĩ
+
+- **Điều kiện chứa:** hình `(l, h)` chứa điểm `(x, y)` khi và chỉ khi `x ≤ l` **và** `y ≤ h`. Đây là bài đếm **trội hai chiều** (dominance counting).
+- **Ngây thơ:** với mỗi điểm duyệt mọi hình, O(R·P), tới 2,5·10^9 phép, quá chậm.
+- **Cách tổng quát:** sắp xếp offline theo một chiều và dùng cây Fenwick cho chiều kia. Làm được nhưng cồng kềnh.
+- **Câu hỏi then chốt: hai chiều có cân bằng không?** Chiều dài tới 10^9 nhưng chiều cao **chỉ tới 100**. Chiều nhỏ có thể duyệt thẳng! Gom hình theo chiều cao vào 101 "xô", sắp xếp chiều dài trong mỗi xô. Với điểm `(x, y)`, chỉ các xô có chiều cao `≥ y` là hợp lệ (tối đa 100 xô), và trong mỗi xô, **tìm kiếm nhị phân** đếm số chiều dài `≥ x`.
+- Bài học: luôn nhìn ràng buộc từng chiều riêng; một chiều nhỏ thường biến bài 2D thành "duyệt chiều nhỏ + cấu trúc 1D cho chiều lớn".
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân cận dưới (lower bound), như [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Phân nhóm (bucket) theo khoá có miền nhỏ.
+- Khái niệm đếm trội hai chiều; cách tổng quát dùng cây Fenwick như [315. Count of Smaller Numbers After Self](#p0315).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `rectangles = [[1,2],[2,3],[2,5]]`, `points = [[2,1],[1,4]]`:
+
+```mermaid
+flowchart LR
+    R["hình chữ nhật"] --> B2["xô h=2: [1]"]
+    R --> B3["xô h=3: [2]"]
+    R --> B5["xô h=5: [2]"]
+    P1["điểm (2,1): xét xô h ≥ 1"] --> C1["xô 2: số l ≥ 2 là 0<br/>xô 3: 1<br/>xô 5: 1"]
+    C1 --> A1(["2"])
+    P2["điểm (1,4): xét xô h ≥ 4"] --> C2["xô 5: số l ≥ 1 là 1"]
+    C2 --> A2(["1"])
+```
+
+Trong một xô đã sắp xếp, số phần tử `≥ x` bằng kích thước trừ vị trí cận dưới của `x`:
+
+```mermaid
+flowchart TD
+    S["xô đã sắp: [1, 3, 3, 7, 9]<br/>x = 3"] --> L["lower_bound(3) = 1"]
+    L --> K["số l ≥ 3 = 5 - 1 = 4"]
+```
+
+### Các bước giải
+
+1. Tạo 101 xô; bỏ chiều dài của mỗi hình vào xô theo chiều cao của nó.
+2. Sắp xếp từng xô.
+3. Với mỗi điểm `(x, y)`: cộng, với mọi `h` từ `y` đến 100, `len(xô h) - lower_bound(xô h, x)`.
+4. Trả về mảng kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(R log R + P·H·log R), với H = 100.
+- **Bộ nhớ:** O(R) cho các xô.
+
+### Sau bài này bạn nên biết
+
+- Bài toán 2D với **một chiều có miền rất nhỏ**: duyệt thẳng chiều đó, dùng tìm kiếm nhị phân cho chiều còn lại.
+- "Đếm số phần tử `≥ x` trong mảng đã sắp" = độ dài trừ cận dưới; "`> x`" thì dùng cận trên. Nhầm hai loại là lỗi biên phổ biến.
+- Khi cả hai chiều đều lớn, chuyển sang sắp xếp offline + cây Fenwick.
+
+### Bài nâng cao gợi ý
+
+- [315. Count of Smaller Numbers After Self](#p0315): đếm trội bằng cây Fenwick, cách tổng quát.
+- [1851. Minimum Interval to Include Each Query](17-sap-xep-heap-chia-de-tri.md#p1851): xử lý truy vấn offline với sắp xếp và hàng đợi ưu tiên.
+- [2251. Number of Flowers in Full Bloom](#p2251): đếm bằng hai lần tìm kiếm nhị phân trên mảng đã sắp.
+- [850. Rectangle Area II](#p0850): hình chữ nhật trên mặt phẳng, khó hơn nhiều.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Sorting)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Hash Table, Sorting)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Hash Table, Sorting)
+
+---
+
+## <a id="p2251"></a>2251. Number of Flowers in Full Bloom
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Sorting, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-flowers-in-full-bloom/) · [Lời giải 4 ngôn ngữ](../../hard/2251-number-of-flowers-in-full-bloom/)
+
+### Bài toán hỏi gì
+
+Mỗi bông hoa nở trong một đoạn thời gian (tính cả hai đầu). Mỗi người đến vào một thời điểm. Với từng người, cho biết lúc đó có bao nhiêu bông hoa đang nở.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi người duyệt mọi bông hoa, O(n·p) tới 2,5·10^9, không qua.
+- **Mảng hiệu (sweep line):** đánh dấu `+1` tại `start`, `-1` tại `end + 1`, sắp xếp các sự kiện cùng thời điểm người đến rồi quét. Làm được, nhưng phải sắp xếp người và trả lại theo thứ tự gốc.
+- **Nhận xét then chốt:** hoa nở tại `t` khi đã bắt đầu (`start ≤ t`) và chưa tàn (`end ≥ t`). Mọi bông đã tàn trước `t` (`end < t`) chắc chắn cũng đã bắt đầu trước `t`. Do đó:
+
+  `số hoa nở tại t = #(start ≤ t) − #(end < t)`.
+
+- Hai số đếm này **không cần biết start nào đi với end nào**. Vậy có thể tách thành hai mảng độc lập, sắp xếp riêng, và mỗi số đếm chỉ là một lần tìm kiếm nhị phân. Người được trả lời theo đúng thứ tự gốc, không cần sắp xếp người.
+- Cẩn thận biên: `start ≤ t` dùng **cận trên** (vị trí đầu tiên `> t`); `end < t` dùng **cận dưới** (vị trí đầu tiên `≥ t`). Đó là cách mô tả đúng "đoạn đóng".
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân cận dưới và cận trên, như [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034) và [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Mảng hiệu / quét đường thẳng trên các khoảng, như [1094. Car Pooling](#p1094).
+- Đếm bằng phép trừ: "đang hoạt động = đã bắt đầu − đã kết thúc".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `flowers = [[1,6],[3,7],[9,12],[4,13]]`, `people = [2,3,7,11]`.
+`starts = [1,3,4,9]`, `ends = [6,7,12,13]`.
+
+```mermaid
+flowchart TD
+    P2["t = 2"] --> A2["start ≤ 2: 1<br/>end < 2: 0"] --> R2(["1"])
+    P3["t = 3"] --> A3["start ≤ 3: 2<br/>end < 3: 0"] --> R3(["2"])
+    P7["t = 7"] --> A7["start ≤ 7: 3<br/>end < 7: 1"] --> R7(["2"])
+    P11["t = 11"] --> A11["start ≤ 11: 4<br/>end < 11: 2"] --> R11(["2"])
+```
+
+Tại sao tách được hai mảng:
+
+```mermaid
+flowchart LR
+    F["mọi bông hoa"] --> S["đã bắt đầu<br/>start ≤ t"]
+    S --> E["trong đó đã tàn<br/>end < t"]
+    S --> B["còn lại: đang nở"]
+    E -. "trừ đi" .-> B
+```
+
+### Các bước giải
+
+1. Tách `starts` và `ends` thành hai mảng, sắp xếp cả hai.
+2. Với mỗi thời điểm `t`:
+   - `a` = cận trên của `t` trong `starts` (số start `≤ t`);
+   - `b` = cận dưới của `t` trong `ends` (số end `< t`);
+   - kết quả là `a − b`.
+3. Trả về kết quả theo thứ tự người ban đầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + p) log n): sắp xếp hai mảng và hai lần tìm kiếm nhị phân cho mỗi người.
+- **Bộ nhớ:** O(n) cho hai mảng đã sắp (không kể đầu ra).
+
+### Sau bài này bạn nên biết
+
+- Số khoảng chứa một điểm = số khoảng đã mở − số khoảng đã đóng; hai tập đầu mút **sắp xếp độc lập** được.
+- Phân biệt cận dưới và cận trên để xử lý đúng đoạn đóng `[start, end]`.
+- Khi truy vấn chỉ cần một con số đếm, tìm kiếm nhị phân trên mảng đã sắp thường gọn hơn quét đường thẳng offline.
+
+### Bài nâng cao gợi ý
+
+- [1094. Car Pooling](#p1094): mảng hiệu trên các khoảng thời gian.
+- [1851. Minimum Interval to Include Each Query](17-sap-xep-heap-chia-de-tri.md#p1851): truy vấn điểm trên khoảng, cần thêm hàng đợi ưu tiên.
+- [732. My Calendar III](#p0732): số khoảng chồng nhau lớn nhất khi thêm dần khoảng.
+- [2250. Count Number of Rectangles Containing Each Point](#p2250): đếm bằng tìm kiếm nhị phân trên dữ liệu đã nhóm.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Ordered Set, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Ordered Set, Prefix Sum)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Sorting)
+
+---
+
+## <a id="p2256"></a>2256. Minimum Average Difference
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-average-difference/) · [Lời giải 4 ngôn ngữ](../../medium/2256-minimum-average-difference/)
+
+### Bài toán hỏi gì
+
+Với mỗi vị trí cắt `i`, ta so sánh trung bình (làm tròn xuống) của phần đầu `nums[0..i]` với trung bình của phần còn lại (phần còn lại rỗng thì coi trung bình là 0). Cần tìm chỉ số nhỏ nhất mà độ chênh giữa hai trung bình này nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `i`, cộng lại phần đầu và phần sau từ đầu. Mỗi lần mất O(n), tổng O(n²), quá chậm với n tới 10^5.
+- **Câu hỏi then chốt:** một trung bình chỉ cần **tổng** và **số phần tử**. Số phần tử thì biết ngay (`i + 1` và `n - i - 1`). Còn tổng? Tổng phần đầu tăng dần khi `i` tăng, chỉ cần cộng thêm một số; tổng phần sau là `total - prefix`.
+- Vậy chỉ cần **một biến tổng tiền tố chạy** cùng với tổng toàn mảng là có mọi thứ trong O(1) cho mỗi `i`. Không cần cả mảng tiền tố.
+- Hai chi tiết dễ sai: phần sau rỗng ở chỉ số cuối (không được chia cho 0), và khi hoà thì giữ chỉ số **nhỏ hơn**, tức chỉ cập nhật khi chênh lệch **nhỏ hơn hẳn**.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng một đoạn bằng hiệu hai tổng tiền tố, xem [303. Range Sum Query - Immutable](#p0303).
+- Phép chia nguyên làm tròn xuống trong từng ngôn ngữ (ở đây mọi số không âm nên không lo chia số âm).
+- Tràn số: tổng có thể tới 10^10, C# phải dùng `long`.
+
+### Ý tưởng và sơ đồ
+
+Mỗi vị trí cắt chia mảng thành hai phần; phần trái lấy từ tổng chạy, phần phải lấy bằng phép trừ:
+
+```mermaid
+flowchart LR
+    T["total = tổng cả mảng"] --> P["prefix += nums[i]"]
+    P --> L["trái = prefix / (i + 1)"]
+    P --> R{"i là chỉ số cuối?"}
+    R -- "Có" --> R0["phải = 0"]
+    R -- "Không" --> R1["phải = (total - prefix) / (n - i - 1)"]
+    L --> D["diff = |trái - phải|"]
+    R0 --> D
+    R1 --> D
+    D --> U{"diff < best?"}
+    U -- "Có" --> S["best = diff, ans = i"]
+```
+
+Lần vết với `nums = [2, 5, 3, 9, 5, 3]`, `total = 27`:
+
+```mermaid
+flowchart TD
+    A["i = 0: 2/1 = 2, 25/5 = 5, chênh 3"] --> B["i = 1: 7/2 = 3, 20/4 = 5, chênh 2"]
+    B --> C["i = 2: 10/3 = 3, 17/3 = 5, chênh 2"]
+    C --> D["i = 3: 19/4 = 4, 8/2 = 4, chênh 0"]
+    D --> E["i = 4: 24/5 = 4, 3/1 = 3, chênh 1"]
+    E --> F["i = 5: 27/6 = 4, rỗng = 0, chênh 4"]
+    F --> G(["Đáp án: chỉ số 3"])
+```
+
+### Các bước giải
+
+1. Tính `total` của cả mảng.
+2. Duyệt `i` từ 0 đến `n - 1`, cộng `nums[i]` vào `prefix`.
+3. Tính trung bình trái `prefix / (i + 1)` và trung bình phải `(total - prefix) / (n - i - 1)` (hoặc 0 ở chỉ số cuối).
+4. Nếu chênh lệch nhỏ hơn hẳn kết quả tốt nhất hiện có thì ghi nhận `i`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt tính tổng, một lượt duyệt.
+- **Bộ nhớ:** O(1): chỉ vài biến.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tổng trái chạy, tổng phải = total - trái"** giải gọn mọi bài so sánh hai phía của một điểm cắt, không cần mảng tiền tố riêng.
+- Luôn kiểm tra trường hợp một phía **rỗng** trước khi chia.
+- Quy tắc hoà ("chỉ số nhỏ nhất") quyết định dùng `<` hay `<=`.
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](#p0724): cũng so sánh tổng hai phía của một điểm, cùng mẫu tổng chạy.
+- [2270. Number of Ways to Split Array](#p2270): đếm điểm cắt thoả điều kiện tổng trái và tổng phải.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): ý tưởng "trái nhân phải" thay cho tổng, với hai lượt quét.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2270"></a>2270. Number of Ways to Split Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-split-array/) · [Lời giải 4 ngôn ngữ](../../medium/2270-number-of-ways-to-split-array/)
+
+### Bài toán hỏi gì
+
+Đếm số vị trí cắt chia mảng thành phần trái và phần phải đều khác rỗng, sao cho tổng phần trái lớn hơn hoặc bằng tổng phần phải.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí cắt, cộng lại hai phần: O(n) cho mỗi vị trí, tổng O(n²). Với n = 10^5 là quá chậm.
+- **Quan sát:** hai phần luôn ghép lại thành cả mảng, nên `tổng phải = tổng toàn bộ - tổng trái`. Chỉ cần biết tổng toàn bộ một lần, rồi vừa đi vừa cộng dồn tổng trái.
+- Đây là ứng dụng đơn giản nhất của **tổng tiền tố**: không cần lưu cả mảng tiền tố, chỉ cần một biến chạy.
+- Hai bẫy: vị trí cắt cuối cùng là `n - 2` (phần phải phải còn ít nhất một phần tử), và tổng có thể tới 10^10, vượt kiểu `int` 32 bit.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cách tính tổng một đoạn từ tổng tiền tố ([303. Range Sum Query - Immutable](#p0303)).
+- Kiểu số nguyên 64 bit (`long` trong C#).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [10, 4, -8, 7]`, tổng toàn bộ là 13:
+
+```mermaid
+flowchart LR
+    T["total = 13"] --> C0["cắt sau i = 0<br/>trái 10, phải 3<br/>10 ≥ 3: đếm"]
+    C0 --> C1["cắt sau i = 1<br/>trái 14, phải -1<br/>14 ≥ -1: đếm"]
+    C1 --> C2["cắt sau i = 2<br/>trái 6, phải 7<br/>6 < 7: bỏ"]
+    C2 --> R(["Trả về 2"])
+```
+
+Mối quan hệ giữa ba đại lượng:
+
+```mermaid
+flowchart TD
+    A["Mảng nums"] --> L["left = nums[0] + ... + nums[i]"]
+    A --> TOT["total = tổng toàn bộ"]
+    L --> RT["right = total - left"]
+    TOT --> RT
+    RT --> Q{"left ≥ right?"}
+    Q -- "Có" --> W["ways + 1"]
+    Q -- "Không" --> N["bỏ qua"]
+```
+
+### Các bước giải
+
+1. Tính `total`.
+2. Duyệt `i` từ 0 đến `n - 2`, cộng `nums[i]` vào `left`.
+3. Nếu `left >= total - left` thì tăng `ways`.
+4. Trả về `ways`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi một đại lượng là "phần còn lại", hãy suy ra nó từ tổng toàn bộ thay vì tính lại.
+- Có thể viết `2 · left >= total` để chỉ còn một phép so sánh, nhưng nhớ rằng nhân đôi cũng cần 64 bit.
+- Đọc kỹ điều kiện "khác rỗng" ở hai đầu để đặt đúng giới hạn vòng lặp.
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](#p0724): tìm vị trí mà tổng hai bên bằng nhau, cùng kỹ thuật tổng trái và tổng toàn bộ.
+- [1991. Find the Middle Index in Array](#p1991): biến thể gần như giống hệt của bài trên.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): tiền tố và hậu tố, nhưng với phép nhân.
+- [1712. Ways to Split Array Into Three Subarrays](#p1712): chia thành ba phần, cần thêm tìm kiếm nhị phân hoặc hai con trỏ trên tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2286"></a>2286. Booking Concert Tickets in Groups
+
+**Độ khó:** Khó · **Tag:** Binary Search, Design, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/booking-concert-tickets-in-groups/) · [Lời giải 4 ngôn ngữ](../../hard/2286-booking-concert-tickets-in-groups/)
+
+### Bài toán hỏi gì
+
+Thiết kế hệ thống bán vé cho khán phòng `n` hàng, mỗi hàng `m` ghế, mỗi hàng luôn được lấp từ ghế 0 trở đi. Yêu cầu `gather` cần `k` ghế liền nhau trong cùng một hàng có số hiệu không quá `maxRow`, chọn hàng thấp nhất có thể; yêu cầu `scatter` cần `k` ghế bất kỳ trong các hàng `0..maxRow`, lấy từ hàng và ghế thấp nhất, và chỉ thành công nếu đủ cả `k` ghế.
+
+### Cách nghĩ
+
+- **Rút gọn trạng thái:** vì mỗi hàng được lấp từ trái sang, các ghế trống của một hàng luôn là một khối liền ở cuối. Vậy mỗi hàng chỉ cần một con số: `free[row]`, số ghế còn trống. Ghế đầu tiên còn trống là `m - free[row]`.
+- **Ngây thơ:** `gather` quét từ hàng 0 tới `maxRow` tìm hàng có `free >= k`; `scatter` cộng `free` của các hàng `0..maxRow`. Mỗi lệnh O(n), với 5·10^4 hàng và 5·10^4 lệnh là khoảng 2,5·10^9 phép: quá chậm.
+- **Nhận ra hai truy vấn trên đoạn tiền tố `[0, maxRow]`:**
+  - `gather`: "hàng **đầu tiên** trong `[0, maxRow]` có `free >= k`". Đây là truy vấn "tìm vị trí đầu tiên có giá trị ≥ k", giải bằng **cây phân đoạn lưu max**: đi từ gốc xuống, nếu nửa trái có max đủ lớn (và nằm trong `maxRow`) thì rẽ trái, không thì rẽ phải.
+  - `scatter`: "tổng `free` trên `[0, maxRow]`". Cùng cây đó lưu thêm **tổng** là trả lời được.
+- **Thực hiện `scatter`:** khi đã biết đủ ghế, lấp từ hàng thấp nhất chưa đầy. Giữ một con trỏ `first` tới hàng đầu tiên chưa đầy; mỗi hàng bị lấp đầy chỉ một lần trong suốt quá trình, nên tổng số lần lặp của mọi lệnh `scatter` là O(n + số lệnh). Đây lại là một phân tích khấu hao.
+- Vì sao không dùng cây Fenwick (BIT)? BIT trả lời tổng tiền tố rất gọn, nhưng truy vấn "max tiền tố + tìm vị trí đầu tiên" khi giá trị giảm thì cây phân đoạn tự nhiên hơn. Dùng một cây cho cả hai đại lượng giúp code thống nhất.
+- **Tràn số:** tổng ghế trống có thể tới `n·m = 5·10^13`, vượt `int`; C# dùng `long` cho mảng tổng. Số `double` của JS vẫn biểu diễn chính xác giá trị này.
+
+### Kiến thức cần có trước
+
+- Cây phân đoạn: cập nhật điểm, truy vấn tổng đoạn, và kỹ thuật "đi xuống tìm vị trí đầu tiên thoả điều kiện".
+- Tổng tiền tố có cập nhật: [307. Range Sum Query - Mutable](#p0307).
+- Phân tích khấu hao với con trỏ chỉ tiến (giống [2276. Count Integers in Intervals](12-ma-tran-khoang-mo-phong.md#p2276)).
+
+### Ý tưởng và sơ đồ
+
+Cây phân đoạn với 4 hàng, `m = 5`, sau vài lệnh `free = [0, 3, 5, 1]`. Mỗi nút lưu (max, tổng):
+
+```mermaid
+flowchart TD
+    R["Hàng 0..3<br/>max 5, tổng 9"] --> L["Hàng 0..1<br/>max 3, tổng 3"]
+    R --> RR["Hàng 2..3<br/>max 5, tổng 6"]
+    L --> A["Hàng 0: 0"]
+    L --> B["Hàng 1: 3"]
+    RR --> C["Hàng 2: 5"]
+    RR --> D["Hàng 3: 1"]
+```
+
+`gather(k = 4, maxRow = 3)`: tại gốc, nửa trái có max 3 < 4 nên rẽ phải; ở nút hàng 2..3, nửa trái (hàng 2) có 5 ≥ 4: chọn hàng 2, ghế đầu tiên `5 - 5 = 0`. Trả về `[2, 0]`, rồi cập nhật `free[2] = 1`.
+
+Luồng xử lý hai loại yêu cầu:
+
+```mermaid
+flowchart TD
+    G["gather(k, maxRow)"] --> F{"Có hàng nào trong [0, maxRow]<br/>với free >= k?"}
+    F -- "Không" --> E1(["Trả về rỗng"])
+    F -- "Có: hàng thấp nhất r" --> U1["Ghế = m - free[r]<br/>free[r] -= k, cập nhật cây"] --> O1(["[r, ghế]"])
+    S["scatter(k, maxRow)"] --> SUM{"Tổng free trên [0, maxRow] >= k?"}
+    SUM -- "Không" --> O2(["false"])
+    SUM -- "Có" --> LOOP["Lấy ghế từ hàng first<br/>hàng đầy thì first += 1<br/>lặp tới khi k = 0"] --> O3(["true"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `free[row] = m` cho mọi hàng, dựng cây phân đoạn lưu max và tổng của `free`, đặt `first = 0`.
+2. `gather(k, maxRow)`: đi xuống cây tìm hàng nhỏ nhất `<= maxRow` có `free >= k`. Không có thì trả về rỗng; có thì ghi lại ghế `m - free[row]`, trừ `k`, cập nhật cây, trả về `[row, ghế]`.
+3. `scatter(k, maxRow)`: nếu tổng `free` trên `[0, maxRow]` nhỏ hơn `k` thì trả về `false`. Ngược lại, lặp: lấy `min(k, free[first])` ghế ở hàng `first`, cập nhật cây, nếu hàng đầy thì tăng `first`; dừng khi `k = 0`, trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** `gather` O(log n); `scatter` O(log n) cộng O(log n) cho mỗi hàng nó lấp đầy, mà tổng cộng chỉ có tối đa `n` hàng bị lấp đầy.
+- **Bộ nhớ:** O(n) cho cây và mảng `free`.
+
+### Sau bài này bạn nên biết
+
+- **Nén trạng thái** trước khi chọn cấu trúc dữ liệu: ở đây cả một hàng ghế thu gọn thành một số.
+- Cây phân đoạn không chỉ trả lời tổng/max trên đoạn mà còn **tìm vị trí đầu tiên** thoả điều kiện trong O(log n) bằng cách đi xuống.
+- Một nút có thể lưu **nhiều đại lượng** cùng lúc (max và tổng) để phục vụ nhiều loại truy vấn.
+- Con trỏ chỉ tiến cho phân tích khấu hao, biến vòng lặp có vẻ dài thành tổng tuyến tính.
+- Cẩn thận tràn số khi cộng dồn nhiều giá trị lớn.
+
+### Bài nâng cao gợi ý
+
+- [307. Range Sum Query - Mutable](#p0307): bài nhập môn cây phân đoạn / Fenwick với cập nhật điểm.
+- [2276. Count Integers in Intervals](12-ma-tran-khoang-mo-phong.md#p2276): một bài thiết kế khác dựa trên đoạn và phân tích khấu hao.
+- [715. Range Module](12-ma-tran-khoang-mo-phong.md#p0715): quản lý đoạn với thêm, xoá, truy vấn; có thể giải bằng cây phân đoạn động.
+- [699. Falling Squares](#p0699): cây phân đoạn với cập nhật và truy vấn max trên đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [1157. Online Majority Element In Subarray](#p1157) (Binary Indexed Tree, Binary Search, Design, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Binary Indexed Tree, Design, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Binary Indexed Tree, Binary Search, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Binary Indexed Tree, Binary Search, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Binary Indexed Tree, Binary Search, Segment Tree)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Binary Search, Design, Segment Tree)

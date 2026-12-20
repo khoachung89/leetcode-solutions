@@ -69,6 +69,10 @@ flowchart TD
 | 2144 | [Minimum Cost of Buying Candies With Discount](#p2144) | Dễ | Sort descending, every third item is free |
 | 2163 | [Minimum Difference in Sums After Removal of Elements](#p2163) | Khó | Prefix min-sums and suffix max-sums with heaps |
 | 2191 | [Sort the Jumbled Numbers](#p2191) | Trung bình | Precompute mapped keys, then stable sort |
+| 2208 | [Minimum Operations to Halve Array Sum](#p2208) | Trung bình | Greedy with a max-heap: always halve the largest |
+| 2231 | [Largest Number After Digit Swaps by Parity](#p2231) | Dễ | Sort each parity's digits descending and refill their positions |
+| 2233 | [Maximum Product After K Increments](#p2233) | Trung bình | Greedy: raise the minimum, done in bulk by leveling a sorted prefix |
+| 2274 | [Maximum Consecutive Floors Without Special Floors](#p2274) | Trung bình | Sort and take the largest gap |
 
 ---
 
@@ -1961,7 +1965,7 @@ flowchart LR
 - [502. IPO](11-tham-lam.md#p0502): chọn dự án lợi nhất bằng heap, với điều kiện vốn thay đổi theo thời gian.
 - [871. Minimum Number of Refueling Stops](11-tham-lam.md#p0871): tham lam bằng max-heap, quyết định "trễ" khi cần.
 - [1642. Furthest Building You Can Reach](11-tham-lam.md#p1642): phân bổ tài nguyên có hạn (thang, gạch) bằng heap.
-- [2208. Minimum Operations to Halve Array Sum](https://leetcode.com/problems/minimum-operations-to-halve-array-sum/): cùng mẫu lấy phần tử lớn nhất, giảm nó, rồi đưa lại vào heap.
+- [2208. Minimum Operations to Halve Array Sum](#p2208): cùng mẫu lấy phần tử lớn nhất, giảm nó, rồi đưa lại vào heap.
 
 ### Bài liên quan (cùng tag)
 
@@ -2236,10 +2240,10 @@ flowchart LR
 
 - [1818. Minimum Absolute Sum Difference](08-tim-kiem-nhi-phan.md#p1818) (Array, Binary Search, Ordered Set, Sorting)
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Ordered Set, Sorting)
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Ordered Set, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Ordered Set, Sorting)
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
-- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -2314,7 +2318,7 @@ flowchart LR
 
 - [1847. Closest Room](#p1847): cũng sắp truy vấn ngoại tuyến, nhưng dùng tập có thứ tự thay cho heap.
 - [1834. Single-Threaded CPU](#p1834): sắp theo thời điểm bắt đầu, chọn việc ngắn nhất bằng heap.
-- [2251. Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/): đếm số đoạn chứa mỗi điểm, quét hoặc tìm nhị phân.
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): đếm số đoạn chứa mỗi điểm, quét hoặc tìm nhị phân.
 - [218. The Skyline Problem](#p0218): quét đường thẳng với heap và xóa lười ở mức khó hơn.
 
 ### Bài liên quan (cùng tag)
@@ -2991,6 +2995,321 @@ flowchart TD
 - [1356. Sort Integers by The Number of 1 Bits](05-toan-va-bit.md#p1356): sắp xếp theo khoá dẫn xuất (số bit 1), hoà thì theo giá trị.
 - [791. Custom Sort String](01-mang-va-bang-bam.md#p0791): thứ tự do một bảng cho trước quyết định.
 - [1122. Relative Sort Array](#p1122): kết hợp thứ tự tuỳ chỉnh với thứ tự tự nhiên.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p2208"></a>2208. Minimum Operations to Halve Array Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-halve-array-sum/) · [Lời giải 4 ngôn ngữ](../../medium/2208-minimum-operations-to-halve-array-sum/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác chọn một số trong mảng (kể cả số đã từng bị chia) và thay nó bằng một nửa của nó, cho phép ra số thập phân. Tìm số thao tác ít nhất để tổng của mảng giảm được ít nhất một nửa so với ban đầu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần quét cả mảng tìm số lớn nhất rồi chia đôi: O(n) mỗi thao tác, có thể tới n thao tác, tổng O(n²).
+- **Câu hỏi mấu chốt:** chia đôi `x` làm tổng giảm `x / 2`. Vậy mỗi bước nên chọn số nào? Số **lớn nhất**, vì nó cho mức giảm lớn nhất. Lý luận trao đổi: nếu một kế hoạch tối ưu chia một số nhỏ hơn ở bước nào đó, đổi sang chia số lớn nhất không làm mất gì, vì các số còn lại vẫn ít nhất tốt như trước.
+- Thao tác lặp đi lặp lại là "lấy max, thay bằng giá trị nhỏ hơn, lấy max tiếp". Đó chính là việc của **max-heap**: mỗi lần O(log n).
+- **Giới hạn số bước:** chia đôi mỗi số ban đầu một lần đã giảm đúng một nửa tổng, nên đáp án không vượt quá n. Tổng chi phí O(n log n).
+- **Số thực có an toàn không?** Chỉ chia cho 2 nên kiểu `double` biểu diễn chính xác trong phạm vi này, việc so sánh `removed < target` không bị sai lệch đáng kể.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên (heap): Python `heapq` là min-heap nên lưu số âm; C# `PriorityQueue` với độ ưu tiên âm; JS/TS tự viết heap nhị phân.
+- Lập luận tham lam bằng trao đổi (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [5, 19, 8, 1]`, tổng 33, cần giảm ít nhất 16.5:
+
+```mermaid
+flowchart LR
+    A["Lấy 19 → 9.5<br/>đã giảm 9.5"] --> B["Lấy 9.5 → 4.75<br/>đã giảm 14.25"]
+    B --> C["Lấy 8 → 4<br/>đã giảm 18.25"]
+    C --> R(["18.25 ≥ 16.5<br/>đáp án 3"])
+```
+
+Để ý bước 2: số vừa bị chia (9.5) vẫn là lớn nhất nên lại bị chọn. Heap tự xử lý điều này.
+
+```mermaid
+flowchart TD
+    S["heap = mọi số, target = tổng / 2"] --> Q{"removed < target?"}
+    Q -- "Có" --> P["x = lấy max<br/>removed += x / 2<br/>đẩy x / 2 vào heap<br/>ops++"] --> Q
+    Q -- "Không" --> R(["Trả về ops"])
+```
+
+### Các bước giải
+
+1. Đưa mọi số vào max-heap; `target = sum / 2`, `removed = 0`, `ops = 0`.
+2. Khi `removed < target`: lấy max `x`, cộng `x / 2` vào `removed`, đẩy `x / 2` trở lại, tăng `ops`.
+3. Trả về `ops`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): tối đa n thao tác, mỗi thao tác O(log n) (dựng heap O(n)).
+- **Bộ nhớ:** O(n) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"lặp: lấy cực trị, sửa nó, trả lại"** gần như luôn là heap.
+- Muốn max-heap từ min-heap thì đảo dấu khoá.
+- Thao tác "thay đỉnh" (`replaceTop`) rẻ hơn pop rồi push riêng, vì chỉ cần một lần đẩy xuống.
+- Ước lượng số vòng lặp tối đa (ở đây ≤ n) để chắc chắn tổng chi phí chấp nhận được.
+
+### Bài nâng cao gợi ý
+
+- [1046. Last Stone Weight](#p1046): mô phỏng với max-heap, mỗi bước lấy hai phần tử lớn nhất.
+- [1962. Remove Stones to Minimize the Total](#p1962): gần như cùng bài, giảm một nửa số lớn nhất k lần với số nguyên.
+- [2530. Maximal Score After Applying K Operations](https://leetcode.com/problems/maximal-score-after-applying-k-operations/): lấy max, cộng điểm, thay bằng phần nguyên trên của một phần ba.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p2231"></a>2231. Largest Number After Digit Swaps by Parity
+
+**Độ khó:** Dễ · **Tag:** Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/) · [Lời giải 4 ngôn ngữ](../../easy/2231-largest-number-after-digit-swaps-by-parity/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên dương. Ta được đổi chỗ hai chữ số bất kỳ miễn là chúng **cùng tính chẵn lẻ**, bao nhiêu lần cũng được. Hỏi số lớn nhất có thể tạo ra là bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chuỗi phép đổi chỗ, hoặc liệt kê mọi hoán vị hợp lệ rồi lấy số lớn nhất. Số chữ số ít (tối đa 10) nhưng số hoán vị vẫn có thể lên tới hàng triệu, và cách này không dạy được gì.
+- **Câu hỏi then chốt:** phép đổi chỗ cho phép ta đạt tới **những cấu hình nào**? Đổi chỗ hai phần tử bất kỳ trong một nhóm, lặp lại tùy ý, sinh ra **mọi hoán vị** của nhóm đó (giống như sắp xếp bằng các phép đổi chỗ). Vậy các chữ số chẵn có thể xếp theo bất kỳ thứ tự nào trên các **vị trí đang chứa chữ số chẵn**, tương tự với chữ số lẻ.
+- Điều không bao giờ thay đổi là **vị trí nào thuộc nhóm nào**: một ô chứa chữ số chẵn mãi mãi chứa chữ số chẵn.
+- Muốn số lớn nhất thì chữ số càng bên trái càng quan trọng. Trong mỗi nhóm, đặt chữ số lớn nhất vào vị trí trái nhất của nhóm, lớn nhì vào vị trí kế tiếp... Đó chính là **sắp xếp giảm dần mỗi nhóm rồi đổ lại vào đúng vị trí của nhóm**. Hai nhóm độc lập nhau nên tối ưu từng nhóm là tối ưu toàn cục.
+
+### Kiến thức cần có trước
+
+- Tách các chữ số của một số (qua chuỗi hoặc qua `% 10`).
+- Sắp xếp, và ý: các phép đổi chỗ tùy ý trong một tập sinh ra mọi hoán vị của tập đó.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `num = 65875`: chữ số chẵn là 6, 8 (ở vị trí 0 và 2), chữ số lẻ là 5, 7, 5 (ở vị trí 1, 3, 4).
+
+```mermaid
+flowchart LR
+    N["6 5 8 7 5"] --> E["Nhóm chẵn: 6, 8<br/>giảm dần: 8, 6"]
+    N --> O["Nhóm lẻ: 5, 7, 5<br/>giảm dần: 7, 5, 5"]
+    E --> R["Vị trí chẵn 0, 2 nhận 8, 6"]
+    O --> R2["Vị trí lẻ 1, 3, 4 nhận 7, 5, 5"]
+    R --> A(["8 7 6 5 5 = 87655"])
+    R2 --> A
+```
+
+Khi đổ lại, ta duyệt chữ số gốc từ trái sang phải và hỏi chữ số đó thuộc nhóm nào:
+
+```mermaid
+flowchart TD
+    D["Chữ số gốc d ở vị trí hiện tại"] --> Q{"d chẵn?"}
+    Q -- "Có" --> E["Lấy phần tử kế tiếp<br/>của danh sách chẵn"]
+    Q -- "Không" --> O["Lấy phần tử kế tiếp<br/>của danh sách lẻ"]
+    E --> B["result = result * 10 + giá trị đó"]
+    O --> B
+```
+
+### Các bước giải
+
+1. Tách các chữ số, chia thành hai danh sách chẵn và lẻ, sắp xếp mỗi danh sách giảm dần.
+2. Duyệt chữ số gốc từ trái sang phải; chữ số chẵn thì lấy phần tử kế tiếp của danh sách chẵn, chữ số lẻ thì lấy từ danh sách lẻ.
+3. Ghép các giá trị lấy được thành số kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d log d) với d là số chữ số (d ≤ 10), coi như hằng số.
+- **Bộ nhớ:** O(d) cho hai danh sách.
+
+### Sau bài này bạn nên biết
+
+- Khi bài cho "đổi chỗ tùy ý trong một nhóm", hãy dịch ngay thành "**nhóm đó có thể sắp xếp tùy ý**". Câu hỏi thật sự là: cái gì **bất biến** (ở đây là tập vị trí của mỗi nhóm)?
+- Số lớn nhất từ các chữ số cố định: chữ số lớn đặt trước, tức sắp xếp giảm dần.
+- Nhiều lời giải dùng hàng đợi ưu tiên (max-heap) cho mỗi nhóm; về bản chất giống hệt sắp xếp giảm dần rồi lấy lần lượt.
+
+### Bài nâng cao gợi ý
+
+- [670. Maximum Swap](05-toan-va-bit.md#p0670): chỉ được đổi chỗ **một lần**, phải chọn cặp khôn ngoan thay vì sắp xếp toàn bộ.
+- [179. Largest Number](11-tham-lam.md#p0179): ghép các số thành số lớn nhất, cần một phép so sánh tùy chỉnh khi sắp xếp.
+- [2165. Smallest Value of the Rearranged Number](05-toan-va-bit.md#p2165): sắp xếp lại chữ số để được số nhỏ nhất, phải xử lý dấu âm và chữ số 0 đứng đầu.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](#p0218) (Heap (Priority Queue), Sorting)
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295) (Heap (Priority Queue), Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Heap (Priority Queue), Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Heap (Priority Queue), Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2233"></a>2233. Maximum Product After K Increments
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-after-k-increments/) · [Lời giải 4 ngôn ngữ](../../medium/2233-maximum-product-after-k-increments/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên không âm và `k` lượt, mỗi lượt cộng thêm 1 vào một phần tử tùy chọn (có thể chọn lại cùng phần tử). Tìm tích lớn nhất của mảng sau tối đa `k` lượt, lấy theo modulo `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách phân phối `k` lượt: bùng nổ tổ hợp, không khả thi.
+- **Câu hỏi then chốt:** một lượt cộng nên dành cho phần tử nào? Cộng 1 vào `x` làm tích nhân thêm `(x + 1) / x`. Tỉ số này **lớn nhất khi `x` nhỏ nhất**. Vậy mỗi lượt nên đưa cho **phần tử nhỏ nhất hiện tại**. Với `x = 0` điều này càng rõ: còn một số 0 thì tích bằng 0.
+- Cách cài đặt trực tiếp: một **min-heap**, lấy nhỏ nhất ra, cộng 1, đẩy lại, lặp `k` lần. Độ phức tạp O(k log n), đủ nhanh với giới hạn của bài.
+- **Làm gọn hơn bằng cách "đổ nước":** sau khi sắp xếp tăng dần, tham lam sẽ nâng `a[0]` lên bằng `a[1]`, rồi nâng cả hai lên `a[2]`... tức là nó luôn giữ một **tiền tố bằng phẳng**. Ta tìm tiền tố dài nhất `a[0..m-1]` có thể nâng hết lên `a[m-1]` với chi phí `a[m-1] × m − tổng(tiền tố) ≤ k`. Khi đó mọi lượt đều rơi vào `m` phần tử này, và kết quả cuối cùng là chia đều `tổng + k` cho `m` phần tử: `extra = (tổng + k) mod m` phần tử nhận `base + 1`, còn lại nhận `base = (tổng + k) div m`.
+- Vì tiền tố không đủ tiền để chạm `a[m]`, ta có `base + 1 ≤ a[m]`, nên các phần tử phía sau không bị "vượt mặt" và bức tranh nhất quán.
+
+### Kiến thức cần có trước
+
+- Lập luận tham lam bằng tỉ số tăng trưởng.
+- Hàng đợi ưu tiên (min-heap) cho cách cài đặt trực tiếp.
+- Sắp xếp, tổng tiền tố, lũy thừa nhanh theo modulo (xem [50. Pow(x, n)](05-toan-va-bit.md#p0050)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [6, 3, 3, 2]`, `k = 2`. Sau khi sắp xếp: `[2, 3, 3, 6]`.
+
+```mermaid
+flowchart LR
+    A["m = 1: [2]<br/>tổng = 2"] --> B["Thử m = 2: nâng 2 lên 3<br/>chi phí 3×2 − 5 = 1 ≤ 2<br/>tổng = 5"]
+    B --> C["Thử m = 3: nâng lên 3<br/>chi phí 3×3 − 8 = 1 ≤ 2<br/>tổng = 8"]
+    C --> D["Thử m = 4: nâng lên 6<br/>chi phí 6×4 − 14 = 10 > 2<br/>dừng"]
+    D --> E["tổng + k = 10, m = 3<br/>base = 3, extra = 1<br/>→ 4, 3, 3"]
+    E --> R(["4 × 3 × 3 × 6 = 216"])
+```
+
+So sánh với mô phỏng bằng heap, hai cách cho cùng kết quả:
+
+```mermaid
+flowchart TD
+    H["Heap: 2, 3, 3, 6"] --> S1["Lấy 2 → 3<br/>heap: 3, 3, 3, 6"]
+    S1 --> S2["Lấy 3 → 4<br/>heap: 3, 3, 4, 6"]
+    S2 --> P(["Tích = 3 × 3 × 4 × 6 = 216"])
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng tăng dần.
+2. Bắt đầu `m = 1`, `prefix = a[0]`. Khi `m < n` và `a[m] × (m + 1) − (prefix + a[m]) ≤ k` thì cộng `a[m]` vào `prefix` và tăng `m`.
+3. `total = prefix + k`, `base = total div m`, `extra = total mod m`.
+4. Kết quả = `base^(m − extra) × (base + 1)^extra × a[m] × … × a[n−1]`, lấy modulo sau mỗi phép nhân.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần còn lại O(n + log k).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu tham lam "**luôn tăng phần tử nhỏ nhất**" xuất hiện mỗi khi muốn tích lớn nhất, hoặc muốn phân phối tài nguyên đều nhất.
+- Mô phỏng từng bước bằng heap có thể thay bằng **"đổ nước" lên tiền tố đã sắp xếp**, tính hàng loạt trong O(1) mỗi bước.
+- Lấy modulo sau **mỗi** phép nhân. Trong JS/TS, tích hai số dưới `10^9 + 7` vượt 2^53, nên phải dùng `BigInt` (hoặc nhân tách đôi) để không mất chính xác.
+
+### Bài nâng cao gợi ý
+
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234): cùng kỹ thuật "đổ nước" lên tiền tố để nâng giá trị nhỏ nhất, kết hợp liệt kê.
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838): chi phí nâng một đoạn đã sắp xếp lên bằng phần tử lớn nhất, dùng cửa sổ trượt.
+- [1642. Furthest Building You Can Reach](11-tham-lam.md#p1642): tham lam với heap để phân phối tài nguyên có hạn.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p2274"></a>2274. Maximum Consecutive Floors Without Special Floors
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-consecutive-floors-without-special-floors/) · [Lời giải 4 ngôn ngữ](../../medium/2274-maximum-consecutive-floors-without-special-floors/)
+
+### Bài toán hỏi gì
+
+Các tầng từ `bottom` đến `top` được thuê, trong đó một số tầng (đều nằm trong khoảng này) được dành riêng làm tầng đặc biệt. Tìm số tầng liên tiếp nhiều nhất không chứa tầng đặc biệt nào.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đánh dấu từng tầng rồi đếm dãy dài nhất. Khoảng tầng có thể dài 10^9, không thể tạo mảng như vậy.
+- **Đổi góc nhìn:** các tầng đặc biệt cắt khoảng `[bottom, top]` thành nhiều mảnh, đáp án là mảnh dài nhất. Ta chỉ cần làm việc với **các khoảng trống giữa các tầng đặc biệt**, không cần từng tầng.
+- Muốn biết hai tầng đặc biệt nào kề nhau thì phải **sắp xếp**. Sau khi sắp xếp, có ba loại mảnh: trước tầng đặc biệt đầu tiên, giữa hai tầng đặc biệt kề nhau, và sau tầng đặc biệt cuối cùng.
+- Đây là mẫu "sắp xếp rồi nhìn các phần tử kề nhau", rất phổ biến khi dữ liệu là các điểm trên trục số.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng số nguyên (nhớ dùng so sánh số trong JS/TS, không để mặc định so sánh chuỗi).
+- Đếm số nguyên trong một khoảng: từ `x + 1` đến `y - 1` có `y - x - 1` số.
+
+### Ý tưởng và sơ đồ
+
+Với `bottom = 2`, `top = 9`, `special = [4, 6]`:
+
+```mermaid
+flowchart LR
+    B["bottom = 2"] --> G1["tầng 2..3<br/>4 - 2 = 2 tầng"]
+    G1 --> S1["đặc biệt 4"]
+    S1 --> G2["tầng 5<br/>6 - 4 - 1 = 1 tầng"]
+    G2 --> S2["đặc biệt 6"]
+    S2 --> G3["tầng 7..9<br/>9 - 6 = 3 tầng"]
+    G3 --> R(["Đáp án 3"])
+```
+
+Ba công thức cho ba loại mảnh:
+
+```mermaid
+flowchart TD
+    A["Sắp xếp special"] --> F["Mảnh đầu: special[0] - bottom"]
+    A --> M["Mảnh giữa: special[i] - special[i-1] - 1"]
+    A --> L["Mảnh cuối: top - special[k-1]"]
+    F --> MAX(["Lấy giá trị lớn nhất"])
+    M --> MAX
+    L --> MAX
+```
+
+### Các bước giải
+
+1. Sắp xếp `special`.
+2. Khởi tạo `best = max(special[0] - bottom, top - special[k-1])`.
+3. Với mỗi cặp kề nhau, cập nhật `best` bằng `special[i] - special[i-1] - 1`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k log k) với `k` tầng đặc biệt.
+- **Bộ nhớ:** O(k) cho bản sao đã sắp xếp (hoặc O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi miền giá trị rất lớn nhưng số điểm ít, hãy làm việc với các **khoảng giữa điểm** thay vì từng giá trị.
+- Cẩn thận lệch một đơn vị: mảnh giữa trừ thêm 1, hai mảnh ở biên thì không (vì `bottom` và `top` được tính).
+- Trong JS/TS, `sort()` mặc định so sánh chuỗi; luôn truyền hàm so sánh số.
+
+### Bài nâng cao gợi ý
+
+- [164. Maximum Gap](#p0164): khoảng cách lớn nhất giữa hai phần tử kề nhau sau sắp xếp, nhưng đòi hỏi thời gian tuyến tính bằng ý tưởng chia ngăn.
+- [228. Summary Ranges](01-mang-va-bang-bam.md#p0228): gom các số liên tiếp thành khoảng, mặt còn lại của cùng mẫu "nhìn phần tử kề nhau".
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): sắp xếp các đoạn rồi xử lý đoạn kề nhau, khái quát của bài này.
 
 ### Bài liên quan (cùng tag)
 

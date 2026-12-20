@@ -159,6 +159,9 @@ flowchart TD
 | 2003 | [Smallest Missing Genetic Value in Each Subtree](#p2003) | Khó | Walk up from the node holding 1, DFS new subtrees into a seen set |
 | 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](#p2096) | Trung bình | Root-to-node paths, strip the common prefix (LCA) |
 | 2196 | [Create Binary Tree From Descriptions](#p2196) | Trung bình | Hash map of nodes; root is the parent that is never a child |
+| 2236 | [Root Equals Sum of Children](#p2236) | Dễ | Direct comparison of the root with its two children |
+| 2246 | [Longest Path With Different Adjacent Characters](#p2246) | Khó | Bottom-up tree DP keeping the two longest valid child chains |
+| 2265 | [Count Nodes Equal to Average of Subtree](#p2265) | Trung bình | Post-order DFS returning (sum, size) |
 
 ---
 
@@ -4156,7 +4159,7 @@ flowchart TD
 
 - [124. Binary Tree Maximum Path Sum](#p0124): cùng khung gập tại một nút, nhưng cộng giá trị và phải bỏ nhánh âm.
 - [687. Longest Univalue Path](#p0687): đường gập chỉ được nối các nút cùng giá trị.
-- [2246. Longest Path With Different Adjacent Characters](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/): đường kính trên cây tổng quát (nhiều con), chọn hai nhánh sâu nhất.
+- [2246. Longest Path With Different Adjacent Characters](#p2246): đường kính trên cây tổng quát (nhiều con), chọn hai nhánh sâu nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -9998,3 +10001,248 @@ flowchart LR
 - [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Hash Table, Tree)
 - [1932. Merge BSTs to Create Single BST](#p1932) (Array, Binary Tree, Hash Table, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Tree)
+
+---
+
+## <a id="p2236"></a>2236. Root Equals Sum of Children
+
+**Độ khó:** Dễ · **Tag:** Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/root-equals-sum-of-children/) · [Lời giải 4 ngôn ngữ](../../easy/2236-root-equals-sum-of-children/)
+
+### Bài toán hỏi gì
+
+Một cây nhị phân có đúng ba nút: gốc và hai con. Kiểm tra giá trị của gốc có bằng tổng giá trị hai con hay không.
+
+### Cách nghĩ
+
+- Bình thường, bài về cây sẽ cần duyệt (DFS, BFS). Nhưng ở đây **hình dạng cây đã cố định**: luôn có gốc, con trái và con phải, không hơn không kém.
+- Vì vậy không có gì để duyệt: chỉ cần đọc ba giá trị qua con trỏ `left`, `right` và so sánh.
+- Bài này là bước làm quen với cấu trúc `TreeNode`: cách truy cập con trái, con phải và giá trị của một nút. Đó là thao tác nền cho mọi bài cây sau này.
+
+### Kiến thức cần có trước
+
+- Cấu trúc nút cây nhị phân: `val`, `left`, `right`.
+- Cách bộ test biểu diễn cây theo thứ tự từng mức, ví dụ `[10, 4, 6]` là gốc 10, con trái 4, con phải 6.
+
+### Ý tưởng và sơ đồ
+
+Với cây `[10, 4, 6]`:
+
+```mermaid
+flowchart TD
+    R["Gốc: 10"] --> L["Con trái: 4"]
+    R --> P["Con phải: 6"]
+```
+
+Phép kiểm tra duy nhất:
+
+```mermaid
+flowchart LR
+    A["Đọc root.val, root.left.val, root.right.val"] --> Q{"root.val == left + right?"}
+    Q -- "Có (10 = 4 + 6)" --> T(["true"])
+    Q -- "Không" --> F(["false"])
+```
+
+### Các bước giải
+
+1. Trả về `root.val == root.left.val + root.right.val`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Truy cập nút con qua `left`/`right` là thao tác cơ bản nhất trên cây.
+- Khi đề đảm bảo hình dạng cố định, không cần kiểm tra `null`. Ở bài tổng quát, quên kiểm tra `null` là lỗi phổ biến nhất.
+- Mẫu "so sánh nút với con của nó" mở rộng thành các bài kiểm tra tính chất trên **mọi** nút, cần duyệt cả cây.
+
+### Bài nâng cao gợi ý
+
+- [104. Maximum Depth of Binary Tree](#p0104): bài duyệt cây đầu tiên nên làm, tính độ sâu bằng đệ quy.
+- [112. Path Sum](#p0112): kiểm tra một tổng dọc theo đường đi từ gốc tới lá.
+- [563. Binary Tree Tilt](#p0563): với mỗi nút, so sánh tổng cây con trái và phải, cần DFS hậu thứ tự.
+- [1315. Sum of Nodes with Even-Valued Grandparent](#p1315): xét quan hệ giữa nút với cháu của nó trên cây bất kỳ.
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Tree)
+- [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Tree)
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Tree)
+
+---
+
+## <a id="p2246"></a>2246. Longest Path With Different Adjacent Characters
+
+**Độ khó:** Khó · **Tag:** Array, String, Tree, Depth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/) · [Lời giải 4 ngôn ngữ](../../hard/2246-longest-path-with-different-adjacent-characters/)
+
+### Bài toán hỏi gì
+
+Cho một cây có gốc 0, mô tả bằng mảng cha, mỗi nút mang một chữ cái. Tìm số nút của đường đi dài nhất trên cây mà hai nút kề nhau trên đường luôn mang chữ cái khác nhau.
+
+### Cách nghĩ
+
+- **Nhận dạng:** "đường đi dài nhất trên cây" là bài **đường kính cây**, chỉ thêm một điều kiện: cạnh nối hai nút cùng chữ cái coi như **không dùng được**.
+- **Ngây thơ:** thử DFS từ mọi nút là O(n²), quá chậm với n = 10^5.
+- **Câu hỏi then chốt:** mọi đường đi đều có một **nút cao nhất** `u`. Từ `u`, đường đi xuống tối đa hai cây con khác nhau. Vậy nếu biết, với mỗi con `v`, độ dài chuỗi dài nhất đi xuống từ `v`, thì đường tốt nhất có đỉnh `u` = `1 + top1 + top2` (hai chuỗi con dài nhất hợp lệ).
+- **Định nghĩa DP trên cây:** `chain(u)` = số nút nhiều nhất của đường hợp lệ bắt đầu tại `u` và chỉ đi xuống. `chain(u) = 1 + max chain(v)` với các con `v` có chữ cái khác `u`. Con cùng chữ cái bị bỏ qua (nó vẫn tự tính đáp án riêng trong cây con của nó).
+- **Đệ quy sâu:** cây có thể là một đường thẳng 10^5 nút, đệ quy dễ tràn ngăn xếp. Mẹo: lấy thứ tự BFS từ gốc (cha luôn đứng trước con) rồi **duyệt ngược**, khi đó mọi con được xử lý trước cha. Mỗi nút xong việc thì "đẩy" `chain` của mình lên hai ô `top1`, `top2` của cha.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây bằng mảng cha và dựng danh sách con.
+- BFS và thứ tự duyệt; xử lý cây từ lá lên gốc.
+- Đường kính cây nhị phân: [543. Diameter of Binary Tree](#p0543), và mẫu "đường qua đỉnh" như [124. Binary Tree Maximum Path Sum](#p0124).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `parent = [-1,0,0,1,1,2]`, `s = "abacbe"`:
+
+```mermaid
+flowchart TD
+    N0(("0: a")) --> N1(("1: b"))
+    N0 --> N2(("2: a"))
+    N1 --> N3(("3: c"))
+    N1 --> N4(("4: b"))
+    N2 --> N5(("5: e"))
+```
+
+- Cạnh 0–2 (a–a) và 1–4 (b–b) bị loại.
+- `chain(3) = 1`, `chain(4) = 1`, `chain(5) = 1`.
+- Nút 1: con hợp lệ chỉ có 3, nên `chain(1) = 2`, đường qua đỉnh 1 có 2 nút.
+- Nút 2: con 5 hợp lệ, `chain(2) = 2`.
+- Nút 0: con hợp lệ chỉ có 1 (`chain = 2`), đường qua đỉnh 0 = 1 + 2 + 0 = 3, tức `3 → 1 → 0`. Đáp án 3.
+
+Thứ tự xử lý không đệ quy:
+
+```mermaid
+flowchart LR
+    A["BFS từ gốc:<br/>0, 1, 2, 3, 4, 5"] --> B["duyệt ngược:<br/>5, 4, 3, 2, 1, 0"]
+    B --> C["tại u: chain = 1 + top1[u]<br/>đáp án = max(1 + top1 + top2)"]
+    C --> D{"s[cha] khác s[u]?"}
+    D -- "Có" --> E["chèn chain vào top1/top2 của cha"]
+    D -- "Không" --> F["bỏ qua cạnh này"]
+```
+
+### Các bước giải
+
+1. Dựng danh sách con từ mảng `parent`.
+2. Lấy thứ tự BFS bắt đầu từ nút 0.
+3. Duyệt thứ tự đó từ cuối về đầu. Với nút `u`:
+   - `chain = 1 + top1[u]`; cập nhật đáp án bằng `1 + top1[u] + top2[u]`.
+   - Nếu có cha `p` và `s[p] != s[u]`, chèn `chain` vào cặp `top1[p] ≥ top2[p]`.
+4. Trả về đáp án (ít nhất là 1).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút và mỗi cạnh được xử lý hằng số lần.
+- **Bộ nhớ:** O(n) cho danh sách con, thứ tự BFS và hai mảng `top`.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **đường dài nhất qua nút cao nhất**: giữ hai giá trị lớn nhất của các con, dùng cho mọi biến thể đường kính cây.
+- Điều kiện trên cạnh (khác chữ, khác màu, trọng số...) chỉ là bộ lọc khi gộp kết quả con lên cha.
+- Thay đệ quy bằng **thứ tự BFS duyệt ngược** để tránh tràn ngăn xếp trên cây sâu.
+- Cẩn thận: đáp án tính theo **số nút**, không phải số cạnh.
+
+### Bài nâng cao gợi ý
+
+- [543. Diameter of Binary Tree](#p0543): đường kính cây nhị phân, nền tảng của bài này.
+- [124. Binary Tree Maximum Path Sum](#p0124): đường có tổng lớn nhất, cùng mẫu "hai nhánh tốt nhất qua một đỉnh".
+- [687. Longest Univalue Path](#p0687): điều kiện ngược lại, hai nút kề phải cùng giá trị.
+- [2049. Count Nodes With the Highest Score](14-do-thi-bfs-dfs.md#p2049): thêm một bài DP trên cây cho bởi mảng cha.
+
+### Bài liên quan (cùng tag)
+
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Graph Theory, Topological Sort, Tree)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Depth-First Search, Graph Theory, Topological Sort)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Depth-First Search, Graph Theory, String)
+- [399. Evaluate Division](14-do-thi-bfs-dfs.md#p0399) (Array, Depth-First Search, Graph Theory, String)
+- [851. Loud and Rich](14-do-thi-bfs-dfs.md#p0851) (Array, Depth-First Search, Graph Theory, Topological Sort)
+- [2115. Find All Possible Recipes from Given Supplies](14-do-thi-bfs-dfs.md#p2115) (Array, Graph Theory, String, Topological Sort)
+
+---
+
+## <a id="p2265"></a>2265. Count Nodes Equal to Average of Subtree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree/) · [Lời giải 4 ngôn ngữ](../../medium/2265-count-nodes-equal-to-average-of-subtree/)
+
+### Bài toán hỏi gì
+
+Với mỗi nút của cây nhị phân, lấy trung bình (làm tròn xuống) của mọi giá trị trong cây con của nó, kể cả chính nút đó. Đếm số nút có giá trị bằng đúng trung bình này.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, duyệt lại toàn bộ cây con để tính tổng và số nút. Trên cây dạng chuỗi (mỗi nút một con), tổng công việc là 1 + 2 + ... + n = O(n²).
+- **Câu hỏi then chốt:** trung bình cần gì? Chỉ cần **tổng** và **kích thước** cây con. Hai đại lượng này **ghép được từ hai con**: `tổng = tổng trái + tổng phải + val`, `kích thước = trái + phải + 1`.
+- Thông tin "đi lên" từ con về cha là dấu hiệu của **duyệt hậu thứ tự (post-order)**: xử lý xong hai con mới xử lý cha. Hàm DFS trả về cặp `(tổng, kích thước)`, và ngay lúc có cặp này ta kiểm tra điều kiện của nút hiện tại.
+- Giá trị không âm nên phép chia nguyên trong mọi ngôn ngữ đều là làm tròn xuống, không lo lệch với số âm.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo chiều sâu và đệ quy, xem [104. Maximum Depth of Binary Tree](#p0104).
+- Mẫu "DFS trả về nhiều giá trị" như khi tính đường kính cây hay kiểm tra cây cân bằng, xem [110. Balanced Binary Tree](#p0110).
+
+### Ý tưởng và sơ đồ
+
+Cây `[4, 8, 5, 0, 1, null, 6]`; mỗi nút ghi `(tổng, kích thước)` trả lên cho cha:
+
+```mermaid
+flowchart TD
+    N4["4: (24, 6)<br/>24/6 = 4 ✓"] --> N8["8: (9, 3)<br/>9/3 = 3 ✗"]
+    N4 --> N5["5: (11, 2)<br/>11/2 = 5 ✓"]
+    N8 --> N0["0: (0, 1) ✓"]
+    N8 --> N1["1: (1, 1) ✓"]
+    N5 --> N6["6: (6, 1) ✓"]
+```
+
+Đáp án là 5 nút. Thứ tự tính là từ lá lên gốc:
+
+```mermaid
+sequenceDiagram
+    participant G as Nút 4
+    participant T as Nút 8
+    participant L as Lá 0 và 1
+    G->>T: dfs(8)
+    T->>L: dfs(0), dfs(1)
+    L-->>T: (0, 1) và (1, 1)
+    T-->>G: (9, 3), kiểm tra 9/3 = 3 khác 8
+    Note over G: tương tự với nhánh 5, rồi ghép (24, 6)
+```
+
+### Các bước giải
+
+1. Viết `dfs(node)`: nút rỗng trả về `(0, 0)`.
+2. Gọi `dfs` cho con trái và con phải, cộng lại cùng `node.val` để có `(tổng, kích thước)`.
+3. Nếu `tổng // kích thước == node.val`, tăng bộ đếm.
+4. Trả cặp lên cho cha; đáp án là bộ đếm sau khi gọi `dfs(root)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được thăm một lần.
+- **Bộ nhớ:** O(h) cho ngăn xếp đệ quy, h là chiều cao cây (tới 1000 với cây dạng chuỗi; Python cần nâng giới hạn đệ quy).
+
+### Sau bài này bạn nên biết
+
+- Đại lượng nào **ghép được từ các con** (tổng, kích thước, max, chiều cao...) thì tính bằng post-order trong O(n), không tính lại cho từng nút.
+- Trung bình không ghép trực tiếp được, nhưng **tổng và kích thước** thì được: hãy trả về những thành phần ghép được.
+- Để ý độ sâu đệ quy trên cây suy biến; có thể chuyển sang duyệt bằng ngăn xếp nếu cần.
+
+### Bài nâng cao gợi ý
+
+- [508. Most Frequent Subtree Sum](#p0508): cũng tính tổng cây con bằng post-order, rồi đếm tần suất.
+- [563. Binary Tree Tilt](#p0563): dùng tổng cây con trái và phải ở mỗi nút.
+- [2049. Count Nodes With the Highest Score](14-do-thi-bfs-dfs.md#p2049): dùng kích thước cây con để tính điểm khi xoá từng nút.
+- [124. Binary Tree Maximum Path Sum](#p0124): post-order trả về một giá trị lên cha nhưng cập nhật đáp án toàn cục bằng giá trị khác.
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Depth-First Search, Tree)

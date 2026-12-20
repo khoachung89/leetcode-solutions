@@ -53,6 +53,8 @@ flowchart TD
 | 1803 | [Count Pairs With XOR in a Range](#p1803) | Khó | Binary trie counting pairs with XOR below a limit |
 | 1938 | [Maximum Genetic Difference Query](#p1938) | Khó | Offline DFS with a binary trie that holds the root-to-node path |
 | 1948 | [Delete Duplicate Folders in System](#p1948) | Khó | Trie plus canonical subtree ids (sorted child signatures) counted in a hash map |
+| 2227 | [Encrypt and Decrypt Strings](#p2227) | Khó | Encrypt the dictionary up front and count the results |
+| 2261 | [K Divisible Elements Subarrays](#p2261) | Trung bình | Trie of subarrays: count new nodes while extending each start |
 
 ---
 
@@ -140,9 +142,9 @@ flowchart LR
 - [676. Implement Magic Dictionary](#p0676) (Design, Hash Table, String, Trie)
 - [677. Map Sum Pairs](#p0677) (Design, Hash Table, String, Trie)
 - [745. Prefix and Suffix Search](#p0745) (Design, Hash Table, String, Trie)
+- [2227. Encrypt and Decrypt Strings](#p2227) (Design, Hash Table, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
-- [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
 
 ---
 
@@ -842,7 +844,7 @@ flowchart TD
 - [677. Map Sum Pairs](#p0677) (Design, Hash Table, String, Trie)
 - [745. Prefix and Suffix Search](#p0745) (Design, Hash Table, String, Trie)
 - [1948. Delete Duplicate Folders in System](#p1948) (Depth-First Search, Hash Table, String, Trie)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
+- [2227. Encrypt and Decrypt Strings](#p2227) (Design, Hash Table, String, Trie)
 
 ---
 
@@ -921,9 +923,9 @@ Nếu lỡ cộng 10 thay vì 7, `sum("ap")` sẽ ra 15, tính giá trị cũ c�
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, Hash Table, String, Trie)
 - [676. Implement Magic Dictionary](#p0676) (Design, Hash Table, String, Trie)
 - [745. Prefix and Suffix Search](#p0745) (Design, Hash Table, String, Trie)
+- [2227. Encrypt and Decrypt Strings](#p2227) (Design, Hash Table, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
-- [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
 
 ---
 
@@ -1078,12 +1080,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2227. Encrypt and Decrypt Strings](#p2227) (Array, Design, Hash Table, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, Hash Table, String, Trie)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
 - [648. Replace Words](#p0648) (Array, Hash Table, String, Trie)
-- [676. Implement Magic Dictionary](#p0676) (Design, Hash Table, String, Trie)
 
 ---
 
@@ -1247,11 +1249,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [745. Prefix and Suffix Search](#p0745) (Array, Design, String, Trie)
+- [2227. Encrypt and Decrypt Strings](#p2227) (Array, Design, String, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, String, Trie)
-- [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
 
 ---
 
@@ -1686,3 +1688,180 @@ flowchart LR
 - [720. Longest Word in Dictionary](#p0720) (Array, Hash Table, Sorting, String, Trie)
 - [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Depth-First Search, Hash Table, Sorting, String)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Hash Table, Sorting, String, Trie)
+
+---
+
+## <a id="p2227"></a>2227. Encrypt and Decrypt Strings
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/encrypt-and-decrypt-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2227-encrypt-and-decrypt-strings/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `Encrypter` nhận một danh sách ký tự, một danh sách mã hai chữ cái (mỗi ký tự một mã) và một từ điển. `encrypt` thay từng ký tự của một từ bằng mã của nó (trả về chuỗi rỗng nếu có ký tự không có mã). `decrypt` nhận một chuỗi đã mã hóa và đếm xem có bao nhiêu từ trong từ điển có thể sinh ra chuỗi đó.
+
+### Cách nghĩ
+
+- **Mã hóa** là tra bảng trực tiếp, không có gì khó.
+- **Giải mã theo chiều xuôi** mới là cái bẫy: nhiều ký tự có thể dùng **chung một mã**, nên mỗi cặp chữ trong chuỗi mã có thể ứng với vài ký tự. Một chuỗi dài `2L` có thể ứng với tới `k^L` từ gốc; liệt kê tất cả rồi tra từ điển sẽ bùng nổ. Cách "chính quy" là dùng **trie** của từ điển và đi song song, cắt nhánh sớm, nhưng vẫn phức tạp.
+- **Câu hỏi then chốt:** `decrypt` chỉ hỏi *đếm bao nhiêu từ trong từ điển*, không cần biết từ nào. Một từ `w` được đếm **khi và chỉ khi** `encrypt(w) == word2`. Và mã hóa là hàm xác định, một từ cho đúng một chuỗi mã.
+- Vậy **đảo chiều bài toán**: thay vì giải mã chuỗi được hỏi, hãy **mã hóa trước toàn bộ từ điển** trong hàm khởi tạo và đếm số lần mỗi chuỗi mã xuất hiện. Khi đó `decrypt` chỉ còn là một lần tra bảng băm.
+- Đây là mẫu **tiền xử lý một lần, truy vấn nhiều lần**: từ điển cố định, còn số lần gọi có thể lớn.
+- Từ điển có thể chứa từ có ký tự không có mã; từ đó mã hóa ra rỗng và không bao giờ khớp, nên bỏ qua.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất, như [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Group Anagrams), nơi mỗi từ cũng được biến thành một "khóa" chuẩn rồi gom nhóm.
+- Bài thiết kế lớp có tiền xử lý trong hàm khởi tạo.
+- Biết trie để hiểu lời giải thay thế: [208. Implement Trie (Prefix Tree)](#p0208).
+
+### Ý tưởng và sơ đồ
+
+So sánh hai hướng cho `decrypt`:
+
+```mermaid
+flowchart TD
+    Q["decrypt(word2)"] --> A{"Hướng nào?"}
+    A -- "Xuôi" --> X["tách word2 thành từng cặp<br/>mỗi cặp có thể ứng với nhiều ký tự"]
+    X --> X2["số từ gốc có thể tăng theo cấp số nhân"]
+    A -- "Ngược" --> Y["đã mã hóa sẵn mọi từ trong từ điển"]
+    Y --> Y2(["trả về counts[word2]: một lần tra bảng"])
+```
+
+Ví dụ: `a -> ei`, `b -> zf`, `c -> ei`, `d -> am`. Vì `a` và `c` cùng mã `ei`, hai từ khác nhau có thể cho cùng một chuỗi mã:
+
+```mermaid
+flowchart LR
+    W1["abcd"] --> E1["ei zf ei am"]
+    W2["acbd"] --> E2["ei ei zf am"]
+    W3["cbad"] --> E1
+    E1 --> C1["counts[eizfeiam] = 2"]
+    E2 --> C2["counts[eieizfam] = 1"]
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo: lập bảng `ký tự -> mã`. Mã hóa từng từ trong từ điển; nếu kết quả khác rỗng thì tăng `counts[kết quả]`.
+2. `encrypt(word1)`: nối mã của từng ký tự; gặp ký tự không có mã thì trả về `""` ngay.
+3. `decrypt(word2)`: trả về `counts[word2]`, hoặc 0 nếu không có.
+
+### Độ phức tạp
+
+- **Thời gian:** khởi tạo O(tổng độ dài từ điển); `encrypt` O(độ dài từ); `decrypt` O(độ dài chuỗi) cho việc băm.
+- **Bộ nhớ:** O(tổng độ dài từ điển) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- **Đảo chiều câu hỏi:** khi hàm ngược khó (một-nhiều) còn hàm xuôi dễ (xác định), hãy áp hàm xuôi lên tập ứng viên hữu hạn thay vì áp hàm ngược.
+- **Tiền xử lý để truy vấn O(1):** dữ liệu cố định thì tính sẵn càng nhiều càng tốt trong hàm khởi tạo.
+- Đề chỉ cần **đếm** thì đừng liệt kê; câu hỏi "bao nhiêu" thường có lối tắt mà câu hỏi "những cái nào" không có.
+- Nhãn "Trie" của đề là một hướng hợp lệ nhưng không bắt buộc; luôn tìm hướng đơn giản hơn trước.
+- Cẩn thận trường hợp ký tự không có mã: phải trả về rỗng, không được bỏ qua ký tự đó.
+
+### Bài nâng cao gợi ý
+
+- [211. Design Add and Search Words Data Structure](#p0211): tìm kiếm có ký tự đại diện trên trie, đúng kiểu "một-nhiều" mà bài này né được.
+- [290. Word Pattern](01-mang-va-bang-bam.md#p0290): kiểm tra ánh xạ giữa ký tự và từ bằng hai bảng băm.
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049): biến mỗi từ thành một khóa chuẩn rồi gom nhóm bằng bảng băm, cùng tinh thần với việc mã hóa sẵn từ điển.
+
+### Bài liên quan (cùng tag)
+
+- [745. Prefix and Suffix Search](#p0745) (Array, Design, Hash Table, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
+- [208. Implement Trie (Prefix Tree)](#p0208) (Design, Hash Table, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
+- [648. Replace Words](#p0648) (Array, Hash Table, String, Trie)
+
+---
+
+## <a id="p2261"></a>2261. K Divisible Elements Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Trie, Rolling Hash, Hash Function, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/k-divisible-elements-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2261-k-divisible-elements-subarrays/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con **khác nhau** (hai mảng con coi là giống nhau nếu nội dung giống hệt) mà trong đó có không quá `k` phần tử chia hết cho `p`.
+
+### Cách nghĩ
+
+- **Liệt kê là được:** n chỉ tới 200, nên có khoảng 20 nghìn mảng con, duyệt hết thoải mái. Cái khó là **loại trùng**.
+- **Cách thẳng:** bỏ từng mảng con (dạng tuple hoặc chuỗi) vào một tập hợp. Nhưng tạo và băm mỗi mảng con tốn O(n), tổng O(n³), và tốn nhiều bộ nhớ.
+- **Câu hỏi then chốt:** khi cố định điểm đầu `i` và kéo dài điểm cuối `j` từng bước, mảng con mới chỉ là mảng con cũ **thêm một phần tử**. Có cấu trúc nào cho phép "thêm một phần tử" trong O(1) mà vẫn nhận ra trùng lặp? Đó là **cây tiền tố (trie)** với cạnh mang giá trị số.
+- Đường đi từ gốc trie đọc ra đúng nội dung `nums[i..j]`. Hai mảng con giống nhau đi cùng một đường, nên một mảng con là **mới** đúng khi bước cuối **tạo ra nút mới**. Đếm số nút được tạo là đếm số mảng con khác nhau.
+- Điều kiện "không quá k phần tử chia hết cho p" chỉ có thể xấu đi khi kéo dài, nên vượt quá `k` thì dừng kéo dài điểm đầu đó.
+- Thay thế: băm lăn (rolling hash) cho mỗi mảng con một mã O(1) để bỏ vào tập; nhanh nhưng phải lo đụng độ.
+
+### Kiến thức cần có trước
+
+- Cây tiền tố (trie) cơ bản, ví dụ [208. Implement Trie (Prefix Tree)](#p0208).
+- Liệt kê mảng con bằng hai vòng lặp với điểm đầu cố định.
+- (Tuỳ chọn) băm lăn cho mảng hoặc chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 3, 3, 2, 2]`, `k = 2`, `p = 2`, một phần của trie sau khi xử lý các điểm đầu 0, 1, 2:
+
+```mermaid
+flowchart TD
+    R(("gốc")) --> A["2"]
+    A --> AB["3"]
+    AB --> ABC["3"]
+    ABC --> ABCD["2"]
+    R --> B["3"]
+    B --> BC["3"]
+    BC --> BCD["2"]
+    BCD --> BCDE["2"]
+    B --> BD["2"]
+    BD --> BDE["2"]
+```
+
+Điểm đầu 0 dừng trước phần tử thứ năm vì `[2, 3, 3, 2, 2]` có ba số chẵn. Điểm đầu 2 đi theo `3` (đã có), rồi `2` và `2` là hai nút mới dưới nhánh `3`. Mỗi nút trong hình là một mảng con khác nhau.
+
+Luồng xử lý cho một điểm đầu:
+
+```mermaid
+flowchart TD
+    S["node = gốc, divisible = 0, j = i"] --> Q{"nums[j] chia hết cho p?"}
+    Q -- "Có" --> I["divisible += 1"]
+    I --> K{"divisible > k?"}
+    K -- "Có" --> STOP(["Sang điểm đầu kế tiếp"])
+    K -- "Không" --> M
+    Q -- "Không" --> M{"node có con nums[j]?"}
+    M -- "Có" --> GO["Đi xuống con đó"]
+    M -- "Không" --> NEW["Tạo con mới, count += 1"] --> GO
+    GO --> NX["j += 1"] --> Q
+```
+
+### Các bước giải
+
+1. Tạo trie rỗng, `count = 0`.
+2. Với mỗi điểm đầu `i`: bắt đầu từ gốc, `divisible = 0`.
+3. Với `j` từ `i` trở đi: tăng `divisible` nếu `nums[j] % p == 0`, vượt `k` thì dừng.
+4. Đi xuống con mang giá trị `nums[j]`, tạo mới nếu chưa có và tăng `count`.
+5. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) bước trên trie, mỗi bước tra cứu bảng băm O(1).
+- **Bộ nhớ:** O(n²) nút trie trong trường hợp xấu nhất.
+
+### Sau bài này bạn nên biết
+
+- **Đếm chuỗi/mảng con khác nhau** = đếm nút của trie dựng từ mọi hậu tố (đây cũng là ý tưởng của cây hậu tố).
+- Kéo dài mảng con một phần tử tương ứng với **đi xuống một bước** trong trie, rẻ hơn nhiều so với tạo lại cả mảng.
+- Điều kiện đơn điệu theo độ dài cho phép **dừng sớm** khi kéo dài.
+
+### Bài nâng cao gợi ý
+
+- [1316. Distinct Echo Substrings](04-xu-ly-chuoi.md#p1316): đếm chuỗi con khác nhau có dạng lặp đôi, dùng băm lăn.
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044): băm lăn kết hợp tìm kiếm nhị phân để tìm chuỗi con lặp dài nhất.
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718): so khớp mảng con giữa hai mảng, giải bằng quy hoạch động hoặc băm lăn.
+
+### Bài liên quan (cùng tag)
+
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Function, Hash Table, Trie)
+- [1948. Delete Duplicate Folders in System](#p1948) (Array, Hash Function, Hash Table, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Hash Table, Rolling Hash)
+- [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Hash Table, Trie)

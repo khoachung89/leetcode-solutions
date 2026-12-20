@@ -217,6 +217,19 @@ flowchart TD
 | 2170 | [Minimum Operations to Make the Array Alternating](#p2170) | Trung bình | Top-two frequencies on even and odd positions |
 | 2176 | [Count Equal and Divisible Pairs in an Array](#p2176) | Dễ | Check every pair |
 | 2190 | [Most Frequent Number Following Key In an Array](#p2190) | Dễ | Count the successors of key with a hash map |
+| 2201 | [Count Artifacts That Can Be Extracted](#p2201) | Trung bình | Hash set of dug cells, check each artifact's cells |
+| 2206 | [Divide Array Into Equal Pairs](#p2206) | Dễ | Counting: every value must occur an even number of times |
+| 2215 | [Find the Difference of Two Arrays](#p2215) | Dễ | Hash sets |
+| 2225 | [Find Players With Zero or One Losses](#p2225) | Trung bình | Count losses per player in a hash map |
+| 2239 | [Find Closest Number to Zero](#p2239) | Dễ | Single pass keeping the best by (absolute value, then larger value) |
+| 2244 | [Minimum Rounds to Complete All Tasks](#p2244) | Trung bình | Count each difficulty, then ceil(count / 3) rounds |
+| 2248 | [Intersection of Multiple Arrays](#p2248) | Dễ | Count occurrences over all arrays; keep values seen in every array |
+| 2260 | [Minimum Consecutive Cards to Pick Up](#p2260) | Trung bình | Hash map of last seen index per value |
+| 2273 | [Find Resultant Array After Removing Anagrams](#p2273) | Dễ | Compare sorted-letter keys with the last kept word |
+| 2283 | [Check if Number Has Equal Digit Count and Digit Value](#p2283) | Dễ | Digit frequency array compared position by position |
+| 2284 | [Sender With Largest Word Count](#p2284) | Trung bình | Hash map of word totals with a tie-break by name |
+| 2287 | [Rearrange Characters to Make Target String](#p2287) | Dễ | Letter counts, minimum ratio over needed letters |
+| 2295 | [Replace Elements in an Array](#p2295) | Trung bình | Hash map from value to index, updated per operation |
 
 ---
 
@@ -2249,7 +2262,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [350. Intersection of Two Arrays II](#p0350): giữ cả số lần lặp, chuyển từ set sang map đếm.
-- [2215. Find the Difference of Two Arrays](https://leetcode.com/problems/find-the-difference-of-two-arrays/): phần bù thay vì phần giao, vẫn bằng set.
+- [2215. Find the Difference of Two Arrays](#p2215): phần bù thay vì phần giao, vẫn bằng set.
 - [217. Contains Duplicate](#p0217): bài set cơ bản nhất.
 
 ### Bài liên quan (cùng tag)
@@ -8663,7 +8676,7 @@ flowchart TD
 
 - [1854. Maximum Population Year](18-mang-cong-don-va-cay-fenwick.md#p1854): nhiều đoạn, tìm thời điểm có nhiều đoạn phủ nhất, dùng mảng hiệu.
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): sweep line với số khách lên xuống tại các điểm.
-- [2251. Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/): đúng bài này nhưng với nhiều truy vấn, cần sắp xếp và tìm kiếm nhị phân.
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): đúng bài này nhưng với nhiều truy vấn, cần sắp xếp và tìm kiếm nhị phân.
 - [57. Insert Interval](12-ma-tran-khoang-mo-phong.md#p0057): thao tác chèn đoạn vào danh sách đoạn đã sắp xếp.
 
 ### Bài liên quan (cùng tag)
@@ -13036,9 +13049,9 @@ flowchart TD
 - [2025. Maximum Number of Ways to Partition an Array](18-mang-cong-don-va-cay-fenwick.md#p2025) (Array, Enumeration, Hash Table)
 - [2094. Finding 3-Digit Even Numbers](#p2094) (Array, Enumeration, Hash Table)
 - [2122. Recover the Original Array](#p2122) (Array, Enumeration, Hash Table)
+- [2249. Count Lattice Points Inside a Circle](05-toan-va-bit.md#p2249) (Array, Enumeration, Hash Table)
+- [2261. K Divisible Elements Subarrays](16-cay-tien-to-trie.md#p2261) (Array, Enumeration, Hash Table)
 - [1. Two Sum](#p0001) (Array, Hash Table)
-- [36. Valid Sudoku](#p0036) (Array, Hash Table)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 
 ---
 
@@ -14024,7 +14037,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [350. Intersection of Two Arrays II](#p0350): giao hai mảng có tính số lần xuất hiện, dùng bảng đếm.
-- [2215. Find the Difference of Two Arrays](https://leetcode.com/problems/find-the-difference-of-two-arrays/): phần tử có ở bên này mà không có ở bên kia.
+- [2215. Find the Difference of Two Arrays](#p2215): phần tử có ở bên này mà không có ở bên kia.
 - [2001. Number of Pairs of Interchangeable Rectangles](#p2001): đếm tần suất theo khóa rồi tổ hợp.
 
 ### Bài liên quan (cùng tag)
@@ -14175,7 +14188,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [383. Ransom Note](#p0383): kiểm tra "đủ nguyên liệu" bằng hai bảng đếm.
-- [2287. Rearrange Characters to Make Target String](https://leetcode.com/problems/rearrange-characters-to-make-target-string/): hỏi ghép được bao nhiêu bản của một từ, cùng ý so bảng đếm.
+- [2287. Rearrange Characters to Make Target String](#p2287): hỏi ghép được bao nhiêu bản của một từ, cùng ý so bảng đếm.
 - [47. Permutations II](09-quay-lui.md#p0047): sinh hoán vị không trùng khi có phần tử lặp, cách tiếp cận ngược lại.
 
 ### Bài liên quan (cùng tag)
@@ -14915,3 +14928,1032 @@ flowchart TD
 - [594. Longest Harmonious Subsequence](#p0594) (Array, Counting, Hash Table)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Hash Table)
 - [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p2201"></a>2201. Count Artifacts That Can Be Extracted
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-artifacts-that-can-be-extracted/) · [Lời giải 4 ngôn ngữ](../../medium/2201-count-artifacts-that-can-be-extracted/)
+
+### Bài toán hỏi gì
+
+Trên một lưới `n x n` có chôn các cổ vật hình chữ nhật (không chồng lên nhau), mỗi cổ vật chiếm tối đa 4 ô. Cho danh sách các ô đã được đào; đếm xem có bao nhiêu cổ vật đã lộ ra **toàn bộ**, tức mọi ô của nó đều đã được đào.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cổ vật, với mỗi ô của nó, quét cả danh sách ô đã đào để xem ô đó có trong danh sách không. Chi phí O(A · D), với A, D tới 10^5 thì quá chậm.
+- **Câu hỏi mấu chốt:** thao tác lặp đi lặp lại ở đây là *"ô (r, c) đã được đào chưa?"*. Đó chính là câu hỏi thành viên, việc của **tập băm**: đưa tất cả ô đã đào vào một tập, tra cứu O(1).
+- **Mã hoá tọa độ:** thay vì lưu cặp `(r, c)`, ta lưu một số duy nhất `r * n + c`. Cách này nhanh hơn với `Set` của JS (vốn so sánh mảng theo tham chiếu, không theo giá trị) và gọn trong mọi ngôn ngữ.
+- **Vì sao không cần tối ưu hơn:** đề đảm bảo mỗi cổ vật chỉ phủ tối đa 4 ô, nên duyệt hết ô của từng cổ vật tổng cộng chỉ O(4A). Đôi khi "mô phỏng thẳng" đã là tối ưu, miễn là thao tác tra cứu bên trong đủ nhanh.
+
+### Kiến thức cần có trước
+
+- Tập băm (`set` / `Set` / `HashSet`) và tra cứu trung bình O(1), như ở [1. Two Sum](#p0001).
+- Mã hoá ô lưới 2 chiều thành một số: `id = r * n + c`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 2`, cổ vật A = ô `(0,0)`, cổ vật B = các ô `(0,1)`, `(1,1)`; đã đào `(0,0)`, `(0,1)`:
+
+```mermaid
+flowchart LR
+    D["Ô đã đào<br/>(0,0) → 0<br/>(0,1) → 1"] --> S["dug = {0, 1}"]
+    S --> A["Cổ vật A: ô 0<br/>có trong dug"]
+    S --> B["Cổ vật B: ô 1, ô 3<br/>ô 3 chưa đào"]
+    A --> R(["Đếm được 1"])
+    B -. "không tính" .-> R
+```
+
+Luồng kiểm tra cho một cổ vật:
+
+```mermaid
+flowchart TD
+    X["Lấy cổ vật [r1, c1, r2, c2]"] --> L["Duyệt từng ô (r, c) trong hình chữ nhật"]
+    L --> Q{"r * n + c có trong dug?"}
+    Q -- "Không" --> NO["Cổ vật chưa lộ hết, bỏ qua"]
+    Q -- "Có" --> M{"Còn ô nào?"}
+    M -- "Còn" --> L
+    M -- "Hết" --> YES(["Tăng bộ đếm"])
+```
+
+Có thể dừng ngay khi gặp ô đầu tiên chưa đào: một ô thiếu là đủ để loại cổ vật.
+
+### Các bước giải
+
+1. Tạo tập `dug` chứa `r * n + c` cho mọi ô đã đào.
+2. Với mỗi cổ vật `[r1, c1, r2, c2]`, duyệt hàng `r1..r2`, cột `c1..c2`.
+3. Nếu mọi ô đều có trong `dug`, tăng đáp án thêm 1.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(D + A): dựng tập mất O(D), mỗi cổ vật kiểm tra tối đa 4 ô.
+- **Bộ nhớ:** O(D) cho tập ô đã đào.
+
+### Sau bài này bạn nên biết
+
+- Khi bài toán quy về câu hỏi "phần tử này có trong tập kia không", hãy nghĩ ngay tới tập băm.
+- Mã hoá tọa độ `(r, c)` thành `r * n + c` là mẹo dùng lại rất nhiều trong bài lưới. Với C#, nếu `n` lớn thì nên nhân bằng `long` để tránh tràn số.
+- Đọc kỹ ràng buộc: "mỗi cổ vật tối đa 4 ô" là chi tiết cho phép mô phỏng thẳng mà không cần mảng cộng dồn 2 chiều.
+- Nếu cổ vật có thể rất lớn, hướng thay thế là đếm ngược: với mỗi ô đã đào, tìm cổ vật chứa nó (qua bảng ô → cổ vật) rồi giảm số ô còn thiếu của cổ vật đó.
+
+### Bài nâng cao gợi ý
+
+- [36. Valid Sudoku](#p0036): dùng tập băm để kiểm tra trùng lặp theo hàng, cột và khối trên lưới.
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874): mô phỏng trên lưới, tra chướng ngại vật bằng tập tọa độ đã mã hoá.
+- [1496. Path Crossing](#p1496): lưu các tọa độ đã đi qua trong tập để phát hiện điểm lặp.
+
+### Bài liên quan (cùng tag)
+
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874) (Array, Hash Table, Simulation)
+- [1275. Find Winner on a Tic Tac Toe Game](12-ma-tran-khoang-mo-phong.md#p1275) (Array, Hash Table, Simulation)
+- [1562. Find Latest Group of Size M](12-ma-tran-khoang-mo-phong.md#p1562) (Array, Hash Table, Simulation)
+- [1719. Number Of Ways To Reconstruct A Tree](14-do-thi-bfs-dfs.md#p1719) (Array, Hash Table, Simulation)
+- [2043. Simple Bank System](15-thiet-ke-cau-truc-du-lieu.md#p2043) (Array, Hash Table, Simulation)
+- [2154. Keep Multiplying Found Values by Two](#p2154) (Array, Hash Table, Simulation)
+
+---
+
+## <a id="p2206"></a>2206. Divide Array Into Equal Pairs
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Bit Manipulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-array-into-equal-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/2206-divide-array-into-equal-pairs/)
+
+### Bài toán hỏi gì
+
+Cho mảng có độ dài chẵn. Hỏi có thể chia toàn bộ phần tử thành các cặp, mỗi cặp gồm hai giá trị bằng nhau, hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sắp xếp rồi kiểm tra từng cặp liền kề `(nums[0], nums[1])`, `(nums[2], nums[3])`... Đúng, nhưng tốn O(n log n).
+- **Câu hỏi mấu chốt:** một cặp không bao giờ trộn hai giá trị khác nhau, nên mỗi giá trị chỉ được ghép với các bản sao của chính nó. Vậy điều kiện cần và đủ là: **mỗi giá trị xuất hiện một số chẵn lần**.
+- Bài toán chia cặp thu về bài toán **đếm**. Vì giá trị nằm trong khoảng nhỏ (1 tới 500), một mảng đếm cố định là đủ, không cần bảng băm.
+- Một cách nhìn khác theo bit: đảo trạng thái "lẻ/chẵn" của giá trị mỗi khi gặp nó; cuối cùng mọi trạng thái phải là "chẵn".
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng hoặc bảng băm.
+- Tính chẵn lẻ (`c % 2`).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 2, 3, 2, 2, 2]`:
+
+```mermaid
+flowchart LR
+    A["Đếm:<br/>2 xuất hiện 4 lần<br/>3 xuất hiện 2 lần"] --> B{"Mọi số đếm đều chẵn?"}
+    B -- "Có" --> R(["true:<br/>(2,2), (2,2), (3,3)"])
+```
+
+Với `[1, 2, 3, 4]` mỗi giá trị xuất hiện 1 lần, lẻ, nên trả về `false`.
+
+```mermaid
+flowchart TD
+    X["Duyệt nums, counts[x]++"] --> L["Duyệt counts"]
+    L --> Q{"counts[v] lẻ?"}
+    Q -- "Có" --> F(["false"])
+    Q -- "Không, còn giá trị" --> L
+    Q -- "Không, hết" --> T(["true"])
+```
+
+### Các bước giải
+
+1. Tạo mảng `counts` kích thước 501.
+2. Với mỗi `x` trong `nums`, tăng `counts[x]`.
+3. Nếu có `counts[v]` lẻ, trả về `false`; ngược lại trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + 500).
+- **Bộ nhớ:** O(500), hằng số.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "ghép cặp / chia nhóm" thật ra chỉ là điều kiện về **tần suất**; đừng vội mô phỏng việc ghép.
+- Khi miền giá trị nhỏ, mảng đếm nhanh và gọn hơn bảng băm.
+- Tính chẵn lẻ có thể theo dõi bằng XOR hoặc bằng một tập: thêm khi gặp lần lẻ, xoá khi gặp lần chẵn; cuối cùng tập phải rỗng.
+
+### Bài nâng cao gợi ý
+
+- [136. Single Number](05-toan-va-bit.md#p0136): dùng XOR để khử các cặp bằng nhau, tìm phần tử lẻ loi.
+- [2341. Maximum Number of Pairs in Array](https://leetcode.com/problems/maximum-number-of-pairs-in-array/): cũng đếm cặp bằng nhau nhưng trả về số cặp và số dư.
+- [954. Array of Doubled Pairs](#p0954): ghép cặp theo quan hệ `x` và `2x`, cần sắp xếp và đếm khéo hơn.
+
+### Bài liên quan (cùng tag)
+
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Array, Bit Manipulation, Counting, Hash Table)
+- [1655. Distribute Repeating Integers](10-quy-hoach-dong.md#p1655) (Array, Bit Manipulation, Counting, Hash Table)
+- [1684. Count the Number of Consistent Strings](#p1684) (Array, Bit Manipulation, Counting, Hash Table)
+- [1787. Make the XOR of All Segments Equal to Zero](10-quy-hoach-dong.md#p1787) (Array, Bit Manipulation, Counting, Hash Table)
+- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Bit Manipulation, Counting, Hash Table)
+- [2275. Largest Combination With Bitwise AND Greater Than Zero](05-toan-va-bit.md#p2275) (Array, Bit Manipulation, Counting, Hash Table)
+
+---
+
+## <a id="p2215"></a>2215. Find the Difference of Two Arrays
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-difference-of-two-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/2215-find-the-difference-of-two-arrays/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng số nguyên. Trả về hai danh sách: các giá trị (không lặp) có trong mảng thứ nhất mà không có trong mảng thứ hai, và các giá trị (không lặp) có trong mảng thứ hai mà không có trong mảng thứ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi phần tử của mảng này, quét toàn bộ mảng kia để xem nó có mặt không. Mất O(n · m), và còn phải tự loại trùng lặp trong kết quả.
+- **Câu hỏi then chốt:** thao tác lặp đi lặp lại là *"x có thuộc mảng kia không?"*. Câu hỏi thành viên lặp lại nhiều lần là tín hiệu dùng **tập hợp băm** (hash set): mỗi lần hỏi chỉ O(1).
+- Tập hợp còn giải luôn yêu cầu thứ hai là **không lặp**: đưa mảng vào tập hợp thì mỗi giá trị chỉ còn một bản.
+- Về mặt toán học, đáp án chính là hai **hiệu tập hợp** `A \ B` và `B \ A`. Nhiều ngôn ngữ có sẵn phép này (Python `set1 - set2`), nhưng viết vòng lọc tay giúp thấy rõ bản chất.
+- Lưu ý thứ tự: trong mỗi danh sách, thứ tự phần tử không quan trọng, nhưng danh sách của mảng thứ nhất phải đứng trước.
+
+### Kiến thức cần có trước
+
+- Cấu trúc tập hợp băm và độ phức tạp O(1) trung bình của phép kiểm tra thành viên.
+- Bài khởi động với bảng băm: [1. Two Sum](#p0001) (Two Sum), [217. Contains Duplicate](#p0217).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums1 = [1, 2, 3, 3]`, `nums2 = [1, 1, 2, 2]`:
+
+```mermaid
+flowchart LR
+    A["nums1 = 1, 2, 3, 3"] --> SA["set1 = 1, 2, 3"]
+    B["nums2 = 1, 1, 2, 2"] --> SB["set2 = 1, 2"]
+    SA --> D1["set1 trừ set2 = 3"]
+    SB --> D1
+    SB --> D2["set2 trừ set1 = rỗng"]
+    SA --> D2
+    D1 --> R(["kết quả: [3], []"])
+    D2 --> R
+```
+
+Hai tập hợp giống như hai vòng tròn Venn; ta lấy phần "chỉ thuộc riêng" của từng vòng:
+
+```mermaid
+flowchart TD
+    U["Mọi giá trị xuất hiện"] --> O1["chỉ trong nums1<br/>-> danh sách 0"]
+    U --> C["trong cả hai<br/>-> bỏ"]
+    U --> O2["chỉ trong nums2<br/>-> danh sách 1"]
+```
+
+### Các bước giải
+
+1. Tạo `set1` từ `nums1`, `set2` từ `nums2`.
+2. Lọc các giá trị của `set1` không có trong `set2`.
+3. Lọc các giá trị của `set2` không có trong `set1`.
+4. Trả về hai danh sách theo đúng thứ tự đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): dựng hai tập hợp và duyệt chúng một lần.
+- **Bộ nhớ:** O(n + m) cho hai tập hợp.
+
+### Sau bài này bạn nên biết
+
+- Khi thuật toán cứ hỏi "phần tử này có ở đó không?", hãy nghĩ tới **hash set** để đổi O(n) thành O(1) mỗi lần hỏi.
+- Đưa dữ liệu vào tập hợp là cách loại trùng lặp gọn nhất.
+- Phép hiệu, giao, hợp tập hợp là nền tảng của nhiều bài so sánh hai mảng.
+- Khi viết test cho bài có thứ tự tự do, phải phân biệt phần nào được tráo (trong danh sách) và phần nào không (thứ tự hai danh sách).
+
+### Bài nâng cao gợi ý
+
+- [349. Intersection of Two Arrays](#p0349): phép giao thay vì phép hiệu, cũng dùng tập hợp.
+- [350. Intersection of Two Arrays II](#p0350): giao có tính số lần xuất hiện, phải chuyển từ tập hợp sang bảng đếm.
+- [2248. Intersection of Multiple Arrays](#p2248): mở rộng sang nhiều mảng, đếm số mảng chứa mỗi giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [49. Group Anagrams](#p0049) (Array, Hash Table)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p2225"></a>2225. Find Players With Zero or One Losses
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-players-with-zero-or-one-losses/) · [Lời giải 4 ngôn ngữ](../../medium/2225-find-players-with-zero-or-one-losses/)
+
+### Bài toán hỏi gì
+
+Mỗi trận đấu được ghi lại dưới dạng `[người thắng, người thua]`. Trong số những người đã thi đấu ít nhất một trận, trả về hai danh sách đã sắp xếp: những người chưa thua trận nào và những người thua đúng một trận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi người chơi, quét lại toàn bộ danh sách trận để đếm số trận thua: O(p·m), quá chậm khi có 10⁵ trận.
+- **Câu hỏi đúng:** thông tin duy nhất cần về mỗi người là **số trận thua**. Đó là bài toán **đếm tần suất**, dùng bảng băm (hoặc mảng vì mã người chơi ≤ 10⁵).
+- **Cái bẫy:** người chưa từng thua không bao giờ xuất hiện ở cột "người thua". Nếu chỉ đếm người thua thì sẽ quên họ. Vì vậy khi gặp người thắng cũng phải ghi nhận họ với số trận thua 0 (nếu chưa có).
+- Sau khi đếm, lọc theo số trận thua bằng 0 và bằng 1 rồi sắp xếp. Nếu dùng mảng đếm theo mã, chỉ cần duyệt mã tăng dần là danh sách tự được sắp xếp.
+
+### Kiến thức cần có trước
+
+- Bảng băm và đếm tần suất, như [1. Two Sum](#p0001) dùng bảng băm để tra cứu.
+- Sắp xếp một danh sách số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Xử lý một trận đấu:
+
+```mermaid
+flowchart LR
+    M["Trận [w, l]"] --> W{"w đã có trong bảng?"}
+    W -- "Chưa" --> W0["losses[w] = 0"]
+    W -- "Rồi" --> L["losses[l] += 1"]
+    W0 --> L
+```
+
+Ví dụ nhỏ `[[1, 2], [2, 3], [3, 1], [1, 3]]`:
+
+```mermaid
+flowchart TD
+    A["[1,2]: 1→0, 2→1"] --> B["[2,3]: 3→1"]
+    B --> C["[3,1]: 1→1"]
+    C --> D["[1,3]: 3→2"]
+    D --> R["Bảng: 1→1, 2→1, 3→2"]
+    R --> O(["Chưa thua: []<br/>Thua một trận: [1, 2]"])
+```
+
+### Các bước giải
+
+1. Tạo bảng `losses` rỗng.
+2. Với mỗi trận `[w, l]`: nếu `w` chưa có thì gán `losses[w] = 0`; tăng `losses[l]` thêm 1.
+3. Lấy các người chơi có số thua bằng 0 và bằng 1.
+4. Sắp xếp hai danh sách và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + p log p), với `m` trận và `p` người chơi khác nhau.
+- **Bộ nhớ:** O(p) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ cần một con số tổng hợp cho mỗi đối tượng, hãy **đếm một lần** thay vì quét lại nhiều lần.
+- Cẩn thận với đối tượng "không xuất hiện ở chỗ đang đếm": phải ghi nhận cả người thắng với số đếm 0.
+- Khi khoá là số nguyên nhỏ, mảng đếm thay bảng băm và cho thứ tự tăng dần miễn phí (giống sắp xếp đếm).
+
+### Bài nâng cao gợi ý
+
+- [997. Find the Town Judge](#p0997): đếm bậc vào và bậc ra của mỗi người, cùng mẫu đếm theo cạnh.
+- [1436. Destination City](#p1436): tìm đỉnh không có cạnh đi ra, tư duy "ai không xuất hiện ở một phía".
+- [347. Top K Frequent Elements](#p0347): đếm tần suất rồi chọn theo tần suất bằng heap hoặc bucket.
+
+### Bài liên quan (cùng tag)
+
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table, Sorting)
+- [229. Majority Element II](#p0229) (Array, Counting, Hash Table, Sorting)
+- [347. Top K Frequent Elements](#p0347) (Array, Counting, Hash Table, Sorting)
+- [594. Longest Harmonious Subsequence](#p0594) (Array, Counting, Hash Table, Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Hash Table, Sorting)
+- [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table, Sorting)
+
+---
+
+## <a id="p2239"></a>2239. Find Closest Number to Zero
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/find-closest-number-to-zero/) · [Lời giải 4 ngôn ngữ](../../easy/2239-find-closest-number-to-zero/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, trả về phần tử gần 0 nhất. Nếu có một số âm và một số dương cách 0 bằng nhau, chọn số dương.
+
+### Cách nghĩ
+
+- Đây là bài **tìm cực trị** quen thuộc, chỉ khác ở **thứ tự so sánh hai tầng**: trước hết so khoảng cách tới 0 (`|x|`), nếu bằng nhau thì so giá trị, ưu tiên số lớn hơn.
+- Có người sẽ sắp xếp mảng theo `(|x|, -x)` rồi lấy phần tử đầu: đúng nhưng tốn O(n log n) cho một việc chỉ cần một lượt duyệt.
+- Cách tự nhiên: giữ một biến `best`, đi qua từng phần tử và thay `best` khi phần tử mới "tốt hơn" theo đúng quy tắc hai tầng.
+- Bẫy nhỏ: nếu chỉ viết `|x| < |best|` thì trường hợp hòa (`-3` và `3`) sẽ giữ phần tử gặp trước, có thể là số âm. Phải xử lý rõ nhánh `|x| == |best|`.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng tìm giá trị nhỏ nhất / lớn nhất với một biến chạy.
+- Giá trị tuyệt đối.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, -1, 1]`:
+
+```mermaid
+flowchart LR
+    S["best = 2"] --> A["x = -1<br/>|-1| < |2|<br/>best = -1"]
+    A --> B["x = 1<br/>|1| == |-1| và 1 > -1<br/>best = 1"]
+    B --> R(["Trả về 1"])
+```
+
+Quy tắc thay thế:
+
+```mermaid
+flowchart TD
+    X["Phần tử x"] --> Q1{"|x| < |best|?"}
+    Q1 -- "Có" --> U["best = x"]
+    Q1 -- "Không" --> Q2{"|x| == |best| và x > best?"}
+    Q2 -- "Có" --> U
+    Q2 -- "Không" --> K["Giữ best"]
+```
+
+### Các bước giải
+
+1. Gán `best = nums[0]`.
+2. Với mỗi `x`: nếu `|x| < |best|`, hoặc `|x| == |best|` và `x > best`, thì `best = x`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi tiêu chí chọn có nhiều tầng, hãy viết rõ từng tầng; tầng "hòa thì sao" là nơi hay sai nhất.
+- Tìm cực trị không cần sắp xếp: một lượt duyệt O(n) là đủ.
+- Có thể gộp tiêu chí thành một khóa so sánh, ví dụ cặp `(|x|, -x)` lấy nhỏ nhất.
+
+### Bài nâng cao gợi ý
+
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016): tìm tổng ba số gần một đích nhất, cũng là "gần nhất" nhưng cần sắp xếp và hai con trỏ.
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658): lấy k phần tử gần một giá trị nhất, với cùng quy tắc phá hòa.
+- [414. Third Maximum Number](#p0414): tìm cực trị nhiều bậc trong một lượt duyệt, cẩn thận với giá trị trùng.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p2244"></a>2244. Minimum Rounds to Complete All Tasks
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-rounds-to-complete-all-tasks/) · [Lời giải 4 ngôn ngữ](../../medium/2244-minimum-rounds-to-complete-all-tasks/)
+
+### Bài toán hỏi gì
+
+Mỗi nhiệm vụ có một mức độ khó. Mỗi vòng ta làm xong đúng 2 hoặc 3 nhiệm vụ **cùng mức độ**. Hỏi cần ít nhất bao nhiêu vòng để làm hết, hoặc trả về `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Tách bài toán:** các mức độ khác nhau không ảnh hưởng nhau, nên chỉ cần biết mỗi mức có bao nhiêu nhiệm vụ. Đếm bằng bảng băm rồi giải bài con: "viết `c` thành tổng các số 2 và 3 với ít số hạng nhất".
+- **Khi nào không thể?** Chỉ khi `c = 1`. Mọi `c ≥ 2` đều viết được: số chẵn là toàn 2, số lẻ ≥ 3 là một số 3 cộng toàn 2.
+- **Cận dưới:** mỗi vòng xử lý tối đa 3 nhiệm vụ, nên cần ít nhất `⌈c/3⌉` vòng.
+- **Đạt được cận dưới không?** Tham lam dùng nhiều số 3 nhất rồi vá phần dư:
+  - dư 0: `c/3` vòng;
+  - dư 2: thêm một vòng 2 nhiệm vụ, được `⌊c/3⌋ + 1`;
+  - dư 1: đổi một vòng 3 thành hai vòng 2 (3 + 1 = 4 = 2 + 2), được `⌊c/3⌋ + 1`.
+  Cả ba trường hợp đều bằng `⌈c/3⌉`. Vậy công thức là `(c + 2) / 3` với phép chia nguyên.
+- So với cách quy hoạch động kiểu đổi tiền (giống [322. Coin Change](10-quy-hoach-dong.md#p0322) với hai đồng 2 và 3), nhận xét toán học cho công thức O(1) mỗi mức.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm.
+- Phép chia làm tròn lên bằng số nguyên: `⌈a/b⌉ = (a + b - 1) / b`.
+- Lập luận tham lam bằng **cận dưới + cách đạt cận**.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `tasks = [2,2,3,3,2,4,4,4,4,4]`: mức 2 có 3 việc, mức 3 có 2 việc, mức 4 có 5 việc.
+
+```mermaid
+flowchart LR
+    T["tasks"] --> C["đếm:<br/>2 → 3, 3 → 2, 4 → 5"]
+    C --> A["mức 2: ⌈3/3⌉ = 1 vòng (3)"]
+    C --> B["mức 3: ⌈2/3⌉ = 1 vòng (2)"]
+    C --> D["mức 4: ⌈5/3⌉ = 2 vòng (3 + 2)"]
+    A --> S(["tổng 4 vòng"])
+    B --> S
+    D --> S
+```
+
+Quyết định cho từng số đếm `c`:
+
+```mermaid
+flowchart TD
+    Q{"c == 1?"} -- "Có" --> X(["trả về -1"])
+    Q -- "Không" --> R{"c mod 3"}
+    R -- "0" --> R0["c/3 vòng ba"]
+    R -- "1" --> R1["(c-4)/3 vòng ba + 2 vòng hai"]
+    R -- "2" --> R2["(c-2)/3 vòng ba + 1 vòng hai"]
+    R0 --> F(["luôn bằng ⌈c/3⌉"])
+    R1 --> F
+    R2 --> F
+```
+
+### Các bước giải
+
+1. Đếm số nhiệm vụ của từng mức độ.
+2. Với mỗi số đếm `c`: nếu `c == 1` trả về `-1`, ngược lại cộng `(c + 2) / 3` vào đáp án.
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để đếm và cộng.
+- **Bộ nhớ:** O(d) với d là số mức độ khác nhau.
+
+### Sau bài này bạn nên biết
+
+- Khi các nhóm độc lập, hãy **đếm trước rồi giải từng nhóm**.
+- Chứng minh tham lam gọn nhất là: chỉ ra cận dưới và chỉ ra cách đạt cận đó.
+- Bài toán biểu diễn số bằng các "đồng xu" nhỏ đôi khi có công thức đóng, không cần DP.
+- Cẩn thận trường hợp không biểu diễn được (ở đây là `c = 1`).
+
+### Bài nâng cao gợi ý
+
+- [322. Coin Change](10-quy-hoach-dong.md#p0322): dạng tổng quát, phải dùng quy hoạch động khi mệnh giá tuỳ ý.
+- [1953. Maximum Number of Weeks for Which You Can Work](11-tham-lam.md#p1953): lập luận cận trên/dưới trên số đếm của từng nhóm.
+- [2007. Find Original Array From Doubled Array](#p2007): đếm tần suất rồi ghép cặp tham lam.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Greedy, Hash Table)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Counting, Greedy, Hash Table)
+- [1090. Largest Values From Labels](#p1090) (Array, Counting, Greedy, Hash Table)
+- [1481. Least Number of Unique Integers after K Removals](#p1481) (Array, Counting, Greedy, Hash Table)
+- [1775. Equal Sum Arrays With Minimum Number of Operations](11-tham-lam.md#p1775) (Array, Counting, Greedy, Hash Table)
+- [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Array, Counting, Greedy, Hash Table)
+
+---
+
+## <a id="p2248"></a>2248. Intersection of Multiple Arrays
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/intersection-of-multiple-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/2248-intersection-of-multiple-arrays/)
+
+### Bài toán hỏi gì
+
+Cho nhiều mảng số nguyên dương, mỗi mảng không có phần tử lặp. Liệt kê theo thứ tự tăng dần các giá trị có mặt trong **tất cả** các mảng.
+
+### Cách nghĩ
+
+- **Cách thẳng:** lấy tập của mảng đầu, lần lượt giao với tập của các mảng sau, cuối cùng sắp xếp. Đúng và đủ nhanh, nhưng cần sắp xếp ở bước cuối.
+- **Nhận xét then chốt:** vì trong một mảng không có giá trị lặp, mỗi mảng góp **nhiều nhất 1** lần đếm cho một giá trị. Vậy giá trị nằm trong mọi mảng **khi và chỉ khi** số lần đếm của nó bằng số mảng.
+- **Tận dụng miền giá trị nhỏ:** giá trị chỉ từ 1 đến 1000, nên dùng **mảng đếm** thay cho bảng băm. Duyệt mảng đếm từ nhỏ đến lớn thì kết quả tự nhiên đã được sắp xếp, không cần bước sort.
+- Nếu đề cho phép lặp trong một mảng, ta phải khử trùng trước (dùng tập) để mỗi mảng chỉ đếm một lần.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng hoặc bảng băm.
+- Giao hai tập hợp, như [349. Intersection of Two Arrays](#p0349).
+- Ý tưởng counting sort: duyệt mảng đếm theo thứ tự cho ra dãy đã sắp.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[[3,1,2,4,5], [1,2,3,4], [3,4,5,6]]` (3 mảng):
+
+```mermaid
+flowchart LR
+    A["mảng 1: 3 1 2 4 5"] --> C["bảng đếm<br/>1:2 2:2 3:3 4:3 5:2 6:1"]
+    B["mảng 2: 1 2 3 4"] --> C
+    D["mảng 3: 3 4 5 6"] --> C
+    C --> F["giữ giá trị có đếm = 3"]
+    F --> R(["[3, 4]"])
+```
+
+```mermaid
+flowchart TD
+    S["duyệt v = 0..1000"] --> Q{"count[v] == số mảng?"}
+    Q -- "Có" --> P["thêm v vào kết quả"]
+    Q -- "Không" --> N["bỏ qua"]
+    P --> S
+    N --> S
+```
+
+### Các bước giải
+
+1. Tạo mảng đếm kích thước 1001.
+2. Với mỗi phần tử của mỗi mảng, tăng bộ đếm tương ứng.
+3. Duyệt `v` từ nhỏ đến lớn, thêm `v` khi `count[v]` bằng số mảng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(N + V), N là tổng số phần tử, V = 1001.
+- **Bộ nhớ:** O(V) cho mảng đếm.
+
+### Sau bài này bạn nên biết
+
+- "Có mặt trong mọi nhóm" = "đếm bằng số nhóm", **với điều kiện** mỗi nhóm không lặp.
+- Khi miền giá trị nhỏ, mảng đếm vừa nhanh hơn bảng băm vừa cho thứ tự sắp xếp miễn phí.
+- Đọc kỹ giả thiết "phần tử phân biệt"; thiếu nó thì phải khử trùng trước khi đếm.
+
+### Bài nâng cao gợi ý
+
+- [349. Intersection of Two Arrays](#p0349): giao hai mảng bằng tập hợp.
+- [350. Intersection of Two Arrays II](#p0350): giao có tính số lần lặp.
+- [2032. Two Out of Three](#p2032): đếm số mảng chứa mỗi giá trị, ngưỡng là 2 thay vì tất cả.
+- [2215. Find the Difference of Two Arrays](#p2215): phép hiệu tập hợp thay cho giao.
+
+### Bài liên quan (cùng tag)
+
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table, Sorting)
+- [229. Majority Element II](#p0229) (Array, Counting, Hash Table, Sorting)
+- [347. Top K Frequent Elements](#p0347) (Array, Counting, Hash Table, Sorting)
+- [594. Longest Harmonious Subsequence](#p0594) (Array, Counting, Hash Table, Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Hash Table, Sorting)
+- [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table, Sorting)
+
+---
+
+## <a id="p2260"></a>2260. Minimum Consecutive Cards to Pick Up
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-consecutive-cards-to-pick-up/) · [Lời giải 4 ngôn ngữ](../../medium/2260-minimum-consecutive-cards-to-pick-up/)
+
+### Bài toán hỏi gì
+
+Cho dãy lá bài, mỗi lá có một giá trị. Cần nhặt một đoạn lá liên tiếp sao cho trong đó có hai lá cùng giá trị; tìm độ dài ngắn nhất của đoạn như vậy, hoặc `-1` nếu không có giá trị nào lặp lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi đoạn `[i, j]` và kiểm tra có lặp không: O(n²) đoạn, quá chậm với n tới 10^5.
+- **Quan sát 1:** đoạn ngắn nhất chắc chắn **bắt đầu và kết thúc bằng cặp lá trùng nhau**: phần nào thừa ở hai đầu đều có thể bỏ đi.
+- **Quan sát 2:** với một cặp ngắn nhất, giữa hai lá không thể có lá nào cùng giá trị nữa (nếu có thì đã có cặp ngắn hơn). Vậy với mỗi lá chỉ cần ghép với **lá cùng giá trị gần nhất phía trước**.
+- Câu hỏi "lá cùng giá trị gần nhất phía trước nằm ở đâu" là câu hỏi tra cứu: dùng **bảng băm** lưu chỉ số gần nhất của từng giá trị. Một lượt duyệt là đủ.
+- Bài được gắn thẻ cửa sổ trượt; cửa sổ trượt cũng giải được (co cửa sổ khi có lặp), nhưng bảng băm "lần cuối gặp" gọn hơn.
+
+### Kiến thức cần có trước
+
+- Bảng băm: thêm và tra cứu trung bình O(1), xem [1. Two Sum](#p0001).
+- Ý tưởng "lần cuối gặp" như trong [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003).
+
+### Ý tưởng và sơ đồ
+
+Lần vết với `cards = [3, 4, 2, 3, 4, 7]`:
+
+```mermaid
+flowchart LR
+    A["i = 0, lá 3<br/>last = {3: 0}"] --> B["i = 1, lá 4<br/>last = {3: 0, 4: 1}"]
+    B --> C["i = 2, lá 2<br/>thêm 2: 2"]
+    C --> D["i = 3, lá 3<br/>đã gặp ở 0<br/>độ dài 4"]
+    D --> E["i = 4, lá 4<br/>đã gặp ở 1<br/>độ dài 4"]
+    E --> F["i = 5, lá 7<br/>chưa gặp"]
+    F --> R(["Đáp án 4"])
+```
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart TD
+    X["Lá v tại chỉ số i"] --> Q{"v có trong last?"}
+    Q -- "Có" --> U["best = min(best, i - last[v] + 1)"]
+    Q -- "Không" --> S["Bỏ qua"]
+    U --> W["last[v] = i"]
+    S --> W
+```
+
+Lưu ý phải **ghi đè** `last[v] = i` sau khi so sánh, để lần sau ghép với lá gần nhất chứ không phải lá xa nhất.
+
+### Các bước giải
+
+1. Tạo bảng băm `last` rỗng và `best = n + 1`.
+2. Duyệt từng lá `v` tại `i`; nếu `v` đã có trong `last`, cập nhật `best` bằng `i - last[v] + 1`.
+3. Gán `last[v] = i`.
+4. Trả về `best` nếu đã cập nhật, ngược lại `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi lá xử lý một lần.
+- **Bộ nhớ:** O(n) cho bảng băm trong trường hợp mọi giá trị khác nhau.
+
+### Sau bài này bạn nên biết
+
+- Bài "khoảng cách ngắn nhất giữa hai phần tử bằng nhau" luôn quy về **ghép với lần xuất hiện gần nhất trước đó**.
+- Bảng băm "giá trị → chỉ số cuối" là công cụ đa năng, dùng lại trong rất nhiều bài về đoạn con.
+- Độ dài đoạn tính cả hai đầu: `i - j + 1`, cẩn thận lệch một.
+
+### Bài nâng cao gợi ý
+
+- [219. Contains Duplicate II](#p0219): hỏi có cặp trùng cách nhau không quá k, cùng bảng "lần cuối gặp".
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003): đoạn dài nhất không lặp, mặt đối ngẫu của bài này, giải bằng cửa sổ trượt.
+- [1695. Maximum Erasure Value](03-cua-so-truot.md#p1695): đoạn không lặp có tổng lớn nhất, cửa sổ trượt với bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Sliding Window)
+- [904. Fruit Into Baskets](03-cua-so-truot.md#p0904) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p2273"></a>2273. Find Resultant Array After Removing Anagrams
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-resultant-array-after-removing-anagrams/) · [Lời giải 4 ngôn ngữ](../../easy/2273-find-resultant-array-after-removing-anagrams/)
+
+### Bài toán hỏi gì
+
+Lặp lại việc xóa một từ nếu nó là đảo chữ (anagram) của từ đứng ngay trước nó, cho tới khi không còn cặp kề nhau nào như vậy, rồi trả về danh sách còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đúng như mô tả: tìm một cặp kề nhau là đảo chữ, xóa, rồi quét lại từ đầu. Mỗi lần xóa tốn O(n), có thể tới O(n²) lần so sánh.
+- **Câu hỏi then chốt:** thứ tự xóa có ảnh hưởng tới kết quả không? Không. Quan hệ "là đảo chữ của nhau" có tính **bắc cầu**: nếu `x ~ y` và `y ~ z` thì `x ~ z`. Vì vậy một dãy liên tiếp các từ đôi một là đảo chữ luôn co lại còn **từ đầu tiên** của dãy, dù xóa theo thứ tự nào.
+- Từ đó chỉ cần một lượt quét: giữ một từ khi nó **không** phải đảo chữ của từ được giữ gần nhất.
+- Kiểm tra đảo chữ: hai từ là đảo chữ khi chuỗi chữ cái đã sắp xếp của chúng bằng nhau, nên dùng chuỗi sắp xếp làm "khóa".
+
+### Kiến thức cần có trước
+
+- Định nghĩa đảo chữ và cách kiểm tra bằng sắp xếp hoặc đếm tần suất: [242. Valid Anagram](#p0242).
+- Ý tưởng chuẩn hóa một từ thành khóa, như trong [49. Group Anagrams](#p0049).
+
+### Ý tưởng và sơ đồ
+
+Với `["abba", "baba", "bbaa", "cd", "cd"]`:
+
+```mermaid
+flowchart LR
+    W1["'abba'<br/>khóa 'aabb'<br/>giữ"] --> W2["'baba'<br/>khóa 'aabb'<br/>trùng: bỏ"]
+    W2 --> W3["'bbaa'<br/>khóa 'aabb'<br/>trùng: bỏ"]
+    W3 --> W4["'cd'<br/>khóa 'cd'<br/>khác: giữ"]
+    W4 --> W5["'cd'<br/>khóa 'cd'<br/>trùng: bỏ"]
+    W5 --> R(["['abba', 'cd']"])
+```
+
+Quyết định cho mỗi từ chỉ phụ thuộc vào khóa của từ được giữ gần nhất:
+
+```mermaid
+flowchart TD
+    A["Lấy từ w, tính key = sắp xếp chữ cái của w"] --> Q{"key == khóa của từ giữ gần nhất?"}
+    Q -- "Có" --> D["Bỏ w"]
+    Q -- "Không" --> K["Giữ w, cập nhật khóa"]
+```
+
+Chú ý: so sánh với từ **được giữ** gần nhất, không phải từ đứng trước trong mảng gốc. Ở đây hai cách cho cùng kết quả nhờ tính bắc cầu, nhưng tư duy theo "từ được giữ" khớp với quá trình xóa.
+
+### Các bước giải
+
+1. Tạo danh sách kết quả rỗng, `prevKey = null`.
+2. Với mỗi từ `w`: tính `key` là chuỗi chữ cái của `w` đã sắp xếp.
+3. Nếu `key != prevKey`: thêm `w` vào kết quả và đặt `prevKey = key`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · L log L) với `n` từ, mỗi từ dài tối đa `L`.
+- **Bộ nhớ:** O(L) ngoài phần kết quả.
+
+### Sau bài này bạn nên biết
+
+- Trước khi mô phỏng một quá trình "lặp đến khi ổn định", hãy hỏi kết quả có phụ thuộc thứ tự không; thường có một lượt quét đơn giản thay thế.
+- Quan hệ tương đương (phản xạ, đối xứng, bắc cầu) cho phép gộp cả nhóm liên tiếp về một đại diện.
+- Khóa sắp xếp là cách gọn nhất để so đảo chữ; với từ dài, đếm 26 tần suất nhanh hơn.
+
+### Bài nâng cao gợi ý
+
+- [49. Group Anagrams](#p0049): gom nhóm đảo chữ bằng cùng ý tưởng khóa chuẩn hóa.
+- [438. Find All Anagrams in a String](03-cua-so-truot.md#p0438): tìm đảo chữ bằng cửa sổ trượt với bảng tần suất.
+- [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): xóa các cặp kề nhau, nhưng việc xóa làm lộ ra cặp mới nên cần ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
+- [692. Top K Frequent Words](#p0692) (Array, Hash Table, Sorting, String)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Sorting, String)
+- [792. Number of Matching Subsequences](#p0792) (Array, Hash Table, Sorting, String)
+
+---
+
+## <a id="p2283"></a>2283. Check if Number Has Equal Digit Count and Digit Value
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-number-has-equal-digit-count-and-digit-value/) · [Lời giải 4 ngôn ngữ](../../easy/2283-check-if-number-has-equal-digit-count-and-digit-value/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ số. Kiểm tra xem với mọi vị trí `i`, chữ số đứng ở vị trí đó có đúng bằng số lần chữ số `i` xuất hiện trong cả chuỗi hay không (một kiểu chuỗi "tự mô tả").
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí `i`, đếm lại số lần chữ số `i` xuất hiện bằng cách duyệt cả chuỗi: O(n²). Chuỗi ngắn (tối đa 10 ký tự) nên vẫn chạy được, nhưng có cách gọn hơn.
+- **Quan sát:** câu hỏi "chữ số `d` xuất hiện bao nhiêu lần" được hỏi lặp lại cho nhiều `d`. Đếm **một lần cho tất cả** bằng mảng tần suất 10 ô, rồi mỗi câu hỏi chỉ còn là tra mảng O(1).
+- Chỉ các vị trí `0..n-1` cần kiểm tra. Chữ số lớn hơn hoặc bằng `n` không có vị trí riêng để "khai báo", nhưng nếu nó xuất hiện thì vẫn làm tăng tổng số đếm, và sẽ khiến một vị trí nào đó không khớp; phép so sánh theo vị trí đã tự bắt được điều này.
+- Một nhận xét thú vị: tổng các chữ số của chuỗi hợp lệ phải bằng `n` (vì tổng tần suất bằng độ dài). Có thể dùng để loại sớm, nhưng không cần thiết.
+
+### Kiến thức cần có trước
+
+- Mảng đếm tần suất cho bảng chữ cái nhỏ (ở đây 10 chữ số).
+- Chuyển ký tự chữ số thành số: `c - '0'`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `num = "1210"`:
+
+```mermaid
+flowchart LR
+    A["Đếm tần suất<br/>0:1, 1:2, 2:1, 3:0"] --> B["i=0: num[0]=1, freq[0]=1 ✓"]
+    B --> C["i=1: num[1]=2, freq[1]=2 ✓"]
+    C --> D["i=2: num[2]=1, freq[2]=1 ✓"]
+    D --> E["i=3: num[3]=0, freq[3]=0 ✓"]
+    E --> R(["true"])
+```
+
+Ví dụ `num = "030"`: tần suất `0:2, 3:1`; ngay ở `i = 0` ta có `num[0] = 0` nhưng `freq[0] = 2`, nên trả về `false`.
+
+```mermaid
+flowchart TD
+    X["Vị trí i"] --> Q{"freq[i] == num[i]?"}
+    Q -- "Có" --> N["Sang i + 1"]
+    Q -- "Không" --> F(["false"])
+    N --> DONE{"Hết chuỗi?"}
+    DONE -- "Chưa" --> X
+    DONE -- "Rồi" --> T(["true"])
+```
+
+### Các bước giải
+
+1. Tạo mảng `freq` 10 phần tử, duyệt chuỗi để đếm mỗi chữ số.
+2. Với mỗi vị trí `i`, nếu `freq[i]` khác chữ số `num[i]` thì trả về `false`.
+3. Trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt chuỗi.
+- **Bộ nhớ:** O(1), mảng cố định 10 ô.
+
+### Sau bài này bạn nên biết
+
+- Khi cần trả lời "xuất hiện bao nhiêu lần" cho nhiều giá trị, hãy **đếm trước một lần** bằng mảng tần suất.
+- Với bảng ký tự nhỏ và cố định, mảng nhanh và gọn hơn bảng băm.
+- Phân biệt rõ hai vai trò của một chữ số trong bài: làm **chỉ số** và làm **giá trị đếm**.
+
+### Bài nâng cao gợi ý
+
+- [1207. Unique Number of Occurrences](#p1207): đếm tần suất rồi kiểm tra tính chất trên các tần suất.
+- [383. Ransom Note](#p0383): so sánh hai mảng tần suất.
+- [2287. Rearrange Characters to Make Target String](#p2287): dùng mảng tần suất để tính số lần ghép được.
+
+### Bài liên quan (cùng tag)
+
+- [299. Bulls and Cows](#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
+- [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
+
+---
+
+## <a id="p2284"></a>2284. Sender With Largest Word Count
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sender-with-largest-word-count/) · [Lời giải 4 ngôn ngữ](../../medium/2284-sender-with-largest-word-count/)
+
+### Bài toán hỏi gì
+
+Có danh sách tin nhắn và tên người gửi tương ứng. Tìm người gửi có tổng số từ nhiều nhất trong các tin nhắn của mình; nếu hoà, chọn tên lớn nhất theo thứ tự ký tự thuần tuý (chữ hoa luôn đứng trước chữ thường).
+
+### Cách nghĩ
+
+- Đây là bài **gom nhóm và cộng dồn**: khoá là tên người gửi, giá trị là tổng số từ. Bảng băm là công cụ tự nhiên.
+- **Đếm từ không cần tách chuỗi:** các từ cách nhau đúng một dấu cách và không có dấu cách thừa ở đầu hay cuối, nên `số từ = số dấu cách + 1`. Tránh `split` giúp không tạo mảng tạm.
+- Sau khi cộng dồn, duyệt bảng băm để chọn người tốt nhất theo cặp khoá (số từ, tên): số từ lớn hơn thì thắng, bằng nhau thì tên lớn hơn thắng.
+- **Cái bẫy là phép so sánh chuỗi:** đề yêu cầu so sánh theo mã ký tự (`'A' < 'Z' < 'a'`). Python, JS/TS so sánh chuỗi theo mã ký tự sẵn. Còn C# `string.Compare` mặc định dùng quy tắc văn hoá (culture), sắp `"alice"` trước `"Alice"`, dẫn tới sai; phải dùng `string.CompareOrdinal`.
+- Không cần sắp xếp; một lượt duyệt chọn max là đủ.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm/cộng dồn theo khoá.
+- So sánh chuỗi theo thứ tự từ điển và sự khác nhau giữa so sánh theo mã ký tự với so sánh theo ngôn ngữ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ tự đặt: An gửi `"hi there"` và `"ok"`, Binh gửi `"good morning all"`.
+
+```mermaid
+flowchart LR
+    M1["'hi there' (An)<br/>1 dấu cách → 2 từ"] --> H["Bảng băm<br/>An: 3<br/>Binh: 3"]
+    M2["'ok' (An)<br/>0 dấu cách → 1 từ"] --> H
+    M3["'good morning all' (Binh)<br/>2 dấu cách → 3 từ"] --> H
+    H --> T{"Hoà 3 - 3<br/>so 'Binh' với 'An'"}
+    T --> R(["'B' > 'A': chọn Binh"])
+```
+
+Quy tắc chọn khi duyệt bảng băm:
+
+```mermaid
+flowchart TD
+    X["Ứng viên (tên, số từ)"] --> Q1{"Số từ > tốt nhất?"}
+    Q1 -- "Có" --> U["Cập nhật tốt nhất"]
+    Q1 -- "Không" --> Q2{"Số từ bằng nhau<br/>và tên lớn hơn (so mã ký tự)?"}
+    Q2 -- "Có" --> U
+    Q2 -- "Không" --> K["Giữ nguyên"]
+```
+
+### Các bước giải
+
+1. Với mỗi tin nhắn, đếm số dấu cách, cộng `dấu cách + 1` vào tổng của người gửi trong bảng băm.
+2. Duyệt bảng băm, giữ người có số từ lớn nhất; khi bằng nhau, giữ tên lớn hơn theo mã ký tự.
+3. Trả về tên đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các tin nhắn + số người gửi × độ dài tên).
+- **Bộ nhớ:** O(số người gửi khác nhau).
+
+### Sau bài này bạn nên biết
+
+- Đếm từ trong chuỗi có định dạng chuẩn bằng cách đếm dấu phân cách, không cần tách.
+- Chọn max theo **khoá kép** (tiêu chí chính, tiêu chí phụ) trong một lượt duyệt.
+- So sánh chuỗi phụ thuộc ngôn ngữ lập trình: trong C# dùng `CompareOrdinal` khi đề nói thứ tự theo mã ký tự.
+
+### Bài nâng cao gợi ý
+
+- [692. Top K Frequent Words](#p0692): đếm tần suất rồi chọn k phần tử với quy tắc hoà theo thứ tự từ điển.
+- [819. Most Common Word](#p0819): đếm từ trong văn bản có dấu câu, phải chuẩn hoá trước khi đếm.
+- [2085. Count Common Words With One Occurrence](#p2085): hai bảng băm đếm từ và so sánh.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table, String)
+- [811. Subdomain Visit Count](#p0811) (Array, Counting, Hash Table, String)
+- [819. Most Common Word](#p0819) (Array, Counting, Hash Table, String)
+- [1160. Find Words That Can Be Formed by Characters](#p1160) (Array, Counting, Hash Table, String)
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Array, Counting, Hash Table, String)
+- [1366. Rank Teams by Votes](#p1366) (Array, Counting, Hash Table, String)
+
+---
+
+## <a id="p2287"></a>2287. Rearrange Characters to Make Target String
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-characters-to-make-target-string/) · [Lời giải 4 ngôn ngữ](../../easy/2287-rearrange-characters-to-make-target-string/)
+
+### Bài toán hỏi gì
+
+Có một kho chữ cái là xâu `s`; mỗi chữ chỉ dùng được một lần. Hỏi ghép được nhiều nhất bao nhiêu bản sao **đầy đủ** của từ `target`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lặp lại việc "cắt" từng chữ của `target` ra khỏi `s` cho tới khi thiếu chữ. Đúng, nhưng mỗi lần cắt phải tìm và xoá trong xâu, rất vụng.
+- **Quan sát:** thứ tự các chữ không quan trọng, xâu chỉ còn là một **túi chữ cái**. Ta chỉ cần biết mỗi chữ có bao nhiêu.
+- Nếu `target` dùng chữ `c` đúng `k` lần, thì riêng chữ `c` đủ cho `have[c] // k` bản. Một bản cần **mọi** chữ của `target`, nên số bản bị giới hạn bởi chữ "khan hiếm" nhất: lấy **min** của các tỉ lệ đó.
+- Đây là mẫu "nút thắt cổ chai" rất hay gặp: tài nguyên nhiều loại, mỗi sản phẩm tiêu một lượng cố định từng loại, số sản phẩm là min của các thương.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 phần tử hoặc bảng băm, như ở [383. Ransom Note](#p0383).
+- Phép chia lấy phần nguyên.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "ilovecodingonleetcode"`, `target = "code"`. Mỗi chữ của `target` cho một "trần" riêng, và đáp án là trần thấp nhất:
+
+```mermaid
+flowchart LR
+    C["c: có 2, cần 1<br/>→ 2 bản"] --> M{"min"}
+    O["o: có 4, cần 1<br/>→ 4 bản"] --> M
+    D["d: có 2, cần 1<br/>→ 2 bản"] --> M
+    E["e: có 4, cần 1<br/>→ 4 bản"] --> M
+    M --> R(["Đáp án: 2"])
+```
+
+Khi `target` lặp chữ (ví dụ `"aaaaa"`), mẫu số không còn là 1: có 6 chữ `a` mà mỗi bản cần 5 thì chỉ được `6 // 5 = 1` bản.
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của từng chữ trong `s` (`have`) và trong `target` (`need`).
+2. Với mỗi chữ `c` có `need[c] > 0`, tính `have[c] // need[c]`.
+3. Trả về giá trị nhỏ nhất (bằng 0 nếu `s` thiếu hẳn một chữ nào đó).
+
+### Độ phức tạp
+
+- **Thời gian:** O(|s| + |target|): hai lượt đếm và một vòng 26 chữ.
+- **Bộ nhớ:** O(1): hai mảng 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi thứ tự không quan trọng, hãy chuyển xâu thành **bảng tần suất**; bài toán thường trở nên tầm thường.
+- Mẫu "min của các thương" để đếm số sản phẩm làm được từ nhiều loại nguyên liệu.
+- Nhớ chia cho `need[c]`, không phải chỉ so sánh `have[c]` với `need[c]`: lỗi hay gặp khi `target` có chữ lặp.
+- Chỉ xét các chữ **có trong `target`**; chữ thừa của `s` không ảnh hưởng.
+
+### Bài nâng cao gợi ý
+
+- [1189. Maximum Number of Balloons](#p1189): đúng mẫu này với từ cố định "balloon" (có chữ lặp).
+- [383. Ransom Note](#p0383): câu hỏi có/không thay vì đếm số bản.
+- [1160. Find Words That Can Be Formed by Characters](#p1160): so bảng tần suất cho nhiều từ.
+
+### Bài liên quan (cùng tag)
+
+- [299. Bulls and Cows](#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
+- [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
+
+---
+
+## <a id="p2295"></a>2295. Replace Elements in an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-elements-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/2295-replace-elements-in-an-array/)
+
+### Bài toán hỏi gì
+
+Một mảng gồm các số đôi một khác nhau nhận một danh sách thao tác, mỗi thao tác nói "thay giá trị `a` (đang có trong mảng) bằng giá trị `b` (chưa có)". Trả về mảng sau khi thực hiện hết.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi thao tác, quét mảng tìm `a` rồi thay. Mỗi lần tìm O(n), tổng O(n·m), quá chậm khi cả hai cỡ 10⁵.
+- **Câu hỏi đúng:** điều tốn kém là *"giá trị `a` đang nằm ở đâu?"*. Câu hỏi "giá trị này ở vị trí nào" là dấu hiệu của **bảng băm giá trị → chỉ số**.
+- Điều kiện quan trọng làm cách này đúng: tại mọi thời điểm các giá trị **đôi một khác nhau** (đề đảm bảo `b` chưa có mặt), nên mỗi giá trị ứng với đúng một chỉ số, bảng băm không bao giờ bị "đè".
+- Mỗi thao tác chỉ dời một mục trong bảng băm: xoá khoá `a`, ghi `b` vào cùng chỉ số, thêm khoá `b`.
+
+### Kiến thức cần có trước
+
+- Bảng băm: thêm, tra, xoá trung bình O(1).
+- Ý tưởng "chỉ mục ngược" (reverse index) đã gặp ở [1. Two Sum](#p0001).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 2, 4, 6]`, thao tác `[[1,3],[4,7],[6,1]]`:
+
+```mermaid
+flowchart TD
+    A["nums = [1, 2, 4, 6]<br/>where = {1:0, 2:1, 4:2, 6:3}"] --> B["(1 → 3): i = 0<br/>nums = [3, 2, 4, 6]<br/>where = {3:0, 2:1, 4:2, 6:3}"]
+    B --> C["(4 → 7): i = 2<br/>nums = [3, 2, 7, 6]"]
+    C --> D["(6 → 1): i = 3<br/>nums = [3, 2, 7, 1]<br/>(giá trị 1 được dùng lại, hợp lệ vì đã bị thay trước đó)"]
+    D --> R(["[3, 2, 7, 1]"])
+```
+
+Một thao tác:
+
+```mermaid
+flowchart LR
+    O["Thao tác (a, b)"] --> L["i = where[a]"]
+    L --> D["Xoá khoá a"]
+    D --> S["nums[i] = b"]
+    S --> P["where[b] = i"]
+```
+
+### Các bước giải
+
+1. Sao chép `nums` và dựng `where[giá trị] = chỉ số`.
+2. Với mỗi thao tác `(a, b)`: `i = where[a]`; xoá `a` khỏi bảng; `nums[i] = b`; `where[b] = i`.
+3. Trả về mảng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m) trung bình, với n phần tử và m thao tác.
+- **Bộ nhớ:** O(n) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Khi phải tìm "vị trí của một giá trị" lặp đi lặp lại, hãy duy trì **bảng băm giá trị → chỉ số** song song với mảng.
+- Cách này dựa vào tính **duy nhất** của giá trị; nếu giá trị có thể trùng, cần bảng băm giá trị → tập chỉ số.
+- Phải **xoá** khoá cũ: một giá trị đã bị thay có thể xuất hiện lại ở thao tác sau (ví dụ trên, giá trị 1).
+- Một cách khác: xử lý thao tác **từ cuối lên** để biết mỗi giá trị ban đầu cuối cùng biến thành gì; thú vị nhưng không cần thiết ở đây.
+
+### Bài nâng cao gợi ý
+
+- [1. Two Sum](#p0001): bảng băm giá trị → chỉ số ở dạng đơn giản nhất.
+- [2349. Design a Number Container System](https://leetcode.com/problems/design-a-number-container-system/): chỉ số ↔ giá trị hai chiều, giá trị được phép trùng.
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380): bảng băm giá trị → chỉ số kết hợp mảng để xoá O(1).
+
+### Bài liên quan (cùng tag)
+
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874) (Array, Hash Table, Simulation)
+- [1275. Find Winner on a Tic Tac Toe Game](12-ma-tran-khoang-mo-phong.md#p1275) (Array, Hash Table, Simulation)
+- [1562. Find Latest Group of Size M](12-ma-tran-khoang-mo-phong.md#p1562) (Array, Hash Table, Simulation)
+- [1719. Number Of Ways To Reconstruct A Tree](14-do-thi-bfs-dfs.md#p1719) (Array, Hash Table, Simulation)
+- [2043. Simple Bank System](15-thiet-ke-cau-truc-du-lieu.md#p2043) (Array, Hash Table, Simulation)
+- [2154. Keep Multiplying Found Values by Two](#p2154) (Array, Hash Table, Simulation)

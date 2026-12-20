@@ -2818,10 +2818,10 @@ flowchart LR
 
 - [826. Most Profit Assigning Work](#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
-- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -3810,10 +3810,10 @@ flowchart TD
 
 - [611. Valid Triangle Number](#p0611) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
-- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -3962,8 +3962,8 @@ flowchart LR
 - [1963. Minimum Number of Swaps to Make the String Balanced](07-ngan-xep.md#p1963) (Stack, String, Two Pointers)
 - [2000. Reverse Prefix of Word](01-mang-va-bang-bam.md#p2000) (Stack, String, Two Pointers)
 - [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Simulation, String, Two Pointers)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
-- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+- [2211. Count Collisions on a Road](07-ngan-xep.md#p2211) (Simulation, Stack, String)
+- [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 
 ---
 

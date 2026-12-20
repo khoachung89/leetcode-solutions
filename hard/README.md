@@ -1,6 +1,6 @@
 # Hard problems
 
-380 solved. Back to the [main index](../README.md).
+399 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -384,3 +384,22 @@
 | 2188 | [Minimum Time to Finish the Race](2188-minimum-time-to-finish-the-race/solution.md) | Hard | Array, Dynamic Programming | Precompute short no-change stints, then 1D DP over laps |
 | 2193 | [Minimum Number of Moves to Make Palindrome](2193-minimum-number-of-moves-to-make-palindrome/solution.md) | Hard | Two Pointers, String, Greedy, Binary Indexed Tree | Greedy two pointers: fix the outer pair, bubble the partner |
 | 2197 | [Replace Non-Coprime Numbers in Array](2197-replace-non-coprime-numbers-in-array/solution.md) | Hard | Array, Math, Stack, Number Theory, Least Common Multiple, Greatest Common Divisor | Stack merging with gcd/lcm |
+| 2203 | [Minimum Weighted Subgraph With the Required Paths](2203-minimum-weighted-subgraph-with-the-required-paths/solution.md) | Hard | Graph Theory, Heap (Priority Queue), Shortest Path | Three Dijkstra runs (one on the reversed graph), meet at a node |
+| 2209 | [Minimum White Tiles After Covering With Carpets](2209-minimum-white-tiles-after-covering-with-carpets/solution.md) | Hard | String, Dynamic Programming, Prefix Sum | DP over prefix length and carpets used |
+| 2213 | [Longest Substring of One Repeating Character](2213-longest-substring-of-one-repeating-character/solution.md) | Hard | Array, String, Segment Tree, Ordered Set | Segment tree storing prefix, suffix and best run per node |
+| 2218 | [Maximum Value of K Coins From Piles](2218-maximum-value-of-k-coins-from-piles/solution.md) | Hard | Array, Dynamic Programming, Prefix Sum | Group knapsack DP over piles with prefix sums |
+| 2223 | [Sum of Scores of Built Strings](2223-sum-of-scores-of-built-strings/solution.md) | Hard | String, Binary Search, Rolling Hash, Suffix Array, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm | Z-function |
+| 2227 | [Encrypt and Decrypt Strings](2227-encrypt-and-decrypt-strings/solution.md) | Hard | Array, Hash Table, String, Design, Trie | Encrypt the dictionary up front and count the results |
+| 2234 | [Maximum Total Beauty of the Gardens](2234-maximum-total-beauty-of-the-gardens/solution.md) | Hard | Array, Two Pointers, Binary Search, Greedy, Sorting, Enumeration, Prefix Sum | Enumerate how many gardens to complete; binary search the best minimum over prefix sums |
+| 2242 | [Maximum Score of a Node Sequence](2242-maximum-score-of-a-node-sequence/solution.md) | Hard | Array, Graph Theory, Sorting, Enumeration | Enumerate the middle edge; keep the top 3 neighbours of each node |
+| 2246 | [Longest Path With Different Adjacent Characters](2246-longest-path-with-different-adjacent-characters/solution.md) | Hard | Array, String, Tree, Depth-First Search, Graph Theory, Topological Sort | Bottom-up tree DP keeping the two longest valid child chains |
+| 2251 | [Number of Flowers in Full Bloom](2251-number-of-flowers-in-full-bloom/solution.md) | Hard | Array, Hash Table, Binary Search, Sorting, Prefix Sum, Ordered Set | Sort starts and ends separately; started minus finished via binary search |
+| 2258 | [Escape the Spreading Fire](2258-escape-the-spreading-fire/solution.md) | Hard | Array, Binary Search, Breadth-First Search, Matrix | Two BFS passes (fire, person) and the slack at the safehouse |
+| 2262 | [Total Appeal of A String](2262-total-appeal-of-a-string/solution.md) | Hard | Hash Table, String, Dynamic Programming | Contribution counting with the last index of each letter |
+| 2267 | [Check if There Is a Valid Parentheses String Path](2267-check-if-there-is-a-valid-parentheses-string-path/solution.md) | Hard | Array, Dynamic Programming, Matrix, Bracket Sequences | Grid DP over reachable bracket balances |
+| 2272 | [Substring With Largest Variance](2272-substring-with-largest-variance/solution.md) | Hard | Hash Table, String, Dynamic Programming, Enumeration | Kadane per letter pair with a must-contain flag |
+| 2276 | [Count Integers in Intervals](2276-count-integers-in-intervals/solution.md) | Hard | Design, Segment Tree, Ordered Set | Sorted disjoint intervals merged on insert with a running total |
+| 2281 | [Sum of Total Strength of Wizards](2281-sum-of-total-strength-of-wizards/solution.md) | Hard | Array, Stack, Monotonic Stack, Prefix Sum | Monotonic stack for each minimum's range plus prefix sums of prefix sums |
+| 2286 | [Booking Concert Tickets in Groups](2286-booking-concert-tickets-in-groups/solution.md) | Hard | Binary Search, Design, Binary Indexed Tree, Segment Tree | Segment tree of max and sum of free seats per row, with a first-non-full-row pointer |
+| 2290 | [Minimum Obstacle Removal to Reach Corner](2290-minimum-obstacle-removal-to-reach-corner/solution.md) | Hard | Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm | 0-1 BFS with a deque on a grid |
+| 2296 | [Design a Text Editor](2296-design-a-text-editor/solution.md) | Hard | Linked List, String, Stack, Design, Simulation, Doubly-Linked List | Two stacks split at the cursor |

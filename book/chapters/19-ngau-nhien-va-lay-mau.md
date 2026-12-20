@@ -528,7 +528,7 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm là điểm nguyên nằm 
 - [710. Random Pick with Blacklist](#p0710) (Array, Binary Search, Math, Randomized)
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Math, Prefix Sum)
-- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Ordered Set, Prefix Sum)
 
 ---
 

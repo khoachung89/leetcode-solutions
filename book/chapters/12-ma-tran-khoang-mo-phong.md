@@ -106,6 +106,11 @@ flowchart TD
 | 2132 | [Stamping the Grid](#p2132) | Khó | Greedy placement with 2D prefix sums and a 2D difference array |
 | 2161 | [Partition Array According to Given Pivot](#p2161) | Trung bình | Stable partition with two write pointers |
 | 2164 | [Sort Even and Odd Indices Independently](#p2164) | Dễ | Split by index parity, sort, interleave |
+| 2210 | [Count Hills and Valleys in an Array](#p2210) | Dễ | One pass, comparing each run of equal values with its neighbours |
+| 2245 | [Maximum Trailing Zeros in a Cornered Path](#p2245) | Trung bình | Row and column prefix sums of factors 2 and 5; try 4 L-shapes per corner |
+| 2257 | [Count Unguarded Cells in the Grid](#p2257) | Trung bình | Four directional sweeps with a 'currently seeing' flag |
+| 2276 | [Count Integers in Intervals](#p2276) | Khó | Sorted disjoint intervals merged on insert with a running total |
+| 2293 | [Min Max Game](#p2293) | Dễ | In-place round-by-round simulation |
 
 ---
 
@@ -696,7 +701,7 @@ flowchart LR
 - [57. Insert Interval](#p0057): chèn một đoạn vào danh sách đoạn đã sắp, cùng tư duy hàng xóm.
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): tìm dãy số liên tiếp dài nhất, có thể giải bằng set hoặc union-find.
 - [715. Range Module](#p0715): thêm/xóa/truy vấn các đoạn tùy ý, cần ordered map.
-- [2276. Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/): thêm đoạn và đếm số nguyên được phủ.
+- [2276. Count Integers in Intervals](#p2276): thêm đoạn và đếm số nguyên được phủ.
 
 ### Bài liên quan (cùng tag)
 
@@ -789,9 +794,9 @@ flowchart LR
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [731. My Calendar II](#p0731) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Binary Search, Matrix, Prefix Sum)
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
-- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Matrix)
 
 ---
 
@@ -874,9 +879,9 @@ flowchart TD
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Geometry, Hash Table, Math)
 - [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Hash Table, Math)
 - [963. Minimum Area Rectangle II](05-toan-va-bit.md#p0963) (Array, Geometry, Hash Table, Math)
+- [2249. Count Lattice Points Inside a Circle](05-toan-va-bit.md#p2249) (Array, Geometry, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [335. Self Crossing](05-toan-va-bit.md#p0335) (Array, Geometry, Math)
-- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
 
 ---
 
@@ -1579,9 +1584,9 @@ Lời giải giữ hai danh sách song song `starts` và `ends` để tìm kiế
 - [729. My Calendar I](#p0729) (Design, Ordered Set, Segment Tree)
 - [731. My Calendar II](#p0731) (Design, Ordered Set, Segment Tree)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Design, Ordered Set, Segment Tree)
+- [2276. Count Integers in Intervals](#p2276) (Design, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
-- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Ordered Set, Segment Tree)
 
 ---
 
@@ -2371,7 +2376,7 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 - [1719. Number Of Ways To Reconstruct A Tree](14-do-thi-bfs-dfs.md#p1719) (Array, Hash Table, Simulation)
 - [2043. Simple Bank System](15-thiet-ke-cau-truc-du-lieu.md#p2043) (Array, Hash Table, Simulation)
 - [2154. Keep Multiplying Found Values by Two](01-mang-va-bang-bam.md#p2154) (Array, Hash Table, Simulation)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [2201. Count Artifacts That Can Be Extracted](01-mang-va-bang-bam.md#p2201) (Array, Hash Table, Simulation)
 
 ---
 
@@ -5214,3 +5219,419 @@ flowchart TD
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
 - [56. Merge Intervals](#p0056) (Array, Sorting)
+
+---
+
+## <a id="p2210"></a>2210. Count Hills and Valleys in an Array
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/count-hills-and-valleys-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2210-count-hills-and-valleys-in-an-array/)
+
+### Bài toán hỏi gì
+
+Một "đồi" là một đoạn liên tiếp các giá trị bằng nhau mà hai hàng xóm khác giá trị gần nhất ở hai bên đều nhỏ hơn nó; "thung lũng" là đoạn mà hai hàng xóm đó đều lớn hơn. Đoạn nào thiếu hàng xóm khác giá trị ở một bên thì không tính. Đếm tổng số đồi và thung lũng, mỗi đoạn bằng nhau chỉ tính một lần.
+
+### Cách nghĩ
+
+- **Chỗ khó là các giá trị bằng nhau.** Nếu chỉ so `nums[i]` với `nums[i - 1]` và `nums[i + 1]`, đoạn `[1, 3, 3, 3, 1]` sẽ không được đếm (vì `3` cạnh `3`), hoặc bị đếm nhiều lần nếu so sai cách.
+- **Câu hỏi mấu chốt:** các phần tử bằng nhau liền kề thật ra là **một điểm**. Nếu nén mỗi đoạn bằng nhau thành một phần tử, bài toán trở thành: đếm các điểm bên trong lớn hơn cả hai hàng xóm hoặc nhỏ hơn cả hai hàng xóm, tức các **cực trị địa phương**.
+- **Không cần tạo mảng nén:** đi một lượt, bỏ qua chỉ số `i` nếu `nums[i] == nums[i + 1]` (đoạn sẽ được xét ở phần tử cuối của nó). Giữ biến `left` là giá trị của đoạn trước đó. Tại phần tử cuối của một đoạn, hàng xóm phải `nums[i + 1]` chắc chắn khác giá trị, còn `left` là hàng xóm trái đã nén.
+- Đoạn đầu tiên có `left` bằng chính nó, nên không bao giờ bị đếm, đúng như yêu cầu "thiếu hàng xóm thì không tính".
+
+### Kiến thức cần có trước
+
+- Duyệt mảng với biến nhớ trạng thái trước đó.
+- Khái niệm cực trị địa phương (đỉnh, đáy).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 4, 1, 1, 6, 5]`, sau khi nén thành `[2, 4, 1, 6, 5]`:
+
+```mermaid
+flowchart LR
+    A["2<br/>biên trái"] --> B["4<br/>đồi (2 < 4 > 1)"]
+    B --> C["1, 1<br/>thung lũng (4 > 1 < 6)"]
+    C --> D["6<br/>đồi (1 < 6 > 5)"]
+    D --> E["5<br/>biên phải"]
+    E --> R(["Đáp án 3"])
+```
+
+Quy trình xử lý từng chỉ số:
+
+```mermaid
+flowchart TD
+    X["i từ 1 tới n - 2"] --> Q{"nums[i] == nums[i + 1]?"}
+    Q -- "Có" --> X
+    Q -- "Không" --> H{"nums[i] lớn hơn cả left và nums[i + 1]<br/>hoặc nhỏ hơn cả hai?"}
+    H -- "Có" --> C["count++"] --> U["left = nums[i]"]
+    H -- "Không" --> U
+    U --> X
+```
+
+### Các bước giải
+
+1. `left = nums[0]`, `count = 0`.
+2. Với `i` từ 1 tới `n - 2`: nếu `nums[i] == nums[i + 1]` thì bỏ qua.
+3. Nếu `nums[i]` lớn hơn cả `left` và `nums[i + 1]`, hoặc nhỏ hơn cả hai, tăng `count`.
+4. Gán `left = nums[i]`.
+5. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi các phần tử bằng nhau liền kề gây rối, hãy **nén đoạn bằng nhau** (về mặt ý tưởng hoặc thực sự).
+- Xét một đoạn tại phần tử cuối của nó là cách tự nhiên để mỗi đoạn được xử lý đúng một lần.
+- Đây là bản dễ của nhiều bài về "dãy lên xuống": đếm đỉnh, tìm đỉnh, dãy con zig-zag dài nhất.
+
+### Bài nâng cao gợi ý
+
+- [162. Find Peak Element](08-tim-kiem-nhi-phan.md#p0162): tìm một đỉnh bất kỳ trong O(log n) bằng tìm kiếm nhị phân.
+- [941. Valid Mountain Array](02-hai-con-tro.md#p0941): kiểm tra mảng chỉ có đúng một đỉnh, đi lên rồi đi xuống.
+- [845. Longest Mountain in Array](02-hai-con-tro.md#p0845): tìm đoạn núi dài nhất, cũng phải xử lý giá trị bằng nhau.
+- [376. Wiggle Subsequence](11-tham-lam.md#p0376): dãy con lên xuống dài nhất, chính là đếm cực trị sau khi nén.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p2245"></a>2245. Maximum Trailing Zeros in a Cornered Path
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-trailing-zeros-in-a-cornered-path/) · [Lời giải 4 ngôn ngữ](../../medium/2245-maximum-trailing-zeros-in-a-cornered-path/)
+
+### Bài toán hỏi gì
+
+Trên một lưới số nguyên dương, một "đường có góc" đi thẳng theo hàng hoặc cột và được rẽ 90 độ nhiều nhất một lần, không đi lại ô cũ. Tìm số chữ số 0 ở cuối lớn nhất của tích các ô trên một đường như vậy.
+
+### Cách nghĩ
+
+- **Số 0 ở cuối đến từ đâu?** Mỗi số 0 ở cuối là một thừa số 10 = 2 × 5. Vậy số 0 cuối của tích = `min(tổng số mũ của 2, tổng số mũ của 5)`. Tích khổng lồ trở thành **hai phép cộng** trên các số đếm nhỏ. Đây là nhận xét quan trọng nhất, giống [172. Factorial Trailing Zeroes](05-toan-va-bit.md#p0172).
+- **Đường nào đáng xét?** Mọi số đều dương nên kéo dài đường không bao giờ làm giảm số thừa số 2 hay 5. Do đó đường tốt nhất luôn có hai nhánh **chạm biên lưới**. Một đường chỉ được xác định bởi ô góc `(i, j)`, một nhánh ngang (trái hoặc phải) và một nhánh dọc (lên hoặc xuống): 4 hình chữ L cho mỗi ô. Đường thẳng cũng được bao, vì thêm nhánh kia không làm hại.
+- **Ngây thơ:** với mỗi ô góc, cộng dọc các nhánh mất O(m + n), tổng O(m·n·(m + n)), quá chậm khi lưới 10^5 ô.
+- **Tăng tốc:** tổng trên một đoạn của hàng hay cột là bài toán **tổng tiền tố**. Dựng tiền tố theo hàng và theo cột cho cả số mũ 2 và số mũ 5, mỗi nhánh tính bằng một phép trừ O(1).
+- **Bẫy đếm hai lần:** ô góc thuộc cả hai nhánh. Quy ước: nhánh ngang **gồm** ô góc, nhánh dọc **không gồm**.
+
+### Kiến thức cần có trước
+
+- Phân tích thừa số: đếm số lần chia hết cho 2 và cho 5; ý tưởng số 0 cuối như [172. Factorial Trailing Zeroes](05-toan-va-bit.md#p0172).
+- Mảng tổng tiền tố một chiều, áp dụng cho từng hàng và từng cột, như [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304).
+- Lập luận "đơn điệu": thêm phần tử không làm giảm giá trị nên lấy tối đa.
+
+### Ý tưởng và sơ đồ
+
+Với ô góc `(i, j)`, bốn hình chữ L:
+
+```mermaid
+flowchart TD
+    G["ô góc (i, j)"] --> H1["ngang trái: cột 0..j (gồm góc)"]
+    G --> H2["ngang phải: cột j..n-1 (gồm góc)"]
+    G --> V1["dọc lên: hàng 0..i-1"]
+    G --> V2["dọc xuống: hàng i+1..m-1"]
+    H1 --> P["ghép 1 nhánh ngang + 1 nhánh dọc<br/>= 4 hình chữ L"]
+    H2 --> P
+    V1 --> P
+    V2 --> P
+    P --> M["điểm = min(tổng số 2, tổng số 5)"]
+```
+
+Ví dụ nhỏ `[[2, 5], [25, 4]]`: số mũ (2, 5) của các ô là `2 → (1,0)`, `5 → (0,1)`, `25 → (0,2)`, `4 → (2,0)`. Hình chữ L góc tại ô `5`, ngang trái (ô `2`, `5`) cộng dọc xuống (ô `4`) cho tổng (3, 1), tức 1 số 0. Góc tại ô `25`, ngang phải (`25`, `4`) cộng dọc lên (`2`) cho (3, 2), tức 2 số 0: `25 × 4 × 2 = 200`.
+
+```mermaid
+flowchart LR
+    A["thừa số 2 và 5<br/>của mỗi ô"] --> B["tiền tố theo hàng<br/>row2, row5"]
+    A --> C["tiền tố theo cột<br/>col2, col5"]
+    B --> D["mỗi nhánh = 1 phép trừ"]
+    C --> D
+    D --> E["4 hình chữ L / ô<br/>O(1) mỗi hình"]
+    E --> F(["lấy max"])
+```
+
+### Các bước giải
+
+1. Với mỗi ô, đếm số lần chia hết cho 2 và cho 5.
+2. Dựng `row2[i][j+1]`, `row5[i][j+1]` (tổng cột 0..j của hàng i) và `col2[i+1][j]`, `col5[i+1][j]` (tổng hàng 0..i của cột j).
+3. Với mỗi ô `(i, j)` tính nhánh trái, phải (gồm góc), nhánh lên, xuống (không gồm góc) bằng phép trừ tiền tố.
+4. Với 4 cặp (ngang, dọc), cập nhật đáp án bằng `min(tổng 2, tổng 5)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n·log V) để phân tích thừa số (V ≤ 1000), O(m·n) cho phần còn lại.
+- **Bộ nhớ:** O(m·n) cho các mảng đếm và tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Bài về **tích** thường chuyển được thành bài về **tổng** của số mũ thừa số nguyên tố; số 0 cuối = `min(mũ 2, mũ 5)`.
+- Khi mọi phần tử không âm, đoạn tối ưu thường **kéo dài tới biên**, giúp thu hẹp không gian tìm kiếm.
+- Tổng tiền tố theo hàng và theo cột cho phép tính tổng mọi đoạn thẳng trong O(1).
+- Chú ý không đếm ô giao hai lần khi ghép hai đoạn.
+
+### Bài nâng cao gợi ý
+
+- [172. Factorial Trailing Zeroes](05-toan-va-bit.md#p0172): đếm số 0 cuối của n!, cùng nhận xét về thừa số 2 và 5.
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố hai chiều cho hình chữ nhật con.
+- [2017. Grid Game](11-tham-lam.md#p2017): tiền tố trên hàng để chọn điểm rẽ tối ưu.
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314): luyện thêm tổng tiền tố trên ma trận.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p2257"></a>2257. Count Unguarded Cells in the Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-unguarded-cells-in-the-grid/) · [Lời giải 4 ngôn ngữ](../../medium/2257-count-unguarded-cells-in-the-grid/)
+
+### Bài toán hỏi gì
+
+Trên lưới `m x n` có một số lính gác và một số bức tường. Mỗi lính gác nhìn thẳng theo bốn hướng cho tới khi bị tường hoặc lính gác khác chắn. Đếm số ô trống không bị ai nhìn thấy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** từ mỗi lính gác bắn bốn "tia" cho tới khi bị chặn. Nghe ổn, nhưng nếu có nhiều lính gác cùng nhìn dọc một hành lang dài, các tia đi lại trên cùng những ô đó nhiều lần; trường hợp xấu gần O(m·n·(m + n)).
+- **Đổi góc nhìn:** thay vì hỏi "lính gác này nhìn thấy gì", hãy đứng ở từng ô và hỏi "**phía sau lưng tôi (theo một hướng) có lính gác nào nhìn thẳng tới không?**". Câu trả lời chỉ phụ thuộc vào vật cản gần nhất phía sau: là lính gác thì có, là tường thì không.
+- Thông tin đó truyền được bằng **một cờ boolean** khi quét một hàng từ trái sang phải: gặp lính gác thì bật, gặp tường thì tắt, gặp ô trống thì đánh dấu nếu cờ đang bật.
+- Làm lần lượt bốn hướng quét (trái sang phải, phải sang trái, trên xuống, dưới lên) là phủ đủ bốn tia của mọi lính gác, và mỗi ô chỉ bị chạm bốn lần.
+- Lính gác khác chắn tầm nhìn: không cần xử lý riêng, vì gặp lính gác thì cờ vẫn bật (ô phía sau đằng nào cũng bị lính gác mới này nhìn thấy).
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo hàng, theo cột, theo cả hai chiều.
+- Mã hoá trạng thái ô bằng số nhỏ (trống, lính gác, tường, đã bị nhìn).
+- Có thể làm phẳng lưới thành mảng một chiều với chỉ số `r * n + c` để quét theo bước nhảy.
+
+### Ý tưởng và sơ đồ
+
+Máy trạng thái của một lượt quét:
+
+```mermaid
+stateDiagram-v2
+    [*] --> KhongNhin
+    KhongNhin --> DangNhin: gặp lính gác
+    DangNhin --> KhongNhin: gặp tường
+    DangNhin --> DangNhin: ô trống, đánh dấu đã bị nhìn
+    KhongNhin --> KhongNhin: ô trống, bỏ qua
+```
+
+Ví dụ một hàng `G . . W . G .` (G lính gác, W tường) khi quét trái sang phải:
+
+```mermaid
+flowchart LR
+    A["G: bật cờ"] --> B[". : đánh dấu"] --> C[". : đánh dấu"] --> D["W: tắt cờ"] --> E[". : giữ nguyên"] --> F["G: bật cờ"] --> H[". : đánh dấu"]
+```
+
+Ô thứ năm chưa được đánh dấu ở lượt này, nhưng lượt quét phải sang trái sẽ đánh dấu nó nhờ lính gác thứ hai.
+
+### Các bước giải
+
+1. Tạo lưới, ghi 1 cho lính gác, 2 cho tường, 0 cho ô trống.
+2. Với mỗi hàng: quét trái sang phải rồi phải sang trái với cờ `seeing`, đổi ô 0 thành 3 khi cờ bật.
+3. Với mỗi cột: quét trên xuống rồi dưới lên theo cùng cách.
+4. Đếm số ô vẫn còn 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n + g + w): bốn lượt qua lưới cộng việc đặt lính gác và tường.
+- **Bộ nhớ:** O(m·n) cho lưới.
+
+### Sau bài này bạn nên biết
+
+- Khi nhiều "nguồn" phát tia thẳng, **quét theo hướng với một biến trạng thái** thường tốt hơn mô phỏng từng nguồn.
+- Đánh dấu ô bằng giá trị mới (3) thay vì giá trị của lính gác hay tường để không làm hỏng logic bật tắt cờ.
+- Mẫu "quét hai chiều" là họ hàng của mảng tiền tố và hậu tố: mỗi ô nhận thông tin từ một phía.
+
+### Bài nâng cao gợi ý
+
+- [1222. Queens That Can Attack the King](#p1222): tia theo tám hướng, dừng ở quân đầu tiên gặp được.
+- [1001. Grid Illumination](01-mang-va-bang-bam.md#p1001): đèn chiếu sáng hàng, cột, đường chéo; đếm bằng bảng băm thay vì quét.
+- [289. Game of Life](#p0289): cập nhật lưới tại chỗ bằng cách mã hoá thêm trạng thái.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p2276"></a>2276. Count Integers in Intervals
+
+**Độ khó:** Khó · **Tag:** Design, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/count-integers-in-intervals/) · [Lời giải 4 ngôn ngữ](../../hard/2276-count-integers-in-intervals/)
+
+### Bài toán hỏi gì
+
+Thiết kế một cấu trúc nhận lần lượt các đoạn số nguyên đóng `[left, right]`, và bất cứ lúc nào cũng trả lời được: hợp của tất cả các đoạn đã thêm phủ bao nhiêu số nguyên khác nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** lưu một tập chứa từng số nguyên đã phủ. Toạ độ lên tới 10^9, một đoạn có thể chứa cả tỉ số: không khả thi.
+- **Ngây thơ 2:** lưu nguyên danh sách các đoạn đã thêm, và mỗi lần `count` thì sắp xếp rồi gộp. Mỗi lần đếm tốn O(n log n), với 10^5 lần gọi là quá chậm.
+- **Câu hỏi đúng:** thay vì lưu "lịch sử", hãy lưu **chính cái hợp**: một danh sách các đoạn rời nhau, sắp theo đầu mút trái, kèm một biến `total` là tổng độ dài. Khi đó `count` chỉ là đọc `total`, O(1).
+- Việc khó dồn vào `add`: đoạn mới có thể chồng lên vài đoạn đã có. Nhưng vì các đoạn rời nhau và đã sắp theo đầu trái, **đầu phải của chúng cũng tăng dần**. Hai lần tìm kiếm nhị phân xác định đúng dải đoạn bị chồng:
+  - `i` = đoạn đầu tiên có đầu phải `>= left` (các đoạn trước đó nằm hẳn bên trái);
+  - `j` = đoạn đầu tiên có đầu trái `> right` (từ đó trở đi nằm hẳn bên phải).
+  - Các đoạn `i..j-1` chồng lên `[left, right]`: gỡ chúng ra (trừ độ dài khỏi `total`), thay bằng một đoạn gộp duy nhất (cộng độ dài mới vào).
+- **Phân tích khấu hao:** mỗi đoạn được thêm vào một lần và bị gỡ nhiều nhất một lần, nên tổng số lần gộp trên mọi lệnh `add` không vượt quá số lệnh. Đây là lý do cách làm "gộp ngay khi thêm" nhanh hơn hẳn "gộp khi đếm".
+- Ở các ngôn ngữ có cây cân bằng (TreeMap, SortedDict) thì chèn/xoá là O(log n). Repo dùng mảng thường với tìm kiếm nhị phân cho đồng nhất bốn ngôn ngữ: phép dời phần tử khi chèn là sao chép bộ nhớ liên tục, chạy rất nhanh trong thực tế. Cách khác cũng hay là **cây phân đoạn động** (chỉ tạo nút khi cần) trên miền [1, 10^9].
+
+### Kiến thức cần có trước
+
+- Gộp các đoạn chồng nhau: [56. Merge Intervals](#p0056) và chèn một đoạn vào danh sách đã sắp: [57. Insert Interval](#p0057).
+- Tìm kiếm nhị phân dạng "vị trí đầu tiên thoả điều kiện" (lower bound / upper bound).
+- Ý niệm về phân tích khấu hao (amortized analysis).
+
+### Ý tưởng và sơ đồ
+
+Trạng thái sau khi thêm `[2, 3]` và `[7, 10]`: danh sách `[[2,3], [7,10]]`, `total = 6`. Thêm `[5, 8]`:
+
+```mermaid
+flowchart TD
+    S["Danh sách: [2,3], [7,10]<br/>total = 6"] --> A["Thêm [5, 8]"]
+    A --> I["i = đoạn đầu tiên có phải >= 5<br/>→ i = 1 ([7,10])"]
+    A --> J["j = đoạn đầu tiên có trái > 8<br/>→ j = 2 (hết danh sách)"]
+    I --> M["Đoạn 1..1 chồng lên: gộp<br/>left = min(5,7) = 5, right = max(8,10) = 10"]
+    J --> M
+    M --> T["total = 6 - 4 + 6 = 8<br/>Danh sách: [2,3], [5,10]"]
+```
+
+Quy trình tổng quát của `add`:
+
+```mermaid
+flowchart TD
+    X["add(left, right)"] --> B["Tìm i, j bằng hai lần tìm nhị phân"]
+    B --> Q{"i < j ?"}
+    Q -- "Không: không chồng đoạn nào" --> INS["Chèn [left, right] tại vị trí i"]
+    Q -- "Có" --> W["Mở rộng left, right theo đoạn i và đoạn j-1<br/>Trừ độ dài các đoạn i..j-1 khỏi total"]
+    W --> REP["Thay các đoạn i..j-1 bằng [left, right]"]
+    INS --> ADD["total += right - left + 1"]
+    REP --> ADD
+```
+
+### Các bước giải
+
+1. Giữ hai mảng `starts`, `ends` (đoạn rời nhau, sắp theo đầu trái) và biến `total`.
+2. `add(left, right)`: tìm `i` (đầu phải đầu tiên `>= left`) và `j` (đầu trái đầu tiên `> right`).
+3. Nếu `i < j`: `left = min(left, starts[i])`, `right = max(right, ends[j-1])`, trừ độ dài các đoạn `i..j-1` khỏi `total`.
+4. Thay các đoạn `i..j-1` (có thể là rỗng) bằng `[left, right]`, cộng `right - left + 1` vào `total`.
+5. `count()` trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** `add` gồm O(log n) cho tìm kiếm, O(1) khấu hao cho việc gộp, cộng thêm chi phí dời mảng (O(log n) nếu dùng cây cân bằng); `count` là O(1).
+- **Bộ nhớ:** O(n) cho các đoạn rời nhau đang lưu.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **duy trì đáp án thay vì tính lại**: khi truy vấn nhiều, hãy cập nhật một đại lượng chạy (`total`) mỗi lần thay đổi.
+- Tập đoạn rời nhau sắp theo đầu trái thì đầu phải cũng sắp xếp: nhờ vậy dùng tìm kiếm nhị phân trên cả hai đầu.
+- Đoạn **đóng** có độ dài `right - left + 1`; quên `+ 1` là lỗi lệch một kinh điển.
+- Hai đoạn chỉ kề nhau (như `[1,2]` và `[3,4]`) không cần gộp để đếm đúng; gộp hay không đều được, miễn nhất quán.
+
+### Bài nâng cao gợi ý
+
+- [715. Range Module](#p0715): thêm, xoá và truy vấn đoạn; cùng ý tưởng danh sách đoạn rời nhau nhưng phải hỗ trợ cả việc cắt đoạn.
+- [352. Data Stream as Disjoint Intervals](#p0352): duy trì hợp các số rời rạc dưới dạng đoạn rời nhau.
+- [2286. Booking Concert Tickets in Groups](18-mang-cong-don-va-cay-fenwick.md#p2286): một bài thiết kế khác cần cây phân đoạn để trả lời truy vấn trên dải.
+- [699. Falling Squares](18-mang-cong-don-va-cay-fenwick.md#p0699): cập nhật và truy vấn trên đoạn với toạ độ lớn, luyện nén toạ độ hoặc cây phân đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [715. Range Module](#p0715) (Design, Ordered Set, Segment Tree)
+- [729. My Calendar I](#p0729) (Design, Ordered Set, Segment Tree)
+- [731. My Calendar II](#p0731) (Design, Ordered Set, Segment Tree)
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Design, Ordered Set, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Ordered Set, Segment Tree)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
+
+---
+
+## <a id="p2293"></a>2293. Min Max Game
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/min-max-game/) · [Lời giải 4 ngôn ngữ](../../easy/2293-min-max-game/)
+
+### Bài toán hỏi gì
+
+Một mảng có độ dài là lũy thừa của 2 được rút gọn liên tục: mỗi cặp phần tử kề nhau gộp thành một số, vị trí chẵn của mảng mới lấy **min** của cặp, vị trí lẻ lấy **max**. Trả về số duy nhất còn lại.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng** thuần tuý: đề đã mô tả chính xác quy trình, ta chỉ cần làm đúng và gọn.
+- **Có cần mảng mới mỗi vòng không?** Ô `i` của mảng mới được tính từ ô `2i` và `2i + 1` của mảng cũ. Vì `i ≤ 2i`, khi ghi vào ô `i` thì các ô `2i`, `2i + 1` đã được đọc xong (với `i` tăng dần), nên có thể **ghi đè tại chỗ** lên nửa đầu mảng. Đây là thủ thuật quen thuộc khi chỉ số ghi luôn đi chậm hơn chỉ số đọc.
+- **Chi phí:** các vòng có độ dài n/2, n/4, ..., 1, tổng nhỏ hơn n, nên toàn bộ là O(n), không phải O(n log n) như cảm giác ban đầu.
+- Đừng nhầm "chẵn/lẻ" là của **chỉ số trong mảng mới** (`i`), không phải của giá trị.
+
+### Kiến thức cần có trước
+
+- Vòng lặp và chỉ số mảng.
+- Tổng cấp số nhân `n/2 + n/4 + ... < n`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[1, 3, 5, 2, 4, 8, 2, 2]`:
+
+```mermaid
+flowchart TD
+    A["[1, 3, 5, 2, 4, 8, 2, 2]"] --> B["i=0: min(1,3)=1 · i=1: max(5,2)=5<br/>i=2: min(4,8)=4 · i=3: max(2,2)=2<br/>→ [1, 5, 4, 2]"]
+    B --> C["i=0: min(1,5)=1 · i=1: max(4,2)=4<br/>→ [1, 4]"]
+    C --> D["i=0: min(1,4)=1<br/>→ [1]"]
+    D --> R(["Đáp án: 1"])
+```
+
+Vì sao ghi đè tại chỗ an toàn:
+
+```mermaid
+flowchart LR
+    R0["Đọc ô 0, 1"] --> W0["Ghi ô 0"]
+    W0 --> R1["Đọc ô 2, 3"] --> W1["Ghi ô 1<br/>(ô 1 đã đọc xong)"]
+    W1 --> R2["Đọc ô 4, 5"] --> W2["Ghi ô 2<br/>(ô 2 đã đọc xong)"]
+```
+
+### Các bước giải
+
+1. Sao chép mảng đầu vào (để không làm thay đổi mảng của người gọi); `n` là độ dài.
+2. Khi `n > 1`: với `i` từ 0 tới `n/2 - 1`, đặt `a[i] = min(a[2i], a[2i+1])` nếu `i` chẵn, ngược lại lấy `max`. Sau đó `n = n / 2`.
+3. Trả về `a[0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): tổng độ dài các vòng nhỏ hơn n.
+- **Bộ nhớ:** O(n) cho bản sao (O(1) nếu được phép ghi đè lên đầu vào).
+
+### Sau bài này bạn nên biết
+
+- Với bài mô phỏng, đọc kỹ "chẵn/lẻ" hay "trái/phải" áp lên **chỉ số nào**.
+- Kỹ thuật **ghi đè tại chỗ** khi chỉ số ghi không vượt chỉ số đọc, giúp tiết kiệm bộ nhớ.
+- Các quá trình "giảm một nửa mỗi vòng" có tổng chi phí tuyến tính.
+- Trường hợp mảng một phần tử: vòng lặp không chạy, trả về chính phần tử đó.
+
+### Bài nâng cao gợi ý
+
+- [2221. Find Triangular Sum of an Array](05-toan-va-bit.md#p2221): mô phỏng rút gọn mảng từng vòng, cũng ghi đè tại chỗ được.
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823): mô phỏng loại dần phần tử, có lời giải toán học gọn hơn.
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700): mô phỏng có thể rút gọn bằng quan sát đếm.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)

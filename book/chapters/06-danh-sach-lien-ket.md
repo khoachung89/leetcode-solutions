@@ -3168,9 +3168,9 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289) (Linked List, Simulation)
+- [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Linked List, Simulation)
 - [2. Add Two Numbers](#p0002) (Linked List)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List)
 - [21. Merge Two Sorted Lists](#p0021) (Linked List)
 - [23. Merge k Sorted Lists](#p0023) (Linked List)
-- [24. Swap Nodes in Pairs](#p0024) (Linked List)
-- [25. Reverse Nodes in k-Group](#p0025) (Linked List)

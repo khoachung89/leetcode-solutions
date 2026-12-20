@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 413 |
-| Medium | 894 |
-| Hard | 380 |
-| **Total** | **1687** |
+| Easy | 434 |
+| Medium | 933 |
+| Hard | 399 |
+| **Total** | **1766** |
 
-Covered so far: problems 1 to 2200. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 2300. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -1727,6 +1727,85 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 2196 | [Create Binary Tree From Descriptions](medium/2196-create-binary-tree-from-descriptions/solution.md) | Medium | Array, Hash Table, Tree, Binary Tree | Hash map of nodes; root is the parent that is never a child |
 | 2197 | [Replace Non-Coprime Numbers in Array](hard/2197-replace-non-coprime-numbers-in-array/solution.md) | Hard | Array, Math, Stack, Number Theory, Least Common Multiple, Greatest Common Divisor | Stack merging with gcd/lcm |
 | 2200 | [Find All K-Distant Indices in an Array](easy/2200-find-all-k-distant-indices-in-an-array/solution.md) | Easy | Array, Two Pointers | Merge the windows around each key with a moving pointer |
+| 2201 | [Count Artifacts That Can Be Extracted](medium/2201-count-artifacts-that-can-be-extracted/solution.md) | Medium | Array, Hash Table, Simulation | Hash set of dug cells, check each artifact's cells |
+| 2202 | [Maximize the Topmost Element After K Moves](medium/2202-maximize-the-topmost-element-after-k-moves/solution.md) | Medium | Array, Greedy | Case analysis on k: max of first k-1 or nums[k] |
+| 2203 | [Minimum Weighted Subgraph With the Required Paths](hard/2203-minimum-weighted-subgraph-with-the-required-paths/solution.md) | Hard | Graph Theory, Heap (Priority Queue), Shortest Path | Three Dijkstra runs (one on the reversed graph), meet at a node |
+| 2206 | [Divide Array Into Equal Pairs](easy/2206-divide-array-into-equal-pairs/solution.md) | Easy | Array, Hash Table, Bit Manipulation, Counting | Counting: every value must occur an even number of times |
+| 2207 | [Maximize Number of Subsequences in a String](medium/2207-maximize-number-of-subsequences-in-a-string/solution.md) | Medium | String, Greedy, Prefix Sum | Count pairs in one pass; insert at the front or the end |
+| 2208 | [Minimum Operations to Halve Array Sum](medium/2208-minimum-operations-to-halve-array-sum/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy with a max-heap: always halve the largest |
+| 2209 | [Minimum White Tiles After Covering With Carpets](hard/2209-minimum-white-tiles-after-covering-with-carpets/solution.md) | Hard | String, Dynamic Programming, Prefix Sum | DP over prefix length and carpets used |
+| 2210 | [Count Hills and Valleys in an Array](easy/2210-count-hills-and-valleys-in-an-array/solution.md) | Easy | Array | One pass, comparing each run of equal values with its neighbours |
+| 2211 | [Count Collisions on a Road](medium/2211-count-collisions-on-a-road/solution.md) | Medium | String, Stack, Simulation | Trim escaping cars at both ends, count the remaining movers |
+| 2212 | [Maximum Points in an Archery Competition](medium/2212-maximum-points-in-an-archery-competition/solution.md) | Medium | Array, Backtracking, Bit Manipulation, Enumeration | Bitmask enumeration of the sections to win |
+| 2213 | [Longest Substring of One Repeating Character](hard/2213-longest-substring-of-one-repeating-character/solution.md) | Hard | Array, String, Segment Tree, Ordered Set | Segment tree storing prefix, suffix and best run per node |
+| 2215 | [Find the Difference of Two Arrays](easy/2215-find-the-difference-of-two-arrays/solution.md) | Easy | Array, Hash Table | Hash sets |
+| 2216 | [Minimum Deletions to Make Array Beautiful](medium/2216-minimum-deletions-to-make-array-beautiful/solution.md) | Medium | Array, Stack, Greedy | Greedy scan tracking the shifted index parity |
+| 2217 | [Find Palindrome With Fixed Length](medium/2217-find-palindrome-with-fixed-length/solution.md) | Medium | Array, Math | Build the k-th left half, then mirror it |
+| 2218 | [Maximum Value of K Coins From Piles](hard/2218-maximum-value-of-k-coins-from-piles/solution.md) | Hard | Array, Dynamic Programming, Prefix Sum | Group knapsack DP over piles with prefix sums |
+| 2220 | [Minimum Bit Flips to Convert Number](easy/2220-minimum-bit-flips-to-convert-number/solution.md) | Easy | Bit Manipulation | XOR then count set bits |
+| 2221 | [Find Triangular Sum of an Array](medium/2221-find-triangular-sum-of-an-array/solution.md) | Medium | Array, Math, Simulation, Combinatorics, Number Theory | In-place simulation modulo 10 |
+| 2222 | [Number of Ways to Select Buildings](medium/2222-number-of-ways-to-select-buildings/solution.md) | Medium | String, Dynamic Programming, Prefix Sum | Counting subsequences by extending shorter patterns |
+| 2223 | [Sum of Scores of Built Strings](hard/2223-sum-of-scores-of-built-strings/solution.md) | Hard | String, Binary Search, Rolling Hash, Suffix Array, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm | Z-function |
+| 2224 | [Minimum Number of Operations to Convert Time](easy/2224-minimum-number-of-operations-to-convert-time/solution.md) | Easy | String, Greedy | Greedy with the largest step first |
+| 2225 | [Find Players With Zero or One Losses](medium/2225-find-players-with-zero-or-one-losses/solution.md) | Medium | Array, Hash Table, Sorting, Counting | Count losses per player in a hash map |
+| 2226 | [Maximum Candies Allocated to K Children](medium/2226-maximum-candies-allocated-to-k-children/solution.md) | Medium | Array, Binary Search | Binary search on the answer |
+| 2227 | [Encrypt and Decrypt Strings](hard/2227-encrypt-and-decrypt-strings/solution.md) | Hard | Array, Hash Table, String, Design, Trie | Encrypt the dictionary up front and count the results |
+| 2231 | [Largest Number After Digit Swaps by Parity](easy/2231-largest-number-after-digit-swaps-by-parity/solution.md) | Easy | Sorting, Heap (Priority Queue) | Sort each parity's digits descending and refill their positions |
+| 2232 | [Minimize Result by Adding Parentheses to Expression](medium/2232-minimize-result-by-adding-parentheses-to-expression/solution.md) | Medium | String, Enumeration | Enumerate both parenthesis positions |
+| 2233 | [Maximum Product After K Increments](medium/2233-maximum-product-after-k-increments/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy: raise the minimum, done in bulk by leveling a sorted prefix |
+| 2234 | [Maximum Total Beauty of the Gardens](hard/2234-maximum-total-beauty-of-the-gardens/solution.md) | Hard | Array, Two Pointers, Binary Search, Greedy, Sorting, Enumeration, Prefix Sum | Enumerate how many gardens to complete; binary search the best minimum over prefix sums |
+| 2235 | [Add Two Integers](easy/2235-add-two-integers/solution.md) | Easy | Math | Direct arithmetic |
+| 2236 | [Root Equals Sum of Children](easy/2236-root-equals-sum-of-children/solution.md) | Easy | Tree, Binary Tree | Direct comparison of the root with its two children |
+| 2239 | [Find Closest Number to Zero](easy/2239-find-closest-number-to-zero/solution.md) | Easy | Array | Single pass keeping the best by (absolute value, then larger value) |
+| 2240 | [Number of Ways to Buy Pens and Pencils](medium/2240-number-of-ways-to-buy-pens-and-pencils/solution.md) | Medium | Math, Enumeration | Enumerate one count, count the other with integer division |
+| 2241 | [Design an ATM Machine](medium/2241-design-an-atm-machine/solution.md) | Medium | Array, Greedy, Design | Greedy from the largest note, commit only on success |
+| 2242 | [Maximum Score of a Node Sequence](hard/2242-maximum-score-of-a-node-sequence/solution.md) | Hard | Array, Graph Theory, Sorting, Enumeration | Enumerate the middle edge; keep the top 3 neighbours of each node |
+| 2243 | [Calculate Digit Sum of a String](easy/2243-calculate-digit-sum-of-a-string/solution.md) | Easy | String, Simulation | Simulate rounds of grouping and summing digits |
+| 2244 | [Minimum Rounds to Complete All Tasks](medium/2244-minimum-rounds-to-complete-all-tasks/solution.md) | Medium | Array, Hash Table, Greedy, Counting | Count each difficulty, then ceil(count / 3) rounds |
+| 2245 | [Maximum Trailing Zeros in a Cornered Path](medium/2245-maximum-trailing-zeros-in-a-cornered-path/solution.md) | Medium | Array, Matrix, Prefix Sum | Row and column prefix sums of factors 2 and 5; try 4 L-shapes per corner |
+| 2246 | [Longest Path With Different Adjacent Characters](hard/2246-longest-path-with-different-adjacent-characters/solution.md) | Hard | Array, String, Tree, Depth-First Search, Graph Theory, Topological Sort | Bottom-up tree DP keeping the two longest valid child chains |
+| 2248 | [Intersection of Multiple Arrays](easy/2248-intersection-of-multiple-arrays/solution.md) | Easy | Array, Hash Table, Sorting, Counting | Count occurrences over all arrays; keep values seen in every array |
+| 2249 | [Count Lattice Points Inside a Circle](medium/2249-count-lattice-points-inside-a-circle/solution.md) | Medium | Array, Hash Table, Math, Geometry, Enumeration | Enumerate grid points in the bounding box and test against each circle |
+| 2250 | [Count Number of Rectangles Containing Each Point](medium/2250-count-number-of-rectangles-containing-each-point/solution.md) | Medium | Array, Hash Table, Binary Search, Binary Indexed Tree, Sorting | Bucket rectangles by height; binary search sorted lengths per bucket |
+| 2251 | [Number of Flowers in Full Bloom](hard/2251-number-of-flowers-in-full-bloom/solution.md) | Hard | Array, Hash Table, Binary Search, Sorting, Prefix Sum, Ordered Set | Sort starts and ends separately; started minus finished via binary search |
+| 2255 | [Count Prefixes of a Given String](easy/2255-count-prefixes-of-a-given-string/solution.md) | Easy | Array, String | Check each word with a prefix test |
+| 2256 | [Minimum Average Difference](medium/2256-minimum-average-difference/solution.md) | Medium | Array, Prefix Sum | Running prefix sum against the total |
+| 2257 | [Count Unguarded Cells in the Grid](medium/2257-count-unguarded-cells-in-the-grid/solution.md) | Medium | Array, Matrix, Simulation | Four directional sweeps with a 'currently seeing' flag |
+| 2258 | [Escape the Spreading Fire](hard/2258-escape-the-spreading-fire/solution.md) | Hard | Array, Binary Search, Breadth-First Search, Matrix | Two BFS passes (fire, person) and the slack at the safehouse |
+| 2259 | [Remove Digit From Number to Maximize Result](easy/2259-remove-digit-from-number-to-maximize-result/solution.md) | Easy | String, Greedy, Enumeration | Greedy: first occurrence followed by a larger digit, else the last one |
+| 2260 | [Minimum Consecutive Cards to Pick Up](medium/2260-minimum-consecutive-cards-to-pick-up/solution.md) | Medium | Array, Hash Table, Sliding Window | Hash map of last seen index per value |
+| 2261 | [K Divisible Elements Subarrays](medium/2261-k-divisible-elements-subarrays/solution.md) | Medium | Array, Hash Table, Trie, Rolling Hash, Hash Function, Enumeration | Trie of subarrays: count new nodes while extending each start |
+| 2262 | [Total Appeal of A String](hard/2262-total-appeal-of-a-string/solution.md) | Hard | Hash Table, String, Dynamic Programming | Contribution counting with the last index of each letter |
+| 2264 | [Largest 3-Same-Digit Number in String](easy/2264-largest-3-same-digit-number-in-string/solution.md) | Easy | String | Scan every window of three characters |
+| 2265 | [Count Nodes Equal to Average of Subtree](medium/2265-count-nodes-equal-to-average-of-subtree/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Post-order DFS returning (sum, size) |
+| 2266 | [Count Number of Texts](medium/2266-count-number-of-texts/solution.md) | Medium | Hash Table, Math, String, Dynamic Programming | Linear DP over the last letter's press count |
+| 2267 | [Check if There Is a Valid Parentheses String Path](hard/2267-check-if-there-is-a-valid-parentheses-string-path/solution.md) | Hard | Array, Dynamic Programming, Matrix, Bracket Sequences | Grid DP over reachable bracket balances |
+| 2269 | [Find the K-Beauty of a Number](easy/2269-find-the-k-beauty-of-a-number/solution.md) | Easy | Math, String, Sliding Window | Fixed-size window over the decimal digits |
+| 2270 | [Number of Ways to Split Array](medium/2270-number-of-ways-to-split-array/solution.md) | Medium | Array, Prefix Sum | Running prefix sum against the total |
+| 2271 | [Maximum White Tiles Covered by a Carpet](medium/2271-maximum-white-tiles-covered-by-a-carpet/solution.md) | Medium | Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum | Sort, then sliding window with the carpet starting at a tile |
+| 2272 | [Substring With Largest Variance](hard/2272-substring-with-largest-variance/solution.md) | Hard | Hash Table, String, Dynamic Programming, Enumeration | Kadane per letter pair with a must-contain flag |
+| 2273 | [Find Resultant Array After Removing Anagrams](easy/2273-find-resultant-array-after-removing-anagrams/solution.md) | Easy | Array, Hash Table, String, Sorting | Compare sorted-letter keys with the last kept word |
+| 2274 | [Maximum Consecutive Floors Without Special Floors](medium/2274-maximum-consecutive-floors-without-special-floors/solution.md) | Medium | Array, Sorting | Sort and take the largest gap |
+| 2275 | [Largest Combination With Bitwise AND Greater Than Zero](medium/2275-largest-combination-with-bitwise-and-greater-than-zero/solution.md) | Medium | Array, Hash Table, Bit Manipulation, Counting | Count set bits per position |
+| 2276 | [Count Integers in Intervals](hard/2276-count-integers-in-intervals/solution.md) | Hard | Design, Segment Tree, Ordered Set | Sorted disjoint intervals merged on insert with a running total |
+| 2278 | [Percentage of Letter in String](easy/2278-percentage-of-letter-in-string/solution.md) | Easy | String | Count then integer division |
+| 2279 | [Maximum Bags With Full Capacity of Rocks](medium/2279-maximum-bags-with-full-capacity-of-rocks/solution.md) | Medium | Array, Greedy, Sorting | Greedy: fill the bags needing the fewest rocks first |
+| 2280 | [Minimum Lines to Represent a Line Chart](medium/2280-minimum-lines-to-represent-a-line-chart/solution.md) | Medium | Array, Math, Geometry, Sorting, Number Theory | Sort by x, compare consecutive slopes by exact cross-multiplication |
+| 2281 | [Sum of Total Strength of Wizards](hard/2281-sum-of-total-strength-of-wizards/solution.md) | Hard | Array, Stack, Monotonic Stack, Prefix Sum | Monotonic stack for each minimum's range plus prefix sums of prefix sums |
+| 2283 | [Check if Number Has Equal Digit Count and Digit Value](easy/2283-check-if-number-has-equal-digit-count-and-digit-value/solution.md) | Easy | Hash Table, String, Counting | Digit frequency array compared position by position |
+| 2284 | [Sender With Largest Word Count](medium/2284-sender-with-largest-word-count/solution.md) | Medium | Array, Hash Table, String, Counting | Hash map of word totals with a tie-break by name |
+| 2285 | [Maximum Total Importance of Roads](medium/2285-maximum-total-importance-of-roads/solution.md) | Medium | Greedy, Graph Theory, Sorting, Heap (Priority Queue) | Greedy: larger values to higher-degree cities after sorting degrees |
+| 2286 | [Booking Concert Tickets in Groups](hard/2286-booking-concert-tickets-in-groups/solution.md) | Hard | Binary Search, Design, Binary Indexed Tree, Segment Tree | Segment tree of max and sum of free seats per row, with a first-non-full-row pointer |
+| 2287 | [Rearrange Characters to Make Target String](easy/2287-rearrange-characters-to-make-target-string/solution.md) | Easy | Hash Table, String, Counting | Letter counts, minimum ratio over needed letters |
+| 2288 | [Apply Discount to Prices](medium/2288-apply-discount-to-prices/solution.md) | Medium | String | Word-by-word parsing with exact integer cents |
+| 2289 | [Steps to Make Array Non-decreasing](medium/2289-steps-to-make-array-non-decreasing/solution.md) | Medium | Array, Linked List, Dynamic Programming, Stack, Monotonic Stack, Simulation | Monotonic stack storing the step each value is removed |
+| 2290 | [Minimum Obstacle Removal to Reach Corner](hard/2290-minimum-obstacle-removal-to-reach-corner/solution.md) | Hard | Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm | 0-1 BFS with a deque on a grid |
+| 2293 | [Min Max Game](easy/2293-min-max-game/solution.md) | Easy | Array, Simulation | In-place round-by-round simulation |
+| 2294 | [Partition Array Such That Maximum Difference Is K](medium/2294-partition-array-such-that-maximum-difference-is-k/solution.md) | Medium | Array, Greedy, Sorting | Sort, then greedily open a group at the smallest unplaced value |
+| 2295 | [Replace Elements in an Array](medium/2295-replace-elements-in-an-array/solution.md) | Medium | Array, Hash Table, Simulation | Hash map from value to index, updated per operation |
+| 2296 | [Design a Text Editor](hard/2296-design-a-text-editor/solution.md) | Hard | Linked List, String, Stack, Design, Simulation, Doubly-Linked List | Two stacks split at the cursor |
+| 2299 | [Strong Password Checker II](easy/2299-strong-password-checker-ii/solution.md) | Easy | String | Single scan with category flags |
+| 2300 | [Successful Pairs of Spells and Potions](medium/2300-successful-pairs-of-spells-and-potions/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sort potions, binary search the ceiling threshold per spell |
 
 ## Skipped
 
@@ -2245,3 +2324,24 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 2189 | [Number of Ways to Build House of Cards](https://leetcode.com/problems/number-of-ways-to-build-house-of-cards/) | Medium | Premium only |
 | 2198 | [Number of Single Divisor Triplets](https://leetcode.com/problems/number-of-single-divisor-triplets/) | Medium | Premium only |
 | 2199 | [Finding the Topic of Each Post](https://leetcode.com/problems/finding-the-topic-of-each-post/) | Hard | Premium only |
+| 2204 | [Distance to a Cycle in Undirected Graph](https://leetcode.com/problems/distance-to-a-cycle-in-undirected-graph/) | Hard | Premium only |
+| 2205 | [The Number of Users That Are Eligible for Discount](https://leetcode.com/problems/the-number-of-users-that-are-eligible-for-discount/) | Easy | Premium only |
+| 2214 | [Minimum Health to Beat Game](https://leetcode.com/problems/minimum-health-to-beat-game/) | Medium | Premium only |
+| 2219 | [Maximum Sum Score of Array](https://leetcode.com/problems/maximum-sum-score-of-array/) | Medium | Premium only |
+| 2228 | [Users With Two Purchases Within Seven Days](https://leetcode.com/problems/users-with-two-purchases-within-seven-days/) | Medium | Premium only |
+| 2229 | [Check if an Array Is Consecutive](https://leetcode.com/problems/check-if-an-array-is-consecutive/) | Easy | Premium only |
+| 2230 | [The Users That Are Eligible for Discount](https://leetcode.com/problems/the-users-that-are-eligible-for-discount/) | Easy | Premium only |
+| 2237 | [Count Positions on Street With Required Brightness](https://leetcode.com/problems/count-positions-on-street-with-required-brightness/) | Medium | Premium only |
+| 2238 | [Number of Times a Driver Was a Passenger](https://leetcode.com/problems/number-of-times-a-driver-was-a-passenger/) | Medium | Premium only |
+| 2247 | [Maximum Cost of Trip With K Highways](https://leetcode.com/problems/maximum-cost-of-trip-with-k-highways/) | Hard | Premium only |
+| 2252 | [Dynamic Pivoting of a Table](https://leetcode.com/problems/dynamic-pivoting-of-a-table/) | Hard | Premium only |
+| 2253 | [Dynamic Unpivoting of a Table](https://leetcode.com/problems/dynamic-unpivoting-of-a-table/) | Hard | Premium only |
+| 2254 | [Design Video Sharing Platform](https://leetcode.com/problems/design-video-sharing-platform/) | Hard | Premium only |
+| 2263 | [Make Array Non-decreasing or Non-increasing](https://leetcode.com/problems/make-array-non-decreasing-or-non-increasing/) | Hard | Premium only |
+| 2268 | [Minimum Number of Keypresses](https://leetcode.com/problems/minimum-number-of-keypresses/) | Medium | Premium only |
+| 2277 | [Closest Node to Path in Tree](https://leetcode.com/problems/closest-node-to-path-in-tree/) | Hard | Premium only |
+| 2282 | [Number of People That Can Be Seen in a Grid](https://leetcode.com/problems/number-of-people-that-can-be-seen-in-a-grid/) | Medium | Premium only |
+| 2291 | [Maximum Profit From Trading Stocks](https://leetcode.com/problems/maximum-profit-from-trading-stocks/) | Medium | Premium only |
+| 2292 | [Products With Three or More Orders in Two Consecutive Years](https://leetcode.com/problems/products-with-three-or-more-orders-in-two-consecutive-years/) | Medium | Premium only |
+| 2297 | [Jump Game VIII](https://leetcode.com/problems/jump-game-viii/) | Medium | Premium only |
+| 2298 | [Tasks Count in the Weekend](https://leetcode.com/problems/tasks-count-in-the-weekend/) | Medium | Premium only |
