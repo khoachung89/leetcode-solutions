@@ -1,0 +1,8 @@
+{
+  "id": 38,
+  "title": "Count and Say",
+  "slug": "count-and-say",
+  "difficulty": "Medium",
+  "tags": ["String"],
+  "technique": "Iterative run-length encoding of the previous term"
+}

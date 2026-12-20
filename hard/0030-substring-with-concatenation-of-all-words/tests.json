@@ -1,0 +1,15 @@
+{
+  "function": "findSubstring",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["barfoothefoobarman", ["foo", "bar"]], "output": [0, 9]},
+    {"input": ["wordgoodgoodgoodbestword", ["word", "good", "best", "word"]], "output": []},
+    {"input": ["barfoofoobarthefoobarman", ["bar", "foo", "the"]], "output": [6, 9, 12]},
+    {"input": ["aaaaaa", ["aa", "aa"]], "output": [0, 1, 2]},
+    {"input": ["a", ["a"]], "output": [0]},
+    {"input": ["ab", ["abc"]], "output": []},
+    {"input": ["wordgoodgoodgoodbestword", ["word", "good", "best", "good"]], "output": [8]},
+    {"input": ["aaa", ["a", "a"]], "output": [0, 1]},
+    {"input": ["lingmindraboofooowingdingbarrwingmonkeypoundcake", ["fooo", "barr", "wing", "ding", "wing"]], "output": [13]}
+  ]
+}

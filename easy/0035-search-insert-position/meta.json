@@ -1,0 +1,8 @@
+{
+  "id": 35,
+  "title": "Search Insert Position",
+  "slug": "search-insert-position",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Lower-bound binary search for the first value >= target"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 36,
+  "title": "Valid Sudoku",
+  "slug": "valid-sudoku",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Matrix"],
+  "technique": "One pass with seen-sets (bitmasks) per row, column and box"
+}

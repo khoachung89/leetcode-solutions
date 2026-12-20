@@ -1,0 +1,8 @@
+{
+  "id": 28,
+  "title": "Find the Index of the First Occurrence in a String",
+  "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String", "String Matching", "Z Algorithm", "Knuth–Morris–Pratt Algorithm", "Boyer–Moore String-Search Algorithm"],
+  "technique": "Knuth–Morris–Pratt with a prefix-function (LPS) table"
+}
