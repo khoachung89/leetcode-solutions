@@ -1,0 +1,8 @@
+{
+  "id": 1763,
+  "title": "Longest Nice Substring",
+  "slug": "longest-nice-substring",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Divide and Conquer", "Bit Manipulation", "Sliding Window"],
+  "technique": "Divide and conquer on characters missing their other case"
+}

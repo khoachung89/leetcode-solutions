@@ -1,0 +1,8 @@
+{
+  "id": 1771,
+  "title": "Maximize Palindrome Length From Subsequences",
+  "slug": "maximize-palindrome-length-from-subsequences",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Longest palindromic subsequence DP on word1 + word2 with a crossing check"
+}

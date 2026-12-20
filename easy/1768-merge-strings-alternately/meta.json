@@ -1,0 +1,8 @@
+{
+  "id": 1768,
+  "title": "Merge Strings Alternately",
+  "slug": "merge-strings-alternately",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers taking one character from each string in turn"
+}

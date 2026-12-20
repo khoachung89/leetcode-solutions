@@ -1,0 +1,11 @@
+{
+  "function": "mergeAlternately",
+  "cases": [
+    {"input": ["abc", "pqr"], "output": "apbqcr"},
+    {"input": ["ab", "pqrs"], "output": "apbqrs"},
+    {"input": ["abcd", "pq"], "output": "apbqcd"},
+    {"input": ["a", "b"], "output": "ab"},
+    {"input": ["x", "yz"], "output": "xyz"},
+    {"input": ["hello", "w"], "output": "hwello"}
+  ]
+}

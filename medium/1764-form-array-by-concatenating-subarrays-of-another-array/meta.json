@@ -1,0 +1,8 @@
+{
+  "id": 1764,
+  "title": "Form Array by Concatenating Subarrays of Another Array",
+  "slug": "form-array-by-concatenating-subarrays-of-another-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Greedy", "String Matching", "Knuth–Morris–Pratt Algorithm"],
+  "technique": "Greedy earliest match of each group in order"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1770,
+  "title": "Maximum Score from Performing Multiplication Operations",
+  "slug": "maximum-score-from-performing-multiplication-operations",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Bottom-up DP on (operation, taken from left)"
+}

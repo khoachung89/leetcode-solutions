@@ -1,0 +1,12 @@
+{
+  "function": "longestNiceSubstring",
+  "cases": [
+    {"input": ["YazaAay"], "output": "aAa"},
+    {"input": ["Bb"], "output": "Bb"},
+    {"input": ["c"], "output": ""},
+    {"input": ["abAB"], "output": "abAB"},
+    {"input": ["aAbBxcC"], "output": "aAbB"},
+    {"input": ["xcCyaA"], "output": "cC"},
+    {"input": ["abcdef"], "output": ""}
+  ]
+}

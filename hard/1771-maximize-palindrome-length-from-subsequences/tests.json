@@ -1,0 +1,12 @@
+{
+  "function": "longestPalindrome",
+  "cases": [
+    {"input": ["cacb", "cbba"], "output": 5},
+    {"input": ["ab", "ab"], "output": 3},
+    {"input": ["aa", "bb"], "output": 0},
+    {"input": ["a", "a"], "output": 2},
+    {"input": ["aaaa", "b"], "output": 0},
+    {"input": ["abc", "cba"], "output": 6},
+    {"input": ["x", "yx"], "output": 3}
+  ]
+}
