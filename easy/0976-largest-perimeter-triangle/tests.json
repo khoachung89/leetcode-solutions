@@ -1,0 +1,12 @@
+{
+  "function": "largestPerimeter",
+  "cases": [
+    {"input": [[2, 1, 2]], "output": 5},
+    {"input": [[1, 2, 1, 10]], "output": 0},
+    {"input": [[1, 1, 2]], "output": 0},
+    {"input": [[3, 6, 2, 3]], "output": 8},
+    {"input": [[5, 5, 5]], "output": 15},
+    {"input": [[100, 1, 2, 3, 4, 50, 49]], "output": 103},
+    {"input": [[1000000, 1000000, 1000000, 1]], "output": 3000000}
+  ]
+}

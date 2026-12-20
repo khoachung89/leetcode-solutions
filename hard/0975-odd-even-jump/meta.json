@@ -1,0 +1,8 @@
+{
+  "id": 975,
+  "title": "Odd Even Jump",
+  "slug": "odd-even-jump",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Stack", "Sorting", "Monotonic Stack", "Ordered Set"],
+  "technique": "Next-jump targets via sorted indices and a monotonic stack, then DP from the right"
+}

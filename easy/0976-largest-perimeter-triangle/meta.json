@@ -1,0 +1,8 @@
+{
+  "id": 976,
+  "title": "Largest Perimeter Triangle",
+  "slug": "largest-perimeter-triangle",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Greedy", "Sorting", "Quicksort", "Polygons"],
+  "technique": "Sort descending and test consecutive triples"
+}

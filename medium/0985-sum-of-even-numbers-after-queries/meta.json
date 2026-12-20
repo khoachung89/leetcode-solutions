@@ -1,0 +1,8 @@
+{
+  "id": 985,
+  "title": "Sum of Even Numbers After Queries",
+  "slug": "sum-of-even-numbers-after-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Simulation"],
+  "technique": "Maintain the running even sum, adjusting only the changed element"
+}

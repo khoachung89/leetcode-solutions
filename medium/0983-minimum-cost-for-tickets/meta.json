@@ -1,0 +1,8 @@
+{
+  "id": 983,
+  "title": "Minimum Cost For Tickets",
+  "slug": "minimum-cost-for-tickets",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Bottom-up DP over calendar days, last pass ending today"
+}

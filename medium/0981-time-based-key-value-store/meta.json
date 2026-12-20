@@ -1,0 +1,8 @@
+{
+  "id": 981,
+  "title": "Time Based Key-Value Store",
+  "slug": "time-based-key-value-store",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Binary Search", "Design"],
+  "technique": "Hash map of append-only timestamp lists with binary search"
+}

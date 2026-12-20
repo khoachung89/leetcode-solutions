@@ -1,0 +1,8 @@
+{
+  "id": 986,
+  "title": "Interval List Intersections",
+  "slug": "interval-list-intersections",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Sweep Line"],
+  "technique": "Two pointers, advancing the interval that ends first"
+}

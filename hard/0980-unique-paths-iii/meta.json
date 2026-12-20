@@ -1,0 +1,8 @@
+{
+  "id": 980,
+  "title": "Unique Paths III",
+  "slug": "unique-paths-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Backtracking", "Bit Manipulation", "Matrix", "Hamiltonian Path"],
+  "technique": "Backtracking DFS counting the cells still to visit"
+}

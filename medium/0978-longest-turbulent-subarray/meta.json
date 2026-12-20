@@ -1,0 +1,8 @@
+{
+  "id": 978,
+  "title": "Longest Turbulent Subarray",
+  "slug": "longest-turbulent-subarray",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Sliding Window"],
+  "technique": "DP with two states: last step up or last step down"
+}
