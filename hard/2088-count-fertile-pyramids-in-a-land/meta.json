@@ -1,0 +1,8 @@
+{
+  "id": 2088,
+  "title": "Count Fertile Pyramids in a Land",
+  "slug": "count-fertile-pyramids-in-a-land",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "DP on apex height from the three cells below, run twice"
+}

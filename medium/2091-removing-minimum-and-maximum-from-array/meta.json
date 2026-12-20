@@ -1,0 +1,8 @@
+{
+  "id": 2091,
+  "title": "Removing Minimum and Maximum From Array",
+  "slug": "removing-minimum-and-maximum-from-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Compare the three ways to reach both positions"
+}

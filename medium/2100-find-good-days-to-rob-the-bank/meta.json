@@ -1,0 +1,8 @@
+{
+  "id": 2100,
+  "title": "Find Good Days to Rob the Bank",
+  "slug": "find-good-days-to-rob-the-bank",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Run lengths from both sides (prefix/suffix DP)"
+}
