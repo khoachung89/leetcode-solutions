@@ -1,0 +1,8 @@
+{
+  "id": 1483,
+  "title": "Kth Ancestor of a Tree Node",
+  "slug": "kth-ancestor-of-a-tree-node",
+  "difficulty": "Hard",
+  "tags": ["Binary Search", "Dynamic Programming", "Bit Manipulation", "Tree", "Depth-First Search", "Breadth-First Search", "Design", "Binary Lifting"],
+  "technique": "Binary lifting (jump pointers by powers of two)"
+}

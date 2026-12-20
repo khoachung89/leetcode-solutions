@@ -1,0 +1,8 @@
+{
+  "id": 1486,
+  "title": "XOR Operation in an Array",
+  "slug": "xor-operation-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Math", "Bit Manipulation"],
+  "technique": "Simulate the XOR fold"
+}

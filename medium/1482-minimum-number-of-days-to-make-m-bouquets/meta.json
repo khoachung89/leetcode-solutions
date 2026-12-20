@@ -1,0 +1,8 @@
+{
+  "id": 1482,
+  "title": "Minimum Number of Days to Make m Bouquets",
+  "slug": "minimum-number-of-days-to-make-m-bouquets",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer (day)"
+}
