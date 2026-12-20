@@ -1,0 +1,12 @@
+{"function": "countSubstrings",
+  "cases": [
+    {"input": ["aba", "baba"], "output": 6},
+    {"input": ["ab", "bb"], "output": 3},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["a", "b"], "output": 1},
+    {"input": ["abe", "bbc"], "output": 10},
+    {"input": ["aaaa", "aaaa"], "output": 0},
+    {"input": ["computer", "computation"], "output": 90},
+    {"input": ["abcde", "xyz"], "output": 15}
+  ]
+}

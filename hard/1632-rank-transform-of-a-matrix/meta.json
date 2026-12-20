@@ -1,0 +1,8 @@
+{
+  "id": 1632,
+  "title": "Rank Transform of a Matrix",
+  "slug": "rank-transform-of-a-matrix",
+  "difficulty": "Hard",
+  "tags": ["Array", "Union-Find", "Graph Theory", "Topological Sort", "Sorting", "Matrix"],
+  "technique": "Sort by value, union-find rows and columns per value"
+}

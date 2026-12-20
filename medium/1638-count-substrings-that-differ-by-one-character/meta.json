@@ -1,0 +1,8 @@
+{
+  "id": 1638,
+  "title": "Count Substrings That Differ by One Character",
+  "slug": "count-substrings-that-differ-by-one-character",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Dynamic Programming", "Enumeration"],
+  "technique": "Fix the mismatch, multiply left and right match runs"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1640,
+  "title": "Check Array Formation Through Concatenation",
+  "slug": "check-array-formation-through-concatenation",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Hash map from first value to piece"
+}

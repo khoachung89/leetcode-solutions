@@ -1,0 +1,8 @@
+{
+  "id": 1641,
+  "title": "Count Sorted Vowel Strings",
+  "slug": "count-sorted-vowel-strings",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming", "Combinatorics"],
+  "technique": "Stars and bars: C(n + 4, 4)"
+}
