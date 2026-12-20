@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tư duy giải thuật qua LeetCode</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --panel: #f6f8fa; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #30363d; --panel: #161b22; --accent: #4493f8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
+  #nav { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; overflow-y: auto; padding: 16px; border-right: 1px solid var(--line); background: var(--panel); font-size: 14px; }
+  #nav ul { list-style: none; padding-left: 0; margin: 0; }
+  #nav ul ul { padding-left: 14px; margin: 2px 0 8px; display: none; }
+  #nav li.open > ul { display: block; }
+  #nav a { color: var(--fg); text-decoration: none; display: block; padding: 2px 0; }
+  #nav a:hover { color: var(--accent); }
+  #nav input { width: 100%; padding: 6px 8px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  main { margin-left: 300px; padding: 24px 48px 80px; max-width: 1000px; }
+  main a { color: var(--accent); }
+  h1 { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-top: 48px; }
+  h2 { margin-top: 40px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+  code { background: var(--panel); padding: 1px 5px; border-radius: 4px; font-size: 90%; }
+  pre { background: var(--panel); padding: 12px 16px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; margin: 12px 0; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  blockquote { margin: 0; padding: 0 16px; color: var(--muted); border-left: 4px solid var(--line); }
+  .diagram { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 16px 0; background: var(--bg); overflow: hidden; }
+  .diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .diagram button.zoom { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+  #viewer { position: fixed; inset: 0; background: var(--bg); display: none; z-index: 10; }
+  #viewer.show { display: block; }
+  #viewer .stage { position: absolute; inset: 48px 0 0 0; }
+  #viewer .stage svg { width: 100%; height: 100%; max-width: none !important; }
+  #viewer .bar { position: absolute; top: 0; left: 0; right: 0; height: 48px; display: flex; gap: 8px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  #viewer .bar button { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  #viewer .bar span { color: var(--muted); font-size: 13px; margin-left: auto; }
+  @media (max-width: 800px) { #nav { position: static; width: auto; height: auto; max-height: 40vh; } main { margin-left: 0; padding: 16px; } }
+</style>
+</head>
+<body>
+<nav id="nav">
+  <input id="filter" placeholder="Tìm bài (số hoặc tên)..." aria-label="Tìm bài">
+  <ul><li><a href="#ch1">1. Mảng và bảng băm</a><ul><li><a href="#p0001">1. Two Sum</a></li></ul></li><li><a href="#ch2">2. Hai con trỏ</a><ul></ul></li><li><a href="#ch3">3. Cửa sổ trượt</a><ul></ul></li><li><a href="#ch4">4. Xử lý chuỗi</a><ul></ul></li><li><a href="#ch5">5. Toán học và thao tác bit</a><ul></ul></li><li><a href="#ch6">6. Danh sách liên kết</a><ul></ul></li><li><a href="#ch7">7. Ngăn xếp và ngăn xếp đơn điệu</a><ul></ul></li><li><a href="#ch8">8. Tìm kiếm nhị phân</a><ul></ul></li><li><a href="#ch9">9. Quay lui</a><ul></ul></li><li><a href="#ch10">10. Quy hoạch động</a><ul></ul></li><li><a href="#ch11">11. Tham lam</a><ul></ul></li><li><a href="#ch12">12. Ma trận, khoảng và mô phỏng</a><ul></ul></li><li><a href="#ch13">13. Cây nhị phân</a><ul></ul></li></ul>
+</nav>
+<main id="content">Đang tải...</main>
+<div id="viewer" role="dialog" aria-label="Sơ đồ phóng to">
+  <div class="bar">
+    <button data-act="in">Phóng to +</button>
+    <button data-act="out">Thu nhỏ −</button>
+    <button data-act="reset">Vừa khung</button>
+    <button data-act="close">Đóng (Esc)</button>
+    <span>Cuộn chuột để phóng to, kéo để di chuyển</span>
+  </div>
+  <div class="stage"></div>
+</div>
+<script id="book-data" type="application/json">{"preface": "# Tư duy giải thuật qua LeetCode\n\nCuốn sách này đi kèm kho lời giải LeetCode. Mỗi bài trong kho có lời giải bằng Python, JavaScript, TypeScript và C#; sách thì tập trung vào phần quan trọng hơn code: **cách nghĩ** để đi tới lời giải.\n\n## Cách đọc sách\n\n- Sách chia theo **chủ đề** (mảng và bảng băm, hai con trỏ, quy hoạch động, ...), không theo số thứ tự bài. Mỗi chương mở đầu bằng phần kiến thức nền và các \"mẫu tư duy\" của chủ đề đó.\n- Mỗi bài gồm: bài toán hỏi gì (viết lại bằng lời của chúng tôi), cách nghĩ từ lời giải ngây thơ tới lời giải tốt, kiến thức cần có trước, sơ đồ minh họa ý tưởng, các bước, độ phức tạp, điều rút ra sau bài, và gợi ý bài nâng cao.\n- Cuối mỗi bài có danh sách **bài liên quan cùng tag**, để bạn luyện tiếp cùng một kỹ thuật.\n- Đề bài gốc thuộc bản quyền của LeetCode, nên sách chỉ tóm tắt yêu cầu và luôn có đường dẫn tới đề gốc.\n\n## Gợi ý lộ trình\n\n1. Đọc phần mở đầu của chương, tự giải thử vài bài dễ trong chương.\n2. Khi bí, đọc mục \"Cách nghĩ\" trước, chưa đọc lời giải. Thử lại.\n3. Đọc lời giải, so với cách của bạn, rồi làm tiếp các bài liên quan.\n\n## Xem sơ đồ\n\nTrên GitHub, sơ đồ Mermaid hiện ngay trong trang. Để phóng to thoải mái, mở file [book.html](book.html) bằng trình duyệt (tải về máy rồi mở; cần mạng để tải thư viện vẽ sơ đồ). Trong bản HTML, bấm **Phóng to** trên mỗi sơ đồ, rồi cuộn chuột để phóng to và kéo để di chuyển.", "chapters": ["# <a id=\"ch1\"><\/a>Chương 1. Mảng và bảng băm\n\nMảng là cấu trúc dữ liệu cơ bản nhất: các phần tử nằm liền nhau trong bộ nhớ, truy cập theo chỉ số mất O(1). Bảng băm (hash table) bổ sung khả năng còn lại mà mảng thiếu: **tra cứu theo giá trị** trong thời gian trung bình O(1).\n\n## Kiến thức nền\n\n- **Mảng:** đọc/ghi theo chỉ số O(1); chèn hoặc xóa ở giữa O(n); duyệt tuần tự O(n).\n- **Bảng băm:** hàm băm biến khóa thành vị trí trong bảng. Thêm, xóa, tra cứu trung bình O(1), xấu nhất O(n) khi nhiều khóa đụng nhau.\n- **Tập hợp (set)** là bảng băm chỉ có khóa, dùng để hỏi \"đã gặp chưa?\".\n- Trong code: Python `dict`/`set`, JS/TS `Map`/`Set`, C# `Dictionary`/`HashSet`.\n\n## Các mẫu tư duy thường gặp\n\n1. **Ghi nhớ những gì đã thấy:** khi lời giải ngây thơ cần vòng lặp lồng nhau để \"tìm lại\" một phần tử trước đó, hãy lưu phần tử đó vào bảng băm.\n2. **Đếm tần suất:** đếm số lần xuất hiện để so sánh hai tập (anagram), tìm phần tử trùng, phần tử xuất hiện nhiều nhất.\n3. **Chuẩn hóa khóa:** biến các đối tượng \"tương đương\" về cùng một khóa (ví dụ sắp xếp chữ cái của một từ) để gom nhóm.\n4. **Dùng chính mảng làm bảng băm:** khi giá trị nằm trong khoảng `1..n`, có thể đánh dấu ngay trên mảng để tiết kiệm bộ nhớ.\n\n```mermaid\nflowchart TD\n    P[\"Bài toán trên mảng\"] --> Q1{\"Cần tìm lại phần tử<br/>đã gặp trước đó?\"}\n    Q1 -- \"Có\" --> H[\"Bảng băm: giá trị → chỉ số / số lần\"]\n    Q1 -- \"Không\" --> Q2{\"Giá trị nằm trong 1..n?\"}\n    Q2 -- \"Có\" --> IN[\"Đánh dấu ngay trên mảng (O(1) bộ nhớ)\"]\n    Q2 -- \"Không\" --> Q3{\"Các phần tử 'tương đương'<br/>cần gom nhóm?\"}\n    Q3 -- \"Có\" --> K[\"Chuẩn hóa thành khóa chung\"]\n    Q3 -- \"Không\" --> O[\"Xem các chương khác:<br/>hai con trỏ, sắp xếp, ...\"]\n```\n\n## Các bài trong chương\n\n| # | Bài | Độ khó | Kỹ thuật |\n|---:|---|---|---|\n| 1 | [Two Sum](#p0001) | Dễ | One pass with a hash map from value to index |\n\n---\n\n## <a id=\"p0001\"><\/a>1. Two Sum\n\n**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/two-sum/) · [Lời giải 4 ngôn ngữ](https://github.com/khoachung89/leetcode-solutions/blob/main/easy/0001-two-sum/)\n\n### Bài toán hỏi gì\n\nCho một mảng số nguyên và một giá trị đích, tìm **chỉ số** của hai phần tử có tổng bằng giá trị đích. Đề đảm bảo có đúng một cặp như vậy.\n\n### Cách nghĩ\n\n- **Ngây thơ:** thử mọi cặp `(i, j)`, hai vòng lặp lồng nhau, mất O(n²). Đúng nhưng chậm khi n lớn.\n- **Đặt câu hỏi đúng:** khi đứng ở phần tử `x`, ta không cần \"mọi cặp\", ta chỉ cần biết: *giá trị `target - x` đã xuất hiện trước đó chưa, và ở đâu?*\n- Câu hỏi \"đã gặp giá trị này chưa?\" là dấu hiệu kinh điển của **bảng băm**: tra cứu trung bình O(1).\n- Vậy chỉ cần đi một lượt, vừa đi vừa ghi nhớ các giá trị đã gặp.\n\n### Kiến thức cần có trước\n\n- Mảng và chỉ số.\n- Bảng băm (`dict` trong Python, `Map` trong JS/TS, `Dictionary` trong C#): thêm và tra cứu trung bình O(1).\n\n### Ý tưởng và sơ đồ\n\nVới `nums = [2, 7, 11, 15]`, `target = 9`:\n\n```mermaid\nflowchart LR\n    S[\"Bắt đầu: seen = {}\"] --> A[\"i = 0, x = 2<br/>cần 7: chưa có<br/>lưu 2 → 0\"]\n    A --> B[\"i = 1, x = 7<br/>cần 2: có ở chỉ số 0\"]\n    B --> R([\"Trả về [0, 1]\"])\n```\n\nĐiểm mấu chốt: ta **tra cứu trước, lưu sau**. Nhờ vậy một phần tử không bao giờ ghép với chính nó, nhưng hai phần tử bằng nhau (ví dụ `[3, 3]`, đích 6) vẫn ghép được với nhau.\n\n```mermaid\nflowchart TD\n    X[\"Lấy phần tử x tại chỉ số i\"] --> Q{\"target - x có trong seen?\"}\n    Q -- \"Có, tại j\" --> OK([\"Trả về [j, i]\"])\n    Q -- \"Không\" --> SAVE[\"seen[x] = i\"] --> NEXT[\"Sang phần tử tiếp theo\"] --> X\n```\n\n### Các bước giải\n\n1. Tạo bảng băm rỗng `seen` (giá trị → chỉ số).\n2. Duyệt mảng; với phần tử `x` tại `i`, tra `target - x` trong `seen`.\n3. Nếu có (tại `j`), trả về `[j, i]`.\n4. Nếu không, lưu `seen[x] = i` rồi đi tiếp.\n\n### Độ phức tạp\n\n- **Thời gian:** O(n), mỗi phần tử được xét một lần.\n- **Bộ nhớ:** O(n) cho bảng băm.\n\n### Sau bài này bạn nên biết\n\n- Mẫu **\"phần bù\" (complement)**: thay vì tìm cặp, hãy hỏi \"phần còn thiếu là gì và nó đã xuất hiện chưa\".\n- Đánh đổi bộ nhớ lấy thời gian: thêm O(n) bộ nhớ để giảm từ O(n²) xuống O(n).\n- Nếu mảng **đã sắp xếp**, có thể dùng hai con trỏ với O(1) bộ nhớ (xem chương Hai con trỏ).\n\n### Bài nâng cao gợi ý\n\n- [167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/): cùng bài nhưng mảng đã sắp xếp, giải bằng hai con trỏ.\n- [15. 3Sum](https://leetcode.com/problems/3sum/): tìm bộ ba có tổng bằng 0; cố định một phần tử rồi đưa về bài toán hai số.\n- [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): cùng mẫu \"phần bù\", nhưng áp dụng trên tổng tiền tố.\n", "# <a id=\"ch2\"><\/a>Chương 2. Hai con trỏ\n", "# <a id=\"ch3\"><\/a>Chương 3. Cửa sổ trượt\n", "# <a id=\"ch4\"><\/a>Chương 4. Xử lý chuỗi\n", "# <a id=\"ch5\"><\/a>Chương 5. Toán học và thao tác bit\n", "# <a id=\"ch6\"><\/a>Chương 6. Danh sách liên kết\n", "# <a id=\"ch7\"><\/a>Chương 7. Ngăn xếp và ngăn xếp đơn điệu\n", "# <a id=\"ch8\"><\/a>Chương 8. Tìm kiếm nhị phân\n", "# <a id=\"ch9\"><\/a>Chương 9. Quay lui\n", "# <a id=\"ch10\"><\/a>Chương 10. Quy hoạch động\n", "# <a id=\"ch11\"><\/a>Chương 11. Tham lam\n", "# <a id=\"ch12\"><\/a>Chương 12. Ma trận, khoảng và mô phỏng\n", "# <a id=\"ch13\"><\/a>Chương 13. Cây nhị phân\n"]}</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
+  const data = JSON.parse(document.getElementById("book-data").textContent);
+  const content = document.getElementById("content");
+  const renderer = new marked.Renderer();
+  renderer.code = ({ text, lang }) => lang === "mermaid"
+    ? `<div class="diagram"><button class="zoom" title="Mở sơ đồ ở chế độ phóng to">⤢ Phóng to</button><pre class="mermaid">${text.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre></div>`
+    : `<pre><code>${text.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</code></pre>`;
+  marked.use({ renderer });
+  content.innerHTML = [data.preface, ...data.chapters].map((md) => `<section>${marked.parse(md)}</section>`).join("");
+  await mermaid.run({ querySelector: "pre.mermaid" });
+
+  const viewer = document.getElementById("viewer");
+  const stage = viewer.querySelector(".stage");
+  let pz = null;
+  function openViewer(svg) {
+    stage.innerHTML = "";
+    const copy = svg.cloneNode(true);
+    copy.removeAttribute("style");
+    copy.setAttribute("width", "100%");
+    copy.setAttribute("height", "100%");
+    stage.appendChild(copy);
+    viewer.classList.add("show");
+    pz = svgPanZoom(copy, { zoomEnabled: true, controlIconsEnabled: false, fit: true, center: true, minZoom: 0.2, maxZoom: 40, zoomScaleSensitivity: 0.3 });
+  }
+  function closeViewer() { if (pz) { pz.destroy(); pz = null; } viewer.classList.remove("show"); stage.innerHTML = ""; }
+  content.addEventListener("click", (e) => {
+    const btn = e.target.closest("button.zoom");
+    const box = e.target.closest(".diagram");
+    if (box && (btn || e.detail === 2)) { const svg = box.querySelector("svg"); if (svg) openViewer(svg); }
+  });
+  viewer.querySelector(".bar").addEventListener("click", (e) => {
+    const act = e.target.dataset.act;
+    if (act === "close") closeViewer();
+    else if (pz && act === "in") pz.zoomIn();
+    else if (pz && act === "out") pz.zoomOut();
+    else if (pz && act === "reset") { pz.resetZoom(); pz.fit(); pz.center(); }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeViewer(); });
+
+  const nav = document.getElementById("nav");
+  nav.addEventListener("click", (e) => {
+    const li = e.target.closest("#nav > ul > li");
+    if (li && e.target.parentElement === li) li.classList.toggle("open");
+  });
+  document.getElementById("filter").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    nav.querySelectorAll("#nav > ul > li").forEach((li) => {
+      let any = false;
+      li.querySelectorAll("li").forEach((item) => {
+        const hit = !q || item.textContent.toLowerCase().includes(q);
+        item.style.display = hit ? "" : "none";
+        any = any || (hit && q);
+      });
+      li.classList.toggle("open", Boolean(any));
+    });
+  });
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>

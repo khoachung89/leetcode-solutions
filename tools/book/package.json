@@ -1,0 +1,7 @@
+{
+  "name": "leetcode-book-tools",
+  "private": true,
+  "description": "Checks the Mermaid diagrams in book/ parse correctly",
+  "scripts": { "check": "node check_mermaid.mjs" },
+  "dependencies": { "jsdom": "^26.0.0", "mermaid": "^11.4.0" }
+}
