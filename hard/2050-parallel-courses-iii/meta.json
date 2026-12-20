@@ -1,0 +1,8 @@
+{
+  "id": 2050,
+  "title": "Parallel Courses III",
+  "slug": "parallel-courses-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Graph Theory", "Topological Sort", "Directed Acyclic Graph"],
+  "technique": "Kahn topological order with longest-path DP"
+}

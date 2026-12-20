@@ -1,0 +1,8 @@
+{
+  "id": 2045,
+  "title": "Second Minimum Time to Reach Destination",
+  "slug": "second-minimum-time-to-reach-destination",
+  "difficulty": "Hard",
+  "tags": ["Breadth-First Search", "Graph Theory", "Shortest Path", "Dijkstra's Algorithm", "K Shortest Path"],
+  "technique": "BFS keeping the two smallest distinct edge counts per node"
+}

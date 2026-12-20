@@ -1,0 +1,8 @@
+{
+  "id": 2047,
+  "title": "Number of Valid Words in a Sentence",
+  "slug": "number-of-valid-words-in-a-sentence",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Split into tokens and validate each with one scan"
+}

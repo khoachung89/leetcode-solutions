@@ -1,0 +1,8 @@
+{
+  "id": 2040,
+  "title": "Kth Smallest Product of Two Sorted Arrays",
+  "slug": "kth-smallest-product-of-two-sorted-arrays",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer with per-row counting"
+}

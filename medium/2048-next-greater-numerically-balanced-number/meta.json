@@ -1,0 +1,8 @@
+{
+  "id": 2048,
+  "title": "Next Greater Numerically Balanced Number",
+  "slug": "next-greater-numerically-balanced-number",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "Backtracking", "Counting", "Enumeration"],
+  "technique": "Enumerate candidates upward with a digit count check"
+}
