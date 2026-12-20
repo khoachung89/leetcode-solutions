@@ -1,0 +1,8 @@
+{
+  "id": 909,
+  "title": "Snakes and Ladders",
+  "slug": "snakes-and-ladders",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Matrix"],
+  "technique": "BFS over squares with boustrophedon index mapping"
+}

@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["TopVotedCandidate", "q", "q", "q", "q", "q", "q"],
+     "args": [[[0, 1, 1, 0, 0, 1, 0], [0, 5, 10, 15, 20, 25, 30]], [3], [12], [25], [15], [24], [8]],
+     "output": [null, 0, 1, 1, 0, 0, 1]},
+    {"ops": ["TopVotedCandidate", "q", "q"],
+     "args": [[[4], [7]], [7], [1000000000]],
+     "output": [null, 4, 4]},
+    {"ops": ["TopVotedCandidate", "q", "q", "q", "q"],
+     "args": [[[0, 1, 2], [1, 2, 3]], [1], [2], [3], [100]],
+     "output": [null, 0, 1, 2, 2]},
+    {"ops": ["TopVotedCandidate", "q", "q", "q", "q", "q"],
+     "args": [[[0, 0, 1, 1, 2], [0, 3, 6, 9, 12]], [0], [5], [8], [9], [12]],
+     "output": [null, 0, 0, 0, 1, 1]},
+    {"ops": ["TopVotedCandidate", "q", "q", "q"],
+     "args": [[[3, 3, 3, 1], [0, 1, 2, 3]], [0], [2], [3]],
+     "output": [null, 3, 3, 3]}
+  ]
+}

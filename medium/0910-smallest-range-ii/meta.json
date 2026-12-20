@@ -1,0 +1,8 @@
+{
+  "id": 910,
+  "title": "Smallest Range II",
+  "slug": "smallest-range-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy", "Sorting"],
+  "technique": "Sort, then try every split point between raised and lowered parts"
+}

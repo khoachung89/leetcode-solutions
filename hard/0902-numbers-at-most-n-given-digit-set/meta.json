@@ -1,0 +1,8 @@
+{
+  "id": 902,
+  "title": "Numbers At Most N Given Digit Set",
+  "slug": "numbers-at-most-n-given-digit-set",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "String", "Binary Search", "Dynamic Programming"],
+  "technique": "Count shorter numbers by powers, then walk the digits of n"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 907,
+  "title": "Sum of Subarray Minimums",
+  "slug": "sum-of-subarray-minimums",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Stack", "Monotonic Stack"],
+  "technique": "Monotonic stack: count subarrays where each element is the minimum"
+}

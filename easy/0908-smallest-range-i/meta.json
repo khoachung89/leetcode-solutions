@@ -1,0 +1,8 @@
+{
+  "id": 908,
+  "title": "Smallest Range I",
+  "slug": "smallest-range-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Math: shrink the gap between max and min by 2k"
+}

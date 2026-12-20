@@ -1,0 +1,8 @@
+{
+  "id": 911,
+  "title": "Online Election",
+  "slug": "online-election",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Design"],
+  "technique": "Precompute the leader at each vote time, binary search per query"
+}

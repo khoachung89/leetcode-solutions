@@ -1,0 +1,8 @@
+{
+  "id": 903,
+  "title": "Valid Permutations for DI Sequence",
+  "slug": "valid-permutations-for-di-sequence",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Prefix Sum"],
+  "technique": "DP over the rank of the last element with prefix sums"
+}

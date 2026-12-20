@@ -1,0 +1,8 @@
+{
+  "id": 901,
+  "title": "Online Stock Span",
+  "slug": "online-stock-span",
+  "difficulty": "Medium",
+  "tags": ["Stack", "Design", "Monotonic Stack", "Data Stream"],
+  "technique": "Monotonic decreasing stack of (price, span) pairs"
+}
