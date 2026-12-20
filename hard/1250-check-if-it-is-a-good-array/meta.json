@@ -1,0 +1,8 @@
+{
+  "id": 1250,
+  "title": "Check If It Is a Good Array",
+  "slug": "check-if-it-is-a-good-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Number Theory", "Bézout's Lemma", "Euclidean Algorithm", "Greatest Common Divisor", "Extended Euclidean Algorithm"],
+  "technique": "GCD of all numbers (Bezout's identity)"
+}
