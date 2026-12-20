@@ -154,6 +154,15 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
     `[[value, times], ...]` like a `$sample` op, judged with `{"$uniformOver": [1, ..., 10]}`. A case fails if `rand7`
     is called fewer than `n` times in all (the answer must come from `rand7`), or more than `100 * n + 100` times
     (the call over the limit throws at once, so an endless loop fails fast).
+  - `Master` (whole input, for LeetCode 843): `"types": {"input": "Master"}` with `input` written as
+    `[words, secret, allowedGuesses]`. The function is called with `(words, master)`, where `master` is LeetCode's
+    `Master` (provided in `tools/` in every language; in TypeScript `import { Master } from "../../tools/ts/structures"`
+    for the type; in C# the class `Master` with `Guess`, alias `guess`): `guess(word)` returns how many positions of
+    `word` hold the secret's letter, or `-1` for a word not in `words` (that call still counts). The function returns
+    nothing; the result is LeetCode's verdict, so write `"output": "You guessed the secret word correctly."`. If the
+    secret was never guessed the result is `"Either you took too many guesses, or you did not find the secret word."`,
+    and a call past `allowedGuesses` throws at once, so the case fails fast. An input whose secret is not in `words`,
+    whose words repeat or differ in length, or whose `allowedGuesses` is below 1 fails the case.
   - With `inplace`, a typed argument is read back with its type after the call (a `CycleList` reads back as `[values, pos]`).
 - `judge.mode`: `exact` (default), `float`, `unordered`, `unordered_nested`,
   `inplace` (compare argument `arg` after the call, for void functions),
@@ -235,6 +244,9 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["noAdjacentEqual", s]` | a rearrangement of `s` with no two equal neighbours; when none exists (a character occurs more than `ceil(len(s) / 2)` times) only `""` (767). A plain `"output": ""` for the impossible cases works too |
 | `["respectsOrder", order, s]` | a rearrangement of `s` in which the characters of `order` keep `order`'s relative order; characters not in `order` may stand anywhere (791) |
 | `["uniformInts", lo, hi, excluded]` | a `$sample` histogram whose values are all integers in `lo..hi` not in `excluded`, every such integer equally likely. With at most 100 allowed integers each is its own cell; otherwise `lo..hi` is cut into 16 equal-width buckets weighted by their allowed integers, so a huge range (710 with `n = 10^9`) needs no list of values. Takes `"sigmas"` like the distribution checks |
+| `["fibonacciSplit", num]` | a list of at least 3 integers in `0..2^31 - 1`, each the sum of the two before it, whose decimal forms written one after another give `num` (so no piece has a leading zero, except `"0"`); `[]` only when no such split exists (the validator searches for one) (842) |
+| `["maxAdvantage", nums1, nums2]` | a permutation of `nums1` that beats `nums2` at as many indexes as any permutation can (`got[i] > nums2[i]`); the optimum is computed greedily from sorted copies (870) |
+| `["treeOrders", preorder, postorder]` | with a `TreeNode` return (read back in level order): a binary tree whose preorder and postorder traversals are exactly the two lists, for problems where several trees fit (889) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

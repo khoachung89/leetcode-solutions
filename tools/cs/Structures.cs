@@ -208,3 +208,43 @@ public class Employee
         this.subordinates = subordinates ?? new List<int>();
     }
 }
+
+// LeetCode 843's Master: Guess(word) (guess also works) returns how many positions of word hold the
+// same letter as the secret, or -1 for a word that is not in the list (that call still counts).
+// The harness builds it from the input [words, secret, allowedGuesses]; a call past allowedGuesses throws at once.
+public class Master
+{
+    public const string Found = "You guessed the secret word correctly.";
+    public const string NotFound = "Either you took too many guesses, or you did not find the secret word.";
+    private readonly HashSet<string> words;
+    private readonly string secret;
+    public readonly int Allowed;
+    public int Calls;
+    public bool IsFound;
+
+    public Master(IList<string> words, string secret, int allowedGuesses)
+    {
+        if (words.Distinct().Count() != words.Count) throw new Exception("Master: words must be distinct");
+        if (!words.Contains(secret)) throw new Exception("Master: secret must be one of the words");
+        if (words.Any(w => w.Length != secret.Length)) throw new Exception("Master: every word must have the secret's length");
+        if (allowedGuesses < 1) throw new Exception("Master: allowedGuesses must be a positive integer");
+        this.words = new HashSet<string>(words);
+        this.secret = secret;
+        Allowed = allowedGuesses;
+    }
+
+    public int Guess(string word)
+    {
+        if (++Calls > Allowed) throw new Exception($"master.guess called more than {Allowed} times (allowedGuesses)");
+        if (word == null || !words.Contains(word)) return -1;
+        if (word == secret) IsFound = true;
+        int m = 0;
+        for (int i = 0; i < word.Length; i++) if (word[i] == secret[i]) m++;
+        return m;
+    }
+
+    public int guess(string word) => Guess(word);
+
+    // LeetCode's judge message: found when the secret was guessed within allowedGuesses.
+    public string Verdict() => IsFound ? Found : NotFound;
+}

@@ -1,0 +1,8 @@
+{
+  "id": 843,
+  "title": "Guess the Word",
+  "slug": "guess-the-word",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "String", "Minimax", "Interactive", "Game Theory"],
+  "technique": "Minimax guess, then keep only words consistent with the reply"
+}

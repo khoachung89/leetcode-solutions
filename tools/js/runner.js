@@ -269,6 +269,12 @@ function runCase(mod, spec, tc) {
     argTypes = [null];
   } else if (types.input === "Rand7") {
     return runRand7(mod, spec, tc);
+  } else if (types.input === "Master") {
+    const [words, secret, allowed] = JSON.parse(JSON.stringify(tc.input));
+    const master = new S.Master(words.slice(), secret, allowed);
+    if (typeof fn !== "function") throw new Error("function not exported: " + spec.function);
+    fn(words, master); // findSecretWord returns nothing: the result is LeetCode's verdict
+    return { ret: master.verdict(), args: [words, null] };
   } else {
     args = buildArgs(JSON.parse(JSON.stringify(tc.input)), argTypes, ctx, null);
   }

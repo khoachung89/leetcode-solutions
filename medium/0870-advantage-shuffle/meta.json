@@ -1,0 +1,8 @@
+{
+  "id": 870,
+  "title": "Advantage Shuffle",
+  "slug": "advantage-shuffle",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Greedy", "Sorting"],
+  "technique": "Greedy: strongest beats strongest it can, else sacrifice the weakest"
+}

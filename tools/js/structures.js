@@ -525,7 +525,46 @@ function rand7CallLimit(n) {
   return 100 * n + 100;
 }
 
+const MASTER_FOUND = "You guessed the secret word correctly.";
+const MASTER_NOT_FOUND = "Either you took too many guesses, or you did not find the secret word.";
+
+// LeetCode 843's Master: guess(word) returns how many positions of word hold the same letter as the
+// secret, or -1 for a word that is not in the list (that call still counts). The harness builds it
+// from the input [words, secret, allowedGuesses]; a call past allowedGuesses throws at once.
+class Master {
+  constructor(words, secret, allowedGuesses) {
+    if (!Array.isArray(words) || !words.every((w) => typeof w === "string"))
+      throw new Error("Master: words must be a list of strings");
+    if (new Set(words).size !== words.length) throw new Error("Master: words must be distinct");
+    if (!words.includes(secret)) throw new Error("Master: secret must be one of the words");
+    if (words.some((w) => w.length !== secret.length))
+      throw new Error("Master: every word must have the secret's length");
+    if (!(Number.isInteger(allowedGuesses) && allowedGuesses >= 1))
+      throw new Error("Master: allowedGuesses must be a positive integer");
+    this._words = new Set(words);
+    this._secret = secret;
+    this.allowed = allowedGuesses;
+    this.calls = 0;
+    this.found = false;
+  }
+  guess(word) {
+    // stop at once instead of letting a long search run
+    if (++this.calls > this.allowed)
+      throw new Error("master.guess called more than " + this.allowed + " times (allowedGuesses)");
+    if (!this._words.has(word)) return -1;
+    if (word === this._secret) this.found = true;
+    let m = 0;
+    for (let i = 0; i < word.length; i++) if (word[i] === this._secret[i]) m++;
+    return m;
+  }
+  // LeetCode's judge message: found when the secret was guessed within allowedGuesses.
+  verdict() {
+    return this.found ? MASTER_FOUND : MASTER_NOT_FOUND;
+  }
+}
+
 module.exports = {
+  Master,
   Employee,
   buildEmployees,
   looksLikeEmployee,
