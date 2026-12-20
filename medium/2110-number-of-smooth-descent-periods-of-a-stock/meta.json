@@ -1,0 +1,8 @@
+{
+  "id": 2110,
+  "title": "Number of Smooth Descent Periods of a Stock",
+  "slug": "number-of-smooth-descent-periods-of-a-stock",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Two Pointers", "Dynamic Programming", "Sliding Window"],
+  "technique": "Count runs ending at each day"
+}

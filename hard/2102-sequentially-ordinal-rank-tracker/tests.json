@@ -1,0 +1,23 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["SORTracker", "add", "add", "get", "add", "get", "add", "get", "add", "get", "add", "get", "get"],
+     "args": [[], ["bradford", 2], ["branford", 3], [], ["alps", 2], [], ["orland", 2], [], ["orlando", 3], [], ["alpine", 2], [], []],
+     "output": [null, null, null, "branford", null, "alps", null, "bradford", null, "bradford", null, "bradford", "orland"]},
+    {"ops": ["SORTracker", "add", "get"],
+     "args": [[], ["solo", 1], []],
+     "output": [null, null, "solo"]},
+    {"ops": ["SORTracker", "add", "add", "add", "get", "get", "get"],
+     "args": [[], ["c", 5], ["b", 5], ["a", 5], [], [], []],
+     "output": [null, null, null, null, "a", "b", "c"]},
+    {"ops": ["SORTracker", "add", "add", "add", "get", "get", "get"],
+     "args": [[], ["low", 1], ["mid", 50], ["top", 100000000], [], [], []],
+     "output": [null, null, null, null, "top", "mid", "low"]},
+    {"ops": ["SORTracker", "add", "get", "add", "get", "add", "get", "add", "get"],
+     "args": [[], ["d", 1], [], ["c", 2], [], ["b", 3], [], ["a", 4], []],
+     "output": [null, null, "d", null, "d", null, "d", null, "d"]},
+    {"ops": ["SORTracker", "add", "add", "get", "add", "add", "get", "get", "get"],
+     "args": [[], ["ab", 7], ["a", 7], [], ["b", 9], ["aa", 7], [], [], []],
+     "output": [null, null, null, "a", null, null, "a", "aa", "ab"]}
+  ]
+}

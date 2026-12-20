@@ -1,0 +1,8 @@
+{
+  "id": 2101,
+  "title": "Detonate the Maximum Bombs",
+  "slug": "detonate-the-maximum-bombs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Depth-First Search", "Breadth-First Search", "Graph Theory", "Geometry"],
+  "technique": "Directed reach graph, DFS from every bomb"
+}

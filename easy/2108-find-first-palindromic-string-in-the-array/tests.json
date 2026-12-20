@@ -1,0 +1,12 @@
+{
+  "function": "firstPalindrome",
+  "cases": [
+    {"input": [["abc", "car", "ada", "racecar", "cool"]], "output": "ada"},
+    {"input": [["notapalindrome", "racecar"]], "output": "racecar"},
+    {"input": [["def", "ghi"]], "output": ""},
+    {"input": [["z"]], "output": "z"},
+    {"input": [["ab", "abba", "a"]], "output": "abba"},
+    {"input": [["abca", "abcba"]], "output": "abcba"},
+    {"input": [["xy", "yx"]], "output": ""}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2108,
+  "title": "Find First Palindromic String in the Array",
+  "slug": "find-first-palindromic-string-in-the-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers", "String"],
+  "technique": "Two-pointer palindrome check"
+}

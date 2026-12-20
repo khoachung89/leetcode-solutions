@@ -1,0 +1,8 @@
+{
+  "id": 2102,
+  "title": "Sequentially Ordinal Rank Tracker",
+  "slug": "sequentially-ordinal-rank-tracker",
+  "difficulty": "Hard",
+  "tags": ["Design", "Heap (Priority Queue)", "Data Stream", "Ordered Set"],
+  "technique": "Two heaps split at the query rank"
+}
