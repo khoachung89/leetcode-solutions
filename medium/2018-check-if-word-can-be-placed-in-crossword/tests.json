@@ -1,0 +1,15 @@
+{
+  "function": "placeWordInCrossword",
+  "cases": [
+    {"input": [[["#", " ", "#"], [" ", " ", "#"], ["#", "c", " "]], "abc"], "output": true},
+    {"input": [[[" ", "#", "a"], [" ", "#", "c"], [" ", "#", "a"]], "ac"], "output": false},
+    {"input": [[["#", " ", "#"], [" ", " ", "#"], ["#", " ", "c"]], "ca"], "output": true},
+    {"input": [[[" "]], "a"], "output": true},
+    {"input": [[["#"]], "a"], "output": false},
+    {"input": [[["b"]], "a"], "output": false},
+    {"input": [[[" ", " ", " ", " "]], "abc"], "output": false},
+    {"input": [[[" ", " ", "#", " "]], "ab"], "output": true},
+    {"input": [[["a", " ", "c"]], "cba"], "output": true},
+    {"input": [[["a", " ", "d"]], "abc"], "output": false}
+  ]
+}

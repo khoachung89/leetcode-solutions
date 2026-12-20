@@ -1,0 +1,8 @@
+{
+  "id": 2022,
+  "title": "Convert 1D Array Into 2D Array",
+  "slug": "convert-1d-array-into-2d-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Size check, then slice row by row (index r * n + c)"
+}

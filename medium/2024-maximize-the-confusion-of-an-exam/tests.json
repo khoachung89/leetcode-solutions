@@ -1,0 +1,13 @@
+{
+  "function": "maxConsecutiveAnswers",
+  "cases": [
+    {"input": ["TTFF", 2], "output": 4},
+    {"input": ["TFFT", 1], "output": 3},
+    {"input": ["TTFTTFTT", 1], "output": 5},
+    {"input": ["T", 1], "output": 1},
+    {"input": ["TTTT", 1], "output": 4},
+    {"input": ["TFTFTF", 6], "output": 6},
+    {"input": ["FTFTFTFFTT", 2], "output": 6},
+    {"input": ["TFFTTFTTFFF", 1], "output": 5}
+  ]
+}

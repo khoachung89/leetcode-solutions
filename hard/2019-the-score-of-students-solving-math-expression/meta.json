@@ -1,0 +1,8 @@
+{
+  "id": 2019,
+  "title": "The Score of Students Solving Math Expression",
+  "slug": "the-score-of-students-solving-math-expression",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "String", "Dynamic Programming", "Stack", "Memoization"],
+  "technique": "Interval DP over value sets, capped above 1000"
+}
