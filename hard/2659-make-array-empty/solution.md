@@ -8,7 +8,7 @@ Distinct integers sit in a queue. In one step, if the front is the smallest rema
 
 ## Idea
 
-Elements leave in increasing order of value. Think of a pointer sweeping the circular array: it travels from the position of the current minimum to the position of the next one. If the next minimum lies to the right of the previous one (in original positions), the sweep reaches it without completing a lap. If it lies to the left, the sweep must wrap, which costs one step for every element still present. After removing `i` elements in sorted order, `n - i` remain, so each wrap at step `i` adds `n - i` rotations. Every element is also removed once, contributing `n` steps. Removed elements never cost anything because the sweep only counts elements still in the queue, and a wrap happens exactly when the positions decrease.
+Elements leave in increasing order of value. Picture a pointer sweeping the original positions in a circle: every step, whether it rotates or removes, is the pointer passing one element that is still present, and during one lap it passes each remaining element exactly once. The first lap passes all `n` elements. The pointer must start a new lap exactly when the next smallest value sits at an earlier position than the previous one. If that happens when `i` elements are already gone (sorted order, 0-indexed `i`), the new lap passes the `n - i` elements still present. So the answer is `n` plus `n - i` for every such wrap.
 
 ## Steps
 
