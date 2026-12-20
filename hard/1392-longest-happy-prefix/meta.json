@@ -1,0 +1,8 @@
+{
+  "id": 1392,
+  "title": "Longest Happy Prefix",
+  "slug": "longest-happy-prefix",
+  "difficulty": "Hard",
+  "tags": ["String", "Rolling Hash", "String Matching", "Hash Function", "Z Algorithm", "Knuth–Morris–Pratt Algorithm"],
+  "technique": "KMP prefix function"
+}

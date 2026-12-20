@@ -1,0 +1,8 @@
+{
+  "id": 1390,
+  "title": "Four Divisors",
+  "slug": "four-divisors",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Prime Factorization", "Sieve Theory"],
+  "technique": "Divisor enumeration up to the square root"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "longestPrefix",
+  "cases": [
+    {"input": ["level"], "output": "l"},
+    {"input": ["ababab"], "output": "abab"},
+    {"input": ["a"], "output": ""},
+    {"input": ["aaaa"], "output": "aaa"},
+    {"input": ["abcd"], "output": ""},
+    {"input": ["aabaaab"], "output": "aab"},
+    {"input": ["abacabab"], "output": "ab"},
+    {"input": ["ab"], "output": ""}
+  ]
+}

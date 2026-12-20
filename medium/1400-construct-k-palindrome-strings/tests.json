@@ -1,0 +1,15 @@
+{
+  "function": "canConstruct",
+  "cases": [
+    {"input": ["annabelle", 2], "output": true},
+    {"input": ["leetcode", 3], "output": false},
+    {"input": ["true", 4], "output": true},
+    {"input": ["a", 1], "output": true},
+    {"input": ["a", 2], "output": false},
+    {"input": ["abc", 2], "output": false},
+    {"input": ["aabbcc", 1], "output": true},
+    {"input": ["aabbcc", 6], "output": true},
+    {"input": ["abcdefghijklmnopqrstuvwxyz", 26], "output": true},
+    {"input": ["abcdefghijklmnopqrstuvwxyz", 25], "output": false}
+  ]
+}

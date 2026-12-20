@@ -1,0 +1,8 @@
+{
+  "id": 1395,
+  "title": "Count Number of Teams",
+  "slug": "count-number-of-teams",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Binary Indexed Tree", "Segment Tree"],
+  "technique": "Fix the middle element and count both sides"
+}

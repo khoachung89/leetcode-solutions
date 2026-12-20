@@ -1,0 +1,8 @@
+{
+  "id": 1400,
+  "title": "Construct K Palindrome Strings",
+  "slug": "construct-k-palindrome-strings",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Greedy", "Counting"],
+  "technique": "Count letters with odd frequency"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1396,
+  "title": "Design Underground System",
+  "slug": "design-underground-system",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Design"],
+  "technique": "Two hash maps: open trips and running totals per route"
+}
