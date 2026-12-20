@@ -1,0 +1,8 @@
+{
+  "id": 2671,
+  "title": "Frequency Tracker",
+  "slug": "frequency-tracker",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Design"],
+  "technique": "Two hash maps: value counts and counts of counts"
+}

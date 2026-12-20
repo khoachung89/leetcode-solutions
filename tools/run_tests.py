@@ -277,6 +277,16 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    and 0 elsewhere, every [above, below] pair in strictly higher / lower
                                    rows and every [left, right] pair in strictly lower / higher columns;
                                    [] exactly when the row or the column conditions hold a cycle (2392)
+      ["distinctRows", nums]       rows of integers, none repeating a value, that together hold exactly
+                                   the multiset nums, in the fewest rows: the top count of a value (2610)
+      ["modifiedEdges", n, edges, source, destination, target]  every edge once (any order, either
+                                   direction), positive weights unchanged, each -1 now in 1..2 * 10^9,
+                                   the source -> destination distance exactly target; [] exactly when
+                                   impossible (decided by two Dijkstras: -1 edges at 1 must not exceed
+                                   target, the graph without them must not fall below it) (2699)
+      ["goodSubset", grid]         a non-empty strictly increasing list of row indexes whose column sums
+                                   are each at most floor(size / 2); [] exactly when none exists (for at
+                                   most 5 columns: no all-zero row and no two rows with AND 0) (2732)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -2087,6 +2097,134 @@ def _v_condition_matrix(got, params, sigmas):
     return None
 
 
+def _v_distinct_rows(got, params, sigmas):
+    """[nums]: a list of rows of integers, each row free of repeated values, that together use exactly
+    the multiset nums, in as few rows as possible: the highest count of any value (2610)."""
+    (nums,) = params
+    from collections import Counter
+    if not (isinstance(got, list) and all(_int_list(r) is None for r in got)):
+        return f"got {_short(got)}, want a list of rows of integers"
+    for i, row in enumerate(got):
+        if len(set(row)) != len(row):
+            dup = next(x for x in row if row.count(x) > 1)
+            return f"got {_short(got)}: row {i} holds {dup} more than once"
+    used = Counter(x for row in got for x in row)
+    want = Counter(nums)
+    if used != want:
+        missing = want - used
+        extra = used - want
+        parts = []
+        if missing:
+            parts.append("missing " + ", ".join(f"{v} x{m}" for v, m in sorted(missing.items())))
+        if extra:
+            parts.append("extra " + ", ".join(f"{v} x{m}" for v, m in sorted(extra.items())))
+        return f"got {_short(got)}: the rows do not hold exactly nums ({'; '.join(parts)})"
+    best = max(want.values()) if want else 0
+    if len(got) != best:
+        return f"got {_short(got)}: {len(got)} rows, but {best} (the highest count of a value) is the minimum"
+    return None
+
+
+def _shortest_dist(n, weighted, source, destination):
+    """Dijkstra on an undirected graph given as [(a, b, w)]; the distance source -> destination,
+    or None when destination cannot be reached."""
+    import heapq
+    adj = [[] for _ in range(n)]
+    for a, b, w in weighted:
+        adj[a].append((b, w))
+        adj[b].append((a, w))
+    dist = [None] * n
+    dist[source] = 0
+    heap = [(0, source)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist[u]:
+            continue
+        if u == destination:
+            return d
+        for v, w in adj[u]:
+            nd = d + w
+            if dist[v] is None or nd < dist[v]:
+                dist[v] = nd
+                heapq.heappush(heap, (nd, v))
+    return None
+
+
+def _v_modified_edges(got, params, sigmas):
+    """[n, edges, source, destination, target]: every edge of edges exactly once (in any order, each
+    as [a, b, w] or [b, a, w]), a positive weight unchanged, a weight -1 replaced by an integer in
+    1..2 * 10^9, such that the shortest distance from source to destination is exactly target; []
+    exactly when that is impossible, which the validator decides itself: it is possible if and only if
+    the distance without the -1 edges is not below target (or there is no path) and the distance with
+    every -1 edge set to 1 is not above target (2699)."""
+    n, edges, source, destination, target = params
+    cap = 2 * 10 ** 9
+    fixed = [(a, b, w) for a, b, w in edges if w != -1]
+    low = _shortest_dist(n, [(a, b, 1 if w == -1 else w) for a, b, w in edges], source, destination)
+    high = _shortest_dist(n, fixed, source, destination)
+    if low is None or low > target or (high is not None and high < target):
+        why = (f"even with every -1 edge at 1 the distance is {low}" if low is None or low > target
+               else f"the fixed edges alone already give distance {high}")
+        return None if got == [] else f"got {_short(got)}, want []: no assignment reaches {target} ({why})"
+    if got == []:
+        return (f"got [], but an assignment exists (distance {low} with every -1 edge at 1, "
+                f"{'no path' if high is None else high} without them; target {target})")
+    if not (isinstance(got, list) and all(_int_list(e) is None and len(e) == 3 for e in got)):
+        return f"got {_short(got)}, want a list of edges [a, b, w]"
+    original = {frozenset((a, b)): w for a, b, w in edges}
+    seen = set()
+    for e in got:
+        a, b, w = e
+        key = frozenset((a, b))
+        if key not in original:
+            return f"got {_short(got)}: edge {e} is not an edge of the graph"
+        if key in seen:
+            return f"got {_short(got)}: the edge between {a} and {b} appears twice"
+        seen.add(key)
+        w0 = original[key]
+        if w0 != -1 and w != w0:
+            return f"got {_short(got)}: edge {e} had weight {w0}, which must not change"
+        if w0 == -1 and not 1 <= w <= cap:
+            return f"got {_short(got)}: edge {e} had weight -1, want a new weight in 1..{cap}"
+    if len(seen) != len(original):
+        a, b = next(tuple(k) for k in original if k not in seen)
+        return f"got {_short(got)}: the edge between {a} and {b} is missing"
+    d = _shortest_dist(n, [tuple(e) for e in got], source, destination)
+    if d != target:
+        return f"got {_short(got)}: the shortest distance from {source} to {destination} is {d}, want {target}"
+    return None
+
+
+def _v_good_subset(got, params, sigmas):
+    """[grid]: a non-empty strictly increasing list of row indexes of the 0/1 grid whose column sums
+    are each at most floor(size / 2); [] exactly when no such subset exists, which the validator
+    decides with the fact that (for at most 5 columns) one exists if and only if some row is all
+    zeros or two rows share no 1 (2732)."""
+    (grid,) = params
+    if not grid or len(grid[0]) > 5:
+        raise ValueError("grid must have at least one row and at most 5 columns")
+    masks = {sum(bit << j for j, bit in enumerate(row)) for row in grid}
+    exists = 0 in masks or any(a & b == 0 for a in masks for b in masks if a != b)
+    why = _int_list(got)
+    if why:
+        return why
+    if not exists:
+        return None if got == [] else f"got {_short(got)}, want []: no row is all zeros and every two rows share a 1"
+    if not got:
+        return "got [], but a good subset exists (an all-zero row or two rows sharing no 1)"
+    for i, r in enumerate(got):
+        if not 0 <= r < len(grid):
+            return f"got {_short(got)}: {r} is not a row index (0..{len(grid) - 1})"
+        if i and r <= got[i - 1]:
+            return f"got {_short(got)}: indexes must be strictly increasing, but {r} follows {got[i - 1]}"
+    half = len(got) // 2
+    for j in range(len(grid[0])):
+        s = sum(grid[r][j] for r in got)
+        if s > half:
+            return f"got {_short(got)}: column {j} sums to {s}, more than floor({len(got)} / 2) = {half}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -2135,6 +2273,9 @@ VALIDATORS = {  # name -> (function, number of params)
     "maxEvenSplit": (_v_max_even_split, 1),
     "archeryPlan": (_v_archery_plan, 2),
     "conditionMatrix": (_v_condition_matrix, 3),
+    "distinctRows": (_v_distinct_rows, 1),
+    "modifiedEdges": (_v_modified_edges, 5),
+    "goodSubset": (_v_good_subset, 1),
 }
 
 

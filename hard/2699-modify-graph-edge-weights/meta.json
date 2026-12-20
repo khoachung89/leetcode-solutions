@@ -1,0 +1,8 @@
+{
+  "id": 2699,
+  "title": "Modify Graph Edge Weights",
+  "slug": "modify-graph-edge-weights",
+  "difficulty": "Hard",
+  "tags": ["Graph Theory", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Two Dijkstra passes, raising free edges on the fly"
+}

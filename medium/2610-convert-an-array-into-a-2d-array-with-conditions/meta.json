@@ -1,0 +1,8 @@
+{
+  "id": 2610,
+  "title": "Convert an Array Into a 2D Array With Conditions",
+  "slug": "convert-an-array-into-a-2d-array-with-conditions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Counting: the k-th copy of a value goes to row k"
+}

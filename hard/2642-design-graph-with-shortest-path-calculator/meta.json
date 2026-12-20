@@ -1,0 +1,8 @@
+{
+  "id": 2642,
+  "title": "Design Graph With Shortest Path Calculator",
+  "slug": "design-graph-with-shortest-path-calculator",
+  "difficulty": "Hard",
+  "tags": ["Graph Theory", "Design", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Adjacency list with Dijkstra per query"
+}

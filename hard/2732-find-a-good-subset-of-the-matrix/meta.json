@@ -1,0 +1,8 @@
+{
+  "id": 2732,
+  "title": "Find a Good Subset of the Matrix",
+  "slug": "find-a-good-subset-of-the-matrix",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Bit Manipulation", "Matrix"],
+  "technique": "Row bitmasks: an all-zero row or two disjoint masks"
+}

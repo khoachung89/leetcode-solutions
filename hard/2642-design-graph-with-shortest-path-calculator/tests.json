@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["Graph", "shortestPath", "shortestPath", "addEdge", "shortestPath"],
+     "args": [[4, [[0, 2, 5], [0, 1, 2], [1, 2, 1], [3, 0, 3]]], [3, 2], [0, 3], [[1, 3, 4]], [0, 3]],
+     "output": [null, 6, -1, null, 6]},
+    {"ops": ["Graph", "shortestPath", "shortestPath"],
+     "args": [[1, []], [0, 0], [0, 0]],
+     "output": [null, 0, 0]},
+    {"ops": ["Graph", "shortestPath", "shortestPath", "addEdge", "shortestPath", "shortestPath"],
+     "args": [[3, [[0, 1, 1000000]]], [0, 1], [1, 0], [[1, 0, 7]], [1, 0], [0, 2]],
+     "output": [null, 1000000, -1, null, 7, -1]},
+    {"ops": ["Graph", "shortestPath", "addEdge", "shortestPath", "addEdge", "shortestPath", "shortestPath"],
+     "args": [[5, [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 4, 4]]], [0, 4], [[0, 2, 5]], [0, 4], [[2, 4, 1]], [0, 4], [4, 0]],
+     "output": [null, 16, null, 13, null, 6, -1]},
+    {"ops": ["Graph", "shortestPath", "addEdge", "shortestPath", "shortestPath"],
+     "args": [[3, [[0, 1, 5], [1, 2, 5], [0, 2, 20]]], [0, 2], [[0, 2, 3]], [0, 2], [2, 2]],
+     "output": [null, 10, null, 3, 0]}
+  ]
+}
