@@ -1,0 +1,8 @@
+{
+  "id": 949,
+  "title": "Largest Time for Given Digits",
+  "slug": "largest-time-for-given-digits",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Backtracking", "Enumeration"],
+  "technique": "Enumerate all digit permutations"
+}

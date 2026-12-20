@@ -1,0 +1,8 @@
+{
+  "id": 946,
+  "title": "Validate Stack Sequences",
+  "slug": "validate-stack-sequences",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Simulation"],
+  "technique": "Stack simulation with greedy pops"
+}

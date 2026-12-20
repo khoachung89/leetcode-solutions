@@ -1,0 +1,8 @@
+{
+  "id": 947,
+  "title": "Most Stones Removed with Same Row or Column",
+  "slug": "most-stones-removed-with-same-row-or-column",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Depth-First Search", "Union-Find", "Graph Theory", "Bipartite Graph"],
+  "technique": "Union-find on rows and columns"
+}

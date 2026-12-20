@@ -1,0 +1,8 @@
+{
+  "id": 951,
+  "title": "Flip Equivalent Binary Trees",
+  "slug": "flip-equivalent-binary-trees",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Recursive pairing of subtrees (iterative stack)"
+}

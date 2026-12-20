@@ -1,0 +1,8 @@
+{
+  "id": 950,
+  "title": "Reveal Cards In Increasing Order",
+  "slug": "reveal-cards-in-increasing-order",
+  "difficulty": "Medium",
+  "tags": ["Array", "Queue", "Sorting", "Simulation"],
+  "technique": "Queue simulation of positions"
+}

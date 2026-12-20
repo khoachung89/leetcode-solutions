@@ -1,0 +1,8 @@
+{
+  "id": 955,
+  "title": "Delete Columns to Make Sorted II",
+  "slug": "delete-columns-to-make-sorted-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Greedy"],
+  "technique": "Greedy columns with settled-pair flags"
+}
