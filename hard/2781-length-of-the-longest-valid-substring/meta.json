@@ -1,0 +1,8 @@
+{
+  "id": 2781,
+  "title": "Length of the Longest Valid Substring",
+  "slug": "length-of-the-longest-valid-substring",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Sliding Window"],
+  "technique": "Sliding window with a hash set of short suffixes"
+}

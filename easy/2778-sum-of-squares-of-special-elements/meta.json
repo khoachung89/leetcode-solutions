@@ -1,0 +1,8 @@
+{
+  "id": 2778,
+  "title": "Sum of Squares of Special Elements",
+  "slug": "sum-of-squares-of-special-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Enumerate the divisors of n"
+}

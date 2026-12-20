@@ -1,0 +1,16 @@
+{
+  "function": "minimumBeautifulSubstrings",
+  "cases": [
+    {"input": ["1011"], "output": 2},
+    {"input": ["111"], "output": 3},
+    {"input": ["0"], "output": -1},
+    {"input": ["1"], "output": 1},
+    {"input": ["101"], "output": 1},
+    {"input": ["10"], "output": -1},
+    {"input": ["11001"], "output": 1},
+    {"input": ["100"], "output": -1},
+    {"input": ["11110100001001"], "output": 1},
+    {"input": ["111101000010001"], "output": -1},
+    {"input": ["111111111111111"], "output": 15}
+  ]
+}

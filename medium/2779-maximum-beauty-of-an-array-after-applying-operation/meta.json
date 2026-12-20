@@ -1,0 +1,8 @@
+{
+  "id": 2779,
+  "title": "Maximum Beauty of an Array After Applying Operation",
+  "slug": "maximum-beauty-of-an-array-after-applying-operation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Sliding Window", "Sorting"],
+  "technique": "Sort and sliding window of width 2k"
+}

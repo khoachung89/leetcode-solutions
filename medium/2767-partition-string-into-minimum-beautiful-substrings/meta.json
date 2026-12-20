@@ -1,0 +1,8 @@
+{
+  "id": 2767,
+  "title": "Partition String Into Minimum Beautiful Substrings",
+  "slug": "partition-string-into-minimum-beautiful-substrings",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Dynamic Programming", "Backtracking"],
+  "technique": "DP over cut positions with a set of powers"
+}

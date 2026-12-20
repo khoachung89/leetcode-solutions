@@ -1,0 +1,13 @@
+from typing import List
+
+
+class Solution:
+    def maximumJumps(self, nums: List[int], target: int) -> int:
+        n = len(nums)
+        dp = [-1] * n  # dp[j] = most jumps that land on j, -1 if unreachable
+        dp[0] = 0
+        for j in range(1, n):
+            for i in range(j):
+                if dp[i] != -1 and abs(nums[j] - nums[i]) <= target:
+                    dp[j] = max(dp[j], dp[i] + 1)
+        return dp[n - 1]
