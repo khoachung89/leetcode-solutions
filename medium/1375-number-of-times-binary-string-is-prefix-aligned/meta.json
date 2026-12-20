@@ -1,0 +1,8 @@
+{
+  "id": 1375,
+  "title": "Number of Times Binary String Is Prefix-Aligned",
+  "slug": "number-of-times-binary-string-is-prefix-aligned",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "Running prefix maximum"
+}

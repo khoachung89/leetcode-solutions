@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["CustomStack", "push", "push", "pop", "push", "push", "push", "increment", "increment", "pop", "pop", "pop", "pop"],
+     "args": [[3], [1], [2], [], [2], [3], [4], [5, 100], [2, 100], [], [], [], []],
+     "output": [null, null, null, 2, null, null, null, null, null, 103, 202, 201, -1]},
+    {"ops": ["CustomStack", "pop", "increment", "push", "pop", "pop"],
+     "args": [[1], [], [3, 5], [7], [], []],
+     "output": [null, -1, null, null, 7, -1]},
+    {"ops": ["CustomStack", "push", "push", "increment", "push", "pop", "pop", "pop"],
+     "args": [[2], [10], [20], [1, 5], [30], [], [], []],
+     "output": [null, null, null, null, null, 20, 15, -1]},
+    {"ops": ["CustomStack", "push", "push", "push", "increment", "pop", "push", "increment", "pop", "pop", "pop"],
+     "args": [[3], [1], [2], [3], [2, 10], [], [4], [3, 1], [], [], []],
+     "output": [null, null, null, null, null, 3, null, null, 5, 13, 12]},
+    {"ops": ["CustomStack", "push", "increment", "increment", "pop", "push", "pop"],
+     "args": [[1], [1000], [1000, 100], [1, 100], [], [5], []],
+     "output": [null, null, null, null, 1200, null, 5]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1386,
+  "title": "Cinema Seat Allocation",
+  "slug": "cinema-seat-allocation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy", "Bit Manipulation"],
+  "technique": "Per-row bitmask of reserved seats"
+}

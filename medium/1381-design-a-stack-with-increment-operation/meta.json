@@ -1,0 +1,8 @@
+{
+  "id": 1381,
+  "title": "Design a Stack With Increment Operation",
+  "slug": "design-a-stack-with-increment-operation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Design"],
+  "technique": "Lazy increments on an array stack"
+}

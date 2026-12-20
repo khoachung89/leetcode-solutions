@@ -1,0 +1,8 @@
+{
+  "id": 1380,
+  "title": "Lucky Numbers in a Matrix",
+  "slug": "lucky-numbers-in-a-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Row minima and column maxima"
+}

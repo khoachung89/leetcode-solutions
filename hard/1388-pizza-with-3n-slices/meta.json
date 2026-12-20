@@ -1,0 +1,8 @@
+{
+  "id": 1388,
+  "title": "Pizza With 3n Slices",
+  "slug": "pizza-with-3n-slices",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Circular DP choosing non-adjacent slices"
+}

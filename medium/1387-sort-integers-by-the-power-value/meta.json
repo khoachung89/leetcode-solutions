@@ -1,0 +1,8 @@
+{
+  "id": 1387,
+  "title": "Sort Integers by The Power Value",
+  "slug": "sort-integers-by-the-power-value",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Memoization", "Sorting"],
+  "technique": "Memoized Collatz steps and custom sort"
+}
