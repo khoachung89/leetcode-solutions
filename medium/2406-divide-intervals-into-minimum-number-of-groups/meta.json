@@ -1,0 +1,8 @@
+{
+  "id": 2406,
+  "title": "Divide Intervals Into Minimum Number of Groups",
+  "slug": "divide-intervals-into-minimum-number-of-groups",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Greedy", "Sorting", "Heap (Priority Queue)", "Prefix Sum"],
+  "technique": "Sorted starts and ends, sweep for maximum overlap"
+}

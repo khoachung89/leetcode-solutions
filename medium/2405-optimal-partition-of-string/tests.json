@@ -1,0 +1,11 @@
+{
+  "function": "partitionString",
+  "cases": [
+    {"input": ["abacaba"], "output": 4},
+    {"input": ["ssssss"], "output": 6},
+    {"input": ["a"], "output": 1},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": 1},
+    {"input": ["abab"], "output": 2},
+    {"input": ["zyxz"], "output": 2}
+  ]
+}

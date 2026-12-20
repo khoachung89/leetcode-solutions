@@ -1,0 +1,8 @@
+{
+  "id": 2404,
+  "title": "Most Frequent Even Element",
+  "slug": "most-frequent-even-element",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Counting with a hash map, ties to the smallest"
+}

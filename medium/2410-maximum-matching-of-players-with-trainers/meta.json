@@ -1,0 +1,8 @@
+{
+  "id": 2410,
+  "title": "Maximum Matching of Players With Trainers",
+  "slug": "maximum-matching-of-players-with-trainers",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Greedy", "Sorting"],
+  "technique": "Sort both, greedy two pointers"
+}
