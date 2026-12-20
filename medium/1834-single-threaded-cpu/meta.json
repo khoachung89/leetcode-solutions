@@ -1,0 +1,8 @@
+{
+  "id": 1834,
+  "title": "Single-Threaded CPU",
+  "slug": "single-threaded-cpu",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Event simulation with a min-heap"
+}

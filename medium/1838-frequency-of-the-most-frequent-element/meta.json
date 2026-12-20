@@ -1,0 +1,8 @@
+{
+  "id": 1838,
+  "title": "Frequency of the Most Frequent Element",
+  "slug": "frequency-of-the-most-frequent-element",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy", "Sliding Window", "Sorting", "Prefix Sum"],
+  "technique": "Sort and sliding window on raise cost"
+}

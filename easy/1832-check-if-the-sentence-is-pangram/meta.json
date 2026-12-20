@@ -1,0 +1,8 @@
+{
+  "id": 1832,
+  "title": "Check if the Sentence Is Pangram",
+  "slug": "check-if-the-sentence-is-pangram",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "26-bit letter mask"
+}

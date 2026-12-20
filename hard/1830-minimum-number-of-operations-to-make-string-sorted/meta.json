@@ -1,0 +1,8 @@
+{
+  "id": 1830,
+  "title": "Minimum Number of Operations to Make String Sorted",
+  "slug": "minimum-number-of-operations-to-make-string-sorted",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Math", "String", "Combinatorics", "Counting", "Fermat's Little Theorem"],
+  "technique": "Permutation rank with multiset counting"
+}

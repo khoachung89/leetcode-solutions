@@ -1,0 +1,11 @@
+{
+  "function": "checkIfPangram",
+  "cases": [
+    {"input": ["thequickbrownfoxjumpsoverthelazydog"], "output": true},
+    {"input": ["leetcode"], "output": false},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": true},
+    {"input": ["abcdefghijklmnopqrstuvwxy"], "output": false},
+    {"input": ["a"], "output": false},
+    {"input": ["zyxwvutsrqponmlkjihgfedcbaaaa"], "output": true}
+  ]
+}

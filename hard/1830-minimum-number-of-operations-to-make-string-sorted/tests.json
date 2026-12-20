@@ -1,0 +1,15 @@
+{
+  "function": "makeStringSorted",
+  "cases": [
+    {"input": ["cba"], "output": 5},
+    {"input": ["aabaa"], "output": 2},
+    {"input": ["a"], "output": 0},
+    {"input": ["abc"], "output": 0},
+    {"input": ["zz"], "output": 0},
+    {"input": ["dcba"], "output": 23},
+    {"input": ["leetcode"], "output": 4660},
+    {"input": ["bbaaccba"], "output": 311},
+    {"input": ["zyxwvutsrqponmlkjihgfedcba"], "output": 459042010},
+    {"input": ["leetcodeisfunbutmodulararithmeticneedscareleetcodeisfunbutmodulararithmeticneedscareleetcodeisfunbutmodulararithmeticneedscare"], "output": 80621329}
+  ]
+}
