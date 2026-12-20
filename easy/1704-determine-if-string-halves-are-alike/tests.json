@@ -1,0 +1,13 @@
+{
+  "function": "halvesAreAlike",
+  "cases": [
+    {"input": ["book"], "output": true},
+    {"input": ["textbook"], "output": false},
+    {"input": ["ab"], "output": false},
+    {"input": ["bc"], "output": true},
+    {"input": ["AbCa"], "output": true},
+    {"input": ["aEiOuU"], "output": true},
+    {"input": ["UoXyEa"], "output": true},
+    {"input": ["MerryChristmas"], "output": false}
+  ]
+}

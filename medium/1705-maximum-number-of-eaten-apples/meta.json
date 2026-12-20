@@ -1,0 +1,8 @@
+{
+  "id": 1705,
+  "title": "Maximum Number of Eaten Apples",
+  "slug": "maximum-number-of-eaten-apples",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy: min-heap by rot day, eat the apple that rots first"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1703,
+  "title": "Minimum Adjacent Swaps for K Consecutive Ones",
+  "slug": "minimum-adjacent-swaps-for-k-consecutive-ones",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sliding Window", "Prefix Sum"],
+  "technique": "Shift positions by index, then sliding window to the median with prefix sums"
+}

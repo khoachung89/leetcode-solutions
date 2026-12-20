@@ -1,0 +1,8 @@
+{
+  "id": 1707,
+  "title": "Maximum XOR With an Element From Array",
+  "slug": "maximum-xor-with-an-element-from-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Bit Manipulation", "Trie"],
+  "technique": "Offline queries sorted by limit + binary trie, greedy from the top bit"
+}
