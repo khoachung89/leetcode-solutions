@@ -1,0 +1,8 @@
+{
+  "id": 2129,
+  "title": "Capitalize the Title",
+  "slug": "capitalize-the-title",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Split, normalise case per word, join"
+}

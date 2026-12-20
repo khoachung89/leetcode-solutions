@@ -1,0 +1,12 @@
+{
+  "function": "divideString",
+  "cases": [
+    {"input": ["abcdefghi", 3, "x"], "output": ["abc", "def", "ghi"]},
+    {"input": ["abcdefghij", 3, "x"], "output": ["abc", "def", "ghi", "jxx"]},
+    {"input": ["a", 1, "z"], "output": ["a"]},
+    {"input": ["a", 5, "z"], "output": ["azzzz"]},
+    {"input": ["abcd", 100, "q"], "output": ["abcdqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"]},
+    {"input": ["ab", 2, "a"], "output": ["ab"]},
+    {"input": ["hello", 2, "h"], "output": ["he", "ll", "oh"]}
+  ]
+}

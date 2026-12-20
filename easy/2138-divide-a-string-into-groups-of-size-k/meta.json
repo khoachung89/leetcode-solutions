@@ -1,0 +1,8 @@
+{
+  "id": 2138,
+  "title": "Divide a String Into Groups of Size k",
+  "slug": "divide-a-string-into-groups-of-size-k",
+  "difficulty": "Easy",
+  "tags": ["String", "Simulation"],
+  "technique": "Chunk by k, pad the last chunk"
+}
