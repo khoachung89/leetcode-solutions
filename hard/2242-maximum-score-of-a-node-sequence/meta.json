@@ -1,0 +1,8 @@
+{
+  "id": 2242,
+  "title": "Maximum Score of a Node Sequence",
+  "slug": "maximum-score-of-a-node-sequence",
+  "difficulty": "Hard",
+  "tags": ["Array", "Graph Theory", "Sorting", "Enumeration"],
+  "technique": "Enumerate the middle edge; keep the top 3 neighbours of each node"
+}

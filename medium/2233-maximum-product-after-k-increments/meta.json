@@ -1,0 +1,8 @@
+{
+  "id": 2233,
+  "title": "Maximum Product After K Increments",
+  "slug": "maximum-product-after-k-increments",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy: raise the minimum, done in bulk by leveling a sorted prefix"
+}
