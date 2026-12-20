@@ -1,0 +1,8 @@
+{
+  "id": 1125,
+  "title": "Smallest Sufficient Team",
+  "slug": "smallest-sufficient-team",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Bitmask"],
+  "technique": "Bitmask DP over covered skill sets with parent pointers"
+}
