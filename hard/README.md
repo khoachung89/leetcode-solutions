@@ -1,6 +1,6 @@
 # Hard problems
 
-42 solved. Back to the [main index](../README.md).
+57 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -46,3 +46,18 @@
 | 282 | [Expression Add Operators](0282-expression-add-operators/solution.md) | Hard | Math, String, Backtracking | Backtracking that tracks the running value and the last term |
 | 295 | [Find Median from Data Stream](0295-find-median-from-data-stream/solution.md) | Hard | Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream | Two heaps: max-heap for the lower half, min-heap for the upper half |
 | 297 | [Serialize and Deserialize Binary Tree](0297-serialize-and-deserialize-binary-tree/solution.md) | Hard | String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree | Level-order encoding with a null marker, rebuilt with a queue |
+| 301 | [Remove Invalid Parentheses](0301-remove-invalid-parentheses/solution.md) | Hard | String, Backtracking, Breadth-First Search | Count the required removals, then backtrack keep/drop with a set |
+| 312 | [Burst Balloons](0312-burst-balloons/solution.md) | Hard | Array, Dynamic Programming | Interval DP choosing the last balloon burst in each interval |
+| 315 | [Count of Smaller Numbers After Self](0315-count-of-smaller-numbers-after-self/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap | Right-to-left scan with a Fenwick tree over compressed values |
+| 321 | [Create Maximum Number](0321-create-maximum-number/solution.md) | Hard | Array, Two Pointers, Stack, Greedy, Monotonic Stack | Split k, monotonic-stack pick, greedy suffix merge |
+| 327 | [Count of Range Sum](0327-count-of-range-sum/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap | Merge sort on prefix sums, counting across halves |
+| 329 | [Longest Increasing Path in a Matrix](0329-longest-increasing-path-in-a-matrix/solution.md) | Hard | Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix, Directed Acyclic Graph | Topological sort by layers on the cell DAG |
+| 330 | [Patching Array](0330-patching-array/solution.md) | Hard | Array, Greedy | Greedy reach of covered sums [1, miss) |
+| 332 | [Reconstruct Itinerary](0332-reconstruct-itinerary/solution.md) | Hard | Array, String, Depth-First Search, Graph Theory, Sorting, Heap (Priority Queue), Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph | Hierholzer's Eulerian path with sorted adjacency |
+| 335 | [Self Crossing](0335-self-crossing/solution.md) | Hard | Array, Math, Geometry | Check the three local crossing patterns |
+| 336 | [Palindrome Pairs](0336-palindrome-pairs/solution.md) | Hard | Array, Hash Table, String, Trie, Hash Function | Hash map of reversed words, split each word at every cut |
+| 352 | [Data Stream as Disjoint Intervals](0352-data-stream-as-disjoint-intervals/solution.md) | Hard | Hash Table, Binary Search, Union-Find, Design, Data Stream, Ordered Set | Sorted list of disjoint intervals, binary search and merge with neighbours |
+| 354 | [Russian Doll Envelopes](0354-russian-doll-envelopes/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence | Sort by width asc / height desc, then LIS on heights with binary search |
+| 363 | [Max Sum of Rectangle No Larger Than K](0363-max-sum-of-rectangle-no-larger-than-k/solution.md) | Hard | Array, Binary Search, Matrix, Prefix Sum, Ordered Set | Row band compression + sorted prefix sums with binary search |
+| 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](0381-insert-delete-getrandom-o1-duplicates-allowed/solution.md) | Hard | Array, Hash Table, Math, Design, Randomized | Array plus value-to-index-set map, swap with last on delete |
+| 391 | [Perfect Rectangle](0391-perfect-rectangle/solution.md) | Hard | Array, Hash Table, Math, Geometry, Sweep Line | Area sum plus odd-corner set |

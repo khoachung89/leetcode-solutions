@@ -124,9 +124,9 @@ flowchart TD
 - [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
 - [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -211,9 +211,9 @@ Xử lý khi một từ bị thừa: giả sử cần `{foo:1, bar:1}` mà cửa
 - [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
 - [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -305,9 +305,9 @@ flowchart TD
 - [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
 - [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 
 ---
 
@@ -386,12 +386,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](08-tim-kiem-nhi-phan.md#p0033) (Array, Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034) (Array, Binary Search)
 - [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search)
-- [81. Search in Rotated Sorted Array II](08-tim-kiem-nhi-phan.md#p0081) (Array, Binary Search)
 
 ---
 
@@ -479,10 +479,10 @@ flowchart TD
 
 - [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164) (Array, Bucket Sort, Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
-- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 
 ---
 

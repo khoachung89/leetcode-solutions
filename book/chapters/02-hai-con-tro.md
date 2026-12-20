@@ -58,6 +58,9 @@ flowchart TD
 | 189 | [Rotate Array](#p0189) | Trung bình | Three reversals in place |
 | 283 | [Move Zeroes](#p0283) | Dễ | Read/write pointers, swapping non-zeros forward |
 | 287 | [Find the Duplicate Number](#p0287) | Trung bình | Floyd's cycle detection on index -> value links |
+| 344 | [Reverse String](#p0344) | Dễ | Two pointers swapping from both ends |
+| 345 | [Reverse Vowels of a String](#p0345) | Dễ | Two pointers that skip non-vowels and swap vowels |
+| 392 | [Is Subsequence](#p0392) | Dễ | Greedy two pointers |
 
 ---
 
@@ -140,12 +143,12 @@ Khi hai thành cao bằng nhau, dời bên nào cũng an toàn: mọi bể còn 
 
 ### Bài liên quan (cùng tag)
 
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Two Pointers)
 - [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
 - [27. Remove Element](#p0027) (Array, Two Pointers)
-- [31. Next Permutation](#p0031) (Array, Two Pointers)
 
 ---
 
@@ -231,8 +234,8 @@ Chống trùng diễn ra ở hai tầng: **neo** (bỏ neo bằng neo trước) 
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 - [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
 - [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -310,8 +313,8 @@ flowchart LR
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 - [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
 - [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -395,8 +398,8 @@ flowchart TD
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
 - [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
 - [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -721,11 +724,11 @@ Cập nhật cực đại **trước** khi cộng: nếu cột hiện tại là 
 ### Bài liên quan (cùng tag)
 
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
-- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
 
 ---
 
@@ -808,7 +811,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): quickselect, dùng bước phân hoạch để tìm phần tử thứ k trung bình O(n).
-- [324. Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/): tìm trung vị rồi phân hoạch ba nhánh với chỉ số ánh xạ.
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324): tìm trung vị rồi phân hoạch ba nhánh với chỉ số ánh xạ.
 - [905. Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity/): phân hoạch hai nhánh (chẵn/lẻ), bản đơn giản của bài này.
 
 ### Bài liên quan (cùng tag)
@@ -818,7 +821,7 @@ flowchart LR
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Quicksort, Sorting)
 - [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -986,8 +989,8 @@ Khi hai giá trị bằng nhau, lấy bên nào cũng đúng; lời giải lấy
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 - [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -1064,8 +1067,8 @@ Ví dụ với `"No 'x' in Nixon"`: con trỏ trái gặp `N`, phải gặp `n` 
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 - [165. Compare Version Numbers](#p0165) (String, Two Pointers)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+- [345. Reverse Vowels of a String](#p0345) (String, Two Pointers)
 
 ---
 
@@ -1148,8 +1151,8 @@ flowchart TD
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [125. Valid Palindrome](#p0125) (String, Two Pointers)
 - [165. Compare Version Numbers](#p0165) (String, Two Pointers)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+- [345. Reverse Vowels of a String](#p0345) (String, Two Pointers)
 
 ---
 
@@ -1233,8 +1236,8 @@ flowchart TD
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [125. Valid Palindrome](#p0125) (String, Two Pointers)
 - [151. Reverse Words in a String](#p0151) (String, Two Pointers)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+- [345. Reverse Vowels of a String](#p0345) (String, Two Pointers)
 
 ---
 
@@ -1316,11 +1319,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [287. Find the Duplicate Number](#p0287) (Array, Binary Search, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
-- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
-- [18. 4Sum](#p0018) (Array, Two Pointers)
 
 ---
 
@@ -1342,7 +1345,7 @@ Dịch mọi phần tử của mảng sang phải `k` vị trí, phần tử rơ
 
 ### Kiến thức cần có trước
 
-- Đảo ngược một đoạn mảng bằng hai con trỏ, như ở [344. Reverse String](https://leetcode.com/problems/reverse-string/) hay bước cuối của [31. Next Permutation](#p0031).
+- Đảo ngược một đoạn mảng bằng hai con trỏ, như ở [344. Reverse String](#p0344) hay bước cuối của [31. Next Permutation](#p0031).
 - Phép lấy dư để xử lý quay vòng.
 
 ### Ý tưởng và sơ đồ
@@ -1556,7 +1559,238 @@ Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát t�
 
 - [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
-- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+
+---
+
+## <a id="p0344"></a>344. Reverse String
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-string/) · [Lời giải 4 ngôn ngữ](../../easy/0344-reverse-string/)
+
+### Bài toán hỏi gì
+
+Đảo ngược một mảng ký tự **ngay tại chỗ**, chỉ dùng thêm O(1) bộ nhớ. Hàm không trả về gì.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tạo mảng mới chép ngược rồi chép lại, tốn O(n) bộ nhớ, vi phạm yêu cầu.
+- **Câu hỏi mở khóa:** *"Sau khi đảo, mỗi vị trí nhận ký tự từ đâu?"* Vị trí `i` nhận ký tự ở `n - 1 - i`, và ngược lại. Các vị trí kết thành **cặp đối xứng**, nên chỉ cần hoán đổi mỗi cặp một lần.
+- Hai con trỏ, một ở đầu và một ở cuối, cùng tiến vào giữa; mỗi bước hoán đổi rồi dịch cả hai. Khi chúng gặp nhau (hoặc vượt qua nhau) thì xong. Với độ dài lẻ, ký tự giữa đứng yên.
+- Đây là bài nhập môn của **hai con trỏ đi ngược chiều**, một khung xương xuất hiện trong kiểm tra palindrome, đảo từ, đảo đoạn con...
+
+### Kiến thức cần có trước
+
+- Mảng, chỉ số, hoán đổi hai phần tử.
+- Khái niệm "tại chỗ" (in-place) và bộ nhớ O(1).
+
+### Ý tưởng và sơ đồ
+
+Với `["h", "e", "l", "l", "o"]`:
+
+```mermaid
+flowchart LR
+    A["i = 0, j = 4<br/>đổi h và o<br/>o e l l h"] --> B["i = 1, j = 3<br/>đổi e và l<br/>o l l e h"]
+    B --> C["i = 2, j = 2<br/>i không nhỏ hơn j: dừng"]
+    C --> R(["o l l e h"])
+```
+
+Vòng lặp tổng quát:
+
+```mermaid
+flowchart TD
+    S["i = 0, j = n - 1"] --> Q{"i < j ?"}
+    Q -- "Có" --> W["Đổi s[i] và s[j]<br/>i++, j--"] --> Q
+    Q -- "Không" --> D(["Xong"])
+```
+
+### Các bước giải
+
+1. Đặt `i = 0`, `j = n - 1`.
+2. Khi `i < j`: hoán đổi `s[i]` và `s[j]`, tăng `i`, giảm `j`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), khoảng n/2 lần hoán đổi.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **hai con trỏ đối đầu**: điều kiện dừng `i < j` tự xử lý cả độ dài chẵn, lẻ, mảng 0 hay 1 phần tử.
+- "Đảo một đoạn `[l, r]`" là thao tác con dùng lại rất nhiều: xoay mảng ([189. Rotate Array](#p0189)), đảo từ trong câu ([151. Reverse Words in a String](#p0151)), hoán vị kế tiếp ([31. Next Permutation](#p0031)).
+- Trong Python, `s.reverse()` hay `s[::-1]` làm được việc này, nhưng phỏng vấn thường muốn thấy vòng lặp hai con trỏ; và `s = s[::-1]` **không** sửa mảng gốc.
+
+### Bài nâng cao gợi ý
+
+- [345. Reverse Vowels of a String](#p0345): cùng hai con trỏ nhưng chỉ dừng ở nguyên âm.
+- [541. Reverse String II](https://leetcode.com/problems/reverse-string-ii/): đảo từng khối k ký tự, luyện chỉ số biên.
+- [151. Reverse Words in a String](#p0151): đảo cả chuỗi rồi đảo từng từ.
+- [125. Valid Palindrome](#p0125): hai con trỏ đối đầu để kiểm tra palindrome.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [345. Reverse Vowels of a String](#p0345) (String, Two Pointers)
+
+---
+
+## <a id="p0345"></a>345. Reverse Vowels of a String
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-vowels-of-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/0345-reverse-vowels-of-a-string/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi, trả về chuỗi mới trong đó chỉ các **nguyên âm** (a, e, i, o, u, cả hoa lẫn thường) bị đảo thứ tự; mọi ký tự khác giữ nguyên vị trí.
+
+### Cách nghĩ
+
+- **Ngây thơ:** gom các nguyên âm vào một danh sách, đảo danh sách, rồi đi lại chuỗi và lần lượt thay nguyên âm. Hai lượt, thêm O(n) bộ nhớ, vẫn tốt nhưng chưa gọn.
+- **Câu hỏi mở khóa:** *"Đảo thứ tự các nguyên âm nghĩa là gì?"* Nguyên âm thứ k tính từ trái đổi chỗ với nguyên âm thứ k tính từ phải. Đó chính là [344. Reverse String](#p0344), chỉ khác là các vị trí "không liên quan" phải được **bỏ qua**.
+- Vậy dùng hai con trỏ đối đầu: con trỏ nào đang ở phụ âm (hoặc ký tự khác) thì tự tiến tiếp; khi cả hai cùng đứng ở nguyên âm thì hoán đổi rồi cùng tiến.
+- Chuỗi là bất biến trong cả bốn ngôn ngữ, nên chuyển sang mảng ký tự trước rồi ghép lại ở cuối.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ đối đầu: [344. Reverse String](#p0344).
+- Tập hợp (set) để kiểm tra "có phải nguyên âm" trong O(1).
+
+### Ý tưởng và sơ đồ
+
+Mỗi bước chỉ có ba khả năng:
+
+```mermaid
+flowchart TD
+    Q{"i < j ?"} -- "Không" --> D(["Ghép mảng thành chuỗi"])
+    Q -- "Có" --> A{"chars[i] là nguyên âm?"}
+    A -- "Không" --> I["i++"] --> Q
+    A -- "Có" --> B{"chars[j] là nguyên âm?"}
+    B -- "Không" --> J["j--"] --> Q
+    B -- "Có" --> S["Đổi chars[i] và chars[j]<br/>i++, j--"] --> Q
+```
+
+Với `"leetcode"` (nguyên âm ở vị trí 1, 2, 5, 7):
+
+```mermaid
+flowchart LR
+    A["i = 1 (e), j = 7 (e)<br/>đổi: không đổi gì"] --> B["i = 2 (e), j = 6 (d)<br/>j lùi về 5 (o)"]
+    B --> C["đổi e và o<br/>leotcede"]
+    C --> D["i = 3, j = 4: hết nguyên âm<br/>dừng"]
+```
+
+### Các bước giải
+
+1. Chuyển chuỗi thành mảng ký tự, `i = 0`, `j = n - 1`.
+2. Khi `i < j`: nếu `chars[i]` không là nguyên âm thì tăng `i`; ngược lại nếu `chars[j]` không là nguyên âm thì giảm `j`; ngược lại hoán đổi và dịch cả hai.
+3. Ghép mảng thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi con trỏ đi qua mỗi vị trí nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho mảng ký tự (kết quả cũng cần chừng đó).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **hai con trỏ có bộ lọc**: mỗi con trỏ tự bỏ qua phần tử không cần xét, chỉ hành động khi cả hai "hợp lệ".
+- Đừng quên **chữ hoa**: `"aA"` phải thành `"Aa"`.
+- Cẩn thận khi viết vòng `while` lồng trong (bỏ qua liên tục): phải giữ điều kiện `i < j` ở cả vòng trong, nếu không sẽ vượt biên với chuỗi không có nguyên âm.
+
+### Bài nâng cao gợi ý
+
+- [917. Reverse Only Letters](https://leetcode.com/problems/reverse-only-letters/): y hệt, bộ lọc là "chữ cái".
+- [125. Valid Palindrome](#p0125): hai con trỏ có bộ lọc để kiểm tra palindrome.
+- [680. Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/): hai con trỏ, được phép bỏ một ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0392"></a>392. Is Subsequence
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/is-subsequence/) · [Lời giải 4 ngôn ngữ](../../easy/0392-is-subsequence/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi `s` và `t`. Hỏi có thể xóa bớt một số ký tự của `t` (giữ nguyên thứ tự phần còn lại) để thu được đúng `s` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi dãy con của `t` rồi so với `s`: 2^|t| khả năng, không thể.
+- **Quy hoạch động:** đây là trường hợp đặc biệt của dãy con chung dài nhất (LCS): `s` là dãy con của `t` khi LCS bằng `|s|`. Đúng nhưng tốn O(|s|·|t|), quá nặng cho một câu hỏi có/không.
+- **Câu hỏi mở khóa:** *"Khi ký tự cần tìm tiếp theo của `s` xuất hiện trong `t`, có bao giờ nên bỏ qua lần xuất hiện này để chờ lần sau không?"* Không bao giờ. Ghép với lần xuất hiện **sớm nhất** để lại phần đuôi của `t` dài nhất cho các ký tự còn lại của `s`. Mọi cách ghép muộn hơn đều có thể "dời sớm lại" mà không mất gì.
+- Lập luận "chọn sớm nhất không bao giờ tệ hơn" là kiểu chứng minh **tham lam bằng trao đổi**. Nó dẫn thẳng tới lời giải **hai con trỏ**: một con trỏ trên `s`, một trên `t`, đều chỉ đi tới.
+
+### Kiến thức cần có trước
+
+- Khái niệm dãy con (subsequence), khác với chuỗi con liên tiếp (substring).
+- Kỹ thuật hai con trỏ, như ở [26. Remove Duplicates from Sorted Array](#p0026).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abc"`, `t = "ahbgdc"`: con trỏ `i` trên `s` chỉ tiến khi khớp, con trỏ `j` trên `t` luôn tiến.
+
+```mermaid
+flowchart LR
+    A["j=0 'a' = s[0]<br/>i → 1"] --> B["j=1 'h' ≠ 'b'"]
+    B --> C["j=2 'b' = s[1]<br/>i → 2"]
+    C --> D["j=3 'g', j=4 'd'<br/>≠ 'c'"]
+    D --> E["j=5 'c' = s[2]<br/>i → 3"]
+    E --> R(["i = |s| → true"])
+```
+
+Vòng lặp tổng quát:
+
+```mermaid
+flowchart TD
+    S["i = 0"] --> L{"Còn ký tự t[j]<br/>và i < |s|?"}
+    L -- "Có" --> Q{"s[i] == t[j]?"}
+    Q -- "Có" --> I["i += 1"] --> J["j += 1"] --> L
+    Q -- "Không" --> J
+    L -- "Không" --> R(["Trả về i == |s|"])
+```
+
+### Các bước giải
+
+1. Đặt `i = 0` trên `s`.
+2. Duyệt từng ký tự của `t`; nếu `i < |s|` và ký tự đó bằng `s[i]` thì tăng `i`.
+3. Trả về `i == |s|`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|t|), mỗi ký tự của `t` xét một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Tham lam ghép sớm nhất** là đúng cho kiểm tra dãy con; hãy tập chứng minh bằng lập luận trao đổi.
+- Chuỗi rỗng luôn là dãy con của mọi chuỗi (kể cả chuỗi rỗng).
+- **Câu hỏi mở rộng của đề:** nếu có rất nhiều chuỗi `s` cần kiểm tra trên cùng một `t`, hãy tiền xử lý `t`: với mỗi chữ cái lưu danh sách vị trí đã sắp xếp, rồi với mỗi ký tự của `s` **tìm nhị phân** vị trí đầu tiên lớn hơn vị trí vừa dùng. Mỗi truy vấn còn O(|s| log |t|).
+- Khi đề hỏi "đếm số cách" hoặc "dài nhất" thay vì "có/không", tham lam không còn đủ và phải dùng quy hoạch động.
+
+### Bài nâng cao gợi ý
+
+- [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): chính là câu hỏi mở rộng, nhiều chuỗi `s` trên một `t`.
+- [524. Longest Word in Dictionary through Deleting](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/): dùng hàm kiểm tra dãy con này cho cả một từ điển.
+- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): phiên bản tối ưu hóa, cần bảng quy hoạch động hai chiều.
+- [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số cách `s` xuất hiện như dãy con của `t`, quy hoạch động thay cho tham lam.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String, Two Pointers)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+- [42. Trapping Rain Water](#p0042) (Dynamic Programming, Two Pointers)

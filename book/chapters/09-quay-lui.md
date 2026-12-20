@@ -61,6 +61,7 @@ flowchart TD
 | 131 | [Palindrome Partitioning](#p0131) | Trung bình | Backtracking over cut points with a precomputed palindrome table |
 | 216 | [Combination Sum III](#p0216) | Trung bình | Backtracking over increasing digits with sum pruning |
 | 282 | [Expression Add Operators](#p0282) | Khó | Backtracking that tracks the running value and the last term |
+| 301 | [Remove Invalid Parentheses](#p0301) | Khó | Count the required removals, then backtrack keep/drop with a set |
 
 ---
 
@@ -224,7 +225,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): tìm đoạn ngoặc cân bằng dài nhất, cùng phép đếm mở/đóng nhưng giải bằng ngăn xếp hoặc DP.
-- [301. Remove Invalid Parentheses](https://leetcode.com/problems/remove-invalid-parentheses/): quay lui/BFS để xóa ít ký tự nhất cho chuỗi hợp lệ, cần cắt tỉa cẩn thận hơn nhiều.
+- [301. Remove Invalid Parentheses](#p0301): quay lui/BFS để xóa ít ký tự nhất cho chuỗi hợp lệ, cần cắt tỉa cẩn thận hơn nhiều.
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096): cũng ra số Catalan, nhìn từ góc độ quy hoạch động.
 - [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): dùng đúng hai bộ đếm của bài này để đo chuỗi "thiếu" bao nhiêu ngoặc.
 
@@ -408,7 +409,7 @@ flowchart LR
 - [40. Combination Sum II](#p0040): mỗi phần tử dùng một lần và input có giá trị trùng.
 - [216. Combination Sum III](#p0216): thêm ràng buộc đúng `k` số.
 - [518. Coin Change II](https://leetcode.com/problems/coin-change-ii/): chỉ đếm số tổ hợp, giải bằng quy hoạch động thay vì liệt kê.
-- [377. Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/): đếm số **dãy có thứ tự**, cho thấy khác biệt giữa tổ hợp và hoán vị trong DP.
+- [377. Combination Sum IV](10-quy-hoach-dong.md#p0377): đếm số **dãy có thứ tự**, cho thấy khác biệt giữa tổ hợp và hoán vị trong DP.
 
 ### Bài liên quan (cùng tag)
 
@@ -1262,7 +1263,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [131. Palindrome Partitioning](#p0131): cùng khuôn "chọn vị trí cắt tiếp theo", điều kiện mỗi phần là palindrome.
-- [306. Additive Number](https://leetcode.com/problems/additive-number/): chọn độ dài hai số đầu, phần còn lại bị xác định, kiểm tra luật số 0 đứng đầu.
+- [306. Additive Number](04-xu-ly-chuoi.md#p0306): chọn độ dài hai số đầu, phần còn lại bị xác định, kiểm tra luật số 0 đứng đầu.
 - [842. Split Array into Fibonacci Sequence](https://leetcode.com/problems/split-array-into-fibonacci-sequence/): cắt chuỗi thành dãy Fibonacci, quay lui với cắt tỉa theo giá trị.
 - [468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/): chỉ kiểm tra tính hợp lệ, nhưng phủ cả IPv6, luyện kỹ các điều kiện biên.
 
@@ -1439,7 +1440,7 @@ flowchart TD
 
 - [39. Combination Sum](#p0039): được dùng lại một phần tử nhiều lần, chỉ số bắt đầu không tăng sau khi chọn.
 - [40. Combination Sum II](#p0040): mảng có phần tử trùng, phải bỏ qua các giá trị bằng nhau ở cùng một tầng.
-- [377. Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/): đếm số **dãy** (có thứ tự) thay vì liệt kê tập, chuyển hẳn sang quy hoạch động.
+- [377. Combination Sum IV](10-quy-hoach-dong.md#p0377): đếm số **dãy** (có thứ tự) thay vì liệt kê tập, chuyển hẳn sang quy hoạch động.
 - [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): quay lui chia mảng thành `k` nhóm cùng tổng, cần tỉa kỹ hơn nhiều.
 
 ### Bài liên quan (cùng tag)
@@ -1545,3 +1546,101 @@ Ví dụ `1+2*3`: sau `1+2` có `value = 3`, `last = 2`. Gặp `*3`: bỏ `2` ra
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, String)
+
+---
+
+## <a id="p0301"></a>301. Remove Invalid Parentheses
+
+**Độ khó:** Khó · **Tag:** String, Backtracking, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-invalid-parentheses/) · [Lời giải 4 ngôn ngữ](../../hard/0301-remove-invalid-parentheses/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi gồm dấu ngoặc `(`, `)` và chữ cái. Hãy xóa **ít dấu ngoặc nhất** để chuỗi trở nên cân bằng, rồi trả về **mọi** chuỗi khác nhau thu được với số lần xóa tối thiểu đó (thứ tự tùy ý).
+
+### Cách nghĩ
+
+- **Vét cạn:** thử mọi tập con ký tự cần xóa, kiểm tra từng chuỗi. Có 2ⁿ tập con, lại phải tìm đúng mức xóa nhỏ nhất, rất lãng phí.
+- **BFS theo số lần xóa:** tầng 0 là chuỗi gốc, tầng k là mọi chuỗi xóa đúng k ký tự. Tầng đầu tiên có chuỗi hợp lệ chính là đáp án. Cách này đúng và dễ hiểu (đó là lý do đề gắn tag BFS), nhưng mỗi tầng có thể nổ ra rất nhiều chuỗi.
+- **Câu hỏi mở khóa:** *"Có biết trước phải xóa bao nhiêu dấu mỗi loại không?"* Có! Quét trái sang phải với biến `open` đếm số `(` đang mở:
+  - gặp `)` mà `open == 0`: dấu này chắc chắn thừa, tăng `removeRight`;
+  - cuối chuỗi, `open` còn lại chính là số `(` thừa, `removeLeft = open`.
+  Hai con số này là **tối thiểu** và **bắt buộc**: không chuỗi hợp lệ nào xóa ít hơn.
+- Khi đã biết "ngân sách" xóa, bài toán chỉ còn là chọn **dấu nào** để xóa. Đây là quay lui giữ/bỏ quen thuộc, nhưng có ba lực cắt nhánh mạnh:
+  1. không bỏ `(` khi `removeLeft` đã hết, tương tự với `)`;
+  2. không giữ `)` khi `balance == 0` (nó sẽ đóng vào hư không);
+  3. đến cuối, chỉ nhận khi `balance == 0` và cả hai ngân sách về 0.
+- Các cách xóa khác nhau có thể cho cùng một chuỗi (xóa `)` thứ nhất hay thứ hai trong `())`), nên gom kết quả vào một **tập hợp**.
+
+### Kiến thức cần có trước
+
+- Kiểm tra ngoặc cân bằng bằng một biến đếm ([20. Valid Parentheses](07-ngan-xep.md#p0020)).
+- Quay lui sinh chuỗi ngoặc có ràng buộc ([22. Generate Parentheses](#p0022)).
+- Tập hợp (set) để loại trùng.
+
+### Ý tưởng và sơ đồ
+
+Bước 1 tính ngân sách xóa. Với `s = "()())()"`: quét đến dấu `)` ở chỉ số 4 thì `open = 0`, nên `removeRight = 1`; cuối chuỗi `open = 0`, nên `removeLeft = 0`.
+
+```mermaid
+flowchart LR
+    S["s = '()())()'"] --> Q["Quét trái sang phải<br/>đếm open"]
+    Q --> R1["')' tại chỉ số 4 khi open = 0<br/>removeRight = 1"]
+    Q --> R2["Cuối chuỗi open = 0<br/>removeLeft = 0"]
+    R1 --> B["Ngân sách: bỏ đúng 1 dấu ')'"]
+    R2 --> B
+```
+
+Bước 2 là cây quyết định tại mỗi vị trí. Mỗi ký tự có tối đa hai nhánh, nhưng phần lớn nhánh bị cắt ngay:
+
+```mermaid
+flowchart TD
+    C["Ký tự s[i]"] --> T{"Loại ký tự?"}
+    T -- "chữ cái" --> K1["Chỉ giữ"]
+    T -- "'('" --> L{"removeLeft > 0?"}
+    L -- "có" --> L1["Thử bỏ, removeLeft - 1"]
+    L --> L2["Thử giữ, balance + 1"]
+    T -- "')'" --> RR{"removeRight > 0?"}
+    RR -- "có" --> R1["Thử bỏ, removeRight - 1"]
+    RR --> BAL{"balance > 0?"}
+    BAL -- "có" --> R2["Thử giữ, balance - 1"]
+    BAL -- "không" --> X(["Cắt nhánh giữ"])
+```
+
+Với ví dụ trên, ta phải bỏ đúng một trong ba dấu `)` ở vị trí 1, 3, 4. Bỏ dấu ở vị trí 1 cho `(())()`, bỏ ở vị trí 3 hoặc 4 đều cho `()()()`. Tập hợp giữ lại hai chuỗi.
+
+### Các bước giải
+
+1. Quét một lượt để tính `removeLeft` và `removeRight`.
+2. Gọi `dfs(i, balance, rmLeft, rmRight)` với đường đi hiện tại:
+   - nếu `i == n`: nhận đường đi khi `balance == 0` và hai ngân sách bằng 0;
+   - nếu được phép, thử bỏ `s[i]` (giảm ngân sách tương ứng);
+   - thử giữ `s[i]`, trừ trường hợp `)` khi `balance == 0`.
+3. Trả về các chuỗi trong tập kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** xấu nhất O(2ⁿ · n), nhưng ngân sách xóa và điều kiện `balance` cắt gần hết nhánh trong thực tế.
+- **Bộ nhớ:** O(n) cho đệ quy và đường đi, cộng với kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Tính trước lượng tối thiểu rồi mới tìm kiếm**: biết chính xác cần xóa bao nhiêu biến bài "tìm tối thiểu" thành bài "liệt kê với ràng buộc cứng".
+- Biến `balance` là cách kiểm tra ngoặc gọn nhất, và cũng là điều kiện cắt nhánh tự nhiên: tiền tố hợp lệ không bao giờ có `balance < 0`.
+- Khi nhiều nhánh sinh cùng kết quả, dùng set; hoặc khéo hơn: chỉ cho phép bỏ ký tự đầu tiên trong một dãy ký tự giống nhau liên tiếp.
+- BFS theo tầng là lời giải dự phòng tốt khi không tính được ngân sách: tầng đầu tiên có đáp án chính là mức tối thiểu.
+
+### Bài nâng cao gợi ý
+
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): tìm đoạn ngoặc hợp lệ dài nhất, cùng ý tưởng đếm `balance` theo hai chiều.
+- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): chỉ cần **một** chuỗi hợp lệ, giải tham lam bằng ngăn xếp trong O(n).
+- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): chính bước 1 của bài này, đếm số ngoặc thiếu.
+- [22. Generate Parentheses](#p0022): sinh mọi chuỗi ngoặc hợp lệ, luyện quay lui với cùng điều kiện cắt nhánh.
+
+### Bài liên quan (cùng tag)
+
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Breadth-First Search, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [22. Generate Parentheses](#p0022) (Backtracking, String)
+- [79. Word Search](#p0079) (Backtracking, String)
+- [93. Restore IP Addresses](#p0093) (Backtracking, String)
+- [127. Word Ladder](14-do-thi-bfs-dfs.md#p0127) (Breadth-First Search, String)

@@ -76,6 +76,7 @@ flowchart TD
 | 235 | [Lowest Common Ancestor of a Binary Search Tree](#p0235) | Trung bình | Walk down from the root until p and q fall on different sides |
 | 236 | [Lowest Common Ancestor of a Binary Tree](#p0236) | Trung bình | Parent map from an iterative DFS, then intersect the ancestor chains |
 | 257 | [Binary Tree Paths](#p0257) | Dễ | DFS carrying the path text, record it at each leaf |
+| 337 | [House Robber III](#p0337) | Trung bình | Post-order tree DP returning (take, skip) per node |
 
 ---
 
@@ -941,8 +942,8 @@ Kết quả: cây `3` với con trái `9`, con phải `20`; `20` có con trái `
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Hash Table)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
 
 ---
 
@@ -1029,8 +1030,8 @@ flowchart LR
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Hash Table)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
 
 ---
 
@@ -2001,16 +2002,16 @@ flowchart TD
 
 - [543. Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/): cùng mẫu gập tại một nút, nhưng đếm số cạnh thay vì tổng.
 - [687. Longest Univalue Path](https://leetcode.com/problems/longest-univalue-path/): đường gập tại một nút, chỉ nối các nút cùng giá trị.
-- [337. House Robber III](https://leetcode.com/problems/house-robber-iii/): DP trên cây, mỗi nút trả về hai giá trị (chọn / không chọn).
+- [337. House Robber III](#p0337): DP trên cây, mỗi nút trả về hai giá trị (chọn / không chọn).
 
 ### Bài liên quan (cùng tag)
 
+- [337. House Robber III](#p0337) (Binary Tree, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
 - [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Dynamic Programming, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Dynamic Programming, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
-- [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -2879,3 +2880,100 @@ flowchart TD
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
 - [95. Unique Binary Search Trees II](#p0095) (Backtracking, Binary Tree, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p0337"></a>337. House Robber III
+
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/house-robber-iii/) · [Lời giải 4 ngôn ngữ](../../medium/0337-house-robber-iii/)
+
+### Bài toán hỏi gì
+
+Các ngôi nhà được xếp thành một cây nhị phân, mỗi nút giữ một số tiền. Chọn một tập nút có tổng tiền lớn nhất sao cho không có hai nút nào được chọn mà nút này là **cha trực tiếp** của nút kia.
+
+### Cách nghĩ
+
+- **Vét cạn:** với mỗi nút thử "lấy" hoặc "bỏ", O(2ⁿ). Một cải tiến tự nhiên là đệ quy `best(node) = max(node.val + best(4 cháu), best(2 con))`, nhưng cùng một cháu bị tính lại từ nhiều nhánh, nên vẫn chậm nếu không ghi nhớ.
+- **Câu hỏi mở khóa:** *"Để quyết định ở nút cha, cha cần biết gì về cây con?"* Cha chỉ cần biết hai con số của mỗi con: tổng tốt nhất khi **con được lấy**, và khi **con bị bỏ**. Ràng buộc chỉ đi qua cạnh cha–con, nên ngoài hai số đó, mọi chi tiết bên dưới đều không ảnh hưởng.
+- Vậy mỗi nút trả lên một cặp `(take, skip)`:
+  - `take = val + left.skip + right.skip` (đã lấy nút này thì hai con phải bỏ);
+  - `skip = max(left) + max(right)` (nút này bỏ thì mỗi con tự chọn phương án tốt hơn).
+- Đây là **quy hoạch động trên cây**: trạng thái là "nút + trạng thái của chính nút đó", tính theo **hậu thứ tự** (con trước, cha sau). So với House Robber trên mảng ([198. House Robber](10-quy-hoach-dong.md#p0198)), "nhà trước đó" được thay bằng "các con".
+- Cây có thể là một chuỗi dài 10⁴ nút, nên lời giải trong repo không đệ quy: thu thập nút theo tiền thứ tự bằng ngăn xếp, rồi duyệt **ngược** danh sách đó. Thứ tự ngược của tiền thứ tự luôn xử lý con trước cha.
+
+### Kiến thức cần có trước
+
+- House Robber trên mảng: [198. House Robber](10-quy-hoach-dong.md#p0198) (trạng thái lấy/bỏ).
+- Duyệt cây theo hậu thứ tự, duyệt cây bằng ngăn xếp: [94. Binary Tree Inorder Traversal](#p0094), [144. Binary Tree Preorder Traversal](#p0144), [145. Binary Tree Postorder Traversal](#p0145).
+- Ý tưởng "hàm đệ quy trả về nhiều giá trị" như [124. Binary Tree Maximum Path Sum](#p0124).
+
+### Ý tưởng và sơ đồ
+
+Với cây `[3, 4, 5, 1, 3, null, 1]`, mỗi nút ghi `(take, skip)`:
+
+```mermaid
+flowchart TD
+    R["3<br/>take = 3 + 4 + 1 = 8<br/>skip = max(4,4) + max(5,1) = 9"]
+    A["4<br/>take = 4 + 0 + 0 = 4<br/>skip = 1 + 3 = 4"]
+    B["5<br/>take = 5 + 0 = 5<br/>skip = 1"]
+    C["1<br/>(1, 0)"]
+    D["3<br/>(3, 0)"]
+    E["1<br/>(1, 0)"]
+    R --> A
+    R --> B
+    A --> C
+    A --> D
+    B --> E
+    R --> ANS(["Đáp án = max(8, 9) = 9"])
+```
+
+Phương án 9 là lấy `4` và `5` (hai con của gốc), bỏ gốc và các cháu.
+
+Quy tắc chuyển trạng thái tại một nút:
+
+```mermaid
+flowchart LR
+    L["Con trái: (lt, ls)"] --> T["take = val + ls + rs"]
+    Rr["Con phải: (rt, rs)"] --> T
+    L --> S["skip = max(lt, ls) + max(rt, rs)"]
+    Rr --> S
+    T --> P["Gửi (take, skip) lên cha"]
+    S --> P
+```
+
+Nút rỗng trả `(0, 0)`, nhờ vậy lá không cần xử lý riêng.
+
+### Các bước giải
+
+1. Cây rỗng thì trả về 0.
+2. Duyệt tiền thứ tự bằng ngăn xếp, lưu các nút vào danh sách `order`.
+3. Duyệt `order` từ cuối về đầu; với mỗi nút lấy cặp của hai con (con thiếu là `(0, 0)`), tính `take` và `skip`, lưu vào bảng băm.
+4. Trả về `max(take, skip)` của gốc.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được tính đúng một lần.
+- **Bộ nhớ:** O(n) cho danh sách nút và bảng lưu cặp giá trị.
+
+### Sau bài này bạn nên biết
+
+- **DP trên cây:** trạng thái gắn với nút, có thêm một "cờ" mô tả nút đó (lấy/bỏ, có camera/không...). Kết quả của con được gộp lên cha theo hậu thứ tự.
+- Khi đệ quy "nhảy cóc" xuống cháu, hãy nghĩ ngay đến việc **trả về nhiều giá trị** để cha không phải đi xuống hai tầng.
+- Nhầm lẫn thường gặp: nghĩ rằng chỉ cần lấy xen kẽ theo tầng (tầng chẵn hoặc tầng lẻ). Phản ví dụ: chuỗi `4 → 1 → 2 → 3`, đáp án là `4 + 3 = 7`, không thuộc cùng một tập tầng chẵn/lẻ.
+- Với cây sâu, nên tránh đệ quy hoặc tăng giới hạn ngăn xếp.
+
+### Bài nâng cao gợi ý
+
+- [213. House Robber II](10-quy-hoach-dong.md#p0213): phiên bản mảng vòng, tách thành hai bài mảng thẳng.
+- [968. Binary Tree Cameras](https://leetcode.com/problems/binary-tree-cameras/): DP trên cây với ba trạng thái cho mỗi nút.
+- [124. Binary Tree Maximum Path Sum](#p0124): hàm trên cây trả về một giá trị cho cha nhưng cập nhật đáp án toàn cục.
+- [543. Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/): cùng mẫu hậu thứ tự, gộp thông tin hai con.
+
+### Bài liên quan (cùng tag)
+
+- [124. Binary Tree Maximum Path Sum](#p0124) (Binary Tree, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Dynamic Programming, Tree)
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Dynamic Programming, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)

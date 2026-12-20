@@ -49,6 +49,9 @@ flowchart TD
 | 57 | [Insert Interval](#p0057) | Trung bình | Three-phase linear scan: copy before, absorb overlaps, copy after |
 | 59 | [Spiral Matrix II](#p0059) | Trung bình | Fill ring by ring with four shrinking boundaries |
 | 289 | [Game of Life](#p0289) | Trung bình | In-place simulation storing the next state in a second bit |
+| 352 | [Data Stream as Disjoint Intervals](#p0352) | Khó | Sorted list of disjoint intervals, binary search and merge with neighbours |
+| 363 | [Max Sum of Rectangle No Larger Than K](#p0363) | Khó | Row band compression + sorted prefix sums with binary search |
+| 391 | [Perfect Rectangle](#p0391) | Khó | Area sum plus odd-corner set |
 
 ---
 
@@ -383,7 +386,7 @@ stateDiagram-v2
 ### Bài nâng cao gợi ý
 
 - [56. Merge Intervals](#p0056): phiên bản tổng quát, dữ liệu chưa sắp.
-- [352. Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/): chèn liên tục nhiều điểm, cần cấu trúc có thứ tự (cây cân bằng) để mỗi lần chèn nhanh.
+- [352. Data Stream as Disjoint Intervals](#p0352): chèn liên tục nhiều điểm, cần cấu trúc có thứ tự (cây cân bằng) để mỗi lần chèn nhanh.
 - [715. Range Module](https://leetcode.com/problems/range-module/): thêm, xóa, truy vấn khoảng liên tục; mở rộng trực tiếp của ý tưởng ba khối.
 - [986. Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/): quét song song hai danh sách khoảng đã sắp.
 
@@ -562,3 +565,261 @@ Ví dụ hàng `[1, 1, 1]` (lưới 1×3): hai ô ở mép chỉ có 1 hàng xó
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p0352"></a>352. Data Stream as Disjoint Intervals
+
+**Độ khó:** Khó · **Tag:** Hash Table, Binary Search, Union-Find, Design, Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) · [Lời giải 4 ngôn ngữ](../../hard/0352-data-stream-as-disjoint-intervals/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `SummaryRanges` nhận dần các số nguyên không âm (`addNum`) và, khi được hỏi (`getIntervals`), mô tả mọi số đã nhận dưới dạng danh sách các đoạn `[đầu, cuối]` gồm số liên tiếp, rời nhau và sắp tăng dần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu tập các số; mỗi lần hỏi thì sắp xếp rồi gom số liên tiếp. Thêm O(1) nhưng hỏi O(n log n) (hoặc O(miền giá trị) nếu dùng mảng đánh dấu). Tệ khi hỏi nhiều.
+- **Đổi góc nhìn:** thay vì tính lại đáp án mỗi lần hỏi, hãy **giữ chính đáp án luôn đúng**: một danh sách đoạn sắp theo đầu, không chồng nhau và **không chạm nhau** (hai đoạn chạm nhau đã được gộp).
+- **Câu hỏi mở khóa:** *"Một số mới `v` có thể ảnh hưởng tới những đoạn nào?"* Chỉ hai đoạn: đoạn cuối cùng bắt đầu `<= v` (gọi là L) và đoạn đầu tiên bắt đầu `> v` (gọi là R). Mọi đoạn khác cách `v` ít nhất 2. Tìm R bằng **tìm nhị phân**, L nằm ngay trước.
+- Còn lại là phân tích đủ năm trường hợp: đã nằm trong L; nối được cả L và R (gộp làm một); chỉ nối L; chỉ nối R; đứng riêng (chèn `[v, v]`).
+- Câu hỏi mở rộng của đề: nhiều lần gộp, ít đoạn phân biệt. Khi đó danh sách đoạn rất ngắn nên cách này rất nhanh. Dùng cây cân bằng (ordered map) sẽ làm thao tác chèn/xóa cũng O(log k); repo dùng mảng để bốn ngôn ngữ cùng một thuật toán.
+
+### Kiến thức cần có trước
+
+- Tìm nhị phân cận trên / cận dưới: [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Bài toán đoạn: [56. Merge Intervals](#p0056), [57. Insert Interval](#p0057), [228. Summary Ranges](01-mang-va-bang-bam.md#p0228).
+- Thiết kế cấu trúc dữ liệu duy trì bất biến (xem [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146)).
+
+### Ý tưởng và sơ đồ
+
+Năm trường hợp khi thêm `v`:
+
+```mermaid
+flowchart TD
+    A["Tìm i: đoạn đầu tiên có đầu > v<br/>L = i - 1, R = i"] --> B{"L tồn tại và cuối L >= v ?"}
+    B -- "Có" --> X(["Đã có, không đổi"])
+    B -- "Không" --> C{"cuối L = v - 1<br/>và đầu R = v + 1 ?"}
+    C -- "Có" --> M["Gộp: cuối L = cuối R<br/>xóa R"]
+    C -- "Không" --> D{"cuối L = v - 1 ?"}
+    D -- "Có" --> EL["Kéo dài L đến v"]
+    D -- "Không" --> E{"đầu R = v + 1 ?"}
+    E -- "Có" --> ER["Kéo đầu R về v"]
+    E -- "Không" --> N["Chèn [v, v] tại i"]
+```
+
+Chạy với chuỗi thêm `1, 3, 7, 2, 6`:
+
+```mermaid
+flowchart LR
+    A["+1: [1,1]"] --> B["+3: [1,1] [3,3]"]
+    B --> C["+7: [1,1] [3,3] [7,7]"]
+    C --> D["+2: nối cả hai bên<br/>[1,3] [7,7]"]
+    D --> E["+6: nối R<br/>[1,3] [6,7]"]
+```
+
+### Các bước giải
+
+1. Giữ danh sách đoạn sắp theo đầu.
+2. `addNum(v)`: tìm nhị phân `i` là đoạn đầu tiên có đầu `> v`, `left = i - 1`.
+3. Nếu `left` tồn tại và cuối của nó `>= v`: kết thúc.
+4. Tính `joinLeft` (cuối `left` = `v - 1`) và `joinRight` (đầu `i` = `v + 1`), áp dụng trường hợp tương ứng: gộp, kéo dài trái, kéo dài phải, hoặc chèn mới.
+5. `getIntervals()`: trả về bản sao danh sách.
+
+### Độ phức tạp
+
+- **Thời gian:** `addNum` O(log k) để tìm và O(k) trong trường hợp xấu để chèn/xóa trong mảng; `getIntervals` O(k), với k là số đoạn.
+- **Bộ nhớ:** O(k).
+
+### Sau bài này bạn nên biết
+
+- Bài thiết kế thường xoay quanh câu hỏi: **giữ bất biến gì** để thao tác truy vấn trở nên rẻ?
+- Với tập đoạn rời nhau đã sắp, một phần tử mới chỉ tương tác với **hai hàng xóm**: tìm nhị phân rồi xét cục bộ.
+- Khi liệt kê trường hợp, kiểm tra "đã nằm trong đoạn" **trước tiên**, nếu không số lặp lại sẽ tạo đoạn trùng.
+- Trả về **bản sao** để người gọi không làm hỏng trạng thái bên trong.
+
+### Bài nâng cao gợi ý
+
+- [57. Insert Interval](#p0057): chèn một đoạn vào danh sách đoạn đã sắp, cùng tư duy hàng xóm.
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): tìm dãy số liên tiếp dài nhất, có thể giải bằng set hoặc union-find.
+- [715. Range Module](https://leetcode.com/problems/range-module/): thêm/xóa/truy vấn các đoạn tùy ý, cần ordered map.
+- [2276. Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/): thêm đoạn và đếm số nguyên được phủ.
+
+### Bài liên quan (cùng tag)
+
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Hash Table, Union-Find)
+- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Design, Hash Table)
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Hash Table)
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295) (Data Stream, Design)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Binary Search, Ordered Set)
+
+---
+
+## <a id="p0363"></a>363. Max Sum of Rectangle No Larger Than K
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Matrix, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/) · [Lời giải 4 ngôn ngữ](../../hard/0363-max-sum-of-rectangle-no-larger-than-k/)
+
+### Bài toán hỏi gì
+
+Cho một lưới số nguyên (có thể âm) và một ngưỡng `k`. Trong mọi hình chữ nhật con có cạnh song song với lưới, tìm tổng lớn nhất mà **không vượt quá** `k`. Đề đảm bảo luôn có ít nhất một hình chữ nhật thỏa mãn.
+
+### Cách nghĩ
+
+- **Vét cạn:** chọn hai hàng và hai cột là O(m²n²) hình chữ nhật; nếu tính tổng bằng mảng tổng tiền tố 2D thì mỗi hình chữ nhật O(1), tổng cộng O(m²n²). Với lưới 100 × 100 đó là 10⁸, chạy được nhưng sát nút, và không cho ta bài học gì mới.
+- **Giảm chiều:** cố định **hàng trên** và **hàng dưới**. Cộng dồn từng cột trong dải hàng đó, ta được một mảng một chiều `sums`. Mọi hình chữ nhật nằm trong dải chính là một **đoạn con liên tiếp** của `sums`. Bài 2D biến thành bài 1D: *"đoạn con có tổng lớn nhất nhưng không vượt quá k"*.
+- **Vì sao không dùng Kadane?** Kadane ([53. Maximum Subarray](10-quy-hoach-dong.md#p0053)) chọn tham lam "bỏ phần tiền tố âm". Khi có thêm điều kiện `<= k`, một đoạn có tổng lớn hơn có thể bị loại, nên lựa chọn tham lam không còn đúng.
+- **Câu hỏi mở khóa:** tổng đoạn `(i, j]` là `P[j] - P[i]` với `P` là tổng tiền tố. Ta muốn `P[j] - P[i] <= k`, tức là `P[i] >= P[j] - k`, và muốn hiệu càng lớn càng tốt, tức `P[i]` **càng nhỏ càng tốt**. Vậy tại mỗi `j`, câu hỏi là: *"trong các tiền tố đã gặp, giá trị nhỏ nhất mà vẫn `>= P[j] - k` là bao nhiêu?"*. Đó là truy vấn **cận dưới (lower bound)** trên một tập **có thứ tự**.
+- **Chọn chiều nào để cố định?** Số dải là bình phương của chiều được cố định, nên cố định chiều **ngắn hơn** và quét chiều dài hơn (chuyển vị lưới nếu cần). Đây chính là câu hỏi follow-up của đề khi số hàng lớn hơn nhiều số cột.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố một chiều và cách tính tổng đoạn bằng hiệu hai tiền tố ([53. Maximum Subarray](10-quy-hoach-dong.md#p0053), [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)).
+- Tìm nhị phân cận dưới trên mảng đã sắp xếp ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)).
+- Tập có thứ tự (ordered set): `SortedList` trong Python, `SortedSet` trong C#, hoặc tự duy trì mảng đã sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Toàn bộ thuật toán là hai lớp: lớp ngoài nén dải hàng thành mảng, lớp trong giải bài 1D có ràng buộc.
+
+```mermaid
+flowchart TD
+    A["Chọn hàng trên top"] --> B["Chọn hàng dưới bottom >= top"]
+    B --> C["sums[c] += matrix[bottom][c]<br/>(dải top..bottom thành mảng 1D)"]
+    C --> D["Bài 1D: đoạn con có tổng lớn nhất <= k"]
+    D --> E{"best == k?"}
+    E -- "Có" --> R(["Trả về k ngay"])
+    E -- "Không" --> B
+```
+
+Bài 1D với `sums = [2, 2, -1]`, `k = 3`. Tập `seen` giữ các tiền tố đã gặp, luôn được sắp xếp:
+
+```mermaid
+flowchart LR
+    S["seen = {0}<br/>prefix = 0"] --> X1["x = 2, prefix = 2<br/>cần >= -1: lấy 0<br/>ứng viên 2"]
+    X1 --> X2["seen = {0, 2}<br/>x = 2, prefix = 4<br/>cần >= 1: lấy 2<br/>ứng viên 2"]
+    X2 --> X3["seen = {0, 2, 4}<br/>x = -1, prefix = 3<br/>cần >= 0: lấy 0<br/>ứng viên 3"]
+    X3 --> R(["best = 3"])
+```
+
+Ở bước cuối, đoạn tốt nhất là cả mảng `[2, 2, -1]` với tổng 3; Kadane sẽ chọn `[2, 2]` (tổng 4) và rồi không biết phải lùi lại thế nào.
+
+### Các bước giải
+
+1. Nếu số hàng lớn hơn số cột, chuyển vị lưới để dải chạy trên chiều ngắn.
+2. Với mỗi `top`, tạo mảng `sums` toàn 0; với mỗi `bottom` từ `top` trở xuống, cộng hàng `bottom` vào `sums`.
+3. Với mảng `sums` hiện tại: khởi tạo `seen = [0]`, `prefix = 0`. Với mỗi phần tử `x`: `prefix += x`; tìm nhị phân phần tử đầu tiên `>= prefix - k` trong `seen`; nếu có thì `prefix - giá_trị_đó` là một ứng viên.
+4. Chèn `prefix` vào `seen` đúng vị trí để giữ thứ tự.
+5. Cập nhật `best`; nếu `best == k` thì dừng sớm vì không thể tốt hơn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m² · n log n) với tập có thứ tự cân bằng (m là chiều ngắn, n là chiều dài). Lời giải trong repo dùng mảng sắp xếp, chèn tốn O(n), nên trường hợp xấu là O(m² · n²); với lưới 100 × 100 phép chèn là dịch bộ nhớ liền khối nên vẫn rất nhanh.
+- **Bộ nhớ:** O(n) cho `sums` và `seen`.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cố định hai hàng, nén thành mảng 1D"** biến nhiều bài hình chữ nhật con thành bài đoạn con quen thuộc.
+- Khi bài đoạn con có ràng buộc dạng `tổng <= k`, hãy viết tổng đoạn thành **hiệu hai tiền tố** rồi hỏi: *"tiền tố nào trước đây thỏa mãn và tốt nhất?"*. Câu trả lời thường là bảng băm (ràng buộc bằng) hoặc tập có thứ tự (ràng buộc bất đẳng thức).
+- Nhớ đưa tiền tố `0` vào tập từ đầu, nếu không sẽ bỏ sót các đoạn bắt đầu từ vị trí đầu tiên.
+- Chọn chiều ngắn để bình phương là mẹo tối ưu đơn giản nhưng hay bị quên.
+
+### Bài nâng cao gợi ý
+
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085): hình chữ nhật toàn số 1 lớn nhất, cũng dùng mẹo cố định hàng rồi đưa về bài một chiều (histogram).
+- [1074. Number of Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/): cùng khung "nén dải hàng", nhưng ràng buộc là **bằng** nên dùng bảng băm thay cho tập có thứ tự.
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2D, nền tảng cho lời giải vét cạn có kiểm soát.
+- [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): bài 1D gốc của mẫu "hiệu hai tiền tố".
+
+### Bài liên quan (cùng tag)
+
+- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Matrix)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set)
+
+---
+
+## <a id="p0391"></a>391. Perfect Rectangle
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Geometry, Sweep Line · [Đề bài trên LeetCode](https://leetcode.com/problems/perfect-rectangle/) · [Lời giải 4 ngôn ngữ](../../hard/0391-perfect-rectangle/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách hình chữ nhật có cạnh song song với trục tọa độ. Hỏi chúng có ghép lại **khít** thành đúng một hình chữ nhật lớn hay không: không có khe hở, không có chỗ chồng lên nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tô từng ô đơn vị lên lưới rồi kiểm tra mỗi ô được phủ đúng một lần. Tọa độ tới 10⁵ nên lưới có thể có 10¹⁰ ô, không khả thi.
+- **Kiểm tra diện tích:** tổng diện tích các hình nhỏ phải bằng diện tích hình bao (bounding box). Điều kiện **cần** nhưng chưa **đủ**: một chỗ chồng nhau có thể "bù" đúng bằng một khe hở.
+- **Câu hỏi mở khóa:** *"Trong một phép lát khít, các đỉnh (góc) của hình nhỏ trông như thế nào?"*
+  - Một điểm nằm bên trong hình lớn mà là góc của hình nhỏ thì phải được **2 hoặc 4** hình nhỏ chia sẻ (hai hình nằm cạnh nhau, hoặc bốn hình gặp nhau ở một điểm). Nghĩa là nó xuất hiện **số chẵn** lần.
+  - Chỉ **bốn góc của hình bao** xuất hiện đúng **một** lần.
+- Vậy ta "bật tắt" (toggle) mỗi góc trong một tập hợp: gặp lần lẻ thì thêm, lần chẵn thì bỏ. Cuối cùng tập phải đúng bằng bốn góc của hình bao.
+- **Vì sao hai điều kiện là đủ:** nếu có chồng lấn mà diện tích vẫn khớp thì phải có khe hở cùng diện tích; biên của vùng chồng lấn hoặc khe hở luôn tạo ra ít nhất một góc xuất hiện số lẻ lần ngoài bốn góc bao. Kiểm tra góc bắt được trường hợp mà kiểm tra diện tích bỏ sót, và ngược lại (ví dụ hai hình trùng khít nhau có tập góc đúng nhưng diện tích gấp đôi).
+
+### Kiến thức cần có trước
+
+- Diện tích hình chữ nhật, hình bao nhỏ nhất (min/max của tọa độ).
+- Tập hợp băm với khóa là cặp tọa độ (tuple, chuỗi `"x,y"`).
+- Ý tưởng "chẵn lẻ triệt tiêu" giống XOR ở [136. Single Number](05-toan-va-bit.md#p0136).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lát khít: hình 2×2 ghép từ hai hình 1×2 trái và phải. Góc giữa cạnh chung xuất hiện hai lần và bị triệt tiêu:
+
+```mermaid
+flowchart LR
+    A["Hình A: (0,0)-(1,2)<br/>góc: (0,0) (0,2) (1,0) (1,2)"] --> T["Toggle tất cả góc"]
+    B["Hình B: (1,0)-(2,2)<br/>góc: (1,0) (1,2) (2,0) (2,2)"] --> T
+    T --> S["(1,0) và (1,2) gặp 2 lần → bị bỏ<br/>còn: (0,0) (0,2) (2,0) (2,2)"]
+    S --> R(["Đúng bốn góc bao, diện tích 4 = 4 → true"])
+```
+
+Quy trình quyết định:
+
+```mermaid
+flowchart TD
+    S["Duyệt mọi hình: cộng diện tích,<br/>cập nhật hình bao, toggle 4 góc"] --> Q1{"Tổng diện tích = diện tích hình bao?"}
+    Q1 -- "Không" --> F(["false"])
+    Q1 -- "Có" --> Q2{"Tập góc đúng bằng 4 góc hình bao?"}
+    Q2 -- "Không" --> F
+    Q2 -- "Có" --> T(["true"])
+```
+
+### Các bước giải
+
+1. Duyệt các hình, cập nhật `minX, minY, maxX, maxY`.
+2. Cộng diện tích từng hình vào `area` (dùng số nguyên 64 bit).
+3. Với mỗi góc trong 4 góc: nếu đã có trong tập thì xóa, chưa có thì thêm.
+4. Nếu `area` khác `(maxX - minX) · (maxY - minY)` thì trả về false.
+5. Trả về true khi và chỉ khi tập có đúng 4 phần tử và đó là 4 góc của hình bao.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi hình xử lý hằng số thao tác trên tập băm.
+- **Bộ nhớ:** O(n) cho tập góc.
+
+### Sau bài này bạn nên biết
+
+- Biến một bài hình học "phủ khít" thành hai **bất biến đếm**: tổng diện tích và tính chẵn lẻ của các đỉnh.
+- Mẫu **toggle trong tập hợp** là phiên bản "có khóa" của XOR: thứ gì xuất hiện chẵn lần sẽ biến mất.
+- Bẫy tràn số: diện tích có thể tới cỡ 4·10¹⁰, phải dùng `long` trong C#.
+- Một hướng khác là **quét đường thẳng** (sweep line) với cây khoảng để phát hiện chồng lấn, mạnh hơn nhưng phức tạp hơn nhiều.
+
+### Bài nâng cao gợi ý
+
+- [223. Rectangle Area](05-toan-va-bit.md#p0223): diện tích hợp của hai hình chữ nhật, luyện tính phần giao.
+- [836. Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/): kiểm tra hai hình chữ nhật có chồng lên nhau hay không.
+- [850. Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/): diện tích hợp của nhiều hình, cần nén tọa độ hoặc quét đường thẳng.
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): quét đường thẳng kết hợp hàng đợi ưu tiên trên các hình chữ nhật.
+
+### Bài liên quan (cùng tag)
+
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Geometry, Hash Table, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
+- [335. Self Crossing](05-toan-va-bit.md#p0335) (Array, Geometry, Math)
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)

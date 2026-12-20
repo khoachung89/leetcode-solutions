@@ -46,6 +46,10 @@ flowchart TD
 | 200 | [Number of Islands](#p0200) | Trung bình | Flood fill (iterative DFS) that sinks each island when first found |
 | 207 | [Course Schedule](#p0207) | Trung bình | Kahn's topological sort (BFS on in-degrees) |
 | 210 | [Course Schedule II](#p0210) | Trung bình | Kahn's topological sort (BFS on in-degrees) |
+| 310 | [Minimum Height Trees](#p0310) | Trung bình | Trim leaves layer by layer (topological peeling) to reach the centre |
+| 329 | [Longest Increasing Path in a Matrix](#p0329) | Khó | Topological sort by layers on the cell DAG |
+| 332 | [Reconstruct Itinerary](#p0332) | Khó | Hierholzer's Eulerian path with sorted adjacency |
+| 399 | [Evaluate Division](#p0399) | Trung bình | Weighted union-find (ratio to root) |
 
 ---
 
@@ -134,9 +138,9 @@ flowchart TD
 - [127. Word Ladder](#p0127) (Bidirectional Search, Breadth-First Search, Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
+- [301. Remove Invalid Parentheses](09-quay-lui.md#p0301) (Backtracking, Breadth-First Search, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
 
 ---
 
@@ -323,11 +327,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Matrix)
 
 ---
 
@@ -408,10 +412,10 @@ Mỗi cạnh vô hướng xuất hiện hai lần (từ hai đầu), và mỗi l
 
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
-- [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Breadth-First Search, Depth-First Search)
-- [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Breadth-First Search, Depth-First Search)
-- [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Breadth-First Search, Depth-First Search)
 
 ---
 
@@ -503,11 +507,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Matrix)
 
 ---
 
@@ -593,12 +597,12 @@ Với đồ thị bên phải, ban đầu không môn nào có bậc vào 0, hà
 
 ### Bài liên quan (cùng tag)
 
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
-- [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Breadth-First Search, Depth-First Search)
-- [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Breadth-First Search, Depth-First Search)
-- [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Breadth-First Search, Depth-First Search)
 
 ---
 
@@ -671,14 +675,348 @@ flowchart TD
 
 - [1203. Sort Items by Groups Respecting Dependencies](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/): sắp xếp tô-pô hai tầng (giữa các nhóm và bên trong nhóm).
 - [2115. Find All Possible Recipes from Given Supplies](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/): Kahn trên đồ thị nguyên liệu → món ăn, với đỉnh là chuỗi.
-- [329. Longest Increasing Path in a Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/): lưới ngầm là một DAG; có thể giải bằng Kahn theo lớp hoặc DFS có ghi nhớ.
-- [310. Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/): cùng ý "bóc lớp theo bậc" nhưng trên cây vô hướng, bóc dần từ lá vào tâm.
+- [329. Longest Increasing Path in a Matrix](#p0329): lưới ngầm là một DAG; có thể giải bằng Kahn theo lớp hoặc DFS có ghi nhớ.
+- [310. Minimum Height Trees](#p0310): cùng ý "bóc lớp theo bậc" nhưng trên cây vô hướng, bóc dần từ lá vào tâm.
 
 ### Bài liên quan (cùng tag)
 
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
-- [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Breadth-First Search, Depth-First Search)
-- [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Breadth-First Search, Depth-First Search)
-- [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Breadth-First Search, Depth-First Search)
+
+---
+
+## <a id="p0310"></a>310. Minimum Height Trees
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-height-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0310-minimum-height-trees/)
+
+### Bài toán hỏi gì
+
+Cho một cây vô hướng `n` đỉnh. Có thể chọn bất kỳ đỉnh nào làm gốc; hãy trả về **mọi** đỉnh mà khi làm gốc thì chiều cao cây là nhỏ nhất (thứ tự tùy ý).
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS từ mỗi đỉnh để đo chiều cao, O(n²). Với n đến 2·10⁴, quá chậm.
+- **Quan sát then chốt:** chiều cao khi chọn gốc `r` là khoảng cách từ `r` đến lá xa nhất. Lá xa nhất luôn nằm ở một đầu của **đường đi dài nhất** (đường kính) của cây. Đặt gốc ở **giữa** đường kính thì hai đầu cách đều nhất, nên chiều cao nhỏ nhất.
+- Do đó đáp án là **tâm** của cây: một đỉnh nếu đường kính có số đỉnh lẻ, hai đỉnh kề nhau nếu chẵn. Không bao giờ có quá hai đáp án.
+- **Tìm tâm thế nào cho gọn?** Bóc lá: xóa cùng lúc mọi lá hiện tại, vài đỉnh kề với chúng trở thành lá mới; lặp lại. Mỗi vòng, mọi đường dài nhất ngắn đi một đỉnh ở mỗi đầu, nên khi còn ≤ 2 đỉnh thì đó chính là tâm.
+- Đây là **sắp xếp topo theo bậc** (thuật toán Kahn) áp dụng cho đồ thị vô hướng: "lá" là đỉnh bậc 1, thay cho "đỉnh bậc vào 0".
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề, bậc của đỉnh.
+- BFS theo tầng ([102. Binary Tree Level Order Traversal](13-cay-nhi-phan.md#p0102)).
+- Sắp xếp topo kiểu Kahn ([207. Course Schedule](#p0207)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 6`, cạnh `3-0, 3-1, 3-2, 3-4, 5-4`:
+
+```mermaid
+flowchart LR
+    N0(("0")) --- N3(("3"))
+    N1(("1")) --- N3
+    N2(("2")) --- N3
+    N3 --- N4(("4"))
+    N4 --- N5(("5"))
+```
+
+Các vòng bóc lá:
+
+```mermaid
+flowchart TD
+    A["Vòng 1: lá = 0, 1, 2, 5<br/>còn lại 6 - 4 = 2 đỉnh"] --> B["Bậc của 3 giảm từ 4 xuống 1<br/>bậc của 4 giảm từ 2 xuống 1"]
+    B --> C["Lá mới: 3, 4"]
+    C --> R(["Còn 2 đỉnh: đáp án [3, 4]"])
+```
+
+Đường kính ở đây là `0 - 3 - 4 - 5` (4 đỉnh, chẵn), nên tâm gồm hai đỉnh giữa là 3 và 4.
+
+### Các bước giải
+
+1. Nếu `n <= 2`, trả về mọi đỉnh.
+2. Dựng danh sách kề và mảng bậc; tầng lá đầu tiên là mọi đỉnh bậc 1.
+3. Khi số đỉnh còn lại lớn hơn 2: trừ số lá khỏi số đỉnh còn lại; với mỗi lá, giảm bậc các đỉnh kề; đỉnh nào giảm về 1 vào tầng lá kế tiếp.
+4. Tầng lá cuối cùng (1 hoặc 2 đỉnh) là đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi đỉnh và mỗi cạnh bị xóa đúng một lần.
+- **Bộ nhớ:** O(n) cho danh sách kề và các tầng lá.
+
+### Sau bài này bạn nên biết
+
+- **Tâm của cây** nằm giữa đường kính, và có tối đa hai tâm.
+- Kỹ thuật **bóc lá theo tầng** là sắp xếp topo cho đồ thị vô hướng; dùng được khi cần "đi từ ngoài vào trong".
+- Trường hợp biên: `n = 1` (không có cạnh) và `n = 2` phải xử lý riêng, vì không có đỉnh bậc 1 hoặc mọi đỉnh đều là lá.
+- Cách khác: BFS hai lần để tìm đường kính, rồi lấy đỉnh giữa của đường đi đó.
+
+### Bài nâng cao gợi ý
+
+- [207. Course Schedule](#p0207): sắp xếp topo Kahn trên đồ thị có hướng, cùng cơ chế đếm bậc.
+- [834. Sum of Distances in Tree](https://leetcode.com/problems/sum-of-distances-in-tree/): tính đại lượng theo mọi gốc bằng kỹ thuật đổi gốc (rerooting).
+- [543. Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/): tính đường kính cây bằng DFS, nền tảng cho quan sát của bài này.
+
+### Bài liên quan (cùng tag)
+
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
+
+---
+
+## <a id="p0329"></a>329. Longest Increasing Path in a Matrix
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../hard/0329-longest-increasing-path-in-a-matrix/)
+
+### Bài toán hỏi gì
+
+Trong một lưới số nguyên, tìm độ dài đường đi dài nhất, mỗi bước đi lên, xuống, trái hoặc phải, sao cho giá trị tăng ngặt sau mỗi bước.
+
+### Cách nghĩ
+
+- **Vét cạn:** từ mỗi ô, DFS thử mọi đường tăng. Số đường có thể tăng theo cấp số mũ.
+- **Nhận xét then chốt:** vẽ một cạnh từ mỗi ô sang hàng xóm **lớn hơn ngặt**. Vì giá trị tăng ngặt dọc theo cạnh, đồ thị này **không thể có chu trình**: nó là một DAG. Không cần mảng `visited` như các bài DFS lưới thông thường, và bài toán trở thành **đường đi dài nhất trên DAG**.
+- **Cách 1, DFS ghi nhớ:** `best(ô) = 1 + max(best(hàng xóm lớn hơn))`. Đường dài nhất bắt đầu từ một ô không phụ thuộc vào cách ta đến ô đó, nên mỗi ô chỉ cần tính một lần. Gọn, nhưng đệ quy có thể sâu tới số ô (40.000 với lưới 200×200), dễ tràn ngăn xếp ở Python.
+- **Cách 2, sắp xếp tô pô theo tầng (dùng ở đây):** đếm cho mỗi ô số hàng xóm **nhỏ hơn** nó (bậc vào). Các ô bậc vào 0 là các "đáy", tầng đầu tiên. Bóc từng tầng như thuật toán Kahn: bỏ một tầng đi, giảm bậc vào của các hàng xóm lớn hơn; ô nào về 0 thuộc tầng kế tiếp. **Số tầng chính là độ dài đường dài nhất**, vì mỗi ô ở tầng t có một đường dài đúng t đi tới nó.
+- Cách 2 chạy hoàn toàn bằng vòng lặp, không lo độ sâu đệ quy.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới bốn hướng (như [200. Number of Islands](#p0200)).
+- Sắp xếp tô pô bằng thuật toán Kahn ([207. Course Schedule](#p0207)).
+- Quy hoạch động / ghi nhớ trên đồ thị không chu trình.
+
+### Ý tưởng và sơ đồ
+
+Lưới `[[9, 9, 4], [6, 6, 8], [2, 1, 1]]`, đường dài nhất là `1 → 2 → 6 → 9`:
+
+```mermaid
+flowchart LR
+    T1["Tầng 1 (đáy):<br/>4, 1, 1"] --> T2["Tầng 2:<br/>6 ở giữa, 2"]
+    T2 --> T3["Tầng 3:<br/>9 ở giữa trên, 8, 6 bên trái"]
+    T3 --> T4["Tầng 4:<br/>9 ở góc trên trái"]
+    T4 --> R(["4 tầng → đáp án 4"])
+```
+
+Hai số 1 ở hàng dưới và số 4 ở góc trên phải không có hàng xóm nhỏ hơn nên bắt đầu ở tầng 1. Số 8 có ba hàng xóm nhỏ hơn (4, 1 và số 6 ở giữa), nên phải chờ cả số 6 ở tầng 2 được bóc mới vào tầng 3: tầng của một ô bằng độ dài đường tăng dài nhất **kết thúc** tại ô đó.
+
+Vòng lặp xử lý một tầng:
+
+```mermaid
+flowchart TD
+    A["Tính bậc vào = số hàng xóm nhỏ hơn"] --> B["layer = các ô bậc vào 0"]
+    B --> Q{"layer rỗng?"}
+    Q -- "Không" --> C["length += 1"]
+    C --> D["Với mỗi ô và mỗi hàng xóm lớn hơn:<br/>giảm bậc vào; về 0 thì vào tầng sau"]
+    D --> Q
+    Q -- "Có" --> R(["Trả về length"])
+```
+
+### Các bước giải
+
+1. Với mỗi ô, đếm số hàng xóm có giá trị nhỏ hơn: đó là bậc vào.
+2. Đưa mọi ô bậc vào 0 vào `layer`; `length = 0`.
+3. Khi `layer` khác rỗng: tăng `length`; với mỗi ô trong tầng, mỗi hàng xóm lớn hơn bị giảm bậc vào, về 0 thì thêm vào tầng sau.
+4. Trả về `length`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô và mỗi cạnh (tối đa 4 cạnh mỗi ô) được xử lý hằng số lần.
+- **Bộ nhớ:** O(m · n) cho bậc vào và các tầng.
+
+### Sau bài này bạn nên biết
+
+- **Điều kiện "tăng ngặt" biến lưới thành DAG**: khi thấy điều đó, hãy nghĩ ngay tới ghi nhớ hoặc sắp xếp tô pô, và bỏ mảng `visited`.
+- Đường dài nhất trên DAG = **số tầng** khi bóc theo Kahn, một mẹo đẹp tránh đệ quy sâu.
+- Với các giá trị **bằng nhau**, không có cạnh nào giữa chúng; nhớ dùng so sánh ngặt ở cả lúc đếm bậc vào lẫn lúc giảm.
+- Nếu dùng DFS đệ quy trong Python, cần tăng giới hạn đệ quy hoặc chuyển sang vòng lặp.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): phiên bản một chiều của "dãy tăng dài nhất".
+- [210. Course Schedule II](#p0210): thuật toán Kahn trả về thứ tự tô pô đầy đủ.
+- [2328. Number of Increasing Paths in a Grid](https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/): cùng DAG trên lưới, nhưng đếm số đường thay vì tìm đường dài nhất.
+
+### Bài liên quan (cùng tag)
+
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p0332"></a>332. Reconstruct Itinerary
+
+**Độ khó:** Khó · **Tag:** Array, String, Depth-First Search, Graph Theory, Sorting, Heap (Priority Queue), Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/reconstruct-itinerary/) · [Lời giải 4 ngôn ngữ](../../hard/0332-reconstruct-itinerary/)
+
+### Bài toán hỏi gì
+
+Cho danh sách vé máy bay dạng `[đi, đến]`. Hãy dựng một hành trình xuất phát từ `"JFK"` dùng **mỗi vé đúng một lần**. Nếu có nhiều hành trình, chọn hành trình nhỏ nhất theo thứ tự từ điển khi đọc như một danh sách sân bay.
+
+### Cách nghĩ
+
+- **Mô hình hóa:** sân bay là đỉnh, mỗi vé là một cạnh có hướng. Hành trình đi qua mọi cạnh đúng một lần là **đường đi Euler**. Đề đảm bảo đường như vậy tồn tại.
+- **Tham lam ngây thơ:** luôn bay tới sân bay nhỏ nhất. Sai: có thể bay vào một "ngõ cụt" khi còn vé chưa dùng. Ví dụ từ JFK có vé đi `KUL` và `NRT`, chỉ `NRT` có vé quay về JFK. Tham lam đi `KUL` trước và kẹt lại.
+- **Quay lui:** thử, nếu kẹt thì lùi lại. Đúng nhưng có thể rất chậm.
+- **Câu hỏi mở khóa:** *"Khi ta kẹt ở một sân bay, sân bay đó nằm ở đâu trong hành trình?"* Kẹt nghĩa là không còn vé đi ra, nên nó **phải là điểm cuối** của phần hành trình còn lại. Thay vì lùi lại, ta **ghi nó vào cuối kết quả** và quay về sân bay trước đó để đi tiếp các vé còn lại. Đây là **thuật toán Hierholzer**.
+- Các sân bay bị "chốt" theo thứ tự ngược với hành trình, nên cuối cùng đảo ngược danh sách. Nhánh ngõ cụt bị chốt trước, vì thế nó tự động rơi vào **cuối** hành trình, sau vòng đi rồi quay lại. Và vì luôn thử điểm đến nhỏ nhất trước, kết quả là hành trình nhỏ nhất theo từ điển.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề, DFS bằng ngăn xếp.
+- Khái niệm đường đi Euler: mỗi cạnh dùng đúng một lần (khác với đường Hamilton, mỗi đỉnh một lần).
+- Sắp xếp chuỗi theo thứ tự từ điển.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ vé: `JFK→KUL`, `JFK→NRT`, `NRT→JFK`:
+
+```mermaid
+flowchart TD
+    A["stack: JFK"] --> B["Đi vé nhỏ nhất JFK→KUL<br/>stack: JFK, KUL"]
+    B --> C["KUL hết vé: chốt KUL<br/>route: KUL"]
+    C --> D["JFK còn vé →NRT<br/>stack: JFK, NRT"]
+    D --> E["NRT→JFK<br/>stack: JFK, NRT, JFK"]
+    E --> F["JFK hết vé: chốt<br/>route: KUL, JFK"]
+    F --> G["Chốt NRT, rồi JFK<br/>route: KUL, JFK, NRT, JFK"]
+    G --> R(["Đảo ngược: JFK, NRT, JFK, KUL"])
+```
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart LR
+    T["Xem sân bay trên đỉnh ngăn xếp"] --> Q{"Còn vé đi ra?"}
+    Q -- "Còn" --> P["Lấy vé tới sân bay nhỏ nhất,<br/>đẩy sân bay đó vào ngăn xếp"]
+    Q -- "Hết" --> O["Lấy ra khỏi ngăn xếp,<br/>thêm vào route"]
+```
+
+Sắp xếp danh sách kề **giảm dần** để lấy phần tử nhỏ nhất bằng thao tác bỏ phần tử cuối, O(1).
+
+### Các bước giải
+
+1. Dựng danh sách kề, sắp xếp mỗi danh sách giảm dần.
+2. `stack = ["JFK"]`, `route = []`.
+3. Khi ngăn xếp chưa rỗng: nếu sân bay trên đỉnh còn vé thì lấy điểm đến cuối danh sách (nhỏ nhất) đẩy vào; ngược lại lấy sân bay ra và thêm vào `route`.
+4. Trả về `route` đảo ngược.
+
+### Độ phức tạp
+
+- **Thời gian:** O(E log E) cho việc sắp xếp; phần duyệt chỉ O(E).
+- **Bộ nhớ:** O(E) cho đồ thị, ngăn xếp và kết quả.
+
+### Sau bài này bạn nên biết
+
+- **"Dùng mọi cạnh đúng một lần"** là tín hiệu của đường đi Euler và thuật toán Hierholzer.
+- Hierholzer thêm đỉnh vào kết quả **khi rời khỏi** nó (hậu thứ tự), rồi đảo ngược: đây là chìa khóa xử lý ngõ cụt mà không cần quay lui.
+- Vé có thể **trùng nhau** (cùng cặp đi, đến), nên dùng danh sách chứ không dùng tập hợp.
+- Viết bằng ngăn xếp tường minh để tránh đệ quy sâu.
+
+### Bài nâng cao gợi ý
+
+- [753. Cracking the Safe](https://leetcode.com/problems/cracking-the-safe/): dựng chuỗi de Bruijn, thực chất là một chu trình Euler.
+- [2097. Valid Arrangement of Pairs](https://leetcode.com/problems/valid-arrangement-of-pairs/): đường Euler tổng quát, phải tự tìm đỉnh xuất phát theo bậc vào, bậc ra.
+- [207. Course Schedule](#p0207): một bài đồ thị có hướng khác, để phân biệt "mỗi cạnh một lần" với "thứ tự tô pô".
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Array, Depth-First Search, Graph Theory, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Sorting, String)
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p0399"></a>399. Evaluate Division
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Shortest Path, Bellman–Ford Algorithm, Floyd–Warshall Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-division/) · [Lời giải 4 ngôn ngữ](../../medium/0399-evaluate-division/)
+
+### Bài toán hỏi gì
+
+Ta biết một số tỉ số dạng `a / b = v` giữa các biến được đặt tên. Với mỗi truy vấn `c / d`, hãy tính giá trị nếu có thể suy ra từ các tỉ số đã biết, ngược lại trả về `-1.0` (kể cả khi biến chưa từng xuất hiện).
+
+### Cách nghĩ
+
+- **Mô hình hóa thành đồ thị:** mỗi biến là một đỉnh; `a / b = v` cho cạnh `a → b` trọng số `v` và cạnh `b → a` trọng số `1/v`. Truy vấn `c / d` là **tích các trọng số trên một đường đi** từ `c` tới `d`. Không có đường đi thì trả về -1.
+- **Cách 1, DFS/BFS cho mỗi truy vấn:** O(V + E) mỗi truy vấn. Với dữ liệu nhỏ của đề, cách này hoàn toàn ổn và là cách nghĩ đầu tiên nên có.
+- **Câu hỏi mở khóa:** *"Có thể biểu diễn mọi biến trong cùng một nhóm theo **một biến đại diện** không?"* Có: nếu các biến liên thông thì mỗi biến bằng một hằng số nhân với đại diện của nhóm. Khi đó `c / d = (c / gốc) / (d / gốc)`.
+- Đây đúng là **union-find có trọng số**: ngoài `parent[x]`, lưu thêm `weight[x] = x / parent[x]`. Hàm `find` vừa tìm gốc vừa **nén đường đi** và nhân dồn trọng số để `weight[x]` trở thành `x / gốc`.
+- **Hợp nhất `a / b = v`:** biết `a = wa · ra` và `b = wb · rb`. Gắn `ra` dưới `rb` thì cần `ra / rb`. Từ `a = v · b` suy ra `wa · ra = v · wb · rb`, nên `ra / rb = v · wb / wa`.
+- Hai biến khác gốc nghĩa là không liên thông, đáp án -1. Biến lạ cũng -1, kể cả truy vấn `x / x` với `x` lạ.
+
+### Kiến thức cần có trước
+
+- Duyệt đồ thị DFS/BFS (xem [200. Number of Islands](#p0200)).
+- Union-find cơ bản với nén đường đi (xem [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) cho một ứng dụng).
+- Tính chất bắc cầu của tỉ số: `a/b · b/c = a/c`.
+
+### Ý tưởng và sơ đồ
+
+Đồ thị của ví dụ `a / b = 2`, `b / c = 3`:
+
+```mermaid
+flowchart LR
+    A(("a")) -- "2" --> B(("b"))
+    B -- "1/2" --> A
+    B -- "3" --> C(("c"))
+    C -- "1/3" --> B
+```
+
+Truy vấn `a / c` là tích trên đường `a → b → c`: `2 · 3 = 6`.
+
+Cùng ví dụ bằng union-find có trọng số (`weight[x] = x / parent[x]`):
+
+```mermaid
+flowchart TD
+    S["Ban đầu: mỗi biến là gốc, weight = 1"] --> U1["a/b = 2: gắn a dưới b<br/>weight[a] = 2·1/1 = 2"]
+    U1 --> U2["b/c = 3: gắn b dưới c<br/>weight[b] = 3·1/1 = 3"]
+    U2 --> F["find(a): a → b → c<br/>nén: weight[a] = 2·3 = 6"]
+    F --> Q["a/c = weight[a] / weight[c] = 6 / 1 = 6"]
+    Q --> R(["b/a = 3 / 6 = 0.5"])
+```
+
+### Các bước giải
+
+1. Với mỗi phương trình `a / b = v`: thêm biến mới làm gốc với trọng số 1.
+2. Tìm `ra = find(a)`, `rb = find(b)`. Nếu khác nhau: `parent[ra] = rb`, `weight[ra] = v · weight[b] / weight[a]`.
+3. Với mỗi truy vấn `c / d`: nếu một trong hai biến chưa biết, hoặc `find(c) != find(d)`, trả về `-1.0`; ngược lại trả về `weight[c] / weight[d]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((E + Q) · α(V)), gần tuyến tính, với E phương trình, Q truy vấn và V biến.
+- **Bộ nhớ:** O(V) cho hai bảng `parent` và `weight`.
+
+### Sau bài này bạn nên biết
+
+- **Union-find có trọng số** trả lời câu hỏi "quan hệ giữa hai phần tử" chứ không chỉ "có cùng nhóm không". Mẫu này dùng cho tỉ số, hiệu số, chẵn lẻ...
+- Luôn nhớ thứ tự: gọi `find` để cập nhật trọng số **trước khi** đọc `weight[x]`.
+- Bẫy: biến chưa xuất hiện trả về -1 ngay cả với `x / x`; còn biến đã biết thì `x / x = 1`.
+- Kết quả là số thực, so sánh với sai số nhỏ thay vì so bằng tuyệt đối.
+
+### Bài nâng cao gợi ý
+
+- [547. Number of Provinces](https://leetcode.com/problems/number-of-provinces/): union-find hoặc DFS cơ bản để đếm thành phần liên thông.
+- [990. Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/): union-find trên các ràng buộc bằng và khác giữa biến.
+- [684. Redundant Connection](https://leetcode.com/problems/redundant-connection/): union-find phát hiện cạnh tạo chu trình.
+- [721. Accounts Merge](https://leetcode.com/problems/accounts-merge/): gộp nhóm theo khóa chuỗi, luyện union-find với bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
+- [332. Reconstruct Itinerary](#p0332) (Array, Depth-First Search, Graph Theory, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, String)
+- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)

@@ -41,6 +41,10 @@ flowchart TD
 | 134 | [Gas Station](#p0134) | Trung bình | Greedy single pass: reset the start when the tank goes negative |
 | 135 | [Candy](#p0135) | Khó | Two greedy passes, left-to-right then right-to-left |
 | 179 | [Largest Number](#p0179) | Trung bình | Sort by the concatenation comparator a+b vs b+a |
+| 321 | [Create Maximum Number](#p0321) | Khó | Split k, monotonic-stack pick, greedy suffix merge |
+| 330 | [Patching Array](#p0330) | Khó | Greedy reach of covered sums [1, miss) |
+| 334 | [Increasing Triplet Subsequence](#p0334) | Trung bình | Greedy: track smallest first and second |
+| 376 | [Wiggle Subsequence](#p0376) | Trung bình | Two-state DP (last step up / down) in O(1) space |
 
 ---
 
@@ -123,10 +127,10 @@ Mảng một phần tử trả về 0 vì vòng lặp không chạy lần nào.
 
 - [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
+- [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
-- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
 
 ---
 
@@ -209,10 +213,10 @@ flowchart LR
 
 - [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
+- [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
-- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
 
 ---
 
@@ -293,16 +297,16 @@ stateDiagram-v2
 - [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123): giới hạn tối đa hai giao dịch, tham lam không còn đúng, phải dùng DP nhiều trạng thái.
 - [188. Best Time to Buy and Sell Stock IV](10-quy-hoach-dong.md#p0188): tổng quát lên k giao dịch.
 - [714. Best Time to Buy and Sell Stock with Transaction Fee](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/): mỗi giao dịch mất phí, chính máy trạng thái hai trạng thái ở trên giải được.
-- [309. Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/): thêm trạng thái "đang nghỉ" sau khi bán.
+- [309. Best Time to Buy and Sell Stock with Cooldown](10-quy-hoach-dong.md#p0309): thêm trạng thái "đang nghỉ" sau khi bán.
 
 ### Bài liên quan (cùng tag)
 
 - [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
+- [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
-- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
 
 ---
 
@@ -540,14 +544,356 @@ Cặp `[121, 12]` cũng đáng chú ý: `'12112'` < `'12121'`, nên 12 đứng t
 ### Bài nâng cao gợi ý
 
 - [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/): tham lam trên các chữ số với ngăn xếp đơn điệu để tạo số nhỏ nhất.
-- [321. Create Maximum Number](https://leetcode.com/problems/create-maximum-number/): ghép hai mảng chữ số thành số lớn nhất; khó hơn nhiều, dùng lại ý so sánh chuỗi khi trộn.
+- [321. Create Maximum Number](#p0321): ghép hai mảng chữ số thành số lớn nhất; khó hơn nhiều, dùng lại ý so sánh chuỗi khi trộn.
 - [1029. Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/): một bài tham lam khác mà thứ tự sắp xếp đến từ lập luận trao đổi hai phần tử.
 
 ### Bài liên quan (cùng tag)
 
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Sorting, String)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+
+---
+
+## <a id="p0321"></a>321. Create Maximum Number
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/create-maximum-number/) · [Lời giải 4 ngôn ngữ](../../hard/0321-create-maximum-number/)
+
+### Bài toán hỏi gì
+
+Có hai mảng chữ số. Chọn tổng cộng `k` chữ số từ hai mảng (trong mỗi mảng phải giữ nguyên thứ tự ban đầu) để ghép thành số `k` chữ số lớn nhất có thể. Trả về các chữ số của số đó.
+
+### Cách nghĩ
+
+- **Vét cạn:** chọn tập con từ mỗi mảng rồi thử mọi cách xen kẽ, số trường hợp bùng nổ theo cấp số mũ.
+- **Tách bài toán:** cái khó là ba quyết định đan vào nhau. Hãy gỡ chúng ra:
+  1. Lấy bao nhiêu chữ số từ mỗi mảng? Chỉ có tối đa `k + 1` cách chia `i` và `k - i`, cứ thử hết.
+  2. Khi đã biết phải lấy đúng `t` chữ số từ **một** mảng, dãy con lớn nhất là gì? Đây là bài "xóa bớt chữ số để được số lớn nhất", giải tham lam bằng **ngăn xếp đơn điệu**: gặp chữ số lớn hơn đỉnh ngăn xếp thì bỏ đỉnh đi (nếu còn quyền bỏ), vì chữ số lớn đứng càng sớm càng tốt.
+  3. Ghép hai dãy đã chọn thành dãy lớn nhất: giống bước trộn của merge sort, nhưng tiêu chí là **so sánh cả phần đuôi còn lại**, không chỉ chữ số đầu.
+- **Câu hỏi mở khóa:** *"Khi hai chữ số đầu bằng nhau, lấy bên nào?"* Lấy bên có phần đuôi lớn hơn theo thứ tự từ điển, vì bên đó sẽ "mở khóa" chữ số lớn sớm hơn. Ví dụ `[6, 7]` và `[6, 0, 4]`: nếu lấy số 6 của mảng hai trước, ta kẹt với số 0; lấy số 6 của mảng một thì số 7 được đưa lên ngay.
+- Tại sao tách được? Vì với một cách chia cố định, dãy tốt nhất từ mỗi mảng luôn là dãy con lớn nhất độ dài đó: thay nó bằng dãy nhỏ hơn không bao giờ làm kết quả trộn lớn hơn.
+
+### Kiến thức cần có trước
+
+- So sánh dãy theo thứ tự từ điển.
+- Ngăn xếp đơn điệu (xem [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) cho mẫu "bỏ phần tử khi gặp phần tử mạnh hơn").
+- Trộn hai dãy đã sắp xếp ([88. Merge Sorted Array](02-hai-con-tro.md#p0088)).
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc lời giải gồm ba tầng:
+
+```mermaid
+flowchart TD
+    S["Thử mọi cách chia: i từ mảng 1, k - i từ mảng 2"] --> P1["pick(nums1, i)<br/>ngăn xếp đơn điệu"]
+    S --> P2["pick(nums2, k - i)<br/>ngăn xếp đơn điệu"]
+    P1 --> M["merge: lấy từ bên có<br/>phần đuôi lớn hơn"]
+    P2 --> M
+    M --> C{"Lớn hơn kết quả tốt nhất?"}
+    C -- "Có" --> B["Cập nhật best"]
+    C -- "Không" --> N["Cách chia tiếp theo"]
+    B --> N
+```
+
+Chọn 3 chữ số lớn nhất từ `[9, 1, 2, 5, 8, 3]` (được bỏ 3 chữ số):
+
+```mermaid
+flowchart LR
+    A["9: [9]"] --> B["1: [9, 1]"]
+    B --> C["2: bỏ 1 → [9, 2]"]
+    C --> D["5: bỏ 2 → [9, 5]"]
+    D --> E["8: bỏ 5 → [9, 8]"]
+    E --> F["3: [9, 8, 3]<br/>hết quyền bỏ"]
+    F --> R(["Kết quả [9, 8, 3]"])
+```
+
+### Các bước giải
+
+1. Với mỗi `i` trong khoảng `max(0, k - n2)` đến `min(k, n1)`:
+   1. Lấy `a` = dãy con lớn nhất độ dài `i` của `nums1`, `b` = dãy con lớn nhất độ dài `k - i` của `nums2` (ngăn xếp, được phép bỏ `len - t` phần tử).
+   2. Trộn: ở mỗi bước so sánh đuôi `a[x:]` với `b[y:]`, lấy phần tử đầu của bên lớn hơn.
+   3. Giữ ứng viên lớn nhất.
+2. Trả về ứng viên tốt nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k · (m + n + k²)) trong trường hợp xấu nhất: `k + 1` cách chia, mỗi lần chọn là tuyến tính, mỗi lần trộn có thể phải so sánh đuôi O(k) ở mỗi bước. Thực tế gần tuyến tính.
+- **Bộ nhớ:** O(m + n + k) cho các dãy tạm.
+
+### Sau bài này bạn nên biết
+
+- **Chia một bài khó thành các bài con quen thuộc** khi có một tham số nhỏ để duyệt (ở đây là cách chia `i`).
+- Mẫu **"dãy con lớn nhất / nhỏ nhất độ dài t"** bằng ngăn xếp đơn điệu với ngân sách số phần tử được bỏ.
+- Khi trộn tham lam mà hai đầu bằng nhau, **phải nhìn xa hơn** (so sánh cả đuôi). Chỉ so chữ số đầu là lỗi kinh điển của bài này.
+- Nhớ giới hạn ngân sách: hết quyền bỏ thì phải giữ lại, và cắt ngăn xếp về đúng `t` phần tử ở cuối.
+
+### Bài nâng cao gợi ý
+
+- [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/): bài con "chọn dãy nhỏ nhất bằng ngăn xếp" ở dạng thuần túy.
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316): ngăn xếp đơn điệu kèm điều kiện "phần tử này còn xuất hiện về sau không".
+- [1673. Find the Most Competitive Subsequence](https://leetcode.com/problems/find-the-most-competitive-subsequence/): đúng bước `pick` nhưng lấy dãy nhỏ nhất.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy, Two Pointers)
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Monotonic Stack, Stack)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
+
+---
+
+## <a id="p0330"></a>330. Patching Array
+
+**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/patching-array/) · [Lời giải 4 ngôn ngữ](../../hard/0330-patching-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên dương đã sắp xếp và một số `n`. Cần thêm ít số nhất vào mảng để mọi giá trị từ 1 đến `n` đều viết được thành tổng của một vài phần tử trong mảng. Trả về số lượng phải thêm.
+
+### Cách nghĩ
+
+- **Vét cạn:** liệt kê mọi tổng con là 2ᵏ khả năng, còn `n` có thể tới khoảng 2·10⁹. Hoàn toàn không khả thi; phải có một bất biến gọn.
+- **Câu hỏi mở khóa:** *"Nếu ta đã tạo được mọi tổng trong `[1, miss)`, thêm một số `x` thì tạo được những gì?"* Mọi tổng cũ, cộng thêm mọi tổng cũ cộng `x`, tức là `[x, miss + x)`. Nếu `x <= miss`, hai khoảng nối liền nhau thành `[1, miss + x)`. Nếu `x > miss` thì giá trị `miss` vẫn bị hổng.
+- Như vậy chỉ cần theo dõi **một số `miss`**: giá trị nhỏ nhất chưa tạo được.
+  - Phần tử tiếp theo của mảng `<= miss`: dùng nó, `miss += x`. Không tốn gì.
+  - Ngược lại: bắt buộc phải thêm một số, vì không còn cách nào tạo ra `miss`. Thêm số nào? Số thêm vào phải `<= miss` mới vá được lỗ, và càng lớn thì phạm vi càng rộng, nên **thêm chính `miss`**, phạm vi tăng gấp đôi thành `[1, 2·miss)`.
+- Mỗi lần vá, `miss` ít nhất gấp đôi, nên số lần vá chỉ là O(log n). Đây là một lập luận **tham lam** chuẩn: lựa chọn tốt nhất tại chỗ không bao giờ làm hỏng tương lai, vì phạm vi lớn hơn luôn tốt hơn.
+
+### Kiến thức cần có trước
+
+- Lập luận bất biến ("mọi giá trị trong `[1, miss)` đều tạo được").
+- Tư duy tham lam kiểu "mở rộng tầm với" như [55. Jump Game](#p0055) và [45. Jump Game II](#p0045).
+
+### Ý tưởng và sơ đồ
+
+Quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    S["miss = 1, patches = 0"] --> Q{"miss <= n?"}
+    Q -- "Không" --> R(["Trả về patches"])
+    Q -- "Có" --> C{"Còn phần tử x <= miss?"}
+    C -- "Có" --> U["miss += x<br/>sang phần tử tiếp"]
+    C -- "Không" --> P["Thêm số miss:<br/>miss *= 2, patches += 1"]
+    U --> Q
+    P --> Q
+```
+
+Ví dụ `nums = [1, 5, 10]`, `n = 20`:
+
+```mermaid
+flowchart LR
+    A["miss = 1<br/>dùng 1 → 2"] --> B["5 > 2: vá 2<br/>miss = 4"]
+    B --> C["5 > 4: vá 4<br/>miss = 8"]
+    C --> D["dùng 5<br/>miss = 13"]
+    D --> E["dùng 10<br/>miss = 23 > 20"]
+    E --> R(["2 lần vá"])
+```
+
+### Các bước giải
+
+1. `miss = 1`, `i = 0`, `patches = 0`.
+2. Trong khi `miss <= n`:
+   - nếu `i` còn trong mảng và `nums[i] <= miss`: `miss += nums[i]`, tăng `i`;
+   - ngược lại: `miss += miss`, tăng `patches`.
+3. Trả về `patches`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(len(nums) + log n): mỗi phần tử dùng một lần, mỗi lần vá gấp đôi `miss`.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tầm với liên tục `[1, miss)`"** cho các bài về tổng tập con của số dương: phần tử mới chỉ có ích nếu không vượt quá `miss`.
+- Khi buộc phải chọn, hãy chọn **phần tử lớn nhất vẫn giữ được tính liên tục**.
+- `miss` có thể vượt giới hạn 32 bit ngay trước khi vòng lặp dừng (ví dụ `n` gần 2³¹): dùng `long` trong C#.
+- Mảng đã sắp xếp là điều kiện quan trọng; nếu chưa sắp xếp, phải sắp xếp trước.
+
+### Bài nâng cao gợi ý
+
+- [1798. Maximum Number of Consecutive Values You Can Make](https://leetcode.com/problems/maximum-number-of-consecutive-values-you-can-make/): cùng bất biến `[0, miss)`, đếm tầm với thay vì vá.
+- [2952. Minimum Number of Coins to be Added](https://leetcode.com/problems/minimum-number-of-coins-to-be-added/): gần như cùng bài, mảng chưa sắp xếp.
+- [45. Jump Game II](#p0045): một dạng tham lam "mở rộng tầm với" khác trên mảng.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p0334"></a>334. Increasing Triplet Subsequence
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/increasing-triplet-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/0334-increasing-triplet-subsequence/)
+
+### Bài toán hỏi gì
+
+Kiểm tra xem mảng có ba chỉ số `i < j < k` mà `nums[i] < nums[j] < nums[k]` hay không, với yêu cầu O(n) thời gian và O(1) bộ nhớ.
+
+### Cách nghĩ
+
+- **Vét cạn:** ba vòng lặp, O(n³).
+- **Cải tiến:** với mỗi `j`, cần biết "bên trái có số nhỏ hơn không" và "bên phải có số lớn hơn không". Mảng min tiền tố và max hậu tố cho O(n) thời gian nhưng O(n) bộ nhớ.
+- **Câu hỏi mở khóa:** *"Đi từ trái sang, cần nhớ ít nhất những gì để biết một số mới có hoàn thành bộ ba?"* Chỉ cần hai giá trị:
+  - `first`: số nhỏ nhất đã gặp;
+  - `second`: số nhỏ nhất đã gặp mà **có một số nhỏ hơn đứng trước nó**, tức là phần tử giữa tốt nhất của một cặp tăng.
+- Gặp `x`: nếu `x <= first` thì cập nhật `first`; nếu không mà `x <= second` thì cập nhật `second`; nếu không nữa thì `x > second`, và `second` đã có một số nhỏ hơn đứng trước, nên bộ ba tồn tại.
+- **Điểm hay gây băn khoăn:** khi `first` được thay bằng một số nhỏ hơn nằm **sau** `second`, cặp `(first, second)` không còn đúng thứ tự. Nhưng điều đó không sao: `second` vẫn giữ nguyên ý nghĩa "đã từng có một số nhỏ hơn đứng trước nó". `first` mới chỉ chuẩn bị cho một cặp tốt hơn trong tương lai.
+- Đây là thuật toán patience sorting của bài dãy tăng dài nhất, giới hạn ở độ dài 3: `first` và `second` chính là `tails[0]` và `tails[1]`.
+
+### Kiến thức cần có trước
+
+- Bài dãy tăng dài nhất và mảng `tails` ([300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300)).
+- Tư duy tham lam "giữ giá trị nhỏ nhất có thể".
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho mỗi phần tử:
+
+```mermaid
+flowchart TD
+    X["Đọc x"] --> A{"x <= first?"}
+    A -- "Có" --> F["first = x"]
+    A -- "Không" --> B{"x <= second?"}
+    B -- "Có" --> S["second = x"]
+    B -- "Không" --> T(["true: first < second < x"])
+    F --> X
+    S --> X
+```
+
+Ví dụ `[2, 1, 5, 0, 4, 6]`:
+
+```mermaid
+flowchart LR
+    A["2: first=2"] --> B["1: first=1"] --> C["5: second=5"]
+    C --> D["0: first=0<br/>second vẫn 5"] --> E["4: second=4"] --> F(["6 > 4: true<br/>bộ ba 1, 4, 6"])
+```
+
+Lưu ý ở bước số 0: `first = 0` đứng sau `second = 4` về vị trí, nhưng bộ ba thật sự là `1, 4, 6` (số 1 đứng trước số 4).
+
+### Các bước giải
+
+1. `first = second = +∞`.
+2. Với mỗi `x`: nếu `x <= first` thì `first = x`; ngược lại nếu `x <= second` thì `second = x`; ngược lại trả về true.
+3. Hết mảng thì trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), hai biến.
+
+### Sau bài này bạn nên biết
+
+- Dùng `<=` chứ không dùng `<` khi so sánh, để các giá trị **bằng nhau** không bị coi là tăng ngặt.
+- Biến trạng thái không nhất thiết là "một lời giải thật", chỉ cần giữ đúng một **bất biến** đủ để kết luận.
+- Ý tưởng mở rộng được thành `tails` cho dãy tăng độ dài k bất kỳ, với tìm nhị phân.
+- Trong C#, nếu dùng `int.MaxValue` làm vô cùng thì một phần tử bằng `int.MaxValue` vẫn được xử lý đúng nhờ phép `<=`; dùng `long` cho chắc chắn.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): tổng quát lên độ dài bất kỳ với `tails` và tìm nhị phân.
+- [456. 132 Pattern](https://leetcode.com/problems/132-pattern/): một mẫu ba phần tử khác, cần ngăn xếp đơn điệu.
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): dãy tăng dài nhất trên hai chiều.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p0376"></a>376. Wiggle Subsequence
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/wiggle-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/0376-wiggle-subsequence/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, tìm độ dài dãy con dài nhất mà hiệu giữa hai phần tử liên tiếp **đổi dấu luân phiên** (lên, xuống, lên, ... hoặc xuống, lên, xuống, ...); hiệu bằng 0 không được tính. Một phần tử đơn lẻ cũng là một dãy hợp lệ.
+
+### Cách nghĩ
+
+- **DP O(n²) tự nhiên:** giống dãy con tăng dài nhất, nhưng phải biết bước cuối là lên hay xuống. Gọi `up[i]` (bước cuối đi lên) và `down[i]` (bước cuối đi xuống) cho dãy kết thúc tại `i`, rồi xét mọi `j < i`. Đúng nhưng O(n²).
+- **Câu hỏi mở khóa:** *"Có thật cần xét mọi `j` phía trước không?"*. Hãy vẽ mảng thành **đồ thị đường gấp khúc**. Một dãy lượn sóng tốt nhất chỉ cần lấy **một điểm ở mỗi đỉnh và mỗi đáy** của đường gấp khúc. Mỗi lần hướng đi thay đổi ngặt giữa hai phần tử kề nhau là xuất hiện một đỉnh hoặc đáy mới.
+- Vì vậy chỉ cần so sánh với **phần tử ngay trước**:
+  - nếu `nums[i] > nums[i-1]`: dãy tốt nhất kết thúc bằng bước lên là dãy tốt nhất kết thúc bằng bước xuống cộng thêm phần tử này, `up = down + 1`;
+  - nếu `nums[i] < nums[i-1]`: `down = up + 1`;
+  - nếu bằng nhau: không thay đổi gì.
+- Đây vừa là DP (hai trạng thái) vừa là **tham lam** (đếm số lần đổi hướng); hai góc nhìn cho cùng một công thức. Chỉ cần hai biến, không cần mảng.
+
+### Kiến thức cần có trước
+
+- DP "kết thúc tại i" như dãy con tăng dài nhất ([300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300)).
+- DP nhiều trạng thái: một vị trí có vài "chế độ" khác nhau, mỗi chế độ một biến.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 7, 4, 9, 2, 5]`, mọi bước đều đổi hướng nên cả mảng là đáp án:
+
+```mermaid
+flowchart LR
+    A["1<br/>up = 1, down = 1"] -- "lên" --> B["7<br/>up = 2"]
+    B -- "xuống" --> C["4<br/>down = 3"]
+    C -- "lên" --> D["9<br/>up = 4"]
+    D -- "xuống" --> E["2<br/>down = 5"]
+    E -- "lên" --> F["5<br/>up = 6"]
+    F --> R(["max = 6"])
+```
+
+Quy tắc cập nhật tại mỗi bước, hai trạng thái nuôi lẫn nhau:
+
+```mermaid
+stateDiagram-v2
+    Up: up (bước cuối đi lên)
+    Down: down (bước cuối đi xuống)
+    Down --> Up: gặp phần tử lớn hơn, up = down + 1
+    Up --> Down: gặp phần tử nhỏ hơn, down = up + 1
+```
+
+Trong đoạn đơn điệu như `[1, 2, 3, 4]`, `up` cứ được gán lại `down + 1 = 2`, nghĩa là ta "trượt" điểm đỉnh đến phần tử cao nhất mà độ dài không tăng.
+
+### Các bước giải
+
+1. Khởi tạo `up = 1`, `down = 1`.
+2. Với mỗi `i` từ 1: nếu tăng thì `up = down + 1`; nếu giảm thì `down = up + 1`; nếu bằng thì bỏ qua.
+3. Trả về `max(up, down)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi DP "kết thúc tại i" có nhiều chế độ (lên/xuống, mua/bán, có/không), hãy dùng **một biến cho mỗi chế độ**.
+- Hình dung mảng như **đồ thị đỉnh và đáy** giúp thấy ngay lời giải tham lam: đếm số lần đổi hướng.
+- Phần tử bằng nhau là cái bẫy: chúng không tạo bước lên hay xuống, phải bỏ qua chứ không được đặt lại bộ đếm.
+- Một DP O(n²) đúng thường là bước đệm tốt để phát hiện cấu trúc cho phép rút gọn xuống O(n).
+
+### Bài nâng cao gợi ý
+
+- [978. Longest Turbulent Subarray](https://leetcode.com/problems/longest-turbulent-subarray/): cùng ý lượn sóng nhưng với **đoạn con liên tiếp**, dùng cửa sổ trượt hoặc hai biến.
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): khuôn mẫu dãy con "kết thúc tại i".
+- [122. Best Time to Buy and Sell Stock II](#p0122): cộng mọi đoạn đi lên, một bài khác dựa trên đỉnh và đáy của đồ thị giá.
+
+### Bài liên quan (cùng tag)
+
+- [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)

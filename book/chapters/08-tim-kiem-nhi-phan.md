@@ -52,6 +52,8 @@ flowchart TD
 | 240 | [Search a 2D Matrix II](#p0240) | Trung bình | Staircase search from the top-right corner |
 | 275 | [H-Index II](#p0275) | Trung bình | Binary search for the first i with citations[i] >= n - i |
 | 278 | [First Bad Version](#p0278) | Dễ | Binary search for the first true of a monotone predicate |
+| 374 | [Guess Number Higher or Lower](#p0374) | Dễ | Binary search on a three-way answer |
+| 378 | [Kth Smallest Element in a Sorted Matrix](#p0378) | Trung bình | Binary search on the value + staircase count |
 
 ---
 
@@ -141,11 +143,11 @@ Kiểm tra: gộp lại là `1 3 7 8 9 10 11`, phần tử giữa đúng là 8. 
 ### Bài liên quan (cùng tag)
 
 - [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Divide and Conquer)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Divide and Conquer)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Divide and Conquer)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
-- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Divide and Conquer)
-- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 
 ---
 
@@ -466,7 +468,7 @@ Về tràn số: `mid` có thể tới khoảng 10⁹, `mid * mid` khoảng 10¹
 
 ### Bài nâng cao gợi ý
 
-- [367. Valid Perfect Square](https://leetcode.com/problems/valid-perfect-square/): cùng cách tìm, chỉ khác câu hỏi cuối "có bằng đúng không".
+- [367. Valid Perfect Square](05-toan-va-bit.md#p0367): cùng cách tìm, chỉ khác câu hỏi cuối "có bằng đúng không".
 - [50. Pow(x, n)](05-toan-va-bit.md#p0050): phép lũy thừa nhanh, cũng dựa trên ý tưởng chia đôi số mũ.
 - [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): binary search trên miền đáp án với điều kiện phức tạp hơn (tốc độ ăn đủ nhanh hay chưa).
 - [1011. Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/): cùng khuôn "tìm giá trị nhỏ nhất thỏa điều kiện kiểm tra được bằng tham lam".
@@ -474,11 +476,11 @@ Về tràn số: `mid` có thể tới khoảng 10⁹, `mid * mid` khoảng 10¹
 ### Bài liên quan (cùng tag)
 
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
+- [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
+- [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
 - [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
 - [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
-- [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
 
 ---
 
@@ -551,17 +553,17 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [240. Search a 2D Matrix II](#p0240): chỉ hàng và cột riêng lẻ tăng dần, không còn làm phẳng được; dùng "bước cầu thang" từ góc trên phải, O(m + n).
-- [378. Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/): binary search trên miền giá trị, đếm số phần tử ≤ mid bằng bước cầu thang.
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378): binary search trên miền giá trị, đếm số phần tử ≤ mid bằng bước cầu thang.
 - [33. Search in Rotated Sorted Array](#p0033): binary search khi thứ tự bị phá một phần do xoay mảng.
 
 ### Bài liên quan (cùng tag)
 
 - [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Matrix)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
-- [35. Search Insert Position](#p0035) (Array, Binary Search)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 
 ---
 
@@ -979,7 +981,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [378. Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/): cùng loại ma trận; tìm kiếm nhị phân trên giá trị kết hợp đếm bằng bước bậc thang.
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378): cùng loại ma trận; tìm kiếm nhị phân trên giá trị kết hợp đếm bằng bước bậc thang.
 - [1351. Count Negative Numbers in a Sorted Matrix](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/): đếm theo đường bậc thang trong O(m + n).
 - [74. Search a 2D Matrix](#p0074): so sánh để thấy khi nào ma trận trải phẳng được.
 - [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167): hai con trỏ trên mảng sắp xếp, phiên bản một chiều của cùng ý tưởng loại bỏ.
@@ -988,10 +990,10 @@ flowchart TD
 
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search, Divide and Conquer)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
-- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
-- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
-- [35. Search Insert Position](#p0035) (Array, Binary Search)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Divide and Conquer)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Divide and Conquer)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Matrix)
 
 ---
 
@@ -1144,15 +1146,179 @@ Mỗi ngôn ngữ nhận `isBadVersion` theo cách của LeetCode: biến toàn 
 ### Bài nâng cao gợi ý
 
 - [34. Find First and Last Position of Element in Sorted Array](#p0034): tìm vị trí đầu và cuối của một giá trị, chính là hai lần "tìm `true` đầu tiên".
-- [374. Guess Number Higher or Lower](https://leetcode.com/problems/guess-number-higher-or-lower/): một bài tương tác khác, câu trả lời có ba trạng thái.
+- [374. Guess Number Higher or Lower](#p0374): một bài tương tác khác, câu trả lời có ba trạng thái.
 - [153. Find Minimum in Rotated Sorted Array](#p0153): tìm điểm xoay của mảng đã xoay; mệnh đề đơn điệu là "phần tử nhỏ hơn hoặc bằng phần tử cuối".
 - [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): tìm kiếm nhị phân trên đáp án, mệnh đề là "tốc độ này có kịp không".
 
 ### Bài liên quan (cùng tag)
 
+- [374. Guess Number Higher or Lower](#p0374) (Binary Search, Interactive)
 - [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Binary Search)
 - [35. Search Insert Position](#p0035) (Binary Search)
 - [69. Sqrt(x)](#p0069) (Binary Search)
-- [74. Search a 2D Matrix](#p0074) (Binary Search)
+
+---
+
+## <a id="p0374"></a>374. Guess Number Higher or Lower
+
+**Độ khó:** Dễ · **Tag:** Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/guess-number-higher-or-lower/) · [Lời giải 4 ngôn ngữ](../../easy/0374-guess-number-higher-or-lower/)
+
+### Bài toán hỏi gì
+
+Có một số bí mật trong đoạn `1..n`. Ta được gọi hàm `guess(num)`, hàm cho biết `num` lớn hơn số bí mật (`-1`), nhỏ hơn (`1`) hay đúng bằng (`0`). Hãy tìm số bí mật.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đoán lần lượt `1, 2, 3, ...`. Tệ nhất `n` lần gọi, mà `n` có thể gần 2^31: không chấp nhận được.
+- **Quan sát:** mỗi câu trả lời chia các ứng viên thành ba phần, "nhỏ hơn `num`", "chính `num`" và "lớn hơn `num`", và cho biết đáp án nằm ở phần nào. Đây là trò chơi "đoán số" quen thuộc: người chơi giỏi luôn đoán **ở giữa** khoảng còn lại để loại đi một nửa.
+- **Khác với [278. First Bad Version](#p0278):** ở bài đó câu trả lời chỉ có hai trạng thái nên phải giữ `mid` lại trong khoảng. Ở đây có trạng thái thứ ba "đúng rồi", nên dừng ngay khi gặp `0`, và cả hai nhánh còn lại đều **loại được `mid`**: dùng khoảng đóng `[lo, hi]` với `while lo <= hi`, `hi = mid - 1`, `lo = mid + 1`.
+- **Chú ý chiều của dấu:** `-1` nói về **số mình đoán** (đoán quá cao), nên phải tìm tiếp ở bên trái. Đọc nhầm chiều là lỗi phổ biến nhất của bài này.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên khoảng đóng ([35. Search Insert Position](#p0035), [704. Binary Search](https://leetcode.com/problems/binary-search/)).
+- Tràn số nguyên 32 bit khi tính `lo + hi`.
+- Bài tương tác: hàm `guess` do hệ thống cung cấp, ta chỉ gọi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 10`, số bí mật là `6`:
+
+```mermaid
+flowchart TD
+    A["lo = 1, hi = 10<br/>mid = 5: guess = 1 (thấp)"] --> B["lo = 6, hi = 10<br/>mid = 8: guess = -1 (cao)"]
+    B --> C["lo = 6, hi = 7<br/>mid = 6: guess = 0"]
+    C --> D(["đáp án 6"])
+```
+
+Quy tắc cho từng câu trả lời:
+
+```mermaid
+flowchart LR
+    S{"lo <= hi?"} -- "Có" --> M["mid = lo + (hi - lo) / 2<br/>r = guess(mid)"]
+    M --> Q{"r?"}
+    Q -- "0" --> R(["trả mid"])
+    Q -- "-1: đoán cao" --> H["hi = mid - 1"] --> S
+    Q -- "1: đoán thấp" --> L["lo = mid + 1"] --> S
+```
+
+Mỗi ngôn ngữ nhận `guess` theo cách của LeetCode: biến toàn cục trong Python và JS/TS (TypeScript khai báo bằng `declare function guess`), lớp cha `GuessGame` trong C#. Bộ kiểm thử đếm số lần gọi và đánh trượt ngay khi vượt `2 * bits(n) + 2` lần, nên lời giải quét tuyến tính không qua được.
+
+### Các bước giải
+
+1. `lo = 1`, `hi = n`.
+2. Trong khi `lo <= hi`: `mid = lo + (hi - lo) / 2`, `r = guess(mid)`.
+3. Nếu `r == 0` trả `mid`; nếu `r < 0` thì `hi = mid - 1`; ngược lại `lo = mid + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) lần gọi `guess`, nhiều nhất khoảng 32 lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Hai khuôn tìm kiếm nhị phân: **khoảng đóng có điểm dừng sớm** (bài này, khi câu hỏi có câu trả lời "đúng") và **tìm `true` đầu tiên** ([278. First Bad Version](#p0278), khi chỉ có đúng/sai).
+- Với khoảng đóng, hai nhánh phải là `mid - 1` và `mid + 1`; viết `hi = mid` ở đây có thể lặp vô hạn.
+- Đọc kỹ quy ước của API tương tác: giá trị trả về nói về *ai* (số mình đoán hay số bí mật)?
+- Tính `mid` an toàn với tràn số.
+
+### Bài nâng cao gợi ý
+
+- [278. First Bad Version](#p0278): cùng dạng tương tác, câu trả lời hai trạng thái.
+- [375. Guess Number Higher or Lower II](10-quy-hoach-dong.md#p0375): mỗi lần đoán sai phải trả tiền; tìm chiến lược tối thiểu chi phí xấu nhất bằng quy hoạch động.
+- [35. Search Insert Position](#p0035): vị trí chèn, khuôn tìm kiếm nhị phân trên mảng đã sắp xếp.
+- [69. Sqrt(x)](#p0069): căn bậc hai nguyên, tìm kiếm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [278. First Bad Version](#p0278) (Binary Search, Interactive)
+- [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Binary Search)
+- [35. Search Insert Position](#p0035) (Binary Search)
+- [69. Sqrt(x)](#p0069) (Binary Search)
+
+---
+
+## <a id="p0378"></a>378. Kth Smallest Element in a Sorted Matrix
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0378-kth-smallest-element-in-a-sorted-matrix/)
+
+### Bài toán hỏi gì
+
+Cho ma trận vuông `n × n` có mỗi hàng và mỗi cột đều tăng dần. Tìm phần tử nhỏ thứ `k` nếu xếp tất cả các phần tử thành một dãy tăng (các giá trị trùng nhau tính riêng). Đề khuyến khích dùng ít hơn O(n²) bộ nhớ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** trải phẳng ma trận, sắp xếp, lấy phần tử thứ `k`. O(n² log n) thời gian và O(n²) bộ nhớ, đúng nhưng bỏ phí cấu trúc đã sắp xếp.
+- **Cách dùng heap:** mỗi hàng là một danh sách đã sắp xếp, nên có thể trộn `n` hàng bằng min-heap và lấy ra `k` lần, giống [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373). O(k log n) thời gian, O(n) bộ nhớ.
+- **Câu hỏi mở khóa:** *"Thay vì tìm vị trí, ta có thể tìm giá trị không?"*. Với một giá trị `v`, gọi `count(v)` là số phần tử `<= v`. Hàm này **không giảm** theo `v`, nên có thể **tìm nhị phân trên giá trị**: tìm `v` nhỏ nhất mà `count(v) >= k`.
+- **Đếm nhanh nhờ cấu trúc bậc thang:** bắt đầu ở góc **dưới trái**. Nếu phần tử `<= v` thì cả cột phía trên nó cũng `<= v` (cột tăng dần), cộng `hàng + 1` rồi sang phải; ngược lại đi lên. Đường đi chỉ có tối đa `2n` bước, nên `count(v)` là O(n). Đây là cùng một đường đi bậc thang như bài tìm kiếm trong ma trận sắp xếp.
+- **Vì sao kết quả luôn là phần tử của ma trận?** Nếu `v` nhỏ nhất thỏa mãn mà không có trong ma trận thì `v - 1` có cùng `count`, mâu thuẫn với "nhỏ nhất".
+
+### Kiến thức cần có trước
+
+- Tìm nhị phân trên đáp án (như [69. Sqrt(x)](#p0069)) và mẫu "tìm giá trị nhỏ nhất thỏa điều kiện".
+- Đường đi bậc thang trên ma trận có hàng/cột tăng ([240. Search a 2D Matrix II](#p0240)).
+- Heap trộn nhiều danh sách ([23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023)) để hiểu phương án thay thế.
+
+### Ý tưởng và sơ đồ
+
+Ma trận `[[1, 5, 9], [10, 11, 13], [12, 13, 15]]`, `k = 8`. Tìm nhị phân trên khoảng giá trị `[1, 15]`:
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = 15"] --> A["mid = 8: count = 2 < 8<br/>lo = 9"]
+    A --> B["mid = 12: count = 6 < 8<br/>lo = 13"]
+    B --> C["mid = 14: count = 8 >= 8<br/>hi = 14"]
+    C --> D["mid = 13: count = 8 >= 8<br/>hi = 13"]
+    D --> R(["lo = hi = 13"])
+```
+
+Đường đi bậc thang khi đếm `count(12)`:
+
+```mermaid
+flowchart LR
+    A["(2,0) = 12 <= 12<br/>+3, sang phải"] --> B["(2,1) = 13 > 12<br/>đi lên"]
+    B --> C["(1,1) = 11 <= 12<br/>+2, sang phải"]
+    C --> D["(1,2) = 13 > 12<br/>đi lên"]
+    D --> E["(0,2) = 9 <= 12<br/>+1, sang phải"]
+    E --> R(["count = 6"])
+```
+
+### Các bước giải
+
+1. Đặt `lo` là phần tử góc trên trái, `hi` là phần tử góc dưới phải.
+2. Khi `lo < hi`: lấy `mid`; nếu `count(mid) >= k` thì `hi = mid`, ngược lại `lo = mid + 1`.
+3. Trả về `lo`.
+4. `count(v)`: đi bậc thang từ góc dưới trái như mô tả trên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · log(max - min)): khoảng 32 lần đếm, mỗi lần O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Tìm nhị phân trên giá trị** là công cụ mạnh cho câu hỏi "phần tử thứ k" khi đếm số phần tử `<= v` dễ hơn tìm trực tiếp.
+- Ma trận hàng/cột tăng có **đường đi bậc thang** O(n) từ góc dưới trái (hoặc trên phải).
+- Dùng điều kiện `count >= k` với `hi = mid` để hội tụ về giá trị nhỏ nhất, và kết quả tự động là một phần tử có thật.
+- Giá trị có thể âm và trải rộng khoảng 2·10⁹: trong C# phải tính `mid` bằng `long` để không tràn.
+
+### Bài nâng cao gợi ý
+
+- [240. Search a 2D Matrix II](#p0240): đường đi bậc thang để tìm một giá trị.
+- [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373): bảng tổng có hàng/cột tăng, giải bằng heap.
+- [668. Kth Smallest Number in Multiplication Table](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/): cùng kỹ thuật tìm nhị phân trên giá trị với bảng cửu chương.
+- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): tìm nhị phân trên giá trị kết hợp hai con trỏ để đếm.
+
+### Bài liên quan (cùng tag)
+
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
+- [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)

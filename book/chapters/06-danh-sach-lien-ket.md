@@ -62,6 +62,7 @@ flowchart TD
 | 206 | [Reverse Linked List](#p0206) | Dễ | Iterative pointer reversal with prev/cur |
 | 234 | [Palindrome Linked List](#p0234) | Dễ | Fast/slow pointers to the middle, reverse the second half, compare |
 | 237 | [Delete Node in a Linked List](#p0237) | Trung bình | Copy the next node's value, then unlink the next node |
+| 328 | [Odd Even Linked List](#p0328) | Trung bình | Two interleaved chains, then link odd tail to even head |
 
 ---
 
@@ -395,8 +396,8 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [148. Sort List](#p0148): sắp xếp trộn trên danh sách liên kết, dùng đúng hàm trộn hai danh sách.
-- [378. Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/): mỗi hàng là một dãy đã sắp xếp; heap k nguồn như cách thay thế ở đây.
-- [373. Find K Pairs with Smallest Sums](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/): lại là "lấy nhỏ nhất từ nhiều dãy đã sắp xếp" bằng heap.
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): mỗi hàng là một dãy đã sắp xếp; heap k nguồn như cách thay thế ở đây.
+- [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373): lại là "lấy nhỏ nhất từ nhiều dãy đã sắp xếp" bằng heap.
 - [264. Ugly Number II](10-quy-hoach-dong.md#p0264): trộn nhiều dãy sinh ra động, chọn phần tử nhỏ nhất ở mỗi bước.
 
 ### Bài liên quan (cùng tag)
@@ -405,8 +406,8 @@ flowchart LR
 - [109. Convert Sorted List to Binary Search Tree](13-cay-nhi-phan.md#p0109) (Divide and Conquer, Linked List)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Divide and Conquer, Heap (Priority Queue))
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Divide and Conquer, Heap (Priority Queue))
-- [2. Add Two Numbers](#p0002) (Linked List)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Divide and Conquer)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Divide and Conquer, Merge Sort)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Divide and Conquer, Merge Sort)
 
 ---
 
@@ -915,7 +916,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [328. Odd Even Linked List](https://leetcode.com/problems/odd-even-linked-list/): chia nút theo vị trí chẵn/lẻ rồi ghép, cùng mẫu.
+- [328. Odd Even Linked List](#p0328): chia nút theo vị trí chẵn/lẻ rồi ghép, cùng mẫu.
 - [75. Sort Colors](02-hai-con-tro.md#p0075): phân hoạch ba nhóm trên mảng (cờ Hà Lan), tại chỗ.
 - [725. Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/): cắt danh sách thành nhiều phần, lại phải cắt đúng `next` ở cuối mỗi phần.
 - [148. Sort List](#p0148): sắp xếp toàn bộ danh sách; phân hoạch hoặc trộn đều dùng được.
@@ -1092,8 +1093,8 @@ Thứ tự lượt 2 và 3 không đảo được: nếu tách trước, mối l
 - [142. Linked List Cycle II](#p0142) (Hash Table, Linked List)
 - [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Hash Table, Linked List)
 - [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List)
+- [355. Design Twitter](15-thiet-ke-cau-truc-du-lieu.md#p0355) (Hash Table, Linked List)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Hash Table)
-- [2. Add Two Numbers](#p0002) (Linked List)
 
 ---
 
@@ -1917,6 +1918,90 @@ Nút đối tượng chứa `1` ban đầu bị tách khỏi danh sách; nút `n
 - [203. Remove Linked List Elements](#p0203): xóa mọi nút có một giá trị cho trước, luyện nút giả.
 - [19. Remove Nth Node From End of List](#p0019): xóa nút thứ n tính từ cuối, cần tìm đúng nút đứng trước bằng hai con trỏ.
 - [2095. Delete the Middle Node of a Linked List](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/): tìm nút đứng trước điểm giữa bằng con trỏ nhanh và chậm.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List)
+- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List)
+- [23. Merge k Sorted Lists](#p0023) (Linked List)
+- [24. Swap Nodes in Pairs](#p0024) (Linked List)
+- [25. Reverse Nodes in k-Group](#p0025) (Linked List)
+
+---
+
+## <a id="p0328"></a>328. Odd Even Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/odd-even-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0328-odd-even-linked-list/)
+
+### Bài toán hỏi gì
+
+Sắp xếp lại một danh sách liên kết đơn sao cho các nút ở vị trí lẻ (thứ 1, 3, 5...) đứng trước, sau đó mới đến các nút ở vị trí chẵn; trong mỗi nhóm giữ nguyên thứ tự cũ. Phải làm ngay trên danh sách với O(1) bộ nhớ phụ.
+
+### Cách nghĩ
+
+- **Cách dễ nhưng tốn bộ nhớ:** chép giá trị ra hai mảng (lẻ, chẵn) rồi ghi lại, mất O(n) bộ nhớ, vi phạm yêu cầu.
+- **Nhìn lại cấu trúc:** nút lẻ và nút chẵn đứng xen kẽ, nên danh sách thực chất là **hai chuỗi đan vào nhau**. Việc cần làm chỉ là "gỡ" hai chuỗi ra rồi nối chuỗi chẵn vào sau chuỗi lẻ.
+- **Câu hỏi mở khóa:** *"Từ một nút lẻ, nút lẻ kế tiếp ở đâu?"* Ngay sau nút chẵn hiện tại: `even.next`. Tương tự, nút chẵn kế tiếp nằm ngay sau nút lẻ mới. Hai con trỏ cứ thế nhảy cóc qua nhau.
+- **Điều phải nhớ:** khi gỡ xong, nút chẵn đầu tiên không còn ai trỏ tới, nên phải **lưu đầu chuỗi chẵn** ngay từ đầu để cuối cùng nối vào.
+- Điều kiện dừng `even && even.next` bao được cả độ dài chẵn lẫn lẻ: khi hết cặp, `odd` luôn đứng ở nút lẻ cuối cùng.
+
+### Kiến thức cần có trước
+
+- Thao tác con trỏ trên danh sách liên kết: đổi `next`, không làm mất nút (như [206. Reverse Linked List](#p0206)).
+- Mẫu tách danh sách thành hai phần như [86. Partition List](#p0086).
+
+### Ý tưởng và sơ đồ
+
+Danh sách `1 → 2 → 3 → 4 → 5` được gỡ thành hai chuỗi:
+
+```mermaid
+flowchart LR
+    subgraph ODD["Chuỗi lẻ"]
+        A1["1"] --> A3["3"] --> A5["5"]
+    end
+    subgraph EVEN["Chuỗi chẵn"]
+        B2["2"] --> B4["4"]
+    end
+    A5 -- "odd.next = evenHead" --> B2
+```
+
+Một vòng lặp làm hai lần "nhảy cóc":
+
+```mermaid
+flowchart TD
+    S["odd = 1, even = 2, evenHead = 2"] --> Q{"even và even.next khác null?"}
+    Q -- "Có" --> J1["odd.next = even.next<br/>odd tiến lên"]
+    J1 --> J2["even.next = odd.next<br/>even tiến lên"]
+    J2 --> Q
+    Q -- "Không" --> L["odd.next = evenHead"]
+    L --> R(["Trả về head"])
+```
+
+### Các bước giải
+
+1. Nếu danh sách rỗng, trả về luôn.
+2. Đặt `odd = head`, `even = head.next`, lưu `evenHead = even`.
+3. Trong khi `even` và `even.next` còn tồn tại: `odd.next = even.next`, `odd = odd.next`, `even.next = odd.next`, `even = even.next`.
+4. Nối `odd.next = evenHead` và trả về `head`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được đi qua một lần.
+- **Bộ nhớ:** O(1), chỉ đổi con trỏ.
+
+### Sau bài này bạn nên biết
+
+- Bài toán "vị trí lẻ/chẵn" nói về **vị trí**, không phải **giá trị** của nút; đọc đề kỹ.
+- Mẫu **tách một danh sách thành nhiều chuỗi rồi nối lại**, luôn nhớ giữ con trỏ đầu của mỗi chuỗi.
+- Khi gỡ chuỗi, cuối chuỗi chẵn tự kết thúc bằng `null` (vì `even.next = odd.next` cuối cùng là `null`), nên không tạo vòng.
+- Thử các danh sách rỗng, một nút, hai nút để kiểm tra điều kiện dừng.
+
+### Bài nâng cao gợi ý
+
+- [86. Partition List](#p0086): tách danh sách theo giá trị thay vì vị trí, cùng ý "hai chuỗi rồi nối".
+- [143. Reorder List](#p0143): đan xen nửa đầu với nửa sau đảo ngược, thao tác con trỏ phức tạp hơn.
+- [725. Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/): chia danh sách thành k phần gần bằng nhau.
 
 ### Bài liên quan (cùng tag)
 

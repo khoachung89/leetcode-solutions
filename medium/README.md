@@ -1,6 +1,6 @@
 # Medium problems
 
-139 solved. Back to the [main index](../README.md).
+183 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -143,3 +143,47 @@
 | 289 | [Game of Life](0289-game-of-life/solution.md) | Medium | Array, Matrix, Simulation | In-place simulation storing the next state in a second bit |
 | 299 | [Bulls and Cows](0299-bulls-and-cows/solution.md) | Medium | Hash Table, String, Counting | One pass with a signed digit balance |
 | 300 | [Longest Increasing Subsequence](0300-longest-increasing-subsequence/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Longest Increasing Subsequence | Patience sorting: smallest tails plus binary search |
+| 304 | [Range Sum Query 2D - Immutable](0304-range-sum-query-2d-immutable/solution.md) | Medium | Array, Design, Matrix, Prefix Sum | 2D prefix sums with inclusion-exclusion |
+| 306 | [Additive Number](0306-additive-number/solution.md) | Medium | String, Backtracking | Try every length of the first two numbers, then the sequence is forced |
+| 307 | [Range Sum Query - Mutable](0307-range-sum-query-mutable/solution.md) | Medium | Array, Divide and Conquer, Design, Binary Indexed Tree, Segment Tree, Sqrt Decomposition | Fenwick tree (binary indexed tree) for point update and prefix sum |
+| 309 | [Best Time to Buy and Sell Stock with Cooldown](0309-best-time-to-buy-and-sell-stock-with-cooldown/solution.md) | Medium | Array, Dynamic Programming | State-machine DP (hold, sold, rest) |
+| 310 | [Minimum Height Trees](0310-minimum-height-trees/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort | Trim leaves layer by layer (topological peeling) to reach the centre |
+| 313 | [Super Ugly Number](0313-super-ugly-number/solution.md) | Medium | Array, Math, Dynamic Programming | One pointer per prime merging the sorted multiples (k-way merge DP) |
+| 316 | [Remove Duplicate Letters](0316-remove-duplicate-letters/solution.md) | Medium | String, Stack, Greedy, Monotonic Stack | Greedy monotonic stack using each letter's last occurrence |
+| 318 | [Maximum Product of Word Lengths](0318-maximum-product-of-word-lengths/solution.md) | Medium | Array, String, Bit Manipulation | 26-bit letter masks; disjoint words have AND equal to 0 |
+| 319 | [Bulb Switcher](0319-bulb-switcher/solution.md) | Medium | Math, Brainteaser | Count perfect squares: answer is the integer square root of n |
+| 322 | [Coin Change](0322-coin-change/solution.md) | Medium | Array, Dynamic Programming, Breadth-First Search, Knapsack Problem, Complete Knapsack | Bottom-up DP over amounts (unbounded knapsack) |
+| 324 | [Wiggle Sort II](0324-wiggle-sort-ii/solution.md) | Medium | Array, Divide and Conquer, Greedy, Sorting, Quickselect | Sort, then interleave both halves in reverse |
+| 328 | [Odd Even Linked List](0328-odd-even-linked-list/solution.md) | Medium | Linked List | Two interleaved chains, then link odd tail to even head |
+| 331 | [Verify Preorder Serialization of a Binary Tree](0331-verify-preorder-serialization-of-a-binary-tree/solution.md) | Medium | String, Stack, Tree, Binary Tree | Count open child slots |
+| 334 | [Increasing Triplet Subsequence](0334-increasing-triplet-subsequence/solution.md) | Medium | Array, Greedy, Longest Increasing Subsequence | Greedy: track smallest first and second |
+| 337 | [House Robber III](0337-house-robber-iii/solution.md) | Medium | Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order tree DP returning (take, skip) per node |
+| 341 | [Flatten Nested List Iterator](0341-flatten-nested-list-iterator/solution.md) | Medium | Stack, Tree, Depth-First Search, Design, Queue, Iterator | Lazy DFS with an explicit stack of (list, index) frames |
+| 343 | [Integer Break](0343-integer-break/solution.md) | Medium | Math, Dynamic Programming | Greedy split into as many 3s as possible (derived from the DP) |
+| 347 | [Top K Frequent Elements](0347-top-k-frequent-elements/solution.md) | Medium | Array, Hash Table, Divide and Conquer, Sorting, Heap (Priority Queue), Bucket Sort, Counting, Quickselect | Count with a hash map, then bucket sort by frequency |
+| 355 | [Design Twitter](0355-design-twitter/solution.md) | Medium | Hash Table, Linked List, Design, Heap (Priority Queue) | Per-user timestamped tweet lists merged with a max-heap (k-way merge) |
+| 357 | [Count Numbers with Unique Digits](0357-count-numbers-with-unique-digits/solution.md) | Medium | Math, Dynamic Programming, Backtracking | Counting by length: 9 * 9 * 8 * ... per number of digits |
+| 365 | [Water and Jug Problem](0365-water-and-jug-problem/solution.md) | Medium | Math, Depth-First Search, Breadth-First Search, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm | Bézout's lemma: target must be a multiple of gcd and fit in both jugs |
+| 368 | [Largest Divisible Subset](0368-largest-divisible-subset/solution.md) | Medium | Array, Math, Dynamic Programming, Sorting | Sort + LIS-style DP with parent pointers |
+| 371 | [Sum of Two Integers](0371-sum-of-two-integers/solution.md) | Medium | Math, Bit Manipulation | XOR for the sum, AND-shift for the carry |
+| 372 | [Super Pow](0372-super-pow/solution.md) | Medium | Math, Divide and Conquer, Euler's Totient Function, Euler's Theorem | Modular exponentiation digit by digit (Horner on the exponent) |
+| 373 | [Find K Pairs with Smallest Sums](0373-find-k-pairs-with-smallest-sums/solution.md) | Medium | Array, Heap (Priority Queue) | K-way merge with a min-heap |
+| 375 | [Guess Number Higher or Lower II](0375-guess-number-higher-or-lower-ii/solution.md) | Medium | Math, Dynamic Programming, Minimax, Game Theory | Interval DP with minimax |
+| 376 | [Wiggle Subsequence](0376-wiggle-subsequence/solution.md) | Medium | Array, Dynamic Programming, Greedy | Two-state DP (last step up / down) in O(1) space |
+| 377 | [Combination Sum IV](0377-combination-sum-iv/solution.md) | Medium | Array, Dynamic Programming | Bottom-up DP over the target, counting ordered sequences |
+| 378 | [Kth Smallest Element in a Sorted Matrix](0378-kth-smallest-element-in-a-sorted-matrix/solution.md) | Medium | Array, Binary Search, Sorting, Heap (Priority Queue), Matrix | Binary search on the value + staircase count |
+| 380 | [Insert Delete GetRandom O(1)](0380-insert-delete-getrandom-o1/solution.md) | Medium | Array, Hash Table, Math, Design, Randomized | Array plus value-to-index map, swap with last on delete |
+| 382 | [Linked List Random Node](0382-linked-list-random-node/solution.md) | Medium | Linked List, Math, Reservoir Sampling, Randomized | Reservoir sampling (keep the k-th item with probability 1/k) |
+| 384 | [Shuffle an Array](0384-shuffle-an-array/solution.md) | Medium | Array, Math, Design, Randomized | Fisher-Yates shuffle |
+| 385 | [Mini Parser](0385-mini-parser/solution.md) | Medium | String, Stack, Depth-First Search | Stack of open lists while scanning the string |
+| 386 | [Lexicographical Numbers](0386-lexicographical-numbers/solution.md) | Medium | Depth-First Search, Trie | Iterative pre-order walk of the implicit digit trie |
+| 388 | [Longest Absolute File Path](0388-longest-absolute-file-path/solution.md) | Medium | String, Stack, Depth-First Search | Stack of path lengths indexed by depth |
+| 390 | [Elimination Game](0390-elimination-game/solution.md) | Medium | Math, Recursion | Track the head of an arithmetic sequence |
+| 393 | [UTF-8 Validation](0393-utf-8-validation/solution.md) | Medium | Array, Bit Manipulation | Count pending continuation bytes with bit masks |
+| 394 | [Decode String](0394-decode-string/solution.md) | Medium | String, Stack, Recursion | Stack of (prefix, count) frames |
+| 395 | [Longest Substring with At Least K Repeating Characters](0395-longest-substring-with-at-least-k-repeating-characters/solution.md) | Medium | Hash Table, String, Divide and Conquer, Sliding Window | Divide and conquer on letters that occur fewer than k times |
+| 396 | [Rotate Function](0396-rotate-function/solution.md) | Medium | Array, Math, Dynamic Programming | Recurrence between consecutive rotations |
+| 397 | [Integer Replacement](0397-integer-replacement/solution.md) | Medium | Dynamic Programming, Greedy, Bit Manipulation, Memoization | Greedy on the last two bits |
+| 398 | [Random Pick Index](0398-random-pick-index/solution.md) | Medium | Hash Table, Math, Reservoir Sampling, Randomized | Value-to-indexes hash map (reservoir sampling as the O(1)-memory variant) |
+| 399 | [Evaluate Division](0399-evaluate-division/solution.md) | Medium | Array, String, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Shortest Path, Bellman–Ford Algorithm, Floyd–Warshall Algorithm | Weighted union-find (ratio to root) |
+| 400 | [Nth Digit](0400-nth-digit/solution.md) | Medium | Math, Binary Search | Skip blocks of equal-length numbers |

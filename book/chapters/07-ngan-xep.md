@@ -45,6 +45,10 @@ flowchart TD
 | 150 | [Evaluate Reverse Polish Notation](#p0150) | Trung bình | Operand stack: pop two on each operator |
 | 224 | [Basic Calculator](#p0224) | Khó | Running sum with a stack saving (result, sign) at each parenthesis |
 | 227 | [Basic Calculator II](#p0227) | Trung bình | One pass keeping the pending term instead of a stack |
+| 316 | [Remove Duplicate Letters](#p0316) | Trung bình | Greedy monotonic stack using each letter's last occurrence |
+| 385 | [Mini Parser](#p0385) | Trung bình | Stack of open lists while scanning the string |
+| 388 | [Longest Absolute File Path](#p0388) | Trung bình | Stack of path lengths indexed by depth |
+| 394 | [Decode String](#p0394) | Trung bình | Stack of (prefix, count) frames |
 
 ---
 
@@ -210,7 +214,7 @@ Chú ý bước `i=4`: đoạn `()()` được đo trọn vẹn vì rào chắn 
 
 - [20. Valid Parentheses](#p0020): bài nền kiểm tra ngoặc hợp lệ.
 - [22. Generate Parentheses](09-quay-lui.md#p0022): sinh mọi dãy ngoặc hợp lệ.
-- [301. Remove Invalid Parentheses](https://leetcode.com/problems/remove-invalid-parentheses/): xóa ít nhất dấu ngoặc để hợp lệ, liệt kê mọi kết quả bằng BFS/quay lui.
+- [301. Remove Invalid Parentheses](09-quay-lui.md#p0301): xóa ít nhất dấu ngoặc để hợp lệ, liệt kê mọi kết quả bằng BFS/quay lui.
 - [678. Valid Parenthesis String](https://leetcode.com/problems/valid-parenthesis-string/): thêm ký tự `*` đại diện cho nhiều khả năng; tham lam với khoảng số dấu mở.
 
 ### Bài liên quan (cùng tag)
@@ -293,8 +297,8 @@ Kết quả là `"/"` nối với các phần tử ngăn xếp bằng `"/"`; ng�
 ### Bài nâng cao gợi ý
 
 - [1598. Crawler Log Folder](https://leetcode.com/problems/crawler-log-folder/): cùng mô hình vào/ra thư mục, chỉ cần đếm độ sâu.
-- [388. Longest Absolute File Path](https://leetcode.com/problems/longest-absolute-file-path/): dựng lại đường dẫn từ cấu trúc thụt lề, dùng ngăn xếp độ dài theo cấp.
-- [394. Decode String](https://leetcode.com/problems/decode-string/): ngăn xếp cho cấu trúc lồng nhau kiểu `k[...]`.
+- [388. Longest Absolute File Path](#p0388): dựng lại đường dẫn từ cấu trúc thụt lề, dùng ngăn xếp độ dài theo cấp.
+- [394. Decode String](#p0394): ngăn xếp cho cấu trúc lồng nhau kiểu `k[...]`.
 - [150. Evaluate Reverse Polish Notation](#p0150): token hóa rồi xử lý bằng ngăn xếp.
 
 ### Bài liên quan (cùng tag)
@@ -303,8 +307,8 @@ Kết quả là `"/"` nối với các phần tử ngăn xếp bằng `"/"`; ng�
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
 - [224. Basic Calculator](#p0224) (Stack, String)
 - [227. Basic Calculator II](#p0227) (Stack, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
+- [316. Remove Duplicate Letters](#p0316) (Stack, String)
+- [331. Verify Preorder Serialization of a Binary Tree](04-xu-ly-chuoi.md#p0331) (Stack, String)
 
 ---
 
@@ -389,10 +393,10 @@ Với các cột cao bằng nhau, lấy ra khi `>=` vẫn đúng: cột bị l�
 
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
 - [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Range Minimum/Maximum Query)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [316. Remove Duplicate Letters](#p0316) (Monotonic Stack, Stack)
 
 ---
 
@@ -468,7 +472,7 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 - [84. Largest Rectangle in Histogram](#p0084): bài con cốt lõi, nên làm trước.
 - [221. Maximal Square](10-quy-hoach-dong.md#p0221): chỉ tìm hình vuông, có lời giải quy hoạch động O(R · C) gọn hơn.
 - [1504. Count Submatrices With All Ones](https://leetcode.com/problems/count-submatrices-with-all-ones/): đếm (thay vì tìm lớn nhất) các hình chữ nhật toàn 1, cũng dùng chiều cao theo cột và ngăn xếp đơn điệu.
-- [363. Max Sum of Rectangle No Larger Than K](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/): cùng kỹ thuật cố định biên để giảm chiều, kết hợp tìm kiếm có thứ tự.
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363): cùng kỹ thuật cố định biên để giảm chiều, kết hợp tìm kiếm có thứ tự.
 
 ### Bài liên quan (cùng tag)
 
@@ -646,7 +650,7 @@ sequenceDiagram
 
 - [227. Basic Calculator II](#p0227): thêm `*` và `/` với độ ưu tiên, bỏ ngoặc.
 - [772. Basic Calculator III](https://leetcode.com/problems/basic-calculator-iii/): kết hợp cả ngoặc lẫn bốn phép tính.
-- [394. Decode String](https://leetcode.com/problems/decode-string/): cùng mẫu "đẩy ngữ cảnh khi gặp ngoặc mở".
+- [394. Decode String](#p0394): cùng mẫu "đẩy ngữ cảnh khi gặp ngoặc mở".
 - [282. Expression Add Operators](09-quay-lui.md#p0282): sinh biểu thức và theo dõi "số hạng cuối" để xử lý phép nhân.
 
 ### Bài liên quan (cùng tag)
@@ -654,9 +658,9 @@ sequenceDiagram
 - [227. Basic Calculator II](#p0227) (Math, Stack, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Math, Recursion, String)
 - [273. Integer to English Words](04-xu-ly-chuoi.md#p0273) (Math, Recursion, String)
+- [394. Decode String](#p0394) (Recursion, Stack, String)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math, Recursion)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 
 ---
 
@@ -741,3 +745,364 @@ Ví dụ này cho thấy vì sao phải làm tròn về 0: `-3 // 2` trong Pytho
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
+
+---
+
+## <a id="p0316"></a>316. Remove Duplicate Letters
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicate-letters/) · [Lời giải 4 ngôn ngữ](../../medium/0316-remove-duplicate-letters/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường. Xóa bớt ký tự sao cho mỗi chữ cái khác nhau còn lại **đúng một lần**, giữ nguyên thứ tự tương đối, và trong mọi kết quả như vậy, trả về chuỗi **nhỏ nhất theo thứ tự từ điển**.
+
+### Cách nghĩ
+
+- **Vét cạn:** thử mọi cách chọn mỗi chữ cái một vị trí rồi so sánh, số tổ hợp bùng nổ.
+- **Tư duy tham lam theo từ điển:** chuỗi nhỏ nhất là chuỗi có **ký tự đầu nhỏ nhất có thể**, rồi ký tự thứ hai nhỏ nhất có thể, ... Vì vậy, mỗi khi một chữ nhỏ hơn xuất hiện, ta muốn đẩy nó lên càng sớm càng tốt.
+- **Câu hỏi mở khóa:** *khi chữ `c` đến và cuối kết quả đang là chữ lớn hơn `c`, có được bỏ chữ lớn đó đi không?* Chỉ được nếu chữ đó **còn xuất hiện ở phía sau**; nếu không, bỏ đi là mất nó vĩnh viễn.
+- Kết quả được xây như một **ngăn xếp đơn điệu**: trước khi đẩy `c`, bật mọi chữ ở đỉnh vừa lớn hơn `c` vừa còn xuất hiện sau vị trí hiện tại.
+- **Chi tiết dễ quên:** nếu `c` đã nằm trong ngăn xếp thì **bỏ qua** nó. Vị trí hiện có của `c` đã là tốt nhất: khi `c` được đẩy vào, mọi chữ lớn hơn có thể bật đã bị bật rồi.
+- Cần biết trước **vị trí xuất hiện cuối cùng** của mỗi chữ: một lượt quét là đủ.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và ngăn xếp đơn điệu (chương Ngăn xếp, ví dụ [84. Largest Rectangle in Histogram](#p0084)).
+- So sánh chuỗi theo thứ tự từ điển.
+- Mảng/bảng băm ghi vị trí cuối cùng của mỗi ký tự.
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho mỗi ký tự:
+
+```mermaid
+flowchart TD
+    C["Ký tự c tại vị trí i"] --> IN{"c đã có trong ngăn xếp?"}
+    IN -- "có" --> SKIP(["Bỏ qua"])
+    IN -- "không" --> TOP{"đỉnh > c và<br/>đỉnh còn xuất hiện sau i?"}
+    TOP -- "có" --> POP["Bật đỉnh, đánh dấu chưa có"] --> TOP
+    TOP -- "không" --> PUSH(["Đẩy c, đánh dấu đã có"])
+```
+
+Chạy với `s = "cbacdcbc"` (vị trí cuối: a→2, b→6, c→7, d→4):
+
+```mermaid
+flowchart LR
+    A["c: [c]"] --> B["b: bật c (còn ở 7)<br/>[b]"]
+    B --> C2["a: bật b (còn ở 6)<br/>[a]"]
+    C2 --> D["c: [a, c]"]
+    D --> E["d: [a, c, d]"]
+    E --> F["c: đã có, bỏ qua"]
+    F --> G["b: d không còn sau, dừng<br/>[a, c, d, b]"]
+    G --> H["c: đã có, bỏ qua"]
+    H --> R(["'acdb'"])
+```
+
+Ở bước chữ `b` thứ hai, đỉnh là `d` lớn hơn `b` nhưng `d` không còn xuất hiện nữa, nên phải giữ `d`.
+
+### Các bước giải
+
+1. Ghi `last[ch]` = vị trí cuối cùng của mỗi chữ.
+2. Duyệt `i`, ký tự `c`:
+   - nếu `c` đã trong ngăn xếp, bỏ qua;
+   - khi đỉnh lớn hơn `c` và `last[đỉnh] > i`: bật đỉnh, bỏ đánh dấu;
+   - đẩy `c`, đánh dấu.
+3. Ghép ngăn xếp từ đáy lên đỉnh thành kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đẩy và bật tối đa một lần.
+- **Bộ nhớ:** O(1) ngoài kết quả: ngăn xếp có tối đa 26 chữ.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"chuỗi con nhỏ nhất theo từ điển"**: ngăn xếp đơn điệu tăng, bật phần tử lớn khi còn "hàng dự trữ" phía sau.
+- Điều kiện bật luôn gồm hai phần: **có lợi** (đỉnh lớn hơn) và **an toàn** (còn cơ hội lấy lại).
+- Mảng đánh dấu "đã có trong ngăn xếp" tránh chèn trùng và là chìa khóa đúng đắn.
+
+### Bài nâng cao gợi ý
+
+- [1081. Smallest Subsequence of Distinct Characters](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/): cùng bài với cách phát biểu khác.
+- [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/): ngăn xếp đơn điệu với ngân sách xóa k chữ số.
+- [321. Create Maximum Number](11-tham-lam.md#p0321): ngăn xếp đơn điệu để chọn dãy con lớn nhất, rồi trộn hai dãy.
+
+### Bài liên quan (cùng tag)
+
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [71. Simplify Path](#p0071) (Stack, String)
+
+---
+
+## <a id="p0385"></a>385. Mini Parser
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/mini-parser/) · [Lời giải 4 ngôn ngữ](../../medium/0385-mini-parser/)
+
+### Bài toán hỏi gì
+
+Một chuỗi mô tả hoặc một số nguyên, hoặc một danh sách trong ngoặc vuông, các phần tử cách nhau bởi dấu phẩy, mỗi phần tử lại là số nguyên hoặc danh sách cùng dạng (không có khoảng trắng, luôn hợp lệ). Hãy dựng cấu trúc `NestedInteger` tương ứng.
+
+### Cách nghĩ
+
+- **Nhận ra ngữ pháp:** một *giá trị* là một *số*, hoặc `[` rồi các *giá trị* cách nhau bởi `,` rồi `]`. Định nghĩa đệ quy như vậy gợi ngay hai hướng: **đệ quy đi xuống** (mỗi lần gặp `[` gọi lại hàm phân tích), hoặc **ngăn xếp**.
+- **Vì sao ngăn xếp hợp:** ngoặc mở **sau cùng** thì đóng **trước tiên**, đúng kiểu vào sau ra trước. Tại mỗi thời điểm, các danh sách "đang mở" xếp chồng lên nhau, và danh sách ở đỉnh là nơi phần tử mới phải được thêm vào.
+- **Câu hỏi then chốt:** mỗi ký tự đòi ta làm gì với ngăn xếp?
+  - `[`: mở một danh sách mới, đẩy lên đỉnh;
+  - chữ số hoặc `-`: đọc trọn một số rồi thêm vào danh sách ở đỉnh;
+  - `]`: danh sách ở đỉnh đã xong, lấy ra và thêm vào danh sách bên dưới (cha của nó); nếu không còn gì bên dưới thì đó là kết quả;
+  - `,`: không cần làm gì, vì số tự kết thúc khi hết chữ số.
+- **Trường hợp riêng:** chuỗi không bắt đầu bằng `[` là một số đơn, xử lý ngay từ đầu.
+- Đệ quy đi xuống cũng đúng và bám sát ngữ pháp; ngăn xếp tường minh thì tránh được đệ quy quá sâu với chuỗi kiểu `[[[[...]]]]`.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bài toán ngoặc ([20. Valid Parentheses](#p0020)).
+- Đọc một số nguyên có dấu từ chuỗi ([8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008)).
+- Giao diện `NestedInteger`: khởi tạo rỗng là danh sách, `NestedInteger(v)` là một số, `add(elem)` thêm phần tử.
+
+### Ý tưởng và sơ đồ
+
+Hành động theo từng ký tự:
+
+```mermaid
+flowchart TD
+    C{"Ký tự hiện tại?"} -- "'['" --> O["đẩy NestedInteger() rỗng"]
+    C -- "chữ số hoặc '-'" --> N["đọc hết chữ số<br/>đỉnh.add(NestedInteger(số))"]
+    C -- "']'" --> P["done = lấy đỉnh ra"]
+    P --> Q{"Ngăn xếp còn phần tử?"}
+    Q -- "Có" --> A["đỉnh.add(done)"]
+    Q -- "Không" --> R(["kết quả = done"])
+    C -- "','" --> K["bỏ qua"]
+```
+
+Lần theo chuỗi `[123,[456,[789]]]`, ghi nội dung ngăn xếp từ đáy lên đỉnh:
+
+```mermaid
+flowchart LR
+    A["'[': [ ]"] --> B["123: [123]"]
+    B --> C["'[': [123] [ ]"]
+    C --> D["456: [123] [456]"]
+    D --> E["'[': [123] [456] [ ]"]
+    E --> F["789: [123] [456] [789]"]
+    F --> G["']': [123] [456,[789]]"]
+    G --> H["']': [123,[456,[789]]]"]
+    H --> I(["']': ngăn xếp rỗng<br/>trả kết quả"])
+```
+
+`NestedInteger` có sẵn trong `tools/` cho cả bốn ngôn ngữ; bộ kiểm thử đọc cấu trúc trả về thành JSON lồng nhau để so sánh.
+
+### Các bước giải
+
+1. Nếu `s[0]` không phải `[`: trả `NestedInteger(int(s))`.
+2. Duyệt chỉ số `i` từ đầu chuỗi:
+   - `[`: đẩy `NestedInteger()`;
+   - `-` hoặc chữ số: tìm vị trí `j` hết số, thêm `NestedInteger(int(s[i:j]))` vào đỉnh, tiếp tục từ `j`;
+   - `]`: lấy `done` ra; nếu ngăn xếp còn thì thêm `done` vào đỉnh, ngược lại `result = done`.
+3. Trả `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đọc một lần.
+- **Bộ nhớ:** O(d) cho ngăn xếp với d là độ sâu lồng nhau (chưa kể kết quả).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **phân tích cú pháp bằng ngăn xếp**: mở ngoặc thì đẩy một "khung" mới, đóng ngoặc thì gộp khung đỉnh vào khung bên dưới. Cùng mẫu này giải bài máy tính có ngoặc và giải mã chuỗi lồng nhau.
+- Viết ngữ pháp ra trước (dù chỉ trong đầu) giúp chọn giữa đệ quy đi xuống và ngăn xếp.
+- Đọc số: nhớ dấu `-`, nhiều chữ số liên tiếp, và số `0`.
+- Bài này là chiều ngược của [341. Flatten Nested List Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0341): một bên dựng cấu trúc lồng nhau, một bên duỗi nó ra; cả hai đều dùng ngăn xếp thay cho đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [341. Flatten Nested List Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0341): duyệt lười cấu trúc `NestedInteger` vừa dựng.
+- [394. Decode String](#p0394): chuỗi có ngoặc lồng nhau, mỗi khung trên ngăn xếp giữ phần chuỗi đang dựng và số lần lặp.
+- [224. Basic Calculator](#p0224): biểu thức có ngoặc, mở ngoặc thì lưu trạng thái lên ngăn xếp.
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297): thiết kế cả hai chiều chuyển đổi giữa cấu trúc và chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [388. Longest Absolute File Path](#p0388) (Depth-First Search, Stack, String)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [71. Simplify Path](#p0071) (Stack, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search, String)
+- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Depth-First Search, Stack)
+
+---
+
+## <a id="p0388"></a>388. Longest Absolute File Path
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-absolute-file-path/) · [Lời giải 4 ngôn ngữ](../../medium/0388-longest-absolute-file-path/)
+
+### Bài toán hỏi gì
+
+Một cây thư mục được ghi thành nhiều dòng; số ký tự tab ở đầu dòng cho biết độ sâu. Tên có dấu chấm là tệp, còn lại là thư mục. Hãy tìm độ dài lớn nhất của đường dẫn đầy đủ (nối bằng `/`) dẫn tới một **tệp**; không có tệp thì trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng hẳn cây thư mục (nút, con, cha) rồi DFS để tính độ dài mọi đường dẫn. Làm được, nhưng tốn công và tốn bộ nhớ không cần thiết.
+- **Nhận xét quan trọng:** thứ tự các dòng chính là thứ tự **duyệt trước (pre-order)** của cây. Khi đọc một mục ở độ sâu `d`, tổ tiên của nó chính là **thư mục cuối cùng đã gặp** ở mỗi độ sâu `0, 1, ..., d-1`. Mọi thư mục sâu hơn `d` đã gặp trước đó thuộc về nhánh đã đóng, không bao giờ cần nữa.
+- "Giữ phần nông, bỏ phần sâu khi quay lên" là hành vi của một **ngăn xếp**, và ở đây ngăn xếp được đánh chỉ số theo độ sâu.
+- **Câu hỏi mở khóa:** *"Ta cần nhớ gì về mỗi tổ tiên?"* Không cần tên, chỉ cần **độ dài đường dẫn tới nó** (kể cả dấu `/`). Gọi `prefix[d]` là độ dài đường dẫn cha của một mục ở độ sâu `d`.
+- Gặp thư mục ở độ sâu `d`: cắt ngăn xếp còn `d + 1` phần tử rồi đẩy `prefix[d] + len + 1`. Gặp tệp: chỉ cập nhật đáp án `prefix[d] + len`, không đẩy gì.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và ý tưởng "đóng mở" theo độ sâu (như [20. Valid Parentheses](#p0020)).
+- Duyệt cây theo thứ tự trước (pre-order), xem [144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144).
+- Tách chuỗi theo `\n` và đếm ký tự `\t` đầu dòng.
+
+### Ý tưởng và sơ đồ
+
+Cây trong ví dụ thứ hai của đề:
+
+```mermaid
+flowchart TD
+    D["dir (độ sâu 0)"] --> S1["subdir1"]
+    D --> S2["subdir2"]
+    S1 --> F1["file1.ext"]
+    S1 --> SS1["subsubdir1"]
+    S2 --> SS2["subsubdir2"]
+    SS2 --> F2["file2.ext"]
+```
+
+Ngăn xếp `prefix` thay đổi theo từng dòng (giá trị là độ dài tích lũy kèm dấu `/`):
+
+```mermaid
+flowchart TD
+    A["dir: prefix = [0, 4]"] --> B["subdir1: prefix = [0, 4, 12]"]
+    B --> C["file1.ext (tệp): 12 + 9 = 21, best = 21"]
+    C --> E["subsubdir1: prefix = [0, 4, 12, 23]"]
+    E --> F["subdir2 (độ sâu 1): cắt rồi đẩy → [0, 4, 12]"]
+    F --> G["subsubdir2: prefix = [0, 4, 12, 23]"]
+    G --> H["file2.ext: 23 + 9 = 32, best = 32"]
+    H --> R(["Trả về 32"])
+```
+
+Chú ý dòng `subdir2`: ngăn xếp bị cắt về độ sâu 1 trước khi đẩy, nên thông tin của `subsubdir1` biến mất đúng lúc.
+
+### Các bước giải
+
+1. Khởi tạo `prefix = [0]`, `best = 0`.
+2. Tách đầu vào theo `\n`. Với mỗi dòng, đếm tab đầu dòng để có `depth`, phần còn lại có độ dài `len`.
+3. Nếu tên chứa dấu chấm: `best = max(best, prefix[depth] + len)`.
+4. Nếu không: giữ lại `depth + 1` phần tử đầu của `prefix`, rồi đẩy `prefix[depth] + len + 1`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) với n là độ dài chuỗi đầu vào; mỗi ký tự được xem một số lần hằng.
+- **Bộ nhớ:** O(độ sâu) cho ngăn xếp, cộng O(n) cho các dòng đã tách.
+
+### Sau bài này bạn nên biết
+
+- Dữ liệu dạng cây được **tuần tự hóa theo pre-order kèm độ sâu** có thể xử lý bằng ngăn xếp mà không cần dựng cây.
+- Chỉ lưu **thông tin tổng hợp** (độ dài) thay vì cả chuỗi đường dẫn.
+- Bẫy: thư mục cũng có thể chứa dấu chấm trong một số biến thể, nhưng ở bài này dấu chấm nghĩa là tệp. Đừng quên `+1` cho dấu `/` và đừng cộng `/` cho tệp.
+- Bẫy: chuỗi đầu vào chứa ký tự xuống dòng và tab **thật**, không phải chuỗi gồm dấu `\` và chữ `n`.
+
+### Bài nâng cao gợi ý
+
+- [71. Simplify Path](#p0071): chuẩn hóa đường dẫn Unix bằng ngăn xếp.
+- [394. Decode String](#p0394): ngăn xếp lưu "trạng thái tạm dừng" khi đi sâu vào ngoặc lồng nhau.
+- [331. Verify Preorder Serialization of a Binary Tree](04-xu-ly-chuoi.md#p0331): lập luận trên chuỗi pre-order mà không dựng cây.
+
+### Bài liên quan (cùng tag)
+
+- [385. Mini Parser](#p0385) (Depth-First Search, Stack, String)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [71. Simplify Path](#p0071) (Stack, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search, String)
+- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Depth-First Search, Stack)
+
+---
+
+## <a id="p0394"></a>394. Decode String
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/decode-string/) · [Lời giải 4 ngôn ngữ](../../medium/0394-decode-string/)
+
+### Bài toán hỏi gì
+
+Giải nén một chuỗi được mã hóa theo quy tắc `k[đoạn]`, nghĩa là `đoạn` được lặp `k` lần. Các cặp ngoặc có thể lồng nhau và số `k` có thể có nhiều chữ số.
+
+### Cách nghĩ
+
+- **Cách nghĩ tự nhiên là đệ quy:** gặp `k[` thì gọi hàm giải nén phần bên trong cho tới `]` tương ứng, lấy kết quả lặp `k` lần rồi đi tiếp. Lời giải này đúng và đẹp.
+- **Nhận xét:** mọi đệ quy đều có thể biến thành vòng lặp với **ngăn xếp tường minh**. Ở đây, khi gặp `[`, ta đang "tạm dừng" công việc hiện tại (phần chuỗi đã dựng được và con số đứng trước dấu ngoặc) để đi vào bên trong. Khi gặp `]`, ta "quay lại" công việc đã tạm dừng.
+- **Câu hỏi mở khóa:** *"Lúc mở ngoặc, cần cất đi những gì để khi đóng ngoặc có thể ghép lại?"* Đúng hai thứ: **chuỗi trước ngoặc** (`prefix`) và **số lần lặp** (`k`). Vậy ngăn xếp chứa các cặp `(prefix, k)`.
+- Khi đóng ngoặc: `cur = prefix + cur * k`. Chuỗi bên trong đã hoàn chỉnh (mọi ngoặc lồng sâu hơn đã được xử lý trước), nên phép ghép này luôn đúng.
+- Số nhiều chữ số được đọc dần: `num = num * 10 + chữ số`, giống như đọc số nguyên từ chuỗi.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bài khớp ngoặc [20. Valid Parentheses](#p0020).
+- Đệ quy và mối liên hệ giữa đệ quy với ngăn xếp.
+- Đọc số nhiều chữ số từ chuỗi, như ở [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008).
+
+### Ý tưởng và sơ đồ
+
+Theo dõi `"3[a2[c]]"`:
+
+```mermaid
+flowchart TD
+    A["'3': num = 3"] --> B["'[': đẩy ('', 3)<br/>cur = '', num = 0"]
+    B --> C["'a': cur = 'a'"]
+    C --> D["'2': num = 2"]
+    D --> E["'[': đẩy ('a', 2)<br/>cur = ''"]
+    E --> F["'c': cur = 'c'"]
+    F --> G["']': lấy ('a', 2)<br/>cur = 'a' + 'cc' = 'acc'"]
+    G --> H["']': lấy ('', 3)<br/>cur = 'accaccacc'"]
+    H --> R(["Kết quả 'accaccacc'"])
+```
+
+Cách xử lý từng loại ký tự:
+
+```mermaid
+flowchart LR
+    X{"Ký tự?"} -- "chữ số" --> N["num = num·10 + d"]
+    X -- "'['" --> P["đẩy (cur, num)<br/>cur = '', num = 0"]
+    X -- "']'" --> Q["lấy (prefix, k)<br/>cur = prefix + cur·k"]
+    X -- "chữ cái" --> C["cur += ký tự"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `cur = ""`, `num = 0`, ngăn xếp rỗng.
+2. Duyệt từng ký tự:
+   - chữ số: `num = num * 10 + chữ số`;
+   - `[`: đẩy `(cur, num)`, đặt lại `cur = ""`, `num = 0`;
+   - `]`: lấy `(prefix, k)`, gán `cur = prefix + cur` lặp `k` lần;
+   - chữ cái: nối vào `cur`.
+3. Trả về `cur`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L · d) trong trường hợp xấu, với L là độ dài kết quả và d là độ sâu lồng ngoặc, vì mỗi lần đóng ngoặc sao chép lại phần đã giải nén.
+- **Bộ nhớ:** O(L) cho các chuỗi tạm và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"ngăn xếp lưu ngữ cảnh"**: mỗi khi đi vào một cấp lồng nhau, cất ngữ cảnh hiện tại; khi ra, lấy lại và ghép.
+- Đệ quy và ngăn xếp tường minh là hai cách viết của cùng một ý tưởng; chọn cách dễ viết đúng hơn.
+- Bẫy: số có nhiều chữ số (`10[a]`), và chữ cái nằm ngoài mọi ngoặc (`ab2[c]`).
+- Dùng bộ dựng chuỗi (`StringBuilder`, mảng rồi `join`) để tránh nối chuỗi lặp lại quá tốn kém.
+
+### Bài nâng cao gợi ý
+
+- [224. Basic Calculator](#p0224): cùng mẫu ngăn xếp lưu ngữ cảnh khi gặp ngoặc, áp dụng cho biểu thức có dấu.
+- [726. Number of Atoms](https://leetcode.com/problems/number-of-atoms/): ngoặc lồng nhau kèm hệ số nhân, gần như anh em sinh đôi của bài này.
+- [1190. Reverse Substrings Between Each Pair of Parentheses](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/): đảo chuỗi theo từng cấp ngoặc bằng ngăn xếp.
+- [150. Evaluate Reverse Polish Notation](#p0150): tính biểu thức hậu tố, bài ngăn xếp cơ bản cần nắm.
+
+### Bài liên quan (cùng tag)
+
+- [224. Basic Calculator](#p0224) (Recursion, Stack, String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Recursion, String)
+- [71. Simplify Path](#p0071) (Stack, String)

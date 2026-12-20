@@ -51,6 +51,10 @@ flowchart TD
 | 68 | [Text Justification](#p0068) | Khó | Greedy line packing, then spread spaces with divmod (extra to the left) |
 | 214 | [Shortest Palindrome](#p0214) | Khó | KMP failure function on s + '#' + reverse(s) |
 | 273 | [Integer to English Words](#p0273) | Khó | Split into 3-digit groups with scale words |
+| 306 | [Additive Number](#p0306) | Trung bình | Try every length of the first two numbers, then the sequence is forced |
+| 331 | [Verify Preorder Serialization of a Binary Tree](#p0331) | Trung bình | Count open child slots |
+| 336 | [Palindrome Pairs](#p0336) | Khó | Hash map of reversed words, split each word at every cut |
+| 393 | [UTF-8 Validation](#p0393) | Trung bình | Count pending continuation bytes with bit masks |
 
 ---
 
@@ -130,12 +134,12 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 
 ### Bài liên quan (cùng tag)
 
+- [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (String, Two Pointers)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Dynamic Programming, Two Pointers)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, String)
 
 ---
 
@@ -794,7 +798,7 @@ flowchart LR
 
 - [415. Add Strings](https://leetcode.com/problems/add-strings/): cùng bài nhưng hệ 10.
 - [43. Multiply Strings](#p0043): nhân hai số dạng chuỗi, mở rộng mẫu số nhớ sang phép nhân.
-- [371. Sum of Two Integers](https://leetcode.com/problems/sum-of-two-integers/): cộng hai số không dùng `+`, chỉ dùng XOR (tổng không nhớ) và AND dịch trái (số nhớ).
+- [371. Sum of Two Integers](05-toan-va-bit.md#p0371): cộng hai số không dùng `+`, chỉ dùng XOR (tổng không nhớ) và AND dịch trái (số nhớ).
 - [989. Add to Array-Form of Integer](https://leetcode.com/problems/add-to-array-form-of-integer/): cộng một số nguyên vào mảng chữ số.
 
 ### Bài liên quan (cùng tag)
@@ -958,7 +962,7 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 
 - [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): chính là giá trị cuối của hàm thất bại, luyện KMP thuần túy.
 - [459. Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/): dùng hàm thất bại để phát hiện chu kỳ của chuỗi.
-- [336. Palindrome Pairs](https://leetcode.com/problems/palindrome-pairs/): ghép hai từ thành palindrome, phải xét tiền tố và hậu tố đối xứng của từng từ.
+- [336. Palindrome Pairs](#p0336): ghép hai từ thành palindrome, phải xét tiền tố và hậu tố đối xứng của từng từ.
 - [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm mọi đoạn đối xứng, cửa ngõ vào thuật toán Manacher.
 
 ### Bài liên quan (cùng tag)
@@ -966,9 +970,9 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [5. Longest Palindromic Substring](#p0005) (Manacher, String)
+- [336. Palindrome Pairs](#p0336) (Hash Function, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 - [6. Zigzag Conversion](#p0006) (String)
-- [8. String to Integer (atoi)](#p0008) (String)
 
 ---
 
@@ -1063,3 +1067,347 @@ Nhánh `n >= 20` bị bỏ qua với 10..19, nên các số này rơi thẳng xu
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+
+---
+
+## <a id="p0306"></a>306. Additive Number
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/additive-number/) · [Lời giải 4 ngôn ngữ](../../medium/0306-additive-number/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ số. Hỏi có thể cắt nó thành **ít nhất ba số** (không số nào có số 0 đứng đầu, trừ chính số `0`) sao cho từ số thứ ba trở đi, mỗi số bằng tổng hai số đứng ngay trước hay không.
+
+### Cách nghĩ
+
+- **Vét cạn:** thử mọi cách cắt chuỗi thành nhiều đoạn rồi kiểm tra. Số cách cắt là 2ⁿ⁻¹, quá nhiều.
+- **Quan sát then chốt:** dãy kiểu Fibonacci được **quyết định hoàn toàn bởi hai số đầu**. Đã có `a` và `b` thì số kế tiếp bắt buộc là `a + b`, rồi `b + (a + b)`, ... Không còn lựa chọn nào khác.
+- Vậy "quay lui" ở đây thực chất chỉ có hai tầng lựa chọn: độ dài số thứ nhất `i` và độ dài số thứ hai `j`. Có O(n²) cặp, mỗi cặp kiểm tra tuyến tính phần còn lại.
+- **Cắt nhánh sớm:** nếu số bắt đầu bằng `0` thì nó chỉ được dài 1 chữ số; tăng độ dài thêm là vô ích, nên `break` luôn.
+- **Bẫy tràn số:** chuỗi có thể dài vài chục chữ số, vượt kiểu 64 bit. Thay vì đổi sang số, ta **cộng hai chuỗi như cộng tay**, rồi so sánh chuỗi tổng với phần tiếp theo của đầu vào. Cách này đúng với mọi độ dài và giống nhau ở cả bốn ngôn ngữ.
+
+### Kiến thức cần có trước
+
+- Cộng hai số lớn dạng chuỗi, có nhớ ([2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) cộng theo chữ số, [67. Add Binary](#p0067) cộng chuỗi nhị phân).
+- Quay lui và cắt nhánh ([93. Restore IP Addresses](09-quay-lui.md#p0093) cắt chuỗi thành địa chỉ IP cũng có luật số 0 đứng đầu).
+
+### Ý tưởng và sơ đồ
+
+Với `"199100199"`: thử số đầu `1`, số thứ hai `99`, mọi thứ sau đó bị ép buộc:
+
+```mermaid
+flowchart LR
+    A["a = '1'"] --> C1["1 + 99 = '100'<br/>khớp tại vị trí 3"]
+    B["b = '99'"] --> C1
+    C1 --> C2["99 + 100 = '199'<br/>khớp tại vị trí 6"]
+    C2 --> R(["Hết chuỗi: true"])
+```
+
+Toàn bộ thuật toán là hai vòng lặp chọn độ dài, mỗi lần gọi một hàm kiểm tra tuyến tính:
+
+```mermaid
+flowchart TD
+    S["Chọn độ dài i của số đầu"] --> Z1{"i > 1 và num[0] = '0'?"}
+    Z1 -- "có" --> F(["Dừng: không còn cách nào"])
+    Z1 -- "không" --> T["Chọn độ dài j của số thứ hai"]
+    T --> Z2{"j > 1 và num[i] = '0'?"}
+    Z2 -- "có" --> S2["Sang i tiếp theo"]
+    Z2 -- "không" --> K{"follows(a, b, i + j)?"}
+    K -- "có" --> OK(["true"])
+    K -- "không" --> T
+```
+
+### Các bước giải
+
+1. Duyệt `i` từ 1 đến `n - 1` (độ dài số đầu); nếu `i > 1` và `num[0] == '0'` thì dừng.
+2. Duyệt `j` sao cho `i + j < n` (luôn chừa ít nhất một chữ số cho số thứ ba); nếu `j > 1` và `num[i] == '0'` thì thoát vòng `j`.
+3. `follows(a, b, start)`: lặp khi `start < n`, tính `c = a + b` bằng cộng chuỗi; nếu `num` không bắt đầu bằng `c` tại `start` thì trả về false; ngược lại dịch `start`, gán `a, b = b, c`.
+4. Có cặp nào đi được đến cuối thì trả về true, không thì false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n³): O(n²) cặp độ dài, mỗi cặp kiểm tra O(n) chữ số.
+- **Bộ nhớ:** O(n) cho các chuỗi trung gian.
+
+### Sau bài này bạn nên biết
+
+- Trước khi quay lui, hỏi: *có phần nào của lời giải bị ép buộc không?* Nếu chọn vài giá trị đầu là đủ quyết định phần còn lại, không gian tìm kiếm co lại đáng kể.
+- Luật "không có số 0 đứng đầu" là điều kiện cắt nhánh rất phổ biến khi tách chuỗi thành số.
+- Khi số có thể vượt 64 bit, cộng trên chuỗi là giải pháp an toàn và không phụ thuộc ngôn ngữ.
+- Phải có **ít nhất ba số**: điều kiện `i + j < n` đảm bảo điều này.
+
+### Bài nâng cao gợi ý
+
+- [842. Split Array into Fibonacci Sequence](https://leetcode.com/problems/split-array-into-fibonacci-sequence/): cùng ý tưởng nhưng phải trả về dãy và giới hạn trong 32 bit.
+- [93. Restore IP Addresses](09-quay-lui.md#p0093): tách chuỗi thành bốn số với luật số 0 đứng đầu, quay lui có cắt nhánh.
+- [415. Add Strings](https://leetcode.com/problems/add-strings/): luyện riêng phép cộng hai chuỗi số.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Backtracking, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Backtracking, String)
+- [93. Restore IP Addresses](09-quay-lui.md#p0093) (Backtracking, String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, String)
+- [131. Palindrome Partitioning](09-quay-lui.md#p0131) (Backtracking, String)
+
+---
+
+## <a id="p0331"></a>331. Verify Preorder Serialization of a Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0331-verify-preorder-serialization-of-a-binary-tree/)
+
+### Bài toán hỏi gì
+
+Một cây nhị phân được ghi theo thứ tự duyệt trước (preorder) thành chuỗi các token cách nhau bởi dấu phẩy, với `#` đánh dấu nút rỗng. Cho một chuỗi như vậy, kiểm tra xem nó có mô tả một cây hợp lệ hay không, mà không được dựng lại cây.
+
+### Cách nghĩ
+
+- **Cách trực tiếp:** viết bộ phân tích đệ quy: đọc một token, nếu là nút thật thì đọc tiếp cây con trái rồi cây con phải. Đúng, nhưng cần đệ quy (hoặc ngăn xếp) và dễ sai ở chỗ kiểm tra "đã đọc hết chuỗi chưa".
+- **Cách dùng ngăn xếp:** gặp mẫu "nút, #, #" thì gộp nó thành một `#`, lặp cho đến khi chỉ còn một `#`. Đúng nhưng vẫn rườm rà.
+- **Câu hỏi mở khóa:** *"Tại mỗi thời điểm, cây đang 'chờ' bao nhiêu token nữa?"* Gọi đó là số **chỗ trống** (slot). Ban đầu có 1 chỗ cho gốc. Mỗi token lấp một chỗ. Nút thật mở thêm 2 chỗ cho hai con; `#` không mở thêm gì.
+- Chuỗi hợp lệ khi và chỉ khi: **không bao giờ có token đến lúc không còn chỗ** (cây đã đủ mà vẫn còn token thừa) và **cuối cùng số chỗ bằng 0** (không còn con nào bị bỏ dở).
+- Đây là phiên bản "đếm" của ý: cây nhị phân đầy đủ với các lá rỗng luôn có số `#` nhiều hơn số nút thật đúng 1.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo thứ tự trước ([144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144)).
+- Cách tuần tự hóa cây với ký hiệu nút rỗng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `9,3,4,#,#,1,#,#,2,#,6,#,#`, theo dõi số chỗ trống:
+
+```mermaid
+flowchart LR
+    S["bắt đầu: 1"] --> A["9: 2"] --> B["3: 3"] --> C["4: 4"] --> D["#: 3"] --> E["#: 2"]
+    E --> F["1: 3"] --> G["#: 2"] --> H["#: 1"] --> I["2: 2"] --> J["#: 1"]
+    J --> K["6: 2"] --> L["#: 1"] --> M["#: 0"] --> R(["Hết chuỗi, còn 0: hợp lệ"])
+```
+
+Quy tắc cho từng token:
+
+```mermaid
+flowchart TD
+    T["Đọc token"] --> Z{"Số chỗ trống = 0?"}
+    Z -- "Có" --> F(["false: token thừa"])
+    Z -- "Không" --> D["Lấp một chỗ: slots -= 1"]
+    D --> N{"Token là #?"}
+    N -- "Không" --> P["Nút thật mở 2 chỗ: slots += 2"]
+    N -- "Có" --> X["Không mở thêm"]
+    P --> T
+    X --> T
+```
+
+Chuỗi `1,#` kết thúc với 1 chỗ trống (con phải bị thiếu) nên sai; chuỗi `9,#,#,1` gặp token `1` lúc số chỗ đã về 0 nên sai.
+
+### Các bước giải
+
+1. `slots = 1`.
+2. Với mỗi token: nếu `slots == 0` thì trả về false; giảm `slots` đi 1; nếu token khác `#` thì cộng 2.
+3. Trả về `slots == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), L là độ dài chuỗi.
+- **Bộ nhớ:** O(L) cho danh sách token sau khi tách; có thể giảm về O(1) nếu quét từng ký tự.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "kiểm tra cấu trúc hợp lệ" giải được bằng **một bộ đếm bất biến**, giống bài kiểm tra ngoặc ([20. Valid Parentheses](07-ngan-xep.md#p0020)).
+- Phải kiểm tra **cả hai điều kiện**: không âm giữa chừng và bằng 0 ở cuối. Bỏ kiểm tra giữa chừng sẽ chấp nhận nhầm chuỗi `#,1,#`: tổng cuối cùng vẫn về 0, nhưng token `1` đến khi cây (chỉ gồm một gốc rỗng) đã xong.
+- Token có thể có nhiều chữ số (`100`), nên tách theo dấu phẩy chứ đừng xét từng ký tự như một nút.
+
+### Bài nâng cao gợi ý
+
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297): tự thiết kế cách ghi và đọc lại cây, mặt kia của bài này.
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105): dựng cây từ preorder và inorder, cần hiểu sâu thứ tự duyệt trước.
+- [255. Verify Preorder Sequence in Binary Search Tree](https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/): kiểm tra dãy preorder của cây tìm kiếm nhị phân bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Stack, Tree)
+- [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114) (Binary Tree, Stack, Tree)
+- [144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144) (Binary Tree, Stack, Tree)
+- [145. Binary Tree Postorder Traversal](13-cay-nhi-phan.md#p0145) (Binary Tree, Stack, Tree)
+- [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173) (Binary Tree, Stack, Tree)
+- [257. Binary Tree Paths](13-cay-nhi-phan.md#p0257) (Binary Tree, String, Tree)
+
+---
+
+## <a id="p0336"></a>336. Palindrome Pairs
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Trie, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-pairs/) · [Lời giải 4 ngôn ngữ](../../hard/0336-palindrome-pairs/)
+
+### Bài toán hỏi gì
+
+Cho danh sách các từ khác nhau, tìm mọi cặp chỉ số có thứ tự `[i, j]` với `i ≠ j` sao cho ghép `words[i] + words[j]` được một chuỗi đối xứng (palindrome). Thứ tự các cặp trong kết quả không quan trọng.
+
+### Cách nghĩ
+
+- **Vét cạn:** thử mọi cặp và kiểm tra chuỗi ghép, O(n² · k) với n từ, mỗi từ dài tới k. Với n cỡ 5000, quá chậm.
+- **Đổi góc nhìn:** thay vì hỏi "cặp nào", hãy cố định một từ `w` và hỏi *"từ bạn đi kèm phải trông như thế nào?"*. Nếu `w` dài hơn bạn của nó, phần "thừa" của `w` phải tự đối xứng, phần còn lại phải là ảnh gương của từ bạn.
+- **Câu hỏi mở khóa:** cắt `w` tại mọi vị trí thành `prefix + suffix`:
+  - Nếu `prefix` đối xứng và có từ bằng `reverse(suffix)`, đặt từ đó **trước** `w`: `reverse(suffix) + prefix + suffix` đối xứng. Cặp là `[từ đó, w]`.
+  - Nếu `suffix` đối xứng và có từ bằng `reverse(prefix)`, đặt từ đó **sau** `w`: `prefix + suffix + reverse(prefix)` đối xứng. Cặp là `[w, từ đó]`.
+- Câu hỏi "có từ nào bằng `reverse(x)` không" được trả lời O(1) (cộng chi phí băm) bằng **bảng băm từ từ đảo ngược tới chỉ số**: chỉ cần tra `x`.
+- **Hai cái bẫy:**
+  - Từ rỗng: được xử lý tự nhiên ở các vết cắt đầu và cuối (ghép từ rỗng với mọi từ tự đối xứng).
+  - Đếm trùng: nếu hai từ là đảo ngược của nhau, cặp sẽ được tìm thấy hai lần (vết cắt cuối của từ này và vết cắt đầu của từ kia). Bỏ vết cắt cuối ở trường hợp thứ hai để mỗi cặp chỉ xuất hiện một lần.
+- Cách khác dùng **trie** của các từ đảo ngược, cùng độ phức tạp nhưng phức tạp hơn khi cài đặt.
+
+### Kiến thức cần có trước
+
+- Kiểm tra chuỗi đối xứng bằng hai con trỏ ([125. Valid Palindrome](02-hai-con-tro.md#p0125)).
+- Bảng băm ([1. Two Sum](01-mang-va-bang-bam.md#p0001)) và tư duy "phần bù": tìm thứ còn thiếu thay vì thử mọi cặp.
+
+### Ý tưởng và sơ đồ
+
+Với mỗi vết cắt của `w`, hai câu hỏi độc lập:
+
+```mermaid
+flowchart TD
+    W["Từ w, cắt thành prefix + suffix"] --> P{"prefix đối xứng?"}
+    P -- "Có" --> P2{"Bảng băm có suffix?<br/>(tức có từ = reverse(suffix))"}
+    P2 -- "Có, tại j khác i" --> R1(["Thêm [j, i]"])
+    W --> S{"cut < len(w) và<br/>suffix đối xứng?"}
+    S -- "Có" --> S2{"Bảng băm có prefix?"}
+    S2 -- "Có, tại j khác i" --> R2(["Thêm [i, j]"])
+```
+
+Ví dụ `w = "lls"` (chỉ số 2) với danh sách có `"s"` (chỉ số 3) và `"sssll"` (chỉ số 4):
+
+```mermaid
+flowchart LR
+    A["cắt 'll' + 's'<br/>'ll' đối xứng"] --> B["cần từ 's':<br/>có ở chỉ số 3"]
+    B --> C(["[3, 2]: 's' + 'lls' = 'slls'"])
+    D["cắt '' + 'lls'<br/>'' đối xứng"] --> E["cần từ 'sll':<br/>không có"]
+```
+
+Còn cặp `[2, 4]` (`"lls" + "sssll"` = `"llssssll"`) được tìm thấy khi xét từ `"sssll"`: cắt thành `"ss" + "sll"`, phần đầu `"ss"` đối xứng và `reverse("sll")` = `"lls"` có ở chỉ số 2, nên đặt `"lls"` phía trước và thêm `[2, 4]`.
+
+### Các bước giải
+
+1. Tạo bảng băm `reverse(words[i]) → i`.
+2. Với mỗi từ `w` tại chỉ số `i`, với mỗi vết cắt `cut` từ 0 đến `len(w)`:
+   1. Nếu `w[:cut]` đối xứng và `w[cut:]` có trong bảng tại `j ≠ i`, thêm `[j, i]`.
+   2. Nếu `cut < len(w)`, `w[cut:]` đối xứng và `w[:cut]` có trong bảng tại `j ≠ i`, thêm `[i, j]`.
+3. Trả về danh sách cặp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · k²): mỗi từ có k + 1 vết cắt, mỗi vết cắt tốn O(k) để kiểm tra đối xứng và băm chuỗi con.
+- **Bộ nhớ:** O(n · k) cho bảng băm (chưa tính kết quả).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cố định một phần tử, mô tả phần tử bạn cần, rồi tra bảng băm"** biến O(n²) thành gần tuyến tính theo n.
+- Lưu **khóa đảo ngược** trong bảng băm giúp câu hỏi "có từ nào là ảnh gương của x" thành một lần tra.
+- Luôn nghĩ tới **chuỗi rỗng** và **đếm trùng** khi bài toán có tính đối xứng.
+- Cặp `[i, j]` có thứ tự: `[i, j]` và `[j, i]` là hai đáp án khác nhau, có thể cùng hợp lệ (như `"bat"` và `"tab"`).
+
+### Bài nâng cao gợi ý
+
+- [5. Longest Palindromic Substring](#p0005): tìm chuỗi con đối xứng dài nhất, luyện kỹ năng mở rộng từ tâm.
+- [214. Shortest Palindrome](#p0214): thêm ký tự vào đầu chuỗi để thành đối xứng, dùng KMP hoặc băm.
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): nền tảng cho cách giải bằng trie của bài này.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Hash Table, String)
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Hash Table, String, Trie)
+
+---
+
+## <a id="p0393"></a>393. UTF-8 Validation
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/utf-8-validation/) · [Lời giải 4 ngôn ngữ](../../medium/0393-utf-8-validation/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, mỗi số đại diện cho một byte (chỉ 8 bit thấp có ý nghĩa). Hãy kiểm tra dãy byte này có phải là một chuỗi mã hóa UTF-8 hợp lệ hay không, với ký tự dài từ 1 đến 4 byte.
+
+### Cách nghĩ
+
+- Đây không phải bài thuật toán khó mà là bài **đọc kỹ đặc tả** và **thao tác bit** cẩn thận. Cái khó là tổ chức logic sao cho không sót trường hợp.
+- **Nhận xét:** byte đầu của mỗi ký tự cho biết **có bao nhiêu byte tiếp nối** phải theo sau, qua các bit cao:
+  - `0xxxxxxx`: ký tự 1 byte, không cần byte tiếp nối.
+  - `110xxxxx`: cần 1 byte tiếp nối.
+  - `1110xxxx`: cần 2.
+  - `11110xxx`: cần 3.
+  - `10xxxxxx`: là byte tiếp nối, chỉ hợp lệ khi đang "nợ" byte tiếp nối.
+- **Câu hỏi mở khóa:** *"Khi đọc từng byte, ta cần nhớ gì?"* Chỉ một con số: **còn nợ bao nhiêu byte tiếp nối** (`pending`). Đó là một **máy trạng thái hữu hạn** với 4 trạng thái 0..3.
+- Kiểm tra bit cao bằng phép dịch phải: `b >> 5 == 0b110` nghĩa là ba bit cao là `110`. Cách này gọn và tránh nhầm hơn so với tự dựng mặt nạ.
+- Đừng quên cuối cùng `pending` phải bằng 0: ký tự cuối bị cắt dở là không hợp lệ.
+
+### Kiến thức cần có trước
+
+- Biểu diễn nhị phân của một byte, phép dịch bit `>>` và phép AND `&`.
+- Đếm/kiểm tra bit như ở [191. Number of 1 Bits](05-toan-va-bit.md#p0191).
+
+### Ý tưởng và sơ đồ
+
+Máy trạng thái theo `pending`:
+
+```mermaid
+stateDiagram-v2
+    [*] --> P0
+    P0 --> P0: 0xxxxxxx
+    P0 --> P1: 110xxxxx
+    P0 --> P2: 1110xxxx
+    P0 --> P3: 11110xxx
+    P3 --> P2: 10xxxxxx
+    P2 --> P1: 10xxxxxx
+    P1 --> P0: 10xxxxxx
+    P0 --> [*]: hết dữ liệu, hợp lệ
+```
+
+Mọi chuyển trạng thái không có trên sơ đồ (ví dụ gặp `10xxxxxx` khi `pending = 0`, hay gặp byte đầu khi `pending > 0`) đều là **không hợp lệ**.
+
+Theo dõi `[197, 130, 1]`:
+
+```mermaid
+flowchart LR
+    A["197 = 11000101<br/>byte đầu, cần 1"] --> B["130 = 10000010<br/>tiếp nối, pending 1 → 0"]
+    B --> C["1 = 00000001<br/>ký tự 1 byte"]
+    C --> R(["pending = 0 → true"])
+```
+
+### Các bước giải
+
+1. `pending = 0`.
+2. Với mỗi byte `b` (lấy `b & 0xFF`):
+   - Nếu `pending > 0`: yêu cầu `b >> 6 == 0b10`, sai thì trả về false; đúng thì giảm `pending`.
+   - Ngược lại phân loại theo `b >> 7`, `b >> 5`, `b >> 4`, `b >> 3` để đặt `pending` là 0, 1, 2, 3; không khớp loại nào thì trả về false.
+3. Trả về `pending == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi byte xét một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài "kiểm tra định dạng" thường là một **máy trạng thái**; hãy xác định trạng thái tối thiểu cần nhớ.
+- Kiểm tra các bit cao bằng **dịch phải rồi so sánh** gọn hơn tự dựng mặt nạ.
+- Bẫy: thứ tự kiểm tra quan trọng. Phải kiểm tra `0xxxxxxx` trước, và một byte `11111xxx` là không hợp lệ.
+- Bẫy: chuỗi kết thúc khi còn nợ byte tiếp nối phải trả về false.
+
+### Bài nâng cao gợi ý
+
+- [65. Valid Number](#p0065): kiểm tra một chuỗi có phải là số hợp lệ, máy trạng thái phức tạp hơn nhiều.
+- [468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/): thêm một bài đọc kỹ đặc tả và kiểm tra từng trường hợp.
+- [190. Reverse Bits](05-toan-va-bit.md#p0190): luyện tiếp các phép dịch và mặt nạ bit.
+
+### Bài liên quan (cùng tag)
+
+- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+- [136. Single Number](05-toan-va-bit.md#p0136) (Array, Bit Manipulation)
+- [137. Single Number II](05-toan-va-bit.md#p0137) (Array, Bit Manipulation)
+- [260. Single Number III](05-toan-va-bit.md#p0260) (Array, Bit Manipulation)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation)

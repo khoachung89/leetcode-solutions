@@ -17,7 +17,7 @@ Câu hỏi then chốt luôn là: *thao tác nào cần nhanh, và cấu trúc n
 1. **Bảng băm + danh sách liên kết đôi:** tìm nhanh theo khóa và giữ thứ tự dùng gần đây. Đây là cốt lõi của bộ nhớ đệm LRU ([146. LRU Cache](#p0146)).
 2. **Lưu thêm thông tin theo từng phần tử:** mỗi phần tử của ngăn xếp giữ kèm giá trị nhỏ nhất tính đến nó, để trả lời truy vấn nhỏ nhất trong O(1) ([155. Min Stack](#p0155)).
 3. **Trì hoãn công việc (lazy):** chỉ làm phần việc cần thiết đúng lúc được hỏi, như một bộ duyệt cây chỉ đi xuống nhánh trái khi cần phần tử kế tiếp ([173. Binary Search Tree Iterator](#p0173)).
-4. **Hai cấu trúc soi nhau:** một mảng để chọn ngẫu nhiên và một bảng băm để biết vị trí, cùng cập nhật khi xóa bằng cách đổi chỗ với phần tử cuối ([380. Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o-1/)).
+4. **Hai cấu trúc soi nhau:** một mảng để chọn ngẫu nhiên và một bảng băm để biết vị trí, cùng cập nhật khi xóa bằng cách đổi chỗ với phần tử cuối ([380. Insert Delete GetRandom O(1)](#p0380)).
 
 ```mermaid
 flowchart TD
@@ -44,6 +44,13 @@ flowchart TD
 | 284 | [Peeking Iterator](#p0284) | Trung bình | Read one item ahead into a buffer |
 | 295 | [Find Median from Data Stream](#p0295) | Khó | Two heaps: max-heap for the lower half, min-heap for the upper half |
 | 297 | [Serialize and Deserialize Binary Tree](#p0297) | Khó | Level-order encoding with a null marker, rebuilt with a queue |
+| 341 | [Flatten Nested List Iterator](#p0341) | Trung bình | Lazy DFS with an explicit stack of (list, index) frames |
+| 355 | [Design Twitter](#p0355) | Trung bình | Per-user timestamped tweet lists merged with a max-heap (k-way merge) |
+| 380 | [Insert Delete GetRandom O(1)](#p0380) | Trung bình | Array plus value-to-index map, swap with last on delete |
+| 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) | Khó | Array plus value-to-index-set map, swap with last on delete |
+| 382 | [Linked List Random Node](#p0382) | Trung bình | Reservoir sampling (keep the k-th item with probability 1/k) |
+| 384 | [Shuffle an Array](#p0384) | Trung bình | Fisher-Yates shuffle |
+| 398 | [Random Pick Index](#p0398) | Trung bình | Value-to-indexes hash map (reservoir sampling as the O(1)-memory variant) |
 
 ---
 
@@ -127,16 +134,16 @@ flowchart TD
 - [460. LFU Cache](https://leetcode.com/problems/lfu-cache/): loại theo **tần suất** dùng ít nhất, hòa thì theo LRU; cần bảng băm từ tần suất tới danh sách đôi.
 - [155. Min Stack](#p0155): một bài thiết kế khác, giữ thêm thông tin phụ để trả lời truy vấn trong O(1).
 - [706. Design HashMap](https://leetcode.com/problems/design-hashmap/): tự cài đặt bảng băm, phần nền của bài này.
-- [380. Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o-1/): lại ghép bảng băm với một cấu trúc khác (mảng) để mọi thao tác đều O(1).
+- [380. Insert Delete GetRandom O(1)](#p0380): lại ghép bảng băm với một cấu trúc khác (mảng) để mọi thao tác đều O(1).
 
 ### Bài liên quan (cùng tag)
 
+- [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
 - [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
 - [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
 - [160. Intersection of Two Linked Lists](06-danh-sach-lien-ket.md#p0160) (Hash Table, Linked List)
 - [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Hash Table)
 
 ---
 
@@ -214,9 +221,9 @@ flowchart LR
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
 - [225. Implement Stack using Queues](#p0225) (Design, Stack)
 - [232. Implement Queue using Stacks](#p0232) (Design, Stack)
+- [341. Flatten Nested List Iterator](#p0341) (Design, Stack)
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Stack)
 
 ---
 
@@ -293,16 +300,16 @@ Quan sát: mỗi nút được đẩy vào đúng một lần và lấy ra đún
 - [230. Kth Smallest Element in a BST](13-cay-nhi-phan.md#p0230): gọi `next()` k lần chính là đáp án; cùng kỹ thuật duyệt trung thứ tự dừng sớm.
 - [653. Two Sum IV - Input is a BST](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/): dùng hai bộ lặp chạy ngược chiều (tăng và giảm) như hai con trỏ trên mảng đã sắp xếp.
 - [284. Peeking Iterator](#p0284): một bài thiết kế bộ lặp khác, thêm khả năng xem trước phần tử kế tiếp.
-- [341. Flatten Nested List Iterator](https://leetcode.com/problems/flatten-nested-list-iterator/): biến duyệt cấu trúc lồng nhau thành bộ lặp bằng ngăn xếp, giống hệt ý tưởng ở đây.
+- [341. Flatten Nested List Iterator](#p0341): biến duyệt cấu trúc lồng nhau thành bộ lặp bằng ngăn xếp, giống hệt ý tưởng ở đây.
 
 ### Bài liên quan (cùng tag)
 
+- [341. Flatten Nested List Iterator](#p0341) (Design, Iterator, Stack, Tree)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Stack, Tree)
 - [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
 - [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Search Tree, Binary Tree, Tree)
 - [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Binary Search Tree, Binary Tree, Tree)
-- [108. Convert Sorted Array to Binary Search Tree](13-cay-nhi-phan.md#p0108) (Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -380,11 +387,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [232. Implement Queue using Stacks](#p0232) (Design, Queue, Stack)
+- [341. Flatten Nested List Iterator](#p0341) (Design, Queue, Stack)
 - [155. Min Stack](#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Stack)
 
 ---
 
@@ -461,11 +468,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [225. Implement Stack using Queues](#p0225) (Design, Queue, Stack)
+- [341. Flatten Nested List Iterator](#p0341) (Design, Queue, Stack)
 - [155. Min Stack](#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Stack)
 
 ---
 
@@ -541,17 +548,17 @@ Lưu ý riêng cho C#: trên LeetCode, `IEnumerator<int>` được truyền vào
 ### Bài nâng cao gợi ý
 
 - [173. Binary Search Tree Iterator](#p0173): iterator duyệt BST theo thứ tự giữa, giữ trạng thái bằng ngăn xếp.
-- [341. Flatten Nested List Iterator](https://leetcode.com/problems/flatten-nested-list-iterator/): iterator trên danh sách lồng nhau, cần đọc trước để trả lời `hasNext()` đúng.
+- [341. Flatten Nested List Iterator](#p0341): iterator trên danh sách lồng nhau, cần đọc trước để trả lời `hasNext()` đúng.
 - [281. Zigzag Iterator](https://leetcode.com/problems/zigzag-iterator/): xen kẽ nhiều iterator, luyện quản lý trạng thái của nhiều luồng.
 
 ### Bài liên quan (cùng tag)
 
 - [173. Binary Search Tree Iterator](#p0173) (Design, Iterator)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Design)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Design)
+- [341. Flatten Nested List Iterator](#p0341) (Design, Iterator)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design)
 
 ---
 
@@ -738,7 +745,7 @@ Bộ kiểm thử của repo kiểm tra theo kiểu khứ hồi giống LeetCode
 
 - [449. Serialize and Deserialize BST](https://leetcode.com/problems/serialize-and-deserialize-bst/): với BST, chỉ cần thứ tự trước, không cần ký hiệu rỗng, nhờ tính chất trái nhỏ phải lớn.
 - [428. Serialize and Deserialize N-ary Tree](https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/): mỗi nút có số con thay đổi, phải ghi thêm số con hoặc dấu kết thúc.
-- [331. Verify Preorder Serialization of a Binary Tree](https://leetcode.com/problems/verify-preorder-serialization-of-a-binary-tree/): kiểm tra một chuỗi thứ tự trước có ký hiệu `#` có hợp lệ không, mà không dựng cây.
+- [331. Verify Preorder Serialization of a Binary Tree](04-xu-ly-chuoi.md#p0331): kiểm tra một chuỗi thứ tự trước có ký hiệu `#` có hợp lệ không, mà không dựng cây.
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105): dựng cây từ hai phép duyệt, cách tiếp cận đối lập với ký hiệu rỗng.
 
 ### Bài liên quan (cùng tag)
@@ -749,3 +756,590 @@ Bộ kiểm thử của repo kiểm tra theo kiểu khứ hồi giống LeetCode
 - [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [112. Path Sum](13-cay-nhi-phan.md#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [116. Populating Next Right Pointers in Each Node](13-cay-nhi-phan.md#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p0341"></a>341. Flatten Nested List Iterator
+
+**Độ khó:** Trung bình · **Tag:** Stack, Tree, Depth-First Search, Design, Queue, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/flatten-nested-list-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0341-flatten-nested-list-iterator/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách mà mỗi phần tử hoặc là số nguyên, hoặc lại là một danh sách cùng kiểu (lồng nhau tùy ý). Hãy xây một bộ duyệt với `hasNext()` và `next()` trả lần lượt mọi số nguyên theo thứ tự từ trái sang phải, như thể cấu trúc đã được "duỗi phẳng".
+
+### Cách nghĩ
+
+- **Nhìn ra cấu trúc:** danh sách lồng nhau chính là một **cây**: số nguyên là lá, danh sách là nút trong. Thứ tự cần trả về là thứ tự mà phép duyệt theo chiều sâu (DFS) gặp các lá.
+- **Cách đầu tiên:** chạy DFS đệ quy ngay trong hàm khởi tạo, gom hết số vào một mảng, rồi `next()` chỉ việc đọc mảng. Đúng và dễ viết, nhưng tốn O(N) thời gian và bộ nhớ trước khi trả được số đầu tiên, kể cả khi người dùng chỉ cần vài số.
+- **Câu hỏi then chốt:** có thể **tạm dừng** DFS giữa chừng không? Đệ quy không cho ta dừng lại rồi đi tiếp, nhưng ngăn xếp gọi hàm của DFS chỉ là danh sách các "khung": *đang ở danh sách nào, tới vị trí nào*. Tự giữ các khung đó trên một ngăn xếp tường minh là ta có một DFS dừng được bất cứ lúc nào.
+- **Ai làm việc?** Đặt toàn bộ việc "đi" vào `hasNext()`: bỏ khung đã hết, bước vào danh sách con, dừng ngay khi đỉnh ngăn xếp chỉ vào một số. Khi đó `next()` chỉ cần lấy số đó. Cách chia việc này khiến gọi `hasNext()` nhiều lần liên tiếp vẫn an toàn.
+- **Bẫy:** chỉ kiểm tra "ngăn xếp còn rỗng không" là sai, vì có thể còn những danh sách rỗng như `[[], [[]]]` mà không còn số nào. `hasNext()` phải **nhìn trước** tới số thật sự kế tiếp.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo chiều sâu, đệ quy và khử đệ quy bằng ngăn xếp ([94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094), [144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144)).
+- Thiết kế iterator: [173. Binary Search Tree Iterator](#p0173) cũng giữ một DFS "dừng giữa chừng" trên ngăn xếp.
+- Giao diện `NestedInteger` của LeetCode: `isInteger()`, `getInteger()`, `getList()`.
+
+### Ý tưởng và sơ đồ
+
+Mỗi khung trên ngăn xếp là cặp `(danh sách, chỉ số phần tử kế tiếp)`. Vòng lặp trong `hasNext()`:
+
+```mermaid
+flowchart TD
+    S{"Ngăn xếp rỗng?"} -- "Có" --> F(["trả false"])
+    S -- "Không" --> T{"Khung đỉnh đã hết?"}
+    T -- "Có" --> P["bỏ khung đỉnh"] --> S
+    T -- "Không" --> I{"Phần tử đang chỉ<br/>là số nguyên?"}
+    I -- "Có" --> R(["trả true"])
+    I -- "Không" --> D["tăng chỉ số khung đỉnh<br/>đẩy (danh sách con, 0)"] --> S
+```
+
+Lần theo dữ liệu `[[1, 1], 2, [1, 1]]` (viết tắt `L` là danh sách ngoài):
+
+```mermaid
+flowchart LR
+    A["(L,0)<br/>gặp [1,1]"] --> B["(L,1) (A,0)<br/>next = 1"]
+    B --> C["(L,1) (A,1)<br/>next = 1"]
+    C --> D["(L,1) (A,2) hết<br/>bỏ, còn (L,1)<br/>next = 2"]
+    D --> E["(L,2) gặp [1,1]<br/>đẩy (B,0)<br/>next = 1, 1"]
+    E --> G(["mọi khung hết<br/>hasNext = false"])
+```
+
+Bộ kiểm thử chạy bộ duyệt đúng như LeetCode: gọi `hasNext()`/`next()` tới khi `hasNext()` là false rồi so danh sách thu được. Có thêm một ca gọi `hasNext()` hai lần liên tiếp và một ca toàn danh sách rỗng lồng nhau.
+
+### Các bước giải
+
+1. Khởi tạo: đẩy khung `(nestedList, 0)`.
+2. `hasNext()`: trong khi ngăn xếp không rỗng:
+   - khung đỉnh hết phần tử: bỏ khung;
+   - phần tử đang chỉ là số: trả `true`;
+   - phần tử là danh sách: tăng chỉ số của khung đỉnh, đẩy `(danh sách con, 0)`.
+   Hết vòng lặp thì trả `false`.
+3. `next()`: gọi `hasNext()`, lấy số ở khung đỉnh, tăng chỉ số khung đó, trả số.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) khấu hao mỗi lần gọi; cả quá trình, mỗi số và mỗi danh sách được đẩy và bỏ đúng một lần.
+- **Bộ nhớ:** O(D) với D là độ sâu lồng nhau lớn nhất, thay vì O(N) của cách duỗi phẳng trước.
+
+### Sau bài này bạn nên biết
+
+- Biến một phép đệ quy thành iterator "lười" bằng cách **tự giữ ngăn xếp khung**: mỗi khung là trạng thái của một lần gọi hàm đang dở.
+- Đặt việc tìm phần tử kế tiếp vào `hasNext()` và làm nó **idempotent** (gọi nhiều lần không đổi kết quả), còn `next()` chỉ lấy ra.
+- Luôn thử dữ liệu có danh sách rỗng, nhất là rỗng lồng trong rỗng; đây là nơi các lời giải "ngăn xếp còn gì không" sai.
+- So sánh hai lựa chọn: tính hết trước (đơn giản, tốn bộ nhớ) và tính lười (tiết kiệm, phức tạp hơn). Phỏng vấn thường muốn nghe cả hai.
+
+### Bài nâng cao gợi ý
+
+- [173. Binary Search Tree Iterator](#p0173): iterator trên cây tìm kiếm nhị phân, cùng ý tưởng DFS dừng giữa chừng bằng ngăn xếp.
+- [284. Peeking Iterator](#p0284): bọc một iterator để nhìn trước một phần tử.
+- [385. Mini Parser](07-ngan-xep.md#p0385): bài ngược lại, dựng `NestedInteger` từ chuỗi bằng ngăn xếp.
+- [394. Decode String](07-ngan-xep.md#p0394): chuỗi lồng nhau bằng ngoặc, xử lý bằng ngăn xếp các trạng thái đang dở.
+
+### Bài liên quan (cùng tag)
+
+- [173. Binary Search Tree Iterator](#p0173) (Design, Iterator, Stack, Tree)
+- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Depth-First Search, Stack, Tree)
+- [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114) (Depth-First Search, Stack, Tree)
+- [144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144) (Depth-First Search, Stack, Tree)
+- [145. Binary Tree Postorder Traversal](13-cay-nhi-phan.md#p0145) (Depth-First Search, Stack, Tree)
+- [225. Implement Stack using Queues](#p0225) (Design, Queue, Stack)
+
+---
+
+## <a id="p0355"></a>355. Design Twitter
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/design-twitter/) · [Lời giải 4 ngôn ngữ](../../medium/0355-design-twitter/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `Twitter` thu nhỏ: người dùng đăng tweet, theo dõi và bỏ theo dõi nhau, và xem **bảng tin** gồm id của 10 tweet mới nhất do chính họ hoặc những người họ đang theo dõi đăng, mới nhất trước.
+
+### Cách nghĩ
+
+- **Thời gian là gì?** Id tweet không phản ánh thứ tự đăng, nên cần một **đồng hồ toàn cục**: mỗi tweet nhận một số thứ tự tăng dần.
+- **Lưu trữ:** mỗi người dùng có danh sách tweet của mình theo thứ tự đăng (tự động sắp theo thời gian) và một tập người đang theo dõi. Đăng, theo dõi, bỏ theo dõi đều O(1).
+- **Ngây thơ cho bảng tin:** gom toàn bộ tweet của mọi nguồn rồi sắp xếp, O(T log T) với T là tổng số tweet. Lãng phí vì chỉ cần 10 cái.
+- **Câu hỏi mở khóa:** *"Bảng tin là hợp của nhiều danh sách đã sắp; lấy 10 phần tử lớn nhất của chúng thế nào?"* Đây chính là **trộn k danh sách đã sắp** ([23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023)), đọc từ đầu mới nhất. Đưa tweet mới nhất của mỗi nguồn vào một **max-heap** theo thời gian; lấy ra tweet mới nhất tổng thể, rồi đẩy vào tweet liền trước của cùng nguồn. Lặp 10 lần.
+- **Chi tiết dễ sai:** người dùng luôn thấy tweet của chính mình, nên tự theo dõi bản thân không được làm tweet hiện hai lần; bỏ theo dõi người chưa theo dõi thì không làm gì.
+
+### Kiến thức cần có trước
+
+- Heap / hàng đợi ưu tiên và bài trộn k danh sách: [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023).
+- Bảng băm và tập hợp băm.
+- Thiết kế lớp có trạng thái: [146. LRU Cache](#p0146), [155. Min Stack](#p0155).
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc dữ liệu:
+
+```mermaid
+flowchart LR
+    T["time: đồng hồ toàn cục"] --> P["postTweet(u, id)<br/>tweets[u].append((time, id))"]
+    F["follows[u]: tập followee"] --> G["getNewsFeed(u)"]
+    P --> G
+    G --> H["Max-heap theo time<br/>mỗi nguồn một con trỏ"]
+    H --> R(["Tối đa 10 id"])
+```
+
+Trộn từ đầu mới nhất, ví dụ người dùng 1 theo dõi 2 và 3:
+
+```mermaid
+flowchart TD
+    A["Nguồn 1: (t1, 10)<br/>Nguồn 2: (t0, 20), (t3, 21)<br/>Nguồn 3: (t2, 30)"] --> B["Heap ban đầu: t1, t3, t2"]
+    B --> C["Lấy t3 → 21, đẩy t0 của nguồn 2"]
+    C --> D["Lấy t2 → 30"]
+    D --> E["Lấy t1 → 10"]
+    E --> F["Lấy t0 → 20, heap rỗng"]
+    F --> R(["[21, 30, 10, 20]"])
+```
+
+### Các bước giải
+
+1. `postTweet(u, id)`: thêm `(time, id)` vào `tweets[u]`, tăng `time`.
+2. `follow(a, b)`: nếu `a != b`, thêm `b` vào `follows[a]`. `unfollow(a, b)`: xóa `b` nếu có.
+3. `getNewsFeed(u)`:
+   1. Tập nguồn = `follows[u]` cộng thêm `u`.
+   2. Mỗi nguồn có tweet: đẩy tweet cuối (kèm chỉ số) vào max-heap theo `time`.
+   3. Lặp tối đa 10 lần: lấy tweet mới nhất, ghi id; nếu nguồn đó còn tweet trước thì đẩy vào.
+   4. Trả về danh sách id.
+
+### Độ phức tạp
+
+- **Thời gian:** đăng, theo dõi, bỏ theo dõi O(1); bảng tin O(F + 10 log F) với F nguồn.
+- **Bộ nhớ:** O(T + E) cho T tweet và E quan hệ theo dõi.
+
+### Sau bài này bạn nên biết
+
+- Bài thiết kế = chọn **cấu trúc cho từng thao tác**, rồi kiểm tra thao tác đắt nhất.
+- "Top k mới nhất từ nhiều nguồn đã sắp" ⇒ **trộn k danh sách bằng heap**, dừng sớm sau k phần tử.
+- Dùng đồng hồ toàn cục thay vì giả định id tăng theo thời gian.
+- Ngoài thực tế, hệ thống lớn thường chọn giữa **kéo khi đọc** (như ở đây) và **đẩy khi ghi** (fan-out vào hộp thư của mỗi follower).
+
+### Bài nâng cao gợi ý
+
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách liên kết đã sắp bằng heap, lõi của bảng tin.
+- [146. LRU Cache](#p0146): thiết kế cấu trúc với nhiều thao tác O(1).
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): trộn k dãy đã sắp, dừng ở phần tử thứ k.
+- [295. Find Median from Data Stream](#p0295): thiết kế dùng heap cho luồng dữ liệu.
+
+### Bài liên quan (cùng tag)
+
+- [146. LRU Cache](#p0146) (Design, Hash Table, Linked List)
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023) (Heap (Priority Queue), Linked List)
+- [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
+- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
+- [160. Intersection of Two Linked Lists](06-danh-sach-lien-ket.md#p0160) (Hash Table, Linked List)
+
+---
+
+## <a id="p0380"></a>380. Insert Delete GetRandom O(1)
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1/) · [Lời giải 4 ngôn ngữ](../../medium/0380-insert-delete-getrandom-o1/)
+
+### Bài toán hỏi gì
+
+Thiết kế một tập hợp số nguyên với ba thao tác, mỗi thao tác chạy trung bình O(1): thêm một giá trị (báo nó có mới không), xóa một giá trị (báo nó có tồn tại không), và trả về một phần tử ngẫu nhiên, mọi phần tử có xác suất như nhau.
+
+### Cách nghĩ
+
+- **Thử từng cấu trúc quen thuộc:**
+  - **Bảng băm** (`set`): thêm, xóa O(1), nhưng không có cách lấy "phần tử thứ k" nên không chọn ngẫu nhiên đều được nếu không duyệt cả tập, O(n).
+  - **Mảng động:** chọn ngẫu nhiên O(1) bằng `vals[chỉ số ngẫu nhiên]`, nhưng xóa ở giữa phải dịch các phần tử phía sau, O(n); kiểm tra tồn tại cũng O(n).
+- **Câu hỏi then chốt:** mỗi cấu trúc mạnh đúng chỗ cấu trúc kia yếu. Ghép chúng lại được không? Giữ các giá trị trong **mảng**, và một **bảng băm `giá trị -> chỉ số trong mảng`**. Bảng băm trả lời "có không, ở đâu" trong O(1); mảng lo phần ngẫu nhiên.
+- **Chỗ khó còn lại:** xóa ở giữa mảng. Mẹo: tập hợp **không quan tâm thứ tự**, vậy đưa phần tử **cuối** vào lỗ trống rồi bỏ phần tử cuối, O(1). Chỉ một mục trong bảng băm thay đổi: chỉ số của phần tử vừa được dời.
+- Mẫu tư duy "hai cấu trúc dữ liệu cùng giữ một tập phần tử, mỗi cái phục vụ một thao tác" xuất hiện rất nhiều trong bài thiết kế, ví dụ [146. LRU Cache](#p0146).
+
+### Kiến thức cần có trước
+
+- Bảng băm: thêm, xóa, tra cứu trung bình O(1) ([1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+- Mảng động: thêm, bỏ phần tử cuối O(1); truy cập theo chỉ số O(1).
+- Sinh số nguyên ngẫu nhiên đều trong `0..n-1`.
+
+### Ý tưởng và sơ đồ
+
+Xóa `20` khỏi tập đang có `vals = [10, 20, 30, 40]`:
+
+```mermaid
+flowchart TD
+    A["vals = [10, 20, 30, 40]<br/>pos: 10→0, 20→1, 30→2, 40→3"] --> B["i = pos[20] = 1<br/>xóa 20 khỏi pos"]
+    B --> C["bỏ phần tử cuối: last = 40<br/>vals = [10, _, 30]"]
+    C --> D["đặt 40 vào ô 1<br/>vals = [10, 40, 30], pos[40] = 1"]
+```
+
+Luồng của `remove(val)`, chú ý trường hợp phần tử bị xóa chính là phần tử cuối:
+
+```mermaid
+flowchart LR
+    S{"val có trong pos?"} -- "Không" --> F(["trả false"])
+    S -- "Có" --> P["i = pos.pop(val)<br/>last = vals.pop()"]
+    P --> Q{"i < len(vals)?"}
+    Q -- "Có" --> M["vals[i] = last<br/>pos[last] = i"] --> T(["trả true"])
+    Q -- "Không: val là phần tử cuối" --> T
+```
+
+`getRandom` chỉ cần một chỉ số ngẫu nhiên đều: mỗi phần tử chiếm đúng một ô nên xác suất bằng nhau.
+
+Kiểm thử bài ngẫu nhiên thế nào? Không thể đòi một giá trị cố định. Bộ kiểm thử chấp nhận một lần `getRandom` nếu kết quả là **một trong** các phần tử hiện có, và có các ca gọi `getRandom` hàng chục nghìn lần rồi kiểm tra mỗi phần tử xuất hiện xấp xỉ như nhau, với ngưỡng rộng 7 độ lệch chuẩn: lời giải đúng gần như không bao giờ trượt, còn lời giải lệch (chẳng hạn không bao giờ chọn phần tử cuối) trượt ngay. Thêm một chuỗi 300 thao tác sinh sẵn để soát việc cập nhật chỉ số.
+
+### Các bước giải
+
+1. `insert(val)`: có trong `pos` thì trả false; ngược lại `pos[val] = len(vals)`, thêm vào cuối mảng, trả true.
+2. `remove(val)`: không có thì trả false; `i = pos.pop(val)`, `last = vals.pop()`; nếu `i < len(vals)` thì `vals[i] = last`, `pos[last] = i`; trả true.
+3. `getRandom()`: trả `vals[số ngẫu nhiên trong 0..len-1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** trung bình O(1) mỗi thao tác.
+- **Bộ nhớ:** O(n) cho mảng và bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Khi một cấu trúc không làm được mọi thao tác, hãy **ghép hai cấu trúc** cùng mô tả một tập và giữ chúng đồng bộ.
+- Mẹo **"đổi chỗ với phần tử cuối rồi bỏ cuối"** để xóa O(1) khỏi mảng khi thứ tự không quan trọng.
+- Luôn xét trường hợp phần tử bị xóa nằm ở cuối (hoặc tập chỉ còn một phần tử).
+- Kiểm thử thuật toán ngẫu nhiên bằng **tính hợp lệ** của từng kết quả và **phân phối** trên nhiều lần chạy, không bằng giá trị cụ thể.
+
+### Bài nâng cao gợi ý
+
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381): cho phép trùng lặp, mỗi giá trị cần một tập chỉ số.
+- [146. LRU Cache](#p0146): LRU Cache, lại là bảng băm ghép với một cấu trúc khác (danh sách liên kết đôi).
+- [398. Random Pick Index](#p0398): chọn ngẫu nhiên đều một chỉ số mang giá trị cho trước.
+- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn ngẫu nhiên trừ một danh sách đen, dùng lại mẹo ánh xạ phần tử "xấu" sang phần tử ở cuối.
+
+### Bài liên quan (cùng tag)
+
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table, Math, Randomized)
+- [384. Shuffle an Array](#p0384) (Array, Design, Math, Randomized)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
+- [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
+- [398. Random Pick Index](#p0398) (Hash Table, Math, Randomized)
+
+---
+
+## <a id="p0381"></a>381. Insert Delete GetRandom O(1) - Duplicates allowed
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) · [Lời giải 4 ngôn ngữ](../../hard/0381-insert-delete-getrandom-o1-duplicates-allowed/)
+
+### Bài toán hỏi gì
+
+Giống [380. Insert Delete GetRandom O(1)](#p0380) nhưng là **đa tập**: một giá trị có thể được thêm nhiều lần. `insert` báo giá trị có vắng mặt trước đó không, `remove` xóa một bản sao, còn `getRandom` trả về một giá trị với xác suất tỉ lệ với số bản sao của nó. Mọi thao tác trung bình O(1).
+
+### Cách nghĩ
+
+- **Bắt đầu từ bài 380:** mảng giữ phần tử, bảng băm `giá trị -> chỉ số`, xóa bằng cách đưa phần tử cuối vào lỗ trống. Cái gì hỏng khi có trùng lặp? Một giá trị giờ nằm ở **nhiều ô**, nên một chỉ số duy nhất không đủ.
+- **Sửa tối thiểu:** bảng băm lưu `giá trị -> tập các chỉ số`. Chọn **tập** (hash set) chứ không phải danh sách, vì khi dời phần tử cuối ta phải xóa một chỉ số *cụ thể* (chỉ số cuối) khỏi tập của nó, và việc đó phải O(1).
+- **Phần ngẫu nhiên miễn phí:** mỗi bản sao là một ô của mảng. Chọn một ô ngẫu nhiên đều thì giá trị có `k` bản sao trên tổng `n` ô được chọn với xác suất đúng `k/n`, đúng yêu cầu. Không cần đếm hay trọng số gì thêm. Sai lầm hay gặp là chọn đều trên các **giá trị khác nhau**, làm mất trọng số.
+- **Chỗ tinh tế:** khi xóa, phần tử cuối có thể **chính là** giá trị đang xóa, hoặc ô bị xóa đã là ô cuối. Thay vì rẽ nhánh, làm theo đúng thứ tự: thêm `i` vào tập của phần tử cuối, **rồi** bỏ `lastI` khỏi tập đó. Nếu `i == lastI` hai bước triệt tiêu nhau; mọi trường hợp đều đúng.
+
+### Kiến thức cần có trước
+
+- Bài [380. Insert Delete GetRandom O(1)](#p0380): mảng + bảng băm, đổi chỗ với phần tử cuối.
+- Hash set: thêm, xóa, lấy một phần tử bất kỳ trong O(1) trung bình.
+- Xác suất cơ bản: chọn đều trên các ô cho xác suất tỉ lệ với số ô.
+
+### Ý tưởng và sơ đồ
+
+Trạng thái sau `insert(4), insert(7), insert(4)`, rồi `remove(4)` lấy ra chỉ số `0`:
+
+```mermaid
+flowchart TD
+    A["vals = [4, 7, 4]<br/>pos: 4→{0, 2}, 7→{1}"] --> B["remove(4): lấy i = 0 khỏi pos[4]<br/>pos[4] = {2}"]
+    B --> C["lastI = 2, last = 4<br/>vals[0] = 4"]
+    C --> D["pos[4] thêm 0 rồi bỏ 2<br/>pos[4] = {0}"]
+    D --> E["bỏ ô cuối<br/>vals = [4, 7]"]
+```
+
+Thứ tự các bước trong `remove(val)`:
+
+```mermaid
+flowchart LR
+    S{"val có tập chỉ số?"} -- "Không" --> F(["trả false"])
+    S -- "Có" --> P["i = lấy và bỏ một chỉ số của val"]
+    P --> M["vals[i] = last<br/>pos[last].add(i)<br/>pos[last].remove(lastI)"]
+    M --> B["bỏ ô cuối của vals"]
+    B --> E{"tập của val rỗng?"}
+    E -- "Có" --> D["xóa val khỏi pos"] --> T(["trả true"])
+    E -- "Không" --> T
+```
+
+Kiểm thử: một lần `getRandom` được chấp nhận nếu là một trong các giá trị hiện có; các ca lấy mẫu gọi hàng chục nghìn lần và kiểm tra **phân phối có trọng số** (với `1, 1, 2`, số `1` phải ra khoảng gấp đôi số `2`), ngưỡng rộng để lời giải đúng không bao giờ trượt. Một chuỗi 300 thao tác sinh sẵn soát việc cập nhật các tập chỉ số.
+
+### Các bước giải
+
+1. `insert(val)`: `isNew` = `val` chưa có tập chỉ số; thêm `len(vals)` vào tập của `val`; thêm `val` vào cuối mảng; trả `isNew`.
+2. `remove(val)`: không có tập thì trả false. Lấy một chỉ số `i` ra khỏi tập; `lastI = len(vals) - 1`, `last = vals[lastI]`; gán `vals[i] = last`; thêm `i` vào tập của `last`, bỏ `lastI` khỏi tập đó; bỏ ô cuối. Nếu tập của `val` rỗng thì xóa mục đó. Trả true.
+3. `getRandom()`: trả `vals[chỉ số ngẫu nhiên]`.
+
+### Độ phức tạp
+
+- **Thời gian:** trung bình O(1) mỗi thao tác.
+- **Bộ nhớ:** O(n): mỗi bản sao một ô mảng và một mục trong tập.
+
+### Sau bài này bạn nên biết
+
+- Mở rộng một thiết kế khi bỏ một giả thiết (ở đây: không trùng lặp): tìm đúng chỗ giả thiết đó được dùng (`giá trị -> một chỉ số`) và tổng quát hóa nó (`giá trị -> tập chỉ số`).
+- Chọn cấu trúc con theo thao tác cần: tập vì phải xóa một chỉ số cụ thể trong O(1).
+- **Lưu mỗi bản sao thành một ô** là cách đơn giản nhất để có phân phối tỉ lệ với tần suất.
+- Sắp xếp thứ tự cập nhật sao cho các trường hợp suy biến tự đúng, thay vì thêm nhánh `if`.
+
+### Bài nâng cao gợi ý
+
+- [380. Insert Delete GetRandom O(1)](#p0380): phiên bản không trùng lặp, nên làm trước.
+- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số khi không thể "trải" mỗi đơn vị trọng số thành một ô; dùng tổng tiền tố và tìm kiếm nhị phân.
+- [382. Linked List Random Node](#p0382): chọn ngẫu nhiên đều khi không truy cập được theo chỉ số.
+- [146. LRU Cache](#p0146): thiết kế cấu trúc O(1) bằng bảng băm ghép danh sách liên kết.
+
+### Bài liên quan (cùng tag)
+
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table, Math, Randomized)
+- [384. Shuffle an Array](#p0384) (Array, Design, Math, Randomized)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
+- [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
+- [398. Random Pick Index](#p0398) (Hash Table, Math, Randomized)
+
+---
+
+## <a id="p0382"></a>382. Linked List Random Node
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-random-node/) · [Lời giải 4 ngôn ngữ](../../medium/0382-linked-list-random-node/)
+
+### Bài toán hỏi gì
+
+Cho đầu một danh sách liên kết đơn. Xây một đối tượng có `getRandom()` trả về giá trị của một nút được chọn ngẫu nhiên, mọi nút có xác suất như nhau. Câu hỏi mở rộng: nếu danh sách rất dài, không biết trước độ dài, và không được dùng thêm bộ nhớ thì sao?
+
+### Cách nghĩ
+
+- **Cách dễ nhất:** chép các giá trị vào một mảng trong hàm khởi tạo; `getRandom` lấy một chỉ số ngẫu nhiên, O(1). Tốn O(n) bộ nhớ.
+- **Cách thứ hai:** đếm độ dài `n`, chọn ngẫu nhiên `k`, đi tới nút thứ `k`. Không tốn bộ nhớ nhưng cần **biết `n`**, tức phải đi hết danh sách một lượt trước.
+- **Câu hỏi then chốt:** có chọn đều được trong **một lượt**, khi đang đi mà chưa biết còn bao nhiêu nút phía sau? Hãy nghĩ như người xem một dòng dữ liệu chảy qua: sau khi đã thấy `k` phần tử, ta muốn "lựa chọn hiện tại" là mỗi phần tử trong `k` phần tử đó với xác suất `1/k`.
+- **Quy nạp:** giả sử sau `k - 1` phần tử điều đó đúng. Phần tử thứ `k` đến: lấy nó với xác suất `1/k`, ngược lại giữ lựa chọn cũ. Mỗi phần tử cũ được giữ với xác suất `(1/(k-1)) * ((k-1)/k) = 1/k`. Bất biến được duy trì: đây là **lấy mẫu hồ chứa** (reservoir sampling) với hồ chứa cỡ 1.
+- Đánh đổi: mỗi lần gọi phải đi hết danh sách, O(n) thời gian, để đổi lấy O(1) bộ nhớ và không cần biết độ dài.
+
+### Kiến thức cần có trước
+
+- Duyệt danh sách liên kết ([206. Reverse Linked List](06-danh-sach-lien-ket.md#p0206)).
+- Xác suất cơ bản: biến cố độc lập, nhân xác suất.
+- Quy nạp toán học để chứng minh một bất biến.
+
+### Ý tưởng và sơ đồ
+
+Xác suất cuối cùng để nút thứ `k` được chọn: nó phải được lấy ở lượt của mình, rồi **sống sót** qua mọi nút sau:
+
+```mermaid
+flowchart LR
+    A["lượt k: lấy<br/>1/k"] --> B["lượt k+1: không bị thay<br/>k/(k+1)"]
+    B --> C["lượt k+2: không bị thay<br/>(k+1)/(k+2)"]
+    C --> D["..."]
+    D --> E["lượt n: không bị thay<br/>(n-1)/n"]
+    E --> F(["tích rút gọn = 1/n"])
+```
+
+Một lần chạy trên danh sách `1 -> 2 -> 3`:
+
+```mermaid
+flowchart TD
+    A["nút 1, k = 1<br/>xác suất lấy 1/1: chosen = 1"] --> B["nút 2, k = 2<br/>xác suất lấy 1/2: giả sử không lấy"]
+    B --> C["nút 3, k = 3<br/>xác suất lấy 1/3: giả sử lấy, chosen = 3"]
+    C --> D(["trả 3"])
+```
+
+"Lấy với xác suất `1/k`" được viết là: sinh số nguyên ngẫu nhiên trong `0..k-1` và kiểm tra bằng `0`. Nút đầu tiên luôn được lấy (`1/1`), nên kết quả không bao giờ rỗng.
+
+Bộ kiểm thử chấp nhận một lần gọi nếu kết quả là giá trị của một nút, và có các ca gọi hàng chục nghìn lần để kiểm tra mỗi nút ra xấp xỉ như nhau (giá trị lặp ở nhiều nút thì ra nhiều hơn tương ứng).
+
+### Các bước giải
+
+1. Khởi tạo: chỉ lưu `head`.
+2. `getRandom()`: `chosen = 0`, `k = 0`; với mỗi nút: `k += 1`; nếu `random(0..k-1) == 0` thì `chosen = node.val`.
+3. Trả `chosen`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) khởi tạo, O(n) mỗi lần `getRandom`.
+- **Bộ nhớ:** O(1) thêm.
+
+### Sau bài này bạn nên biết
+
+- **Lấy mẫu hồ chứa:** chọn đều một (hoặc `m`) phần tử từ một dòng dữ liệu độ dài không biết trước, trong một lượt, bộ nhớ O(m). Với hồ cỡ `m`: phần tử thứ `k > m` vào hồ với xác suất `m/k` và thay một ô ngẫu nhiên.
+- Chứng minh thuật toán ngẫu nhiên bằng **bất biến + quy nạp**, hoặc bằng **tích rút gọn**.
+- Biết cân nhắc: nhiều truy vấn trên dữ liệu cố định thì chép ra mảng (O(1) mỗi truy vấn); dữ liệu dạng dòng hoặc bộ nhớ hạn hẹp thì dùng hồ chứa.
+- Lỗi lệch một: `k` đếm từ 1, xác suất là `1/k` chứ không phải `1/(k+1)`.
+
+### Bài nâng cao gợi ý
+
+- [398. Random Pick Index](#p0398): chọn đều một chỉ số mang giá trị cho trước; hồ chứa chỉ đếm các phần tử khớp.
+- [384. Shuffle an Array](#p0384): hoán vị ngẫu nhiên đều, cùng kiểu lập luận "mỗi bước chọn đều trong phần còn lại".
+- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
+- [380. Insert Delete GetRandom O(1)](#p0380): chọn ngẫu nhiên đều trên một tập thay đổi liên tục.
+
+### Bài liên quan (cùng tag)
+
+- [398. Random Pick Index](#p0398) (Math, Randomized, Reservoir Sampling)
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Linked List, Math)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Math, Randomized)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Math, Randomized)
+- [384. Shuffle an Array](#p0384) (Math, Randomized)
+- [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
+
+---
+
+## <a id="p0384"></a>384. Shuffle an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/shuffle-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0384-shuffle-an-array/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp dựng từ một mảng số nguyên với hai thao tác: `shuffle()` trả về một cách sắp xếp ngẫu nhiên của mảng sao cho **mọi hoán vị có xác suất như nhau**, và `reset()` trả về mảng theo thứ tự ban đầu.
+
+### Cách nghĩ
+
+- **Ý tưởng tự nhiên:** rút ngẫu nhiên từng phần tử ra khỏi một "túi" và xếp lần lượt. Đúng và đều, nhưng xóa khỏi giữa mảng tốn O(n) mỗi lần, tổng O(n²).
+- **Làm "túi" rẻ hơn:** giữ phần đầu mảng `a[0..i]` là túi các phần tử chưa xếp. Rút một phần tử ngẫu nhiên `a[j]` với `j` trong `0..i`, **đổi chỗ** nó với `a[i]`: ô `i` đã xếp xong, túi co lại còn `a[0..i-1]`. Mỗi lần rút O(1). Đây là **Fisher-Yates**.
+- **Vì sao đều?** Các lựa chọn độc lập, có `n * (n-1) * ... * 1 = n!` dãy lựa chọn đồng khả năng, mỗi dãy cho một hoán vị khác nhau. Vậy mỗi hoán vị có xác suất đúng `1/n!`.
+- **Hai lỗi kinh điển, đều cho kết quả lệch:**
+  - với **mỗi** vị trí `i` (đủ `n` vị trí), đổi với một `j` chọn trong **toàn mảng** `0..n-1`: có `n^n` kết quả đồng khả năng, mà `n^n` không chia hết cho `n!` khi `n >= 3`, nên chắc chắn có hoán vị được ưu ái;
+  - chọn `j` trong `0..i-1` (bỏ `i`): phần tử không bao giờ được "đứng yên", chỉ sinh ra các hoán vị vòng (thuật toán Sattolo).
+- **`reset`:** giữ một bản sao của mảng gốc và không bao giờ sửa nó; mỗi lần `shuffle` làm trên một bản sao mới.
+
+### Kiến thức cần có trước
+
+- Hoán vị và số hoán vị `n!` ([46. Permutations](09-quay-lui.md#p0046)).
+- Sinh số nguyên ngẫu nhiên đều trong một đoạn, chú ý biên có bao gồm hay không.
+- Đổi chỗ hai phần tử trong mảng.
+
+### Ý tưởng và sơ đồ
+
+Một lần chạy trên `[1, 2, 3]` (phần đã xếp xong nằm bên phải dấu `|`):
+
+```mermaid
+flowchart TD
+    A["a = [1, 2, 3]<br/>i = 2: chọn j trong 0..2, giả sử j = 0"] --> B["đổi a[2], a[0]<br/>a = [3, 2 | 1]"]
+    B --> C["i = 1: chọn j trong 0..1, giả sử j = 1<br/>đứng yên: a = [3 | 2, 1]"]
+    C --> D(["kết quả [3, 2, 1]"])
+```
+
+So sánh số kết quả đồng khả năng của cách đúng và cách sai với `n = 3`:
+
+```mermaid
+flowchart LR
+    F["Fisher-Yates<br/>3 x 2 = 6 dãy lựa chọn"] --> G(["6 hoán vị, mỗi cái 1/6"])
+    N["Chọn j trong toàn mảng<br/>3 x 3 x 3 = 27 dãy"] --> H(["27 không chia hết cho 6<br/>một số hoán vị ra 5/27, số khác 4/27"])
+```
+
+Bộ kiểm thử không thể đòi một thứ tự cố định. Một lần `shuffle` được chấp nhận nếu là **một hoán vị** của mảng gốc; các ca lấy mẫu gọi `shuffle` hàng chục nghìn lần và kiểm tra **mọi hoán vị xuất hiện xấp xỉ như nhau**. Ngưỡng đủ rộng để lời giải đúng không bao giờ trượt, nhưng đủ chặt để bắt cả hai lỗi ở trên.
+
+### Các bước giải
+
+1. Khởi tạo: lưu bản sao `original`.
+2. `reset()`: trả một bản sao của `original`.
+3. `shuffle()`: `a = bản sao original`; với `i` từ `n - 1` xuống `1`: chọn `j` ngẫu nhiên đều trong `0..i`, đổi `a[i]` và `a[j]`; trả `a`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho mỗi `shuffle` và `reset`.
+- **Bộ nhớ:** O(n) cho bản gốc và bản sao trả về.
+
+### Sau bài này bạn nên biết
+
+- **Fisher-Yates** là cách chuẩn để xáo trộn đều trong O(n); thuộc lòng biên `0..i` **có bao gồm `i`**.
+- Kiểm tra một thuật toán ngẫu nhiên có đều không bằng cách **đếm số kết quả đồng khả năng** và so với số kết quả mong muốn.
+- Xáo trộn bằng cách sắp xếp theo khóa ngẫu nhiên cũng đều nhưng tốn O(n log n); sắp xếp với hàm so sánh ngẫu nhiên thì **sai**.
+- Tách dữ liệu gốc khỏi dữ liệu làm việc để `reset` luôn đúng.
+
+### Bài nâng cao gợi ý
+
+- [382. Linked List Random Node](#p0382): chọn đều một phần tử trong một lượt, lập luận xác suất tương tự.
+- [380. Insert Delete GetRandom O(1)](#p0380): chọn ngẫu nhiên đều trên tập thay đổi.
+- [470. Implement Rand10() Using Rand7()](https://leetcode.com/problems/implement-rand10-using-rand7/): tạo phân phối đều mới từ một nguồn ngẫu nhiên khác, bằng phương pháp loại bỏ.
+- [46. Permutations](09-quay-lui.md#p0046): liệt kê mọi hoán vị, để thấy `n!` kết quả mà Fisher-Yates phải phủ đều.
+
+### Bài liên quan (cùng tag)
+
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Math, Randomized)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Math, Randomized)
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
+
+---
+
+## <a id="p0398"></a>398. Random Pick Index
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-index/) · [Lời giải 4 ngôn ngữ](../../medium/0398-random-pick-index/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên có thể có phần tử trùng. Xây một đối tượng có `pick(target)` trả về một chỉ số `i` với `nums[i] == target`, chọn ngẫu nhiên đều trong mọi chỉ số như vậy. Giá trị `target` luôn có trong mảng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần `pick`, quét mảng gom các chỉ số khớp vào một danh sách tạm rồi chọn ngẫu nhiên. Đúng, nhưng tốn O(n) thời gian **và** O(n) bộ nhớ tạm cho mỗi lần gọi.
+- **Câu hỏi then chốt 1: dữ liệu có đổi không?** Không. Mảng cố định, chỉ có truy vấn lặp lại. Vậy những gì lần nào cũng tính lại thì nên **tính một lần trong hàm khởi tạo**: bảng băm `giá trị -> danh sách chỉ số`. Sau đó mỗi `pick` chỉ là một lần chọn ngẫu nhiên trong danh sách, O(1). Mỗi chỉ số khớp chiếm đúng một ô nên xác suất bằng nhau. Đây là lời giải của chúng ta.
+- **Câu hỏi then chốt 2: nếu bộ nhớ là ràng buộc?** Mảng rất lớn, hoặc dữ liệu là một dòng chảy không lưu được. Khi đó dùng **lấy mẫu hồ chứa** như [382. Linked List Random Node](#p0382): quét mảng, đếm số phần tử khớp đã gặp; ở phần tử khớp thứ `k`, lấy chỉ số của nó với xác suất `1/k`. Kết quả đều, bộ nhớ O(1), nhưng mỗi lần gọi O(n).
+- Bài này dạy cách **chọn giữa tiền xử lý và xử lý tại chỗ** dựa trên số truy vấn và giới hạn bộ nhớ; đó mới là điều người phỏng vấn muốn nghe.
+
+### Kiến thức cần có trước
+
+- Bảng băm ánh xạ giá trị tới danh sách ([1. Two Sum](01-mang-va-bang-bam.md#p0001), [49. Group Anagrams](01-mang-va-bang-bam.md#p0049)).
+- Lấy mẫu hồ chứa cỡ 1 ([382. Linked List Random Node](#p0382)).
+- Sinh chỉ số ngẫu nhiên đều.
+
+### Ý tưởng và sơ đồ
+
+Tiền xử lý `nums = [1, 2, 3, 3, 3]` rồi trả lời `pick(3)`:
+
+```mermaid
+flowchart LR
+    A["nums = [1, 2, 3, 3, 3]"] --> B["where:<br/>1 → [0]<br/>2 → [1]<br/>3 → [2, 3, 4]"]
+    B --> C["pick(3): danh sách [2, 3, 4]<br/>chọn ô ngẫu nhiên"]
+    C --> D(["2, 3 hoặc 4<br/>mỗi chỉ số 1/3"])
+```
+
+Chọn cách nào:
+
+```mermaid
+flowchart TD
+    Q{"Nhiều lần pick<br/>trên cùng một mảng?"} -- "Có, đủ bộ nhớ" --> H["bảng băm giá trị → chỉ số<br/>O(n) dựng, O(1) mỗi pick"]
+    Q -- "Bộ nhớ hạn hẹp<br/>hoặc dữ liệu dạng dòng" --> R["lấy mẫu hồ chứa<br/>O(1) bộ nhớ, O(n) mỗi pick"]
+```
+
+Bộ kiểm thử chấp nhận một lần `pick` nếu kết quả là một trong các chỉ số đúng, và có các ca gọi `pick` hàng chục nghìn lần để kiểm tra mỗi chỉ số khớp xuất hiện xấp xỉ như nhau, với ngưỡng rộng để lời giải đúng không bao giờ trượt.
+
+### Các bước giải
+
+1. Khởi tạo: với mỗi `i`, thêm `i` vào `where[nums[i]]`.
+2. `pick(target)`: `idxs = where[target]`; trả `idxs[chỉ số ngẫu nhiên trong 0..len-1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để dựng, O(1) mỗi lần `pick`.
+- **Bộ nhớ:** O(n) cho bảng băm (biến thể hồ chứa: O(1) bộ nhớ nhưng O(n) mỗi lần `pick`).
+
+### Sau bài này bạn nên biết
+
+- Dữ liệu cố định + nhiều truy vấn: **tiền xử lý** một lần để mỗi truy vấn rẻ.
+- Dữ liệu không lưu được hoặc chỉ đọc một lượt: **lấy mẫu hồ chứa**, chỉ đếm những phần tử thỏa điều kiện.
+- "Mỗi ứng viên chiếm đúng một ô rồi chọn ô đều" là cách đơn giản nhất để có phân phối đều (hoặc tỉ lệ với tần suất).
+- Nêu được ưu nhược của cả hai cách thường quan trọng hơn chọn đúng một cách.
+
+### Bài nâng cao gợi ý
+
+- [382. Linked List Random Node](#p0382): lấy mẫu hồ chứa trên danh sách liên kết.
+- [528. Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
+- [380. Insert Delete GetRandom O(1)](#p0380): chọn ngẫu nhiên khi tập phần tử thay đổi.
+- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn đều trong một khoảng trừ các giá trị cấm, lại là bài tiền xử lý bằng bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [380. Insert Delete GetRandom O(1)](#p0380) (Hash Table, Math, Randomized)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Hash Table, Math, Randomized)
+- [382. Linked List Random Node](#p0382) (Math, Randomized, Reservoir Sampling)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Hash Table, Math)

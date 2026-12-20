@@ -37,6 +37,7 @@ flowchart TD
 | 208 | [Implement Trie (Prefix Tree)](#p0208) | Trung bình | Trie of child links with an end-of-word flag |
 | 211 | [Design Add and Search Words Data Structure](#p0211) | Trung bình | Trie with depth-first search branching on wildcards |
 | 212 | [Word Search II](#p0212) | Khó | Trie-guided backtracking with branch pruning |
+| 386 | [Lexicographical Numbers](#p0386) | Trung bình | Iterative pre-order walk of the implicit digit trie |
 
 ---
 
@@ -124,9 +125,9 @@ flowchart LR
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
 - [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Table, String, Trie)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
 
 ---
 
@@ -296,7 +297,7 @@ flowchart TD
 
 - [211. Design Add and Search Words Data Structure](#p0211): trie kết hợp tìm kiếm với ký tự đại diện, cùng tư duy "đi xuống trie theo từng bước".
 - [472. Concatenated Words](https://leetcode.com/problems/concatenated-words/): dùng trie hoặc tập hợp để tách một từ thành các từ khác trong danh sách.
-- [336. Palindrome Pairs](https://leetcode.com/problems/palindrome-pairs/): trie trên chuỗi đảo ngược để ghép cặp nhanh.
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336): trie trên chuỗi đảo ngược để ghép cặp nhanh.
 
 ### Bài liên quan (cùng tag)
 
@@ -305,4 +306,93 @@ flowchart TD
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Backtracking, Matrix)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
-- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, String)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)
+
+---
+
+## <a id="p0386"></a>386. Lexicographical Numbers
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographical-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0386-lexicographical-numbers/)
+
+### Bài toán hỏi gì
+
+Liệt kê các số từ 1 đến `n` theo **thứ tự từ điển** của chuỗi chữ số (ví dụ `10` đứng trước `2`). Yêu cầu O(n) thời gian và O(1) bộ nhớ phụ ngoài kết quả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đổi mọi số thành chuỗi rồi sắp xếp. O(n log n) và tốn bộ nhớ cho các chuỗi, không đạt yêu cầu.
+- **Câu hỏi mở khóa:** *"Thứ tự từ điển trông như thế nào nếu vẽ ra?"*. Hãy xếp các số vào một **cây tiền tố (trie) của chữ số**: số `1` có con `10..19`, số `10` có con `100..109`, v.v. Thứ tự từ điển chính là **duyệt tiền thứ tự (pre-order DFS)** cây này, chỉ giữ các nút `<= n`.
+- DFS đệ quy dễ viết nhưng tốn ngăn xếp. Để đạt O(1) bộ nhớ, ta tính **nút kế tiếp** trực tiếp từ nút hiện tại:
+  - nếu `cur * 10 <= n`: đi xuống con đầu tiên `cur * 10`;
+  - nếu không: sang **anh em kế tiếp** `cur + 1`. Nhưng nếu `cur` tận cùng bằng 9 (không còn anh em) hoặc `cur + 1 > n` (anh em vượt phạm vi), phải **leo lên cha** bằng `cur //= 10` cho đến khi có anh em hợp lệ.
+- Cây không cần dựng ra: nó **ẩn** trong phép nhân/chia 10.
+
+### Kiến thức cần có trước
+
+- Cây tiền tố (trie) ([208. Implement Trie (Prefix Tree)](#p0208)).
+- Duyệt cây tiền thứ tự ([144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144)).
+- Thứ tự từ điển của chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Cây chữ số với `n = 13` (chỉ vẽ các nút `<= 13`):
+
+```mermaid
+flowchart TD
+    R["gốc"] --> N1["1"]
+    R --> N2["2"]
+    R --> N3["3 ... 9"]
+    N1 --> N10["10"]
+    N1 --> N11["11"]
+    N1 --> N12["12"]
+    N1 --> N13["13"]
+```
+
+Duyệt tiền thứ tự cho `1, 10, 11, 12, 13, 2, 3, ..., 9`. Quy tắc tìm nút kế tiếp:
+
+```mermaid
+flowchart TD
+    A["Ghi cur vào kết quả"] --> Q{"cur * 10 <= n?"}
+    Q -- "Có" --> D["cur = cur * 10<br/>(xuống con đầu)"]
+    Q -- "Không" --> W{"cur tận cùng 9<br/>hoặc cur + 1 > n?"}
+    W -- "Có" --> U["cur = cur / 10<br/>(leo lên cha)"] --> W
+    W -- "Không" --> S["cur = cur + 1<br/>(sang anh em)"]
+    D --> A
+    S --> A
+```
+
+Ví dụ tại `cur = 13` với `n = 13`: `130 > 13`, và `14 > 13` nên leo lên `1`; `1` không tận cùng 9 và `2 <= 13`, nên sang `2`.
+
+### Các bước giải
+
+1. Đặt `cur = 1`; lặp đúng `n` lần.
+2. Thêm `cur` vào kết quả.
+3. Nếu `cur * 10 <= n` thì `cur *= 10`.
+4. Ngược lại, khi `cur % 10 == 9` hoặc `cur + 1 > n` thì `cur //= 10`; sau đó `cur += 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n). Mỗi bước leo lên "trả lại" một bước đi xuống trước đó, nên tổng số bước là tuyến tính.
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Thứ tự từ điển = duyệt tiền thứ tự cây tiền tố.** Nhận ra điều này là chìa khóa cho cả họ bài "số thứ k theo từ điển".
+- Cây có quy luật (con của `x` là `10x..10x+9`) không cần dựng; điều hướng bằng số học là đủ.
+- Chuyển DFS đệ quy thành vòng lặp bằng cách tính trực tiếp "nút kế tiếp" khi cấu trúc cây cho phép.
+- Cẩn thận điều kiện leo lên: phải kiểm tra cả "tận cùng 9" lẫn "vượt n".
+
+### Bài nâng cao gợi ý
+
+- [440. K-th Smallest in Lexicographical Order](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/): cùng cây nhưng `n` tới 10⁹, phải đếm kích thước cây con để nhảy cóc.
+- [208. Implement Trie (Prefix Tree)](#p0208): dựng trie thật, nền tảng cho tư duy cây tiền tố.
+- [144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144): duyệt tiền thứ tự bằng vòng lặp trên cây nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [211. Design Add and Search Words Data Structure](#p0211) (Depth-First Search, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Trie)
+- [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search)
+- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Depth-First Search)
+- [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Depth-First Search)
+- [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Depth-First Search)

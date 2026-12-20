@@ -1,6 +1,6 @@
 # Easy problems
 
-59 solved. Back to the [main index](../README.md).
+73 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -63,3 +63,17 @@
 | 283 | [Move Zeroes](0283-move-zeroes/solution.md) | Easy | Array, Two Pointers | Read/write pointers, swapping non-zeros forward |
 | 290 | [Word Pattern](0290-word-pattern/solution.md) | Easy | Hash Table, String | Two hash maps enforcing a one-to-one mapping |
 | 292 | [Nim Game](0292-nim-game/solution.md) | Easy | Math, Brainteaser, Minimax, Game Theory, Nim Game, Impartial Game | Game theory: losing positions are multiples of 4 |
+| 303 | [Range Sum Query - Immutable](0303-range-sum-query-immutable/solution.md) | Easy | Array, Design, Prefix Sum | Prefix sums; a range is a difference of two prefixes |
+| 326 | [Power of Three](0326-power-of-three/solution.md) | Easy | Math, Recursion | Divisor of the largest 32-bit power of three |
+| 338 | [Counting Bits](0338-counting-bits/solution.md) | Easy | Dynamic Programming, Bit Manipulation | DP on bits: bits(i) = bits(i >> 1) + (i & 1) |
+| 342 | [Power of Four](0342-power-of-four/solution.md) | Easy | Math, Bit Manipulation, Recursion | Single set bit at an even position (bit mask 0x55555555) |
+| 344 | [Reverse String](0344-reverse-string/solution.md) | Easy | Two Pointers, String | Two pointers swapping from both ends |
+| 345 | [Reverse Vowels of a String](0345-reverse-vowels-of-a-string/solution.md) | Easy | Two Pointers, String | Two pointers that skip non-vowels and swap vowels |
+| 349 | [Intersection of Two Arrays](0349-intersection-of-two-arrays/solution.md) | Easy | Array, Hash Table, Two Pointers, Binary Search, Sorting | Hash set of one array, remove on first match |
+| 350 | [Intersection of Two Arrays II](0350-intersection-of-two-arrays-ii/solution.md) | Easy | Array, Hash Table, Two Pointers, Binary Search, Sorting | Count the shorter array, consume counts while scanning the other |
+| 367 | [Valid Perfect Square](0367-valid-perfect-square/solution.md) | Easy | Math, Binary Search | Binary search on the root |
+| 374 | [Guess Number Higher or Lower](0374-guess-number-higher-or-lower/solution.md) | Easy | Binary Search, Interactive | Binary search on a three-way answer |
+| 383 | [Ransom Note](0383-ransom-note/solution.md) | Easy | Hash Table, String, Counting | Letter counting with a 26-slot array |
+| 387 | [First Unique Character in a String](0387-first-unique-character-in-a-string/solution.md) | Easy | Hash Table, String, Queue, Counting | Two passes with a letter count |
+| 389 | [Find the Difference](0389-find-the-difference/solution.md) | Easy | Hash Table, String, Bit Manipulation, Sorting | XOR of all character codes |
+| 392 | [Is Subsequence](0392-is-subsequence/solution.md) | Easy | Two Pointers, String, Dynamic Programming | Greedy two pointers |

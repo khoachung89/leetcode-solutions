@@ -37,6 +37,10 @@ flowchart TD
 | 164 | [Maximum Gap](#p0164) | Trung bình | Pigeonhole buckets keeping only each bucket's min and max |
 | 215 | [Kth Largest Element in an Array](#p0215) | Trung bình | Quickselect with a random pivot and three-way partition |
 | 218 | [The Skyline Problem](#p0218) | Khó | Divide and conquer: merge two skylines like merge sort |
+| 313 | [Super Ugly Number](#p0313) | Trung bình | One pointer per prime merging the sorted multiples (k-way merge DP) |
+| 324 | [Wiggle Sort II](#p0324) | Trung bình | Sort, then interleave both halves in reverse |
+| 373 | [Find K Pairs with Smallest Sums](#p0373) | Trung bình | K-way merge with a min-heap |
+| 395 | [Longest Substring with At Least K Repeating Characters](#p0395) | Trung bình | Divide and conquer on letters that occur fewer than k times |
 
 ---
 
@@ -118,11 +122,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Bucket Sort, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
 
 ---
 
@@ -194,19 +198,19 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [347. Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/): đếm tần suất rồi chọn `k` phần tử lớn nhất, bằng heap, quickselect hoặc bucket.
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): đếm tần suất rồi chọn `k` phần tử lớn nhất, bằng heap, quickselect hoặc bucket.
 - [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): quickselect theo khoảng cách, trả về cả `k` phần tử chứ không chỉ một.
 - [703. Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/): dữ liệu đến dần, min-heap kích thước `k` là lựa chọn tự nhiên.
 - [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): giữ trung vị động bằng hai heap.
 
 ### Bài liên quan (cùng tag)
 
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -287,14 +291,343 @@ flowchart LR
 
 - [850. Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/): diện tích hợp các hình chữ nhật, đường quét kết hợp nén toạ độ hoặc cây phân đoạn.
 - [699. Falling Squares](https://leetcode.com/problems/falling-squares/): độ cao chồng khối theo thời gian, luyện cây phân đoạn trên khoảng.
-- [315. Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/): một bài khác mà bước trộn của merge sort mang thêm thông tin.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): một bài khác mà bước trộn của merge sort mang thêm thông tin.
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn nhiều danh sách đã sắp xếp, cùng ý tưởng trộn theo cặp hoặc dùng heap.
 
 ### Bài liên quan (cùng tag)
 
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
-- [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set, Sorting)
+
+---
+
+## <a id="p0313"></a>313. Super Ugly Number
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/super-ugly-number/) · [Lời giải 4 ngôn ngữ](../../medium/0313-super-ugly-number/)
+
+### Bài toán hỏi gì
+
+Một số nguyên dương gọi là "siêu xấu" nếu mọi thừa số nguyên tố của nó đều thuộc một danh sách số nguyên tố cho trước (số 1 được tính là số đầu tiên). Tìm số siêu xấu thứ `n` theo thứ tự tăng dần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt 1, 2, 3, ... và phân tích thừa số từng số. Các số siêu xấu thưa dần rất nhanh, nên phải duyệt cực nhiều số.
+- **Đảo chiều: sinh thay vì lọc.** Mọi số siêu xấu (trừ 1) đều bằng **một số siêu xấu nhỏ hơn nhân với một số nguyên tố** trong danh sách. Vậy chỉ cần sinh từ các số đã có.
+- **Câu hỏi mở khóa:** *sinh theo đúng thứ tự tăng dần thế nào?* Với mỗi số nguyên tố `p`, dãy `ugly[0]*p, ugly[1]*p, ugly[2]*p, ...` tự nó đã tăng dần. Đáp án là **trộn k dãy đã sắp xếp** này lại, bỏ trùng.
+- Trộn k dãy: mỗi số nguyên tố giữ một **con trỏ** `idx[j]` vào mảng `ugly`. Ứng viên của nó là `ugly[idx[j]] * primes[j]`. Số tiếp theo là ứng viên nhỏ nhất.
+- **Bẫy trùng lặp:** 14 = 2·7 = 7·2 xuất hiện ở hai dãy. Cách xử lý: sau khi chọn giá trị nhỏ nhất, **tăng con trỏ của mọi số nguyên tố có ứng viên bằng nó**, không chỉ một.
+- Đây là dạng tổng quát của [264. Ugly Number II](10-quy-hoach-dong.md#p0264) (chỉ có 2, 3, 5).
+
+### Kiến thức cần có trước
+
+- Định nghĩa và kiểm tra số xấu ([263. Ugly Number](05-toan-va-bit.md#p0263)).
+- Trộn các dãy đã sắp xếp ([21. Merge Two Sorted Lists](06-danh-sach-lien-ket.md#p0021), [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023)).
+- Quy hoạch động: kết quả mới xây từ kết quả cũ.
+
+### Ý tưởng và sơ đồ
+
+Mỗi số nguyên tố là một "dòng chảy" bội số, trộn lại bằng cách lấy giá trị nhỏ nhất:
+
+```mermaid
+flowchart LR
+    U["Mảng ugly đã có<br/>1, 2, 4, 7, 8, ..."] --> P2["Dòng nhân 2<br/>ugly[idx0] * 2"]
+    U --> P7["Dòng nhân 7<br/>ugly[idx1] * 7"]
+    U --> P13["Dòng nhân 13<br/>ugly[idx2] * 13"]
+    P2 --> M{"Lấy min"}
+    P7 --> M
+    P13 --> M
+    M -- "nối vào cuối" --> U
+```
+
+Với `primes = [2, 7]`, vài bước đầu (ứng viên của 2 và của 7):
+
+```mermaid
+flowchart TD
+    S0["ugly = [1]<br/>ứng viên: 2, 7"] -- "min 2, tăng con trỏ của 2" --> S1["ugly = [1, 2]<br/>ứng viên: 4, 7"]
+    S1 -- "min 4" --> S2["ugly = [1, 2, 4]<br/>ứng viên: 8, 7"]
+    S2 -- "min 7, tăng con trỏ của 7" --> S3["ugly = [1, 2, 4, 7]<br/>ứng viên: 8, 14"]
+    S3 -- "min 8" --> S4["ugly = [1, 2, 4, 7, 8]<br/>ứng viên: 14, 14"]
+    S4 -- "min 14, tăng CẢ HAI con trỏ" --> S5["ugly = [..., 14]<br/>ứng viên: 16, 28"]
+```
+
+### Các bước giải
+
+1. `ugly[0] = 1`; với mỗi số nguyên tố `j`: `idx[j] = 0`, `next[j] = primes[j]`.
+2. Với `i` từ 1 đến `n - 1`:
+   - `ugly[i] = min(next)`;
+   - mọi `j` có `next[j] == ugly[i]`: `idx[j] += 1`, `next[j] = ugly[idx[j]] * primes[j]`.
+3. Trả về `ugly[n - 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · k) với k số nguyên tố; dùng heap có thể đạt O(n log k).
+- **Bộ nhớ:** O(n + k).
+
+### Sau bài này bạn nên biết
+
+- **Sinh có thứ tự thay vì lọc**: khi tập cần tìm được tạo từ chính nó qua vài phép biến đổi, hãy sinh trực tiếp.
+- Mẫu **k con trỏ trộn k dãy**; luôn nhớ xử lý phần tử trùng bằng cách tăng mọi con trỏ bằng min.
+- Ứng viên có thể vượt 32 bit dù đáp án nằm trong giới hạn; C# dùng `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [264. Ugly Number II](10-quy-hoach-dong.md#p0264): trường hợp riêng với ba số nguyên tố 2, 3, 5.
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách đã sắp xếp bằng heap, cùng cấu trúc với bài này.
+- [373. Find K Pairs with Smallest Sums](#p0373): sinh k phần tử nhỏ nhất từ nhiều dòng đã sắp xếp bằng heap.
+- [1201. Ugly Number III](https://leetcode.com/problems/ugly-number-iii/): biến thể khác hẳn, giải bằng tìm nhị phân và bao hàm loại trừ.
+
+### Bài liên quan (cùng tag)
+
+- [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Dynamic Programming, Math)
+- [396. Rotate Function](05-toan-va-bit.md#p0396) (Array, Dynamic Programming, Math)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0324"></a>324. Wiggle Sort II
+
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Greedy, Sorting, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/wiggle-sort-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0324-wiggle-sort-ii/)
+
+### Bài toán hỏi gì
+
+Sắp xếp lại mảng ngay tại chỗ sao cho các phần tử lên xuống xen kẽ một cách ngặt: vị trí chẵn là "đáy", nhỏ hơn hai hàng xóm; vị trí lẻ là "đỉnh", lớn hơn hai hàng xóm. Đề đảm bảo luôn có đáp án, và chấp nhận bất kỳ cách xếp hợp lệ nào.
+
+### Cách nghĩ
+
+- **Ý đầu tiên:** sắp xếp rồi đổi chỗ từng cặp kề nhau (`a[1]↔a[2]`, `a[3]↔a[4]`...). Cách này chạy tốt cho bài không ngặt (Wiggle Sort I), nhưng ở đây có thể tạo ra hai giá trị bằng nhau đứng cạnh nhau.
+- **Chia đôi:** sau khi sắp xếp, nửa nhỏ làm đáy, nửa lớn làm đỉnh. Mọi đỉnh đều lớn hơn hoặc bằng mọi đáy. Phần "lớn hơn hoặc bằng" chính là rắc rối: các giá trị bằng **trung vị** có thể xuất hiện ở cả hai nửa.
+- **Câu hỏi mở khóa:** *"Làm sao để các bản sao của trung vị ở hai nửa không bao giờ đứng cạnh nhau?"* Trong nửa nhỏ, trung vị nằm ở **cuối**; trong nửa lớn, nó nằm ở **đầu**. Nếu đổ cả hai nửa theo thứ tự **ngược**, bản sao trung vị của nửa nhỏ dồn lên đầu dãy đáy, còn bản sao của nửa lớn dồn về cuối dãy đỉnh. Hai nhóm bị đẩy ra hai đầu mảng, xa nhau nhất có thể.
+- Ví dụ `[4, 5, 5, 6]`: xếp xuôi cho `4 5 5 6` (sai); xếp ngược cho `5 6 4 5` (đúng).
+- **Câu hỏi nâng cao (follow-up)** đòi O(n) thời gian, O(1) bộ nhớ: tìm trung vị bằng quickselect, rồi phân hoạch ba phần (như bài cờ Hà Lan) qua một phép "đánh chỉ số ảo" đưa phần tử lớn vào vị trí lẻ. Lời giải ở đây dùng sắp xếp, dễ hiểu hơn nhiều và vẫn được chấp nhận.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và khái niệm trung vị.
+- Phân hoạch ba phần như [75. Sort Colors](02-hai-con-tro.md#p0075) (cần cho phiên bản O(n)).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 5, 1, 1, 6, 4]`: sắp xếp được `[1, 1, 1, 4, 5, 6]`, nửa nhỏ `[1, 1, 1]`, nửa lớn `[4, 5, 6]`.
+
+```mermaid
+flowchart LR
+    S["Sắp xếp: 1 1 1 | 4 5 6"] --> L["Nửa nhỏ đảo ngược:<br/>1 1 1 → vị trí 0, 2, 4"]
+    S --> H["Nửa lớn đảo ngược:<br/>6 5 4 → vị trí 1, 3, 5"]
+    L --> R(["Kết quả 1 6 1 5 1 4"])
+    H --> R
+```
+
+Vì sao phải đảo ngược, minh họa với `[4, 5, 5, 6]` (trung vị 5 có ở cả hai nửa):
+
+```mermaid
+flowchart TD
+    A["Nửa nhỏ 4 5, nửa lớn 5 6"] --> Q{"Đổ theo thứ tự nào?"}
+    Q -- "Xuôi" --> X["4 5 5 6<br/>hai số 5 kề nhau: sai"]
+    Q -- "Ngược" --> Y["5 6 4 5<br/>hai số 5 ở hai đầu: đúng"]
+```
+
+### Các bước giải
+
+1. Sắp xếp một bản sao `s` của mảng; `half = (n + 1) / 2`.
+2. Ghi vào các vị trí chẵn 0, 2, 4... lần lượt `s[half-1], s[half-2], ..., s[0]`.
+3. Ghi vào các vị trí lẻ 1, 3, 5... lần lượt `s[n-1], s[n-2], ..., s[half]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- **Phần tử bằng nhau là kẻ phá bĩnh** của mọi điều kiện "ngặt"; luôn thử bộ test có nhiều bản sao của trung vị.
+- Mẫu **"chia theo trung vị rồi xen kẽ"**: nửa nhỏ vào đáy, nửa lớn vào đỉnh.
+- Đảo ngược thứ tự để **tách xa các phần tử trùng** là mẹo hữu ích trong nhiều bài sắp xếp xen kẽ.
+- Khi bài có nhiều đáp án hợp lệ, cách kiểm thử phải chấp nhận mọi đáp án, không so khớp một mảng duy nhất.
+
+### Bài nâng cao gợi ý
+
+- [215. Kth Largest Element in an Array](#p0215): quickselect, công cụ tìm trung vị trong O(n) trung bình cho phiên bản follow-up.
+- [376. Wiggle Subsequence](11-tham-lam.md#p0376): cùng khái niệm lên xuống xen kẽ nhưng chọn dãy con dài nhất thay vì xếp lại.
+- [75. Sort Colors](02-hai-con-tro.md#p0075): phân hoạch ba phần, mảnh ghép còn lại của lời giải O(1) bộ nhớ.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Quickselect, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Quickselect, Sorting)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
+- [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Sorting)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+
+---
+
+## <a id="p0373"></a>373. Find K Pairs with Smallest Sums
+
+**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/) · [Lời giải 4 ngôn ngữ](../../medium/0373-find-k-pairs-with-smallest-sums/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng đã sắp xếp tăng dần. Mỗi cặp gồm một số từ mảng thứ nhất và một số từ mảng thứ hai. Hãy liệt kê `k` cặp có tổng nhỏ nhất (khi có nhiều cặp cùng tổng, chọn cặp nào cũng được).
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi `m · n` cặp, sắp xếp theo tổng, lấy `k` cặp đầu. Với mỗi mảng 10⁵ phần tử là 10¹⁰ cặp, không thể.
+- **Hình dung bảng:** đặt ô `(i, j)` chứa `nums1[i] + nums2[j]`. Vì `nums2` tăng, **mỗi hàng đã được sắp xếp** từ trái sang phải. Vì `nums1` tăng, mỗi cột cũng tăng từ trên xuống.
+- **Câu hỏi mở khóa:** *"Ta đang cần gì?"*. Lấy `k` phần tử nhỏ nhất từ **nhiều danh sách đã sắp xếp** (các hàng). Đó chính là bài **trộn k danh sách** ([23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023)): giữ một min-heap chứa phần tử "chưa dùng" đầu tiên của mỗi hàng; lấy ra phần tử nhỏ nhất, rồi đẩy vào ô bên phải của nó.
+- **Chỉ cần `min(k, m)` hàng:** phần tử đầu hàng `i` không nhỏ hơn phần tử đầu các hàng trước, nên hàng thứ `k + 1` trở đi không bao giờ đóng góp vào `k` cặp nhỏ nhất. Heap vì vậy không bao giờ lớn quá `min(k, m)`.
+- **Vì sao không cần tập "đã thăm"?** Mỗi ô chỉ được đẩy vào bởi ô ngay bên trái trong cùng hàng, nên không có ô nào bị đẩy hai lần.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên (min-heap): `heapq` trong Python, `PriorityQueue` trong C#; JS/TS phải tự cài heap nhị phân.
+- Bài trộn k danh sách đã sắp xếp ([23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023)).
+- Tổng có thể tới khoảng 2·10⁹, vượt `int` trong C#, nên độ ưu tiên dùng `long`.
+
+### Ý tưởng và sơ đồ
+
+Với `nums1 = [1, 7, 11]`, `nums2 = [2, 4, 6]`, `k = 3`. Bảng tổng: hàng 0 là `3, 5, 7`; hàng 1 là `9, 11, 13`; hàng 2 là `13, 15, 17`.
+
+```mermaid
+flowchart TD
+    S["Heap ban đầu: (3; 0,0) (9; 1,0) (13; 2,0)"] --> P1["Lấy (3; 0,0) → cặp [1, 2]<br/>đẩy (5; 0,1)"]
+    P1 --> P2["Lấy (5; 0,1) → cặp [1, 4]<br/>đẩy (7; 0,2)"]
+    P2 --> P3["Lấy (7; 0,2) → cặp [1, 6]<br/>đủ k = 3"]
+    P3 --> R(["[[1, 2], [1, 4], [1, 6]]"])
+```
+
+Mỗi ô chỉ "mở" ô bên phải, nên heap đi như một đường biên tiến dần sang phải trên từng hàng:
+
+```mermaid
+flowchart LR
+    A["(i, j) vừa lấy ra"] -- "j + 1 < n" --> B["đẩy (i, j + 1) vào heap"]
+    A -- "j là cột cuối" --> C["hàng i hết, không đẩy gì"]
+```
+
+### Các bước giải
+
+1. Đẩy `(nums1[i] + nums2[0], i, 0)` vào heap với mọi `i < min(k, m)`.
+2. Khi chưa đủ `k` cặp và heap còn phần tử: lấy `(tổng, i, j)` nhỏ nhất, thêm `[nums1[i], nums2[j]]` vào kết quả.
+3. Nếu `j + 1 < n`, đẩy `(nums1[i] + nums2[j + 1], i, j + 1)`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k log min(k, m)): k lần lấy và đẩy trên heap tối đa `min(k, m)` phần tử.
+- **Bộ nhớ:** O(min(k, m)) cho heap, chưa tính kết quả.
+
+### Sau bài này bạn nên biết
+
+- Nhìn bài "cặp từ hai mảng đã sắp xếp" như một **bảng có hàng và cột tăng**; đó là cầu nối sang các kỹ thuật trên ma trận sắp xếp.
+- Mẫu **trộn k danh sách bằng heap**: heap chứa "ứng viên kế tiếp" của mỗi nguồn, lấy một thì nạp một từ cùng nguồn.
+- Chỉ nạp những nguồn có thể đóng góp (`min(k, m)` hàng) để heap nhỏ.
+- Cẩn thận tràn số khi cộng hai số lớn trong ngôn ngữ có `int` 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách liên kết, khuôn mẫu gốc của kỹ thuật heap này.
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): cùng bảng hàng/cột tăng, giải được bằng heap hoặc tìm nhị phân trên giá trị.
+- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): phần tử thứ k trong tập cặp, dùng tìm nhị phân trên đáp án.
+- [1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/): mở rộng từ hai mảng lên nhiều hàng.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Array, Heap (Priority Queue))
+- [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue))
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Heap (Priority Queue))
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue))
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue))
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue))
+
+---
+
+## <a id="p0395"></a>395. Longest Substring with At Least K Repeating Characters
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Divide and Conquer, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) · [Lời giải 4 ngôn ngữ](../../medium/0395-longest-substring-with-at-least-k-repeating-characters/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường và số `k`. Tìm độ dài của chuỗi con (liên tiếp) dài nhất sao cho **mọi** chữ cái có mặt trong nó đều xuất hiện ít nhất `k` lần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi chuỗi con O(n²), mỗi chuỗi kiểm tra tần suất. Kể cả khi cập nhật tần suất dần dần vẫn là O(26·n²).
+- **Thử cửa sổ trượt?** Cửa sổ trượt cần tính đơn điệu: mở rộng thì "xấu đi", thu hẹp thì "tốt lên". Ở đây không có: thêm một chữ cái có thể làm cửa sổ hợp lệ (đủ `k`) hoặc không hợp lệ (chữ mới chỉ có 1 lần). Nên cửa sổ trượt thông thường **không dùng trực tiếp được**.
+- **Câu hỏi mở khóa:** *"Có chữ cái nào chắc chắn không thể nằm trong đáp án không?"* Có: nếu chữ `c` xuất hiện **ít hơn `k` lần trong cả đoạn đang xét**, thì mọi chuỗi con của đoạn đó chứa `c` đều có ít hơn `k` chữ `c`. Vậy `c` là **bức tường**: đáp án nằm trọn trong một mảnh giữa các bức tường.
+- Đây là **chia để trị**: cắt đoạn tại mọi chữ cái "yếu", giải từng mảnh độc lập, lấy max. Nếu đoạn không có chữ yếu nào thì cả đoạn hợp lệ.
+- **Vì sao nhanh:** mỗi mảnh con thiếu ít nhất một chữ cái so với đoạn cha (chính chữ đã bị cắt), nên độ sâu đệ quy tối đa 26. Mỗi tầng tổng công việc O(n), tổng O(26·n).
+- **Cách khác:** cố định số chữ cái khác nhau `u` trong cửa sổ (1 đến 26); khi đã cố định `u`, cửa sổ trượt lại có tính đơn điệu. Chạy 26 lần, mỗi lần O(n).
+
+### Kiến thức cần có trước
+
+- Đếm tần suất chữ cái bằng mảng 26 ô (xem [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387)).
+- Đệ quy chia để trị.
+- Cửa sổ trượt cơ bản ở [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003), để hiểu vì sao nó không áp dụng thẳng được.
+
+### Ý tưởng và sơ đồ
+
+Cây đệ quy với `s = "bbaaacbd"`, `k = 3` (tần suất trong cả chuỗi: a:3, b:3, c:1, d:1):
+
+```mermaid
+flowchart TD
+    R["'bbaaacbd'<br/>c, d yếu"] -- "cắt tại c và d" --> A["'bbaaa'<br/>b:2 yếu"]
+    R --> B["'b'<br/>ngắn hơn k → 0"]
+    R --> C["''<br/>0"]
+    A -- "cắt tại b" --> A1["''"]
+    A --> A2["''"]
+    A --> A3["'aaa'<br/>không có chữ yếu → 3"]
+    A3 --> ANS(["Đáp án 3"])
+```
+
+Chú ý mảnh `"bbaaa"`: trong chuỗi gốc chữ `b` có 3 lần nên không yếu, nhưng trong mảnh này chỉ có 2 lần nên trở thành yếu. Vì vậy phải **đếm lại** trong từng mảnh.
+
+```mermaid
+flowchart LR
+    S["solve(đoạn)"] --> Q1{"Dài hơn hoặc bằng k?"}
+    Q1 -- "Không" --> Z(["0"])
+    Q1 -- "Có" --> C["Đếm tần suất trong đoạn"]
+    C --> Q2{"Có chữ xuất hiện < k?"}
+    Q2 -- "Không" --> W(["Độ dài đoạn"])
+    Q2 -- "Có" --> D["Cắt tại các chữ đó,<br/>solve từng mảnh, lấy max"]
+```
+
+### Các bước giải
+
+1. Hàm `solve(lo, hi)` trả về đáp án trong `s[lo:hi]`.
+2. Nếu `hi - lo < k`, trả về 0.
+3. Đếm tần suất các chữ trong đoạn.
+4. Duyệt đoạn; mỗi khi gặp chữ có tần suất `< k`, gọi `solve` cho mảnh từ điểm bắt đầu hiện tại tới trước nó, rồi dời điểm bắt đầu qua nó.
+5. Nếu không cắt lần nào, trả về `hi - lo`; ngược lại giải nốt mảnh cuối và trả về max.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26 · n): tối đa 26 tầng đệ quy, mỗi tầng tổng O(n).
+- **Bộ nhớ:** O(26) độ sâu đệ quy, cộng mảng đếm ở mỗi tầng.
+
+### Sau bài này bạn nên biết
+
+- Khi cửa sổ trượt mất tính đơn điệu, hãy tìm **phần tử không thể thuộc đáp án** và dùng nó để **chia để trị**.
+- Một mẹo khác để khôi phục tính đơn điệu: **cố định thêm một tham số** (số chữ cái khác nhau) rồi trượt cửa sổ với từng giá trị.
+- Bảng chữ cái nhỏ (26) thường là chìa khóa cho các cận độ phức tạp kiểu O(26·n).
+- Bẫy: tần suất phải được tính lại trong từng mảnh, không dùng tần suất của chuỗi gốc.
+
+### Bài nâng cao gợi ý
+
+- [424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/): cửa sổ trượt với điều kiện dựa trên tần suất chữ cái nhiều nhất.
+- [76. Minimum Window Substring](03-cua-so-truot.md#p0076): cửa sổ trượt với ràng buộc tần suất, mẫu chuẩn cần thuộc.
+- [992. Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/): kỹ thuật cố định số phần tử khác nhau, nâng cấp của ý tưởng "cố định thêm một tham số".
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](03-cua-so-truot.md#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
