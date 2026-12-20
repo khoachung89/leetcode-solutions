@@ -1,0 +1,8 @@
+{
+  "id": 2673,
+  "title": "Make Costs of Paths Equal in a Binary Tree",
+  "slug": "make-costs-of-paths-equal-in-a-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy", "Tree", "Binary Tree"],
+  "technique": "Bottom-up greedy: level each sibling pair"
+}

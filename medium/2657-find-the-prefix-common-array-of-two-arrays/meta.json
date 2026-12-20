@@ -1,0 +1,8 @@
+{
+  "id": 2657,
+  "title": "Find the Prefix Common Array of Two Arrays",
+  "slug": "find-the-prefix-common-array-of-two-arrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Bit Manipulation"],
+  "technique": "Counting seen values in one pass"
+}

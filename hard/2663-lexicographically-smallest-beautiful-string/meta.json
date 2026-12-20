@@ -1,0 +1,8 @@
+{
+  "id": 2663,
+  "title": "Lexicographically Smallest Beautiful String",
+  "slug": "lexicographically-smallest-beautiful-string",
+  "difficulty": "Hard",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy: bump the rightmost possible character, refill with the smallest letters"
+}

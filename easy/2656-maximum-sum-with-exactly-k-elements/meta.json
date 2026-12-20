@@ -1,0 +1,8 @@
+{
+  "id": 2656,
+  "title": "Maximum Sum With Exactly K Elements",
+  "slug": "maximum-sum-with-exactly-k-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: always take the maximum (arithmetic series)"
+}

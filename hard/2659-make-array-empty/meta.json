@@ -1,0 +1,8 @@
+{
+  "id": 2659,
+  "title": "Make Array Empty",
+  "slug": "make-array-empty",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Greedy", "Binary Indexed Tree", "Segment Tree", "Sorting", "Ordered Set"],
+  "technique": "Sort positions by value; count wrap-arounds"
+}

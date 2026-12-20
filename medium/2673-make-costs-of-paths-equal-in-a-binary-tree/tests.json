@@ -1,0 +1,10 @@
+{
+  "function": "minIncrements",
+  "cases": [
+    {"input": [7, [1, 5, 2, 2, 3, 3, 1]], "output": 6},
+    {"input": [3, [5, 3, 3]], "output": 0},
+    {"input": [1, [42]], "output": 0},
+    {"input": [3, [1, 10, 1]], "output": 9},
+    {"input": [15, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], "output": 17}
+  ]
+}
