@@ -1,0 +1,11 @@
+{
+  "function": "decodeMessage",
+  "cases": [
+    {"input": ["the quick brown fox jumps over the lazy dog", "vkbs bs t suepuv"], "output": "this is a secret"},
+    {"input": ["eljuxhpwnyrdgtqkviszcfmabo", "zwx hnfx lqantp mnoeius ycgk vcnjrdb"], "output": "the five boxing wizards jump quickly"},
+    {"input": ["abcdefghijklmnopqrstuvwxyz", "hello world"], "output": "hello world"},
+    {"input": ["zyxwvutsrqponmlkjihgfedcba", "a z"], "output": "z a"},
+    {"input": ["  zz yy xxwvutsrqponmlkjihgfedcbaa ", "z"], "output": "a"},
+    {"input": ["thequickbrownfoxjumpsoverthelazydog", " "], "output": " "}
+  ]
+}

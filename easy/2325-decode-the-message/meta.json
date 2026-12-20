@@ -1,0 +1,8 @@
+{
+  "id": 2325,
+  "title": "Decode the Message",
+  "slug": "decode-the-message",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Hash map built from first occurrences"
+}

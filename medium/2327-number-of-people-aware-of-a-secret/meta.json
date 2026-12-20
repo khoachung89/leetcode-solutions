@@ -1,0 +1,8 @@
+{
+  "id": 2327,
+  "title": "Number of People Aware of a Secret",
+  "slug": "number-of-people-aware-of-a-secret",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Queue", "Simulation"],
+  "technique": "DP on new learners per day with a sliding sharer count"
+}

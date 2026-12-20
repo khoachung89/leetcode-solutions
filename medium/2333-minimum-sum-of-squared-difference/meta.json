@@ -1,0 +1,8 @@
+{
+  "id": 2333,
+  "title": "Minimum Sum of Squared Difference",
+  "slug": "minimum-sum-of-squared-difference",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Binary search on the cap for the largest gaps"
+}
