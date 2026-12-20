@@ -1,0 +1,8 @@
+{
+  "id": 1896,
+  "title": "Minimum Cost to Change the Final Value of Expression",
+  "slug": "minimum-cost-to-change-the-final-value-of-expression",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Dynamic Programming", "Stack"],
+  "technique": "Stack evaluation of (value, flip cost) pairs"
+}

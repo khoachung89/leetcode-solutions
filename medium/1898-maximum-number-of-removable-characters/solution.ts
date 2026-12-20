@@ -1,0 +1,19 @@
+export function maximumRemovals(s: string, p: string, removable: number[]): number {
+  // removedAt[i] = step at which s[i] is removed (removable.length if never)
+  const removedAt = new Array<number>(s.length).fill(removable.length);
+  removable.forEach((idx, step) => { removedAt[idx] = step; });
+  const stillSubsequence = (k: number): boolean => {
+    let j = 0;
+    for (let i = 0; i < s.length && j < p.length; i++) {
+      if (removedAt[i] >= k && s[i] === p[j]) j++;
+    }
+    return j === p.length;
+  };
+  let lo = 0, hi = removable.length; // answer lies in [lo, hi]
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (stillSubsequence(mid)) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+}

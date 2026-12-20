@@ -1,0 +1,12 @@
+{
+  "function": "isCovered",
+  "cases": [
+    {"input": [[[1, 2], [3, 4], [5, 6]], 2, 5], "output": true},
+    {"input": [[[1, 10], [10, 20]], 21, 21], "output": false},
+    {"input": [[[1, 50]], 1, 50], "output": true},
+    {"input": [[[1, 1]], 1, 1], "output": true},
+    {"input": [[[1, 3], [5, 7]], 2, 6], "output": false},
+    {"input": [[[50, 50], [1, 49]], 1, 50], "output": true},
+    {"input": [[[2, 2]], 1, 2], "output": false}
+  ]
+}
