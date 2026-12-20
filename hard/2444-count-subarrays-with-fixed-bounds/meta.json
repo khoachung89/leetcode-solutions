@@ -1,0 +1,8 @@
+{
+  "id": 2444,
+  "title": "Count Subarrays With Fixed Bounds",
+  "slug": "count-subarrays-with-fixed-bounds",
+  "difficulty": "Hard",
+  "tags": ["Array", "Queue", "Sliding Window", "Monotonic Queue"],
+  "technique": "Last-seen positions"
+}

@@ -1,0 +1,15 @@
+{
+  "function": "sumOfNumberAndReverse",
+  "cases": [
+    {"input": [443], "output": true},
+    {"input": [63], "output": false},
+    {"input": [181], "output": true},
+    {"input": [0], "output": true},
+    {"input": [1], "output": false},
+    {"input": [10], "output": true},
+    {"input": [11], "output": true},
+    {"input": [100000], "output": false},
+    {"input": [99999], "output": false},
+    {"input": [110], "output": true}
+  ]
+}

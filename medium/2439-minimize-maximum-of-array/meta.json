@@ -1,0 +1,8 @@
+{
+  "id": 2439,
+  "title": "Minimize Maximum of Array",
+  "slug": "minimize-maximum-of-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Greedy", "Prefix Sum"],
+  "technique": "Prefix sum averages (ceil)"
+}

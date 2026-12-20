@@ -1,0 +1,14 @@
+{
+  "function": "minimizeArrayValue",
+  "cases": [
+    {"input": [[3, 7, 1, 6]], "output": 5},
+    {"input": [[10, 1]], "output": 10},
+    {"input": [[0]], "output": 0},
+    {"input": [[5]], "output": 5},
+    {"input": [[1, 2, 3, 4]], "output": 3},
+    {"input": [[0, 0, 0, 10]], "output": 3},
+    {"input": [[1000000000, 1000000000, 1000000000]], "output": 1000000000},
+    {"input": [[0, 1000000000]], "output": 500000000},
+    {"input": [[6, 0, 0, 0, 7]], "output": 6}
+  ]
+}

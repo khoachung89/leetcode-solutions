@@ -1,0 +1,8 @@
+{
+  "id": 2446,
+  "title": "Determine if Two Events Have Conflict",
+  "slug": "determine-if-two-events-have-conflict",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Interval overlap via string comparison"
+}
