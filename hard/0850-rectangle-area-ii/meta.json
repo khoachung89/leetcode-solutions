@@ -1,0 +1,8 @@
+{
+  "id": 850,
+  "title": "Rectangle Area II",
+  "slug": "rectangle-area-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Segment Tree", "Sweep Line", "Ordered Set"],
+  "technique": "Sweep line over x with coordinate-compressed y coverage counts"
+}

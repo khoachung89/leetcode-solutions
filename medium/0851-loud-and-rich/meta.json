@@ -1,0 +1,8 @@
+{
+  "id": 851,
+  "title": "Loud and Rich",
+  "slug": "loud-and-rich",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Graph Theory", "Topological Sort", "Directed Acyclic Graph"],
+  "technique": "Topological order (Kahn) from richest down, propagating the quietest candidate"
+}

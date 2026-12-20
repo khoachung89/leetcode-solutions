@@ -1,0 +1,11 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["ExamRoom", "seat", "seat", "seat", "seat", "leave", "seat"], "args": [[10], [], [], [], [], [4], []], "output": [null, 0, 9, 4, 2, null, 5]},
+    {"ops": ["ExamRoom", "seat", "leave", "seat"], "args": [[1], [], [0], []], "output": [null, 0, null, 0]},
+    {"ops": ["ExamRoom", "seat", "seat", "leave", "seat", "leave", "seat"], "args": [[2], [], [], [0], [], [1], []], "output": [null, 0, 1, null, 0, null, 1]},
+    {"ops": ["ExamRoom", "seat", "seat", "seat", "leave", "seat", "seat"], "args": [[1000000000], [], [], [], [0], [], []], "output": [null, 0, 999999999, 499999999, null, 0, 749999999]},
+    {"ops": ["ExamRoom", "seat", "seat", "seat", "seat", "seat", "seat", "seat", "seat"], "args": [[8], [], [], [], [], [], [], [], []], "output": [null, 0, 7, 3, 5, 1, 2, 4, 6]},
+    {"ops": ["ExamRoom", "seat", "seat", "seat", "seat", "leave", "leave", "seat", "seat"], "args": [[10], [], [], [], [], [0], [9], [], []], "output": [null, 0, 9, 4, 2, null, null, 9, 0]}
+  ]
+}

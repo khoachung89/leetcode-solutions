@@ -1,0 +1,14 @@
+{
+  "function": "backspaceCompare",
+  "cases": [
+    {"input": ["ab#c", "ad#c"], "output": true},
+    {"input": ["ab##", "c#d#"], "output": true},
+    {"input": ["a#c", "b"], "output": false},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["###", ""], "output": true},
+    {"input": ["a##b", "#b"], "output": true},
+    {"input": ["bxj##tw", "bxo#j##tw"], "output": true},
+    {"input": ["bbbextm", "bbb#extm"], "output": false},
+    {"input": ["ab", "b"], "output": false}
+  ]
+}

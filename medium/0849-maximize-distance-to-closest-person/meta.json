@@ -1,0 +1,8 @@
+{
+  "id": 849,
+  "title": "Maximize Distance to Closest Person",
+  "slug": "maximize-distance-to-closest-person",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "One pass over gaps between occupied seats, with the two walls as special cases"
+}

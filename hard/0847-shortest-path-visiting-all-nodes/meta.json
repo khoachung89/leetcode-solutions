@@ -1,0 +1,8 @@
+{
+  "id": 847,
+  "title": "Shortest Path Visiting All Nodes",
+  "slug": "shortest-path-visiting-all-nodes",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Bit Manipulation", "Breadth-First Search", "Graph Theory", "Bitmask"],
+  "technique": "Multi-source BFS over (node, visited bitmask) states"
+}
