@@ -1,0 +1,15 @@
+{
+  "function": "kSimilarity",
+  "cases": [
+    {"input": ["ab", "ba"], "output": 1},
+    {"input": ["abc", "bca"], "output": 2},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["abcdef", "abcdef"], "output": 0},
+    {"input": ["abac", "baca"], "output": 2},
+    {"input": ["aabc", "abca"], "output": 2},
+    {"input": ["abcdef", "fedcba"], "output": 3},
+    {"input": ["abcdefabcdefabcdefab", "bacdfeabcdeafbcdfeab"], "output": 4},
+    {"input": ["aabbccddeeffaabbccdd", "ddccbbaaffeeddccbbaa"], "output": 10},
+    {"input": ["abcdeffedcbaabcdefab", "fabcdeabcdeffedcbaba"], "output": 12}
+  ]
+}

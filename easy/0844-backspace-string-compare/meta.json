@@ -1,0 +1,8 @@
+{
+  "id": 844,
+  "title": "Backspace String Compare",
+  "slug": "backspace-string-compare",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String", "Stack", "Simulation"],
+  "technique": "Two pointers from the end, skipping deleted characters"
+}

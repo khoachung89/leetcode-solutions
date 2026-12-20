@@ -1,0 +1,8 @@
+{
+  "id": 854,
+  "title": "K-Similar Strings",
+  "slug": "k-similar-strings",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Breadth-First Search"],
+  "technique": "BFS over strings, only swapping to fix the first wrong position"
+}

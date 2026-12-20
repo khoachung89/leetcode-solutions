@@ -1,0 +1,8 @@
+{
+  "id": 853,
+  "title": "Car Fleet",
+  "slug": "car-fleet",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Sorting", "Monotonic Stack"],
+  "technique": "Sort by position from the target back, count strictly slower arrival times"
+}

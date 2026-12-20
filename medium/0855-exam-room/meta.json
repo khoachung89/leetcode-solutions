@@ -1,0 +1,8 @@
+{
+  "id": 855,
+  "title": "Exam Room",
+  "slug": "exam-room",
+  "difficulty": "Medium",
+  "tags": ["Design", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Sorted list of taken seats; scan the gaps and the two ends on each seat"
+}
