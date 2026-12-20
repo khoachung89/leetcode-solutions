@@ -1,0 +1,8 @@
+{
+  "id": 1266,
+  "title": "Minimum Time Visiting All Points",
+  "slug": "minimum-time-visiting-all-points",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Geometry"],
+  "technique": "Chebyshev distance between consecutive points"
+}
