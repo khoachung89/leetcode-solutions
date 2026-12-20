@@ -1,0 +1,8 @@
+{
+  "id": 1510,
+  "title": "Stone Game IV",
+  "slug": "stone-game-iv",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Minimax", "Game Theory", "Nim Game", "Sprague–Grundy Theorem", "Zero-Sum Game"],
+  "technique": "Win/lose DP over pile sizes"
+}

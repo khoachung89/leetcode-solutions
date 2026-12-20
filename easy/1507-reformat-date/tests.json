@@ -1,0 +1,13 @@
+{
+  "function": "reformatDate",
+  "cases": [
+    {"input": ["20th Oct 2052"], "output": "2052-10-20"},
+    {"input": ["6th Jun 1933"], "output": "1933-06-06"},
+    {"input": ["26th May 1960"], "output": "1960-05-26"},
+    {"input": ["1st Jan 1900"], "output": "1900-01-01"},
+    {"input": ["31st Dec 2100"], "output": "2100-12-31"},
+    {"input": ["2nd Feb 2000"], "output": "2000-02-02"},
+    {"input": ["23rd Sep 1999"], "output": "1999-09-23"},
+    {"input": ["11th Nov 2011"], "output": "2011-11-11"}
+  ]
+}

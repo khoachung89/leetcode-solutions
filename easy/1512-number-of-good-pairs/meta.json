@@ -1,0 +1,8 @@
+{
+  "id": 1512,
+  "title": "Number of Good Pairs",
+  "slug": "number-of-good-pairs",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Math", "Counting"],
+  "technique": "Running count of earlier equal values"
+}

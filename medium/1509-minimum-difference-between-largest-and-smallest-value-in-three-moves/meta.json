@@ -1,0 +1,8 @@
+{
+  "id": 1509,
+  "title": "Minimum Difference Between Largest and Smallest Value in Three Moves",
+  "slug": "minimum-difference-between-largest-and-smallest-value-in-three-moves",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort and try the four ways to drop three extremes"
+}
