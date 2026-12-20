@@ -1,0 +1,8 @@
+{
+  "id": 2299,
+  "title": "Strong Password Checker II",
+  "slug": "strong-password-checker-ii",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Single scan with category flags"
+}

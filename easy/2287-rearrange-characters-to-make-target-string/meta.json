@@ -1,0 +1,8 @@
+{
+  "id": 2287,
+  "title": "Rearrange Characters to Make Target String",
+  "slug": "rearrange-characters-to-make-target-string",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Letter counts, minimum ratio over needed letters"
+}

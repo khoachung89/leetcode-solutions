@@ -1,0 +1,8 @@
+{
+  "id": 2300,
+  "title": "Successful Pairs of Spells and Potions",
+  "slug": "successful-pairs-of-spells-and-potions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Sort potions, binary search the ceiling threshold per spell"
+}
