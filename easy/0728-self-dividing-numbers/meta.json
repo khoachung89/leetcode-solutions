@@ -1,0 +1,8 @@
+{
+  "id": 728,
+  "title": "Self Dividing Numbers",
+  "slug": "self-dividing-numbers",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Digit check by brute force"
+}

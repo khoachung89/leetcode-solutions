@@ -1,0 +1,8 @@
+{
+  "id": 736,
+  "title": "Parse Lisp Expression",
+  "slug": "parse-lisp-expression",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Stack", "Recursion"],
+  "technique": "Recursive descent parser with a scope stack"
+}

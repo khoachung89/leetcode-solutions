@@ -1,0 +1,8 @@
+{
+  "id": 720,
+  "title": "Longest Word in Dictionary",
+  "slug": "longest-word-in-dictionary",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Trie", "Sorting"],
+  "technique": "Sorting with a set of buildable prefixes"
+}

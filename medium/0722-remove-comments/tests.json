@@ -1,0 +1,12 @@
+{
+  "function": "removeComments",
+  "cases": [
+    {"input": [["/*Test program */", "int main()", "{ ", "  // variable declaration ", "int a, b, c;", "/* This is a test", "   multiline  ", "   comment for ", "   testing */", "a = b + c;", "}"]], "output": ["int main()", "{ ", "  ", "int a, b, c;", "a = b + c;", "}"]},
+    {"input": [["a/*comment", "line", "more_comment*/b"]], "output": ["ab"]},
+    {"input": [["a//*b*/c", "d"]], "output": ["a", "d"]},
+    {"input": [["x/*/y*/z"]], "output": ["xz"]},
+    {"input": [["/*a*/", "//b", "c"]], "output": ["c"]},
+    {"input": [["p/*q", "*/", "r"]], "output": ["p", "r"]},
+    {"input": [["int x = 1; /* c */ // d", "y"]], "output": ["int x = 1;  ", "y"]}
+  ]
+}

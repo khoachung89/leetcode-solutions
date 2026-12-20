@@ -1,0 +1,8 @@
+{
+  "id": 719,
+  "title": "Find K-th Smallest Pair Distance",
+  "slug": "find-k-th-smallest-pair-distance",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Binary search on the answer with a sliding-window count"
+}

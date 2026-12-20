@@ -1,0 +1,8 @@
+{
+  "id": 721,
+  "title": "Accounts Merge",
+  "slug": "accounts-merge",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Depth-First Search", "Breadth-First Search", "Union-Find", "Sorting"],
+  "technique": "Union-find over emails"
+}
