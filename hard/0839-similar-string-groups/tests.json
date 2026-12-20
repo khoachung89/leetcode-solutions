@@ -1,0 +1,13 @@
+{
+  "function": "numSimilarGroups",
+  "cases": [
+    {"input": [["tars", "rats", "arts", "star"]], "output": 2},
+    {"input": [["omv", "ovm"]], "output": 1},
+    {"input": [["abc"]], "output": 1},
+    {"input": [["abc", "abc"]], "output": 1},
+    {"input": [["abc", "bca", "cab"]], "output": 3},
+    {"input": [["ab", "ba"]], "output": 1},
+    {"input": [["abcd", "badc", "bacd", "abdc"]], "output": 1},
+    {"input": [["aab", "aba", "baa"]], "output": 1}
+  ]
+}

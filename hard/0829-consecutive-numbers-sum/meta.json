@@ -1,0 +1,8 @@
+{
+  "id": 829,
+  "title": "Consecutive Numbers Sum",
+  "slug": "consecutive-numbers-sum",
+  "difficulty": "Hard",
+  "tags": ["Math", "Enumeration"],
+  "technique": "Enumerate the length of the run up to sqrt(2n)"
+}

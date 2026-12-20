@@ -1,0 +1,8 @@
+{
+  "id": 833,
+  "title": "Find And Replace in String",
+  "slug": "find-and-replace-in-string",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Sorting"],
+  "technique": "Mark matches by position, then rebuild in one scan"
+}

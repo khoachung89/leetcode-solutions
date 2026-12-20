@@ -1,0 +1,8 @@
+{
+  "id": 840,
+  "title": "Magic Squares In Grid",
+  "slug": "magic-squares-in-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Matrix"],
+  "technique": "Check every 3x3 window, filtering on the centre 5"
+}

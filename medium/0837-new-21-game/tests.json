@@ -1,0 +1,16 @@
+{
+  "function": "new21Game",
+  "judge": {"mode": "float"},
+  "cases": [
+    {"input": [10, 1, 10], "output": 1.0},
+    {"input": [6, 1, 10], "output": 0.6},
+    {"input": [21, 17, 10], "output": 0.732778},
+    {"input": [0, 0, 1], "output": 1.0},
+    {"input": [1, 1, 2], "output": 0.5},
+    {"input": [3, 2, 3], "output": 0.888889},
+    {"input": [5, 5, 1], "output": 1.0},
+    {"input": [12, 10, 6], "output": 0.728183},
+    {"input": [10000, 5000, 10000], "output": 0.824422},
+    {"input": [10000, 10000, 10000], "output": 0.000272}
+  ]
+}

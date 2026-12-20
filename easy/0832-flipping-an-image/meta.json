@@ -1,0 +1,8 @@
+{
+  "id": 832,
+  "title": "Flipping an Image",
+  "slug": "flipping-an-image",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers", "Bit Manipulation", "Matrix", "Simulation"],
+  "technique": "Two pointers per row with XOR inversion"
+}

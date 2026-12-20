@@ -1,0 +1,8 @@
+{
+  "id": 839,
+  "title": "Similar String Groups",
+  "slug": "similar-string-groups",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Depth-First Search", "Breadth-First Search", "Union-Find"],
+  "technique": "Union-find over all similar pairs"
+}

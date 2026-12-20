@@ -1,0 +1,8 @@
+{
+  "id": 830,
+  "title": "Positions of Large Groups",
+  "slug": "positions-of-large-groups",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Single scan over runs of equal letters"
+}
