@@ -173,6 +173,16 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
   - `"$sample"` op (randomized problems): args `[method, count, ...methodArgs]` call the method `count` times
     (at most 10^6) on the current object; the op's output is a histogram `[[value, times], ...]`, judged with a
     distribution check below. Example: `["pick", 30000, 3]` calls `pick(3)` 30000 times.
+  - `"$seq"` op (a run of calls judged as one value): args `[[method, ...args], ...]` call the methods in order on the
+    current object; the op's output is the list of their results, **leaving out** the calls whose method's return type
+    is `"Ignored"` (such as a `reset`). Judge it with any expected value or check, e.g. `$permutationOf` to require
+    distinct results. Example (519): `"ops": ["Solution", "$seq"], "args": [[3, 1], [["flip"], ["flip"], ["flip"]]],
+    "output": [null, {"$permutationOf": [[0, 0], [1, 0], [2, 0]]}]`.
+  - `$sample` of a `$seq`: args `["$seq", count, [method, ...args], ...]` run those calls as one `$seq` in each of the
+    `count` rounds and make a histogram of the resulting lists (`count` times the number of calls is at most 10^6).
+    This samples whole sequences, for example every order of a 2 x 2 grid's four flips, with a `reset` (typed
+    `"Ignored"`) closing each round: `["$seq", 48000, ["flip"], ["flip"], ["flip"], ["flip"], ["reset"]]` judged with
+    `{"$uniformPermutations": [[0, 0], [0, 1], [1, 0], [1, 1]]}`.
 
 ### Randomized problems: checks instead of exact values
 
@@ -193,6 +203,9 @@ Any expected value (anywhere in `output` or `accept`, design or not) may be a ch
 A distribution check fails if a value outside the support appears (for the region checks: a point outside the circle
 or the rectangles) or if any value's (or cell's) count is more than
 `sigmas` standard deviations (default 7, override with `"sigmas": k` in the same object) away from `n * p`.
+`"sigmas": 0` demands the exact count `n * p`: a `$sample` of as many calls as there are values must then return every
+value exactly once (all distinct, none missing). Example (519): 100 flips of a 4 x 25 grid judged with
+`{"$uniformInRects": [[0, 0, 3, 24]], "sigmas": 0}`, where each of the 100 lattice points is its own cell.
 Pick `count` so that `n * p` is in the thousands: then a correct solution fails with probability about 1e-11 per
 value, so tests are deterministic in practice, while common biased solutions (the naive shuffle that swaps with any
 position, `getRandom` skipping the last element, uniform over distinct values when duplicates must weigh more)

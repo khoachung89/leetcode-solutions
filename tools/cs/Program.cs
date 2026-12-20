@@ -173,7 +173,7 @@ public static class Harness
         {
             var a = i < argLists.Count ? argLists[i]?.AsArray() ?? new JsonArray() : new JsonArray();
             string name = ops[i].GetValue<string>();
-            if (name == "$drain" || name == "$sample")
+            if (name == "$drain" || name == "$sample" || name == "$seq")
             {
                 ctx.Results.Add(null);
                 outArr.Add(PseudoOp(type, obj, name, a, types, ctx));
@@ -206,6 +206,9 @@ public static class Harness
     // return the produced list; args are optional method names [hasNext, next].
     // $sample: args [method, count, ...methodArgs]; call the method count times and return a histogram
     // [[value, times], ...] of the converted results (judged with $distribution and friends).
+    // With method "$seq" the rest of the args are calls [method, ...args]: each of the count rounds runs
+    // them all (Seq) and the histogram counts the resulting lists.
+    // $seq: args [[method, ...args], ...]; run the calls in order and return the list of their results.
     static JsonNode PseudoOp(Type type, object obj, string op, JsonArray a, JsonObject types, Ctx ctx)
     {
         MethodInfo Find(string name, int argc) => type.GetMethods(BindingFlags.Public | BindingFlags.Instance)
@@ -213,6 +216,25 @@ public static class Harness
             ?? throw new Exception($"{op}: method not found: {name}");
         JsonNode Convert(object r, MethodInfo m, string retType) =>
             m.ReturnType == typeof(void) ? null : retType != null ? ToOut(r, retType, ctx) : ToOut(r);
+        // $seq: calls [[method, ...args], ...] in order; the list of their converted results, leaving out
+        // calls whose method's return type is "Ignored" (such as reset).
+        JsonArray Seq(JsonArray calls)
+        {
+            var got = new JsonArray();
+            foreach (var c in calls)
+            {
+                if (c is not JsonArray call || call.Count == 0 || call[0] is not JsonValue nv || !nv.TryGetValue<string>(out var mname))
+                    throw new Exception("$seq: args must be a list of calls [method, ...args]");
+                var cargs = new JsonArray(call.Skip(1).Select(x => x?.DeepClone()).ToArray());
+                var cm = Find(mname, cargs.Count);
+                var cmt = types?["methods"]?[mname]?.AsObject();
+                string crt = cmt?["return"]?.GetValue<string>();
+                object r = cm.Invoke(obj, ConvertArgs(cm.GetParameters(), cargs, cmt?["args"]?.AsArray(), ctx));
+                if (crt != "Ignored") got.Add(Convert(r, cm, crt));
+            }
+            return got;
+        }
+        if (op == "$seq") return Seq(a);
         if (op == "$drain")
         {
             string hasName = a.Count > 0 ? a[0].GetValue<string>() : "hasNext";
@@ -232,6 +254,21 @@ public static class Harness
         int count = a[1].GetValue<int>();
         if (count <= 0 || count > PseudoLimit) throw new Exception($"$sample: count must be in 1..{PseudoLimit}");
         var margs = new JsonArray(a.Skip(2).Select(x => x?.DeepClone()).ToArray());
+        if (name == "$seq")
+        {
+            if ((long)count * Math.Max(1, margs.Count) > PseudoLimit)
+                throw new Exception($"$sample of $seq: count * calls must be at most {PseudoLimit}");
+            var seqHist = new Dictionary<string, JsonArray>();
+            var seqOrder = new List<string>();
+            for (int k = 0; k < count; k++)
+            {
+                var v = Seq(margs);
+                string key = v.ToJsonString();
+                if (seqHist.TryGetValue(key, out var pair)) pair[1] = pair[1].GetValue<int>() + 1;
+                else { seqHist[key] = new JsonArray(v, JsonValue.Create(1)); seqOrder.Add(key); }
+            }
+            return new JsonArray(seqOrder.Select(key => (JsonNode)seqHist[key]).ToArray());
+        }
         var m = Find(name, margs.Count);
         var mt = types?["methods"]?[name]?.AsObject();
         var at = mt?["args"]?.AsArray();

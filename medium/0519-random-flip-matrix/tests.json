@@ -1,0 +1,14 @@
+{
+  "design": true,
+  "types": {"methods": {"reset": {"return": "Ignored"}}},
+  "cases": [
+    {"ops": ["Solution", "$seq", "reset", "flip"], "args": [[3, 1], [["flip"], ["flip"], ["flip"]], [], []], "output": [null, {"$permutationOf": [[0, 0], [1, 0], [2, 0]]}, null, {"$oneOf": [[0, 0], [1, 0], [2, 0]]}]},
+    {"ops": ["Solution", "flip", "reset", "flip", "reset", "flip"], "args": [[1, 1], [], [], [], [], []], "output": [null, [0, 0], null, [0, 0], null, [0, 0]]},
+    {"ops": ["Solution", "$sample", "reset", "$sample"], "args": [[4, 25], ["flip", 100], [], ["flip", 100]], "output": [null, {"$uniformInRects": [[0, 0, 3, 24]], "sigmas": 0}, null, {"$uniformInRects": [[0, 0, 3, 24]], "sigmas": 0}]},
+    {"ops": ["Solution", "flip", "flip", "flip", "reset", "$sample"], "args": [[25, 4], [], [], [], [], ["flip", 100]], "output": [null, {"$inRects": [[0, 0, 24, 3]]}, {"$inRects": [[0, 0, 24, 3]]}, {"$inRects": [[0, 0, 24, 3]]}, null, {"$uniformInRects": [[0, 0, 24, 3]], "sigmas": 0}]},
+    {"ops": ["Solution", "$sample"], "args": [[2, 2], ["$seq", 48000, ["flip"], ["flip"], ["flip"], ["flip"], ["reset"]]], "output": [null, {"$uniformPermutations": [[0, 0], [0, 1], [1, 0], [1, 1]]}]},
+    {"ops": ["Solution", "$sample"], "args": [[1, 3], ["$seq", 30000, ["flip"], ["flip"], ["reset"]]], "output": [null, {"$uniformOver": [[[0, 0], [0, 1]], [[0, 0], [0, 2]], [[0, 1], [0, 0]], [[0, 1], [0, 2]], [[0, 2], [0, 0]], [[0, 2], [0, 1]]]}]},
+    {"ops": ["Solution", "$sample"], "args": [[3, 4], ["$seq", 36000, ["flip"], ["reset"]]], "output": [null, {"$uniformOver": [[[0, 0]], [[0, 1]], [[0, 2]], [[0, 3]], [[1, 0]], [[1, 1]], [[1, 2]], [[1, 3]], [[2, 0]], [[2, 1]], [[2, 2]], [[2, 3]]]}]},
+    {"ops": ["Solution", "$sample", "reset", "flip"], "args": [[10000, 10000], ["flip", 20000], [], []], "output": [null, {"$uniformInRects": [[0, 0, 9999, 9999]]}, null, {"$inRects": [[0, 0, 9999, 9999]]}]}
+  ]
+}

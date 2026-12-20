@@ -1,0 +1,8 @@
+{
+  "id": 519,
+  "title": "Random Flip Matrix",
+  "slug": "random-flip-matrix",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "Reservoir Sampling", "Randomized"],
+  "technique": "Virtual Fisher-Yates shuffle with a hash map of moved slots"
+}

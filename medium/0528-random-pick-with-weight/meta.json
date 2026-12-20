@@ -1,0 +1,8 @@
+{
+  "id": 528,
+  "title": "Random Pick with Weight",
+  "slug": "random-pick-with-weight",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Binary Search", "Prefix Sum", "Randomized"],
+  "technique": "Prefix sums plus binary search on one random ticket"
+}
