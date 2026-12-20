@@ -49,6 +49,62 @@ class Iterator {
   }
 }
 
+// LeetCode's NestedInteger (341, 385): holds either one integer or a list of NestedIntegers.
+// new NestedInteger() is an empty list, new NestedInteger(value) a single integer.
+class NestedInteger {
+  constructor(value) {
+    this._int = value === undefined || value === null ? null : value;
+    this._list = this._int === null ? [] : null;
+  }
+  isInteger() {
+    return this._list === null;
+  }
+  // The integer it holds, or null if it holds a list.
+  getInteger() {
+    return this._list === null ? this._int : null;
+  }
+  setInteger(value) {
+    this._int = value;
+    this._list = null;
+  }
+  // Append elem; an integer holder becomes a list first (as on LeetCode).
+  add(elem) {
+    if (this._list === null) {
+      this._int = null;
+      this._list = [];
+    }
+    this._list.push(elem);
+  }
+  // The list it holds, or null if it holds an integer.
+  getList() {
+    return this._list;
+  }
+}
+
+// Plain JSON (an int, or a list nesting ints and lists) -> NestedInteger.
+function buildNested(value) {
+  if (Array.isArray(value)) {
+    const ni = new NestedInteger();
+    for (const v of value) ni.add(buildNested(v));
+    return ni;
+  }
+  return new NestedInteger(value);
+}
+
+// NestedInteger (or anything with isInteger/getInteger/getList, e.g. the TypeScript class) -> plain JSON.
+function nestedToJson(ni, depth) {
+  depth = depth || 0;
+  if (ni === null || ni === undefined) return null;
+  if (depth > 10000) throw new Error("NestedInteger nested too deep (cycle?)");
+  if (ni.isInteger()) return ni.getInteger();
+  return (ni.getList() || []).map((x) => nestedToJson(x, depth + 1));
+}
+
+function looksLikeNested(v) {
+  return v !== null && typeof v === "object" && typeof v.isInteger === "function" &&
+    typeof v.getList === "function" && typeof v.getInteger === "function";
+}
+
 function buildList(values) {
   const dummy = new ListNode();
   let cur = dummy;
@@ -276,13 +332,28 @@ function checkBadVersion(spec) {
   return { n, bad };
 }
 
-// Most isBadVersion calls a binary search may make for n versions (generous: twice the bits, plus 2).
-function badVersionCallLimit(n) {
+// Most API calls a binary search over 1..n may make in an interactive problem (278, 374):
+// generous, twice the bits of n plus 2.
+function interactiveCallLimit(n) {
   return 2 * n.toString(2).length + 2;
+}
+const badVersionCallLimit = interactiveCallLimit;
+
+// LeetCode 374's input [n, pick] -> { n, pick }, with 1 <= pick <= n.
+function checkGuessGame(spec) {
+  const [n, pick] = spec;
+  if (!(pick >= 1 && pick <= n)) throw new Error("GuessGame: pick must be in 1..n");
+  return { n, pick };
 }
 
 module.exports = {
   Iterator,
+  NestedInteger,
+  buildNested,
+  nestedToJson,
+  looksLikeNested,
+  interactiveCallLimit,
+  checkGuessGame,
   treeNodes,
   findTreeNode,
   buildListAndNode,

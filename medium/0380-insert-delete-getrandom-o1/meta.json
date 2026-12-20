@@ -1,0 +1,8 @@
+{
+  "id": 380,
+  "title": "Insert Delete GetRandom O(1)",
+  "slug": "insert-delete-getrandom-o1",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Design", "Randomized"],
+  "technique": "Array plus value-to-index map, swap with last on delete"
+}

@@ -29,6 +29,8 @@ function toIn(value, type, ctx) {
   }
   if (type === "TreeNodeRef") return S.findTreeNode(ctx.tree, value);
   if (type === "Iterator") return new S.Iterator(value);
+  if (type === "NestedInteger") return S.buildNested(value);
+  if (type === "NestedInteger[]") return value.map((v) => S.buildNested(v));
   return value;
 }
 
@@ -88,6 +90,7 @@ function toOut(value, type, ctx) {
   if (type === "ListAndNode") return S.listToArray(ctx.listHead);
   if (type === "Ignored") return null;
   if (value === undefined) return null;
+  if (type === "NestedInteger" || S.looksLikeNested(value)) return S.nestedToJson(value);
   if (type === "TreeLinkNode") return S.linkTreeToArray(value);
   if (type === "RandomListNode") {
     checkDeepCopy(S.randomListNodes(value), ctx);
@@ -105,6 +108,38 @@ function toOut(value, type, ctx) {
   return value;
 }
 
+const PSEUDO_LIMIT = 1000000; // most items a $drain may produce / calls a $sample may make
+
+// $drain: call hasNext()/next() until hasNext() is false (LeetCode's driver for iterator problems) and
+// return the produced list; args are optional method names [hasNext, next].
+// $sample: args [method, count, ...methodArgs]; call the method count times and return a histogram
+// [[value, times], ...] of the converted results (judged with $distribution and friends).
+function pseudoOp(obj, op, raw, methods, ctx, results) {
+  if (op === "$drain") {
+    const hasName = raw[0] || "hasNext";
+    const nextName = raw[1] || "next";
+    const rt = (methods[nextName] || {}).return || null;
+    const got = [];
+    while (obj[hasName]()) {
+      got.push(toOut(obj[nextName](), rt, ctx));
+      if (got.length > PSEUDO_LIMIT) throw new Error("$drain: more than " + PSEUDO_LIMIT + " items (hasNext never false?)");
+    }
+    return got;
+  }
+  const [name, count, ...margs] = raw;
+  if (!(count > 0 && count <= PSEUDO_LIMIT)) throw new Error("$sample: count must be in 1.." + PSEUDO_LIMIT);
+  const mt = methods[name] || {};
+  const hist = new Map();
+  for (let k = 0; k < count; k++) {
+    const args = buildArgs(JSON.parse(JSON.stringify(margs)), mt.args, ctx, results);
+    const v = toOut(obj[name](...args), mt.return || null, ctx);
+    const key = JSON.stringify(v === undefined ? null : v);
+    if (hist.has(key)) hist.get(key)[1]++;
+    else hist.set(key, [v === undefined ? null : v, 1]);
+  }
+  return [...hist.values()];
+}
+
 function runCase(mod, spec, tc) {
   const types = spec.types || {};
   if (spec.design) {
@@ -114,12 +149,17 @@ function runCase(mod, spec, tc) {
     const ctx = { inputs: new Set(), cycle: null };
     const methods = types.methods || {};
     tc.ops.forEach((op, i) => {
+      if (op === "$drain" || op === "$sample") {
+        results.push(null);
+        out.push(pseudoOp(obj, op, JSON.parse(JSON.stringify(tc.args[i] || [])), methods, ctx, results));
+        return;
+      }
       const isCtor = i === 0 || op === tc.ops[0]; // the class name again builds a fresh object
       const mt = isCtor ? { args: types.ctor } : methods[op] || {};
       const args = buildArgs(JSON.parse(JSON.stringify(tc.args[i] || [])), mt.args, ctx, results);
       if (isCtor) {
         const Cls = mod[op];
-        const methodOps = tc.ops.filter((o) => o !== tc.ops[0]);
+        const methodOps = tc.ops.filter((o) => o !== tc.ops[0] && o[0] !== "$");
         if (Cls) obj = new Cls(...args);
         // LeetCode's JS/TS form of some codec problems (297, 449) is plain functions, not a class:
         // when the class is not exported but every method is an exported function, call those.
@@ -140,6 +180,7 @@ function runCase(mod, spec, tc) {
   const ctx = { inputs: new Set(), cycle: null, intersect: null };
   let args;
   let calls = null;
+  let globalName = null;
   if (types.input === "IntersectLists") {
     const built = S.buildIntersectLists(JSON.parse(JSON.stringify(tc.input)));
     ctx.intersect = built.shared;
@@ -152,26 +193,52 @@ function runCase(mod, spec, tc) {
     argTypes = ["ListAndNode"];
   } else if (types.input === "BadVersion") {
     const { n, bad } = S.checkBadVersion(tc.input);
-    calls = { count: 0 };
+    calls = { count: 0, name: "isBadVersion" };
+    const limit = S.interactiveCallLimit(n);
     const isBadVersion = (version) => {
-      calls.count++;
+      // stop a linear scan at once instead of letting it run
+      if (++calls.count > limit) throw new Error("isBadVersion called more than " + limit + " times");
       return version >= bad;
     };
     // LeetCode's JS/TS form is the factory solution(isBadVersion) returning the function;
     // a plain exported function may call a global isBadVersion instead.
     if (typeof mod.solution === "function") fn = mod.solution(isBadVersion);
-    else globalThis.isBadVersion = isBadVersion;
+    else {
+      globalThis.isBadVersion = isBadVersion;
+      globalName = "isBadVersion";
+    }
+    args = [n];
+    argTypes = [null];
+  } else if (types.input === "GuessGame") {
+    const { n, pick } = S.checkGuessGame(tc.input);
+    calls = { count: 0, name: "guess" };
+    const limit = S.interactiveCallLimit(n);
+    const guess = (num) => {
+      // stop a linear scan at once instead of letting it run
+      if (++calls.count > limit) throw new Error("guess called more than " + limit + " times");
+      return num > pick ? -1 : num < pick ? 1 : 0;
+    };
+    // LeetCode's JS/TS form calls a global guess; a factory solution(guess) is also accepted.
+    if (typeof mod.solution === "function") fn = mod.solution(guess);
+    else {
+      globalThis.guess = guess;
+      globalName = "guess";
+    }
     args = [n];
     argTypes = [null];
   } else {
     args = buildArgs(JSON.parse(JSON.stringify(tc.input)), argTypes, ctx, null);
   }
   if (typeof fn !== "function") throw new Error("function not exported: " + spec.function);
-  const ret = fn(...args);
+  let ret;
+  try {
+    ret = fn(...args);
+  } finally {
+    if (globalName) delete globalThis[globalName];
+  }
   if (calls) {
-    delete globalThis.isBadVersion;
-    const limit = S.badVersionCallLimit(args[0]);
-    if (calls.count > limit) throw new Error("isBadVersion called " + calls.count + " times, limit " + limit);
+    const limit = S.interactiveCallLimit(args[0]);
+    if (calls.count > limit) throw new Error(calls.name + " called " + calls.count + " times, limit " + limit);
   }
   const retOut = toOut(ret, types.return, ctx);
   // arguments are read back without the deep-copy check

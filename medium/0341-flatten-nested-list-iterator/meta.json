@@ -1,0 +1,8 @@
+{
+  "id": 341,
+  "title": "Flatten Nested List Iterator",
+  "slug": "flatten-nested-list-iterator",
+  "difficulty": "Medium",
+  "tags": ["Stack", "Tree", "Depth-First Search", "Design", "Queue", "Iterator"],
+  "technique": "Lazy DFS with an explicit stack of (list, index) frames"
+}

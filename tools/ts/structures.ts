@@ -71,3 +71,37 @@ export class Iterator {
     return this.nums[this.i++];
   }
 }
+
+// LeetCode's NestedInteger (341, 385): holds either one integer or a list of NestedIntegers.
+// new NestedInteger() is an empty list, new NestedInteger(value) a single integer.
+export class NestedInteger {
+  private int: number | null;
+  private list: NestedInteger[] | null;
+  constructor(value?: number) {
+    this.int = value === undefined ? null : value;
+    this.list = value === undefined ? [] : null;
+  }
+  isInteger(): boolean {
+    return this.list === null;
+  }
+  // The integer it holds, or null if it holds a list.
+  getInteger(): number | null {
+    return this.list === null ? this.int : null;
+  }
+  setInteger(value: number): void {
+    this.int = value;
+    this.list = null;
+  }
+  // Append elem; an integer holder becomes a list first (as on LeetCode).
+  add(elem: NestedInteger): void {
+    if (this.list === null) {
+      this.int = null;
+      this.list = [];
+    }
+    this.list.push(elem);
+  }
+  // The list it holds (LeetCode's TypeScript form returns an array; empty for an integer holder).
+  getList(): NestedInteger[] {
+    return this.list === null ? [] : this.list;
+  }
+}

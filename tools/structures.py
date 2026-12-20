@@ -58,6 +58,35 @@ class Iterator:
         return v
 
 
+class NestedInteger:
+    """LeetCode's NestedInteger (341, 385): holds either one integer or a list of NestedIntegers.
+    NestedInteger() is an empty list, NestedInteger(value) a single integer."""
+
+    def __init__(self, value=None):
+        self._int = value
+        self._list = [] if value is None else None
+
+    def isInteger(self) -> bool:
+        return self._list is None
+
+    def getInteger(self):
+        """The integer it holds, or None if it holds a list."""
+        return self._int if self._list is None else None
+
+    def setInteger(self, value: int) -> None:
+        self._int, self._list = value, None
+
+    def add(self, elem: "NestedInteger") -> None:
+        """Append elem; an integer holder becomes a list first (as on LeetCode)."""
+        if self._list is None:
+            self._int, self._list = None, []
+        self._list.append(elem)
+
+    def getList(self):
+        """The list it holds, or None if it holds an integer."""
+        return self._list
+
+
 def build_list(values: List[int]) -> Optional[ListNode]:
     dummy = ListNode()
     cur = dummy
@@ -314,3 +343,38 @@ def check_bad_version(spec):
 def bad_version_call_limit(n) -> int:
     """Most isBadVersion calls a binary search may make for n versions (generous: twice the bits, plus 2)."""
     return 2 * int(n).bit_length() + 2
+
+
+def interactive_call_limit(n) -> int:
+    """Most API calls a binary search over 1..n may make in an interactive problem (278, 374):
+    generous, twice the bits of n plus 2."""
+    return 2 * int(n).bit_length() + 2
+
+
+def check_guess_game(spec):
+    """LeetCode 374's input [n, pick] -> (n, pick), with 1 <= pick <= n."""
+    n, pick = spec
+    if not 1 <= pick <= n:
+        raise ValueError("GuessGame: pick must be in 1..n")
+    return n, pick
+
+
+def build_nested(value):
+    """Plain JSON (an int, or a list nesting ints and lists) -> NestedInteger."""
+    if isinstance(value, list):
+        ni = NestedInteger()
+        for v in value:
+            ni.add(build_nested(v))
+        return ni
+    return NestedInteger(value)
+
+
+def nested_to_json(ni, depth=0):
+    """NestedInteger (or anything with isInteger/getInteger/getList) -> plain JSON."""
+    if ni is None:
+        return None
+    if depth > 10000:
+        raise RuntimeError("NestedInteger nested too deep (cycle?)")
+    if ni.isInteger():
+        return ni.getInteger()
+    return [nested_to_json(x, depth + 1) for x in (ni.getList() or [])]

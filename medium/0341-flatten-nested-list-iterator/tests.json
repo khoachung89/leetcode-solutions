@@ -1,0 +1,16 @@
+{
+  "design": true,
+  "types": {"ctor": ["NestedInteger[]"]},
+  "cases": [
+    {"ops": ["NestedIterator", "$drain"], "args": [[[[1, 1], 2, [1, 1]]], []], "output": [null, [1, 1, 2, 1, 1]]},
+    {"ops": ["NestedIterator", "$drain"], "args": [[[1, [4, [6]]]], []], "output": [null, [1, 4, 6]]},
+    {"ops": ["NestedIterator", "$drain"], "args": [[[]], []], "output": [null, []]},
+    {"ops": ["NestedIterator", "$drain"], "args": [[[[], [[]], [[], []]]], []], "output": [null, []]},
+    {"ops": ["NestedIterator", "$drain"], "args": [[[[[[[5]]]], [], -1, [[], 0]]], []], "output": [null, [5, -1, 0]]},
+    {"ops": ["NestedIterator", "$drain"], "args": [[[-1000000, [1000000, [], [7, [8, [9]]]], 3]], []],
+     "output": [null, [-1000000, 1000000, 7, 8, 9, 3]]},
+    {"ops": ["NestedIterator", "hasNext", "hasNext", "next", "hasNext", "hasNext", "next", "hasNext", "hasNext"],
+     "args": [[[[], [3], [[]], [[4]], []]], [], [], [], [], [], [], [], []],
+     "output": [null, true, true, 3, true, true, 4, false, false]}
+  ]
+}

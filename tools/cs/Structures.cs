@@ -66,15 +66,64 @@ public class GraphNode
 }
 
 // LeetCode 278's API base class: Solution derives from it and calls IsBadVersion.
-// The harness sets HarnessBadVersion before each call and reads HarnessCalls afterwards.
+// The harness sets HarnessBadVersion and HarnessLimit before each call and reads HarnessCalls afterwards.
 public class VersionControl
 {
     public int HarnessBadVersion = int.MaxValue;
     public long HarnessCalls;
+    public long HarnessLimit = long.MaxValue; // more calls throw at once (stops a linear scan)
 
     public bool IsBadVersion(int version)
     {
-        HarnessCalls++;
+        if (++HarnessCalls > HarnessLimit) throw new Exception($"isBadVersion called more than {HarnessLimit} times");
         return version >= HarnessBadVersion;
     }
+}
+
+// LeetCode 374's API base class: Solution derives from it and calls guess (LeetCode's spelling; Guess also works).
+// guess(num) returns -1 if num is higher than the pick, 1 if lower, 0 if equal.
+// The harness sets HarnessPick and HarnessLimit before each call and reads HarnessCalls afterwards.
+public class GuessGame
+{
+    public int HarnessPick = 1;
+    public long HarnessCalls;
+    public long HarnessLimit = long.MaxValue; // more calls throw at once (stops a linear scan)
+
+    public int guess(int num)
+    {
+        if (++HarnessCalls > HarnessLimit) throw new Exception($"guess called more than {HarnessLimit} times");
+        return num > HarnessPick ? -1 : num < HarnessPick ? 1 : 0;
+    }
+
+    public int Guess(int num) => guess(num);
+}
+
+// LeetCode's NestedInteger (341, 385): holds either one integer or a list of NestedIntegers.
+public class NestedInteger
+{
+    private int value;
+    private List<NestedInteger> list;
+
+    // An empty nested list.
+    public NestedInteger() { list = new List<NestedInteger>(); }
+
+    // A single integer.
+    public NestedInteger(int value) { this.value = value; }
+
+    public bool IsInteger() => list == null;
+
+    // The integer it holds (0 if it holds a list).
+    public int GetInteger() => list == null ? value : 0;
+
+    public void SetInteger(int value) { this.value = value; list = null; }
+
+    // Append ni; an integer holder becomes a list first (as on LeetCode).
+    public void Add(NestedInteger ni)
+    {
+        list ??= new List<NestedInteger>();
+        list.Add(ni);
+    }
+
+    // The list it holds, or null if it holds an integer.
+    public IList<NestedInteger> GetList() => list;
 }

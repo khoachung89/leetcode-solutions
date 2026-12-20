@@ -59,19 +59,21 @@ public static class Harness
         var input = tc["input"].AsArray();
         string whole = spec["types"]?["input"]?.GetValue<string>();
         bool intersect = whole == "IntersectLists";
-        int argCount = intersect ? 2 : whole == "ListAndNode" || whole == "BadVersion" ? 1 : input.Count;
+        bool interactive = whole == "BadVersion" || whole == "GuessGame";
+        int argCount = intersect ? 2 : whole == "ListAndNode" || interactive ? 1 : input.Count;
         var method = type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
             .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == argCount)
             .FirstOrDefault() ?? throw new Exception("method not found: " + fname);
         var ps = method.GetParameters();
         var argTypes = spec["types"]?["args"]?.AsArray();
         string retType = spec["types"]?["return"]?.GetValue<string>();
-        string ArgType(int i) => intersect ? "ListNode" : whole == "ListAndNode" ? "ListAndNode" : whole == "BadVersion" ? null
+        string ArgType(int i) => intersect ? "ListNode" : whole == "ListAndNode" ? "ListAndNode" : interactive ? null
             : argTypes != null && i < argTypes.Count ? argTypes[i]?.GetValue<string>() : null;
         var ctx = new Ctx();
         var callArgs = new object[ps.Length];
         object target = method.IsStatic ? null : Activator.CreateInstance(type);
         VersionControl versions = null;
+        GuessGame game = null;
         if (intersect)
         {
             var (headA, headB, shared) = BuildIntersectLists(input);
@@ -91,6 +93,16 @@ public static class Harness
             versions = target as VersionControl ?? throw new Exception("BadVersion: Solution must derive from VersionControl");
             versions.HarnessBadVersion = bad;
             versions.HarnessCalls = 0;
+            versions.HarnessLimit = BadVersionCallLimit(n);
+            callArgs[0] = n;
+        }
+        else if (whole == "GuessGame")
+        {
+            var (n, pick) = CheckGuessGame(input);
+            game = target as GuessGame ?? throw new Exception("GuessGame: Solution must derive from GuessGame");
+            game.HarnessPick = pick;
+            game.HarnessCalls = 0;
+            game.HarnessLimit = BadVersionCallLimit(n);
             callArgs[0] = n;
         }
         else
@@ -101,6 +113,12 @@ public static class Harness
             int limit = BadVersionCallLimit((int)callArgs[0]);
             if (versions.HarnessCalls > limit)
                 throw new Exception($"isBadVersion called {versions.HarnessCalls} times, limit {limit}");
+        }
+        if (game != null)
+        {
+            int limit = BadVersionCallLimit((int)callArgs[0]);
+            if (game.HarnessCalls > limit)
+                throw new Exception($"guess called {game.HarnessCalls} times, limit {limit}");
         }
         var rt = method.ReturnType;
         JsonNode retOut = rt == typeof(void) ? null
@@ -130,6 +148,12 @@ public static class Harness
         {
             var a = i < argLists.Count ? argLists[i]?.AsArray() ?? new JsonArray() : new JsonArray();
             string name = ops[i].GetValue<string>();
+            if (name == "$drain" || name == "$sample")
+            {
+                ctx.Results.Add(null);
+                outArr.Add(PseudoOp(type, obj, name, a, types, ctx));
+                continue;
+            }
             bool isCtor = i == 0 || name == className; // the class name again builds a fresh object
             var mt = isCtor ? null : types?["methods"]?[name]?.AsObject();
             var at = isCtor ? types?["ctor"]?.AsArray() : mt?["args"]?.AsArray();
@@ -149,6 +173,54 @@ public static class Harness
             outArr.Add(m.ReturnType == typeof(void) ? null : retType != null ? ToOut(r, retType, ctx) : ToOut(r));
         }
         return new JsonObject { ["ret"] = outArr, ["args"] = new JsonArray() };
+    }
+
+    const int PseudoLimit = 1_000_000; // most items a $drain may produce / calls a $sample may make
+
+    // $drain: call HasNext()/Next() until HasNext() is false (LeetCode's driver for iterator problems) and
+    // return the produced list; args are optional method names [hasNext, next].
+    // $sample: args [method, count, ...methodArgs]; call the method count times and return a histogram
+    // [[value, times], ...] of the converted results (judged with $distribution and friends).
+    static JsonNode PseudoOp(Type type, object obj, string op, JsonArray a, JsonObject types, Ctx ctx)
+    {
+        MethodInfo Find(string name, int argc) => type.GetMethods(BindingFlags.Public | BindingFlags.Instance)
+            .FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase) && x.GetParameters().Length == argc)
+            ?? throw new Exception($"{op}: method not found: {name}");
+        JsonNode Convert(object r, MethodInfo m, string retType) =>
+            m.ReturnType == typeof(void) ? null : retType != null ? ToOut(r, retType, ctx) : ToOut(r);
+        if (op == "$drain")
+        {
+            string hasName = a.Count > 0 ? a[0].GetValue<string>() : "hasNext";
+            string nextName = a.Count > 1 ? a[1].GetValue<string>() : "next";
+            var hasNext = Find(hasName, 0);
+            var next = Find(nextName, 0);
+            string rt = types?["methods"]?[nextName]?["return"]?.GetValue<string>();
+            var got = new JsonArray();
+            while ((bool)hasNext.Invoke(obj, null))
+            {
+                got.Add(Convert(next.Invoke(obj, null), next, rt));
+                if (got.Count > PseudoLimit) throw new Exception($"$drain: more than {PseudoLimit} items (hasNext never false?)");
+            }
+            return got;
+        }
+        string name = a[0].GetValue<string>();
+        int count = a[1].GetValue<int>();
+        if (count <= 0 || count > PseudoLimit) throw new Exception($"$sample: count must be in 1..{PseudoLimit}");
+        var margs = new JsonArray(a.Skip(2).Select(x => x?.DeepClone()).ToArray());
+        var m = Find(name, margs.Count);
+        var mt = types?["methods"]?[name]?.AsObject();
+        var at = mt?["args"]?.AsArray();
+        string retType = mt?["return"]?.GetValue<string>();
+        var hist = new Dictionary<string, JsonArray>();
+        var order = new List<string>();
+        for (int k = 0; k < count; k++)
+        {
+            var v = Convert(m.Invoke(obj, ConvertArgs(m.GetParameters(), margs, at, ctx)), m, retType);
+            string key = v?.ToJsonString() ?? "null";
+            if (hist.TryGetValue(key, out var pair)) pair[1] = pair[1].GetValue<int>() + 1;
+            else { hist[key] = new JsonArray(v, JsonValue.Create(1)); order.Add(key); }
+        }
+        return new JsonArray(order.Select(key => (JsonNode)hist[key]).ToArray());
     }
 
     static object[] ConvertArgs(ParameterInfo[] ps, JsonArray a, JsonArray types, Ctx ctx) =>
@@ -200,6 +272,9 @@ public static class Harness
             it.MoveNext();
             return it;
         }
+        if (typ == "NestedInteger" || t == typeof(NestedInteger)) return BuildNested(node);
+        if (typ == "NestedInteger[]" || t == typeof(IList<NestedInteger>) || t == typeof(List<NestedInteger>))
+            return node.AsArray().Select(BuildNested).ToList();
         if (typ == "CycleList")
         {
             var (head, nodes) = BuildCycleList(node.AsArray());
@@ -248,6 +323,7 @@ public static class Harness
                 if (!TreeNodes(ctx.Tree).Any(n => ReferenceEquals(n, o))) throw new Exception("returned node is not a node of the input tree");
                 return JsonValue.Create(((TreeNode)o).val);
             case "ListAndNode": return ToOut(ctx.ListHead) ?? new JsonArray();
+            case "NestedInteger": return NestedToJson((NestedInteger)o, 0);
             case "Ignored": return null;
             case "TreeLinkNode": return LinkTreeToArray((TreeLinkNode)o);
             case "RandomListNode":
@@ -300,6 +376,7 @@ public static class Harness
             case TreeLinkNode tl: return LinkTreeToArray(tl);
             case RandomListNode rl: return RandomListToArray(rl);
             case GraphNode gn: return GraphToArray(gn);
+            case NestedInteger ni: return NestedToJson(ni, 0);
             case string s: return JsonValue.Create(s);
             case char ch: return JsonValue.Create(ch.ToString());
             case IDictionary: return JsonSerializer.SerializeToNode(o, Opts);
@@ -524,7 +601,38 @@ public static class Harness
         return (n, bad);
     }
 
-    // Most isBadVersion calls a binary search may make for n versions (generous: twice the bits, plus 2).
+    // LeetCode 374's input [n, pick], with 1 <= pick <= n.
+    static (int, int) CheckGuessGame(JsonArray spec)
+    {
+        int n = spec[0].GetValue<int>(), pick = spec[1].GetValue<int>();
+        if (pick < 1 || pick > n) throw new Exception("GuessGame: pick must be in 1..n");
+        return (n, pick);
+    }
+
+    // Plain JSON (an int, or a list nesting ints and lists) -> NestedInteger.
+    static NestedInteger BuildNested(JsonNode node)
+    {
+        if (node is JsonArray arr)
+        {
+            var ni = new NestedInteger();
+            foreach (var x in arr) ni.Add(BuildNested(x));
+            return ni;
+        }
+        return new NestedInteger(node.GetValue<int>());
+    }
+
+    // NestedInteger -> plain JSON.
+    static JsonNode NestedToJson(NestedInteger ni, int depth)
+    {
+        if (ni == null) return null;
+        if (depth > 10000) throw new Exception("NestedInteger nested too deep (cycle?)");
+        if (ni.IsInteger()) return JsonValue.Create(ni.GetInteger());
+        var arr = new JsonArray();
+        foreach (var x in ni.GetList() ?? new List<NestedInteger>()) arr.Add(NestedToJson(x, depth + 1));
+        return arr;
+    }
+
+    // Most API calls (isBadVersion for 278, guess for 374) a binary search may make for n versions (generous: twice the bits, plus 2).
     static int BadVersionCallLimit(int n) => 2 * (32 - System.Numerics.BitOperations.LeadingZeroCount((uint)n)) + 2;
 
     // Read a CycleList argument back as [values, pos] from the nodes built for it.

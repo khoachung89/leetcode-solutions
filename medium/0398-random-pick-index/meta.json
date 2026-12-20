@@ -1,0 +1,8 @@
+{
+  "id": 398,
+  "title": "Random Pick Index",
+  "slug": "random-pick-index",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "Reservoir Sampling", "Randomized"],
+  "technique": "Value-to-indexes hash map (reservoir sampling as the O(1)-memory variant)"
+}

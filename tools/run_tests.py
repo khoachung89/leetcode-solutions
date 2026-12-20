@@ -46,7 +46,16 @@ TYPES (arguments and return values; anything else is plain JSON)
                    function with n and supplies isBadVersion(v) = v >= bad the LeetCode way: a module
                    global in Python, the factory solution(isBadVersion) in JS/TS (or else a global
                    isBadVersion for an exported function), the base class VersionControl in C#.
-                   More than 2 * bits(n) + 2 calls fail the case.
+                   More than 2 * bits(n) + 2 calls fail the case (the call over the limit throws at once).
+  GuessGame        whole input ("types": {"input": "GuessGame"}, LeetCode 374): [n, pick] -> calls the
+                   function with n and supplies guess(num) (-1: num > pick, 1: num < pick, 0: equal) the
+                   LeetCode way: a module global in Python and JS/TS (or a factory solution(guess) if the
+                   module exports one), the base class GuessGame in C# (guess, alias Guess). Same call limit.
+  NestedInteger    LeetCode's NestedInteger (341, 385), in/out as plain nested JSON (an int, or a list of
+                   ints and lists); tools/structures provide the class in every language
+                   (isInteger/getInteger/getList/setInteger/add; C# IsInteger/GetInteger/GetList/SetInteger/Add).
+                   As a return type (or any returned NestedInteger) it reads back as nested JSON.
+  NestedInteger[]  argument: a JSON list, each item built as a NestedInteger (C#: IList<NestedInteger>)
   Iterator         argument (LeetCode 284): an int array wrapped as LeetCode's iterator: an Iterator with
                    hasNext()/next() (tools/structures) in py/js/ts, an IEnumerator<int> in C# that is
                    already moved to the first element (MoveNext called once), as on LeetCode
@@ -60,6 +69,25 @@ DESIGN TYPES ("design": true)
   class name again a later op equal to ops[0] builds a fresh object; the ops after it call the new one
   JS/TS functions  if the class is not exported but every method op is an exported function (LeetCode's
                    JS/TS form of 297), the ops call those functions
+  "$drain" op      args [] (or [hasNextName, nextName]): call hasNext()/next() until hasNext() is false, the
+                   way LeetCode drives iterator problems (341); its output is the list of next() values
+                   (converted with the "next" method's return type)
+  "$sample" op     args [method, count, ...methodArgs]: call the method count times (at most 10^6); its
+                   output is a histogram [[value, times], ...] of the converted results, judged with the
+                   distribution checks below
+
+CHECKS (randomized problems; any expected value, at any depth of "output" or "accept", may be one of
+these objects instead of a plain value; a dict with exactly one of these keys, plus optional "sigmas")
+  {"$oneOf": [v, ...]}             the result equals one of the values
+  {"$permutationOf": [v, ...]}     the result is a list holding exactly these items in any order
+  {"$uniformOver": [v, ...]}       ($sample result) every listed value equally likely, nothing else
+  {"$distribution": [[v, w], ...]} ($sample result) value v with probability w / sum of weights
+  {"$uniformPermutations": [v,..]} ($sample result) every ordering of the items' positions equally
+                                   likely (at most 8 items; equal-looking orderings are merged)
+  Distribution checks fail when a value outside the support appears, or when a value's count is more
+  than "sigmas" (default 7) standard deviations from n * p. With n * p in the thousands, a correct
+  solution fails with probability ~1e-11 per value (deterministic in practice), while biased solutions
+  (naive shuffle, skipped elements, wrong weights) are far outside the bound.
 
 JUDGE MODES
   exact             return value must equal output
@@ -89,6 +117,7 @@ LANGS = ("py", "js", "ts", "cs")
 FILES = {"py": "solution.py", "js": "solution.js", "ts": "solution.ts", "cs": "Solution.cs"}
 REQUIRED = ["solution.py", "solution.js", "solution.ts", "Solution.cs", "solution.md", "tests.json", "meta.json"]
 CHUNK = 40
+PSEUDO_LIMIT = 1000000  # most items a $drain may produce / calls a $sample may make
 
 sys.path.insert(0, TOOLS)
 
@@ -122,6 +151,10 @@ def _py_to_in(value, typ, ctx):
         return S.find_tree_node(ctx.get("tree"), value)
     if typ == "Iterator":
         return S.Iterator(value)
+    if typ == "NestedInteger":
+        return S.build_nested(value)
+    if typ == "NestedInteger[]":
+        return [S.build_nested(v) for v in value]
     return value
 
 
@@ -178,6 +211,8 @@ def _py_to_out(value, typ=None, ctx=None):
         return S.list_to_array(ctx.get("list_head"))
     if typ == "Ignored":
         return None
+    if typ == "NestedInteger" or isinstance(value, S.NestedInteger):
+        return S.nested_to_json(value)
     if typ == "TreeLinkNode" or isinstance(value, S.TreeLinkNode):
         return S.link_tree_to_array(value)
     if typ == "RandomListNode" or isinstance(value, S.RandomListNode):
@@ -198,6 +233,36 @@ def _py_to_out(value, typ=None, ctx=None):
     return value
 
 
+def _py_pseudo_op(obj, op, raw, methods, ctx, results):
+    """$drain: call hasNext()/next() until hasNext() is false (LeetCode's driver for iterator problems)
+    and return the produced list; args are optional method names [hasNext, next].
+    $sample: args [method, count, *methodArgs]; call the method count times and return a histogram
+    [[value, times], ...] of the converted results (judged with $distribution and friends)."""
+    if op == "$drain":
+        has_name, next_name = (raw + ["hasNext", "next"][len(raw):])[:2]
+        rt = methods.get(next_name, {}).get("return")
+        got = []
+        while getattr(obj, has_name)():
+            got.append(_py_to_out(getattr(obj, next_name)(), rt, ctx))
+            if len(got) > PSEUDO_LIMIT:
+                raise RuntimeError("$drain: more than %d items (hasNext never false?)" % PSEUDO_LIMIT)
+        return got
+    name, count, margs = raw[0], raw[1], raw[2:]
+    if not 0 < count <= PSEUDO_LIMIT:
+        raise ValueError("$sample: count must be in 1..%d" % PSEUDO_LIMIT)
+    mt = methods.get(name, {})
+    hist = {}
+    for _ in range(count):
+        args = _py_build_args(copy.deepcopy(margs), mt.get("args", []), ctx, results)
+        v = _py_to_out(getattr(obj, name)(*args), mt.get("return"), ctx)
+        k = json.dumps(v, sort_keys=True)
+        if k in hist:
+            hist[k][1] += 1
+        else:
+            hist[k] = [v, 1]
+    return list(hist.values())
+
+
 def _py_run_case(mod, spec, tc):
     types = spec.get("types", {})
     if spec.get("design"):
@@ -207,6 +272,10 @@ def _py_run_case(mod, spec, tc):
         cls = tc["ops"][0]
         for i, op in enumerate(tc["ops"]):
             raw = copy.deepcopy(tc["args"][i]) if i < len(tc["args"]) else []
+            if op in ("$drain", "$sample"):
+                results.append(None)
+                out.append(_py_pseudo_op(obj, op, raw, methods, ctx, results))
+                continue
             is_ctor = i == 0 or op == cls  # the class name again builds a fresh object
             mt = {"args": ctor_types} if is_ctor else methods.get(op, {})
             args = _py_build_args(raw, mt.get("args", []), ctx, results)
@@ -232,18 +301,33 @@ def _py_run_case(mod, spec, tc):
         args, arg_types = [node], ["ListAndNode"]
     elif whole == "BadVersion":
         n, bad = S.check_bad_version(tc["input"])
-        calls = [0]
+        calls = [0, "isBadVersion"]
+        limit = S.interactive_call_limit(n)
 
         def isBadVersion(version):  # LeetCode defines it as a global of the solution's module
             calls[0] += 1
+            if calls[0] > limit:  # stop a linear scan at once instead of letting it run
+                raise RuntimeError(f"isBadVersion called more than {limit} times")
             return version >= bad
         mod.isBadVersion = isBadVersion
+        args, arg_types = [n], [None]
+    elif whole == "GuessGame":
+        n, pick = S.check_guess_game(tc["input"])
+        calls = [0, "guess"]
+        limit = S.interactive_call_limit(n)
+
+        def guess(num):  # LeetCode defines it as a global of the solution's module
+            calls[0] += 1
+            if calls[0] > limit:  # stop a linear scan at once instead of letting it run
+                raise RuntimeError(f"guess called more than {limit} times")
+            return -1 if num > pick else 1 if num < pick else 0
+        mod.guess = guess
         args, arg_types = [n], [None]
     else:
         args = _py_build_args(copy.deepcopy(tc["input"]), arg_types, ctx)
     ret = getattr(mod.Solution(), spec["function"])(*args)
-    if calls is not None and calls[0] > S.bad_version_call_limit(args[0]):
-        raise RuntimeError(f"isBadVersion called {calls[0]} times, limit {S.bad_version_call_limit(args[0])}")
+    if calls is not None and calls[0] > S.interactive_call_limit(args[0]):
+        raise RuntimeError(f"{calls[1]} called {calls[0]} times, limit {S.interactive_call_limit(args[0])}")
     ret_out = _py_to_out(ret, types.get("return"), ctx)
     # arguments are read back without the deep-copy check
     arg_ctx = {"cycle": ctx.get("cycle", []), "tree": ctx.get("tree"), "list_head": ctx.get("list_head")}
@@ -296,6 +380,87 @@ def _deep_sort(v):
     return v
 
 
+CHECK_KEYS = ("$oneOf", "$permutationOf", "$distribution", "$uniformOver", "$uniformPermutations")
+DEFAULT_SIGMAS = 7  # two-sided normal tail ~2.6e-12 per value: a correct solution practically never fails
+
+
+def _is_check(v):
+    return (isinstance(v, dict) and sum(k in v for k in CHECK_KEYS) == 1
+            and all(k in CHECK_KEYS or k == "sigmas" for k in v))
+
+
+def _distribution(chk):
+    """A distribution check -> list of (value, probability)."""
+    if "$distribution" in chk:
+        pairs = [(v, w) for v, w in chk["$distribution"]]
+    elif "$uniformOver" in chk:
+        pairs = [(v, 1) for v in chk["$uniformOver"]]
+    else:  # $uniformPermutations: every ordering of the items' positions is equally likely
+        items = chk["$uniformPermutations"]
+        if len(items) > 8:
+            raise ValueError("$uniformPermutations: at most 8 items")
+        import itertools
+        pairs = [(list(p), 1) for p in itertools.permutations(items)]
+    merged = {}
+    for v, w in pairs:
+        k = _key(v)
+        merged[k] = (v, merged.get(k, (v, 0))[1] + w)
+    total = sum(w for _, w in merged.values())
+    return {k: (v, w / total) for k, (v, w) in merged.items()}
+
+
+def _check(got, chk, tol):
+    """Judge one value against a check object; None when accepted, else a reason."""
+    if "$oneOf" in chk:
+        if any(_eq(got, e, tol) for e in chk["$oneOf"]):
+            return None
+        return f"got {_short(got)}, want one of {_short(chk['$oneOf'])}"
+    if "$permutationOf" in chk:
+        want = chk["$permutationOf"]
+        if isinstance(got, list) and _eq(sorted(got, key=_key), sorted(want, key=_key)):
+            return None
+        return f"got {_short(got)}, want a permutation of {_short(want)}"
+    # distribution checks judge the histogram [[value, times], ...] that a $sample op returns
+    if not (isinstance(got, list) and all(isinstance(p, list) and len(p) == 2 for p in got)):
+        return f"distribution checks need a $sample result, got {_short(got)}"
+    dist = _distribution(chk)
+    counts = {}
+    for v, c in got:
+        counts[_key(v)] = counts.get(_key(v), 0) + c
+    n = sum(counts.values())
+    for k, c in counts.items():
+        if k not in dist:
+            return f"sampled {k} ({c} of {n} times), which is never a valid result"
+    sigmas = chk.get("sigmas", DEFAULT_SIGMAS)
+    for k, (v, p) in dist.items():
+        c = counts.get(k, 0)
+        mean = n * p
+        sd = (n * p * (1 - p)) ** 0.5
+        if abs(c - mean) > sigmas * sd + 1e-9:
+            return (f"{k} came {c} of {n} times, expected about {mean:.0f} "
+                    f"(more than {sigmas} standard deviations off: not the required distribution)")
+    return None
+
+
+def _why(got, exp, tol):
+    """Compare got with an expected value that may contain check objects at any depth."""
+    if _is_check(exp):
+        return _check(got, exp, tol)
+    if isinstance(exp, list) and isinstance(got, list) and len(exp) == len(got) and any(
+            _is_check(e) or isinstance(e, list) for e in exp):
+        for i, (g, e) in enumerate(zip(got, exp)):
+            why = _why(g, e, tol)
+            if why is not None:
+                return f"item {i}: {why}" if why else ""  # "": plain mismatch, judge shows got/want
+        return None
+    return None if _eq(got, exp, tol) else ""
+
+
+def _short(v):
+    shown = json.dumps(v)
+    return shown if len(shown) < 200 else shown[:200] + "..."
+
+
 def judge(spec, tc, res):
     """Return None when the result is accepted, else a short reason."""
     if "error" in res:
@@ -326,8 +491,11 @@ def judge(spec, tc, res):
             return f"expected a list, got {got!r}"
         got = _deep_sort(got)
         expected = [_deep_sort(e) for e in expected]
-    if any(_eq(got, e, tol) for e in expected):
+    reasons = [_why(got, e, tol) for e in expected]
+    if any(r is None for r in reasons):
         return None
+    if len(expected) == 1 and reasons[0]:
+        return reasons[0]
     shown = json.dumps(got)
     shown = shown if len(shown) < 200 else shown[:200] + "..."
     want = json.dumps(expected[0] if len(expected) == 1 else expected)

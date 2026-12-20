@@ -1,0 +1,8 @@
+{
+  "id": 382,
+  "title": "Linked List Random Node",
+  "slug": "linked-list-random-node",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Math", "Reservoir Sampling", "Randomized"],
+  "technique": "Reservoir sampling (keep the k-th item with probability 1/k)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 384,
+  "title": "Shuffle an Array",
+  "slug": "shuffle-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Design", "Randomized"],
+  "technique": "Fisher-Yates shuffle"
+}

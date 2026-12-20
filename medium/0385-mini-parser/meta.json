@@ -1,0 +1,8 @@
+{
+  "id": 385,
+  "title": "Mini Parser",
+  "slug": "mini-parser",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Depth-First Search"],
+  "technique": "Stack of open lists while scanning the string"
+}

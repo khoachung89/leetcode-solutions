@@ -1,0 +1,19 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["Solution", "shuffle", "reset", "shuffle"], "args": [[[1, 2, 3]], [], [], []],
+     "output": [null, {"$permutationOf": [1, 2, 3]}, [1, 2, 3], {"$permutationOf": [1, 2, 3]}]},
+    {"ops": ["Solution", "$sample", "reset"], "args": [[[1, 2, 3]], ["shuffle", 60000], []],
+     "output": [null, {"$uniformPermutations": [1, 2, 3]}, [1, 2, 3]]},
+    {"ops": ["Solution", "shuffle", "reset", "shuffle"], "args": [[[5]], [], [], []],
+     "output": [null, [5], [5], [5]]},
+    {"ops": ["Solution", "$sample", "shuffle", "reset"], "args": [[[1, 1, 2]], ["shuffle", 30000], [], []],
+     "output": [null, {"$uniformPermutations": [1, 1, 2]}, {"$permutationOf": [1, 1, 2]}, [1, 1, 2]]},
+    {"ops": ["Solution", "$sample", "reset"], "args": [[[4, -1, 0, 1000000]], ["shuffle", 48000], []],
+     "output": [null, {"$uniformPermutations": [4, -1, 0, 1000000]}, [4, -1, 0, 1000000]]},
+    {"ops": ["Solution", "reset", "shuffle", "shuffle", "reset"],
+     "args": [[[-1000000, 3, 3, 7, 0, 12, -5, 8, 8, 1]], [], [], [], []],
+     "output": [null, [-1000000, 3, 3, 7, 0, 12, -5, 8, 8, 1], {"$permutationOf": [-1000000, 3, 3, 7, 0, 12, -5, 8, 8, 1]},
+                {"$permutationOf": [-1000000, 3, 3, 7, 0, 12, -5, 8, 8, 1]}, [-1000000, 3, 3, 7, 0, 12, -5, 8, 8, 1]]}
+  ]
+}
