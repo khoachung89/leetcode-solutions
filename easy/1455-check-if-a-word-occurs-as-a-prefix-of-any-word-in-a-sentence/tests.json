@@ -1,0 +1,12 @@
+{
+  "function": "isPrefixOfWord",
+  "cases": [
+    {"input": ["i love eating burger", "burg"], "output": 4},
+    {"input": ["this problem is an easy problem", "pro"], "output": 2},
+    {"input": ["i am tired", "you"], "output": -1},
+    {"input": ["hello", "hello"], "output": 1},
+    {"input": ["hell hello", "hello"], "output": 2},
+    {"input": ["abc", "abcd"], "output": -1},
+    {"input": ["ba ab", "a"], "output": 2}
+  ]
+}

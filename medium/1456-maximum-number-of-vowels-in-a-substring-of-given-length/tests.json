@@ -1,0 +1,13 @@
+{
+  "function": "maxVowels",
+  "cases": [
+    {"input": ["abciiidef", 3], "output": 3},
+    {"input": ["aeiou", 2], "output": 2},
+    {"input": ["leetcode", 3], "output": 2},
+    {"input": ["bcdfg", 2], "output": 0},
+    {"input": ["a", 1], "output": 1},
+    {"input": ["xyzaeiou", 8], "output": 5},
+    {"input": ["aabbbbbbaaa", 3], "output": 3},
+    {"input": ["tryhard", 4], "output": 1}
+  ]
+}

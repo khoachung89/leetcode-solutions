@@ -1,0 +1,8 @@
+{
+  "id": 1460,
+  "title": "Make Two Arrays Equal by Reversing Subarrays",
+  "slug": "make-two-arrays-equal-by-reversing-subarrays",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Compare value counts"
+}
