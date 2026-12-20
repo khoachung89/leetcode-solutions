@@ -1,0 +1,8 @@
+{
+  "id": 2762,
+  "title": "Continuous Subarrays",
+  "slug": "continuous-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Queue", "Sliding Window", "Heap (Priority Queue)", "Ordered Set", "Monotonic Queue"],
+  "technique": "Sliding window with monotonic max and min deques"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2765,
+  "title": "Longest Alternating Subarray",
+  "slug": "longest-alternating-subarray",
+  "difficulty": "Easy",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Linear scan over maximal +1/-1 runs"
+}

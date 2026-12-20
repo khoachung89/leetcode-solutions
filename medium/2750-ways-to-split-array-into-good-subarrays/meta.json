@@ -1,0 +1,8 @@
+{
+  "id": 2750,
+  "title": "Ways to Split Array Into Good Subarrays",
+  "slug": "ways-to-split-array-into-good-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming"],
+  "technique": "Multiply the gaps between consecutive ones"
+}

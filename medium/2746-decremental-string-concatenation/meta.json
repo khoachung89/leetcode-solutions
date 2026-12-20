@@ -1,0 +1,8 @@
+{
+  "id": 2746,
+  "title": "Decremental String Concatenation",
+  "slug": "decremental-string-concatenation",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Dynamic Programming"],
+  "technique": "DP over the first and last letter of the built string"
+}

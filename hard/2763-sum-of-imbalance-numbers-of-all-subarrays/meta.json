@@ -1,0 +1,8 @@
+{
+  "id": 2763,
+  "title": "Sum of Imbalance Numbers of All Subarrays",
+  "slug": "sum-of-imbalance-numbers-of-all-subarrays",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Enumeration"],
+  "technique": "Extend each start, count runs of consecutive values incrementally"
+}
