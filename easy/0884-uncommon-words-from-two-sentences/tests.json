@@ -1,0 +1,12 @@
+{
+  "function": "uncommonFromSentences",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["this apple is sweet", "this apple is sour"], "output": ["sweet", "sour"]},
+    {"input": ["apple apple", "banana"], "output": ["banana"]},
+    {"input": ["a", "a"], "output": []},
+    {"input": ["a b c", "d e"], "output": ["a", "b", "c", "d", "e"]},
+    {"input": ["x x y", "y z"], "output": ["z"]},
+    {"input": ["go", "go go stop"], "output": ["stop"]}
+  ]
+}

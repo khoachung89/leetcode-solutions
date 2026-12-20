@@ -1,0 +1,8 @@
+{
+  "id": 877,
+  "title": "Stone Game",
+  "slug": "stone-game",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming", "Minimax", "Game Theory", "Zero-Sum Game"],
+  "technique": "Interval DP on score difference"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 882,
+  "title": "Reachable Nodes In Subdivided Graph",
+  "slug": "reachable-nodes-in-subdivided-graph",
+  "difficulty": "Hard",
+  "tags": ["Graph Theory", "Heap (Priority Queue)", "Shortest Path", "Dijkstra's Algorithm"],
+  "technique": "Dijkstra, then count partial walks along each edge"
+}

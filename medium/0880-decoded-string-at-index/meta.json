@@ -1,0 +1,8 @@
+{
+  "id": 880,
+  "title": "Decoded String at Index",
+  "slug": "decoded-string-at-index",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack"],
+  "technique": "Track decoded length, then unwind backwards with modulo"
+}

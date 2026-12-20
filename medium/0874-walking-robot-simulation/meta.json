@@ -1,0 +1,8 @@
+{
+  "id": 874,
+  "title": "Walking Robot Simulation",
+  "slug": "walking-robot-simulation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Simulation"],
+  "technique": "Direction-vector simulation with a hash set of obstacles"
+}
