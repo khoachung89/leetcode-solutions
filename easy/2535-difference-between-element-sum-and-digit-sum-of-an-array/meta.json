@@ -1,0 +1,8 @@
+{
+  "id": 2535,
+  "title": "Difference Between Element Sum and Digit Sum of an Array",
+  "slug": "difference-between-element-sum-and-digit-sum-of-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Digit extraction with % 10 and / 10"
+}

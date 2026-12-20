@@ -1,0 +1,11 @@
+{
+  "function": "differenceOfSum",
+  "cases": [
+    {"input": [[1, 15, 6, 3]], "output": 9},
+    {"input": [[1, 2, 3, 4]], "output": 0},
+    {"input": [[7]], "output": 0},
+    {"input": [[2000]], "output": 1998},
+    {"input": [[10, 20]], "output": 27},
+    {"input": [[1999, 999]], "output": 2943}
+  ]
+}

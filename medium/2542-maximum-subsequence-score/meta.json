@@ -1,0 +1,8 @@
+{
+  "id": 2542,
+  "title": "Maximum Subsequence Score",
+  "slug": "maximum-subsequence-score",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Sort by the minimum factor, min-heap of the k largest sums"
+}

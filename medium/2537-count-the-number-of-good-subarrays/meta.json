@@ -1,0 +1,8 @@
+{
+  "id": 2537,
+  "title": "Count the Number of Good Subarrays",
+  "slug": "count-the-number-of-good-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window"],
+  "technique": "Sliding window counting equal pairs"
+}
