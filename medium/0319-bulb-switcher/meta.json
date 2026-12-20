@@ -1,0 +1,8 @@
+{
+  "id": 319,
+  "title": "Bulb Switcher",
+  "slug": "bulb-switcher",
+  "difficulty": "Medium",
+  "tags": ["Math", "Brainteaser"],
+  "technique": "Count perfect squares: answer is the integer square root of n"
+}

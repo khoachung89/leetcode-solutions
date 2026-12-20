@@ -1,0 +1,8 @@
+{
+  "id": 306,
+  "title": "Additive Number",
+  "slug": "additive-number",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking"],
+  "technique": "Try every length of the first two numbers, then the sequence is forced"
+}

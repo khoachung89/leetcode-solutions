@@ -1,0 +1,8 @@
+{
+  "id": 318,
+  "title": "Maximum Product of Word Lengths",
+  "slug": "maximum-product-of-word-lengths",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Bit Manipulation"],
+  "technique": "26-bit letter masks; disjoint words have AND equal to 0"
+}

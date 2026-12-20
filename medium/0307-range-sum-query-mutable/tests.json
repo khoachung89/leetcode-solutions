@@ -1,0 +1,10 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["NumArray", "sumRange", "update", "sumRange"], "args": [[[1, 3, 5]], [0, 2], [1, 2], [0, 2]], "output": [null, 9, null, 8]},
+    {"ops": ["NumArray", "sumRange", "update", "sumRange", "update", "sumRange"], "args": [[[5]], [0, 0], [0, -3], [0, 0], [0, -3], [0, 0]], "output": [null, 5, null, -3, null, -3]},
+    {"ops": ["NumArray", "update", "update", "sumRange", "sumRange", "sumRange", "update", "sumRange"], "args": [[[0, 0, 0, 0, 0, 0, 0]], [6, 7], [0, -1], [0, 6], [1, 5], [6, 6], [3, 100], [2, 4]], "output": [null, null, null, 6, 0, 7, null, 100]},
+    {"ops": ["NumArray", "sumRange", "update", "sumRange", "sumRange", "update", "sumRange"], "args": [[[-100, 100, -100, 100]], [0, 3], [2, 100], [0, 3], [2, 3], [0, 0], [0, 0]], "output": [null, 0, null, 200, 200, null, 0]},
+    {"ops": ["NumArray", "sumRange", "update", "sumRange", "sumRange", "update", "sumRange", "update", "update", "update", "update", "sumRange", "update", "update", "sumRange", "update", "sumRange", "update", "update", "update", "sumRange"], "args": [[[63, 30, -24, 95, 77, -25, 33, 23, 9, -29, -95, 74, -1]], [3, 12], [3, 72], [11, 12], [11, 11], [10, -37], [2, 8], [1, -60], [5, -74], [0, -36], [12, -36], [9, 12], [11, -98], [12, -73], [2, 9], [4, 53], [11, 11], [4, -19], [11, 89], [10, 50], [8, 8]], "output": [null, 161, null, 73, 74, null, 165, null, null, null, null, -28, null, null, 87, null, -98, null, null, null, 9]}
+  ]
+}

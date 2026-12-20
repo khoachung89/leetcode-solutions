@@ -1,0 +1,8 @@
+{
+  "id": 303,
+  "title": "Range Sum Query - Immutable",
+  "slug": "range-sum-query-immutable",
+  "difficulty": "Easy",
+  "tags": ["Array", "Design", "Prefix Sum"],
+  "technique": "Prefix sums; a range is a difference of two prefixes"
+}

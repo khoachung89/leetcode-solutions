@@ -1,0 +1,8 @@
+{
+  "id": 312,
+  "title": "Burst Balloons",
+  "slug": "burst-balloons",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Interval DP choosing the last balloon burst in each interval"
+}

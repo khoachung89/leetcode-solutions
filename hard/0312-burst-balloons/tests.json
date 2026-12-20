@@ -1,0 +1,14 @@
+{
+  "function": "maxCoins",
+  "cases": [
+    {"input": [[3, 1, 5, 8]], "output": 167},
+    {"input": [[1, 5]], "output": 10},
+    {"input": [[7]], "output": 7},
+    {"input": [[0]], "output": 0},
+    {"input": [[0, 0, 0]], "output": 0},
+    {"input": [[2, 3, 0, 4]], "output": 36},
+    {"input": [[9, 1, 1, 9]], "output": 180},
+    {"input": [[100, 100, 100]], "output": 1010100},
+    {"input": [[1, 2, 3, 4, 5, 6]], "output": 252}
+  ]
+}

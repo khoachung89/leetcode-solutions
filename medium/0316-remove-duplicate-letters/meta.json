@@ -1,0 +1,8 @@
+{
+  "id": 316,
+  "title": "Remove Duplicate Letters",
+  "slug": "remove-duplicate-letters",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Greedy", "Monotonic Stack"],
+  "technique": "Greedy monotonic stack using each letter's last occurrence"
+}

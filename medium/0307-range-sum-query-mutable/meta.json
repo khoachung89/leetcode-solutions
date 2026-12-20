@@ -1,0 +1,8 @@
+{
+  "id": 307,
+  "title": "Range Sum Query - Mutable",
+  "slug": "range-sum-query-mutable",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Design", "Binary Indexed Tree", "Segment Tree", "Sqrt Decomposition"],
+  "technique": "Fenwick tree (binary indexed tree) for point update and prefix sum"
+}
