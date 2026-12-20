@@ -41,6 +41,7 @@ flowchart TD
 | 76 | [Minimum Window Substring](#p0076) | Khó | Sliding window with a need-count table and a missing counter |
 | 209 | [Minimum Size Subarray Sum](#p0209) | Trung bình | Variable-size sliding window |
 | 220 | [Contains Duplicate III](#p0220) | Khó | Sliding window of value buckets of width valueDiff + 1 |
+| 239 | [Sliding Window Maximum](#p0239) | Khó | Monotonic deque of indices with decreasing values |
 
 ---
 
@@ -297,7 +298,7 @@ flowchart TD
 - [209. Minimum Size Subarray Sum](#p0209): cùng mẫu cửa sổ ngắn nhất, điều kiện "đủ" là tổng không nhỏ hơn đích.
 - [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/): cửa sổ độ dài cố định với bảng đếm, kiểm tra hoán vị.
 - [632. Smallest Range Covering Elements from K Lists](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/): cửa sổ ngắn nhất phủ đủ K nhóm, sau khi trộn và sắp xếp.
-- [239. Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/): cửa sổ cố định nhưng trạng thái là giá trị lớn nhất, cần hàng đợi đơn điệu.
+- [239. Sliding Window Maximum](#p0239): cửa sổ cố định nhưng trạng thái là giá trị lớn nhất, cần hàng đợi đơn điệu.
 
 ### Bài liên quan (cùng tag)
 
@@ -472,7 +473,7 @@ flowchart TD
 
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219): phiên bản `valueDiff = 0`, chỉ cần bảng băm.
 - [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164): tìm khoảng cách lớn nhất giữa hai phần tử liên tiếp sau khi sắp xếp, cũng dùng chia xô và nguyên lý chuồng bồ câu để đạt O(n).
-- [239. Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/): một bài cửa sổ trượt khác, cần hàng đợi hai đầu đơn điệu để lấy max trong O(1).
+- [239. Sliding Window Maximum](#p0239): một bài cửa sổ trượt khác, cần hàng đợi hai đầu đơn điệu để lấy max trong O(1).
 
 ### Bài liên quan (cùng tag)
 
@@ -482,3 +483,102 @@ flowchart TD
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+
+---
+
+## <a id="p0239"></a>239. Sliding Window Maximum
+
+**Độ khó:** Khó · **Tag:** Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue, Range Minimum/Maximum Query · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-window-maximum/) · [Lời giải 4 ngôn ngữ](../../hard/0239-sliding-window-maximum/)
+
+### Bài toán hỏi gì
+
+Một cửa sổ độ rộng cố định `k` trượt trên mảng số nguyên từ trái sang phải, mỗi lần một bước. Với mỗi vị trí của cửa sổ, cho biết giá trị lớn nhất nằm trong nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cửa sổ, quét `k` phần tử để tìm max: O(n·k). Với `n` và `k` cùng cỡ 10^5 thì quá chậm.
+- **Cải tiến thứ nhất: heap.** Giữ một max-heap các cặp (giá trị, chỉ số). Đỉnh heap là ứng viên; nếu chỉ số của đỉnh đã rời cửa sổ thì bỏ đi ("xóa lười"). Được O(n log n), đã chấp nhận được, nhưng heap đang lưu rất nhiều phần tử **vô dụng**.
+- **Câu hỏi then chốt:** phần tử nào chắc chắn **không bao giờ** là max nữa? Giả sử `y` nằm trước `x` và `y <= x`. Mọi cửa sổ còn chứa `y` trong tương lai đều chứa `x` (vì `x` rời cửa sổ sau `y`). Vậy `y` không bao giờ thắng được `x`: **`y` có thể bị loại ngay** khi `x` xuất hiện.
+- Sau khi loại hết những phần tử "bị lấn át" như vậy, các phần tử còn lại có giá trị **giảm dần nghiêm ngặt** theo thứ tự xuất hiện. Phần tử đầu tiên là lớn nhất, chính là đáp án của cửa sổ.
+- Cấu trúc phù hợp là **hàng đợi hai đầu (deque) đơn điệu** chứa chỉ số:
+  - thêm ở **cuối**: trước khi thêm `x`, bỏ khỏi cuối mọi phần tử `<= x`;
+  - bỏ ở **đầu**: khi chỉ số đầu đã trượt ra khỏi cửa sổ.
+- Mỗi chỉ số vào deque một lần và ra tối đa một lần, nên tổng công việc là O(n) dù có vòng `while` lồng bên trong.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt cơ bản: [3. Longest Substring Without Repeating Characters](#p0003), [209. Minimum Size Subarray Sum](#p0209).
+- Hàng đợi hai đầu (deque): thêm/bớt ở cả hai đầu trong O(1).
+- Ngăn xếp đơn điệu (monotonic stack): [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) dùng cùng ý tưởng "loại phần tử bị lấn át".
+- Phân tích khấu hao (amortized): vòng lặp lồng nhưng tổng số thao tác vẫn tuyến tính.
+
+### Ý tưởng và sơ đồ
+
+Theo dõi deque (ghi giá trị cho dễ đọc, thực tế lưu chỉ số) với `nums = [1, 3, -1, -3, 5, 3, 6, 7]`, `k = 3`:
+
+```mermaid
+flowchart TD
+    A["i=0, x=1<br/>deque: [1]"] --> B["i=1, x=3: bỏ 1<br/>deque: [3]"]
+    B --> C["i=2, x=-1<br/>deque: [3, -1]<br/>max = 3"]
+    C --> D["i=3, x=-3<br/>deque: [3, -1, -3]<br/>max = 3"]
+    D --> E["i=4, x=5: bỏ -3, -1, 3<br/>deque: [5]<br/>max = 5"]
+    E --> F["i=5, x=3<br/>deque: [5, 3]<br/>max = 5"]
+    F --> G["i=6, x=6: bỏ 3, 5<br/>deque: [6]<br/>max = 6"]
+    G --> H["i=7, x=7: bỏ 6<br/>deque: [7]<br/>max = 7"]
+```
+
+Kết quả: `[3, 3, 5, 5, 6, 7]`. Để ý ở `i = 4`, số 3 đầu deque vừa bị loại vì nhỏ hơn 5 (và đằng nào nó cũng sắp rời cửa sổ).
+
+Xử lý một phần tử mới:
+
+```mermaid
+flowchart TD
+    S["Phần tử mới nums[i]"] --> Q1{"Cuối deque có giá trị <= nums[i]?"}
+    Q1 -- "Có" --> P["Bỏ phần tử cuối"] --> Q1
+    Q1 -- "Không" --> PU["Thêm i vào cuối"]
+    PU --> Q2{"Chỉ số đầu <= i - k?"}
+    Q2 -- "Có" --> PF["Bỏ phần tử đầu"] --> Q3
+    Q2 -- "Không" --> Q3{"i >= k - 1?"}
+    Q3 -- "Có" --> OUT["Ghi nums[đầu deque] vào kết quả"]
+    Q3 -- "Không" --> NX(["Sang i tiếp theo"])
+    OUT --> NX
+```
+
+### Các bước giải
+
+1. Tạo deque rỗng chứa chỉ số và mảng kết quả.
+2. Với mỗi `i`:
+   1. Khi deque khác rỗng và `nums[cuối] <= nums[i]`, bỏ phần tử cuối.
+   2. Thêm `i` vào cuối.
+   3. Nếu chỉ số đầu `<= i - k`, bỏ phần tử đầu.
+   4. Nếu `i >= k - 1`, ghi `nums[đầu]` vào kết quả.
+3. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số được thêm và bỏ tối đa một lần.
+- **Bộ nhớ:** O(k) cho deque (bản JS/TS/C# dùng mảng có con trỏ đầu nên chiếm O(n)), cộng mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Loại phần tử bị lấn át** là ý tưởng chung của ngăn xếp và hàng đợi đơn điệu: phần tử cũ hơn và "yếu hơn" không bao giờ là đáp án nữa.
+- Lưu **chỉ số** thay vì giá trị để biết khi nào phần tử rời cửa sổ.
+- Chọn `<=` (chứ không phải `<`) khi loại giúp deque gọn hơn; cả hai đều đúng nếu xử lý hết hạn theo chỉ số.
+- Đổi chiều so sánh để có **min** trên cửa sổ trượt. Hai deque (một tăng, một giảm) cho cả min và max cùng lúc.
+- Trong JavaScript, `Array.shift()` là O(n); hãy dùng con trỏ đầu thay vì `shift`.
+
+### Bài nâng cao gợi ý
+
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/): cửa sổ co giãn với hai deque đơn điệu cho min và max.
+- [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): deque đơn điệu trên tổng tiền tố, khi có số âm.
+- [1696. Jump Game VI](https://leetcode.com/problems/jump-game-vi/): quy hoạch động mà mỗi bước cần max của `k` trạng thái trước, tối ưu bằng deque đơn điệu.
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): ngăn xếp đơn điệu, người anh em của deque đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Range Minimum/Maximum Query)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue))
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue))
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Sliding Window)
+- [220. Contains Duplicate III](#p0220) (Array, Sliding Window)

@@ -1,6 +1,6 @@
 # Medium problems
 
-117 solved. Back to the [main index](../README.md).
+139 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -121,3 +121,25 @@
 | 213 | [House Robber II](0213-house-robber-ii/solution.md) | Medium | Array, Dynamic Programming | Linear house-robber DP run twice, excluding the first or the last house |
 | 215 | [Kth Largest Element in an Array](0215-kth-largest-element-in-an-array/solution.md) | Medium | Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect | Quickselect with a random pivot and three-way partition |
 | 216 | [Combination Sum III](0216-combination-sum-iii/solution.md) | Medium | Array, Backtracking | Backtracking over increasing digits with sum pruning |
+| 221 | [Maximal Square](0221-maximal-square/solution.md) | Medium | Array, Dynamic Programming, Matrix | Bottom-up DP on the square ending at each cell, one rolling row |
+| 222 | [Count Complete Tree Nodes](0222-count-complete-tree-nodes/solution.md) | Medium | Binary Search, Bit Manipulation, Tree, Binary Tree | Compare subtree heights to skip a perfect half at each level |
+| 223 | [Rectangle Area](0223-rectangle-area/solution.md) | Medium | Math, Geometry | Inclusion-exclusion with the clamped overlap rectangle |
+| 227 | [Basic Calculator II](0227-basic-calculator-ii/solution.md) | Medium | Math, String, Stack | One pass keeping the pending term instead of a stack |
+| 229 | [Majority Element II](0229-majority-element-ii/solution.md) | Medium | Array, Hash Table, Sorting, Counting, Boyer–Moore Majority Vote Algorithm | Boyer-Moore voting with two candidates, then a verification pass |
+| 230 | [Kth Smallest Element in a BST](0230-kth-smallest-element-in-a-bst/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | Iterative in-order traversal stopping at the k-th node |
+| 235 | [Lowest Common Ancestor of a Binary Search Tree](0235-lowest-common-ancestor-of-a-binary-search-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor | Walk down from the root until p and q fall on different sides |
+| 236 | [Lowest Common Ancestor of a Binary Tree](0236-lowest-common-ancestor-of-a-binary-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor | Parent map from an iterative DFS, then intersect the ancestor chains |
+| 237 | [Delete Node in a Linked List](0237-delete-node-in-a-linked-list/solution.md) | Medium | Linked List | Copy the next node's value, then unlink the next node |
+| 238 | [Product of Array Except Self](0238-product-of-array-except-self/solution.md) | Medium | Array, Prefix Sum | Prefix and suffix products in two passes, no division |
+| 240 | [Search a 2D Matrix II](0240-search-a-2d-matrix-ii/solution.md) | Medium | Array, Binary Search, Divide and Conquer, Matrix | Staircase search from the top-right corner |
+| 241 | [Different Ways to Add Parentheses](0241-different-ways-to-add-parentheses/solution.md) | Medium | Math, String, Dynamic Programming, Recursion, Memoization, Bracket Sequences | Divide at each operator as the last one applied, memoised on token ranges |
+| 260 | [Single Number III](0260-single-number-iii/solution.md) | Medium | Array, Bit Manipulation | XOR, then split by the lowest differing bit |
+| 264 | [Ugly Number II](0264-ugly-number-ii/solution.md) | Medium | Hash Table, Math, Dynamic Programming, Heap (Priority Queue) | DP with three pointers merging the x2, x3, x5 sequences |
+| 274 | [H-Index](0274-h-index/solution.md) | Medium | Array, Sorting, Counting Sort | Counting sort with counts capped at n |
+| 275 | [H-Index II](0275-h-index-ii/solution.md) | Medium | Array, Binary Search | Binary search for the first i with citations[i] >= n - i |
+| 279 | [Perfect Squares](0279-perfect-squares/solution.md) | Medium | Math, Dynamic Programming, Breadth-First Search, Knapsack Problem, Complete Knapsack | Bottom-up DP (complete knapsack over square numbers) |
+| 284 | [Peeking Iterator](0284-peeking-iterator/solution.md) | Medium | Array, Design, Iterator | Read one item ahead into a buffer |
+| 287 | [Find the Duplicate Number](0287-find-the-duplicate-number/solution.md) | Medium | Array, Two Pointers, Binary Search, Bit Manipulation, Pigeonhole Principle, Floyd's Cycle Finding Algorithm | Floyd's cycle detection on index -> value links |
+| 289 | [Game of Life](0289-game-of-life/solution.md) | Medium | Array, Matrix, Simulation | In-place simulation storing the next state in a second bit |
+| 299 | [Bulls and Cows](0299-bulls-and-cows/solution.md) | Medium | Hash Table, String, Counting | One pass with a signed digit balance |
+| 300 | [Longest Increasing Subsequence](0300-longest-increasing-subsequence/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Longest Increasing Subsequence | Patience sorting: smallest tails plus binary search |

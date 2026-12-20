@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 44 |
-| Medium | 117 |
-| Hard | 35 |
-| **Total** | **196** |
+| Easy | 59 |
+| Medium | 139 |
+| Hard | 42 |
+| **Total** | **240** |
 
-Covered so far: problems 1 to 220. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 300. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -236,6 +236,50 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 218 | [The Skyline Problem](hard/0218-the-skyline-problem/solution.md) | Hard | Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Sweep Line, Sorting, Heap (Priority Queue), Ordered Set | Divide and conquer: merge two skylines like merge sort |
 | 219 | [Contains Duplicate II](easy/0219-contains-duplicate-ii/solution.md) | Easy | Array, Hash Table, Sliding Window | Hash map of each value's latest index |
 | 220 | [Contains Duplicate III](hard/0220-contains-duplicate-iii/solution.md) | Hard | Array, Sliding Window, Sorting, Bucket Sort, Ordered Set | Sliding window of value buckets of width valueDiff + 1 |
+| 221 | [Maximal Square](medium/0221-maximal-square/solution.md) | Medium | Array, Dynamic Programming, Matrix | Bottom-up DP on the square ending at each cell, one rolling row |
+| 222 | [Count Complete Tree Nodes](medium/0222-count-complete-tree-nodes/solution.md) | Medium | Binary Search, Bit Manipulation, Tree, Binary Tree | Compare subtree heights to skip a perfect half at each level |
+| 223 | [Rectangle Area](medium/0223-rectangle-area/solution.md) | Medium | Math, Geometry | Inclusion-exclusion with the clamped overlap rectangle |
+| 224 | [Basic Calculator](hard/0224-basic-calculator/solution.md) | Hard | Math, String, Stack, Recursion | Running sum with a stack saving (result, sign) at each parenthesis |
+| 225 | [Implement Stack using Queues](easy/0225-implement-stack-using-queues/solution.md) | Easy | Stack, Design, Queue | Single queue rotated after each push |
+| 226 | [Invert Binary Tree](easy/0226-invert-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Swap the children of every node during a traversal |
+| 227 | [Basic Calculator II](medium/0227-basic-calculator-ii/solution.md) | Medium | Math, String, Stack | One pass keeping the pending term instead of a stack |
+| 228 | [Summary Ranges](easy/0228-summary-ranges/solution.md) | Easy | Array | Linear scan grouping runs of consecutive values |
+| 229 | [Majority Element II](medium/0229-majority-element-ii/solution.md) | Medium | Array, Hash Table, Sorting, Counting, Boyer–Moore Majority Vote Algorithm | Boyer-Moore voting with two candidates, then a verification pass |
+| 230 | [Kth Smallest Element in a BST](medium/0230-kth-smallest-element-in-a-bst/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | Iterative in-order traversal stopping at the k-th node |
+| 231 | [Power of Two](easy/0231-power-of-two/solution.md) | Easy | Math, Bit Manipulation, Recursion | Single set bit check with n & (n - 1) |
+| 232 | [Implement Queue using Stacks](easy/0232-implement-queue-using-stacks/solution.md) | Easy | Stack, Design, Queue | Inbox and outbox stacks, refill outbox only when empty |
+| 233 | [Number of Digit One](hard/0233-number-of-digit-one/solution.md) | Hard | Math, Dynamic Programming, Recursion | Count ones per decimal position from the high, current and low parts |
+| 234 | [Palindrome Linked List](easy/0234-palindrome-linked-list/solution.md) | Easy | Linked List, Two Pointers, Stack, Recursion | Fast/slow pointers to the middle, reverse the second half, compare |
+| 235 | [Lowest Common Ancestor of a Binary Search Tree](medium/0235-lowest-common-ancestor-of-a-binary-search-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor | Walk down from the root until p and q fall on different sides |
+| 236 | [Lowest Common Ancestor of a Binary Tree](medium/0236-lowest-common-ancestor-of-a-binary-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor | Parent map from an iterative DFS, then intersect the ancestor chains |
+| 237 | [Delete Node in a Linked List](medium/0237-delete-node-in-a-linked-list/solution.md) | Medium | Linked List | Copy the next node's value, then unlink the next node |
+| 238 | [Product of Array Except Self](medium/0238-product-of-array-except-self/solution.md) | Medium | Array, Prefix Sum | Prefix and suffix products in two passes, no division |
+| 239 | [Sliding Window Maximum](hard/0239-sliding-window-maximum/solution.md) | Hard | Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue, Range Minimum/Maximum Query | Monotonic deque of indices with decreasing values |
+| 240 | [Search a 2D Matrix II](medium/0240-search-a-2d-matrix-ii/solution.md) | Medium | Array, Binary Search, Divide and Conquer, Matrix | Staircase search from the top-right corner |
+| 241 | [Different Ways to Add Parentheses](medium/0241-different-ways-to-add-parentheses/solution.md) | Medium | Math, String, Dynamic Programming, Recursion, Memoization, Bracket Sequences | Divide at each operator as the last one applied, memoised on token ranges |
+| 242 | [Valid Anagram](easy/0242-valid-anagram/solution.md) | Easy | Hash Table, String, Sorting | Letter count array: add for one string, subtract for the other |
+| 257 | [Binary Tree Paths](easy/0257-binary-tree-paths/solution.md) | Easy | String, Backtracking, Tree, Depth-First Search, Binary Tree | DFS carrying the path text, record it at each leaf |
+| 258 | [Add Digits](easy/0258-add-digits/solution.md) | Easy | Math, Simulation, Number Theory | Digital root formula (mod 9) |
+| 260 | [Single Number III](medium/0260-single-number-iii/solution.md) | Medium | Array, Bit Manipulation | XOR, then split by the lowest differing bit |
+| 263 | [Ugly Number](easy/0263-ugly-number/solution.md) | Easy | Math | Divide out the factors 2, 3 and 5 |
+| 264 | [Ugly Number II](medium/0264-ugly-number-ii/solution.md) | Medium | Hash Table, Math, Dynamic Programming, Heap (Priority Queue) | DP with three pointers merging the x2, x3, x5 sequences |
+| 268 | [Missing Number](easy/0268-missing-number/solution.md) | Easy | Array, Hash Table, Math, Binary Search, Bit Manipulation, Sorting | XOR of indices and values |
+| 273 | [Integer to English Words](hard/0273-integer-to-english-words/solution.md) | Hard | Math, String, Recursion | Split into 3-digit groups with scale words |
+| 274 | [H-Index](medium/0274-h-index/solution.md) | Medium | Array, Sorting, Counting Sort | Counting sort with counts capped at n |
+| 275 | [H-Index II](medium/0275-h-index-ii/solution.md) | Medium | Array, Binary Search | Binary search for the first i with citations[i] >= n - i |
+| 278 | [First Bad Version](easy/0278-first-bad-version/solution.md) | Easy | Binary Search, Interactive | Binary search for the first true of a monotone predicate |
+| 279 | [Perfect Squares](medium/0279-perfect-squares/solution.md) | Medium | Math, Dynamic Programming, Breadth-First Search, Knapsack Problem, Complete Knapsack | Bottom-up DP (complete knapsack over square numbers) |
+| 282 | [Expression Add Operators](hard/0282-expression-add-operators/solution.md) | Hard | Math, String, Backtracking | Backtracking that tracks the running value and the last term |
+| 283 | [Move Zeroes](easy/0283-move-zeroes/solution.md) | Easy | Array, Two Pointers | Read/write pointers, swapping non-zeros forward |
+| 284 | [Peeking Iterator](medium/0284-peeking-iterator/solution.md) | Medium | Array, Design, Iterator | Read one item ahead into a buffer |
+| 287 | [Find the Duplicate Number](medium/0287-find-the-duplicate-number/solution.md) | Medium | Array, Two Pointers, Binary Search, Bit Manipulation, Pigeonhole Principle, Floyd's Cycle Finding Algorithm | Floyd's cycle detection on index -> value links |
+| 289 | [Game of Life](medium/0289-game-of-life/solution.md) | Medium | Array, Matrix, Simulation | In-place simulation storing the next state in a second bit |
+| 290 | [Word Pattern](easy/0290-word-pattern/solution.md) | Easy | Hash Table, String | Two hash maps enforcing a one-to-one mapping |
+| 292 | [Nim Game](easy/0292-nim-game/solution.md) | Easy | Math, Brainteaser, Minimax, Game Theory, Nim Game, Impartial Game | Game theory: losing positions are multiples of 4 |
+| 295 | [Find Median from Data Stream](hard/0295-find-median-from-data-stream/solution.md) | Hard | Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream | Two heaps: max-heap for the lower half, min-heap for the upper half |
+| 297 | [Serialize and Deserialize Binary Tree](hard/0297-serialize-and-deserialize-binary-tree/solution.md) | Hard | String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree | Level-order encoding with a null marker, rebuilt with a queue |
+| 299 | [Bulls and Cows](medium/0299-bulls-and-cows/solution.md) | Medium | Hash Table, String, Counting | One pass with a signed digit balance |
+| 300 | [Longest Increasing Subsequence](medium/0300-longest-increasing-subsequence/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Longest Increasing Subsequence | Patience sorting: smallest tails plus binary search |
 
 ## Skipped
 
@@ -265,3 +309,39 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 195 | [Tenth Line](https://leetcode.com/problems/tenth-line/) | Easy | Shell only (no Python/JS/TS/C# version) |
 | 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | Easy | SQL only (no Python/JS/TS/C# version) |
 | 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 243 | [Shortest Word Distance](https://leetcode.com/problems/shortest-word-distance/) | Easy | Premium only |
+| 244 | [Shortest Word Distance II](https://leetcode.com/problems/shortest-word-distance-ii/) | Medium | Premium only |
+| 245 | [Shortest Word Distance III](https://leetcode.com/problems/shortest-word-distance-iii/) | Medium | Premium only |
+| 246 | [Strobogrammatic Number](https://leetcode.com/problems/strobogrammatic-number/) | Easy | Premium only |
+| 247 | [Strobogrammatic Number II](https://leetcode.com/problems/strobogrammatic-number-ii/) | Medium | Premium only |
+| 248 | [Strobogrammatic Number III](https://leetcode.com/problems/strobogrammatic-number-iii/) | Hard | Premium only |
+| 249 | [Group Shifted Strings](https://leetcode.com/problems/group-shifted-strings/) | Medium | Premium only |
+| 250 | [Count Univalue Subtrees](https://leetcode.com/problems/count-univalue-subtrees/) | Medium | Premium only |
+| 251 | [Flatten 2D Vector](https://leetcode.com/problems/flatten-2d-vector/) | Medium | Premium only |
+| 252 | [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/) | Easy | Premium only |
+| 253 | [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) | Medium | Premium only |
+| 254 | [Factor Combinations](https://leetcode.com/problems/factor-combinations/) | Medium | Premium only |
+| 255 | [Verify Preorder Sequence in Binary Search Tree](https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/) | Medium | Premium only |
+| 256 | [Paint House](https://leetcode.com/problems/paint-house/) | Medium | Premium only |
+| 259 | [3Sum Smaller](https://leetcode.com/problems/3sum-smaller/) | Medium | Premium only |
+| 261 | [Graph Valid Tree](https://leetcode.com/problems/graph-valid-tree/) | Medium | Premium only |
+| 262 | [Trips and Users](https://leetcode.com/problems/trips-and-users/) | Hard | SQL only (no Python/JS/TS/C# version) |
+| 265 | [Paint House II](https://leetcode.com/problems/paint-house-ii/) | Hard | Premium only |
+| 266 | [Palindrome Permutation](https://leetcode.com/problems/palindrome-permutation/) | Easy | Premium only |
+| 267 | [Palindrome Permutation II](https://leetcode.com/problems/palindrome-permutation-ii/) | Medium | Premium only |
+| 269 | [Alien Dictionary](https://leetcode.com/problems/alien-dictionary/) | Hard | Premium only |
+| 270 | [Closest Binary Search Tree Value](https://leetcode.com/problems/closest-binary-search-tree-value/) | Easy | Premium only |
+| 271 | [Encode and Decode Strings](https://leetcode.com/problems/encode-and-decode-strings/) | Medium | Premium only |
+| 272 | [Closest Binary Search Tree Value II](https://leetcode.com/problems/closest-binary-search-tree-value-ii/) | Hard | Premium only |
+| 276 | [Paint Fence](https://leetcode.com/problems/paint-fence/) | Medium | Premium only |
+| 277 | [Find the Celebrity](https://leetcode.com/problems/find-the-celebrity/) | Medium | Premium only |
+| 280 | [Wiggle Sort](https://leetcode.com/problems/wiggle-sort/) | Medium | Premium only |
+| 281 | [Zigzag Iterator](https://leetcode.com/problems/zigzag-iterator/) | Medium | Premium only |
+| 285 | [Inorder Successor in BST](https://leetcode.com/problems/inorder-successor-in-bst/) | Medium | Premium only |
+| 286 | [Walls and Gates](https://leetcode.com/problems/walls-and-gates/) | Medium | Premium only |
+| 288 | [Unique Word Abbreviation](https://leetcode.com/problems/unique-word-abbreviation/) | Medium | Premium only |
+| 291 | [Word Pattern II](https://leetcode.com/problems/word-pattern-ii/) | Medium | Premium only |
+| 293 | [Flip Game](https://leetcode.com/problems/flip-game/) | Easy | Premium only |
+| 294 | [Flip Game II](https://leetcode.com/problems/flip-game-ii/) | Medium | Premium only |
+| 296 | [Best Meeting Point](https://leetcode.com/problems/best-meeting-point/) | Hard | Premium only |
+| 298 | [Binary Tree Longest Consecutive Sequence](https://leetcode.com/problems/binary-tree-longest-consecutive-sequence/) | Medium | Premium only |

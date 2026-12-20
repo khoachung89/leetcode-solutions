@@ -56,6 +56,8 @@ flowchart TD
 | 165 | [Compare Version Numbers](#p0165) | Trung bình | Two pointers parsing one revision at a time |
 | 167 | [Two Sum II - Input Array Is Sorted](#p0167) | Trung bình | Two pointers moving inward from both ends |
 | 189 | [Rotate Array](#p0189) | Trung bình | Three reversals in place |
+| 283 | [Move Zeroes](#p0283) | Dễ | Read/write pointers, swapping non-zeros forward |
+| 287 | [Find the Duplicate Number](#p0287) | Trung bình | Floyd's cycle detection on index -> value links |
 
 ---
 
@@ -465,7 +467,7 @@ flowchart LR
 
 - [80. Remove Duplicates from Sorted Array II](#p0080): cho phép mỗi giá trị xuất hiện tối đa hai lần, cùng khung đọc/ghi.
 - [27. Remove Element](#p0027): lọc theo một giá trị cho trước thay vì theo trùng lặp.
-- [283. Move Zeroes](https://leetcode.com/problems/move-zeroes/): lọc tại chỗ nhưng phải giữ các số 0 ở cuối mảng.
+- [283. Move Zeroes](#p0283): lọc tại chỗ nhưng phải giữ các số 0 ở cuối mảng.
 - [83. Remove Duplicates from Sorted List](06-danh-sach-lien-ket.md#p0083): xóa trùng trên danh sách liên kết đã sắp xếp.
 
 ### Bài liên quan (cùng tag)
@@ -542,7 +544,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [26. Remove Duplicates from Sorted Array](#p0026): điều kiện giữ là "khác phần tử cuối đã giữ".
-- [283. Move Zeroes](https://leetcode.com/problems/move-zeroes/): lọc bỏ số 0 rồi điền 0 vào phần còn lại, phải giữ thứ tự.
+- [283. Move Zeroes](#p0283): lọc bỏ số 0 rồi điền 0 vào phần còn lại, phải giữ thứ tự.
 - [203. Remove Linked List Elements](06-danh-sach-lien-ket.md#p0203): cùng ý lọc theo giá trị, nhưng trên danh sách liên kết.
 
 ### Bài liên quan (cùng tag)
@@ -714,7 +716,7 @@ Cập nhật cực đại **trước** khi cộng: nếu cột hiện tại là 
 - [11. Container With Most Water](#p0011): chỉ hai thành, cùng ý dời phía thấp hơn.
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): hình chữ nhật lớn nhất trong biểu đồ cột, dùng ngăn xếp đơn điệu.
 - [407. Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/): phiên bản 2D, thay hai con trỏ bằng hàng đợi ưu tiên từ biên vào trong.
-- [238. Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/): cùng kỹ thuật kết hợp thông tin tiền tố và hậu tố.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): cùng kỹ thuật kết hợp thông tin tiền tố và hậu tố.
 
 ### Bài liên quan (cùng tag)
 
@@ -1053,7 +1055,7 @@ Ví dụ với `"No 'x' in Nixon"`: con trỏ trái gặp `N`, phải gặp `n` 
 ### Bài nâng cao gợi ý
 
 - [680. Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/): được xóa tối đa một ký tự; khi lệch thì thử bỏ bên trái hoặc bên phải.
-- [234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/): cùng ý tưởng so hai đầu nhưng trên danh sách liên kết, cần đảo nửa sau.
+- [234. Palindrome Linked List](06-danh-sach-lien-ket.md#p0234): cùng ý tưởng so hai đầu nhưng trên danh sách liên kết, cần đảo nửa sau.
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005): tìm xâu con palindrome dài nhất bằng cách mở rộng từ tâm.
 
 ### Bài liên quan (cùng tag)
@@ -1313,12 +1315,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [287. Find the Duplicate Number](#p0287) (Array, Binary Search, Two Pointers)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Two Pointers)
-- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
 
 ---
 
@@ -1399,3 +1401,162 @@ Khi `k mod n = 0`, lần đảo thứ hai rỗng và lần thứ ba đảo lại
 - [18. 4Sum](#p0018) (Array, Two Pointers)
 - [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
 - [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p0283"></a>283. Move Zeroes
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/move-zeroes/) · [Lời giải 4 ngôn ngữ](../../easy/0283-move-zeroes/)
+
+### Bài toán hỏi gì
+
+Sắp xếp lại mảng **ngay tại chỗ** sao cho mọi số 0 dồn về cuối, còn các số khác 0 giữ nguyên thứ tự tương đối ban đầu.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** tạo mảng mới, chép các số khác 0 trước rồi điền 0 vào phần còn lại. Đúng nhưng tốn O(n) bộ nhớ, trái với yêu cầu làm tại chỗ.
+- **Ngây thơ 2:** mỗi khi gặp số 0 thì "dịch" cả đoạn phía sau lên một ô. Tại chỗ nhưng có thể O(n²).
+- **Đặt câu hỏi đúng:** *"Số khác 0 tiếp theo nên nằm ở ô nào?"* Câu trả lời luôn là ô ngay sau số khác 0 cuối cùng đã đặt. Vậy chỉ cần một con trỏ `write` nhớ vị trí đó, và một con trỏ `read` quét mảng.
+- Đây là mẫu **hai con trỏ cùng chiều (nhanh/chậm)**, giống hệt [27. Remove Element](#p0027) và [26. Remove Duplicates from Sorted Array](#p0026): `read` đi trước tìm phần tử "cần giữ", `write` đi sau đánh dấu biên của vùng đã xử lý.
+- **Đổi chỗ thay vì chép:** nếu chỉ chép `nums[write] = nums[read]` thì cuối cùng phải thêm một vòng điền 0. Đổi chỗ (`swap`) đẩy số 0 ra sau một cách tự nhiên, nên một lượt là xong. Tính ổn định được giữ vì các số khác 0 được đặt vào theo đúng thứ tự `read` gặp chúng.
+
+### Kiến thức cần có trước
+
+- Mảng, chỉ số và thao tác đổi chỗ hai phần tử.
+- Hai con trỏ cùng chiều: [26. Remove Duplicates from Sorted Array](#p0026), [27. Remove Element](#p0027).
+
+### Ý tưởng và sơ đồ
+
+Bất biến trong suốt vòng lặp: `nums[0..write)` là các số khác 0 đã gặp (đúng thứ tự), `nums[write..read)` toàn là 0.
+
+Theo dõi với `nums = [0, 1, 0, 3, 12]`:
+
+```mermaid
+flowchart TD
+    S["[0, 1, 0, 3, 12]<br/>write = 0"] --> A["read = 0: gặp 0, bỏ qua"]
+    A --> B["read = 1: gặp 1, đổi chỗ với ô 0<br/>[1, 0, 0, 3, 12], write = 1"]
+    B --> C["read = 2: gặp 0, bỏ qua"]
+    C --> D["read = 3: gặp 3, đổi chỗ với ô 1<br/>[1, 3, 0, 0, 12], write = 2"]
+    D --> E["read = 4: gặp 12, đổi chỗ với ô 2<br/>[1, 3, 12, 0, 0], write = 3"]
+    E --> R(["Kết quả [1, 3, 12, 0, 0]"])
+```
+
+### Các bước giải
+
+1. Đặt `write = 0`.
+2. Duyệt `read` từ trái sang phải; nếu `nums[read] != 0` thì đổi chỗ `nums[read]` với `nums[write]` và tăng `write`.
+3. Hết vòng lặp, mảng đã đúng yêu cầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử được xét một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"lọc tại chỗ" bằng hai con trỏ cùng chiều**: con trỏ đọc tìm phần tử cần giữ, con trỏ ghi đặt nó vào chỗ. Mẫu này dùng cho xóa phần tử, xóa trùng lặp, phân loại ổn định.
+- Phát biểu **bất biến** của từng vùng mảng giúp bạn tự tin rằng thuật toán đúng.
+- Khi `read == write`, phép đổi chỗ là đổi với chính nó: vô hại. Có thể thêm điều kiện để bỏ qua nếu muốn giảm số lần ghi.
+- Muốn giữ thứ tự thì đừng dùng hai con trỏ từ hai đầu (cách đó nhanh nhưng làm xáo trộn thứ tự).
+
+### Bài nâng cao gợi ý
+
+- [27. Remove Element](#p0027): xóa mọi phần tử bằng `val` tại chỗ, cùng khuôn đọc/ghi.
+- [26. Remove Duplicates from Sorted Array](#p0026): xóa phần tử trùng trong mảng đã sắp xếp, con trỏ ghi so sánh với phần tử vừa ghi.
+- [75. Sort Colors](#p0075): phân ba nhóm 0/1/2 bằng ba con trỏ (cờ Hà Lan).
+- [905. Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity/): dồn số chẵn lên trước, không cần giữ thứ tự nên có thể dùng hai con trỏ hai đầu.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p0287"></a>287. Find the Duplicate Number
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Bit Manipulation, Pigeonhole Principle, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-duplicate-number/) · [Lời giải 4 ngôn ngữ](../../medium/0287-find-the-duplicate-number/)
+
+### Bài toán hỏi gì
+
+Mảng dài n + 1 chứa các giá trị từ 1 đến n, nên chắc chắn có ít nhất một giá trị lặp lại (có thể lặp nhiều lần). Tìm giá trị đó mà **không sửa mảng** và chỉ dùng **bộ nhớ phụ O(1)**.
+
+### Cách nghĩ
+
+- **Các cách dễ đều phạm luật:** dùng tập băm (O(n) bộ nhớ), sắp xếp rồi so sánh hai phần tử kề nhau (sửa mảng), hay đánh dấu âm tại chỉ số `nums[i]` (cũng sửa mảng). Hai vòng lặp lồng nhau thì O(n²).
+- **Nguyên lý chuồng bồ câu** cho biết có trùng lặp, nhưng không cho biết ở đâu. Ta cần một cấu trúc ẩn trong dữ liệu.
+- **Câu hỏi mở khóa:** *"Nếu coi mỗi giá trị là một con trỏ thì sao?"* Xem `i → nums[i]` là cạnh từ nút `i` sang nút `nums[i]`. Mỗi nút có đúng một cạnh đi ra, nên đi từ nút 0 ta được một **danh sách liên kết ngầm**.
+  - Không giá trị nào bằng 0, nên ta không bao giờ quay lại nút 0.
+  - Chỉ có n + 1 nút, nên đường đi phải rơi vào **chu trình**.
+  - Giá trị lặp `d` nghĩa là có hai chỉ số khác nhau cùng trỏ vào nút `d`: nút `d` có hai cạnh đi vào, một từ "đuôi" bên ngoài và một từ trong chu trình. Đó chính là **điểm vào chu trình**.
+- Bài toán biến thành [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): tìm điểm bắt đầu chu trình trong danh sách liên kết, và thuật toán **Floyd (rùa và thỏ)** làm điều đó với O(1) bộ nhớ, chỉ đọc mảng.
+- **Phương án dự phòng:** tìm nhị phân trên **miền giá trị**: với `mid`, đếm số phần tử `<= mid`; nếu số đếm vượt `mid` thì giá trị trùng nằm ở nửa dưới. O(n log n), cũng không sửa mảng. Đây là ý tưởng "tìm nhị phân trên đáp án" rất đáng nhớ.
+
+### Kiến thức cần có trước
+
+- Phát hiện chu trình bằng con trỏ nhanh/chậm: [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141), [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142).
+- Nguyên lý chuồng bồ câu.
+- (Cho phương án dự phòng) tìm nhị phân trên miền giá trị.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 3, 4, 2, 2]`, đồ thị ngầm `i → nums[i]` là:
+
+```mermaid
+flowchart LR
+    N0["0"] --> N1["1"] --> N3["3"] --> N2["2"] --> N4["4"] --> N2
+```
+
+Nút 2 có hai cạnh vào (từ 3 và từ 4), đó là điểm vào chu trình `2 → 4 → 2`, và cũng là giá trị lặp.
+
+Hai pha của Floyd:
+
+```mermaid
+flowchart TD
+    A["Pha 1: slow đi 1 bước, fast đi 2 bước<br/>bắt đầu từ nums[0]"] --> B{"slow == fast?"}
+    B -- "Chưa" --> A
+    B -- "Rồi: gặp nhau trong chu trình" --> C["Pha 2: đưa slow về nums[0]<br/>cả hai cùng đi 1 bước"]
+    C --> D{"slow == fast?"}
+    D -- "Chưa" --> C
+    D -- "Rồi" --> R(["Điểm gặp = điểm vào chu trình<br/>= giá trị lặp"])
+```
+
+Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát tới điểm vào chu trình, `b` là khoảng cách từ điểm vào tới chỗ gặp, `c` là độ dài chu trình. Thỏ đi gấp đôi rùa nên `2(a + b) = a + b + k·c`, suy ra `a = k·c - b`. Tức là đi `a` bước từ chỗ gặp cũng dừng đúng ở điểm vào chu trình.
+
+### Các bước giải
+
+1. `slow = fast = nums[0]`; lặp `slow = nums[slow]`, `fast = nums[nums[fast]]` cho đến khi bằng nhau.
+2. Gán `slow = nums[0]`; lặp `slow = nums[slow]`, `fast = nums[fast]` cho đến khi bằng nhau.
+3. Trả về `slow`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi pha đi tuyến tính số bước.
+- **Bộ nhớ:** O(1), chỉ hai biến.
+
+### Sau bài này bạn nên biết
+
+- Mảng có giá trị nằm trong miền chỉ số có thể đọc như **hàm `f(i) = nums[i]`**, tức một danh sách liên kết hoặc đồ thị ngầm.
+- Floyd không chỉ dành cho danh sách liên kết thật: bất kỳ dãy lặp `x → f(x)` nào trên tập hữu hạn đều có chu trình (xem [202. Happy Number](05-toan-va-bit.md#p0202)).
+- Pha 2 phải xuất phát từ **cùng điểm khởi đầu** đã dùng ở pha 1 (ở đây là `nums[0]`, tương đương bắt đầu từ nút 0 rồi đi một bước).
+- "Tìm nhị phân trên đáp án" là phương án khi không thấy cấu trúc đồ thị: đếm số phần tử `<= mid` để quyết định nửa nào.
+
+### Bài nâng cao gợi ý
+
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): bản gốc tìm điểm vào chu trình trên danh sách liên kết thật.
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): dùng chính mảng làm bảng băm theo chỉ số (nhưng được phép sửa mảng).
+- [442. Find All Duplicates in an Array](https://leetcode.com/problems/find-all-duplicates-in-an-array/): tìm mọi giá trị lặp bằng kỹ thuật đánh dấu âm tại chỗ.
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268): bài "anh em" tìm giá trị thiếu, giải bằng tổng hoặc XOR.
+
+### Bài liên quan (cùng tag)
+
+- [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)

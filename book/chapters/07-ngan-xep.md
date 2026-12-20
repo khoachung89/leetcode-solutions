@@ -43,6 +43,8 @@ flowchart TD
 | 84 | [Largest Rectangle in Histogram](#p0084) | Khó | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
 | 85 | [Maximal Rectangle](#p0085) | Khó | Row-by-row column heights, then largest rectangle in a histogram per row |
 | 150 | [Evaluate Reverse Polish Notation](#p0150) | Trung bình | Operand stack: pop two on each operator |
+| 224 | [Basic Calculator](#p0224) | Khó | Running sum with a stack saving (result, sign) at each parenthesis |
+| 227 | [Basic Calculator II](#p0227) | Trung bình | One pass keeping the pending term instead of a stack |
 
 ---
 
@@ -128,9 +130,9 @@ flowchart TD
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
 - [71. Simplify Path](#p0071) (Stack, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
-- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+- [224. Basic Calculator](#p0224) (Stack, String)
+- [227. Basic Calculator II](#p0227) (Stack, String)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, String)
 
 ---
 
@@ -215,10 +217,10 @@ Chú ý bước `i=4`: đoạn `()()` được đo trọn vẹn vì rào chắn 
 
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Dynamic Programming, Stack)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, String)
 
 ---
 
@@ -299,10 +301,10 @@ Kết quả là `"/"` nối với các phần tử ngăn xếp bằng `"/"`; ng�
 
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [224. Basic Calculator](#p0224) (Stack, String)
+- [227. Basic Calculator II](#p0227) (Stack, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
-- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
-- [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008) (String)
 
 ---
 
@@ -388,9 +390,9 @@ Với các cột cao bằng nhau, lấy ra khi `>=` vẫn đúng: cột bị l�
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Range Minimum/Maximum Query)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
 
 ---
 
@@ -464,7 +466,7 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 ### Bài nâng cao gợi ý
 
 - [84. Largest Rectangle in Histogram](#p0084): bài con cốt lõi, nên làm trước.
-- [221. Maximal Square](https://leetcode.com/problems/maximal-square/): chỉ tìm hình vuông, có lời giải quy hoạch động O(R · C) gọn hơn.
+- [221. Maximal Square](10-quy-hoach-dong.md#p0221): chỉ tìm hình vuông, có lời giải quy hoạch động O(R · C) gọn hơn.
 - [1504. Count Submatrices With All Ones](https://leetcode.com/problems/count-submatrices-with-all-ones/): đếm (thay vì tìm lớn nhất) các hình chữ nhật toàn 1, cũng dùng chiều cao theo cột và ngăn xếp đơn điệu.
 - [363. Max Sum of Rectangle No Larger Than K](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/): cùng kỹ thuật cố định biên để giảm chiều, kết hợp tìm kiếm có thứ tự.
 
@@ -475,7 +477,7 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 - [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [174. Dungeon Game](10-quy-hoach-dong.md#p0174) (Array, Dynamic Programming, Matrix)
-- [32. Longest Valid Parentheses](#p0032) (Dynamic Programming, Stack)
+- [221. Maximal Square](10-quy-hoach-dong.md#p0221) (Array, Dynamic Programming, Matrix)
 
 ---
 
@@ -549,8 +551,8 @@ Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đú
 
 ### Bài nâng cao gợi ý
 
-- [224. Basic Calculator](https://leetcode.com/problems/basic-calculator/): biểu thức trung tố với ngoặc và dấu cộng trừ; ngăn xếp lưu dấu và kết quả tạm.
-- [227. Basic Calculator II](https://leetcode.com/problems/basic-calculator-ii/): trung tố không ngoặc nhưng có độ ưu tiên `* /` cao hơn `+ -`.
+- [224. Basic Calculator](#p0224): biểu thức trung tố với ngoặc và dấu cộng trừ; ngăn xếp lưu dấu và kết quả tạm.
+- [227. Basic Calculator II](#p0227): trung tố không ngoặc nhưng có độ ưu tiên `* /` cao hơn `+ -`.
 - [20. Valid Parentheses](#p0020): bài ngăn xếp nền tảng về khớp ngoặc.
 - [145. Binary Tree Postorder Traversal](13-cay-nhi-phan.md#p0145): hậu thứ tự trên cây, góc nhìn cây của ký pháp hậu tố.
 
@@ -562,3 +564,180 @@ Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đú
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Stack)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)
+
+---
+
+## <a id="p0224"></a>224. Basic Calculator
+
+**Độ khó:** Khó · **Tag:** Math, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator/) · [Lời giải 4 ngôn ngữ](../../hard/0224-basic-calculator/)
+
+### Bài toán hỏi gì
+
+Tính giá trị của một chuỗi biểu thức hợp lệ gồm số nguyên không âm, dấu `+`, `-`, ngoặc tròn và khoảng trắng. Dấu `-` có thể đứng một mình như dấu âm. Không được dùng hàm `eval` có sẵn.
+
+### Cách nghĩ
+
+- **Hướng tổng quát:** chuyển sang ký pháp Ba Lan ngược (thuật toán shunting-yard) rồi tính, hoặc viết bộ phân tích đệ quy. Cả hai đều đúng, nhưng nặng nề so với một bài chỉ có `+` và `-`.
+- **Quan sát 1:** khi chỉ có cộng và trừ, biểu thức là một **tổng có dấu**: mỗi số được cộng với dấu đứng ngay trước nó. Ta chỉ cần một biến `result` và một biến `sign`.
+- **Quan sát 2:** ngoặc chỉ tạo ra một **tổng con**, rồi tổng con đó được nhân với dấu đứng trước `(`. Ví dụ `5 - (2 - 3)` = `5 + (-1)·(2 - 3)`.
+- **Câu hỏi then chốt:** khi gặp `(`, ta phải "tạm gác" những gì? Câu trả lời: giá trị đã tính được ở tầng ngoài và dấu trước ngoặc. Gác lại rồi lấy ra theo thứ tự ngược là đúng hình dạng của **ngăn xếp**.
+- Dấu âm đơn (`-(2+3)` hay `1-( -2)`) không cần xử lý riêng: nó giống như một phép trừ đứng sau số 0 ngầm định.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bài kiểm tra ngoặc: [20. Valid Parentheses](#p0020).
+- Đọc số nhiều chữ số từ chuỗi: `num = num * 10 + chữ số`, như trong [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008).
+- Tính biểu thức hậu tố bằng ngăn xếp: [150. Evaluate Reverse Polish Notation](#p0150).
+
+### Ý tưởng và sơ đồ
+
+Máy trạng thái theo từng ký tự:
+
+```mermaid
+flowchart TD
+    C{"Ký tự hiện tại?"}
+    C -- "chữ số" --> D["num = num·10 + d"]
+    C -- "+ hoặc -" --> P["result += sign·num<br/>num = 0, sign = ±1"]
+    C -- "(" --> O["push result, push sign<br/>result = 0, sign = 1"]
+    C -- ")" --> Q["result += sign·num, num = 0<br/>result = result·pop() + pop()"]
+    C -- "khoảng trắng" --> SK["bỏ qua"]
+```
+
+Lần theo `10 - (2 - (3 - 4))`:
+
+```mermaid
+sequenceDiagram
+    participant E as Biểu thức
+    participant R as result, sign
+    participant S as Ngăn xếp
+    E->>R: đọc 10, gặp '-': result = 10, sign = -1
+    E->>S: '(' : push 10, push -1
+    E->>R: đọc 2, gặp '-': result = 2, sign = -1
+    E->>S: '(' : push 2, push -1
+    E->>R: 3 - 4: result = -1
+    S->>R: ')' : result = -1·(-1) + 2 = 3
+    S->>R: ')' : result = 3·(-1) + 10 = 7
+```
+
+### Các bước giải
+
+1. `result = 0`, `sign = 1`, `num = 0`, ngăn xếp rỗng.
+2. Duyệt từng ký tự:
+   - chữ số: cập nhật `num`;
+   - `+`/`-`: cộng `sign * num` vào `result`, đặt lại `num`, đổi `sign`;
+   - `(`: đẩy `result` rồi `sign`, bắt đầu tầng mới với `result = 0`, `sign = 1`;
+   - `)`: chốt số đang đọc, rồi `result = result * pop() + pop()`;
+   - khoảng trắng: bỏ qua.
+3. Trả về `result + sign * num`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự xử lý một lần.
+- **Bộ nhớ:** O(n) trong trường hợp ngoặc lồng nhau rất sâu.
+
+### Sau bài này bạn nên biết
+
+- Ngăn xếp dùng để **lưu ngữ cảnh** khi đi vào một tầng lồng nhau, rồi khôi phục khi đi ra. Mẫu này lặp lại ở rất nhiều bài phân tích chuỗi.
+- Thứ tự đẩy và lấy ra phải khớp: đẩy `result` trước `sign` thì lấy `sign` ra trước.
+- Đừng quên "chốt" số cuối cùng sau vòng lặp (`result + sign * num`); đây là lỗi off-by-one kinh điển của bài đọc số.
+- Cách viết đệ quy (gặp `(` thì gọi hàm tính tầng trong) tương đương, vì ngăn xếp gọi hàm thay cho ngăn xếp tường minh.
+
+### Bài nâng cao gợi ý
+
+- [227. Basic Calculator II](#p0227): thêm `*` và `/` với độ ưu tiên, bỏ ngoặc.
+- [772. Basic Calculator III](https://leetcode.com/problems/basic-calculator-iii/): kết hợp cả ngoặc lẫn bốn phép tính.
+- [394. Decode String](https://leetcode.com/problems/decode-string/): cùng mẫu "đẩy ngữ cảnh khi gặp ngoặc mở".
+- [282. Expression Add Operators](09-quay-lui.md#p0282): sinh biểu thức và theo dõi "số hạng cuối" để xử lý phép nhân.
+
+### Bài liên quan (cùng tag)
+
+- [227. Basic Calculator II](#p0227) (Math, Stack, String)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Math, Recursion, String)
+- [273. Integer to English Words](04-xu-ly-chuoi.md#p0273) (Math, Recursion, String)
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math, Recursion)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+
+---
+
+## <a id="p0227"></a>227. Basic Calculator II
+
+**Độ khó:** Trung bình · **Tag:** Math, String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0227-basic-calculator-ii/)
+
+### Bài toán hỏi gì
+
+Tính giá trị một chuỗi biểu thức hợp lệ gồm số nguyên không âm, bốn phép `+ - * /` và khoảng trắng, không có ngoặc. Phép chia chỉ giữ phần nguyên, làm tròn về phía 0.
+
+### Cách nghĩ
+
+- **Khó khăn:** `*` và `/` ưu tiên hơn `+` và `-`, nên không thể tính trái sang phải một cách ngây thơ: `3 + 2 * 2` phải ra 7 chứ không phải 10.
+- **Quan sát 1:** biểu thức là **tổng của các số hạng**, mỗi số hạng là một chuỗi nhân/chia liên tiếp. Ví dụ `1 - 2*3 + 4/2` = `(1) + (-2·3) + (4/2)`.
+- **Cách kinh điển:** đẩy các số có dấu vào ngăn xếp; gặp `*` hoặc `/` thì lấy đỉnh ra, tính với số mới rồi đẩy lại; cuối cùng cộng tất cả.
+- **Câu hỏi then chốt:** ta có thực sự cần cả ngăn xếp? Chỉ **đỉnh** ngăn xếp bao giờ bị động tới; mọi phần tử bên dưới chỉ chờ để được cộng. Vậy thay bằng hai biến: `total` (tổng các số hạng đã xong) và `last` (số hạng đang dựng).
+- **Thời điểm xử lý:** một số chỉ được "chốt" khi ta gặp **toán tử phía sau** nó (hoặc hết chuỗi), và áp dụng **toán tử phía trước** nó (biến `op`). Đây là mẹo giúp tránh phải nhìn trước.
+
+### Kiến thức cần có trước
+
+- Bài chỉ có cộng trừ và ngoặc: [224. Basic Calculator](#p0224).
+- Đọc số nhiều chữ số từ chuỗi, như [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008).
+- Chia nguyên làm tròn về 0 khác chia làm tròn xuống với số âm (Python `//` làm tròn xuống!).
+
+### Ý tưởng và sơ đồ
+
+Mỗi khi chốt một số `num` với toán tử trước nó là `op`:
+
+```mermaid
+flowchart TD
+    Q{"op là gì?"}
+    Q -- "+" --> A["total += last<br/>last = num"]
+    Q -- "-" --> B["total += last<br/>last = -num"]
+    Q -- "*" --> C["last = last · num"]
+    Q -- "/" --> D["last = last / num<br/>(làm tròn về 0)"]
+```
+
+Lần theo `14-3/2`:
+
+```mermaid
+flowchart LR
+    S["total 0, last 0, op +"] --> A["chốt 14 với +<br/>total 0, last 14"]
+    A --> B["chốt 3 với -<br/>total 14, last -3"]
+    B --> C["chốt 2 với /<br/>last = trunc(-3/2) = -1"]
+    C --> R(["total + last = 13"])
+```
+
+Ví dụ này cho thấy vì sao phải làm tròn về 0: `-3 // 2` trong Python ra `-2`, dẫn tới kết quả sai 12.
+
+### Các bước giải
+
+1. `total = 0`, `last = 0`, `num = 0`, `op = '+'`.
+2. Duyệt từng ký tự: nếu là chữ số thì cập nhật `num`.
+3. Nếu là toán tử, hoặc là ký tự cuối chuỗi: áp dụng `op` cho `num` theo sơ đồ trên, rồi `op = ký tự hiện tại`, `num = 0`.
+4. Trả về `total + last`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ vài biến thay cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Độ ưu tiên toán tử = cấu trúc hai tầng "tổng của các tích". Nhận ra cấu trúc này là đủ, không cần thuật toán tổng quát.
+- Mẹo "xử lý số khi gặp toán tử **sau** nó, dùng toán tử **trước** nó" và nhớ chốt ở ký tự cuối cùng.
+- Khi ngăn xếp chỉ bị đụng ở đỉnh và cuối cùng chỉ để cộng dồn, thường có thể rút gọn thành biến.
+- Mỗi ngôn ngữ chia số âm khác nhau: C# và JS (`Math.trunc`) làm tròn về 0, Python `//` làm tròn xuống.
+
+### Bài nâng cao gợi ý
+
+- [224. Basic Calculator](#p0224): thêm ngoặc và dấu âm đơn, cần ngăn xếp lưu ngữ cảnh.
+- [772. Basic Calculator III](https://leetcode.com/problems/basic-calculator-iii/): vừa có ngoặc vừa có bốn phép tính; ghép hai kỹ thuật.
+- [150. Evaluate Reverse Polish Notation](#p0150): tính biểu thức ký pháp Ba Lan ngược bằng ngăn xếp.
+- [282. Expression Add Operators](09-quay-lui.md#p0282): cũng giữ "số hạng cuối" để có thể hoàn tác khi gặp phép nhân.
+
+### Bài liên quan (cùng tag)
+
+- [224. Basic Calculator](#p0224) (Math, Stack, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)

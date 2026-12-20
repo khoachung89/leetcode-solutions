@@ -73,6 +73,11 @@ flowchart TD
 | 188 | [Best Time to Buy and Sell Stock IV](#p0188) | Khó | State-machine DP with k buy/sell pairs |
 | 198 | [House Robber](#p0198) | Trung bình | Bottom-up DP keeping only the last two best totals |
 | 213 | [House Robber II](#p0213) | Trung bình | Linear house-robber DP run twice, excluding the first or the last house |
+| 221 | [Maximal Square](#p0221) | Trung bình | Bottom-up DP on the square ending at each cell, one rolling row |
+| 241 | [Different Ways to Add Parentheses](#p0241) | Trung bình | Divide at each operator as the last one applied, memoised on token ranges |
+| 264 | [Ugly Number II](#p0264) | Trung bình | DP with three pointers merging the x2, x3, x5 sequences |
+| 279 | [Perfect Squares](#p0279) | Trung bình | Bottom-up DP (complete knapsack over square numbers) |
+| 300 | [Longest Increasing Subsequence](#p0300) | Trung bình | Patience sorting: smallest tails plus binary search |
 
 ---
 
@@ -157,11 +162,11 @@ Hàng `i = m` (phần còn lại của `s` rỗng) rất quan trọng: mẫu nh�
 ### Bài liên quan (cùng tag)
 
 - [44. Wildcard Matching](#p0044) (Dynamic Programming, Recursion, String)
+- [241. Different Ways to Add Parentheses](#p0241) (Dynamic Programming, Recursion, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 - [72. Edit Distance](#p0072) (Dynamic Programming, String)
-- [87. Scramble String](#p0087) (Dynamic Programming, String)
 
 ---
 
@@ -241,11 +246,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [10. Regular Expression Matching](#p0010) (Dynamic Programming, Recursion, String)
+- [241. Different Ways to Add Parentheses](#p0241) (Dynamic Programming, Recursion, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Dynamic Programming, Greedy)
-- [55. Jump Game](11-tham-lam.md#p0055) (Dynamic Programming, Greedy)
 
 ---
 
@@ -420,10 +425,10 @@ flowchart TD
 
 - [70. Climbing Stairs](#p0070) (Dynamic Programming, Math)
 - [96. Unique Binary Search Trees](#p0096) (Dynamic Programming, Math)
-- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming)
-- [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
-- [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
+- [233. Number of Digit One](05-toan-va-bit.md#p0233) (Dynamic Programming, Math)
+- [241. Different Ways to Add Parentheses](#p0241) (Dynamic Programming, Math)
+- [264. Ugly Number II](#p0264) (Dynamic Programming, Math)
+- [279. Perfect Squares](#p0279) (Dynamic Programming, Math)
 
 ---
 
@@ -511,9 +516,9 @@ Nếu ô xuất phát là vật cản, bước đầu tiên đã đặt `ways[0]
 - [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming, Matrix)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
 - [174. Dungeon Game](#p0174) (Array, Dynamic Programming, Matrix)
+- [221. Maximal Square](#p0221) (Array, Dynamic Programming, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
 
 ---
 
@@ -606,9 +611,9 @@ flowchart TD
 - [63. Unique Paths II](#p0063) (Array, Dynamic Programming, Matrix)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
 - [174. Dungeon Game](#p0174) (Array, Dynamic Programming, Matrix)
+- [221. Maximal Square](#p0221) (Array, Dynamic Programming, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
 
 ---
 
@@ -686,12 +691,12 @@ Quy ước `ways(0) = 1` (chuỗi rỗng là một cách "đứng yên ở chân
 
 ### Bài liên quan (cùng tag)
 
+- [241. Different Ways to Add Parentheses](#p0241) (Dynamic Programming, Math, Memoization)
 - [62. Unique Paths](#p0062) (Dynamic Programming, Math)
 - [96. Unique Binary Search Trees](#p0096) (Dynamic Programming, Math)
 - [139. Word Break](#p0139) (Dynamic Programming, Memoization)
 - [140. Word Break II](#p0140) (Dynamic Programming, Memoization)
-- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming)
+- [233. Number of Digit One](05-toan-va-bit.md#p0233) (Dynamic Programming, Math)
 
 ---
 
@@ -1037,7 +1042,7 @@ flowchart LR
 - [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095): cùng ý chọn gốc nhưng phải dựng ra mọi cây.
 - [22. Generate Parentheses](09-quay-lui.md#p0022): sinh mọi dãy ngoặc hợp lệ; số dãy cũng là số Catalan.
 - [894. All Possible Full Binary Trees](https://leetcode.com/problems/all-possible-full-binary-trees/): chọn kích thước cây trái/phải, ghép mọi tổ hợp.
-- [241. Different Ways to Add Parentheses](https://leetcode.com/problems/different-ways-to-add-parentheses/): chọn phép toán "gốc" rồi ghép kết quả hai bên, cùng khung chia đôi.
+- [241. Different Ways to Add Parentheses](#p0241): chọn phép toán "gốc" rồi ghép kết quả hai bên, cùng khung chia đôi.
 
 ### Bài liên quan (cùng tag)
 
@@ -1794,7 +1799,7 @@ Nút `ok[7]` được hai đường cùng đi tới: quay lui thường sẽ xé
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
 - [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Hash Table, String, Trie)
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, String, Trie)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [241. Different Ways to Add Parentheses](#p0241) (Dynamic Programming, Memoization, String)
 
 ---
 
@@ -1968,7 +1973,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [53. Maximum Subarray](#p0053): phiên bản tổng, nền tảng của Kadane.
-- [238. Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/): luyện tích tiền tố và hậu tố.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): luyện tích tiền tố và hậu tố.
 - [1567. Maximum Length of Subarray With Positive Product](https://leetcode.com/problems/maximum-length-of-subarray-with-positive-product/): cùng lập luận về dấu, nhưng theo dõi độ dài thay vì giá trị.
 - [628. Maximum Product of Three Numbers](https://leetcode.com/problems/maximum-product-of-three-numbers/): lại phải nhớ cả số lớn nhất và nhỏ nhất vì âm nhân âm ra dương.
 
@@ -2070,9 +2075,9 @@ Vì mỗi hàng chỉ cần hàng ngay bên dưới, ta giữ một mảng `need
 - [63. Unique Paths II](#p0063) (Array, Dynamic Programming, Matrix)
 - [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming, Matrix)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
+- [221. Maximal Square](#p0221) (Array, Dynamic Programming, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
 
 ---
 
@@ -2329,3 +2334,456 @@ Trường hợp còn lại `[7, 9, 3, 1]` cho 10, nên đáp án là 11.
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
 - [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
 - [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0221"></a>221. Maximal Square
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximal-square/) · [Lời giải 4 ngôn ngữ](../../medium/0221-maximal-square/)
+
+### Bài toán hỏi gì
+
+Cho một lưới gồm các ký tự `'0'` và `'1'`, tìm diện tích của hình vuông lớn nhất mà mọi ô bên trong đều là `'1'`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô làm góc trên trái, thử mở rộng cạnh 1, 2, 3, … và kiểm tra toàn bộ hình vuông. Mỗi lần kiểm tra tốn O(k²), tổng cộng có thể lên O((m·n)²). Quá chậm.
+- **Đổi góc nhìn:** thay vì hỏi "hình vuông bắt đầu ở đâu", hãy hỏi *"hình vuông lớn nhất **kết thúc** (góc dưới phải) tại ô `(i, j)` có cạnh bao nhiêu?"*. Đặt câu hỏi theo điểm kết thúc là thói quen quan trọng nhất của quy hoạch động trên lưới: nó cho phép dùng lại câu trả lời của các ô đã tính.
+- **Quan sát then chốt:** một hình vuông cạnh `k` kết thúc tại `(i, j)` chứa ba hình vuông cạnh `k - 1` kết thúc tại ô **trên**, ô **trái** và ô **chéo trên trái**. Ngược lại, nếu cả ba ô đó đều có hình vuông cạnh ít nhất `k - 1` thì ghép lại với ô `(i, j)` ta được hình vuông cạnh `k`. Vì vậy:
+  `dp[i][j] = min(trên, trái, chéo) + 1` nếu ô là `'1'`, ngược lại bằng 0.
+- Chữ `min` ở đây là "nút cổ chai": hình vuông chỉ to được bằng phía yếu nhất trong ba hướng.
+- Mỗi hàng chỉ cần hàng ngay trên, nên có thể thu bảng về **một mảng** độ dài `cols + 1`, cộng thêm một biến giữ giá trị "chéo" trước khi bị ghi đè.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên lưới 2 chiều, ví dụ [62. Unique Paths](#p0062) và [64. Minimum Path Sum](#p0064).
+- Kỹ thuật "cuộn mảng" (rolling array) để giảm bộ nhớ từ O(m·n) xuống O(n).
+- Nhớ rằng đề trả về **diện tích**, tức bình phương cạnh.
+
+### Ý tưởng và sơ đồ
+
+Ô `(i, j)` phụ thuộc vào ba ô lân cận đã tính trước đó:
+
+```mermaid
+flowchart LR
+    D["dp chéo<br/>(i-1, j-1)"] --> C["dp[i][j] = min + 1"]
+    U["dp trên<br/>(i-1, j)"] --> C
+    L["dp trái<br/>(i, j-1)"] --> C
+```
+
+Ví dụ một lưới 3×3 toàn `'1'`, bảng `dp` lần lượt điền theo hàng:
+
+```mermaid
+flowchart TD
+    R0["Hàng 0: 1 1 1<br/>(biên, chỉ là 1)"] --> R1["Hàng 1: 1 2 2<br/>ô (1,1): min(1,1,1)+1 = 2"]
+    R1 --> R2["Hàng 2: 1 2 3<br/>ô (2,2): min(2,2,2)+1 = 3"]
+    R2 --> ANS(["Cạnh lớn nhất 3, diện tích 9"])
+```
+
+Khi cuộn về một mảng, lúc xử lý cột `j` thì `dp[j]` còn giữ giá trị hàng trên, `dp[j-1]` đã là giá trị hàng hiện tại (ô trái), còn ô chéo là giá trị cũ của `dp[j-1]` mà ta phải lưu vào biến `diag` trước khi ghi đè.
+
+```mermaid
+flowchart LR
+    A["Lưu above = dp[j]<br/>(giá trị hàng trên)"] --> B{"Ô hiện tại là '1'?"}
+    B -- "Có" --> C["dp[j] = min(dp[j], dp[j-1], diag) + 1<br/>cập nhật best"]
+    B -- "Không" --> Z["dp[j] = 0"]
+    C --> N["diag = above, sang cột kế"]
+    Z --> N
+```
+
+### Các bước giải
+
+1. Tạo mảng `dp` độ dài `cols + 1` toàn 0 (cột 0 là cột đệm), `best = 0`.
+2. Với mỗi hàng: đặt `diag = 0`; duyệt `j = 1..cols`:
+   - `above = dp[j]`;
+   - nếu ô là `'1'`: `dp[j] = min(dp[j], dp[j-1], diag) + 1`, cập nhật `best`; ngược lại `dp[j] = 0`;
+   - `diag = above`.
+3. Trả về `best * best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô tính đúng một lần với O(1) phép so sánh.
+- **Bộ nhớ:** O(n) cho một hàng `dp`.
+
+### Sau bài này bạn nên biết
+
+- Với bài "hình lớn nhất trong lưới", hãy định nghĩa trạng thái theo **điểm kết thúc** của hình.
+- Mẫu `min` của ba hướng là chữ ký của bài hình vuông; với hình chữ nhật thì không dùng được, phải chuyển sang tư duy histogram + ngăn xếp.
+- Khi cuộn mảng, luôn tự hỏi "giá trị nào bị ghi đè trước khi mình cần nó?". Ở đây chính là ô chéo.
+- Nhớ đổi ký tự: lưới là `'1'`/`'0'` dạng chuỗi, không phải số; so sánh nhầm kiểu là lỗi rất hay gặp.
+
+### Bài nâng cao gợi ý
+
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085): hình chữ nhật thay vì hình vuông; cần chiều cao cột theo hàng và ngăn xếp đơn điệu.
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): bài nền của [85. Maximal Rectangle](07-ngan-xep.md#p0085), hình chữ nhật lớn nhất trong histogram.
+- [1277. Count Square Submatrices with All Ones](https://leetcode.com/problems/count-square-submatrices-with-all-ones/): cùng bảng `dp`, nhưng cộng tất cả giá trị lại để đếm số hình vuông.
+
+### Bài liên quan (cùng tag)
+
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming, Matrix)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming, Matrix)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
+- [174. Dungeon Game](#p0174) (Array, Dynamic Programming, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+
+---
+
+## <a id="p0241"></a>241. Different Ways to Add Parentheses
+
+**Độ khó:** Trung bình · **Tag:** Math, String, Dynamic Programming, Recursion, Memoization, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/different-ways-to-add-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/0241-different-ways-to-add-parentheses/)
+
+### Bài toán hỏi gì
+
+Cho một biểu thức gồm các số nguyên không âm và các phép `+`, `-`, `*`. Hãy liệt kê kết quả của **mọi cách đặt ngoặc** đầy đủ cho biểu thức (mỗi cách một giá trị, giữ cả giá trị trùng, thứ tự tùy ý).
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi chuỗi có ngoặc rồi tính từng chuỗi. Việc sinh chuỗi rất rối và không cho thấy cấu trúc của bài.
+- **Câu hỏi then chốt:** trong một cách đặt ngoặc, phép toán nào được thực hiện **sau cùng**? Luôn có đúng một phép như vậy, và nó chia biểu thức thành **vế trái** và **vế phải**. Hai vế được đặt ngoặc **độc lập** với nhau.
+- Vậy nếu đã biết tập giá trị có thể của vế trái và vế phải, thì kết quả khi chọn phép thứ `k` làm phép cuối là mọi `a op b` với `a` thuộc vế trái, `b` thuộc vế phải. Duyệt mọi `k` là ra tất cả:
+
+  `giá_trị(lo..hi) = { a op_k b | lo <= k < hi, a ∈ giá_trị(lo..k), b ∈ giá_trị(k+1..hi) }`
+
+  Trường hợp cơ sở: một số đơn lẻ chỉ có đúng một giá trị.
+- Đây chính là cấu trúc **cây biểu thức**: phép cuối là gốc, hai vế là hai cây con. Mỗi cách đặt ngoặc ứng với một cây nhị phân, nên số cách là **số Catalan**, giống bài đếm cây BST [96. Unique Binary Search Trees](#p0096).
+- **Chia để trị + ghi nhớ:** cùng một đoạn con `(lo, hi)` được hỏi lại nhiều lần từ những cách chia khác nhau, nên lưu kết quả theo cặp chỉ số. Tách biểu thức thành mảng số và mảng phép toán trước giúp xử lý số nhiều chữ số gọn gàng và làm khóa ghi nhớ đơn giản.
+
+### Kiến thức cần có trước
+
+- Đệ quy chia để trị; ghi nhớ (memoization).
+- Cây biểu thức và thứ tự tính toán.
+- Số Catalan và bài sinh mọi cây: [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095), [96. Unique Binary Search Trees](#p0096).
+- Tách chuỗi thành token (số, toán tử).
+
+### Ý tưởng và sơ đồ
+
+Với `2*3-4*5`, token là `nums = [2, 3, 4, 5]`, `ops = [*, -, *]`. Chọn phép cuối ở từng vị trí:
+
+```mermaid
+flowchart TD
+    R["2*3-4*5"] --> K0["Phép cuối: * thứ nhất<br/>2 * (3-4*5)"]
+    R --> K1["Phép cuối: -<br/>(2*3) - (4*5)"]
+    R --> K2["Phép cuối: * thứ hai<br/>(2*3-4) * 5"]
+    K0 --> K0R["3-4*5 có giá trị {-17, -5}<br/>⇒ {-34, -10}"]
+    K1 --> K1R["{6} - {20}<br/>⇒ {-14}"]
+    K2 --> K2R["2*3-4 có giá trị {-2, 2}<br/>⇒ {-10, 10}"]
+    K0R --> ALL(["Tất cả: -34, -10, -14, -10, 10"])
+    K1R --> ALL
+    K2R --> ALL
+```
+
+Một đoạn con như `3-4*5` hay `2*3` được dùng ở nhiều nhánh; ghi nhớ giúp mỗi đoạn chỉ tính một lần. Luồng của hàm `solve(lo, hi)`:
+
+```mermaid
+flowchart TD
+    S["solve(lo, hi)"] --> B{"lo == hi?"}
+    B -- "Có" --> BASE(["Trả về [nums[lo]]"])
+    B -- "Không" --> M{"Đã có trong bộ nhớ?"}
+    M -- "Có" --> C(["Trả về kết quả đã lưu"])
+    M -- "Không" --> L["Với mỗi k từ lo tới hi-1:<br/>ghép solve(lo,k) và solve(k+1,hi)<br/>bằng ops[k]"]
+    L --> SV(["Lưu và trả về danh sách"])
+```
+
+### Các bước giải
+
+1. Tách biểu thức thành `nums` (các số) và `ops` (các phép toán).
+2. Định nghĩa `solve(lo, hi)` trả về danh sách mọi giá trị của đoạn `nums[lo..hi]`.
+3. Cơ sở: `lo == hi` thì trả về `[nums[lo]]`.
+4. Ngược lại, với mỗi `k` từ `lo` tới `hi - 1`, ghép từng `a` của `solve(lo, k)` với từng `b` của `solve(k + 1, hi)` bằng `ops[k]`.
+5. Lưu kết quả theo `(lo, hi)`; đáp án là `solve(0, m)` với `m` là số phép toán.
+
+### Độ phức tạp
+
+- **Thời gian:** tỉ lệ với kích thước đầu ra, cỡ số Catalan C(m) với `m` phép toán; ghi nhớ đảm bảo mỗi đoạn chỉ dựng một lần. Biểu thức đầu vào ngắn nên vẫn nhỏ.
+- **Bộ nhớ:** O(m²) danh sách được lưu, tổng kích thước bị chi phối bởi danh sách đáp án.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"chọn phần tử làm gốc / thao tác cuối"**: chia bài toán trên đoạn thành hai đoạn con độc lập. Đây là xương sống của quy hoạch động trên khoảng (interval DP).
+- Khi đề yêu cầu **liệt kê** (không phải đếm), độ phức tạp không thể nhỏ hơn kích thước đầu ra; ghi nhớ chỉ tránh tính lại.
+- Giá trị trùng nhau là **hợp lệ** (mỗi cách đặt ngoặc một giá trị), đừng khử trùng.
+- Tách token trước khi đệ quy giúp tránh lỗi với số nhiều chữ số và làm khóa ghi nhớ gọn.
+
+### Bài nâng cao gợi ý
+
+- [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095): sinh mọi BST, cùng cấu trúc "chọn gốc, ghép mọi cây con trái với mọi cây con phải".
+- [282. Expression Add Operators](09-quay-lui.md#p0282): ngược lại, chèn phép toán vào chuỗi số; phải xử lý độ ưu tiên của `*`.
+- [312. Burst Balloons](https://leetcode.com/problems/burst-balloons/): quy hoạch động trên khoảng với ý tưởng "phần tử xử lý sau cùng".
+- [1039. Minimum Score Triangulation of Polygon](https://leetcode.com/problems/minimum-score-triangulation-of-polygon/): interval DP chọn điểm chia, tìm giá trị tối ưu thay vì liệt kê.
+
+### Bài liên quan (cùng tag)
+
+- [10. Regular Expression Matching](#p0010) (Dynamic Programming, Recursion, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Dynamic Programming, String)
+- [44. Wildcard Matching](#p0044) (Dynamic Programming, Recursion, String)
+- [70. Climbing Stairs](#p0070) (Dynamic Programming, Math, Memoization)
+- [139. Word Break](#p0139) (Dynamic Programming, Memoization, String)
+
+---
+
+## <a id="p0264"></a>264. Ugly Number II
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, Dynamic Programming, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/ugly-number-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0264-ugly-number-ii/)
+
+### Bài toán hỏi gì
+
+Các số dương chỉ có thừa số nguyên tố 2, 3, 5 (kể cả số 1) tạo thành một dãy tăng dần. Hãy tìm số thứ `n` trong dãy đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt lần lượt 1, 2, 3, ... và kiểm tra từng số bằng cách của [263. Ugly Number](05-toan-va-bit.md#p0263), đếm tới số thứ n. Nhưng số xấu thưa dần: số thứ 1690 đã vượt 2 tỷ, nên phải kiểm tra hàng tỷ số. Quá chậm.
+- **Đổi góc nhìn: sinh thay vì lọc.** Mọi số xấu (trừ 1) đều bằng một số xấu **nhỏ hơn** nhân với 2, 3 hoặc 5. Vậy nếu đã có danh sách số xấu theo thứ tự, các số xấu tiếp theo nằm trong ba dãy: danh sách × 2, danh sách × 3, danh sách × 5. Mỗi dãy này **tự nó đã tăng dần**.
+- Bài toán trở thành **trộn ba dãy đã sắp xếp** (giống trộn trong merge sort), với điểm đặc biệt là ba dãy được sinh ra từ chính kết quả đang xây.
+- Cách thứ nhất: dùng min-heap, mỗi lần lấy số nhỏ nhất `x` rồi đẩy `2x, 3x, 5x` vào (kèm tập "đã thấy" để bỏ trùng). Đúng, nhưng O(n log n) và tốn bộ nhớ cho heap.
+- Cách tốt hơn: vì mỗi dãy tăng dần, chỉ cần một **con trỏ** cho mỗi dãy, chỉ vào phần tử nhỏ nhất chưa dùng. Mỗi bước lấy min của ba ứng viên. Đây vừa là hai (ba) con trỏ vừa là quy hoạch động: `ugly[k]` được tính từ các giá trị trước đó.
+- **Bẫy trùng lặp:** `6 = 2·3 = 3·2` xuất hiện ở cả dãy ×2 và dãy ×3. Xử lý: tăng **mọi** con trỏ có ứng viên bằng min, không dùng `else if`.
+
+### Kiến thức cần có trước
+
+- Kiểm tra số xấu: [263. Ugly Number](05-toan-va-bit.md#p0263).
+- Trộn hai dãy đã sắp xếp bằng hai con trỏ: [21. Merge Two Sorted Lists](06-danh-sach-lien-ket.md#p0021), [88. Merge Sorted Array](02-hai-con-tro.md#p0088).
+- Ý tưởng quy hoạch động: kết quả mới dựng từ kết quả cũ.
+
+### Ý tưởng và sơ đồ
+
+Ba con trỏ `i2, i3, i5` cùng trỏ vào danh sách `ugly` đang xây:
+
+```mermaid
+flowchart LR
+    U["ugly = [1, 2, 3, 4, 5, 6, ...]"] --> P2["i2: ugly[i2] × 2"]
+    U --> P3["i3: ugly[i3] × 3"]
+    U --> P5["i5: ugly[i5] × 5"]
+    P2 --> M{"min của ba ứng viên"}
+    P3 --> M
+    P5 --> M
+    M --> A["nối vào cuối ugly<br/>tăng mọi con trỏ có ứng viên = min"]
+    A --> U
+```
+
+Lần theo vài bước đầu (ứng viên ghi theo thứ tự ×2, ×3, ×5):
+
+```mermaid
+flowchart TD
+    S["ugly = [1]<br/>i2 = i3 = i5 = 0"] --> K1["ứng viên 2, 3, 5 → chọn 2<br/>i2 = 1"]
+    K1 --> K2["ứng viên 4, 3, 5 → chọn 3<br/>i3 = 1"]
+    K2 --> K3["ứng viên 4, 6, 5 → chọn 4<br/>i2 = 2"]
+    K3 --> K4["ứng viên 6, 6, 5 → chọn 5<br/>i5 = 1"]
+    K4 --> K5["ứng viên 6, 6, 10 → chọn 6<br/>tăng cả i2 và i3"]
+    K5 --> R(["ugly = [1, 2, 3, 4, 5, 6, ...]"])
+```
+
+Bước chọn 6 cho thấy vì sao phải tăng cả hai con trỏ: nếu chỉ tăng `i2`, lần sau `i3` lại đề xuất 6 và dãy bị trùng.
+
+### Các bước giải
+
+1. `ugly[0] = 1`, `i2 = i3 = i5 = 0`.
+2. Với `k` từ 1 tới `n - 1`:
+   - tính `c2 = ugly[i2]·2`, `c3 = ugly[i3]·3`, `c5 = ugly[i5]·5`;
+   - `ugly[k] = min(c2, c3, c5)`;
+   - tăng mọi con trỏ có ứng viên bằng `ugly[k]`.
+3. Trả về `ugly[n - 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bước làm việc hằng số.
+- **Bộ nhớ:** O(n) cho mảng `ugly`.
+
+### Sau bài này bạn nên biết
+
+- Khi tập cần liệt kê được **sinh ra từ chính nó** (phần tử mới = phần tử cũ × hệ số), hãy nghĩ tới trộn các dãy con đã sắp xếp với mỗi dãy một con trỏ.
+- Bỏ trùng khi trộn: tăng mọi con trỏ bằng min, đừng dùng `else if`.
+- Tràn số: đáp án lớn nhất vừa kiểu `int`, nhưng **ứng viên** trung gian có thể vượt `int.MaxValue`; bản C# dùng `long` cho an toàn.
+- Heap + tập "đã thấy" là phương án tổng quát khi số dãy lớn hoặc không có cấu trúc đẹp.
+
+### Bài nâng cao gợi ý
+
+- [313. Super Ugly Number](https://leetcode.com/problems/super-ugly-number/): k thừa số nguyên tố tùy ý; mở rộng từ ba con trỏ thành k con trỏ (hoặc dùng heap).
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách đã sắp xếp bằng heap, cùng tư duy trộn nhiều dãy.
+- [373. Find K Pairs with Smallest Sums](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/): sinh các cặp theo thứ tự tăng bằng heap, giống phương án heap của bài này.
+- [1201. Ugly Number III](https://leetcode.com/problems/ugly-number-iii/): định nghĩa khác (chia hết cho a, b hoặc c), giải bằng tìm kiếm nhị phân trên đáp án và bao hàm loại trừ.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math)
+- [62. Unique Paths](#p0062) (Dynamic Programming, Math)
+- [70. Climbing Stairs](#p0070) (Dynamic Programming, Math)
+- [96. Unique Binary Search Trees](#p0096) (Dynamic Programming, Math)
+- [139. Word Break](#p0139) (Dynamic Programming, Hash Table)
+
+---
+
+## <a id="p0279"></a>279. Perfect Squares
+
+**Độ khó:** Trung bình · **Tag:** Math, Dynamic Programming, Breadth-First Search, Knapsack Problem, Complete Knapsack · [Đề bài trên LeetCode](https://leetcode.com/problems/perfect-squares/) · [Lời giải 4 ngôn ngữ](../../medium/0279-perfect-squares/)
+
+### Bài toán hỏi gì
+
+Viết một số nguyên dương `n` thành tổng các số chính phương (1, 4, 9, 16, ...; được dùng lặp lại), sao cho số số hạng ít nhất. Trả về số lượng tối thiểu đó.
+
+### Cách nghĩ
+
+- **Tham lam không được:** lấy số chính phương lớn nhất có thể rồi lặp lại. Với `n = 12`, tham lam lấy `9 + 1 + 1 + 1` (4 số), trong khi tối ưu là `4 + 4 + 4` (3 số).
+- **Thử hết bằng đệ quy:** `f(n) = 1 + min f(n - j²)`. Đúng nhưng các bài toán con lặp lại rất nhiều lần, thời gian bùng nổ.
+- **Câu hỏi then chốt:** trong một cách viết tối ưu cho `i`, hãy nhìn vào **số hạng cuối cùng** `j²`. Phần còn lại `i - j²` cũng phải được viết tối ưu (nếu không, thay bằng cách tốt hơn sẽ cải thiện cả tổng). Đây là cấu trúc con tối ưu, nên quy hoạch động áp dụng được:
+
+  `dp[i] = 1 + min(dp[i - j²])` với mọi `j` có `j² <= i`, và `dp[0] = 0`.
+
+- Đây chính là bài **cái túi không giới hạn** (complete knapsack): "đồ vật" là các số chính phương, mỗi loại dùng bao nhiêu lần cũng được, cần tổng đúng bằng `n` với số đồ vật ít nhất. Giống hệt [322. Coin Change](https://leetcode.com/problems/coin-change/) với "đồng xu" là 1, 4, 9, ...
+- **Góc nhìn khác:** coi mỗi số là một đỉnh, nối `i` với `i - j²`; đáp án là đường đi ngắn nhất từ `n` về 0, tìm bằng BFS. Còn có lối tắt toán học (định lý Lagrange: mọi số là tổng của tối đa 4 số chính phương), nhưng quy hoạch động là kỹ thuật tổng quát cần nắm.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động từ dưới lên, ví dụ [70. Climbing Stairs](#p0070).
+- Bài cái túi không giới hạn / đổi tiền.
+- BFS tìm đường đi ngắn nhất trên đồ thị không trọng số (cho góc nhìn thứ hai).
+
+### Ý tưởng và sơ đồ
+
+Sự phụ thuộc của `dp[12]` vào các ô trước (mỗi mũi tên là "trừ đi một số chính phương"):
+
+```mermaid
+flowchart LR
+    D12["dp[12]"] -- "- 1" --> D11["dp[11] = 3"]
+    D12 -- "- 4" --> D8["dp[8] = 2"]
+    D12 -- "- 9" --> D3["dp[3] = 3"]
+    D8 --> R(["dp[12] = 1 + min(3, 2, 3) = 3"])
+```
+
+Bảng `dp` nhỏ, điền từ trái sang phải (ô nào cũng chỉ cần các ô đứng trước nó):
+
+```mermaid
+flowchart LR
+    A["dp[0] = 0"] --> B["dp[1] = 1<br/>1"]
+    B --> C["dp[2] = 2<br/>1+1"]
+    C --> D["dp[3] = 3<br/>1+1+1"]
+    D --> E["dp[4] = 1<br/>4"]
+    E --> F["dp[5] = 2<br/>4+1"]
+    F --> G["dp[8] = 2<br/>4+4"]
+    G --> H["dp[12] = 3<br/>4+4+4"]
+```
+
+### Các bước giải
+
+1. Tạo mảng `dp` kích thước `n + 1`, `dp[0] = 0`.
+2. Với `i` từ 1 tới `n`: khởi tạo `dp[i] = i` (toàn số 1, luôn hợp lệ), rồi với mỗi `j` có `j² <= i`, cập nhật `dp[i] = min(dp[i], dp[i - j²] + 1)`.
+3. Trả về `dp[n]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·√n), mỗi ô thử tối đa √n số chính phương.
+- **Bộ nhớ:** O(n) cho mảng `dp`.
+
+### Sau bài này bạn nên biết
+
+- Khi tham lam thất bại với "dùng ít phần tử nhất để tạo tổng", hãy nghĩ tới **cái túi không giới hạn**.
+- Mẹo xây công thức truy hồi: cố định **lựa chọn cuối cùng** rồi hỏi phần còn lại cần gì.
+- Khởi tạo bằng một cận trên an toàn (ở đây là `i`, tức toàn số 1) giúp tránh dùng giá trị vô cực.
+- Quy hoạch động "ít bước nhất" thường tương đương BFS trên đồ thị trạng thái.
+
+### Bài nâng cao gợi ý
+
+- [322. Coin Change](https://leetcode.com/problems/coin-change/): cùng mẫu cái túi không giới hạn, có thể không có lời giải.
+- [518. Coin Change II](https://leetcode.com/problems/coin-change-ii/): đếm số cách thay vì tìm số ít nhất; thứ tự vòng lặp trở nên quan trọng.
+- [377. Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/): đếm số dãy có thứ tự, so sánh với cách đếm tổ hợp của bài trên.
+- [127. Word Ladder](14-do-thi-bfs-dfs.md#p0127): BFS tìm số bước ít nhất, cùng góc nhìn đồ thị với bài này.
+
+### Bài liên quan (cùng tag)
+
+- [62. Unique Paths](#p0062) (Dynamic Programming, Math)
+- [70. Climbing Stairs](#p0070) (Dynamic Programming, Math)
+- [96. Unique Binary Search Trees](#p0096) (Dynamic Programming, Math)
+- [233. Number of Digit One](05-toan-va-bit.md#p0233) (Dynamic Programming, Math)
+- [241. Different Ways to Add Parentheses](#p0241) (Dynamic Programming, Math)
+- [264. Ugly Number II](#p0264) (Dynamic Programming, Math)
+
+---
+
+## <a id="p0300"></a>300. Longest Increasing Subsequence
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-increasing-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/0300-longest-increasing-subsequence/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, tìm **độ dài** của dãy con tăng ngặt dài nhất. Dãy con được chọn bằng cách xóa bớt phần tử, giữ nguyên thứ tự, không cần liên tiếp.
+
+### Cách nghĩ
+
+- **Vét cạn:** 2ⁿ dãy con, không khả thi.
+- **Quy hoạch động O(n²):** gọi `dp[i]` là độ dài dãy tăng dài nhất **kết thúc tại** `i`. Khi đó `dp[i] = 1 + max(dp[j])` với `j < i` và `nums[j] < nums[i]`. Đáp án là `max(dp)`. Đây là lời giải chuẩn, đủ cho n vài nghìn, và là bước bắt buộc phải hiểu trước.
+- **Chỗ lãng phí của DP:** với mỗi `i` ta quét lại mọi `j`. Nhưng thực ra, trong các dãy cùng độ dài, ta chỉ cần nhớ dãy có **phần tử cuối nhỏ nhất**, vì đuôi càng nhỏ càng dễ nối thêm.
+- **Câu hỏi mở khóa:** *"Với mỗi độ dài k, đuôi nhỏ nhất có thể là bao nhiêu?"* Gọi mảng đó là `tails`. Nhận xét quan trọng: `tails` luôn **tăng ngặt** (một dãy dài k + 1 chứa một dãy dài k có đuôi nhỏ hơn). Mảng đã sắp xếp, nên có thể **tìm nhị phân**.
+- Khi gặp `x`:
+  - nếu `x` lớn hơn mọi đuôi, nó nối dài dãy dài nhất: thêm vào cuối `tails`;
+  - ngược lại, tìm đuôi đầu tiên `>= x` và thay bằng `x`: ta có một dãy cùng độ dài nhưng đuôi nhỏ hơn.
+- Đây là thuật toán **patience sorting** (xếp bài kiên nhẫn): mỗi phần tử của `tails` là lá bài trên cùng của một chồng.
+- **Lưu ý:** `tails` không nhất thiết là một dãy con thật; chỉ **độ dài** của nó có ý nghĩa.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động "kết thúc tại i" (như [53. Maximum Subarray](#p0053)).
+- Tìm nhị phân cận dưới (lower bound) trên mảng đã sắp xếp ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)).
+
+### Ý tưởng và sơ đồ
+
+Phụ thuộc của DP O(n²): mỗi `dp[i]` nhìn về mọi `j` phía trước có giá trị nhỏ hơn.
+
+```mermaid
+flowchart LR
+    J0["dp[j] với j < i<br/>và nums[j] < nums[i]"] -- "lấy max, cộng 1" --> I["dp[i]"]
+    I --> A(["Đáp án = max của mọi dp[i]"])
+```
+
+Theo dõi `tails` với `nums = [10, 9, 2, 5, 3, 7, 101, 18]`:
+
+```mermaid
+flowchart TD
+    S["tails = []"] --> A["10: thêm → [10]"]
+    A --> B["9: thay 10 → [9]"]
+    B --> C["2: thay 9 → [2]"]
+    C --> D["5: thêm → [2, 5]"]
+    D --> E["3: thay 5 → [2, 3]"]
+    E --> F["7: thêm → [2, 3, 7]"]
+    F --> G["101: thêm → [2, 3, 7, 101]"]
+    G --> H["18: thay 101 → [2, 3, 7, 18]"]
+    H --> R(["Độ dài 4"])
+```
+
+Bước thay `101` bằng `18` không đổi độ dài, nhưng nếu sau đó có số `50` thì nó nối được vào sau `18` mà không nối được vào sau `101`.
+
+### Các bước giải
+
+1. Khởi tạo `tails` rỗng.
+2. Với mỗi `x`, tìm nhị phân chỉ số `k` nhỏ nhất mà `tails[k] >= x`.
+3. Nếu `k` bằng độ dài `tails` thì thêm `x` vào cuối; ngược lại gán `tails[k] = x`.
+4. Trả về độ dài `tails`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), mỗi phần tử một lần tìm nhị phân.
+- **Bộ nhớ:** O(n) cho `tails`.
+
+### Sau bài này bạn nên biết
+
+- Mẫu DP **"kết thúc tại i"** là điểm khởi đầu cho rất nhiều bài dãy con.
+- Tối ưu DP bằng cách đổi góc nhìn: thay vì "độ dài tốt nhất tại mỗi vị trí", lưu **"giá trị tốt nhất cho mỗi độ dài"**, rồi dùng tính đơn điệu để tìm nhị phân.
+- Tăng **ngặt** dùng cận dưới (`>= x`); nếu đề cho phép **không giảm**, đổi sang cận trên (`> x`). Nhầm hai cái này là lỗi kinh điển.
+- Muốn khôi phục chính dãy con, phải lưu thêm chỉ số và con trỏ "phần tử trước", vì `tails` không phải là đáp án.
+
+### Bài nâng cao gợi ý
+
+- [334. Increasing Triplet Subsequence](https://leetcode.com/problems/increasing-triplet-subsequence/): trường hợp riêng chỉ cần độ dài 3, giải với hai biến.
+- [673. Number of Longest Increasing Subsequence](https://leetcode.com/problems/number-of-longest-increasing-subsequence/): đếm số dãy dài nhất, cần DP O(n²) kèm bộ đếm.
+- [354. Russian Doll Envelopes](https://leetcode.com/problems/russian-doll-envelopes/): sắp xếp khéo theo hai chiều rồi đưa về LIS O(n log n).
+- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): một bài dãy con kinh điển khác, DP hai chiều.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](08-tim-kiem-nhi-phan.md#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034) (Array, Binary Search)
+- [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035) (Array, Binary Search)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)

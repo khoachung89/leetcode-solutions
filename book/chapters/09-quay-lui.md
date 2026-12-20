@@ -60,6 +60,7 @@ flowchart TD
 | 93 | [Restore IP Addresses](#p0093) | Trung bình | Backtrack over four 1-3 digit parts, pruning by remaining length |
 | 131 | [Palindrome Partitioning](#p0131) | Trung bình | Backtracking over cut points with a precomputed palindrome table |
 | 216 | [Combination Sum III](#p0216) | Trung bình | Backtracking over increasing digits with sum pruning |
+| 282 | [Expression Add Operators](#p0282) | Khó | Backtracking that tracks the running value and the last term |
 
 ---
 
@@ -232,9 +233,9 @@ flowchart LR
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Dynamic Programming, String)
 - [131. Palindrome Partitioning](#p0131) (Backtracking, Dynamic Programming, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Dynamic Programming, String)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 
 ---
 
@@ -1106,7 +1107,7 @@ flowchart TD
 - [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Depth-First Search, Matrix)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)
 - [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200) (Array, Depth-First Search, Matrix)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [257. Binary Tree Paths](13-cay-nhi-phan.md#p0257) (Backtracking, Depth-First Search, String)
 
 ---
 
@@ -1449,3 +1450,98 @@ flowchart TD
 - [46. Permutations](#p0046) (Array, Backtracking)
 - [47. Permutations II](#p0047) (Array, Backtracking)
 - [51. N-Queens](#p0051) (Array, Backtracking)
+
+---
+
+## <a id="p0282"></a>282. Expression Add Operators
+
+**Độ khó:** Khó · **Tag:** Math, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/expression-add-operators/) · [Lời giải 4 ngôn ngữ](../../hard/0282-expression-add-operators/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ số và một số đích, liệt kê mọi cách chèn `+`, `-`, `*` (hoặc không chèn gì, để ghép các chữ số liền nhau thành một số dài hơn) sao cho biểu thức thu được có giá trị bằng số đích. Không được tạo ra toán hạng có số 0 ở đầu như `05`.
+
+### Cách nghĩ
+
+- **Không gian lựa chọn:** giữa hai chữ số liền nhau có đúng 4 khả năng: không chèn, `+`, `-`, `*`. Với n chữ số có 4ⁿ⁻¹ biểu thức. Đề yêu cầu **liệt kê tất cả**, nên không tránh được việc duyệt; câu hỏi là duyệt sao cho mỗi bước tốn O(1) chứ không phải tính lại cả biểu thức.
+- **Cách ngây thơ:** sinh hết chuỗi biểu thức rồi đưa vào một bộ tính toán (như [227. Basic Calculator II](07-ngan-xep.md#p0227)). Mỗi biểu thức tốn O(n) để tính, lại phải viết bộ phân tích cú pháp. Chạy được nhưng vụng.
+- **Chỗ khó thực sự là `*`:** phép nhân ưu tiên hơn cộng trừ, nên không thể tính từ trái sang phải một cách máy móc. Với `1 + 2 * 3`, khi gặp `* 3` thì số `2` đã lỡ được cộng vào tổng.
+- **Câu hỏi mở khóa:** *"Khi thêm `* cur`, ta cần biết gì về quá khứ?"* Chỉ cần biết **hạng tử cuối cùng** (`last`, có dấu) đã được cộng vào. Ta "rút lại" nó rồi cộng `last * cur`:
+  `value' = value - last + last * cur`, `last' = last * cur`.
+  Với `+ cur` thì `last' = cur`, với `- cur` thì `last' = -cur`. Chuỗi nhân liên tiếp như `2*3*4` vẫn đúng, vì `last` tích lũy cả cụm nhân.
+- Vậy trạng thái quay lui là bộ bốn `(i, expr, value, last)`. Đây là mẫu "mang theo đủ thông tin để không phải nhìn lại", rất hay gặp khi quay lui trên biểu thức.
+- **Số 0 đứng đầu:** khi tách toán hạng `num[i..j]`, nếu `num[i] == '0'` thì chỉ được lấy đúng một chữ số `0`. Đây là cùng quy tắc với [93. Restore IP Addresses](#p0093) (địa chỉ IP).
+- **Tràn số:** toán hạng có thể dài 10 chữ số (vượt int 32 bit), nên C# phải dùng `long`.
+
+### Kiến thức cần có trước
+
+- Khuôn quay lui chọn → khám phá → hoàn tác ([17. Letter Combinations of a Phone Number](#p0017), [22. Generate Parentheses](#p0022)).
+- Tách chuỗi thành các đoạn và quy tắc số 0 đứng đầu ([93. Restore IP Addresses](#p0093)).
+- Thứ tự ưu tiên phép toán; ý tưởng giữ "hạng tử cuối" như trong [227. Basic Calculator II](07-ngan-xep.md#p0227).
+
+### Ý tưởng và sơ đồ
+
+Mỗi lời gọi chọn toán hạng tiếp theo rồi rẽ ba nhánh toán tử. Một phần cây cho `num = "123"`, `target = 6` (mỗi nút ghi `expr | value | last`):
+
+```mermaid
+flowchart TD
+    R["bắt đầu"] --> A["'1' | 1 | 1"]
+    R --> AB["'12' | 12 | 12"]
+    R --> ABC["'123' | 123: ✗"]
+    A --> P2["'1+2' | 3 | 2"]
+    A --> M2["'1-2' | -1 | -2"]
+    A --> X2["'1*2' | 2 | 2"]
+    A --> P23["'1+23' | 24: ✗"]
+    P2 --> P23b(["'1+2+3' | 6: ghi nhận"])
+    P2 --> X23["'1+2*3' | 3 - 2 + 6 = 7: ✗"]
+    X2 --> X23b(["'1*2*3' | 2 - 2 + 6 = 6: ghi nhận"])
+    X2 --> X2P["'1*2+3' | 5: ✗"]
+```
+
+Công thức cập nhật cho từng toán tử, đây là toàn bộ "bộ tính toán":
+
+```mermaid
+flowchart LR
+    S["Trạng thái (value, last)<br/>toán hạng mới cur"] --> P["+ : value + cur<br/>last = cur"]
+    S --> M["- : value - cur<br/>last = -cur"]
+    S --> X["* : value - last + last*cur<br/>last = last*cur"]
+```
+
+Ví dụ `1+2*3`: sau `1+2` có `value = 3`, `last = 2`. Gặp `*3`: bỏ `2` ra (còn 1), cộng `2*3 = 6`, được 7, đúng với thứ tự ưu tiên.
+
+### Các bước giải
+
+1. Gọi `backtrack(0, "", 0, 0)`.
+2. Nếu `i == n`: ghi nhận `expr` khi `value == target`, rồi quay về.
+3. Với mỗi `j` từ `i` đến `n - 1`: nếu `j > i` và `num[i] == '0'` thì dừng vòng lặp; lấy `cur = num[i..j]`.
+4. Nếu `i == 0`: gọi tiếp với `expr = cur`, `value = last = cur` (không có toán tử phía trước).
+5. Ngược lại rẽ ba nhánh `+`, `-`, `*` theo công thức ở sơ đồ trên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(4ⁿ · n): mỗi khe giữa hai chữ số có 4 lựa chọn, và mỗi lần ghép chuỗi tốn O(n).
+- **Bộ nhớ:** O(n) cho độ sâu đệ quy, chưa kể kết quả trả về.
+
+### Sau bài này bạn nên biết
+
+- Khi quay lui trên biểu thức, hãy **mang theo trạng thái đủ để cập nhật O(1)** thay vì tính lại từ đầu.
+- Mẹo "rút lại hạng tử cuối" xử lý ưu tiên của phép nhân mà không cần ngăn xếp; nó cũng là lõi của [227. Basic Calculator II](07-ngan-xep.md#p0227).
+- Đừng quên quy tắc số 0 đứng đầu: `"05"` không hợp lệ nhưng `"0"` thì hợp lệ.
+- Cẩn thận tràn số: toán hạng 10 chữ số và tích của chúng cần kiểu 64 bit.
+- Chuỗi chỉ có một chữ số vẫn là một biểu thức hợp lệ (không có toán tử nào).
+
+### Bài nâng cao gợi ý
+
+- [227. Basic Calculator II](07-ngan-xep.md#p0227): tính biểu thức có `+ - * /` bằng đúng ý tưởng giữ hạng tử cuối.
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241): cũng liệt kê mọi kết quả của biểu thức, nhưng chia để trị theo vị trí toán tử.
+- [494. Target Sum](https://leetcode.com/problems/target-sum/): gán dấu `+`/`-` cho từng số để đạt đích; từ quay lui chuyển sang quy hoạch động.
+- [224. Basic Calculator](07-ngan-xep.md#p0224): thêm dấu ngoặc, cần ngăn xếp để lưu trạng thái.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [22. Generate Parentheses](#p0022) (Backtracking, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, String)

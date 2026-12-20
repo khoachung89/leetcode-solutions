@@ -1,6 +1,6 @@
 # Hard problems
 
-35 solved. Back to the [main index](../README.md).
+42 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -39,3 +39,10 @@
 | 214 | [Shortest Palindrome](0214-shortest-palindrome/solution.md) | Hard | String, Rolling Hash, String Matching, Hash Function, Manacher, Z Algorithm, Knuth–Morris–Pratt Algorithm | KMP failure function on s + '#' + reverse(s) |
 | 218 | [The Skyline Problem](0218-the-skyline-problem/solution.md) | Hard | Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Sweep Line, Sorting, Heap (Priority Queue), Ordered Set | Divide and conquer: merge two skylines like merge sort |
 | 220 | [Contains Duplicate III](0220-contains-duplicate-iii/solution.md) | Hard | Array, Sliding Window, Sorting, Bucket Sort, Ordered Set | Sliding window of value buckets of width valueDiff + 1 |
+| 224 | [Basic Calculator](0224-basic-calculator/solution.md) | Hard | Math, String, Stack, Recursion | Running sum with a stack saving (result, sign) at each parenthesis |
+| 233 | [Number of Digit One](0233-number-of-digit-one/solution.md) | Hard | Math, Dynamic Programming, Recursion | Count ones per decimal position from the high, current and low parts |
+| 239 | [Sliding Window Maximum](0239-sliding-window-maximum/solution.md) | Hard | Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue, Range Minimum/Maximum Query | Monotonic deque of indices with decreasing values |
+| 273 | [Integer to English Words](0273-integer-to-english-words/solution.md) | Hard | Math, String, Recursion | Split into 3-digit groups with scale words |
+| 282 | [Expression Add Operators](0282-expression-add-operators/solution.md) | Hard | Math, String, Backtracking | Backtracking that tracks the running value and the last term |
+| 295 | [Find Median from Data Stream](0295-find-median-from-data-stream/solution.md) | Hard | Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream | Two heaps: max-heap for the lower half, min-heap for the upper half |
+| 297 | [Serialize and Deserialize Binary Tree](0297-serialize-and-deserialize-binary-tree/solution.md) | Hard | String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree | Level-order encoding with a null marker, rebuilt with a queue |

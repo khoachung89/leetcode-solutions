@@ -49,6 +49,9 @@ flowchart TD
 | 153 | [Find Minimum in Rotated Sorted Array](#p0153) | Trung bình | Binary search comparing the middle with the right end |
 | 154 | [Find Minimum in Rotated Sorted Array II](#p0154) | Khó | Binary search against the right end, shrinking by one on ties |
 | 162 | [Find Peak Element](#p0162) | Trung bình | Binary search on the slope (compare mid with mid + 1) |
+| 240 | [Search a 2D Matrix II](#p0240) | Trung bình | Staircase search from the top-right corner |
+| 275 | [H-Index II](#p0275) | Trung bình | Binary search for the first i with citations[i] >= n - i |
+| 278 | [First Bad Version](#p0278) | Dễ | Binary search for the first true of a monotone predicate |
 
 ---
 
@@ -130,19 +133,19 @@ Kiểm tra: gộp lại là `1 3 7 8 9 10 11`, phần tử giữa đúng là 8. 
 
 ### Bài nâng cao gợi ý
 
-- [295. Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/): trung vị khi dữ liệu đến liên tục, dùng hai heap thay vì binary search.
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): trung vị khi dữ liệu đến liên tục, dùng hai heap thay vì binary search.
 - [2040. Kth Smallest Product of Two Sorted Arrays](https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/): binary search trên miền đáp án kết hợp đếm trên hai mảng đã sắp xếp.
 - [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): cùng tư duy "phần tử thứ k" giải bằng binary search trên giá trị và đếm.
 - [410. Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/): binary search trên đáp án, một bài khó kinh điển để luyện mẫu này.
 
 ### Bài liên quan (cùng tag)
 
+- [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Divide and Conquer)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Divide and Conquer)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
-- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
 
 ---
 
@@ -306,7 +309,7 @@ Vì sao phải kiểm tra `first == n`? Khi mọi phần tử nhỏ hơn đích,
 
 - [35. Search Insert Position](#p0035): bản một ranh giới của cùng ý tưởng.
 - [2529. Maximum Count of Positive Integer and Negative Integer](https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/): hai lần lower bound (quanh số 0) để đếm số âm và số dương.
-- [275. H-Index II](https://leetcode.com/problems/h-index-ii/): tìm ranh giới trên mảng sắp xếp với điều kiện phụ thuộc cả giá trị lẫn chỉ số.
+- [275. H-Index II](#p0275): tìm ranh giới trên mảng sắp xếp với điều kiện phụ thuộc cả giá trị lẫn chỉ số.
 - [153. Find Minimum in Rotated Sorted Array](#p0153): tìm ranh giới khi mảng không còn sắp xếp hoàn toàn.
 
 ### Bài liên quan (cùng tag)
@@ -384,7 +387,7 @@ flowchart TD
 
 - [34. Find First and Last Position of Element in Sorted Array](#p0034): dùng lower bound hai lần để tìm vị trí đầu và cuối của một giá trị lặp lại.
 - [704. Binary Search](https://leetcode.com/problems/binary-search/): bản cơ bản nhất, tìm đúng một giá trị, so sánh hai cách viết khoảng đóng và nửa mở.
-- [278. First Bad Version](https://leetcode.com/problems/first-bad-version/): cùng ranh giới `sai...đúng`, nhưng điều kiện là một hàm gọi API thay vì mảng.
+- [278. First Bad Version](#p0278): cùng ranh giới `sai...đúng`, nhưng điều kiện là một hàm gọi API thay vì mảng.
 - [744. Find Smallest Letter Greater Than Target](https://leetcode.com/problems/find-smallest-letter-greater-than-target/): biến thể upper bound, có vòng quay về đầu mảng.
 
 ### Bài liên quan (cùng tag)
@@ -470,12 +473,12 @@ Về tràn số: `mid` có thể tới khoảng 10⁹, `mid * mid` khoảng 10¹
 
 ### Bài liên quan (cùng tag)
 
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
 - [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
 - [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
 - [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
 
 ---
 
@@ -547,18 +550,18 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [240. Search a 2D Matrix II](https://leetcode.com/problems/search-a-2d-matrix-ii/): chỉ hàng và cột riêng lẻ tăng dần, không còn làm phẳng được; dùng "bước cầu thang" từ góc trên phải, O(m + n).
+- [240. Search a 2D Matrix II](#p0240): chỉ hàng và cột riêng lẻ tăng dần, không còn làm phẳng được; dùng "bước cầu thang" từ góc trên phải, O(m + n).
 - [378. Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/): binary search trên miền giá trị, đếm số phần tử ≤ mid bằng bước cầu thang.
 - [33. Search in Rotated Sorted Array](#p0033): binary search khi thứ tự bị phá một phần do xoay mảng.
 
 ### Bài liên quan (cùng tag)
 
+- [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -899,3 +902,257 @@ flowchart TD
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0240"></a>240. Search a 2D Matrix II
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Divide and Conquer, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/search-a-2d-matrix-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0240-search-a-2d-matrix-ii/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận số nguyên mà mỗi hàng tăng dần từ trái sang phải và mỗi cột tăng dần từ trên xuống dưới. Kiểm tra một giá trị cho trước có nằm trong ma trận không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét toàn bộ ma trận, O(m·n). Không dùng tí thông tin sắp xếp nào.
+- **Khác bài [74. Search a 2D Matrix](#p0074):** ở đó hàng sau nối tiếp hàng trước nên cả ma trận là một dãy tăng, tìm kiếm nhị phân một lần là xong. Ở đây hàng sau **không** nhất thiết lớn hơn hàng trước, nên không "trải phẳng" được.
+- **Cải tiến thứ nhất:** tìm kiếm nhị phân trên từng hàng: O(m log n). Đã tốt hơn, nhưng mới dùng thứ tự theo hàng, bỏ phí thứ tự theo cột.
+- **Câu hỏi then chốt:** đứng ở ô nào thì một phép so sánh cho ta **loại bỏ được nhiều nhất**? Ở góc trên trái, cả sang phải lẫn đi xuống đều làm giá trị tăng, nên nếu giá trị nhỏ hơn đích ta không biết đi hướng nào. Nhưng ở **góc trên phải**: sang trái thì giảm, đi xuống thì tăng. Hai hướng ngược chiều, mỗi phép so sánh có một kết luận rõ ràng:
+  - giá trị **lớn hơn** đích: mọi ô **phía dưới** trong cột này còn lớn hơn nữa, bỏ cả cột, sang trái;
+  - giá trị **nhỏ hơn** đích: mọi ô **bên trái** trong hàng này còn nhỏ hơn nữa, bỏ cả hàng, đi xuống.
+- Mỗi bước loại một hàng hoặc một cột, nên tối đa `m + n` bước. Đường đi trông như một **cầu thang**, vì thế gọi là tìm kiếm bậc thang. Góc dưới trái cũng dùng được (đổi vai hai hướng).
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân và ý tưởng "mỗi phép so sánh loại bỏ một phần không gian tìm kiếm".
+- Ma trận và chỉ số hàng, cột.
+- [74. Search a 2D Matrix](#p0074): phiên bản ma trận có thể trải phẳng.
+- Hai con trỏ trên mảng đã sắp xếp ([167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167)), cùng tinh thần "mỗi bước bỏ một ứng viên".
+
+### Ý tưởng và sơ đồ
+
+Ma trận ví dụ, tìm `5`, bắt đầu ở góc trên phải `15`:
+
+```mermaid
+flowchart LR
+    A["(0,4) = 15<br/>15 > 5: sang trái"] --> B["(0,3) = 11<br/>11 > 5: sang trái"]
+    B --> C["(0,2) = 7<br/>7 > 5: sang trái"]
+    C --> D["(0,1) = 4<br/>4 < 5: đi xuống"]
+    D --> E["(1,1) = 5<br/>Tìm thấy"]
+```
+
+Mỗi bước xóa một đường thẳng khỏi không gian tìm kiếm:
+
+```mermaid
+flowchart TD
+    S["Đứng tại (row, col)"] --> Q{"So matrix[row][col] với đích"}
+    Q -- "Bằng" --> T(["Tìm thấy"])
+    Q -- "Lớn hơn" --> L["Bỏ cột col<br/>col = col - 1"]
+    Q -- "Nhỏ hơn" --> D["Bỏ hàng row<br/>row = row + 1"]
+    L --> IN{"Còn trong ma trận?"}
+    D --> IN
+    IN -- "Có" --> S
+    IN -- "Không" --> F(["Không có"])
+```
+
+### Các bước giải
+
+1. Đặt `row = 0`, `col = n - 1` (góc trên phải).
+2. Khi `row < m` và `col >= 0`:
+   1. Nếu `matrix[row][col]` bằng đích, trả về đúng.
+   2. Nếu lớn hơn đích, `col -= 1`.
+   3. Ngược lại, `row += 1`.
+3. Ra khỏi ma trận thì trả về sai.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + n), mỗi bước loại một hàng hoặc một cột.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Tư duy chung của tìm kiếm: chọn **điểm xuất phát** sao cho mỗi phép so sánh cho ra một quyết định không mơ hồ.
+- Ma trận sắp xếp theo cả hàng và cột có thể xem như một "cây tìm kiếm" với gốc ở góc trên phải: trái là nhỏ hơn, dưới là lớn hơn.
+- Không phải bài nào có chữ "sắp xếp" cũng là tìm kiếm nhị phân thuần; đôi khi một con trỏ đi bậc thang đơn giản và nhanh hơn.
+- Kiểm tra ma trận rỗng trước khi đọc `matrix[0]`.
+
+### Bài nâng cao gợi ý
+
+- [378. Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/): cùng loại ma trận; tìm kiếm nhị phân trên giá trị kết hợp đếm bằng bước bậc thang.
+- [1351. Count Negative Numbers in a Sorted Matrix](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/): đếm theo đường bậc thang trong O(m + n).
+- [74. Search a 2D Matrix](#p0074): so sánh để thấy khi nào ma trận trải phẳng được.
+- [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167): hai con trỏ trên mảng sắp xếp, phiên bản một chiều của cùng ý tưởng loại bỏ.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search, Divide and Conquer)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+
+---
+
+## <a id="p0275"></a>275. H-Index II
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/h-index-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0275-h-index-ii/)
+
+### Bài toán hỏi gì
+
+Giống [274. H-Index](01-mang-va-bang-bam.md#p0274): tìm `h` lớn nhất sao cho có ít nhất `h` bài được trích dẫn ít nhất `h` lần. Khác biệt: mảng trích dẫn đã được sắp xếp tăng dần, và lời giải phải chạy trong thời gian logarit.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét tuyến tính từ đầu mảng đã sắp xếp, dừng ở chỉ số đầu tiên đạt điều kiện: O(n). Không đáp ứng yêu cầu O(log n).
+- **Nhìn vào mảng đã sắp xếp:** các bài từ chỉ số `i` tới cuối là `n - i` bài được trích dẫn nhiều nhất, và bài "yếu nhất" trong nhóm có `citations[i]` trích dẫn. Vậy `h = n - i` đạt được khi và chỉ khi `citations[i] >= n - i`.
+- **Câu hỏi then chốt:** điều kiện `citations[i] >= n - i` thay đổi thế nào khi `i` tăng? Vế trái không giảm (mảng tăng dần), vế phải giảm. Nên điều kiện **sai ở một đoạn đầu và đúng ở toàn bộ phần sau**: dạng `F F F T T T`. Đây là dấu hiệu kinh điển của **tìm kiếm nhị phân tìm điểm chuyển đầu tiên**.
+- Chỉ số `i` đúng đầu tiên cho `n - i` lớn nhất, chính là đáp án. Nếu không có chỉ số nào đúng, `i = n` và đáp án là 0, nên ta để vùng tìm kiếm là `[0, n]` (bao gồm cả `n`).
+
+### Kiến thức cần có trước
+
+- Định nghĩa và lời giải đếm của [274. H-Index](01-mang-va-bang-bam.md#p0274).
+- Tìm kiếm nhị phân dạng "vị trí đầu tiên thỏa vị từ đơn điệu" (xem [35. Search Insert Position](#p0035), [34. Find First and Last Position of Element in Sorted Array](#p0034)).
+
+### Ý tưởng và sơ đồ
+
+Với `citations = [0, 1, 3, 5, 6]`, `n = 5`, xét điều kiện tại từng chỉ số:
+
+```mermaid
+flowchart LR
+    I0["i = 0<br/>0 >= 5? F"] --> I1["i = 1<br/>1 >= 4? F"]
+    I1 --> I2["i = 2<br/>3 >= 3? T"]
+    I2 --> I3["i = 3<br/>5 >= 2? T"]
+    I3 --> I4["i = 4<br/>6 >= 1? T"]
+```
+
+Điểm chuyển đầu tiên là `i = 2`, đáp án `n - i = 3`. Tìm kiếm nhị phân tìm ra điểm đó:
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = 5"] --> M1["mid = 2: 3 >= 3 đúng<br/>hi = 2"]
+    M1 --> M2["mid = 1: 1 >= 4 sai<br/>lo = 2"]
+    M2 --> D["lo = hi = 2"]
+    D --> R(["Trả về 5 - 2 = 3"])
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n`.
+2. Khi `lo < hi`: `mid = (lo + hi) / 2`; nếu `citations[mid] >= n - mid` thì `hi = mid`, ngược lại `lo = mid + 1`.
+3. Trả về `n - lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Tìm kiếm nhị phân không chỉ để tìm một giá trị: nó tìm **điểm chuyển của bất kỳ vị từ đơn điệu nào**. Việc chính là phát biểu đúng vị từ.
+- Mẫu nửa mở `[lo, hi)` với `hi = n` xử lý gọn trường hợp "không có phần tử nào thỏa".
+- Viết `mid = lo + (hi - lo) / 2` trong ngôn ngữ có số nguyên cố định để tránh tràn.
+
+### Bài nâng cao gợi ý
+
+- [274. H-Index](01-mang-va-bang-bam.md#p0274): bản chưa sắp xếp, giải bằng sắp xếp đếm.
+- [35. Search Insert Position](#p0035): bài nhập môn tìm vị trí đầu tiên `>=` một giá trị.
+- [1608. Special Array With X Elements Greater Than or Equal X](https://leetcode.com/problems/special-array-with-x-elements-greater-than-or-equal-x/): cùng điều kiện "đếm phần tử `>=` x", giải được bằng sắp xếp rồi tìm kiếm nhị phân.
+- [153. Find Minimum in Rotated Sorted Array](#p0153): một bài khác cần phát hiện vị từ đơn điệu ẩn trong mảng.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0278"></a>278. First Bad Version
+
+**Độ khó:** Dễ · **Tag:** Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/first-bad-version/) · [Lời giải 4 ngôn ngữ](../../easy/0278-first-bad-version/)
+
+### Bài toán hỏi gì
+
+Có các phiên bản `1..n` phát hành theo thứ tự; kể từ một phiên bản nào đó, mọi phiên bản đều lỗi. Ta được dùng hàm hỏi `isBadVersion(v)` trả lời phiên bản `v` có lỗi hay không. Hãy tìm phiên bản lỗi **đầu tiên** với số lần gọi hàm ít nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** hỏi lần lượt `1, 2, 3, ...` cho tới phiên bản lỗi đầu tiên. Tệ nhất `n` lần gọi, mà `n` có thể gần 2^31: quá chậm.
+- **Quan sát:** viết các câu trả lời thành một hàng: `tốt, tốt, ..., tốt, lỗi, lỗi, ..., lỗi`. Câu trả lời chỉ **đổi đúng một lần**, từ sai sang đúng. Ta đang tìm ranh giới của một **mệnh đề đơn điệu**.
+- **Câu hỏi then chốt:** hỏi một phiên bản ở giữa cho ta biết gì? Nếu `mid` lỗi thì đáp án là `mid` hoặc sớm hơn; nếu `mid` tốt thì đáp án nằm sau `mid`. Mỗi câu hỏi loại được một nửa khoảng: đó là **tìm kiếm nhị phân**, O(log n) lần gọi, khoảng 31 lần cho `n` lớn nhất.
+- Bài này là khuôn mẫu "tìm vị trí `true` đầu tiên" mà rất nhiều bài tìm kiếm nhị phân quy về được, kể cả những bài không hề có mảng (tìm kiếm nhị phân trên đáp án).
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân cơ bản ([35. Search Insert Position](#p0035), [704. Binary Search](https://leetcode.com/problems/binary-search/)).
+- Tràn số nguyên 32 bit: `lo + hi` có thể vượt quá `2^31 - 1`.
+- Bài tương tác: hàm `isBadVersion` do hệ thống cung cấp, ta chỉ gọi nó.
+
+### Ý tưởng và sơ đồ
+
+Giữ khoảng `[lo, hi]` **luôn chứa** phiên bản lỗi đầu tiên. Ví dụ `n = 5`, phiên bản lỗi đầu tiên là `4`:
+
+```mermaid
+flowchart TD
+    A["lo = 1, hi = 5<br/>mid = 3: tốt"] --> B["lo = 4, hi = 5<br/>mid = 4: lỗi"]
+    B --> C["lo = 4, hi = 4<br/>lo = hi, dừng"]
+    C --> D(["đáp án 4"])
+```
+
+Quy tắc cập nhật, chú ý nhánh lỗi **giữ lại** `mid`:
+
+```mermaid
+flowchart LR
+    S{"lo < hi?"} -- "Có" --> M["mid = lo + (hi - lo) / 2"]
+    M --> Q{"isBadVersion(mid)?"}
+    Q -- "Lỗi" --> H["hi = mid"] --> S
+    Q -- "Tốt" --> L["lo = mid + 1"] --> S
+    S -- "Không" --> R(["trả về lo"])
+```
+
+Hai chi tiết dễ sai:
+
+- `mid = (lo + hi) / 2` tràn số khi `n` gần `2^31 - 1`; viết `lo + (hi - lo) / 2`.
+- Vì nhánh lỗi gán `hi = mid`, `mid` phải **làm tròn xuống**; nếu làm tròn lên, khi `hi = lo + 1` khoảng có thể không thu hẹp và lặp vô hạn.
+
+Mỗi ngôn ngữ nhận `isBadVersion` theo cách của LeetCode: biến toàn cục trong Python, hàm nhà máy `solution(isBadVersion)` trong JS/TS, lớp cha `VersionControl` trong C#. Bộ kiểm thử còn đếm số lần gọi để bắt lời giải quét tuyến tính.
+
+### Các bước giải
+
+1. `lo = 1`, `hi = n`.
+2. Trong khi `lo < hi`: tính `mid = lo + (hi - lo) / 2` (làm tròn xuống).
+3. Nếu `isBadVersion(mid)` thì `hi = mid`, ngược lại `lo = mid + 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) lần gọi `isBadVersion`.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tìm `true` đầu tiên của mệnh đề đơn điệu"**: khoảng `[lo, hi]`, `hi = mid` khi đúng, `lo = mid + 1` khi sai, dừng khi `lo == hi`. Thuộc lòng mẫu này giúp tránh hầu hết lỗi lệch một.
+- Luôn tự hỏi: bất biến của khoảng là gì, và mỗi nhánh có thực sự thu hẹp khoảng không?
+- Tính `mid` an toàn với tràn số.
+- Tìm kiếm nhị phân không cần mảng; chỉ cần một câu hỏi đúng/sai đơn điệu theo chỉ số.
+
+### Bài nâng cao gợi ý
+
+- [34. Find First and Last Position of Element in Sorted Array](#p0034): tìm vị trí đầu và cuối của một giá trị, chính là hai lần "tìm `true` đầu tiên".
+- [374. Guess Number Higher or Lower](https://leetcode.com/problems/guess-number-higher-or-lower/): một bài tương tác khác, câu trả lời có ba trạng thái.
+- [153. Find Minimum in Rotated Sorted Array](#p0153): tìm điểm xoay của mảng đã xoay; mệnh đề đơn điệu là "phần tử nhỏ hơn hoặc bằng phần tử cuối".
+- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): tìm kiếm nhị phân trên đáp án, mệnh đề là "tốc độ này có kịp không".
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Binary Search)
+- [35. Search Insert Position](#p0035) (Binary Search)
+- [69. Sqrt(x)](#p0069) (Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Binary Search)

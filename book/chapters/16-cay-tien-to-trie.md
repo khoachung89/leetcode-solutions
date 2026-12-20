@@ -206,11 +206,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, String, Trie)
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Depth-First Search, Design, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (String, Trie)
 - [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (String, Trie)
-- [212. Word Search II](#p0212) (String, Trie)
 
 ---
 

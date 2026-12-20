@@ -50,6 +50,7 @@ flowchart TD
 | 67 | [Add Binary](#p0067) | Trung bình | Column addition from the right with a carry bit |
 | 68 | [Text Justification](#p0068) | Khó | Greedy line packing, then spread spaces with divmod (extra to the left) |
 | 214 | [Shortest Palindrome](#p0214) | Khó | KMP failure function on s + '#' + reverse(s) |
+| 273 | [Integer to English Words](#p0273) | Khó | Split into 3-digit groups with scale words |
 
 ---
 
@@ -968,3 +969,97 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 - [6. Zigzag Conversion](#p0006) (String)
 - [8. String to Integer (atoi)](#p0008) (String)
+
+---
+
+## <a id="p0273"></a>273. Integer to English Words
+
+**Độ khó:** Khó · **Tag:** Math, String, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/integer-to-english-words/) · [Lời giải 4 ngôn ngữ](../../hard/0273-integer-to-english-words/)
+
+### Bài toán hỏi gì
+
+Đọc một số nguyên không âm 32 bit thành chữ tiếng Anh: mỗi từ viết hoa chữ cái đầu, các từ cách nhau đúng một dấu cách, không dùng chữ "and".
+
+### Cách nghĩ
+
+- Đây là bài "khó" không phải vì thuật toán mà vì **nhiều trường hợp đặc biệt**. Cách tiếp cận ngây thơ là viết một chuỗi `if` dài cho từng độ dài số, rất dễ sót.
+- **Câu hỏi then chốt:** người bản xứ đọc số lớn như thế nào? Họ chia số thành **nhóm ba chữ số** từ phải sang trái (dấu phẩy trong `2,147,483,647`), đọc từng nhóm như một số nhỏ hơn 1000 rồi gắn từ chỉ hàng: "Billion", "Million", "Thousand". Tiếng Việt cũng vậy: "hai tỷ một trăm bốn mươi bảy triệu...".
+- Vậy bài toán tách thành hai tầng độc lập:
+  1. **Hàm nhỏ** đọc số từ 1 tới 999: chữ số hàng trăm + "Hundred", rồi phần dưới 100. Phần dưới 100 lại có hai trường hợp: từ 10 tới 19 có tên riêng ("Thirteen"), từ 20 trở lên ghép "Forty" + "Two".
+  2. **Vòng lặp ngoài** bóc từng nhóm `num % 1000`, gắn từ chỉ hàng theo vị trí nhóm.
+- **Bẫy chính:** nhóm bằng 0 phải không sinh ra gì, kể cả từ chỉ hàng. `1,000,010` đọc "One Million Ten", không phải "One Million Thousand Ten". Và số 0 là đầu vào duy nhất đọc "Zero".
+- Để tránh dấu cách thừa, gom các từ vào danh sách rồi nối một lần ở cuối, thay vì cộng chuỗi kèm dấu cách.
+
+### Kiến thức cần có trước
+
+- Tách chữ số bằng `%` và `/`.
+- Bảng tra (mảng chuỗi) để ánh xạ số sang chữ, như trong [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) và [13. Roman to Integer](01-mang-va-bang-bam.md#p0013).
+- Chia bài toán lớn thành hàm con tự lặp lại cấu trúc (tư duy đệ quy).
+
+### Ý tưởng và sơ đồ
+
+Tách `1234567` thành các nhóm ba chữ số:
+
+```mermaid
+flowchart TD
+    N["1234567"] --> G0["nhóm 0: 567<br/>Five Hundred Sixty Seven"]
+    N --> G1["nhóm 1: 234 + Thousand<br/>Two Hundred Thirty Four Thousand"]
+    N --> G2["nhóm 2: 1 + Million<br/>One Million"]
+    G2 --> J(["Ghép từ nhóm cao xuống thấp"])
+    G1 --> J
+    G0 --> J
+```
+
+Hàm đọc một nhóm `n` trong `1..999`:
+
+```mermaid
+flowchart TD
+    S["n"] --> H{"n >= 100?"}
+    H -- "Có" --> H1["thêm BELOW_20[n / 100] + 'Hundred'<br/>n = n % 100"]
+    H -- "Không" --> T
+    H1 --> T{"n >= 20?"}
+    T -- "Có" --> T1["thêm TENS[n / 10]<br/>n = n % 10"]
+    T -- "Không" --> U
+    T1 --> U{"n > 0?"}
+    U -- "Có" --> U1["thêm BELOW_20[n]"]
+    U -- "Không" --> R(["trả danh sách từ"])
+    U1 --> R
+```
+
+Nhánh `n >= 20` bị bỏ qua với 10..19, nên các số này rơi thẳng xuống `BELOW_20` và lấy đúng tên riêng.
+
+### Các bước giải
+
+1. Nếu `num = 0`, trả về `"Zero"`.
+2. `scale = 0`. Khi `num > 0`:
+   - `group = num % 1000`; nếu khác 0, đọc nhóm bằng hàm nhỏ, thêm `SCALES[scale]` nếu không rỗng, rồi đặt các từ này lên **trước** kết quả hiện có;
+   - `num /= 1000`, `scale += 1`.
+3. Nối các từ bằng một dấu cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) với số 32 bit (tối đa 4 nhóm, mỗi nhóm vài từ); tổng quát là O(log n).
+- **Bộ nhớ:** O(1) theo cùng lý do.
+
+### Sau bài này bạn nên biết
+
+- Bài "nhiều trường hợp" nên được **phân tầng**: tìm đơn vị lặp lại (nhóm ba chữ số), viết hàm cho đơn vị đó, rồi ghép.
+- Dùng bảng tra thay cho chuỗi `if`/`switch` dài; lỗi chính tả trong bảng (ví dụ "Fourty") là lỗi hay gặp, nên kiểm thử đủ mọi chữ số.
+- Kiểm thử biên: 0, số tròn (100, 1000, 1000000), nhóm giữa bằng 0 (1000010), số lớn nhất `2^31 - 1`.
+- Gom từ vào danh sách rồi nối một lần để không bao giờ có dấu cách thừa.
+
+### Bài nâng cao gợi ý
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012): chuyển số sang số La Mã, cùng kiểu bảng tra và tách theo hàng.
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013): chiều ngược lại, đọc số La Mã thành số.
+- [168. Excel Sheet Column Title](05-toan-va-bit.md#p0168): đổi số sang tên cột Excel, một hệ cơ số "lệch" cần cẩn thận biên.
+- [8. String to Integer (atoi)](#p0008): phân tích chuỗi thành số với nhiều trường hợp biên (dấu, khoảng trắng, tràn số).
+
+### Bài liên quan (cùng tag)
+
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Recursion, String)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Math, Recursion, String)
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math, Recursion)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)

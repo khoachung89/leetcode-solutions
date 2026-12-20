@@ -458,7 +458,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042): nước đọng ở mỗi cột phụ thuộc vào cột cao nhất bên trái và bên phải; cùng kỹ thuật hai lượt.
-- [238. Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/): tích tiền tố nhân tích hậu tố, hai lượt quét ngược chiều.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): tích tiền tố nhân tích hậu tố, hai lượt quét ngược chiều.
 - [134. Gas Station](#p0134): một bài tham lam trên mảng giải trong một lượt.
 
 ### Bài liên quan (cùng tag)

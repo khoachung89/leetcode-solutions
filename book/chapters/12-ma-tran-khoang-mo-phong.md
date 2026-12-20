@@ -48,6 +48,7 @@ flowchart TD
 | 56 | [Merge Intervals](#p0056) | Trung bình | Sort by start, then extend or open a new interval in one sweep |
 | 57 | [Insert Interval](#p0057) | Trung bình | Three-phase linear scan: copy before, absorb overlaps, copy after |
 | 59 | [Spiral Matrix II](#p0059) | Trung bình | Fill ring by ring with four shrinking boundaries |
+| 289 | [Game of Life](#p0289) | Trung bình | In-place simulation storing the next state in a second bit |
 
 ---
 
@@ -215,11 +216,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
-- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Matrix)
 
 ---
 
@@ -469,8 +470,95 @@ Với `n` chẵn, vòng cuối là khung 2 x 2, đủ bốn lượt và không c
 ### Bài liên quan (cùng tag)
 
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
-- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Matrix)
+
+---
+
+## <a id="p0289"></a>289. Game of Life
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/game-of-life/) · [Lời giải 4 ngôn ngữ](../../medium/0289-game-of-life/)
+
+### Bài toán hỏi gì
+
+Cho một lưới 0/1 (0 là ô chết, 1 là ô sống), tính trạng thái của **thế hệ kế tiếp** trong trò chơi Game of Life của Conway và ghi đè lên chính lưới đó. Trạng thái mới của mỗi ô phụ thuộc vào trạng thái hiện tại của nó và số ô sống trong tám ô lân cận.
+
+### Cách nghĩ
+
+- **Cách thẳng thắn:** sao chép lưới, đọc từ bản sao, ghi vào lưới gốc. Đúng, O(mn) bộ nhớ phụ.
+- **Vì sao không ghi đè trực tiếp được?** Mọi ô phải cập nhật **đồng thời**. Nếu ghi trạng thái mới cho ô `(0, 0)` ngay, thì khi tính ô `(0, 1)` ta sẽ đếm nhầm trạng thái mới của hàng xóm.
+- **Câu hỏi mở khóa:** *"Có thể cất cả trạng thái cũ lẫn mới trong cùng một ô không?"* Ô chỉ cần 1 bit nhưng là cả một số nguyên. Dùng **bit 0** cho trạng thái hiện tại, **bit 1** cho trạng thái kế tiếp. Khi đếm hàng xóm chỉ đọc `cell & 1`, nên phần ta đã ghi vào bit 1 không gây nhiễu.
+- Cuối cùng một lượt dịch phải `cell >>= 1` biến trạng thái mới thành trạng thái hiện tại.
+- **Rút gọn luật:** thay vì bốn luật rời rạc, chỉ cần một điều kiện: ô sống ở thế hệ sau **khi và chỉ khi** có đúng 3 hàng xóm sống, hoặc đang sống và có đúng 2 hàng xóm sống.
+- Đây cùng tinh thần với [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): muốn làm tại chỗ thì tìm "chỗ trống" trong chính dữ liệu để cất thông tin phụ.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận và tám hướng lân cận, cắt theo biên lưới.
+- Phép toán bit cơ bản: `&`, `|`, `>>`.
+- Ý tưởng mã hóa thông tin phụ ngay trong ma trận: [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073).
+
+### Ý tưởng và sơ đồ
+
+Hai bit trong mỗi ô cho bốn trạng thái trung gian:
+
+```mermaid
+flowchart LR
+    A["0 = 00<br/>chết → chết"] --- B["1 = 01<br/>sống → chết"]
+    B --- C["2 = 10<br/>chết → sống"]
+    C --- D["3 = 11<br/>sống → sống"]
+```
+
+Quy trình cho một ô trong lượt 1:
+
+```mermaid
+flowchart TD
+    S["Ô (i, j)"] --> C["live = tổng (board[r][c] & 1)<br/>của tối đa 8 hàng xóm"]
+    C --> Q1{"live == 3?"}
+    Q1 -- "Có" --> SET["board[i][j] |= 2"]
+    Q1 -- "Không" --> Q2{"live == 2 và<br/>board[i][j] & 1 == 1?"}
+    Q2 -- "Có" --> SET
+    Q2 -- "Không" --> KEEP["Giữ nguyên (bit 1 = 0: chết ở thế hệ sau)"]
+    SET --> N(["Sang ô tiếp theo"])
+    KEEP --> N
+```
+
+Ví dụ hàng `[1, 1, 1]` (lưới 1×3): hai ô ở mép chỉ có 1 hàng xóm sống nên chết; ô giữa có 2 hàng xóm và đang sống nên sống tiếp. Kết quả `[0, 1, 0]`.
+
+### Các bước giải
+
+1. Với mỗi ô `(i, j)`, đếm `live` bằng cách cộng `board[r][c] & 1` trên các ô trong khung 3×3 quanh nó (trừ chính nó, trong biên lưới).
+2. Nếu `live == 3`, hoặc `live == 2` và ô đang sống, đặt bit 1: `board[i][j] |= 2`.
+3. Sau khi xong toàn lưới, duyệt lại và gán `board[i][j] >>= 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô xem tối đa 8 hàng xóm.
+- **Bộ nhớ:** O(1) bộ nhớ phụ.
+
+### Sau bài này bạn nên biết
+
+- Mô phỏng "cập nhật đồng thời" cần tách **đọc trạng thái cũ** và **ghi trạng thái mới**; nếu không có bản sao thì mã hóa cả hai vào cùng một ô.
+- Kỹ thuật **trạng thái trung gian** (dùng bit, số âm, hay giá trị đặc biệt như 2, 3) áp dụng được cho nhiều bài ma trận tại chỗ.
+- Cẩn thận biên: dùng `max(0, i - 1)` và `min(m, i + 2)` gọn hơn tám câu `if`.
+- Nhớ loại trừ chính ô đang xét khi đếm hàng xóm, lỗi rất hay gặp.
+- Nếu lưới vô hạn hoặc rất thưa, nên lưu tập các ô sống thay vì cả ma trận.
+
+### Bài nâng cao gợi ý
+
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): dùng hàng và cột đầu làm vùng đánh dấu để làm tại chỗ.
+- [48. Rotate Image](#p0048): một phép biến đổi ma trận tại chỗ khác, xoay bằng chuyển vị rồi lật.
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): duyệt lân cận trên lưới, nhưng lan truyền bằng DFS/BFS.
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130): đánh dấu tạm các ô bằng một giá trị đặc biệt rồi khôi phục, cùng tinh thần trạng thái trung gian.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)

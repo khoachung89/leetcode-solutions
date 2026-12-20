@@ -112,7 +112,7 @@ flowchart TD
 
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220): dùng xô có độ rộng bằng ngưỡng giá trị để kiểm tra hai số gần nhau trong O(n).
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): một bài O(n) khác dựa vào việc đáp án nằm trong một khoảng giá trị giới hạn.
-- [287. Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/): nguyên lý chuồng bồ câu áp dụng cùng binary search hoặc phát hiện chu trình.
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): nguyên lý chuồng bồ câu áp dụng cùng binary search hoặc phát hiện chu trình.
 - [912. Sort an Array](https://leetcode.com/problems/sort-an-array/): luyện cài đặt các thuật toán sắp xếp, kể cả counting sort và radix sort.
 
 ### Bài liên quan (cùng tag)
@@ -197,7 +197,7 @@ flowchart LR
 - [347. Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/): đếm tần suất rồi chọn `k` phần tử lớn nhất, bằng heap, quickselect hoặc bucket.
 - [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): quickselect theo khoảng cách, trả về cả `k` phần tử chứ không chỉ một.
 - [703. Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/): dữ liệu đến dần, min-heap kích thước `k` là lựa chọn tự nhiên.
-- [295. Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/): giữ trung vị động bằng hai heap.
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): giữ trung vị động bằng hai heap.
 
 ### Bài liên quan (cùng tag)
 

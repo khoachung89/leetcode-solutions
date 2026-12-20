@@ -1,6 +1,6 @@
 # Easy problems
 
-44 solved. Back to the [main index](../README.md).
+59 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -48,3 +48,18 @@
 | 206 | [Reverse Linked List](0206-reverse-linked-list/solution.md) | Easy | Linked List, Recursion | Iterative pointer reversal with prev/cur |
 | 217 | [Contains Duplicate](0217-contains-duplicate/solution.md) | Easy | Array, Hash Table, Sorting | Hash set of values seen so far |
 | 219 | [Contains Duplicate II](0219-contains-duplicate-ii/solution.md) | Easy | Array, Hash Table, Sliding Window | Hash map of each value's latest index |
+| 225 | [Implement Stack using Queues](0225-implement-stack-using-queues/solution.md) | Easy | Stack, Design, Queue | Single queue rotated after each push |
+| 226 | [Invert Binary Tree](0226-invert-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Swap the children of every node during a traversal |
+| 228 | [Summary Ranges](0228-summary-ranges/solution.md) | Easy | Array | Linear scan grouping runs of consecutive values |
+| 231 | [Power of Two](0231-power-of-two/solution.md) | Easy | Math, Bit Manipulation, Recursion | Single set bit check with n & (n - 1) |
+| 232 | [Implement Queue using Stacks](0232-implement-queue-using-stacks/solution.md) | Easy | Stack, Design, Queue | Inbox and outbox stacks, refill outbox only when empty |
+| 234 | [Palindrome Linked List](0234-palindrome-linked-list/solution.md) | Easy | Linked List, Two Pointers, Stack, Recursion | Fast/slow pointers to the middle, reverse the second half, compare |
+| 242 | [Valid Anagram](0242-valid-anagram/solution.md) | Easy | Hash Table, String, Sorting | Letter count array: add for one string, subtract for the other |
+| 257 | [Binary Tree Paths](0257-binary-tree-paths/solution.md) | Easy | String, Backtracking, Tree, Depth-First Search, Binary Tree | DFS carrying the path text, record it at each leaf |
+| 258 | [Add Digits](0258-add-digits/solution.md) | Easy | Math, Simulation, Number Theory | Digital root formula (mod 9) |
+| 263 | [Ugly Number](0263-ugly-number/solution.md) | Easy | Math | Divide out the factors 2, 3 and 5 |
+| 268 | [Missing Number](0268-missing-number/solution.md) | Easy | Array, Hash Table, Math, Binary Search, Bit Manipulation, Sorting | XOR of indices and values |
+| 278 | [First Bad Version](0278-first-bad-version/solution.md) | Easy | Binary Search, Interactive | Binary search for the first true of a monotone predicate |
+| 283 | [Move Zeroes](0283-move-zeroes/solution.md) | Easy | Array, Two Pointers | Read/write pointers, swapping non-zeros forward |
+| 290 | [Word Pattern](0290-word-pattern/solution.md) | Easy | Hash Table, String | Two hash maps enforcing a one-to-one mapping |
+| 292 | [Nim Game](0292-nim-game/solution.md) | Easy | Math, Brainteaser, Minimax, Game Theory, Nim Game, Impartial Game | Game theory: losing positions are multiples of 4 |

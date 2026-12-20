@@ -58,6 +58,13 @@ flowchart TD
 | 201 | [Bitwise AND of Numbers Range](#p0201) | Trung bình | Common binary prefix of the two bounds |
 | 202 | [Happy Number](#p0202) | Dễ | Floyd's cycle detection on the digit-square sequence |
 | 204 | [Count Primes](#p0204) | Trung bình | Sieve of Eratosthenes starting each prime's sweep at its square |
+| 223 | [Rectangle Area](#p0223) | Trung bình | Inclusion-exclusion with the clamped overlap rectangle |
+| 231 | [Power of Two](#p0231) | Dễ | Single set bit check with n & (n - 1) |
+| 233 | [Number of Digit One](#p0233) | Khó | Count ones per decimal position from the high, current and low parts |
+| 258 | [Add Digits](#p0258) | Dễ | Digital root formula (mod 9) |
+| 260 | [Single Number III](#p0260) | Trung bình | XOR, then split by the lowest differing bit |
+| 263 | [Ugly Number](#p0263) | Dễ | Divide out the factors 2, 3 and 5 |
+| 292 | [Nim Game](#p0292) | Dễ | Game theory: losing positions are multiples of 4 |
 
 ---
 
@@ -219,7 +226,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [125. Valid Palindrome](02-hai-con-tro.md#p0125): palindrome trên chuỗi với ký tự cần bỏ qua, dùng hai con trỏ.
-- [234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/): cùng ý tưởng "đảo nửa sau rồi so", nhưng trên danh sách liên kết.
+- [234. Palindrome Linked List](06-danh-sach-lien-ket.md#p0234): cùng ý tưởng "đảo nửa sau rồi so", nhưng trên danh sách liên kết.
 - [7. Reverse Integer](#p0007): đảo cả số, nơi tràn số thực sự là vấn đề.
 
 ### Bài liên quan (cùng tag)
@@ -313,10 +320,10 @@ flowchart TD
 
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, Math)
 - [89. Gray Code](#p0089) (Bit Manipulation, Math)
+- [231. Power of Two](#p0231) (Bit Manipulation, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Bit Manipulation, Math)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
 - [7. Reverse Integer](#p0007) (Math)
-- [9. Palindrome Number](#p0009) (Math)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
 
 ---
 
@@ -400,10 +407,10 @@ Mũi tên liền là lời gọi (n giảm một nửa), mũi tên đứt là gi
 
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math, Recursion)
 - [60. Permutation Sequence](#p0060) (Math, Recursion)
-- [7. Reverse Integer](#p0007) (Math)
-- [9. Palindrome Number](#p0009) (Math)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Recursion)
+- [231. Power of Two](#p0231) (Math, Recursion)
+- [233. Number of Digit One](#p0233) (Math, Recursion)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Math, Recursion)
 
 ---
 
@@ -477,10 +484,10 @@ flowchart LR
 
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math, Recursion)
 - [50. Pow(x, n)](#p0050) (Math, Recursion)
-- [7. Reverse Integer](#p0007) (Math)
-- [9. Palindrome Number](#p0009) (Math)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Recursion)
+- [231. Power of Two](#p0231) (Math, Recursion)
+- [233. Number of Digit One](#p0233) (Math, Recursion)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Math, Recursion)
 
 ---
 
@@ -560,8 +567,8 @@ Cách xây phản chiếu (cùng kết quả): bắt đầu với `[0]`; với m
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, Math)
 - [78. Subsets](09-quay-lui.md#p0078) (Backtracking, Bit Manipulation)
 - [90. Subsets II](09-quay-lui.md#p0090) (Backtracking, Bit Manipulation)
-- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
-- [7. Reverse Integer](#p0007) (Math)
+- [231. Power of Two](#p0231) (Bit Manipulation, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Bit Manipulation, Math)
 
 ---
 
@@ -626,13 +633,13 @@ flowchart TD
 - XOR là công cụ "**triệt tiêu theo cặp**": bất cứ khi nào đề nói "mọi thứ xuất hiện hai lần trừ...", hãy nghĩ tới XOR.
 - XOR = cộng modulo 2 trên từng bit. Đổi modulo 2 thành modulo k là cách tổng quát hóa (xem [137. Single Number II](#p0137)).
 - Mẹo này không cần biết khoảng giá trị và không lo tràn số, khác với cách dùng tổng.
-- XOR cả mảng còn cho biết **XOR của hai số lẻ loi** khi có hai số như vậy; từ đó tách chúng ra bằng một bit khác nhau ([260. Single Number III](https://leetcode.com/problems/single-number-iii/)).
+- XOR cả mảng còn cho biết **XOR của hai số lẻ loi** khi có hai số như vậy; từ đó tách chúng ra bằng một bit khác nhau ([260. Single Number III](#p0260)).
 
 ### Bài nâng cao gợi ý
 
 - [137. Single Number II](#p0137): mọi số xuất hiện ba lần trừ một; XOR không còn đủ, cần đếm bit modulo 3.
-- [260. Single Number III](https://leetcode.com/problems/single-number-iii/): có hai số lẻ loi; XOR toàn mảng rồi chia nhóm theo một bit khác nhau.
-- [268. Missing Number](https://leetcode.com/problems/missing-number/): XOR các chỉ số với các giá trị để tìm số bị thiếu.
+- [260. Single Number III](#p0260): có hai số lẻ loi; XOR toàn mảng rồi chia nhóm theo một bit khác nhau.
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268): XOR các chỉ số với các giá trị để tìm số bị thiếu.
 - [389. Find the Difference](https://leetcode.com/problems/find-the-difference/): cùng mẹo XOR, áp dụng trên ký tự của hai chuỗi.
 
 ### Bài liên quan (cùng tag)
@@ -640,9 +647,9 @@ flowchart TD
 - [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
 - [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
 - [137. Single Number II](#p0137) (Array, Bit Manipulation)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [260. Single Number III](#p0260) (Array, Bit Manipulation)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation)
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Bit Manipulation)
 
 ---
 
@@ -721,7 +728,7 @@ Với `nums = [2, 2, 3, 2]` (nhị phân `10, 10, 11, 10`): bit 1 bật bốn l�
 ### Bài nâng cao gợi ý
 
 - [136. Single Number](#p0136): phiên bản "hai lần", nền tảng của bài này.
-- [260. Single Number III](https://leetcode.com/problems/single-number-iii/): hai số lẻ loi, mỗi số khác xuất hiện hai lần.
+- [260. Single Number III](#p0260): hai số lẻ loi, mỗi số khác xuất hiện hai lần.
 - [191. Number of 1 Bits](#p0191): luyện thao tác đếm bit cơ bản.
 - [29. Divide Two Integers](#p0029): một bài khác cần tư duy theo từng bit và cẩn thận với bit dấu.
 
@@ -730,9 +737,9 @@ Với `nums = [2, 2, 3, 2]` (nhị phân `10, 10, 11, 10`): bit 1 bật bốn l�
 - [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
 - [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
 - [136. Single Number](#p0136) (Array, Bit Manipulation)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [260. Single Number III](#p0260) (Array, Bit Manipulation)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation)
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Bit Manipulation)
 
 ---
 
@@ -816,12 +823,12 @@ Khi cố định `(3, 2)` thì `(4, 1)`, `(2, 3)`, `(1, 4)` cho các vector `(1,
 
 ### Bài liên quan (cùng tag)
 
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
-- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
 
 ---
 
@@ -1299,7 +1306,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [231. Power of Two](https://leetcode.com/problems/power-of-two/): áp dụng trực tiếp `n & (n - 1)`.
+- [231. Power of Two](#p0231): áp dụng trực tiếp `n & (n - 1)`.
 - [338. Counting Bits](https://leetcode.com/problems/counting-bits/): đếm bit cho mọi số từ 0 tới n; `bits[i] = bits[i & (i - 1)] + 1` là quy hoạch động dựa đúng trên mẹo này.
 - [461. Hamming Distance](https://leetcode.com/problems/hamming-distance/): XOR hai số rồi đếm bit 1.
 - [201. Bitwise AND of Numbers Range](#p0201): cũng dùng `n & (n - 1)` để "gọt" bit thấp cho tới khi gặp tiền tố chung.
@@ -1383,7 +1390,7 @@ Biến thể tương đương: khi `right > left`, gán `right = right & (right 
 
 - [191. Number of 1 Bits](#p0191): luyện mẹo `n & (n - 1)` dùng trong biến thể của bài này.
 - [190. Reverse Bits](#p0190): luyện đọc và ghi từng bit.
-- [231. Power of Two](https://leetcode.com/problems/power-of-two/): một dòng `n & (n - 1)` nữa, củng cố trực giác về bit thấp nhất.
+- [231. Power of Two](#p0231): một dòng `n & (n - 1)` nữa, củng cố trực giác về bit thấp nhất.
 - [338. Counting Bits](https://leetcode.com/problems/counting-bits/): kết hợp quan sát về bit với quy hoạch động.
 
 ### Bài liên quan (cùng tag)
@@ -1466,8 +1473,8 @@ Cấu trúc này giống chữ "rho" (ρ): một đoạn "đuôi" rồi đến m
 
 - [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141): phát hiện chu trình trong danh sách liên kết, nền tảng của Floyd.
 - [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): tìm điểm bắt đầu của chu trình, bước thứ hai của Floyd.
-- [287. Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/): coi mảng là hàm `i → nums[i]` và dùng Floyd để tìm số trùng.
-- [258. Add Digits](https://leetcode.com/problems/add-digits/): một bài khác về lặp trên chữ số, có lời giải toán học O(1).
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): coi mảng là hàm `i → nums[i]` và dùng Floyd để tìm số trùng.
+- [258. Add Digits](#p0258): một bài khác về lặp trên chữ số, có lời giải toán học O(1).
 
 ### Bài liên quan (cùng tag)
 
@@ -1546,8 +1553,8 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [263. Ugly Number](https://leetcode.com/problems/ugly-number/): phân tích một số theo vài ước nguyên tố cố định.
-- [264. Ugly Number II](https://leetcode.com/problems/ugly-number-ii/): sinh dãy số theo thứ tự từ các ước nguyên tố, dùng nhiều con trỏ.
+- [263. Ugly Number](#p0263): phân tích một số theo vài ước nguyên tố cố định.
+- [264. Ugly Number II](10-quy-hoach-dong.md#p0264): sinh dãy số theo thứ tự từ các ước nguyên tố, dùng nhiều con trỏ.
 - [1175. Prime Arrangements](https://leetcode.com/problems/prime-arrangements/): dùng chính phép đếm số nguyên tố của bài này rồi kết hợp tổ hợp.
 
 ### Bài liên quan (cùng tag)
@@ -1557,4 +1564,583 @@ flowchart LR
 - [149. Max Points on a Line](#p0149) (Array, Math)
 - [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
 - [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [258. Add Digits](#p0258) (Math, Number Theory)
+
+---
+
+## <a id="p0223"></a>223. Rectangle Area
+
+**Độ khó:** Trung bình · **Tag:** Math, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/rectangle-area/) · [Lời giải 4 ngôn ngữ](../../medium/0223-rectangle-area/)
+
+### Bài toán hỏi gì
+
+Cho hai hình chữ nhật có cạnh song song với các trục, mỗi hình xác định bởi góc dưới trái và góc trên phải. Tính tổng diện tích mặt phẳng mà hai hình phủ lên, phần chồng nhau chỉ tính một lần.
+
+### Cách nghĩ
+
+- **Cách dễ sai:** liệt kê các kiểu vị trí tương đối (rời nhau, chồng một góc, lồng nhau, chồng một cạnh…) rồi xử lý từng trường hợp. Có rất nhiều trường hợp và gần như chắc chắn sót một cái.
+- **Nguyên lý bù trừ:** diện tích hợp = diện tích A + diện tích B − diện tích giao. Bài toán quy về việc tính **phần giao**.
+- **Quan sát then chốt:** giao của hai hình chữ nhật song song trục vẫn là một hình chữ nhật, và ta có thể xét **từng trục riêng biệt**. Trên trục x, phần giao là giao của hai đoạn `[ax1, ax2]` và `[bx1, bx2]`, tức từ `max(ax1, bx1)` tới `min(ax2, bx2)`. Trục y tương tự.
+- Nếu đầu cuối nhỏ hơn đầu đầu thì hai đoạn không giao: kẹp độ dài về 0. Một dòng `max(0, …)` thay cho toàn bộ đống `if`.
+
+### Kiến thức cần có trước
+
+- Giao của hai đoạn thẳng trên một trục: `[max(trái), min(phải)]`.
+- Nguyên lý bù trừ (inclusion–exclusion) với hai tập.
+- Chú ý tràn số với kiểu số nguyên 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Giao trên mỗi trục được tính độc lập:
+
+```mermaid
+flowchart LR
+    X["Trục x:<br/>w = min(ax2, bx2) - max(ax1, bx1)"] --> CX["w = max(0, w)"]
+    Y["Trục y:<br/>h = min(ay2, by2) - max(ay1, by1)"] --> CY["h = max(0, h)"]
+    CX --> O["Giao = w · h"]
+    CY --> O
+    O --> R(["Kết quả = A + B - w · h"])
+```
+
+Ví dụ A = `(-3, 0)` đến `(3, 4)`, B = `(0, -1)` đến `(9, 2)`:
+
+```mermaid
+flowchart TD
+    A1["A = 6 · 4 = 24"] --> S["Tổng 24 + 27 = 51"]
+    B1["B = 9 · 3 = 27"] --> S
+    I["Giao x: từ 0 đến 3, w = 3<br/>Giao y: từ 0 đến 2, h = 2"] --> G["Giao = 6"]
+    S --> R(["51 - 6 = 45"])
+    G --> R
+```
+
+### Các bước giải
+
+1. Tính diện tích từng hình: `(x2 - x1) * (y2 - y1)`.
+2. `w = max(0, min(ax2, bx2) - max(ax1, bx1))`.
+3. `h = max(0, min(ay2, by2) - max(ay1, by1))`.
+4. Trả về `A + B - w * h`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), chỉ vài phép tính.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài hình học song song trục thường **tách được theo từng trục**: biến bài 2D thành hai bài 1D về giao đoạn.
+- Dùng `max(0, …)` để gộp trường hợp "không giao" vào công thức chung thay vì viết nhánh riêng.
+- Kiểm tra giới hạn: với tọa độ trong khoảng ±10⁴, mỗi diện tích tối đa 4·10⁸ và tổng tối đa 8·10⁸, vẫn vừa `int`. Nếu tọa độ lớn hơn, hãy dùng `long`; và đừng tính `min - max` theo cách có thể tràn khi hai đầu ở hai cực.
+
+### Bài nâng cao gợi ý
+
+- [836. Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/): chỉ hỏi hai hình có giao (với diện tích dương) không, dùng đúng điều kiện `w > 0 và h > 0`.
+- [850. Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/): hợp của nhiều hình chữ nhật; cần nén tọa độ hoặc quét đường.
+- [391. Perfect Rectangle](https://leetcode.com/problems/perfect-rectangle/): kiểm tra nhiều hình nhỏ có ghép khít thành một hình lớn không.
+
+### Bài liên quan (cùng tag)
+
+- [149. Max Points on a Line](#p0149) (Geometry, Math)
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+
+---
+
+## <a id="p0231"></a>231. Power of Two
+
+**Độ khó:** Dễ · **Tag:** Math, Bit Manipulation, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/power-of-two/) · [Lời giải 4 ngôn ngữ](../../easy/0231-power-of-two/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên có dấu 32 bit `n`, kiểm tra xem `n` có bằng 2 mũ một số nguyên không âm nào đó hay không (1, 2, 4, 8, ...).
+
+### Cách nghĩ
+
+- **Ngây thơ:** chia `n` cho 2 liên tục khi còn chẵn, cuối cùng xem có còn lại đúng 1 không. Cách này đúng, mất O(log n), nhưng chưa khai thác bản chất của bài.
+- **Đặt câu hỏi đúng:** lũy thừa của 2 trông như thế nào **trong hệ nhị phân**? `1 = 1`, `2 = 10`, `4 = 100`, `8 = 1000`... Luôn là **đúng một bit 1**, phía sau toàn bit 0.
+- Vậy bài toán trở thành: "`n` dương và có đúng một bit 1?". Câu hỏi này có một mẹo kinh điển: phép `n & (n - 1)` **xóa bit 1 thấp nhất** của `n`.
+  - Khi trừ 1, bit 1 thấp nhất biến thành 0, còn mọi bit 0 phía dưới nó biến thành 1. Các bit phía trên giữ nguyên.
+  - AND với `n` thì phần phía dưới (và chính bit đó) thành 0, phần phía trên giữ nguyên.
+- Nếu `n` chỉ có một bit 1 thì sau khi xóa, kết quả bằng 0. Nếu có từ hai bit 1 trở lên, vẫn còn bit sống sót nên kết quả khác 0.
+- **Cạm bẫy:** số 0 và số âm không bao giờ là lũy thừa của 2. Đặc biệt số âm nhỏ nhất của kiểu 32 bit chỉ có duy nhất bit dấu bằng 1, nên nếu quên điều kiện `n > 0` nó sẽ "lọt" qua phép kiểm tra.
+
+### Kiến thức cần có trước
+
+- Biểu diễn nhị phân của số nguyên, bù hai cho số âm.
+- Các phép toán bit: AND (`&`), dịch bit.
+
+### Ý tưởng và sơ đồ
+
+So sánh hai trường hợp `n = 8` và `n = 12`:
+
+```mermaid
+flowchart LR
+    A["n = 8<br/>1000"] --> B["n - 1 = 7<br/>0111"]
+    B --> C["n & (n-1)<br/>0000"]
+    C --> D(["= 0: là lũy thừa của 2"])
+    E["n = 12<br/>1100"] --> F["n - 1 = 11<br/>1011"]
+    F --> G["n & (n-1)<br/>1000"]
+    G --> H(["khác 0: không phải"])
+```
+
+Toàn bộ lời giải là một phép kiểm tra:
+
+```mermaid
+flowchart TD
+    S["Nhận n"] --> Q1{"n > 0?"}
+    Q1 -- "Không" --> F1(["Sai"])
+    Q1 -- "Có" --> Q2{"n & (n - 1) == 0?"}
+    Q2 -- "Có" --> T(["Đúng"])
+    Q2 -- "Không" --> F2(["Sai"])
+```
+
+### Các bước giải
+
+1. Nếu `n <= 0`, trả về sai.
+2. Trả về kết quả của phép so sánh `(n & (n - 1)) == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), chỉ một phép trừ, một phép AND và một phép so sánh.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẹo `n & (n - 1)` xóa bit 1 thấp nhất. Lặp lại mẹo này cho tới khi `n` bằng 0 sẽ **đếm số bit 1** trong thời gian tỉ lệ với số bit 1.
+- Mẹo đi kèm: `n & -n` giữ lại **chỉ** bit 1 thấp nhất.
+- Khi một tính chất số học "đẹp" (lũy thừa của 2, chẵn lẻ, chia hết cho 2^k), hãy thử nhìn nó dưới dạng nhị phân.
+- Luôn xét riêng 0 và số âm với các bài về bit.
+
+### Bài nâng cao gợi ý
+
+- [191. Number of 1 Bits](#p0191): đếm số bit 1, dùng đúng mẹo `n & (n - 1)`.
+- [342. Power of Four](https://leetcode.com/problems/power-of-four/): thêm điều kiện bit 1 duy nhất phải nằm ở vị trí chẵn.
+- [326. Power of Three](https://leetcode.com/problems/power-of-three/): không còn mẹo nhị phân, phải nghĩ cách khác (chia liên tục hoặc dùng ước của lũy thừa 3 lớn nhất).
+- [338. Counting Bits](https://leetcode.com/problems/counting-bits/): đếm bit 1 cho mọi số từ 0 đến n bằng quy hoạch động trên bit.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math, Recursion)
+- [29. Divide Two Integers](#p0029) (Bit Manipulation, Math)
+- [50. Pow(x, n)](#p0050) (Math, Recursion)
+- [60. Permutation Sequence](#p0060) (Math, Recursion)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, Math)
+- [89. Gray Code](#p0089) (Bit Manipulation, Math)
+
+---
+
+## <a id="p0233"></a>233. Number of Digit One
+
+**Độ khó:** Khó · **Tag:** Math, Dynamic Programming, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-digit-one/) · [Lời giải 4 ngôn ngữ](../../hard/0233-number-of-digit-one/)
+
+### Bài toán hỏi gì
+
+Viết ra tất cả các số nguyên từ 0 đến `n`. Hỏi chữ số `1` xuất hiện tổng cộng bao nhiêu lần trong tất cả các số đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt từng số từ 0 đến `n` và đếm chữ số 1 trong mỗi số. Mất O(n log n); với `n` cỡ 10^9 thì quá chậm.
+- **Đổi góc nhìn:** thay vì hỏi "số này có bao nhiêu chữ số 1?", hãy hỏi theo **cột**: "ở **hàng đơn vị**, có bao nhiêu số trong `0..n` mang chữ số 1? Ở **hàng chục** thì sao? Hàng trăm?". Mỗi chữ số 1 được viết ra nằm ở đúng một hàng, nên cộng các cột lại là ra đáp án. Chỉ có khoảng 10 hàng, nên mỗi cột phải tính được bằng công thức.
+- **Quan sát chu kỳ:** ở hàng có giá trị `m` (1, 10, 100, ...), chữ số tại hàng đó lặp lại theo chu kỳ độ dài `10m`: `m` số mang chữ số 0, rồi `m` số mang chữ số 1, rồi `m` số mang chữ số 2, ... Mỗi chu kỳ đầy đủ góp **đúng `m`** số có chữ số 1 ở hàng này.
+- Tách `n` thành ba phần quanh hàng đang xét: `high` (các chữ số bên trái), `cur` (chữ số tại hàng), `low` (các chữ số bên phải).
+  - Có `high` chu kỳ đầy đủ: góp `high * m`.
+  - Chu kỳ cuối dở dang phụ thuộc `cur`:
+    - `cur = 0`: chưa chạm tới khối chữ số 1, góp 0;
+    - `cur = 1`: đang ở giữa khối, chỉ các số từ `...1000` tới `n` có chữ số 1, góp `low + 1`;
+    - `cur >= 2`: đã đi qua trọn khối, góp `m`.
+- Đây là dạng đơn giản nhất của **quy hoạch động theo chữ số (digit DP)**: đếm theo từng vị trí chữ số, phân biệt "đã nhỏ hơn hẳn" (phần `high` đầy đủ) và "đang bám sát giới hạn `n`" (chu kỳ cuối).
+
+### Kiến thức cần có trước
+
+- Hệ thập phân: giá trị theo hàng, chia nguyên và chia lấy dư để tách chữ số.
+- Kỹ thuật đếm "theo cột" thay vì "theo hàng" (đổi thứ tự lấy tổng).
+- Tràn số: `m * 10` có thể vượt giới hạn `int` khi `n` gần 10^9.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 1314`, xét lần lượt từng hàng:
+
+```mermaid
+flowchart TD
+    N["n = 1314"] --> U["Hàng đơn vị, m = 1<br/>high = 131, cur = 4, low = 0<br/>131·1 + 1 = 132"]
+    N --> T["Hàng chục, m = 10<br/>high = 13, cur = 1, low = 4<br/>13·10 + (4 + 1) = 135"]
+    N --> H["Hàng trăm, m = 100<br/>high = 1, cur = 3, low = 14<br/>1·100 + 100 = 200"]
+    N --> K["Hàng nghìn, m = 1000<br/>high = 0, cur = 1, low = 314<br/>0 + (314 + 1) = 315"]
+    U --> S(["Tổng = 132 + 135 + 200 + 315 = 782"])
+    T --> S
+    H --> S
+    K --> S
+```
+
+Quyết định phần đóng góp của chu kỳ cuối ở mỗi hàng:
+
+```mermaid
+flowchart TD
+    A["Tại hàng m: cộng high · m"] --> Q{"cur là bao nhiêu?"}
+    Q -- "cur = 0" --> Z["Cộng 0"]
+    Q -- "cur = 1" --> O["Cộng low + 1"]
+    Q -- "cur >= 2" --> M["Cộng m"]
+    Z --> NX["m = m · 10, sang hàng kế"]
+    O --> NX
+    M --> NX
+```
+
+Kiểm tra nhanh với `n = 13`: hàng đơn vị góp `1·1 + 1 = 2` (số 1 và 11), hàng chục góp `0 + (3 + 1) = 4` (10, 11, 12, 13). Tổng 6, khớp với đếm tay.
+
+### Các bước giải
+
+1. Đặt `total = 0`, `m = 1`.
+2. Khi `m <= n`:
+   1. `high = n / (10m)`, `cur = (n / m) % 10`, `low = n % m`.
+   2. Cộng `high * m` vào `total`.
+   3. Nếu `cur > 1` cộng thêm `m`; nếu `cur == 1` cộng thêm `low + 1`.
+   4. `m = m * 10`.
+3. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), mỗi chữ số của `n` xử lý một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Đếm theo cột:** khi phải cộng một đại lượng trên rất nhiều số, hãy đổi thứ tự lấy tổng: đếm theo từng vị trí (chữ số, bit) thay vì theo từng số.
+- Mẫu tách `high / cur / low` quanh một vị trí xuất hiện ở nhiều bài đếm chữ số; thay chữ số 1 bằng chữ số `d` bất kỳ chỉ cần sửa ngưỡng so sánh (riêng `d = 0` phải cẩn thận với số 0 đứng đầu).
+- Đây là cửa vào của **digit DP**: trạng thái gồm vị trí chữ số và cờ "đã nhỏ hơn giới hạn hay chưa".
+- Luôn kiểm tra tràn số khi nhân giá trị hàng lên 10 (dùng `long` trong C#).
+
+### Bài nâng cao gợi ý
+
+- [172. Factorial Trailing Zeroes](#p0172): đếm số chữ số 0 ở cuối n!, cũng là đếm theo "cột" (số thừa số 5).
+- [357. Count Numbers with Unique Digits](https://leetcode.com/problems/count-numbers-with-unique-digits/): đếm số có các chữ số khác nhau bằng tổ hợp theo từng vị trí.
+- [902. Numbers At Most N Given Digit Set](https://leetcode.com/problems/numbers-at-most-n-given-digit-set/): digit DP đầy đủ, bám sát giới hạn `n` theo từng chữ số.
+- [600. Non-negative Integers without Consecutive Ones](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/): cùng tư duy nhưng trên các bit nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Math, Recursion)
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math, Recursion)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, Recursion)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Recursion)
+- [50. Pow(x, n)](#p0050) (Math, Recursion)
+- [60. Permutation Sequence](#p0060) (Math, Recursion)
+
+---
+
+## <a id="p0258"></a>258. Add Digits
+
+**Độ khó:** Dễ · **Tag:** Math, Simulation, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/add-digits/) · [Lời giải 4 ngôn ngữ](../../easy/0258-add-digits/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên không âm, cứ thay nó bằng tổng các chữ số của nó cho tới khi chỉ còn một chữ số, rồi trả về chữ số đó. Thử thách: làm trong O(1), không vòng lặp, không đệ quy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đúng như mô tả: tách chữ số, cộng lại, lặp tới khi còn một chữ số. Với số 32 bit chỉ cần vài vòng, nên cách này đã đủ nhanh, nhưng đề muốn ta thấy quy luật đằng sau.
+- **Câu hỏi then chốt:** phép "cộng các chữ số" giữ lại thông tin gì của số ban đầu? Viết `n = d_k·10^k + ... + d_1·10 + d_0`. Vì `10 ≡ 1 (mod 9)` nên mọi `10^k ≡ 1 (mod 9)`, suy ra `n ≡ d_k + ... + d_0 (mod 9)`. Tức là **số dư khi chia cho 9 không đổi** sau mỗi lần cộng chữ số.
+- Quá trình dừng ở một chữ số từ 1 tới 9 (trừ khi `n = 0`). Chữ số đó có cùng số dư mod 9 với `n`, nên nó chính là `n mod 9`, riêng trường hợp số dư 0 thì kết quả là 9.
+- Công thức gộp cả hai trường hợp: `1 + (n - 1) % 9` với `n > 0`. Đây gọi là **căn số** (digital root), chính là mẹo "bỏ số 9" mà người ta dùng để thử lại phép tính bằng tay.
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư, đồng dư `a ≡ b (mod m)`.
+- Cách tách chữ số bằng `% 10` và `/ 10` (xem [7. Reverse Integer](#p0007), [9. Palindrome Number](#p0009)).
+
+### Ý tưởng và sơ đồ
+
+Với `n = 38`: mô phỏng và công thức cho cùng kết quả, vì số dư mod 9 được giữ suốt quá trình.
+
+```mermaid
+flowchart LR
+    A["38<br/>38 mod 9 = 2"] -- "3 + 8" --> B["11<br/>11 mod 9 = 2"]
+    B -- "1 + 1" --> C["2<br/>còn một chữ số"]
+    C --> R(["Kết quả 2<br/>= 1 + (38 - 1) % 9"])
+```
+
+Phân nhánh của công thức:
+
+```mermaid
+flowchart TD
+    S["Nhận n"] --> Q{"n = 0?"}
+    Q -- "Có" --> Z(["Trả về 0"])
+    Q -- "Không" --> F["r = n mod 9"]
+    F --> Q2{"r = 0?"}
+    Q2 -- "Có" --> N(["Trả về 9"])
+    Q2 -- "Không" --> R(["Trả về r"])
+```
+
+Công thức `1 + (n - 1) % 9` làm gọn nhánh `r = 0 → 9`: dịch xuống 1, lấy dư (0..8), rồi dịch lên lại (1..9).
+
+### Các bước giải
+
+1. Nếu `n = 0`, trả về 0.
+2. Ngược lại trả về `1 + (n - 1) % 9`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), chỉ một phép chia lấy dư.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi một phép biến đổi lặp đi lặp lại, hãy tìm **đại lượng bất biến** (ở đây là số dư mod 9). Bất biến thường cho lời giải O(1) thay cho mô phỏng.
+- `10 ≡ 1 (mod 9)` và `10 ≡ -1 (mod 11)` là gốc của các dấu hiệu chia hết cho 9 và 11.
+- Cẩn thận trường hợp biên `n = 0` và trường hợp số dư bằng 0 (phải ra 9, không ra 0).
+
+### Bài nâng cao gợi ý
+
+- [202. Happy Number](#p0202): cũng lặp phép biến đổi trên chữ số, nhưng không có bất biến đẹp nên phải phát hiện chu trình.
+- [1945. Sum of Digits of String After Convert](https://leetcode.com/problems/sum-of-digits-of-string-after-convert/): cộng chữ số lặp k lần, luyện phần mô phỏng.
+- [263. Ugly Number](#p0263): một bài số học khác về cấu trúc thừa số của số nguyên.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation)
+- [204. Count Primes](#p0204) (Math, Number Theory)
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+
+---
+
+## <a id="p0260"></a>260. Single Number III
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/single-number-iii/) · [Lời giải 4 ngôn ngữ](../../medium/0260-single-number-iii/)
+
+### Bài toán hỏi gì
+
+Trong mảng, mọi giá trị xuất hiện đúng hai lần, chỉ có hai giá trị xuất hiện một lần. Hãy tìm hai giá trị đó (thứ tự tùy ý) trong thời gian tuyến tính và bộ nhớ phụ hằng số.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đếm tần suất bằng bảng băm rồi lấy hai giá trị có số đếm 1. Đúng, O(n) thời gian, nhưng tốn O(n) bộ nhớ, vi phạm yêu cầu.
+- **Nhớ lại [136. Single Number](#p0136):** khi chỉ có một số lẻ loi, XOR toàn mảng là xong vì `x ^ x = 0`. Áp dụng ở đây, XOR toàn mảng cho ra `a ^ b`, vẫn còn "dính" hai số vào nhau.
+- **Câu hỏi then chốt:** từ `a ^ b`, ta biết được gì? Vì `a ≠ b` nên `a ^ b ≠ 0`, nghĩa là có ít nhất một bit mà **a và b khác nhau** tại đó: một số có bit này bằng 1, số kia bằng 0.
+- Dùng đúng bit đó để **chia mảng thành hai nhóm**. `a` và `b` rơi vào hai nhóm khác nhau, còn hai bản sao của một giá trị cặp đôi luôn rơi cùng nhóm (vì giống hệt nhau). Mỗi nhóm giờ là bài [136. Single Number](#p0136): XOR nhóm đó ra đúng một số lẻ loi.
+- Chọn bit nào? Bất kỳ bit 1 nào của `a ^ b` đều được; tiện nhất là bit thấp nhất, lấy bằng `x & -x`.
+
+### Kiến thức cần có trước
+
+- Tính chất XOR: giao hoán, kết hợp, `x ^ x = 0`, `x ^ 0 = x` (xem [136. Single Number](#p0136)).
+- Biểu diễn bù hai và mẹo `x & -x` tách bit 1 thấp nhất (xem [191. Number of 1 Bits](#p0191)).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 1, 3, 2, 5]`: XOR toàn mảng ra `3 ^ 5 = 011 ^ 101 = 110`. Bit thấp nhất là `010`.
+
+```mermaid
+flowchart TD
+    A["XOR toàn mảng = 3 ^ 5 = 110"] --> B["lowBit = 110 & -110 = 010"]
+    B --> G1["Nhóm có bit 010<br/>2, 3, 2"]
+    B --> G0["Nhóm không có bit 010<br/>1, 1, 5"]
+    G1 --> R1["XOR nhóm = 3"]
+    G0 --> R0["XOR nhóm = 5"]
+    R1 --> R(["Trả về [3, 5]"])
+    R0 --> R
+```
+
+Vì sao cặp đôi không bị tách? Quyết định chia nhóm chỉ phụ thuộc vào giá trị:
+
+```mermaid
+flowchart LR
+    X["Phần tử x"] --> Q{"x & lowBit ≠ 0?"}
+    Q -- "Có" --> A["a ^= x"]
+    Q -- "Không" --> SKIP["bỏ qua<br/>(thuộc nhóm của b)"]
+```
+
+Hai bản sao của cùng một giá trị luôn đi cùng nhánh, nên chúng triệt tiêu trong nhóm đó. Ta chỉ cần XOR một nhóm để ra `a`; số kia là `(a ^ b) ^ a`.
+
+### Các bước giải
+
+1. `xorAll` = XOR của mọi phần tử (bằng `a ^ b`).
+2. `lowBit = xorAll & -xorAll`.
+3. `a` = XOR của các phần tử có bit `lowBit`.
+4. Trả về `[a, xorAll ^ a]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(1), vài biến số nguyên.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"chia để XOR"**: khi XOR làm dính nhiều đáp án lại, tìm một bit phân biệt để tách chúng ra các nhóm riêng.
+- `x & -x` cho bit 1 thấp nhất. Với số 32 bit, khi `x = -2^31` thì `-x` tràn về chính nó, kết quả vẫn đúng là bit dấu. Trong C# cần ngữ cảnh `unchecked`; trong JS phép `&` tự đưa về số 32 bit có dấu.
+- Bài này có hai đáp án với thứ tự tùy ý, nên kiểm thử phải so sánh không theo thứ tự.
+
+### Bài nâng cao gợi ý
+
+- [136. Single Number](#p0136): bài gốc, một số lẻ loi, XOR toàn mảng.
+- [137. Single Number II](#p0137): mọi số xuất hiện ba lần, cần đếm bit theo mod 3 thay vì XOR.
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268): XOR chỉ số với giá trị để tìm số thiếu.
+- [645. Set Mismatch](https://leetcode.com/problems/set-mismatch/): một số bị lặp và một số bị thiếu; có thể giải bằng đúng mẹo tách theo bit của bài này.
+
+### Bài liên quan (cùng tag)
+
+- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+- [136. Single Number](#p0136) (Array, Bit Manipulation)
+- [137. Single Number II](#p0137) (Array, Bit Manipulation)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation)
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Bit Manipulation)
+
+---
+
+## <a id="p0263"></a>263. Ugly Number
+
+**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/ugly-number/) · [Lời giải 4 ngôn ngữ](../../easy/0263-ugly-number/)
+
+### Bài toán hỏi gì
+
+Kiểm tra một số nguyên có phải là số dương và chỉ có các thừa số nguyên tố 2, 3, 5 hay không. Theo quy ước, số 1 cũng được tính.
+
+### Cách nghĩ
+
+- **Ngây thơ:** phân tích thừa số nguyên tố đầy đủ (thử chia cho mọi số tới `√n`) rồi xem có thừa số nào khác 2, 3, 5 không. Tốn tới O(√n) và làm nhiều việc thừa.
+- **Câu hỏi then chốt:** ta không cần biết các thừa số "lạ" là gì, chỉ cần biết **có** thừa số lạ hay không. Theo định lý phân tích duy nhất, nếu chia hết mọi thừa số 2, 3, 5 ra khỏi `n` thì phần còn lại là tích các thừa số nguyên tố khác. Phần còn lại bằng 1 khi và chỉ khi không có thừa số lạ nào.
+- **Đừng quên biên:** số 0 chia hết cho mọi số, vòng `while n % 2 == 0` sẽ chạy mãi. Số âm thì theo định nghĩa không hợp lệ. Vì vậy phải loại `n <= 0` ngay từ đầu.
+
+### Kiến thức cần có trước
+
+- Phân tích thừa số nguyên tố, tính duy nhất của nó.
+- Phép chia lấy dư `%` và chia nguyên.
+
+### Ý tưởng và sơ đồ
+
+Với `n = 60` và `n = 14`:
+
+```mermaid
+flowchart TD
+    S["n = 60"] --> A["chia hết 2: 60 → 30 → 15"]
+    A --> B["chia hết 3: 15 → 5"]
+    B --> C["chia hết 5: 5 → 1"]
+    C --> R1(["còn 1: là số xấu"])
+    T["n = 14"] --> D["chia hết 2: 14 → 7"]
+    D --> E["không chia hết 3, 5"]
+    E --> R2(["còn 7: không phải"])
+```
+
+Thứ tự chia 2, 3, 5 không quan trọng; mỗi thừa số được "rút" hết trước khi sang thừa số tiếp theo.
+
+### Các bước giải
+
+1. Nếu `n <= 0`, trả về `false`.
+2. Với mỗi `p` trong `2, 3, 5`: khi `n % p == 0` thì `n /= p`.
+3. Trả về `n == 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), mỗi lần chia làm `n` nhỏ đi ít nhất một nửa.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"rút hết thừa số"**: muốn kiểm tra một số chỉ gồm các thừa số cho trước, chia hết chúng ra rồi xem phần còn lại.
+- Luôn xét các giá trị đặc biệt `0`, `1` và số âm trước khi vào vòng lặp chia; thiếu kiểm tra `n <= 0` là lỗi treo chương trình phổ biến.
+- Cùng ý tưởng cho kiểm tra lũy thừa của một số nguyên tố.
+
+### Bài nâng cao gợi ý
+
+- [264. Ugly Number II](10-quy-hoach-dong.md#p0264): không kiểm tra mà sinh ra số xấu thứ n, cần quy hoạch động với ba con trỏ.
+- [313. Super Ugly Number](https://leetcode.com/problems/super-ugly-number/): tổng quát hóa với danh sách thừa số nguyên tố tùy ý.
+- [326. Power of Three](https://leetcode.com/problems/power-of-three/): trường hợp riêng chỉ cho phép một thừa số.
+- [231. Power of Two](#p0231): kiểm tra lũy thừa của 2, có thêm lời giải bằng thao tác bit.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+- [29. Divide Two Integers](#p0029) (Math)
+
+---
+
+## <a id="p0292"></a>292. Nim Game
+
+**Độ khó:** Dễ · **Tag:** Math, Brainteaser, Minimax, Game Theory, Nim Game, Impartial Game · [Đề bài trên LeetCode](https://leetcode.com/problems/nim-game/) · [Lời giải 4 ngôn ngữ](../../easy/0292-nim-game/)
+
+### Bài toán hỏi gì
+
+Hai người lần lượt bốc 1, 2 hoặc 3 viên sỏi từ một đống; ai bốc viên cuối cùng thì thắng. Bạn đi trước, cả hai đều chơi tối ưu. Với đống có `n` viên, hỏi bạn có chắc thắng không.
+
+### Cách nghĩ
+
+- **Cách ngây thơ:** đệ quy minimax, "tôi thắng nếu có một nước đi khiến đối thủ thua". Viết thành quy hoạch động `win[n] = not win[n-1] or not win[n-2] or not win[n-3]`. Đúng, nhưng `n` có thể tới khoảng 2³¹, nên O(n) thời gian và bộ nhớ là không chấp nhận được.
+- **Câu hỏi mở khóa:** *"Bảng thắng/thua có quy luật gì?"* Khi một bài toán trò chơi có tham số khổng lồ, hãy tính tay vài giá trị đầu rồi tìm chu kỳ.
+  - Gọi một vị trí là **T (thắng)** nếu người sắp đi có thể thắng, **B (bại)** nếu mọi nước đi đều dẫn đối thủ tới vị trí T.
+  - n = 1, 2, 3: T (bốc hết). n = 4: mọi nước để lại 1, 2, 3, đều là T cho đối thủ, nên B. n = 5, 6, 7: T (đưa đối thủ về 4). n = 8: B. Chu kỳ 4 lộ ra.
+- **Giải thích bằng chiến lược:** đứng trước bội của 4, bạn bốc `k` thì đối thủ bốc `4 - k`, trả lại cho bạn một bội của 4 nhỏ hơn, cho tới khi bạn gặp 0 viên. Ngược lại, nếu `n` không chia hết cho 4, bạn bốc `n % 4` viên và đẩy đối thủ vào thế đó.
+- Kết luận: bạn thắng **khi và chỉ khi** `n % 4 != 0`.
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư.
+- Tư duy minimax cơ bản: vị trí thắng là vị trí có **ít nhất một** nước đi tới vị trí thua.
+- Quy hoạch động một chiều (để hiểu lời giải ngây thơ), ví dụ [70. Climbing Stairs](10-quy-hoach-dong.md#p0070).
+
+### Ý tưởng và sơ đồ
+
+Bảng thắng/thua cho các giá trị nhỏ, mũi tên là nước đi "đưa đối thủ vào thế bại":
+
+```mermaid
+flowchart LR
+    N0["0: B"]
+    N1["1: T"] -- "bốc 1" --> N0
+    N2["2: T"] -- "bốc 2" --> N0
+    N3["3: T"] -- "bốc 3" --> N0
+    N4["4: B<br/>mọi nước tới 1, 2, 3"]
+    N5["5: T"] -- "bốc 1" --> N4
+    N6["6: T"] -- "bốc 2" --> N4
+    N7["7: T"] -- "bốc 3" --> N4
+    N8["8: B"]
+```
+
+Chiến lược "bù cho đủ 4" khi đối thủ đứng ở bội của 4:
+
+```mermaid
+sequenceDiagram
+    participant D as Đối thủ (đứng ở 8)
+    participant B as Bạn
+    D->>B: bốc k viên (1..3), còn 8 - k
+    B->>D: bốc 4 - k viên, còn 4
+    D->>B: bốc k' viên, còn 4 - k'
+    B->>D: bốc 4 - k' viên, còn 0: bạn thắng
+```
+
+### Các bước giải
+
+1. Trả về `n % 4 != 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài trò chơi, hãy **phân loại vị trí T/B** cho các giá trị nhỏ; quy luật thường lộ ra rất nhanh.
+- Mẹo **"bù cho đủ chu kỳ"** (đối thủ bốc `k` thì mình bốc `m - k`) là chiến lược kinh điển của trò Nim một đống với giới hạn bốc `m - 1`.
+- Khi tham số lên tới 10⁹ trở lên, DP tuyến tính gần như chắc chắn sai hướng: cần công thức đóng hoặc chu kỳ.
+- Tổng quát: nếu được bốc từ 1 đến `k` viên thì người đi trước thua khi và chỉ khi `n % (k + 1) == 0`.
+
+### Bài nâng cao gợi ý
+
+- [1025. Divisor Game](https://leetcode.com/problems/divisor-game/): lại một trò chơi có lời giải bằng tính chẵn lẻ, tìm ra qua bảng T/B.
+- [877. Stone Game](https://leetcode.com/problems/stone-game/): minimax trên mảng; có lời giải DP và cả lời giải toán học.
+- [464. Can I Win](https://leetcode.com/problems/can-i-win/): trò chơi không có công thức đóng, cần minimax với ghi nhớ trên bitmask.
+- [1510. Stone Game IV](https://leetcode.com/problems/stone-game-iv/): bốc số chính phương, bảng T/B tính bằng DP.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+- [29. Divide Two Integers](#p0029) (Math)
