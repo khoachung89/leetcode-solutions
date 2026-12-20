@@ -1,0 +1,8 @@
+{
+  "id": 421,
+  "title": "Maximum XOR of Two Numbers in an Array",
+  "slug": "maximum-xor-of-two-numbers-in-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Bit Manipulation", "Trie"],
+  "technique": "Greedy bit by bit with a hash set of prefixes"
+}

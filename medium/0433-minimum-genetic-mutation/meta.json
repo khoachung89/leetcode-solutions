@@ -1,0 +1,8 @@
+{
+  "id": 433,
+  "title": "Minimum Genetic Mutation",
+  "slug": "minimum-genetic-mutation",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Breadth-First Search", "Bidirectional Search"],
+  "technique": "Level-by-level BFS over one-letter changes"
+}

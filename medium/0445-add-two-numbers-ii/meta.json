@@ -1,0 +1,8 @@
+{
+  "id": 445,
+  "title": "Add Two Numbers II",
+  "slug": "add-two-numbers-ii",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Math", "Stack"],
+  "technique": "Stacks to add from the least significant digit, prepend result nodes"
+}

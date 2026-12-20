@@ -1,0 +1,12 @@
+{
+  "function": "minMutation",
+  "cases": [
+    {"input": ["AACCGGTT", "AACCGGTA", ["AACCGGTA"]], "output": 1},
+    {"input": ["AACCGGTT", "AAACGGTA", ["AACCGGTA", "AACCGCTA", "AAACGGTA"]], "output": 2},
+    {"input": ["AACCGGTT", "AACCGGTA", []], "output": -1},
+    {"input": ["AACCGGTT", "AACCGGTT", []], "output": 0},
+    {"input": ["AAAAAAAA", "CCCCCCCC", ["AAAAAAAC", "AAAAAACC", "AAAAACCC", "AAAACCCC", "AAACCCCC", "AACCCCCC", "ACCCCCCC", "CCCCCCCC"]], "output": 8},
+    {"input": ["AAAAAAAA", "AAAAAACC", ["AAAAAACC"]], "output": -1},
+    {"input": ["AAAAACCC", "AACCCCCC", ["AAAACCCC", "AAACCCCC", "AACCCCCC"]], "output": 3}
+  ]
+}

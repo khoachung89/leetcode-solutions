@@ -1,0 +1,17 @@
+{
+  "function": "strongPasswordChecker",
+  "cases": [
+    {"input": ["a"], "output": 5},
+    {"input": ["aA1"], "output": 3},
+    {"input": ["1337C0d3"], "output": 0},
+    {"input": [""], "output": 6},
+    {"input": ["aaa"], "output": 3},
+    {"input": ["aaaaaa"], "output": 2},
+    {"input": ["aaaB1"], "output": 1},
+    {"input": ["ABABABABABABABABABAB1"], "output": 2},
+    {"input": ["bbaaaaaaaaaaaaaaacccccc"], "output": 8},
+    {"input": ["aaaaabbbb1234567890ABA"], "output": 3},
+    {"input": ["1111111111"], "output": 3},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaa"], "output": 7}
+  ]
+}

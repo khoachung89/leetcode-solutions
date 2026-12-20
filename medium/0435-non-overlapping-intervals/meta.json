@@ -1,0 +1,8 @@
+{
+  "id": 435,
+  "title": "Non-overlapping Intervals",
+  "slug": "non-overlapping-intervals",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy", "Sorting"],
+  "technique": "Greedy: sort by end, keep the earliest-ending compatible interval"
+}

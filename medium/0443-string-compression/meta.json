@@ -1,0 +1,8 @@
+{
+  "id": 443,
+  "title": "String Compression",
+  "slug": "string-compression",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Read and write pointers over runs, in place"
+}

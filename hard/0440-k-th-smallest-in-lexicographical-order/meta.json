@@ -1,0 +1,8 @@
+{
+  "id": 440,
+  "title": "K-th Smallest in Lexicographical Order",
+  "slug": "k-th-smallest-in-lexicographical-order",
+  "difficulty": "Hard",
+  "tags": ["Trie"],
+  "technique": "Walk an implicit denary trie, skipping whole subtrees by size"
+}

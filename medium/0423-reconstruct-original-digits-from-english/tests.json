@@ -1,0 +1,12 @@
+{
+  "function": "originalDigits",
+  "cases": [
+    {"input": ["owoztneoer"], "output": "012"},
+    {"input": ["fviefuro"], "output": "45"},
+    {"input": ["zero"], "output": "0"},
+    {"input": ["neinnine"], "output": "99"},
+    {"input": ["ntrfftnvwhezvenreeeiuitsieregoensehooxoi"], "output": "0123456789"},
+    {"input": ["evenseveneevsneevesevenseven"], "output": "7777"},
+    {"input": ["nnitonerenehenineenteeihr"], "output": "133999"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "function": "characterReplacement",
+  "cases": [
+    {"input": ["ABAB", 2], "output": 4},
+    {"input": ["AABABBA", 1], "output": 4},
+    {"input": ["A", 0], "output": 1},
+    {"input": ["ABCDE", 0], "output": 1},
+    {"input": ["ABCDE", 5], "output": 5},
+    {"input": ["AAAA", 0], "output": 4},
+    {"input": ["ABBBCCCCD", 1], "output": 5},
+    {"input": ["BAAAB", 2], "output": 5}
+  ]
+}
