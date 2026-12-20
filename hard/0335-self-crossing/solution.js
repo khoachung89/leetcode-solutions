@@ -7,7 +7,7 @@ var isSelfCrossing = function (distance) {
   for (let i = 3; i < d.length; i++) {
     // Case 1: segment i crosses segment i-3 (a closing square corner).
     if (d[i] >= d[i - 2] && d[i - 1] <= d[i - 3]) return true;
-    // Case 2: segment i meets segment i-4 head-on (lines i-1 and i-3 overlap).
+    // Case 2: segment i meets segment i-4 on its own line (d[i-1] == d[i-3]).
     if (i >= 4 && d[i - 1] === d[i - 3] && d[i] + d[i - 4] >= d[i - 2]) return true;
     // Case 3: segment i crosses segment i-5 (spiral turning back inward).
     if (
