@@ -1,0 +1,8 @@
+{
+  "id": 500,
+  "title": "Keyboard Row",
+  "slug": "keyboard-row",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Map each letter to its keyboard row"
+}

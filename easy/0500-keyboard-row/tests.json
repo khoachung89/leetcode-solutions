@@ -1,0 +1,12 @@
+{
+  "function": "findWords",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["Hello", "Alaska", "Dad", "Peace"]], "output": ["Alaska", "Dad"]},
+    {"input": [["omk"]], "output": []},
+    {"input": [["adsdf", "sfd"]], "output": ["adsdf", "sfd"]},
+    {"input": [["a"]], "output": ["a"]},
+    {"input": [["QWERTY", "Zxc", "zA"]], "output": ["QWERTY", "Zxc"]},
+    {"input": [["Typewriter", "QwErTyUiOp", "mNbVcXz"]], "output": ["Typewriter", "QwErTyUiOp", "mNbVcXz"]}
+  ]
+}

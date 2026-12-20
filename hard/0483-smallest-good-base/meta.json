@@ -1,0 +1,8 @@
+{
+  "id": 483,
+  "title": "Smallest Good Base",
+  "slug": "smallest-good-base",
+  "difficulty": "Hard",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Try each digit count, binary search the base"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 486,
+  "title": "Predict the Winner",
+  "slug": "predict-the-winner",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming", "Recursion", "Minimax", "Game Theory", "Zero-Sum Game"],
+  "technique": "Interval DP on score difference"
+}

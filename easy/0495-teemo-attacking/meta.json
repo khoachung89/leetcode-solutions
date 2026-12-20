@@ -1,0 +1,8 @@
+{
+  "id": 495,
+  "title": "Teemo Attacking",
+  "slug": "teemo-attacking",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Add the non-overlapping part of each interval"
+}

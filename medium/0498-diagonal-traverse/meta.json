@@ -1,0 +1,8 @@
+{
+  "id": 498,
+  "title": "Diagonal Traverse",
+  "slug": "diagonal-traverse",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Walk diagonals by r + c, alternating direction"
+}

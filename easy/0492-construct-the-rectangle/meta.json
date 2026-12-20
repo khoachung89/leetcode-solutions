@@ -1,0 +1,8 @@
+{
+  "id": 492,
+  "title": "Construct the Rectangle",
+  "slug": "construct-the-rectangle",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Scan widths down from the square root"
+}
