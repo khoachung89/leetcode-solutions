@@ -1,0 +1,8 @@
+{
+  "id": 1254,
+  "title": "Number of Closed Islands",
+  "slug": "number-of-closed-islands",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Flood fill: sink border islands, then count the rest"
+}

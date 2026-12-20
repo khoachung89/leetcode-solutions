@@ -1,0 +1,8 @@
+{
+  "id": 1255,
+  "title": "Maximum Score Words Formed by Letters",
+  "slug": "maximum-score-words-formed-by-letters",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Counting", "Bitmask"],
+  "technique": "Backtracking over subsets of words with letter counts"
+}

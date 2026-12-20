@@ -1,0 +1,8 @@
+{
+  "id": 1262,
+  "title": "Greatest Sum Divisible by Three",
+  "slug": "greatest-sum-divisible-by-three",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy", "Sorting"],
+  "technique": "DP over the remainder mod 3"
+}

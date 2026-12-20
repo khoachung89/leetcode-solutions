@@ -1,0 +1,14 @@
+{
+  "function": "isGoodArray",
+  "cases": [
+    {"input": [[12, 5, 7, 23]], "output": true},
+    {"input": [[29, 6, 10]], "output": true},
+    {"input": [[3, 6]], "output": false},
+    {"input": [[1]], "output": true},
+    {"input": [[7]], "output": false},
+    {"input": [[1000000000, 999999999]], "output": true},
+    {"input": [[6, 10, 15]], "output": true},
+    {"input": [[4, 6, 8, 10]], "output": false},
+    {"input": [[2, 2, 2]], "output": false}
+  ]
+}

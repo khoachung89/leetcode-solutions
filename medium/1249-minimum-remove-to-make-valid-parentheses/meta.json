@@ -1,0 +1,8 @@
+{
+  "id": 1249,
+  "title": "Minimum Remove to Make Valid Parentheses",
+  "slug": "minimum-remove-to-make-valid-parentheses",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack"],
+  "technique": "Stack of open-bracket indexes, drop unmatched brackets"
+}
