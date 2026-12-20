@@ -1,0 +1,8 @@
+{
+  "id": 684,
+  "title": "Redundant Connection",
+  "slug": "redundant-connection",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "Union-Find: the first edge joining two already connected nodes"
+}

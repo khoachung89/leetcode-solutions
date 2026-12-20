@@ -1,0 +1,8 @@
+{
+  "id": 670,
+  "title": "Maximum Swap",
+  "slug": "maximum-swap",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy: first digit that has a bigger digit later, swapped with that digit's last copy"
+}

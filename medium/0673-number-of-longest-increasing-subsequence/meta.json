@@ -1,0 +1,8 @@
+{
+  "id": 673,
+  "title": "Number of Longest Increasing Subsequence",
+  "slug": "number-of-longest-increasing-subsequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Binary Indexed Tree", "Segment Tree", "Longest Increasing Subsequence"],
+  "technique": "O(n^2) DP keeping both the best length and its count for each end index"
+}

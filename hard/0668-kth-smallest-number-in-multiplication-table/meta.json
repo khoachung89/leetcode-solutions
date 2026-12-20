@@ -1,0 +1,8 @@
+{
+  "id": 668,
+  "title": "Kth Smallest Number in Multiplication Table",
+  "slug": "kth-smallest-number-in-multiplication-table",
+  "difficulty": "Hard",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Binary search on the answer, counting entries <= mid row by row"
+}

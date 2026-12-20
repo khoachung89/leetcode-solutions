@@ -1,0 +1,8 @@
+{
+  "id": 669,
+  "title": "Trim a Binary Search Tree",
+  "slug": "trim-a-binary-search-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "Use the BST order to drop whole subtrees that fall outside the range"
+}
