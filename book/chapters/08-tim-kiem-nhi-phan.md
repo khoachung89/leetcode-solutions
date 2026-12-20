@@ -76,6 +76,9 @@ flowchart TD
 | 1385 | [Find the Distance Value Between Two Arrays](#p1385) | Dễ | Sorting and binary search |
 | 1439 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](#p1439) | Khó | Merge rows one by one, keeping only the k smallest partial sums |
 | 1482 | [Minimum Number of Days to Make m Bouquets](#p1482) | Trung bình | Binary search on the answer (day) |
+| 1508 | [Range Sum of Sorted Subarray Sums](#p1508) | Trung bình | Binary search on the k-th sum with a sliding window over prefix sums |
+| 1539 | [Kth Missing Positive Number](#p1539) | Dễ | Binary search on the count of missing numbers before each index |
+| 1552 | [Magnetic Force Between Two Balls](#p1552) | Trung bình | Binary search on the answer with a greedy feasibility check |
 
 ---
 
@@ -3158,7 +3161,7 @@ flowchart TD
 - [875. Koko Eating Bananas](#p0875): tìm tốc độ ăn nhỏ nhất, cùng khung tìm kiếm nhị phân trên đáp án.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): hàm kiểm tra tham lam chia dãy thành các đoạn liên tiếp.
 - [410. Split Array Largest Sum](#p0410): cùng ý tưởng nhưng khó hơn, tối thiểu hóa tổng lớn nhất của các đoạn.
-- [1552. Magnetic Force Between Two Balls](https://leetcode.com/problems/magnetic-force-between-two-balls/): tìm kiếm nhị phân để **tối đa hóa** khoảng cách nhỏ nhất.
+- [1552. Magnetic Force Between Two Balls](#p1552): tìm kiếm nhị phân để **tối đa hóa** khoảng cách nhỏ nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -3168,3 +3171,258 @@ flowchart TD
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p1508"></a>1508. Range Sum of Sorted Subarray Sums
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/range-sum-of-sorted-subarray-sums/) · [Lời giải 4 ngôn ngữ](../../medium/1508-range-sum-of-sorted-subarray-sums/)
+
+### Bài toán hỏi gì
+
+Cho mảng `n` số nguyên dương. Lấy tổng của tất cả `n(n + 1)/2` mảng con liên tiếp, sắp xếp tăng dần, rồi tính tổng các phần tử ở vị trí (đánh số từ 1) `left` đến `right`, lấy dư cho `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh hết các tổng mảng con, sắp xếp, cộng đoạn cần lấy. Có O(n²) tổng, sắp xếp mất O(n² log n). Với `n = 1000` là khoảng 500 nghìn tổng, vẫn chạy được, và đây là lời giải đủ để qua bài. Nhưng hãy hỏi: **ta có thật sự cần danh sách đã sắp xếp không?**
+- **Đổi bài toán:** tổng đoạn `[left, right]` của dãy đã sắp bằng `F(right) − F(left − 1)`, trong đó `F(k)` là **tổng của k tổng nhỏ nhất**. Đây là mẹo "hiệu hai tiền tố", giống như tính tổng đoạn bằng tổng tiền tố.
+- **Tìm giá trị thứ k mà không sắp xếp:** câu hỏi "có bao nhiêu tổng mảng con ≤ v?" là **đơn điệu theo v**, nên có thể **tìm kiếm nhị phân trên giá trị** để ra tổng nhỏ thứ k. Đây là mẫu quen thuộc "tìm phần tử thứ k bằng đếm".
+- **Đếm nhanh nhờ số dương:** vì mọi số đều dương, khi mở rộng đầu phải `j`, đầu trái nhỏ nhất `i` để tổng `≤ v` chỉ tiến về phải. Hai con trỏ đếm trong O(n).
+- **Cộng luôn tổng, không chỉ đếm:** các mảng con kết thúc tại `j`, bắt đầu từ `i..j`, có tổng là `P[j+1] − P[s]`. Cộng lại được `(j − i + 1)·P[j+1] − (PP[j+1] − PP[i])`, với `PP` là **tổng tiền tố của tổng tiền tố**. Thế là cùng một lượt ta có cả số lượng lẫn tổng.
+- **Xử lý giá trị trùng:** gọi `v` là giá trị nhỏ nhất có `count(v) ≥ k`. Mọi tổng `< v` đều nằm trong k tổng nhỏ nhất, phần còn lại là các bản sao của `v`. Vậy `F(k) = total(v) − (count(v) − k)·v`.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và tính tổng đoạn trong O(1).
+- Cửa sổ trượt / hai con trỏ trên mảng số dương (xem [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713)).
+- Tìm kiếm nhị phân trên miền giá trị (xem [378. Kth Smallest Element in a Sorted Matrix](#p0378)).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 4]`, các tổng đã sắp là `1, 2, 3, 3, 4, 5, 6, 7, 9, 10`. Muốn `left = 1`, `right = 5` thì tính `F(5) − F(0)`:
+
+```mermaid
+flowchart TD
+    K["Cần F(5): tổng 5 tổng nhỏ nhất"] --> B["Nhị phân trên v trong [1, 10]"]
+    B --> C1["v = 5: có 6 tổng ≤ 5, đủ, thu hẹp sang trái"]
+    C1 --> C2["v = 3: có 4 tổng ≤ 3, thiếu, sang phải"]
+    C2 --> C3["v = 4: có 5 tổng ≤ 4, đủ"]
+    C3 --> V["v nhỏ nhất = 4<br/>count = 5, total = 1+2+3+3+4 = 13"]
+    V --> F["F(5) = 13 − (5 − 5)·4 = 13"]
+```
+
+Cửa sổ trượt khi đếm với `v = 4` (mỗi bước cho biết các mảng con kết thúc tại `j`):
+
+```mermaid
+flowchart LR
+    J0["j = 0: i = 0<br/>{1}: 1 tổng"] --> J1["j = 1: i = 0<br/>{1,2}=3, {2}: 2 tổng"]
+    J1 --> J2["j = 2: i tiến tới 2<br/>{3}: 1 tổng"]
+    J2 --> J3["j = 3: i tiến tới 3<br/>{4}: 1 tổng"]
+    J3 --> S(["count = 5"])
+```
+
+### Các bước giải
+
+1. Tính `P` (tổng tiền tố) và `PP` (tổng tiền tố của `P`).
+2. Viết `countAndSum(v)`: với mỗi `j`, đẩy `i` sang phải khi `P[j+1] − P[i] > v`; cộng `j − i + 1` vào số lượng và công thức trên vào tổng.
+3. Viết `F(k)`: nhị phân `v` trong `[min(nums), sum(nums)]` tìm giá trị nhỏ nhất có `count(v) ≥ k`, rồi trừ phần bản sao thừa của `v`.
+4. Trả về `(F(right) − F(left − 1)) mod (10^9 + 7)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log S), với `S` là tổng mảng: mỗi lần kiểm tra trong nhị phân mất O(n).
+- **Bộ nhớ:** O(n) cho hai mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **"Tổng đoạn = hiệu hai tiền tố"** không chỉ áp dụng cho mảng, mà còn cho cả dãy đã sắp ngầm định: `F(right) − F(left − 1)`.
+- **Tìm phần tử thứ k bằng nhị phân trên giá trị + đếm**, không cần sinh và sắp toàn bộ.
+- Mảng **toàn số dương** là tín hiệu cho cửa sổ trượt hai con trỏ.
+- **Tổng tiền tố bậc hai** giúp cộng nhiều tổng đoạn cùng lúc trong O(1).
+- Cẩn thận khi giá trị thứ k bị trùng: phải trừ đúng số bản sao thừa. Và chú ý tràn số: tổng trung gian có thể tới cỡ `5 · 10^10`, cần số nguyên 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [719. Find K-th Smallest Pair Distance](02-hai-con-tro.md#p0719): cùng mẫu nhị phân trên giá trị + đếm bằng hai con trỏ.
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378): tìm phần tử thứ k trong ma trận đã sắp, đếm theo từng hàng.
+- [2040. Kth Smallest Product of Two Sorted Arrays](https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/): phiên bản khó hơn, phải xử lý cả số âm khi đếm.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p1539"></a>1539. Kth Missing Positive Number
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-missing-positive-number/) · [Lời giải 4 ngôn ngữ](../../easy/1539-kth-missing-positive-number/)
+
+### Bài toán hỏi gì
+
+Cho một mảng tăng ngặt gồm các số nguyên dương. Tìm số nguyên dương thứ `k` **không** xuất hiện trong mảng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đếm từ 1 lên, bỏ qua các số có trong mảng, dừng khi đếm đủ `k` số thiếu. Mất O(n + k), chấp nhận được nhưng chưa tận dụng việc mảng đã sắp xếp.
+- **Quan sát then chốt:** nếu không thiếu số nào, chỉ số `i` sẽ chứa giá trị `i + 1`. Vậy `arr[i] - (i + 1)` chính là **số lượng số dương bị thiếu nhỏ hơn `arr[i]`**.
+- Đại lượng này **không giảm** dọc theo mảng, nên có thể **tìm kiếm nhị phân** vị trí đầu tiên mà số lượng thiếu đạt `k`.
+- **Công thức đáp án:** nếu vị trí đó là `lo`, thì đúng `lo` phần tử của mảng nhỏ hơn đáp án. Số thiếu thứ `k` bị "đẩy lên" bởi `lo` số có mặt, nên đáp án là `k + lo`. Công thức này vẫn đúng khi `lo = n` (đáp án nằm sau toàn bộ mảng).
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân dạng "vị trí đầu tiên thỏa điều kiện" (lower bound), như [35. Search Insert Position](#p0035).
+- So sánh giá trị với chỉ số để đếm phần tử thiếu, như [41. First Missing Positive](01-mang-va-bang-bam.md#p0041).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `arr = [2, 3, 4, 7, 11]`, `k = 5`:
+
+```mermaid
+flowchart LR
+    A["i = 0, arr = 2<br/>thiếu 1"] --> B["i = 1, arr = 3<br/>thiếu 1"]
+    B --> C["i = 2, arr = 4<br/>thiếu 1"]
+    C --> D["i = 3, arr = 7<br/>thiếu 3"]
+    D --> E["i = 4, arr = 11<br/>thiếu 6 ≥ 5"]
+    E --> R(["lo = 4<br/>đáp án 4 + 5 = 9"])
+```
+
+Các số thiếu là 1, 5, 6, 8, 9, 10; số thứ năm là 9, khớp công thức.
+
+Vòng tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = n"] --> Q{"lo < hi?"}
+    Q -- "Không" --> R(["Trả về lo + k"])
+    Q -- "Có" --> M["mid = (lo + hi) / 2"]
+    M --> C{"arr[mid] - mid - 1 < k?"}
+    C -- "Có" --> L["lo = mid + 1"]
+    C -- "Không" --> H["hi = mid"]
+    L --> Q
+    H --> Q
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n`.
+2. Trong khi `lo < hi`: lấy `mid`; nếu `arr[mid] - mid - 1 < k` thì `lo = mid + 1`, ngược lại `hi = mid`.
+3. Trả về `lo + k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"giá trị trừ chỉ số"** cho biết có bao nhiêu phần tử bị thiếu trong một dãy tăng ngặt.
+- Tìm kiếm nhị phân không chỉ trên giá trị: bất kỳ đại lượng **đơn điệu** nào theo chỉ số đều dùng được.
+- Chọn `hi = n` (không phải `n - 1`) để xử lý gọn trường hợp đáp án nằm sau toàn bộ mảng.
+
+### Bài nâng cao gợi ý
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268): tìm một số thiếu duy nhất bằng tổng hoặc XOR.
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): tìm số dương nhỏ nhất bị thiếu trong mảng chưa sắp xếp.
+- [275. H-Index II](#p0275): tìm kiếm nhị phân trên một điều kiện so sánh giá trị với chỉ số.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p1552"></a>1552. Magnetic Force Between Two Balls
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/magnetic-force-between-two-balls/) · [Lời giải 4 ngôn ngữ](../../medium/1552-magnetic-force-between-two-balls/)
+
+### Bài toán hỏi gì
+
+Có các giỏ đặt tại những vị trí khác nhau trên một đường thẳng. Cần đặt `m` quả bóng vào `m` giỏ khác nhau sao cho khoảng cách **nhỏ nhất** giữa hai quả bóng bất kỳ là **lớn nhất** có thể. Trả về khoảng cách đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn `m` giỏ trong `n` giỏ, tổ hợp C(n, m). Bùng nổ ngay khi `n` vài chục.
+- **Dấu hiệu "max của min":** tối ưu trực tiếp thì khó, nhưng câu hỏi **có/không** lại dễ: "có đặt được `m` bóng mà mọi cặp cách nhau ít nhất `d` không?".
+- Câu hỏi này **đơn điệu**: nếu làm được với `d` thì cũng làm được với mọi `d` nhỏ hơn. Một hàm đơn điệu đúng/sai trên miền số nguyên là đất dụng võ của **tìm kiếm nhị phân trên đáp án**: tìm `d` lớn nhất còn trả lời "có".
+- **Kiểm tra một `d` thế nào?** Sắp xếp vị trí, đặt quả đầu ở giỏ trái nhất, mỗi quả tiếp theo đặt vào giỏ **sớm nhất** cách quả trước ít nhất `d`. Tham lam này đúng vì đặt sớm hơn không bao giờ làm mất lựa chọn của các quả sau (lập luận "đổi chỗ": mọi lời giải hợp lệ có thể dịch các quả sang trái về đúng vị trí tham lam).
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân, đặc biệt dạng "tìm giá trị lớn nhất thoả điều kiện" ([35. Search Insert Position](#p0035), [69. Sqrt(x)](#p0069)).
+- Sắp xếp mảng.
+- Ý tưởng tìm kiếm nhị phân trên đáp án như [875. Koko Eating Bananas](#p0875).
+
+### Ý tưởng và sơ đồ
+
+Khung tổng thể:
+
+```mermaid
+flowchart TD
+    A["Sắp xếp vị trí<br/>lo = 1, hi = (max - min) / (m - 1)"] --> Q{"lo < hi?"}
+    Q -- "Có" --> M["mid = (lo + hi + 1) / 2"]
+    M --> F{"Đặt tham lam được m bóng<br/>với khoảng cách mid?"}
+    F -- "Được" --> U["lo = mid"]
+    F -- "Không" --> D["hi = mid - 1"]
+    U --> Q
+    D --> Q
+    Q -- "Không" --> R(["Trả về lo"])
+```
+
+Phép kiểm tra tham lam với vị trí `[1, 2, 3, 4, 7]`, `m = 3`:
+
+```mermaid
+flowchart LR
+    subgraph D3["d = 3: được"]
+        A1["Bóng 1 ở 1"] --> A2["2, 3 quá gần<br/>bóng 2 ở 4"] --> A3["bóng 3 ở 7"]
+    end
+    subgraph D4["d = 4: không"]
+        B1["Bóng 1 ở 1"] --> B2["2, 3, 4 quá gần<br/>bóng 2 ở 7"] --> B3["hết giỏ, chỉ 2 bóng"]
+    end
+```
+
+Vậy đáp án là 3. Chú ý dùng `mid = (lo + hi + 1) / 2` (làm tròn lên): khi thành công ta gán `lo = mid`, làm tròn xuống sẽ khiến vòng lặp kẹt mãi khi `hi = lo + 1`.
+
+### Các bước giải
+
+1. Sắp xếp `position`.
+2. Đặt `lo = 1`, `hi = (pos[n-1] - pos[0]) / (m - 1)` (không thể vượt quá khi chia đều).
+3. Trong khi `lo < hi`: lấy `mid` làm tròn lên; nếu tham lam đặt đủ `m` bóng với khoảng cách `mid` thì `lo = mid`, ngược lại `hi = mid - 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) để sắp xếp cộng O(n log R) cho tìm kiếm nhị phân, với `R` là khoảng cách giữa giỏ xa nhất và gần nhất.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- **"Cực đại của cực tiểu"** hoặc **"cực tiểu của cực đại"** gần như luôn gợi ý tìm kiếm nhị phân trên đáp án.
+- Cần hai thành phần: tính đơn điệu của câu hỏi có/không, và một phép kiểm tra nhanh (thường là tham lam O(n)).
+- Khi tìm giá trị **lớn nhất** thoả điều kiện với `lo = mid`, phải lấy `mid` làm tròn lên để tránh vòng lặp vô hạn.
+- Cận trên chặt giúp giảm số vòng, nhưng cận đúng mới là điều quan trọng.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên tốc độ, kiểm tra bằng một phép đếm.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): "cực tiểu của cực đại", kiểm tra tham lam theo ngày.
+- [410. Split Array Largest Sum](#p0410): cùng khuôn, dạng khó hơn.
+- [2517. Maximum Tastiness of Candy Basket](https://leetcode.com/problems/maximum-tastiness-of-candy-basket/): gần như cùng bài, đổi bối cảnh sang giá kẹo.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
+- [436. Find Right Interval](#p0436) (Array, Binary Search, Sorting)

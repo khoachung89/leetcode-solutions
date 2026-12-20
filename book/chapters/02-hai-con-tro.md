@@ -108,6 +108,9 @@ flowchart TD
 | 1332 | [Remove Palindromic Subsequences](#p1332) | Dễ | Observation: answer is 1 if palindrome, else 2 |
 | 1471 | [The k Strongest Values in an Array](#p1471) | Trung bình | Sort, then two pointers from both ends |
 | 1498 | [Number of Subsequences That Satisfy the Given Sum Condition](#p1498) | Trung bình | Sort, then two pointers counting 2^(right-left) subsets per minimum |
+| 1537 | [Get the Maximum Score](#p1537) | Khó | Two pointers summing each array between common values, keeping the larger segment |
+| 1574 | [Shortest Subarray to be Removed to Make Array Sorted](#p1574) | Trung bình | Sorted prefix and suffix joined with two pointers |
+| 1585 | [Check If String Is Transformable With Substring Sort Operations](#p1585) | Khó | Greedy with a position queue per digit |
 
 ---
 
@@ -1445,12 +1448,12 @@ Khi `k mod n = 0`, lần đảo thứ hai rỗng và lần thứ ba đảo lại
 
 ### Bài liên quan (cùng tag)
 
+- [1577. Number of Ways Where Square of Number Is Equal to Product of Two Numbers](18-mang-cong-don-va-cay-fenwick.md#p1577) (Array, Math, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Two Pointers)
 - [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
-- [27. Remove Element](#p0027) (Array, Two Pointers)
 
 ---
 
@@ -1912,7 +1915,7 @@ flowchart TD
 
 - [38. Count and Say](04-xu-ly-chuoi.md#p0038): sinh chuỗi bằng chính phép đếm dãy (run-length).
 - [394. Decode String](07-ngan-xep.md#p0394): chiều ngược lại, giải nén với số lặp và ngoặc lồng nhau.
-- [1531. String Compression II](https://leetcode.com/problems/string-compression-ii/): được xóa tối đa k ký tự để bản nén ngắn nhất, cần quy hoạch động.
+- [1531. String Compression II](04-xu-ly-chuoi.md#p1531): được xóa tối đa k ký tự để bản nén ngắn nhất, cần quy hoạch động.
 
 ### Bài liên quan (cùng tag)
 
@@ -2244,7 +2247,7 @@ flowchart LR
 
 - [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035): tìm vị trí chèn bằng nhị phân, chính là bước tìm hai lò kẹp một nhà.
 - [658. Find K Closest Elements](#p0658): tìm các phần tử gần một giá trị nhất trong mảng đã sắp xếp.
-- [1552. Magnetic Force Between Two Balls](https://leetcode.com/problems/magnetic-force-between-two-balls/): tối ưu khoảng cách trên trục số bằng tìm kiếm nhị phân trên đáp án.
+- [1552. Magnetic Force Between Two Balls](08-tim-kiem-nhi-phan.md#p1552): tối ưu khoảng cách trên trục số bằng tìm kiếm nhị phân trên đáp án.
 - [875. Koko Eating Bananas](08-tim-kiem-nhi-phan.md#p0875): luyện mẫu tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu.
 
 ### Bài liên quan (cùng tag)
@@ -2713,7 +2716,7 @@ flowchart RL
 ### Bài nâng cao gợi ý
 
 - [665. Non-decreasing Array](11-tham-lam.md#p0665): được sửa tối đa một phần tử để mảng không giảm; cũng là phân tích "chỗ gãy".
-- [1574. Shortest Subarray to be Removed to Make Array Sorted](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/): bỏ đi (thay vì sắp xếp) một đoạn ngắn nhất, kết hợp tiền tố/hậu tố đã sắp xếp và hai con trỏ.
+- [1574. Shortest Subarray to be Removed to Make Array Sorted](#p1574): bỏ đi (thay vì sắp xếp) một đoạn ngắn nhất, kết hợp tiền tố/hậu tố đã sắp xếp và hai con trỏ.
 - [739. Daily Temperatures](07-ngan-xep.md#p0739): luyện ngăn xếp đơn điệu, cách tiếp cận khác cho bài này.
 
 ### Bài liên quan (cùng tag)
@@ -4031,10 +4034,10 @@ flowchart LR
 
 - [42. Trapping Rain Water](#p0042) (Array, Dynamic Programming, Two Pointers)
 - [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Dynamic Programming, Two Pointers)
+- [1537. Get the Maximum Score](#p1537) (Array, Dynamic Programming, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
-- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
 
 ---
 
@@ -5646,3 +5649,252 @@ flowchart LR
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
 - [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
 - [658. Find K Closest Elements](#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p1537"></a>1537. Get the Maximum Score
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/get-the-maximum-score/) · [Lời giải 4 ngôn ngữ](../../hard/1537-get-the-maximum-score/)
+
+### Bài toán hỏi gì
+
+Có hai mảng tăng ngặt, mỗi mảng gồm các số khác nhau. Ta đi từ trái sang phải trên một mảng và được phép chuyển sang mảng kia tại các giá trị có mặt ở cả hai. Điểm là tổng các giá trị khác nhau đã đi qua; tìm điểm lớn nhất, lấy dư cho `10⁹ + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn chuyển hoặc không tại mỗi giá trị chung, có thể tới 2^m đường đi.
+- **Quan sát then chốt:** mọi đường đi đều **phải đi qua mọi giá trị chung**, vì giá trị đó nằm trên cả hai làn. Các giá trị chung cắt hai mảng thành những **đoạn tương ứng**, và giữa hai giá trị chung liên tiếp, đường đi nằm trọn trên một mảng.
+- **Hệ quả:** các đoạn độc lập với nhau. Với mỗi đoạn, chỉ cần chọn mảng có tổng đoạn lớn hơn. Đây là một DP hai trạng thái rất gọn: "tổng tốt nhất nếu đang ở mảng 1" và "nếu đang ở mảng 2", hợp nhất tại mỗi giá trị chung.
+- **Duyệt bằng hai con trỏ:** vì cả hai mảng đã sắp xếp, đi song song như bước trộn của merge sort; số nhỏ hơn cộng vào tổng của mảng nó, khi gặp số bằng nhau thì hợp nhất.
+- **Bẫy lấy dư:** phải so sánh **tổng thật**, chỉ lấy dư ở cuối. Lấy dư giữa chừng có thể làm tổng lớn hơn trông nhỏ hơn và chọn sai đoạn. Tổng tối đa khoảng 2 · 10¹², vừa với số nguyên 64 bit và vẫn chính xác với kiểu số của JavaScript.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ trên hai mảng đã sắp xếp, như bước trộn ở [88. Merge Sorted Array](#p0088).
+- DP với ít trạng thái: giữ giá trị tốt nhất cho mỗi "làn".
+- Số học modulo và tràn số.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums1 = [2, 4, 5, 8, 10]`, `nums2 = [4, 6, 8, 9]`. Giá trị chung là 4 và 8:
+
+```mermaid
+flowchart LR
+    S1["Đoạn đầu<br/>nums1: 2<br/>nums2: rỗng, 0<br/>chọn 2"] --> C1["Chung: 4<br/>tổng = 2 + 4 = 6"]
+    C1 --> S2["Đoạn giữa<br/>nums1: 5<br/>nums2: 6<br/>chọn 6"]
+    S2 --> C2["Chung: 8<br/>tổng = 6 + 6 + 8 = 20"]
+    C2 --> S3["Đoạn cuối<br/>nums1: 10<br/>nums2: 9<br/>chọn 10"]
+    S3 --> R(["Đáp án 30"])
+```
+
+Mỗi bước của hai con trỏ:
+
+```mermaid
+flowchart TD
+    Q{"So sánh nums1[i] và nums2[j]"} -- "nums1[i] nhỏ hơn<br/>hoặc nums2 đã hết" --> A["sum1 += nums1[i], i++"]
+    Q -- "nums2[j] nhỏ hơn<br/>hoặc nums1 đã hết" --> B["sum2 += nums2[j], j++"]
+    Q -- "Bằng nhau" --> C["sum1 = sum2 =<br/>max(sum1, sum2) + giá trị<br/>i++, j++"]
+```
+
+### Các bước giải
+
+1. `i = j = 0`, `sum1 = sum2 = 0`.
+2. Khi còn phần tử ở ít nhất một mảng:
+   - nếu `nums1[i]` nhỏ hơn (hoặc `nums2` đã hết): cộng vào `sum1`, tăng `i`;
+   - nếu `nums2[j]` nhỏ hơn (hoặc `nums1` đã hết): cộng vào `sum2`, tăng `j`;
+   - nếu bằng nhau: gán cả hai tổng bằng `max(sum1, sum2) + nums1[i]`, tăng cả hai.
+3. Trả về `max(sum1, sum2) mod (10⁹ + 7)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m), một lượt trộn.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Tìm **điểm bắt buộc phải đi qua**: chúng chia bài toán thành các đoạn độc lập.
+- DP hai làn có thể viết như hai biến chạy song song và hợp nhất tại điểm giao.
+- Với đề yêu cầu lấy dư, **so sánh trước, lấy dư sau** khi lời giải cần so sánh lớn nhỏ.
+- Trong C# dùng `long` cho tổng; trong JavaScript số thực đôi vẫn chính xác tới 2⁵³.
+
+### Bài nâng cao gợi ý
+
+- [88. Merge Sorted Array](#p0088): kỹ thuật trộn hai mảng đã sắp xếp bằng hai con trỏ.
+- [1754. Largest Merge Of Two Strings](https://leetcode.com/problems/largest-merge-of-two-strings/): tham lam khi đi trên hai dãy song song.
+- [1458. Max Dot Product of Two Subsequences](10-quy-hoach-dong.md#p1458): DP tổng quát trên hai dãy khi không có cấu trúc đoạn đơn giản.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
+- [42. Trapping Rain Water](#p0042) (Array, Dynamic Programming, Two Pointers)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
+- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
+
+---
+
+## <a id="p1574"></a>1574. Shortest Subarray to be Removed to Make Array Sorted
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/) · [Lời giải 4 ngôn ngữ](../../medium/1574-shortest-subarray-to-be-removed-to-make-array-sorted/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, xóa đi **một đoạn con liên tiếp** (có thể rỗng) sao cho phần còn lại không giảm. Tìm độ dài nhỏ nhất của đoạn cần xóa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn `[i, j]` để xóa rồi kiểm tra phần còn lại: O(n³), hoặc O(n²) nếu khéo. Quá chậm với n = 1e5.
+- **Quan sát 1: phần còn lại = một tiền tố + một hậu tố.** Xóa một đoạn ở giữa thì giữ lại `arr[0..i]` và `arr[j..n-1]`.
+- **Quan sát 2:** tiền tố giữ lại phải tự nó không giảm, nên nó nằm trong **tiền tố không giảm dài nhất** `arr[0..left]`. Tương tự, hậu tố nằm trong **hậu tố không giảm dài nhất** `arr[right..]`.
+- **Câu hỏi mở khóa:** ngoài việc chỉ giữ tiền tố hoặc chỉ giữ hậu tố, làm sao **nối** chúng? Với mỗi `i ≤ left`, hậu tố phải bắt đầu ở `j ≥ right` đầu tiên có `arr[j] ≥ arr[i]`. Khi `i` tăng, `arr[i]` không giảm, nên `j` tương ứng **chỉ tiến về phải**. Đó là tín hiệu của **hai con trỏ**: tổng số bước của `j` chỉ là O(n).
+- (Cũng có thể tìm `j` bằng tìm kiếm nhị phân trên hậu tố đã sắp xếp, O(n log n).)
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ trên hai dãy đã sắp xếp, như khi trộn hai mảng ([88. Merge Sorted Array](#p0088)).
+- Tìm kiếm nhị phân cận dưới ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)) cho cách giải thay thế.
+- Khái niệm tiền tố/hậu tố đơn điệu dài nhất.
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [1, 2, 3, 10, 4, 2, 3, 5]`: tiền tố không giảm `[1, 2, 3, 10]` (`left = 3`), hậu tố không giảm `[2, 3, 5]` (`right = 5`).
+
+```mermaid
+flowchart LR
+    P["Tiền tố: 1 2 3 10<br/>(chỉ số 0..3)"] --> M["Giữa: 4<br/>(chỉ số 4)"]
+    M --> S["Hậu tố: 2 3 5<br/>(chỉ số 5..7)"]
+```
+
+Ứng viên ban đầu: chỉ giữ tiền tố (xóa 4) hoặc chỉ giữ hậu tố (xóa 5). Sau đó quét hai con trỏ:
+
+```mermaid
+flowchart TD
+    A["i = 0 (1): j = 5 (2) ≥ 1<br/>xóa 5 - 0 - 1 = 4"] --> B["i = 1 (2): j = 5 (2) ≥ 2<br/>xóa 5 - 1 - 1 = 3"]
+    B --> C["i = 2 (3): j tiến tới 6 (3)<br/>xóa 6 - 2 - 1 = 3"]
+    C --> D["i = 3 (10): j tiến tới 8 (hết mảng)<br/>xóa 8 - 3 - 1 = 4"]
+    D --> R(["Nhỏ nhất: 3"])
+```
+
+### Các bước giải
+
+1. Tăng `left` khi `arr[left] ≤ arr[left + 1]`. Nếu `left` chạm cuối mảng, mảng đã sắp xếp: trả về 0.
+2. Giảm `right` khi `arr[right - 1] ≤ arr[right]`.
+3. `best = min(n - left - 1, right)`.
+4. Đặt `j = right`. Với `i` từ 0 đến `left`: tiến `j` khi `j < n` và `arr[j] < arr[i]`, rồi `best = min(best, j - i - 1)`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi con trỏ đi tối đa n bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Xóa một đoạn liên tiếp" tương đương "giữ một tiền tố và một hậu tố": đổi bài xóa thành bài **ghép**.
+- Khi điều kiện ghép đơn điệu theo cả hai phía, hai con trỏ thay được tìm kiếm nhị phân.
+- Cạm bẫy: quên trường hợp mảng đã sắp xếp (vòng lặp sẽ cho kết quả sai), và quên ứng viên "chỉ giữ hậu tố" khi `i` không giữ phần tử nào.
+- Dùng `≤` (không giảm), không phải `<`: các giá trị bằng nhau được phép đứng cạnh.
+
+### Bài nâng cao gợi ý
+
+- [581. Shortest Unsorted Continuous Subarray](#p0581): đoạn ngắn nhất cần **sắp xếp lại** thay vì xóa.
+- [1671. Minimum Number of Removals to Make Mountain Array](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/): xóa phần tử (không liên tiếp) để thành mảng núi, dùng LIS hai chiều.
+- [1658. Minimum Operations to Reduce X to Zero](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/): cũng là bài "giữ tiền tố và hậu tố", giải bằng cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
+- [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Binary Search, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
+- [962. Maximum Width Ramp](07-ngan-xep.md#p0962) (Array, Monotonic Stack, Stack, Two Pointers)
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1585"></a>1585. Check If String Is Transformable With Substring Sort Operations
+
+**Độ khó:** Khó · **Tag:** String, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-string-is-transformable-with-substring-sort-operations/) · [Lời giải 4 ngôn ngữ](../../hard/1585-check-if-string-is-transformable-with-substring-sort-operations/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi chữ số `s` và `t` cùng độ dài. Mỗi thao tác chọn một đoạn con liên tiếp của `s` và sắp xếp nó tăng dần. Hỏi có thể biến `s` thành `t` bằng một số thao tác như vậy không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tìm kiếm trên không gian các chuỗi đạt được, số trạng thái bùng nổ theo cấp số mũ.
+- **Chẻ nhỏ thao tác:** sắp xếp một đoạn có thể thực hiện bằng **bubble sort**, tức một chuỗi các lần đổi chỗ hai ký tự kề nhau mà ký tự lớn đứng trước. Ngược lại, mỗi lần đổi chỗ như vậy chính là sắp xếp một đoạn dài 2. Vậy hai mô hình **tương đương**: thao tác "sắp đoạn" = nhiều lần "một chữ số nhảy sang trái qua một chữ số **lớn hơn** kề nó".
+- **Hệ quả:** một chữ số `d` chỉ đi sang trái vượt qua chữ số lớn hơn, **không bao giờ vượt qua chữ số nhỏ hơn hoặc bằng**. Hai chữ số bằng nhau không cần đổi thứ tự, nên bản thứ k của chữ số `d` trong `t` phải là bản thứ k của `d` trong `s`.
+- **Tham lam từ trái sang phải:** dựng `t` từng ký tự. Với `t[k] = d`, ta phải đưa bản `d` trái nhất chưa dùng (vị trí `i` trong `s`) ra đầu phần còn lại. Điều đó khả thi khi và chỉ khi mọi chữ số chưa dùng nằm trước `i` đều **lớn hơn** `d`.
+- **Kiểm tra nhanh:** chỉ có 10 loại chữ số. Giữ hàng đợi vị trí cho mỗi chữ số; với mỗi `e < d`, nếu vị trí đầu hàng đợi của `e` nhỏ hơn `i` thì có một chữ số nhỏ hơn chắn đường → không thể. Mỗi bước tốn tối đa 10 phép so sánh.
+
+### Kiến thức cần có trước
+
+- Bubble sort và tính chất: sắp xếp = dãy các phép đổi chỗ cặp kề nhau bị ngược thứ tự.
+- Hàng đợi (queue) hoặc mảng + con trỏ đầu.
+- Tư duy "bất biến": tìm điều không bao giờ thay đổi dưới thao tác (ở đây là thứ tự tương đối giữa chữ số nhỏ đứng trước chữ số lớn).
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho mỗi ký tự của `t`:
+
+```mermaid
+flowchart TD
+    A["Lấy d = t[k]"] --> B{"Hàng đợi của d rỗng?"}
+    B -- "Có" --> F1(["false: thiếu chữ số d"])
+    B -- "Không" --> C["i = đầu hàng đợi của d"]
+    C --> D{"Có e < d với<br/>đầu hàng đợi của e < i?"}
+    D -- "Có" --> F2(["false: chữ số nhỏ hơn chắn đường"])
+    D -- "Không" --> E["Bỏ i khỏi hàng đợi của d<br/>sang ký tự tiếp theo"]
+    E --> A
+```
+
+Ví dụ `s = "84532"`, `t = "34852"` (vị trí trong `s`: 8→0, 4→1, 5→2, 3→3, 2→4):
+
+```mermaid
+flowchart LR
+    A["t[0] = 3, i = 3<br/>chữ số nhỏ hơn còn lại: 2 ở 4<br/>4 > 3, ổn"] --> B["t[1] = 4, i = 1<br/>2 ở 4, 3 đã dùng, ổn"]
+    B --> C["t[2] = 8, i = 0<br/>không ai đứng trước 0, ổn"]
+    C --> D["t[3] = 5, i = 2<br/>2 ở 4 > 2, ổn"]
+    D --> E["t[4] = 2, i = 4, ổn"]
+    E --> R(["true"])
+```
+
+Ngược lại với `s = "12345"`, `t = "12435"`: tới `t[2] = 4` (vị trí 3) thì chữ số 3 chưa dùng ở vị trí 2 nằm trước, và 3 < 4 nên 4 không thể vượt qua → `false`.
+
+### Các bước giải
+
+1. Với mỗi chữ số 0..9, lưu các vị trí của nó trong `s` theo thứ tự tăng vào một hàng đợi.
+2. Duyệt `t`; với `d = t[k]`: nếu hàng đợi của `d` rỗng, trả về `false`.
+3. Gọi `i` là đầu hàng đợi của `d`. Nếu có chữ số `e < d` mà đầu hàng đợi của `e` nhỏ hơn `i`, trả về `false`.
+4. Lấy `i` ra khỏi hàng đợi của `d`.
+5. Duyệt xong, trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(10 · n), mỗi ký tự của `t` kiểm tra tối đa 10 hàng đợi.
+- **Bộ nhớ:** O(n) cho các vị trí.
+
+### Sau bài này bạn nên biết
+
+- Một thao tác "lớn" (sắp đoạn) thường **phân rã được thành thao tác nguyên tử** (đổi chỗ kề nhau). Phân tích trên thao tác nguyên tử dễ hơn nhiều.
+- Tìm **bất biến**: điều gì không bao giờ xảy ra? Ở đây là chữ số nhỏ không bao giờ bị chữ số lớn vượt từ phải sang.
+- Bảng chữ cái nhỏ (10 chữ số, 26 chữ cái) cho phép kiểm tra "mọi loại nhỏ hơn" trong thời gian hằng số.
+- Không cần so sánh tần suất riêng: hàng đợi rỗng giữa chừng đã bắt được trường hợp hai chuỗi khác bộ chữ số.
+
+### Bài nâng cao gợi ý
+
+- [1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits](11-tham-lam.md#p1505): cũng đưa chữ số ra trước bằng đổi chỗ kề nhau, cần cây Fenwick để đếm chi phí.
+- [777. Swap Adjacent in LR String](#p0777): mỗi ký tự chỉ di chuyển theo một hướng, kiểm tra bằng bất biến vị trí.
+- [2337. Move Pieces to Obtain a String](https://leetcode.com/problems/move-pieces-to-obtain-a-string/): biến thể gần với bài trên, so khớp từng quân theo thứ tự.
+- [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](https://leetcode.com/problems/minimum-adjacent-swaps-to-reach-the-kth-smallest-number/): đếm số lần đổi chỗ kề nhau giữa hai chuỗi chữ số.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, Sorting, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Sorting, String)
+- [1433. Check If a String Can Break Another String](04-xu-ly-chuoi.md#p1433) (Greedy, Sorting, String)
+- [1520. Maximum Number of Non-Overlapping Substrings](04-xu-ly-chuoi.md#p1520) (Greedy, Sorting, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Sorting, String)

@@ -83,6 +83,10 @@ flowchart TD
 | 1329 | [Sort the Matrix Diagonally](#p1329) | Trung bình | Collect, sort and write back each diagonal |
 | 1380 | [Lucky Numbers in a Matrix](#p1380) | Dễ | Row minima and column maxima |
 | 1424 | [Diagonal Traverse II](#p1424) | Trung bình | Bucket cells by row + col, filling rows from the bottom up |
+| 1562 | [Find Latest Group of Size M](#p1562) | Trung bình | Track group lengths at the group ends and a count of size-m groups |
+| 1572 | [Matrix Diagonal Sum](#p1572) | Dễ | Index arithmetic on both diagonals |
+| 1582 | [Special Positions in a Binary Matrix](#p1582) | Dễ | Precomputed row and column counts of ones |
+| 1583 | [Count Unhappy Friends](#p1583) | Trung bình | Preference rank table, check friends preferred over the partner |
 
 ---
 
@@ -2107,10 +2111,10 @@ flowchart TD
 
 - [861. Score After Flipping Matrix](11-tham-lam.md#p0861) (Array, Greedy, Matrix)
 - [1253. Reconstruct a 2-Row Binary Matrix](11-tham-lam.md#p1253) (Array, Greedy, Matrix)
+- [1536. Minimum Swaps to Arrange a Binary Grid](11-tham-lam.md#p1536) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
 
 ---
 
@@ -2344,11 +2348,11 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 ### Bài liên quan (cùng tag)
 
 - [1275. Find Winner on a Tic Tac Toe Game](#p1275) (Array, Hash Table, Simulation)
+- [1562. Find Latest Group of Size M](#p1562) (Array, Hash Table, Simulation)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table)
 
 ---
 
@@ -3321,3 +3325,323 @@ flowchart TD
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
 - [502. IPO](11-tham-lam.md#p0502) (Array, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p1562"></a>1562. Find Latest Group of Size M
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-latest-group-of-size-m/) · [Lời giải 4 ngôn ngữ](../../medium/1562-find-latest-group-of-size-m/)
+
+### Bài toán hỏi gì
+
+Một chuỗi nhị phân dài `n` ban đầu toàn số 0. Ở mỗi bước, một vị trí (theo một hoán vị cho trước) được bật thành 1. Tìm **bước cuối cùng** mà sau bước đó vẫn còn một khối 1 liên tiếp (không mở rộng thêm được) có độ dài **đúng bằng `m`**; nếu chưa bao giờ có thì trả về −1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sau mỗi bước quét lại cả chuỗi để đo các khối, tổng O(n²), quá chậm với `n` tới 10⁵.
+- **Quan sát cục bộ:** bật vị trí `p` chỉ ảnh hưởng tới **khối bên trái** (kết thúc ở `p − 1`), **khối bên phải** (bắt đầu ở `p + 1`) và chính `p`: ba thứ này gộp thành một khối mới. Các khối khác giữ nguyên.
+- **Câu hỏi mở khóa:** làm sao biết ngay độ dài khối kề trái và kề phải? Lưu **độ dài của khối tại hai ô đầu mút của nó**. Ô `p − 1`, nếu là 1, chắc chắn là đầu mút phải của khối bên trái; ô `p + 1` là đầu mút trái của khối bên phải. Các ô ở giữa khối có thể giữ giá trị cũ, nhưng ta không bao giờ đọc chúng nữa (vì chúng đã là 1, không bao giờ bị bật lại).
+- **Theo dõi đáp án:** giữ biến đếm số khối đang có độ dài đúng `m`. Khi gộp, hai khối cũ biến mất (trừ đi nếu dài `m`), khối mới xuất hiện (cộng nếu dài `m`). Bước nào biến đếm dương thì bước đó là ứng viên; ta cứ ghi đè, cuối cùng giữ bước muộn nhất.
+
+### Kiến thức cần có trước
+
+- Mảng và chỉ số, kỹ thuật **thêm phần tử đệm** ở hai đầu để khỏi kiểm tra biên.
+- Ý tưởng gộp đoạn liên tiếp, giống union-find nhưng đơn giản hơn vì chỉ gộp với hàng xóm kề ([128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) dùng ý tưởng tương tự với bảng băm).
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [3, 5, 1, 2, 4]`, `m = 1`, mảng `length` có đệm ở vị trí 0 và 6:
+
+```mermaid
+flowchart TD
+    A["Bước 1, bật 3: trái 0, phải 0<br/>khối [3..3] dài 1, đếm = 1"] --> B["Bước 2, bật 5: khối [5..5] dài 1<br/>đếm = 2"]
+    B --> C["Bước 3, bật 1: khối [1..1] dài 1<br/>đếm = 3"]
+    C --> D["Bước 4, bật 2: trái 1, phải 1<br/>gộp thành [1..3] dài 3<br/>bỏ hai khối dài 1, đếm = 1"]
+    D --> E["Bước 5, bật 4: trái 3, phải 1<br/>gộp thành [1..5] dài 5<br/>bỏ khối dài 1, đếm = 0"]
+    E --> R(["Lần cuối đếm > 0 là bước 4"])
+```
+
+Mỗi bước là một phép gộp O(1):
+
+```mermaid
+flowchart LR
+    P["Bật vị trí p"] --> L["left = length[p-1]<br/>right = length[p+1]"]
+    L --> S["size = left + right + 1"]
+    S --> W["length[p-left] = size<br/>length[p+right] = size"]
+    W --> C["đếm -= (left == m) + (right == m)<br/>đếm += (size == m)"]
+    C --> Q{"đếm > 0?"}
+    Q -- "Có" --> U["ans = bước hiện tại"]
+```
+
+### Các bước giải
+
+1. Nếu `m == n`, trả về `n`: chỉ bước cuối mới tạo khối dài `n`.
+2. Tạo mảng `length` cỡ `n + 2` toàn 0, `count = 0`, `ans = −1`.
+3. Với mỗi bước `i` (đánh số từ 1) và vị trí `p`:
+   - đọc `left = length[p − 1]`, `right = length[p + 1]`, tính `size = left + right + 1`;
+   - ghi `size` vào `length[p − left]` và `length[p + right]`;
+   - cập nhật `count` như sơ đồ; nếu `count > 0` thì `ans = i`.
+4. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bước O(1).
+- **Bộ nhớ:** O(n) cho mảng `length`.
+
+### Sau bài này bạn nên biết
+
+- Khi các đoạn chỉ **lớn lên bằng cách gộp với hàng xóm kề**, chỉ cần lưu thông tin ở **hai đầu mút** của mỗi đoạn.
+- Duy trì một **bộ đếm điều kiện** (số khối dài `m`) song song với cấu trúc dữ liệu giúp trả lời "điều kiện còn đúng không" trong O(1).
+- Có thể nghĩ ngược: xem các bước theo thứ tự đảo như việc **tắt dần** các bit, khi đó bài thành tìm cửa sổ trên mảng "thời điểm bật" (một lời giải khác dùng cửa sổ trượt).
+- Bẫy: trường hợp `m == n` và nhớ rằng đáp án là bước **muộn nhất**, không phải sớm nhất.
+
+### Bài nâng cao gợi ý
+
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): gộp các dãy số liên tiếp bằng thông tin ở đầu mút.
+- [352. Data Stream as Disjoint Intervals](#p0352): duy trì các đoạn rời nhau khi số được thêm dần.
+- [2382. Maximum Segment Sum After Removals](https://leetcode.com/problems/maximum-segment-sum-after-removals/): gộp đoạn khi thêm phần tử theo thứ tự ngược, bản khó hơn.
+- [1493. Longest Subarray of 1's After Deleting One Element](03-cua-so-truot.md#p1493): một góc nhìn khác về các khối 1 liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Hash Table)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Hash Table)
+
+---
+
+## <a id="p1572"></a>1572. Matrix Diagonal Sum
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/matrix-diagonal-sum/) · [Lời giải 4 ngôn ngữ](../../easy/1572-matrix-diagonal-sum/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận vuông, tính tổng các phần tử nằm trên hai đường chéo (chéo chính và chéo phụ); ô nằm trên cả hai đường chéo chỉ được tính một lần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt cả ma trận n x n, kiểm tra từng ô có nằm trên đường chéo không: O(n²). Chạy được nhưng lãng phí.
+- **Câu hỏi mở khóa:** ở hàng `i`, đường chéo đi qua **cột nào**? Chéo chính ở cột `i`, chéo phụ ở cột `n - 1 - i`. Vậy mỗi hàng chỉ cần đọc đúng hai ô: O(n).
+- **Khi nào hai ô trùng nhau?** Khi `i = n - 1 - i`, tức `i = (n - 1) / 2`. Điều này chỉ xảy ra khi `n` lẻ, ở ô chính giữa. Cộng cả hai rồi trừ ô giữa một lần là xong.
+
+### Kiến thức cần có trước
+
+- Chỉ số hàng/cột trong mảng hai chiều.
+- Phép chia nguyên và kiểm tra chẵn lẻ.
+
+### Ý tưởng và sơ đồ
+
+Với ma trận 3x3, các ô được lấy ở mỗi hàng:
+
+```mermaid
+flowchart TD
+    R0["Hàng 0: cột 0 và cột 2"] --> R1["Hàng 1: cột 1 và cột 1<br/>(trùng nhau, ô giữa)"]
+    R1 --> R2["Hàng 2: cột 2 và cột 0"]
+    R2 --> F{"n lẻ?"}
+    F -- "Có" --> SUB["Trừ mat[1][1] một lần"]
+    F -- "Không" --> OUT(["Tổng"])
+    SUB --> OUT
+```
+
+Với `[[1,2,3],[4,5,6],[7,8,9]]`: cộng `(1+3) + (5+5) + (9+7) = 30`, trừ ô giữa `5`, được `25`.
+
+### Các bước giải
+
+1. Đặt `total = 0`.
+2. Với mỗi hàng `i`, cộng `mat[i][i] + mat[i][n - 1 - i]`.
+3. Nếu `n` lẻ, trừ `mat[n / 2][n / 2]`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi hàng đọc hai ô.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đường chéo chính có `hàng = cột`, đường chéo phụ có `hàng + cột = n - 1`; nhận dạng đường chéo bằng một đẳng thức chỉ số là mẹo dùng lại liên tục (bài N-Queens, sắp xếp theo đường chéo).
+- Mẫu **"cộng rồi trừ phần đếm trùng"** (bao hàm loại trừ ở dạng đơn giản nhất).
+- Đừng duyệt cả ma trận khi chỉ cần một tập ô có công thức chỉ số rõ ràng.
+
+### Bài nâng cao gợi ý
+
+- [498. Diagonal Traverse](#p0498): duyệt ma trận theo các đường chéo, dùng nhận xét `hàng + cột` không đổi.
+- [1329. Sort the Matrix Diagonally](#p1329): gom ô theo khóa `hàng - cột` để xử lý từng đường chéo.
+- [54. Spiral Matrix](#p0054): một kiểu duyệt ma trận theo hình xoắn ốc, luyện kiểm soát chỉ số.
+- [51. N-Queens](09-quay-lui.md#p0051): kiểm tra đường chéo bằng `hàng - cột` và `hàng + cột`.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p1582"></a>1582. Special Positions in a Binary Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/special-positions-in-a-binary-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/1582-special-positions-in-a-binary-matrix/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận chỉ gồm 0 và 1. Đếm số ô mang giá trị 1 mà là số 1 **duy nhất** trên hàng của nó và cũng là số 1 duy nhất trên cột của nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô bằng 1, quét lại cả hàng và cả cột để đếm số 1. Mỗi ô tốn O(m + n), tổng O(m · n · (m + n)). Với ma trận 100 × 100 vẫn chạy được, nhưng ta đang lặp lại cùng một phép đếm nhiều lần.
+- **Câu hỏi đúng:** điều kiện chỉ cần biết "hàng `i` có bao nhiêu số 1" và "cột `j` có bao nhiêu số 1". Hai con số này **không phụ thuộc vào ô** đang xét, nên tính trước một lần là đủ.
+- Đây là mẫu **tiền xử lý thống kê theo hàng/cột**: một lượt để đếm, một lượt để trả lời câu hỏi O(1) cho từng ô.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều theo hàng và cột.
+- Ý tưởng tính trước (precompute) để tránh đếm lặp, giống cách [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) ghi nhớ hàng/cột cần xóa.
+
+### Ý tưởng và sơ đồ
+
+Với ma trận
+
+```
+1 0 0
+0 0 1
+1 0 0
+```
+
+ta có `rowOnes = [1, 1, 1]`, `colOnes = [2, 0, 1]`.
+
+```mermaid
+flowchart TD
+    A["Ô (0,0) = 1<br/>rowOnes[0] = 1, colOnes[0] = 2"] -- "cột có 2 số 1" --> X1["không đặc biệt"]
+    B["Ô (1,2) = 1<br/>rowOnes[1] = 1, colOnes[2] = 1"] -- "cả hai bằng 1" --> Y["đặc biệt, count = 1"]
+    C["Ô (2,0) = 1<br/>rowOnes[2] = 1, colOnes[0] = 2"] -- "cột có 2 số 1" --> X2["không đặc biệt"]
+```
+
+Kết quả là 1. Quy tắc kiểm tra cho mỗi ô gói gọn trong một điều kiện:
+
+```mermaid
+flowchart LR
+    S["Ô (i, j)"] --> Q1{"mat[i][j] == 1?"}
+    Q1 -- "Không" --> N(["bỏ qua"])
+    Q1 -- "Có" --> Q2{"rowOnes[i] == 1 và<br/>colOnes[j] == 1?"}
+    Q2 -- "Có" --> Y(["count++"])
+    Q2 -- "Không" --> N
+```
+
+### Các bước giải
+
+1. Tạo `rowOnes` (độ dài m) và `colOnes` (độ dài n), cùng bằng 0.
+2. Duyệt ma trận, cộng `mat[i][j]` vào `rowOnes[i]` và `colOnes[j]`.
+3. Duyệt lại ma trận, đếm các ô bằng 1 có `rowOnes[i] == 1` và `colOnes[j] == 1`.
+4. Trả về số đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), hai lượt duyệt ma trận.
+- **Bộ nhớ:** O(m + n) cho hai mảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện của một ô chỉ phụ thuộc vào **tổng hợp của hàng/cột**, hãy tính các tổng đó trước rồi trả lời từng ô trong O(1).
+- Mẫu "hai lượt": lượt đầu thu thống kê, lượt sau ra quyết định. Gặp lại rất nhiều trong bài ma trận.
+- Đừng quên kiểm tra chính ô đó bằng 1: một hàng có đúng một số 1 không có nghĩa ô đang xét là số 1 đó.
+
+### Bài nâng cao gợi ý
+
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): cũng ghi nhớ thông tin theo hàng và cột, nhưng phải làm tại chỗ với O(1) bộ nhớ.
+- [1572. Matrix Diagonal Sum](#p1572): bài ma trận dễ khác, luyện cách đánh chỉ số.
+- [2133. Check if Every Row and Column Contains All Numbers](https://leetcode.com/problems/check-if-every-row-and-column-contains-all-numbers/): thống kê theo từng hàng và từng cột rồi kiểm tra điều kiện.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p1583"></a>1583. Count Unhappy Friends
+
+**Độ khó:** Trung bình · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-unhappy-friends/) · [Lời giải 4 ngôn ngữ](../../medium/1583-count-unhappy-friends/)
+
+### Bài toán hỏi gì
+
+Có `n` người bạn (n chẵn) đã được ghép thành từng cặp, và mỗi người có một danh sách xếp hạng những người còn lại theo mức độ yêu thích. Người `x` (đang ghép với `y`) là "không vui" nếu tồn tại `u` mà `x` thích hơn `y`, đồng thời `u` cũng thích `x` hơn người đang ghép với `u`. Đếm số người không vui.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `x`, thử mọi `u`, và mỗi lần so sánh "a thích b hơn c?" lại tìm vị trí của `b`, `c` trong danh sách của `a` bằng cách quét, mất O(n). Tổng O(n³), thừa thãi.
+- **Câu hỏi đúng:** toàn bộ bài chỉ xoay quanh một phép so sánh: *người `a` xếp `b` trên hay dưới `c`?* Nếu có bảng `rank[a][b]` = vị trí của `b` trong danh sách của `a`, phép so sánh chỉ còn hai lần tra mảng.
+- **Thu hẹp ứng viên:** những `u` có thể làm `x` không vui đều nằm **trước** người ghép của `x` trong danh sách của `x`. Chỉ cần duyệt đúng đoạn tiền tố đó, và dừng ngay khi tìm được một `u` thỏa điều kiện (mỗi `x` chỉ đếm một lần).
+- Đây là bài **mô phỏng**: không cần thuật toán sâu, chỉ cần dựng cấu trúc dữ liệu đúng để mỗi phép kiểm tra rẻ.
+
+### Kiến thức cần có trước
+
+- Mảng hai chiều và kỹ thuật "đảo ngược chỉ mục": từ danh sách `pref[x]` (vị trí → người) tạo `rank[x]` (người → vị trí).
+- Dùng mảng `partner` để tra cặp ghép trong O(1), giống ý tưởng bảng tra trong [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 4`, sở thích: `0: [1,2,3]`, `1: [3,2,0]`, `2: [3,1,0]`, `3: [1,2,0]`, cặp `(0,1)` và `(2,3)`.
+
+```mermaid
+flowchart TD
+    X1["x = 1, ghép với 0<br/>ứng viên: trước 0 trong [3,2,0] là 3, 2"] --> U1{"u = 3: rank[3][1] = 0<br/>< rank[3][2] = 1?"}
+    U1 -- "Có" --> R1(["1 không vui"])
+    X3["x = 3, ghép với 2<br/>ứng viên: trước 2 trong [1,2,0] là 1"] --> U3{"u = 1: rank[1][3] = 0<br/>< rank[1][0] = 2?"}
+    U3 -- "Có" --> R3(["3 không vui"])
+    X0["x = 0, ghép với 1<br/>ứng viên: không có ai trước 1"] --> R0(["0 vui"])
+```
+
+Người 2 ghép với 3, người đứng đầu danh sách của 2, nên cũng không có ứng viên. Đáp án là 2.
+
+```mermaid
+flowchart LR
+    A["Dựng rank[x][y]"] --> B["Dựng partner[]"]
+    B --> C["Với mỗi x: duyệt pref[x]<br/>đến trước partner[x]"]
+    C --> D{"rank[u][x] < rank[u][partner[u]]?"}
+    D -- "Có" --> E["unhappy++, dừng với x này"]
+    D -- "Không" --> C
+```
+
+### Các bước giải
+
+1. Dựng `rank[x][y]` từ danh sách sở thích.
+2. Dựng `partner[a] = b`, `partner[b] = a` cho mỗi cặp.
+3. Với mỗi `x`, duyệt `preferences[x]` từ đầu đến trước vị trí `rank[x][partner[x]]`.
+4. Nếu gặp `u` với `rank[u][x] < rank[u][partner[u]]` thì tăng biến đếm và chuyển sang `x` tiếp theo.
+5. Trả về biến đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) để dựng bảng `rank`; các lượt duyệt tổng cộng cũng O(n²).
+- **Bộ nhớ:** O(n²) cho bảng `rank`.
+
+### Sau bài này bạn nên biết
+
+- Khi đề liên tục hỏi "ai đứng trước ai trong danh sách", hãy **đảo danh sách thành bảng thứ hạng** để so sánh trong O(1).
+- Đọc kỹ điều kiện "đếm người", không phải "đếm cặp (x, u)": cần `break` sau khi tìm được một `u`.
+- Giới hạn vùng tìm kiếm bằng chính điều kiện đề bài (chỉ những ai đứng trước người ghép) giúp code gọn và nhanh hơn.
+
+### Bài nâng cao gợi ý
+
+- [1366. Rank Teams by Votes](01-mang-va-bang-bam.md#p1366): cũng xử lý bảng thứ hạng từ nhiều danh sách xếp hạng.
+- [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997): mô phỏng quan hệ hai chiều giữa các người bằng mảng đếm.
+- [1615. Maximal Network Rank](https://leetcode.com/problems/maximal-network-rank/): dựng bảng quan hệ giữa các cặp đỉnh để trả lời nhanh.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)

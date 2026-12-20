@@ -1,6 +1,6 @@
 # Easy problems
 
-277 solved. Back to the [main index](../README.md).
+296 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -281,3 +281,22 @@
 | 1486 | [XOR Operation in an Array](1486-xor-operation-in-an-array/solution.md) | Easy | Math, Bit Manipulation | Simulate the XOR fold |
 | 1491 | [Average Salary Excluding the Minimum and Maximum Salary](1491-average-salary-excluding-the-minimum-and-maximum-salary/solution.md) | Easy | Array, Sorting | One pass tracking sum, minimum and maximum |
 | 1496 | [Path Crossing](1496-path-crossing/solution.md) | Easy | Hash Table, String | Simulate the walk with a hash set of visited points |
+| 1502 | [Can Make Arithmetic Progression From Sequence](1502-can-make-arithmetic-progression-from-sequence/solution.md) | Easy | Array, Sorting | Sort, then check every gap equals the first |
+| 1507 | [Reformat Date](1507-reformat-date/solution.md) | Easy | String | Split into parts and map the month name to its number |
+| 1512 | [Number of Good Pairs](1512-number-of-good-pairs/solution.md) | Easy | Array, Hash Table, Math, Counting | Running count of earlier equal values |
+| 1518 | [Water Bottles](1518-water-bottles/solution.md) | Easy | Math, Simulation | Simulate exchanges, carrying leftover empties |
+| 1523 | [Count Odd Numbers in an Interval Range](1523-count-odd-numbers-in-an-interval-range/solution.md) | Easy | Math | Prefix count of odd numbers: (high + 1) / 2 - low / 2 |
+| 1528 | [Shuffle String](1528-shuffle-string/solution.md) | Easy | Array, String | Write each character directly into its target index |
+| 1534 | [Count Good Triplets](1534-count-good-triplets/solution.md) | Easy | Array, Enumeration | Brute-force enumeration with early pruning on the first pair |
+| 1539 | [Kth Missing Positive Number](1539-kth-missing-positive-number/solution.md) | Easy | Array, Binary Search | Binary search on the count of missing numbers before each index |
+| 1544 | [Make The String Great](1544-make-the-string-great/solution.md) | Easy | String, Stack | Stack that cancels a letter against its opposite case |
+| 1550 | [Three Consecutive Odds](1550-three-consecutive-odds/solution.md) | Easy | Array | Single pass counting the current run of odd values |
+| 1556 | [Thousand Separator](1556-thousand-separator/solution.md) | Easy | String | Cut the decimal string into groups of three from the right |
+| 1560 | [Most Visited Sector in a Circular Track](1560-most-visited-sector-in-a-circular-track/solution.md) | Easy | Array, Simulation | Only the first and last sectors matter: full laps cancel out |
+| 1566 | [Detect Pattern of Length M Repeated K or More Times](1566-detect-pattern-of-length-m-repeated-k-or-more-times/solution.md) | Easy | Array, Enumeration | Count a run of arr[i] == arr[i + m] reaching m * (k - 1) |
+| 1572 | [Matrix Diagonal Sum](1572-matrix-diagonal-sum/solution.md) | Easy | Array, Matrix | Index arithmetic on both diagonals |
+| 1576 | [Replace All ?'s to Avoid Consecutive Repeating Characters](1576-replace-all-s-to-avoid-consecutive-repeating-characters/solution.md) | Easy | String | Greedy left to right, picking one of 'a', 'b', 'c' unlike both neighbours |
+| 1582 | [Special Positions in a Binary Matrix](1582-special-positions-in-a-binary-matrix/solution.md) | Easy | Array, Matrix | Precomputed row and column counts of ones |
+| 1588 | [Sum of All Odd Length Subarrays](1588-sum-of-all-odd-length-subarrays/solution.md) | Easy | Array, Math, Prefix Sum | Count each element's odd-length subarrays (contribution) |
+| 1592 | [Rearrange Spaces Between Words](1592-rearrange-spaces-between-words/solution.md) | Easy | String | Count spaces, divide evenly |
+| 1598 | [Crawler Log Folder](1598-crawler-log-folder/solution.md) | Easy | Array, String, Stack | Depth counter as an implicit stack |

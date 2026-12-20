@@ -80,6 +80,7 @@ flowchart TD
 | 1381 | [Design a Stack With Increment Operation](#p1381) | Trung bình | Lazy increments on an array stack |
 | 1441 | [Build an Array With Stack Operations](#p1441) | Trung bình | Simulation: push every number up to the last target, pop the unwanted ones |
 | 1475 | [Final Prices With a Special Discount in a Shop](#p1475) | Dễ | Monotonic stack of indexes waiting for a discount |
+| 1504 | [Count Submatrices With All Ones](#p1504) | Trung bình | Column heights per row plus a monotonic stack counting submatrices per bottom-right corner |
 
 ---
 
@@ -327,7 +328,7 @@ Kết quả là `"/"` nối với các phần tử ngăn xếp bằng `"/"`; ng�
 
 ### Bài nâng cao gợi ý
 
-- [1598. Crawler Log Folder](https://leetcode.com/problems/crawler-log-folder/): cùng mô hình vào/ra thư mục, chỉ cần đếm độ sâu.
+- [1598. Crawler Log Folder](01-mang-va-bang-bam.md#p1598): cùng mô hình vào/ra thư mục, chỉ cần đếm độ sâu.
 - [388. Longest Absolute File Path](#p0388): dựng lại đường dẫn từ cấu trúc thụt lề, dùng ngăn xếp độ dài theo cấp.
 - [394. Decode String](#p0394): ngăn xếp cho cấu trúc lồng nhau kiểu `k[...]`.
 - [150. Evaluate Reverse Polish Notation](#p0150): token hóa rồi xử lý bằng ngăn xếp.
@@ -502,17 +503,17 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 
 - [84. Largest Rectangle in Histogram](#p0084): bài con cốt lõi, nên làm trước.
 - [221. Maximal Square](10-quy-hoach-dong.md#p0221): chỉ tìm hình vuông, có lời giải quy hoạch động O(R · C) gọn hơn.
-- [1504. Count Submatrices With All Ones](https://leetcode.com/problems/count-submatrices-with-all-ones/): đếm (thay vì tìm lớn nhất) các hình chữ nhật toàn 1, cũng dùng chiều cao theo cột và ngăn xếp đơn điệu.
+- [1504. Count Submatrices With All Ones](#p1504): đếm (thay vì tìm lớn nhất) các hình chữ nhật toàn 1, cũng dùng chiều cao theo cột và ngăn xếp đơn điệu.
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363): cùng kỹ thuật cố định biên để giảm chiều, kết hợp tìm kiếm có thứ tự.
 
 ### Bài liên quan (cùng tag)
 
+- [1504. Count Submatrices With All Ones](#p1504) (Array, Dynamic Programming, Matrix, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [907. Sum of Subarray Minimums](#p0907) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
-- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
-- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Monotonic Stack, Stack)
 
 ---
 
@@ -1299,11 +1300,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Ordered Set, Stack)
+- [1574. Shortest Subarray to be Removed to Make Array Sorted](02-hai-con-tro.md#p1574) (Array, Binary Search, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
-- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -1646,10 +1647,10 @@ flowchart TD
 
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Dynamic Programming, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Greedy, Stack, String)
+- [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
-- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
 
 ---
 
@@ -2301,8 +2302,8 @@ Lượt phải giống hệt nhưng đi từ cuối về đầu và pop khi `≥
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
-- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [1504. Count Submatrices With All Ones](#p1504) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Monotonic Stack, Stack)
 
 ---
 
@@ -2375,18 +2376,18 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [1249. Minimum Remove to Make Valid Parentheses](#p1249): thay vì chèn thì xóa, và phải trả ra chuỗi kết quả.
-- [1541. Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/): mỗi `(` cần hai `)`, cùng khung bộ đếm nhưng nhiều trường hợp hơn.
+- [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541): mỗi `(` cần hai `)`, cùng khung bộ đếm nhưng nhiều trường hợp hơn.
 - [32. Longest Valid Parentheses](#p0032): đoạn ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số hoặc hai lượt đếm.
 - [678. Valid Parenthesis String](#p0678): có ký tự đại diện, dùng khoảng `[min, max]` của `open`.
 
 ### Bài liên quan (cùng tag)
 
 - [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Greedy, Stack, String)
+- [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
 - [402. Remove K Digits](#p0402) (Greedy, Stack, String)
-- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
 
 ---
 
@@ -2544,9 +2545,9 @@ flowchart LR
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
+- [1574. Shortest Subarray to be Removed to Make Array Sorted](02-hai-con-tro.md#p1574) (Array, Monotonic Stack, Stack, Two Pointers)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
-- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -3205,12 +3206,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
 - [654. Maximum Binary Tree](13-cay-nhi-phan.md#p0654) (Array, Cartesian Tree, Monotonic Stack, Stack)
-- [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -3373,7 +3374,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [1047. Remove All Adjacent Duplicates In String](#p1047): trường hợp k = 2, ngăn xếp chỉ cần lưu ký tự.
-- [1544. Make The String Great](https://leetcode.com/problems/make-the-string-great/): cùng mẫu ngăn xếp, điều kiện xóa là cặp chữ hoa - chữ thường.
+- [1544. Make The String Great](04-xu-ly-chuoi.md#p1544): cùng mẫu ngăn xếp, điều kiện xóa là cặp chữ hoa - chữ thường.
 - [735. Asteroid Collision](#p0735): ngăn xếp với quy tắc "va chạm" phức tạp hơn giữa đỉnh và phần tử mới.
 - [394. Decode String](#p0394): ngăn xếp lưu trạng thái tóm tắt (chuỗi và số lần lặp) cho mỗi tầng ngoặc.
 
@@ -3462,7 +3463,7 @@ flowchart LR
 - [301. Remove Invalid Parentheses](09-quay-lui.md#p0301): cùng số dấu xoá tối thiểu nhưng phải liệt kê **mọi** đáp án, cần BFS hoặc quay lui.
 - [921. Minimum Add to Make Parentheses Valid](#p0921): đếm số dấu cần thêm, cùng lập luận "dấu bị ép".
 - [32. Longest Valid Parentheses](#p0032): đoạn con ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số theo cách tinh tế hơn.
-- [1541. Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/): biến thể mỗi `(` cần hai `)`.
+- [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541): biến thể mỗi `(` cần hai `)`.
 
 ### Bài liên quan (cùng tag)
 
@@ -3716,3 +3717,94 @@ flowchart TD
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
 - [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1504"></a>1504. Count Submatrices With All Ones
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-submatrices-with-all-ones/) · [Lời giải 4 ngôn ngữ](../../medium/1504-count-submatrices-with-all-ones/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận gồm 0 và 1, đếm xem có bao nhiêu hình chữ nhật con (các hàng liên tiếp, các cột liên tiếp) mà mọi ô bên trong đều là 1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chọn hai hàng và hai cột làm biên rồi kiểm tra cả khối: O(m²n²) hình chữ nhật, mỗi hình kiểm tra thêm tới O(mn). Dùng tổng tiền tố 2D thì kiểm tra còn O(1), nhưng vẫn O(m²n²) — quá chậm khi m, n tới 150.
+- **Đếm mỗi hình đúng một lần:** gắn mỗi hình chữ nhật với **góc dưới phải** của nó. Khi đó chỉ cần, với mỗi ô `(i, j)`, đếm số hình kết thúc ở đó.
+- **Đưa 2D về 1D:** cố định hàng đáy `i`. Gọi `h[j]` là số ô 1 liên tiếp kéo lên từ hàng `i` ở cột `j` — đây là "biểu đồ cột" quen thuộc của bài [85. Maximal Rectangle](#p0085). Một hình có góc dưới phải `(i, j)` và cạnh trái ở cột `l` thì cao tối đa `min(h[l..j])`, và mọi chiều cao từ 1 tới giá trị ấy đều hợp lệ. Vậy số hình ở góc `j` là `Σ min(h[l..j])` theo mọi `l ≤ j`.
+- **Câu hỏi mở khoá:** tổng các min của mọi đoạn kết thúc tại `j` có công thức truy hồi không? Gọi `p` là cột gần nhất bên trái có `h[p] < h[j]`. Với `l` từ `p+1` tới `j`, min chính là `h[j]` → đóng góp `h[j] · (j - p)`. Với `l ≤ p`, min không còn phụ thuộc `h[j]` và giống hệt khi góc là `p` → đóng góp `cnt[p]`.
+- Vậy `cnt[j] = cnt[p] + h[j] · (j - p)`. Tìm "phần tử nhỏ hơn gần nhất bên trái" chính là việc của **ngăn xếp đơn điệu**. Tổng thể O(mn).
+- Cách trung gian O(m²n) (với mỗi ô, đi ngược sang trái và giữ min) cũng qua được giới hạn 150, nhưng ngăn xếp đơn điệu là kỹ thuật đáng học hơn.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật biến ma trận thành các biểu đồ cột theo từng hàng, như [85. Maximal Rectangle](#p0085).
+- Ngăn xếp đơn điệu để tìm phần tử nhỏ hơn gần nhất, như [84. Largest Rectangle in Histogram](#p0084).
+- Ý tưởng "tổng min của mọi đoạn con" của [907. Sum of Subarray Minimums](#p0907).
+
+### Ý tưởng và sơ đồ
+
+Với ma trận
+```
+1 0 1
+1 1 0
+1 1 0
+```
+khi xét hàng đáy cuối cùng, `h = [3, 2, 0]`. Tính `cnt` từ trái sang phải:
+
+```mermaid
+flowchart LR
+    J0["j = 0, h = 3<br/>ngăn xếp rỗng<br/>cnt = 3 × 1 = 3"] --> J1["j = 1, h = 2<br/>pop cột 0 (3 ≥ 2)<br/>ngăn xếp rỗng<br/>cnt = 2 × 2 = 4"]
+    J1 --> J2["j = 2, h = 0<br/>pop cột 1<br/>cnt = 0"]
+    J2 --> S["Hàng này góp 3 + 4 + 0 = 7"]
+```
+
+Ba hàng lần lượt góp 2, 4, 7, tổng là 13. Công thức truy hồi tách các cạnh trái thành hai vùng:
+
+```mermaid
+flowchart TD
+    G["Góc dưới phải ở cột j"] --> Q{"Cạnh trái l nằm ở đâu?"}
+    Q -- "p < l ≤ j" --> A["min = h[j]<br/>có (j - p) lựa chọn<br/>góp h[j] × (j - p)"]
+    Q -- "l ≤ p" --> B["min giống như khi góc ở p<br/>góp cnt[p]"]
+    A --> C["cnt[j] = cnt[p] + h[j] × (j - p)"]
+    B --> C
+```
+
+### Các bước giải
+
+1. Khởi tạo `h` toàn 0 và `total = 0`.
+2. Với mỗi hàng: cập nhật `h[j] = h[j] + 1` nếu ô là 1, ngược lại `h[j] = 0`.
+3. Quét các cột với một ngăn xếp chỉ số có chiều cao tăng ngặt:
+   - bỏ khỏi đỉnh mọi cột có `h ≥ h[j]`;
+   - nếu ngăn xếp rỗng thì `cnt[j] = h[j] · (j + 1)`, ngược lại với đỉnh `p`, `cnt[j] = cnt[p] + h[j] · (j - p)`;
+   - đẩy `j` vào và cộng `cnt[j]` vào `total`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi cột được đẩy vào và lấy ra tối đa một lần trong mỗi hàng.
+- **Bộ nhớ:** O(n) cho `h`, `cnt` và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **"đếm theo góc dưới phải"** giúp mỗi đối tượng được đếm đúng một lần, rồi lời giải chỉ còn là tính một đại lượng cục bộ cho mỗi ô.
+- Mẹo **"cố định hàng đáy, xem cột như biểu đồ"** biến bài 2D thành chuỗi bài 1D.
+- Ngăn xếp đơn điệu không chỉ tìm hình lớn nhất mà còn tính được **tổng các min** qua công thức truy hồi với "phần tử nhỏ hơn gần nhất".
+- Kết quả lớn nhất (ma trận 150 × 150 toàn 1) là `(150·151/2)² ≈ 1,28 · 10⁸`, vẫn vừa số nguyên 32 bit; với kích thước lớn hơn cần kiểu 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [85. Maximal Rectangle](#p0085): cùng biểu đồ cột theo hàng, nhưng tìm hình chữ nhật toàn 1 có diện tích lớn nhất.
+- [1277. Count Square Submatrices with All Ones](10-quy-hoach-dong.md#p1277): chỉ đếm hình vuông, giải bằng quy hoạch động `min` của ba ô lân cận.
+- [907. Sum of Subarray Minimums](#p0907): phiên bản 1D thuần của công thức truy hồi tổng min dùng ngăn xếp đơn điệu.
+- [84. Largest Rectangle in Histogram](#p0084): bài gốc của ngăn xếp đơn điệu trên biểu đồ cột.
+
+### Bài liên quan (cùng tag)
+
+- [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Matrix, Monotonic Stack, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [907. Sum of Subarray Minimums](#p0907) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Monotonic Stack, Stack)

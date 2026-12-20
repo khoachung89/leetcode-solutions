@@ -127,6 +127,13 @@ flowchart TD
 | 1462 | [Course Schedule IV](#p1462) | Trung bình | Topological order with propagated reachability |
 | 1466 | [Reorder Routes to Make All Paths Lead to the City Zero](#p1466) | Trung bình | BFS from city 0 counting edges that point away |
 | 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489) | Khó | Kruskal rerun per edge with that edge removed, then forced |
+| 1514 | [Path with Maximum Probability](#p1514) | Trung bình | Dijkstra with a max-heap on the product of probabilities |
+| 1519 | [Number of Nodes in the Sub-Tree With the Same Label](#p1519) | Trung bình | Iterative DFS: label counter before entering vs after leaving a node |
+| 1559 | [Detect Cycles in 2D Grid](#p1559) | Trung bình | Union-find over same-letter neighbours; an edge inside one set closes a cycle |
+| 1568 | [Minimum Number of Days to Disconnect Island](#p1568) | Khó | Answer is at most 2; Tarjan articulation points |
+| 1579 | [Remove Max Number of Edges to Keep Graph Fully Traversable](#p1579) | Khó | Two union-finds, shared edges first |
+| 1584 | [Min Cost to Connect All Points](#p1584) | Trung bình | Dense Prim's MST in O(n^2) without a heap |
+| 1591 | [Strange Printer II](#p1591) | Khó | Bounding boxes and topological sort |
 
 ---
 
@@ -927,8 +934,8 @@ flowchart TD
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix, Memoization)
 - [851. Loud and Rich](#p0851) (Array, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1591. Strange Printer II](#p1591) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
 
 ---
 
@@ -1849,7 +1856,7 @@ flowchart LR
 - [685. Redundant Connection II](#p0685): phiên bản đồ thị có hướng, phải xử lý đỉnh có hai cha.
 - [547. Number of Provinces](#p0547): đếm thành phần liên thông bằng DSU hoặc DFS.
 - [721. Accounts Merge](#p0721): gộp tài khoản theo email chung, ứng dụng DSU trên chuỗi.
-- [1584. Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/): cây khung nhỏ nhất bằng Kruskal, dùng đúng phép kiểm tra chu trình này.
+- [1584. Min Cost to Connect All Points](#p1584): cây khung nhỏ nhất bằng Kruskal, dùng đúng phép kiểm tra chu trình này.
 
 ### Bài liên quan (cùng tag)
 
@@ -2287,7 +2294,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [787. Cheapest Flights Within K Stops](#p0787): đường đi rẻ nhất có giới hạn số chặng, thường giải bằng Bellman-Ford hoặc BFS theo tầng.
-- [1514. Path with Maximum Probability](https://leetcode.com/problems/path-with-maximum-probability/): Dijkstra với phép nhân xác suất thay cho phép cộng.
+- [1514. Path with Maximum Probability](#p1514): Dijkstra với phép nhân xác suất thay cho phép cộng.
 - [1631. Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/): Dijkstra trên lưới với chi phí là chênh lệch lớn nhất dọc đường.
 
 ### Bài liên quan (cùng tag)
@@ -2297,7 +2304,7 @@ flowchart TD
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
 - [778. Swim in Rising Water](#p0778) (Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, Heap (Priority Queue))
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
-- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -2895,7 +2902,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [743. Network Delay Time](#p0743): đường đi ngắn nhất không giới hạn số cạnh, Dijkstra chuẩn.
-- [1514. Path with Maximum Probability](https://leetcode.com/problems/path-with-maximum-probability/): Dijkstra với phép nhân xác suất thay cho phép cộng.
+- [1514. Path with Maximum Probability](#p1514): Dijkstra với phép nhân xác suất thay cho phép cộng.
 - [1631. Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/): Dijkstra trên lưới với chi phí là giá trị lớn nhất trên đường.
 - [1976. Number of Ways to Arrive at Destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/): vừa tìm đường ngắn nhất vừa đếm số đường đạt giá đó.
 
@@ -3309,7 +3316,7 @@ flowchart LR
 
 - [695. Max Area of Island](#p0695): bước nền của pha 1, tính diện tích từng đảo.
 - [934. Shortest Bridge](#p0934): loang đánh dấu một đảo rồi BFS đa nguồn để nối với đảo kia.
-- [1568. Minimum Number of Days to Disconnect Island](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/): câu hỏi ngược lại, bớt đất để chia cắt đảo.
+- [1568. Minimum Number of Days to Disconnect Island](#p1568): câu hỏi ngược lại, bớt đất để chia cắt đảo.
 
 ### Bài liên quan (cùng tag)
 
@@ -3837,9 +3844,9 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [207. Course Schedule](#p0207) (Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1591. Strange Printer II](#p1591) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Depth-First Search, Graph Theory, Topological Sort)
-- [332. Reconstruct Itinerary](#p0332) (Array, Depth-First Search, Graph Theory)
 
 ---
 
@@ -4092,10 +4099,10 @@ Ví dụ: cạnh `(0, 1, 10)`, `(0, 2, 1)`, `(1, 2, 2)`, `maxMoves = 6`. Dijkstr
 
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 - [332. Reconstruct Itinerary](#p0332) (Graph Theory, Heap (Priority Queue))
-- [399. Evaluate Division](#p0399) (Graph Theory, Shortest Path)
 
 ---
 
@@ -5736,7 +5743,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1568. Minimum Number of Days to Disconnect Island](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/): đáp án chỉ là 0, 1 hoặc 2; ô "khớp" (articulation point) cho biết khi nào là 1.
+- [1568. Minimum Number of Days to Disconnect Island](#p1568): đáp án chỉ là 0, 1 hoặc 2; ô "khớp" (articulation point) cho biết khi nào là 1.
 - [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489): cũng hỏi cạnh nào "then chốt", nhưng với cây khung nhỏ nhất.
 - [547. Number of Provinces](#p0547): nền tảng đếm thành phần liên thông bằng DFS hoặc Union-Find.
 
@@ -6798,8 +6805,8 @@ Có 3 thành phần nên cần 2 thao tác. Thành phần 1 có 4 đỉnh nhưng
 
 - [547. Number of Provinces](#p0547): bài đếm thành phần liên thông thuần túy, luyện Union-Find hoặc DFS.
 - [684. Redundant Connection](#p0684): tìm chính dây "thừa" tạo chu trình, mặt còn lại của bài này.
-- [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/): hai loại người dùng cùng chia sẻ cạnh, dùng hai Union-Find song song.
-- [1584. Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/): nối mọi điểm với chi phí nhỏ nhất, dẫn sang cây khung nhỏ nhất (Kruskal dùng Union-Find).
+- [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](#p1579): hai loại người dùng cùng chia sẻ cạnh, dùng hai Union-Find song song.
+- [1584. Min Cost to Connect All Points](#p1584): nối mọi điểm với chi phí nhỏ nhất, dẫn sang cây khung nhỏ nhất (Kruskal dùng Union-Find).
 
 ### Bài liên quan (cùng tag)
 
@@ -6898,7 +6905,7 @@ flowchart LR
 - [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Dynamic Programming, Graph Theory)
+- [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 
 ---
 
@@ -7060,7 +7067,7 @@ Bậc vào: nút 0, 1, 3 đều bằng 1, nút 2 bằng 0, qua được hai bư�
 
 - [684. Redundant Connection](#p0684): tìm cạnh thừa khiến đồ thị vô hướng không còn là cây, dùng Union-Find.
 - [685. Redundant Connection II](#p0685): phiên bản có hướng, kết hợp đúng hai điều kiện "hai cha" và "chu trình" như bài này.
-- [1557. Minimum Number of Vertices to Reach All Nodes](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/): chỉ dùng bậc vào để tìm các "gốc".
+- [1557. Minimum Number of Vertices to Reach All Nodes](01-mang-va-bang-bam.md#p1557): chỉ dùng bậc vào để tìm các "gốc".
 - [331. Verify Preorder Serialization of a Binary Tree](04-xu-ly-chuoi.md#p0331): kiểm tra tính hợp lệ của cây bằng cách đếm khe trống.
 
 ### Bài liên quan (cùng tag)
@@ -7153,10 +7160,10 @@ flowchart TD
 
 - [743. Network Delay Time](#p0743) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
+- [1514. Path with Maximum Probability](#p1514) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Graph Theory, Shortest Path)
 - [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
-- [675. Cut Off Trees for Golf Event](#p0675) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 
 ---
 
@@ -7511,10 +7518,10 @@ flowchart TD
 
 - [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](13-cay-nhi-phan.md#p1123) (Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Tree)
+- [1519. Number of Nodes in the Sub-Tree With the Same Label](#p1519) (Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Tree)
 - [508. Most Frequent Subtree Sum](13-cay-nhi-phan.md#p0508) (DP on Trees, Depth-First Search, Hash Table, Tree)
 - [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [690. Employee Importance](#p0690) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [863. All Nodes Distance K in Binary Tree](13-cay-nhi-phan.md#p0863) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -7748,16 +7755,649 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1584. Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/): MST trên đồ thị đầy đủ, luyện Kruskal và Prim.
+- [1584. Min Cost to Connect All Points](#p1584): MST trên đồ thị đầy đủ, luyện Kruskal và Prim.
 - [1192. Critical Connections in a Network](#p1192): tìm cầu bằng Tarjan, nền tảng cho lời giải nhanh hơn của bài này.
-- [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/): Union-Find với hai loại người dùng và thứ tự ưu tiên cạnh.
+- [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](#p1579): Union-Find với hai loại người dùng và thứ tự ưu tiên cạnh.
 - [684. Redundant Connection](#p0684): Union-Find phát hiện cạnh tạo chu trình.
 
 ### Bài liên quan (cùng tag)
 
+- [1584. Min Cost to Connect All Points](#p1584) (Borůvka's Algorithm, Graph Theory, Kruskal's Algorithm, Minimum Spanning Tree, Prim's Algorithm, Union-Find)
 - [332. Reconstruct Itinerary](#p0332) (Graph Theory, Sorting)
 - [399. Evaluate Division](#p0399) (Graph Theory, Union-Find)
 - [547. Number of Provinces](#p0547) (Graph Theory, Union-Find)
 - [684. Redundant Connection](#p0684) (Graph Theory, Union-Find)
 - [685. Redundant Connection II](#p0685) (Graph Theory, Union-Find)
-- [721. Accounts Merge](#p0721) (Sorting, Union-Find)
+
+---
+
+## <a id="p1514"></a>1514. Path with Maximum Probability
+
+**Độ khó:** Trung bình · **Tag:** Array, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/path-with-maximum-probability/) · [Lời giải 4 ngôn ngữ](../../medium/1514-path-with-maximum-probability/)
+
+### Bài toán hỏi gì
+
+Cho đồ thị vô hướng, mỗi cạnh có một xác suất đi qua thành công. Xác suất của một đường đi là tích xác suất các cạnh trên nó. Tìm xác suất lớn nhất để đi từ đỉnh xuất phát tới đỉnh đích, hoặc 0 nếu không có đường.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi đường đi đơn giữa hai đỉnh: số đường tăng theo hàm mũ.
+- **Nhận ra bài toán quen:** "tìm đường tốt nhất trên đồ thị có trọng số" là **đường đi ngắn nhất** trá hình. Chỉ khác ở chỗ ta **nhân** thay vì cộng và **lấy max** thay vì min.
+- **Câu hỏi then chốt: Dijkstra còn đúng không?** Dijkstra đúng khi đi thêm cạnh **không bao giờ làm đường tốt lên** (trọng số không âm). Ở đây nhân với `p ∈ [0, 1]` thì xác suất chỉ giảm hoặc giữ nguyên. Vậy tính chất tham lam vẫn giữ: đỉnh có xác suất lớn nhất trong hàng đợi đã là tối ưu, không đường nào khác vượt được nó.
+- **Cách chuyển chính thống:** đặt trọng số `w = −log(p) ≥ 0`, thì tích lớn nhất tương ứng tổng nhỏ nhất. Đó là Dijkstra nguyên bản. Trong code, nhân trực tiếp với **max-heap** gọn hơn và tránh sai số logarithm.
+- **Bellman-Ford** cũng chạy được (O(V·E)), nhưng Dijkstra nhanh hơn nhiều với đồ thị thưa.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề.
+- Hàng đợi ưu tiên (heap); trong JS/TS phải tự cài đặt.
+- Thuật toán Dijkstra (xem [743. Network Delay Time](#p0743)).
+
+### Ý tưởng và sơ đồ
+
+Đồ thị ví dụ: cạnh `0–1` (0.5), `1–2` (0.5), `0–2` (0.2), tìm từ 0 tới 2:
+
+```mermaid
+flowchart LR
+    N0(("0")) -- "0.5" --- N1(("1"))
+    N1 -- "0.5" --- N2(("2"))
+    N0 -- "0.2" --- N2
+```
+
+Diễn biến Dijkstra với max-heap:
+
+```mermaid
+flowchart TD
+    A["Lấy (1.0, 0)<br/>best[1] = 0.5, best[2] = 0.2"] --> B["Lấy (0.5, 1)<br/>qua 2: 0.5 · 0.5 = 0.25 > 0.2<br/>cập nhật best[2] = 0.25"]
+    B --> C["Lấy (0.25, 2)<br/>là đích"]
+    C --> R(["Đáp án 0.25"])
+    B -.-> D["Mục cũ (0.2, 2) còn trong heap<br/>bị bỏ qua nếu lấy ra sau"]
+```
+
+Đường trực tiếp `0 → 2` (0.2) kém hơn đường vòng `0 → 1 → 2` (0.25): vì thế không thể chỉ nhìn cạnh trực tiếp.
+
+### Các bước giải
+
+1. Dựng danh sách kề cho cả hai chiều của mỗi cạnh.
+2. `best[start] = 1`, các đỉnh khác 0; đẩy `(1, start)` vào max-heap.
+3. Lấy phần tử lớn nhất `(prob, u)`. Nếu `u` là đích thì trả về `prob`. Nếu `prob < best[u]` thì đây là mục cũ, bỏ qua.
+4. Với mỗi láng giềng `v` qua cạnh xác suất `p`: nếu `prob · p > best[v]`, cập nhật và đẩy vào heap.
+5. Heap rỗng mà chưa tới đích thì trả về 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O((V + E) log E), mỗi lần cập nhật là một thao tác heap.
+- **Bộ nhớ:** O(V + E) cho đồ thị và heap.
+
+### Sau bài này bạn nên biết
+
+- Nhận diện **đường đi ngắn nhất trá hình**: "tốt nhất" theo tích, theo max, theo min của cạnh... rồi kiểm tra điều kiện để Dijkstra đúng (đi thêm cạnh không làm đường tốt hơn).
+- Mẹo **log biến tích thành tổng**, hữu ích cả khi chứng minh.
+- **Lazy deletion**: không xoá mục cũ khỏi heap mà bỏ qua khi lấy ra.
+- Có thể **dừng sớm** khi lấy đỉnh đích ra khỏi heap.
+- Đồ thị vô hướng: nhớ thêm cạnh cả hai chiều; xử lý trường hợp không liên thông.
+
+### Bài nâng cao gợi ý
+
+- [743. Network Delay Time](#p0743): Dijkstra nguyên bản trên đồ thị có hướng.
+- [1631. Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/): chi phí đường đi là max của cạnh thay vì tổng, vẫn dùng Dijkstra.
+- [787. Cheapest Flights Within K Stops](#p0787): thêm giới hạn số bước, phải mở rộng trạng thái hoặc dùng Bellman-Ford.
+- [1976. Number of Ways to Arrive at Destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/): Dijkstra kết hợp đếm số đường đi tối ưu.
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, Heap (Priority Queue))
+- [399. Evaluate Division](#p0399) (Array, Graph Theory, Shortest Path)
+- [778. Swim in Rising Water](#p0778) (Array, Dijkstra's Algorithm, Heap (Priority Queue))
+
+---
+
+## <a id="p1519"></a>1519. Number of Nodes in the Sub-Tree With the Same Label
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Counting, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/) · [Lời giải 4 ngôn ngữ](../../medium/1519-number-of-nodes-in-the-sub-tree-with-the-same-label/)
+
+### Bài toán hỏi gì
+
+Cho một cây n đỉnh (gốc là đỉnh 0, cạnh vô hướng), mỗi đỉnh mang một chữ cái thường. Với từng đỉnh, đếm xem trong cây con của nó (tính cả chính nó) có bao nhiêu đỉnh mang cùng chữ cái với nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi đỉnh, duyệt lại cả cây con để đếm. Trên một cây dạng đường thẳng, tổng công việc là 1 + 2 + ... + n = O(n²), quá chậm với n tới 10⁵.
+- **Cải tiến kiểu "DP trên cây":** mỗi đỉnh trả về mảng đếm 26 chữ cái của cây con, cha cộng dồn mảng của các con. Đúng và O(26·n), nhưng tốn bộ nhớ và phải gộp mảng liên tục.
+- **Câu hỏi mấu chốt:** trong DFS, những đỉnh nào được "xong việc" giữa lúc ta **vào** `v` và lúc ta **rời** `v`? Chính xác là các đỉnh của cây con `v`. Vậy chỉ cần **một** bộ đếm toàn cục `cnt[26]`, tăng khi rời một đỉnh. Hiệu `cnt[nhãn v]` lúc rời trừ lúc vào chính là số đỉnh cùng nhãn trong cây con.
+- Đây là ý tưởng "chụp ảnh trước và sau": thay vì gom dữ liệu từ dưới lên, ta đo lượng thay đổi của một đại lượng toàn cục trong khoảng thời gian duyệt cây con.
+- **Bẫy thực tế:** cây có thể là một đường dài 10⁵ đỉnh, đệ quy sâu như vậy dễ tràn ngăn xếp (nhất là Python). Ta dùng ngăn xếp tự quản lý, đẩy `v` để "vào" và `~v` để "rời".
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây/đồ thị bằng danh sách kề, cạnh vô hướng phải thêm cả hai chiều.
+- DFS và thứ tự vào/ra (thời điểm vào, thời điểm rời) của một đỉnh, xem [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) cho DFS cơ bản trên cây.
+- Mẹo `~v` (bù bit) để mã hóa hai loại sự kiện trong cùng một ngăn xếp số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây: 0(a) có con 1(b) và 2(a); 1 có con 4(d), 5(c); 2 có con 3(e), 6(d). Nhìn đỉnh 0 và nhãn `a`:
+
+```mermaid
+flowchart TD
+    N0["0: a"] --> N1["1: b"]
+    N0 --> N2["2: a"]
+    N1 --> N4["4: d"]
+    N1 --> N5["5: c"]
+    N2 --> N3["3: e"]
+    N2 --> N6["6: d"]
+```
+
+Theo dõi bộ đếm `cnt[a]` theo thời gian duyệt:
+
+```mermaid
+sequenceDiagram
+    participant D as DFS
+    participant C as cnt[a]
+    D->>C: vào 0, before[0] = 0
+    D->>C: vào 2, before[2] = 0
+    D->>C: rời 3, rời 6 (không phải a)
+    D->>C: rời 2, cnt[a] = 1, ans[2] = 1 - 0 = 1
+    D->>C: vào 1 ... rời 1 (không đổi cnt[a])
+    D->>C: rời 0, cnt[a] = 2, ans[0] = 2 - 0 = 2
+```
+
+Mọi đỉnh nằm ngoài cây con của `v` hoặc đã xong trước khi vào `v`, hoặc chưa được rời khi ta rời `v`, nên không làm lệch hiệu số.
+
+```mermaid
+flowchart LR
+    P["Lấy v khỏi ngăn xếp"] --> Q{"v >= 0?"}
+    Q -- "Có: vào" --> A["before[v] = cnt[nhãn v]<br/>đẩy ~v, đẩy các con chưa thăm"]
+    Q -- "Không: rời" --> B["v = ~v<br/>cnt[nhãn v] += 1<br/>ans[v] = cnt - before[v]"]
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề từ các cạnh (hai chiều).
+2. Đẩy đỉnh 0 vào ngăn xếp. Lặp tới khi ngăn xếp rỗng:
+   - Nếu lấy ra `v ≥ 0`: đánh dấu đã thăm, lưu `before[v]`, đẩy `~v`, rồi đẩy các đỉnh kề chưa thăm.
+   - Nếu lấy ra số âm: `v = ~v`, tăng `cnt[nhãn v]`, gán `ans[v] = cnt[nhãn v] − before[v]`.
+3. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi đỉnh vào và rời đúng một lần, mỗi cạnh được xét hai lần.
+- **Bộ nhớ:** O(n) cho danh sách kề, ngăn xếp và các mảng.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"hiệu trước/sau"**: đại lượng toàn cục đo lúc vào và lúc rời một đỉnh cho biết đóng góp của cả cây con, không cần gộp mảng.
+- Cây cho dưới dạng cạnh vô hướng thì phải tự xác định cha/con bằng mảng `visited` (hoặc truyền cha).
+- Với cây sâu, hãy chuyển DFS đệ quy sang ngăn xếp tường minh để tránh tràn ngăn xếp.
+- Cùng ý tưởng mở rộng thành **thứ tự Euler**: cây con của `v` là một đoạn liên tiếp `[tin[v], tout[v]]`, giúp trả lời truy vấn cây con bằng mảng tiền tố hay cây Fenwick.
+
+### Bài nâng cao gợi ý
+
+- [1443. Minimum Time to Collect All Apples in a Tree](#p1443): cùng dạng cây cho bằng cạnh vô hướng, gộp thông tin từ cây con lên cha.
+- [834. Sum of Distances in Tree](#p0834): DP trên cây hai lượt (từ dưới lên rồi từ trên xuống), bước tiếp theo tự nhiên.
+- [2246. Longest Path With Different Adjacent Characters](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/): cây có nhãn chữ cái, kết hợp DFS với điều kiện trên nhãn.
+- [2421. Number of Good Paths](https://leetcode.com/problems/number-of-good-paths/): đếm đường đi theo nhãn/giá trị trên cây, khó hơn nhiều (DSU).
+
+### Bài liên quan (cùng tag)
+
+- [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](13-cay-nhi-phan.md#p1123) (Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Tree)
+- [1443. Minimum Time to Collect All Apples in a Tree](#p1443) (Breadth-First Search, DP on Trees, Depth-First Search, Hash Table, Tree)
+- [508. Most Frequent Subtree Sum](13-cay-nhi-phan.md#p0508) (DP on Trees, Depth-First Search, Hash Table, Tree)
+- [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [690. Employee Importance](#p0690) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
+
+---
+
+## <a id="p1559"></a>1559. Detect Cycles in 2D Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/detect-cycles-in-2d-grid/) · [Lời giải 4 ngôn ngữ](../../medium/1559-detect-cycles-in-2d-grid/)
+
+### Bài toán hỏi gì
+
+Cho một lưới chữ cái, hỏi có tồn tại một **đường đi khép kín** dài ít nhất 4 ô, đi qua các ô kề cạnh có **cùng chữ cái**, và không bao giờ quay ngay lại ô vừa rời đi hay không.
+
+### Cách nghĩ
+
+- **Đổi góc nhìn sang đồ thị:** mỗi ô là một đỉnh, nối hai ô kề cạnh nếu chúng cùng chữ. Câu hỏi trở thành: **đồ thị vô hướng này có chu trình không?**
+- **Điều kiện "ít nhất 4" là tự động:** trong lưới, chu trình ngắn nhất có thể là một khối 2 × 2, đã đủ 4 ô. Điều kiện "không quay lại ô vừa đi" chỉ để loại trường hợp đi tới rồi đi lui trên cùng một cạnh, vốn không phải chu trình thật.
+- **Hai cách kinh điển:**
+  - DFS nhớ ô cha: nếu gặp một ô đã thăm mà **không phải ô cha** thì có chu trình.
+  - **Union-find:** thêm từng cạnh; nếu hai đầu cạnh **đã cùng một tập** thì giữa chúng đã có đường đi, cạnh mới khép đường đi đó thành chu trình.
+- Union-find gọn hơn vì không cần đệ quy (lưới tới 500 × 500 có thể làm tràn ngăn xếp nếu DFS đệ quy). Mỗi cạnh chỉ cần xét một lần: từ mỗi ô chỉ nhìn sang **phải** và **xuống dưới**.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới, đánh số ô `r * cols + c`.
+- Cấu trúc **union-find** (disjoint set union) với nén đường đi.
+- Ý tưởng "cạnh nối hai đỉnh đã liên thông tạo chu trình", như trong [684. Redundant Connection](#p0684).
+- Đếm đảo trên lưới ([200. Number of Islands](#p0200)) để quen cách xem lưới như đồ thị.
+
+### Ý tưởng và sơ đồ
+
+Lấy lưới 2 × 2 toàn chữ `a`, đánh số ô 0, 1 (hàng trên), 2, 3 (hàng dưới). Thêm cạnh theo thứ tự duyệt:
+
+```mermaid
+flowchart TD
+    S["Mỗi ô một tập: {0} {1} {2} {3}"] --> A["Ô 0, nhìn phải: cạnh 0-1<br/>khác tập, gộp: {0,1}"]
+    A --> B["Ô 0, nhìn xuống: cạnh 0-2<br/>khác tập, gộp: {0,1,2}"]
+    B --> C["Ô 1, nhìn xuống: cạnh 1-3<br/>khác tập, gộp: {0,1,2,3}"]
+    C --> D["Ô 2, nhìn phải: cạnh 2-3<br/>CÙNG tập"]
+    D --> R(["Có chu trình 0-1-3-2-0"])
+```
+
+Quyết định cho mỗi cặp ô kề:
+
+```mermaid
+flowchart LR
+    P["Ô (r, c) và hàng xóm<br/>phải hoặc dưới"] --> Q1{"Cùng chữ?"}
+    Q1 -- "Không" --> SKIP["Bỏ qua"]
+    Q1 -- "Có" --> Q2{"find(a) == find(b)?"}
+    Q2 -- "Có" --> YES(["Trả về true"])
+    Q2 -- "Không" --> U["union(a, b)"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `parent[i] = i` cho mọi ô.
+2. Duyệt mọi ô `(r, c)`; với hàng xóm bên phải và bên dưới (nếu còn trong lưới) có cùng chữ:
+   - tìm gốc hai ô; nếu trùng, trả về `true`;
+   - nếu khác, gộp hai tập.
+3. Duyệt xong mà không gặp xung đột, trả về `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(R·C·α(R·C)), gần như tuyến tính theo số ô.
+- **Bộ nhớ:** O(R·C) cho mảng `parent`.
+
+### Sau bài này bạn nên biết
+
+- **Phát hiện chu trình trong đồ thị vô hướng** = union-find: cạnh nối hai đỉnh đã cùng tập là cạnh tạo chu trình.
+- Khi duyệt lưới, chỉ nhìn **phải và xuống** để mỗi cạnh được xét đúng một lần; nếu xét cả bốn hướng với union-find, cạnh thứ hai chiều ngược sẽ báo nhầm chu trình.
+- Với DFS, phải nhớ **ô cha** để không coi việc quay lại là chu trình; và nên viết DFS bằng ngăn xếp tường minh khi lưới lớn.
+
+### Bài nâng cao gợi ý
+
+- [684. Redundant Connection](#p0684): cùng mẹo union-find để tìm cạnh tạo chu trình.
+- [959. Regions Cut By Slashes](#p0959): union-find trên lưới được chia nhỏ, đếm vùng.
+- [547. Number of Provinces](#p0547): đếm thành phần liên thông bằng union-find.
+- [200. Number of Islands](#p0200): đặt nền cho việc xem lưới như một đồ thị.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p1568"></a>1568. Minimum Number of Days to Disconnect Island
+
+**Độ khó:** Khó · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix, Strongly Connected Component, Articulation Point · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/) · [Lời giải 4 ngôn ngữ](../../hard/1568-minimum-number-of-days-to-disconnect-island/)
+
+### Bài toán hỏi gì
+
+Cho một lưới 0/1 (1 là đất). Mỗi ngày được biến một ô đất thành nước. Hỏi cần ít nhất bao nhiêu ngày để lưới **không còn đúng một hòn đảo** (không còn đảo nào hoặc có từ hai đảo trở lên đều được tính).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử xóa mọi tập ô đất, tăng dần kích thước. Bùng nổ tổ hợp, không khả thi.
+- **Câu hỏi mở khóa: đáp án lớn nhất là bao nhiêu?** Hãy nhìn một ô "góc" của đảo, chẳng hạn ô cao nhất trong cột đất trái nhất. Ô đó không có hàng xóm đất ở bên trái và bên trên, nên có **tối đa 2 hàng xóm đất**. Xóa hai hàng xóm đó thì ô góc bị cô lập (hoặc đảo biến mất hẳn nếu nó quá nhỏ). Vậy **đáp án luôn ≤ 2**.
+- Khi biết đáp án chỉ là 0, 1 hoặc 2, bài toán khó trở thành ba câu hỏi dễ:
+  - **0 ngày:** lưới đã có 0 hoặc nhiều hơn 1 đảo chưa?
+  - **1 ngày:** có ô nào mà xóa đi thì đảo tách ra (hoặc biến mất) không?
+  - Nếu không, **2 ngày**.
+- Câu hỏi "có ô nào xóa đi làm đồ thị mất liên thông" chính là tìm **điểm khớp (articulation point)**. Với lưới 30x30 có thể thử xóa từng ô rồi đếm đảo (O((mn)²) vẫn chạy được), nhưng **thuật toán Tarjan** trả lời trong một lần DFS O(mn) và là kỹ thuật đáng học.
+- Trường hợp đặc biệt: đảo chỉ có **một ô** thì xóa nó là xong, đáp án 1, dù một ô không phải điểm khớp.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới bằng DFS/BFS và đếm đảo ([200. Number of Islands](#p0200)).
+- Mô hình hóa lưới thành đồ thị: mỗi ô đất là đỉnh, hai ô kề nhau là cạnh.
+- Thuật toán Tarjan với `disc` (thời điểm khám phá) và `low` (thời điểm sớm nhất leo tới được), như trong [1192. Critical Connections in a Network](#p1192).
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định của lời giải:
+
+```mermaid
+flowchart TD
+    S["Đếm ô đất"] --> N{"Có ô đất nào?"}
+    N -- "Không" --> Z0(["0"])
+    N -- "Có" --> D["DFS Tarjan từ một ô đất"]
+    D --> C{"DFS chạm hết mọi ô đất?"}
+    C -- "Không, đã nhiều đảo" --> Z0b(["0"])
+    C -- "Có, đúng một đảo" --> O{"Đảo chỉ có 1 ô?"}
+    O -- "Có" --> Z1(["1"])
+    O -- "Không" --> A{"Có điểm khớp?"}
+    A -- "Có" --> Z1b(["1"])
+    A -- "Không" --> Z2(["2"])
+```
+
+Điều kiện điểm khớp trong DFS: với đỉnh `u` không phải gốc và con `v` trên cây DFS, nếu `low[v] >= disc[u]` thì cả cây con của `v` không có cạnh ngược nào vượt lên trên `u`; xóa `u` sẽ cắt rời cây con đó. Gốc là điểm khớp khi có từ hai con trở lên.
+
+```mermaid
+flowchart LR
+    L["Khối đất trái"] --- B["Ô cầu nối u"]
+    B --- R["Khối đất phải"]
+    B -. "low[v] >= disc[u]:<br/>khối phải không leo<br/>ngược qua u được" .-> R
+```
+
+Ví dụ: hai khối 2 cột nối nhau bằng một ô duy nhất, ô nối đó là điểm khớp nên đáp án là 1. Một hình vuông 3x3 đặc không có điểm khớp nên đáp án là 2 (xóa hai hàng xóm của một góc).
+
+### Các bước giải
+
+1. Đếm số ô đất; nếu bằng 0 thì trả về 0.
+2. Chạy DFS Tarjan từ ô đất đầu tiên: gán `disc`, `low`, đánh dấu khi tìm thấy điểm khớp.
+3. Nếu số ô DFS thăm được ít hơn tổng số ô đất, lưới đã có nhiều đảo: trả về 0.
+4. Nếu chỉ có một ô đất: trả về 1.
+5. Có điểm khớp thì trả về 1, ngược lại trả về 2.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), một lần DFS, mỗi ô xét 4 hàng xóm.
+- **Bộ nhớ:** O(m·n) cho `disc`, `low` và ngăn xếp đệ quy (cẩn thận giới hạn đệ quy trong Python).
+
+### Sau bài này bạn nên biết
+
+- **Chặn trên đáp án** là một vũ khí mạnh: chứng minh được "đáp án ≤ 2" biến bài tối ưu hóa thành vài câu hỏi có/không.
+- Điểm khớp (đỉnh cắt) và cầu (cạnh cắt) đều tìm bằng Tarjan với cùng cặp `disc`/`low`; khác nhau ở điều kiện `>=` (đỉnh) và `>` (cạnh).
+- Cạm bẫy: gốc DFS cần điều kiện riêng (ít nhất hai con); đảo một ô và đảo hai ô cần kiểm tra cẩn thận (hai ô kề nhau cần 2 ngày).
+- Khi giới hạn nhỏ, lời giải "thử xóa từng ô rồi đếm đảo" là phương án dự phòng an toàn.
+
+### Bài nâng cao gợi ý
+
+- [1192. Critical Connections in a Network](#p1192): tìm cầu bằng Tarjan, cùng kỹ thuật `low`.
+- [200. Number of Islands](#p0200): nền tảng đếm thành phần liên thông trên lưới.
+- [827. Making A Large Island](#p0827): bài ngược lại, thêm một ô đất để nối các đảo.
+- [934. Shortest Bridge](#p0934): hai đảo, tìm số ô ít nhất cần lấp để nối chúng.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
+
+---
+
+## <a id="p1579"></a>1579. Remove Max Number of Edges to Keep Graph Fully Traversable
+
+**Độ khó:** Khó · **Tag:** Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/) · [Lời giải 4 ngôn ngữ](../../hard/1579-remove-max-number-of-edges-to-keep-graph-fully-traversable/)
+
+### Bài toán hỏi gì
+
+Một đồ thị vô hướng có ba loại cạnh: loại 1 chỉ Alice đi được, loại 2 chỉ Bob đi được, loại 3 cả hai cùng đi được. Hãy xóa nhiều cạnh nhất có thể mà mỗi người vẫn đi tới được mọi đỉnh; nếu ngay từ đầu một trong hai người đã không đi hết được đồ thị thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Đảo câu hỏi:** "xóa nhiều nhất" tương đương "giữ lại ít nhất". Mỗi người cần một **cây khung** trên các cạnh mình được dùng, tức đúng `n - 1` cạnh có ích. Cạnh nào không giúp nối thêm hai thành phần thì xóa được.
+- **Ngây thơ:** thử các tập cạnh để giữ, số tập là 2^E, bất khả.
+- **Quan sát then chốt:** một cạnh loại 3 có thể đóng góp cho **cả hai** cây khung cùng lúc, còn cạnh riêng chỉ góp cho một cây. Vậy nếu một cạnh chung nối được hai thành phần (của Alice hoặc của Bob), lấy nó không bao giờ tệ hơn lấy cạnh riêng: nó có thể thay cho tối đa hai cạnh riêng.
+- Đây chính là **Kruskal** khi mọi cạnh "cùng trọng số" nhưng ta ưu tiên cạnh chung trước. Kruskal cần một công cụ trả lời nhanh "hai đỉnh đã cùng thành phần chưa?", đó là **Union-Find (DSU)**.
+- Dùng **hai** DSU độc lập, một của Alice và một của Bob. Cạnh chung được hợp ở cả hai; được tính là "giữ" nếu ít nhất một phép hợp thành công. Sau đó mới đến cạnh riêng.
+- Cuối cùng, nếu một DSU còn hơn một thành phần thì người đó không đi hết được đồ thị → `-1`.
+
+### Kiến thức cần có trước
+
+- Union-Find với nén đường đi: `find`, `union`, đếm số thành phần ([547. Number of Provinces](#p0547), [684. Redundant Connection](#p0684)).
+- Cây khung: đồ thị liên thông `n` đỉnh cần đúng `n - 1` cạnh để liên thông.
+- Ý tưởng của thuật toán Kruskal: xét cạnh theo thứ tự ưu tiên, giữ cạnh nối hai thành phần khác nhau.
+
+### Ý tưởng và sơ đồ
+
+Thứ tự xử lý quyết định tất cả: cạnh chung đi trước, cạnh riêng lấp chỗ trống sau.
+
+```mermaid
+flowchart TD
+    S["Hai DSU: Alice, Bob<br/>mỗi DSU có n thành phần"] --> P1["Lượt 1: mọi cạnh loại 3"]
+    P1 --> Q1{"Hợp được ở Alice<br/>hoặc ở Bob?"}
+    Q1 -- "Có" --> K1["giữ cạnh, used++"]
+    Q1 -- "Không" --> D1["cạnh thừa, xóa được"]
+    K1 --> P2["Lượt 2: cạnh loại 1 vào DSU Alice<br/>cạnh loại 2 vào DSU Bob"]
+    D1 --> P2
+    P2 --> Q2{"Cả hai DSU còn<br/>đúng 1 thành phần?"}
+    Q2 -- "Có" --> R1(["Trả về E - used"])
+    Q2 -- "Không" --> R2(["Trả về -1"])
+```
+
+Ví dụ `n = 4`, cạnh: `(3,1,2) (3,2,3) (1,1,3) (1,2,4) (1,1,2) (2,3,4)`:
+
+```mermaid
+flowchart LR
+    A["(3,1,2): hợp cả hai<br/>giữ"] --> B["(3,2,3): hợp cả hai<br/>giữ"]
+    B --> C["(1,1,3): Alice đã nối 1-3<br/>xóa"]
+    C --> D["(1,2,4): Alice nối thêm 4<br/>giữ"]
+    D --> E["(1,1,2): thừa<br/>xóa"]
+    E --> F["(2,3,4): Bob nối thêm 4<br/>giữ"]
+    F --> G(["giữ 4, xóa 6 - 4 = 2"])
+```
+
+Để ý cạnh chung `(3,2,3)` được tính một lần dù giúp cả hai người: đó chính là lợi thế của việc ưu tiên cạnh chung.
+
+### Các bước giải
+
+1. Tạo DSU cho Alice và DSU cho Bob, mỗi cái `n` thành phần; `used = 0`.
+2. Duyệt các cạnh loại 3: hợp ở cả hai DSU (gọi cả hai, đừng dừng sớm); nếu một trong hai phép hợp thành công thì `used++`.
+3. Duyệt các cạnh loại 1 (hợp ở Alice) và loại 2 (hợp ở Bob); mỗi lần hợp thành công thì `used++`.
+4. Nếu một DSU còn nhiều hơn một thành phần, trả về `-1`.
+5. Ngược lại trả về `E - used`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(E · α(n)), mỗi cạnh vài thao tác DSU gần như hằng số.
+- **Bộ nhớ:** O(n) cho hai mảng cha.
+
+### Sau bài này bạn nên biết
+
+- "Xóa nhiều nhất mà vẫn liên thông" = "giữ một cây khung"; câu hỏi chuyển thành chọn cạnh, và DSU là công cụ chuẩn.
+- **Thứ tự tham lam** quan trọng: tài nguyên dùng chung (cạnh loại 3) phải được ưu tiên vì nó phục vụ nhiều mục tiêu cùng lúc.
+- Bẫy hay gặp: viết `alice.union(u, v) || bob.union(u, v)` sẽ **đoản mạch**, bỏ qua phép hợp của Bob. Phải gọi cả hai rồi mới OR kết quả.
+- Đếm thành phần ngay trong DSU (giảm mỗi lần hợp thành công) giúp kiểm tra liên thông ở cuối trong O(1).
+
+### Bài nâng cao gợi ý
+
+- [1584. Min Cost to Connect All Points](#p1584): cây khung nhỏ nhất thực sự có trọng số, dùng Prim hoặc Kruskal.
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489): phân tích vai trò từng cạnh trong cây khung nhỏ nhất, dùng Kruskal nhiều lần.
+- [1319. Number of Operations to Make Network Connected](#p1319): đếm cạnh thừa và số thành phần bằng DSU.
+- [684. Redundant Connection](#p0684): tìm cạnh làm xuất hiện chu trình, bài DSU nhập môn.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Graph Theory, Union-Find)
+- [547. Number of Provinces](#p0547) (Graph Theory, Union-Find)
+- [684. Redundant Connection](#p0684) (Graph Theory, Union-Find)
+- [685. Redundant Connection II](#p0685) (Graph Theory, Union-Find)
+- [765. Couples Holding Hands](11-tham-lam.md#p0765) (Graph Theory, Union-Find)
+- [785. Is Graph Bipartite?](#p0785) (Graph Theory, Union-Find)
+
+---
+
+## <a id="p1584"></a>1584. Min Cost to Connect All Points
+
+**Độ khó:** Trung bình · **Tag:** Array, Union-Find, Graph Theory, Minimum Spanning Tree, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/min-cost-to-connect-all-points/) · [Lời giải 4 ngôn ngữ](../../medium/1584-min-cost-to-connect-all-points/)
+
+### Bài toán hỏi gì
+
+Cho các điểm trên mặt phẳng, nối hai điểm tốn chi phí bằng khoảng cách Manhattan giữa chúng. Hãy nối sao cho mọi điểm đi tới được nhau với tổng chi phí nhỏ nhất.
+
+### Cách nghĩ
+
+- **Nhận dạng:** "nối tất cả, tổng chi phí nhỏ nhất" là bài **cây khung nhỏ nhất (MST)**. Kết quả tối ưu không bao giờ có chu trình (bỏ cạnh đắt nhất trên chu trình vẫn liên thông và rẻ hơn), nên đó là một cây `n - 1` cạnh.
+- **Đồ thị đầy đủ:** mọi cặp điểm đều là một cạnh, khoảng `n²/2` cạnh. Đồ thị **dày** như vậy làm thay đổi lựa chọn thuật toán.
+- **Kruskal** phải sinh và sắp xếp toàn bộ O(n²) cạnh: O(n² log n) thời gian và O(n²) bộ nhớ. Chạy được với n = 1000, nhưng nặng.
+- **Prim với heap** cũng đẩy O(n²) cạnh vào heap.
+- **Prim dạng mảng:** giữ `dist[v]` = cạnh rẻ nhất nối `v` với cây hiện tại. Mỗi vòng, chọn điểm ngoài cây có `dist` nhỏ nhất (quét O(n)), thêm vào cây, rồi cập nhật `dist` của các điểm còn lại bằng khoảng cách tới điểm mới (O(n)). Tổng O(n²), bộ nhớ O(n), và ta **không cần lưu cạnh nào**: khoảng cách tính ngay khi cần.
+- Với đồ thị có Θ(n²) cạnh thì O(n²) là tối ưu, vì mọi thuật toán đều phải nhìn mỗi cạnh ít nhất một lần.
+
+### Kiến thức cần có trước
+
+- Khái niệm cây khung, tính chất lát cắt: cạnh rẻ nhất băng qua một lát cắt luôn thuộc một MST nào đó.
+- Union-Find nếu muốn cài Kruskal ([684. Redundant Connection](#p0684), [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](#p1579)).
+- Khoảng cách Manhattan `|x1 - x2| + |y1 - y2|`.
+
+### Ý tưởng và sơ đồ
+
+Một vòng của Prim dạng mảng:
+
+```mermaid
+flowchart TD
+    S["dist[0] = 0, các dist khác = ∞<br/>chưa ai trong cây"] --> P["Chọn u ngoài cây<br/>có dist nhỏ nhất"]
+    P --> A["Đưa u vào cây<br/>total += dist[u]"]
+    A --> R["Với mỗi v ngoài cây:<br/>dist[v] = min(dist[v], manhattan(u, v))"]
+    R --> Q{"Đã đủ n điểm?"}
+    Q -- "Chưa" --> P
+    Q -- "Rồi" --> E(["Trả về total"])
+```
+
+Với các điểm `A(0,0)`, `B(2,2)`, `C(3,10)`, `D(5,2)`, `E(7,0)`:
+
+```mermaid
+flowchart LR
+    A["Lấy A, cost 0<br/>dist: B 4, C 13, D 7, E 7"] --> B["Lấy B, cost 4<br/>dist: C 9, D 3, E 7"]
+    B --> D["Lấy D, cost 3<br/>dist: C 10 > 9 nên giữ 9, E 4"]
+    D --> E["Lấy E, cost 4<br/>dist: C 9"]
+    E --> C["Lấy C, cost 9"]
+    C --> T(["total = 0 + 4 + 3 + 4 + 9 = 20"])
+```
+
+Mỗi bước chỉ "nhìn" các điểm ngoài cây và giữ cạnh rẻ nhất tới cây, đúng như tính chất lát cắt bảo đảm.
+
+### Các bước giải
+
+1. Khởi tạo `dist[0] = 0`, các `dist` khác vô cùng; mảng `inTree` toàn `false`; `total = 0`.
+2. Lặp `n` lần: tìm `u` chưa trong cây có `dist[u]` nhỏ nhất; đánh dấu `inTree[u]`, cộng `dist[u]` vào `total`.
+3. Với mọi `v` chưa trong cây, cập nhật `dist[v]` bằng khoảng cách Manhattan tới `u` nếu nhỏ hơn.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), `n` vòng, mỗi vòng quét các điểm hai lần.
+- **Bộ nhớ:** O(n) cho `dist` và `inTree`.
+
+### Sau bài này bạn nên biết
+
+- **Chọn thuật toán MST theo mật độ đồ thị:** đồ thị thưa → Kruskal (sắp cạnh + DSU) hoặc Prim với heap; đồ thị dày/đầy đủ → Prim dạng mảng O(n²).
+- Không cần dựng danh sách cạnh khi trọng số tính được từ tọa độ; tính lúc cần để tiết kiệm bộ nhớ.
+- Prim rất giống Dijkstra: khác ở chỗ `dist` là "cạnh rẻ nhất tới cây" chứ không phải "đường đi ngắn nhất từ nguồn".
+- Tổng chi phí với tọa độ tới 10⁶ và 1000 điểm vẫn vừa số nguyên 32 bit, nhưng cần để ý khi giới hạn lớn hơn.
+
+### Bài nâng cao gợi ý
+
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489): hiểu sâu cạnh nào bắt buộc, cạnh nào có thể thuộc MST.
+- [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](#p1579): Kruskal với hai DSU và thứ tự ưu tiên cạnh.
+- [743. Network Delay Time](#p0743): Dijkstra, "anh em" của Prim, so sánh hai cách cập nhật `dist`.
+- [1631. Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/): đường đi tối ưu trên lưới, giải được bằng Dijkstra hoặc DSU theo thứ tự cạnh.
+
+### Bài liên quan (cùng tag)
+
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489) (Borůvka's Algorithm, Graph Theory, Kruskal's Algorithm, Minimum Spanning Tree, Prim's Algorithm, Union-Find)
+- [399. Evaluate Division](#p0399) (Array, Graph Theory, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Array, Graph Theory, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Graph Theory, Union-Find)
+- [990. Satisfiability of Equality Equations](#p0990) (Array, Graph Theory, Union-Find)
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Array, Union-Find)
+
+---
+
+## <a id="p1591"></a>1591. Strange Printer II
+
+**Độ khó:** Khó · **Tag:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/strange-printer-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1591-strange-printer-ii/)
+
+### Bài toán hỏi gì
+
+Một máy in kỳ lạ mỗi lần chỉ in được một hình chữ nhật đặc một màu, lớp sau đè lên lớp trước, và mỗi màu chỉ được dùng **đúng một lần**. Cho bức tranh cuối cùng dưới dạng lưới màu, hỏi máy có in ra được bức tranh đó hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự in các màu (tối đa 60 màu, tức 60! thứ tự). Không thể.
+- **Thử in ngược:** nhìn bức tranh và hỏi "màu nào có thể là lớp in **cuối cùng**?". Đó là màu mà toàn bộ hình chữ nhật của nó vẫn còn nguyên trên tranh. Bóc lớp đó ra, lặp lại. Cách này đúng nhưng cần định nghĩa rõ "hình chữ nhật của một màu".
+- **Quan sát then chốt 1:** nếu màu `a` được dùng, hình chữ nhật của nó phải phủ mọi ô có màu `a`. Chọn hình chữ nhật **nhỏ nhất** có thể, tức **khung bao** (bounding box) các ô màu `a`, là lựa chọn tốt nhất: hình lớn hơn chỉ đè thêm lên nhiều ô khác, sinh thêm ràng buộc chứ không gỡ được ràng buộc nào.
+- **Quan sát then chốt 2:** trong khung bao của `a`, nếu có một ô mang màu `b ≠ a`, thì `b` chắc chắn được in **sau** `a` (nó đè lên `a`). Đó là một cạnh có hướng `a → b` nghĩa là "in `a` trước `b`".
+- Vậy bài toán in ấn biến thành câu hỏi đồ thị quen thuộc: **các ràng buộc "trước, sau" này có mâu thuẫn không?** Mâu thuẫn chính là một **chu trình**. Không có chu trình thì sắp xếp tô pô cho ta một thứ tự in hợp lệ; có chu trình thì không thứ tự nào thỏa.
+- Đây chính là bài [207. Course Schedule](#p0207) (lịch học có tiên quyết) khoác áo hình học: màu là môn học, "nằm trong khung bao" là quan hệ tiên quyết.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới hai chiều, tính khung bao (min/max hàng, cột).
+- Đồ thị có hướng, bậc vào (in-degree).
+- Sắp xếp tô pô theo thuật toán Kahn và cách dùng nó để phát hiện chu trình ([207. Course Schedule](#p0207), [210. Course Schedule II](#p0210)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới:
+
+```
+1 1 1 1
+1 1 3 3
+1 1 3 4
+5 5 1 4
+```
+
+Khung bao của màu 1 là cả lưới, nên mọi màu khác đều nằm trong đó: `1 → 3`, `1 → 4`, `1 → 5`. Khung bao của màu 3 (hàng 1..2, cột 2..3) chứa một ô màu 4: `3 → 4`. Màu 4 và 5 có khung bao chỉ chứa chính chúng.
+
+```mermaid
+flowchart LR
+    C1["Màu 1<br/>khung: cả lưới"] --> C3["Màu 3"]
+    C1 --> C4["Màu 4"]
+    C1 --> C5["Màu 5"]
+    C3 --> C4
+```
+
+Đồ thị không có chu trình, thứ tự in hợp lệ là 1, 5, 3, 4. Ngược lại, với lưới `[[1,2],[2,1]]`, khung bao của cả hai màu đều là toàn lưới nên có `1 → 2` và `2 → 1`: chu trình, không in được.
+
+Thuật toán Kahn kiểm tra chu trình như sau:
+
+```mermaid
+flowchart TD
+    A["Đưa mọi màu có bậc vào 0 vào hàng đợi"] --> Q{"Hàng đợi rỗng?"}
+    Q -- "Chưa" --> P["Lấy màu a, đếm done += 1"]
+    P --> D["Với mỗi cạnh a → b: giảm bậc vào của b<br/>nếu về 0 thì đưa b vào hàng đợi"]
+    D --> Q
+    Q -- "Rồi" --> R{"done == số màu?"}
+    R -- "Đúng" --> T(["In được"])
+    R -- "Sai" --> F(["Có chu trình: không in được"])
+```
+
+### Các bước giải
+
+1. Duyệt lưới, với mỗi màu ghi lại hàng nhỏ nhất, cột nhỏ nhất, hàng lớn nhất, cột lớn nhất.
+2. Với mỗi màu `a`, quét mọi ô trong khung bao; gặp màu `b ≠ a` chưa có cạnh thì thêm cạnh `a → b` và tăng bậc vào của `b`.
+3. Chạy Kahn: lấy dần các màu có bậc vào 0, gỡ cạnh đi ra của chúng.
+4. Nếu lấy được hết các màu thì trả về `true`, ngược lại `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(C · m · n) với C ≤ 60 là số màu, vì mỗi khung bao quét tối đa cả lưới; phần sắp xếp tô pô chỉ O(C²).
+- **Bộ nhớ:** O(C²) cho tập cạnh.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"ràng buộc trước, sau → đồ thị có hướng → kiểm tra chu trình"**: rất nhiều bài trông như hình học, lập lịch hay chuỗi ký tự thực chất là sắp xếp tô pô.
+- Khi được tự chọn một đối tượng (ở đây là hình chữ nhật), hãy chọn phương án **ít ràng buộc nhất** (khung bao nhỏ nhất); điều này giúp chứng minh "nếu có lời giải thì lời giải dạng này cũng đúng".
+- Nhớ khử cạnh trùng (dùng tập hợp) để bậc vào không bị đếm lặp, nếu không Kahn sẽ cho kết quả sai.
+- Tư duy "in ngược, bóc lớp cuối cùng" và tư duy "sắp xếp tô pô" là hai mặt của cùng một ý.
+
+### Bài nâng cao gợi ý
+
+- [664. Strange Printer](10-quy-hoach-dong.md#p0664): máy in tương tự nhưng trên một dòng và hỏi số lần in ít nhất; giải bằng quy hoạch động khoảng.
+- [207. Course Schedule](#p0207): bài gốc về phát hiện chu trình bằng sắp xếp tô pô.
+- [210. Course Schedule II](#p0210): không chỉ kiểm tra mà còn trả về một thứ tự hợp lệ.
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203): sắp xếp tô pô hai tầng (trong nhóm và giữa các nhóm).
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
+- [851. Loud and Rich](#p0851) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [207. Course Schedule](#p0207) (Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)

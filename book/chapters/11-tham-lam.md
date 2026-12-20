@@ -87,6 +87,16 @@ flowchart TD
 | 1403 | [Minimum Subsequence in Non-Increasing Order](#p1403) | Dễ | Sort descending, take largest until sum exceeds the rest |
 | 1465 | [Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts](#p1465) | Trung bình | Sort cuts, multiply the widest gap in each direction |
 | 1488 | [Avoid Flood in The City](#p1488) | Trung bình | Greedy: earliest free dry day after the lake filled, found with union-find |
+| 1502 | [Can Make Arithmetic Progression From Sequence](#p1502) | Dễ | Sort, then check every gap equals the first |
+| 1505 | [Minimum Possible Integer After at Most K Adjacent Swaps On Digits](#p1505) | Khó | Greedy smallest reachable digit, with a Fenwick tree for its current distance |
+| 1509 | [Minimum Difference Between Largest and Smallest Value in Three Moves](#p1509) | Trung bình | Sort and try the four ways to drop three extremes |
+| 1526 | [Minimum Number of Increments on Subarrays to Form a Target Array](#p1526) | Khó | Greedy: sum of the rises between neighbours |
+| 1529 | [Minimum Suffix Flips](#p1529) | Trung bình | Count the changes between neighbours, starting from '0' |
+| 1535 | [Find the Winner of an Array Game](#p1535) | Trung bình | One-pass champion tracking with a win streak counter |
+| 1536 | [Minimum Swaps to Arrange a Binary Grid](#p1536) | Trung bình | Greedy: trailing-zero counts, bubble the nearest fitting row up |
+| 1540 | [Can Convert String in K Moves](#p1540) | Trung bình | Count positions per shift amount; repeated shifts wait 26 moves each |
+| 1561 | [Maximum Number of Coins You Can Get](#p1561) | Trung bình | Sort; give Bob the smallest third and take every second pile of the rest |
+| 1578 | [Minimum Time to Make Rope Colorful](#p1578) | Trung bình | Greedy: keep the costliest balloon of each run |
 
 ---
 
@@ -3414,10 +3424,10 @@ Vì có nhiều ma trận đúng, bộ kiểm thử dùng bộ kiểm tra riêng
 
 - [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
 - [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
+- [1536. Minimum Swaps to Arrange a Binary Grid](#p1536) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [45. Jump Game II](#p0045) (Array, Greedy)
 
 ---
 
@@ -4437,3 +4447,817 @@ Nếu ở ngày 2 ta vội rút hồ 1 (vì nó đầy trước), kế hoạch v
 - [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [1338. Reduce Array Size to The Half](#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+
+---
+
+## <a id="p1502"></a>1502. Can Make Arithmetic Progression From Sequence
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/) · [Lời giải 4 ngôn ngữ](../../easy/1502-can-make-arithmetic-progression-from-sequence/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, hỏi có thể **sắp lại thứ tự** các phần tử để hai phần tử kề nhau bất kỳ luôn cách nhau một khoảng như nhau (tức là tạo thành một cấp số cộng) hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị rồi kiểm tra. Có n! hoán vị, hoàn toàn không khả thi.
+- **Câu hỏi mở khoá:** nếu một cấp số cộng tồn tại thì nó trông như thế nào? Công sai `d` cố định nên dãy luôn **đơn điệu**: tăng dần nếu `d > 0`, giảm dần nếu `d < 0`, hằng nếu `d = 0`.
+- Một dãy đơn điệu gồm đúng các phần tử của mảng thì chỉ có thể là **mảng đã sắp xếp** (hoặc đảo ngược của nó, nhưng đảo ngược không làm thay đổi việc các khoảng cách có bằng nhau hay không).
+- Vậy câu hỏi "có tồn tại thứ tự nào không" thu về "thứ tự đã sắp xếp có phải cấp số cộng không". Không cần tìm kiếm gì cả.
+- Cách khác O(n): lấy min, max, suy ra `d = (max - min) / (n - 1)`, rồi kiểm tra mỗi phần tử rơi đúng vào một "ô" khác nhau. Cách này nhanh hơn nhưng nhiều chỗ dễ sai (chia không hết, `d = 0`, phần tử trùng); với n nhỏ, sắp xếp là lựa chọn gọn và an toàn.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng và độ phức tạp O(n log n).
+- Định nghĩa cấp số cộng: hiệu hai số liên tiếp không đổi.
+
+### Ý tưởng và sơ đồ
+
+Với mảng `[3, 5, 1]`, sau khi sắp xếp được `[1, 3, 5]`, mọi khoảng cách đều bằng 2:
+
+```mermaid
+flowchart LR
+    A["Mảng gốc<br/>[3, 5, 1]"] --> B["Sắp xếp<br/>[1, 3, 5]"]
+    B --> C["step = 3 - 1 = 2"]
+    C --> D["5 - 3 = 2 ✓"]
+    D --> R(["true"])
+```
+
+Quy trình kiểm tra tổng quát:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp bản sao a"] --> P["step = a[1] - a[0]"]
+    P --> L{"Còn cặp kề a[i-1], a[i]?"}
+    L -- "Có" --> Q{"a[i] - a[i-1] == step?"}
+    Q -- "Không" --> F(["false"])
+    Q -- "Có" --> L
+    L -- "Hết" --> T(["true"])
+```
+
+### Các bước giải
+
+1. Sắp xếp một bản sao của mảng.
+2. Lấy `step` là hiệu hai phần tử đầu tiên.
+3. Duyệt các cặp kề nhau còn lại; gặp hiệu khác `step` thì trả về `false`.
+4. Duyệt hết mà không vi phạm thì trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), chi phí chính là sắp xếp; bước kiểm tra chỉ O(n).
+- **Bộ nhớ:** O(n) cho bản sao (O(1) thêm nếu được sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi đề hỏi "có tồn tại một cách sắp xếp nào thoả mãn…", hãy tự hỏi cấu trúc cần tìm có **buộc** thứ tự hay không. Ở đây tính đơn điệu buộc dãy phải là mảng đã sắp xếp.
+- Mảng có phần tử trùng vẫn ổn: nếu có trùng mà công sai khác 0 thì sẽ có một khoảng bằng 0, bị phát hiện ngay.
+- Sắp xếp một **bản sao** nếu không muốn làm thay đổi dữ liệu đầu vào của người gọi.
+
+### Bài nâng cao gợi ý
+
+- [1630. Arithmetic Subarrays](https://leetcode.com/problems/arithmetic-subarrays/): hỏi cùng câu này cho nhiều đoạn con; có thể dùng lại kiểm tra ở đây hoặc chuyển sang cách O(n) theo min/max.
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413): đếm các đoạn con liên tiếp là cấp số cộng, không được sắp xếp lại.
+- [1027. Longest Arithmetic Subsequence](10-quy-hoach-dong.md#p1027): tìm dãy con cấp số cộng dài nhất bằng quy hoạch động theo công sai.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p1505"></a>1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits
+
+**Độ khó:** Khó · **Tag:** String, Greedy, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/) · [Lời giải 4 ngôn ngữ](../../hard/1505-minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ số và một ngân sách `k`. Mỗi lần được đổi chỗ hai chữ số **kề nhau**, tối đa `k` lần. Hãy tạo ra chuỗi nhỏ nhất có thể (so sánh như số, cho phép số 0 đứng đầu).
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi chuỗi đạt được bằng BFS: số trạng thái bùng nổ, vô vọng với độ dài 3 · 10⁴.
+- **Tham lam theo vị trí:** chuỗi nhỏ nhất theo thứ tự từ điển được quyết định bởi chữ số đầu tiên trước hết. Vậy ô đầu phải là chữ số **nhỏ nhất kéo được về đầu** trong ngân sách. Sau đó lặp lại với phần còn lại.
+- **Kéo một chữ số tốn bao nhiêu?** Kéo chữ số ở vị trí hiện tại `t` lên đầu cần đúng `t` lần đổi chỗ, và thứ tự tương đối của các chữ số còn lại **không đổi**. Nên sau mỗi bước, phần còn lại là một bài toán y hệt với ngân sách `k - t`.
+- **Nên kéo bản sao nào?** Nếu chữ số `d` xuất hiện nhiều lần, luôn kéo bản **trái nhất**: rẻ nhất, và các bản khác giữ nguyên chỗ. Vậy mỗi bước chỉ cần thử 10 ứng viên: lần xuất hiện trái nhất còn lại của `0, 1, …, 9`.
+- **Nút thắt còn lại:** vị trí hiện tại `t` của một chữ số thay đổi khi các chữ số phía trước bị kéo đi. Nếu nhớ vị trí gốc `pos`, thì `t = pos - (số vị trí < pos đã bị kéo đi)`. Đây là truy vấn **đếm tiền tố có cập nhật điểm** → cây Fenwick (BIT), mỗi thao tác O(log n).
+- Tổng cộng n bước × 10 chữ số × O(log n).
+
+### Kiến thức cần có trước
+
+- Tham lam theo thứ tự từ điển: quyết định từng vị trí từ trái sang phải, như [402. Remove K Digits](07-ngan-xep.md#p0402).
+- Cây Fenwick: cộng một điểm và truy vấn tổng tiền tố trong O(log n), như [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307).
+- Hàng đợi (queue) để lấy lần xuất hiện trái nhất còn lại của mỗi chữ số.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `num = "4321"`, `k = 4`:
+
+```mermaid
+flowchart TD
+    S0["Còn lại: 4 3 2 1, k = 4"] --> A["Thử 1: ở vị trí 3, tốn 3 ≤ 4 → chọn<br/>k = 1, kết quả '1'"]
+    A --> S1["Còn lại: 4 3 2, k = 1"]
+    S1 --> B["Thử 2: tốn 2 > 1 ✗<br/>Thử 3: tốn 1 ≤ 1 → chọn<br/>k = 0, kết quả '13'"]
+    B --> S2["Còn lại: 4 2, k = 0"]
+    S2 --> C["Chỉ chữ số đứng đầu tốn 0<br/>→ '134' rồi '1342'"]
+    C --> R(["Đáp án: 1342"])
+```
+
+Cây Fenwick tính vị trí hiện tại từ vị trí gốc:
+
+```mermaid
+flowchart LR
+    P["Vị trí gốc pos"] --> F["BIT: đã kéo đi bao nhiêu<br/>vị trí nhỏ hơn pos?"]
+    F --> T["cost = pos - movedBefore(pos)"]
+    T --> D{"cost ≤ k?"}
+    D -- "Có" --> U["k -= cost<br/>đánh dấu pos trong BIT<br/>ghi chữ số vào kết quả"]
+    D -- "Không" --> N["Thử chữ số lớn hơn"]
+```
+
+### Các bước giải
+
+1. Với mỗi chữ số `0..9`, lưu hàng đợi các vị trí gốc của nó theo thứ tự trái sang phải.
+2. Tạo cây Fenwick kích thước `n`, toàn 0 (1 nghĩa là vị trí đó đã bị kéo đi).
+3. Lặp `n` lần: thử `d = 0..9`; nếu hàng đợi của `d` không rỗng, lấy `pos` ở đầu, tính `cost = pos - movedBefore(pos)`. Chữ số đầu tiên có `cost ≤ k` được chọn: trừ ngân sách, lấy `pos` ra khỏi hàng đợi, đánh dấu trong cây, ghi `d` vào kết quả.
+4. Trả về chuỗi kết quả.
+
+Luôn có ít nhất một chữ số tốn 0 (chữ số đang đứng đầu), nên mỗi vòng đều chọn được.
+
+### Độ phức tạp
+
+- **Thời gian:** O(10 · n log n): mỗi bước thử tối đa 10 chữ số, mỗi lần một truy vấn Fenwick.
+- **Bộ nhớ:** O(n) cho các hàng đợi và cây Fenwick.
+
+### Sau bài này bạn nên biết
+
+- Tham lam "**chữ số nhỏ nhất với tới được**" là đúng vì việc kéo một chữ số lên không làm xáo trộn thứ tự của các chữ số còn lại: bài toán con giữ nguyên dạng.
+- Khi vị trí "hiện tại" thay đổi vì các phần tử phía trước bị lấy đi, hãy giữ **chỉ số gốc** và dùng cây Fenwick đếm số phần tử đã bị lấy đi trước nó.
+- `k` có thể tới 10⁹, lớn hơn rất nhiều số lần đổi chỗ cần để sắp xếp hẳn chuỗi (tối đa khoảng n²/2). Thuật toán tự xử lý: khi ngân sách dư, nó cho ra chuỗi đã sắp xếp tăng dần.
+- Đừng mô phỏng các phép đổi chỗ bằng cách xoá/chèn trên chuỗi: mỗi lần O(n), tổng O(n²), quá chậm.
+
+### Bài nâng cao gợi ý
+
+- [402. Remove K Digits](07-ngan-xep.md#p0402): tham lam tạo số nhỏ nhất, nhưng bằng cách xoá chữ số với ngăn xếp đơn điệu.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): dùng cây Fenwick để đếm theo vị trí, cùng kỹ thuật cốt lõi.
+- [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](https://leetcode.com/problems/minimum-adjacent-swaps-to-reach-the-kth-smallest-number/): bài ngược lại, đếm số lần đổi chỗ kề nhau cần để biến một chuỗi chữ số thành chuỗi khác.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](#p0179) (Greedy, String)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Binary Indexed Tree, Segment Tree)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Binary Indexed Tree, Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Binary Indexed Tree, Segment Tree)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+
+---
+
+## <a id="p1509"></a>1509. Minimum Difference Between Largest and Smallest Value in Three Moves
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-difference-between-largest-and-smallest-value-in-three-moves/) · [Lời giải 4 ngôn ngữ](../../medium/1509-minimum-difference-between-largest-and-smallest-value-in-three-moves/)
+
+### Bài toán hỏi gì
+
+Được phép đổi tối đa ba phần tử của mảng số nguyên thành giá trị bất kỳ. Hãy làm cho hiệu giữa phần tử lớn nhất và nhỏ nhất nhỏ nhất có thể và trả về hiệu đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn 3 phần tử để đổi và mọi giá trị mới. Không gian quá lớn, cần một quan sát rút gọn.
+- **Quan sát 1: "đổi" tương đương "xoá".** Một phần tử bị đổi luôn có thể đặt bằng một giá trị nằm trong khoảng của các phần tử còn lại (ví dụ bằng phần tử nhỏ nhất còn lại), nên nó không ảnh hưởng tới max và min nữa. Bài toán thành: **xoá tối đa 3 phần tử để khoảng `max − min` nhỏ nhất.**
+- **Quan sát 2: chỉ nên xoá ở hai đầu.** Xoá một phần tử nằm giữa không làm max giảm hay min tăng. Vậy 3 phần tử bị xoá phải là `i` phần tử nhỏ nhất và `3 − i` phần tử lớn nhất, với `i ∈ {0, 1, 2, 3}`.
+- **Kết quả:** sau khi sắp xếp, chỉ có **4 ứng viên**: `a[n − 4 + i] − a[i]`. Từ một bài tưởng như tổ hợp, ta còn đúng 4 phép trừ.
+- **Biên:** nếu `n ≤ 4`, đổi 3 phần tử cho bằng phần tử còn lại, đáp án là 0.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng và ý nghĩa của phần tử nhỏ nhất, lớn nhất sau khi sắp.
+- Lập luận tham lam kiểu "trao đổi": chứng minh một lựa chọn không tệ hơn mọi lựa chọn khác.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 5, 0, 10, 14]`, sắp xếp được `[0, 1, 5, 10, 14]`, `n = 5`. Bốn cách xoá 3 phần tử ở hai đầu, mỗi cách giữ lại một đoạn liên tiếp gồm `n − 3 = 2` phần tử:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp: 0, 1, 5, 10, 14"] --> A["Xoá 0 nhỏ, 3 lớn<br/>giữ 0..1: hiệu 1"]
+    S --> B["Xoá 1 nhỏ, 2 lớn<br/>giữ 1..5: hiệu 4"]
+    S --> C["Xoá 2 nhỏ, 1 lớn<br/>giữ 5..10: hiệu 5"]
+    S --> D["Xoá 3 nhỏ, 0 lớn<br/>giữ 10..14: hiệu 4"]
+    A --> R(["min = 1"])
+    B --> R
+    C --> R
+    D --> R
+```
+
+Chuỗi suy luận rút gọn không gian tìm kiếm:
+
+```mermaid
+flowchart LR
+    P1["Đổi tối đa 3 phần tử"] --> P2["= Xoá tối đa 3 phần tử"]
+    P2 --> P3["Chỉ xoá ở hai đầu<br/>của mảng đã sắp"]
+    P3 --> P4["4 đoạn liên tiếp<br/>dài n − 3"]
+    P4 --> P5(["Lấy hiệu nhỏ nhất"])
+```
+
+### Các bước giải
+
+1. Nếu `n ≤ 4`, trả về 0.
+2. Sắp xếp bản sao của mảng.
+3. Trả về giá trị nhỏ nhất của `a[n − 4 + i] − a[i]` với `i = 0..3`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp. Có thể đạt O(n) bằng cách chỉ tìm 4 phần tử nhỏ nhất và 4 phần tử lớn nhất.
+- **Bộ nhớ:** O(n) cho bản sao (hoặc O(1) nếu được sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- **Biến đổi thao tác** về dạng đơn giản hơn ("đổi giá trị tự do" thành "xoá") là bước quan trọng nhất.
+- Khi mục tiêu chỉ phụ thuộc vào max và min, chỉ các phần tử **ở hai đầu** mới đáng xét.
+- Với k nhỏ cố định, đáp án thường là "thử k + 1 cách chia giữa hai đầu"; mẫu này tổng quát cho mọi k.
+- Đừng quên trường hợp mảng ngắn hơn số lần được đổi.
+
+### Bài nâng cao gợi ý
+
+- [908. Smallest Range I](05-toan-va-bit.md#p0908): mỗi phần tử được dịch trong một khoảng; cũng chỉ phụ thuộc max và min.
+- [910. Smallest Range II](05-toan-va-bit.md#p0910): mỗi phần tử cộng hoặc trừ k; sắp xếp rồi thử điểm chia giữa phần "cộng" và phần "trừ".
+- [2567. Minimum Score by Changing Two Elements](https://leetcode.com/problems/minimum-score-by-changing-two-elements/): cùng ý tưởng với 2 lần đổi, mục tiêu kết hợp hai đại lượng.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1526"></a>1526. Minimum Number of Increments on Subarrays to Form a Target Array
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/) · [Lời giải 4 ngôn ngữ](../../hard/1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array/)
+
+### Bài toán hỏi gì
+
+Bắt đầu từ mảng toàn số 0 cùng độ dài với `target`. Mỗi thao tác cộng 1 vào mọi phần tử của một đoạn liên tiếp tùy chọn. Tìm số thao tác ít nhất để biến mảng 0 thành `target`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng: mỗi lần tìm đoạn dài nhất còn thiếu và cộng 1. Số thao tác có thể tới 10⁵ và mỗi lần O(n), quá chậm.
+- **Chia để trị:** lấy min của cả mảng, cộng min lần trên toàn mảng, rồi tách tại các vị trí bằng min và đệ quy. Đúng nhưng có thể O(n²) trên mảng xấu.
+- **Đổi góc nhìn, xem mảng như đường chân trời:** mỗi thao tác là một "lớp gạch" nằm ngang phủ một đoạn liên tiếp. Đi từ `i − 1` sang `i`:
+  - Nếu cột **thấp đi hoặc bằng**, mọi lớp cần ở `i` đều có thể kéo dài từ `i − 1`; không cần lớp mới.
+  - Nếu cột **cao lên** `d`, chỉ có `target[i − 1]` lớp đi qua được `i − 1`, nên bắt buộc phải **bắt đầu** đúng `d` lớp mới tại `i`.
+- Vậy đáp án = `target[0]` + tổng các phần tăng `max(0, target[i] − target[i − 1])`. Con số này vừa **cần** (mỗi bước tăng ép phải mở lớp mới) vừa **đủ** (kéo dài lớp khi có thể, đóng lớp khi cột hạ xuống).
+
+### Kiến thức cần có trước
+
+- Tư duy tham lam: chứng minh cận dưới rồi chỉ ra cách đạt cận dưới đó.
+- Mảng hiệu (difference array): cộng trên đoạn tương đương thay đổi hai điểm trên mảng hiệu.
+
+### Ý tưởng và sơ đồ
+
+Với `target = [3, 1, 5, 4, 2]`:
+
+```mermaid
+flowchart LR
+    A["i=0: cao 3<br/>mở 3 lớp, ops = 3"] --> B["i=1: 3 → 1<br/>hạ, ops = 3"]
+    B --> C["i=2: 1 → 5<br/>tăng 4, ops = 7"]
+    C --> D["i=3: 5 → 4<br/>hạ, ops = 7"]
+    D --> E["i=4: 4 → 2<br/>hạ, ops = 7"]
+    E --> R(["Đáp án 7"])
+```
+
+Góc nhìn mảng hiệu: thao tác trên đoạn `[l, r]` làm `diff[l] += 1` và `diff[r+1] −= 1`. Mỗi thao tác chỉ góp được **một** đơn vị dương vào mảng hiệu, nên số thao tác ít nhất bằng tổng các giá trị dương của `diff`.
+
+```mermaid
+flowchart TD
+    T["target = [3, 1, 5, 4, 2]"] --> D["diff = [3, -2, 4, -1, -2]"]
+    D --> P["Phần dương: 3 + 4 = 7"]
+    P --> Q(["Mỗi thao tác góp đúng 1 đơn vị dương<br/>→ cần ít nhất 7, và 7 là đủ"])
+```
+
+### Các bước giải
+
+1. `ops = target[0]`.
+2. Với `i` từ 1 tới n − 1: nếu `target[i] > target[i − 1]` thì cộng hiệu vào `ops`.
+3. Trả về `ops`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Thao tác trên đoạn ↔ hai điểm trên mảng hiệu**: đổi sang mảng hiệu thường biến bài "cộng đoạn" thành bài đếm đơn giản.
+- Mẫu tham lam "đếm số lần **đi lên**" xuất hiện ở nhiều bài: lật bit hậu tố, tô màu, xây tường.
+- Khi tag có "Monotonic Stack" nhưng lời giải O(1) bộ nhớ tồn tại, hãy hỏi: thật sự cần nhớ gì? Ở đây chỉ cần cột ngay trước.
+- Tổng có thể lớn (tới n · 10⁵ = 10¹⁰ trong trường hợp xấu nhất về lý thuyết), nhưng đề đảm bảo vừa `int`; ở bài khác nhớ dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1529. Minimum Suffix Flips](#p1529): cùng ý tưởng đếm điểm thay đổi giữa hai phần tử kề nhau.
+- [3229. Minimum Operations to Make Array Equal to Target](https://leetcode.com/problems/minimum-operations-to-make-array-equal-to-target/): mở rộng có cả tăng lẫn giảm trên đoạn.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): luyện kỹ thuật mảng hiệu cho cộng trên đoạn.
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995): thao tác trên đoạn độ dài cố định, tham lam kết hợp mảng hiệu.
+
+### Bài liên quan (cùng tag)
+
+- [1130. Minimum Cost Tree From Leaf Values](07-ngan-xep.md#p1130) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [321. Create Maximum Number](#p0321) (Array, Greedy, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
+- [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768) (Array, Greedy, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1529"></a>1529. Minimum Suffix Flips
+
+**Độ khó:** Trung bình · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-suffix-flips/) · [Lời giải 4 ngôn ngữ](../../medium/1529-minimum-suffix-flips/)
+
+### Bài toán hỏi gì
+
+Một xâu nhị phân ban đầu toàn số 0. Mỗi thao tác chọn một vị trí và đảo mọi bit từ vị trí đó tới cuối xâu. Tìm số thao tác ít nhất để được đúng xâu `target`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng: tìm vị trí sai đầu tiên, đảo hậu tố từ đó, lặp lại. Mỗi lần đảo O(n), có thể tới n lần, tổng O(n²).
+- **Quan sát 1, thứ tự trái sang phải:** bit đầu tiên chỉ bị thao tác tại vị trí 0 ảnh hưởng; bit thứ i chỉ bị các thao tác tại vị trí ≤ i ảnh hưởng. Vậy hãy chốt từng bit từ trái sang phải: khi các bit trước `i` đã đúng, ta **buộc** phải thao tác tại `i` nếu bit `i` đang sai, và không được thao tác nếu nó đang đúng.
+- **Quan sát 2, không cần mô phỏng:** mọi thao tác trước đều đảo cả hậu tố, nên toàn bộ phần từ `i` trở đi luôn có cùng giá trị với bit vừa được chốt, tức là `target[i − 1]` (hoặc `'0'` nếu `i = 0`). Bit `i` sai đúng khi `target[i] ≠ target[i − 1]`.
+- **Kết luận:** đáp án là số lần `target` **đổi ký tự** giữa hai vị trí kề nhau, với một ký tự `'0'` tưởng tượng đứng trước. Không cần đảo thật, chỉ cần nhớ "giá trị hiện tại".
+
+### Kiến thức cần có trước
+
+- Xâu nhị phân và phép đảo bit.
+- Tham lam theo thứ tự: một lựa chọn bị ép buộc ở mỗi bước thì đáp án là duy nhất và tối ưu.
+
+### Ý tưởng và sơ đồ
+
+Với `target = "10111"`, đặt `'0'` tưởng tượng phía trước:
+
+```mermaid
+flowchart LR
+    Z["'0' (giả)"] --> A["i=0: '1'<br/>khác → đảo, flips = 1"]
+    A --> B["i=1: '0'<br/>khác → đảo, flips = 2"]
+    B --> C["i=2: '1'<br/>khác → đảo, flips = 3"]
+    C --> D["i=3: '1'<br/>giống"]
+    D --> E["i=4: '1'<br/>giống"]
+    E --> R(["Đáp án 3"])
+```
+
+Trạng thái xâu sau mỗi lần đảo (thấy được vì sao hậu tố luôn đồng nhất):
+
+```mermaid
+flowchart TD
+    S0["00000"] -- "đảo từ 0" --> S1["11111"]
+    S1 -- "đảo từ 1" --> S2["10000"]
+    S2 -- "đảo từ 2" --> S3["10111 = target"]
+```
+
+### Các bước giải
+
+1. `current = '0'`, `flips = 0`.
+2. Với mỗi ký tự `c` của `target`: nếu `c ≠ current` thì `flips += 1` và `current = c`.
+3. Trả về `flips`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Thao tác "đảo cả hậu tố" (hoặc tiền tố) thường quy về **đếm số điểm thay đổi** giữa hai phần tử kề nhau.
+- Thay vì mô phỏng thao tác, hãy theo dõi một **trạng thái tóm tắt** (ở đây là giá trị chung của hậu tố, hoặc tính chẵn lẻ của số lần đã đảo).
+- Đừng quên phần tử "giả" `'0'` ở đầu; thiếu nó thì sai khi `target` bắt đầu bằng `'1'`.
+
+### Bài nâng cao gợi ý
+
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](#p1526): cũng đếm theo thay đổi giữa hai phần tử kề nhau, với giá trị nguyên.
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995): đảo đoạn độ dài cố định thay vì hậu tố, cần thêm mảng hiệu.
+- [926. Flip String to Monotone Increasing](10-quy-hoach-dong.md#p0926): đổi ít bit nhất để xâu nhị phân thành dạng 0...01...1.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+- [420. Strong Password Checker](04-xu-ly-chuoi.md#p0420) (Greedy, String)
+
+---
+
+## <a id="p1535"></a>1535. Find the Winner of an Array Game
+
+**Độ khó:** Trung bình · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-winner-of-an-array-game/) · [Lời giải 4 ngôn ngữ](../../medium/1535-find-the-winner-of-an-array-game/)
+
+### Bài toán hỏi gì
+
+Hai phần tử đầu của một mảng các số khác nhau thi đấu từng vòng: số lớn hơn ở lại đầu mảng, số nhỏ hơn chuyển xuống cuối. Tìm số đầu tiên thắng liên tiếp `k` vòng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đúng như đề với hàng đợi. Nhưng `k` có thể tới 10⁹, mô phỏng từng vòng sẽ quá chậm.
+- **Quan sát 1:** phần tử đứng đầu là "nhà vô địch hiện tại", và các đối thủ đến lượt **theo đúng thứ tự ban đầu của mảng**. Kẻ thua chỉ bị đưa xuống cuối, và chỉ được gặp lại sau khi đã đi hết mảng. Vậy một lượt quét trái sang phải là đủ để tái hiện mọi trận trước khi có ai quay vòng.
+- **Quan sát 2:** khi một đối thủ thắng nhà vô địch, nó trở thành nhà vô địch mới với chuỗi thắng là **1** (nó vừa thắng một trận), không phải 0.
+- **Quan sát 3:** nếu sau một lượt quét chưa ai đạt `k` trận, thì nhà vô địch lúc đó chính là **phần tử lớn nhất**. Nó sẽ thắng mãi mãi, nên đó là đáp án bất kể `k` lớn bao nhiêu.
+
+### Kiến thức cần có trước
+
+- Mô phỏng với hàng đợi và nhận ra khi nào có thể bỏ hàng đợi.
+- Duy trì "giá trị tốt nhất đến hiện tại" khi quét mảng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `arr = [2, 1, 3, 5, 4, 6, 7]`, `k = 2`:
+
+```mermaid
+flowchart LR
+    A["vô địch 2<br/>gặp 1: thắng<br/>wins = 1"] --> B["gặp 3: thua<br/>vô địch 3, wins = 1"]
+    B --> C["gặp 5: thua<br/>vô địch 5, wins = 1"]
+    C --> D["gặp 4: thắng<br/>wins = 2 = k"]
+    D --> R(["Đáp án 5"])
+```
+
+Logic tại mỗi bước:
+
+```mermaid
+flowchart TD
+    X["Đối thủ x tiếp theo"] --> Q{"x > champion?"}
+    Q -- "Có" --> N["champion = x<br/>wins = 1"]
+    Q -- "Không" --> W["wins += 1"]
+    N --> K{"wins == k?"}
+    W --> K
+    K -- "Có" --> R(["Trả về champion"])
+    K -- "Không" --> X
+    X -. "hết mảng" .-> M(["Trả về champion<br/>chính là số lớn nhất"])
+```
+
+### Các bước giải
+
+1. `champion = arr[0]`, `wins = 0`.
+2. Với mỗi phần tử `x` từ vị trí 1: nếu `x > champion` thì `champion = x`, `wins = 1`; ngược lại `wins += 1`.
+3. Nếu `wins == k`, trả về `champion`.
+4. Hết mảng, trả về `champion`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt quét bất kể `k`.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trước khi mô phỏng, hãy hỏi: sau bao lâu thì hệ thống **ổn định**? Ở đây sau một lượt, số lớn nhất nắm quyền vĩnh viễn.
+- Không phải mọi bài "mô phỏng" đều cần cấu trúc dữ liệu: thứ tự gặp đối thủ trùng với thứ tự mảng.
+- Lỗi hay gặp: đặt `wins = 0` khi đổi nhà vô địch, bỏ sót trận thắng vừa xảy ra.
+
+### Bài nâng cao gợi ý
+
+- [1700. Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/): mô phỏng hàng đợi có thể thay bằng phép đếm.
+- [1503. Last Moment Before All Ants Fall Out of a Plank](05-toan-va-bit.md#p1503): một nhận xét thông minh thay cho mô phỏng va chạm.
+- [1823. Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/): trò chơi loại trừ vòng tròn, có công thức truy hồi.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](12-ma-tran-khoang-mo-phong.md#p0289) (Array, Simulation)
+- [495. Teemo Attacking](12-ma-tran-khoang-mo-phong.md#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](12-ma-tran-khoang-mo-phong.md#p0498) (Array, Simulation)
+
+---
+
+## <a id="p1536"></a>1536. Minimum Swaps to Arrange a Binary Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-swaps-to-arrange-a-binary-grid/) · [Lời giải 4 ngôn ngữ](../../medium/1536-minimum-swaps-to-arrange-a-binary-grid/)
+
+### Bài toán hỏi gì
+
+Cho lưới vuông `n x n` gồm 0 và 1. Mỗi bước được đổi chỗ hai hàng kề nhau. Tìm số bước ít nhất để mọi ô nằm phía trên đường chéo chính đều bằng 0, hoặc trả về `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Rút gọn dữ liệu:** điều kiện "trên đường chéo toàn 0" với hàng `i` nghĩa là `n - 1 - i` ô cuối của hàng phải là 0. Vậy mỗi hàng chỉ cần một con số: **số 0 ở cuối hàng**. Bài toán ma trận trở thành bài toán trên một mảng số nguyên.
+- **Yêu cầu giảm dần:** hàng 0 cần nhiều số 0 nhất (`n - 1`), hàng cuối không cần gì. Hàng càng ở dưới càng "dễ tính".
+- **Tham lam từ trên xuống:** với vị trí `i`, chọn hàng **gần nhất** (từ `i` trở xuống) đủ điều kiện, rồi đẩy nó lên bằng các lần đổi kề nhau. Vì sao chọn gần nhất là đúng? Các hàng bị vượt qua đều không đủ cho vị trí `i`, và chúng chỉ bị đẩy xuống một bậc, giữ nguyên thứ tự tương đối. Ở các vị trí dưới, yêu cầu càng thấp, nên chọn hàng xa hơn chỉ tốn thêm bước mà không mở ra khả năng mới.
+- Nếu không tìm được hàng nào đủ điều kiện cho vị trí `i`, thì không cách sắp xếp nào làm được: trả về `-1`.
+
+### Kiến thức cần có trước
+
+- Đổi chỗ kề nhau và số bước của "sắp xếp nổi bọt".
+- Chứng minh tham lam bằng lập luận trao đổi (chọn lựa sớm hơn không làm hại các bước sau).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `grid = [[0,0,1],[1,1,0],[1,0,0]]`. Số 0 cuối hàng: `[0, 1, 2]`. Yêu cầu theo vị trí: `[2, 1, 0]`.
+
+```mermaid
+flowchart TD
+    S["zeros = [0, 1, 2]"] --> A["i = 0, cần ≥ 2<br/>hàng gần nhất: chỉ số 2<br/>đẩy lên 2 bước"]
+    A --> B["zeros = [2, 0, 1]"]
+    B --> C["i = 1, cần ≥ 1<br/>hàng gần nhất: chỉ số 2<br/>đẩy lên 1 bước"]
+    C --> D["zeros = [2, 1, 0]"]
+    D --> E["i = 2, cần ≥ 0<br/>đã thỏa"]
+    E --> R(["Tổng 3 bước"])
+```
+
+Quyết định tại mỗi vị trí:
+
+```mermaid
+flowchart LR
+    P["Vị trí i<br/>cần n - 1 - i số 0"] --> F{"Có j ≥ i với<br/>zeros[j] đủ?"}
+    F -- "Không" --> X(["Trả về -1"])
+    F -- "Có, j nhỏ nhất" --> M["Đẩy zeros[j] lên vị trí i<br/>swaps += j - i"]
+    M --> NX["Sang vị trí i + 1"]
+```
+
+### Các bước giải
+
+1. Tính `zeros[r]` là số chữ số 0 liên tiếp ở cuối hàng `r`.
+2. Với `i` từ 0 đến `n - 1`: tìm `j ≥ i` nhỏ nhất có `zeros[j] ≥ n - 1 - i`; nếu không có, trả về `-1`.
+3. Dời `zeros[j]` lên vị trí `i` (các phần tử ở giữa lùi xuống một bậc), cộng `j - i` vào đáp án.
+4. Trả về tổng số bước.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): đếm số 0 và tối đa `n` lần dời, mỗi lần dài tới `n`.
+- **Bộ nhớ:** O(n) cho mảng `zeros`.
+
+### Sau bài này bạn nên biết
+
+- Bài ma trận thường rút gọn được thành **một con số cho mỗi hàng**; hãy hỏi "điều kiện thật sự nhìn vào phần nào của hàng?".
+- Khi yêu cầu giảm dần theo vị trí, tham lam "lấp vị trí khó nhất trước bằng ứng viên gần nhất" là tối ưu.
+- Số lần đổi kề để đưa phần tử từ `j` lên `i` là `j - i`; phải thực sự dời mảng để các bước sau thấy đúng thứ tự.
+
+### Bài nâng cao gợi ý
+
+- [1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits](#p1505): tham lam với đổi kề, cần cây Fenwick để đếm nhanh.
+- [670. Maximum Swap](05-toan-va-bit.md#p0670): tham lam chọn vị trí đổi chỗ tốt nhất.
+- [945. Minimum Increment to Make Array Unique](#p0945): tham lam theo thứ tự đã sắp, tính chi phí dịch chuyển.
+
+### Bài liên quan (cùng tag)
+
+- [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
+- [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
+- [1253. Reconstruct a 2-Row Binary Matrix](#p1253) (Array, Greedy, Matrix)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+
+---
+
+## <a id="p1540"></a>1540. Can Convert String in K Moves
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/can-convert-string-in-k-moves/) · [Lời giải 4 ngôn ngữ](../../medium/1540-can-convert-string-in-k-moves/)
+
+### Bài toán hỏi gì
+
+Có `k` lượt đánh số từ 1 đến `k`. Lượt thứ `i` được bỏ qua, hoặc dịch một vị trí chưa từng bị chọn của chuỗi `s` tiến lên `i` chữ cái (sau `z` quay về `a`). Hỏi có biến được `s` thành `t` không.
+
+### Cách nghĩ
+
+- **Mỗi vị trí cần một lượng dịch cố định:** `d = (t[c] - s[c]) mod 26`. Vị trí có `d = 0` không cần lượt nào.
+- **Lượt nào dùng được cho lượng dịch `d`?** Dịch `i` chữ cái tương đương dịch `i mod 26`, nên các lượt phù hợp là `d`, `d + 26`, `d + 52`, ... Mỗi lượt chỉ phục vụ được **một** vị trí.
+- **Xung đột:** nếu có `m` vị trí cùng cần lượng dịch `d`, chúng phải chia nhau các lượt `d, d + 26, ..., d + 26(m - 1)`. Vị trí cuối cùng phải chờ tới lượt `d + 26(m - 1)`, và lượt đó phải không vượt quá `k`.
+- Vậy bài toán chỉ còn là **đếm** số vị trí theo từng lượng dịch: không cần mô phỏng hay sắp xếp gì cả.
+
+### Kiến thức cần có trước
+
+- Số học modulo trên bảng chữ cái, như [848. Shifting Letters](18-mang-cong-don-va-cay-fenwick.md#p0848).
+- Mảng đếm 26 phần tử thay cho bảng băm.
+- Mẫu "xung đột thì đẩy lên một bước cố định", tương tự [945. Minimum Increment to Make Array Unique](#p0945).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "aab"`, `t = "bbb"`, `k = 27`. Hai vị trí đầu cùng cần dịch 1:
+
+```mermaid
+flowchart LR
+    P0["Vị trí 0: a sang b<br/>d = 1, used[1] = 0<br/>cần lượt 1 ≤ 27"] --> P1["Vị trí 1: a sang b<br/>d = 1, used[1] = 1<br/>cần lượt 1 + 26 = 27 ≤ 27"]
+    P1 --> P2["Vị trí 2: b sang b<br/>d = 0, bỏ qua"]
+    P2 --> R(["true"])
+```
+
+Nếu `k = 26` thì vị trí thứ hai không có lượt nào phù hợp và đáp án là `false`.
+
+Kiểm tra cho mỗi vị trí:
+
+```mermaid
+flowchart TD
+    X["Vị trí c"] --> D["d = (t[c] - s[c]) mod 26"]
+    D --> Z{"d == 0?"}
+    Z -- "Có" --> NX["Vị trí tiếp theo"]
+    Z -- "Không" --> Q{"d + 26 * used[d] > k?"}
+    Q -- "Có" --> F(["false"])
+    Q -- "Không" --> U["used[d] += 1"]
+    U --> NX
+```
+
+### Các bước giải
+
+1. Nếu độ dài hai chuỗi khác nhau, trả về `false`.
+2. Tạo mảng `used` 26 phần tử bằng 0.
+3. Với mỗi vị trí, tính `d`; nếu `d > 0` và `d + 26 · used[d] > k` thì trả về `false`, ngược lại tăng `used[d]`.
+4. Trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1), chỉ 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác có tính tuần hoàn (modulo 26), hãy gom các thao tác theo **lớp đồng dư**.
+- Nhiều yêu cầu cùng tranh một tài nguyên tuần hoàn thì yêu cầu thứ `m` phải chờ thêm `m - 1` chu kỳ.
+- Nhớ xử lý lượng dịch âm bằng cách cộng 26 trước khi lấy dư (JavaScript, C# giữ dấu khi lấy dư).
+- Trong C#, `26 · used[d]` có thể lớn: dùng `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [848. Shifting Letters](18-mang-cong-don-va-cay-fenwick.md#p0848): dịch chữ cái theo modulo, kết hợp tổng hậu tố.
+- [945. Minimum Increment to Make Array Unique](#p0945): xử lý xung đột bằng cách đẩy giá trị lên.
+- [1647. Minimum Deletions to Make Character Frequencies Unique](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/): đếm tần suất rồi giải quyết các tần suất trùng nhau.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, String)
+
+---
+
+## <a id="p1561"></a>1561. Maximum Number of Coins You Can Get
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy, Sorting, Game Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-coins-you-can-get/) · [Lời giải 4 ngôn ngữ](../../medium/1561-maximum-number-of-coins-you-can-get/)
+
+### Bài toán hỏi gì
+
+Có `3n` đống xu. Mỗi lượt ta chọn ba đống bất kỳ: Alice lấy đống lớn nhất, ta lấy đống lớn thứ hai, Bob lấy đống nhỏ nhất. Chọn các bộ ba khéo léo thì ta gom được nhiều xu nhất là bao nhiêu?
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chia `3n` đống thành bộ ba, số cách bùng nổ tổ hợp.
+- **Ai lấy gì không phải ta quyết:** trong mỗi bộ ba, đống to nhất luôn mất cho Alice, đống nhỏ nhất luôn cho Bob. Ta chỉ quyết **đống nào ghép với đống nào**.
+- **Bob cần "thức ăn":** mỗi lượt có một đống đi về Bob. Đống nào cho Bob cũng là mất, vậy hãy cho Bob **n đống nhỏ nhất**: chúng vốn vô dụng với ta.
+- **Phần còn lại `2n` đống:** sắp giảm dần rồi ghép từng cặp liền nhau: Alice lấy đống to, ta lấy đống kế tiếp. Trong mảng sắp **tăng dần**, đó là các chỉ số `n, n+2, n+4, ...`.
+- **Vì sao không thể tốt hơn:** xếp các đống ta nhận được giảm dần `c1 ≥ c2 ≥ ... ≥ cn`. Trong `k` lượt cho ta `c1..ck`, mỗi lượt Alice lấy một đống không nhỏ hơn đống của ta, nên có ít nhất `2k` đống lớn hơn hoặc bằng `ck`. Vậy `ck` không vượt quá đống lớn thứ `2k` của cả mảng. Cách ghép trên đạt đúng cận này với mọi `k`, nên tổng là lớn nhất.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và duyệt với bước nhảy 2.
+- Tham lam với lập luận **trao đổi** (exchange argument), như trong [561. Array Partition](05-toan-va-bit.md#p0561).
+
+### Ý tưởng và sơ đồ
+
+Với `piles = [2, 4, 1, 2, 7, 8]`, sắp tăng dần: `[1, 2, 2, 4, 7, 8]`, `n = 2`.
+
+```mermaid
+flowchart LR
+    subgraph BOB["n đống nhỏ nhất cho Bob"]
+        B1["1"]
+        B2["2"]
+    end
+    subgraph REST["2n đống còn lại"]
+        R2["2: ta"]
+        R4["4: Alice"]
+        R7["7: ta"]
+        R8["8: Alice"]
+    end
+    BOB --> REST
+```
+
+Các bộ ba thực tế: `(8, 7, 1)` và `(4, 2, 2)`. Ta được `7 + 2 = 9`.
+
+Quy trình:
+
+```mermaid
+flowchart TD
+    A["Sắp tăng dần"] --> B["Bỏ n đống đầu<br/>(cho Bob)"]
+    B --> C["Từ chỉ số n, lấy mỗi đống thứ hai:<br/>n, n+2, n+4, ..."]
+    C --> D(["Cộng lại là đáp án"])
+```
+
+### Các bước giải
+
+1. Sắp xếp `piles` tăng dần.
+2. Đặt `n = len(piles) / 3`.
+3. Cộng các phần tử ở chỉ số `n, n + 2, n + 4, ...` cho tới hết mảng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log m) cho việc sắp xếp, với `m = 3n`.
+- **Bộ nhớ:** O(m) cho bản sao đã sắp (hoặc O(1) thêm nếu sắp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Trong bài chia nhóm có luật "ai lấy phần nào", hãy tách rõ **phần ta mất chắc chắn** và **phần ta quyết được**.
+- Mẹo "**cho đối thủ thứ tệ nhất**": phần bắt buộc phải bỏ đi thì bỏ những thứ ít giá trị nhất.
+- Chứng minh tham lam bằng **cận trên theo thứ hạng**: phần tử tốt thứ `k` của ta bị chặn bởi phần tử lớn thứ `2k`.
+- Cẩn thận chỉ số: duyệt từ `n` (không phải từ `n + 1`) với bước 2 trong mảng tăng dần.
+
+### Bài nâng cao gợi ý
+
+- [561. Array Partition](05-toan-va-bit.md#p0561): ghép cặp sau khi sắp xếp để tối đa tổng các phần tử nhỏ.
+- [2144. Minimum Cost of Buying Candies With Discount](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/): cùng ý tưởng nhóm ba phần tử sau khi sắp xếp.
+- [1029. Two City Scheduling](#p1029): tham lam sau sắp xếp với lập luận trao đổi.
+- [877. Stone Game](10-quy-hoach-dong.md#p0877): bước vào thế giới trò chơi hai người, nơi đối thủ cũng chơi tối ưu.
+
+### Bài liên quan (cùng tag)
+
+- [910. Smallest Range II](05-toan-va-bit.md#p0910) (Array, Greedy, Math, Sorting)
+- [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Greedy, Math, Sorting)
+- [1363. Largest Multiple of Three](05-toan-va-bit.md#p1363) (Array, Greedy, Math, Sorting)
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Math, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1578"></a>1578. Minimum Time to Make Rope Colorful
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-make-rope-colorful/) · [Lời giải 4 ngôn ngữ](../../medium/1578-minimum-time-to-make-rope-colorful/)
+
+### Bài toán hỏi gì
+
+Một dãy bóng bay xếp thành hàng, mỗi quả có một màu và một thời gian cần để gỡ nó. Gỡ một số quả sao cho không còn hai quả **kề nhau cùng màu**, với tổng thời gian gỡ nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập bóng để gỡ: 2ⁿ khả năng. Có thể làm DP theo (vị trí, màu của quả giữ lại cuối cùng), nhưng có cách nhìn đơn giản hơn nhiều.
+- **Quan sát 1: các khối cùng màu độc lập với nhau.** Chia dãy thành các **đoạn liên tiếp cùng màu** tối đại. Hai đoạn kề nhau khác màu, nên việc gỡ bóng trong một đoạn không bao giờ tạo ra cặp trùng màu với đoạn bên cạnh.
+- **Quan sát 2: trong mỗi đoạn chỉ được giữ đúng một quả.** Giữ hai quả cùng màu thì chúng sẽ kề nhau sau khi gỡ phần giữa. Vậy phải gỡ tất cả trừ một quả, và để tốn ít nhất, **giữ quả tốn thời gian nhất**: chi phí đoạn = tổng - lớn nhất.
+- **Viết gọn một lượt:** giữ biến `keep` là thời gian lớn nhất trong đoạn hiện tại (quả đang được giữ). Gặp quả mới cùng đoạn: gỡ quả rẻ hơn giữa nó và `keep` (cộng `min`), rồi giữ quả đắt hơn (`max`). Khi màu đổi, bắt đầu đoạn mới với `keep = 0`.
+
+### Kiến thức cần có trước
+
+- Chia mảng thành các nhóm liên tiếp cùng giá trị (run-length).
+- Tư duy tham lam: chứng minh lựa chọn cục bộ (giữ quả đắt nhất) không làm hỏng phần còn lại.
+
+### Ý tưởng và sơ đồ
+
+Với `colors = "bbbaab"`, `neededTime = [3, 5, 10, 7, 7, 1]`:
+
+```mermaid
+flowchart LR
+    G1["Đoạn 'bbb': 3, 5, 10<br/>giữ 10, gỡ 3 + 5 = 8"] --> G2["Đoạn 'aa': 7, 7<br/>giữ 7, gỡ 7"]
+    G2 --> G3["Đoạn 'b': 1<br/>giữ 1, gỡ 0"]
+    G3 --> R(["Tổng 15"])
+```
+
+Vòng xử lý mỗi quả:
+
+```mermaid
+flowchart TD
+    X["Quả i, thời gian t"] --> C{"Màu khác quả trước?"}
+    C -- "Có" --> RS["keep = 0 (đoạn mới)"]
+    C -- "Không" --> U
+    RS --> U["total += min(keep, t)"]
+    U --> K["keep = max(keep, t)"]
+```
+
+### Các bước giải
+
+1. Đặt `total = 0`, `keep = 0`.
+2. Duyệt từng quả `i` với thời gian `t`: nếu màu khác quả `i - 1`, đặt `keep = 0`.
+3. Cộng `min(keep, t)` vào `total`, rồi `keep = max(keep, t)`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi ràng buộc chỉ liên quan đến **phần tử kề nhau cùng loại**, hãy tách thành các đoạn cùng loại và giải từng đoạn.
+- Mẫu "**giữ một, bỏ phần còn lại**": chi phí = tổng - phần tử được giữ; muốn rẻ nhất thì giữ phần tử lớn nhất.
+- Cách viết `min`/`max` liên tục tránh phải lưu cả đoạn, một kỹ thuật một lượt hữu ích.
+- Cạm bẫy: nhớ đặt lại `keep` khi màu đổi; đừng so sánh với quả đã bị gỡ.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): xóa cặp kề nhau trùng, nhưng xóa xong có thể tạo cặp mới (dùng ngăn xếp).
+- [1209. Remove All Adjacent Duplicates in String II](07-ngan-xep.md#p1209): nhóm k ký tự kề nhau, ngăn xếp có đếm.
+- [1653. Minimum Deletions to Make String Balanced](https://leetcode.com/problems/minimum-deletions-to-make-string-balanced/): chọn xóa ít nhất để chuỗi thỏa ràng buộc thứ tự, DP/tham lam một lượt.
+- [1531. String Compression II](04-xu-ly-chuoi.md#p1531): bài khó hơn về xóa ký tự để tối ưu theo các đoạn cùng ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
+- [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String)

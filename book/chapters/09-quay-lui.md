@@ -79,6 +79,7 @@ flowchart TD
 | 1240 | [Tiling a Rectangle with the Fewest Squares](#p1240) | Khó | Skyline backtracking with branch-and-bound pruning |
 | 1255 | [Maximum Score Words Formed by Letters](#p1255) | Khó | Backtracking over subsets of words with letter counts |
 | 1307 | [Verbal Arithmetic Puzzle](#p1307) | Khó | Column-by-column backtracking with carry, result digit forced |
+| 1593 | [Split a String Into the Max Number of Unique Substrings](#p1593) | Trung bình | Backtracking with a used set and pruning |
 
 ---
 
@@ -3140,3 +3141,94 @@ Nếu ở đâu đó trong nhánh này chữ số 2 đã bị một chữ cái k
 - [282. Expression Add Operators](#p0282) (Backtracking, Math, String)
 - [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Array, Math, String)
 - [679. 24 Game](05-toan-va-bit.md#p0679) (Array, Backtracking, Math)
+
+---
+
+## <a id="p1593"></a>1593. Split a String Into the Max Number of Unique Substrings
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/split-a-string-into-the-max-number-of-unique-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/1593-split-a-string-into-the-max-number-of-unique-substrings/)
+
+### Bài toán hỏi gì
+
+Cắt một chuỗi ngắn (tối đa 16 ký tự) thành các đoạn liên tiếp, không rỗng, sao cho **không có hai đoạn nào giống nhau**. Hỏi số đoạn nhiều nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Có công thức tham lam không?** Thử "luôn cắt đoạn ngắn nhất chưa dùng": với `"aba"` tham lam cắt `"a"`, `"b"`, rồi còn `"a"` bị trùng, buộc phải gộp. Không có quy tắc cục bộ nào đảm bảo tối ưu, vì việc dùng một đoạn bây giờ có thể chặn một lựa chọn tốt về sau.
+- **Nhìn giới hạn:** `n ≤ 16` nên chỉ có 2¹⁵ = 32768 cách đặt vết cắt. Thử hết là khả thi, và đây là dấu hiệu của **quay lui** (backtracking).
+- **Cấu trúc quay lui:** đứng ở vị trí `start`, thử mọi đoạn tiếp theo `s[start:end]`. Nếu đoạn chưa dùng: đánh dấu vào tập `used`, đệ quy từ `end`, rồi **gỡ đánh dấu** khi quay về. Tập `used` chính là trạng thái chung được "mượn rồi trả".
+- **Cắt tỉa (pruning):** dù phần còn lại có cắt thành từng ký tự một thì số đoạn tối đa cũng chỉ là `count + (n - start)`. Nếu con số đó không vượt được kết quả tốt nhất hiện có, nhánh này vô ích. Một chặn trên đơn giản như vậy giúp bỏ rất nhiều nhánh.
+
+### Kiến thức cần có trước
+
+- Đệ quy và khuôn mẫu quay lui "chọn, đệ quy, bỏ chọn".
+- Tập hợp băm để kiểm tra trùng trong O(1) trung bình.
+- Cắt chuỗi con.
+- Bài quay lui chia chuỗi: [131. Palindrome Partitioning](#p0131).
+
+### Ý tưởng và sơ đồ
+
+Cây quay lui (rút gọn) cho `s = "aba"`:
+
+```mermaid
+flowchart TD
+    R["start = 0, used = {}"] --> A["chọn 'a'"]
+    R --> AB["chọn 'ab'"]
+    R --> ABA["chọn 'aba'<br/>hết chuỗi: 1 đoạn"]
+    A --> AB2["chọn 'b'"]
+    A --> BA["chọn 'ba'<br/>hết chuỗi: 2 đoạn"]
+    AB2 --> X["'a' đã dùng: bỏ"]
+    AB --> A3["chọn 'a'<br/>hết chuỗi: 2 đoạn"]
+```
+
+Kết quả tốt nhất là 2 (`"a" + "ba"` hoặc `"ab" + "a"`). Lưu ý nhánh `"a", "b"` bị chặn vì `"a"` đã dùng.
+
+Luồng xử lý tại mỗi lời gọi:
+
+```mermaid
+flowchart TD
+    S["dfs(start, count)"] --> P{"count + (n - start) <= best?"}
+    P -- "Có" --> RET(["Cắt tỉa: quay về"])
+    P -- "Không" --> E{"start == n?"}
+    E -- "Có" --> UP(["best = count"])
+    E -- "Không" --> L["Với mỗi end: piece = s[start:end]"]
+    L --> U{"piece đã dùng?"}
+    U -- "Chưa" --> GO["thêm piece, dfs(end, count + 1), gỡ piece"]
+    U -- "Rồi" --> L
+    GO --> L
+```
+
+### Các bước giải
+
+1. Khởi tạo tập `used` rỗng và `best = 0`.
+2. Viết `dfs(start, count)`: nếu `count + (n - start) <= best` thì quay về.
+3. Nếu `start == n`, cập nhật `best = count`.
+4. Ngược lại, với mỗi `end` từ `start + 1` tới `n`: nếu `s[start:end]` chưa dùng thì thêm vào `used`, gọi `dfs(end, count + 1)`, rồi xóa khỏi `used`.
+5. Gọi `dfs(0, 0)` và trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2ⁿ · n) trường hợp xấu nhất (mọi cách cắt, mỗi đoạn tạo mất O(n)); cắt tỉa làm thực tế nhanh hơn nhiều.
+- **Bộ nhớ:** O(n) cho độ sâu đệ quy cộng các đoạn đang nằm trong `used`.
+
+### Sau bài này bạn nên biết
+
+- Giới hạn nhỏ (`n ≤ 15` đến `20`) là lời mời dùng quay lui hoặc bitmask.
+- Khuôn **"chọn, đệ quy, bỏ chọn"** với trạng thái dùng chung: quên bước bỏ chọn là lỗi kinh điển.
+- **Cắt tỉa bằng chặn trên**: ước lượng lạc quan nhất của nhánh mà không vượt được kết quả hiện có thì dừng. Đây là ý tưởng của branch and bound.
+- Bài tối đa hóa số đoạn **không** dùng quy hoạch động được dễ dàng, vì điều kiện "không trùng" phụ thuộc vào toàn bộ lịch sử các đoạn đã chọn, không chỉ vị trí hiện tại.
+
+### Bài nâng cao gợi ý
+
+- [131. Palindrome Partitioning](#p0131): chia chuỗi thành các đoạn đối xứng, cùng khung quay lui trên vị trí cắt.
+- [140. Word Break II](10-quy-hoach-dong.md#p0140): liệt kê mọi cách tách chuỗi thành các từ trong từ điển.
+- [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239): quay lui chọn tập chuỗi với điều kiện không trùng ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Hash Table, String)
+- [756. Pyramid Transition Matrix](#p0756) (Backtracking, Hash Table, String)
+- [1079. Letter Tile Possibilities](#p1079) (Backtracking, Hash Table, String)

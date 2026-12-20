@@ -148,6 +148,15 @@ flowchart TD
 | 1491 | [Average Salary Excluding the Minimum and Maximum Salary](#p1491) | Dễ | One pass tracking sum, minimum and maximum |
 | 1496 | [Path Crossing](#p1496) | Dễ | Simulate the walk with a hash set of visited points |
 | 1497 | [Check If Array Pairs Are Divisible by k](#p1497) | Trung bình | Count remainders and match r with k - r |
+| 1512 | [Number of Good Pairs](#p1512) | Dễ | Running count of earlier equal values |
+| 1518 | [Water Bottles](#p1518) | Dễ | Simulate exchanges, carrying leftover empties |
+| 1525 | [Number of Good Ways to Split a String](#p1525) | Trung bình | Sweep the split point, tracking distinct letters on each side |
+| 1528 | [Shuffle String](#p1528) | Dễ | Write each character directly into its target index |
+| 1556 | [Thousand Separator](#p1556) | Dễ | Cut the decimal string into groups of three from the right |
+| 1557 | [Minimum Number of Vertices to Reach All Nodes](#p1557) | Trung bình | Collect the vertices with in-degree zero |
+| 1560 | [Most Visited Sector in a Circular Track](#p1560) | Dễ | Only the first and last sectors matter: full laps cancel out |
+| 1592 | [Rearrange Spaces Between Words](#p1592) | Dễ | Count spaces, divide evenly |
+| 1598 | [Crawler Log Folder](#p1598) | Dễ | Depth counter as an implicit stack |
 
 ---
 
@@ -2505,9 +2514,9 @@ flowchart TD
 - [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, Hash Table, String)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Hash Table, String)
 - [1400. Construct K Palindrome Strings](04-xu-ly-chuoi.md#p1400) (Greedy, Hash Table, String)
+- [1520. Maximum Number of Non-Overlapping Substrings](04-xu-ly-chuoi.md#p1520) (Greedy, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](#p0012) (Hash Table, String)
-- [13. Roman to Integer](#p0013) (Hash Table, String)
 
 ---
 
@@ -5577,7 +5586,7 @@ flowchart TD
 - [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Hash Table, Math, Number Theory)
 - [1201. Ugly Number III](05-toan-va-bit.md#p1201) (Euclidean Algorithm, Greatest Common Divisor, Math, Number Theory)
 - [1447. Simplified Fractions](05-toan-va-bit.md#p1447) (Euclidean Algorithm, Greatest Common Divisor, Math, Number Theory)
-- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
+- [1512. Number of Good Pairs](#p1512) (Array, Counting, Hash Table, Math)
 
 ---
 
@@ -6128,7 +6137,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [277. Find the Celebrity](https://leetcode.com/problems/find-the-celebrity/): cùng khái niệm nhưng chỉ được hỏi "a có biết b không", phải loại ứng viên khéo léo để dùng O(n) câu hỏi.
-- [1557. Minimum Number of Vertices to Reach All Nodes](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/): đáp án là các đỉnh có bậc vào 0.
+- [1557. Minimum Number of Vertices to Reach All Nodes](#p1557): đáp án là các đỉnh có bậc vào 0.
 - [207. Course Schedule](14-do-thi-bfs-dfs.md#p0207): bậc vào là nền tảng của sắp xếp tô-pô (thuật toán Kahn).
 
 ### Bài liên quan (cùng tag)
@@ -6706,7 +6715,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1512. Number of Good Pairs](https://leetcode.com/problems/number-of-good-pairs/): cùng kỹ thuật đếm cặp bằng nhau, không cần chuẩn hóa.
+- [1512. Number of Good Pairs](#p1512): cùng kỹ thuật đếm cặp bằng nhau, không cần chuẩn hóa.
 - [49. Group Anagrams](#p0049): chuẩn hóa mỗi từ thành khóa để gom nhóm.
 - [1. Two Sum](#p0001): cũng là đếm/tra "đã gặp chưa" trong một lượt bằng bảng băm.
 
@@ -8223,10 +8232,10 @@ flowchart TD
 
 - [869. Reordered Power of 2](05-toan-va-bit.md#p0869) (Counting, Hash Table, Math)
 - [914. X of a Kind in a Deck of Cards](#p0914) (Counting, Hash Table, Math)
+- [1512. Number of Good Pairs](#p1512) (Counting, Hash Table, Math)
 - [12. Integer to Roman](#p0012) (Hash Table, Math)
 - [13. Roman to Integer](#p0013) (Hash Table, Math)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Hash Table, Math)
-- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math)
 
 ---
 
@@ -8453,7 +8462,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [997. Find the Town Judge](#p0997): tìm đỉnh có bậc vào n − 1 và bậc ra 0, đếm bậc thay vì dùng tập.
-- [1557. Minimum Number of Vertices to Reach All Nodes](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/): chọn mọi đỉnh có bậc vào 0, cùng tư duy "đọc đáp án từ bậc".
+- [1557. Minimum Number of Vertices to Reach All Nodes](#p1557): chọn mọi đỉnh có bậc vào 0, cùng tư duy "đọc đáp án từ bậc".
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332): dựng lại cả hành trình từ các vé, cần đường đi Euler.
 
 ### Bài liên quan (cùng tag)
@@ -8917,7 +8926,7 @@ flowchart TD
 
 - [1920. Build Array from Permutation](https://leetcode.com/problems/build-array-from-permutation/): lại là ánh xạ chỉ số, với phiên bản nâng cao làm tại chỗ bằng cách nén hai giá trị.
 - [2149. Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/): xen kẽ hai nhóm nhưng nhóm không nằm sẵn ở hai nửa, cần hai con trỏ ghi.
-- [1528. Shuffle String](https://leetcode.com/problems/shuffle-string/): ánh xạ ngược, mỗi phần tử biết vị trí đích của mình.
+- [1528. Shuffle String](#p1528): ánh xạ ngược, mỗi phần tử biết vị trí đích của mình.
 
 ### Bài liên quan (cùng tag)
 
@@ -9486,3 +9495,701 @@ flowchart TD
 - [594. Longest Harmonious Subsequence](#p0594) (Array, Counting, Hash Table)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Hash Table)
 - [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p1512"></a>1512. Number of Good Pairs
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Math, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-good-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/1512-number-of-good-pairs/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, đếm số cặp chỉ số `i < j` mà hai phần tử tại đó bằng nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** hai vòng lặp thử mọi cặp, O(n²). Với mảng nhỏ thì vẫn chạy, nhưng không mở rộng được.
+- **Đếm theo đầu phải của cặp:** mỗi cặp tốt có đúng một phần tử đứng sau (chỉ số `j`). Vậy khi đứng ở `j` với giá trị `x`, số cặp nhận `j` làm đầu phải chính là **số lần `x` đã xuất hiện trước đó**. Câu hỏi "đã gặp bao nhiêu lần?" lại là việc của **bảng băm đếm**.
+- **Góc nhìn tổ hợp:** một giá trị xuất hiện `c` lần tạo ra `C(c, 2) = c(c − 1)/2` cặp. Cách đếm tích lũy ở trên thực chất là cộng dần `0 + 1 + ... + (c − 1)`, đúng bằng công thức này. Hai góc nhìn cho cùng đáp án, nhưng cách tích lũy chỉ cần **một lượt duyệt**.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất (như trong [1. Two Sum](#p0001)).
+- Tổ hợp chập 2: số cách chọn 2 phần tử từ `c` phần tử là `c(c − 1)/2`.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 1, 1, 3]`:
+
+```mermaid
+flowchart LR
+    A["x = 1: đã gặp 0<br/>cộng 0, đếm[1] = 1"] --> B["x = 2: đã gặp 0<br/>cộng 0"]
+    B --> C["x = 3: đã gặp 0<br/>cộng 0"]
+    C --> D["x = 1: đã gặp 1<br/>tổng = 1, đếm[1] = 2"]
+    D --> E["x = 1: đã gặp 2<br/>tổng = 3, đếm[1] = 3"]
+    E --> F["x = 3: đã gặp 1<br/>tổng = 4"]
+    F --> R(["Đáp án 4"])
+```
+
+Kiểm tra bằng công thức: giá trị 1 xuất hiện 3 lần cho `3` cặp, giá trị 3 xuất hiện 2 lần cho `1` cặp, tổng `4`.
+
+### Các bước giải
+
+1. Tạo bảng băm `seen` (giá trị → số lần đã gặp) và `pairs = 0`.
+2. Với mỗi phần tử `x`: cộng `seen[x]` (mặc định 0) vào `pairs`, rồi tăng `seen[x]` thêm 1.
+3. Trả về `pairs`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử một lần tra và một lần cập nhật.
+- **Bộ nhớ:** O(k), `k` là số giá trị khác nhau.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đếm cặp theo đầu phải"**: cộng số phần tử phù hợp đã gặp trước đó. Mẫu này xuất hiện rất nhiều, chỉ khác điều kiện "phù hợp" (bằng nhau, tổng bằng k, hiệu chia hết...).
+- **Thứ tự cộng rồi mới tăng** đảm bảo không ghép phần tử với chính nó.
+- Khi đáp án có thể lớn (mảng dài, nhiều phần tử trùng), cần chú ý tràn số: `n = 10^5` phần tử giống nhau cho khoảng `5 · 10^9` cặp, vượt `int` 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [1. Two Sum](#p0001): cùng ý tưởng tra bảng băm, nhưng điều kiện là "tổng bằng target".
+- [1711. Count Good Meals](https://leetcode.com/problems/count-good-meals/): đếm cặp có tổng là lũy thừa của 2; với mỗi phần tử thử mọi lũy thừa và tra bảng băm.
+- [2364. Count Number of Bad Pairs](https://leetcode.com/problems/count-number-of-bad-pairs/): biến đổi điều kiện về dạng `nums[i] − i` bằng nhau, rồi đếm phần bù.
+
+### Bài liên quan (cùng tag)
+
+- [914. X of a Kind in a Deck of Cards](#p0914) (Array, Counting, Hash Table, Math)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
+- [229. Majority Element II](#p0229) (Array, Counting, Hash Table)
+- [268. Missing Number](#p0268) (Array, Hash Table, Math)
+- [347. Top K Frequent Elements](#p0347) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p1518"></a>1518. Water Bottles
+
+**Độ khó:** Dễ · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/water-bottles/) · [Lời giải 4 ngôn ngữ](../../easy/1518-water-bottles/)
+
+### Bài toán hỏi gì
+
+Bạn có một số chai nước đầy; cứ một số lượng cố định vỏ chai rỗng thì đổi được một chai đầy. Hỏi tổng cộng uống được bao nhiêu chai.
+
+### Cách nghĩ
+
+- **Mô phỏng trực tiếp:** uống hết, gom vỏ, đổi được bao nhiêu thì đổi, lại uống, lại gom vỏ... Câu hỏi duy nhất cần trả lời đúng là: **sau mỗi lần đổi, còn bao nhiêu vỏ?**
+- **Bẫy hay gặp:** quên các vỏ **dư** sau khi đổi. Nếu có 15 vỏ và cần 4 vỏ cho một chai, ta đổi được 3 chai và còn dư 3 vỏ. Sau khi uống 3 chai mới, số vỏ là `3 + 3 = 6`, không phải 3.
+- **Vì sao vòng lặp ngắn:** mỗi vòng số vỏ giảm xuống còn khoảng `1/numExchange` (cộng phần dư), nên chỉ có O(log n) vòng.
+- **Góc nhìn toán học (tuỳ chọn):** mỗi lần đổi, bạn đưa `numExchange` vỏ và nhận lại một chai, mà chai đó sau khi uống lại thành một vỏ. Vậy mỗi lần đổi thực chất "tốn" `numExchange − 1` vỏ. Vì phải còn ít nhất một vỏ ở cuối, số lần đổi là `(numBottles − 1) / (numExchange − 1)` (chia nguyên). Công thức đẹp, nhưng mô phỏng thì dễ đúng và dễ giải thích hơn.
+
+### Kiến thức cần có trước
+
+- Phép chia nguyên và phép lấy dư.
+- Vòng lặp `while` với điều kiện dừng rõ ràng.
+
+### Ý tưởng và sơ đồ
+
+Với `numBottles = 15`, `numExchange = 4`:
+
+```mermaid
+flowchart LR
+    S["Uống 15<br/>vỏ = 15"] --> A["Đổi 15 / 4 = 3 chai<br/>dư 3, uống 3<br/>vỏ = 3 + 3 = 6, đã uống 18"]
+    A --> B["Đổi 6 / 4 = 1 chai<br/>dư 2, uống 1<br/>vỏ = 2 + 1 = 3, đã uống 19"]
+    B --> C{"3 < 4"}
+    C --> R(["Đáp án 19"])
+```
+
+Vòng lặp tổng quát:
+
+```mermaid
+flowchart TD
+    I["drunk = empty = numBottles"] --> Q{"empty >= numExchange?"}
+    Q -- "Có" --> X["fresh = empty / numExchange<br/>drunk += fresh<br/>empty = empty % numExchange + fresh"]
+    X --> Q
+    Q -- "Không" --> R(["Trả về drunk"])
+```
+
+### Các bước giải
+
+1. Gán `drunk = empty = numBottles`.
+2. Khi `empty >= numExchange`: tính `fresh = empty / numExchange`, cộng vào `drunk`, cập nhật `empty = empty % numExchange + fresh`.
+3. Trả về `drunk`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) vòng (cơ số `numExchange`).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi mô phỏng quá trình "đổi", luôn theo dõi **phần dư** mang sang vòng sau.
+- Thử tìm **đại lượng bất biến** (mỗi lần đổi tốn `numExchange − 1` vỏ) để rút ra công thức đóng, nhưng kiểm tra lại bằng mô phỏng.
+- Trường hợp biên: `numBottles < numExchange` thì không đổi được lần nào.
+
+### Bài nâng cao gợi ý
+
+- [3100. Water Bottles II](https://leetcode.com/problems/water-bottles-ii/): tỉ lệ đổi tăng sau mỗi lần đổi, nên công thức đóng không còn dùng được, phải mô phỏng.
+- [1342. Number of Steps to Reduce a Number to Zero](05-toan-va-bit.md#p1342): một bài mô phỏng khác có số bước logarit.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation)
+- [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Simulation)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation)
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation)
+- [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation)
+
+---
+
+## <a id="p1525"></a>1525. Number of Good Ways to Split a String
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Dynamic Programming, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-good-ways-to-split-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/1525-number-of-good-ways-to-split-a-string/)
+
+### Bài toán hỏi gì
+
+Cắt xâu thành hai phần khác rỗng (trái và phải). Đếm số vị trí cắt mà hai phần có **số chữ cái khác nhau** bằng nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi trong n − 1 vị trí cắt, dựng tập chữ cái của hai bên: O(n) mỗi lần, tổng O(n²). Với n tới 10⁵ thì quá chậm.
+- **Quan sát:** khi dời vết cắt sang phải một ô, chỉ **một** ký tự chuyển từ bên phải sang bên trái. Hai đại lượng cần theo dõi thay đổi rất ít:
+  - Bên trái chỉ **thêm** chữ: số chữ khác nhau tăng 1 khi chữ đó lần đầu xuất hiện bên trái.
+  - Bên phải chỉ **bớt** chữ: số chữ khác nhau giảm 1 khi số lần còn lại của chữ đó về 0.
+- Vậy giữ một mảng đếm 26 ô cho bên phải (khởi tạo bằng cả xâu) và một mảng đánh dấu cho bên trái, cập nhật O(1) mỗi bước. Đây là kỹ thuật "quét vết cắt" thay cho việc tính lại từ đầu.
+- Cách tương đương: tính trước `leftDistinct[i]` và `rightDistinct[i]` bằng hai lượt tiền tố/hậu tố rồi so sánh. Cách quét một lượt gọn hơn.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất ký tự bằng mảng 26 ô.
+- Ý tưởng tiền tố/hậu tố: thông tin của nửa trái và nửa phải được cập nhật dần ([238. Product of Array Except Self](#p0238)).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "aacaba"`, bên phải ban đầu có `a:4, b:1, c:1` (3 chữ khác nhau):
+
+```mermaid
+flowchart TD
+    C1["Cắt sau 'a' (i=0)<br/>trái {a}=1, phải a:3,b,c = 3"] --> C2["Cắt sau 'a' (i=1)<br/>trái 1, phải a:2,b,c = 3"]
+    C2 --> C3["Cắt sau 'c' (i=2)<br/>trái {a,c}=2, phải a:2,b = 2 ✔"]
+    C3 --> C4["Cắt sau 'a' (i=3)<br/>trái 2, phải a:1,b = 2 ✔"]
+    C4 --> C5["Cắt sau 'b' (i=4)<br/>trái {a,b,c}=3, phải a = 1"]
+    C5 --> R(["Đáp án 2"])
+```
+
+Mỗi bước dời vết cắt chỉ làm đúng hai việc:
+
+```mermaid
+flowchart LR
+    M["Ký tự k sang trái"] --> L{"k mới ở trái?"}
+    L -- "Có" --> L1["leftDistinct += 1"]
+    L -- "Không" --> R0["giữ nguyên"]
+    M --> RR{"right[k] - 1 == 0?"}
+    RR -- "Có" --> R1["rightDistinct -= 1"]
+    RR -- "Không" --> R2["giữ nguyên"]
+```
+
+### Các bước giải
+
+1. Đếm mọi ký tự vào `right`, đặt `rightDistinct` = số ô khác 0.
+2. Với `i` từ 0 tới n − 2 (vết cắt nằm sau `s[i]`): nếu `s[i]` chưa có bên trái thì đánh dấu và tăng `leftDistinct`; giảm `right[s[i]]`, nếu về 0 thì giảm `rightDistinct`.
+3. Nếu `leftDistinct == rightDistinct` thì tăng biến đếm.
+4. Trả về biến đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt đếm và một lượt quét.
+- **Bộ nhớ:** O(1), hai mảng 26 ô.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"quét vết cắt"**: khi xét mọi cách chia đôi, hãy cập nhật hai nửa từng bước thay vì tính lại.
+- Số chữ khác nhau của bên trái không giảm, của bên phải không tăng; tính đơn điệu này còn cho phép tìm kiếm nhị phân vị trí cắt nếu cần.
+- Bẫy: vết cắt chỉ đi tới n − 2, vì cả hai phần phải khác rỗng.
+
+### Bài nâng cao gợi ý
+
+- [1422. Maximum Score After Splitting a String](04-xu-ly-chuoi.md#p1422): quét vết cắt với hai bộ đếm trái/phải, bài dễ cùng dạng.
+- [2780. Minimum Index of a Valid Split](https://leetcode.com/problems/minimum-index-of-a-valid-split/): quét vết cắt, theo dõi tần suất phần tử trội ở hai bên.
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003): theo dõi tập ký tự khác nhau trong cửa sổ trượt, tư duy tương tự.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Dynamic Programming, Hash Table, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Bit Manipulation, Dynamic Programming, Hash Table, String)
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Dynamic Programming, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Dynamic Programming, Hash Table, String)
+
+---
+
+## <a id="p1528"></a>1528. Shuffle String
+
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/shuffle-string/) · [Lời giải 4 ngôn ngữ](../../easy/1528-shuffle-string/)
+
+### Bài toán hỏi gì
+
+Mỗi ký tự của `s` đi kèm vị trí mà nó phải đứng trong xâu kết quả (`indices` là một hoán vị). Hãy dựng xâu sau khi sắp lại.
+
+### Cách nghĩ
+
+- **Hiểu đúng chiều của mảng:** `indices[k]` cho biết ký tự `s[k]` **đi tới đâu**, không phải ô thứ k **lấy từ đâu**. Nhầm chiều là lỗi phổ biến nhất của bài này: viết `out[k] = s[indices[k]]` sẽ ra hoán vị ngược.
+- Khi biết "đi tới đâu", cách tự nhiên là **rải (scatter)**: tạo bộ đệm rỗng rồi đặt `s[k]` vào ô `indices[k]`.
+- **Chi phí ẩn:** xâu là bất biến trong Python, JS, C#. Ghép xâu từng ký tự có thể tốn O(n²). Dùng mảng ký tự rồi nối một lần ở cuối.
+- Có cách làm tại chỗ bằng chu trình hoán vị (đổi chỗ cho tới khi mỗi phần tử về đúng vị trí), hữu ích khi cấm dùng thêm bộ nhớ, nhưng ở đây xâu bất biến nên bộ đệm O(n) là hợp lý.
+
+### Kiến thức cần có trước
+
+- Mảng, chỉ số, hoán vị.
+- Xâu bất biến và cách dựng xâu hiệu quả (mảng ký tự, `join`, `new string(char[])`).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "art"`, `indices = [1, 0, 2]`:
+
+```mermaid
+flowchart LR
+    A["s[0] = 'a'"] -- "tới ô 1" --> O1["out[1] = 'a'"]
+    R["s[1] = 'r'"] -- "tới ô 0" --> O0["out[0] = 'r'"]
+    T["s[2] = 't'"] -- "tới ô 2" --> O2["out[2] = 't'"]
+    O0 --> J(["Nối lại: 'rat'"])
+    O1 --> J
+    O2 --> J
+```
+
+Phân biệt hai cách đọc hoán vị:
+
+```mermaid
+flowchart TD
+    Q{"indices[k] nghĩa là gì?"} -- "s[k] đi tới đâu (đúng)" --> S["out[indices[k]] = s[k]"]
+    Q -- "ô k lấy từ đâu (sai ở bài này)" --> G["out[k] = s[indices[k]]"]
+```
+
+### Các bước giải
+
+1. Tạo bộ đệm `out` có `len(s)` ô.
+2. Với mỗi `k`: `out[indices[k]] = s[k]`.
+3. Nối `out` thành xâu và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho bộ đệm (chính là kết quả).
+
+### Sau bài này bạn nên biết
+
+- Phân biệt **scatter** (`out[p[k]] = a[k]`) và **gather** (`out[k] = a[p[k]]`); hai cách cho hai hoán vị nghịch đảo của nhau.
+- Dựng xâu bằng mảng ký tự rồi nối một lần thay vì cộng xâu liên tục.
+- Ý tưởng "đưa mỗi phần tử về đúng vị trí của nó" là nền tảng của sắp xếp theo chu trình (cyclic sort).
+
+### Bài nâng cao gợi ý
+
+- [1470. Shuffle the Array](#p1470): một bài dễ khác về sắp lại phần tử theo quy luật chỉ số.
+- [41. First Missing Positive](#p0041): đưa mỗi số về đúng ô của nó ngay tại chỗ, phiên bản khó của ý tưởng "về đúng vị trí".
+- [442. Find All Duplicates in an Array](#p0442): dùng chính mảng làm bảng đánh dấu theo chỉ số.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](#p0014) (Array, String)
+- [49. Group Anagrams](#p0049) (Array, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p1556"></a>1556. Thousand Separator
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/thousand-separator/) · [Lời giải 4 ngôn ngữ](../../easy/1556-thousand-separator/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên không âm, hãy viết nó ở dạng thập phân và chèn dấu chấm giữa các nhóm ba chữ số, tính nhóm **từ phải sang trái** (giống cách viết số tiền ở Việt Nam: `1.234.567`).
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt chuỗi từ trái sang phải và đặt dấu chấm "sau mỗi ba chữ số". Cách này sai ngay với `1234` (sẽ ra `123.4`), vì các nhóm được **neo ở bên phải**, không phải bên trái.
+- **Quan sát mấu chốt:** chỉ có **nhóm ngoài cùng bên trái** được phép ngắn hơn ba chữ số. Vậy hoặc ta cắt từ phải sang, hoặc ta tính trước độ dài nhóm đầu là `len % 3` (nếu bằng 0 thì là 3).
+- Cắt từ phải là cách tự nhiên nhất: lặp lại "lấy ba ký tự cuối, bỏ chúng đi" cho đến khi còn không quá ba ký tự; phần còn lại chính là nhóm đầu.
+- Đây là bài xử lý chuỗi thuần, nhưng nó dạy một thói quen quan trọng: **xác định điểm neo** của việc chia nhóm trước khi viết vòng lặp.
+
+### Kiến thức cần có trước
+
+- Chuyển số thành chuỗi và cắt chuỗi con (`slice`, `Substring`).
+- Nối danh sách chuỗi bằng một ký tự phân cách (`join`).
+
+### Ý tưởng và sơ đồ
+
+Với `n = 1234567`, chuỗi là `"1234567"`, cắt từ phải:
+
+```mermaid
+flowchart LR
+    S["'1234567'<br/>còn 7 ký tự"] --> A["cắt '567'<br/>còn '1234'"]
+    A --> B["cắt '234'<br/>còn '1'"]
+    B --> C["còn ≤ 3 ký tự:<br/>nhóm đầu '1'"]
+    C --> R(["Đảo thứ tự và nối:<br/>'1.234.567'"])
+```
+
+Vòng lặp chỉ có một câu hỏi:
+
+```mermaid
+flowchart TD
+    X["Chuỗi còn lại s"] --> Q{"len(s) > 3?"}
+    Q -- "Có" --> CUT["Lưu 3 ký tự cuối<br/>bỏ chúng khỏi s"] --> X
+    Q -- "Không" --> LAST["Lưu phần còn lại"] --> J(["Nối các nhóm<br/>từ trái sang bằng '.'"])
+```
+
+Trường hợp `n = 0` hay `n < 1000` tự động đúng: vòng lặp không chạy lần nào và kết quả là chính chuỗi số.
+
+### Các bước giải
+
+1. Đổi `n` thành chuỗi `s`.
+2. Trong khi `s` còn hơn ba ký tự: lấy ba ký tự cuối làm một nhóm, bỏ chúng khỏi `s`.
+3. Phần còn lại (1 đến 3 ký tự) là nhóm đầu.
+4. Đảo danh sách nhóm về thứ tự từ trái sang phải và nối bằng `"."`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d), với d là số chữ số; mỗi chữ số được chép một lần.
+- **Bộ nhớ:** O(d) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi chia nhóm cố định, hãy hỏi **nhóm được neo ở đầu nào**; neo bên phải thì duyệt từ phải hoặc tính `len % 3` cho nhóm đầu.
+- Đừng quên các trường hợp biên: số có đúng 3 chữ số (không có dấu chấm), số `0`, số có độ dài chia hết cho 3 (`100.000`).
+- Thư viện thường có sẵn định dạng số (ví dụ `f"{n:,}"` trong Python rồi thay `,` bằng `.`), nhưng tự viết giúp hiểu rõ logic.
+
+### Bài nâng cao gợi ý
+
+- [273. Integer to English Words](04-xu-ly-chuoi.md#p0273): cũng tách số thành các nhóm ba chữ số từ phải, rồi đọc thành chữ.
+- [12. Integer to Roman](#p0012): đổi số sang chữ số La Mã, một bài "chia số thành các phần" khác.
+- [1694. Reformat Phone Number](https://leetcode.com/problems/reformat-phone-number/): chia chuỗi chữ số thành nhóm, nhưng có luật đặc biệt cho nhóm cuối.
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415): xử lý số dưới dạng chuỗi từ phải sang trái, giống cách ta cắt nhóm ở đây.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
+- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+- [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](#p0012) (String)
+
+---
+
+## <a id="p1557"></a>1557. Minimum Number of Vertices to Reach All Nodes
+
+**Độ khó:** Trung bình · **Tag:** Graph Theory, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/1557-minimum-number-of-vertices-to-reach-all-nodes/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị có hướng không chu trình (DAG) với `n` đỉnh, hãy chọn tập đỉnh xuất phát **nhỏ nhất** sao cho từ chúng đi theo cạnh có thể tới được mọi đỉnh. Tập này là duy nhất, trả về theo thứ tự nào cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng tập con, hoặc chạy DFS từ mỗi đỉnh để xem nó phủ được những gì rồi chọn tham lam. Tốn kém và khó chứng minh đúng.
+- **Đặt câu hỏi ngược:** thay vì hỏi "đỉnh nào phủ được nhiều nhất", hãy hỏi "**đỉnh nào bắt buộc phải chọn**?". Một đỉnh không có cạnh nào đi vào (bậc vào bằng 0) thì không ai tới được nó, nên **bắt buộc** phải xuất phát từ chính nó.
+- **Và chừng đó là đủ:** lấy một đỉnh `v` bất kỳ có bậc vào dương. Đi ngược theo một cạnh vào của `v`, rồi lại đi ngược tiếp... Vì đồ thị **không có chu trình**, đường đi ngược này không thể kéo dài mãi, nó phải dừng ở một đỉnh có bậc vào 0. Đỉnh đó tới được `v`.
+- Vậy đáp án chính xác là **tập các đỉnh có bậc vào bằng 0**: vừa cần, vừa đủ. Không cần duyệt đồ thị gì cả, chỉ cần đếm.
+
+### Kiến thức cần có trước
+
+- Đồ thị có hướng, khái niệm **bậc vào** (in-degree) và **bậc ra**.
+- DAG: đồ thị có hướng không chu trình; mọi DAG đều có ít nhất một đỉnh bậc vào 0 (nền tảng của sắp xếp tô pô).
+
+### Ý tưởng và sơ đồ
+
+Với `n = 6`, các cạnh `0→1, 0→2, 2→5, 3→4, 4→2`:
+
+```mermaid
+flowchart LR
+    N0["0<br/>bậc vào 0"] --> N1["1"]
+    N0 --> N2["2"]
+    N2 --> N5["5"]
+    N3["3<br/>bậc vào 0"] --> N4["4"]
+    N4 --> N2
+```
+
+Chỉ có `0` và `3` không bị cạnh nào trỏ vào, nên đáp án là `[0, 3]`. Từ hai đỉnh này mọi đỉnh khác đều tới được.
+
+Lập luận "đi ngược" cho một đỉnh bất kỳ, ví dụ đỉnh `5`:
+
+```mermaid
+flowchart RL
+    V5["5: có cạnh vào"] -- "đi ngược" --> V2["2: có cạnh vào"]
+    V2 -- "đi ngược" --> V4["4: có cạnh vào"]
+    V4 -- "đi ngược" --> V3(["3: bậc vào 0<br/>dừng, 3 tới được 5"])
+```
+
+Không có chu trình nên mỗi bước đi ngược gặp một đỉnh mới, và sau tối đa `n` bước phải dừng.
+
+### Các bước giải
+
+1. Tạo mảng đánh dấu `hasIncoming` cỡ `n`, ban đầu toàn `false`.
+2. Với mỗi cạnh `u → v`, đặt `hasIncoming[v] = true`.
+3. Trả về mọi đỉnh `v` có `hasIncoming[v] == false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + e), một lượt qua các cạnh và một lượt qua các đỉnh.
+- **Bộ nhớ:** O(n) cho mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Với bài "chọn ít nhất", hãy tìm những phần tử **bắt buộc** trước; đôi khi chúng đã đủ.
+- Trong DAG, **bậc vào 0** là "nguồn": mọi đỉnh đều tới được từ ít nhất một nguồn. Đây cũng là điểm khởi đầu của thuật toán Kahn (sắp xếp tô pô).
+- Lập luận dựa trên **không có chu trình** rất mạnh: một chuỗi đi ngược (hay đi xuôi) luôn phải dừng.
+- Nếu đồ thị **có** chu trình, kết quả này không còn đúng (cả một chu trình có thể không có đỉnh nguồn nào); khi đó cần gom thành phần liên thông mạnh.
+
+### Bài nâng cao gợi ý
+
+- [207. Course Schedule](14-do-thi-bfs-dfs.md#p0207): sắp xếp tô pô bắt đầu từ các đỉnh bậc vào 0 để phát hiện chu trình.
+- [210. Course Schedule II](14-do-thi-bfs-dfs.md#p0210): in ra một thứ tự tô pô bằng thuật toán Kahn.
+- [997. Find the Town Judge](#p0997): một bài khác chỉ cần đếm bậc vào và bậc ra.
+- [1361. Validate Binary Tree Nodes](14-do-thi-bfs-dfs.md#p1361): dùng bậc vào để tìm gốc duy nhất của cây.
+
+### Bài liên quan (cùng tag)
+
+- [207. Course Schedule](14-do-thi-bfs-dfs.md#p0207) (Directed Acyclic Graph, Graph Theory)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Directed Acyclic Graph, Graph Theory)
+- [797. All Paths From Source to Target](14-do-thi-bfs-dfs.md#p0797) (Directed Acyclic Graph, Graph Theory)
+- [851. Loud and Rich](14-do-thi-bfs-dfs.md#p0851) (Directed Acyclic Graph, Graph Theory)
+- [1203. Sort Items by Groups Respecting Dependencies](14-do-thi-bfs-dfs.md#p1203) (Directed Acyclic Graph, Graph Theory)
+- [1494. Parallel Courses II](10-quy-hoach-dong.md#p1494) (Directed Acyclic Graph, Graph Theory)
+
+---
+
+## <a id="p1560"></a>1560. Most Visited Sector in a Circular Track
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/most-visited-sector-in-a-circular-track/) · [Lời giải 4 ngôn ngữ](../../easy/1560-most-visited-sector-in-a-circular-track/)
+
+### Bài toán hỏi gì
+
+Một đường chạy vòng tròn có `n` khu vực đánh số `1..n`. Người chạy luôn đi theo chiều số tăng (hết `n` thì quay về `1`) và lần lượt đi qua một dãy khu vực cho trước. Hãy liệt kê, theo thứ tự tăng dần, các khu vực được ghé qua **nhiều lần nhất**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng bước, đếm số lần ghé mỗi khu vực rồi lấy max. Đúng, nhưng tốn thời gian tỉ lệ với tổng quãng đường (có thể là nhiều vòng).
+- **Quan sát 1:** các điểm mốc ở giữa không quan trọng. Người chạy chỉ đơn giản **đi liên tục từ điểm đầu tới điểm cuối**, có thể vòng qua nhiều lần.
+- **Quan sát 2:** mỗi **vòng trọn vẹn** cộng đúng một lượt ghé cho **mọi** khu vực, nên không làm thay đổi ai dẫn đầu. Bỏ hết các vòng trọn, chỉ còn đoạn đi từ `start` tới `finish` (tính cả hai đầu), và đó chính là các khu vực được ghé nhiều nhất.
+- Còn lại chỉ là xử lý vòng tròn: nếu `start ≤ finish` thì là đoạn `start..finish`; ngược lại đoạn bị "gập" qua điểm `n → 1`, thành `1..finish` cộng `start..n`.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng, đoạn liên tiếp trên vòng tròn (chỉ số quay vòng).
+- Tư duy "loại bỏ phần đóng góp đều cho tất cả", thường gặp trong bài mô phỏng.
+
+### Ý tưởng và sơ đồ
+
+Với `n = 4`, dãy `[1, 3, 1, 2]`: người chạy đi `1 → 2 → 3 → 4 → 1 → 2`.
+
+```mermaid
+flowchart LR
+    S1["1"] --> S2["2"] --> S3["3"] --> S4["4"] --> T1["1"] --> T2(["2<br/>điểm cuối"])
+```
+
+Đếm: khu vực 1 và 2 được ghé 2 lần, 3 và 4 chỉ 1 lần. Đúng bằng đoạn từ `start = 1` tới `finish = 2`: `[1, 2]`.
+
+Quyết định chỉ dựa vào hai số:
+
+```mermaid
+flowchart TD
+    A["start = rounds[0]<br/>finish = rounds[cuối]"] --> Q{"start <= finish?"}
+    Q -- "Có" --> R1(["start, ..., finish"])
+    Q -- "Không, đoạn vòng qua n" --> R2(["1, ..., finish<br/>rồi start, ..., n"])
+```
+
+Trường hợp thứ hai tự nhiên đã tăng dần vì `finish < start`.
+
+### Các bước giải
+
+1. Lấy `start = rounds[0]`, `finish = rounds[m]` (phần tử cuối).
+2. Nếu `start ≤ finish`: trả về các số từ `start` tới `finish`.
+3. Ngược lại: trả về các số từ `1` tới `finish`, nối với các số từ `start` tới `n`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để tạo kết quả; không cần mô phỏng.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Trước khi mô phỏng, hãy hỏi phần nào của quá trình **đóng góp đều** cho mọi phần tử; phần đó có thể bỏ đi.
+- Đoạn trên vòng tròn khi `start > finish` tách thành **hai đoạn thẳng**; đây là mẹo chung cho mọi bài chỉ số quay vòng.
+- Nếu đề hỏi số lần ghé chính xác của từng khu vực (không chỉ ai nhiều nhất), dùng **mảng hiệu** để cộng theo đoạn trong O(1) mỗi đoạn.
+
+### Bài nâng cao gợi ý
+
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): cộng theo đoạn bằng mảng hiệu, khi cần số đếm chính xác.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): một bài mảng hiệu kinh điển khác.
+- [1823. Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/): mô phỏng trên vòng tròn, có lời giải toán học gọn hơn mô phỏng.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](12-ma-tran-khoang-mo-phong.md#p0289) (Array, Simulation)
+- [495. Teemo Attacking](12-ma-tran-khoang-mo-phong.md#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](12-ma-tran-khoang-mo-phong.md#p0498) (Array, Simulation)
+
+---
+
+## <a id="p1592"></a>1592. Rearrange Spaces Between Words
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-spaces-between-words/) · [Lời giải 4 ngôn ngữ](../../easy/1592-rearrange-spaces-between-words/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi gồm các từ và dấu cách. Giữ nguyên thứ tự các từ và tổng số dấu cách, nhưng xếp lại sao cho mọi khoảng giữa hai từ liền nhau có số dấu cách bằng nhau và lớn nhất có thể; dấu cách thừa dồn hết về cuối chuỗi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** cố gắng "dời" từng dấu cách trong chuỗi gốc. Rối và dễ sai.
+- **Đặt câu hỏi đúng:** kết quả phụ thuộc vào những gì? Chỉ vào **danh sách từ** và **tổng số dấu cách**. Vị trí ban đầu của dấu cách không quan trọng.
+- Với `w` từ thì có `w - 1` khoảng trống. Chia đều `spaces` dấu cách cho `w - 1` khoảng: mỗi khoảng được `spaces // (w - 1)`, phần dư `spaces % (w - 1)` đặt ở cuối. Đây đúng là phép chia lấy nguyên và lấy dư.
+- **Trường hợp đặc biệt:** chỉ có một từ thì không có khoảng nào, chia cho `w - 1 = 0` sẽ lỗi. Khi đó mọi dấu cách đi về cuối.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi thành các từ, bỏ qua phần rỗng khi có nhiều dấu cách liền nhau.
+- Phép chia nguyên và phép lấy dư.
+- Nối danh sách chuỗi bằng một chuỗi phân cách (`join`).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: chuỗi có 4 từ và 9 dấu cách. Có 3 khoảng, mỗi khoảng 9 // 3 = 3 dấu cách, dư 0.
+
+```mermaid
+flowchart LR
+    A["Chuỗi gốc"] --> B["Đếm dấu cách: 9"]
+    A --> C["Tách từ: 4 từ"]
+    B --> D["gap = 9 // 3 = 3<br/>extra = 9 % 3 = 0"]
+    C --> D
+    D --> E(["Nối từ bằng 3 dấu cách<br/>thêm 0 dấu cách ở cuối"])
+```
+
+Quyết định duy nhất cần cẩn thận là trường hợp một từ:
+
+```mermaid
+flowchart TD
+    S["w = số từ"] --> Q{"w == 1?"}
+    Q -- "Có" --> ONE(["Từ đó + mọi dấu cách"])
+    Q -- "Không" --> DIV["gap, extra = divmod(spaces, w - 1)"]
+    DIV --> OUT(["join với gap dấu cách + extra dấu cách"])
+```
+
+### Các bước giải
+
+1. Đếm số dấu cách trong chuỗi.
+2. Tách chuỗi thành các từ không rỗng.
+3. Nếu chỉ có một từ, trả về từ đó nối với toàn bộ dấu cách.
+4. Ngược lại tính `gap` và `extra` bằng chia nguyên và lấy dư cho `w - 1`.
+5. Nối các từ bằng `gap` dấu cách rồi thêm `extra` dấu cách ở cuối.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bước đếm, tách, nối đều tuyến tính.
+- **Bộ nhớ:** O(n) cho danh sách từ và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Trước khi mô phỏng, hãy hỏi **"kết quả thực sự phụ thuộc vào đại lượng nào?"**; thường chỉ cần vài con số tổng hợp.
+- Chia đều một tổng vào `k` ngăn: mỗi ngăn `total // k`, phần dư `total % k` đi đâu thì tùy đề.
+- Luôn kiểm tra mẫu số bằng 0 (ở đây là trường hợp một từ).
+- Ở JavaScript, `split(" ")` sinh ra chuỗi rỗng khi có dấu cách liền nhau; cần lọc bỏ. Python `split()` không đối số tự làm việc này.
+
+### Bài nâng cao gợi ý
+
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068): căn đều văn bản theo độ rộng dòng, cùng ý chia đều dấu cách nhưng phần dư dồn về bên trái và phải xử lý nhiều dòng.
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): tách và đảo thứ tự từ, luyện kỹ năng xử lý dấu cách thừa.
+- [58. Length of Last Word](04-xu-ly-chuoi.md#p0058): bài khởi động về tách từ và dấu cách cuối chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
+- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+- [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](#p0012) (String)
+
+---
+
+## <a id="p1598"></a>1598. Crawler Log Folder
+
+**Độ khó:** Dễ · **Tag:** Array, String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/crawler-log-folder/) · [Lời giải 4 ngôn ngữ](../../easy/1598-crawler-log-folder/)
+
+### Bài toán hỏi gì
+
+Một chương trình ghi lại chuỗi thao tác thư mục, bắt đầu từ thư mục gốc: đi vào một thư mục con, đi lên thư mục cha (nếu đã ở gốc thì đứng yên), hoặc đứng yên tại chỗ. Sau khi thực hiện hết, cần bao nhiêu thao tác "đi lên" để trở về thư mục gốc?
+
+### Cách nghĩ
+
+- **Mô hình tự nhiên:** đường dẫn hiện tại là một **ngăn xếp** tên thư mục. Vào thư mục con thì đẩy tên vào, đi lên thì lấy ra, đứng yên thì không làm gì. Đáp án là kích thước ngăn xếp.
+- **Câu hỏi tối giản:** ta có cần biết **tên** các thư mục không? Không. Đề chỉ hỏi độ sâu. Khi chỉ dùng kích thước của ngăn xếp, có thể thay cả ngăn xếp bằng **một biến đếm**.
+- **Chi tiết cần cẩn thận:** đi lên khi đã ở gốc thì phải đứng yên, nên độ sâu không bao giờ âm: `depth = max(0, depth - 1)`.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi.
+- Ngăn xếp và ý nghĩa của nó với đường dẫn thư mục ([71. Simplify Path](07-ngan-xep.md#p0071)).
+
+### Ý tưởng và sơ đồ
+
+Mỗi thao tác tác động lên `depth` như sau:
+
+```mermaid
+flowchart TD
+    S["Đọc thao tác op"] --> Q1{"op == '../'?"}
+    Q1 -- "Có" --> UP["depth = max(0, depth - 1)"]
+    Q1 -- "Không" --> Q2{"op == './'?"}
+    Q2 -- "Có" --> STAY["Giữ nguyên depth"]
+    Q2 -- "Không" --> DOWN["depth += 1"]
+```
+
+Dò với dãy `d1/`, `d2/`, `../`, `d21/`, `./`:
+
+```mermaid
+flowchart LR
+    A["Gốc<br/>depth 0"] -- "d1/" --> B["depth 1"]
+    B -- "d2/" --> C["depth 2"]
+    C -- "../" --> D["depth 1"]
+    D -- "d21/" --> E["depth 2"]
+    E -- "./" --> F(["depth 2: cần 2 lần đi lên"])
+```
+
+### Các bước giải
+
+1. Đặt `depth = 0`.
+2. Duyệt từng thao tác: `"../"` thì `depth = max(0, depth - 1)`; `"./"` thì bỏ qua; còn lại thì `depth += 1`.
+3. Trả về `depth`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) với n là số thao tác.
+- **Bộ nhớ:** O(1), chỉ một biến đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ cần **kích thước** của ngăn xếp, một biến đếm là đủ (giống kiểm tra ngoặc chỉ có một loại).
+- Luôn xử lý **biên dưới**: thao tác "pop" trên ngăn xếp rỗng cần được định nghĩa rõ (ở đây là đứng yên).
+- Thứ tự kiểm tra các trường hợp đặc biệt trước trường hợp chung giúp code gọn và ít lỗi.
+
+### Bài nâng cao gợi ý
+
+- [71. Simplify Path](07-ngan-xep.md#p0071): rút gọn đường dẫn Unix, cần ngăn xếp thật vì phải giữ tên thư mục.
+- [20. Valid Parentheses](07-ngan-xep.md#p0020): ngăn xếp kiểm tra ngoặc, khi có nhiều loại ngoặc thì biến đếm không còn đủ.
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844): mô phỏng phím xóa, lại một bài "đẩy và lấy" có thể tối ưu bộ nhớ.
+- [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): ngăn xếp khử cặp ký tự liền kề.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](#p0014) (Array, String)
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack, String)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [49. Group Anagrams](#p0049) (Array, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)

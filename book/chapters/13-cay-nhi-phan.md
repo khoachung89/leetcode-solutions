@@ -152,6 +152,7 @@ flowchart TD
 | 1382 | [Balance a Binary Search Tree](#p1382) | Trung bình | In-order to a sorted list, then rebuild from the middle out |
 | 1448 | [Count Good Nodes in Binary Tree](#p1448) | Trung bình | DFS passing down the path maximum |
 | 1457 | [Pseudo-Palindromic Paths in a Binary Tree](#p1457) | Trung bình | DFS carrying a parity bitmask |
+| 1530 | [Number of Good Leaf Nodes Pairs](#p1530) | Trung bình | Post-order DFS returning leaf counts per depth |
 
 ---
 
@@ -325,10 +326,10 @@ flowchart LR
 
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Dynamic Programming, Tree)
 - [1373. Maximum Sum BST in Binary Tree](#p1373) (Binary Search Tree, Binary Tree, Dynamic Programming, Tree)
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Binary Search Tree, Binary Tree, Dynamic Programming, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Binary Search Tree, Binary Tree, Tree)
-- [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -1018,7 +1019,7 @@ Kết quả: cây `3` với con trái `9`, con phải `20`; `20` có con trái `
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
 - [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Hash Table, Tree)
-- [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Binary Tree, Divide and Conquer, Tree)
 
 ---
 
@@ -1106,7 +1107,7 @@ flowchart LR
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
 - [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Hash Table, Tree)
-- [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Binary Tree, Divide and Conquer, Tree)
 
 ---
 
@@ -1263,12 +1264,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Divide and Conquer, Tree)
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
 - [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
 - [889. Construct Binary Tree from Preorder and Postorder Traversal](#p0889) (Array, Binary Tree, Divide and Conquer, Tree)
-- [1008. Construct Binary Search Tree from Preorder Traversal](#p1008) (Array, Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -1360,10 +1361,10 @@ Kết quả `[0, -10, 5, null, -3, null, 9]`, giống hệt cây mà [108. Conve
 
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
 - [1382. Balance a Binary Search Tree](#p1382) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
 - [95. Unique Binary Search Trees II](#p0095) (Binary Search Tree, Binary Tree, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Tree)
-- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -6233,7 +6234,7 @@ flowchart LR
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
 - [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Hash Table, Tree)
-- [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Binary Tree, Divide and Conquer, Tree)
 
 ---
 
@@ -6313,12 +6314,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Binary Tree, Dynamic Programming, Memoization, Tree)
 - [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Dynamic Programming, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Dynamic Programming, Tree)
 - [124. Binary Tree Maximum Path Sum](#p0124) (Binary Tree, Dynamic Programming, Tree)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Memoization, Recursion)
 - [337. House Robber III](#p0337) (Binary Tree, Dynamic Programming, Tree)
-- [509. Fibonacci Number](05-toan-va-bit.md#p0509) (Dynamic Programming, Memoization, Recursion)
 
 ---
 
@@ -7486,8 +7487,8 @@ flowchart TD
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Search Tree, Binary Tree, Tree)
 - [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173) (Binary Search Tree, Binary Tree, Stack, Tree)
 - [897. Increasing Order Search Tree](#p0897) (Binary Search Tree, Binary Tree, Stack, Tree)
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Binary Search Tree, Binary Tree, Tree)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
-- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -9388,3 +9389,95 @@ flowchart TD
 - [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p1530"></a>1530. Number of Good Leaf Nodes Pairs
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-good-leaf-nodes-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/1530-number-of-good-leaf-nodes-pairs/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân và số `distance`. Đếm số cặp lá khác nhau mà đường đi ngắn nhất giữa chúng (tính theo số cạnh) không vượt quá `distance`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi cặp lá, với mỗi cặp tìm tổ tiên chung thấp nhất rồi tính khoảng cách. Có thể tới O(L²) cặp, mỗi cặp lại tốn thêm thời gian tìm tổ tiên chung, quá chậm khi cây có hàng nghìn lá.
+- **Quan sát then chốt:** đường đi giữa hai lá luôn "rẽ" đúng một lần, tại **tổ tiên chung thấp nhất** của chúng. Vậy mỗi cặp lá có thể được đếm đúng một lần tại nút rẽ đó: một lá nằm ở cây con trái, lá kia ở cây con phải.
+- **Tại nút rẽ cần biết gì?** Không cần danh tính lá, chỉ cần biết **mỗi độ sâu có bao nhiêu lá**. Một lá sâu `i` bên trái và một lá sâu `j` bên phải (tính từ con của nút) cách nhau `i + j + 2` cạnh.
+- **Cắt tỉa tự nhiên:** lá sâu hơn `distance` không bao giờ tạo được cặp tốt, nên mỗi nút chỉ cần trả về một mảng đếm nhỏ độ dài `distance + 1` (đề cho `distance ≤ 10`).
+- Đây là mẫu **DP trên cây duyệt hậu thứ tự**: con tính xong "bản tóm tắt" rồi giao cho cha; cha ghép hai bản tóm tắt để đếm, rồi dịch xuống một tầng để giao tiếp lên trên.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo hậu thứ tự (con trước, cha sau) bằng đệ quy.
+- Ý tưởng "đếm tại tổ tiên chung thấp nhất", như khi tính đường kính cây ở [543. Diameter of Binary Tree](#p0543).
+- Kỹ thuật ghép hai bảng đếm: số cặp = tổng tích `left[i] * right[j]` trên các ô hợp lệ.
+
+### Ý tưởng và sơ đồ
+
+Với cây `[1, 2, 3, 4, 5, 6, 7]` và `distance = 3`: các lá là 4, 5, 6, 7. Mảng `cnt[d]` của mỗi nút đếm số lá cách nó `d` cạnh.
+
+```mermaid
+flowchart TD
+    N1["Nút 1<br/>trái: cnt = [0, 2]<br/>phải: cnt = [0, 2]<br/>cặp qua nút 1 cần 1 + 1 + 2 = 4 > 3, không đếm"]
+    N2["Nút 2<br/>lá 4 và lá 5: 0 + 0 + 2 = 2 ≤ 3<br/>đếm 1 cặp, trả về [0, 2, 0, 0]"]
+    N3["Nút 3<br/>lá 6 và lá 7: đếm 1 cặp<br/>trả về [0, 2, 0, 0]"]
+    L4["Lá 4: [1, 0, 0, 0]"]
+    L5["Lá 5: [1, 0, 0, 0]"]
+    L6["Lá 6: [1, 0, 0, 0]"]
+    L7["Lá 7: [1, 0, 0, 0]"]
+    N1 --> N2
+    N1 --> N3
+    N2 --> L4
+    N2 --> L5
+    N3 --> L6
+    N3 --> L7
+```
+
+Kết quả là 2. Nếu `distance = 4` thì tại nút 1 còn đếm thêm 2 × 2 = 4 cặp, tổng 6.
+
+Công việc tại một nút trong:
+
+```mermaid
+flowchart LR
+    A["Nhận left, right<br/>từ hai con"] --> B["Với mọi i, j mà<br/>i + j + 2 ≤ distance:<br/>pairs += left[i] * right[j]"]
+    B --> C["cnt[d + 1] = left[d] + right[d]<br/>bỏ phần vượt distance"]
+    C --> D(["Trả cnt cho cha"])
+```
+
+### Các bước giải
+
+1. Viết `dfs(node)` trả về mảng `cnt` độ dài `distance + 1`.
+2. Nút rỗng trả về toàn 0; lá trả về `cnt[0] = 1`.
+3. Nút trong: gọi đệ quy hai con, cộng vào biến tổng mọi `left[i] * right[j]` với `i + j + 2 ≤ distance`.
+4. Dịch hai mảng xuống một tầng, cộng lại thành `cnt` và trả về.
+5. Gọi `dfs(root)`, đáp án là biến tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · distance²), với `distance ≤ 10` gần như tuyến tính theo số nút.
+- **Bộ nhớ:** O(h · distance) cho ngăn xếp đệ quy và các mảng đếm, `h` là chiều cao cây.
+
+### Sau bài này bạn nên biết
+
+- Bài đếm cặp đỉnh theo khoảng cách trên cây thường giải bằng cách **đếm tại tổ tiên chung thấp nhất**, mỗi cặp được đếm đúng một lần.
+- Hàm đệ quy có thể trả về một **bản tóm tắt nhỏ** (mảng đếm theo độ sâu) thay vì một con số; ràng buộc nhỏ của đề (ở đây `distance ≤ 10`) là gợi ý cho kích thước bản tóm tắt.
+- Cẩn thận lệch một: lá sâu `i` tính từ **con** của nút cách nút `i + 1` cạnh, nên điều kiện là `i + j + 2 ≤ distance`.
+- Không ghép hai lá cùng phía tại một nút: cặp đó đã được đếm ở nút thấp hơn.
+
+### Bài nâng cao gợi ý
+
+- [543. Diameter of Binary Tree](#p0543): cũng xét đường đi rẽ tại một nút, nhưng chỉ cần độ sâu lớn nhất.
+- [863. All Nodes Distance K in Binary Tree](#p0863): tìm mọi nút cách một nút cho trước đúng `k` cạnh.
+- [124. Binary Tree Maximum Path Sum](#p0124): DP trên cây hậu thứ tự, ghép kết quả hai nhánh tại nút rẽ.
+- [1617. Count Subtrees With Max Distance Between Cities](https://leetcode.com/problems/count-subtrees-with-max-distance-between-cities/): đếm theo khoảng cách trên cây, khó hơn nhiều.
+
+### Bài liên quan (cùng tag)
+
+- [124. Binary Tree Maximum Path Sum](#p0124) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [337. House Robber III](#p0337) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [543. Diameter of Binary Tree](#p0543) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [563. Binary Tree Tilt](#p0563) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [687. Longest Univalue Path](#p0687) (Binary Tree, DP on Trees, Depth-First Search, Tree)

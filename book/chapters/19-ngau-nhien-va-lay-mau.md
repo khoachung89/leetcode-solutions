@@ -443,11 +443,11 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm nằm trong hình tròn, v
 ### Bài liên quan (cùng tag)
 
 - [470. Implement Rand10() Using Rand7()](#p0470) (Math, Randomized, Rejection Sampling)
+- [1515. Best Position for a Service Centre](05-toan-va-bit.md#p1515) (Geometry, Math, Randomized)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Geometry, Math)
 - [223. Rectangle Area](05-toan-va-bit.md#p0223) (Geometry, Math)
 - [335. Self Crossing](05-toan-va-bit.md#p0335) (Geometry, Math)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Math, Randomized)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Math, Randomized)
 
 ---
 

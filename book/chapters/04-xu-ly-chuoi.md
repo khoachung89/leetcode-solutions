@@ -125,6 +125,12 @@ flowchart TD
 | 1451 | [Rearrange Words in a Sentence](#p1451) | Trung bình | Stable sort of words by length |
 | 1455 | [Check If a Word Occurs As a Prefix of Any Word in a Sentence](#p1455) | Dễ | Split into words and test prefixes |
 | 1461 | [Check If a String Contains All Binary Codes of Size K](#p1461) | Trung bình | Rolling bitmask over fixed windows |
+| 1507 | [Reformat Date](#p1507) | Dễ | Split into parts and map the month name to its number |
+| 1520 | [Maximum Number of Non-Overlapping Substrings](#p1520) | Khó | Closed intervals per letter, then greedy by earliest end |
+| 1531 | [String Compression II](#p1531) | Khó | DP over (position, deletions left), choosing which run the current character starts |
+| 1541 | [Minimum Insertions to Balance a Parentheses String](#p1541) | Trung bình | Greedy scan counting open brackets, reading ')' in pairs |
+| 1544 | [Make The String Great](#p1544) | Dễ | Stack that cancels a letter against its opposite case |
+| 1576 | [Replace All ?'s to Avoid Consecutive Repeating Characters](#p1576) | Dễ | Greedy left to right, picking one of 'a', 'b', 'c' unlike both neighbours |
 
 ---
 
@@ -530,7 +536,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [443. String Compression](02-hai-con-tro.md#p0443): run-length encoding tại chỗ trên mảng ký tự, chỉ dùng O(1) bộ nhớ thêm.
-- [1531. String Compression II](https://leetcode.com/problems/string-compression-ii/): được xóa tối đa k ký tự để chuỗi nén ngắn nhất; cần quy hoạch động.
+- [1531. String Compression II](#p1531): được xóa tối đa k ký tự để chuỗi nén ngắn nhất; cần quy hoạch động.
 - [6. Zigzag Conversion](#p0006): một bài mô phỏng trên chuỗi khác, cũng xây kết quả bằng builder.
 
 ### Bài liên quan (cùng tag)
@@ -951,7 +957,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1592. Rearrange Spaces Between Words](https://leetcode.com/problems/rearrange-spaces-between-words/): phiên bản một dòng của bước chia dấu cách, dư dồn về cuối.
+- [1592. Rearrange Spaces Between Words](01-mang-va-bang-bam.md#p1592): phiên bản một dòng của bước chia dấu cách, dư dồn về cuối.
 - [6. Zigzag Conversion](#p0006): một bài mô phỏng bố trí chuỗi khác.
 - [58. Length of Last Word](#p0058): bài dễ về tách từ và xử lý dấu cách.
 
@@ -1636,8 +1642,8 @@ Chỉ những bước đi qua một bội của 3 mới có lời. Dãy đang �
 
 ### Bài nâng cao gợi ý
 
-- [1578. Minimum Time to Make Rope Colorful](https://leetcode.com/problems/minimum-time-to-make-rope-colorful/): cũng xử lý từng dãy ký tự giống nhau, quyết định xóa tham lam trong mỗi dãy.
-- [1576. Replace All ?'s to Avoid Consecutive Repeating Characters](https://leetcode.com/problems/replace-all-s-to-avoid-consecutive-repeating-characters/): phiên bản dễ của việc phá dãy lặp bằng cách thay ký tự.
+- [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578): cũng xử lý từng dãy ký tự giống nhau, quyết định xóa tham lam trong mỗi dãy.
+- [1576. Replace All ?'s to Avoid Consecutive Repeating Characters](#p1576): phiên bản dễ của việc phá dãy lặp bằng cách thay ký tự.
 - [65. Valid Number](#p0065): luyện kỹ năng phân tích trường hợp cẩn thận trên chuỗi.
 
 ### Bài liên quan (cùng tag)
@@ -3718,7 +3724,7 @@ Nếu đổi thao tác thứ hai thành `(2, "ec", ...)`, pha 1 không đánh d�
 
 ### Bài nâng cao gợi ý
 
-- [1528. Shuffle String](https://leetcode.com/problems/shuffle-string/): đặt ký tự theo chỉ số cho trước, bài khởi động cho ý "tra theo vị trí".
+- [1528. Shuffle String](01-mang-va-bang-bam.md#p1528): đặt ký tự theo chỉ số cho trước, bài khởi động cho ý "tra theo vị trí".
 - [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): nhiều thao tác trên các đoạn, áp dụng một lần nhờ mảng hiệu.
 - [28. Find the Index of the First Occurrence in a String](#p0028): nền tảng so khớp chuỗi con.
 
@@ -4068,7 +4074,7 @@ flowchart TD
 
 - [394. Decode String](07-ngan-xep.md#p0394): giải mã chuỗi lồng nhau bằng ngăn xếp khi kết quả đủ nhỏ để dựng.
 - [779. K-th Symbol in Grammar](05-toan-va-bit.md#p0779): tìm ký tự thứ k của chuỗi tự sinh bằng đệ quy ngược, không dựng chuỗi.
-- [1545. Find Kth Bit in Nth Binary String](https://leetcode.com/problems/find-kth-bit-in-nth-binary-string/): cùng ý "chuỗi sinh theo quy tắc gấp đôi", định vị bằng đối xứng.
+- [1545. Find Kth Bit in Nth Binary String](05-toan-va-bit.md#p1545): cùng ý "chuỗi sinh theo quy tắc gấp đôi", định vị bằng đối xứng.
 
 ### Bài liên quan (cùng tag)
 
@@ -4237,7 +4243,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1591. Strange Printer II](https://leetcode.com/problems/strange-printer-ii/): cũng là bài in đè, giải bằng cách gỡ ngược từng màu hoặc tìm chu trình.
+- [1591. Strange Printer II](14-do-thi-bfs-dfs.md#p1591): cũng là bài in đè, giải bằng cách gỡ ngược từng màu hoặc tìm chu trình.
 - [664. Strange Printer](10-quy-hoach-dong.md#p0664): in đè trên một dòng, nhưng hỏi số lượt tối thiểu, chuyển sang quy hoạch động khoảng.
 - [207. Course Schedule](14-do-thi-bfs-dfs.md#p0207): mẫu bộ đếm bậc vào và hàng đợi ở dạng thuần túy.
 
@@ -4486,10 +4492,10 @@ flowchart TD
 
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, String)
 - [942. DI String Match](02-hai-con-tro.md#p0942) (Array, Greedy, String)
+- [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Greedy, String)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
 
 ---
 
@@ -6794,7 +6800,7 @@ Chữ `c` thứ hai đến khi ếch thứ nhất mới nói tới `r`, nên b�
 ### Bài nâng cao gợi ý
 
 - [20. Valid Parentheses](07-ngan-xep.md#p0020): kiểm tra ngoặc hợp lệ, cùng ý "mỗi ký tự đóng phải có ký tự mở đang chờ".
-- [1541. Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/): đếm trạng thái đang chờ, nhưng thay vì báo sai thì phải sửa với chi phí nhỏ nhất.
+- [1541. Minimum Insertions to Balance a Parentheses String](#p1541): đếm trạng thái đang chờ, nhưng thay vì báo sai thì phải sửa với chi phí nhỏ nhất.
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): tính mức sử dụng đồng thời lớn nhất của các khoảng thời gian.
 
 ### Bài liên quan (cùng tag)
@@ -6864,7 +6870,7 @@ Ký tự cuối `'1'` không bao giờ được chuyển sang trái, vì phần 
 
 ### Bài nâng cao gợi ý
 
-- [1525. Number of Good Ways to Split a String](https://leetcode.com/problems/number-of-good-ways-to-split-a-string/): cũng thử mọi điểm chia, nhưng phải duy trì số ký tự khác nhau ở hai bên.
+- [1525. Number of Good Ways to Split a String](01-mang-va-bang-bam.md#p1525): cũng thử mọi điểm chia, nhưng phải duy trì số ký tự khác nhau ở hai bên.
 - [1653. Minimum Deletions to Make String Balanced](https://leetcode.com/problems/minimum-deletions-to-make-string-balanced/): cùng khung "đếm bên trái, đếm bên phải" để tìm điểm chia tối ưu.
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): tích của mọi phần tử trừ chính nó, kết hợp thông tin tiền tố và hậu tố.
 
@@ -6875,7 +6881,7 @@ Ký tự cuối `'1'` không bao giờ được chuyển sang trái, vì phần 
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Prefix Sum, String)
 - [1208. Get Equal Substrings Within Budget](03-cua-so-truot.md#p1208) (Prefix Sum, String)
 - [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371) (Prefix Sum, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [1525. Number of Good Ways to Split a String](01-mang-va-bang-bam.md#p1525) (Prefix Sum, String)
 
 ---
 
@@ -6966,10 +6972,10 @@ flowchart TD
 
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, Sorting, String)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Sorting, String)
+- [1520. Maximum Number of Non-Overlapping Substrings](#p1520) (Greedy, Sorting, String)
+- [1585. Check If String Is Transformable With Substring Sort Operations](02-hai-con-tro.md#p1585) (Greedy, Sorting, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Sorting, String)
-- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Sorting, String)
-- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 
 ---
 
@@ -7271,3 +7277,498 @@ flowchart TD
 - [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)
 - [535. Encode and Decode TinyURL](15-thiet-ke-cau-truc-du-lieu.md#p0535) (Hash Function, Hash Table, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Hash Table, String)
+
+---
+
+## <a id="p1507"></a>1507. Reformat Date
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/reformat-date/) · [Lời giải 4 ngôn ngữ](../../easy/1507-reformat-date/)
+
+### Bài toán hỏi gì
+
+Một ngày được viết bằng chữ theo dạng "ngày kèm hậu tố thứ tự, tên tháng viết tắt ba chữ cái, năm" (kiểu tiếng Anh). Hãy đổi nó sang dạng chuẩn ISO `YYYY-MM-DD`, tháng và ngày luôn có hai chữ số.
+
+### Cách nghĩ
+
+- **Đừng vội nghĩ tới thư viện ngày giờ:** `datetime.strptime` hay `Date.parse` có thể làm được, nhưng hậu tố `st`, `nd`, `rd`, `th` không phải định dạng chuẩn, và việc phụ thuộc vào locale dễ gây lỗi ngầm. Bài này nhỏ, tự xử lý sẽ rõ ràng hơn.
+- **Quan sát cấu trúc:** đầu vào luôn có đúng **ba phần cách nhau bởi dấu cách**, theo thứ tự cố định. Không cần phân tích cú pháp phức tạp, chỉ cần `split`.
+- **Mỗi phần một phép biến đổi nhỏ:**
+  - Ngày: hậu tố luôn dài đúng **2 ký tự**, nên cắt bỏ 2 ký tự cuối là còn con số. Không cần quan tâm hậu tố là gì.
+  - Tháng: chỉ có 12 giá trị cố định, nên một **bảng tra** (mảng hoặc bảng băm) từ tên sang số là đủ.
+  - Năm: đã đúng dạng 4 chữ số, giữ nguyên.
+- **Chi tiết dễ quên:** đệm số 0 ở đầu cho tháng và ngày một chữ số (`6` thành `06`).
+
+### Kiến thức cần có trước
+
+- Tách chuỗi (`split`) và cắt chuỗi con (`slice`, `Substring`).
+- Mảng tra cứu hoặc bảng băm (xem [1. Two Sum](01-mang-va-bang-bam.md#p0001) cho bảng băm).
+- Định dạng số có đệm số 0: `f"{m:02d}"` (Python), `padStart` (JS/TS), `{m:D2}` (C#).
+
+### Ý tưởng và sơ đồ
+
+Với đầu vào `"6th Jun 1933"`:
+
+```mermaid
+flowchart LR
+    IN["'6th Jun 1933'"] --> SP["split theo dấu cách"]
+    SP --> D["'6th'<br/>bỏ 2 ký tự cuối: 6<br/>đệm: '06'"]
+    SP --> M["'Jun'<br/>vị trí trong Jan..Dec: 5<br/>cộng 1, đệm: '06'"]
+    SP --> Y["'1933'<br/>giữ nguyên"]
+    D --> OUT(["'1933-06-06'"])
+    M --> OUT
+    Y --> OUT
+```
+
+Điểm đáng học là cách **chia bài toán theo từng trường dữ liệu**: mỗi trường có quy tắc riêng, xử lý độc lập rồi ghép lại. Đây cũng là cách nghĩ khi viết bộ chuyển đổi định dạng lớn hơn (log, CSV, ngày giờ).
+
+### Các bước giải
+
+1. Tách chuỗi thành `day`, `month`, `year`.
+2. Lấy `day` bỏ hai ký tự cuối, đổi sang số.
+3. Tìm vị trí của `month` trong danh sách `Jan..Dec`, cộng 1.
+4. Ghép `year-MM-DD`, đệm số 0 cho tháng và ngày.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), độ dài đầu vào bị chặn bởi một hằng số nhỏ.
+- **Bộ nhớ:** O(1), chỉ có bảng 12 tháng.
+
+### Sau bài này bạn nên biết
+
+- Với chuỗi có **định dạng cố định**, hãy khai thác cấu trúc (số phần, độ dài hậu tố) thay vì viết bộ phân tích tổng quát.
+- Bảng tra nhỏ cố định (tháng, thứ, chữ số La Mã) là công cụ đơn giản nhưng hiệu quả.
+- Luôn kiểm tra trường hợp cần **đệm số 0**: đây là lỗi hay gặp nhất ở các bài định dạng.
+- Thư viện ngày giờ mạnh nhưng phụ thuộc locale; trong phỏng vấn, tự xử lý thường an toàn và dễ giải thích hơn.
+
+### Bài nâng cao gợi ý
+
+- [1154. Day of the Year](05-toan-va-bit.md#p1154): từ chuỗi `YYYY-MM-DD` tính ngày thứ mấy trong năm, phải xử lý năm nhuận.
+- [1185. Day of the Week](05-toan-va-bit.md#p1185): tính thứ trong tuần từ ngày, tháng, năm; luyện đếm ngày qua nhiều năm.
+- [1360. Number of Days Between Two Dates](05-toan-va-bit.md#p1360): quy mỗi ngày về số ngày kể từ một mốc rồi trừ nhau.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p1520"></a>1520. Maximum Number of Non-Overlapping Substrings
+
+**Độ khó:** Khó · **Tag:** Hash Table, String, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/1520-maximum-number-of-non-overlapping-substrings/)
+
+### Bài toán hỏi gì
+
+Chọn nhiều nhất có thể các xâu con rời nhau của `s`, sao cho mỗi xâu con được chọn chứa **toàn bộ** các lần xuất hiện của mọi chữ cái có mặt trong nó. Nếu có nhiều cách đạt số lượng lớn nhất, chọn cách có tổng độ dài nhỏ nhất (đề đảm bảo duy nhất). Thứ tự trả về không quan trọng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi xâu con hợp lệ (O(n²) xâu, kiểm tra mỗi xâu tốn thêm thời gian) rồi chọn tập rời nhau tốt nhất. Quá chậm với n tới 10⁵.
+- **Quan sát 1, chữ cái kéo theo chữ cái:** nếu xâu con chứa `c` thì nó phải phủ từ lần xuất hiện đầu tiên tới lần cuối cùng của `c`. Nhưng trong đoạn đó có thể có chữ `d` mà `d` lại kéo dài sang phải, nên đoạn phải nới rộng. Đây là quá trình "đóng" một đoạn: nới mãi tới khi mọi chữ bên trong đều nằm gọn.
+- **Quan sát 2, chỉ có tối đa 26 ứng viên:** với mỗi chữ `c`, xét đoạn hợp lệ **nhỏ nhất bắt đầu tại `first[c]`**. Nếu trong lúc nới có chữ nào xuất hiện trước `first[c]`, thì không có đoạn hợp lệ nào bắt đầu ở đây, bỏ ứng viên này. Mọi đoạn hợp lệ "tối tiểu" đều nằm trong 26 ứng viên đó.
+- **Quan sát 3, các ứng viên lồng nhau hoặc rời nhau:** hai đoạn hợp lệ không thể giao nhau một phần, vì khi đó một chữ cái nằm ở phần giao sẽ có lần xuất hiện ở ngoài một trong hai đoạn. Họ đoạn như vậy gọi là "laminar".
+- **Quan sát 4, tham lam theo đầu mút phải:** đây là bài chọn nhiều đoạn rời nhau nhất kinh điển, sắp theo đầu phải rồi chọn tham lam. Với họ lồng nhau, đoạn trong cùng luôn kết thúc sớm nhất nên được ưu tiên, nhờ đó tổng độ dài cũng nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Ghi lại vị trí xuất hiện đầu và cuối của từng ký tự (giống [763. Partition Labels](11-tham-lam.md#p0763)).
+- Bài toán xếp lịch khoảng: chọn nhiều đoạn rời nhau nhất bằng tham lam theo đầu mút phải ([435. Non-overlapping Intervals](11-tham-lam.md#p0435)).
+- Sắp xếp mảng cặp số.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "adefaddaccc"` (chỉ số 0..10): `a` ở 0..7, `d` ở 1..6, `e` ở 2, `f` ở 3, `c` ở 8..10.
+
+```mermaid
+flowchart TD
+    A["c = 'a': [0, 7], quét thấy d (1..6), e, f<br/>không nới thêm → [0, 7] hợp lệ"]
+    D["c = 'd': [1, 6], quét thấy a ở 4<br/>first[a] = 0 < 1 → bỏ"]
+    E["c = 'e': [2, 2] hợp lệ"]
+    F["c = 'f': [3, 3] hợp lệ"]
+    C["c = 'c': [8, 10] hợp lệ"]
+    A --> S["Ứng viên: [2,2], [3,3], [0,7], [8,10]"]
+    D --> S
+    E --> S
+    F --> S
+    C --> S
+```
+
+Sắp theo đầu phải và chọn tham lam:
+
+```mermaid
+flowchart LR
+    S1["[2,2] 'e'<br/>chọn, prevEnd = 2"] --> S2["[3,3] 'f'<br/>3 > 2, chọn, prevEnd = 3"]
+    S2 --> S3["[0,7]<br/>0 ≤ 3, bỏ"]
+    S3 --> S4["[8,10] 'ccc'<br/>chọn"]
+    S4 --> R(["Kết quả: e, f, ccc"])
+```
+
+Đoạn `[0, 7]` chứa cả `e` lẫn `f`; lấy hai đoạn nhỏ bên trong được nhiều hơn, đúng tinh thần "đoạn trong cùng kết thúc sớm nhất".
+
+### Các bước giải
+
+1. Ghi `first[c]`, `last[c]` cho mọi chữ cái xuất hiện.
+2. Với mỗi chữ `c`: `lo = first[c]`, `hi = last[c]`; quét `i` từ `lo` tới `hi` (với `hi` có thể tăng dần): nếu `first[s[i]] < lo` thì loại; nếu không thì `hi = max(hi, last[s[i]])`.
+3. Thu các đoạn còn lại, sắp theo `hi` tăng dần.
+4. Duyệt, chọn đoạn nếu `lo > prevEnd`, cập nhật `prevEnd = hi`.
+5. Trả về các xâu con tương ứng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26·n): mỗi chữ cái quét tối đa một phần của xâu; sắp 26 đoạn là hằng số.
+- **Bộ nhớ:** O(1) ngoài kết quả (26 cặp vị trí, tối đa 26 đoạn).
+
+### Sau bài này bạn nên biết
+
+- Kỹ thuật **"đóng đoạn"**: nới một đoạn cho tới khi nó tự khép kín theo một ràng buộc, rất hay gặp với bài về ký tự.
+- Bảng chữ cái nhỏ (26) biến bài tưởng O(n²) thành O(26·n): luôn hỏi "có bao nhiêu ứng viên thật sự?".
+- Họ đoạn **lồng nhau hoặc rời nhau** làm cho tham lam theo đầu phải tối ưu cả số lượng lẫn tổng độ dài.
+- Bẫy: phải kiểm tra `first[s[i]] < lo` **trong lúc** nới, không phải chỉ ở đầu đoạn.
+
+### Bài nâng cao gợi ý
+
+- [763. Partition Labels](11-tham-lam.md#p0763): cùng ý tưởng first/last, nhưng phải chia hết cả xâu thay vì chọn đoạn.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): nền tảng của bước tham lam theo đầu mút phải.
+- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452): một biến thể khác của tham lam trên đoạn sắp theo đầu phải.
+
+### Bài liên quan (cùng tag)
+
+- [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Hash Table, Sorting, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, Sorting, String)
+- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Hash Table, Sorting, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Hash Table, Sorting, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, Hash Table, String)
+
+---
+
+## <a id="p1531"></a>1531. String Compression II
+
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/string-compression-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1531-string-compression-ii/)
+
+### Bài toán hỏi gì
+
+Một chuỗi được nén theo kiểu mã hóa độ dài loạt: loạt một ký tự giữ nguyên chữ cái, loạt dài hơn ghi chữ cái kèm số lần lặp. Được xóa tối đa `k` ký tự trước khi nén; tìm độ dài chuỗi nén ngắn nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập ký tự cần xóa, có tới C(n, k) cách, không khả thi với `n = 100`.
+- **Tham lam theo từng loạt không đúng:** xóa một ký tự "lạc loài" có thể **nối** hai loạt cách xa nhau. Với `aabaa`, xóa `b` biến hai loạt `a2` thành một loạt `a4`. Vậy quyết định xóa ở đâu ảnh hưởng đến cả những loạt phía sau.
+- **Đặt câu hỏi cho ký tự đầu tiên còn lại `s[i]`:** hoặc ta **xóa** nó, hoặc ta **giữ** nó và nó mở đầu một loạt. Nếu giữ, câu hỏi tiếp theo là: loạt này kéo dài tới đâu?
+- **Chọn điểm kết thúc loạt:** quét `j` từ `i`, giữ mọi ký tự bằng `s[i]` và xóa mọi ký tự khác ở giữa. Chi phí loạt chỉ phụ thuộc số ký tự giống nhau đã gom, phần còn lại `s[j+1:]` là **cùng bài toán trên hậu tố** với số lượt xóa ít hơn. Đây chính là cấu trúc con tối ưu cho quy hoạch động.
+- **Độ dài một loạt `c` ký tự:** 1 nếu `c = 1`; 2 nếu `c < 10`; 3 nếu `c < 100`; 4 nếu `c = 100`. Độ dài chỉ "nhảy" ở các mốc 2, 10, 100.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên hậu tố với một chiều "ngân sách" (số lượt xóa còn lại), giống [72. Edit Distance](10-quy-hoach-dong.md#p0072).
+- Mã hóa độ dài loạt, xem [443. String Compression](02-hai-con-tro.md#p0443).
+- Kỹ thuật "chọn phần tử đầu rồi quyết định nhóm của nó kéo dài tới đâu".
+
+### Ý tưởng và sơ đồ
+
+Gọi `dp[i][r]` là độ dài nén ngắn nhất của `s[i:]` khi còn được xóa tối đa `r` ký tự. Các lựa chọn tại `(i, r)`:
+
+```mermaid
+flowchart TD
+    S["Trạng thái (i, r)"] --> D["Xóa s[i]<br/>dp[i + 1][r - 1]"]
+    S --> K["Giữ s[i], mở loạt mới"]
+    K --> J["Quét j = i, i + 1, ...<br/>same: số ký tự bằng s[i]<br/>deleted: số ký tự khác phải xóa"]
+    J --> C{"deleted > r?"}
+    C -- "Có" --> STOP["Dừng quét"]
+    C -- "Không" --> V["Ứng viên:<br/>runLen(same) + dp[j + 1][r - deleted]"]
+    V --> J
+```
+
+Ví dụ `s = "aaabcccd"`, `k = 2`. Lựa chọn tốt nhất là xóa `b` và `d`:
+
+```mermaid
+flowchart LR
+    A["aaa: giữ cả 3<br/>a3, độ dài 2"] --> B["b: xóa<br/>còn r = 1"]
+    B --> C["ccc: giữ cả 3<br/>c3, độ dài 2"]
+    C --> D["d: xóa<br/>còn r = 0"]
+    D --> R(["Tổng 4: a3c3"])
+```
+
+Vì sao chỉ cần thử `j` tại các vị trí bất kỳ trong quét? Mỗi `j` tương ứng một cách cắt loạt, và việc dừng ngay tại ký tự giống `s[i]` không bao giờ tệ hơn dừng ngay trước nó, nên mọi phương án tối ưu đều được xét tới.
+
+### Các bước giải
+
+1. Khởi tạo `dp[n][r] = 0` với mọi `r`.
+2. Duyệt `i` từ `n - 1` về 0, với mỗi `r` từ 0 tới `k`:
+   - ứng viên xóa: `dp[i + 1][r - 1]` nếu `r > 0`;
+   - ứng viên giữ: quét `j` từ `i`, đếm `same` và `deleted`, dừng khi `deleted > r`; mỗi `j` cho `runLen(same) + dp[j + 1][r - deleted]`.
+3. `dp[i][r]` là nhỏ nhất trong các ứng viên; đáp án `dp[0][k]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · k), tối đa khoảng một triệu phép tính.
+- **Bộ nhớ:** O(n · k) cho bảng DP.
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác (ở đây là xóa) có thể **nối** các nhóm lại, tham lam cục bộ thường sai; hãy tìm cách diễn đạt bằng "phần tử đầu tiên thuộc nhóm nào, nhóm kéo dài tới đâu".
+- Chiều "ngân sách còn lại" (`r` lượt xóa) là chiều thứ hai rất hay gặp trong DP.
+- Hàm chi phí bậc thang (`runLen`) không cần xử lý riêng: chỉ việc tính trong vòng quét.
+- Kiểm tra lời giải bằng một hàm vét cạn trên chuỗi ngắn là cách tốt để bắt lỗi ở loại DP này.
+
+### Bài nâng cao gợi ý
+
+- [443. String Compression](02-hai-con-tro.md#p0443): phần nén cơ bản, không có xóa.
+- [1278. Palindrome Partitioning III](10-quy-hoach-dong.md#p1278): DP chia chuỗi thành nhóm, mỗi nhóm có chi phí riêng.
+- [72. Edit Distance](10-quy-hoach-dong.md#p0072): DP hai chiều trên chuỗi với các thao tác chỉnh sửa.
+- [1335. Minimum Difficulty of a Job Schedule](10-quy-hoach-dong.md#p1335): cùng mẫu "phần tử đầu mở nhóm, chọn điểm kết thúc nhóm".
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, String)
+- [72. Edit Distance](10-quy-hoach-dong.md#p0072) (Dynamic Programming, String)
+
+---
+
+## <a id="p1541"></a>1541. Minimum Insertions to Balance a Parentheses String
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/) · [Lời giải 4 ngôn ngữ](../../medium/1541-minimum-insertions-to-balance-a-parentheses-string/)
+
+### Bài toán hỏi gì
+
+Trong biến thể này, mỗi `(` phải được đóng bằng **hai** dấu `)` liên tiếp nằm sau nó. Tìm số ký tự ít nhất cần chèn để chuỗi trở nên cân bằng theo quy tắc đó.
+
+### Cách nghĩ
+
+- **Từ bài ngoặc quen thuộc:** với ngoặc thường, chỉ cần một bộ đếm số `(` đang chờ đóng. Ngăn xếp chỉ chứa một loại phần tử thì thay được bằng một con số.
+- **Điểm khác:** dấu đóng phải đi theo cặp `))`. Vậy khi gặp `)`, hãy đọc **theo cặp**: nếu ký tự kế tiếp cũng là `)` thì có một cặp hoàn chỉnh; nếu không, buộc phải chèn một `)` ngay tại đây, vì ta chỉ được chèn chứ không được xóa, và không ký tự nào phía sau có thể ghép vào dấu `)` lẻ loi này.
+- **Mỗi cặp `))` hoàn chỉnh** đóng một `(` đang chờ gần nhất; nếu không còn `(` nào chờ, phải chèn một `(` phía trước nó.
+- **Cuối chuỗi:** mỗi `(` còn chờ cần thêm hai `)`.
+- Tại sao tham lam đúng? Mỗi quyết định chèn đều là **bắt buộc**: dấu `)` lẻ không thể được ghép về sau, và cặp `))` không có `(` nào trước nó không thể được đóng bởi ký tự nào phía sau.
+
+### Kiến thức cần có trước
+
+- Kiểm tra chuỗi ngoặc hợp lệ bằng ngăn xếp, xem [20. Valid Parentheses](07-ngan-xep.md#p0020).
+- Bài chèn tối thiểu cho ngoặc thường: [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "))())("`:
+
+```mermaid
+flowchart LR
+    A["i = 0, 1: '))'<br/>không có '(' chờ<br/>chèn '(', inserted = 1"] --> B["i = 2: '('<br/>open = 1"]
+    B --> C["i = 3, 4: '))'<br/>đóng '(' đang chờ<br/>open = 0"]
+    C --> D["i = 5: '('<br/>open = 1"]
+    D --> R(["Cuối: inserted + 2 * open<br/>= 1 + 2 = 3"])
+```
+
+Xử lý một dấu `)`:
+
+```mermaid
+flowchart TD
+    S["Gặp ')' tại i"] --> Q{"s[i + 1] cũng là ')'?"}
+    Q -- "Có" --> P["Bước qua 2 ký tự"]
+    Q -- "Không" --> I["Chèn một ')'<br/>inserted += 1, bước qua 1"]
+    P --> O{"open > 0?"}
+    I --> O
+    O -- "Có" --> D["open -= 1"]
+    O -- "Không" --> L["Chèn một '('<br/>inserted += 1"]
+```
+
+### Các bước giải
+
+1. `open = 0`, `inserted = 0`, `i = 0`.
+2. Gặp `(`: tăng `open`, sang ký tự kế.
+3. Gặp `)`: nếu ký tự kế là `)` thì bước qua hai ký tự, ngược lại `inserted += 1` và bước qua một. Sau đó nếu `open > 0` thì giảm `open`, ngược lại `inserted += 1`.
+4. Trả về `inserted + 2 · open`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đọc một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Ngăn xếp chỉ chứa một loại phần tử luôn thay được bằng **một bộ đếm**.
+- Khi một "đơn vị" gồm nhiều ký tự (ở đây là `))`), hãy đọc theo đơn vị đó thay vì từng ký tự.
+- Bài chèn tối thiểu thường giải bằng tham lam: chỉ chèn khi **bắt buộc**, và chứng minh từng lần chèn là không tránh được.
+- Cẩn thận chuỗi như `")()"`: dấu `)` lẻ ở đầu phải được sửa ngay, không được ghép với `)` sau dấu `(`.
+
+### Bài nâng cao gợi ý
+
+- [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921): phiên bản ngoặc thường của cùng ý tưởng.
+- [1249. Minimum Remove to Make Valid Parentheses](07-ngan-xep.md#p1249): xóa thay vì chèn, cần nhớ vị trí.
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): tìm đoạn ngoặc hợp lệ dài nhất, khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Bracket Sequences, Greedy, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921) (Bracket Sequences, Greedy, Stack, String)
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Bracket Sequences, Stack, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Stack, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Stack, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, Stack, String)
+
+---
+
+## <a id="p1544"></a>1544. Make The String Great
+
+**Độ khó:** Dễ · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/make-the-string-great/) · [Lời giải 4 ngôn ngữ](../../easy/1544-make-the-string-great/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ cái, liên tục xoá hai ký tự kề nhau là cùng một chữ nhưng khác hoa/thường (như `a` và `A`) cho đến khi không còn cặp nào như vậy, rồi trả về phần còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét chuỗi, thấy cặp nào thì xoá rồi quét lại từ đầu. Mỗi lần xoá có thể tốn O(n), tổng cộng O(n²).
+- **Quan sát:** sau khi xoá một cặp, hai ký tự vốn bị ngăn cách giờ đứng cạnh nhau và có thể tạo cặp mới. Hiện tượng "xoá ở giữa làm lộ ra cặp mới" chính là cách dấu ngoặc khớp nhau trong [20. Valid Parentheses](07-ngan-xep.md#p0020).
+- Vì vậy ta giữ các ký tự **còn sống** trong một **ngăn xếp**: ký tự mới chỉ cần so với đỉnh ngăn xếp, tức ký tự sống gần nhất bên trái. Nếu khớp thì cả hai cùng biến mất; nếu không thì đẩy vào.
+- Kết quả cuối cùng không phụ thuộc thứ tự xoá, nên cách quét một lượt từ trái sang phải là đủ.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: đẩy, lấy ra, xem đỉnh trong O(1).
+- Mã ký tự ASCII: chữ hoa và chữ thường của cùng một chữ cách nhau đúng 32.
+- Bài khớp ngoặc [20. Valid Parentheses](07-ngan-xep.md#p0020).
+
+### Ý tưởng và sơ đồ
+
+Mỗi ký tự đi qua một quyết định duy nhất:
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự c"] --> Q{"Ngăn xếp không rỗng và<br/>|đỉnh - c| = 32?"}
+    Q -- "Có" --> P["Lấy đỉnh ra<br/>(hai ký tự triệt tiêu)"]
+    Q -- "Không" --> U["Đẩy c vào"]
+    P --> N["Ký tự tiếp theo"]
+    U --> N
+```
+
+Lần theo `"abBAcC"`:
+
+```mermaid
+flowchart LR
+    S0["[]"] -- "a" --> S1["[a]"]
+    S1 -- "b" --> S2["[a, b]"]
+    S2 -- "B khớp b" --> S3["[a]"]
+    S3 -- "A khớp a" --> S4["[]"]
+    S4 -- "c" --> S5["[c]"]
+    S5 -- "C khớp c" --> S6(["[] → chuỗi rỗng"])
+```
+
+Chú ý `"aa"` không bị xoá: hai ký tự giống hệt nhau (cùng chữ thường) có hiệu bằng 0, không phải 32.
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng (trong C# dùng `StringBuilder` làm ngăn xếp).
+2. Với mỗi ký tự `c`: nếu đỉnh ngăn xếp có mã lệch đúng 32 so với `c`, lấy đỉnh ra; ngược lại đẩy `c` vào.
+3. Nối các ký tự trong ngăn xếp thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đẩy và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"triệt tiêu kề nhau"**: khi xoá một cặp làm lộ ra cặp mới, ngăn xếp biến bài toán O(n²) thành O(n).
+- So sánh "cùng chữ, khác hoa/thường" bằng `abs(a - b) == 32` gọn hơn gọi `lower()` hai lần, nhưng chỉ đúng với chữ cái ASCII.
+- Ngăn xếp cũng chính là chuỗi kết quả đang xây, không cần cấu trúc phụ.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): cùng mẫu, nhưng triệt tiêu hai ký tự giống hệt nhau.
+- [1209. Remove All Adjacent Duplicates in String II](07-ngan-xep.md#p1209): triệt tiêu khi có `k` ký tự giống nhau liên tiếp; ngăn xếp lưu cặp (ký tự, số lượng).
+- [2696. Minimum String Length After Removing Substrings](https://leetcode.com/problems/minimum-string-length-after-removing-substrings/): xoá lặp lại các chuỗi con "AB" và "CD", cũng giải bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack, String)
+- [71. Simplify Path](07-ngan-xep.md#p0071) (Stack, String)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Stack, String)
+- [227. Basic Calculator II](07-ngan-xep.md#p0227) (Stack, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Stack, String)
+
+---
+
+## <a id="p1576"></a>1576. Replace All ?'s to Avoid Consecutive Repeating Characters
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-all-s-to-avoid-consecutive-repeating-characters/) · [Lời giải 4 ngôn ngữ](../../easy/1576-replace-all-s-to-avoid-consecutive-repeating-characters/)
+
+### Bài toán hỏi gì
+
+Một chuỗi chữ thường có chứa một số dấu `'?'`. Hãy thay mỗi `'?'` bằng một chữ cái thường sao cho không có hai ký tự kề nhau nào giống nhau; các chữ cái sẵn có giữ nguyên. Có nhiều đáp án đúng, trả về một đáp án bất kỳ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách điền 26 chữ cái cho các dấu `'?'` rồi kiểm tra: 26 mũ số dấu hỏi, bùng nổ.
+- **Câu hỏi mở khoá:** một vị trí có thể bị "cấm" bao nhiêu chữ cái? Nó chỉ có tối đa **hai** hàng xóm, nên bị cấm tối đa hai chữ. Vì vậy trong ba chữ `'a'`, `'b'`, `'c'` luôn còn ít nhất một chữ dùng được. 26 chữ cái là thừa.
+- **Tham lam có an toàn không?** Đi từ trái sang phải. Hàng xóm trái đã cố định (chữ gốc hoặc chữ ta vừa chọn). Hàng xóm phải hoặc là chữ gốc (ta tránh nó ngay), hoặc là một `'?'` — mà `'?'` đó, khi tới lượt, sẽ tự tránh chữ ta vừa chọn. Vậy lựa chọn cục bộ không bao giờ phải sửa lại.
+- Đề đảm bảo các chữ cái gốc không đứng cạnh nhau giống nhau, nên bài luôn có lời giải.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi và chuyển chuỗi thành mảng ký tự để sửa (chuỗi trong Python, JS, C# là bất biến).
+- Tư duy tham lam: chứng minh lựa chọn cục bộ không làm hỏng các bước sau.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "?ab??ba?"`:
+
+```mermaid
+flowchart LR
+    S["? a b ? ? b a ?"] --> A["i = 0: phải là 'a'<br/>'a' ✗ → 'b'"]
+    A --> B["i = 3: trái 'b'<br/>'a' ✓"]
+    B --> C["i = 4: trái 'a', phải 'b'<br/>→ 'c'"]
+    C --> D["i = 7: trái 'a'<br/>→ 'b'"]
+    D --> R(["b a b a c b a b"])
+```
+
+Quyết định tại mỗi dấu hỏi:
+
+```mermaid
+flowchart TD
+    Q["Gặp '?' tại i"] --> C1{"'a' khác cả hai hàng xóm?"}
+    C1 -- "Có" --> PA["Điền 'a'"]
+    C1 -- "Không" --> C2{"'b' khác cả hai hàng xóm?"}
+    C2 -- "Có" --> PB["Điền 'b'"]
+    C2 -- "Không" --> PC["Điền 'c'<br/>(chắc chắn hợp lệ)"]
+```
+
+### Các bước giải
+
+1. Chuyển chuỗi thành mảng ký tự.
+2. Duyệt từ trái sang phải; tại mỗi `'?'` thử lần lượt `'a'`, `'b'`, `'c'`, lấy chữ đầu tiên khác ký tự bên trái (nếu có) và khác ký tự bên phải (nếu có).
+3. Ghép mảng thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi vị trí thử tối đa ba chữ.
+- **Bộ nhớ:** O(n) cho mảng ký tự.
+
+### Sau bài này bạn nên biết
+
+- **Đếm ràng buộc trước khi tìm kiếm:** nếu mỗi vị trí chỉ bị cấm ít lựa chọn hơn số lựa chọn có sẵn, tham lam thường là đủ. Đây cũng là ý của tô màu đồ thị bậc nhỏ: bậc tối đa `D` thì `D + 1` màu là đủ.
+- Khi so sánh với hàng xóm phải là `'?'`, việc so sánh với chính ký tự `'?'` là vô hại vì nó không trùng chữ cái nào.
+- Bài có nhiều đáp án đúng; khi kiểm thử phải kiểm tra **tính chất** (giữ chữ gốc, không có hai ký tự kề giống nhau) thay vì so với một chuỗi cố định.
+
+### Bài nâng cao gợi ý
+
+- [767. Reorganize String](11-tham-lam.md#p0767): cũng tránh hai ký tự kề giống nhau, nhưng phải sắp xếp lại toàn bộ chuỗi; cần tham lam theo tần suất.
+- [1405. Longest Happy String](#p1405): tránh ba ký tự giống nhau liên tiếp và tối đa độ dài; tham lam bằng hàng đợi ưu tiên.
+- [1042. Flower Planting With No Adjacent](14-do-thi-bfs-dfs.md#p1042): tô màu đồ thị bậc tối đa 3 bằng 4 màu, cùng lập luận "luôn còn một lựa chọn".
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)

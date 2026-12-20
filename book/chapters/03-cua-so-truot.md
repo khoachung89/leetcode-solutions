@@ -72,6 +72,7 @@ flowchart TD
 | 1456 | [Maximum Number of Vowels in a Substring of Given Length](#p1456) | Trung bình | Fixed-size sliding window |
 | 1493 | [Longest Subarray of 1's After Deleting One Element](#p1493) | Trung bình | Sliding window holding at most one zero |
 | 1499 | [Max Value of Equation](#p1499) | Khó | Monotonic deque of y - x over a window of width k |
+| 1566 | [Detect Pattern of Length M Repeated K or More Times](#p1566) | Dễ | Count a run of arr[i] == arr[i + m] reaching m * (k - 1) |
 
 ---
 
@@ -1867,7 +1868,7 @@ flowchart TD
 
 - [3191. Minimum Operations to Make Binary Array Elements Equal to One I](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/): trường hợp k = 3, cùng lập luận tham lam.
 - [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): luyện mảng hiệu cho cập nhật đoạn.
-- [1529. Minimum Suffix Flips](https://leetcode.com/problems/minimum-suffix-flips/): đảo cả hậu tố, đếm số lần bit thay đổi, cùng tư duy "trạng thái đang bị đảo".
+- [1529. Minimum Suffix Flips](11-tham-lam.md#p1529): đảo cả hậu tố, đếm số lần bit thay đổi, cùng tư duy "trạng thái đang bị đảo".
 
 ### Bài liên quan (cùng tag)
 
@@ -3126,3 +3127,80 @@ flowchart LR
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Heap (Priority Queue), Sliding Window)
+
+---
+
+## <a id="p1566"></a>1566. Detect Pattern of Length M Repeated K or More Times
+
+**Độ khó:** Dễ · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/detect-pattern-of-length-m-repeated-k-or-more-times/) · [Lời giải 4 ngôn ngữ](../../easy/1566-detect-pattern-of-length-m-repeated-k-or-more-times/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên và hai số `m`, `k`. Hỏi có một khối gồm `m` phần tử liên tiếp nào được lặp lại **liền nhau** ít nhất `k` lần (không chồng lên nhau, không có khoảng trống) ở đâu đó trong mảng hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí bắt đầu `i`, rồi so khối `arr[i..i+m-1]` với `k − 1` khối tiếp theo. Chi phí O(n · m · k), vẫn ổn với mảng nhỏ nhưng làm nhiều phép so sánh thừa.
+- **Định nghĩa lại bằng chu kỳ:** "một khối dài `m` lặp `k` lần" nghĩa là một đoạn dài `m · k` có **chu kỳ `m`**: mỗi phần tử bằng phần tử cách nó `m` vị trí về phía sau. Chính xác hơn, cần `arr[i] == arr[i + m]` với **mọi** `i` trong `m · (k − 1)` vị trí đầu của đoạn.
+- **Câu hỏi mở khóa:** vậy chỉ cần tìm một **dãy liên tiếp** các vị trí `i` thỏa `arr[i] == arr[i + m]` có độ dài ít nhất `m · (k − 1)`. Đây là bài "đếm chuỗi dài nhất thỏa điều kiện", một lượt quét là xong: thỏa thì tăng bộ đếm, không thỏa thì về 0.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và đếm **chuỗi liên tiếp** thỏa điều kiện (giống đếm số 1 liên tiếp dài nhất).
+- Khái niệm **chu kỳ** của dãy: `p` là chu kỳ nếu `a[i] == a[i + p]` với mọi `i` hợp lệ.
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [1, 2, 1, 2, 1, 1, 1, 3]`, `m = 2`, `k = 2`, cần chuỗi dài `m · (k − 1) = 2`:
+
+```mermaid
+flowchart LR
+    I0["i = 0<br/>arr[0] = arr[2] = 1<br/>run = 1"] --> I1["i = 1<br/>arr[1] = arr[3] = 2<br/>run = 2"]
+    I1 --> R(["run ≥ 2: true<br/>khối [1, 2] lặp 2 lần"])
+```
+
+Vì sao đếm chuỗi là đủ: một chuỗi khớp dài `m · (k − 1)` bắt đầu ở `s` nối các bản sao như sau:
+
+```mermaid
+flowchart TD
+    B1["Khối 1: s .. s+m-1"] -- "khớp từng phần tử, cách m" --> B2["Khối 2: s+m .. s+2m-1"]
+    B2 -- "khớp từng phần tử, cách m" --> B3["..."]
+    B3 -- "khớp từng phần tử, cách m" --> BK(["Khối k"])
+```
+
+Mỗi mũi tên cần `m` lần khớp, có `k − 1` mũi tên, tổng `m · (k − 1)` lần khớp liên tiếp.
+
+### Các bước giải
+
+1. Đặt `need = m · (k − 1)`, `run = 0`.
+2. Với `i` từ 0 tới `n − m − 1`:
+   - nếu `arr[i] == arr[i + m]`: tăng `run`; nếu `run ≥ need` thì trả về `true`;
+   - ngược lại đặt `run = 0`.
+3. Trả về `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt quét.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Lặp lại khối" có thể viết lại thành "**có chu kỳ**", và điều kiện chu kỳ là điều kiện **cục bộ** `a[i] == a[i + m]`, dễ kiểm tra từng chỗ.
+- Biến bài so khối thành bài **đếm chuỗi liên tiếp** giúp giảm từ O(n · m · k) xuống O(n).
+- Biên: nếu `m · k > n` thì vòng lặp tự nhiên không bao giờ đạt `need`, không cần xử lý riêng.
+
+### Bài nâng cao gợi ý
+
+- [459. Repeated Substring Pattern](04-xu-ly-chuoi.md#p0459): kiểm tra một chuỗi có phải là một khối lặp lại hay không.
+- [1668. Maximum Repeating Substring](https://leetcode.com/problems/maximum-repeating-substring/): đếm số lần lặp liên tiếp tối đa của một từ.
+- [686. Repeated String Match](04-xu-ly-chuoi.md#p0686): số lần lặp một chuỗi ít nhất để chứa chuỗi khác.
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): so khớp chuỗi, nền tảng cho các bài về chu kỳ như KMP.
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration)
+- [845. Longest Mountain in Array](02-hai-con-tro.md#p0845) (Array, Enumeration)
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Array, Enumeration)
+- [1534. Count Good Triplets](05-toan-va-bit.md#p1534) (Array, Enumeration)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)

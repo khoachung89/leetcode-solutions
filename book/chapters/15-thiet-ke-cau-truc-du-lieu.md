@@ -71,6 +71,7 @@ flowchart TD
 | 1472 | [Design Browser History](#p1472) | Trung bình | Array with a cursor and a live-end index |
 | 1476 | [Subrectangle Queries](#p1476) | Trung bình | Update log scanned newest first |
 | 1483 | [Kth Ancestor of a Tree Node](#p1483) | Khó | Binary lifting (jump pointers by powers of two) |
+| 1600 | [Throne Inheritance](#p1600) | Trung bình | Family tree with lazy death marks, preorder DFS |
 
 ---
 
@@ -3082,3 +3083,90 @@ flowchart LR
 - [1123. Lowest Common Ancestor of Deepest Leaves](13-cay-nhi-phan.md#p1123) (Binary Lifting, Breadth-First Search, Depth-First Search, Tree)
 - [1261. Find Elements in a Contaminated Binary Tree](13-cay-nhi-phan.md#p1261) (Breadth-First Search, Depth-First Search, Design, Tree)
 - [1457. Pseudo-Palindromic Paths in a Binary Tree](13-cay-nhi-phan.md#p1457) (Bit Manipulation, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p1600"></a>1600. Throne Inheritance
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/throne-inheritance/) · [Lời giải 4 ngôn ngữ](../../medium/1600-throne-inheritance/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp quản lý dòng dõi hoàng gia: ghi nhận việc một người sinh thêm con (đứa con nhỏ nhất), ghi nhận một người qua đời, và khi được hỏi thì trả về danh sách những người **còn sống** theo thứ tự kế vị. Thứ tự bắt đầu từ nhà vua; sau mỗi người là lần lượt các con của họ từ lớn tới nhỏ, mỗi người con kéo theo toàn bộ hậu duệ của mình trước khi tới anh chị em kế tiếp.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duy trì sẵn danh sách thứ tự kế vị và chèn người mới vào đúng chỗ mỗi lần có ai sinh ra. Tìm chỗ chèn và chèn vào giữa danh sách đều tốn O(N) mỗi lần, và phải tự xử lý quy tắc thứ tự rất rối.
+- **Nhận ra cấu trúc:** quy tắc "một người, rồi lần lượt từng con kèm cả nhánh của con đó" chính là **duyệt tiền thứ tự (preorder)** trên cây gia phả, với các con được giữ theo thứ tự sinh.
+- **Thao tác nào nhiều, thao tác nào ít?** Sinh và mất xảy ra rất nhiều, còn yêu cầu xuất danh sách thì ít. Vậy hãy làm cho `birth` và `death` rẻ (O(1)) và chỉ duyệt cây khi được hỏi.
+- **Xử lý cái chết thông minh:** người mất không làm thay đổi hình dạng cây; con cháu của họ vẫn giữ nguyên vị trí. Do đó chỉ cần **đánh dấu** người đó trong một tập `dead` và **bỏ qua** khi duyệt. Đây là kỹ thuật **xóa lười** (lazy deletion).
+
+### Kiến thức cần có trước
+
+- Bảng băm ánh xạ tên sang danh sách con.
+- Duyệt tiền thứ tự cây (cây nhị phân: [144. Binary Tree Preorder Traversal](13-cay-nhi-phan.md#p0144); cây nhiều con: [589. N-ary Tree Preorder Traversal](13-cay-nhi-phan.md#p0589)).
+- Dùng ngăn xếp tường minh thay cho đệ quy.
+
+### Ý tưởng và sơ đồ
+
+Cây gia phả trong ví dụ mẫu (con xếp từ trái sang phải theo thứ tự sinh):
+
+```mermaid
+flowchart TD
+    K["king"] --> A["andy"]
+    K --> B["bob (đã mất)"]
+    K --> C["catherine"]
+    A --> M["matthew"]
+    B --> X["alex"]
+    B --> Y["asha"]
+```
+
+Duyệt tiền thứ tự cho `king, andy, matthew, bob, alex, asha, catherine`; bỏ `bob` vì đã mất, còn lại `king, andy, matthew, alex, asha, catherine`. Lưu ý `alex` và `asha` vẫn đứng đúng chỗ của nhánh `bob`.
+
+Duyệt bằng ngăn xếp: đẩy các con theo thứ tự **ngược** (nhỏ nhất trước) để con lớn nhất nằm trên đỉnh và được lấy ra trước.
+
+```mermaid
+flowchart TD
+    S["stack = [king]"] --> Q{"stack rỗng?"}
+    Q -- "Chưa" --> P["person = pop()"]
+    P --> D{"person trong dead?"}
+    D -- "Không" --> ADD["Thêm person vào kết quả"]
+    D -- "Có" --> PUSH
+    ADD --> PUSH["Đẩy các con của person<br/>từ nhỏ nhất tới lớn nhất"]
+    PUSH --> Q
+    Q -- "Rồi" --> R(["Trả về kết quả"])
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo: lưu tên vua, tạo danh sách con rỗng cho vua, tập `dead` rỗng.
+2. `birth(parent, child)`: thêm `child` vào cuối danh sách con của `parent`, tạo danh sách con rỗng cho `child`.
+3. `death(name)`: thêm `name` vào `dead`.
+4. `getInheritanceOrder()`: duyệt tiền thứ tự bằng ngăn xếp từ vua, thêm mọi người không có trong `dead`.
+
+### Độ phức tạp
+
+- **Thời gian:** `birth` và `death` O(1); `getInheritanceOrder` O(N) với N là số người từng được sinh ra.
+- **Bộ nhớ:** O(N) cho cây, tập `dead` và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ quy tắc thứ tự; nhiều quy tắc "nghe như đặc thù" thực chất là một phép duyệt cây quen thuộc.
+- Thiết kế theo **tần suất thao tác**: làm thao tác thường xuyên thật rẻ, dồn chi phí vào thao tác hiếm.
+- **Xóa lười**: khi xóa không làm đổi cấu trúc của phần còn lại, chỉ cần đánh dấu và bỏ qua.
+- Cây có thể rất sâu (một chuỗi con một), nên ngăn xếp tường minh an toàn hơn đệ quy trước nguy cơ tràn ngăn xếp.
+
+### Bài nâng cao gợi ý
+
+- [589. N-ary Tree Preorder Traversal](13-cay-nhi-phan.md#p0589): duyệt tiền thứ tự cây nhiều con, đúng phép duyệt dùng ở đây.
+- [146. LRU Cache](#p0146): một bài thiết kế kinh điển khác, kết hợp bảng băm với danh sách liên kết.
+- [1472. Design Browser History](#p1472): thiết kế lớp với thao tác thêm, lùi, tiến hiệu quả.
+
+### Bài liên quan (cùng tag)
+
+- [1261. Find Elements in a Contaminated Binary Tree](13-cay-nhi-phan.md#p1261) (Depth-First Search, Design, Hash Table, Tree)
+- [297. Serialize and Deserialize Binary Tree](#p0297) (Depth-First Search, Design, Tree)
+- [341. Flatten Nested List Iterator](#p0341) (Depth-First Search, Design, Tree)
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Depth-First Search, Design, Tree)
+- [508. Most Frequent Subtree Sum](13-cay-nhi-phan.md#p0508) (Depth-First Search, Hash Table, Tree)
+- [652. Find Duplicate Subtrees](13-cay-nhi-phan.md#p0652) (Depth-First Search, Hash Table, Tree)

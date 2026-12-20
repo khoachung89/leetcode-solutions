@@ -1,6 +1,6 @@
 # Hard problems
 
-244 solved. Back to the [main index](../README.md).
+263 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -248,3 +248,22 @@
 | 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](1489-find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/solution.md) | Hard | Union-Find, Graph Theory, Sorting, Minimum Spanning Tree, Strongly Connected Component, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm | Kruskal rerun per edge with that edge removed, then forced |
 | 1494 | [Parallel Courses II](1494-parallel-courses-ii/solution.md) | Hard | Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask, Directed Acyclic Graph | Bitmask DP over finished courses, taking all ready courses or a k-subset of them |
 | 1499 | [Max Value of Equation](1499-max-value-of-equation/solution.md) | Hard | Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue | Monotonic deque of y - x over a window of width k |
+| 1505 | [Minimum Possible Integer After at Most K Adjacent Swaps On Digits](1505-minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/solution.md) | Hard | String, Greedy, Binary Indexed Tree, Segment Tree | Greedy smallest reachable digit, with a Fenwick tree for its current distance |
+| 1510 | [Stone Game IV](1510-stone-game-iv/solution.md) | Hard | Math, Dynamic Programming, Minimax, Game Theory, Nim Game, Sprague–Grundy Theorem, Zero-Sum Game | Win/lose DP over pile sizes |
+| 1515 | [Best Position for a Service Centre](1515-best-position-for-a-service-centre/solution.md) | Hard | Array, Math, Geometry, Randomized | Nested ternary search on a convex function |
+| 1520 | [Maximum Number of Non-Overlapping Substrings](1520-maximum-number-of-non-overlapping-substrings/solution.md) | Hard | Hash Table, String, Greedy, Sorting | Closed intervals per letter, then greedy by earliest end |
+| 1521 | [Find a Value of a Mysterious Function Closest to Target](1521-find-a-value-of-a-mysterious-function-closest-to-target/solution.md) | Hard | Array, Binary Search, Bit Manipulation, Segment Tree, Sparse Table | Set of distinct AND values of subarrays ending at each index |
+| 1526 | [Minimum Number of Increments on Subarrays to Form a Target Array](1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array/solution.md) | Hard | Array, Dynamic Programming, Stack, Greedy, Monotonic Stack | Greedy: sum of the rises between neighbours |
+| 1531 | [String Compression II](1531-string-compression-ii/solution.md) | Hard | String, Dynamic Programming | DP over (position, deletions left), choosing which run the current character starts |
+| 1537 | [Get the Maximum Score](1537-get-the-maximum-score/solution.md) | Hard | Array, Two Pointers, Dynamic Programming, Greedy | Two pointers summing each array between common values, keeping the larger segment |
+| 1542 | [Find Longest Awesome Substring](1542-find-longest-awesome-substring/solution.md) | Hard | Hash Table, String, Bit Manipulation | Prefix parity bitmask with earliest-index table |
+| 1547 | [Minimum Cost to Cut a Stick](1547-minimum-cost-to-cut-a-stick/solution.md) | Hard | Array, Dynamic Programming, Sorting | Interval DP over sorted cut positions |
+| 1553 | [Minimum Number of Days to Eat N Oranges](1553-minimum-number-of-days-to-eat-n-oranges/solution.md) | Hard | Dynamic Programming, Memoization | Memoized recursion on n/2 and n/3 only |
+| 1563 | [Stone Game V](1563-stone-game-v/solution.md) | Hard | Array, Math, Dynamic Programming, Game Theory | Interval DP with prefix maxima and a moving balance point, O(n^2) |
+| 1568 | [Minimum Number of Days to Disconnect Island](1568-minimum-number-of-days-to-disconnect-island/solution.md) | Hard | Array, Depth-First Search, Breadth-First Search, Matrix, Strongly Connected Component, Articulation Point | Answer is at most 2; Tarjan articulation points |
+| 1569 | [Number of Ways to Reorder Array to Get Same BST](1569-number-of-ways-to-reorder-array-to-get-same-bst/solution.md) | Hard | Array, Math, Divide and Conquer, Dynamic Programming, Tree, Union-Find, Binary Search Tree, Memoization, Combinatorics, Binary Tree, Fermat's Little Theorem | Divide and conquer with binomial interleavings |
+| 1575 | [Count All Possible Routes](1575-count-all-possible-routes/solution.md) | Hard | Array, Dynamic Programming, Memoization | DP over (city, fuel left) |
+| 1579 | [Remove Max Number of Edges to Keep Graph Fully Traversable](1579-remove-max-number-of-edges-to-keep-graph-fully-traversable/solution.md) | Hard | Union-Find, Graph Theory | Two union-finds, shared edges first |
+| 1585 | [Check If String Is Transformable With Substring Sort Operations](1585-check-if-string-is-transformable-with-substring-sort-operations/solution.md) | Hard | String, Greedy, Sorting | Greedy with a position queue per digit |
+| 1591 | [Strange Printer II](1591-strange-printer-ii/solution.md) | Hard | Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph | Bounding boxes and topological sort |
+| 1595 | [Minimum Cost to Connect Two Groups of Points](1595-minimum-cost-to-connect-two-groups-of-points/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask, Bipartite Graph, Successive Shortest Path Algorithm, Matching (Graph), Minimum-Cost Flow, Flow Network | Bitmask DP over the smaller group |

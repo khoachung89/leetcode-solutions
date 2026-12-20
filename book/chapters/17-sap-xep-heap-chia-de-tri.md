@@ -51,6 +51,7 @@ flowchart TD
 | 1200 | [Minimum Absolute Difference](#p1200) | Dễ | Sort, then scan adjacent gaps |
 | 1333 | [Filter Restaurants by Vegan-Friendly, Price and Distance](#p1333) | Trung bình | Filter, then sort by a composite key |
 | 1337 | [The K Weakest Rows in a Matrix](#p1337) | Dễ | Binary search soldier counts, sort by (count, index) |
+| 1569 | [Number of Ways to Reorder Array to Get Same BST](#p1569) | Khó | Divide and conquer with binomial interleavings |
 
 ---
 
@@ -1448,3 +1449,88 @@ Hàng 0 và hàng 3 cùng 2 lính, hàng 0 có chỉ số nhỏ hơn nên đứn
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [1268. Search Suggestions System](16-cay-tien-to-trie.md#p1268) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows](08-tim-kiem-nhi-phan.md#p1439) (Array, Binary Search, Heap (Priority Queue), Matrix)
+
+---
+
+## <a id="p1569"></a>1569. Number of Ways to Reorder Array to Get Same BST
+
+**Độ khó:** Khó · **Tag:** Array, Math, Divide and Conquer, Dynamic Programming, Tree, Union-Find, Binary Search Tree, Memoization, Combinatorics, Binary Tree, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/) · [Lời giải 4 ngôn ngữ](../../hard/1569-number-of-ways-to-reorder-array-to-get-same-bst/)
+
+### Bài toán hỏi gì
+
+Chèn lần lượt các phần tử của một hoán vị vào cây nhị phân tìm kiếm (BST) rỗng sẽ được một cây cụ thể. Đếm xem có bao nhiêu **thứ tự khác** của cùng các giá trị cho ra **đúng cây đó**, lấy kết quả modulo 1e9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị, dựng cây và so sánh: n! hoán vị, vô vọng ngay cả với n = 12.
+- **Quan sát 1: phần tử đầu tiên là gốc và phải đứng đầu.** Bất kỳ giá trị nào khác đứng đầu sẽ trở thành gốc, cây đổi ngay.
+- **Quan sát 2: hai phía không ảnh hưởng nhau.** Sau gốc, các giá trị nhỏ hơn gốc đều đi vào cây con trái, lớn hơn đi vào cây con phải. Thứ tự giữa một giá trị bên trái và một giá trị bên phải **không quan trọng**; chỉ thứ tự **bên trong** mỗi nhóm quyết định hình dạng cây con.
+- **Câu hỏi mở khóa:** có bao nhiêu cách **trộn** (interleave) một dãy độ dài `L` với một dãy độ dài `R` mà giữ thứ tự nội bộ mỗi dãy? Chọn `L` vị trí trong `L + R` ô cho dãy trái: `C(L + R, L)` cách.
+- Vậy ta có công thức chia để trị: `ways(arr) = C(L + R, L) · ways(trái) · ways(phải)`, trong đó `trái`, `phải` giữ nguyên thứ tự xuất hiện trong `arr`. Đáp án trừ 1 vì không tính chính thứ tự ban đầu.
+- Hệ số tổ hợp lấy từ **tam giác Pascal** (n ≤ 1000), tránh phải tính nghịch đảo modulo.
+
+### Kiến thức cần có trước
+
+- Cách chèn vào BST và tính chất trái nhỏ, phải lớn ([98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098)).
+- Tổ hợp `C(n, k)` và quy tắc Pascal `C(n, k) = C(n-1, k-1) + C(n-1, k)`.
+- Phép nhân modulo; trong JS/TS phải tránh tràn độ chính xác của số thực khi nhân hai số cỡ 1e9.
+- Đệ quy chia để trị trên cây ([96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) đếm số BST bằng cách chọn gốc).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 4, 5, 1, 2]`:
+
+```mermaid
+flowchart TD
+    A["[3, 4, 5, 1, 2]<br/>gốc 3, L = 2, R = 2<br/>C(4, 2) = 6"] --> B["trái [1, 2]<br/>độ dài ≤ 2: 1 cách"]
+    A --> C["phải [4, 5]<br/>độ dài ≤ 2: 1 cách"]
+    B --> R(["ways = 6 · 1 · 1 = 6<br/>đáp án 6 - 1 = 5"])
+    C --> R
+```
+
+Hình dung "trộn": giữ `1` trước `2`, `4` trước `5`, mọi cách xếp xen kẽ đều cho cùng cây.
+
+```mermaid
+flowchart LR
+    G["3 cố định đầu tiên"] --> S["4 ô còn lại"]
+    S --> P1["4 5 1 2"]
+    S --> P2["4 1 5 2"]
+    S --> P3["1 4 2 5"]
+    S --> P4["... 6 cách chọn 2 ô cho nhóm trái"]
+```
+
+### Các bước giải
+
+1. Dựng bảng `comb[a][b] = C(a, b) mod p` cho `a ≤ n` bằng quy tắc Pascal.
+2. Hàm đệ quy `ways(arr)`: nếu `len(arr) ≤ 2` trả về 1 (chỉ có một cách).
+3. Lấy `root = arr[0]`, tách `left` (nhỏ hơn) và `right` (lớn hơn) giữ nguyên thứ tự.
+4. Trả về `comb[len - 1][len(left)] · ways(left) · ways(right) mod p`.
+5. Đáp án là `(ways(nums) - 1) mod p`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): bảng Pascal O(n²), và mỗi tầng đệ quy lọc O(n) với tối đa n tầng khi cây lệch.
+- **Bộ nhớ:** O(n²) cho bảng tổ hợp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"trộn hai dãy giữ thứ tự" = C(L + R, L)** xuất hiện ở rất nhiều bài đếm trên cây (đếm thứ tự topo của cây).
+- Đếm trên cấu trúc đệ quy: tách thành các phần **độc lập**, nhân số cách của từng phần với số cách ghép chúng.
+- Tam giác Pascal là cách lấy tổ hợp modulo an toàn khi n vài nghìn; khi n lớn hơn mới cần giai thừa và nghịch đảo theo định lý Fermat nhỏ.
+- Cạm bẫy: nhớ trừ 1 cho thứ tự gốc, và lấy modulo sau khi trừ để không ra số âm.
+
+### Bài nâng cao gợi ý
+
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096): đếm số BST theo cách chọn gốc, cùng tư duy chia trái phải.
+- [1008. Construct Binary Search Tree from Preorder Traversal](13-cay-nhi-phan.md#p1008): dựng BST từ thứ tự chèn đặc biệt (tiền thứ tự).
+- [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095): liệt kê các BST thay vì đếm.
+- [1155. Number of Dice Rolls With Target Sum](10-quy-hoach-dong.md#p1155): luyện thêm phép đếm modulo bằng quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Dynamic Programming, Math, Tree)
+- [108. Convert Sorted Array to Binary Search Tree](13-cay-nhi-phan.md#p0108) (Array, Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
+- [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Dynamic Programming, Tree)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Binary Tree, Divide and Conquer, Tree)
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](13-cay-nhi-phan.md#p0106) (Array, Binary Tree, Divide and Conquer, Tree)
+- [109. Convert Sorted List to Binary Search Tree](13-cay-nhi-phan.md#p0109) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)

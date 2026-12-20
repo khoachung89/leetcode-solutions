@@ -65,6 +65,11 @@ flowchart TD
 | 1395 | [Count Number of Teams](#p1395) | Trung bình | Fix the middle element and count both sides |
 | 1409 | [Queries on a Permutation With Key](#p1409) | Trung bình | Fenwick tree over slots with free space reserved at the front |
 | 1413 | [Minimum Value to Get Positive Step by Step Sum](#p1413) | Dễ | Minimum prefix sum |
+| 1524 | [Number of Sub-arrays With Odd Sum](#p1524) | Trung bình | Count prefix sums by parity |
+| 1546 | [Maximum Number of Non-Overlapping Subarrays With Sum Equals Target](#p1546) | Trung bình | Greedy earliest end with a resettable prefix-sum set |
+| 1577 | [Number of Ways Where Square of Number Is Equal to Product of Two Numbers](#p1577) | Trung bình | Frequency map of the other array, pair counting |
+| 1589 | [Maximum Sum Obtained of Any Permutation](#p1589) | Trung bình | Difference array for index frequencies, then pair sorted values with sorted frequencies |
+| 1590 | [Make Sum Divisible by P](#p1590) | Trung bình | Prefix remainders in a hash map (latest index per remainder) |
 
 ---
 
@@ -1365,7 +1370,7 @@ Lớp dư 4 có 4 tiền tố, cho C(4, 2) = 6 cặp; lớp dư 0 có 2 tiền t
 
 - [560. Subarray Sum Equals K](#p0560): cùng ý tưởng nhưng điều kiện là tổng bằng đúng `k`, khóa là chính tổng tiền tố.
 - [523. Continuous Subarray Sum](#p0523): thêm ràng buộc độ dài ít nhất 2, cần lưu vị trí xuất hiện đầu tiên của mỗi số dư.
-- [1590. Make Sum Divisible by P](https://leetcode.com/problems/make-sum-divisible-by-p/): tìm đoạn ngắn nhất cần bỏ để tổng còn lại chia hết, kết hợp số dư và vị trí gần nhất.
+- [1590. Make Sum Divisible by P](#p1590): tìm đoạn ngắn nhất cần bỏ để tổng còn lại chia hết, kết hợp số dư và vị trí gần nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -2115,16 +2120,16 @@ flowchart TD
 
 - [525. Contiguous Array](#p0525): cùng mẫu, với phép cộng ±1 thay cho XOR.
 - [1915. Number of Wonderful Substrings](https://leetcode.com/problems/number-of-wonderful-substrings/): đếm chuỗi con có tối đa một chữ cái lẻ; mask 10 bit và thử lật từng bit.
-- [1542. Find Longest Awesome Substring](https://leetcode.com/problems/find-longest-awesome-substring/): chuỗi con dài nhất hoán vị được thành chuỗi đối xứng; mask chẵn lẻ của 10 chữ số.
+- [1542. Find Longest Awesome Substring](10-quy-hoach-dong.md#p1542): chuỗi con dài nhất hoán vị được thành chuỗi đối xứng; mask chẵn lẻ của 10 chữ số.
 
 ### Bài liên quan (cùng tag)
 
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [1525. Number of Good Ways to Split a String](01-mang-va-bang-bam.md#p1525) (Bit Manipulation, Hash Table, Prefix Sum, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
 - [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Hash Table, String)
 - [756. Pyramid Transition Matrix](09-quay-lui.md#p0756) (Bit Manipulation, Hash Table, String)
-- [1016. Binary String With Substrings Representing 1 To N](04-xu-ly-chuoi.md#p1016) (Bit Manipulation, Hash Table, String)
 
 ---
 
@@ -2373,3 +2378,431 @@ flowchart TD
 - [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p1524"></a>1524. Number of Sub-arrays With Odd Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-sub-arrays-with-odd-sum/) · [Lời giải 4 ngôn ngữ](../../medium/1524-number-of-sub-arrays-with-odd-sum/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên dương, đếm số đoạn con liên tiếp có tổng là số lẻ. Kết quả lấy modulo 10⁹ + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi cặp (đầu, cuối), cộng dồn tổng: O(n²). Với n tới 10⁵ là khoảng 5·10⁹ đoạn, quá chậm.
+- **Chuyển về tiền tố:** gọi `P[k]` là tổng `k` phần tử đầu (`P[0] = 0`). Tổng đoạn `(i, j]` là `P[j] − P[i]`. Bài đếm đoạn con trở thành bài **đếm cặp tiền tố**.
+- **Câu hỏi mấu chốt:** khi nào `P[j] − P[i]` lẻ? Đúng khi `P[j]` và `P[i]` **khác tính chẵn lẻ**. Ta không cần giá trị tổng, chỉ cần tính chẵn lẻ của nó.
+- **Đếm khi đi:** đi từ trái sang phải, giữ hai bộ đếm: bao nhiêu tiền tố chẵn và bao nhiêu tiền tố lẻ đã gặp (tiền tố rỗng là chẵn). Tiền tố mới lẻ thì ghép được với mọi tiền tố chẵn trước đó, và ngược lại.
+- Đây đúng là mẫu "tổng tiền tố + bảng đếm" của [560. Subarray Sum Equals K](#p0560), chỉ là bảng băm thu gọn còn hai ô.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng đoạn bằng hiệu hai tiền tố.
+- Tính chẵn lẻ: hiệu hai số lẻ khi và chỉ khi chúng khác tính chẵn lẻ; `x & 1` cho bit chẵn lẻ.
+- Đếm cặp bằng bảng đếm khi duyệt ([1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [1, 3, 5]`, tính chẵn lẻ tiền tố là 0 (rỗng), 1, 0, 1:
+
+```mermaid
+flowchart LR
+    S["Rỗng: chẵn<br/>even = 1, odd = 0"] --> A["+1 → lẻ<br/>ghép với 1 chẵn<br/>total = 1, odd = 1"]
+    A --> B["+3 → chẵn<br/>ghép với 1 lẻ<br/>total = 2, even = 2"]
+    B --> C["+5 → lẻ<br/>ghép với 2 chẵn<br/>total = 4, odd = 2"]
+    C --> R(["Đáp án 4"])
+```
+
+Bốn đoạn có tổng lẻ là `[1]`, `[3]`, `[5]`, `[1, 3, 5]`.
+
+```mermaid
+flowchart TD
+    X["Đọc x, parity ^= x & 1"] --> Q{"parity lẻ?"}
+    Q -- "Có" --> O["total += even<br/>odd += 1"]
+    Q -- "Không" --> E["total += odd<br/>even += 1"]
+    O --> N["Phần tử tiếp theo"]
+    E --> N
+```
+
+### Các bước giải
+
+1. `even = 1` (tiền tố rỗng), `odd = 0`, `parity = 0`, `total = 0`.
+2. Với mỗi `x`: `parity ^= x & 1`.
+3. Nếu `parity` lẻ: `total += even`, `odd += 1`; ngược lại `total += odd`, `even += 1`.
+4. Trả về `total mod (10⁹ + 7)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ vài biến đếm.
+
+### Sau bài này bạn nên biết
+
+- **Đếm đoạn con theo tính chất của tổng** → đổi sang **đếm cặp tiền tố**; khi tính chất chỉ phụ thuộc phần dư (chẵn lẻ, modulo k) thì bảng đếm chỉ cần k ô.
+- Đừng quên **tiền tố rỗng** (khởi tạo `even = 1`), nếu không sẽ thiếu các đoạn bắt đầu từ đầu mảng.
+- Tổng có thể vượt 2³¹: dùng `long` trong C#, hoặc lấy modulo trong lúc cộng (JS/TS).
+
+### Bài nâng cao gợi ý
+
+- [560. Subarray Sum Equals K](#p0560): tổng tiền tố + bảng băm đếm, dạng tổng quát của bài này.
+- [974. Subarray Sums Divisible by K](#p0974): thay chẵn lẻ bằng phần dư modulo k, bảng đếm k ô.
+- [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248): đếm đoạn có đúng k số lẻ, cũng quy về tiền tố.
+- [523. Continuous Subarray Sum](#p0523): phần dư tiền tố kết hợp ràng buộc độ dài đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Dynamic Programming, Math, Prefix Sum)
+- [313. Super Ugly Number](17-sap-xep-heap-chia-de-tri.md#p0313) (Array, Dynamic Programming, Math)
+- [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Dynamic Programming, Math)
+- [396. Rotate Function](05-toan-va-bit.md#p0396) (Array, Dynamic Programming, Math)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Prefix Sum)
+- [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Dynamic Programming, Math)
+
+---
+
+## <a id="p1546"></a>1546. Maximum Number of Non-Overlapping Subarrays With Sum Equals Target
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-subarrays-with-sum-equals-target/) · [Lời giải 4 ngôn ngữ](../../medium/1546-maximum-number-of-non-overlapping-subarrays-with-sum-equals-target/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên (có thể âm) và một giá trị đích, chọn được nhiều nhất bao nhiêu đoạn con liên tiếp, không đoạn nào dùng chung phần tử, sao cho mỗi đoạn có tổng đúng bằng giá trị đích.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi đoạn có tổng bằng đích (O(n²) đoạn), rồi chọn tập không chồng nhau lớn nhất bằng DP. Quá chậm và rườm rà.
+- **Nhìn ra bài toán quen:** mỗi đoạn hợp lệ là một **khoảng** `[l, r]`; ta muốn chọn nhiều khoảng rời nhau nhất. Đó là bài **lập lịch khoảng** cổ điển, và chiến lược tham lam đúng là: luôn chọn khoảng **kết thúc sớm nhất**, vì nó chừa lại nhiều chỗ nhất cho phần sau.
+- **Làm sao biết "có đoạn kết thúc tại `i`"?** Dùng tổng tiền tố như [560. Subarray Sum Equals K](#p0560): tồn tại đoạn kết thúc tại `i` có tổng bằng đích khi và chỉ khi đã có tiền tố trước đó bằng `prefix - target`.
+- **Ràng buộc không chồng nhau:** đoạn mới phải bắt đầu sau đoạn đã chọn. Nên khi vừa chọn một đoạn, ta **xoá sạch** tập tiền tố đã thấy, chỉ giữ lại tiền tố hiện tại làm mốc mới. Duyệt từ trái sang phải, lần đầu tiên tìm thấy đoạn hợp lệ chính là đoạn kết thúc sớm nhất, nên tham lam và tiền tố khớp nhau hoàn hảo.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và mẫu "phần bù trong bảng băm" ([1. Two Sum](01-mang-va-bang-bam.md#p0001), [560. Subarray Sum Equals K](#p0560)).
+- Tham lam chọn khoảng kết thúc sớm nhất ([435. Non-overlapping Intervals](11-tham-lam.md#p0435)).
+- Tập băm (`set`, `Set`, `HashSet`).
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    A["prefix += x"] --> Q{"prefix - target<br/>có trong seen?"}
+    Q -- "Có" --> T["count += 1<br/>seen = {prefix}<br/>(bắt đầu lại sau đoạn vừa chọn)"]
+    Q -- "Không" --> S["Thêm prefix vào seen"]
+    T --> N["Phần tử tiếp theo"]
+    S --> N
+```
+
+Lần theo `nums = [-1, 3, 5, 1, 4, 2, -9]`, `target = 6`:
+
+```mermaid
+flowchart LR
+    I0["seen = {0}"] -- "-1" --> I1["prefix -1<br/>cần -7: không"]
+    I1 -- "3" --> I2["prefix 2<br/>cần -4: không"]
+    I2 -- "5" --> I3["prefix 7<br/>cần 1: không"]
+    I3 -- "1" --> I4["prefix 8<br/>cần 2: CÓ, count 1<br/>seen = {8}"]
+    I4 -- "4" --> I5["prefix 12<br/>cần 6: không"]
+    I5 -- "2" --> I6["prefix 14<br/>cần 8: CÓ, count 2<br/>seen = {14}"]
+    I6 -- "-9" --> I7(["prefix 5<br/>cần -1: không<br/>đáp án 2"])
+```
+
+Đoạn thứ nhất là `[5, 1]`, đoạn thứ hai `[4, 2]`. Đoạn `[3, 5, 1, 4, 2, -9]` cũng có tổng 6 nhưng chồng lên chúng, và thuật toán đã "quên" tiền tố 0 nên không đếm nhầm.
+
+### Các bước giải
+
+1. `seen = {0}`, `prefix = 0`, `count = 0`.
+2. Duyệt từng phần tử, cộng vào `prefix`.
+3. Nếu `prefix - target` có trong `seen`: tăng `count`, đặt lại `seen = {prefix}`.
+4. Ngược lại thêm `prefix` vào `seen`.
+5. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trung bình, mỗi phần tử một lần tra và thêm vào tập băm.
+- **Bộ nhớ:** O(n) cho tập tiền tố trong trường hợp xấu nhất.
+
+### Sau bài này bạn nên biết
+
+- "Chọn nhiều đoạn rời nhau nhất" gần như luôn là **tham lam theo điểm kết thúc sớm nhất**.
+- Tổng tiền tố + bảng băm phát hiện đoạn có tổng cho trước kết thúc tại mỗi vị trí, kể cả khi có số âm (khi đó cửa sổ trượt không dùng được).
+- Mẹo **đặt lại trạng thái** sau mỗi lần chọn giúp ép ràng buộc "không chồng nhau" mà không cần lưu khoảng.
+- Đừng quên giữ tiền tố hiện tại khi đặt lại, nếu không đoạn kế tiếp bắt đầu ngay sau sẽ bị bỏ sót.
+
+### Bài nâng cao gợi ý
+
+- [560. Subarray Sum Equals K](#p0560): đếm mọi đoạn có tổng bằng `k`, nền tảng của kỹ thuật tiền tố + bảng băm.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): bài gốc của tham lam chọn khoảng kết thúc sớm nhất.
+- [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](10-quy-hoach-dong.md#p1477): hai đoạn rời nhau có tổng bằng đích, tối ưu tổng độ dài.
+- [974. Subarray Sums Divisible by K](#p0974): biến thể tiền tố với phần dư thay cho hiệu.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Hash Table)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table)
+
+---
+
+## <a id="p1577"></a>1577. Number of Ways Where Square of Number Is Equal to Product of Two Numbers
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-where-square-of-number-is-equal-to-product-of-two-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/1577-number-of-ways-where-square-of-number-is-equal-to-product-of-two-numbers/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng số nguyên dương. Đếm số bộ ba chỉ số mà **bình phương** của một phần tử ở mảng này bằng **tích** của hai phần tử ở hai vị trí khác nhau `j < k` của mảng kia. Tính theo cả hai chiều: bình phương lấy từ mảng thứ nhất và cặp lấy từ mảng thứ hai, rồi ngược lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi phần tử `x`, thử mọi cặp `(j, k)` của mảng kia: O(n · m²) mỗi chiều, cỡ 1e9 phép với n = m = 1000. Quá chậm.
+- **Quan sát 1: hai chiều là cùng một bài toán** với hai mảng đổi chỗ. Viết một hàm `count(bìnhPhương, thừaSố)` rồi gọi hai lần.
+- **Câu hỏi mở khóa:** với `t = x²` cố định, cần đếm cặp có tích bằng `t`. Đây là bài **Two Sum phiên bản nhân**: với mỗi giá trị `a`, phần bù là `b = t / a` (chỉ khi `a` chia hết `t`). Gom mảng kia thành **bảng tần suất** để trả lời "có bao nhiêu `b`" trong O(1).
+- **Đếm cặp không trùng:** duyệt theo giá trị phân biệt `a` trong bảng tần suất.
+  - Nếu `b = a`: chọn 2 trong `c_a` bản sao, `c_a (c_a - 1) / 2` cách.
+  - Nếu `b > a`: mọi bản sao của `a` ghép với mọi bản sao của `b`, `c_a · c_b` cách. Điều kiện `b > a` đảm bảo mỗi cặp giá trị chỉ đếm một lần.
+- Một cách khác: sắp xếp mảng kia rồi dùng hai con trỏ cho mỗi `t`, độ phức tạp tương tự.
+
+### Kiến thức cần có trước
+
+- Mẫu "phần bù" của [1. Two Sum](01-mang-va-bang-bam.md#p0001), ở đây là phần bù theo phép nhân.
+- Bảng băm đếm tần suất.
+- Đếm cặp trong nhóm bằng `C(c, 2)`; tránh đếm trùng bằng thứ tự `a < b`.
+- Tràn số: `x²` có thể tới 1e10, cần kiểu 64 bit trong C#.
+
+### Ý tưởng và sơ đồ
+
+Với `x = 4` (`t = 16`) và mảng kia `[1, 4, 16, 64, 2, 32]`, bảng tần suất mỗi giá trị xuất hiện 1 lần:
+
+```mermaid
+flowchart TD
+    T["t = 16"] --> A1["a = 1: b = 16 có, 1 · 1 = 1"]
+    T --> A2["a = 2: b = 8 không có"]
+    T --> A4["a = 4: b = 4 = a, C(1, 2) = 0"]
+    T --> A16["a = 16: b = 1 < a, bỏ qua (đã đếm)"]
+    T --> A64["a = 64, 32: không chia hết 16"]
+    A1 --> R(["Cặp có tích 16: 1"])
+```
+
+Cấu trúc tổng thể:
+
+```mermaid
+flowchart LR
+    N1["nums1"] -- "bình phương" --> C1["count(nums1, nums2)"]
+    N2["nums2"] -- "bảng tần suất" --> C1
+    N2 -- "bình phương" --> C2["count(nums2, nums1)"]
+    N1 -- "bảng tần suất" --> C2
+    C1 --> S(["Tổng hai chiều"])
+    C2 --> S
+```
+
+### Các bước giải
+
+1. Viết `count(squares, factors)`: dựng bảng tần suất của `factors`.
+2. Với mỗi `x` trong `squares`, đặt `t = x · x` (64 bit). Duyệt mỗi giá trị phân biệt `a` với tần suất `c_a`:
+   - bỏ qua nếu `t % a ≠ 0`;
+   - `b = t / a`; nếu `b = a` cộng `c_a (c_a - 1) / 2`; nếu `b > a` và `b` có trong bảng, cộng `c_a · c_b`.
+3. Trả về `count(nums1, nums2) + count(nums2, nums1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m): mỗi phần tử của một mảng duyệt các giá trị phân biệt của mảng kia.
+- **Bộ nhớ:** O(n + m) cho bảng tần suất.
+
+### Sau bài này bạn nên biết
+
+- Mẫu phần bù áp dụng được cho **phép nhân** (thêm kiểm tra chia hết), không chỉ phép cộng.
+- Đếm cặp theo **giá trị phân biệt** thay vì theo chỉ số giúp xử lý phần tử trùng lặp gọn gàng: cùng giá trị dùng `C(c, 2)`, khác giá trị dùng tích tần suất.
+- Khi bài có tính đối xứng ("cả hai chiều"), viết một hàm và gọi hai lần với tham số đổi chỗ.
+- Cạm bẫy: tràn số khi bình phương; đếm trùng nếu cộng cả `(a, b)` lẫn `(b, a)`.
+
+### Bài nâng cao gợi ý
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001): phiên bản cộng gốc của mẫu phần bù.
+- [1010. Pairs of Songs With Total Durations Divisible by 60](01-mang-va-bang-bam.md#p1010): đếm cặp bằng bảng tần suất phần dư.
+- [1711. Count Good Meals](https://leetcode.com/problems/count-good-meals/): đếm cặp có tổng là lũy thừa của 2, thử nhiều "đích" cho mỗi phần tử.
+- [1726. Tuple with Same Product](https://leetcode.com/problems/tuple-with-same-product/): đếm bộ bốn có tích bằng nhau, gom theo tích.
+
+### Bài liên quan (cùng tag)
+
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math, Two Pointers)
+- [202. Happy Number](05-toan-va-bit.md#p0202) (Hash Table, Math, Two Pointers)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Two Pointers)
+
+---
+
+## <a id="p1589"></a>1589. Maximum Sum Obtained of Any Permutation
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation/) · [Lời giải 4 ngôn ngữ](../../medium/1589-maximum-sum-obtained-of-any-permutation/)
+
+### Bài toán hỏi gì
+
+Cho mảng `nums` và danh sách truy vấn, mỗi truy vấn là một đoạn chỉ số `[start, end]` (tính cả hai đầu); tổng điểm là tổng các phần tử trong mọi đoạn được hỏi. Ta được hoán vị `nums` tùy ý trước khi tính. Hãy trả về tổng điểm lớn nhất, lấy modulo 10⁹ + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị, n! cách, bất khả.
+- **Đổi thứ tự cộng:** tổng của mọi truy vấn = Σ theo chỉ số `i` của `nums[i] × freq[i]`, trong đó `freq[i]` là số truy vấn phủ chỉ số `i`. Câu hỏi giờ chỉ còn: **đặt số nào vào chỉ số nào**, khi các trọng số `freq` đã cố định.
+- **Bất đẳng thức hoán vị (rearrangement inequality):** tổng tích lớn nhất khi ghép số lớn nhất với trọng số lớn nhất, số lớn thứ hai với trọng số lớn thứ hai, ... Trực giác: nếu một số lớn đang nằm ở chỉ số ít được hỏi trong khi một số nhỏ hơn nằm ở chỉ số được hỏi nhiều hơn, đổi chỗ chúng chỉ làm tổng tăng. Vậy chỉ cần **sắp xếp cả hai rồi nhân theo cặp**.
+- **Đếm `freq` nhanh:** cộng 1 cho từng chỉ số trong mỗi đoạn tốn O(tổng độ dài đoạn), có thể tới 10¹⁰. Dùng **mảng hiệu (difference array)**: `diff[start] += 1`, `diff[end + 1] -= 1`, rồi cộng dồn sẽ ra `freq` trong O(n + q).
+
+### Kiến thức cần có trước
+
+- Mảng hiệu và tổng tiền tố: cập nhật đoạn trong O(1), khôi phục giá trị bằng cộng dồn ([1109. Corporate Flight Bookings](#p1109)).
+- Sắp xếp và lập luận tham lam bằng đổi chỗ (exchange argument).
+- Lấy modulo, nhân bằng số nguyên 64 bit.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 2, 3, 4, 5]`, truy vấn `[1, 3]` và `[0, 1]`:
+
+```mermaid
+flowchart TD
+    A["diff ban đầu: [0, 0, 0, 0, 0, 0]"] --> B["[1,3]: diff[1] += 1, diff[4] -= 1<br/>[0, 1, 0, 0, -1, 0]"]
+    B --> C["[0,1]: diff[0] += 1, diff[2] -= 1<br/>[1, 1, -1, 0, -1, 0]"]
+    C --> D["Cộng dồn: freq = [1, 2, 1, 1, 0]"]
+    D --> E["Sắp xếp freq: [0, 1, 1, 1, 2]<br/>nums: [1, 2, 3, 4, 5]"]
+    E --> R(["0·1 + 1·2 + 1·3 + 1·4 + 2·5 = 19"])
+```
+
+Toàn bộ lời giải là một đường ống ba bước:
+
+```mermaid
+flowchart LR
+    Q["Các truy vấn"] -- "mảng hiệu" --> F["freq[i] = số lần chỉ số i được hỏi"]
+    F -- "sắp tăng dần" --> S["freq đã sắp"]
+    N["nums"] -- "sắp tăng dần" --> M["nums đã sắp"]
+    S --> P["Nhân theo cặp, cộng modulo"]
+    M --> P
+```
+
+### Các bước giải
+
+1. Tạo `diff` độ dài `n + 1`; với mỗi truy vấn `[s, e]`: `diff[s] += 1`, `diff[e + 1] -= 1`.
+2. Cộng dồn `diff` để được `freq[0..n-1]`.
+3. Sắp xếp `nums` và `freq` tăng dần.
+4. Cộng `nums[i] * freq[i]` theo modulo 10⁹ + 7 (C# dùng `long` cho tích).
+5. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + q), hai lần sắp xếp và một lượt qua các truy vấn.
+- **Bộ nhớ:** O(n) cho mảng hiệu và `freq`.
+
+### Sau bài này bạn nên biết
+
+- Khi được tự do sắp đặt, hãy **tách phần cố định (trọng số) khỏi phần chọn được (giá trị)**; thường dẫn tới "sắp xếp rồi ghép cặp".
+- **Bất đẳng thức hoán vị:** tổng tích lớn nhất khi hai dãy cùng chiều, nhỏ nhất khi ngược chiều.
+- **Mảng hiệu** là công cụ chuẩn cho "cộng một hằng số trên nhiều đoạn rồi hỏi giá trị từng điểm".
+- Tích có thể tới 10¹⁰ và tổng tới 10¹⁵: lấy modulo sau mỗi phép cộng; trong JS tích ≤ 10¹⁰ vẫn chính xác với số thực 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [1109. Corporate Flight Bookings](#p1109): mảng hiệu ở dạng thuần nhất.
+- [1094. Car Pooling](#p1094): mảng hiệu để kiểm tra sức chứa theo thời gian.
+- [561. Array Partition](05-toan-va-bit.md#p0561): một bài "sắp xếp rồi ghép cặp" khác, chứng minh bằng đổi chỗ.
+- [2251. Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/): đếm số đoạn phủ một điểm, giải bằng sự kiện đã sắp hoặc tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1590"></a>1590. Make Sum Divisible by P
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/make-sum-divisible-by-p/) · [Lời giải 4 ngôn ngữ](../../medium/1590-make-sum-divisible-by-p/)
+
+### Bài toán hỏi gì
+
+Cho mảng số nguyên dương và số `p`. Hãy bỏ đi một mảng con liên tiếp **ngắn nhất** (có thể rỗng, nhưng không được bỏ cả mảng) để tổng phần còn lại chia hết cho `p`. Trả về độ dài đoạn bỏ đi, hoặc `-1` nếu không làm được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn `(j, i]`, dùng tổng tiền tố để tính tổng mỗi đoạn trong O(1): O(n²), quá chậm với n = 10⁵.
+- **Chuyển sang số dư:** gọi `need = tổng mod p`. Nếu `need = 0`, không cần bỏ gì. Ngược lại, đoạn bị bỏ phải có tổng đồng dư với `need` theo modulo `p`.
+- **Viết theo tiền tố:** tổng đoạn `(j, i]` là `prefix[i] - prefix[j]`, nên điều kiện thành `prefix[j] ≡ prefix[i] - need (mod p)`. Khi đứng ở `i`, câu hỏi là: *số dư `(prefix[i] - need) mod p` đã xuất hiện ở tiền tố nào trước đó?* Đây đúng là câu hỏi của **bảng băm**, giống hệt mẫu "phần bù" trong Two Sum, chỉ khác là làm trên số dư của tổng tiền tố.
+- **Muốn ngắn nhất** thì `j` càng gần `i` càng tốt, nên bảng băm lưu **chỉ số gần nhất** của mỗi số dư (ghi đè mỗi lần gặp lại).
+- **Ràng buộc "không bỏ cả mảng":** đoạn dài `n` không hợp lệ, nên nếu kết quả tốt nhất vẫn là `n` thì trả về `-1`.
+- Giữ tiền tố luôn ở dạng đã lấy modulo để số không tràn.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cách viết tổng một đoạn thành hiệu hai tiền tố.
+- Số học đồng dư: `(a - b) mod p`, xử lý số âm bằng cách cộng thêm `p`.
+- Mẫu "tổng tiền tố + bảng băm" ([560. Subarray Sum Equals K](#p0560), [974. Subarray Sums Divisible by K](#p0974)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 1, 4, 2]`, `p = 6`: tổng 10, `need = 4`.
+
+```mermaid
+flowchart TD
+    S["last = {0: -1}, best = 4"] --> A["i = 0: prefix = 3<br/>cần (3 - 4) mod 6 = 5: chưa có<br/>last[3] = 0"]
+    A --> B["i = 1: prefix = 4<br/>cần 0: có tại -1, độ dài 2<br/>best = 2, last[4] = 1"]
+    B --> C["i = 2: prefix = 8 mod 6 = 2<br/>cần 4: có tại 1, độ dài 1<br/>best = 1, last[2] = 2"]
+    C --> D["i = 3: prefix = 4<br/>cần 0: có tại -1, độ dài 4<br/>best giữ 1, last[4] = 3"]
+    D --> R(["best = 1 < 4, trả về 1 (bỏ phần tử 4)"])
+```
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart LR
+    X["prefix = (prefix + nums[i]) mod p"] --> W["want = (prefix - need + p) mod p"]
+    W --> Q{"want có trong last?"}
+    Q -- "Có, tại j" --> U["best = min(best, i - j)"]
+    Q -- "Không" --> V["bỏ qua"]
+    U --> L["last[prefix] = i"]
+    V --> L
+```
+
+Lưu ý thứ tự: tra cứu trước, ghi `last[prefix] = i` sau, để không ghép tiền tố với chính nó (đoạn rỗng đã được xử lý bằng trường hợp `need = 0`).
+
+### Các bước giải
+
+1. Tính `need = (tổng nums) mod p`; nếu bằng 0 trả về 0.
+2. Khởi tạo `last = {0: -1}`, `prefix = 0`, `best = n`.
+3. Với mỗi `i`: cập nhật `prefix`; tính `want = (prefix - need + p) mod p`; nếu `want` có trong `last` tại `j` thì `best = min(best, i - j)`; rồi gán `last[prefix] = i`.
+4. Trả về `best` nếu `best < n`, ngược lại `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt với thao tác bảng băm trung bình O(1).
+- **Bộ nhớ:** O(min(n, p)) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **tiền tố + bảng băm** mở rộng tự nhiên sang **số dư**: "tổng đoạn ≡ r (mod p)" ⇔ "hai tiền tố có hiệu số dư là r".
+- Muốn đoạn **ngắn nhất** thì lưu chỉ số **gần nhất**; muốn đoạn **dài nhất** thì lưu chỉ số **đầu tiên**.
+- Khởi tạo `{0: -1}` để đại diện tiền tố rỗng, cho phép đoạn bắt đầu từ chỉ số 0.
+- Cẩn thận phép mod với số âm (JS, C# trả về số âm); luôn cộng `p` trước khi mod.
+- Đừng quên ràng buộc phụ của đề (không bỏ cả mảng).
+
+### Bài nâng cao gợi ý
+
+- [974. Subarray Sums Divisible by K](#p0974): đếm số đoạn có tổng chia hết, cùng kỹ thuật số dư tiền tố.
+- [523. Continuous Subarray Sum](#p0523): tìm đoạn dài ít nhất 2 có tổng là bội của k, lưu chỉ số đầu tiên của mỗi số dư.
+- [560. Subarray Sum Equals K](#p0560): mẫu gốc tổng tiền tố + bảng băm.
+- [1658. Minimum Operations to Reduce X to Zero](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/): bỏ phần đầu và phần cuối, đưa về tìm đoạn giữa dài nhất có tổng cho trước.
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)

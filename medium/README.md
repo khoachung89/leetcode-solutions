@@ -1,6 +1,6 @@
 # Medium problems
 
-634 solved. Back to the [main index](../README.md).
+671 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -638,3 +638,40 @@
 | 1493 | [Longest Subarray of 1's After Deleting One Element](1493-longest-subarray-of-1s-after-deleting-one-element/solution.md) | Medium | Array, Dynamic Programming, Sliding Window | Sliding window holding at most one zero |
 | 1497 | [Check If Array Pairs Are Divisible by k](1497-check-if-array-pairs-are-divisible-by-k/solution.md) | Medium | Array, Hash Table, Counting | Count remainders and match r with k - r |
 | 1498 | [Number of Subsequences That Satisfy the Given Sum Condition](1498-number-of-subsequences-that-satisfy-the-given-sum-condition/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sort, then two pointers counting 2^(right-left) subsets per minimum |
+| 1503 | [Last Moment Before All Ants Fall Out of a Plank](1503-last-moment-before-all-ants-fall-out-of-a-plank/solution.md) | Medium | Array, Brainteaser, Simulation | Treat colliding ants as passing through each other |
+| 1504 | [Count Submatrices With All Ones](1504-count-submatrices-with-all-ones/solution.md) | Medium | Array, Dynamic Programming, Stack, Matrix, Monotonic Stack | Column heights per row plus a monotonic stack counting submatrices per bottom-right corner |
+| 1508 | [Range Sum of Sorted Subarray Sums](1508-range-sum-of-sorted-subarray-sums/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting, Prefix Sum | Binary search on the k-th sum with a sliding window over prefix sums |
+| 1509 | [Minimum Difference Between Largest and Smallest Value in Three Moves](1509-minimum-difference-between-largest-and-smallest-value-in-three-moves/solution.md) | Medium | Array, Greedy, Sorting | Sort and try the four ways to drop three extremes |
+| 1513 | [Number of Substrings With Only 1s](1513-number-of-substrings-with-only-1s/solution.md) | Medium | Math, String | Count substrings ending at each position from the current run length |
+| 1514 | [Path with Maximum Probability](1514-path-with-maximum-probability/solution.md) | Medium | Array, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm | Dijkstra with a max-heap on the product of probabilities |
+| 1519 | [Number of Nodes in the Sub-Tree With the Same Label](1519-number-of-nodes-in-the-sub-tree-with-the-same-label/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, Counting, DP on Trees | Iterative DFS: label counter before entering vs after leaving a node |
+| 1524 | [Number of Sub-arrays With Odd Sum](1524-number-of-sub-arrays-with-odd-sum/solution.md) | Medium | Array, Math, Dynamic Programming, Prefix Sum | Count prefix sums by parity |
+| 1525 | [Number of Good Ways to Split a String](1525-number-of-good-ways-to-split-a-string/solution.md) | Medium | Hash Table, String, Dynamic Programming, Bit Manipulation, Prefix Sum | Sweep the split point, tracking distinct letters on each side |
+| 1529 | [Minimum Suffix Flips](1529-minimum-suffix-flips/solution.md) | Medium | String, Greedy | Count the changes between neighbours, starting from '0' |
+| 1530 | [Number of Good Leaf Nodes Pairs](1530-number-of-good-leaf-nodes-pairs/solution.md) | Medium | Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order DFS returning leaf counts per depth |
+| 1535 | [Find the Winner of an Array Game](1535-find-the-winner-of-an-array-game/solution.md) | Medium | Array, Simulation | One-pass champion tracking with a win streak counter |
+| 1536 | [Minimum Swaps to Arrange a Binary Grid](1536-minimum-swaps-to-arrange-a-binary-grid/solution.md) | Medium | Array, Greedy, Matrix | Greedy: trailing-zero counts, bubble the nearest fitting row up |
+| 1540 | [Can Convert String in K Moves](1540-can-convert-string-in-k-moves/solution.md) | Medium | Hash Table, String | Count positions per shift amount; repeated shifts wait 26 moves each |
+| 1541 | [Minimum Insertions to Balance a Parentheses String](1541-minimum-insertions-to-balance-a-parentheses-string/solution.md) | Medium | String, Stack, Greedy, Bracket Sequences | Greedy scan counting open brackets, reading ')' in pairs |
+| 1545 | [Find Kth Bit in Nth Binary String](1545-find-kth-bit-in-nth-binary-string/solution.md) | Medium | String, Recursion, Simulation | Mirror k into the left half, tracking inversions |
+| 1546 | [Maximum Number of Non-Overlapping Subarrays With Sum Equals Target](1546-maximum-number-of-non-overlapping-subarrays-with-sum-equals-target/solution.md) | Medium | Array, Hash Table, Greedy, Prefix Sum | Greedy earliest end with a resettable prefix-sum set |
+| 1551 | [Minimum Operations to Make Array Equal](1551-minimum-operations-to-make-array-equal/solution.md) | Medium | Math | Closed form: sum of distances to the mean |
+| 1552 | [Magnetic Force Between Two Balls](1552-magnetic-force-between-two-balls/solution.md) | Medium | Array, Binary Search, Sorting | Binary search on the answer with a greedy feasibility check |
+| 1557 | [Minimum Number of Vertices to Reach All Nodes](1557-minimum-number-of-vertices-to-reach-all-nodes/solution.md) | Medium | Graph Theory, Directed Acyclic Graph | Collect the vertices with in-degree zero |
+| 1558 | [Minimum Numbers of Function Calls to Make Target Array](1558-minimum-numbers-of-function-calls-to-make-target-array/solution.md) | Medium | Array, Greedy, Bit Manipulation | Count set bits, plus the shared doublings of the widest number |
+| 1559 | [Detect Cycles in 2D Grid](1559-detect-cycles-in-2d-grid/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Union-find over same-letter neighbours; an edge inside one set closes a cycle |
+| 1561 | [Maximum Number of Coins You Can Get](1561-maximum-number-of-coins-you-can-get/solution.md) | Medium | Array, Math, Greedy, Sorting, Game Theory | Sort; give Bob the smallest third and take every second pile of the rest |
+| 1562 | [Find Latest Group of Size M](1562-find-latest-group-of-size-m/solution.md) | Medium | Array, Hash Table, Binary Search, Simulation | Track group lengths at the group ends and a count of size-m groups |
+| 1567 | [Maximum Length of Subarray With Positive Product](1567-maximum-length-of-subarray-with-positive-product/solution.md) | Medium | Array, Dynamic Programming, Greedy | DP on positive and negative run lengths |
+| 1573 | [Number of Ways to Split a String](1573-number-of-ways-to-split-a-string/solution.md) | Medium | Math, String | Count gaps between the boundary ones |
+| 1574 | [Shortest Subarray to be Removed to Make Array Sorted](1574-shortest-subarray-to-be-removed-to-make-array-sorted/solution.md) | Medium | Array, Two Pointers, Binary Search, Stack, Monotonic Stack | Sorted prefix and suffix joined with two pointers |
+| 1577 | [Number of Ways Where Square of Number Is Equal to Product of Two Numbers](1577-number-of-ways-where-square-of-number-is-equal-to-product-of-two-numbers/solution.md) | Medium | Array, Hash Table, Math, Two Pointers | Frequency map of the other array, pair counting |
+| 1578 | [Minimum Time to Make Rope Colorful](1578-minimum-time-to-make-rope-colorful/solution.md) | Medium | Array, String, Dynamic Programming, Greedy | Greedy: keep the costliest balloon of each run |
+| 1583 | [Count Unhappy Friends](1583-count-unhappy-friends/solution.md) | Medium | Array, Simulation | Preference rank table, check friends preferred over the partner |
+| 1584 | [Min Cost to Connect All Points](1584-min-cost-to-connect-all-points/solution.md) | Medium | Array, Union-Find, Graph Theory, Minimum Spanning Tree, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm | Dense Prim's MST in O(n^2) without a heap |
+| 1589 | [Maximum Sum Obtained of Any Permutation](1589-maximum-sum-obtained-of-any-permutation/solution.md) | Medium | Array, Greedy, Sorting, Prefix Sum | Difference array for index frequencies, then pair sorted values with sorted frequencies |
+| 1590 | [Make Sum Divisible by P](1590-make-sum-divisible-by-p/solution.md) | Medium | Array, Hash Table, Prefix Sum | Prefix remainders in a hash map (latest index per remainder) |
+| 1593 | [Split a String Into the Max Number of Unique Substrings](1593-split-a-string-into-the-max-number-of-unique-substrings/solution.md) | Medium | Hash Table, String, Backtracking | Backtracking with a used set and pruning |
+| 1594 | [Maximum Non Negative Product in a Matrix](1594-maximum-non-negative-product-in-a-matrix/solution.md) | Medium | Array, Dynamic Programming, Matrix | Grid DP tracking max and min products |
+| 1599 | [Maximum Profit of Operating a Centennial Wheel](1599-maximum-profit-of-operating-a-centennial-wheel/solution.md) | Medium | Array, Simulation | Step-by-step simulation tracking the best prefix |
+| 1600 | [Throne Inheritance](1600-throne-inheritance/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Design | Family tree with lazy death marks, preorder DFS |
