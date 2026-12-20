@@ -1,0 +1,12 @@
+{
+  "function": "exclusiveTime",
+  "cases": [
+    {"input": [2, ["0:start:0", "1:start:2", "1:end:5", "0:end:6"]], "output": [3, 4]},
+    {"input": [1, ["0:start:0", "0:start:2", "0:end:5", "0:start:6", "0:end:6", "0:end:7"]], "output": [8]},
+    {"input": [2, ["0:start:0", "0:start:2", "0:end:5", "1:start:6", "1:end:6", "0:end:7"]], "output": [7, 1]},
+    {"input": [1, ["0:start:0", "0:end:0"]], "output": [1]},
+    {"input": [3, ["0:start:0", "0:end:3", "1:start:4", "1:end:4", "2:start:10", "2:end:19"]], "output": [4, 1, 10]},
+    {"input": [3, ["0:start:0", "1:start:1", "2:start:2", "2:end:2", "1:end:3", "0:end:4"]], "output": [2, 2, 1]},
+    {"input": [2, ["1:start:0", "0:start:5", "0:end:5", "1:end:1000000000"]], "output": [1, 1000000000]}
+  ]
+}

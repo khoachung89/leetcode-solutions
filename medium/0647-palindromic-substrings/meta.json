@@ -1,0 +1,8 @@
+{
+  "id": 647,
+  "title": "Palindromic Substrings",
+  "slug": "palindromic-substrings",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Dynamic Programming"],
+  "technique": "Expand around every center"
+}

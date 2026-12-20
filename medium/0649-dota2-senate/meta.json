@@ -1,0 +1,8 @@
+{
+  "id": 649,
+  "title": "Dota2 Senate",
+  "slug": "dota2-senate",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy", "Queue"],
+  "technique": "Two queues of turn indices (greedy ban of the next opponent)"
+}

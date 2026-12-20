@@ -1,0 +1,8 @@
+{
+  "id": 639,
+  "title": "Decode Ways II",
+  "slug": "decode-ways-ii",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Linear DP with per-character and per-pair counts"
+}

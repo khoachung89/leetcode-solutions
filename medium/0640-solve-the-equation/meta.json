@@ -1,0 +1,8 @@
+{
+  "id": 640,
+  "title": "Solve the Equation",
+  "slug": "solve-the-equation",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Simulation", "Linear Algebra"],
+  "technique": "Parse each side into (x coefficient, constant)"
+}

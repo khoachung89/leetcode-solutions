@@ -1,0 +1,17 @@
+{
+  "function": "solveEquation",
+  "cases": [
+    {"input": ["x+5-3+x=6+x-2"], "output": "x=2"},
+    {"input": ["x=x"], "output": "Infinite solutions"},
+    {"input": ["2x=x"], "output": "x=0"},
+    {"input": ["x=x+2"], "output": "No solution"},
+    {"input": ["-x=-1"], "output": "x=1"},
+    {"input": ["0x=0"], "output": "Infinite solutions"},
+    {"input": ["0x=5"], "output": "No solution"},
+    {"input": ["3x-12=0"], "output": "x=4"},
+    {"input": ["-2x+3=x-6"], "output": "x=3"},
+    {"input": ["10x=-20"], "output": "x=-2"},
+    {"input": ["1=x"], "output": "x=1"},
+    {"input": ["x+x+x=-x-x-x+0"], "output": "x=0"}
+  ]
+}

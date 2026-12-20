@@ -1,0 +1,8 @@
+{
+  "id": 645,
+  "title": "Set Mismatch",
+  "slug": "set-mismatch",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Bit Manipulation", "Sorting"],
+  "technique": "Counting array over values 1..n"
+}

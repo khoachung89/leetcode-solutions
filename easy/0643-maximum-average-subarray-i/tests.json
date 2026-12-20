@@ -1,0 +1,14 @@
+{
+  "function": "findMaxAverage",
+  "judge": {"mode": "float"},
+  "cases": [
+    {"input": [[1, 12, -5, -6, 50, 3], 4], "output": 12.75},
+    {"input": [[5], 1], "output": 5.0},
+    {"input": [[-1], 1], "output": -1.0},
+    {"input": [[-3, -1, -2], 2], "output": -1.5},
+    {"input": [[4, 0, 4, 3, 3], 5], "output": 2.8},
+    {"input": [[0, 1, 1, 3, 3], 4], "output": 2.0},
+    {"input": [[10000, 10000, -10000, 10000], 2], "output": 10000.0},
+    {"input": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3], "output": 9.0}
+  ]
+}
