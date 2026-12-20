@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: npm install -g typescript@5
+      - run: python3 tools/run_tests.py --quiet
+      - name: README is up to date
+        run: |
+          python3 tools/gen_readme.py
+          git diff --exit-code -- README.md easy/README.md medium/README.md hard/README.md

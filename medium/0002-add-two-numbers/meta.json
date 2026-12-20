@@ -1,0 +1,8 @@
+{
+  "id": 2,
+  "title": "Add Two Numbers",
+  "slug": "add-two-numbers",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Math", "Recursion"],
+  "technique": "Digit-by-digit addition with a carry, building a new list"
+}

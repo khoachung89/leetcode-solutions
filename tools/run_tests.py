@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""Run every solution (Python, JavaScript, TypeScript, C#) against its tests.json.
+
+Usage:
+  python3 tools/run_tests.py                      # all problems, all languages
+  python3 tools/run_tests.py easy/0001-two-sum    # one or more problem folders
+  python3 tools/run_tests.py medium --lang py,ts  # a difficulty folder, some languages
+
+tests.json format
+-----------------
+{
+  "function": "twoSum",                       # method name (C# matches it case-insensitively)
+  "types": {"args": ["ListNode", null], "return": "ListNode"},   # optional: ListNode, TreeNode, ListNode[]
+  "judge": {"mode": "exact"},                 # optional, see JUDGE MODES below
+  "cases": [{"input": [[2, 7, 11, 15], 9], "output": [0, 1]}]
+}
+A case may carry "accept": [...] to list every acceptable answer instead of "output".
+Design problems use {"design": true, "cases": [{"ops": [...], "args": [[...], ...], "output": [...]}]}.
+
+JUDGE MODES
+  exact             return value must equal output
+  float             like exact, numbers compared with 1e-5 tolerance
+  unordered         return is a list; order of its items does not matter
+  unordered_nested  return is a list of lists; order inside and between them does not matter
+  inplace           function mutates argument "arg"; compare that argument to output
+  k_prefix          function returns k and keeps the answer in the first k items of argument "arg";
+                    output is that prefix ("sorted": true if the prefix order does not matter)
+"""
+import argparse
+import copy
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.join(ROOT, "tools")
+BUILD = os.path.join(ROOT, "build")
+DIFFICULTIES = ("easy", "medium", "hard")
+LANGS = ("py", "js", "ts", "cs")
+FILES = {"py": "solution.py", "js": "solution.js", "ts": "solution.ts", "cs": "Solution.cs"}
+REQUIRED = ["solution.py", "solution.js", "solution.ts", "Solution.cs", "solution.md", "tests.json", "meta.json"]
+CHUNK = 40
+
+sys.path.insert(0, TOOLS)
+
+
+# ---------------------------------------------------------------- python worker
+def _py_to_in(value, typ):
+    import structures as S
+    if typ == "ListNode":
+        return S.build_list(value)
+    if typ == "TreeNode":
+        return S.build_tree(value)
+    if typ == "ListNode[]":
+        return [S.build_list(v) for v in value]
+    return value
+
+
+def _py_to_out(value, typ=None):
+    import structures as S
+    if isinstance(value, S.ListNode) or (value is None and typ == "ListNode"):
+        return S.list_to_array(value)
+    if isinstance(value, S.TreeNode) or (value is None and typ == "TreeNode"):
+        return S.tree_to_array(value)
+    if isinstance(value, (list, tuple, set, frozenset)):
+        sub = typ[:-2] if typ and typ.endswith("[]") else None
+        return [_py_to_out(v, sub) for v in value]
+    if isinstance(value, dict):
+        return {str(k): _py_to_out(v) for k, v in value.items()}
+    return value
+
+
+def _py_run_case(mod, spec, tc):
+    if spec.get("design"):
+        out, obj = [], None
+        for i, op in enumerate(tc["ops"]):
+            args = copy.deepcopy(tc["args"][i]) if i < len(tc["args"]) else []
+            if i == 0:
+                obj = getattr(mod, op)(*args)
+                out.append(None)
+            else:
+                out.append(_py_to_out(getattr(obj, op)(*args)))
+        return {"ret": out, "args": []}
+    types = spec.get("types", {})
+    arg_types = types.get("args", [])
+    args = [_py_to_in(v, arg_types[i] if i < len(arg_types) else None)
+            for i, v in enumerate(copy.deepcopy(tc["input"]))]
+    ret = getattr(mod.Solution(), spec["function"])(*args)
+    return {"ret": _py_to_out(ret, types.get("return")),
+            "args": [_py_to_out(a, arg_types[i] if i < len(arg_types) else None) for i, a in enumerate(args)]}
+
+
+def py_worker(manifest_path):
+    sys.setrecursionlimit(100000)
+    report = {}
+    for item in json.load(open(manifest_path)):
+        try:
+            spec = json.load(open(item["tests"]))
+            name = "sol_" + re.sub(r"\W", "_", item["key"])
+            mspec = importlib.util.spec_from_file_location(name, item["file"])
+            mod = importlib.util.module_from_spec(mspec)
+            mspec.loader.exec_module(mod)
+            results = []
+            for tc in spec["cases"]:
+                try:
+                    results.append(_py_run_case(mod, spec, tc))
+                except Exception as e:  # noqa: BLE001
+                    results.append({"error": f"{type(e).__name__}: {e}"})
+            report[item["key"]] = {"results": results}
+        except Exception as e:  # noqa: BLE001
+            report[item["key"]] = {"error": f"{type(e).__name__}: {e}"}
+    sys.stdout.write(json.dumps(report))
+
+
+# ---------------------------------------------------------------- comparison
+def _eq(a, b, tol=None):
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) <= tol if tol is not None else a == b
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_eq(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_eq(a[k], b[k], tol) for k in a)
+    return a == b
+
+
+def _key(v):
+    return json.dumps(v, sort_keys=True)
+
+
+def _deep_sort(v):
+    if isinstance(v, list):
+        return sorted((_deep_sort(x) for x in v), key=_key)
+    return v
+
+
+def judge(spec, tc, res):
+    """Return None when the result is accepted, else a short reason."""
+    if "error" in res:
+        return res["error"]
+    j = spec.get("judge") or {"mode": "exact"}
+    mode = j.get("mode", "exact")
+    expected = tc.get("accept", [tc.get("output")])
+    tol = 1e-5 if mode == "float" else None
+    if mode == "inplace":
+        got = res["args"][j.get("arg", 0)]
+    elif mode == "k_prefix":
+        k = res["ret"]
+        if not isinstance(k, int):
+            return f"expected an int k, got {k!r}"
+        got = res["args"][j.get("arg", 0)][:k]
+        if j.get("sorted"):
+            got = sorted(got, key=_key)
+            expected = [sorted(e, key=_key) for e in expected]
+    else:
+        got = res["ret"]
+    if mode == "unordered":
+        if not isinstance(got, list):
+            return f"expected a list, got {got!r}"
+        got = sorted(got, key=_key)
+        expected = [sorted(e, key=_key) for e in expected]
+    elif mode == "unordered_nested":
+        if not isinstance(got, list):
+            return f"expected a list, got {got!r}"
+        got = _deep_sort(got)
+        expected = [_deep_sort(e) for e in expected]
+    if any(_eq(got, e, tol) for e in expected):
+        return None
+    shown = json.dumps(got)
+    shown = shown if len(shown) < 200 else shown[:200] + "..."
+    want = json.dumps(expected[0] if len(expected) == 1 else expected)
+    want = want if len(want) < 200 else want[:200] + "..."
+    return f"got {shown}, want {want}"
+
+
+# ---------------------------------------------------------------- language drivers
+def _run(cmd, timeout, cwd=ROOT):
+    try:
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        return p.returncode, p.stdout, p.stderr
+    except subprocess.TimeoutExpired:
+        return -1, "", f"timed out after {timeout}s"
+
+
+def _chunked_worker(items, cmd_prefix, timeout):
+    report = {}
+    for start in range(0, len(items), CHUNK):
+        chunk = items[start:start + CHUNK]
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(chunk, f)
+        code, out, err = _run(cmd_prefix + [f.name], timeout)
+        os.unlink(f.name)
+        try:
+            report.update(json.loads(out))
+        except ValueError:
+            for it in chunk:
+                report[it["key"]] = {"error": (err or out or f"exit {code}").strip()[-400:]}
+    return report
+
+
+def run_py(problems):
+    items = [{"key": p, "file": os.path.join(ROOT, p, FILES["py"]), "tests": os.path.join(ROOT, p, "tests.json")}
+             for p in problems]
+    return _chunked_worker(items, [sys.executable, os.path.abspath(__file__), "--py-worker"], 300)
+
+
+def run_js(problems):
+    items = [{"key": p, "file": os.path.join(ROOT, p, FILES["js"]), "tests": os.path.join(ROOT, p, "tests.json")}
+             for p in problems]
+    return _chunked_worker(items, ["node", os.path.join(TOOLS, "js", "runner.js")], 300)
+
+
+def run_ts(problems):
+    out_dir = os.path.join(BUILD, "ts")
+    shutil.rmtree(out_dir, ignore_errors=True)
+    tsc = shutil.which("tsc") or "tsc"
+    code, out, err = _run([tsc, "-p", os.path.join(TOOLS, "ts", "tsconfig.json")], 600)
+    compile_errors = {}
+    for line in (out + err).splitlines():
+        m = re.match(r"^(?:\.\./\.\./)?((?:easy|medium|hard)/[^/]+)/solution\.ts\(\d+,\d+\): error (.*)$", line.strip())
+        if m:
+            compile_errors.setdefault(m.group(1), m.group(0))
+        elif "error TS" in line and not compile_errors.get("_global"):
+            compile_errors["_global"] = line.strip()
+    report = {}
+    runnable = []
+    for p in problems:
+        if p in compile_errors:
+            report[p] = {"error": "tsc: " + compile_errors[p]}
+        else:
+            runnable.append({"key": p, "file": os.path.join(out_dir, p, "solution.js"),
+                             "tests": os.path.join(ROOT, p, "tests.json")})
+    report.update(_chunked_worker(runnable, ["node", os.path.join(TOOLS, "js", "runner.js")], 300))
+    return report
+
+
+USING_RE = re.compile(r"^\s*using\s+(static\s+)?[\w.]+\s*;\s*$")
+
+
+def _cs_ns(problem):
+    return "LC.P" + re.sub(r"\W", "_", os.path.basename(problem))
+
+
+def run_cs(problems):
+    gen = os.path.join(BUILD, "cs", "gen")
+    shutil.rmtree(gen, ignore_errors=True)
+    os.makedirs(gen, exist_ok=True)
+    gen_files = {}
+    for p in problems:
+        src = open(os.path.join(ROOT, p, FILES["cs"]), encoding="utf-8").read().splitlines()
+        usings = [l for l in src if USING_RE.match(l)]
+        body = [l for l in src if not USING_RE.match(l)]
+        name = re.sub(r"\W", "_", p) + ".cs"
+        with open(os.path.join(gen, name), "w", encoding="utf-8") as f:
+            f.write("\n".join(usings) + f"\nnamespace {_cs_ns(p)}\n{{\n" + "\n".join(body) + "\n}\n")
+        gen_files[name] = p
+    report = {}
+    proj = os.path.join(TOOLS, "cs", "Harness.csproj")
+    for _attempt in range(3):
+        code, out, err = _run(["dotnet", "build", proj, "-c", "Release", "-nologo", "-v", "q", "-clp:NoSummary"], 900)
+        if code == 0:
+            break
+        bad = set()
+        for line in (out + err).splitlines():
+            m = re.search(r"gen/([^/(]+\.cs)\(\d+,\d+\): error (.*?)(?: \[|$)", line)
+            if m and m.group(1) in gen_files:
+                p = gen_files[m.group(1)]
+                bad.add(m.group(1))
+                report.setdefault(p, {"error": "csc: " + m.group(2).strip()})
+        if not bad:
+            msg = (out + err).strip()[-600:]
+            return {p: {"error": "C# build failed: " + msg} for p in problems if p not in report} | report
+        for name in bad:
+            os.unlink(os.path.join(gen, name))
+            del gen_files[name]
+    else:
+        return {p: report.get(p, {"error": "C# build failed"}) for p in problems}
+    dll = os.path.join(BUILD, "cs", "bin", "Release", "net8.0", "Harness.dll")
+    items = [{"key": p, "ns": _cs_ns(p), "tests": os.path.join(ROOT, p, "tests.json")}
+             for p in problems if p not in report]
+    report.update(_chunked_worker(items, ["dotnet", dll], 300))
+    return report
+
+
+DRIVERS = {"py": run_py, "js": run_js, "ts": run_ts, "cs": run_cs}
+
+
+# ---------------------------------------------------------------- main
+def discover(paths):
+    found = []
+    targets = paths or list(DIFFICULTIES)
+    for t in targets:
+        t = os.path.relpath(os.path.abspath(t), ROOT)
+        full = os.path.join(ROOT, t)
+        if os.path.isfile(os.path.join(full, "tests.json")) or os.path.isfile(os.path.join(full, "meta.json")):
+            found.append(t)
+        elif os.path.isdir(full):
+            for d in sorted(os.listdir(full)):
+                if os.path.isdir(os.path.join(full, d)) and re.match(r"^\d{4}-", d):
+                    found.append(os.path.join(t, d))
+    return sorted(set(found), key=lambda p: os.path.basename(p))
+
+
+def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--py-worker":
+        py_worker(sys.argv[2])
+        return 0
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("paths", nargs="*", help="problem folders or difficulty folders (default: all)")
+    ap.add_argument("--lang", default=",".join(LANGS), help="comma list of py,js,ts,cs")
+    ap.add_argument("--quiet", action="store_true", help="only print failures and the summary")
+    a = ap.parse_args()
+    langs = [l for l in a.lang.split(",") if l]
+    problems = discover(a.paths)
+    if not problems:
+        print("no problems found")
+        return 1
+
+    failures = {}
+    ready = []
+    for p in problems:
+        missing = [f for f in REQUIRED if not os.path.isfile(os.path.join(ROOT, p, f))]
+        if missing:
+            failures.setdefault(p, []).append(f"missing files: {', '.join(missing)}")
+        else:
+            ready.append(p)
+
+    specs = {}
+    for p in list(ready):
+        try:
+            specs[p] = json.load(open(os.path.join(ROOT, p, "tests.json")))
+            if not specs[p].get("cases"):
+                raise ValueError("no cases")
+        except Exception as e:  # noqa: BLE001
+            failures.setdefault(p, []).append(f"bad tests.json: {e}")
+            ready.remove(p)
+
+    totals = {l: [0, 0] for l in langs}
+    for lang in langs:
+        report = DRIVERS[lang](ready)
+        for p in ready:
+            r = report.get(p, {"error": "no result"})
+            totals[lang][1] += 1
+            if "error" in r:
+                failures.setdefault(p, []).append(f"[{lang}] {r['error']}")
+                continue
+            bad = []
+            for i, (tc, res) in enumerate(zip(specs[p]["cases"], r["results"])):
+                why = judge(specs[p], tc, res)
+                if why:
+                    bad.append(f"case {i + 1}: {why}")
+            if len(r["results"]) != len(specs[p]["cases"]):
+                bad.append("result count mismatch")
+            if bad:
+                failures.setdefault(p, []).append(f"[{lang}] " + "; ".join(bad[:3]))
+            else:
+                totals[lang][0] += 1
+
+    for p in problems:
+        if p in failures:
+            print(f"FAIL {p}")
+            for f in failures[p]:
+                print(f"     {f}")
+        elif not a.quiet:
+            print(f"ok   {p} ({sum(len(specs[p]['cases']) for _ in [0])} cases)")
+    print()
+    print(f"{len(problems)} problems, {len(problems) - len(failures)} fully passing")
+    for l in langs:
+        print(f"  {l}: {totals[l][0]}/{totals[l][1]} passing")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

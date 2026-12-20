@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "commonjs",
+    "strict": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "rootDir": "../..",
+    "outDir": "../../build/ts",
+    "types": []
+  },
+  "include": ["structures.ts", "../../easy/*/solution.ts", "../../medium/*/solution.ts", "../../hard/*/solution.ts"]
+}
