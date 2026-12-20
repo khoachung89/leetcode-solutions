@@ -1,0 +1,8 @@
+{
+  "id": 1816,
+  "title": "Truncate Sentence",
+  "slug": "truncate-sentence",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Count spaces until the k-th one"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1824,
+  "title": "Minimum Sideway Jumps",
+  "slug": "minimum-sideway-jumps",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy"],
+  "technique": "Rolling DP over three lanes"
+}

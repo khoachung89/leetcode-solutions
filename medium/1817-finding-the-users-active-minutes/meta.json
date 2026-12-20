@@ -1,0 +1,8 @@
+{
+  "id": 1817,
+  "title": "Finding the Users Active Minutes",
+  "slug": "finding-the-users-active-minutes",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Hash map of sets, then count by set size"
+}

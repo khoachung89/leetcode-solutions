@@ -1,0 +1,8 @@
+{
+  "id": 1818,
+  "title": "Minimum Absolute Sum Difference",
+  "slug": "minimum-absolute-sum-difference",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Sorting", "Ordered Set"],
+  "technique": "Sorted copy and binary search for the best single replacement"
+}
