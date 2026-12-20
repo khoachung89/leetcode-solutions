@@ -1,0 +1,12 @@
+{
+  "function": "isItPossible",
+  "cases": [
+    {"input": ["ac", "b"], "output": false},
+    {"input": ["abcc", "aab"], "output": true},
+    {"input": ["abcde", "fghij"], "output": true},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["aa", "ab"], "output": false},
+    {"input": ["ab", "abc"], "output": true},
+    {"input": ["aaaa", "bcdefg"], "output": false}
+  ]
+}

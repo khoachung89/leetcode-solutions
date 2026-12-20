@@ -1,0 +1,8 @@
+{
+  "id": 2541,
+  "title": "Minimum Operations to Make Array Equal II",
+  "slug": "minimum-operations-to-make-array-equal-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy"],
+  "technique": "Balance of surplus and deficit in steps of k"
+}

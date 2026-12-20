@@ -1,0 +1,8 @@
+{
+  "id": 2531,
+  "title": "Make Number of Distinct Characters Equal",
+  "slug": "make-number-of-distinct-characters-equal",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Try all 26 x 26 letter swaps on count arrays"
+}
