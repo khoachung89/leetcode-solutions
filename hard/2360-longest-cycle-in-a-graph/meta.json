@@ -1,0 +1,8 @@
+{
+  "id": 2360,
+  "title": "Longest Cycle in a Graph",
+  "slug": "longest-cycle-in-a-graph",
+  "difficulty": "Hard",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory", "Topological Sort", "Kosaraju's Algorithm", "Tarjan's SCC Algorithm"],
+  "technique": "Walk each functional-graph path once with global timestamps"
+}

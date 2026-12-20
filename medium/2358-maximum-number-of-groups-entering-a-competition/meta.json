@@ -1,0 +1,8 @@
+{
+  "id": 2358,
+  "title": "Maximum Number of Groups Entering a Competition",
+  "slug": "maximum-number-of-groups-entering-a-competition",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Binary Search", "Greedy"],
+  "technique": "Largest k with k(k+1)/2 <= n"
+}

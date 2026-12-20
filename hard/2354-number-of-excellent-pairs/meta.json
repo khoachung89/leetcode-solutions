@@ -1,0 +1,8 @@
+{
+  "id": 2354,
+  "title": "Number of Excellent Pairs",
+  "slug": "number-of-excellent-pairs",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Binary Search", "Bit Manipulation"],
+  "technique": "Bit-count identity, then count buckets by popcount"
+}

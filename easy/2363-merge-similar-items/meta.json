@@ -1,0 +1,8 @@
+{
+  "id": 2363,
+  "title": "Merge Similar Items",
+  "slug": "merge-similar-items",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting", "Ordered Set"],
+  "technique": "Counting array indexed by value"
+}
