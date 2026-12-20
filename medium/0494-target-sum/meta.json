@@ -1,0 +1,8 @@
+{
+  "id": 494,
+  "title": "Target Sum",
+  "slug": "target-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Knapsack Problem", "0-1 Knapsack"],
+  "technique": "Reduce to subset sum, 0/1 knapsack count"
+}

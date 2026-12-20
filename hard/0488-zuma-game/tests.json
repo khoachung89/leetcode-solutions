@@ -1,0 +1,15 @@
+{
+  "function": "findMinStep",
+  "cases": [
+    {"input": ["WRRBBW", "RB"], "output": -1},
+    {"input": ["WWRRBBWW", "WRBRW"], "output": 2},
+    {"input": ["G", "GGGGG"], "output": 2},
+    {"input": ["RBYYBBRRB", "YRBGB"], "output": 3},
+    {"input": ["RRWWRRBBRR", "WB"], "output": 2},
+    {"input": ["R", "R"], "output": -1},
+    {"input": ["RR", "R"], "output": 1},
+    {"input": ["RWYWRRWRR", "YRY"], "output": 3},
+    {"input": ["RRYGGYYRRYGGYYRR", "GGBBB"], "output": 5},
+    {"input": ["RRGGBBYYWWRRGGBB", "RGBYW"], "output": -1}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 488,
+  "title": "Zuma Game",
+  "slug": "zuma-game",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Stack", "Breadth-First Search", "Memoization"],
+  "technique": "BFS over board states with pruned insertions"
+}
