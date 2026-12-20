@@ -1,0 +1,8 @@
+{
+  "id": 166,
+  "title": "Fraction to Recurring Decimal",
+  "slug": "fraction-to-recurring-decimal",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "String"],
+  "technique": "Long division, remembering where each remainder first appeared"
+}

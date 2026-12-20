@@ -1,0 +1,8 @@
+{
+  "id": 151,
+  "title": "Reverse Words in a String",
+  "slug": "reverse-words-in-a-string",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Scan from the right, cutting out each word with two pointers"
+}

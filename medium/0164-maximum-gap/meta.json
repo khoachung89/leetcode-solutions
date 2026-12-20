@@ -1,0 +1,8 @@
+{
+  "id": 164,
+  "title": "Maximum Gap",
+  "slug": "maximum-gap",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Bucket Sort", "Radix Sort", "Pigeonhole Principle"],
+  "technique": "Pigeonhole buckets keeping only each bucket's min and max"
+}
