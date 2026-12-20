@@ -1,0 +1,8 @@
+{
+  "id": 2342,
+  "title": "Max Sum of a Pair With Equal Sum of Digits",
+  "slug": "max-sum-of-a-pair-with-equal-sum-of-digits",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Hash map from digit sum to the largest value seen"
+}

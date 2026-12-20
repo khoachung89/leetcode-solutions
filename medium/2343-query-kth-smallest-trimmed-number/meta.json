@@ -1,0 +1,8 @@
+{
+  "id": 2343,
+  "title": "Query Kth Smallest Trimmed Number",
+  "slug": "query-kth-smallest-trimmed-number",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Divide and Conquer", "Sorting", "Heap (Priority Queue)", "Radix Sort", "Quickselect"],
+  "technique": "LSD radix sort, keeping the order after each digit"
+}

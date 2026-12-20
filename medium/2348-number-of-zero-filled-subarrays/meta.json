@@ -1,0 +1,8 @@
+{
+  "id": 2348,
+  "title": "Number of Zero-Filled Subarrays",
+  "slug": "number-of-zero-filled-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Count subarrays ending at each index via the current zero run"
+}

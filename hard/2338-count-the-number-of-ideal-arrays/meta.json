@@ -1,0 +1,8 @@
+{
+  "id": 2338,
+  "title": "Count the Number of Ideal Arrays",
+  "slug": "count-the-number-of-ideal-arrays",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Combinatorics", "Number Theory", "Prime Factorization", "Fermat's Little Theorem"],
+  "technique": "Per last value, stars and bars on each prime exponent"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2344,
+  "title": "Minimum Deletions to Make Array Divisible",
+  "slug": "minimum-deletions-to-make-array-divisible",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Sorting", "Heap (Priority Queue)", "Number Theory", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "GCD of the targets, smallest divisor in nums, count smaller elements"
+}

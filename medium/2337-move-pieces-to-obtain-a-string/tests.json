@@ -1,0 +1,15 @@
+{
+  "function": "canChange",
+  "cases": [
+    {"input": ["_L__R__R_", "L______RR"], "output": true},
+    {"input": ["R_L_", "__LR"], "output": false},
+    {"input": ["_R", "R_"], "output": false},
+    {"input": ["___", "___"], "output": true},
+    {"input": ["L", "L"], "output": true},
+    {"input": ["_L", "L_"], "output": true},
+    {"input": ["R_L", "_RL"], "output": true},
+    {"input": ["RL", "LR"], "output": false},
+    {"input": ["_L_", "L__"], "output": true},
+    {"input": ["L_", "__"], "output": false}
+  ]
+}
