@@ -51,6 +51,8 @@ flowchart TD
 | 1268 | [Search Suggestions System](#p1268) | Trung bình | Sort, then lower-bound binary search per prefix |
 | 1707 | [Maximum XOR With an Element From Array](#p1707) | Khó | Offline queries sorted by limit + binary trie, greedy from the top bit |
 | 1803 | [Count Pairs With XOR in a Range](#p1803) | Khó | Binary trie counting pairs with XOR below a limit |
+| 1938 | [Maximum Genetic Difference Query](#p1938) | Khó | Offline DFS with a binary trie that holds the root-to-node path |
+| 1948 | [Delete Duplicate Folders in System](#p1948) | Khó | Trie plus canonical subtree ids (sorted child signatures) counted in a hash map |
 
 ---
 
@@ -407,8 +409,8 @@ Ví dụ tại `cur = 13` với `n = 13`: `130 > 13`, và `14 > 13` nên leo lê
 - [472. Concatenated Words](#p0472) (Depth-First Search, Trie)
 - [676. Implement Magic Dictionary](#p0676) (Depth-First Search, Trie)
 - [1233. Remove Sub-Folders from the Filesystem](04-xu-ly-chuoi.md#p1233) (Depth-First Search, Trie)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Trie)
-- [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search)
+- [1938. Maximum Genetic Difference Query](#p1938) (Depth-First Search, Trie)
+- [1948. Delete Duplicate Folders in System](#p1948) (Depth-First Search, Trie)
 
 ---
 
@@ -486,11 +488,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, Trie)
+- [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Hash Table, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, Trie)
-- [491. Non-decreasing Subsequences](09-quay-lui.md#p0491) (Array, Bit Manipulation, Hash Table)
 
 ---
 
@@ -668,11 +670,11 @@ Mỗi mũi tên là một bước "từ điểm cắt `j` hợp lệ, đoạn `w
 ### Bài liên quan (cùng tag)
 
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Sorting, String, Trie)
+- [1948. Delete Duplicate Folders in System](#p1948) (Array, Depth-First Search, Sorting, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String, Trie)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Depth-First Search, Sorting, String)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Sorting, String, Trie)
-- [720. Longest Word in Dictionary](#p0720) (Array, Sorting, String, Trie)
 
 ---
 
@@ -839,8 +841,8 @@ flowchart TD
 - [211. Design Add and Search Words Data Structure](#p0211) (Depth-First Search, Design, String, Trie)
 - [677. Map Sum Pairs](#p0677) (Design, Hash Table, String, Trie)
 - [745. Prefix and Suffix Search](#p0745) (Design, Hash Table, String, Trie)
+- [1948. Delete Duplicate Folders in System](#p1948) (Depth-First Search, Hash Table, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
 
 ---
 
@@ -994,10 +996,10 @@ flowchart TD
 
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Sorting, String, Trie)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Hash Table, Sorting, String, Trie)
+- [1948. Delete Duplicate Folders in System](#p1948) (Array, Hash Table, Sorting, String, Trie)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
-- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
 
 ---
 
@@ -1413,7 +1415,7 @@ flowchart LR
 
 - [421. Maximum XOR of Two Numbers in an Array](#p0421): bài gốc về trie nhị phân và XOR lớn nhất.
 - [1697. Checking Existence of Edge Length Limited Paths](14-do-thi-bfs-dfs.md#p1697): cùng kỹ thuật sắp xếp truy vấn theo ngưỡng, nhưng kết hợp với DSU.
-- [1938. Maximum Genetic Difference Query](https://leetcode.com/problems/maximum-genetic-difference-query/): trie nhị phân có cả thêm và xóa, duyệt DFS trên cây.
+- [1938. Maximum Genetic Difference Query](#p1938): trie nhị phân có cả thêm và xóa, duyệt DFS trên cây.
 - [2935. Maximum Strong Pair XOR II](https://leetcode.com/problems/maximum-strong-pair-xor-ii/): trie nhị phân kết hợp cửa sổ trượt, cần xóa số khỏi trie.
 
 ### Bài liên quan (cùng tag)
@@ -1421,9 +1423,9 @@ flowchart LR
 - [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Bit Manipulation, Trie)
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Trie)
 - [1803. Count Pairs With XOR in a Range](#p1803) (Array, Bit Manipulation, Trie)
+- [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, Trie)
 - [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
-- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
 
 ---
 
@@ -1508,6 +1510,179 @@ Kiểm tra lại: `2 ^ 1 = 3 < 4` được đếm, `2 ^ 4 = 6` không. Đúng.
 - [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Bit Manipulation, Trie)
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Trie)
 - [1707. Maximum XOR With an Element From Array](#p1707) (Array, Bit Manipulation, Trie)
+- [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, Trie)
 - [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
-- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+
+---
+
+## <a id="p1938"></a>1938. Maximum Genetic Difference Query
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Bit Manipulation, Depth-First Search, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-genetic-difference-query/) · [Lời giải 4 ngôn ngữ](../../hard/1938-maximum-genetic-difference-query/)
+
+### Bài toán hỏi gì
+
+Cho một cây có gốc, mỗi nút mang nhãn chính là chỉ số của nó. Mỗi truy vấn gồm một nút và một giá trị `val`; hãy tìm giá trị XOR lớn nhất giữa `val` và nhãn của một nút bất kỳ trên đường đi từ nút đó lên tới gốc (tính cả chính nút đó).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, leo từ nút lên gốc và thử XOR từng tổ tiên. Cây có thể là một chuỗi dài 10^5, nên mỗi truy vấn tốn O(n), tổng cộng O(n·q), quá chậm.
+- **Nhận ra bài con quen thuộc:** "XOR lớn nhất của `val` với một phần tử trong một tập" là bài kinh điển của **trie nhị phân**: đi từ bit cao xuống bit thấp, ở mỗi tầng cố chọn nhánh có bit **ngược** với bit của `val`, vì một bit 1 ở vị trí cao đáng giá hơn mọi bit thấp cộng lại.
+- **Khó khăn thật sự:** mỗi truy vấn cần một tập khác nhau (tập tổ tiên của nút đó). Dựng một trie riêng cho từng nút thì tốn bộ nhớ và thời gian khủng khiếp.
+- **Câu hỏi mở khóa:** có lúc nào tập các nút "đang sống" trùng đúng với tập tổ tiên không? Có: khi **duyệt DFS**, các nút nằm trên ngăn xếp đệ quy chính là đường đi từ gốc tới nút hiện tại.
+- Vậy ta xử lý **ngoại tuyến (offline)**: gom truy vấn theo nút, duyệt DFS, vào nút thì **thêm** nhãn vào trie, rời nút thì **xóa** nhãn khỏi trie. Đứng tại nút nào thì trie chứa đúng tập cần cho các truy vấn của nút đó.
+- Để xóa được, mỗi nút trie giữ một **bộ đếm** số nhãn đi qua; khi tìm nhánh ngược bit chỉ đi vào nhánh có bộ đếm dương.
+
+### Kiến thức cần có trước
+
+- Phép XOR và cách tách bit bằng `(x >> b) & 1`.
+- Trie nhị phân cho bài XOR lớn nhất ([1707. Maximum XOR With an Element From Array](#p1707) dùng cùng kỹ thuật).
+- DFS trên cây và ý tưởng "vào nút / rời nút" (backtracking).
+- Xử lý truy vấn ngoại tuyến: gom truy vấn theo khóa rồi trả lời theo thứ tự thuận tiện, cuối cùng đặt kết quả về đúng chỉ số ban đầu.
+
+### Ý tưởng và sơ đồ
+
+Vòng đời của trie trong lúc DFS: mỗi nút được thêm đúng một lần và xóa đúng một lần.
+
+```mermaid
+flowchart TD
+    V["Vào nút u"] --> I["Thêm nhãn u vào trie<br/>(bộ đếm +1 dọc đường)"]
+    I --> Q["Trả lời mọi truy vấn của u<br/>bằng trie hiện tại"]
+    Q --> C["Lần lượt duyệt các con của u"]
+    C --> R["Rời nút u"]
+    R --> D["Xóa nhãn u khỏi trie<br/>(bộ đếm -1 dọc đường)"]
+```
+
+Với ví dụ cây chuỗi `0 → 1 → 3` (và `2` cũng là con của `1`), khi DFS đứng ở nút `3`, trie chứa `{0, 1, 3}`. Truy vấn `(3, val = 2)`: dạng nhị phân `val = 010`, ta muốn bit ngược ở từng tầng.
+
+```mermaid
+flowchart LR
+    A["Bit 2: val có 0<br/>muốn 1: không có"] --> B["Bit 1: val có 1<br/>muốn 0: có (000, 001)"]
+    B --> C["Bit 0: val có 0<br/>muốn 1: có (001)"]
+    C --> R(["Chọn nhãn 1<br/>2 XOR 1 = 3"])
+```
+
+Nhãn và giá trị đều nhỏ hơn 2^18, nên trie chỉ có 18 tầng. Để tránh tràn ngăn xếp với cây dạng chuỗi 10^5 nút, lời giải dùng ngăn xếp tường minh chứa cặp `(nút, đang_rời)`: khi lấy ra một mục "vào" ta thêm nhãn, trả lời truy vấn, đẩy mục "rời" rồi đẩy các con.
+
+### Các bước giải
+
+1. Dựng danh sách con từ `parents`, tìm gốc (nút có cha là `-1`).
+2. Gom truy vấn theo nút, giữ chỉ số gốc của truy vấn.
+3. Tạo trie nhị phân 18 tầng dạng mảng phẳng, mỗi nút trie có bộ đếm.
+4. DFS bằng ngăn xếp: vào nút thì thêm nhãn và trả lời truy vấn bằng cách đi tham lam theo bit ngược (chỉ vào nhánh có bộ đếm > 0); rời nút thì xóa nhãn.
+5. Trả về mảng kết quả theo thứ tự truy vấn ban đầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q) · 18): mỗi nút thêm và xóa một lần, mỗi truy vấn đi 18 tầng.
+- **Bộ nhớ:** O(n · 18) cho trie, cộng O(n + q) cho cây và truy vấn đã gom.
+
+### Sau bài này bạn nên biết
+
+- **DFS + cấu trúc dữ liệu có thể hoàn tác** là cách chuẩn để trả lời truy vấn "trên đường từ gốc tới nút": thêm khi vào, gỡ khi ra.
+- Trie nhị phân hỗ trợ **xóa** dễ dàng nhờ bộ đếm, không cần cắt nút.
+- Truy vấn ngoại tuyến: đổi thứ tự trả lời để tận dụng cấu trúc, rồi ghi kết quả về đúng chỗ.
+- Cây sâu 10^5 tầng: dùng ngăn xếp tường minh thay vì đệ quy trong Python/JS.
+- Khi tìm bit ngược, luôn có nhánh cùng bit để đi, vì chính nút đang đứng đã nằm trong trie.
+
+### Bài nâng cao gợi ý
+
+- [421. Maximum XOR of Two Numbers in an Array](#p0421): bài nền của trie nhị phân và chiến lược chọn bit ngược.
+- [1707. Maximum XOR With an Element From Array](#p1707): cũng trả lời truy vấn ngoại tuyến, nhưng sắp xếp theo ngưỡng thay vì DFS.
+- [1803. Count Pairs With XOR in a Range](#p1803): trie với bộ đếm để **đếm** thay vì tìm cực đại.
+
+### Bài liên quan (cùng tag)
+
+- [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Bit Manipulation, Hash Table, Trie)
+- [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, Trie)
+- [1948. Delete Duplicate Folders in System](#p1948) (Array, Depth-First Search, Hash Table, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
+
+---
+
+## <a id="p1948"></a>1948. Delete Duplicate Folders in System
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Depth-First Search, Trie, Sorting, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-duplicate-folders-in-system/) · [Lời giải 4 ngôn ngữ](../../hard/1948-delete-duplicate-folders-in-system/)
+
+### Bài toán hỏi gì
+
+Một hệ thống thư mục được cho dưới dạng danh sách đường dẫn. Hai thư mục là trùng lặp nếu chúng chứa cùng một cấu trúc thư mục con **khác rỗng** (cùng tên, đệ quy xuống dưới), bất kể chúng nằm ở đâu hay tên của chính chúng là gì. Mọi thư mục có bản trùng đều bị xóa cùng toàn bộ phần bên dưới, chỉ trong **một lượt**; trả về các đường dẫn còn lại theo thứ tự tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so sánh từng cặp thư mục bằng cách duyệt song song hai cây con. Với 2·10^4 thư mục, số cặp đã quá lớn, mỗi lần so lại tốn thêm thời gian.
+- **Câu hỏi đúng:** thay vì so từng cặp, có cách nào gán cho mỗi cây con một **"chữ ký"** sao cho hai cây giống nhau khi và chỉ khi chữ ký giống nhau? Khi đó chỉ cần đếm chữ ký bằng bảng băm.
+- **Chữ ký chuẩn hóa:** một cây con được xác định bởi tập các cặp `(tên con, cấu trúc của con)`. Thứ tự các con không quan trọng, nên phải **sắp xếp** các cặp để hai cây giống nhau cho cùng một chữ ký.
+- **Tránh chuỗi lồng nhau khổng lồ:** nếu chữ ký là cả chuỗi lồng của cây con, độ dài có thể tăng theo độ sâu và tổng chi phí thành bậc hai. Thay vào đó ta **đánh số** mỗi cấu trúc khác nhau bằng một số nguyên nhỏ (interning), và chữ ký của cha chỉ dùng số hiệu của con: `sorted((tên, id_con))`.
+- **Hai chi tiết theo đúng luật:** thư mục lá (cấu trúc rỗng) không bao giờ bị coi là trùng; mọi đánh dấu được tính trên cây **gốc** trước khi xóa bất cứ thứ gì, nên xóa một thư mục không làm thư mục khác "hết trùng" hay "mới trùng".
+
+### Kiến thức cần có trước
+
+- Trie (cây tiền tố) với khóa là tên thư mục.
+- Băm/chuẩn hóa cây con như trong [652. Find Duplicate Subtrees](13-cay-nhi-phan.md#p0652).
+- Duyệt hậu thứ tự (con trước cha) và tiền thứ tự (cha trước con).
+- Bài về đường dẫn thư mục: [1233. Remove Sub-Folders from the Filesystem](04-xu-ly-chuoi.md#p1233).
+
+### Ý tưởng và sơ đồ
+
+Với ví dụ `[["a"],["c"],["d"],["a","b"],["c","b"],["d","a"]]`, cây thư mục và số hiệu cấu trúc:
+
+```mermaid
+flowchart TD
+    R["/ (gốc)"] --> A["a<br/>cấu trúc {b: rỗng} → id 1"]
+    R --> C["c<br/>cấu trúc {b: rỗng} → id 1"]
+    R --> D["d<br/>cấu trúc {a: rỗng} → id 2"]
+    A --> AB["b<br/>rỗng → id 0"]
+    C --> CB["b<br/>rỗng → id 0"]
+    D --> DA["a<br/>rỗng → id 0"]
+```
+
+Id 1 xuất hiện hai lần và không rỗng, nên `/a` và `/c` bị xóa cùng con của chúng. Id 0 (lá) không bao giờ bị xóa, nên `/d/a` vẫn còn. Kết quả: `["d"]`, `["d","a"]`.
+
+Toàn bộ quy trình gồm bốn pha:
+
+```mermaid
+flowchart LR
+    P1["1. Dựng trie<br/>từ các đường dẫn"] --> P2["2. Từ dưới lên:<br/>khóa = sorted (tên, id con)<br/>→ id cấu trúc"]
+    P2 --> P3["3. Đếm số thư mục<br/>mỗi id"]
+    P3 --> P4["4. Từ trên xuống:<br/>bỏ nút có id không rỗng<br/>và đếm > 1"]
+```
+
+**Mẹo cài đặt không đệ quy:** khi chèn vào trie, một nút con luôn được tạo **sau** cha nên có chỉ số lớn hơn. Duyệt chỉ số giảm dần là thứ tự "con trước cha" (cho pha 2), duyệt tăng dần là "cha trước con" (cho pha 4). Nhờ vậy không cần đệ quy, tránh tràn ngăn xếp với đường dẫn sâu 500 tầng trong Python.
+
+### Các bước giải
+
+1. Chèn mọi đường dẫn vào trie, lưu cha và tên của từng nút.
+2. Duyệt nút theo chỉ số giảm dần: tạo khóa là danh sách `(tên con, id con)` đã sắp xếp, tra bảng băm để lấy (hoặc cấp mới) id, tăng bộ đếm của id.
+3. Ghi nhận id của khóa rỗng (lá).
+4. Duyệt nút theo chỉ số tăng dần: nút được giữ khi cha được giữ và (id là rỗng hoặc đếm bằng 1); đường dẫn của nút là đường dẫn của cha cộng tên nó. Thu mọi đường dẫn được giữ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(N log N) trên `N` nút trie (sắp xếp con của mỗi nút), cộng chi phí đọc tên trong đầu vào.
+- **Bộ nhớ:** O(N) cho trie, bảng id và kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Chuẩn hóa cây con** (canonical form) + bảng băm là cách tìm cấu trúc trùng nhanh nhất.
+- **Interning**: thay chuỗi mô tả lồng nhau bằng số hiệu nhỏ để chữ ký luôn ngắn.
+- Khi thứ tự con không quan trọng, phải sắp xếp trước khi tạo chữ ký.
+- Đọc kỹ luật xóa: "một lượt" nghĩa là đánh dấu toàn bộ trước, xóa sau.
+- Chỉ số tạo nút trong trie là một thứ tự tô-pô có sẵn, dùng được thay cho đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [652. Find Duplicate Subtrees](13-cay-nhi-phan.md#p0652): phiên bản cây nhị phân của cùng ý tưởng băm cây con.
+- [609. Find Duplicate File in System](01-mang-va-bang-bam.md#p0609): gom nhóm theo nội dung bằng bảng băm trên hệ thống tệp.
+- [1233. Remove Sub-Folders from the Filesystem](04-xu-ly-chuoi.md#p1233): xử lý đường dẫn thư mục bằng trie hoặc sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Function, Hash Table, String, Trie)
+- [472. Concatenated Words](#p0472) (Array, Depth-First Search, Sorting, String, Trie)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Sorting, String, Trie)
+- [720. Longest Word in Dictionary](#p0720) (Array, Hash Table, Sorting, String, Trie)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Depth-First Search, Hash Table, Sorting, String)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Hash Table, Sorting, String, Trie)

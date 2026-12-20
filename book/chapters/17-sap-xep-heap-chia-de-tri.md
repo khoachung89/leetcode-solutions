@@ -62,6 +62,8 @@ flowchart TD
 | 1847 | [Closest Room](#p1847) | Khó | Offline queries by size descending; Fenwick tree as an ordered set of room ids |
 | 1851 | [Minimum Interval to Include Each Query](#p1851) | Khó | Offline sweep over sorted queries with a min-heap of interval sizes |
 | 1882 | [Process Tasks Using Servers](#p1882) | Trung bình | Two heaps (free and busy servers) with a time jump |
+| 1942 | [The Number of the Smallest Unoccupied Chair](#p1942) | Trung bình | Event sweep with two min-heaps (free chairs, leaving times) |
+| 1962 | [Remove Stones to Minimize the Total](#p1962) | Trung bình | Greedy: always halve the largest pile (bucket counts as a max-heap) |
 
 ---
 
@@ -229,9 +231,9 @@ flowchart LR
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
-- [912. Sort an Array](#p0912) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -484,8 +486,8 @@ flowchart TD
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Quickselect, Sorting)
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Quickselect, Sorting)
 - [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Quickselect, Sorting)
+- [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Quickselect, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
-- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 
 ---
 
@@ -995,9 +997,9 @@ flowchart LR
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
-- [912. Sort an Array](#p0912) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1538,12 +1540,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Combinatorics, Dynamic Programming, Fermat's Little Theorem, Math, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Dynamic Programming, Math, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](13-cay-nhi-phan.md#p0108) (Array, Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
 - [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Combinatorics, Dynamic Programming, Fermat's Little Theorem, Math)
 - [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Dynamic Programming, Tree)
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Binary Tree, Divide and Conquer, Tree)
-- [106. Construct Binary Tree from Inorder and Postorder Traversal](13-cay-nhi-phan.md#p0106) (Array, Binary Tree, Divide and Conquer, Tree)
 
 ---
 
@@ -1628,7 +1630,7 @@ flowchart TD
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Heap (Priority Queue), Ordered Set)
 - [1675. Minimize Deviation in Array](#p1675) (Array, Heap (Priority Queue), Ordered Set)
 - [1801. Number of Orders in the Backlog](#p1801) (Array, Heap (Priority Queue), Simulation)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [1912. Design Movie Rental System](15-thiet-ke-cau-truc-du-lieu.md#p1912) (Array, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -1878,8 +1880,8 @@ flowchart TD
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Matrix, Prefix Sum, Sorting)
+- [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
-- [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
 
 ---
 
@@ -2395,7 +2397,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [1834. Single-Threaded CPU](#p1834): một CPU, chọn công việc ngắn nhất trong số đã đến, cũng dùng heap và nhảy thời gian.
-- [1942. The Number of the Smallest Unoccupied Chair](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/): hai heap ghế trống / ghế đang dùng, rất giống bài này.
+- [1942. The Number of the Smallest Unoccupied Chair](#p1942): hai heap ghế trống / ghế đang dùng, rất giống bài này.
 - [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): lập lịch phòng họp có trì hoãn, phiên bản khó hơn của mẫu hai heap.
 
 ### Bài liên quan (cùng tag)
@@ -2406,3 +2408,175 @@ flowchart LR
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue))
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue))
 - [373. Find K Pairs with Smallest Sums](#p0373) (Array, Heap (Priority Queue))
+
+---
+
+## <a id="p1942"></a>1942. The Number of the Smallest Unoccupied Chair
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/) · [Lời giải 4 ngôn ngữ](../../medium/1942-the-number-of-the-smallest-unoccupied-chair/)
+
+### Bài toán hỏi gì
+
+Khách lần lượt đến và rời một bữa tiệc theo các mốc thời gian cho trước (không có hai người đến cùng lúc). Người đến luôn ngồi vào ghế trống có số nhỏ nhất, và ghế được trả lại ngay tại thời điểm khách rời đi. Hỏi một vị khách cụ thể sẽ ngồi ghế số mấy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ mảng trạng thái các ghế; mỗi khi có người đến, quét từ ghế 0 để tìm ghế trống đầu tiên và kiểm tra ai đã rời. Có thể tới O(n²) với 10^4 khách.
+- **Mô phỏng theo sự kiện:** chỉ những thời điểm có người đến mới quan trọng. Sắp xếp khách theo giờ đến rồi xử lý lần lượt.
+- Tại mỗi lần có người đến, có hai câu hỏi:
+  1. "Ai đã rời đi tính tới lúc này?": tức là những người có **giờ rời nhỏ nhất** và không vượt quá giờ đến.
+  2. "Ghế trống nhỏ nhất là ghế nào?": một phép lấy **min** trên tập ghế trống.
+- Cả hai đều là "lấy phần tử nhỏ nhất của một tập thay đổi liên tục", dấu hiệu rõ ràng của **hai min-heap**: một heap `busy` theo giờ rời, một heap `free` chứa các ghế đã được trả.
+- **Mẹo nhỏ:** không cần nạp sẵn n ghế vào heap. Dùng biến đếm `nextNew`: mọi ghế nhỏ hơn `nextNew` hoặc đang có người, hoặc nằm trong `free`. Nếu `free` rỗng thì lấy ghế mới `nextNew`.
+- Chú ý dấu `<=`: người rời đúng lúc người khác đến thì ghế đã trống.
+
+### Kiến thức cần có trước
+
+- Heap (hàng đợi ưu tiên): `heapq` trong Python, `PriorityQueue` trong C#; JS/TS phải tự viết heap nhỏ.
+- Sắp xếp chỉ số theo một khóa (giờ đến) để giữ lại danh tính khách.
+- Kỹ thuật quét sự kiện theo thời gian như trong [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094).
+
+### Ý tưởng và sơ đồ
+
+Mỗi lần có khách đến, thuật toán đi qua các bước sau:
+
+```mermaid
+flowchart TD
+    A["Khách i đến lúc t"] --> B{"Đỉnh busy có giờ rời <= t?"}
+    B -- "Có" --> C["Lấy ra, đưa ghế vào free"] --> B
+    B -- "Không" --> D{"free rỗng?"}
+    D -- "Không" --> E["Lấy ghế nhỏ nhất từ free"]
+    D -- "Có" --> F["Lấy ghế mới nextNew, tăng nextNew"]
+    E --> G{"i là khách cần tìm?"}
+    F --> G
+    G -- "Có" --> R(["Trả về số ghế"])
+    G -- "Không" --> H["Đẩy (giờ rời, ghế) vào busy"]
+```
+
+Ví dụ `times = [[1,4],[2,3],[4,6]]`, khách cần tìm là khách 1:
+
+```mermaid
+flowchart LR
+    T1["t=1: khách 0<br/>free rỗng, lấy ghế 0"] --> T2["t=2: khách 1<br/>không ai rời, lấy ghế 1"]
+    T2 --> R(["Khách 1 ngồi ghế 1"])
+```
+
+Nếu hỏi khách 2 (đến lúc 4): khách 1 rời lúc 3 và khách 0 rời lúc 4, nên `free = {0, 1}` và khách 2 ngồi ghế 0.
+
+### Các bước giải
+
+1. Sắp xếp chỉ số khách theo giờ đến.
+2. Với mỗi khách theo thứ tự đó: lấy khỏi `busy` mọi người có giờ rời `<=` giờ đến, đưa ghế của họ vào `free`.
+3. Chọn ghế: đỉnh `free` nếu có, ngược lại `nextNew++`.
+4. Nếu là khách cần tìm, trả về ghế; nếu không, đẩy `(giờ rời, ghế)` vào `busy`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và các thao tác heap (mỗi khách vào và ra mỗi heap tối đa một lần).
+- **Bộ nhớ:** O(n) cho hai heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"hai heap": một heap sự kiện theo thời gian, một heap tài nguyên rảnh**, gặp rất nhiều trong bài phân phối phòng, máy chủ, CPU.
+- Biến đếm "tài nguyên mới" thay cho việc khởi tạo sẵn toàn bộ tài nguyên.
+- Cẩn thận biên: rời và đến cùng thời điểm thì tài nguyên đã được giải phóng.
+- Có thể dừng sớm ngay khi gặp khách cần tìm.
+
+### Bài nâng cao gợi ý
+
+- [1834. Single-Threaded CPU](#p1834): cũng mô phỏng theo thời gian với heap tác vụ đang chờ.
+- [1882. Process Tasks Using Servers](#p1882): gần như cùng cấu trúc "heap máy rảnh + heap máy bận".
+- [1606. Find Servers That Handled Most Number of Requests](#p1606): biến thể khó hơn, tài nguyên rảnh phải chọn theo vòng tròn.
+
+### Bài liên quan (cùng tag)
+
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480) (Array, Hash Table, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Hash Table, Heap (Priority Queue))
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue))
+
+---
+
+## <a id="p1962"></a>1962. Remove Stones to Minimize the Total
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-stones-to-minimize-the-total/) · [Lời giải 4 ngôn ngữ](../../medium/1962-remove-stones-to-minimize-the-total/)
+
+### Bài toán hỏi gì
+
+Có nhiều đống đá. Ta phải làm đúng `k` lần thao tác: mỗi lần chọn một đống và bỏ đi một nửa số đá của nó (làm tròn xuống phần bị bỏ). Hỏi tổng số đá còn lại nhỏ nhất có thể là bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần thao tác, quét cả mảng để tìm đống lớn nhất rồi chia đôi nó. Mất O(n · k), với n và k cỡ 10^5 là quá chậm.
+- **Câu hỏi mở khóa:** một thao tác trên đống `x` bỏ đi `floor(x / 2)` viên. Lượng bỏ đi **tăng theo `x`**, vậy lần nào cũng nên chọn đống **lớn nhất hiện tại**. Có lo rằng chọn đống lớn bây giờ làm hỏng cơ hội sau này không? Không: nếu một phương án tối ưu bỏ qua đống lớn nhất để chọn đống nhỏ hơn, đổi lại chọn đống lớn nhất không bao giờ làm kết quả tệ đi (lập luận trao đổi).
+- "Liên tục lấy phần tử lớn nhất, sửa nó, đưa lại vào" là tín hiệu kinh điển của **hàng đợi ưu tiên (max-heap)**: mỗi lần O(log n), tổng O(n + k log n).
+- **Tinh chỉnh:** kích thước mỗi đống chỉ tối đa 10^4. Khi giá trị nhỏ, một **mảng đếm theo kích thước** có thể thay heap: đi từ kích thước lớn xuống nhỏ, xử lý cả loạt đống cùng kích thước `v` một lần, chuyển chúng sang ô `v - floor(v/2)`. Ô mới luôn **nhỏ hơn** `v` (với `v ≥ 2`), nên con trỏ chỉ cần đi xuống, không bao giờ phải quay lên.
+- Đống cỡ 1 thì chia đôi không bớt được gì (bỏ 0 viên), nên dừng khi tới cỡ 1 là an toàn.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên / heap: lấy phần tử lớn nhất trong O(log n).
+- Đếm theo giá trị (counting sort) khi miền giá trị nhỏ.
+- Lập luận tham lam bằng trao đổi (exchange argument), như ở [1046. Last Stone Weight](#p1046).
+
+### Ý tưởng và sơ đồ
+
+Với `piles = [5, 4, 9]`, `k = 2`, mỗi bước đều đánh vào đống lớn nhất:
+
+```mermaid
+flowchart LR
+    S["Các đống: 5, 4, 9<br/>tổng 18"] --> A["Lớn nhất 9<br/>bỏ 4, còn 5"]
+    A --> B["Các đống: 5, 4, 5<br/>lớn nhất 5, bỏ 2, còn 3"]
+    B --> R(["Các đống: 3, 4, 5<br/>tổng 12"])
+```
+
+Phiên bản mảng đếm xử lý theo lô, con trỏ kích thước `v` chỉ đi xuống:
+
+```mermaid
+flowchart TD
+    I["cnt[size] = số đống có cỡ size<br/>v = cỡ lớn nhất"] --> Q{"v > 1 và k > 0?"}
+    Q -- "Không" --> SUM(["Tổng = Σ size × cnt[size]"])
+    Q -- "Có" --> H{"cnt[v] > 0?"}
+    H -- "Không" --> DOWN["v = v - 1"] --> Q
+    H -- "Có" --> T["t = min(cnt[v], k)<br/>cnt[v] -= t<br/>cnt[v - v/2] += t<br/>k -= t"]
+    T --> Q
+```
+
+Vì sao xử lý cả lô `t` đống cùng lúc là đúng? Các đống cùng cỡ `v` đều là "lớn nhất" như nhau, và sau khi chia, chúng rơi xuống cỡ `v - v/2 < v`, nên heap cũng sẽ lần lượt lấy hết chúng trước khi đụng tới bất kỳ đống nào nhỏ hơn `v`.
+
+### Các bước giải
+
+1. Đếm số đống theo từng kích thước vào `cnt`.
+2. Đặt `v` là kích thước lớn nhất.
+3. Khi `v > 1` và còn `k`: nếu `cnt[v] > 0`, chia đôi `t = min(cnt[v], k)` đống, chuyển chúng sang ô `v - v/2`, trừ `t` khỏi `k`; khi ô `v` rỗng thì giảm `v`.
+4. Trả về tổng `size × cnt[size]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + M) với M là cỡ đống lớn nhất: mỗi ô được rút cạn rồi con trỏ đi xuống. Bản heap là O(n + k log n).
+- **Bộ nhớ:** O(M) cho mảng đếm (bản heap là O(n)).
+
+### Sau bài này bạn nên biết
+
+- **"Luôn xử lý phần tử lớn nhất" ⇒ max-heap.** Đây là khung chung cho cả họ bài "làm k lần thao tác lên phần tử tốt nhất".
+- Khi miền giá trị nhỏ và thao tác chỉ làm giá trị **giảm**, mảng đếm + con trỏ đi xuống là một heap rẻ hơn.
+- Xử lý **theo lô** các phần tử giống nhau giúp số bước không phụ thuộc vào `k`.
+- Bẫy: đống cỡ 1 không giảm được; nếu không dừng ở đó, vòng lặp có thể chạy vô ích hết `k` lần.
+
+### Bài nâng cao gợi ý
+
+- [1046. Last Stone Weight](#p1046): bài nhập môn về max-heap, lặp lấy hai phần tử lớn nhất.
+- [2558. Take Gifts From the Richest Pile](https://leetcode.com/problems/take-gifts-from-the-richest-pile/): gần như song sinh, thay "chia đôi" bằng "lấy căn bậc hai".
+- [2530. Maximal Score After Applying K Operations](https://leetcode.com/problems/maximal-score-after-applying-k-operations/): lấy phần tử lớn nhất k lần, cộng điểm rồi giảm nó xuống.
+- [1354. Construct Target Array With Multiple Sums](11-tham-lam.md#p1354): max-heap chạy ngược quá trình, khó hơn nhiều.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue))

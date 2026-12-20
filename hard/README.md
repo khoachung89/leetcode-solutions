@@ -1,6 +1,6 @@
 # Hard problems
 
-322 solved. Back to the [main index](../README.md).
+340 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -326,3 +326,21 @@
 | 1889 | [Minimum Space Wasted From Packaging](1889-minimum-space-wasted-from-packaging/solution.md) | Hard | Array, Binary Search, Sorting, Prefix Sum | Sort and binary-search package ranges per box size |
 | 1896 | [Minimum Cost to Change the Final Value of Expression](1896-minimum-cost-to-change-the-final-value-of-expression/solution.md) | Hard | Math, String, Dynamic Programming, Stack | Stack evaluation of (value, flip cost) pairs |
 | 1900 | [The Earliest and Latest Rounds Where Players Compete](1900-the-earliest-and-latest-rounds-where-players-compete/solution.md) | Hard | Dynamic Programming, Memoization | Memoized DP on (players left, two positions), enumerating match outcomes |
+| 1912 | [Design Movie Rental System](1912-design-movie-rental-system/solution.md) | Hard | Array, Hash Table, Design, Heap (Priority Queue), Ordered Set | Min-heaps with lazy deletion |
+| 1916 | [Count Ways to Build Rooms in an Ant Colony](1916-count-ways-to-build-rooms-in-an-ant-colony/solution.md) | Hard | Array, Math, Dynamic Programming, Tree, Depth-First Search, Graph Theory, Topological Sort, Combinatorics, DP on Trees, Fermat's Little Theorem | Tree topological orders: n! divided by subtree sizes |
+| 1923 | [Longest Common Subpath](1923-longest-common-subpath/solution.md) | Hard | Array, Binary Search, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree | Binary search on length with double rolling hash |
+| 1928 | [Minimum Cost to Reach Destination in Time](1928-minimum-cost-to-reach-destination-in-time/solution.md) | Hard | Array, Dynamic Programming, Graph Theory, Dijkstra's Algorithm | DP over (time, city), relaxing every edge at each time |
+| 1931 | [Painting a Grid With Three Different Colors](1931-painting-a-grid-with-three-different-colors/solution.md) | Hard | Dynamic Programming, Graph Coloring | Column-by-column DP over valid column colourings |
+| 1932 | [Merge BSTs to Create Single BST](1932-merge-bsts-to-create-single-bst/solution.md) | Hard | Array, Hash Table, Tree, Depth-First Search, Binary Search Tree, Binary Tree | Pick the root that is no leaf, graft trees at matching leaves while checking BST bounds |
+| 1938 | [Maximum Genetic Difference Query](1938-maximum-genetic-difference-query/solution.md) | Hard | Array, Hash Table, Bit Manipulation, Depth-First Search, Trie | Offline DFS with a binary trie that holds the root-to-node path |
+| 1944 | [Number of Visible People in a Queue](1944-number-of-visible-people-in-a-queue/solution.md) | Hard | Array, Stack, Monotonic Stack | Monotonic decreasing stack scanned from the right |
+| 1948 | [Delete Duplicate Folders in System](1948-delete-duplicate-folders-in-system/solution.md) | Hard | Array, Hash Table, String, Depth-First Search, Trie, Sorting, Hash Function | Trie plus canonical subtree ids (sorted child signatures) counted in a hash map |
+| 1955 | [Count Number of Special Subsequences](1955-count-number-of-special-subsequences/solution.md) | Hard | Array, Dynamic Programming | State DP over the last phase (0s, 1s, 2s) |
+| 1960 | [Maximum Product of the Length of Two Palindromic Substrings](1960-maximum-product-of-the-length-of-two-palindromic-substrings/solution.md) | Hard | Two Pointers, String, Rolling Hash, Hash Function, Manacher, Palindromic Tree | Manacher plus best-prefix / best-suffix arrays |
+| 1964 | [Find the Longest Valid Obstacle Course at Each Position](1964-find-the-longest-valid-obstacle-course-at-each-position/solution.md) | Hard | Array, Binary Search, Binary Indexed Tree, Longest Increasing Subsequence | Non-decreasing LIS with tails array and upper-bound binary search |
+| 1970 | [Last Day Where You Can Still Cross](1970-last-day-where-you-can-still-cross/solution.md) | Hard | Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Reverse time + Union-Find with virtual top and bottom nodes |
+| 1977 | [Number of Ways to Separate Numbers](1977-number-of-ways-to-separate-numbers/solution.md) | Hard | String, Dynamic Programming, Prefix Sum | Suffix DP over (start, minimum length) with LCP comparisons and suffix sums |
+| 1982 | [Find Array Given Subset Sums](1982-find-array-given-subset-sums/solution.md) | Hard | Array, Hash Table, Sorting, Counting | Peel one element per round: gap of the two smallest sums, split into pairs, keep the half with 0 |
+| 1987 | [Number of Unique Good Subsequences](1987-number-of-unique-good-subsequences/solution.md) | Hard | String, Dynamic Programming | Count distinct subsequences by their last character |
+| 1994 | [The Number of Good Subsets](1994-the-number-of-good-subsets/solution.md) | Hard | Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Counting, Number Theory, Bitmask, Sieve Theory | Bitmask DP over the 10 primes below 30 |
+| 1998 | [GCD Sort of an Array](1998-gcd-sort-of-an-array/solution.md) | Hard | Array, Math, Union-Find, Sorting, Number Theory, Prime Factorization, Euclidean Algorithm, Greatest Common Divisor | Union-find over prime factors (SPF sieve) |

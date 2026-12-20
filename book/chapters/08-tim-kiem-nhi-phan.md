@@ -87,6 +87,8 @@ flowchart TD
 | 1870 | [Minimum Speed to Arrive on Time](#p1870) | Trung bình | Binary search on the answer |
 | 1889 | [Minimum Space Wasted From Packaging](#p1889) | Khó | Sort and binary-search package ranges per box size |
 | 1898 | [Maximum Number of Removable Characters](#p1898) | Trung bình | Binary search on the answer with a two-pointer subsequence check |
+| 1901 | [Find a Peak Element II](#p1901) | Trung bình | Binary search on rows, comparing each row's maximum with the cell below |
+| 1964 | [Find the Longest Valid Obstacle Course at Each Position](#p1964) | Khó | Non-decreasing LIS with tails array and upper-bound binary search |
 
 ---
 
@@ -926,7 +928,7 @@ flowchart TD
 
 - [852. Peak Index in a Mountain Array](#p0852): trường hợp đặc biệt chỉ có một đỉnh, cùng phép thử độ dốc.
 - [1095. Find in Mountain Array](#p1095): tìm đỉnh rồi binary search hai sườn núi.
-- [1901. Find a Peak Element II](https://leetcode.com/problems/find-a-peak-element-ii/): mở rộng lên ma trận hai chiều.
+- [1901. Find a Peak Element II](#p1901): mở rộng lên ma trận hai chiều.
 - [153. Find Minimum in Rotated Sorted Array](#p0153): một bài binary search khác trên mảng không sắp xếp hoàn toàn.
 
 ### Bài liên quan (cùng tag)
@@ -2580,7 +2582,7 @@ Mỗi ngôn ngữ nhận API như LeetCode: một đối tượng truyền vào 
 - [852. Peak Index in a Mountain Array](#p0852): bước 1 của bài này, đứng riêng.
 - [162. Find Peak Element](#p0162): tìm một đỉnh bất kỳ trong mảng không phải núi, cùng ý so sánh với hàng xóm.
 - [33. Search in Rotated Sorted Array](#p0033): mảng xoay vòng là hai đoạn sắp xếp ghép lại, tìm nhị phân phải xác định nửa nào có thứ tự.
-- [1901. Find a Peak Element II](https://leetcode.com/problems/find-a-peak-element-ii/): tìm đỉnh trên ma trận hai chiều bằng tìm nhị phân theo cột.
+- [1901. Find a Peak Element II](#p1901): tìm đỉnh trên ma trận hai chiều bằng tìm nhị phân theo cột.
 
 ### Bài liên quan (cùng tag)
 
@@ -3758,7 +3760,7 @@ flowchart TD
 
 - [875. Koko Eating Bananas](#p0875): tìm nhị phân trên tốc độ, hàm kiểm tra là một vòng cộng đơn giản.
 - [1011. Capacity To Ship Packages Within D Days](#p1011): cùng khuôn "giá trị khả thi nhỏ nhất", hàm kiểm tra tham lam.
-- [1954. Minimum Garden Perimeter to Collect Enough Apples](https://leetcode.com/problems/minimum-garden-perimeter-to-collect-enough-apples/): tìm nhị phân kết hợp công thức tổng đóng, rất giống bài này.
+- [1954. Minimum Garden Perimeter to Collect Enough Apples](05-toan-va-bit.md#p1954): tìm nhị phân kết hợp công thức tổng đóng, rất giống bài này.
 - [2141. Maximum Running Time of N Computers](https://leetcode.com/problems/maximum-running-time-of-n-computers/): tìm nhị phân trên đáp án với hàm kiểm tra tinh tế hơn.
 
 ### Bài liên quan (cùng tag)
@@ -4096,3 +4098,173 @@ flowchart TD
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 - [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Two Pointers)
 - [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, String, Two Pointers)
+
+---
+
+## <a id="p1901"></a>1901. Find a Peak Element II
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-a-peak-element-ii/) · [Lời giải 4 ngôn ngữ](../../medium/1901-find-a-peak-element-ii/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận mà hai ô kề nhau (trên, dưới, trái, phải) luôn khác giá trị. Hãy trả về toạ độ của một ô bất kỳ lớn hơn hẳn cả bốn ô kề nó; ô nằm ngoài lưới coi như nhỏ hơn mọi giá trị. Yêu cầu nhanh hơn việc duyệt toàn bộ ma trận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi ô, so với bốn hàng xóm: O(m·n). Đúng nhưng không tận dụng được gì. Thậm chí chỉ cần lấy ô lớn nhất cả ma trận cũng là một đỉnh, nhưng vẫn tốn O(m·n).
+- **Nhớ lại bài một chiều [162. Find Peak Element](#p0162):** ở mảng, ta so `a[mid]` với `a[mid + 1]` rồi đi về phía "dốc lên", vì đi lên mãi thì chắc chắn gặp đỉnh trước khi rơi khỏi mép. Câu hỏi mở khoá: **làm sao biến một hàng thành một "điểm" để áp dụng đúng phép thử độ dốc đó?**
+- **Lấy giá trị lớn nhất của hàng giữa.** Ô `(mid, j)` là max của hàng nên đã thắng hai hàng xóm trái phải. Chỉ còn hướng dọc. Nếu ô bên dưới lớn hơn, ta leo xuống phía dưới: mỗi bước leo sang ô lớn hơn, và không bao giờ leo ngược lại vào hàng `mid` được, vì mọi ô của hàng `mid` đều ≤ max của nó, mà max đó đã nhỏ hơn ô ta vừa bước sang. Vậy nửa dưới chắc chắn chứa đỉnh. Ngược lại, nửa trên (tính cả hàng `mid`) chứa đỉnh.
+- **Bất biến:** ô lớn nhất trong dải hàng `[lo, hi]` luôn lớn hơn mọi ô ngay sát bên ngoài dải. Khi dải còn một hàng, max của hàng đó chính là đỉnh.
+- Mỗi vòng chỉ tốn một lần quét hàng, và số vòng là log của số hàng: O(n log m).
+
+### Kiến thức cần có trước
+
+- Binary search trên "độ dốc" thay vì trên mảng đã sắp xếp: [162. Find Peak Element](#p0162).
+- Biết cách tìm vị trí phần tử lớn nhất của một mảng.
+- Lập luận bằng bất biến (invariant) để chứng minh binary search đúng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ma trận 3 x 3: hàng 0 `[10, 20, 15]`, hàng 1 `[21, 30, 14]`, hàng 2 `[7, 16, 32]`.
+
+```mermaid
+flowchart TD
+    A["lo = 0, hi = 2"] --> B["mid = 1, max hàng 1 = 30 tại cột 1"]
+    B --> C{"30 < ô dưới 16?"}
+    C -- "Không" --> D["hi = mid = 1"]
+    D --> E["mid = 0, max hàng 0 = 20 tại cột 1"]
+    E --> F{"20 < ô dưới 30?"}
+    F -- "Có" --> G["lo = 1"]
+    G --> H(["lo = hi = 1: max hàng 1 là 30<br/>trả về [1, 1]"])
+```
+
+Vì sao đi xuống là an toàn khi ô dưới lớn hơn:
+
+```mermaid
+flowchart LR
+    M["Max hàng mid<br/>(thắng trái, phải)"] -- "nhỏ hơn" --> D1["Ô dưới (mid+1, j)"]
+    D1 -- "leo sang ô lớn hơn" --> D2["..."]
+    D2 -- "không thể quay về hàng mid<br/>vì mọi ô ở đó ≤ max" --> P(["Gặp đỉnh trong nửa dưới"])
+```
+
+### Các bước giải
+
+1. Đặt `lo = 0`, `hi = số hàng - 1`.
+2. Khi `lo < hi`: lấy `mid = (lo + hi) / 2`, tìm cột `j` của giá trị lớn nhất hàng `mid`.
+3. Nếu `mat[mid][j] < mat[mid + 1][j]` thì `lo = mid + 1`, ngược lại `hi = mid`.
+4. Trả về `[lo, cột của giá trị lớn nhất hàng lo]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log m) với `m` hàng, `n` cột: log m vòng, mỗi vòng quét một hàng. (Nếu số cột lớn hơn nhiều, có thể binary search theo cột cho O(m log n).)
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Nén một chiều bằng phép lấy max:** khi một chiều "khó", chọn giá trị tốt nhất theo chiều đó để biến bài 2D về bài 1D quen thuộc.
+- Binary search không cần dữ liệu sắp xếp; nó chỉ cần một phép thử chắc chắn loại được một nửa không gian.
+- Điều kiện "hai ô kề khác nhau" là để mọi phép so sánh là chặt; thiếu nó thì có thể không tồn tại đỉnh chặt.
+- Chỉ so với ô **dưới** (dùng `mid + 1`) là đủ, vì `mid < hi` nên ô dưới luôn tồn tại, không cần xét biên.
+- Bài có nhiều đáp án, nên kiểm thử phải kiểm tra **tính chất đỉnh** chứ không so với một toạ độ cố định.
+
+### Bài nâng cao gợi ý
+
+- [162. Find Peak Element](#p0162): phiên bản một chiều, nền tảng của phép thử độ dốc.
+- [852. Peak Index in a Mountain Array](#p0852): trường hợp chỉ có một đỉnh duy nhất.
+- [1095. Find in Mountain Array](#p1095): tìm đỉnh rồi binary search tiếp trên hai sườn.
+- [74. Search a 2D Matrix](#p0074): một kiểu binary search khác trên ma trận, coi cả lưới như một mảng đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
+- [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Matrix)
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Matrix)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Binary Search, Matrix)
+
+---
+
+## <a id="p1964"></a>1964. Find the Longest Valid Obstacle Course at Each Position
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Binary Indexed Tree, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-valid-obstacle-course-at-each-position/) · [Lời giải 4 ngôn ngữ](../../hard/1964-find-the-longest-valid-obstacle-course-at-each-position/)
+
+### Bài toán hỏi gì
+
+Cho mảng độ cao chướng ngại vật. Với **mỗi** vị trí `i`, tìm độ dài dãy con dài nhất không giảm (các phần tử giữ nguyên thứ tự) mà **kết thúc đúng tại** `i`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quy hoạch động `dp[i] = 1 + max(dp[j])` với mọi `j < i` mà `a[j] ≤ a[i]`. Mất O(n²), với n tới 10^5 là quá chậm.
+- Nhận ra đây chính là **dãy con tăng dài nhất (LIS)** với hai thay đổi: cho phép **bằng nhau**, và cần đáp án **tại mọi vị trí kết thúc** chứ không chỉ một con số.
+- **Câu hỏi mở khóa:** để nối thêm phần tử `h`, ta chỉ cần biết với mỗi độ dài `L`, **phần tử cuối nhỏ nhất** có thể của một dãy độ dài `L` là bao nhiêu. Gọi mảng đó là `tails`. Cuối càng nhỏ thì càng dễ nối tiếp.
+- `tails` luôn không giảm, nên tìm "dãy dài nhất mà `h` nối được" là một **tìm kiếm nhị phân**: vị trí đầu tiên có `tails[i] > h`. Dãy kết thúc tại `h` dài `i + 1`, và `h` trở thành phần tử cuối mới (nhỏ hơn hoặc bằng) cho độ dài `i + 1`.
+- Điểm tinh tế: dùng **upper bound** (`> h`), không phải lower bound (`≥ h`), vì hai độ cao bằng nhau được đứng liền nhau. Dùng nhầm lower bound sẽ ra LIS tăng ngặt.
+- Cái hay của kỹ thuật này: chỉ số `i` tìm được ở mỗi bước **chính là** đáp án tại vị trí đó, nên bài "mọi vị trí" không tốn thêm gì.
+
+### Kiến thức cần có trước
+
+- LIS bằng quy hoạch động O(n²) và bằng mảng `tails` O(n log n): [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300).
+- Tìm kiếm nhị phân lower bound / upper bound: [35. Search Insert Position](#p0035).
+
+### Ý tưởng và sơ đồ
+
+Theo dõi `tails` trên `obstacles = [3, 1, 5, 6, 4, 2]`:
+
+```mermaid
+flowchart TD
+    A["h = 3: tails = [3]<br/>đáp án 1"] --> B["h = 1: thay tails[0]<br/>tails = [1], đáp án 1"]
+    B --> C["h = 5: nối thêm<br/>tails = [1, 5], đáp án 2"]
+    C --> D["h = 6: nối thêm<br/>tails = [1, 5, 6], đáp án 3"]
+    D --> E["h = 4: phần tử đầu > 4 ở chỉ số 1<br/>tails = [1, 4, 6], đáp án 2"]
+    E --> F["h = 2: phần tử đầu > 2 ở chỉ số 1<br/>tails = [1, 2, 6], đáp án 2"]
+    F --> R(["Kết quả: [1, 1, 2, 3, 2, 2]"])
+```
+
+Quyết định cho mỗi phần tử:
+
+```mermaid
+flowchart LR
+    H["Phần tử h"] --> BS["i = vị trí đầu tiên<br/>có tails[i] > h"]
+    BS --> Q{"i = độ dài tails?"}
+    Q -- "Có" --> APP["Nối h vào cuối tails"]
+    Q -- "Không" --> REP["tails[i] = h"]
+    APP --> ANS(["Ghi đáp án i + 1"])
+    REP --> ANS
+```
+
+Lưu ý `tails` **không** phải một dãy con thật; nó chỉ lưu "phần tử cuối tốt nhất" cho từng độ dài.
+
+### Các bước giải
+
+1. Khởi tạo `tails` rỗng.
+2. Với mỗi độ cao `h`: tìm nhị phân chỉ số `i` đầu tiên có `tails[i] > h`.
+3. Nếu `i` bằng độ dài `tails` thì nối `h`, ngược lại gán `tails[i] = h`.
+4. Ghi `i + 1` làm đáp án cho vị trí hiện tại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), mỗi phần tử một lần tìm nhị phân.
+- **Bộ nhớ:** O(n) cho `tails` và mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mảng `tails` (patience sorting) không chỉ cho độ dài LIS mà còn cho **độ dài dãy kết thúc tại từng vị trí**.
+- **Tăng ngặt ↔ lower bound, không giảm ↔ upper bound.** Chọn sai là lỗi phổ biến nhất của dạng này.
+- Cách khác: cây chỉ số nhị phân (Fenwick) trên giá trị đã nén, truy vấn max tiền tố. Chậm hơn chút nhưng tổng quát hơn (ví dụ khi cần đếm số dãy).
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): bài gốc, nên làm cả hai cách O(n²) và O(n log n).
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): LIS hai chiều, cần sắp xếp khéo trước khi chạy `tails`.
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671): cần LIS kết thúc tại mỗi vị trí từ cả hai phía, đúng như bài này.
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): đếm số dãy dài nhất, dạng quy hoạch động mở rộng.
+
+### Bài liên quan (cùng tag)
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Longest Increasing Subsequence)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Longest Increasing Subsequence)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search)
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673) (Array, Binary Indexed Tree, Longest Increasing Subsequence)

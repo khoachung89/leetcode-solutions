@@ -118,6 +118,7 @@ flowchart TD
 | 1813 | [Sentence Similarity III](#p1813) | Trung bình | Common prefix and suffix of word lists |
 | 1855 | [Maximum Distance Between a Pair of Values](#p1855) | Trung bình | Two pointers |
 | 1877 | [Minimize Maximum Pair Sum in Array](#p1877) | Trung bình | Sort, then pair smallest with largest (two pointers) |
+| 1930 | [Unique Length-3 Palindromic Subsequences](#p1930) | Trung bình | First/last occurrence per letter, bitmask of distinct letters between |
 
 ---
 
@@ -2731,9 +2732,9 @@ flowchart RL
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack, Two Pointers)
 - [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
-- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -3067,7 +3068,7 @@ flowchart TD
 - [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
 - [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)
 - [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](05-toan-va-bit.md#p1850) (Greedy, String, Two Pointers)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [1963. Minimum Number of Swaps to Make the String Balanced](07-ngan-xep.md#p1963) (Greedy, String, Two Pointers)
 
 ---
 
@@ -3953,12 +3954,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1910. Remove All Occurrences of a Substring](07-ngan-xep.md#p1910) (Simulation, Stack, String)
+- [1963. Minimum Number of Swaps to Make the String Balanced](07-ngan-xep.md#p1963) (Stack, String, Two Pointers)
+- [2000. Reverse Prefix of Word](01-mang-va-bang-bam.md#p2000) (Stack, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack, String)
-- [42. Trapping Rain Water](#p0042) (Stack, Two Pointers)
-- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
 
 ---
 
@@ -6490,3 +6491,81 @@ flowchart TD
 - [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
 - [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
 - [881. Boats to Save People](#p0881) (Array, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p1930"></a>1930. Unique Length-3 Palindromic Subsequences
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/unique-length-3-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/1930-unique-length-3-palindromic-subsequences/)
+
+### Bài toán hỏi gì
+
+Đếm số chuỗi **khác nhau** độ dài 3, đọc xuôi ngược như nhau, có thể lấy ra từ một chuỗi chữ thường dưới dạng dãy con (mỗi chuỗi chỉ đếm một lần dù có nhiều cách lấy).
+
+### Cách nghĩ
+
+- **Ngây thơ:** chọn mọi bộ ba chỉ số `i < j < k`, kiểm tra `s[i] = s[k]`, đưa vào tập. O(n³) với `n` tới 10^5: không thể.
+- **Đổi góc nhìn:** đừng đếm **cách lấy**, hãy đếm **kết quả**. Một palindrome độ dài 3 có dạng `c x c`, chỉ có tối đa 26 · 26 = 676 ứng viên. Với mỗi ứng viên, chỉ cần trả lời "có lấy được không?".
+- `c x c` lấy được khi có một ký tự `x` nằm **giữa hai lần xuất hiện** của `c`. Cửa sổ rộng nhất là giữa lần xuất hiện **đầu tiên** và **cuối cùng** của `c`; nếu `x` có trong bất kỳ cửa sổ nào thì cũng có trong cửa sổ rộng nhất này.
+- Vậy với mỗi chữ cái `c`, số palindrome có viền `c` = số chữ cái **khác nhau** nằm giữa `first[c]` và `last[c]`. Đếm bằng một mặt nạ 26 bit rồi đếm số bit bật.
+
+### Kiến thức cần có trước
+
+- Phân biệt dãy con (subsequence) với chuỗi con liên tiếp (substring).
+- Ghi nhận vị trí xuất hiện đầu và cuối của mỗi ký tự.
+- Mặt nạ bit: `mask |= 1 << k` và đếm số bit bật (popcount).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "aabca"` (chỉ số 0..4):
+
+```mermaid
+flowchart TD
+    S["first/last: a = (0, 4), b = (2, 2), c = (3, 3)"] --> A["Viền a: giữa 0 và 4 là 'abc'<br/>chữ khác nhau: a, b, c"]
+    S --> B["Viền b: xuất hiện 1 lần, bỏ qua"]
+    S --> C["Viền c: xuất hiện 1 lần, bỏ qua"]
+    A --> R(["aaa, aba, aca: tổng 3"])
+```
+
+Vì sao chỉ cần cửa sổ rộng nhất? Mọi cửa sổ giữa hai lần xuất hiện bất kỳ của `c` đều nằm trong nó:
+
+```mermaid
+flowchart LR
+    F["first[c]"] --> W1["cửa sổ nhỏ<br/>giữa hai c bất kỳ"] --> L["last[c]"]
+    F --> WW["cửa sổ rộng nhất<br/>chứa mọi cửa sổ nhỏ"] --> L
+```
+
+### Các bước giải
+
+1. Duyệt chuỗi một lần, ghi `first[c]` và `last[c]` cho mỗi chữ cái.
+2. Với mỗi chữ cái `c` có `last[c] − first[c] ≥ 2`:
+   - OR bit của mọi ký tự trong đoạn `s[first[c] + 1 .. last[c] − 1]` vào `mask`;
+   - cộng số bit bật của `mask` vào kết quả.
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26 · n) trong trường hợp xấu nhất.
+- **Bộ nhớ:** O(1) ngoài chuỗi đầu vào.
+
+### Sau bài này bạn nên biết
+
+- Khi đếm **kết quả khác nhau**, hãy liệt kê không gian kết quả (ở đây 676 ứng viên) thay vì liệt kê cách tạo ra chúng.
+- Lần xuất hiện đầu và cuối cho **cửa sổ rộng nhất**: một mẹo tham lam rất hay gặp với dãy con.
+- Mặt nạ 26 bit là một "tập chữ cái" gọn nhẹ; có thể tăng tốc thêm bằng mảng tiền tố đếm từng chữ cái nếu cần.
+- Palindrome dạng `c c c` (ví dụ `"aaa"`) cũng hợp lệ: ký tự giữa trùng viền vẫn được đếm.
+
+### Bài nâng cao gợi ý
+
+- [516. Longest Palindromic Subsequence](10-quy-hoach-dong.md#p0516): dãy con palindrome dài nhất, quy hoạch động khoảng.
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm palindrome liên tiếp bằng mở rộng từ tâm.
+- [2484. Count Palindromic Subsequences](https://leetcode.com/problems/count-palindromic-subsequences/): đếm (có tính trùng lặp) palindrome độ dài 5, dùng đếm tiền tố và hậu tố.
+
+### Bài liên quan (cùng tag)
+
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [1525. Number of Good Ways to Split a String](01-mang-va-bang-bam.md#p1525) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [1915. Number of Wonderful Substrings](05-toan-va-bit.md#p1915) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)

@@ -155,6 +155,7 @@ flowchart TD
 | 1530 | [Number of Good Leaf Nodes Pairs](#p1530) | Trung bình | Post-order DFS returning leaf counts per depth |
 | 1609 | [Even Odd Tree](#p1609) | Trung bình | Level-order BFS checking parity and strict order per level |
 | 1766 | [Tree of Coprimes](#p1766) | Khó | DFS with a per-value stack of (node, depth) over values 1..50 |
+| 1932 | [Merge BSTs to Create Single BST](#p1932) | Khó | Pick the root that is no leaf, graft trees at matching leaves while checking BST bounds |
 
 ---
 
@@ -7490,7 +7491,7 @@ flowchart TD
 - [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173) (Binary Search Tree, Binary Tree, Stack, Tree)
 - [897. Increasing Order Search Tree](#p0897) (Binary Search Tree, Binary Tree, Stack, Tree)
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Binary Search Tree, Binary Tree, Tree)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [1932. Merge BSTs to Create Single BST](#p1932) (Array, Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -8005,12 +8006,12 @@ Rừng kết quả: `[1, 2, null, 4]`, `[6]`, `[7]`. Nút 5 là lá bị xoá n�
 
 ### Bài liên quan (cùng tag)
 
+- [1932. Merge BSTs to Create Single BST](#p1932) (Array, Binary Tree, Depth-First Search, Hash Table, Tree)
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Hash Table, Tree)
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Hash Table, Tree)
 - [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, Depth-First Search, Hash Table, Tree)
 - [652. Find Duplicate Subtrees](#p0652) (Binary Tree, Depth-First Search, Hash Table, Tree)
 - [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Depth-First Search, Hash Table, Tree)
-- [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -9381,7 +9382,7 @@ flowchart TD
 - [112. Path Sum](#p0112): đường đi gốc-lá với trạng thái là tổng, nền tảng của bài này.
 - [129. Sum Root to Leaf Numbers](#p0129): DFS mang theo một giá trị tích lũy dọc đường đi.
 - [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371): mặt nạ chẵn lẻ trên chuỗi, kết hợp bảng băm lưu vị trí đầu tiên của mỗi mặt nạ.
-- [1915. Number of Wonderful Substrings](https://leetcode.com/problems/number-of-wonderful-substrings/): đếm chuỗi con có nhiều nhất một ký tự lẻ lần, đúng điều kiện của bài này nhưng trên chuỗi.
+- [1915. Number of Wonderful Substrings](05-toan-va-bit.md#p1915): đếm chuỗi con có nhiều nhất một ký tự lẻ lần, đúng điều kiện của bài này nhưng trên chuỗi.
 
 ### Bài liên quan (cùng tag)
 
@@ -9646,9 +9647,99 @@ stateDiagram-v2
 
 ### Bài liên quan (cùng tag)
 
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Math, Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
 - [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Tree)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
 - [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Math, Number Theory)
 - [1110. Delete Nodes And Return Forest](#p1110) (Array, Depth-First Search, Tree)
-- [1250. Check If It Is a Good Array](05-toan-va-bit.md#p1250) (Array, Math, Number Theory)
+
+---
+
+## <a id="p1932"></a>1932. Merge BSTs to Create Single BST
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) · [Lời giải 4 ngôn ngữ](../../hard/1932-merge-bsts-to-create-single-bst/)
+
+### Bài toán hỏi gì
+
+Cho nhiều cây nhị phân tìm kiếm (BST) nhỏ, mỗi cây tối đa 3 nút và các gốc có giá trị khác nhau. Mỗi bước ghép thay một lá của cây này bằng một cây khác có gốc cùng giá trị (cây đó bị bỏ khỏi danh sách). Hỏi có cách ghép để còn đúng một cây và cây đó là BST hợp lệ không; nếu có trả về gốc, nếu không trả về null.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự ghép rồi kiểm tra: số thứ tự là giai thừa, không khả thi. Cần nhận ra rằng **cấu trúc kết quả gần như bị ép buộc**.
+- **Gốc cuối cùng là ai?** Mọi cây trừ gốc cuối cùng đều phải được gắn vào một lá nào đó, nên giá trị gốc của nó xuất hiện như một lá. Vậy gốc cuối cùng là cây có giá trị gốc **không phải lá của cây nào**. Không có cây như vậy (ví dụ hai cây trỏ vòng vào nhau) thì vô vọng.
+- **Mỗi cây gắn vào đâu?** Các gốc có giá trị khác nhau, nên lá giá trị `v` chỉ có thể nhận đúng cây gốc `v`. Trong BST hợp lệ mỗi giá trị chỉ xuất hiện một lần, nên mỗi cây được gắn tối đa một lần. Không còn lựa chọn nào: chỉ cần **thực hiện và kiểm tra**.
+- **Ghép và kiểm tra trong một lần duyệt:** đi từ gốc xuống, mang theo khoảng mở `(lo, hi)` mà nút phải nằm trong (giống [98. Validate Binary Search Tree](#p0098)). Gặp một lá có giá trị đang chờ trong bảng gốc thì gắn con của cây đó vào lá rồi đi tiếp vào các con mới. Nút nào ra ngoài khoảng thì thất bại; khoảng **chặt** cũng loại luôn giá trị trùng lặp.
+- **Kiểm tra cuối:** bảng gốc phải rỗng, nếu không thì còn cây chưa được ghép (ví dụ có hai ứng viên gốc).
+
+### Kiến thức cần có trước
+
+- Tính chất BST và kiểm tra bằng khoảng giới hạn: [98. Validate Binary Search Tree](#p0098).
+- Bảng băm ánh xạ giá trị gốc → cây, tập các giá trị lá.
+- Duyệt cây bằng ngăn xếp tường minh để tránh tràn đệ quy khi cây ghép thành một chuỗi dài.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ba cây: `[2, 1]`, `[3, 2, 5]`, `[5, 4]`. Các lá là {1, 2, 5, 4}; chỉ gốc 3 không phải lá, nên 3 là gốc cuối cùng:
+
+```mermaid
+flowchart TD
+    R["3, khoảng (−∞, +∞)"] --> L["2 là lá, cây gốc 2 đang chờ<br/>gắn con 1, khoảng (−∞, 3)"]
+    R --> RR["5 là lá, cây gốc 5 đang chờ<br/>gắn con 4, khoảng (3, +∞)"]
+    L --> L1["1 trong (−∞, 2): hợp lệ"]
+    RR --> R1["4 trong (3, 5): hợp lệ"]
+    L1 --> OK(["Bảng gốc rỗng: trả về [3, 2, 5, 1, null, 4]"])
+    R1 --> OK
+```
+
+Thuật toán cho từng nút lấy ra khỏi ngăn xếp:
+
+```mermaid
+flowchart TD
+    P["Lấy (node, lo, hi)"] --> Q{"lo < node.val < hi?"}
+    Q -- "Không" --> F(["Trả về null"])
+    Q -- "Có" --> G{"node là lá và giá trị<br/>có trong bảng gốc?"}
+    G -- "Có" --> H["Gắn con của cây đó vào node<br/>xóa cây khỏi bảng"]
+    G -- "Không" --> I["Giữ nguyên"]
+    H --> J["Đẩy con trái với (lo, val)<br/>con phải với (val, hi)"]
+    I --> J
+```
+
+### Các bước giải
+
+1. Lập bảng `giá trị gốc → cây` và tập mọi giá trị lá.
+2. Tìm cây có gốc không nằm trong tập lá; không có thì trả về null. Xóa cây đó khỏi bảng.
+3. Đẩy `(gốc, −∞, +∞)` vào ngăn xếp. Lấy từng phần tử:
+   - giá trị ngoài khoảng thì trả về null;
+   - nếu là lá và giá trị có trong bảng thì gắn con của cây tương ứng và xóa nó khỏi bảng;
+   - đẩy các con với khoảng thu hẹp.
+4. Trả về gốc nếu bảng rỗng, ngược lại null.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được đẩy vào ngăn xếp một lần (mỗi cây tối đa 3 nút).
+- **Bộ nhớ:** O(n) cho bảng, tập lá và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi các lựa chọn **bị ép buộc** (gốc duy nhất, chỗ gắn duy nhất), đừng tìm kiếm: hãy xây dựng thẳng rồi kiểm tra.
+- Tìm "gốc" bằng cách loại những phần tử có cạnh đi vào: cùng ý với tìm gốc của rừng hay đỉnh có bậc vào 0.
+- Kiểm tra BST bằng khoảng chặt `(lo, hi)` đồng thời phát hiện giá trị trùng.
+- Đừng quên kiểm tra **mọi cây đã được dùng**: một BST hợp lệ chưa chắc chứa hết các cây.
+- Trong repo này bản C# nhận `TreeNode[]` (LeetCode dùng `IList<TreeNode>`), vì bộ chạy thử tạo mảng.
+
+### Bài nâng cao gợi ý
+
+- [98. Validate Binary Search Tree](#p0098): kiểm tra BST bằng khoảng giới hạn, nền tảng trực tiếp của bài này.
+- [99. Recover Binary Search Tree](#p0099): sửa BST có hai nút bị tráo, luyện thêm tính chất thứ tự giữa của BST.
+- [1361. Validate Binary Tree Nodes](14-do-thi-bfs-dfs.md#p1361): tìm gốc duy nhất và kiểm tra các nút tạo thành đúng một cây.
+- [1110. Delete Nodes And Return Forest](#p1110): thao tác cắt/ghép cấu trúc cây trong một lần duyệt.
+
+### Bài liên quan (cùng tag)
+
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Search Tree, Binary Tree, Depth-First Search, Hash Table, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Depth-First Search, Hash Table, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Hash Table, Tree)
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Hash Table, Tree)

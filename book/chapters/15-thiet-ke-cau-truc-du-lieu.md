@@ -80,6 +80,8 @@ flowchart TD
 | 1825 | [Finding MK Average](#p1825) | Khó | Sliding window with Fenwick trees of counts and sums over values |
 | 1845 | [Seat Reservation Manager](#p1845) | Trung bình | Min-heap of returned seats plus a counter for untouched ones |
 | 1865 | [Finding Pairs With a Certain Sum](#p1865) | Trung bình | Hash map of the long array's values, scan the short array |
+| 1912 | [Design Movie Rental System](#p1912) | Khó | Min-heaps with lazy deletion |
+| 1993 | [Operations on Tree](#p1993) | Trung bình | Lock owner array, ancestor walk and subtree DFS |
 
 ---
 
@@ -1889,11 +1891,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1825. Finding MK Average](#p1825) (Design, Heap (Priority Queue), Ordered Set)
+- [1912. Design Movie Rental System](#p1912) (Design, Heap (Priority Queue), Ordered Set)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Heap (Priority Queue), Ordered Set)
 - [295. Find Median from Data Stream](#p0295) (Design, Heap (Priority Queue))
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Ordered Set)
 - [355. Design Twitter](#p0355) (Design, Heap (Priority Queue))
-- [703. Kth Largest Element in a Stream](#p0703) (Design, Heap (Priority Queue))
 
 ---
 
@@ -1977,9 +1979,9 @@ stateDiagram-v2
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
 - [1172. Dinner Plate Stacks](#p1172) (Design, Hash Table, Stack)
 - [1348. Tweet Counts Per Frequency](#p1348) (Design, Hash Table, Ordered Set)
+- [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Ordered Set)
 - [146. LRU Cache](#p0146) (Design, Hash Table)
 - [155. Min Stack](#p0155) (Design, Stack)
-- [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
 
 ---
 
@@ -2312,10 +2314,10 @@ Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các 
 
 - [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
 - [895. Maximum Frequency Stack](#p0895) (Design, Hash Table, Stack)
+- [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue))
 - [146. LRU Cache](#p0146) (Design, Hash Table)
 - [155. Min Stack](#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
-- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
 
 ---
 
@@ -3173,11 +3175,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1261. Find Elements in a Contaminated Binary Tree](13-cay-nhi-phan.md#p1261) (Depth-First Search, Design, Hash Table, Tree)
+- [1993. Operations on Tree](#p1993) (Depth-First Search, Design, Hash Table, Tree)
 - [297. Serialize and Deserialize Binary Tree](#p0297) (Depth-First Search, Design, Tree)
 - [341. Flatten Nested List Iterator](#p0341) (Depth-First Search, Design, Tree)
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Depth-First Search, Design, Tree)
 - [508. Most Frequent Subtree Sum](13-cay-nhi-phan.md#p0508) (Depth-First Search, Hash Table, Tree)
-- [652. Find Duplicate Subtrees](13-cay-nhi-phan.md#p0652) (Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -3771,7 +3773,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [2336. Smallest Number in Infinite Set](https://leetcode.com/problems/smallest-number-in-infinite-set/): gần như cùng bài nhưng tập vô hạn và được thêm lại số bất kỳ, phải chống trùng.
-- [1942. The Number of the Smallest Unoccupied Chair](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/): cấp ghế nhỏ nhất theo dòng thời gian, kết hợp đống ghế trống với đống người sắp rời đi.
+- [1942. The Number of the Smallest Unoccupied Chair](17-sap-xep-heap-chia-de-tri.md#p1942): cấp ghế nhỏ nhất theo dòng thời gian, kết hợp đống ghế trống với đống người sắp rời đi.
 - [1882. Process Tasks Using Servers](17-sap-xep-heap-chia-de-tri.md#p1882): cấp máy chủ theo ưu tiên, máy bận quay lại đống rảnh theo thời gian.
 - [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): cấp phòng họp nhỏ nhất còn trống, phải xử lý cả việc trì hoãn cuộc họp.
 
@@ -3862,3 +3864,208 @@ flowchart TD
 - [706. Design HashMap](#p0706) (Array, Design, Hash Table)
 - [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
 - [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Array, Design, Hash Table)
+
+---
+
+## <a id="p1912"></a>1912. Design Movie Rental System
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-movie-rental-system/) · [Lời giải 4 ngôn ngữ](../../hard/1912-design-movie-rental-system/)
+
+### Bài toán hỏi gì
+
+Thiết kế một hệ thống cho thuê phim gồm nhiều cửa hàng; mỗi bản phim là một bộ `(cửa hàng, phim, giá)` và mỗi cửa hàng có tối đa một bản của mỗi phim. Hệ thống cần bốn thao tác:
+
+- `search(movie)`: tối đa 5 cửa hàng **còn bản chưa thuê** của phim đó, rẻ nhất trước, hòa giá thì cửa hàng số nhỏ trước;
+- `rent(shop, movie)` và `drop(shop, movie)`: cho thuê và nhận trả một bản;
+- `report()`: tối đa 5 bản **đang được thuê** rẻ nhất, dạng `[shop, movie]`, hòa giá thì xét cửa hàng rồi tới phim.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần `search` hay `report`, lọc toàn bộ danh sách rồi sắp xếp. Mỗi truy vấn tốn O(N log N) với N tới 10^5 bản và 10^5 lệnh: quá chậm.
+- **Câu hỏi mở khóa:** hai truy vấn đều hỏi **"k phần tử nhỏ nhất"** (k = 5) của một tập **thay đổi từng phần tử một**. Cấu trúc nào trả lời nhanh câu đó?
+  - **Tập có thứ tự** (`SortedList`, `TreeSet`, `SortedSet`): thêm, xóa O(log N), lấy 5 phần tử đầu O(5). Đây là lời giải tự nhiên nhất.
+  - **Heap (hàng đợi ưu tiên)**: lấy phần tử nhỏ nhất nhanh, nhưng **không xóa được phần tử ở giữa**.
+- Không phải ngôn ngữ nào cũng có sẵn tập có thứ tự (Python chuẩn và JavaScript không có). Kỹ thuật thay thế là **xóa lười (lazy deletion)** trên heap: khi một bản đổi trạng thái, **không xóa** mục cũ khỏi heap, chỉ ghi nhận trạng thái mới trong một tập băm. Mục cũ trở thành "rác" và bị vứt bỏ khi nó **nổi lên đỉnh** trong một truy vấn.
+- Cần những cấu trúc nào?
+  - Mỗi phim một heap các bản **chưa thuê**, khóa `(giá, shop)`.
+  - Một heap chung các bản **đang thuê**, khóa `(giá, shop, phim)`.
+  - Tập `rented` cho biết bản nào đang được thuê: một mục trong heap "chưa thuê" là rác nếu bản đó đang thuê, và ngược lại.
+- **Chi tiết tinh tế:** một bản có thể bị thuê rồi trả nhiều lần. Nếu mỗi lần `drop` đều đẩy thêm một mục vào heap, heap sẽ có **bản sao trùng**, và `search` có thể trả về cùng một cửa hàng hai lần. Cách chữa: ghi nhớ bản đó **còn nằm vật lý** trong heap hay không (`inUnrented`, `inRented`). Nếu mục cũ chưa bị vứt, nó tự động "sống lại" khi trạng thái quay về, không cần đẩy thêm.
+- Truy vấn: lấy dần từ đỉnh, bỏ rác, gom đủ 5 mục hợp lệ, rồi **đẩy 5 mục đó trở lại** để lần sau còn dùng.
+
+### Kiến thức cần có trước
+
+- Heap nhỏ nhất và cách so sánh bộ nhiều trường theo thứ tự từ điển.
+- Bảng băm và tập băm để tra trạng thái O(1).
+- Bài thiết kế cấu trúc dữ liệu như [146. LRU Cache](#p0146) (LRU Cache): kết hợp nhiều cấu trúc để mỗi thao tác đều nhanh.
+
+### Ý tưởng và sơ đồ
+
+Các cấu trúc và thao tác tác động lên chúng:
+
+```mermaid
+flowchart LR
+    R["rent(shop, movie)"] --> RS["rented: thêm bản"]
+    R --> RH["Heap đang thuê:<br/>đẩy nếu chưa có mặt"]
+    D["drop(shop, movie)"] --> RS2["rented: bỏ bản"]
+    D --> UH["Heap chưa thuê của phim:<br/>đẩy nếu chưa có mặt"]
+    S["search(movie)"] --> UH2["Lấy từ heap chưa thuê<br/>bỏ mục đang thuê"]
+    P["report()"] --> RH2["Lấy từ heap đang thuê<br/>bỏ mục đã trả"]
+```
+
+Mô phỏng với dữ liệu mẫu: phim 1 có ở shop 0 (giá 5), shop 1 (giá 4), shop 2 (giá 5); phim 2 có ở shop 0 (giá 6), shop 1 (giá 7).
+
+```mermaid
+sequenceDiagram
+    participant U as Người dùng
+    participant H1 as Heap phim 1
+    participant HR as Heap đang thuê
+    U->>H1: search(1)
+    H1-->>U: (4, shop 1), (5, shop 0), (5, shop 2) ⇒ [1, 0, 2]
+    U->>HR: rent(0, 1): đẩy (5, 0, 1)
+    U->>HR: rent(1, 2): đẩy (7, 1, 2)
+    U->>HR: report()
+    HR-->>U: [[0, 1], [1, 2]]
+    U->>HR: drop(1, 2): mục (7, 1, 2) thành rác, chưa xóa
+    U->>H1: search(1): (5, shop 0) đang thuê ⇒ vứt
+    H1-->>U: [1, 2]
+```
+
+Vòng đời của một mục trong heap chưa thuê:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Hợp lệ (trong heap, chưa thuê)" as V
+    state "Rác (trong heap, đang thuê)" as G
+    state "Đã rời heap" as X
+    V --> G: rent
+    G --> V: drop trước khi bị vứt
+    G --> X: truy vấn lấy ra và vứt
+    X --> V: drop, đẩy lại
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo: lưu giá của từng bản `(shop, movie)`, đẩy `(giá, shop)` vào heap của phim và đánh dấu có mặt.
+2. `search(movie)`: lấy dần từ heap của phim; mục đang thuê thì vứt và bỏ dấu có mặt; gom tối đa 5 mục hợp lệ; đẩy chúng trở lại; trả về danh sách shop.
+3. `rent(shop, movie)`: thêm vào `rented`; nếu bản chưa có mặt trong heap đang thuê thì đẩy `(giá, shop, movie)` và đánh dấu.
+4. `drop(shop, movie)`: bỏ khỏi `rented`; nếu bản chưa có mặt trong heap của phim thì đẩy `(giá, shop)` và đánh dấu.
+5. `report()`: giống `search` nhưng trên heap đang thuê, vứt các mục không còn trong `rented`.
+
+### Độ phức tạp
+
+- **Thời gian:** `rent` và `drop` O(log N). Mỗi truy vấn lấy ra tối đa 5 mục hợp lệ cộng một số mục rác; mỗi mục rác chỉ bị vứt **một lần** sau lần đẩy đã tạo ra nó, nên tính khấu hao mỗi truy vấn tốn O(log N).
+- **Bộ nhớ:** O(N): mỗi bản có mặt tối đa một lần trong mỗi heap, cộng các bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Truy vấn **"top k của tập động"** gợi ý tập có thứ tự; nếu ngôn ngữ không có, dùng **heap với xóa lười**.
+- Xóa lười cần một nguồn sự thật riêng (tập `rented`) để phân biệt mục hợp lệ với rác.
+- Đề phòng **bản sao trùng** trong heap khi một phần tử đổi trạng thái qua lại: theo dõi "còn nằm trong heap" hoặc dùng số phiên bản.
+- Truy vấn "xem" k phần tử đầu của heap: lấy ra rồi **đẩy lại** để không làm mất dữ liệu.
+- Ghép khóa `(shop, movie)` thành một số: `shop · 10001 + movie` vượt 2^31, nên C# dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1845. Seat Reservation Manager](#p1845): heap nhỏ nhất cho thao tác đặt và hủy, bài khởi động cho kỹ thuật này.
+- [2353. Design a Food Rating System](https://leetcode.com/problems/design-a-food-rating-system/): cùng mẫu "top 1 theo nhóm" với cập nhật, giải bằng tập có thứ tự hoặc heap xóa lười.
+- [355. Design Twitter](#p0355): thiết kế hệ thống với truy vấn "k mục mới nhất" dùng heap.
+- [295. Find Median from Data Stream](#p0295): phối hợp hai heap để trả lời truy vấn trên tập động.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Ordered Set)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
+- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
+
+---
+
+## <a id="p1993"></a>1993. Operations on Tree
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/operations-on-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1993-operations-on-tree/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp quản lý **khóa** trên một cây có gốc (cho dưới dạng mảng cha). Người dùng có thể khóa một nút đang trống, mở khóa nút do chính mình khóa, và "nâng cấp" một nút: khóa nút đó và mở hết các nút con cháu đang bị khóa, nhưng chỉ khi nút đang trống, không tổ tiên nào bị khóa và có ít nhất một con cháu đang bị khóa.
+
+### Cách nghĩ
+
+- **Trạng thái cần lưu:** mỗi nút đang bị ai khóa. Một mảng `locked[v]` (0 nghĩa là trống, ngược lại là mã người dùng) là đủ cho `lock` và `unlock`: cả hai chỉ là một phép so sánh O(1).
+- **Phần khó là `upgrade`:** nó hỏi về hai hướng của cây cùng lúc:
+  - *Đi lên:* có tổ tiên nào bị khóa không? Mảng cha cho sẵn đường đi lên, chỉ cần lần theo `parent` tới gốc.
+  - *Đi xuống:* có con cháu nào bị khóa không? Mảng cha **không** cho đường đi xuống, nên ta dựng thêm danh sách con `children[v]` ngay trong hàm khởi tạo.
+- **Có nên tối ưu hơn không?** Ta có thể duy trì "số con cháu bị khóa" ở mỗi nút để trả lời O(1), nhưng `upgrade` vẫn phải mở khóa từng con cháu, nên vẫn là O(kích thước cây con). Với giới hạn đề (n và số thao tác cỡ 2000), duyệt trực tiếp là đơn giản và đủ nhanh.
+- **Mẹo gộp hai việc:** khi duyệt cây con, vừa kiểm tra vừa mở khóa luôn. Nếu duyệt xong mà không gặp nút khóa nào thì cũng không có gì bị thay đổi, trả về false an toàn. Điều kiện "nút trống" và "không tổ tiên bị khóa" phải kiểm tra **trước** khi đụng vào cây con.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây bằng mảng cha và chuyển sang danh sách kề (danh sách con).
+- Duyệt cây bằng DFS dùng ngăn xếp.
+- Bài thiết kế lớp với trạng thái, như [146. LRU Cache](#p0146) (LRU Cache).
+
+### Ý tưởng và sơ đồ
+
+Cây mẫu: `parent = [-1, 0, 0, 1, 1, 2, 2]`, tức nút 0 có con 1, 2; nút 1 có con 3, 4; nút 2 có con 5, 6.
+
+```mermaid
+flowchart TD
+    N0["0"] --> N1["1"]
+    N0 --> N2["2"]
+    N1 --> N3["3"]
+    N1 --> N4["4 (khóa bởi user 5)"]
+    N2 --> N5["5"]
+    N2 --> N6["6"]
+```
+
+Khi gọi `upgrade(0, 1)`: nút 0 trống, không có tổ tiên, cây con có nút 4 đang khóa, nên nút 4 được mở và nút 0 bị khóa bởi user 1.
+
+```mermaid
+flowchart TD
+    U["upgrade(num, user)"] --> A{"locked[num] khác 0?"}
+    A -- "Có" --> F1(["false"])
+    A -- "Không" --> B["Đi lên theo parent tới gốc"]
+    B --> C{"Gặp tổ tiên bị khóa?"}
+    C -- "Có" --> F1
+    C -- "Không" --> D["DFS cây con:<br/>gặp nút khóa thì mở, found = true"]
+    D --> E{"found?"}
+    E -- "Không" --> F1
+    E -- "Có" --> G(["locked[num] = user<br/>true"])
+```
+
+### Các bước giải
+
+1. Khởi tạo: `locked = [0] * n`; với mỗi nút `v > 0`, thêm `v` vào `children[parent[v]]`.
+2. `lock(num, user)`: nếu `locked[num]` khác 0 trả false; ngược lại gán `user`, trả true.
+3. `unlock(num, user)`: nếu `locked[num]` khác `user` trả false; ngược lại gán 0, trả true.
+4. `upgrade(num, user)`: kiểm tra nút trống; lần theo `parent` kiểm tra tổ tiên; DFS cây con bằng ngăn xếp, mở mọi nút đang khóa và ghi nhận `found`; nếu `found` thì khóa `num` cho `user` và trả true, ngược lại trả false.
+
+### Độ phức tạp
+
+- **Thời gian:** `lock`/`unlock` O(1); `upgrade` O(n) trường hợp xấu nhất (chuỗi tổ tiên cộng cây con).
+- **Bộ nhớ:** O(n) cho mảng khóa và danh sách con.
+
+### Sau bài này bạn nên biết
+
+- Mảng cha chỉ cho đường **đi lên**; muốn **đi xuống** phải tự dựng danh sách con. Đây là bước chuẩn bị gặp rất nhiều ở các bài cây cho dạng mảng.
+- Trong bài thiết kế, kiểm tra hết các điều kiện "chỉ đọc" trước, rồi mới thay đổi trạng thái; nếu thay đổi xen kẽ, phải chắc rằng nhánh thất bại không để lại trạng thái dở dang (ở đây nhánh thất bại không mở khóa gì).
+- Chọn cấu trúc dữ liệu theo giới hạn đề: duyệt trực tiếp O(n) mỗi lần là đủ khi n và số thao tác nhỏ, không cần cây đoạn hay đếm tăng dần.
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): bài thiết kế kinh điển kết hợp nhiều cấu trúc để mọi thao tác đều O(1).
+- [1483. Kth Ancestor of a Tree Node](#p1483): cũng đi lên theo mảng cha, nhưng cần nhảy nhị phân để trả lời nhanh.
+- [236. Lowest Common Ancestor of a Binary Tree](13-cay-nhi-phan.md#p0236): phối hợp thông tin từ cây con và tổ tiên.
+- [2003. Smallest Missing Genetic Value in Each Subtree](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/): truy vấn trên mọi cây con của một cây cho bằng mảng cha.
+
+### Bài liên quan (cùng tag)
+
+- [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](13-cay-nhi-phan.md#p1261) (Breadth-First Search, Depth-First Search, Design, Hash Table, Tree)
+- [297. Serialize and Deserialize Binary Tree](#p0297) (Breadth-First Search, Depth-First Search, Design, Tree)
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Breadth-First Search, Depth-First Search, Design, Tree)
+- [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table)

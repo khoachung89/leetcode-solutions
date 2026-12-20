@@ -86,6 +86,9 @@ flowchart TD
 | 1776 | [Car Fleet II](#p1776) | Khó | Monotonic stack from the front car backwards |
 | 1856 | [Maximum Subarray Min-Product](#p1856) | Trung bình | Monotonic stack with prefix sums |
 | 1896 | [Minimum Cost to Change the Final Value of Expression](#p1896) | Khó | Stack evaluation of (value, flip cost) pairs |
+| 1910 | [Remove All Occurrences of a Substring](#p1910) | Trung bình | Stack of characters, pop when the top spells the pattern |
+| 1944 | [Number of Visible People in a Queue](#p1944) | Khó | Monotonic decreasing stack scanned from the right |
+| 1963 | [Minimum Number of Swaps to Make the String Balanced](#p1963) | Trung bình | Greedy bracket matching: count unmatched closers |
 
 ---
 
@@ -1653,9 +1656,9 @@ flowchart TD
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Dynamic Programming, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Greedy, Stack, String)
 - [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
+- [1963. Minimum Number of Swaps to Make the String Balanced](#p1963) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
 
 ---
 
@@ -1982,10 +1985,10 @@ Hai khúc có cực đại 3 và 5 bị gộp với `x = 2`, vì sau khi sắp 2
 
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [769. Max Chunks To Make Sorted](#p0769) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
-- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -2060,10 +2063,10 @@ flowchart TD
 
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
-- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -2141,8 +2144,8 @@ flowchart TD
 - [768. Max Chunks To Make Sorted II](#p0768) (Array, Monotonic Stack, Sorting, Stack)
 - [769. Max Chunks To Make Sorted](#p0769) (Array, Monotonic Stack, Sorting, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
+- [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -2389,10 +2392,10 @@ flowchart LR
 
 - [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Greedy, Stack, String)
 - [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
+- [1963. Minimum Number of Swaps to Make the String Balanced](#p1963) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
-- [402. Remove K Digits](#p0402) (Greedy, Stack, String)
 
 ---
 
@@ -4267,3 +4270,255 @@ flowchart TD
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Math, String)
 - [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488) (Dynamic Programming, Stack, String)
 - [678. Valid Parenthesis String](#p0678) (Dynamic Programming, Stack, String)
+
+---
+
+## <a id="p1910"></a>1910. Remove All Occurrences of a Substring
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/) · [Lời giải 4 ngôn ngữ](../../medium/1910-remove-all-occurrences-of-a-substring/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi `s` và chuỗi mẫu `part`. Lặp lại việc xóa lần xuất hiện **trái nhất** của `part` trong `s` cho tới khi `part` không còn xuất hiện, rồi trả về phần còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đúng như đề: tìm `part`, cắt đi, rồi tìm lại từ đầu. Mỗi lần tìm và cắt tốn O(n), có thể phải lặp O(n / m) lần, tổng O(n² / m). Với n = 1000 vẫn qua, nhưng cách này không mở rộng được.
+- **Vì sao không thể xóa một lượt rồi thôi?** Vì khi xóa một đoạn, hai phần hai bên **dính lại** và có thể tạo ra một lần xuất hiện mới. Ví dụ `"axxxxyyyyb"` với `part = "xy"`: xóa `xy` ở giữa làm lộ ra `xy` mới, cứ thế cho tới khi còn `"ab"`.
+- **Câu hỏi mở khóa:** một lần xuất hiện mới chỉ có thể sinh ra ở đâu? Tại **chỗ nối** vừa tạo. Nếu ta đọc `s` từ trái sang phải và giữ kết quả trong một **ngăn xếp**, thì mọi lần xuất hiện mới đều phải **kết thúc ở ký tự vừa đẩy vào**.
+- Vậy sau mỗi lần đẩy, chỉ cần so `m` ký tự trên đỉnh với `part`; trùng thì bỏ `m` ký tự đó. Đây chính là mẫu "xóa cặp kề nhau" của bài [1047. Remove All Adjacent Duplicates In String](#p1047), mở rộng từ 2 ký tự lên chuỗi `part`.
+- Đọc từ trái sang, lần xuất hiện trái nhất luôn hoàn tất trước, nên kết quả giống hệt quy trình của đề.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: đẩy và lấy ra ở đỉnh trong O(1).
+- So sánh đuôi chuỗi với một mẫu.
+- (Tùy chọn) Thuật toán KMP nếu muốn đạt O(n + m).
+
+### Ý tưởng và sơ đồ
+
+Mô phỏng với `s = "daabcbaabcbc"`, `part = "abc"`:
+
+```mermaid
+flowchart TD
+    A["đẩy d, a, a, b → 'daab'"] --> B["đẩy c → 'daabc'<br/>đỉnh 'abc' trùng: bỏ → 'da'"]
+    B --> C["đẩy b, a, a, b → 'dabaab'"]
+    C --> D["đẩy c → 'dabaabc'<br/>đỉnh 'abc' trùng: bỏ → 'daba'"]
+    D --> E["đẩy b → 'dabab'"]
+    E --> F["đẩy c → 'dababc'<br/>đỉnh 'abc' trùng: bỏ → 'dab'"]
+    F --> R(["Kết quả 'dab'"])
+```
+
+Bước F cho thấy lợi ích của ngăn xếp: `"ab"` còn sót từ trước ghép với `"c"` mới tới thành một lần xuất hiện mới, và ta phát hiện ngay mà không phải quét lại từ đầu.
+
+Quyết định sau mỗi lần đẩy:
+
+```mermaid
+flowchart LR
+    P["Đẩy ký tự ch"] --> Q{"Đủ m ký tự và<br/>ch = ký tự cuối của part?"}
+    Q -- "Không" --> N(["Đọc ký tự tiếp"])
+    Q -- "Có" --> M{"m ký tự trên đỉnh = part?"}
+    M -- "Có" --> X["Bỏ m ký tự"] --> N
+    M -- "Không" --> N
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp ký tự `out` (mảng, `StringBuilder`).
+2. Với mỗi ký tự của `s`: đẩy vào `out`.
+3. Nếu `out` có ít nhất `m` ký tự, ký tự vừa đẩy bằng ký tự cuối của `part`, và `m` ký tự cuối bằng `part`, thì bỏ `m` ký tự cuối.
+4. Trả về `out` dưới dạng chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m) trong trường hợp xấu nhất (mỗi lần đẩy có thể so sánh `m` ký tự). Phép kiểm tra nhanh "ký tự cuối có khớp không" giúp bỏ qua đa số lần so sánh. Lưu trạng thái KMP cho từng vị trí trong ngăn xếp sẽ cho O(n + m).
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Bài "xóa lặp đi lặp lại cho tới khi hết" thường là bài **ngăn xếp**: thứ mới sinh ra chỉ có thể nằm ở chỗ nối, tức là ở đỉnh.
+- Dùng **mảng hoặc StringBuilder** làm ngăn xếp ký tự để cắt đuôi O(1), tránh tạo chuỗi mới mỗi lần.
+- Có thể nâng cấp so khớp đuôi bằng KMP khi `part` dài.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](#p1047): phiên bản đơn giản nhất của mẫu ngăn xếp "xóa rồi nối lại".
+- [1209. Remove All Adjacent Duplicates in String II](#p1209): ngăn xếp lưu thêm số lần lặp, xóa khi đủ k ký tự giống nhau.
+- [1717. Maximum Score From Removing Substrings](04-xu-ly-chuoi.md#p1717): kết hợp ngăn xếp với tham lam chọn mẫu nào xóa trước.
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): tìm chuỗi con, nơi học KMP để tăng tốc phần so khớp.
+
+### Bài liên quan (cùng tag)
+
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Simulation, String)
+
+---
+
+## <a id="p1944"></a>1944. Number of Visible People in a Queue
+
+**Độ khó:** Khó · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-visible-people-in-a-queue/) · [Lời giải 4 ngôn ngữ](../../hard/1944-number-of-visible-people-in-a-queue/)
+
+### Bài toán hỏi gì
+
+Một hàng người có chiều cao đôi một khác nhau, tất cả nhìn về bên phải. Một người nhìn thấy người khác ở phía phải nếu mọi người đứng giữa họ đều thấp hơn cả hai. Với từng người, đếm số người mà họ nhìn thấy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi người, đi sang phải và giữ chiều cao lớn nhất đã gặp; đếm những ai cao hơn mức đó, dừng khi gặp người cao hơn mình. Trường hợp xấu O(n²) với 10^5 người.
+- **Quan sát then chốt:** người `i` nhìn thấy đúng một chuỗi "kỷ lục tăng dần" tính từ `i + 1`: người kế bên, rồi người tiếp theo cao hơn người đó, rồi tiếp nữa..., cho tới người **đầu tiên cao hơn `i`** (thấy được người này nhưng không thấy ai sau nữa).
+- **Câu hỏi mở khóa:** nếu một người `j` bị che bởi một người cao hơn đứng gần hơn, liệu ai đứng xa hơn bên trái còn nhìn thấy `j`? Không bao giờ. Vậy ta có thể **vứt bỏ** `j` vĩnh viễn.
+- Những người chưa bị vứt bỏ tạo thành một dãy chiều cao **giảm dần** khi đi từ xa về gần: đó chính là một **ngăn xếp đơn điệu** khi quét từ phải sang trái.
+- Khi người `i` (cao `h`) đến: mọi phần tử trên đỉnh thấp hơn `h` đều được `i` nhìn thấy, và sau `i` chúng bị che vĩnh viễn, nên **đếm và bỏ ra cùng lúc**. Nếu ngăn xếp còn phần tử, đỉnh là người đầu tiên cao hơn `i`, cũng được nhìn thấy: cộng thêm 1.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu và mẫu "phần tử lớn hơn tiếp theo": [496. Next Greater Element I](#p0496), [739. Daily Temperatures](#p0739).
+- Lập luận "mỗi phần tử vào và ra ngăn xếp tối đa một lần" để chứng minh O(n).
+
+### Ý tưởng và sơ đồ
+
+Mỗi bước quét từ phải sang trái:
+
+```mermaid
+flowchart TD
+    A["Xét người i, cao h"] --> B{"Đỉnh ngăn xếp thấp hơn h?"}
+    B -- "Có" --> C["Bỏ đỉnh ra, đếm += 1<br/>(i thấy người này)"] --> B
+    B -- "Không" --> D{"Ngăn xếp còn phần tử?"}
+    D -- "Có" --> E["đếm += 1<br/>(người cao hơn đầu tiên)"]
+    D -- "Không" --> F["Không cộng thêm"]
+    E --> G["ans[i] = đếm; đẩy h vào"]
+    F --> G
+```
+
+Vết chạy với `heights = [10, 6, 8, 5, 11, 9]` (ngăn xếp ghi từ đáy lên đỉnh):
+
+```mermaid
+flowchart LR
+    S5["i=5, h=9<br/>rỗng → 0<br/>[9]"] --> S4["i=4, h=11<br/>bỏ 9 → 1<br/>[11]"]
+    S4 --> S3["i=3, h=5<br/>còn 11 → 1<br/>[11, 5]"]
+    S3 --> S2["i=2, h=8<br/>bỏ 5, còn 11 → 2<br/>[11, 8]"]
+    S2 --> S1["i=1, h=6<br/>còn 8 → 1<br/>[11, 8, 6]"]
+    S1 --> S0["i=0, h=10<br/>bỏ 6, 8, còn 11 → 3<br/>[11, 10]"]
+```
+
+Kết quả `[3, 1, 2, 1, 1, 0]`.
+
+### Các bước giải
+
+1. Tạo mảng kết quả và ngăn xếp rỗng.
+2. Duyệt `i` từ `n - 1` về `0`; đặt `đếm = 0`.
+3. Trong khi đỉnh ngăn xếp thấp hơn `heights[i]`: bỏ ra, `đếm += 1`.
+4. Nếu ngăn xếp còn phần tử: `đếm += 1`.
+5. Gán `ans[i] = đếm` rồi đẩy `heights[i]` vào.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chiều cao được đẩy vào và bỏ ra tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"phần tử bị che thì vô dụng mãi mãi"** là dấu hiệu của ngăn xếp đơn điệu.
+- Lúc bỏ một phần tử ra khỏi ngăn xếp cũng là lúc **thu thông tin** về nó (ở đây: đếm một người nhìn thấy được).
+- Phân biệt rõ hai phần của đáp án: những người bị bỏ ra (thấp hơn) và **một** người chặn tầm nhìn (cao hơn đầu tiên).
+- Nếu chiều cao có thể bằng nhau, điều kiện bỏ ra và cách cộng thêm phải được xem xét lại; bài này dựa vào giả thiết chiều cao phân biệt.
+
+### Bài nâng cao gợi ý
+
+- [739. Daily Temperatures](#p0739): bài nhập môn ngăn xếp đơn điệu, tìm phần tử lớn hơn tiếp theo.
+- [84. Largest Rectangle in Histogram](#p0084): dùng ngăn xếp đơn điệu để tìm biên trái phải của mỗi cột.
+- [1856. Maximum Subarray Min-Product](#p1856): kết hợp ngăn xếp đơn điệu với tổng tiền tố.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): một lời giải khác dựa trên ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1963"></a>1963. Minimum Number of Swaps to Make the String Balanced
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/) · [Lời giải 4 ngôn ngữ](../../medium/1963-minimum-number-of-swaps-to-make-the-string-balanced/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi độ dài chẵn gồm số dấu `[` và `]` bằng nhau. Mỗi lần ta được đổi chỗ hai ký tự bất kỳ. Hỏi cần ít nhất bao nhiêu lần đổi để chuỗi thành dãy ngoặc hợp lệ (mở và đóng lồng nhau đúng).
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên mọi chuỗi có thể đạt được bằng các phép đổi chỗ. Số trạng thái bùng nổ theo cấp số mũ.
+- **Câu hỏi mở khóa:** phần nào của chuỗi **đã ổn** và không cần đụng tới? Ghép ngoặc từ trái sang phải như dùng ngăn xếp: mỗi `]` gặp một `[` đang chờ thì ghép cặp và biến mất khỏi bài toán.
+- Sau khi gạch bỏ mọi cặp đã ghép, phần còn lại luôn có dạng `]]]...[[[`: `m` dấu đóng "lạc" rồi `m` dấu mở "lạc". Bài toán gốc thu về bài toán trên đúng chuỗi này.
+- Với `]]][[[`, đổi dấu `]` đầu tiên với dấu `[` cuối cùng tạo ra `[]][[]`: hai cặp mới ghép được ngay ở hai đầu, chỉ còn lại `][` ở giữa. Một lần đổi sửa được **hai** cặp. Không lần đổi nào sửa được nhiều hơn hai (mỗi lần chỉ động tới hai ký tự). Vậy đáp án là `ceil(m / 2)`.
+- Không cần ngăn xếp thật: chỉ cần đếm số `[` đang chờ, vì mọi `[` đều như nhau.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy ngoặc hợp lệ bằng ngăn xếp hoặc bộ đếm: [20. Valid Parentheses](#p0020).
+- Tư duy "rút gọn phần đã đúng, chỉ xét phần còn sai".
+
+### Ý tưởng và sơ đồ
+
+Quá trình đếm trên `s = "]]][[["`:
+
+```mermaid
+flowchart LR
+    A["']' : open = 0<br/>unmatched = 1"] --> B["']' : unmatched = 2"]
+    B --> C["']' : unmatched = 3"]
+    C --> D["'[' x3 : open = 3"]
+    D --> R(["m = 3<br/>đáp án (3 + 1) / 2 = 2"])
+```
+
+Vì sao một lần đổi sửa được hai cặp:
+
+```mermaid
+flowchart TD
+    S["Phần còn lại: ] ] ] [ [ ["] --> W["Đổi ] đầu tiên với [ cuối cùng"]
+    W --> T["[ ] ] [ [ ]"]
+    T --> P["Ghép được hai cặp mới:<br/>vị trí 0-1 và vị trí 4-5"]
+    P --> L["Còn lại 1 cặp lạc: ] ["]
+    L --> F(["Thêm 1 lần đổi: tổng 2"])
+```
+
+### Các bước giải
+
+1. Đặt `open = 0`, `unmatched = 0`.
+2. Duyệt từng ký tự: gặp `[` thì `open++`; gặp `]` thì nếu `open > 0` giảm `open`, ngược lại `unmatched++`.
+3. Trả về `(unmatched + 1) / 2` (chia nguyên).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ hai bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- **Ghép ngoặc tham lam từ trái sang phải** luôn để lại dạng chuẩn `)))(((` (hay `]]][[[`); đó là "lõi" thực sự của mọi bài sửa ngoặc.
+- Với ngoặc một loại, ngăn xếp có thể thay bằng **một bộ đếm**.
+- Đếm "mỗi thao tác sửa được tối đa bao nhiêu" cho ra cả cận dưới lẫn cách đạt cận: một mẫu chứng minh tham lam rất hay gặp.
+- Bẫy: đừng nhầm với bài **chèn** ngoặc ([921. Minimum Add to Make Parentheses Valid](#p0921)), ở đó mỗi ngoặc lạc tốn một thao tác, không chia đôi.
+
+### Bài nâng cao gợi ý
+
+- [921. Minimum Add to Make Parentheses Valid](#p0921): cùng cách đếm ngoặc lạc nhưng thao tác là chèn.
+- [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541): biến thể một `(` cần hai `)`, đếm phức tạp hơn.
+- [32. Longest Valid Parentheses](#p0032): dãy ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số hoặc quy hoạch động.
+- [1249. Minimum Remove to Make Valid Parentheses](#p1249): xóa ít nhất để hợp lệ, cần nhớ vị trí ngoặc lạc.
+
+### Bài liên quan (cùng tag)
+
+- [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Greedy, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Greedy, Stack, String)
+- [1541. Minimum Insertions to Balance a Parentheses String](04-xu-ly-chuoi.md#p1541) (Bracket Sequences, Greedy, Stack, String)
+- [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
+- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)

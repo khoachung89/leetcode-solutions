@@ -81,6 +81,9 @@ flowchart TD
 | 1854 | [Maximum Population Year](#p1854) | Dễ | Difference array over years |
 | 1862 | [Sum of Floored Pairs](#p1862) | Khó | Counting with prefix sums over multiples |
 | 1893 | [Check if All the Integers in a Range Are Covered](#p1893) | Dễ | Difference array with a running prefix sum |
+| 1906 | [Minimum Absolute Difference Queries](#p1906) | Trung bình | Prefix counts per value over a small value range |
+| 1943 | [Describe the Painting](#p1943) | Trung bình | Sweep line over a difference map, keeping every endpoint as a boundary |
+| 1991 | [Find the Middle Index in Array](#p1991) | Dễ | Running prefix sum compared with total minus prefix |
 
 ---
 
@@ -883,7 +886,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1991. Find the Middle Index in Array](https://leetcode.com/problems/find-the-middle-index-in-array/): cùng bài với cách phát biểu khác.
+- [1991. Find the Middle Index in Array](#p1991): cùng bài với cách phát biểu khác.
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): tích tiền tố và hậu tố thay cho tổng.
 - [560. Subarray Sum Equals K](#p0560): tổng tiền tố kết hợp bảng băm để đếm mảng con.
 
@@ -2130,17 +2133,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [525. Contiguous Array](#p0525): cùng mẫu, với phép cộng ±1 thay cho XOR.
-- [1915. Number of Wonderful Substrings](https://leetcode.com/problems/number-of-wonderful-substrings/): đếm chuỗi con có tối đa một chữ cái lẻ; mask 10 bit và thử lật từng bit.
+- [1915. Number of Wonderful Substrings](05-toan-va-bit.md#p1915): đếm chuỗi con có tối đa một chữ cái lẻ; mask 10 bit và thử lật từng bit.
 - [1542. Find Longest Awesome Substring](10-quy-hoach-dong.md#p1542): chuỗi con dài nhất hoán vị được thành chuỗi đối xứng; mask chẵn lẻ của 10 chữ số.
 
 ### Bài liên quan (cùng tag)
 
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Bit Manipulation, Hash Table, Prefix Sum, String)
 - [1525. Number of Good Ways to Split a String](01-mang-va-bang-bam.md#p1525) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [1915. Number of Wonderful Substrings](05-toan-va-bit.md#p1915) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [1930. Unique Length-3 Palindromic Subsequences](02-hai-con-tro.md#p1930) (Bit Manipulation, Hash Table, Prefix Sum, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
 - [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)
-- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Hash Table, String)
-- [756. Pyramid Transition Matrix](09-quay-lui.md#p0756) (Bit Manipulation, Hash Table, String)
 
 ---
 
@@ -2977,7 +2980,7 @@ Phần "bên phải" tính bằng: tổng toàn bộ cùng tính chẵn lẻ, tr
 ### Bài nâng cao gợi ý
 
 - [724. Find Pivot Index](#p0724): cùng mẫu "tổng trái so với tổng phải" ở dạng đơn giản nhất.
-- [1991. Find the Middle Index in Array](https://leetcode.com/problems/find-the-middle-index-in-array/): biến thể gần như giống hệt 724, luyện lại công thức trái/phải.
+- [1991. Find the Middle Index in Array](#p1991): biến thể gần như giống hệt 724, luyện lại công thức trái/phải.
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): tiền tố và hậu tố kết hợp, nhưng với phép nhân.
 
 ### Bài liên quan (cùng tag)
@@ -3741,3 +3744,259 @@ flowchart TD
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
 - [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p1906"></a>1906. Minimum Absolute Difference Queries
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference-queries/) · [Lời giải 4 ngôn ngữ](../../medium/1906-minimum-absolute-difference-queries/)
+
+### Bài toán hỏi gì
+
+Cho một mảng có giá trị trong khoảng 1 đến 100 và nhiều truy vấn `[l, r]`. Với mỗi truy vấn, tìm hiệu tuyệt đối nhỏ nhất giữa hai giá trị **khác nhau** cùng xuất hiện trong đoạn `nums[l..r]`; nếu đoạn chỉ có một giá trị phân biệt, trả về −1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, sao chép đoạn, sắp xếp, bỏ trùng rồi lấy hiệu nhỏ nhất giữa hai phần tử kề nhau. Mỗi truy vấn tốn O(k log k); với n và số truy vấn tới 10^5 thì tổng là quá lớn.
+- **Câu hỏi mở khóa:** với câu hỏi này, ta thực sự cần biết gì về đoạn `[l, r]`? Không cần thứ tự, không cần số lần lặp, chỉ cần **tập giá trị nào có mặt**. Và giá trị chỉ có **100 khả năng**.
+- Với 100 khả năng, có thể trả lời "giá trị `v` có trong đoạn không?" trong O(1) bằng **tổng tiền tố đếm theo giá trị**: `pre[i][v]` = số lần `v` xuất hiện trong `i` phần tử đầu. Giá trị `v` có trong đoạn khi `pre[r + 1][v] − pre[l][v] > 0`.
+- Duyệt `v` từ 1 đến 100 chính là duyệt các giá trị có mặt **theo thứ tự tăng dần**, tức là đã "sắp xếp miễn phí". Hiệu nhỏ nhất luôn nằm giữa hai giá trị có mặt liên tiếp.
+- Mẫu tư duy: **giá trị nhỏ thì đếm theo giá trị** thay vì sắp xếp.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng (hay số lần đếm) của đoạn = hiệu hai tiền tố, như [303. Range Sum Query - Immutable](#p0303).
+- Hiệu nhỏ nhất trong một tập số đã sắp xếp nằm giữa hai phần tử kề nhau.
+- Đếm theo giá trị (counting sort) khi miền giá trị nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Bảng tiền tố cho `nums = [1, 3, 4, 8]` (chỉ hiện các cột có giá trị):
+
+| i | v = 1 | v = 3 | v = 4 | v = 8 |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 |
+| 2 | 1 | 1 | 0 | 0 |
+| 3 | 1 | 1 | 1 | 0 |
+| 4 | 1 | 1 | 1 | 1 |
+
+Truy vấn `[1, 2]` lấy hàng 3 trừ hàng 1: có mặt 3 và 4, hiệu nhỏ nhất là 1.
+
+```mermaid
+flowchart LR
+    Q["Truy vấn [1, 2]"] --> D["pre[3] − pre[1]<br/>v = 3: 1, v = 4: 1<br/>các v khác: 0"]
+    D --> S["Duyệt v = 1..100<br/>gặp 3 rồi 4"]
+    S --> R(["best = 4 − 3 = 1"])
+```
+
+Xử lý một truy vấn:
+
+```mermaid
+flowchart TD
+    A["last = −1, best = ∞, v = 1"] --> B{"v ≤ 100?"}
+    B -- "Không" --> E(["best nếu đã cập nhật, ngược lại −1"])
+    B -- "Có" --> C{"pre[r+1][v] − pre[l][v] > 0?"}
+    C -- "Không" --> N["v = v + 1"]
+    C -- "Có" --> U["Nếu last ≠ −1:<br/>best = min(best, v − last)<br/>last = v"]
+    U --> N
+    N --> B
+```
+
+### Các bước giải
+
+1. Tạo bảng `pre` kích thước `(n + 1) × 101`; hàng `i + 1` sao chép hàng `i` rồi tăng cột `nums[i]`.
+2. Với mỗi truy vấn `[l, r]`: duyệt `v` từ 1 đến 100, giữ `last` là giá trị có mặt gần nhất trước đó, cập nhật `best`.
+3. Trả về `best`, hoặc −1 nếu không tìm được cặp nào.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q) · 100), với q là số truy vấn.
+- **Bộ nhớ:** O(n · 100) cho bảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Khi **miền giá trị nhỏ**, đổi góc nhìn: thay vì xử lý phần tử, hãy xử lý **từng giá trị** và đếm.
+- Tổng tiền tố không chỉ dùng cho tổng: có thể làm tiền tố cho **số lần xuất hiện** của từng giá trị.
+- Lưu ý "hai giá trị **khác nhau**": các bản sao của cùng một giá trị không tạo hiệu 0. Duyệt theo giá trị tự động bỏ trùng.
+- Với C# và JS, dùng mảng phẳng `pre[i · 101 + v]` thay vì mảng lồng để tiết kiệm bộ nhớ và nhanh hơn.
+
+### Bài nâng cao gợi ý
+
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177): tiền tố đếm theo 26 chữ cái để trả lời truy vấn trên đoạn.
+- [1310. XOR Queries of a Subarray](#p1310): tiền tố với phép XOR thay cho phép cộng.
+- [1200. Minimum Absolute Difference](17-sap-xep-heap-chia-de-tri.md#p1200): phiên bản không truy vấn, sắp xếp rồi so sánh phần tử kề nhau.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p1943"></a>1943. Describe the Painting
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/describe-the-painting/) · [Lời giải 4 ngôn ngữ](../../medium/1943-describe-the-painting/)
+
+### Bài toán hỏi gì
+
+Một trục số được tô bởi nhiều đoạn nửa mở `[đầu, cuối)`, mỗi đoạn một màu mang giá trị riêng biệt. Hãy mô tả bức tranh thành các mảnh không chồng nhau `[trái, phải, tổng]`, mỗi mảnh được phủ bởi đúng một tập màu cố định và `tổng` là tổng giá trị các màu đó. Bỏ qua khoảng không được tô; thứ tự các mảnh tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi khoảng giữa hai điểm mốc liên tiếp, cộng lại mọi đoạn phủ nó: O(n²) với 2·10^4 đoạn, quá chậm.
+- **Nhận ra mẫu:** "cộng một giá trị lên cả một đoạn" rồi "đọc giá trị trên từng khúc" chính là **mảng hiệu (difference array)**: cộng `color` tại điểm đầu, trừ `color` tại điểm cuối, rồi lấy tổng dồn.
+- **Cái bẫy:** đề yêu cầu tách mảnh theo **tập màu**, không phải theo tổng. Ở một điểm mà một đoạn kết thúc và một đoạn khác bắt đầu với cùng giá trị tổng, hiệu ròng bằng 0, tổng không đổi, nhưng tập màu đã khác nên vẫn phải cắt ở đó.
+- Vì vậy **mọi điểm đầu mút đều phải là ranh giới**, kể cả khi hiệu ròng tại đó bằng 0. Dùng bảng băm (hoặc cây có thứ tự) với khóa là điểm: khóa vẫn tồn tại dù giá trị bằng 0. Đây là điểm khác biệt quyết định so với mảng hiệu thông thường.
+- Các màu phân biệt nên tập màu chỉ đổi tại đầu mút; giữa hai đầu mút liên tiếp, tập màu không đổi. Đầu mút vì thế là **đúng và đủ** các ranh giới cần thiết.
+
+### Kiến thức cần có trước
+
+- Mảng hiệu và tổng tiền tố trên tọa độ.
+- Bảng băm và sắp xếp khóa; hoặc `SortedDictionary` trong C#.
+- Kiểu `long` khi tổng có thể vượt 2^31 (tới khoảng 10^14).
+- Bài quét đầu mút tương tự: [1094. Car Pooling](#p1094), [1854. Maximum Population Year](#p1854).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ có bẫy: `[[1,4,5],[1,4,7],[4,7,1],[4,7,11]]`. Tại điểm 4, hai màu 5 và 7 kết thúc, hai màu 1 và 11 bắt đầu, hiệu ròng `-12 + 12 = 0`.
+
+```mermaid
+flowchart LR
+    P1["Điểm 1<br/>delta +12<br/>tổng: 0 → 12"] --> P4["Điểm 4<br/>delta 0 (vẫn là ranh giới)<br/>xuất [1, 4, 12]"]
+    P4 --> P7["Điểm 7<br/>delta -12<br/>xuất [4, 7, 12]"]
+```
+
+Nếu bỏ qua điểm 4 vì delta bằng 0, ta sẽ trả về sai `[1, 7, 12]`.
+
+Quy trình quét chung:
+
+```mermaid
+flowchart TD
+    A["Với mỗi đoạn: delta[đầu] += màu<br/>delta[cuối] -= màu"] --> B["Sắp xếp các điểm"]
+    B --> C["Duyệt điểm p theo thứ tự"]
+    C --> D{"tổng hiện tại > 0?"}
+    D -- "Có" --> E["Xuất [prev, p, tổng]"]
+    D -- "Không" --> F["Bỏ qua (khoảng trống)"]
+    E --> G["tổng += delta[p]; prev = p"]
+    F --> G
+    G --> C
+```
+
+### Các bước giải
+
+1. Với mỗi đoạn `[a, b, c]`: `delta[a] += c`, `delta[b] -= c` (tạo khóa nếu chưa có).
+2. Sắp xếp các khóa tăng dần, khởi tạo `total = 0`, `prev = 0`.
+3. Tại mỗi điểm `p`: nếu `total > 0` thì thêm `[prev, p, total]`; sau đó `total += delta[p]` và `prev = p`.
+4. Trả về danh sách mảnh.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) để sắp xếp tối đa `2n` điểm mốc.
+- **Bộ nhớ:** O(n) cho bảng hiệu và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mảng hiệu cho biết **tổng**, nhưng ranh giới phải lấy từ **sự kiện**; đừng gộp hai khúc chỉ vì tổng bằng nhau.
+- Khi tọa độ thưa hoặc lớn, dùng bảng băm + sắp xếp thay cho mảng dài.
+- Giá trị màu tới 10^9 cộng dồn trên 2·10^4 đoạn có thể tới khoảng 10^14: cần `long` (JS vẫn chính xác vì nhỏ hơn 2^53).
+- Khoảng có tổng 0 là khoảng không được tô và không xuất ra.
+
+### Bài nâng cao gợi ý
+
+- [1094. Car Pooling](#p1094): mảng hiệu trên thời gian để kiểm tra sức chứa.
+- [1854. Maximum Population Year](#p1854): quét đầu mút để tìm thời điểm đông nhất.
+- [732. My Calendar III](#p0732): quét đầu mút động, mỗi lần thêm một đoạn lại hỏi độ chồng lớn nhất.
+- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu áp lên chuỗi ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
+- [217. Contains Duplicate](01-mang-va-bang-bam.md#p0217) (Array, Hash Table, Sorting)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Hash Table, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Sorting)
+
+---
+
+## <a id="p1991"></a>1991. Find the Middle Index in Array
+
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-middle-index-in-array/) · [Lời giải 4 ngôn ngữ](../../easy/1991-find-the-middle-index-in-array/)
+
+### Bài toán hỏi gì
+
+Tìm chỉ số **nhỏ nhất** sao cho tổng các phần tử bên trái nó bằng tổng các phần tử bên phải nó (bản thân phần tử đó không thuộc bên nào; một bên rỗng có tổng 0). Không có thì trả về `−1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi chỉ số, cộng lại hai bên: O(n) mỗi chỉ số, tổng O(n²).
+- **Câu hỏi mở khóa:** khi đi từ trái sang phải, tổng bên trái chỉ cần **cộng dồn**. Còn tổng bên phải? Nếu biết **tổng toàn mảng**, thì bên phải = tổng − bên trái − phần tử hiện tại. Không cần cộng lại gì cả.
+- Duyệt từ trái sang phải nên chỉ số đầu tiên thỏa mãn chính là chỉ số nhỏ nhất, dừng ngay.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố (prefix sum) và cách suy ra tổng một đoạn từ tổng toàn bộ.
+- Bài giống hệt: [724. Find Pivot Index](#p0724).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 3, −1, 8, 4]`, tổng = 16:
+
+```mermaid
+flowchart LR
+    I0["i = 0, trái = 0<br/>phải = 16 − 0 − 2 = 14"] --> I1["i = 1, trái = 2<br/>phải = 16 − 2 − 3 = 11"]
+    I1 --> I2["i = 2, trái = 5<br/>phải = 16 − 5 + 1 = 12"]
+    I2 --> I3["i = 3, trái = 4<br/>phải = 16 − 4 − 8 = 4"]
+    I3 --> R(["Bằng nhau: trả về 3"])
+```
+
+Vòng lặp tổng quát:
+
+```mermaid
+flowchart TD
+    S["total = tổng mảng, left = 0, i = 0"] --> Q{"left = total − left − nums[i]?"}
+    Q -- "Có" --> R(["Trả về i"])
+    Q -- "Không" --> U["left += nums[i], i += 1"]
+    U --> C{"i < n?"}
+    C -- "Có" --> Q
+    C -- "Không" --> F(["Trả về −1"])
+```
+
+### Các bước giải
+
+1. Tính `total` = tổng mảng, đặt `left = 0`.
+2. Với mỗi chỉ số `i`: nếu `left == total − left − nums[i]` thì trả về `i`.
+3. Ngược lại cộng `nums[i]` vào `left` và đi tiếp.
+4. Hết mảng mà không tìm thấy thì trả về `−1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lần tính tổng và một lần duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tổng toàn bộ trừ tổng tiền tố"** cho tổng bên phải mà không cần mảng tổng hậu tố.
+- Cập nhật `left` **sau** khi kiểm tra, vì phần tử hiện tại không thuộc bên trái của chính nó.
+- Số âm không phá vỡ cách làm này (khác với cửa sổ trượt, vốn cần số không âm).
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](#p0724): bài giống hệt, nên làm cùng để củng cố.
+- [1013. Partition Array Into Three Parts With Equal Sum](11-tham-lam.md#p1013): chia mảng thành ba phần có tổng bằng nhau, cùng ý tưởng tổng tiền tố so với tổng toàn bộ.
+- [303. Range Sum Query - Immutable](#p0303): dùng mảng tổng tiền tố để trả lời tổng đoạn bất kỳ trong O(1).
+- [560. Subarray Sum Equals K](#p0560): tổng tiền tố kết hợp bảng băm để đếm mảng con.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)

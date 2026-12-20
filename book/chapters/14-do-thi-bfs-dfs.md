@@ -150,6 +150,12 @@ flowchart TD
 | 1782 | [Count Pairs Of Nodes](#p1782) | Khó | Two pointers on sorted degrees, then correct connected pairs |
 | 1786 | [Number of Restricted Paths From First to Last Node](#p1786) | Trung bình | Dijkstra from the last node, then DP in order of distance |
 | 1857 | [Largest Color Value in a Directed Graph](#p1857) | Khó | Topological sort with per-color DP |
+| 1905 | [Count Sub Islands](#p1905) | Trung bình | Flood fill each island of grid2 and check it against grid1 |
+| 1926 | [Nearest Exit from Entrance in Maze](#p1926) | Trung bình | BFS from the entrance, stop at the first border cell |
+| 1970 | [Last Day Where You Can Still Cross](#p1970) | Khó | Reverse time + Union-Find with virtual top and bottom nodes |
+| 1971 | [Find if Path Exists in Graph](#p1971) | Dễ | Union-Find connectivity |
+| 1976 | [Number of Ways to Arrive at Destination](#p1976) | Trung bình | Dijkstra that also counts shortest paths per node |
+| 1992 | [Find All Groups of Farmland](#p1992) | Trung bình | Detect rectangle top-left corners, then extend |
 
 ---
 
@@ -2052,12 +2058,12 @@ Nếu hỏi mã số 2 thì chỉ duyệt cây con {2, 4}, ra 4. Điểm có th�
 
 ### Bài liên quan (cùng tag)
 
+- [1993. Operations on Tree](15-thiet-ke-cau-truc-du-lieu.md#p1993) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table)
 - [863. All Nodes Distance K in Binary Tree](13-cay-nhi-phan.md#p0863) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Hash Table)
 
 ---
 
@@ -2750,17 +2756,17 @@ So sánh ba hướng: tìm kiếm nhị phân hỏi "t này đủ chưa?" nhiề
 ### Bài nâng cao gợi ý
 
 - [1631. Path With Minimum Effort](#p1631): minimax path với chi phí là chênh lệch độ cao giữa hai ô kề.
-- [1970. Last Day Where You Can Still Cross](https://leetcode.com/problems/last-day-where-you-can-still-cross/): các ô bị ngập dần, hỏi liên thông theo thời gian; union-find hoặc tìm kiếm nhị phân.
+- [1970. Last Day Where You Can Still Cross](#p1970): các ô bị ngập dần, hỏi liên thông theo thời gian; union-find hoặc tìm kiếm nhị phân.
 - [743. Network Delay Time](#p0743): Dijkstra chuẩn với tổng trọng số, để so sánh với biến thể max.
 
 ### Bài liên quan (cùng tag)
 
 - [1631. Path With Minimum Effort](#p1631) (Array, Binary Search, Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix, Union-Find)
+- [1970. Last Day Where You Can Still Cross](#p1970) (Array, Binary Search, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -2920,7 +2926,7 @@ flowchart TD
 - [743. Network Delay Time](#p0743): đường đi ngắn nhất không giới hạn số cạnh, Dijkstra chuẩn.
 - [1514. Path with Maximum Probability](#p1514): Dijkstra với phép nhân xác suất thay cho phép cộng.
 - [1631. Path With Minimum Effort](#p1631): Dijkstra trên lưới với chi phí là giá trị lớn nhất trên đường.
-- [1976. Number of Ways to Arrive at Destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/): vừa tìm đường ngắn nhất vừa đếm số đường đạt giá đó.
+- [1976. Number of Ways to Arrive at Destination](#p1976): vừa tìm đường ngắn nhất vừa đếm số đường đạt giá đó.
 
 ### Bài liên quan (cùng tag)
 
@@ -3166,7 +3172,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1970. Last Day Where You Can Still Cross](https://leetcode.com/problems/last-day-where-you-can-still-cross/): cũng tua ngược thời gian rồi dùng Union-Find với đỉnh ảo.
+- [1970. Last Day Where You Can Still Cross](#p1970): cũng tua ngược thời gian rồi dùng Union-Find với đỉnh ảo.
 - [200. Number of Islands](#p0200): nền tảng duyệt thành phần liên thông trên lưới.
 - [778. Swim in Rising Water](#p0778): thêm ô theo thứ tự và dùng Union-Find để biết khi nào hai điểm nối nhau.
 - [721. Accounts Merge](#p0721): luyện Union-Find trên dữ liệu không phải lưới.
@@ -3427,12 +3433,12 @@ Ví dụ khi sang đỉnh 2: bốn đỉnh `{2, 3, 4, 5}` gần hơn 1, hai đ�
 
 ### Bài liên quan (cùng tag)
 
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (DP on Trees, Depth-First Search, Dynamic Programming, Graph Theory, Tree)
 - [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [337. House Robber III](13-cay-nhi-phan.md#p0337) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [968. Binary Tree Cameras](13-cay-nhi-phan.md#p0968) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [1372. Longest ZigZag Path in a Binary Tree](13-cay-nhi-phan.md#p1372) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [1373. Maximum Sum BST in Binary Tree](13-cay-nhi-phan.md#p1373) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Depth-First Search, Dynamic Programming, Graph Theory)
 
 ---
 
@@ -3586,7 +3592,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [547. Number of Provinces](#p0547): đếm số thành phần liên thông, chạy DFS từ mỗi đỉnh chưa thăm.
-- [1971. Find if Path Exists in Graph](https://leetcode.com/problems/find-if-path-exists-in-graph/): cùng ý tưởng đến được, nhưng phải tự dựng danh sách kề từ danh sách cạnh.
+- [1971. Find if Path Exists in Graph](#p1971): cùng ý tưởng đến được, nhưng phải tự dựng danh sách kề từ danh sách cạnh.
 - [207. Course Schedule](#p0207): đồ thị có hướng, lần này phải phát hiện chu trình.
 - [847. Shortest Path Visiting All Nodes](#p0847): không chỉ hỏi đến được, mà hỏi đường ngắn nhất đi qua mọi đỉnh.
 
@@ -3861,8 +3867,8 @@ flowchart TD
 - [207. Course Schedule](#p0207) (Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1591. Strange Printer II](#p1591) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Depth-First Search, Graph Theory, Topological Sort)
-- [310. Minimum Height Trees](#p0310) (Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -4109,7 +4115,7 @@ Ví dụ: cạnh `(0, 1, 10)`, `(0, 2, 1)`, `(1, 2, 2)`, `maxMoves = 6`. Dijkstr
 - [743. Network Delay Time](#p0743): Dijkstra cơ bản, tìm thời gian lan truyền tới mọi nút.
 - [787. Cheapest Flights Within K Stops](#p0787): đường đi ngắn nhất có thêm ràng buộc số bước.
 - [1631. Path With Minimum Effort](#p1631): Dijkstra trên lưới với hàm chi phí khác tổng.
-- [1976. Number of Ways to Arrive at Destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/): Dijkstra kèm đếm số đường đi ngắn nhất.
+- [1976. Number of Ways to Arrive at Destination](#p1976): Dijkstra kèm đếm số đường đi ngắn nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -4708,17 +4714,17 @@ flowchart TD
 
 - [947. Most Stones Removed with Same Row or Column](#p0947): cùng ý tưởng hàng/cột làm đỉnh trung gian.
 - [204. Count Primes](05-toan-va-bit.md#p0204): sàng Eratosthenes, công cụ để tăng tốc phân tích thừa số.
-- [1998. GCD Sort of an Array](https://leetcode.com/problems/gcd-sort-of-an-array/): dùng đúng Union-Find qua ước nguyên tố để quyết định có sắp xếp được không.
+- [1998. GCD Sort of an Array](05-toan-va-bit.md#p1998): dùng đúng Union-Find qua ước nguyên tố để quyết định có sắp xếp được không.
 - [2709. Greatest Common Divisor Traversal](https://leetcode.com/problems/greatest-common-divisor-traversal/): hỏi toàn bộ mảng có liên thông theo quan hệ gcd không.
 
 ### Bài liên quan (cùng tag)
 
+- [1998. GCD Sort of an Array](05-toan-va-bit.md#p1998) (Array, Math, Number Theory, Prime Factorization, Union-Find)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Hash Table, Math, Number Theory)
 - [1627. Graph Connectivity With Threshold](#p1627) (Array, Math, Number Theory, Union-Find)
 - [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Math, Number Theory, Prime Factorization)
+- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Hash Table, Math, Number Theory)
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Array, Hash Table, Union-Find)
-- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
-- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
 
 ---
 
@@ -6109,7 +6115,7 @@ flowchart LR
 
 - [1020. Number of Enclaves](#p1020): cùng kỹ thuật, nhưng đếm số **ô** không thể ra mép thay vì số đảo.
 - [695. Max Area of Island](#p0695): loang để tính diện tích mỗi đảo.
-- [1905. Count Sub Islands](https://leetcode.com/problems/count-sub-islands/): loang trên một lưới, kiểm tra điều kiện trên lưới kia.
+- [1905. Count Sub Islands](#p1905): loang trên một lưới, kiểm tra điều kiện trên lưới kia.
 - [827. Making A Large Island](#p0827): gán nhãn đảo rồi thử lấp từng ô nước.
 
 ### Bài liên quan (cùng tag)
@@ -6918,10 +6924,10 @@ flowchart LR
 
 - [399. Evaluate Division](#p0399) (Bellman–Ford Algorithm, Floyd–Warshall Algorithm, Graph Theory, Shortest Path)
 - [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
+- [1976. Number of Ways to Arrive at Destination](#p1976) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
-- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 
 ---
 
@@ -7858,7 +7864,7 @@ flowchart TD
 - [743. Network Delay Time](#p0743): Dijkstra nguyên bản trên đồ thị có hướng.
 - [1631. Path With Minimum Effort](#p1631): chi phí đường đi là max của cạnh thay vì tổng, vẫn dùng Dijkstra.
 - [787. Cheapest Flights Within K Stops](#p0787): thêm giới hạn số bước, phải mở rộng trạng thái hoặc dùng Bellman-Ford.
-- [1976. Number of Ways to Arrive at Destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/): Dijkstra kết hợp đếm số đường đi tối ưu.
+- [1976. Number of Ways to Arrive at Destination](#p1976): Dijkstra kết hợp đếm số đường đi tối ưu.
 
 ### Bài liên quan (cùng tag)
 
@@ -8657,18 +8663,18 @@ Nếu `threshold = 0` thì `z = 1` nối mọi thành phố với nhau, đúng n
 ### Bài nâng cao gợi ý
 
 - [952. Largest Component Size by Common Factor](#p0952): cùng ý tưởng nối qua thừa số chung, nhưng giá trị lớn và cần phân tích thừa số nguyên tố.
-- [1998. GCD Sort of an Array](https://leetcode.com/problems/gcd-sort-of-an-array/): Union-Find theo thừa số nguyên tố để biết phần tử nào được phép đổi chỗ.
+- [1998. GCD Sort of an Array](05-toan-va-bit.md#p1998): Union-Find theo thừa số nguyên tố để biết phần tử nào được phép đổi chỗ.
 - [547. Number of Provinces](#p0547): bài Union-Find cơ bản về thành phần liên thông.
 - [204. Count Primes](05-toan-va-bit.md#p0204): sàng Eratosthenes, cùng kiểu vòng lặp duyệt bội số.
 
 ### Bài liên quan (cùng tag)
 
 - [952. Largest Component Size by Common Factor](#p0952) (Array, Math, Number Theory, Union-Find)
+- [1998. GCD Sort of an Array](05-toan-va-bit.md#p1998) (Array, Math, Number Theory, Union-Find)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
 - [1250. Check If It Is a Good Array](05-toan-va-bit.md#p1250) (Array, Math, Number Theory)
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Math, Union-Find)
-- [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Math, Number Theory)
 
 ---
 
@@ -8752,11 +8758,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [778. Swim in Rising Water](#p0778) (Array, Binary Search, Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix, Union-Find)
+- [1970. Last Day Where You Can Still Cross](#p1970) (Array, Binary Search, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -9697,18 +9703,18 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1976. Number of Ways to Arrive at Destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/): đếm số đường **ngắn nhất**, lồng phép đếm ngay trong Dijkstra.
+- [1976. Number of Ways to Arrive at Destination](#p1976): đếm số đường **ngắn nhất**, lồng phép đếm ngay trong Dijkstra.
 - [329. Longest Increasing Path in a Matrix](#p0329): ràng buộc "tăng hẳn" cũng tạo DAG, giải bằng DP có nhớ.
 - [743. Network Delay Time](#p0743): Dijkstra thuần, nền tảng cho phần 1.
 
 ### Bài liên quan (cùng tag)
 
+- [1976. Number of Ways to Arrive at Destination](#p1976) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path, Topological Sort)
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
-- [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -9798,3 +9804,521 @@ flowchart TD
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Dynamic Programming, Hash Table, Memoization, String)
 - [913. Cat and Mouse](10-quy-hoach-dong.md#p0913) (Dynamic Programming, Graph Theory, Memoization, Topological Sort)
 - [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Counting, Dynamic Programming, Hash Table, String)
+
+---
+
+## <a id="p1905"></a>1905. Count Sub Islands
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-sub-islands/) · [Lời giải 4 ngôn ngữ](../../medium/1905-count-sub-islands/)
+
+### Bài toán hỏi gì
+
+Có hai lưới nhị phân cùng kích thước, ô 1 là đất. Đếm số hòn đảo (nhóm ô đất liên thông theo bốn hướng) của **lưới thứ hai** mà **mọi ô** của nó cũng là đất trong lưới thứ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tìm từng đảo trong lưới 1 và từng đảo trong lưới 2, rồi so sánh tập ô xem đảo nào chứa đảo nào. Tốn bộ nhớ và rắc rối.
+- **Câu hỏi mở khóa:** điều kiện "đảo B nằm trong một đảo của lưới 1" thực chất là gì? Vì B liên thông, nếu mọi ô của B đều là đất ở lưới 1 thì chúng tự động thuộc **cùng một** đảo của lưới 1. Vậy điều kiện chỉ còn: **không ô nào của B rơi vào nước ở lưới 1**.
+- Như vậy chỉ cần duyệt từng đảo của lưới 2 một lần (loang, flood fill) và giữ một cờ "còn hợp lệ".
+- **Bẫy quan trọng:** khi gặp một ô xấu, **không được dừng loang sớm**. Nếu dừng, phần còn lại của đảo chưa được đánh dấu và sẽ bị đếm lại như một đảo khác ở lần quét sau.
+- Lưới tới 500 × 500 nên đệ quy sâu có thể tràn ngăn xếp: dùng ngăn xếp tường minh (DFS lặp) hoặc hàng đợi (BFS).
+
+### Kiến thức cần có trước
+
+- Đếm đảo bằng loang (DFS/BFS) như [200. Number of Islands](#p0200).
+- Đánh dấu đã thăm bằng cách ghi đè lên chính lưới (đổi 1 thành 0).
+- Duyệt bốn hướng bằng mảng `dirs`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ nhỏ: lưới 1 là `[[1, 1, 1, 1]]`, lưới 2 là `[[1, 0, 1, 1]]`. Lưới 2 có hai đảo, cả hai đều nằm trên đất của lưới 1, nên đáp án là 2. Nếu lưới 1 là `[[1, 1, 0, 1]]`, đảo thứ hai `{(0,2), (0,3)}` chạm nước tại `(0,2)` nên không được tính.
+
+Luồng xử lý cho mỗi ô bắt đầu:
+
+```mermaid
+flowchart TD
+    S["Gặp ô grid2 = 1 chưa thăm"] --> I["inside = true<br/>đánh dấu 0, đẩy vào stack"]
+    I --> L{"Stack còn phần tử?"}
+    L -- "Có" --> P["Lấy ô (i, j)"]
+    P --> Q{"grid1[i][j] = 0?"}
+    Q -- "Có" --> B["inside = false<br/>(vẫn loang tiếp)"]
+    Q -- "Không" --> N["Đẩy các ô kề còn là 1<br/>và đánh dấu 0"]
+    B --> N
+    N --> L
+    L -- "Không" --> C{"inside?"}
+    C -- "Có" --> A(["count += 1"])
+    C -- "Không" --> Z(["Bỏ qua đảo này"])
+```
+
+Vì sao phải loang hết dù đã thấy ô xấu:
+
+```mermaid
+flowchart LR
+    X["Đảo B gồm 3 ô<br/>ô đầu đã chạm nước"] -- "Dừng sớm" --> W["2 ô còn lại vẫn là 1<br/>bị đếm lại thành đảo mới"]
+    X -- "Loang hết" --> OK["Cả 3 ô thành 0<br/>đảo B bị loại đúng một lần"]
+```
+
+### Các bước giải
+
+1. Duyệt mọi ô `(r, c)`; bỏ qua nếu `grid2[r][c] ≠ 1`.
+2. Bắt đầu loang bằng stack: đặt `inside = true`, đánh dấu ô xuất phát là 0.
+3. Mỗi lần lấy một ô ra: nếu `grid1` tại đó là 0 thì `inside = false`; đẩy các ô kề còn là 1 trong `grid2` (đánh dấu 0 ngay khi đẩy).
+4. Khi stack rỗng, nếu `inside` vẫn đúng thì tăng bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô được đẩy vào stack tối đa một lần.
+- **Bộ nhớ:** O(m · n) cho stack trong trường hợp xấu nhất; dùng lại `grid2` làm mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Biến điều kiện "chứa trong" thành điều kiện **cục bộ trên từng ô** nhờ tính liên thông.
+- Khi loang để **kiểm tra** một tính chất, vẫn phải **loang trọn** thành phần liên thông để không đếm trùng.
+- Đánh dấu ô khi **đẩy** vào stack (không phải khi lấy ra) để tránh đẩy một ô nhiều lần.
+- Với lưới lớn, ưu tiên DFS lặp hoặc BFS thay vì đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [1254. Number of Closed Islands](#p1254): đếm đảo thỏa điều kiện "không chạm biên", cùng mẫu loang kèm cờ.
+- [1020. Number of Enclaves](#p1020): loang từ biên để loại các ô thoát ra được.
+- [695. Max Area of Island](#p0695): loang và tích lũy thêm thông tin (diện tích) cho mỗi đảo.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p1926"></a>1926. Nearest Exit from Entrance in Maze
+
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/) · [Lời giải 4 ngôn ngữ](../../medium/1926-nearest-exit-from-entrance-in-maze/)
+
+### Bài toán hỏi gì
+
+Mê cung là lưới gồm ô trống `.` và tường `+`. Từ ô lối vào, tìm số bước ít nhất để tới một ô trống nằm trên **viền** lưới (không tính chính ô lối vào). Không tới được thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** DFS thử mọi đường đi rồi lấy đường ngắn nhất: số đường đi có thể bùng nổ theo cấp số mũ, và DFS không cho ra khoảng cách ngắn nhất một cách tự nhiên.
+- **Câu hỏi mở khóa:** mọi bước có **cùng chi phí** (1). Trong đồ thị không trọng số, **BFS** duyệt các ô theo thứ tự khoảng cách tăng dần: mọi ô cách 1 bước, rồi mọi ô cách 2 bước, ...
+- Vì thế ô viền **đầu tiên** BFS phát hiện chính là lối ra gần nhất; có thể dừng ngay, không cần duyệt hết.
+- **Bẫy:** lối vào có thể nằm trên viền nhưng không được tính là lối ra. Đánh dấu lối vào là "đã thăm" ngay từ đầu, và chỉ kiểm tra điều kiện viền trên các ô **hàng xóm** mới phát hiện.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới với hàng đợi và mảng đánh dấu, như trong [200. Number of Islands](#p0200).
+- Đường đi ngắn nhất trên đồ thị không trọng số.
+
+### Ý tưởng và sơ đồ
+
+Mê cung mẫu 3 × 4, lối vào ở `(1, 2)`:
+
+```mermaid
+flowchart TD
+    E["Lối vào (1, 2)<br/>khoảng cách 0"] --> U["(0, 2): ô trống trên viền"]
+    E --> L["(1, 1): ô trống, chưa ở viền"]
+    U --> R(["Phát hiện lối ra ở khoảng cách 1"])
+```
+
+Vòng lặp BFS tổng quát:
+
+```mermaid
+flowchart TD
+    S["Đánh dấu lối vào, đưa (r, c, 0) vào hàng đợi"] --> Q{"Hàng đợi rỗng?"}
+    Q -- "Có" --> F(["Trả về -1"])
+    Q -- "Không" --> P["Lấy (r, c, d) ra"]
+    P --> NB["Xét 4 hàng xóm trống, chưa thăm"]
+    NB --> B{"Hàng xóm nằm trên viền?"}
+    B -- "Có" --> A(["Trả về d + 1"])
+    B -- "Không" --> M["Đánh dấu, đưa (hàng xóm, d + 1) vào hàng đợi"]
+    M --> Q
+```
+
+### Các bước giải
+
+1. Đánh dấu lối vào đã thăm, đưa nó vào hàng đợi với khoảng cách 0.
+2. Lấy một ô ra, xét bốn hàng xóm; bỏ qua ô ngoài lưới, ô tường, ô đã thăm.
+3. Nếu hàng xóm nằm trên viền, trả về khoảng cách hiện tại cộng 1.
+4. Ngược lại, đánh dấu và đưa vào hàng đợi với khoảng cách cộng 1.
+5. Hàng đợi rỗng mà chưa thấy lối ra thì trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô vào hàng đợi tối đa một lần.
+- **Bộ nhớ:** O(m · n) cho mảng đánh dấu và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **Đồ thị không trọng số + đường ngắn nhất = BFS**; ô mục tiêu đầu tiên được phát hiện là gần nhất.
+- **Đánh dấu khi đưa vào hàng đợi**, không phải khi lấy ra, để mỗi ô chỉ vào hàng đợi một lần.
+- Đọc kỹ điều kiện đặc biệt: ở đây lối vào trên viền không phải lối ra.
+- Trong JS, dùng chỉ số `head` thay cho `shift()` để hàng đợi chạy O(1).
+
+### Bài nâng cao gợi ý
+
+- [1091. Shortest Path in Binary Matrix](#p1091): BFS đường ngắn nhất với 8 hướng.
+- [994. Rotting Oranges](#p0994): BFS đa nguồn theo từng lớp thời gian.
+- [542. 01 Matrix](#p0542): BFS đa nguồn tính khoảng cách cho mọi ô.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng (vị trí, số tường còn được phá).
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p1970"></a>1970. Last Day Where You Can Still Cross
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/last-day-where-you-can-still-cross/) · [Lời giải 4 ngôn ngữ](../../hard/1970-last-day-where-you-can-still-cross/)
+
+### Bài toán hỏi gì
+
+Một lưới ban đầu toàn đất liền; mỗi ngày có thêm một ô (theo thứ tự cho trước) bị ngập nước. Tìm ngày cuối cùng mà vẫn còn đi được trên đất, theo bốn hướng, từ một ô nào đó ở hàng trên cùng xuống một ô nào đó ở hàng dưới cùng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi ngày chạy một BFS kiểm tra có đường đi không. Có tới `r · c` ngày, mỗi BFS O(r · c), tổng O((rc)²): quá chậm với `r · c` tới 2 · 10^4.
+- **Quan sát 1, tính đơn điệu:** nước chỉ tăng, đất chỉ giảm. Nếu ngày `d` đã không qua được thì mọi ngày sau cũng không. Đáp án là "ranh giới" giữa đúng và sai ⇒ **tìm kiếm nhị phân theo ngày**, mỗi lần kiểm tra bằng BFS: O(rc · log(rc)). Đây đã là một lời giải tốt.
+- **Quan sát 2, đảo ngược thời gian:** Union-Find giỏi **gộp** vùng, nhưng không biết **tách** vùng. Thao tác "ngập một ô" là tách, khó. Nhưng nếu chạy ngược từ ngày cuối, mỗi bước là "rút nước một ô", tức là **thêm đất**, tức là **gộp**. Đúng sở trường của Union-Find.
+- **Mẹo nút ảo:** thay vì hỏi "có ô hàng trên nào nối với ô hàng dưới nào", thêm hai nút ảo `top` và `bottom`. Mọi ô đất ở hàng đầu nối với `top`, mọi ô đất ở hàng cuối nối với `bottom`. Câu hỏi thu về **một** phép `find(top) == find(bottom)`.
+- Khi khôi phục `cells[d]` (chỉ số từ 0), lưới đúng bằng trạng thái của ngày `d` (lúc mới ngập `d` ô đầu). Lần đầu tiên `top` và `bottom` nối nhau khi đi ngược, `d` chính là đáp án.
+
+### Kiến thức cần có trước
+
+- Union-Find với nén đường đi: [1971. Find if Path Exists in Graph](#p1971).
+- Duyệt lưới bốn hướng, BFS/DFS trên ma trận: [200. Number of Islands](#p0200).
+- Tìm kiếm nhị phân trên đáp án (cách thay thế).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới 2 × 2, các ô ngập theo thứ tự `(1,1), (2,1), (1,2), (2,2)`. Đi ngược thời gian:
+
+```mermaid
+flowchart TD
+    S["Ngày 4: toàn nước"] --> A["Khôi phục (2,2), chỉ số 3<br/>nối với bottom<br/>top và bottom chưa nối"]
+    A --> B["Khôi phục (1,2), chỉ số 2<br/>nối với top và với (2,2)"]
+    B --> R(["top nối bottom ⇒ đáp án 2"])
+```
+
+Hai nút ảo biến câu hỏi "nhiều điểm đầu, nhiều điểm cuối" thành câu hỏi một cặp:
+
+```mermaid
+flowchart LR
+    TOP(["top ảo"]) --- R1["ô đất hàng 1"]
+    TOP --- R2["ô đất hàng 1"]
+    R1 --- M["các ô đất ở giữa"]
+    M --- B1["ô đất hàng cuối"]
+    B1 --- BOT(["bottom ảo"])
+    R2 -.- X["vùng cô lập"]
+```
+
+Ngược lại, nếu dùng tìm kiếm nhị phân: chọn ngày `mid`, ngập `mid` ô đầu tiên, BFS từ hàng trên; nếu tới được hàng dưới thì đáp án ≥ `mid`, không thì < `mid`.
+
+### Các bước giải
+
+1. Tạo Union-Find cho `row · col` ô cùng hai nút `top`, `bottom`; mảng `land` toàn false.
+2. Duyệt `d` từ `n - 1` về 0: đánh dấu ô `cells[d]` là đất.
+3. Nếu ô ở hàng đầu thì gộp với `top`; ở hàng cuối thì gộp với `bottom`; gộp với mọi ô kề đã là đất.
+4. Nếu `find(top) == find(bottom)` thì trả về `d`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(rc · α(rc)), mỗi ô được thêm một lần với tối đa bốn phép gộp.
+- **Bộ nhớ:** O(rc) cho mảng cha và mảng đánh dấu đất.
+
+### Sau bài này bạn nên biết
+
+- **Union-Find chỉ gộp, không tách.** Khi bài toán "xóa dần", hãy thử **đảo ngược thời gian** để biến xóa thành thêm.
+- **Nút ảo** (siêu nguồn, siêu đích) gom nhiều điểm đầu/cuối thành một, rất hay gặp trong bài lưới và đồ thị.
+- Tính đơn điệu theo thời gian ⇒ luôn có phương án dự phòng là tìm kiếm nhị phân trên đáp án.
+- Bẫy: tọa độ đề cho bắt đầu từ 1; quy đổi chỉ số ngày cẩn thận (ô thứ `d` ngập vào ngày `d + 1`).
+
+### Bài nâng cao gợi ý
+
+- [803. Bricks Falling When Hit](#p0803): cùng kỹ thuật đảo ngược thời gian với Union-Find và nút ảo "trần nhà".
+- [778. Swim in Rising Water](#p0778): lưới theo thời gian, giải được bằng tìm nhị phân, Dijkstra hoặc Union-Find.
+- [1631. Path With Minimum Effort](#p1631): tìm nhị phân trên đáp án kết hợp BFS, hoặc Union-Find theo cạnh tăng dần.
+- [200. Number of Islands](#p0200): nền tảng về vùng liên thông trên lưới.
+
+### Bài liên quan (cùng tag)
+
+- [778. Swim in Rising Water](#p0778) (Array, Binary Search, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [1631. Path With Minimum Effort](#p1631) (Array, Binary Search, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p1971"></a>1971. Find if Path Exists in Graph
+
+**Độ khó:** Dễ · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-if-path-exists-in-graph/) · [Lời giải 4 ngôn ngữ](../../easy/1971-find-if-path-exists-in-graph/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị vô hướng với các đỉnh `0..n-1` dưới dạng danh sách cạnh. Hỏi hai đỉnh `source` và `destination` có nằm trong cùng một thành phần liên thông hay không.
+
+### Cách nghĩ
+
+- Đề không cần **đường đi cụ thể**, chỉ hỏi "có tới được không". Đó là câu hỏi về **tính liên thông**.
+- **Cách 1, duyệt đồ thị:** dựng danh sách kề, chạy BFS hoặc DFS từ `source`, dừng khi gặp `destination`. O(n + E), hoàn toàn ổn. Lưu ý với n tới 2 · 10^5, DFS đệ quy có thể tràn ngăn xếp: nên dùng ngăn xếp tự quản hoặc BFS.
+- **Cách 2, Union-Find:** mỗi cạnh nói "hai đỉnh này cùng nhóm". Gộp nhóm cho mọi cạnh, cuối cùng hỏi hai đỉnh có chung gốc không. Không cần dựng danh sách kề, không cần hàng đợi, mã ngắn và không lo tràn ngăn xếp.
+- Chọn cách nào? Nếu chỉ hỏi liên thông một lần, cả hai như nhau. Union-Find tỏa sáng khi **cạnh được thêm dần** và câu hỏi liên thông xen kẽ, hoặc khi phải trả lời **nhiều** cặp. Lời giải của repo dùng Union-Find để luyện cấu trúc này.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị: danh sách cạnh, danh sách kề.
+- BFS/DFS cơ bản.
+- Union-Find (disjoint set union) với nén đường đi.
+
+### Ý tưởng và sơ đồ
+
+Với `n = 6`, cạnh `[0,1], [0,2], [3,5], [5,4], [4,3]`, hỏi `0` và `5`:
+
+```mermaid
+flowchart LR
+    subgraph G1["Nhóm của 0"]
+        N0["0"] --- N1["1"]
+        N0 --- N2["2"]
+    end
+    subgraph G2["Nhóm của 3"]
+        N3["3"] --- N5["5"]
+        N5 --- N4["4"]
+        N4 --- N3
+    end
+    G1 -.- Q{"0 và 5 chung gốc?"}
+    G2 -.- Q
+    Q --> R(["Không: false"])
+```
+
+Hai thao tác của Union-Find:
+
+```mermaid
+flowchart TD
+    E["Cạnh (u, v)"] --> F["ru = find(u), rv = find(v)<br/>find: đi theo cha tới gốc,<br/>vừa đi vừa rút ngắn đường"]
+    F --> Q{"ru khác rv?"}
+    Q -- "Có" --> U["parent[ru] = rv<br/>(gộp hai nhóm)"]
+    Q -- "Không" --> S["Đã cùng nhóm, bỏ qua"]
+    U --> NX["Cạnh kế tiếp"]
+    S --> NX
+    NX --> FIN(["Cuối cùng: so sánh find(source) và find(destination)"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `parent[i] = i` cho mọi đỉnh.
+2. Với mỗi cạnh `(u, v)`: tìm gốc hai đầu, nếu khác nhau thì nối gốc này vào gốc kia.
+3. Trả về `find(source) == find(destination)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + E) · α(n)) với nén đường đi, gần như tuyến tính.
+- **Bộ nhớ:** O(n) cho mảng cha.
+
+### Sau bài này bạn nên biết
+
+- Câu hỏi "có tới được không" trong đồ thị vô hướng = câu hỏi liên thông ⇒ BFS/DFS hoặc Union-Find.
+- Khuôn mẫu Union-Find: `find` có nén đường đi (hoặc path halving như ở đây), `union` nối gốc vào gốc. Thêm hợp nhất theo hạng/kích thước nếu muốn bảo đảm chặt hơn.
+- Bẫy: `source == destination` luôn là true kể cả khi không có cạnh nào; DFS đệ quy trên đồ thị lớn dễ tràn ngăn xếp.
+
+### Bài nâng cao gợi ý
+
+- [547. Number of Provinces](#p0547): đếm số thành phần liên thông, cùng Union-Find.
+- [684. Redundant Connection](#p0684): tìm cạnh tạo chu trình đầu tiên, đúng lúc `union` gặp hai đỉnh đã chung gốc.
+- [1319. Number of Operations to Make Network Connected](#p1319): đếm nhóm và cạnh thừa để nối mạng.
+- [1970. Last Day Where You Can Still Cross](#p1970): Union-Find trên lưới kết hợp đảo ngược thời gian.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [547. Number of Provinces](#p0547) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [684. Redundant Connection](#p0684) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [685. Redundant Connection II](#p0685) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [765. Couples Holding Hands](11-tham-lam.md#p0765) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [785. Is Graph Bipartite?](#p0785) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+
+---
+
+## <a id="p1976"></a>1976. Number of Ways to Arrive at Destination
+
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Graph Theory, Topological Sort, Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/) · [Lời giải 4 ngôn ngữ](../../medium/1976-number-of-ways-to-arrive-at-destination/)
+
+### Bài toán hỏi gì
+
+Có `n` giao lộ nối bằng các con đường hai chiều, mỗi đường mất một thời gian dương. Hãy đếm xem có bao nhiêu lộ trình khác nhau đi từ giao lộ `0` tới giao lộ `n − 1` với **tổng thời gian nhỏ nhất**, lấy kết quả modulo `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi đường đi đơn từ `0` tới `n − 1`, tính độ dài, đếm những đường ngắn nhất. Số đường đi đơn tăng theo cấp số mũ nên không khả thi.
+- **Tách thành hai câu hỏi:** "khoảng cách ngắn nhất là bao nhiêu?" (Dijkstra trả lời được) và "có bao nhiêu cách đạt khoảng cách đó?". Câu thứ hai mang dáng dấp quy hoạch động: số cách tới `v` bằng tổng số cách tới các đỉnh `u` đứng **ngay trước** `v` trên một đường ngắn nhất, tức các cạnh thỏa `dist[u] + w = dist[v]`.
+- **Thứ tự tính là chìa khóa:** DP chỉ đúng khi `ways[u]` đã chốt trước lúc cộng vào `ways[v]`. Các cạnh "chặt" (`dist[u] + w = dist[v]`) tạo thành một đồ thị có hướng không chu trình, và vì trọng số dương nên `dist[u] < dist[v]`. Dijkstra lấy đỉnh ra theo khoảng cách tăng dần, tức chính là một **thứ tự topo** của DAG này. Vậy có thể đếm ngay trong lúc chạy Dijkstra.
+- **Quy tắc cập nhật** khi xét cạnh `u → v` từ đỉnh `u` vừa chốt:
+  - tìm được đường **ngắn hơn hẳn**: mọi cách cũ tới `v` không còn là ngắn nhất, nên `ways[v] = ways[u]`;
+  - tìm được đường **bằng** khoảng cách hiện tại: thêm các cách đi qua `u`, nên `ways[v] += ways[u]`.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên, kỹ thuật bỏ qua phần tử "cũ" (`d > dist[u]`), như trong [743. Network Delay Time](#p0743).
+- Ý tưởng DP đếm đường đi trên DAG theo thứ tự topo.
+- Phép cộng modulo; dùng số nguyên 64-bit cho khoảng cách (có thể tới khoảng `2·10^11`).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ nhỏ: bốn đỉnh, các cạnh `0–1 (1)`, `0–2 (1)`, `1–3 (1)`, `2–3 (1)`. Có hai đường ngắn nhất độ dài 2 tới đỉnh 3.
+
+```mermaid
+flowchart LR
+    N0["Đỉnh 0<br/>dist = 0, ways = 1"] -- "w = 1" --> N1["Đỉnh 1<br/>dist = 1, ways = 1"]
+    N0 -- "w = 1" --> N2["Đỉnh 2<br/>dist = 1, ways = 1"]
+    N1 -- "w = 1" --> N3["Đỉnh 3<br/>dist = 2, ways = 1 + 1 = 2"]
+    N2 -- "w = 1" --> N3
+```
+
+Khi đỉnh 1 được lấy ra, đỉnh 3 nhận `dist = 2`, `ways = 1`. Khi đỉnh 2 được lấy ra, đường qua 2 cũng dài đúng 2, nên `ways[3]` tăng thành 2. Logic xử lý một cạnh:
+
+```mermaid
+flowchart TD
+    P["Lấy (d, u) nhỏ nhất khỏi heap"] --> S{"d > dist[u]?"}
+    S -- "Có: mục cũ" --> P
+    S -- "Không" --> E["Với mỗi cạnh u → v, trọng số w<br/>nd = d + w"]
+    E --> C{"So sánh nd với dist[v]"}
+    C -- "nd < dist[v]" --> A["dist[v] = nd<br/>ways[v] = ways[u]<br/>đẩy (nd, v) vào heap"]
+    C -- "nd = dist[v]" --> B["ways[v] += ways[u] (mod)"]
+    C -- "nd > dist[v]" --> K["Bỏ qua"]
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề cho đồ thị vô hướng.
+2. Khởi tạo `dist` bằng vô cực, `ways` bằng 0; đặt `dist[0] = 0`, `ways[0] = 1`, đẩy `(0, 0)` vào heap.
+3. Lặp: lấy `(d, u)`; nếu `d > dist[u]` thì bỏ qua.
+4. Với mỗi láng giềng, cập nhật theo hai quy tắc ở trên.
+5. Trả về `ways[n − 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + E) log E), chi phí của Dijkstra với heap nhị phân; phần đếm chỉ thêm O(1) mỗi cạnh.
+- **Bộ nhớ:** O(n + E) cho danh sách kề, heap và hai mảng.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"Dijkstra + đếm"**: mang thêm thông tin phụ (số cách, số cạnh, giá trị tốt thứ hai...) đi kèm khoảng cách. Thứ tự lấy đỉnh của Dijkstra là thứ tự topo của DAG các đường ngắn nhất.
+- Phân biệt rõ hai trường hợp "ngắn hơn" (ghi đè) và "bằng" (cộng dồn). Quên ghi đè là lỗi kinh điển cho kết quả quá lớn.
+- Mẹo này chỉ đúng với trọng số **dương**; với cạnh trọng số 0 có thể sinh chu trình độ dài 0 và số đường đi trở nên vô hạn.
+- Khoảng cách có thể vượt giới hạn `int` 32-bit: dùng `long` trong C#, Java.
+
+### Bài nâng cao gợi ý
+
+- [743. Network Delay Time](#p0743): Dijkstra thuần, nền tảng để luyện trước.
+- [1786. Number of Restricted Paths From First to Last Node](#p1786): chạy Dijkstra rồi đếm đường đi trên DAG theo khoảng cách, rất gần bài này.
+- [2045. Second Minimum Time to Reach Destination](https://leetcode.com/problems/second-minimum-time-to-reach-destination/): giữ thêm giá trị tốt thứ hai cho mỗi đỉnh thay vì số cách.
+- [787. Cheapest Flights Within K Stops](#p0787): đường đi ngắn nhất có thêm ràng buộc số chặng.
+
+### Bài liên quan (cùng tag)
+
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path, Topological Sort)
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Dynamic Programming, Graph Theory, Topological Sort)
+- [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
+
+---
+
+## <a id="p1992"></a>1992. Find All Groups of Farmland
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-groups-of-farmland/) · [Lời giải 4 ngôn ngữ](../../medium/1992-find-all-groups-of-farmland/)
+
+### Bài toán hỏi gì
+
+Cho một lưới 0/1, trong đó các ô 1 (đất trồng) luôn gom thành những **hình chữ nhật đặc**, và hai hình chữ nhật không bao giờ chạm nhau theo cạnh. Hãy liệt kê mọi hình chữ nhật bằng tọa độ góc trên-trái và góc dưới-phải, theo thứ tự bất kỳ.
+
+### Cách nghĩ
+
+- **Phản xạ đầu tiên:** đây trông như bài đếm đảo ([200. Number of Islands](#p0200)): gặp ô 1 chưa thăm thì loang DFS/BFS, vừa loang vừa ghi lại hàng/cột nhỏ nhất và lớn nhất. Cách này đúng, O(m·n), nhưng phải có mảng đánh dấu (hoặc sửa lưới) và ngăn xếp.
+- **Câu hỏi mở khóa:** đề cho thêm một điều kiện rất mạnh: mỗi nhóm là **hình chữ nhật đặc**. Vậy ta có thật sự cần loang không? Một hình chữ nhật được xác định hoàn toàn bởi góc trên-trái và hai cạnh của nó.
+- **Nhận diện góc trên-trái:** ô `(i, j)` là góc trên-trái khi nó là 1, ô ngay phía trên **không** là 1 và ô ngay bên trái **không** là 1. Mọi ô khác của hình chữ nhật đều có hàng xóm 1 ở trên hoặc bên trái, nên mỗi nhóm chỉ được "bắt" đúng một lần.
+- Từ góc đó, đi xuống theo cột đến khi hết 1 để có hàng cuối, đi sang phải theo hàng đến khi hết 1 để có cột cuối. Không cần đánh dấu gì cả.
+- Bài học: **đọc kỹ ràng buộc hình học**. Khi đề hứa hình dạng đặc biệt, thuật toán tổng quát (loang) có thể thay bằng một phép kiểm tra cục bộ.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo hàng/cột và xử lý biên (hàng 0, cột 0).
+- Loang DFS/BFS trên lưới, như [200. Number of Islands](#p0200) (để so sánh với cách tối ưu ở đây).
+
+### Ý tưởng và sơ đồ
+
+Lưới ví dụ (dấu `#` là đất):
+
+```
+# . .
+. # #
+. # #
+```
+
+Chỉ có hai ô thỏa điều kiện "góc": `(0,0)` và `(1,1)`. Ô `(1,2)` có hàng xóm trái là 1, ô `(2,1)` có hàng xóm trên là 1, nên bị bỏ qua.
+
+```mermaid
+flowchart TD
+    C["Xét ô (i, j)"] --> Q1{"land[i][j] = 1?"}
+    Q1 -- "Không" --> N(["Bỏ qua"])
+    Q1 -- "Có" --> Q2{"Ô trên là 0 hoặc ngoài lưới<br/>VÀ ô trái là 0 hoặc ngoài lưới?"}
+    Q2 -- "Không" --> N
+    Q2 -- "Có: đây là góc trên-trái" --> W["Đi xuống: r tăng khi land[r+1][j] = 1<br/>Đi phải: c tăng khi land[i][c+1] = 1"]
+    W --> R(["Ghi [i, j, r, c]"])
+```
+
+Vết chạy trên ví dụ:
+
+```mermaid
+flowchart LR
+    A["(0,0): góc<br/>xuống: dừng ngay<br/>phải: dừng ngay"] --> B["ghi [0,0,0,0]"]
+    B --> C2["(1,1): góc<br/>xuống tới hàng 2<br/>phải tới cột 2"]
+    C2 --> D["ghi [1,1,2,2]"]
+    D --> E["các ô 1 còn lại:<br/>có hàng xóm 1 ở trên/trái, bỏ qua"]
+```
+
+### Các bước giải
+
+1. Duyệt mọi ô `(i, j)` theo hàng.
+2. Nếu ô là 1, ô trên (nếu có) là 0 và ô trái (nếu có) là 0, thì đây là góc trên-trái.
+3. Tăng `r` từ `i` khi ô bên dưới cùng cột vẫn là 1; tăng `c` từ `j` khi ô bên phải cùng hàng vẫn là 1.
+4. Thêm `[i, j, r, c]` vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n): mỗi ô kiểm tra một lần; các bước đi xuống/sang phải chỉ chạy dọc hai cạnh của mỗi hình chữ nhật, tổng cộng không vượt quá số ô.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả, không cần mảng đánh dấu hay ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- **Mẫu "nhận diện điểm bắt đầu duy nhất":** khi mỗi đối tượng có một điểm đặc trưng (góc trên-trái, đầu dãy, nút gốc), chỉ xử lý tại điểm đó để tránh đếm trùng mà không cần đánh dấu.
+- Loang DFS/BFS vẫn là lời giải an toàn khi hình dạng bất kỳ; tối ưu ở đây chỉ đúng vì đề hứa hình chữ nhật đặc.
+- Cẩn thận biên: ô ở hàng 0 không có hàng xóm trên, ô ở cột 0 không có hàng xóm trái; hãy coi "ngoài lưới" như ô 0.
+
+### Bài nâng cao gợi ý
+
+- [200. Number of Islands](#p0200): đếm vùng liên thông có hình dạng bất kỳ, phải loang thật sự.
+- [695. Max Area of Island](#p0695): loang và tính diện tích từng vùng.
+- [1254. Number of Closed Islands](#p1254): loang có thêm điều kiện về biên của lưới.
+- [1905. Count Sub Islands](#p1905): so khớp vùng liên thông giữa hai lưới.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)

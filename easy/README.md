@@ -1,6 +1,6 @@
 # Easy problems
 
-354 solved. Back to the [main index](../README.md).
+374 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -358,3 +358,23 @@
 | 1886 | [Determine Whether Matrix Can Be Obtained By Rotation](1886-determine-whether-matrix-can-be-obtained-by-rotation/solution.md) | Easy | Array, Matrix | Compare all four rotations through index formulas in one pass |
 | 1893 | [Check if All the Integers in a Range Are Covered](1893-check-if-all-the-integers-in-a-range-are-covered/solution.md) | Easy | Array, Hash Table, Prefix Sum | Difference array with a running prefix sum |
 | 1897 | [Redistribute Characters to Make All Strings Equal](1897-redistribute-characters-to-make-all-strings-equal/solution.md) | Easy | Hash Table, String, Counting | Count letters, check divisibility by the word count |
+| 1903 | [Largest Odd Number in String](1903-largest-odd-number-in-string/solution.md) | Easy | Math, String, Greedy | Scan from the right for the last odd digit |
+| 1909 | [Remove One Element to Make the Array Strictly Increasing](1909-remove-one-element-to-make-the-array-strictly-increasing/solution.md) | Easy | Array | One pass, decide which side of the first drop to remove |
+| 1913 | [Maximum Product Difference Between Two Pairs](1913-maximum-product-difference-between-two-pairs/solution.md) | Easy | Array, Sorting, Quicksort | One pass tracking the two largest and two smallest |
+| 1920 | [Build Array from Permutation](1920-build-array-from-permutation/solution.md) | Easy | Array, Simulation | In-place encoding of two values per slot |
+| 1925 | [Count Square Sum Triples](1925-count-square-sum-triples/solution.md) | Easy | Math, Enumeration | Enumerate (a, b) and test c with an integer square root |
+| 1929 | [Concatenation of Array](1929-concatenation-of-array/solution.md) | Easy | Array, Simulation | Fill ans[i] and ans[i + n] in one pass |
+| 1935 | [Maximum Number of Words You Can Type](1935-maximum-number-of-words-you-can-type/solution.md) | Easy | Hash Table, String | Set of broken letters, check each word |
+| 1941 | [Check if All Characters Have Equal Number of Occurrences](1941-check-if-all-characters-have-equal-number-of-occurrences/solution.md) | Easy | Hash Table, String, Counting | Count letters, then check the non-zero counts are all equal |
+| 1945 | [Sum of Digits of String After Convert](1945-sum-of-digits-of-string-after-convert/solution.md) | Easy | String, Simulation | Simulation with digit sums, skipping the long digit string |
+| 1952 | [Three Divisors](1952-three-divisors/solution.md) | Easy | Math, Enumeration, Number Theory, Prime Factorization, Sieve Theory | Square of a prime check |
+| 1957 | [Delete Characters to Make Fancy String](1957-delete-characters-to-make-fancy-string/solution.md) | Easy | String | Greedy one-pass build, compare with last two kept |
+| 1961 | [Check If String Is a Prefix of Array](1961-check-if-string-is-a-prefix-of-array/solution.md) | Easy | Array, Two Pointers, String | Match words one by one with a position pointer |
+| 1967 | [Number of Strings That Appear as Substrings in Word](1967-number-of-strings-that-appear-as-substrings-in-word/solution.md) | Easy | Array, String | Substring search for each pattern |
+| 1971 | [Find if Path Exists in Graph](1971-find-if-path-exists-in-graph/solution.md) | Easy | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Union-Find connectivity |
+| 1974 | [Minimum Time to Type Word Using Special Typewriter](1974-minimum-time-to-type-word-using-special-typewriter/solution.md) | Easy | String, Greedy | Greedy: shorter arc on a circle of 26 letters |
+| 1979 | [Find Greatest Common Divisor of Array](1979-find-greatest-common-divisor-of-array/solution.md) | Easy | Array, Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor | Euclid's algorithm on the minimum and maximum |
+| 1984 | [Minimum Difference Between Highest and Lowest of K Scores](1984-minimum-difference-between-highest-and-lowest-of-k-scores/solution.md) | Easy | Array, Sliding Window, Sorting | Sort, then slide a window of k consecutive values |
+| 1991 | [Find the Middle Index in Array](1991-find-the-middle-index-in-array/solution.md) | Easy | Array, Prefix Sum | Running prefix sum compared with total minus prefix |
+| 1995 | [Count Special Quadruplets](1995-count-special-quadruplets/solution.md) | Easy | Array, Hash Table, Enumeration | Meet in the middle: count d - c, match a + b |
+| 2000 | [Reverse Prefix of Word](2000-reverse-prefix-of-word/solution.md) | Easy | Two Pointers, String, Stack | Find first occurrence, reverse the prefix |

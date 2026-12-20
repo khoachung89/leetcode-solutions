@@ -117,6 +117,14 @@ flowchart TD
 | 1887 | [Reduction Operations to Make the Array Elements Equal](#p1887) | Trung bình | Sort, then count distinct values below each element |
 | 1894 | [Find the Student that Will Replace the Chalk](#p1894) | Trung bình | Skip full rounds with modulo, then one scan |
 | 1899 | [Merge Triplets to Form Target Triplet](#p1899) | Trung bình | Greedy: keep only triplets bounded by the target |
+| 1909 | [Remove One Element to Make the Array Strictly Increasing](#p1909) | Dễ | One pass, decide which side of the first drop to remove |
+| 1921 | [Eliminate Maximum Number of Monsters](#p1921) | Trung bình | Greedy by arrival time (counting sort) |
+| 1927 | [Sum Game](#p1927) | Trung bình | Mirror-strategy argument: Bob wins only if 2 * diff == 9 * (extra '?' count) |
+| 1936 | [Add Minimum Number of Rungs](#p1936) | Trung bình | Greedy per gap: (gap - 1) // dist extra rungs |
+| 1953 | [Maximum Number of Weeks for Which You Can Work](#p1953) | Trung bình | Greedy: compare the largest count with the sum of the rest |
+| 1968 | [Array With Elements Not Equal to Average of Neighbors](#p1968) | Trung bình | Sort, then swap neighbouring pairs to make a zigzag |
+| 1975 | [Maximum Matrix Sum](#p1975) | Trung bình | Greedy: parity of negatives, sacrifice the smallest magnitude |
+| 1982 | [Find Array Given Subset Sums](#p1982) | Khó | Peel one element per round: gap of the two smallest sums, split into pairs, keep the half with 0 |
 
 ---
 
@@ -3447,7 +3455,7 @@ Vì có nhiều ma trận đúng, bộ kiểm thử dùng bộ kiểm tra riêng
 - [1536. Minimum Swaps to Arrange a Binary Grid](#p1536) (Array, Greedy, Matrix)
 - [1605. Find Valid Matrix Given Row and Column Sums](#p1605) (Array, Greedy, Matrix)
 - [1727. Largest Submatrix With Rearrangements](12-ma-tran-khoang-mo-phong.md#p1727) (Array, Greedy, Matrix)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [1975. Maximum Matrix Sum](#p1975) (Array, Greedy, Matrix)
 
 ---
 
@@ -5031,7 +5039,7 @@ flowchart LR
 - [1253. Reconstruct a 2-Row Binary Matrix](#p1253) (Array, Greedy, Matrix)
 - [1605. Find Valid Matrix Given Row and Column Sums](#p1605) (Array, Greedy, Matrix)
 - [1727. Largest Submatrix With Rearrangements](12-ma-tran-khoang-mo-phong.md#p1727) (Array, Greedy, Matrix)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [1975. Maximum Matrix Sum](#p1975) (Array, Greedy, Matrix)
 
 ---
 
@@ -6224,7 +6232,7 @@ Ví dụ `(1, 8, 8)`: `8 < 9` nên đáp án `17 // 2 = 8`, dư đúng một vi�
 
 ### Bài nâng cao gợi ý
 
-- [1953. Maximum Number of Weeks for Which You Can Work](https://leetcode.com/problems/maximum-number-of-weeks-for-which-you-can-work/): cùng mẫu "phần tử lớn nhất so với tổng phần còn lại" cho nhiều đống.
+- [1953. Maximum Number of Weeks for Which You Can Work](#p1953): cùng mẫu "phần tử lớn nhất so với tổng phần còn lại" cho nhiều đống.
 - [767. Reorganize String](#p0767): sắp xếp lại để không có hai ký tự kề nhau giống nhau, điều kiện là ký tự nhiều nhất không áp đảo.
 - [621. Task Scheduler](#p0621): số khe trống phụ thuộc vào tác vụ xuất hiện nhiều nhất.
 
@@ -6886,3 +6894,663 @@ flowchart TD
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
 - [134. Gas Station](#p0134) (Array, Greedy)
 - [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p1909"></a>1909. Remove One Element to Make the Array Strictly Increasing
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-one-element-to-make-the-array-strictly-increasing/) · [Lời giải 4 ngôn ngữ](../../easy/1909-remove-one-element-to-make-the-array-strictly-increasing/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên. Hỏi có thể xóa **đúng một** phần tử để phần còn lại tăng **ngặt** hay không. Mảng vốn đã tăng ngặt cũng tính là được (xóa phần tử cuối vẫn tăng ngặt).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử xóa từng vị trí rồi kiểm tra mảng còn lại có tăng ngặt không: O(n²). Với n ≤ 1000 vẫn chạy được, nhưng có cách O(n) gọn hơn và dạy được nhiều hơn.
+- **Quan sát:** một mảng tăng ngặt không có "chỗ gãy", tức vị trí `i` mà `nums[i] ≤ nums[i−1]`. Nếu có **hai** chỗ gãy rời nhau thì một lần xóa không thể sửa cả hai.
+- **Câu hỏi mở khóa:** tại chỗ gãy đầu tiên, nên xóa `nums[i−1]` hay `nums[i]`? Một trong hai phải đi.
+  - Xóa `nums[i−1]` là lựa chọn tốt hơn **nếu được phép**, vì phần tử giữ lại (`nums[i]`) nhỏ hơn, để lại nhiều "khoảng trống" cho các phần tử phía sau. Được phép khi `nums[i] > nums[i−2]` (hoặc `i = 1`).
+  - Nếu không, buộc phải xóa `nums[i]`, và phần tử cuối được giữ vẫn là `nums[i−1]`.
+- Cách làm này là **tham lam có lý do**: luôn giữ phần tử cuối nhỏ nhất có thể.
+
+### Kiến thức cần có trước
+
+- Định nghĩa dãy tăng ngặt: mỗi phần tử lớn hơn hẳn phần tử trước.
+- Tư duy tham lam: giữ trạng thái "tốt nhất cho tương lai" (ở đây là giá trị cuối nhỏ nhất).
+
+### Ý tưởng và sơ đồ
+
+Xét `nums = [1, 2, 10, 5, 7]`. Chỗ gãy ở `i = 3` (5 ≤ 10). Vì 5 > `nums[1]` = 2, ta xóa 10 và giữ 5:
+
+```mermaid
+flowchart LR
+    A["prev = 1"] --> B["2 > 1<br/>prev = 2"]
+    B --> C["10 > 2<br/>prev = 10"]
+    C --> D["5 ≤ 10: gãy lần 1<br/>5 > nums[1] = 2<br/>xóa 10, prev = 5"]
+    D --> E["7 > 5<br/>prev = 7"]
+    E --> R(["true"])
+```
+
+Quyết định tại mỗi bước:
+
+```mermaid
+flowchart TD
+    X["Xét nums[i]"] --> Q{"nums[i] > prev?"}
+    Q -- "Có" --> P["prev = nums[i]"]
+    Q -- "Không" --> R{"Đã xóa trước đó?"}
+    R -- "Có" --> F(["false"])
+    R -- "Chưa" --> S{"i = 1 hoặc<br/>nums[i] > nums[i−2]?"}
+    S -- "Có" --> D1["Xóa nums[i−1]<br/>prev = nums[i]"]
+    S -- "Không" --> D2["Xóa nums[i]<br/>prev giữ nguyên"]
+```
+
+Với `[2, 3, 1, 2]`: gãy ở `i = 2` (1 ≤ 3), 1 không lớn hơn 2 nên xóa 1, `prev` vẫn là 3; tiếp theo 2 ≤ 3 là chỗ gãy thứ hai, trả về false.
+
+### Các bước giải
+
+1. `prev = nums[0]`, `removed = false`.
+2. Với `i` từ 1: nếu `nums[i] > prev` thì `prev = nums[i]`.
+3. Ngược lại, nếu `removed` đã bật thì trả về false; bật `removed`, rồi chọn xóa `nums[i−1]` (đặt `prev = nums[i]`) khi `i = 1` hoặc `nums[i] > nums[i−2]`, còn lại xóa `nums[i]`.
+4. Kết thúc vòng lặp, trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1), không sửa mảng đầu vào.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cho phép sửa một lần"**: đếm số lần vi phạm và xử lý riêng lần vi phạm đầu tiên.
+- Khi phải chọn bỏ một trong hai phần tử, hãy chọn phương án để lại **trạng thái tốt nhất cho phần sau** (giá trị cuối nhỏ nhất).
+- Cẩn thận với biên `i = 1` (không có `nums[i−2]`) và với dấu `≤` vì đề yêu cầu tăng **ngặt**.
+- Tại chỗ gãy đầu tiên, mọi phần tử trước đó đều được giữ, nên `nums[i−2]` đúng là phần tử giữ lại liền trước `nums[i−1]`.
+
+### Bài nâng cao gợi ý
+
+- [665. Non-decreasing Array](#p0665): gần như cùng bài nhưng cho phép sửa giá trị thay vì xóa, và chỉ cần không giảm.
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): tổng quát hóa: cần xóa ít nhất bao nhiêu phần tử để còn lại dãy tăng.
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671): xóa ít nhất để được dãy tăng rồi giảm, kết hợp LIS hai chiều.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p1921"></a>1921. Eliminate Maximum Number of Monsters
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/eliminate-maximum-number-of-monsters/) · [Lời giải 4 ngôn ngữ](../../medium/1921-eliminate-maximum-number-of-monsters/)
+
+### Bài toán hỏi gì
+
+Quái vật tiến về thành phố, mỗi con có khoảng cách và tốc độ riêng. Vũ khí bắn được một phát mỗi phút, phát đầu ở phút 0, mỗi phát giết một con. Nếu có con nào chạm thành phố trước khi bị bắn thì thua ngay. Hỏi giết được tối đa bao nhiêu con.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng phút, mỗi phút tìm con gần thành phố nhất để bắn: O(n²), hoặc thử mọi thứ tự bắn thì còn tệ hơn.
+- **Câu hỏi mở khóa 1:** khoảng cách và tốc độ có quan trọng riêng lẻ không? Không. Điều duy nhất quyết định số phận một con là **thời điểm nó tới nơi**: `ceil(dist / speed)` phút. Hai số gộp thành một.
+- **Câu hỏi mở khóa 2:** nên bắn con nào trước? Con **tới sớm nhất**. Lập luận đổi chỗ: nếu một cách bắn hợp lệ bắn con tới muộn trước con tới sớm, đổi chỗ hai phát vẫn hợp lệ. Vậy thứ tự tăng dần theo thời gian tới là tối ưu.
+- Sau khi sắp xếp, phát thứ `t` (bắn ở phút `t`) dành cho con tới thứ `t`, và nó phải tới **muộn hơn hẳn** phút `t`. Gặp con đầu tiên vi phạm thì dừng: đáp án là `t`.
+- **Tinh chỉnh:** thời điểm tới từ `n` trở lên thì không bao giờ gây thua (ta bắn hết n con trước đó). Vậy chỉ cần đếm theo **thùng** `0..n-1`, thay sắp xếp O(n log n) bằng đếm O(n). Điều kiện trở thành: số con tới trong khoảng `[0, t]` vượt quá `t`.
+
+### Kiến thức cần có trước
+
+- Chia làm tròn lên bằng số nguyên: `(a + b - 1) / b`.
+- Tham lam với lập luận đổi chỗ (exchange argument).
+- Sắp xếp đếm (counting sort) khi khóa nằm trong miền nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Với `dist = [1, 1, 2, 3]`, `speed = [1, 1, 1, 1]`, thời điểm tới là `[1, 1, 2, 3]`:
+
+```mermaid
+flowchart LR
+    T0["Phút 0: bắn 1 con tới lúc 1<br/>đã tới: 0 ≤ 0, an toàn"] --> T1["Phút 1: con tới lúc 1 còn lại<br/>đã tới: 2 > 1"]
+    T1 --> L(["Thua ở phút 1<br/>đáp án = 1"])
+```
+
+Tổng quát, quét các phút với số con đã tới cộng dồn:
+
+```mermaid
+flowchart TD
+    S["arrive[t] = số con tới đúng phút t (t < n)"] --> Q["t = 0, arrived = 0"]
+    Q --> A["arrived += arrive[t]"]
+    A --> C{"arrived > t?"}
+    C -- "Có" --> R1(["Trả về t"])
+    C -- "Không" --> N{"t = n - 1?"}
+    N -- "Chưa" --> I["t += 1"]
+    I --> A
+    N -- "Rồi" --> R2(["Trả về n"])
+```
+
+### Các bước giải
+
+1. Với mỗi con, tính `t = (dist + speed - 1) / speed`; nếu `t < n` thì tăng `arrive[t]`.
+2. Duyệt `t = 0..n-1`, cộng dồn `arrived += arrive[t]`.
+3. Nếu `arrived > t`: có con chạm thành phố trước khi kịp bắn phát thứ `t + 1`, trả về `t`.
+4. Hết vòng lặp, trả về `n`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) với đếm thùng (O(n log n) nếu sắp xếp thẳng).
+- **Bộ nhớ:** O(n) cho mảng thùng.
+
+### Sau bài này bạn nên biết
+
+- **Gộp nhiều thuộc tính thành một con số quyết định** (ở đây là thời điểm tới) trước khi nghĩ thuật toán.
+- Lập luận **đổi chỗ** là cách chuẩn để chứng minh tham lam "làm việc gấp nhất trước".
+- Dùng phép chia làm tròn lên bằng số nguyên thay cho số thực để tránh sai số.
+- Cẩn thận dấu so sánh: con tới **đúng** phút `t` mà chưa bị bắn thì đã thua, nên điều kiện an toàn là tới muộn hơn hẳn.
+
+### Bài nâng cao gợi ý
+
+- [1353. Maximum Number of Events That Can Be Attended](#p1353): mỗi ngày chọn một việc, ưu tiên việc hết hạn sớm nhất.
+- [630. Course Schedule III](#p0630): tham lam theo hạn chót, thêm hàng đợi ưu tiên để đổi lựa chọn.
+- [1834. Single-Threaded CPU](17-sap-xep-heap-chia-de-tri.md#p1834): mô phỏng lịch xử lý tác vụ theo thời điểm và độ ưu tiên.
+- [621. Task Scheduler](#p0621): lập lịch tham lam với ràng buộc thời gian chờ.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1927"></a>1927. Sum Game
+
+**Độ khó:** Trung bình · **Tag:** Math, String, Greedy, Game Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-game/) · [Lời giải 4 ngôn ngữ](../../medium/1927-sum-game/)
+
+### Bài toán hỏi gì
+
+Một chuỗi độ dài chẵn gồm chữ số và dấu `?`. Alice và Bob lần lượt (Alice đi trước) thay một dấu `?` bằng một chữ số bất kỳ. Khi hết dấu `?`, nếu tổng chữ số nửa trái bằng tổng nửa phải thì Bob thắng, ngược lại Alice thắng. Hỏi Alice có thắng không khi cả hai chơi tối ưu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt cây trò chơi (minimax) trên mọi cách điền. Mỗi nước có tới 10 chữ số và hàng chục nghìn dấu `?`, nên không khả thi. Phải tìm một **bất biến** quyết định người thắng.
+- **Gom thông tin:** chỉ ba con số là quan trọng: `diff` = tổng trái − tổng phải của các chữ số đã biết, `qL` và `qR` = số dấu `?` ở mỗi nửa.
+- **Ai đi nước cuối?** Nếu tổng số `?` lẻ thì Alice đi nước cuối. Trước nước đó mọi thứ đã cố định, chỉ còn một ô; trong 10 chữ số có nhiều nhất một chữ số làm hai tổng bằng nhau, nên Alice luôn chọn được chữ số làm lệch. Alice thắng.
+- **Chiến lược sao chép của Bob:** khi tổng `?` chẵn, Bob ghép cặp các dấu `?`.
+  - Một `?` bên trái ghép với một `?` bên phải: Alice viết `d` ở ô này thì Bob viết đúng `d` ở ô kia. Cặp này không làm thay đổi hiệu.
+  - Phần dư `|qR − qL|` dấu `?` nằm cùng một phía, ghép từng đôi: Alice viết `d` thì Bob viết `9 − d`. Mỗi đôi cộng đúng 9 vào phía đó.
+  - Vậy Bob ép được hiệu cuối cùng là `diff − 9 · (qR − qL) / 2`. Bob thắng khi và chỉ khi giá trị này bằng 0.
+- **Nếu hiệu này khác 0**, Alice luôn đẩy được nó ra xa: cứ viết 9 vào phía đang thiếu (hoặc 0 vào phía đang thừa), Bob không đuổi kịp. Kết luận gọn: Bob thắng ⇔ `2 · diff = 9 · (qR − qL)`.
+
+### Kiến thức cần có trước
+
+- Trò chơi hai người chơi tối ưu: ý niệm "chiến lược bảo đảm" (một bên có cách đáp trả mọi nước đi).
+- Lập luận chẵn lẻ: ai đi nước cuối.
+- Đọc chữ số từ ký tự: `ch − '0'`.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định gói gọn toàn bộ lời giải:
+
+```mermaid
+flowchart TD
+    S["Quét chuỗi: diff, qL, qR"] --> P{"qL + qR lẻ?"}
+    P -- "Có" --> A1(["Alice đi nước cuối:<br/>Alice thắng"])
+    P -- "Không" --> Q{"2 · diff = 9 · (qR − qL)?"}
+    Q -- "Có" --> B(["Bob sao chép / bù 9:<br/>Bob thắng"])
+    Q -- "Không" --> A2(["Alice đẩy hiệu ra xa:<br/>Alice thắng"])
+```
+
+Ví dụ `"90??"`: `diff = 9 − 0 = 9`, `qL = 0`, `qR = 2`. Tổng `?` chẵn và `2 · 9 = 18 = 9 · 2`. Bob thắng bằng chiến lược bù 9:
+
+```mermaid
+sequenceDiagram
+    participant A as Alice
+    participant B as Bob
+    Note over A,B: Trái = 9, Phải = 0, còn 2 dấu ? bên phải
+    A->>B: viết d vào một ô bên phải
+    B->>A: viết 9 − d vào ô còn lại
+    Note over A,B: Phải = d + (9 − d) = 9 = Trái, Bob thắng
+```
+
+Nếu đổi thành `"80??"`, hiệu bắt buộc là `8 − 9 = −1 ≠ 0`, Alice chỉ cần viết 9 ngay nước đầu là bên phải chắc chắn vượt quá 8.
+
+### Các bước giải
+
+1. Duyệt chuỗi, nửa đầu cộng vào `diff`, nửa sau trừ khỏi `diff`; đếm `qL`, `qR`.
+2. Nếu `qL + qR` lẻ, trả về `true`.
+3. Trả về `2 · diff ≠ 9 · (qR − qL)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với trò chơi có không gian trạng thái khổng lồ, hãy tìm **chiến lược đối xứng / sao chép** cho một bên; nó thường cho ra công thức đóng.
+- Hằng số 9 xuất hiện vì `d + (9 − d) = 9` với mọi chữ số `d`: một người có thể "khóa" tổng của một đôi ô bất kể đối thủ làm gì.
+- Luôn hỏi "ai đi nước cuối?": lập luận chẵn lẻ giải quyết ngay một nửa số trường hợp.
+- Nhân hai vế để tránh chia: so sánh `2 · diff` với `9 · (qR − qL)` thay vì chia cho 2.
+
+### Bài nâng cao gợi ý
+
+- [292. Nim Game](05-toan-va-bit.md#p0292): trò chơi có công thức đóng nhờ chiến lược bù cho đủ một tổng cố định.
+- [877. Stone Game](10-quy-hoach-dong.md#p0877): người đi trước luôn thắng nhờ lập luận ghép cặp chẵn lẻ, thay vì quy hoạch động.
+- [486. Predict the Winner](10-quy-hoach-dong.md#p0486): khi không có công thức đóng, dùng minimax với quy hoạch động.
+- [1025. Divisor Game](05-toan-va-bit.md#p1025): thêm một bài mà lập luận chẵn lẻ quyết định người thắng.
+
+### Bài liên quan (cùng tag)
+
+- [843. Guess the Word](14-do-thi-bfs-dfs.md#p0843) (Game Theory, Math, String)
+- [1247. Minimum Swaps to Make Strings Equal](04-xu-ly-chuoi.md#p1247) (Greedy, Math, String)
+- [1561. Maximum Number of Coins You Can Get](#p1561) (Game Theory, Greedy, Math)
+- [1686. Stone Game VI](#p1686) (Game Theory, Greedy, Math)
+- [1903. Largest Odd Number in String](04-xu-ly-chuoi.md#p1903) (Greedy, Math, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+
+---
+
+## <a id="p1936"></a>1936. Add Minimum Number of Rungs
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/add-minimum-number-of-rungs/) · [Lời giải 4 ngôn ngữ](../../medium/1936-add-minimum-number-of-rungs/)
+
+### Bài toán hỏi gì
+
+Một cái thang có các bậc ở độ cao tăng dần, ta bắt đầu từ mặt đất (độ cao 0) và mỗi bước chỉ leo lên được tối đa `dist`. Hỏi cần chèn ít nhất bao nhiêu bậc mới (ở độ cao nguyên bất kỳ) để lên được bậc cao nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng leo từng đơn vị độ cao, hoặc mỗi khi không với tới thì chèn một bậc cách đúng `dist` rồi lặp lại. Độ cao có thể tới 10^9, mô phỏng từng bậc chèn với `dist = 1` sẽ quá chậm.
+- **Quan sát mở khóa:** các **khoảng trống** giữa hai bậc liên tiếp (khoảng đầu tính từ mặt đất) là **độc lập**: bậc chèn vào khoảng này không giúp gì cho khoảng khác. Vậy bài toán tách thành từng khoảng.
+- Một khoảng cao `g` phải chia thành các đoạn dài tối đa `dist`, cần ít nhất `⌈g / dist⌉` đoạn, tức `⌈g / dist⌉ − 1` bậc mới. Chèn mỗi bậc cách bậc trước đúng `dist` (tham lam: leo càng cao càng tốt) đạt đúng con số đó.
+- Với số nguyên dương, `⌈g / dist⌉ − 1 = ⌊(g − 1) / dist⌋`: một phép chia, không cần mô phỏng.
+
+### Kiến thức cần có trước
+
+- Tham lam: chứng minh mỗi lựa chọn cục bộ (đi xa nhất có thể) là tối ưu.
+- Phép chia làm tròn lên với số nguyên: `⌈a / b⌉ = ⌊(a + b − 1) / b⌋`.
+
+### Ý tưởng và sơ đồ
+
+Với bậc `[1, 3, 5, 10]`, `dist = 2`, xét từng khoảng:
+
+```mermaid
+flowchart LR
+    G0["0 → 1<br/>g = 1: thêm 0"] --> G1["1 → 3<br/>g = 2: thêm 0"]
+    G1 --> G2["3 → 5<br/>g = 2: thêm 0"]
+    G2 --> G3["5 → 10<br/>g = 5: thêm ⌊4/2⌋ = 2"]
+    G3 --> R(["Tổng: 2 bậc<br/>(chèn ở 7 và 9)"])
+```
+
+Vì sao `⌊(g − 1) / dist⌋` mà không phải `⌊g / dist⌋`? Khi `g` chia hết cho `dist`, bước cuối rơi đúng vào bậc có sẵn, không cần bậc mới ở đó:
+
+```mermaid
+flowchart TD
+    Q{"g chia hết cho dist?"} -- "Có, ví dụ g = 10, dist = 5" --> A["Một bậc mới ở +5<br/>⌊9/5⌋ = 1 (⌊10/5⌋ = 2 là sai)"]
+    Q -- "Không, ví dụ g = 11, dist = 5" --> B["Bậc mới ở +5, +10<br/>⌊10/5⌋ = 2"]
+```
+
+### Các bước giải
+
+1. Đặt `prev = 0`, `added = 0`.
+2. Với mỗi độ cao `h` trong mảng bậc: cộng `⌊(h − prev − 1) / dist⌋` vào `added`, rồi gán `prev = h`.
+3. Trả về `added`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi khoảng một phép chia.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Tách bài toán thành các phần độc lập** rồi cộng kết quả: chìa khóa của nhiều bài tham lam.
+- Thay mô phỏng lặp bằng **công thức chia**, nhất là khi giá trị lên tới 10^9.
+- Cẩn thận lỗi lệch một (off-by-one) khi khoảng chia hết cho bước: dùng `(g − 1) // dist`.
+- Nhớ khoảng đầu tiên tính từ mặt đất (độ cao 0), không phải từ bậc đầu tiên.
+
+### Bài nâng cao gợi ý
+
+- [45. Jump Game II](#p0045): số bước nhảy tối thiểu, tham lam theo "tầm với xa nhất".
+- [1326. Minimum Number of Taps to Open to Water a Garden](#p1326): phủ một đoạn bằng ít khoảng nhất, cùng tư duy tham lam.
+- [1024. Video Stitching](#p1024): ghép các đoạn để phủ kín, biến thể của nhảy xa nhất.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p1953"></a>1953. Maximum Number of Weeks for Which You Can Work
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-weeks-for-which-you-can-work/) · [Lời giải 4 ngôn ngữ](../../medium/1953-maximum-number-of-weeks-for-which-you-can-work/)
+
+### Bài toán hỏi gì
+
+Có nhiều dự án, mỗi dự án gồm một số cột mốc, mỗi tuần làm xong đúng một cột mốc. Luật duy nhất: **không được làm cùng một dự án hai tuần liên tiếp**. Hỏi có thể làm việc liên tục tối đa bao nhiêu tuần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng tham lam, mỗi tuần chọn dự án còn nhiều cột mốc nhất mà khác dự án tuần trước (dùng hàng đợi ưu tiên). Đúng, nhưng tổng số tuần có thể lên tới khoảng `10^14`, mô phỏng từng tuần là bất khả thi.
+- **Câu hỏi mở khóa:** cái gì thực sự có thể làm ta phải dừng sớm? Chỉ có thể là **một dự án quá lớn** so với phần còn lại: khi các dự án khác đã cạn, dự án lớn không còn gì để xen kẽ.
+- Gọi `biggest` là dự án lớn nhất và `rest` là tổng các dự án khác. Hãy hình dung các tuần của dự án lớn như những "cột", cần ít nhất một tuần của dự án khác chen vào giữa hai cột liền nhau.
+  - Nếu `biggest ≤ rest + 1`: đủ vách ngăn, mọi cột mốc đều làm được, đáp án là tổng.
+  - Nếu `biggest > rest + 1`: `rest` vách ngăn chỉ tách được tối đa `rest + 1` cột. Đáp án là `rest + (rest + 1) = 2·rest + 1`.
+- Vì sao các dự án nhỏ không gây rắc rối với nhau? Vì khi không có dự án nào áp đảo, ta luôn có thể sắp chúng xen kẽ (giống bài sắp xếp lại chuỗi sao cho không có hai ký tự kề nhau giống nhau).
+- Bài toán mô phỏng khổng lồ thu gọn thành **một phép so sánh**: dấu hiệu của tư duy tham lam dựa trên "phần tử chi phối".
+
+### Kiến thức cần có trước
+
+- Tư duy tham lam và lập luận "phần tử lớn nhất quyết định".
+- Nguyên lý chuồng bồ câu: `k` vách ngăn chia được tối đa `k + 1` ngăn.
+- Kiểu số 64 bit cho tổng lớn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[5, 2, 1]`: `biggest = 5`, `rest = 3`. Chỉ có 3 vách ngăn nên dự án lớn chỉ làm được 4 tuần:
+
+```mermaid
+flowchart LR
+    A1["A"] --> B1["B"] --> A2["A"] --> B2["B"] --> A3["A"] --> C1["C"] --> A4["A"]
+    A4 --> X(["Hết vách ngăn:<br/>dừng ở 7 tuần<br/>(2·3 + 1)"])
+```
+
+Quyết định chỉ có một nhánh:
+
+```mermaid
+flowchart TD
+    S["Tính total, biggest<br/>rest = total - biggest"] --> Q{"biggest ≤ rest + 1?"}
+    Q -- "Có: đủ vách ngăn" --> T(["Trả về total"])
+    Q -- "Không: dự án lớn áp đảo" --> U(["Trả về 2·rest + 1"])
+```
+
+### Các bước giải
+
+1. Duyệt mảng, tính tổng `total` và giá trị lớn nhất `biggest`.
+2. Đặt `rest = total - biggest`.
+3. Nếu `biggest ≤ rest + 1` trả về `total`, ngược lại trả về `2·rest + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "sắp xếp sao cho không có hai phần tử giống nhau đứng cạnh nhau" chỉ phụ thuộc vào **phần tử xuất hiện nhiều nhất** so với phần còn lại.
+- Trước khi mô phỏng, hãy hỏi "điều gì khiến quá trình dừng?". Câu trả lời thường cho công thức đóng.
+- Coi chừng tràn số: tổng có thể vượt `2^31`, dùng `long` trong C#.
+- Điều kiện là `≤ rest + 1`, không phải `≤ rest`: dự án lớn được phép đứng ở cả hai đầu.
+
+### Bài nâng cao gợi ý
+
+- [767. Reorganize String](#p0767): cùng điều kiện "tần suất lớn nhất ≤ phần còn lại + 1", nhưng phải dựng ra chuỗi cụ thể.
+- [1054. Distant Barcodes](#p1054): dựng một cách sắp xếp không có hai giá trị giống nhau kề nhau.
+- [621. Task Scheduler](#p0621): mở rộng với khoảng nghỉ bắt buộc `n` giữa hai lần cùng loại, công thức dựa trên tác vụ nhiều nhất.
+- [2141. Maximum Running Time of N Computers](https://leetcode.com/problems/maximum-running-time-of-n-computers/): lập luận "phần tử lớn áp đảo" tương tự, kết hợp tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p1968"></a>1968. Array With Elements Not Equal to Average of Neighbors
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/array-with-elements-not-equal-to-average-of-neighbors/) · [Lời giải 4 ngôn ngữ](../../medium/1968-array-with-elements-not-equal-to-average-of-neighbors/)
+
+### Bài toán hỏi gì
+
+Cho một mảng các số nguyên đôi một khác nhau. Hãy sắp xếp lại sao cho không có phần tử nào ở giữa (trừ hai đầu) bằng trung bình cộng của hai phần tử kề nó. Có nhiều cách sắp xếp đúng, trả về một cách bất kỳ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị rồi kiểm tra: O(n!·n), vô vọng. Hoặc sửa dần từng chỗ vi phạm bằng cách đổi chỗ ngẫu nhiên: có thể chạy, nhưng khó chứng minh là luôn dừng.
+- **Câu hỏi mở khoá:** khi nào `x` **có thể** bằng trung bình của `a` và `b`? Trung bình luôn nằm **giữa** `a` và `b`. Vậy nếu `x` lớn hơn cả hai, hoặc nhỏ hơn cả hai, thì chắc chắn `x` không phải trung bình.
+- **Từ đó mục tiêu đổi thành:** tạo một dãy **răng cưa** (zigzag): thấp, cao, thấp, cao... Mỗi phần tử bên trong là một đỉnh hoặc một đáy.
+- **Tạo răng cưa thế nào?** Sắp xếp tăng dần, rồi đổi chỗ từng cặp `(1, 2)`, `(3, 4)`, ... Sau khi đổi, mỗi vị trí lẻ giữ số lớn hơn trong cặp của nó và cũng lớn hơn số đứng trước (vốn nhỏ hơn trong thứ tự đã sắp xếp). Vậy vị trí lẻ là đỉnh, vị trí chẵn là đáy.
+- Vì các giá trị khác nhau nên mọi so sánh đều chặt, không có trường hợp "bằng".
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng và hoán đổi hai phần tử.
+- Tính chất trung bình cộng: luôn nằm giữa hai số.
+- Khái niệm dãy răng cưa (wiggle): `a[0] < a[1] > a[2] < a[3] ...`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [6, 2, 0, 9, 7]`:
+
+```mermaid
+flowchart LR
+    S["[6, 2, 0, 9, 7]"] -- "sắp xếp" --> T["[0, 2, 6, 7, 9]"]
+    T -- "đổi cặp (1, 2)" --> U["[0, 6, 2, 7, 9]"]
+    U -- "đổi cặp (3, 4)" --> V(["[0, 6, 2, 9, 7]<br/>thấp, cao, thấp, cao, thấp"])
+```
+
+Vì sao răng cưa là đủ:
+
+```mermaid
+flowchart TD
+    Q{"x so với hai hàng xóm a, b"} -- "x > a và x > b (đỉnh)" --> OK1["x lớn hơn trung bình (a + b) / 2"]
+    Q -- "x < a và x < b (đáy)" --> OK2["x nhỏ hơn trung bình (a + b) / 2"]
+    Q -- "a < x < b" --> RISK["Có thể x = trung bình: nguy hiểm"]
+    OK1 --> R(["Không vi phạm"])
+    OK2 --> R
+```
+
+### Các bước giải
+
+1. Sao chép và sắp xếp `nums` tăng dần.
+2. Với `i = 1, 3, 5, ...` khi `i + 1 < n`, đổi chỗ `a[i]` và `a[i + 1]`.
+3. Trả về mảng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp; vòng đổi chỗ là O(n).
+- **Bộ nhớ:** O(n) cho bản sao (sắp xếp tại chỗ chỉ thêm O(log n)).
+
+### Sau bài này bạn nên biết
+
+- **Đổi ràng buộc khó thành ràng buộc mạnh hơn nhưng dễ đạt:** "không bằng trung bình" khó kiểm soát, còn "là đỉnh hoặc đáy" dễ tạo và kéo theo điều kiện gốc.
+- Mẫu "sắp xếp rồi đổi cặp kề nhau" là cách chuẩn để tạo dãy răng cưa khi giá trị khác nhau.
+- Một cách khác cũng đúng: sắp xếp rồi xen kẽ nửa nhỏ và nửa lớn (`nhỏ[0], lớn[0], nhỏ[1], lớn[1], ...`).
+- Nếu cho phép giá trị trùng nhau, răng cưa chặt có thể không tồn tại, và bài sẽ khó hơn hẳn (xem Wiggle Sort II).
+- Kiểm thử nên kiểm tra tính chất (hoán vị đúng, không phần tử nào là trung bình) thay vì so với một mảng cố định.
+
+### Bài nâng cao gợi ý
+
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324): răng cưa chặt khi có giá trị trùng, cần chọn trung vị và chia ba phần.
+- [932. Beautiful Array](05-toan-va-bit.md#p0932): cấm cả trung bình của hai phần tử **không kề nhau**; dùng chia để trị theo chẵn lẻ.
+- [2149. Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/): một bài xen kẽ hai nhóm khác, theo dấu thay vì theo độ lớn.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1975"></a>1975. Maximum Matrix Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-matrix-sum/) · [Lời giải 4 ngôn ngữ](../../medium/1975-maximum-matrix-sum/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận vuông số nguyên. Mỗi thao tác chọn hai ô **kề cạnh** và đổi dấu cả hai. Làm bao nhiêu lần tùy ý, hỏi tổng các phần tử lớn nhất có thể là bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử các chuỗi thao tác, không có điểm dừng rõ ràng, bất khả thi.
+- **Câu hỏi mở khóa:** thao tác "đổi dấu hai ô kề nhau" thực ra mạnh tới đâu? Đổi dấu `(a, b)` rồi `(b, c)`: `b` bị đổi hai lần nên giữ nguyên, còn `a` và `c` bị đổi dấu. Nối dài chuỗi này, ta đổi dấu được **hai ô bất kỳ**, dù xa nhau.
+- **Bất biến:** mỗi thao tác đổi dấu đúng hai ô, nên số ô âm thay đổi 0 hoặc ±2: **tính chẵn lẻ** của số phần tử âm không đổi (bỏ qua số 0, vì 0 đổi dấu vẫn là 0).
+- Suy ra: nếu số phần tử âm **chẵn**, ghép chúng thành từng cặp và làm dương hết: đáp án là tổng giá trị tuyệt đối. Nếu **lẻ**, phải còn đúng một số âm; tốt nhất để số có **giá trị tuyệt đối nhỏ nhất** chịu âm, mất `2 · min|x|`.
+- Nếu ma trận có số 0, `min|x| = 0` nên công thức tự động trừ 0: số 0 "hấp thụ" dấu âm thừa.
+
+### Kiến thức cần có trước
+
+- Lập luận bất biến (tính chẵn lẻ).
+- Giá trị tuyệt đối và tổng dùng số nguyên 64 bit (tổng có thể vượt 2^31).
+
+### Ý tưởng và sơ đồ
+
+Dấu âm "di chuyển" dọc một đường đi nhờ các cặp kề nhau:
+
+```mermaid
+flowchart LR
+    A["a, b, c<br/>(-, +, +)"] -- "đổi (a, b)" --> B["(+, -, +)"]
+    B -- "đổi (b, c)" --> C["(+, +, -)"]
+    C --> R(["Dấu âm đã chạy từ a sang c"])
+```
+
+Quyết định cuối cùng chỉ phụ thuộc chẵn lẻ:
+
+```mermaid
+flowchart TD
+    S["Duyệt ma trận:<br/>sum = Σ |x|, neg = số phần tử âm,<br/>mn = min |x|"] --> Q{"neg lẻ?"}
+    Q -- "Không" --> E1(["Trả về sum"])
+    Q -- "Có" --> E2(["Trả về sum - 2 · mn"])
+```
+
+Ví dụ `[[1, 2, 3], [-1, -2, -3], [1, 2, 3]]`: tổng trị tuyệt đối 18, có 3 số âm (lẻ), `mn = 1`, đáp án `18 - 2 = 16`.
+
+### Các bước giải
+
+1. Duyệt mọi ô: cộng `|x|` vào `sum`, đếm số âm, cập nhật giá trị tuyệt đối nhỏ nhất.
+2. Nếu số âm là lẻ, trừ `2 · mn` khỏi `sum`.
+3. Trả về `sum`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), một lượt qua ma trận.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Đừng mô phỏng thao tác, hãy hỏi thao tác làm được gì và giữ nguyên gì.** Ở đây: đổi dấu được hai ô bất kỳ, và giữ nguyên tính chẵn lẻ của số âm.
+- Mẫu "**hy sinh phần tử nhỏ nhất**" khi bắt buộc phải chịu một mất mát.
+- Bẫy: tràn số khi cộng (250 × 250 × 10^5 vượt 2^31); quên trường hợp số 0 (đã được công thức xử lý).
+
+### Bài nâng cao gợi ý
+
+- [1005. Maximize Sum Of Array After K Negations](#p1005): đổi dấu đúng k lần, cùng ý tưởng chẵn lẻ và hy sinh phần tử nhỏ nhất.
+- [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): tích lớn nhất của mảng con, nơi số lượng số âm chẵn hay lẻ quyết định đáp án.
+- [1962. Remove Stones to Minimize the Total](17-sap-xep-heap-chia-de-tri.md#p1962): một bài tham lam khác, luôn tác động lên phần tử "đáng giá" nhất.
+
+### Bài liên quan (cùng tag)
+
+- [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
+- [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
+- [1253. Reconstruct a 2-Row Binary Matrix](#p1253) (Array, Greedy, Matrix)
+- [1536. Minimum Swaps to Arrange a Binary Grid](#p1536) (Array, Greedy, Matrix)
+- [1605. Find Valid Matrix Given Row and Column Sums](#p1605) (Array, Greedy, Matrix)
+- [1727. Largest Submatrix With Rearrangements](12-ma-tran-khoang-mo-phong.md#p1727) (Array, Greedy, Matrix)
+
+---
+
+## <a id="p1982"></a>1982. Find Array Given Subset Sums
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-array-given-subset-sums/) · [Lời giải 4 ngôn ngữ](../../hard/1982-find-array-given-subset-sums/)
+
+### Bài toán hỏi gì
+
+Có một mảng `n` số nguyên chưa biết (có thể âm, có thể trùng nhau). Ta được cho toàn bộ `2^n` tổng của mọi tập con của nó (kể cả tập rỗng có tổng `0`), đã bị xáo trộn. Hãy dựng lại một mảng bất kỳ có đúng đa tập các tổng tập con đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đoán từng phần tử rồi kiểm tra bằng cách sinh lại `2^n` tổng: không gian đoán quá lớn.
+- **Trường hợp dễ: mọi phần tử không âm.** Khi đó tổng nhỏ nhất là `0` (tập rỗng), tổng nhỏ thứ hai là phần tử nhỏ nhất. Gỡ phần tử đó ra rồi lặp lại. Câu hỏi mở khoá: **có số âm thì hai tổng nhỏ nhất cho ta biết gì?**
+- **Độ lớn của một phần tử.** Tổng nhỏ nhất bằng tổng mọi phần tử âm. Tổng nhỏ thứ hai có được bằng cách "bỏ bớt" phần tử âm gần 0 nhất, hoặc "thêm" phần tử không âm nhỏ nhất, tuỳ cái nào thay đổi ít hơn. Vậy `d = sums[1] - sums[0]` bằng `|x|` với một phần tử `x` nào đó (phần tử có trị tuyệt đối nhỏ nhất).
+- **Tách làm đôi.** Mỗi tập con hoặc chứa `x` hoặc không, nên các tổng ghép thành từng cặp `(s, s + d)`. Đi qua các tổng đã sắp xếp: tổng nào đang được một tổng trước đó "chờ" thì vào nửa lớn, còn lại thì mở cặp mới, vào nửa nhỏ, và ghi nhận đang chờ `s + d`. Giống hệt kỹ thuật ghép cặp trong Array of Doubled Pairs.
+- **Dấu của `x`.** Nếu `x = d` thì nửa nhỏ là các tổng tập con của phần còn lại; nếu `x = -d` thì nửa lớn mới là. Phần còn lại luôn có tập rỗng, nên nửa đúng phải chứa `0`. Nửa nhỏ chứa `0` thì chọn `x = d`, ngược lại chọn `x = -d`. Nếu cả hai nửa đều chứa `0`, chọn bên nào cũng cho ra một mảng hợp lệ vì đề chỉ cần khớp các tổng.
+- Mỗi vòng gỡ được một phần tử và số tổng giảm một nửa.
+
+### Kiến thức cần có trước
+
+- Tổng tập con và cách sinh `2^n` tổng: [78. Subsets](09-quay-lui.md#p0078), [90. Subsets II](09-quay-lui.md#p0090).
+- Ghép cặp bằng bảng đếm trên mảng đã sắp xếp (như Array of Doubled Pairs).
+- Đa tập (multiset): đếm cả số lần xuất hiện, không chỉ có hay không.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `sums` đã sắp xếp `[-3, -2, -1, 0, 0, 1, 2, 3]`, `n = 3`:
+
+```mermaid
+flowchart TD
+    A["[-3, -2, -1, 0, 0, 1, 2, 3]<br/>d = -2 - (-3) = 1"] --> B["Ghép cặp (s, s + 1):<br/>nhỏ [-3, -1, 0, 2]<br/>lớn [-2, 0, 1, 3]"]
+    B --> C{"Nửa nhỏ có 0?"}
+    C -- "Có" --> D["x = 1, giữ [-3, -1, 0, 2]"]
+    D --> E["d = -1 - (-3) = 2<br/>nhỏ [-3, 0], lớn [-1, 2]"]
+    E --> F["Nửa nhỏ có 0: x = 2, giữ [-3, 0]"]
+    F --> G["d = 3<br/>nhỏ [-3], lớn [0]"]
+    G --> H["Nửa nhỏ không có 0: x = -3"]
+    H --> R(["Đáp án [1, 2, -3]"])
+```
+
+Quyết định trong mỗi vòng:
+
+```mermaid
+flowchart LR
+    S["Tổng đã sắp xếp"] --> D["d = sums[1] - sums[0]"]
+    D --> P["Ghép cặp (s, s + d)<br/>bằng bảng đếm"]
+    P --> Q{"0 nằm trong nửa nhỏ?"}
+    Q -- "Có" --> X1["Phần tử = d<br/>giữ nửa nhỏ"]
+    Q -- "Không" --> X2["Phần tử = -d<br/>giữ nửa lớn"]
+    X1 --> N["Vòng tiếp theo"]
+    X2 --> N
+```
+
+### Các bước giải
+
+1. Sắp xếp `sums`.
+2. Lặp `n` lần:
+   1. `d = sums[1] - sums[0]`.
+   2. Duyệt các tổng với bảng đếm `pending`: nếu `pending[s] > 0` thì giảm nó và đưa `s` vào nửa lớn; ngược lại đưa `s` vào nửa nhỏ và tăng `pending[s + d]`.
+   3. Nếu `0` có trong nửa nhỏ: ghi nhận `d`, tiếp tục với nửa nhỏ; ngược lại ghi nhận `-d`, tiếp tục với nửa lớn.
+3. Trả về các phần tử đã ghi nhận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 2^n) cho lần sắp xếp đầu; các vòng sau tốn `2^n + 2^(n-1) + ... = O(2^n)` và các nửa vẫn giữ thứ tự tăng dần nên không cần sắp xếp lại.
+- **Bộ nhớ:** O(2^n) cho hai nửa và bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- **Gỡ từng lớp:** khi dữ liệu là "mọi tổ hợp" của các phần tử, hãy tìm một phần tử nhận ra được ngay (ở đây là phần tử có trị tuyệt đối nhỏ nhất), gỡ nó ra và bài toán còn một nửa.
+- **Ghép cặp tham lam trên mảng đã sắp xếp:** phần tử nhỏ nhất chưa ghép luôn là đầu nhỏ của một cặp. Đây là chìa khoá của cả họ bài "mảng gấp đôi".
+- **Dùng tập rỗng làm mốc:** tổng `0` luôn phải có trong tập tổng của phần còn lại, nên nó quyết định dấu.
+- `d = 0` (phần tử bằng 0) vẫn chạy đúng: mỗi tổng ghép với một bản sao của chính nó.
+- Đáp án không duy nhất (`[1, 2, -3]` và `[-1, -2, 3]` cho cùng các tổng), nên kiểm thử phải sinh lại tổng tập con của kết quả rồi so đa tập.
+
+### Bài nâng cao gợi ý
+
+- [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954): cùng kỹ thuật ghép cặp bằng bảng đếm, với cặp `(x, 2x)`.
+- [2007. Find Original Array From Doubled Array](https://leetcode.com/problems/find-original-array-from-doubled-array/): dựng lại mảng gốc từ mảng đã gấp đôi, rất gần với bước tách đôi ở đây.
+- [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755): làm việc với tổng tập con khi `2^n` quá lớn, dùng gặp nhau ở giữa.
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/): một bài tổng tập con khó khác, cũng gặp nhau ở giữa.
+
+### Bài liên quan (cùng tag)
+
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Sorting)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Hash Table, Sorting)
+- [621. Task Scheduler](#p0621) (Array, Counting, Hash Table, Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, Sorting)

@@ -97,6 +97,8 @@ flowchart TD
 | 1861 | [Rotating the Box](#p1861) | Trung bình | Per-row gravity scan while rotating |
 | 1878 | [Get Biggest Three Rhombus Sums in a Grid](#p1878) | Trung bình | Enumerate every rhombus, keep the top three distinct sums |
 | 1895 | [Largest Magic Square](#p1895) | Trung bình | Row and column prefix sums, sizes tried largest first |
+| 1914 | [Cyclically Rotating a Grid](#p1914) | Trung bình | Flatten each layer and shift by k mod its length |
+| 1958 | [Check if Move is Legal](#p1958) | Trung bình | Walk the eight directions from the move |
 
 ---
 
@@ -345,8 +347,8 @@ Dùng `max` vì một khoảng có thể nằm **trọn trong** khoảng trướ
 - [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Quicksort, Sorting)
 - [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Quicksort, Sorting)
 - [1122. Relative Sort Array](17-sap-xep-heap-chia-de-tri.md#p1122) (Array, Quicksort, Sorting)
+- [1913. Maximum Product Difference Between Two Pairs](01-mang-va-bang-bam.md#p1913) (Array, Quicksort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 
 ---
 
@@ -2124,7 +2126,7 @@ flowchart TD
 - [1536. Minimum Swaps to Arrange a Binary Grid](11-tham-lam.md#p1536) (Array, Greedy, Matrix)
 - [1605. Find Valid Matrix Given Row and Column Sums](11-tham-lam.md#p1605) (Array, Greedy, Matrix)
 - [1727. Largest Submatrix With Rearrangements](#p1727) (Array, Greedy, Matrix)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [1975. Maximum Matrix Sum](11-tham-lam.md#p1975) (Array, Greedy, Matrix)
 
 ---
 
@@ -4469,3 +4471,172 @@ flowchart LR
 - [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
 - [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
 - [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p1914"></a>1914. Cyclically Rotating a Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/cyclically-rotating-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/1914-cyclically-rotating-a-grid/)
+
+### Bài toán hỏi gì
+
+Một lưới có số hàng và số cột đều chẵn được chia thành các **vòng** chữ nhật lồng nhau (như vỏ hành). Xoay mỗi vòng ngược chiều kim đồng hồ `k` bước, mỗi bước mọi phần tử của vòng dịch sang ô kế tiếp, rồi trả về lưới.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng bước một: mỗi bước dịch cả vòng mất O(độ dài vòng), làm `k` lần. Nhưng `k` có thể tới 10^9, nên cách này quá chậm.
+- **Câu hỏi mở khóa:** một vòng thực chất là gì? Nếu đi dọc theo vòng theo một chiều cố định, ta được một **danh sách vòng tròn**. Xoay vòng `k` bước chính là **dịch vòng tròn** danh sách đó `k` vị trí.
+- Dịch vòng tròn có chu kỳ: dịch `size` bước thì quay về như cũ. Vậy chỉ cần dịch `k mod size` bước, và có thể làm trong **một lần ghi** bằng công thức chỉ số, không cần lặp.
+- Các vòng **độc lập** nhau: xử lý lần lượt từ vòng ngoài vào trong, mỗi vòng dùng một mảng tạm riêng.
+- Phần khó nhất không phải thuật toán mà là **đi đúng thứ tự các ô** trên vòng mà không đếm trùng góc. Mẹo: mỗi cạnh lấy nửa khoảng `[đầu, cuối)`, bốn cạnh nối nhau khít.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo lớp, như trong [54. Spiral Matrix](#p0054) (duyệt xoắn ốc) và [48. Rotate Image](#p0048) (xoay ảnh theo từng lớp).
+- Phép dịch vòng tròn với chỉ số `(i - shift) mod size`, giống ý tưởng của [189. Rotate Array](02-hai-con-tro.md#p0189).
+
+### Ý tưởng và sơ đồ
+
+Với lưới 4 × 4, vòng ngoài có 12 ô. Ta đi ngược chiều kim đồng hồ, bắt đầu ở góc trên trái: xuống cạnh trái, sang phải theo cạnh dưới, lên cạnh phải, sang trái theo cạnh trên. Mỗi cạnh lấy nửa khoảng để các góc không bị lấy hai lần:
+
+```mermaid
+flowchart LR
+    A["Cạnh trái<br/>hàng top..bottom-1<br/>cột left"] --> B["Cạnh dưới<br/>cột left..right-1<br/>hàng bottom"]
+    B --> C["Cạnh phải<br/>hàng bottom..top+1<br/>cột right"]
+    C --> D["Cạnh trên<br/>cột right..left+1<br/>hàng top"]
+    D -- "khép vòng" --> A
+```
+
+Xoay ngược chiều kim đồng hồ một bước nghĩa là phần tử ở vị trí `i - 1` của đường đi chuyển sang vị trí `i`. Ví dụ vòng có 4 ô (lưới 2 × 2) với `k = 1`:
+
+```mermaid
+flowchart LR
+    V["values theo thứ tự đi:<br/>[1, 3, 4, 2]"] --> S["shift = k mod 4 = 1"]
+    S --> W["ô i nhận values[(i - 1) mod 4]<br/>→ [2, 1, 3, 4]"]
+    W --> G(["Ghi lại lưới:<br/>[[2, 4], [1, 3]]"])
+```
+
+### Các bước giải
+
+1. Với mỗi lớp `layer` từ 0 tới `min(m, n)/2 - 1`, xác định `top`, `left`, `bottom`, `right`.
+2. Gom tọa độ các ô của vòng theo thứ tự đã mô tả vào danh sách `cells`; chép giá trị tương ứng vào `values`.
+3. Tính `shift = k mod size`.
+4. Với mỗi `i`, ghi `values[(i - shift) mod size]` vào ô `cells[i]`.
+5. Trả về lưới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô được đọc và ghi đúng một lần, bất kể `k` lớn bao nhiêu.
+- **Bộ nhớ:** O(m + n) cho mảng tạm của một vòng.
+
+### Sau bài này bạn nên biết
+
+- **Giảm `k` bằng phép mod**: mọi thao tác có chu kỳ đều nên rút gọn số lần lặp trước khi làm.
+- **Duỗi phẳng cấu trúc vòng** thành danh sách giúp biến bài 2 chiều rối rắm thành bài 1 chiều đơn giản.
+- Khi duyệt viền chữ nhật, dùng **nửa khoảng** trên mỗi cạnh để tránh lấy trùng góc, một lỗi off-by-one rất phổ biến.
+- Trong JS/C#, `(i - shift) % size` có thể âm: cộng thêm `size` trước khi lấy dư.
+
+### Bài nâng cao gợi ý
+
+- [48. Rotate Image](#p0048): xoay ma trận 90 độ tại chỗ, cũng xử lý theo từng lớp.
+- [54. Spiral Matrix](#p0054): duyệt ma trận xoắn ốc, luyện cách đi viền không trùng góc.
+- [59. Spiral Matrix II](#p0059): điền ma trận xoắn ốc, chiều ngược lại của bài trên.
+- [189. Rotate Array](02-hai-con-tro.md#p0189): dịch vòng mảng `k` bước, phiên bản 1 chiều của bài này.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p1958"></a>1958. Check if Move is Legal
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-move-is-legal/) · [Lời giải 4 ngôn ngữ](../../medium/1958-check-if-move-is-legal/)
+
+### Bài toán hỏi gì
+
+Trên bàn cờ 8 × 8 gồm ô đen, ô trắng và ô trống, người chơi đặt một quân màu của mình vào một ô trống. Nước đi hợp lệ nếu theo một hướng thẳng nào đó (ngang, dọc hoặc chéo), quân mới trở thành **một đầu** của một đoạn dài ít nhất ba ô, hai đầu cùng màu người chơi và mọi ô ở giữa đều mang màu đối phương. Hỏi nước đi có hợp lệ không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi đoạn thẳng trên bàn cờ chứa ô vừa đặt rồi kiểm tra từng đoạn. Làm được vì bàn cờ nhỏ, nhưng rối và dễ sai.
+- **Câu hỏi mở khóa:** quân mới luôn là **một đầu mút** của đoạn tốt. Vậy chỉ cần **đi ra ngoài** từ ô vừa đặt theo từng hướng một, không cần xét đoạn nào khác.
+- Theo một hướng, đoạn tốt có hình dạng cố định: `[quân mới] [đối phương]+ [quân mình]`. Đi qua liên tiếp các ô màu đối phương, dừng ở ô đầu tiên không phải màu đối phương. Hướng đó tốt khi và chỉ khi:
+  - đã đi qua **ít nhất một** ô đối phương (đoạn dài ≥ 3), và
+  - ô dừng lại **nằm trong bàn cờ** và là **màu của mình**.
+- Đây chính là luật lật quân của cờ Othello (Reversi). Kỹ thuật dùng mảng hướng `(dr, dc)` là công cụ chuẩn cho mọi bài duyệt lưới theo 8 hướng.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo 8 hướng bằng cặp `(dr, dc)` với `dr, dc ∈ {-1, 0, 1}`, bỏ `(0, 0)`.
+- Kiểm tra biên trước khi truy cập ô.
+- Ở C#, bàn cờ là `char[][]` và màu là `char`, so sánh bằng `'.'`, `'B'`, `'W'`.
+
+### Ý tưởng và sơ đồ
+
+Tám hướng tỏa ra từ ô vừa đặt:
+
+```mermaid
+flowchart TD
+    M["Ô vừa đặt (r, c)"] --> N["(-1, 0) lên"]
+    M --> S["(1, 0) xuống"]
+    M --> W["(0, -1) trái"]
+    M --> E["(0, 1) phải"]
+    M --> NW["(-1, -1)"]
+    M --> NE["(-1, 1)"]
+    M --> SW["(1, -1)"]
+    M --> SE["(1, 1)"]
+```
+
+Kiểm tra một hướng:
+
+```mermaid
+flowchart TD
+    A["Bước 1 ô theo (dr, dc), steps = 1"] --> Q{"Trong bàn cờ và là<br/>màu đối phương?"}
+    Q -- "Có" --> B["Bước tiếp, steps++"] --> Q
+    Q -- "Không" --> C{"steps ≥ 2, trong bàn cờ<br/>và là màu của mình?"}
+    C -- "Có" --> T(["Hướng tốt: trả về true"])
+    C -- "Không" --> F(["Hướng này không tốt,<br/>thử hướng khác"])
+```
+
+Ví dụ: đặt quân đen, đi xuống gặp `W, W, W` rồi gặp `B`: đoạn dài 5 ô, hợp lệ. Nếu đi tới `W, W` rồi gặp ô trống hoặc ra khỏi bàn cờ thì hướng đó không tính. Nếu ngay ô kề đã là quân đen thì đoạn chỉ dài 2 ô, cũng không tính.
+
+### Các bước giải
+
+1. Với mỗi hướng `(dr, dc)` khác `(0, 0)`:
+   1. Bắt đầu tại ô kề theo hướng đó, đếm số bước.
+   2. Khi ô còn trong bàn cờ và mang màu đối phương thì bước tiếp.
+   3. Nếu đã qua ít nhất một ô đối phương và ô hiện tại trong bàn cờ, mang màu của mình, trả về `true`.
+2. Hết 8 hướng mà không có hướng tốt thì trả về `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1): tối đa 8 hướng × 7 bước trên bàn cờ cố định 8 × 8.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mảng hướng `(dr, dc)` biến 8 đoạn code gần giống nhau thành một vòng lặp.
+- Khi một phần tử chắc chắn là **đầu mút**, chỉ cần đi ra ngoài từ nó thay vì xét mọi đoạn.
+- Ba lỗi hay gặp: quên điều kiện "ít nhất một ô đối phương", quên kiểm tra biên ở ô dừng, và coi ô trống như màu đối phương.
+
+### Bài nâng cao gợi ý
+
+- [1222. Queens That Can Attack the King](#p1222): cũng đi theo 8 hướng từ một ô, dừng ở quân đầu tiên gặp được.
+- [289. Game of Life](#p0289): duyệt 8 ô lân cận bằng mảng hướng, thêm thách thức cập nhật tại chỗ.
+- [1275. Find Winner on a Tic Tac Toe Game](#p1275): kiểm tra hàng, cột, đường chéo trên bàn cờ nhỏ.
+- [79. Word Search](09-quay-lui.md#p0079): duyệt lưới theo hướng kết hợp quay lui.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)

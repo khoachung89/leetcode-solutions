@@ -1,6 +1,6 @@
 # Medium problems
 
-780 solved. Back to the [main index](../README.md).
+817 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -784,3 +784,40 @@
 | 1895 | [Largest Magic Square](1895-largest-magic-square/solution.md) | Medium | Array, Matrix, Prefix Sum | Row and column prefix sums, sizes tried largest first |
 | 1898 | [Maximum Number of Removable Characters](1898-maximum-number-of-removable-characters/solution.md) | Medium | Array, Two Pointers, String, Binary Search | Binary search on the answer with a two-pointer subsequence check |
 | 1899 | [Merge Triplets to Form Target Triplet](1899-merge-triplets-to-form-target-triplet/solution.md) | Medium | Array, Greedy | Greedy: keep only triplets bounded by the target |
+| 1901 | [Find a Peak Element II](1901-find-a-peak-element-ii/solution.md) | Medium | Array, Binary Search, Matrix | Binary search on rows, comparing each row's maximum with the cell below |
+| 1904 | [The Number of Full Rounds You Have Played](1904-the-number-of-full-rounds-you-have-played/solution.md) | Medium | Math, String | Round login up and logout down to 15-minute marks |
+| 1905 | [Count Sub Islands](1905-count-sub-islands/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill each island of grid2 and check it against grid1 |
+| 1906 | [Minimum Absolute Difference Queries](1906-minimum-absolute-difference-queries/solution.md) | Medium | Array, Prefix Sum | Prefix counts per value over a small value range |
+| 1910 | [Remove All Occurrences of a Substring](1910-remove-all-occurrences-of-a-substring/solution.md) | Medium | String, Stack, Simulation | Stack of characters, pop when the top spells the pattern |
+| 1911 | [Maximum Alternating Subsequence Sum](1911-maximum-alternating-subsequence-sum/solution.md) | Medium | Array, Dynamic Programming | Two-state DP on the sign of the next pick |
+| 1914 | [Cyclically Rotating a Grid](1914-cyclically-rotating-a-grid/solution.md) | Medium | Array, Matrix, Simulation | Flatten each layer and shift by k mod its length |
+| 1915 | [Number of Wonderful Substrings](1915-number-of-wonderful-substrings/solution.md) | Medium | Hash Table, String, Bit Manipulation, Prefix Sum | Prefix parity bitmask with counts |
+| 1921 | [Eliminate Maximum Number of Monsters](1921-eliminate-maximum-number-of-monsters/solution.md) | Medium | Array, Greedy, Sorting | Greedy by arrival time (counting sort) |
+| 1922 | [Count Good Numbers](1922-count-good-numbers/solution.md) | Medium | Math, Recursion | Product rule with fast modular exponentiation |
+| 1926 | [Nearest Exit from Entrance in Maze](1926-nearest-exit-from-entrance-in-maze/solution.md) | Medium | Array, Breadth-First Search, Matrix | BFS from the entrance, stop at the first border cell |
+| 1927 | [Sum Game](1927-sum-game/solution.md) | Medium | Math, String, Greedy, Game Theory | Mirror-strategy argument: Bob wins only if 2 * diff == 9 * (extra '?' count) |
+| 1930 | [Unique Length-3 Palindromic Subsequences](1930-unique-length-3-palindromic-subsequences/solution.md) | Medium | Hash Table, String, Bit Manipulation, Prefix Sum | First/last occurrence per letter, bitmask of distinct letters between |
+| 1936 | [Add Minimum Number of Rungs](1936-add-minimum-number-of-rungs/solution.md) | Medium | Array, Greedy | Greedy per gap: (gap - 1) // dist extra rungs |
+| 1937 | [Maximum Number of Points with Cost](1937-maximum-number-of-points-with-cost/solution.md) | Medium | Array, Dynamic Programming, Matrix | Row DP with left-to-right and right-to-left running maxima |
+| 1942 | [The Number of the Smallest Unoccupied Chair](1942-the-number-of-the-smallest-unoccupied-chair/solution.md) | Medium | Array, Hash Table, Heap (Priority Queue) | Event sweep with two min-heaps (free chairs, leaving times) |
+| 1943 | [Describe the Painting](1943-describe-the-painting/solution.md) | Medium | Array, Hash Table, Sorting, Prefix Sum | Sweep line over a difference map, keeping every endpoint as a boundary |
+| 1946 | [Largest Number After Mutating Substring](1946-largest-number-after-mutating-substring/solution.md) | Medium | Array, String, Greedy | Greedy: start at the first improvable digit, stop at the first worse one |
+| 1947 | [Maximum Compatibility Score Sum](1947-maximum-compatibility-score-sum/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask, Hungarian Algorithm, Bipartite Graph, Successive Shortest Path Algorithm, Matching (Graph), Perfect Matching, Minimum-Cost Flow, Flow Network | Bitmask DP over the set of mentors already assigned |
+| 1953 | [Maximum Number of Weeks for Which You Can Work](1953-maximum-number-of-weeks-for-which-you-can-work/solution.md) | Medium | Array, Greedy | Greedy: compare the largest count with the sum of the rest |
+| 1954 | [Minimum Garden Perimeter to Collect Enough Apples](1954-minimum-garden-perimeter-to-collect-enough-apples/solution.md) | Medium | Math, Binary Search | Closed-form count plus binary search on the half side |
+| 1958 | [Check if Move is Legal](1958-check-if-move-is-legal/solution.md) | Medium | Array, Matrix, Enumeration | Walk the eight directions from the move |
+| 1959 | [Minimum Total Space Wasted With K Resizing Operations](1959-minimum-total-space-wasted-with-k-resizing-operations/solution.md) | Medium | Array, Dynamic Programming, Prefix Sum | Partition DP into at most k + 1 blocks |
+| 1962 | [Remove Stones to Minimize the Total](1962-remove-stones-to-minimize-the-total/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy: always halve the largest pile (bucket counts as a max-heap) |
+| 1963 | [Minimum Number of Swaps to Make the String Balanced](1963-minimum-number-of-swaps-to-make-the-string-balanced/solution.md) | Medium | Two Pointers, String, Stack, Greedy, Bracket Sequences | Greedy bracket matching: count unmatched closers |
+| 1968 | [Array With Elements Not Equal to Average of Neighbors](1968-array-with-elements-not-equal-to-average-of-neighbors/solution.md) | Medium | Array, Greedy, Sorting | Sort, then swap neighbouring pairs to make a zigzag |
+| 1969 | [Minimum Non-Zero Product of the Array Elements](1969-minimum-non-zero-product-of-the-array-elements/solution.md) | Medium | Math, Greedy, Recursion | Greedy bit swaps into (max-1, 1) pairs + fast modular exponentiation |
+| 1975 | [Maximum Matrix Sum](1975-maximum-matrix-sum/solution.md) | Medium | Array, Greedy, Matrix | Greedy: parity of negatives, sacrifice the smallest magnitude |
+| 1976 | [Number of Ways to Arrive at Destination](1976-number-of-ways-to-arrive-at-destination/solution.md) | Medium | Dynamic Programming, Graph Theory, Topological Sort, Shortest Path, Dijkstra's Algorithm | Dijkstra that also counts shortest paths per node |
+| 1980 | [Find Unique Binary String](1980-find-unique-binary-string/solution.md) | Medium | Array, Hash Table, String, Backtracking | Cantor's diagonal argument: flip the i-th bit of the i-th string |
+| 1981 | [Minimize the Difference Between Target and Chosen Elements](1981-minimize-the-difference-between-target-and-chosen-elements/solution.md) | Medium | Array, Dynamic Programming, Matrix | Reachable-sum DP capped at target plus the smallest sum above it |
+| 1985 | [Find the Kth Largest Integer in the Array](1985-find-the-kth-largest-integer-in-the-array/solution.md) | Medium | Array, String, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect | Sort numeric strings by (length, text) descending |
+| 1986 | [Minimum Number of Work Sessions to Finish the Tasks](1986-minimum-number-of-work-sessions-to-finish-the-tasks/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask | Bitmask DP storing (sessions, time used in the last session) |
+| 1992 | [Find All Groups of Farmland](1992-find-all-groups-of-farmland/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Matrix | Detect rectangle top-left corners, then extend |
+| 1993 | [Operations on Tree](1993-operations-on-tree/solution.md) | Medium | Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Design | Lock owner array, ancestor walk and subtree DFS |
+| 1996 | [The Number of Weak Characters in the Game](1996-the-number-of-weak-characters-in-the-game/solution.md) | Medium | Array, Stack, Greedy, Sorting, Monotonic Stack | Sort by attack desc / defense asc, track max defense |
+| 1997 | [First Day Where You Have Been in All the Rooms](1997-first-day-where-you-have-been-in-all-the-rooms/solution.md) | Medium | Array, Dynamic Programming | DP on first-arrival day with prefix reset |

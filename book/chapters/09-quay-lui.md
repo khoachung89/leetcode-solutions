@@ -85,6 +85,7 @@ flowchart TD
 | 1723 | [Find Minimum Time to Finish All Jobs](#p1723) | Khó | Binary search on the answer with a pruned backtracking feasibility check |
 | 1774 | [Closest Dessert Cost](#p1774) | Trung bình | Backtracking over 0/1/2 of each topping with pruning |
 | 1849 | [Splitting a String Into Descending Consecutive Values](#p1849) | Trung bình | Try every first piece, then backtrack with the next value forced |
+| 1986 | [Minimum Number of Work Sessions to Finish the Tasks](#p1986) | Trung bình | Bitmask DP storing (sessions, time used in the last session) |
 
 ---
 
@@ -2517,7 +2518,7 @@ flowchart TD
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
 - [1655. Distribute Repeating Integers](10-quy-hoach-dong.md#p1655) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
 - [1799. Maximize Score After N Operations](10-quy-hoach-dong.md#p1799) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Math)
-- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table, Math)
 
 ---
 
@@ -3050,9 +3051,9 @@ flowchart LR
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table, String)
 - [1655. Distribute Repeating Integers](10-quy-hoach-dong.md#p1655) (Array, Backtracking, Bit Manipulation, Bitmask, Counting, Dynamic Programming, Hash Table)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
+- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Bit Manipulation, Bitmask, Counting, Dynamic Programming, Hash Table)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming, Hash Table, String)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
-- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -3691,3 +3692,84 @@ flowchart TD
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
 - [79. Word Search](#p0079) (Backtracking, String)
 - [93. Restore IP Addresses](#p0093) (Backtracking, String)
+
+---
+
+## <a id="p1986"></a>1986. Minimum Number of Work Sessions to Finish the Tasks
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-work-sessions-to-finish-the-tasks/) · [Lời giải 4 ngôn ngữ](../../medium/1986-minimum-number-of-work-sessions-to-finish-the-tasks/)
+
+### Bài toán hỏi gì
+
+Có tối đa 14 công việc, mỗi việc cần một số giờ nhất định và phải làm trọn trong **một** phiên làm việc; mỗi phiên dài tối đa `sessionTime` giờ. Tìm số phiên ít nhất để làm xong mọi việc.
+
+### Cách nghĩ
+
+- **Nhận dạng:** đây là bài **xếp thùng** (bin packing), bài toán NP-khó. Không có thuật toán tham lam đúng (ví dụ "việc lớn trước, nhét vào phiên đầu tiên còn chỗ" có thể sai).
+- **Tín hiệu kích thước:** n ≤ 14 gợi ý duyệt **tập con** bằng bitmask: 2^14 = 16384 tập.
+- **Cách thứ nhất (DP tập con thuần):** `dp[mask]` = số phiên ít nhất cho tập việc `mask`, chuyển bằng cách tách ra một tập con vừa một phiên. Phải duyệt mọi tập con của mọi mask: O(3^n), khoảng 4,8 triệu, chạy được nhưng nặng.
+- **Cách thứ hai, gọn hơn:** tưởng tượng làm các việc **lần lượt** và xếp tham lam: việc mới vừa phiên hiện tại thì cho vào, không thì mở phiên mới. Mọi cách xếp đều tạo ra được bằng **một thứ tự** nào đó, nên chỉ cần tối ưu trên mọi thứ tự. Với mỗi tập `mask` đã làm, ghi lại cặp **(số phiên, giờ đã dùng ở phiên cuối)**, chọn cặp nhỏ nhất theo thứ tự từ điển.
+- **Vì sao so sánh từ điển là đủ:** ít phiên hơn thì không bao giờ tệ hơn (cùng lắm mở thêm một phiên), và cùng số phiên thì phiên cuối càng trống càng có lợi.
+
+### Kiến thức cần có trước
+
+- Biểu diễn tập con bằng bitmask: kiểm tra `(mask >> i) & 1`, thêm phần tử `mask | (1 << i)`.
+- DP trên tập con: duyệt mask tăng dần thì mọi tập con nhỏ hơn đã được tính.
+- Bài xếp nhóm cùng loại: [698. Partition to K Equal Sum Subsets](#p0698).
+
+### Ý tưởng và sơ đồ
+
+Chuyển trạng thái khi thêm việc `i` vào tập `mask` có trạng thái `(c, u)`:
+
+```mermaid
+flowchart TD
+    S["Trạng thái của mask: (c, u)<br/>c phiên, phiên cuối đã dùng u giờ"] --> Q{"u + t[i] ≤ sessionTime?"}
+    Q -- "Có: vừa phiên hiện tại" --> A["(c, u + t[i])"]
+    Q -- "Không: mở phiên mới" --> B["(c + 1, t[i])"]
+    A --> M["So với best[mask | 1 << i]<br/>giữ cặp nhỏ hơn theo từ điển"]
+    B --> M
+```
+
+Ví dụ `tasks = [1, 2, 3]`, `sessionTime = 3`. Một chuỗi chuyển trạng thái tốt nhất:
+
+```mermaid
+flowchart LR
+    E["{} : (1, 0)"] -- "thêm 1" --> A["{1} : (1, 1)"]
+    A -- "thêm 2" --> B["{1, 2} : (1, 3)"]
+    B -- "thêm 3: 3 + 3 > 3" --> C["{1, 2, 3} : (2, 3)"]
+    C --> R(["Đáp án: 2 phiên"])
+```
+
+### Các bước giải
+
+1. `best[0] = (1, 0)` (một phiên rỗng đang mở); các mask khác là vô cực.
+2. Duyệt `mask` tăng dần; với mỗi việc `i` chưa có trong `mask`, tính cặp mới như sơ đồ và cập nhật `best[mask | 1 << i]` nếu nhỏ hơn.
+3. Trả về số phiên của `best[(1 << n) − 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^n · n), khoảng 230 nghìn bước với n = 14.
+- **Bộ nhớ:** O(2^n) cho hai mảng (số phiên, giờ đã dùng).
+
+### Sau bài này bạn nên biết
+
+- n ≤ 15 đến 20 là tín hiệu mạnh cho **DP bitmask**.
+- Mẹo "xếp lần lượt + trạng thái là cặp (số thùng, phần đã đầy của thùng cuối)" biến bài chia nhóm từ O(3^n) về O(2^n · n).
+- Lập luận "trạng thái trội": chỉ cần giữ cặp tốt nhất vì mọi tương lai từ cặp tốt hơn đều không tệ hơn.
+- Bẫy: tham lam theo một thứ tự cố định (kể cả sắp giảm dần) không đảm bảo tối ưu.
+
+### Bài nâng cao gợi ý
+
+- [698. Partition to K Equal Sum Subsets](#p0698): cùng mẹo trạng thái "phần đã đầy của nhóm hiện tại".
+- [473. Matchsticks to Square](#p0473): chia que diêm thành 4 cạnh bằng nhau, cùng kỹ thuật.
+- [1723. Find Minimum Time to Finish All Jobs](#p1723): chia việc cho k người để thời gian lớn nhất nhỏ nhất, DP tập con hoặc quay lui có cắt tỉa.
+- [2305. Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/): phiên bản nhỏ hơn của bài trên, luyện quay lui.
+
+### Bài liên quan (cùng tag)
+
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)

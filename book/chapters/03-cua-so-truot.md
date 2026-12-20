@@ -80,6 +80,7 @@ flowchart TD
 | 1839 | [Longest Substring Of All Vowels in Order](#p1839) | Trung bình | One pass over non-decreasing runs, counting vowel kinds |
 | 1876 | [Substrings of Size Three with Distinct Characters](#p1876) | Dễ | Fixed-size sliding window |
 | 1888 | [Minimum Number of Flips to Make the Binary String Alternating](#p1888) | Trung bình | Sliding window of length n over s + s |
+| 1984 | [Minimum Difference Between Highest and Lowest of K Scores](#p1984) | Dễ | Sort, then slide a window of k consecutive values |
 
 ---
 
@@ -1366,10 +1367,10 @@ Nếu duyệt trái sang phải, `dp[j-1]` đã bị ghi giá trị của hàng 
 
 - [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044) (Binary Search, Hash Function, Rolling Hash, Sliding Window)
 - [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](10-quy-hoach-dong.md#p1477) (Array, Binary Search, Dynamic Programming, Sliding Window)
+- [1923. Longest Common Subpath](05-toan-va-bit.md#p1923) (Array, Binary Search, Hash Function, Rolling Hash)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Sliding Window)
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Dynamic Programming)
-- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming)
 
 ---
 
@@ -3792,3 +3793,77 @@ flowchart TD
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [30. Substring with Concatenation of All Words](#p0030) (Sliding Window, String)
+
+---
+
+## <a id="p1984"></a>1984. Minimum Difference Between Highest and Lowest of K Scores
+
+**Độ khó:** Dễ · **Tag:** Array, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-difference-between-highest-and-lowest-of-k-scores/) · [Lời giải 4 ngôn ngữ](../../easy/1984-minimum-difference-between-highest-and-lowest-of-k-scores/)
+
+### Bài toán hỏi gì
+
+Cho điểm của các học sinh, chọn ra đúng `k` điểm sao cho chênh lệch giữa điểm cao nhất và thấp nhất trong nhóm được chọn là nhỏ nhất. Trả về chênh lệch đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi nhóm `k` phần tử, C(n, k) cách, quá nhiều.
+- **Quan sát then chốt:** sau khi **sắp xếp**, nhóm tối ưu luôn có thể chọn là `k` phần tử **liền kề**. Lý do: nếu nhóm bỏ qua một giá trị nằm giữa min và max của nó, ta đổi phần tử ở biên lấy giá trị đó thì khoảng cách không tăng.
+- Vậy bài toán trở thành: trượt một **cửa sổ** độ dài `k` trên mảng đã sắp xếp, lấy `a[i + k − 1] − a[i]` nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng số (nhớ truyền hàm so sánh số trong JS/TS, nếu không sẽ sắp theo chuỗi).
+- Cửa sổ trượt kích thước cố định.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [9, 4, 1, 7]`, `k = 2`. Sau khi sắp xếp: `[1, 4, 7, 9]`.
+
+```mermaid
+flowchart LR
+    W0["Cửa sổ [1, 4]<br/>4 − 1 = 3"] --> W1["Cửa sổ [4, 7]<br/>7 − 4 = 3"]
+    W1 --> W2["Cửa sổ [7, 9]<br/>9 − 7 = 2"]
+    W2 --> R(["Nhỏ nhất: 2"])
+```
+
+Vì sao không cần xét nhóm không liền kề:
+
+```mermaid
+flowchart TD
+    G["Nhóm có min = a[i], max = a[j]<br/>nhưng bỏ sót a[t] với i < t < j"] --> S["Thay a[j] bằng a[t]"]
+    S --> N["Max mới ≤ a[j]<br/>chênh lệch không tăng"]
+    N --> L(["Lặp lại tới khi nhóm liền kề"])
+```
+
+### Các bước giải
+
+1. Sắp xếp một bản sao của mảng tăng dần.
+2. Với `i` từ `0` tới `n − k`, tính `a[i + k − 1] − a[i]`.
+3. Trả về giá trị nhỏ nhất (bằng 0 khi `k = 1`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp; vòng trượt chỉ O(n).
+- **Bộ nhớ:** O(n) nếu sắp xếp bản sao, O(1) thêm nếu sắp xếp tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Bài "chọn k phần tử để khoảng (max − min) nhỏ nhất" gần như luôn bắt đầu bằng **sắp xếp** rồi xét các đoạn liền kề.
+- Lập luận "đổi chỗ" (exchange argument) là cách chứng minh nhanh rằng chỉ cần xét cấu trúc đặc biệt.
+- Bẫy trong JS/TS: `arr.sort()` không có hàm so sánh sẽ sắp theo thứ tự chuỗi (`10` đứng trước `9`).
+
+### Bài nâng cao gợi ý
+
+- [1200. Minimum Absolute Difference](17-sap-xep-heap-chia-de-tri.md#p1200): trường hợp `k = 2`, liệt kê mọi cặp liền kề có hiệu nhỏ nhất.
+- [1509. Minimum Difference Between Largest and Smallest Value in Three Moves](11-tham-lam.md#p1509): sau khi sắp xếp, chỉ xét vài cửa sổ ở hai đầu.
+- [1838. Frequency of the Most Frequent Element](#p1838): sắp xếp rồi trượt cửa sổ có độ dài thay đổi.
+- [561. Array Partition](05-toan-va-bit.md#p0561): cũng dựa trên sắp xếp và ghép các phần tử liền kề.
+
+### Bài liên quan (cùng tag)
+
+- [220. Contains Duplicate III](#p0220) (Array, Sliding Window, Sorting)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Sliding Window, Sorting)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Sliding Window, Sorting)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Sliding Window, Sorting)
+- [1040. Moving Stones Until Consecutive II](#p1040) (Array, Sliding Window, Sorting)
+- [1610. Maximum Number of Visible Points](05-toan-va-bit.md#p1610) (Array, Sliding Window, Sorting)
