@@ -1,0 +1,8 @@
+{
+  "id": 1889,
+  "title": "Minimum Space Wasted From Packaging",
+  "slug": "minimum-space-wasted-from-packaging",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Sorting", "Prefix Sum"],
+  "technique": "Sort and binary-search package ranges per box size"
+}

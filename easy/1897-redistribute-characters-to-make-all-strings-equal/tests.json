@@ -1,0 +1,12 @@
+{
+  "function": "makeEqual",
+  "cases": [
+    {"input": [["abc", "aabc", "bc"]], "output": true},
+    {"input": [["ab", "a"]], "output": false},
+    {"input": [["xyz"]], "output": true},
+    {"input": [["a", "b"]], "output": false},
+    {"input": [["aa", "a", "aaa"]], "output": true},
+    {"input": [["ab", "ba", "c"]], "output": false},
+    {"input": [["zz", "z", "z", "zzzz"]], "output": true}
+  ]
+}
