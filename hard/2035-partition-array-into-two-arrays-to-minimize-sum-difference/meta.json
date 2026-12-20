@@ -1,0 +1,8 @@
+{
+  "id": 2035,
+  "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+  "slug": "partition-array-into-two-arrays-to-minimize-sum-difference",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Dynamic Programming", "Bit Manipulation", "Meet in the Middle", "Sorting", "Ordered Set", "Bitmask"],
+  "technique": "Meet in the middle grouped by subset size, binary search"
+}

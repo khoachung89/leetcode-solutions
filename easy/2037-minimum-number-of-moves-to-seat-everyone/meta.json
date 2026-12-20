@@ -1,0 +1,8 @@
+{
+  "id": 2037,
+  "title": "Minimum Number of Moves to Seat Everyone",
+  "slug": "minimum-number-of-moves-to-seat-everyone",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting", "Counting Sort"],
+  "technique": "Sort both and pair in order"
+}

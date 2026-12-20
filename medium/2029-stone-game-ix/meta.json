@@ -1,0 +1,8 @@
+{
+  "id": 2029,
+  "title": "Stone Game IX",
+  "slug": "stone-game-ix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy", "Minimax", "Counting", "Game Theory", "Nim Game", "Zero-Sum Game"],
+  "technique": "Count residues mod 3 and case analysis"
+}
