@@ -1,0 +1,8 @@
+{
+  "id": 1403,
+  "title": "Minimum Subsequence in Non-Increasing Order",
+  "slug": "minimum-subsequence-in-non-increasing-order",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort descending, take largest until sum exceeds the rest"
+}

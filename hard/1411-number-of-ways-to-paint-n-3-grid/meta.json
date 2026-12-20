@@ -1,0 +1,8 @@
+{
+  "id": 1411,
+  "title": "Number of Ways to Paint N × 3 Grid",
+  "slug": "number-of-ways-to-paint-n-3-grid",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Graph Coloring"],
+  "technique": "Row-pattern DP with two classes (ABA and ABC)"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "stringMatching",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["mass", "as", "hero", "superhero"]], "output": ["as", "hero"]},
+    {"input": [["leetcode", "et", "code"]], "output": ["et", "code"]},
+    {"input": [["blue", "green", "bu"]], "output": []},
+    {"input": [["a"]], "output": []},
+    {"input": [["a", "ab", "abc"]], "output": ["a", "ab"]},
+    {"input": [["xyz", "zyx", "yx"]], "output": ["yx"]}
+  ]
+}

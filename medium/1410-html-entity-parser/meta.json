@@ -1,0 +1,8 @@
+{
+  "id": 1410,
+  "title": "HTML Entity Parser",
+  "slug": "html-entity-parser",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String"],
+  "technique": "Single left-to-right scan matching entities at each '&'"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1409,
+  "title": "Queries on a Permutation With Key",
+  "slug": "queries-on-a-permutation-with-key",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Indexed Tree", "Simulation", "Sqrt Decomposition"],
+  "technique": "Fenwick tree over slots with free space reserved at the front"
+}

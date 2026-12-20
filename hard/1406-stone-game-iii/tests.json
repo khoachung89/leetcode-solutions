@@ -1,0 +1,13 @@
+{
+  "function": "stoneGameIII",
+  "cases": [
+    {"input": [[1, 2, 3, 7]], "output": "Bob"},
+    {"input": [[1, 2, 3, -9]], "output": "Alice"},
+    {"input": [[1, 2, 3, 6]], "output": "Tie"},
+    {"input": [[5]], "output": "Alice"},
+    {"input": [[-5]], "output": "Bob"},
+    {"input": [[0]], "output": "Tie"},
+    {"input": [[-1, -2, -3]], "output": "Tie"},
+    {"input": [[-2, 10, -3, 4, 1, -7, 8]], "output": "Alice"}
+  ]
+}

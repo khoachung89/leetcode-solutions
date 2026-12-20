@@ -1,0 +1,11 @@
+{
+  "function": "numOfWays",
+  "cases": [
+    {"input": [1], "output": 12},
+    {"input": [5000], "output": 30228214},
+    {"input": [2], "output": 54},
+    {"input": [3], "output": 246},
+    {"input": [7], "output": 106494},
+    {"input": [100], "output": 905790447}
+  ]
+}

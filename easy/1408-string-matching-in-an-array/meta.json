@@ -1,0 +1,8 @@
+{
+  "id": 1408,
+  "title": "String Matching in an Array",
+  "slug": "string-matching-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "String", "String Matching"],
+  "technique": "Check every word against every longer word"
+}

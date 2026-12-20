@@ -1,0 +1,8 @@
+{
+  "id": 1406,
+  "title": "Stone Game III",
+  "slug": "stone-game-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Minimax", "Game Theory", "Zero-Sum Game"],
+  "technique": "Suffix DP on score difference (minimax)"
+}
