@@ -21,7 +21,7 @@ Any other choice can be improved by swapping in one of these extremes. Sorting w
 2. For each `x`, shift it into the right place among the maxima and among the minima (an element can update both lists).
 3. Return `max(max1 * max2 * max3, max1 * min1 * min2)`.
 
-With values bounded by 1000 in absolute value, the product fits in a 32-bit integer.
+Under the problem's value limits the product fits in a 32-bit integer; larger inputs would need 64-bit arithmetic.
 
 ## Complexity
 
