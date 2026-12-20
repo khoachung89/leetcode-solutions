@@ -1,0 +1,8 @@
+{
+  "id": 1611,
+  "title": "Minimum One Bit Operations to Make Integers Zero",
+  "slug": "minimum-one-bit-operations-to-make-integers-zero",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Bit Manipulation", "Recursion", "Memoization"],
+  "technique": "Inverse Gray code (prefix XOR of right shifts)"
+}

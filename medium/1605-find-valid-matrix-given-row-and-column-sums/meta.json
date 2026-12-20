@@ -1,0 +1,8 @@
+{
+  "id": 1605,
+  "title": "Find Valid Matrix Given Row and Column Sums",
+  "slug": "find-valid-matrix-given-row-and-column-sums",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Matrix", "Flow Network"],
+  "technique": "Greedy min(row, column) fill, northwest-corner walk"
+}

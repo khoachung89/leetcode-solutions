@@ -1,0 +1,8 @@
+{
+  "id": 1606,
+  "title": "Find Servers That Handled Most Number of Requests",
+  "slug": "find-servers-that-handled-most-number-of-requests",
+  "difficulty": "Hard",
+  "tags": ["Array", "Heap (Priority Queue)", "Simulation", "Ordered Set"],
+  "technique": "Simulation with two heaps (busy by end time, free by rotated index)"
+}

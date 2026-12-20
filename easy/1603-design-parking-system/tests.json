@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["ParkingSystem", "addCar", "addCar", "addCar", "addCar"],
+     "args": [[1, 1, 0], [1], [2], [3], [1]],
+     "output": [null, true, true, false, false]},
+    {"ops": ["ParkingSystem", "addCar", "addCar", "addCar"],
+     "args": [[0, 0, 0], [1], [2], [3]],
+     "output": [null, false, false, false]},
+    {"ops": ["ParkingSystem", "addCar", "addCar", "addCar", "addCar", "addCar"],
+     "args": [[0, 0, 3], [3], [3], [3], [3], [1]],
+     "output": [null, true, true, true, false, false]},
+    {"ops": ["ParkingSystem", "addCar", "addCar", "addCar", "addCar", "addCar", "addCar"],
+     "args": [[2, 1, 1], [2], [2], [1], [3], [1], [1]],
+     "output": [null, true, false, true, true, true, false]},
+    {"ops": ["ParkingSystem", "addCar", "addCar"],
+     "args": [[1000, 1000, 1000], [3], [3]],
+     "output": [null, true, true]}
+  ]
+}

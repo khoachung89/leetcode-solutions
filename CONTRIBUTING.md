@@ -293,6 +293,7 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["groupedTopoOrder", n, m, group, beforeItems]` | an order of the items `0..n-1` in which the items of each group (`group[i]` in `0..m-1`; `-1` means no group) stand next to each other and every `j` in `beforeItems[i]` comes before `i`; `[]` exactly when no such order exists, which the validator decides itself (the item graph and the graph between groups, each ungrouped item its own group, must both be acyclic) (1203) |
 | `["grayCycle", n, start]` | a permutation of `0..2^n - 1` that starts with `start`, in which every two neighbours, the last and the first included, differ in exactly one bit (1238) |
 | `["twoRowMatrix", upper, lower, colsum]` | a `2 x len(colsum)` matrix of 0s and 1s whose rows sum to `upper` and `lower` and whose column `j` sums to `colsum[j]`; `[]` exactly when none exists (the sums disagree, or more columns hold 2 than `upper` or `lower` allows) (1253) |
+| `["matrixWithSums", rowSum, colSum]` | a `len(rowSum) x len(colSum)` matrix of non-negative integers whose row `i` sums to `rowSum[i]` and whose column `j` sums to `colSum[j]` (1605) |
 | `["sizedGroups", groupSizes]` | a list of groups (lists of people `0..n-1`) holding every person exactly once, each group exactly as large as `groupSizes[p]` for every member `p` (1282) |
 | `["zeroSumDistinct", n]` | a list of `n` distinct integers that sum to `0` (1304) |
 | `["noZeroPair", n]` | a pair `[a, b]` of positive integers, neither with a digit `0` in decimal, with `a + b = n` (1317) |

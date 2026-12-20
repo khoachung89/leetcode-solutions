@@ -225,6 +225,8 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["twoRowMatrix", upper, lower, colsum]  a 2 x len(colsum) 0/1 matrix with row sums upper and lower
                                    and column sums colsum; [] exactly when none exists (sums disagree, or
                                    more 2-columns than upper or lower) (1253)
+      ["matrixWithSums", rowSum, colSum]  a len(rowSum) x len(colSum) matrix of non-negative integers
+                                   whose row i sums to rowSum[i] and column j to colSum[j] (1605)
       ["sizedGroups", groupSizes]  a list of groups holding every person 0..n-1 exactly once, each group
                                    as large as groupSizes[p] of each of its members p (1282)
       ["zeroSumDistinct", n]       a list of n distinct integers summing to 0 (1304)
@@ -1565,6 +1567,27 @@ def _v_two_row_matrix(got, params, sigmas):
     return None
 
 
+def _v_matrix_with_sums(got, params, sigmas):
+    """[rowSum, colSum]: a len(rowSum) x len(colSum) matrix of non-negative integers whose row i sums to
+    rowSum[i] and column j to colSum[j] (1605)."""
+    row_sum, col_sum = params
+    rows, cols = len(row_sum), len(col_sum)
+    if not (isinstance(got, list) and len(got) == rows and all(isinstance(r, list) and len(r) == cols for r in got)):
+        return f"got {_short(got)}, want {rows} rows of {cols} values"
+    for r, row in enumerate(got):
+        for j, v in enumerate(row):
+            if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+                return f"got {_short(got)}: row {r}, column {j} holds {v!r}, want a non-negative integer"
+    for r, want in enumerate(row_sum):
+        if sum(got[r]) != want:
+            return f"got {_short(got)}: row {r} sums to {sum(got[r])}, want rowSum[{r}] = {want}"
+    for j, want in enumerate(col_sum):
+        have = sum(got[r][j] for r in range(rows))
+        if have != want:
+            return f"got {_short(got)}: column {j} sums to {have}, want colSum[{j}] = {want}"
+    return None
+
+
 def _v_sized_groups(got, params, sigmas):
     """[groupSizes]: a list of groups (lists of people 0..n-1) holding every person exactly once, in
     which every group's size equals groupSizes[p] for each person p in it (1282)."""
@@ -1814,6 +1837,7 @@ VALIDATORS = {  # name -> (function, number of params)
     "groupedTopoOrder": (_v_grouped_topo_order, 4),
     "grayCycle": (_v_gray_cycle, 2),
     "twoRowMatrix": (_v_two_row_matrix, 3),
+    "matrixWithSums": (_v_matrix_with_sums, 2),
     "sizedGroups": (_v_sized_groups, 1),
     "zeroSumDistinct": (_v_zero_sum_distinct, 1),
     "noZeroPair": (_v_no_zero_pair, 1),

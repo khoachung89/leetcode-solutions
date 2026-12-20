@@ -1,0 +1,8 @@
+{
+  "id": 1603,
+  "title": "Design Parking System",
+  "slug": "design-parking-system",
+  "difficulty": "Easy",
+  "tags": ["Design", "Simulation", "Counting"],
+  "technique": "One free-slot counter per car type"
+}

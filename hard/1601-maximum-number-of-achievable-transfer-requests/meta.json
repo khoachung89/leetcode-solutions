@@ -1,0 +1,8 @@
+{
+  "id": 1601,
+  "title": "Maximum Number of Achievable Transfer Requests",
+  "slug": "maximum-number-of-achievable-transfer-requests",
+  "difficulty": "Hard",
+  "tags": ["Array", "Backtracking", "Bit Manipulation", "Enumeration"],
+  "technique": "Backtracking over request subsets with net-balance check and pruning"
+}
