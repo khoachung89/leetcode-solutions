@@ -1,0 +1,8 @@
+{
+  "id": 2261,
+  "title": "K Divisible Elements Subarrays",
+  "slug": "k-divisible-elements-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Trie", "Rolling Hash", "Hash Function", "Enumeration"],
+  "technique": "Trie of subarrays: count new nodes while extending each start"
+}

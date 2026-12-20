@@ -1,0 +1,8 @@
+{
+  "id": 2264,
+  "title": "Largest 3-Same-Digit Number in String",
+  "slug": "largest-3-same-digit-number-in-string",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Scan every window of three characters"
+}

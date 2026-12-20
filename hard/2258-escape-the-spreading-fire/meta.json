@@ -1,0 +1,8 @@
+{
+  "id": 2258,
+  "title": "Escape the Spreading Fire",
+  "slug": "escape-the-spreading-fire",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Breadth-First Search", "Matrix"],
+  "technique": "Two BFS passes (fire, person) and the slack at the safehouse"
+}

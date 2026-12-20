@@ -1,0 +1,8 @@
+{
+  "id": 2256,
+  "title": "Minimum Average Difference",
+  "slug": "minimum-average-difference",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Running prefix sum against the total"
+}

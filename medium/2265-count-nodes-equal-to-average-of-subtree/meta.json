@@ -1,0 +1,8 @@
+{
+  "id": 2265,
+  "title": "Count Nodes Equal to Average of Subtree",
+  "slug": "count-nodes-equal-to-average-of-subtree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Post-order DFS returning (sum, size)"
+}

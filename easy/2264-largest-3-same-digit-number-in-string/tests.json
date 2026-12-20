@@ -1,0 +1,13 @@
+{
+  "function": "largestGoodInteger",
+  "cases": [
+    {"input": ["6777133339"], "output": "777"},
+    {"input": ["2300019"], "output": "000"},
+    {"input": ["42352338"], "output": ""},
+    {"input": ["999"], "output": "999"},
+    {"input": ["000111"], "output": "111"},
+    {"input": ["1122"], "output": ""},
+    {"input": ["5555"], "output": "555"},
+    {"input": ["888222999111"], "output": "999"}
+  ]
+}

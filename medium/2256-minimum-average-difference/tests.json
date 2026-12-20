@@ -1,0 +1,13 @@
+{
+  "function": "minimumAverageDifference",
+  "cases": [
+    {"input": [[2, 5, 3, 9, 5, 3]], "output": 3},
+    {"input": [[0]], "output": 0},
+    {"input": [[4, 2, 0]], "output": 2},
+    {"input": [[1, 1, 1, 1]], "output": 0},
+    {"input": [[0, 0, 0, 0, 0]], "output": 0},
+    {"input": [[100000, 100000, 100000, 1]], "output": 0},
+    {"input": [[1, 2]], "output": 0},
+    {"input": [[10, 0, 0, 0, 10]], "output": 1}
+  ]
+}

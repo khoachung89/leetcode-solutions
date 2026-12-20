@@ -1,0 +1,8 @@
+{
+  "id": 2259,
+  "title": "Remove Digit From Number to Maximize Result",
+  "slug": "remove-digit-from-number-to-maximize-result",
+  "difficulty": "Easy",
+  "tags": ["String", "Greedy", "Enumeration"],
+  "technique": "Greedy: first occurrence followed by a larger digit, else the last one"
+}
