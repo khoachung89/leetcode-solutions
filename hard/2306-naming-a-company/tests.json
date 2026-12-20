@@ -1,0 +1,12 @@
+{
+  "function": "distinctNames",
+  "cases": [
+    {"input": [["coffee", "donuts", "time", "toffee"]], "output": 6},
+    {"input": [["lack", "back"]], "output": 0},
+    {"input": [["a", "b"]], "output": 0},
+    {"input": [["ab", "cd"]], "output": 2},
+    {"input": [["aa", "ab", "ba", "bc"]], "output": 2},
+    {"input": [["apple", "apricot", "avocado"]], "output": 0},
+    {"input": [["xa", "ya", "zb", "xc"]], "output": 6}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2302,
+  "title": "Count Subarrays With Score Less Than K",
+  "slug": "count-subarrays-with-score-less-than-k",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Sliding Window", "Prefix Sum"],
+  "technique": "Variable-size sliding window counting subarrays per right end"
+}

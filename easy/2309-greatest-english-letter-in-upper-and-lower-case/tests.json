@@ -1,0 +1,12 @@
+{
+  "function": "greatestLetter",
+  "cases": [
+    {"input": ["lEeTcOdE"], "output": "E"},
+    {"input": ["arRAzFif"], "output": "R"},
+    {"input": ["AbCdEfGhIjK"], "output": ""},
+    {"input": ["a"], "output": ""},
+    {"input": ["zZ"], "output": "Z"},
+    {"input": ["aAbBzy"], "output": "B"},
+    {"input": ["QWERTYqwerty"], "output": "Y"}
+  ]
+}

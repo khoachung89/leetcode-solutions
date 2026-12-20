@@ -1,0 +1,8 @@
+{
+  "id": 2306,
+  "title": "Naming a Company",
+  "slug": "naming-a-company",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Bit Manipulation", "Enumeration"],
+  "technique": "Group suffixes by first letter and count pairs of letter groups"
+}

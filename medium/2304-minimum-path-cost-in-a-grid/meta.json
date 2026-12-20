@@ -1,0 +1,8 @@
+{
+  "id": 2304,
+  "title": "Minimum Path Cost in a Grid",
+  "slug": "minimum-path-cost-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Row-by-row DP over the previous row's columns"
+}
