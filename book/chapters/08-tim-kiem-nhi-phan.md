@@ -70,6 +70,8 @@ flowchart TD
 | 1011 | [Capacity To Ship Packages Within D Days](#p1011) | Trung bình | Binary search on the answer (capacity) with a greedy check |
 | 1095 | [Find in Mountain Array](#p1095) | Khó | Three binary searches |
 | 1170 | [Compare Strings by Frequency of the Smallest Character](#p1170) | Trung bình | Bucket counts of f(word) with suffix sums |
+| 1283 | [Find the Smallest Divisor Given a Threshold](#p1283) | Trung bình | Binary search on the answer |
+| 1300 | [Sum of Mutated Array Closest to Target](#p1300) | Trung bình | Sort, then solve for the cap on the right segment |
 
 ---
 
@@ -578,8 +580,8 @@ flowchart LR
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix)
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Matrix)
 - [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Matrix)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Binary Search, Matrix)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
-- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 
 ---
 
@@ -1170,10 +1172,10 @@ Mỗi ngôn ngữ nhận `isBadVersion` theo cách của LeetCode: biến toàn 
 
 - [374. Guess Number Higher or Lower](#p0374) (Binary Search, Interactive)
 - [1095. Find in Mountain Array](#p1095) (Binary Search, Interactive)
+- [1237. Find Positive Integer Solution for a Given Equation](02-hai-con-tro.md#p1237) (Binary Search, Interactive)
 - [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Binary Search)
-- [35. Search Insert Position](#p0035) (Binary Search)
 
 ---
 
@@ -1251,10 +1253,10 @@ Mỗi ngôn ngữ nhận `guess` theo cách của LeetCode: biến toàn cục t
 
 - [278. First Bad Version](#p0278) (Binary Search, Interactive)
 - [1095. Find in Mountain Array](#p1095) (Binary Search, Interactive)
+- [1237. Find Positive Integer Solution for a Given Equation](02-hai-con-tro.md#p1237) (Binary Search, Interactive)
 - [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Binary Search)
-- [35. Search Insert Position](#p0035) (Binary Search)
 
 ---
 
@@ -1335,9 +1337,9 @@ flowchart LR
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [1268. Search Suggestions System](16-cay-tien-to-trie.md#p1268) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1489,7 +1491,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [35. Search Insert Position](#p0035): lower bound ở dạng đơn giản nhất.
-- [1235. Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/): dùng đúng truy vấn "công việc tiếp theo bắt đầu sau khi việc này kết thúc" bên trong quy hoạch động.
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): dùng đúng truy vấn "công việc tiếp theo bắt đầu sau khi việc này kết thúc" bên trong quy hoạch động.
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352): quản lý khoảng động, cần cấu trúc có thứ tự để tìm khoảng lân cận.
 
 ### Bài liên quan (cùng tag)
@@ -2227,19 +2229,19 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1201. Ugly Number III](https://leetcode.com/problems/ugly-number-iii/): cùng ý tưởng với ba số, bao hàm và loại trừ cho ba tập.
+- [1201. Ugly Number III](05-toan-va-bit.md#p1201): cùng ý tưởng với ba số, bao hàm và loại trừ cho ba tập.
 - [668. Kth Smallest Number in Multiplication Table](#p0668): tìm nhị phân trên giá trị, đếm số phần tử `<= x` trong bảng.
 - [264. Ugly Number II](10-quy-hoach-dong.md#p0264): sinh dãy theo thứ tự bằng nhiều con trỏ, một cách tiếp cận khác khi n nhỏ.
 - [875. Koko Eating Bananas](#p0875): bài nhập môn của tìm kiếm nhị phân trên đáp án.
 
 ### Bài liên quan (cùng tag)
 
+- [1201. Ugly Number III](05-toan-va-bit.md#p1201) (Binary Search, Inclusion-Exclusion Principle, Least Common Multiple, Math)
 - [69. Sqrt(x)](#p0069) (Binary Search, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
 - [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
 - [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
 - [441. Arranging Coins](#p0441) (Binary Search, Math)
-- [483. Smallest Good Base](#p0483) (Binary Search, Math)
 
 ---
 
@@ -2659,3 +2661,174 @@ flowchart TD
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting)
 - [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
+
+---
+
+## <a id="p1283"></a>1283. Find the Smallest Divisor Given a Threshold
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/) · [Lời giải 4 ngôn ngữ](../../medium/1283-find-the-smallest-divisor-given-a-threshold/)
+
+### Bài toán hỏi gì
+
+Chọn một số chia nguyên dương; chia từng phần tử của mảng cho nó, làm tròn lên, rồi cộng các kết quả lại. Tìm số chia nhỏ nhất sao cho tổng này không vượt quá ngưỡng cho trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử số chia `d = 1, 2, 3, ...` cho tới khi tổng đủ nhỏ. Mỗi lần thử tốn O(n), và `d` có thể phải đi tới giá trị lớn nhất của mảng (cỡ 10⁶), nên tổng cộng có thể tới 10¹¹ phép tính. Quá chậm.
+- **Câu hỏi mở khóa:** khi số chia tăng thì tổng thay đổi thế nào? Mỗi số hạng `ceil(x / d)` chỉ có thể giảm hoặc giữ nguyên, nên tổng cũng **không tăng**. Vậy câu hỏi "tổng có ≤ ngưỡng không?" có dạng: sai, sai, ..., sai, đúng, đúng, ..., đúng. Ta cần tìm điểm chuyển đầu tiên.
+- Một hàm kiểm tra **đơn điệu** trên một miền số nguyên là tín hiệu kinh điển của **tìm kiếm nhị phân trên đáp án**: ta không tìm trong mảng, mà tìm trong khoảng các đáp án có thể.
+- **Khoảng tìm kiếm:** chặn dưới là 1. Chặn trên là `max(nums)`: khi đó mọi số hạng bằng 1, tổng bằng `n`, và đề bảo đảm ngưỡng không nhỏ hơn `n`, nên chặn trên luôn là một đáp án hợp lệ.
+- **Làm tròn lên bằng số nguyên:** `ceil(x / d) = (x + d - 1) // d`. Tránh dùng số thực để khỏi sai số.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân cơ bản: [35. Search Insert Position](#p0035), [69. Sqrt(x)](#p0069).
+- Mẫu "tìm vị trí đầu tiên thỏa điều kiện" với `lo < hi`, `hi = mid` / `lo = mid + 1`.
+- Phép chia làm tròn lên bằng số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 5, 9]`, ngưỡng 6, bảng giá trị của hàm kiểm tra:
+
+```mermaid
+flowchart LR
+    D1["d = 1<br/>tổng 17<br/>vượt"] --> D2["d = 2<br/>tổng 10<br/>vượt"] --> D3["d = 3<br/>tổng 7<br/>vượt"] --> D4["d = 4<br/>tổng 7<br/>vượt"] --> D5["d = 5<br/>tổng 5<br/>đạt"] --> D9["d = 9<br/>tổng 4<br/>đạt"]
+```
+
+Tìm kiếm nhị phân không duyệt hết bảng này mà chỉ thử vài điểm giữa:
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = 9"] --> M1["mid = 5: tổng 5 ≤ 6<br/>hi = 5"]
+    M1 --> M2["mid = 3: tổng 7 > 6<br/>lo = 4"]
+    M2 --> M3["mid = 4: tổng 7 > 6<br/>lo = 5"]
+    M3 --> R(["lo = hi = 5: trả về 5"])
+```
+
+Điểm mấu chốt: khi `mid` đạt, ta giữ `mid` trong khoảng (`hi = mid`) vì có thể chính nó là đáp án; khi `mid` không đạt, ta loại hẳn nó (`lo = mid + 1`). Vòng lặp dừng khi khoảng chỉ còn một giá trị.
+
+### Các bước giải
+
+1. Đặt `lo = 1`, `hi = max(nums)`.
+2. Trong khi `lo < hi`: lấy `mid = (lo + hi) // 2`, tính `S = Σ (x + mid - 1) // mid`.
+3. Nếu `S ≤ threshold` thì `hi = mid`, ngược lại `lo = mid + 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M) với M là giá trị lớn nhất: khoảng log M lần thử, mỗi lần một lượt qua mảng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Tìm kiếm nhị phân trên đáp án**: khi đề hỏi "giá trị nhỏ nhất/lớn nhất sao cho điều kiện X đúng" và X đơn điệu theo giá trị đó.
+- Việc chính là chứng minh tính đơn điệu và chọn khoảng `[lo, hi]` chắc chắn chứa đáp án.
+- Cẩn thận tràn số: với `d = 1` tổng có thể tới 5·10¹⁰, vượt số nguyên 32 bit, nên trong C# phải cộng bằng `long`.
+- `(x + d - 1) // d` là cách làm tròn lên an toàn cho số nguyên dương.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): gần như cùng bài, tìm tốc độ ăn nhỏ nhất với cùng phép làm tròn lên.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): hàm kiểm tra là mô phỏng tham lam thay vì một tổng.
+- [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/): tìm nhị phân trên số ngày, kiểm tra bằng đếm đoạn liên tiếp.
+- [410. Split Array Largest Sum](#p0410): bài khó hơn cùng khuôn mẫu, cực tiểu hóa giá trị lớn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p1300"></a>1300. Sum of Mutated Array Closest to Target
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-mutated-array-closest-to-target/) · [Lời giải 4 ngôn ngữ](../../medium/1300-sum-of-mutated-array-closest-to-target/)
+
+### Bài toán hỏi gì
+
+Chọn một số nguyên `v` làm "trần": mọi phần tử lớn hơn `v` bị hạ xuống bằng `v`. Tìm `v` sao cho tổng mảng sau khi hạ gần `target` nhất; nếu hòa thì lấy `v` nhỏ hơn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi `v` từ 0 đến `max(arr)`, mỗi lần tính lại tổng: O(n · max), có thể tới 10⁴ · 10⁵.
+- **Quan sát 1, tính đơn điệu:** khi `v` tăng, tổng sau khi hạ `S(v)` không bao giờ giảm. Vậy có thể **tìm kiếm nhị phân** `v` nhỏ nhất với `S(v) ≥ target`, rồi so `v` với `v - 1`. Mỗi lần tính `S(v)` mất O(n), tổng O(n log max).
+- **Quan sát 2, công thức trên từng đoạn:** sắp xếp mảng. Nếu trần nằm giữa `a[i-1]` và `a[i]`, thì `i` phần tử đầu giữ nguyên còn `n - i` phần tử sau đều bằng `v`:
+  `S(v) = prefix(i) + (n - i) · v`, một hàm **tuyến tính** theo `v`.
+  Vậy chỉ cần tìm **đúng đoạn** chứa trần, rồi giải phương trình `prefix(i) + (n - i) · v = target` và làm tròn.
+- Tìm đoạn: đi từ trái sang phải, giữ `remaining = target - prefix(i)`. Đoạn đúng là đoạn đầu tiên mà `a[i] · (n - i) ≥ remaining`, tức là dù hạ mọi phần tử còn lại xuống `a[i]` thì tổng vẫn đạt `target`.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tổng tiền tố.
+- Tìm kiếm nhị phân trên đáp án với hàm đơn điệu, như [875. Koko Eating Bananas](#p0875).
+- Làm tròn chia nguyên: so sánh khoảng cách tới `floor` và `floor + 1`.
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [4, 9, 3]`, `target = 10`, sắp xếp thành `[3, 4, 9]`:
+
+```mermaid
+flowchart LR
+    S["remaining = 10"] --> I0["i = 0, a = 3, cnt = 3<br/>3 · 3 = 9 < 10: chưa đủ<br/>remaining = 7"]
+    I0 --> I1["i = 1, a = 4, cnt = 2<br/>4 · 2 = 8 ≥ 7: đúng đoạn"]
+    I1 --> V["v lý tưởng = 7 / 2 = 3.5<br/>v = 3 cho 6, v = 4 cho 8"]
+    V --> R(["Hòa, lấy nhỏ hơn: 3"])
+```
+
+Kiểm tra: với `v = 3`, mảng thành `[3, 3, 3]`, tổng 9, lệch 1; với `v = 4`, mảng thành `[4, 4, 3]`, tổng 11, lệch 1. Hòa nên chọn 3.
+
+Quy trình tổng quát:
+
+```mermaid
+flowchart TD
+    A["Sắp xếp, remaining = target"] --> B["Xét i, cnt = n - i"]
+    B --> C{"a[i] · cnt ≥ remaining?"}
+    C -- "Không" --> D["remaining -= a[i]<br/>i = i + 1"]
+    D --> E{"Hết mảng?"}
+    E -- "Chưa" --> B
+    E -- "Rồi" --> M(["Trả về max(arr)"])
+    C -- "Có" --> F["v = remaining // cnt"]
+    F --> G{"v + 1 gần hơn hẳn?"}
+    G -- "Có" --> H(["Trả về v + 1"])
+    G -- "Không" --> K(["Trả về v"])
+```
+
+Vì sao làm tròn vẫn nằm trong đoạn đúng? Lần kiểm tra trước (tại `i - 1`) thất bại, nên `remaining > a[i-1] · (n - i)`, tức `v ≥ a[i-1]`. Phía trên, nếu `v + 1 > a[i]` thì `v = a[i]` và tổng đã bằng đúng `target`, không cần làm tròn lên.
+
+### Các bước giải
+
+1. Sắp xếp một bản sao; đặt `remaining = target`.
+2. Với `i` từ 0: `cnt = n - i`. Nếu `a[i] · cnt ≥ remaining`: tính `v = remaining // cnt`; nếu `(v + 1) · cnt - remaining < remaining - v · cnt` thì tăng `v`. Trả về `v`.
+3. Ngược lại `remaining -= a[i]` và sang `i` tiếp theo.
+4. Nếu duyệt hết, tổng nguyên bản vẫn nhỏ hơn `target`: trả về `max(arr)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, lượt duyệt O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Hàm đơn điệu theo đáp án là tín hiệu cho **tìm kiếm nhị phân trên đáp án**; nhưng nếu hàm là **tuyến tính từng đoạn**, sắp xếp rồi giải trực tiếp trên đúng đoạn còn gọn hơn.
+- Luật hòa "lấy nhỏ hơn" đòi hỏi so sánh **nghiêm ngặt** khi quyết định làm tròn lên.
+- Trường hợp biên: tổng ban đầu đã nhỏ hơn `target` thì trả về `max(arr)`, không phải một số lớn hơn (mọi trần lớn hơn cho cùng tổng, và đề muốn số nhỏ nhất).
+- Đáp án có thể là 0 khi `target` rất nhỏ so với số phần tử; đề không cấm.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): tìm kiếm nhị phân trên tốc độ, hàm kiểm tra đơn điệu.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): cùng khuôn "nhị phân trên đáp án" với hàm kiểm tra tham lam.
+- [410. Split Array Largest Sum](#p0410): bài khó hơn cùng khuôn, có thêm lời giải quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
+- [436. Find Right Interval](#p0436) (Array, Binary Search, Sorting)

@@ -74,6 +74,9 @@ flowchart TD
 | 1053 | [Previous Permutation With One Swap](#p1053) | Trung bình | Greedy: rightmost descent, swap with the leftmost copy of the largest smaller value |
 | 1054 | [Distant Barcodes](#p1054) | Trung bình | Fill even then odd slots by frequency |
 | 1144 | [Decrease Elements To Make Array Zigzag](#p1144) | Trung bình | Greedy: try both parities, lower each valley below its neighbours |
+| 1253 | [Reconstruct a 2-Row Binary Matrix](#p1253) | Trung bình | Greedy: place the forced 2-columns, then split the 1-columns |
+| 1288 | [Remove Covered Intervals](#p1288) | Trung bình | Sort by start, longest first, and track the furthest end |
+| 1296 | [Divide Array in Sets of K Consecutive Numbers](#p1296) | Trung bình | Greedy from the smallest value with a count map |
 
 ---
 
@@ -1074,16 +1077,16 @@ flowchart TD
 
 - [452. Minimum Number of Arrows to Burst Balloons](#p0452): cùng tham lam theo điểm cuối, khác ở quy ước chạm nhau.
 - [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646): chính là bài chọn hoạt động dưới tên khác.
-- [1235. Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/): thêm trọng số cho mỗi khoảng, tham lam không còn đúng, cần quy hoạch động kết hợp tìm kiếm nhị phân.
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): thêm trọng số cho mỗi khoảng, tham lam không còn đúng, cần quy hoạch động kết hợp tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
 - [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy, Sorting)
+- [1262. Greatest Sum Divisible by Three](10-quy-hoach-dong.md#p1262) (Array, Dynamic Programming, Greedy, Sorting)
 - [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
-- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 
 ---
 
@@ -1155,7 +1158,7 @@ flowchart LR
 - [435. Non-overlapping Intervals](#p0435): cùng phép sắp theo điểm cuối; số đoạn phải xóa = n trừ số đoạn giữ được.
 - [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646): chọn chuỗi cặp dài nhất, lại là tham lam theo điểm cuối.
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp đoạn chồng nhau, nhưng sắp theo điểm đầu; so sánh để hiểu khi nào sắp theo đầu, khi nào theo cuối.
-- [1288. Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/): một biến thể khác về quan hệ giữa các đoạn sau khi sắp xếp.
+- [1288. Remove Covered Intervals](#p1288): một biến thể khác về quan hệ giữa các đoạn sau khi sắp xếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -1748,7 +1751,7 @@ Với `[1, 2, 3, 4, 4, 5]`: sau dãy `1, 2, 3, 4`, bản `4` thứ hai không n�
 ### Bài nâng cao gợi ý
 
 - [846. Hand of Straights](#p0846): chia thành các nhóm liên tiếp có độ dài **đúng bằng** k, tham lam từ giá trị nhỏ nhất.
-- [1296. Divide Array in Sets of K Consecutive Numbers](https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/): cùng bài toán với 846, ngữ cảnh khác.
+- [1296. Divide Array in Sets of K Consecutive Numbers](#p1296): cùng bài toán với 846, ngữ cảnh khác.
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): dãy liên tiếp dài nhất, luyện tư duy "đầu dãy" với bảng băm.
 
 ### Bài liên quan (cùng tag)
@@ -1913,7 +1916,7 @@ flowchart LR
 
 - [452. Minimum Number of Arrows to Burst Balloons](#p0452): phiên bản mỗi đoạn chỉ cần một điểm.
 - [435. Non-overlapping Intervals](#p0435): tham lam theo đầu mút phải để giữ nhiều đoạn rời nhau nhất.
-- [1288. Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/): cũng cần sắp theo một khóa và xử lý khéo trường hợp trùng khóa chính.
+- [1288. Remove Covered Intervals](#p1288): cũng cần sắp theo một khóa và xử lý khéo trường hợp trùng khóa chính.
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): nền tảng của các bài xử lý đoạn sau khi sắp xếp.
 
 ### Bài liên quan (cùng tag)
@@ -2075,7 +2078,7 @@ flowchart LR
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): đặt mỗi số về đúng vị trí bằng các lần đổi chỗ theo chu trình.
 - [2471. Minimum Number of Operations to Sort a Binary Tree by Level](https://leetcode.com/problems/minimum-number-of-operations-to-sort-a-binary-tree-by-level/): số lần đổi tối thiểu để sắp mỗi tầng, bằng số phần tử trừ số chu trình.
 - [854. K-Similar Strings](14-do-thi-bfs-dfs.md#p0854): đổi chỗ tối thiểu giữa hai chuỗi, khó hơn vì có ký tự lặp nên chu trình không duy nhất.
-- [1202. Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/): Union-Find gom các vị trí được phép đổi chỗ với nhau.
+- [1202. Smallest String With Swaps](14-do-thi-bfs-dfs.md#p1202): Union-Find gom các vị trí được phép đổi chỗ với nhau.
 
 ### Bài liên quan (cùng tag)
 
@@ -2235,7 +2238,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1296. Divide Array in Sets of K Consecutive Numbers](https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/): cùng bài toán với cách phát biểu khác.
+- [1296. Divide Array in Sets of K Consecutive Numbers](#p1296): cùng bài toán với cách phát biểu khác.
 - [659. Split Array into Consecutive Subsequences](#p0659): nhóm liên tiếp nhưng độ dài tự do (ít nhất 3), tham lam tinh tế hơn.
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): tìm dãy giá trị liên tiếp dài nhất bằng bảng băm.
 
@@ -2246,7 +2249,7 @@ flowchart TD
 - [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954) (Array, Greedy, Hash Table, Sorting)
 - [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Sorting)
 - [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Greedy, Hash Table, Sorting)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
+- [1296. Divide Array in Sets of K Consecutive Numbers](#p1296) (Array, Greedy, Hash Table, Sorting)
 
 ---
 
@@ -2487,7 +2490,7 @@ flowchart LR
 - [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Bit Manipulation, Matrix)
 - [864. Shortest Path to Get All Keys](14-do-thi-bfs-dfs.md#p0864) (Array, Bit Manipulation, Matrix)
 - [980. Unique Paths III](09-quay-lui.md#p0980) (Array, Bit Manipulation, Matrix)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [1253. Reconstruct a 2-Row Binary Matrix](#p1253) (Array, Greedy, Matrix)
 
 ---
 
@@ -3315,3 +3318,257 @@ Hình 1 chỉ cần hạ `9` xuống `5` (4 thao tác) để `[5, 6, 1, 6, 2]` t
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
 - [134. Gas Station](#p0134) (Array, Greedy)
 - [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p1253"></a>1253. Reconstruct a 2-Row Binary Matrix
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/reconstruct-a-2-row-binary-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/1253-reconstruct-a-2-row-binary-matrix/)
+
+### Bài toán hỏi gì
+
+Dựng một ma trận hai hàng chỉ gồm 0 và 1 sao cho tổng hàng trên bằng `upper`, tổng hàng dưới bằng `lower`, và tổng cột `j` bằng `colsum[j]`. Có thể có nhiều ma trận đúng, trả về một cái bất kỳ; nếu không tồn tại thì trả về mảng rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt số 1 vào các cột, mỗi cột tổng 1 có hai lựa chọn, tức 2^k khả năng. Không khả thi khi có tới 10^5 cột.
+- **Câu hỏi then chốt:** cột nào **thật sự** có lựa chọn?
+  - Cột tổng 0: bắt buộc `0/0`.
+  - Cột tổng 2: bắt buộc `1/1` (mỗi ô tối đa 1).
+  - Chỉ cột tổng 1 mới phải chọn đặt 1 ở trên hay ở dưới.
+- Sau khi xử lý cột tổng 2, hàng trên còn cần `upper - twos` số 1, hàng dưới còn cần `lower - twos`. Các cột tổng 1 thì **hoán đổi được cho nhau**: vị trí không quan trọng, chỉ **số lượng** chia cho mỗi hàng là quan trọng.
+- Vậy điều kiện có nghiệm rất gọn: `upper - twos ≥ 0`, `lower - twos ≥ 0`, và `(upper - twos) + (lower - twos)` bằng số cột tổng 1. Đủ điều kiện thì cứ cho `upper - twos` cột tổng 1 đầu tiên lên hàng trên, phần còn lại xuống hàng dưới.
+- Đây là kiểu tham lam "xử lý phần bị ép trước, phần tự do sau". Một cách tham lam khác (đặt 1 vào hàng còn thiếu nhiều hơn khi đi từ trái sang phải) cũng đúng nhưng khó chứng minh hơn, vì cột tổng 2 phía sau vẫn cần chỗ ở cả hai hàng; đếm trước loại bỏ hẳn nỗi lo đó.
+
+### Kiến thức cần có trước
+
+- Tư duy tham lam: tách phần bị ép buộc và phần có lựa chọn.
+- Đếm phần tử thỏa điều kiện trong mảng.
+- Kiểm tra điều kiện cần và đủ trước khi dựng đáp án (như [134. Gas Station](#p0134): kiểm tra tổng trước).
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho từng cột:
+
+```mermaid
+flowchart TD
+    S["Đếm twos, ones<br/>up = upper - twos, lo = lower - twos"] --> K{"up ≥ 0, lo ≥ 0<br/>và up + lo = ones?"}
+    K -- "Không" --> E(["trả []"])
+    K -- "Có" --> C{"colsum[j]?"}
+    C -- "0" --> Z["cột 0/0"]
+    C -- "2" --> T["cột 1/1"]
+    C -- "1" --> O{"up > 0?"}
+    O -- "Có" --> U["1 ở hàng trên, up = up - 1"]
+    O -- "Không" --> D["1 ở hàng dưới"]
+```
+
+Ví dụ `upper = 2`, `lower = 3`, `colsum = [2, 2, 1, 1]`: `twos = 2`, `ones = 2`, `up = 0`, `lo = 1`, nhưng `up + lo = 1 ≠ 2` nên vô nghiệm. Thật vậy, tổng cột là 6 còn tổng hai hàng là 5.
+
+Ví dụ có nghiệm `upper = 5`, `lower = 5`, `colsum = [2,1,2,0,1,0,1,2,0,1]`: `twos = 3`, `ones = 4`, `up = 2`, `lo = 2`.
+
+```mermaid
+flowchart LR
+    A["cột 0, 2, 7 (tổng 2)<br/>đặt 1/1"] --> B["cột 1, 4 (tổng 1)<br/>up còn 2 → hàng trên"]
+    B --> C["cột 6, 9 (tổng 1)<br/>up = 0 → hàng dưới"]
+    C --> D(["trên: 1 1 1 0 1 0 0 1 0 0<br/>dưới: 1 0 1 0 0 0 1 1 0 1"])
+```
+
+Vì có nhiều ma trận đúng, bộ kiểm thử dùng bộ kiểm tra riêng: tự quyết định có nghiệm hay không, rồi kiểm tra kích thước, các ô là 0/1, tổng hàng và tổng cột.
+
+### Các bước giải
+
+1. Đếm `twos` (số cột tổng 2) và `ones` (số cột tổng 1).
+2. `up = upper - twos`, `lo = lower - twos`. Nếu `up < 0`, `lo < 0` hoặc `up + lo ≠ ones` thì trả `[]`.
+3. Duyệt các cột: tổng 2 đặt 1 ở cả hai hàng; tổng 1 đặt ở hàng trên nếu `up > 0` (rồi giảm `up`), ngược lại ở hàng dưới.
+4. Trả ma trận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt đếm và một lượt điền.
+- **Bộ nhớ:** O(1) ngoài ma trận kết quả.
+
+### Sau bài này bạn nên biết
+
+- Trong bài dựng cấu hình, hãy tìm **phần bị ép** (không có lựa chọn) và xử lý trước; phần còn lại thường đơn giản bất ngờ.
+- Khi các lựa chọn **hoán đổi được**, chỉ cần quan tâm số lượng, không cần quan tâm vị trí.
+- Kiểm tra điều kiện cần và đủ bằng phép đếm trước khi dựng, tránh phải "hoàn tác" giữa chừng.
+- Đừng quên trường hợp tổng `colsum` khác `upper + lower`: điều kiện `up + lo = ones` đã bao gồm nó.
+
+### Bài nâng cao gợi ý
+
+- [1605. Find Valid Matrix Given Row and Column Sums](https://leetcode.com/problems/find-valid-matrix-given-row-and-column-sums/): tổng quát lên nhiều hàng, giá trị không âm bất kỳ, tham lam theo `min(hàng, cột)`.
+- [861. Score After Flipping Matrix](#p0861): tham lam trên ma trận nhị phân, xử lý cột đầu bị ép trước.
+- [406. Queue Reconstruction by Height](#p0406): dựng lại cấu hình từ ràng buộc đếm, chọn thứ tự xử lý khéo.
+
+### Bài liên quan (cùng tag)
+
+- [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
+- [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+
+---
+
+## <a id="p1288"></a>1288. Remove Covered Intervals
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-covered-intervals/) · [Lời giải 4 ngôn ngữ](../../medium/1288-remove-covered-intervals/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách các khoảng khác nhau. Một khoảng bị "phủ" nếu nó nằm trọn trong một khoảng khác. Bỏ hết các khoảng bị phủ và trả về số khoảng còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi khoảng, kiểm tra mọi khoảng khác xem có phủ nó không. O(n²), đủ cho n nhỏ nhưng không mở rộng được.
+- **Câu hỏi mở khóa:** có thể sắp xếp sao cho mọi khoảng có khả năng phủ khoảng hiện tại **đều đã được xét trước** không? Khoảng `[a, b]` phủ `[c, d]` khi `a ≤ c` và `d ≤ b`. Sắp theo điểm đầu tăng dần thì mọi khoảng có `a ≤ c` đều đứng trước, trừ trường hợp **cùng điểm đầu**.
+- **Xử lý hòa:** cùng điểm đầu thì khoảng dài hơn phủ khoảng ngắn hơn. Vậy với điểm đầu bằng nhau, sắp **điểm cuối giảm dần** để khoảng dài đứng trước.
+- Sau khi sắp như vậy, khoảng hiện tại bị phủ khi và chỉ khi có một khoảng trước đó kết thúc **không sớm hơn** nó. Ta không cần nhớ từng khoảng, chỉ cần nhớ **điểm cuối xa nhất** `maxEnd` đã gặp. Nếu `end ≤ maxEnd` thì bị phủ; ngược lại giữ lại và cập nhật `maxEnd`.
+- Đây là mẫu **sắp xếp + quét một lượt với một biến tóm tắt**, rất phổ biến trong nhóm bài khoảng.
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo khóa nhiều thành phần (tăng theo khóa này, giảm theo khóa kia).
+- Các bài khoảng cơ bản: [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056), [57. Insert Interval](12-ma-tran-khoang-mo-phong.md#p0057).
+- Tư duy quét (sweep) từ trái sang phải với một biến trạng thái.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[[1,4], [3,6], [2,8]]` sau khi sắp xếp thành `[1,4], [2,8], [3,6]`:
+
+```mermaid
+flowchart LR
+    S["maxEnd = -1<br/>giữ = 0"] --> A["[1,4]: 4 > -1<br/>giữ = 1, maxEnd = 4"]
+    A --> B["[2,8]: 8 > 4<br/>giữ = 2, maxEnd = 8"]
+    B --> C["[3,6]: 6 ≤ 8<br/>bị phủ"]
+    C --> R(["Trả về 2"])
+```
+
+Vì sao điểm cuối phải giảm dần khi điểm đầu bằng nhau:
+
+```mermaid
+flowchart TD
+    I["[1,2] và [1,4]"] --> O1{"Thứ tự sắp?"}
+    O1 -- "[1,4] trước" --> G1["[1,2]: 2 ≤ 4: bị phủ<br/>kết quả 1 (đúng)"]
+    O1 -- "[1,2] trước" --> G2["[1,4]: 4 > 2: giữ<br/>[1,2] đã bị tính<br/>kết quả 2 (sai)"]
+```
+
+### Các bước giải
+
+1. Sắp xếp theo `(start tăng, end giảm)`.
+2. Đặt `kept = 0`, `maxEnd = -1` (nhỏ hơn mọi điểm cuối).
+3. Duyệt từng khoảng: nếu `end > maxEnd` thì `kept += 1`, `maxEnd = end`; ngược lại bỏ qua.
+4. Trả về `kept`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; lượt quét là O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(log n) nếu sắp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Với bài khoảng, câu hỏi đầu tiên luôn là: **sắp theo điểm đầu hay điểm cuối**, và **xử lý hòa thế nào**.
+- Mẹo "khóa phụ giảm dần khi khóa chính bằng nhau" giúp phần tử "mạnh hơn" đứng trước; cùng mẹo này xuất hiện ở bài búp bê Nga.
+- Khi điều kiện chỉ phụ thuộc vào "cực trị của những gì đã gặp", chỉ cần giữ một biến thay vì cả danh sách.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các khoảng chồng nhau, cùng mẫu sắp theo điểm đầu rồi quét.
+- [435. Non-overlapping Intervals](#p0435): bỏ ít khoảng nhất để không còn chồng nhau; tham lam theo điểm cuối.
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452): số mũi tên ít nhất; cũng sắp theo điểm cuối.
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): dùng đúng mẹo "rộng tăng, cao giảm khi hòa" rồi tìm dãy con tăng dài nhất.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p1296"></a>1296. Divide Array in Sets of K Consecutive Numbers
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/1296-divide-array-in-sets-of-k-consecutive-numbers/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên và số `k`. Hỏi có thể chia **toàn bộ** mảng thành các nhóm, mỗi nhóm đúng `k` số nguyên liên tiếp (như `3, 4, 5, 6`), hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chia bằng quay lui. Số cách bùng nổ theo cấp số mũ.
+- **Câu hỏi mở khóa:** có phần tử nào mà vai trò của nó trong cách chia **bị ép buộc** không? Có: phần tử **nhỏ nhất** còn lại. Không còn số nào nhỏ hơn nó, nên nó không thể đứng giữa hay cuối nhóm; nó **bắt buộc mở đầu** một nhóm.
+- Nếu giá trị nhỏ nhất `x` xuất hiện `c` lần, nó phải mở đầu đúng `c` nhóm. Vậy mỗi giá trị `x+1, ..., x+k-1` phải có ít nhất `c` bản. Thiếu thì chắc chắn không chia được; đủ thì trừ đi và lặp lại với giá trị nhỏ nhất mới.
+- Vì mỗi bước là bắt buộc, tham lam ở đây không phải "đoán may": nó không bao giờ đưa ra lựa chọn nào có thể sai.
+- Để làm nhanh: đếm bằng bảng băm, sắp xếp các giá trị phân biệt, xử lý một lần `c` nhóm thay vì từng nhóm.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất.
+- Sắp xếp và duyệt giá trị phân biệt theo thứ tự tăng.
+- Tư duy tham lam: tìm phần tử có lựa chọn bị ép buộc.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 3, 4, 4, 5, 6]`, `k = 4`:
+
+```mermaid
+flowchart LR
+    S["Đếm: 1:1, 2:1, 3:2, 4:2, 5:1, 6:1"] --> A["Nhỏ nhất 1, c = 1<br/>trừ 1 ở 1, 2, 3, 4"]
+    A --> B["Còn: 3:1, 4:1, 5:1, 6:1"]
+    B --> C["Nhỏ nhất 3, c = 1<br/>trừ 1 ở 3, 4, 5, 6"]
+    C --> R(["Hết số: trả về true"])
+```
+
+Quy trình tại mỗi giá trị phân biệt:
+
+```mermaid
+flowchart TD
+    V["Giá trị x theo thứ tự tăng"] --> Z{"count[x] = 0?"}
+    Z -- "Có" --> V
+    Z -- "Không: c = count[x]" --> L["Với v = x đến x + k - 1"]
+    L --> Q{"count[v] ≥ c?"}
+    Q -- "Không" --> F(["Trả về false"])
+    Q -- "Có" --> D["count[v] -= c"]
+    D --> L
+```
+
+Kiểm tra sớm: nếu độ dài mảng không chia hết cho `k` thì trả về false ngay.
+
+### Các bước giải
+
+1. Nếu `len(nums) % k != 0`, trả về false.
+2. Đếm tần suất từng giá trị; sắp xếp các giá trị phân biệt.
+3. Với mỗi giá trị `x` theo thứ tự tăng có `c = count[x] > 0`: với mọi `v` từ `x` đến `x + k - 1`, nếu `count[v] < c` thì trả về false, ngược lại trừ `c`.
+4. Duyệt xong, trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp. Các vòng lặp trong tổng cộng O(n), vì mỗi lần mở nhóm với `c > 0` tiêu thụ ít nhất `k` phần tử.
+- **Bộ nhớ:** O(n) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu tham lam **"bắt đầu từ phần tử cực trị"**: phần tử nhỏ nhất (hay lớn nhất) thường có ít lựa chọn nhất, nên quyết định cho nó là bắt buộc.
+- Xử lý theo **lô** (trừ `c` một lần) thay vì lặp từng nhóm giúp tránh chi phí `n/k` lần duyệt lại.
+- Đừng quên giá trị bị trừ về 0 trước khi tới lượt nó: phải bỏ qua, không được coi là "thiếu".
+- Có thể dùng hàng đợi các nhóm "đang mở" để làm trong một lượt duyệt giá trị, nhưng bản đếm và sắp xếp dễ đọc và đủ nhanh.
+
+### Bài nâng cao gợi ý
+
+- [846. Hand of Straights](#p0846): cùng một bài toán với tên khác, dùng để tự kiểm tra lại.
+- [659. Split Array into Consecutive Subsequences](#p0659): nhóm liên tiếp có độ dài tối thiểu 3 nhưng không cố định, tham lam khó hơn.
+- [2007. Find Original Array From Doubled Array](https://leetcode.com/problems/find-original-array-from-doubled-array/): cũng xử lý từ giá trị nhỏ nhất, ghép mỗi số với số gấp đôi nó.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table, Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Sorting)
+- [846. Hand of Straights](#p0846) (Array, Greedy, Hash Table, Sorting)
+- [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954) (Array, Greedy, Hash Table, Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Sorting)
+- [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Greedy, Hash Table, Sorting)

@@ -69,6 +69,7 @@ flowchart TD
 | 725 | [Split Linked List in Parts](#p0725) | Trung bình | Count the length, then cut into sized parts |
 | 817 | [Linked List Components](#p0817) | Trung bình | Hash set plus counting where a run of wanted nodes ends |
 | 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](#p1171) | Trung bình | Prefix sums with a last-occurrence map, two passes |
+| 1290 | [Convert Binary Number in a Linked List to Integer](#p1290) | Dễ | Horner's rule while walking the list |
 
 ---
 
@@ -2517,3 +2518,81 @@ flowchart TD
 - [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Hash Table, Linked List)
 - [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List)
 - [355. Design Twitter](15-thiet-ke-cau-truc-du-lieu.md#p0355) (Hash Table, Linked List)
+
+---
+
+## <a id="p1290"></a>1290. Convert Binary Number in a Linked List to Integer
+
+**Độ khó:** Dễ · **Tag:** Linked List, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/) · [Lời giải 4 ngôn ngữ](../../easy/1290-convert-binary-number-in-a-linked-list-to-integer/)
+
+### Bài toán hỏi gì
+
+Một danh sách liên kết đơn chứa các bit 0/1 của một số nhị phân, bit cao nhất ở đầu danh sách. Trả về giá trị thập phân của số đó.
+
+### Cách nghĩ
+
+- **Cách nghĩ đầu tiên:** bit thứ `i` tính từ cuối có trọng số `2^i`. Muốn biết trọng số của bit đầu tiên thì phải biết **độ dài** danh sách, nên ta đi một lượt để đếm, rồi đi lượt nữa để cộng `bit · 2^(len - 1 - i)`. Hoặc chép ra mảng rồi đi ngược. Đúng, nhưng vòng vèo.
+- **Câu hỏi mở khóa:** có cách nào đọc từ trái sang phải mà không cần biết trước độ dài? Hãy nhìn cách ta đọc số thập phân "234": đọc 2, rồi "2 · 10 + 3 = 23", rồi "23 · 10 + 4 = 234". Mỗi chữ số mới làm mọi thứ đã đọc **dịch sang trái một hàng**.
+- Với hệ nhị phân, "dịch sang trái một hàng" là nhân 2: `value = value · 2 + bit` (hay `value << 1 | bit`). Đây là **quy tắc Horner**. Chỉ cần một lượt duyệt, không cần biết độ dài.
+- Danh sách có tối đa 30 nút nên giá trị nằm gọn trong số nguyên 32 bit có dấu.
+
+### Kiến thức cần có trước
+
+- Duyệt danh sách liên kết đơn từ đầu tới cuối: [2. Add Two Numbers](#p0002), [21. Merge Two Sorted Lists](#p0021).
+- Hệ nhị phân: giá trị của một dãy bit và phép dịch trái.
+- Bài cộng số nhị phân dạng chuỗi: [67. Add Binary](04-xu-ly-chuoi.md#p0067).
+
+### Ý tưởng và sơ đồ
+
+Vết chạy với danh sách `1 → 0 → 1`:
+
+```mermaid
+flowchart LR
+    S["value = 0"] --> A["bit 1<br/>0·2 + 1 = 1"]
+    A --> B["bit 0<br/>1·2 + 0 = 2"]
+    B --> C["bit 1<br/>2·2 + 1 = 5"]
+    C --> R(["Trả về 5"])
+```
+
+Hai cách tư duy về cùng một con số:
+
+```mermaid
+flowchart TD
+    P["Cách trọng số:<br/>1·4 + 0·2 + 1·1<br/>cần biết độ dài trước"] --> V(["5"])
+    H["Cách Horner:<br/>((0·2 + 1)·2 + 0)·2 + 1<br/>đọc lần lượt, không cần độ dài"] --> V
+```
+
+Hai biểu thức bằng nhau vì khai triển Horner chính là nhóm lại tổng trọng số: mỗi lần nhân 2 đẩy tất cả bit đã đọc lên một bậc lũy thừa.
+
+### Các bước giải
+
+1. Đặt `value = 0`.
+2. Với mỗi nút từ đầu danh sách: `value = value · 2 + node.val`.
+3. Trả về `value`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) với n là số nút, mỗi nút xét một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Quy tắc Horner**: đọc một số từ chữ số cao xuống thấp bằng `value = value · base + digit`; dùng cho mọi cơ số, cho cả việc chuyển chuỗi thành số (như [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008)) và tính giá trị đa thức.
+- Khi dữ liệu đến tuần tự và không biết trước độ dài, hãy tìm cách cập nhật lời giải **tăng dần** thay vì cần nhìn toàn bộ.
+- Với danh sách dài hơn (hơn 31 bit), cần số nguyên lớn hơn hoặc lấy modulo sau mỗi bước.
+
+### Bài nâng cao gợi ý
+
+- [2. Add Two Numbers](#p0002): cộng hai số lưu trong danh sách liên kết, chữ số thấp ở đầu, xử lý số nhớ.
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067): cộng hai số nhị phân dạng chuỗi.
+- [206. Reverse Linked List](#p0206): đảo danh sách, kỹ thuật cần khi bit thấp lại nằm ở đầu.
+- [1009. Complement of Base 10 Integer](05-toan-va-bit.md#p1009): một bài thao tác bit khác trên biểu diễn nhị phân của số.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List, Math)
+- [382. Linked List Random Node](19-ngau-nhien-va-lay-mau.md#p0382) (Linked List, Math)
+- [445. Add Two Numbers II](#p0445) (Linked List, Math)
+- [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
+- [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)

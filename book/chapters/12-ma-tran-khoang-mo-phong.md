@@ -77,6 +77,9 @@ flowchart TD
 | 999 | [Available Captures for Rook](#p0999) | Dễ | Scan the four directions from the rook |
 | 1030 | [Matrix Cells in Distance Order](#p1030) | Dễ | Bucket sort by distance |
 | 1041 | [Robot Bounded In Circle](#p1041) | Trung bình | Simulate one pass, then check position and heading |
+| 1222 | [Queens That Can Attack the King](#p1222) | Trung bình | Walk the 8 rays out from the king |
+| 1260 | [Shift 2D Grid](#p1260) | Dễ | Index arithmetic on the flattened grid |
+| 1275 | [Find Winner on a Tic Tac Toe Game](#p1275) | Dễ | Signed line counters (+1 for A, -1 for B) |
 
 ---
 
@@ -759,10 +762,10 @@ flowchart LR
 
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [731. My Calendar II](#p0731) (Array, Binary Search, Ordered Set, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Binary Search, Matrix, Prefix Sum)
 - [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Matrix)
-- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
 
 ---
 
@@ -1947,7 +1950,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1275. Find Winner on a Tic Tac Toe Game](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/): cho chuỗi nước đi, xác định người thắng hoặc hòa.
+- [1275. Find Winner on a Tic Tac Toe Game](#p1275): cho chuỗi nước đi, xác định người thắng hoặc hòa.
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra tính hợp lệ của bảng Sudoku bằng các ràng buộc hàng, cột, khối.
 - [37. Sudoku Solver](09-quay-lui.md#p0037): từ kiểm tra hợp lệ sang tìm lời giải bằng quay lui.
 - [909. Snakes and Ladders](14-do-thi-bfs-dfs.md#p0909): mô phỏng luật chơi trên bàn cờ, kết hợp BFS.
@@ -2100,11 +2103,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [861. Score After Flipping Matrix](11-tham-lam.md#p0861) (Array, Greedy, Matrix)
+- [1253. Reconstruct a 2-Row Binary Matrix](11-tham-lam.md#p1253) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
-- [48. Rotate Image](#p0048) (Array, Matrix)
 
 ---
 
@@ -2337,12 +2340,12 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 
 ### Bài liên quan (cùng tag)
 
+- [1275. Find Winner on a Tic Tac Toe Game](#p1275) (Array, Hash Table, Simulation)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table)
-- [54. Spiral Matrix](#p0054) (Array, Simulation)
 
 ---
 
@@ -2652,7 +2655,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1222. Queens That Can Attack the King](https://leetcode.com/problems/queens-that-can-attack-the-king/): cùng ý tưởng quét theo hướng, nhưng 8 hướng và nhìn từ phía vua.
+- [1222. Queens That Can Attack the King](#p1222): cùng ý tưởng quét theo hướng, nhưng 8 hướng và nhìn từ phía vua.
 - [51. N-Queens](09-quay-lui.md#p0051): kiểm tra hàng, cột và đường chéo bị tấn công, trong khung quay lui.
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): một bài kiểm tra luật trên bàn 9 × 9, luyện duyệt hàng, cột và khối.
 
@@ -2827,3 +2830,251 @@ flowchart TD
 - [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation, String)
 - [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation, String)
 - [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
+
+---
+
+## <a id="p1222"></a>1222. Queens That Can Attack the King
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/queens-that-can-attack-the-king/) · [Lời giải 4 ngôn ngữ](../../medium/1222-queens-that-can-attack-the-king/)
+
+### Bài toán hỏi gì
+
+Trên bàn cờ 8×8 có nhiều quân hậu đen và một quân vua trắng. Liệt kê những quân hậu đang tấn công trực tiếp quân vua: cùng hàng, cùng cột hoặc cùng đường chéo với vua và không bị quân hậu khác chắn giữa. Thứ tự kết quả không quan trọng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với từng quân hậu, kiểm tra nó có thẳng hàng với vua không, rồi kiểm tra mọi quân hậu khác xem có nằm chắn giữa không. Với q quân hậu, mất O(q²), lại phải viết nhiều điều kiện hình học dễ sai.
+- **Đổi góc nhìn:** thay vì hỏi "quân hậu này có tới được vua không", hãy đứng **ở vị trí vua** và nhìn ra ngoài. Mọi quân hậu tấn công vua đều nằm trên một trong **8 tia** xuất phát từ vua (4 hướng thẳng, 4 hướng chéo).
+- **Quan sát then chốt:** trên mỗi tia, **chỉ quân hậu gần nhất** tấn công được; mọi quân phía sau đều bị nó chắn. Vậy mỗi tia cho tối đa một đáp án, tổng cộng tối đa 8.
+- Bàn cờ cố định 8×8 nên mỗi tia đi tối đa 7 bước: mô phỏng trực tiếp là đủ nhanh và rất khó sai.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới theo vectơ hướng `(dr, dc)` và kiểm tra biên.
+- Tập hợp (set) hoặc mảng đánh dấu để hỏi "ô này có quân hậu không" trong O(1).
+- Cách đi của quân hậu, như trong [51. N-Queens](09-quay-lui.md#p0051) (N-Queens).
+
+### Ý tưởng và sơ đồ
+
+Tám hướng là mọi cặp `(dr, dc)` với `dr, dc ∈ {-1, 0, 1}` trừ `(0, 0)`. Trên mỗi tia, bước từng ô cho đến khi gặp quân hậu hoặc ra khỏi bàn cờ.
+
+Ví dụ: vua ở `(3, 3)`, các quân hậu ở `(0,0) (1,1) (2,2) (3,4) (3,5) (4,4) (4,5)`.
+
+```mermaid
+flowchart TD
+    K(["Vua (3, 3)"]) --> D1["Chéo trái-trên:<br/>(2,2) có hậu → nhận"]
+    K --> D2["Phải: (3,4) có hậu → nhận<br/>(3,5) bị chắn"]
+    K --> D3["Chéo phải-dưới:<br/>(4,4) có hậu → nhận"]
+    K --> D4["5 tia còn lại:<br/>ra khỏi bàn cờ, không gặp ai"]
+    D1 --> N["(1,1), (0,0) phía sau bị chắn"]
+```
+
+Kết quả: `[2,2]`, `[3,4]`, `[4,4]`. Lưu ý `(4,5)` không thẳng hàng với vua (lệch 1 hàng, 2 cột) nên không thuộc tia nào.
+
+Quy trình trên một tia:
+
+```mermaid
+flowchart TD
+    S["Bắt đầu ở ô cạnh vua theo hướng (dr, dc)"] --> B{"Còn trong bàn cờ?"}
+    B -- "Không" --> X(["Tia này không có ai"])
+    B -- "Có" --> Q{"Ô có quân hậu?"}
+    Q -- "Có" --> Y(["Ghi nhận, dừng tia"])
+    Q -- "Không" --> M["Bước thêm (dr, dc)"] --> B
+```
+
+### Các bước giải
+
+1. Đưa vị trí các quân hậu vào một tập hợp (hoặc mảng boolean 8×8).
+2. Với mỗi hướng `(dr, dc)` trong 8 hướng, bắt đầu từ ô kề vua.
+3. Khi còn trong bàn cờ: nếu ô có quân hậu thì ghi nhận và dừng tia; nếu không thì đi tiếp.
+4. Trả về danh sách đã ghi nhận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(q + 8 · 7): dựng tập hợp, rồi tối đa 7 bước trên mỗi tia.
+- **Bộ nhớ:** O(q) cho tập hợp (hoặc O(64) cho mảng đánh dấu).
+
+### Sau bài này bạn nên biết
+
+- **Đảo chiều tìm kiếm:** khi có một mục tiêu và nhiều nguồn, tìm từ mục tiêu ra ngoài thường gọn hơn kiểm tra từng nguồn.
+- Viết 8 hướng bằng hai vòng lặp `dr, dc ∈ {-1, 0, 1}` (bỏ `(0, 0)`) tránh phải gõ tay 8 cặp và giảm lỗi.
+- Hiệu ứng **chắn** tự nhiên được xử lý bằng việc dừng ở vật cản đầu tiên.
+
+### Bài nâng cao gợi ý
+
+- [999. Available Captures for Rook](#p0999): cùng kỹ thuật đi theo tia từ một quân cờ, chỉ 4 hướng.
+- [51. N-Queens](09-quay-lui.md#p0051): đặt n quân hậu không ăn nhau; dùng lại cách kiểm tra hàng, cột, chéo.
+- [52. N-Queens II](09-quay-lui.md#p0052): đếm số cách đặt n quân hậu, tối ưu bằng đánh dấu đường chéo.
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra ràng buộc theo hàng, cột, khối trên lưới cố định.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p1260"></a>1260. Shift 2D Grid
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/shift-2d-grid/) · [Lời giải 4 ngôn ngữ](../../easy/1260-shift-2d-grid/)
+
+### Bài toán hỏi gì
+
+Dịch mọi phần tử của lưới `m x n` lên một bước, lặp lại `k` lần. Một bước dịch đi dọc theo hàng; phần tử cuối hàng sang đầu hàng kế tiếp, phần tử cuối lưới quay về ô đầu tiên. Trả về lưới sau khi dịch.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng `k` lần, mỗi lần dịch cả lưới O(m·n). Tổng O(k·m·n), và `k` có thể lớn hơn nhiều so với kích thước lưới.
+- **Câu hỏi then chốt:** thứ tự "đi dọc hàng, hết hàng thì xuống đầu hàng sau" chính là thứ tự đọc lưới thành **một mảng phẳng**. Ô `(i, j)` ứng với chỉ số phẳng `p = i·n + j`, và ngược lại `i = p / n`, `j = p % n`.
+- Trên mảng phẳng, một bước dịch chỉ là **xoay mảng** sang phải một vị trí. Vậy `k` bước đưa phần tử ở `p` tới `(p + k) mod (m·n)`.
+- Dịch `m·n` lần thì lưới quay lại như cũ, nên lấy `k mod (m·n)` trước. Mỗi phần tử được đặt đúng chỗ trong một lần.
+
+### Kiến thức cần có trước
+
+- Chuyển đổi giữa toạ độ 2 chiều và chỉ số phẳng: `p = i·n + j`.
+- Xoay mảng và phép modulo ([189. Rotate Array](02-hai-con-tro.md#p0189)).
+
+### Ý tưởng và sơ đồ
+
+Lưới 3 x 3 với `k = 1`: đọc phẳng, xoay, rồi gấp lại.
+
+```mermaid
+flowchart LR
+    G["Lưới<br/>1 2 3<br/>4 5 6<br/>7 8 9"] --> F["Phẳng<br/>1 2 3 4 5 6 7 8 9"]
+    F --> R["Xoay phải 1<br/>9 1 2 3 4 5 6 7 8"]
+    R --> B["Gấp lại theo hàng<br/>9 1 2<br/>3 4 5<br/>6 7 8"]
+```
+
+Ánh xạ cho từng ô:
+
+```mermaid
+flowchart TD
+    C["Ô (i, j)"] --> P["p = i·n + j"]
+    P --> D["dest = (p + k) mod (m·n)"]
+    D --> W["result[dest / n][dest % n] = grid[i][j]"]
+```
+
+### Các bước giải
+
+1. `total = m·n`, `k = k mod total`.
+2. Tạo lưới kết quả cùng kích thước.
+3. Với mỗi ô `(i, j)`: `dest = (i·n + j + k) mod total`, ghi `grid[i][j]` vào `result[dest / n][dest % n]`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô được đặt một lần.
+- **Bộ nhớ:** O(m·n) cho lưới kết quả.
+
+### Sau bài này bạn nên biết
+
+- Lưới đọc theo hàng là một **mảng phẳng trá hình**; nhiều bài lưới trở nên dễ khi nghĩ theo chỉ số phẳng (ví dụ tìm kiếm nhị phân trên ma trận [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074)).
+- Thao tác lặp có chu kỳ: rút gọn số lần bằng modulo trước khi làm.
+- Muốn làm tại chỗ với O(1) bộ nhớ: dùng mẹo ba lần đảo ngược trên mảng phẳng như [189. Rotate Array](02-hai-con-tro.md#p0189).
+
+### Bài nâng cao gợi ý
+
+- [189. Rotate Array](02-hai-con-tro.md#p0189): cùng phép xoay trên mảng một chiều, có lời giải tại chỗ.
+- [566. Reshape the Matrix](#p0566): dùng đúng ánh xạ chỉ số phẳng để đổi hình dạng ma trận.
+- [48. Rotate Image](#p0048): xoay ma trận 90 độ, một kiểu biến đổi lưới khác.
+- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074): coi ma trận như mảng đã sắp xếp để tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p1275"></a>1275. Find Winner on a Tic Tac Toe Game
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/) · [Lời giải 4 ngôn ngữ](../../easy/1275-find-winner-on-a-tic-tac-toe-game/)
+
+### Bài toán hỏi gì
+
+Hai người chơi A và B lần lượt đánh dấu lên bàn cờ caro 3 × 3, A đi trước. Cho danh sách các nước đã đi (luôn hợp lệ), cho biết ai thắng (`"A"` hoặc `"B"`), hay hòa (`"Draw"`, bàn đã kín), hay ván còn dở (`"Pending"`).
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng bàn cờ 3 × 3, điền hết các nước, rồi kiểm tra 8 đường (3 hàng, 3 cột, 2 đường chéo) cho từng người. Với bàn 3 × 3 thì vậy là đủ nhanh, nhưng cách này không mở rộng tốt cho bàn `n × n` và dễ viết sai khi kiểm tra từng ô.
+- **Câu hỏi then chốt:** một đường thuộc về một người khi cả ba ô của nó là của người đó. Có cách nào biết điều này mà không cần nhìn lại ba ô?
+- **Mẹo đếm có dấu:** cho mỗi đường một bộ đếm; nước của A cộng `+1`, nước của B cộng `−1` vào mọi đường đi qua ô đó. Một đường đạt `+3` **chỉ khi** cả ba ô là của A, vì một dấu của B kéo tổng xuống và không bao giờ được gỡ ra. Tương tự `−3` cho B.
+- Sau mỗi nước chỉ cần xem tối đa 4 bộ đếm: hàng, cột, và hai đường chéo nếu ô nằm trên đó. Ván kết thúc ngay khi có người thắng, nên đường đầu tiên chạm ±3 quyết định kết quả.
+- Không ai thắng: đủ 9 nước là hòa, ít hơn là còn dở.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và xác định chỉ số chẵn/lẻ để biết lượt của ai.
+- Nhận biết ô thuộc đường chéo chính (`r == c`) và đường chéo phụ (`r + c == 2`).
+- Ý tưởng dùng bộ đếm thay vì lưu toàn bộ trạng thái, như trong [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ các nước `A(0,0), B(2,0), A(1,1), B(2,1), A(2,2)`:
+
+```mermaid
+flowchart TD
+    M1["A đánh (0,0): rows[0]=1, cols[0]=1, diag=1"] --> M2["B đánh (2,0): rows[2]=-1, cols[0]=0, anti=-1"]
+    M2 --> M3["A đánh (1,1): rows[1]=1, cols[1]=1, diag=2, anti=0"]
+    M3 --> M4["B đánh (2,1): rows[2]=-2, cols[1]=0"]
+    M4 --> M5["A đánh (2,2): rows[2]=-1, cols[2]=1, diag=3"]
+    M5 --> W(["diag = 3: A thắng"])
+```
+
+Quy trình xử lý một nước đi:
+
+```mermaid
+flowchart TD
+    A["Nước thứ k tại (r, c)"] --> D["d = +1 nếu k chẵn (A), -1 nếu k lẻ (B)"]
+    D --> U["Cộng d vào rows[r], cols[c],<br/>diag nếu r = c, anti nếu r + c = 2"]
+    U --> Q{"Một trong các bộ đếm<br/>vừa đổi có |giá trị| = 3?"}
+    Q -- "Có" --> W(["Người vừa đi thắng"])
+    Q -- "Không" --> N{"Còn nước?"}
+    N -- "Còn" --> A
+    N -- "Hết" --> F{"Đủ 9 nước?"}
+    F -- "Có" --> DR(["Draw"])
+    F -- "Không" --> P(["Pending"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `rows[3]`, `cols[3]`, `diag`, `anti` bằng 0.
+2. Với nước thứ `k` tại `(r, c)`, đặt `d = 1` nếu `k` chẵn, ngược lại `−1`.
+3. Cộng `d` vào các bộ đếm của những đường đi qua `(r, c)`.
+4. Nếu bộ đếm nào có giá trị tuyệt đối 3, trả về `"A"` khi `d = 1`, `"B"` khi `d = −1`.
+5. Hết nước: trả về `"Draw"` nếu có 9 nước, ngược lại `"Pending"`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m) với m nước đi (tối đa 9); mỗi nước O(1).
+- **Bộ nhớ:** O(1), tám bộ đếm. Với bàn `n × n` tổng quát là O(n).
+
+### Sau bài này bạn nên biết
+
+- **Bộ đếm có dấu** (+1/−1) giúp nhận ra một đường "thuần một màu" mà không cần nhìn lại từng ô.
+- Mỗi nước chỉ ảnh hưởng tới các đường đi qua nó; chỉ kiểm tra những đường đó.
+- Thứ tự kiểm tra: thắng trước, sau đó mới xét hòa. Một nước thứ 9 vẫn có thể là nước thắng.
+- Bẫy: ô ở tâm `(1,1)` nằm trên **cả hai** đường chéo, phải cộng vào cả hai.
+
+### Bài nâng cao gợi ý
+
+- [794. Valid Tic-Tac-Toe State](#p0794): ngược lại, cho một bàn cờ và hỏi trạng thái đó có thể đạt được không; cần lý luận về số dấu và người thắng.
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra ràng buộc theo hàng, cột và khối bằng các bộ đếm/tập hợp.
+- [37. Sudoku Solver](09-quay-lui.md#p0037): từ kiểm tra chuyển sang giải bằng quay lui với cùng các cấu trúc theo dõi hàng/cột/khối.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)

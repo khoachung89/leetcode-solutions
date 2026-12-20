@@ -1,6 +1,6 @@
 # Medium problems
 
-520 solved. Back to the [main index](../README.md).
+553 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -524,3 +524,36 @@
 | 1186 | [Maximum Subarray Sum with One Deletion](1186-maximum-subarray-sum-with-one-deletion/solution.md) | Medium | Array, Dynamic Programming | Two-state Kadane DP (kept / one deleted) |
 | 1190 | [Reverse Substrings Between Each Pair of Parentheses](1190-reverse-substrings-between-each-pair-of-parentheses/solution.md) | Medium | String, Stack, Bracket Sequences | Stack-matched pairs, then a wormhole walk that flips direction |
 | 1191 | [K-Concatenation Maximum Sum](1191-k-concatenation-maximum-sum/solution.md) | Medium | Array, Dynamic Programming | Kadane on two copies plus (k - 2) times a positive total |
+| 1201 | [Ugly Number III](1201-ugly-number-iii/solution.md) | Medium | Math, Binary Search, Combinatorics, Number Theory, Least Common Multiple, Euclidean Algorithm, Greatest Common Divisor, Inclusion-Exclusion Principle | Binary search on the answer with inclusion-exclusion counting |
+| 1202 | [Smallest String With Swaps](1202-smallest-string-with-swaps/solution.md) | Medium | Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting | Union-find components, then sort each component's letters |
+| 1208 | [Get Equal Substrings Within Budget](1208-get-equal-substrings-within-budget/solution.md) | Medium | String, Binary Search, Sliding Window, Prefix Sum | Sliding window over per-position costs |
+| 1209 | [Remove All Adjacent Duplicates in String II](1209-remove-all-adjacent-duplicates-in-string-ii/solution.md) | Medium | String, Stack | Stack of (character, run length) pairs |
+| 1218 | [Longest Arithmetic Subsequence of Given Difference](1218-longest-arithmetic-subsequence-of-given-difference/solution.md) | Medium | Array, Hash Table, Dynamic Programming | DP keyed by value in a hash map |
+| 1219 | [Path with Maximum Gold](1219-path-with-maximum-gold/solution.md) | Medium | Array, Backtracking, Matrix | Backtracking DFS from every gold cell |
+| 1222 | [Queens That Can Attack the King](1222-queens-that-can-attack-the-king/solution.md) | Medium | Array, Matrix, Simulation | Walk the 8 rays out from the king |
+| 1227 | [Airplane Seat Assignment Probability](1227-airplane-seat-assignment-probability/solution.md) | Medium | Math, Dynamic Programming, Brainteaser, Probability and Statistics | Symmetry argument (closed form) |
+| 1233 | [Remove Sub-Folders from the Filesystem](1233-remove-sub-folders-from-the-filesystem/solution.md) | Medium | Array, String, Depth-First Search, Trie | Sort, then compare with the last kept folder plus a slash |
+| 1234 | [Replace the Substring for Balanced String](1234-replace-the-substring-for-balanced-string/solution.md) | Medium | String, Sliding Window | Shortest window whose outside stays within quota |
+| 1237 | [Find Positive Integer Solution for a Given Equation](1237-find-positive-integer-solution-for-a-given-equation/solution.md) | Medium | Math, Two Pointers, Binary Search, Interactive | Two pointers on a monotone grid (staircase walk) |
+| 1238 | [Circular Permutation in Binary Representation](1238-circular-permutation-in-binary-representation/solution.md) | Medium | Math, Backtracking, Bit Manipulation | Gray code shifted by XOR with start |
+| 1239 | [Maximum Length of a Concatenated String with Unique Characters](1239-maximum-length-of-a-concatenated-string-with-unique-characters/solution.md) | Medium | Array, String, Backtracking, Bit Manipulation | Backtracking over subsets with letter bitmasks |
+| 1247 | [Minimum Swaps to Make Strings Equal](1247-minimum-swaps-to-make-strings-equal/solution.md) | Medium | Math, String, Greedy | Count the two kinds of mismatch and pair them greedily |
+| 1248 | [Count Number of Nice Subarrays](1248-count-number-of-nice-subarrays/solution.md) | Medium | Array, Hash Table, Math, Sliding Window, Prefix Sum | Prefix counts of odd numbers |
+| 1249 | [Minimum Remove to Make Valid Parentheses](1249-minimum-remove-to-make-valid-parentheses/solution.md) | Medium | String, Stack | Stack of open-bracket indexes, drop unmatched brackets |
+| 1253 | [Reconstruct a 2-Row Binary Matrix](1253-reconstruct-a-2-row-binary-matrix/solution.md) | Medium | Array, Greedy, Matrix | Greedy: place the forced 2-columns, then split the 1-columns |
+| 1254 | [Number of Closed Islands](1254-number-of-closed-islands/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill: sink border islands, then count the rest |
+| 1261 | [Find Elements in a Contaminated Binary Tree](1261-find-elements-in-a-contaminated-binary-tree/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree | DFS recovery of heap-style values into a hash set |
+| 1262 | [Greatest Sum Divisible by Three](1262-greatest-sum-divisible-by-three/solution.md) | Medium | Array, Dynamic Programming, Greedy, Sorting | DP over the remainder mod 3 |
+| 1267 | [Count Servers that Communicate](1267-count-servers-that-communicate/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Counting | Row and column counts, two passes |
+| 1268 | [Search Suggestions System](1268-search-suggestions-system/solution.md) | Medium | Array, String, Binary Search, Trie, Sorting, Heap (Priority Queue) | Sort, then lower-bound binary search per prefix |
+| 1276 | [Number of Burgers with No Waste of Ingredients](1276-number-of-burgers-with-no-waste-of-ingredients/solution.md) | Medium | Math | Solve a 2 x 2 linear system, check integrality and signs |
+| 1277 | [Count Square Submatrices with All Ones](1277-count-square-submatrices-with-all-ones/solution.md) | Medium | Array, Dynamic Programming, Matrix | Largest-square DP; each cell's value counts the squares ending there |
+| 1282 | [Group the People Given the Group Size They Belong To](1282-group-the-people-given-the-group-size-they-belong-to/solution.md) | Medium | Array, Hash Table, Greedy | Greedy bucketing by group size |
+| 1283 | [Find the Smallest Divisor Given a Threshold](1283-find-the-smallest-divisor-given-a-threshold/solution.md) | Medium | Array, Binary Search | Binary search on the answer |
+| 1286 | [Iterator for Combination](1286-iterator-for-combination/solution.md) | Medium | String, Backtracking, Design, Iterator | Next combination by advancing an index array |
+| 1288 | [Remove Covered Intervals](1288-remove-covered-intervals/solution.md) | Medium | Array, Sorting | Sort by start, longest first, and track the furthest end |
+| 1291 | [Sequential Digits](1291-sequential-digits/solution.md) | Medium | Enumeration | Enumerate windows of "123456789" by length |
+| 1292 | [Maximum Side Length of a Square with Sum Less than or Equal to Threshold](1292-maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/solution.md) | Medium | Array, Binary Search, Matrix, Prefix Sum | 2D prefix sums, grow the best side by one |
+| 1296 | [Divide Array in Sets of K Consecutive Numbers](1296-divide-array-in-sets-of-k-consecutive-numbers/solution.md) | Medium | Array, Hash Table, Greedy, Sorting | Greedy from the smallest value with a count map |
+| 1297 | [Maximum Number of Occurrences of a Substring](1297-maximum-number-of-occurrences-of-a-substring/solution.md) | Medium | Hash Table, String, Sliding Window | Fixed window of minSize plus a substring count map |
+| 1300 | [Sum of Mutated Array Closest to Target](1300-sum-of-mutated-array-closest-to-target/solution.md) | Medium | Array, Binary Search, Sorting | Sort, then solve for the cap on the right segment |

@@ -386,7 +386,7 @@ flowchart TD
 - [264. Ugly Number II](10-quy-hoach-dong.md#p0264): trường hợp riêng với ba số nguyên tố 2, 3, 5.
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách đã sắp xếp bằng heap, cùng cấu trúc với bài này.
 - [373. Find K Pairs with Smallest Sums](#p0373): sinh k phần tử nhỏ nhất từ nhiều dòng đã sắp xếp bằng heap.
-- [1201. Ugly Number III](https://leetcode.com/problems/ugly-number-iii/): biến thể khác hẳn, giải bằng tìm nhị phân và bao hàm loại trừ.
+- [1201. Ugly Number III](05-toan-va-bit.md#p1201): biến thể khác hẳn, giải bằng tìm nhị phân và bao hàm loại trừ.
 
 ### Bài liên quan (cùng tag)
 

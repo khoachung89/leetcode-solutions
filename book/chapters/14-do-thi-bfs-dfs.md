@@ -104,6 +104,15 @@ flowchart TD
 | 1129 | [Shortest Path with Alternating Colors](#p1129) | Trung bình | BFS over (node, color of last edge) states |
 | 1162 | [As Far from Land as Possible](#p1162) | Trung bình | Multi-source BFS from all land cells |
 | 1192 | [Critical Connections in a Network](#p1192) | Khó | Tarjan's bridge finding (discovery time and low-link, iterative DFS) |
+| 1202 | [Smallest String With Swaps](#p1202) | Trung bình | Union-find components, then sort each component's letters |
+| 1203 | [Sort Items by Groups Respecting Dependencies](#p1203) | Khó | Two-level topological sort (groups, then items) |
+| 1210 | [Minimum Moves to Reach Target with Rotations](#p1210) | Khó | BFS over (row, col, orientation) states |
+| 1254 | [Number of Closed Islands](#p1254) | Trung bình | Flood fill: sink border islands, then count the rest |
+| 1263 | [Minimum Moves to Move a Box to Their Target Location](#p1263) | Khó | 0-1 BFS over (box, player) states |
+| 1267 | [Count Servers that Communicate](#p1267) | Trung bình | Row and column counts, two passes |
+| 1284 | [Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](#p1284) | Khó | BFS over bitmask states |
+| 1293 | [Shortest Path in a Grid with Obstacles Elimination](#p1293) | Khó | BFS over (cell, eliminations left) |
+| 1298 | [Maximum Candies You Can Get from Boxes](#p1298) | Khó | BFS that opens a box once it is both held and unlockable |
 
 ---
 
@@ -652,11 +661,11 @@ Với đồ thị bên phải, ban đầu không môn nào có bậc vào 0, hà
 ### Bài liên quan (cùng tag)
 
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [797. All Paths From Source to Target](#p0797) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
 - [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
-- [851. Loud and Rich](#p0851) (Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 
 ---
 
@@ -727,7 +736,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1203. Sort Items by Groups Respecting Dependencies](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/): sắp xếp tô-pô hai tầng (giữa các nhóm và bên trong nhóm).
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203): sắp xếp tô-pô hai tầng (giữa các nhóm và bên trong nhóm).
 - [2115. Find All Possible Recipes from Given Supplies](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/): Kahn trên đồ thị nguyên liệu → món ăn, với đỉnh là chuỗi.
 - [329. Longest Increasing Path in a Matrix](#p0329): lưới ngầm là một DAG; có thể giải bằng Kahn theo lớp hoặc DFS có ghi nhớ.
 - [310. Minimum Height Trees](#p0310): cùng ý "bóc lớp theo bậc" nhưng trên cây vô hướng, bóc dần từ lá vào tâm.
@@ -738,8 +747,8 @@ flowchart TD
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -820,8 +829,8 @@ flowchart TD
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -903,9 +912,9 @@ flowchart TD
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix, Memoization)
 - [851. Loud and Rich](#p0851) (Array, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -989,7 +998,7 @@ Sắp xếp danh sách kề **giảm dần** để lấy phần tử nhỏ nhấ
 - [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Depth-First Search, Sorting, String)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Heap (Priority Queue), Sorting, String)
 - [721. Accounts Merge](#p0721) (Array, Depth-First Search, Sorting, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [1202. Smallest String With Swaps](#p1202) (Array, Depth-First Search, Sorting, String)
 
 ---
 
@@ -1072,8 +1081,8 @@ flowchart TD
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
-- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 
 ---
 
@@ -1156,10 +1165,10 @@ flowchart LR
 
 - [675. Cut Off Trees for Golf Event](#p0675) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [1263. Minimum Moves to Move a Box to Their Target Location](#p1263) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
-- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix)
 
 ---
 
@@ -1489,7 +1498,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1209. Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/): ngăn xếp `(ký tự, số lượng)` để xóa nhóm `k` ký tự liền nhau.
+- [1209. Remove All Adjacent Duplicates in String II](07-ngan-xep.md#p1209): ngăn xếp `(ký tự, số lượng)` để xóa nhóm `k` ký tự liền nhau.
 - [773. Sliding Puzzle](#p0773): BFS trên trạng thái bàn cờ mã hóa thành chuỗi.
 - [546. Remove Boxes](10-quy-hoach-dong.md#p0546): bài xóa nhóm cùng màu khó hơn, giải bằng DP trên đoạn có thêm chiều.
 
@@ -1743,7 +1752,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [542. 01 Matrix](#p0542): BFS nhiều nguồn trên lưới, nền tảng về khoảng cách trên ô vuông.
-- [1293. Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): BFS với trạng thái mở rộng (vị trí, số lần phá chướng ngại).
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng (vị trí, số lần phá chướng ngại).
 - [864. Shortest Path to Get All Keys](#p0864): phải thu nhiều đích nhưng thứ tự **không** bị ép, nên cần BFS trên (vị trí, tập chìa khóa).
 - [127. Word Ladder](#p0127): BFS tìm đường ngắn nhất trên đồ thị ẩn.
 
@@ -1751,10 +1760,10 @@ flowchart TD
 
 - [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [1263. Minimum Moves to Move a Box to Their Target Location](#p1263) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
-- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix)
 
 ---
 
@@ -2180,12 +2189,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Depth-First Search, Hash Table, Sorting, String, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, String, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
 
 ---
 
@@ -2963,10 +2972,10 @@ flowchart TD
 
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -3049,8 +3058,8 @@ flowchart TD
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -3463,11 +3472,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, String, Union-Find)
+- [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Depth-First Search, Hash Table, String, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 
 ---
 
@@ -3717,7 +3726,7 @@ flowchart TD
 
 - [864. Shortest Path to Get All Keys](#p0864): BFS trên lưới với trạng thái `(ô, tập chìa đã có)`, cùng mẫu bitmask.
 - [943. Find the Shortest Superstring](10-quy-hoach-dong.md#p0943): DP bitmask kiểu người du lịch, có truy vết lời giải.
-- [1293. Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): BFS với trạng thái mở rộng `(ô, số lần phá còn lại)`.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng `(ô, số lần phá còn lại)`.
 - [841. Keys and Rooms](#p0841): phiên bản đơn giản chỉ hỏi có đến được mọi đỉnh không.
 
 ### Bài liên quan (cùng tag)
@@ -3813,10 +3822,10 @@ flowchart TD
 
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [207. Course Schedule](#p0207) (Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Depth-First Search, Graph Theory, Topological Sort)
 - [332. Reconstruct Itinerary](#p0332) (Array, Depth-First Search, Graph Theory)
-- [399. Evaluate Division](#p0399) (Array, Depth-First Search, Graph Theory)
 
 ---
 
@@ -3977,17 +3986,17 @@ Nếu đánh dấu theo ô, bước thứ hai vào `(0,2)` sẽ bị chặn và 
 ### Bài nâng cao gợi ý
 
 - [847. Shortest Path Visiting All Nodes](#p0847): BFS trên trạng thái (đỉnh, tập đỉnh đã thăm), cùng khuôn bitmask.
-- [1293. Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): thêm "số lần phá tường còn lại" vào trạng thái BFS.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): thêm "số lần phá tường còn lại" vào trạng thái BFS.
 - [773. Sliding Puzzle](#p0773): cả bàn cờ là một trạng thái BFS.
 
 ### Bài liên quan (cùng tag)
 
+- [1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](#p1284) (Array, Bit Manipulation, Breadth-First Search, Matrix)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
 - [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
 - [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
-- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
 
 ---
 
@@ -4327,7 +4336,7 @@ flowchart TD
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+- [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -4413,7 +4422,7 @@ flowchart TD
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+- [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -5010,7 +5019,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [130. Surrounded Regions](#p0130): cùng mẫu loang từ mép, nhưng phải sửa lưới tại chỗ.
-- [1254. Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/): đếm số **đảo** bị kẹt thay vì số ô, vai trò đất và nước đổi chỗ.
+- [1254. Number of Closed Islands](#p1254): đếm số **đảo** bị kẹt thay vì số ô, vai trò đất và nước đổi chỗ.
 - [417. Pacific Atlantic Water Flow](#p0417): loang ngược từ hai mép khác nhau rồi lấy giao.
 
 ### Bài liên quan (cùng tag)
@@ -5369,8 +5378,8 @@ flowchart TD
 - [721. Accounts Merge](#p0721) (String, Union-Find)
 - [839. Similar String Groups](#p0839) (String, Union-Find)
 - [990. Satisfiability of Equality Equations](#p0990) (String, Union-Find)
+- [1202. Smallest String With Swaps](#p1202) (String, Union-Find)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
 
 ---
 
@@ -5457,7 +5466,7 @@ flowchart TD
 - [200. Number of Islands](#p0200): duyệt lưới bằng BFS/DFS, bài nền tảng.
 - [994. Rotting Oranges](#p0994): BFS nhiều nguồn, đếm số lớp.
 - [127. Word Ladder](#p0127): BFS trên đồ thị ẩn mà các cạnh phải tự sinh ra.
-- [1293. Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): BFS với trạng thái mở rộng (vị trí + số lần phá chặn còn lại).
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng (vị trí + số lần phá chặn còn lại).
 
 ### Bài liên quan (cùng tag)
 
@@ -5538,7 +5547,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1091. Shortest Path in Binary Matrix](#p1091): BFS cơ bản trên lưới để ôn lại nền tảng.
-- [1293. Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): trạng thái `(ô, số lần phá tường còn lại)`.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): trạng thái `(ô, số lần phá tường còn lại)`.
 - [864. Shortest Path to Get All Keys](#p0864): trạng thái `(ô, mặt nạ chìa khóa)`, mở rộng mạnh hơn.
 - [787. Cheapest Flights Within K Stops](#p0787): thêm số điểm dừng vào trạng thái, lần này có trọng số.
 
@@ -5725,3 +5734,801 @@ flowchart TD
 - [310. Minimum Height Trees](#p0310) (Depth-First Search, Graph Theory)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Depth-First Search, Graph Theory)
 - [332. Reconstruct Itinerary](#p0332) (Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p1202"></a>1202. Smallest String With Swaps
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-string-with-swaps/) · [Lời giải 4 ngôn ngữ](../../medium/1202-smallest-string-with-swaps/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi và danh sách các cặp chỉ số; mỗi cặp cho phép đổi chỗ hai ký tự ở hai vị trí đó, bao nhiêu lần cũng được. Tìm chuỗi nhỏ nhất theo thứ tự từ điển có thể tạo ra.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng mọi phép đổi, duyệt toàn bộ các chuỗi đạt được: số trạng thái có thể lên tới n!, không khả thi.
+- **Câu hỏi mở khóa:** với các cặp đã cho, những vị trí nào **thực sự trao đổi được ký tự** với nhau? Nếu đổi được `0 ↔ 3` và `3 ↔ 2` thì bằng cách đổi qua trung gian, ký tự ở 0 cũng đi tới được vị trí 2.
+- Xem mỗi chỉ số là một đỉnh, mỗi cặp là một cạnh. Trong một **thành phần liên thông**, các phép đổi dọc theo cạnh sinh ra được **mọi hoán vị** của các ký tự trong thành phần đó. Còn giữa hai thành phần khác nhau thì không ký tự nào đi qua được.
+- Vậy bài toán tách thành các bài nhỏ độc lập: với mỗi thành phần, muốn chuỗi nhỏ nhất thì đặt các ký tự **đã sắp xếp tăng dần** vào các vị trí **tăng dần** của thành phần đó. Đây là tham lam đúng vì vị trí nhỏ hơn có ảnh hưởng lớn hơn tới thứ tự từ điển.
+- Tìm thành phần liên thông: DFS/BFS hay **union-find** đều được; union-find gọn vì dữ liệu cho dưới dạng danh sách cạnh.
+
+### Kiến thức cần có trước
+
+- Đồ thị, thành phần liên thông.
+- Union-find (disjoint set union) với nén đường đi.
+- So sánh chuỗi theo thứ tự từ điển; sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "dcab"`, cặp `[0,3]`, `[1,2]`, `[0,2]`: mọi chỉ số nối thành một thành phần.
+
+```mermaid
+flowchart LR
+    I0["0: d"] --- I3["3: b"]
+    I1["1: c"] --- I2["2: a"]
+    I0 --- I2
+```
+
+Cả bốn vị trí cùng một thành phần, nên sắp xếp toàn bộ ký tự: `abcd`.
+
+Nếu chỉ có hai cặp `[0,3]` và `[1,2]`, ta có hai thành phần:
+
+```mermaid
+flowchart TD
+    S["s = d c a b"] --> G1["Nhóm {0, 3}: ký tự d, b<br/>sắp xếp: b, d"]
+    S --> G2["Nhóm {1, 2}: ký tự c, a<br/>sắp xếp: a, c"]
+    G1 --> W1["vị trí 0 = b, vị trí 3 = d"]
+    G2 --> W2["vị trí 1 = a, vị trí 2 = c"]
+    W1 --> R(["bacd"])
+    W2 --> R
+```
+
+### Các bước giải
+
+1. Khởi tạo union-find cho `n` chỉ số; hợp hai đầu của mỗi cặp.
+2. Duyệt `i` từ 0 đến `n - 1`, thêm `i` vào nhóm của gốc `find(i)`. Vì duyệt tăng dần nên chỉ số trong mỗi nhóm đã có thứ tự.
+3. Với mỗi nhóm: lấy các ký tự tại các chỉ số của nhóm, sắp xếp, rồi ghi lần lượt trở lại các chỉ số đó.
+4. Ghép mảng ký tự thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + m·α(n)) với `m` cặp: union-find gần tuyến tính, phần sắp xếp chiếm ưu thế.
+- **Bộ nhớ:** O(n) cho mảng cha, các nhóm và kết quả.
+
+### Sau bài này bạn nên biết
+
+- "Đổi chỗ bao nhiêu lần cũng được" trên các cặp cố định gần như luôn có nghĩa là: **trong mỗi thành phần liên thông, sắp xếp tùy ý**.
+- Mẫu **gom nhóm bằng union-find rồi xử lý từng nhóm** xuất hiện rất nhiều trong bài đồ thị.
+- Cặp `[i, i]` hay cặp lặp lại không gây hại: union-find tự bỏ qua.
+- Có thể thay sắp xếp bằng đếm 26 chữ cái cho mỗi nhóm để đạt O(n) phần ghi lại, nhưng sắp xếp đã đủ nhanh.
+
+### Bài nâng cao gợi ý
+
+- [547. Number of Provinces](#p0547): bài nhập môn đếm thành phần liên thông bằng union-find.
+- [721. Accounts Merge](#p0721): gom nhóm bằng union-find rồi sắp xếp trong từng nhóm, rất giống bài này.
+- [1722. Minimize Hamming Distance After Swap Operations](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/): cùng mô hình cặp đổi chỗ, nhưng so khớp với một mảng đích trong mỗi thành phần.
+- [839. Similar String Groups](#p0839): thành phần liên thông giữa các chuỗi, cạnh được định nghĩa bằng phép đổi hai ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Sorting, String, Union-Find)
+- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, String, Union-Find)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+
+---
+
+## <a id="p1203"></a>1203. Sort Items by Groups Respecting Dependencies
+
+**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) · [Lời giải 4 ngôn ngữ](../../hard/1203-sort-items-by-groups-respecting-dependencies/)
+
+### Bài toán hỏi gì
+
+Có `n` món đồ, mỗi món thuộc một nhóm (hoặc không thuộc nhóm nào), cùng một danh sách quy tắc "món `j` phải đứng trước món `i`". Hãy xếp tất cả thành một hàng sao cho mọi quy tắc được giữ và các món cùng nhóm đứng liền nhau thành một khối. Nếu không xếp được thì trả về danh sách rỗng.
+
+### Cách nghĩ
+
+- **Nếu bỏ ràng buộc nhóm**, đây chỉ là sắp xếp tô-pô quen thuộc trên đồ thị món đồ ([210. Course Schedule II](#p0210)). Cái khó là yêu cầu "cùng nhóm thì liền nhau": một thứ tự tô-pô bất kỳ có thể xen món nhóm A vào giữa khối nhóm B.
+- **Thử ngây thơ:** sinh thứ tự tô-pô rồi "dồn" các món cùng nhóm lại. Dồn có thể phá vỡ quy tắc giữa hai nhóm, và sửa lại thì rối. Cần nhìn bài toán theo cấu trúc của đáp án.
+- **Câu hỏi then chốt:** một đáp án hợp lệ trông như thế nào? Nó là một **dãy các khối nhóm**, và trong mỗi khối là một **dãy các món**. Hai tầng này độc lập với nhau:
+  - Quy tắc `j trước i` với `j`, `i` **khác nhóm** chỉ nói một điều: khối của nhóm `j` phải đứng trước khối của nhóm `i`. Đó là một cạnh giữa hai nhóm.
+  - Quy tắc `j trước i` **cùng nhóm** chỉ ảnh hưởng thứ tự bên trong khối đó.
+- Vậy ta cần **hai lần sắp xếp tô-pô**: một trên đồ thị nhóm, một trên đồ thị món. Có chu trình ở bất kỳ tầng nào thì vô nghiệm.
+- **Mẹo gộp trường hợp đặc biệt:** món không có nhóm (`-1`) được cấp một nhóm riêng chỉ có mình nó (`m, m+1, ...`). Sau đó mọi món đều có nhóm, không còn nhánh `if` lắt nhắt.
+- **Ghép hai tầng:** duyệt thứ tự tô-pô của các món, thả từng món vào "xô" của nhóm nó. Mỗi xô là một dãy con của thứ tự tô-pô hợp lệ nên vẫn tôn trọng mọi quy tắc bên trong nhóm. Cuối cùng nối các xô theo thứ tự tô-pô của nhóm.
+- **Một cái bẫy:** đồ thị món không có chu trình chưa đủ. Ví dụ nhóm 0 = {0, 2}, nhóm 1 = {1, 3}, quy tắc 0 → 1 → 2: không có chu trình giữa các món, nhưng nhóm 0 → nhóm 1 → nhóm 0 là chu trình, nên không thể giữ hai khối liền nhau.
+
+### Kiến thức cần có trước
+
+- Sắp xếp tô-pô bằng thuật toán Kahn (đếm bậc vào, hàng đợi các đỉnh bậc 0) và cách phát hiện chu trình: [207. Course Schedule](#p0207), [210. Course Schedule II](#p0210).
+- Biểu diễn đồ thị có hướng bằng danh sách kề.
+- Ý tưởng "nén" nhiều đỉnh thành một siêu đỉnh (ở đây: nhóm).
+
+### Ý tưởng và sơ đồ
+
+Luồng tổng thể:
+
+```mermaid
+flowchart TD
+    A["Cấp nhóm riêng cho mỗi món có group = -1"] --> B["Với mỗi quy tắc j trước i:<br/>thêm cạnh j → i vào đồ thị món"]
+    B --> C{"group[j] khác group[i]?"}
+    C -- "Có" --> D["thêm cạnh group[j] → group[i]<br/>vào đồ thị nhóm"]
+    C -- "Không" --> E["chỉ ảnh hưởng bên trong khối"]
+    D --> F["Kahn trên đồ thị món và đồ thị nhóm"]
+    E --> F
+    F --> G{"Tầng nào có chu trình?"}
+    G -- "Có" --> H(["trả về []"])
+    G -- "Không" --> I["Thả món vào xô theo thứ tự tô-pô món"]
+    I --> J(["Nối các xô theo thứ tự tô-pô nhóm"])
+```
+
+Ví dụ mẫu: `n = 8`, `m = 2`, `group = [-1,-1,1,0,0,1,0,-1]`, quy tắc: 6 trước 1, 5 trước 2, 6 trước 3, 3 và 6 trước 4. Các món 0, 1, 7 không có nhóm nên nhận nhóm 2, 3, 4. Đồ thị nhóm thu được:
+
+```mermaid
+flowchart LR
+    G0["nhóm 0<br/>{3, 4, 6}"] -- "6 trước 1" --> G3["nhóm 3<br/>{1}"]
+    G1["nhóm 1<br/>{2, 5}"]
+    G2["nhóm 2<br/>{0}"]
+    G4["nhóm 4<br/>{7}"]
+    G0 -. "bên trong khối:<br/>6 → 3 → 4" .-> G0
+    G1 -. "bên trong khối:<br/>5 → 2" .-> G1
+```
+
+Một thứ tự nhóm hợp lệ: 0, 1, 2, 4, 3. Bên trong nhóm 0 lấy 6, 3, 4; nhóm 1 lấy 5, 2. Kết quả `[6, 3, 4, 5, 2, 0, 7, 1]`. Đáp án không duy nhất, nên bộ kiểm thử dùng một bộ kiểm tra riêng: nó tự xác định có lời giải hay không, rồi kiểm tra kết quả là hoán vị, các nhóm liền khối và mọi quy tắc được giữ.
+
+### Các bước giải
+
+1. Với mỗi món có `group[i] = -1`, gán `group[i] = m` rồi tăng `m`.
+2. Dựng đồ thị món (cạnh `j → i`) và đồ thị nhóm (cạnh `group[j] → group[i]` khi hai nhóm khác nhau), đếm bậc vào cho cả hai.
+3. Chạy Kahn trên từng đồ thị. Nếu một lần không xếp được đủ đỉnh, trả về `[]`.
+4. Duyệt thứ tự món, đưa mỗi món vào xô `group[món]`.
+5. Duyệt thứ tự nhóm, nối các xô lại và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m + E) với E là tổng số quy tắc: dựng hai đồ thị và hai lần Kahn đều tuyến tính.
+- **Bộ nhớ:** O(n + m + E) cho danh sách kề, mảng bậc vào và các xô.
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án có **cấu trúc hai tầng** (khối rồi phần tử trong khối), hãy tách ràng buộc theo tầng và giải từng tầng riêng.
+- Cạnh giữa hai phần tử khác nhóm "nâng lên" thành cạnh giữa hai nhóm; cạnh cùng nhóm thì bỏ qua ở tầng nhóm (không được thêm khuyên `g → g`, nếu không Kahn sẽ báo chu trình giả).
+- Cấp nhóm riêng cho phần tử "lẻ loi" là một mẹo chuẩn hóa dữ liệu giúp mã gọn.
+- Cạnh trùng lặp giữa hai nhóm không sao với Kahn, miễn là bậc vào được đếm cùng số lần.
+- Phải kiểm tra chu trình ở **cả hai** tầng.
+
+### Bài nâng cao gợi ý
+
+- [210. Course Schedule II](#p0210): sắp xếp tô-pô một tầng, nền tảng của bài này.
+- [2392. Build a Matrix With Conditions](https://leetcode.com/problems/build-a-matrix-with-conditions/): hai lần sắp xếp tô-pô độc lập (hàng và cột) rồi ghép kết quả.
+- [1857. Largest Color Value in a Directed Graph](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/): Kahn kết hợp quy hoạch động trên DAG, vẫn phải phát hiện chu trình.
+- [802. Find Eventual Safe States](#p0802): phân tích chu trình trên đồ thị có hướng bằng Kahn trên đồ thị ngược.
+
+### Bài liên quan (cùng tag)
+
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [797. All Paths From Source to Target](#p0797) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory)
+- [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+
+---
+
+## <a id="p1210"></a>1210. Minimum Moves to Reach Target with Rotations
+
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-reach-target-with-rotations/) · [Lời giải 4 ngôn ngữ](../../hard/1210-minimum-moves-to-reach-target-with-rotations/)
+
+### Bài toán hỏi gì
+
+Một con rắn dài hai ô bắt đầu nằm ngang ở góc trên trái của lưới `n x n` có các ô bị chặn. Mỗi bước nó có thể trượt sang phải, trượt xuống, hoặc xoay 90 độ quanh ô đuôi (từ ngang sang dọc theo chiều kim đồng hồ, từ dọc sang ngang ngược chiều) nếu các ô cần thiết trống. Tìm số bước ít nhất để nó nằm ngang ở góc dưới phải, hoặc -1 nếu không thể.
+
+### Cách nghĩ
+
+- **Đọc ra cấu trúc:** "số bước ít nhất" và mỗi bước có chi phí 1 là dấu hiệu của **BFS**. Câu hỏi duy nhất là: **trạng thái là gì?**
+- Vị trí một ô không đủ vì con rắn chiếm hai ô. Nhưng biết ô đuôi `(r, c)` và **hướng** (ngang hay dọc) là biết luôn ô đầu: ngang thì đầu ở `(r, c+1)`, dọc thì đầu ở `(r+1, c)`. Trạng thái `(r, c, hướng)` có tối đa `2n²` giá trị, nhỏ.
+- Mỗi bước di chuyển chỉ là một cạnh trong đồ thị trạng thái. Phần khó của bài là liệt kê **chính xác điều kiện** của từng bước:
+  - Đang ngang: trượt phải cần ô `(r, c+2)` trống; trượt xuống và xoay sang dọc **cùng cần** hai ô `(r+1, c)` và `(r+1, c+1)` trống.
+  - Đang dọc: trượt xuống cần ô `(r+2, c)` trống; trượt phải và xoay sang ngang **cùng cần** hai ô `(r, c+1)` và `(r+1, c+1)` trống.
+- Nhận xét "xoay cần đúng các ô mà trượt vuông góc cần" giúp code gọn: một điều kiện mở ra hai bước.
+- Không có bước đi lên hay sang trái, nhưng vẫn cần tập `seen` vì hai trạng thái có thể tới cùng một trạng thái theo các đường khác nhau (và xoay qua lại tạo chu trình).
+
+### Kiến thức cần có trước
+
+- BFS trên lưới theo từng tầng để đếm số bước ([1091. Shortest Path in Binary Matrix](#p1091)).
+- Mã hóa trạng thái nhiều thành phần thành một khóa (tuple hoặc số nguyên).
+
+### Ý tưởng và sơ đồ
+
+Các bước đi từ một trạng thái, cùng ô phải trống:
+
+```mermaid
+flowchart TD
+    S{"Hướng hiện tại?"} -- "Ngang: đuôi (r,c), đầu (r,c+1)" --> H1["(r, c+2) trống<br/>→ trượt phải: (r, c+1, ngang)"]
+    S -- "Ngang" --> H2["(r+1, c) và (r+1, c+1) trống<br/>→ trượt xuống: (r+1, c, ngang)<br/>→ xoay: (r, c, dọc)"]
+    S -- "Dọc: đuôi (r,c), đầu (r+1,c)" --> V1["(r+2, c) trống<br/>→ trượt xuống: (r+1, c, dọc)"]
+    S -- "Dọc" --> V2["(r, c+1) và (r+1, c+1) trống<br/>→ trượt phải: (r, c+1, dọc)<br/>→ xoay: (r, c, ngang)"]
+```
+
+BFS theo tầng trên lưới 3 x 3 toàn ô trống (đích là `(2, 1, ngang)`):
+
+```mermaid
+flowchart LR
+    T0["Tầng 0<br/>(0,0,ngang)"] --> T1["Tầng 1<br/>(0,1,ngang)<br/>(1,0,ngang)<br/>(0,0,dọc)"]
+    T1 --> T2["Tầng 2<br/>(1,1,ngang), (2,0,ngang)<br/>(0,1,dọc), (1,0,dọc), ..."]
+    T2 --> T3(["Tầng 3: gặp (2,1,ngang)<br/>đáp án 3"])
+```
+
+### Các bước giải
+
+1. Đưa trạng thái bắt đầu `(0, 0, ngang)` vào hàng đợi và tập `seen`.
+2. BFS theo tầng; `moves` là số tầng đã đi.
+3. Lấy một trạng thái ra; nếu là `(n-1, n-2, ngang)` thì trả về `moves`.
+4. Sinh các trạng thái kế tiếp theo bảng điều kiện ở trên; trạng thái nào chưa gặp thì đánh dấu và đẩy vào hàng đợi.
+5. Hàng đợi rỗng mà chưa tới đích: trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi trong `2n²` trạng thái được xử lý một lần, mỗi lần O(1).
+- **Bộ nhớ:** O(n²) cho tập đã thăm và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Khi đối tượng chiếm nhiều ô hoặc có hướng, **mở rộng trạng thái** (thêm hướng, thêm chìa khóa, thêm số lần phá tường...) rồi BFS như bình thường.
+- Bài khó thường khó ở **liệt kê luật di chuyển cho đúng**, không phải ở thuật toán. Viết ra một bảng điều kiện trước khi code.
+- Đánh dấu `seen` ngay khi đẩy vào hàng đợi, không phải khi lấy ra, để tránh đẩy trùng.
+- Kiểm tra biên (`r+2 < n`, `c+2 < n`) trước khi đọc lưới.
+
+### Bài nâng cao gợi ý
+
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng thêm số lần phá chướng ngại còn lại.
+- [864. Shortest Path to Get All Keys](#p0864): trạng thái gồm vị trí và tập chìa khóa dạng bitmask.
+- [773. Sliding Puzzle](#p0773): BFS trên trạng thái là toàn bộ bàn cờ.
+- [1091. Shortest Path in Binary Matrix](#p1091): BFS lưới cơ bản với tám hướng, nên làm trước.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p1254"></a>1254. Number of Closed Islands
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-closed-islands/) · [Lời giải 4 ngôn ngữ](../../medium/1254-number-of-closed-islands/)
+
+### Bài toán hỏi gì
+
+Lưới gồm đất (`0`) và nước (`1`). Một vùng đất liền theo bốn hướng được gọi là **khép kín** nếu không ô nào của nó nằm trên mép lưới, tức là bị nước bao quanh hoàn toàn. Đếm số vùng khép kín.
+
+### Cách nghĩ
+
+- Đây là [200. Number of Islands](#p0200) với một điều kiện thêm: đảo chạm mép không được tính. Chú ý ký hiệu bị đảo ngược: ở đây `0` mới là đất.
+- **Cách 1:** loang từng đảo và vừa loang vừa kiểm tra "có ô nào chạm mép không". Làm được, nhưng phải cẩn thận: dù phát hiện chạm mép vẫn phải loang hết đảo, nếu dừng sớm thì phần còn lại sẽ bị đếm thành đảo mới.
+- **Câu hỏi then chốt:** đảo nào *chắc chắn không khép kín*? Chính là các đảo chứa ít nhất một ô mép. Vậy hãy **loại chúng trước**: loang từ mọi ô đất trên mép và "đánh chìm" cả đảo thành nước.
+- Sau bước đó, mọi vùng đất còn lại đều không chạm mép, nên mỗi vùng là một đảo khép kín. Phần còn lại chỉ là đếm đảo như bài gốc. Tách hai mối quan tâm làm mã đơn giản và khó sai hơn.
+- Đây là cùng ý tưởng "loang từ biên" của [130. Surrounded Regions](#p0130).
+
+### Kiến thức cần có trước
+
+- Đếm thành phần liên thông trên lưới bằng loang (flood fill) ([200. Number of Islands](#p0200)).
+- Loang từ biên để loại vùng nối ra ngoài ([130. Surrounded Regions](#p0130)).
+- DFS bằng ngăn xếp tường minh để tránh tràn đệ quy.
+
+### Ý tưởng và sơ đồ
+
+Hai pha của thuật toán:
+
+```mermaid
+flowchart TD
+    A["Pha 1: duyệt các ô trên mép"] --> B{"Ô là đất (0)?"}
+    B -- "Có" --> C["Loang và đánh chìm cả đảo<br/>(đổi 0 thành 1)"]
+    B -- "Không" --> A
+    C --> A
+    A -- "Hết mép" --> D["Pha 2: duyệt các ô bên trong"]
+    D --> E{"Ô là đất?"}
+    E -- "Có" --> F["count += 1<br/>loang và đánh chìm đảo này"]
+    E -- "Không" --> D
+    F --> D
+    D -- "Hết lưới" --> R(["Trả về count"])
+```
+
+Ví dụ lưới nhỏ (`0` là đất, `1` là nước):
+
+```mermaid
+flowchart LR
+    G0["Ban đầu<br/>0 1 1 1 0<br/>1 0 1 0 1<br/>1 1 1 1 1"] --> G1["Sau pha 1<br/>hai ô góc trên chạm mép<br/>bị đánh chìm"]
+    G1 --> G2["Pha 2<br/>còn (1,1) và (1,3)<br/>mỗi ô là một đảo"]
+    G2 --> R(["2 đảo khép kín"])
+```
+
+### Các bước giải
+
+1. Viết hàm `sink(r, c)`: dùng ngăn xếp, đổi mọi ô đất liên thông với `(r, c)` thành nước.
+2. Với mọi ô trên mép là đất: gọi `sink`.
+3. Duyệt các ô bên trong; gặp ô đất thì tăng `count` và gọi `sink`.
+4. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô bị đánh chìm nhiều nhất một lần.
+- **Bộ nhớ:** O(m·n) cho ngăn xếp trong trường hợp xấu nhất; lưới được sửa tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"loại phần bị loại trước"**: xử lý điều kiện loại trừ (chạm biên) như một pha riêng, phần còn lại trở thành bài quen thuộc.
+- Khi loang để đếm, luôn loang **hết** thành phần, đừng dừng giữa chừng.
+- Đọc kỹ ký hiệu: bài này `0` là đất, ngược với [200. Number of Islands](#p0200).
+- Có thể giải bằng Union-Find với một nút ảo "mép lưới", nhưng loang đơn giản hơn.
+
+### Bài nâng cao gợi ý
+
+- [1020. Number of Enclaves](#p1020): cùng kỹ thuật, nhưng đếm số **ô** không thể ra mép thay vì số đảo.
+- [695. Max Area of Island](#p0695): loang để tính diện tích mỗi đảo.
+- [1905. Count Sub Islands](https://leetcode.com/problems/count-sub-islands/): loang trên một lưới, kiểm tra điều kiện trên lưới kia.
+- [827. Making A Large Island](#p0827): gán nhãn đảo rồi thử lấp từng ô nước.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p1263"></a>1263. Minimum Moves to Move a Box to Their Target Location
+
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-move-a-box-to-their-target-location/) · [Lời giải 4 ngôn ngữ](../../hard/1263-minimum-moves-to-move-a-box-to-their-target-location/)
+
+### Bài toán hỏi gì
+
+Trên một lưới có tường, người chơi đi tự do qua các ô trống và có thể **đẩy** chiếc hộp bằng cách bước vào ô của nó (hộp trượt thêm một ô cùng hướng, nếu ô đó trống). Tìm số lần đẩy ít nhất để đưa hộp tới đích, hoặc `-1` nếu không thể. Đây là một màn Sokoban thu nhỏ.
+
+### Cách nghĩ
+
+- **Ý đầu tiên:** BFS trên vị trí hộp, mỗi bước là một lần đẩy. Nhưng một lần đẩy chỉ thực hiện được khi người chơi **đứng được ở phía đối diện** của hộp, và việc đó phụ thuộc vào chỗ người chơi đang đứng: hộp có thể chắn đường. Chỉ vị trí hộp thì **chưa đủ để mô tả trạng thái**.
+- **Câu hỏi then chốt:** trạng thái tối thiểu nào quyết định hoàn toàn tương lai? Đó là cặp **(ô của hộp, ô của người chơi)**. Với lưới 20 x 20 có tối đa 400 · 400 = 160.000 cặp, hoàn toàn duyệt được.
+- **Chi phí không đều:** người chơi đi bộ thì **không tính**, chỉ đẩy mới tính 1. Đây là bài đường đi ngắn nhất với trọng số cạnh 0 hoặc 1. BFS thường sai (nó đếm cả bước đi), Dijkstra đúng nhưng thừa; công cụ vừa vặn là **0-1 BFS**.
+- Cài 0-1 BFS theo **từng tầng**: tầng `d` chứa các trạng thái đạt được với đúng `d` lần đẩy. Trong khi xử lý tầng, bước đi bộ (chi phí 0) được nối vào **chính tầng đó**, còn bước đẩy (chi phí 1) đi vào **tầng sau**. Một trạng thái được chốt ở lần đầu tiên lấy ra, giống Dijkstra.
+- Một cách khác hay gặp: BFS trên (hộp, hướng người chơi đứng), mỗi lần kiểm tra người chơi có đi tới phía cần đứng không bằng một BFS phụ. Ý tưởng giống nhau, chỉ khác cách đóng gói trạng thái.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới để tìm đường ngắn nhất không trọng số.
+- Mã hoá một cặp ô thành một số: `box · cells + player`.
+- Ý tưởng Dijkstra: chốt trạng thái khi lấy ra với chi phí nhỏ nhất; 0-1 BFS là trường hợp đặc biệt khi trọng số chỉ là 0 hoặc 1.
+
+### Ý tưởng và sơ đồ
+
+Từ một trạng thái (hộp B, người P), xét bốn hướng:
+
+```mermaid
+flowchart TD
+    S["Lấy trạng thái (B, P) ở tầng d"] --> V{"Đã chốt rồi?"}
+    V -- "Có" --> S
+    V -- "Không" --> T{"B là đích?"}
+    T -- "Có" --> R(["Trả về d"])
+    T -- "Không" --> D["Với mỗi hướng: Q = ô kế bên P"]
+    D --> W{"Q trống và Q khác B?"}
+    W -- "Có" --> Z["Đi bộ, chi phí 0:<br/>nối (B, Q) vào tầng d"]
+    W -- "Không, Q là B" --> PU{"Ô sau hộp trống?"}
+    PU -- "Có" --> O["Đẩy, chi phí 1:<br/>nối (ô sau hộp, B) vào tầng d+1"]
+    PU -- "Không" --> D
+```
+
+Các tầng nối tiếp nhau; mỗi tầng tự "loang" bằng các bước đi bộ trước khi sinh ra tầng sau:
+
+```mermaid
+flowchart LR
+    L0["Tầng 0<br/>vị trí đầu + mọi chỗ<br/>người đi tới được"] -- "đẩy" --> L1["Tầng 1<br/>sau 1 lần đẩy<br/>+ đi bộ tiếp"]
+    L1 -- "đẩy" --> L2["Tầng 2"]
+    L2 -- "..." --> LK["Tầng có hộp ở đích<br/>đáp án = số tầng"]
+```
+
+Tại sao đúng: mọi trạng thái trong tầng `d` đều có chi phí `d`, và tầng `d` được xử lý xong hẳn trước tầng `d + 1`. Vì vậy lần đầu ta lấy ra một trạng thái chính là với số lần đẩy nhỏ nhất.
+
+### Các bước giải
+
+1. Tìm ô người chơi `S`, hộp `B`, đích `T`; `cells = m · n`.
+2. Tạo mảng `seen` kích thước `cells²`, tầng hiện tại `[B · cells + S]`, `pushes = 0`.
+3. Khi tầng còn phần tử: lấy lần lượt (mảng có thể dài thêm trong lúc duyệt); bỏ qua nếu đã chốt, ngược lại chốt nó.
+4. Nếu hộp ở `T`, trả về `pushes`.
+5. Với mỗi hướng: ô trống không phải hộp thì nối vào tầng hiện tại; nếu là hộp và ô sau hộp trống thì nối trạng thái mới vào tầng sau.
+6. Hết tầng: chuyển sang tầng sau, `pushes += 1`. Hết mọi tầng: trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((m·n)²), mỗi cặp (hộp, người) được chốt một lần với 4 hướng.
+- **Bộ nhớ:** O((m·n)²) cho `seen` và các tầng.
+
+### Sau bài này bạn nên biết
+
+- **Chọn trạng thái là bước khó nhất của BFS:** nếu kết quả của một bước phụ thuộc vào thứ gì đó, thứ đó phải nằm trong trạng thái.
+- Trọng số chỉ có 0 và 1 thì dùng **0-1 BFS** (deque hoặc theo tầng), O(V + E), thay cho Dijkstra.
+- Trong 0-1 BFS, một trạng thái có thể được nối vào nhiều lần; hãy chốt khi **lấy ra**, không chốt khi nối vào.
+- Mã hoá cặp toạ độ thành một số nguyên giúp mảng `seen` gọn và nhanh hơn tập các bộ.
+
+### Bài nâng cao gợi ý
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/): bài 0-1 BFS kinh điển trên lưới.
+- [2290. Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/): 0-1 BFS, phá chướng ngại tốn 1, đi qua ô trống tốn 0.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng (ô, số lần phá còn lại).
+- [864. Shortest Path to Get All Keys](#p0864): BFS với trạng thái (ô, tập chìa khoá dạng bitmask).
+
+### Bài liên quan (cùng tag)
+
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [675. Cut Off Trees for Golf Event](#p0675) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Heap (Priority Queue), Matrix)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p1267"></a>1267. Count Servers that Communicate
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-servers-that-communicate/) · [Lời giải 4 ngôn ngữ](../../medium/1267-count-servers-that-communicate/)
+
+### Bài toán hỏi gì
+
+Một lưới 0/1, ô có giá trị 1 là một máy chủ. Hai máy chủ liên lạc được nếu chúng nằm cùng hàng hoặc cùng cột. Đếm số máy chủ liên lạc được với ít nhất một máy chủ khác.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi máy chủ, quét cả hàng và cả cột của nó để tìm máy chủ khác. Mỗi lần quét O(m + n), tổng O(m·n·(m + n)).
+- **Cám dỗ sai hướng:** nhãn của bài có DFS, BFS, Union-Find, nên dễ nghĩ phải tìm thành phần liên thông. Nhưng câu hỏi chỉ là "máy chủ này có **cô lập** không?", không hỏi nhóm lớn bao nhiêu.
+- **Quan sát then chốt:** một máy chủ ở `(i, j)` cô lập khi và chỉ khi nó là máy chủ **duy nhất** trong hàng `i` **và** duy nhất trong cột `j`. Điều kiện này chỉ phụ thuộc vào **số lượng** máy chủ trên hàng và trên cột.
+- Vậy đếm trước số máy chủ trên mỗi hàng, mỗi cột (một lượt), rồi lượt thứ hai trả lời câu hỏi cho từng ô trong O(1). Đây là mẫu **tiền xử lý đếm theo hàng/cột**.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều.
+- Mảng đếm (counting) thay cho bảng băm khi khóa là chỉ số nhỏ.
+- Phép "hoặc" logic: chỉ cần một trong hai điều kiện đúng.
+
+### Ý tưởng và sơ đồ
+
+Lưới ví dụ (`S` là máy chủ):
+
+```
+S S . .     hàng 0: 2
+. . S .     hàng 1: 1
+. . S .     hàng 2: 1
+. . . S     hàng 3: 1
+cột: 1 1 2 1
+```
+
+- `(0,0)`, `(0,1)`: hàng 0 có 2 máy, liên lạc được.
+- `(1,2)`, `(2,2)`: cột 2 có 2 máy, liên lạc được.
+- `(3,3)`: hàng 3 chỉ 1, cột 3 chỉ 1, cô lập.
+- Đáp án: 4.
+
+```mermaid
+flowchart TD
+    A["Lượt 1: đếm rows[i], cols[j]"] --> B["Lượt 2: xét từng máy chủ (i, j)"]
+    B --> Q{"rows[i] > 1<br/>hoặc cols[j] > 1?"}
+    Q -- "Có" --> C["count += 1"]
+    Q -- "Không" --> D["Cô lập, bỏ qua"]
+    C --> B
+    D --> B
+    B -- "hết ô" --> R(["Trả về count"])
+```
+
+So sánh hai cách:
+
+```mermaid
+flowchart LR
+    N["Quét hàng và cột<br/>cho từng máy chủ"] --> NC["O(m·n·(m+n))"]
+    P["Đếm trước theo<br/>hàng và cột"] --> PC["O(m·n)"]
+```
+
+### Các bước giải
+
+1. Tạo `rows` dài `m`, `cols` dài `n`, toàn 0.
+2. Lượt 1: mỗi ô bằng 1 thì tăng `rows[i]` và `cols[j]`.
+3. Lượt 2: mỗi ô bằng 1 mà `rows[i] > 1` hoặc `cols[j] > 1` thì tăng `count`.
+4. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), hai lượt duyệt lưới.
+- **Bộ nhớ:** O(m + n) cho hai mảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ câu hỏi trước khi chọn kỹ thuật: "có cô lập không" là câu hỏi **cục bộ**, không cần đồ thị hay liên thông.
+- Mẫu **đếm theo hàng/cột** rồi tra O(1) xuất hiện rất nhiều trong bài ma trận (đặt số 0 cho cả hàng/cột, ô "đặc biệt" duy nhất trong hàng và cột...).
+- Bẫy: không được tính một máy chủ là "liên lạc được" chỉ vì có máy khác **ở đâu đó**; phải cùng hàng hoặc cùng cột.
+
+### Bài nâng cao gợi ý
+
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): đánh dấu theo hàng/cột rồi đặt 0, cùng ý tưởng tiền xử lý hàng và cột.
+- [947. Most Stones Removed with Same Row or Column](#p0947): cùng quan hệ "chung hàng hoặc chung cột", nhưng ở đó thật sự cần Union-Find để đếm thành phần.
+- [2482. Difference Between Ones and Zeros in Row and Column](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/): đếm theo hàng/cột rồi tính từng ô trong O(1).
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p1284"></a>1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix/) · [Lời giải 4 ngôn ngữ](../../hard/1284-minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix/)
+
+### Bài toán hỏi gì
+
+Có một lưới 0/1 rất nhỏ (tối đa 3 × 3). Mỗi bước chọn một ô; ô đó và các ô kề cạnh trên, dưới, trái, phải của nó đều bị đảo bit. Tìm số bước ít nhất để cả lưới thành toàn 0, hoặc trả về -1 nếu không thể.
+
+### Cách nghĩ
+
+- **Phản xạ đầu tiên** có thể là tìm một quy tắc tham lam ("đảo ô nào có nhiều số 1 quanh nó"). Không có quy tắc tham lam đúng ở đây: một bước đảo có thể vừa sửa vừa làm hỏng nhiều ô.
+- **Nhìn vào ràng buộc:** lưới chỉ có tối đa 9 ô. Toàn bộ lưới có thể viết thành **một số nguyên 9 bit**, nên chỉ có tối đa 2⁹ = 512 trạng thái. Khi số trạng thái nhỏ như vậy, câu hỏi đúng là: "đây có phải bài **đường đi ngắn nhất trên đồ thị trạng thái** không?"
+- Đúng vậy: mỗi trạng thái là một đỉnh, mỗi phép đảo là một cạnh, mọi cạnh có cùng chi phí 1. Số bước ít nhất từ trạng thái đầu tới trạng thái 0 chính là khoảng cách ngắn nhất, và **BFS** cho đúng khoảng cách đó trên đồ thị không trọng số.
+- **Mã hóa phép đảo bằng XOR:** ô `(r, c)` ứng với bit `r·n + c`. Chọn ô `(r, c)` tương đương với `state ^ mask[r][c]`, trong đó `mask` bật bit của ô đó và các ô kề nằm trong lưới. Các mask này tính sẵn một lần.
+- **Nhận xét phụ (không bắt buộc cho lời giải):** XOR giao hoán và `a ^ a = 0`, nên thứ tự các bước không quan trọng và đảo cùng một ô hai lần là vô ích. Do đó đáp án luôn ≤ m·n, và nếu BFS duyệt hết các trạng thái đến được mà không gặp 0 thì trả về -1.
+
+### Kiến thức cần có trước
+
+- BFS cho đường đi ngắn nhất trên đồ thị không trọng số: [127. Word Ladder](#p0127).
+- Thao tác bit: dịch trái `1 << k`, OR để bật bit, XOR để đảo bit.
+- Biểu diễn một ma trận nhỏ thành một số nguyên (bitmask).
+
+### Ý tưởng và sơ đồ
+
+Mã hóa lưới 2 × 2 `[[0, 0], [0, 1]]`: bit 0 là ô (0,0), bit 1 là (0,1), bit 2 là (1,0), bit 3 là (1,1). Trạng thái đầu là `1000` (nhị phân). Mask của mỗi ô: (0,0) → `0111`, (0,1) → `1011`, (1,0) → `1101`, (1,1) → `1110`.
+
+BFS mở rộng **mọi** lựa chọn theo từng tầng, không đoán:
+
+```mermaid
+flowchart TD
+    L0["Tầng 0: {1000}"] --> L1["Tầng 1: {1111, 0011, 0101, 0110}"]
+    L1 --> L2["Tầng 2: các trạng thái mới<br/>sinh ra từ tầng 1"]
+    L2 --> L3["Tầng 3: gặp 0000"]
+    L3 --> R(["Trả về 3"])
+```
+
+Một đường đi ngắn nhất ứng với kết quả đó:
+
+```mermaid
+flowchart LR
+    S["1000<br/>(bước 0)"] -- "đảo (0,1)<br/>XOR 1011" --> A["0011<br/>(bước 1)"]
+    A -- "đảo (1,0)<br/>XOR 1101" --> B["1110<br/>(bước 2)"]
+    B -- "đảo (1,1)<br/>XOR 1110" --> Z(["0000<br/>(bước 3)"])
+```
+
+Vì BFS đi theo tầng, lần đầu tiên lấy ra trạng thái 0 thì số tầng chính là số bước ít nhất. Không có cách nào xong trong 1 hay 2 bước, vì tầng 1 và tầng 2 không chứa `0000`.
+
+Tổng quát, vòng lặp BFS:
+
+```mermaid
+flowchart TD
+    P["Lấy state đầu hàng đợi"] --> Q{"state == 0?"}
+    Q -- "Có" --> OK(["Trả về dist[state]"])
+    Q -- "Không" --> F["Với mỗi mask:<br/>next = state ^ mask"]
+    F --> V{"next đã thăm?"}
+    V -- "Chưa" --> PUSH["dist[next] = dist[state] + 1<br/>đưa vào hàng đợi"] --> P
+    V -- "Rồi" --> P
+```
+
+### Các bước giải
+
+1. Mã hóa lưới thành `start`: bật bit `r·n + c` khi ô bằng 1.
+2. Tính sẵn `mask` cho từng ô (chính nó và các ô kề trong lưới).
+3. BFS từ `start` với bảng `dist` (kích thước 2^(m·n), khởi tạo -1).
+4. Lấy trạng thái ra; nếu bằng 0, trả về khoảng cách của nó.
+5. Với mỗi mask, tính `state ^ mask`; nếu chưa thăm, ghi khoảng cách và đưa vào hàng đợi.
+6. Hàng đợi rỗng mà chưa gặp 0: trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^(mn) · mn): mỗi trạng thái được lấy ra một lần và thử mn phép đảo; tối đa 512 · 9 phép.
+- **Bộ nhớ:** O(2^(mn)) cho bảng khoảng cách và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Khi ràng buộc rất nhỏ (≤ 20 ô hoặc phần tử), hãy nghĩ tới **bitmask** để biến cả cấu hình thành một số.
+- "Số bước ít nhất để biến trạng thái A thành B, mỗi bước chi phí như nhau" là **BFS trên đồ thị trạng thái**; đồ thị không cần dựng sẵn, các cạnh sinh ra khi duyệt.
+- Phép "đảo" trên bit là **XOR**; XOR giao hoán và tự triệt tiêu, nên nhiều bài kiểu "bật tắt đèn" chỉ cần chọn tập con các ô, không cần quan tâm thứ tự.
+- Bài gốc "Lights Out" với lưới lớn được giải bằng hệ phương trình tuyến tính trên GF(2); BFS chỉ hợp lý vì lưới nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [773. Sliding Puzzle](#p0773): BFS trên trạng thái của một bảng 2 × 3, mã hóa bằng chuỗi.
+- [752. Open the Lock](#p0752): BFS trên các trạng thái của khóa số, có trạng thái cấm.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS với trạng thái mở rộng (vị trí, số lần phá tường còn lại).
+- [847. Shortest Path Visiting All Nodes](#p0847): BFS trên cặp (đỉnh, bitmask các đỉnh đã thăm).
+
+### Bài liên quan (cùng tag)
+
+- [864. Shortest Path to Get All Keys](#p0864) (Array, Bit Manipulation, Breadth-First Search, Matrix)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Hash Table, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p1293"></a>1293. Shortest Path in a Grid with Obstacles Elimination
+
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/) · [Lời giải 4 ngôn ngữ](../../hard/1293-shortest-path-in-a-grid-with-obstacles-elimination/)
+
+### Bài toán hỏi gì
+
+Trên lưới gồm ô trống (0) và tường (1), đi từ góc trên trái tới góc dưới phải theo 4 hướng, được phép đi xuyên qua tối đa `k` bức tường. Tìm số bước ít nhất, hoặc -1 nếu không thể.
+
+### Cách nghĩ
+
+- Mỗi bước có chi phí 1, nên đường ngắn nhất là việc của **BFS**. Nhưng BFS thông thường đánh dấu "đã thăm" theo ô, và ở đây điều đó sai: tới một ô khi đã phá 3 tường khác hẳn tới cùng ô đó khi mới phá 1 tường. Lần tới sau có thể dài hơn nhưng còn nhiều "quyền phá tường" hơn, và chính quyền đó có thể mở ra đường tắt về sau.
+- **Câu hỏi mở khóa:** trạng thái thật sự là gì? Là `(hàng, cột, số lần phá còn lại)`. BFS trên đồ thị trạng thái này cho đáp án đúng, với tối đa `m·n·(k+1)` trạng thái.
+- **Cắt tỉa bằng quan hệ trội (dominance):** BFS duyệt theo khoảng cách tăng dần, nên mọi lần tới một ô sau này đều không ngắn hơn. Lần tới đó chỉ có ích nếu còn **nhiều quyền phá hơn hẳn** mọi lần trước. Vì vậy với mỗi ô chỉ cần nhớ `best[r][c]` = số lần phá còn lại lớn nhất từng đạt, và bỏ qua trạng thái không vượt được.
+- **Đường tắt:** đường đơn điệu (chỉ xuống và sang phải) dài `m + n - 2` bước và đi qua tối đa `m + n - 3` ô giữa. Nếu `k ≥ m + n - 2` thì trả về ngay `m + n - 2`. Điều này cũng giới hạn `k` hữu ích, giữ số trạng thái nhỏ.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới, xử lý theo tầng để đếm số bước, như [1091. Shortest Path in Binary Matrix](#p1091).
+- Ý tưởng **mở rộng trạng thái**: khi một ô "chưa đủ" mô tả tình huống, thêm thông tin còn thiếu vào trạng thái.
+
+### Ý tưởng và sơ đồ
+
+Đồ thị trạng thái: mỗi nút là một ô kèm số lần phá còn lại. Bước vào ô trống giữ nguyên, bước vào tường giảm 1:
+
+```mermaid
+flowchart LR
+    A["(r, c, còn 2)"] -- "ô kế là 0" --> B["(r', c', còn 2)"]
+    A -- "ô kế là 1" --> C["(r', c', còn 1)"]
+    C -- "ô kế là 1" --> D["(r'', c'', còn 0)"]
+    D -- "ô kế là 1" --> X["không hợp lệ: còn -1"]
+```
+
+Quyết định khi xét một láng giềng:
+
+```mermaid
+flowchart TD
+    P["Lấy (r, c, left) khỏi hàng đợi"] --> G{"Là góc đích?"}
+    G -- "Có" --> R(["Trả về số tầng hiện tại"])
+    G -- "Không" --> NB["Với mỗi láng giềng (nr, nc)"]
+    NB --> L["nleft = left - grid[nr][nc]"]
+    L --> Q{"nleft > best[nr][nc]?"}
+    Q -- "Có" --> PUSH["best[nr][nc] = nleft<br/>đưa vào tầng sau"]
+    Q -- "Không" --> DROP["Bỏ: đã có lần tới sớm hơn<br/>với ít nhất chừng ấy quyền phá"]
+```
+
+Vì `best` khởi tạo là -1, điều kiện `nleft > best` cũng tự loại trường hợp `nleft < 0`.
+
+Ví dụ lưới 5 x 3 với `k = 1` (hàng 2 là `1 1 0`, hàng 4 là `0 1 1`): không phá tường phải đi vòng, còn phá đúng một tường ở hàng 4 cho đường dài 6 bước, cũng là đường đơn điệu ngắn nhất.
+
+### Các bước giải
+
+1. Nếu `k ≥ m + n - 2`, trả về `m + n - 2`.
+2. Khởi tạo `best` toàn -1, `best[0][0] = k`, hàng đợi chứa `(0, 0, k)`, `steps = 0`.
+3. Xử lý từng tầng: lấy trạng thái; nếu là đích thì trả về `steps`.
+4. Với mỗi láng giềng trong lưới, tính `nleft`; nếu `nleft > best` thì cập nhật và đưa vào hàng đợi.
+5. Hết một tầng thì `steps += 1`. Hàng đợi rỗng mà chưa tới đích thì trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n·k): mỗi ô được đưa vào hàng đợi tối đa `k + 1` lần, mỗi lần với `nleft` lớn hơn hẳn lần trước.
+- **Bộ nhớ:** O(m·n·k) cho hàng đợi trong trường hợp xấu nhất, O(m·n) cho `best`.
+
+### Sau bài này bạn nên biết
+
+- **BFS trên trạng thái mở rộng**: (vị trí, tài nguyên còn lại), (vị trí, tập chìa khóa), (vị trí, hướng)... Hỏi "hai lần tới cùng ô có thực sự tương đương không?" để biết cần thêm gì vào trạng thái.
+- **Cắt tỉa theo quan hệ trội**: khi một trạng thái tốt hơn hoặc bằng ở mọi mặt (sớm hơn và còn nhiều tài nguyên hơn), các trạng thái thua kém có thể bỏ.
+- Đừng dùng mảng `visited[r][c]` đơn giản: một lần tới sớm với ít quyền phá sẽ chặn mất lần tới muộn hơn nhưng giàu quyền phá.
+- Nếu chi phí bước không đồng đều (ví dụ phá tường tốn thêm), cần Dijkstra hoặc 0-1 BFS thay vì BFS thường.
+
+### Bài nâng cao gợi ý
+
+- [864. Shortest Path to Get All Keys](#p0864): trạng thái là (ô, tập chìa khóa dạng bitmask), cùng tư duy mở rộng trạng thái.
+- [787. Cheapest Flights Within K Stops](#p0787): đường rẻ nhất với giới hạn số chặng, tài nguyên "số lần dừng" giống "số lần phá".
+- [2290. Minimum Obstacle Removal to Reach Corner](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/): tối thiểu số tường phải phá (không giới hạn), giải bằng 0-1 BFS.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p1298"></a>1298. Maximum Candies You Can Get from Boxes
+
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/) · [Lời giải 4 ngôn ngữ](../../hard/1298-maximum-candies-you-can-get-from-boxes/)
+
+### Bài toán hỏi gì
+
+Có một số hộp, mỗi hộp đang mở hoặc bị khóa; bên trong mỗi hộp có kẹo, chìa khóa của một số hộp khác và có thể chứa thêm các hộp khác. Bắt đầu với vài hộp trong tay, hãy mở được càng nhiều càng tốt và trả về tổng số kẹo thu được.
+
+### Cách nghĩ
+
+- Thoạt nhìn có vẻ phải chọn **thứ tự mở** khôn ngoan. Nhưng mở một hộp chỉ **thêm** thứ vào tay (kẹo, chìa, hộp), không bao giờ lấy mất gì. Vậy không có lựa chọn nào "tệ": cứ mở mọi hộp mở được, thứ tự không ảnh hưởng tổng kẹo. Bài thực chất là tìm **tập mọi hộp có thể mở**, tức là bài lan truyền / duyệt đồ thị.
+- **Câu hỏi mở khóa:** khi nào một hộp mở được? Khi hai điều kiện **độc lập** cùng đúng:
+  1. ta **đang giữ** hộp đó, và
+  2. hộp đó **mở được** (mở sẵn từ đầu, hoặc ta đã có chìa).
+- Hai điều kiện có thể trở thành đúng theo **bất kỳ thứ tự nào**: tìm thấy hộp trước rồi chìa sau, hoặc có chìa trước rồi mới thấy hộp. Lỗi phổ biến là chỉ kiểm tra một chiều, ví dụ chỉ thử mở khi tìm thấy hộp, và bỏ quên hộp đang nằm trong tay chờ chìa.
+- Cách chữa gọn: viết một hàm `tryOpen(b)` kiểm tra cả hai điều kiện, và gọi nó **mỗi khi một trong hai điều kiện vừa thay đổi**. Hàng đợi BFS chứa các hộp sẵn sàng mở; cờ `opened` đảm bảo mỗi hộp chỉ mở một lần.
+
+### Kiến thức cần có trước
+
+- BFS với hàng đợi và cờ đã thăm.
+- Bài lan truyền "chìa khóa mở phòng" đơn giản hơn: [841. Keys and Rooms](#p0841).
+
+### Ý tưởng và sơ đồ
+
+Hai sự kiện đều dẫn tới cùng một phép kiểm tra:
+
+```mermaid
+flowchart TD
+    K["Tìm thấy chìa của hộp b<br/>canOpen[b] = true"] --> T{"hasBox[b] và canOpen[b]<br/>và chưa mở?"}
+    H["Tìm thấy hộp b<br/>hasBox[b] = true"] --> T
+    T -- "Có" --> Q["Đánh dấu opened, đưa vào hàng đợi"]
+    T -- "Không" --> W["Chờ điều kiện còn lại"]
+```
+
+Ví dụ 4 hộp: hộp 0 mở sẵn (7 kẹo) chứa hộp 1 và 2; hộp 2 mở sẵn (4 kẹo) chứa chìa của hộp 1; hộp 1 (5 kẹo) chứa hộp 3, hộp 3 khóa và không có chìa:
+
+```mermaid
+flowchart LR
+    B0["Mở hộp 0: +7<br/>giữ hộp 1, 2"] --> B2["Hộp 2 mở sẵn: +4<br/>có chìa hộp 1"]
+    B2 --> B1["Hộp 1 đã giữ, nay có chìa: +5<br/>giữ hộp 3"]
+    B1 --> B3["Hộp 3 khóa, không chìa<br/>không mở được"]
+    B3 --> R(["Tổng 16"])
+```
+
+Hộp 1 là trường hợp "có hộp trước, chìa sau": nếu chỉ kiểm tra khi tìm thấy hộp thì sẽ bỏ sót 5 kẹo.
+
+### Các bước giải
+
+1. Ba mảng cờ cho mỗi hộp: `hasBox`, `canOpen` (khởi tạo bằng `status == 1`), `opened`.
+2. `tryOpen(b)`: nếu `hasBox[b]` và `canOpen[b]` và chưa `opened[b]` thì đánh dấu và đưa `b` vào hàng đợi.
+3. Với mỗi hộp ban đầu: đặt `hasBox = true`, gọi `tryOpen`.
+4. Lấy hộp ra khỏi hàng đợi, cộng kẹo; với mỗi chìa `k`: `canOpen[k] = true`, `tryOpen(k)`; với mỗi hộp con: `hasBox = true`, `tryOpen`.
+5. Hàng đợi rỗng thì trả về tổng kẹo.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + tổng số chìa + tổng số hộp con): mỗi hộp mở một lần, mỗi danh sách đọc một lần.
+- **Bộ nhớ:** O(n) cho các cờ và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Khi một hành động **chỉ thêm tài nguyên**, thứ tự thường không quan trọng: bài tối ưu biến thành bài "tìm tập đạt được" bằng duyệt đồ thị.
+- Mẫu **"hai điều kiện, kiểm tra ở cả hai nơi"**: mỗi khi một điều kiện thay đổi, kiểm tra lại toàn bộ điều kiện mở. Gói vào một hàm để không quên chiều nào.
+- Cờ `opened` (hay `visited`) phải đặt **khi đưa vào hàng đợi**, không phải khi lấy ra, để tránh đưa một hộp vào nhiều lần.
+- Hộp có thể nằm trong tay mà không bao giờ mở được; đáp án chỉ tính kẹo của hộp đã mở.
+
+### Bài nâng cao gợi ý
+
+- [841. Keys and Rooms](#p0841): phiên bản đơn giản, chỉ có chìa, không có hộp lồng nhau.
+- [207. Course Schedule](#p0207): một nút "mở" khi mọi điều kiện tiên quyết đã thỏa, lan truyền bằng BFS (thuật toán Kahn).
+- [864. Shortest Path to Get All Keys](#p0864): chìa và cửa trên lưới, nhưng hỏi đường ngắn nhất nên thứ tự lại quan trọng.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Graph Theory)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Graph Theory)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Graph Theory)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search)
+- [133. Clone Graph](#p0133) (Breadth-First Search, Graph Theory)

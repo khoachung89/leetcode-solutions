@@ -58,6 +58,7 @@ flowchart TD
 | 1109 | [Corporate Flight Bookings](#p1109) | Trung bình | Difference array, then a running prefix sum |
 | 1124 | [Longest Well-Performing Interval](#p1124) | Trung bình | +1/-1 prefix sums with a map of first occurrences |
 | 1157 | [Online Majority Element In Subarray](#p1157) | Khó | Segment tree of Boyer-Moore votes + binary search on positions |
+| 1292 | [Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) | Trung bình | 2D prefix sums, grow the best side by one |
 
 ---
 
@@ -209,8 +210,8 @@ Với ma trận mẫu, truy vấn `(2, 1, 4, 3)` cho 8: bảng cho phép lấy k
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Design, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) (Array, Matrix, Prefix Sum)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -541,12 +542,12 @@ Chú ý nhánh "Không": ta **không** cập nhật `first[rem]`, vì vị trí 
 
 ### Bài liên quan (cùng tag)
 
+- [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248) (Array, Hash Table, Math, Prefix Sum)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
 - [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
-- [447. Number of Boomerangs](01-mang-va-bang-bam.md#p0447) (Array, Hash Table, Math)
 
 ---
 
@@ -1788,3 +1789,88 @@ Ví dụ truy vấn `(0, 3, 3)` trên mảng trên: đoạn `[1, 1, 2, 2]` cho �
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Design, Segment Tree)
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Design, Segment Tree)
+
+---
+
+## <a id="p1292"></a>1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/) · [Lời giải 4 ngôn ngữ](../../medium/1292-maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận số nguyên không âm và một ngưỡng. Tìm cạnh `k` lớn nhất sao cho tồn tại một hình vuông con `k x k` có tổng không vượt quá ngưỡng; nếu không có ô nào đủ nhỏ thì trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi góc và mỗi cạnh, cộng lại toàn bộ hình vuông: O(m·n·min(m,n)³). Quá chậm.
+- **Bước 1, bỏ phép cộng lặp lại:** với **tổng tiền tố 2 chiều**, tổng của bất kỳ hình chữ nhật nào chỉ cần 4 lần tra bảng, O(1). Vẫn còn O(m·n·min(m,n)) nếu thử mọi cạnh tại mọi góc.
+- **Bước 2, khai thác tính đơn điệu:** các giá trị **không âm**, nên nếu một hình vuông cạnh `s` thỏa ngưỡng thì mọi hình vuông nhỏ hơn nằm bên trong nó cũng thỏa. Đáp án "có hình vuông cạnh `s`" là một tính chất đơn điệu theo `s`. Từ đây có hai hướng:
+  - Tìm kiếm nhị phân trên `s`, mỗi lần kiểm tra mất O(m·n): tổng O(m·n·log).
+  - Tinh tế hơn: duyệt các ô theo hàng, coi ô hiện tại là góc dưới phải, và **chỉ hỏi "có vượt được kỷ lục thêm 1 không?"**, tức thử đúng cạnh `best + 1`. Đủ vì đáp án tăng tối đa 1 tại mỗi ô (giải thích ở sơ đồ dưới). Tổng O(m·n).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố 1 chiều và 2 chiều, như trong [304. Range Sum Query 2D - Immutable](#p0304).
+- Nguyên lý bù trừ (inclusion-exclusion) khi tính tổng hình chữ nhật.
+- Ý tưởng tìm kiếm nhị phân trên đáp án khi tính chất là đơn điệu.
+
+### Ý tưởng và sơ đồ
+
+Với `pre[i][j]` là tổng khối `i x j` góc trên trái, tổng hình vuông cạnh `k` có góc dưới phải tại `(i, j)` (đánh số từ 1):
+
+```mermaid
+flowchart LR
+    A["pre[i][j]<br/>cả khối lớn"] --> M["trừ pre[i-k][j]<br/>dải phía trên"]
+    M --> N["trừ pre[i][j-k]<br/>dải bên trái"]
+    N --> P["cộng lại pre[i-k][j-k]<br/>góc bị trừ hai lần"]
+    P --> S(["Tổng hình vuông k x k"])
+```
+
+Vì sao chỉ cần thử `best + 1`? Giả sử tại ô `(i, j)` có hình vuông cạnh `s` thỏa ngưỡng. Hình vuông cạnh `s - 1` kết thúc tại ô chéo trước đó `(i-1, j-1)` nằm gọn bên trong nên cũng thỏa, và ô đó đã được duyệt trước. Do đó khi tới `(i, j)` thì `best ≥ s - 1`, chỉ cần một lần thử cạnh `best + 1`:
+
+```mermaid
+flowchart TD
+    C["Ô (i, j) là góc dưới phải"] --> K["k = best + 1"]
+    K --> F{"Hình vuông cạnh k<br/>nằm trong lưới?"}
+    F -- "Không" --> NX["Sang ô tiếp theo"]
+    F -- "Có" --> T{"Tổng ≤ ngưỡng?"}
+    T -- "Có" --> U["best = k"]
+    T -- "Không" --> NX
+    U --> NX
+```
+
+Ví dụ ba hàng `1 1 3 2 4 3 2`, ngưỡng 4: tại ô `(2, 2)` hình vuông `[[1,1],[1,1]]` có tổng 4, `best` lên 2; mọi hình vuông cạnh 3 đều có tổng vượt 4 nên đáp án là 2.
+
+### Các bước giải
+
+1. Tạo bảng `pre` kích thước `(m+1) x (n+1)` toàn 0; đặt `best = 0`.
+2. Duyệt `i` từ 1 đến `m`, `j` từ 1 đến `n`: tính `pre[i][j] = mat[i-1][j-1] + pre[i-1][j] + pre[i][j-1] - pre[i-1][j-1]`.
+3. Đặt `k = best + 1`; nếu `i ≥ k` và `j ≥ k` và tổng hình vuông cạnh `k` tại đây không vượt ngưỡng thì `best = k`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô làm một số phép tính cố định.
+- **Bộ nhớ:** O(m·n) cho bảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Tổng tiền tố 2 chiều: công thức xây và công thức truy vấn đều là bù trừ 4 ô. Thêm một hàng và một cột 0 ở đầu để khỏi xét biên.
+- **Giá trị không âm** là điều kiện then chốt tạo ra tính đơn điệu. Nếu có số âm, hình vuông nhỏ bên trong có thể lớn hơn, và cả hai mẹo (nhị phân, tăng từng bước) đều sai.
+- Mẹo "chỉ thử vượt kỷ lục thêm 1" là một dạng tối ưu khi biết đáp án tăng chậm; gặp lại trong bài hình vuông lớn nhất toàn số 1.
+- Tổng có thể lên tới 300·300·10⁴ = 9·10⁸, vẫn vừa `int` 32 bit, nhưng nên kiểm tra giới hạn trước khi chọn kiểu.
+
+### Bài nâng cao gợi ý
+
+- [221. Maximal Square](10-quy-hoach-dong.md#p0221): hình vuông lớn nhất toàn số 1, quy hoạch động với nhận xét "tăng tối đa 1" tương tự.
+- [1277. Count Square Submatrices with All Ones](10-quy-hoach-dong.md#p1277): đếm mọi hình vuông toàn 1, cùng bảng quy hoạch động.
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363): hình chữ nhật bất kỳ và có số âm, cần tổng tiền tố kết hợp tập có thứ tự.
+
+### Bài liên quan (cùng tag)
+
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix, Prefix Sum)
+- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Matrix)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Matrix, Prefix Sum)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Matrix)

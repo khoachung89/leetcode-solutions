@@ -102,6 +102,9 @@ flowchart TD
 | 1147 | [Longest Chunked Palindrome Decomposition](#p1147) | Khó | Greedy: match the shortest equal prefix and suffix, then recurse inward |
 | 1156 | [Swap For Longest Repeated Character Substring](#p1156) | Trung bình | Group runs, then extend one run or join two runs split by one character |
 | 1163 | [Last Substring in Lexicographical Order](#p1163) | Khó | Two candidate starts with skip-ahead comparison |
+| 1221 | [Split a String in Balanced Strings](#p1221) | Dễ | Greedy cut whenever the running balance hits zero |
+| 1233 | [Remove Sub-Folders from the Filesystem](#p1233) | Trung bình | Sort, then compare with the last kept folder plus a slash |
+| 1247 | [Minimum Swaps to Make Strings Equal](#p1247) | Trung bình | Count the two kinds of mismatch and pair them greedily |
 
 ---
 
@@ -4874,7 +4877,7 @@ Với `"ABAB"` và `"ABA"`: `"ABABABA"` khác `"ABAABAB"`, nên không có ướ
 - [365. Water and Jug Problem](05-toan-va-bit.md#p0365) (Euclidean Algorithm, Greatest Common Divisor, Math)
 - [780. Reaching Points](05-toan-va-bit.md#p0780) (Euclidean Algorithm, Greatest Common Divisor, Math)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Euclidean Algorithm, Greatest Common Divisor, Math)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [1201. Ugly Number III](05-toan-va-bit.md#p1201) (Euclidean Algorithm, Greatest Common Divisor, Math)
 
 ---
 
@@ -5373,3 +5376,249 @@ flowchart LR
 - [151. Reverse Words in a String](02-hai-con-tro.md#p0151) (String, Two Pointers)
 - [165. Compare Version Numbers](02-hai-con-tro.md#p0165) (String, Two Pointers)
 - [344. Reverse String](02-hai-con-tro.md#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p1221"></a>1221. Split a String in Balanced Strings
+
+**Độ khó:** Dễ · **Tag:** String, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/split-a-string-in-balanced-strings/) · [Lời giải 4 ngôn ngữ](../../easy/1221-split-a-string-in-balanced-strings/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chỉ gồm `L` và `R`, số chữ `L` bằng số chữ `R`. Cắt chuỗi thành các đoạn liên tiếp sao cho mỗi đoạn cũng có số `L` bằng số `R`, và trả về số đoạn nhiều nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt vết cắt, hoặc DP "số đoạn tối đa cho tiền tố i". Làm được nhưng thừa.
+- **Câu hỏi mở khóa:** làm sao biết nhanh một đoạn có cân bằng không? Đếm `R` là +1, `L` là -1; một đoạn cân bằng khi tổng của nó bằng 0. Vậy với **số dư chạy** (running balance) từ đầu chuỗi, đoạn từ vết cắt trước đến vị trí `i` cân bằng đúng khi số dư tại `i` trở về 0.
+- **Vì sao tham lam đúng?** Cắt ngay lần đầu số dư về 0 không bao giờ thiệt: phần còn lại vẫn có tổng 0 nên vẫn cắt tiếp được, và mọi điểm cắt mà một phương án khác dùng (đều là chỗ số dư bằng 0) vẫn còn nguyên cho ta dùng. Thực chất đáp án chính là **số lần số dư chạm 0**.
+- Đây là cùng ý tưởng với kiểm tra ngoặc: `R` như mở ngoặc, `L` như đóng ngoặc (dù ở đây số dư được phép âm).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố / số dư chạy.
+- Tư duy tham lam: vì sao lựa chọn sớm nhất không làm mất phương án tốt hơn.
+- Bài ngoặc [20. Valid Parentheses](07-ngan-xep.md#p0020) (Valid Parentheses) cho trực giác về "số dư về 0".
+
+### Ý tưởng và sơ đồ
+
+Chạy tay với `s = "RLRRLLRLRL"`:
+
+```mermaid
+flowchart LR
+    S(["Số dư 0"]) --> A["R: 1"] --> B["L: 0<br/>cắt, đếm 1"]
+    B --> C["R: 1"] --> D["R: 2"] --> E["L: 1"] --> F["L: 0<br/>cắt, đếm 2"]
+    F --> G["R: 1"] --> H["L: 0<br/>cắt, đếm 3"]
+    H --> I["R: 1"] --> J["L: 0<br/>cắt, đếm 4"]
+```
+
+Bốn đoạn: `RL`, `RRLL`, `RL`, `RL`.
+
+Quyết định tại mỗi ký tự rất đơn giản:
+
+```mermaid
+flowchart TD
+    X["Đọc ký tự"] --> Q{"Là R?"}
+    Q -- "Có" --> P["balance += 1"]
+    Q -- "Không" --> M["balance -= 1"]
+    P --> Z{"balance == 0?"}
+    M --> Z
+    Z -- "Có" --> C["pieces += 1"]
+    Z -- "Không" --> X
+    C --> X
+```
+
+### Các bước giải
+
+1. Khởi tạo `balance = 0`, `pieces = 0`.
+2. Duyệt từng ký tự: `R` thì cộng 1, `L` thì trừ 1.
+3. Mỗi khi `balance` bằng 0, tăng `pieces`.
+4. Trả về `pieces`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Biến "hai loại ký hiệu cân bằng" thành **+1 / -1** và theo dõi số dư chạy: đoạn cân bằng tương ứng với hai vị trí có cùng số dư.
+- Khi muốn **tối đa số đoạn**, cắt ngay khi có thể thường là đúng; hãy luôn tự hỏi "cắt sớm có làm mất lựa chọn nào không?".
+- Đề đảm bảo cả chuỗi cân bằng nên số dư cuối cùng là 0, đáp án luôn ít nhất 1.
+
+### Bài nâng cao gợi ý
+
+- [1021. Remove Outermost Parentheses](07-ngan-xep.md#p1021): cũng tách chuỗi ngoặc thành các khối nguyên thủy theo điểm số dư về 0.
+- [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921): số dư chạy nhưng có xử lý khi số dư âm.
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): cùng tư duy "cắt tham lam khi điều kiện khép kín được thỏa".
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): đổi 0/1 thành -1/+1 rồi tìm đoạn dài nhất có tổng 0 bằng bảng băm tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Greedy, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
+- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, String)
+
+---
+
+## <a id="p1233"></a>1233. Remove Sub-Folders from the Filesystem
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Depth-First Search, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/) · [Lời giải 4 ngôn ngữ](../../medium/1233-remove-sub-folders-from-the-filesystem/)
+
+### Bài toán hỏi gì
+
+Cho danh sách các đường dẫn thư mục tuyệt đối khác nhau, bỏ đi mọi thư mục nằm bên trong một thư mục khác cũng có trong danh sách, trả về phần còn lại theo thứ tự bất kỳ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi đường dẫn, so với mọi đường dẫn khác xem có phải thư mục cha không: O(n²) phép so sánh chuỗi, quá chậm với 4·10⁴ đường dẫn.
+- **Cái bẫy đầu tiên:** "là thư mục con" **không** giống "bắt đầu bằng chuỗi". `/a/bc` bắt đầu bằng `/a/b` nhưng không nằm trong `/a/b`. Điều kiện đúng là bắt đầu bằng `cha + "/"`.
+- **Câu hỏi mở khóa:** nếu sắp xếp các đường dẫn theo thứ tự từ điển, các thư mục con của `P` sẽ đứng ở đâu? Chúng đều có tiền tố `P/`, nên đứng **liền ngay sau** `P` thành một khối. Đường dẫn chỉ gồm chữ thường và `/`, mà `/` nhỏ hơn mọi chữ cái, nên `/a/...` luôn đứng trước `/ab`: không có đường dẫn lạ nào chen vào giữa `P` và khối con của nó.
+- Vậy chỉ cần so mỗi đường dẫn với **thư mục cuối cùng được giữ lại**. Sắp xếp biến bài toán "so với tất cả" thành "so với một".
+- Cách khác: dựng **trie** theo từng thành phần của đường dẫn, đánh dấu nút kết thúc thư mục; khi duyệt gặp nút đã đánh dấu thì dừng nhánh đó. Cách này không cần lập luận về thứ tự ký tự.
+
+### Kiến thức cần có trước
+
+- Sắp xếp chuỗi theo thứ tự từ điển và so sánh tiền tố.
+- Trie (cây tiền tố): [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208), nếu muốn làm theo cách thứ hai.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `["/c/f", "/a/b", "/c/d/e", "/a", "/c/d"]`, sau khi sắp xếp:
+
+```mermaid
+flowchart LR
+    S1["/a<br/>giữ (danh sách rỗng)"] --> S2["/a/b<br/>bắt đầu bằng '/a/'<br/>bỏ"]
+    S2 --> S3["/c/d<br/>không bắt đầu bằng '/a/'<br/>giữ"]
+    S3 --> S4["/c/d/e<br/>bắt đầu bằng '/c/d/'<br/>bỏ"]
+    S4 --> S5["/c/f<br/>không bắt đầu bằng '/c/d/'<br/>giữ"]
+    S5 --> R(["/a, /c/d, /c/f"])
+```
+
+Quy tắc cho mỗi đường dẫn:
+
+```mermaid
+flowchart TD
+    X["Đường dẫn p (theo thứ tự đã sắp)"] --> Q{"Danh sách giữ rỗng<br/>hoặc p không bắt đầu bằng last + '/'?"}
+    Q -- "Đúng" --> K["Giữ p, p thành last mới"]
+    Q -- "Sai" --> D["Bỏ p: nằm trong last"]
+```
+
+Vì sao `/abc/d` không bị bỏ khi `last = /ab`? Vì nó không bắt đầu bằng `/ab/`. Dấu `/` nối thêm chính là chốt chặn.
+
+### Các bước giải
+
+1. Sắp xếp các đường dẫn.
+2. Duyệt lần lượt; giữ đường dẫn `p` nếu danh sách giữ đang rỗng hoặc `p` không bắt đầu bằng `last + "/"`.
+3. Trả về danh sách đã giữ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · L · log n) cho việc sắp xếp n chuỗi dài tối đa L, cộng O(n · L) cho các phép so tiền tố.
+- **Bộ nhớ:** O(n · L) cho bản sao đã sắp và kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Sắp xếp để gom nhóm:** sau khi sắp, những thứ "có quan hệ" (ở đây là cha và con) nằm cạnh nhau, chỉ cần so với phần tử trước.
+- Kiểm tra quan hệ cha-con trên đường dẫn phải kèm dấu phân cách, nếu không sẽ nhầm `/a/b` với `/a/bc`.
+- Lập luận về thứ tự từ điển phụ thuộc vào tập ký tự; khi tập ký tự rộng hơn, trie là cách an toàn.
+
+### Bài nâng cao gợi ý
+
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): nền tảng cho cách giải bằng trie.
+- [1268. Search Suggestions System](16-cay-tien-to-trie.md#p1268): cũng kết hợp sắp xếp với tiền tố chung.
+- [609. Find Duplicate File in System](01-mang-va-bang-bam.md#p0609): thêm một bài xử lý chuỗi đường dẫn trong hệ thống tệp.
+
+### Bài liên quan (cùng tag)
+
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Depth-First Search, String, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
+- [211. Design Add and Search Words Data Structure](16-cay-tien-to-trie.md#p0211) (Depth-First Search, String, Trie)
+
+---
+
+## <a id="p1247"></a>1247. Minimum Swaps to Make Strings Equal
+
+**Độ khó:** Trung bình · **Tag:** Math, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-swaps-to-make-strings-equal/) · [Lời giải 4 ngôn ngữ](../../medium/1247-minimum-swaps-to-make-strings-equal/)
+
+### Bài toán hỏi gì
+
+Hai chuỗi cùng độ dài, chỉ gồm chữ `x` và `y`. Mỗi lượt được đổi chỗ một ký tự của chuỗi thứ nhất với một ký tự của chuỗi thứ hai (vị trí bất kỳ). Tìm số lượt ít nhất để hai chuỗi giống nhau, hoặc -1 nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** coi mỗi cặp chuỗi là một trạng thái và BFS theo các phép đổi chỗ. Số trạng thái bùng nổ theo cấp số mũ, không khả thi.
+- **Quan sát 1:** các vị trí đã khớp không bao giờ cần động tới. Chỉ có hai loại vị trí lệch: `x` trên `y` (gọi số lượng là `xy`) và `y` trên `x` (gọi là `yx`). Thứ tự các vị trí không quan trọng, chỉ quan trọng hai con số này.
+- **Quan sát 2 (thử tay với hai cột):**
+  - Hai cột **cùng loại**, ví dụ `x/y` và `x/y`: đổi `x` trên của cột này với `y` dưới của cột kia, cả hai cột thành `y/y` và `x/x`. **1 lượt** sửa 2 cột.
+  - Hai cột **khác loại**, `x/y` và `y/x`: không có lượt nào sửa được cả hai ngay. Đổi trên-dưới trong một cột để biến nó thành cùng loại với cột kia, rồi áp dụng trường hợp trên. **2 lượt** sửa 2 cột.
+- Mỗi lượt sửa được nhiều nhất 2 cột, nên tham lam: ghép càng nhiều cặp cùng loại càng tốt, chỉ để lại tối đa một cặp khác loại.
+- **Khi nào vô vọng?** Hai chuỗi bằng nhau thì tổng số chữ `x` phải chẵn; phép đổi chỗ không đổi tổng này. Điều đó tương đương `xy + yx` chẵn. Khi đó `xy` và `yx` cùng chẵn hoặc cùng lẻ; nếu cùng lẻ thì đúng một cặp khác loại còn sót.
+
+### Kiến thức cần có trước
+
+- Tư duy tham lam: chứng minh mỗi bước làm "nhiều nhất có thể".
+- Bất biến (invariant) để chứng minh không có lời giải: ở đây là tính chẵn lẻ của tổng số `x`.
+
+### Ý tưởng và sơ đồ
+
+Hai cách sửa cột lệch:
+
+```mermaid
+flowchart LR
+    A["Cột i: x/y<br/>Cột j: x/y"] -- "đổi s1[i] với s2[j]" --> B["Cột i: y/y<br/>Cột j: x/x<br/>1 lượt"]
+    C["Cột i: x/y<br/>Cột j: y/x"] -- "đổi s1[i] với s2[i]" --> D["Cột i: y/x<br/>Cột j: y/x"]
+    D -- "cùng loại: 1 lượt" --> E["Xong sau 2 lượt"]
+```
+
+Quyết định cuối cùng chỉ dựa vào hai con số:
+
+```mermaid
+flowchart TD
+    S["Đếm xy, yx"] --> Q{"xy + yx lẻ?"}
+    Q -- "Có" --> N(["-1"])
+    Q -- "Không" --> P["xy/2 + yx/2 lượt cho các cặp cùng loại"]
+    P --> O{"xy lẻ?"}
+    O -- "Có" --> T(["cộng thêm 2"])
+    O -- "Không" --> F(["giữ nguyên"])
+```
+
+Ví dụ `s1 = "xxxy"`, `s2 = "yyyx"`: `xy = 3`, `yx = 1`. Ghép một cặp `x/y` (1 lượt), còn một `x/y` và một `y/x` (2 lượt): tổng 3.
+
+### Các bước giải
+
+1. Duyệt song song hai chuỗi, đếm `xy` và `yx`.
+2. Nếu `xy + yx` lẻ, trả về -1.
+3. Trả về `xy / 2 + yx / 2 + 2 · (xy % 2)` (chia lấy phần nguyên).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Rút bài toán về **vài con số đếm**: khi thứ tự vị trí không ảnh hưởng, chỉ cần đếm các loại phần tử.
+- Thử tay với 2 phần tử để phát hiện "chi phí của một cặp", rồi tham lam ghép cặp rẻ nhất.
+- Dùng **bất biến chẵn lẻ** để nhận ra trường hợp không có lời giải.
+
+### Bài nâng cao gợi ý
+
+- [1790. Check if One String Swap Can Make Strings Equal](https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/): phiên bản dễ, đổi chỗ trong cùng một chuỗi.
+- [854. K-Similar Strings](14-do-thi-bfs-dfs.md#p0854): số lần đổi chỗ ít nhất để biến chuỗi này thành chuỗi kia, cần BFS có cắt tỉa.
+- [765. Couples Holding Hands](11-tham-lam.md#p0765): số lần đổi chỗ ít nhất, lập luận bằng ghép cặp và chu trình.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [43. Multiply Strings](#p0043) (Math, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [67. Add Binary](#p0067) (Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Math, String)

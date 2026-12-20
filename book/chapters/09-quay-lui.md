@@ -74,6 +74,10 @@ flowchart TD
 | 996 | [Number of Squareful Arrays](#p0996) | Khó | Backtracking over distinct permutations with square-sum pruning |
 | 1079 | [Letter Tile Possibilities](#p1079) | Trung bình | Backtracking over letter counts |
 | 1096 | [Brace Expansion II](#p1096) | Khó | Recursive descent parser: union of concatenation products of sets |
+| 1219 | [Path with Maximum Gold](#p1219) | Trung bình | Backtracking DFS from every gold cell |
+| 1239 | [Maximum Length of a Concatenated String with Unique Characters](#p1239) | Trung bình | Backtracking over subsets with letter bitmasks |
+| 1240 | [Tiling a Rectangle with the Fewest Squares](#p1240) | Khó | Skyline backtracking with branch-and-bound pruning |
+| 1255 | [Maximum Score Words Formed by Letters](#p1255) | Khó | Backtracking over subsets of words with letter counts |
 
 ---
 
@@ -934,7 +938,7 @@ flowchart LR
 - [78. Subsets](#p0078): liệt kê mọi tập con, tức tổ hợp với mọi `k` cùng lúc.
 - [216. Combination Sum III](#p0216): chọn `k` số trong 1..9 có tổng đích, thêm một điều kiện cắt tỉa theo tổng.
 - [39. Combination Sum](#p0039): tổ hợp có tổng đích và được dùng lại phần tử.
-- [1286. Iterator for Combination](https://leetcode.com/problems/iterator-for-combination/): sinh tổ hợp theo thứ tự từ điển, từng cái một, thay vì liệt kê hết.
+- [1286. Iterator for Combination](15-thiet-ke-cau-truc-du-lieu.md#p1286): sinh tổ hợp theo thứ tự từ điển, từng cái một, thay vì liệt kê hết.
 
 ### Bài liên quan (cùng tag)
 
@@ -1110,7 +1114,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212): tìm nhiều từ cùng lúc, kết hợp quay lui trên lưới với cây tiền tố (Trie).
-- [1219. Path with Maximum Gold](https://leetcode.com/problems/path-with-maximum-gold/): quay lui trên lưới, tìm đường có tổng lớn nhất thay vì khớp từ.
+- [1219. Path with Maximum Gold](#p1219): quay lui trên lưới, tìm đường có tổng lớn nhất thay vì khớp từ.
 - [980. Unique Paths III](#p0980): đếm đường đi qua mọi ô trống đúng một lần, cùng kỹ thuật đánh dấu–khôi phục.
 
 ### Bài liên quan (cùng tag)
@@ -1367,9 +1371,9 @@ flowchart LR
 - [22. Generate Parentheses](#p0022) (Backtracking, Dynamic Programming, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Dynamic Programming, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Dynamic Programming, String)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Dynamic Programming, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 
 ---
 
@@ -1644,7 +1648,7 @@ Với ví dụ trên, ta phải bỏ đúng một trong ba dấu `)` ở vị tr
 ### Bài nâng cao gợi ý
 
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): tìm đoạn ngoặc hợp lệ dài nhất, cùng ý tưởng đếm `balance` theo hai chiều.
-- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): chỉ cần **một** chuỗi hợp lệ, giải tham lam bằng ngăn xếp trong O(n).
+- [1249. Minimum Remove to Make Valid Parentheses](07-ngan-xep.md#p1249): chỉ cần **một** chuỗi hợp lệ, giải tham lam bằng ngăn xếp trong O(n).
 - [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921): chính bước 1 của bài này, đếm số ngoặc thiếu.
 - [22. Generate Parentheses](#p0022): sinh mọi chuỗi ngoặc hợp lệ, luyện quay lui với cùng điều kiện cắt nhánh.
 
@@ -1749,7 +1753,7 @@ Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lư�
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
-- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -1828,10 +1832,10 @@ flowchart LR
 
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Hash Table)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Hash Table)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Hash Table)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking, Hash Table)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Hash Table)
 
 ---
 
@@ -1918,7 +1922,7 @@ flowchart LR
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
-- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -2003,7 +2007,7 @@ flowchart TD
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming, Memoization)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -2084,11 +2088,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Bit Manipulation, Hash Table, String)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Bit Manipulation, Hash Table, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
-- [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)
 
 ---
 
@@ -2173,10 +2177,10 @@ flowchart LR
 
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Bit Manipulation, String)
 - [756. Pyramid Transition Matrix](#p0756) (Backtracking, Bit Manipulation, String)
+- [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239) (Backtracking, Bit Manipulation, String)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Bit Manipulation, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
-- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, String)
-- [78. Subsets](#p0078) (Backtracking, Bit Manipulation)
 
 ---
 
@@ -2254,7 +2258,7 @@ flowchart LR
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, String)
 - [816. Ambiguous Coordinates](04-xu-ly-chuoi.md#p0816) (Backtracking, Enumeration, String)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239) (Array, Backtracking, String)
 
 ---
 
@@ -2325,7 +2329,7 @@ flowchart LR
 
 - [17. Letter Combinations of a Phone Number](#p0017): sinh tổ hợp theo từng vị trí, khung quay lui cơ bản.
 - [22. Generate Parentheses](#p0022): sinh chuỗi với ràng buộc phụ thuộc vào trạng thái hiện tại.
-- [1291. Sequential Digits](https://leetcode.com/problems/sequential-digits/): sinh trực tiếp các số có chữ số tăng liên tiếp thay vì duyệt cả khoảng.
+- [1291. Sequential Digits](05-toan-va-bit.md#p1291): sinh trực tiếp các số có chữ số tăng liên tiếp thay vì duyệt cả khoảng.
 
 ### Bài liên quan (cùng tag)
 
@@ -2503,10 +2507,10 @@ flowchart TD
 
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table, Math)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
-- [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -2585,12 +2589,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Counting, Hash Table, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
 - [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
 - [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
-- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, String)
 
 ---
 
@@ -2690,6 +2694,355 @@ flowchart TD
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Breadth-First Search, Hash Table, String)
 - [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Breadth-First Search, Hash Table, Sorting, String)
 - [726. Number of Atoms](04-xu-ly-chuoi.md#p0726) (Hash Table, Sorting, Stack, String)
+- [1202. Smallest String With Swaps](14-do-thi-bfs-dfs.md#p1202) (Breadth-First Search, Hash Table, Sorting, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
-- [127. Word Ladder](14-do-thi-bfs-dfs.md#p0127) (Breadth-First Search, Hash Table, String)
+
+---
+
+## <a id="p1219"></a>1219. Path with Maximum Gold
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/path-with-maximum-gold/) · [Lời giải 4 ngôn ngữ](../../medium/1219-path-with-maximum-gold/)
+
+### Bài toán hỏi gì
+
+Một lưới chứa lượng vàng ở mỗi ô, ô bằng 0 thì không được bước vào. Bắt đầu từ một ô có vàng bất kỳ, đi lên/xuống/trái/phải qua các ô có vàng, không đi lại ô cũ, nhặt hết vàng trên đường. Hỏi tổng vàng lớn nhất có thể nhặt được.
+
+### Cách nghĩ
+
+- **Nhận dạng:** đây là bài tìm **đường đi đơn dài nhất** (theo tổng trọng số) trên đồ thị lưới. Bài toán này nói chung là NP-khó, không có thuật toán đa thức đẹp đẽ nào. Vậy đừng tìm mẹo tham lam hay DP: ràng buộc nhỏ chính là gợi ý.
+- **Đọc ràng buộc:** lưới tối đa 15×15 nhưng **tối đa 25 ô có vàng**. Con số nhỏ như vậy là lời mời gọi **vét cạn bằng quay lui (backtracking)**.
+- **Vì sao DP không hợp?** Tổng vàng tốt nhất từ một ô phụ thuộc vào *những ô nào đã đi qua* (không được quay lại). Trạng thái thật sự là (ô hiện tại, tập ô đã dùng), quá lớn để ghi nhớ; nhưng số đường đi thực tế bị giới hạn chặt bởi 25 ô.
+- **Kỹ thuật đánh dấu tại chỗ:** thay vì một mảng `visited` riêng, tạm gán ô đang đứng về 0 (giống như ô trống), đệ quy, rồi trả lại giá trị cũ khi quay về. Đây là mẫu "làm - đệ quy - hoàn tác" của quay lui.
+
+### Kiến thức cần có trước
+
+- DFS trên lưới 4 hướng, kiểm tra biên.
+- Quay lui với đánh dấu và hoàn tác, như trong [79. Word Search](#p0079) (Word Search).
+
+### Ý tưởng và sơ đồ
+
+Hàm `dfs(r, c)` trả về số vàng lớn nhất nhặt được khi đang đứng ở `(r, c)`, tính cả ô này, với điều kiện các ô trên đường hiện tại đã bị "khóa". Thử `dfs` từ mọi ô có vàng và lấy max.
+
+Với lưới mẫu `[[0,6,0],[5,8,7],[0,9,0]]`, bắt đầu từ ô 9 cho đường tốt nhất 9 → 8 → 7 = 24. Một phần cây đệ quy từ ô 9:
+
+```mermaid
+flowchart TD
+    S["dfs(9): khóa ô 9"] --> A["dfs(8): khóa ô 8"]
+    A --> B["dfs(6)<br/>không còn lối đi<br/>trả 6"]
+    A --> C["dfs(5)<br/>trả 5"]
+    A --> D["dfs(7)<br/>trả 7"]
+    B --> M["8 + max(6, 5, 7) = 15"]
+    C --> M
+    D --> M
+    M --> R(["9 + 15 = 24<br/>mở khóa ô 9 khi quay về"])
+```
+
+Vòng đời của một ô trong một lần gọi:
+
+```mermaid
+stateDiagram-v2
+    [*] --> CoVang: ô còn vàng
+    CoVang --> DaKhoa: vào dfs, gán grid = 0
+    DaKhoa --> DaKhoa: thử 4 hàng xóm còn vàng
+    DaKhoa --> CoVang: trả lại giá trị cũ khi quay về
+    CoVang --> [*]
+```
+
+Bước hoàn tác là bắt buộc: một ô bị khóa trên đường này phải sẵn sàng cho các đường khác thử sau.
+
+### Các bước giải
+
+1. Duyệt mọi ô; với mỗi ô có vàng, gọi `dfs(r, c)` và cập nhật đáp án lớn nhất.
+2. Trong `dfs`: lưu `gold = grid[r][c]`, gán ô về 0.
+3. Với mỗi hàng xóm trong lưới còn vàng, đệ quy và giữ kết quả lớn nhất `best` (mặc định 0).
+4. Trả lại `grid[r][c] = gold`, trả về `gold + best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k · 3^k) trong trường hợp xấu nhất với k ≤ 25 ô có vàng: sau bước đầu, mỗi bước chỉ còn tối đa 3 hướng mới. Thực tế nhanh hơn nhiều vì các ô vàng phải nối nhau theo đường hẹp.
+- **Bộ nhớ:** O(k) cho độ sâu đệ quy; lưới được khôi phục nguyên vẹn sau khi xong.
+
+### Sau bài này bạn nên biết
+
+- **Đọc ràng buộc để chọn kỹ thuật:** "tối đa 25 ô" gần như nói thẳng "hãy vét cạn". Bài đường đi đơn dài nhất không có lời giải đa thức tổng quát.
+- Mẫu quay lui **khóa - đệ quy - mở khóa** có thể làm ngay trên dữ liệu đầu vào để tiết kiệm bộ nhớ, miễn là luôn khôi phục.
+- Thử bắt đầu từ **mọi** ô có vàng: đường tốt nhất có thể bắt đầu ở bất kỳ đâu.
+
+### Bài nâng cao gợi ý
+
+- [79. Word Search](#p0079): quay lui trên lưới với cùng kỹ thuật đánh dấu tạm thời.
+- [980. Unique Paths III](#p0980): đếm đường đi qua mọi ô trống đúng một lần, quay lui trên lưới nhỏ.
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212): quay lui trên lưới kết hợp Trie để tỉa nhánh.
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): DFS trên lưới nhưng không cần hoàn tác, để thấy khác biệt giữa "duyệt" và "quay lui".
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking, Matrix)
+- [79. Word Search](#p0079) (Array, Backtracking, Matrix)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, Matrix)
+- [773. Sliding Puzzle](14-do-thi-bfs-dfs.md#p0773) (Array, Backtracking, Matrix)
+- [980. Unique Paths III](#p0980) (Array, Backtracking, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+
+---
+
+## <a id="p1239"></a>1239. Maximum Length of a Concatenated String with Unique Characters
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/) · [Lời giải 4 ngôn ngữ](../../medium/1239-maximum-length-of-a-concatenated-string-with-unique-characters/)
+
+### Bài toán hỏi gì
+
+Từ một danh sách từ chữ thường, chọn một số từ (giữ thứ tự) để nối lại sao cho chuỗi kết quả không có chữ nào lặp lại. Tìm độ dài lớn nhất có thể của chuỗi đó.
+
+### Cách nghĩ
+
+- **Quan sát 1:** thứ tự nối không ảnh hưởng tới việc chữ nào được dùng, nên đây thực chất là bài **chọn tập con**. Với tối đa 16 từ, có tối đa 2¹⁶ = 65 536 tập con: thử hết là chấp nhận được.
+- **Quan sát 2:** một từ tự nó đã lặp chữ (như `"aa"`) thì không bao giờ dùng được, loại ngay từ đầu.
+- **Câu hỏi mở khóa:** làm sao kiểm tra "hai nhóm chữ có trùng nhau không" thật nhanh? Bảng chữ cái chỉ có 26 chữ, vừa một số nguyên 32 bit. Biểu diễn mỗi từ bằng **mặt nạ bit** (bit thứ `c` bật nếu có chữ `c`). Khi đó:
+  - trùng chữ ⇔ `a & b != 0`;
+  - gộp hai nhóm ⇔ `a | b`;
+  - độ dài chuỗi ⇔ số bit bật (popcount).
+- Dùng **quay lui**: mỗi bước thử thêm một từ phía sau mà không trùng với tập đang có. Nhánh nào trùng thì cắt ngay, nên số trạng thái thực tế thường ít hơn nhiều so với 2ⁿ.
+
+### Kiến thức cần có trước
+
+- Sinh tập con bằng quay lui: [78. Subsets](#p0078).
+- Phép toán bit: `&`, `|`, dịch bit, đếm bit bật.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `["un", "iq", "ue"]`. Cây quay lui, mỗi nút là tập chữ đã dùng:
+
+```mermaid
+flowchart TD
+    R["{} : 0"] --> A["+un → {u,n} : 2"]
+    R --> B["+iq → {i,q} : 2"]
+    R --> C["+ue → {u,e} : 2"]
+    A --> AB["+iq → {u,n,i,q} : 4"]
+    A --> AC["+ue: trùng u, cắt"]
+    AB --> ABC["+ue: trùng u, cắt"]
+    B --> BC["+ue → {i,q,u,e} : 4"]
+    AB --> M(["Tốt nhất: 4"])
+    BC --> M
+```
+
+Kiểm tra trùng bằng mặt nạ bit:
+
+```mermaid
+flowchart LR
+    U["'un' → bit u, n"] --> AND{"used & mask == 0?"}
+    E["'ue' → bit u, e"] --> AND
+    AND -- "Không (chung bit u)" --> X["Bỏ qua"]
+    AND -- "Có" --> OR["used = used | mask<br/>đi sâu tiếp"]
+```
+
+### Các bước giải
+
+1. Đổi mỗi từ thành mặt nạ 26 bit; bỏ những từ có chữ lặp.
+2. Quay lui `dfs(i, used)`: cập nhật đáp án bằng popcount của `used`.
+3. Với mỗi `k ≥ i` mà `used & mask[k] == 0`, gọi `dfs(k + 1, used | mask[k])`.
+4. Trả về đáp án lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2ⁿ) trong trường hợp xấu nhất với n ≤ 16 từ, mỗi bước O(1) nhờ phép toán bit.
+- **Bộ nhớ:** O(n) cho các mặt nạ và độ sâu đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Tập con của một bảng chữ cái nhỏ → **mặt nạ bit**: kiểm tra giao, hợp, đếm phần tử đều O(1).
+- Giới hạn n ≤ 16 hoặc 20 là gợi ý mạnh cho duyệt tập con hoặc DP trên mặt nạ.
+- Lọc sớm các phần tử "hỏng" (từ có chữ lặp) giúp quay lui gọn và đúng.
+
+### Bài nâng cao gợi ý
+
+- [78. Subsets](#p0078): sinh mọi tập con, khung quay lui của bài này.
+- [1255. Maximum Score Words Formed by Letters](#p1255): chọn tập con từ với ràng buộc số lượng chữ, cũng quay lui.
+- [1125. Smallest Sufficient Team](10-quy-hoach-dong.md#p1125): mặt nạ bit cho tập kỹ năng, DP trên mặt nạ.
+- [1601. Maximum Number of Achievable Transfer Requests](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/): duyệt tập con yêu cầu với n nhỏ.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, String)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, String)
+- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [79. Word Search](#p0079) (Array, Backtracking, String)
+- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)
+
+---
+
+## <a id="p1240"></a>1240. Tiling a Rectangle with the Fewest Squares
+
+**Độ khó:** Khó · **Tag:** Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/) · [Lời giải 4 ngôn ngữ](../../hard/1240-tiling-a-rectangle-with-the-fewest-squares/)
+
+### Bài toán hỏi gì
+
+Lát kín một hình chữ nhật `n × m` (mỗi cạnh không quá 13) bằng các hình vuông có cạnh nguyên, không chồng lên nhau. Tìm số hình vuông ít nhất cần dùng.
+
+### Cách nghĩ
+
+- **Tham lam "vuông to nhất trước"** (như thuật toán Euclid: cắt hình vuông cạnh bằng cạnh ngắn, lặp lại với phần thừa) cho đáp án đúng ở nhiều ca, nhưng sai: với `2 × 3` nó cho 3 (đúng), nhưng với `5 × 8` nó cho 5 (đúng nhờ may), và với `11 × 13` nó cho 8 trong khi đáp án là 6.
+- **Quy hoạch động cắt đôi:** `f(n, m) = min` của mọi cách cắt thẳng hình chữ nhật thành hai hình chữ nhật nhỏ. Cách này cũng sai với `11 × 13`: lời giải tối ưu có một hình vuông nhỏ ở **giữa**, không có đường cắt thẳng nào chạy suốt hình. Vậy phải **tìm kiếm thật sự**.
+- **Câu hỏi mở khóa 1: lấp theo thứ tự nào để không bỏ sót và không trùng lặp?** Trong mọi cách lát, ô trống **thấp nhất, trái nhất** chắc chắn là góc dưới-trái của một hình vuông nào đó. Vậy mỗi bước chỉ cần quyết định **cạnh** của hình vuông đặt tại đó. Không cần thử mọi vị trí.
+- **Câu hỏi mở khóa 2: lưu trạng thái thế nào cho gọn?** Vì luôn lấp từ dưới lên ở chỗ thấp nhất, phần đã lấp luôn có dạng **đường chân trời (skyline)**: chỉ cần mảng chiều cao đã lấp của từng cột.
+- Cạnh tối đa ở vị trí đó bị chặn bởi độ dài **đoạn bằng phẳng** (các cột liền nhau cùng chiều cao thấp nhất) và khoảng trống còn lại phía trên.
+- **Nhánh cận (branch and bound):** thử cạnh lớn trước để sớm có một đáp án tốt; nhánh nào số hình vuông đã đặt `≥ best` thì cắt ngay. Khởi tạo `best = n · m` (toàn ô 1×1) để luôn có đáp án.
+
+### Kiến thức cần có trước
+
+- Quay lui có hoàn tác (đặt, đệ quy, gỡ ra): [51. N-Queens](#p0051).
+- Ý tưởng nhánh cận: cắt nhánh khi không thể tốt hơn đáp án hiện có.
+- Hiểu vì sao tham lam và DP chia đôi đều có phản ví dụ.
+
+### Ý tưởng và sơ đồ
+
+Một bước của quá trình tìm kiếm trên skyline:
+
+```mermaid
+flowchart TD
+    S["dfs(count)"] --> P{"count ≥ best?"}
+    P -- "Có" --> C(["Cắt nhánh"])
+    P -- "Không" --> L["Tìm cột thấp nhất, trái nhất<br/>chiều cao low"]
+    L --> F{"low == chiều cao hình?"}
+    F -- "Có" --> U(["best = count"])
+    F -- "Không" --> W["Đo đoạn bằng phẳng từ đó<br/>cạnh tối đa = min(đoạn, cao - low)"]
+    W --> T["Với s từ lớn đến 1:<br/>nâng s cột lên s, dfs(count+1), hạ xuống"]
+```
+
+Ví dụ `2 × 3` (cao 2, rộng 3), skyline ban đầu `[0, 0, 0]`:
+
+```mermaid
+flowchart LR
+    A["[0,0,0]<br/>đặt vuông 2"] --> B["[2,2,0]<br/>cột 2 thấp nhất<br/>đặt vuông 1"]
+    B --> C["[2,2,1]<br/>đặt vuông 1"]
+    C --> D(["[2,2,2]: xong, 3 hình<br/>best = 3"])
+    D --> E["Các nhánh khác<br/>bị cắt khi count ≥ 3"]
+```
+
+Với `11 × 13`, nhánh đầu tiên (luôn chọn cạnh lớn nhất) cho đúng cách lát của tham lam, 8 hình; sau đó tìm kiếm hạ dần xuống 6 hình, cắt bỏ phần lớn cây tìm kiếm. Trong thực tế mọi kích thước đến 13 chạy trong vài mili giây.
+
+### Các bước giải
+
+1. Lấy cạnh ngắn làm chiều cao (skyline ít cột hơn), mảng `heights` toàn 0, `best = n · m`.
+2. `dfs(count)`: nếu `count ≥ best` thì dừng. Tìm cột thấp nhất bên trái nhất có chiều cao `low`; nếu `low` bằng chiều cao hình thì cập nhật `best = count`.
+3. Đo đoạn cột liên tiếp cùng chiều cao `low`; cạnh lớn nhất là `min(đoạn, cao - low)`.
+4. Với mỗi cạnh `s` từ lớn đến 1: tăng `s` cột lên `s`, gọi `dfs(count + 1)`, rồi trả lại.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** hàm mũ trong trường hợp xấu nhất, nhưng nhờ nhánh cận nên rất nhanh với cạnh đến 13.
+- **Bộ nhớ:** O(m) cho skyline cộng độ sâu đệ quy (không quá số hình vuông của đáp án).
+
+### Sau bài này bạn nên biết
+
+- Khi tham lam và DP đều có phản ví dụ, giới hạn nhỏ (≤ 13) là tín hiệu cho **tìm kiếm vét cạn có cắt tỉa**.
+- **Thứ tự lấp chuẩn tắc** (luôn lấp ô thấp nhất, trái nhất) loại bỏ việc sinh cùng một cách lát theo nhiều thứ tự.
+- Thử lựa chọn "hứa hẹn" trước (cạnh lớn trước) giúp có đáp án tốt sớm, làm nhánh cận mạnh hơn.
+- Một số lời giải dùng bảng đáp án tính sẵn cho trường hợp `11 × 13`; tìm kiếm có cắt tỉa thì không cần mẹo đó.
+
+### Bài nâng cao gợi ý
+
+- [473. Matchsticks to Square](#p0473): quay lui chia phần với cắt tỉa, sắp lựa chọn lớn trước.
+- [698. Partition to K Equal Sum Subsets](#p0698): cùng kỹ thuật quay lui có nhánh cận.
+- [37. Sudoku Solver](#p0037): quay lui lấp ô theo thứ tự cố định với ràng buộc chặt.
+- [1723. Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/): nhánh cận khi phân việc cho k người.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking)
+- [22. Generate Parentheses](#p0022) (Backtracking)
+- [37. Sudoku Solver](#p0037) (Backtracking)
+- [39. Combination Sum](#p0039) (Backtracking)
+- [40. Combination Sum II](#p0040) (Backtracking)
+- [46. Permutations](#p0046) (Backtracking)
+
+---
+
+## <a id="p1255"></a>1255. Maximum Score Words Formed by Letters
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-words-formed-by-letters/) · [Lời giải 4 ngôn ngữ](../../hard/1255-maximum-score-words-formed-by-letters/)
+
+### Bài toán hỏi gì
+
+Mỗi chữ cái có một điểm số, và ta có một túi chữ cái (có thể lặp). Chọn một tập các từ trong danh sách, mỗi từ dùng tối đa một lần, sao cho có thể ghép **tất cả** các từ đó cùng lúc từ túi chữ, và tổng điểm các chữ cái là lớn nhất.
+
+### Cách nghĩ
+
+- **Đọc giới hạn trước:** số từ rất nhỏ (tối đa 14). `2^14 = 16384` tập con: vét cạn hoàn toàn khả thi. Đây là tín hiệu rõ ràng để nghĩ đến **quay lui / duyệt tập con**, không cần DP phức tạp.
+- **Tham lam có được không?** Không. Chọn từ điểm cao nhất trước có thể "ăn" mất chữ của hai từ khác có tổng điểm cao hơn. Ví dụ từ `"good"` dùng hết hai chữ `o` mà `"dog"` cũng cần. Bài toán có dạng **cái túi nhiều chiều** (26 chiều là 26 chữ cái), không có thứ tự tham lam đúng.
+- **Câu hỏi then chốt:** làm sao kiểm tra nhanh một từ có lấy được không? Biểu diễn túi chữ và mỗi từ bằng **mảng đếm 26 phần tử**. Từ lấy được khi mọi chữ trong từ có số lượng không vượt số còn lại trong túi.
+- Quay lui theo từng từ: với từ `i`, hoặc **bỏ qua**, hoặc nếu vừa túi thì **lấy**: trừ mảng đếm, đệ quy, rồi **cộng trả lại** (hoàn tác). Nhánh "lấy" bị cắt ngay khi từ không vừa, nên thực tế duyệt ít hơn `2^n` nhiều.
+- Có thể tính trước điểm mỗi từ để không phải cộng lại nhiều lần.
+
+### Kiến thức cần có trước
+
+- Sinh mọi tập con bằng quay lui ([78. Subsets](#p0078)).
+- Mảng đếm tần suất 26 chữ cái thay cho bảng băm.
+- Kỹ thuật "chọn, đệ quy, hoàn tác" của quay lui ([39. Combination Sum](#p0039)).
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định với mỗi từ: lấy hoặc bỏ. Ví dụ túi `a a c d d d g o o`, các từ `dog, cat, dad, good`:
+
+```mermaid
+flowchart TD
+    R["dog?"] -- "lấy" --> A["túi còn: a a c d d o<br/>cat?"]
+    R -- "bỏ" --> B["cat?"]
+    A -- "cat không vừa (thiếu t)" --> A2["dad?"]
+    A2 -- "lấy" --> A3["túi còn: a c o<br/>good không vừa"]
+    A3 --> S1(["dog + dad = 10 + 11 = 21"])
+    B -- "cat không vừa" --> B2["dad?"]
+    B2 -- "lấy" --> B3["túi còn: a c d g o o<br/>good?"]
+    B3 -- "lấy" --> S2(["dad + good = 11 + 12 = 23"])
+```
+
+(Điểm: a=1, c=9, d=5, g=3, o=2. Nhánh tốt nhất cho 23.)
+
+Một bước quay lui:
+
+```mermaid
+flowchart LR
+    I["dfs(i)"] --> SK["best = dfs(i+1)<br/>(bỏ từ i)"]
+    SK --> Q{"Từ i vừa túi?"}
+    Q -- "Có" --> T["trừ chữ khỏi túi<br/>best = max(best, điểm(i) + dfs(i+1))<br/>cộng chữ trả lại"]
+    Q -- "Không" --> RET(["trả về best"])
+    T --> RET
+```
+
+### Các bước giải
+
+1. Đếm chữ trong túi vào mảng `left[26]`.
+2. Với mỗi từ, tính mảng đếm `need[i]` và điểm `value[i]`.
+3. `dfs(i)`: nếu `i` bằng số từ thì trả về 0. Lấy `best = dfs(i + 1)`. Nếu `need[i] ≤ left` ở mọi chữ: trừ, tính `value[i] + dfs(i + 1)`, cộng trả lại, cập nhật `best`.
+4. Trả về `dfs(0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^w · 26) với w là số từ, cộng O(tổng độ dài) để tính trước.
+- **Bộ nhớ:** O(w · 26) cho mảng đếm, độ sâu đệ quy O(w).
+
+### Sau bài này bạn nên biết
+
+- **Giới hạn nhỏ (n ≤ 15–20) là gợi ý vét cạn tập con**, bằng quay lui hoặc duyệt bitmask `0..2^n − 1`.
+- Ràng buộc "dùng chung tài nguyên" (túi chữ) làm hỏng tham lam; khi đó hãy thử mọi tổ hợp nếu đủ nhỏ.
+- Luôn **hoàn tác** đúng những gì đã thay đổi trước khi quay về nhánh khác.
+- Cắt nhánh sớm (từ không vừa) giúp quay lui nhanh hơn duyệt bitmask thô.
+
+### Bài nâng cao gợi ý
+
+- [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239): chọn tập từ không trùng chữ, cùng khung quay lui.
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691): ngược lại, dùng nhãn dán lặp lại để ghép một từ, cần DP trên trạng thái.
+- [698. Partition to K Equal Sum Subsets](#p0698): quay lui chia tài nguyên, cắt nhánh là chìa khoá.
+- [78. Subsets](#p0078): bài gốc về sinh tập con.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table, String)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming, Hash Table, String)
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)

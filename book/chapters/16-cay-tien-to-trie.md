@@ -48,6 +48,7 @@ flowchart TD
 | 745 | [Prefix and Suffix Search](#p0745) | Khó | Hash map of every prefix#suffix pair |
 | 820 | [Short Encoding of Words](#p0820) | Trung bình | Hash set: drop every word that is a proper suffix of another |
 | 1032 | [Stream of Characters](#p1032) | Khó | Trie of reversed words, walked from the newest letter |
+| 1268 | [Search Suggestions System](#p1268) | Trung bình | Sort, then lower-bound binary search per prefix |
 
 ---
 
@@ -128,7 +129,7 @@ flowchart LR
 - [211. Design Add and Search Words Data Structure](#p0211): thêm ký tự đại diện `.`, biến bước đi theo chuỗi thành tìm kiếm theo chiều sâu.
 - [212. Word Search II](#p0212): tìm nhiều từ trong lưới chữ; trie giúp cắt nhánh quay lui ngay khi tiền tố không tồn tại.
 - [648. Replace Words](#p0648): thay mỗi từ bằng gốc từ ngắn nhất, chỉ cần đi trie tới nút `isWord` đầu tiên.
-- [1268. Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/): gợi ý sản phẩm theo từng chữ gõ vào, ứng dụng trực tiếp của trie.
+- [1268. Search Suggestions System](#p1268): gợi ý sản phẩm theo từng chữ gõ vào, ứng dụng trực tiếp của trie.
 
 ### Bài liên quan (cùng tag)
 
@@ -403,9 +404,9 @@ Ví dụ tại `cur = 13` với `n = 13`: `130 > 13`, và `14 > 13` nên leo lê
 - [211. Design Add and Search Words Data Structure](#p0211) (Depth-First Search, Trie)
 - [472. Concatenated Words](#p0472) (Depth-First Search, Trie)
 - [676. Implement Magic Dictionary](#p0676) (Depth-First Search, Trie)
+- [1233. Remove Sub-Folders from the Filesystem](04-xu-ly-chuoi.md#p1233) (Depth-First Search, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Trie)
 - [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search)
-- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Depth-First Search)
 
 ---
 
@@ -907,7 +908,7 @@ Nếu lỡ cộng 10 thay vì 7, `sum("ap")` sẽ ra 15, tính giá trị cũ c�
 ### Bài nâng cao gợi ý
 
 - [208. Implement Trie (Prefix Tree)](#p0208): trie cơ bản, nền tảng của bài này.
-- [1268. Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/): truy vấn theo tiền tố, trả về các gợi ý thay vì một tổng.
+- [1268. Search Suggestions System](#p1268): truy vấn theo tiền tố, trả về các gợi ý thay vì một tổng.
 - [745. Prefix and Suffix Search](#p0745): tiền tố và hậu tố cùng lúc, cần mẹo dựng trie khéo hơn.
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): cùng ý cập nhật tổng gộp bằng độ chênh, trên mảng thay vì chuỗi.
 
@@ -1247,3 +1248,90 @@ flowchart LR
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, String, Trie)
 - [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
+
+---
+
+## <a id="p1268"></a>1268. Search Suggestions System
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Binary Search, Trie, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/search-suggestions-system/) · [Lời giải 4 ngôn ngữ](../../medium/1268-search-suggestions-system/)
+
+### Bài toán hỏi gì
+
+Có một danh sách tên sản phẩm và một từ khóa được gõ dần từng chữ. Sau mỗi chữ cái, cần gợi ý tối đa ba sản phẩm bắt đầu bằng phần đã gõ, chọn ba tên nhỏ nhất theo thứ tự từ điển. Trả về một danh sách gợi ý cho mỗi chữ cái.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi tiền tố, lọc toàn bộ danh sách lấy các tên khớp, sắp xếp, lấy ba tên đầu. Với `m` chữ cái và `n` sản phẩm, đó là `m` lần lọc và sắp xếp, quá chậm khi cả hai lớn.
+- **Câu hỏi then chốt:** trong danh sách **đã sắp xếp**, các từ có chung một tiền tố nằm ở đâu? Chúng tạo thành **một khối liền nhau**, và khối đó bắt đầu đúng tại từ đầu tiên `>= tiền tố` (vị trí lower bound).
+- Ba tên nhỏ nhất có tiền tố đó chính là ba từ đầu tiên của khối. Vậy mỗi chữ cái chỉ cần **một lần tìm kiếm nhị phân** và xem tối đa ba từ.
+- **Tối ưu nhỏ:** tiền tố mới kéo dài tiền tố cũ nên đứng sau hoặc bằng nó trong thứ tự từ điển; điểm bắt đầu của khối chỉ dịch sang phải. Có thể bắt đầu tìm kiếm từ vị trí cũ.
+- **Cách khác:** dựng Trie, mỗi nút giữ sẵn ba từ nhỏ nhất đi qua nó. Đúng và nhanh, nhưng tốn bộ nhớ và code dài hơn. Sắp xếp + tìm kiếm nhị phân gọn hơn nhiều.
+
+### Kiến thức cần có trước
+
+- Sắp xếp chuỗi theo thứ tự từ điển (so sánh theo mã ký tự, không theo locale).
+- Tìm kiếm nhị phân dạng lower bound, như [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Khái niệm Trie, để so sánh với cách giải thay thế.
+
+### Ý tưởng và sơ đồ
+
+Sau khi sắp xếp: `mobile, moneypot, monitor, mouse, mousepad`, từ khóa `mouse`.
+
+```mermaid
+flowchart TD
+    S["Danh sách đã sắp xếp<br/>0 mobile, 1 moneypot, 2 monitor, 3 mouse, 4 mousepad"] --> P1["'m': lower bound = 0<br/>mobile, moneypot, monitor"]
+    P1 --> P2["'mo': lower bound = 0<br/>mobile, moneypot, monitor"]
+    P2 --> P3["'mou': lower bound = 3<br/>mouse, mousepad"]
+    P3 --> P4["'mous': lower bound = 3<br/>mouse, mousepad"]
+    P4 --> P5["'mouse': lower bound = 3<br/>mouse, mousepad"]
+```
+
+Điểm bắt đầu chỉ đi tới (0, 0, 3, 3, 3), không bao giờ lùi. Với mỗi tiền tố, quy trình lấy gợi ý:
+
+```mermaid
+flowchart TD
+    A["prefix += chữ mới"] --> B["start = lower_bound(prefix), tìm từ start cũ"]
+    B --> C["Xét sorted[start], sorted[start+1], sorted[start+2]"]
+    C --> Q{"Từ đó tồn tại và<br/>bắt đầu bằng prefix?"}
+    Q -- "Có" --> D["Thêm vào nhóm gợi ý"]
+    Q -- "Không" --> E["Dừng: đã ra khỏi khối"]
+    D --> C
+    E --> F(["Nộp nhóm (có thể rỗng)"])
+```
+
+Lưu ý: khi một tiền tố không còn khớp từ nào, mọi tiền tố dài hơn cũng không khớp; nhóm rỗng `[]` vẫn phải được trả về cho từng chữ cái.
+
+### Các bước giải
+
+1. Sắp xếp `products` theo thứ tự mã ký tự.
+2. Với mỗi chữ cái của `searchWord`, nối vào `prefix`.
+3. Tìm `start` là lower bound của `prefix`, bắt đầu từ `start` trước đó.
+4. Lấy tối đa ba từ từ `start` trở đi, dừng ở từ đầu tiên không có tiền tố `prefix`.
+5. Thêm nhóm vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n · L) để sắp xếp, cộng O(m · log n · L) cho các lần tìm kiếm (L là độ dài so sánh chuỗi).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (không tính đầu ra).
+
+### Sau bài này bạn nên biết
+
+- Trong danh sách chuỗi đã sắp xếp, **các từ cùng tiền tố tạo thành một đoạn liền**, tìm được bằng lower bound. Đây là "Trie của người nghèo".
+- Khi các truy vấn tăng dần (tiền tố dài dần), có thể giữ con trỏ tìm kiếm đơn điệu.
+- Bẫy C#: `Array.Sort` cho chuỗi mặc định so sánh theo văn hóa (culture); dùng `StringComparer.Ordinal` để khớp thứ tự từ điển của LeetCode.
+- Bẫy: nhóm rỗng vẫn là một phần tử của kết quả, không được bỏ qua.
+
+### Bài nâng cao gợi ý
+
+- [208. Implement Trie (Prefix Tree)](#p0208): xây cấu trúc Trie mà cách giải thay thế dùng tới.
+- [211. Design Add and Search Words Data Structure](#p0211): Trie kết hợp tìm kiếm có ký tự đại diện.
+- [720. Longest Word in Dictionary](#p0720): lại là tiền tố, giải được bằng sắp xếp hoặc Trie.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Heap (Priority Queue), Sorting, String, Trie)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Sorting, String, Trie)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting, String)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [472. Concatenated Words](#p0472) (Array, Sorting, String, Trie)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)

@@ -61,6 +61,10 @@ flowchart TD
 | 1031 | [Maximum Sum of Two Non-Overlapping Subarrays](#p1031) | Trung bình | Prefix sums with best-window-so-far, both orders |
 | 1040 | [Moving Stones Until Consecutive II](#p1040) | Trung bình | Sort, sliding window of width n for the minimum, gap counting for the maximum |
 | 1052 | [Grumpy Bookstore Owner](#p1052) | Trung bình | Fixed-size sliding window over the customers lost to grumpiness |
+| 1208 | [Get Equal Substrings Within Budget](#p1208) | Trung bình | Sliding window over per-position costs |
+| 1234 | [Replace the Substring for Balanced String](#p1234) | Trung bình | Shortest window whose outside stays within quota |
+| 1248 | [Count Number of Nice Subarrays](#p1248) | Trung bình | Prefix counts of odd numbers |
+| 1297 | [Maximum Number of Occurrences of a Substring](#p1297) | Trung bình | Fixed window of minSize plus a substring count map |
 
 ---
 
@@ -1593,18 +1597,18 @@ Lưu ý thứ tự: **tra trước, ghi sau**, để không ghép một tiền t
 ### Bài nâng cao gợi ý
 
 - [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): cùng ý tưởng nhưng có số âm, bắt buộc dùng bảng băm.
-- [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/): đổi số lẻ thành 1, số chẵn thành 0 là ra đúng bài này.
+- [1248. Count Number of Nice Subarrays](#p1248): đổi số lẻ thành 1, số chẵn thành 0 là ra đúng bài này.
 - [992. Subarrays with K Different Integers](#p0992): dùng mẹo "tối đa K trừ tối đa K-1" với cửa sổ trượt.
 - [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): biến 0 thành -1 rồi tìm tiền tố trùng nhau.
 
 ### Bài liên quan (cùng tag)
 
+- [1248. Count Number of Nice Subarrays](#p1248) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 - [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
 - [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Array, Hash Table, Prefix Sum)
 - [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525) (Array, Hash Table, Prefix Sum)
-- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560) (Array, Hash Table, Prefix Sum)
 
 ---
 
@@ -1767,7 +1771,7 @@ flowchart LR
 
 - [904. Fruit Into Baskets](#p0904): cửa sổ dài nhất có nhiều nhất 2 giá trị phân biệt, nền tảng cho hàm `atMost`.
 - [930. Binary Subarrays With Sum](#p0930): cùng mẹo hiệu của hai "nhiều nhất" cho tổng đúng bằng S.
-- [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/): đếm mảng con có đúng k số lẻ, áp dụng y hệt.
+- [1248. Count Number of Nice Subarrays](#p1248): đếm mảng con có đúng k số lẻ, áp dụng y hệt.
 - [340. Longest Substring with At Most K Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/): cửa sổ "nhiều nhất k" trên chuỗi.
 
 ### Bài liên quan (cùng tag)
@@ -2209,3 +2213,334 @@ Mỗi bước dịch: cộng khách của phút mới vào (nếu là phút cáu
 - [239. Sliding Window Maximum](#p0239) (Array, Sliding Window)
 - [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Sliding Window)
 - [480. Sliding Window Median](#p0480) (Array, Sliding Window)
+
+---
+
+## <a id="p1208"></a>1208. Get Equal Substrings Within Budget
+
+**Độ khó:** Trung bình · **Tag:** String, Binary Search, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/get-equal-substrings-within-budget/) · [Lời giải 4 ngôn ngữ](../../medium/1208-get-equal-substrings-within-budget/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi `s` và `t` cùng độ dài. Đổi `s[i]` thành `t[i]` tốn chi phí bằng khoảng cách giữa hai mã ký tự. Với ngân sách `maxCost`, tìm độ dài lớn nhất của một đoạn liên tiếp các vị trí mà tổng chi phí biến đổi cả đoạn không vượt ngân sách.
+
+### Cách nghĩ
+
+- **Bỏ đi lớp vỏ chuỗi:** chỉ có chi phí từng vị trí `cost[i] = |s[i] - t[i]|` là quan trọng. Bài toán trở thành: **mảng con dài nhất có tổng không vượt `maxCost`**, với mọi phần tử không âm.
+- **Ngây thơ:** thử mọi điểm đầu, kéo dài điểm cuối đến khi vượt ngân sách: O(n²).
+- **Quan sát mở khóa:** vì mọi chi phí **không âm**, khi cửa sổ `[left, right]` đã vượt ngân sách thì mọi cửa sổ cùng `left` mà dài hơn cũng vượt. Và khi dời `right` sang phải, `left` tốt nhất không bao giờ phải lùi về trái. Hai con trỏ đều chỉ tiến: đó là điều kiện để dùng **cửa sổ trượt**.
+- Nếu chi phí có thể âm, tính đơn điệu này mất và cửa sổ trượt sai; khi đó phải dùng tổng tiền tố kết hợp cấu trúc khác. Nhận ra điều kiện "không âm" là chìa khóa.
+- Một cách khác: tổng tiền tố + tìm nhị phân trên độ dài, O(n log n). Cửa sổ trượt gọn hơn và O(n).
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt có độ dài thay đổi ([3. Longest Substring Without Repeating Characters](#p0003)).
+- Mã ký tự: `ord` trong Python, `charCodeAt` trong JS/TS, phép trừ `char` trong C#.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "abcd"`, `t = "bcdf"`, `maxCost = 3`. Chi phí từng vị trí: `[1, 1, 1, 2]`.
+
+```mermaid
+flowchart LR
+    R0["right = 0<br/>cost = 1, cửa sổ [0..0]<br/>best = 1"] --> R1["right = 1<br/>cost = 2, cửa sổ [0..1]<br/>best = 2"]
+    R1 --> R2["right = 2<br/>cost = 3, cửa sổ [0..2]<br/>best = 3"]
+    R2 --> R3["right = 3<br/>cost = 5 > 3, bỏ vị trí 0<br/>cost = 4 > 3, bỏ vị trí 1<br/>cost = 3, cửa sổ [2..3]"]
+    R3 --> A(["best = 3"])
+```
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    A["Thêm cost[right] vào cửa sổ"] --> B{"Tổng > maxCost?"}
+    B -- "Có" --> C["Bỏ cost[left], left++"] --> B
+    B -- "Không" --> D["best = max(best, right - left + 1)"]
+    D --> E["right++"] --> A
+```
+
+### Các bước giải
+
+1. Khởi tạo `left = 0`, `cost = 0`, `best = 0`.
+2. Với mỗi `right`, cộng `|s[right] - t[right]|` vào `cost`.
+3. Trong khi `cost > maxCost`, trừ chi phí ở `left` và tăng `left`.
+4. Cập nhật `best` bằng độ dài cửa sổ hiện tại.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi vị trí vào cửa sổ một lần và ra tối đa một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài trên chuỗi thực chất là bài trên **mảng số dẫn xuất**; hãy chuyển đổi trước khi nghĩ thuật toán.
+- Cửa sổ trượt "dài nhất có tổng ≤ K" chỉ đúng khi các phần tử **không âm**.
+- Khi `maxCost = 0`, đáp án là đoạn dài nhất các vị trí có `s[i] = t[i]`; có thể bằng 0 nếu mọi vị trí khác nhau.
+- Mẫu "while vượt ngưỡng thì thu hẹp" là khung chung cho cả họ bài cửa sổ trượt.
+
+### Bài nâng cao gợi ý
+
+- [209. Minimum Size Subarray Sum](#p0209): bài đối ngẫu, tìm cửa sổ ngắn nhất có tổng ít nhất bằng ngưỡng.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ dài nhất với ngân sách là số lần lật bit.
+- [424. Longest Repeating Character Replacement](#p0424): ngân sách thay ký tự, điều kiện cửa sổ khó hơn một chút.
+- [1838. Frequency of the Most Frequent Element](https://leetcode.com/problems/frequency-of-the-most-frequent-element/): sắp xếp rồi dùng cửa sổ trượt với ngân sách là tổng số lần tăng.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Binary Search, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Binary Search, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Binary Search, Prefix Sum, Sliding Window)
+- [1004. Max Consecutive Ones III](#p1004) (Binary Search, Prefix Sum, Sliding Window)
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044) (Binary Search, Sliding Window, String)
+- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+
+---
+
+## <a id="p1234"></a>1234. Replace the Substring for Balanced String
+
+**Độ khó:** Trung bình · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-the-substring-for-balanced-string/) · [Lời giải 4 ngôn ngữ](../../medium/1234-replace-the-substring-for-balanced-string/)
+
+### Bài toán hỏi gì
+
+Một chuỗi chỉ gồm bốn chữ `Q`, `W`, `E`, `R`, độ dài chia hết cho 4. Được thay một đoạn con liên tiếp bằng bất kỳ chuỗi nào cùng độ dài, sao cho cuối cùng mỗi chữ xuất hiện đúng `n / 4` lần. Hỏi đoạn cần thay ngắn nhất dài bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn `[i, j]`, đếm lại chữ cái rồi kiểm tra: O(n²) đoạn, mỗi đoạn tốn thêm công đếm. Với n tới 10⁵ là quá chậm.
+- **Câu hỏi mở khóa:** đoạn bị thay thì ta viết lại tùy ý, vậy điều gì thực sự quyết định một đoạn có dùng được không? Chính là **phần bên ngoài đoạn**. Bên ngoài giữ nguyên, nên nếu một chữ nào đó đã xuất hiện **quá** `n / 4` lần ở bên ngoài thì không cứu được. Ngược lại, nếu mọi chữ bên ngoài đều không vượt `n / 4`, đoạn bên trong có đúng đủ chỗ để bù cho các chữ còn thiếu (vì tổng độ dài khớp).
+- Điều kiện "mọi số đếm bên ngoài ≤ n/4" có tính **đơn điệu**: nếu đoạn `[l, r]` dùng được thì mọi đoạn rộng hơn chứa nó cũng dùng được (bên ngoài chỉ bớt đi). Đơn điệu là dấu hiệu của **cửa sổ trượt hai con trỏ** để tìm đoạn ngắn nhất.
+- Chú ý điều bất thường: ta theo dõi số đếm của phần **ngoài** cửa sổ, chứ không phải bên trong. Khi `r` tiến, một chữ rời khỏi "bên ngoài"; khi `l` tiến, một chữ quay về "bên ngoài".
+- Nếu ngay từ đầu không chữ nào vượt `n / 4` thì chuỗi đã cân bằng, đáp án 0.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt tìm đoạn ngắn nhất thỏa điều kiện: [76. Minimum Window Substring](#p0076).
+- Mảng đếm tần suất cho một bảng chữ cái nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp của cửa sổ: mở rộng bên phải, rồi co bên trái chừng nào còn thỏa.
+
+```mermaid
+flowchart TD
+    A["r tiến: bớt s[r] khỏi số đếm bên ngoài"] --> Q{"Mọi số đếm bên ngoài ≤ n/4?"}
+    Q -- "Có" --> B["Ghi nhận độ dài r - l + 1<br/>trả s[l] về bên ngoài, l tiến"]
+    B --> Q
+    Q -- "Không" --> A
+```
+
+Ví dụ `s = "QQQW"`, `n/4 = 1`, ban đầu bên ngoài có `Q:3, W:1`:
+
+```mermaid
+flowchart LR
+    R0["r=0: ngoài Q:2<br/>chưa thỏa"] --> R1["r=1: ngoài Q:1, W:1<br/>thỏa, độ dài 2<br/>l=1: ngoài Q:2"]
+    R1 --> R2["r=2: ngoài Q:1<br/>thỏa, độ dài 2<br/>l=2: ngoài Q:2"]
+    R2 --> R3["r=3: ngoài Q:2, W:0<br/>chưa thỏa"]
+    R3 --> E(["Đáp án 2"])
+```
+
+Thay `"QQ"` bằng `"ER"` cho `"ERQW"`: cân bằng.
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của từng chữ. Nếu không chữ nào vượt `n / 4`, trả về 0.
+2. Với mỗi `r` từ 0 đến `n - 1`: giảm số đếm của `s[r]`.
+3. Trong khi `l < n` và mọi số đếm ≤ `n / 4`: cập nhật đáp án bằng `r - l + 1`, tăng số đếm của `s[l]`, tăng `l`.
+4. Trả về đáp án nhỏ nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi con trỏ đi tối đa n bước, mỗi lần kiểm tra chỉ xem 4 số đếm.
+- **Bộ nhớ:** O(1): bốn bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi phần bên trong đoạn "tự do", hãy đặt điều kiện lên **phần bên ngoài**: bài toán thay đổi góc nhìn rồi trở nên dễ.
+- Kiểm tra tính đơn điệu (đoạn rộng hơn vẫn thỏa) trước khi dùng cửa sổ trượt tìm đoạn ngắn nhất.
+- Điều kiện `l < n` trong vòng co là cần thiết: khi cửa sổ đã rỗng mà vẫn thỏa, không được để `l` chạy quá cuối chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự cho trước, khuôn mẫu gốc của bài này.
+- [1658. Minimum Operations to Reduce X to Zero](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/): cũng "lật" bài toán, tìm phần ở giữa thay vì phần bỏ đi hai đầu.
+- [424. Longest Repeating Character Replacement](#p0424): cửa sổ trượt với điều kiện "số ký tự phải thay" trong đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Sliding Window, String)
+
+---
+
+## <a id="p1248"></a>1248. Count Number of Nice Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-nice-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/1248-count-number-of-nice-subarrays/)
+
+### Bài toán hỏi gì
+
+Đếm số đoạn con liên tiếp của mảng chứa **đúng** `k` số lẻ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi cặp đầu-cuối và đếm số lẻ trong đoạn: O(n²), quá chậm với n tới 5·10⁴.
+- **Bước rút gọn:** giá trị cụ thể của từng số không quan trọng, chỉ quan trọng nó lẻ hay chẵn. Thay số lẻ bằng 1, số chẵn bằng 0, bài toán trở thành "đếm đoạn con có **tổng đúng bằng k**", chính là [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560) trên mảng 0/1.
+- **Câu hỏi mở khóa:** số lẻ trong đoạn `(j, i]` bằng `P[i] - P[j]` với `P` là tổng tiền tố. Đứng ở `i`, câu hỏi "có bao nhiêu đoạn kết thúc tại `i` có đúng k số lẻ?" trở thành "đã có bao nhiêu tiền tố trước đó bằng `P[i] - k`?". Đây là mẫu **phần bù** quen thuộc, giải bằng bảng đếm.
+- Vì `P` chỉ nằm trong `0..n`, bảng đếm có thể là mảng thường thay cho bảng băm.
+- Cách khác: "đúng k" = "nhiều nhất k" trừ "nhiều nhất k - 1", mỗi phần tính bằng cửa sổ trượt. Cũng O(n), nhưng cách tiền tố gọn hơn.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cách lấy tổng một đoạn bằng hiệu hai tiền tố.
+- Mẫu đếm phần bù bằng bảng băm: [1. Two Sum](01-mang-va-bang-bam.md#p0001), [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 1, 2, 2, 1, 2]`, `k = 1`. Mảng 0/1 là `[0, 1, 0, 0, 1, 0]`, tiền tố `P = 0, 0, 1, 1, 1, 2, 2` (kể cả tiền tố rỗng).
+
+```mermaid
+flowchart LR
+    I0["P=0 (rỗng)<br/>seen[0]=1"] --> I1["2: P=0<br/>cần -1: 0<br/>seen[0]=2"]
+    I1 --> I2["1: P=1<br/>cần 0: +2<br/>seen[1]=1"]
+    I2 --> I3["2: P=1<br/>cần 0: +2"]
+    I3 --> I4["2: P=1<br/>cần 0: +2<br/>seen[1]=3"]
+    I4 --> I5["1: P=2<br/>cần 1: +3"]
+    I5 --> I6["2: P=2<br/>cần 1: +3"]
+    I6 --> R(["Tổng 12"])
+```
+
+Có thể nhìn trực quan: mỗi số lẻ thứ `t` có một "khoảng chẵn" bên trái và bên phải. Với `k` số lẻ liên tiếp, số đoạn = (số cách chọn điểm bắt đầu trong khoảng chẵn bên trái) × (số cách chọn điểm kết thúc trong khoảng chẵn bên phải). Bảng đếm tiền tố làm đúng phép nhân này một cách tự động.
+
+```mermaid
+flowchart TD
+    X["Đọc số x"] --> O["odd += x lẻ ? 1 : 0"]
+    O --> Q{"odd ≥ k?"}
+    Q -- "Có" --> A["total += seen[odd - k]"]
+    Q -- "Không" --> S
+    A --> S["seen[odd] += 1"]
+```
+
+### Các bước giải
+
+1. `seen[0] = 1` (tiền tố rỗng), `odd = 0`, `total = 0`.
+2. Với mỗi số, nếu lẻ thì tăng `odd`.
+3. Nếu `odd ≥ k`, cộng `seen[odd - k]` vào `total`.
+4. Tăng `seen[odd]`.
+5. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(n) cho bảng đếm các giá trị tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ một tính chất của phần tử quan trọng (lẻ/chẵn, lớn hơn ngưỡng...), hãy **mã hóa thành 0/1** rồi dùng tổng tiền tố.
+- "Đếm đoạn có tổng đúng k" = tiền tố + bảng đếm phần bù; nhớ khởi tạo tiền tố rỗng `seen[0] = 1`.
+- "Đúng k" có thể viết thành hiệu của hai bài "nhiều nhất": một mẹo hữu ích khi cửa sổ trượt không áp dụng trực tiếp cho "đúng".
+
+### Bài nâng cao gợi ý
+
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): bài gốc với mảng số nguyên bất kỳ, buộc dùng bảng băm.
+- [930. Binary Subarrays With Sum](#p0930): gần như cùng bài trên mảng nhị phân.
+- [992. Subarrays with K Different Integers](#p0992): "đúng k" = "nhiều nhất k" trừ "nhiều nhất k - 1", nhưng điều kiện khó hơn.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt cho phép tối đa k số 0.
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Array, Hash Table, Math, Prefix Sum)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Prefix Sum, Sliding Window)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
+
+---
+
+## <a id="p1297"></a>1297. Maximum Number of Occurrences of a Substring
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/) · [Lời giải 4 ngôn ngữ](../../medium/1297-maximum-number-of-occurrences-of-a-substring/)
+
+### Bài toán hỏi gì
+
+Xét mọi chuỗi con có độ dài từ `minSize` đến `maxSize` và dùng không quá `maxLetters` chữ cái khác nhau. Trong số đó, tìm số lần xuất hiện nhiều nhất của một chuỗi con (các lần xuất hiện được phép chồng lên nhau); không có chuỗi nào hợp lệ thì trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi chuỗi con với mọi độ dài trong `[minSize, maxSize]`, kiểm tra số chữ cái khác nhau, đếm bằng bảng băm. Có tới `n·(maxSize - minSize + 1)` chuỗi con, mỗi chuỗi tốn thêm thời gian băm.
+- **Câu hỏi mở khóa:** chuỗi dài hơn có bao giờ **thắng** chuỗi ngắn nhất không? Lấy một chuỗi hợp lệ `t` dài hơn `minSize`. Phần đầu dài `minSize` của nó, gọi là `p`:
+  - dùng không nhiều chữ cái khác nhau hơn `t`, nên `p` cũng hợp lệ;
+  - mỗi lần `t` xuất hiện thì `p` cũng xuất hiện ở cùng vị trí bắt đầu.
+  
+  Vậy `p` xuất hiện **ít nhất** nhiều như `t`. Đáp án luôn đạt được ở độ dài đúng `minSize`, và `maxSize` là tham số "đánh lạc hướng".
+- Bài còn lại chỉ là **cửa sổ trượt độ dài cố định** `minSize`, giữ số đếm 26 chữ cái và số chữ cái khác nhau, cộng với bảng băm đếm chuỗi con.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt độ dài cố định: thêm ký tự mới, bỏ ký tự rơi khỏi cửa sổ.
+- Đếm số phần tử khác nhau trong cửa sổ bằng mảng tần suất, như [3. Longest Substring Without Repeating Characters](#p0003).
+- Bảng băm với khóa là chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Lập luận "chuỗi ngắn nhất luôn đủ":
+
+```mermaid
+flowchart TD
+    T["t hợp lệ, độ dài L > minSize"] --> P["p = minSize ký tự đầu của t"]
+    P --> A["Số chữ cái khác nhau của p ≤ của t<br/>nên p hợp lệ"]
+    P --> B["Mỗi lần t xuất hiện tại i<br/>thì p cũng xuất hiện tại i"]
+    A --> C(["Tần suất của p ≥ tần suất của t"])
+    B --> C
+```
+
+Với `s = "aababcaab"`, `maxLetters = 2`, `minSize = 3`, cửa sổ trượt dài 3:
+
+```mermaid
+flowchart LR
+    W1["aab: 2 chữ<br/>aab = 1"] --> W2["aba: 2 chữ<br/>aba = 1"]
+    W2 --> W3["bab: 2 chữ<br/>bab = 1"]
+    W3 --> W4["abc: 3 chữ<br/>bỏ"]
+    W4 --> W5["bca, caa: 3 và 2 chữ<br/>caa = 1"]
+    W5 --> W6["aab: 2 chữ<br/>aab = 2"]
+    W6 --> R(["Đáp án 2"])
+```
+
+### Các bước giải
+
+1. Dùng mảng `letters[26]` và biến `distinct` cho cửa sổ hiện tại; bảng băm `seen` đếm chuỗi con.
+2. Với mỗi vị trí `i`: thêm `s[i]` (nếu số đếm từ 0 lên 1 thì tăng `distinct`).
+3. Nếu `i ≥ minSize`, bỏ `s[i - minSize]` (nếu số đếm về 0 thì giảm `distinct`).
+4. Khi cửa sổ đủ dài và `distinct ≤ maxLetters`, tăng `seen` của chuỗi con trong cửa sổ và cập nhật kỷ lục.
+5. Trả về kỷ lục.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · minSize) do cắt và băm mỗi cửa sổ (`minSize` tối đa 26).
+- **Bộ nhớ:** O(n · minSize) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Trước khi xử lý mọi tham số, hãy hỏi **tham số nào thực sự ảnh hưởng đến đáp án**. Lập luận "chuỗi con của chuỗi hợp lệ cũng hợp lệ và xuất hiện ít nhất bấy nhiêu lần" loại bỏ hẳn `maxSize`.
+- Cửa sổ cố định duy trì "số phần tử khác nhau" chỉ bằng việc theo dõi các lần số đếm đi qua 0.
+- Nếu cần nhanh hơn với cửa sổ dài, thay chuỗi con bằng **băm cuộn** (rolling hash, Rabin-Karp) để mỗi bước O(1).
+- Các lần xuất hiện chồng nhau vẫn được tính: cửa sổ trượt từng ký tự một tự nhiên đếm đúng điều này.
+
+### Bài nâng cao gợi ý
+
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187): đếm chuỗi con độ dài cố định xuất hiện nhiều lần, có thể dùng mã hóa bit thay chuỗi.
+- [438. Find All Anagrams in a String](#p0438): cửa sổ trượt cố định với mảng tần suất 26 chữ cái.
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044): chuỗi con lặp dài nhất, kết hợp tìm kiếm nhị phân với băm cuộn.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)

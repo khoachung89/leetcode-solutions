@@ -1,6 +1,6 @@
 # Hard problems
 
-186 solved. Back to the [main index](../README.md).
+203 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -190,3 +190,20 @@
 | 1178 | [Number of Valid Words for Each Puzzle](1178-number-of-valid-words-for-each-puzzle/solution.md) | Hard | Array, Hash Table, String, Bit Manipulation, Trie | Letter bitmasks counted in a hash map, then subset enumeration per puzzle |
 | 1187 | [Make Array Strictly Increasing](1187-make-array-strictly-increasing/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence | DP over last value with binary search in sorted arr2 |
 | 1192 | [Critical Connections in a Network](1192-critical-connections-in-a-network/solution.md) | Hard | Depth-First Search, Graph Theory, Biconnected Component, Bridge (Graph) | Tarjan's bridge finding (discovery time and low-link, iterative DFS) |
+| 1203 | [Sort Items by Groups Respecting Dependencies](1203-sort-items-by-groups-respecting-dependencies/solution.md) | Hard | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph | Two-level topological sort (groups, then items) |
+| 1206 | [Design Skiplist](1206-design-skiplist/solution.md) | Hard | Linked List, Design | Skip list with randomized tower heights |
+| 1210 | [Minimum Moves to Reach Target with Rotations](1210-minimum-moves-to-reach-target-with-rotations/solution.md) | Hard | Array, Breadth-First Search, Matrix | BFS over (row, col, orientation) states |
+| 1220 | [Count Vowels Permutation](1220-count-vowels-permutation/solution.md) | Hard | Dynamic Programming | DP over the last letter (5 rolling counters) |
+| 1223 | [Dice Roll Simulation](1223-dice-roll-simulation/solution.md) | Hard | Array, Dynamic Programming | DP over (last face, current run length) |
+| 1224 | [Maximum Equal Frequency](1224-maximum-equal-frequency/solution.md) | Hard | Array, Hash Table | Counts of counts, checking three shapes per prefix |
+| 1235 | [Maximum Profit in Job Scheduling](1235-maximum-profit-in-job-scheduling/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting | DP over jobs sorted by end time with binary search |
+| 1240 | [Tiling a Rectangle with the Fewest Squares](1240-tiling-a-rectangle-with-the-fewest-squares/solution.md) | Hard | Backtracking | Skyline backtracking with branch-and-bound pruning |
+| 1250 | [Check If It Is a Good Array](1250-check-if-it-is-a-good-array/solution.md) | Hard | Array, Math, Number Theory, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm | GCD of all numbers (Bezout's identity) |
+| 1255 | [Maximum Score Words Formed by Letters](1255-maximum-score-words-formed-by-letters/solution.md) | Hard | Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask | Backtracking over subsets of words with letter counts |
+| 1263 | [Minimum Moves to Move a Box to Their Target Location](1263-minimum-moves-to-move-a-box-to-their-target-location/solution.md) | Hard | Array, Breadth-First Search, Heap (Priority Queue), Matrix | 0-1 BFS over (box, player) states |
+| 1269 | [Number of Ways to Stay in the Same Place After Some Steps](1269-number-of-ways-to-stay-in-the-same-place-after-some-steps/solution.md) | Hard | Dynamic Programming | Position DP over steps, width capped at steps / 2 + 1 |
+| 1278 | [Palindrome Partitioning III](1278-palindrome-partitioning-iii/solution.md) | Hard | String, Dynamic Programming | Interval cost table plus partition DP over (parts, prefix) |
+| 1284 | [Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](1284-minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix/solution.md) | Hard | Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix | BFS over bitmask states |
+| 1289 | [Minimum Falling Path Sum II](1289-minimum-falling-path-sum-ii/solution.md) | Hard | Array, Dynamic Programming, Matrix | Row-by-row DP keeping the two smallest sums |
+| 1293 | [Shortest Path in a Grid with Obstacles Elimination](1293-shortest-path-in-a-grid-with-obstacles-elimination/solution.md) | Hard | Array, Breadth-First Search, Matrix | BFS over (cell, eliminations left) |
+| 1298 | [Maximum Candies You Can Get from Boxes](1298-maximum-candies-you-can-get-from-boxes/solution.md) | Hard | Array, Breadth-First Search, Graph Theory | BFS that opens a box once it is both held and unlockable |

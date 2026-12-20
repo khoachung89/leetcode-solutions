@@ -75,6 +75,8 @@ flowchart TD
 | 1111 | [Maximum Nesting Depth of Two Valid Parentheses Strings](#p1111) | Trung bình | Split by parity of nesting level |
 | 1130 | [Minimum Cost Tree From Leaf Values](#p1130) | Trung bình | Greedy: remove the smallest leaf first, with a decreasing monotonic stack |
 | 1190 | [Reverse Substrings Between Each Pair of Parentheses](#p1190) | Trung bình | Stack-matched pairs, then a wormhole walk that flips direction |
+| 1209 | [Remove All Adjacent Duplicates in String II](#p1209) | Trung bình | Stack of (character, run length) pairs |
+| 1249 | [Minimum Remove to Make Valid Parentheses](#p1249) | Trung bình | Stack of open-bracket indexes, drop unmatched brackets |
 
 ---
 
@@ -152,7 +154,7 @@ flowchart TD
 
 - [22. Generate Parentheses](09-quay-lui.md#p0022): sinh mọi chuỗi ngoặc hợp lệ bằng quay lui, dùng bộ đếm thay cho ngăn xếp.
 - [32. Longest Valid Parentheses](#p0032): độ dài đoạn ngoặc hợp lệ dài nhất; ngăn xếp lưu chỉ số.
-- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): tìm và xóa các dấu ngoặc thừa bằng ngăn xếp chỉ số.
+- [1249. Minimum Remove to Make Valid Parentheses](#p1249): tìm và xóa các dấu ngoặc thừa bằng ngăn xếp chỉ số.
 - [921. Minimum Add to Make Parentheses Valid](#p0921): đếm số dấu cần thêm, chỉ cần bộ đếm.
 
 ### Bài liên quan (cùng tag)
@@ -1635,7 +1637,7 @@ flowchart TD
 - [20. Valid Parentheses](#p0020): kiểm tra ngoặc cơ bản với nhiều loại ngoặc.
 - [32. Longest Valid Parentheses](#p0032): đoạn con ngoặc hợp lệ dài nhất, dùng ngăn xếp hoặc DP.
 - [921. Minimum Add to Make Parentheses Valid](#p0921): đếm số ngoặc thiếu bằng cùng bộ đếm số ngoặc mở.
-- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): xóa ít ngoặc nhất để hợp lệ, cần nhớ vị trí bằng ngăn xếp.
+- [1249. Minimum Remove to Make Valid Parentheses](#p1249): xóa ít ngoặc nhất để hợp lệ, cần nhớ vị trí bằng ngăn xếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -2369,7 +2371,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): thay vì chèn thì xóa, và phải trả ra chuỗi kết quả.
+- [1249. Minimum Remove to Make Valid Parentheses](#p1249): thay vì chèn thì xóa, và phải trả ra chuỗi kết quả.
 - [1541. Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/): mỗi `(` cần hai `)`, cùng khung bộ đếm nhưng nhiều trường hợp hơn.
 - [32. Longest Valid Parentheses](#p0032): đoạn ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số hoặc hai lượt đếm.
 - [678. Valid Parenthesis String](#p0678): có ký tự đại diện, dùng khoảng `[min, max]` của `open`.
@@ -2615,7 +2617,7 @@ Với `"abccba"`: sau `abc` ngăn xếp rỗng, rồi gặp `c` thứ hai khi kh
 
 - [20. Valid Parentheses](#p0020): bản gốc của mẫu khớp mở và đóng bằng ngăn xếp.
 - [1047. Remove All Adjacent Duplicates In String](#p1047): xoá cặp kề nhau giống nhau, cùng kỹ thuật xoá ở đỉnh ngăn xếp.
-- [1209. Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/): xoá nhóm k ký tự giống nhau, ngăn xếp lưu thêm bộ đếm.
+- [1209. Remove All Adjacent Duplicates in String II](#p1209): xoá nhóm k ký tự giống nhau, ngăn xếp lưu thêm bộ đếm.
 - [32. Longest Valid Parentheses](#p0032): ngoặc hợp lệ dài nhất, ngăn xếp lưu chỉ số.
 
 ### Bài liên quan (cùng tag)
@@ -2855,7 +2857,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1209. Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/): xóa nhóm k ký tự giống nhau, ngăn xếp lưu thêm số đếm.
+- [1209. Remove All Adjacent Duplicates in String II](#p1209): xóa nhóm k ký tự giống nhau, ngăn xếp lưu thêm số đếm.
 - [844. Backspace String Compare](02-hai-con-tro.md#p0844): ký tự lùi xóa phần tử gần nhất, giải bằng ngăn xếp hoặc hai con trỏ từ cuối.
 - [735. Asteroid Collision](#p0735): triệt tiêu theo luật phức tạp hơn với ngăn xếp.
 - [20. Valid Parentheses](#p0020): bài ngăn xếp kinh điển cùng cơ chế khớp gần nhất.
@@ -3286,7 +3288,7 @@ Mỗi cặp ngoặc bị chạm đúng hai lần tính chung cho cả hai dấu 
 
 - [394. Decode String](#p0394): ngăn xếp theo tầng ngoặc, mỗi tầng lặp lại chuỗi bên trong.
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856): giá trị phụ thuộc độ sâu lồng nhau, có lời giải O(1) bộ nhớ nhờ đếm độ sâu.
-- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): ghép cặp bằng ngăn xếp để biết ngoặc nào thừa.
+- [1249. Minimum Remove to Make Valid Parentheses](#p1249): ghép cặp bằng ngăn xếp để biết ngoặc nào thừa.
 - [32. Longest Valid Parentheses](#p0032): chuỗi ngoặc hợp lệ dài nhất, ngăn xếp chỉ số hoặc DP.
 
 ### Bài liên quan (cùng tag)
@@ -3297,3 +3299,173 @@ Mỗi cặp ngoặc bị chạm đúng hai lần tính chung cho cả hai dấu 
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Stack, String)
 - [1021. Remove Outermost Parentheses](#p1021) (Bracket Sequences, Stack, String)
+
+---
+
+## <a id="p1209"></a>1209. Remove All Adjacent Duplicates in String II
+
+**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/) · [Lời giải 4 ngôn ngữ](../../medium/1209-remove-all-adjacent-duplicates-in-string-ii/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi `s` và số `k`. Lặp lại việc xóa một khối gồm `k` ký tự giống nhau đứng liền nhau (hai phần hai bên sau đó nối lại) cho tới khi không xóa được nữa. Trả về chuỗi còn lại; kết quả là duy nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét tìm khối `k` ký tự giống nhau, xóa, rồi quét lại từ đầu. Mỗi lần xóa tốn O(n), có thể có tới n/k lần xóa: O(n²/k), quá chậm khi n = 10^5 và k nhỏ.
+- **Quan sát:** việc xóa chỉ tác động **cục bộ ở chỗ nối**: sau khi xóa, ký tự ngay trước và ngay sau khối có thể ghép lại thành khối mới. Đây là dấu hiệu của **ngăn xếp**: phần đã xử lý nằm trong ngăn xếp, đỉnh ngăn xếp là "ký tự ngay trước" chỗ nối.
+- **Chỉ lưu ký tự thì chưa đủ** (khác [1047. Remove All Adjacent Duplicates In String](#p1047) với k = 2): ta cần biết đỉnh đang có bao nhiêu ký tự giống nhau liên tiếp. Thay vì đếm lại, lưu mỗi phần tử ngăn xếp là một **đoạn chạy** `[ký tự, độ dài]`.
+- Khi đoạn trên đỉnh đạt độ dài `k`, bỏ nó đi. Đoạn bên dưới lộ ra và có thể tiếp tục được nối dài bởi ký tự tiếp theo: đó chính là hiệu ứng "nối lại" của việc xóa.
+- Vì sao thứ tự xóa không ảnh hưởng kết quả: đề đã đảm bảo kết quả duy nhất, và ngăn xếp xóa ngay khi một khối vừa đủ `k`, mô phỏng đúng một thứ tự xóa hợp lệ.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và mẫu "so với đỉnh" ([20. Valid Parentheses](#p0020)).
+- Nén đoạn chạy (run-length encoding).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "deeedbbcccbdaa"`, `k = 3` (ngăn xếp viết từ đáy lên đỉnh):
+
+```mermaid
+flowchart TD
+    A["d: [d1]"] --> B["e e e: [d1, e3]<br/>e đủ 3, bỏ: [d1]"]
+    B --> C["d: [d2]"]
+    C --> D["b b: [d2, b2]"]
+    D --> E["c c c: [d2, b2, c3]<br/>c đủ 3, bỏ: [d2, b2]"]
+    E --> F["b: [d2, b3]<br/>b đủ 3, bỏ: [d2]"]
+    F --> G["d: [d3]<br/>d đủ 3, bỏ: []"]
+    G --> H["a a: [a2]"]
+    H --> R(["Kết quả: aa"])
+```
+
+Quyết định cho mỗi ký tự:
+
+```mermaid
+flowchart LR
+    X["Ký tự ch"] --> Q{"Đỉnh có cùng ký tự ch?"}
+    Q -- "Có" --> U["Tăng độ dài đỉnh"] --> K{"Độ dài = k?"}
+    K -- "Có" --> P["Bỏ đỉnh"]
+    K -- "Không" --> N["Sang ký tự tiếp"]
+    Q -- "Không" --> S["Đẩy [ch, 1]"]
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng các cặp `[ký tự, độ dài]`.
+2. Với mỗi ký tự `ch`: nếu đỉnh cùng ký tự thì tăng độ dài và bỏ đỉnh khi độ dài bằng `k`; ngược lại đẩy `[ch, 1]`.
+3. Dựng kết quả bằng cách viết mỗi đoạn trong ngăn xếp (từ đáy lên) đúng số lần bằng độ dài của nó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi ký tự được xử lý một lần, mỗi đoạn được đẩy và bỏ tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Bài "xóa rồi hai bên nối lại" gần như luôn giải bằng ngăn xếp: đỉnh ngăn xếp là phần tử láng giềng sau khi nối.
+- Lưu **thông tin tóm tắt** (độ dài đoạn) cùng với phần tử trong ngăn xếp giúp tránh phải đếm lại.
+- Khi dựng chuỗi kết quả, dùng `StringBuilder` (C#) hoặc `join` (Python/JS) để tránh nối chuỗi O(n²).
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](#p1047): trường hợp k = 2, ngăn xếp chỉ cần lưu ký tự.
+- [1544. Make The String Great](https://leetcode.com/problems/make-the-string-great/): cùng mẫu ngăn xếp, điều kiện xóa là cặp chữ hoa - chữ thường.
+- [735. Asteroid Collision](#p0735): ngăn xếp với quy tắc "va chạm" phức tạp hơn giữa đỉnh và phần tử mới.
+- [394. Decode String](#p0394): ngăn xếp lưu trạng thái tóm tắt (chuỗi và số lần lặp) cho mỗi tầng ngoặc.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [71. Simplify Path](#p0071) (Stack, String)
+- [224. Basic Calculator](#p0224) (Stack, String)
+- [227. Basic Calculator II](#p0227) (Stack, String)
+- [316. Remove Duplicate Letters](#p0316) (Stack, String)
+
+---
+
+## <a id="p1249"></a>1249. Minimum Remove to Make Valid Parentheses
+
+**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/1249-minimum-remove-to-make-valid-parentheses/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm chữ thường xen lẫn dấu `(` và `)`. Hãy xoá **ít dấu ngoặc nhất** để phần ngoặc còn lại cân bằng, rồi trả về chuỗi kết quả (nếu có nhiều đáp án thì trả về đáp án nào cũng được).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử xoá 0 dấu, rồi 1 dấu, rồi 2 dấu... và kiểm tra chuỗi nào hợp lệ. Đó chính là BFS của bài [301. Remove Invalid Parentheses](09-quay-lui.md#p0301), số tập con bùng nổ theo hàm mũ. Nhưng bài này chỉ cần **một** đáp án, nên chắc chắn có đường tắt.
+- **Câu hỏi then chốt:** dấu ngoặc nào *bắt buộc* phải xoá? Khi đọc từ trái sang phải, một `)` mà không còn `(` nào đang mở để ghép thì không có cách gì cứu được nó: nó phải đi. Ngược lại, khi đọc hết chuỗi, mỗi `(` còn mở cũng không bao giờ được đóng nữa: nó cũng phải đi.
+- Vì mỗi dấu bị xoá đều là dấu *bị ép* phải xoá, tổng số dấu xoá là nhỏ nhất. Không cần thử gì cả.
+- Để biết `(` nào còn mở và xoá đúng vị trí, ta cần **chỉ số** của chúng, nên dùng **ngăn xếp chỉ số** thay vì chỉ một biến đếm. `)` ghép với `(` gần nhất đang mở, đúng thứ tự vào sau ra trước của ngăn xếp.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dấu ngoặc hợp lệ bằng ngăn xếp hoặc biến đếm số dư ([20. Valid Parentheses](#p0020)).
+- Ngăn xếp lưu chỉ số thay vì lưu giá trị ([32. Longest Valid Parentheses](#p0032)).
+
+### Ý tưởng và sơ đồ
+
+Mỗi ký tự được xử lý theo một trong ba nhánh:
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự s[i]"] --> Q{"Loại ký tự?"}
+    Q -- "Chữ cái" --> K["Giữ nguyên"]
+    Q -- "'('" --> P["Đẩy i vào ngăn xếp"]
+    Q -- "')'" --> E{"Ngăn xếp rỗng?"}
+    E -- "Không" --> POP["Lấy ra: ghép cặp thành công"]
+    E -- "Có" --> X["Đánh dấu xoá s[i]"]
+    K --> N["i + 1"]
+    P --> N
+    POP --> N
+    X --> N
+    N --> F["Hết chuỗi: mọi chỉ số còn trong ngăn xếp<br/>là '(' thừa, đánh dấu xoá"]
+```
+
+Lần theo `s = "a)b(c)d("`:
+
+```mermaid
+flowchart LR
+    A["i=1 ')'<br/>ngăn xếp rỗng<br/>xoá"] --> B["i=3 '('<br/>đẩy 3"]
+    B --> C["i=5 ')'<br/>lấy 3 ra"]
+    C --> D["i=7 '('<br/>đẩy 7"]
+    D --> E["Hết chuỗi<br/>còn 7: xoá"]
+    E --> R(["Kết quả 'ab(c)d'"])
+```
+
+### Các bước giải
+
+1. Chuyển chuỗi thành mảng ký tự, tạo ngăn xếp rỗng.
+2. Duyệt `i`: gặp `(` thì đẩy `i`; gặp `)` thì lấy ra nếu ngăn xếp có phần tử, ngược lại đánh dấu xoá `i`.
+3. Sau vòng lặp, đánh dấu xoá mọi chỉ số còn trong ngăn xếp.
+4. Ghép các ký tự không bị đánh dấu thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự vào và ra ngăn xếp nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"phần tử bị ép"**: khi mọi lựa chọn bỏ đi đều bắt buộc, phép tham lam tự nhiên cho ra số lần bỏ nhỏ nhất.
+- Ngăn xếp **chỉ số** cho biết cả "còn bao nhiêu" lẫn "ở đâu", điều mà một biến đếm không làm được.
+- Đáp án không duy nhất: bỏ `(` nào trong số các `(` thừa cũng có thể hợp lệ. Bài kiểm thử phải chấp nhận nhiều đáp án.
+- Có thể làm với O(1) bộ nhớ phụ bằng hai lượt: lượt trái sang phải bỏ `)` thừa, lượt phải sang trái bỏ `(` thừa.
+
+### Bài nâng cao gợi ý
+
+- [301. Remove Invalid Parentheses](09-quay-lui.md#p0301): cùng số dấu xoá tối thiểu nhưng phải liệt kê **mọi** đáp án, cần BFS hoặc quay lui.
+- [921. Minimum Add to Make Parentheses Valid](#p0921): đếm số dấu cần thêm, cùng lập luận "dấu bị ép".
+- [32. Longest Valid Parentheses](#p0032): đoạn con ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số theo cách tinh tế hơn.
+- [1541. Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/): biến thể mỗi `(` cần hai `)`.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [71. Simplify Path](#p0071) (Stack, String)
+- [224. Basic Calculator](#p0224) (Stack, String)
+- [227. Basic Calculator II](#p0227) (Stack, String)
+- [316. Remove Duplicate Letters](#p0316) (Stack, String)

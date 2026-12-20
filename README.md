@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 223 |
-| Medium | 520 |
-| Hard | 186 |
-| **Total** | **929** |
+| Easy | 236 |
+| Medium | 553 |
+| Hard | 203 |
+| **Total** | **992** |
 
-Covered so far: problems 1 to 1200. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 1300. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -969,6 +969,69 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1191 | [K-Concatenation Maximum Sum](medium/1191-k-concatenation-maximum-sum/solution.md) | Medium | Array, Dynamic Programming | Kadane on two copies plus (k - 2) times a positive total |
 | 1192 | [Critical Connections in a Network](hard/1192-critical-connections-in-a-network/solution.md) | Hard | Depth-First Search, Graph Theory, Biconnected Component, Bridge (Graph) | Tarjan's bridge finding (discovery time and low-link, iterative DFS) |
 | 1200 | [Minimum Absolute Difference](easy/1200-minimum-absolute-difference/solution.md) | Easy | Array, Sorting | Sort, then scan adjacent gaps |
+| 1201 | [Ugly Number III](medium/1201-ugly-number-iii/solution.md) | Medium | Math, Binary Search, Combinatorics, Number Theory, Least Common Multiple, Euclidean Algorithm, Greatest Common Divisor, Inclusion-Exclusion Principle | Binary search on the answer with inclusion-exclusion counting |
+| 1202 | [Smallest String With Swaps](medium/1202-smallest-string-with-swaps/solution.md) | Medium | Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting | Union-find components, then sort each component's letters |
+| 1203 | [Sort Items by Groups Respecting Dependencies](hard/1203-sort-items-by-groups-respecting-dependencies/solution.md) | Hard | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph | Two-level topological sort (groups, then items) |
+| 1206 | [Design Skiplist](hard/1206-design-skiplist/solution.md) | Hard | Linked List, Design | Skip list with randomized tower heights |
+| 1207 | [Unique Number of Occurrences](easy/1207-unique-number-of-occurrences/solution.md) | Easy | Array, Hash Table | Count with a hash map, check counts are distinct with a set |
+| 1208 | [Get Equal Substrings Within Budget](medium/1208-get-equal-substrings-within-budget/solution.md) | Medium | String, Binary Search, Sliding Window, Prefix Sum | Sliding window over per-position costs |
+| 1209 | [Remove All Adjacent Duplicates in String II](medium/1209-remove-all-adjacent-duplicates-in-string-ii/solution.md) | Medium | String, Stack | Stack of (character, run length) pairs |
+| 1210 | [Minimum Moves to Reach Target with Rotations](hard/1210-minimum-moves-to-reach-target-with-rotations/solution.md) | Hard | Array, Breadth-First Search, Matrix | BFS over (row, col, orientation) states |
+| 1217 | [Minimum Cost to Move Chips to The Same Position](easy/1217-minimum-cost-to-move-chips-to-the-same-position/solution.md) | Easy | Array, Math, Greedy | Parity counting: odd vs even positions |
+| 1218 | [Longest Arithmetic Subsequence of Given Difference](medium/1218-longest-arithmetic-subsequence-of-given-difference/solution.md) | Medium | Array, Hash Table, Dynamic Programming | DP keyed by value in a hash map |
+| 1219 | [Path with Maximum Gold](medium/1219-path-with-maximum-gold/solution.md) | Medium | Array, Backtracking, Matrix | Backtracking DFS from every gold cell |
+| 1220 | [Count Vowels Permutation](hard/1220-count-vowels-permutation/solution.md) | Hard | Dynamic Programming | DP over the last letter (5 rolling counters) |
+| 1221 | [Split a String in Balanced Strings](easy/1221-split-a-string-in-balanced-strings/solution.md) | Easy | String, Greedy, Counting | Greedy cut whenever the running balance hits zero |
+| 1222 | [Queens That Can Attack the King](medium/1222-queens-that-can-attack-the-king/solution.md) | Medium | Array, Matrix, Simulation | Walk the 8 rays out from the king |
+| 1223 | [Dice Roll Simulation](hard/1223-dice-roll-simulation/solution.md) | Hard | Array, Dynamic Programming | DP over (last face, current run length) |
+| 1224 | [Maximum Equal Frequency](hard/1224-maximum-equal-frequency/solution.md) | Hard | Array, Hash Table | Counts of counts, checking three shapes per prefix |
+| 1227 | [Airplane Seat Assignment Probability](medium/1227-airplane-seat-assignment-probability/solution.md) | Medium | Math, Dynamic Programming, Brainteaser, Probability and Statistics | Symmetry argument (closed form) |
+| 1232 | [Check If It Is a Straight Line](easy/1232-check-if-it-is-a-straight-line/solution.md) | Easy | Array, Math, Geometry | Cross product against the first segment |
+| 1233 | [Remove Sub-Folders from the Filesystem](medium/1233-remove-sub-folders-from-the-filesystem/solution.md) | Medium | Array, String, Depth-First Search, Trie | Sort, then compare with the last kept folder plus a slash |
+| 1234 | [Replace the Substring for Balanced String](medium/1234-replace-the-substring-for-balanced-string/solution.md) | Medium | String, Sliding Window | Shortest window whose outside stays within quota |
+| 1235 | [Maximum Profit in Job Scheduling](hard/1235-maximum-profit-in-job-scheduling/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting | DP over jobs sorted by end time with binary search |
+| 1237 | [Find Positive Integer Solution for a Given Equation](medium/1237-find-positive-integer-solution-for-a-given-equation/solution.md) | Medium | Math, Two Pointers, Binary Search, Interactive | Two pointers on a monotone grid (staircase walk) |
+| 1238 | [Circular Permutation in Binary Representation](medium/1238-circular-permutation-in-binary-representation/solution.md) | Medium | Math, Backtracking, Bit Manipulation | Gray code shifted by XOR with start |
+| 1239 | [Maximum Length of a Concatenated String with Unique Characters](medium/1239-maximum-length-of-a-concatenated-string-with-unique-characters/solution.md) | Medium | Array, String, Backtracking, Bit Manipulation | Backtracking over subsets with letter bitmasks |
+| 1240 | [Tiling a Rectangle with the Fewest Squares](hard/1240-tiling-a-rectangle-with-the-fewest-squares/solution.md) | Hard | Backtracking | Skyline backtracking with branch-and-bound pruning |
+| 1247 | [Minimum Swaps to Make Strings Equal](medium/1247-minimum-swaps-to-make-strings-equal/solution.md) | Medium | Math, String, Greedy | Count the two kinds of mismatch and pair them greedily |
+| 1248 | [Count Number of Nice Subarrays](medium/1248-count-number-of-nice-subarrays/solution.md) | Medium | Array, Hash Table, Math, Sliding Window, Prefix Sum | Prefix counts of odd numbers |
+| 1249 | [Minimum Remove to Make Valid Parentheses](medium/1249-minimum-remove-to-make-valid-parentheses/solution.md) | Medium | String, Stack | Stack of open-bracket indexes, drop unmatched brackets |
+| 1250 | [Check If It Is a Good Array](hard/1250-check-if-it-is-a-good-array/solution.md) | Hard | Array, Math, Number Theory, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm | GCD of all numbers (Bezout's identity) |
+| 1252 | [Cells with Odd Values in a Matrix](easy/1252-cells-with-odd-values-in-a-matrix/solution.md) | Easy | Array, Math, Simulation | Count odd rows and odd columns |
+| 1253 | [Reconstruct a 2-Row Binary Matrix](medium/1253-reconstruct-a-2-row-binary-matrix/solution.md) | Medium | Array, Greedy, Matrix | Greedy: place the forced 2-columns, then split the 1-columns |
+| 1254 | [Number of Closed Islands](medium/1254-number-of-closed-islands/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill: sink border islands, then count the rest |
+| 1255 | [Maximum Score Words Formed by Letters](hard/1255-maximum-score-words-formed-by-letters/solution.md) | Hard | Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask | Backtracking over subsets of words with letter counts |
+| 1260 | [Shift 2D Grid](easy/1260-shift-2d-grid/solution.md) | Easy | Array, Matrix, Simulation | Index arithmetic on the flattened grid |
+| 1261 | [Find Elements in a Contaminated Binary Tree](medium/1261-find-elements-in-a-contaminated-binary-tree/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree | DFS recovery of heap-style values into a hash set |
+| 1262 | [Greatest Sum Divisible by Three](medium/1262-greatest-sum-divisible-by-three/solution.md) | Medium | Array, Dynamic Programming, Greedy, Sorting | DP over the remainder mod 3 |
+| 1263 | [Minimum Moves to Move a Box to Their Target Location](hard/1263-minimum-moves-to-move-a-box-to-their-target-location/solution.md) | Hard | Array, Breadth-First Search, Heap (Priority Queue), Matrix | 0-1 BFS over (box, player) states |
+| 1266 | [Minimum Time Visiting All Points](easy/1266-minimum-time-visiting-all-points/solution.md) | Easy | Array, Math, Geometry | Chebyshev distance between consecutive points |
+| 1267 | [Count Servers that Communicate](medium/1267-count-servers-that-communicate/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Counting | Row and column counts, two passes |
+| 1268 | [Search Suggestions System](medium/1268-search-suggestions-system/solution.md) | Medium | Array, String, Binary Search, Trie, Sorting, Heap (Priority Queue) | Sort, then lower-bound binary search per prefix |
+| 1269 | [Number of Ways to Stay in the Same Place After Some Steps](hard/1269-number-of-ways-to-stay-in-the-same-place-after-some-steps/solution.md) | Hard | Dynamic Programming | Position DP over steps, width capped at steps / 2 + 1 |
+| 1275 | [Find Winner on a Tic Tac Toe Game](easy/1275-find-winner-on-a-tic-tac-toe-game/solution.md) | Easy | Array, Hash Table, Matrix, Simulation | Signed line counters (+1 for A, -1 for B) |
+| 1276 | [Number of Burgers with No Waste of Ingredients](medium/1276-number-of-burgers-with-no-waste-of-ingredients/solution.md) | Medium | Math | Solve a 2 x 2 linear system, check integrality and signs |
+| 1277 | [Count Square Submatrices with All Ones](medium/1277-count-square-submatrices-with-all-ones/solution.md) | Medium | Array, Dynamic Programming, Matrix | Largest-square DP; each cell's value counts the squares ending there |
+| 1278 | [Palindrome Partitioning III](hard/1278-palindrome-partitioning-iii/solution.md) | Hard | String, Dynamic Programming | Interval cost table plus partition DP over (parts, prefix) |
+| 1281 | [Subtract the Product and Sum of Digits of an Integer](easy/1281-subtract-the-product-and-sum-of-digits-of-an-integer/solution.md) | Easy | Math | Digit extraction with modulo and division |
+| 1282 | [Group the People Given the Group Size They Belong To](medium/1282-group-the-people-given-the-group-size-they-belong-to/solution.md) | Medium | Array, Hash Table, Greedy | Greedy bucketing by group size |
+| 1283 | [Find the Smallest Divisor Given a Threshold](medium/1283-find-the-smallest-divisor-given-a-threshold/solution.md) | Medium | Array, Binary Search | Binary search on the answer |
+| 1284 | [Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](hard/1284-minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix/solution.md) | Hard | Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix | BFS over bitmask states |
+| 1286 | [Iterator for Combination](medium/1286-iterator-for-combination/solution.md) | Medium | String, Backtracking, Design, Iterator | Next combination by advancing an index array |
+| 1287 | [Element Appearing More Than 25% In Sorted Array](easy/1287-element-appearing-more-than-25-in-sorted-array/solution.md) | Easy | Array | Compare each element with the one a quarter further on |
+| 1288 | [Remove Covered Intervals](medium/1288-remove-covered-intervals/solution.md) | Medium | Array, Sorting | Sort by start, longest first, and track the furthest end |
+| 1289 | [Minimum Falling Path Sum II](hard/1289-minimum-falling-path-sum-ii/solution.md) | Hard | Array, Dynamic Programming, Matrix | Row-by-row DP keeping the two smallest sums |
+| 1290 | [Convert Binary Number in a Linked List to Integer](easy/1290-convert-binary-number-in-a-linked-list-to-integer/solution.md) | Easy | Linked List, Math | Horner's rule while walking the list |
+| 1291 | [Sequential Digits](medium/1291-sequential-digits/solution.md) | Medium | Enumeration | Enumerate windows of "123456789" by length |
+| 1292 | [Maximum Side Length of a Square with Sum Less than or Equal to Threshold](medium/1292-maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/solution.md) | Medium | Array, Binary Search, Matrix, Prefix Sum | 2D prefix sums, grow the best side by one |
+| 1293 | [Shortest Path in a Grid with Obstacles Elimination](hard/1293-shortest-path-in-a-grid-with-obstacles-elimination/solution.md) | Hard | Array, Breadth-First Search, Matrix | BFS over (cell, eliminations left) |
+| 1295 | [Find Numbers with Even Number of Digits](easy/1295-find-numbers-with-even-number-of-digits/solution.md) | Easy | Array, Math | Count digits by repeated division |
+| 1296 | [Divide Array in Sets of K Consecutive Numbers](medium/1296-divide-array-in-sets-of-k-consecutive-numbers/solution.md) | Medium | Array, Hash Table, Greedy, Sorting | Greedy from the smallest value with a count map |
+| 1297 | [Maximum Number of Occurrences of a Substring](medium/1297-maximum-number-of-occurrences-of-a-substring/solution.md) | Medium | Hash Table, String, Sliding Window | Fixed window of minSize plus a substring count map |
+| 1298 | [Maximum Candies You Can Get from Boxes](hard/1298-maximum-candies-you-can-get-from-boxes/solution.md) | Hard | Array, Breadth-First Search, Graph Theory | BFS that opens a box once it is both held and unlockable |
+| 1299 | [Replace Elements with Greatest Element on Right Side](easy/1299-replace-elements-with-greatest-element-on-right-side/solution.md) | Easy | Array | Right-to-left scan with a running maximum |
+| 1300 | [Sum of Mutated Array Closest to Target](medium/1300-sum-of-mutated-array-closest-to-target/solution.md) | Medium | Array, Binary Search, Sorting | Sort, then solve for the cap on the right segment |
 
 ## Skipped
 
@@ -1245,3 +1308,40 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1197 | [Minimum Knight Moves](https://leetcode.com/problems/minimum-knight-moves/) | Medium | Premium only |
 | 1198 | [Find Smallest Common Element in All Rows](https://leetcode.com/problems/find-smallest-common-element-in-all-rows/) | Medium | Premium only |
 | 1199 | [Minimum Time to Build Blocks](https://leetcode.com/problems/minimum-time-to-build-blocks/) | Hard | Premium only |
+| 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 1205 | [Monthly Transactions II](https://leetcode.com/problems/monthly-transactions-ii/) | Medium | Premium only |
+| 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1212 | [Team Scores in Football Tournament](https://leetcode.com/problems/team-scores-in-football-tournament/) | Medium | Premium only |
+| 1213 | [Intersection of Three Sorted Arrays](https://leetcode.com/problems/intersection-of-three-sorted-arrays/) | Easy | Premium only |
+| 1214 | [Two Sum BSTs](https://leetcode.com/problems/two-sum-bsts/) | Medium | Premium only |
+| 1215 | [Stepping Numbers](https://leetcode.com/problems/stepping-numbers/) | Medium | Premium only |
+| 1216 | [Valid Palindrome III](https://leetcode.com/problems/valid-palindrome-iii/) | Hard | Premium only |
+| 1225 | [Report Contiguous Dates](https://leetcode.com/problems/report-contiguous-dates/) | Hard | Premium only |
+| 1226 | [The Dining Philosophers](https://leetcode.com/problems/the-dining-philosophers/) | Medium | Concurrency only (thread puzzle, no JS/TS version) |
+| 1228 | [Missing Number In Arithmetic Progression](https://leetcode.com/problems/missing-number-in-arithmetic-progression/) | Easy | Premium only |
+| 1229 | [Meeting Scheduler](https://leetcode.com/problems/meeting-scheduler/) | Medium | Premium only |
+| 1230 | [Toss Strange Coins](https://leetcode.com/problems/toss-strange-coins/) | Medium | Premium only |
+| 1231 | [Divide Chocolate](https://leetcode.com/problems/divide-chocolate/) | Hard | Premium only |
+| 1236 | [Web Crawler](https://leetcode.com/problems/web-crawler/) | Medium | Premium only |
+| 1241 | [Number of Comments per Post](https://leetcode.com/problems/number-of-comments-per-post/) | Easy | Premium only |
+| 1242 | [Web Crawler Multithreaded](https://leetcode.com/problems/web-crawler-multithreaded/) | Medium | Premium only |
+| 1243 | [Array Transformation](https://leetcode.com/problems/array-transformation/) | Easy | Premium only |
+| 1244 | [Design A Leaderboard](https://leetcode.com/problems/design-a-leaderboard/) | Medium | Premium only |
+| 1245 | [Tree Diameter](https://leetcode.com/problems/tree-diameter/) | Medium | Premium only |
+| 1246 | [Palindrome Removal](https://leetcode.com/problems/palindrome-removal/) | Hard | Premium only |
+| 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1256 | [Encode Number](https://leetcode.com/problems/encode-number/) | Medium | Premium only |
+| 1257 | [Smallest Common Region](https://leetcode.com/problems/smallest-common-region/) | Medium | Premium only |
+| 1258 | [Synonymous Sentences](https://leetcode.com/problems/synonymous-sentences/) | Medium | Premium only |
+| 1259 | [Handshakes That Don't Cross](https://leetcode.com/problems/handshakes-that-dont-cross/) | Hard | Premium only |
+| 1264 | [Page Recommendations](https://leetcode.com/problems/page-recommendations/) | Medium | Premium only |
+| 1265 | [Print Immutable Linked List in Reverse](https://leetcode.com/problems/print-immutable-linked-list-in-reverse/) | Medium | Premium only |
+| 1270 | [All People Report to the Given Manager](https://leetcode.com/problems/all-people-report-to-the-given-manager/) | Medium | Premium only |
+| 1271 | [Hexspeak](https://leetcode.com/problems/hexspeak/) | Easy | Premium only |
+| 1272 | [Remove Interval](https://leetcode.com/problems/remove-interval/) | Medium | Premium only |
+| 1273 | [Delete Tree Nodes](https://leetcode.com/problems/delete-tree-nodes/) | Medium | Premium only |
+| 1274 | [Number of Ships in a Rectangle](https://leetcode.com/problems/number-of-ships-in-a-rectangle/) | Hard | Premium only |
+| 1279 | [Traffic Light Controlled Intersection](https://leetcode.com/problems/traffic-light-controlled-intersection/) | Easy | Premium only |
+| 1280 | [Students and Examinations](https://leetcode.com/problems/students-and-examinations/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 1285 | [Find the Start and End Number of Continuous Ranges](https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/) | Medium | Premium only |
+| 1294 | [Weather Type in Each Country](https://leetcode.com/problems/weather-type-in-each-country/) | Easy | Premium only |

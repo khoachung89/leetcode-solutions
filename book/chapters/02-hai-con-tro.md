@@ -104,6 +104,7 @@ flowchart TD
 | 986 | [Interval List Intersections](#p0986) | Trung bình | Two pointers, advancing the interval that ends first |
 | 1023 | [Camelcase Matching](#p1023) | Trung bình | Two pointers: subsequence check that rejects extra uppercase |
 | 1089 | [Duplicate Zeros](#p1089) | Dễ | Count the shift, then copy backwards in place |
+| 1237 | [Find Positive Integer Solution for a Given Equation](#p1237) | Trung bình | Two pointers on a monotone grid (staircase walk) |
 
 ---
 
@@ -2882,12 +2883,12 @@ Vì sao an toàn khi tăng `a` lúc tổng nhỏ? Với `a` hiện tại, `b` đ
 
 ### Bài liên quan (cùng tag)
 
+- [1237. Find Positive Integer Solution for a Given Equation](#p1237) (Binary Search, Math, Two Pointers)
 - [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069) (Binary Search, Math)
 - [167. Two Sum II - Input Array Is Sorted](#p0167) (Binary Search, Two Pointers)
 - [189. Rotate Array](#p0189) (Math, Two Pointers)
 - [202. Happy Number](05-toan-va-bit.md#p0202) (Math, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
-- [287. Find the Duplicate Number](#p0287) (Binary Search, Two Pointers)
 
 ---
 
@@ -3465,7 +3466,7 @@ Ba mảng con là `[2]`, `[2, 1]`, `[3]`.
 
 - [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713): đếm mảng con bằng cửa sổ trượt, cũng cộng số đầu trái hợp lệ cho mỗi đầu phải.
 - [2444. Count Subarrays With Fixed Bounds](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/): yêu cầu min và max bằng đúng hai giá trị, dùng ba vị trí "gần nhất".
-- [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/): dùng mẹo hiệu "tối đa k" trừ "tối đa k − 1".
+- [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248): dùng mẹo hiệu "tối đa k" trừ "tối đa k − 1".
 - [907. Sum of Subarray Minimums](07-ngan-xep.md#p0907): thay vì đếm, cộng max/min của mọi mảng con bằng ngăn xếp đơn điệu.
 
 ### Bài liên quan (cùng tag)
@@ -3785,7 +3786,7 @@ flowchart TD
 
 - [455. Assign Cookies](#p0455): ghép cặp tham lam trên hai dãy đã sắp xếp, nhưng mỗi bánh chỉ dùng một lần.
 - [2070. Most Beautiful Item for Each Query](https://leetcode.com/problems/most-beautiful-item-for-each-query/): cùng mẫu max tiền tố theo khóa, trả lời từng truy vấn.
-- [1235. Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/): khi các việc chiếm thời gian và không được chồng lên nhau, phải dùng DP + tìm kiếm nhị phân.
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): khi các việc chiếm thời gian và không được chồng lên nhau, phải dùng DP + tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
@@ -5317,3 +5318,94 @@ flowchart LR
 - [18. 4Sum](#p0018) (Array, Two Pointers)
 - [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
 - [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p1237"></a>1237. Find Positive Integer Solution for a Given Equation
+
+**Độ khó:** Trung bình · **Tag:** Math, Two Pointers, Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/) · [Lời giải 4 ngôn ngữ](../../medium/1237-find-positive-integer-solution-for-a-given-equation/)
+
+### Bài toán hỏi gì
+
+Có một hàm ẩn `f(x, y)` tăng ngặt theo cả `x` lẫn `y`. Ta chỉ được gọi hàm, không được xem công thức. Hãy liệt kê mọi cặp số nguyên dương `x, y` (mỗi số không quá 1000) cho `f(x, y)` bằng một giá trị `z` cho trước.
+
+### Cách nghĩ
+
+- **Vét cạn:** thử mọi cặp, tức 10^6 lần gọi. Chạy được, nhưng bỏ phí thông tin quan trọng nhất: `f` đơn điệu.
+- **Tốt hơn một chút:** với mỗi `x`, tìm nhị phân `y`. Mất khoảng 1000 · 10 lần gọi.
+- **Câu hỏi then chốt:** hình dung bảng 1000 x 1000 các giá trị `f(x, y)`. Mỗi hàng tăng dần, mỗi cột tăng dần, giống hệt một **ma trận đã sắp xếp theo hàng và cột** ([240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240)). Với ma trận như vậy, có một góc đặc biệt: đứng ở `x = 1, y = 1000` (nhỏ nhất theo `x`, lớn nhất theo `y`), mỗi phép so sánh loại bỏ trọn một hàng hoặc một cột.
+  - `f < z`: với `y` hiện tại, mọi `x` nhỏ hơn còn cho giá trị nhỏ hơn nữa, mà `y` lớn hơn đã bị loại. Vậy `x` này hết hy vọng, tăng `x`.
+  - `f > z`: tương tự, `y` này hết hy vọng, giảm `y`.
+  - `f = z`: ghi nhận. Vì `f` tăng ngặt, cùng một `x` không thể có `y` thứ hai, nên tăng `x` và giảm `y` cùng lúc.
+- Đây chính là **hai con trỏ** như [167. Two Sum II - Input Array Is Sorted](#p0167), chỉ là "mảng" ở đây là một hàm hai biến. Tổng số bước không quá 2000.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ trên mảng đã sắp xếp: [167. Two Sum II - Input Array Is Sorted](#p0167).
+- Tìm kiếm trên ma trận sắp xếp theo hàng và cột: [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240).
+- Bài tương tác: chỉ dùng API được cấp (ở đây là `customfunction.f`).
+
+### Ý tưởng và sơ đồ
+
+Quy tắc di chuyển của "bậc thang":
+
+```mermaid
+flowchart TD
+    S["x = 1, y = 1000"] --> L{"x ≤ 1000 và y ≥ 1?"}
+    L -- "Không" --> R(["trả danh sách cặp"])
+    L -- "Có" --> V["v = f(x, y)"]
+    V --> C{"so v với z"}
+    C -- "v < z" --> X["x = x + 1<br/>(bỏ cả hàng x)"]
+    C -- "v > z" --> Y["y = y - 1<br/>(bỏ cả cột y)"]
+    C -- "v = z" --> B["ghi [x, y]<br/>x = x + 1, y = y - 1"]
+    X --> L
+    Y --> L
+    B --> L
+```
+
+Ví dụ `f(x, y) = x + y`, `z = 5` (thu nhỏ biên trên còn 5 để dễ theo dõi):
+
+```mermaid
+flowchart LR
+    A["(1,5): 6 > 5<br/>y = 4"] --> B["(1,4): 5 = 5<br/>ghi, sang (2,3)"]
+    B --> C["(2,3): 5<br/>ghi, sang (3,2)"]
+    C --> D["(3,2): 5<br/>ghi, sang (4,1)"]
+    D --> E["(4,1): 5<br/>ghi, y = 0 → dừng"]
+```
+
+Kết quả `[[1,4],[2,3],[3,2],[4,1]]`. Thứ tự các cặp không quan trọng, nên bộ kiểm thử so sánh không theo thứ tự. Bộ kiểm thử dựng `CustomFunction` từ dạng `[function_id, z]` của LeetCode (9 hàm như `x + y`, `x * y`, `x^3 + y^3`...) và báo lỗi ngay nếu lời giải gọi `f` với `x` hoặc `y` ngoài `1..1000`.
+
+### Các bước giải
+
+1. Khởi tạo `x = 1`, `y = 1000`, danh sách kết quả rỗng.
+2. Lặp khi `x ≤ 1000` và `y ≥ 1`: tính `v = f(x, y)`.
+3. `v < z` thì tăng `x`; `v > z` thì giảm `y`; bằng thì ghi `[x, y]`, tăng `x` và giảm `y`.
+4. Trả kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(X + Y) lần gọi `f`, tối đa 2000, vì mỗi bước dịch ít nhất một con trỏ.
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- Hàm hai biến **đơn điệu theo từng biến** cho ta một ma trận sắp xếp ẩn; đi từ góc "một tăng một giảm" để mỗi bước loại một hàng hoặc một cột.
+- Chọn góc sai (ví dụ `(1, 1)`) thì cả hai hướng đều làm `f` tăng, so sánh không loại được gì.
+- Tăng **ngặt** bảo đảm mỗi `x` có tối đa một `y` khớp, nên sau khi khớp được dịch cả hai con trỏ.
+- Với bài tương tác, hãy tôn trọng miền giá trị của API (ở đây `1..1000`), vì gọi ngoài miền có thể tràn số hoặc bị cấm.
+
+### Bài nâng cao gợi ý
+
+- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240): cùng kỹ thuật bậc thang trên ma trận thật.
+- [1351. Count Negative Numbers in a Sorted Matrix](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/): đi bậc thang để đếm thay vì tìm.
+- [633. Sum of Square Numbers](#p0633): hai con trỏ trên `a^2 + b^2 = c`, đúng là trường hợp `f(x, y) = x^2 + y^2`.
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): kết hợp bậc thang với tìm nhị phân trên giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [633. Sum of Square Numbers](#p0633) (Binary Search, Math, Two Pointers)
+- [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069) (Binary Search, Math)
+- [167. Two Sum II - Input Array Is Sorted](#p0167) (Binary Search, Two Pointers)
+- [189. Rotate Array](#p0189) (Math, Two Pointers)
+- [202. Happy Number](05-toan-va-bit.md#p0202) (Math, Two Pointers)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)

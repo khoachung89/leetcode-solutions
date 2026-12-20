@@ -139,6 +139,7 @@ flowchart TD
 | 1123 | [Lowest Common Ancestor of Deepest Leaves](#p1123) | Trung bình | Post-order DFS returning (subtree height, LCA of its deepest leaves) |
 | 1145 | [Binary Tree Coloring Game](#p1145) | Trung bình | Count the three regions around x and check if one holds a majority |
 | 1161 | [Maximum Level Sum of a Binary Tree](#p1161) | Trung bình | Level-order BFS |
+| 1261 | [Find Elements in a Contaminated Binary Tree](#p1261) | Trung bình | DFS recovery of heap-style values into a hash set |
 
 ---
 
@@ -3462,8 +3463,8 @@ Bộ kiểm thử là phép **khứ hồi**: một codec mã hóa, một codec *
 - [530. Minimum Absolute Difference in BST](#p0530) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [653. Two Sum IV - Input is a BST](#p0653) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [783. Minimum Distance Between BST Nodes](#p0783) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Design, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
-- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -5969,8 +5970,8 @@ Nút 1 được tìm thấy nhờ cạnh đi lên `5 → 3`; đó chính là ph�
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -6469,10 +6470,10 @@ flowchart LR
 
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Breadth-First Search, Design, Tree)
 - [449. Serialize and Deserialize BST](#p0449) (Binary Tree, Breadth-First Search, Design, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Design, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Tree)
 - [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Tree)
 - [102. Binary Tree Level Order Traversal](#p0102) (Binary Tree, Breadth-First Search, Tree)
-- [103. Binary Tree Zigzag Level Order Traversal](#p0103) (Binary Tree, Breadth-First Search, Tree)
 
 ---
 
@@ -7132,8 +7133,8 @@ Trường hợp cùng hàng cùng cột (ví dụ cây đầy đủ `[1..7]`, c�
 - [863. All Nodes Distance K in Binary Tree](#p0863) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -8249,3 +8250,88 @@ Mấu chốt vận hành: ở đầu mỗi vòng, hàng đợi chứa **đúng**
 - [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p1261"></a>1261. Find Elements in a Contaminated Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1261-find-elements-in-a-contaminated-binary-tree/)
+
+### Bài toán hỏi gì
+
+Một cây nhị phân ban đầu được đánh số theo quy tắc: gốc là `0`, con trái của nút `x` là `2x + 1`, con phải là `2x + 2`. Mọi giá trị đã bị ghi đè thành `-1`. Hãy thiết kế lớp nhận gốc cây khi khởi tạo, rồi trả lời nhiều truy vấn "giá trị `target` có trong cây không?".
+
+### Cách nghĩ
+
+- **Quan sát đầu tiên:** quy tắc đánh số xác định **duy nhất** giá trị của mọi nút từ gốc xuống. Không có gì phải đoán; "khôi phục" chỉ là một lượt duyệt cây, truyền giá trị cha xuống con.
+- **Thiết kế truy vấn:** đề cho nhiều lần gọi `find`. Nếu mỗi lần lại duyệt cả cây thì tốn O(n) mỗi truy vấn. Vì cây không đổi sau khi khởi tạo, ta trả một lần chi phí O(n) để lưu mọi giá trị vào **bảng băm**, rồi mỗi `find` chỉ còn O(1). Đây là đánh đổi bộ nhớ lấy thời gian quen thuộc của bài thiết kế.
+- **Cách khác không cần bảng băm:** cách đánh số này giống chỉ số mảng của heap. Viết `target + 1` ở dạng nhị phân, bỏ bit 1 đầu tiên, các bit còn lại chính là đường đi từ gốc: bit 0 rẽ trái, bit 1 rẽ phải. Mỗi `find` đi theo đường này trong O(chiều cao) và O(1) bộ nhớ thêm. Lời giải trong repo dùng bảng băm vì gọn và nhanh nhất cho nhiều truy vấn.
+- Duyệt bằng ngăn xếp tường minh thay vì đệ quy để tránh chồng gọi sâu trên cây lệch.
+
+### Kiến thức cần có trước
+
+- Duyệt cây nhị phân bằng DFS/BFS: [94. Binary Tree Inorder Traversal](#p0094), [102. Binary Tree Level Order Traversal](#p0102).
+- Cách đánh số kiểu heap trong mảng: con của `i` là `2i + 1` và `2i + 2`.
+- Bài thiết kế lớp với tiền xử lý trong hàm khởi tạo: [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173).
+
+### Ý tưởng và sơ đồ
+
+Khôi phục giá trị trên cây mẫu `[-1, null, -1, -1, null, -1]` (gốc chỉ có con phải, con phải đó có con trái, con trái này lại có con trái):
+
+```mermaid
+flowchart TD
+    R["gốc: -1 → 0"] -- "phải: 2·0 + 2" --> A["-1 → 2"]
+    A -- "trái: 2·2 + 1" --> B["-1 → 5"]
+    B -- "trái: 2·5 + 1" --> C["-1 → 11"]
+```
+
+Tập giá trị `{0, 2, 5, 11}`: `find(5)` là đúng, `find(3)` là sai.
+
+Luồng của lớp:
+
+```mermaid
+flowchart LR
+    I["FindElements(root)"] --> S["ngăn xếp: (root, 0)"]
+    S --> P["lấy (nút, v): gán nút.val = v<br/>thêm v vào tập"]
+    P --> Q["đẩy (trái, 2v + 1), (phải, 2v + 2)<br/>nếu có"]
+    Q --> S
+    F["find(target)"] --> H(["target có trong tập?"])
+```
+
+Con đường theo bit, minh họa với `target = 5`: `5 + 1 = 6 = 110₂`, bỏ bit đầu còn `10`, tức rẽ phải rồi rẽ trái: 0 → 2 → 5, khớp với cây trên.
+
+Bộ kiểm thử thiết kế dựng cây từ mảng theo thứ tự tầng của LeetCode rồi truyền vào hàm khởi tạo, như các bài thiết kế nhận cây khác.
+
+### Các bước giải
+
+1. Khởi tạo tập rỗng và ngăn xếp chứa `(root, 0)` nếu cây không rỗng.
+2. Lặp: lấy `(nút, v)`, gán `nút.val = v`, thêm `v` vào tập; đẩy con trái với `2v + 1` và con phải với `2v + 2` nếu có.
+3. `find(target)`: trả `target` có trong tập hay không.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho hàm khởi tạo, O(1) trung bình cho mỗi `find`.
+- **Bộ nhớ:** O(n) cho tập giá trị và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi dữ liệu tĩnh và truy vấn nhiều, **tiền xử lý một lần** (ở đây là bảng băm) thường là thiết kế đúng.
+- Cách đánh số `2x + 1`, `2x + 2` gắn chặt với biểu diễn nhị phân của `x + 1`: bit sau bit đầu là đường đi từ gốc. Mẹo này xuất hiện ở nhiều bài về cây đầy đủ và độ rộng cây.
+- Với cây sâu, giá trị kiểu heap tăng theo hàm mũ của chiều cao; ở đây chiều cao bị giới hạn nên số vẫn nằm trong `int`, nhưng ở bài khác cần cẩn thận tràn số.
+- Ghi lại giá trị vào chính cây (`node.val = v`) không bắt buộc cho `find`, nhưng làm cho cây đúng với ý "khôi phục".
+
+### Bài nâng cao gợi ý
+
+- [662. Maximum Width of Binary Tree](#p0662): dùng đúng cách đánh số kiểu heap để đo độ rộng từng tầng.
+- [222. Count Complete Tree Nodes](#p0222): đếm nút cây đầy đủ, đi theo đường bit để kiểm tra một nút có tồn tại không.
+- [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173): một bài thiết kế khác nhận cây trong hàm khởi tạo, cân nhắc tiền xử lý hay tính lười.
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297): biến cây thành dữ liệu và dựng lại, mở rộng ý "khôi phục cây".
+
+### Bài liên quan (cùng tag)
+
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Breadth-First Search, Depth-First Search, Design, Tree)
+- [449. Serialize and Deserialize BST](#p0449) (Binary Tree, Breadth-First Search, Depth-First Search, Design, Tree)
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [863. All Nodes Distance K in Binary Tree](#p0863) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)

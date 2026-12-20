@@ -1,6 +1,6 @@
 # Easy problems
 
-223 solved. Back to the [main index](../README.md).
+236 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -227,3 +227,16 @@
 | 1185 | [Day of the Week](1185-day-of-the-week/solution.md) | Easy | Math | Count days from a known Friday (1971-01-01), modulo 7 |
 | 1189 | [Maximum Number of Balloons](1189-maximum-number-of-balloons/solution.md) | Easy | Hash Table, String, Counting | Letter counting, bottleneck letter |
 | 1200 | [Minimum Absolute Difference](1200-minimum-absolute-difference/solution.md) | Easy | Array, Sorting | Sort, then scan adjacent gaps |
+| 1207 | [Unique Number of Occurrences](1207-unique-number-of-occurrences/solution.md) | Easy | Array, Hash Table | Count with a hash map, check counts are distinct with a set |
+| 1217 | [Minimum Cost to Move Chips to The Same Position](1217-minimum-cost-to-move-chips-to-the-same-position/solution.md) | Easy | Array, Math, Greedy | Parity counting: odd vs even positions |
+| 1221 | [Split a String in Balanced Strings](1221-split-a-string-in-balanced-strings/solution.md) | Easy | String, Greedy, Counting | Greedy cut whenever the running balance hits zero |
+| 1232 | [Check If It Is a Straight Line](1232-check-if-it-is-a-straight-line/solution.md) | Easy | Array, Math, Geometry | Cross product against the first segment |
+| 1252 | [Cells with Odd Values in a Matrix](1252-cells-with-odd-values-in-a-matrix/solution.md) | Easy | Array, Math, Simulation | Count odd rows and odd columns |
+| 1260 | [Shift 2D Grid](1260-shift-2d-grid/solution.md) | Easy | Array, Matrix, Simulation | Index arithmetic on the flattened grid |
+| 1266 | [Minimum Time Visiting All Points](1266-minimum-time-visiting-all-points/solution.md) | Easy | Array, Math, Geometry | Chebyshev distance between consecutive points |
+| 1275 | [Find Winner on a Tic Tac Toe Game](1275-find-winner-on-a-tic-tac-toe-game/solution.md) | Easy | Array, Hash Table, Matrix, Simulation | Signed line counters (+1 for A, -1 for B) |
+| 1281 | [Subtract the Product and Sum of Digits of an Integer](1281-subtract-the-product-and-sum-of-digits-of-an-integer/solution.md) | Easy | Math | Digit extraction with modulo and division |
+| 1287 | [Element Appearing More Than 25% In Sorted Array](1287-element-appearing-more-than-25-in-sorted-array/solution.md) | Easy | Array | Compare each element with the one a quarter further on |
+| 1290 | [Convert Binary Number in a Linked List to Integer](1290-convert-binary-number-in-a-linked-list-to-integer/solution.md) | Easy | Linked List, Math | Horner's rule while walking the list |
+| 1295 | [Find Numbers with Even Number of Digits](1295-find-numbers-with-even-number-of-digits/solution.md) | Easy | Array, Math | Count digits by repeated division |
+| 1299 | [Replace Elements with Greatest Element on Right Side](1299-replace-elements-with-greatest-element-on-right-side/solution.md) | Easy | Array | Right-to-left scan with a running maximum |

@@ -62,6 +62,8 @@ flowchart TD
 | 933 | [Number of Recent Calls](#p0933) | Dễ | Queue as a sliding time window |
 | 1146 | [Snapshot Array](#p1146) | Trung bình | Per-index change history with binary search by snap id |
 | 1172 | [Dinner Plate Stacks](#p1172) | Khó | List of stacks plus a lazy min-heap of indexes with room |
+| 1206 | [Design Skiplist](#p1206) | Khó | Skip list with randomized tower heights |
+| 1286 | [Iterator for Combination](#p1286) | Trung bình | Next combination by advancing an index array |
 
 ---
 
@@ -762,11 +764,11 @@ Bộ kiểm thử của repo kiểm tra theo kiểu khứ hồi giống LeetCode
 ### Bài liên quan (cùng tag)
 
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Tree, Breadth-First Search, Depth-First Search, Design, String, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](13-cay-nhi-phan.md#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Design, Tree)
 - [100. Same Tree](13-cay-nhi-phan.md#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [112. Path Sum](13-cay-nhi-phan.md#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -2298,3 +2300,183 @@ Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các 
 - [155. Min Stack](#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
 - [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
+
+---
+
+## <a id="p1206"></a>1206. Design Skiplist
+
+**Độ khó:** Khó · **Tag:** Linked List, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-skiplist/) · [Lời giải 4 ngôn ngữ](../../hard/1206-design-skiplist/)
+
+### Bài toán hỏi gì
+
+Tự cài đặt một skip list (không dùng cấu trúc có thứ tự sẵn có) hỗ trợ ba thao tác: tìm một số, thêm một số (cho phép trùng), xóa một bản sao của một số. Mỗi thao tác cần chạy trung bình O(log n).
+
+### Cách nghĩ
+
+- **Danh sách liên kết có thứ tự:** thêm và xóa O(1) khi đã đứng đúng chỗ, nhưng **tìm chỗ** mất O(n) vì phải đi từng nút.
+- **Mảng có thứ tự:** tìm nhanh bằng nhị phân, nhưng chèn và xóa phải dời phần tử, O(n).
+- **Câu hỏi then chốt:** làm sao cho danh sách liên kết "nhảy cóc" được như tìm kiếm nhị phân? Ý tưởng là xây thêm các **làn cao tốc**: một danh sách thưa hơn nằm phía trên, chỉ chứa một phần các nút, để đi nhanh, rồi mới xuống làn dưới đi chậm.
+- Nếu mỗi tầng giữ khoảng một nửa số nút của tầng dưới, có khoảng log n tầng và mỗi tầng chỉ phải đi vài bước: tổng O(log n). Giữ đúng "một nửa" một cách tất định rất phức tạp khi thêm/xóa, nên skip list dùng **ngẫu nhiên**: mỗi nút mới tung đồng xu để quyết định cao bao nhiêu tầng. Kỳ vọng vẫn là một nửa.
+- **Một hàm dùng chung:** khi tìm từ trên xuống, chỗ ta rẽ xuống ở mỗi tầng chính là **nút đứng trước** vị trí cần chèn/xóa ở tầng đó. Lưu chúng vào mảng `update`, rồi `add` và `erase` chỉ còn là nối lại con trỏ.
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết đơn, nút canh (sentinel), chèn và gỡ nút ([21. Merge Two Sorted Lists](06-danh-sach-lien-ket.md#p0021), [146. LRU Cache](#p0146)).
+- Ý tưởng tìm kiếm nhị phân và độ phức tạp logarit.
+- Kỳ vọng của biến ngẫu nhiên hình học (tung đồng xu đến khi ra mặt sấp): trung bình 2 tầng mỗi nút.
+
+### Ý tưởng và sơ đồ
+
+Skip list chứa 1, 2, 3, 4, 6, 7 với các chiều cao ngẫu nhiên. Tìm 6: đi phải ở tầng cao khi nút kế còn nhỏ hơn 6, rồi rẽ xuống.
+
+```mermaid
+flowchart LR
+    subgraph L2["Tầng 2"]
+        H2["head"] --> A2["3"] --> N2["null"]
+    end
+    subgraph L1["Tầng 1"]
+        H1["head"] --> B1["1"] --> C1["3"] --> D1["6"] --> N1["null"]
+    end
+    subgraph L0["Tầng 0"]
+        H0["head"] --> E0["1"] --> F0["2"] --> G0["3"] --> I0["4"] --> J0["6"] --> K0["7"]
+    end
+```
+
+Đường đi khi tìm 6: ở tầng 2 đi tới 3 (nút kế là null) rồi rẽ xuống; ở tầng 1 nút kế của 3 là 6, không nhỏ hơn 6, rẽ xuống; ở tầng 0 nút kế là 4 < 6 nên đi tới 4, rồi nút kế là 6, dừng. `update = [4, 3, 3]`, và `update[0].next[0]` là 6: tìm thấy.
+
+Luồng của ba thao tác:
+
+```mermaid
+flowchart TD
+    P["predecessors(x): từ tầng cao xuống tầng 0,<br/>đi phải khi next.val < x, ghi nút vào update"] --> Q{"Thao tác nào?"}
+    Q -- "search" --> S["update[0].next[0] tồn tại và bằng x?"]
+    Q -- "add" --> A["Tung đồng xu chọn chiều cao h<br/>chèn nút sau update[i] với i < h"]
+    Q -- "erase" --> E["Nếu update[0].next[0] bằng x:<br/>gỡ nút ở mọi tầng mà update[i] trỏ tới nó<br/>rồi hạ số tầng nếu tầng trên cùng rỗng"]
+```
+
+### Các bước giải
+
+1. Tạo nút `head` có `MAX_LEVEL = 16` con trỏ, cùng biến `level` là số tầng đang dùng.
+2. `predecessors(x)`: bắt đầu ở `head`, từ tầng `level - 1` xuống 0, đi phải khi `next.val < x`, ghi nút hiện tại vào `update[i]`. Các tầng chưa dùng mặc định là `head`.
+3. `search(x)`: kiểm tra `update[0].next[0]` có giá trị `x`.
+4. `add(x)`: chọn `h = 1`, tăng `h` khi đồng xu ra ngửa (tối đa `MAX_LEVEL`); cập nhật `level`; với mỗi `i < h`, chèn nút mới giữa `update[i]` và `update[i].next[i]`.
+5. `erase(x)`: nếu nút ứng viên không phải `x` thì trả về false; ngược lại gỡ nó ở mọi tầng, hạ `level` khi tầng trên cùng trống, trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** kỳ vọng O(log n) cho mỗi thao tác: khoảng log n tầng, mỗi tầng trung bình đi O(1) bước.
+- **Bộ nhớ:** kỳ vọng O(n): trung bình mỗi nút có 2 con trỏ.
+
+### Sau bài này bạn nên biết
+
+- Skip list là cách "nâng cấp" danh sách liên kết thành cấu trúc có thứ tự với tìm kiếm logarit, đơn giản hơn nhiều so với cây cân bằng. Redis dùng nó cho sorted set.
+- Ngẫu nhiên hóa thay cho cân bằng tất định: không cần xoay cây, chỉ cần tung đồng xu.
+- Mẹo `update[]`: một lần đi từ trên xuống cho ra nút đứng trước ở mọi tầng, dùng chung cho tìm, thêm và xóa.
+- Với giá trị trùng: tìm nút đầu tiên `>= x` (so sánh `<` khi đi phải) nên `erase` luôn gỡ đúng một bản sao, và bản sao đó nằm liền sau `update[i]` ở mọi tầng mà nó có mặt.
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): bài thiết kế kinh điển ghép bảng băm với danh sách liên kết đôi.
+- [707. Design Linked List](06-danh-sach-lien-ket.md#p0707): luyện thao tác con trỏ cơ bản trước khi làm skip list.
+- [460. LFU Cache](#p0460): thiết kế nhiều tầng danh sách liên kết, khó hơn LRU.
+- [705. Design HashSet](#p0705): tự cài đặt một cấu trúc tra cứu khác, lần này là bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [146. LRU Cache](#p0146) (Design, Linked List)
+- [355. Design Twitter](#p0355) (Design, Linked List)
+- [432. All O`one Data Structure](#p0432) (Design, Linked List)
+- [460. LFU Cache](#p0460) (Design, Linked List)
+- [622. Design Circular Queue](#p0622) (Design, Linked List)
+- [641. Design Circular Deque](#p0641) (Design, Linked List)
+
+---
+
+## <a id="p1286"></a>1286. Iterator for Combination
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Design, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/iterator-for-combination/) · [Lời giải 4 ngôn ngữ](../../medium/1286-iterator-for-combination/)
+
+### Bài toán hỏi gì
+
+Thiết kế một bộ lặp (iterator) nhận một chuỗi các chữ cái khác nhau đã sắp xếp và một độ dài `k`. Mỗi lần gọi `next()` trả về tổ hợp `k` chữ cái kế tiếp (giữ nguyên thứ tự chữ trong chuỗi) theo thứ tự từ điển; `hasNext()` cho biết còn tổ hợp nào chưa trả về không.
+
+### Cách nghĩ
+
+- **Cách đơn giản:** ngay trong hàm khởi tạo, dùng quay lui sinh **tất cả** C(n, k) tổ hợp vào một danh sách, rồi `next()` chỉ việc trả phần tử kế tiếp. Với giới hạn nhỏ của đề thì chạy được, nhưng tốn bộ nhớ cho mọi chuỗi kể cả khi người dùng chỉ gọi `next()` vài lần. Một iterator "đúng nghĩa" nên **lười**: chỉ tính phần tử tiếp theo khi được hỏi.
+- **Câu hỏi mở khóa:** nếu biết tổ hợp hiện tại, làm sao suy ra tổ hợp kế tiếp mà không cần sinh lại từ đầu?
+- Biểu diễn tổ hợp bằng **dãy chỉ số tăng dần** `idx[0] < idx[1] < ... < idx[k-1]`. Vì chuỗi gốc đã sắp xếp, thứ tự từ điển của các chuỗi trùng với thứ tự từ điển của các dãy chỉ số.
+- Hãy nghĩ như **cộng 1 vào một số**, nhưng mỗi "chữ số" có giới hạn riêng: vị trí `i` không thể vượt `n - k + i`, vì sau nó còn `k - 1 - i` vị trí cần chỗ. Để có dãy kế tiếp:
+  1. tìm vị trí **phải nhất** còn tăng được (chưa chạm giới hạn);
+  2. tăng nó thêm 1;
+  3. đặt mọi vị trí sau nó về giá trị **nhỏ nhất** còn hợp lệ: liền kề nhau, `idx[j] = idx[j-1] + 1`.
+- Nếu không vị trí nào tăng được, ta vừa trả về tổ hợp cuối cùng. Đây chính là ý tưởng của [31. Next Permutation](02-hai-con-tro.md#p0031) (hoán vị kế tiếp), áp dụng cho tổ hợp.
+
+### Kiến thức cần có trước
+
+- Sinh tổ hợp bằng quay lui: [77. Combinations](09-quay-lui.md#p0077).
+- Ý tưởng "phần tử kế tiếp theo thứ tự từ điển": [31. Next Permutation](02-hai-con-tro.md#p0031).
+- Thiết kế iterator với `next` / `hasNext`: [173. Binary Search Tree Iterator](#p0173).
+
+### Ý tưởng và sơ đồ
+
+Với chuỗi `"abcde"`, `k = 3`, giới hạn của các vị trí là `[2, 3, 4]`. Vài bước chuyển:
+
+```mermaid
+flowchart LR
+    A["[0,1,2]<br/>abc"] -- "tăng vị trí 2" --> B["[0,1,3]<br/>abd"]
+    B -- "tăng vị trí 2" --> C["[0,1,4]<br/>abe"]
+    C -- "vị trí 2 chạm 4<br/>tăng vị trí 1, đặt lại vị trí 2" --> D["[0,2,3]<br/>acd"]
+    D -- "tăng vị trí 2" --> E["[0,2,4]<br/>ace"]
+    E -- "vị trí 2 kẹt<br/>tăng vị trí 1" --> F["[0,3,4]<br/>ade"]
+    F -- "vị trí 1, 2 kẹt<br/>tăng vị trí 0" --> G["[1,2,3]<br/>bcd"]
+```
+
+Thủ tục "tiến một bước" sau mỗi lần `next()`:
+
+```mermaid
+flowchart TD
+    S["i = k - 1"] --> Q{"i ≥ 0 và idx[i] == n - k + i?"}
+    Q -- "Có (kẹt)" --> DEC["i = i - 1"] --> Q
+    Q -- "Không" --> C{"i < 0?"}
+    C -- "Có" --> DONE(["Hết tổ hợp: hasMore = false"])
+    C -- "Không" --> INC["idx[i] += 1<br/>idx[j] = idx[j-1] + 1 với j > i"]
+    INC --> OK(["Sẵn sàng cho lần next() sau"])
+```
+
+Ta luôn giữ sẵn tổ hợp **sẽ trả về lần tới**; `next()` dựng chuỗi từ `idx` rồi tiến một bước, còn `hasNext()` chỉ đọc cờ `hasMore`.
+
+### Các bước giải
+
+1. Khởi tạo: `idx = [0, 1, ..., k-1]`, `hasMore = true`.
+2. `next()`: ghép `chars[idx[0]] ... chars[idx[k-1]]` thành chuỗi kết quả.
+3. Tiến một bước: tìm `i` phải nhất với `idx[i] < n - k + i`. Nếu không có, `hasMore = false`. Nếu có, tăng `idx[i]` và đặt `idx[j] = idx[j-1] + 1` cho mọi `j > i`.
+4. Trả về chuỗi đã ghép.
+5. `hasNext()`: trả về `hasMore`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k) cho mỗi lần `next()` (ghép chuỗi và một bước tiến); `hasNext()` là O(1).
+- **Bộ nhớ:** O(k) cho dãy chỉ số, thay vì O(C(n, k) · k) nếu sinh trước tất cả.
+
+### Sau bài này bạn nên biết
+
+- Một tổ hợp là một **dãy chỉ số tăng dần**; tổ hợp kế tiếp tìm được bằng mẫu "tìm vị trí phải nhất còn tăng được, tăng nó, đặt lại phần đuôi nhỏ nhất".
+- Iterator nên **lười**: giữ trạng thái tối thiểu và tính phần tử tiếp theo khi cần.
+- Mẹo thiết kế: luôn chuẩn bị sẵn phần tử **kế tiếp** ngay sau khi trả phần tử hiện tại, để `hasNext()` không phải tính gì.
+- Phương án khác cũng hay gặp: duyệt bitmask n bit có đúng k bit 1, theo thứ tự giảm dần của số.
+
+### Bài nâng cao gợi ý
+
+- [77. Combinations](09-quay-lui.md#p0077): sinh mọi tổ hợp k phần tử bằng quay lui, cách "háo hức" (eager) của cùng bài toán.
+- [31. Next Permutation](02-hai-con-tro.md#p0031): hoán vị kế tiếp, cùng tư duy "vị trí phải nhất còn tăng được".
+- [284. Peeking Iterator](#p0284): thiết kế iterator giữ sẵn phần tử kế tiếp.
+- [60. Permutation Sequence](05-toan-va-bit.md#p0060): nhảy thẳng tới hoán vị thứ k thay vì đi từng bước.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Backtracking, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Backtracking, String)
+- [93. Restore IP Addresses](09-quay-lui.md#p0093) (Backtracking, String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, String)
+- [131. Palindrome Partitioning](09-quay-lui.md#p0131) (Backtracking, String)
