@@ -1,0 +1,8 @@
+{
+  "id": 1240,
+  "title": "Tiling a Rectangle with the Fewest Squares",
+  "slug": "tiling-a-rectangle-with-the-fewest-squares",
+  "difficulty": "Hard",
+  "tags": ["Backtracking"],
+  "technique": "Skyline backtracking with branch-and-bound pruning"
+}

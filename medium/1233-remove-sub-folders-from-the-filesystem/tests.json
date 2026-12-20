@@ -1,0 +1,13 @@
+{
+  "function": "removeSubfolders",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["/a", "/a/b", "/c/d", "/c/d/e", "/c/f"]], "output": ["/a", "/c/d", "/c/f"]},
+    {"input": [["/a", "/a/b/c", "/a/b/d"]], "output": ["/a"]},
+    {"input": [["/a/b/c", "/a/b/ca", "/a/b/d"]], "output": ["/a/b/c", "/a/b/ca", "/a/b/d"]},
+    {"input": [["/x"]], "output": ["/x"]},
+    {"input": [["/ab", "/a", "/abc/d", "/a/b"]], "output": ["/a", "/ab", "/abc/d"]},
+    {"input": [["/c/d/e", "/c/d", "/c"]], "output": ["/c"]},
+    {"input": [["/z/y", "/z/yy", "/z/y/x", "/z/yy/x", "/w"]], "output": ["/w", "/z/y", "/z/yy"]}
+  ]
+}
