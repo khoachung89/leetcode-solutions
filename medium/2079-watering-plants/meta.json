@@ -1,0 +1,8 @@
+{
+  "id": 2079,
+  "title": "Watering Plants",
+  "slug": "watering-plants",
+  "difficulty": "Medium",
+  "tags": ["Array", "Simulation"],
+  "technique": "Simulation, adding 2i steps for each refill"
+}

@@ -1,0 +1,14 @@
+{
+  "function": "minimumBuckets",
+  "cases": [
+    {"input": ["H..H"], "output": 2},
+    {"input": [".H.H."], "output": 1},
+    {"input": [".HHH."], "output": -1},
+    {"input": ["H"], "output": -1},
+    {"input": ["."], "output": 0},
+    {"input": ["HH."], "output": -1},
+    {"input": [".HH."], "output": 2},
+    {"input": ["H.H.H.H"], "output": 2},
+    {"input": ["..."], "output": 0}
+  ]
+}

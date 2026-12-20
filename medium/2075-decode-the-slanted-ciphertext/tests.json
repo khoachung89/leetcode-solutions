@@ -1,0 +1,12 @@
+{
+  "function": "decodeCiphertext",
+  "cases": [
+    {"input": ["ch   ie   pr", 3], "output": "cipher"},
+    {"input": ["iveo    eed   l te   olc", 4], "output": "i love leetcode"},
+    {"input": ["coding", 1], "output": "coding"},
+    {"input": ["", 5], "output": ""},
+    {"input": ["xy   z", 2], "output": "x yz"},
+    {"input": ["a", 1], "output": "a"},
+    {"input": ["ab  ", 2], "output": "a b"}
+  ]
+}

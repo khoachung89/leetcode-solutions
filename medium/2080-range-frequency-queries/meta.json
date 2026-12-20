@@ -1,0 +1,8 @@
+{
+  "id": 2080,
+  "title": "Range Frequency Queries",
+  "slug": "range-frequency-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Design", "Segment Tree"],
+  "technique": "Index lists per value plus binary search"
+}

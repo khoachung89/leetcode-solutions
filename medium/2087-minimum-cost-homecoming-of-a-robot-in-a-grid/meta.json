@@ -1,0 +1,8 @@
+{
+  "id": 2087,
+  "title": "Minimum Cost Homecoming of a Robot in a Grid",
+  "slug": "minimum-cost-homecoming-of-a-robot-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: sum the rows and columns that must be entered"
+}

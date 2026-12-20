@@ -1,0 +1,8 @@
+{
+  "id": 2081,
+  "title": "Sum of k-Mirror Numbers",
+  "slug": "sum-of-k-mirror-numbers",
+  "difficulty": "Hard",
+  "tags": ["Math", "Enumeration"],
+  "technique": "Generate decimal palindromes in order from their halves, test base k"
+}
