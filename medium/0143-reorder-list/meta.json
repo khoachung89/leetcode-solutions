@@ -1,0 +1,8 @@
+{
+  "id": 143,
+  "title": "Reorder List",
+  "slug": "reorder-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Two Pointers", "Stack", "Recursion"],
+  "technique": "Find the middle, reverse the second half, merge alternately"
+}

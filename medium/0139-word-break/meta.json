@@ -1,0 +1,8 @@
+{
+  "id": 139,
+  "title": "Word Break",
+  "slug": "word-break",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Dynamic Programming", "Trie", "Memoization", "Brute-Force Search"],
+  "technique": "Prefix DP over end positions, trying each word length"
+}

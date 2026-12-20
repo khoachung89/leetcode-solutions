@@ -1,0 +1,8 @@
+{
+  "id": 134,
+  "title": "Gas Station",
+  "slug": "gas-station",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy single pass: reset the start when the tank goes negative"
+}

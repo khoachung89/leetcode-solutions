@@ -1,0 +1,14 @@
+{
+  "function": "wordBreak",
+  "cases": [
+    {"input": ["leetcode", ["leet", "code"]], "output": true},
+    {"input": ["applepenapple", ["apple", "pen"]], "output": true},
+    {"input": ["catsandog", ["cats", "dog", "sand", "and", "cat"]], "output": false},
+    {"input": ["a", ["a"]], "output": true},
+    {"input": ["a", ["b"]], "output": false},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", ["a", "aa", "aaa", "aaaa", "aaaaa"]], "output": false},
+    {"input": ["cars", ["car", "ca", "rs"]], "output": true},
+    {"input": ["goalspecial", ["go", "goal", "goals", "special"]], "output": true},
+    {"input": ["ab", ["abc"]], "output": false}
+  ]
+}
