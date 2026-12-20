@@ -1,0 +1,12 @@
+{
+  "function": "findLexSmallestString",
+  "cases": [
+    {"input": ["5525", 9, 2], "output": "2050"},
+    {"input": ["74", 5, 1], "output": "24"},
+    {"input": ["0011", 4, 2], "output": "0011"},
+    {"input": ["43987654", 7, 3], "output": "00553311"},
+    {"input": ["31", 1, 1], "output": "00"},
+    {"input": ["9999", 1, 2], "output": "9090"},
+    {"input": ["123456789012", 3, 5], "output": "000022446688"}
+  ]
+}

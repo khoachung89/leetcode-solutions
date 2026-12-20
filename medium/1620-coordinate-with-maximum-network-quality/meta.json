@@ -1,0 +1,8 @@
+{
+  "id": 1620,
+  "title": "Coordinate With Maximum Network Quality",
+  "slug": "coordinate-with-maximum-network-quality",
+  "difficulty": "Medium",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Brute-force scan of every grid point"
+}

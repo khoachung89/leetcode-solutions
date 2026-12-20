@@ -1,0 +1,8 @@
+{
+  "id": 1625,
+  "title": "Lexicographically Smallest String After Applying Operations",
+  "slug": "lexicographically-smallest-string-after-applying-operations",
+  "difficulty": "Medium",
+  "tags": ["String", "Depth-First Search", "Breadth-First Search", "Enumeration"],
+  "technique": "BFS over every reachable string"
+}
