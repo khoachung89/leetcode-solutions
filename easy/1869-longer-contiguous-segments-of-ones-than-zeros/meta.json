@@ -1,0 +1,8 @@
+{
+  "id": 1869,
+  "title": "Longer Contiguous Segments of Ones than Zeros",
+  "slug": "longer-contiguous-segments-of-ones-than-zeros",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "One pass tracking the current run length"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1876,
+  "title": "Substrings of Size Three with Distinct Characters",
+  "slug": "substrings-of-size-three-with-distinct-characters",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Sliding Window", "Counting"],
+  "technique": "Fixed-size sliding window"
+}

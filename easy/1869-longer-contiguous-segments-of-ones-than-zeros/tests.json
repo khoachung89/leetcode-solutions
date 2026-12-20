@@ -1,0 +1,13 @@
+{
+  "function": "checkZeroOnes",
+  "cases": [
+    {"input": ["1101"], "output": true},
+    {"input": ["111000"], "output": false},
+    {"input": ["110100010"], "output": false},
+    {"input": ["1"], "output": true},
+    {"input": ["0"], "output": false},
+    {"input": ["01"], "output": false},
+    {"input": ["0011100"], "output": true},
+    {"input": ["1011000111"], "output": false}
+  ]
+}
