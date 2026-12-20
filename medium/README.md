@@ -1,6 +1,6 @@
 # Medium problems
 
-933 solved. Back to the [main index](../README.md).
+970 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -937,3 +937,40 @@
 | 2294 | [Partition Array Such That Maximum Difference Is K](2294-partition-array-such-that-maximum-difference-is-k/solution.md) | Medium | Array, Greedy, Sorting | Sort, then greedily open a group at the smallest unplaced value |
 | 2295 | [Replace Elements in an Array](2295-replace-elements-in-an-array/solution.md) | Medium | Array, Hash Table, Simulation | Hash map from value to index, updated per operation |
 | 2300 | [Successful Pairs of Spells and Potions](2300-successful-pairs-of-spells-and-potions/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sort potions, binary search the ceiling threshold per spell |
+| 2304 | [Minimum Path Cost in a Grid](2304-minimum-path-cost-in-a-grid/solution.md) | Medium | Array, Dynamic Programming, Matrix | Row-by-row DP over the previous row's columns |
+| 2305 | [Fair Distribution of Cookies](2305-fair-distribution-of-cookies/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask | Backtracking with branch-and-bound pruning |
+| 2310 | [Sum of Numbers With Units Digit K](2310-sum-of-numbers-with-units-digit-k/solution.md) | Medium | Math, Dynamic Programming, Greedy, Enumeration | Try counts 1..10 and check the last digit |
+| 2311 | [Longest Binary Subsequence Less Than or Equal to K](2311-longest-binary-subsequence-less-than-or-equal-to-k/solution.md) | Medium | String, Dynamic Programming, Greedy, Memoization | Greedy from the right: keep every 0, keep a 1 while it fits |
+| 2316 | [Count Unreachable Pairs of Nodes in an Undirected Graph](2316-count-unreachable-pairs-of-nodes-in-an-undirected-graph/solution.md) | Medium | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Union-Find component sizes |
+| 2317 | [Maximum XOR After Operations](2317-maximum-xor-after-operations/solution.md) | Medium | Array, Math, Bit Manipulation | Bitwise OR of all numbers |
+| 2320 | [Count Number of Ways to Place Houses](2320-count-number-of-ways-to-place-houses/solution.md) | Medium | Dynamic Programming | Fibonacci DP for one side, then square |
+| 2326 | [Spiral Matrix IV](2326-spiral-matrix-iv/solution.md) | Medium | Array, Linked List, Matrix, Simulation | Spiral simulation with direction turns |
+| 2327 | [Number of People Aware of a Secret](2327-number-of-people-aware-of-a-secret/solution.md) | Medium | Dynamic Programming, Queue, Simulation | DP on new learners per day with a sliding sharer count |
+| 2332 | [The Latest Time to Catch a Bus](2332-the-latest-time-to-catch-a-bus/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting | Sorting and boarding simulation with two pointers |
+| 2333 | [Minimum Sum of Squared Difference](2333-minimum-sum-of-squared-difference/solution.md) | Medium | Array, Binary Search, Greedy, Sorting, Heap (Priority Queue) | Binary search on the cap for the largest gaps |
+| 2336 | [Smallest Number in Infinite Set](2336-smallest-number-in-infinite-set/solution.md) | Medium | Hash Table, Design, Heap (Priority Queue), Ordered Set | Counter for the untouched tail plus a min-heap of added-back numbers |
+| 2337 | [Move Pieces to Obtain a String](2337-move-pieces-to-obtain-a-string/solution.md) | Medium | Two Pointers, String | Two pointers over the pieces, skipping blanks |
+| 2342 | [Max Sum of a Pair With Equal Sum of Digits](2342-max-sum-of-a-pair-with-equal-sum-of-digits/solution.md) | Medium | Array, Hash Table, Sorting, Heap (Priority Queue) | Hash map from digit sum to the largest value seen |
+| 2343 | [Query Kth Smallest Trimmed Number](2343-query-kth-smallest-trimmed-number/solution.md) | Medium | Array, String, Divide and Conquer, Sorting, Heap (Priority Queue), Radix Sort, Quickselect | LSD radix sort, keeping the order after each digit |
+| 2348 | [Number of Zero-Filled Subarrays](2348-number-of-zero-filled-subarrays/solution.md) | Medium | Array, Math | Count subarrays ending at each index via the current zero run |
+| 2349 | [Design a Number Container System](2349-design-a-number-container-system/solution.md) | Medium | Hash Table, Design, Heap (Priority Queue), Ordered Set | Per-number min-heaps of indexes with lazy deletion |
+| 2352 | [Equal Row and Column Pairs](2352-equal-row-and-column-pairs/solution.md) | Medium | Array, Hash Table, Matrix, Simulation | Hash rows, look up each column |
+| 2353 | [Design a Food Rating System](2353-design-a-food-rating-system/solution.md) | Medium | Array, Hash Table, String, Design, Heap (Priority Queue), Ordered Set | Per-cuisine max-heaps with lazy deletion |
+| 2358 | [Maximum Number of Groups Entering a Competition](2358-maximum-number-of-groups-entering-a-competition/solution.md) | Medium | Array, Math, Binary Search, Greedy | Largest k with k(k+1)/2 <= n |
+| 2359 | [Find Closest Node to Given Two Nodes](2359-find-closest-node-to-given-two-nodes/solution.md) | Medium | Depth-First Search, Graph Theory | Walk both functional-graph paths, minimise the larger distance |
+| 2364 | [Count Number of Bad Pairs](2364-count-number-of-bad-pairs/solution.md) | Medium | Array, Hash Table, Math, Counting | Rewrite as nums[i] - i, count good pairs with a hash map |
+| 2365 | [Task Scheduler II](2365-task-scheduler-ii/solution.md) | Medium | Array, Hash Table, Simulation | Simulation with a map of next allowed day per task type |
+| 2368 | [Reachable Nodes With Restrictions](2368-reachable-nodes-with-restrictions/solution.md) | Medium | Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | BFS from node 0 with restricted nodes pre-marked as visited |
+| 2369 | [Check if There is a Valid Partition For The Array](2369-check-if-there-is-a-valid-partition-for-the-array/solution.md) | Medium | Array, Dynamic Programming | Prefix DP over the last block of length 2 or 3 |
+| 2370 | [Longest Ideal Subsequence](2370-longest-ideal-subsequence/solution.md) | Medium | Hash Table, String, Dynamic Programming | DP indexed by the last letter (26 states) |
+| 2374 | [Node With Highest Edge Score](2374-node-with-highest-edge-score/solution.md) | Medium | Hash Table, Graph Theory | Accumulate scores in an array, then argmax with ties to the smaller index |
+| 2375 | [Construct Smallest Number From DI String](2375-construct-smallest-number-from-di-string/solution.md) | Medium | String, Backtracking, Stack, Greedy | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
+| 2380 | [Time Needed to Rearrange a Binary String](2380-time-needed-to-rearrange-a-binary-string/solution.md) | Medium | String, Dynamic Programming, Simulation | One-pass DP on each '1''s arrival time |
+| 2381 | [Shifting Letters II](2381-shifting-letters-ii/solution.md) | Medium | Array, String, Prefix Sum | Difference array of range shifts, then prefix sum |
+| 2384 | [Largest Palindromic Number](2384-largest-palindromic-number/solution.md) | Medium | Hash Table, String, Greedy, Counting | Count digits, greedy pairs from 9 down, best odd digit in the middle |
+| 2385 | [Amount of Time for Binary Tree to Be Infected](2385-amount-of-time-for-binary-tree-to-be-infected/solution.md) | Medium | Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree | Parent map, then BFS from the start node |
+| 2390 | [Removing Stars From a String](2390-removing-stars-from-a-string/solution.md) | Medium | String, Stack, Simulation | Stack of kept characters |
+| 2391 | [Minimum Amount of Time to Collect Garbage](2391-minimum-amount-of-time-to-collect-garbage/solution.md) | Medium | Array, String, Prefix Sum | Count units plus prefix travel to each kind's last house |
+| 2396 | [Strictly Palindromic Number](2396-strictly-palindromic-number/solution.md) | Medium | Math, Two Pointers, Brainteaser | Math proof: base n - 2 gives "12" |
+| 2397 | [Maximum Rows Covered by Columns](2397-maximum-rows-covered-by-columns/solution.md) | Medium | Array, Backtracking, Bit Manipulation, Matrix, Enumeration | Enumerate column subsets as bitmasks |
+| 2400 | [Number of Ways to Reach a Position After Exactly k Steps](2400-number-of-ways-to-reach-a-position-after-exactly-k-steps/solution.md) | Medium | Math, Dynamic Programming, Combinatorics | Binomial coefficient via Pascal's triangle |

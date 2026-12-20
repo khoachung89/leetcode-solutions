@@ -1,6 +1,6 @@
 # Easy problems
 
-434 solved. Back to the [main index](../README.md).
+453 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -438,3 +438,22 @@
 | 2287 | [Rearrange Characters to Make Target String](2287-rearrange-characters-to-make-target-string/solution.md) | Easy | Hash Table, String, Counting | Letter counts, minimum ratio over needed letters |
 | 2293 | [Min Max Game](2293-min-max-game/solution.md) | Easy | Array, Simulation | In-place round-by-round simulation |
 | 2299 | [Strong Password Checker II](2299-strong-password-checker-ii/solution.md) | Easy | String | Single scan with category flags |
+| 2303 | [Calculate Amount Paid in Taxes](2303-calculate-amount-paid-in-taxes/solution.md) | Easy | Array, Simulation | Walk the brackets, taxing each slice of income |
+| 2309 | [Greatest English Letter in Upper and Lower Case](2309-greatest-english-letter-in-upper-and-lower-case/solution.md) | Easy | Hash Table, String, Enumeration | Character set, scan letters from Z down |
+| 2315 | [Count Asterisks](2315-count-asterisks/solution.md) | Easy | String | Single scan with an inside-pair flag |
+| 2319 | [Check if Matrix Is X-Matrix](2319-check-if-matrix-is-x-matrix/solution.md) | Easy | Array, Matrix | Cell-by-cell diagonal check |
+| 2325 | [Decode the Message](2325-decode-the-message/solution.md) | Easy | Hash Table, String | Hash map built from first occurrences |
+| 2331 | [Evaluate Boolean Binary Tree](2331-evaluate-boolean-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | Post-order DFS |
+| 2335 | [Minimum Amount of Time to Fill Cups](2335-minimum-amount-of-time-to-fill-cups/solution.md) | Easy | Array, Greedy, Sorting, Heap (Priority Queue) | Greedy lower bound: max(largest, ceil(sum / 2)) |
+| 2341 | [Maximum Number of Pairs in Array](2341-maximum-number-of-pairs-in-array/solution.md) | Easy | Array, Hash Table, Counting | Count occurrences, pairs = sum of count / 2 |
+| 2347 | [Best Poker Hand](2347-best-poker-hand/solution.md) | Easy | Array, Hash Table, Counting | Check suits, then the highest rank count |
+| 2351 | [First Letter to Appear Twice](2351-first-letter-to-appear-twice/solution.md) | Easy | Hash Table, String, Bit Manipulation, Counting | Seen-set as a 26-bit mask |
+| 2357 | [Make Array Zero by Subtracting Equal Amounts](2357-make-array-zero-by-subtracting-equal-amounts/solution.md) | Easy | Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Simulation | Count distinct positive values |
+| 2363 | [Merge Similar Items](2363-merge-similar-items/solution.md) | Easy | Array, Hash Table, Sorting, Ordered Set | Counting array indexed by value |
+| 2367 | [Number of Arithmetic Triplets](2367-number-of-arithmetic-triplets/solution.md) | Easy | Array, Hash Table, Two Pointers, Enumeration | Hash set lookup of x - diff and x - 2*diff |
+| 2373 | [Largest Local Values in a Matrix](2373-largest-local-values-in-a-matrix/solution.md) | Easy | Array, Matrix | Scan every 3x3 window |
+| 2379 | [Minimum Recolors to Get K Consecutive Black Blocks](2379-minimum-recolors-to-get-k-consecutive-black-blocks/solution.md) | Easy | String, Sliding Window | Fixed-size sliding window counting white blocks |
+| 2383 | [Minimum Hours of Training to Win a Competition](2383-minimum-hours-of-training-to-win-a-competition/solution.md) | Easy | Array, Greedy | Greedy: energy from the total, experience topped up just in time |
+| 2389 | [Longest Subsequence With Limited Sum](2389-longest-subsequence-with-limited-sum/solution.md) | Easy | Array, Binary Search, Greedy, Sorting, Prefix Sum | Sort, prefix sums, upper-bound binary search |
+| 2395 | [Find Subarrays With Equal Sum](2395-find-subarrays-with-equal-sum/solution.md) | Easy | Array, Hash Table | Hash set of adjacent pair sums |
+| 2399 | [Check Distances Between Same Letters](2399-check-distances-between-same-letters/solution.md) | Easy | Array, Hash Table, String | Remember each letter's first index |

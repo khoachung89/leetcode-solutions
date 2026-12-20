@@ -162,6 +162,8 @@ flowchart TD
 | 2236 | [Root Equals Sum of Children](#p2236) | Dễ | Direct comparison of the root with its two children |
 | 2246 | [Longest Path With Different Adjacent Characters](#p2246) | Khó | Bottom-up tree DP keeping the two longest valid child chains |
 | 2265 | [Count Nodes Equal to Average of Subtree](#p2265) | Trung bình | Post-order DFS returning (sum, size) |
+| 2331 | [Evaluate Boolean Binary Tree](#p2331) | Dễ | Post-order DFS |
+| 2385 | [Amount of Time for Binary Tree to Be Infected](#p2385) | Trung bình | Parent map, then BFS from the start node |
 
 ---
 
@@ -5982,7 +5984,7 @@ Nút 1 được tìm thấy nhờ cạnh đi lên `5 → 3`; đó chính là ph�
 
 ### Bài nâng cao gợi ý
 
-- [2385. Amount of Time for Binary Tree to Be Infected](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/): cùng kỹ thuật cha + BFS, hỏi số tầng tối đa.
+- [2385. Amount of Time for Binary Tree to Be Infected](#p2385): cùng kỹ thuật cha + BFS, hỏi số tầng tối đa.
 - [236. Lowest Common Ancestor of a Binary Tree](#p0236): lời giải trong repo cũng dựng bảng cha để đi lên.
 - [2096. Step-By-Step Directions From a Binary Tree Node to Another](#p2096): đường đi giữa hai nút phải đi lên tới tổ tiên chung rồi đi xuống.
 
@@ -5993,7 +5995,7 @@ Nút 1 được tìm thấy nhờ cạnh đi lên `5 → 3`; đó chính là ph�
 - [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [2385. Amount of Time for Binary Tree to Be Infected](#p2385) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -7156,7 +7158,7 @@ Trường hợp cùng hàng cùng cột (ví dụ cây đầy đủ `[1..7]`, c�
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [2385. Amount of Time for Binary Tree to Be Infected](#p2385) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -8770,7 +8772,7 @@ flowchart LR
 
 - [508. Most Frequent Subtree Sum](#p0508): cũng tính tổng mọi cây con, nhưng đếm tần suất.
 - [2049. Count Nodes With the Highest Score](14-do-thi-bfs-dfs.md#p2049): xóa một nút tách cây thành nhiều phần, điểm là tích kích thước các phần, cùng mẫu cây con và phần bù.
-- [2322. Minimum Score After Removals on a Tree](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/): cắt hai cạnh, cần thêm quan hệ tổ tiên giữa các cây con.
+- [2322. Minimum Score After Removals on a Tree](14-do-thi-bfs-dfs.md#p2322): cắt hai cạnh, cần thêm quan hệ tổ tiên giữa các cây con.
 - [124. Binary Tree Maximum Path Sum](#p0124): một bài "giá trị suy từ con" khó hơn trên cây nhị phân.
 
 ### Bài liên quan (cùng tag)
@@ -9831,10 +9833,10 @@ flowchart LR
 
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Dynamic Programming, Tree, Union-Find)
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2368. Reachable Nodes With Restrictions](14-do-thi-bfs-dfs.md#p2368) (Array, Depth-First Search, Tree, Union-Find)
 - [124. Binary Tree Maximum Path Sum](#p0124) (Depth-First Search, Dynamic Programming, Tree)
 - [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Depth-First Search, Union-Find)
 - [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200) (Array, Depth-First Search, Union-Find)
-- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Depth-First Search, Dynamic Programming)
 
 ---
 
@@ -10246,3 +10248,175 @@ sequenceDiagram
 - [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
 - [101. Symmetric Tree](#p0101) (Binary Tree, Depth-First Search, Tree)
 - [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p2331"></a>2331. Evaluate Boolean Binary Tree
+
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-boolean-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/2331-evaluate-boolean-binary-tree/)
+
+### Bài toán hỏi gì
+
+Một cây nhị phân đầy đủ biểu diễn biểu thức logic: lá mang `0` (sai) hoặc `1` (đúng), nút trong mang `2` (OR) hoặc `3` (AND) áp lên hai con. Tính giá trị của cả cây.
+
+### Cách nghĩ
+
+- Đây là bài **đánh giá cây biểu thức**: muốn biết giá trị một nút toán tử, phải biết giá trị **cả hai con** trước. Thứ tự "con trước, cha sau" chính là **duyệt hậu thứ tự** (post-order).
+- Đệ quy diễn đạt điều đó tự nhiên: giá trị của cây = toán tử ở gốc áp lên giá trị của hai cây con.
+- **Nhận biết lá:** cây **đầy đủ** nên mỗi nút có 0 hoặc 2 con. Chỉ cần kiểm tra con trái là đủ biết nút có phải lá không.
+- Có thể **đoản mạch**: với OR, nếu con trái đã đúng thì không cần tính con phải (và ngược lại với AND, nếu trái đã sai). Không đổi độ phức tạp tệ nhất, nhưng là thói quen tốt.
+
+### Kiến thức cần có trước
+
+- Đệ quy trên cây nhị phân, như [104. Maximum Depth of Binary Tree](#p0104).
+- Các thứ tự duyệt cây; ở đây là hậu thứ tự, xem [145. Binary Tree Postorder Traversal](#p0145).
+- Phép logic AND, OR và đoản mạch.
+
+### Ý tưởng và sơ đồ
+
+Cây `[2, 1, 3, null, null, 0, 1]` biểu diễn `True OR (False AND True)`:
+
+```mermaid
+flowchart TD
+    R["2: OR"] --> L1["1: True"]
+    R --> A["3: AND"]
+    A --> L2["0: False"]
+    A --> L3["1: True"]
+```
+
+Giá trị được tính từ dưới lên:
+
+```mermaid
+flowchart LR
+    S1["AND(False, True) = False"] --> S2["OR(True, False) = True"] --> S3(["Kết quả: True"])
+```
+
+Quy tắc tại mỗi nút:
+
+```mermaid
+flowchart TD
+    N["Nút hiện tại"] --> Q{"Có con trái?"}
+    Q -- "Không (lá)" --> LEAF(["Trả về val == 1"])
+    Q -- "Có" --> REC["Tính left, right đệ quy"]
+    REC --> OP{"val == 2?"}
+    OP -- "Có" --> OR(["left OR right"])
+    OP -- "Không" --> AND(["left AND right"])
+```
+
+### Các bước giải
+
+1. Nếu nút không có con trái, trả về `val == 1`.
+2. Tính đệ quy giá trị cây con trái và phải.
+3. Trả về `left OR right` nếu `val == 2`, ngược lại `left AND right`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi nút được tính một lần.
+- **Bộ nhớ:** O(h) cho ngăn xếp đệ quy, `h` là chiều cao cây.
+
+### Sau bài này bạn nên biết
+
+- Cây biểu thức được đánh giá bằng **hậu thứ tự**: con trước, toán tử sau.
+- Tính chất cấu trúc của cây (đầy đủ) cho phép kiểm tra lá đơn giản hơn.
+- Cẩn thận khi viết đoản mạch: nếu vẫn muốn duyệt hết (ví dụ để đếm), đừng dùng `or/and` lồng trực tiếp lời gọi đệ quy.
+- Mẫu này mở rộng sang mọi bài "tính giá trị biểu thức có cấu trúc cây", kể cả khi cây được cho dưới dạng chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150): đánh giá biểu thức hậu tố bằng ngăn xếp, chính là duyệt hậu thứ tự không cần cây.
+- [1106. Parsing A Boolean Expression](07-ngan-xep.md#p1106): cùng phép logic nhưng biểu thức cho dưới dạng chuỗi lồng nhau.
+- [2236. Root Equals Sum of Children](#p2236): bài khởi động so sánh gốc với hai con.
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p2385"></a>2385. Amount of Time for Binary Tree to Be Infected
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/) · [Lời giải 4 ngôn ngữ](../../medium/2385-amount-of-time-for-binary-tree-to-be-infected/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân có các giá trị khác nhau. Lúc đầu chỉ nút mang giá trị `start` bị nhiễm; mỗi phút, bệnh lây sang mọi nút **kề** với nút đã nhiễm (con trái, con phải và cả **nút cha**). Hỏi sau bao nhiêu phút thì toàn bộ cây bị nhiễm.
+
+### Cách nghĩ
+
+- **Nhận diện:** "mỗi phút lây sang hàng xóm" chính là **BFS theo tầng**: phút thứ `t` nhiễm đúng các nút có khoảng cách `t` tới nút bắt đầu. Đáp án là **khoảng cách xa nhất** từ nút `start` tới một nút bất kỳ.
+- **Vướng mắc:** trong cây nhị phân, mỗi nút chỉ biết con của nó, không biết cha. Nhưng bệnh lây **cả lên trên**, nên ta cần đi được theo cả hai chiều.
+- **Câu hỏi then chốt:** làm sao để đi lên cha? Chỉ cần **một lần duyệt** ghi lại `parent[con] = nút`. Khi đó cây trở thành một **đồ thị vô hướng**, mỗi nút có tối đa ba hàng xóm, và BFS bình thường giải quyết được.
+- **Cách khác (một lần DFS):** tính độ sâu cây con, và với nút tổ tiên của `start` thì kết hợp "khoảng cách từ start lên tổ tiên" với "độ sâu nhánh còn lại". Tiết kiệm bộ nhớ hơn nhưng khó viết đúng hơn; cách bản đồ cha + BFS rõ ràng và an toàn.
+
+### Kiến thức cần có trước
+
+- Duyệt cây bằng DFS lặp hoặc đệ quy, như ở [104. Maximum Depth of Binary Tree](#p0104).
+- BFS theo tầng, như ở [102. Binary Tree Level Order Traversal](#p0102).
+- Bảng băm để lưu cha và tập đã thăm.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây `[1, 5, 3, null, 4, 10, 6, 9, 2]`, `start = 3`. Sau khi có bản đồ cha, cây thành đồ thị vô hướng:
+
+```mermaid
+flowchart TD
+    N1["1"] --- N5["5"]
+    N1 --- N3["3 (start)"]
+    N5 --- N4["4"]
+    N3 --- N10["10"]
+    N3 --- N6["6"]
+    N4 --- N9["9"]
+    N4 --- N2["2"]
+```
+
+BFS từ nút 3, mỗi tầng là một phút:
+
+```mermaid
+flowchart LR
+    T0["Phút 0: {3}"] --> T1["Phút 1: {1, 10, 6}<br/>(lên cha và xuống con)"]
+    T1 --> T2["Phút 2: {5}"]
+    T2 --> T3["Phút 3: {4}"]
+    T3 --> T4["Phút 4: {9, 2}"]
+    T4 --> R(["Đáp án 4"])
+```
+
+Lưu ý phút 1 có nút 1: đó là bước **đi lên cha**, thứ mà duyệt cây thông thường không làm được.
+
+### Các bước giải
+
+1. Duyệt cây (DFS lặp bằng ngăn xếp), ghi `parent[con] = nút` và tìm nút có giá trị `start`.
+2. BFS từ nút đó, đánh dấu đã thăm; hàng xóm của một nút là con trái, con phải và cha.
+3. Đếm số tầng BFS sau tầng đầu tiên (khởi tạo `minutes = −1`, tăng 1 mỗi tầng).
+4. Trả về `minutes`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi nút được duyệt một lần khi lập bản đồ cha và một lần trong BFS.
+- **Bộ nhớ:** O(n) cho bản đồ cha, tập đã thăm và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **Cây + cần đi lên** ⇒ thêm bản đồ cha để biến cây thành đồ thị vô hướng.
+- "Lan truyền mỗi bước một ô" ⇔ BFS theo tầng; đáp án thường là số tầng hoặc khoảng cách xa nhất.
+- Với đồ thị vô hướng phải có **tập đã thăm**, nếu không BFS sẽ đi qua lại giữa cha và con mãi.
+- Bẫy đếm tầng: phút 0 là tầng chứa nút bắt đầu, nên khởi tạo `−1` hoặc trừ 1 ở cuối.
+
+### Bài nâng cao gợi ý
+
+- [863. All Nodes Distance K in Binary Tree](#p0863): cùng kỹ thuật bản đồ cha + BFS, nhưng dừng ở khoảng cách K.
+- [543. Diameter of Binary Tree](#p0543): khoảng cách xa nhất trong cây, gợi ý cho cách giải một lần DFS.
+- [994. Rotting Oranges](14-do-thi-bfs-dfs.md#p0994): lan truyền nhiều nguồn trên lưới, BFS theo tầng đếm phút.
+
+### Bài liên quan (cùng tag)
+
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [863. All Nodes Distance K in Binary Tree](#p0863) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)

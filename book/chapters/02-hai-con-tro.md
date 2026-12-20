@@ -123,6 +123,7 @@ flowchart TD
 | 2105 | [Watering Plants II](#p2105) | Trung bình | Two pointers from both ends, simulate the cans |
 | 2149 | [Rearrange Array Elements by Sign](#p2149) | Trung bình | Two write pointers: even slots for positives, odd for negatives |
 | 2193 | [Minimum Number of Moves to Make Palindrome](#p2193) | Khó | Greedy two pointers: fix the outer pair, bubble the partner |
+| 2337 | [Move Pieces to Obtain a String](#p2337) | Trung bình | Two pointers over the pieces, skipping blanks |
 
 ---
 
@@ -2093,7 +2094,7 @@ flowchart TD
 - [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): không chỉ phát hiện mà còn tìm điểm vào chu trình.
 - [287. Find the Duplicate Number](#p0287): coi mảng là đồ thị hàm và dùng Floyd để tìm số trùng.
 - [202. Happy Number](05-toan-va-bit.md#p0202): chu trình trong một dãy số sinh bởi hàm, lại là thỏ và rùa.
-- [2360. Longest Cycle in a Graph](https://leetcode.com/problems/longest-cycle-in-a-graph/): đồ thị mỗi nút có tối đa một cạnh ra, tìm chu trình dài nhất bằng đánh dấu thời điểm thăm.
+- [2360. Longest Cycle in a Graph](14-do-thi-bfs-dfs.md#p2360): đồ thị mỗi nút có tối đa một cạnh ra, tìm chu trình dài nhất bằng đánh dấu thời điểm thăm.
 
 ### Bài liên quan (cùng tag)
 
@@ -3318,7 +3319,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [2337. Move Pieces to Obtain a String](https://leetcode.com/problems/move-pieces-to-obtain-a-string/): gần như cùng bài, ô trống ký hiệu khác; luyện lại để chắc tay.
+- [2337. Move Pieces to Obtain a String](#p2337): gần như cùng bài, ô trống ký hiệu khác; luyện lại để chắc tay.
 - [844. Backspace String Compare](#p0844): hai con trỏ đi ngược, bỏ qua các ký tự bị xóa.
 - [392. Is Subsequence](#p0392): ghép cặp ký tự theo thứ tự bằng hai con trỏ.
 
@@ -4827,7 +4828,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [2375. Construct Smallest Number From DI String](https://leetcode.com/problems/construct-smallest-number-from-di-string/): cùng chuỗi I/D nhưng đòi số nhỏ nhất, cần đảo các khối `D`.
+- [2375. Construct Smallest Number From DI String](07-ngan-xep.md#p2375): cùng chuỗi I/D nhưng đòi số nhỏ nhất, cần đảo các khối `D`.
 - [903. Valid Permutations for DI Sequence](10-quy-hoach-dong.md#p0903): đếm số hoán vị thỏa chuỗi, chuyển sang quy hoạch động.
 - [484. Find Permutation](https://leetcode.com/problems/find-permutation/): hoán vị nhỏ nhất theo thứ tự từ điển cho chuỗi I/D.
 
@@ -5899,7 +5900,7 @@ Ngược lại với `s = "12345"`, `t = "12435"`: tới `t[2] = 4` (vị trí 3
 
 - [1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits](11-tham-lam.md#p1505): cũng đưa chữ số ra trước bằng đổi chỗ kề nhau, cần cây Fenwick để đếm chi phí.
 - [777. Swap Adjacent in LR String](#p0777): mỗi ký tự chỉ di chuyển theo một hướng, kiểm tra bằng bất biến vị trí.
-- [2337. Move Pieces to Obtain a String](https://leetcode.com/problems/move-pieces-to-obtain-a-string/): biến thể gần với bài trên, so khớp từng quân theo thứ tự.
+- [2337. Move Pieces to Obtain a String](#p2337): biến thể gần với bài trên, so khớp từng quân theo thứ tự.
 - [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](05-toan-va-bit.md#p1850): đếm số lần đổi chỗ kề nhau giữa hai chuỗi chữ số.
 
 ### Bài liên quan (cùng tag)
@@ -6897,3 +6898,87 @@ flowchart TD
 - [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
 - [1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits](11-tham-lam.md#p1505) (Binary Indexed Tree, Greedy, String)
 - [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)
+
+---
+
+## <a id="p2337"></a>2337. Move Pieces to Obtain a String
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/move-pieces-to-obtain-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/2337-move-pieces-to-obtain-a-string/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm các quân `L`, quân `R` và ô trống `_`. Quân `L` chỉ được trượt sang trái, quân `R` chỉ được trượt sang phải, mỗi lần một ô trống, và không được nhảy qua quân khác. Hỏi có biến được chuỗi `start` thành chuỗi `target` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng nước đi, hoặc tìm kiếm trên không gian trạng thái. Số trạng thái bùng nổ theo độ dài chuỗi, hoàn toàn không khả thi.
+- **Tìm bất biến:** điều gì *không bao giờ thay đổi* dù đi thế nào? Vì quân không được nhảy qua nhau, **thứ tự các chữ cái** (bỏ hết dấu `_`) luôn giữ nguyên. Vậy `start` và `target` sau khi xoá ô trống phải giống hệt nhau, nếu không thì chắc chắn sai.
+- Khi thứ tự giữ nguyên, quân thứ k của `start` **bắt buộc** phải trở thành quân thứ k của `target`. Bài toán tách thành các điều kiện độc lập cho từng cặp quân:
+  - quân `L` ở vị trí `i` đi tới `j` thì cần `j ≤ i` (chỉ đi trái);
+  - quân `R` cần `j ≥ i` (chỉ đi phải).
+- **Vì sao như vậy là đủ?** Nếu mọi quân đi đúng hướng và thứ tự được giữ, ta luôn sắp được lịch đi: ví dụ dời các quân `L` theo thứ tự từ trái sang phải, các quân `R` từ phải sang trái; không quân nào phải vượt quân nào.
+- Việc ghép quân thứ k với quân thứ k chính là **hai con trỏ** chạy song song, mỗi con trỏ nhảy qua các ô trống.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ trên hai chuỗi, như [88. Merge Sorted Array](#p0088) hay so khớp chuỗi con.
+- Tư duy tìm **bất biến** (invariant) của một quá trình biến đổi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `start = "_L__R__R_"`, `target = "L______RR"`. Ghép các quân theo thứ tự:
+
+```mermaid
+flowchart LR
+    A["Quân 1: L<br/>start ở 1, target ở 0"] -- "0 ≤ 1: L đi trái, hợp lệ" --> B["Quân 2: R<br/>start ở 4, target ở 7"]
+    B -- "7 ≥ 4: R đi phải, hợp lệ" --> C["Quân 3: R<br/>start ở 7, target ở 8"]
+    C -- "8 ≥ 7: hợp lệ" --> D(["Hết quân ở cả hai chuỗi: true"])
+```
+
+Logic tại mỗi bước của hai con trỏ:
+
+```mermaid
+flowchart TD
+    S["Bỏ qua '_' ở cả hai con trỏ i, j"] --> E{"Một con trỏ đã hết chuỗi?"}
+    E -- "Có" --> F(["Trả về: cả hai cùng hết?"])
+    E -- "Không" --> G{"start[i] == target[j]?"}
+    G -- "Không" --> NO(["false"])
+    G -- "Có" --> H{"L mà i < j<br/>hoặc R mà i > j?"}
+    H -- "Có" --> NO
+    H -- "Không" --> I["i++, j++"] --> S
+```
+
+### Các bước giải
+
+1. Đặt `i = 0` trong `start`, `j = 0` trong `target`.
+2. Dời `i` và `j` qua các ô `_`.
+3. Nếu một trong hai đã tới cuối, trả về "cả hai cùng tới cuối".
+4. Nếu hai chữ cái khác nhau, trả về `false`.
+5. Nếu là `L` mà `i < j`, hoặc `R` mà `i > j`, trả về `false`.
+6. Tăng cả `i` và `j`, lặp lại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi con trỏ đi qua chuỗi đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài "biến đổi A thành B bằng các nước đi", hãy tìm **bất biến** trước tiên (ở đây là thứ tự các quân), rồi tìm **điều kiện cục bộ** cho từng phần tử.
+- Khi các phần tử không vượt nhau được, phần tử thứ k bên này phải khớp với phần tử thứ k bên kia: đó là tín hiệu dùng hai con trỏ.
+- Cẩn thận điều kiện kết thúc: một chuỗi hết quân mà chuỗi kia còn quân là sai.
+
+### Bài nâng cao gợi ý
+
+- [777. Swap Adjacent in LR String](#p0777): gần như cùng bài, với cách mô tả nước đi khác; luyện lại đúng lập luận này.
+- [844. Backspace String Compare](#p0844): hai con trỏ trên hai chuỗi, mỗi con trỏ tự bỏ qua những ký tự không tính.
+- [392. Is Subsequence](#p0392): một dạng hai con trỏ khác, ghép lần lượt từng ký tự của chuỗi ngắn vào chuỗi dài.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)

@@ -89,6 +89,9 @@ flowchart TD
 | 2080 | [Range Frequency Queries](#p2080) | Trung bình | Index lists per value plus binary search |
 | 2241 | [Design an ATM Machine](#p2241) | Trung bình | Greedy from the largest note, commit only on success |
 | 2296 | [Design a Text Editor](#p2296) | Khó | Two stacks split at the cursor |
+| 2336 | [Smallest Number in Infinite Set](#p2336) | Trung bình | Counter for the untouched tail plus a min-heap of added-back numbers |
+| 2349 | [Design a Number Container System](#p2349) | Trung bình | Per-number min-heaps of indexes with lazy deletion |
+| 2353 | [Design a Food Rating System](#p2353) | Trung bình | Per-cuisine max-heaps with lazy deletion |
 
 ---
 
@@ -1901,8 +1904,8 @@ flowchart TD
 - [1912. Design Movie Rental System](#p1912) (Design, Heap (Priority Queue), Ordered Set)
 - [2034. Stock Price Fluctuation](#p2034) (Design, Heap (Priority Queue), Ordered Set)
 - [2102. Sequentially Ordinal Rank Tracker](17-sap-xep-heap-chia-de-tri.md#p2102) (Design, Heap (Priority Queue), Ordered Set)
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Heap (Priority Queue), Ordered Set)
-- [295. Find Median from Data Stream](#p0295) (Design, Heap (Priority Queue))
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Heap (Priority Queue), Ordered Set)
+- [2349. Design a Number Container System](#p2349) (Design, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -1988,7 +1991,7 @@ stateDiagram-v2
 - [1348. Tweet Counts Per Frequency](#p1348) (Design, Hash Table, Ordered Set)
 - [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Ordered Set)
 - [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Ordered Set)
-- [146. LRU Cache](#p0146) (Design, Hash Table)
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Ordered Set)
 
 ---
 
@@ -2312,7 +2315,7 @@ Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các 
 
 ### Bài nâng cao gợi ý
 
-- [2336. Smallest Number in Infinite Set](https://leetcode.com/problems/smallest-number-in-infinite-set/): cùng ý "tập các chỗ trống, luôn lấy cái nhỏ nhất" bằng min-heap.
+- [2336. Smallest Number in Infinite Set](#p2336): cùng ý "tập các chỗ trống, luôn lấy cái nhỏ nhất" bằng min-heap.
 - [895. Maximum Frequency Stack](#p0895): một thiết kế ngăn xếp khác, gom nhiều chồng theo tần suất.
 - [1381. Design a Stack With Increment Operation](07-ngan-xep.md#p1381): luyện thiết kế ngăn xếp có thao tác đặc biệt với chi phí khấu hao thấp.
 - [155. Min Stack](#p0155): bài thiết kế ngăn xếp nền tảng, giữ thêm thông tin phụ cho mỗi tầng.
@@ -2323,8 +2326,8 @@ Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các 
 - [895. Maximum Frequency Stack](#p0895) (Design, Hash Table, Stack)
 - [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue))
 - [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue))
-- [146. LRU Cache](#p0146) (Design, Hash Table)
-- [155. Min Stack](#p0155) (Design, Stack)
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue))
+- [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -3348,11 +3351,11 @@ Giá trị "1/2" thực chất là nghịch đảo của 2 theo modulo; nó số
 ### Bài liên quan (cùng tag)
 
 - [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Fermat's Little Theorem, Math, Number Theory)
+- [2338. Count the Number of Ideal Arrays](05-toan-va-bit.md#p2338) (Fermat's Little Theorem, Math, Number Theory)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
 - [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
 - [380. Insert Delete GetRandom O(1)](#p0380) (Design, Math)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Design, Math)
 
 ---
 
@@ -3779,7 +3782,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [2336. Smallest Number in Infinite Set](https://leetcode.com/problems/smallest-number-in-infinite-set/): gần như cùng bài nhưng tập vô hạn và được thêm lại số bất kỳ, phải chống trùng.
+- [2336. Smallest Number in Infinite Set](#p2336): gần như cùng bài nhưng tập vô hạn và được thêm lại số bất kỳ, phải chống trùng.
 - [1942. The Number of the Smallest Unoccupied Chair](17-sap-xep-heap-chia-de-tri.md#p1942): cấp ghế nhỏ nhất theo dòng thời gian, kết hợp đống ghế trống với đống người sắp rời đi.
 - [1882. Process Tasks Using Servers](17-sap-xep-heap-chia-de-tri.md#p1882): cấp máy chủ theo ưu tiên, máy bận quay lại đống rảnh theo thời gian.
 - [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): cấp phòng họp nhỏ nhất còn trống, phải xử lý cả việc trì hoãn cuộc họp.
@@ -3976,18 +3979,18 @@ stateDiagram-v2
 ### Bài nâng cao gợi ý
 
 - [1845. Seat Reservation Manager](#p1845): heap nhỏ nhất cho thao tác đặt và hủy, bài khởi động cho kỹ thuật này.
-- [2353. Design a Food Rating System](https://leetcode.com/problems/design-a-food-rating-system/): cùng mẫu "top 1 theo nhóm" với cập nhật, giải bằng tập có thứ tự hoặc heap xóa lười.
+- [2353. Design a Food Rating System](#p2353): cùng mẫu "top 1 theo nhóm" với cập nhật, giải bằng tập có thứ tự hoặc heap xóa lười.
 - [355. Design Twitter](#p0355): thiết kế hệ thống với truy vấn "k mục mới nhất" dùng heap.
 - [295. Find Median from Data Stream](#p0295): phối hợp hai heap để trả lời truy vấn trên tập động.
 
 ### Bài liên quan (cùng tag)
 
+- [2353. Design a Food Rating System](#p2353) (Array, Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Ordered Set)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
-- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
-- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
-- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
 
 ---
 
@@ -4072,10 +4075,10 @@ flowchart TD
 
 - [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1261. Find Elements in a Contaminated Binary Tree](13-cay-nhi-phan.md#p1261) (Breadth-First Search, Depth-First Search, Design, Hash Table, Tree)
+- [2368. Reachable Nodes With Restrictions](14-do-thi-bfs-dfs.md#p2368) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [297. Serialize and Deserialize Binary Tree](#p0297) (Breadth-First Search, Depth-First Search, Design, Tree)
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Breadth-First Search, Depth-First Search, Design, Tree)
 - [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table)
 
 ---
 
@@ -4245,8 +4248,8 @@ Ví dụ: `update(1, 10)`, `update(2, 5)`, rồi sửa `update(1, 3)`. Heap max 
 - [1825. Finding MK Average](#p1825) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
 - [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2102. Sequentially Ordinal Rank Tracker](17-sap-xep-heap-chia-de-tri.md#p2102) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
-- [295. Find Median from Data Stream](#p0295) (Data Stream, Design, Heap (Priority Queue))
-- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -4669,3 +4672,252 @@ flowchart LR
 - [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Linked List)
 - [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
 - [1670. Design Front Middle Back Queue](#p1670) (Design, Doubly-Linked List, Linked List)
+
+---
+
+## <a id="p2336"></a>2336. Smallest Number in Infinite Set
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-number-in-infinite-set/) · [Lời giải 4 ngôn ngữ](../../medium/2336-smallest-number-in-infinite-set/)
+
+### Bài toán hỏi gì
+
+Thiết kế một tập hợp ban đầu chứa **mọi số nguyên dương**. Thao tác `popSmallest` lấy ra và xóa số nhỏ nhất đang có; thao tác `addBack(num)` trả `num` lại vào tập nếu nó chưa có trong đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tập vô hạn không lưu được. Có thể lưu một mảng đánh dấu "đã bị lấy" cho các số đến giới hạn nào đó rồi quét từ 1 mỗi lần `popSmallest`, nhưng việc quét là O(n) và phụ thuộc vào giới hạn của đề.
+- **Đặt câu hỏi đúng:** tập hợp này *trông như thế nào* sau một loạt thao tác? Các số bị lấy ra luôn là số nhỏ nhất, nên phần "chưa từng bị đụng tới" luôn là một **đoạn đuôi liên tục** `next, next+1, next+2, ...`. Đoạn đuôi vô hạn này chỉ cần **một biến đếm** `next`.
+- Ngoài đoạn đuôi, tập chỉ còn vài số lẻ tẻ: những số đã bị lấy ra rồi được `addBack`. Mọi số như vậy đều **nhỏ hơn `next`** (vì nó từng bị lấy ra). Vậy nếu có số lẻ tẻ nào, số nhỏ nhất của tập chắc chắn nằm trong nhóm này.
+- Nhóm lẻ tẻ cần "lấy nhỏ nhất" và "thêm vào": đúng việc của **min-heap**. Thêm một **tập băm** để biết số đã ở trong heap chưa, tránh thêm trùng.
+- `addBack(num)` với `num >= next` là vô nghĩa: số đó vẫn còn trong đoạn đuôi.
+
+### Kiến thức cần có trước
+
+- Min-heap (hàng đợi ưu tiên): thêm và lấy nhỏ nhất trong O(log n). `heapq` trong Python, `PriorityQueue` trong C#; JS/TS phải tự viết một heap nhỏ.
+- Tập băm để kiểm tra phần tử có mặt trong O(1).
+- Bài nền về thiết kế cấu trúc dữ liệu như [155. Min Stack](#p0155).
+
+### Ý tưởng và sơ đồ
+
+Hình dung tập hợp là hai phần: heap các số trả lại (tất cả nhỏ hơn `next`) và đoạn đuôi vô hạn bắt đầu từ `next`.
+
+```mermaid
+flowchart LR
+    subgraph T["Tập hợp hiện tại"]
+        HP["Heap số trả lại<br/>(đều nhỏ hơn next)"]
+        TL["Đoạn đuôi<br/>next, next+1, ..."]
+    end
+    P{"popSmallest:<br/>heap rỗng?"} -- "Không" --> A(["Lấy min của heap"])
+    P -- "Có" --> B(["Trả next, rồi next tăng 1"])
+    AB{"addBack(num):<br/>num < next và<br/>chưa có trong heap?"} -- "Có" --> C["Đẩy num vào heap"]
+    AB -- "Không" --> D["Không làm gì"]
+```
+
+Lần theo một chuỗi thao tác:
+
+```mermaid
+flowchart TD
+    S["next = 1, heap = {}"] --> O1["addBack(2): 2 ≥ next, bỏ qua"]
+    O1 --> O2["pop → 1, pop → 2, pop → 3<br/>next = 4"]
+    O2 --> O3["addBack(1): 1 < 4, heap = {1}"]
+    O3 --> O4["pop → 1 (lấy từ heap)<br/>heap = {}"]
+    O4 --> O5["pop → 4, pop → 5<br/>next = 6"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `next = 1`, heap rỗng, tập băm `inHeap` rỗng.
+2. `popSmallest()`: nếu heap không rỗng, lấy min `x`, xóa `x` khỏi `inHeap`, trả `x`. Ngược lại trả `next` rồi tăng `next`.
+3. `addBack(num)`: nếu `num < next` và `num` chưa có trong `inHeap`, đẩy `num` vào heap và ghi vào `inHeap`; còn lại không làm gì.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log m) mỗi thao tác, với m là số phần tử đang nằm trong heap.
+- **Bộ nhớ:** O(m), chỉ lưu các số đã được trả lại.
+
+### Sau bài này bạn nên biết
+
+- **Mô tả trạng thái bằng hình dạng của nó:** "một đoạn đuôi liên tục + vài ngoại lệ" là mẫu nén rất mạnh, dùng được cho tập vô hạn hoặc rất lớn.
+- **Heap + tập băm:** heap không hỗ trợ "đã có chưa?", nên ghép thêm một tập băm để chặn phần tử trùng.
+- Bẫy hay gặp: quên kiểm tra `num < next` trong `addBack`, khiến một số có mặt hai lần (một lần trong heap, một lần trong đoạn đuôi) và bị trả về hai lần.
+- Trong C#, `HashSet.Add` trả về `false` khi phần tử đã có, tiện để gộp kiểm tra và thêm trong một bước.
+
+### Bài nâng cao gợi ý
+
+- [1845. Seat Reservation Manager](#p1845): gần như cùng bài, ghế được đặt và trả lại, luôn cấp ghế có số nhỏ nhất.
+- [2349. Design a Number Container System](#p2349): heap theo từng nhóm, thêm kỹ thuật xóa lười khi dữ liệu bị ghi đè.
+- [295. Find Median from Data Stream](#p0295): dùng hai heap phối hợp để duy trì một thống kê động.
+
+### Bài liên quan (cùng tag)
+
+- [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2353. Design a Food Rating System](#p2353) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
+- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
+
+---
+
+## <a id="p2349"></a>2349. Design a Number Container System
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-number-container-system/) · [Lời giải 4 ngôn ngữ](../../medium/2349-design-a-number-container-system/)
+
+### Bài toán hỏi gì
+
+Thiết kế một hệ thống "ô chứa" đánh số bằng chỉ số. `change(index, number)` ghi `number` vào ô `index` (đè lên giá trị cũ nếu có), còn `find(number)` trả về **chỉ số nhỏ nhất** của ô đang chứa `number`, hoặc `-1` nếu không ô nào chứa nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu `index → number` rồi mỗi lần `find` thì quét mọi ô. Mỗi truy vấn O(n), quá chậm khi có tới 10⁵ thao tác.
+- **Câu hỏi "nhỏ nhất trong một nhóm" lặp đi lặp lại** gợi ý: với mỗi `number`, giữ sẵn một cấu trúc trả được chỉ số nhỏ nhất nhanh, tức một **min-heap các chỉ số**.
+- **Khó khăn thật sự là ghi đè.** Khi ô `i` đổi từ số `a` sang số `b`, chỉ số `i` phải rời khỏi heap của `a`. Heap không hỗ trợ xóa một phần tử bất kỳ một cách rẻ.
+- **Ý tưởng then chốt: xóa lười (lazy deletion).** Không xóa ngay; cứ để chỉ số `i` nằm "mốc" trong heap của `a`. Ta luôn có bản đồ `index → number` là sự thật. Khi `find(a)` nhìn thấy đỉnh heap là `i` nhưng bản đồ nói ô `i` giờ chứa `b`, ta biết đỉnh đó đã cũ và **bỏ nó đi lúc ấy**. Mỗi phần tử chỉ được đẩy vào một lần và bị lấy ra nhiều nhất một lần, nên tổng chi phí dọn dẹp được khấu hao.
+- Một chi tiết tinh tế: nếu ô `i` đổi `a → b → a`, heap của `a` có hai bản `i`. Cả hai đều "đúng" (bản đồ nói ô `i` chứa `a`), nên trả về bản nào cũng được, không sai.
+- (Một hướng khác là tập có thứ tự, như `SortedSet` trong C#, cho phép xóa thật; nhưng JS/TS không có sẵn, nên heap + xóa lười gọn và đồng nhất hơn cho cả bốn ngôn ngữ.)
+
+### Kiến thức cần có trước
+
+- Bảng băm và min-heap.
+- Bài làm quen với heap trong thiết kế: [2336. Smallest Number in Infinite Set](#p2336).
+- Khái niệm chi phí khấu hao (amortized): một thao tác có thể tốn nhiều, nhưng tổng trên mọi thao tác vẫn nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Hai cấu trúc: `at` (sự thật) và `heaps[number]` (có thể chứa phần tử cũ).
+
+```mermaid
+flowchart TD
+    F["find(number)"] --> H{"Có heap cho number?"}
+    H -- "Không" --> N1(["Trả -1"])
+    H -- "Có" --> T{"Heap rỗng?"}
+    T -- "Có" --> N2(["Trả -1"])
+    T -- "Không" --> V{"at[đỉnh] == number?"}
+    V -- "Không: phần tử cũ" --> POP["Bỏ đỉnh"] --> T
+    V -- "Có" --> R(["Trả đỉnh"])
+```
+
+Lần theo ví dụ: ghi số 10 vào các ô 2, 1, 3, 5, rồi đổi ô 1 thành 20.
+
+```mermaid
+flowchart LR
+    A["change 2,1,3,5 → 10<br/>heap[10] = {1,2,3,5}"] --> B["find(10)<br/>đỉnh 1, at[1]=10 → trả 1"]
+    B --> C["change(1, 20)<br/>at[1]=20, heap[20]={1}<br/>heap[10] vẫn còn 1 (cũ)"]
+    C --> D["find(10)<br/>đỉnh 1, at[1]=20 → bỏ<br/>đỉnh 2, at[2]=10 → trả 2"]
+```
+
+### Các bước giải
+
+1. Giữ `at`: bảng băm `index → number`, và `heaps`: bảng băm `number → min-heap chỉ số`.
+2. `change(index, number)`: gán `at[index] = number`, đẩy `index` vào heap của `number` (tạo heap nếu chưa có). Không đụng tới heap cũ.
+3. `find(number)`: nếu không có heap thì trả `-1`. Trong khi heap còn phần tử và `at[đỉnh] != number`, bỏ đỉnh. Trả đỉnh nếu heap còn phần tử, ngược lại `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log c) khấu hao cho mỗi thao tác, với c là số lần gọi `change` (mỗi phần tử vào heap một lần, ra tối đa một lần).
+- **Bộ nhớ:** O(c), vì heap giữ cả các phần tử cũ chưa dọn.
+
+### Sau bài này bạn nên biết
+
+- **Xóa lười** là mẫu chuẩn khi cần "heap có cập nhật": giữ một nguồn sự thật riêng, kiểm tra đỉnh khi đọc, bỏ đỉnh nếu đã cũ.
+- Phép kiểm tra "cũ hay mới" phải so với **sự thật hiện tại**, không phải với thời điểm đẩy vào. Nhờ vậy cả trường hợp đổi qua lại `a → b → a` vẫn đúng.
+- Chỉ số và số có thể lớn tới 10⁹: dùng bảng băm, không dùng mảng đánh chỉ số trực tiếp.
+- Khi ngôn ngữ có tập có thứ tự (`SortedSet`, `TreeSet`), có thể xóa thật thay cho xóa lười; hãy biết cả hai cách.
+
+### Bài nâng cao gợi ý
+
+- [2353. Design a Food Rating System](#p2353): cùng kỹ thuật xóa lười, nhưng khóa so sánh là cặp (điểm, tên).
+- [2034. Stock Price Fluctuation](#p2034): giá tại một thời điểm có thể được sửa; dùng heap max/min với xóa lười.
+- [295. Find Median from Data Stream](#p0295): phối hợp hai heap; biến thể có xóa phần tử cần đúng kỹ thuật này.
+
+### Bài liên quan (cùng tag)
+
+- [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2353. Design a Food Rating System](#p2353) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
+- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
+
+---
+
+## <a id="p2353"></a>2353. Design a Food Rating System
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-food-rating-system/) · [Lời giải 4 ngôn ngữ](../../medium/2353-design-a-food-rating-system/)
+
+### Bài toán hỏi gì
+
+Mỗi món ăn thuộc một ẩm thực và có một điểm đánh giá. Cần hỗ trợ hai thao tác: đổi điểm của một món, và hỏi món **tốt nhất** của một ẩm thực, tức món có điểm cao nhất; nếu hòa điểm thì chọn món có tên nhỏ hơn theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn `highestRated`, quét mọi món của ẩm thực đó. O(n) mỗi truy vấn, quá chậm khi có nhiều truy vấn.
+- **Mỗi truy vấn chỉ nhìn một ẩm thực**, nên tách dữ liệu theo ẩm thực và giữ cho mỗi ẩm thực một cấu trúc trả "phần tử tốt nhất" nhanh: một **max-heap** theo khóa (điểm giảm dần, tên tăng dần).
+- **Vấn đề là đổi điểm.** Món `sushi` đổi từ 8 lên 16; phần tử `(8, sushi)` trong heap trở nên sai. Sửa một phần tử giữa heap rất rắc rối.
+- **Xóa lười:** khi đổi điểm, cứ đẩy thêm `(16, sushi)` vào heap và để `(8, sushi)` nằm đó. Một bảng băm `food → điểm hiện tại` là nguồn sự thật. Khi trả lời truy vấn, nếu đỉnh heap có điểm khác điểm hiện tại của món đó thì nó đã cũ: bỏ đi và xem đỉnh tiếp theo.
+- Vì sao đỉnh "đúng" luôn là đáp án? Mọi món đều có **đúng một** phần tử mang điểm hiện tại của nó trong heap (cộng có thể vài phần tử cũ). Sau khi dọn hết phần tử cũ ở đỉnh, đỉnh là phần tử đúng tốt nhất, tức món tốt nhất.
+- Chi tiết dễ sai: so sánh tên. Python và JS so chuỗi theo mã ký tự; trong C# phải dùng `string.CompareOrdinal`, vì `CompareTo` mặc định theo văn hóa (culture) có thể xếp khác.
+
+### Kiến thức cần có trước
+
+- Heap với khóa phức hợp (so điểm trước, rồi so tên).
+- Kỹ thuật xóa lười từ [2349. Design a Number Container System](#p2349).
+- Bảng băm để tra cứu điểm và ẩm thực của từng món.
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc dữ liệu: hai bảng băm theo món, và một heap cho mỗi ẩm thực.
+
+```mermaid
+flowchart LR
+    FD["Món ăn"] --> RT["rating[món]<br/>điểm hiện tại"]
+    FD --> CS["cuisine[món]<br/>ẩm thực"]
+    CS --> HP["heaps[ẩm thực]<br/>max-heap (điểm, tên)<br/>có thể chứa phần tử cũ"]
+    Q["highestRated(c)"] --> HP
+    HP -- "kiểm tra đỉnh" --> RT
+```
+
+Lần theo ẩm thực Nhật: miso 12, sushi 8, ramen 14.
+
+```mermaid
+flowchart TD
+    S["heap = (14 ramen), (12 miso), (8 sushi)"] --> A["highestRated → ramen"]
+    A --> B["changeRating(sushi, 16)<br/>đẩy (16 sushi); (8 sushi) thành cũ"]
+    B --> C["highestRated: đỉnh (16 sushi)<br/>rating[sushi] = 16 → trả sushi"]
+    C --> D["changeRating(ramen, 16)<br/>đẩy (16 ramen)"]
+    D --> E["highestRated: hòa 16<br/>'ramen' < 'sushi' → đỉnh (16 ramen) → trả ramen"]
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo: với mỗi món, lưu `rating[món]`, `cuisine[món]` và đẩy `(điểm, món)` vào heap của ẩm thực tương ứng.
+2. `changeRating(món, r)`: cập nhật `rating[món] = r`, đẩy `(r, món)` vào heap của `cuisine[món]`.
+3. `highestRated(c)`: trong khi điểm ở đỉnh heap của `c` khác `rating` của món ở đỉnh, bỏ đỉnh; trả tên món ở đỉnh.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) để khởi tạo; mỗi thao tác sau đó O(log(n + u)) khấu hao, với u là số lần đổi điểm.
+- **Bộ nhớ:** O(n + u) cho các bảng băm và heap (kể cả phần tử cũ).
+
+### Sau bài này bạn nên biết
+
+- **Heap + xóa lười** là lời giải chuẩn cho "lấy phần tử tốt nhất trong khi phần tử bị cập nhật".
+- Khi khóa là cặp, hãy viết rõ hàm so sánh: điểm cao hơn thắng, hòa thì tên nhỏ hơn thắng. Trong Python dùng `(-điểm, tên)` để biến min-heap thành thứ tự mong muốn.
+- **So sánh chuỗi theo thứ tự byte/mã ký tự** (`CompareOrdinal` trong C#) khi đề nói "thứ tự từ điển", để tránh khác biệt do văn hóa.
+- Đổi điểm về đúng giá trị cũ vẫn đúng: phần tử mới và phần tử cũ giống hệt nhau, cả hai đều "hợp lệ".
+
+### Bài nâng cao gợi ý
+
+- [355. Design Twitter](#p0355): gộp nhiều nguồn theo thời gian bằng heap, một bài thiết kế kinh điển.
+- [2034. Stock Price Fluctuation](#p2034): giá được sửa lại theo thời điểm; xóa lười trên cả heap max và heap min.
+- [2349. Design a Number Container System](#p2349): cùng mẫu xóa lười với khóa đơn giản hơn.
+- [1845. Seat Reservation Manager](#p1845): bài heap thiết kế nhẹ hơn để luyện tay.
+
+### Bài liên quan (cùng tag)
+
+- [1912. Design Movie Rental System](#p1912) (Array, Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), String)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table, String)
+- [1348. Tweet Counts Per Frequency](#p1348) (Design, Hash Table, Ordered Set, String)
+- [1418. Display Table of Food Orders in a Restaurant](01-mang-va-bang-bam.md#p1418) (Array, Hash Table, Ordered Set, String)
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)

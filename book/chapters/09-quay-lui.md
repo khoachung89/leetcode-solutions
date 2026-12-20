@@ -90,6 +90,8 @@ flowchart TD
 | 2056 | [Number of Valid Move Combinations On Chessboard](#p2056) | Khó | Backtracking over each piece's moves with a per-second collision check |
 | 2065 | [Maximum Path Quality of a Graph](#p2065) | Khó | Backtracking DFS bounded by the time budget, with visit counts |
 | 2212 | [Maximum Points in an Archery Competition](#p2212) | Trung bình | Bitmask enumeration of the sections to win |
+| 2305 | [Fair Distribution of Cookies](#p2305) | Trung bình | Backtracking with branch-and-bound pruning |
+| 2397 | [Maximum Rows Covered by Columns](#p2397) | Trung bình | Enumerate column subsets as bitmasks |
 
 ---
 
@@ -1756,7 +1758,7 @@ Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lư�
 - [698. Partition to K Equal Sum Subsets](#p0698): tổng quát từ 4 cạnh lên k nhóm, cùng kỹ thuật cắt tỉa hoặc bitmask DP.
 - [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): hai nhóm cùng tổng, giải bằng DP balo vì giá trị nhỏ.
 - [1723. Find Minimum Time to Finish All Jobs](#p1723): chia việc cho k người để tối thiểu hóa tải lớn nhất, quay lui với cắt tỉa tương tự.
-- [2305. Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/): phiên bản nhỏ hơn của bài trên, tốt để luyện tập.
+- [2305. Fair Distribution of Cookies](#p2305): phiên bản nhỏ hơn của bài trên, tốt để luyện tập.
 
 ### Bài liên quan (cùng tag)
 
@@ -2432,12 +2434,12 @@ Cả hai nhánh đều tới đích quá sớm nên đáp án là 0. Ở lưới
 
 ### Bài liên quan (cùng tag)
 
+- [2397. Maximum Rows Covered by Columns](#p2397) (Array, Backtracking, Bit Manipulation, Matrix)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking, Matrix)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [79. Word Search](#p0079) (Array, Backtracking, Matrix)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, Matrix)
-- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -2795,7 +2797,7 @@ Bước hoàn tác là bắt buộc: một ô bị khóa trên đường này ph
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, Matrix)
 - [773. Sliding Puzzle](14-do-thi-bfs-dfs.md#p0773) (Array, Backtracking, Matrix)
 - [980. Unique Paths III](#p0980) (Array, Backtracking, Matrix)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [2397. Maximum Rows Covered by Columns](#p2397) (Array, Backtracking, Matrix)
 
 ---
 
@@ -3329,8 +3331,8 @@ Một yêu cầu từ tòa về chính nó không làm thay đổi `balance` nà
 - [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2212. Maximum Points in an Archery Competition](#p2212) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2397. Maximum Rows Covered by Columns](#p2397) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
-- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -3500,7 +3502,7 @@ Ví dụ `jobs = [1, 2, 4, 7, 8]`, `k = 2`: tổng 22, nên giới hạn ít nh�
 - [698. Partition to K Equal Sum Subsets](#p0698): chia thành `k` nhóm tổng bằng nhau, cùng các nhát cắt tỉa.
 - [473. Matchsticks to Square](#p0473): trường hợp `k = 4` của bài chia nhóm.
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): tìm nhị phân trên đáp án, nhưng các phần phải liên tiếp nên kiểm tra tham lam.
-- [2305. Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/): gần như cùng bài với dữ liệu nhỏ hơn.
+- [2305. Fair Distribution of Cookies](#p2305): gần như cùng bài với dữ liệu nhỏ hơn.
 
 ### Bài liên quan (cùng tag)
 
@@ -3767,7 +3769,7 @@ flowchart LR
 - [698. Partition to K Equal Sum Subsets](#p0698): cùng mẹo trạng thái "phần đã đầy của nhóm hiện tại".
 - [473. Matchsticks to Square](#p0473): chia que diêm thành 4 cạnh bằng nhau, cùng kỹ thuật.
 - [1723. Find Minimum Time to Finish All Jobs](#p1723): chia việc cho k người để thời gian lớn nhất nhỏ nhất, DP tập con hoặc quay lui có cắt tỉa.
-- [2305. Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/): phiên bản nhỏ hơn của bài trên, luyện quay lui.
+- [2305. Fair Distribution of Cookies](#p2305): phiên bản nhỏ hơn của bài trên, luyện quay lui.
 
 ### Bài liên quan (cùng tag)
 
@@ -4128,5 +4130,181 @@ Ví dụ: `numArrows = 3`, Alice có 1 mũi tên ở vòng 2 và 2 mũi tên ở
 - [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2397. Maximum Rows Covered by Columns](#p2397) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
-- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+
+---
+
+## <a id="p2305"></a>2305. Fair Distribution of Cookies
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/fair-distribution-of-cookies/) · [Lời giải 4 ngôn ngữ](../../medium/2305-fair-distribution-of-cookies/)
+
+### Bài toán hỏi gì
+
+Có tối đa 8 túi bánh, mỗi túi phải giao nguyên cho đúng một trong `k` đứa trẻ. Độ "bất công" của một cách chia là tổng bánh lớn nhất mà một đứa trẻ nhận được. Tìm độ bất công nhỏ nhất có thể.
+
+### Cách nghĩ
+
+- **Nhìn ràng buộc trước:** chỉ có tối đa 8 túi. Mỗi túi có `k` lựa chọn, tổng cộng `kⁿ ≤ 8⁸ ≈ 16,7 triệu` cách chia. Con số nhỏ như vậy là lời mời gọi **quay lui (backtracking)**: thử từng cách giao túi, rồi cắt tỉa thật mạnh.
+- **Không có tham lam đơn giản nào đúng.** Giao túi cho đứa đang ít nhất nghe hợp lý nhưng có thể sai: với `[3, 3, 2, 2, 2]` và `k = 2`, cách tham lam cho `7`, trong khi chia `3+3 | 2+2+2` chỉ là `6`. Bài toán thuộc họ NP-khó (phân hoạch), nên chỉ giải được vì `n` nhỏ.
+- **Cắt tỉa 1, chặn trên (branch and bound):** giữ kết quả tốt nhất `best`. Nếu giao túi hiện tại cho một đứa khiến tổng của nó **đạt hoặc vượt** `best`, nhánh đó không thể cho kết quả tốt hơn, bỏ luôn.
+- **Cắt tỉa 2, đối xứng:** những đứa trẻ **chưa nhận gì** là hoàn toàn giống nhau. Giao túi cho đứa trống thứ nhất hay thứ ba đều sinh ra các cách chia giống hệt nhau về bản chất. Vậy chỉ thử với **một** đứa trống đầu tiên.
+- **Sắp xếp giảm dần:** đặt túi lớn trước khiến tổng tăng nhanh, `best` tốt sớm, và cắt tỉa 1 phát huy tác dụng ngay từ những tầng nông.
+- **Cách khác:** quy hoạch động trên bitmask, `dp[i][mask]` = độ bất công nhỏ nhất khi chia tập túi `mask` cho `i` đứa đầu, duyệt tập con trong O(k·3ⁿ). Đúng và đáng học, nhưng quay lui có cắt tỉa ở đây vừa gọn vừa nhanh hơn.
+
+### Kiến thức cần có trước
+
+- Quay lui: thử, đệ quy, hoàn tác, như [46. Permutations](#p0046) hay [39. Combination Sum](#p0039).
+- Ý tưởng chặn trên khi tối ưu (branch and bound).
+- Nhận diện các lựa chọn đối xứng để loại bớt nhánh trùng.
+
+### Ý tưởng và sơ đồ
+
+Cây tìm kiếm (rút gọn) cho các túi `[20, 15, 10, 8, 8]` (đã sắp xếp giảm dần), `k = 2`. Nhờ cắt tỉa đối xứng, túi đầu tiên chỉ có **một** nhánh; đáp án là `31`:
+
+```mermaid
+flowchart TD
+    R["Túi 20: chỉ thử đứa 1<br/>(đứa 2 cũng trống, đối xứng)"] --> A["[20, 0]"]
+    A -- "15 → đứa 1" --> B1["[35, 0]"]
+    A -- "15 → đứa 2" --> B2["[20, 15]"]
+    B1 --> X["Mọi cách chia trong nhánh này<br/>có max ≥ 35: khi best đã là 31,<br/>giao thêm túi vào đứa 1 bị cắt ngay"]
+    B2 -- "10 → đứa 1" --> C1["[30, 15]"]
+    C1 -- "8, 8 → đứa 2" --> L1(["[30, 31]: best = 31"])
+    B2 -- "10 → đứa 2" --> C2["[20, 25]"]
+    C2 --> L2["Hai túi 8 còn lại:<br/>tốt nhất [28, 33] hoặc [36, 25],<br/>không hơn 31"]
+```
+
+Quyết định tại mỗi bước đặt túi `i`:
+
+```mermaid
+flowchart TD
+    S["Xét đứa trẻ j"] --> Q1{"load[j] + túi[i] < best?"}
+    Q1 -- "Có" --> G["Giao túi, đệ quy i + 1, hoàn tác"]
+    Q1 -- "Không" --> Q2
+    G --> Q2{"load[j] == 0?"}
+    Q2 -- "Có" --> STOP(["Dừng vòng lặp:<br/>các đứa trống còn lại giống hệt"])
+    Q2 -- "Không" --> NX["Sang đứa j + 1"] --> S
+```
+
+### Các bước giải
+
+1. Sắp xếp túi giảm dần; `best` = tổng mọi túi; `load` = mảng `k` số 0.
+2. Hàm `place(i)`: nếu `i` bằng số túi, cập nhật `best = min(best, max(load))` và quay về.
+3. Ngược lại, với mỗi đứa trẻ `j`: nếu `load[j] + túi[i] < best` thì cộng túi, gọi `place(i + 1)`, rồi trừ lại. Sau đó, nếu `load[j] == 0` thì dừng vòng lặp.
+4. Gọi `place(0)` và trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(kⁿ) trong trường hợp xấu nhất với `n ≤ 8`; thực tế nhỏ hơn rất nhiều nhờ hai kiểu cắt tỉa.
+- **Bộ nhớ:** O(n + k) cho ngăn xếp đệ quy và mảng `load`.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc nhỏ (n ≤ 8, 12, 15...) là gợi ý mạnh về **quay lui** hoặc **bitmask DP**.
+- Hai mẹo cắt tỉa đáng nhớ cho bài phân hoạch: **chặn bằng kết quả tốt nhất** và **phá đối xứng giữa các thùng rỗng**.
+- Sắp xếp giảm dần trước khi quay lui thường giúp cắt tỉa sớm hơn.
+- Đừng vội tin tham lam ở bài phân hoạch: hãy tìm phản ví dụ nhỏ trước.
+
+### Bài nâng cao gợi ý
+
+- [698. Partition to K Equal Sum Subsets](#p0698): chia thành k phần có tổng bằng nhau, cùng các mẹo cắt tỉa.
+- [473. Matchsticks to Square](#p0473): trường hợp riêng với 4 cạnh, quay lui hoặc bitmask.
+- [1723. Find Minimum Time to Finish All Jobs](#p1723): gần như cùng bài nhưng n lớn hơn, cần cắt tỉa mạnh hoặc tìm nhị phân kết quả.
+
+### Bài liên quan (cùng tag)
+
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p2397"></a>2397. Maximum Rows Covered by Columns
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Bit Manipulation, Matrix, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-rows-covered-by-columns/) · [Lời giải 4 ngôn ngữ](../../medium/2397-maximum-rows-covered-by-columns/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận nhỏ gồm 0 và 1. Ta chọn đúng `numSelect` cột. Một hàng được "phủ" nếu mọi ô bằng 1 của nó đều nằm trong các cột đã chọn (hàng toàn 0 luôn được phủ). Tìm số hàng được phủ lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Ràng buộc là chìa khóa:** ma trận tối đa 12 × 12. Số cách chọn tập cột là 2¹² = 4096, quá nhỏ. Khi kích thước nhỏ như vậy, hãy nghĩ ngay tới **duyệt toàn bộ** các tập con.
+- **Tham lam có được không?** Thử chọn các cột "chứa nhiều số 1 nhất" sẽ sai: một cột phổ biến có thể không giúp phủ trọn vẹn hàng nào. Phủ một hàng đòi hỏi **toàn bộ** cột của nó được chọn, kiểu điều kiện "tất cả hoặc không" này rất khó tham lam.
+- **Biểu diễn bằng bitmask:** mã hóa mỗi hàng thành một số nguyên `rowMask`, bit `j` bật nếu ô cột `j` bằng 1. Tập cột đã chọn cũng là một bitmask `mask`.
+- Khi đó "hàng được phủ" ⇔ hàng **không có bit 1 nào nằm ngoài** `mask` ⇔ `rowMask & ~mask == 0`. Một phép tính thay cho một vòng lặp qua các cột.
+- Chỉ xét các `mask` có đúng `numSelect` bit bật (đếm bằng popcount).
+
+### Kiến thức cần có trước
+
+- Phép toán bit: `&`, `|`, `~`, dịch bit `1 << j`, đếm số bit bật.
+- Liệt kê tập con bằng bitmask, như trong [78. Subsets](#p0078).
+- Tổ hợp chập `k`: có thể sinh bằng quay lui như [77. Combinations](#p0077).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ma trận 4 × 3, chọn 2 cột. Các hàng thành bitmask (bit 0 là cột 0):
+
+```mermaid
+flowchart LR
+    R0["Hàng 0: 000"] --> M["Chọn mask = 101<br/>(cột 0 và 2)"]
+    R1["Hàng 1: 101"] --> M
+    R2["Hàng 2: 110"] --> M
+    R3["Hàng 3: 100"] --> M
+    M --> C0["000 & ~101 = 0 → phủ"]
+    M --> C1["101 & ~101 = 0 → phủ"]
+    M --> C2["110 & ~101 = 010 → không"]
+    M --> C3["100 & ~101 = 0 → phủ"]
+    C3 --> S(["3 hàng được phủ"])
+```
+
+(Ở đây hàng được viết với bit cột 2 bên trái, cột 0 bên phải.)
+
+Vòng duyệt tổng quát:
+
+```mermaid
+flowchart TD
+    A["mask = 0 .. 2ⁿ − 1"] --> B{"popcount(mask) = numSelect?"}
+    B -- "Không" --> A
+    B -- "Có" --> C["Đếm hàng có rowMask & ~mask = 0"]
+    C --> D["best = max(best, đếm)"]
+    D --> A
+```
+
+### Các bước giải
+
+1. Chuyển mỗi hàng thành `rows[i]`, bitmask các cột chứa 1.
+2. Duyệt mọi `mask` từ 0 tới `2ⁿ − 1`; bỏ qua nếu số bit bật khác `numSelect`.
+3. Với mỗi `mask` hợp lệ, đếm số hàng thỏa `rows[i] & ~mask == 0`.
+4. Trả về số đếm lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2ⁿ · m), với `n, m ≤ 12` là khoảng 50 nghìn phép kiểm tra.
+- **Bộ nhớ:** O(m) cho các bitmask hàng.
+
+### Sau bài này bạn nên biết
+
+- **Đọc ràng buộc trước:** `n ≤ 20` thường là gợi ý duyệt bitmask 2ⁿ.
+- Kiểm tra "A là tập con của B" bằng bit: `A & ~B == 0` (hoặc `A | B == B`).
+- Có thể duyệt thẳng các mask đúng `k` bit (mẹo Gosper) để bỏ phần lọc, nhưng với 2¹² thì lọc bằng popcount đã đủ.
+- Trong JS/TS, `~mask` cho số âm nhưng phép `&` vẫn đúng vì chỉ các bit thấp quan trọng.
+
+### Bài nâng cao gợi ý
+
+- [78. Subsets](#p0078): liệt kê mọi tập con, nền tảng của duyệt bitmask.
+- [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239): biểu diễn tập ký tự bằng bitmask và duyệt tổ hợp.
+- [1601. Maximum Number of Achievable Transfer Requests](#p1601): duyệt mọi tập con yêu cầu với ràng buộc nhỏ.
+- [1125. Smallest Sufficient Team](10-quy-hoach-dong.md#p1125): bài khó, phủ tập kỹ năng bằng DP trên bitmask.
+
+### Bài liên quan (cùng tag)
+
+- [980. Unique Paths III](#p0980) (Array, Backtracking, Bit Manipulation, Matrix)
+- [1601. Maximum Number of Achievable Transfer Requests](#p1601) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2151. Maximum Good People Based on Statements](05-toan-va-bit.md#p2151) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2212. Maximum Points in an Archery Competition](#p2212) (Array, Backtracking, Bit Manipulation, Enumeration)

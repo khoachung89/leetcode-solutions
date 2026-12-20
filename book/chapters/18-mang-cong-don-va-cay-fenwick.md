@@ -97,6 +97,9 @@ flowchart TD
 | 2256 | [Minimum Average Difference](#p2256) | Trung bình | Running prefix sum against the total |
 | 2270 | [Number of Ways to Split Array](#p2270) | Trung bình | Running prefix sum against the total |
 | 2286 | [Booking Concert Tickets in Groups](#p2286) | Khó | Segment tree of max and sum of free seats per row, with a first-non-full-row pointer |
+| 2381 | [Shifting Letters II](#p2381) | Trung bình | Difference array of range shifts, then prefix sum |
+| 2382 | [Maximum Segment Sum After Removals](#p2382) | Khó | Reverse the removals and merge segments with union-find |
+| 2391 | [Minimum Amount of Time to Collect Garbage](#p2391) | Trung bình | Count units plus prefix travel to each kind's last house |
 
 ---
 
@@ -1065,7 +1068,7 @@ flowchart TD
 
 - [1094. Car Pooling](#p1094): mảng hiệu trên trục thời gian để kiểm tra sức chứa.
 - [1109. Corporate Flight Bookings](#p1109): cộng giá trị trên nhiều đoạn, bài mảng hiệu kinh điển.
-- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu kết hợp phép dịch vòng chữ cái.
+- [2381. Shifting Letters II](#p2381): mảng hiệu kết hợp phép dịch vòng chữ cái.
 - [1674. Minimum Moves to Make Array Complementary](12-ma-tran-khoang-mo-phong.md#p1674): mảng hiệu trên miền đáp án, cùng tư duy "mỗi phần tử đóng góp cho một đoạn".
 
 ### Bài liên quan (cùng tag)
@@ -1143,7 +1146,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mỗi lần dịch phủ một đoạn bất kỳ và có thể dịch lùi, cần mảng hiệu.
+- [2381. Shifting Letters II](#p2381): mỗi lần dịch phủ một đoạn bất kỳ và có thể dịch lùi, cần mảng hiệu.
 - [1109. Corporate Flight Bookings](#p1109): cộng giá trị lên nhiều đoạn, cùng kỹ thuật mảng hiệu.
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): kết hợp tích tiền tố và tích hậu tố.
 
@@ -1152,9 +1155,9 @@ flowchart TD
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
 - [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
 - [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
+- [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
+- [2391. Minimum Amount of Time to Collect Garbage](#p2391) (Array, Prefix Sum, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 
 ---
 
@@ -1564,10 +1567,10 @@ flowchart TD
 
 - [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
 - [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Heap (Priority Queue), Simulation, Sorting)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1638,7 +1641,7 @@ flowchart TD
 
 - [1094. Car Pooling](#p1094): cùng kỹ thuật, kiểm tra tải lớn nhất không vượt sức chứa.
 - [1854. Maximum Population Year](#p1854): mảng hiệu theo năm để tìm năm đông dân nhất.
-- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu trên chuỗi, mỗi đoạn dịch chữ tiến hoặc lùi.
+- [2381. Shifting Letters II](#p2381): mảng hiệu trên chuỗi, mỗi đoạn dịch chữ tiến hoặc lùi.
 - [732. My Calendar III](#p0732): đếm độ chồng lấn lớn nhất khi các khoảng đến dần, cần cấu trúc động hơn.
 
 ### Bài liên quan (cùng tag)
@@ -2743,8 +2746,8 @@ flowchart LR
 - [2171. Removing Minimum Number of Magic Beans](11-tham-lam.md#p2171) (Array, Greedy, Prefix Sum, Sorting)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Greedy, Prefix Sum, Sorting)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Greedy, Prefix Sum, Sorting)
+- [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Greedy, Prefix Sum, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
-- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 
 ---
 
@@ -3498,9 +3501,9 @@ flowchart TD
 - [848. Shifting Letters](#p0848) (Array, Prefix Sum, String)
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
 - [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
+- [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
+- [2391. Minimum Amount of Time to Collect Garbage](#p2391) (Array, Prefix Sum, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 
 ---
 
@@ -3924,7 +3927,7 @@ flowchart TD
 - [1094. Car Pooling](#p1094): mảng hiệu trên thời gian để kiểm tra sức chứa.
 - [1854. Maximum Population Year](#p1854): quét đầu mút để tìm thời điểm đông nhất.
 - [732. My Calendar III](#p0732): quét đầu mút động, mỗi lần thêm một đoạn lại hỏi độ chồng lớn nhất.
-- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu áp lên chuỗi ký tự.
+- [2381. Shifting Letters II](#p2381): mảng hiệu áp lên chuỗi ký tự.
 
 ### Bài liên quan (cùng tag)
 
@@ -5119,3 +5122,248 @@ flowchart TD
 - [327. Count of Range Sum](#p0327) (Binary Indexed Tree, Binary Search, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Binary Indexed Tree, Binary Search, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Binary Search, Design, Segment Tree)
+
+---
+
+## <a id="p2381"></a>2381. Shifting Letters II
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/shifting-letters-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2381-shifting-letters-ii/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường và một danh sách thao tác, mỗi thao tác dịch mọi chữ cái trong một đoạn chỉ số tiến hoặc lùi một bước trong bảng chữ cái (vòng tròn: sau `z` là `a`). Trả về chuỗi sau khi áp dụng tất cả thao tác.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi thao tác, duyệt cả đoạn và dịch từng ký tự: O(n·m), tới 2,5·10⁹ phép khi cả hai cỡ 5·10⁴. Quá chậm.
+- **Quan sát:** các thao tác **cộng dồn và giao hoán** được: kết quả ở vị trí `i` chỉ phụ thuộc **tổng số bước dịch** đi qua `i`, không phụ thuộc thứ tự. Vậy chỉ cần biết tổng dịch của từng vị trí.
+- **Câu hỏi then chốt:** làm sao cộng một hằng số vào cả một đoạn trong O(1)? Đó chính là **mảng hiệu (difference array)**: cộng `delta` ở `start`, trừ `delta` ở `end + 1`. Tổng tiền tố của mảng hiệu cho ra giá trị thật ở từng vị trí.
+- Cuối cùng lấy modulo 26. Chú ý tổng có thể âm (dịch lùi nhiều), nên phải chuẩn hóa về đoạn 0..25: trong JS/TS/C# phép `%` giữ dấu âm, cần `((x % 26) + 26) % 26`; Python thì `%` đã trả về số không âm.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố, như ở [303. Range Sum Query - Immutable](#p0303).
+- Mảng hiệu: phép toán ngược của tổng tiền tố.
+- Số học modulo với số âm.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "abc"`, thao tác `[0,1,lùi]`, `[1,2,tiến]`, `[0,2,tiến]`:
+
+```mermaid
+flowchart TD
+    O1["[0,1] lùi: diff[0] −1, diff[2] +1"] --> O2["[1,2] tiến: diff[1] +1, diff[3] −1"]
+    O2 --> O3["[0,2] tiến: diff[0] +1, diff[3] −1"]
+    O3 --> D["diff = [0, 1, 1, −2]"]
+    D --> P["Tổng tiền tố: [0, 1, 2]"]
+    P --> R(["a+0 = a, b+1 = c, c+2 = e<br/>kết quả 'ace'"])
+```
+
+Vì sao mảng hiệu đúng: khi chạy tổng tiền tố từ trái sang, `+delta` ở `start` "bật" phần cộng thêm, và `−delta` ở `end + 1` "tắt" nó, nên chỉ các vị trí trong `[start, end]` nhận `delta`.
+
+```mermaid
+flowchart LR
+    A["vị trí < start<br/>chưa nhận"] --> B["start..end<br/>nhận delta"] --> C["> end<br/>+delta − delta = 0"]
+```
+
+### Các bước giải
+
+1. Tạo `diff` độ dài `n + 1`, toàn 0.
+2. Với mỗi thao tác `[start, end, direction]`: `delta = +1` nếu tiến, `−1` nếu lùi; `diff[start] += delta`, `diff[end + 1] −= delta`.
+3. Duyệt `i` từ 0 đến `n − 1` với biến cộng dồn `run += diff[i]`; ký tự mới là `(s[i] − 'a' + run) mod 26` (chuẩn hóa không âm).
+4. Ghép lại thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): mỗi thao tác O(1), một lượt tổng tiền tố.
+- **Bộ nhớ:** O(n) cho mảng hiệu và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Nhiều cập nhật đoạn, một lần đọc cuối** là tín hiệu của mảng hiệu. Nếu phải đọc xen giữa các cập nhật thì cần cây Fenwick hoặc cây phân đoạn.
+- Mảng hiệu cần thêm một ô (`n + 1`) để ghi `end + 1` mà không tràn chỉ số.
+- Modulo của số âm khác nhau giữa các ngôn ngữ; luôn chuẩn hóa khi có thể âm.
+
+### Bài nâng cao gợi ý
+
+- [848. Shifting Letters](#p0848): bản đầu tiên, mỗi thao tác là một tiền tố, giải bằng tổng hậu tố.
+- [1109. Corporate Flight Bookings](#p1109): mảng hiệu thuần túy trên các đoạn đặt chỗ.
+- [1094. Car Pooling](#p1094): mảng hiệu theo thời gian để kiểm tra sức chứa.
+- [2406. Divide Intervals Into Minimum Number of Groups](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/): dùng mảng hiệu (quét sự kiện) để tìm số đoạn chồng nhau nhiều nhất.
+
+### Bài liên quan (cùng tag)
+
+- [848. Shifting Letters](#p0848) (Array, Prefix Sum, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
+- [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
+- [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
+- [2391. Minimum Amount of Time to Collect Garbage](#p2391) (Array, Prefix Sum, String)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+
+---
+
+## <a id="p2382"></a>2382. Maximum Segment Sum After Removals
+
+**Độ khó:** Khó · **Tag:** Array, Union-Find, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-segment-sum-after-removals/) · [Lời giải 4 ngôn ngữ](../../hard/2382-maximum-segment-sum-after-removals/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số **dương** và một thứ tự xóa các vị trí. Sau mỗi lần xóa, các vị trí còn lại tạo thành những đoạn liên tiếp; cần báo **tổng lớn nhất** của một đoạn như vậy (bằng 0 khi không còn gì).
+
+### Cách nghĩ
+
+- **Ngây thơ:** sau mỗi lần xóa, quét lại cả mảng để tính tổng các đoạn: O(n²), quá chậm với n = 10⁵.
+- **Hướng xuôi:** xóa một vị trí **chia** một đoạn thành hai. Muốn biết đoạn lớn nhất sau khi chia, ta cần một cấu trúc có thứ tự: tập các điểm đã xóa (để tìm hai đầu đoạn) cộng một multiset tổng các đoạn (để xóa tổng cũ, thêm hai tổng mới, lấy max). Làm được, nhưng phức tạp.
+- **Câu hỏi then chốt:** nếu **chạy ngược thời gian** thì sao? Xóa trở thành **thêm lại**, và thêm một vị trí chỉ có thể **gộp** nó với đoạn bên trái và đoạn bên phải. Gộp là việc sở trường của **Union-Find (DSU)**: mỗi gốc lưu tổng của đoạn mình.
+- **Điểm tinh tế thứ hai:** vì mọi số đều dương, khi thêm vị trí vào thì tổng các đoạn chỉ **tăng**. Tổng lớn nhất toàn cục vì vậy không bao giờ giảm theo chiều ngược, nên chỉ cần **một biến `best`** thay vì một multiset.
+- **Ghép đáp án:** đáp án cho lần xóa thứ `i` là trạng thái sau khi đã xóa `i + 1` vị trí đầu. Khi chạy ngược, đó chính là giá trị `best` **ngay trước khi** thêm lại `removeQueries[i]`.
+
+### Kiến thức cần có trước
+
+- Union-Find với nén đường đi, như ở [547. Number of Provinces](14-do-thi-bfs-dfs.md#p0547).
+- Kỹ thuật "xử lý ngoại tuyến theo thứ tự ngược" để biến thao tác xóa thành thao tác thêm.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 2, 5, 6, 1]`, thứ tự xóa `[0, 3, 2, 4, 1]`. Chạy ngược:
+
+```mermaid
+flowchart TD
+    S["Bắt đầu: mảng trống, best = 0"] --> A["i = 4: ghi ans[4] = 0<br/>thêm vị trí 1 (giá trị 2)<br/>best = 2"]
+    A --> B["i = 3: ghi ans[3] = 2<br/>thêm vị trí 4 (1), không có hàng xóm<br/>best = 2"]
+    B --> C["i = 2: ghi ans[2] = 2<br/>thêm vị trí 2 (5), gộp với vị trí 1<br/>đoạn [1..2] = 7, best = 7"]
+    C --> D["i = 1: ghi ans[1] = 7<br/>thêm vị trí 3 (6), gộp hai bên<br/>đoạn [1..4] = 14, best = 14"]
+    D --> E["i = 0: ghi ans[0] = 14<br/>thêm vị trí 0"]
+    E --> R(["ans = [14, 7, 2, 2, 0]"])
+```
+
+Mỗi lần thêm lại vị trí `p`:
+
+```mermaid
+flowchart TD
+    P["Kích hoạt p, sum[p] = nums[p]"] --> L{"p − 1 đang hoạt động?"}
+    L -- "Có" --> UL["union(p − 1, p), cộng tổng vào gốc"] --> RQ
+    L -- "Không" --> RQ{"p + 1 đang hoạt động?"}
+    RQ -- "Có" --> UR["union với p + 1"] --> B
+    RQ -- "Không" --> B["best = max(best, sum[gốc của p])"]
+```
+
+### Các bước giải
+
+1. Khởi tạo DSU `n` phần tử, mảng `active` toàn `false`, `best = 0`.
+2. Duyệt `i` từ `n − 1` về 0: gán `answer[i] = best`.
+3. Kích hoạt `p = removeQueries[i]` với tổng `nums[p]`; nếu hàng xóm trái/phải đang hoạt động thì hợp nhất, cộng tổng vào gốc mới.
+4. Cập nhật `best` bằng tổng của đoạn chứa `p`.
+5. Trả về `answer`. Dùng số nguyên 64 bit vì tổng có thể tới 10¹⁴.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·α(n)), gần như tuyến tính.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- **Xóa khó, thêm dễ:** khi tất cả truy vấn biết trước, đảo ngược thứ tự để biến "chia" thành "gộp" và dùng DSU.
+- DSU có thể mang **dữ liệu kèm theo gốc** (tổng, kích thước, min, max); nhớ cộng dữ liệu khi hợp nhất.
+- Tính đơn điệu (số dương nên tổng chỉ tăng) cho phép thay cấu trúc phức tạp bằng một biến max. Nếu có số âm, lập luận này hỏng.
+- Cẩn thận lệch chỉ số khi ghép đáp án: ghi `best` **trước** khi thêm lại.
+
+### Bài nâng cao gợi ý
+
+- [1970. Last Day Where You Can Still Cross](14-do-thi-bfs-dfs.md#p1970): đảo ngược thời gian, thêm ô đất và dùng DSU để kiểm tra kết nối.
+- [1562. Find Latest Group of Size M](12-ma-tran-khoang-mo-phong.md#p1562): thêm dần từng vị trí, gộp đoạn liền kề và theo dõi độ dài.
+- [2421. Number of Good Paths](https://leetcode.com/problems/number-of-good-paths/): thêm đỉnh theo thứ tự giá trị và gộp bằng DSU.
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): đoạn liên tiếp dài nhất, cũng có thể giải bằng DSU gộp các số kề nhau.
+
+### Bài liên quan (cùng tag)
+
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Ordered Set, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Ordered Set, Prefix Sum)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Ordered Set, Prefix Sum)
+- [2251. Number of Flowers in Full Bloom](#p2251) (Array, Ordered Set, Prefix Sum)
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Array, Union-Find)
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Union-Find)
+
+---
+
+## <a id="p2391"></a>2391. Minimum Amount of Time to Collect Garbage
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-amount-of-time-to-collect-garbage/) · [Lời giải 4 ngôn ngữ](../../medium/2391-minimum-amount-of-time-to-collect-garbage/)
+
+### Bài toán hỏi gì
+
+Các căn nhà xếp thành một hàng, mỗi nhà có một số đơn vị rác kim loại (`M`), giấy (`P`) và thủy tinh (`G`). Có ba xe rác, mỗi xe chỉ gom một loại, cùng xuất phát từ nhà đầu tiên và chỉ đi về phía trước. Gom một đơn vị rác mất 1 phút, đi giữa hai nhà kề nhau mất thời gian cho trong mảng `travel`. Tính tổng số phút cả ba xe cần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng xe: với mỗi loại rác, đi từng nhà, gom, cộng thời gian đi đường. Cách này đúng và cũng chỉ O(3·n), nhưng dễ mắc lỗi "xe đi thừa" tới cuối hàng dù phía sau không còn rác loại đó.
+- **Tách bài toán làm hai phần độc lập:**
+  - **Thời gian gom:** mỗi đơn vị rác tốn đúng 1 phút, bất kể xe nào gom hay đi đường ra sao. Vậy tổng thời gian gom = **tổng số ký tự** của mọi chuỗi.
+  - **Thời gian đi đường:** xe loại `X` phải đi tới **nhà cuối cùng có rác loại `X`**, không cần đi xa hơn, và không thể bỏ qua đoạn nào trước đó. Vậy chi phí đi = tổng `travel` từ nhà 0 tới nhà đó.
+- "Tổng `travel` từ đầu tới vị trí `i`" là **tổng tiền tố**: tính một lần, tra O(1) cho cả ba xe.
+- Đây là bài học về **phân rã chi phí**: thay vì mô phỏng toàn bộ quá trình, hãy hỏi mỗi thành phần chi phí phụ thuộc vào điều gì.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: `prefix[i] = travel[0] + ... + travel[i-1]`.
+- Duyệt chuỗi và ghi nhớ vị trí xuất hiện cuối cùng của mỗi ký tự.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `garbage = ["G", "P", "GP", "GG"]`, `travel = [2, 4, 3]`. Tổng tiền tố đường đi: `[0, 2, 6, 9]`.
+
+```mermaid
+flowchart TD
+    G["Tổng ký tự = 1 + 1 + 2 + 2 = 6<br/>(thời gian gom)"]
+    L["Nhà cuối có rác:<br/>G → 3, P → 2, M → 0"]
+    P["prefix = [0, 2, 6, 9]"]
+    L --> T["Đi đường: G 9 + P 6 + M 0 = 15"]
+    P --> T
+    G --> S(["Tổng = 6 + 15 = 21"])
+    T --> S
+```
+
+Hành trình của từng xe chỉ kéo dài tới nhà cuối có loại rác của nó:
+
+```mermaid
+flowchart LR
+    H0["Nhà 0<br/>G"] -- "2" --> H1["Nhà 1<br/>P"]
+    H1 -- "4" --> H2["Nhà 2<br/>G, P"]
+    H2 -- "3" --> H3["Nhà 3<br/>G, G"]
+    H2 -.- PS(["Xe P dừng ở nhà 2"])
+    H3 -.- GS(["Xe G dừng ở nhà 3"])
+    H0 -.- MS(["Xe M không cần đi"])
+```
+
+### Các bước giải
+
+1. Duyệt các nhà: cộng độ dài chuỗi vào đáp án, đồng thời ghi `last[loại] = i` cho mỗi ký tự gặp được (mặc định 0).
+2. Dựng tổng tiền tố `prefix` của `travel`, với `prefix[0] = 0`.
+3. Cộng `prefix[last['M']] + prefix[last['P']] + prefix[last['G']]` vào đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + tổng độ dài các chuỗi).
+- **Bộ nhớ:** O(n) cho tổng tiền tố (có thể giảm về O(1) bằng cách cộng dồn `travel` khi duyệt).
+
+### Sau bài này bạn nên biết
+
+- **Phân rã chi phí** thành các phần độc lập thường biến một bài mô phỏng thành vài phép cộng.
+- Mẫu "**đi tới vị trí cuối cùng cần thiết**": ghi nhớ lần xuất hiện cuối thay vì mô phỏng từng bước.
+- Tổng tiền tố cho phép hỏi "tổng đoạn đầu tới `i`" trong O(1).
+- Cẩn thận chỉ số: `travel` có `n − 1` phần tử, `travel[i]` là đoạn giữa nhà `i` và `i + 1`, nên `prefix[i + 1] = prefix[i] + travel[i]`.
+
+### Bài nâng cao gợi ý
+
+- [1480. Running Sum of 1d Array](01-mang-va-bang-bam.md#p1480): bài khởi động về tổng tiền tố.
+- [134. Gas Station](11-tham-lam.md#p0134): tổng tiền tố trên đường đi vòng tròn, quyết định điểm xuất phát.
+- [2483. Minimum Penalty for a Shop](https://leetcode.com/problems/minimum-penalty-for-a-shop/): tách chi phí thành hai phía và dùng tổng tiền tố để thử mọi điểm cắt.
+
+### Bài liên quan (cùng tag)
+
+- [848. Shifting Letters](#p0848) (Array, Prefix Sum, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
+- [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
+- [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
+- [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)

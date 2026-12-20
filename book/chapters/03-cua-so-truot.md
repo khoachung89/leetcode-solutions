@@ -91,6 +91,9 @@ flowchart TD
 | 2200 | [Find All K-Distant Indices in an Array](#p2200) | Dễ | Merge the windows around each key with a moving pointer |
 | 2269 | [Find the K-Beauty of a Number](#p2269) | Dễ | Fixed-size window over the decimal digits |
 | 2271 | [Maximum White Tiles Covered by a Carpet](#p2271) | Trung bình | Sort, then sliding window with the carpet starting at a tile |
+| 2302 | [Count Subarrays With Score Less Than K](#p2302) | Khó | Variable-size sliding window counting subarrays per right end |
+| 2379 | [Minimum Recolors to Get K Consecutive Black Blocks](#p2379) | Dễ | Fixed-size sliding window counting white blocks |
+| 2398 | [Maximum Number of Robots Within Budget](#p2398) | Khó | Sliding window with a monotonic deque for the maximum |
 
 ---
 
@@ -629,8 +632,8 @@ flowchart TD
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
-- [1696. Jump Game VI](07-ngan-xep.md#p1696) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 
 ---
 
@@ -1046,9 +1049,9 @@ flowchart LR
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [1338. Reduce Array Size to The Half](11-tham-lam.md#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [480. Sliding Window Median](#p0480) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
-- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1462,12 +1465,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Binary Search, Heap (Priority Queue), Monotonic Queue, Prefix Sum, Queue, Sliding Window)
 - [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Prefix Sum, Queue)
-- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 
 ---
 
@@ -1891,11 +1894,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Prefix Sum, Queue, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [239. Sliding Window Maximum](#p0239) (Array, Queue, Sliding Window)
 - [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
 - [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
-- [930. Binary Subarrays With Sum](#p0930) (Array, Prefix Sum, Sliding Window)
 
 ---
 
@@ -2896,8 +2899,8 @@ flowchart TD
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
-- [1696. Jump Game VI](07-ngan-xep.md#p1696) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 
 ---
 
@@ -3143,8 +3146,8 @@ flowchart LR
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
-- [1696. Jump Game VI](07-ngan-xep.md#p1696) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 
 ---
 
@@ -3542,10 +3545,10 @@ flowchart LR
 
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Greedy, Prefix Sum)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
-- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window, Sorting)
 
 ---
 
@@ -4677,14 +4680,265 @@ Mỗi lần `i` tiến, ta trừ độ dài đoạn `i` khỏi tổng phủ tr�
 ### Bài nâng cao gợi ý
 
 - [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt có biên phải chỉ tiến, giữ một bất biến trong cửa sổ.
-- [2379. Minimum Recolors to Get K Consecutive Black Blocks](https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/): cửa sổ kích thước cố định trên dãy ô, phiên bản rời rạc đơn giản.
+- [2379. Minimum Recolors to Get K Consecutive Black Blocks](#p2379): cửa sổ kích thước cố định trên dãy ô, phiên bản rời rạc đơn giản.
 - [2555. Maximize Win From Two Segments](https://leetcode.com/problems/maximize-win-from-two-segments/): hai đoạn có độ dài cố định thay vì một, kết hợp cửa sổ trượt với DP tiền tố.
 
 ### Bài liên quan (cùng tag)
 
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Greedy, Prefix Sum)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
-- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window, Sorting)
+
+---
+
+## <a id="p2302"></a>2302. Count Subarrays With Score Less Than K
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-score-less-than-k/) · [Lời giải 4 ngôn ngữ](../../hard/2302-count-subarrays-with-score-less-than-k/)
+
+### Bài toán hỏi gì
+
+Cho mảng số nguyên dương `nums` và số `k`. "Điểm" của một mảng con liên tiếp bằng tổng các phần tử nhân với độ dài của nó. Đếm số mảng con khác rỗng có điểm nhỏ hơn hẳn `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi cặp đầu–cuối, dùng tổng tiền tố để tính tổng O(1): vẫn O(n²) mảng con, quá chậm với n cỡ 10⁵.
+- **Câu hỏi then chốt:** nếu kéo dài một mảng con thì điểm thay đổi thế nào? Vì mọi phần tử **dương**, thêm phần tử làm **cả tổng lẫn độ dài** đều tăng, nên điểm **chỉ tăng**. Ngược lại, bỏ bớt phần tử ở đầu thì điểm chỉ giảm.
+- **Hệ quả của tính đơn điệu:** cố định đầu phải `right`, các đầu trái hợp lệ tạo thành một **đoạn liên tục** `[left, right]`. Khi `right` tăng, điểm của mọi mảng con đều tăng, nên `left` nhỏ nhất hợp lệ **không bao giờ lùi lại**. Đây chính là dấu hiệu của **cửa sổ trượt kích thước thay đổi**.
+- **Cách đếm:** với mỗi `right`, sau khi thu hẹp cửa sổ cho đến khi hợp lệ, có đúng `right − left + 1` mảng con kết thúc tại `right` thỏa mãn (bắt đầu ở `left`, `left + 1`, ..., `right`). Cộng dồn lại là xong.
+- **Cách khác:** với mỗi `right`, tìm nhị phân `left` trên tổng tiền tố (vì điểm đơn điệu). Được O(n log n), đúng nhưng cửa sổ trượt gọn hơn.
+- **Tràn số:** điểm có thể tới cỡ 10¹⁵, phải dùng số nguyên 64 bit (trong JavaScript, số thực vẫn chính xác ở mức này).
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với hai con trỏ, như [3. Longest Substring Without Repeating Characters](#p0003) hay [209. Minimum Size Subarray Sum](#p0209).
+- Mẹo đếm "số mảng con kết thúc tại `right`" bằng độ dài cửa sổ.
+- Tính đơn điệu khi mọi phần tử dương.
+
+### Ý tưởng và sơ đồ
+
+Vết chạy với `nums = [2, 1, 4, 3, 5]`, `k = 10`:
+
+```mermaid
+flowchart TD
+    R0["right=0: cửa sổ [2], điểm 2·1=2<br/>đếm +1 → 1"] --> R1["right=1: [2,1], điểm 3·2=6<br/>đếm +2 → 3"]
+    R1 --> R2["right=2: [2,1,4], điểm 21 ≥ 10<br/>bỏ 2: [1,4] điểm 10 ≥ 10<br/>bỏ 1: [4] điểm 4"]
+    R2 --> R2b["đếm +1 → 4"]
+    R2b --> R3["right=3: [4,3], điểm 14 ≥ 10<br/>bỏ 4: [3] điểm 3<br/>đếm +1 → 5"]
+    R3 --> R4["right=4: [3,5], điểm 16 ≥ 10<br/>bỏ 3: [5] điểm 5<br/>đếm +1 → 6"]
+    R4 --> E(["Kết quả 6"])
+```
+
+Vòng lặp tổng quát của cửa sổ trượt:
+
+```mermaid
+flowchart TD
+    A["Thêm nums[right] vào total"] --> Q{"total · (right − left + 1) ≥ k?"}
+    Q -- "Có" --> S["Bỏ nums[left], left = left + 1"] --> Q
+    Q -- "Không" --> C["count += right − left + 1"]
+    C --> N["right = right + 1"] --> A
+```
+
+### Các bước giải
+
+1. Khởi tạo `left = 0`, `total = 0`, `count = 0`.
+2. Với mỗi `right` từ trái sang phải: cộng `nums[right]` vào `total`.
+3. Trong khi cửa sổ khác rỗng và `total · (right − left + 1) ≥ k`: trừ `nums[left]` khỏi `total`, tăng `left`.
+4. Cộng `right − left + 1` vào `count` (bằng 0 nếu ngay cả phần tử đơn lẻ cũng không đạt).
+5. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào cửa sổ một lần và ra tối đa một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Đơn điệu là chìa khóa của cửa sổ trượt:** khi "mở rộng thì xấu đi, thu hẹp thì tốt lên", hai con trỏ cùng chiều cho lời giải O(n).
+- Mẫu đếm "**số mảng con hợp lệ kết thúc tại `right` = độ dài cửa sổ**" xuất hiện rất thường xuyên.
+- Nếu mảng có số âm hoặc số 0 làm mất tính đơn điệu, cửa sổ trượt có thể sai; khi đó nghĩ đến tổng tiền tố kèm cấu trúc dữ liệu.
+- Luôn kiểm tra giới hạn để chọn kiểu dữ liệu: tích tổng × độ dài dễ vượt 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [713. Subarray Product Less Than K](#p0713): cùng mẫu đếm mảng con với cửa sổ trượt, điều kiện là tích.
+- [209. Minimum Size Subarray Sum](#p0209): cửa sổ trượt tìm độ dài nhỏ nhất thay vì đếm.
+- [1248. Count Number of Nice Subarrays](#p1248): đếm mảng con bằng cửa sổ trượt kết hợp mẹo "nhiều nhất k trừ nhiều nhất k−1".
+- [2444. Count Subarrays With Fixed Bounds](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/): đếm mảng con theo đầu phải với điều kiện phức tạp hơn.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1004. Max Consecutive Ones III](#p1004) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Prefix Sum, Sliding Window)
+
+---
+
+## <a id="p2379"></a>2379. Minimum Recolors to Get K Consecutive Black Blocks
+
+**Độ khó:** Dễ · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/) · [Lời giải 4 ngôn ngữ](../../easy/2379-minimum-recolors-to-get-k-consecutive-black-blocks/)
+
+### Bài toán hỏi gì
+
+Có một dãy ô màu đen (`B`) và trắng (`W`). Hỏi cần sơn lại ít nhất bao nhiêu ô trắng thành đen để có `k` ô **liên tiếp** đều màu đen.
+
+### Cách nghĩ
+
+- **Quan sát đầu tiên:** nếu đã chọn trước đoạn `k` ô cần làm đen, chi phí chính là **số ô trắng trong đoạn đó**, không hơn không kém. Vậy bài toán thành: tìm đoạn độ dài `k` có **ít ô trắng nhất**.
+- **Ngây thơ:** với mỗi vị trí bắt đầu, đếm lại `k` ô: O(n·k).
+- **Cửa sổ trượt cố định:** hai đoạn liền nhau chỉ khác nhau đúng hai ô: một ô **đi vào** bên phải, một ô **rời đi** bên trái. Cập nhật số ô trắng trong O(1) thay vì đếm lại.
+- Đây là dạng **cửa sổ kích thước cố định**, đơn giản hơn cửa sổ co giãn: không cần con trỏ trái riêng, vì vị trí rời đi luôn là `i − k`.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi và đếm.
+- Ý tưởng cửa sổ trượt, như ở [3. Longest Substring Without Repeating Characters](#p0003) (cửa sổ co giãn) hoặc các bài cửa sổ độ dài cố định.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `blocks = "WBBWWBBWBW"`, `k = 7`:
+
+```mermaid
+flowchart LR
+    W0["Cửa sổ 0..6<br/>WBBWWBB<br/>3 ô trắng"] --> W1["Cửa sổ 1..7<br/>vào W, ra W<br/>vẫn 3"]
+    W1 --> W2["Cửa sổ 2..8<br/>vào B, ra B<br/>vẫn 3"]
+    W2 --> W3["Cửa sổ 3..9<br/>vào W, ra B<br/>4"]
+    W3 --> R(["Nhỏ nhất: 3"])
+```
+
+Mỗi bước trượt chỉ nhìn hai ô:
+
+```mermaid
+flowchart TD
+    S["Bước i (i ≥ k)"] --> A{"blocks[i] là W?"}
+    A -- "Có" --> A1["whites + 1"] --> B
+    A -- "Không" --> B{"blocks[i − k] là W?"}
+    B -- "Có" --> B1["whites − 1"] --> M
+    B -- "Không" --> M["best = min(best, whites)"]
+```
+
+### Các bước giải
+
+1. Đếm số ô trắng trong `k` ô đầu, gán cho `whites` và `best`.
+2. Với `i` từ `k` đến `n − 1`: cộng 1 nếu `blocks[i]` trắng, trừ 1 nếu `blocks[i − k]` trắng.
+3. Cập nhật `best = min(best, whites)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ô vào và ra cửa sổ đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi chi phí của một đoạn là **tổng/đếm** trên đoạn đó, hãy nghĩ ngay đến cửa sổ trượt hoặc tổng tiền tố.
+- Cửa sổ cố định: phần tử rời đi luôn ở `i − k`; nhớ khởi tạo bằng `k` phần tử đầu trước khi trượt.
+- Biến bài "ít thao tác nhất" thành "chọn đoạn tốt nhất" bằng cách nhận ra chi phí của mỗi lựa chọn là độc lập.
+
+### Bài nâng cao gợi ý
+
+- [643. Maximum Average Subarray I](#p0643): cửa sổ cố định, tính tổng thay vì đếm.
+- [1456. Maximum Number of Vowels in a Substring of Given Length](#p1456): cùng khuôn, đếm nguyên âm trong cửa sổ.
+- [1004. Max Consecutive Ones III](#p1004): phiên bản ngược: cho số lần sửa tối đa, tìm đoạn dài nhất, cần cửa sổ co giãn.
+- [2269. Find the K-Beauty of a Number](#p2269): cửa sổ cố định trên các chữ số.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Sliding Window, String)
+
+---
+
+## <a id="p2398"></a>2398. Maximum Number of Robots Within Budget
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) · [Lời giải 4 ngôn ngữ](../../hard/2398-maximum-number-of-robots-within-budget/)
+
+### Bài toán hỏi gì
+
+Mỗi robot có thời gian sạc và chi phí chạy. Chạy một nhóm `k` robot **liên tiếp** tốn: thời gian sạc **lớn nhất** trong nhóm cộng `k` nhân **tổng** chi phí chạy của nhóm. Tìm `k` lớn nhất sao cho có một nhóm liên tiếp với chi phí không vượt ngân sách (trả về 0 nếu không có).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn `[l, r]`, tính max và tổng: O(n²) đoạn (dùng tổng tiền tố và cập nhật max dần), với `n = 5·10⁴` là khoảng 10⁹ phép tính. Quá chậm.
+- **Quan sát đơn điệu:** khi mở rộng đoạn, cả ba thành phần đều **không giảm**: max chỉ có thể tăng, `k` tăng, tổng tăng (mọi giá trị dương). Vậy nếu một đoạn đã vượt ngân sách, **mọi đoạn chứa nó** cũng vượt. Đây là điều kiện để dùng **cửa sổ trượt hai con trỏ**: mở rộng bên phải, khi vượt thì thu hẹp bên trái.
+- **Khó khăn còn lại:** duy trì **max của cửa sổ** khi cả hai đầu đều di chuyển. Tổng thì dễ (cộng vào, trừ ra), nhưng max thì không "trừ ra" được.
+- **Hàng đợi hai đầu đơn điệu (monotonic deque):** lưu các chỉ số có thời gian sạc **giảm dần** từ đầu tới cuối. Khi thêm robot mới, bỏ khỏi đuôi mọi robot có sạc `≤` robot mới: chúng đứng trước và yếu hơn nên **không bao giờ** còn là max. Đầu deque luôn là max hiện tại; khi `left` vượt qua chỉ số ở đầu thì bỏ nó đi.
+- **Cách khác:** tìm kiếm nhị phân trên `k` (nếu `k` khả thi thì `k − 1` cũng khả thi), mỗi lần kiểm tra bằng cửa sổ cố định + deque: O(n log n). Cửa sổ trượt co giãn gọn hơn và đạt O(n).
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt hai con trỏ với điều kiện đơn điệu.
+- Hàng đợi đơn điệu tìm max cửa sổ: [239. Sliding Window Maximum](#p0239).
+- Tràn số: chi phí có thể tới khoảng 2,5·10¹⁴, cần `long` trong C#.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `chargeTimes = [3, 6, 1, 3, 4]`, `runningCosts = [2, 1, 3, 4, 5]`, `budget = 25`:
+
+```mermaid
+flowchart TD
+    A["r = 0: cửa sổ [0,0]<br/>max 3 + 1·2 = 5 ≤ 25"] --> B["r = 1: [0,1]<br/>max 6 + 2·3 = 12"]
+    B --> C["r = 2: [0,2]<br/>max 6 + 3·6 = 24 → dài 3"]
+    C --> D["r = 3: [0,3]<br/>6 + 4·10 = 46 > 25"]
+    D --> E["Thu hẹp: [1,3] 6 + 3·8 = 30<br/>[2,3] 3 + 2·7 = 17"]
+    E --> F["r = 4: [2,4]<br/>4 + 3·12 = 40 > 25 → [3,4] 4 + 2·9 = 22"]
+    F --> R(["Đáp án: 3"])
+```
+
+Cách deque giữ max khi thêm phần tử mới và khi thu hẹp trái:
+
+```mermaid
+flowchart TD
+    N["Thêm chỉ số right"] --> Q{"Đuôi deque có sạc ≤ sạc[right]?"}
+    Q -- "Có" --> P["Bỏ đuôi"] --> Q
+    Q -- "Không" --> U["Đẩy right vào đuôi<br/>runSum += cost[right]"]
+    U --> C{"sạc[đầu] + k·runSum > budget?"}
+    C -- "Có" --> L["Nếu đầu = left thì bỏ đầu<br/>runSum −= cost[left], left++"] --> C
+    C -- "Không" --> B(["best = max(best, k)"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `left = 0`, deque rỗng, `runSum = 0`, `best = 0`.
+2. Với mỗi `right`: bỏ khỏi đuôi deque các chỉ số có sạc `≤ chargeTimes[right]`, đẩy `right` vào, cộng `runningCosts[right]` vào `runSum`.
+3. Trong khi `chargeTimes[đầu deque] + (right − left + 1) · runSum > budget`: nếu đầu deque là `left` thì bỏ nó, trừ `runningCosts[left]`, tăng `left`.
+4. Cập nhật `best = max(best, right − left + 1)`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số vào và ra khỏi deque, vào và ra khỏi cửa sổ tối đa một lần.
+- **Bộ nhớ:** O(n) cho deque.
+
+### Sau bài này bạn nên biết
+
+- Cửa sổ trượt áp dụng được khi **chi phí đơn điệu theo việc mở rộng**; hãy kiểm tra từng thành phần của công thức chi phí.
+- **Max/min của cửa sổ trượt** → hàng đợi đơn điệu, O(1) khấu hao mỗi bước. Lưu **chỉ số**, không lưu giá trị, để biết khi nào phần tử rời cửa sổ.
+- Vòng `while` thu hẹp phải kiểm tra deque khác rỗng; khi cửa sổ rỗng (`left = right + 1`) chi phí bằng 0 nên điều kiện tự dừng.
+- Trong JS, cài deque bằng mảng và hai chỉ số `head`, `tail` thay vì `shift()` (O(n) mỗi lần).
+- Kết hợp được: đơn điệu theo `k` cũng cho phép **tìm kiếm nhị phân trên đáp án**.
+
+### Bài nâng cao gợi ý
+
+- [239. Sliding Window Maximum](#p0239): bài gốc của hàng đợi đơn điệu với cửa sổ cố định.
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438): cửa sổ co giãn với hai deque cho max và min.
+- [862. Shortest Subarray with Sum at Least K](#p0862): deque đơn điệu trên tổng tiền tố, khi có số âm.
+- [2302. Count Subarrays With Score Less Than K](#p2302): cửa sổ trượt với chi phí "độ dài × tổng" tương tự.
+
+### Bài liên quan (cùng tag)
+
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Binary Search, Heap (Priority Queue), Monotonic Queue, Prefix Sum, Queue, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Prefix Sum, Queue)

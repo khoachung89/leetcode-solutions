@@ -173,6 +173,13 @@ flowchart TD
 | 2242 | [Maximum Score of a Node Sequence](#p2242) | Khó | Enumerate the middle edge; keep the top 3 neighbours of each node |
 | 2258 | [Escape the Spreading Fire](#p2258) | Khó | Two BFS passes (fire, person) and the slack at the safehouse |
 | 2290 | [Minimum Obstacle Removal to Reach Corner](#p2290) | Khó | 0-1 BFS with a deque on a grid |
+| 2316 | [Count Unreachable Pairs of Nodes in an Undirected Graph](#p2316) | Trung bình | Union-Find component sizes |
+| 2322 | [Minimum Score After Removals on a Tree](#p2322) | Khó | Subtree XOR with DFS entry/exit times |
+| 2359 | [Find Closest Node to Given Two Nodes](#p2359) | Trung bình | Walk both functional-graph paths, minimise the larger distance |
+| 2360 | [Longest Cycle in a Graph](#p2360) | Khó | Walk each functional-graph path once with global timestamps |
+| 2368 | [Reachable Nodes With Restrictions](#p2368) | Trung bình | BFS from node 0 with restricted nodes pre-marked as visited |
+| 2374 | [Node With Highest Edge Score](#p2374) | Trung bình | Accumulate scores in an array, then argmax with ties to the smaller index |
+| 2392 | [Build a Matrix With Conditions](#p2392) | Khó | Two independent topological sorts (rows and columns) |
 
 ---
 
@@ -535,10 +542,10 @@ Mỗi cạnh vô hướng xuất hiện hai lần (từ hai đầu), và mỗi l
 
 - [924. Minimize Malware Spread](#p0924) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [928. Minimize Malware Spread II](#p0928) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -965,16 +972,16 @@ flowchart TD
 
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): phiên bản một chiều của "dãy tăng dài nhất".
 - [210. Course Schedule II](#p0210): thuật toán Kahn trả về thứ tự tô pô đầy đủ.
-- [2328. Number of Increasing Paths in a Grid](https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/): cùng DAG trên lưới, nhưng đếm số đường thay vì tìm đường dài nhất.
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328): cùng DAG trên lưới, nhưng đếm số đường thay vì tìm đường dài nhất.
 
 ### Bài liên quan (cùng tag)
 
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Breadth-First Search, Depth-First Search, Dynamic Programming, Graph Theory, Matrix, Memoization, Topological Sort)
 - [1728. Cat and Mouse II](#p1728) (Array, Dynamic Programming, Graph Theory, Matrix, Memoization, Topological Sort)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix, Memoization)
 - [851. Loud and Rich](#p0851) (Array, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
-- [1591. Strange Printer II](#p1591) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
 
 ---
 
@@ -1142,7 +1149,7 @@ flowchart TD
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 
 ---
 
@@ -1650,9 +1657,9 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [1162. As Far from Land as Possible](#p1162) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
 - [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
-- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
 
 ---
 
@@ -2076,11 +2083,11 @@ Nếu hỏi mã số 2 thì chỉ duyệt cây con {2, 4}, ra 4. Điểm có th�
 ### Bài liên quan (cùng tag)
 
 - [1993. Operations on Tree](15-thiet-ke-cau-truc-du-lieu.md#p1993) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table)
 - [863. All Nodes Distance K in Binary Tree](13-cay-nhi-phan.md#p0863) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -2695,11 +2702,11 @@ Mỗi trạng thái chỉ được đưa vào hàng đợi **một lần** (lầ
 ### Bài liên quan (cùng tag)
 
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Dynamic Programming, Matrix, Memoization)
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Breadth-First Search, Dynamic Programming, Matrix, Memoization)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming, Memoization)
 - [542. 01 Matrix](#p0542) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Dynamic Programming, Memoization)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Dynamic Programming, Memoization)
-- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698) (Array, Backtracking, Dynamic Programming, Memoization)
 
 ---
 
@@ -3114,12 +3121,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2360. Longest Cycle in a Graph](#p2360) (Breadth-First Search, Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [2127. Maximum Employees to Be Invited to a Meeting](#p2127) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
-- [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -4392,11 +4399,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -4478,11 +4485,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -4649,8 +4656,8 @@ flowchart TD
 - [886. Possible Bipartition](#p0886) (Bipartite Graph, Depth-First Search, Graph Theory, Union-Find)
 - [924. Minimize Malware Spread](#p0924) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [133. Clone Graph](#p0133) (Depth-First Search, Graph Theory, Hash Table)
-- [399. Evaluate Division](#p0399) (Depth-First Search, Graph Theory, Union-Find)
 
 ---
 
@@ -5696,9 +5703,9 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [542. 01 Matrix](#p0542) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix)
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Breadth-First Search, Dynamic Programming, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
 - [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
-- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
 
 ---
 
@@ -5963,7 +5970,7 @@ Một thứ tự nhóm hợp lệ: 0, 1, 2, 4, 3. Bên trong nhóm 0 lấy 6, 3,
 ### Bài nâng cao gợi ý
 
 - [210. Course Schedule II](#p0210): sắp xếp tô-pô một tầng, nền tảng của bài này.
-- [2392. Build a Matrix With Conditions](https://leetcode.com/problems/build-a-matrix-with-conditions/): hai lần sắp xếp tô-pô độc lập (hàng và cột) rồi ghép kết quả.
+- [2392. Build a Matrix With Conditions](#p2392): hai lần sắp xếp tô-pô độc lập (hàng và cột) rồi ghép kết quả.
 - [1857. Largest Color Value in a Directed Graph](#p1857): Kahn kết hợp quy hoạch động trên DAG, vẫn phải phát hiện chu trình.
 - [802. Find Eventual Safe States](#p0802): phân tích chu trình trên đồ thị có hướng bằng Kahn trên đồ thị ngược.
 
@@ -6766,7 +6773,7 @@ Người 3 tới được qua cả người 1 lẫn người 2, nhưng nhờ `se
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Graph Theory, Hash Table)
 - [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Hash Table, Sorting)
 - [1782. Count Pairs Of Nodes](#p1782) (Array, Graph Theory, Hash Table, Sorting)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Graph Theory, Hash Table)
 
 ---
 
@@ -7111,12 +7118,12 @@ Bậc vào: nút 0, 1, 3 đều bằng 1, nút 2 bằng 0, qua được hai bư�
 
 ### Bài liên quan (cùng tag)
 
+- [2368. Reachable Nodes With Restrictions](#p2368) (Breadth-First Search, Depth-First Search, Graph Theory, Tree, Union-Find)
 - [100. Same Tree](13-cay-nhi-phan.md#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [112. Path Sum](13-cay-nhi-phan.md#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [116. Populating Next Right Pointers in Each Node](13-cay-nhi-phan.md#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -7374,11 +7381,11 @@ Với `t = 2, target = 4`: `d = 2 = t`, đáp án 1/6. Với `t = 1, target = 7`
 ### Bài liên quan (cùng tag)
 
 - [1361. Validate Binary Tree Nodes](#p1361) (Breadth-First Search, Depth-First Search, Graph Theory, Tree)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Breadth-First Search, Depth-First Search, Graph Theory, Tree)
 - [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search, Tree)
 - [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Breadth-First Search, Depth-First Search, Tree)
 - [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Breadth-First Search, Depth-First Search, Tree)
 - [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Breadth-First Search, Depth-First Search, Tree)
-- [112. Path Sum](13-cay-nhi-phan.md#p0112) (Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -8435,11 +8442,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
+- [2392. Build a Matrix With Conditions](#p2392) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
 - [851. Loud and Rich](#p0851) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1632. Rank Transform of a Matrix](#p1632) (Array, Graph Theory, Matrix, Topological Sort)
 - [1728. Cat and Mouse II](#p1728) (Array, Graph Theory, Matrix, Topological Sort)
 - [2050. Parallel Courses III](#p2050) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
-- [2115. Find All Possible Recipes from Given Supplies](#p2115) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
 
 ---
 
@@ -8866,8 +8873,8 @@ Sau đó giá trị 2 ở (0,2) và (2,0) không cùng hàng cùng cột nên l�
 - [1591. Strange Printer II](#p1591) (Array, Graph Theory, Matrix, Topological Sort)
 - [1697. Checking Existence of Edge Length Limited Paths](#p1697) (Array, Graph Theory, Sorting, Union-Find)
 - [1728. Cat and Mouse II](#p1728) (Array, Graph Theory, Matrix, Topological Sort)
-- [130. Surrounded Regions](#p0130) (Array, Matrix, Union-Find)
-- [200. Number of Islands](#p0200) (Array, Matrix, Union-Find)
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Graph Theory, Matrix, Topological Sort)
+- [2392. Build a Matrix With Conditions](#p2392) (Array, Graph Theory, Matrix, Topological Sort)
 
 ---
 
@@ -9123,12 +9130,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Graph Theory, Hash Table, Tree)
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Hash Table, Tree)
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](13-cay-nhi-phan.md#p0106) (Array, Hash Table, Tree)
 - [690. Employee Importance](#p0690) (Array, Hash Table, Tree)
 - [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874) (Array, Hash Table, Simulation)
 - [889. Construct Binary Tree from Preorder and Postorder Traversal](13-cay-nhi-phan.md#p0889) (Array, Hash Table, Tree)
-- [924. Minimize Malware Spread](#p0924) (Array, Graph Theory, Hash Table)
 
 ---
 
@@ -11117,7 +11124,7 @@ flowchart TD
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Graph Theory, Math)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search)
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -11297,7 +11304,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [207. Course Schedule](#p0207): sắp xếp tô-pô cơ bản, phát hiện chu trình.
-- [2360. Longest Cycle in a Graph](https://leetcode.com/problems/longest-cycle-in-a-graph/): tìm chu trình dài nhất trong đồ thị mỗi đỉnh có tối đa một cạnh ra.
+- [2360. Longest Cycle in a Graph](#p2360): tìm chu trình dài nhất trong đồ thị mỗi đỉnh có tối đa một cạnh ra.
 - [802. Find Eventual Safe States](#p0802): bóc đỉnh theo bậc (trên đồ thị đảo) để tách phần không thuộc chu trình.
 - [2050. Parallel Courses III](#p2050): DP đường đi dài nhất theo thứ tự tô-pô.
 
@@ -11306,9 +11313,9 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Depth-First Search, Dynamic Programming, Graph Theory, Topological Sort)
 - [802. Find Eventual Safe States](#p0802) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Graph Theory, Topological Sort)
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Depth-First Search, Dynamic Programming, Graph Theory, Topological Sort)
+- [2360. Longest Cycle in a Graph](#p2360) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [851. Loud and Rich](#p0851) (Array, Depth-First Search, Graph Theory, Topological Sort)
-- [1728. Cat and Mouse II](#p1728) (Array, Dynamic Programming, Graph Theory, Topological Sort)
-- [2050. Parallel Courses III](#p2050) (Array, Dynamic Programming, Graph Theory, Topological Sort)
 
 ---
 
@@ -11834,3 +11841,621 @@ Hai ô trống cuối cột phải được đẩy vào **đầu** deque nên đ
 - [1514. Path with Maximum Probability](#p1514) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)
+
+---
+
+## <a id="p2316"></a>2316. Count Unreachable Pairs of Nodes in an Undirected Graph
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/) · [Lời giải 4 ngôn ngữ](../../medium/2316-count-unreachable-pairs-of-nodes-in-an-undirected-graph/)
+
+### Bài toán hỏi gì
+
+Cho đồ thị vô hướng `n` đỉnh. Đếm số cặp đỉnh khác nhau (không tính thứ tự) mà **không có đường đi** giữa chúng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cặp đỉnh, chạy BFS kiểm tra đường đi: O(n² · (n + e)), không khả thi khi `n` tới 10⁵.
+- **Quan sát then chốt:** hai đỉnh không tới được nhau **khi và chỉ khi** chúng thuộc hai **thành phần liên thông** khác nhau. Vậy không cần biết đường đi cụ thể, chỉ cần **kích thước** từng thành phần.
+- Một thành phần cỡ `s` tạo `s · (số đỉnh ở các thành phần khác)` cặp. Để không đếm trùng, xử lý lần lượt từng thành phần và chỉ ghép với các đỉnh **còn lại chưa xét**: `s · (remaining − s)`, rồi trừ `s` khỏi `remaining`.
+- **Cách khác:** tổng số cặp `n(n−1)/2` trừ đi số cặp cùng thành phần `Σ s(s−1)/2`. Hai cách cho cùng kết quả.
+- Tìm thành phần bằng DFS/BFS hoặc **Union-Find**. Union-Find gọn khi đầu vào là danh sách cạnh: chỉ cần hợp nhất hai đầu mỗi cạnh.
+- **Cẩn thận tràn số:** số cặp tới khoảng 5 · 10⁹, vượt `int` 32 bit.
+
+### Kiến thức cần có trước
+
+- Union-Find (hợp theo kích thước, nén đường đi) hoặc DFS đếm thành phần liên thông, như [130. Surrounded Regions](#p0130) hay [547. Number of Provinces](#p0547).
+- Đếm tổ hợp cặp: `n(n−1)/2`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 7`, cạnh `0-2, 0-5, 2-4, 5-4, 1-6`: ba thành phần `{0, 2, 4, 5}`, `{1, 6}`, `{3}`.
+
+```mermaid
+flowchart LR
+    subgraph C1["Thành phần cỡ 4"]
+        N0["0"] --- N2["2"]
+        N0 --- N5["5"]
+        N2 --- N4["4"]
+        N5 --- N4
+    end
+    subgraph C2["Thành phần cỡ 2"]
+        N1["1"] --- N6["6"]
+    end
+    subgraph C3["Thành phần cỡ 1"]
+        N3["3"]
+    end
+```
+
+Cộng dồn theo "số đỉnh còn lại":
+
+```mermaid
+flowchart TD
+    S["remaining = 7, pairs = 0"] --> A["Cỡ 4: remaining = 3<br/>pairs += 4 · 3 = 12"]
+    A --> B["Cỡ 2: remaining = 1<br/>pairs += 2 · 1 = 2"]
+    B --> C["Cỡ 1: remaining = 0<br/>pairs += 0"]
+    C --> R(["Kết quả 14"])
+```
+
+### Các bước giải
+
+1. Khởi tạo Union-Find với `parent[i] = i`, `size[i] = 1`.
+2. Với mỗi cạnh `(a, b)`: hợp nhất gốc của `a` và `b` (gốc nhỏ treo vào gốc lớn).
+3. `remaining = n`; với mỗi đỉnh là gốc: `remaining −= size`, `pairs += size · remaining`.
+4. Trả về `pairs` (kiểu 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + e) · α(n)), gần như tuyến tính.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- "Có đường đi giữa hai đỉnh" trong đồ thị vô hướng = "cùng thành phần liên thông": hãy nghĩ theo thành phần, không theo từng cặp.
+- Kỹ thuật "nhân với phần còn lại" đếm cặp giữa các nhóm mà không trùng.
+- Luôn ước lượng độ lớn đáp án: đếm cặp trên 10⁵ phần tử cần `long`.
+
+### Bài nâng cao gợi ý
+
+- [1319. Number of Operations to Make Network Connected](#p1319): đếm thành phần liên thông để biết cần nối bao nhiêu cạnh.
+- [1971. Find if Path Exists in Graph](#p1971): phiên bản một cặp, cùng Union-Find.
+- [547. Number of Provinces](#p0547): đếm thành phần trên ma trận kề.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [547. Number of Provinces](#p0547) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [684. Redundant Connection](#p0684) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [685. Redundant Connection II](#p0685) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [765. Couples Holding Hands](11-tham-lam.md#p0765) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [785. Is Graph Bipartite?](#p0785) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+
+---
+
+## <a id="p2322"></a>2322. Minimum Score After Removals on a Tree
+
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/2322-minimum-score-after-removals-on-a-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây có giá trị ở mỗi đỉnh. Xóa **hai cạnh khác nhau** để cây tách thành ba thành phần; tính XOR các giá trị trong từng thành phần. Điểm là XOR lớn nhất trừ XOR nhỏ nhất. Tìm điểm nhỏ nhất qua mọi cách chọn hai cạnh.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp cạnh (O(n²) cặp), mỗi lần DFS lại để tính XOR ba phần: O(n³) = 10⁹ khi `n = 1000`. Quá chậm.
+- **Quan sát 1, gốc hóa cây:** chọn đỉnh 0 làm gốc. Mỗi đỉnh khác `v` sở hữu đúng một cạnh (cạnh lên cha); xóa cạnh đó là **cắt rời cây con của `v`**. Vậy chọn hai cạnh = chọn hai đỉnh `i, j ≠ 0`.
+- **Quan sát 2, XOR cây con tính trước:** một lần DFS cho `sub[v]` = XOR cây con gốc `v`, và `total = sub[0]`. Vì `x ⊕ x = 0`, có thể "trừ" một phần khỏi tổng bằng XOR.
+- **Quan sát 3, chỉ có hai hình dạng:**
+  - `i` là tổ tiên của `j`: ba phần là `sub[j]`, `sub[i] ⊕ sub[j]` (cây con `i` bỏ đi cây con `j`), `total ⊕ sub[i]`.
+  - Hai cây con rời nhau: `sub[i]`, `sub[j]`, `total ⊕ sub[i] ⊕ sub[j]`.
+- **Kiểm tra tổ tiên O(1)** bằng thời điểm vào/ra DFS: `i` là tổ tiên của `j` khi `tin[i] < tin[j]` và `tout[j] < tout[i]`. Mỗi cặp tốn O(1), tổng O(n²) ≈ 5 · 10⁵ phép, rất nhanh.
+- Dùng **DFS lặp** (ngăn xếp) để cây dạng đường thẳng 1000 đỉnh không làm tràn ngăn xếp đệ quy, nhất là trong Python.
+
+### Kiến thức cần có trước
+
+- DFS trên cây và tính giá trị cây con theo thứ tự hậu tự, như [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) hay [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124).
+- Thời điểm vào/ra (Euler tour) để kiểm tra quan hệ tổ tiên.
+- Tính chất XOR: `a ⊕ a = 0`, giao hoán, kết hợp, như [136. Single Number](05-toan-va-bit.md#p0136).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 5, 5, 4, 11]`, cạnh `0-1, 1-2, 1-3, 3-4`. Gốc 0; XOR cây con: `sub[4] = 11`, `sub[3] = 4 ⊕ 11 = 15`, `sub[2] = 5`, `sub[1] = 5 ⊕ 5 ⊕ 15 = 15`, `total = 1 ⊕ 15 = 14`.
+
+```mermaid
+flowchart TD
+    N0["0 (giá trị 1)<br/>sub = 14"] --> N1["1 (5)<br/>sub = 15"]
+    N1 --> N2["2 (5)<br/>sub = 5"]
+    N1 --> N3["3 (4)<br/>sub = 15"]
+    N3 --> N4["4 (11)<br/>sub = 11"]
+```
+
+Thử đủ 6 cặp đỉnh cắt:
+
+| Cặp | Hình dạng | Ba phần XOR | Điểm |
+| --- | --- | --- | --- |
+| (1, 2) | 1 là tổ tiên của 2 | 5, 15 ⊕ 5 = 10, 14 ⊕ 15 = 1 | **9** |
+| (1, 3) | 1 là tổ tiên của 3 | 15, 0, 1 | 15 |
+| (1, 4) | 1 là tổ tiên của 4 | 11, 4, 1 | 10 |
+| (2, 3) | rời nhau | 5, 15, 14 ⊕ 5 ⊕ 15 = 4 | 11 |
+| (2, 4) | rời nhau | 5, 11, 0 | 11 |
+| (3, 4) | 3 là tổ tiên của 4 | 11, 4, 1 | 10 |
+
+Đáp án là 9: cắt cạnh `0-1` và `1-2`, được ba phần `{0}`, `{2}`, `{1, 3, 4}`.
+
+Quyết định cho mỗi cặp `(i, j)`:
+
+```mermaid
+flowchart TD
+    P["Cặp đỉnh (i, j)"] --> A{"i là tổ tiên của j?"}
+    A -- "Có" --> X1["sub[j], sub[i] ⊕ sub[j], total ⊕ sub[i]"]
+    A -- "Không" --> B{"j là tổ tiên của i?"}
+    B -- "Có" --> X2["sub[i], sub[j] ⊕ sub[i], total ⊕ sub[j]"]
+    B -- "Không" --> X3["sub[i], sub[j], total ⊕ sub[i] ⊕ sub[j]"]
+    X1 --> S(["điểm = max − min, cập nhật kết quả"])
+    X2 --> S
+    X3 --> S
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề; DFS lặp từ đỉnh 0, ghi `tin`, `tout`, và khi một đỉnh kết thúc thì XOR `sub` của nó vào cha.
+2. `total = sub[0]`.
+3. Với mọi cặp `1 ≤ i < j < n`: xác định hình dạng bằng `tin/tout`, tính ba XOR, cập nhật `max − min` nhỏ nhất.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): O(n) cho DFS, O(1) cho mỗi cặp đỉnh.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Trên cây có gốc, "xóa một cạnh" ⇔ "tách một cây con": biến chọn cạnh thành chọn đỉnh.
+- Giá trị gộp được bằng phép có nghịch đảo (tổng, XOR) cho phép tính phần "cây con trừ cây con" trong O(1).
+- `tin/tout` của DFS là công cụ chuẩn để hỏi "u có nằm trong cây con của v không".
+- Đệ quy sâu trên cây dạng đường có thể tràn ngăn xếp: chuyển sang DFS lặp khi cần.
+
+### Bài nâng cao gợi ý
+
+- [834. Sum of Distances in Tree](#p0834): tính đại lượng cây con rồi "đảo gốc" cho mọi đỉnh.
+- [2246. Longest Path With Different Adjacent Characters](13-cay-nhi-phan.md#p2246): DFS hậu tự gộp thông tin từ các con.
+- [1617. Count Subtrees With Max Distance Between Cities](#p1617): duyệt tập đỉnh trên cây kết hợp tính khoảng cách.
+- [2003. Smallest Missing Genetic Value in Each Subtree](13-cay-nhi-phan.md#p2003): câu hỏi về từng cây con, cần quan hệ tổ tiên.
+
+### Bài liên quan (cùng tag)
+
+- [690. Employee Importance](#p0690) (Array, Depth-First Search, Tree)
+- [1110. Delete Nodes And Return Forest](13-cay-nhi-phan.md#p1110) (Array, Depth-First Search, Tree)
+- [1457. Pseudo-Palindromic Paths in a Binary Tree](13-cay-nhi-phan.md#p1457) (Bit Manipulation, Depth-First Search, Tree)
+- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Bit Manipulation, Depth-First Search, Tree)
+- [1766. Tree of Coprimes](13-cay-nhi-phan.md#p1766) (Array, Depth-First Search, Tree)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Tree)
+
+---
+
+## <a id="p2359"></a>2359. Find Closest Node to Given Two Nodes
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-closest-node-to-given-two-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/2359-find-closest-node-to-given-two-nodes/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị có hướng `n` đỉnh, mỗi đỉnh có **tối đa một** cạnh đi ra (`edges[i] = -1` nghĩa là không có). Cho hai đỉnh xuất phát. Tìm đỉnh đi tới được từ cả hai sao cho quãng đường **dài hơn** trong hai quãng đường là ngắn nhất; nếu hòa thì lấy chỉ số nhỏ nhất, nếu không có thì trả về -1.
+
+### Cách nghĩ
+
+- **Cách tổng quát:** chạy BFS từ mỗi đỉnh xuất phát để có khoảng cách tới mọi đỉnh, rồi chọn đỉnh tối ưu. Cách này đúng cho mọi đồ thị.
+- **Tận dụng cấu trúc:** mỗi đỉnh chỉ có một cạnh ra, nên từ một đỉnh chỉ có **đúng một con đường** đi tiếp. Tập đỉnh tới được là một đường thẳng, kết thúc ở đỉnh cụt hoặc rơi vào một chu trình. Không cần hàng đợi: chỉ cần "đi theo mũi tên" và đếm bước.
+- Khoảng cách lần đầu chạm tới một đỉnh trên con đường duy nhất ấy cũng là **khoảng cách ngắn nhất**. Gặp lại một đỉnh đã thăm nghĩa là đã vào chu trình, dừng ngay, nếu không sẽ lặp vô hạn.
+- **Tiêu chí chọn:** tối thiểu hóa `max(d1[i], d2[i])`, vì hai người cùng đi về điểm hẹn, người đến muộn hơn quyết định thời gian. Duyệt `i` tăng dần và chỉ cập nhật khi **nhỏ hơn ngặt** thì luật hòa (chỉ số nhỏ nhất) tự được đảm bảo.
+
+### Kiến thức cần có trước
+
+- Đồ thị hàm (functional graph): mỗi đỉnh tối đa một cạnh ra, giống danh sách liên kết, như [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141).
+- Mảng đánh dấu đã thăm để tránh lặp vô hạn trên chu trình.
+- Khái niệm khoảng cách trên đồ thị không trọng số (BFS).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `edges = [2, 2, 3, -1]`, `node1 = 0`, `node2 = 1`:
+
+```mermaid
+flowchart LR
+    N0(["0: d1 = 0"]) --> N2["2: d1 = 1, d2 = 1<br/>max = 1"]
+    N1(["1: d2 = 0"]) --> N2
+    N2 --> N3["3: d1 = 2, d2 = 2<br/>max = 2"]
+```
+
+Đỉnh 2 có `max = 1` nhỏ nhất nên là đáp án. Khi đường đi có chu trình, ví dụ `edges = [1, 2, 0]` từ đỉnh 0, việc đi theo mũi tên dừng khi quay lại đỉnh đã thăm:
+
+```mermaid
+flowchart TD
+    S["u = start, d = 0"] --> Q{"u khác -1 và<br/>u chưa thăm?"}
+    Q -- "Có" --> M["dist[u] = d<br/>d = d + 1, u = edges[u]"]
+    M --> Q
+    Q -- "Không" --> R(["Xong: có khoảng cách tới<br/>mọi đỉnh trên đường đi"])
+```
+
+Sau khi có `d1` và `d2`, duyệt `i` từ 0 tới `n − 1`, chỉ xét đỉnh mà cả hai đều tới được.
+
+### Các bước giải
+
+1. Hàm `distances(start)`: mảng toàn -1; đi từ `start` theo cạnh, ghi khoảng cách tăng dần, dừng khi gặp -1 hoặc đỉnh đã ghi.
+2. Tính `d1 = distances(node1)`, `d2 = distances(node2)`.
+3. Với `i` tăng dần, nếu `d1[i]` và `d2[i]` đều khác -1 và `max(d1[i], d2[i])` nhỏ hơn giá trị tốt nhất, cập nhật đáp án là `i`.
+4. Trả về đáp án (mặc định -1).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi lần đi thăm mỗi đỉnh tối đa một lần, cộng một lượt duyệt cuối.
+- **Bộ nhớ:** O(n) cho hai mảng khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- Đồ thị mà mỗi đỉnh có **một cạnh ra** là đồ thị hàm: đi từ một đỉnh luôn là một đường thẳng rồi (có thể) vào chu trình. Không cần BFS/DFS đầy đủ.
+- Luôn có điều kiện dừng khi gặp đỉnh đã thăm, nếu không sẽ lặp mãi trong chu trình.
+- "Hai người gặp nhau sớm nhất" là tối thiểu hóa **giá trị lớn hơn**, không phải tổng.
+- Luật hòa "chỉ số nhỏ nhất" xử lý gọn bằng duyệt tăng dần với so sánh ngặt.
+
+### Bài nâng cao gợi ý
+
+- [2360. Longest Cycle in a Graph](#p2360): cùng loại đồ thị, giờ đo độ dài chu trình dài nhất.
+- [2127. Maximum Employees to Be Invited to a Meeting](#p2127): đồ thị hàm nâng cao, kết hợp chu trình và chuỗi dài nhất đổ vào chu trình.
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): tìm điểm bắt đầu chu trình trên danh sách liên kết, chính là đồ thị hàm một đường đi.
+- [1971. Find if Path Exists in Graph](#p1971): bài tìm đường tổng quát, để so sánh với cấu trúc đặc biệt ở đây.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Depth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Depth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Depth-First Search, Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Depth-First Search, Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Depth-First Search, Graph Theory)
+- [332. Reconstruct Itinerary](#p0332) (Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p2360"></a>2360. Longest Cycle in a Graph
+
+**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-cycle-in-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/2360-longest-cycle-in-a-graph/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị có hướng `n` đỉnh, mỗi đỉnh có **tối đa một** cạnh đi ra. Trả về số đỉnh trên chu trình dài nhất, hoặc -1 nếu đồ thị không có chu trình.
+
+### Cách nghĩ
+
+- **Cách tổng quát:** tìm các thành phần liên thông mạnh (Tarjan, Kosaraju) rồi lấy thành phần lớn nhất có chu trình. Đúng, nhưng nặng nề so với cấu trúc rất đơn giản của đồ thị này.
+- **Tận dụng "một cạnh ra":** từ một đỉnh chỉ có một đường đi duy nhất. Đi theo mũi tên, đường đi hoặc dừng ở đỉnh cụt, hoặc **đâm vào một đỉnh đã thăm**. Mỗi thành phần có tối đa một chu trình, các nhánh khác chỉ là "đuôi" đổ vào chu trình.
+- **Câu hỏi then chốt:** khi đâm vào đỉnh đã thăm `u`, làm sao biết vừa khép một chu trình *mới*, hay chỉ nhập vào phần đã khám phá từ lượt trước? Và nếu là chu trình mới, dài bao nhiêu?
+- **Dấu thời gian toàn cục:** gán cho mỗi đỉnh một số thứ tự thăm tăng dần `time`, và nhớ `first` là thời điểm bắt đầu lượt đi hiện tại.
+  - Nếu `stamp[u] ≥ first`: `u` được thăm *trong chính lượt này*, tức đường đi vừa vòng lại, có chu trình mới với độ dài `time − stamp[u]`.
+  - Nếu `stamp[u] < first`: `u` thuộc lượt cũ, chu trình (nếu có) đã được đo rồi.
+- Mỗi đỉnh chỉ được gán dấu một lần, nên toàn bộ thuật toán O(n), không cần đệ quy và không đếm trùng chu trình.
+- **Cách khác:** dùng thuật toán Kahn (topo sort) xóa dần các đỉnh có bậc vào 0; phần còn lại chỉ gồm các chu trình, đi vòng từng cái để đo.
+
+### Kiến thức cần có trước
+
+- Đồ thị hàm và việc đi theo con trỏ `next`, như [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) và [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142).
+- Ý tưởng đánh dấu thời gian thăm trong DFS.
+- [2359. Find Closest Node to Given Two Nodes](#p2359): cách đi theo đường đi duy nhất trên cùng loại đồ thị.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `edges = [3, 3, 4, 2, 3]`: chu trình 2 → 4 → 3 → 2, và đỉnh 0, 1 là đuôi đổ vào.
+
+```mermaid
+flowchart LR
+    N0["0"] --> N3["3"]
+    N1["1"] --> N3
+    N3 --> N2["2"]
+    N2 --> N4["4"]
+    N4 --> N3
+```
+
+Lượt đi từ đỉnh 0 (`first = 1`): gán `0:1, 3:2, 2:3, 4:4`, rồi đâm vào 3 có `stamp = 2 ≥ 1`, nên độ dài chu trình `= 5 − 2 = 3`. Lượt từ đỉnh 1 (`first = 5`): gán `1:5`, đâm vào 3 có `stamp = 2 < 5`, là phần cũ nên bỏ qua.
+
+```mermaid
+flowchart TD
+    S["Đỉnh start chưa thăm<br/>first = time"] --> W{"u khác -1 và<br/>stamp[u] = 0?"}
+    W -- "Có" --> M["stamp[u] = time, time++<br/>u = edges[u]"]
+    M --> W
+    W -- "Không" --> C{"u khác -1 và<br/>stamp[u] ≥ first?"}
+    C -- "Có" --> L["Chu trình mới:<br/>best = max(best, time − stamp[u])"]
+    C -- "Không" --> K["Đỉnh cụt hoặc phần cũ: bỏ qua"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `stamp` toàn 0, `time = 1`, `best = -1`.
+2. Với mỗi đỉnh `start` chưa thăm: đặt `first = time`, đi theo cạnh và gán `stamp[u] = time++` cho tới khi gặp -1 hoặc đỉnh đã có dấu.
+3. Nếu dừng ở đỉnh `u ≠ -1` với `stamp[u] ≥ first`, cập nhật `best = max(best, time − stamp[u])`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi đỉnh được gán dấu đúng một lần, mỗi cạnh đi qua tối đa một lần.
+- **Bộ nhớ:** O(n) cho mảng dấu thời gian.
+
+### Sau bài này bạn nên biết
+
+- Trong đồ thị hàm, mỗi thành phần có **tối đa một chu trình**; đường đi từ bất kỳ đỉnh nào là "đuôi + chu trình".
+- **Dấu thời gian toàn cục + mốc bắt đầu lượt** phân biệt được "vòng lại trong lượt này" với "nhập vào phần cũ" mà không cần mảng trạng thái ba màu.
+- Độ dài chu trình bằng hiệu hai dấu thời gian, không cần đi vòng lại để đếm.
+- Tránh đệ quy sâu (n tới 10⁵) bằng cách đi lặp theo con trỏ.
+
+### Bài nâng cao gợi ý
+
+- [2127. Maximum Employees to Be Invited to a Meeting](#p2127): đồ thị hàm, cần cả chu trình dài nhất lẫn chuỗi đuôi dài nhất vào chu trình độ dài 2.
+- [802. Find Eventual Safe States](#p0802): phân biệt đỉnh nằm trên/dẫn vào chu trình với đỉnh an toàn.
+- [207. Course Schedule](#p0207): phát hiện chu trình trên đồ thị có hướng tổng quát bằng topo sort.
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): tìm điểm vào chu trình bằng hai con trỏ nhanh chậm.
+
+### Bài liên quan (cùng tag)
+
+- [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
+- [2127. Maximum Employees to Be Invited to a Meeting](#p2127) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
+
+---
+
+## <a id="p2368"></a>2368. Reachable Nodes With Restrictions
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/reachable-nodes-with-restrictions/) · [Lời giải 4 ngôn ngữ](../../medium/2368-reachable-nodes-with-restrictions/)
+
+### Bài toán hỏi gì
+
+Cho một cây vô hướng `n` đỉnh và một danh sách đỉnh bị cấm (không bao giờ có đỉnh 0). Đếm số đỉnh có thể đi tới từ đỉnh 0 mà không bước qua đỉnh bị cấm nào, tính cả đỉnh 0.
+
+### Cách nghĩ
+
+- **Nhận dạng:** đây là bài **tìm các đỉnh liên thông** từ một đỉnh nguồn, chỉ khác là một số đỉnh bị "xóa" khỏi đồ thị. Không cần gì cao siêu: BFS hoặc DFS từ đỉnh 0.
+- **Câu hỏi thiết kế:** làm sao để duyệt không bao giờ đi vào đỉnh cấm? Cách gọn nhất là **đánh dấu đỉnh cấm như đã thăm** ngay từ đầu. Khi đó thuật toán duyệt chuẩn tự né chúng, không cần thêm câu `if` riêng.
+- Vì là cây nên không có chu trình, nhưng đồ thị vô hướng nên vẫn cần mảng "đã thăm" để không quay lại đỉnh cha.
+- **Chọn BFS với hàng đợi:** cây có thể là một đường thẳng dài 10⁵ đỉnh; DFS đệ quy dễ tràn ngăn xếp trong Python, C# hoặc JS. Hàng đợi tường minh an toàn hơn.
+- **Cách khác:** hợp nhất (Union-Find) mọi cạnh có hai đầu đều được phép, rồi lấy kích thước thành phần chứa đỉnh 0.
+
+### Kiến thức cần có trước
+
+- Danh sách kề để biểu diễn đồ thị.
+- BFS/DFS trên đồ thị, như trong [200. Number of Islands](#p0200).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: cạnh `0-1, 1-2, 1-3, 0-4, 0-5, 5-6`, cấm `{4, 5}`:
+
+```mermaid
+flowchart TD
+    N0["0 (bắt đầu)"] --- N1["1"]
+    N0 --- N4["4 (cấm)"]
+    N0 --- N5["5 (cấm)"]
+    N1 --- N2["2"]
+    N1 --- N3["3"]
+    N5 --- N6["6 (bị chặn phía sau 5)"]
+```
+
+BFS chỉ lan qua `0 → 1 → 2, 3`, được 4 đỉnh. Đỉnh 6 không bị cấm nhưng vẫn không tới được vì đường duy nhất đi qua 5.
+
+Vòng lặp BFS:
+
+```mermaid
+flowchart TD
+    I["blocked = đỉnh cấm + đỉnh 0<br/>queue = [0]"] --> Q{"queue rỗng?"}
+    Q -- "Có" --> R(["Trả về count"])
+    Q -- "Không" --> P["u = lấy đầu queue<br/>count += 1"]
+    P --> V["Với mỗi láng giềng v chưa blocked:<br/>blocked[v] = true, đẩy v vào queue"]
+    V --> Q
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề từ các cạnh.
+2. Tạo mảng `blocked`, đặt `true` cho mọi đỉnh cấm và cho đỉnh 0.
+3. BFS từ 0: lấy đỉnh ra, đếm, đẩy các láng giềng chưa bị chặn và chặn chúng ngay khi đẩy.
+4. Trả về số đỉnh đã đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi đỉnh và mỗi cạnh được xét hằng số lần.
+- **Bộ nhớ:** O(n) cho danh sách kề, mảng đánh dấu và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **đánh dấu trước**: coi chướng ngại như "đã thăm" để tái sử dụng nguyên thuật toán duyệt.
+- Đánh dấu khi **đẩy vào** hàng đợi, không phải khi lấy ra, để một đỉnh không bị đẩy nhiều lần.
+- Ưu tiên duyệt lặp với hàng đợi/ngăn xếp tường minh khi đồ thị có thể sâu tới 10⁵.
+- Dùng mảng boolean thay cho set khi đỉnh được đánh số `0..n−1`: nhanh và gọn hơn.
+
+### Bài nâng cao gợi ý
+
+- [1971. Find if Path Exists in Graph](#p1971): bài liên thông cơ bản nhất, giải bằng BFS, DFS hoặc Union-Find.
+- [547. Number of Provinces](#p0547): đếm số thành phần liên thông thay vì kích thước một thành phần.
+- [1466. Reorder Routes to Make All Paths Lead to the City Zero](#p1466): duyệt cây từ đỉnh 0 nhưng có thêm thông tin hướng cạnh.
+
+### Bài liên quan (cùng tag)
+
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [690. Employee Importance](#p0690) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+
+---
+
+## <a id="p2374"></a>2374. Node With Highest Edge Score
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/node-with-highest-edge-score/) · [Lời giải 4 ngôn ngữ](../../medium/2374-node-with-highest-edge-score/)
+
+### Bài toán hỏi gì
+
+Trong một đồ thị có hướng, mỗi đỉnh `i` có đúng một cạnh đi ra, tới `edges[i]`. Điểm của một đỉnh là tổng nhãn của các đỉnh trỏ tới nó. Tìm đỉnh có điểm cao nhất; nếu hòa, chọn nhãn nhỏ nhất.
+
+### Cách nghĩ
+
+- **Đừng để chữ "đồ thị" đánh lừa:** không cần BFS, DFS hay tìm chu trình. Điểm của một đỉnh chỉ phụ thuộc các cạnh **đi vào** nó, và mỗi cạnh `i → edges[i]` đóng góp đúng `i` cho đích của nó.
+- **Ngây thơ:** với mỗi đỉnh `v`, duyệt toàn bộ `edges` để cộng các `i` trỏ tới `v`: O(n²). Chậm khi `n` tới 10⁵.
+- **Đảo góc nhìn:** thay vì mỗi đỉnh đi "thu" điểm, để mỗi cạnh tự "gửi" điểm cho đích. Một lượt duyệt là đủ: `score[edges[i]] += i`. Đây là mẫu **đếm/cộng dồn theo khóa**, giống đếm tần suất.
+- **Bẫy thứ nhất, tràn số:** nếu gần hết các đỉnh cùng trỏ vào một đỉnh, điểm là tổng `0 + 1 + ... + (n − 1)` ≈ 5 · 10⁹, vượt `int` 32 bit. Trong C# phải dùng `long`.
+- **Bẫy thứ hai, hòa điểm:** duyệt từ nhãn nhỏ tới lớn và chỉ thay khi điểm **lớn hơn hẳn**, thế là nhãn nhỏ được giữ lại khi hòa.
+
+### Kiến thức cần có trước
+
+- Mảng đếm / cộng dồn theo chỉ số.
+- Bậc vào (in-degree) của đồ thị có hướng, như trong [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `edges = [2, 0, 0, 2]`:
+
+```mermaid
+flowchart LR
+    N1["1"] -- "gửi 1" --> N0["0<br/>điểm 1 + 2 = 3"]
+    N2["2<br/>điểm 0 + 3 = 3"] -- "gửi 2" --> N0
+    N0 -- "gửi 0" --> N2
+    N3["3"] -- "gửi 3" --> N2
+```
+
+Đỉnh 0 và đỉnh 2 cùng 3 điểm, chọn nhãn nhỏ hơn là 0. Mỗi cạnh mang theo nhãn của đỉnh nguồn tới đỉnh đích.
+
+Chọn đỉnh tốt nhất:
+
+```mermaid
+flowchart TD
+    I["best = 0"] --> L["Xét v = 1, 2, ..., n − 1"]
+    L --> Q{"score[v] > score[best]?"}
+    Q -- "Có" --> U["best = v"]
+    Q -- "Không (kể cả bằng)" --> K["Giữ best"]
+    U --> L
+    K --> L
+```
+
+### Các bước giải
+
+1. Tạo mảng `score` gồm `n` số 0 (kiểu 64 bit).
+2. Với mỗi `i`, cộng `i` vào `score[edges[i]]`.
+3. `best = 0`; duyệt `v` từ 1 tới `n − 1`, nếu `score[v] > score[best]` thì `best = v`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(n) cho mảng điểm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu "**cạnh gửi điểm cho đích**": tính đại lượng theo cạnh vào bằng một lượt duyệt cạnh, không cần duyệt đồ thị.
+- Luôn ước lượng giá trị lớn nhất của tổng: tổng chỉ số tới 10⁵ đã vượt 32 bit.
+- Quy tắc hòa "nhỏ nhất" xử lý gọn bằng duyệt tăng dần và so sánh **nghiêm ngặt**.
+
+### Bài nâng cao gợi ý
+
+- [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997): dùng bậc vào và bậc ra để tìm một đỉnh đặc biệt.
+- [1791. Find Center of Star Graph](01-mang-va-bang-bam.md#p1791): đếm bậc của đỉnh, có thể chỉ cần nhìn hai cạnh.
+- [2360. Longest Cycle in a Graph](#p2360): cùng dạng đồ thị mỗi đỉnh một cạnh ra, nhưng lần này phải tìm chu trình.
+- [2359. Find Closest Node to Given Two Nodes](#p2359): đi theo cạnh ra duy nhất từ hai đỉnh và so khoảng cách.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Graph Theory, Hash Table)
+- [924. Minimize Malware Spread](#p0924) (Graph Theory, Hash Table)
+- [928. Minimize Malware Spread II](#p0928) (Graph Theory, Hash Table)
+- [947. Most Stones Removed with Same Row or Column](#p0947) (Graph Theory, Hash Table)
+- [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997) (Graph Theory, Hash Table)
+- [1311. Get Watched Videos by Your Friends](#p1311) (Graph Theory, Hash Table)
+
+---
+
+## <a id="p2392"></a>2392. Build a Matrix With Conditions
+
+**Độ khó:** Khó · **Tag:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/build-a-matrix-with-conditions/) · [Lời giải 4 ngôn ngữ](../../hard/2392-build-a-matrix-with-conditions/)
+
+### Bài toán hỏi gì
+
+Cần xếp các số từ `1` đến `k` vào một lưới `k x k` (mỗi số đúng một lần, ô còn lại là 0) sao cho thỏa hai danh sách ràng buộc: một danh sách nói số nào phải nằm ở **hàng cao hơn** số nào, danh sách kia nói số nào phải nằm ở **cột bên trái** số nào. Trả về một lưới hợp lệ bất kỳ, hoặc `[]` nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt `k` số vào `k²` ô rồi kiểm tra ràng buộc. Số cách đặt là cỡ `(k²)!/(k² - k)!`, vô vọng ngay cả với `k = 10`.
+- **Quan sát đầu tiên: hai chiều độc lập.** Ràng buộc hàng chỉ nói về *chỉ số hàng*, ràng buộc cột chỉ nói về *chỉ số cột*. Không có ràng buộc nào trộn hai chiều. Vậy bài toán 2D tách thành **hai bài toán 1D**: tìm một thứ tự hàng cho `1..k`, và một thứ tự cột cho `1..k`.
+- **Quan sát thứ hai: "a phải đứng trước b" chính là cạnh có hướng.** Một danh sách các cặp `[a, b]` là một đồ thị có hướng trên `1..k`, và một thứ tự trong đó mọi cạnh đi từ trước ra sau chính là **sắp xếp tô-pô**. Thứ tự đó tồn tại khi và chỉ khi đồ thị **không có chu trình**. Nếu `1` trên `2`, `2` trên `3`, `3` trên `1` thì vô nghiệm, không cần thử thêm.
+- **Quan sát thứ ba: dư chỗ.** Có `k` hàng cho `k` số, nên ta có thể cho mỗi số **một hàng riêng** (vị trí của nó trong thứ tự tô-pô) và **một cột riêng**. Hai số khác nhau không bao giờ trùng ô, và mọi ràng buộc "nghiêm ngặt" (cao hơn hẳn, trái hẳn) đều tự động đúng vì vị trí trong thứ tự là khác nhau.
+- Kết luận: chạy **thuật toán Kahn** hai lần, mỗi lần O(k + số ràng buộc), rồi đặt số `v` vào ô `[hàng(v), cột(v)]`.
+
+### Kiến thức cần có trước
+
+- Đồ thị có hướng, bậc vào (in-degree), danh sách kề.
+- Sắp xếp tô-pô bằng thuật toán Kahn (hàng đợi các đỉnh bậc vào 0) và cách nó phát hiện chu trình: nếu lấy ra ít hơn `k` đỉnh thì có chu trình.
+- Bài nền: [207. Course Schedule](#p0207) (chỉ hỏi có chu trình không) và [210. Course Schedule II](#p0210) (trả về thứ tự).
+
+### Ý tưởng và sơ đồ
+
+Quy trình tổng thể: hai lần sắp xếp tô-pô độc lập, rồi ghép lại.
+
+```mermaid
+flowchart TD
+    IN["k, rowConditions, colConditions"] --> R["Kahn trên đồ thị hàng<br/>→ hàng(v) cho mỗi v"]
+    IN --> C["Kahn trên đồ thị cột<br/>→ cột(v) cho mỗi v"]
+    R --> Q{"Cả hai đều xếp<br/>đủ k số?"}
+    C --> Q
+    Q -- "Không: có chu trình" --> E(["Trả về []"])
+    Q -- "Có" --> M["Lưới k x k toàn 0<br/>đặt v tại [hàng(v), cột(v)]"]
+    M --> OK(["Trả về lưới"])
+```
+
+Ví dụ `k = 3`, ràng buộc hàng `[1,2], [3,2]` (1 và 3 nằm trên 2), ràng buộc cột `[2,1], [3,2]` (3 trái 2, 2 trái 1):
+
+```mermaid
+flowchart LR
+    subgraph H["Đồ thị hàng"]
+        h1["1"] --> h2["2"]
+        h3["3"] --> h2
+    end
+    subgraph K["Đồ thị cột"]
+        k3["3"] --> k2["2"] --> k1["1"]
+    end
+    H --> TH["Thứ tự hàng: 1, 3, 2<br/>hàng(1)=0, hàng(3)=1, hàng(2)=2"]
+    K --> TC["Thứ tự cột: 3, 2, 1<br/>cột(3)=0, cột(2)=1, cột(1)=2"]
+    TH --> G["Lưới:<br/>[0,0,1]<br/>[3,0,0]<br/>[0,2,0]"]
+    TC --> G
+```
+
+Kiểm tra: `1` ở hàng 0, `3` ở hàng 1, cả hai đều trên `2` ở hàng 2. Theo cột, `3` (cột 0) trái `2` (cột 1), `2` trái `1` (cột 2). Đúng hết. Lưu ý đáp án không duy nhất: thứ tự hàng `3, 1, 2` cũng hợp lệ, nên bộ test của repo kiểm tra bằng tính chất chứ không so với một lưới cố định.
+
+### Các bước giải
+
+1. Viết hàm `topo(conditions)`: dựng danh sách kề và mảng bậc vào trên `1..k`; cho mọi đỉnh bậc vào 0 vào hàng đợi.
+2. Lần lượt lấy đỉnh ra khỏi hàng đợi, ghi `pos[v]` = số thứ tự lấy ra; giảm bậc vào các đỉnh kề, đỉnh nào về 0 thì cho vào hàng đợi.
+3. Nếu lấy ra đủ `k` đỉnh thì trả về `pos`, ngược lại trả về "không có" (có chu trình).
+4. Gọi `topo` cho ràng buộc hàng và ràng buộc cột; nếu một trong hai thất bại thì trả về `[]`.
+5. Tạo lưới `k x k` toàn 0, đặt `v` vào `[row[v]][col[v]]` với mọi `v`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k² + n + m): hai lần Kahn tốn O(k + n) và O(k + m), cộng O(k²) để tạo lưới.
+- **Bộ nhớ:** O(k² + n + m) cho lưới và hai đồ thị.
+
+### Sau bài này bạn nên biết
+
+- **Tách chiều:** khi ràng buộc trên từng tọa độ không ảnh hưởng nhau, hãy giải từng chiều riêng rồi ghép lại. Bài 2D "khó" trở thành hai bài 1D quen thuộc.
+- **"Trước/sau" = cạnh có hướng, "xếp được hay không" = có chu trình hay không.** Đây là tín hiệu nhận diện sắp xếp tô-pô.
+- Kahn vừa cho thứ tự vừa phát hiện chu trình trong cùng một lượt; không cần DFS tô màu riêng.
+- Ràng buộc có thể **lặp lại** (cùng một cặp xuất hiện hai lần): Kahn vẫn đúng vì bậc vào được tăng và giảm đúng số lần như nhau.
+- Đừng quên các số không xuất hiện trong ràng buộc nào: chúng có bậc vào 0 và phải được đưa vào hàng đợi từ đầu.
+
+### Bài nâng cao gợi ý
+
+- [210. Course Schedule II](#p0210): bài gốc về trả ra một thứ tự tô-pô hoặc báo vô nghiệm.
+- [1203. Sort Items by Groups Respecting Dependencies](#p1203): sắp xếp tô-pô hai tầng (giữa các nhóm và trong mỗi nhóm), khó hơn một bậc.
+- [2115. Find All Possible Recipes from Given Supplies](#p2115): Kahn trên đồ thị nguyên liệu, đỉnh có thể không bao giờ "mở khóa" được.
+- [1857. Largest Color Value in a Directed Graph](#p1857): kết hợp Kahn với quy hoạch động trên DAG và phát hiện chu trình.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
+- [1591. Strange Printer II](#p1591) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
+- [851. Loud and Rich](#p0851) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
+- [1632. Rank Transform of a Matrix](#p1632) (Array, Graph Theory, Matrix, Topological Sort)
+- [1728. Cat and Mouse II](#p1728) (Array, Graph Theory, Matrix, Topological Sort)
+- [2050. Parallel Courses III](#p2050) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)

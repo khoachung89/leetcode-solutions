@@ -95,6 +95,8 @@ flowchart TD
 | 2211 | [Count Collisions on a Road](#p2211) | Trung bình | Trim escaping cars at both ends, count the remaining movers |
 | 2281 | [Sum of Total Strength of Wizards](#p2281) | Khó | Monotonic stack for each minimum's range plus prefix sums of prefix sums |
 | 2289 | [Steps to Make Array Non-decreasing](#p2289) | Trung bình | Monotonic stack storing the step each value is removed |
+| 2334 | [Subarray With Elements Greater Than Varying Threshold](#p2334) | Khó | Monotonic stack: widest window per minimum |
+| 2375 | [Construct Smallest Number From DI String](#p2375) | Trung bình | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
 
 ---
 
@@ -4358,9 +4360,9 @@ flowchart LR
 - [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
 - [2211. Count Collisions on a Road](#p2211) (Simulation, Stack, String)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
+- [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
-- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
 
 ---
 
@@ -4860,9 +4862,9 @@ flowchart TD
 - [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
 - [1910. Remove All Occurrences of a Substring](#p1910) (Simulation, Stack, String)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
+- [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
-- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
 
 ---
 
@@ -5042,3 +5044,165 @@ Kiểm tra bằng mô phỏng: bước 1 xoá `3, 3, 8, 5`; bước 2 xoá số 
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [1019. Next Greater Node In Linked List](#p1019) (Array, Linked List, Monotonic Stack, Stack)
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Monotonic Stack, Stack)
+
+---
+
+## <a id="p2334"></a>2334. Subarray With Elements Greater Than Varying Threshold
+
+**Độ khó:** Khó · **Tag:** Array, Stack, Union-Find, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/subarray-with-elements-greater-than-varying-threshold/) · [Lời giải 4 ngôn ngữ](../../hard/2334-subarray-with-elements-greater-than-varying-threshold/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài `k` của một mảng con bất kỳ mà **mọi** phần tử đều lớn hơn `threshold / k`; nếu không có thì trả về −1. Có nhiều đáp án thì trả về đáp án nào cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi mảng con, tính min, kiểm tra: O(n²) với n tới 10⁵. Quá chậm.
+- **Rút gọn điều kiện:** "mọi phần tử > threshold / k" tương đương "**phần tử nhỏ nhất** > threshold / k", tức `min · k > threshold`. Chỉ min và độ dài quan trọng.
+- **Quan sát đơn điệu:** với cùng một giá trị min, mảng con **càng dài** thì ngưỡng `threshold / k` càng thấp, càng dễ thỏa. Vậy với mỗi phần tử `nums[i]` đóng vai min, chỉ cần xét cửa sổ **rộng nhất** mà nó vẫn là min.
+- Cửa sổ rộng nhất đó trải từ sau phần tử nhỏ hơn gần nhất bên trái đến trước phần tử nhỏ hơn gần nhất bên phải. Tìm "phần tử nhỏ hơn gần nhất" cho mọi vị trí là việc của **ngăn xếp đơn điệu**, O(n) tổng cộng. Đây đúng là khung của [84. Largest Rectangle in Histogram](#p0084).
+- **Vì sao đủ?** Mọi mảng con hợp lệ có một min tại vị trí `i`, và cửa sổ rộng nhất của `i` chứa nó, cùng min, dài hơn hoặc bằng, nên cũng hợp lệ. Vậy nếu không cửa sổ rộng nhất nào thỏa thì không có đáp án.
+- So sánh bằng phép nhân `nums[i] · k > threshold` để tránh chia số thực.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu tìm phần tử nhỏ hơn gần nhất, như [84. Largest Rectangle in Histogram](#p0084) hay [739. Daily Temperatures](#p0739).
+- Mẫu "mỗi phần tử làm min trên cửa sổ rộng nhất của nó": [907. Sum of Subarray Minimums](#p0907).
+- Chuyển bất đẳng thức có phép chia sang phép nhân.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 3, 4, 3, 1]`, `threshold = 6`:
+
+```mermaid
+flowchart TD
+    I0["i = 0, giá trị 1: cửa sổ cả mảng, k = 5<br/>1 · 5 = 5 ≤ 6, không được"] --> I1["i = 1, giá trị 3: cửa sổ [3, 4, 3], k = 3<br/>3 · 3 = 9 > 6"]
+    I1 --> R(["Trả về 3"])
+```
+
+Ngăn xếp tăng dần xác định biên của mỗi phần tử:
+
+```mermaid
+flowchart TD
+    S["Xét chỉ số i"] --> Q{"Đỉnh ngăn xếp có giá trị > nums[i]?"}
+    Q -- "Có" --> P["Lấy đỉnh ra: biên phải của nó là i"] --> Q
+    Q -- "Không" --> L["Biên trái của i = đỉnh hiện tại (hoặc −1)"]
+    L --> PU["Đẩy i vào ngăn xếp"]
+```
+
+Phần tử còn lại trong ngăn xếp khi kết thúc có biên phải là `n`.
+
+### Các bước giải
+
+1. Duyệt mảng với ngăn xếp chỉ số tăng dần theo giá trị; tính `left[i]` (gần nhất bên trái không lớn hơn, hoặc −1) và `right[i]` (gần nhất bên phải nhỏ hơn ngặt, hoặc `n`).
+2. Với mỗi `i`: `k = right[i] − left[i] − 1`; nếu `nums[i] · k > threshold` thì trả về `k`.
+3. Không có `i` nào thỏa: trả về −1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số được đẩy vào và lấy ra tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp và hai mảng biên.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "mọi phần tử của mảng con" thường quy về **min** (hoặc max) của mảng con.
+- Mẫu kinh điển: **liệt kê theo phần tử làm min**, mỗi phần tử một cửa sổ rộng nhất, tìm bằng ngăn xếp đơn điệu.
+- Xử lý giá trị bằng nhau: một phía dừng ở phần tử bằng, phía kia dừng ở phần tử nhỏ hơn ngặt. Ở bài này chỉ cần không bỏ sót; phần tử bằng bên trái sẽ có cửa sổ đầy đủ.
+- Tràn số: `nums[i] · k` tới khoảng 10¹⁴, cần `long` trong C#.
+- Bài cho phép nhiều đáp án: trả về đáp án đầu tiên tìm được là đủ.
+
+### Bài nâng cao gợi ý
+
+- [84. Largest Rectangle in Histogram](#p0084): diện tích hình chữ nhật lớn nhất, cùng khung "chiều cao làm min, cửa sổ rộng nhất".
+- [1856. Maximum Subarray Min-Product](#p1856): min nhân tổng mảng con, kết hợp ngăn xếp đơn điệu với tổng tiền tố.
+- [907. Sum of Subarray Minimums](#p0907): đếm số mảng con nhận mỗi phần tử làm min, phải xử lý giá trị bằng nhau thật cẩn thận.
+- [2104. Sum of Subarray Ranges](#p2104): áp dụng cùng kỹ thuật cho cả min và max.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p2375"></a>2375. Construct Smallest Number From DI String
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Stack, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-smallest-number-from-di-string/) · [Lời giải 4 ngôn ngữ](../../medium/2375-construct-smallest-number-from-di-string/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm `I` (chữ số kế tiếp lớn hơn) và `D` (chữ số kế tiếp nhỏ hơn) độ dài `n` mô tả `n + 1` chữ số. Dùng mỗi chữ số từ 1 tới 9 nhiều nhất một lần, hãy tạo số nhỏ nhất khớp với mẫu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị theo thứ tự từ điển (quay lui) và lấy hoán vị đầu tiên khớp mẫu. Với tối đa 9 chữ số, 9! ≈ 3,6 · 10⁵ hoán vị, vẫn chạy được. Nhưng có một lời giải tham lam O(n) rất đẹp.
+- **Điểm xuất phát:** muốn số nhỏ nhất thì chữ số nhỏ phải đứng trước. Viết sẵn `1 2 3 ... n+1`: dãy này đã thỏa **mọi** chữ `I`.
+- **Câu hỏi then chốt:** một đoạn `D` liên tiếp phá vỡ điều gì, và sửa rẻ nhất thế nào? Một đoạn `m` chữ `D` cần `m + 1` chữ số giảm dần. Cách sửa rẻ nhất là **đảo ngược đúng đoạn đó** trong dãy tăng: vẫn dùng đúng các chữ số nhỏ nhất có thể cho vị trí ấy, chỉ đổi thứ tự trong đoạn.
+- **Ngăn xếp làm việc đảo ngược:** đẩy chữ số tiếp theo vào ngăn xếp ở mỗi vị trí; khi gặp `I` (hoặc hết mẫu) thì lấy hết ra. Các chữ số được đẩy trong một đoạn `D` sẽ ra theo thứ tự ngược lại.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp (vào sau ra trước) và tính chất đảo ngược thứ tự.
+- Thứ tự từ điển: số nhỏ nhất là số có chữ số đầu nhỏ nhất, rồi tới chữ số thứ hai, ...
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `pattern = "IIIDIDDD"`: dãy gốc `1 2 3 4 5 6 7 8 9`, đảo các đoạn ứng với `D`:
+
+```mermaid
+flowchart LR
+    A["1 2 3 | 4 5 | 6 7 8 9"] --> B["đảo '4 5' (một D)"]
+    B --> C["đảo '6 7 8 9' (ba D)"]
+    C --> R(["1 2 3 5 4 9 8 7 6"])
+```
+
+Hoạt động của ngăn xếp:
+
+```mermaid
+flowchart TD
+    S["i = 0..n: đẩy chữ số i + 1"] --> Q{"i = n hoặc pattern[i] = 'I'?"}
+    Q -- "Có" --> P["Lấy hết ngăn xếp ra kết quả<br/>(đoạn D bị đảo ngược)"]
+    Q -- "Không ('D')" --> W["Giữ trong ngăn xếp, chờ tiếp"]
+    P --> S
+    W --> S
+```
+
+Với `"DDD"`: đẩy 1, 2, 3, 4 rồi mới lấy ra một lần, được `4321`.
+
+### Các bước giải
+
+1. Chuỗi kết quả rỗng, ngăn xếp rỗng.
+2. Với `i` từ 0 tới `n`: đẩy chữ số `i + 1`.
+3. Nếu `i == n` hoặc `pattern[i] == 'I'`: lấy hết ngăn xếp nối vào kết quả.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chữ số được đẩy và lấy ra một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Bắt đầu từ lời giải "tốt nhất khi không có ràng buộc" rồi sửa **cục bộ** chỗ vi phạm là một cách nghĩ tham lam mạnh.
+- Ngăn xếp là công cụ tự nhiên để **đảo ngược một đoạn** khi chưa biết đoạn dài bao nhiêu.
+- Quay lui vẫn là phương án dự phòng khi miền nhỏ (9 chữ số), hữu ích để kiểm tra lời giải tham lam.
+
+### Bài nâng cao gợi ý
+
+- [942. DI String Match](02-hai-con-tro.md#p0942): cùng mẫu `I`/`D` nhưng chỉ cần một hoán vị bất kỳ, tham lam với hai đầu.
+- [402. Remove K Digits](#p0402): tạo số nhỏ nhất bằng ngăn xếp đơn điệu.
+- [31. Next Permutation](02-hai-con-tro.md#p0031): tìm hoán vị kế tiếp theo thứ tự từ điển, nền tảng cho cách quay lui.
+- [60. Permutation Sequence](05-toan-va-bit.md#p0060): tìm hoán vị thứ k theo thứ tự từ điển mà không liệt kê hết.
+
+### Bài liên quan (cùng tag)
+
+- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
+- [402. Remove K Digits](#p0402) (Greedy, Stack, String)
+- [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](#p0921) (Greedy, Stack, String)
+- [936. Stamping The Sequence](04-xu-ly-chuoi.md#p0936) (Greedy, Stack, String)
+- [1081. Smallest Subsequence of Distinct Characters](#p1081) (Greedy, Stack, String)

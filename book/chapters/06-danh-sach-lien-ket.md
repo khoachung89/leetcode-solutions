@@ -3170,7 +3170,7 @@ flowchart TD
 
 - [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289) (Linked List, Simulation)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Linked List, Simulation)
+- [2326. Spiral Matrix IV](12-ma-tran-khoang-mo-phong.md#p2326) (Linked List, Simulation)
 - [2. Add Two Numbers](#p0002) (Linked List)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List)
 - [21. Merge Two Sorted Lists](#p0021) (Linked List)
-- [23. Merge k Sorted Lists](#p0023) (Linked List)

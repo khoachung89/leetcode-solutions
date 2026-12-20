@@ -73,6 +73,7 @@ flowchart TD
 | 2231 | [Largest Number After Digit Swaps by Parity](#p2231) | Dễ | Sort each parity's digits descending and refill their positions |
 | 2233 | [Maximum Product After K Increments](#p2233) | Trung bình | Greedy: raise the minimum, done in bulk by leveling a sorted prefix |
 | 2274 | [Maximum Consecutive Floors Without Special Floors](#p2274) | Trung bình | Sort and take the largest gap |
+| 2386 | [Find the K-Sum of an Array](#p2386) | Khó | Max sum minus the k-th smallest loss, found with a min-heap |
 
 ---
 
@@ -157,8 +158,8 @@ flowchart TD
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Bucket Sort, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Bucket Sort, Sorting)
+- [2343. Query Kth Smallest Trimmed Number](04-xu-ly-chuoi.md#p2343) (Array, Radix Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 
 ---
 
@@ -241,8 +242,8 @@ flowchart LR
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [2343. Query Kth Smallest Trimmed Number](04-xu-ly-chuoi.md#p2343) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
-- [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
 
 ---
 
@@ -496,7 +497,7 @@ flowchart TD
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Quickselect, Sorting)
 - [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Quickselect, Sorting)
 - [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Quickselect, Sorting)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
+- [2343. Query Kth Smallest Trimmed Number](04-xu-ly-chuoi.md#p2343) (Array, Divide and Conquer, Quickselect, Sorting)
 
 ---
 
@@ -919,11 +920,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [2343. Query Kth Smallest Trimmed Number](04-xu-ly-chuoi.md#p2343) (Array, Divide and Conquer, Heap (Priority Queue), Radix Sort, Sorting)
 - [164. Maximum Gap](#p0164) (Array, Bucket Sort, Radix Sort, Sorting)
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Bucket Sort, Heap (Priority Queue), Sorting)
-- [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1007,8 +1008,8 @@ flowchart LR
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [2343. Query Kth Smallest Trimmed Number](04-xu-ly-chuoi.md#p2343) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
-- [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
 
 ---
 
@@ -1890,7 +1891,7 @@ flowchart TD
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Matrix, Prefix Sum, Sorting)
 - [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
-- [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [2343. Query Kth Smallest Trimmed Number](04-xu-ly-chuoi.md#p2343) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 
 ---
 
@@ -2065,10 +2066,10 @@ flowchart TD
 
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
 - [1606. Find Servers That Handled Most Number of Requests](#p1606) (Array, Heap (Priority Queue), Simulation)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Heap (Priority Queue), Simulation)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
-- [215. Kth Largest Element in an Array](#p0215) (Array, Heap (Priority Queue))
 
 ---
 
@@ -2752,7 +2753,7 @@ flowchart TD
 - [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): mẫu hai đống kinh điển, ranh giới ở giữa thay vì ở vị trí tăng dần.
 - [703. Kth Largest Element in a Stream](15-thiet-ke-cau-truc-du-lieu.md#p0703): chỉ cần một đống vì `k` cố định.
 - [480. Sliding Window Median](03-cua-so-truot.md#p0480): hai đống cộng thêm việc xoá phần tử khỏi cửa sổ, khó hơn hẳn.
-- [2353. Design a Food Rating System](https://leetcode.com/problems/design-a-food-rating-system/): cũng xếp hạng theo điểm rồi theo tên, có thêm cập nhật điểm.
+- [2353. Design a Food Rating System](15-thiet-ke-cau-truc-du-lieu.md#p2353): cũng xếp hạng theo điểm rồi theo tên, có thêm cập nhật điểm.
 
 ### Bài liên quan (cùng tag)
 
@@ -3319,3 +3320,92 @@ flowchart TD
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p2386"></a>2386. Find the K-Sum of an Array
+
+**Độ khó:** Khó · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-k-sum-of-an-array/) · [Lời giải 4 ngôn ngữ](../../hard/2386-find-the-k-sum-of-an-array/)
+
+### Bài toán hỏi gì
+
+Xét tổng của tất cả `2ⁿ` dãy con của một mảng số nguyên (dãy con rỗng có tổng 0). Sắp các tổng này giảm dần (giữ cả các giá trị trùng nhau) và trả về tổng đứng ở vị trí thứ `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê `2ⁿ` tổng rồi sắp xếp: không thể với n = 10⁵. Nhưng `k ≤ 2000` nhỏ, gợi ý rằng ta chỉ cần sinh ra **k tổng lớn nhất** theo đúng thứ tự.
+- **Bước 1: tổng lớn nhất.** Lấy mọi số dương: `maxSum`. Đây chắc chắn là tổng thứ nhất.
+- **Bước 2: đổi sang "mất mát".** Mọi dãy con khác đều là `maxSum` trừ đi một lượng mất mát: **bỏ** một số dương `x` làm mất `x`, **thêm** một số âm `x` cũng làm mất `|x|`. Hai loại thao tác này hóa ra giống nhau: chọn một tập con của các giá trị `|x|` để trừ. Và mỗi dãy con ứng với **đúng một** tập con như vậy.
+- Vậy bài toán trở thành: tìm **tổng tập con nhỏ thứ k** của mảng `c` = các `|x|` đã sắp xếp tăng, mọi phần tử không âm. Đáp án = `maxSum −` giá trị đó.
+- **Bước 3: sinh tổng tập con theo thứ tự tăng.** Dùng min-heap với trạng thái `(tổng, i)` trong đó `i` là chỉ số lớn nhất đã dùng. Từ `(s, i)` sinh hai con:
+  - **Thêm** `c[i+1]`: `(s + c[i+1], i+1)`.
+  - **Thay** `c[i]` bằng `c[i+1]`: `(s − c[i] + c[i+1], i+1)`.
+  Mỗi tập con khác rỗng được sinh ra **đúng một lần** (cây sinh không trùng lặp), và con luôn **không nhỏ hơn** cha vì `c` tăng dần. Do đó heap lấy ra các tổng theo đúng thứ tự tăng, giống Dijkstra trên một cây.
+- Tập rỗng (tổng 0) là nhỏ nhất thứ nhất; ta đặt `(c[0], 0)` vào heap rồi lấy ra `k − 1` lần.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên (min-heap), như ở [215. Kth Largest Element in an Array](#p0215).
+- Liệt kê tập con, như ở [78. Subsets](09-quay-lui.md#p0078).
+- Kỹ thuật "sinh phần tử thứ k bằng heap" từ các trạng thái có thứ tự, như ở [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023).
+
+### Ý tưởng và sơ đồ
+
+Cây sinh tập con với `c = [a, b, c]` (sắp tăng). Mỗi nút là một tập con, hai cạnh là "thêm" và "thay":
+
+```mermaid
+flowchart TD
+    R["{a}"] -- "thêm" --> AB["{a, b}"]
+    R -- "thay" --> B["{b}"]
+    AB -- "thêm" --> ABC["{a, b, c}"]
+    AB -- "thay" --> AC["{a, c}"]
+    B -- "thêm" --> BC["{b, c}"]
+    B -- "thay" --> C["{c}"]
+```
+
+Đủ 7 tập con khác rỗng, không trùng lần nào. Ví dụ `nums = [2, 4, −2]`, `k = 5`: `maxSum = 6`, `c = [2, 2, 4]`.
+
+```mermaid
+flowchart LR
+    S["Mất mát thứ 1: 0<br/>heap: (2, 0)"] --> P1["Lấy (2, 0)<br/>thêm (4, 1), (2, 1)"]
+    P1 --> P2["Lấy (2, 1)<br/>thêm (6, 2), (4, 2)"]
+    P2 --> P3["Lấy (4, 1)<br/>thêm (8, 2), (6, 2)"]
+    P3 --> P4["Lấy (4, 2)<br/>mất mát thứ 5 = 4"]
+    P4 --> R(["6 − 4 = 2"])
+```
+
+Các mất mát theo thứ tự: 0, 2, 2, 4, 4, ... nên tổng thứ 5 là `6 − 4 = 2`.
+
+### Các bước giải
+
+1. Tính `maxSum` = tổng các số dương; tạo `c` = trị tuyệt đối đã sắp tăng.
+2. Đẩy `(c[0], 0)` vào min-heap; đặt `loss = 0`.
+3. Lặp `k − 1` lần: lấy `(s, i)`, gán `loss = s`; nếu `i + 1 < n` thì đẩy `(s + c[i+1], i+1)` và `(s − c[i] + c[i+1], i+1)`.
+4. Trả về `maxSum − loss` (dùng số 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + k log k): sắp xếp một lần, mỗi lần lấy ra đẩy tối đa hai phần tử.
+- **Bộ nhớ:** O(n + k).
+
+### Sau bài này bạn nên biết
+
+- **Biến đổi bài toán:** "k tổng lớn nhất có số âm" thành "k tổng nhỏ nhất của các số không âm" nhờ đổi sang mất mát so với cực đại.
+- Mẫu **thêm / thay phần tử cuối** sinh mọi tập con của mảng đã sắp xếp theo thứ tự tăng, không trùng lặp.
+- Khi `k` nhỏ còn không gian lớn, hãy **sinh lười** bằng heap thay vì liệt kê hết.
+- Bẫy: tổng tới 10¹⁴ nên phải dùng 64 bit; nhớ tập rỗng là phần tử thứ nhất nên chỉ lấy ra `k − 1` lần.
+
+### Bài nâng cao gợi ý
+
+- [373. Find K Pairs with Smallest Sums](#p0373): sinh k cặp nhỏ nhất bằng heap, mỗi trạng thái sinh trạng thái kế tiếp.
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): heap trên nhiều dãy đã sắp xếp.
+- [1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows](08-tim-kiem-nhi-phan.md#p1439): tổng nhỏ thứ k khi chọn một phần tử mỗi hàng.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Array, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue), Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Heap (Priority Queue), Sorting)

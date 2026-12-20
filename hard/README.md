@@ -1,6 +1,6 @@
 # Hard problems
 
-399 solved. Back to the [main index](../README.md).
+419 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -403,3 +403,23 @@
 | 2286 | [Booking Concert Tickets in Groups](2286-booking-concert-tickets-in-groups/solution.md) | Hard | Binary Search, Design, Binary Indexed Tree, Segment Tree | Segment tree of max and sum of free seats per row, with a first-non-full-row pointer |
 | 2290 | [Minimum Obstacle Removal to Reach Corner](2290-minimum-obstacle-removal-to-reach-corner/solution.md) | Hard | Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm | 0-1 BFS with a deque on a grid |
 | 2296 | [Design a Text Editor](2296-design-a-text-editor/solution.md) | Hard | Linked List, String, Stack, Design, Simulation, Doubly-Linked List | Two stacks split at the cursor |
+| 2301 | [Match Substring After Replacement](2301-match-substring-after-replacement/solution.md) | Hard | Array, Hash Table, String, String Matching | Brute-force window check with a replacement lookup table |
+| 2302 | [Count Subarrays With Score Less Than K](2302-count-subarrays-with-score-less-than-k/solution.md) | Hard | Array, Binary Search, Sliding Window, Prefix Sum | Variable-size sliding window counting subarrays per right end |
+| 2306 | [Naming a Company](2306-naming-a-company/solution.md) | Hard | Array, Hash Table, String, Bit Manipulation, Enumeration | Group suffixes by first letter and count pairs of letter groups |
+| 2312 | [Selling Pieces of Wood](2312-selling-pieces-of-wood/solution.md) | Hard | Array, Dynamic Programming, Memoization | 2D interval DP over every cut |
+| 2318 | [Number of Distinct Roll Sequences](2318-number-of-distinct-roll-sequences/solution.md) | Hard | Dynamic Programming, Memoization | DP over the last two rolls |
+| 2321 | [Maximum Score Of Spliced Array](2321-maximum-score-of-spliced-array/solution.md) | Hard | Array, Dynamic Programming | Kadane on the difference array |
+| 2322 | [Minimum Score After Removals on a Tree](2322-minimum-score-after-removals-on-a-tree/solution.md) | Hard | Array, Bit Manipulation, Tree, Depth-First Search | Subtree XOR with DFS entry/exit times |
+| 2328 | [Number of Increasing Paths in a Grid](2328-number-of-increasing-paths-in-a-grid/solution.md) | Hard | Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix | DP over cells sorted by value (topological order) |
+| 2334 | [Subarray With Elements Greater Than Varying Threshold](2334-subarray-with-elements-greater-than-varying-threshold/solution.md) | Hard | Array, Stack, Union-Find, Monotonic Stack | Monotonic stack: widest window per minimum |
+| 2338 | [Count the Number of Ideal Arrays](2338-count-the-number-of-ideal-arrays/solution.md) | Hard | Math, Dynamic Programming, Combinatorics, Number Theory, Prime Factorization, Fermat's Little Theorem | Per last value, stars and bars on each prime exponent |
+| 2344 | [Minimum Deletions to Make Array Divisible](2344-minimum-deletions-to-make-array-divisible/solution.md) | Hard | Array, Math, Sorting, Heap (Priority Queue), Number Theory, Euclidean Algorithm, Greatest Common Divisor | GCD of the targets, smallest divisor in nums, count smaller elements |
+| 2350 | [Shortest Impossible Sequence of Rolls](2350-shortest-impossible-sequence-of-rolls/solution.md) | Hard | Array, Hash Table, Greedy | Greedy: count blocks that contain every face |
+| 2354 | [Number of Excellent Pairs](2354-number-of-excellent-pairs/solution.md) | Hard | Array, Hash Table, Binary Search, Bit Manipulation | Bit-count identity, then count buckets by popcount |
+| 2360 | [Longest Cycle in a Graph](2360-longest-cycle-in-a-graph/solution.md) | Hard | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm | Walk each functional-graph path once with global timestamps |
+| 2366 | [Minimum Replacements to Sort the Array](2366-minimum-replacements-to-sort-the-array/solution.md) | Hard | Array, Math, Greedy | Greedy right to left, splitting into the fewest even pieces |
+| 2376 | [Count Special Integers](2376-count-special-integers/solution.md) | Hard | Math, Dynamic Programming | Digit counting with permutations of unused digits |
+| 2382 | [Maximum Segment Sum After Removals](2382-maximum-segment-sum-after-removals/solution.md) | Hard | Array, Union-Find, Prefix Sum, Ordered Set | Reverse the removals and merge segments with union-find |
+| 2386 | [Find the K-Sum of an Array](2386-find-the-k-sum-of-an-array/solution.md) | Hard | Array, Sorting, Heap (Priority Queue) | Max sum minus the k-th smallest loss, found with a min-heap |
+| 2392 | [Build a Matrix With Conditions](2392-build-a-matrix-with-conditions/solution.md) | Hard | Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph | Two independent topological sorts (rows and columns) |
+| 2398 | [Maximum Number of Robots Within Budget](2398-maximum-number-of-robots-within-budget/solution.md) | Hard | Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue | Sliding window with a monotonic deque for the maximum |

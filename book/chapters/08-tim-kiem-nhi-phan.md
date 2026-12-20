@@ -98,6 +98,8 @@ flowchart TD
 | 2187 | [Minimum Time to Complete Trips](#p2187) | Trung bình | Binary search on the answer |
 | 2226 | [Maximum Candies Allocated to K Children](#p2226) | Trung bình | Binary search on the answer |
 | 2300 | [Successful Pairs of Spells and Potions](#p2300) | Trung bình | Sort potions, binary search the ceiling threshold per spell |
+| 2332 | [The Latest Time to Catch a Bus](#p2332) | Trung bình | Sorting and boarding simulation with two pointers |
+| 2389 | [Longest Subsequence With Limited Sum](#p2389) | Dễ | Sort, prefix sums, upper-bound binary search |
 
 ---
 
@@ -1447,8 +1449,8 @@ flowchart LR
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum)
+- [2389. Longest Subsequence With Limited Sum](#p2389) (Array, Binary Search, Greedy, Prefix Sum)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
-- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -2676,7 +2678,7 @@ flowchart TD
 
 - [1365. How Many Numbers Are Smaller Than the Current Number](01-mang-va-bang-bam.md#p1365): cùng mẫu đếm theo giá trị + tổng tiền tố trên miền giá trị nhỏ.
 - [1385. Find the Distance Value Between Two Arrays](#p1385): đếm phần tử thỏa điều kiện so sánh, giải gọn bằng sắp xếp + tìm kiếm nhị phân.
-- [2389. Longest Subsequence With Limited Sum](https://leetcode.com/problems/longest-subsequence-with-limited-sum/): sắp xếp, tổng tiền tố rồi tìm kiếm nhị phân cho từng truy vấn.
+- [2389. Longest Subsequence With Limited Sum](#p2389): sắp xếp, tổng tiền tố rồi tìm kiếm nhị phân cho từng truy vấn.
 - [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): luyện thêm việc biến phần tử thành "tần suất" rồi xử lý trên đó.
 
 ### Bài liên quan (cùng tag)
@@ -3524,11 +3526,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1686. Stone Game VI](11-tham-lam.md#p1686) (Array, Greedy, Heap (Priority Queue), Math, Sorting)
+- [2333. Minimum Sum of Squared Difference](11-tham-lam.md#p2333) (Array, Binary Search, Greedy, Heap (Priority Queue), Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
-- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -3776,10 +3778,10 @@ flowchart TD
 
 - [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Binary Search, Greedy, Math)
 - [1739. Building Boxes](05-toan-va-bit.md#p1739) (Binary Search, Greedy, Math)
+- [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358) (Binary Search, Greedy, Math)
 - [69. Sqrt(x)](#p0069) (Binary Search, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
 - [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
-- [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
 
 ---
 
@@ -4015,7 +4017,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [34. Find First and Last Position of Element in Sorted Array](#p0034): luyện chắc tìm cận dưới và cận trên trên mảng đã sắp xếp, công cụ chính của bài này.
-- [2389. Longest Subsequence With Limited Sum](https://leetcode.com/problems/longest-subsequence-with-limited-sum/): sắp xếp, tổng tiền tố rồi tìm nhị phân cho từng truy vấn, cùng tinh thần "mỗi truy vấn một lần tìm nhị phân".
+- [2389. Longest Subsequence With Limited Sum](#p2389): sắp xếp, tổng tiền tố rồi tìm nhị phân cho từng truy vấn, cùng tinh thần "mỗi truy vấn một lần tìm nhị phân".
 - [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): sắp xếp hai danh sách mốc rồi đếm bằng tìm nhị phân cho từng người xem.
 - [1300. Sum of Mutated Array Closest to Target](#p1300): kết hợp sắp xếp, tổng tiền tố và tìm kiếm trên giá trị.
 
@@ -4026,7 +4028,7 @@ flowchart TD
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Prefix Sum, Sorting)
 - [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Prefix Sum, Sorting)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Prefix Sum, Sorting)
-- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [2389. Longest Subsequence With Limited Sum](#p2389) (Array, Binary Search, Prefix Sum, Sorting)
 
 ---
 
@@ -5011,7 +5013,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [2389. Longest Subsequence With Limited Sum](https://leetcode.com/problems/longest-subsequence-with-limited-sum/): sắp xếp, tổng tiền tố rồi tìm kiếm nhị phân cho từng truy vấn.
+- [2389. Longest Subsequence With Limited Sum](#p2389): sắp xếp, tổng tiền tố rồi tìm kiếm nhị phân cho từng truy vấn.
 - [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): đếm bằng hai lần tìm kiếm nhị phân trên mảng đã sắp xếp.
 - [1855. Maximum Distance Between a Pair of Values](02-hai-con-tro.md#p1855): hai con trỏ hoặc tìm kiếm nhị phân trên mảng đơn điệu.
 - [1385. Find the Distance Value Between Two Arrays](#p1385): sắp xếp một mảng, tìm kiếm nhị phân cho từng phần tử mảng kia.
@@ -5024,3 +5026,175 @@ flowchart TD
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Sorting, Two Pointers)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p2332"></a>2332. The Latest Time to Catch a Bus
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/the-latest-time-to-catch-a-bus/) · [Lời giải 4 ngôn ngữ](../../medium/2332-the-latest-time-to-catch-a-bus/)
+
+### Bài toán hỏi gì
+
+Các xe buýt rời bến ở những thời điểm cho trước, mỗi xe chở tối đa `capacity` người; hành khách lên xe theo thứ tự đến, xe nhận người đến không muộn hơn giờ xe chạy cho tới khi đầy. Tìm thời điểm **muộn nhất** bạn có thể đến bến mà vẫn lên được một xe, với điều kiện không trùng thời điểm đến của bất kỳ hành khách nào.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng thời điểm `t` từ lớn xuống nhỏ, mỗi lần mô phỏng lại toàn bộ việc lên xe. Thời gian tới 10⁹ nên không thể thử hết.
+- **Quan sát 1:** sau khi **sắp xếp**, việc lên xe là một mô phỏng tuyến tính với một con trỏ vào hàng hành khách. Ta biết chính xác ai lên xe nào.
+- **Quan sát 2:** đến muộn nhất thì chỉ có thể là xe **cuối cùng**. Xét xe cuối:
+  - Nếu xe cuối **còn chỗ**, đến đúng giờ xe chạy là lên được: ứng viên là giờ xe cuối.
+  - Nếu xe cuối **đầy**, bạn phải chen trước người cuối cùng lên xe đó: đến đúng lúc người đó đến thì (nếu được phép) bạn đứng trước họ.
+- **Quan sát 3:** ứng viên có thể trùng giờ của một hành khách. Khi đó lùi đi 1 đơn vị. Vì hành khách đã sắp xếp, các giờ trùng chỉ có thể là những người lên xe ngay trước đó trong hàng, nên chỉ cần lùi con trỏ song song. Đến sớm hơn chỉ giúp bạn đứng trước nhiều người hơn, nên giờ trống đầu tiên tìm được là hợp lệ.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và mô phỏng với hai con trỏ (một chạy trên xe, một trên hành khách).
+- Lập luận "chỉ xét trường hợp biên" (xe cuối) thay vì mọi khả năng.
+- Bài tham lam xếp chỗ tương tự: [881. Boats to Save People](02-hai-con-tro.md#p0881).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `buses = [10, 20]`, `passengers = [2, 17, 18, 19]`, `capacity = 2`:
+
+```mermaid
+flowchart TD
+    B1["Xe 10: nhận 2 → còn 1 chỗ<br/>17 đến muộn, dừng"] --> B2["Xe 20: nhận 17, 18 → đầy"]
+    B2 --> C["Xe cuối đầy: ứng viên = giờ người cuối lên = 18"]
+    C --> D1["18 trùng hành khách → lùi còn 17"]
+    D1 --> D2["17 trùng hành khách → lùi còn 16"]
+    D2 --> E(["16 trống → đáp án 16"])
+```
+
+Quyết định ứng viên và vòng lùi:
+
+```mermaid
+flowchart TD
+    S["Mô phỏng xong, j = số người đã lên"] --> Q{"Xe cuối còn chỗ?"}
+    Q -- "Có" --> A1["ans = giờ xe cuối"]
+    Q -- "Không" --> A2["ans = passengers[j − 1]"]
+    A1 --> L{"j > 0 và passengers[j − 1] == ans?"}
+    A2 --> L
+    L -- "Có" --> DEC["ans −= 1, j −= 1"] --> L
+    L -- "Không" --> R(["Trả về ans"])
+```
+
+### Các bước giải
+
+1. Sắp xếp `buses` và `passengers`.
+2. Với mỗi xe, cho lên tối đa `capacity` người có giờ đến ≤ giờ xe chạy, tăng con trỏ `j`; ghi nhớ số chỗ còn trống của xe cuối.
+3. Ứng viên: giờ xe cuối nếu còn chỗ, ngược lại `passengers[j − 1]`.
+4. Trong khi `j > 0` và `passengers[j − 1]` bằng ứng viên: giảm ứng viên và `j`.
+5. Trả về ứng viên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(b log b + p log p) cho sắp xếp; mô phỏng và vòng lùi là tuyến tính.
+- **Bộ nhớ:** O(1) bộ nhớ phụ ngoài sắp xếp tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Bài "muộn nhất / lớn nhất mà vẫn được" thường chỉ cần xét **trường hợp biên** (xe cuối, người cuối).
+- Mô phỏng chính xác trước, rồi mới suy luận trên kết quả mô phỏng.
+- Lỗi hay gặp: quên trường hợp xe cuối còn chỗ, hoặc quên rằng ứng viên có thể trùng **nhiều** hành khách liên tiếp.
+- Hàng đợi theo thứ tự đến + sức chứa = hai con trỏ trên mảng đã sắp xếp.
+
+### Bài nâng cao gợi ý
+
+- [881. Boats to Save People](02-hai-con-tro.md#p0881): tham lam ghép người lên thuyền bằng hai con trỏ trên mảng đã sắp xếp.
+- [2187. Minimum Time to Complete Trips](#p2187): tìm kiếm nhị phân trên thời gian, một cách khác để giải bài "thời điểm tối ưu".
+- [1870. Minimum Speed to Arrive on Time](#p1870): tìm kiếm nhị phân trên đáp án kết hợp mô phỏng lịch trình.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p2389"></a>2389. Longest Subsequence With Limited Sum
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-with-limited-sum/) · [Lời giải 4 ngôn ngữ](../../easy/2389-longest-subsequence-with-limited-sum/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên dương và nhiều truy vấn. Với mỗi truy vấn `q`, cần biết ta lấy được **nhiều phần tử nhất** là bao nhiêu (theo dạng dãy con) sao cho tổng các phần tử được lấy không vượt quá `q`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, thử mọi tập con: O(2ⁿ). Hoàn toàn bất khả thi.
+- **Quan sát 1: thứ tự không quan trọng.** Đề nói "dãy con", nhưng điều kiện chỉ dính tới **tổng**, mà tổng thì không phụ thuộc thứ tự. Vậy thực chất ta chọn một **tập con**, và được phép sắp xếp mảng thoải mái.
+- **Quan sát 2: tham lam.** Muốn nhét được nhiều món nhất vào một "ngân sách", hãy lấy các món **rẻ nhất trước**. Nếu một lời giải tối ưu có chứa phần tử lớn `y` mà bỏ qua phần tử nhỏ hơn `x`, đổi `y` lấy `x` thì tổng giảm, số lượng giữ nguyên: không bao giờ tệ hơn.
+- Vậy sau khi sắp xếp, lời giải tốt nhất gồm `k` phần tử luôn là `k` phần tử **đầu tiên**, có tổng là **tổng tiền tố** `prefix[k-1]`.
+- **Quan sát 3: đơn điệu.** Các phần tử đều dương nên tổng tiền tố **tăng dần**. Câu hỏi "có bao nhiêu tổng tiền tố ≤ q" chính là **upper bound**, giải bằng tìm kiếm nhị phân O(log n) cho mỗi truy vấn.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tổng tiền tố.
+- Tìm kiếm nhị phân dạng lower bound / upper bound, như [35. Search Insert Position](#p0035) hay [34. Find First and Last Position of Element in Sorted Array](#p0034).
+- Lập luận tham lam bằng **đổi chỗ** (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 5, 2, 1]`: sắp xếp thành `[1, 2, 4, 5]`, tổng tiền tố là `[1, 3, 7, 12]`.
+
+```mermaid
+flowchart LR
+    A["nums = [4, 5, 2, 1]"] --> B["Sắp xếp<br/>[1, 2, 4, 5]"]
+    B --> C["Tổng tiền tố<br/>[1, 3, 7, 12]"]
+    C --> Q1["q = 3: tổng ≤ 3 là 1, 3<br/>→ 2 phần tử"]
+    C --> Q2["q = 10: 1, 3, 7<br/>→ 3 phần tử"]
+    C --> Q3["q = 21: cả bốn<br/>→ 4 phần tử"]
+```
+
+Tìm kiếm nhị phân upper bound: tìm chỉ số đầu tiên có tổng tiền tố **lớn hơn** `q`; chỉ số đó chính là số tổng tiền tố `≤ q`.
+
+```mermaid
+flowchart TD
+    I["lo = 0, hi = n"] --> L{"lo < hi?"}
+    L -- "Không" --> R(["Đáp án = lo"])
+    L -- "Có" --> M["mid = (lo + hi) / 2"]
+    M --> C{"prefix[mid] ≤ q?"}
+    C -- "Có" --> U["lo = mid + 1"]
+    C -- "Không" --> H["hi = mid"]
+    U --> L
+    H --> L
+```
+
+### Các bước giải
+
+1. Sắp xếp `nums` tăng dần.
+2. Dựng mảng tổng tiền tố `prefix[i] = nums[0] + ... + nums[i]`.
+3. Với mỗi truy vấn `q`, tìm kiếm nhị phân chỉ số đầu tiên có `prefix[i] > q`; ghi chỉ số đó vào kết quả.
+4. Trả về danh sách kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log n): sắp xếp một lần, mỗi truy vấn một lần tìm kiếm nhị phân.
+- **Bộ nhớ:** O(n) cho mảng tổng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Khi đề nói "dãy con" nhưng điều kiện chỉ phụ thuộc **tổng** (hay tích, max...), hãy tự hỏi: thứ tự có thật sự quan trọng không? Nếu không, cứ sắp xếp.
+- Mẫu "**lấy nhiều nhất dưới một ngân sách**" → lấy rẻ nhất trước, rồi đếm bằng tổng tiền tố.
+- Tổng tiền tố của số dương là dãy tăng: mọi câu hỏi "bao nhiêu phần đầu thỏa ngưỡng" đều trả lời được bằng tìm kiếm nhị phân.
+- Phân biệt upper bound (`> q`) và lower bound (`≥ q`): ở đây tổng **bằng** `q` vẫn hợp lệ, nên dùng upper bound.
+- Trong C#, tổng có thể tới 10⁹ (1000 phần tử × 10⁶), nên dùng `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [2300. Successful Pairs of Spells and Potions](#p2300): cùng mẫu sắp xếp rồi tìm kiếm nhị phân cho từng truy vấn.
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838): sắp xếp, tổng tiền tố và cửa sổ trượt dưới một "ngân sách" thao tác.
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): trả lời nhiều truy vấn bằng tìm kiếm nhị phân trên dữ liệu đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)

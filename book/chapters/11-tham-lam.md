@@ -148,6 +148,11 @@ flowchart TD
 | 2279 | [Maximum Bags With Full Capacity of Rocks](#p2279) | Trung bình | Greedy: fill the bags needing the fewest rocks first |
 | 2285 | [Maximum Total Importance of Roads](#p2285) | Trung bình | Greedy: larger values to higher-degree cities after sorting degrees |
 | 2294 | [Partition Array Such That Maximum Difference Is K](#p2294) | Trung bình | Sort, then greedily open a group at the smallest unplaced value |
+| 2333 | [Minimum Sum of Squared Difference](#p2333) | Trung bình | Binary search on the cap for the largest gaps |
+| 2335 | [Minimum Amount of Time to Fill Cups](#p2335) | Dễ | Greedy lower bound: max(largest, ceil(sum / 2)) |
+| 2350 | [Shortest Impossible Sequence of Rolls](#p2350) | Khó | Greedy: count blocks that contain every face |
+| 2366 | [Minimum Replacements to Sort the Array](#p2366) | Khó | Greedy right to left, splitting into the fewest even pieces |
+| 2383 | [Minimum Hours of Training to Win a Competition](#p2383) | Dễ | Greedy: energy from the total, experience topped up just in time |
 
 ---
 
@@ -1566,7 +1571,7 @@ flowchart TD
 
 - [767. Reorganize String](#p0767): cùng ý tưởng "ký tự nhiều nhất quyết định", với khoảng cách 1 và phải dựng chuỗi.
 - [1054. Distant Barcodes](#p1054): sắp xếp lại để hai giá trị bằng nhau không đứng cạnh nhau.
-- [2365. Task Scheduler II](https://leetcode.com/problems/task-scheduler-ii/): thứ tự việc cố định, khoảng chờ tính bằng bảng băm lưu lần chạy trước.
+- [2365. Task Scheduler II](12-ma-tran-khoang-mo-phong.md#p2365): thứ tự việc cố định, khoảng chờ tính bằng bảng băm lưu lần chạy trước.
 
 ### Bài liên quan (cùng tag)
 
@@ -1832,7 +1837,7 @@ Với `[1, 2, 3, 4, 4, 5]`: sau dãy `1, 2, 3, 4`, bản `4` thứ hai không n�
 - [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [1338. Reduce Array Size to The Half](#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [1488. Avoid Flood in The City](#p1488) (Array, Greedy, Hash Table, Heap (Priority Queue))
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Greedy, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -3804,9 +3809,9 @@ flowchart TD
 - [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [502. IPO](#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
-- [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -8063,8 +8068,8 @@ Nếu ưu tiên bên trái, với `".H.H."` ta sẽ đặt xô ở vị trí 0 r
 - [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Dynamic Programming, Greedy, String)
 - [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Dynamic Programming, Greedy, String)
 - [1578. Minimum Time to Make Rope Colorful](#p1578) (Dynamic Programming, Greedy, String)
+- [2311. Longest Binary Subsequence Less Than or Equal to K](10-quy-hoach-dong.md#p2311) (Dynamic Programming, Greedy, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 
 ---
 
@@ -8712,8 +8717,8 @@ flowchart LR
 - [1589. Maximum Sum Obtained of Any Permutation](18-mang-cong-don-va-cay-fenwick.md#p1589) (Array, Greedy, Prefix Sum, Sorting)
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Greedy, Prefix Sum, Sorting)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Greedy, Prefix Sum, Sorting)
+- [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Greedy, Prefix Sum, Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
-- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 
 ---
 
@@ -9440,7 +9445,7 @@ flowchart TD
 - [881. Boats to Save People](02-hai-con-tro.md#p0881): sắp xếp rồi tham lam ghép cặp với hai con trỏ.
 - [846. Hand of Straights](#p0846): tham lam bắt đầu từ giá trị nhỏ nhất còn lại.
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838): sắp xếp rồi cửa sổ trượt trên giá trị.
-- [2366. Minimum Replacements to Sort the Array](https://leetcode.com/problems/minimum-replacements-to-sort-the-array/): tham lam khó hơn trên mảng.
+- [2366. Minimum Replacements to Sort the Array](#p2366): tham lam khó hơn trên mảng.
 
 ### Bài liên quan (cùng tag)
 
@@ -9450,3 +9455,409 @@ flowchart TD
 - [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
 - [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
 - [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p2333"></a>2333. Minimum Sum of Squared Difference
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-sum-of-squared-difference/) · [Lời giải 4 ngôn ngữ](../../medium/2333-minimum-sum-of-squared-difference/)
+
+### Bài toán hỏi gì
+
+Hai mảng cùng độ dài được so từng vị trí, chi phí là tổng bình phương hiệu. Được phép tăng hoặc giảm 1 các phần tử mảng thứ nhất tối đa `k1` lần và mảng thứ hai tối đa `k2` lần. Tìm chi phí nhỏ nhất có thể đạt.
+
+### Cách nghĩ
+
+- **Gộp ngân sách:** mỗi bước ±1, dù trên mảng nào, đều chỉ làm một khoảng cách `d = |nums1[i] − nums2[i]|` giảm 1. Vậy `k1` và `k2` thực chất là một ngân sách chung `k = k1 + k2`, và bài toán chỉ còn trên mảng khoảng cách.
+- **Tham lam:** giảm `d` xuống `d − 1` tiết kiệm `d² − (d − 1)² = 2d − 1`, lớn nhất khi `d` lớn nhất. Vậy mỗi bước hãy giảm khoảng cách **lớn nhất hiện tại** (dùng heap cực đại).
+- **Vấn đề:** `k` có thể tới 2 · 10⁹, làm từng bước với heap là quá chậm.
+- **Nhìn trạng thái cuối:** tham lam "luôn hạ cái cao nhất" giống như **san phẳng đỉnh núi**: cuối cùng mọi khoảng cách lớn hơn một mức `x` bị cắt xuống `x`, và một vài khoảng cách ở mức `x` bị hạ thêm 1.
+- **Tìm mức `x`:** chi phí để cắt mọi khoảng cách xuống `x` là `cost(x) = Σ max(0, d − x)`, **giảm dần** theo `x`. Tìm `x` nhỏ nhất có `cost(x) ≤ k` bằng **tìm kiếm nhị phân trên đáp án**.
+- Phần dư `rem = k − cost(x)` dùng để hạ `rem` khoảng cách từ `x` xuống `x − 1`. Luôn đủ khoảng cách ở mức `x`, vì nếu không thì `x − 1` cũng đã vừa ngân sách, mâu thuẫn với việc `x` nhỏ nhất.
+- Nếu tổng mọi khoảng cách ≤ `k` thì đưa hết về 0: đáp án 0.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án với hàm đơn điệu, như [2187. Minimum Time to Complete Trips](08-tim-kiem-nhi-phan.md#p2187).
+- Tham lam với heap: luôn xử lý phần tử lớn nhất.
+- Hằng đẳng thức `d² − (d − 1)² = 2d − 1`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ khoảng cách `[10, 10, 10]`, `k = 5`:
+
+```mermaid
+flowchart TD
+    A["Tổng = 30 > 5 nên đáp án khác 0"] --> B["Tìm x nhỏ nhất có cost(x) ≤ 5"]
+    B --> C["cost(9) = 3 ≤ 5, cost(8) = 6 > 5<br/>→ x = 9"]
+    C --> D["Cắt tất cả về 9: [9, 9, 9], dùng 3 bước"]
+    D --> E["rem = 2: hạ 2 khoảng cách xuống 8<br/>[8, 8, 9]"]
+    E --> F(["64 + 64 + 81 = 209"])
+```
+
+Tìm kiếm nhị phân trên mức cắt `x`:
+
+```mermaid
+flowchart TD
+    I["lo = 0, hi = max(d)"] --> Q{"lo < hi?"}
+    Q -- "Không" --> X(["x = lo"])
+    Q -- "Có" --> M["mid = (lo + hi) / 2"]
+    M --> C{"cost(mid) ≤ k?"}
+    C -- "Có" --> H["hi = mid"]
+    C -- "Không" --> L["lo = mid + 1"]
+    H --> Q
+    L --> Q
+```
+
+### Các bước giải
+
+1. Tính mảng khoảng cách và `k = k1 + k2`; nếu tổng khoảng cách ≤ `k`, trả về 0.
+2. Tìm kiếm nhị phân `x` trong `[0, max(d)]`: `x` nhỏ nhất có `cost(x) ≤ k`.
+3. `rem = k − cost(x)`.
+4. Đáp án: `Σ min(d, x)² − rem · (2x − 1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log D), với `D ≤ 10⁵` là khoảng cách lớn nhất.
+- **Bộ nhớ:** O(n) cho mảng khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- Khi hai loại thao tác có **cùng hiệu ứng**, gộp ngân sách lại.
+- Tham lam "luôn hạ phần tử lớn nhất" với ngân sách khổng lồ: đừng mô phỏng từng bước, hãy mô tả **trạng thái cuối** (san phẳng tới một mức) và tìm mức đó bằng tìm kiếm nhị phân hoặc đếm.
+- Đừng quên phần dư: sau khi san phẳng còn `rem` bước lẻ, mỗi bước tiết kiệm `2x − 1`.
+- Tràn số: kết quả tới khoảng 10¹⁵, `k` tới 2 · 10⁹; dùng `long` trong C#, và trong JS số vẫn chính xác vì dưới 2⁵³.
+
+### Bài nâng cao gợi ý
+
+- [2233. Maximum Product After K Increments](17-sap-xep-heap-chia-de-tri.md#p2233): tham lam ngược chiều, luôn tăng phần tử nhỏ nhất bằng heap.
+- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648): cùng ý tưởng "san phẳng đỉnh" với ngân sách lớn, tính tổng bằng công thức cấp số cộng.
+- [2187. Minimum Time to Complete Trips](08-tim-kiem-nhi-phan.md#p2187): tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Array, Binary Search, Greedy, Heap (Priority Queue), Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [621. Task Scheduler](#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2335"></a>2335. Minimum Amount of Time to Fill Cups
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-amount-of-time-to-fill-cups/) · [Lời giải 4 ngôn ngữ](../../easy/2335-minimum-amount-of-time-to-fill-cups/)
+
+### Bài toán hỏi gì
+
+Một máy rót nước mỗi giây rót được hoặc hai cốc **khác loại**, hoặc một cốc loại bất kỳ. Biết số cốc cần cho ba loại nước, tìm số giây ít nhất để rót xong.
+
+### Cách nghĩ
+
+- **Mô phỏng tham lam:** mỗi giây rót hai loại còn nhiều nhất (dùng heap hoặc sắp xếp lại ba số). Đúng và đủ nhanh vì số cốc nhỏ, nhưng có thể làm tốt hơn bằng cách suy luận.
+- **Hai cận dưới hiển nhiên:**
+  - Mỗi giây tối đa 2 cốc, nên cần ít nhất `⌈tổng / 2⌉` giây.
+  - Loại nhiều nhất chỉ nhận tối đa 1 cốc mỗi giây, nên cần ít nhất `max` giây.
+- **Cả hai cận đều đạt được:**
+  - Nếu loại lớn nhất ≥ tổng hai loại kia: ghép mỗi cốc của hai loại nhỏ với một cốc loại lớn, phần còn lại của loại lớn rót một mình. Tổng thời gian đúng bằng `max`.
+  - Nếu không: luôn rót hai loại lớn nhất giữ cho ba loại "cân bằng", nên cốc được ghép đôi đến cuối, dư nhiều nhất một cốc. Thời gian là `⌈tổng / 2⌉`.
+- Vậy đáp án là `max(max, ⌈tổng / 2⌉)`: một công thức O(1).
+
+### Kiến thức cần có trước
+
+- Lập luận **cận dưới** rồi chỉ ra cách đạt cận dưới.
+- Làm tròn lên khi chia số nguyên: `(a + 1) // 2`.
+- Tham lam với heap cực đại (cho cách mô phỏng).
+
+### Ý tưởng và sơ đồ
+
+Hai trường hợp quyết định cận nào là đáp án:
+
+```mermaid
+flowchart TD
+    S["amount = [a, b, c], max = M, tổng = T"] --> Q{"M ≥ T − M?"}
+    Q -- "Có: một loại áp đảo" --> A(["Đáp án M: mỗi giây loại lớn nhận 1 cốc"])
+    Q -- "Không: cân bằng được" --> B(["Đáp án ⌈T / 2⌉: gần như mọi giây rót 2 cốc"])
+```
+
+Mô phỏng tham lam với `[5, 4, 4]` (tổng 13, cận `⌈13/2⌉ = 7`):
+
+```mermaid
+flowchart LR
+    A0["[5,4,4]"] --> A1["[4,3,4]"] --> A2["[3,3,3]"] --> A3["[2,2,3]"] --> A4["[1,2,2]"] --> A5["[1,1,1]"] --> A6["[0,0,1]"] --> A7(["[0,0,0]<br/>7 giây"])
+```
+
+Mỗi mũi tên là một giây rót hai loại còn nhiều nhất (giây cuối chỉ còn một cốc).
+
+### Các bước giải
+
+1. Tính `total = tổng amount` và `largest = max(amount)`.
+2. Trả về `max(largest, (total + 1) // 2)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu suy luận mạnh: tìm **các cận dưới** hiển nhiên, rồi chứng minh luôn đạt được cận lớn nhất trong số đó.
+- "Không được ghép hai thứ cùng loại" thường dẫn tới công thức `max(lớn nhất, ⌈tổng / 2⌉)` hoặc so sánh lớn nhất với phần còn lại.
+- Khi không chắc công thức, viết mô phỏng tham lam bằng heap để đối chiếu trên ví dụ nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [1753. Maximum Score From Removing Stones](#p1753): cùng ba đống, mỗi lượt lấy từ hai đống khác nhau; đáp án cũng so đống lớn nhất với tổng hai đống còn lại.
+- [1953. Maximum Number of Weeks for Which You Can Work](#p1953): nhiều loại việc, không làm cùng loại hai tuần liền; lập luận "loại lớn nhất so với phần còn lại".
+- [621. Task Scheduler](#p0621): lập lịch với thời gian nghỉ giữa các việc cùng loại, công thức dựa trên loại xuất hiện nhiều nhất.
+- [1405. Longest Happy String](04-xu-ly-chuoi.md#p1405): tham lam bằng heap, tránh quá nhiều ký tự cùng loại liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [857. Minimum Cost to Hire K Workers](#p0857) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2350"></a>2350. Shortest Impossible Sequence of Rolls
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-impossible-sequence-of-rolls/) · [Lời giải 4 ngôn ngữ](../../hard/2350-shortest-impossible-sequence-of-rolls/)
+
+### Bài toán hỏi gì
+
+Một con xúc xắc `k` mặt được tung nhiều lần, ghi lại dãy kết quả. Tìm độ dài nhỏ nhất `L` sao cho tồn tại một dãy `L` mặt **không** xuất hiện dưới dạng dãy con (không cần liên tiếp) của dãy kết quả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với `L = 1, 2, ...`, liệt kê cả `kᴸ` dãy và kiểm tra từng dãy có là dãy con không. Số dãy bùng nổ theo hàm mũ.
+- **Đổi câu hỏi:** "mọi dãy độ dài `L` đều xuất hiện" cần điều kiện gì? Với `L = 1`, cần mọi mặt `1..k` xuất hiện ít nhất một lần. Với `L = 2`, cần sau một vị trí chứa đủ `k` mặt, phần còn lại *lại* chứa đủ `k` mặt...
+- **Cắt tham lam thành khối:** đi từ trái sang phải, cắt một khối ngay khi khối đó vừa chứa đủ `k` mặt. Giả sử được `c` khối đầy đủ và một phần đuôi chưa đủ.
+  - **Mọi dãy độ dài `c` đều xuất hiện:** lấy mặt thứ nhất trong khối 1, mặt thứ hai trong khối 2, ..., vì khối nào cũng có đủ mặt.
+  - **Có một dãy độ dài `c + 1` không xuất hiện:** với mỗi khối, chọn mặt **làm khối đó đầy** (mặt này chỉ xuất hiện ở vị trí cuối khối). Cuối cùng chọn một mặt vắng mặt trong phần đuôi. Bất kỳ cách khớp nào cũng phải dùng mặt thứ `i` không sớm hơn cuối khối `i`, nên tới mặt cuối cùng chỉ còn phần đuôi, và đuôi không có mặt đó.
+- Vậy đáp án là `c + 1`, và chỉ cần một tập hợp được xoá mỗi khi đủ `k` phần tử.
+
+### Kiến thức cần có trước
+
+- Khái niệm dãy con (không cần liên tiếp) và cách kiểm tra tham lam, như trong [392. Is Subsequence](02-hai-con-tro.md#p0392).
+- Tập hợp (set) để đếm số giá trị khác nhau.
+- Lập luận tham lam bằng hai chiều: chứng minh "làm được" và "không thể tốt hơn".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `rolls = [4, 2, 1, 2, 3, 3, 2, 4, 1]`, `k = 4`:
+
+```mermaid
+flowchart LR
+    B1["Khối 1: 4, 2, 1, 2, 3<br/>đủ 4 mặt, mặt cuối là 3"] --> B2["Khối 2: 3, 2, 4, 1<br/>đủ 4 mặt, mặt cuối là 1"]
+    B2 --> T["Đuôi: rỗng"]
+    T --> R(["c = 2 khối, đáp án c + 1 = 3"])
+```
+
+Dãy không xuất hiện tương ứng: `[3, 1, x]` với `x` bất kỳ (đuôi rỗng nên thiếu mọi mặt). Thật vậy, mặt 3 xuất hiện sớm nhất ở vị trí 4 (đếm từ 0), mặt 1 sau đó sớm nhất ở vị trí 8, sau vị trí 8 không còn gì.
+
+Logic cắt khối:
+
+```mermaid
+flowchart TD
+    A["Đọc mặt r, thêm vào seen"] --> Q{"seen có đủ k mặt?"}
+    Q -- "Có" --> C["complete += 1<br/>xoá seen"]
+    Q -- "Chưa" --> N["Đọc mặt tiếp theo"]
+    C --> N
+    N --> A
+```
+
+### Các bước giải
+
+1. Khởi tạo tập `seen` rỗng và `complete = 0`.
+2. Với mỗi lần tung `r`: thêm `r` vào `seen`; nếu `seen` có đủ `k` phần tử thì tăng `complete` và xoá `seen`.
+3. Trả về `complete + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử thêm vào tập một lần; tổng chi phí xoá tập không vượt quá tổng số lần thêm.
+- **Bộ nhớ:** O(k).
+
+### Sau bài này bạn nên biết
+
+- Bài hỏi về "mọi dãy con độ dài L" thường có cấu trúc **khối tham lam**: mỗi khối chứa đủ mọi ký hiệu cho thêm một độ dài.
+- Chứng minh tham lam cần hai chiều: xây được với `c`, và chỉ ra phản ví dụ với `c + 1` (ở đây là các mặt làm khối đầy).
+- Lời giải ngắn của bài Hard thường đến từ việc đổi câu hỏi đếm thành một cấu trúc đơn giản.
+
+### Bài nâng cao gợi ý
+
+- [392. Is Subsequence](02-hai-con-tro.md#p0392): kiểm tra một dãy có là dãy con, nền tảng của lập luận khớp tham lam.
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): kiểm tra nhiều từ cùng lúc có là dãy con của một chuỗi.
+- [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số cách một chuỗi xuất hiện như dãy con, phiên bản quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table)
+- [659. Split Array into Consecutive Subsequences](#p0659) (Array, Greedy, Hash Table)
+- [781. Rabbits in Forest](01-mang-va-bang-bam.md#p0781) (Array, Greedy, Hash Table)
+- [846. Hand of Straights](#p0846) (Array, Greedy, Hash Table)
+- [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954) (Array, Greedy, Hash Table)
+
+---
+
+## <a id="p2366"></a>2366. Minimum Replacements to Sort the Array
+
+**Độ khó:** Khó · **Tag:** Array, Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-replacements-to-sort-the-array/) · [Lời giải 4 ngôn ngữ](../../hard/2366-minimum-replacements-to-sort-the-array/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác chọn một phần tử và thay nó bằng hai số nguyên dương có tổng bằng nó, đặt đúng tại chỗ cũ. Tìm số thao tác ít nhất để mảng trở thành không giảm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách tách là vô vọng: một số `10⁹` có vô số cách chia. Cần một lập luận tham lam.
+- **Nên đi từ đâu?** Phần tử cuối không bao giờ cần tách: tách nó chỉ làm số cuối nhỏ đi, khiến mọi thứ bên trái khó hơn. Vậy phần tử cuối là "mốc" cố định, và ta **đi từ phải sang trái**.
+- Gọi `limit` là giá trị đứng ngay bên phải (sau khi đã xử lý). Phần tử `x ≤ limit` giữ nguyên và trở thành `limit` mới, vì giữ nguyên vừa tốn 0 thao tác vừa để lại giá trị lớn nhất có thể.
+- Nếu `x > limit`, phải chia `x` thành các mảnh đều `≤ limit`. **Hai câu hỏi then chốt:**
+  1. *Ít nhất bao nhiêu mảnh?* `k = ⌈x / limit⌉`, tốn `k − 1` thao tác (mỗi thao tác tăng số mảnh thêm 1).
+  2. *Chia `k` mảnh thế nào?* Các mảnh phải xếp tăng dần, và mảnh **trái nhất** sẽ là `limit` mới cho phần còn lại. Muốn bên trái dễ thở nhất, ta muốn mảnh nhỏ nhất **càng lớn càng tốt**: chia đều nhất, mảnh nhỏ nhất là `⌊x / k⌋`.
+- Dùng nhiều hơn `k` mảnh vừa tốn thêm thao tác vừa làm mảnh nhỏ nhất bé đi, nên `k` mảnh là tối ưu ở cả hai tiêu chí cùng lúc. Đó là lý do tham lam đúng.
+
+### Kiến thức cần có trước
+
+- Chia làm tròn lên: `⌈a / b⌉ = (a + b − 1) // b` với số dương.
+- Tư duy tham lam "xử lý từ đầu có ràng buộc cứng": ở đây là từ cuối mảng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 9, 3]`:
+
+```mermaid
+flowchart RL
+    S["limit = 3 (phần tử cuối)"] --> A["x = 9 > 3<br/>k = ⌈9/3⌉ = 3 mảnh: 3,3,3<br/>+2 thao tác, limit = ⌊9/3⌋ = 3"]
+    A --> B["x = 3 ≤ 3<br/>giữ nguyên, limit = 3"]
+    B --> R(["Tổng: 2 thao tác"])
+```
+
+Vì sao chia đều? Ví dụ `x = 10`, `limit = 4`: cần `k = 3` mảnh.
+
+```mermaid
+flowchart TD
+    X["x = 10, limit = 4, k = 3"] --> P1["Cách chia 2, 4, 4<br/>mảnh trái nhất = 2"]
+    X --> P2["Cách chia 3, 3, 4<br/>mảnh trái nhất = 3 = ⌊10/3⌋"]
+    P1 --> W["Bên trái phải ≤ 2: khó hơn"]
+    P2 --> G(["Bên trái chỉ cần ≤ 3: tốt nhất"])
+```
+
+### Các bước giải
+
+1. `limit = nums[n − 1]`, `ops = 0`.
+2. Duyệt `i` từ `n − 2` về 0, `x = nums[i]`:
+   - nếu `x ≤ limit`: `limit = x`;
+   - ngược lại: `k = ⌈x / limit⌉`, `ops += k − 1`, `limit = ⌊x / k⌋`.
+3. Trả về `ops`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi một đầu của mảng "không bao giờ nên thay đổi", hãy duyệt **ngược** từ đầu đó.
+- Mẹo tham lam kép: chọn số mảnh ít nhất **và** chia đều để giữ biên trái lớn nhất; hai mục tiêu không mâu thuẫn nên tham lam đúng.
+- Kết quả có thể tới cỡ 10¹⁴: C# dùng `long`; JS vẫn chính xác vì nhỏ hơn 2⁵³.
+- Phân biệt `⌈x / limit⌉` (số mảnh) và `⌊x / k⌋` (mảnh nhỏ nhất): nhầm hai phép làm tròn là lỗi hay gặp.
+
+### Bài nâng cao gợi ý
+
+- [1760. Minimum Limit of Balls in a Bag](08-tim-kiem-nhi-phan.md#p1760): cũng tách số thành các mảnh `≤ limit` với `⌈x / limit⌉ − 1` thao tác, kết hợp tìm kiếm nhị phân trên đáp án.
+- [2439. Minimize Maximum of Array](https://leetcode.com/problems/minimize-maximum-of-array/): dồn giá trị giữa các phần tử kề nhau, lập luận tham lam với tổng tiền tố.
+- [330. Patching Array](#p0330): tham lam giữ "biên có thể đạt được" lớn nhất ở mỗi bước.
+
+### Bài liên quan (cùng tag)
+
+- [781. Rabbits in Forest](01-mang-va-bang-bam.md#p0781) (Array, Greedy, Math)
+- [910. Smallest Range II](05-toan-va-bit.md#p0910) (Array, Greedy, Math)
+- [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Greedy, Math)
+- [1217. Minimum Cost to Move Chips to The Same Position](05-toan-va-bit.md#p1217) (Array, Greedy, Math)
+- [1330. Reverse Subarray To Maximize Array Value](05-toan-va-bit.md#p1330) (Array, Greedy, Math)
+- [1363. Largest Multiple of Three](05-toan-va-bit.md#p1363) (Array, Greedy, Math)
+
+---
+
+## <a id="p2383"></a>2383. Minimum Hours of Training to Win a Competition
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-hours-of-training-to-win-a-competition/) · [Lời giải 4 ngôn ngữ](../../easy/2383-minimum-hours-of-training-to-win-a-competition/)
+
+### Bài toán hỏi gì
+
+Bạn lần lượt đấu với các đối thủ theo thứ tự cố định. Muốn thắng phải có năng lượng **và** kinh nghiệm đều **lớn hơn hẳn** đối thủ; thắng xong bạn mất năng lượng bằng năng lượng của họ và được cộng kinh nghiệm bằng kinh nghiệm của họ. Trước khi thi, mỗi giờ luyện tập tăng 1 điểm cho một chỉ số. Tìm số giờ luyện tập ít nhất để thắng tất cả.
+
+### Cách nghĩ
+
+- **Tách hai chỉ số:** năng lượng và kinh nghiệm không ảnh hưởng lẫn nhau, nên tính riêng rồi cộng.
+- **Năng lượng chỉ giảm.** Thời điểm khó nhất là trận cuối: trước trận đó bạn đã mất tổng năng lượng các đối thủ trước, và vẫn phải còn lớn hơn đối thủ cuối. Gộp lại: năng lượng ban đầu phải **lớn hơn tổng năng lượng mọi đối thủ**. Số giờ cần: `max(0, tổng + 1 − năng lượng ban đầu)`.
+- **Kinh nghiệm chỉ tăng**, nên không có "thời điểm khó nhất" cố định; phải đi lần lượt. Khi gặp đối thủ mà chưa đủ, ta bù **vừa đủ** `e + 1 − exp`.
+- **Vì sao bù đúng lúc là tối ưu?** Một điểm luyện tập thêm trước giải đấu có tác dụng như nhau ở mọi trận sau, nên luyện "dồn" lúc đầu hay "bù khi cần" cho cùng tổng. Bù đúng phần thiếu tại mỗi trận là ít nhất có thể, vì nếu ít hơn thì thua ngay trận đó.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng, tính tổng.
+- Tư duy tham lam đơn giản (mỗi bước chỉ quyết định điều cần thiết lúc đó), như ở [55. Jump Game](#p0055).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ năng lượng ban đầu 5, kinh nghiệm ban đầu 3, `energy = [1, 4, 3, 2]`, `experience = [2, 6, 3, 1]`:
+
+- Năng lượng: tổng 10, cần 11, thiếu `11 − 5 = 6` giờ.
+- Kinh nghiệm đi lần lượt:
+
+```mermaid
+flowchart LR
+    A["exp = 3, gặp 2<br/>đủ, exp = 5"] --> B["gặp 6: 5 ≤ 6<br/>bù 2 giờ, exp = 7<br/>thắng, exp = 13"]
+    B --> C["gặp 3: đủ<br/>exp = 16"]
+    C --> D["gặp 1: đủ<br/>exp = 17"]
+    D --> R(["6 + 2 = 8 giờ"])
+```
+
+Quy tắc cho mỗi đối thủ có kinh nghiệm `e`:
+
+```mermaid
+flowchart TD
+    S["exp hiện tại"] --> Q{"exp ≤ e?"}
+    Q -- "Có" --> T["hours += e + 1 − exp<br/>exp = e + 1"] --> W["exp += e"]
+    Q -- "Không" --> W
+```
+
+### Các bước giải
+
+1. `hours = max(0, sum(energy) + 1 − initialEnergy)`.
+2. `exp = initialExperience`. Với mỗi `e` trong `experience`: nếu `exp ≤ e` thì cộng `e + 1 − exp` vào `hours` và đặt `exp = e + 1`; sau đó `exp += e`.
+3. Trả về `hours`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi hai tài nguyên độc lập, **tách riêng** để mỗi phần trở nên đơn giản.
+- Tài nguyên **chỉ giảm**: điều kiện khó nhất nằm ở cuối, gộp bằng một phép tổng. Tài nguyên **chỉ tăng**: phải mô phỏng theo thứ tự.
+- Bẫy "lớn hơn hẳn": điều kiện là `>` chứ không phải `≥`, nên luôn có `+ 1`.
+
+### Bài nâng cao gợi ý
+
+- [2126. Destroying Asteroids](#p2126): khối lượng tăng sau mỗi lần thắng, nhưng được chọn thứ tự nên phải sắp xếp.
+- [134. Gas Station](#p0134): nhiên liệu tăng giảm dọc đường, dùng tổng tiền tố để tìm điểm xuất phát.
+- [2410. Maximum Matching of Players With Trainers](https://leetcode.com/problems/maximum-matching-of-players-with-trainers/): tham lam ghép cặp theo điều kiện lớn hơn hoặc bằng.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)

@@ -111,6 +111,12 @@ flowchart TD
 | 2257 | [Count Unguarded Cells in the Grid](#p2257) | Trung bình | Four directional sweeps with a 'currently seeing' flag |
 | 2276 | [Count Integers in Intervals](#p2276) | Khó | Sorted disjoint intervals merged on insert with a running total |
 | 2293 | [Min Max Game](#p2293) | Dễ | In-place round-by-round simulation |
+| 2303 | [Calculate Amount Paid in Taxes](#p2303) | Dễ | Walk the brackets, taxing each slice of income |
+| 2319 | [Check if Matrix Is X-Matrix](#p2319) | Dễ | Cell-by-cell diagonal check |
+| 2326 | [Spiral Matrix IV](#p2326) | Trung bình | Spiral simulation with direction turns |
+| 2352 | [Equal Row and Column Pairs](#p2352) | Trung bình | Hash rows, look up each column |
+| 2365 | [Task Scheduler II](#p2365) | Trung bình | Simulation with a map of next allowed day per task type |
+| 2373 | [Largest Local Values in a Matrix](#p2373) | Dễ | Scan every 3x3 window |
 
 ---
 
@@ -272,7 +278,7 @@ flowchart TD
 
 - [59. Spiral Matrix II](#p0059): cùng đường xoắn ốc nhưng ghi số vào thay vì đọc ra.
 - [885. Spiral Matrix III](#p0885): xoắn ốc mở rộng ra ngoài, có thể đi ra khỏi lưới; dùng mảng hướng và độ dài bước tăng dần.
-- [2326. Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/): điền ma trận xoắn ốc từ danh sách liên kết.
+- [2326. Spiral Matrix IV](#p2326): điền ma trận xoắn ốc từ danh sách liên kết.
 - [498. Diagonal Traverse](#p0498): một kiểu đường đi đặc biệt khác trên ma trận, đổi hướng ở biên.
 
 ### Bài liên quan (cùng tag)
@@ -527,7 +533,7 @@ Với `n` chẵn, vòng cuối là khung 2 x 2, đủ bốn lượt và không c
 
 - [54. Spiral Matrix](#p0054): đọc ma trận chữ nhật theo xoắn ốc, có thêm trường hợp một hàng hoặc một cột.
 - [885. Spiral Matrix III](#p0885): xoắn ốc mở rộng từ một điểm bất kỳ, độ dài mỗi cạnh tăng dần.
-- [2326. Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/): điền xoắn ốc từ danh sách liên kết, ô thừa điền -1.
+- [2326. Spiral Matrix IV](#p2326): điền xoắn ốc từ danh sách liên kết, ô thừa điền -1.
 
 ### Bài liên quan (cùng tag)
 
@@ -2448,7 +2454,7 @@ Ví dụ lưới `2 × 2`, bắt đầu ở `(1, 1)`: đông 1 bước ra `(1, 2
 
 - [54. Spiral Matrix](#p0054): xoắn ốc thu vào bên trong ma trận, quản lý bốn biên.
 - [59. Spiral Matrix II](#p0059): sinh ma trận xoắn ốc, cùng kỹ thuật biên.
-- [2326. Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/): điền danh sách liên kết vào ma trận theo xoắn ốc.
+- [2326. Spiral Matrix IV](#p2326): điền danh sách liên kết vào ma trận theo xoắn ốc.
 
 ### Bài liên quan (cùng tag)
 
@@ -3103,12 +3109,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2352. Equal Row and Column Pairs](#p2352) (Array, Hash Table, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
-- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 
 ---
 
@@ -3423,7 +3429,7 @@ flowchart LR
 
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): gộp các dãy số liên tiếp bằng thông tin ở đầu mút.
 - [352. Data Stream as Disjoint Intervals](#p0352): duy trì các đoạn rời nhau khi số được thêm dần.
-- [2382. Maximum Segment Sum After Removals](https://leetcode.com/problems/maximum-segment-sum-after-removals/): gộp đoạn khi thêm phần tử theo thứ tự ngược, bản khó hơn.
+- [2382. Maximum Segment Sum After Removals](18-mang-cong-don-va-cay-fenwick.md#p2382): gộp đoạn khi thêm phần tử theo thứ tự ngược, bản khó hơn.
 - [1493. Longest Subarray of 1's After Deleting One Element](03-cua-so-truot.md#p1493): một góc nhìn khác về các khối 1 liên tiếp.
 
 ### Bài liên quan (cùng tag)
@@ -4647,11 +4653,11 @@ Ví dụ: đặt quân đen, đi xuống gặp `W, W, W` rồi gặp `B`: đoạ
 ### Bài liên quan (cùng tag)
 
 - [2018. Check if Word Can Be Placed In Crossword](#p2018) (Array, Enumeration, Matrix)
+- [2397. Maximum Rows Covered by Columns](09-quay-lui.md#p2397) (Array, Enumeration, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
 - [54. Spiral Matrix](#p0054) (Array, Matrix)
-- [59. Spiral Matrix II](#p0059) (Array, Matrix)
 
 ---
 
@@ -4727,11 +4733,11 @@ Ví dụ khe `a _ c` khớp với từ `cba` vì từ đảo là `abc`: ô 0 là
 ### Bài liên quan (cùng tag)
 
 - [1958. Check if Move is Legal](#p1958) (Array, Enumeration, Matrix)
+- [2397. Maximum Rows Covered by Columns](09-quay-lui.md#p2397) (Array, Enumeration, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
 - [54. Spiral Matrix](#p0054) (Array, Matrix)
-- [59. Spiral Matrix II](#p0059) (Array, Matrix)
 
 ---
 
@@ -5635,3 +5641,500 @@ flowchart LR
 - [289. Game of Life](#p0289) (Array, Simulation)
 - [495. Teemo Attacking](#p0495) (Array, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Simulation)
+
+---
+
+## <a id="p2303"></a>2303. Calculate Amount Paid in Taxes
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-amount-paid-in-taxes/) · [Lời giải 4 ngôn ngữ](../../easy/2303-calculate-amount-paid-in-taxes/)
+
+### Bài toán hỏi gì
+
+Thu nhập bị đánh thuế theo bậc: mỗi bậc có một mức trần và một tỉ lệ phần trăm, áp dụng cho phần thu nhập nằm giữa mức trần của bậc trước và mức trần của bậc đó. Cho danh sách bậc (đã sắp xếp theo mức trần) và thu nhập, tính tổng tiền thuế phải nộp.
+
+### Cách nghĩ
+
+- **Hình dung thu nhập như một thanh dài bị cắt thành các khúc.** Khúc thứ nhất từ 0 đến trần bậc 1, khúc thứ hai từ trần bậc 1 đến trần bậc 2, và cứ thế. Mỗi khúc chịu một tỉ lệ thuế riêng. Đây là cách tính thuế lũy tiến ngoài đời thật, và cũng là lỗi hiểu sai phổ biến: **không** phải toàn bộ thu nhập chịu tỉ lệ của bậc cao nhất.
+- **Độ dài khúc thuộc bậc `[upper, percent]`** là `min(income, upper) − prev`, trong đó `prev` là trần của bậc trước. Nếu thu nhập đã hết (`income ≤ prev`) thì dừng.
+- **Tránh sai số số thực:** cộng dồn `khúc × percent` dưới dạng số nguyên, cuối cùng mới chia cho 100. Nhờ vậy kết quả chỉ có một lần làm tròn.
+- Đây là bài **mô phỏng** thuần túy: không cần mẹo, chỉ cần mô hình hóa đúng và cẩn thận với biên.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và giữ một biến "mốc trước đó".
+- Hàm `min` để cắt phần vượt quá.
+- Hiểu sai số khi cộng nhiều số thực, và mẹo "tính bằng số nguyên, chia ở cuối".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ bậc `[[3, 50], [7, 10], [12, 25]]`, thu nhập `10`:
+
+```mermaid
+flowchart LR
+    A["Khúc 0 → 3<br/>3 đô × 50%<br/>= 1.50"] --> B["Khúc 3 → 7<br/>4 đô × 10%<br/>= 0.40"]
+    B --> C["Khúc 7 → 10<br/>(cắt ở thu nhập)<br/>3 đô × 25% = 0.75"]
+    C --> R(["Tổng 2.65"])
+```
+
+Quyết định ở mỗi bậc:
+
+```mermaid
+flowchart TD
+    S["Lấy bậc [upper, percent]"] --> Q{"income ≤ prev?"}
+    Q -- "Có" --> D(["Dừng, trả tax / 100"])
+    Q -- "Không" --> T["tax += (min(income, upper) − prev) · percent"]
+    T --> P["prev = upper"] --> S
+```
+
+### Các bước giải
+
+1. Đặt `prev = 0`, `tax = 0`.
+2. Duyệt từng bậc `[upper, percent]`:
+   - nếu `income ≤ prev` thì dừng;
+   - cộng `(min(income, upper) − prev) · percent` vào `tax`;
+   - gán `prev = upper`.
+3. Trả về `tax / 100`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(b), với `b` là số bậc thuế.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cắt đoạn theo mốc"**: duyệt các mốc tăng dần, mỗi lần xử lý phần nằm giữa mốc trước và mốc hiện tại.
+- Giữ giá trị ở dạng số nguyên càng lâu càng tốt, chỉ chuyển sang số thực ở bước cuối.
+- Dừng sớm khi đã xử lý hết dữ liệu là một tối ưu nhỏ nhưng cũng giúp tránh khúc có độ dài âm.
+
+### Bài nâng cao gợi ý
+
+- [1491. Average Salary Excluding the Minimum and Maximum](01-mang-va-bang-bam.md#p1491): một bài mô phỏng dễ khác, cũng trả về số thực.
+- [2073. Time Needed to Buy Tickets](#p2073): mô phỏng có thể rút gọn bằng cách tính trực tiếp từng phần, giống cách cắt khúc ở đây.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)
+
+---
+
+## <a id="p2319"></a>2319. Check if Matrix Is X-Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-matrix-is-x-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/2319-check-if-matrix-is-x-matrix/)
+
+### Bài toán hỏi gì
+
+Một ma trận vuông là "ma trận X" khi mọi ô trên **hai đường chéo** đều khác 0 và mọi ô còn lại đều bằng 0. Kiểm tra ma trận đã cho có phải ma trận X không.
+
+### Cách nghĩ
+
+- Bài này không có thuật toán "thông minh hơn" việc xem từng ô, vì ô nào cũng có thể phá điều kiện. Điểm cần nghĩ là **mô tả hai đường chéo bằng chỉ số** cho chính xác.
+- Ô `(i, j)` nằm trên **đường chéo chính** khi `i == j`, trên **đường chéo phụ** khi `i + j == n − 1`. Với `n` lẻ, ô chính giữa thuộc cả hai; dùng phép OR nên không bị đếm sai.
+- Mỗi ô chỉ có một yêu cầu: "trên chéo ⇒ khác 0", "ngoài chéo ⇒ bằng 0". Gộp lại: ô **vi phạm** khi `trênChéo == (giá trị bằng 0)`. Một phép so sánh boolean thay cho bốn nhánh `if`.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận hai chiều và công thức chỉ số của đường chéo, như [48. Rotate Image](#p0048) hay [54. Spiral Matrix](#p0054).
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho mỗi ô:
+
+```mermaid
+flowchart TD
+    C["Ô (i, j)"] --> D{"i == j hoặc<br/>i + j == n − 1?"}
+    D -- "Có (trên chéo)" --> A{"giá trị ≠ 0?"}
+    D -- "Không" --> B{"giá trị == 0?"}
+    A -- "Có" --> OK["Tiếp tục"]
+    B -- "Có" --> OK
+    A -- "Không" --> F(["Trả về false"])
+    B -- "Không" --> F
+```
+
+Hình dạng chữ X trên ma trận `4 × 4` (X là ô phải khác 0, · là ô phải bằng 0):
+
+```mermaid
+flowchart LR
+    R0["Hàng 0: X · · X"] --> R1["Hàng 1: · X X ·"]
+    R1 --> R2["Hàng 2: · X X ·"]
+    R2 --> R3["Hàng 3: X · · X"]
+```
+
+### Các bước giải
+
+1. Với mỗi ô `(i, j)`: `onDiagonal = (i == j) or (i + j == n − 1)`.
+2. Nếu `onDiagonal == (grid[i][j] == 0)` thì trả về false.
+3. Duyệt hết mà không vi phạm thì trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi ô xem một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Hai công thức đường chéo `i == j` và `i + j == n − 1` xuất hiện rất thường xuyên trong bài ma trận.
+- Ô trung tâm của ma trận cạnh lẻ thuộc cả hai chéo; nếu bài yêu cầu **tính tổng** chéo thì phải tránh cộng hai lần.
+- Viết điều kiện "phải A khi và chỉ khi B" thành so sánh hai boolean giúp code ngắn và ít lỗi.
+
+### Bài nâng cao gợi ý
+
+- [1572. Matrix Diagonal Sum](#p1572): tính tổng hai đường chéo, chú ý ô giữa.
+- [498. Diagonal Traverse](#p0498): duyệt theo các đường chéo `i + j` không đổi.
+- [2133. Check if Every Row and Column Contains All Numbers](01-mang-va-bang-bam.md#p2133): một bài kiểm tra tính chất ma trận khác.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p2326"></a>2326. Spiral Matrix IV
+
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/spiral-matrix-iv/) · [Lời giải 4 ngôn ngữ](../../medium/2326-spiral-matrix-iv/)
+
+### Bài toán hỏi gì
+
+Đặt lần lượt các giá trị của một danh sách liên kết vào lưới `m x n` theo đường xoắn ốc thuận chiều kim đồng hồ, bắt đầu từ góc trên bên trái. Những ô danh sách không đi tới được giữ giá trị `-1`.
+
+### Cách nghĩ
+
+- Đây là [54. Spiral Matrix](#p0054) chạy **ngược chiều dữ liệu**: thay vì đọc ma trận theo xoắn ốc, ta **ghi** vào ma trận theo xoắn ốc. Khác biệt duy nhất: nguồn dữ liệu là danh sách liên kết, chỉ đi tới được, và có thể **ngắn hơn** `m · n`.
+- **Cách 1, bốn biên:** giữ `top, bottom, left, right` và đi từng cạnh, thu hẹp biên sau mỗi cạnh. Đúng nhưng phải kiểm tra "hết danh sách" ở cả bốn vòng lặp con và cẩn thận khi chỉ còn một hàng hay một cột.
+- **Cách 2, mô phỏng hướng đi:** đứng ở một ô, nhìn ô kế tiếp theo hướng hiện tại. Nếu ô đó **ra ngoài lưới** hoặc **đã được ghi**, rẽ phải (theo chiều kim đồng hồ). Chỉ một quy tắc, không có trường hợp biên riêng.
+- **Quan sát then chốt:** giá trị trong danh sách không âm, nên `-1` vừa là giá trị mặc định đề yêu cầu, vừa là **dấu "ô chưa ghi"**. Không cần mảng `visited` riêng.
+- Vòng lặp dừng tự nhiên khi hết danh sách; những ô còn lại đã sẵn `-1`.
+
+### Kiến thức cần có trước
+
+- Duyệt danh sách liên kết bằng con trỏ `node = node.next`, xem [206. Reverse Linked List](06-danh-sach-lien-ket.md#p0206).
+- Duyệt xoắn ốc ma trận: [54. Spiral Matrix](#p0054), [59. Spiral Matrix II](#p0059).
+- Biểu diễn hướng đi bằng mảng vector `(dr, dc)` và quay hướng bằng `(d + 1) % 4`.
+
+### Ý tưởng và sơ đồ
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart TD
+    W["Ghi node.val vào ô (r, c)<br/>node = node.next"] --> N["Ô kế tiếp theo hướng d"]
+    N --> Q{"Ra ngoài lưới hoặc ô khác -1?"}
+    Q -- "Có" --> TURN["d = (d + 1) % 4<br/>tính lại ô kế tiếp"]
+    Q -- "Không" --> MOVE["Đi tới ô kế tiếp"]
+    TURN --> MOVE
+    MOVE --> H{"Còn node?"}
+    H -- "Còn" --> W
+    H -- "Hết" --> R(["Trả về lưới"])
+```
+
+Thứ tự hướng là vòng tròn phải → xuống → trái → lên → phải:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    Phai: Phải (0, 1)
+    Xuong: Xuống (1, 0)
+    Trai: Trái (0, -1)
+    Len: Lên (-1, 0)
+    Phai --> Xuong: chạm tường hoặc ô đã ghi
+    Xuong --> Trai: chạm tường hoặc ô đã ghi
+    Trai --> Len: chạm tường hoặc ô đã ghi
+    Len --> Phai: chạm tường hoặc ô đã ghi
+```
+
+Ví dụ lưới `3 x 3` với 9 giá trị `1..9`: đi phải `1 2 3`, rẽ xuống `4 5`, rẽ trái `6 7`, rẽ lên `8`, gặp ô `1` đã ghi nên rẽ phải, ghi `9` vào giữa.
+
+### Các bước giải
+
+1. Tạo lưới `m x n` toàn `-1`; bắt đầu ở `(0, 0)`, hướng phải.
+2. Với mỗi node: ghi giá trị vào ô hiện tại.
+3. Tính ô kế tiếp; nếu ra ngoài lưới hoặc khác `-1` thì quay hướng theo chiều kim đồng hồ và tính lại.
+4. Di chuyển sang ô đó, lặp lại đến khi hết danh sách.
+5. Trả về lưới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n) để khởi tạo lưới; phần đi theo danh sách chỉ O(độ dài danh sách).
+- **Bộ nhớ:** O(m · n) cho kết quả, O(1) bộ nhớ phụ.
+
+### Sau bài này bạn nên biết
+
+- Mô phỏng "đi thẳng, gặp vật cản thì rẽ phải" thay cho bốn biên: ít trường hợp đặc biệt hơn.
+- Tận dụng **giá trị mặc định làm dấu đã thăm** khi miền giá trị cho phép (ở đây giá trị không âm).
+- Sau khi ghi node cuối, ô "kế tiếp" có thể nằm ngoài lưới; chỉ tính, không ghi, nên không lỗi chỉ số.
+- Dữ liệu vào là danh sách liên kết: không biết trước độ dài, nên điều kiện dừng là `node == null`, không phải đếm ô.
+
+### Bài nâng cao gợi ý
+
+- [54. Spiral Matrix](#p0054): đọc ma trận theo xoắn ốc, bài gốc của cả họ.
+- [59. Spiral Matrix II](#p0059): ghi `1..n²` vào ma trận vuông theo xoắn ốc, gần như cùng code.
+- [885. Spiral Matrix III](#p0885): đi xoắn ốc từ một ô bất kỳ, kể cả khi đi ra ngoài lưới; cần đếm độ dài cạnh tăng dần.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p2352"></a>2352. Equal Row and Column Pairs
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-row-and-column-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/2352-equal-row-and-column-pairs/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận vuông `n × n`. Đếm số cặp (hàng `r`, cột `c`) mà dãy giá trị của hàng `r` (đọc trái sang phải) trùng hoàn toàn với dãy giá trị của cột `c` (đọc trên xuống dưới).
+
+### Cách nghĩ
+
+- **Ngây thơ:** có `n²` cặp (hàng, cột), mỗi cặp so sánh `n` phần tử: O(n³). Với `n = 200` là 8 triệu phép so sánh, vẫn chạy được, nhưng có cách gọn hơn.
+- **Đổi góc nhìn:** câu hỏi thật ra là *"với mỗi cột, có bao nhiêu hàng bằng nó?"*. Đó là câu hỏi tra cứu "có bao nhiêu phần tử bằng X", việc sở trường của **bảng băm đếm tần suất**.
+- Muốn băm một hàng thì phải biến hàng thành một **khóa**: tuple trong Python, hoặc chuỗi nối các số bằng dấu phân cách. Dấu phân cách là bắt buộc: không có nó, `[1, 11]` và `[11, 1]` đều thành `"111"`.
+- **Hàng trùng nhau** không cần xử lý riêng: nếu hai hàng giống nhau và bằng cột `c`, chúng tạo ra hai cặp, và bảng đếm lưu đúng số 2 cho khóa đó.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất, như trong [1. Two Sum](01-mang-va-bang-bam.md#p0001) hay [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (dùng khóa là cả một dãy).
+- Duyệt ma trận theo cột: phần tử `grid[r][c]` với `r` chạy, `c` cố định.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `grid = [[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]`:
+
+```mermaid
+flowchart LR
+    subgraph H["Đếm các hàng"]
+        R1["'3,1,2,2' → 1"]
+        R2["'1,4,4,5' → 1"]
+        R3["'2,4,2,2' → 2"]
+    end
+    subgraph C["Tra từng cột"]
+        C0["cột 0: '3,1,2,2' → +1"]
+        C1["cột 1: '1,4,4,4' → +0"]
+        C2["cột 2: '2,4,2,2' → +2"]
+        C3["cột 3: '2,5,2,2' → +0"]
+    end
+    H --> C --> T(["Tổng = 3"])
+```
+
+Cột 2 cộng 2 vì có hai hàng giống hệt nhau cùng bằng nó.
+
+Luồng xử lý tổng quát:
+
+```mermaid
+flowchart TD
+    A["Mỗi hàng → khóa → map[khóa] += 1"] --> B["Với mỗi cột c"]
+    B --> K["Ghép cột thành khóa cùng định dạng"]
+    K --> L["ans += map.get(khóa, 0)"]
+    L --> Q{"Còn cột?"}
+    Q -- "Có" --> B
+    Q -- "Không" --> R(["Trả về ans"])
+```
+
+### Các bước giải
+
+1. Tạo bảng `rows`: với mỗi hàng, tạo khóa và tăng `rows[khóa]`.
+2. Với mỗi cột `c`, gom `grid[0][c], ..., grid[n-1][c]` thành khóa theo cùng quy tắc.
+3. Cộng `rows[khóa]` (0 nếu không có) vào đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi ô được đọc hai lần, mỗi khóa dài O(n) và có `2n` khóa.
+- **Bộ nhớ:** O(n²) để lưu các khóa của hàng.
+
+### Sau bài này bạn nên biết
+
+- Muốn so khớp "cả một dãy" nhanh, hãy **băm cả dãy thành khóa** rồi tra bảng, thay vì so sánh từng cặp.
+- Khóa dạng chuỗi phải có **dấu phân cách** để tránh hai dãy khác nhau cho cùng một chuỗi.
+- Bài toán đếm cặp giữa hai nhóm (hàng, cột) thường quy về: đếm nhóm thứ nhất vào bảng, tra từng phần tử nhóm thứ hai.
+- Trong Python, `zip(*grid)` cho ra các cột dưới dạng tuple, rất tiện để làm khóa.
+
+### Bài nâng cao gợi ý
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049): băm cả một nhóm ký tự thành khóa chuẩn để gom nhóm.
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra hàng, cột và ô 3×3 bằng tập hợp, luyện cách duyệt ma trận theo nhiều chiều.
+- [867. Transpose Matrix](#p0867): thao tác đổi hàng thành cột, chính là phép "đọc cột" trong bài này.
+- [2133. Check if Every Row and Column Contains All Numbers](01-mang-va-bang-bam.md#p2133): kiểm tra tính chất trên cả hàng lẫn cột bằng tập hợp.
+
+### Bài liên quan (cùng tag)
+
+- [1275. Find Winner on a Tic Tac Toe Game](#p1275) (Array, Hash Table, Matrix, Simulation)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
+
+---
+
+## <a id="p2365"></a>2365. Task Scheduler II
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/task-scheduler-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2365-task-scheduler-ii/)
+
+### Bài toán hỏi gì
+
+Có một dãy công việc, mỗi việc mang một loại. Phải làm đúng theo thứ tự cho sẵn, mỗi ngày làm tối đa một việc (hoặc nghỉ). Sau khi làm một việc loại `t`, phải chờ ít nhất `space` ngày trọn vẹn mới được làm việc loại `t` tiếp theo. Hỏi ngày nào thì xong việc cuối cùng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng ngày một: mỗi ngày xem việc kế tiếp có được làm chưa, nếu chưa thì nghỉ. Số ngày có thể lên tới khoảng `n · (space + 1)`, tức 10¹⁰ khi `n` và `space` cỡ 10⁵. Quá chậm.
+- **Không có gì để chọn:** thứ tự đã cố định, nên làm mỗi việc **sớm nhất có thể** luôn là tối ưu (làm muộn hơn chỉ đẩy mọi việc sau lùi lại).
+- **Câu hỏi đúng:** việc hiện tại sớm nhất là ngày nào? Nó phải sau ngày của việc trước (`day + 1`) và không sớm hơn ngày loại này được phép làm lại. Vậy `day = max(day + 1, nextFree[t])`.
+- Chỉ cần nhớ cho **mỗi loại** ngày được phép làm lại: một bảng băm. Thay vì đi qua từng ngày nghỉ, ta **nhảy thẳng** tới ngày cần thiết.
+
+### Kiến thức cần có trước
+
+- Bảng băm (giá trị → dữ liệu), như ở [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+- Ý tưởng mô phỏng theo **sự kiện** thay vì theo từng đơn vị thời gian.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `tasks = [1, 2, 1, 2, 3, 1]`, `space = 3`:
+
+```mermaid
+flowchart LR
+    A["việc 1: ngày 1<br/>loại 1 mở lại ngày 5"] --> B["việc 2: ngày 2<br/>loại 2 mở lại ngày 6"]
+    B --> C["việc 1: max(3, 5) = 5<br/>loại 1 mở lại ngày 9"]
+    C --> D["việc 2: max(6, 6) = 6<br/>loại 2 mở lại ngày 10"]
+    D --> E["việc 3: ngày 7"]
+    E --> F["việc 1: max(8, 9) = 9"]
+    F --> R(["Trả về 9"])
+```
+
+Mỗi bước chỉ là một quyết định nhỏ:
+
+```mermaid
+flowchart TD
+    X["Lấy việc loại t"] --> Q{"day + 1 ≥ nextFree[t]?"}
+    Q -- "Có" --> N["day = day + 1"]
+    Q -- "Không" --> J["day = nextFree[t]<br/>(nhảy qua các ngày nghỉ)"]
+    N --> U["nextFree[t] = day + space + 1"]
+    J --> U
+```
+
+Lưu ý `nextFree[t] = day + space + 1`: phải có `space` ngày **trọn vẹn** ở giữa, nên ngày được làm lại là ngày thứ `space + 1` sau đó.
+
+### Các bước giải
+
+1. `day = 0`, bảng băm `nextFree` rỗng.
+2. Với mỗi việc loại `t`: `day = max(day + 1, nextFree.get(t, 0))`.
+3. Cập nhật `nextFree[t] = day + space + 1`.
+4. Trả về `day`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi việc xử lý O(1).
+- **Bộ nhớ:** O(k) với k là số loại việc khác nhau.
+
+### Sau bài này bạn nên biết
+
+- Khi thứ tự đã cố định, "làm sớm nhất có thể" thường là tham lam đúng; bài toán chỉ còn là **tính nhanh** thời điểm đó.
+- Mô phỏng theo sự kiện: nhảy thẳng tới thời điểm có việc xảy ra thay vì tăng thời gian từng bước.
+- Kết quả có thể vượt 32 bit (`n · (space + 1)` tới 10¹⁰): C# phải dùng `long`.
+- Cẩn thận lệch một: "chờ `space` ngày" nghĩa là ngày kế tiếp hợp lệ là `day + space + 1`.
+
+### Bài nâng cao gợi ý
+
+- [621. Task Scheduler](11-tham-lam.md#p0621): cùng ràng buộc khoảng nghỉ nhưng **được tự chọn thứ tự**, cần đếm tần suất và lập luận tham lam.
+- [767. Reorganize String](11-tham-lam.md#p0767): sắp xếp lại để hai ký tự giống nhau không đứng cạnh nhau, khoảng cách bắt buộc bằng 1.
+- [1834. Single-Threaded CPU](17-sap-xep-heap-chia-de-tri.md#p1834): mô phỏng theo sự kiện với hàng đợi ưu tiên, nhảy thời gian khi CPU rảnh.
+
+### Bài liên quan (cùng tag)
+
+- [874. Walking Robot Simulation](#p0874) (Array, Hash Table, Simulation)
+- [1275. Find Winner on a Tic Tac Toe Game](#p1275) (Array, Hash Table, Simulation)
+- [1562. Find Latest Group of Size M](#p1562) (Array, Hash Table, Simulation)
+- [1719. Number Of Ways To Reconstruct A Tree](14-do-thi-bfs-dfs.md#p1719) (Array, Hash Table, Simulation)
+- [2043. Simple Bank System](15-thiet-ke-cau-truc-du-lieu.md#p2043) (Array, Hash Table, Simulation)
+- [2154. Keep Multiplying Found Values by Two](01-mang-va-bang-bam.md#p2154) (Array, Hash Table, Simulation)
+
+---
+
+## <a id="p2373"></a>2373. Largest Local Values in a Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-local-values-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/2373-largest-local-values-in-a-matrix/)
+
+### Bài toán hỏi gì
+
+Cho một lưới vuông `n × n`. Tạo lưới mới kích thước `(n − 2) × (n − 2)`, trong đó ô `(i, j)` chứa giá trị lớn nhất của khối 3 × 3 có góc trên trái tại `(i, j)` trong lưới gốc.
+
+### Cách nghĩ
+
+- **Cách trực tiếp:** mỗi ô kết quả chỉ nhìn đúng 9 ô của lưới gốc. Tính thẳng tốn `9 · (n − 2)²` phép so sánh. Với `n ≤ 100` đó là chưa tới 10⁵ phép tính: quá đủ nhanh.
+- **Bài học thật sự ở đây là ước lượng:** trước khi tối ưu, hãy nhân thử kích thước đầu vào với chi phí mỗi ô. Nếu con số nhỏ, cách đơn giản nhất là cách tốt nhất: ít lỗi, dễ đọc.
+- **Nếu cửa sổ lớn thì sao?** Với cửa sổ `k × k` và `k` lớn, cách thẳng tốn O(n² · k²). Khi đó tách làm hai lượt: lấy max theo hàng trên `k` cột, rồi lấy max theo cột trên `k` hàng của kết quả đó; mỗi lượt có thể dùng hàng đợi đơn điệu như ở [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) để đạt O(n²).
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều và chỉ số hàng, cột.
+- Ước lượng độ phức tạp theo giới hạn đầu vào.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới 4 × 4 cho kết quả 2 × 2; mỗi ô kết quả ứng với một khối 3 × 3:
+
+```mermaid
+flowchart TD
+    G["Lưới gốc 4 × 4"] --> B00["Khối góc (0,0): hàng 0..2, cột 0..2"]
+    G --> B01["Khối góc (0,1): hàng 0..2, cột 1..3"]
+    G --> B10["Khối góc (1,0): hàng 1..3, cột 0..2"]
+    G --> B11["Khối góc (1,1): hàng 1..3, cột 1..3"]
+    B00 --> R00["res[0][0] = max"]
+    B01 --> R01["res[0][1] = max"]
+    B10 --> R10["res[1][0] = max"]
+    B11 --> R11["res[1][1] = max"]
+```
+
+Khi cửa sổ lớn, cách tách hai lượt:
+
+```mermaid
+flowchart LR
+    A["Lưới n × n"] --> H["Max theo hàng<br/>trên k cột liền nhau"]
+    H --> V["Max theo cột<br/>trên k hàng liền nhau"]
+    V --> R(["Kết quả (n−k+1) × (n−k+1)"])
+```
+
+### Các bước giải
+
+1. Tạo lưới kết quả `(n − 2) × (n − 2)`.
+2. Với mỗi góc `(i, j)`, `i, j` từ 0 tới `n − 3`: duyệt `r` từ `i` tới `i + 2`, `c` từ `j` tới `j + 2`, lấy max.
+3. Ghi max vào `res[i][j]` và trả về `res`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(9 · (n − 2)²) = O(n²).
+- **Bộ nhớ:** O(n²) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Luôn ước lượng số phép tính từ giới hạn đề trước khi nghĩ tới tối ưu.
+- Kích thước kết quả của cửa sổ `k` trên dãy độ dài `n` là `n − k + 1`; lệch một ở đây là lỗi phổ biến.
+- Max hai chiều trên cửa sổ có thể **tách** thành hai lượt một chiều, vì phép max có tính kết hợp.
+
+### Bài nâng cao gợi ý
+
+- [661. Image Smoother](#p0661): cũng quét khối 3 × 3, nhưng lấy trung bình và phải xử lý ô ở biên.
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314): tổng trên khối lớn, dùng tổng tiền tố hai chiều.
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): max trên cửa sổ trượt một chiều bằng hàng đợi đơn điệu, nền tảng cho cửa sổ lớn.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
