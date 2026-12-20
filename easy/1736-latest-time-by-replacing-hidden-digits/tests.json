@@ -1,0 +1,12 @@
+{
+  "function": "maximumTime",
+  "cases": [
+    {"input": ["2?:?0"], "output": "23:50"},
+    {"input": ["0?:3?"], "output": "09:39"},
+    {"input": ["1?:22"], "output": "19:22"},
+    {"input": ["??:??"], "output": "23:59"},
+    {"input": ["?4:5?"], "output": "14:59"},
+    {"input": ["?3:00"], "output": "23:00"},
+    {"input": ["00:00"], "output": "00:00"}
+  ]
+}

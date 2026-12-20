@@ -1,0 +1,8 @@
+{
+  "id": 1728,
+  "title": "Cat and Mouse II",
+  "slug": "cat-and-mouse-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Graph Theory", "Topological Sort", "Memoization", "Minimax", "Matrix", "Game Theory", "Zero-Sum Game"],
+  "technique": "Retrograde BFS over game states (topological-sort minimax)"
+}

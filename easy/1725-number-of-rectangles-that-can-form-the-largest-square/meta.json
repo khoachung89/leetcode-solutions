@@ -1,0 +1,8 @@
+{
+  "id": 1725,
+  "title": "Number Of Rectangles That Can Form The Largest Square",
+  "slug": "number-of-rectangles-that-can-form-the-largest-square",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "One pass tracking the maximum and its count"
+}

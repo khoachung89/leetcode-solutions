@@ -1,0 +1,8 @@
+{
+  "id": 1735,
+  "title": "Count Ways to Make Array With Product",
+  "slug": "count-ways-to-make-array-with-product",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Combinatorics", "Number Theory", "Prime Factorization", "Fermat's Little Theorem"],
+  "technique": "Prime factorization and stars and bars per prime"
+}

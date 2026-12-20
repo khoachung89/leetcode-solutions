@@ -1,0 +1,8 @@
+{
+  "id": 1733,
+  "title": "Minimum Number of People to Teach",
+  "slug": "minimum-number-of-people-to-teach",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy"],
+  "technique": "Collect users in broken friendships, teach their most common language"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1732,
+  "title": "Find the Highest Altitude",
+  "slug": "find-the-highest-altitude",
+  "difficulty": "Easy",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Running prefix sum with a maximum"
+}

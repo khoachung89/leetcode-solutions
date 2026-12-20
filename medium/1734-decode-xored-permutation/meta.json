@@ -1,0 +1,8 @@
+{
+  "id": 1734,
+  "title": "Decode XORed Permutation",
+  "slug": "decode-xored-permutation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "XOR of 1..n against XOR of odd-indexed encoded values gives the first element"
+}
