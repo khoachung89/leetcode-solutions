@@ -1,0 +1,8 @@
+{
+  "id": 1655,
+  "title": "Distribute Repeating Integers",
+  "slug": "distribute-repeating-integers",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Counting", "Bitmask"],
+  "technique": "Bitmask DP over customers with submask enumeration"
+}

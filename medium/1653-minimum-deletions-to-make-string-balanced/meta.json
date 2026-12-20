@@ -1,0 +1,8 @@
+{
+  "id": 1653,
+  "title": "Minimum Deletions to Make String Balanced",
+  "slug": "minimum-deletions-to-make-string-balanced",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Stack"],
+  "technique": "One-pass DP: delete this 'a' or all earlier 'b's"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1654,
+  "title": "Minimum Jumps to Reach Home",
+  "slug": "minimum-jumps-to-reach-home",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Breadth-First Search"],
+  "technique": "BFS over (position, last move was backward) with a bounded range"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "minDeletions",
+  "cases": [
+    {"input": ["aab"], "output": 0},
+    {"input": ["aaabbbcc"], "output": 2},
+    {"input": ["ceabaacb"], "output": 2},
+    {"input": ["a"], "output": 0},
+    {"input": ["abcdef"], "output": 5},
+    {"input": ["aabbcc"], "output": 3},
+    {"input": ["bbcebab"], "output": 2},
+    {"input": ["aaaabbbbccccdddd"], "output": 6}
+  ]
+}

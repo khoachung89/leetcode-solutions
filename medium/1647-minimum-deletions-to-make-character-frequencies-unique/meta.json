@@ -1,0 +1,8 @@
+{
+  "id": 1647,
+  "title": "Minimum Deletions to Make Character Frequencies Unique",
+  "slug": "minimum-deletions-to-make-character-frequencies-unique",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Greedy", "Sorting"],
+  "technique": "Greedy over sorted frequencies with a shrinking cap"
+}
