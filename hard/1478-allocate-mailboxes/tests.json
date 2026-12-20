@@ -1,0 +1,12 @@
+{
+  "function": "minDistance",
+  "cases": [
+    {"input": [[1, 4, 8, 10, 20], 3], "output": 5},
+    {"input": [[2, 3, 5, 12, 18], 2], "output": 9},
+    {"input": [[7], 1], "output": 0},
+    {"input": [[5, 1, 9], 3], "output": 0},
+    {"input": [[10, 1, 4], 1], "output": 9},
+    {"input": [[1, 2, 3, 100, 101, 102], 2], "output": 4},
+    {"input": [[1, 10000], 1], "output": 9999}
+  ]
+}

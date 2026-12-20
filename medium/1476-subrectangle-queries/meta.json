@@ -1,0 +1,8 @@
+{
+  "id": 1476,
+  "title": "Subrectangle Queries",
+  "slug": "subrectangle-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Design", "Matrix"],
+  "technique": "Update log scanned newest first"
+}

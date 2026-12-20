@@ -1,0 +1,8 @@
+{
+  "id": 1478,
+  "title": "Allocate Mailboxes",
+  "slug": "allocate-mailboxes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Sorting"],
+  "technique": "Interval DP with median cost per group"
+}
