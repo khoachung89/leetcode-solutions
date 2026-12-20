@@ -1,0 +1,8 @@
+{
+  "id": 450,
+  "title": "Delete Node in a BST",
+  "slug": "delete-node-in-a-bst",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Binary Search Tree", "Binary Tree"],
+  "technique": "Iterative BST search, replace with in-order successor"
+}

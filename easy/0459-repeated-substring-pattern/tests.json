@@ -1,0 +1,15 @@
+{
+  "function": "repeatedSubstringPattern",
+  "cases": [
+    {"input": ["abab"], "output": true},
+    {"input": ["aba"], "output": false},
+    {"input": ["abcabcabcabc"], "output": true},
+    {"input": ["a"], "output": false},
+    {"input": ["aa"], "output": true},
+    {"input": ["ab"], "output": false},
+    {"input": ["abaababaab"], "output": true},
+    {"input": ["aabaaba"], "output": false},
+    {"input": ["abcabcab"], "output": false},
+    {"input": ["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzy"], "output": false}
+  ]
+}

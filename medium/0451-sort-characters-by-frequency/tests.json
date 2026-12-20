@@ -1,0 +1,14 @@
+{
+  "function": "frequencySort",
+  "cases": [
+    {"input": ["tree"], "accept": ["eert", "eetr"]},
+    {"input": ["cccaaa"], "accept": ["aaaccc", "cccaaa"]},
+    {"input": ["Aabb"], "accept": ["bbAa", "bbaA"]},
+    {"input": ["a"], "output": "a"},
+    {"input": ["zzzzy"], "output": "zzzzy"},
+    {"input": ["112233"], "accept": ["112233", "113322", "221133", "223311", "331122", "332211"]},
+    {"input": ["aaBBBc1"], "accept": ["BBBaa1c", "BBBaac1"]},
+    {"input": ["abab"], "accept": ["aabb", "bbaa"]},
+    {"input": ["1a1a1"], "output": "111aa"}
+  ]
+}

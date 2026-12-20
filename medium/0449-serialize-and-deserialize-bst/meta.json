@@ -1,0 +1,8 @@
+{
+  "id": 449,
+  "title": "Serialize and Deserialize BST",
+  "slug": "serialize-and-deserialize-bst",
+  "difficulty": "Medium",
+  "tags": ["String", "Tree", "Depth-First Search", "Breadth-First Search", "Design", "Binary Search Tree", "Binary Tree"],
+  "technique": "Preorder encoding rebuilt with value bounds"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 458,
+  "title": "Poor Pigs",
+  "slug": "poor-pigs",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Combinatorics"],
+  "technique": "Math: each pig is a base-(T+1) digit"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 452,
+  "title": "Minimum Number of Arrows to Burst Balloons",
+  "slug": "minimum-number-of-arrows-to-burst-balloons",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy by earliest end after sorting"
+}
