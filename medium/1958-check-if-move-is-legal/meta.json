@@ -1,0 +1,8 @@
+{
+  "id": 1958,
+  "title": "Check if Move is Legal",
+  "slug": "check-if-move-is-legal",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Enumeration"],
+  "technique": "Walk the eight directions from the move"
+}

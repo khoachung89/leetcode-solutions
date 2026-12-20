@@ -1,0 +1,12 @@
+{
+  "function": "isPrefixString",
+  "cases": [
+    {"input": ["iloveleetcode", ["i", "love", "leetcode", "apples"]], "output": true},
+    {"input": ["iloveleetcode", ["apples", "i", "love", "leetcode"]], "output": false},
+    {"input": ["a", ["aa", "aaaa", "banana"]], "output": false},
+    {"input": ["ab", ["a", "b"]], "output": true},
+    {"input": ["abc", ["a", "b"]], "output": false},
+    {"input": ["ccccccccc", ["c", "cc"]], "output": false},
+    {"input": ["abc", ["ab", "cd"]], "output": false}
+  ]
+}

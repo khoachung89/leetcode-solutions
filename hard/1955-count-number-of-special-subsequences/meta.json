@@ -1,0 +1,8 @@
+{
+  "id": 1955,
+  "title": "Count Number of Special Subsequences",
+  "slug": "count-number-of-special-subsequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "State DP over the last phase (0s, 1s, 2s)"
+}

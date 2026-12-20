@@ -1,0 +1,12 @@
+{
+  "function": "minimumPerimeter",
+  "cases": [
+    {"input": [1], "output": 8},
+    {"input": [13], "output": 16},
+    {"input": [1000000000], "output": 5040},
+    {"input": [12], "output": 8},
+    {"input": [60], "output": 16},
+    {"input": [61], "output": 24},
+    {"input": [1000000000000000], "output": 503968}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1953,
+  "title": "Maximum Number of Weeks for Which You Can Work",
+  "slug": "maximum-number-of-weeks-for-which-you-can-work",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: compare the largest count with the sum of the rest"
+}

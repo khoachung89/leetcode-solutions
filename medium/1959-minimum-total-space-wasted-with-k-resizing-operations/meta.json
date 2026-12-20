@@ -1,0 +1,8 @@
+{
+  "id": 1959,
+  "title": "Minimum Total Space Wasted With K Resizing Operations",
+  "slug": "minimum-total-space-wasted-with-k-resizing-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Partition DP into at most k + 1 blocks"
+}

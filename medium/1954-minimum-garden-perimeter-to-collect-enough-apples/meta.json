@@ -1,0 +1,8 @@
+{
+  "id": 1954,
+  "title": "Minimum Garden Perimeter to Collect Enough Apples",
+  "slug": "minimum-garden-perimeter-to-collect-enough-apples",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Closed-form count plus binary search on the half side"
+}

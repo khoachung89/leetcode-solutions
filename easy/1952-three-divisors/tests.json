@@ -1,0 +1,13 @@
+{
+  "function": "isThree",
+  "cases": [
+    {"input": [2], "output": false},
+    {"input": [4], "output": true},
+    {"input": [1], "output": false},
+    {"input": [9], "output": true},
+    {"input": [16], "output": false},
+    {"input": [36], "output": false},
+    {"input": [9409], "output": true},
+    {"input": [10000], "output": false}
+  ]
+}
