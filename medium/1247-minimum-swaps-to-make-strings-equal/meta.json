@@ -1,0 +1,8 @@
+{
+  "id": 1247,
+  "title": "Minimum Swaps to Make Strings Equal",
+  "slug": "minimum-swaps-to-make-strings-equal",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Greedy"],
+  "technique": "Count the two kinds of mismatch and pair them greedily"
+}

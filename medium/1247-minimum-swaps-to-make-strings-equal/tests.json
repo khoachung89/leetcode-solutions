@@ -1,0 +1,14 @@
+{
+  "function": "minimumSwap",
+  "cases": [
+    {"input": ["xx", "yy"], "output": 1},
+    {"input": ["xy", "yx"], "output": 2},
+    {"input": ["xx", "xy"], "output": -1},
+    {"input": ["x", "x"], "output": 0},
+    {"input": ["xyxy", "xyxy"], "output": 0},
+    {"input": ["xxyyxyxyxx", "xyyxyxxxyx"], "output": 4},
+    {"input": ["xxxy", "yyyx"], "output": 3},
+    {"input": ["y", "x"], "output": -1},
+    {"input": ["yyyy", "xxxx"], "output": 2}
+  ]
+}

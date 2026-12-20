@@ -1,0 +1,14 @@
+{
+  "function": "balancedString",
+  "cases": [
+    {"input": ["QWER"], "output": 0},
+    {"input": ["QQWE"], "output": 1},
+    {"input": ["QQQW"], "output": 2},
+    {"input": ["QQQQ"], "output": 3},
+    {"input": ["WQWRQQQW"], "output": 3},
+    {"input": ["QQQQWWWWEEEERRRR"], "output": 0},
+    {"input": ["QQWWQQWWQQWWQQWW"], "output": 8},
+    {"input": ["RQWEQQQQ"], "output": 3},
+    {"input": ["EEEEEEEERRRRQQWW"], "output": 4}
+  ]
+}

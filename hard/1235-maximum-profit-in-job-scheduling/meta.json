@@ -1,0 +1,8 @@
+{
+  "id": 1235,
+  "title": "Maximum Profit in Job Scheduling",
+  "slug": "maximum-profit-in-job-scheduling",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Sorting"],
+  "technique": "DP over jobs sorted by end time with binary search"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1232,
+  "title": "Check If It Is a Straight Line",
+  "slug": "check-if-it-is-a-straight-line",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Geometry"],
+  "technique": "Cross product against the first segment"
+}

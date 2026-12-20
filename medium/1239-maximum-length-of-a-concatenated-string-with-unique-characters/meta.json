@@ -1,0 +1,8 @@
+{
+  "id": 1239,
+  "title": "Maximum Length of a Concatenated String with Unique Characters",
+  "slug": "maximum-length-of-a-concatenated-string-with-unique-characters",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Backtracking", "Bit Manipulation"],
+  "technique": "Backtracking over subsets with letter bitmasks"
+}
