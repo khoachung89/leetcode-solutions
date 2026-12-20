@@ -1,0 +1,11 @@
+{
+  "function": "countGoodStrings",
+  "cases": [
+    {"input": [3, 3, 1, 1], "output": 8},
+    {"input": [2, 3, 1, 2], "output": 5},
+    {"input": [1, 1, 2, 2], "output": 0},
+    {"input": [5, 10, 3, 3], "output": 12},
+    {"input": [1, 100000, 1, 1], "output": 215447031},
+    {"input": [200, 200, 10, 1], "output": 764262396}
+  ]
+}

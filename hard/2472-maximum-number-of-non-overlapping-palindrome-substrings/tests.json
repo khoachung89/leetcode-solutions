@@ -1,0 +1,13 @@
+{
+  "function": "maxPalindromes",
+  "cases": [
+    {"input": ["abaccdbbd", 3], "output": 2},
+    {"input": ["adbcda", 2], "output": 0},
+    {"input": ["abc", 1], "output": 3},
+    {"input": ["aaaaaa", 2], "output": 3},
+    {"input": ["abcba", 5], "output": 1},
+    {"input": ["abbaxyzzy", 4], "output": 2},
+    {"input": ["abbacddc", 4], "output": 2},
+    {"input": ["a", 1], "output": 1}
+  ]
+}

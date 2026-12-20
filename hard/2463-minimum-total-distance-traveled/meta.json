@@ -1,0 +1,8 @@
+{
+  "id": 2463,
+  "title": "Minimum Total Distance Traveled",
+  "slug": "minimum-total-distance-traveled",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Sorting"],
+  "technique": "Sort both sides, DP over factories taking a contiguous block of robots"
+}

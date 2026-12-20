@@ -1,0 +1,8 @@
+{
+  "id": 2466,
+  "title": "Count Ways To Build Good Strings",
+  "slug": "count-ways-to-build-good-strings",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming"],
+  "technique": "Bottom-up DP on string length (climbing stairs with two step sizes)"
+}

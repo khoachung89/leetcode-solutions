@@ -1,0 +1,8 @@
+{
+  "id": 2468,
+  "title": "Split Message Based on Limit",
+  "slug": "split-message-based-on-limit",
+  "difficulty": "Hard",
+  "tags": ["String", "Enumeration"],
+  "technique": "Enumerate the part count with a running digit total, then cut greedily"
+}
