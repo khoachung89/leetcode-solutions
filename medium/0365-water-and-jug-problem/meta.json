@@ -1,0 +1,8 @@
+{
+  "id": 365,
+  "title": "Water and Jug Problem",
+  "slug": "water-and-jug-problem",
+  "difficulty": "Medium",
+  "tags": ["Math", "Depth-First Search", "Breadth-First Search", "Bézout's Lemma", "Euclidean Algorithm", "Greatest Common Divisor", "Extended Euclidean Algorithm"],
+  "technique": "Bézout's lemma: target must be a multiple of gcd and fit in both jugs"
+}

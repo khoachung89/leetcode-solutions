@@ -1,0 +1,14 @@
+{
+  "function": "isPerfectSquare",
+  "cases": [
+    {"input": [16], "output": true},
+    {"input": [14], "output": false},
+    {"input": [1], "output": true},
+    {"input": [2], "output": false},
+    {"input": [4], "output": true},
+    {"input": [808201], "output": true},
+    {"input": [2147483647], "output": false},
+    {"input": [2147395600], "output": true},
+    {"input": [2147395601], "output": false}
+  ]
+}

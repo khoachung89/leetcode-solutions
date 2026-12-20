@@ -1,0 +1,8 @@
+{
+  "id": 367,
+  "title": "Valid Perfect Square",
+  "slug": "valid-perfect-square",
+  "difficulty": "Easy",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Binary search on the root"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 376,
+  "title": "Wiggle Subsequence",
+  "slug": "wiggle-subsequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy"],
+  "technique": "Two-state DP (last step up / down) in O(1) space"
+}

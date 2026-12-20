@@ -1,0 +1,13 @@
+{
+  "function": "canConstruct",
+  "cases": [
+    {"input": ["a", "b"], "output": false},
+    {"input": ["aa", "ab"], "output": false},
+    {"input": ["aa", "aab"], "output": true},
+    {"input": ["abc", "cba"], "output": true},
+    {"input": ["zzz", "zz"], "output": false},
+    {"input": ["x", "x"], "output": true},
+    {"input": ["hello", "ohellxyzl"], "output": true},
+    {"input": ["aab", "baa"], "output": true}
+  ]
+}
