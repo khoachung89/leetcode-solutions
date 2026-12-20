@@ -1,0 +1,8 @@
+{
+  "id": 1700,
+  "title": "Number of Students Unable to Eat Lunch",
+  "slug": "number-of-students-unable-to-eat-lunch",
+  "difficulty": "Easy",
+  "tags": ["Array", "Stack", "Queue", "Simulation"],
+  "technique": "Count preferences; stop at the first sandwich nobody wants"
+}
