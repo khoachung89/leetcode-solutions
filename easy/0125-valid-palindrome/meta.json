@@ -1,0 +1,8 @@
+{
+  "id": 125,
+  "title": "Valid Palindrome",
+  "slug": "valid-palindrome",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers skipping non-alphanumeric characters"
+}

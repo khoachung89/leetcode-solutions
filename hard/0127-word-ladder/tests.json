@@ -1,0 +1,14 @@
+{
+  "function": "ladderLength",
+  "cases": [
+    {"input": ["hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"]], "output": 5},
+    {"input": ["hit", "cog", ["hot", "dot", "dog", "lot", "log"]], "output": 0},
+    {"input": ["a", "c", ["a", "b", "c"]], "output": 2},
+    {"input": ["hot", "dog", ["hot", "dog"]], "output": 0},
+    {"input": ["hot", "dog", ["hot", "dog", "dot"]], "output": 3},
+    {"input": ["lost", "miss", ["most", "mist", "miss", "lost", "fist", "fish"]], "output": 4},
+    {"input": ["hit", "hot", ["hot"]], "output": 2},
+    {"input": ["aaa", "ccc", ["aab", "abb", "bbb", "bbc", "bcc", "ccc", "aac", "acc"]], "output": 4},
+    {"input": ["abc", "xyz", ["abz", "ayz", "xyz"]], "output": 4}
+  ]
+}

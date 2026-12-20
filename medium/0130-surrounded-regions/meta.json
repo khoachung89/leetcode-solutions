@@ -1,0 +1,8 @@
+{
+  "id": 130,
+  "title": "Surrounded Regions",
+  "slug": "surrounded-regions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Flood fill from the border, then flip what was not reached"
+}

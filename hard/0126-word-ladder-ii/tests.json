@@ -1,0 +1,14 @@
+{
+  "function": "findLadders",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"]], "output": [["hit", "hot", "dot", "dog", "cog"], ["hit", "hot", "lot", "log", "cog"]]},
+    {"input": ["hit", "cog", ["hot", "dot", "dog", "lot", "log"]], "output": []},
+    {"input": ["a", "c", ["a", "b", "c"]], "output": [["a", "c"]]},
+    {"input": ["hot", "dot", ["dot"]], "output": [["hot", "dot"]]},
+    {"input": ["hit", "cog", ["hot", "cog"]], "output": []},
+    {"input": ["red", "tax", ["ted", "tex", "red", "tax", "tad", "den", "rex", "pee"]], "output": [["red", "ted", "tad", "tax"], ["red", "ted", "tex", "tax"], ["red", "rex", "tex", "tax"]]},
+    {"input": ["ab", "cd", ["ad", "cb", "cd"]], "output": [["ab", "ad", "cd"], ["ab", "cb", "cd"]]},
+    {"input": ["aaa", "ccc", ["aab", "abb", "bbb", "bbc", "bcc", "ccc", "aac", "acc"]], "output": [["aaa", "aac", "acc", "ccc"]]}
+  ]
+}

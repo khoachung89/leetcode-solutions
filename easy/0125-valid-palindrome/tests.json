@@ -1,0 +1,15 @@
+{
+  "function": "isPalindrome",
+  "cases": [
+    {"input": ["A man, a plan, a canal: Panama"], "output": true},
+    {"input": ["race a car"], "output": false},
+    {"input": [" "], "output": true},
+    {"input": [".,"], "output": true},
+    {"input": ["0P"], "output": false},
+    {"input": ["a"], "output": true},
+    {"input": ["ab_a"], "output": true},
+    {"input": ["No 'x' in Nixon"], "output": true},
+    {"input": ["12321"], "output": true},
+    {"input": ["1a2"], "output": false}
+  ]
+}

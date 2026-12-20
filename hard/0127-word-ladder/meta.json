@@ -1,0 +1,8 @@
+{
+  "id": 127,
+  "title": "Word Ladder",
+  "slug": "word-ladder",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Breadth-First Search", "Bidirectional Search"],
+  "technique": "Bidirectional BFS over one-letter changes"
+}
