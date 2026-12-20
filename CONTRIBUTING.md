@@ -34,6 +34,9 @@ the same way in all four languages (say in the problem's solution.md that LeetCo
 | `TreeLinkNode` | `val`, `left`, `right`, `next` | 116, 117 |
 | `RandomListNode` | `val`, `next`, `random` | 138 |
 | `GraphNode` | `val`, `neighbors` (a list; `IList<GraphNode>` in C#) | 133 |
+| `QuadNode` | `val`, `isLeaf` (booleans), `topLeft`, `topRight`, `bottomLeft`, `bottomRight` | 427, 558 |
+| `NaryNode` | `val`, `children` (a list; `IList<NaryNode>` in C#; empty for a leaf) | 429, 559, 589, 590 |
+| `MultilevelNode` | `val`, `prev`, `next`, `child` | 430 |
 
 `NestedInteger` (LeetCode 341, 385) is LeetCode's own interface, available the same way:
 `NestedInteger()` is an empty list, `NestedInteger(value)` one integer; methods `isInteger()`, `getInteger()`
@@ -41,7 +44,9 @@ the same way in all four languages (say in the problem's solution.md that LeetCo
 `add(elem)`; in C# `IsInteger`, `GetInteger`, `GetList` (`IList<NestedInteger>`), `SetInteger`, `Add`.
 
 Constructors: `TreeLinkNode(val, left, right, next)`, `RandomListNode(val, next, random)`
-(C#: `RandomListNode(val)`), `GraphNode(val, neighbors)`; every argument after `val` is optional.
+(C#: `RandomListNode(val)`), `GraphNode(val, neighbors)`, `NaryNode(val, children)`,
+`MultilevelNode(val, prev, next, child)`, `QuadNode(val, isLeaf, topLeft, topRight, bottomLeft, bottomRight)`;
+every argument after `val` is optional (for `QuadNode` every argument is: `QuadNode(true, true)` is a leaf of ones).
 
 C# files are compiled with implicit usings (System, System.Linq, System.Collections.Generic, ...).
 Do not declare a namespace in `Solution.cs`; the runner wraps each file in its own namespace.
@@ -120,6 +125,29 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
     `import { Iterator } from "../../tools/ts/structures"`); C# gets an `IEnumerator<int>` that, as on LeetCode, already
     points at the first element (`MoveNext()` was called once, so read `Current` first).
   - `Ignored` (return only): the value is not checked and reads back as null; use `null` in `output`.
+  - `QuadNode` (argument or return, LeetCode 427/558): LeetCode's level order of `[isLeaf, val]` pairs (1/0), `null`
+    for a missing child. Every node, a leaf too, is followed in the queue by its four children (topLeft, topRight,
+    bottomLeft, bottomRight), so a leaf takes four nulls; trailing nulls are dropped, e.g.
+    `[[0,1],[1,0],[1,1],[1,1],[1,0]]`. LeetCode lets an internal node's `val` be anything, so it always reads back as
+    `[0, 1]`: write internal nodes that way in `output`.
+  - `NaryNode` (argument or return, LeetCode 429 and other N-ary tree problems): LeetCode's form, the root value,
+    `null`, then each node's children in level order with every group ended by `null`: `[1,null,3,2,4,null,5,6]`;
+    `[]` is null.
+  - `MultilevelNode` (LeetCode 430): as an argument, LeetCode's form: the first level's values and a `null`; then for
+    each child level `k` nulls (the level hangs off node `k` of the level read just before it), its values and a
+    `null`; trailing nulls dropped, e.g. `[1,2,3,4,5,6,null,null,null,7,8,9,10,null,null,11,12]`. `prev` links the
+    nodes of each level (a level's first node has `prev` null). As a return value the list must be flat: it reads back
+    as its values through `next`, and the case fails if a node's `prev` is not the node before it (null for the head)
+    or any `child` is not null.
+  - `Rand7` (whole input, for LeetCode 470): `"types": {"input": "Rand7"}` with `input` written as `[n]` (LeetCode's
+    number of calls). The harness makes one `Solution` object (or takes the exported function) and calls the function
+    `n` times (at most 10^6), supplying `rand7()` (uniform 1..7) the way LeetCode does: a global of the solution's
+    module in Python and JS/TS (TypeScript declares it with `declare function rand7(): number;`; a module that exports
+    a factory `solution(rand7)` gets it passed instead); in C# `Solution` derives from the base class `SolBase`
+    (`tools/cs/Structures.cs`) and calls `Rand7()` (`rand7()` also works). The result is a histogram
+    `[[value, times], ...]` like a `$sample` op, judged with `{"$uniformOver": [1, ..., 10]}`. A case fails if `rand7`
+    is called fewer than `n` times in all (the answer must come from `rand7`), or more than `100 * n + 100` times
+    (the call over the limit throws at once, so an endless loop fails fast).
   - With `inplace`, a typed argument is read back with its type after the call (a `CycleList` reads back as `[values, pos]`).
 - `judge.mode`: `exact` (default), `float`, `unordered`, `unordered_nested`,
   `inplace` (compare argument `arg` after the call, for void functions),
@@ -157,8 +185,13 @@ Any expected value (anywhere in `output` or `accept`, design or not) may be a ch
 | `{"$uniformOver": [v, ...]}` | a `$sample` histogram where every listed value is equally likely and nothing else appears |
 | `{"$distribution": [[v, w], ...]}` | a `$sample` histogram where `v` has probability `w / sum(w)` |
 | `{"$uniformPermutations": [v, ...]}` | a `$sample` histogram of lists where every ordering of the items' positions is equally likely (at most 8 items; with repeated values, orderings that look the same are merged) |
+| `{"$inCircle": [r, x, y]}` | a point `[px, py]` inside or on the circle of radius `r` around `(x, y)` (one `randPoint` call, LeetCode 478); the tolerance scales with the coordinates |
+| `{"$inRects": [[a, b, x, y], ...]}` | an integer point `[px, py]` inside one of the rectangles, corners inclusive (one `pick` call, LeetCode 497) |
+| `{"$uniformInCircle": [r, x, y]}` | a `$sample` histogram of points that all lie in the circle, spread uniformly by area: 4 rings of equal area (radius `r * sqrt(k/4)`) times 4 quadrants give 16 cells of probability 1/16 each |
+| `{"$uniformInRects": [[a, b, x, y], ...]}` | a `$sample` histogram of integer points that all lie in the rectangles, with every integer point equally likely: a rectangle weighs its lattice points `(x-a+1)*(y-b+1)`, not its area. With at most 100 lattice points in all, every point is its own cell; otherwise each rectangle is split at its middle into up to 2 x 2 boxes, each weighted by its own lattice points |
 
-A distribution check fails if a value outside the support appears or if any value's count is more than
+A distribution check fails if a value outside the support appears (for the region checks: a point outside the circle
+or the rectangles) or if any value's (or cell's) count is more than
 `sigmas` standard deviations (default 7, override with `"sigmas": k` in the same object) away from `n * p`.
 Pick `count` so that `n * p` is in the thousands: then a correct solution fails with probability about 1e-11 per
 value, so tests are deterministic in practice, while common biased solutions (the naive shuffle that swaps with any

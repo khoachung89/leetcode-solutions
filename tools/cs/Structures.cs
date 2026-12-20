@@ -127,3 +127,69 @@ public class NestedInteger
     // The list it holds, or null if it holds an integer.
     public IList<NestedInteger> GetList() => list;
 }
+
+// Quad-tree node (LeetCode calls it Node in 427 and 558). The optional arguments cover LeetCode's
+// three constructors: Node(), Node(val, isLeaf) and Node(val, isLeaf, topLeft, topRight, bottomLeft, bottomRight).
+public class QuadNode
+{
+    public bool val;
+    public bool isLeaf;
+    public QuadNode topLeft;
+    public QuadNode topRight;
+    public QuadNode bottomLeft;
+    public QuadNode bottomRight;
+    public QuadNode(bool val = false, bool isLeaf = false, QuadNode topLeft = null, QuadNode topRight = null,
+        QuadNode bottomLeft = null, QuadNode bottomRight = null)
+    {
+        this.val = val;
+        this.isLeaf = isLeaf;
+        this.topLeft = topLeft;
+        this.topRight = topRight;
+        this.bottomLeft = bottomLeft;
+        this.bottomRight = bottomRight;
+    }
+}
+
+// N-ary tree node (LeetCode calls it Node in 429, 559, 589, 590).
+public class NaryNode
+{
+    public int val;
+    public IList<NaryNode> children;
+    public NaryNode(int val = 0, IList<NaryNode> children = null)
+    {
+        this.val = val;
+        this.children = children ?? new List<NaryNode>();
+    }
+}
+
+// Doubly linked list node with a child list (LeetCode calls it Node in 430).
+public class MultilevelNode
+{
+    public int val;
+    public MultilevelNode prev;
+    public MultilevelNode next;
+    public MultilevelNode child;
+    public MultilevelNode(int val = 0, MultilevelNode prev = null, MultilevelNode next = null, MultilevelNode child = null)
+    {
+        this.val = val;
+        this.prev = prev;
+        this.next = next;
+        this.child = child;
+    }
+}
+
+// LeetCode 470's API base class: Solution derives from it and calls Rand7() (rand7 also works),
+// a uniform random integer in 1..7. The harness resets HarnessCalls and sets HarnessLimit before a case.
+public class SolBase
+{
+    public long HarnessCalls;
+    public long HarnessLimit = long.MaxValue; // more calls throw at once (stops an endless rejection loop)
+
+    public int Rand7()
+    {
+        if (++HarnessCalls > HarnessLimit) throw new Exception($"rand7 called more than {HarnessLimit} times");
+        return Random.Shared.Next(1, 8);
+    }
+
+    public int rand7() => Rand7();
+}

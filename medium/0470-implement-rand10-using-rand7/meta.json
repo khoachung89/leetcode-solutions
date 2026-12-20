@@ -1,0 +1,8 @@
+{
+  "id": 470,
+  "title": "Implement Rand10() Using Rand7()",
+  "slug": "implement-rand10-using-rand7",
+  "difficulty": "Medium",
+  "tags": ["Math", "Rejection Sampling", "Randomized", "Probability and Statistics"],
+  "technique": "Rejection sampling on a 7 x 7 grid, reusing the rejected remainder"
+}

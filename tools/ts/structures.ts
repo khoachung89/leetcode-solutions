@@ -105,3 +105,52 @@ export class NestedInteger {
     return this.list === null ? [] : this.list;
   }
 }
+
+// Quad-tree node (LeetCode calls it Node in 427 and 558). val and isLeaf are booleans.
+export class QuadNode {
+  val: boolean;
+  isLeaf: boolean;
+  topLeft: QuadNode | null;
+  topRight: QuadNode | null;
+  bottomLeft: QuadNode | null;
+  bottomRight: QuadNode | null;
+  constructor(
+    val?: boolean,
+    isLeaf?: boolean,
+    topLeft?: QuadNode | null,
+    topRight?: QuadNode | null,
+    bottomLeft?: QuadNode | null,
+    bottomRight?: QuadNode | null,
+  ) {
+    this.val = val === undefined ? false : val;
+    this.isLeaf = isLeaf === undefined ? false : isLeaf;
+    this.topLeft = topLeft === undefined ? null : topLeft;
+    this.topRight = topRight === undefined ? null : topRight;
+    this.bottomLeft = bottomLeft === undefined ? null : bottomLeft;
+    this.bottomRight = bottomRight === undefined ? null : bottomRight;
+  }
+}
+
+// N-ary tree node (LeetCode calls it Node in 429, 559, 589, 590).
+export class NaryNode {
+  val: number;
+  children: NaryNode[];
+  constructor(val?: number, children?: NaryNode[]) {
+    this.val = val === undefined ? 0 : val;
+    this.children = children === undefined ? [] : children;
+  }
+}
+
+// Doubly linked list node with a child list (LeetCode calls it Node in 430).
+export class MultilevelNode {
+  val: number;
+  prev: MultilevelNode | null;
+  next: MultilevelNode | null;
+  child: MultilevelNode | null;
+  constructor(val?: number, prev?: MultilevelNode | null, next?: MultilevelNode | null, child?: MultilevelNode | null) {
+    this.val = val === undefined ? 0 : val;
+    this.prev = prev === undefined ? null : prev;
+    this.next = next === undefined ? null : next;
+    this.child = child === undefined ? null : child;
+  }
+}

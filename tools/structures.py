@@ -42,6 +42,36 @@ class GraphNode:
         self.neighbors = neighbors if neighbors is not None else []
 
 
+class QuadNode:
+    """Quad-tree node (LeetCode calls it Node in 427 and 558). val and isLeaf are booleans."""
+
+    def __init__(self, val=False, isLeaf=False, topLeft=None, topRight=None, bottomLeft=None, bottomRight=None):
+        self.val = val
+        self.isLeaf = isLeaf
+        self.topLeft = topLeft
+        self.topRight = topRight
+        self.bottomLeft = bottomLeft
+        self.bottomRight = bottomRight
+
+
+class NaryNode:
+    """N-ary tree node (LeetCode calls it Node in 429, 559, 589, 590)."""
+
+    def __init__(self, val=None, children=None):
+        self.val = val
+        self.children = children if children is not None else []
+
+
+class MultilevelNode:
+    """Doubly linked list node with a child list (LeetCode calls it Node in 430)."""
+
+    def __init__(self, val=0, prev=None, next=None, child=None):
+        self.val = val
+        self.prev = prev
+        self.next = next
+        self.child = child
+
+
 class Iterator:
     """LeetCode 284's iterator interface: next() and hasNext() over a list of integers."""
 
@@ -378,3 +408,153 @@ def nested_to_json(ni, depth=0):
     if ni.isInteger():
         return ni.getInteger()
     return [nested_to_json(x, depth + 1) for x in (ni.getList() or [])]
+
+
+def build_quad(values):
+    """LeetCode's quad-tree form -> root: level order of [isLeaf, val] pairs (1/0), null for no node.
+    Every node, leaf or not, is followed in the queue by its four children (topLeft, topRight,
+    bottomLeft, bottomRight), so a leaf takes four nulls."""
+    if not values or values[0] is None:
+        return None
+
+    def make(pair):
+        return QuadNode(bool(pair[1]), bool(pair[0]))
+    root = make(values[0])
+    queue = [root]
+    head, i = 0, 1
+    while head < len(queue) and i < len(values):
+        node = queue[head]
+        head += 1
+        kids = []
+        for _ in range(4):
+            v = values[i] if i < len(values) else None
+            i += 1
+            kid = make(v) if v is not None else None
+            kids.append(kid)
+            if kid is not None:
+                queue.append(kid)
+        node.topLeft, node.topRight, node.bottomLeft, node.bottomRight = kids
+    return root
+
+
+def quad_to_array(root) -> list:
+    """Quad tree -> LeetCode's form [[isLeaf, val], ...] in level order, null for a missing child,
+    trailing nulls removed. The val of an internal node may be anything on LeetCode, so it always
+    reads back as 1 (internal nodes are [0, 1], as in LeetCode's samples)."""
+    out: list = []
+    queue = [root]
+    head = 0
+    while head < len(queue):
+        node = queue[head]
+        head += 1
+        if node is None:
+            out.append(None)
+            continue
+        leaf = bool(node.isLeaf)
+        out.append([1, 1 if node.val else 0] if leaf else [0, 1])
+        queue.extend([node.topLeft, node.topRight, node.bottomLeft, node.bottomRight])
+        if len(queue) > LIMIT:
+            raise RuntimeError("quad tree too large (cycle?)")
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+
+def build_nary(values):
+    """LeetCode's N-ary tree form -> root: the root value, null, then each node's children (level
+    order) followed by a null, e.g. [1, null, 3, 2, 4, null, 5, 6]."""
+    if not values or values[0] is None:
+        return None
+    root = NaryNode(values[0])
+    queue = [root]
+    head, i = 0, 2  # skip the root and the null after it
+    while i < len(values):
+        if head >= len(queue):
+            raise ValueError("NaryNode: more child groups than nodes")
+        node = queue[head]
+        head += 1
+        while i < len(values) and values[i] is not None:
+            child = NaryNode(values[i])
+            node.children.append(child)
+            queue.append(child)
+            i += 1
+        i += 1  # the null that ends this node's group
+    return root
+
+
+def nary_to_array(root) -> list:
+    """N-ary tree -> LeetCode's form (see build_nary), trailing nulls removed; null -> []."""
+    if root is None:
+        return []
+    out: list = [root.val, None]
+    queue = [root]
+    head = 0
+    while head < len(queue):
+        node = queue[head]
+        head += 1
+        for child in node.children or []:
+            out.append(child.val)
+            queue.append(child)
+        out.append(None)
+        if len(queue) > LIMIT:
+            raise RuntimeError("N-ary tree too large (cycle?)")
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+
+def build_multilevel(values):
+    """LeetCode 430's form -> head. The first level's values end with a null; each later level starts
+    with k nulls (its parent is node k of the level read just before), then its values and a null,
+    e.g. [1,2,3,4,5,6,null,null,null,7,8,9,10,null,null,11,12]. prev links each level's nodes; the
+    first node of every level has prev null."""
+    def read_level(i):
+        nodes = []
+        while i < len(values) and values[i] is not None:
+            node = MultilevelNode(values[i])
+            if nodes:
+                nodes[-1].next = node
+                node.prev = nodes[-1]
+            nodes.append(node)
+            i += 1
+        return nodes, i + 1  # skip the null that ends the level
+
+    level, i = read_level(0)
+    head = level[0] if level else None
+    while i < len(values):
+        k = 0
+        while i < len(values) and values[i] is None:
+            k += 1
+            i += 1
+        if i >= len(values):
+            break
+        if k >= len(level):
+            raise ValueError(f"MultilevelNode: a child level hangs off node {k} of a level of {len(level)} nodes")
+        child, i = read_level(i)
+        level[k].child = child[0]
+        level = child
+    return head
+
+
+def multilevel_to_array(head) -> list:
+    """A flat multilevel list (LeetCode 430's result) -> its values through next. Every node's prev must
+    be the node before it (null for the head) and every child must be null."""
+    out = []
+    prev = None
+    node = head
+    while node is not None:
+        if node.prev is not prev:
+            raise RuntimeError(f"prev pointer of node {len(out)} (value {node.val}) is not the node before it")
+        if node.child is not None:
+            raise RuntimeError(f"child pointer of node {len(out)} (value {node.val}) is not null")
+        out.append(node.val)
+        prev, node = node, node.next
+        if len(out) > LIMIT:
+            raise RuntimeError("linked list too long (cycle?)")
+    return out
+
+
+def rand7_call_limit(n) -> int:
+    """Most rand7 calls n rand10 calls may make (LeetCode 470): generous, 100 per call plus 100
+    (rejection sampling needs about 2.45 on average)."""
+    return 100 * int(n) + 100

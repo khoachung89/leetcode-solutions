@@ -31,6 +31,9 @@ function toIn(value, type, ctx) {
   if (type === "Iterator") return new S.Iterator(value);
   if (type === "NestedInteger") return S.buildNested(value);
   if (type === "NestedInteger[]") return value.map((v) => S.buildNested(v));
+  if (type === "QuadNode") return S.buildQuad(value);
+  if (type === "NaryNode") return S.buildNary(value);
+  if (type === "MultilevelNode") return S.buildMultilevel(value);
   return value;
 }
 
@@ -55,6 +58,15 @@ function buildArgs(raw, types, ctx, results) {
   return args;
 }
 
+function looksLikeQuad(v) {
+  return v && typeof v === "object" && "isLeaf" in v && "topLeft" in v;
+}
+function looksLikeNary(v) {
+  return v && typeof v === "object" && "val" in v && "children" in v;
+}
+function looksLikeMultilevel(v) {
+  return v && typeof v === "object" && "val" in v && "prev" in v && "next" in v && "child" in v;
+}
 function looksLikeList(v) {
   return v && typeof v === "object" && "val" in v && "next" in v;
 }
@@ -92,6 +104,9 @@ function toOut(value, type, ctx) {
   if (value === undefined) return null;
   if (type === "NestedInteger" || S.looksLikeNested(value)) return S.nestedToJson(value);
   if (type === "TreeLinkNode") return S.linkTreeToArray(value);
+  if (type === "QuadNode" || looksLikeQuad(value)) return S.quadToArray(value);
+  if (type === "NaryNode" || looksLikeNary(value)) return S.naryToArray(value);
+  if (type === "MultilevelNode" || looksLikeMultilevel(value)) return S.multilevelToArray(value);
   if (type === "RandomListNode") {
     checkDeepCopy(S.randomListNodes(value), ctx);
     return S.randomListToArray(value);
@@ -226,6 +241,8 @@ function runCase(mod, spec, tc) {
     }
     args = [n];
     argTypes = [null];
+  } else if (types.input === "Rand7") {
+    return runRand7(mod, spec, tc);
   } else {
     args = buildArgs(JSON.parse(JSON.stringify(tc.input)), argTypes, ctx, null);
   }
@@ -244,6 +261,43 @@ function runCase(mod, spec, tc) {
   // arguments are read back without the deep-copy check
   const argCtx = { inputs: new Set(), cycle: ctx.cycle, tree: ctx.tree, listHead: ctx.listHead };
   return { ret: retOut, args: args.map((a, i) => toOut(a, argTypes[i], argCtx)) };
+}
+
+// LeetCode 470: rand7() is a global (or passed to an exported factory solution(rand7)); the exported
+// function (or, if the module exports a class Solution, its method on one object) is called n times.
+// The result is a histogram [[value, times], ...] like a $sample op.
+function runRand7(mod, spec, tc) {
+  const n = tc.input[0];
+  if (!(n > 0 && n <= PSEUDO_LIMIT)) throw new Error("Rand7: n must be in 1.." + PSEUDO_LIMIT);
+  const limit = S.rand7CallLimit(n);
+  let calls = 0;
+  const rand7 = () => {
+    // stop an endless rejection loop at once
+    if (++calls > limit) throw new Error("rand7 called more than " + limit + " times for " + n + " calls");
+    return Math.floor(Math.random() * 7) + 1;
+  };
+  let fn;
+  if (typeof mod.solution === "function") fn = mod.solution(rand7);
+  else if (typeof mod[spec.function] === "function") fn = mod[spec.function];
+  else if (typeof mod.Solution === "function") {
+    const obj = new mod.Solution();
+    fn = () => obj[spec.function]();
+  }
+  if (typeof fn !== "function") throw new Error("function not exported: " + spec.function);
+  const hist = new Map();
+  globalThis.rand7 = rand7;
+  try {
+    for (let k = 0; k < n; k++) {
+      const v = toOut(fn(), null, null);
+      const key = JSON.stringify(v === undefined ? null : v);
+      if (hist.has(key)) hist.get(key)[1]++;
+      else hist.set(key, [v === undefined ? null : v, 1]);
+    }
+  } finally {
+    delete globalThis.rand7;
+  }
+  if (calls < n) throw new Error("rand7 called " + calls + " times for " + n + " calls: the result must come from rand7");
+  return { ret: [...hist.values()], args: [] };
 }
 
 const manifest = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));

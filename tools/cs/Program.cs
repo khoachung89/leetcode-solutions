@@ -60,7 +60,7 @@ public static class Harness
         string whole = spec["types"]?["input"]?.GetValue<string>();
         bool intersect = whole == "IntersectLists";
         bool interactive = whole == "BadVersion" || whole == "GuessGame";
-        int argCount = intersect ? 2 : whole == "ListAndNode" || interactive ? 1 : input.Count;
+        int argCount = intersect ? 2 : whole == "ListAndNode" || interactive ? 1 : whole == "Rand7" ? 0 : input.Count;
         var method = type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
             .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == argCount)
             .FirstOrDefault() ?? throw new Exception("method not found: " + fname);
@@ -72,6 +72,7 @@ public static class Harness
         var ctx = new Ctx();
         var callArgs = new object[ps.Length];
         object target = method.IsStatic ? null : Activator.CreateInstance(type);
+        if (whole == "Rand7") return RunRand7(target, method, input);
         VersionControl versions = null;
         GuessGame game = null;
         if (intersect)
@@ -124,13 +125,37 @@ public static class Harness
         JsonNode retOut = rt == typeof(void) ? null
             : retType != null ? ToOut(ret, retType, ctx)
             : ret == null && (rt == typeof(ListNode) || rt == typeof(TreeNode) || rt == typeof(TreeLinkNode)
-                              || rt == typeof(RandomListNode) || rt == typeof(GraphNode)) ? new JsonArray()
+                              || rt == typeof(RandomListNode) || rt == typeof(GraphNode) || rt == typeof(QuadNode)
+                              || rt == typeof(NaryNode) || rt == typeof(MultilevelNode)) ? new JsonArray()
             : ToOut(ret, null, ctx);
         // arguments are read back without the deep-copy check
         var argCtx = new Ctx { Cycle = ctx.Cycle, Intersect = ctx.Intersect, Tree = ctx.Tree, ListHead = ctx.ListHead };
         var argsOut = new JsonArray();
         for (int i = 0; i < callArgs.Length; i++) argsOut.Add(ToOut(callArgs[i], ArgType(i), argCtx));
         return new JsonObject { ["ret"] = retOut, ["args"] = argsOut };
+    }
+
+    // LeetCode 470: Solution derives from SolBase (Rand7); one object, its method is called n times.
+    // The result is a histogram [[value, times], ...] like a $sample op.
+    static JsonObject RunRand7(object target, MethodInfo method, JsonArray input)
+    {
+        int n = input[0].GetValue<int>();
+        if (n <= 0 || n > PseudoLimit) throw new Exception($"Rand7: n must be in 1..{PseudoLimit}");
+        var api = target as SolBase ?? throw new Exception("Rand7: Solution must derive from SolBase");
+        api.HarnessCalls = 0;
+        api.HarnessLimit = 100L * n + 100; // rejection sampling needs about 2.45 calls on average
+        var hist = new Dictionary<string, JsonArray>();
+        var order = new List<string>();
+        for (int k = 0; k < n; k++)
+        {
+            var v = ToOut(method.Invoke(target, null));
+            string key = v?.ToJsonString() ?? "null";
+            if (hist.TryGetValue(key, out var pair)) pair[1] = pair[1].GetValue<int>() + 1;
+            else { hist[key] = new JsonArray(v, JsonValue.Create(1)); order.Add(key); }
+        }
+        if (api.HarnessCalls < n)
+            throw new Exception($"rand7 called {api.HarnessCalls} times for {n} calls: the result must come from rand7");
+        return new JsonObject { ["ret"] = new JsonArray(order.Select(key => (JsonNode)hist[key]).ToArray()), ["args"] = new JsonArray() };
     }
 
     // Design problems. Optional spec "types": {"ctor": [type, ...], "methods": {"name": {"args": [...], "return": type}}}.
@@ -281,6 +306,9 @@ public static class Harness
             ctx.Cycle ??= nodes;
             return head;
         }
+        if (typ == "QuadNode" || t == typeof(QuadNode)) return BuildQuad(node.AsArray());
+        if (typ == "NaryNode" || t == typeof(NaryNode)) return BuildNary(node.AsArray());
+        if (typ == "MultilevelNode" || t == typeof(MultilevelNode)) return BuildMultilevel(node.AsArray());
         if (t == typeof(TreeLinkNode)) return BuildTree(node.AsArray(), v => new TreeLinkNode(v), (p, c) => p.left = c, (p, c) => p.right = c);
         if (t == typeof(RandomListNode))
         {
@@ -326,6 +354,9 @@ public static class Harness
             case "NestedInteger": return NestedToJson((NestedInteger)o, 0);
             case "Ignored": return null;
             case "TreeLinkNode": return LinkTreeToArray((TreeLinkNode)o);
+            case "QuadNode": return QuadToArray((QuadNode)o);
+            case "NaryNode": return NaryToArray((NaryNode)o);
+            case "MultilevelNode": return MultilevelToArray((MultilevelNode)o);
             case "RandomListNode":
                 CheckDeepCopy(RandomListNodes((RandomListNode)o), ctx);
                 return RandomListToArray((RandomListNode)o);
@@ -374,6 +405,9 @@ public static class Harness
                 }
             case TreeNode tr: return TreeToArray(tr);
             case TreeLinkNode tl: return LinkTreeToArray(tl);
+            case QuadNode qn: return QuadToArray(qn);
+            case NaryNode nn: return NaryToArray(nn);
+            case MultilevelNode mn: return MultilevelToArray(mn);
             case RandomListNode rl: return RandomListToArray(rl);
             case GraphNode gn: return GraphToArray(gn);
             case NestedInteger ni: return NestedToJson(ni, 0);
@@ -643,6 +677,134 @@ public static class Harness
         var vals = new JsonArray();
         foreach (var n in nodes) vals.Add(n.val);
         return new JsonArray(vals, JsonValue.Create(nodes.FindIndex(n => ReferenceEquals(n, tailNext))));
+    }
+
+    // LeetCode's quad-tree form -> root: level order of [isLeaf, val] pairs (1/0), null for no node.
+    // Every node, leaf or not, is followed in the queue by its four children, so a leaf takes four nulls.
+    static QuadNode BuildQuad(JsonArray a)
+    {
+        if (a.Count == 0 || a[0] == null) return null;
+        static QuadNode Make(JsonNode p) => new QuadNode(p.AsArray()[1].GetValue<int>() != 0, p.AsArray()[0].GetValue<int>() != 0);
+        var root = Make(a[0]);
+        var q = new List<QuadNode> { root };
+        int head = 0, i = 1;
+        while (head < q.Count && i < a.Count)
+        {
+            var node = q[head++];
+            var kids = new QuadNode[4];
+            for (int k = 0; k < 4; k++, i++)
+            {
+                if (i < a.Count && a[i] != null) { kids[k] = Make(a[i]); q.Add(kids[k]); }
+            }
+            node.topLeft = kids[0]; node.topRight = kids[1]; node.bottomLeft = kids[2]; node.bottomRight = kids[3];
+        }
+        return root;
+    }
+
+    // Quad tree -> LeetCode's form [[isLeaf, val], ...], null for a missing child, trailing nulls removed.
+    // An internal node's val may be anything on LeetCode, so it always reads back as [0, 1].
+    static JsonArray QuadToArray(QuadNode root)
+    {
+        var items = new List<JsonNode>();
+        var q = new List<QuadNode> { root };
+        for (int h = 0; h < q.Count; h++)
+        {
+            var n = q[h];
+            if (n == null) { items.Add(null); continue; }
+            items.Add(n.isLeaf ? new JsonArray(1, n.val ? 1 : 0) : new JsonArray(0, 1));
+            q.Add(n.topLeft); q.Add(n.topRight); q.Add(n.bottomLeft); q.Add(n.bottomRight);
+            if (q.Count > Limit) throw new Exception("quad tree too large (cycle?)");
+        }
+        while (items.Count > 0 && items[^1] == null) items.RemoveAt(items.Count - 1);
+        return new JsonArray(items.ToArray());
+    }
+
+    // LeetCode's N-ary tree form -> root: the root value, null, then each node's children (level order)
+    // followed by a null, e.g. [1, null, 3, 2, 4, null, 5, 6].
+    static NaryNode BuildNary(JsonArray a)
+    {
+        if (a.Count == 0 || a[0] == null) return null;
+        var root = new NaryNode(a[0].GetValue<int>());
+        var q = new List<NaryNode> { root };
+        int head = 0, i = 2; // skip the root and the null after it
+        while (i < a.Count)
+        {
+            if (head >= q.Count) throw new Exception("NaryNode: more child groups than nodes");
+            var node = q[head++];
+            for (; i < a.Count && a[i] != null; i++)
+            {
+                var child = new NaryNode(a[i].GetValue<int>());
+                node.children.Add(child);
+                q.Add(child);
+            }
+            i++; // the null that ends this node's group
+        }
+        return root;
+    }
+
+    // N-ary tree -> LeetCode's form (see BuildNary), trailing nulls removed; null -> [].
+    static JsonArray NaryToArray(NaryNode root)
+    {
+        if (root == null) return new JsonArray();
+        var items = new List<JsonNode> { JsonValue.Create(root.val), null };
+        var q = new List<NaryNode> { root };
+        for (int h = 0; h < q.Count; h++)
+        {
+            foreach (var c in q[h].children ?? new List<NaryNode>()) { items.Add(JsonValue.Create(c.val)); q.Add(c); }
+            items.Add(null);
+            if (q.Count > Limit) throw new Exception("N-ary tree too large (cycle?)");
+        }
+        while (items.Count > 0 && items[^1] == null) items.RemoveAt(items.Count - 1);
+        return new JsonArray(items.ToArray());
+    }
+
+    // LeetCode 430's form -> head. The first level's values end with a null; each later level starts with
+    // k nulls (its parent is node k of the level read just before), then its values and a null.
+    static MultilevelNode BuildMultilevel(JsonArray a)
+    {
+        int i = 0;
+        List<MultilevelNode> ReadLevel()
+        {
+            var nodes = new List<MultilevelNode>();
+            for (; i < a.Count && a[i] != null; i++)
+            {
+                var node = new MultilevelNode(a[i].GetValue<int>());
+                if (nodes.Count > 0) { nodes[^1].next = node; node.prev = nodes[^1]; }
+                nodes.Add(node);
+            }
+            i++; // skip the null that ends the level
+            return nodes;
+        }
+        var level = ReadLevel();
+        var head = level.Count > 0 ? level[0] : null;
+        while (i < a.Count)
+        {
+            int k = 0;
+            for (; i < a.Count && a[i] == null; i++) k++;
+            if (i >= a.Count) break;
+            if (k >= level.Count) throw new Exception($"MultilevelNode: a child level hangs off node {k} of a level of {level.Count} nodes");
+            var parent = level[k];
+            level = ReadLevel();
+            parent.child = level[0];
+        }
+        return head;
+    }
+
+    // A flat multilevel list (LeetCode 430's result) -> its values through next. Every node's prev must be
+    // the node before it (null for the head) and every child must be null.
+    static JsonArray MultilevelToArray(MultilevelNode head)
+    {
+        var arr = new JsonArray();
+        MultilevelNode prev = null;
+        for (var node = head; node != null; prev = node, node = node.next)
+        {
+            if (!ReferenceEquals(node.prev, prev))
+                throw new Exception($"prev pointer of node {arr.Count} (value {node.val}) is not the node before it");
+            if (node.child != null) throw new Exception($"child pointer of node {arr.Count} (value {node.val}) is not null");
+            arr.Add(node.val);
+            if (arr.Count > Limit) throw new Exception("linked list too long (cycle?)");
+        }
+        return arr;
     }
 
     static JsonArray TreeToArray(TreeNode root)
