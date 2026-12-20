@@ -1,0 +1,8 @@
+{
+  "id": 1536,
+  "title": "Minimum Swaps to Arrange a Binary Grid",
+  "slug": "minimum-swaps-to-arrange-a-binary-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Matrix"],
+  "technique": "Greedy: trailing-zero counts, bubble the nearest fitting row up"
+}

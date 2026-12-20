@@ -1,0 +1,14 @@
+{
+  "function": "canConvertString",
+  "cases": [
+    {"input": ["input", "ouput", 9], "output": true},
+    {"input": ["abc", "bcd", 10], "output": false},
+    {"input": ["aab", "bbb", 27], "output": true},
+    {"input": ["a", "a", 0], "output": true},
+    {"input": ["ab", "abc", 100], "output": false},
+    {"input": ["aa", "bb", 1], "output": false},
+    {"input": ["zz", "aa", 27], "output": true},
+    {"input": ["zz", "aa", 26], "output": false},
+    {"input": ["abc", "abc", 0], "output": true}
+  ]
+}

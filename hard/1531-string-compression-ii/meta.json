@@ -1,0 +1,8 @@
+{
+  "id": 1531,
+  "title": "String Compression II",
+  "slug": "string-compression-ii",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "DP over (position, deletions left), choosing which run the current character starts"
+}
