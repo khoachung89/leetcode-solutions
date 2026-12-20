@@ -1,0 +1,13 @@
+{
+  "function": "reverseWords",
+  "cases": [
+    {"input": ["the sky is blue"], "output": "blue is sky the"},
+    {"input": ["  hello world  "], "output": "world hello"},
+    {"input": ["a good   example"], "output": "example good a"},
+    {"input": ["word"], "output": "word"},
+    {"input": ["   single   "], "output": "single"},
+    {"input": ["a b c d"], "output": "d c b a"},
+    {"input": ["  Bob    Loves  Alice   "], "output": "Alice Loves Bob"},
+    {"input": ["x1 2y"], "output": "2y x1"}
+  ]
+}

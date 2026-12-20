@@ -1,0 +1,8 @@
+{
+  "id": 165,
+  "title": "Compare Version Numbers",
+  "slug": "compare-version-numbers",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers parsing one revision at a time"
+}
