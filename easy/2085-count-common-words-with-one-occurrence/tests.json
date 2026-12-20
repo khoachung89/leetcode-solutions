@@ -1,0 +1,12 @@
+{
+  "function": "countWords",
+  "cases": [
+    {"input": [["leetcode", "is", "amazing", "as", "is"], ["amazing", "leetcode", "is"]], "output": 2},
+    {"input": [["b", "bb", "bbb"], ["a", "aa", "aaa"]], "output": 0},
+    {"input": [["a", "ab"], ["a", "a", "a", "ab"]], "output": 1},
+    {"input": [["x"], ["x"]], "output": 1},
+    {"input": [["x", "x"], ["x"]], "output": 0},
+    {"input": [["p", "q", "r"], ["r", "q", "p"]], "output": 3},
+    {"input": [["ab", "ba"], ["Ab", "ba", "ba"]], "output": 0}
+  ]
+}

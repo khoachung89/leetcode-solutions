@@ -1,0 +1,8 @@
+{
+  "id": 2086,
+  "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+  "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy: prefer the empty cell to the right"
+}

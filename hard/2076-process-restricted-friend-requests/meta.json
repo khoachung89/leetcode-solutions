@@ -1,0 +1,8 @@
+{
+  "id": 2076,
+  "title": "Process Restricted Friend Requests",
+  "slug": "process-restricted-friend-requests",
+  "difficulty": "Hard",
+  "tags": ["Union-Find", "Graph Theory"],
+  "technique": "Union-find, check every restriction before each merge"
+}
