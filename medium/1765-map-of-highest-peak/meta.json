@@ -1,0 +1,8 @@
+{
+  "id": 1765,
+  "title": "Map of Highest Peak",
+  "slug": "map-of-highest-peak",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Matrix"],
+  "technique": "Multi-source BFS from all water cells"
+}

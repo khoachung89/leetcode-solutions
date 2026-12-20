@@ -1,0 +1,8 @@
+{
+  "id": 1773,
+  "title": "Count Items Matching a Rule",
+  "slug": "count-items-matching-a-rule",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Map the rule key to a column index and count"
+}

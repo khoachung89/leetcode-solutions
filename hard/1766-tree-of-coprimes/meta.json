@@ -1,0 +1,8 @@
+{
+  "id": 1766,
+  "title": "Tree of Coprimes",
+  "slug": "tree-of-coprimes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Tree", "Depth-First Search", "Number Theory"],
+  "technique": "DFS with a per-value stack of (node, depth) over values 1..50"
+}
