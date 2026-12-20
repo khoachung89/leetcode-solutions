@@ -1,0 +1,11 @@
+{
+  "function": "percentageLetter",
+  "cases": [
+    {"input": ["foobar", "o"], "output": 33},
+    {"input": ["jjjj", "k"], "output": 0},
+    {"input": ["a", "a"], "output": 100},
+    {"input": ["aaab", "a"], "output": 75},
+    {"input": ["abcdefg", "g"], "output": 14},
+    {"input": ["zzzzzzzzzy", "z"], "output": 90}
+  ]
+}

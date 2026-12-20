@@ -1,0 +1,8 @@
+{
+  "id": 2279,
+  "title": "Maximum Bags With Full Capacity of Rocks",
+  "slug": "maximum-bags-with-full-capacity-of-rocks",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy: fill the bags needing the fewest rocks first"
+}

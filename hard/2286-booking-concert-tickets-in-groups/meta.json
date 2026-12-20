@@ -1,0 +1,8 @@
+{
+  "id": 2286,
+  "title": "Booking Concert Tickets in Groups",
+  "slug": "booking-concert-tickets-in-groups",
+  "difficulty": "Hard",
+  "tags": ["Binary Search", "Design", "Binary Indexed Tree", "Segment Tree"],
+  "technique": "Segment tree of max and sum of free seats per row, with a first-non-full-row pointer"
+}

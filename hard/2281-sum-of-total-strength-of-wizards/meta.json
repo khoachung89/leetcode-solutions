@@ -1,0 +1,8 @@
+{
+  "id": 2281,
+  "title": "Sum of Total Strength of Wizards",
+  "slug": "sum-of-total-strength-of-wizards",
+  "difficulty": "Hard",
+  "tags": ["Array", "Stack", "Monotonic Stack", "Prefix Sum"],
+  "technique": "Monotonic stack for each minimum's range plus prefix sums of prefix sums"
+}
