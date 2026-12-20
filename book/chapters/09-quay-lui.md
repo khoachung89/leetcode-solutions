@@ -72,6 +72,8 @@ flowchart TD
 | 967 | [Numbers With Same Consecutive Differences](#p0967) | Trung bình | BFS that appends one digit per level |
 | 980 | [Unique Paths III](#p0980) | Khó | Backtracking DFS counting the cells still to visit |
 | 996 | [Number of Squareful Arrays](#p0996) | Khó | Backtracking over distinct permutations with square-sum pruning |
+| 1079 | [Letter Tile Possibilities](#p1079) | Trung bình | Backtracking over letter counts |
+| 1096 | [Brace Expansion II](#p1096) | Khó | Recursive descent parser: union of concatenation products of sets |
 
 ---
 
@@ -156,8 +158,8 @@ flowchart LR
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Hash Table, String)
 - [756. Pyramid Transition Matrix](#p0756) (Backtracking, Hash Table, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+- [1079. Letter Tile Possibilities](#p1079) (Backtracking, Hash Table, String)
+- [1096. Brace Expansion II](#p1096) (Backtracking, Hash Table, String)
 
 ---
 
@@ -672,7 +674,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [31. Next Permutation](02-hai-con-tro.md#p0031): thuật toán hoán vị kế tiếp tự nhiên bỏ qua trùng lặp, cho một cách khác liệt kê hoán vị phân biệt.
-- [1079. Letter Tile Possibilities](https://leetcode.com/problems/letter-tile-possibilities/): đếm mọi dãy khác rỗng tạo từ các ô chữ có trùng, dùng bảng đếm tần suất.
+- [1079. Letter Tile Possibilities](#p1079): đếm mọi dãy khác rỗng tạo từ các ô chữ có trùng, dùng bảng đếm tần suất.
 - [491. Non-decreasing Subsequences](#p0491): khử trùng ở từng tầng khi không được sắp xếp input.
 
 ### Bài liên quan (cùng tag)
@@ -757,7 +759,7 @@ flowchart TD
 
 - [52. N-Queens II](#p0052): chỉ đếm số cách, cho phép thu gọn trạng thái thành bitmask.
 - [37. Sudoku Solver](#p0037): cũng là bài thỏa mãn ràng buộc trên lưới, nhưng có thêm heuristic chọn ô.
-- [1001. Grid Illumination](https://leetcode.com/problems/grid-illumination/): dùng đúng mẹo khóa `r − c`, `r + c` để đếm ô bị chiếu sáng theo hàng, cột, chéo.
+- [1001. Grid Illumination](01-mang-va-bang-bam.md#p1001): dùng đúng mẹo khóa `r − c`, `r + c` để đếm ô bị chiếu sáng theo hàng, cột, chéo.
 
 ### Bài liên quan (cùng tag)
 
@@ -1649,11 +1651,11 @@ Với ví dụ trên, ta phải bỏ đúng một trong ba dấu `)` ở vị tr
 ### Bài liên quan (cùng tag)
 
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Breadth-First Search, String)
+- [1096. Brace Expansion II](#p1096) (Backtracking, Breadth-First Search, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
 - [79. Word Search](#p0079) (Backtracking, String)
 - [93. Restore IP Addresses](#p0093) (Backtracking, String)
-- [127. Word Ladder](14-do-thi-bfs-dfs.md#p0127) (Breadth-First Search, String)
 
 ---
 
@@ -2331,8 +2333,8 @@ flowchart LR
 - [301. Remove Invalid Parentheses](#p0301) (Backtracking, Breadth-First Search)
 - [773. Sliding Puzzle](14-do-thi-bfs-dfs.md#p0773) (Backtracking, Breadth-First Search)
 - [797. All Paths From Source to Target](14-do-thi-bfs-dfs.md#p0797) (Backtracking, Breadth-First Search)
+- [1096. Brace Expansion II](#p1096) (Backtracking, Breadth-First Search)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking)
-- [22. Generate Parentheses](#p0022) (Backtracking)
 
 ---
 
@@ -2505,3 +2507,189 @@ flowchart TD
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p1079"></a>1079. Letter Tile Possibilities
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Backtracking, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/letter-tile-possibilities/) · [Lời giải 4 ngôn ngữ](../../medium/1079-letter-tile-possibilities/)
+
+### Bài toán hỏi gì
+
+Có một số viên gạch, mỗi viên in một chữ cái in hoa (có thể trùng chữ). Đếm số chuỗi **khác nhau, khác rỗng** có thể xếp ra bằng cách chọn một số viên và sắp chúng thành hàng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi hoán vị của mọi tập con các viên gạch rồi bỏ vào tập hợp để khử trùng. Đúng, nhưng sinh ra rất nhiều bản sao: với `"AAAAAAA"` có hàng nghìn cách sắp nhưng chỉ 7 chuỗi khác nhau.
+- **Gốc của bản sao:** hai viên `A` là hai *vật* khác nhau nhưng cho cùng một *chữ*. Nếu ta rẽ nhánh theo **viên gạch**, đổi chỗ hai viên `A` sinh ra cùng một chuỗi hai lần.
+- **Câu hỏi mở khóa:** điều ta thật sự chọn ở mỗi vị trí là gì? Là **một chữ cái** còn viên. Vậy đếm số viên theo từng chữ, và ở mỗi bước chỉ rẽ nhánh theo các chữ khác nhau còn lại. Hai nhánh khác chữ thì cho chuỗi khác nhau, nên không bao giờ sinh trùng và không cần tập hợp.
+- **Đếm thay vì liệt kê:** mỗi lần đặt thêm một chữ, ta có đúng một chuỗi mới (tiền tố hiện tại), cộng với mọi chuỗi dài hơn mở rộng từ nó. Đó là công thức `1 + dfs()`.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking): chọn, đệ quy, hoàn tác.
+- Đếm tần suất bằng mảng 26 phần tử.
+- Kỹ thuật khử trùng khi sinh hoán vị có phần tử lặp như trong [47. Permutations II](#p0047).
+
+### Ý tưởng và sơ đồ
+
+Cây quay lui cho `"AAB"` (đếm: A=2, B=1). Mỗi nút là một chuỗi khác nhau:
+
+```mermaid
+flowchart TD
+    R["(rỗng)<br/>A:2 B:1"] --> A["A"]
+    R --> B["B"]
+    A --> AA["AA"]
+    A --> AB["AB"]
+    AA --> AAB["AAB"]
+    AB --> ABA["ABA"]
+    B --> BA["BA"]
+    BA --> BAA["BAA"]
+```
+
+Có 8 nút khác gốc, đúng bằng đáp án 8. Thử so với cách rẽ nhánh theo viên gạch:
+
+```mermaid
+flowchart LR
+    T["Rẽ nhánh theo viên gạch"] --> T1["A₁ rồi A₂"]
+    T --> T2["A₂ rồi A₁"]
+    T1 --> S["cùng chuỗi 'AA'<br/>bị đếm hai lần"]
+    T2 --> S
+    C["Rẽ nhánh theo chữ cái"] --> C1["A (còn 1) rồi A (còn 0)"]
+    C1 --> S2["'AA' đúng một lần"]
+```
+
+### Các bước giải
+
+1. Đếm số viên của từng chữ vào mảng `counts[26]`.
+2. `dfs()`: `total = 0`; với mỗi chữ `c` có `counts[c] > 0`: giảm `counts[c]`, cộng `1 + dfs()` vào `total`, rồi tăng lại `counts[c]`.
+3. Trả về `dfs()`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(S × 26) với S là số chuỗi khác nhau; tối đa 13 699 chuỗi khi có 7 chữ đều khác nhau.
+- **Bộ nhớ:** O(n) cho độ sâu đệ quy cộng 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi đầu vào có phần tử lặp, hãy **rẽ nhánh theo giá trị** (qua bảng đếm), không theo vị trí: bản sao biến mất từ gốc.
+- Mỗi nút của cây quay lui có thể tự là một lời giải; đếm nút (`1 + ...`) thay vì chỉ đếm lá.
+- Có thể giải bằng tổ hợp (chọn bội số mỗi chữ rồi tính số hoán vị đa tập), nhưng với n ≤ 7 quay lui gọn và khó sai hơn.
+
+### Bài nâng cao gợi ý
+
+- [47. Permutations II](#p0047): hoán vị khác nhau của mảng có phần tử lặp, cùng mẹo khử trùng.
+- [90. Subsets II](#p0090): tập con khác nhau khi có phần tử lặp.
+- [40. Combination Sum II](#p0040): tổ hợp có tổng cho trước, mỗi phần tử dùng một lần, tránh lặp tổ hợp.
+- [996. Number of Squareful Arrays](#p0996): hoán vị có lặp kèm ràng buộc giữa hai phần tử kề nhau.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
+- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, String)
+
+---
+
+## <a id="p1096"></a>1096. Brace Expansion II
+
+**Độ khó:** Khó · **Tag:** Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/brace-expansion-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1096-brace-expansion-ii/)
+
+### Bài toán hỏi gì
+
+Một biểu thức gồm chữ thường, dấu ngoặc nhọn và dấu phẩy mô tả một **tập từ**: dấu phẩy trong ngoặc nghĩa là "hoặc bên này hoặc bên kia" (hợp), hai phần viết liền nhau nghĩa là "mỗi từ của phần đầu ghép với mỗi từ của phần sau" (tích). Trả về các từ khác nhau, đã sắp xếp.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tìm cặp ngoặc trong cùng rồi bung dần ra bằng thao tác chuỗi. Dễ rối vì ngoặc lồng nhau và vì phép ghép áp dụng cho cả nhóm, không chỉ từng ký tự.
+- **Câu hỏi mở khóa:** biểu thức này giống cái gì quen thuộc? Có hai phép toán: hợp (dấu phẩy) và tích (viết liền nhau), cộng thêm ngoặc. Dấu phẩy "lỏng" hơn phép viết liền: trong `a{b,c},d`, phép ghép `a{b,c}` được thực hiện trước rồi mới hợp với `d`. Đây chính là quan hệ giữa `+` và `×` trong biểu thức số học, chỉ khác là các "số" là **tập từ**.
+- Khi đã thấy đây là một **ngữ pháp**, công cụ tự nhiên là **phân tích cú pháp đệ quy xuống (recursive descent)**: mỗi quy tắc ngữ pháp là một hàm, dùng chung một con trỏ vị trí.
+  - `union := concat (',' concat)*`
+  - `concat := part part ...`, với `part` là một chữ cái hoặc `'{' union '}'`
+- **Dùng tập hợp làm giá trị trả về** giải quyết trùng lặp ngay tại chỗ: `{a,a}` cho `{"a"}`, và `{a,ab}{b,bb}` sinh `"abb"` hai lần nhưng chỉ giữ một.
+- Phép tích bắt đầu từ `{""}` (phần tử đơn vị của phép ghép), giống như tích số bắt đầu từ 1.
+
+### Kiến thức cần có trước
+
+- Đệ quy và phân tích biểu thức có ngoặc, như trong [224. Basic Calculator](07-ngan-xep.md#p0224) hoặc [394. Decode String](07-ngan-xep.md#p0394).
+- Tập hợp (set): hợp, khử trùng.
+- Tích Descartes của hai tập chuỗi, như việc ghép chữ trong [17. Letter Combinations of a Phone Number](#p0017).
+
+### Ý tưởng và sơ đồ
+
+Cây phân tích của `{a,b}{c,{d,e}}`:
+
+```mermaid
+flowchart TD
+    U["union"] --> C["concat"]
+    C --> P1["part: { union }"]
+    C --> P2["part: { union }"]
+    P1 --> A["a"]
+    P1 --> B["b"]
+    P2 --> CC["c"]
+    P2 --> P3["part: { union }"]
+    P3 --> D["d"]
+    P3 --> E["e"]
+```
+
+Giá trị đi ngược lên cây:
+
+```mermaid
+flowchart LR
+    X["{a, b}"] --> M["tích"]
+    Y["{c} ∪ {d, e} = {c, d, e}"] --> M
+    M --> R(["{ac, ad, ae, bc, bd, be}"])
+```
+
+Luồng của hai hàm phân tích:
+
+```mermaid
+flowchart TD
+    PU["parseUnion: kết quả = ∅"] --> PC["Gọi parseConcat, hợp vào kết quả"]
+    PC --> Q{"Ký tự kế là ','?"}
+    Q -- "Có" --> SK["Bỏ qua ','"] --> PC
+    Q -- "Không" --> RU(["Trả tập hợp"])
+    PS["parseConcat: kết quả = {''}"] --> L{"Ký tự kế là ',' / '}' / hết?"}
+    L -- "Có" --> RC(["Trả tập tích"])
+    L -- "'{'" --> IN["Bỏ '{', gọi parseUnion, bỏ '}'"] --> MUL["Kết quả = tích với phần vừa đọc"]
+    L -- "chữ cái" --> CH["Phần = {chữ đó}"] --> MUL
+    MUL --> L
+```
+
+### Các bước giải
+
+1. Giữ một con trỏ `pos` dùng chung.
+2. `parseUnion`: lặp gọi `parseConcat` và hợp kết quả; tiếp tục khi gặp dấu phẩy (bỏ qua nó).
+3. `parseConcat`: bắt đầu với `{""}`; khi ký tự kế không phải `,`, `}` hay hết chuỗi: nếu là `{` thì bỏ qua, gọi `parseUnion`, bỏ qua `}`; nếu là chữ cái thì lấy tập một phần tử. Thay kết quả bằng mọi phép ghép `a + b`.
+4. Gọi `parseUnion` cho cả biểu thức, sắp xếp kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** tỉ lệ với tổng độ dài các từ trung gian, bị chặn bởi (số từ kết quả × độ dài biểu thức); rất nhỏ với giới hạn 60 ký tự.
+- **Bộ nhớ:** cùng bậc, cho các tập trung gian và ngăn xếp đệ quy theo độ sâu ngoặc.
+
+### Sau bài này bạn nên biết
+
+- Khi đề mô tả một "ngôn ngữ" có phép toán và ngoặc, hãy **viết ngữ pháp ra trước**, xác định phép nào ưu tiên, rồi mỗi quy tắc thành một hàm.
+- Phần tử đơn vị (`{""}` cho phép ghép, `∅` cho phép hợp) giúp vòng lặp không cần xử lý riêng phần tử đầu.
+- Trả về tập hợp thay vì danh sách để khử trùng tự nhiên; sắp xếp chỉ một lần ở cuối.
+- Cùng khung phân tích này dùng được cho máy tính biểu thức, giải mã chuỗi lồng nhau, đọc JSON.
+
+### Bài nâng cao gợi ý
+
+- [17. Letter Combinations of a Phone Number](#p0017): tích Descartes của các nhóm chữ, phiên bản không có ngoặc lồng.
+- [394. Decode String](07-ngan-xep.md#p0394): ngoặc lồng nhau với phép lặp, giải bằng ngăn xếp hoặc đệ quy.
+- [224. Basic Calculator](07-ngan-xep.md#p0224): phân tích biểu thức có ngoặc và dấu, cùng tư duy ưu tiên phép toán.
+- [22. Generate Parentheses](#p0022): sinh mọi chuỗi ngoặc hợp lệ, góc nhìn ngược lại (sinh thay vì phân tích).
+
+### Bài liên quan (cùng tag)
+
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Breadth-First Search, Hash Table, String)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Breadth-First Search, Hash Table, Sorting, String)
+- [726. Number of Atoms](04-xu-ly-chuoi.md#p0726) (Hash Table, Sorting, Stack, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
+- [127. Word Ladder](14-do-thi-bfs-dfs.md#p0127) (Breadth-First Search, Hash Table, String)

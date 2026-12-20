@@ -47,6 +47,7 @@ flowchart TD
 | 720 | [Longest Word in Dictionary](#p0720) | Trung bình | Sorting with a set of buildable prefixes |
 | 745 | [Prefix and Suffix Search](#p0745) | Khó | Hash map of every prefix#suffix pair |
 | 820 | [Short Encoding of Words](#p0820) | Trung bình | Hash set: drop every word that is a proper suffix of another |
+| 1032 | [Stream of Characters](#p1032) | Khó | Trie of reversed words, walked from the newest letter |
 
 ---
 
@@ -1068,7 +1069,7 @@ flowchart TD
 
 - [208. Implement Trie (Prefix Tree)](#p0208): cấu trúc trie nền tảng cho các truy vấn tiền tố.
 - [211. Design Add and Search Words Data Structure](#p0211): trie với ký tự đại diện, kết hợp DFS.
-- [1032. Stream of Characters](https://leetcode.com/problems/stream-of-characters/): trie trên các từ đảo ngược để khớp hậu tố của luồng ký tự.
+- [1032. Stream of Characters](#p1032): trie trên các từ đảo ngược để khớp hậu tố của luồng ký tự.
 
 ### Bài liên quan (cùng tag)
 
@@ -1152,7 +1153,7 @@ Tổng (độ sâu lá + 1) = 5 + 5 = 10.
 
 - [208. Implement Trie (Prefix Tree)](#p0208): nền tảng của cách giải bằng trie.
 - [648. Replace Words](#p0648): thay từ bằng gốc ngắn nhất, dùng trie tiền tố.
-- [1032. Stream of Characters](https://leetcode.com/problems/stream-of-characters/): kiểm tra hậu tố của luồng ký tự bằng trie của từ đảo ngược.
+- [1032. Stream of Characters](#p1032): kiểm tra hậu tố của luồng ký tự bằng trie của từ đảo ngược.
 
 ### Bài liên quan (cùng tag)
 
@@ -1162,3 +1163,87 @@ Tổng (độ sâu lá + 1) = 5 + 5 = 10.
 - [648. Replace Words](#p0648) (Array, Hash Table, String, Trie)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, String, Trie)
 - [720. Longest Word in Dictionary](#p0720) (Array, Hash Table, String, Trie)
+
+---
+
+## <a id="p1032"></a>1032. Stream of Characters
+
+**Độ khó:** Khó · **Tag:** Array, String, Design, Trie, Data Stream, Aho–Corasick Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/stream-of-characters/) · [Lời giải 4 ngôn ngữ](../../hard/1032-stream-of-characters/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `StreamChecker` nhận một danh sách từ. Sau đó các chữ cái tới lần lượt từng chữ một; sau mỗi chữ, cho biết có từ nào trong danh sách là **hậu tố** của toàn bộ chuỗi đã nhận hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sau mỗi chữ, với mỗi từ, so sánh từ đó với phần cuối của luồng. Chi phí mỗi truy vấn là tổng độ dài các từ, quá chậm khi có hàng nghìn từ và hàng chục nghìn truy vấn.
+- **Trie xuôi thì sao?** Trie trả lời nhanh câu hỏi "có từ nào **bắt đầu** bằng ...". Nhưng ở đây từ phải **kết thúc** đúng tại chữ mới nhất, còn điểm bắt đầu thì chưa biết. Nếu dùng trie xuôi, ta phải giữ nhiều con trỏ đang "dở dang" cùng lúc.
+- **Câu hỏi then chốt:** điểm nào của khớp là **cố định**? Chính là chữ mới nhất. Vậy hãy đọc luồng **ngược** từ chữ mới nhất về quá khứ, và lưu các từ **viết ngược** vào trie. Hậu tố của luồng trở thành **tiền tố** của luồng đảo ngược, đúng thứ trie làm tốt.
+- Mỗi truy vấn đi xuống trie theo chữ mới nhất, rồi chữ trước đó, ... Gặp nút đánh dấu kết thúc từ thì trả `true`; đứt đường thì trả `false`. Không bao giờ cần đọc lùi quá độ dài từ dài nhất `W`, nên chỉ cần giữ `W` chữ gần nhất.
+- Hướng khác là thuật toán **Aho–Corasick** (trie xuôi + liên kết thất bại) cho O(1) khấu hao mỗi chữ, nhưng cài đặt phức tạp hơn nhiều; trie ngược là đủ với giới hạn của bài.
+
+### Kiến thức cần có trước
+
+- Cây tiền tố (trie): chèn và đi theo từng ký tự ([208. Implement Trie (Prefix Tree)](#p0208)).
+- Hàng đợi hai đầu / bộ đệm vòng có kích thước giới hạn.
+- Thiết kế lớp có trạng thái giữa các lần gọi.
+
+### Ý tưởng và sơ đồ
+
+Với `words = ["cd", "f", "kl"]`, trie chứa các từ viết ngược `"dc"`, `"f"`, `"lk"`:
+
+```mermaid
+flowchart TD
+    R["gốc"] -- "d" --> D["d"]
+    D -- "c" --> DC(["dc: hết từ 'cd'"])
+    R -- "f" --> F(["f: hết từ 'f'"])
+    R -- "l" --> L["l"]
+    L -- "k" --> LK(["lk: hết từ 'kl'"])
+```
+
+Luồng `a b c d`: khi chữ `d` tới, đọc ngược `d, c, b, a`:
+
+```mermaid
+flowchart LR
+    Q["query('d')<br/>luồng: a b c d"] --> S1["đọc d: có nhánh d"]
+    S1 --> S2["đọc c: tới nút 'dc'<br/>đánh dấu hết từ"]
+    S2 --> T(["true"])
+    Q2["query('e')<br/>luồng: a b c d e"] --> X["đọc e: gốc không có nhánh e"]
+    X --> FA(["false"])
+```
+
+### Các bước giải
+
+1. Hàm dựng: chèn từng từ **theo thứ tự ngược** vào trie, đánh dấu nút cuối. Ghi lại độ dài lớn nhất `W`.
+2. `query(letter)`: thêm chữ vào luồng (giữ tối đa `W` chữ gần nhất).
+3. Từ gốc trie, duyệt luồng từ chữ mới nhất về cũ:
+   - không có nhánh tương ứng: trả `false`;
+   - nút hiện tại là kết thúc một từ: trả `true`.
+4. Hết chữ mà chưa gặp kết thúc: trả `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ) để dựng; O(W) mỗi truy vấn.
+- **Bộ nhớ:** O(tổng độ dài các từ) cho trie, cộng bộ đệm luồng (O(W) nếu giới hạn kích thước).
+
+### Sau bài này bạn nên biết
+
+- **Khớp hậu tố = khớp tiền tố trên chuỗi đảo ngược.** Đảo chiều dữ liệu để đưa bài toán về công cụ quen thuộc.
+- Tìm phần **cố định** của bài toán (ở đây là chữ cuối) và bắt đầu duyệt từ đó.
+- Với luồng dữ liệu, xác định **lượng lịch sử tối thiểu** cần giữ (ở đây `W` chữ), tránh để bộ nhớ tăng vô hạn.
+- Dừng sớm khi gặp từ ngắn nhất khớp: chỉ cần biết "có hay không", không cần liệt kê.
+
+### Bài nâng cao gợi ý
+
+- [211. Design Add and Search Words Data Structure](#p0211): trie kết hợp ký tự đại diện, luyện thiết kế lớp quanh trie.
+- [212. Word Search II](#p0212): dùng trie để tìm nhiều từ cùng lúc trên lưới.
+- [745. Prefix and Suffix Search](#p0745): tìm theo cả tiền tố lẫn hậu tố, mở rộng ý tưởng trie ngược.
+
+### Bài liên quan (cùng tag)
+
+- [745. Prefix and Suffix Search](#p0745) (Array, Design, String, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
+- [208. Implement Trie (Prefix Tree)](#p0208) (Design, String, Trie)
+- [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)

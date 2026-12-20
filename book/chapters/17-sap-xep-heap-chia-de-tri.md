@@ -45,6 +45,8 @@ flowchart TD
 | 493 | [Reverse Pairs](#p0493) | Khó | Merge sort counting across halves |
 | 912 | [Sort an Array](#p0912) | Trung bình | Merge sort with a reusable buffer |
 | 973 | [K Closest Points to Origin](#p0973) | Trung bình | Quickselect on squared distance |
+| 1046 | [Last Stone Weight](#p1046) | Dễ | Max-heap simulation |
+| 1051 | [Height Checker](#p1051) | Dễ | Counting sort, then compare position by position |
 
 ---
 
@@ -716,8 +718,8 @@ Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ t�
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Counting, Hash Table, Sorting)
 
 ---
 
@@ -981,3 +983,160 @@ flowchart LR
 - [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
 - [912. Sort an Array](#p0912) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Math, Sorting)
+
+---
+
+## <a id="p1046"></a>1046. Last Stone Weight
+
+**Độ khó:** Dễ · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/last-stone-weight/) · [Lời giải 4 ngôn ngữ](../../easy/1046-last-stone-weight/)
+
+### Bài toán hỏi gì
+
+Có một nhóm hòn đá với các khối lượng cho trước. Mỗi lượt, lấy hai hòn **nặng nhất** đập vào nhau: nếu bằng nhau thì cả hai biến mất, nếu không thì chỉ còn lại một hòn có khối lượng bằng hiệu. Lặp lại tới khi còn nhiều nhất một hòn; trả về khối lượng của nó, hoặc 0 nếu không còn hòn nào.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lượt sắp xếp lại mảng rồi lấy hai phần tử cuối. Mỗi lượt O(n log n), cả quá trình O(n² log n). Với n nhỏ vẫn chạy, nhưng lãng phí.
+- **Câu hỏi mở khóa:** mỗi lượt ta cần gì? Chỉ cần **hai phần tử lớn nhất** của một tập đang thay đổi, rồi có thể thêm lại một phần tử. Cấu trúc dữ liệu làm đúng việc "lấy max, thêm phần tử" trong O(log n) là **đống cực đại (max-heap)**.
+- Không có mẹo toán học nào cần thiết: đề chỉ yêu cầu mô phỏng, và heap làm mô phỏng nhanh.
+- Python (`heapq`) và C# (`PriorityQueue`) chỉ có đống cực tiểu, nên dùng **giá trị đối** làm khóa. Lời giải JS/TS tự viết một max-heap nhỏ bằng mảng.
+
+### Kiến thức cần có trước
+
+- Đống nhị phân: cách lưu trong mảng, thao tác đẩy lên và đẩy xuống.
+- Thư viện hàng đợi ưu tiên của từng ngôn ngữ.
+- Mẹo đổi dấu để biến đống cực tiểu thành đống cực đại.
+
+### Ý tưởng và sơ đồ
+
+Mô phỏng với `[2, 7, 4, 1, 8, 1]`:
+
+```mermaid
+flowchart TD
+    A["Đống: 8, 7, 4, 2, 1, 1"] -- "8 và 7: còn 1" --> B["4, 2, 1, 1, 1"]
+    B -- "4 và 2: còn 2" --> C["2, 1, 1, 1"]
+    C -- "2 và 1: còn 1" --> D["1, 1, 1"]
+    D -- "1 và 1: biến mất" --> E["1"]
+    E --> R(["Trả về 1"])
+```
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    Q{"Còn ít nhất 2 hòn?"} -- "Có" --> P["a = lấy max, b = lấy max"]
+    P --> D{"a khác b?"}
+    D -- "Có" --> U["Đẩy a - b vào đống"] --> Q
+    D -- "Không" --> Q
+    Q -- "Không" --> R(["Trả hòn còn lại hoặc 0"])
+```
+
+### Các bước giải
+
+1. Đưa mọi khối lượng vào một max-heap.
+2. Khi đống còn từ hai phần tử: lấy `a` (lớn nhất), `b` (lớn thứ hai); nếu `a != b` thì đẩy `a - b` vào.
+3. Trả phần tử còn lại nếu có, không thì 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi lượt bớt ít nhất một hòn, mỗi thao tác đống O(log n).
+- **Bộ nhớ:** O(n) cho đống.
+
+### Sau bài này bạn nên biết
+
+- Dấu hiệu dùng heap: **liên tục cần phần tử lớn nhất (hoặc nhỏ nhất)** của một tập hợp đang thay đổi.
+- Mẹo đổi dấu với `heapq`; với C# có thể truyền độ ưu tiên âm hoặc một `Comparer` đảo ngược.
+- Biết tự cài một đống nhị phân là kỹ năng hữu ích khi ngôn ngữ (như JavaScript) không có sẵn.
+
+### Bài nâng cao gợi ý
+
+- [1049. Last Stone Weight II](10-quy-hoach-dong.md#p1049): được chọn hai hòn bất kỳ, bài biến thành chia tập thành hai nhóm có tổng gần nhau (DP balo).
+- [703. Kth Largest Element in a Stream](15-thiet-ke-cau-truc-du-lieu.md#p0703): duy trì đống kích thước k cho dữ liệu đến liên tục.
+- [215. Kth Largest Element in an Array](#p0215): heap hoặc quickselect.
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách bằng đống cực tiểu.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Array, Heap (Priority Queue))
+- [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue))
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Heap (Priority Queue))
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue))
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue))
+- [373. Find K Pairs with Smallest Sums](#p0373) (Array, Heap (Priority Queue))
+
+---
+
+## <a id="p1051"></a>1051. Height Checker
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Counting Sort, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/height-checker/) · [Lời giải 4 ngôn ngữ](../../easy/1051-height-checker/)
+
+### Bài toán hỏi gì
+
+Một hàng học sinh đứng theo chiều cao bất kỳ. Nếu xếp lại theo chiều cao không giảm, hỏi có bao nhiêu vị trí mà chiều cao hiện tại khác chiều cao đúng ra phải đứng ở đó.
+
+### Cách nghĩ
+
+- **Cách thẳng:** sao chép mảng, sắp xếp bản sao, rồi so từng vị trí. O(n log n), hoàn toàn đủ nhanh và là lời giải đầu tiên nên nghĩ tới.
+- **Câu hỏi để làm tốt hơn:** dữ liệu có gì đặc biệt? Chiều cao chỉ nằm trong khoảng nhỏ 1..100. Khi khóa sắp xếp nằm trong một miền nhỏ, **sắp xếp đếm (counting sort)** cho thứ tự đã sắp trong O(n + K).
+- Hơn nữa, ta **không cần dựng mảng đã sắp**. Thứ tự sắp xếp chính là: đi qua các chiều cao từ nhỏ đến lớn, mỗi chiều cao lặp đúng số lần xuất hiện. Ta có thể "phát" dần chiều cao kỳ vọng từ bảng đếm, song song với việc đi qua hàng hiện tại, và so sánh ngay.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và so sánh hai mảng theo vị trí.
+- Sắp xếp đếm: đếm tần suất từng giá trị rồi phát lại theo thứ tự tăng dần.
+
+### Ý tưởng và sơ đồ
+
+Với `heights = [1, 1, 4, 2, 1, 3]`: bảng đếm là `1→3, 2→1, 3→1, 4→1`, nên thứ tự đúng là `1, 1, 1, 2, 3, 4`.
+
+```mermaid
+flowchart LR
+    H["Hàng hiện tại<br/>1 1 4 2 1 3"] --> C["So từng vị trí"]
+    E["Phát từ bảng đếm<br/>1 1 1 2 3 4"] --> C
+    C --> R(["Khác ở vị trí 2, 4, 5<br/>đáp án 3"])
+```
+
+Con trỏ `expected` chỉ tới chiều cao nhỏ nhất còn "hàng tồn" trong bảng đếm:
+
+```mermaid
+flowchart TD
+    A["Lấy chiều cao h tiếp theo của hàng"] --> B{"count[expected] = 0?"}
+    B -- "Có" --> C["expected++"] --> B
+    B -- "Không" --> D{"h khác expected?"}
+    D -- "Có" --> E["mismatch++"] --> F["count[expected]--"]
+    D -- "Không" --> F
+    F --> A
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi chiều cao vào mảng `count[0..100]`.
+2. Đặt `expected = 0`, `mismatches = 0`.
+3. Với mỗi `h` trong hàng: tăng `expected` cho tới khi `count[expected] > 0`; nếu `h != expected` thì tăng `mismatches`; giảm `count[expected]`.
+4. Trả về `mismatches`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + K) với `K = 101`; con trỏ `expected` chỉ tiến, tổng cộng tối đa K bước.
+- **Bộ nhớ:** O(K) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi giá trị nằm trong miền nhỏ đã biết, sắp xếp đếm đánh bại mọi sắp xếp so sánh.
+- Có thể **duyệt thứ tự đã sắp mà không dựng mảng**, chỉ bằng bảng đếm và một con trỏ.
+- Đừng quên trường hợp tất cả bằng nhau hoặc đã sắp sẵn: đáp án là 0.
+
+### Bài nâng cao gợi ý
+
+- [75. Sort Colors](02-hai-con-tro.md#p0075): sắp xếp mảng chỉ có ba giá trị; có thể đếm, hoặc làm trong một lượt với ba con trỏ.
+- [1122. Relative Sort Array](https://leetcode.com/problems/relative-sort-array/): sắp xếp đếm với thứ tự do một mảng khác quy định.
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581): cũng so mảng với bản đã sắp, nhưng hỏi đoạn ngắn nhất cần sắp lại.
+
+### Bài liên quan (cùng tag)
+
+- [75. Sort Colors](02-hai-con-tro.md#p0075) (Array, Bubble Sort, Sorting)
+- [274. H-Index](01-mang-va-bang-bam.md#p0274) (Array, Counting Sort, Sorting)
+- [561. Array Partition](05-toan-va-bit.md#p0561) (Array, Counting Sort, Sorting)
+- [912. Sort an Array](#p0912) (Array, Counting Sort, Sorting)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)

@@ -67,6 +67,12 @@ flowchart TD
 | 870 | [Advantage Shuffle](#p0870) | Trung bình | Greedy: strongest beats strongest it can, else sacrifice the weakest |
 | 871 | [Minimum Number of Refueling Stops](#p0871) | Khó | Greedy with a max-heap of passed stations |
 | 945 | [Minimum Increment to Make Array Unique](#p0945) | Trung bình | Sort, then greedy next free value |
+| 1005 | [Maximize Sum Of Array After K Negations](#p1005) | Dễ | Greedy: sort, flip negatives, spend leftover flips on the smallest value |
+| 1013 | [Partition Array Into Three Parts With Equal Sum](#p1013) | Dễ | Prefix sums with a greedy scan for the two cut points |
+| 1024 | [Video Stitching](#p1024) | Trung bình | Greedy interval cover (Jump Game II style) |
+| 1029 | [Two City Scheduling](#p1029) | Trung bình | Greedy: sort by cost difference |
+| 1053 | [Previous Permutation With One Swap](#p1053) | Trung bình | Greedy: rightmost descent, swap with the leftmost copy of the largest smaller value |
+| 1054 | [Distant Barcodes](#p1054) | Trung bình | Fill even then odd slots by frequency |
 
 ---
 
@@ -141,7 +147,7 @@ Mảng một phần tử trả về 0 vì vòng lặp không chạy lần nào.
 ### Bài nâng cao gợi ý
 
 - [55. Jump Game](#p0055): phiên bản chỉ hỏi có tới được không.
-- [1024. Video Stitching](https://leetcode.com/problems/video-stitching/): phủ một đoạn bằng ít đoạn con nhất; cùng mẫu "tầng" sau khi đổi dữ liệu thành tầm với xa nhất.
+- [1024. Video Stitching](#p1024): phủ một đoạn bằng ít đoạn con nhất; cùng mẫu "tầng" sau khi đổi dữ liệu thành tầm với xa nhất.
 - [1326. Minimum Number of Taps to Open to Water a Garden](https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/): đổi mỗi vòi thành một khoảng, đưa về đúng bài này.
 - [1345. Jump Game IV](https://leetcode.com/problems/jump-game-iv/): các bước nhảy không còn tạo tầng liên tục, phải dùng BFS thật trên đồ thị.
 
@@ -567,7 +573,7 @@ Cặp `[121, 12]` cũng đáng chú ý: `'12112'` < `'12121'`, nên 12 đứng t
 
 - [402. Remove K Digits](07-ngan-xep.md#p0402): tham lam trên các chữ số với ngăn xếp đơn điệu để tạo số nhỏ nhất.
 - [321. Create Maximum Number](#p0321): ghép hai mảng chữ số thành số lớn nhất; khó hơn nhiều, dùng lại ý so sánh chuỗi khi trộn.
-- [1029. Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/): một bài tham lam khác mà thứ tự sắp xếp đến từ lập luận trao đổi hai phần tử.
+- [1029. Two City Scheduling](#p1029): một bài tham lam khác mà thứ tự sắp xếp đến từ lập luận trao đổi hai phần tử.
 
 ### Bài liên quan (cùng tag)
 
@@ -1245,8 +1251,8 @@ flowchart TD
 - [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [857. Minimum Cost to Hire K Workers](#p0857) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
-- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1484,17 +1490,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [767. Reorganize String](#p0767): cùng ý tưởng "ký tự nhiều nhất quyết định", với khoảng cách 1 và phải dựng chuỗi.
-- [1054. Distant Barcodes](https://leetcode.com/problems/distant-barcodes/): sắp xếp lại để hai giá trị bằng nhau không đứng cạnh nhau.
+- [1054. Distant Barcodes](#p1054): sắp xếp lại để hai giá trị bằng nhau không đứng cạnh nhau.
 - [2365. Task Scheduler II](https://leetcode.com/problems/task-scheduler-ii/): thứ tự việc cố định, khoảng chờ tính bằng bảng băm lưu lần chạy trước.
 
 ### Bài liên quan (cùng tag)
 
+- [1054. Distant Barcodes](#p1054) (Array, Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [767. Reorganize String](#p0767) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table, Sorting)
+- [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Counting, Greedy, Hash Table, Sorting)
 
 ---
 
@@ -1577,8 +1583,8 @@ flowchart LR
 - [621. Task Scheduler](#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [857. Minimum Cost to Hire K Workers](#p0857) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
-- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1748,10 +1754,10 @@ Với `[1, 2, 3, 4, 4, 5]`: sau dãy `1, 2, 3, 4`, bản `4` thứ hai không n�
 
 - [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue))
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
 - [480. Sliding Window Median](03-cua-so-truot.md#p0480) (Array, Hash Table, Heap (Priority Queue))
 - [502. IPO](#p0502) (Array, Greedy, Heap (Priority Queue))
-- [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue))
 
 ---
 
@@ -2147,7 +2153,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [621. Task Scheduler](#p0621): cùng ý "chữ nhiều nhất quyết định", nhưng khoảng cách bắt buộc là `n` và được chèn thời gian nghỉ.
-- [1054. Distant Barcodes](https://leetcode.com/problems/distant-barcodes/): gần như cùng bài trên mảng số, áp dụng thẳng mẹo rải chẵn/lẻ.
+- [1054. Distant Barcodes](#p1054): gần như cùng bài trên mảng số, áp dụng thẳng mẹo rải chẵn/lẻ.
 - [984. String Without AAA or BBB](04-xu-ly-chuoi.md#p0984): tham lam với giới hạn không quá hai ký tự giống nhau liên tiếp.
 - [1405. Longest Happy String](https://leetcode.com/problems/longest-happy-string/): tham lam bằng heap với ba chữ cái và giới hạn liên tiếp.
 
@@ -2156,9 +2162,9 @@ flowchart TD
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [621. Task Scheduler](#p0621) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
+- [1054. Distant Barcodes](#p1054) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Greedy, Hash Table, Heap (Priority Queue), Sorting)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
 
 ---
 
@@ -2237,9 +2243,9 @@ flowchart TD
 - [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table, Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Sorting)
 - [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954) (Array, Greedy, Hash Table, Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Sorting)
+- [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Greedy, Hash Table, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
-- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
 
 ---
 
@@ -2326,8 +2332,8 @@ Bước cuối cho thấy sức mạnh của heap: dù người 0 đắt hơn v�
 - [621. Task Scheduler](#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
-- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -2470,7 +2476,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [832. Flipping an Image](02-hai-con-tro.md#p0832): bài khởi động về đảo bit trên ma trận.
-- [1072. Flip Columns For Maximum Number of Equal Rows](https://leetcode.com/problems/flip-columns-for-maximum-number-of-equal-rows/): cũng đảo cột, nhưng nhìn các hàng theo "mẫu" để gom nhóm.
+- [1072. Flip Columns For Maximum Number of Equal Rows](01-mang-va-bang-bam.md#p1072): cũng đảo cột, nhưng nhìn các hàng theo "mẫu" để gom nhóm.
 - [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995): tham lam từ trái sang phải với các phép đảo chồng lên nhau.
 
 ### Bài liên quan (cùng tag)
@@ -2729,8 +2735,502 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [621. Task Scheduler](#p0621) (Array, Counting, Greedy, Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Counting, Greedy, Sorting)
+- [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Counting, Greedy, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Sorting)
+
+---
+
+## <a id="p1005"></a>1005. Maximize Sum Of Array After K Negations
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/) · [Lời giải 4 ngôn ngữ](../../easy/1005-maximize-sum-of-array-after-k-negations/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên và số `k`. Phải đổi dấu đúng `k` lần (mỗi lần chọn một chỉ số, được chọn lại chỉ số cũ). Tìm tổng lớn nhất của mảng sau khi đổi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách phân bổ `k` lần đổi dấu: bùng nổ tổ hợp.
+- **Câu hỏi đúng:** một lần đổi dấu phần tử `x` làm tổng thay đổi `-2x`. Muốn tăng nhiều nhất thì đổi phần tử **âm nhất**. Đây là lựa chọn tham lam tự nhiên; và nó an toàn vì đổi một số âm khác không bao giờ được lợi hơn.
+- **Hết số âm nhưng còn lượt?** Hai lần đổi trên cùng một phần tử triệt tiêu nhau, nên chỉ **tính chẵn lẻ** của số lượt còn lại. Chẵn: không mất gì. Lẻ: buộc phải đổi dấu một phần tử, chọn phần tử có **giá trị tuyệt đối nhỏ nhất** để thiệt ít nhất.
+- Sau pha đầu, mọi số đã lật đều không âm (hoặc vẫn còn số âm nhưng khi đó `k` đã hết), nên "giá trị tuyệt đối nhỏ nhất" chính là **min hiện tại của mảng**. Phần tử đó có thể là một số vừa được lật, vì vậy phải lấy min sau khi lật chứ không phải trước.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Tư duy tham lam: chứng minh rằng lựa chọn tốt nhất cục bộ không làm hỏng lựa chọn sau.
+- Tính chẵn lẻ: thao tác lặp lại hai lần là trung hoà.
+
+### Ý tưởng và sơ đồ
+
+Dò `nums = [2, -3, -1, 5, -4]`, `k = 2`. Sắp xếp được `[-4, -3, -1, 2, 5]`.
+
+```mermaid
+flowchart LR
+    A["[-4, -3, -1, 2, 5]<br/>k = 2"] -- "lật -4" --> B["[4, -3, -1, 2, 5]<br/>k = 1"]
+    B -- "lật -3" --> C["[4, 3, -1, 2, 5]<br/>k = 0"]
+    C --> D(["Tổng 13"])
+```
+
+Quyết định tổng quát:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp tăng dần"] --> L{"k > 0 và phần tử hiện tại âm?"}
+    L -- "Có" --> F["Lật dấu, k -= 1, sang phần tử sau"] --> L
+    L -- "Không" --> SUM["Tính tổng"]
+    SUM --> P{"k lẻ?"}
+    P -- "Có" --> SUB(["Tổng - 2 × min(mảng)"])
+    P -- "Không" --> OUT(["Tổng"])
+```
+
+Ví dụ `[-2, -3, 1]`, `k = 3`: lật `-3`, `-2` được `[3, 2, 1]`, còn 1 lượt lẻ, min là 1, kết quả `6 - 2 = 4`.
+
+### Các bước giải
+
+1. Sắp xếp bản sao của mảng tăng dần.
+2. Đi từ trái: trong khi `k > 0` và phần tử âm, lật dấu và giảm `k`.
+3. Tính tổng và giá trị nhỏ nhất của mảng sau khi lật.
+4. Nếu `k` lẻ, trừ đi `2 × min`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao (O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Tham lam "xử lý phần tử có lợi nhất trước" thường đi kèm sắp xếp hoặc hàng đợi ưu tiên.
+- Thao tác tự triệt tiêu (lật dấu, bật tắt) chỉ phụ thuộc **chẵn lẻ** số lần còn lại.
+- Lấy min **sau** khi lật: phần tử nhỏ nhất về giá trị tuyệt đối có thể là số âm vừa được lật.
+- Có thể làm O(n) với bảng đếm vì giá trị chỉ nằm trong `[-100, 100]`, nhưng sắp xếp đã đủ nhanh.
+
+### Bài nâng cao gợi ý
+
+- [455. Assign Cookies](02-hai-con-tro.md#p0455): tham lam sau khi sắp xếp, ghép phần tử nhỏ với nhu cầu nhỏ.
+- [1029. Two City Scheduling](#p1029): sắp xếp theo mức chênh lệch rồi chọn tham lam.
+- [1046. Last Stone Weight](17-sap-xep-heap-chia-de-tri.md#p1046): luôn xử lý phần tử lớn nhất, dùng hàng đợi ưu tiên.
+- [2208. Minimum Operations to Halve Array Sum](https://leetcode.com/problems/minimum-operations-to-halve-array-sum/): lặp lại thao tác trên phần tử có lợi nhất bằng heap.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1013"></a>1013. Partition Array Into Three Parts With Equal Sum
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-into-three-parts-with-equal-sum/) · [Lời giải 4 ngôn ngữ](../../easy/1013-partition-array-into-three-parts-with-equal-sum/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, hỏi có thể cắt nó thành **ba đoạn liên tiếp, không rỗng** sao cho tổng của ba đoạn bằng nhau hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp vị trí cắt `(i, j)` và tính tổng ba đoạn, O(n²) (hoặc O(n³) nếu tính tổng lại mỗi lần).
+- **Quan sát 1:** nếu ba đoạn có tổng bằng nhau thì mỗi đoạn phải bằng đúng `total / 3`. Vậy nếu `total` không chia hết cho 3 thì trả lời ngay `false`, và nếu chia hết thì ta **biết trước** mục tiêu của từng đoạn.
+- **Quan sát 2:** đã biết mục tiêu, chỉ cần quét từ trái với tổng chạy; ngay khi tổng chạy chạm mục tiêu thì cắt. Cắt **sớm nhất có thể** là an toàn: nó để lại phần còn lại dài nhất, nên không bao giờ làm mất một cách chia hợp lệ.
+- **Quan sát 3:** sau khi cắt được hai lần, đoạn còn lại tự động có tổng `total - 2 · target = target`. Điều duy nhất cần lo là nó **không rỗng**, nên ta chỉ quét tới phần tử áp chót.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và tổng chạy.
+- Lập luận tham lam "chọn sớm nhất" khi phần còn lại càng dài càng tốt.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[0, 2, 1, -6, 6, -7, 9, 1, 2, 0, 1]`: tổng 9, mục tiêu 3.
+
+```mermaid
+flowchart LR
+    A["0, 2, 1<br/>tổng chạy chạm 3<br/>cắt lần 1"] --> B["-6, 6, -7, 9, 1<br/>tổng chạy chạm 3<br/>cắt lần 2"]
+    B --> C["2, 0, 1<br/>phần còn lại = 3<br/>không rỗng"]
+    C --> R(["true"])
+```
+
+Bẫy với mục tiêu 0: mảng `[1, -1, 1, -1]` có tổng 0. Tổng chạy chạm 0 ở chỉ số 1 và chỉ số 3, nhưng lần chạm thứ hai dùng hết mảng, đoạn thứ ba rỗng. Vì vậy vòng quét dừng trước phần tử cuối:
+
+```mermaid
+flowchart TD
+    S["total % 3 == 0?"] -- "Không" --> F(["false"])
+    S -- "Có" --> L["Quét i = 0 .. n - 2<br/>running += arr[i]"]
+    L --> Q{"running == target?"}
+    Q -- "Không" --> L
+    Q -- "Có" --> C["parts += 1, running = 0"]
+    C --> P{"parts == 2?"}
+    P -- "Có" --> T(["true: phần còn lại không rỗng"])
+    P -- "Chưa" --> L
+    L -- "hết vòng" --> F2(["false"])
+```
+
+### Các bước giải
+
+1. Tính tổng; nếu không chia hết cho 3, trả `false`.
+2. Đặt `target = total / 3`, `parts = 0`, `running = 0`.
+3. Duyệt `i` từ 0 tới `n - 2`, cộng `arr[i]` vào `running`.
+4. Khi `running == target`: tăng `parts`, đặt lại `running = 0`; nếu `parts == 2` thì trả `true`.
+5. Hết vòng mà chưa đủ hai lần cắt: trả `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt (tính tổng và quét).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi các phần phải **bằng nhau**, hãy tính giá trị mục tiêu từ tổng trước tiên; nhiều trường hợp bị loại ngay.
+- Lập luận "cắt sớm nhất" là một dạng tham lam đơn giản nhưng cần nói rõ vì sao an toàn.
+- Mục tiêu bằng 0 là trường hợp biên hay gây lỗi: tổng chạy có thể chạm mục tiêu nhiều lần, kể cả ở cuối mảng.
+- Không cần đếm đúng ba lần cắt: đếm hai lần và đảm bảo phần còn lại không rỗng là đủ.
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](18-mang-cong-don-va-cay-fenwick.md#p0724): dùng tổng tiền tố để tìm điểm chia mảng thành hai phần cân bằng.
+- [1712. Ways to Split Array Into Three Subarrays](https://leetcode.com/problems/ways-to-split-array-into-three-subarrays/): cũng chia ba đoạn liên tiếp, nhưng điều kiện là bất đẳng thức và phải **đếm** số cách, cần tìm nhị phân hoặc hai con trỏ.
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): chia thành hai phần bằng nhau nhưng không cần liên tiếp, trở thành bài quy hoạch động cái túi.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p1024"></a>1024. Video Stitching
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/video-stitching/) · [Lời giải 4 ngôn ngữ](../../medium/1024-video-stitching/)
+
+### Bài toán hỏi gì
+
+Có nhiều đoạn video, mỗi đoạn phủ một khoảng thời gian `[start, end]`. Chọn **ít đoạn nhất** sao cho ghép lại (được cắt bớt, được chồng lên nhau) phủ kín khoảng `[0, time]`; nếu không phủ được thì trả về -1.
+
+### Cách nghĩ
+
+- **Hướng DP:** gọi `dp[t]` là số đoạn ít nhất để phủ `[0, t]`; với mỗi đoạn chứa `t`, cập nhật từ `dp[start]`. Đúng, tốn O(time · n). Đủ nhanh với giới hạn bài, nhưng có cách gọn hơn.
+- **Câu hỏi then chốt:** giả sử các đoạn đã chọn phủ `[0, covered]`. Đoạn kế tiếp phải bắt đầu **không muộn hơn** `covered` (nếu không sẽ hở). Trong các đoạn như vậy, chọn đoạn nào?
+- **Lập luận trao đổi:** đoạn kết thúc **xa nhất** không bao giờ tệ hơn: mọi phương án dùng đoạn khác đều có thể thay bằng đoạn này mà vẫn phủ được ít nhất chừng ấy. Vậy tham lam là đúng.
+- Nhìn kỹ: "từ vị trí `s` nhảy được tới `reach[s]`" chính là bài [45. Jump Game II](#p0045). Ta quét `t` từ 0, giữ `best` là điểm xa nhất tới được từ các đoạn bắt đầu trong vùng đã phủ; mỗi khi `t` chạm mép `covered` thì buộc phải lấy thêm một đoạn và nhảy tới `best`.
+- Nếu tại mép mà `best` không vượt được `t`, có một khe hở không đoạn nào phủ: trả về -1.
+
+### Kiến thức cần có trước
+
+- Tham lam kiểu "nhảy xa nhất" ([55. Jump Game](#p0055), [45. Jump Game II](#p0045)).
+- Lập luận trao đổi (exchange argument) để chứng minh tham lam đúng.
+- Bài toán phủ đoạn (interval covering).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ các đoạn `[0,4], [2,8], [5,10], [7,12]`, cần phủ `[0, 12]`:
+
+```mermaid
+flowchart LR
+    A["covered = 0<br/>ứng viên bắt đầu ≤ 0: [0,4]<br/>chọn, covered = 4"] --> B["ứng viên bắt đầu ≤ 4: [2,8]<br/>chọn, covered = 8"]
+    B --> C["ứng viên bắt đầu ≤ 8: [5,10], [7,12]<br/>chọn [7,12], covered = 12"]
+    C --> D(["Phủ xong: 3 đoạn"])
+```
+
+Vòng quét theo thời gian:
+
+```mermaid
+flowchart TD
+    S["t = 0..time-1:<br/>best = max(best, reach[t])"] --> Q{"t == covered?"}
+    Q -- "Không" --> N["t += 1"] --> S
+    Q -- "Có" --> G{"best > t?"}
+    G -- "Không" --> F(["Có khe hở: -1"])
+    G -- "Có" --> T["count += 1<br/>covered = best"] --> D{"covered ≥ time?"}
+    D -- "Có" --> R(["Trả về count"])
+    D -- "Không" --> N
+```
+
+### Các bước giải
+
+1. Tạo `reach[s]` = điểm kết thúc lớn nhất trong các đoạn bắt đầu tại `s` (bỏ qua đoạn bắt đầu từ `time` trở đi).
+2. Đặt `covered = 0`, `best = 0`, `count = 0`.
+3. Với `t` từ 0 tới `time - 1`: cập nhật `best = max(best, reach[t])`. Nếu `t == covered`: nếu `best ≤ t` trả về -1; ngược lại tăng `count`, gán `covered = best`, dừng nếu `covered ≥ time`.
+4. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + time), n là số đoạn.
+- **Bộ nhớ:** O(time) cho mảng `reach`.
+
+### Sau bài này bạn nên biết
+
+- Bài phủ đoạn bằng ít đoạn nhất và bài nhảy ít bước nhất là **cùng một bài**: hãy quen quy đổi qua lại.
+- Chứng minh tham lam bằng lập luận trao đổi: lấy một lời giải tối ưu bất kỳ, thay lựa chọn của nó bằng lựa chọn tham lam mà không làm tệ đi.
+- Bẫy biên: đoạn có độ dài 0 (`[0,0]`), đoạn vượt quá `time`, và khe hở ngay tại 0 (không đoạn nào bắt đầu từ 0).
+- Khi không chắc tham lam đúng, viết DP trước để đối chiếu.
+
+### Bài nâng cao gợi ý
+
+- [45. Jump Game II](#p0045): cùng thuật toán, trên mảng bước nhảy.
+- [1326. Minimum Number of Taps to Open to Water a Garden](https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/): mỗi vòi nước sinh ra một đoạn, quy về đúng bài này.
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452): tham lam trên các đoạn, nhưng sắp theo điểm kết thúc.
+
+### Bài liên quan (cùng tag)
+
+- [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
+- [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
+- [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
+
+---
+
+## <a id="p1029"></a>1029. Two City Scheduling
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Hungarian Algorithm, Successive Shortest Path Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/two-city-scheduling/) · [Lời giải 4 ngôn ngữ](../../medium/1029-two-city-scheduling/)
+
+### Bài toán hỏi gì
+
+Có `2n` người, mỗi người có chi phí bay tới thành phố A và tới thành phố B. Phải đưa đúng `n` người tới mỗi thành phố sao cho tổng chi phí nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn `n` người đi A, tức C(2n, n) cách. Với 2n = 100 thì không thể.
+- **Tham lam sai:** cho mỗi người đi thành phố rẻ hơn với họ. Cách này có thể làm lệch số lượng (ví dụ ai cũng rẻ hơn khi đi A), và khi phải "ép" vài người sang thành phố kia thì không rõ nên ép ai.
+- **Đổi góc nhìn:** giả sử ban đầu **tất cả** đều đi B. Tổng là `Σ b`. Chuyển một người sang A làm tổng thay đổi đúng `a − b`, và lượng thay đổi này **không phụ thuộc** vào việc chuyển ai khác.
+- Ta phải chuyển đúng `n` người, mỗi lần chuyển đóng góp độc lập `a − b`. Vậy để tổng nhỏ nhất, chọn `n` người có `a − b` **nhỏ nhất**. Sắp xếp theo `a − b`, nửa đầu đi A, nửa sau đi B.
+- Đây là mẫu tham lam kinh điển: **quy về một mốc chung rồi chọn theo "chi phí chênh lệch"**. Bài toán tổng quát (phân công người vào việc) cần thuật toán Hungary, nhưng ở đây chỉ có hai "việc" với sức chứa cố định nên tham lam là đủ.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khoá tuỳ chỉnh.
+- Lập luận tham lam bằng "chuyển đổi về mốc chung" (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `costs = [[10,20],[30,200],[400,50],[30,20]]`, n = 2. Tính chênh lệch `a − b`:
+
+```mermaid
+flowchart LR
+    P1["[30,200]<br/>a−b = −170"] --> P2["[10,20]<br/>a−b = −10"]
+    P2 --> P3["[30,20]<br/>a−b = 10"]
+    P3 --> P4["[400,50]<br/>a−b = 350"]
+    P2 -. "2 người đầu đi A: 30 + 10" .-> A(["Tổng A = 40"])
+    P3 -. "2 người sau đi B: 20 + 50" .-> B(["Tổng B = 70"])
+```
+
+Tổng: 40 + 70 = 110.
+
+Vì sao đúng: mọi cách chia đều có dạng `Σ b + Σ (a − b)` trên tập đi A.
+
+```mermaid
+flowchart TD
+    S["Mốc: mọi người đi B<br/>tổng = Σ b"] --> Q["Phải chọn đúng n người chuyển sang A"]
+    Q --> C["Mỗi người chuyển cộng thêm a − b"]
+    C --> G(["Chọn n giá trị a − b nhỏ nhất<br/>= sắp xếp và lấy nửa đầu"])
+```
+
+### Các bước giải
+
+1. Sắp xếp danh sách theo `a − b` tăng dần.
+2. Với `n` người đầu, cộng `a`; với `n` người sau, cộng `b`.
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (O(log n) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi mỗi phần tử có hai lựa chọn và có ràng buộc số lượng, hãy **cố định một lựa chọn làm mốc** rồi xét "giá của việc đổi sang lựa chọn kia". Nếu các giá đổi độc lập nhau, chỉ cần sắp xếp.
+- Tham lam "ai rẻ đâu đi đó" bỏ qua ràng buộc số lượng; luôn kiểm tra ràng buộc trước khi tin vào tham lam cục bộ.
+- Có thể thay sắp xếp bằng thuật toán chọn phần tử thứ k (quickselect) để đạt O(n) trung bình.
+
+### Bài nâng cao gợi ý
+
+- [2611. Mice and Cheese](https://leetcode.com/problems/mice-and-cheese/): cùng mẫu "mọi thứ về mốc B, chọn k chênh lệch tốt nhất".
+- [455. Assign Cookies](02-hai-con-tro.md#p0455): tham lam ghép cặp sau khi sắp xếp.
+- [1710. Maximum Units on a Truck](https://leetcode.com/problems/maximum-units-on-a-truck/): tham lam theo một khoá sắp xếp đơn giản với giới hạn số lượng.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1053"></a>1053. Previous Permutation With One Swap
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/previous-permutation-with-one-swap/) · [Lời giải 4 ngôn ngữ](../../medium/1053-previous-permutation-with-one-swap/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên dương. Đổi chỗ đúng hai phần tử một lần để được mảng **nhỏ hơn** mảng ban đầu theo thứ tự từ điển, nhưng **lớn nhất** trong các mảng như vậy. Nếu không có cách nào làm mảng nhỏ đi, trả về mảng ban đầu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(i, j)`, đổi chỗ, so sánh: O(n²) cặp, mỗi lần so O(n). Quá chậm.
+- **Câu hỏi 1: đổi chỗ `i < j` khi nào làm mảng nhỏ đi?** Chỉ khi `arr[i] > arr[j]`, và thứ tự từ điển được quyết định ngay tại vị trí `i`.
+- **Câu hỏi 2: muốn mảng mới lớn nhất, nên thay đổi ở đâu?** Càng xa về bên phải càng tốt, vì mọi vị trí trước `i` giữ nguyên. Vậy `i` là chỉ số **phải nhất** còn có một giá trị nhỏ hơn đứng sau nó. Đó chính là **điểm giảm phải nhất**: `arr[i] > arr[i + 1]`. Sau `i` mảng không giảm, nên không có vị trí nào xa hơn thỏa mãn.
+- **Câu hỏi 3: đổi với ai?** Tại `i`, giá trị mới phải nhỏ hơn `arr[i]` nhưng càng lớn càng tốt: chọn giá trị **lớn nhất nhỏ hơn `arr[i]`** ở phía sau.
+- **Bẫy trùng lặp:** nếu giá trị đó xuất hiện nhiều lần, phải đổi với bản **trái nhất**. Khi đó `arr[i]` (giá trị lớn) rơi vào vị trí càng sớm càng tốt, giữ mảng lớn hơn. Ví dụ `[3, 1, 1, 3]` phải thành `[1, 3, 1, 3]`, không phải `[1, 1, 3, 3]`.
+
+### Kiến thức cần có trước
+
+- Thứ tự từ điển giữa hai mảng.
+- [31. Next Permutation](02-hai-con-tro.md#p0031): tìm hoán vị kế tiếp, cùng ý "tìm điểm gãy phải nhất".
+- Tư duy tham lam: quyết định từ vị trí có ảnh hưởng nhỏ nhất.
+
+### Ý tưởng và sơ đồ
+
+Ba quyết định tham lam nối tiếp nhau:
+
+```mermaid
+flowchart TD
+    A["Quét từ phải tìm i<br/>với arr[i] > arr[i+1]"] --> B{"Tìm thấy?"}
+    B -- "Không" --> K(["Mảng đã nhỏ nhất<br/>trả về nguyên vẹn"])
+    B -- "Có" --> C["Từ cuối mảng lùi j<br/>khi arr[j] >= arr[i]"]
+    C --> D["Lùi tiếp khi arr[j-1] = arr[j]<br/>(lấy bản trái nhất)"]
+    D --> E(["Đổi chỗ arr[i], arr[j]"])
+```
+
+Ví dụ `[1, 9, 4, 6, 7]`:
+
+```mermaid
+flowchart LR
+    A["1 9 4 6 7"] --> B["Điểm giảm phải nhất:<br/>i = 1 (9 > 4)"]
+    B --> C["Phía sau: 4 6 7<br/>lớn nhất mà < 9 là 7, j = 4"]
+    C --> D(["1 7 4 6 9"])
+```
+
+Vì đoạn sau `i` không giảm, lùi `j` từ cuối sẽ dừng đúng ở giá trị lớn nhất nhỏ hơn `arr[i]`, rồi lùi thêm qua các bản trùng để tới bản trái nhất.
+
+### Các bước giải
+
+1. Đặt `i = n - 2`, giảm `i` khi `arr[i] <= arr[i + 1]`. Nếu `i < 0`, trả về mảng.
+2. Đặt `j = n - 1`, giảm `j` khi `arr[j] >= arr[i]`.
+3. Giảm `j` khi `arr[j - 1] == arr[j]`.
+4. Đổi chỗ `arr[i]` và `arr[j]`, trả về mảng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi con trỏ đi qua mảng tối đa một lần.
+- **Bộ nhớ:** O(1), đổi chỗ tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Bài "hoán vị trước/kế tiếp" luôn bắt đầu bằng **điểm gãy phải nhất**, vì thay đổi càng về phải thì càng nhỏ.
+- Đoạn phía sau điểm gãy có thứ tự đơn điệu, nên tìm "lớn nhất nhỏ hơn x" chỉ cần quét từ cuối.
+- Với giá trị trùng, phải tự hỏi bản nào nên được chọn; ở đây là bản trái nhất.
+- Mảng không giảm (kể cả mảng toàn giá trị bằng nhau) không có đáp án nhỏ hơn.
+
+### Bài nâng cao gợi ý
+
+- [31. Next Permutation](02-hai-con-tro.md#p0031): chiều ngược lại, tìm hoán vị kế tiếp lớn hơn và đảo đoạn sau.
+- [670. Maximum Swap](05-toan-va-bit.md#p0670): một lần đổi chỗ để số lớn nhất; cũng phải chọn bản phải nhất của chữ số lớn.
+- [556. Next Greater Element III](05-toan-va-bit.md#p0556): hoán vị kế tiếp trên các chữ số của một số nguyên, có thêm giới hạn 32-bit.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p1054"></a>1054. Distant Barcodes
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/distant-barcodes/) · [Lời giải 4 ngôn ngữ](../../medium/1054-distant-barcodes/)
+
+### Bài toán hỏi gì
+
+Cho một dãy mã vạch (các số nguyên), hãy sắp xếp lại sao cho không có hai mã giống nhau đứng cạnh nhau. Đề đảm bảo luôn có cách xếp; trả về một cách bất kỳ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử các hoán vị, hoặc xếp lần lượt và quay lui khi bị trùng: bùng nổ tổ hợp.
+- **Tham lam bằng heap:** mỗi bước chọn giá trị còn nhiều nhất mà khác giá trị vừa đặt. Đúng, O(n log k), nhưng cần hàng đợi ưu tiên và xử lý "tạm giữ" phần tử vừa dùng.
+- **Câu hỏi mở khóa:** khi nào bài *không* có lời giải? Khi một giá trị xuất hiện quá `ceil(n / 2)` lần. Và `ceil(n / 2)` lại chính là **số vị trí chẵn** `0, 2, 4, ...`. Gợi ý: hãy rải giá trị nhiều nhất lên các ô chẵn, chúng cách nhau một ô nên không thể kề nhau.
+- **Mở rộng ý đó:** tưởng tượng một "đường đi" qua các vị trí: trước hết mọi ô chẵn, rồi mọi ô lẻ `1, 3, 5, ...`. Ghi các giá trị theo **tần suất giảm dần**, mỗi giá trị thành một đoạn liền trên đường đi đó. Hai bản sao của cùng một giá trị chỉ kề nhau nếu đoạn của nó vừa chạm ô chẵn `i` vừa chạm ô lẻ `i ± 1`, tức là đoạn phải vòng qua chỗ chuyển chẵn → lẻ và dài cỡ nửa mảng. Chỉ giá trị nhiều nhất mới dài vậy, mà nó được ghi đầu tiên nên không vòng.
+- Không cần heap, chỉ cần đếm và sắp các giá trị phân biệt theo tần suất.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm ([1. Two Sum](01-mang-va-bang-bam.md#p0001) để ôn bảng băm).
+- Sắp xếp với khóa tùy biến (tần suất giảm dần).
+- Bài cùng ý trên chuỗi: [767. Reorganize String](#p0767).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[1,1,1,1,2,2,3,3]` (n = 8): tần suất `1:4, 2:2, 3:2`. Đường đi các vị trí là `0, 2, 4, 6, 1, 3, 5, 7`:
+
+```mermaid
+flowchart LR
+    A["1 → ô 0, 2, 4, 6"] --> B["2 → ô 1, 3<br/>(hết ô chẵn, chuyển sang lẻ)"]
+    B --> C["3 → ô 5, 7"]
+    C --> R(["kết quả: 1 2 1 2 1 3 1 3"])
+```
+
+Vòng lặp ghi từng bản sao:
+
+```mermaid
+flowchart TD
+    S["pos = 0"] --> V["lấy giá trị kế tiếp<br/>(tần suất giảm dần)"]
+    V --> W["result[pos] = giá trị<br/>pos = pos + 2"]
+    W --> Q{"pos >= n?"}
+    Q -- "Có" --> O["pos = 1"] --> M{"còn bản sao?"}
+    Q -- "Không" --> M
+    M -- "Có" --> W
+    M -- "Hết giá trị này" --> V
+```
+
+Trường hợp có hai giá trị cùng tần suất lớn nhất (ví dụ `[1,1,1,2,2,2]`) vẫn ổn: giá trị đầu lấp các ô chẵn, giá trị sau lấp các ô lẻ.
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi giá trị.
+2. Sắp các giá trị phân biệt theo tần suất giảm dần.
+3. `pos = 0`; với mỗi giá trị, ghi đủ số bản sao vào `result[pos]`, mỗi lần `pos += 2`, và khi `pos >= n` thì đặt `pos = 1`.
+4. Trả về `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k log k), k là số giá trị phân biệt.
+- **Bộ nhớ:** O(n) cho bảng đếm và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"rải xen kẽ chẵn rồi lẻ"**: đặt phần tử nhiều nhất trước, các phần tử cách nhau một ô.
+- Điều kiện có lời giải `max tần suất ≤ ceil(n / 2)` trùng khớp với số ô chẵn: khi chứng minh tham lam, hãy tìm "tài nguyên" khớp với ràng buộc.
+- Chỉ giá trị nhiều nhất bắt buộc phải đứng đầu; các giá trị khác thứ tự nào cũng được.
+- Có nhiều đáp án hợp lệ; bộ kiểm thử dùng validator `noAdjacentEqualList` (một hoán vị của đầu vào, không có hai phần tử kề nhau bằng nhau).
+
+### Bài nâng cao gợi ý
+
+- [767. Reorganize String](#p0767): cùng bài trên chuỗi, nhưng phải trả `""` khi không xếp được.
+- [621. Task Scheduler](#p0621): các tác vụ giống nhau phải cách nhau `n` bước; đếm "khung" theo tác vụ nhiều nhất.
+- [984. String Without AAA or BBB](04-xu-ly-chuoi.md#p0984): tham lam xen kẽ hai ký tự với giới hạn độ dài chuỗi lặp.
+- [1405. Longest Happy String](https://leetcode.com/problems/longest-happy-string/): mở rộng sang ba ký tự, dùng heap chọn ký tự nhiều nhất còn đặt được.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [767. Reorganize String](#p0767) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Counting, Greedy, Hash Table, Sorting)

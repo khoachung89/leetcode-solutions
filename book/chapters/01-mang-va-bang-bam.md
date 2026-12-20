@@ -106,6 +106,12 @@ flowchart TD
 | 961 | [N-Repeated Element in Size 2N Array](#p0961) | Dễ | Hash set: first value seen twice |
 | 966 | [Vowel Spellchecker](#p0966) | Trung bình | Three hash lookups: exact, lowercase, vowel-masked |
 | 997 | [Find the Town Judge](#p0997) | Dễ | In-degree minus out-degree counting |
+| 1001 | [Grid Illumination](#p1001) | Khó | Hash counters per row, column and both diagonals |
+| 1002 | [Find Common Characters](#p1002) | Dễ | Minimum of per-word letter counts |
+| 1007 | [Minimum Domino Rotations For Equal Row](#p1007) | Trung bình | Try the two values of the first domino |
+| 1010 | [Pairs of Songs With Total Durations Divisible by 60](#p1010) | Trung bình | Count remainders mod 60 and pair complements |
+| 1072 | [Flip Columns For Maximum Number of Equal Rows](#p1072) | Trung bình | Normalise each row (row or its complement) and count patterns in a hash map |
+| 1090 | [Largest Values From Labels](#p1090) | Trung bình | Sort by value, greedily take items whose label still has room |
 
 ---
 
@@ -505,8 +511,8 @@ Nếu đi hết 81 ô mà không phát hiện trùng, bảng hợp lệ.
 - [73. Set Matrix Zeroes](#p0073) (Array, Hash Table, Matrix)
 - [840. Magic Squares In Grid](#p0840) (Array, Hash Table, Matrix)
 - [959. Regions Cut By Slashes](14-do-thi-bfs-dfs.md#p0959) (Array, Hash Table, Matrix)
-- [1. Two Sum](#p0001) (Array, Hash Table)
-- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [1072. Flip Columns For Maximum Number of Equal Rows](#p1072) (Array, Hash Table, Matrix)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Hash Table, Matrix)
 
 ---
 
@@ -835,8 +841,8 @@ flowchart TD
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
 - [840. Magic Squares In Grid](#p0840) (Array, Hash Table, Matrix)
 - [959. Regions Cut By Slashes](14-do-thi-bfs-dfs.md#p0959) (Array, Hash Table, Matrix)
-- [1. Two Sum](#p0001) (Array, Hash Table)
-- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [1072. Flip Columns For Maximum Number of Equal Rows](#p1072) (Array, Hash Table, Matrix)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Hash Table, Matrix)
 
 ---
 
@@ -1079,17 +1085,17 @@ Với chuỗi 13 chữ `A`, cửa sổ `"AAAAAAAAAA"` xuất hiện ở vị tr�
 ### Bài nâng cao gợi ý
 
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): tìm chuỗi con, có thể giải bằng Rabin-Karp với băm cuộn.
-- [1044. Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/): tìm chuỗi con lặp dài nhất; kết hợp tìm kiếm nhị phân theo độ dài với băm cuộn.
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044): tìm chuỗi con lặp dài nhất; kết hợp tìm kiếm nhị phân theo độ dài với băm cuộn.
 - [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718): đoạn con chung dài nhất của hai mảng; giải được bằng DP hoặc băm cuộn kèm tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044) (Boyer–Moore String-Search Algorithm, Hash Function, Rolling Hash, Sliding Window, String, Z Algorithm)
 - [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214) (Hash Function, Rolling Hash, String, Z Algorithm)
+- [1016. Binary String With Substrings Representing 1 To N](04-xu-ly-chuoi.md#p1016) (Bit Manipulation, Hash Table, Sliding Window, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, Sliding Window, String)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window, String)
-- [76. Minimum Window Substring](03-cua-so-truot.md#p0076) (Hash Table, Sliding Window, String)
-- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Function, Hash Table, String)
 
 ---
 
@@ -1817,10 +1823,10 @@ flowchart LR
 
 - [561. Array Partition](05-toan-va-bit.md#p0561) (Array, Counting Sort, Sorting)
 - [912. Sort an Array](17-sap-xep-heap-chia-de-tri.md#p0912) (Array, Counting Sort, Sorting)
+- [1051. Height Checker](17-sap-xep-heap-chia-de-tri.md#p1051) (Array, Counting Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
-- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 
 ---
 
@@ -2213,7 +2219,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [383. Ransom Note](#p0383): đếm một bên, tiêu thụ bên kia, kiểm tra có đủ không.
-- [1002. Find Common Characters](https://leetcode.com/problems/find-common-characters/): phần giao có lặp của nhiều chuỗi, lấy min số đếm.
+- [1002. Find Common Characters](#p1002): phần giao có lặp của nhiều chuỗi, lấy min số đếm.
 - [242. Valid Anagram](#p0242): so sánh hai bảng đếm.
 
 ### Bài liên quan (cùng tag)
@@ -3000,7 +3006,7 @@ Quy tắc ở mỗi phần tử rất gọn: gặp 1 thì nối dài, gặp 0 th
 
 ### Bài nâng cao gợi ý
 
-- [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/): được đổi tối đa `k` số 0, giải bằng cửa sổ trượt.
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): được đổi tối đa `k` số 0, giải bằng cửa sổ trượt.
 - [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): cùng tư duy "trạng thái kết thúc tại i" nhưng với tổng lớn nhất.
 - [674. Longest Continuous Increasing Subsequence](12-ma-tran-khoang-mo-phong.md#p0674): đếm đoạn liên tiếp với điều kiện so sánh thay vì giá trị cố định.
 
@@ -3777,7 +3783,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): lợi nhuận lớn nhất = giá hiện tại trừ giá nhỏ nhất trước đó, cùng khuôn min chạy.
-- [1014. Best Sightseeing Pair](https://leetcode.com/problems/best-sightseeing-pair/): tối đa một biểu thức của cặp `i < j` bằng cách giữ giá trị tốt nhất của tiền tố.
+- [1014. Best Sightseeing Pair](10-quy-hoach-dong.md#p1014): tối đa một biểu thức của cặp `i < j` bằng cách giữ giá trị tốt nhất của tiền tố.
 - [2016. Maximum Difference Between Increasing Elements](https://leetcode.com/problems/maximum-difference-between-increasing-elements/): biến thể trực tiếp của khuôn "trừ min trước đó".
 
 ### Bài liên quan (cùng tag)
@@ -4585,7 +4591,7 @@ Lưu ý thay phòng `c` bằng phòng **mới** trước khi duyệt: từ như 
 ### Bài nâng cao gợi ý
 
 - [524. Longest Word in Dictionary through Deleting](02-hai-con-tro.md#p0524): cũng kiểm tra nhiều từ là dãy con, thêm tiêu chí chọn từ tốt nhất.
-- [1023. Camelcase Matching](https://leetcode.com/problems/camelcase-matching/): so khớp dãy con có thêm ràng buộc về chữ hoa.
+- [1023. Camelcase Matching](02-hai-con-tro.md#p1023): so khớp dãy con có thêm ràng buộc về chữ hoa.
 - [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số cách một chuỗi xuất hiện như dãy con, cần quy hoạch động.
 - [2486. Append Characters to String to Make Subsequence](https://leetcode.com/problems/append-characters-to-string-to-make-subsequence/): so khớp tham lam để biết phần còn thiếu.
 
@@ -4596,7 +4602,7 @@ Lưu ý thay phòng `c` bằng phòng **mới** trước khi duyệt: từ như 
 - [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, Sorting, String, Trie)
 - [692. Top K Frequent Words](#p0692) (Array, Hash Table, Sorting, String, Trie)
 - [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String, Trie)
-- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting, String)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Dynamic Programming, Hash Table, Sorting, String)
 
 ---
 
@@ -5284,7 +5290,7 @@ flowchart LR
 
 - [1. Two Sum](#p0001): gốc của mẫu phần bù với bảng băm.
 - [349. Intersection of Two Arrays](#p0349): luyện tra cứu chéo giữa hai mảng bằng tập băm.
-- [1013. Partition Array Into Three Parts With Equal Sum](https://leetcode.com/problems/partition-array-into-three-parts-with-equal-sum/): lại là bài rút điều kiện từ tổng trước khi duyệt.
+- [1013. Partition Array Into Three Parts With Equal Sum](11-tham-lam.md#p1013): lại là bài rút điều kiện từ tổng trước khi duyệt.
 
 ### Bài liên quan (cùng tag)
 
@@ -5524,7 +5530,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1071. Greatest Common Divisor of Strings](https://leetcode.com/problems/greatest-common-divisor-of-strings/): GCD áp dụng cho độ dài chuỗi.
+- [1071. Greatest Common Divisor of Strings](04-xu-ly-chuoi.md#p1071): GCD áp dụng cho độ dài chuỗi.
 - [365. Water and Jug Problem](05-toan-va-bit.md#p0365): định lý Bézout, lượng nước đo được là bội của GCD.
 - [1979. Find Greatest Common Divisor of Array](https://leetcode.com/problems/find-greatest-common-divisor-of-array/): bài GCD cơ bản giữa min và max của mảng.
 
@@ -5857,9 +5863,9 @@ flowchart TD
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Hash Table, Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Sorting)
 - [846. Hand of Straights](11-tham-lam.md#p0846) (Array, Greedy, Hash Table, Sorting)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Greedy, Hash Table, Sorting)
+- [1090. Largest Values From Labels](#p1090) (Array, Greedy, Hash Table, Sorting)
 - [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting)
-- [169. Majority Element](#p0169) (Array, Hash Table, Sorting)
-- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 
 ---
 
@@ -6097,3 +6103,504 @@ flowchart TD
 - [36. Valid Sudoku](#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
+
+---
+
+## <a id="p1001"></a>1001. Grid Illumination
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/grid-illumination/) · [Lời giải 4 ngôn ngữ](../../hard/1001-grid-illumination/)
+
+### Bài toán hỏi gì
+
+Trên một lưới vuông n × n (n có thể tới 10⁹) có một số đèn; mỗi đèn đang bật chiếu sáng cả hàng, cả cột và hai đường chéo đi qua nó. Với từng truy vấn một ô, cho biết ô đó có đang được chiếu sáng không, rồi tắt mọi đèn nằm ở ô đó hoặc tám ô kề quanh nó.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** dựng lưới và tô sáng. Với n = 10⁹ thì lưới có 10¹⁸ ô, không thể lưu.
+- **Ngây thơ 2:** với mỗi truy vấn, duyệt mọi đèn xem có đèn nào cùng hàng, cột hay chéo không. Mất O(L) mỗi truy vấn, tổng O(L · Q), quá chậm khi cả hai cỡ 2 · 10⁴.
+- **Đặt câu hỏi đúng:** ô `(r, c)` sáng khi nào? Khi **có ít nhất một đèn** chung một trong bốn "đường": hàng `r`, cột `c`, đường chéo chính có `r - c` cố định, đường chéo phụ có `r + c` cố định. Ta không cần biết đèn *nào*, chỉ cần biết *bao nhiêu* đèn trên mỗi đường.
+- Vậy mỗi đường được đại diện bởi một con số (chỉ số hàng, cột, hiệu, tổng) và ta chỉ cần **bộ đếm** cho từng đường, lưu trong bảng băm vì toạ độ rất lớn và thưa.
+- Việc tắt đèn chỉ là giảm bốn bộ đếm. Để biết ô nào có đèn, giữ thêm một tập hợp vị trí đèn.
+- **Bẫy:** cùng một đèn có thể được liệt kê hai lần. Nếu đếm hai lần thì khi tắt chỉ trừ một lần, để lại "đèn ma". Phải khử trùng lặp khi thêm.
+
+### Kiến thức cần có trước
+
+- Bảng băm và tập hợp: thêm, xoá, tra cứu trung bình O(1) (xem [1. Two Sum](#p0001)).
+- Nhận dạng đường chéo trên lưới bằng `r - c` và `r + c`, như trong [51. N-Queens](09-quay-lui.md#p0051).
+
+### Ý tưởng và sơ đồ
+
+Mỗi đèn "góp một phiếu" cho bốn đường. Một ô sáng nếu một trong bốn đường của nó có phiếu dương.
+
+```mermaid
+flowchart LR
+    L["Đèn tại (r, c)"] --> R["rows[r] += 1"]
+    L --> C["cols[c] += 1"]
+    L --> D["diag[r - c] += 1"]
+    L --> A["anti[r + c] += 1"]
+```
+
+Xử lý một truy vấn gồm hai pha: hỏi rồi tắt.
+
+```mermaid
+flowchart TD
+    Q["Truy vấn (r, c)"] --> K{"rows[r], cols[c],<br/>diag[r - c], anti[r + c]<br/>có số nào > 0?"}
+    K -- "Có" --> ONE["Ghi 1"]
+    K -- "Không" --> ZERO["Ghi 0"]
+    ONE --> OFF["Duyệt 9 ô quanh (r, c)"]
+    ZERO --> OFF
+    OFF --> H{"Ô này có đèn?"}
+    H -- "Có" --> DEL["Xoá khỏi tập,<br/>trừ 1 ở bốn bộ đếm"]
+    H -- "Không" --> NX["Ô kế tiếp"]
+```
+
+Ví dụ n = 5, đèn ở `(0,0)` và `(4,4)`. Cả hai cùng đường chéo `r - c = 0`, nên `diag[0] = 2`. Truy vấn `(1,1)` thấy `diag[0] > 0`, trả 1, rồi tắt `(0,0)` vì nó kề `(1,1)`; còn `diag[0] = 1`. Truy vấn `(1,0)`: hàng 1, cột 0, `diag[1]`, `anti[1]` đều bằng 0, trả 0.
+
+### Các bước giải
+
+1. Với mỗi đèn chưa có trong tập `on`: thêm vào tập, tăng `rows[r]`, `cols[c]`, `diag[r - c]`, `anti[r + c]`.
+2. Với mỗi truy vấn `(r, c)`: ghi 1 nếu một trong bốn bộ đếm dương, ngược lại ghi 0.
+3. Duyệt 3 × 3 ô quanh `(r, c)`; ô nào có trong `on` thì xoá và giảm bốn bộ đếm của nó.
+4. Trả về danh sách kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L + Q): mỗi đèn thêm một lần, mỗi truy vấn làm 4 phép tra và 9 phép kiểm tra tập.
+- **Bộ nhớ:** O(L) cho tập đèn và bốn bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi lưới quá lớn, đừng lưu lưới: lưu **thông tin tổng hợp theo đường** (hàng, cột, chéo) bằng bảng băm.
+- Đường chéo chính có `r - c` không đổi, đường chéo phụ có `r + c` không đổi; đây là mẹo dùng lại ở N-Queens và nhiều bài lưới.
+- Đếm số lượng thay vì cờ đúng/sai, để tắt một đèn không vô tình làm tối một đường còn đèn khác.
+- Khử trùng lặp đầu vào trước khi đếm.
+- Khoá ô: Python dùng tuple; JS/TS dùng chuỗi `"r,c"` vì `r * n + c` có thể vượt 2⁵³; C# dùng `long r * n + c` và phải bỏ qua ô hàng xóm nằm ngoài lưới, nếu không `c = -1` sẽ trùng khoá với ô cuối của hàng trước.
+
+### Bài nâng cao gợi ý
+
+- [51. N-Queens](09-quay-lui.md#p0051): đặt quân hậu, kiểm tra hàng, cột và hai đường chéo bằng cùng mẹo `r - c`, `r + c`.
+- [52. N-Queens II](09-quay-lui.md#p0052): biến thể đếm số cách của N-Queens, luyện các tập đường chéo.
+- [36. Valid Sudoku](#p0036): kiểm tra ràng buộc theo hàng, cột và khối bằng tập hợp.
+- [1222. Queens That Can Attack the King](https://leetcode.com/problems/queens-that-can-attack-the-king/): quét theo 8 hướng trên lưới nhỏ, cùng tư duy "đường tấn công".
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [49. Group Anagrams](#p0049) (Array, Hash Table)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p1002"></a>1002. Find Common Characters
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-common-characters/) · [Lời giải 4 ngôn ngữ](../../easy/1002-find-common-characters/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách từ gồm chữ cái thường. Liệt kê những chữ cái có mặt trong **mọi** từ, mỗi chữ lặp lại đúng số lần nó xuất hiện chung ở tất cả các từ. Thứ tự kết quả không quan trọng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lấy từng ký tự của từ đầu tiên, tìm và "gạch" nó trong mọi từ còn lại. Phải xoá ký tự khỏi chuỗi, rối và tốn O(độ dài²).
+- **Đặt câu hỏi đúng:** chữ `l` có thể xuất hiện bao nhiêu lần trong đáp án? Không thể nhiều hơn số lần nó xuất hiện ở **từ nghèo `l` nhất**. Và đúng bằng con số đó, vì mọi từ đều có ít nhất ngần ấy chữ `l`.
+- Vậy đây là **giao của các đa tập**: với mỗi chữ cái, lấy **min** số lần đếm qua mọi từ. Bảng chữ cái chỉ có 26 ký tự, nên một mảng 26 ô thay cho bảng băm.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất ký tự bằng mảng 26 phần tử (xem [242. Valid Anagram](#p0242)).
+- Khái niệm đa tập (multiset): tập hợp cho phép phần tử lặp lại.
+
+### Ý tưởng và sơ đồ
+
+Với `["bella", "label", "roller"]`, chỉ cần nhìn các chữ có mặt ở cả ba từ:
+
+```mermaid
+flowchart LR
+    W1["bella<br/>e:1 l:2"] --> M1["common<br/>e:1 l:2"]
+    W2["label<br/>e:1 l:2"] --> M2["min<br/>e:1 l:2"]
+    M1 --> M2
+    W3["roller<br/>e:1 l:2"] --> M3["min<br/>e:1 l:2"]
+    M2 --> M3
+    M3 --> R(["e, l, l"])
+```
+
+Các chữ `a`, `b` ở hai từ đầu sẽ có min bằng 0 vì `roller` không có chúng, nên tự biến mất. Quy trình chung:
+
+```mermaid
+flowchart TD
+    S["common = [vô cùng] × 26"] --> W["Lấy từ tiếp theo"]
+    W --> C["Đếm 26 chữ cái của từ"]
+    C --> M["common[i] = min(common[i], cnt[i])"]
+    M --> Q{"Còn từ?"}
+    Q -- "Có" --> W
+    Q -- "Không" --> O(["Xuất chữ i đúng common[i] lần"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `common` gồm 26 giá trị vô cùng.
+2. Với mỗi từ: đếm tần suất 26 chữ cái vào `cnt`, rồi cập nhật `common[i] = min(common[i], cnt[i])`.
+3. Với mỗi chữ cái `i`, thêm nó vào kết quả `common[i]` lần.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ + 26 · số từ).
+- **Bộ nhớ:** O(1) ngoài kết quả: hai mảng 26 ô.
+
+### Sau bài này bạn nên biết
+
+- Giao của hai đa tập = min theo từng phần tử; hợp = max. Đây là phép toán trên bảng tần suất, không cần sắp xếp hay xoá ký tự.
+- Bảng chữ cái cố định thì dùng mảng 26 ô thay bảng băm: nhanh và gọn.
+- Khởi tạo bằng vô cùng (hoặc bằng bảng đếm của từ đầu) để phép min đầu tiên không bị sai.
+
+### Bài nâng cao gợi ý
+
+- [349. Intersection of Two Arrays](#p0349): giao tập hợp thuần tuý, không tính lặp.
+- [350. Intersection of Two Arrays II](#p0350): giao đa tập của hai mảng, đúng phép min tần suất ở bài này.
+- [383. Ransom Note](#p0383): so sánh hai bảng tần suất để biết một đa tập có chứa đa tập kia không.
+- [49. Group Anagrams](#p0049): dùng bảng tần suất làm khoá để gom các từ đảo chữ.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String)
+- [500. Keyboard Row](#p0500) (Array, Hash Table, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, String)
+
+---
+
+## <a id="p1007"></a>1007. Minimum Domino Rotations For Equal Row
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-domino-rotations-for-equal-row/) · [Lời giải 4 ngôn ngữ](../../medium/1007-minimum-domino-rotations-for-equal-row/)
+
+### Bài toán hỏi gì
+
+Có một hàng quân domino, mỗi quân có số ở nửa trên và nửa dưới; xoay một quân là đổi chỗ hai số đó. Tìm số lần xoay ít nhất để cả hàng trên (hoặc cả hàng dưới) cùng một giá trị, hoặc trả -1 nếu không làm được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi giá trị từ 1 đến 6, với mỗi giá trị đếm số lần xoay cho hàng trên và hàng dưới. Thực ra cách này đã là O(6n), chấp nhận được; nhưng có một quan sát làm lời giải gọn và tổng quát hơn.
+- **Quan sát then chốt:** giá trị cuối cùng phải xuất hiện trên **mọi** quân, trong đó có **quân đầu tiên**. Vậy chỉ có hai ứng viên: `tops[0]` và `bottoms[0]`. Điều này đúng kể cả khi giá trị có thể lớn tuỳ ý, không chỉ 1..6.
+- Với một ứng viên `t`: quân nào không có `t` ở cả hai mặt thì loại ngay. Các quân còn lại, đếm số quân có `t` **không** ở trên (phải xoay để đưa lên) và số quân có `t` **không** ở dưới. Lấy số nhỏ hơn.
+- Một quân có `t` ở cả hai mặt không cần xoay cho hàng nào; cần xử lý để không đếm thừa.
+- Đây là kiểu tham lam "chọn ứng viên rồi kiểm tra", giống ý tưởng bỏ phiếu: thu hẹp tập ứng viên bằng một phần tử bắt buộc.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng song song hai dãy.
+- Tư duy thu hẹp ứng viên, như trong [169. Majority Element](#p0169).
+
+### Ý tưởng và sơ đồ
+
+Dò `tops = [2, 1, 2, 4, 2, 2]`, `bottoms = [5, 2, 6, 2, 3, 2]`. Ứng viên: 2 và 5.
+
+```mermaid
+flowchart TD
+    C["Ứng viên từ quân đầu: 2, 5"] --> T2["t = 2"]
+    C --> T5["t = 5"]
+    T2 --> K2["Mọi quân đều có 2<br/>đưa lên trên: xoay quân 1, 3 = 2 lần<br/>đưa xuống dưới: xoay quân 0, 2, 4 = 3 lần"]
+    K2 --> M2["Chi phí 2"]
+    T5 --> K5["Quân 1 là (1, 2): không có 5"]
+    K5 --> M5["Loại"]
+    M2 --> R(["Kết quả 2"])
+    M5 --> R
+```
+
+Kiểm tra một quân với ứng viên `t`:
+
+```mermaid
+flowchart TD
+    D["Quân (top, bottom)"] --> A{"top khác t và bottom khác t?"}
+    A -- "Đúng" --> X(["Ứng viên thất bại"])
+    A -- "Sai" --> B{"top khác t?"}
+    B -- "Đúng" --> RT["rotTop += 1"]
+    B -- "Sai" --> C2{"bottom khác t?"}
+    C2 -- "Đúng" --> RB["rotBottom += 1"]
+    C2 -- "Sai" --> NO["Hai mặt đều là t: không xoay"]
+```
+
+### Các bước giải
+
+1. Với mỗi ứng viên `t` trong `{tops[0], bottoms[0]}`:
+   - Đặt `rotTop = rotBottom = 0`.
+   - Duyệt từng quân: không có `t` ở mặt nào thì ứng viên thất bại; trên khác `t` thì `rotTop++`; ngược lại dưới khác `t` thì `rotBottom++`.
+   - Chi phí của ứng viên là `min(rotTop, rotBottom)`.
+2. Trả về chi phí nhỏ nhất trong các ứng viên không thất bại, hoặc -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), tối đa hai lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án phải "có mặt ở mọi phần tử", phần tử đầu tiên đã giới hạn ứng viên. Mẹo này giảm không gian tìm kiếm rất mạnh.
+- Đếm riêng chi phí cho từng mục tiêu (hàng trên, hàng dưới) rồi lấy min, thay vì cố quyết định quân nào xoay ngay lúc duyệt.
+- Cẩn thận quân có giá trị đích ở cả hai mặt: không cộng vào bộ đếm nào.
+- Nếu `tops[0] == bottoms[0]` thì chỉ có một ứng viên; thử hai lần vẫn đúng nhưng thừa.
+
+### Bài nâng cao gợi ý
+
+- [169. Majority Element](#p0169): tìm phần tử chiếm đa số, cũng là "chọn ứng viên rồi kiểm tra".
+- [229. Majority Element II](#p0229): mở rộng sang nhiều ứng viên với thuật toán bỏ phiếu.
+- [1128. Number of Equivalent Domino Pairs](https://leetcode.com/problems/number-of-equivalent-domino-pairs/): cùng chủ đề domino, chuẩn hoá quân bằng cách sắp hai mặt.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Greedy)
+- [134. Gas Station](11-tham-lam.md#p0134) (Array, Greedy)
+- [135. Candy](11-tham-lam.md#p0135) (Array, Greedy)
+
+---
+
+## <a id="p1010"></a>1010. Pairs of Songs With Total Durations Divisible by 60
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60/) · [Lời giải 4 ngôn ngữ](../../medium/1010-pairs-of-songs-with-total-durations-divisible-by-60/)
+
+### Bài toán hỏi gì
+
+Cho danh sách độ dài các bài hát (tính bằng giây), đếm số cặp bài hát khác vị trí mà tổng thời lượng của chúng chia hết cho 60.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(i, j)` và kiểm tra `(time[i] + time[j]) % 60 == 0`. Đúng nhưng mất O(n²); với vài chục nghìn bài hát là quá chậm.
+- **Quan sát then chốt:** tổng có chia hết cho 60 hay không chỉ phụ thuộc vào **số dư** của từng bài khi chia cho 60. Bài dài 150 giây và bài dài 30 giây "giống nhau" theo nghĩa này: cùng dư 30.
+- Vậy câu hỏi trở thành: bài hiện tại dư `r`, cần một bài trước đó dư bao nhiêu? Đáp: dư `(60 - r) % 60`. Đây chính là mẫu **"phần bù"** của bài [1. Two Sum](#p0001), chỉ khác là ta đếm số lần xuất hiện chứ không lưu chỉ số.
+- Chỉ có 60 loại số dư, nên thay vì bảng băm ta dùng một mảng đếm 60 ô.
+- Chú ý hai trường hợp đặc biệt: dư 0 ghép với dư 0, dư 30 ghép với dư 30. Phép `% 60` ở ngoài `(60 - r) % 60` lo việc này: khi `r = 0` ta tra ô 0 chứ không phải ô 60.
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư và tính chất `(a + b) % m == ((a % m) + (b % m)) % m`.
+- Mẫu đếm cặp bằng "phần bù" trong một lượt duyệt, như [1. Two Sum](#p0001).
+- Mảng đếm (counting array) khi miền giá trị nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Duyệt từng bài; **tra trước, đếm sau**: cộng số bài đã gặp có số dư bù, rồi mới tăng ô đếm của bài hiện tại. Như vậy mỗi cặp được đếm đúng một lần (lúc gặp phần tử đứng sau) và một bài không bao giờ ghép với chính nó.
+
+Lần theo ví dụ `[30, 20, 150, 100, 40]`:
+
+```mermaid
+flowchart LR
+    A["30: dư 30<br/>cần dư 30: 0 bài<br/>cặp = 0"] --> B["20: dư 20<br/>cần dư 40: 0 bài<br/>cặp = 0"]
+    B --> C["150: dư 30<br/>cần dư 30: 1 bài<br/>cặp = 1"]
+    C --> D["100: dư 40<br/>cần dư 20: 1 bài<br/>cặp = 2"]
+    D --> E["40: dư 40<br/>cần dư 20: 1 bài<br/>cặp = 3"]
+    E --> R(["Kết quả 3"])
+```
+
+Cách ghép các số dư với nhau:
+
+```mermaid
+flowchart TD
+    R{"Số dư r của bài hiện tại"} -- "r = 0" --> Z["Ghép với dư 0"]
+    R -- "r = 30" --> T["Ghép với dư 30"]
+    R -- "r khác" --> O["Ghép với dư 60 - r"]
+    Z --> F["Tra count[(60 - r) % 60]<br/>rồi count[r] += 1"]
+    T --> F
+    O --> F
+```
+
+### Các bước giải
+
+1. Tạo mảng `count` gồm 60 số 0 và biến `pairs = 0`.
+2. Với mỗi độ dài `t`: tính `r = t % 60`.
+3. Cộng `count[(60 - r) % 60]` vào `pairs`.
+4. Tăng `count[r]` lên 1.
+5. Trả về `pairs`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bài xét đúng một lần với thao tác O(1).
+- **Bộ nhớ:** O(1), mảng đếm cố định 60 ô.
+
+### Sau bài này bạn nên biết
+
+- Khi đề hỏi về **chia hết**, hãy nghĩ ngay tới việc đổi mỗi số thành số dư của nó: không gian bài toán co lại còn `m` trạng thái.
+- Mẫu "tra trước, ghi sau" vừa tránh đếm trùng vừa tránh ghép phần tử với chính nó.
+- Cẩn thận ô `60`: luôn lấy `% 60` thêm một lần để dư 0 tự ghép với dư 0.
+- Số cặp có thể lớn (tới khoảng n²/2); với n = 60 000 vẫn vừa kiểu `int` 32 bit nhưng sát giới hạn, nên trong C# ta cộng dồn bằng `long` cho chắc.
+
+### Bài nâng cao gợi ý
+
+- [974. Subarray Sums Divisible by K](18-mang-cong-don-va-cay-fenwick.md#p0974): cùng ý tưởng đếm số dư, nhưng áp dụng trên tổng tiền tố để đếm mảng con.
+- [1497. Check If Array Pairs Are Divisible by k](https://leetcode.com/problems/check-if-array-pairs-are-divisible-by-k/): thay vì đếm, phải chia **toàn bộ** mảng thành các cặp có tổng chia hết cho k.
+- [1. Two Sum](#p0001): bài gốc của mẫu "phần bù" với bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table)
+- [229. Majority Element II](#p0229) (Array, Counting, Hash Table)
+- [347. Top K Frequent Elements](#p0347) (Array, Counting, Hash Table)
+- [594. Longest Harmonious Subsequence](#p0594) (Array, Counting, Hash Table)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Hash Table)
+- [692. Top K Frequent Words](#p0692) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p1072"></a>1072. Flip Columns For Maximum Number of Equal Rows
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/flip-columns-for-maximum-number-of-equal-rows/) · [Lời giải 4 ngôn ngữ](../../medium/1072-flip-columns-for-maximum-number-of-equal-rows/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận 0/1. Được lật (đổi 0 thành 1 và ngược lại) bất kỳ tập cột nào. Hỏi sau khi lật, nhiều nhất bao nhiêu hàng có tất cả các ô bằng nhau (toàn 0 hoặc toàn 1).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập cột để lật: 2^n tập, với n tới 300 là bất khả thi.
+- **Đổi góc nhìn: thay vì chọn cột, hãy hỏi mỗi hàng "cần" gì.** Muốn một hàng thành toàn 0, ta phải lật đúng các cột mà hàng đó có số 1. Muốn nó thành toàn 1, ta phải lật đúng các cột nó có số 0. Vậy mỗi hàng chỉ chấp nhận **đúng hai** tập cột lật, và hai tập này bù nhau.
+- Hai hàng cùng trở thành đồng nhất bằng một tập lật chung **khi và chỉ khi** chúng giống hệt nhau hoặc là phần bù của nhau. Ví dụ `010` và `101`: lật cột giữa thì hàng đầu thành `000`, hàng sau thành `111`.
+- Bài toán giờ chỉ là **gom nhóm**: các hàng thuộc cùng nhóm nếu bằng nhau hoặc bù nhau, đáp án là kích thước nhóm lớn nhất. Để gom nhóm bằng bảng băm, ta cần một **khóa chuẩn hóa** giống nhau cho một hàng và phần bù của nó: chẳng hạn "lật hàng sao cho ô đầu tiên là 0".
+
+### Kiến thức cần có trước
+
+- Bảng băm để đếm tần suất.
+- Kỹ thuật chuẩn hóa khóa để gom các đối tượng "tương đương" ([49. Group Anagrams](#p0049)).
+
+### Ý tưởng và sơ đồ
+
+Chuẩn hóa: viết `0` ở ô bằng ô đầu hàng, `1` ở ô khác ô đầu hàng. Một hàng và phần bù của nó cho cùng khóa.
+
+```mermaid
+flowchart LR
+    R1["Hàng 1 0 1"] --> K["Khóa 010"]
+    R2["Hàng 0 1 0"] --> K
+    R3["Hàng 1 1 1"] --> K2["Khóa 000"]
+    K --> C["Đếm: 010 xuất hiện 2 lần<br/>000 xuất hiện 1 lần"]
+    K2 --> C
+    C --> A(["Đáp án 2"])
+```
+
+Vì sao khóa này đúng:
+
+```mermaid
+flowchart TD
+    A["Chọn một tập cột để lật"] --> B{"Hàng sau khi lật<br/>toàn 0 hoặc toàn 1?"}
+    B -- "Toàn 0" --> C["Tập lật = vị trí số 1 của hàng"]
+    B -- "Toàn 1" --> D["Tập lật = vị trí số 0 của hàng"]
+    C --> E["Các hàng cùng thành công<br/>= bằng nhau hoặc bù nhau"]
+    D --> E
+    E --> F["Cùng khóa chuẩn hóa"]
+```
+
+### Các bước giải
+
+1. Với mỗi hàng, dựng khóa: `0` nếu ô bằng ô đầu hàng, `1` nếu khác.
+2. Đếm số lần mỗi khóa xuất hiện trong bảng băm.
+3. Trả về số đếm lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô được đọc một lần để dựng khóa.
+- **Bộ nhớ:** O(m · n) cho các khóa trong bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Khi lựa chọn có không gian mũ (mọi tập cột), hãy lật lại: hỏi **mỗi đối tượng đòi hỏi lựa chọn nào**, rồi đếm các đối tượng có cùng đòi hỏi.
+- **Chuẩn hóa khóa** để coi các biến thể tương đương (ở đây là phần bù) như một: chọn đại diện duy nhất của mỗi lớp.
+- Một hàng luôn tự đồng nhất được, nên đáp án ít nhất là 1.
+
+### Bài nâng cao gợi ý
+
+- [49. Group Anagrams](#p0049): gom nhóm anagram bằng khóa chuẩn hóa, cùng mẫu tư duy.
+- [861. Score After Flipping Matrix](11-tham-lam.md#p0861): cũng lật hàng/cột trên ma trận 0/1, nhưng tối ưu tổng nhị phân bằng tham lam.
+- [1128. Number of Equivalent Domino Pairs](https://leetcode.com/problems/number-of-equivalent-domino-pairs/): chuẩn hóa mỗi quân domino rồi đếm cặp cùng khóa.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](#p0036) (Array, Hash Table, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table, Matrix)
+- [840. Magic Squares In Grid](#p0840) (Array, Hash Table, Matrix)
+- [959. Regions Cut By Slashes](14-do-thi-bfs-dfs.md#p0959) (Array, Hash Table, Matrix)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Hash Table, Matrix)
+
+---
+
+## <a id="p1090"></a>1090. Largest Values From Labels
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-values-from-labels/) · [Lời giải 4 ngôn ngữ](../../medium/1090-largest-values-from-labels/)
+
+### Bài toán hỏi gì
+
+Mỗi món đồ có một giá trị và một nhãn. Chọn nhiều nhất `numWanted` món, mỗi nhãn dùng không quá `useLimit` lần, sao cho tổng giá trị lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con thỏa ràng buộc, O(2ⁿ), không khả thi với n tới 20 000.
+- **Nghĩ như người đi chợ có hạn mức:** muốn tổng lớn, ta ưu tiên món đắt nhất. Câu hỏi là: có lúc nào bỏ qua một món đắt, dù nhãn của nó còn chỗ, lại có lợi không?
+- **Lập luận đổi chỗ (exchange argument):** xét các món theo giá trị giảm dần và giả sử (theo quy nạp) có một lời giải tối ưu trùng với lựa chọn tham lam ở mọi món đắt hơn `x`. Nếu nhãn của `x` còn chỗ theo tham lam mà lời giải tối ưu không chọn `x`: nếu lời giải còn chỗ trống và nhãn của `x` trong đó chưa đầy, thêm `x` vào không làm tổng giảm; ngược lại, đổi một món rẻ hơn lấy `x` (nếu nhãn của `x` đã đầy trong lời giải thì món bị đổi phải cùng nhãn, và nó chắc chắn rẻ hơn vì các món đắt hơn của nhãn đó đều trùng với tham lam). Tổng không giảm và mọi ràng buộc vẫn đúng. Vậy chọn `x` luôn an toàn.
+- Hệ quả: **sắp xếp giảm dần rồi tham lam**, giữ một bộ đếm cho mỗi nhãn. Món nào nhãn đã đầy thì bỏ qua, vì mọi món sau cũng không thể "giải phóng" chỗ cho nó.
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo khóa (sắp xếp chỉ số theo giá trị).
+- Bảng băm đếm số lần dùng mỗi nhãn.
+- Ý tưởng chứng minh tham lam bằng đổi chỗ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `values = [5, 4, 3, 2, 1]`, `labels = [1, 1, 2, 2, 3]`, `numWanted = 3`, `useLimit = 1`:
+
+```mermaid
+flowchart LR
+    A["5 (nhãn 1)<br/>nhãn 1: 0/1 → lấy"] --> B["4 (nhãn 1)<br/>nhãn 1: 1/1 → bỏ"]
+    B --> C["3 (nhãn 2)<br/>nhãn 2: 0/1 → lấy"]
+    C --> D["2 (nhãn 2)<br/>nhãn 2 đầy → bỏ"]
+    D --> E["1 (nhãn 3)<br/>lấy, đủ 3 món"]
+    E --> R(["Tổng = 9"])
+```
+
+Quyết định cho mỗi món sau khi sắp xếp:
+
+```mermaid
+flowchart TD
+    I["Món tiếp theo (giá trị lớn nhất còn lại)"] --> F{"Đã lấy đủ numWanted?"}
+    F -- "Rồi" --> STOP(["Dừng, trả tổng"])
+    F -- "Chưa" --> L{"used[nhãn] < useLimit?"}
+    L -- "Có" --> T["Lấy: cộng giá trị,<br/>tăng used[nhãn], tăng taken"] --> I
+    L -- "Không" --> S["Bỏ qua"] --> I
+```
+
+### Các bước giải
+
+1. Sắp xếp chỉ số các món theo giá trị giảm dần.
+2. Khởi tạo `used` (nhãn → số lần đã dùng), `taken = 0`, `total = 0`.
+3. Duyệt theo thứ tự đó; dừng khi `taken == numWanted`. Nếu nhãn còn chỗ thì lấy món, ngược lại bỏ qua.
+4. Trả `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, lượt tham lam O(n).
+- **Bộ nhớ:** O(n) cho mảng chỉ số và bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Bài chọn tập con có **ràng buộc đếm theo nhóm** và hàm mục tiêu là tổng thường giải được bằng tham lam sau khi sắp xếp; hãy kiểm tra bằng lập luận đổi chỗ trước khi tin.
+- "Tối đa `numWanted` món" chứ không phải "đúng": khi hết món hợp lệ thì dừng, không cần đủ số lượng.
+- Sắp xếp **chỉ số** thay vì cặp giúp giữ được liên kết giữa giá trị và nhãn ở mọi ngôn ngữ.
+
+### Bài nâng cao gợi ý
+
+- [1029. Two City Scheduling](11-tham-lam.md#p1029): tham lam sau khi sắp xếp theo một khóa khéo chọn.
+- [502. IPO](11-tham-lam.md#p0502): chọn tối đa k dự án, tham lam với hàng đợi ưu tiên.
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857): chọn k phần tử dưới ràng buộc, sắp xếp kết hợp heap.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Greedy, Hash Table, Sorting)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Counting, Greedy, Hash Table, Sorting)
+- [169. Majority Element](#p0169) (Array, Counting, Hash Table, Sorting)
+- [229. Majority Element II](#p0229) (Array, Counting, Hash Table, Sorting)
+- [347. Top K Frequent Elements](#p0347) (Array, Counting, Hash Table, Sorting)
+- [594. Longest Harmonious Subsequence](#p0594) (Array, Counting, Hash Table, Sorting)

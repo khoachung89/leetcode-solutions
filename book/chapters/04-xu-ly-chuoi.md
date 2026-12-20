@@ -93,6 +93,10 @@ flowchart TD
 | 955 | [Delete Columns to Make Sorted II](#p0955) | Trung bình | Greedy columns with settled-pair flags |
 | 972 | [Equal Rational Numbers](#p0972) | Khó | Convert each decimal to an exact reduced fraction |
 | 984 | [String Without AAA or BBB](#p0984) | Trung bình | Greedy: write the more plentiful letter unless it would make three in a row |
+| 1016 | [Binary String With Substrings Representing 1 To N](#p1016) | Trung bình | Collect all substring values up to 30 bits in a set |
+| 1044 | [Longest Duplicate Substring](#p1044) | Khó | Binary search on length with a Rabin-Karp rolling hash |
+| 1071 | [Greatest Common Divisor of Strings](#p1071) | Dễ | Concatenation test, then Euclid's gcd on the lengths |
+| 1078 | [Occurrences After Bigram](#p1078) | Dễ | Split into words and slide a window of three |
 
 ---
 
@@ -176,8 +180,8 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 - [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [838. Push Dominoes](#p0838) (Dynamic Programming, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 
 ---
 
@@ -429,8 +433,8 @@ flowchart TD
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
-- [5. Longest Palindromic Substring](#p0005) (String, Two Pointers)
-- [125. Valid Palindrome](02-hai-con-tro.md#p0125) (String, Two Pointers)
+- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (String, String Matching, Two Pointers)
+- [1044. Longest Duplicate Substring](#p1044) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 
 ---
 
@@ -1009,8 +1013,8 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [5. Longest Palindromic Substring](#p0005) (Manacher, String)
-- [336. Palindrome Pairs](#p0336) (Hash Function, String)
 
 ---
 
@@ -1772,7 +1776,7 @@ flowchart TD
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (String, Z Algorithm)
 - [796. Rotate String](#p0796) (String, String Matching)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (String, String Matching)
 
 ---
 
@@ -2436,8 +2440,8 @@ flowchart LR
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Depth-First Search, String, Tree)
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Tree, Depth-First Search, String, Tree)
 - [988. Smallest String Starting From Leaf](13-cay-nhi-phan.md#p0988) (Binary Tree, Depth-First Search, String, Tree)
+- [1028. Recover a Tree From Preorder Traversal](13-cay-nhi-phan.md#p1028) (Binary Tree, Depth-First Search, String, Tree)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Depth-First Search, Tree)
-- [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -2594,7 +2598,7 @@ Cuối cùng kiểm tra `x == 0` và `y == 0`.
 ### Bài nâng cao gợi ý
 
 - [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874): robot có hướng quay và vật cản, phải mô phỏng thật.
-- [1041. Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/): lặp lại chuỗi lệnh vô hạn lần, hỏi robot có bị giới hạn trong một vòng tròn không.
+- [1041. Robot Bounded In Circle](12-ma-tran-khoang-mo-phong.md#p1041): lặp lại chuỗi lệnh vô hạn lần, hỏi robot có bị giới hạn trong một vòng tròn không.
 - [1496. Path Crossing](https://leetcode.com/problems/path-crossing/): hỏi đường đi có đi qua một điểm hai lần không, khi đó thứ tự lại quan trọng.
 
 ### Bài liên quan (cùng tag)
@@ -2679,7 +2683,7 @@ flowchart TD
 - [28. Find the Index of the First Occurrence in a String](#p0028): bài gốc về tìm chuỗi con, nơi luyện KMP.
 - [459. Repeated Substring Pattern](#p0459): kiểm tra chuỗi có phải do một khúc lặp lại tạo thành, cũng dựa vào tính tuần hoàn và bảng KMP.
 - [214. Shortest Palindrome](#p0214): dùng bảng tiền tố-hậu tố của KMP trên chuỗi ghép.
-- [1044. Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/): bài khó hơn về chuỗi con lặp lại, dùng băm lăn kết hợp tìm kiếm nhị phân.
+- [1044. Longest Duplicate Substring](#p1044): bài khó hơn về chuỗi con lặp lại, dùng băm lăn kết hợp tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
@@ -2687,8 +2691,8 @@ flowchart TD
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
+- [1044. Longest Duplicate Substring](#p1044) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 - [796. Rotate String](#p0796) (String, String Matching)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 
 ---
 
@@ -2934,12 +2938,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1096. Brace Expansion II](09-quay-lui.md#p1096) (Hash Table, Sorting, Stack, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
 - [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Hash Table, Sorting, String)
 - [389. Find the Difference](05-toan-va-bit.md#p0389) (Hash Table, Sorting, String)
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Hash Table, Sorting, String)
 - [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Hash Table, Sorting, String)
-- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Hash Table, Sorting, String)
 
 ---
 
@@ -3026,8 +3030,8 @@ flowchart TD
 - [224. Basic Calculator](07-ngan-xep.md#p0224) (Recursion, Stack, String)
 - [394. Decode String](07-ngan-xep.md#p0394) (Recursion, Stack, String)
 - [726. Number of Atoms](#p0726) (Hash Table, Stack, String)
+- [1096. Brace Expansion II](09-quay-lui.md#p1096) (Hash Table, Stack, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
 
 ---
 
@@ -3197,7 +3201,7 @@ flowchart LR
 - [224. Basic Calculator](07-ngan-xep.md#p0224): cộng trừ với ngoặc, nền tảng cho phần phân tích cú pháp.
 - [227. Basic Calculator II](07-ngan-xep.md#p0227): thêm nhân chia và độ ưu tiên toán tử.
 - [736. Parse Lisp Expression](#p0736): phân tích biểu thức lồng nhau có biến và phạm vi.
-- [1096. Brace Expansion II](https://leetcode.com/problems/brace-expansion-ii/): đổi kiểu giá trị thành tập chuỗi, phép "nhân" là ghép tích Descartes, cùng khung đệ quy xuống.
+- [1096. Brace Expansion II](09-quay-lui.md#p1096): đổi kiểu giá trị thành tập chuỗi, phép "nhân" là ghép tích Descartes, cùng khung đệ quy xuống.
 
 ### Bài liên quan (cùng tag)
 
@@ -3281,8 +3285,8 @@ flowchart TD
 - [214. Shortest Palindrome](#p0214) (String, String Matching)
 - [459. Repeated Substring Pattern](#p0459) (String, String Matching)
 - [686. Repeated String Match](#p0686) (String, String Matching)
+- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (String, String Matching)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [5. Longest Palindromic Substring](#p0005) (String)
 
 ---
 
@@ -3782,8 +3786,8 @@ flowchart LR
 - [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
 - [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 
 ---
 
@@ -3946,7 +3950,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): chuỗi ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số hoặc đếm hai chiều.
-- [1021. Remove Outermost Parentheses](https://leetcode.com/problems/remove-outermost-parentheses/): dùng độ sâu để nhận diện cặp ngoặc ngoài cùng.
+- [1021. Remove Outermost Parentheses](07-ngan-xep.md#p1021): dùng độ sâu để nhận diện cặp ngoặc ngoài cùng.
 - [394. Decode String](07-ngan-xep.md#p0394): ngăn xếp cho cấu trúc lồng nhau có phép nhân lặp.
 - [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921): đếm độ sâu để sửa chuỗi ngoặc.
 
@@ -3956,8 +3960,8 @@ flowchart TD
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Stack, String)
 - [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Bracket Sequences, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921) (Bracket Sequences, Stack, String)
+- [1021. Remove Outermost Parentheses](07-ngan-xep.md#p1021) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
-- [71. Simplify Path](07-ngan-xep.md#p0071) (Stack, String)
 
 ---
 
@@ -4216,7 +4220,7 @@ flowchart TD
 - [649. Dota2 Senate](11-tham-lam.md#p0649) (Greedy, Queue, String)
 - [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Greedy, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921) (Greedy, Stack, String)
-- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+- [1081. Smallest Subsequence of Distinct Characters](07-ngan-xep.md#p1081) (Greedy, Stack, String)
 
 ---
 
@@ -4624,3 +4628,313 @@ flowchart TD
 - [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
 - [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
 - [420. Strong Password Checker](#p0420) (Greedy, String)
+
+---
+
+## <a id="p1016"></a>1016. Binary String With Substrings Representing 1 To N
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-string-with-substrings-representing-1-to-n/) · [Lời giải 4 ngôn ngữ](../../medium/1016-binary-string-with-substrings-representing-1-to-n/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi nhị phân `s` và số nguyên `n`. Hỏi dạng nhị phân của **mọi** số từ 1 tới `n` có đều xuất hiện trong `s` như một chuỗi con liên tiếp hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với từng số `x` từ 1 tới `n`, đổi sang nhị phân rồi tìm trong `s`. Nhưng `n` có thể tới 10⁹, không thể duyệt hết.
+- **Đảo chiều câu hỏi:** thay vì hỏi "số `x` có trong `s` không" cho `n` số, hãy hỏi "`s` **chứa được** những số nào?". Chuỗi `s` chỉ dài tối đa 1000, nên số chuỗi con là có hạn.
+- **Giới hạn độ dài:** số `<= 10⁹ < 2³⁰` có tối đa 30 bit. Vậy từ mỗi vị trí bắt đầu chỉ cần mở rộng tối đa 30 ký tự. Tổng cộng tối đa `30 · |s|` = 30 000 chuỗi con, mỗi chuỗi tính giá trị trong O(1) bằng cách nhân 2 cộng bit.
+- **Bỏ số 0 đứng đầu:** chuỗi con bắt đầu bằng `0` chỉ cho lại những giá trị đã có khi bắt đầu từ chữ số `1` kế tiếp, nên bỏ qua.
+- Gom các giá trị trong khoảng `1..n` vào một tập; đáp án đúng khi tập có đủ `n` phần tử. Với `n` lớn hơn nhiều so với 30 · |s|, tập không thể đủ và câu trả lời `false` đến tự nhiên.
+
+### Kiến thức cần có trước
+
+- Biểu diễn nhị phân và cách xây giá trị từ trái sang: `value = 2 · value + bit`.
+- Tập hợp (bảng băm) để gom các giá trị phân biệt.
+- Ước lượng độ lớn từ ràng buộc đề bài để chọn hướng tiếp cận.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "0110"`, `n = 3`:
+
+```mermaid
+flowchart LR
+    I0["i = 0: ký tự 0<br/>bỏ qua"] --> I1["i = 1: '1' → 1<br/>'11' → 3<br/>'110' → 6 > 3, dừng"]
+    I1 --> I2["i = 2: '1' → 1<br/>'10' → 2"]
+    I2 --> I3["i = 3: ký tự 0<br/>bỏ qua"]
+    I3 --> R(["Tập {1, 2, 3}: đủ 3 số<br/>true"])
+```
+
+Với `n = 4` cùng chuỗi đó, tập vẫn chỉ là `{1, 2, 3}`, thiếu 4 (`100`), nên trả `false`.
+
+Vòng lặp cho mỗi vị trí bắt đầu:
+
+```mermaid
+flowchart TD
+    S{"s[i] == '1'?"} -- "Không" --> N["Sang i + 1"]
+    S -- "Có" --> E["value = 0; j = i"]
+    E --> B["value = 2 · value + s[j]"]
+    B --> Q{"value > n<br/>hoặc đã đủ 30 bit?"}
+    Q -- "Có" --> N
+    Q -- "Không" --> A["Thêm value vào tập; j += 1"] --> B
+```
+
+### Các bước giải
+
+1. Tạo tập rỗng `found`.
+2. Với mỗi `i` mà `s[i] == '1'`: đặt `value = 0`, mở rộng `j` từ `i` tối đa 30 ký tự, cập nhật `value = 2 · value + bit`.
+3. Nếu `value > n` thì dừng mở rộng; ngược lại thêm `value` vào `found`.
+4. Trả về `found.size == n`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(30 · |s|).
+- **Bộ nhớ:** O(30 · |s|) cho tập.
+
+### Sau bài này bạn nên biết
+
+- Khi một tham số rất lớn (`n`) nhưng tham số kia nhỏ (`|s|`), hãy liệt kê theo phía **nhỏ**.
+- Ràng buộc về giá trị (tới 10⁹) cho biết độ dài nhị phân tối đa (30 bit): một mẹo để chặn vòng lặp trong.
+- Xây giá trị dần theo từng bit tránh tạo chuỗi con mới và tránh chuyển đổi tốn kém.
+- Một lời giải khác cũng đúng: chỉ kiểm tra các số từ `n / 2 + 1` tới `n`, vì nếu số `x` lớn có mặt thì `x / 2` (bỏ bit cuối) cũng có mặt; nhưng lời giải dùng tập ở trên gọn và không cần lập luận này.
+
+### Bài nâng cao gợi ý
+
+- [1461. Check If a String Contains All Binary Codes of Size K](https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/): cùng ý tưởng gom mọi chuỗi con độ dài cố định vào tập và đếm, với cửa sổ trượt.
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187): tìm các chuỗi con độ dài 10 xuất hiện nhiều lần; cũng mã hóa chuỗi con thành số bằng phép dịch bit.
+- [1018. Binary Prefix Divisible By 5](05-toan-va-bit.md#p1018): xây giá trị nhị phân dần theo từng bit, nhưng chỉ giữ số dư.
+
+### Bài liên quan (cùng tag)
+
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, Sliding Window, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](03-cua-so-truot.md#p0076) (Hash Table, Sliding Window, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p1044"></a>1044. Longest Duplicate Substring
+
+**Độ khó:** Khó · **Tag:** String, Binary Search, Sliding Window, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree, Z Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-duplicate-substring/) · [Lời giải 4 ngôn ngữ](../../hard/1044-longest-duplicate-substring/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường, tìm một chuỗi con **dài nhất** xuất hiện ít nhất hai lần (hai lần xuất hiện được phép chồng lên nhau). Nếu không có chuỗi con nào lặp lại, trả về chuỗi rỗng. Khi có nhiều đáp án cùng độ dài, trả về đáp án nào cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mọi độ dài `L` và mọi vị trí, đưa chuỗi con vào tập hợp để phát hiện trùng. Có O(n²) chuỗi con, mỗi chuỗi tốn O(L) để băm hoặc so sánh, tổng O(n³), quá chậm với n = 3·10⁴.
+- **Quan sát 1, tính đơn điệu:** nếu có chuỗi con độ dài `L` lặp lại thì tiền tố độ dài `L - 1` của nó cũng lặp lại. Vậy câu hỏi "có chuỗi lặp độ dài `L` không?" đúng cho mọi `L` nhỏ hơn một ngưỡng và sai sau ngưỡng đó. **Tìm kiếm nhị phân trên đáp án** chỉ cần O(log n) lần kiểm tra.
+- **Quan sát 2, kiểm tra một độ dài nhanh:** với `L` cố định, các chuỗi con độ dài `L` là các **cửa sổ trượt**. Băm Rabin-Karp cho phép cập nhật giá trị băm khi trượt cửa sổ trong O(1): bỏ ký tự trái, thêm ký tự phải. Mỗi lần kiểm tra chỉ còn O(n).
+- **Đừng tin băm mù quáng:** hai chuỗi khác nhau có thể trùng băm. Lời giải trong repo lưu danh sách vị trí theo từng giá trị băm và **so sánh chuỗi thật** khi băm trùng, nên đáp án luôn đúng; va chạm hiếm nên chi phí thêm không đáng kể.
+- Chọn cơ số 26 và mô-đun 10⁹ + 7 để mọi tích trung gian dưới 2⁵³, nên JavaScript dùng số thực vẫn chính xác.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án ([69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069), [875. Koko Eating Bananas](08-tim-kiem-nhi-phan.md#p0875)).
+- Băm đa thức và Rabin-Karp ([28. Find the Index of the First Occurrence in a String](#p0028)).
+- Cửa sổ trượt độ dài cố định và bảng băm.
+- Số học mô-đun: giữ giá trị không âm khi trừ.
+
+### Ý tưởng và sơ đồ
+
+Tìm kiếm nhị phân trên độ dài với `s = "banana"` (n = 6, thử `L` trong `1..5`):
+
+```mermaid
+flowchart TD
+    A["lo = 1, hi = 5<br/>thử L = 3"] -- "'ana' lặp lại" --> B["Lưu 'ana'<br/>lo = 4, thử L = 4"]
+    B -- "không có chuỗi dài 4 nào lặp" --> C["hi = 3, lo = 4 > hi"]
+    C --> R(["Đáp án 'ana'"])
+```
+
+Trượt cửa sổ băm cho một độ dài `L`:
+
+```mermaid
+flowchart TD
+    S["Băm cửa sổ đầu, tính 26^L"] --> N["Trượt sang phải:<br/>h = h·26 + ký tự mới - ký tự cũ·26^L"]
+    N --> Q{"h đã có trong bảng?"}
+    Q -- "Chưa" --> P["Lưu h với vị trí hiện tại"] --> N
+    Q -- "Có" --> V{"So sánh chuỗi thật:<br/>bằng nhau?"}
+    V -- "Có" --> F(["Tìm thấy: trả vị trí"])
+    V -- "Không, va chạm" --> P
+```
+
+### Các bước giải
+
+1. Tìm kiếm nhị phân `L` trong `1..n-1`, ghi nhớ đáp án tốt nhất (ban đầu rỗng).
+2. Hàm `find(L)`: băm cửa sổ đầu, tính `26^L mod M`; với mỗi cửa sổ tiếp theo cập nhật băm, tra bảng; nếu trùng băm thì so sánh chuỗi thật với các vị trí đã lưu, bằng nhau thì trả vị trí; nếu không thì lưu vị trí. Hết chuỗi trả -1.
+3. Nếu `find(mid) >= 0`: lưu chuỗi con, `lo = mid + 1`; ngược lại `hi = mid - 1`.
+4. Trả chuỗi con đã lưu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) kỳ vọng: O(log n) lần kiểm tra, mỗi lần O(n) cộng chi phí so sánh khi va chạm (hiếm).
+- **Bộ nhớ:** O(n) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- **Tìm kiếm nhị phân trên đáp án** áp dụng được khi tính chất "khả thi" đơn điệu theo đáp án; ở đây là "lặp lại được" theo độ dài.
+- **Rolling hash** biến so sánh chuỗi con O(L) thành O(1); nhớ xử lý số âm khi trừ và giữ tích trong giới hạn kiểu số.
+- Luôn **xác minh khi băm trùng** (hoặc dùng hai mô-đun) nếu cần đáp án chắc chắn đúng.
+- Cách tất định khác: mảng hậu tố kèm mảng LCP, đáp án là LCP lớn nhất giữa hai hậu tố kề nhau.
+
+### Bài nâng cao gợi ý
+
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187): cùng ý tưởng cửa sổ băm nhưng độ dài cố định, bài khởi động tốt.
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718): tìm đoạn chung dài nhất của hai mảng, giải bằng DP hoặc nhị phân kèm rolling hash.
+- [1316. Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/): đếm chuỗi con dạng `aa` bằng băm tiền tố.
+- [214. Shortest Palindrome](#p0214): một ứng dụng khác của băm chuỗi (hoặc KMP).
+
+### Bài liên quan (cùng tag)
+
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, Hash Function, Rolling Hash, Sliding Window, String, Z Algorithm)
+- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String, Z Algorithm)
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Binary Search, Hash Function, Rolling Hash, Sliding Window)
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
+- [686. Repeated String Match](#p0686) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Sliding Window, String)
+
+---
+
+## <a id="p1071"></a>1071. Greatest Common Divisor of Strings
+
+**Độ khó:** Dễ · **Tag:** Math, String, Euclidean Algorithm, Greatest Common Divisor · [Đề bài trên LeetCode](https://leetcode.com/problems/greatest-common-divisor-of-strings/) · [Lời giải 4 ngôn ngữ](../../easy/1071-greatest-common-divisor-of-strings/)
+
+### Bài toán hỏi gì
+
+Một chuỗi `x` "chia hết" chuỗi `s` nếu `s` là `x` viết lặp lại một hoặc nhiều lần liên tiếp. Cho hai chuỗi, tìm chuỗi dài nhất chia hết cả hai; nếu không có thì trả về chuỗi rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tiền tố của chuỗi ngắn hơn, từ dài đến ngắn, kiểm tra xem nó có lặp lại thành cả hai chuỗi không. Có tới `min(n, m)` ứng viên, mỗi lần kiểm tra O(n + m): O(min(n, m) · (n + m)).
+- **Cải thiện bằng toán:** nếu `x` chia hết cả hai chuỗi thì độ dài của `x` phải chia hết cả `n` và `m`. Đây là bản sao của bài **ước chung lớn nhất** trên số nguyên.
+- **Câu hỏi then chốt: khi nào có ước chung?** Nếu cả hai chuỗi đều là các bản sao của cùng một khối `x`, thì `str1 + str2` và `str2 + str1` đều là cùng số bản sao của `x`, nên **bằng nhau**. Chiều ngược lại cũng đúng: hai chuỗi "giao hoán được" khi ghép thì luôn là lũy thừa của cùng một khối. Vậy một phép so sánh duy nhất quyết định có đáp án hay không.
+- Khi đã có khối chung, khối dài nhất có độ dài đúng bằng `gcd(n, m)`, và vì nó là tiền tố của cả hai, chỉ cần cắt `str1[0 : gcd]`.
+
+### Kiến thức cần có trước
+
+- Thuật toán Euclid: `gcd(a, b) = gcd(b, a mod b)`.
+- Nối và so sánh chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Toàn bộ lời giải là hai câu hỏi:
+
+```mermaid
+flowchart TD
+    A["str1, str2"] --> B{"str1 + str2 = str2 + str1?"}
+    B -- "Không" --> E(["Trả về chuỗi rỗng"])
+    B -- "Có" --> C["g = gcd(len1, len2)"]
+    C --> D(["Trả về str1[0 : g]"])
+```
+
+Ví dụ `"ABABAB"` (6) và `"ABAB"` (4): hai cách ghép đều là `"ABABABABAB"`, `gcd(6, 4) = 2`, đáp án `"AB"`. Euclid trên độ dài:
+
+```mermaid
+flowchart LR
+    S["(6, 4)"] --> T["(4, 2)"] --> U["(2, 0)"] --> R(["gcd = 2"])
+```
+
+Với `"ABAB"` và `"ABA"`: `"ABABABA"` khác `"ABAABAB"`, nên không có ước chung, dù gcd của độ dài là 1.
+
+### Các bước giải
+
+1. Nếu `str1 + str2 != str2 + str1`, trả về `""`.
+2. Tính `g = gcd(len(str1), len(str2))` bằng thuật toán Euclid.
+3. Trả về `g` ký tự đầu của `str1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m) cho phép ghép và so sánh; gcd chỉ mất O(log) bước.
+- **Bộ nhớ:** O(n + m) cho hai chuỗi ghép.
+
+### Sau bài này bạn nên biết
+
+- Nhiều khái niệm số học (ước, gcd, lũy thừa) có bản tương tự trên chuỗi; hãy thử "dịch" bài toán sang số.
+- **Mẹo giao hoán:** `a + b == b + a` khi và chỉ khi `a` và `b` là lũy thừa của cùng một chuỗi.
+- Đừng bỏ qua bước kiểm tra; chỉ tính gcd độ dài sẽ cho đáp án sai khi hai chuỗi không cùng khối.
+
+### Bài nâng cao gợi ý
+
+- [459. Repeated Substring Pattern](#p0459): hỏi một chuỗi có phải là lặp của một khối ngắn hơn không, có mẹo ghép chuỗi tương tự.
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914): dùng gcd của các tần suất để chia bộ bài thành nhóm bằng nhau.
+- [1979. Find Greatest Common Divisor of Array](https://leetcode.com/problems/find-greatest-common-divisor-of-array/): luyện thuật toán Euclid trên số.
+
+### Bài liên quan (cùng tag)
+
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Euclidean Algorithm, Greatest Common Divisor, Math, String)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Euclidean Algorithm, Greatest Common Divisor, Math)
+- [365. Water and Jug Problem](05-toan-va-bit.md#p0365) (Euclidean Algorithm, Greatest Common Divisor, Math)
+- [780. Reaching Points](05-toan-va-bit.md#p0780) (Euclidean Algorithm, Greatest Common Divisor, Math)
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Euclidean Algorithm, Greatest Common Divisor, Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+
+---
+
+## <a id="p1078"></a>1078. Occurrences After Bigram
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/occurrences-after-bigram/) · [Lời giải 4 ngôn ngữ](../../easy/1078-occurrences-after-bigram/)
+
+### Bài toán hỏi gì
+
+Cho một câu gồm các từ cách nhau bởi dấu cách và hai từ `first`, `second`. Liệt kê theo thứ tự xuất hiện mọi từ đứng **ngay sau** một cặp liên tiếp "`first` `second`".
+
+### Cách nghĩ
+
+- **Đổi đơn vị xử lý:** đề nói về từ, không phải ký tự. Việc đầu tiên là tách câu thành mảng từ; sau đó bài toán trên chuỗi trở thành bài toán trên mảng.
+- **Câu hỏi đúng:** một từ nằm trong đáp án khi và chỉ khi hai từ đứng ngay trước nó là `first` rồi `second`. Vậy chỉ cần nhìn qua một **cửa sổ ba từ** trượt dọc mảng.
+- Có cần lo các lần khớp chồng lên nhau không? Ví dụ `"a a a a"` với cặp `("a", "a")`. Mỗi cửa sổ được xét độc lập nên các lần khớp chồng nhau tự động được đếm đúng, không cần xử lý đặc biệt.
+- Cách tìm chuỗi con `"first second "` trực tiếp trong văn bản dễ sai: có thể khớp giữa chừng một từ dài hơn (ví dụ `"ba good"` chứa `"a good"`). Làm việc trên mảng từ loại bỏ hẳn lỗi này.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi theo dấu cách (`split`).
+- Duyệt mảng với chỉ số và cửa sổ cố định độ dài, như trong [1. Two Sum](01-mang-va-bang-bam.md#p0001) ta duyệt một lượt và nhìn quanh phần tử hiện tại.
+
+### Ý tưởng và sơ đồ
+
+Với câu `"we will we will rock you"`, cặp `("we", "will")`:
+
+```mermaid
+flowchart LR
+    W0["i = 0<br/>we · will · we"] -- "khớp" --> R0["lấy 'we'"]
+    W1["i = 1<br/>will · we · will"] -- "không khớp" --> X1["bỏ qua"]
+    W2["i = 2<br/>we · will · rock"] -- "khớp" --> R2["lấy 'rock'"]
+    W3["i = 3<br/>will · rock · you"] -- "không khớp" --> X3["bỏ qua"]
+```
+
+Kết quả là `["we", "rock"]`. Lưu ý từ `we` ở vị trí 2 vừa là **đáp án** của cửa sổ đầu, vừa là **phần đầu** của cửa sổ thứ ba: đó chính là hiện tượng chồng lấn mà cửa sổ trượt xử lý tự nhiên.
+
+### Các bước giải
+
+1. Tách câu thành mảng `words`.
+2. Với mỗi `i` từ `0` đến `len(words) - 3`: nếu `words[i] == first` và `words[i + 1] == second` thì thêm `words[i + 2]` vào kết quả.
+3. Trả về danh sách kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) theo độ dài câu: tách một lần, duyệt một lần.
+- **Bộ nhớ:** O(n) cho mảng từ.
+
+### Sau bài này bạn nên biết
+
+- Chọn đúng **đơn vị** (từ thay vì ký tự) thường làm bài toán chuỗi đơn giản và ít lỗi hơn hẳn.
+- Cửa sổ kích thước cố định: điều kiện dừng là `i + k - 1 < n`; sai một đơn vị ở đây là lỗi phổ biến nhất.
+- Câu có ít hơn ba từ thì vòng lặp không chạy và đáp án rỗng, không cần xử lý riêng.
+
+### Bài nâng cao gợi ý
+
+- [58. Length of Last Word](#p0058): một bài tách từ đơn giản khác, chú ý dấu cách ở cuối.
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): tách và đảo thứ tự từ, có dấu cách thừa.
+- [884. Uncommon Words from Two Sentences](01-mang-va-bang-bam.md#p0884): tách từ rồi đếm tần suất bằng bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)

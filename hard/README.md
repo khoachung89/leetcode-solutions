@@ -1,6 +1,6 @@
 # Hard problems
 
-167 solved. Back to the [main index](../README.md).
+177 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -171,3 +171,13 @@
 | 995 | [Minimum Number of K Consecutive Bit Flips](0995-minimum-number-of-k-consecutive-bit-flips/solution.md) | Hard | Array, Bit Manipulation, Queue, Sliding Window, Prefix Sum, Brute-Force Search | Greedy left-to-right flips with a difference array of active flips |
 | 996 | [Number of Squareful Arrays](0996-number-of-squareful-arrays/solution.md) | Hard | Array, Hash Table, Math, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask | Backtracking over distinct permutations with square-sum pruning |
 | 1000 | [Minimum Cost to Merge Stones](1000-minimum-cost-to-merge-stones/solution.md) | Hard | Array, Dynamic Programming, Prefix Sum | Interval DP with splits stepping by k - 1 and prefix sums |
+| 1001 | [Grid Illumination](1001-grid-illumination/solution.md) | Hard | Array, Hash Table | Hash counters per row, column and both diagonals |
+| 1012 | [Numbers With Repeated Digits](1012-numbers-with-repeated-digits/solution.md) | Hard | Math, Dynamic Programming | Digit counting: count numbers with all distinct digits, subtract |
+| 1028 | [Recover a Tree From Preorder Traversal](1028-recover-a-tree-from-preorder-traversal/solution.md) | Hard | String, Tree, Depth-First Search, Binary Tree | Stack of the current path indexed by depth |
+| 1032 | [Stream of Characters](1032-stream-of-characters/solution.md) | Hard | Array, String, Design, Trie, Data Stream, Aho–Corasick Algorithm | Trie of reversed words, walked from the newest letter |
+| 1036 | [Escape a Large Maze](1036-escape-a-large-maze/solution.md) | Hard | Array, Hash Table, Depth-First Search, Breadth-First Search, Bidirectional Search | BFS capped by the largest area the blocks can enclose, from both ends |
+| 1044 | [Longest Duplicate Substring](1044-longest-duplicate-substring/solution.md) | Hard | String, Binary Search, Sliding Window, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree, Z Algorithm, Boyer–Moore String-Search Algorithm | Binary search on length with a Rabin-Karp rolling hash |
+| 1074 | [Number of Submatrices That Sum to Target](1074-number-of-submatrices-that-sum-to-target/solution.md) | Hard | Array, Hash Table, Matrix, Prefix Sum | Fix a row band, then count 1D subarray sums with prefix sums and a hash map |
+| 1092 | [Shortest Common Supersequence](1092-shortest-common-supersequence/solution.md) | Hard | String, Dynamic Programming, Longest Common Subsequence | LCS table and reconstruction |
+| 1095 | [Find in Mountain Array](1095-find-in-mountain-array/solution.md) | Hard | Array, Binary Search, Interactive, Ternary Search | Three binary searches |
+| 1096 | [Brace Expansion II](1096-brace-expansion-ii/solution.md) | Hard | Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting | Recursive descent parser: union of concatenation products of sets |

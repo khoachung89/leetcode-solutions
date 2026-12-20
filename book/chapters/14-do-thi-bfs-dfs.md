@@ -95,6 +95,12 @@ flowchart TD
 | 959 | [Regions Cut By Slashes](#p0959) | Trung bình | Union-find over four triangles per cell |
 | 990 | [Satisfiability of Equality Equations](#p0990) | Trung bình | Union-find: merge on ==, then check every != |
 | 994 | [Rotting Oranges](#p0994) | Trung bình | Multi-source BFS, one level per minute |
+| 1020 | [Number of Enclaves](#p1020) | Trung bình | Flood fill from the border, count the land left unvisited |
+| 1034 | [Coloring A Border](#p1034) | Trung bình | Flood fill, collect border cells, paint afterwards |
+| 1036 | [Escape a Large Maze](#p1036) | Khó | BFS capped by the largest area the blocks can enclose, from both ends |
+| 1042 | [Flower Planting With No Adjacent](#p1042) | Trung bình | Greedy graph coloring |
+| 1061 | [Lexicographically Smallest Equivalent String](#p1061) | Trung bình | Union-find on 26 letters, rooted at the smallest letter |
+| 1091 | [Shortest Path in Binary Matrix](#p1091) | Trung bình | BFS over the 8-connected grid |
 
 ---
 
@@ -183,9 +189,9 @@ flowchart TD
 - [127. Word Ladder](#p0127) (Bidirectional Search, Breadth-First Search, Hash Table, String)
 - [433. Minimum Genetic Mutation](#p0433) (Bidirectional Search, Breadth-First Search, Hash Table, String)
 - [752. Open the Lock](#p0752) (Bidirectional Search, Breadth-First Search, Hash Table, String)
+- [1096. Brace Expansion II](09-quay-lui.md#p1096) (Backtracking, Breadth-First Search, Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
-- [301. Remove Invalid Parentheses](09-quay-lui.md#p0301) (Backtracking, Breadth-First Search, String)
 
 ---
 
@@ -366,7 +372,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [200. Number of Islands](#p0200): flood fill cơ bản, đếm số vùng.
-- [1020. Number of Enclaves](https://leetcode.com/problems/number-of-enclaves/): gần như cùng bài, đếm số ô đất không thoát ra mép được.
+- [1020. Number of Enclaves](#p1020): gần như cùng bài, đếm số ô đất không thoát ra mép được.
 - [417. Pacific Atlantic Water Flow](#p0417): loang ngược từ hai biên khác nhau rồi lấy giao.
 
 ### Bài liên quan (cùng tag)
@@ -376,7 +382,7 @@ flowchart TD
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [1020. Number of Enclaves](#p1020) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -556,7 +562,7 @@ flowchart TD
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [1020. Number of Enclaves](#p1020) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -2090,7 +2096,7 @@ flowchart TD
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [1020. Number of Enclaves](#p1020) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -2442,7 +2448,7 @@ Ví dụ đích `0009` với tổ hợp cấm `8888`: `0009` là hàng xóm tr�
 - [433. Minimum Genetic Mutation](#p0433) (Bidirectional Search, Breadth-First Search, Hash Table, String)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Hash Table, String)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Hash Table, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [1036. Escape a Large Maze](#p1036) (Array, Bidirectional Search, Breadth-First Search, Hash Table)
 
 ---
 
@@ -2612,7 +2618,7 @@ Mỗi trạng thái chỉ được đưa vào hàng đợi **một lần** (lầ
 - [752. Open the Lock](#p0752): BFS trên trạng thái 4 chữ số, có các trạng thái bị cấm.
 - [127. Word Ladder](#p0127): BFS trên đồ thị ẩn của các từ, có thể tăng tốc bằng BFS hai chiều.
 - [854. K-Similar Strings](#p0854): BFS trên chuỗi với phép hoán đổi, cần cắt tỉa hàng xóm khéo léo.
-- [1091. Shortest Path in Binary Matrix](https://leetcode.com/problems/shortest-path-in-binary-matrix/): BFS đường ngắn nhất trên lưới, bản dễ hơn để luyện tay.
+- [1091. Shortest Path in Binary Matrix](#p1091): BFS đường ngắn nhất trên lưới, bản dễ hơn để luyện tay.
 
 ### Bài liên quan (cùng tag)
 
@@ -2705,7 +2711,7 @@ So sánh ba hướng: tìm kiếm nhị phân hỏi "t này đủ chưa?" nhiề
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [1020. Number of Enclaves](#p1020) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -2786,7 +2792,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [886. Possible Bipartition](#p0886): cùng bài nhưng phải tự dựng đồ thị từ danh sách cặp "ghét nhau".
-- [1042. Flower Planting With No Adjacent](https://leetcode.com/problems/flower-planting-with-no-adjacent/): tô màu với 4 màu, mỗi đỉnh có tối đa 3 hàng xóm nên tham lam là đủ.
+- [1042. Flower Planting With No Adjacent](#p1042): tô màu với 4 màu, mỗi đỉnh có tối đa 3 hàng xóm nên tham lam là đủ.
 - [207. Course Schedule](#p0207): kiểm tra một tính chất toàn cục khác của đồ thị (không có chu trình có hướng) bằng BFS/DFS.
 
 ### Bài liên quan (cùng tag)
@@ -3286,7 +3292,7 @@ flowchart LR
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [1020. Number of Enclaves](#p1020) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -4134,7 +4140,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [785. Is Graph Bipartite?](#p0785): cùng bài toán nhưng đồ thị cho sẵn dạng danh sách kề.
-- [1042. Flower Planting With No Adjacent](https://leetcode.com/problems/flower-planting-with-no-adjacent/): tô màu với bốn màu, bậc đỉnh nhỏ nên tham lam là đủ.
+- [1042. Flower Planting With No Adjacent](#p1042): tô màu với bốn màu, bậc đỉnh nhỏ nên tham lam là đủ.
 - [990. Satisfiability of Equality Equations](#p0990): ràng buộc "bằng / khác" giải bằng Union-Find.
 
 ### Bài liên quan (cùng tag)
@@ -4916,6 +4922,539 @@ flowchart TD
 - [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): BFS đa nguồn từ mọi ô đất, tìm ô nước xa nhất.
 - [286. Walls and Gates](https://leetcode.com/problems/walls-and-gates/): cùng mẫu, nguồn là các cửa.
 - [934. Shortest Bridge](#p0934): BFS đa nguồn từ cả một hòn đảo.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p1020"></a>1020. Number of Enclaves
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-enclaves/) · [Lời giải 4 ngôn ngữ](../../medium/1020-number-of-enclaves/)
+
+### Bài toán hỏi gì
+
+Cho lưới 0/1, ô 1 là đất. Đếm số ô đất mà từ đó **không thể** đi ra mép lưới, nếu chỉ được bước sang ô đất kề cạnh (trên, dưới, trái, phải).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với từng ô đất, chạy một lần tìm kiếm xem có chạm mép không. Mỗi lần có thể duyệt cả lưới, nên tổng là O((m·n)²).
+- **Đảo ngược câu hỏi:** thay vì hỏi "ô này có thoát được không?", hỏi "từ mép, ta **đi vào** được những ô nào?". Đường đi trên lưới là hai chiều: ô `X` thoát ra mép được khi và chỉ khi có một ô đất ở mép đi tới `X` được.
+- Vậy chỉ cần **một lần loang (flood fill)** xuất phát đồng thời từ mọi ô đất ở mép. Mọi ô được loang tới là ô thoát được; ô đất còn lại chính là đáp án.
+- Đây là mẫu **tìm kiếm đa nguồn** (multi-source): gom nhiều điểm xuất phát vào cùng một ngăn xếp/hàng đợi, mỗi ô chỉ thăm một lần.
+- Nhìn theo góc khác: mỗi vùng đất là một thành phần liên thông; vùng nào chạm mép thì bị loại, vùng nào không chạm mép thì cộng hết kích thước. Union-Find cũng làm được, nhưng loang từ mép gọn hơn.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới như đồ thị: bốn hướng, kiểm tra biên ([200. Number of Islands](#p0200)).
+- DFS bằng ngăn xếp tường minh (tránh tràn ngăn xếp đệ quy khi lưới lớn).
+- Ý tưởng "loang từ mép" của [130. Surrounded Regions](#p0130).
+
+### Ý tưởng và sơ đồ
+
+Lưới ví dụ (`#` là đất, `.` là nước):
+
+```
+. . . .
+# . # .
+. # # .
+. . . .
+```
+
+Ô `#` ở hàng 1 cột 0 nằm trên mép nên bị loang tới; ba ô `#` còn lại không nối với mép, nên đáp án là 3.
+
+```mermaid
+flowchart LR
+    B["Ô đất ở mép<br/>(1,0)"] --> M["Đánh dấu: thoát được"]
+    I1["(1,2)"] --- I2["(2,2)"]
+    I2 --- I3["(2,1)"]
+    I3 -. "không nối với mép" .-> K(["Đếm: 3 ô bị kẹt"])
+```
+
+Quy trình tổng quát:
+
+```mermaid
+flowchart TD
+    S["Đẩy mọi ô đất ở mép vào ngăn xếp, đánh dấu"] --> Q{"Ngăn xếp rỗng?"}
+    Q -- "Không" --> P["Lấy một ô ra"] --> N["Với 4 ô kề: là đất, chưa đánh dấu?<br/>Đánh dấu và đẩy vào"] --> Q
+    Q -- "Có" --> C(["Đếm ô đất chưa đánh dấu"])
+```
+
+### Các bước giải
+
+1. Duyệt hàng đầu, hàng cuối, cột đầu, cột cuối; ô nào là đất thì đánh dấu và đẩy vào ngăn xếp.
+2. Lặp: lấy một ô, xét bốn ô kề; ô kề trong lưới, là đất và chưa đánh dấu thì đánh dấu và đẩy vào.
+3. Khi ngăn xếp rỗng, đếm các ô đất chưa được đánh dấu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô được đánh dấu tối đa một lần.
+- **Bộ nhớ:** O(m·n) cho mảng đánh dấu và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi câu hỏi là "từ mỗi ô có tới được tập đích không?", hãy **đi ngược từ tập đích** một lần thay vì tìm kiếm riêng từ từng ô.
+- Tìm kiếm đa nguồn: đẩy mọi nguồn vào trước rồi chạy một vòng duy nhất.
+- Đánh dấu ô **ngay khi đẩy vào**, không phải khi lấy ra, để một ô không bị đẩy nhiều lần.
+- Trên lưới lớn, DFS đệ quy dễ tràn ngăn xếp (nhất là Python); ngăn xếp tường minh an toàn hơn.
+
+### Bài nâng cao gợi ý
+
+- [130. Surrounded Regions](#p0130): cùng mẫu loang từ mép, nhưng phải sửa lưới tại chỗ.
+- [1254. Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/): đếm số **đảo** bị kẹt thay vì số ô, vai trò đất và nước đổi chỗ.
+- [417. Pacific Atlantic Water Flow](#p0417): loang ngược từ hai mép khác nhau rồi lấy giao.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p1034"></a>1034. Coloring A Border
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/coloring-a-border/) · [Lời giải 4 ngôn ngữ](../../medium/1034-coloring-a-border/)
+
+### Bài toán hỏi gì
+
+Trên một lưới màu, xét **vùng liên thông** (theo 4 hướng) các ô cùng màu chứa một ô cho trước. Chỉ tô lại các ô nằm trên **viền** của vùng đó, tức các ô ở mép lưới hoặc kề một ô khác màu, rồi trả về lưới.
+
+### Cách nghĩ
+
+- Đây là biến thể của **loang (flood fill)** [733. Flood Fill](12-ma-tran-khoang-mo-phong.md#p0733): trước hết phải tìm toàn bộ vùng liên thông bằng DFS hoặc BFS.
+- **Câu hỏi then chốt:** làm sao biết một ô nằm trên viền? Nhìn bốn ô kề: nếu có ô kề **ra ngoài lưới** hoặc **khác màu gốc**, ô đó là viền. Ô nằm sâu bên trong có cả bốn hàng xóm cùng vùng.
+- **Cạm bẫy lớn nhất:** tô màu ngay trong lúc loang. Khi một ô đã đổi sang màu mới, các hàng xóm của nó sẽ thấy "một ô khác màu" và bị coi nhầm là viền, dù thực ra nằm bên trong. Ngoài ra, nếu màu mới trùng màu gốc, đánh dấu "đã thăm" bằng màu sẽ hỏng.
+- **Cách sửa:** tách hai pha. Pha 1 loang và **ghi lại** các ô viền (dùng mảng `seen` riêng, không đụng vào lưới). Pha 2 mới tô màu cho các ô đã ghi. Nguyên tắc chung: **đừng sửa dữ liệu mà bạn vẫn còn đang đọc**.
+- Dùng ngăn xếp tường minh thay cho đệ quy để tránh tràn ngăn xếp gọi hàm khi vùng lớn.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới bằng DFS/BFS với 4 hướng ([200. Number of Islands](#p0200)).
+- Kiểm tra biên của lưới.
+- Mảng đánh dấu đã thăm.
+
+### Ý tưởng và sơ đồ
+
+Lưới 3×3 toàn số 1, bắt đầu từ ô giữa, màu mới 2. Ô giữa có đủ bốn hàng xóm cùng vùng nên **không** phải viền; tám ô quanh đều chạm mép lưới:
+
+```mermaid
+flowchart LR
+    subgraph TRUOC["Trước"]
+        T1["1 1 1<br/>1 1 1<br/>1 1 1"]
+    end
+    subgraph SAU["Sau"]
+        S1["2 2 2<br/>2 1 2<br/>2 2 2"]
+    end
+    TRUOC -- "chỉ tô viền" --> SAU
+```
+
+Xử lý một ô lấy ra khỏi ngăn xếp:
+
+```mermaid
+flowchart TD
+    E{"Ngăn xếp rỗng?"} -- "Không" --> P["Lấy ô (r, c)"]
+    E -- "Có" --> DONE(["Tô màu mọi ô viền đã ghi"])
+    P --> N["Xét từng ô kề"]
+    N --> Q{"Ô kề ngoài lưới<br/>hoặc khác màu gốc?"}
+    Q -- "Có" --> B["Ghi (r, c) là viền"]
+    Q -- "Không, chưa thăm" --> PUSH["Đánh dấu thăm, push ô kề"]
+    B --> E
+    PUSH --> E
+```
+
+### Các bước giải
+
+1. Lưu màu gốc `original = grid[row][col]`.
+2. Tạo mảng `seen`, đẩy ô xuất phát vào ngăn xếp.
+3. Lặp khi ngăn xếp còn phần tử: lấy ô ra, xét 4 hàng xóm.
+   - Ngoài lưới hoặc khác `original`: ô hiện tại là viền.
+   - Cùng màu và chưa thăm: đánh dấu, đẩy vào.
+4. Nếu là viền, thêm ô vào danh sách `border`.
+5. Sau khi loang xong, tô `color` cho mọi ô trong `border`. Trả về lưới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô được thăm tối đa một lần, mỗi lần xét 4 hàng xóm.
+- **Bộ nhớ:** O(m·n) cho `seen`, ngăn xếp và danh sách viền.
+
+### Sau bài này bạn nên biết
+
+- **Đọc xong rồi mới ghi**: khi quyết định của ô này phụ thuộc trạng thái gốc của ô khác, đừng thay đổi trạng thái trong lúc duyệt (cùng ý với bài Game of Life [289. Game of Life](12-ma-tran-khoang-mo-phong.md#p0289)).
+- Định nghĩa "viền" qua hàng xóm: mép lưới cũng tính là "khác".
+- Dùng mảng `seen` riêng thay vì đánh dấu bằng màu, để an toàn khi màu mới trùng màu cũ.
+
+### Bài nâng cao gợi ý
+
+- [463. Island Perimeter](#p0463): đếm cạnh viền của một hòn đảo, cùng ý "hàng xóm khác loại".
+- [130. Surrounded Regions](#p0130): tìm vùng không chạm mép lưới, loang từ biên vào.
+- [695. Max Area of Island](#p0695): loang để đo diện tích từng vùng.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
+
+---
+
+## <a id="p1036"></a>1036. Escape a Large Maze
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/escape-a-large-maze/) · [Lời giải 4 ngôn ngữ](../../hard/1036-escape-a-large-maze/)
+
+### Bài toán hỏi gì
+
+Trên lưới khổng lồ một triệu × một triệu ô, có tối đa vài trăm ô bị chặn. Hỏi có thể đi (lên, xuống, trái, phải) từ ô nguồn tới ô đích mà không bước vào ô bị chặn và không ra khỏi lưới hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên cả lưới. Lưới có 10^12 ô, không thể duyệt hết, cả về thời gian lẫn bộ nhớ.
+- **Đổi câu hỏi:** đường đi chỉ thất bại khi nguồn hoặc đích bị **nhốt** trong một vùng kín. Vậy câu hỏi thực sự là: *vài trăm ô chặn có thể nhốt được một vùng lớn tới đâu?*
+- **Quan sát then chốt:** với `b` ô chặn, vùng kín lớn nhất là một **tam giác ở góc lưới**, được khép bởi một đường chéo `b` ô (tận dụng hai cạnh lưới làm tường). Vùng đó chứa khoảng `b·(b−1)/2` ô. Với `b = 200`, chỉ cỡ 20 nghìn ô.
+- Vậy BFS từ nguồn nhưng **dừng sớm**:
+  - gặp đích: chắc chắn đi được;
+  - đã thăm **nhiều hơn** `b·(b−1)/2` ô: nguồn không thể bị nhốt, đã "thoát";
+  - hàng đợi cạn trước đó: nguồn bị nhốt và đích không ở cùng vùng, trả `false`.
+- **Cạm bẫy:** nguồn thoát được chưa đủ, vì **đích** có thể là ô bị nhốt. Phải chạy cùng phép BFS giới hạn từ đích. Chỉ khi cả hai đều thoát (hoặc một phía tìm thấy phía kia) mới trả `true`.
+- Ý tưởng tổng quát: khi không gian vô cùng lớn nhưng **chướng ngại ít**, hãy chặn trên lượng công việc bằng sức chứa của chướng ngại, chứ không phải bằng kích thước không gian.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới với tập đã thăm.
+- Mã hoá ô `(r, c)` thành một số nguyên (`r · 10^6 + c`) để dùng làm khoá bảng băm.
+- Lập luận hình học đơn giản về diện tích vùng kín.
+
+### Ý tưởng và sơ đồ
+
+Ba ô chặn trên đường chéo nhốt được tam giác góc gồm 3 ô (đúng `3·2/2`):
+
+```mermaid
+flowchart TD
+    subgraph GOC["Góc lưới (0,0)"]
+        R0["hàng 0: S . X"]
+        R1["hàng 1: . X ."]
+        R2["hàng 2: X . ."]
+    end
+    GOC --> K(["S chỉ đi được 3 ô:<br/>(0,0), (0,1), (1,0)<br/>không vượt giới hạn 3, bị nhốt"])
+```
+
+Quyết định tổng thể:
+
+```mermaid
+flowchart TD
+    A["BFS giới hạn từ nguồn"] --> QA{"Kết quả?"}
+    QA -- "Gặp đích" --> T(["true"])
+    QA -- "Hàng đợi cạn" --> F(["false: nguồn bị nhốt"])
+    QA -- "Vượt b·(b−1)/2 ô" --> B["BFS giới hạn từ đích"]
+    B --> QB{"Kết quả?"}
+    QB -- "Gặp nguồn hoặc vượt giới hạn" --> T2(["true"])
+    QB -- "Hàng đợi cạn" --> F2(["false: đích bị nhốt"])
+```
+
+### Các bước giải
+
+1. Đưa các ô chặn vào tập băm với khoá `r · 10^6 + c`.
+2. Tính `limit = b·(b−1)/2` với `b` là số ô chặn.
+3. Hàm `escapes(start, goal)`: BFS từ `start`, bỏ qua ô ngoài lưới, ô chặn, ô đã thăm.
+   - Gặp `goal`: trả `true`.
+   - Kích thước tập đã thăm vượt `limit`: trả `true`.
+   - Hàng đợi cạn: trả `false`.
+4. Trả về `escapes(source, target) && escapes(target, source)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(b²) mỗi lần BFS, vì dừng sau khoảng `b²/2` ô.
+- **Bộ nhớ:** O(b²) cho tập đã thăm và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Không gian lớn không có nghĩa phải duyệt hết: tìm **chặn trên** cho phần "thú vị" của bài (ở đây là diện tích vùng kín).
+- Kiểm tra **cả hai đầu** khi câu hỏi là "có đường nối không": bất kỳ đầu nào cũng có thể bị cô lập.
+- Mã hoá toạ độ thành số: nhớ dùng kiểu 64 bit (C# `long`); 10^6 · 10^6 vượt `int` 32 bit. Trong JavaScript, 10^12 vẫn nằm trong vùng số nguyên chính xác của `Number`.
+- Với `b ≤ 1`, giới hạn bằng 0: một ô chặn không thể nhốt ai, BFS thoát ngay.
+
+### Bài nâng cao gợi ý
+
+- [127. Word Ladder](#p0127): BFS trên không gian trạng thái ngầm định, có thể tăng tốc bằng BFS hai chiều.
+- [752. Open the Lock](#p0752): BFS trên đồ thị ngầm với các trạng thái bị cấm.
+- [1091. Shortest Path in Binary Matrix](#p1091): BFS trên lưới có vật cản, tìm đường ngắn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [690. Employee Importance](#p0690) (Array, Breadth-First Search, Depth-First Search, Hash Table)
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table)
+- [752. Open the Lock](#p0752) (Array, Bidirectional Search, Breadth-First Search, Hash Table)
+- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Hash Table)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Hash Table)
+
+---
+
+## <a id="p1042"></a>1042. Flower Planting With No Adjacent
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Graph Coloring · [Đề bài trên LeetCode](https://leetcode.com/problems/flower-planting-with-no-adjacent/) · [Lời giải 4 ngôn ngữ](../../medium/1042-flower-planting-with-no-adjacent/)
+
+### Bài toán hỏi gì
+
+Có `n` khu vườn nối với nhau bằng các lối đi hai chiều, mỗi vườn chạm tối đa ba lối đi. Hãy chọn cho mỗi vườn một trong bốn loại hoa sao cho hai vườn có lối đi nối nhau luôn trồng hai loại khác nhau. Trả về một cách chọn bất kỳ.
+
+### Cách nghĩ
+
+- **Nhận ra dạng bài:** vườn là đỉnh, lối đi là cạnh, loại hoa là màu: đây là bài **tô màu đồ thị** với 4 màu.
+- **Nỗi sợ ban đầu:** tô màu đồ thị tổng quát là bài NP-khó; với 3 màu, tham lam có thể kẹt và phải quay lui. Liệu ở đây có phải thử mọi cách không?
+- **Quan sát mở khóa:** mỗi vườn có **tối đa 3 hàng xóm**. Ba hàng xóm chỉ "chiếm" được tối đa 3 trong 4 màu, nên **luôn còn ít nhất một màu trống**. Vậy dù ta tô theo thứ tự nào, khi tới một vườn, nó luôn chọn được màu hợp lệ: tham lam **không bao giờ kẹt**.
+- Hệ quả: không cần BFS/DFS, không cần quay lui. Chỉ cần đi qua các vườn từ 1 đến `n`, mỗi vườn lấy màu nhỏ nhất mà các hàng xóm *đã tô* chưa dùng. Hàng xóm chưa tô (màu 0) không cản gì.
+- Đây là một trường hợp của định lý quen thuộc: đồ thị có bậc lớn nhất `Δ` luôn tô được bằng `Δ + 1` màu bằng tham lam.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề; chuyển chỉ số từ 1-based sang 0-based.
+- Khái niệm tô màu đồ thị, đồ thị hai phía ([785. Is Graph Bipartite?](#p0785) là tô 2 màu).
+- Tư duy tham lam: khi nào một lựa chọn cục bộ không bao giờ gây bế tắc về sau.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 4 vườn nối thành vòng `1-2-3-4-1` cộng thêm hai đường chéo `1-3`, `2-4` (mỗi vườn có đúng 3 hàng xóm):
+
+```mermaid
+flowchart LR
+    V1["vườn 1<br/>hàng xóm đã tô: không có<br/>→ màu 1"] --> V2["vườn 2<br/>đã dùng {1}<br/>→ màu 2"]
+    V2 --> V3["vườn 3<br/>đã dùng {1, 2}<br/>→ màu 3"]
+    V3 --> V4["vườn 4<br/>đã dùng {1, 2, 3}<br/>→ màu 4"]
+```
+
+Ngay cả trường hợp xấu nhất (đồ thị đầy đủ 4 đỉnh), màu thứ tư vẫn còn. Quy tắc cho từng vườn:
+
+```mermaid
+flowchart TD
+    A["vườn g"] --> U["used = màu của các hàng xóm<br/>(tối đa 3 giá trị)"]
+    U --> T["t = 1"]
+    T --> Q{"t có trong used?"}
+    Q -- "Có" --> I["t = t + 1"] --> Q
+    Q -- "Không" --> S(["answer[g] = t<br/>(luôn có t ≤ 4)"])
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề từ các lối đi (trừ 1 cho mỗi số hiệu vườn).
+2. Tạo mảng `answer` toàn 0 (chưa trồng).
+3. Với mỗi vườn `g`: gom màu của các hàng xóm, chọn số nhỏ nhất trong `1..4` không có trong đó.
+4. Trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + p) với p là số lối đi: mỗi vườn xét tối đa 3 hàng xóm và 4 màu.
+- **Bộ nhớ:** O(n + p) cho danh sách kề.
+
+### Sau bài này bạn nên biết
+
+- Trước khi lo "bài này NP-khó", hãy đọc kỹ ràng buộc: giới hạn bậc ≤ 3 với 4 màu biến bài khó thành tham lam một lượt.
+- Đồ thị bậc tối đa `Δ` luôn tô được bằng `Δ + 1` màu theo bất kỳ thứ tự duyệt nào.
+- Có nhiều đáp án đúng; bộ kiểm thử dùng validator `gardenColors` kiểm tra độ dài, miền giá trị và hai đầu mỗi lối đi khác màu.
+- Cẩn thận chỉ số 1-based trong đề so với mảng 0-based.
+
+### Bài nâng cao gợi ý
+
+- [785. Is Graph Bipartite?](#p0785): tô 2 màu, ở đây tham lam phải đi theo BFS/DFS và có thể thất bại.
+- [886. Possible Bipartition](#p0886): cùng ý tô 2 màu, đầu vào là danh sách cặp "không ưa nhau".
+- [207. Course Schedule](#p0207): một bài đồ thị khác trên danh sách kề, phát hiện chu trình bằng sắp xếp tô pô.
+- [200. Number of Islands](#p0200): luyện duyệt đồ thị (DFS/BFS) trên lưới.
+
+### Bài liên quan (cùng tag)
+
+- [785. Is Graph Bipartite?](#p0785) (Breadth-First Search, Depth-First Search, Graph Coloring, Graph Theory)
+- [886. Possible Bipartition](#p0886) (Breadth-First Search, Depth-First Search, Graph Coloring, Graph Theory)
+- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p1061"></a>1061. Lexicographically Smallest Equivalent String
+
+**Độ khó:** Trung bình · **Tag:** String, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) · [Lời giải 4 ngôn ngữ](../../medium/1061-lexicographically-smallest-equivalent-string/)
+
+### Bài toán hỏi gì
+
+Hai chuỗi cùng độ dài ghép các chữ cái theo từng vị trí thành từng cặp "tương đương". Quan hệ tương đương có tính phản xạ, đối xứng và bắc cầu. Hãy thay mỗi chữ trong chuỗi thứ ba bằng một chữ tương đương với nó sao cho kết quả nhỏ nhất theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng đồ thị 26 đỉnh, với mỗi chữ của chuỗi thứ ba chạy BFS/DFS tìm chữ nhỏ nhất cùng thành phần. Đúng, nhưng lặp lại công việc cho từng ký tự.
+- **Quan sát 1:** "phản xạ, đối xứng, bắc cầu" nghĩa là các chữ cái được chia thành **các nhóm rời nhau** (thành phần liên thông). Mỗi cặp chỉ là một cạnh nối hai chữ.
+- **Quan sát 2:** các ký tự của chuỗi kết quả độc lập với nhau. Muốn chuỗi nhỏ nhất theo từ điển, mỗi ký tự cứ lấy **chữ nhỏ nhất trong nhóm của nó**. Không có xung đột nào giữa các vị trí.
+- Công cụ tự nhiên để gộp nhóm dần dần là **Union-Find (DSU)**. Mẹo nhỏ làm bài gọn hẳn: khi hợp hai nhóm, luôn cho **gốc nhỏ hơn làm cha**. Khi đó gốc của mỗi nhóm chính là chữ nhỏ nhất, và `find(c)` trả lời luôn câu hỏi.
+
+### Kiến thức cần có trước
+
+- Quan hệ tương đương và thành phần liên thông của đồ thị.
+- Union-Find: `find` với nén đường đi, `union` nối hai gốc.
+- [547. Number of Provinces](#p0547): bài nhập môn Union-Find.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s1 = "parker"`, `s2 = "morris"`: các cặp `p-m, a-o, r-r, k-r, e-i, r-s`. Các nhóm thu được và gốc (chữ nhỏ nhất) của chúng:
+
+```mermaid
+flowchart LR
+    subgraph G1["Nhóm gốc m"]
+        Lm["m"] --- Lp["p"]
+    end
+    subgraph G2["Nhóm gốc a"]
+        La["a"] --- Lo["o"]
+    end
+    subgraph G3["Nhóm gốc k"]
+        Lk["k"] --- Lr["r"] --- Ls["s"]
+    end
+    subgraph G4["Nhóm gốc e"]
+        Le["e"] --- Li["i"]
+    end
+```
+
+Chuỗi `"parser"` đổi từng chữ về gốc nhóm: `p→m, a→a, r→k, s→k, e→e, r→k`, được `"makkek"`.
+
+Quy tắc hợp nhóm giữ bất biến "gốc là chữ nhỏ nhất":
+
+```mermaid
+flowchart TD
+    A["Cặp (x, y)"] --> B["rx = find(x), ry = find(y)"]
+    B --> C{"rx = ry?"}
+    C -- "Có" --> D["Đã cùng nhóm, bỏ qua"]
+    C -- "Không" --> E["parent[max(rx, ry)] = min(rx, ry)"]
+    E --> F["Gốc mới vẫn là chữ nhỏ nhất"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `parent[c] = c` cho 26 chữ cái.
+2. Với mỗi vị trí `i`, tìm gốc của `s1[i]` và `s2[i]`; nếu khác nhau, gắn gốc lớn hơn vào gốc nhỏ hơn.
+3. Dựng kết quả: mỗi ký tự `c` của `baseStr` thay bằng `find(c)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) · α(26)), thực tế là O(n + m) với `n` là độ dài `s1` và `m` là độ dài `baseStr`.
+- **Bộ nhớ:** O(1) cho mảng 26 phần tử (không tính chuỗi kết quả).
+
+### Sau bài này bạn nên biết
+
+- Đề nói "phản xạ, đối xứng, bắc cầu" là tín hiệu rõ ràng của **Union-Find**.
+- Có thể **chọn gốc có ý nghĩa** (nhỏ nhất, lớn nhất, ...) thay vì hợp theo kích thước: với 26 phần tử, cây không bao giờ sâu, và gốc trả lời luôn câu hỏi của đề.
+- Khi các vị trí của chuỗi đầu ra độc lập, tối ưu từ điển = tối ưu từng vị trí.
+
+### Bài nâng cao gợi ý
+
+- [990. Satisfiability of Equality Equations](#p0990): Union-Find trên 26 chữ cái, kiểm tra mâu thuẫn giữa `==` và `!=`.
+- [721. Accounts Merge](#p0721): gộp tài khoản theo email chung, Union-Find trên chuỗi.
+- [839. Similar String Groups](#p0839): đếm nhóm chuỗi "giống nhau" theo quan hệ bắc cầu.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (String, Union-Find)
+- [721. Accounts Merge](#p0721) (String, Union-Find)
+- [839. Similar String Groups](#p0839) (String, Union-Find)
+- [990. Satisfiability of Equality Equations](#p0990) (String, Union-Find)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
+
+---
+
+## <a id="p1091"></a>1091. Shortest Path in Binary Matrix
+
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-in-binary-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/1091-shortest-path-in-binary-matrix/)
+
+### Bài toán hỏi gì
+
+Cho lưới vuông gồm ô 0 (đi được) và ô 1 (chặn). Tìm số ô trên đường đi ngắn nhất từ góc trên trái tới góc dưới phải, được đi sang 8 ô kề (cả đường chéo) và chỉ qua ô 0. Không có đường thì trả `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** DFS thử mọi đường rồi lấy đường ngắn nhất. Số đường đi tăng theo hàm mũ, và DFS gặp đích lần đầu chưa chắc đã là ngắn nhất.
+- **Nhận dạng:** mỗi bước đi đều có **cùng chi phí** (1 ô). Lưới là một đồ thị không trọng số: ô là đỉnh, hai ô kề nhau (8 hướng) là cạnh. Đường ngắn nhất trên đồ thị không trọng số chính là sân nhà của **BFS**.
+- **Vì sao BFS đúng?** BFS lấy các ô ra theo từng "lớp" khoảng cách: mọi ô cách 1 bước, rồi mọi ô cách 2 bước... Khi lần đầu lấy ra ô đích, khoảng cách của nó chắc chắn nhỏ nhất, vì mọi ô gần hơn đã được xử lý trước.
+- **Chi tiết quan trọng:** đánh dấu đã thăm **ngay khi đưa vào hàng đợi**, không phải khi lấy ra. Nếu đợi lúc lấy ra, một ô có thể bị đưa vào hàng đợi nhiều lần từ nhiều hàng xóm, làm hàng đợi phình to.
+- Ca biên: ô xuất phát hoặc ô đích bị chặn thì trả `-1` ngay; lưới 1×1 với ô 0 cho đáp án 1 (đường đi gồm một ô).
+
+### Kiến thức cần có trước
+
+- Hàng đợi (queue) và BFS trên đồ thị.
+- Duyệt lưới như đồ thị, liệt kê hàng xóm bằng hai vòng lặp `dr, dc ∈ {-1, 0, 1}`.
+- Bài BFS nhiều nguồn trên lưới như [994. Rotting Oranges](#p0994).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới 3×3:
+
+```
+0 0 0
+1 1 0
+1 1 0
+```
+
+Các lớp BFS (số trong ngoặc là số ô trên đường tới đó):
+
+```mermaid
+flowchart LR
+    A["(0,0)<br/>1"] --> B["(0,1)<br/>2"]
+    B --> C["(0,2) và (1,2)<br/>3"]
+    C --> D["(2,2)<br/>4 → đích"]
+```
+
+`(1,2)` được thêm từ `(0,1)` theo đường chéo nên cũng ở lớp 3; từ đó `(2,2)` ở lớp 4. Đáp án 4.
+
+Vòng lặp BFS:
+
+```mermaid
+flowchart TD
+    S{"Ô đầu hoặc ô đích bị chặn?"} -- "Có" --> NO(["-1"])
+    S -- "Không" --> Q["Đánh dấu (0,0), đưa (0,0,1) vào hàng đợi"]
+    Q --> P{"Hàng đợi rỗng?"}
+    P -- "Có" --> NO
+    P -- "Không" --> POP["Lấy (r, c, d)"]
+    POP --> T{"Là ô đích?"}
+    T -- "Có" --> YES(["Trả d"])
+    T -- "Không" --> NB["Mỗi hàng xóm 8 hướng trong lưới, còn là 0:<br/>đánh dấu, đưa (nr, nc, d + 1) vào"]
+    NB --> P
+```
+
+### Các bước giải
+
+1. Nếu `grid[0][0]` hoặc `grid[n-1][n-1]` bằng 1, trả `-1`.
+2. Đánh dấu ô đầu (gán 1) và đưa `(0, 0, 1)` vào hàng đợi.
+3. Lấy một phần tử; nếu là ô đích, trả khoảng cách của nó.
+4. Với mỗi trong 8 hàng xóm nằm trong lưới và còn bằng 0: đánh dấu và đưa vào hàng đợi với khoảng cách + 1.
+5. Hàng đợi rỗng mà chưa tới đích thì trả `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi ô vào hàng đợi nhiều nhất một lần, mỗi ô xét 8 hàng xóm.
+- **Bộ nhớ:** O(n²) cho hàng đợi (dấu đã thăm ghi thẳng vào lưới).
+
+### Sau bài này bạn nên biết
+
+- **Đồ thị không trọng số + đường ngắn nhất = BFS.** Có trọng số khác nhau thì chuyển sang Dijkstra.
+- Đánh dấu khi đưa vào hàng đợi, không phải khi lấy ra.
+- Ghi dấu thẳng vào lưới tiết kiệm bộ nhớ nhưng làm thay đổi đầu vào; nếu cần giữ nguyên, dùng mảng `visited` riêng.
+- Đọc kỹ cách đếm độ dài: ở đây đếm **số ô**, không phải số bước, nên ô đầu tính là 1.
+
+### Bài nâng cao gợi ý
+
+- [200. Number of Islands](#p0200): duyệt lưới bằng BFS/DFS, bài nền tảng.
+- [994. Rotting Oranges](#p0994): BFS nhiều nguồn, đếm số lớp.
+- [127. Word Ladder](#p0127): BFS trên đồ thị ẩn mà các cạnh phải tự sinh ra.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): BFS với trạng thái mở rộng (vị trí + số lần phá chặn còn lại).
 
 ### Bài liên quan (cùng tag)
 

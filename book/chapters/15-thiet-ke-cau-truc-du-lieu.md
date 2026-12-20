@@ -317,8 +317,8 @@ Quan sát: mỗi nút được đẩy vào đúng một lần và lấy ra đún
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Search Tree, Binary Tree, Design, Tree)
 - [703. Kth Largest Element in a Stream](#p0703) (Binary Search Tree, Binary Tree, Design, Tree)
 - [897. Increasing Order Search Tree](13-cay-nhi-phan.md#p0897) (Binary Search Tree, Binary Tree, Stack, Tree)
+- [1008. Construct Binary Search Tree from Preorder Traversal](13-cay-nhi-phan.md#p1008) (Binary Search Tree, Binary Tree, Stack, Tree)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Stack, Tree)
-- [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Tree)
 
 ---
 

@@ -102,6 +102,8 @@ flowchart TD
 | 969 | [Pancake Sorting](#p0969) | Trung bình | Two flips per size bring the largest unsorted value to its place |
 | 977 | [Squares of a Sorted Array](#p0977) | Dễ | Two pointers from both ends, filling the result from the back |
 | 986 | [Interval List Intersections](#p0986) | Trung bình | Two pointers, advancing the interval that ends first |
+| 1023 | [Camelcase Matching](#p1023) | Trung bình | Two pointers: subsequence check that rejects extra uppercase |
+| 1089 | [Duplicate Zeros](#p1089) | Dễ | Count the shift, then copy backwards in place |
 
 ---
 
@@ -1833,8 +1835,8 @@ flowchart TD
 - [466. Count The Repetitions](#p0466) (Dynamic Programming, String, Two Pointers)
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [838. Push Dominoes](04-xu-ly-chuoi.md#p0838) (Dynamic Programming, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 
 ---
 
@@ -2166,8 +2168,8 @@ flowchart TD
 - [392. Is Subsequence](#p0392) (Dynamic Programming, String, Two Pointers)
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [838. Push Dominoes](04-xu-ly-chuoi.md#p0838) (Dynamic Programming, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 
 ---
 
@@ -2410,12 +2412,12 @@ Ví dụ `["aabbcc", "aabbcc", "cb"]`: hai chuỗi `"aabbcc"` loại nhau; `"cb"
 
 ### Bài liên quan (cùng tag)
 
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Hash Table, Sorting, String, Two Pointers)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Sorting, Two Pointers)
 - [524. Longest Word in Dictionary through Deleting](#p0524) (Array, Sorting, String, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Hash Table, Sorting, Two Pointers)
-- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Sorting, String)
 
 ---
 
@@ -2490,11 +2492,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [522. Longest Uncommon Subsequence II](#p0522) (Array, Sorting, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Sorting, String, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
-- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -3122,7 +3124,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485): luyện thao tác theo dõi độ dài khối.
-- [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/): khối được phép "lấp" k số 0, chuyển sang cửa sổ trượt.
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): khối được phép "lấp" k số 0, chuyển sang cửa sổ trượt.
 - [38. Count and Say](04-xu-ly-chuoi.md#p0038): mô tả chuỗi bằng độ dài khối, đúng tư duy run-length.
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm chuỗi con bằng cách mở rộng quanh một tâm, một kiểu "điểm neo" khác.
 
@@ -3555,8 +3557,8 @@ flowchart TD
 - [524. Longest Word in Dictionary through Deleting](#p0524) (Array, String, Two Pointers)
 - [821. Shortest Distance to a Character](#p0821) (Array, String, Two Pointers)
 - [942. DI String Match](#p0942) (Array, String, Two Pointers)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [1023. Camelcase Matching](#p1023) (Array, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, String, Two Pointers)
 
 ---
 
@@ -3631,8 +3633,8 @@ flowchart LR
 - [524. Longest Word in Dictionary through Deleting](#p0524) (Array, String, Two Pointers)
 - [809. Expressive Words](#p0809) (Array, String, Two Pointers)
 - [942. DI String Match](#p0942) (Array, String, Two Pointers)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [1023. Camelcase Matching](#p1023) (Array, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, String, Two Pointers)
 
 ---
 
@@ -3931,7 +3933,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1047. Remove All Adjacent Duplicates In String](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/): cũng mô phỏng bằng ngăn xếp, ký tự mới "triệt tiêu" ký tự trước.
+- [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): cũng mô phỏng bằng ngăn xếp, ký tự mới "triệt tiêu" ký tự trước.
 - [71. Simplify Path](07-ngan-xep.md#p0071): rút gọn đường dẫn, `..` đóng vai trò như phím xóa lùi.
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856): một bài dấu ngoặc khác, cũng thay ngăn xếp bằng một biến đếm.
 
@@ -4024,11 +4026,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [42. Trapping Rain Water](#p0042) (Array, Dynamic Programming, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Dynamic Programming, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Two Pointers)
-- [18. 4Sum](#p0018) (Array, Two Pointers)
 
 ---
 
@@ -4729,7 +4731,7 @@ Ví dụ: `[0, 3, 2, 1]` leo tới chỉ số 1 (giá trị 3), xuống tới ch
 
 - [852. Peak Index in a Mountain Array](08-tim-kiem-nhi-phan.md#p0852): biết chắc là hình núi, tìm đỉnh bằng tìm kiếm nhị phân.
 - [845. Longest Mountain in Array](#p0845): tìm đoạn con hình núi dài nhất, mở rộng cùng ý leo lên rồi xuống.
-- [1095. Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array/): tìm đỉnh rồi tìm kiếm nhị phân trên hai sườn.
+- [1095. Find in Mountain Array](08-tim-kiem-nhi-phan.md#p1095): tìm đỉnh rồi tìm kiếm nhị phân trên hai sườn.
 - [896. Monotonic Array](#p0896): kiểm tra mảng đơn điệu, cùng kiểu một lượt duyệt.
 
 ### Bài liên quan (cùng tag)
@@ -5139,6 +5141,173 @@ Tiếp tục như vậy ta thu thêm `[24,24]` và `[25,25]`. Để ý đoạn `
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các đoạn chồng nhau trong một danh sách.
 - [57. Insert Interval](12-ma-tran-khoang-mo-phong.md#p0057): chèn một đoạn mới vào danh sách đoạn đã sắp xếp.
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435): bỏ ít đoạn nhất để không còn giao nhau, tham lam theo điểm kết thúc.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p1023"></a>1023. Camelcase Matching
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Trie, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/camelcase-matching/) · [Lời giải 4 ngôn ngữ](../../medium/1023-camelcase-matching/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách từ và một mẫu. Với mỗi từ, cho biết có thể tạo ra nó từ mẫu bằng cách **chỉ chèn thêm chữ thường** (ở bất kỳ vị trí nào, bao nhiêu chữ cũng được) hay không.
+
+### Cách nghĩ
+
+- **Diễn đạt lại:** "chèn ký tự vào mẫu để được từ" nghĩa là mẫu là một **dãy con** của từ ([392. Is Subsequence](#p0392)). Các ký tự của từ không dùng để khớp mẫu chính là ký tự được chèn, nên chúng **bắt buộc là chữ thường**.
+- Vậy điều kiện gồm hai phần: (1) mẫu là dãy con của từ; (2) mọi chữ hoa của từ đều được dùng để khớp mẫu.
+- **Câu hỏi then chốt:** khớp tham lam (gặp ký tự trùng là khớp ngay) có an toàn không? Với chữ hoa thì bắt buộc phải khớp, nếu không sẽ thành chữ hoa bị chèn. Với chữ thường, khớp sớm không bao giờ tệ hơn khớp muộn: con trỏ mẫu đi xa hơn, phần còn lại của từ vẫn y nguyên.
+- Do đó mỗi từ chỉ cần **hai con trỏ**, duyệt một lượt. Không cần Trie, dù có thể dùng Trie khi có rất nhiều từ chung tiền tố.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng hai con trỏ ([392. Is Subsequence](#p0392)).
+- Phân biệt chữ hoa, chữ thường trong từng ngôn ngữ (`isupper`, `char.IsUpper`, so sánh với khoảng `'A'..'Z'`).
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho từng ký tự `ch` của từ, `j` là vị trí tiếp theo cần khớp trong mẫu:
+
+```mermaid
+flowchart TD
+    S["Đọc ký tự ch của từ"] --> Q1{"j chưa hết mẫu và<br/>ch == pattern[j]?"}
+    Q1 -- "Có" --> A["Khớp: j += 1"]
+    Q1 -- "Không" --> Q2{"ch là chữ hoa?"}
+    Q2 -- "Có" --> F(["Sai: chữ hoa bị chèn"])
+    Q2 -- "Không" --> B["Bỏ qua: chữ thường được chèn"]
+    A --> N["Ký tự tiếp theo"]
+    B --> N
+    N -. "hết từ" .-> E{"j == độ dài mẫu?"}
+```
+
+Lần theo từ `FootBall` với mẫu `FB`, và từ `ForceFeedBack` với cùng mẫu:
+
+```mermaid
+flowchart LR
+    subgraph T1["FootBall: khớp"]
+        a1["F: khớp, j=1"] --> a2["o, o, t: chữ thường, bỏ qua"] --> a3["B: khớp, j=2"] --> a4["a, l, l: bỏ qua"] --> a5(["j = 2: Đúng"])
+    end
+    subgraph T2["ForceFeedBack: không khớp"]
+        b1["F: khớp, j=1"] --> b2["o, r, c, e: bỏ qua"] --> b3["F: không bằng B,<br/>lại là chữ hoa"] --> b4(["Sai"])
+    end
+```
+
+### Các bước giải
+
+1. Với mỗi từ, đặt `j = 0`.
+2. Duyệt từng ký tự `ch`: nếu `j` còn trong mẫu và `ch == pattern[j]` thì tăng `j`; ngược lại nếu `ch` là chữ hoa thì từ này không khớp.
+3. Hết từ: khớp khi và chỉ khi `j` bằng độ dài mẫu.
+4. Ghi kết quả cho từng từ theo thứ tự.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ); con trỏ mẫu chỉ tiến, không lùi.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "so khớp" thật ra là **dãy con có thêm ràng buộc** trên các ký tự bị bỏ qua.
+- Khớp tham lam cho dãy con là đúng; hãy tự chứng minh bằng lập luận "khớp sớm không làm mất lựa chọn nào".
+- Đừng quên điều kiện cuối `j == len(pattern)`: từ có thể hết trước khi khớp xong mẫu.
+- Kiểm tra `j < len(pattern)` trước khi đọc `pattern[j]` để tránh vượt chỉ số.
+
+### Bài nâng cao gợi ý
+
+- [524. Longest Word in Dictionary through Deleting](#p0524): kiểm tra dãy con cho nhiều từ và chọn từ tốt nhất.
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): rất nhiều từ, cần gom các từ đang chờ cùng một ký tự để khỏi duyệt lại chuỗi.
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): nền tảng cho cách giải bằng Trie khi các từ chung tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, String Matching, Two Pointers)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)
+
+---
+
+## <a id="p1089"></a>1089. Duplicate Zeros
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/duplicate-zeros/) · [Lời giải 4 ngôn ngữ](../../easy/1089-duplicate-zeros/)
+
+### Bài toán hỏi gì
+
+Cho một mảng độ dài cố định. Sửa **tại chỗ** sao cho mỗi số 0 được viết hai lần, các phần tử phía sau bị đẩy sang phải; phần tràn khỏi cuối mảng bị bỏ đi. Hàm không trả về gì.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** mỗi khi gặp số 0, dịch cả phần đuôi sang phải một ô rồi chèn 0. Mỗi lần dịch O(n), tổng O(n²).
+- **Ngây thơ 2:** tạo mảng phụ, ghi kết quả vào đó rồi chép lại. O(n) thời gian nhưng tốn O(n) bộ nhớ.
+- **Câu hỏi mở khóa:** phần tử `arr[i]` cuối cùng nằm ở đâu? Nó bị đẩy sang phải đúng bằng **số số 0 đứng trước nó** (tính cả nó nếu nó là 0, cho bản sao thứ hai). Vậy đích của mọi phần tử tính được từ một con số đếm.
+- **Vì sao phải đi ngược?** Đích `i + shift` luôn ≥ `i`. Nếu ghi từ trái sang phải, ta sẽ đè lên những ô chưa đọc. Ghi từ **phải sang trái** thì mỗi ô bị ghi đều nằm bên phải ô đang đọc, tức là đã đọc xong rồi. Đây là cùng mẹo với việc trộn hai mảng đã sắp xếp từ cuối trong [88. Merge Sorted Array](#p0088).
+- Đích nào vượt quá cuối mảng thì đơn giản là bỏ qua: đó chính là phần "tràn".
+
+### Kiến thức cần có trước
+
+- Hai con trỏ trên cùng một mảng (một con trỏ đọc, một con trỏ ghi).
+- Mẹo ghi ngược từ cuối để sửa tại chỗ, như [88. Merge Sorted Array](#p0088).
+
+### Ý tưởng và sơ đồ
+
+Với `[1, 0, 2, 3, 0, 4, 5, 0]`, đếm được `zeros = 3`. Đi từ cuối về, `zeros` là số 0 trong `arr[0..i]`:
+
+```mermaid
+flowchart TD
+    A["i = 7, x = 0, zeros = 3<br/>ô 10, 9: tràn, bỏ"] --> B["i = 6, x = 5, zeros = 2<br/>ô 8: tràn"]
+    B --> C["i = 5, x = 4, zeros = 2<br/>arr[7] = 4"]
+    C --> D["i = 4, x = 0, zeros = 2<br/>arr[6] = 0, arr[5] = 0"]
+    D --> E["i = 3, x = 3: arr[4] = 3<br/>i = 2, x = 2: arr[3] = 2"]
+    E --> F["i = 1, x = 0, zeros = 1<br/>arr[2] = 0, arr[1] = 0"]
+    F --> G(["i = 0: arr[0] = 1<br/>→ [1, 0, 0, 2, 3, 0, 0, 4]"])
+```
+
+Quy tắc cho từng phần tử:
+
+```mermaid
+flowchart LR
+    X["Đọc arr[i]"] --> W1{"i + zeros < n?"}
+    W1 -- "Có" --> G1["arr[i + zeros] = arr[i]"]
+    W1 -- "Không" --> Z
+    G1 --> Z{"arr[i] == 0?"}
+    Z -- "Có" --> D["zeros -= 1<br/>nếu i + zeros < n: ghi 0 vào đó"]
+    Z -- "Không" --> N(["sang i - 1"])
+    D --> N
+```
+
+### Các bước giải
+
+1. Đếm `zeros` = số số 0 trong cả mảng.
+2. Duyệt `i` từ `n - 1` về `0`:
+   - Nếu `i + zeros < n`, ghi `arr[i]` vào `arr[i + zeros]`.
+   - Nếu `arr[i] == 0`: giảm `zeros`, và nếu `i + zeros < n` thì ghi thêm 0 vào `arr[i + zeros]` (bản sao thứ nhất).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(1) thêm.
+
+### Sau bài này bạn nên biết
+
+- Khi các phần tử chỉ **dịch sang phải**, hãy ghi từ phải sang trái; khi chỉ **dịch sang trái** (như xóa phần tử), ghi từ trái sang phải.
+- Tính trước "độ dịch" của mỗi phần tử giúp biến một thao tác chèn O(n) lặp lại thành một lượt O(n).
+- Cẩn thận ca số 0 nằm ngay biên: bản sao thứ hai có thể tràn trong khi bản sao thứ nhất vẫn vừa (ví dụ `[1, 0, 9]` → `[1, 0, 0]`).
+
+### Bài nâng cao gợi ý
+
+- [88. Merge Sorted Array](#p0088): trộn hai mảng tại chỗ bằng cách ghi từ cuối, cùng tư duy.
+- [27. Remove Element](#p0027): xóa phần tử tại chỗ, chiều ngược lại (dịch sang trái).
+- [283. Move Zeroes](#p0283): dồn các số 0 về cuối tại chỗ bằng hai con trỏ.
 
 ### Bài liên quan (cùng tag)
 

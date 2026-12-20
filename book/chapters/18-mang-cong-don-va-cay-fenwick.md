@@ -53,6 +53,8 @@ flowchart TD
 | 850 | [Rectangle Area II](#p0850) | Khó | Sweep line over x with coordinate-compressed y coverage counts |
 | 915 | [Partition Array into Disjoint Intervals](#p0915) | Trung bình | One pass tracking left-part max and running max |
 | 974 | [Subarray Sums Divisible by K](#p0974) | Trung bình | Prefix sums counted by remainder mod k |
+| 1074 | [Number of Submatrices That Sum to Target](#p1074) | Khó | Fix a row band, then count 1D subarray sums with prefix sums and a hash map |
+| 1094 | [Car Pooling](#p1094) | Trung bình | Difference array over positions, then a running prefix sum |
 
 ---
 
@@ -203,9 +205,9 @@ Với ma trận mẫu, truy vấn `(2, 1, 4, 3)` cho 8: bảng cho phép lấy k
 - [303. Range Sum Query - Immutable](#p0303) (Array, Design, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Design, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Matrix, Prefix Sum)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
 
 ---
 
@@ -622,8 +624,8 @@ flowchart TD
 - [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
 - [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 
 ---
 
@@ -703,8 +705,8 @@ flowchart TD
 - [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
 - [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 
 ---
 
@@ -938,7 +940,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): quét đường với các sự kiện, cần thêm heap để biết chiều cao lớn nhất.
-- [1094. Car Pooling](https://leetcode.com/problems/car-pooling/): mảng hiệu trên toạ độ nhỏ, kiểm tra sức chứa.
+- [1094. Car Pooling](#p1094): mảng hiệu trên toạ độ nhỏ, kiểm tra sức chứa.
 - [699. Falling Squares](#p0699): max trên đoạn với cập nhật, cây phân đoạn có nén toạ độ.
 - [715. Range Module](12-ma-tran-khoang-mo-phong.md#p0715): duy trì tập khoảng rời nhau với thêm, xóa và truy vấn.
 
@@ -1019,7 +1021,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1094. Car Pooling](https://leetcode.com/problems/car-pooling/): mảng hiệu trên trục thời gian để kiểm tra sức chứa.
+- [1094. Car Pooling](#p1094): mảng hiệu trên trục thời gian để kiểm tra sức chứa.
 - [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): cộng giá trị trên nhiều đoạn, bài mảng hiệu kinh điển.
 - [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu kết hợp phép dịch vòng chữ cái.
 - [1674. Minimum Moves to Make Array Complementary](https://leetcode.com/problems/minimum-moves-to-make-array-complementary/): mảng hiệu trên miền đáp án, cùng tư duy "mỗi phần tử đóng góp cho một đoạn".
@@ -1361,5 +1363,166 @@ Lớp dư 4 có 4 tiền tố, cho C(4, 2) = 6 cặp; lớp dư 0 có 2 tiền t
 - [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
 - [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
+
+---
+
+## <a id="p1074"></a>1074. Number of Submatrices That Sum to Target
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/) · [Lời giải 4 ngôn ngữ](../../hard/1074-number-of-submatrices-that-sum-to-target/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận số nguyên (có thể âm) và một giá trị đích. Đếm số ma trận con hình chữ nhật, khác rỗng, có tổng các phần tử bằng đúng giá trị đích. Hai hình chữ nhật ở vị trí khác nhau được tính riêng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** một hình chữ nhật xác định bởi 4 biên (trên, dưới, trái, phải). Duyệt mọi bộ 4 biên và tính tổng nhanh bằng tổng tiền tố 2D vẫn mất O(R² · C²), khoảng 2,5 · 10⁷ phép cho ma trận 100 × 100, còn nếu cộng từng ô thì tệ hơn nhiều.
+- **Câu hỏi then chốt: có thể giảm một chiều không?** Hãy **cố định hai biên trên và dưới**. Trong dải hàng đó, mỗi cột góp đúng một con số: tổng các ô của cột nằm trong dải. Một hình chữ nhật trong dải chỉ là **một đoạn cột liên tiếp**.
+- Vậy với mỗi dải hàng, bài toán 2D trở thành bài 1D quen thuộc: **đếm số mảng con có tổng bằng target** ([560. Subarray Sum Equals K](#p0560)). Bài đó giải O(C) bằng tổng tiền tố + bảng băm: đoạn kết thúc tại cột `c` có tổng bằng target khi và chỉ khi có một tiền tố trước đó bằng `prefix(c) - target`.
+- **Tại sao không dùng cửa sổ trượt?** Vì có số âm, tổng không đơn điệu khi mở rộng đoạn. Tổng tiền tố + bảng băm không cần tính đơn điệu.
+- **Cập nhật dải nhanh:** khi kéo biên dưới xuống một hàng, tổng cột của dải mới = tổng cột cũ + hàng mới, chỉ O(C). Tổng cộng O(R² · C).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và mẫu "đếm cặp tiền tố có hiệu bằng k" ([560. Subarray Sum Equals K](#p0560)).
+- Bảng băm đếm tần suất.
+- Tổng tiền tố 2D ([304. Range Sum Query 2D - Immutable](#p0304)) để hiểu lời giải ngây thơ.
+
+### Ý tưởng và sơ đồ
+
+Quy bài toán 2D về nhiều bài toán 1D:
+
+```mermaid
+flowchart TD
+    A["Ma trận R × C"] --> B["Chọn hàng trên top"]
+    B --> C["Kéo hàng dưới bottom từ top xuống"]
+    C --> D["Cộng hàng bottom vào mảng colSum"]
+    D --> E["Bài 1D: đếm đoạn của colSum<br/>có tổng = target"]
+    E --> F["Tiền tố + bảng băm, O(C)"]
+    F --> C
+```
+
+Ví dụ `[[1, -1], [-1, 1]]`, `target = 0`. Ba dải hàng:
+
+```mermaid
+flowchart LR
+    D1["Dải hàng 0<br/>colSum = [1, -1]<br/>tiền tố 0, 1, 0<br/>1 đoạn"] --> D2["Dải hàng 0..1<br/>colSum = [0, 0]<br/>tiền tố 0, 0, 0<br/>3 đoạn"]
+    D2 --> D3["Dải hàng 1<br/>colSum = [-1, 1]<br/>tiền tố 0, -1, 0<br/>1 đoạn"]
+    D3 --> R(["Tổng 5"])
+```
+
+Trong dải `0..1`, mỗi cặp tiền tố bằng nhau ứng với một đoạn tổng 0: ba tiền tố `0` cho C(3, 2) = 3 đoạn (cột 0, cột 1, cả hai cột).
+
+### Các bước giải
+
+1. Với mỗi hàng `top`, tạo mảng `colSum` toàn 0.
+2. Với mỗi `bottom` từ `top` đến hàng cuối: cộng hàng `bottom` vào `colSum`.
+3. Duyệt `colSum` với tổng tiền tố chạy và bảng băm `{0: 1}`: với mỗi tiền tố, cộng `seen[prefix - target]` vào đáp án, rồi tăng `seen[prefix]`.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(R² · C). Nếu số hàng lớn hơn số cột, cố định hai cột thay vì hai hàng để được O(min(R, C)² · max(R, C)).
+- **Bộ nhớ:** O(C) cho `colSum` và bảng băm.
+
+### Sau bài này bạn nên biết
+
+- **Giảm chiều:** bài 2D về hình chữ nhật thường giải được bằng cách cố định hai biên của một chiều rồi chạy thuật toán 1D trên chiều còn lại.
+- Tổng tiền tố + bảng băm đếm được các đoạn có tổng bằng `k`, kể cả khi có số âm, điều mà cửa sổ trượt không làm được.
+- Nhớ khởi tạo `seen = {0: 1}` để đếm các đoạn bắt đầu từ cột đầu tiên.
+
+### Bài nâng cao gợi ý
+
+- [560. Subarray Sum Equals K](#p0560): phiên bản 1D, chính là lõi của bài này.
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363): cùng kỹ thuật cố định hai biên, nhưng bài 1D cần tập có thứ tự để tìm tiền tố gần nhất.
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085): cũng cố định từng hàng làm đáy để quy về bài 1D (hình chữ nhật lớn nhất trong biểu đồ cột).
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p1094"></a>1094. Car Pooling
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Heap (Priority Queue), Simulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/car-pooling/) · [Lời giải 4 ngôn ngữ](../../medium/1094-car-pooling/)
+
+### Bài toán hỏi gì
+
+Một chiếc xe chỉ chạy về một hướng và có số ghế cố định. Mỗi chuyến cho biết số khách lên xe ở vị trí `from` và xuống ở vị trí `to` (xa hơn). Hỏi có chở được tất cả các chuyến mà không lúc nào vượt quá số ghế không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi chuyến, cộng số khách vào **mọi** vị trí từ `from` tới `to - 1`, rồi kiểm tra mảng tải. Mỗi chuyến tốn O(độ dài đoạn), tổng O(n · P) với P là số vị trí.
+- **Quan sát:** tải chỉ **thay đổi** tại hai điểm của mỗi chuyến: tăng ở `from`, giảm ở `to`. Giữa hai điểm thay đổi, tải không đổi. Vậy chỉ cần ghi lại các điểm thay đổi, rồi một lượt cộng dồn sẽ khôi phục tải tại mọi vị trí. Đó là **mảng hiệu (difference array)**, phép ngược của tổng tiền tố.
+- **Chi tiết đầu mút:** khách xuống ở `to` thì tại `to` ghế đã trống, khách mới lên ở `to` không bị tính chồng. Vì thế ta trừ ở chính `to`, không phải `to + 1`; đoạn chiếm ghế là nửa mở `[from, to)`.
+- **Khi tọa độ lớn:** nếu vị trí có thể tới 10⁹, mảng hiệu không dùng được trực tiếp. Khi đó biến mỗi chuyến thành hai sự kiện `(from, +people)` và `(to, -people)`, sắp xếp theo vị trí (sự kiện xuống trước sự kiện lên ở cùng vị trí) rồi quét. Cùng một ý tưởng, chỉ khác cách lưu.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và phép ngược của nó (mảng hiệu).
+- Đoạn nửa mở `[from, to)`.
+- Kỹ thuật quét sự kiện theo thứ tự (sweep line), gần với [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `trips = [[2, 1, 5], [3, 3, 7]]`, `capacity = 4`:
+
+```mermaid
+flowchart LR
+    T1["Chuyến 1: +2 tại 1, -2 tại 5"] --> D["change[1] = +2<br/>change[3] = +3<br/>change[5] = -2<br/>change[7] = -3"]
+    T2["Chuyến 2: +3 tại 3, -3 tại 7"] --> D
+    D --> P["Cộng dồn: tải 2 tại 1..2,<br/>5 tại 3..4, 3 tại 5..6, 0 từ 7"]
+    P --> R(["5 > 4 tại vị trí 3 → false"])
+```
+
+Nếu `capacity = 5` thì tải lớn nhất bằng 5, vẫn được: đáp án `true`.
+
+So sánh hai cách cập nhật một chuyến:
+
+```mermaid
+flowchart TD
+    A["Một chuyến [p, from, to)"] --> N["Cách ngây thơ:<br/>cộng p vào từng ô from..to-1<br/>O(độ dài)"]
+    A --> F["Mảng hiệu:<br/>change[from] += p, change[to] -= p<br/>O(1)"]
+    F --> S["Một lượt cộng dồn cuối cùng<br/>O(P) cho mọi chuyến"]
+```
+
+### Các bước giải
+
+1. Tạo `change` gồm 1002 số 0 (vị trí tối đa 1000).
+2. Với mỗi chuyến `[people, from, to]`: `change[from] += people`, `change[to] -= people`.
+3. Duyệt `change` với biến `load` cộng dồn; nếu `load > capacity` ở bất kỳ đâu thì trả `false`.
+4. Trả `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + P), P = 1001 vị trí.
+- **Bộ nhớ:** O(P).
+
+### Sau bài này bạn nên biết
+
+- **Nhiều cập nhật cộng trên đoạn, một lần đọc cuối** là dấu hiệu của mảng hiệu.
+- Xác định rõ đoạn đóng hay nửa mở; ở đây khách xuống tại `to` nên trừ tại `to`.
+- Tọa độ lớn thì chuyển sang sắp xếp sự kiện, và nhớ thứ tự xử lý các sự kiện cùng vị trí.
+
+### Bài nâng cao gợi ý
+
+- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): đúng kỹ thuật mảng hiệu, trả về cả mảng tải.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp khoảng, nền tảng của tư duy quét theo đầu mút.
+- [732. My Calendar III](#p0732): đếm độ chồng lấn lớn nhất khi các khoảng đến dần.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Heap (Priority Queue), Sorting)

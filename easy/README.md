@@ -1,6 +1,6 @@
 # Easy problems
 
-195 solved. Back to the [main index](../README.md).
+211 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -199,3 +199,19 @@
 | 993 | [Cousins in Binary Tree](0993-cousins-in-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS tracking each node's parent |
 | 997 | [Find the Town Judge](0997-find-the-town-judge/solution.md) | Easy | Array, Hash Table, Graph Theory | In-degree minus out-degree counting |
 | 999 | [Available Captures for Rook](0999-available-captures-for-rook/solution.md) | Easy | Array, Matrix, Simulation | Scan the four directions from the rook |
+| 1002 | [Find Common Characters](1002-find-common-characters/solution.md) | Easy | Array, Hash Table, String | Minimum of per-word letter counts |
+| 1005 | [Maximize Sum Of Array After K Negations](1005-maximize-sum-of-array-after-k-negations/solution.md) | Easy | Array, Greedy, Sorting | Greedy: sort, flip negatives, spend leftover flips on the smallest value |
+| 1009 | [Complement of Base 10 Integer](1009-complement-of-base-10-integer/solution.md) | Easy | Bit Manipulation | XOR with an all-ones mask of the same width |
+| 1013 | [Partition Array Into Three Parts With Equal Sum](1013-partition-array-into-three-parts-with-equal-sum/solution.md) | Easy | Array, Greedy | Prefix sums with a greedy scan for the two cut points |
+| 1018 | [Binary Prefix Divisible By 5](1018-binary-prefix-divisible-by-5/solution.md) | Easy | Array, Bit Manipulation | Running remainder mod 5 |
+| 1021 | [Remove Outermost Parentheses](1021-remove-outermost-parentheses/solution.md) | Easy | String, Stack, Bracket Sequences | Depth counter instead of a stack |
+| 1022 | [Sum of Root To Leaf Binary Numbers](1022-sum-of-root-to-leaf-binary-numbers/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | DFS carrying the path's value (shift left, add bit) |
+| 1025 | [Divisor Game](1025-divisor-game/solution.md) | Easy | Math, Dynamic Programming, Brainteaser, Game Theory, Impartial Game | Parity argument (checked against a win/lose DP) |
+| 1030 | [Matrix Cells in Distance Order](1030-matrix-cells-in-distance-order/solution.md) | Easy | Array, Math, Geometry, Sorting, Matrix | Bucket sort by distance |
+| 1037 | [Valid Boomerang](1037-valid-boomerang/solution.md) | Easy | Array, Math, Geometry | Cross product is non-zero |
+| 1046 | [Last Stone Weight](1046-last-stone-weight/solution.md) | Easy | Array, Heap (Priority Queue) | Max-heap simulation |
+| 1047 | [Remove All Adjacent Duplicates In String](1047-remove-all-adjacent-duplicates-in-string/solution.md) | Easy | String, Stack | Stack of kept characters |
+| 1051 | [Height Checker](1051-height-checker/solution.md) | Easy | Array, Sorting, Counting Sort, Bubble Sort | Counting sort, then compare position by position |
+| 1071 | [Greatest Common Divisor of Strings](1071-greatest-common-divisor-of-strings/solution.md) | Easy | Math, String, Euclidean Algorithm, Greatest Common Divisor | Concatenation test, then Euclid's gcd on the lengths |
+| 1078 | [Occurrences After Bigram](1078-occurrences-after-bigram/solution.md) | Easy | String | Split into words and slide a window of three |
+| 1089 | [Duplicate Zeros](1089-duplicate-zeros/solution.md) | Easy | Array, Two Pointers | Count the shift, then copy backwards in place |

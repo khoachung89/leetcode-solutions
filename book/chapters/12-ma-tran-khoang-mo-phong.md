@@ -75,6 +75,8 @@ flowchart TD
 | 950 | [Reveal Cards In Increasing Order](#p0950) | Trung bình | Queue simulation of positions |
 | 985 | [Sum of Even Numbers After Queries](#p0985) | Trung bình | Maintain the running even sum, adjusting only the changed element |
 | 999 | [Available Captures for Rook](#p0999) | Dễ | Scan the four directions from the rook |
+| 1030 | [Matrix Cells in Distance Order](#p1030) | Dễ | Bucket sort by distance |
+| 1041 | [Robot Bounded In Circle](#p1041) | Trung bình | Simulate one pass, then check position and heading |
 
 ---
 
@@ -154,8 +156,8 @@ Khi chuyển vị, chỉ duyệt các ô **phía trên đường chéo** (`j > i
 - [840. Magic Squares In Grid](01-mang-va-bang-bam.md#p0840) (Array, Math, Matrix)
 - [883. Projection Area of 3D Shapes](05-toan-va-bit.md#p0883) (Array, Math, Matrix)
 - [892. Surface Area of 3D Shapes](05-toan-va-bit.md#p0892) (Array, Math, Matrix)
+- [1030. Matrix Cells in Distance Order](#p1030) (Array, Math, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -749,7 +751,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085): hình chữ nhật toàn số 1 lớn nhất, cũng dùng mẹo cố định hàng rồi đưa về bài một chiều (histogram).
-- [1074. Number of Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/): cùng khung "nén dải hàng", nhưng ràng buộc là **bằng** nên dùng bảng băm thay cho tập có thứ tự.
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074): cùng khung "nén dải hàng", nhưng ràng buộc là **bằng** nên dùng bảng băm thay cho tập có thứ tự.
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2D, nền tảng cho lời giải vét cạn có kiểm soát.
 - [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): bài 1D gốc của mẫu "hiệu hai tiền tố".
 
@@ -1701,7 +1703,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732): trả về độ chồng lấn lớn nhất sau mỗi lượt, mọi lượt đều được nhận.
-- [1094. Car Pooling](https://leetcode.com/problems/car-pooling/): kiểm tra sức chứa bằng mảng hiệu (difference array), cùng tinh thần quét đường.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): kiểm tra sức chứa bằng mảng hiệu (difference array), cùng tinh thần quét đường.
 - [715. Range Module](#p0715): thao tác thêm/xóa/truy vấn trên tập khoảng rời nhau.
 - [699. Falling Squares](18-mang-cong-don-va-cay-fenwick.md#p0699): cập nhật lấy max trên đoạn, hợp với cây phân đoạn.
 
@@ -2329,7 +2331,7 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 
 ### Bài nâng cao gợi ý
 
-- [1041. Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/): mô phỏng một lượt rồi lập luận về hướng để biết robot có quay vòng không.
+- [1041. Robot Bounded In Circle](#p1041): mô phỏng một lượt rồi lập luận về hướng để biết robot có quay vòng không.
 - [2069. Walking Robot Simulation II](https://leetcode.com/problems/walking-robot-simulation-ii/): robot chạy quanh viền lưới, cần rút gọn số bước bằng modulo chu vi.
 - [54. Spiral Matrix](#p0054): duyệt xoắn ốc, cũng dùng vector hướng và quay khi gặp "tường".
 
@@ -2496,12 +2498,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Simulation, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
-- [54. Spiral Matrix](#p0054) (Array, Simulation)
 
 ---
 
@@ -2662,3 +2664,166 @@ flowchart TD
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
 - [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p1030"></a>1030. Matrix Cells in Distance Order
+
+**Độ khó:** Dễ · **Tag:** Array, Math, Geometry, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/matrix-cells-in-distance-order/) · [Lời giải 4 ngôn ngữ](../../easy/1030-matrix-cells-in-distance-order/)
+
+### Bài toán hỏi gì
+
+Cho một lưới `rows x cols` và một ô tâm `(rCenter, cCenter)`. Hãy liệt kê tất cả các ô của lưới theo thứ tự khoảng cách Manhattan đến ô tâm tăng dần; các ô cách đều nhau có thể đứng theo thứ tự bất kỳ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tạo danh sách mọi ô, rồi sắp xếp theo khoảng cách `|r - rCenter| + |c - cCenter|`. Đúng, tốn O(R·C · log(R·C)). Với lưới 100 x 100 thì vẫn ổn, nên đây là lời giải chấp nhận được.
+- **Câu hỏi mở khóa:** khóa sắp xếp ở đây là gì? Là một **số nguyên nhỏ**, không bao giờ vượt quá `(rows - 1) + (cols - 1)`. Khi khóa là số nguyên trong một miền hẹp, không cần so sánh: chỉ việc **bỏ từng ô vào "xô" của khoảng cách của nó** rồi đọc các xô từ 0 trở lên. Đó là sắp xếp theo xô (bucket sort), hay sắp xếp đếm.
+- **Một cách nhìn khác:** các ô cùng khoảng cách `d` tạo thành một "hình thoi" quanh tâm; BFS từ ô tâm cũng sinh ra đúng thứ tự này theo từng lớp. Nhưng BFS cần hàng đợi và mảng đánh dấu, còn xô thì đơn giản hơn nhiều.
+- Vì có nhiều đáp án hợp lệ, bộ kiểm thử không so sánh với một danh sách cố định mà kiểm tra **tính chất**: mỗi ô xuất hiện đúng một lần và khoảng cách không bao giờ giảm.
+
+### Kiến thức cần có trước
+
+- Khoảng cách Manhattan trên lưới.
+- Sắp xếp với khóa tùy biến, và ý tưởng sắp xếp đếm / sắp xếp theo xô ([75. Sort Colors](02-hai-con-tro.md#p0075) là ví dụ sắp xếp đếm với ba giá trị).
+- Duyệt lưới hai chiều bằng hai vòng lặp lồng nhau.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới `2 x 3`, tâm `(1, 2)`. Khoảng cách lớn nhất là `1 + 2 = 3`, nên cần 4 xô:
+
+```mermaid
+flowchart LR
+    G["Lưới 2 x 3, tâm (1, 2)"] --> B0["xô 0: (1,2)"]
+    G --> B1["xô 1: (0,2), (1,1)"]
+    G --> B2["xô 2: (0,1), (1,0)"]
+    G --> B3["xô 3: (0,0)"]
+    B0 --> R(["Nối xô 0, 1, 2, 3:<br/>(1,2) (0,2) (1,1) (0,1) (1,0) (0,0)"])
+    B1 --> R
+    B2 --> R
+    B3 --> R
+```
+
+Vì sao không cần so sánh: vị trí của một ô trong kết quả chỉ phụ thuộc vào **số hiệu xô** của nó. Mọi ô ở xô `d` đều đứng trước mọi ô ở xô `d + 1`, còn trong cùng một xô thì thứ tự không quan trọng.
+
+```mermaid
+flowchart TD
+    A["Với mỗi ô (r, c)"] --> D["d = |r - rCenter| + |c - cCenter|"]
+    D --> P["thêm (r, c) vào buckets[d]"]
+    P --> Q{"còn ô?"}
+    Q -- "Có" --> A
+    Q -- "Không" --> O(["đọc buckets[0], buckets[1], ... theo thứ tự"])
+```
+
+### Các bước giải
+
+1. Tạo `rows + cols - 1` xô rỗng.
+2. Duyệt mọi ô `(r, c)`, tính `d` và thêm ô vào `buckets[d]`.
+3. Nối các xô theo `d` tăng dần và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(rows · cols): mỗi ô được xử lý một lần, số xô nhỏ hơn số ô cộng một.
+- **Bộ nhớ:** O(rows · cols) cho các xô và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi khóa sắp xếp là **số nguyên trong miền nhỏ**, sắp xếp theo xô cho O(n + miền) thay vì O(n log n).
+- Các ô cùng khoảng cách Manhattan đến một điểm nằm trên một hình thoi; BFS trên lưới không vật cản cũng sinh ra các lớp hình thoi này.
+- Bài có nhiều đáp án hợp lệ thì phải kiểm tra bằng tính chất, không so sánh chuỗi kết quả: một bài học tốt khi tự viết test.
+- Đừng quên ô tâm (khoảng cách 0) và các lưới một hàng / một cột.
+
+### Bài nâng cao gợi ý
+
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973): lấy k điểm gần nhất; dùng heap hoặc quickselect thay vì sắp xếp toàn bộ.
+- [542. 01 Matrix](14-do-thi-bfs-dfs.md#p0542): khoảng cách đến ô 0 gần nhất cho mọi ô, BFS đa nguồn theo lớp.
+- [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): cũng là BFS đa nguồn với khoảng cách Manhattan trên lưới.
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): một ứng dụng khác của sắp xếp theo xô, với khóa là tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [883. Projection Area of 3D Shapes](05-toan-va-bit.md#p0883) (Array, Geometry, Math, Matrix)
+- [892. Surface Area of 3D Shapes](05-toan-va-bit.md#p0892) (Array, Geometry, Math, Matrix)
+- [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Math, Sorting)
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973) (Array, Geometry, Math, Sorting)
+- [48. Rotate Image](#p0048) (Array, Math, Matrix)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Geometry, Math)
+
+---
+
+## <a id="p1041"></a>1041. Robot Bounded In Circle
+
+**Độ khó:** Trung bình · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/robot-bounded-in-circle/) · [Lời giải 4 ngôn ngữ](../../medium/1041-robot-bounded-in-circle/)
+
+### Bài toán hỏi gì
+
+Một robot bắt đầu ở gốc tọa độ, quay mặt về hướng bắc, và lặp lại mãi một chuỗi lệnh: `G` đi tới một bước, `L` và `R` quay trái hoặc phải 90 độ. Hỏi robot có luôn ở trong một vùng giới hạn (không đi xa vô tận) hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng thật nhiều lần và xem robot có đi xa không. Nhưng "nhiều" là bao nhiêu? Không có ngưỡng rõ ràng, nên cần một lập luận.
+- **Câu hỏi mở khóa:** sau **một lượt** chạy chuỗi, robot ở vị trí `(x, y)` và quay về một hướng nào đó. Lượt sau sẽ lặp lại đúng độ dịch chuyển đó, nhưng **xoay** theo hướng mới. Vậy cái gì quyết định robot có quay về hay không?
+  - Về lại gốc sau một lượt: lặp vòng đó mãi, bị chặn.
+  - Vẫn hướng bắc nhưng đã dịch chuyển: mỗi lượt cộng thêm cùng một vectơ, robot trôi ra xa vô tận.
+  - Quay hướng khác bắc: các vectơ dịch chuyển bị xoay 90° hoặc 180° mỗi lượt. Sau 4 lượt (hoặc 2 lượt nếu quay hướng nam), tổng bốn vectơ xoay triệt tiêu nhau, robot về gốc.
+- Vậy chỉ cần mô phỏng **một lượt** rồi kiểm tra hai điều kiện.
+
+### Kiến thức cần có trước
+
+- Biểu diễn hướng bằng vectơ `(dx, dy)`; quay trái: `(-dy, dx)`, quay phải: `(dy, -dx)`.
+- Tổng các vectơ xoay đều quanh một vòng bằng 0.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"GL"`: sau một lượt robot ở `(0, 1)`, quay về hướng tây. Bốn lượt vẽ thành một hình vuông và quay về gốc:
+
+```mermaid
+flowchart LR
+    P0["(0, 0)<br/>hướng bắc"] -- "lượt 1" --> P1["(0, 1)<br/>hướng tây"]
+    P1 -- "lượt 2" --> P2["(-1, 1)<br/>hướng nam"]
+    P2 -- "lượt 3" --> P3["(-1, 0)<br/>hướng đông"]
+    P3 -- "lượt 4" --> P4["(0, 0)<br/>hướng bắc"]
+```
+
+Quyết định sau một lượt:
+
+```mermaid
+flowchart TD
+    S["Mô phỏng chuỗi một lần"] --> O{"Về lại (0, 0)?"}
+    O -- "Có" --> T(["Bị chặn"])
+    O -- "Không" --> D{"Vẫn hướng bắc?"}
+    D -- "Có" --> F(["Trôi ra xa: không bị chặn"])
+    D -- "Không" --> T
+```
+
+### Các bước giải
+
+1. Đặt `x = y = 0`, hướng `(dx, dy) = (0, 1)`.
+2. Duyệt chuỗi: `G` cộng hướng vào vị trí, `L` đổi hướng thành `(-dy, dx)`, `R` đổi thành `(dy, -dx)`.
+3. Trả true nếu `(x, y) = (0, 0)` hoặc hướng khác `(0, 1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt qua chuỗi.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với quá trình **lặp vô hạn**, hãy phân tích **một chu kỳ** và xem chu kỳ đó biến đổi trạng thái thế nào.
+- Quay bằng phép biến đổi vectơ gọn hơn nhiều so với bảng tra hướng và câu lệnh if dài.
+- Đối xứng quay: bốn vectơ xoay 90° liên tiếp luôn có tổng bằng 0; đây là lý do nhiều nhất 4 lượt là đủ.
+
+### Bài nâng cao gợi ý
+
+- [657. Robot Return to Origin](04-xu-ly-chuoi.md#p0657): bài khởi động, chỉ cần kiểm tra vị trí sau một lượt.
+- [874. Walking Robot Simulation](#p0874): mô phỏng robot với chướng ngại vật, dùng cùng cách biểu diễn hướng.
+- [54. Spiral Matrix](#p0054): duyệt xoắn ốc, luyện thao tác đổi hướng.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation, String)
+- [412. Fizz Buzz](#p0412) (Math, Simulation, String)
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation, String)
+- [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation, String)
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)

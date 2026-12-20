@@ -1,6 +1,6 @@
 # Medium problems
 
-449 solved. Back to the [main index](../README.md).
+492 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -453,3 +453,46 @@
 | 991 | [Broken Calculator](0991-broken-calculator/solution.md) | Medium | Math, Greedy | Greedy in reverse: halve the target when even, else add 1 |
 | 994 | [Rotting Oranges](0994-rotting-oranges/solution.md) | Medium | Array, Breadth-First Search, Matrix | Multi-source BFS, one level per minute |
 | 998 | [Maximum Binary Tree II](0998-maximum-binary-tree-ii/solution.md) | Medium | Tree, Binary Tree | Walk the right spine and splice in the new node |
+| 1003 | [Check If Word Is Valid After Substitutions](1003-check-if-word-is-valid-after-substitutions/solution.md) | Medium | String, Stack | Stack that removes each completed "abc" |
+| 1004 | [Max Consecutive Ones III](1004-max-consecutive-ones-iii/solution.md) | Medium | Array, Binary Search, Sliding Window, Prefix Sum | Sliding window with at most k zeros |
+| 1006 | [Clumsy Factorial](1006-clumsy-factorial/solution.md) | Medium | Math, Stack, Simulation | Simulation in groups of four terms |
+| 1007 | [Minimum Domino Rotations For Equal Row](1007-minimum-domino-rotations-for-equal-row/solution.md) | Medium | Array, Greedy | Try the two values of the first domino |
+| 1008 | [Construct Binary Search Tree from Preorder Traversal](1008-construct-binary-search-tree-from-preorder-traversal/solution.md) | Medium | Array, Stack, Tree, Binary Search Tree, Monotonic Stack, Binary Tree | Monotonic stack of nodes awaiting a right child |
+| 1010 | [Pairs of Songs With Total Durations Divisible by 60](1010-pairs-of-songs-with-total-durations-divisible-by-60/solution.md) | Medium | Array, Hash Table, Counting | Count remainders mod 60 and pair complements |
+| 1011 | [Capacity To Ship Packages Within D Days](1011-capacity-to-ship-packages-within-d-days/solution.md) | Medium | Array, Binary Search | Binary search on the answer (capacity) with a greedy check |
+| 1014 | [Best Sightseeing Pair](1014-best-sightseeing-pair/solution.md) | Medium | Array, Dynamic Programming | One pass keeping the best values[i] + i seen so far |
+| 1015 | [Smallest Integer Divisible by K](1015-smallest-integer-divisible-by-k/solution.md) | Medium | Hash Table, Math, Pigeonhole Principle | Remainder iteration with the pigeonhole principle |
+| 1016 | [Binary String With Substrings Representing 1 To N](1016-binary-string-with-substrings-representing-1-to-n/solution.md) | Medium | Hash Table, String, Bit Manipulation, Sliding Window | Collect all substring values up to 30 bits in a set |
+| 1017 | [Convert to Base -2](1017-convert-to-base-2/solution.md) | Medium | Math | Repeated division by -2 with non-negative remainders |
+| 1019 | [Next Greater Node In Linked List](1019-next-greater-node-in-linked-list/solution.md) | Medium | Array, Linked List, Stack, Monotonic Stack | Copy to array, then a decreasing monotonic stack of indices |
+| 1020 | [Number of Enclaves](1020-number-of-enclaves/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill from the border, count the land left unvisited |
+| 1023 | [Camelcase Matching](1023-camelcase-matching/solution.md) | Medium | Array, Two Pointers, String, Trie, String Matching | Two pointers: subsequence check that rejects extra uppercase |
+| 1024 | [Video Stitching](1024-video-stitching/solution.md) | Medium | Array, Dynamic Programming, Greedy | Greedy interval cover (Jump Game II style) |
+| 1026 | [Maximum Difference Between Node and Ancestor](1026-maximum-difference-between-node-and-ancestor/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | DFS carrying the path's min and max |
+| 1027 | [Longest Arithmetic Subsequence](1027-longest-arithmetic-subsequence/solution.md) | Medium | Array, Hash Table, Binary Search, Dynamic Programming | DP over (end index, difference) with a hash map per index |
+| 1029 | [Two City Scheduling](1029-two-city-scheduling/solution.md) | Medium | Array, Greedy, Sorting, Hungarian Algorithm, Successive Shortest Path Algorithm | Greedy: sort by cost difference |
+| 1031 | [Maximum Sum of Two Non-Overlapping Subarrays](1031-maximum-sum-of-two-non-overlapping-subarrays/solution.md) | Medium | Array, Dynamic Programming, Sliding Window | Prefix sums with best-window-so-far, both orders |
+| 1033 | [Moving Stones Until Consecutive](1033-moving-stones-until-consecutive/solution.md) | Medium | Math, Brainteaser | Case analysis on the two gaps |
+| 1034 | [Coloring A Border](1034-coloring-a-border/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Matrix | Flood fill, collect border cells, paint afterwards |
+| 1035 | [Uncrossed Lines](1035-uncrossed-lines/solution.md) | Medium | Array, Dynamic Programming, Longest Common Subsequence | Longest common subsequence DP (one row) |
+| 1038 | [Binary Search Tree to Greater Sum Tree](1038-binary-search-tree-to-greater-sum-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | Reverse in-order traversal with a running sum |
+| 1039 | [Minimum Score Triangulation of Polygon](1039-minimum-score-triangulation-of-polygon/solution.md) | Medium | Array, Dynamic Programming, Triangulation, Polygons | Interval DP over the triangle on edge (i, j) |
+| 1040 | [Moving Stones Until Consecutive II](1040-moving-stones-until-consecutive-ii/solution.md) | Medium | Array, Math, Sliding Window, Sorting | Sort, sliding window of width n for the minimum, gap counting for the maximum |
+| 1041 | [Robot Bounded In Circle](1041-robot-bounded-in-circle/solution.md) | Medium | Math, String, Simulation | Simulate one pass, then check position and heading |
+| 1042 | [Flower Planting With No Adjacent](1042-flower-planting-with-no-adjacent/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Graph Coloring | Greedy graph coloring |
+| 1043 | [Partition Array for Maximum Sum](1043-partition-array-for-maximum-sum/solution.md) | Medium | Array, Dynamic Programming | Prefix DP over the length of the last block |
+| 1048 | [Longest String Chain](1048-longest-string-chain/solution.md) | Medium | Array, Hash Table, Two Pointers, String, Dynamic Programming, Sorting | Sort by length, DP over words with a hash map of predecessors |
+| 1049 | [Last Stone Weight II](1049-last-stone-weight-ii/solution.md) | Medium | Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack | 0/1 knapsack subset-sum up to half the total |
+| 1052 | [Grumpy Bookstore Owner](1052-grumpy-bookstore-owner/solution.md) | Medium | Array, Sliding Window | Fixed-size sliding window over the customers lost to grumpiness |
+| 1053 | [Previous Permutation With One Swap](1053-previous-permutation-with-one-swap/solution.md) | Medium | Array, Greedy | Greedy: rightmost descent, swap with the leftmost copy of the largest smaller value |
+| 1054 | [Distant Barcodes](1054-distant-barcodes/solution.md) | Medium | Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Counting | Fill even then odd slots by frequency |
+| 1061 | [Lexicographically Smallest Equivalent String](1061-lexicographically-smallest-equivalent-string/solution.md) | Medium | String, Union-Find | Union-find on 26 letters, rooted at the smallest letter |
+| 1072 | [Flip Columns For Maximum Number of Equal Rows](1072-flip-columns-for-maximum-number-of-equal-rows/solution.md) | Medium | Array, Hash Table, Matrix | Normalise each row (row or its complement) and count patterns in a hash map |
+| 1073 | [Adding Two Negabinary Numbers](1073-adding-two-negabinary-numbers/solution.md) | Medium | Array, Math | Column addition in base -2 with a carry of -(sum >> 1) |
+| 1079 | [Letter Tile Possibilities](1079-letter-tile-possibilities/solution.md) | Medium | Hash Table, String, Backtracking, Counting | Backtracking over letter counts |
+| 1080 | [Insufficient Nodes in Root to Leaf Paths](1080-insufficient-nodes-in-root-to-leaf-paths/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Post-order DFS that prunes children with no sufficient path |
+| 1081 | [Smallest Subsequence of Distinct Characters](1081-smallest-subsequence-of-distinct-characters/solution.md) | Medium | String, Stack, Greedy, Monotonic Stack | Greedy monotonic stack with last-occurrence indexes |
+| 1090 | [Largest Values From Labels](1090-largest-values-from-labels/solution.md) | Medium | Array, Hash Table, Greedy, Sorting, Counting | Sort by value, greedily take items whose label still has room |
+| 1091 | [Shortest Path in Binary Matrix](1091-shortest-path-in-binary-matrix/solution.md) | Medium | Array, Breadth-First Search, Matrix | BFS over the 8-connected grid |
+| 1093 | [Statistics from a Large Sample](1093-statistics-from-a-large-sample/solution.md) | Medium | Array, Math, Probability and Statistics | Statistics straight from the frequency table, median by cumulative counts |
+| 1094 | [Car Pooling](1094-car-pooling/solution.md) | Medium | Array, Sorting, Heap (Priority Queue), Simulation, Prefix Sum | Difference array over positions, then a running prefix sum |

@@ -66,6 +66,11 @@ flowchart TD
 | 921 | [Minimum Add to Make Parentheses Valid](#p0921) | Trung bình | Greedy balance counter |
 | 946 | [Validate Stack Sequences](#p0946) | Trung bình | Stack simulation with greedy pops |
 | 962 | [Maximum Width Ramp](#p0962) | Trung bình | Decreasing stack of start candidates, scan ends from the right |
+| 1003 | [Check If Word Is Valid After Substitutions](#p1003) | Trung bình | Stack that removes each completed "abc" |
+| 1019 | [Next Greater Node In Linked List](#p1019) | Trung bình | Copy to array, then a decreasing monotonic stack of indices |
+| 1021 | [Remove Outermost Parentheses](#p1021) | Dễ | Depth counter instead of a stack |
+| 1047 | [Remove All Adjacent Duplicates In String](#p1047) | Dễ | Stack of kept characters |
+| 1081 | [Smallest Subsequence of Distinct Characters](#p1081) | Trung bình | Greedy monotonic stack with last-occurrence indexes |
 
 ---
 
@@ -152,8 +157,8 @@ flowchart TD
 - [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Stack, String)
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Stack, String)
+- [1021. Remove Outermost Parentheses](#p1021) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
-- [71. Simplify Path](#p0071) (Stack, String)
 
 ---
 
@@ -839,18 +844,18 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1081. Smallest Subsequence of Distinct Characters](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/): cùng bài với cách phát biểu khác.
+- [1081. Smallest Subsequence of Distinct Characters](#p1081): cùng bài với cách phát biểu khác.
 - [402. Remove K Digits](#p0402): ngăn xếp đơn điệu với ngân sách xóa k chữ số.
 - [321. Create Maximum Number](11-tham-lam.md#p0321): ngăn xếp đơn điệu để chọn dãy con lớn nhất, rồi trộn hai dãy.
 
 ### Bài liên quan (cùng tag)
 
 - [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
+- [1081. Smallest Subsequence of Distinct Characters](#p1081) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
 - [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 - [768. Max Chunks To Make Sorted II](#p0768) (Greedy, Monotonic Stack, Stack)
-- [769. Max Chunks To Make Sorted](#p0769) (Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -1202,11 +1207,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
+- [1081. Smallest Subsequence of Distinct Characters](#p1081) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
 - [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 - [768. Max Chunks To Make Sorted II](#p0768) (Greedy, Monotonic Stack, Stack)
-- [769. Max Chunks To Make Sorted](#p0769) (Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -1704,7 +1709,7 @@ flowchart TD
 - [150. Evaluate Reverse Polish Notation](#p0150): tính biểu thức ký pháp Ba Lan ngược, cùng kiểu "đọc thao tác, thao tác trên đỉnh ngăn xếp".
 - [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155): thiết kế ngăn xếp hỗ trợ lấy min trong O(1).
 - [227. Basic Calculator II](#p0227): dùng ngăn xếp để xử lý thứ tự ưu tiên phép toán.
-- [1047. Remove All Adjacent Duplicates In String](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/): ngăn xếp với thao tác "hủy" phần tử trên đỉnh.
+- [1047. Remove All Adjacent Duplicates In String](#p1047): ngăn xếp với thao tác "hủy" phần tử trên đỉnh.
 
 ### Bài liên quan (cùng tag)
 
@@ -2533,3 +2538,416 @@ flowchart LR
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1003"></a>1003. Check If Word Is Valid After Substitutions
+
+**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/) · [Lời giải 4 ngôn ngữ](../../medium/1003-check-if-word-is-valid-after-substitutions/)
+
+### Bài toán hỏi gì
+
+Bắt đầu từ chuỗi rỗng, ta được phép chèn chuỗi `"abc"` vào bất kỳ vị trí nào, lặp lại bao nhiêu lần tuỳ ý. Hỏi một chuỗi cho trước có thể tạo ra theo cách đó hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lặp lại việc tìm `"abc"` trong chuỗi và xoá nó cho tới khi không còn. Mỗi lần tìm và xoá tốn O(n), có thể lặp n/3 lần: O(n²).
+- **Nghĩ ngược quá trình:** nếu chuỗi hợp lệ thì lần chèn cuối cùng để lại một khối `"abc"` liền nhau ở đâu đó; xoá nó đi được một chuỗi hợp lệ khác. Vậy hỏi "xây được không" tương đương "xoá dần các khối `abc` có về rỗng không".
+- **Quan sát then chốt:** đây giống hệt bài **ngoặc hợp lệ** nhưng với "ngoặc ba phần": `a` là mở, `b` là bước giữa, `c` là đóng. Một `c` chỉ hợp lệ nếu ngay trước nó (sau khi đã xoá các khối hoàn chỉnh) là `"ab"`.
+- **Ngăn xếp** giữ phần "đang mở". Khi gặp `c`, kiểm tra đỉnh là `b` và dưới nó là `a`, rồi bỏ cả hai: khối `abc` vừa hoàn chỉnh biến mất ngay lập tức, mỗi ký tự chỉ vào và ra một lần.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: đẩy vào, lấy ra, xem đỉnh.
+- Bài ngoặc hợp lệ [20. Valid Parentheses](#p0020): mẫu "đóng phải khớp với mở gần nhất".
+
+### Ý tưởng và sơ đồ
+
+Dò `"aabcbc"`:
+
+```mermaid
+flowchart LR
+    S0["Ngăn xếp: rỗng"] -- "a" --> S1["a"]
+    S1 -- "a" --> S2["a a"]
+    S2 -- "b" --> S3["a a b"]
+    S3 -- "c: đỉnh là a b" --> S4["a"]
+    S4 -- "b" --> S5["a b"]
+    S5 -- "c: đỉnh là a b" --> S6(["rỗng: hợp lệ"])
+```
+
+Quy tắc cho từng ký tự:
+
+```mermaid
+flowchart TD
+    X["Ký tự ch"] --> Q{"ch là c?"}
+    Q -- "Không" --> P["Đẩy ch vào ngăn xếp"]
+    Q -- "Có" --> T{"Hai phần tử trên cùng<br/>là a rồi b?"}
+    T -- "Đúng" --> POP["Lấy ra cả hai"]
+    T -- "Sai" --> F(["Trả về false"])
+```
+
+Với `"abccba"`: sau `abc` ngăn xếp rỗng, rồi gặp `c` thứ hai khi không có gì để khớp, trả false ngay.
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng.
+2. Duyệt từng ký tự: `a` hoặc `b` thì đẩy vào.
+3. Gặp `c`: nếu ngăn xếp có ít hơn hai phần tử, hoặc đỉnh không phải `b`, hoặc phần tử dưới đỉnh không phải `a`, trả false; ngược lại lấy ra hai phần tử.
+4. Kết thúc: hợp lệ khi và chỉ khi ngăn xếp rỗng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đẩy và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Bài "xoá dần một mẫu cho tới khi hết" thường giải bằng **ngăn xếp**: mẫu vừa hoàn chỉnh ở đỉnh thì xoá ngay, không cần quét lại.
+- Nghĩ ngược (từ chuỗi đích về chuỗi rỗng) giúp biến câu hỏi "xây được không" thành mô phỏng xác định.
+- Đừng quên điều kiện cuối: ngăn xếp phải rỗng, nếu không `"ab"` thừa sẽ bị coi là hợp lệ.
+- Kiểm tra cả thứ tự: đỉnh là `b`, dưới là `a`; chỉ đếm số lượng `a`, `b`, `c` là chưa đủ (ví dụ `"acb"`).
+
+### Bài nâng cao gợi ý
+
+- [20. Valid Parentheses](#p0020): bản gốc của mẫu khớp mở và đóng bằng ngăn xếp.
+- [1047. Remove All Adjacent Duplicates In String](#p1047): xoá cặp kề nhau giống nhau, cùng kỹ thuật xoá ở đỉnh ngăn xếp.
+- [1209. Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/): xoá nhóm k ký tự giống nhau, ngăn xếp lưu thêm bộ đếm.
+- [32. Longest Valid Parentheses](#p0032): ngoặc hợp lệ dài nhất, ngăn xếp lưu chỉ số.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [71. Simplify Path](#p0071) (Stack, String)
+- [224. Basic Calculator](#p0224) (Stack, String)
+- [227. Basic Calculator II](#p0227) (Stack, String)
+- [316. Remove Duplicate Letters](#p0316) (Stack, String)
+
+---
+
+## <a id="p1019"></a>1019. Next Greater Node In Linked List
+
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-node-in-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1019-next-greater-node-in-linked-list/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách liên kết đơn. Với mỗi nút, tìm giá trị của nút **đầu tiên phía sau** nó có giá trị lớn hơn hẳn; nếu không có thì ghi 0. Kết quả trả về là một mảng theo đúng thứ tự các nút.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, đi tiếp về phía sau cho đến khi gặp giá trị lớn hơn. Trường hợp xấu (danh sách giảm dần) mỗi nút phải đi tới cuối, tốn O(n²).
+- **Gỡ rối phần "danh sách liên kết":** đề trả về một mảng, nên ta cần đánh chỉ số. Chép giá trị sang mảng trước là cách đơn giản nhất; lúc đó bài trở thành đúng bài "phần tử lớn hơn kế tiếp" kinh điển như [739. Daily Temperatures](#p0739).
+- **Câu hỏi then chốt:** khi đọc tới giá trị `v`, những nút nào **có thể** nhận `v` làm đáp án? Chỉ những nút phía trước **chưa có đáp án**. Và các nút chưa có đáp án luôn có giá trị **không tăng** từ cũ đến mới: nếu một nút cũ nhỏ hơn một nút mới hơn thì nút cũ đã được nút mới kia trả lời rồi.
+- Vậy tập "đang chờ" là một **ngăn xếp đơn điệu giảm**. Giá trị mới `v` lần lượt trả lời các nút ở đỉnh nhỏ hơn `v`, rồi tự vào hàng chờ. Mỗi chỉ số vào và ra ngăn xếp tối đa một lần, nên tổng chi phí là O(n).
+
+### Kiến thức cần có trước
+
+- Duyệt danh sách liên kết ([2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002), [206. Reverse Linked List](06-danh-sach-lien-ket.md#p0206)).
+- Ngăn xếp và mẫu **ngăn xếp đơn điệu** ([739. Daily Temperatures](#p0739), [496. Next Greater Element I](#p0496)).
+
+### Ý tưởng và sơ đồ
+
+Lần theo ví dụ giá trị `[2, 7, 4, 3, 5]`. Ngăn xếp chứa **chỉ số**, ở đây ghi kèm giá trị cho dễ đọc:
+
+```mermaid
+flowchart TD
+    A["i=0, v=2<br/>stack: [2]"] --> B["i=1, v=7<br/>7 > 2: ans[0]=7<br/>stack: [7]"]
+    B --> C["i=2, v=4<br/>4 < 7: chờ<br/>stack: [7, 4]"]
+    C --> D["i=3, v=3<br/>stack: [7, 4, 3]"]
+    D --> E["i=4, v=5<br/>5 > 3: ans[3]=5<br/>5 > 4: ans[2]=5<br/>stack: [7, 5]"]
+    E --> F(["Còn lại 7 và 5: đáp án 0<br/>ans = [7, 0, 5, 5, 0]"])
+```
+
+Quyết định cho mỗi giá trị mới:
+
+```mermaid
+flowchart TD
+    S["Đọc vals[i]"] --> Q{"Ngăn xếp khác rỗng và<br/>vals[đỉnh] < vals[i]?"}
+    Q -- "Có" --> P["Lấy đỉnh ra,<br/>ans[đỉnh] = vals[i]"] --> Q
+    Q -- "Không" --> U["Đẩy i vào ngăn xếp"] --> N["Sang i + 1"]
+```
+
+Chú ý dấu so sánh **ngặt** `<`: hai giá trị bằng nhau không trả lời nhau, nên `[3, 3, 3, 4]` cho `[4, 4, 4, 0]`.
+
+### Các bước giải
+
+1. Duyệt danh sách, chép giá trị vào mảng `vals`; tạo `ans` toàn số 0.
+2. Duyệt `i` từ trái sang phải: trong khi đỉnh ngăn xếp có giá trị nhỏ hơn `vals[i]`, lấy đỉnh ra và gán `ans[đỉnh] = vals[i]`.
+3. Đẩy `i` vào ngăn xếp.
+4. Các chỉ số còn lại trong ngăn xếp giữ đáp án 0. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số được đẩy và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho mảng giá trị, ngăn xếp và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi cấu trúc đầu vào (danh sách liên kết) gây khó, hãy **đổi sang cấu trúc dễ hơn** (mảng) nếu chi phí chuyển đổi không vượt độ phức tạp chung.
+- Dấu hiệu của ngăn xếp đơn điệu: "phần tử **gần nhất** về một phía mà lớn hơn / nhỏ hơn".
+- Lưu **chỉ số** chứ không lưu giá trị trong ngăn xếp, để còn biết ghi đáp án vào ô nào.
+- Phân tích khấu hao: vòng `while` lồng trong `for` vẫn là O(n) vì tổng số lần lấy ra không vượt số lần đẩy vào.
+
+### Bài nâng cao gợi ý
+
+- [503. Next Greater Element II](#p0503): mảng vòng tròn, phải duyệt hai vòng.
+- [901. Online Stock Span](#p0901): ngăn xếp đơn điệu dùng trực tuyến, gộp các phần tử đã bị "che".
+- [84. Largest Rectangle in Histogram](#p0084): tìm phần tử nhỏ hơn gần nhất ở cả hai phía để tính hình chữ nhật lớn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p1021"></a>1021. Remove Outermost Parentheses
+
+**Độ khó:** Dễ · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-outermost-parentheses/) · [Lời giải 4 ngôn ngữ](../../easy/1021-remove-outermost-parentheses/)
+
+### Bài toán hỏi gì
+
+Một chuỗi ngoặc hợp lệ có thể cắt thành các khối "nguyên thủy": mỗi khối cân bằng và không tách nhỏ hơn được nữa. Hãy bỏ cặp ngoặc ngoài cùng của từng khối rồi nối phần còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tách chuỗi thành từng khối (tìm chỗ số ngoặc mở bằng số ngoặc đóng), rồi cắt bỏ ký tự đầu và cuối của mỗi khối. Đúng, O(n), nhưng phải làm hai bước và tạo nhiều chuỗi con.
+- **Câu hỏi then chốt:** làm sao biết **một ký tự** có phải ngoặc ngoài cùng không, chỉ bằng thông tin hiện tại? Ngoặc mở ngoài cùng là ngoặc mở khi **độ sâu đang là 0**; ngoặc đóng ngoài cùng là ngoặc đóng đưa **độ sâu về 0**.
+- Ngăn xếp kiểm tra ngoặc ([20. Valid Parentheses](#p0020)) chỉ chứa một loại ký tự `(`, nên kích thước của nó là đủ: thay ngăn xếp bằng một **biến đếm độ sâu**.
+- Vậy chỉ cần một lượt duyệt, giữ ký tự khi nó nằm "bên trong" (độ sâu khác 0 trước khi mở hoặc sau khi đóng).
+
+### Kiến thức cần có trước
+
+- Chuỗi ngoặc hợp lệ và cách kiểm tra bằng ngăn xếp ([20. Valid Parentheses](#p0020)).
+- Ý tưởng độ sâu lồng nhau (số ngoặc mở chưa đóng).
+
+### Ý tưởng và sơ đồ
+
+Lần theo `(()())(())`, mỗi ô ghi độ sâu **trước → sau** khi đọc ký tự:
+
+```mermaid
+flowchart LR
+    A["( 0→1<br/>bỏ"] --> B["( 1→2<br/>giữ"] --> C[") 2→1<br/>giữ"] --> D["( 1→2<br/>giữ"] --> E[") 2→1<br/>giữ"] --> F[") 1→0<br/>bỏ"]
+    F --> G["( 0→1<br/>bỏ"] --> H["( 1→2<br/>giữ"] --> I[") 2→1<br/>giữ"] --> J[") 1→0<br/>bỏ"]
+```
+
+Kết quả nối các ký tự "giữ": `()()()`.
+
+Quy tắc cho từng ký tự:
+
+```mermaid
+flowchart TD
+    X["Đọc ký tự ch"] --> Q{"ch là '('?"}
+    Q -- "Có" --> O{"depth > 0?"}
+    O -- "Có" --> K1["Giữ ch"] --> P["depth += 1"]
+    O -- "Không" --> P
+    Q -- "Không" --> M["depth -= 1"] --> C{"depth > 0?"}
+    C -- "Có" --> K2["Giữ ch"]
+    C -- "Không" --> SK["Bỏ ch"]
+```
+
+Thứ tự "kiểm tra rồi tăng" với ngoặc mở và "giảm rồi kiểm tra" với ngoặc đóng chính là chỗ dễ sai nhất.
+
+### Các bước giải
+
+1. Đặt `depth = 0`, kết quả rỗng.
+2. Gặp `(`: nếu `depth > 0` thì giữ; sau đó tăng `depth`.
+3. Gặp `)`: giảm `depth`; nếu vẫn `> 0` thì giữ.
+4. Trả về chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(n) cho chuỗi kết quả, ngoài ra O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi ngăn xếp chỉ chứa một loại phần tử, **một biến đếm** thay được nó.
+- Độ sâu là "trạng thái" của chuỗi ngoặc: rất nhiều bài ngoặc giải được chỉ bằng cách theo dõi nó.
+- Cẩn thận thứ tự cập nhật trạng thái và quyết định (trước hay sau khi tăng/giảm).
+- Dùng bộ đệm (danh sách ký tự, `StringBuilder`) thay vì cộng chuỗi liên tục.
+
+### Bài nâng cao gợi ý
+
+- [1614. Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/): chính biến độ sâu, lấy giá trị lớn nhất.
+- [921. Minimum Add to Make Parentheses Valid](#p0921): biến đếm độ sâu kèm đếm số lần nó muốn âm.
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856): điểm của mỗi cặp `()` phụ thuộc độ sâu của nó.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
+- [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Stack, String)
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Stack, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
+
+---
+
+## <a id="p1047"></a>1047. Remove All Adjacent Duplicates In String
+
+**Độ khó:** Dễ · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/1047-remove-all-adjacent-duplicates-in-string/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường. Liên tục xóa hai ký tự **giống nhau đứng cạnh nhau** cho tới khi không còn cặp nào như vậy, rồi trả về chuỗi còn lại. Đề đảm bảo kết quả là duy nhất, không phụ thuộc thứ tự xóa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét chuỗi, tìm một cặp kề nhau giống nhau, xóa, rồi quét lại từ đầu. Mỗi lần xóa có thể làm lộ ra cặp mới (`abba` thành `aa` rồi thành rỗng), nên có thể phải quét O(n) lần, tổng O(n²).
+- **Câu hỏi mở khóa:** khi đọc từ trái sang phải, ký tự mới chỉ có thể bị xóa cùng với **ký tự còn sống gần nhất bên trái nó**. Đó chính là phần tử ở **đỉnh của một ngăn xếp** chứa những ký tự đã đọc và chưa bị xóa.
+- Ký tự mới bằng đỉnh thì cả hai cùng biến mất (bỏ đỉnh); khác thì đẩy vào. Chuỗi xóa dây chuyền tự động được xử lý, vì sau khi bỏ đỉnh, ký tự lộ ra lại trở thành "hàng xóm" của ký tự tiếp theo.
+- Đây là cùng cơ chế với kiểm tra ngoặc hợp lệ: một ký tự "khớp" với ký tự mở gần nhất chưa được khớp.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: đẩy, lấy ra, xem đỉnh.
+- Bài kiểm tra ngoặc hợp lệ [20. Valid Parentheses](#p0020).
+- Ghép chuỗi hiệu quả (`join`, `StringBuilder`) thay vì nối chuỗi trong vòng lặp.
+
+### Ý tưởng và sơ đồ
+
+Vết chạy với `"abbaca"`:
+
+```mermaid
+flowchart LR
+    A["đọc a<br/>[a]"] --> B["đọc b<br/>[a, b]"]
+    B --> C["đọc b: trùng đỉnh<br/>[a]"]
+    C --> D["đọc a: trùng đỉnh<br/>[]"]
+    D --> E["đọc c<br/>[c]"]
+    E --> F["đọc a<br/>[c, a]"]
+    F --> R(["Kết quả 'ca'"])
+```
+
+Quyết định cho mỗi ký tự:
+
+```mermaid
+flowchart TD
+    X["Đọc ký tự c"] --> Q{"Ngăn xếp khác rỗng<br/>và đỉnh bằng c?"}
+    Q -- "Có" --> P["Bỏ đỉnh: hai ký tự triệt tiêu"]
+    Q -- "Không" --> U["Đẩy c vào"]
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng (C# dùng luôn `StringBuilder` làm ngăn xếp).
+2. Với mỗi ký tự `c`: nếu đỉnh bằng `c` thì bỏ đỉnh, ngược lại đẩy `c`.
+3. Ghép ngăn xếp từ đáy lên đỉnh thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đẩy và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp, cũng chính là kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"triệt tiêu với phần tử còn sống gần nhất"** luôn gợi đến ngăn xếp: ngoặc, va chạm tiểu hành tinh, xóa ký tự lùi.
+- Ngăn xếp biến một quá trình "lặp lại đến khi ổn định" thành **một lượt quét**.
+- Một chuỗi có thể đóng vai trò ngăn xếp (`StringBuilder`, mảng ký tự với con trỏ đỉnh), tiết kiệm bước ghép cuối.
+
+### Bài nâng cao gợi ý
+
+- [1209. Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/): xóa nhóm k ký tự giống nhau, ngăn xếp lưu thêm số đếm.
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844): ký tự lùi xóa phần tử gần nhất, giải bằng ngăn xếp hoặc hai con trỏ từ cuối.
+- [735. Asteroid Collision](#p0735): triệt tiêu theo luật phức tạp hơn với ngăn xếp.
+- [20. Valid Parentheses](#p0020): bài ngăn xếp kinh điển cùng cơ chế khớp gần nhất.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [71. Simplify Path](#p0071) (Stack, String)
+- [224. Basic Calculator](#p0224) (Stack, String)
+- [227. Basic Calculator II](#p0227) (Stack, String)
+- [316. Remove Duplicate Letters](#p0316) (Stack, String)
+
+---
+
+## <a id="p1081"></a>1081. Smallest Subsequence of Distinct Characters
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/) · [Lời giải 4 ngôn ngữ](../../medium/1081-smallest-subsequence-of-distinct-characters/)
+
+### Bài toán hỏi gì
+
+Từ một chuỗi chữ thường, chọn ra một dãy con (giữ thứ tự) chứa **mỗi chữ cái khác nhau đúng một lần**, sao cho dãy con đó nhỏ nhất theo thứ tự từ điển. Đây cũng chính là bài [316. Remove Duplicate Letters](#p0316).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn vị trí cho từng chữ cái rồi so sánh, số khả năng tăng theo hàm mũ.
+- **Nguyên lý tham lam của thứ tự từ điển:** chuỗi nhỏ hơn là chuỗi có ký tự đầu tiên khác nhau nhỏ hơn. Vậy ta muốn các chữ nhỏ đứng càng sớm càng tốt.
+- **Câu hỏi mở khóa:** khi đang xây đáp án và gặp chữ `c`, chữ cuối cùng đã chọn là `t > c`. Có nên bỏ `t` để `c` lên trước không? Bỏ được **chỉ khi** `t` còn xuất hiện ở phía sau, vì mỗi chữ phải có mặt. Nếu còn, bỏ `t` bây giờ và lấy lại sau luôn có lợi: `c` lùi lên một vị trí, chuỗi nhỏ đi.
+- Áp dụng lặp lại: tiếp tục bỏ chữ cuối chừng nào nó lớn hơn `c` và còn xuất hiện về sau. Cấu trúc "chỉ nhìn và xóa phần tử cuối" chính là **ngăn xếp**, và nội dung ngăn xếp có xu hướng tăng dần: đó là **ngăn xếp đơn điệu**.
+- Chữ đã có trong ngăn xếp thì bỏ qua: vị trí hiện tại của nó đã là lựa chọn tốt nhất tính đến lúc này (các chữ đứng sau nó trong ngăn xếp đều không thể pop nó ra).
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và ý tưởng ngăn xếp đơn điệu.
+- Mảng "vị trí xuất hiện cuối cùng" của từng chữ.
+- So sánh chuỗi theo thứ tự từ điển.
+
+### Ý tưởng và sơ đồ
+
+Quy tắc xử lý một chữ `c` tại vị trí `i`:
+
+```mermaid
+flowchart TD
+    C["Gặp chữ c tại i"] --> IN{"c đã trong ngăn xếp?"}
+    IN -- "Có" --> SKIP(["bỏ qua"])
+    IN -- "Không" --> TOP{"đỉnh t > c và<br/>last[t] > i?"}
+    TOP -- "Có" --> POP["pop t, đánh dấu chưa dùng"] --> TOP
+    TOP -- "Không" --> PUSH(["push c, đánh dấu đã dùng"])
+```
+
+Vết chạy với `"cbacdcbc"` (đáp án `"acdb"`):
+
+```mermaid
+flowchart LR
+    S1["c: [c]"] --> S2["b: c còn sau → pop<br/>[b]"]
+    S2 --> S3["a: b còn sau → pop<br/>[a]"]
+    S3 --> S4["c: [a, c]"]
+    S4 --> S5["d: [a, c, d]"]
+    S5 --> S6["c: đã có, bỏ qua"]
+    S6 --> S7["b: d không còn sau<br/>→ không pop: [a, c, d, b]"]
+    S7 --> S8["c: đã có → 'acdb'"]
+```
+
+Tại bước gặp `b` thứ hai, `d > b` nhưng `d` không xuất hiện nữa, nên phải giữ `d`: đây là chỗ điều kiện `last[t] > i` phát huy tác dụng.
+
+### Các bước giải
+
+1. Ghi `last[ch]` = vị trí cuối cùng của mỗi chữ.
+2. Duyệt chuỗi; nếu chữ hiện tại đã nằm trong ngăn xếp thì bỏ qua.
+3. Trong khi đỉnh ngăn xếp lớn hơn chữ hiện tại và còn xuất hiện sau vị trí hiện tại: pop và bỏ đánh dấu.
+4. Push chữ hiện tại, đánh dấu đã dùng.
+5. Nối ngăn xếp thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chữ được push và pop nhiều nhất một lần mỗi lần xuất hiện.
+- **Bộ nhớ:** O(1) ngoài kết quả: ngăn xếp tối đa 26 chữ.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"xóa phần tử trước để được thứ tự từ điển nhỏ hơn"**: ngăn xếp đơn điệu cộng một điều kiện cho phép xóa (ở đây: còn xuất hiện sau; ở bài khác: còn lượt xóa k).
+- Phải có mảng "đã trong ngăn xếp" để không thêm một chữ hai lần; quên bước này là lỗi thường gặp nhất.
+- Điều kiện so sánh dùng `>` nghiêm ngặt; với các chữ khác nhau thì không có bằng nhau, nhưng ở bài số có lặp cần cân nhắc.
+
+### Bài nâng cao gợi ý
+
+- [316. Remove Duplicate Letters](#p0316): đúng bài này dưới tên khác.
+- [402. Remove K Digits](#p0402): ngăn xếp đơn điệu với giới hạn số lần xóa.
+- [321. Create Maximum Number](11-tham-lam.md#p0321): ghép hai dãy con lớn nhất, dùng lại kỹ thuật này làm bước con.
+- [84. Largest Rectangle in Histogram](#p0084): một ứng dụng kinh điển khác của ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
+- [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
+- [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
+- [768. Max Chunks To Make Sorted II](#p0768) (Greedy, Monotonic Stack, Stack)
