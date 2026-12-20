@@ -1,0 +1,8 @@
+{
+  "id": 2571,
+  "title": "Minimum Operations to Reduce an Integer to 0",
+  "slug": "minimum-operations-to-reduce-an-integer-to-0",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Greedy", "Bit Manipulation"],
+  "technique": "Greedy on runs of set bits"
+}

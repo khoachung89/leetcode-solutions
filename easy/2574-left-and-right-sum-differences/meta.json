@@ -1,0 +1,8 @@
+{
+  "id": 2574,
+  "title": "Left and Right Sum Differences",
+  "slug": "left-and-right-sum-differences",
+  "difficulty": "Easy",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Running left sum and remaining right sum"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2569,
+  "title": "Handling Sum Queries After Update",
+  "slug": "handling-sum-queries-after-update",
+  "difficulty": "Hard",
+  "tags": ["Array", "Segment Tree"],
+  "technique": "Segment tree with lazy range flip counting ones"
+}

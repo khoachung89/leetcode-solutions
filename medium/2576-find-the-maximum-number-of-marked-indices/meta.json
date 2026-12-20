@@ -1,0 +1,8 @@
+{
+  "id": 2576,
+  "title": "Find the Maximum Number of Marked Indices",
+  "slug": "find-the-maximum-number-of-marked-indices",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Greedy", "Sorting"],
+  "technique": "Sort, then greedily pair the smaller half with the larger half"
+}

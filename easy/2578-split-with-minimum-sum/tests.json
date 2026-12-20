@@ -1,0 +1,11 @@
+{
+  "function": "splitNum",
+  "cases": [
+    {"input": [4325], "output": 59},
+    {"input": [687], "output": 75},
+    {"input": [10], "output": 1},
+    {"input": [1000000000], "output": 1},
+    {"input": [999999999], "output": 109998},
+    {"input": [4321], "output": 37}
+  ]
+}

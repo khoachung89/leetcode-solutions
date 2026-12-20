@@ -1,0 +1,8 @@
+{
+  "id": 2577,
+  "title": "Minimum Time to Visit a Cell In a Grid",
+  "slug": "minimum-time-to-visit-a-cell-in-a-grid",
+  "difficulty": "Hard",
+  "tags": ["Array", "Breadth-First Search", "Graph Theory", "Heap (Priority Queue)", "Matrix", "Shortest Path"],
+  "technique": "Dijkstra with parity-adjusted waiting"
+}

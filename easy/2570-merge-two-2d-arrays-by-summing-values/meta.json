@@ -1,0 +1,8 @@
+{
+  "id": 2570,
+  "title": "Merge Two 2D Arrays by Summing Values",
+  "slug": "merge-two-2d-arrays-by-summing-values",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Two Pointers"],
+  "technique": "Two pointers merge of sorted lists"
+}
