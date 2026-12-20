@@ -1,0 +1,8 @@
+{
+  "id": 2160,
+  "title": "Minimum Sum of Four Digit Number After Splitting Digits",
+  "slug": "minimum-sum-of-four-digit-number-after-splitting-digits",
+  "difficulty": "Easy",
+  "tags": ["Math", "Greedy", "Sorting"],
+  "technique": "Sort digits, smallest two in the tens places"
+}

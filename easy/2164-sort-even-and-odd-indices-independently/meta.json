@@ -1,0 +1,8 @@
+{
+  "id": 2164,
+  "title": "Sort Even and Odd Indices Independently",
+  "slug": "sort-even-and-odd-indices-independently",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting"],
+  "technique": "Split by index parity, sort, interleave"
+}

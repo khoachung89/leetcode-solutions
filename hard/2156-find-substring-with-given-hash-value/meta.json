@@ -1,0 +1,8 @@
+{
+  "id": 2156,
+  "title": "Find Substring With Given Hash Value",
+  "slug": "find-substring-with-given-hash-value",
+  "difficulty": "Hard",
+  "tags": ["String", "Sliding Window", "Rolling Hash", "Hash Function"],
+  "technique": "Rolling hash slid from right to left"
+}

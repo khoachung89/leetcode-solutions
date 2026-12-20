@@ -1,0 +1,8 @@
+{
+  "id": 2162,
+  "title": "Minimum Cost to Set Cooking Time",
+  "slug": "minimum-cost-to-set-cooking-time",
+  "difficulty": "Medium",
+  "tags": ["Math", "Enumeration"],
+  "technique": "Enumerate the minute/second readings"
+}

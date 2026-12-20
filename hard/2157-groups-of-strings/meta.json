@@ -1,0 +1,8 @@
+{
+  "id": 2157,
+  "title": "Groups of Strings",
+  "slug": "groups-of-strings",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Bit Manipulation", "Union-Find"],
+  "technique": "Bitmask union-find with one-letter-removed keys"
+}

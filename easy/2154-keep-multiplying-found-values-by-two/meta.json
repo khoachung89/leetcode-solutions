@@ -1,0 +1,8 @@
+{
+  "id": 2154,
+  "title": "Keep Multiplying Found Values by Two",
+  "slug": "keep-multiplying-found-values-by-two",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting", "Simulation"],
+  "technique": "Hash set lookup while doubling"
+}
