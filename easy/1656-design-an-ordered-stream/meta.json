@@ -1,0 +1,8 @@
+{
+  "id": 1656,
+  "title": "Design an Ordered Stream",
+  "slug": "design-an-ordered-stream",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Design", "Data Stream"],
+  "technique": "Array of slots with a moving pointer"
+}

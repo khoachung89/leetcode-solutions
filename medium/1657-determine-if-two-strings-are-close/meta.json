@@ -1,0 +1,8 @@
+{
+  "id": 1657,
+  "title": "Determine if Two Strings Are Close",
+  "slug": "determine-if-two-strings-are-close",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Sorting", "Counting"],
+  "technique": "Compare letter sets and sorted frequency lists"
+}

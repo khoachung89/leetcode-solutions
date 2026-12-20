@@ -1,0 +1,8 @@
+{
+  "id": 1664,
+  "title": "Ways to Make a Fair Array",
+  "slug": "ways-to-make-a-fair-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Prefix sums by index parity; suffix parity flips"
+}

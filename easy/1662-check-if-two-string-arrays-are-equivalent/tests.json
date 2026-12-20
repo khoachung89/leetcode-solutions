@@ -1,0 +1,13 @@
+{
+  "function": "arrayStringsAreEqual",
+  "cases": [
+    {"input": [["ab", "c"], ["a", "bc"]], "output": true},
+    {"input": [["a", "cb"], ["ab", "c"]], "output": false},
+    {"input": [["abc", "d", "defg"], ["abcddefg"]], "output": true},
+    {"input": [["a"], ["a"]], "output": true},
+    {"input": [["abc"], ["ab"]], "output": false},
+    {"input": [["ab"], ["abc"]], "output": false},
+    {"input": [["x", "y", "z"], ["xy", "z"]], "output": true},
+    {"input": [["aa", "a"], ["a", "a", "b"]], "output": false}
+  ]
+}
