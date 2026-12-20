@@ -1,0 +1,12 @@
+{
+  "function": "kidsWithCandies",
+  "cases": [
+    {"input": [[2, 3, 5, 1, 3], 3], "output": [true, true, true, false, true]},
+    {"input": [[4, 2, 1, 1, 2], 1], "output": [true, false, false, false, false]},
+    {"input": [[12, 1, 12], 10], "output": [true, false, true]},
+    {"input": [[7], 1], "output": [true]},
+    {"input": [[5, 5, 5], 1], "output": [true, true, true]},
+    {"input": [[1, 100], 98], "output": [false, true]},
+    {"input": [[1, 100], 99], "output": [true, true]}
+  ]
+}

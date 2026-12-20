@@ -1,0 +1,8 @@
+{
+  "id": 1436,
+  "title": "Destination City",
+  "slug": "destination-city",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Hash set of starting cities; find the end city not in it"
+}

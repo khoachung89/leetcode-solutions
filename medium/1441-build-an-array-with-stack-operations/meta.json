@@ -1,0 +1,8 @@
+{
+  "id": 1441,
+  "title": "Build an Array With Stack Operations",
+  "slug": "build-an-array-with-stack-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Simulation"],
+  "technique": "Simulation: push every number up to the last target, pop the unwanted ones"
+}

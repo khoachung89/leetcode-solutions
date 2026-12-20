@@ -1,0 +1,15 @@
+{
+  "function": "maxDiff",
+  "cases": [
+    {"input": [555], "output": 888},
+    {"input": [9], "output": 8},
+    {"input": [123456], "output": 820000},
+    {"input": [10000], "output": 80000},
+    {"input": [9288], "output": 8700},
+    {"input": [1], "output": 8},
+    {"input": [111], "output": 888},
+    {"input": [1101057], "output": 8808050},
+    {"input": [100000000], "output": 800000000},
+    {"input": [99999999], "output": 88888888}
+  ]
+}
