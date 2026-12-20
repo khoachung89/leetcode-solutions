@@ -1,0 +1,8 @@
+{
+  "id": 233,
+  "title": "Number of Digit One",
+  "slug": "number-of-digit-one",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Recursion"],
+  "technique": "Count ones per decimal position from the high, current and low parts"
+}

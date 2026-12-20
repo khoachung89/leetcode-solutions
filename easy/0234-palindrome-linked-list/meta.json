@@ -1,0 +1,8 @@
+{
+  "id": 234,
+  "title": "Palindrome Linked List",
+  "slug": "palindrome-linked-list",
+  "difficulty": "Easy",
+  "tags": ["Linked List", "Two Pointers", "Stack", "Recursion"],
+  "technique": "Fast/slow pointers to the middle, reverse the second half, compare"
+}

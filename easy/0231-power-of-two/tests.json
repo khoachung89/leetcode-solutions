@@ -1,0 +1,14 @@
+{
+  "function": "isPowerOfTwo",
+  "cases": [
+    {"input": [1], "output": true},
+    {"input": [16], "output": true},
+    {"input": [3], "output": false},
+    {"input": [0], "output": false},
+    {"input": [-16], "output": false},
+    {"input": [-2147483648], "output": false},
+    {"input": [1073741824], "output": true},
+    {"input": [2147483647], "output": false},
+    {"input": [6], "output": false}
+  ]
+}

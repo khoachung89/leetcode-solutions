@@ -1,0 +1,15 @@
+{
+  "function": "diffWaysToCompute",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["2-1-1"], "output": [0, 2]},
+    {"input": ["2*3-4*5"], "output": [-34, -14, -10, -10, 10]},
+    {"input": ["7"], "output": [7]},
+    {"input": ["99"], "output": [99]},
+    {"input": ["1+2"], "output": [3]},
+    {"input": ["2*3*4"], "output": [24, 24]},
+    {"input": ["10-5-2+1"], "output": [2, 4, 6, 8, 8]},
+    {"input": ["0*0-0"], "output": [0, 0]},
+    {"input": ["11*11*11*11"], "output": [14641, 14641, 14641, 14641, 14641]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 242,
+  "title": "Valid Anagram",
+  "slug": "valid-anagram",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Sorting"],
+  "technique": "Letter count array: add for one string, subtract for the other"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 231,
+  "title": "Power of Two",
+  "slug": "power-of-two",
+  "difficulty": "Easy",
+  "tags": ["Math", "Bit Manipulation", "Recursion"],
+  "technique": "Single set bit check with n & (n - 1)"
+}
