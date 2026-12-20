@@ -1,0 +1,8 @@
+{
+  "id": 345,
+  "title": "Reverse Vowels of a String",
+  "slug": "reverse-vowels-of-a-string",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers that skip non-vowels and swap vowels"
+}

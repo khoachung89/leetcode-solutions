@@ -1,0 +1,8 @@
+{
+  "id": 337,
+  "title": "House Robber III",
+  "slug": "house-robber-iii",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Tree", "Depth-First Search", "Binary Tree", "DP on Trees"],
+  "technique": "Post-order tree DP returning (take, skip) per node"
+}

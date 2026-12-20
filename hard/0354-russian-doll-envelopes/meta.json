@@ -1,0 +1,8 @@
+{
+  "id": 354,
+  "title": "Russian Doll Envelopes",
+  "slug": "russian-doll-envelopes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Sorting", "Longest Increasing Subsequence"],
+  "technique": "Sort by width asc / height desc, then LIS on heights with binary search"
+}

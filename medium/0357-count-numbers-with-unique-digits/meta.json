@@ -1,0 +1,8 @@
+{
+  "id": 357,
+  "title": "Count Numbers with Unique Digits",
+  "slug": "count-numbers-with-unique-digits",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming", "Backtracking"],
+  "technique": "Counting by length: 9 * 9 * 8 * ... per number of digits"
+}

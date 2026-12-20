@@ -1,0 +1,12 @@
+{
+  "function": "reverseString",
+  "judge": {"mode": "inplace", "arg": 0},
+  "cases": [
+    {"input": [["h", "e", "l", "l", "o"]], "output": ["o", "l", "l", "e", "h"]},
+    {"input": [["H", "a", "n", "n", "a", "h"]], "output": ["h", "a", "n", "n", "a", "H"]},
+    {"input": [["x"]], "output": ["x"]},
+    {"input": [["a", "b"]], "output": ["b", "a"]},
+    {"input": [["r", "a", "c", "e", "c", "a", "r"]], "output": ["r", "a", "c", "e", "c", "a", "r"]},
+    {"input": [["1", " ", "!", "Z"]], "output": ["Z", "!", " ", "1"]}
+  ]
+}

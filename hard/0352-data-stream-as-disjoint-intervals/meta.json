@@ -1,0 +1,8 @@
+{
+  "id": 352,
+  "title": "Data Stream as Disjoint Intervals",
+  "slug": "data-stream-as-disjoint-intervals",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Binary Search", "Union-Find", "Design", "Data Stream", "Ordered Set"],
+  "technique": "Sorted list of disjoint intervals, binary search and merge with neighbours"
+}

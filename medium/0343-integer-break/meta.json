@@ -1,0 +1,8 @@
+{
+  "id": 343,
+  "title": "Integer Break",
+  "slug": "integer-break",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Greedy split into as many 3s as possible (derived from the DP)"
+}
