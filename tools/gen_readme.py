@@ -49,6 +49,10 @@ def skip_reason(p):
     """Why a catalog problem is not solved here, or None if it should be."""
     if p.get("paidOnly"):
         return "Premium only"
+    if p.get("only") == "pandas":
+        return "pandas only (DataFrame exercise, no JS/TS/C# version)"
+    if p.get("only") == "JavaScript":
+        return "JavaScript only (JS language exercise, no Python/C# version)"
     tags = set(p.get("tags", []))
     if tags and tags <= {"Database"}:
         return "SQL only (no Python/JS/TS/C# version)"
