@@ -1,0 +1,8 @@
+{
+  "id": 1283,
+  "title": "Find the Smallest Divisor Given a Threshold",
+  "slug": "find-the-smallest-divisor-given-a-threshold",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer"
+}

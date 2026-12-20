@@ -1,0 +1,8 @@
+{
+  "id": 1289,
+  "title": "Minimum Falling Path Sum II",
+  "slug": "minimum-falling-path-sum-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Row-by-row DP keeping the two smallest sums"
+}

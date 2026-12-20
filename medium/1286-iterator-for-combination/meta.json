@@ -1,0 +1,8 @@
+{
+  "id": 1286,
+  "title": "Iterator for Combination",
+  "slug": "iterator-for-combination",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking", "Design", "Iterator"],
+  "technique": "Next combination by advancing an index array"
+}

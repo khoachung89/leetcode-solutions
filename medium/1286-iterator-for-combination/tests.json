@@ -1,0 +1,23 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["CombinationIterator", "next", "hasNext", "next", "hasNext", "next", "hasNext"],
+     "args": [["abc", 2], [], [], [], [], [], []],
+     "output": [null, "ab", true, "ac", true, "bc", false]},
+    {"ops": ["CombinationIterator", "hasNext", "next", "hasNext"],
+     "args": [["z", 1], [], [], []],
+     "output": [null, true, "z", false]},
+    {"ops": ["CombinationIterator", "next", "hasNext"],
+     "args": [["abcd", 4], [], []],
+     "output": [null, "abcd", false]},
+    {"ops": ["CombinationIterator", "next", "next", "next", "next", "hasNext"],
+     "args": [["wxyz", 1], [], [], [], [], []],
+     "output": [null, "w", "x", "y", "z", false]},
+    {"ops": ["CombinationIterator", "next", "next", "next", "next", "hasNext", "next", "next", "next", "next", "next", "next", "hasNext"],
+     "args": [["abcde", 3], [], [], [], [], [], [], [], [], [], [], [], []],
+     "output": [null, "abc", "abd", "abe", "acd", true, "ace", "ade", "bcd", "bce", "bde", "cde", false]},
+    {"ops": ["CombinationIterator", "next", "next", "next", "next", "next", "next", "hasNext"],
+     "args": [["bdfh", 2], [], [], [], [], [], [], []],
+     "output": [null, "bd", "bf", "bh", "df", "dh", "fh", false]}
+  ]
+}
