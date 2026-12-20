@@ -1,0 +1,8 @@
+{
+  "id": 1786,
+  "title": "Number of Restricted Paths From First to Last Node",
+  "slug": "number-of-restricted-paths-from-first-to-last-node",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Graph Theory", "Topological Sort", "Heap (Priority Queue)", "Shortest Path", "Dijkstra's Algorithm"],
+  "technique": "Dijkstra from the last node, then DP in order of distance"
+}

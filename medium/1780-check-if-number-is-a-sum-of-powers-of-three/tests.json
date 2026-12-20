@@ -1,0 +1,12 @@
+{
+  "function": "checkPowersOfThree",
+  "cases": [
+    {"input": [12], "output": true},
+    {"input": [91], "output": true},
+    {"input": [21], "output": false},
+    {"input": [1], "output": true},
+    {"input": [2], "output": false},
+    {"input": [6377292], "output": true},
+    {"input": [10000000], "output": false}
+  ]
+}

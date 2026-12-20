@@ -1,0 +1,5 @@
+class Solution:
+    def checkOnesSegment(self, s: str) -> bool:
+        # s starts with '1'; a second block of ones must follow some '0',
+        # so a '0' followed by '1' is exactly what breaks the rule.
+        return "01" not in s

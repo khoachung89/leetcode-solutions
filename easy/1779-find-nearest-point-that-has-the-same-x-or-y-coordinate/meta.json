@@ -1,0 +1,8 @@
+{
+  "id": 1779,
+  "title": "Find Nearest Point That Has the Same X or Y Coordinate",
+  "slug": "find-nearest-point-that-has-the-same-x-or-y-coordinate",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Linear scan keeping the best index"
+}

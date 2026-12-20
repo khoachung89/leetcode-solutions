@@ -1,0 +1,8 @@
+{
+  "id": 1782,
+  "title": "Count Pairs Of Nodes",
+  "slug": "count-pairs-of-nodes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Binary Search", "Graph Theory", "Sorting", "Counting"],
+  "technique": "Two pointers on sorted degrees, then correct connected pairs"
+}

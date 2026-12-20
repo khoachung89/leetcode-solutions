@@ -1,0 +1,8 @@
+{
+  "id": 1774,
+  "title": "Closest Dessert Cost",
+  "slug": "closest-dessert-cost",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Knapsack Problem", "Mixed Knapsack"],
+  "technique": "Backtracking over 0/1/2 of each topping with pruning"
+}

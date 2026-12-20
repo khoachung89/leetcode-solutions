@@ -1,0 +1,11 @@
+{
+  "function": "checkOnesSegment",
+  "cases": [
+    {"input": ["1001"], "output": false},
+    {"input": ["110"], "output": true},
+    {"input": ["1"], "output": true},
+    {"input": ["10"], "output": true},
+    {"input": ["1111000"], "output": true},
+    {"input": ["10101"], "output": false}
+  ]
+}

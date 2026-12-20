@@ -1,0 +1,8 @@
+{
+  "id": 1781,
+  "title": "Sum of Beauty of All Substrings",
+  "slug": "sum-of-beauty-of-all-substrings",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Extend each start, keep 26 running counts"
+}
