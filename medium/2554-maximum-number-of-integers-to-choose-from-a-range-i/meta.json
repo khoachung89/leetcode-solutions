@@ -1,0 +1,8 @@
+{
+  "id": 2554,
+  "title": "Maximum Number of Integers to Choose From a Range I",
+  "slug": "maximum-number-of-integers-to-choose-from-a-range-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Greedy", "Sorting"],
+  "technique": "Greedy: take smallest allowed numbers first"
+}

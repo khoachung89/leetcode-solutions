@@ -1,0 +1,11 @@
+{
+  "function": "makeStringsEqual",
+  "cases": [
+    {"input": ["1010", "0110"], "output": true},
+    {"input": ["11", "00"], "output": false},
+    {"input": ["00", "00"], "output": true},
+    {"input": ["000", "001"], "output": false},
+    {"input": ["1000", "1111"], "output": true},
+    {"input": ["01", "01"], "output": true}
+  ]
+}

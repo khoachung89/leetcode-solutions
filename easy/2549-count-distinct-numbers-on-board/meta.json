@@ -1,0 +1,8 @@
+{
+  "id": 2549,
+  "title": "Count Distinct Numbers on Board",
+  "slug": "count-distinct-numbers-on-board",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Math", "Simulation"],
+  "technique": "Math: x - 1 always divides x mod (x - 1) = 1"
+}

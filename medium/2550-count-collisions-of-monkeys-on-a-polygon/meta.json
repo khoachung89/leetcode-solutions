@@ -1,0 +1,8 @@
+{
+  "id": 2550,
+  "title": "Count Collisions of Monkeys on a Polygon",
+  "slug": "count-collisions-of-monkeys-on-a-polygon",
+  "difficulty": "Medium",
+  "tags": ["Math", "Recursion"],
+  "technique": "Complement counting + fast modular power"
+}

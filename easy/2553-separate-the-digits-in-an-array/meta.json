@@ -1,0 +1,8 @@
+{
+  "id": 2553,
+  "title": "Separate the Digits in an Array",
+  "slug": "separate-the-digits-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Simulation: digits via decimal string"
+}
