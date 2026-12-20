@@ -166,3 +166,28 @@ export class Employee {
     this.subordinates = subordinates === undefined ? [] : subordinates;
   }
 }
+
+// LeetCode 843's Master API: guess(word) returns how many positions of word hold the same letter as
+// the secret, or -1 for a word that is not in the list. The harness supplies the object (built from
+// [words, secret, allowedGuesses] by tools/js/structures.js); a call past allowedGuesses throws.
+export class Master {
+  private words: Set<string>;
+  private secret: string;
+  allowed: number;
+  calls = 0;
+  found = false;
+  constructor(words: string[], secret: string, allowedGuesses: number) {
+    this.words = new Set(words);
+    this.secret = secret;
+    this.allowed = allowedGuesses;
+  }
+  guess(word: string): number {
+    if (++this.calls > this.allowed)
+      throw new Error("master.guess called more than " + this.allowed + " times (allowedGuesses)");
+    if (!this.words.has(word)) return -1;
+    if (word === this.secret) this.found = true;
+    let m = 0;
+    for (let i = 0; i < word.length; i++) if (word[i] === this.secret[i]) m++;
+    return m;
+  }
+}

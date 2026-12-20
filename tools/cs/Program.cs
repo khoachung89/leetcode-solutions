@@ -60,7 +60,8 @@ public static class Harness
         string whole = spec["types"]?["input"]?.GetValue<string>();
         bool intersect = whole == "IntersectLists";
         bool interactive = whole == "BadVersion" || whole == "GuessGame";
-        int argCount = intersect ? 2 : whole == "ListAndNode" || interactive ? 1 : whole == "Rand7" ? 0 : input.Count;
+        bool master = whole == "Master";
+        int argCount = intersect || master ? 2 : whole == "ListAndNode" || interactive ? 1 : whole == "Rand7" ? 0 : input.Count;
         var method = type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
             .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == argCount)
             .FirstOrDefault() ?? throw new Exception("method not found: " + fname);
@@ -68,6 +69,7 @@ public static class Harness
         var argTypes = spec["types"]?["args"]?.AsArray();
         string retType = spec["types"]?["return"]?.GetValue<string>();
         string ArgType(int i) => intersect ? "ListNode" : whole == "ListAndNode" ? "ListAndNode" : interactive ? null
+            : master ? (i == 1 ? "Ignored" : null)
             : argTypes != null && i < argTypes.Count ? argTypes[i]?.GetValue<string>() : null;
         var ctx = new Ctx();
         var callArgs = new object[ps.Length];
@@ -105,6 +107,16 @@ public static class Harness
             game.HarnessCalls = 0;
             game.HarnessLimit = BadVersionCallLimit(n);
             callArgs[0] = n;
+        }
+        else if (master)
+        {
+            // LeetCode 843: [words, secret, allowedGuesses] -> findSecretWord(words, master)
+            var words = input[0].AsArray().Select(w => w.GetValue<string>()).ToList();
+            var api = new Master(words, input[1].GetValue<string>(), input[2].GetValue<int>());
+            callArgs[0] = ToIn(input[0], ps[0].ParameterType);
+            callArgs[1] = api;
+            method.Invoke(target, callArgs); // returns nothing: the result is LeetCode's verdict
+            return new JsonObject { ["ret"] = api.Verdict(), ["args"] = new JsonArray(ToOut(callArgs[0]), null) };
         }
         else
             callArgs = BuildArgs(ps, input, i => ArgType(i), ctx);

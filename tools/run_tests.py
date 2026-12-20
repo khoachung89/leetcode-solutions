@@ -85,6 +85,15 @@ TYPES (arguments and return values; anything else is plain JSON)
                    ...] like a $sample op (judge it with $uniformOver). The case fails if rand7 is called
                    fewer than n times in all (the answer must come from rand7) or more than 100 * n + 100
                    times (the call over the limit throws at once, so an endless loop fails fast).
+  Master           whole input ("types": {"input": "Master"}, LeetCode 843): [words, secret,
+                   allowedGuesses] -> calls the function with (words, master), where master is LeetCode's
+                   Master (tools/structures in every language; C# Guess, alias guess): guess(word) returns
+                   the number of positions where word matches secret, -1 for a word not in words (the
+                   call still counts). The function returns nothing; the result is LeetCode's verdict,
+                   "You guessed the secret word correctly." when secret was guessed, else "Either you took
+                   too many guesses, or you did not find the secret word." A call past allowedGuesses
+                   throws at once (the case fails fast). Bad input (secret not in words, repeated words,
+                   unequal lengths, allowedGuesses < 1) fails the case.
 
 DESIGN TYPES ("design": true)
   "types": {"ctor": [type, ...], "methods": {"name": {"args": [type, ...], "return": type}}}
@@ -143,6 +152,13 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    excluded, all such integers equally likely: each is its own cell when
                                    there are at most 100, else 16 equal-width buckets of lo..hi are
                                    weighted by their allowed integers (710, huge ranges)
+      ["fibonacciSplit", num]      a list of >= 3 integers in 0..2^31 - 1, each the sum of the two before
+                                   it, whose decimal forms joined give num (no leading zeros but "0");
+                                   [] only when no such split exists (the validator searches) (842)
+      ["maxAdvantage", nums1, nums2]  a permutation of nums1 with the most indexes i where it beats
+                                   nums2[i] (the optimum is computed greedily from sorted copies) (870)
+      ["treeOrders", pre, post]    (TreeNode return, read back in level order) a binary tree whose
+                                   preorder and postorder traversals are pre and post (889)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -429,9 +445,15 @@ def _py_run_case(mod, spec, tc):
         args, arg_types = [n], [None]
     elif whole == "Rand7":
         return _py_run_rand7(mod, spec, tc)
+    elif whole == "Master":
+        words, secret, allowed = copy.deepcopy(tc["input"])
+        master = S.Master(list(words), secret, allowed)
+        args, arg_types = [words, master], [None, "Ignored"]
     else:
         args = _py_build_args(copy.deepcopy(tc["input"]), arg_types, ctx)
     ret = getattr(mod.Solution(), spec["function"])(*args)
+    if whole == "Master":  # findSecretWord returns nothing: the result is LeetCode's verdict
+        return {"ret": master.verdict(), "args": [_py_to_out(words), None]}
     if calls is not None and calls[0] > S.interactive_call_limit(args[0]):
         raise RuntimeError(f"{calls[1]} called {calls[0]} times, limit {S.interactive_call_limit(args[0])}")
     ret_out = _py_to_out(ret, types.get("return"), ctx)
@@ -762,11 +784,126 @@ def _v_uniform_ints(got, params, sigmas):
     return None
 
 
+def _int_list(got, what="a list of integers"):
+    """None when got is a list of (non-bool) integers, else a reason."""
+    if isinstance(got, list) and all(isinstance(x, int) and not isinstance(x, bool) for x in got):
+        return None
+    return f"got {_short(got)}, want {what}"
+
+
+def _fib_split_exists(num):
+    """Some split of the digit string num into a Fibonacci-like sequence (842), or None."""
+    cap = 2 ** 31 - 1
+
+    def parts(i):  # every valid number starting at index i: no leading zero (except "0"), < 2^31
+        for j in range(i + 1, len(num) + 1):
+            if num[i] == "0" and j > i + 1:
+                break
+            v = int(num[i:j])
+            if v > cap:
+                break
+            yield v, j
+
+    for a, i in parts(0):
+        for b, j in parts(i):
+            seq, k = [a, b], j
+            while k < len(num):
+                c = seq[-1] + seq[-2]
+                t = str(c)
+                if c > cap or not num.startswith(t, k):
+                    break
+                seq.append(c)
+                k += len(t)
+            if k == len(num) and len(seq) >= 3:
+                return seq
+    return None
+
+
+def _v_fibonacci_split(got, params, sigmas):
+    """[num]: a list of at least 3 integers in 0..2^31 - 1, each (from the third on) the sum of the
+    two before it, whose decimal forms written one after another give num (so no piece has a leading
+    zero, except "0" itself); [] only when num has no such split (842)."""
+    (num,) = params
+    why = _int_list(got)
+    if why:
+        return why
+    if not got:
+        seq = _fib_split_exists(num)
+        return None if seq is None else f"got [], but {_short(num)} splits as {_short(seq)}"
+    if len(got) < 3:
+        return f"got {_short(got)}: a sequence needs at least 3 numbers"
+    for i, x in enumerate(got):
+        if not 0 <= x <= 2 ** 31 - 1:
+            return f"got {_short(got)}: item {i} = {x} is outside 0..2^31 - 1"
+    for i in range(2, len(got)):
+        if got[i] != got[i - 1] + got[i - 2]:
+            return f"got {_short(got)}: item {i} = {got[i]} is not {got[i - 2]} + {got[i - 1]}"
+    joined = "".join(str(x) for x in got)
+    if joined != num:
+        return f"got {_short(got)}: its digits read {_short(joined)}, not {_short(num)}"
+    return None
+
+
+def _v_max_advantage(got, params, sigmas):
+    """[nums1, nums2]: a permutation of nums1 whose advantage over nums2 (the number of indexes i
+    with got[i] > nums2[i]) is the largest any permutation reaches (870). The optimum is computed
+    greedily: sorted ascending, each value of nums1 beats the smallest unbeaten value of nums2 if it can."""
+    a, b = params
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) != len(b) or sorted(got) != sorted(a):
+        return f"got {_short(got)}, not a permutation of nums1 = {_short(a)}"
+    best, j = 0, 0
+    sb = sorted(b)
+    for x in sorted(a):
+        if x > sb[j]:
+            best += 1
+            j += 1
+    have = sum(1 for x, y in zip(got, b) if x > y)
+    if have != best:
+        return f"got {_short(got)}: advantage {have} over nums2 = {_short(b)}, but {best} is possible"
+    return None
+
+
+def _v_tree_orders(got, params, sigmas):
+    """[preorder, postorder] (return type TreeNode, read back in level order): a binary tree whose
+    preorder and postorder traversals are exactly these lists (889, where several trees can fit)."""
+    import structures as S
+    pre, post = params
+    if not isinstance(got, list):
+        return f"got {_short(got)}, want a tree in level order"
+    try:
+        root = S.build_tree(got)
+    except Exception as e:  # noqa: BLE001
+        return f"got {_short(got)}, not a tree in level order ({e})"
+    have_pre, have_post = [], []
+    stack = [(root, False)] if root is not None else []
+    while stack:  # iterative, so a deep chain does not hit the recursion limit
+        n, done = stack.pop()
+        if done:
+            have_post.append(n.val)
+            continue
+        have_pre.append(n.val)
+        stack.append((n, True))
+        for c in (n.right, n.left):
+            if c is not None:
+                stack.append((c, False))
+    if have_pre != pre:
+        return f"got {_short(got)}: its preorder is {_short(have_pre)}, want {_short(pre)}"
+    if have_post != post:
+        return f"got {_short(got)}: its postorder is {_short(have_post)}, want {_short(post)}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
     "respectsOrder": (_v_respects_order, 2),
     "uniformInts": (_v_uniform_ints, 3),
+    "fibonacciSplit": (_v_fibonacci_split, 1),
+    "maxAdvantage": (_v_max_advantage, 2),
+    "treeOrders": (_v_tree_orders, 2),
 }
 
 

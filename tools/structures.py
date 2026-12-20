@@ -582,3 +582,44 @@ def rand7_call_limit(n) -> int:
     """Most rand7 calls n rand10 calls may make (LeetCode 470): generous, 100 per call plus 100
     (rejection sampling needs about 2.45 on average)."""
     return 100 * int(n) + 100
+
+
+MASTER_FOUND = "You guessed the secret word correctly."
+MASTER_NOT_FOUND = "Either you took too many guesses, or you did not find the secret word."
+
+
+class Master:
+    """LeetCode 843's Master: guess(word) returns how many positions of word hold the same letter as the
+    secret, or -1 for a word that is not in the list (that call still counts). The harness builds it
+    from the input [words, secret, allowedGuesses]; a call past allowedGuesses raises at once."""
+
+    def __init__(self, words, secret, allowed_guesses):
+        if not isinstance(words, list) or not all(isinstance(w, str) for w in words):
+            raise ValueError("Master: words must be a list of strings")
+        if len(set(words)) != len(words):
+            raise ValueError("Master: words must be distinct")
+        if secret not in words:
+            raise ValueError("Master: secret must be one of the words")
+        if any(len(w) != len(secret) for w in words):
+            raise ValueError("Master: every word must have the secret's length")
+        if not isinstance(allowed_guesses, int) or allowed_guesses < 1:
+            raise ValueError("Master: allowedGuesses must be a positive integer")
+        self._words = set(words)
+        self._secret = secret
+        self.allowed = allowed_guesses
+        self.calls = 0
+        self.found = False
+
+    def guess(self, word: str) -> int:
+        self.calls += 1
+        if self.calls > self.allowed:  # stop at once instead of letting a long search run
+            raise RuntimeError(f"master.guess called more than {self.allowed} times (allowedGuesses)")
+        if word not in self._words:
+            return -1
+        if word == self._secret:
+            self.found = True
+        return sum(a == b for a, b in zip(word, self._secret))
+
+    def verdict(self) -> str:
+        """LeetCode's judge message: found when the secret was guessed within allowedGuesses."""
+        return MASTER_FOUND if self.found else MASTER_NOT_FOUND

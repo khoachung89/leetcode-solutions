@@ -1,0 +1,8 @@
+{
+  "id": 894,
+  "title": "All Possible Full Binary Trees",
+  "slug": "all-possible-full-binary-trees",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Tree", "Recursion", "Memoization", "Binary Tree"],
+  "technique": "Memoized recursion over odd left-subtree sizes"
+}
