@@ -1,0 +1,12 @@
+{
+  "function": "minStartValue",
+  "cases": [
+    {"input": [[-3, 2, -3, 4, 2]], "output": 5},
+    {"input": [[1, 2]], "output": 1},
+    {"input": [[1, -2, -3]], "output": 5},
+    {"input": [[-1]], "output": 2},
+    {"input": [[100]], "output": 1},
+    {"input": [[-100, -100, -100]], "output": 301},
+    {"input": [[5, -5, -1, 10]], "output": 2}
+  ]
+}

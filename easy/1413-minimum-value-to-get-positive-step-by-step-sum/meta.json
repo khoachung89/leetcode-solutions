@@ -1,0 +1,8 @@
+{
+  "id": 1413,
+  "title": "Minimum Value to Get Positive Step by Step Sum",
+  "slug": "minimum-value-to-get-positive-step-by-step-sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Minimum prefix sum"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "entityParser",
+  "cases": [
+    {"input": ["&amp; is an HTML entity but &ambassador; is not."], "output": "& is an HTML entity but &ambassador; is not."},
+    {"input": ["and I quote: &quot;...&quot;"], "output": "and I quote: \"...\""},
+    {"input": ["&amp;gt;"], "output": "&gt;"},
+    {"input": ["no entities here"], "output": "no entities here"},
+    {"input": ["&&&lt;&"], "output": "&&<&"},
+    {"input": ["x &gt y &frasl;&apos;&lt;"], "output": "x &gt y /'<"},
+    {"input": ["&fras"], "output": "&fras"}
+  ]
+}
