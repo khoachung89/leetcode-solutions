@@ -1,6 +1,6 @@
 # Medium problems
 
-395 solved. Back to the [main index](../README.md).
+449 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -399,3 +399,57 @@
 | 894 | [All Possible Full Binary Trees](0894-all-possible-full-binary-trees/solution.md) | Medium | Dynamic Programming, Tree, Recursion, Memoization, Binary Tree | Memoized recursion over odd left-subtree sizes |
 | 898 | [Bitwise ORs of Subarrays](0898-bitwise-ors-of-subarrays/solution.md) | Medium | Array, Dynamic Programming, Bit Manipulation | Set of ORs of subarrays ending here (at most ~30 values), rolled forward |
 | 900 | [RLE Iterator](0900-rle-iterator/solution.md) | Medium | Array, Design, Counting, Iterator | Pointer into the run-length pairs, consuming counts in place |
+| 901 | [Online Stock Span](0901-online-stock-span/solution.md) | Medium | Stack, Design, Monotonic Stack, Data Stream | Monotonic decreasing stack of (price, span) pairs |
+| 904 | [Fruit Into Baskets](0904-fruit-into-baskets/solution.md) | Medium | Array, Hash Table, Sliding Window | Sliding window holding at most two fruit types |
+| 907 | [Sum of Subarray Minimums](0907-sum-of-subarray-minimums/solution.md) | Medium | Array, Dynamic Programming, Stack, Monotonic Stack | Monotonic stack: count subarrays where each element is the minimum |
+| 909 | [Snakes and Ladders](0909-snakes-and-ladders/solution.md) | Medium | Array, Breadth-First Search, Matrix | BFS over squares with boustrophedon index mapping |
+| 910 | [Smallest Range II](0910-smallest-range-ii/solution.md) | Medium | Array, Math, Greedy, Sorting | Sort, then try every split point between raised and lowered parts |
+| 911 | [Online Election](0911-online-election/solution.md) | Medium | Array, Hash Table, Binary Search, Design | Precompute the leader at each vote time, binary search per query |
+| 912 | [Sort an Array](0912-sort-an-array/solution.md) | Medium | Array, Divide and Conquer, Sorting, Heap (Priority Queue), Merge Sort, Bucket Sort, Radix Sort, Counting Sort | Merge sort with a reusable buffer |
+| 915 | [Partition Array into Disjoint Intervals](0915-partition-array-into-disjoint-intervals/solution.md) | Medium | Array | One pass tracking left-part max and running max |
+| 916 | [Word Subsets](0916-word-subsets/solution.md) | Medium | Array, Hash Table, String | Merge requirements into per-letter max counts |
+| 918 | [Maximum Sum Circular Subarray](0918-maximum-sum-circular-subarray/solution.md) | Medium | Array, Divide and Conquer, Dynamic Programming, Queue, Monotonic Queue | Kadane for max and min, wrap = total - min |
+| 919 | [Complete Binary Tree Inserter](0919-complete-binary-tree-inserter/solution.md) | Medium | Tree, Breadth-First Search, Design, Binary Tree | Level-order array of nodes; parent of index i is (i - 1) / 2 |
+| 921 | [Minimum Add to Make Parentheses Valid](0921-minimum-add-to-make-parentheses-valid/solution.md) | Medium | String, Stack, Greedy, Bracket Sequences | Greedy balance counter |
+| 923 | [3Sum With Multiplicity](0923-3sum-with-multiplicity/solution.md) | Medium | Array, Hash Table, Two Pointers, Sorting, Counting | Count values, enumerate value triples, combinatorics |
+| 926 | [Flip String to Monotone Increasing](0926-flip-string-to-monotone-increasing/solution.md) | Medium | String, Dynamic Programming | One-pass DP with count of ones |
+| 930 | [Binary Subarrays With Sum](0930-binary-subarrays-with-sum/solution.md) | Medium | Array, Hash Table, Sliding Window, Prefix Sum | Prefix sums with a count of earlier prefixes |
+| 931 | [Minimum Falling Path Sum](0931-minimum-falling-path-sum/solution.md) | Medium | Array, Dynamic Programming, Matrix | Row-by-row DP over the three cells above |
+| 932 | [Beautiful Array](0932-beautiful-array/solution.md) | Medium | Array, Math, Divide and Conquer | Divide and conquer: odd half then even half, built by the maps 2x - 1 and 2x |
+| 934 | [Shortest Bridge](0934-shortest-bridge/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Matrix | DFS to mark one island, then multi-source BFS |
+| 935 | [Knight Dialer](0935-knight-dialer/solution.md) | Medium | Dynamic Programming | DP over the last digit, one layer per length |
+| 937 | [Reorder Data in Log Files](0937-reorder-data-in-log-files/solution.md) | Medium | Array, String, Sorting | Partition, then sort with a composite key |
+| 939 | [Minimum Area Rectangle](0939-minimum-area-rectangle/solution.md) | Medium | Array, Hash Table, Math, Geometry, Sorting | Diagonal pairs with a hash set of points |
+| 945 | [Minimum Increment to Make Array Unique](0945-minimum-increment-to-make-array-unique/solution.md) | Medium | Array, Greedy, Sorting, Counting | Sort, then greedy next free value |
+| 946 | [Validate Stack Sequences](0946-validate-stack-sequences/solution.md) | Medium | Array, Stack, Simulation | Stack simulation with greedy pops |
+| 947 | [Most Stones Removed with Same Row or Column](0947-most-stones-removed-with-same-row-or-column/solution.md) | Medium | Hash Table, Depth-First Search, Union-Find, Graph Theory, Bipartite Graph | Union-find on rows and columns |
+| 948 | [Bag of Tokens](0948-bag-of-tokens/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting | Greedy two pointers on sorted tokens |
+| 949 | [Largest Time for Given Digits](0949-largest-time-for-given-digits/solution.md) | Medium | Array, String, Backtracking, Enumeration | Enumerate all digit permutations |
+| 950 | [Reveal Cards In Increasing Order](0950-reveal-cards-in-increasing-order/solution.md) | Medium | Array, Queue, Sorting, Simulation | Queue simulation of positions |
+| 951 | [Flip Equivalent Binary Trees](0951-flip-equivalent-binary-trees/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Recursive pairing of subtrees (iterative stack) |
+| 954 | [Array of Doubled Pairs](0954-array-of-doubled-pairs/solution.md) | Medium | Array, Hash Table, Greedy, Sorting | Greedy pairing by absolute value with counts |
+| 955 | [Delete Columns to Make Sorted II](0955-delete-columns-to-make-sorted-ii/solution.md) | Medium | Array, String, Greedy | Greedy columns with settled-pair flags |
+| 957 | [Prison Cells After N Days](0957-prison-cells-after-n-days/solution.md) | Medium | Array, Hash Table, Math, Bit Manipulation, Floyd's Cycle Finding Algorithm | Bitmask simulation with cycle detection |
+| 958 | [Check Completeness of a Binary Tree](0958-check-completeness-of-a-binary-tree/solution.md) | Medium | Tree, Breadth-First Search, Binary Tree | BFS that stops trusting nodes after the first gap |
+| 959 | [Regions Cut By Slashes](0959-regions-cut-by-slashes/solution.md) | Medium | Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Planar Graph | Union-find over four triangles per cell |
+| 962 | [Maximum Width Ramp](0962-maximum-width-ramp/solution.md) | Medium | Array, Two Pointers, Stack, Monotonic Stack | Decreasing stack of start candidates, scan ends from the right |
+| 963 | [Minimum Area Rectangle II](0963-minimum-area-rectangle-ii/solution.md) | Medium | Array, Hash Table, Math, Geometry | Group point pairs as diagonals by midpoint and length |
+| 966 | [Vowel Spellchecker](0966-vowel-spellchecker/solution.md) | Medium | Array, Hash Table, String | Three hash lookups: exact, lowercase, vowel-masked |
+| 967 | [Numbers With Same Consecutive Differences](0967-numbers-with-same-consecutive-differences/solution.md) | Medium | Backtracking, Breadth-First Search | BFS that appends one digit per level |
+| 969 | [Pancake Sorting](0969-pancake-sorting/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting | Two flips per size bring the largest unsorted value to its place |
+| 970 | [Powerful Integers](0970-powerful-integers/solution.md) | Medium | Hash Table, Math, Enumeration | Enumerate the few powers of each base into a set |
+| 971 | [Flip Binary Tree To Match Preorder Traversal](0971-flip-binary-tree-to-match-preorder-traversal/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Preorder DFS that flips exactly when the right child is next in voyage |
+| 973 | [K Closest Points to Origin](0973-k-closest-points-to-origin/solution.md) | Medium | Array, Math, Divide and Conquer, Geometry, Sorting, Heap (Priority Queue), Quickselect, K-D Tree | Quickselect on squared distance |
+| 974 | [Subarray Sums Divisible by K](0974-subarray-sums-divisible-by-k/solution.md) | Medium | Array, Hash Table, Prefix Sum | Prefix sums counted by remainder mod k |
+| 978 | [Longest Turbulent Subarray](0978-longest-turbulent-subarray/solution.md) | Medium | Array, Dynamic Programming, Sliding Window | DP with two states: last step up or last step down |
+| 979 | [Distribute Coins in Binary Tree](0979-distribute-coins-in-binary-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order DFS returning each subtree's coin surplus |
+| 981 | [Time Based Key-Value Store](0981-time-based-key-value-store/solution.md) | Medium | Hash Table, String, Binary Search, Design | Hash map of append-only timestamp lists with binary search |
+| 983 | [Minimum Cost For Tickets](0983-minimum-cost-for-tickets/solution.md) | Medium | Array, Dynamic Programming | Bottom-up DP over calendar days, last pass ending today |
+| 984 | [String Without AAA or BBB](0984-string-without-aaa-or-bbb/solution.md) | Medium | String, Greedy | Greedy: write the more plentiful letter unless it would make three in a row |
+| 985 | [Sum of Even Numbers After Queries](0985-sum-of-even-numbers-after-queries/solution.md) | Medium | Array, Simulation | Maintain the running even sum, adjusting only the changed element |
+| 986 | [Interval List Intersections](0986-interval-list-intersections/solution.md) | Medium | Array, Two Pointers, Sweep Line | Two pointers, advancing the interval that ends first |
+| 988 | [Smallest String Starting From Leaf](0988-smallest-string-starting-from-leaf/solution.md) | Medium | String, Backtracking, Tree, Depth-First Search, Binary Tree | DFS carrying the leaf-to-root string, compare full strings at leaves |
+| 990 | [Satisfiability of Equality Equations](0990-satisfiability-of-equality-equations/solution.md) | Medium | Array, String, Union-Find, Graph Theory | Union-find: merge on ==, then check every != |
+| 991 | [Broken Calculator](0991-broken-calculator/solution.md) | Medium | Math, Greedy | Greedy in reverse: halve the target when even, else add 1 |
+| 994 | [Rotting Oranges](0994-rotting-oranges/solution.md) | Medium | Array, Breadth-First Search, Matrix | Multi-source BFS, one level per minute |
+| 998 | [Maximum Binary Tree II](0998-maximum-binary-tree-ii/solution.md) | Medium | Tree, Binary Tree | Walk the right spine and splice in the new node |

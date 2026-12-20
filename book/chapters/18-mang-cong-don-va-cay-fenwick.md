@@ -51,6 +51,8 @@ flowchart TD
 | 798 | [Smallest Rotation with Highest Score](#p0798) | Khó | Difference array over rotations (each element scores on a cyclic range of k) |
 | 848 | [Shifting Letters](#p0848) | Trung bình | Suffix sum of shifts, kept modulo 26 |
 | 850 | [Rectangle Area II](#p0850) | Khó | Sweep line over x with coordinate-compressed y coverage counts |
+| 915 | [Partition Array into Disjoint Intervals](#p0915) | Trung bình | One pass tracking left-part max and running max |
+| 974 | [Subarray Sums Divisible by K](#p0974) | Trung bình | Prefix sums counted by remainder mod k |
 
 ---
 
@@ -529,7 +531,7 @@ Chú ý nhánh "Không": ta **không** cập nhật `first[rem]`, vì vị trí 
 ### Bài nâng cao gợi ý
 
 - [560. Subarray Sum Equals K](#p0560): cùng mẫu, nhưng đếm số đoạn có tổng đúng bằng k.
-- [974. Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/): đếm số đoạn chia hết cho k; cần xử lý phần dư âm.
+- [974. Subarray Sums Divisible by K](#p0974): đếm số đoạn chia hết cho k; cần xử lý phần dư âm.
 - [525. Contiguous Array](#p0525): đoạn dài nhất có tổng 0 sau khi đổi 0 thành -1.
 
 ### Bài liên quan (cùng tag)
@@ -618,10 +620,10 @@ flowchart TD
 
 - [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
 - [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
-- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
 
 ---
 
@@ -692,17 +694,17 @@ flowchart TD
 
 - [523. Continuous Subarray Sum](#p0523): cùng mẫu nhưng khóa là tiền tố modulo k.
 - [525. Contiguous Array](#p0525): đổi 0 thành -1 rồi tìm đoạn tổng 0 dài nhất bằng tiền tố.
-- [974. Subarray Sums Divisible by K](https://leetcode.com/problems/subarray-sums-divisible-by-k/): đếm đoạn có tổng chia hết cho k, cần chuẩn hóa số dư âm.
+- [974. Subarray Sums Divisible by K](#p0974): đếm đoạn có tổng chia hết cho k, cần chuẩn hóa số dư âm.
 - [437. Path Sum III](13-cay-nhi-phan.md#p0437): đưa cùng mẫu tiền tố + bảng băm lên đường đi trong cây.
 
 ### Bài liên quan (cùng tag)
 
 - [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
 - [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
-- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
 
 ---
 
@@ -1194,3 +1196,170 @@ Chú ý thứ tự: **cộng diện tích trước, cập nhật sau**, vì dả
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Ordered Set, Segment Tree)
 - [699. Falling Squares](#p0699) (Array, Ordered Set, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p0915"></a>915. Partition Array into Disjoint Intervals
+
+**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-into-disjoint-intervals/) · [Lời giải 4 ngôn ngữ](../../medium/0915-partition-array-into-disjoint-intervals/)
+
+### Bài toán hỏi gì
+
+Cắt mảng thành hai phần liền nhau, đều khác rỗng, sao cho mọi phần tử bên trái đều không lớn hơn mọi phần tử bên phải. Trả về độ dài nhỏ nhất có thể của phần trái (đề đảm bảo luôn cắt được).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí cắt `k`, tính `max(trái)` và `min(phải)` bằng cách quét lại, mất O(n²).
+- **Điều kiện cắt hợp lệ** chỉ là một bất đẳng thức: `max(nums[0..k-1]) <= min(nums[k..n-1])`. Tính trước mảng **min hậu tố** và **max tiền tố** là có O(n) thời gian, O(n) bộ nhớ. Đã đủ tốt.
+- **Câu hỏi để bỏ mảng phụ:** thay vì kiểm tra từng điểm cắt, hãy để phần trái **tự lớn lên khi bị ép**. Giữ `leftMax` là max của phần trái hiện tại. Gặp một số `x < leftMax` thì `x` không thể nằm bên phải (nó nhỏ hơn một phần tử bên trái), nên phần trái **bắt buộc** phải kéo dài tới `x`. Khi đó mọi thứ trước `x` đều thuộc phần trái, nên `leftMax` mới bằng max của **toàn bộ những gì đã thấy**.
+- Vì vậy chỉ cần thêm một biến `seenMax` chạy song song. Phần trái chỉ mở rộng khi bị buộc, nên độ dài cuối cùng là nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Max tiền tố, min hậu tố.
+- Tư duy "bất biến" khi duyệt một lượt: biến nào mô tả trạng thái nào.
+- Bài cùng mẫu tiền tố/hậu tố: [42. Trapping Rain Water](02-hai-con-tro.md#p0042).
+
+### Ý tưởng và sơ đồ
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart TD
+    A["Đọc x = nums[i]<br/>seenMax = max(seenMax, x)"] --> Q{"x < leftMax?"}
+    Q -- "Có" --> B["x buộc phải ở bên trái<br/>length = i + 1<br/>leftMax = seenMax"]
+    Q -- "Không" --> C["Giữ nguyên điểm cắt"]
+    B --> N["Sang i + 1"]
+    C --> N
+```
+
+Lần theo `nums = [5, 0, 3, 8, 6]`:
+
+```mermaid
+flowchart LR
+    S["Khởi đầu<br/>leftMax = 5, seenMax = 5<br/>length = 1"] --> A["x = 0 nhỏ hơn 5<br/>length = 2, leftMax = 5"]
+    A --> B["x = 3 nhỏ hơn 5<br/>length = 3, leftMax = 5"]
+    B --> C["x = 8<br/>seenMax = 8, không đổi"]
+    C --> D["x = 6, không nhỏ hơn 5<br/>seenMax = 8, không đổi"]
+    D --> R(["Đáp án 3: [5,0,3] | [8,6]"])
+```
+
+Chú ý: `seenMax` đã lên 8 nhưng `leftMax` vẫn là 5. Nếu sau đó gặp số 4, phần trái phải kéo tới số 4 và lúc đó `leftMax` mới nhảy lên 8, vì số 8 cũng bị kéo vào trái.
+
+### Các bước giải
+
+1. `leftMax = seenMax = nums[0]`, `length = 1`.
+2. Với mỗi `i` từ 1: cập nhật `seenMax = max(seenMax, nums[i])`.
+3. Nếu `nums[i] < leftMax`: `length = i + 1`, `leftMax = seenMax`.
+4. Trả về `length`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ vài biến.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "mọi phần tử trái ≤ mọi phần tử phải" rút gọn thành **max trái ≤ min phải**.
+- Mẹo "**mở rộng khi bị ép**": giữ một biên và chỉ đẩy nó khi có phần tử vi phạm, đồng thời giữ thêm max của mọi thứ đã thấy để cập nhật biên.
+- Phải dùng **nhỏ hơn hẳn** (`<`): số bằng `leftMax` vẫn được nằm bên phải; dùng `<=` sẽ cho phần trái dài hơn cần thiết.
+- Nếu chưa nghĩ ra cách O(1), phương án hai mảng tiền tố/hậu tố vẫn đúng và an toàn.
+
+### Bài nâng cao gợi ý
+
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): đếm số đoạn cắt được, cùng điều kiện max tiền tố so với phần còn lại.
+- [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768): bản có phần tử lặp, cần so max tiền tố với min hậu tố.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): dùng max tiền tố và max hậu tố để tính lượng nước đọng.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p0974"></a>974. Subarray Sums Divisible by K
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/subarray-sums-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../medium/0974-subarray-sums-divisible-by-k/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con liên tiếp, khác rỗng, có tổng chia hết cho `k`. Mảng có thể chứa số âm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp đầu–cuối, tính tổng bằng tổng tiền tố: O(n²). Với n tới 3·10⁴ là quá chậm.
+- **Biến đổi điều kiện:** gọi `P[i]` là tổng `i` phần tử đầu (`P[0] = 0`). Tổng đoạn `nums[i..j]` là `P[j+1] - P[i]`. Hiệu này chia hết cho `k` **khi và chỉ khi** `P[j+1]` và `P[i]` có **cùng số dư** khi chia cho `k`.
+- Vậy bài toán thật ra là: *có bao nhiêu cặp tiền tố cùng số dư?* Không cần nhìn vào đoạn nào cả.
+- Khi đi tới tiền tố mới có số dư `r`, nó ghép được với **mọi** tiền tố trước đó có số dư `r`. Chỉ cần một bảng đếm `count[r]`, và vì số dư nằm trong `0..k-1` nên bảng đếm là một mảng kích thước `k`, không cần bảng băm.
+- **Bẫy số âm:** trong JS/TS/C#, `-7 % 5 = -2`, không phải `3`. Hai số dư `-2` và `3` thực chất cùng lớp nhưng sẽ bị đếm vào hai ô khác nhau. Phải chuẩn hóa: `((x % k) + k) % k`. Python thì `%` đã cho kết quả không âm.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố ([560. Subarray Sum Equals K](#p0560) là bài cùng khuôn).
+- Đồng dư: `a ≡ b (mod k)` khi `a - b` chia hết cho `k`.
+- Cách `%` hoạt động với số âm trong từng ngôn ngữ.
+
+### Ý tưởng và sơ đồ
+
+Mẫu tư duy: **đếm cặp có cùng "dấu vân tay"**. Dấu vân tay ở đây là số dư của tiền tố.
+
+```mermaid
+flowchart LR
+    A["Tổng đoạn i..j<br/>= P[j+1] - P[i]"] --> B{"Chia hết cho k?"}
+    B --> C["P[j+1] mod k<br/>= P[i] mod k"]
+    C --> D["Đếm cặp tiền tố<br/>cùng số dư"]
+```
+
+Ví dụ `nums = [4, 5, 0, -2, -3, 1]`, `k = 5`. Số dư các tiền tố (kể cả tiền tố rỗng):
+
+```mermaid
+flowchart LR
+    S["P0 = 0<br/>dư 0<br/>count[0] = 1"] --> A["+4: dư 4<br/>cộng count[4] = 0"]
+    A --> B["+5: dư 4<br/>cộng 1"]
+    B --> C["+0: dư 4<br/>cộng 2"]
+    C --> D["-2: dư 2<br/>cộng 0"]
+    D --> E["-3: dư 4<br/>cộng 3"]
+    E --> F["+1: dư 0<br/>cộng 1"]
+    F --> R(["Tổng = 7"])
+```
+
+Lớp dư 4 có 4 tiền tố, cho C(4, 2) = 6 cặp; lớp dư 0 có 2 tiền tố, cho 1 cặp: tổng 7.
+
+### Các bước giải
+
+1. Tạo mảng `count` kích thước `k`, đặt `count[0] = 1` (tiền tố rỗng).
+2. Duyệt mảng, cập nhật `prefix = (prefix + x) mod k`, chuẩn hóa về không âm.
+3. Cộng `count[prefix]` vào đáp án, rồi tăng `count[prefix]`.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k), một lượt duyệt cộng khởi tạo mảng đếm.
+- **Bộ nhớ:** O(k).
+
+### Sau bài này bạn nên biết
+
+- "Tổng đoạn chia hết cho k" ⇔ "hai tiền tố cùng số dư". Đây là mẫu chung cho mọi điều kiện dạng `P[j] - P[i] ∈ một lớp`.
+- **Khởi tạo `count[0] = 1`** để đếm cả các đoạn bắt đầu từ đầu mảng; quên dòng này là lỗi kinh điển.
+- Luôn chuẩn hóa số dư khi có số âm (trừ Python).
+- Khi khóa bị chặn trong một khoảng nhỏ, dùng mảng thay cho bảng băm.
+
+### Bài nâng cao gợi ý
+
+- [560. Subarray Sum Equals K](#p0560): cùng ý tưởng nhưng điều kiện là tổng bằng đúng `k`, khóa là chính tổng tiền tố.
+- [523. Continuous Subarray Sum](#p0523): thêm ràng buộc độ dài ít nhất 2, cần lưu vị trí xuất hiện đầu tiên của mỗi số dư.
+- [1590. Make Sum Divisible by P](https://leetcode.com/problems/make-sum-divisible-by-p/): tìm đoạn ngắn nhất cần bỏ để tổng còn lại chia hết, kết hợp số dư và vị trí gần nhất.
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)

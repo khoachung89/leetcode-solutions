@@ -1,6 +1,6 @@
 # Hard problems
 
-142 solved. Back to the [main index](../README.md).
+167 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -146,3 +146,28 @@
 | 891 | [Sum of Subsequence Widths](0891-sum-of-subsequence-widths/solution.md) | Hard | Array, Math, Sorting | Sort, then count each element's contribution as max minus as min with powers of two |
 | 895 | [Maximum Frequency Stack](0895-maximum-frequency-stack/solution.md) | Hard | Hash Table, Stack, Design, Ordered Set | One stack per frequency level plus a count map |
 | 899 | [Orderly Queue](0899-orderly-queue/solution.md) | Hard | Math, String, Sorting, Lexicographically Minimal String Rotation | Case split: k = 1 gives the minimal rotation, k >= 2 allows sorting |
+| 902 | [Numbers At Most N Given Digit Set](0902-numbers-at-most-n-given-digit-set/solution.md) | Hard | Array, Math, String, Binary Search, Dynamic Programming | Count shorter numbers by powers, then walk the digits of n |
+| 903 | [Valid Permutations for DI Sequence](0903-valid-permutations-for-di-sequence/solution.md) | Hard | String, Dynamic Programming, Prefix Sum | DP over the rank of the last element with prefix sums |
+| 906 | [Super Palindromes](0906-super-palindromes/solution.md) | Hard | Math, String, Enumeration | Enumerate palindromic roots from their halves and test the squares |
+| 913 | [Cat and Mouse](0913-cat-and-mouse/solution.md) | Hard | Math, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Minimax, Game Theory, Zero-Sum Game | Retrograde BFS over (mouse, cat, turn) states |
+| 920 | [Number of Music Playlists](0920-number-of-music-playlists/solution.md) | Hard | Math, Dynamic Programming, Combinatorics | DP over length and distinct songs used |
+| 924 | [Minimize Malware Spread](0924-minimize-malware-spread/solution.md) | Hard | Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Union-find components, count infected per component |
+| 927 | [Three Equal Parts](0927-three-equal-parts/solution.md) | Hard | Array, Math | Count ones, align three pointers from each part's first one |
+| 928 | [Minimize Malware Spread II](0928-minimize-malware-spread-ii/solution.md) | Hard | Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Union-find on clean nodes, count infected neighbours per component |
+| 936 | [Stamping The Sequence](0936-stamping-the-sequence/solution.md) | Hard | String, Stack, Greedy, Queue | Reverse greedy: un-stamp matching windows with a queue |
+| 940 | [Distinct Subsequences II](0940-distinct-subsequences-ii/solution.md) | Hard | String, Dynamic Programming | DP counting distinct subsequences by last letter |
+| 943 | [Find the Shortest Superstring](0943-find-the-shortest-superstring/solution.md) | Hard | Array, String, Dynamic Programming, Bit Manipulation, Bitmask, Hamiltonian Path | Bitmask DP over (used words, last word) maximizing overlap |
+| 952 | [Largest Component Size by Common Factor](0952-largest-component-size-by-common-factor/solution.md) | Hard | Array, Hash Table, Math, Union-Find, Number Theory, Prime Factorization | Union-find through prime factors |
+| 956 | [Tallest Billboard](0956-tallest-billboard/solution.md) | Hard | Array, Dynamic Programming, Meet in the Middle, Knapsack Problem, 0-1 Knapsack | DP over height difference (0-1 knapsack) |
+| 960 | [Delete Columns to Make Sorted III](0960-delete-columns-to-make-sorted-iii/solution.md) | Hard | Array, String, Dynamic Programming | Longest increasing subsequence over columns |
+| 964 | [Least Operators to Express Number](0964-least-operators-to-express-number/solution.md) | Hard | Math, Dynamic Programming, Memoization | Digit DP in base x with exact and carry states |
+| 968 | [Binary Tree Cameras](0968-binary-tree-cameras/solution.md) | Hard | Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees | Greedy post-order with three node states |
+| 972 | [Equal Rational Numbers](0972-equal-rational-numbers/solution.md) | Hard | Math, String | Convert each decimal to an exact reduced fraction |
+| 975 | [Odd Even Jump](0975-odd-even-jump/solution.md) | Hard | Array, Dynamic Programming, Stack, Sorting, Monotonic Stack, Ordered Set | Next-jump targets via sorted indices and a monotonic stack, then DP from the right |
+| 980 | [Unique Paths III](0980-unique-paths-iii/solution.md) | Hard | Array, Backtracking, Bit Manipulation, Matrix, Hamiltonian Path | Backtracking DFS counting the cells still to visit |
+| 982 | [Triples with Bitwise AND Equal To Zero](0982-triples-with-bitwise-and-equal-to-zero/solution.md) | Hard | Array, Hash Table, Bit Manipulation | Count pair ANDs, then sum over subsets for the third element |
+| 987 | [Vertical Order Traversal of a Binary Tree](0987-vertical-order-traversal-of-a-binary-tree/solution.md) | Hard | Hash Table, Tree, Depth-First Search, Breadth-First Search, Sorting, Binary Tree | DFS with coordinates, then sort by (column, row, value) |
+| 992 | [Subarrays with K Different Integers](0992-subarrays-with-k-different-integers/solution.md) | Hard | Array, Hash Table, Sliding Window, Counting | Sliding window: atMost(k) - atMost(k - 1) |
+| 995 | [Minimum Number of K Consecutive Bit Flips](0995-minimum-number-of-k-consecutive-bit-flips/solution.md) | Hard | Array, Bit Manipulation, Queue, Sliding Window, Prefix Sum, Brute-Force Search | Greedy left-to-right flips with a difference array of active flips |
+| 996 | [Number of Squareful Arrays](0996-number-of-squareful-arrays/solution.md) | Hard | Array, Hash Table, Math, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask | Backtracking over distinct permutations with square-sum pruning |
+| 1000 | [Minimum Cost to Merge Stones](1000-minimum-cost-to-merge-stones/solution.md) | Hard | Array, Dynamic Programming, Prefix Sum | Interval DP with splits stepping by k - 1 and prefix sums |

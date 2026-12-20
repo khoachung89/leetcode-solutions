@@ -86,6 +86,15 @@ flowchart TD
 | 864 | [Shortest Path to Get All Keys](#p0864) | Khó | BFS over (cell, collected-keys bitmask) states |
 | 882 | [Reachable Nodes In Subdivided Graph](#p0882) | Khó | Dijkstra, then count partial walks along each edge |
 | 886 | [Possible Bipartition](#p0886) | Trung bình | BFS two-coloring of the dislike graph |
+| 909 | [Snakes and Ladders](#p0909) | Trung bình | BFS over squares with boustrophedon index mapping |
+| 924 | [Minimize Malware Spread](#p0924) | Khó | Union-find components, count infected per component |
+| 928 | [Minimize Malware Spread II](#p0928) | Khó | Union-find on clean nodes, count infected neighbours per component |
+| 934 | [Shortest Bridge](#p0934) | Trung bình | DFS to mark one island, then multi-source BFS |
+| 947 | [Most Stones Removed with Same Row or Column](#p0947) | Trung bình | Union-find on rows and columns |
+| 952 | [Largest Component Size by Common Factor](#p0952) | Khó | Union-find through prime factors |
+| 959 | [Regions Cut By Slashes](#p0959) | Trung bình | Union-find over four triangles per cell |
+| 990 | [Satisfiability of Equality Equations](#p0990) | Trung bình | Union-find: merge on ==, then check every != |
+| 994 | [Rotting Oranges](#p0994) | Trung bình | Multi-source BFS, one level per minute |
 
 ---
 
@@ -366,8 +375,8 @@ flowchart TD
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 
 ---
 
@@ -446,12 +455,12 @@ Mỗi cạnh vô hướng xuất hiện hai lần (từ hai đầu), và mỗi l
 
 ### Bài liên quan (cùng tag)
 
+- [924. Minimize Malware Spread](#p0924) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
+- [928. Minimize Malware Spread II](#p0928) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [547. Number of Provinces](#p0547) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -538,7 +547,7 @@ flowchart TD
 - [695. Max Area of Island](#p0695): cùng khung loang, nhưng đếm diện tích từng đảo và lấy lớn nhất.
 - [130. Surrounded Regions](#p0130): loang từ biên để tìm vùng bị bao kín.
 - [547. Number of Provinces](#p0547): đếm thành phần liên thông trên ma trận kề, hợp với DFS hoặc Union-Find.
-- [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/): BFS nhiều nguồn trên lưới, đếm số bước lan.
+- [994. Rotting Oranges](#p0994): BFS nhiều nguồn trên lưới, đếm số bước lan.
 
 ### Bài liên quan (cùng tag)
 
@@ -546,8 +555,8 @@ flowchart TD
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 
 ---
 
@@ -1044,7 +1053,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [547. Number of Provinces](#p0547): union-find hoặc DFS cơ bản để đếm thành phần liên thông.
-- [990. Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/): union-find trên các ràng buộc bằng và khác giữa biến.
+- [990. Satisfiability of Equality Equations](#p0990): union-find trên các ràng buộc bằng và khác giữa biến.
 - [684. Redundant Connection](#p0684): union-find phát hiện cạnh tạo chu trình.
 - [721. Accounts Merge](#p0721): gộp nhóm theo khóa chuỗi, luyện union-find với bảng băm.
 
@@ -1052,10 +1061,10 @@ flowchart TD
 
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Union-Find)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
-- [332. Reconstruct Itinerary](#p0332) (Array, Depth-First Search, Graph Theory, String)
 
 ---
 
@@ -1213,7 +1222,7 @@ Ví dụ: ô ở giữa một "lòng chảo" (thấp hơn mọi hàng xóm) khô
 
 - [130. Surrounded Regions](#p0130): loang từ biên để tìm vùng không bị bao kín.
 - [542. 01 Matrix](#p0542): BFS nhiều nguồn từ mọi ô 0 để tính khoảng cách.
-- [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/): BFS nhiều nguồn theo thời gian.
+- [994. Rotting Oranges](#p0994): BFS nhiều nguồn theo thời gian.
 - [407. Trapping Rain Water II](#p0407): cũng đi từ biên vào trong, nhưng cần heap để xét mực nước.
 
 ### Bài liên quan (cùng tag)
@@ -1553,9 +1562,9 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/): BFS nhiều nguồn, đếm số lớp cần để lan hết lưới.
+- [994. Rotting Oranges](#p0994): BFS nhiều nguồn, đếm số lớp cần để lan hết lưới.
 - [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): cùng kỹ thuật, nhưng tìm ô xa đất liền nhất.
-- [934. Shortest Bridge](https://leetcode.com/problems/shortest-bridge/): tìm một hòn đảo bằng DFS rồi BFS nhiều nguồn từ cả hòn đảo đó.
+- [934. Shortest Bridge](#p0934): tìm một hòn đảo bằng DFS rồi BFS nhiều nguồn từ cả hòn đảo đó.
 - [200. Number of Islands](#p0200): luyện duyệt lưới bốn hướng ở dạng cơ bản.
 
 ### Bài liên quan (cùng tag)
@@ -1993,7 +2002,7 @@ Nếu hỏi mã số 2 thì chỉ duyệt cây con {2, 4}, ra 4. Điểm có th�
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table)
 - [863. All Nodes Distance K in Binary Tree](13-cay-nhi-phan.md#p0863) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search, Tree)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Hash Table)
 
 ---
 
@@ -2072,7 +2081,7 @@ flowchart TD
 - [200. Number of Islands](#p0200): đếm số đảo, cùng khung flood fill.
 - [463. Island Perimeter](#p0463): đo chu vi thay vì diện tích, chỉ cần đếm cạnh giáp nước.
 - [827. Making A Large Island](#p0827): được đổi một ô nước thành đất; gán nhãn và kích thước cho từng đảo rồi thử ghép.
-- [934. Shortest Bridge](https://leetcode.com/problems/shortest-bridge/): loang một đảo rồi BFS nhiều nguồn sang đảo còn lại.
+- [934. Shortest Bridge](#p0934): loang một đảo rồi BFS nhiều nguồn sang đảo còn lại.
 
 ### Bài liên quan (cùng tag)
 
@@ -2080,8 +2089,8 @@ flowchart TD
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 
 ---
 
@@ -2157,17 +2166,17 @@ flowchart TD
 
 - [547. Number of Provinces](#p0547): đếm thành phần liên thông trên ma trận kề, bài nhập môn Union-Find.
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): dùng Union-Find (hoặc tập băm) để gom các số liên tiếp.
-- [990. Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/): hợp các biến bằng nhau rồi kiểm tra mâu thuẫn.
+- [990. Satisfiability of Equality Equations](#p0990): hợp các biến bằng nhau rồi kiểm tra mâu thuẫn.
 - [684. Redundant Connection](#p0684): Union-Find phát hiện cạnh tạo chu trình.
 
 ### Bài liên quan (cùng tag)
 
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, String, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
-- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Union-Find)
-- [332. Reconstruct Itinerary](#p0332) (Array, Depth-First Search, Sorting, String)
 
 ---
 
@@ -2330,7 +2339,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [994. Rotting Oranges](https://leetcode.com/problems/rotting-oranges/): lan truyền theo từng phút trên lưới, BFS nhiều nguồn.
+- [994. Rotting Oranges](#p0994): lan truyền theo từng phút trên lưới, BFS nhiều nguồn.
 - [695. Max Area of Island](#p0695): flood fill và đo kích thước vùng.
 - [130. Surrounded Regions](#p0130): flood fill từ biên để quyết định vùng nào bị bao vây.
 - [827. Making A Large Island](#p0827): gán nhãn vùng rồi tính toán trên các ô biên giữa các vùng.
@@ -2695,8 +2704,8 @@ So sánh ba hướng: tìm kiếm nhị phân hỏi "t này đủ chưa?" nhiề
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Matrix)
 
 ---
 
@@ -3114,7 +3123,7 @@ flowchart LR
 - [695. Max Area of Island](#p0695) (Array, Matrix, Union-Find)
 - [778. Swim in Rising Water](#p0778) (Array, Matrix, Union-Find)
 - [827. Making A Large Island](#p0827) (Array, Matrix, Union-Find)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [959. Regions Cut By Slashes](#p0959) (Array, Matrix, Union-Find)
 
 ---
 
@@ -3185,7 +3194,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1345. Jump Game IV](https://leetcode.com/problems/jump-game-iv/): các vị trí cùng giá trị tạo thành nhóm; cũng phải "xoá nhóm sau khi dùng" để BFS không bị O(n²).
-- [909. Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/): BFS theo số lượt đi trên một mô hình đồ thị phải tự dựng.
+- [909. Snakes and Ladders](#p0909): BFS theo số lượt đi trên một mô hình đồ thị phải tự dựng.
 - [787. Cheapest Flights Within K Stops](#p0787): thêm trọng số và giới hạn số chặng, phải chuyển sang Bellman-Ford hoặc Dijkstra có trạng thái.
 
 ### Bài liên quan (cùng tag)
@@ -3194,8 +3203,8 @@ flowchart TD
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Hash Table)
 - [752. Open the Lock](#p0752) (Array, Breadth-First Search, Hash Table)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Hash Table)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Hash Table)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Hash Table)
 
 ---
 
@@ -3267,7 +3276,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [695. Max Area of Island](#p0695): bước nền của pha 1, tính diện tích từng đảo.
-- [934. Shortest Bridge](https://leetcode.com/problems/shortest-bridge/): loang đánh dấu một đảo rồi BFS đa nguồn để nối với đảo kia.
+- [934. Shortest Bridge](#p0934): loang đánh dấu một đảo rồi BFS đa nguồn để nối với đảo kia.
 - [1568. Minimum Number of Days to Disconnect Island](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/): câu hỏi ngược lại, bớt đất để chia cắt đảo.
 
 ### Bài liên quan (cùng tag)
@@ -3276,8 +3285,8 @@ flowchart LR
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 
 ---
 
@@ -3359,16 +3368,16 @@ Ví dụ khi sang đỉnh 2: bốn đỉnh `{2, 3, 4, 5}` gần hơn 1, hai đ�
 - [310. Minimum Height Trees](#p0310): tìm gốc tốt nhất; giải được bằng bóc lá hoặc đổi gốc.
 - [2581. Count Number of Possible Root Nodes](https://leetcode.com/problems/count-number-of-possible-root-nodes/): đổi gốc với số dự đoán đúng thay cho khoảng cách.
 - [2858. Minimum Edge Reversals So Every Node Is Reachable](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/): đổi gốc trên cây có hướng cạnh.
-- [979. Distribute Coins in Binary Tree](https://leetcode.com/problems/distribute-coins-in-binary-tree/): DP từ dưới lên, mỗi cạnh đóng góp theo "dòng chảy" qua nó.
+- [979. Distribute Coins in Binary Tree](13-cay-nhi-phan.md#p0979): DP từ dưới lên, mỗi cạnh đóng góp theo "dòng chảy" qua nó.
 
 ### Bài liên quan (cùng tag)
 
 - [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [337. House Robber III](13-cay-nhi-phan.md#p0337) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [968. Binary Tree Cameras](13-cay-nhi-phan.md#p0968) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Depth-First Search, Dynamic Programming, Graph Theory)
 - [508. Most Frequent Subtree Sum](13-cay-nhi-phan.md#p0508) (DP on Trees, Depth-First Search, Tree)
 - [543. Diameter of Binary Tree](13-cay-nhi-phan.md#p0543) (DP on Trees, Depth-First Search, Tree)
-- [563. Binary Tree Tilt](13-cay-nhi-phan.md#p0563) (DP on Trees, Depth-First Search, Tree)
 
 ---
 
@@ -3440,16 +3449,16 @@ flowchart TD
 - [547. Number of Provinces](#p0547): đếm thành phần liên thông từ ma trận kề.
 - [721. Accounts Merge](#p0721): union-find với khóa là chuỗi, cần gom kết quả theo nhóm.
 - [854. K-Similar Strings](#p0854): số phép đổi chỗ ít nhất giữa hai anagram, giải bằng BFS.
-- [990. Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/): union-find cho quan hệ bằng nhau, rồi kiểm tra mâu thuẫn.
+- [990. Satisfiability of Equality Equations](#p0990): union-find cho quan hệ bằng nhau, rồi kiểm tra mâu thuẫn.
 
 ### Bài liên quan (cùng tag)
 
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, String, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, String, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
-- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Union-Find)
-- [690. Employee Importance](#p0690) (Array, Breadth-First Search, Depth-First Search, Hash Table)
-- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Union-Find)
 
 ---
 
@@ -3698,7 +3707,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [864. Shortest Path to Get All Keys](#p0864): BFS trên lưới với trạng thái `(ô, tập chìa đã có)`, cùng mẫu bitmask.
-- [943. Find the Shortest Superstring](https://leetcode.com/problems/find-the-shortest-superstring/): DP bitmask kiểu người du lịch, có truy vết lời giải.
+- [943. Find the Shortest Superstring](10-quy-hoach-dong.md#p0943): DP bitmask kiểu người du lịch, có truy vết lời giải.
 - [1293. Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): BFS với trạng thái mở rộng `(ô, số lần phá còn lại)`.
 - [841. Keys and Rooms](#p0841): phiên bản đơn giản chỉ hỏi có đến được mọi đỉnh không.
 
@@ -4126,7 +4135,7 @@ flowchart TD
 
 - [785. Is Graph Bipartite?](#p0785): cùng bài toán nhưng đồ thị cho sẵn dạng danh sách kề.
 - [1042. Flower Planting With No Adjacent](https://leetcode.com/problems/flower-planting-with-no-adjacent/): tô màu với bốn màu, bậc đỉnh nhỏ nên tham lam là đủ.
-- [990. Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/): ràng buộc "bằng / khác" giải bằng Union-Find.
+- [990. Satisfiability of Equality Equations](#p0990): ràng buộc "bằng / khác" giải bằng Union-Find.
 
 ### Bài liên quan (cùng tag)
 
@@ -4136,3 +4145,783 @@ flowchart TD
 - [684. Redundant Connection](#p0684) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [685. Redundant Connection II](#p0685) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [765. Couples Holding Hands](11-tham-lam.md#p0765) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+
+---
+
+## <a id="p0909"></a>909. Snakes and Ladders
+
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/snakes-and-ladders/) · [Lời giải 4 ngôn ngữ](../../medium/0909-snakes-and-ladders/)
+
+### Bài toán hỏi gì
+
+Bàn cờ `n × n` được đánh số từ 1 tới `n²`, bắt đầu ở góc dưới bên trái và đổi chiều sau mỗi hàng (kiểu "zíc zắc"). Một số ô có rắn hoặc thang đưa ta tới ô khác. Mỗi lượt gieo xúc xắc đi 1 tới 6 bước; nếu dừng ở ô có rắn/thang thì bắt buộc đi theo, nhưng chỉ đi **một lần** (không nối tiếp sang rắn/thang ở ô đích). Tìm số lượt ít nhất để từ ô 1 tới ô `n²`, hoặc −1 nếu không thể.
+
+### Cách nghĩ
+
+- **Nhận diện:** "số lượt ít nhất", mỗi lượt có chi phí như nhau, trạng thái là "đang đứng ở ô nào". Đây là **đường đi ngắn nhất trên đồ thị không trọng số**, công cụ chuẩn là **BFS**.
+- Đồ thị: đỉnh là các ô `1..n²`; từ ô `s` có cạnh tới `s+1 .. s+6`, mỗi ô đích nếu có rắn/thang thì cạnh được "bẻ" sang ô đích của rắn/thang.
+- Vì sao không cần DP hay Dijkstra? Rắn cho phép đi lùi nên đồ thị có chu trình (DP theo thứ tự ô không đúng), còn mọi cạnh cùng chi phí 1 nên BFS đã đủ và nhanh hơn Dijkstra.
+- **Phần khó thật sự là đổi số ô sang tọa độ:** hàng tính từ dưới lên, và hàng thứ lẻ (tính từ dưới, bắt đầu từ 0) chạy từ phải sang trái. Viết riêng một hàm cho việc này và kiểm tra kỹ.
+- **Bẫy "không nối tiếp":** nếu thang đưa tới một ô có thang khác, ta **không** đi tiếp. Chỉ đọc giá trị của ô vừa gieo tới, không đọc ô đích.
+
+### Kiến thức cần có trước
+
+- BFS và tính chất "lần đầu chạm tới là khoảng cách ngắn nhất" trên đồ thị không trọng số.
+- Chuyển đổi chỉ số một chiều sang hai chiều bằng phép chia và chia lấy dư.
+- Duyệt ma trận theo kiểu zíc zắc ([6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) cũng luyện kiểu ánh xạ chỉ số này).
+
+### Ý tưởng và sơ đồ
+
+Ánh xạ số ô `s` (bắt đầu từ 1) sang `board[row][col]`:
+
+```mermaid
+flowchart TD
+    S["Ô s"] --> RC["r = (s − 1) / n<br/>c = (s − 1) % n"]
+    RC --> ROW["row = n − 1 − r<br/>(hàng tính từ dưới)"]
+    RC --> Q{"r chẵn?"}
+    Q -- "Có" --> C1["col = c (trái sang phải)"]
+    Q -- "Không" --> C2["col = n − 1 − c (phải sang trái)"]
+```
+
+Một bước mở rộng của BFS từ ô `s`:
+
+```mermaid
+flowchart TD
+    D["Lấy ô s khỏi hàng đợi"] --> L["Với mỗi next từ s+1 tới min(s+6, n²)"]
+    L --> J{"board tại next khác −1?"}
+    J -- "Có" --> T["đích = giá trị đó<br/>(không đi tiếp lần nữa)"]
+    J -- "Không" --> U["đích = next"]
+    T --> V{"đích chưa thăm?"}
+    U --> V
+    V -- "Có" --> P["moves[đích] = moves[s] + 1<br/>đưa vào hàng đợi"]
+```
+
+Với bàn cờ trống `n = 3`: từ ô 1 gieo 6 tới ô 7, rồi gieo 2 tới ô 9, đáp án 2.
+
+### Các bước giải
+
+1. Viết hàm `cell(s)` trả về `board[row][col]` theo công thức trên.
+2. Khởi tạo `moves[1] = 0`, các ô khác −1, hàng đợi chứa ô 1.
+3. Lấy ô `s` khỏi hàng đợi; nếu `s = n²` thì trả về `moves[s]`.
+4. Với mỗi `next` từ `s + 1` tới `min(s + 6, n²)`: tính ô đích (theo rắn/thang nếu có); nếu chưa thăm thì gán khoảng cách và đưa vào hàng đợi.
+5. Hàng đợi rỗng mà chưa tới đích: trả về −1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi ô vào hàng đợi một lần, mỗi ô có tối đa 6 cạnh.
+- **Bộ nhớ:** O(n²) cho mảng khoảng cách và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- "Ít bước nhất, mỗi bước như nhau" → nghĩ ngay tới BFS trên **đồ thị trạng thái**, kể cả khi đề không nói tới đồ thị.
+- Tách phần **ánh xạ chỉ số** thành hàm riêng; đa số lỗi của bài này nằm ở đó chứ không ở BFS.
+- Đánh dấu đã thăm **lúc đưa vào hàng đợi**, không phải lúc lấy ra, để tránh đẩy một ô nhiều lần.
+- Đọc kỹ luật chơi: ô bắt đầu và ô đích không có rắn/thang, và rắn/thang không nối tiếp nhau.
+
+### Bài nâng cao gợi ý
+
+- [752. Open the Lock](#p0752): BFS trên không gian trạng thái của ổ khóa, có các trạng thái cấm.
+- [127. Word Ladder](#p0127): BFS trên đồ thị ngầm giữa các từ, mỗi bước đổi một chữ cái.
+- [1345. Jump Game IV](https://leetcode.com/problems/jump-game-iv/): BFS với các cạnh "nhảy" tới mọi vị trí cùng giá trị, cần xóa cạnh sau khi dùng để giữ O(n).
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p0924"></a>924. Minimize Malware Spread
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-malware-spread/) · [Lời giải 4 ngôn ngữ](../../hard/0924-minimize-malware-spread/)
+
+### Bài toán hỏi gì
+
+Một mạng máy được cho bằng ma trận kề, một số máy nhiễm mã độc từ đầu; mã độc lan sang mọi máy nối với máy nhiễm. Được phép gỡ **một** máy khỏi danh sách nhiễm ban đầu (máy đó vẫn ở trong mạng và có thể bị lây lại). Chọn máy để số máy nhiễm cuối cùng ít nhất; nếu hòa thì chọn chỉ số nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi máy trong danh sách, gỡ nó rồi mô phỏng lây lan bằng BFS/DFS, đếm số máy nhiễm. Chi phí O(|initial| · n²), với n = 300 vẫn chạy được nhưng không cho thấy bản chất.
+- **Câu hỏi then chốt:** mã độc lan tới đâu? Tới **toàn bộ thành phần liên thông** chứa một máy nhiễm. Vậy kết quả chỉ phụ thuộc: mỗi thành phần có **bao nhiêu** máy nhiễm ban đầu.
+- Gỡ máy `u` (máy vẫn ở lại mạng):
+  - Nếu thành phần của `u` còn máy nhiễm khác, thành phần vẫn nhiễm hết, `u` cũng bị lây lại: **không cứu được ai**.
+  - Nếu `u` là máy nhiễm **duy nhất** trong thành phần, cả thành phần được cứu: lợi ích bằng **kích thước thành phần**.
+- Vậy bài toán thành: tìm thành phần liên thông (hợp nhất tập hợp hoặc DFS), đếm kích thước và số máy nhiễm của mỗi thành phần, chọn máy "một mình" trong thành phần lớn nhất. Nếu không có máy nào "một mình", không cứu được gì, trả về chỉ số nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Thành phần liên thông, DFS/BFS trên ma trận kề ([547. Number of Provinces](#p0547)).
+- Cấu trúc hợp nhất tập hợp (Union-Find) với nén đường đi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: thành phần {0, 1} chứa hai máy nhiễm, thành phần {2, 3, 4} chứa đúng một máy nhiễm là 4.
+
+```mermaid
+flowchart LR
+    subgraph T1["Thành phần A: 2 máy nhiễm"]
+        N0["0 (nhiễm)"] --- N1["1 (nhiễm)"]
+    end
+    subgraph T2["Thành phần B: 1 máy nhiễm"]
+        N4["4 (nhiễm)"] --- N2["2"]
+        N2 --- N3["3"]
+    end
+```
+
+Gỡ máy 0 không cứu được gì (máy 1 vẫn lây lại cho 0); gỡ máy 4 cứu cả 3 máy của B. Đáp án là 4.
+
+Quy tắc chọn:
+
+```mermaid
+flowchart TD
+    S["Với mỗi u trong initial, xét theo thứ tự tăng"] --> Q{"infected[gốc của u] == 1?"}
+    Q -- "Không" --> K["Gỡ u không cứu ai"]
+    Q -- "Có" --> L{"size[gốc] > best?"}
+    L -- "Có" --> U["best = size, answer = u"]
+    L -- "Không" --> K
+    K --> F(["Nếu không ai đủ điều kiện:<br/>answer = min(initial)"])
+    U --> F
+```
+
+### Các bước giải
+
+1. Hợp nhất mọi cặp `i < j` có `graph[i][j] = 1`.
+2. Đếm `size[gốc]` cho mọi nút và `infected[gốc]` cho các nút trong `initial`.
+3. Đặt `answer = min(initial)`, `best = 0`. Duyệt `initial` đã sắp xếp; nút có `infected[gốc] = 1` và `size[gốc] > best` thì cập nhật.
+4. Trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · α(n)), chủ yếu do đọc ma trận kề.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Trong bài lây lan trên đồ thị vô hướng, đơn vị suy nghĩ là **thành phần liên thông**, không phải từng nút.
+- "Gỡ khỏi danh sách" khác "xóa khỏi mạng": ở đây máy vẫn bị lây lại, nên chỉ máy nhiễm **duy nhất** của thành phần mới có giá trị.
+- Xử lý hòa bằng cách duyệt theo chỉ số tăng và chỉ cập nhật khi **lớn hơn hẳn**; đừng quên trường hợp không ai cứu được gì.
+
+### Bài nâng cao gợi ý
+
+- [928. Minimize Malware Spread II](#p0928): máy bị xóa hẳn khỏi mạng, phải xét thành phần của các máy sạch.
+- [547. Number of Provinces](#p0547): đếm thành phần liên thông trên ma trận kề, bài nền.
+- [684. Redundant Connection](#p0684): dùng Union-Find để phát hiện cạnh tạo chu trình.
+
+### Bài liên quan (cùng tag)
+
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+
+---
+
+## <a id="p0928"></a>928. Minimize Malware Spread II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-malware-spread-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0928-minimize-malware-spread-ii/)
+
+### Bài toán hỏi gì
+
+Cùng mạng máy và luật lây lan như bài 924, nhưng lần này máy được chọn bị **xóa hẳn** khỏi mạng cùng mọi kết nối của nó. Chọn máy trong danh sách nhiễm ban đầu để sau khi xóa, số máy nhiễm cuối cùng ít nhất; hòa thì chọn chỉ số nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi máy `u` trong danh sách, xóa `u` rồi chạy BFS từ các máy nhiễm còn lại để đếm. Chi phí O(|initial| · n²), chạy được với n = 300, nhưng hãy tìm cấu trúc của bài.
+- **Vì sao cách của [924. Minimize Malware Spread](#p0924) không còn đúng?** Xóa một máy có thể **cắt đứt** đường lây. Một thành phần liên thông có hai máy nhiễm vẫn có thể được cứu một phần nếu máy bị xóa là "cửa ngõ" duy nhất dẫn tới một nhóm máy sạch.
+- **Đổi góc nhìn: nhìn từ phía máy sạch.** Bỏ hết các máy nhiễm đi, các máy **sạch** chia thành những **thành phần sạch** (chỉ dùng cạnh giữa hai máy sạch). Mỗi thành phần sạch sẽ bị nhiễm bởi mọi máy nhiễm **kề** với nó.
+  - Nếu chỉ **một** máy nhiễm `u` kề với thành phần sạch đó, xóa `u` thì cả thành phần được cứu.
+  - Nếu có từ hai máy nhiễm trở lên kề với nó, xóa một máy vẫn còn máy khác lây vào: không cứu được.
+- Vậy lợi ích của việc xóa `u` = tổng kích thước các thành phần sạch mà **chỉ mình `u`** chạm tới. Chọn `u` có lợi ích lớn nhất.
+- Vì sao chỉ cần xét đường đi qua máy sạch? Một máy sạch bị nhiễm khi có đường từ một máy nhiễm tới nó; lấy máy nhiễm **cuối cùng** trên đường đó, đoạn còn lại chỉ đi qua máy sạch. Nên "bị lây bởi `w`" đúng bằng "`w` kề với thành phần sạch chứa nó".
+
+### Kiến thức cần có trước
+
+- Bài [924. Minimize Malware Spread](#p0924) và tư duy theo thành phần liên thông.
+- Union-Find hoặc DFS trên **đồ thị con** (chỉ một tập đỉnh được giữ lại).
+- Dùng tập hợp để không đếm trùng một thành phần nhiều lần cho cùng một máy.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ đường thẳng `0 - 1 - 2 - 3 - 4`, máy nhiễm là 0 và 2. Thành phần sạch: {1} và {3, 4}.
+
+```mermaid
+flowchart LR
+    N0["0 (nhiễm)"] --- N1["1"]
+    N1 --- N2["2 (nhiễm)"]
+    N2 --- N3["3"]
+    N3 --- N4["4"]
+```
+
+- Thành phần {1} kề với cả 0 và 2: không ai cứu được nó.
+- Thành phần {3, 4} chỉ kề với 2: xóa 2 cứu được 2 máy.
+- Xóa 0 không cứu được gì. Đáp án: 2.
+
+Quy trình tổng quát:
+
+```mermaid
+flowchart TD
+    A["Đánh dấu máy nhiễm ban đầu"] --> B["Union-Find chỉ trên máy sạch<br/>đếm size của từng thành phần sạch"]
+    B --> C["Với mỗi máy nhiễm u:<br/>tập các thành phần sạch kề u"]
+    C --> D["spreaders[r] = số máy nhiễm kề thành phần r"]
+    D --> E["saved(u) = tổng size[r]<br/>với r kề u và spreaders[r] == 1"]
+    E --> F(["Chọn u có saved lớn nhất,<br/>hòa thì chỉ số nhỏ nhất"])
+```
+
+### Các bước giải
+
+1. Đánh dấu các máy trong `initial`.
+2. Hợp nhất `i`, `j` khi cả hai đều sạch và `graph[i][j] = 1`; đếm kích thước mỗi thành phần sạch.
+3. Với mỗi máy nhiễm `u`, lập tập gốc của các láng giềng sạch; tăng `spreaders[gốc]` một lần cho mỗi gốc trong tập.
+4. Duyệt `initial` theo thứ tự tăng, tính `saved(u)`; giữ máy có `saved` lớn hơn hẳn giá trị tốt nhất hiện tại (khởi tạo `best = -1` để máy nhỏ nhất được chọn khi mọi `saved` bằng 0).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · α(n)), đọc ma trận kề và hợp nhất.
+- **Bộ nhớ:** O(n²) trong trường hợp xấu cho các tập láng giềng (mỗi máy nhiễm giữ tối đa O(n) gốc).
+
+### Sau bài này bạn nên biết
+
+- Khi việc **xóa đỉnh** làm thay đổi liên thông, hãy xây thành phần trên **phần đồ thị không bị ảnh hưởng** (ở đây là các máy sạch) rồi xét các đỉnh đặc biệt như "cổng" nối vào.
+- Câu hỏi "ai là **nguồn duy nhất** của nhóm này?" là mẫu chung cho các bài chọn một phần tử để loại bỏ.
+- So sánh với bài 924: cùng dữ liệu, khác một chữ ("gỡ khỏi danh sách" so với "xóa khỏi mạng"), lời giải đổi hẳn. Đọc đề kỹ phần thao tác.
+
+### Bài nâng cao gợi ý
+
+- [924. Minimize Malware Spread](#p0924): phiên bản máy vẫn ở lại mạng, chỉ cần thành phần liên thông thường.
+- [1192. Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/): tìm cạnh mà xóa đi làm mất liên thông (cầu), bước tiếp theo khi nghĩ về "cửa ngõ".
+- [547. Number of Provinces](#p0547): bài nền về thành phần liên thông trên ma trận kề.
+
+### Bài liên quan (cùng tag)
+
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Union-Find)
+
+---
+
+## <a id="p0934"></a>934. Shortest Bridge
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-bridge/) · [Lời giải 4 ngôn ngữ](../../medium/0934-shortest-bridge/)
+
+### Bài toán hỏi gì
+
+Một lưới vuông 0/1 có đúng hai hòn đảo (các ô đất 1 nối nhau theo bốn hướng). Hỏi phải lấp ít nhất bao nhiêu ô nước để hai đảo dính vào nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô của đảo A, chạy BFS tới đảo B rồi lấy nhỏ nhất. Mỗi BFS tốn O(n²), lặp lại cho O(n²) ô đất là O(n⁴).
+- **Đổi câu hỏi:** ta không quan tâm cây cầu bắt đầu từ ô *nào* của đảo A. Ta muốn khoảng cách ngắn nhất từ **cả tập** đảo A tới đảo B. Thay vì chạy nhiều BFS, hãy đặt **mọi ô của đảo A làm nguồn cùng lúc**: BFS đa nguồn.
+- BFS lan theo từng lớp: lớp 0 là chính đảo A, lớp 1 là các ô nước kề đảo A, lớp 2 là các ô kề lớp 1... Lần đầu tiên chạm vào một ô đất **chưa đánh dấu** (tức thuộc đảo B), số lớp nước đã đi qua chính là số ô phải lấp.
+- Còn lại một việc: **xác định đảo A**. Tìm một ô đất bất kỳ rồi loang (DFS hoặc BFS) để đánh dấu toàn bộ đảo đó. Vậy bài này ghép hai công cụ quen thuộc: **loang để tách thành phần**, rồi **BFS đa nguồn để đo khoảng cách**.
+
+### Kiến thức cần có trước
+
+- Loang trên lưới để tìm một hòn đảo ([200. Number of Islands](#p0200)).
+- BFS theo lớp cho đường đi ngắn nhất trên đồ thị không trọng số.
+- BFS đa nguồn: đưa nhiều điểm xuất phát vào hàng đợi ngay từ đầu.
+
+### Ý tưởng và sơ đồ
+
+Hai pha của thuật toán:
+
+```mermaid
+flowchart TD
+    A["Tìm ô đất đầu tiên"] --> B["Pha 1: DFS loang cả đảo A<br/>đánh dấu, đưa mọi ô vào hàng đợi"]
+    B --> C["Pha 2: BFS từ cả đảo A, steps = 0"]
+    C --> D{"Ô kề chưa đánh dấu<br/>là đất?"}
+    D -- "Có, đó là đảo B" --> R(["Trả về steps"])
+    D -- "Không, là nước" --> E["Đánh dấu, đưa vào lớp kế"]
+    E --> F["Hết lớp: steps += 1"] --> C
+```
+
+Với lưới `[[0,1,0],[0,0,0],[0,0,1]]`, đảo A là ô `(0,1)`, đảo B là ô `(2,2)`:
+
+```mermaid
+flowchart LR
+    L0["steps = 0: xử lý (0,1)<br/>gặp nước (0,0) (0,2) (1,1)"] --> L1["steps = 1: xử lý lớp đó<br/>gặp nước (1,0) (1,2) (2,1)"]
+    L1 --> L2["steps = 2: xử lý lớp đó<br/>từ (1,2) chạm (2,2) là đất"]
+    L2 --> HIT(["Trả về 2"])
+```
+
+### Các bước giải
+
+1. Tìm một ô đất bất kỳ; dùng ngăn xếp để loang toàn bộ đảo chứa nó, đánh dấu `seen` và đưa mọi ô vào hàng đợi.
+2. Đặt `steps = 0`. Xử lý hàng đợi theo từng lớp.
+3. Với mỗi ô trong lớp, xét bốn ô kề trong lưới và chưa đánh dấu: nếu là đất thì trả về `steps`; nếu là nước thì đánh dấu và đưa vào lớp kế.
+4. Hết một lớp thì tăng `steps`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), mỗi ô được thăm tối đa một lần trong mỗi pha.
+- **Bộ nhớ:** O(n²) cho mảng đánh dấu và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- "Khoảng cách ngắn nhất từ **một tập** tới một tập khác" ⇒ BFS đa nguồn, đừng chạy BFS cho từng điểm.
+- Đếm theo lớp: hoặc xử lý từng lớp với `for` theo kích thước hàng đợi, hoặc lưu khoảng cách trong từng ô.
+- Dùng DFS **bằng ngăn xếp** thay đệ quy để tránh tràn ngăn xếp khi đảo lớn (n tới 100 nghĩa là tới 10⁴ ô).
+- Ô đất chưa đánh dấu chắc chắn thuộc đảo B, vì toàn bộ đảo A đã được đánh dấu ở pha 1.
+
+### Bài nâng cao gợi ý
+
+- [994. Rotting Oranges](#p0994): BFS đa nguồn theo lớp, đếm số phút.
+- [542. 01 Matrix](#p0542): khoảng cách từ mỗi ô tới số 0 gần nhất, BFS đa nguồn từ mọi số 0.
+- [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): ngược lại, tìm ô nước xa đất nhất.
+- [827. Making A Large Island](#p0827): gán nhãn từng đảo rồi thử lấp một ô để nối nhiều đảo.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [529. Minesweeper](12-ma-tran-khoang-mo-phong.md#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
+
+---
+
+## <a id="p0947"></a>947. Most Stones Removed with Same Row or Column
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Depth-First Search, Union-Find, Graph Theory, Bipartite Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) · [Lời giải 4 ngôn ngữ](../../medium/0947-most-stones-removed-with-same-row-or-column/)
+
+### Bài toán hỏi gì
+
+Có các viên đá nằm ở những điểm nguyên khác nhau trên lưới. Một viên đá được phép bỏ đi nếu vẫn còn một viên khác cùng hàng hoặc cùng cột với nó. Hỏi bỏ được nhiều nhất bao nhiêu viên.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự bỏ đá bằng quay lui. Số thứ tự là giai thừa, không khả thi.
+- **Đổi sang đồ thị:** nối hai viên đá nếu chúng cùng hàng hoặc cùng cột. Câu hỏi về "thứ tự bỏ" trở thành câu hỏi về **thành phần liên thông**.
+- **Quan sát then chốt:** trong một thành phần liên thông có `k` viên, luôn bỏ được đúng `k - 1` viên: lấy một cây khung, lần lượt bỏ các lá (mỗi lá vẫn còn cha của nó cùng hàng/cột). Viên cuối cùng của thành phần thì không bao giờ bỏ được vì không còn ai cùng hàng/cột. Vậy đáp án là **số viên đá trừ số thành phần**.
+- **Đếm thành phần cho nhanh:** so sánh mọi cặp đá tốn O(n²). Thay vào đó, coi mỗi **hàng** và mỗi **cột** là một đỉnh; mỗi viên đá `(r, c)` là một cạnh nối hàng `r` với cột `c`. Hai viên đá liên thông khi và chỉ khi các đường thẳng của chúng nằm cùng một tập trong Union-Find.
+- Để hàng và cột không trùng khóa, cột `c` dùng khóa `~c` (một số âm).
+
+### Kiến thức cần có trước
+
+- Đồ thị, thành phần liên thông, cây khung.
+- Union-Find (Disjoint Set Union) với nén đường đi.
+- Kỹ thuật "đỉnh ảo": đưa hàng/cột hoặc thuộc tính chung thành đỉnh để tránh so sánh từng cặp.
+
+### Ý tưởng và sơ đồ
+
+Với các viên đá `(0,0), (0,1), (1,0), (1,2), (2,1), (2,2)`: mỗi viên đá nối một đỉnh hàng với một đỉnh cột.
+
+```mermaid
+flowchart LR
+    R0["Hàng 0"] --- C0["Cột 0"]
+    R0 --- C1["Cột 1"]
+    R1["Hàng 1"] --- C0
+    R1 --- C2["Cột 2"]
+    R2["Hàng 2"] --- C1
+    R2 --- C2
+```
+
+Tất cả sáu đỉnh hàng/cột liên thông thành một khối, nên chỉ có 1 thành phần: bỏ được `6 - 1 = 5` viên.
+
+Cách duy trì số thành phần trong khi duyệt:
+
+```mermaid
+flowchart TD
+    S["Viên đá (r, c)"] --> A{"Khóa r hoặc ~c mới?"}
+    A -- "Có" --> ADD["Tạo tập mới<br/>components + 1"] --> U
+    A -- "Không" --> U{"find(r) ≠ find(~c)?"}
+    U -- "Có" --> M["Hợp hai tập<br/>components - 1"]
+    U -- "Không" --> K["Đã cùng tập, bỏ qua"]
+    M --> NX(["Viên tiếp theo"])
+    K --> NX
+```
+
+### Các bước giải
+
+1. Tạo Union-Find dạng bảng băm (khóa tạo khi gặp lần đầu), biến `components = 0`.
+2. Với mỗi viên `(r, c)`: thêm khóa `r` và `~c` nếu chưa có (mỗi khóa mới tăng `components`).
+3. Hợp `r` với `~c`; nếu hai gốc khác nhau thì giảm `components`.
+4. Trả về `số viên đá - components`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · α(n)), gần như tuyến tính.
+- **Bộ nhớ:** O(n) cho bảng cha.
+
+### Sau bài này bạn nên biết
+
+- Bài "bỏ được bao nhiêu" thường quy về **số phần tử trừ số thành phần**: mỗi thành phần phải giữ lại một đại diện.
+- Đưa **thuộc tính chung** (hàng, cột, ước số, email...) thành đỉnh giúp giảm từ O(n²) cặp xuống O(n) cạnh.
+- Khi gộp hai loại khóa vào một bảng, phải tách miền giá trị (ở đây dùng `~c`, hoặc cộng thêm một hằng số lớn hơn mọi chỉ số hàng).
+
+### Bài nâng cao gợi ý
+
+- [547. Number of Provinces](#p0547): đếm thành phần liên thông kinh điển bằng Union-Find hoặc DFS.
+- [721. Accounts Merge](#p0721): dùng email làm "đỉnh chung" để gộp các tài khoản, cùng kỹ thuật đỉnh ảo.
+- [952. Largest Component Size by Common Factor](#p0952): ước nguyên tố đóng vai trò đỉnh trung gian giống hàng/cột ở bài này.
+- [684. Redundant Connection](#p0684): Union-Find phát hiện cạnh tạo chu trình.
+
+### Bài liên quan (cùng tag)
+
+- [785. Is Graph Bipartite?](#p0785) (Bipartite Graph, Depth-First Search, Graph Theory, Union-Find)
+- [886. Possible Bipartition](#p0886) (Bipartite Graph, Depth-First Search, Graph Theory, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [133. Clone Graph](#p0133) (Depth-First Search, Graph Theory, Hash Table)
+- [399. Evaluate Division](#p0399) (Depth-First Search, Graph Theory, Union-Find)
+
+---
+
+## <a id="p0952"></a>952. Largest Component Size by Common Factor
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Union-Find, Number Theory, Prime Factorization · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-component-size-by-common-factor/) · [Lời giải 4 ngôn ngữ](../../hard/0952-largest-component-size-by-common-factor/)
+
+### Bài toán hỏi gì
+
+Coi mỗi số trong mảng (các số khác nhau) là một đỉnh; hai số được nối nếu chúng có ước chung lớn hơn 1. Tìm số đỉnh của thành phần liên thông lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mọi cặp số, tính `gcd` để quyết định có cạnh hay không, rồi đếm thành phần. Với 2·10^4 số, số cặp là 2·10^8, quá chậm.
+- **Đổi câu hỏi:** "hai số có ước chung > 1" tương đương "hai số có **chung một ước nguyên tố**". Vậy thay vì nối số với số, hãy nối **số với các ước nguyên tố của nó**.
+- Ước nguyên tố trở thành **đỉnh trung gian** (hub): hai số chung ước nguyên tố `p` sẽ cùng nối tới `p`, nên tự động cùng thành phần. Số cạnh giảm từ O(n²) xuống O(n · số ước nguyên tố), mà mỗi số ≤ 10^5 có không quá 6 ước nguyên tố phân biệt.
+- **Cài đặt gọn:** dùng Union-Find trên miền giá trị `0..max`. Số `x` và số nguyên tố `p` đều chỉ là chỉ số trong cùng một mảng cha.
+- **Phân tích thừa số:** chia thử với `p` từ 2 tới `√n`; phần còn lại lớn hơn 1 chắc chắn là một số nguyên tố (lớn hơn `√x`).
+- Khi đếm, **chỉ đếm các số có trong mảng**; các đỉnh nguyên tố chỉ là cầu nối, không tính vào kích thước.
+
+### Kiến thức cần có trước
+
+- Union-Find với nén đường đi ([947. Most Stones Removed with Same Row or Column](#p0947) dùng cùng kỹ thuật đỉnh trung gian).
+- Phân tích thừa số nguyên tố bằng chia thử, hoặc sàng ước nguyên tố nhỏ nhất.
+- Tính chất: `gcd(a, b) > 1` khi và chỉ khi `a` và `b` có chung một ước nguyên tố.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 6, 15, 35]`: ước nguyên tố của 4 là {2}, của 6 là {2, 3}, của 15 là {3, 5}, của 35 là {5, 7}.
+
+```mermaid
+flowchart LR
+    N4["4"] --- P2(("2"))
+    N6["6"] --- P2
+    N6 --- P3(("3"))
+    N15["15"] --- P3
+    N15 --- P5(("5"))
+    N35["35"] --- P5
+    N35 --- P7(("7"))
+```
+
+Bốn số nối với nhau qua chuỗi 2 → 3 → 5, nên thành phần lớn nhất có 4 số (các đỉnh 2, 3, 5, 7 không được đếm).
+
+Xử lý một số `x`:
+
+```mermaid
+flowchart TD
+    S["n = x, p = 2"] --> Q{"p × p ≤ n?"}
+    Q -- "Có" --> D{"p chia hết n?"}
+    D -- "Có" --> U["union(x, p)<br/>chia n cho p tới khi hết"] --> I["p = p + 1"]
+    D -- "Không" --> I
+    I --> Q
+    Q -- "Không" --> R{"n > 1?"}
+    R -- "Có" --> U2["union(x, n): n là số nguyên tố lớn"]
+    R -- "Không" --> E(["Xong số x"])
+    U2 --> E
+```
+
+### Các bước giải
+
+1. Tạo Union-Find trên `0..max(nums)`.
+2. Với mỗi `x`, phân tích thừa số bằng chia thử và hợp `x` với từng ước nguyên tố.
+3. Duyệt lại `nums`, đếm số lượng theo gốc `find(x)`, lấy giá trị lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · √M · α(M)) với `M` là giá trị lớn nhất; có thể giảm phần phân tích thừa số xuống O(log M) mỗi số bằng sàng ước nguyên tố nhỏ nhất.
+- **Bộ nhớ:** O(M) cho mảng cha.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **đỉnh trung gian**: thay quan hệ "từng cặp" bằng quan hệ qua một thuộc tính chung để tránh O(n²).
+- Quy `gcd > 1` về "chung ước nguyên tố" là bước chuyển then chốt trong nhiều bài số học + đồ thị.
+- Khi trộn hai loại đỉnh trong Union-Find, nhớ chỉ đếm loại đỉnh mà đề bài hỏi.
+- Số 1 không có ước nguyên tố, nên luôn là một thành phần riêng.
+
+### Bài nâng cao gợi ý
+
+- [947. Most Stones Removed with Same Row or Column](#p0947): cùng ý tưởng hàng/cột làm đỉnh trung gian.
+- [204. Count Primes](05-toan-va-bit.md#p0204): sàng Eratosthenes, công cụ để tăng tốc phân tích thừa số.
+- [1998. GCD Sort of an Array](https://leetcode.com/problems/gcd-sort-of-an-array/): dùng đúng Union-Find qua ước nguyên tố để quyết định có sắp xếp được không.
+- [2709. Greatest Common Divisor Traversal](https://leetcode.com/problems/greatest-common-divisor-traversal/): hỏi toàn bộ mảng có liên thông theo quan hệ gcd không.
+
+### Bài liên quan (cùng tag)
+
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Hash Table, Math, Number Theory)
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Array, Hash Table, Union-Find)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
+
+---
+
+## <a id="p0959"></a>959. Regions Cut By Slashes
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Planar Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/regions-cut-by-slashes/) · [Lời giải 4 ngôn ngữ](../../medium/0959-regions-cut-by-slashes/)
+
+### Bài toán hỏi gì
+
+Một lưới vuông `n x n`, mỗi ô chứa `/`, `\` hoặc khoảng trắng; mỗi dấu gạch là một bức tường chạy theo đường chéo của ô. Hãy đếm xem các bức tường chia hình vuông lớn thành bao nhiêu vùng liền nhau.
+
+### Cách nghĩ
+
+- **Khó khăn:** các vùng ở đây không phải ô nguyên vẹn. Một dấu gạch cắt ô làm hai tam giác, nên không thể đếm "đảo" trên lưới ô như bài [200. Number of Islands](#p0200).
+- **Cách 1, phóng to lưới:** vẽ mỗi ô thành lưới `3 x 3` điểm ảnh, tô đường chéo là tường, rồi đếm vùng bằng DFS. Dễ nghĩ nhưng tốn gấp 9 lần bộ nhớ và cần lý do vì sao `3 x 3` là đủ.
+- **Câu hỏi then chốt:** đơn vị nhỏ nhất nào **không bao giờ bị tường cắt**? Cắt mỗi ô theo **cả hai** đường chéo được 4 tam giác: trên, phải, dưới, trái. Mỗi bức tường trong ô chỉ nằm dọc theo cạnh của các tam giác này, nên bài toán trở thành: tam giác nào nối với tam giác nào?
+  - Ô trống: cả 4 tam giác thông nhau.
+  - `/`: trên nối trái, phải nối dưới.
+  - `\`: trên nối phải, dưới nối trái.
+  - Giữa hai ô kề nhau không bao giờ có tường: tam giác phải nối tam giác trái của ô bên phải; tam giác dưới nối tam giác trên của ô bên dưới.
+- Đếm số thành phần liên thông trên đồ thị đó là việc của **Union-Find**: mỗi lần hợp nhất thành công thì số vùng giảm 1.
+
+### Kiến thức cần có trước
+
+- Union-Find (hợp nhất và tìm gốc) với nén đường đi.
+- Đếm thành phần liên thông trên lưới ([200. Number of Islands](#p0200)).
+- Đánh chỉ số phẳng cho ô `(r, c)`: `r * n + c`.
+
+### Ý tưởng và sơ đồ
+
+Bốn tam giác của một ô và cách mỗi ký tự nối chúng:
+
+```mermaid
+flowchart LR
+    subgraph O1["Ô trống"]
+        T1["trên"] --- R1["phải"] --- B1["dưới"] --- L1["trái"]
+    end
+    subgraph O2["Ô '/'"]
+        T2["trên"] --- L2["trái"]
+        R2["phải"] --- B2["dưới"]
+    end
+    subgraph O3["Ô gạch ngược"]
+        T3["trên"] --- R3["phải"]
+        B3["dưới"] --- L3["trái"]
+    end
+```
+
+Nối giữa các ô kề nhau (luôn thông, vì tường chỉ nằm trong ô):
+
+```mermaid
+flowchart LR
+    A["Ô (r, c)<br/>tam giác phải"] --- B["Ô (r, c+1)<br/>tam giác trái"]
+    C["Ô (r, c)<br/>tam giác dưới"] --- D["Ô (r+1, c)<br/>tam giác trên"]
+```
+
+Ví dụ lưới `["/\\", "\\/"]` (một hình thoi ở giữa): 4 góc bị cắt riêng và phần hình thoi ở giữa, tổng cộng 5 vùng.
+
+### Các bước giải
+
+1. Tạo Union-Find cho `4n²` tam giác, đặt `regions = 4n²`.
+2. Với mỗi ô, hợp nhất các tam giác bên trong theo ký tự của ô.
+3. Hợp nhất tam giác phải với tam giác trái của ô bên phải, tam giác dưới với tam giác trên của ô bên dưới.
+4. Mỗi lần hợp nhất hai tập khác nhau, giảm `regions`; trả về `regions`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · α(n²)), mỗi ô tốn một số lần hợp nhất cố định.
+- **Bộ nhớ:** O(n²) cho mảng cha.
+
+### Sau bài này bạn nên biết
+
+- Khi đối tượng bị "cắt" bởi hình học, hãy **chia nhỏ** đến mức đơn vị không còn bị cắt, rồi quay về bài đếm thành phần liên thông.
+- Union-Find đếm số vùng rất gọn: bắt đầu từ số phần tử, mỗi lần hợp nhất thành công trừ 1.
+- Cẩn thận với ký tự `\` trong mã nguồn và JSON: phải viết `"\\"`.
+- Cách phóng to `3 x 3` cũng đúng; hiểu vì sao `2 x 2` lại sai (hai đường chéo liền nhau chặn mất lối đi) là bài tập tốt.
+
+### Bài nâng cao gợi ý
+
+- [200. Number of Islands](#p0200): dạng cơ bản của đếm vùng trên lưới.
+- [547. Number of Provinces](#p0547): đếm thành phần liên thông bằng Union-Find trên đồ thị tổng quát.
+- [684. Redundant Connection](#p0684): dùng Union-Find để phát hiện cạnh tạo chu trình.
+- [130. Surrounded Regions](#p0130): vùng trên lưới, quyết định theo việc có chạm biên hay không.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p0990"></a>990. Satisfiability of Equality Equations
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/satisfiability-of-equality-equations/) · [Lời giải 4 ngôn ngữ](../../medium/0990-satisfiability-of-equality-equations/)
+
+### Bài toán hỏi gì
+
+Cho danh sách các phương trình trên các biến một chữ cái, mỗi phương trình nói hai biến bằng nhau (`a==b`) hoặc khác nhau (`a!=b`). Hỏi có thể gán số nguyên cho các biến sao cho mọi phương trình đều đúng không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử gán giá trị cho 26 biến, quá nhiều khả năng.
+- **Quan sát 1:** phép bằng có tính bắc cầu. Các phương trình `==` chia 26 chữ cái thành các **nhóm** mà mọi biến trong nhóm buộc phải cùng giá trị. Đây là bài toán **thành phần liên thông**.
+- **Quan sát 2:** phương trình `!=` không ép buộc gì thêm ngoài việc hai biến của nó phải nằm ở hai nhóm khác nhau. Nếu điều đó đúng với mọi `!=`, chỉ cần cho mỗi nhóm một giá trị riêng là xong. Vậy hệ có nghiệm **khi và chỉ khi** không có `!=` nào nối hai biến cùng nhóm.
+- **Bẫy thứ tự:** nếu xử lý lần lượt từng phương trình, một `!=` có thể xuất hiện trước chuỗi `==` chứng minh mâu thuẫn. Vì vậy phải làm **hai lượt**: gộp hết các `==` trước, kiểm tra các `!=` sau.
+- Union-Find là công cụ tự nhiên: gộp nhóm và hỏi "cùng nhóm không" đều gần như O(1).
+
+### Kiến thức cần có trước
+
+- Cấu trúc Union-Find (Disjoint Set Union) với nén đường đi.
+- Khái niệm thành phần liên thông trong đồ thị vô hướng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `["a!=c", "a==b", "b==c"]`: nếu kiểm tra `a!=c` ngay từ đầu thì thấy hợp lệ, nhưng sau khi gộp hết `==` thì `a`, `b`, `c` cùng nhóm.
+
+```mermaid
+flowchart LR
+    subgraph L1["Lượt 1: gộp các =="]
+        A["a"] --- B["b"]
+        B --- C["c"]
+    end
+    subgraph L2["Lượt 2: kiểm tra !="]
+        Q{"find(a) == find(c)?"}
+    end
+    L1 --> Q
+    Q -- "Có" --> F(["Mâu thuẫn: false"])
+```
+
+Luồng tổng quát:
+
+```mermaid
+flowchart TD
+    S["parent[x] = x cho 26 chữ"] --> P1["Với mỗi x==y: union(x, y)"]
+    P1 --> P2["Với mỗi x!=y"]
+    P2 --> Q{"find(x) == find(y)?"}
+    Q -- "Có" --> F(["Trả false"])
+    Q -- "Không" --> N{"Còn phương trình != ?"}
+    N -- "Có" --> P2
+    N -- "Không" --> T(["Trả true"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `parent[i] = i` cho 26 chữ cái.
+2. Lượt 1: với mỗi phương trình có ký tự thứ hai là `=`, hợp nhất nhóm của hai chữ.
+3. Lượt 2: với mỗi phương trình có ký tự thứ hai là `!`, nếu hai chữ có cùng gốc thì trả `false`.
+4. Trả `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·α(26)), thực tế là O(n) với n phương trình.
+- **Bộ nhớ:** O(1): mảng 26 phần tử.
+
+### Sau bài này bạn nên biết
+
+- Quan hệ **tương đương** (phản xạ, đối xứng, bắc cầu) là tín hiệu dùng Union-Find.
+- Ràng buộc "khác nhau" chỉ cần kiểm tra **sau khi** mọi ràng buộc "bằng nhau" đã được áp dụng.
+- `a!=a` luôn sai: Union-Find xử lý tự nhiên vì một chữ luôn cùng gốc với chính nó.
+- Khi tập phần tử nhỏ và cố định (26 chữ), có thể dùng mảng thay cho bảng băm.
+
+### Bài nâng cao gợi ý
+
+- [547. Number of Provinces](#p0547): đếm thành phần liên thông, bài nhập môn Union-Find.
+- [684. Redundant Connection](#p0684): dùng Union-Find để phát hiện cạnh tạo chu trình.
+- [399. Evaluate Division](#p0399): phiên bản có "trọng số": thay vì bằng nhau, các biến có tỉ lệ với nhau.
+- [721. Accounts Merge](#p0721): gộp nhóm theo quan hệ chung email, cần ánh xạ chuỗi sang chỉ số.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Array, Graph Theory, String, Union-Find)
+- [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, String)
+- [721. Accounts Merge](#p0721) (Array, String, Union-Find)
+- [839. Similar String Groups](#p0839) (Array, String, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Array, Graph Theory, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Graph Theory, Union-Find)
+
+---
+
+## <a id="p0994"></a>994. Rotting Oranges
+
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/rotting-oranges/) · [Lời giải 4 ngôn ngữ](../../medium/0994-rotting-oranges/)
+
+### Bài toán hỏi gì
+
+Một lưới gồm ô trống, cam tươi và cam thối. Mỗi phút, mọi quả cam tươi kề cạnh (trên, dưới, trái, phải) với một quả cam thối sẽ bị thối theo. Hỏi sau bao nhiêu phút thì không còn cam tươi, hoặc trả `-1` nếu có quả không bao giờ thối.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng phút bằng cách quét cả lưới, tìm cam tươi cạnh cam thối, lặp tới khi không đổi. Mỗi phút O(R·C), số phút có thể tới O(R·C), tổng O((R·C)²).
+- **Quan sát:** sự lây lan đi đúng **một ô mỗi phút** từ **mọi** quả thối cùng lúc. Vậy phút mà một quả cam bị thối chính là **khoảng cách ngắn nhất** từ nó tới quả thối ban đầu gần nhất.
+- "Khoảng cách ngắn nhất trên lưới không trọng số" là BFS. Có nhiều điểm xuất phát thì đưa **tất cả vào hàng đợi từ đầu** với khoảng cách 0: đó là **BFS đa nguồn**. Nó tương đương việc thêm một nút nguồn ảo nối tới mọi quả thối.
+- Xử lý hàng đợi theo từng tầng thì mỗi tầng là một phút.
+- Đếm số cam tươi từ đầu; nếu BFS kết thúc mà còn cam tươi thì chúng nằm ở vùng không thể tới, trả `-1`.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới với 4 hướng.
+- Duyệt theo tầng để đếm số bước ([102. Binary Tree Level Order Traversal](13-cay-nhi-phan.md#p0102)).
+
+### Ý tưởng và sơ đồ
+
+Lưới `[[2,1,1],[1,1,0],[0,1,1]]`: các tầng BFS (số là phút bị thối):
+
+```mermaid
+flowchart LR
+    M0["Phút 0<br/>(0,0)"] --> M1["Phút 1<br/>(0,1) (1,0)"]
+    M1 --> M2["Phút 2<br/>(0,2) (1,1)"]
+    M2 --> M3["Phút 3<br/>(2,1)"]
+    M3 --> M4["Phút 4<br/>(2,2)"]
+    M4 --> R(["Hết cam tươi: 4"])
+```
+
+Vì sao BFS đa nguồn đúng: nó giống BFS đơn nguồn từ một nút ảo.
+
+```mermaid
+flowchart TD
+    V["Nguồn ảo (phút -1)"] --> R1["Cam thối A"]
+    V --> R2["Cam thối B"]
+    R1 --> F1["Cam tươi gần A: phút 1"]
+    R2 --> F2["Cam tươi gần B: phút 1"]
+    F1 --> F3["Phút 2 ..."]
+    F2 --> F3
+```
+
+### Các bước giải
+
+1. Quét lưới: đưa mọi ô thối vào tầng đầu, đếm số cam tươi `fresh`.
+2. Khi tầng hiện tại khác rỗng và `fresh > 0`: với mỗi ô trong tầng, xét 4 ô kề; ô nào là cam tươi thì đánh dấu thối, giảm `fresh`, đưa vào tầng sau. Hết tầng thì tăng `phút`.
+3. Trả `phút` nếu `fresh == 0`, ngược lại `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(R·C): mỗi ô vào hàng đợi tối đa một lần.
+- **Bộ nhớ:** O(R·C) cho bản sao lưới và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **BFS đa nguồn**: khi câu hỏi là "khoảng cách tới nguồn gần nhất", khởi tạo hàng đợi với tất cả các nguồn.
+- Đánh dấu ô **ngay khi đưa vào hàng đợi** để không thêm trùng.
+- Điều kiện dừng `fresh > 0` tránh đếm dư một phút sau khi đã hết cam tươi; và lưới không có cam tươi nào thì đáp án là 0, không phải -1.
+- Nên làm trên bản sao nếu không muốn sửa dữ liệu đầu vào.
+
+### Bài nâng cao gợi ý
+
+- [542. 01 Matrix](#p0542): khoảng cách từ mỗi ô tới số 0 gần nhất, BFS đa nguồn kinh điển.
+- [1162. As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/): BFS đa nguồn từ mọi ô đất, tìm ô nước xa nhất.
+- [286. Walls and Gates](https://leetcode.com/problems/walls-and-gates/): cùng mẫu, nguồn là các cửa.
+- [934. Shortest Bridge](#p0934): BFS đa nguồn từ cả một hòn đảo.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)

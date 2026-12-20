@@ -66,6 +66,7 @@ flowchart TD
 | 861 | [Score After Flipping Matrix](#p0861) | Trung bình | Greedy: make every row start with 1, then flip columns to a majority of 1s |
 | 870 | [Advantage Shuffle](#p0870) | Trung bình | Greedy: strongest beats strongest it can, else sacrifice the weakest |
 | 871 | [Minimum Number of Refueling Stops](#p0871) | Khó | Greedy with a max-heap of passed stations |
+| 945 | [Minimum Increment to Make Array Unique](#p0945) | Trung bình | Sort, then greedy next free value |
 
 ---
 
@@ -663,8 +664,8 @@ flowchart LR
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
 - [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768) (Array, Greedy, Monotonic Stack, Stack)
 - [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769) (Array, Greedy, Monotonic Stack, Stack)
+- [962. Maximum Width Ramp](07-ngan-xep.md#p0962) (Array, Monotonic Stack, Stack, Two Pointers)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy, Two Pointers)
-- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -906,7 +907,7 @@ Trong đoạn đơn điệu như `[1, 2, 3, 4]`, `up` cứ được gán lại `
 
 ### Bài nâng cao gợi ý
 
-- [978. Longest Turbulent Subarray](https://leetcode.com/problems/longest-turbulent-subarray/): cùng ý lượn sóng nhưng với **đoạn con liên tiếp**, dùng cửa sổ trượt hoặc hai biến.
+- [978. Longest Turbulent Subarray](03-cua-so-truot.md#p0978): cùng ý lượn sóng nhưng với **đoạn con liên tiếp**, dùng cửa sổ trượt hoặc hai biến.
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): khuôn mẫu dãy con "kết thúc tại i".
 - [122. Best Time to Buy and Sell Stock II](#p0122): cộng mọi đoạn đi lên, một bài khác dựa trên đỉnh và đáy của đồ thị giá.
 
@@ -1315,7 +1316,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [979. Distribute Coins in Binary Tree](https://leetcode.com/problems/distribute-coins-in-binary-tree/): cùng ý tưởng "dòng chảy qua cạnh", nhưng trên cây.
+- [979. Distribute Coins in Binary Tree](13-cay-nhi-phan.md#p0979): cùng ý tưởng "dòng chảy qua cạnh", nhưng trên cây.
 - [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): làm các phần tử bằng nhau, đáp án dựa trên trung vị.
 - [453. Minimum Moves to Equal Array Elements](05-toan-va-bit.md#p0453): một bài "cân bằng" khác, giải bằng nhìn ngược thao tác.
 
@@ -1653,17 +1654,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [621. Task Scheduler](#p0621): tham lam kết hợp mô phỏng theo chu kỳ.
-- [950. Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order/): mô phỏng thứ tự bằng hàng đợi chỉ số.
+- [950. Reveal Cards In Increasing Order](12-ma-tran-khoang-mo-phong.md#p0950): mô phỏng thứ tự bằng hàng đợi chỉ số.
 - [1700. Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/): mô phỏng hàng đợi vòng và nhận ra điều kiện dừng.
 
 ### Bài liên quan (cùng tag)
 
+- [936. Stamping The Sequence](04-xu-ly-chuoi.md#p0936) (Greedy, Queue, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](#p0179) (Greedy, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 - [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Queue, String)
 - [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
-- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
 
 ---
 
@@ -1985,7 +1986,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): cùng mẫu "cắt khi biên xa nhất bằng chỉ số hiện tại", áp dụng cho hoán vị.
-- [915. Partition Array into Disjoint Intervals](https://leetcode.com/problems/partition-array-into-disjoint-intervals/): tìm vị trí cắt dựa trên cực đại tiền tố và cực tiểu hậu tố.
+- [915. Partition Array into Disjoint Intervals](18-mang-cong-don-va-cay-fenwick.md#p0915): tìm vị trí cắt dựa trên cực đại tiền tố và cực tiểu hậu tố.
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các đoạn chồng nhau một cách tường minh.
 - [45. Jump Game II](#p0045): biên xa nhất theo từng "tầng", cùng ý tưởng đẩy biên.
 
@@ -1996,7 +1997,7 @@ flowchart TD
 - [567. Permutation in String](03-cua-so-truot.md#p0567) (Hash Table, String, Two Pointers)
 - [680. Valid Palindrome II](02-hai-con-tro.md#p0680) (Greedy, String, Two Pointers)
 - [767. Reorganize String](#p0767) (Greedy, Hash Table, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [942. DI String Match](02-hai-con-tro.md#p0942) (Greedy, String, Two Pointers)
 
 ---
 
@@ -2147,7 +2148,7 @@ flowchart TD
 
 - [621. Task Scheduler](#p0621): cùng ý "chữ nhiều nhất quyết định", nhưng khoảng cách bắt buộc là `n` và được chèn thời gian nghỉ.
 - [1054. Distant Barcodes](https://leetcode.com/problems/distant-barcodes/): gần như cùng bài trên mảng số, áp dụng thẳng mẹo rải chẵn/lẻ.
-- [984. String Without AAA or BBB](https://leetcode.com/problems/string-without-aaa-or-bbb/): tham lam với giới hạn không quá hai ký tự giống nhau liên tiếp.
+- [984. String Without AAA or BBB](04-xu-ly-chuoi.md#p0984): tham lam với giới hạn không quá hai ký tự giống nhau liên tiếp.
 - [1405. Longest Happy String](https://leetcode.com/problems/longest-happy-string/): tham lam bằng heap với ba chữ cái và giới hạn liên tiếp.
 
 ### Bài liên quan (cùng tag)
@@ -2235,10 +2236,10 @@ flowchart TD
 
 - [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table, Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Sorting)
+- [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954) (Array, Greedy, Hash Table, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
-- [217. Contains Duplicate](01-mang-va-bang-bam.md#p0217) (Array, Hash Table, Sorting)
 
 ---
 
@@ -2470,7 +2471,7 @@ flowchart LR
 
 - [832. Flipping an Image](02-hai-con-tro.md#p0832): bài khởi động về đảo bit trên ma trận.
 - [1072. Flip Columns For Maximum Number of Equal Rows](https://leetcode.com/problems/flip-columns-for-maximum-number-of-equal-rows/): cũng đảo cột, nhưng nhìn các hàng theo "mẫu" để gom nhóm.
-- [995. Minimum Number of K Consecutive Bit Flips](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/): tham lam từ trái sang phải với các phép đảo chồng lên nhau.
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995): tham lam từ trái sang phải với các phép đảo chồng lên nhau.
 
 ### Bài liên quan (cùng tag)
 
@@ -2478,8 +2479,8 @@ flowchart LR
 - [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
 - [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Bit Manipulation, Matrix)
 - [864. Shortest Path to Get All Keys](14-do-thi-bfs-dfs.md#p0864) (Array, Bit Manipulation, Matrix)
+- [980. Unique Paths III](09-quay-lui.md#p0980) (Array, Bit Manipulation, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 
 ---
 
@@ -2562,7 +2563,7 @@ flowchart LR
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Greedy, Sorting, Two Pointers)
 - [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Greedy, Sorting, Two Pointers)
 - [881. Boats to Save People](02-hai-con-tro.md#p0881) (Array, Greedy, Sorting, Two Pointers)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy, Two Pointers)
+- [948. Bag of Tokens](02-hai-con-tro.md#p0948) (Array, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -2651,3 +2652,85 @@ Vì sao tham lam đúng? Giả sử lời giải tối ưu dùng `t` trạm. Sau
 - [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
 - [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
+
+---
+
+## <a id="p0945"></a>945. Minimum Increment to Make Array Unique
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-increment-to-make-array-unique/) · [Lời giải 4 ngôn ngữ](../../medium/0945-minimum-increment-to-make-array-unique/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên không âm. Mỗi bước được tăng một phần tử lên 1. Hỏi cần ít bước nhất bao nhiêu để mọi phần tử trong mảng đều khác nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi phần tử bị trùng, tăng dần từng đơn vị cho tới khi gặp giá trị chưa ai dùng. Nếu có rất nhiều số giống nhau (ví dụ 10^5 số 0), mỗi số phải "dò" qua cả dãy giá trị đã chiếm, tổng chi phí lên tới O(n²).
+- **Câu hỏi then chốt:** giá trị chỉ được **tăng**, không được giảm. Vậy số nhỏ nên lấy chỗ nhỏ, số lớn lấy chỗ lớn. Nếu ta xếp các số theo thứ tự tăng dần, mỗi số chỉ cần lấy **chỗ trống nhỏ nhất mà không nhỏ hơn chính nó**.
+- Sau khi sắp xếp, "chỗ trống nhỏ nhất" rất dễ biết: nó chính là giá trị mà số liền trước vừa nhận, cộng 1. Ta không cần tập hợp các giá trị đã dùng, chỉ cần một biến `need`.
+- **Vì sao tham lam đúng:** hai số `a ≤ b` nhận hai chỗ `p < q`. Gán `a → p, b → q` tốn `(p - a) + (q - b)`, gán chéo `a → q, b → p` tốn đúng bằng tổng đó (nếu hợp lệ), nên thứ tự không làm tăng chi phí; còn đẩy một số lên cao hơn chỗ trống đầu tiên chỉ tốn thêm. Vì thế xếp tăng dần rồi lấp chỗ trống liền kề là tối ưu.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Tư duy tham lam: chứng minh bằng lập luận "đổi chỗ không làm tốt hơn".
+- Biết rằng tổng số bước có thể lớn (cỡ n²/2), nên cần chú ý kiểu số ở C#.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 2, 1, 2, 1, 7]`, sắp xếp được `[1, 1, 2, 2, 3, 7]`:
+
+```mermaid
+flowchart LR
+    A["x = 1, need = 0<br/>need = max(0, 1) = 1<br/>tốn 0, need = 2"] --> B["x = 1<br/>lên 2, tốn 1<br/>need = 3"]
+    B --> C["x = 2<br/>lên 3, tốn 1<br/>need = 4"]
+    C --> D["x = 2<br/>lên 4, tốn 2<br/>need = 5"]
+    D --> E["x = 3<br/>lên 5, tốn 2<br/>need = 6"]
+    E --> F["x = 7<br/>need = 7, tốn 0"]
+    F --> R(["Tổng = 6"])
+```
+
+Mỗi phần tử chỉ có hai khả năng: nó đã lớn hơn mọi chỗ đã dùng (nhảy `need` lên bằng nó, không tốn gì), hoặc nó phải được nâng lên `need`:
+
+```mermaid
+flowchart TD
+    X["Lấy x tiếp theo (đã sắp xếp)"] --> Q{"x ≥ need?"}
+    Q -- "Có" --> J["need = x, không tốn bước"]
+    Q -- "Không" --> U["Tăng x lên need<br/>cộng need - x vào đáp án"]
+    J --> N["need = need + 1"]
+    U --> N
+    N --> X
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng tăng dần.
+2. Khởi tạo `need = 0`, `moves = 0`.
+3. Với mỗi `x`: `need = max(need, x)`; `moves += need - x`; `need += 1`.
+4. Trả về `moves`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; vòng duyệt sau đó là O(n). Có thể thay bằng đếm tần suất trên miền giá trị để được O(n + max).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi giá trị chỉ được dịch chuyển **một chiều**, sắp xếp rồi xử lý theo thứ tự thường biến bài toán gán thành một phép quét tuyến tính.
+- Thay vì lưu tập các giá trị đã dùng, hãy hỏi: "sau khi sắp xếp, thông tin nào về quá khứ là đủ?" Ở đây chỉ một số `need`.
+- Cẩn thận tràn số: với nhiều số trùng, tổng bước có thể vượt 2^31 trong các bài biến thể; ở C# lời giải cộng dồn bằng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1647. Minimum Deletions to Make Character Frequencies Unique](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/): cùng ý "làm cho các giá trị khác nhau", nhưng được giảm thay vì tăng.
+- [1846. Maximum Element After Decreasing and Rearranging](https://leetcode.com/problems/maximum-element-after-decreasing-and-rearranging/): sắp xếp rồi tham lam giới hạn từng phần tử theo phần tử trước.
+- [453. Minimum Moves to Equal Array Elements](05-toan-va-bit.md#p0453): một bài đếm số bước khác, cần đổi góc nhìn để có công thức gọn.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Counting, Greedy, Sorting)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Sorting)
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Sorting)

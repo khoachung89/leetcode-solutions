@@ -87,6 +87,12 @@ flowchart TD
 | 856 | [Score of Parentheses](#p0856) | Trung bình | Count depth: each innermost "()" adds 2^depth |
 | 880 | [Decoded String at Index](#p0880) | Trung bình | Track decoded length, then unwind backwards with modulo |
 | 899 | [Orderly Queue](#p0899) | Khó | Case split: k = 1 gives the minimal rotation, k >= 2 allows sorting |
+| 936 | [Stamping The Sequence](#p0936) | Khó | Reverse greedy: un-stamp matching windows with a queue |
+| 937 | [Reorder Data in Log Files](#p0937) | Trung bình | Partition, then sort with a composite key |
+| 944 | [Delete Columns to Make Sorted](#p0944) | Dễ | Check each column independently |
+| 955 | [Delete Columns to Make Sorted II](#p0955) | Trung bình | Greedy columns with settled-pair flags |
+| 972 | [Equal Rational Numbers](#p0972) | Khó | Convert each decimal to an exact reduced fraction |
+| 984 | [String Without AAA or BBB](#p0984) | Trung bình | Greedy: write the more plentiful letter unless it would make three in a row |
 
 ---
 
@@ -574,7 +580,7 @@ flowchart LR
 
 - [415. Add Strings](#p0415): phép cộng số lớn dạng chuỗi, nền tảng trước khi nhân.
 - [67. Add Binary](#p0067): cộng nhị phân theo cột, cùng mẫu số nhớ.
-- [989. Add to Array-Form of Integer](https://leetcode.com/problems/add-to-array-form-of-integer/): cộng một số vào mảng chữ số, xử lý số nhớ kéo dài.
+- [989. Add to Array-Form of Integer](05-toan-va-bit.md#p0989): cộng một số vào mảng chữ số, xử lý số nhớ kéo dài.
 - [66. Plus One](01-mang-va-bang-bam.md#p0066): cộng 1 vào mảng chữ số, phiên bản đơn giản nhất của số nhớ.
 
 ### Bài liên quan (cùng tag)
@@ -831,7 +837,7 @@ flowchart LR
 - [415. Add Strings](#p0415): cùng bài nhưng hệ 10.
 - [43. Multiply Strings](#p0043): nhân hai số dạng chuỗi, mở rộng mẫu số nhớ sang phép nhân.
 - [371. Sum of Two Integers](05-toan-va-bit.md#p0371): cộng hai số không dùng `+`, chỉ dùng XOR (tổng không nhớ) và AND dịch trái (số nhớ).
-- [989. Add to Array-Form of Integer](https://leetcode.com/problems/add-to-array-form-of-integer/): cộng một số nguyên vào mảng chữ số.
+- [989. Add to Array-Form of Integer](05-toan-va-bit.md#p0989): cộng một số nguyên vào mảng chữ số.
 
 ### Bài liên quan (cùng tag)
 
@@ -1511,7 +1517,7 @@ flowchart TD
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002): cộng hai số lưu ngược trong danh sách liên kết.
 - [67. Add Binary](#p0067): cùng khung với cơ số 2.
 - [43. Multiply Strings](#p0043): nhân hai chuỗi số, mở rộng phép cộng có nhớ thành nhân theo cột.
-- [989. Add to Array-Form of Integer](https://leetcode.com/problems/add-to-array-form-of-integer/): cộng một số nguyên vào mảng chữ số.
+- [989. Add to Array-Form of Integer](05-toan-va-bit.md#p0989): cộng một số nguyên vào mảng chữ số.
 
 ### Bài liên quan (cùng tag)
 
@@ -1930,7 +1936,7 @@ flowchart LR
 
 - [6. Zigzag Conversion](#p0006): Zigzag Conversion, một bài sắp xếp lại ký tự theo khuôn mẫu cố định.
 - [443. String Compression](02-hai-con-tro.md#p0443): ghi lại chuỗi theo nhóm ký tự liên tiếp bằng hai con trỏ.
-- [929. Unique Email Addresses](https://leetcode.com/problems/unique-email-addresses/): làm sạch chuỗi theo luật (bỏ dấu chấm, phần sau dấu cộng) trước khi so sánh.
+- [929. Unique Email Addresses](01-mang-va-bang-bam.md#p0929): làm sạch chuỗi theo luật (bỏ dấu chấm, phần sau dấu cộng) trước khi so sánh.
 - [165. Compare Version Numbers](02-hai-con-tro.md#p0165): Compare Version Numbers, tách chuỗi theo dấu phân cách và xử lý từng phần.
 
 ### Bài liên quan (cùng tag)
@@ -2429,9 +2435,9 @@ flowchart LR
 - [257. Binary Tree Paths](13-cay-nhi-phan.md#p0257) (Binary Tree, Depth-First Search, String, Tree)
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Depth-First Search, String, Tree)
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Tree, Depth-First Search, String, Tree)
+- [988. Smallest String Starting From Leaf](13-cay-nhi-phan.md#p0988) (Binary Tree, Depth-First Search, String, Tree)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Tree, Depth-First Search, Tree)
-- [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -3359,12 +3365,12 @@ Tổng cộng 6 tọa độ.
 
 ### Bài liên quan (cùng tag)
 
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Backtracking, Enumeration, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Backtracking, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Backtracking, String)
 - [93. Restore IP Addresses](09-quay-lui.md#p0093) (Backtracking, String)
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, String)
-- [131. Palindrome Partitioning](09-quay-lui.md#p0131) (Backtracking, String)
 
 ---
 
@@ -3596,7 +3602,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [929. Unique Email Addresses](https://leetcode.com/problems/unique-email-addresses/): chuẩn hóa email theo quy tắc rồi đếm.
+- [929. Unique Email Addresses](01-mang-va-bang-bam.md#p0929): chuẩn hóa email theo quy tắc rồi đếm.
 - [468. Validate IP Address](#p0468): phân tích trường hợp chuỗi phức tạp hơn nhiều.
 - [1108. Defanging an IP Address](https://leetcode.com/problems/defanging-an-ip-address/): biến đổi chuỗi theo khuôn, bản rất nhẹ.
 
@@ -3942,16 +3948,16 @@ flowchart TD
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): chuỗi ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số hoặc đếm hai chiều.
 - [1021. Remove Outermost Parentheses](https://leetcode.com/problems/remove-outermost-parentheses/): dùng độ sâu để nhận diện cặp ngoặc ngoài cùng.
 - [394. Decode String](07-ngan-xep.md#p0394): ngăn xếp cho cấu trúc lồng nhau có phép nhân lặp.
-- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): đếm độ sâu để sửa chuỗi ngoặc.
+- [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921): đếm độ sâu để sửa chuỗi ngoặc.
 
 ### Bài liên quan (cùng tag)
 
 - [20. Valid Parentheses](07-ngan-xep.md#p0020) (Bracket Sequences, Stack, String)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Stack, String)
 - [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Bracket Sequences, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
 - [71. Simplify Path](07-ngan-xep.md#p0071) (Stack, String)
-- [224. Basic Calculator](07-ngan-xep.md#p0224) (Stack, String)
 
 ---
 
@@ -4124,3 +4130,497 @@ Ví dụ `k = 1`, `s = "cba"`: các phép xoay `cba`, `bac`, `acb`; nhỏ nhất
 - [43. Multiply Strings](#p0043) (Math, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Sorting, String)
 - [67. Add Binary](#p0067) (Math, String)
+
+---
+
+## <a id="p0936"></a>936. Stamping The Sequence
+
+**Độ khó:** Khó · **Tag:** String, Stack, Greedy, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/stamping-the-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/0936-stamping-the-sequence/)
+
+### Bài toán hỏi gì
+
+Có một dải `len(target)` ô trống. Mỗi lượt ta đặt con dấu `stamp` vào một vị trí (con dấu phải nằm trọn trong dải), các chữ của nó ghi đè lên các ô bên dưới. Hãy tìm một dãy vị trí, không quá `10 * len(target)` lượt, để cuối cùng dải chữ đúng bằng `target`; nếu không thể thì trả về mảng rỗng. Dãy nào hợp lệ cũng được.
+
+### Cách nghĩ
+
+- **Nghĩ xuôi rất khó:** lượt đóng dấu sau ghi đè lượt trước, nên ở bước đầu ta không biết chữ nào sẽ "sống sót". Thử mọi thứ tự là bùng nổ tổ hợp.
+- **Đảo ngược thời gian:** nhìn vào kết quả cuối. Lượt đóng dấu **cuối cùng** để lại một cửa sổ khớp **y hệt** `stamp`. Gỡ lượt đó ra: những ô ấy trước đó có thể là bất cứ gì, nên biến chúng thành ký tự đại diện `?`.
+- Bây giờ có thể có cửa sổ khác khớp `stamp` ở mọi ô **trừ các ô `?`**: nó có thể là lượt áp chót. Gỡ tiếp, cứ thế cho đến khi mọi ô đều là `?`. Đảo ngược thứ tự gỡ ta được thứ tự đóng dấu.
+- **Vì sao tham lam đúng?** Gỡ một cửa sổ chỉ biến thêm ô thành `?`, mà `?` chỉ làm các cửa sổ khác **dễ khớp hơn**, không bao giờ khó hơn. Nên gỡ được thì cứ gỡ; nếu bị kẹt khi vẫn còn chữ thật thì không có lời giải nào.
+- Một cửa sổ chỉ cần gỡ một lần, nên tổng số lượt không quá `n - m + 1`, thoải mái dưới giới hạn `10n`.
+- **Tăng tốc:** thay vì quét lại mọi cửa sổ sau mỗi lần gỡ, giữ cho mỗi cửa sổ `todo[i]`, số ô còn **lệch** với `stamp` và chưa bị xóa. Khi một ô `p` bị xóa, chỉ tối đa `m` cửa sổ chứa `p` thay đổi. Cửa sổ nào về 0 thì gỡ được, đẩy các ô mới bị xóa vào hàng đợi. Cách lan truyền này giống thuật toán Kahn trong sắp xếp tô pô.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt trên chuỗi và so khớp ký tự.
+- Hàng đợi và tư duy lan truyền theo "bậc vào" như sắp xếp tô pô ([207. Course Schedule](14-do-thi-bfs-dfs.md#p0207)).
+- Tư duy tham lam và lập luận "bước này không bao giờ làm hại".
+
+### Ý tưởng và sơ đồ
+
+Với `stamp = "abc"`, `target = "ababc"`, gỡ ngược:
+
+```mermaid
+flowchart LR
+    S["ababc"] --> A["cửa sổ 2 = abc khớp<br/>gỡ: ab???"]
+    A --> B["cửa sổ 0 = ab? khớp abc<br/>gỡ: ?????"]
+    B --> R(["thứ tự gỡ [2, 0]<br/>đảo lại: đóng dấu [0, 2]"])
+```
+
+Kiểm tra theo chiều xuôi: đóng ở 0 được `abc??`, rồi ở 2 được `ababc`.
+
+Cơ chế hàng đợi với bộ đếm `todo`:
+
+```mermaid
+flowchart TD
+    I["Đếm todo[i] cho mọi cửa sổ"] --> Z["Gỡ mọi cửa sổ có todo = 0<br/>ô mới bị xóa vào hàng đợi"]
+    Z --> Q{"Hàng đợi rỗng?"}
+    Q -- "Chưa" --> P["Lấy ô p ra"] --> W["Với mỗi cửa sổ i chứa p<br/>mà target[p] khác stamp[p - i]:<br/>todo[i] giảm 1"]
+    W --> Z2{"todo[i] = 0?"}
+    Z2 -- "Có" --> G["Gỡ cửa sổ i, đẩy ô mới xóa"] --> Q
+    Z2 -- "Không" --> Q
+    Q -- "Rồi" --> F{"Mọi ô đã xóa?"}
+    F -- "Có" --> OK(["Trả về thứ tự gỡ, đảo ngược"])
+    F -- "Không" --> NO(["Trả về mảng rỗng"])
+```
+
+### Các bước giải
+
+1. Với mỗi cửa sổ `i`, đếm `todo[i]`: số vị trí mà `target[i + k]` khác `stamp[k]`.
+2. Gỡ mọi cửa sổ có `todo[i] = 0`: ghi lại `i`, đánh dấu các ô của nó là đã xóa, đẩy ô mới xóa vào hàng đợi.
+3. Lấy ô `p` khỏi hàng đợi; với mỗi cửa sổ `i` chứa `p` mà `target[p] != stamp[p - i]`, giảm `todo[i]`; nếu về 0 thì gỡ cửa sổ `i` như bước 2.
+4. Khi hàng đợi rỗng: nếu mọi ô đã xóa, trả về danh sách gỡ đảo ngược; ngược lại trả về `[]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m): đếm ban đầu O(n · m), mỗi ô bị xóa một lần và chạm tối đa `m` cửa sổ.
+- **Bộ nhớ:** O(n) cho bộ đếm, cờ và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **Đảo ngược thời gian** là vũ khí mạnh cho bài "ghi đè": thao tác cuối cùng luôn lộ diện rõ nhất.
+- Ký tự đại diện `?` biến "đã bị ghi đè" thành "khớp với mọi thứ", giúp lập luận tham lam đơn điệu: điều kiện chỉ dễ dần.
+- Mẫu **bộ đếm + hàng đợi** (giảm bậc, về 0 thì xử lý) tái sử dụng trong sắp xếp tô pô, lan truyền ràng buộc, mô phỏng phản ứng dây chuyền.
+- Lời giải trả về có thể khác ví dụ của đề; kiểm thử bằng cách **phát lại** các lượt đóng dấu.
+
+### Bài nâng cao gợi ý
+
+- [1591. Strange Printer II](https://leetcode.com/problems/strange-printer-ii/): cũng là bài in đè, giải bằng cách gỡ ngược từng màu hoặc tìm chu trình.
+- [664. Strange Printer](10-quy-hoach-dong.md#p0664): in đè trên một dòng, nhưng hỏi số lượt tối thiểu, chuyển sang quy hoạch động khoảng.
+- [207. Course Schedule](14-do-thi-bfs-dfs.md#p0207): mẫu bộ đếm bậc vào và hàng đợi ở dạng thuần túy.
+
+### Bài liên quan (cùng tag)
+
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Stack, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, Stack, String)
+- [649. Dota2 Senate](11-tham-lam.md#p0649) (Greedy, Queue, String)
+- [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Greedy, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921) (Greedy, Stack, String)
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+
+---
+
+## <a id="p0937"></a>937. Reorder Data in Log Files
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/reorder-data-in-log-files/) · [Lời giải 4 ngôn ngữ](../../medium/0937-reorder-data-in-log-files/)
+
+### Bài toán hỏi gì
+
+Mỗi dòng nhật ký gồm một mã định danh và phần nội dung chỉ toàn chữ thường hoặc chỉ toàn chữ số. Sắp xếp lại sao cho mọi dòng chữ đứng trước mọi dòng số; các dòng chữ xếp theo nội dung, trùng nội dung thì theo mã định danh; các dòng số giữ nguyên thứ tự ban đầu.
+
+### Cách nghĩ
+
+- Đây không phải bài thuật toán khó mà là bài **diễn đạt quy tắc sắp xếp cho chính xác**. Có ba quy tắc lồng nhau, và cách nghĩ gọn nhất là tách chúng ra.
+- **Tách nhóm trước:** dòng số không cần sắp, chỉ cần giữ thứ tự. Vậy đưa chúng vào một danh sách riêng theo đúng thứ tự gặp, không động vào nữa. Điều này tránh phải dựa vào việc hàm sắp xếp có ổn định hay không.
+- **Khóa sắp xếp ghép:** với dòng chữ, khóa là cặp `(nội dung, mã định danh)`. So sánh cặp theo thứ tự từ điển là đúng quy tắc "theo nội dung, trùng thì theo mã".
+- **Phân loại chỉ cần một ký tự:** tách dòng tại **dấu cách đầu tiên**; ký tự ngay sau đó là chữ hay số quyết định loại dòng.
+- **Bẫy ngôn ngữ:** `localeCompare` trong JS hay so sánh mặc định theo văn hóa trong C# có thể xếp dấu cách, chữ hoa/thường khác với thứ tự mã ký tự. Dùng so sánh thuần (`<` trong JS/TS, `string.CompareOrdinal` trong C#).
+
+### Kiến thức cần có trước
+
+- Sắp xếp với hàm so sánh tùy chỉnh hoặc khóa là bộ (tuple).
+- Tách chuỗi tại lần xuất hiện đầu tiên của một ký tự.
+- Khái niệm sắp xếp ổn định.
+
+### Ý tưởng và sơ đồ
+
+Luồng phân loại cho mỗi dòng:
+
+```mermaid
+flowchart TD
+    L["Dòng nhật ký"] --> S["Tách tại dấu cách đầu tiên<br/>ident | rest"]
+    S --> Q{"rest bắt đầu bằng chữ số?"}
+    Q -- "Có" --> DG["Thêm vào digits<br/>(giữ thứ tự)"]
+    Q -- "Không" --> LT["Thêm (rest, ident) vào letters"]
+    LT --> SORT["Sắp letters theo rest, rồi ident"]
+    SORT --> OUT(["letters + digits"])
+    DG --> OUT
+```
+
+So sánh nội dung đi từng ký tự, ví dụ `art can` và `art zero` giống nhau tới ký tự thứ năm:
+
+```mermaid
+flowchart LR
+    A["let1 | art can"] --> C{"So rest:<br/>'art can' vs 'art zero'<br/>khác ở 'c' < 'z'"}
+    B["let3 | art zero"] --> C
+    C --> R["let1 đứng trước let3"]
+```
+
+### Các bước giải
+
+1. Với mỗi dòng, tách thành `ident` và `rest` tại dấu cách đầu tiên.
+2. Nếu ký tự đầu của `rest` là chữ số, thêm cả dòng vào `digits`; ngược lại thêm `(rest, ident, dòng)` vào `letters`.
+3. Sắp `letters` theo `rest`, rồi theo `ident`, bằng so sánh thứ tự mã ký tự.
+4. Trả về các dòng của `letters` nối với `digits`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n · m), với m là độ dài một dòng, vì mỗi phép so sánh có thể duyệt cả chuỗi.
+- **Bộ nhớ:** O(n · m) cho các phần đã tách.
+
+### Sau bài này bạn nên biết
+
+- Quy tắc sắp xếp nhiều tầng ⇒ **tách nhóm** cho phần "giữ nguyên thứ tự", và **khóa ghép** cho phần còn lại.
+- Hiểu rõ hàm so sánh chuỗi của ngôn ngữ bạn dùng: theo văn hóa hay theo mã ký tự.
+- Chỉ tách tại dấu cách **đầu tiên**: nội dung có thể chứa nhiều dấu cách.
+
+### Bài nâng cao gợi ý
+
+- [179. Largest Number](11-tham-lam.md#p0179): sắp xếp với hàm so sánh tự định nghĩa (ghép hai chuỗi theo hai thứ tự).
+- [791. Custom Sort String](01-mang-va-bang-bam.md#p0791): sắp xếp theo một bảng thứ tự cho trước.
+- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): khóa ghép (tần suất tăng, giá trị giảm).
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Sorting, String)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Sorting, String)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Sorting, String)
+- [524. Longest Word in Dictionary through Deleting](02-hai-con-tro.md#p0524) (Array, Sorting, String)
+
+---
+
+## <a id="p0944"></a>944. Delete Columns to Make Sorted
+
+**Độ khó:** Dễ · **Tag:** Array, String, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-columns-to-make-sorted/) · [Lời giải 4 ngôn ngữ](../../easy/0944-delete-columns-to-make-sorted/)
+
+### Bài toán hỏi gì
+
+Cho nhiều chuỗi cùng độ dài, xếp chồng lên nhau thành một lưới ký tự. Đếm số cột **không** được sắp theo thứ tự không giảm từ trên xuống (đó là số cột cần xóa).
+
+### Cách nghĩ
+
+- Tên bài nghe như phải chọn khéo cột nào để xóa, nhưng hãy hỏi: *việc xóa một cột có ảnh hưởng tới cột khác không?* Không. Mỗi cột được xét **độc lập**: nó tự sắp xếp hoặc không, bất kể các cột khác.
+- Vậy không có lựa chọn nào cả: cột nào hỏng thì phải xóa, cột nào tốt thì giữ. Bài toán chỉ còn là **duyệt từng cột** và tìm một chỗ "đi xuống".
+- Một cột hỏng khi tồn tại hàng `r` với ký tự nhỏ hơn hàng `r-1`. Gặp chỗ đầu tiên là đủ kết luận, dừng sớm.
+- Bài học thật sự nằm ở so sánh với các bản khó hơn (II và III): khi các cột **phụ thuộc nhau**, bài toán trở thành tham lam hay quy hoạch động. Ở đây sự độc lập làm nó trở nên tầm thường.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều theo cột thay vì theo hàng.
+- So sánh ký tự theo thứ tự bảng chữ cái.
+
+### Ý tưởng và sơ đồ
+
+Với `["cba", "daf", "ghi"]`, xét từng cột từ trên xuống:
+
+```mermaid
+flowchart LR
+    C0["Cột 0: c → d → g<br/>không giảm: giữ"] --> C1["Cột 1: b → a<br/>giảm: xóa (đếm 1)"]
+    C1 --> C2["Cột 2: a → f → i<br/>không giảm: giữ"]
+    C2 --> R(["Kết quả 1"])
+```
+
+Quy trình cho mỗi cột:
+
+```mermaid
+flowchart TD
+    C["Cột c, r = 1"] --> Q{"strs[r][c] < strs[r-1][c]?"}
+    Q -- "Có" --> D["deleted += 1, sang cột kế"]
+    Q -- "Không" --> N{"Còn hàng?"}
+    N -- "Có" --> I["r += 1"] --> Q
+    N -- "Không" --> K["Cột tốt, sang cột kế"]
+```
+
+### Các bước giải
+
+1. Với mỗi chỉ số cột `c`:
+2. So `strs[r][c]` với `strs[r-1][c]` cho `r` từ 1.
+3. Gặp chỗ giảm đầu tiên thì tăng bộ đếm và chuyển sang cột kế.
+4. Trả về bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m) với n chuỗi, mỗi chuỗi dài m.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trước khi nghĩ tới tối ưu, hãy kiểm tra các lựa chọn có **độc lập** với nhau không; nếu có, bài toán tách thành nhiều bài nhỏ.
+- Duyệt theo cột trên mảng chuỗi: vòng ngoài theo cột, vòng trong theo hàng.
+- Thứ tự "không giảm" cho phép hai ký tự bằng nhau đứng liền nhau.
+
+### Bài nâng cao gợi ý
+
+- [955. Delete Columns to Make Sorted II](#p0955): các cột phụ thuộc nhau theo thứ tự từ điển của cả hàng, cần tham lam.
+- [960. Delete Columns to Make Sorted III](10-quy-hoach-dong.md#p0960): mỗi hàng phải tự sắp xếp, đưa về dãy con tăng dài nhất.
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): nền tảng cho bản III.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p0955"></a>955. Delete Columns to Make Sorted II
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-columns-to-make-sorted-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0955-delete-columns-to-make-sorted-ii/)
+
+### Bài toán hỏi gì
+
+Các chuỗi cùng độ dài được xếp thành từng hàng. Ta được xóa một số chỉ số cột (xóa ở mọi chuỗi cùng lúc). Tìm số cột ít nhất cần xóa để các chuỗi còn lại xếp theo thứ tự từ điển không giảm từ trên xuống.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập cột để giữ, 2^m tập, mỗi tập kiểm tra O(n · m). Không khả thi khi m tới 100.
+- **Khác với bài 944:** ở [944. Delete Columns to Make Sorted](#p0944), mỗi cột phải tự nó không giảm. Ở đây thứ tự từ điển được quyết định bởi **cột đầu tiên mà hai chuỗi khác nhau**, nên một cột "xấu" vẫn có thể giữ nếu các cặp bị nó đảo đã được phân định từ trước.
+- **Khái niệm "đã phân định" (settled):** với cặp hàng liền kề `(i, i + 1)`, nếu trong các cột đã giữ có một cột làm `strs[i] < strs[i+1]` thì cặp này **vĩnh viễn đúng thứ tự**, các cột sau không phá được.
+- **Quy tắc tham lam đi từ trái sang phải:**
+  - một cột **bắt buộc xóa** nếu nó đảo thứ tự một cặp **chưa phân định** (giữ lại thì cặp đó sai ngay);
+  - ngược lại, **giữ cột là an toàn** và chỉ có lợi: nó không làm hỏng gì và có thể phân định thêm các cặp, nới lỏng ràng buộc cho các cột sau.
+- Vì giữ cột không bao giờ làm tình hình tệ đi, chiến lược "giữ khi được" cho số cột xóa ít nhất.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi theo thứ tự từ điển: cột khác nhau đầu tiên quyết định.
+- Kiểm tra "đã sắp xếp" bằng các cặp liền kề ([953. Verifying an Alien Dictionary](01-mang-va-bang-bam.md#p0953)).
+- Tư duy tham lam: một lựa chọn "không bao giờ làm tệ đi" thì cứ chọn.
+
+### Ý tưởng và sơ đồ
+
+Với `strs = ["xga", "xfb", "yfa"]`, có hai cặp: (0,1) và (1,2):
+
+```mermaid
+flowchart LR
+    C0["Cột 0: x, x, y<br/>không đảo cặp nào<br/>giữ; cặp (1,2) phân định vì x < y"] --> C1["Cột 1: g, f, f<br/>cặp (0,1) chưa phân định, g > f<br/>xóa"]
+    C1 --> C2["Cột 2: a, b, a<br/>cặp (0,1): a < b, ổn<br/>cặp (1,2) đã phân định<br/>giữ"]
+    C2 --> R(["Xóa 1 cột"])
+```
+
+Quyết định cho mỗi cột:
+
+```mermaid
+flowchart TD
+    S["Cột col"] --> Q{"Có cặp chưa phân định i<br/>với strs[i][col] > strs[i+1][col]?"}
+    Q -- "Có" --> D["Xóa cột, deleted + 1"]
+    Q -- "Không" --> K["Giữ cột"]
+    K --> M["Đánh dấu phân định mọi cặp<br/>có strs[i][col] < strs[i+1][col]"]
+    D --> N(["Cột tiếp theo"])
+    M --> N
+```
+
+### Các bước giải
+
+1. Mảng `settled` cho `n - 1` cặp liền kề, ban đầu đều false.
+2. Duyệt các cột từ trái sang phải.
+3. Nếu cột đảo thứ tự một cặp chưa phân định: tăng `deleted`, bỏ qua cột.
+4. Ngược lại: giữ cột, đánh dấu `settled[i] = true` cho các cặp có ký tự trên nhỏ hơn hẳn ký tự dưới.
+5. Trả về `deleted`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m) với n chuỗi độ dài m.
+- **Bộ nhớ:** O(n) cho mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Thứ tự từ điển có tính **"quyết định sớm"**: một khi đã khác nhau ở một vị trí, phần sau không còn ảnh hưởng. Theo dõi trạng thái "đã phân định" là cách khai thác tính chất đó.
+- Tham lam an toàn khi lựa chọn đó **không làm thu hẹp** không gian các lựa chọn tương lai.
+- Chú ý: chỉ đánh dấu phân định khi **giữ** cột; cột bị xóa không đóng góp gì.
+
+### Bài nâng cao gợi ý
+
+- [944. Delete Columns to Make Sorted](#p0944): phiên bản dễ, mỗi cột xét độc lập.
+- [960. Delete Columns to Make Sorted III](10-quy-hoach-dong.md#p0960): yêu cầu mỗi chuỗi tự không giảm, chuyển thành bài dãy con tăng dài nhất trên cột.
+- [953. Verifying an Alien Dictionary](01-mang-va-bang-bam.md#p0953): luyện so sánh từ điển theo cặp liền kề.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, String)
+- [942. DI String Match](02-hai-con-tro.md#p0942) (Array, Greedy, String)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
+
+---
+
+## <a id="p0972"></a>972. Equal Rational Numbers
+
+**Độ khó:** Khó · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-rational-numbers/) · [Lời giải 4 ngôn ngữ](../../hard/0972-equal-rational-numbers/)
+
+### Bài toán hỏi gì
+
+Hai số được viết ở dạng thập phân, có thể kèm một **khối lặp** trong ngoặc, ví dụ `0.1(6)` nghĩa là `0.1666...`. Kiểm tra hai chuỗi có biểu diễn cùng một số hữu tỉ hay không.
+
+### Cách nghĩ
+
+- **So sánh chuỗi** chắc chắn sai: `0.(52)` và `0.5(25)` cùng là `0.525252...`; `0.9(9)` lại bằng đúng `1`.
+- **Khai triển dài rồi so:** viết mỗi số ra 20 chữ số rồi so. Vẫn hỏng với `0.(9)` so với `1`, và phải chọn độ dài khai triển cẩn thận.
+- **Chuyển sang số thực:** khai triển rồi so với dung sai. Thường chạy được nhưng dựa vào dung sai, không chặt chẽ.
+- **Câu hỏi then chốt:** số thập phân tuần hoàn chính là **phân số**. Vậy hãy đổi mỗi chuỗi thành **phân số chính xác** rồi so phân số đã rút gọn. Không còn trường hợp đặc biệt nào.
+- **Công thức:** `0.(R)` với `R` có `b` chữ số bằng `R / (10^b - 1)` (ví dụ `0.(52) = 52/99`). Đặt nó sau phần không lặp `N` có `a` chữ số thì chia thêm `10^a`. Vậy `I.N(R) = ((I · 10^a + N) · (10^b - 1) + R) / (10^a · (10^b - 1))`; không có phần lặp thì là `(I · 10^a + N) / 10^a`.
+- Mỗi phần tối đa 4 chữ số nên tử và mẫu nhỏ hơn khoảng 10^12: vừa với số nguyên 64 bit, và vẫn chính xác với số của JavaScript (nhỏ hơn 2^53).
+
+### Kiến thức cần có trước
+
+- Đổi số thập phân tuần hoàn sang phân số (toán phổ thông).
+- Ước chung lớn nhất và rút gọn phân số.
+- Tách chuỗi theo dấu `.` và `(` cẩn thận với phần rỗng.
+
+### Ý tưởng và sơ đồ
+
+Quy trình xử lý một chuỗi:
+
+```mermaid
+flowchart TD
+    S["Chuỗi I.N(R)"] --> P["Tách: phần nguyên I,<br/>phần không lặp N (a chữ số),<br/>phần lặp R (b chữ số)"]
+    P --> Q{"Có phần lặp?"}
+    Q -- "Không" --> F1["tử = I · 10^a + N<br/>mẫu = 10^a"]
+    Q -- "Có" --> F2["tử = (I · 10^a + N)(10^b - 1) + R<br/>mẫu = 10^a (10^b - 1)"]
+    F1 --> G["Chia cả hai cho gcd"]
+    F2 --> G
+    G --> O(["Phân số tối giản"])
+```
+
+Ví dụ `0.9(9)` và `1.`:
+
+```mermaid
+flowchart LR
+    A["0.9(9)<br/>I = 0, N = 9, R = 9"] --> A1["tử = 9 · 9 + 9 = 90<br/>mẫu = 10 · 9 = 90"] --> A2["1 / 1"]
+    B["1.<br/>I = 1, không có N, R"] --> B1["tử = 1, mẫu = 1"] --> B2["1 / 1"]
+    A2 --> E(["Bằng nhau"])
+    B2 --> E
+```
+
+### Các bước giải
+
+1. Tách chuỗi thành `I`, `N` (có thể rỗng), `R` (có thể rỗng).
+2. Tính tử và mẫu theo công thức, rút gọn bằng gcd.
+3. So sánh hai cặp (tử, mẫu) đã rút gọn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), chuỗi chỉ dài vài ký tự.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi một đối tượng có **nhiều cách viết**, hãy đưa về **dạng chuẩn duy nhất** (ở đây là phân số tối giản) rồi mới so sánh.
+- Tránh số thực khi có thể làm việc chính xác với số nguyên; luôn ước lượng độ lớn tử và mẫu để chọn kiểu dữ liệu.
+- Kiểm tra các trường hợp biên khi tách chuỗi: `"1"`, `"1."`, `"0.(0)"`, phần không lặp có số 0 ở đầu như `"0.0001(9999)"`.
+
+### Bài nâng cao gợi ý
+
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166): chiều ngược lại, đổi phân số thành số thập phân có khối lặp.
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592): cộng trừ phân số từ chuỗi, cũng rút gọn bằng gcd.
+- [65. Valid Number](#p0065): phân tích cú pháp chuỗi số với nhiều trường hợp biên.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [43. Multiply Strings](#p0043) (Math, String)
+- [67. Add Binary](#p0067) (Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Math, String)
+- [168. Excel Sheet Column Title](05-toan-va-bit.md#p0168) (Math, String)
+
+---
+
+## <a id="p0984"></a>984. String Without AAA or BBB
+
+**Độ khó:** Trung bình · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/string-without-aaa-or-bbb/) · [Lời giải 4 ngôn ngữ](../../medium/0984-string-without-aaa-or-bbb/)
+
+### Bài toán hỏi gì
+
+Cho hai số `a` và `b`, hãy tạo một chuỗi có đúng `a` chữ `a` và `b` chữ `b` sao cho không có ba chữ giống nhau đứng liền nhau. Đề đảm bảo luôn có lời giải, và chuỗi nào hợp lệ cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** viết xen kẽ `ab` rồi đổ phần dư vào cuối. Sai ngay khi một chữ nhiều hơn hẳn: phần dư dồn lại thành chuỗi dài như `aaaa`.
+- **Câu hỏi đúng:** chữ nào đang **nguy hiểm**? Chính là chữ còn **nhiều hơn**. Nếu giữ nó lại quá lâu, cuối cùng nó sẽ phải đứng thành cụm dài.
+- **Tham lam:** mỗi bước viết chữ còn nhiều hơn, để tiêu nó càng sớm càng tốt. Chỉ có một trường hợp cấm: hai chữ cuối đã là chữ đó. Khi ấy buộc phải viết chữ kia để ngắt cụm.
+- **Vì sao không bị kẹt?** Viết chữ nhiều hơn trước giữ cho hai số đếm gần nhau. Đề đảm bảo có lời giải, tức chữ nhiều hơn không vượt quá hai lần chữ ít hơn cộng hai, nên mỗi lần bị buộc chuyển, chữ kia vẫn còn.
+
+### Kiến thức cần có trước
+
+- Xây chuỗi từng ký tự (dùng mảng hoặc StringBuilder để tránh nối chuỗi O(n²)).
+- Tư duy tham lam: ưu tiên tài nguyên khan hiếm hoặc dư thừa nhất.
+- Bài sắp xếp lại ký tự không trùng liền kề như [767. Reorganize String](11-tham-lam.md#p0767).
+
+### Ý tưởng và sơ đồ
+
+Với `a = 4`, `b = 1`:
+
+```mermaid
+flowchart LR
+    S["a = 4, b = 1"] --> A1["a nhiều hơn: viết a<br/>'a'"]
+    A1 --> A2["a nhiều hơn: viết a<br/>'aa'"]
+    A2 --> B1["hai chữ cuối là aa<br/>buộc viết b: 'aab'"]
+    B1 --> A3["viết a: 'aaba'"]
+    A3 --> A4["viết a: 'aabaa'"]
+    A4 --> R(["'aabaa'"])
+```
+
+Quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    Q{"Hai chữ cuối giống nhau?"} -- "Có" --> O["Viết chữ còn lại<br/>để ngắt cụm"]
+    Q -- "Không" --> M{"a ≥ b?"}
+    M -- "Có" --> WA["Viết a, a -= 1"]
+    M -- "Không" --> WB["Viết b, b -= 1"]
+    O --> L["Lặp tới khi a = b = 0"]
+    WA --> L
+    WB --> L
+```
+
+### Các bước giải
+
+1. Khi còn chữ để viết:
+   1. nếu hai chữ cuối giống nhau, viết chữ kia;
+   2. ngược lại, viết `a` nếu `a ≥ b`, nếu không thì viết `b`;
+   3. giảm số đếm của chữ vừa viết.
+2. Ghép các chữ thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(a + b), mỗi bước viết đúng một chữ.
+- **Bộ nhớ:** O(a + b) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tiêu thứ nhiều nhất trước, trừ khi bị cấm"** dùng được cho nhiều bài sắp xếp ký tự có ràng buộc liền kề.
+- Luôn kiểm tra điều kiện tồn tại lời giải; nếu đầu vào không hợp lệ, vòng lặp tham lam có thể chạy mãi hoặc ra số âm. Ở bài này đề đã đảm bảo.
+- Bài nhiều đáp án: kiểm thử bằng tính chất (đếm đủ chữ, không có `aaa` hay `bbb`).
+
+### Bài nâng cao gợi ý
+
+- [1405. Longest Happy String](https://leetcode.com/problems/longest-happy-string/): ba chữ `a`, `b`, `c` và không bắt buộc dùng hết, cần hàng đợi ưu tiên.
+- [767. Reorganize String](11-tham-lam.md#p0767): không cho hai chữ giống nhau liền kề, với bảng chữ cái đầy đủ.
+- [621. Task Scheduler](11-tham-lam.md#p0621): cùng ý tưởng xếp thứ nhiều nhất trước, có khoảng cách bắt buộc.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+- [420. Strong Password Checker](#p0420) (Greedy, String)

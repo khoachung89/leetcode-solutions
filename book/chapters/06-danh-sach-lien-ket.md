@@ -408,11 +408,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [148. Sort List](#p0148) (Divide and Conquer, Linked List, Merge Sort)
+- [912. Sort an Array](17-sap-xep-heap-chia-de-tri.md#p0912) (Divide and Conquer, Heap (Priority Queue), Merge Sort)
 - [109. Convert Sorted List to Binary Search Tree](13-cay-nhi-phan.md#p0109) (Divide and Conquer, Linked List)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Divide and Conquer, Heap (Priority Queue))
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Divide and Conquer, Heap (Priority Queue))
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Divide and Conquer, Merge Sort)
-- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Divide and Conquer, Merge Sort)
 
 ---
 
@@ -1513,16 +1513,16 @@ flowchart TD
 - [147. Insertion Sort List](#p0147): sắp xếp chèn trên danh sách, để so sánh O(n²) với O(n log n).
 - [23. Merge k Sorted Lists](#p0023): trộn k danh sách đã sắp xếp; có thể làm bằng cách trộn từng cặp giống các lượt ở đây.
 - [876. Middle of the Linked List](02-hai-con-tro.md#p0876): tìm điểm giữa bằng con trỏ nhanh-chậm, bước chia của bản từ trên xuống.
-- [912. Sort an Array](https://leetcode.com/problems/sort-an-array/): viết sắp xếp trộn trên mảng để so sánh chỗ khác biệt về bộ nhớ.
+- [912. Sort an Array](17-sap-xep-heap-chia-de-tri.md#p0912): viết sắp xếp trộn trên mảng để so sánh chỗ khác biệt về bộ nhớ.
 
 ### Bài liên quan (cùng tag)
 
 - [23. Merge k Sorted Lists](#p0023) (Divide and Conquer, Linked List, Merge Sort)
+- [912. Sort an Array](17-sap-xep-heap-chia-de-tri.md#p0912) (Divide and Conquer, Merge Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Sorting, Two Pointers)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Sorting, Two Pointers)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
-- [61. Rotate List](#p0061) (Linked List, Two Pointers)
 
 ---
 

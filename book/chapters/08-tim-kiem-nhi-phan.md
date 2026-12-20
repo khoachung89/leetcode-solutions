@@ -65,6 +65,8 @@ flowchart TD
 | 852 | [Peak Index in a Mountain Array](#p0852) | Trung bình | Binary search on the slope: compare arr[mid] with arr[mid + 1] |
 | 875 | [Koko Eating Bananas](#p0875) | Trung bình | Binary search on the answer |
 | 878 | [Nth Magical Number](#p0878) | Khó | Binary search on the answer with inclusion-exclusion |
+| 911 | [Online Election](#p0911) | Trung bình | Precompute the leader at each vote time, binary search per query |
+| 981 | [Time Based Key-Value Store](#p0981) | Trung bình | Hash map of append-only timestamp lists with binary search |
 
 ---
 
@@ -2235,3 +2237,163 @@ flowchart TD
 - [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
 - [441. Arranging Coins](#p0441) (Binary Search, Math)
 - [483. Smallest Good Base](#p0483) (Binary Search, Math)
+
+---
+
+## <a id="p0911"></a>911. Online Election
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/online-election/) · [Lời giải 4 ngôn ngữ](../../medium/0911-online-election/)
+
+### Bài toán hỏi gì
+
+Các phiếu bầu được cho theo thứ tự thời gian: phiếu thứ `i` bầu cho `persons[i]` tại thời điểm `times[i]`. Thiết kế lớp có hàm `q(t)` trả về người đang dẫn đầu tại thời điểm `t` (tính mọi phiếu có thời điểm `≤ t`). Nếu hòa, người vừa nhận phiếu gần đây nhất trong số những người hòa sẽ dẫn đầu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn đếm lại các phiếu tới thời điểm `t`: O(n) mỗi truy vấn, với nhiều truy vấn sẽ chậm.
+- **Quan sát 1:** người dẫn đầu **chỉ có thể thay đổi khi có phiếu mới**. Giữa hai phiếu liên tiếp, đáp án không đổi. Vậy chỉ có `n` "khoảnh khắc" đáng quan tâm, ta **tính trước** người dẫn đầu ngay sau mỗi phiếu.
+- **Quan sát 2:** khi tính trước, không cần tìm max trên cả bảng đếm. Chỉ người vừa được bầu mới có thể vượt lên. So số phiếu của họ với người đang dẫn đầu: nếu `≥` thì họ dẫn đầu. Dấu `≥` xử lý luôn luật hòa (người được bầu gần nhất thắng).
+- **Quan sát 3:** truy vấn `q(t)` cần phiếu **cuối cùng có thời điểm `≤ t`**. Mảng `times` tăng dần, nên đây là bài **tìm kiếm nhị phân** cận trên.
+- Mẫu tổng quát: **tiền xử lý O(n), mỗi truy vấn O(log n)**, rất hay gặp ở các bài thiết kế có dữ liệu cố định và nhiều truy vấn.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất.
+- Tìm kiếm nhị phân phần tử cuối cùng `≤ t` (biến thể của [35. Search Insert Position](#p0035)).
+- Ý tưởng tính trước đáp án tại các điểm thay đổi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `persons = [0, 1, 1, 0, 0, 1, 0]`, `times = [0, 5, 10, 15, 20, 25, 30]`. Tính trước người dẫn đầu sau mỗi phiếu:
+
+```mermaid
+flowchart LR
+    A["t=0: bầu 0<br/>0:1, dẫn 0"] --> B["t=5: bầu 1<br/>1:1 ≥ 1, dẫn 1"]
+    B --> C["t=10: bầu 1<br/>1:2, dẫn 1"]
+    C --> D["t=15: bầu 0<br/>0:2 ≥ 2, dẫn 0"]
+    D --> E["t=20: bầu 0<br/>0:3, dẫn 0"]
+    E --> F["t=25: bầu 1<br/>1:3 ≥ 3, dẫn 1"]
+    F --> G["t=30: bầu 0<br/>0:4, dẫn 0"]
+```
+
+Truy vấn `q(12)`: tìm nhị phân phiếu cuối có thời điểm `≤ 12`:
+
+```mermaid
+flowchart TD
+    Q["q(12)"] --> BS["Tìm nhị phân trên times<br/>[0, 5, 10, 15, 20, 25, 30]"]
+    BS --> I["Chỉ số cuối có times ≤ 12 là 2 (t=10)"]
+    I --> R(["leaders[2] = 1"])
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo: duyệt các phiếu, tăng số phiếu của `persons[i]`; nếu số phiếu đó `≥` số phiếu của người đang dẫn đầu thì đổi người dẫn đầu; lưu vào `leaders[i]`.
+2. `q(t)`: tìm nhị phân chỉ số lớn nhất `i` có `times[i] ≤ t`, trả về `leaders[i]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để khởi tạo, O(log n) mỗi truy vấn.
+- **Bộ nhớ:** O(n) cho mảng người dẫn đầu và bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án chỉ thay đổi tại các sự kiện rời rạc, hãy **ghi lại đáp án tại mỗi sự kiện** rồi dùng tìm kiếm nhị phân cho truy vấn.
+- Cập nhật cực đại theo kiểu tăng dần: chỉ phần tử vừa thay đổi mới có thể trở thành cực đại mới.
+- Dấu `≥` hay `>` quyết định luật hòa; đọc kỹ đề và chọn đúng.
+- Viết tìm kiếm nhị phân "phần tử cuối `≤ t`" cẩn thận với `mid = (lo + hi + 1) / 2` để tránh lặp vô hạn, hoặc dùng `bisect_right − 1`.
+
+### Bài nâng cao gợi ý
+
+- [981. Time Based Key-Value Store](#p0981): cùng mẫu lưu theo thời gian và tìm nhị phân giá trị mới nhất `≤ t`.
+- [704. Binary Search](#p0704): luyện các biến thể cận dưới/cận trên.
+- [901. Online Stock Span](07-ngan-xep.md#p0901): một bài thiết kế khác trên luồng dữ liệu theo thời gian.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table)
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Design, Hash Table)
+
+---
+
+## <a id="p0981"></a>981. Time Based Key-Value Store
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/time-based-key-value-store/) · [Lời giải 4 ngôn ngữ](../../medium/0981-time-based-key-value-store/)
+
+### Bài toán hỏi gì
+
+Thiết kế một kho khóa–giá trị lưu **mọi phiên bản** theo thời gian. `set(key, value, timestamp)` ghi một phiên bản; `get(key, timestamp)` trả về giá trị của phiên bản mới nhất được ghi **tại hoặc trước** thời điểm đó, hoặc chuỗi rỗng nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi khóa giữ danh sách phiên bản, `get` duyệt tuyến tính tìm phiên bản phù hợp: O(m) mỗi lần, với m tới 2·10⁵ lần gọi là quá chậm.
+- **Câu hỏi đúng:** `get` thực chất hỏi "**timestamp lớn nhất ≤ t**" trong danh sách các timestamp của khóa. Đó là bài **tìm phần tử liền trước** trên dãy đã sắp xếp, tức tìm kiếm nhị phân.
+- **Danh sách có sẵn thứ tự không?** Đề cam kết timestamp của các lần `set` tăng nghiêm ngặt. Vậy chỉ cần **nối vào cuối** là danh sách tự sắp xếp, không cần cây cân bằng hay sắp xếp lại. Đọc kỹ ràng buộc đã tiết kiệm cả một cấu trúc dữ liệu.
+- **Thiết kế:** bảng băm từ khóa tới hai danh sách song song (timestamp và giá trị). `set` là O(1), `get` là O(log m).
+
+### Kiến thức cần có trước
+
+- Bảng băm.
+- Tìm kiếm nhị phân dạng "cận trên" (vị trí đầu tiên lớn hơn `t`), như [35. Search Insert Position](#p0035).
+- Thiết kế lớp có trạng thái, như [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146).
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc dữ liệu sau vài lần `set`:
+
+```mermaid
+flowchart LR
+    M["Bảng băm"] --> F["'foo'"]
+    M --> L["'love'"]
+    F --> F1["times: 1, 4<br/>vals: bar, bar2"]
+    L --> L1["times: 10, 20<br/>vals: high, low"]
+```
+
+`get(key, t)`: tìm chỉ số `lo` nhỏ nhất có `times[lo] > t`; phiên bản cần tìm nằm ngay trước đó.
+
+```mermaid
+flowchart TD
+    G["get(key, t)"] --> K{"key đã có?"}
+    K -- "Không" --> E1(["trả ''"])
+    K -- "Có" --> B["Tìm nhị phân: lo = vị trí đầu tiên<br/>có times[lo] > t"]
+    B --> Q{"lo > 0?"}
+    Q -- "Có" --> V(["trả vals[lo - 1]"])
+    Q -- "Không" --> E2(["trả ''<br/>(mọi phiên bản đều mới hơn t)"])
+```
+
+Ví dụ với `'love'`: `get('love', 15)` cho `lo = 1` (vì 20 > 15), trả `vals[0] = 'high'`; `get('love', 5)` cho `lo = 0`, trả chuỗi rỗng.
+
+### Các bước giải
+
+1. Giữ bảng băm `key → (times, vals)`.
+2. `set`: nối timestamp và giá trị vào cuối hai danh sách của khóa.
+3. `get`: khóa chưa có thì trả rỗng; ngược lại tìm nhị phân vị trí đầu tiên có timestamp lớn hơn `t`, trả giá trị đứng trước nếu có.
+
+### Độ phức tạp
+
+- **Thời gian:** `set` O(1), `get` O(log m) với m là số phiên bản của khóa đó.
+- **Bộ nhớ:** O(tổng số lần `set`).
+
+### Sau bài này bạn nên biết
+
+- "Giá trị tại thời điểm t" = "phiên bản cuối cùng có thời gian ≤ t" = tìm kiếm nhị phân cận trên rồi lùi một ô.
+- **Đọc ràng buộc** để chọn cấu trúc: timestamp tăng dần biến danh sách nối đuôi thành danh sách đã sắp xếp. Nếu không có cam kết đó, cần cây có thứ tự (TreeMap, SortedList).
+- Viết tìm kiếm nhị phân theo dạng nửa mở `[lo, hi)` với điều kiện `times[mid] <= t` giúp tránh lỗi lệch một.
+
+### Bài nâng cao gợi ý
+
+- [1146. Snapshot Array](https://leetcode.com/problems/snapshot-array/): mảng có ảnh chụp theo phiên bản, cùng kỹ thuật "danh sách phiên bản + tìm nhị phân".
+- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146): một bài thiết kế kinh điển kết hợp bảng băm với cấu trúc thứ hai.
+- [35. Search Insert Position](#p0035): luyện tìm kiếm nhị phân vị trí chèn, nền tảng của `get`.
+
+### Bài liên quan (cùng tag)
+
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table, String)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table)
+- [535. Encode and Decode TinyURL](15-thiet-ke-cau-truc-du-lieu.md#p0535) (Design, Hash Table, String)
+- [676. Implement Magic Dictionary](16-cay-tien-to-trie.md#p0676) (Design, Hash Table, String)
+- [677. Map Sum Pairs](16-cay-tien-to-trie.md#p0677) (Design, Hash Table, String)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Design, Hash Table, String)

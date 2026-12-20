@@ -1,6 +1,6 @@
 # Easy problems
 
-174 solved. Back to the [main index](../README.md).
+195 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -178,3 +178,24 @@
 | 892 | [Surface Area of 3D Shapes](0892-surface-area-of-3d-shapes/solution.md) | Easy | Array, Math, Geometry, Matrix | Add each tower's area, subtract faces shared with right and lower neighbours |
 | 896 | [Monotonic Array](0896-monotonic-array/solution.md) | Easy | Array | One pass with two flags (can still be non-decreasing / non-increasing) |
 | 897 | [Increasing Order Search Tree](0897-increasing-order-search-tree/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal relinking nodes onto a tail pointer |
+| 905 | [Sort Array By Parity](0905-sort-array-by-parity/solution.md) | Easy | Array, Two Pointers, Sorting | Two pointers swapping evens to the front in place |
+| 908 | [Smallest Range I](0908-smallest-range-i/solution.md) | Easy | Array, Math | Math: shrink the gap between max and min by 2k |
+| 914 | [X of a Kind in a Deck of Cards](0914-x-of-a-kind-in-a-deck-of-cards/solution.md) | Easy | Array, Hash Table, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor | GCD of the card counts |
+| 917 | [Reverse Only Letters](0917-reverse-only-letters/solution.md) | Easy | Two Pointers, String | Two pointers skipping non-letters |
+| 922 | [Sort Array By Parity II](0922-sort-array-by-parity-ii/solution.md) | Easy | Array, Two Pointers, Sorting | Two pointers over even and odd indexes, swapping misplaced pairs |
+| 925 | [Long Pressed Name](0925-long-pressed-name/solution.md) | Easy | Two Pointers, String | Two pointers, extra chars must repeat the previous one |
+| 929 | [Unique Email Addresses](0929-unique-email-addresses/solution.md) | Easy | Array, Hash Table, String | Normalize local part, count with a hash set |
+| 933 | [Number of Recent Calls](0933-number-of-recent-calls/solution.md) | Easy | Design, Queue, Data Stream | Queue as a sliding time window |
+| 938 | [Range Sum of BST](0938-range-sum-of-bst/solution.md) | Easy | Tree, Depth-First Search, Binary Search Tree, Binary Tree | DFS that prunes subtrees outside the range |
+| 941 | [Valid Mountain Array](0941-valid-mountain-array/solution.md) | Easy | Array | Walk up, then walk down |
+| 942 | [DI String Match](0942-di-string-match/solution.md) | Easy | Array, Two Pointers, String, Greedy | Greedy with the lowest and highest unused numbers |
+| 944 | [Delete Columns to Make Sorted](0944-delete-columns-to-make-sorted/solution.md) | Easy | Array, String, Longest Increasing Subsequence | Check each column independently |
+| 953 | [Verifying an Alien Dictionary](0953-verifying-an-alien-dictionary/solution.md) | Easy | Array, Hash Table, String | Rank map and adjacent-pair comparison |
+| 961 | [N-Repeated Element in Size 2N Array](0961-n-repeated-element-in-size-2n-array/solution.md) | Easy | Array, Hash Table, Pigeonhole Principle | Hash set: first value seen twice |
+| 965 | [Univalued Binary Tree](0965-univalued-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Iterative DFS comparing with the root value |
+| 976 | [Largest Perimeter Triangle](0976-largest-perimeter-triangle/solution.md) | Easy | Array, Math, Greedy, Sorting, Quicksort, Polygons | Sort descending and test consecutive triples |
+| 977 | [Squares of a Sorted Array](0977-squares-of-a-sorted-array/solution.md) | Easy | Array, Two Pointers, Sorting | Two pointers from both ends, filling the result from the back |
+| 989 | [Add to Array-Form of Integer](0989-add-to-array-form-of-integer/solution.md) | Easy | Array, Math | Digit-by-digit addition using k as the carry |
+| 993 | [Cousins in Binary Tree](0993-cousins-in-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS tracking each node's parent |
+| 997 | [Find the Town Judge](0997-find-the-town-judge/solution.md) | Easy | Array, Hash Table, Graph Theory | In-degree minus out-degree counting |
+| 999 | [Available Captures for Rook](0999-available-captures-for-rook/solution.md) | Easy | Array, Matrix, Simulation | Scan the four directions from the rook |

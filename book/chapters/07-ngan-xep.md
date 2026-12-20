@@ -61,6 +61,11 @@ flowchart TD
 | 768 | [Max Chunks To Make Sorted II](#p0768) | Khó | Monotonic stack of chunk maxima |
 | 769 | [Max Chunks To Make Sorted](#p0769) | Trung bình | Prefix maximum equals index |
 | 853 | [Car Fleet](#p0853) | Trung bình | Sort by position from the target back, count strictly slower arrival times |
+| 901 | [Online Stock Span](#p0901) | Trung bình | Monotonic decreasing stack of (price, span) pairs |
+| 907 | [Sum of Subarray Minimums](#p0907) | Trung bình | Monotonic stack: count subarrays where each element is the minimum |
+| 921 | [Minimum Add to Make Parentheses Valid](#p0921) | Trung bình | Greedy balance counter |
+| 946 | [Validate Stack Sequences](#p0946) | Trung bình | Stack simulation with greedy pops |
+| 962 | [Maximum Width Ramp](#p0962) | Trung bình | Decreasing stack of start candidates, scan ends from the right |
 
 ---
 
@@ -139,16 +144,16 @@ flowchart TD
 - [22. Generate Parentheses](09-quay-lui.md#p0022): sinh mọi chuỗi ngoặc hợp lệ bằng quay lui, dùng bộ đếm thay cho ngăn xếp.
 - [32. Longest Valid Parentheses](#p0032): độ dài đoạn ngoặc hợp lệ dài nhất; ngăn xếp lưu chỉ số.
 - [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): tìm và xóa các dấu ngoặc thừa bằng ngăn xếp chỉ số.
-- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): đếm số dấu cần thêm, chỉ cần bộ đếm.
+- [921. Minimum Add to Make Parentheses Valid](#p0921): đếm số dấu cần thêm, chỉ cần bộ đếm.
 
 ### Bài liên quan (cùng tag)
 
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
 - [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Stack, String)
 - [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
 - [71. Simplify Path](#p0071) (Stack, String)
-- [224. Basic Calculator](#p0224) (Stack, String)
 
 ---
 
@@ -399,7 +404,7 @@ Với các cột cao bằng nhau, lấy ra khi `>=` vẫn đúng: cột bị l�
 - [85. Maximal Rectangle](#p0085): áp dụng bài này cho từng hàng của ma trận nhị phân.
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042): nước đọng giữa các cột; có lời giải bằng ngăn xếp đơn điệu (hoặc hai con trỏ).
 - [739. Daily Temperatures](#p0739): bài nhập môn "phần tử lớn hơn kế tiếp" bằng ngăn xếp đơn điệu.
-- [907. Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/): cùng kỹ thuật tìm biên nhỏ hơn hai phía, nhưng đếm số đoạn nhận mỗi phần tử làm min.
+- [907. Sum of Subarray Minimums](#p0907): cùng kỹ thuật tìm biên nhỏ hơn hai phía, nhưng đếm số đoạn nhận mỗi phần tử làm min.
 
 ### Bài liên quan (cùng tag)
 
@@ -489,11 +494,11 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 ### Bài liên quan (cùng tag)
 
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [907. Sum of Subarray Minimums](#p0907) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
 - [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
-- [174. Dungeon Game](10-quy-hoach-dong.md#p0174) (Array, Dynamic Programming, Matrix)
-- [221. Maximal Square](10-quy-hoach-dong.md#p0221) (Array, Dynamic Programming, Matrix)
 
 ---
 
@@ -1275,16 +1280,16 @@ flowchart LR
 - [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu kinh điển, tìm biên trái phải gần nhất nhỏ hơn.
 - [503. Next Greater Element II](#p0503): ngăn xếp đơn điệu trên mảng vòng.
 - [334. Increasing Triplet Subsequence](11-tham-lam.md#p0334): mẫu "1-2-3" chỉ cần hai biến tham lam, so sánh để thấy vì sao "1-3-2" khó hơn.
-- [907. Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/): ngăn xếp đơn điệu để đếm đóng góp của mỗi phần tử.
+- [907. Sum of Subarray Minimums](#p0907): ngăn xếp đơn điệu để đếm đóng góp của mỗi phần tử.
 
 ### Bài liên quan (cùng tag)
 
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Ordered Set, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
-- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -1438,7 +1443,7 @@ Hai số 3 đều không có số lớn **hơn hẳn**, nên giữ -1. Đó là 
 ### Bài nâng cao gợi ý
 
 - [739. Daily Temperatures](#p0739): cùng ngăn xếp đơn điệu, trả về khoảng cách thay vì giá trị.
-- [901. Online Stock Span](https://leetcode.com/problems/online-stock-span/): ngăn xếp đơn điệu chạy trực tuyến, gộp các phần tử bị "nuốt".
+- [901. Online Stock Span](#p0901): ngăn xếp đơn điệu chạy trực tuyến, gộp các phần tử bị "nuốt".
 - [84. Largest Rectangle in Histogram](#p0084): dùng ngăn xếp đơn điệu để tìm biên nhỏ hơn ở hai phía của mỗi cột.
 - [556. Next Greater Element III](05-toan-va-bit.md#p0556): cùng tên nhưng là bài hoán vị kế tiếp của các chữ số.
 
@@ -1620,17 +1625,17 @@ flowchart TD
 
 - [20. Valid Parentheses](#p0020): kiểm tra ngoặc cơ bản với nhiều loại ngoặc.
 - [32. Longest Valid Parentheses](#p0032): đoạn con ngoặc hợp lệ dài nhất, dùng ngăn xếp hoặc DP.
-- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): đếm số ngoặc thiếu bằng cùng bộ đếm số ngoặc mở.
+- [921. Minimum Add to Make Parentheses Valid](#p0921): đếm số ngoặc thiếu bằng cùng bộ đếm số ngoặc mở.
 - [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): xóa ít ngoặc nhất để hợp lệ, cần nhớ vị trí bằng ngăn xếp.
 
 ### Bài liên quan (cùng tag)
 
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Dynamic Programming, Stack, String)
+- [921. Minimum Add to Make Parentheses Valid](#p0921) (Bracket Sequences, Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
-- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
 
 ---
 
@@ -1704,11 +1709,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
+- [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
 
 ---
 
@@ -1787,11 +1792,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [682. Baseball Game](#p0682) (Array, Simulation, Stack)
+- [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
 
 ---
 
@@ -1862,7 +1867,7 @@ flowchart TD
 
 - [496. Next Greater Element I](#p0496): cùng mẫu, kết hợp với bảng băm để tra cứu.
 - [503. Next Greater Element II](#p0503): mảng vòng, duyệt hai lần với cùng ngăn xếp.
-- [901. Online Stock Span](https://leetcode.com/problems/online-stock-span/): ngăn xếp đơn điệu theo kiểu trực tuyến, nhìn về phía trước.
+- [901. Online Stock Span](#p0901): ngăn xếp đơn điệu theo kiểu trực tuyến, nhìn về phía trước.
 - [84. Largest Rectangle in Histogram](#p0084): dùng ngăn xếp đơn điệu để tìm biên trái và phải của mỗi cột.
 
 ### Bài liên quan (cùng tag)
@@ -1951,7 +1956,7 @@ Hai khúc có cực đại 3 và 5 bị gộp với `x = 2`, vì sau khi sắp 2
 - [769. Max Chunks To Make Sorted](#p0769): phiên bản hoán vị, chỉ cần cực đại tiền tố.
 - [739. Daily Temperatures](#p0739): bài nhập môn ngăn xếp đơn điệu.
 - [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu để tìm hình chữ nhật lớn nhất trong biểu đồ cột.
-- [915. Partition Array into Disjoint Intervals](https://leetcode.com/problems/partition-array-into-disjoint-intervals/): dùng đúng điều kiện `max trái ≤ min phải` để tìm điểm cắt.
+- [915. Partition Array into Disjoint Intervals](18-mang-cong-don-va-cay-fenwick.md#p0915): dùng đúng điều kiện `max trái ≤ min phải` để tìm điểm cắt.
 
 ### Bài liên quan (cùng tag)
 
@@ -1959,8 +1964,8 @@ Hai khúc có cực đại 3 và 5 bị gộp với `x = 2`, vì sau khi sắp 2
 - [769. Max Chunks To Make Sorted](#p0769) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -2029,7 +2034,7 @@ flowchart TD
 
 - [768. Max Chunks To Make Sorted II](#p0768): giá trị tùy ý và có thể lặp, cần ngăn xếp đơn điệu.
 - [763. Partition Labels](11-tham-lam.md#p0763): cùng mẫu "đẩy biên xa nhất rồi cắt".
-- [915. Partition Array into Disjoint Intervals](https://leetcode.com/problems/partition-array-into-disjoint-intervals/): tìm điểm cắt đầu tiên mà mọi phần tử bên trái không lớn hơn bên phải.
+- [915. Partition Array into Disjoint Intervals](18-mang-cong-don-va-cay-fenwick.md#p0915): tìm điểm cắt đầu tiên mà mọi phần tử bên trái không lớn hơn bên phải.
 
 ### Bài liên quan (cùng tag)
 
@@ -2037,8 +2042,8 @@ flowchart TD
 - [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -2115,6 +2120,416 @@ flowchart TD
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Sorting, Stack)
 - [768. Max Chunks To Make Sorted II](#p0768) (Array, Monotonic Stack, Sorting, Stack)
 - [769. Max Chunks To Make Sorted](#p0769) (Array, Monotonic Stack, Sorting, Stack)
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p0901"></a>901. Online Stock Span
+
+**Độ khó:** Trung bình · **Tag:** Stack, Design, Monotonic Stack, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/online-stock-span/) · [Lời giải 4 ngôn ngữ](../../medium/0901-online-stock-span/)
+
+### Bài toán hỏi gì
+
+Giá cổ phiếu đến từng ngày một. Sau mỗi giá mới, cho biết **nhịp (span)** của ngày hôm nay: tính từ hôm nay lùi về quá khứ, có bao nhiêu ngày liên tiếp (kể cả hôm nay) có giá không vượt quá giá hôm nay.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi giá mới, lùi từng ngày cho tới khi gặp ngày có giá cao hơn. Với dãy giá tăng dần, mỗi lần gọi phải lùi về tận đầu, tổng cộng O(n²).
+- **Câu hỏi then chốt:** *ngày nào trong quá khứ còn có thể là "bức tường" chặn nhịp của một ngày tương lai?* Giả sử hôm nay giá `p` và một ngày trước đó có giá `q ≤ p`. Bất kỳ ngày tương lai nào lùi về tới ngày đó thì cũng phải đi qua hôm nay trước; nếu nó vượt được `p` thì chắc chắn vượt được `q`. Vậy ngày giá `q` **không bao giờ** còn là bức tường nữa: ta có thể "nuốt" nó vào hôm nay.
+- Sau khi nuốt hết, những ngày còn giữ lại có giá **giảm dần nghiêm ngặt** tính từ cũ tới mới. Đó chính là **ngăn xếp đơn điệu (monotonic stack)**.
+- Mỗi phần tử trong ngăn xếp phải nhớ nó đã nuốt bao nhiêu ngày, nên ta lưu cặp `(giá, nhịp)`. Khi giá mới đến, ta pop mọi phần tử có giá `≤ p` và cộng dồn nhịp của chúng.
+- **Khấu hao:** mỗi ngày được push đúng một lần và bị pop tối đa một lần, nên dù một lần gọi có thể pop nhiều, tổng chi phí vẫn là O(n).
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và thao tác push/pop ([155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155) là bài thiết kế ngăn xếp cơ bản).
+- Ý tưởng "phần tử lớn hơn kế tiếp" (next greater element) bằng ngăn xếp đơn điệu.
+- Phân tích khấu hao: tổng số lần pop không vượt quá tổng số lần push.
+
+### Ý tưởng và sơ đồ
+
+Dãy giá `100, 80, 60, 70, 60, 75, 85`. Ngăn xếp được ghi từ đáy tới đỉnh dưới dạng `(giá, nhịp)`:
+
+```mermaid
+flowchart TD
+    A["100: rỗng, push (100,1)<br/>trả 1"] --> B["80: push (80,1), trả 1"]
+    B --> C["60: push (60,1), trả 1"]
+    C --> D["70: pop (60,1)<br/>push (70,2), trả 2"]
+    D --> E["60: push (60,1), trả 1"]
+    E --> F["75: pop (60,1), pop (70,2)<br/>push (75,4), trả 4"]
+    F --> G["85: pop (75,4), pop (80,1)<br/>push (85,6), trả 6"]
+```
+
+Mỗi lần gọi `next(p)` đi theo vòng lặp sau:
+
+```mermaid
+flowchart TD
+    S["next(p): span = 1"] --> Q{"Ngăn xếp rỗng<br/>hoặc giá đỉnh lớn hơn p?"}
+    Q -- "Đúng" --> P["push (p, span)"] --> R(["Trả span"])
+    Q -- "Sai" --> M["pop đỉnh (q, s)<br/>span += s"] --> Q
+```
+
+Nhờ "nuốt" ngày cũ, phần tử `(85, 6)` đại diện cho 6 ngày cùng lúc; một ngày tương lai có giá ≥ 85 sẽ cộng ngay 6 mà không cần nhìn lại từng ngày.
+
+### Các bước giải
+
+1. Giữ ngăn xếp các cặp `(giá, nhịp)`, giá giảm nghiêm ngặt từ đáy lên đỉnh.
+2. Khi có giá `p`: đặt `span = 1`.
+3. Trong khi đỉnh có giá `≤ p`: pop và cộng nhịp của nó vào `span`.
+4. Push `(p, span)` và trả về `span`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) khấu hao mỗi lần gọi, vì mỗi ngày vào và ra ngăn xếp tối đa một lần.
+- **Bộ nhớ:** O(n) trong trường hợp xấu nhất (giá giảm liên tục, không ai bị nuốt).
+
+### Sau bài này bạn nên biết
+
+- **Ngăn xếp đơn điệu** trả lời câu hỏi "phần tử gần nhất bên trái/phải lớn hơn (hoặc nhỏ hơn) là ai" trong O(n) tổng cộng.
+- Mẹo **gộp thông tin khi pop**: thay vì lưu chỉ số rồi tính khoảng cách, ta lưu luôn "số ngày đã nuốt". Cách lưu chỉ số cũng đúng (nhịp = chỉ số hôm nay − chỉ số bức tường).
+- Chú ý dấu so sánh: đề tính cả ngày **bằng** giá, nên pop khi `≤`, không phải `<`. Sai dấu sẽ hỏng với các giá trùng nhau.
+- Bài dạng "luồng dữ liệu" (data stream) thường đòi cấu trúc cập nhật dần, và khấu hao là công cụ chính để chứng minh nó nhanh.
+
+### Bài nâng cao gợi ý
+
+- [739. Daily Temperatures](#p0739): cùng ngăn xếp đơn điệu, nhưng tìm ngày ấm hơn kế tiếp ở phía bên phải.
+- [84. Largest Rectangle in Histogram](#p0084): dùng ngăn xếp đơn điệu để tìm biên trái/phải của mỗi cột, bài kinh điển khó hơn.
+- [907. Sum of Subarray Minimums](#p0907): đếm số đoạn con mà mỗi phần tử là cực tiểu, cũng bằng hai lượt ngăn xếp đơn điệu.
+- [503. Next Greater Element II](#p0503): phần tử lớn hơn kế tiếp trên mảng vòng.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Monotonic Stack, Stack)
+- [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155) (Design, Stack)
+- [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173) (Design, Stack)
+- [225. Implement Stack using Queues](15-thiet-ke-cau-truc-du-lieu.md#p0225) (Design, Stack)
+
+---
+
+## <a id="p0907"></a>907. Sum of Subarray Minimums
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-minimums/) · [Lời giải 4 ngôn ngữ](../../medium/0907-sum-of-subarray-minimums/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên dương. Lấy **mọi mảng con liên tiếp**, tìm giá trị nhỏ nhất của từng mảng con rồi cộng tất cả lại. Trả về tổng đó lấy dư cho 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** có O(n²) mảng con; duyệt từng điểm đầu và mở rộng dần, giữ min chạy: O(n²). Với `n = 3·10^4` là khoảng 4,5·10^8 phép, quá chậm.
+- **Đảo câu hỏi (kỹ thuật đóng góp, contribution technique):** thay vì hỏi "mảng con này có min là gì", hãy hỏi *"phần tử `arr[i]` là min của bao nhiêu mảng con?"*. Nếu biết con số đó là `cnt[i]` thì đáp án là tổng `arr[i] · cnt[i]`.
+- `arr[i]` là min của đoạn `[l, r]` khi đoạn chứa `i` và không chứa phần tử nào nhỏ hơn nó. Gọi `left[i]` là số cách chọn đầu trái (lùi tới trước phần tử nhỏ hơn gần nhất bên trái), `right[i]` là số cách chọn đầu phải. Khi đó `cnt[i] = left[i] · right[i]`.
+- "Phần tử nhỏ hơn gần nhất bên trái/phải" là câu hỏi kinh điển của **ngăn xếp đơn điệu**, giải trong O(n).
+- **Bẫy giá trị trùng:** với `[2, 2]`, đoạn cả hai phần tử có min là 2 nhưng không được tính hai lần. Cách chữa: bên trái dừng ở phần tử **nhỏ hơn hẳn**, bên phải dừng ở phần tử **nhỏ hơn hoặc bằng**. Như vậy mỗi đoạn chỉ được gán cho **lần xuất hiện cuối cùng** của giá trị min.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu để tìm phần tử nhỏ hơn gần nhất ([901. Online Stock Span](#p0901)).
+- Đếm số mảng con chứa một vị trí: (số cách chọn đầu trái) × (số cách chọn đầu phải).
+- Phép modulo với tích lớn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `arr = [3, 1, 2, 4]`:
+
+```mermaid
+flowchart TD
+    A["i=0, giá trị 3<br/>left = 1, right = 1<br/>đóng góp 3 × 1 = 3"] --> S["Tổng"]
+    B["i=1, giá trị 1<br/>left = 2, right = 3<br/>đóng góp 1 × 6 = 6"] --> S
+    C["i=2, giá trị 2<br/>left = 1, right = 2<br/>đóng góp 2 × 2 = 4"] --> S
+    D["i=3, giá trị 4<br/>left = 1, right = 1<br/>đóng góp 4 × 1 = 4"] --> S
+    S --> R(["3 + 6 + 4 + 4 = 17"])
+```
+
+Lượt trái của ngăn xếp (giữ chỉ số có giá trị tăng dần):
+
+```mermaid
+flowchart TD
+    X["Xét i"] --> Q{"Đỉnh có giá trị<br/>lớn hơn arr[i]?"}
+    Q -- "Có" --> P["pop"] --> Q
+    Q -- "Không" --> L["left[i] = i − (đỉnh, hoặc −1 nếu rỗng)"]
+    L --> PU["push i"]
+```
+
+Lượt phải giống hệt nhưng đi từ cuối về đầu và pop khi `≥`; `right[i] = (đỉnh hoặc n) − i`.
+
+### Các bước giải
+
+1. Lượt trái: ngăn xếp chỉ số; pop khi giá trị đỉnh `> arr[i]`; `left[i] = i − đỉnh` (đỉnh là −1 nếu rỗng); push `i`.
+2. Lượt phải từ cuối: pop khi giá trị đỉnh `≥ arr[i]`; `right[i] = đỉnh − i` (đỉnh là `n` nếu rỗng); push `i`.
+3. Cộng `arr[i] · left[i] · right[i]` cho mọi `i`, lấy dư 10^9 + 7.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số được push và pop tối đa một lần trong mỗi lượt.
+- **Bộ nhớ:** O(n) cho ngăn xếp và hai mảng `left`, `right`.
+
+### Sau bài này bạn nên biết
+
+- **Kỹ thuật đóng góp:** "tổng trên mọi mảng con" thường đổi thành "mỗi phần tử đóng góp bao nhiêu lần".
+- Cặp so sánh **bất đối xứng** (`>` một bên, `≥` bên kia) là cách chuẩn để tránh đếm trùng khi có giá trị bằng nhau.
+- Kiểm tra tràn: tích `arr[i] · left · right` có thể tới khoảng 6,75·10^12, vượt `int` 32 bit nhưng vẫn an toàn với `long` và với `number` của JS.
+
+### Bài nâng cao gợi ý
+
+- [84. Largest Rectangle in Histogram](#p0084): cùng hai lượt ngăn xếp đơn điệu để tìm phạm vi mà mỗi cột là thấp nhất.
+- [2104. Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/): áp dụng kỹ thuật này hai lần (cho max và cho min).
+- [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828): kỹ thuật đóng góp trên chuỗi.
+- [1856. Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/): ngăn xếp đơn điệu kết hợp tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p0921"></a>921. Minimum Add to Make Parentheses Valid
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/) · [Lời giải 4 ngôn ngữ](../../medium/0921-minimum-add-to-make-parentheses-valid/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chỉ gồm `(` và `)`. Hỏi phải chèn thêm ít nhất bao nhiêu dấu ngoặc (ở vị trí bất kỳ) để chuỗi trở thành dãy ngoặc hợp lệ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử chèn từng dấu ở mọi vị trí rồi kiểm tra, bùng nổ tổ hợp. Hoặc dùng ngăn xếp thật để ghép cặp rồi đếm phần thừa: đúng, nhưng tốn O(n) bộ nhớ.
+- **Nhìn vào ngăn xếp khi kiểm tra ngoặc hợp lệ** ([20. Valid Parentheses](#p0020)): với chỉ một loại ngoặc, ngăn xếp chỉ chứa toàn `(`, nên chỉ cần nhớ **kích thước** của nó: một bộ đếm `open`.
+- **Hai loại lỗi không thể tránh:**
+  - Gặp `)` khi `open = 0`: không có `(` nào ở bên trái để ghép, và dấu ngoặc ở bên phải không bao giờ ghép được với nó. Bắt buộc chèn một `(`.
+  - Hết chuỗi mà `open > 0`: mỗi `(` còn treo bắt buộc cần một `)`.
+- Mỗi lần sửa ở trên đều **bị ép**, và mỗi lần sửa chỉ giải quyết đúng một dấu lỗi, nên tổng số lần sửa là tối thiểu. Đây là tham lam có chứng minh.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy ngoặc hợp lệ bằng ngăn xếp: [20. Valid Parentheses](#p0020).
+- Ý tưởng "số dư" (balance) của dãy ngoặc: số `(` trừ số `)` của mọi tiền tố không được âm.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Đọc ký tự ch"] --> Q{"ch là '('?"}
+    Q -- "Có" --> O["open++"]
+    Q -- "Không" --> P{"open > 0?"}
+    P -- "Có" --> M["open-- (ghép cặp)"]
+    P -- "Không" --> A["added++ (chèn một '(')"]
+    O --> N["Ký tự tiếp"]
+    M --> N
+    A --> N
+    N --> F(["Hết chuỗi: trả về added + open"])
+```
+
+Lần theo `"()))(("`:
+
+```mermaid
+flowchart LR
+    A["'(' open=1"] --> B["')' open=0"]
+    B --> C["')' thiếu '(' added=1"]
+    C --> D["')' thiếu '(' added=2"]
+    D --> E["'(' open=1"]
+    E --> F["'(' open=2"]
+    F --> R(["2 + 2 = 4"])
+```
+
+### Các bước giải
+
+1. `open = 0`, `added = 0`.
+2. Duyệt chuỗi: gặp `(` thì `open++`; gặp `)` thì `open--` nếu `open > 0`, ngược lại `added++`.
+3. Trả về `added + open`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với **một loại** ngoặc, ngăn xếp thu gọn thành một **bộ đếm**.
+- Có hai nguồn lỗi tách biệt: `)` thừa (phát hiện ngay khi duyệt) và `(` thừa (chỉ biết ở cuối). Đừng gộp chúng thành một con số `|số '(' - số ')'|`: chuỗi `")("` cân bằng về số lượng nhưng cần 2 lần chèn.
+- Lập luận "mỗi lần sửa đều bị ép" là cách chứng minh nhanh cho thuật toán tham lam.
+
+### Bài nâng cao gợi ý
+
+- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): thay vì chèn thì xóa, và phải trả ra chuỗi kết quả.
+- [1541. Minimum Insertions to Balance a Parentheses String](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/): mỗi `(` cần hai `)`, cùng khung bộ đếm nhưng nhiều trường hợp hơn.
+- [32. Longest Valid Parentheses](#p0032): đoạn ngoặc hợp lệ dài nhất, dùng ngăn xếp chỉ số hoặc hai lượt đếm.
+- [678. Valid Parenthesis String](#p0678): có ký tự đại diện, dùng khoảng `[min, max]` của `open`.
+
+### Bài liên quan (cùng tag)
+
+- [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Greedy, Stack, String)
+- [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
+- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
+- [402. Remove K Digits](#p0402) (Greedy, Stack, String)
+- [856. Score of Parentheses](04-xu-ly-chuoi.md#p0856) (Bracket Sequences, Stack, String)
+
+---
+
+## <a id="p0946"></a>946. Validate Stack Sequences
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/validate-stack-sequences/) · [Lời giải 4 ngôn ngữ](../../medium/0946-validate-stack-sequences/)
+
+### Bài toán hỏi gì
+
+Cho thứ tự các giá trị (đôi một khác nhau) được đẩy vào một ngăn xếp rỗng, và một thứ tự lấy ra được đề xuất. Hỏi có cách xen kẽ các thao tác đẩy và lấy nào cho ra đúng thứ tự lấy ra đó không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách xen kẽ đẩy/lấy. Số cách tăng theo số Catalan, quá lớn.
+- **Quan sát:** ta không cần đoán. Hãy **chạy thật** một ngăn xếp. Mỗi khi đỉnh ngăn xếp trùng với giá trị tiếp theo cần lấy ra, ta lấy nó ra **ngay lập tức**.
+- **Vì sao lấy ngay là đúng:** nếu chờ, giá trị nào được đẩy sau sẽ nằm đè lên nó, và nó chỉ lấy ra được sau giá trị đó, trái với thứ tự yêu cầu (mọi giá trị khác nhau nên không có "giá trị khác cũng khớp"). Vì vậy không có lựa chọn nào tốt hơn việc lấy ngay.
+- Khi đã đẩy hết mà vẫn còn giá trị chưa lấy được, nghĩa là có một giá trị bị kẹt dưới đáy: thứ tự không hợp lệ.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp (LIFO): đẩy, lấy, xem đỉnh.
+- Mô phỏng (simulation) và lập luận "tham lam không mất gì".
+- Bài kiểm tra ngoặc hợp lệ [20. Valid Parentheses](#p0020) là bài khởi động tốt cho tư duy ngăn xếp.
+
+### Ý tưởng và sơ đồ
+
+Với `pushed = [1, 2, 3, 4, 5]`, `popped = [4, 5, 3, 2, 1]`:
+
+```mermaid
+flowchart LR
+    A["Đẩy 1, 2, 3, 4<br/>đỉnh 4 = cần 4: lấy"] --> B["Đỉnh 3 ≠ cần 5<br/>đẩy 5"]
+    B --> C["Đỉnh 5 = cần 5: lấy<br/>đỉnh 3: lấy<br/>đỉnh 2: lấy, đỉnh 1: lấy"]
+    C --> R(["Lấy đủ 5 giá trị: true"])
+```
+
+Với `popped = [4, 3, 5, 1, 2]`, sau khi lấy 4, 3, 5 thì ngăn xếp còn `[1, 2]` với đỉnh là 2, nhưng cần lấy 1: kẹt, trả về false.
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    P["Đẩy pushed[i]"] --> Q{"Ngăn xếp khác rỗng và<br/>đỉnh = popped[j]?"}
+    Q -- "Có" --> POP["Lấy ra, j = j + 1"] --> Q
+    Q -- "Không" --> N{"Còn giá trị để đẩy?"}
+    N -- "Có" --> P
+    N -- "Không" --> R(["Trả về j == độ dài popped"])
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng và chỉ số `j = 0` trên `popped`.
+2. Duyệt `pushed`: đẩy từng giá trị vào.
+3. Sau mỗi lần đẩy, trong khi đỉnh bằng `popped[j]`, lấy ra và tăng `j`.
+4. Kết thúc, trả về `j == len(popped)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi giá trị được đẩy một lần và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp (có thể giảm về O(1) nếu dùng chính mảng `pushed` làm ngăn xếp).
+
+### Sau bài này bạn nên biết
+
+- Khi bài hỏi "có tồn tại một trình tự thao tác không", hãy thử xem có **lựa chọn bị ép buộc** ở mỗi bước không; nếu có, mô phỏng trực tiếp là đủ.
+- Vòng `while` bên trong vòng `for` vẫn là O(n) tổng cộng: đếm theo số lần mỗi phần tử được xử lý, không đếm theo số vòng lồng nhau.
+- Điều kiện "các giá trị khác nhau" chính là thứ làm cho tham lam đúng; với giá trị trùng, cần suy nghĩ lại.
+
+### Bài nâng cao gợi ý
+
+- [1441. Build an Array With Stack Operations](https://leetcode.com/problems/build-an-array-with-stack-operations/): sinh ra chuỗi thao tác đẩy/lấy để đạt một mảng mục tiêu.
+- [331. Verify Preorder Serialization of a Binary Tree](04-xu-ly-chuoi.md#p0331): kiểm tra tính hợp lệ của một chuỗi bằng cách đếm "chỗ trống" như mô phỏng ngăn xếp.
+- [232. Implement Queue using Stacks](15-thiet-ke-cau-truc-du-lieu.md#p0232): hiểu sâu hơn hành vi LIFO khi ghép hai ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [682. Baseball Game](#p0682) (Array, Simulation, Stack)
+- [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+
+---
+
+## <a id="p0962"></a>962. Maximum Width Ramp
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-width-ramp/) · [Lời giải 4 ngôn ngữ](../../medium/0962-maximum-width-ramp/)
+
+### Bài toán hỏi gì
+
+Một "con dốc" là cặp chỉ số `i < j` với `nums[i] <= nums[j]`, độ rộng của nó là `j - i`. Tìm độ rộng lớn nhất, hoặc 0 nếu không có con dốc nào.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp, O(n²). Với n = 5·10⁴ là quá chậm.
+- **Cách trung gian:** sắp xếp các chỉ số theo giá trị, rồi duyệt và giữ chỉ số nhỏ nhất đã gặp; O(n log n). Đúng, nhưng còn cách tốt hơn.
+- **Câu hỏi then chốt 1: chỗ bắt đầu nào đáng xét?** Nếu có `i' < i` với `nums[i'] <= nums[i]`, thì mọi con dốc bắt đầu ở `i` đều có thể bắt đầu ở `i'` mà rộng hơn. Vậy chỉ những vị trí tạo ra **giá trị nhỏ nhất mới** (tính từ trái) mới đáng làm điểm bắt đầu. Các giá trị đó giảm ngặt, tạo thành một **ngăn xếp đơn điệu giảm**.
+- **Câu hỏi then chốt 2: ghép điểm kết thúc thế nào?** Duyệt `j` từ **phải sang trái**. Với điểm bắt đầu ở đỉnh ngăn xếp (giá trị nhỏ nhất, chỉ số lớn nhất), `j` đầu tiên từ phải sang có `nums[j] >= nums[top]` chính là điểm kết thúc **xa nhất** của nó. Ghi nhận `j - top` rồi bỏ nó ra: các `j` nhỏ hơn chỉ cho độ rộng ngắn hơn. Tiếp tục bỏ khi đỉnh mới vẫn hợp với `j` này.
+- Mỗi chỉ số vào và ra ngăn xếp tối đa một lần, nên tổng là O(n).
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu ([84. Largest Rectangle in Histogram](#p0084) dùng cùng kỹ thuật).
+- Lập luận "bị trội" (dominated): loại các ứng viên chắc chắn không bao giờ tốt hơn ứng viên khác.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [6, 0, 8, 2, 1, 5]`: các ứng viên bắt đầu là chỉ số `0` (giá trị 6) và `1` (giá trị 0), ngăn xếp `[0, 1]`.
+
+```mermaid
+flowchart TD
+    S["Ngăn xếp ứng viên: [0 (6), 1 (0)]"] --> J5["j = 5, nums = 5"]
+    J5 --> P1["0 <= 5: rộng 5 - 1 = 4, bỏ 1"]
+    P1 --> P2["6 > 5: dừng"]
+    P2 --> J4["j = 4, 3: 6 > 1, 6 > 2: không bỏ"]
+    J4 --> J2["j = 2, nums = 8"]
+    J2 --> P3["6 <= 8: rộng 2 - 0 = 2, bỏ 0"]
+    P3 --> R(["Đáp án 4"])
+```
+
+Hai pha của thuật toán:
+
+```mermaid
+flowchart LR
+    A["Pha 1: trái sang phải<br/>đẩy i nếu nums[i] nhỏ hơn đỉnh"] --> B["Pha 2: phải sang trái<br/>với mỗi j, bỏ đỉnh khi nums[đỉnh] <= nums[j]<br/>và cập nhật j - đỉnh"]
+    B --> C(["Độ rộng lớn nhất"])
+```
+
+### Các bước giải
+
+1. Duyệt trái sang phải; đẩy `i` vào ngăn xếp nếu ngăn xếp rỗng hoặc `nums[i]` nhỏ hơn giá trị ở đỉnh.
+2. Duyệt `j` từ cuối về 0; trong khi ngăn xếp khác rỗng và `nums[đỉnh] <= nums[j]`, cập nhật đáp án bằng `j - đỉnh` và bỏ đỉnh.
+3. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số được đẩy và bỏ tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Ngăn xếp đơn điệu không chỉ để tìm "phần tử lớn hơn kế tiếp"; nó còn dùng để **giữ tập ứng viên không bị trội**.
+- Hướng duyệt quan trọng: duyệt điểm kết thúc từ phải sang giúp mỗi ứng viên gặp **điểm kết thúc xa nhất** của nó trước tiên.
+- Dùng `<=` chứ không phải `<` (con dốc cho phép bằng nhau); nhầm chỗ này làm sai các mảng có giá trị lặp như `[3, 3, 3]`.
+- Một cách khác O(n): mảng max hậu tố kết hợp hai con trỏ; đáng thử tự viết lại.
+
+### Bài nâng cao gợi ý
+
+- [1124. Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/): đưa về tổng tiền tố rồi tìm "con dốc" rộng nhất, cùng kỹ thuật ngăn xếp.
+- [739. Daily Temperatures](#p0739): bài nhập môn về ngăn xếp đơn điệu.
+- [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu tìm biên trái phải cho từng cột.
+- [11. Container With Most Water](02-hai-con-tro.md#p0011): một bài "rộng nhất" khác giải bằng hai con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)

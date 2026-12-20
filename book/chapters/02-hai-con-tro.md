@@ -91,6 +91,17 @@ flowchart TD
 | 876 | [Middle of the Linked List](#p0876) | Dễ | Slow and fast pointers |
 | 881 | [Boats to Save People](#p0881) | Trung bình | Sort and greedy two pointers |
 | 896 | [Monotonic Array](#p0896) | Dễ | One pass with two flags (can still be non-decreasing / non-increasing) |
+| 905 | [Sort Array By Parity](#p0905) | Dễ | Two pointers swapping evens to the front in place |
+| 917 | [Reverse Only Letters](#p0917) | Dễ | Two pointers skipping non-letters |
+| 922 | [Sort Array By Parity II](#p0922) | Dễ | Two pointers over even and odd indexes, swapping misplaced pairs |
+| 923 | [3Sum With Multiplicity](#p0923) | Trung bình | Count values, enumerate value triples, combinatorics |
+| 925 | [Long Pressed Name](#p0925) | Dễ | Two pointers, extra chars must repeat the previous one |
+| 941 | [Valid Mountain Array](#p0941) | Dễ | Walk up, then walk down |
+| 942 | [DI String Match](#p0942) | Dễ | Greedy with the lowest and highest unused numbers |
+| 948 | [Bag of Tokens](#p0948) | Trung bình | Greedy two pointers on sorted tokens |
+| 969 | [Pancake Sorting](#p0969) | Trung bình | Two flips per size bring the largest unsorted value to its place |
+| 977 | [Squares of a Sorted Array](#p0977) | Dễ | Two pointers from both ends, filling the result from the back |
+| 986 | [Interval List Intersections](#p0986) | Trung bình | Two pointers, advancing the interval that ends first |
 
 ---
 
@@ -756,9 +767,9 @@ Cập nhật cực đại **trước** khi cộng: nếu cột hiện tại là 
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
 - [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
-- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
-- [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Monotonic Stack, Stack)
-- [496. Next Greater Element I](07-ngan-xep.md#p0496) (Array, Monotonic Stack, Stack)
+- [907. Sum of Subarray Minimums](07-ngan-xep.md#p0907) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [962. Maximum Width Ramp](07-ngan-xep.md#p0962) (Array, Monotonic Stack, Stack, Two Pointers)
+- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Dynamic Programming, Monotonic Stack, Stack)
 
 ---
 
@@ -842,7 +853,7 @@ flowchart LR
 
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): quickselect, dùng bước phân hoạch để tìm phần tử thứ k trung bình O(n).
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324): tìm trung vị rồi phân hoạch ba nhánh với chỉ số ánh xạ.
-- [905. Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity/): phân hoạch hai nhánh (chẵn/lẻ), bản đơn giản của bài này.
+- [905. Sort Array By Parity](#p0905): phân hoạch hai nhánh (chẵn/lẻ), bản đơn giản của bài này.
 
 ### Bài liên quan (cùng tag)
 
@@ -1010,7 +1021,7 @@ Khi hai giá trị bằng nhau, lấy bên nào cũng đúng; lời giải lấy
 
 - [21. Merge Two Sorted Lists](06-danh-sach-lien-ket.md#p0021): trộn hai danh sách liên kết đã sắp xếp, cùng bước trộn nhưng chỉ cần nối lại con trỏ.
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách, cần hàng đợi ưu tiên hoặc chia để trị.
-- [977. Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/): hai con trỏ từ hai đầu, ghi kết quả từ cuối về đầu.
+- [977. Squares of a Sorted Array](#p0977): hai con trỏ từ hai đầu, ghi kết quả từ cuối về đầu.
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004): tìm trung vị của hai mảng đã sắp xếp mà không trộn hết, bằng tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
@@ -1497,7 +1508,7 @@ flowchart TD
 - [27. Remove Element](#p0027): xóa mọi phần tử bằng `val` tại chỗ, cùng khuôn đọc/ghi.
 - [26. Remove Duplicates from Sorted Array](#p0026): xóa phần tử trùng trong mảng đã sắp xếp, con trỏ ghi so sánh với phần tử vừa ghi.
 - [75. Sort Colors](#p0075): phân ba nhóm 0/1/2 bằng ba con trỏ (cờ Hà Lan).
-- [905. Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity/): dồn số chẵn lên trước, không cần giữ thứ tự nên có thể dùng hai con trỏ hai đầu.
+- [905. Sort Array By Parity](#p0905): dồn số chẵn lên trước, không cần giữ thứ tự nên có thể dùng hai con trỏ hai đầu.
 
 ### Bài liên quan (cùng tag)
 
@@ -1732,7 +1743,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [917. Reverse Only Letters](https://leetcode.com/problems/reverse-only-letters/): y hệt, bộ lọc là "chữ cái".
+- [917. Reverse Only Letters](#p0917): y hệt, bộ lọc là "chữ cái".
 - [125. Valid Palindrome](#p0125): hai con trỏ có bộ lọc để kiểm tra palindrome.
 - [680. Valid Palindrome II](#p0680): hai con trỏ, được phép bỏ một ký tự.
 
@@ -2146,7 +2157,7 @@ flowchart TD
 
 - [392. Is Subsequence](#p0392): nền tảng kiểm tra dãy con bằng tham lam.
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): kiểm tra nhiều chuỗi là dãy con cùng lúc, cần tổ chức con trỏ khéo léo.
-- [957. Prison Cells After N Days](https://leetcode.com/problems/prison-cells-after-n-days/): cùng mẫu "trạng thái hữu hạn → có chu kỳ → nhảy qua bằng phép chia dư".
+- [957. Prison Cells After N Days](05-toan-va-bit.md#p0957): cùng mẫu "trạng thái hữu hạn → có chu kỳ → nhảy qua bằng phép chia dư".
 - [202. Happy Number](05-toan-va-bit.md#p0202): phát hiện chu trình trong một dãy lặp đơn giản.
 
 ### Bài liên quan (cùng tag)
@@ -2780,7 +2791,7 @@ flowchart LR
 
 - [15. 3Sum](#p0015): tìm bộ ba có tổng bằng 0, cùng khung cố định một phần tử rồi chạy hai con trỏ.
 - [16. 3Sum Closest](#p0016): tìm tổng ba số gần một đích nhất, điều chỉnh con trỏ theo dấu của sai số.
-- [976. Largest Perimeter Triangle](https://leetcode.com/problems/largest-perimeter-triangle/): cùng điều kiện tam giác sau sắp xếp, nhưng chỉ cần kiểm tra ba phần tử liên tiếp.
+- [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976): cùng điều kiện tam giác sau sắp xếp, nhưng chỉ cần kiểm tra ba phần tử liên tiếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -2946,7 +2957,7 @@ Hoà thì giữ bên trái, đúng với luật "ưu tiên giá trị nhỏ".
 
 ### Bài nâng cao gợi ý
 
-- [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): k điểm gần nhất khi dữ liệu không sắp xếp, dùng heap hoặc quickselect.
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973): k điểm gần nhất khi dữ liệu không sắp xếp, dùng heap hoặc quickselect.
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): chọn phần tử thứ k, so sánh heap với quickselect.
 - [719. Find K-th Smallest Pair Distance](#p0719): tìm kiếm nhị phân trên giá trị đáp án, kết hợp hai con trỏ.
 
@@ -3036,11 +3047,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, String, Two Pointers)
+- [942. DI String Match](#p0942) (Greedy, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [11. Container With Most Water](#p0011) (Greedy, Two Pointers)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
-- [125. Valid Palindrome](#p0125) (String, Two Pointers)
 
 ---
 
@@ -3453,7 +3464,7 @@ Ba mảng con là `[2]`, `[2, 1]`, `[3]`.
 - [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713): đếm mảng con bằng cửa sổ trượt, cũng cộng số đầu trái hợp lệ cho mỗi đầu phải.
 - [2444. Count Subarrays With Fixed Bounds](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/): yêu cầu min và max bằng đúng hai giá trị, dùng ba vị trí "gần nhất".
 - [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/): dùng mẹo hiệu "tối đa k" trừ "tối đa k − 1".
-- [907. Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/): thay vì đếm, cộng max/min của mọi mảng con bằng ngăn xếp đơn điệu.
+- [907. Sum of Subarray Minimums](07-ngan-xep.md#p0907): thay vì đếm, cộng max/min của mọi mảng con bằng ngăn xếp đơn điệu.
 
 ### Bài liên quan (cùng tag)
 
@@ -3534,7 +3545,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [925. Long Pressed Name](https://leetcode.com/problems/long-pressed-name/): gần như cùng bài, nhưng cụm chỉ cần dài hơn hoặc bằng.
+- [925. Long Pressed Name](#p0925): gần như cùng bài, nhưng cụm chỉ cần dài hơn hoặc bằng.
 - [443. String Compression](#p0443): thực hành mã hóa độ dài loạt tại chỗ.
 - [38. Count and Say](04-xu-ly-chuoi.md#p0038): sinh chuỗi bằng cách đọc các cụm của chuỗi trước.
 
@@ -3543,9 +3554,9 @@ flowchart TD
 - [522. Longest Uncommon Subsequence II](#p0522) (Array, String, Two Pointers)
 - [524. Longest Word in Dictionary through Deleting](#p0524) (Array, String, Two Pointers)
 - [821. Shortest Distance to a Character](#p0821) (Array, String, Two Pointers)
+- [942. DI String Match](#p0942) (Array, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 
 ---
 
@@ -3619,9 +3630,9 @@ flowchart LR
 - [522. Longest Uncommon Subsequence II](#p0522) (Array, String, Two Pointers)
 - [524. Longest Word in Dictionary through Deleting](#p0524) (Array, String, Two Pointers)
 - [809. Expressive Words](#p0809) (Array, String, Two Pointers)
+- [942. DI String Match](#p0942) (Array, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 
 ---
 
@@ -4006,7 +4017,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [852. Peak Index in a Mountain Array](08-tim-kiem-nhi-phan.md#p0852): cả mảng là một núi, tìm đỉnh trong O(log n).
-- [941. Valid Mountain Array](https://leetcode.com/problems/valid-mountain-array/): kiểm tra cả mảng có phải một núi, cùng kỹ thuật leo rồi xuống.
+- [941. Valid Mountain Array](#p0941): kiểm tra cả mảng có phải một núi, cùng kỹ thuật leo rồi xuống.
 - [1671. Minimum Number of Removals to Make Mountain Array](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/): núi không cần liên tiếp, dùng dãy con tăng dài nhất từ hai phía.
 - [42. Trapping Rain Water](#p0042): một bài khác về "địa hình" mảng, nhìn từ hai phía.
 
@@ -4174,7 +4185,7 @@ flowchart TD
 - [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
 - [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
 - [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
+- [948. Bag of Tokens](#p0948) (Array, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -4243,8 +4254,8 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [665. Non-decreasing Array](11-tham-lam.md#p0665): được sửa tối đa một phần tử để thành không giảm, cần lập luận kỹ tại điểm vi phạm.
-- [941. Valid Mountain Array](https://leetcode.com/problems/valid-mountain-array/): một chiều tăng ngặt rồi giảm ngặt, kiểm tra bằng hai con trỏ hoặc một lượt.
-- [978. Longest Turbulent Subarray](https://leetcode.com/problems/longest-turbulent-subarray/): theo dõi chiều so sánh xen kẽ giữa các cặp liền kề.
+- [941. Valid Mountain Array](#p0941): một chiều tăng ngặt rồi giảm ngặt, kiểm tra bằng hai con trỏ hoặc một lượt.
+- [978. Longest Turbulent Subarray](03-cua-so-truot.md#p0978): theo dõi chiều so sánh xen kẽ giữa các cặp liền kề.
 
 ### Bài liên quan (cùng tag)
 
@@ -4254,3 +4265,886 @@ flowchart TD
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
 - [15. 3Sum](#p0015) (Array)
 - [16. 3Sum Closest](#p0016) (Array)
+
+---
+
+## <a id="p0905"></a>905. Sort Array By Parity
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-array-by-parity/) · [Lời giải 4 ngôn ngữ](../../easy/0905-sort-array-by-parity/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên không âm, sắp xếp lại sao cho mọi số chẵn đứng trước mọi số lẻ. Thứ tự bên trong nhóm chẵn và nhóm lẻ không quan trọng, đáp án nào thỏa điều kiện cũng được chấp nhận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sắp xếp mảng theo khóa "chẵn trước, lẻ sau" mất O(n log n), hoặc tạo hai mảng phụ rồi nối lại, mất O(n) bộ nhớ.
+- **Câu hỏi đúng:** ta không cần thứ tự đầy đủ, chỉ cần **chia đôi** mảng theo một tiêu chí có/không. Đây chính là bước **phân hoạch (partition)** của quicksort.
+- Giữ một ranh giới `i`: mọi phần tử bên trái `i` đều chẵn. Con trỏ `j` quét từ trái sang phải; gặp số chẵn thì đổi chỗ nó về vị trí `i` và đẩy ranh giới lên. Số lẻ tự động bị dồn sang phải.
+- Mỗi phần tử được xét đúng một lần, không cần bộ nhớ phụ.
+
+### Kiến thức cần có trước
+
+- Mảng, chỉ số, phép đổi chỗ hai phần tử.
+- Kỹ thuật hai con trỏ cùng chiều, như ở [283. Move Zeroes](#p0283) (dồn phần tử khác 0 lên đầu).
+- Ý tưởng phân hoạch trong quicksort; [75. Sort Colors](#p0075) là phiên bản ba nhóm.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 1, 2, 4]`, theo dõi ranh giới `i` và con trỏ quét `j`:
+
+```mermaid
+flowchart LR
+    S["[3, 1, 2, 4]<br/>i = 0"] --> A["j = 0: 3 lẻ<br/>bỏ qua"]
+    A --> B["j = 1: 1 lẻ<br/>bỏ qua"]
+    B --> C["j = 2: 2 chẵn<br/>đổi nums[0] và nums[2]<br/>[2, 1, 3, 4], i = 1"]
+    C --> D["j = 3: 4 chẵn<br/>đổi nums[1] và nums[3]<br/>[2, 4, 3, 1], i = 2"]
+    D --> R(["Kết quả [2, 4, 3, 1]"])
+```
+
+Bất biến cần giữ trong suốt vòng lặp:
+
+```mermaid
+flowchart LR
+    P["nums[0 .. i-1]<br/>toàn số chẵn"] --> Q["nums[i .. j-1]<br/>toàn số lẻ"] --> U["nums[j ..]<br/>chưa xét"]
+```
+
+Khi `j` đi hết mảng, vùng "chưa xét" rỗng, nên mảng đã chia xong.
+
+### Các bước giải
+
+1. Đặt `i = 0`.
+2. Với mỗi chỉ số `j` từ 0 đến cuối: nếu `nums[j]` chẵn thì đổi chỗ `nums[i]` và `nums[j]`, rồi tăng `i`.
+3. Trả về `nums`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt quét.
+- **Bộ nhớ:** O(1), sắp xếp tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Khi đề chỉ đòi **chia nhóm** chứ không đòi thứ tự đầy đủ, hãy nghĩ tới phân hoạch O(n) thay vì sắp xếp O(n log n).
+- Mẫu **ranh giới + con trỏ quét** (kiểu Lomuto) dùng được cho mọi tiêu chí có/không: số âm/dương, bằng 0/khác 0, thỏa/không thỏa điều kiện.
+- Phân hoạch kiểu này **không ổn định**: thứ tự ban đầu trong nhóm có thể bị đảo. Nếu đề cần giữ thứ tự, phải dùng mảng phụ.
+- Bài có nhiều đáp án đúng: kiểm thử bằng tính chất (là hoán vị của đầu vào và chẵn đứng trước lẻ) chứ không so với một mảng cố định.
+
+### Bài nâng cao gợi ý
+
+- [922. Sort Array By Parity II](#p0922): không chia hai nửa mà xen kẽ chẵn lẻ theo chỉ số.
+- [75. Sort Colors](#p0075): phân hoạch ba nhóm bằng ba con trỏ (thuật toán lá cờ Hà Lan).
+- [2149. Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/): xen kẽ âm dương nhưng phải giữ thứ tự, nên cần thêm bộ nhớ.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p0917"></a>917. Reverse Only Letters
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-only-letters/) · [Lời giải 4 ngôn ngữ](../../easy/0917-reverse-only-letters/)
+
+### Bài toán hỏi gì
+
+Đảo ngược thứ tự các **chữ cái** trong một chuỗi, còn mọi ký tự khác (chữ số, dấu câu) phải đứng yên ở đúng vị trí cũ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** gom các chữ cái ra một mảng, đảo mảng đó, rồi duyệt chuỗi gốc lần nữa, chỗ nào là chữ cái thì lấy dần từ mảng đã đảo. Đúng, O(n), nhưng tốn thêm một mảng và hai lượt.
+- **Nhìn lại bài đảo chuỗi thường:** hai con trỏ ở hai đầu, đổi chỗ rồi tiến vào giữa. Ở đây chỉ khác một điều: một số vị trí **không tham gia** việc đảo.
+- **Câu hỏi then chốt:** nếu một con trỏ đang đứng ở ký tự không phải chữ cái thì sao? Nó chỉ cần **bước qua**, vì ký tự đó không bao giờ bị đổi chỗ. Như vậy các ký tự khác tự động giữ nguyên chỗ.
+- Mỗi chữ cái thứ `t` tính từ trái được ghép với chữ cái thứ `t` tính từ phải, đúng định nghĩa "đảo thứ tự các chữ cái".
+
+### Kiến thức cần có trước
+
+- Hai con trỏ đối đầu: đảo chuỗi ([344. Reverse String](#p0344)).
+- Kiểm tra một ký tự có phải chữ cái (`isalpha`, `char.IsLetter`, so khoảng `a-z`, `A-Z`).
+- Chuỗi bất biến trong Python/JS/C#: cần chuyển sang mảng ký tự trước khi sửa.
+
+### Ý tưởng và sơ đồ
+
+Quyết định ở mỗi vòng lặp:
+
+```mermaid
+flowchart TD
+    S{"i < j?"} -- "Không" --> R(["Ghép mảng thành chuỗi"])
+    S -- "Có" --> A{"s[i] là chữ cái?"}
+    A -- "Không" --> I["i++"] --> S
+    A -- "Có" --> B{"s[j] là chữ cái?"}
+    B -- "Không" --> J["j--"] --> S
+    B -- "Có" --> W["Đổi s[i] và s[j]<br/>i++, j--"] --> S
+```
+
+Lần theo `"ab-cd"`:
+
+```mermaid
+flowchart LR
+    A["a b - c d<br/>i=0, j=4: đổi a, d"] --> B["d b - c a<br/>i=1, j=3: đổi b, c"]
+    B --> C["d c - b a<br/>i=2, j=2: dừng"]
+```
+
+Dấu `-` không bao giờ bị chạm tới.
+
+### Các bước giải
+
+1. Chuyển chuỗi thành mảng ký tự; `i = 0`, `j = n - 1`.
+2. Trong khi `i < j`: nếu `s[i]` không phải chữ cái thì `i++`; ngược lại nếu `s[j]` không phải chữ cái thì `j--`; ngược lại đổi chỗ, `i++`, `j--`.
+3. Ghép mảng lại và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi con trỏ đi tối đa n bước.
+- **Bộ nhớ:** O(n) cho mảng ký tự (do chuỗi bất biến).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **hai con trỏ có bộ lọc**: con trỏ bỏ qua phần tử không liên quan rồi mới xử lý. Cùng khung với kiểm tra chuỗi đối xứng bỏ qua ký tự không phải chữ/số.
+- Chỉ di chuyển **một** con trỏ mỗi lần bỏ qua, rồi kiểm tra lại điều kiện `i < j`, để tránh vượt nhau.
+- Hàm "là chữ cái" của từng ngôn ngữ có thể nhận cả chữ Unicode; với dữ liệu ASCII thì không khác biệt.
+
+### Bài nâng cao gợi ý
+
+- [345. Reverse Vowels of a String](#p0345): cùng khung, chỉ đổi điều kiện lọc thành "là nguyên âm".
+- [125. Valid Palindrome](#p0125): hai con trỏ bỏ qua ký tự không phải chữ/số để kiểm tra đối xứng.
+- [151. Reverse Words in a String](#p0151): đảo thứ tự các từ, cần xử lý khoảng trắng thừa.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0922"></a>922. Sort Array By Parity II
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-array-by-parity-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0922-sort-array-by-parity-ii/)
+
+### Bài toán hỏi gì
+
+Mảng có độ dài chẵn, trong đó số lượng số chẵn bằng số lượng số lẻ. Hãy sắp xếp lại để mọi vị trí chẵn chứa số chẵn và mọi vị trí lẻ chứa số lẻ. Cách sắp xếp nào thỏa điều kiện cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tách thành hai mảng chẵn và lẻ, rồi rải xen kẽ vào mảng kết quả. Đúng, O(n) thời gian nhưng tốn O(n) bộ nhớ.
+- **Quan sát then chốt:** các phần tử **sai chỗ đi theo cặp**. Nửa vị trí chẵn có `n/2` ô và tổng cộng có đúng `n/2` số chẵn, nên nếu có `k` số lẻ nằm ở vị trí chẵn thì cũng có đúng `k` số chẵn nằm ở vị trí lẻ.
+- Vậy mỗi khi thấy một số lẻ ở vị trí chẵn, chắc chắn tồn tại một số chẵn nằm sai ở vị trí lẻ nào đó. Đổi chỗ hai số này sửa được **cả hai ô** cùng lúc.
+- Dùng hai con trỏ: `i` chạy trên các vị trí chẵn, `j` chạy trên các vị trí lẻ. `j` chỉ tiến, không bao giờ lùi, vì các vị trí lẻ nó đã đi qua đều đã đúng.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ và phép đổi chỗ tại chỗ.
+- [905. Sort Array By Parity](#p0905): phân hoạch chẵn trước lẻ sau, cùng họ bài.
+- Lập luận đếm đơn giản (nguyên lý "số ô bằng số phần tử").
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 2, 5, 7]`: vị trí 0 đúng (4 chẵn), vị trí 2 sai (5 lẻ). `j` bắt đầu ở 1 và gặp ngay số 2 chẵn nằm sai chỗ.
+
+```mermaid
+flowchart LR
+    S["[4, 2, 5, 7]<br/>i = 0, j = 1"] --> A["i = 0: 4 chẵn, đúng"]
+    A --> B["i = 2: 5 lẻ, sai<br/>tìm j: nums[1] = 2 chẵn"]
+    B --> C["đổi nums[2] và nums[1]<br/>[4, 5, 2, 7]"]
+    C --> R(["Kết quả [4, 5, 2, 7]"])
+```
+
+Quy trình tại mỗi vị trí chẵn:
+
+```mermaid
+flowchart TD
+    X["Xét vị trí chẵn i"] --> Q{"nums[i] lẻ?"}
+    Q -- "Không" --> N["i += 2"]
+    Q -- "Có" --> J{"nums[j] lẻ?"}
+    J -- "Có" --> JJ["j += 2"] --> J
+    J -- "Không" --> SW["Đổi nums[i] và nums[j]"] --> N
+    N --> X
+```
+
+### Các bước giải
+
+1. Đặt `j = 1`.
+2. Với `i = 0, 2, 4, ...`: nếu `nums[i]` lẻ thì tăng `j` thêm 2 cho tới khi `nums[j]` chẵn, rồi đổi chỗ `nums[i]` và `nums[j]`.
+3. Trả về `nums`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): `i` và `j` mỗi con trỏ đi qua mảng tối đa một lần.
+- **Bộ nhớ:** O(1), làm tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Khi đề cho một **ràng buộc về số lượng** (ở đây: số chẵn bằng số lẻ), hãy tự hỏi nó đảm bảo điều gì; thường nó đảm bảo "luôn tìm được cặp để đổi".
+- Hai con trỏ không nhất thiết đi ngược chiều: ở đây chúng chạy cùng chiều nhưng trên hai **tập chỉ số khác nhau** (chẵn và lẻ).
+- Con trỏ `j` không cần quay lại vì phần đã đi qua đã được sửa xong; đó là lý do tổng chi phí vẫn là O(n) dù có vòng `while` lồng bên trong.
+
+### Bài nâng cao gợi ý
+
+- [905. Sort Array By Parity](#p0905): phiên bản chia hai nửa, dễ hơn.
+- [2149. Rearrange Array Elements by Sign](https://leetcode.com/problems/rearrange-array-elements-by-sign/): xen kẽ dương âm nhưng phải giữ thứ tự xuất hiện.
+- [75. Sort Colors](#p0075): phân hoạch ba nhóm tại chỗ bằng ba con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p0923"></a>923. 3Sum With Multiplicity
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum-with-multiplicity/) · [Lời giải 4 ngôn ngữ](../../medium/0923-3sum-with-multiplicity/)
+
+### Bài toán hỏi gì
+
+Đếm số bộ ba **chỉ số** `i < j < k` mà ba giá trị tương ứng cộng lại bằng một số đích, lấy dư 10⁹ + 7. Mảng có thể dài vài nghìn phần tử, nhưng mỗi giá trị chỉ nằm trong khoảng 0 đến 100.
+
+### Cách nghĩ
+
+- **Ngây thơ:** ba vòng lặp lồng nhau, O(n³) ≈ 2,7·10¹⁰ phép với n = 3000, quá chậm.
+- **Cách của [15. 3Sum](#p0015):** sắp xếp rồi cố định một phần tử, hai con trỏ cho hai phần tử còn lại, O(n²). Nhưng ở đây phải **đếm** cả các bộ trùng giá trị, nên khi hai con trỏ gặp dãy số bằng nhau phải đếm tổ hợp, dễ sai.
+- **Quan sát then chốt:** chỉ số thì nhiều (3000) nhưng **giá trị thì ít** (101). Hãy đếm theo giá trị: `c[v]` = số lần giá trị `v` xuất hiện. Chọn bộ ba **giá trị** `x ≤ y ≤ z` với `x + y + z = target` (biết `x`, `y` thì `z` cố định), rồi hỏi: bộ giá trị này ứng với bao nhiêu bộ chỉ số?
+- Đó là bài tổ hợp thuần túy, chia theo số giá trị trùng:
+  - `x < y < z`: `c[x] · c[y] · c[z]`
+  - `x = y < z`: `C(c[x], 2) · c[z]`
+  - `x < y = z`: `c[x] · C(c[y], 2)`
+  - `x = y = z`: `C(c[x], 3)`
+- Ràng buộc `x ≤ y ≤ z` đảm bảo mỗi **đa tập** giá trị chỉ được xét một lần, nên không đếm trùng.
+
+### Kiến thức cần có trước
+
+- Bài gốc [15. 3Sum](#p0015): tìm bộ ba có tổng cho trước.
+- Tổ hợp chập: `C(m, 2) = m(m−1)/2`, `C(m, 3) = m(m−1)(m−2)/6`.
+- Đếm tần suất bằng mảng khi miền giá trị nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Phân loại bộ ba giá trị và công thức tương ứng:
+
+```mermaid
+flowchart TD
+    S["Chọn x ≤ y, z = target - x - y"] --> V{"z hợp lệ?<br/>y ≤ z ≤ 100, các c > 0"}
+    V -- "Không" --> N["Bỏ qua"]
+    V -- "Có" --> T{"Bao nhiêu giá trị trùng?"}
+    T -- "x < y < z" --> A["c[x] · c[y] · c[z]"]
+    T -- "x = y < z" --> B["C(c[x], 2) · c[z]"]
+    T -- "x < y = z" --> C["c[x] · C(c[y], 2)"]
+    T -- "x = y = z" --> D["C(c[x], 3)"]
+```
+
+Ví dụ `arr = [1,1,2,2,2,2]`, `target = 5`: `c[1] = 2`, `c[2] = 4`. Bộ giá trị duy nhất là `(1, 2, 2)`:
+
+```mermaid
+flowchart LR
+    A["Bộ giá trị (1, 2, 2)"] --> B["Chọn một số 1: 2 cách"]
+    A --> C["Chọn hai số 2: C(4,2) = 6 cách"]
+    B --> R(["2 · 6 = 12"])
+    C --> R
+```
+
+### Các bước giải
+
+1. Đếm `c[v]` với `v` từ 0 đến 100.
+2. Với `x` từ 0 đến 100 (bỏ nếu `c[x] = 0`), với `y` từ `x` trở lên: `z = target − x − y`; nếu `z < y` thì dừng vòng `y`; nếu `z > 100` hoặc có số đếm bằng 0 thì bỏ qua.
+3. Cộng công thức tổ hợp phù hợp vào tổng, lấy dư.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + V²) với V = 101.
+- **Bộ nhớ:** O(V).
+
+### Sau bài này bạn nên biết
+
+- Khi **miền giá trị nhỏ** hơn nhiều so với số phần tử, hãy chuyển từ duyệt chỉ số sang duyệt giá trị kèm số đếm.
+- Ép thứ tự `x ≤ y ≤ z` là cách chuẩn để đếm đa tập không trùng lặp.
+- Cẩn thận tràn số: `C(3000, 3)` ≈ 4,5·10⁹ vượt `int` 32 bit, cần `long` (C#) hoặc kiểm tra số nguyên lớn nhất an toàn (JS).
+
+### Bài nâng cao gợi ý
+
+- [16. 3Sum Closest](#p0016): bộ ba có tổng gần đích nhất, luyện hai con trỏ.
+- [18. 4Sum](#p0018): mở rộng lên bốn số.
+- [454. 4Sum II](01-mang-va-bang-bam.md#p0454): đếm bộ bốn từ bốn mảng, chia đôi và dùng bảng băm đếm tổng.
+
+### Bài liên quan (cùng tag)
+
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Sorting, Two Pointers)
+- [522. Longest Uncommon Subsequence II](#p0522) (Array, Hash Table, Sorting, Two Pointers)
+
+---
+
+## <a id="p0925"></a>925. Long Pressed Name
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/long-pressed-name/) · [Lời giải 4 ngôn ngữ](../../easy/0925-long-pressed-name/)
+
+### Bài toán hỏi gì
+
+Một người gõ tên mình, nhưng bàn phím đôi khi lặp một ký tự khi phím bị giữ lâu. Cho tên thật và chuỗi đã gõ, hỏi chuỗi đã gõ có thể sinh ra từ tên theo cách đó không (mỗi ký tự của tên xuất hiện đúng thứ tự, có thể bị lặp thêm).
+
+### Cách nghĩ
+
+- **Cách nghĩ theo nhóm:** chia cả hai chuỗi thành các **nhóm ký tự liền nhau giống nhau** (`"aaleex"` → `a×2, l×1, e×2, x×1`). Chuỗi gõ hợp lệ khi hai dãy nhóm có cùng số nhóm, cùng ký tự từng nhóm, và mỗi nhóm của chuỗi gõ **dài không kém** nhóm tương ứng của tên. Cách này đúng và rõ ràng.
+- **Gọn hơn với hai con trỏ:** đi qua chuỗi đã gõ, con trỏ `i` chỉ vào ký tự tiếp theo cần khớp của tên. Mỗi ký tự gõ chỉ có thể là một trong hai thứ:
+  - ký tự tiếp theo của tên → tiến `i`;
+  - **bản lặp** của phím vừa gõ → nó phải bằng ký tự gõ ngay trước.
+  Không phải hai trường hợp trên thì chắc chắn sai.
+- **Vì sao ưu tiên khớp tên trước là an toàn?** Nếu ký tự gõ vừa bằng ký tự tiếp theo của tên vừa bằng ký tự gõ trước (ví dụ tên `"aab"`), khớp vào tên ngay không làm mất gì: các bản lặp sau đó vẫn được coi là phím giữ lâu.
+- Cuối cùng phải khớp **hết** tên; nếu không, chuỗi gõ đã thiếu ký tự.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ trên hai chuỗi, kiểm tra dãy con ([392. Is Subsequence](#p0392)).
+- Chia chuỗi thành các nhóm ký tự liền nhau (run-length).
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho mỗi ký tự `typed[j]`:
+
+```mermaid
+flowchart TD
+    S["Đọc typed[j]"] --> A{"i < len(name) và<br/>name[i] == typed[j]?"}
+    A -- "Có" --> B["i++ (khớp tên)"]
+    A -- "Không" --> C{"j > 0 và<br/>typed[j] == typed[j-1]?"}
+    C -- "Có" --> D["Phím giữ lâu, bỏ qua"]
+    C -- "Không" --> F(["Trả về false"])
+    B --> N["j++"]
+    D --> N
+    N --> E(["Hết typed: trả về i == len(name)"])
+```
+
+So sánh theo nhóm với `name = "saeed"`, `typed = "ssaaedd"`:
+
+```mermaid
+flowchart LR
+    A["s×1 | s×2: được"] --> B["a×1 | a×2: được"]
+    B --> C["e×2 | e×1: thiếu một e"]
+    C --> R(["Không hợp lệ"])
+```
+
+### Các bước giải
+
+1. `i = 0`.
+2. Với mỗi `j` trong `typed`: nếu `i < len(name)` và `name[i] == typed[j]` thì `i++`; ngược lại nếu `j == 0` hoặc `typed[j] != typed[j-1]` thì trả về `false`.
+3. Trả về `i == len(name)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(len(name) + len(typed)).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Tư duy **nhóm ký tự liền nhau** biến bài so sánh chuỗi phức tạp thành so sánh hai dãy cặp `(ký tự, số lần)`.
+- Hai lỗi hay gặp: quên kiểm tra **khớp hết tên** ở cuối (`"alex"` với `"ale"`), và chấp nhận ký tự lạ ở **đầu** chuỗi gõ (khi `j = 0` không có ký tự trước để lặp).
+- Khi có nhiều lựa chọn ở một bước, hãy lập luận vì sao lựa chọn tham lam không làm mất nghiệm.
+
+### Bài nâng cao gợi ý
+
+- [809. Expressive Words](#p0809): cùng ý tưởng nhóm ký tự, nhưng luật kéo dài phức tạp hơn (nhóm phải đạt ít nhất 3).
+- [844. Backspace String Compare](#p0844): hai con trỏ trên hai chuỗi với ký tự đặc biệt.
+- [392. Is Subsequence](#p0392): bài nền về khớp một chuỗi vào chuỗi khác bằng hai con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0941"></a>941. Valid Mountain Array
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-mountain-array/) · [Lời giải 4 ngôn ngữ](../../easy/0941-valid-mountain-array/)
+
+### Bài toán hỏi gì
+
+Kiểm tra một mảng có phải "hình núi" không: tăng **ngặt** lên tới một đỉnh duy nhất rồi giảm **ngặt**, và phải có ít nhất một bước lên lẫn một bước xuống.
+
+### Cách nghĩ
+
+- Có thể đếm các cặp tăng/giảm, nhưng dễ rối khi gặp đoạn bằng nhau hay nhiều đỉnh. Cách tự nhiên hơn là **mô phỏng việc leo núi**.
+- Đi từ trái sang, leo chừng nào còn đi lên ngặt. Chỗ dừng là đỉnh. Đỉnh không được là phần tử đầu (không có bước lên) hay phần tử cuối (không có bước xuống).
+- Từ đỉnh, đi xuống chừng nào còn giảm ngặt. Mảng là hình núi **khi và chỉ khi** lần đi xuống này tới được cuối mảng. Mọi "lỗi" (đoạn bằng, lên lại lần hai) đều làm hai vòng lặp dừng sớm.
+- Lối tư duy "đi một con trỏ qua từng pha" thay cho việc liệt kê điều kiện giúp code ngắn và khó sai.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng với một chỉ số và điều kiện dừng.
+- Khái niệm tăng ngặt / giảm ngặt.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["i = 0"] --> UP{"arr[i] < arr[i+1]?"}
+    UP -- "Có" --> I1["i += 1"] --> UP
+    UP -- "Không" --> PK{"i = 0 hoặc i = n-1?"}
+    PK -- "Có" --> F(["false: thiếu sườn lên hoặc xuống"])
+    PK -- "Không" --> DN{"arr[i] > arr[i+1]?"}
+    DN -- "Có" --> I2["i += 1"] --> DN
+    DN -- "Không" --> R(["Trả về i = n-1"])
+```
+
+Ví dụ: `[0, 3, 2, 1]` leo tới chỉ số 1 (giá trị 3), xuống tới chỉ số 3 = cuối ⇒ đúng. `[3, 5, 5]` leo tới chỉ số 1, gặp `5 = 5` nên không xuống được, dừng ở 1 ≠ 2 ⇒ sai.
+
+### Các bước giải
+
+1. Tăng `i` khi `arr[i] < arr[i+1]`.
+2. Nếu `i` là 0 hoặc n-1, trả về false.
+3. Tăng `i` khi `arr[i] > arr[i+1]`.
+4. Trả về `i == n - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài kiểm tra "hình dạng" của mảng thường giải gọn bằng **một con trỏ đi qua từng pha**.
+- Để ý chữ "ngặt": giá trị bằng nhau phá vỡ hình núi.
+- Mảng dài dưới 3 không thể là hình núi; điều kiện đỉnh không nằm ở hai đầu tự xử lý trường hợp này.
+
+### Bài nâng cao gợi ý
+
+- [852. Peak Index in a Mountain Array](08-tim-kiem-nhi-phan.md#p0852): biết chắc là hình núi, tìm đỉnh bằng tìm kiếm nhị phân.
+- [845. Longest Mountain in Array](#p0845): tìm đoạn con hình núi dài nhất, mở rộng cùng ý leo lên rồi xuống.
+- [1095. Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array/): tìm đỉnh rồi tìm kiếm nhị phân trên hai sườn.
+- [896. Monotonic Array](#p0896): kiểm tra mảng đơn điệu, cùng kiểu một lượt duyệt.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](#p0015) (Array)
+- [16. 3Sum Closest](#p0016) (Array)
+
+---
+
+## <a id="p0942"></a>942. DI String Match
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/di-string-match/) · [Lời giải 4 ngôn ngữ](../../easy/0942-di-string-match/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi gồm các chữ `I` (tăng) và `D` (giảm) độ dài `n`. Hãy dựng một hoán vị của các số `0..n` sao cho tại mỗi vị trí `i`, cặp phần tử liền kề tăng nếu chữ thứ `i` là `I` và giảm nếu là `D`. Đáp án nào đúng cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị, mất O((n+1)!), không khả thi.
+- **Câu hỏi đúng:** khi gặp chữ `I`, ta muốn chắc chắn số **tiếp theo** (chưa biết là số nào) lớn hơn số đang đặt. Cách an toàn nhất là đặt số **nhỏ nhất** còn lại: mọi số còn lại đều lớn hơn nó, nên dù sau đó chọn gì cũng thỏa.
+- Đối xứng, gặp chữ `D` thì đặt số **lớn nhất** còn lại.
+- Các số chưa dùng luôn là một **đoạn liên tiếp** `[lo, hi]`: mỗi bước ta lấy đi một đầu mút. Sau `n` chữ, đoạn còn đúng một số (`lo == hi`), đặt nó vào cuối.
+- Đây là **tham lam**: mỗi lựa chọn cục bộ đều giữ cho mọi khả năng tương lai còn mở.
+
+### Kiến thức cần có trước
+
+- Hoán vị và khái niệm "dãy tăng/giảm liền kề".
+- Kỹ thuật hai con trỏ ở hai đầu một đoạn (như [11. Container With Most Water](#p0011) hay [167. Two Sum II - Input Array Is Sorted](#p0167)).
+- Tư duy tham lam: chọn phương án không làm hỏng các bước sau.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "IDID"`, đoạn số chưa dùng ban đầu là `[0, 4]`:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 4"] --> A["I: đặt lo = 0<br/>lo = 1"]
+    A --> B["D: đặt hi = 4<br/>hi = 3"]
+    B --> C["I: đặt lo = 1<br/>lo = 2"]
+    C --> D2["D: đặt hi = 3<br/>hi = 2"]
+    D2 --> E["hết chuỗi: đặt lo = 2"]
+    E --> R(["[0, 4, 1, 3, 2]"])
+```
+
+Vì sao lựa chọn này luôn an toàn:
+
+```mermaid
+flowchart TD
+    C{"Chữ hiện tại?"} -- "I" --> I1["Đặt lo, số nhỏ nhất còn lại"] --> I2["Mọi số sau đều lớn hơn lo<br/>nên bước tăng chắc chắn đúng"]
+    C -- "D" --> D1["Đặt hi, số lớn nhất còn lại"] --> D3["Mọi số sau đều nhỏ hơn hi<br/>nên bước giảm chắc chắn đúng"]
+```
+
+### Các bước giải
+
+1. Đặt `lo = 0`, `hi = n`.
+2. Duyệt từng chữ: `I` thì thêm `lo` vào kết quả và tăng `lo`; `D` thì thêm `hi` và giảm `hi`.
+3. Thêm số còn lại `lo` vào cuối và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt qua chuỗi.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **"đặt giá trị cực trị"**: để đảm bảo quan hệ với một phần tử *chưa biết*, hãy chọn giá trị nhỏ nhất hoặc lớn nhất còn lại.
+- Tập số còn lại là một đoạn liên tiếp nên chỉ cần hai biến `lo`, `hi`, không cần cấu trúc dữ liệu phức tạp.
+- Bài có nhiều đáp án; nếu đề đòi hoán vị **nhỏ nhất theo thứ tự từ điển** thì tham lam này không còn đủ, cần cách đảo ngược từng khối chữ `D`.
+
+### Bài nâng cao gợi ý
+
+- [2375. Construct Smallest Number From DI String](https://leetcode.com/problems/construct-smallest-number-from-di-string/): cùng chuỗi I/D nhưng đòi số nhỏ nhất, cần đảo các khối `D`.
+- [903. Valid Permutations for DI Sequence](10-quy-hoach-dong.md#p0903): đếm số hoán vị thỏa chuỗi, chuyển sang quy hoạch động.
+- [484. Find Permutation](https://leetcode.com/problems/find-permutation/): hoán vị nhỏ nhất theo thứ tự từ điển cho chuỗi I/D.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, String)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
+- [455. Assign Cookies](#p0455) (Array, Greedy, Two Pointers)
+- [522. Longest Uncommon Subsequence II](#p0522) (Array, String, Two Pointers)
+- [524. Longest Word in Dictionary through Deleting](#p0524) (Array, String, Two Pointers)
+
+---
+
+## <a id="p0948"></a>948. Bag of Tokens
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/bag-of-tokens/) · [Lời giải 4 ngôn ngữ](../../medium/0948-bag-of-tokens/)
+
+### Bài toán hỏi gì
+
+Bạn có một lượng năng lượng ban đầu và điểm bằng 0. Mỗi thẻ dùng được một lần theo một trong hai cách: tiêu năng lượng bằng giá trị thẻ để được 1 điểm, hoặc mất 1 điểm để nhận năng lượng bằng giá trị thẻ. Hỏi điểm cao nhất có thể đạt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách dùng thẻ (mỗi thẻ: lật lên, lật xuống, hoặc không dùng) theo mọi thứ tự. Bùng nổ tổ hợp.
+- **Quan sát then chốt:** dù thẻ nào, một lần "mua" luôn được **đúng 1 điểm**, một lần "bán" luôn mất **đúng 1 điểm**. Thẻ chỉ khác nhau ở lượng năng lượng.
+  - Muốn mua điểm: dùng thẻ **rẻ nhất** còn lại (tốn ít năng lượng nhất cho cùng 1 điểm).
+  - Muốn bán điểm: dùng thẻ **đắt nhất** còn lại (được nhiều năng lượng nhất cho cùng 1 điểm).
+- Sau khi sắp xếp, thẻ rẻ nhất ở đầu trái, thẻ đắt nhất ở đầu phải: đây đúng là khung **hai con trỏ** đi vào nhau.
+- Bán điểm làm điểm tạm thời giảm, nên phải lưu **điểm tốt nhất từng đạt**, không phải điểm cuối cùng.
+- Không bán khi chỉ còn một thẻ: đổi điểm lấy năng lượng mà không còn thẻ nào để dùng năng lượng đó thì chỉ thiệt.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và kỹ thuật hai con trỏ ([11. Container With Most Water](#p0011), [167. Two Sum II - Input Array Is Sorted](#p0167)).
+- Tham lam dựa trên "mọi lựa chọn có cùng giá trị điểm, chọn cái tốn ít nhất / được nhiều nhất".
+
+### Ý tưởng và sơ đồ
+
+Với `tokens = [100, 200, 300, 400]`, `power = 200`:
+
+```mermaid
+flowchart LR
+    A["Mua 100<br/>power 100, điểm 1<br/>best = 1"] --> B["Không đủ mua 200<br/>bán 400<br/>power 500, điểm 0"]
+    B --> C["Mua 200<br/>power 300, điểm 1"]
+    C --> D["Mua 300<br/>power 0, điểm 2<br/>best = 2"]
+    D --> R(["lo > hi, trả 2"])
+```
+
+Quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    S{"lo ≤ hi?"} -- "Không" --> E(["Trả best"])
+    S -- "Có" --> A{"power ≥ tokens[lo]?"}
+    A -- "Có" --> BUY["Mua: power -= tokens[lo], lo++<br/>score++, cập nhật best"] --> S
+    A -- "Không" --> B{"score > 0 và lo < hi?"}
+    B -- "Có" --> SELL["Bán: power += tokens[hi], hi--<br/>score--"] --> S
+    B -- "Không" --> E
+```
+
+### Các bước giải
+
+1. Sắp xếp các thẻ tăng dần; `lo = 0`, `hi = n - 1`, `score = best = 0`.
+2. Trong khi `lo ≤ hi`:
+   - nếu đủ năng lượng mua `tokens[lo]`: mua, tăng điểm, cập nhật `best`;
+   - ngược lại nếu `score > 0` và `lo < hi`: bán `tokens[hi]`;
+   - ngược lại dừng.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần hai con trỏ O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi mọi lựa chọn mang lại **cùng một đơn vị lợi ích**, hãy so sánh chúng bằng chi phí: tham lam chọn cực trị.
+- Sắp xếp + hai con trỏ là cách tự nhiên để luôn lấy được "nhỏ nhất còn lại" và "lớn nhất còn lại".
+- Với các bài có thao tác làm giảm mục tiêu tạm thời, hãy lưu **giá trị tốt nhất trên đường đi**.
+
+### Bài nâng cao gợi ý
+
+- [881. Boats to Save People](#p0881): ghép người nhẹ nhất với người nặng nhất bằng hai con trỏ.
+- [455. Assign Cookies](#p0455): tham lam trên hai mảng đã sắp xếp.
+- [870. Advantage Shuffle](11-tham-lam.md#p0870): tham lam kiểu "dùng quân yếu nhất để đổi lấy đối thủ mạnh nhất".
+
+### Bài liên quan (cùng tag)
+
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
+- [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
+- [881. Boats to Save People](#p0881) (Array, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p0969"></a>969. Pancake Sorting
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/pancake-sorting/) · [Lời giải 4 ngôn ngữ](../../medium/0969-pancake-sorting/)
+
+### Bài toán hỏi gì
+
+Mảng là một hoán vị của `1..n`, và phép biến đổi duy nhất được phép là **lật tiền tố**: đảo ngược `k` phần tử đầu tiên. Hãy trả về một dãy các giá trị `k` (không quá `10 * n` lần lật) để mảng được sắp xếp tăng dần. Dãy nào hợp lệ cũng được.
+
+### Cách nghĩ
+
+- **Hình dung:** một chồng bánh kếp, cái xẻng chỉ có thể xúc phần trên cùng rồi lật ngược. Ta không đổi chỗ hai phần tử tùy ý được, nên các thuật toán sắp xếp quen thuộc không áp dụng trực tiếp.
+- **Câu hỏi đúng:** có phần tử nào ta có thể đưa về **vị trí cuối cùng** của nó mà sau đó không bao giờ phải động tới nữa? Có: phần tử ở **đáy chồng**. Một lần lật chỉ ảnh hưởng tới phần trên, nên đáy đã xếp đúng thì giữ nguyên mãi.
+- Vậy sắp từ cuối lên, giống **sắp xếp chọn (selection sort)**: giá trị lớn nhất chưa xếp là `size` (vì mảng là `1..n`).
+  - Lật `i + 1` phần tử đầu (với `i` là vị trí của `size`) để đưa nó lên **đỉnh**.
+  - Lật `size` phần tử đầu để thả nó xuống vị trí `size - 1`.
+- Mỗi giá trị tốn tối đa 2 lần lật, tổng tối đa `2n`, dư sức dưới giới hạn `10n`. Bỏ qua khi giá trị đã đúng chỗ, và bỏ lần lật đầu khi nó đã ở đỉnh.
+
+### Kiến thức cần có trước
+
+- Đảo ngược một đoạn mảng tại chỗ bằng hai con trỏ (như [344. Reverse String](#p0344)).
+- Sắp xếp chọn: mỗi vòng đặt phần tử lớn nhất về cuối vùng chưa xếp.
+- Tư duy bất biến: phần cuối mảng đã xếp không bị phá vỡ.
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [3, 2, 4, 1]`:
+
+```mermaid
+flowchart TD
+    S["[3, 2, 4, 1]"] -- "size 4 ở chỉ số 2: lật 3" --> A["[4, 2, 3, 1]"]
+    A -- "lật 4" --> B["[1, 3, 2, 4]<br/>4 đã cố định"]
+    B -- "size 3 ở chỉ số 1: lật 2" --> C["[3, 1, 2, 4]"]
+    C -- "lật 3" --> D2["[2, 1, 3, 4]<br/>3 đã cố định"]
+    D2 -- "size 2 ở chỉ số 0: chỉ lật 2" --> E["[1, 2, 3, 4]"]
+    E --> R(["Các lần lật: [3, 4, 2, 3, 2]"])
+```
+
+Quy trình cho mỗi `size`:
+
+```mermaid
+flowchart LR
+    F["Tìm i = vị trí của size"] --> Q{"i = size - 1?"}
+    Q -- "Có" --> SKIP["Đã đúng chỗ, bỏ qua"]
+    Q -- "Không" --> T{"i > 0?"}
+    T -- "Có" --> F1["Lật i + 1: size lên đỉnh"] --> F2["Lật size: size xuống đáy vùng"]
+    T -- "Không" --> F2
+```
+
+### Các bước giải
+
+1. Với `size` từ `n` giảm về `2`:
+   1. tìm chỉ số `i` của giá trị `size`;
+   2. nếu `i == size - 1` thì sang vòng sau;
+   3. nếu `i > 0`, ghi lại và thực hiện lật `i + 1`;
+   4. ghi lại và thực hiện lật `size`.
+2. Trả về danh sách các lần lật.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi vòng tìm kiếm và đảo ngược O(n) phần tử.
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ có một phép biến đổi hạn chế, hãy tìm phần nào của dữ liệu **không bị phép đó chạm tới**, rồi cố định dần phần ấy.
+- Mẫu "đưa lên đỉnh rồi thả xuống đáy" là chiến lược hai bước kinh điển cho bài lật bánh kếp.
+- Đề không đòi số lần lật ít nhất (bài đó khó hơn nhiều); đọc kỹ giới hạn `10n` để biết lời giải đơn giản là đủ.
+- Bài nhiều đáp án: kiểm thử bằng cách **phát lại** các lần lật và xem mảng có được sắp xếp không.
+
+### Bài nâng cao gợi ý
+
+- [912. Sort an Array](17-sap-xep-heap-chia-de-tri.md#p0912): ôn lại các thuật toán sắp xếp tổng quát để so sánh.
+- [31. Next Permutation](#p0031): một bài khác dùng phép đảo ngược đoạn cuối mảng để biến đổi hoán vị.
+- [670. Maximum Swap](05-toan-va-bit.md#p0670): chỉ được một phép đổi chỗ, phải chọn nó thật khéo.
+
+### Bài liên quan (cùng tag)
+
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
+- [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
+- [881. Boats to Save People](#p0881) (Array, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p0977"></a>977. Squares of a Sorted Array
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/squares-of-a-sorted-array/) · [Lời giải 4 ngôn ngữ](../../easy/0977-squares-of-a-sorted-array/)
+
+### Bài toán hỏi gì
+
+Mảng đầu vào đã sắp tăng dần và có thể chứa số âm. Trả về mảng bình phương các phần tử, cũng sắp tăng dần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** bình phương từng phần tử rồi sắp xếp lại: O(n log n). Đúng, nhưng bỏ phí thông tin "đầu vào đã sắp xếp".
+- **Vì sao không đơn giản là bình phương theo thứ tự?** Số âm làm đảo thứ tự: `-4 < 3` nhưng `16 > 9`. Mảng bình phương có dạng "chữ V": giảm dần ở phần âm rồi tăng dần ở phần dương.
+- **Quan sát chìa khóa:** trong mảng đã sắp xếp, phần tử có **giá trị tuyệt đối lớn nhất luôn nằm ở một trong hai đầu**. Vậy bình phương lớn nhất là một trong hai bình phương ở hai đầu.
+- Từ đó: hai con trỏ ở hai đầu, so sánh, đặt bình phương lớn hơn vào **cuối** mảng kết quả, rồi rút con trỏ đó vào trong. Điền kết quả **từ phải sang trái**.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ đi ngược chiều.
+- Trộn hai dãy đã sắp xếp ([88. Merge Sorted Array](#p0088)).
+
+### Ý tưởng và sơ đồ
+
+Thực chất đây là **trộn hai dãy đã sắp xếp**: phần âm (đọc ngược) và phần không âm, mỗi phần cho bình phương tăng dần. Ví dụ `[-4, -1, 0, 3, 10]`:
+
+```mermaid
+flowchart LR
+    A["lo = -4, hi = 10<br/>100 vào ô 4"] --> B["lo = -4, hi = 3<br/>16 vào ô 3"]
+    B --> C["lo = -1, hi = 3<br/>9 vào ô 2"]
+    C --> D["lo = -1, hi = 0<br/>1 vào ô 1"]
+    D --> E["lo = hi = 0<br/>0 vào ô 0"]
+    E --> R(["[0, 1, 9, 16, 100]"])
+```
+
+```mermaid
+flowchart TD
+    S["pos từ n - 1 về 0"] --> Q{"|nums[lo]| > |nums[hi]|?"}
+    Q -- "Có" --> L["res[pos] = nums[lo]²<br/>lo++"]
+    Q -- "Không" --> H["res[pos] = nums[hi]²<br/>hi--"]
+    L --> S
+    H --> S
+```
+
+### Các bước giải
+
+1. Đặt `lo = 0`, `hi = n - 1`, mảng kết quả kích thước `n`.
+2. Với `pos` từ `n - 1` về 0: so sánh trị tuyệt đối hai đầu, ghi bình phương lớn hơn vào `res[pos]`, dịch con trỏ tương ứng.
+3. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử được xét đúng một lần.
+- **Bộ nhớ:** O(n) cho mảng kết quả, O(1) phụ trợ.
+
+### Sau bài này bạn nên biết
+
+- Khi một phép biến đổi làm "gập" thứ tự (bình phương, trị tuyệt đối), dữ liệu thành hai dãy đã sắp xếp: hãy **trộn** thay vì sắp lại.
+- Nếu phần tử lớn nhất dễ tìm (ở hai đầu) còn phần tử nhỏ nhất thì không, hãy **điền từ cuối**.
+- Hai con trỏ ngược chiều là công cụ chuẩn trên mảng đã sắp xếp.
+
+### Bài nâng cao gợi ý
+
+- [88. Merge Sorted Array](#p0088): trộn hai mảng đã sắp xếp tại chỗ, cũng điền từ cuối.
+- [167. Two Sum II - Input Array Is Sorted](#p0167): hai con trỏ ngược chiều trên mảng đã sắp xếp để tìm cặp có tổng cho trước.
+- [11. Container With Most Water](#p0011): hai con trỏ ngược chiều với lập luận "bỏ đầu yếu hơn".
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p0986"></a>986. Interval List Intersections
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sweep Line · [Đề bài trên LeetCode](https://leetcode.com/problems/interval-list-intersections/) · [Lời giải 4 ngôn ngữ](../../medium/0986-interval-list-intersections/)
+
+### Bài toán hỏi gì
+
+Có hai danh sách đoạn đóng, mỗi danh sách đã sắp xếp và các đoạn trong cùng danh sách không giao nhau. Trả về mọi phần giao khác rỗng giữa một đoạn của danh sách thứ nhất và một đoạn của danh sách thứ hai, theo thứ tự.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so mọi cặp đoạn, O(n · m).
+- **Giao của hai đoạn:** `[a1, a2]` và `[b1, b2]` giao nhau trên `[max(a1, b1), min(a2, b2)]`, nếu đầu không vượt quá cuối. Một công thức, không cần xét các trường hợp lồng nhau, chồng một phần...
+- **Tận dụng thứ tự:** hai danh sách đều đã sắp xếp, nên ta đi song song như khi **trộn hai dãy đã sắp xếp**: mỗi bên một con trỏ.
+- **Câu hỏi chìa khóa:** sau khi xét cặp hiện tại, bỏ đoạn nào? Bỏ đoạn **kết thúc sớm hơn**. Lý do: mọi đoạn tiếp theo của danh sách kia bắt đầu sau khi đoạn hiện tại của danh sách đó kết thúc, mà điểm đó đã ở sau (hoặc bằng) điểm kết thúc của ta, nên đoạn kết thúc sớm không còn giao được với ai. Ngược lại, đoạn kết thúc muộn hơn có thể vẫn chạm tới đoạn kế tiếp bên kia, nên phải giữ lại.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ trên hai dãy đã sắp xếp (trộn như [88. Merge Sorted Array](#p0088), [21. Merge Two Sorted Lists](06-danh-sach-lien-ket.md#p0021)).
+- Thao tác cơ bản với đoạn: giao, hợp ([56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056)).
+
+### Ý tưởng và sơ đồ
+
+Mỗi bước: tính giao, ghi nếu khác rỗng, rồi tiến con trỏ của đoạn kết thúc sớm.
+
+```mermaid
+flowchart TD
+    S["Đoạn A[i], đoạn B[j]"] --> C["lo = max(đầu)<br/>hi = min(cuối)"]
+    C --> Q{"lo ≤ hi?"}
+    Q -- "Có" --> W["Ghi [lo, hi]"]
+    Q -- "Không" --> M
+    W --> M{"A[i] kết thúc trước B[j]?"}
+    M -- "Có" --> I["i++"]
+    M -- "Không" --> J["j++"]
+    I --> S
+    J --> S
+```
+
+Ví dụ `A = [[0,2], [5,10], [13,23], [24,25]]`, `B = [[1,5], [8,12], [15,24], [25,26]]`, vài bước đầu:
+
+```mermaid
+flowchart LR
+    P1["[0,2] với [1,5]<br/>giao [1,2]<br/>A kết thúc sớm: i++"] --> P2["[5,10] với [1,5]<br/>giao [5,5]<br/>B kết thúc sớm: j++"]
+    P2 --> P3["[5,10] với [8,12]<br/>giao [8,10]<br/>i++"]
+    P3 --> P4["[13,23] với [8,12]<br/>rỗng<br/>j++"]
+    P4 --> P5["[13,23] với [15,24]<br/>giao [15,23]<br/>i++"]
+```
+
+Tiếp tục như vậy ta thu thêm `[24,24]` và `[25,25]`. Để ý đoạn `[1,5]` của B được dùng hai lần: vì nó kết thúc muộn hơn `[0,2]` nên được giữ lại và gặp tiếp `[5,10]`.
+
+### Các bước giải
+
+1. Đặt `i = j = 0`, kết quả rỗng.
+2. Khi cả hai con trỏ còn trong phạm vi: tính `lo = max(A[i][0], B[j][0])`, `hi = min(A[i][1], B[j][1])`; nếu `lo ≤ hi` thì ghi `[lo, hi]`.
+3. Nếu `A[i]` kết thúc trước `B[j]` thì tăng `i`, ngược lại tăng `j`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m), mỗi bước tiến ít nhất một con trỏ.
+- **Bộ nhớ:** O(1) ngoài kết quả.
+
+### Sau bài này bạn nên biết
+
+- Giao hai đoạn: `[max(đầu), min(cuối)]`, khác rỗng khi đầu ≤ cuối. Với đoạn đóng, dấu `≤` cho phép giao là một điểm như `[5,5]`.
+- Trên hai danh sách đã sắp xếp, hãy **tiến con trỏ của phần tử "hết hạn" sớm hơn**; đây là cùng tư duy với thuật toán quét (sweep line).
+- Xử lý danh sách rỗng một cách tự nhiên: vòng lặp không chạy và kết quả rỗng.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các đoạn chồng nhau trong một danh sách.
+- [57. Insert Interval](12-ma-tran-khoang-mo-phong.md#p0057): chèn một đoạn mới vào danh sách đoạn đã sắp xếp.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): bỏ ít đoạn nhất để không còn giao nhau, tham lam theo điểm kết thúc.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)

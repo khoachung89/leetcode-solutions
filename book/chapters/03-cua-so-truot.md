@@ -52,6 +52,11 @@ flowchart TD
 | 713 | [Subarray Product Less Than K](#p0713) | Trung bình | Variable-size sliding window on the product |
 | 718 | [Maximum Length of Repeated Subarray](#p0718) | Trung bình | Longest common substring DP, one row filled right to left |
 | 862 | [Shortest Subarray with Sum at Least K](#p0862) | Khó | Prefix sums with a monotonic deque of increasing prefix values |
+| 904 | [Fruit Into Baskets](#p0904) | Trung bình | Sliding window holding at most two fruit types |
+| 930 | [Binary Subarrays With Sum](#p0930) | Trung bình | Prefix sums with a count of earlier prefixes |
+| 978 | [Longest Turbulent Subarray](#p0978) | Trung bình | DP with two states: last step up or last step down |
+| 992 | [Subarrays with K Different Integers](#p0992) | Khó | Sliding window: atMost(k) - atMost(k - 1) |
+| 995 | [Minimum Number of K Consecutive Bit Flips](#p0995) | Khó | Greedy left-to-right flips with a difference array of active flips |
 
 ---
 
@@ -125,8 +130,8 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [424. Longest Repeating Character Replacement](#p0424): cửa sổ dài nhất nhưng điều kiện hợp lệ phức tạp hơn (được đổi tối đa k ký tự).
-- [904. Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/): cửa sổ dài nhất chứa tối đa hai loại phần tử, cần bảng đếm thay vì chỉ số cuối.
-- [992. Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/): đếm số đoạn có đúng K giá trị khác nhau bằng mẹo "tối đa K trừ tối đa K-1".
+- [904. Fruit Into Baskets](#p0904): cửa sổ dài nhất chứa tối đa hai loại phần tử, cần bảng đếm thay vì chỉ số cuối.
+- [992. Subarrays with K Different Integers](#p0992): đếm số đoạn có đúng K giá trị khác nhau bằng mẹo "tối đa K trừ tối đa K-1".
 - [76. Minimum Window Substring](#p0076): chiều ngược lại, tìm cửa sổ **ngắn nhất** thỏa điều kiện.
 
 ### Bài liên quan (cùng tag)
@@ -590,8 +595,8 @@ flowchart TD
 - [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Heap (Priority Queue), Sliding Window)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Heap (Priority Queue), Sliding Window)
-- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Range Minimum/Maximum Query)
-- [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
+- [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918) (Array, Monotonic Queue, Queue)
+- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Queue, Sliding Window)
 
 ---
 
@@ -1246,8 +1251,8 @@ flowchart TD
 
 - [209. Minimum Size Subarray Sum](#p0209): cùng cửa sổ trượt trên số dương, nhưng tìm độ dài nhỏ nhất với tổng ≥ target.
 - [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): tích lớn nhất của mảng con khi có số âm và số 0; cửa sổ trượt không dùng được, phải dùng DP.
-- [992. Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/): đếm mảng con bằng hiệu của hai lần đếm "tối đa k".
-- [904. Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/): cửa sổ trượt dài nhất với ràng buộc số loại phần tử.
+- [992. Subarrays with K Different Integers](#p0992): đếm mảng con bằng hiệu của hai lần đếm "tối đa k".
+- [904. Fruit Into Baskets](#p0904): cửa sổ trượt dài nhất với ràng buộc số loại phần tử.
 
 ### Bài liên quan (cùng tag)
 
@@ -1427,5 +1432,433 @@ flowchart LR
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sliding Window)
 - [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Prefix Sum, Queue, Sliding Window)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
-- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue))
+
+---
+
+## <a id="p0904"></a>904. Fruit Into Baskets
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/fruit-into-baskets/) · [Lời giải 4 ngôn ngữ](../../medium/0904-fruit-into-baskets/)
+
+### Bài toán hỏi gì
+
+Một hàng cây, mỗi cây cho một loại quả. Ta có hai giỏ, mỗi giỏ chỉ đựng một loại. Bắt đầu ở một cây bất kỳ và hái liên tục sang phải. Hỏi đoạn cây liên tiếp dài nhất chỉ chứa **tối đa hai loại quả** dài bao nhiêu.
+
+### Cách nghĩ
+
+- **Gỡ lớp vỏ câu chuyện:** "hai giỏ, đi sang phải, dừng khi gặp loại thứ ba" chính là: *tìm mảng con liên tiếp dài nhất có không quá 2 giá trị khác nhau*.
+- **Ngây thơ:** thử mọi điểm bắt đầu và đi tới khi gặp loại thứ ba: O(n²) trong trường hợp xấu.
+- **Quan sát:** nếu đoạn `[l, r]` hợp lệ thì mọi đoạn con của nó cũng hợp lệ; nếu `[l, r]` không hợp lệ thì mở rộng thêm cũng không hợp lệ. Tính chất đơn điệu này cho phép dùng **cửa sổ trượt**: đầu phải tiến từng bước, đầu trái chỉ tiến khi cửa sổ vi phạm.
+- Để biết cửa sổ có bao nhiêu loại, giữ một **bảng đếm** loại → số lượng trong cửa sổ. Số loại = số khóa trong bảng. Khi một loại giảm về 0 thì xóa khóa.
+- Mỗi chỉ số vào cửa sổ một lần và ra một lần, nên tổng là O(n).
+
+### Kiến thức cần có trước
+
+- Kỹ thuật cửa sổ trượt co giãn (xem [3. Longest Substring Without Repeating Characters](#p0003)).
+- Bảng băm đếm tần suất.
+- Nhận diện bài toán "mảng con dài nhất thỏa điều kiện đơn điệu".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `fruits = [1, 2, 3, 2, 2]`:
+
+```mermaid
+flowchart TD
+    A["r=0: {1:1}, cửa sổ [0,0], dài 1"] --> B["r=1: {1:1, 2:1}, dài 2"]
+    B --> C["r=2: thêm 3, có 3 loại<br/>bỏ fruits[0]=1, l=1<br/>{2:1, 3:1}, dài 2"]
+    C --> D["r=3: {2:2, 3:1}, dài 3"]
+    D --> E["r=4: {2:3, 3:1}, dài 4"]
+    E --> R(["Đáp án 4"])
+```
+
+Vòng lặp chính của cửa sổ:
+
+```mermaid
+flowchart TD
+    S["Thêm fruits[r] vào bảng đếm"] --> Q{"Số loại lớn hơn 2?"}
+    Q -- "Có" --> SH["Giảm đếm fruits[l]<br/>xóa nếu về 0, l += 1"] --> Q
+    Q -- "Không" --> U["best = max(best, r − l + 1)"] --> N["r += 1"] --> S
+```
+
+### Các bước giải
+
+1. Tạo bảng `count`, đặt `l = 0`, `best = 0`.
+2. Với mỗi `r`: tăng `count[fruits[r]]`.
+3. Trong khi bảng có hơn 2 khóa: giảm `count[fruits[l]]`, xóa nếu về 0, tăng `l`.
+4. Cập nhật `best` bằng `r − l + 1`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử vào và ra cửa sổ tối đa một lần.
+- **Bộ nhớ:** O(1), bảng đếm không bao giờ quá 3 khóa.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài có "câu chuyện" che giấu một mẫu quen thuộc; hãy viết lại đề bằng ngôn ngữ mảng trước khi giải.
+- Mẫu **"mảng con dài nhất có tối đa K giá trị khác nhau"**: cửa sổ trượt + bảng đếm, ở đây K = 2.
+- Phải **xóa khóa** khi đếm về 0, nếu không số khóa sẽ sai.
+- Có thể tối ưu thêm (giữ vị trí cuối của mỗi loại) nhưng cách bảng đếm tổng quát hơn và dễ mở rộng cho K bất kỳ.
+
+### Bài nâng cao gợi ý
+
+- [159. Longest Substring with At Most Two Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-two-distinct-characters/): chính bài này trên chuỗi (bài trả phí trên LeetCode).
+- [992. Subarrays with K Different Integers](#p0992): đếm số mảng con có **đúng** K giá trị khác nhau, dùng mẹo "tối đa K trừ tối đa K−1".
+- [424. Longest Repeating Character Replacement](#p0424): cửa sổ trượt với điều kiện dựa trên tần suất lớn nhất.
+- [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/): cửa sổ trượt với giới hạn số phần tử "xấu" trong cửa sổ.
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)
+- [992. Subarrays with K Different Integers](#p0992) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p0930"></a>930. Binary Subarrays With Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-subarrays-with-sum/) · [Lời giải 4 ngôn ngữ](../../medium/0930-binary-subarrays-with-sum/)
+
+### Bài toán hỏi gì
+
+Cho một mảng chỉ gồm 0 và 1 cùng một số nguyên `goal`, đếm số **đoạn con liên tiếp, không rỗng** có tổng đúng bằng `goal`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp đầu–cuối và cộng dồn, O(n²). Với n tới 3·10^4 thì vẫn quá chậm.
+- **Đổi góc nhìn sang tổng tiền tố:** gọi `P[j]` là tổng `j` phần tử đầu. Đoạn từ sau `i` tới `j` có tổng `P[j] - P[i]`. Vậy câu hỏi "có bao nhiêu đoạn kết thúc tại `j` có tổng `goal`?" trở thành "có bao nhiêu tiền tố trước đó bằng đúng `P[j] - goal`?".
+- Đó chính là mẫu **phần bù** của [1. Two Sum](01-mang-va-bang-bam.md#p0001), chỉ khác là áp lên tổng tiền tố và ta **đếm** chứ không tìm một cặp.
+- **Tận dụng dữ kiện 0/1:** tổng tiền tố chỉ nằm trong khoảng `0..n`, nên thay bảng băm bằng một mảng đếm, nhanh và gọn hơn.
+- Một hướng khác cũng hay: số đoạn có tổng **đúng** `goal` = số đoạn có tổng **tối đa** `goal` trừ số đoạn có tổng tối đa `goal - 1`, mỗi phần đếm bằng cửa sổ trượt. Hướng tiền tố đơn giản hơn và cũng tự xử lý trường hợp `goal = 0` (nhiều số 0 liên tiếp).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng một đoạn bằng hiệu hai tiền tố.
+- Mẫu "phần bù" với bảng băm ([1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+- Bảng đếm tần suất bằng mảng khi miền giá trị nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Duyệt `nums = [1, 0, 1, 0, 1]`, `goal = 2`. Ban đầu `count[0] = 1` (tiền tố rỗng).
+
+```mermaid
+flowchart LR
+    S["count = {0:1}"] --> A["x=1, P=1<br/>cần P-2=-1: bỏ qua<br/>count[1]=1"]
+    A --> B["x=0, P=1<br/>cần -1: bỏ qua<br/>count[1]=2"]
+    B --> C["x=1, P=2<br/>cần 0: +1 → kq=1<br/>count[2]=1"]
+    C --> D["x=0, P=2<br/>cần 0: +1 → kq=2<br/>count[2]=2"]
+    D --> E["x=1, P=3<br/>cần 1: +2 → kq=4"]
+```
+
+Mỗi bước chỉ hỏi một câu và cập nhật một ô:
+
+```mermaid
+flowchart TD
+    X["Cộng x vào P"] --> Q{"P - goal ≥ 0?"}
+    Q -- "Có" --> ADD["kq += count[P - goal]"] --> SAVE["count[P] += 1"]
+    Q -- "Không" --> SAVE
+    SAVE --> NEXT["Sang phần tử kế"] --> X
+```
+
+Lưu ý thứ tự: **tra trước, ghi sau**, để không ghép một tiền tố với chính nó (sẽ tạo đoạn rỗng).
+
+### Các bước giải
+
+1. Tạo mảng `count` cỡ `n + 2`, đặt `count[0] = 1`.
+2. Duyệt mảng, cộng phần tử vào `P`.
+3. Nếu `P - goal ≥ 0`, cộng `count[P - goal]` vào kết quả.
+4. Tăng `count[P]`.
+5. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt, mỗi bước O(1).
+- **Bộ nhớ:** O(n) cho mảng đếm tiền tố.
+
+### Sau bài này bạn nên biết
+
+- "Đếm đoạn con có tổng bằng K" gần như luôn là **tiền tố + bảng đếm**; nó đúng cả khi có số âm (dùng bảng băm thay mảng).
+- Kỹ thuật "**đúng K = tối đa K trừ tối đa K-1**" biến bài đếm chính xác thành hai bài cửa sổ trượt; rất hữu ích khi các phần tử không âm.
+- Đừng quên tiền tố rỗng `count[0] = 1`, nếu không sẽ bỏ sót các đoạn bắt đầu từ đầu mảng.
+- Với `goal = 0`, đáp án có thể tới khoảng n²/2; ở giới hạn đề bài vẫn vừa kiểu 32 bit, nhưng hãy luôn ước lượng trước.
+
+### Bài nâng cao gợi ý
+
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): cùng ý tưởng nhưng có số âm, bắt buộc dùng bảng băm.
+- [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/): đổi số lẻ thành 1, số chẵn thành 0 là ra đúng bài này.
+- [992. Subarrays with K Different Integers](#p0992): dùng mẹo "tối đa K trừ tối đa K-1" với cửa sổ trượt.
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): biến 0 thành -1 rồi tìm tiền tố trùng nhau.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p0978"></a>978. Longest Turbulent Subarray
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-turbulent-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/0978-longest-turbulent-subarray/)
+
+### Bài toán hỏi gì
+
+Một mảng con gọi là "nhấp nhô" khi quan hệ giữa hai phần tử kề nhau đổi chiều liên tục: lớn hơn, nhỏ hơn, lớn hơn, ... (hoặc bắt đầu bằng nhỏ hơn), và không có hai phần tử kề nhau bằng nhau. Tìm độ dài mảng con nhấp nhô dài nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi mảng con và kiểm tra: O(n³), hoặc O(n²) nếu mở rộng dần từ mỗi điểm đầu.
+- **Câu hỏi đúng:** một mảng con nhấp nhô **kết thúc tại `i`** cần biết gì từ quá khứ? Chỉ cần biết bước cuối của nó là **đi lên** hay **đi xuống**, vì bước tiếp theo phải ngược chiều.
+- Từ đó có quy hoạch động hai trạng thái tại mỗi `i`:
+  - `up`: độ dài lớn nhất của mảng con nhấp nhô kết thúc tại `i` với bước cuối đi lên;
+  - `down`: tương tự với bước cuối đi xuống.
+- Chuyển trạng thái chỉ phụ thuộc vào `i - 1`, nên hai biến là đủ, không cần mảng.
+- Một cách nhìn khác là **cửa sổ trượt**: mở rộng khi luật còn đúng, reset điểm đầu khi gặp hai bước cùng chiều hoặc hai số bằng nhau. Hai cách cho cùng kết quả; quy hoạch động hai trạng thái gọn và ít điều kiện biên hơn.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động "kết thúc tại `i`" như trong bài mảng con có tổng lớn nhất ([53. Maximum Subarray](10-quy-hoach-dong.md#p0053)).
+- Quy hoạch động nhiều trạng thái (như [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152) giữ cả max và min).
+
+### Ý tưởng và sơ đồ
+
+Ba trường hợp chuyển trạng thái khi so sánh `arr[i]` với `arr[i-1]`:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Xet
+    Xet: So sánh arr[i] với arr[i-1]
+    Xet --> Len: lớn hơn
+    Xet --> Xuong: nhỏ hơn
+    Xet --> Bang: bằng nhau
+    Len: up = down cũ + 1, down = 1
+    Xuong: down = up cũ + 1, up = 1
+    Bang: up = 1, down = 1
+```
+
+Bước đi lên chỉ nối được vào mảng con có bước cuối đi xuống, nên `up` mới lấy từ `down` cũ, và ngược lại. Ví dụ `[9, 4, 2, 10, 7, 8, 8, 1, 9]`:
+
+```mermaid
+flowchart LR
+    A["9<br/>up 1, down 1"] --> B["4 ↓<br/>up 1, down 2"]
+    B --> C["2 ↓<br/>up 1, down 2"]
+    C --> D["10 ↑<br/>up 3, down 1"]
+    D --> E["7 ↓<br/>up 1, down 4"]
+    E --> F["8 ↑<br/>up 5, down 1"]
+    F --> G["8 =<br/>up 1, down 1"]
+    G --> H["1 ↓<br/>up 1, down 2"]
+    H --> I["9 ↑<br/>up 3, down 1"]
+```
+
+Giá trị lớn nhất xuất hiện là 5, ứng với đoạn `[4, 2, 10, 7, 8]`.
+
+### Các bước giải
+
+1. Đặt `up = down = best = 1` (một phần tử đơn lẻ luôn nhấp nhô).
+2. Với `i` từ 1: nếu đi lên thì `up = down + 1, down = 1`; nếu đi xuống thì `down = up + 1, up = 1`; nếu bằng thì cả hai về 1. Nhớ dùng giá trị **cũ** ở vế phải.
+3. Cập nhật `best = max(best, up, down)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài "mảng con dài nhất thỏa luật cục bộ", hãy hỏi: *trạng thái tối thiểu tại `i` để quyết định bước tiếp theo là gì?*
+- Cập nhật hai trạng thái đồng thời: dùng gán song song (Python) hoặc thứ tự gán cẩn thận để không đọc nhầm giá trị mới.
+- Hai phần tử bằng nhau phá vỡ cả hai trạng thái, đừng quên trường hợp này.
+
+### Bài nâng cao gợi ý
+
+- [376. Wiggle Subsequence](11-tham-lam.md#p0376): cùng luật lên–xuống nhưng cho **dãy con** (được bỏ phần tử), vẫn dùng hai trạng thái up/down.
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): quy hoạch động "kết thúc tại `i`" kinh điển.
+- [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): giữ hai trạng thái song song (lớn nhất và nhỏ nhất) tại mỗi vị trí.
+
+### Bài liên quan (cùng tag)
+
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Dynamic Programming, Sliding Window)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Dynamic Programming, Sliding Window)
+- [718. Maximum Length of Repeated Subarray](#p0718) (Array, Dynamic Programming, Sliding Window)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0992"></a>992. Subarrays with K Different Integers
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sliding Window, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/subarrays-with-k-different-integers/) · [Lời giải 4 ngôn ngữ](../../hard/0992-subarrays-with-k-different-integers/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con liên tiếp có **đúng** `k` giá trị phân biệt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi mảng con, đếm giá trị phân biệt bằng tập hợp: O(n²) cặp đầu cuối, quá chậm với n tới 2·10^4.
+- **Cửa sổ trượt thì sao?** Với "nhiều nhất k" giá trị phân biệt, cửa sổ trượt rất đẹp: cố định đầu phải `right`, mọi đầu trái từ `left` nhỏ nhất hợp lệ tới `right` đều hợp lệ, và `left` chỉ đi tới. Nhưng với "**đúng** k", các đầu trái hợp lệ là một đoạn có **cả hai biên** di chuyển, một con trỏ `left` không mô tả được.
+- **Câu hỏi mở khóa:** "đúng k" có thể viết qua "nhiều nhất k" được không? Có:
+
+  `đúng(k) = nhiềuNhất(k) − nhiềuNhất(k − 1)`
+
+  vì mảng con có đúng k giá trị phân biệt là những mảng có ≤ k nhưng không có ≤ k − 1.
+- Vậy chỉ cần viết một hàm cửa sổ trượt đơn điệu và gọi hai lần. Đây là một mẹo cực kỳ hay dùng: **chuyển "đúng bằng" thành hiệu của hai "không vượt quá"**.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với bảng đếm tần suất ([3. Longest Substring Without Repeating Characters](#p0003)).
+- Đếm số mảng con kết thúc tại mỗi vị trí: thêm `right - left + 1`.
+- Nguyên lý trừ trong tổ hợp.
+
+### Ý tưởng và sơ đồ
+
+Hàm `nhiềuNhất(k)`: mở rộng sang phải, co bên trái khi vượt quá k giá trị phân biệt.
+
+```mermaid
+flowchart TD
+    R["Thêm nums[right] vào bảng đếm"] --> Q{"Số giá trị phân biệt > k?"}
+    Q -- "Có" --> L["Bỏ nums[left], left++<br/>(xóa khóa khi đếm về 0)"] --> Q
+    Q -- "Không" --> A["total += right - left + 1"]
+    A --> N["right++"] --> R
+```
+
+Ví dụ `nums = [1, 2, 1, 2, 3]`, `k = 2`:
+
+```mermaid
+flowchart LR
+    A["nhiềuNhất(2) = 12"] --> C["đúng(2) = 12 - 5 = 7"]
+    B["nhiềuNhất(1) = 5<br/>(chỉ 5 mảng con một phần tử)"] --> C
+```
+
+`nhiềuNhất(2)`: tại `right = 0..3` cửa sổ là cả đoạn đầu, cộng 1 + 2 + 3 + 4 = 10; tại `right = 4` (giá trị 3) phải co tới `left = 3`, cộng 2. Tổng 12.
+
+### Các bước giải
+
+1. Viết `atMost(k)`: bảng đếm rỗng, `left = 0`, `total = 0`.
+2. Với mỗi `right`: tăng đếm của `nums[right]`; khi số khóa vượt `k`, giảm đếm của `nums[left]` (xóa khi về 0) và tăng `left`; cộng `right - left + 1` vào `total`.
+3. Trả `atMost(k) - atMost(k - 1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi con trỏ đi tối đa n bước trong mỗi lần gọi.
+- **Bộ nhớ:** O(n) cho bảng đếm (tối đa k + 1 khóa cùng lúc).
+
+### Sau bài này bạn nên biết
+
+- **"Đúng K" = "Nhiều nhất K" − "Nhiều nhất K − 1"**: dùng được cho mọi điều kiện đơn điệu (số phần tử lẻ, tổng nhị phân, số giá trị phân biệt...).
+- Công thức `right - left + 1` đếm mọi mảng con kết thúc tại `right` trong cửa sổ hợp lệ.
+- Nhớ **xóa khóa** khi đếm về 0, nếu không kích thước bảng băm sẽ sai.
+- `atMost(0)` trả 0 một cách tự nhiên, nên k = 1 không cần xử lý riêng.
+
+### Bài nâng cao gợi ý
+
+- [904. Fruit Into Baskets](#p0904): cửa sổ dài nhất có nhiều nhất 2 giá trị phân biệt, nền tảng cho hàm `atMost`.
+- [930. Binary Subarrays With Sum](#p0930): cùng mẹo hiệu của hai "nhiều nhất" cho tổng đúng bằng S.
+- [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/): đếm mảng con có đúng k số lẻ, áp dụng y hệt.
+- [340. Longest Substring with At Most K Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/): cửa sổ "nhiều nhất k" trên chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Hash Table, Sliding Window)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p0995"></a>995. Minimum Number of K Consecutive Bit Flips
+
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Queue, Sliding Window, Prefix Sum, Brute-Force Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/) · [Lời giải 4 ngôn ngữ](../../hard/0995-minimum-number-of-k-consecutive-bit-flips/)
+
+### Bài toán hỏi gì
+
+Một thao tác đảo mọi bit trong một đoạn **đúng** `k` vị trí liên tiếp của mảng nhị phân. Tìm số thao tác ít nhất để mọi bit thành 1, hoặc `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập vị trí bắt đầu, 2^(n−k+1) khả năng. Không khả thi.
+- **Quan sát 1, rút gọn không gian:** các phép đảo **giao hoán** (thứ tự không quan trọng) và đảo cùng một đoạn hai lần thì triệt tiêu. Vậy lời giải chỉ là một **tập** các vị trí bắt đầu, mỗi vị trí dùng 0 hoặc 1 lần.
+- **Quan sát 2, lựa chọn bị ép:** nhìn vị trí trái nhất. Chỉ có đúng một đoạn bắt đầu tại đó có thể chạm tới nó mà không dính các vị trí bên trái hơn. Quét từ trái sang phải: khi tới vị trí `i`, mọi đoạn bắt đầu trước `i` đã được quyết định, chỉ còn đoạn bắt đầu tại `i` thay đổi được bit `i`.
+  - Bit hiện tại là 0: **bắt buộc** đảo đoạn bắt đầu tại `i`.
+  - Bit hiện tại là 1: **bắt buộc không** đảo.
+
+  Mọi lựa chọn đều bị ép, nên lời giải (nếu có) là duy nhất và vì vậy tối thiểu.
+- **Vấn đề tốc độ:** mô phỏng thật mỗi lần đảo tốn O(k), tổng O(n·k). Ta không cần đảo thật: chỉ cần biết **có bao nhiêu phép đảo đang phủ vị trí `i`**. Giá trị thật của bit là bit gốc đảo đi chừng đó lần, tức xét tính chẵn lẻ.
+- Một phép đảo bắt đầu tại `i` hết hiệu lực tại `i + k`: ghi vào **mảng hiệu** `ends[i + k]` và trừ ra khi quét tới đó. Đây là kỹ thuật "cửa sổ trượt các sự kiện đang hoạt động".
+
+### Kiến thức cần có trước
+
+- Tham lam với lập luận "lựa chọn bị ép".
+- Mảng hiệu (difference array) để cộng trên đoạn trong O(1).
+- Tính chẵn lẻ của XOR lặp lại.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [0,0,0,1,0,1,1,0]`, `k = 3`. Cột "đọc được" là bit gốc sau khi đảo `active` lần:
+
+```mermaid
+flowchart LR
+    I0["i=0: gốc 0, active 0<br/>đọc 0 → đảo [0..2]"] --> I1["i=1,2: active 1<br/>đọc 1, 1"]
+    I1 --> I3["i=3: hết hiệu lực, active 0<br/>đọc 1"]
+    I3 --> I4["i=4: đọc 0 → đảo [4..6]"]
+    I4 --> I5["i=5: active 1, đọc 0<br/>→ đảo [5..7], active 2"]
+    I5 --> I6["i=6: active 2, đọc 1<br/>i=7: active 1, đọc 1"]
+    I6 --> R(["3 lần đảo"])
+```
+
+Quyết định tại mỗi vị trí:
+
+```mermaid
+flowchart TD
+    S["Vị trí i"] --> E["active -= ends[i]"]
+    E --> Q{"(nums[i] + active) chẵn?<br/>(bit đang đọc là 0)"}
+    Q -- "Không" --> N["Sang i + 1"]
+    Q -- "Có" --> F{"i + k > n?"}
+    F -- "Có" --> X(["Trả -1: đoạn không vừa"])
+    F -- "Không" --> D["active++<br/>ends[i+k]++<br/>đếm++"] --> N
+```
+
+### Các bước giải
+
+1. `active = 0`, mảng `ends` kích thước `n + 1`, `flips = 0`.
+2. Với `i` từ 0 tới n − 1: `active -= ends[i]`.
+3. Nếu `nums[i] + active` chẵn: nếu `i + k > n` trả `-1`; ngược lại tăng `active`, tăng `ends[i + k]`, tăng `flips`.
+4. Trả `flips`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho `ends` (có thể giảm xuống O(k) bằng hàng đợi vị trí bắt đầu, hoặc O(1) nếu được đánh dấu trên mảng đầu vào).
+
+### Sau bài này bạn nên biết
+
+- Với các thao tác **giao hoán và tự triệt tiêu**, lời giải là một tập con; hãy tìm thứ tự xét khiến mỗi lựa chọn bị ép.
+- **Đếm số thao tác đang phủ** thay vì áp dụng thật: biến O(n·k) thành O(n).
+- Mảng hiệu ghi "điểm hết hiệu lực" là mẫu chung cho mọi bài cập nhật đoạn có độ dài cố định.
+- Kiểm tra `i + k > n` đúng lúc: chỉ khi thật sự cần đảo mà đoạn tràn ra ngoài mới là vô nghiệm.
+
+### Bài nâng cao gợi ý
+
+- [3191. Minimum Operations to Make Binary Array Elements Equal to One I](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/): trường hợp k = 3, cùng lập luận tham lam.
+- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): luyện mảng hiệu cho cập nhật đoạn.
+- [1529. Minimum Suffix Flips](https://leetcode.com/problems/minimum-suffix-flips/): đảo cả hậu tố, đếm số lần bit thay đổi, cùng tư duy "trạng thái đang bị đảo".
+
+### Bài liên quan (cùng tag)
+
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Queue, Sliding Window)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Queue, Sliding Window)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Prefix Sum, Sliding Window)

@@ -43,6 +43,8 @@ flowchart TD
 | 395 | [Longest Substring with At Least K Repeating Characters](#p0395) | Trung bình | Divide and conquer on letters that occur fewer than k times |
 | 451 | [Sort Characters By Frequency](#p0451) | Trung bình | Counting and bucket sort by frequency |
 | 493 | [Reverse Pairs](#p0493) | Khó | Merge sort counting across halves |
+| 912 | [Sort an Array](#p0912) | Trung bình | Merge sort with a reusable buffer |
+| 973 | [K Closest Points to Origin](#p0973) | Trung bình | Quickselect on squared distance |
 
 ---
 
@@ -119,16 +121,16 @@ flowchart TD
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220): dùng xô có độ rộng bằng ngưỡng giá trị để kiểm tra hai số gần nhau trong O(n).
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): một bài O(n) khác dựa vào việc đáp án nằm trong một khoảng giá trị giới hạn.
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): nguyên lý chuồng bồ câu áp dụng cùng binary search hoặc phát hiện chu trình.
-- [912. Sort an Array](https://leetcode.com/problems/sort-an-array/): luyện cài đặt các thuật toán sắp xếp, kể cả counting sort và radix sort.
+- [912. Sort an Array](#p0912): luyện cài đặt các thuật toán sắp xếp, kể cả counting sort và radix sort.
 
 ### Bài liên quan (cùng tag)
 
+- [912. Sort an Array](#p0912) (Array, Bucket Sort, Radix Sort, Sorting)
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Bucket Sort, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Bucket Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 
 ---
 
@@ -201,18 +203,18 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): đếm tần suất rồi chọn `k` phần tử lớn nhất, bằng heap, quickselect hoặc bucket.
-- [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): quickselect theo khoảng cách, trả về cả `k` phần tử chứ không chỉ một.
+- [973. K Closest Points to Origin](#p0973): quickselect theo khoảng cách, trả về cả `k` phần tử chứ không chỉ một.
 - [703. Kth Largest Element in a Stream](15-thiet-ke-cau-truc-du-lieu.md#p0703): dữ liệu đến dần, min-heap kích thước `k` là lựa chọn tự nhiên.
 - [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): giữ trung vị động bằng hai heap.
 
 ### Bài liên quan (cùng tag)
 
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
+- [912. Sort an Array](#p0912) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
-- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
-- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -463,10 +465,10 @@ flowchart TD
 
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Quickselect, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Quickselect, Sorting)
+- [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Quickselect, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Sorting)
-- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
 
 ---
 
@@ -623,7 +625,7 @@ flowchart LR
 
 - [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424): cửa sổ trượt với điều kiện dựa trên tần suất chữ cái nhiều nhất.
 - [76. Minimum Window Substring](03-cua-so-truot.md#p0076): cửa sổ trượt với ràng buộc tần suất, mẫu chuẩn cần thuộc.
-- [992. Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/): kỹ thuật cố định số phần tử khác nhau, nâng cấp của ý tưởng "cố định thêm một tham số".
+- [992. Subarrays with K Different Integers](03-cua-so-truot.md#p0992): kỹ thuật cố định số phần tử khác nhau, nâng cấp của ý tưởng "cố định thêm một tham số".
 
 ### Bài liên quan (cùng tag)
 
@@ -801,3 +803,181 @@ flowchart LR
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p0912"></a>912. Sort an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Sorting, Heap (Priority Queue), Merge Sort, Bucket Sort, Radix Sort, Counting Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0912-sort-an-array/)
+
+### Bài toán hỏi gì
+
+Sắp xếp một mảng số nguyên theo thứ tự tăng dần **mà không dùng hàm sắp xếp có sẵn**, với thời gian O(n log n) và tốn ít bộ nhớ phụ nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sắp xếp nổi bọt, chèn, chọn đều O(n²). Với `n = 5·10^4` là hơn 10^9 phép, quá chậm.
+- **Chọn thuật toán O(n log n) nào?**
+  - **Quicksort** nhanh trên thực tế nhưng trường hợp xấu là O(n²): mảng đã sắp xếp với chốt ở đầu, hoặc mảng nhiều phần tử bằng nhau. Bộ test của bài này cố ý có những mảng như vậy, nên quicksort "ngây thơ" thường bị quá thời gian.
+  - **Heapsort** đảm bảo O(n log n) và O(1) bộ nhớ phụ, nhưng khó viết hơn và không ổn định.
+  - **Merge sort** đảm bảo O(n log n) trên **mọi** đầu vào, ổn định, và dễ viết đúng. Đây là lựa chọn của lời giải.
+- **Ý tưởng chia để trị:** mảng một phần tử đã được sắp xếp. Chia mảng làm đôi, sắp xếp từng nửa (đệ quy), rồi **trộn** hai nửa đã sắp xếp bằng hai con trỏ: mỗi bước lấy phần tử nhỏ hơn ở đầu hai nửa.
+- **Tối ưu bộ nhớ:** cấp phát **một** mảng đệm duy nhất từ đầu và dùng lại ở mọi lần trộn, thay vì tạo mảng mới ở mỗi tầng đệ quy.
+
+### Kiến thức cần có trước
+
+- Đệ quy và tư duy chia để trị.
+- Trộn hai mảng đã sắp xếp bằng hai con trỏ ([88. Merge Sorted Array](02-hai-con-tro.md#p0088)).
+- Định lý thợ (master theorem) cho `T(n) = 2T(n/2) + O(n)`.
+
+### Ý tưởng và sơ đồ
+
+Cây chia để trị với `[5, 2, 3, 1]`:
+
+```mermaid
+flowchart TD
+    A["[5, 2, 3, 1]"] --> B["[5, 2]"]
+    A --> C["[3, 1]"]
+    B --> B1["[5]"]
+    B --> B2["[2]"]
+    C --> C1["[3]"]
+    C --> C2["[1]"]
+    B1 --> M1["trộn: [2, 5]"]
+    B2 --> M1
+    C1 --> M2["trộn: [1, 3]"]
+    C2 --> M2
+    M1 --> M3(["trộn: [1, 2, 3, 5]"])
+    M2 --> M3
+```
+
+Một lần trộn `[2, 5]` với `[1, 3]` bằng hai con trỏ:
+
+```mermaid
+flowchart LR
+    S["i → 2, j → 1"] -- "1 nhỏ hơn: lấy 1" --> T1["i → 2, j → 3"]
+    T1 -- "2 nhỏ hơn: lấy 2" --> T2["i → 5, j → 3"]
+    T2 -- "3 nhỏ hơn: lấy 3" --> T3["i → 5, j hết"]
+    T3 -- "chép phần còn lại" --> R(["[1, 2, 3, 5]"])
+```
+
+### Các bước giải
+
+1. Chép đầu vào vào `a`, cấp phát mảng đệm `buf` cùng độ dài.
+2. `sort(lo, hi)` sắp xếp đoạn `[lo, hi)`: nếu đoạn có tối đa một phần tử thì dừng.
+3. Đệ quy `sort(lo, mid)` và `sort(mid, hi)`.
+4. Trộn hai nửa vào `buf[lo..hi)` bằng hai con trỏ (khi bằng nhau lấy bên trái để giữ ổn định), rồi chép ngược lại vào `a`.
+5. Trả về `a`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): có log n tầng, mỗi tầng trộn tổng cộng O(n).
+- **Bộ nhớ:** O(n) cho mảng đệm, cộng O(log n) cho ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Biết rõ ưu nhược của các thuật toán sắp xếp: trường hợp xấu, tính ổn định, bộ nhớ phụ. Phỏng vấn thường hỏi đúng những điều này.
+- Quicksort cần **chốt ngẫu nhiên** và **phân hoạch ba ngả** để an toàn với mảng đã sắp xếp và nhiều giá trị trùng.
+- Trộn với `≤` (lấy bên trái khi bằng) giữ merge sort **ổn định**.
+- Với miền giá trị nhỏ (ở đây `[−5·10^4, 5·10^4]`), **sắp xếp đếm (counting sort)** cho O(n + miền giá trị), cũng là một lời giải hợp lệ.
+- Thủ tục trộn còn dùng để đếm cặp nghịch thế và nhiều bài khác.
+
+### Bài nâng cao gợi ý
+
+- [148. Sort List](06-danh-sach-lien-ket.md#p0148): merge sort trên danh sách liên kết, O(1) bộ nhớ phụ khi làm từ dưới lên.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm trong lúc trộn của merge sort.
+- [493. Reverse Pairs](#p0493): thêm một lượt đếm hai con trỏ trước mỗi lần trộn.
+- [215. Kth Largest Element in an Array](#p0215): quickselect, phân hoạch của quicksort nhưng chỉ đi một nhánh.
+
+### Bài liên quan (cùng tag)
+
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [164. Maximum Gap](#p0164) (Array, Bucket Sort, Radix Sort, Sorting)
+- [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Bucket Sort, Heap (Priority Queue), Sorting)
+- [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p0973"></a>973. K Closest Points to Origin
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Divide and Conquer, Geometry, Sorting, Heap (Priority Queue), Quickselect, K-D Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/k-closest-points-to-origin/) · [Lời giải 4 ngôn ngữ](../../medium/0973-k-closest-points-to-origin/)
+
+### Bài toán hỏi gì
+
+Cho danh sách các điểm trên mặt phẳng và số `k`, trả về `k` điểm gần gốc tọa độ `(0, 0)` nhất theo khoảng cách Euclid. Thứ tự trong kết quả không quan trọng, và đề đảm bảo tập `k` điểm đó là duy nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tính khoảng cách mọi điểm, sắp xếp, lấy `k` điểm đầu. Mất O(n log n), đúng và đủ nhanh, nhưng làm thừa việc: ta **không cần thứ tự** giữa `k` điểm, cũng không cần thứ tự của `n - k` điểm còn lại.
+- **Bỏ căn bậc hai:** so sánh `√(x² + y²)` cũng như so sánh `x² + y²`, vì căn là hàm đồng biến. Dùng bình phương khoảng cách là số nguyên, không lo sai số.
+- **Câu hỏi đúng:** "tập `k` phần tử nhỏ nhất" là bài toán **chọn (selection)**, không phải bài toán sắp xếp. Có hai công cụ quen thuộc:
+  - **Heap tối đa kích thước `k`:** duyệt từng điểm, đẩy vào heap, khi heap quá `k` thì bỏ điểm xa nhất. O(n log k).
+  - **Quickselect:** giống quicksort nhưng sau mỗi lần phân hoạch chỉ đi tiếp **một phía**, phía chứa vị trí `k - 1`. Trung bình O(n).
+- Ta chọn quickselect: sau khi xong, `k` ô đầu của mảng chính là đáp án. Chọn pivot **ngẫu nhiên** để tránh trường hợp xấu O(n²) với dữ liệu đã sắp sẵn.
+
+### Kiến thức cần có trước
+
+- Phân hoạch kiểu Lomuto trong quicksort.
+- Ý tưởng "chỉ đệ quy một nhánh" của quickselect.
+- Heap (hàng đợi ưu tiên) nếu muốn làm theo cách thứ hai.
+
+### Ý tưởng và sơ đồ
+
+Một lần phân hoạch trên đoạn `[lo, hi]`: đưa pivot ngẫu nhiên về cuối, dồn mọi điểm có khoảng cách **nhỏ hơn** pivot lên đầu, rồi đặt pivot ngay sau chúng tại vị trí `store`. Lúc đó pivot đứng đúng **thứ hạng cuối cùng** của nó.
+
+```mermaid
+flowchart TD
+    P["Phân hoạch đoạn [lo, hi]<br/>pivot về vị trí store"] --> Q{"So sánh store với k - 1"}
+    Q -- "store = k - 1" --> D(["Xong: k ô đầu là đáp án"])
+    Q -- "store < k - 1" --> R["lo = store + 1<br/>(thiếu điểm, tìm bên phải)"]
+    Q -- "store > k - 1" --> L["hi = store - 1<br/>(thừa điểm, thu hẹp bên trái)"]
+    R --> P
+    L --> P
+```
+
+Ví dụ `[[3,3], [5,-1], [-2,4]]`, `k = 2`; bình phương khoảng cách lần lượt `18, 26, 20`. Giả sử pivot là `[-2,4]` (20):
+
+```mermaid
+flowchart LR
+    A["d = 18, 26, 20<br/>pivot = 20"] --> B["18 < 20: dồn lên đầu<br/>26 ≥ 20: để yên"]
+    B --> C["đặt pivot tại store = 1<br/>[3,3], [-2,4], [5,-1]"]
+    C --> E(["store = k - 1 = 1<br/>trả [[3,3], [-2,4]]"])
+```
+
+### Các bước giải
+
+1. Sao chép mảng điểm (không làm xáo trộn dữ liệu của người gọi).
+2. Đặt `lo = 0`, `hi = n - 1`. Khi `lo < hi`:
+   - đổi một phần tử ngẫu nhiên về `hi`, lấy bình phương khoảng cách của nó làm pivot;
+   - dồn các điểm gần hơn pivot lên đầu đoạn, đặt pivot tại `store`;
+   - nếu `store = k - 1` thì dừng; nếu nhỏ hơn thì xét `[store + 1, hi]`, ngược lại xét `[lo, store - 1]`.
+3. Trả về `k` điểm đầu.
+
+### Độ phức tạp
+
+- **Thời gian:** trung bình O(n), vì mỗi vòng chỉ xử lý một phần đoạn và đoạn co lại theo cấp số nhân; xấu nhất O(n²) nhưng gần như không xảy ra nhờ pivot ngẫu nhiên.
+- **Bộ nhớ:** O(n) cho bản sao (O(1) nếu được phép sửa mảng đầu vào).
+
+### Sau bài này bạn nên biết
+
+- Khi đề hỏi "k phần tử lớn/nhỏ nhất, thứ tự tùy ý", hãy nghĩ tới **quickselect** hoặc **heap kích thước k** trước khi sắp xếp cả mảng.
+- So sánh khoảng cách thì **bỏ căn bậc hai**. Trong C#, tính bình phương bằng `long` cho an toàn khi tọa độ lớn.
+- Quickselect cần pivot ngẫu nhiên; chọn cố định phần tử cuối dễ rơi vào O(n²).
+- Heap kích thước `k` hợp với **dữ liệu dạng luồng** (điểm đến dần), còn quickselect cần cả mảng trong bộ nhớ.
+
+### Bài nâng cao gợi ý
+
+- [215. Kth Largest Element in an Array](#p0215): bài gốc của quickselect, tìm đúng một phần tử theo thứ hạng.
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): chọn k phần tử theo tần suất, dùng heap hoặc bucket sort.
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658): k phần tử gần một giá trị trong mảng đã sắp xếp, giải bằng tìm kiếm nhị phân trên cửa sổ.
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692): như 347 nhưng phải xử lý thứ tự khi bằng tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
+- [912. Sort an Array](#p0912) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Math, Sorting)

@@ -68,6 +68,10 @@ flowchart TD
 | 698 | [Partition to K Equal Sum Subsets](#p0698) | Trung bình | Bitmask DP filling buckets one at a time |
 | 756 | [Pyramid Transition Matrix](#p0756) | Trung bình | DFS building each row from allowed blocks, memoizing failed rows |
 | 784 | [Letter Case Permutation](#p0784) | Trung bình | Iterative expansion of prefixes |
+| 949 | [Largest Time for Given Digits](#p0949) | Trung bình | Enumerate all digit permutations |
+| 967 | [Numbers With Same Consecutive Differences](#p0967) | Trung bình | BFS that appends one digit per level |
+| 980 | [Unique Paths III](#p0980) | Khó | Backtracking DFS counting the cells still to visit |
+| 996 | [Number of Squareful Arrays](#p0996) | Khó | Backtracking over distinct permutations with square-sum pruning |
 
 ---
 
@@ -233,7 +237,7 @@ flowchart LR
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): tìm đoạn ngoặc cân bằng dài nhất, cùng phép đếm mở/đóng nhưng giải bằng ngăn xếp hoặc DP.
 - [301. Remove Invalid Parentheses](#p0301): quay lui/BFS để xóa ít ký tự nhất cho chuỗi hợp lệ, cần cắt tỉa cẩn thận hơn nhiều.
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096): cũng ra số Catalan, nhìn từ góc độ quy hoạch động.
-- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): dùng đúng hai bộ đếm của bài này để đo chuỗi "thiếu" bao nhiêu ngoặc.
+- [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921): dùng đúng hai bộ đếm của bài này để đo chuỗi "thiếu" bao nhiêu ngoặc.
 
 ### Bài liên quan (cùng tag)
 
@@ -325,7 +329,7 @@ So với điền theo thứ tự đọc, MRV làm cây tìm kiếm hẹp lại �
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): bản chỉ kiểm tra tính hợp lệ, nền cho bài này.
 - [52. N-Queens II](#p0052): cùng kỹ thuật bitmask + quay lui trên bàn cờ.
 - [51. N-Queens](#p0051): quay lui thỏa mãn ràng buộc có thứ tự hàng cố định, để so sánh với cách chọn ô động.
-- [980. Unique Paths III](https://leetcode.com/problems/unique-paths-iii/): quay lui trên lưới với điều kiện phủ mọi ô, luyện thêm cắt tỉa.
+- [980. Unique Paths III](#p0980): quay lui trên lưới với điều kiện phủ mọi ô, luyện thêm cắt tỉa.
 
 ### Bài liên quan (cùng tag)
 
@@ -1105,7 +1109,7 @@ flowchart TD
 
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212): tìm nhiều từ cùng lúc, kết hợp quay lui trên lưới với cây tiền tố (Trie).
 - [1219. Path with Maximum Gold](https://leetcode.com/problems/path-with-maximum-gold/): quay lui trên lưới, tìm đường có tổng lớn nhất thay vì khớp từ.
-- [980. Unique Paths III](https://leetcode.com/problems/unique-paths-iii/): đếm đường đi qua mọi ô trống đúng một lần, cùng kỹ thuật đánh dấu–khôi phục.
+- [980. Unique Paths III](#p0980): đếm đường đi qua mọi ô trống đúng một lần, cùng kỹ thuật đánh dấu–khôi phục.
 
 ### Bài liên quan (cùng tag)
 
@@ -1639,7 +1643,7 @@ Với ví dụ trên, ta phải bỏ đúng một trong ba dấu `)` ở vị tr
 
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): tìm đoạn ngoặc hợp lệ dài nhất, cùng ý tưởng đếm `balance` theo hai chiều.
 - [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): chỉ cần **một** chuỗi hợp lệ, giải tham lam bằng ngăn xếp trong O(n).
-- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): chính bước 1 của bài này, đếm số ngoặc thiếu.
+- [921. Minimum Add to Make Parentheses Valid](07-ngan-xep.md#p0921): chính bước 1 của bài này, đếm số ngoặc thiếu.
 - [22. Generate Parentheses](#p0022): sinh mọi chuỗi ngoặc hợp lệ, luyện quay lui với cùng điều kiện cắt nhánh.
 
 ### Bài liên quan (cùng tag)
@@ -1742,8 +1746,8 @@ Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lư�
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
-- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -1821,11 +1825,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Hash Table)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Hash Table)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking, Hash Table)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Hash Table)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
 
 ---
 
@@ -1911,8 +1915,8 @@ flowchart LR
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
-- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -1996,8 +2000,8 @@ flowchart TD
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Memoization)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming, Memoization)
-- [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming, Memoization)
 
 ---
 
@@ -2171,3 +2175,333 @@ flowchart LR
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, String)
 - [78. Subsets](#p0078) (Backtracking, Bit Manipulation)
+
+---
+
+## <a id="p0949"></a>949. Largest Time for Given Digits
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Backtracking, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-time-for-given-digits/) · [Lời giải 4 ngôn ngữ](../../medium/0949-largest-time-for-given-digits/)
+
+### Bài toán hỏi gì
+
+Cho bốn chữ số. Sắp chúng (mỗi chữ số dùng đúng một lần) thành thời điểm hợp lệ muộn nhất theo định dạng 24 giờ `HH:MM`. Nếu không có cách nào hợp lệ thì trả về chuỗi rỗng.
+
+### Cách nghĩ
+
+- **Cám dỗ tham lam:** chọn chữ số lớn nhất có thể cho vị trí đầu của giờ, rồi lớn nhất cho vị trí thứ hai, cứ thế. Cách này sai: với `[2, 0, 6, 6]`, chọn `2` rồi `0` cho giờ thì phút còn lại là `66`, không hợp lệ; trong khi `06:26` là đáp án đúng. Một lựa chọn tốt ở đầu có thể làm hỏng phần sau.
+- **Quan sát quyết định:** chỉ có 4! = 24 cách sắp xếp. Với không gian nhỏ như vậy, **liệt kê hết** vừa đơn giản vừa chắc chắn đúng, không cần chứng minh gì thêm.
+- **So sánh cho gọn:** quy mỗi thời điểm về số phút kể từ 00:00 (`giờ × 60 + phút`). "Muộn nhất" trở thành "số lớn nhất", tránh phải so sánh chuỗi.
+- Mẹo chọn chỉ số thứ tư: bốn chỉ số `0 + 1 + 2 + 3 = 6`, nên chỉ số còn lại là `6 - i - j - k`.
+
+### Kiến thức cần có trước
+
+- Sinh hoán vị ([46. Permutations](#p0046)) hoặc ba vòng lặp lồng với điều kiện khác nhau.
+- Định dạng số có đệm số 0 (`02d`, `padStart`, `D2`).
+- Nhận biết khi nào **vét cạn** là lời giải tốt nhất: không gian tìm kiếm là hằng số.
+
+### Ý tưởng và sơ đồ
+
+Mỗi hoán vị đi qua cùng một bộ lọc:
+
+```mermaid
+flowchart TD
+    P["Hoán vị (a, b, c, d)"] --> H["giờ = 10a + b<br/>phút = 10c + d"]
+    H --> Q{"giờ < 24 và phút < 60?"}
+    Q -- "Không" --> SKIP["Bỏ qua"]
+    Q -- "Có" --> M["best = max(best, giờ × 60 + phút)"]
+```
+
+Ví dụ `[2, 0, 6, 6]` cho thấy vì sao tham lam thất bại:
+
+```mermaid
+flowchart LR
+    G["Tham lam: giờ 20"] --> G2["phút 66: không hợp lệ"]
+    G2 --> X(["Bế tắc"])
+    V["Vét cạn: thử cả 24 cách"] --> V2["loại 20:66, 26:06, 06:62...<br/>chỉ còn 06:26 hợp lệ"]
+    V2 --> OK(["06:26"])
+```
+
+### Các bước giải
+
+1. `best = -1`.
+2. Duyệt mọi bộ chỉ số khác nhau `i, j, k`; chỉ số thứ tư `m = 6 - i - j - k`.
+3. Tính giờ và phút; nếu hợp lệ thì cập nhật `best` bằng số phút.
+4. Nếu `best < 0` trả về `""`, ngược lại định dạng `HH:MM` với đệm số 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), tối đa 64 bộ chỉ số (24 bộ hợp lệ).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trước khi nghĩ thuật toán thông minh, hãy **đếm không gian tìm kiếm**. Nếu nó nhỏ, vét cạn là lời giải đúng và dễ kiểm chứng nhất.
+- Tham lam theo từng chữ số dễ sai khi ràng buộc giữa các phần (giờ và phút) phụ thuộc nhau.
+- Chuẩn hóa đại lượng (thời gian → số phút) giúp so sánh và lấy cực trị đơn giản.
+
+### Bài nâng cao gợi ý
+
+- [46. Permutations](#p0046): sinh mọi hoán vị, nền tảng cho việc liệt kê.
+- [539. Minimum Time Difference](05-toan-va-bit.md#p0539): cũng quy thời gian về phút, rồi sắp xếp để so sánh.
+- [1736. Latest Time by Replacing Hidden Digits](https://leetcode.com/problems/latest-time-by-replacing-hidden-digits/): tìm thời điểm muộn nhất nhưng ở đây tham lam theo vị trí lại đúng; so sánh để hiểu khi nào tham lam an toàn.
+
+### Bài liên quan (cùng tag)
+
+- [79. Word Search](#p0079) (Array, Backtracking, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, String)
+- [816. Ambiguous Coordinates](04-xu-ly-chuoi.md#p0816) (Backtracking, Enumeration, String)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+
+---
+
+## <a id="p0967"></a>967. Numbers With Same Consecutive Differences
+
+**Độ khó:** Trung bình · **Tag:** Backtracking, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/numbers-with-same-consecutive-differences/) · [Lời giải 4 ngôn ngữ](../../medium/0967-numbers-with-same-consecutive-differences/)
+
+### Bài toán hỏi gì
+
+Liệt kê mọi số có đúng `n` chữ số (không có số 0 đứng đầu) mà hai chữ số liền nhau bất kỳ đều chênh lệch nhau đúng `k`. Thứ tự kết quả không quan trọng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi số có `n` chữ số và kiểm tra. Có tới 9·10^(n-1) số, với n = 9 là gần một tỷ, quá chậm.
+- **Câu hỏi then chốt:** một số hợp lệ được quyết định bởi những lựa chọn nào? Chữ số đầu (1 đến 9), rồi mỗi chữ số sau chỉ có **tối đa hai** khả năng: `cuối - k` hoặc `cuối + k`, miễn nằm trong 0..9. Không gian lời giải là một **cây lựa chọn** nhỏ, không phải toàn bộ các số.
+- Vậy hãy **sinh trực tiếp** thay vì lọc: BFS theo độ dài, mỗi tầng nối thêm một chữ số vào mọi số của tầng trước. (Quay lui DFS cũng được, cùng một cây.)
+- **Cạm bẫy:** khi `k = 0`, hai lựa chọn `cuối - k` và `cuối + k` trùng nhau; nếu không xử lý, mỗi số bị sinh hai lần và kết quả có phần tử trùng.
+
+### Kiến thức cần có trước
+
+- Sinh tổ hợp bằng quay lui hoặc BFS ([17. Letter Combinations of a Phone Number](#p0017)).
+- Lấy chữ số cuối bằng `num % 10`, nối chữ số bằng `num * 10 + d`.
+
+### Ý tưởng và sơ đồ
+
+Cây sinh số với `n = 3`, `k = 7` (chỉ vẽ các nhánh sống sót):
+
+```mermaid
+flowchart TD
+    R["Bắt đầu"] --> A1["1"] --> B1["18"] --> C1["181"]
+    R --> A2["2"] --> B2["29"] --> C2["292"]
+    R --> A7["7"] --> B7["70"] --> C7["707"]
+    R --> A8["8"] --> B8["81"] --> C8["818"]
+    R --> A9["9"] --> B9["92"] --> C9["929"]
+    R --> A3["3, 4, 5, 6"] --> X["Không có chữ số tiếp theo<br/>(cuối ± 7 ra ngoài 0..9)"]
+```
+
+Quy tắc mở rộng một số:
+
+```mermaid
+flowchart LR
+    N["Số num, chữ số cuối d"] --> Q{"k = 0?"}
+    Q -- "Có" --> O1["Chỉ thử d"]
+    Q -- "Không" --> O2["Thử d - k và d + k"]
+    O1 --> V["Giữ chữ số trong 0..9<br/>thêm num * 10 + chữ số"]
+    O2 --> V
+```
+
+### Các bước giải
+
+1. Tầng đầu: `[1, 2, ..., 9]`.
+2. Lặp `n - 1` lần: với mỗi số, lấy chữ số cuối `d`, với mỗi chữ số khác nhau `e` trong `{d - k, d + k}` thuộc 0..9, thêm `num * 10 + e` vào tầng mới.
+3. Trả về tầng cuối cùng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(9 · 2^(n-1)) trong trường hợp xấu nhất, bằng kích thước đầu ra; mỗi số sinh ra trong O(1).
+- **Bộ nhớ:** O(9 · 2^(n-1)) cho các tầng.
+
+### Sau bài này bạn nên biết
+
+- **Sinh thay vì lọc**: khi ràng buộc chỉ phụ thuộc vào phần tử trước, hãy dựng lời giải từng bước để chỉ đi qua các ứng viên hợp lệ.
+- BFS theo tầng hợp với bài "mọi đối tượng có đúng độ dài n": tầng thứ n chính là đáp án.
+- Luôn kiểm tra trường hợp hai lựa chọn trùng nhau (`k = 0`) để tránh trùng lặp.
+- Không có số 0 đứng đầu: chỉ cần bắt đầu tầng đầu từ 1.
+
+### Bài nâng cao gợi ý
+
+- [17. Letter Combinations of a Phone Number](#p0017): sinh tổ hợp theo từng vị trí, khung quay lui cơ bản.
+- [22. Generate Parentheses](#p0022): sinh chuỗi với ràng buộc phụ thuộc vào trạng thái hiện tại.
+- [1291. Sequential Digits](https://leetcode.com/problems/sequential-digits/): sinh trực tiếp các số có chữ số tăng liên tiếp thay vì duyệt cả khoảng.
+
+### Bài liên quan (cùng tag)
+
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Breadth-First Search)
+- [301. Remove Invalid Parentheses](#p0301) (Backtracking, Breadth-First Search)
+- [773. Sliding Puzzle](14-do-thi-bfs-dfs.md#p0773) (Backtracking, Breadth-First Search)
+- [797. All Paths From Source to Target](14-do-thi-bfs-dfs.md#p0797) (Backtracking, Breadth-First Search)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking)
+- [22. Generate Parentheses](#p0022) (Backtracking)
+
+---
+
+## <a id="p0980"></a>980. Unique Paths III
+
+**Độ khó:** Khó · **Tag:** Array, Backtracking, Bit Manipulation, Matrix, Hamiltonian Path · [Đề bài trên LeetCode](https://leetcode.com/problems/unique-paths-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0980-unique-paths-iii/)
+
+### Bài toán hỏi gì
+
+Trên một lưới nhỏ có một ô xuất phát, một ô đích, các ô trống và các ô tường. Đếm số đường đi theo bốn hướng từ ô xuất phát tới ô đích, **đi qua mọi ô không phải tường đúng một lần**.
+
+### Cách nghĩ
+
+- **Bản chất:** đây là đếm **đường đi Hamilton** trên đồ thị lưới, một bài toán không có lời giải đa thức tổng quát. Nhưng lưới có tối đa 20 ô, nên **vét cạn bằng quay lui** là đúng hướng; đừng tốn công tìm công thức.
+- **Ba câu hỏi cần trả lời cho quay lui:**
+  1. *Khi nào một đường đi là hợp lệ?* Khi tới ô đích **và** đã đi hết mọi ô cần đi. Ta đếm trước tổng số ô không phải tường (`todo`, gồm cả ô xuất phát và ô đích) rồi mang theo số ô còn phải đi; tới đích mà số đó bằng 1 (chỉ còn chính ô đích) thì hợp lệ.
+  2. *Làm sao không đi lại ô cũ?* Đánh dấu ô hiện tại thành tường khi đi sâu, **khôi phục** khi quay ra. Đây là mẫu "chọn – khám phá – bỏ chọn".
+  3. *Ô đích có được đi xuyên qua không?* Không: tới đích là dừng, dù hợp lệ hay không.
+- **Cắt tỉa tự nhiên:** đánh dấu ô đã đi bằng giá trị tường khiến điều kiện "không phải tường" vừa chặn biên vừa chặn ô đã thăm. Với lưới nhỏ như vậy không cần cắt tỉa phức tạp hơn. Nếu lưới lớn hơn, ta sẽ nghĩ tới quy hoạch động trên bitmask (trạng thái = ô hiện tại + tập ô đã đi), đúng như nhãn "Bit Manipulation" gợi ý.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking) với đánh dấu và khôi phục, như [79. Word Search](#p0079).
+- Duyệt lưới bốn hướng và kiểm tra biên.
+- Đếm đường đi trên lưới cơ bản: [62. Unique Paths](10-quy-hoach-dong.md#p0062), [63. Unique Paths II](10-quy-hoach-dong.md#p0063).
+
+### Ý tưởng và sơ đồ
+
+Khung của hàm `dfs(r, c, left)`, với `left` là số ô còn phải đi tính cả ô `(r, c)`:
+
+```mermaid
+flowchart TD
+    S["dfs(r, c, left)"] --> Q{"(r, c) là đích?"}
+    Q -- "Có" --> Q2{"left = 1?"}
+    Q2 -- "Có" --> ONE(["trả 1"])
+    Q2 -- "Không" --> ZERO(["trả 0"])
+    Q -- "Không" --> M["Đánh dấu (r, c) là tường"]
+    M --> N["Cộng dfs(ô kề, left - 1)<br/>cho mỗi ô kề hợp lệ"]
+    N --> U["Khôi phục (r, c)"]
+    U --> RET(["trả tổng"])
+```
+
+Ví dụ lưới 2 × 2 `[[1, 0], [0, 2]]` (xuất phát góc trên trái, đích góc dưới phải), `todo = 4`:
+
+```mermaid
+flowchart LR
+    S["(0,0) left 4"] --> A["(0,1) left 3"]
+    S --> B["(1,0) left 3"]
+    A --> A1["(1,1) đích, left 2<br/>còn sót ô: 0"]
+    B --> B1["(1,1) đích, left 2<br/>còn sót ô: 0"]
+```
+
+Cả hai nhánh đều tới đích quá sớm nên đáp án là 0. Ở lưới 3 × 4 của ví dụ đầu, cây tìm kiếm lớn hơn nhiều nhưng logic y hệt.
+
+### Các bước giải
+
+1. Quét lưới: tìm ô xuất phát, đếm `todo` = số ô khác tường.
+2. Gọi `dfs(xuất phát, todo)`.
+3. Trong `dfs`: nếu ở ô đích thì trả 1 khi `left = 1`, ngược lại 0.
+4. Nếu không: đánh dấu ô là tường, cộng kết quả `dfs` của các ô kề nằm trong lưới và không phải tường với `left - 1`, khôi phục ô, trả tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(3^k) trong trường hợp xấu nhất với `k` ô trống (mỗi bước có tối đa 3 hướng mới); `k ≤ 20` nên vẫn nhanh.
+- **Bộ nhớ:** O(k) cho độ sâu đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Nhận ra khi nào bài toán là **NP-khó nhưng kích thước nhỏ**: khi đó quay lui là lời giải đúng, không phải lời giải "lười".
+- Đếm trước số bước cần đi giúp kiểm tra "đã thăm hết chưa" trong O(1) thay vì quét lại lưới.
+- Dùng chính lưới làm tập "đã thăm" và luôn **khôi phục** sau khi quay lui; quên khôi phục là lỗi phổ biến nhất.
+- Lưới lớn hơn thì chuyển sang quy hoạch động bitmask `dp[mask][ô]`.
+
+### Bài nâng cao gợi ý
+
+- [62. Unique Paths](10-quy-hoach-dong.md#p0062): đếm đường đi trên lưới khi chỉ được đi phải/xuống, giải bằng quy hoạch động.
+- [79. Word Search](#p0079): quay lui trên lưới với đánh dấu và khôi phục.
+- [847. Shortest Path Visiting All Nodes](14-do-thi-bfs-dfs.md#p0847): thăm mọi đỉnh của đồ thị, giải bằng BFS trên trạng thái (đỉnh, bitmask).
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking, Matrix)
+- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [79. Word Search](#p0079) (Array, Backtracking, Matrix)
+- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, Matrix)
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
+
+---
+
+## <a id="p0996"></a>996. Number of Squareful Arrays
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-squareful-arrays/) · [Lời giải 4 ngôn ngữ](../../hard/0996-number-of-squareful-arrays/)
+
+### Bài toán hỏi gì
+
+Đếm số cách sắp xếp **khác nhau** của một mảng (tối đa 12 số, có thể trùng) sao cho mọi cặp số đứng cạnh nhau có tổng là số chính phương. Hai cách sắp nhìn giống hệt nhau chỉ tính một lần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi hoán vị (12! ≈ 4,8·10^8), kiểm tra từng cái, rồi bỏ trùng bằng tập hợp. Quá chậm và tốn bộ nhớ.
+- **Quan sát 1, cắt tỉa sớm:** ràng buộc chỉ liên quan tới **hai số kề nhau**. Khi dựng hoán vị từ trái sang phải, ta kiểm tra được ngay cặp mới khi đặt một số. Cặp sai thì cắt bỏ **cả cây con** phía sau. Vì số chính phương thưa, phần lớn nhánh chết rất sớm.
+- **Quan sát 2, chống đếm trùng:** đây là bài "hoán vị có phần tử trùng" ([47. Permutations II](#p0047)) cộng thêm ràng buộc. Mẹo chuẩn: sắp xếp mảng, và với các bản sao bằng nhau, **chỉ cho phép dùng bản sao `i` khi bản sao `i − 1` đã được dùng**. Điều này cố định thứ tự sử dụng các bản sao, nên mỗi hoán vị khác nhau sinh ra đúng một lần.
+- Một góc nhìn khác: dựng đồ thị nối hai chỉ số nếu tổng là chính phương, rồi đếm **đường đi Hamilton** bằng quy hoạch động bitmask O(2^n·n²), cuối cùng chia cho giai thừa số lần lặp của mỗi giá trị. Quay lui có cắt tỉa thì gọn hơn và đủ nhanh với n ≤ 12.
+
+### Kiến thức cần có trước
+
+- Quay lui sinh hoán vị ([46. Permutations](#p0046)) và hoán vị có phần tử trùng ([47. Permutations II](#p0047)).
+- Kiểm tra số chính phương bằng căn bậc hai nguyên.
+- Chú ý tràn số: tổng hai số tới 10^9 vượt `int` 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[1, 17, 8]`: đồ thị "tổng chính phương" (1+8 = 9, 8+17 = 25, 1+17 = 18 không chính phương):
+
+```mermaid
+flowchart LR
+    A["1"] --- B["8"]
+    B --- C["17"]
+```
+
+Chỉ có các đường đi qua đủ 3 đỉnh: `1-8-17` và `17-8-1`, đáp án 2.
+
+Cây quay lui với `[2, 2, 2]` (sau sắp xếp, các bản sao là 2a, 2b, 2c). Quy tắc chống trùng loại mọi nhánh dùng bản sao sau trước bản sao trước:
+
+```mermaid
+flowchart TD
+    R["Chỗ trống đầu tiên"] --> A["2a"]
+    R -. "bỏ: 2a chưa dùng" .-> X1["2b"]
+    R -. "bỏ: 2b chưa dùng" .-> X2["2c"]
+    A --> B["2b (2+2 = 4 ✓)"]
+    A -. "bỏ: 2b chưa dùng" .-> X3["2c"]
+    B --> C["2c (2+2 = 4 ✓)"]
+    C --> D(["1 hoán vị"])
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng, tạo mảng cờ `used`.
+2. Hàm `build(prev, placed)`: nếu `placed == n` trả 1.
+3. Với mỗi chỉ số `i` chưa dùng: bỏ qua nếu `nums[i] == nums[i−1]` và `i − 1` chưa dùng; bỏ qua nếu đã có số trước và `prev + nums[i]` không chính phương.
+4. Đánh dấu, gọi đệ quy, bỏ đánh dấu; cộng dồn kết quả.
+5. Trả `build(0, 0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n!) trong trường hợp xấu nhất về lý thuyết, nhưng cắt tỉa loại gần hết nhánh; với n ≤ 12 chạy rất nhanh.
+- **Bộ nhớ:** O(n) cho đệ quy và cờ.
+
+### Sau bài này bạn nên biết
+
+- **Kiểm tra ràng buộc ngay khi đặt phần tử** thay vì đợi hoán vị hoàn chỉnh.
+- Mẹo "sắp xếp + chỉ dùng bản sao khi bản trước đã dùng" là cách chuẩn để sinh mỗi hoán vị khác nhau một lần.
+- Kiểm tra chính phương: `r = isqrt(x)` rồi so `r*r == x`; với số thực, làm tròn trước khi so để tránh sai số.
+- Dùng `long` trong C# cho tổng hai số lớn.
+- Bài này cũng là ví dụ về đếm đường đi Hamilton; khi n lớn hơn một chút, quy hoạch động bitmask là lựa chọn an toàn hơn.
+
+### Bài nâng cao gợi ý
+
+- [47. Permutations II](#p0047): hoán vị có phần tử trùng, nền tảng của mẹo chống trùng.
+- [980. Unique Paths III](#p0980): đếm đường đi qua mọi ô đúng một lần, quay lui có cắt tỉa.
+- [847. Shortest Path Visiting All Nodes](14-do-thi-bfs-dfs.md#p0847): quy hoạch động / BFS trên trạng thái bitmask.
+- [526. Beautiful Arrangement](#p0526): đếm hoán vị thỏa ràng buộc theo vị trí, quay lui hoặc bitmask DP.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table, Math)
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)

@@ -59,6 +59,7 @@ flowchart TD
 | 855 | [Exam Room](#p0855) | Trung bình | Sorted list of taken seats; scan the gaps and the two ends on each seat |
 | 895 | [Maximum Frequency Stack](#p0895) | Khó | One stack per frequency level plus a count map |
 | 900 | [RLE Iterator](#p0900) | Trung bình | Pointer into the run-length pairs, consuming counts in place |
+| 933 | [Number of Recent Calls](#p0933) | Dễ | Queue as a sliding time window |
 
 ---
 
@@ -231,7 +232,7 @@ flowchart LR
 - [232. Implement Queue using Stacks](#p0232) (Design, Stack)
 - [341. Flatten Nested List Iterator](#p0341) (Design, Stack)
 - [895. Maximum Frequency Stack](#p0895) (Design, Stack)
-- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack)
+- [901. Online Stock Span](07-ngan-xep.md#p0901) (Design, Stack)
 
 ---
 
@@ -1612,7 +1613,7 @@ Nhánh "ít hơn k phần tử" cần thiết vì danh sách ban đầu có th�
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): cùng câu hỏi nhưng trên mảng cố định; có thêm lời giải quickselect O(n) trung bình.
 - [295. Find Median from Data Stream](#p0295): dùng **hai** heap để giữ trung vị của một luồng.
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): heap kích thước k trên tần suất thay vì giá trị.
-- [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): top k theo khoảng cách, cùng mẫu heap giới hạn kích thước.
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973): top k theo khoảng cách, cùng mẫu heap giới hạn kích thước.
 
 ### Bài liên quan (cùng tag)
 
@@ -1771,7 +1772,7 @@ flowchart TD
 - [705. Design HashSet](#p0705): phiên bản chỉ có khóa của cùng cấu trúc.
 - [146. LRU Cache](#p0146): map + danh sách liên kết đôi để biết khóa nào ít dùng gần đây nhất.
 - [380. Insert Delete GetRandom O(1)](#p0380): map từ giá trị sang chỉ số mảng, để xóa và lấy ngẫu nhiên O(1).
-- [981. Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/): mỗi khóa giữ nhiều giá trị theo thời gian, tra cứu bằng tìm kiếm nhị phân.
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981): mỗi khóa giữ nhiều giá trị theo thời gian, tra cứu bằng tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
@@ -2041,3 +2042,78 @@ flowchart TD
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting)
 - [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Design)
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design)
+
+---
+
+## <a id="p0933"></a>933. Number of Recent Calls
+
+**Độ khó:** Dễ · **Tag:** Design, Queue, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-recent-calls/) · [Lời giải 4 ngôn ngữ](../../easy/0933-number-of-recent-calls/)
+
+### Bài toán hỏi gì
+
+Thiết kế một bộ đếm nhận lần lượt các thời điểm yêu cầu (tăng dần, đơn vị mili giây). Sau mỗi yêu cầu mới tại thời điểm `t`, cho biết có bao nhiêu yêu cầu nằm trong khoảng `[t - 3000, t]`, tính cả yêu cầu vừa tới.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu mọi thời điểm, mỗi lần gọi đếm lại từ đầu. Chi phí tăng dần theo số lần gọi, tổng O(q²).
+- **Quan sát then chốt:** thời điểm luôn **tăng**. Một yêu cầu đã rơi ra khỏi cửa sổ (nhỏ hơn `t - 3000`) thì ở mọi lần gọi sau nó càng xa hơn, không bao giờ quay lại.
+- Vậy các yêu cầu cũ chỉ cần bị loại **một lần** và luôn nằm ở **đầu** danh sách, còn yêu cầu mới thêm vào **cuối**. Thêm ở cuối, bỏ ở đầu: đó đúng là **hàng đợi (queue)**.
+- Đây là dạng đơn giản nhất của **cửa sổ trượt theo thời gian**: số phần tử còn trong hàng đợi chính là đáp án.
+
+### Kiến thức cần có trước
+
+- Hàng đợi FIFO: `deque` trong Python, `Queue<T>` trong C#; trong JS/TS có thể dùng mảng kèm chỉ số đầu để tránh `shift()` tốn O(n).
+- Phân tích khấu hao: mỗi phần tử vào một lần, ra một lần.
+
+### Ý tưởng và sơ đồ
+
+Gọi `ping` lần lượt với 1, 100, 3001, 3002:
+
+```mermaid
+flowchart LR
+    A["ping(1)<br/>hàng đợi: 1<br/>trả 1"] --> B["ping(100)<br/>hàng đợi: 1, 100<br/>trả 2"]
+    B --> C["ping(3001)<br/>ngưỡng 1: giữ 1<br/>hàng đợi: 1, 100, 3001<br/>trả 3"]
+    C --> D["ping(3002)<br/>ngưỡng 2: bỏ 1<br/>hàng đợi: 100, 3001, 3002<br/>trả 3"]
+```
+
+Mỗi lần gọi:
+
+```mermaid
+flowchart TD
+    P["ping(t): thêm t vào cuối"] --> Q{"Đầu hàng đợi < t - 3000?"}
+    Q -- "Có" --> POP["Bỏ phần tử đầu"] --> Q
+    Q -- "Không" --> R(["Trả về kích thước hàng đợi"])
+```
+
+### Các bước giải
+
+1. Khởi tạo một hàng đợi rỗng.
+2. `ping(t)`: thêm `t` vào cuối.
+3. Trong khi phần tử đầu nhỏ hơn `t - 3000`, lấy nó ra.
+4. Trả về số phần tử còn lại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) khấu hao mỗi lần gọi, vì mỗi thời điểm vào và ra hàng đợi tối đa một lần.
+- **Bộ nhớ:** O(w), với w là số yêu cầu tối đa trong một cửa sổ (không quá 3001 vì các thời điểm khác nhau).
+
+### Sau bài này bạn nên biết
+
+- Dữ liệu đến **theo thứ tự thời gian** + câu hỏi về "khoảng gần đây" ⇒ nghĩ ngay tới hàng đợi làm cửa sổ trượt.
+- Biên của cửa sổ là **bao gồm hai đầu**: điều kiện loại là `< t - 3000`, không phải `≤`.
+- Trong JavaScript, `Array.prototype.shift()` là O(n); dùng chỉ số đầu hoặc một hàng đợi vòng.
+
+### Bài nâng cao gợi ý
+
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): cửa sổ trượt dùng hàng đợi hai đầu đơn điệu để lấy giá trị lớn nhất.
+- [232. Implement Queue using Stacks](#p0232): tự xây hàng đợi từ hai ngăn xếp, cũng với chi phí khấu hao O(1).
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981): lưu dữ liệu theo thời gian tăng dần và tra cứu bằng tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [225. Implement Stack using Queues](#p0225) (Design, Queue)
+- [232. Implement Queue using Stacks](#p0232) (Design, Queue)
+- [295. Find Median from Data Stream](#p0295) (Data Stream, Design)
+- [341. Flatten Nested List Iterator](#p0341) (Design, Queue)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design)
+- [622. Design Circular Queue](#p0622) (Design, Queue)

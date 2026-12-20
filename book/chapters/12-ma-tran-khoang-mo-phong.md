@@ -72,6 +72,9 @@ flowchart TD
 | 867 | [Transpose Matrix](#p0867) | Dễ | Build the n x m result with result[j][i] = matrix[i][j] |
 | 874 | [Walking Robot Simulation](#p0874) | Trung bình | Direction-vector simulation with a hash set of obstacles |
 | 885 | [Spiral Matrix III](#p0885) | Trung bình | Simulate the spiral with run lengths 1,1,2,2,3,3,... and keep only in-grid cells |
+| 950 | [Reveal Cards In Increasing Order](#p0950) | Trung bình | Queue simulation of positions |
+| 985 | [Sum of Even Numbers After Queries](#p0985) | Trung bình | Maintain the running even sum, adjusting only the changed element |
+| 999 | [Available Captures for Rook](#p0999) | Dễ | Scan the four directions from the rook |
 
 ---
 
@@ -312,16 +315,16 @@ Dùng `max` vì một khoảng có thể nằm **trọn trong** khoảng trướ
 - [57. Insert Interval](#p0057): danh sách đã sắp sẵn, chỉ chèn một khoảng; làm được trong O(n) không cần sắp.
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435): xóa ít khoảng nhất để không còn chồng lấn; tham lam sắp theo điểm cuối.
 - [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452): cùng họ bài khoảng, sắp theo điểm cuối.
-- [986. Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/): giao hai danh sách khoảng đã sắp bằng hai con trỏ.
+- [986. Interval List Intersections](02-hai-con-tro.md#p0986): giao hai danh sách khoảng đã sắp bằng hai con trỏ.
 
 ### Bài liên quan (cùng tag)
 
 - [75. Sort Colors](02-hai-con-tro.md#p0075) (Array, Quicksort, Sorting)
 - [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Quicksort, Sorting)
+- [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Quicksort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
-- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 
 ---
 
@@ -408,7 +411,7 @@ stateDiagram-v2
 - [56. Merge Intervals](#p0056): phiên bản tổng quát, dữ liệu chưa sắp.
 - [352. Data Stream as Disjoint Intervals](#p0352): chèn liên tục nhiều điểm, cần cấu trúc có thứ tự (cây cân bằng) để mỗi lần chèn nhanh.
 - [715. Range Module](#p0715): thêm, xóa, truy vấn khoảng liên tục; mở rộng trực tiếp của ý tưởng ba khối.
-- [986. Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/): quét song song hai danh sách khoảng đã sắp.
+- [986. Interval List Intersections](02-hai-con-tro.md#p0986): quét song song hai danh sách khoảng đã sắp.
 
 ### Bài liên quan (cùng tag)
 
@@ -670,8 +673,8 @@ flowchart LR
 - [731. My Calendar II](#p0731) (Binary Search, Design, Ordered Set)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set)
 - [895. Maximum Frequency Stack](15-thiet-ke-cau-truc-du-lieu.md#p0895) (Design, Hash Table, Ordered Set)
-- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Hash Table, Union-Find)
-- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Design, Hash Table)
+- [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Binary Search, Design, Hash Table)
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981) (Binary Search, Design, Hash Table)
 
 ---
 
@@ -838,11 +841,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Geometry, Hash Table, Math)
+- [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Hash Table, Math)
+- [963. Minimum Area Rectangle II](05-toan-va-bit.md#p0963) (Array, Geometry, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [335. Self Crossing](05-toan-va-bit.md#p0335) (Array, Geometry, Math)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
-- [447. Number of Boomerangs](01-mang-va-bang-bam.md#p0447) (Array, Hash Table, Math)
 
 ---
 
@@ -1454,7 +1457,7 @@ flowchart TD
 
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): phiên bản dãy con, cần DP O(n²) hoặc O(n log n).
 - [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): đếm số dãy con tăng dài nhất.
-- [978. Longest Turbulent Subarray](https://leetcode.com/problems/longest-turbulent-subarray/): đoạn liên tiếp với điều kiện xen kẽ lên xuống, cùng mẫu "đoạn kết thúc tại i".
+- [978. Longest Turbulent Subarray](03-cua-so-truot.md#p0978): đoạn liên tiếp với điều kiện xen kẽ lên xuống, cùng mẫu "đoạn kết thúc tại i".
 - [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): một bài khác dùng mẫu "kết thúc tại i" (thuật toán Kadane).
 
 ### Bài liên quan (cùng tag)
@@ -1945,7 +1948,7 @@ flowchart LR
 - [1275. Find Winner on a Tic Tac Toe Game](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/): cho chuỗi nước đi, xác định người thắng hoặc hòa.
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra tính hợp lệ của bảng Sudoku bằng các ràng buộc hàng, cột, khối.
 - [37. Sudoku Solver](09-quay-lui.md#p0037): từ kiểm tra hợp lệ sang tìm lời giải bằng quay lui.
-- [909. Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/): mô phỏng luật chơi trên bàn cờ, kết hợp BFS.
+- [909. Snakes and Ladders](14-do-thi-bfs-dfs.md#p0909): mô phỏng luật chơi trên bàn cờ, kết hợp BFS.
 
 ### Bài liên quan (cùng tag)
 
@@ -2410,6 +2413,246 @@ Ví dụ lưới `2 × 2`, bắt đầu ở `(1, 1)`: đông 1 bước ra `(1, 2
 - [54. Spiral Matrix](#p0054): xoắn ốc thu vào bên trong ma trận, quản lý bốn biên.
 - [59. Spiral Matrix II](#p0059): sinh ma trận xoắn ốc, cùng kỹ thuật biên.
 - [2326. Spiral Matrix IV](https://leetcode.com/problems/spiral-matrix-iv/): điền danh sách liên kết vào ma trận theo xoắn ốc.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p0950"></a>950. Reveal Cards In Increasing Order
+
+**Độ khó:** Trung bình · **Tag:** Array, Queue, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reveal-cards-in-increasing-order/) · [Lời giải 4 ngôn ngữ](../../medium/0950-reveal-cards-in-increasing-order/)
+
+### Bài toán hỏi gì
+
+Các lá bài được lật theo quy tắc: lật lá trên cùng, rồi chuyển lá trên cùng tiếp theo xuống đáy, lặp lại cho tới hết. Hãy sắp xếp một bộ bài (các giá trị khác nhau) sao cho quy trình này lật ra các lá theo thứ tự tăng dần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị rồi mô phỏng, O(n! · n). Hoặc cố "đi ngược" quy trình một cách mò mẫm.
+- **Quan sát then chốt:** quy trình lật **không hề nhìn vào giá trị** lá bài. Với bộ bài có `n` lá, vị trí nào được lật đầu tiên, thứ hai, ... luôn cố định, chỉ phụ thuộc vào `n`.
+- Vậy hãy mô phỏng quy trình trên **các vị trí** `0..n-1` thay vì trên lá bài. Vị trí thứ `k` bị lật ra phải chứa lá bài nhỏ thứ `k`.
+- Quy trình "lấy ở đầu, chuyển lá kế xuống đáy" chính là thao tác trên **hàng đợi**.
+- (Cách khác: đi ngược từ lá lớn nhất, dùng hàng đợi hai đầu để "tháo" quy trình. Cách mô phỏng vị trí dễ nghĩ và dễ đúng hơn.)
+
+### Kiến thức cần có trước
+
+- Hàng đợi (FIFO); trong JS/TS có thể dùng mảng kèm chỉ số đầu để tránh `shift()` tốn O(n).
+- Sắp xếp.
+- Ý tưởng tách **cấu trúc của quy trình** khỏi **dữ liệu**: mô phỏng trên chỉ số rồi mới đặt dữ liệu vào.
+
+### Ý tưởng và sơ đồ
+
+Với 7 lá, mô phỏng trên hàng đợi vị trí `[0, 1, 2, 3, 4, 5, 6]` cho thứ tự lật vị trí là `0, 2, 4, 6, 3, 1, 5`:
+
+```mermaid
+flowchart LR
+    Q0["[0,1,2,3,4,5,6]<br/>lật 0, 1 xuống đáy"] --> Q1["[2,3,4,5,6,1]<br/>lật 2, 3 xuống đáy"]
+    Q1 --> Q2["[4,5,6,1,3]<br/>lật 4, 5 xuống đáy"]
+    Q2 --> Q3["[6,1,3,5]<br/>lật 6, 1 xuống đáy"]
+    Q3 --> Q4["[3,5,1]<br/>lật 3, 5 xuống đáy"]
+    Q4 --> Q5["[1,5]<br/>lật 1, 5 xuống đáy"]
+    Q5 --> Q6["[5]<br/>lật 5"]
+```
+
+Đặt các lá đã sắp xếp `[2, 3, 5, 7, 11, 13, 17]` vào các vị trí theo thứ tự đó:
+
+```mermaid
+flowchart TD
+    S["Thứ tự lật vị trí: 0, 2, 4, 6, 3, 1, 5"] --> A["vị trí 0 = 2, vị trí 2 = 3<br/>vị trí 4 = 5, vị trí 6 = 7"]
+    A --> B["vị trí 3 = 11, vị trí 1 = 13<br/>vị trí 5 = 17"]
+    B --> R(["Bộ bài: [2, 13, 3, 11, 5, 17, 7]"])
+```
+
+### Các bước giải
+
+1. Sắp xếp các lá tăng dần.
+2. Đưa các vị trí `0..n-1` vào hàng đợi.
+3. Với mỗi lá theo thứ tự tăng: lấy vị trí ở đầu hàng đợi và đặt lá vào đó; nếu hàng đợi còn phần tử, chuyển vị trí ở đầu xuống cuối.
+4. Trả về mảng kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, mô phỏng O(n).
+- **Bộ nhớ:** O(n) cho hàng đợi và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi một quy trình chỉ hoán đổi vị trí mà không so sánh giá trị, hãy **mô phỏng trên chỉ số** để tìm hoán vị, rồi áp dữ liệu vào.
+- Hàng đợi là công cụ tự nhiên cho các trò "đếm vòng tròn", "chuyển xuống cuối".
+- Trong JS/TS, `Array.prototype.shift()` là O(n); dùng chỉ số đầu hoặc deque để giữ O(1).
+
+### Bài nâng cao gợi ý
+
+- [1823. Find the Winner of the Circular Game](https://leetcode.com/problems/find-the-winner-of-the-circular-game/): mô phỏng loại bỏ vòng tròn bằng hàng đợi (bài toán Josephus).
+- [649. Dota2 Senate](11-tham-lam.md#p0649): hàng đợi mô phỏng các lượt luân phiên.
+- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406): dựng lại một thứ tự từ mô tả về vị trí, cần chọn đúng thứ tự xử lý.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+
+---
+
+## <a id="p0985"></a>985. Sum of Even Numbers After Queries
+
+**Độ khó:** Trung bình · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-even-numbers-after-queries/) · [Lời giải 4 ngôn ngữ](../../medium/0985-sum-of-even-numbers-after-queries/)
+
+### Bài toán hỏi gì
+
+Mỗi truy vấn `[val, index]` cộng `val` vào một phần tử của mảng. Sau mỗi truy vấn, cho biết tổng các phần tử **chẵn** của mảng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sau mỗi truy vấn, duyệt lại cả mảng để tính tổng số chẵn: O(n) mỗi truy vấn, tổng O(n · q) = 10⁸ trong trường hợp xấu.
+- **Câu hỏi đúng:** một truy vấn thay đổi **một** phần tử, vậy tổng số chẵn thay đổi thế nào? Chỉ phần đóng góp của phần tử đó thay đổi; mọi phần tử khác giữ nguyên đóng góp.
+- **Cập nhật gia tăng:** giữ biến `even` là tổng hiện tại. Trước khi sửa, nếu giá trị cũ chẵn thì **rút nó ra** khỏi tổng; sau khi sửa, nếu giá trị mới chẵn thì **thêm vào**. Bốn trường hợp (chẵn→chẵn, chẵn→lẻ, lẻ→chẵn, lẻ→lẻ) đều được hai dòng này xử lý, không cần phân nhánh riêng.
+- **Bẫy số âm:** kiểm tra chẵn bằng `x % 2 == 0` là an toàn ở mọi ngôn ngữ. Đừng kiểm tra lẻ bằng `x % 2 == 1`: trong JS/TS/C#, `-3 % 2 = -1`.
+
+### Kiến thức cần có trước
+
+- Tư duy "bất biến được duy trì" (invariant): một biến luôn phản ánh đúng trạng thái sau mỗi thao tác.
+- Phép chia lấy dư với số âm.
+
+### Ý tưởng và sơ đồ
+
+Một truy vấn chỉ chạm vào đóng góp của đúng một phần tử:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn [val, idx]"] --> A{"nums[idx] cũ chẵn?"}
+    A -- "Có" --> A1["even -= nums[idx]"]
+    A -- "Không" --> U
+    A1 --> U["nums[idx] += val"]
+    U --> B{"nums[idx] mới chẵn?"}
+    B -- "Có" --> B1["even += nums[idx]"]
+    B -- "Không" --> R
+    B1 --> R(["Ghi lại even"])
+```
+
+Ví dụ `nums = [1, 2, 3, 4]` (tổng chẵn ban đầu 6), truy vấn `[1,0], [-3,1], [-4,0], [2,3]`:
+
+```mermaid
+flowchart LR
+    S["[1,2,3,4]<br/>even = 6"] --> Q1["+1 vào ô 0: 1→2<br/>lẻ→chẵn, +2<br/>even = 8"]
+    Q1 --> Q2["-3 vào ô 1: 2→-1<br/>chẵn→lẻ, -2<br/>even = 6"]
+    Q2 --> Q3["-4 vào ô 0: 2→-2<br/>chẵn→chẵn, -2 rồi +(-2)<br/>even = 2"]
+    Q3 --> Q4["+2 vào ô 3: 4→6<br/>chẵn→chẵn, -4 rồi +6<br/>even = 4"]
+```
+
+### Các bước giải
+
+1. Sao chép mảng và tính tổng các phần tử chẵn ban đầu.
+2. Với mỗi truy vấn: nếu giá trị cũ chẵn thì trừ khỏi tổng; cộng `val`; nếu giá trị mới chẵn thì cộng vào tổng; ghi lại tổng.
+3. Trả về danh sách tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q): một lượt tính ban đầu và O(1) mỗi truy vấn.
+- **Bộ nhớ:** O(n) cho bản sao cộng mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi mỗi thao tác chỉ sửa một phần nhỏ dữ liệu, hãy **duy trì đáp án gia tăng**: rút đóng góp cũ, thêm đóng góp mới.
+- Mẫu "rút ra rồi thêm vào" tránh phải liệt kê mọi tổ hợp trước/sau.
+- Kiểm tra tính chẵn lẻ của số âm cẩn thận theo ngôn ngữ.
+- Nếu truy vấn hỏi tổng trên **một đoạn** thay vì cả mảng, cần cấu trúc mạnh hơn như Fenwick tree hay segment tree.
+
+### Bài nâng cao gợi ý
+
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303): tổng đoạn trên mảng không đổi bằng tổng tiền tố.
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): vừa sửa phần tử vừa hỏi tổng đoạn, cần Fenwick tree hoặc segment tree.
+- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): nhiều cập nhật trên đoạn, xử lý bằng mảng hiệu.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)
+
+---
+
+## <a id="p0999"></a>999. Available Captures for Rook
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/available-captures-for-rook/) · [Lời giải 4 ngôn ngữ](../../easy/0999-available-captures-for-rook/)
+
+### Bài toán hỏi gì
+
+Trên bàn cờ 8 × 8 có đúng một quân xe trắng `R`, một số tượng trắng `B`, một số tốt đen `p` và ô trống `.`. Đếm số quân tốt mà xe đang tấn công được, tức là tới được theo hàng hoặc cột mà không phải đi qua quân nào khác.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: không cần thuật toán phức tạp, chỉ cần mô hình đúng luật.
+- **Quan sát:** theo mỗi hướng, tầm của xe dừng ở **quân đầu tiên** gặp phải (hoặc mép bàn cờ). Vậy chỉ có tối đa 4 ô quan trọng: quân đầu tiên theo mỗi hướng. Ăn được khi và chỉ khi quân đó là `p`.
+- Một lỗi hay gặp: đếm mọi quân tốt trên cùng hàng/cột với xe, quên rằng quân tượng (hoặc tốt khác) chắn đường. Tốt chắn tốt: chỉ quân tốt gần nhất bị ăn.
+- Dùng mảng hướng `(dr, dc)` để viết một vòng lặp thay vì bốn đoạn mã gần giống nhau.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận hai chiều.
+- Kỹ thuật mảng hướng cho lưới (4 hướng).
+
+### Ý tưởng và sơ đồ
+
+Một hàng của bàn cờ chứa xe, đọc từ xe sang phải: `R . B p`. Quân đầu tiên gặp là `B`, nên tốt phía sau an toàn.
+
+```mermaid
+flowchart LR
+    R["R"] --> E1["."] --> B["B<br/>dừng: không phải tốt"]
+    B -. "bị chắn" .-> P["p"]
+```
+
+Thủ tục cho một hướng:
+
+```mermaid
+flowchart TD
+    S["Bắt đầu cạnh xe theo hướng (dr, dc)"] --> Q{"Còn trong bàn cờ?"}
+    Q -- "Không" --> Z(["Hướng này: 0"])
+    Q -- "Có" --> E{"Ô trống?"}
+    E -- "Có" --> M["Đi tiếp một ô"] --> Q
+    E -- "Không" --> P{"Là p?"}
+    P -- "Có" --> O(["Hướng này: 1"])
+    P -- "Không" --> Z
+```
+
+### Các bước giải
+
+1. Tìm vị trí xe.
+2. Với mỗi hướng trong `(1,0), (-1,0), (0,1), (0,-1)`: bước dần ra xa cho tới khi ra khỏi bàn hoặc gặp quân.
+3. Nếu quân gặp là `p`, tăng bộ đếm.
+4. Trả bộ đếm (từ 0 tới 4).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) để tìm xe và O(n) cho bốn hướng; với bàn cờ 8 × 8 cố định là hằng số.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài mô phỏng đòi hỏi đọc kỹ luật: "tấn công" nghĩa là quân đầu tiên trên đường đi, không phải mọi quân trên hàng.
+- Mảng hướng giúp mã ngắn, ít lỗi sao chép; mẫu này dùng lại cho mọi bài lưới.
+- Bước ra khỏi xe trước khi kiểm tra, để không coi chính ô của xe là quân chắn.
+- Trong C# bàn cờ là `char[][]`, so sánh với `'p'`; trong JS/TS là chuỗi một ký tự.
+
+### Bài nâng cao gợi ý
+
+- [1222. Queens That Can Attack the King](https://leetcode.com/problems/queens-that-can-attack-the-king/): cùng ý tưởng quét theo hướng, nhưng 8 hướng và nhìn từ phía vua.
+- [51. N-Queens](09-quay-lui.md#p0051): kiểm tra hàng, cột và đường chéo bị tấn công, trong khung quay lui.
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): một bài kiểm tra luật trên bàn 9 × 9, luyện duyệt hàng, cột và khối.
 
 ### Bài liên quan (cùng tag)
 
