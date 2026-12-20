@@ -1,0 +1,8 @@
+{
+  "id": 2617,
+  "title": "Minimum Number of Visited Cells in a Grid",
+  "slug": "minimum-number-of-visited-cells-in-a-grid",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Stack", "Breadth-First Search", "Union-Find", "Heap (Priority Queue)", "Matrix", "Monotonic Stack"],
+  "technique": "BFS with per-row and per-column union-find to skip reached cells"
+}

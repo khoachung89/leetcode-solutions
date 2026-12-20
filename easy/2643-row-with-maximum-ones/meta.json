@@ -1,0 +1,8 @@
+{
+  "id": 2643,
+  "title": "Row With Maximum Ones",
+  "slug": "row-with-maximum-ones",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Count ones per row, keep the first maximum"
+}

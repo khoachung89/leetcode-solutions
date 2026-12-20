@@ -1,0 +1,8 @@
+{
+  "id": 2652,
+  "title": "Sum Multiples",
+  "slug": "sum-multiples",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Inclusion-exclusion with arithmetic series"
+}

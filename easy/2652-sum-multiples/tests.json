@@ -1,0 +1,12 @@
+{
+  "function": "sumOfMultiples",
+  "cases": [
+    {"input": [7], "output": 21},
+    {"input": [10], "output": 40},
+    {"input": [9], "output": 30},
+    {"input": [1], "output": 0},
+    {"input": [3], "output": 3},
+    {"input": [105], "output": 3045},
+    {"input": [1000], "output": 272066}
+  ]
+}

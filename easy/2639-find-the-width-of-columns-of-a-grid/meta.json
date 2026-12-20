@@ -1,0 +1,8 @@
+{
+  "id": 2639,
+  "title": "Find the Width of Columns of a Grid",
+  "slug": "find-the-width-of-columns-of-a-grid",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Column-wise maximum of string lengths"
+}

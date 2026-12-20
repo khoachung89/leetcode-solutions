@@ -1,0 +1,13 @@
+{
+  "function": "addMinimum",
+  "cases": [
+    {"input": ["b"], "output": 2},
+    {"input": ["aaa"], "output": 6},
+    {"input": ["abc"], "output": 0},
+    {"input": ["c"], "output": 2},
+    {"input": ["cba"], "output": 6},
+    {"input": ["acbc"], "output": 2},
+    {"input": ["abcabcabc"], "output": 0},
+    {"input": ["bcab"], "output": 2}
+  ]
+}

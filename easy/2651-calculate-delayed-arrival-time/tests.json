@@ -1,0 +1,11 @@
+{
+  "function": "findDelayedArrivalTime",
+  "cases": [
+    {"input": [15, 5], "output": 20},
+    {"input": [13, 11], "output": 0},
+    {"input": [1, 1], "output": 2},
+    {"input": [23, 24], "output": 23},
+    {"input": [12, 12], "output": 0},
+    {"input": [23, 1], "output": 0}
+  ]
+}

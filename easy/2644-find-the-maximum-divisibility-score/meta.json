@@ -1,0 +1,8 @@
+{
+  "id": 2644,
+  "title": "Find the Maximum Divisibility Score",
+  "slug": "find-the-maximum-divisibility-score",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Brute-force count per divisor with tie-break"
+}
