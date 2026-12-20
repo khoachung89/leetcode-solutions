@@ -1,0 +1,8 @@
+{
+  "id": 2374,
+  "title": "Node With Highest Edge Score",
+  "slug": "node-with-highest-edge-score",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Graph Theory"],
+  "technique": "Accumulate scores in an array, then argmax with ties to the smaller index"
+}

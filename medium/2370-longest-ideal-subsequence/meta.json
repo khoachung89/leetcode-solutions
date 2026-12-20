@@ -1,0 +1,8 @@
+{
+  "id": 2370,
+  "title": "Longest Ideal Subsequence",
+  "slug": "longest-ideal-subsequence",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Dynamic Programming"],
+  "technique": "DP indexed by the last letter (26 states)"
+}

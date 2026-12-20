@@ -1,0 +1,8 @@
+{
+  "id": 2368,
+  "title": "Reachable Nodes With Restrictions",
+  "slug": "reachable-nodes-with-restrictions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Tree", "Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "BFS from node 0 with restricted nodes pre-marked as visited"
+}

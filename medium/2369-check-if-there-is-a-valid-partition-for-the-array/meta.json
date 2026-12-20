@@ -1,0 +1,8 @@
+{
+  "id": 2369,
+  "title": "Check if There is a Valid Partition For The Array",
+  "slug": "check-if-there-is-a-valid-partition-for-the-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Prefix DP over the last block of length 2 or 3"
+}

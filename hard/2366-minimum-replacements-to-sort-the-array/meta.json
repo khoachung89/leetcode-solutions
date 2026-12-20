@@ -1,0 +1,8 @@
+{
+  "id": 2366,
+  "title": "Minimum Replacements to Sort the Array",
+  "slug": "minimum-replacements-to-sort-the-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Greedy"],
+  "technique": "Greedy right to left, splitting into the fewest even pieces"
+}

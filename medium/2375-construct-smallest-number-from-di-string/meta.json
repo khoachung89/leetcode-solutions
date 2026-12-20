@@ -1,0 +1,8 @@
+{
+  "id": 2375,
+  "title": "Construct Smallest Number From DI String",
+  "slug": "construct-smallest-number-from-di-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking", "Stack", "Greedy"],
+  "technique": "Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack)"
+}
