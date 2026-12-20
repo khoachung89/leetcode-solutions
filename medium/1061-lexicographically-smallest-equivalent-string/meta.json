@@ -1,0 +1,8 @@
+{
+  "id": 1061,
+  "title": "Lexicographically Smallest Equivalent String",
+  "slug": "lexicographically-smallest-equivalent-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Union-Find"],
+  "technique": "Union-find on 26 letters, rooted at the smallest letter"
+}

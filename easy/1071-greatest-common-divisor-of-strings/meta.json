@@ -1,0 +1,8 @@
+{
+  "id": 1071,
+  "title": "Greatest Common Divisor of Strings",
+  "slug": "greatest-common-divisor-of-strings",
+  "difficulty": "Easy",
+  "tags": ["Math", "String", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Concatenation test, then Euclid's gcd on the lengths"
+}

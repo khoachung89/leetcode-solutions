@@ -1,0 +1,8 @@
+{
+  "id": 1053,
+  "title": "Previous Permutation With One Swap",
+  "slug": "previous-permutation-with-one-swap",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: rightmost descent, swap with the leftmost copy of the largest smaller value"
+}

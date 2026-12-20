@@ -1,0 +1,8 @@
+{
+  "id": 1072,
+  "title": "Flip Columns For Maximum Number of Equal Rows",
+  "slug": "flip-columns-for-maximum-number-of-equal-rows",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Matrix"],
+  "technique": "Normalise each row (row or its complement) and count patterns in a hash map"
+}

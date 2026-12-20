@@ -1,0 +1,8 @@
+{
+  "id": 1074,
+  "title": "Number of Submatrices That Sum to Target",
+  "slug": "number-of-submatrices-that-sum-to-target",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Matrix", "Prefix Sum"],
+  "technique": "Fix a row band, then count 1D subarray sums with prefix sums and a hash map"
+}

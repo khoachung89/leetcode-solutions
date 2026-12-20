@@ -1,0 +1,13 @@
+{
+  "function": "gcdOfStrings",
+  "cases": [
+    {"input": ["ABCABC", "ABC"], "output": "ABC"},
+    {"input": ["ABABAB", "ABAB"], "output": "AB"},
+    {"input": ["LEET", "CODE"], "output": ""},
+    {"input": ["A", "A"], "output": "A"},
+    {"input": ["AAAAAA", "AAAA"], "output": "AA"},
+    {"input": ["ABAB", "ABA"], "output": ""},
+    {"input": ["XYZXYZXYZ", "XYZXYZ"], "output": "XYZ"},
+    {"input": ["AB", "ABABABAB"], "output": "AB"}
+  ]
+}
