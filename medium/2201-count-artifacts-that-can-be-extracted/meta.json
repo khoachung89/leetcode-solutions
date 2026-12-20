@@ -1,0 +1,8 @@
+{
+  "id": 2201,
+  "title": "Count Artifacts That Can Be Extracted",
+  "slug": "count-artifacts-that-can-be-extracted",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Simulation"],
+  "technique": "Hash set of dug cells, check each artifact's cells"
+}

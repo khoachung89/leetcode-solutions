@@ -1,0 +1,8 @@
+{
+  "id": 2203,
+  "title": "Minimum Weighted Subgraph With the Required Paths",
+  "slug": "minimum-weighted-subgraph-with-the-required-paths",
+  "difficulty": "Hard",
+  "tags": ["Graph Theory", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Three Dijkstra runs (one on the reversed graph), meet at a node"
+}

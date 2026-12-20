@@ -1,0 +1,12 @@
+{
+  "function": "minimumWhiteTiles",
+  "cases": [
+    {"input": ["10110101", 2, 2], "output": 2},
+    {"input": ["11111", 2, 3], "output": 0},
+    {"input": ["0", 1, 1], "output": 0},
+    {"input": ["1", 1, 1], "output": 0},
+    {"input": ["1010101", 1, 3], "output": 2},
+    {"input": ["1101011", 2, 2], "output": 1},
+    {"input": ["100000001", 1, 1], "output": 1}
+  ]
+}

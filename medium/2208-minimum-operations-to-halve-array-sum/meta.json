@@ -1,0 +1,8 @@
+{
+  "id": 2208,
+  "title": "Minimum Operations to Halve Array Sum",
+  "slug": "minimum-operations-to-halve-array-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy with a max-heap: always halve the largest"
+}

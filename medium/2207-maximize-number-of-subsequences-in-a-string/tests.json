@@ -1,0 +1,12 @@
+{
+  "function": "maximumSubsequenceCount",
+  "cases": [
+    {"input": ["abdcdbc", "ac"], "output": 4},
+    {"input": ["aabb", "ab"], "output": 6},
+    {"input": ["aaa", "aa"], "output": 6},
+    {"input": ["xyz", "ab"], "output": 0},
+    {"input": ["b", "ab"], "output": 1},
+    {"input": ["ba", "ab"], "output": 1},
+    {"input": ["aabbb", "ab"], "output": 9}
+  ]
+}
