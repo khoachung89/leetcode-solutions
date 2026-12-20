@@ -1,0 +1,8 @@
+{
+  "id": 2288,
+  "title": "Apply Discount to Prices",
+  "slug": "apply-discount-to-prices",
+  "difficulty": "Medium",
+  "tags": ["String"],
+  "technique": "Word-by-word parsing with exact integer cents"
+}

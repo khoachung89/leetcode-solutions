@@ -1,0 +1,13 @@
+{
+  "function": "strongPasswordCheckerII",
+  "cases": [
+    {"input": ["IloveLe3tcode!"], "output": true},
+    {"input": ["Me+You--IsMyDream"], "output": false},
+    {"input": ["1aB!"], "output": false},
+    {"input": ["aB3!aB3!"], "output": true},
+    {"input": ["aB3!aB3"], "output": false},
+    {"input": ["abcdefG1"], "output": false},
+    {"input": ["Abcdef1+xx"], "output": false},
+    {"input": ["ABCDEF1+"], "output": false}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["TextEditor", "addText", "deleteText", "addText", "cursorRight", "cursorLeft", "deleteText", "cursorLeft", "cursorRight"],
+     "args": [[], ["leetcode"], [4], ["practice"], [3], [8], [10], [2], [6]],
+     "output": [null, null, 4, null, "etpractice", "leet", 4, "", "practi"]},
+    {"ops": ["TextEditor", "deleteText", "cursorLeft", "cursorRight", "addText", "cursorLeft", "cursorRight"],
+     "args": [[], [5], [3], [3], ["abc"], [1], [5]],
+     "output": [null, 0, "", "", null, "ab", "abc"]},
+    {"ops": ["TextEditor", "addText", "cursorLeft", "addText", "cursorRight", "deleteText", "cursorLeft"],
+     "args": [[], ["abcdefghijklmnop"], [3], ["XY"], [100], [2], [0]],
+     "output": [null, null, "defghijklm", null, "ijklmXYnop", 2, "ghijklmXYn"]},
+    {"ops": ["TextEditor", "addText", "cursorLeft", "deleteText", "addText", "cursorRight"],
+     "args": [[], ["hello"], [5], [1], ["say "], [1]],
+     "output": [null, null, "", 0, null, "say h"]}
+  ]
+}

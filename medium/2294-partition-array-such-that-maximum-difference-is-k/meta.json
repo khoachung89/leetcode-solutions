@@ -1,0 +1,8 @@
+{
+  "id": 2294,
+  "title": "Partition Array Such That Maximum Difference Is K",
+  "slug": "partition-array-such-that-maximum-difference-is-k",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort, then greedily open a group at the smallest unplaced value"
+}

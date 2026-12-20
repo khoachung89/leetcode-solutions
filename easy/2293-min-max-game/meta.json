@@ -1,0 +1,8 @@
+{
+  "id": 2293,
+  "title": "Min Max Game",
+  "slug": "min-max-game",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "In-place round-by-round simulation"
+}

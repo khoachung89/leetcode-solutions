@@ -1,0 +1,8 @@
+{
+  "id": 2290,
+  "title": "Minimum Obstacle Removal to Reach Corner",
+  "slug": "minimum-obstacle-removal-to-reach-corner",
+  "difficulty": "Hard",
+  "tags": ["Array", "Breadth-First Search", "Graph Theory", "Heap (Priority Queue)", "Matrix", "Shortest Path", "0-1 BFS", "Dijkstra's Algorithm"],
+  "technique": "0-1 BFS with a deque on a grid"
+}

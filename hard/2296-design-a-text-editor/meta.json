@@ -1,0 +1,8 @@
+{
+  "id": 2296,
+  "title": "Design a Text Editor",
+  "slug": "design-a-text-editor",
+  "difficulty": "Hard",
+  "tags": ["Linked List", "String", "Stack", "Design", "Simulation", "Doubly-Linked List"],
+  "technique": "Two stacks split at the cursor"
+}

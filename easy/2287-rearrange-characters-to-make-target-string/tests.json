@@ -1,0 +1,12 @@
+{
+  "function": "rearrangeCharacters",
+  "cases": [
+    {"input": ["ilovecodingonleetcode", "code"], "output": 2},
+    {"input": ["abcba", "abc"], "output": 1},
+    {"input": ["abbaccaddaeea", "aaaaa"], "output": 1},
+    {"input": ["xyz", "a"], "output": 0},
+    {"input": ["aaaaaa", "a"], "output": 6},
+    {"input": ["ab", "abc"], "output": 0},
+    {"input": ["zzzz", "zz"], "output": 2}
+  ]
+}

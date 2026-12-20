@@ -1,0 +1,8 @@
+{
+  "id": 2289,
+  "title": "Steps to Make Array Non-decreasing",
+  "slug": "steps-to-make-array-non-decreasing",
+  "difficulty": "Medium",
+  "tags": ["Array", "Linked List", "Dynamic Programming", "Stack", "Monotonic Stack", "Simulation"],
+  "technique": "Monotonic stack storing the step each value is removed"
+}
