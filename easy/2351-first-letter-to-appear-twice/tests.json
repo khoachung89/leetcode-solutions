@@ -1,0 +1,11 @@
+{
+  "function": "repeatedCharacter",
+  "cases": [
+    {"input": ["abccbaacz"], "output": "c"},
+    {"input": ["abcdd"], "output": "d"},
+    {"input": ["aa"], "output": "a"},
+    {"input": ["abcdefghijklmnopqrstuvwxyzz"], "output": "z"},
+    {"input": ["zyxwvutsrqponmlkjihgfedcbaa"], "output": "a"},
+    {"input": ["abba"], "output": "b"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2364,
+  "title": "Count Number of Bad Pairs",
+  "slug": "count-number-of-bad-pairs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Counting"],
+  "technique": "Rewrite as nums[i] - i, count good pairs with a hash map"
+}

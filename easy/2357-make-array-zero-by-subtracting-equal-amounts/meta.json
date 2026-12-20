@@ -1,0 +1,8 @@
+{
+  "id": 2357,
+  "title": "Make Array Zero by Subtracting Equal Amounts",
+  "slug": "make-array-zero-by-subtracting-equal-amounts",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Greedy", "Sorting", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Count distinct positive values"
+}
