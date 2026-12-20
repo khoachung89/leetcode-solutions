@@ -1,0 +1,12 @@
+{
+  "function": "camelMatch",
+  "cases": [
+    {"input": [["FooBar", "FooBarTest", "FootBall", "FrameBuffer", "ForceFeedBack"], "FB"], "output": [true, false, true, true, false]},
+    {"input": [["FooBar", "FooBarTest", "FootBall", "FrameBuffer", "ForceFeedBack"], "FoBa"], "output": [true, false, true, false, false]},
+    {"input": [["FooBar", "FooBarTest", "FootBall", "FrameBuffer", "ForceFeedBack"], "FoBaT"], "output": [false, true, false, false, false]},
+    {"input": [["a", "A", "ab"], "a"], "output": [true, false, true]},
+    {"input": [["abc", "aXbc", "acb"], "abc"], "output": [true, false, false]},
+    {"input": [["Ab", "AB"], "Ab"], "output": [true, false]},
+    {"input": [["xyz", "XYZ"], "XYZ"], "output": [false, true]}
+  ]
+}

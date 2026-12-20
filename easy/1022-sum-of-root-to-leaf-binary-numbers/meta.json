@@ -1,0 +1,8 @@
+{
+  "id": 1022,
+  "title": "Sum of Root To Leaf Binary Numbers",
+  "slug": "sum-of-root-to-leaf-binary-numbers",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "DFS carrying the path's value (shift left, add bit)"
+}

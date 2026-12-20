@@ -1,0 +1,11 @@
+{
+  "function": "removeOuterParentheses",
+  "cases": [
+    {"input": ["(()())(())"], "output": "()()()"},
+    {"input": ["(()())(())(()(()))"], "output": "()()()()(())"},
+    {"input": ["()()"], "output": ""},
+    {"input": ["()"], "output": ""},
+    {"input": ["((()))"], "output": "(())"},
+    {"input": ["(())()((()))"], "output": "()(())"}
+  ]
+}

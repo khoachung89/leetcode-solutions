@@ -1,0 +1,8 @@
+{
+  "id": 1019,
+  "title": "Next Greater Node In Linked List",
+  "slug": "next-greater-node-in-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Array", "Linked List", "Stack", "Monotonic Stack"],
+  "technique": "Copy to array, then a decreasing monotonic stack of indices"
+}
