@@ -1,0 +1,8 @@
+{
+  "id": 1929,
+  "title": "Concatenation of Array",
+  "slug": "concatenation-of-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Fill ans[i] and ans[i + n] in one pass"
+}

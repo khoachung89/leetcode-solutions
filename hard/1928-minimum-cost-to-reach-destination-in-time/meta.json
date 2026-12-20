@@ -1,0 +1,8 @@
+{
+  "id": 1928,
+  "title": "Minimum Cost to Reach Destination in Time",
+  "slug": "minimum-cost-to-reach-destination-in-time",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Graph Theory", "Dijkstra's Algorithm"],
+  "technique": "DP over (time, city), relaxing every edge at each time"
+}

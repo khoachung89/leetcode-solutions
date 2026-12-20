@@ -1,0 +1,8 @@
+{
+  "id": 1937,
+  "title": "Maximum Number of Points with Cost",
+  "slug": "maximum-number-of-points-with-cost",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Row DP with left-to-right and right-to-left running maxima"
+}

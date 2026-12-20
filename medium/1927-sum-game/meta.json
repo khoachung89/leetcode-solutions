@@ -1,0 +1,8 @@
+{
+  "id": 1927,
+  "title": "Sum Game",
+  "slug": "sum-game",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Greedy", "Game Theory"],
+  "technique": "Mirror-strategy argument: Bob wins only if 2 * diff == 9 * (extra '?' count)"
+}

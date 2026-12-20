@@ -1,0 +1,8 @@
+{
+  "id": 1935,
+  "title": "Maximum Number of Words You Can Type",
+  "slug": "maximum-number-of-words-you-can-type",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Set of broken letters, check each word"
+}
