@@ -1,0 +1,12 @@
+{
+  "function": "firstUniqChar",
+  "cases": [
+    {"input": ["leetcode"], "output": 0},
+    {"input": ["loveleetcode"], "output": 2},
+    {"input": ["aabb"], "output": -1},
+    {"input": ["z"], "output": 0},
+    {"input": ["aabbc"], "output": 4},
+    {"input": ["abcabcd"], "output": 6},
+    {"input": ["zzyyxxw"], "output": 6}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 396,
+  "title": "Rotate Function",
+  "slug": "rotate-function",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming"],
+  "technique": "Recurrence between consecutive rotations"
+}

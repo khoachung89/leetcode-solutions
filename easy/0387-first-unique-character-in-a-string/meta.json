@@ -1,0 +1,8 @@
+{
+  "id": 387,
+  "title": "First Unique Character in a String",
+  "slug": "first-unique-character-in-a-string",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Queue", "Counting"],
+  "technique": "Two passes with a letter count"
+}

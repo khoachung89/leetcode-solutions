@@ -1,0 +1,8 @@
+{
+  "id": 400,
+  "title": "Nth Digit",
+  "slug": "nth-digit",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Skip blocks of equal-length numbers"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "longestSubstring",
+  "cases": [
+    {"input": ["aaabb", 3], "output": 3},
+    {"input": ["ababbc", 2], "output": 5},
+    {"input": ["a", 1], "output": 1},
+    {"input": ["a", 2], "output": 0},
+    {"input": ["abcde", 1], "output": 5},
+    {"input": ["bbaaacbd", 3], "output": 3},
+    {"input": ["aaabbbcdddeee", 3], "output": 6},
+    {"input": ["ababacb", 3], "output": 0}
+  ]
+}

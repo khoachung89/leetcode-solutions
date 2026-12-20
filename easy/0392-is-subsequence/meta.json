@@ -1,0 +1,8 @@
+{
+  "id": 392,
+  "title": "Is Subsequence",
+  "slug": "is-subsequence",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String", "Dynamic Programming"],
+  "technique": "Greedy two pointers"
+}

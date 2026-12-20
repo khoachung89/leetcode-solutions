@@ -1,0 +1,12 @@
+{
+  "function": "decodeString",
+  "cases": [
+    {"input": ["3[a]2[bc]"], "output": "aaabcbc"},
+    {"input": ["3[a2[c]]"], "output": "accaccacc"},
+    {"input": ["2[abc]3[cd]ef"], "output": "abcabccdcdcdef"},
+    {"input": ["abc"], "output": "abc"},
+    {"input": ["10[a]"], "output": "aaaaaaaaaa"},
+    {"input": ["x2[y3[z]]w"], "output": "xyzzzyzzzw"},
+    {"input": ["1[1[1[q]]]"], "output": "q"}
+  ]
+}

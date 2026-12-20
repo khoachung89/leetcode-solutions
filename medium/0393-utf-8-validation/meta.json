@@ -1,0 +1,8 @@
+{
+  "id": 393,
+  "title": "UTF-8 Validation",
+  "slug": "utf-8-validation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "Count pending continuation bytes with bit masks"
+}

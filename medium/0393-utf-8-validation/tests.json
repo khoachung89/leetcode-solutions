@@ -1,0 +1,14 @@
+{
+  "function": "validUtf8",
+  "cases": [
+    {"input": [[197, 130, 1]], "output": true},
+    {"input": [[235, 140, 4]], "output": false},
+    {"input": [[0]], "output": true},
+    {"input": [[128]], "output": false},
+    {"input": [[248, 130, 130, 130]], "output": false},
+    {"input": [[240, 162, 138, 147]], "output": true},
+    {"input": [[240, 162, 138]], "output": false},
+    {"input": [[228, 189, 160, 229, 165, 189, 13, 10]], "output": true},
+    {"input": [[145]], "output": false}
+  ]
+}

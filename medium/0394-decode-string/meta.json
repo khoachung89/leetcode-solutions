@@ -1,0 +1,8 @@
+{
+  "id": 394,
+  "title": "Decode String",
+  "slug": "decode-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Recursion"],
+  "technique": "Stack of (prefix, count) frames"
+}
