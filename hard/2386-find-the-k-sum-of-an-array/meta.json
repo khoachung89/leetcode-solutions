@@ -1,0 +1,8 @@
+{
+  "id": 2386,
+  "title": "Find the K-Sum of an Array",
+  "slug": "find-the-k-sum-of-an-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Max sum minus the k-th smallest loss, found with a min-heap"
+}

@@ -1,0 +1,15 @@
+{
+  "function": "countSpecialNumbers",
+  "cases": [
+    {"input": [20], "output": 19},
+    {"input": [5], "output": 5},
+    {"input": [135], "output": 110},
+    {"input": [1], "output": 1},
+    {"input": [11], "output": 10},
+    {"input": [100], "output": 90},
+    {"input": [1000], "output": 738},
+    {"input": [987], "output": 738},
+    {"input": [999999999], "output": 5611770},
+    {"input": [2000000000], "output": 5974650}
+  ]
+}

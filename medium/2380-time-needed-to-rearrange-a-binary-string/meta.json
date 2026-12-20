@@ -1,0 +1,8 @@
+{
+  "id": 2380,
+  "title": "Time Needed to Rearrange a Binary String",
+  "slug": "time-needed-to-rearrange-a-binary-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Simulation"],
+  "technique": "One-pass DP on each '1''s arrival time"
+}

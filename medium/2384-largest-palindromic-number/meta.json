@@ -1,0 +1,8 @@
+{
+  "id": 2384,
+  "title": "Largest Palindromic Number",
+  "slug": "largest-palindromic-number",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Greedy", "Counting"],
+  "technique": "Count digits, greedy pairs from 9 down, best odd digit in the middle"
+}

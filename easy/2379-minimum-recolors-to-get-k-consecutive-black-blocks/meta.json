@@ -1,0 +1,8 @@
+{
+  "id": 2379,
+  "title": "Minimum Recolors to Get K Consecutive Black Blocks",
+  "slug": "minimum-recolors-to-get-k-consecutive-black-blocks",
+  "difficulty": "Easy",
+  "tags": ["String", "Sliding Window"],
+  "technique": "Fixed-size sliding window counting white blocks"
+}

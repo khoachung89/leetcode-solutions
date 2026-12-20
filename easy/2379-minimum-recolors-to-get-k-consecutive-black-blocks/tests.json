@@ -1,0 +1,12 @@
+{
+  "function": "minimumRecolors",
+  "cases": [
+    {"input": ["WBBWWBBWBW", 7], "output": 3},
+    {"input": ["WBWBBBW", 2], "output": 0},
+    {"input": ["W", 1], "output": 1},
+    {"input": ["B", 1], "output": 0},
+    {"input": ["WWWW", 4], "output": 4},
+    {"input": ["WWBWBWW", 3], "output": 1},
+    {"input": ["BWWWBB", 2], "output": 0}
+  ]
+}

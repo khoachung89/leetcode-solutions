@@ -1,0 +1,8 @@
+{
+  "id": 2376,
+  "title": "Count Special Integers",
+  "slug": "count-special-integers",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Digit counting with permutations of unused digits"
+}
