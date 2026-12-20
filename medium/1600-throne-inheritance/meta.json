@@ -1,0 +1,8 @@
+{
+  "id": 1600,
+  "title": "Throne Inheritance",
+  "slug": "throne-inheritance",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Tree", "Depth-First Search", "Design"],
+  "technique": "Family tree with lazy death marks, preorder DFS"
+}

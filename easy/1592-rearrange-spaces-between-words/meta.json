@@ -1,0 +1,8 @@
+{
+  "id": 1592,
+  "title": "Rearrange Spaces Between Words",
+  "slug": "rearrange-spaces-between-words",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Count spaces, divide evenly"
+}

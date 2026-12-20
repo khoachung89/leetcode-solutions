@@ -1,0 +1,8 @@
+{
+  "id": 1594,
+  "title": "Maximum Non Negative Product in a Matrix",
+  "slug": "maximum-non-negative-product-in-a-matrix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Grid DP tracking max and min products"
+}

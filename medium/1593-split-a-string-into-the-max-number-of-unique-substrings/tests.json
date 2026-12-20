@@ -1,0 +1,12 @@
+{
+  "function": "maxUniqueSplit",
+  "cases": [
+    {"input": ["ababccc"], "output": 5},
+    {"input": ["aba"], "output": 2},
+    {"input": ["aa"], "output": 1},
+    {"input": ["a"], "output": 1},
+    {"input": ["abcdefghijklmnop"], "output": 16},
+    {"input": ["aaaaaaaaaaaaaaaa"], "output": 5},
+    {"input": ["wwwzfvedwfvhsww"], "output": 11}
+  ]
+}
