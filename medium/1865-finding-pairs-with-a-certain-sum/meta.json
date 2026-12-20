@@ -1,0 +1,8 @@
+{
+  "id": 1865,
+  "title": "Finding Pairs With a Certain Sum",
+  "slug": "finding-pairs-with-a-certain-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Design"],
+  "technique": "Hash map of the long array's values, scan the short array"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1801,
+  "title": "Number of Orders in the Backlog",
+  "slug": "number-of-orders-in-the-backlog",
+  "difficulty": "Medium",
+  "tags": ["Array", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Order book with a max-heap of buys and a min-heap of sells"
+}

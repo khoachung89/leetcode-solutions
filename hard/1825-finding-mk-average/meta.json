@@ -1,0 +1,8 @@
+{
+  "id": 1825,
+  "title": "Finding MK Average",
+  "slug": "finding-mk-average",
+  "difficulty": "Hard",
+  "tags": ["Design", "Queue", "Heap (Priority Queue)", "Data Stream", "Ordered Set", "Treap"],
+  "technique": "Sliding window with Fenwick trees of counts and sums over values"
+}

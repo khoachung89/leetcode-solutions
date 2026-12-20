@@ -1,0 +1,8 @@
+{
+  "id": 1845,
+  "title": "Seat Reservation Manager",
+  "slug": "seat-reservation-manager",
+  "difficulty": "Medium",
+  "tags": ["Design", "Heap (Priority Queue)"],
+  "technique": "Min-heap of returned seats plus a counter for untouched ones"
+}
