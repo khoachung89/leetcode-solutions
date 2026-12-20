@@ -1,0 +1,8 @@
+{
+  "id": 541,
+  "title": "Reverse String II",
+  "slug": "reverse-string-ii",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Step by 2k; reverse the first k of each block with two pointers"
+}

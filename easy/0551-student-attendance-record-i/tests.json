@@ -1,0 +1,13 @@
+{
+  "function": "checkRecord",
+  "cases": [
+    {"input": ["PPALLP"], "output": true},
+    {"input": ["PPALLL"], "output": false},
+    {"input": ["A"], "output": true},
+    {"input": ["AA"], "output": false},
+    {"input": ["LLL"], "output": false},
+    {"input": ["LLPLLALL"], "output": true},
+    {"input": ["PAPLPLPAP"], "output": false},
+    {"input": ["P"], "output": true}
+  ]
+}

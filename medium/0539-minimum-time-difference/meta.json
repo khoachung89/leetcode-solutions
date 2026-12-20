@@ -1,0 +1,8 @@
+{
+  "id": 539,
+  "title": "Minimum Time Difference",
+  "slug": "minimum-time-difference",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "String", "Sorting"],
+  "technique": "Bucket the 1440 minutes; compare neighbours and the wrap-around gap"
+}

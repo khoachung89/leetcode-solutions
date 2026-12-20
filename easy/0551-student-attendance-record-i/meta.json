@@ -1,0 +1,8 @@
+{
+  "id": 551,
+  "title": "Student Attendance Record I",
+  "slug": "student-attendance-record-i",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "One pass counting absences and the current late streak"
+}

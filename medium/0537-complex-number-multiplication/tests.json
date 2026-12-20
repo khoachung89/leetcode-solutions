@@ -1,0 +1,13 @@
+{
+  "function": "complexNumberMultiply",
+  "cases": [
+    {"input": ["1+1i", "1+1i"], "output": "0+2i"},
+    {"input": ["1+-1i", "1+-1i"], "output": "0+-2i"},
+    {"input": ["0+0i", "5+7i"], "output": "0+0i"},
+    {"input": ["-100+-100i", "-100+-100i"], "output": "0+20000i"},
+    {"input": ["100+-100i", "-100+100i"], "output": "0+20000i"},
+    {"input": ["3+0i", "-4+0i"], "output": "-12+0i"},
+    {"input": ["0+1i", "0+1i"], "output": "-1+0i"},
+    {"input": ["2+3i", "4+-5i"], "output": "23+2i"}
+  ]
+}

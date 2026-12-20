@@ -1,0 +1,8 @@
+{
+  "id": 532,
+  "title": "K-diff Pairs in an Array",
+  "slug": "k-diff-pairs-in-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Frequency map; look up x + k for each distinct value"
+}

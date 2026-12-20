@@ -1,0 +1,13 @@
+{
+  "function": "singleNonDuplicate",
+  "cases": [
+    {"input": [[1, 1, 2, 3, 3, 4, 4, 8, 8]], "output": 2},
+    {"input": [[3, 3, 7, 7, 10, 11, 11]], "output": 10},
+    {"input": [[5]], "output": 5},
+    {"input": [[0, 1, 1]], "output": 0},
+    {"input": [[1, 1, 2]], "output": 2},
+    {"input": [[1, 1, 2, 2, 3, 3, 4, 4, 100000]], "output": 100000},
+    {"input": [[0, 0, 1, 1, 2, 3, 3]], "output": 2},
+    {"input": [[1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]], "output": 1}
+  ]
+}

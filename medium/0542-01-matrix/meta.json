@@ -1,0 +1,8 @@
+{
+  "id": 542,
+  "title": "01 Matrix",
+  "slug": "01-matrix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Breadth-First Search", "Matrix"],
+  "technique": "Multi-source BFS starting from every 0"
+}
