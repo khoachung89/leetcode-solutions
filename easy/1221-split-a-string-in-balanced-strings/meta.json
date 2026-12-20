@@ -1,0 +1,8 @@
+{
+  "id": 1221,
+  "title": "Split a String in Balanced Strings",
+  "slug": "split-a-string-in-balanced-strings",
+  "difficulty": "Easy",
+  "tags": ["String", "Greedy", "Counting"],
+  "technique": "Greedy cut whenever the running balance hits zero"
+}

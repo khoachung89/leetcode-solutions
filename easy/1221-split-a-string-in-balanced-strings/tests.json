@@ -1,0 +1,12 @@
+{
+  "function": "balancedStringSplit",
+  "cases": [
+    {"input": ["RLRRLLRLRL"], "output": 4},
+    {"input": ["RLRRRLLRLL"], "output": 2},
+    {"input": ["LLLLRRRR"], "output": 1},
+    {"input": ["RL"], "output": 1},
+    {"input": ["LRLRLRLR"], "output": 4},
+    {"input": ["RRLLRRLL"], "output": 2},
+    {"input": ["LRRRLLRL"], "output": 3}
+  ]
+}

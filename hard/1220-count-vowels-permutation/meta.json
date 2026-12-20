@@ -1,0 +1,8 @@
+{
+  "id": 1220,
+  "title": "Count Vowels Permutation",
+  "slug": "count-vowels-permutation",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming"],
+  "technique": "DP over the last letter (5 rolling counters)"
+}

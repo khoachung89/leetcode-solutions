@@ -1,0 +1,8 @@
+{
+  "id": 1222,
+  "title": "Queens That Can Attack the King",
+  "slug": "queens-that-can-attack-the-king",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Walk the 8 rays out from the king"
+}

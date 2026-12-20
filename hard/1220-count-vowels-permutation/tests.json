@@ -1,0 +1,11 @@
+{
+  "function": "countVowelPermutation",
+  "cases": [
+    {"input": [1], "output": 5},
+    {"input": [2], "output": 10},
+    {"input": [5], "output": 68},
+    {"input": [3], "output": 19},
+    {"input": [144], "output": 18208803},
+    {"input": [20000], "output": 759959057}
+  ]
+}
