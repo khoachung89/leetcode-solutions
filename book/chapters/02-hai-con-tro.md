@@ -112,6 +112,9 @@ flowchart TD
 | 1574 | [Shortest Subarray to be Removed to Make Array Sorted](#p1574) | Trung bình | Sorted prefix and suffix joined with two pointers |
 | 1585 | [Check If String Is Transformable With Substring Sort Operations](#p1585) | Khó | Greedy with a position queue per digit |
 | 1616 | [Split Two Strings to Make Palindrome](#p1616) | Trung bình | Greedy two pointers across both strings, then check the middle |
+| 1750 | [Minimum Length of String After Deleting Similar Ends](#p1750) | Trung bình | Two pointers trimming equal runs from both ends |
+| 1764 | [Form Array by Concatenating Subarrays of Another Array](#p1764) | Trung bình | Greedy earliest match of each group in order |
+| 1793 | [Maximum Score of a Good Subarray](#p1793) | Khó | Greedy two pointers expanding from k |
 
 ---
 
@@ -3059,9 +3062,9 @@ flowchart TD
 - [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, String, Two Pointers)
 - [942. DI String Match](#p0942) (Greedy, String, Two Pointers)
 - [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
+- [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [11. Container With Most Water](#p0011) (Greedy, Two Pointers)
-- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 
 ---
 
@@ -4036,9 +4039,9 @@ flowchart LR
 - [42. Trapping Rain Water](#p0042) (Array, Dynamic Programming, Two Pointers)
 - [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Dynamic Programming, Two Pointers)
 - [1537. Get the Maximum Score](#p1537) (Array, Dynamic Programming, Two Pointers)
+- [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Dynamic Programming, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
 
 ---
 
@@ -4591,12 +4594,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Counting, Hash Table, Sorting, Two Pointers)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Sorting)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Sorting, Two Pointers)
-- [522. Longest Uncommon Subsequence II](#p0522) (Array, Hash Table, Sorting, Two Pointers)
 
 ---
 
@@ -5721,7 +5724,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [88. Merge Sorted Array](#p0088): kỹ thuật trộn hai mảng đã sắp xếp bằng hai con trỏ.
-- [1754. Largest Merge Of Two Strings](https://leetcode.com/problems/largest-merge-of-two-strings/): tham lam khi đi trên hai dãy song song.
+- [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754): tham lam khi đi trên hai dãy song song.
 - [1458. Max Dot Product of Two Subsequences](10-quy-hoach-dong.md#p1458): DP tổng quát trên hai dãy khi không có cấu trúc đoạn đơn giản.
 
 ### Bài liên quan (cùng tag)
@@ -5805,12 +5808,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1793. Maximum Score of a Good Subarray](#p1793) (Array, Binary Search, Monotonic Stack, Stack, Two Pointers)
 - [42. Trapping Rain Water](#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
 - [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Binary Search, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
 - [962. Maximum Width Ramp](07-ngan-xep.md#p0962) (Array, Monotonic Stack, Stack, Two Pointers)
-- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -5978,3 +5981,257 @@ flowchart TD
 - [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 - [165. Compare Version Numbers](#p0165) (String, Two Pointers)
 - [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p1750"></a>1750. Minimum Length of String After Deleting Similar Ends
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/) · [Lời giải 4 ngôn ngữ](../../medium/1750-minimum-length-of-string-after-deleting-similar-ends/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm các chữ `a`, `b`, `c`. Mỗi bước được xóa một dãy liên tiếp cùng một chữ ở đầu và một dãy cùng chữ đó ở cuối, miễn hai dãy không chồng lên nhau. Hỏi độ dài nhỏ nhất có thể còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn độ dài dãy xóa ở mỗi bước, đệ quy: số nhánh bùng nổ.
+- **Quan sát 1: nước đi là bắt buộc.** Nếu hai đầu khác chữ, không làm được gì nữa. Nếu hai đầu cùng chữ `c`, chỉ có một loại nước đi: xóa chữ `c` ở cả hai đầu.
+- **Quan sát 2: xóa hết luôn có lợi.** Nếu chỉ xóa một phần dãy `c` ở đầu, đầu chuỗi vẫn là `c`; bước sau vẫn phải xóa tiếp `c`, hoặc tệ hơn bị kẹt. Xóa trọn dãy `c` ở mỗi đầu không bao giờ làm kết quả tệ đi. Đây là **tham lam** có chứng minh đơn giản.
+- Vậy chỉ cần **hai con trỏ** tiến vào trong: mỗi vòng nuốt hết các ký tự bằng chữ chung ở hai đầu.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ từ hai đầu, như [125. Valid Palindrome](#p0125).
+- Lập luận tham lam: chứng minh lựa chọn "xóa nhiều nhất" không làm mất lời giải tốt hơn.
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp chính và điều kiện dừng:
+
+```mermaid
+flowchart TD
+    S["l = 0, r = n - 1"] --> Q{"l < r và s[l] == s[r]?"}
+    Q -- "Có" --> C["c = s[l]"]
+    C --> L["Tiến l khi l <= r và s[l] == c"]
+    L --> R["Lùi r khi l <= r và s[r] == c"]
+    R --> Q
+    Q -- "Không" --> OUT(["Trả về r - l + 1"])
+```
+
+Ví dụ `s = "aabccabba"`:
+
+```mermaid
+flowchart LR
+    A["aabccabba<br/>hai đầu 'a'"] --> B["bccabb<br/>hai đầu 'b'"]
+    B --> C["cca<br/>'c' khác 'a'"]
+    C --> D(["Còn 3"])
+```
+
+Hai chi tiết tinh tế:
+
+- Điều kiện ngoài là `l < r`: một ký tự đơn lẻ (`l == r`) không thể vừa là đầu vừa là cuối, nên `"aba"` dừng ở `"b"` với đáp án 1.
+- Điều kiện trong là `l <= r`: khi đã bắt đầu một nước đi, hai con trỏ được phép nuốt sạch phần giữa, ví dụ `"aaa"` mất hết và `r` vượt qua `l`, cho đáp án 0.
+
+### Các bước giải
+
+1. Đặt `l = 0`, `r = n - 1`.
+2. Khi `l < r` và `s[l] == s[r]`: lấy `c = s[l]`; tiến `l` qua mọi `c`; lùi `r` qua mọi `c` (luôn giữ `l <= r`).
+3. Trả về `r - l + 1` (bằng 0 nếu hai con trỏ đã vượt nhau).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi con trỏ chỉ di chuyển vào trong, tổng cộng không quá `n` bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi nước đi gần như bị ép buộc, hãy tìm lựa chọn tham lam "làm nhiều nhất có thể" và kiểm chứng nó không gây hại.
+- Hai con trỏ từ hai đầu xử lý gọn các bài "so khớp đầu và cuối".
+- Phân biệt kỹ `<` và `<=` trong các vòng lặp lồng nhau; đây là nơi dễ sai lệch một nhất.
+
+### Bài nâng cao gợi ý
+
+- [125. Valid Palindrome](#p0125): hai con trỏ so khớp hai đầu chuỗi, bỏ qua ký tự không hợp lệ.
+- [680. Valid Palindrome II](#p0680): hai con trỏ cho phép xóa tối đa một ký tự.
+- [1332. Remove Palindromic Subsequences](#p1332): một bài "xóa để rút gọn chuỗi" khác, cần quan sát tinh tế về cấu trúc chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p1764"></a>1764. Form Array by Concatenating Subarrays of Another Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, String Matching, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/) · [Lời giải 4 ngôn ngữ](../../medium/1764-form-array-by-concatenating-subarrays-of-another-array/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách các nhóm (mỗi nhóm là một mảng số) và một mảng `nums`. Hỏi có thể tìm mỗi nhóm thành một **đoạn liên tiếp** trong `nums` sao cho các đoạn xuất hiện đúng theo thứ tự các nhóm và không chồng lên nhau hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt từng nhóm (quay lui). Số cách đặt bùng nổ theo số nhóm.
+- **Câu hỏi then chốt:** nếu nhóm thứ nhất khớp được ở nhiều vị trí, ta nên chọn vị trí nào? Chọn vị trí **sớm nhất** không bao giờ tệ hơn: nó kết thúc sớm nhất, nên để lại phần `nums` dài nhất cho các nhóm sau. Mọi cách đặt hợp lệ dùng vị trí muộn hơn đều có thể "kéo" nhóm đầu về vị trí sớm nhất mà vẫn hợp lệ.
+- Đây là lập luận **tham lam bằng trao đổi (exchange argument)**, giống hệt bài kiểm tra chuỗi con: khớp sớm nhất có thể rồi đi tiếp.
+- Vậy chỉ cần một con trỏ `pos` chạy một chiều trên `nums`; với mỗi nhóm, dịch `pos` cho tới khi khớp.
+- Việc "tìm nhóm trong mảng" chính là **so khớp chuỗi**; với dữ liệu nhỏ so khớp trực tiếp là đủ, còn KMP giúp mỗi nhóm chỉ tốn thời gian tuyến tính.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng bằng con trỏ và so sánh đoạn con.
+- Lập luận tham lam: vì sao chọn sớm nhất là an toàn ([392. Is Subsequence](#p0392)).
+- (Tùy chọn) Thuật toán KMP cho so khớp chuỗi: [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028).
+
+### Ý tưởng và sơ đồ
+
+Với `groups = [[1,-1,-1],[3,-2,0]]`, `nums = [1,-1,0,1,-1,-1,3,-2,0]`:
+
+```mermaid
+flowchart LR
+    S["pos = 0"] --> A["Nhóm [1,-1,-1]<br/>pos 0: 1,-1,0 lệch<br/>pos 1, 2 lệch<br/>pos 3: khớp"]
+    A --> B["pos = 3 + 3 = 6"]
+    B --> C["Nhóm [3,-2,0]<br/>pos 6: khớp"]
+    C --> D["pos = 9"]
+    D --> R(["Hết nhóm → true"])
+```
+
+Luồng xử lý cho mỗi nhóm:
+
+```mermaid
+flowchart TD
+    G["Nhóm g, độ dài k"] --> Q{"pos + k vượt quá nums?"}
+    Q -- "Có" --> F(["false"])
+    Q -- "Không" --> M{"nums[pos..pos+k-1] == g?"}
+    M -- "Không" --> P["pos += 1"] --> Q
+    M -- "Có" --> N["pos += k<br/>sang nhóm tiếp theo"]
+```
+
+Bước `pos += k` (chứ không phải `pos += 1`) là điều đảm bảo hai đoạn không chồng lên nhau.
+
+### Các bước giải
+
+1. Đặt `pos = 0`.
+2. Với mỗi nhóm `g` độ dài `k`: trong khi còn đủ `k` phần tử và đoạn tại `pos` khác `g`, tăng `pos`.
+3. Nếu không còn đủ phần tử, trả về `false`.
+4. Khớp được thì đặt `pos += k`.
+5. Xử lý hết các nhóm thì trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m) trong trường hợp xấu nhất, với m là độ dài nhóm dài nhất; dùng KMP cho từng nhóm thì còn O(n + tổng độ dài các nhóm).
+- **Bộ nhớ:** O(1) thêm (bản Python tạo lát cắt tạm O(m)).
+
+### Sau bài này bạn nên biết
+
+- Khi phải đặt nhiều mẫu theo thứ tự, **khớp sớm nhất** là lựa chọn tham lam đúng; hãy tập lập luận "đổi chỗ" để tự thuyết phục mình.
+- Không chồng lấn nghĩa là nhảy qua cả đoạn vừa khớp.
+- Nhận ra bài so khớp chuỗi trá hình trên mảng số: mọi kỹ thuật chuỗi (KMP, Z, băm lăn) đều dùng được.
+
+### Bài nâng cao gợi ý
+
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): so khớp một mẫu trong chuỗi, nơi để luyện KMP.
+- [392. Is Subsequence](#p0392): cùng tư duy tham lam "khớp sớm nhất", ở mức từng ký tự.
+- [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392): chính là mảng tiền tố của KMP, giúp hiểu vì sao KMP tuyến tính.
+- [459. Repeated Substring Pattern](04-xu-ly-chuoi.md#p0459): một ứng dụng khác của so khớp chuỗi và hàm tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (Knuth–Morris–Pratt Algorithm, String Matching, Two Pointers)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
+- [455. Assign Cookies](#p0455) (Array, Greedy, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Two Pointers)
+
+---
+
+## <a id="p1793"></a>1793. Maximum Score of a Good Subarray
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Stack, Monotonic Stack, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-of-a-good-subarray/) · [Lời giải 4 ngôn ngữ](../../hard/1793-maximum-score-of-a-good-subarray/)
+
+### Bài toán hỏi gì
+
+Điểm của một đoạn con liên tiếp là **giá trị nhỏ nhất** trong đoạn nhân với **độ dài** đoạn. Chỉ xét các đoạn có chứa chỉ số `k`; hãy tìm điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp đầu `i <= k <= j`, giữ min khi kéo dài `j`: O(n²). Với n = 10^5 thì quá chậm.
+- **Nhận diện:** "min × độ dài" chính là diện tích hình chữ nhật lớn nhất trong biểu đồ cột ([84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084)), chỉ thêm điều kiện hình chữ nhật phải phủ cột `k`. Có thể giải bằng ngăn xếp đơn điệu, nhưng điều kiện "phải chứa `k`" gợi ý một cách đơn giản hơn.
+- **Câu hỏi mở khóa:** mọi đoạn hợp lệ đều chứa `k`, vậy sao không **bắt đầu từ `[k, k]` và nới rộng dần**? Mỗi bước phải thêm hoặc phần tử bên trái, hoặc bên phải. Nên chọn bên nào?
+- Chọn **bên lớn hơn**. Lý do: điểm số phụ thuộc vào min, và ta muốn min giảm chậm nhất có thể. Với mỗi mức min `m`, đoạn tốt nhất có min ≥ `m` là đoạn rộng nhất quanh `k` mà mọi phần tử ≥ `m`. Chiến lược "đi về phía lớn hơn" chỉ bước qua một phần tử nhỏ hơn `m` khi cả hai phía đều đã chạm phần tử nhỏ hơn `m`, nên nó luôn đi qua đúng đoạn rộng nhất đó trước khi min tụt xuống dưới `m`.
+- Vậy chỉ cần tính điểm sau mỗi bước nới rộng: n - 1 bước, O(n).
+
+### Kiến thức cần có trước
+
+- Hai con trỏ chạy ra ngoài từ một điểm (giống mở rộng quanh tâm trong bài palindrome).
+- Bài toán hình chữ nhật lớn nhất trong biểu đồ cột [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) để hiểu bản chất "min × độ dài".
+- Lập luận tham lam: chứng minh lựa chọn cục bộ không bỏ lỡ đáp án tối ưu.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 4, 3, 7, 4, 5]`, `k = 3`:
+
+```mermaid
+flowchart TD
+    S["[7] min 7, dài 1 → 7"] --> A["trái 3, phải 4: chọn phải<br/>[7,4] min 4 → 8"]
+    A --> B["trái 3, phải 5: chọn phải<br/>[7,4,5] min 4 → 12"]
+    B --> C["trái 3, hết phải: chọn trái<br/>[3,7,4,5] min 3 → 12"]
+    C --> D["trái 4: [4,3,7,4,5] min 3 → 15"]
+    D --> E["trái 1: cả mảng min 1 → 6"]
+    E --> R(["Đáp án 15"])
+```
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart LR
+    W["Cửa sổ [i, j], min = low"] --> Q{"nums[i-1] >= nums[j+1]?<br/>(ngoài biên coi là -1)"}
+    Q -- "Có" --> L["i -= 1"]
+    Q -- "Không" --> R["j += 1"]
+    L --> U["low = min(low, giá trị mới)<br/>best = max(best, low × (j - i + 1))"]
+    R --> U
+    U --> W
+```
+
+### Các bước giải
+
+1. `i = j = k`, `low = nums[k]`, `best = low`.
+2. Khi cửa sổ còn nới được: lấy `left = nums[i-1]` (hoặc -1 nếu `i = 0`), `right = nums[j+1]` (hoặc -1 nếu `j = n-1`).
+3. Nếu `left >= right` thì nới trái, ngược lại nới phải; cập nhật `low` bằng giá trị vừa thêm.
+4. Cập nhật `best = max(best, low × (j - i + 1))`.
+5. Khi cửa sổ phủ cả mảng, trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bước nới cửa sổ thêm một phần tử.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án **bắt buộc chứa một điểm cố định**, hãy thử nới rộng từ điểm đó bằng hai con trỏ.
+- Tham lam "đi về phía lớn hơn" giữ cho min giảm chậm nhất; hãy tập chứng minh vì sao nó không bỏ sót đoạn tối ưu cho từng mức min.
+- Dùng -1 cho phía đã hết là mẹo gọn: mọi giá trị đều dương nên phía còn lại luôn được chọn.
+- Kiểm tra tràn số: min ≤ 2·10^4 và độ dài ≤ 10^5 nên tích ≤ 2·10^9, vừa trong số nguyên 32 bit có dấu.
+- Cách khác: ngăn xếp đơn điệu tìm biên trái/phải gần nhất nhỏ hơn cho mỗi phần tử, rồi chỉ nhận những đoạn phủ `k`.
+
+### Bài nâng cao gợi ý
+
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): bài gốc "min × độ dài" không có ràng buộc chứa `k`, giải bằng ngăn xếp đơn điệu.
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085): đưa bài biểu đồ cột lên ma trận 0/1.
+- [1856. Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/): thay độ dài bằng tổng đoạn, cần thêm tổng tiền tố.
+- [907. Sum of Subarray Minimums](07-ngan-xep.md#p0907): cùng kỹ thuật tìm phạm vi mà mỗi phần tử là min.
+
+### Bài liên quan (cùng tag)
+
+- [1574. Shortest Subarray to be Removed to Make Array Sorted](#p1574) (Array, Binary Search, Monotonic Stack, Stack, Two Pointers)
+- [42. Trapping Rain Water](#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
+- [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Binary Search, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
+- [654. Maximum Binary Tree](13-cay-nhi-phan.md#p0654) (Array, Cartesian Tree, Monotonic Stack, Stack)

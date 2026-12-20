@@ -76,6 +76,7 @@ flowchart TD
 | 1622 | [Fancy Sequence](#p1622) | Khó | Global affine map with modular inverse |
 | 1656 | [Design an Ordered Stream](#p1656) | Dễ | Array of slots with a moving pointer |
 | 1670 | [Design Front Middle Back Queue](#p1670) | Trung bình | Two balanced deques split at the middle |
+| 1797 | [Design Authentication Manager](#p1797) | Trung bình | Hash map in expiry order with lazy eviction |
 
 ---
 
@@ -165,10 +166,10 @@ flowchart TD
 
 - [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [1797. Design Authentication Manager](#p1797) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
 - [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
-- [1472. Design Browser History](#p1472) (Design, Doubly-Linked List, Linked List)
 
 ---
 
@@ -1204,10 +1205,10 @@ flowchart TD
 
 - [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [1797. Design Authentication Manager](#p1797) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
 - [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
-- [1472. Design Browser History](#p1472) (Design, Doubly-Linked List, Linked List)
 
 ---
 
@@ -1295,10 +1296,10 @@ flowchart TD
 
 - [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [1797. Design Authentication Manager](#p1797) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
 - [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
 - [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
-- [1472. Design Browser History](#p1472) (Design, Doubly-Linked List, Linked List)
 
 ---
 
@@ -3334,12 +3335,12 @@ Giá trị "1/2" thực chất là nghịch đảo của 2 theo modulo; nó số
 
 ### Bài liên quan (cùng tag)
 
+- [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Fermat's Little Theorem, Math, Number Theory)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
 - [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
 - [380. Insert Delete GetRandom O(1)](#p0380) (Design, Math)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Design, Math)
-- [384. Shuffle an Array](19-ngau-nhien-va-lay-mau.md#p0384) (Design, Math)
 
 ---
 
@@ -3512,3 +3513,90 @@ flowchart TD
 - [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Linked List)
 - [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Linked List)
 - [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Linked List)
+
+---
+
+## <a id="p1797"></a>1797. Design Authentication Manager
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/design-authentication-manager/) · [Lời giải 4 ngôn ngữ](../../medium/1797-design-authentication-manager/)
+
+### Bài toán hỏi gì
+
+Thiết kế một bộ quản lý mã xác thực: mỗi mã sống trong một khoảng thời gian cố định kể từ lúc tạo hoặc gia hạn. Cần hỗ trợ tạo mã, gia hạn một mã còn hiệu lực (mã đã hết hạn hoặc không tồn tại thì bỏ qua), và đếm số mã còn hiệu lực tại một thời điểm. Mã hết hạn đúng vào thời điểm đang xét coi như đã hết hạn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu bảng băm `mã → hạn`. Tạo và gia hạn là O(1), nhưng đếm phải quét toàn bộ bảng: O(n) mỗi lần, và bảng phình ra vì mã hết hạn không bao giờ bị xóa.
+- **Câu hỏi then chốt:** có cách nào biết ngay mã nào hết hạn **trước tiên** không? Một hàng đợi ưu tiên theo hạn sẽ làm được, nhưng gia hạn thì phải cập nhật phần tử giữa heap, rất phiền.
+- **Quan sát quyết định:** thời gian trong các lời gọi **tăng dần**, và mọi mã có cùng thời gian sống. Vậy mã nào vừa được tạo hoặc gia hạn thì có hạn **muộn nhất** trong tất cả. Nếu luôn đưa mã đó xuống cuối danh sách, danh sách tự động được **sắp theo hạn**, không cần heap.
+- Thế là ta cần cấu trúc "bảng băm có thứ tự chèn, cho phép chuyển phần tử xuống cuối": `OrderedDict` của Python, `Map` của JS/TS (xóa rồi thêm lại), hay `LinkedList` cộng `Dictionary` trong C#. Mỗi lần gọi, ta **xóa lười** các mã hết hạn ở đầu danh sách.
+
+### Kiến thức cần có trước
+
+- Bảng băm và danh sách liên kết đôi; ý tưởng ghép hai cấu trúc như [146. LRU Cache](#p0146).
+- Phân tích độ phức tạp **khấu hao** (amortized).
+- Đọc kỹ ràng buộc đề bài: thời gian tăng dần là chìa khóa.
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc gồm một danh sách theo thứ tự hạn và một bảng băm trỏ thẳng vào từng nút:
+
+```mermaid
+flowchart LR
+    H["Bảng băm<br/>mã → nút"] -.-> A
+    H -.-> B
+    H -.-> C
+    A["a: hạn 11<br/>(hết hạn sớm nhất)"] --> B["b: hạn 12"] --> C["c: hạn 13<br/>(muộn nhất)"]
+```
+
+Mọi thao tác bắt đầu bằng việc dọn đầu danh sách, sau đó mới làm việc chính:
+
+```mermaid
+flowchart TD
+    S["Lời gọi tại thời điểm t"] --> Q{"Nút đầu có hạn <= t?"}
+    Q -- "Có" --> D["Xóa nút đầu khỏi danh sách và bảng băm"] --> Q
+    Q -- "Không" --> K{"Loại thao tác?"}
+    K -- "generate" --> G["Thêm mã vào cuối, hạn = t + ttl"]
+    K -- "renew" --> R{"Mã còn trong bảng?"}
+    R -- "Có" --> M["Chuyển xuống cuối, hạn = t + ttl"]
+    R -- "Không" --> I(["Bỏ qua"])
+    K -- "count" --> C(["Trả về kích thước bảng"])
+```
+
+Ví dụ với thời gian sống 5: tạo `aaa` lúc 2 (hạn 7); lúc 6 đếm được 1; tạo `bbb` lúc 7 thì `aaa` hết hạn đúng lúc 7 nên bị dọn trước; gia hạn `aaa` lúc 8 bị bỏ qua; gia hạn `bbb` lúc 10 thành hạn 15; lúc 15 đếm được 0 vì hạn bằng đúng thời điểm đang xét.
+
+### Các bước giải
+
+1. Lưu `ttl` và một bảng băm có thứ tự `mã → hạn`.
+2. `evict(t)`: lặp xóa phần tử đầu khi hạn của nó `<= t`.
+3. `generate(id, t)`: gọi `evict(t)`, rồi đặt `id` ở cuối với hạn `t + ttl`.
+4. `renew(id, t)`: gọi `evict(t)`; nếu `id` còn trong bảng, chuyển nó xuống cuối với hạn mới.
+5. `countUnexpiredTokens(t)`: gọi `evict(t)`, trả về kích thước bảng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) khấu hao mỗi lời gọi; mỗi lần thêm mã chỉ dẫn tới tối đa một lần xóa về sau.
+- **Bộ nhớ:** O(số mã còn sống), vì mã hết hạn bị dọn ngay.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc "thời gian tăng dần" thường biến một hàng đợi ưu tiên thành một **hàng đợi thường** (FIFO): phần tử mới luôn ở cuối thứ tự.
+- **Xóa lười** (lazy eviction): không cần hẹn giờ, chỉ dọn khi có lời gọi tới; chi phí được khấu hao.
+- Mẫu "bảng băm + danh sách liên kết đôi" là nền tảng của bộ nhớ đệm LRU; ở đây khóa sắp xếp là hạn thay vì lần dùng gần nhất.
+- Cẩn thận ranh giới: hạn **bằng** thời điểm hiện tại là đã hết hạn, nên điều kiện xóa là `<=`.
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): bộ nhớ đệm LRU, cùng cấu trúc bảng băm cộng danh sách liên kết đôi.
+- [933. Number of Recent Calls](#p0933): đếm lời gọi trong cửa sổ thời gian trượt, cũng dùng hàng đợi và xóa lười.
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981): lưu giá trị theo dấu thời gian tăng dần và tìm kiếm nhị phân.
+- [460. LFU Cache](#p0460): nâng cấp của LRU, cần nhiều danh sách theo tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Hash Table, Linked List)
+- [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
+- [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
+- [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)

@@ -83,6 +83,7 @@ flowchart TD
 | 1504 | [Count Submatrices With All Ones](#p1504) | Trung bình | Column heights per row plus a monotonic stack counting submatrices per bottom-right corner |
 | 1673 | [Find the Most Competitive Subsequence](#p1673) | Trung bình | Monotonic increasing stack with a length budget |
 | 1696 | [Jump Game VI](#p1696) | Trung bình | DP with a monotonic deque over the last k states |
+| 1776 | [Car Fleet II](#p1776) | Khó | Monotonic stack from the front car backwards |
 
 ---
 
@@ -596,12 +597,12 @@ Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đú
 
 ### Bài liên quan (cùng tag)
 
+- [1776. Car Fleet II](#p1776) (Array, Math, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
 - [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Stack)
-- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)
 
 ---
 
@@ -1303,10 +1304,10 @@ flowchart LR
 
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Ordered Set, Stack)
 - [1574. Shortest Subarray to be Removed to Make Array Sorted](02-hai-con-tro.md#p1574) (Array, Binary Search, Monotonic Stack, Stack)
+- [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Binary Search, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
-- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -2128,7 +2129,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1776. Car Fleet II](https://leetcode.com/problems/car-fleet-ii/): hỏi thời điểm mỗi xe va chạm, cần ngăn xếp đơn điệu thật sự.
+- [1776. Car Fleet II](#p1776): hỏi thời điểm mỗi xe va chạm, cần ngăn xếp đơn điệu thật sự.
 - [739. Daily Temperatures](#p0739): mẫu ngăn xếp đơn điệu cơ bản.
 - [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu để tìm phần tử chặn ở hai phía.
 
@@ -2548,8 +2549,8 @@ flowchart LR
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack, Two Pointers)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Stack, Two Pointers)
 - [1574. Shortest Subarray to be Removed to Make Array Sorted](02-hai-con-tro.md#p1574) (Array, Monotonic Stack, Stack, Two Pointers)
+- [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Monotonic Stack, Stack, Two Pointers)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
-- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -3987,3 +3988,92 @@ flowchart LR
 - [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 - [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918) (Array, Dynamic Programming, Monotonic Queue, Queue)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
+
+---
+
+## <a id="p1776"></a>1776. Car Fleet II
+
+**Độ khó:** Khó · **Tag:** Array, Math, Stack, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/car-fleet-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1776-car-fleet-ii/)
+
+### Bài toán hỏi gì
+
+Các xe chạy cùng chiều trên một đường thẳng, được liệt kê từ xe sau cùng tới xe đầu tiên, mỗi xe có vị trí và tốc độ. Khi một xe bắt kịp xe ngay trước, hai xe nhập thành một đoàn và đi tiếp với tốc độ của xe chậm hơn. Với mỗi xe, cho biết thời điểm nó đâm vào xe phía trước lần đầu, hoặc `-1` nếu không bao giờ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng theo sự kiện: tính thời điểm va chạm giữa mọi cặp liền kề, lấy sự kiện sớm nhất, nhập hai xe, tính lại. Làm được với hàng đợi ưu tiên và danh sách liên kết (O(n log n)) nhưng dễ sai ở chi tiết cập nhật.
+- **Quan sát 1:** số phận của một xe chỉ phụ thuộc vào **các xe phía trước** nó; các xe phía sau không bao giờ làm nó chậm lại trước khi va chạm. Vậy hãy xử lý **từ xe đầu đoàn ngược về sau**: khi xét xe `i`, mọi đáp án phía trước đã biết.
+- **Quan sát 2:** xe `i` đâm vào "ai"? Không nhất thiết là xe `i+1` theo nghĩa vật lý ban đầu, vì `i+1` có thể đã nhập vào một đoàn chậm hơn trước khi `i` tới. Ta cần tìm xe `j` phía trước sao cho `i` bắt kịp `j` **trước khi `j` kịp va chạm** với ai khác.
+- **Quan sát 3 (loại bỏ vĩnh viễn):** một đoàn chỉ có thể chậm đi, không bao giờ nhanh lên. Nên nếu `i` không nhanh hơn `j`, `i` không bao giờ đuổi kịp `j` hay đoàn của `j`, và mọi xe phía sau `i` sẽ đụng `i` trước khi chạm `j`. Tương tự, nếu `i` chỉ đuổi kịp `j` sau lúc `j` đã nhập đoàn, thì `j` hết vai trò. Cả hai trường hợp: **bỏ `j` khỏi danh sách ứng viên mãi mãi**.
+- Danh sách ứng viên thêm vào và loại ra ở cùng một đầu, đó chính là **ngăn xếp đơn điệu**. Mỗi xe vào và ra tối đa một lần nên tổng chi phí O(n).
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và mẫu ngăn xếp đơn điệu (xem [84. Largest Rectangle in Histogram](#p0084), [42. Trapping Rain Water](02-hai-con-tro.md#p0042)).
+- Bài toán gặp nhau cơ bản: thời gian đuổi kịp `= khoảng cách / hiệu vận tốc`.
+- So sánh số thực và cách trả về `-1` như giá trị đặc biệt.
+
+### Ý tưởng và sơ đồ
+
+Với xe `i` và đỉnh ngăn xếp `j`:
+
+```mermaid
+flowchart TD
+    A["Xét xe i, nhìn đỉnh ngăn xếp j"] --> E{"Ngăn xếp rỗng?"}
+    E -- "Có" --> N["đáp án i = -1"]
+    E -- "Không" --> S{"tốc độ i <= tốc độ j?"}
+    S -- "Có: không bao giờ đuổi kịp" --> P1["Bỏ j"] --> E
+    S -- "Không" --> T["t = (vị trí j - vị trí i) / (tốc độ i - tốc độ j)"]
+    T --> C{"j đã va chạm trước t?<br/>(đáp án j khác -1 và nhỏ hơn t)"}
+    C -- "Có: j đã nhập đoàn chậm hơn" --> P2["Bỏ j"] --> E
+    C -- "Không" --> OK["đáp án i = t"]
+    N --> PUSH(["Đẩy i vào ngăn xếp"])
+    OK --> PUSH
+```
+
+Lần theo ví dụ `[[3,4],[5,4],[6,3],[9,1]]` (vị trí, tốc độ), xét từ xe 3 về xe 0:
+
+```mermaid
+flowchart LR
+    X3["Xe 3 (9, 1)<br/>ngăn xếp rỗng<br/>đáp án -1"] --> X2["Xe 2 (6, 3)<br/>đuổi xe 3: t = 3/2 = 1.5<br/>xe 3 không va chạm: nhận 1.5"]
+    X2 --> X1["Xe 1 (5, 4)<br/>đuổi xe 2: t = 1/1 = 1<br/>1 < 1.5: nhận 1"]
+    X1 --> X0["Xe 0 (3, 4)<br/>xe 1 cùng tốc độ: bỏ<br/>đuổi xe 2: t = 3/1 = 3 > 1.5: bỏ<br/>đuổi xe 3: t = 6/3 = 2: nhận 2"]
+```
+
+Kết quả `[2, 1, 1.5, -1]`. Ở xe 0, ứng viên đúng là xe 3, đầu đoàn mà xe 1 và xe 2 đã nhập vào; ngăn xếp tìm ra nó sau khi loại hai ứng viên sai.
+
+### Các bước giải
+
+1. Khởi tạo `answer` toàn `-1` và một ngăn xếp rỗng chứa chỉ số xe.
+2. Duyệt `i` từ `n - 1` về `0`:
+   - Trong khi ngăn xếp không rỗng: lấy đỉnh `j`. Nếu `i` không nhanh hơn `j`, bỏ `j`. Ngược lại tính `t`; nếu `j` có đáp án khác `-1` và đáp án đó nhỏ hơn `t`, bỏ `j`; nếu không, gán `answer[i] = t` và dừng.
+   - Đẩy `i` vào ngăn xếp.
+3. Trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi xe được đẩy và lấy ra khỏi ngăn xếp nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp và mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án của một phần tử chỉ phụ thuộc vào một phía, hãy **duyệt từ phía đó** để có sẵn thông tin.
+- Lập luận "loại vĩnh viễn" là linh hồn của ngăn xếp đơn điệu: phải chứng minh được phần tử bị loại vô dụng cho **mọi** phần tử xét sau, không chỉ phần tử hiện tại.
+- Cẩn thận dấu bằng: hai xe cùng tốc độ không bao giờ gặp; thời điểm `t` đúng bằng lúc `j` va chạm vẫn hợp lệ (ba xe gặp nhau cùng lúc).
+- Trong C#, nhớ ép kiểu sang `double` trước khi chia để không bị chia nguyên.
+
+### Bài nâng cao gợi ý
+
+- [853. Car Fleet](#p0853): phiên bản dễ hơn, chỉ đếm số đoàn tới đích; cũng sắp theo vị trí và xét từ đầu đoàn.
+- [735. Asteroid Collision](#p0735): va chạm giữa các vật thể mô phỏng bằng ngăn xếp.
+- [2211. Count Collisions on a Road](https://leetcode.com/problems/count-collisions-on-a-road/): đếm va chạm của xe đi hai chiều, luyện lập luận "ai sẽ dừng lại".
+- [84. Largest Rectangle in Histogram](#p0084): bài kinh điển của ngăn xếp đơn điệu, cùng ý loại bỏ ứng viên vô dụng.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [150. Evaluate Reverse Polish Notation](#p0150) (Array, Math, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)

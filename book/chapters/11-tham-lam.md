@@ -106,6 +106,11 @@ flowchart TD
 | 1663 | [Smallest String With A Given Numeric Value](#p1663) | Trung bình | Greedy: start with all 'a', pour the rest into the right end |
 | 1665 | [Minimum Initial Energy to Finish Tasks](#p1665) | Khó | Greedy: sort by slack (minimum - actual), exchange argument |
 | 1686 | [Stone Game VI](#p1686) | Trung bình | Greedy by combined value a + b |
+| 1701 | [Average Waiting Time](#p1701) | Trung bình | Simulate the chef's clock in one pass |
+| 1710 | [Maximum Units on a Truck](#p1710) | Dễ | Greedy: sort by units per box, fill from the top |
+| 1753 | [Maximum Score From Removing Stones](#p1753) | Trung bình | Greedy math: largest pile versus the other two |
+| 1775 | [Equal Sum Arrays With Minimum Number of Operations](#p1775) | Trung bình | Greedy on counted gains, largest first |
+| 1798 | [Maximum Number of Consecutive Values You Can Make](#p1798) | Trung bình | Sort and grow the reachable prefix |
 
 ---
 
@@ -778,7 +783,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1798. Maximum Number of Consecutive Values You Can Make](https://leetcode.com/problems/maximum-number-of-consecutive-values-you-can-make/): cùng bất biến `[0, miss)`, đếm tầm với thay vì vá.
+- [1798. Maximum Number of Consecutive Values You Can Make](#p1798): cùng bất biến `[0, miss)`, đếm tầm với thay vì vá.
 - [2952. Minimum Number of Coins to be Added](https://leetcode.com/problems/minimum-number-of-coins-to-be-added/): gần như cùng bài, mảng chưa sắp xếp.
 - [45. Jump Game II](#p0045): một dạng tham lam "mở rộng tầm với" khác trên mảng.
 
@@ -869,11 +874,11 @@ Lưu ý ở bước số 0: `first = 0` đứng sau `second = 4` về vị trí,
 ### Bài liên quan (cùng tag)
 
 - [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Greedy, Longest Increasing Subsequence)
+- [1713. Minimum Operations to Make a Subsequence](08-tim-kiem-nhi-phan.md#p1713) (Array, Greedy, Longest Increasing Subsequence)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [45. Jump Game II](#p0045) (Array, Greedy)
 - [55. Jump Game](#p0055) (Array, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
-- [134. Gas Station](#p0134) (Array, Greedy)
 
 ---
 
@@ -2928,7 +2933,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [724. Find Pivot Index](18-mang-cong-don-va-cay-fenwick.md#p0724): dùng tổng tiền tố để tìm điểm chia mảng thành hai phần cân bằng.
-- [1712. Ways to Split Array Into Three Subarrays](https://leetcode.com/problems/ways-to-split-array-into-three-subarrays/): cũng chia ba đoạn liên tiếp, nhưng điều kiện là bất đẳng thức và phải **đếm** số cách, cần tìm nhị phân hoặc hai con trỏ.
+- [1712. Ways to Split Array Into Three Subarrays](18-mang-cong-don-va-cay-fenwick.md#p1712): cũng chia ba đoạn liên tiếp, nhưng điều kiện là bất đẳng thức và phải **đếm** số cách, cần tìm nhị phân hoặc hai con trỏ.
 - [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): chia thành hai phần bằng nhau nhưng không cần liên tiếp, trở thành bài quy hoạch động cái túi.
 
 ### Bài liên quan (cùng tag)
@@ -3090,7 +3095,7 @@ flowchart TD
 
 - [2611. Mice and Cheese](https://leetcode.com/problems/mice-and-cheese/): cùng mẫu "mọi thứ về mốc B, chọn k chênh lệch tốt nhất".
 - [455. Assign Cookies](02-hai-con-tro.md#p0455): tham lam ghép cặp sau khi sắp xếp.
-- [1710. Maximum Units on a Truck](https://leetcode.com/problems/maximum-units-on-a-truck/): tham lam theo một khoá sắp xếp đơn giản với giới hạn số lượng.
+- [1710. Maximum Units on a Truck](#p1710): tham lam theo một khoá sắp xếp đơn giản với giới hạn số lượng.
 
 ### Bài liên quan (cùng tag)
 
@@ -3435,8 +3440,8 @@ Vì có nhiều ma trận đúng, bộ kiểm thử dùng bộ kiểm tra riêng
 - [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
 - [1536. Minimum Swaps to Arrange a Binary Grid](#p1536) (Array, Greedy, Matrix)
 - [1605. Find Valid Matrix Given Row and Column Sums](#p1605) (Array, Greedy, Matrix)
+- [1727. Largest Submatrix With Rearrangements](12-ma-tran-khoang-mo-phong.md#p1727) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 
 ---
 
@@ -3846,7 +3851,7 @@ Nếu ngày 2 ta lỡ chọn sự kiện hạn 3 thay vì hạn 2, sự kiện h
 ### Bài nâng cao gợi ý
 
 - [630. Course Schedule III](#p0630): khóa học có thời lượng và hạn chót, dùng max-heap để "đổi" khóa dài nhất.
-- [1751. Maximum Number of Events That Can Be Attended II](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/): sự kiện có giá trị, chọn tối đa `k` cái, chuyển sang quy hoạch động + tìm kiếm nhị phân.
+- [1751. Maximum Number of Events That Can Be Attended II](10-quy-hoach-dong.md#p1751): sự kiện có giá trị, chọn tối đa `k` cái, chuyển sang quy hoạch động + tìm kiếm nhị phân.
 - [435. Non-overlapping Intervals](#p0435): tham lam theo điểm kết thúc sớm nhất trên các khoảng.
 
 ### Bài liên quan (cùng tag)
@@ -4195,7 +4200,7 @@ flowchart TD
 - [1029. Two City Scheduling](#p1029): tham lam sau khi sắp xếp theo "chênh lệch lợi ích".
 - [1383. Maximum Performance of a Team](#p1383): sắp xếp theo một tiêu chí, duyệt và giữ phần tốt nhất của tiêu chí còn lại.
 - [1005. Maximize Sum Of Array After K Negations](#p1005): tham lam trên mảng đã sắp xếp, chú ý dấu âm dương.
-- [1751. Maximum Number of Events That Can Be Attended II](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/): chọn tập con có thứ tự thời gian, ở đây buộc phải dùng DP.
+- [1751. Maximum Number of Events That Can Be Attended II](10-quy-hoach-dong.md#p1751): chọn tập con có thứ tự thời gian, ở đây buộc phải dùng DP.
 
 ### Bài liên quan (cùng tag)
 
@@ -5019,8 +5024,8 @@ flowchart LR
 - [861. Score After Flipping Matrix](#p0861) (Array, Greedy, Matrix)
 - [1253. Reconstruct a 2-Row Binary Matrix](#p1253) (Array, Greedy, Matrix)
 - [1605. Find Valid Matrix Given Row and Column Sums](#p1605) (Array, Greedy, Matrix)
+- [1727. Largest Submatrix With Rearrangements](12-ma-tran-khoang-mo-phong.md#p1727) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 
 ---
 
@@ -5991,3 +5996,402 @@ flowchart TD
 - [1406. Stone Game III](10-quy-hoach-dong.md#p1406) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1561. Maximum Number of Coins You Can Get](#p1561) (Array, Game Theory, Greedy, Math, Sorting)
 - [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Array, Greedy, Heap (Priority Queue), Math, Sorting)
+
+---
+
+## <a id="p1701"></a>1701. Average Waiting Time
+
+**Độ khó:** Trung bình · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/average-waiting-time/) · [Lời giải 4 ngôn ngữ](../../medium/1701-average-waiting-time/)
+
+### Bài toán hỏi gì
+
+Một đầu bếp nấu lần lượt từng đơn theo đúng thứ tự khách đến, mỗi lúc chỉ nấu một món. Mỗi khách có thời điểm đến và thời gian nấu món của họ; thời gian chờ của khách tính từ lúc đến tới lúc nhận món. Hãy tính thời gian chờ trung bình của tất cả khách.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng giây trên trục thời gian, hoặc với mỗi khách đi tính lại xem các khách trước kết thúc lúc nào. Cách thứ hai dễ thành O(n²), cách thứ nhất phụ thuộc vào độ lớn thời gian chứ không phải số khách.
+- **Câu hỏi then chốt:** để biết khách thứ `i` nhận món lúc nào, ta cần nhớ gì về *toàn bộ quá khứ*? Câu trả lời: chỉ **một con số**, thời điểm đầu bếp rảnh tay. Mọi chi tiết khác của các khách trước đều không còn ảnh hưởng.
+- Khi có con số đó, món của khách `i` bắt đầu lúc `max(rảnh, đến)`: hoặc đầu bếp đang ngồi chơi chờ khách, hoặc khách phải xếp hàng chờ đầu bếp. Món xong sau thêm `prep`, và đó cũng là thời điểm rảnh mới.
+- Đây là bài **mô phỏng với trạng thái tối giản**: xác định trạng thái nhỏ nhất đủ để đi tiếp, rồi cập nhật nó trong một lượt.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng một lượt và cộng dồn.
+- Hàm `max` để gộp hai điều kiện "phải chờ ai".
+- Ý thức về tràn số: tổng thời gian chờ có thể vượt 2^31 (trong C# dùng `long`).
+
+### Ý tưởng và sơ đồ
+
+Biến `clock` là lúc đầu bếp rảnh. Với mỗi khách `(đến, nấu)`:
+
+```mermaid
+flowchart TD
+    A["Khách tiếp theo (đến, nấu)"] --> Q{"clock < đến?"}
+    Q -- "Có: bếp đang rảnh" --> B["Bắt đầu = đến"]
+    Q -- "Không: khách phải xếp hàng" --> C["Bắt đầu = clock"]
+    B --> D["clock = bắt đầu + nấu"]
+    C --> D
+    D --> E["chờ += clock - đến"]
+    E --> A
+```
+
+Lần theo ví dụ ba khách `[1,2], [2,5], [4,3]`:
+
+```mermaid
+flowchart LR
+    S["clock = 0"] --> K1["Khách 1 đến lúc 1<br/>bắt đầu 1, xong 3<br/>chờ 2"]
+    K1 --> K2["Khách 2 đến lúc 2<br/>bắt đầu 3, xong 8<br/>chờ 6"]
+    K2 --> K3["Khách 3 đến lúc 4<br/>bắt đầu 8, xong 11<br/>chờ 7"]
+    K3 --> R(["Tổng 15, trung bình 5"])
+```
+
+Chú ý thời gian chờ gồm **cả lúc nấu món của chính mình**, nên luôn ít nhất bằng `nấu`.
+
+### Các bước giải
+
+1. Đặt `clock = 0`, `tổng = 0`.
+2. Với mỗi khách `(đến, nấu)` theo thứ tự: `clock = max(clock, đến) + nấu`, rồi cộng `clock - đến` vào `tổng`.
+3. Trả về `tổng / n` dưới dạng số thực.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi khách xử lý đúng một lần.
+- **Bộ nhớ:** O(1), chỉ giữ hai biến.
+
+### Sau bài này bạn nên biết
+
+- Với bài mô phỏng, hãy hỏi "**trạng thái nhỏ nhất** cần mang theo là gì?". Ở đây chỉ là một thời điểm, nên lời giải gọn và nhanh.
+- Mẫu `bắt đầu = max(lúc tài nguyên rảnh, lúc yêu cầu đến)` xuất hiện trong rất nhiều bài lập lịch (CPU, máy chủ, phòng họp).
+- Cẩn thận tràn số khi cộng dồn nhiều giá trị lớn, và nhớ chia ra số thực (trong C#, ép kiểu trước khi chia).
+
+### Bài nâng cao gợi ý
+
+- [1834. Single-Threaded CPU](https://leetcode.com/problems/single-threaded-cpu/): vẫn một bộ xử lý, nhưng được chọn việc ngắn nhất trong số việc đã đến, cần thêm hàng đợi ưu tiên.
+- [1882. Process Tasks Using Servers](https://leetcode.com/problems/process-tasks-using-servers/): nhiều "đầu bếp" cùng lúc, mỗi lúc phải chọn máy chủ rảnh phù hợp bằng hai heap.
+- [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): lập lịch nhiều phòng, cuộc họp phải dời khi hết phòng; cùng ý "bắt đầu = max(rảnh, đến)".
+- [621. Task Scheduler](#p0621): một bộ xử lý với thời gian nghỉ bắt buộc giữa các việc giống nhau.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](12-ma-tran-khoang-mo-phong.md#p0289) (Array, Simulation)
+- [495. Teemo Attacking](12-ma-tran-khoang-mo-phong.md#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](12-ma-tran-khoang-mo-phong.md#p0498) (Array, Simulation)
+
+---
+
+## <a id="p1710"></a>1710. Maximum Units on a Truck
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-units-on-a-truck/) · [Lời giải 4 ngôn ngữ](../../easy/1710-maximum-units-on-a-truck/)
+
+### Bài toán hỏi gì
+
+Có nhiều loại hộp, mỗi loại cho biết số hộp hiện có và số đơn vị hàng trong mỗi hộp. Xe tải chở được tối đa một số hộp nhất định. Hỏi xe chở được nhiều nhất bao nhiêu đơn vị hàng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn số hộp từ mỗi loại, giống bài cái túi (knapsack): quá nhiều tổ hợp.
+- **Quan sát then chốt:** mọi hộp đều chiếm **đúng một chỗ** trên xe, bất kể loại nào. Vậy mỗi chỗ trống đáng giá đúng bằng số đơn vị của hộp đặt vào đó. Không có sự đánh đổi "hộp to nhưng nặng" như knapsack thật.
+- Khi mọi vật cùng trọng lượng, tham lam là tối ưu: luôn lấp chỗ trống bằng hộp **nhiều đơn vị nhất** còn lại. Nếu một phương án tối ưu dùng hộp kém hơn trong khi còn hộp tốt hơn, đổi hai hộp cho nhau chỉ làm tổng tăng hoặc giữ nguyên (lập luận trao đổi).
+- Vì vậy: sắp xếp các loại theo số đơn vị mỗi hộp giảm dần, lấy lần lượt cho tới khi đầy xe.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng theo một khóa (ở đây là phần tử thứ hai của mỗi cặp).
+- Tư duy tham lam và lập luận trao đổi (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: các loại `[số hộp, đơn vị] = [5,10], [2,5], [4,7], [3,9]`, xe chở 10 hộp. Sau khi sắp xếp: `[5,10], [3,9], [4,7], [2,5]`.
+
+```mermaid
+flowchart LR
+    A["Lấy 5 hộp loại 10<br/>+50, còn 5 chỗ"] --> B["Lấy 3 hộp loại 9<br/>+27, còn 2 chỗ"]
+    B --> C["Lấy 2 hộp loại 7<br/>+14, còn 0 chỗ"]
+    C --> R(["Tổng 91"])
+```
+
+Vòng lặp tham lam:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp theo đơn vị/hộp giảm dần"] --> L{"Còn loại hộp và còn chỗ?"}
+    L -- "Có" --> T["take = min(số hộp, chỗ còn lại)<br/>tổng += take × đơn vị"]
+    T --> L
+    L -- "Không" --> R(["Trả về tổng"])
+```
+
+### Các bước giải
+
+1. Sắp xếp các loại hộp theo số đơn vị mỗi hộp, lớn trước.
+2. Với từng loại, lấy `min(số hộp, chỗ còn lại)` hộp, cộng số đơn vị tương ứng.
+3. Dừng khi xe đầy hoặc hết hộp; trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log m) cho việc sắp xếp `m` loại hộp.
+- **Bộ nhớ:** O(m) cho bản sao đã sắp xếp (O(1) thêm nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Nhận ra khi nào "cái túi" thực ra **không phải** cái túi: nếu mọi vật cùng trọng lượng (hoặc được cắt nhỏ tùy ý), tham lam theo giá trị là đủ.
+- Có thể thay sắp xếp bằng **đếm** (counting sort) vì số đơn vị mỗi hộp nhỏ, đưa về O(m + giá trị lớn nhất).
+
+### Bài nâng cao gợi ý
+
+- [455. Assign Cookies](02-hai-con-tro.md#p0455): tham lam sau khi sắp xếp, ghép hai danh sách.
+- [1833. Maximum Ice Cream Bars](https://leetcode.com/problems/maximum-ice-cream-bars/): cùng mẫu "lấy rẻ nhất trước", có thể dùng counting sort.
+- [1029. Two City Scheduling](#p1029): tham lam theo một khóa sắp xếp khéo hơn (chênh lệch chi phí).
+- [2279. Maximum Bags With Full Capacity of Rocks](https://leetcode.com/problems/maximum-bags-with-full-capacity-of-rocks/): sắp xếp theo phần còn thiếu rồi lấp dần.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1753"></a>1753. Maximum Score From Removing Stones
+
+**Độ khó:** Trung bình · **Tag:** Math, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-from-removing-stones/) · [Lời giải 4 ngôn ngữ](../../medium/1753-maximum-score-from-removing-stones/)
+
+### Bài toán hỏi gì
+
+Có ba đống sỏi. Mỗi lượt, lấy một viên từ **hai đống khác nhau** (đều còn sỏi) và được một điểm. Trò chơi dừng khi còn ít hơn hai đống có sỏi. Hỏi điểm tối đa.
+
+### Cách nghĩ
+
+- **Mô phỏng tham lam:** mỗi lượt lấy từ hai đống lớn nhất (dùng heap). Cách này đúng, nhưng với mỗi đống tới 10^5 viên thì phải mô phỏng tới 1,5·10^5 lượt; chấp nhận được, nhưng ta có thể làm tốt hơn bằng cách hỏi: *điểm tối đa bị chặn bởi điều gì?*
+- **Chặn thứ nhất:** mỗi lượt tiêu đúng 2 viên, nên điểm không thể vượt `tổng / 2`.
+- **Chặn thứ hai:** sắp `x ≤ y ≤ z`. Mỗi lượt có ít nhất một viên **không** đến từ `z`, nên số lượt không thể vượt `x + y`.
+- Vậy đáp án ≤ `min(x + y, (x + y + z) / 2)`. Câu hỏi còn lại: có luôn đạt được chặn này không?
+  - Nếu `z ≥ x + y`: ghép mỗi viên của `x` và `y` với một viên của `z`, được đúng `x + y` lượt.
+  - Nếu `z < x + y`: luôn lấy từ hai đống lớn nhất thì các đống được "san bằng" dần, cuối cùng còn lại nhiều nhất 1 viên, tức là đạt `tổng / 2` làm tròn xuống.
+- Hai chặn trùng nhau ở `z = x + y`, nên công thức gọn là: `z ≥ x + y` thì `x + y`, ngược lại `(x + y + z) // 2`.
+
+### Kiến thức cần có trước
+
+- Lập luận bằng **chặn trên** rồi chỉ ra cách đạt được chặn đó.
+- Hàng đợi ưu tiên (heap), nếu muốn kiểm chứng bằng mô phỏng.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Sắp xếp: x <= y <= z"] --> Q{"z >= x + y?"}
+    Q -- "Có: đống lớn áp đảo" --> A(["Đáp án x + y<br/>mỗi lượt đều dùng z"])
+    Q -- "Không: các đống cân bằng được" --> B(["Đáp án (x + y + z) // 2<br/>cuối cùng dư tối đa 1 viên"])
+```
+
+Ví dụ `(4, 4, 6)`: `6 < 8` nên đáp án là `14 // 2 = 7`. Mô phỏng "lấy từ hai đống lớn nhất" cho thấy điều đó:
+
+```mermaid
+flowchart LR
+    A["(4, 4, 6)"] --> B["(4, 3, 5)"] --> C["(3, 3, 4)"] --> D["(3, 2, 3)"] --> E["(2, 2, 2)"] --> F["(2, 1, 1)"] --> G["(1, 1, 0)"] --> H["(0, 0, 0)"]
+    H --> R(["7 lượt, không dư viên nào"])
+```
+
+Ví dụ `(1, 8, 8)`: `8 < 9` nên đáp án `17 // 2 = 8`, dư đúng một viên.
+
+### Các bước giải
+
+1. Sắp ba số thành `x ≤ y ≤ z`.
+2. Nếu `z ≥ x + y`, trả về `x + y`.
+3. Ngược lại trả về `(x + y + z) // 2`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"phần tử lớn nhất áp đảo phần còn lại"**: nếu phần tử lớn nhất không vượt tổng các phần tử khác thì có thể ghép cặp gần như hoàn hảo; nếu vượt thì nó là nút thắt.
+- Khi lời giải tham lam có vẻ đúng, hãy tìm **chặn trên** rồi chứng minh tham lam đạt chặn: vừa nhanh hơn vừa chắc chắn hơn.
+- Mô phỏng bằng heap là cách kiểm tra công thức trên dữ liệu nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [1953. Maximum Number of Weeks for Which You Can Work](https://leetcode.com/problems/maximum-number-of-weeks-for-which-you-can-work/): cùng mẫu "phần tử lớn nhất so với tổng phần còn lại" cho nhiều đống.
+- [767. Reorganize String](#p0767): sắp xếp lại để không có hai ký tự kề nhau giống nhau, điều kiện là ký tự nhiều nhất không áp đảo.
+- [621. Task Scheduler](#p0621): số khe trống phụ thuộc vào tác vụ xuất hiện nhiều nhất.
+
+### Bài liên quan (cùng tag)
+
+- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Greedy, Heap (Priority Queue), Math)
+- [1686. Stone Game VI](#p1686) (Greedy, Heap (Priority Queue), Math)
+- [264. Ugly Number II](10-quy-hoach-dong.md#p0264) (Heap (Priority Queue), Math)
+- [420. Strong Password Checker](04-xu-ly-chuoi.md#p0420) (Greedy, Heap (Priority Queue))
+- [502. IPO](#p0502) (Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](#p0621) (Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p1775"></a>1775. Equal Sum Arrays With Minimum Number of Operations
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-sum-arrays-with-minimum-number-of-operations/) · [Lời giải 4 ngôn ngữ](../../medium/1775-equal-sum-arrays-with-minimum-number-of-operations/)
+
+### Bài toán hỏi gì
+
+Hai mảng chỉ chứa các giá trị từ 1 đến 6. Mỗi thao tác đổi một phần tử bất kỳ (ở mảng nào cũng được) thành một giá trị bất kỳ từ 1 đến 6. Tìm số thao tác ít nhất để tổng hai mảng bằng nhau, hoặc -1 nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử đổi từng phần tử, BFS trên trạng thái... quá lớn. Cần hiểu bản chất của một thao tác.
+- **Chỉ có khoảng chênh lệch là quan trọng.** Gọi mảng có tổng nhỏ là "phía thấp", `diff` là hiệu hai tổng. Mỗi thao tác hữu ích hoặc **nâng** một phần tử phía thấp, hoặc **hạ** một phần tử phía cao.
+- **Mỗi phần tử mang một "mức thu hẹp tối đa":** phần tử `x` phía thấp đổi thành 6 thu hẹp được `6 − x`; phần tử `y` phía cao đổi thành 1 thu hẹp được `y − 1`. Mỗi mức nằm trong 0..5, và ta có thể dùng ít hơn mức tối đa (đổi thành giá trị trung gian), nên **vượt quá không bao giờ là vấn đề**.
+- **Câu hỏi then chốt:** muốn ít thao tác nhất để tổng các mức đạt `diff`? Rõ ràng là **lấy mức lớn trước** (tham lam). Lập luận trao đổi: nếu phương án tối ưu dùng mức nhỏ trong khi còn mức lớn chưa dùng, thay vào không làm tăng số thao tác.
+- **Không cần sắp xếp:** mức chỉ có 6 giá trị, nên đếm số phần tử theo từng mức (counting) rồi đi từ 5 xuống 1.
+- **Khi nào vô vọng?** Khi một mảng dài gấp hơn 6 lần mảng kia: tổng nhỏ nhất của mảng dài (toàn 1) vẫn lớn hơn tổng lớn nhất của mảng ngắn (toàn 6).
+
+### Kiến thức cần có trước
+
+- Tham lam và lập luận trao đổi (exchange argument).
+- Đếm bằng mảng tần suất thay cho sắp xếp khi miền giá trị nhỏ.
+- Phép chia làm tròn lên: `ceil(a / b) = (a + b − 1) / b`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums1 = [1,2,3,4,5,6]` (tổng 21), `nums2 = [1,1,2,2,2,2]` (tổng 10). Phía thấp là `nums2`, `diff = 11`.
+
+```mermaid
+flowchart LR
+    A["Phía thấp [1,1,2,2,2,2]<br/>mức 6−x: 5,5,4,4,4,4"] --> C["Bảng đếm mức<br/>5:3 4:4 3:1 2:1 1:1 0:1"]
+    B["Phía cao [1,2,3,4,5,6]<br/>mức y−1: 0,1,2,3,4,5"] --> C
+    C --> D["Lấy mức 5: cần ceil(11/5) = 3,<br/>có 3 → dùng 3, diff = 11 − 15 ≤ 0"]
+    D --> R(["Đáp án 3"])
+```
+
+Vòng tham lam tổng quát:
+
+```mermaid
+flowchart TD
+    S["g = 5"] --> Q{"diff ≤ 0 hoặc g = 0?"}
+    Q -- "Có" --> E(["Trả về ops"])
+    Q -- "Không" --> T["take = min(cnt[g], ceil(diff / g))<br/>ops += take; diff −= take·g"]
+    T --> G["g = g − 1"] --> Q
+```
+
+### Các bước giải
+
+1. Nếu `6·len(a) < len(b)` (theo một trong hai chiều) thì trả về -1.
+2. Đổi chỗ để `nums1` có tổng nhỏ hơn; `diff = sum2 − sum1`.
+3. Đếm mức: `6 − x` cho mỗi `x` trong `nums1`, `y − 1` cho mỗi `y` trong `nums2`.
+4. Với `g` từ 5 về 1: dùng `min(cnt[g], ceil(diff/g))` thao tác, giảm `diff`.
+5. Khi `diff ≤ 0`, trả về số thao tác đã dùng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): một lượt tính tổng và đếm, rồi 5 bước.
+- **Bộ nhớ:** O(1), sáu bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Quy một thao tác phức tạp về **"đóng góp" của từng phần tử** vào mục tiêu chung, rồi tham lam theo đóng góp lớn nhất.
+- Khi miền giá trị nhỏ, **counting sort / bucket** thay cho sắp xếp O(n log n).
+- Kiểm tra trường hợp bất khả **trước**, bằng cận trên và cận dưới của tổng.
+- Lấy một phần của mức cuối cùng là hợp lệ vì giá trị mới có thể chọn tự do, nên dùng `ceil` chứ không cần khớp chính xác.
+
+### Bài nâng cao gợi ý
+
+- [1785. Minimum Elements to Add to Form a Given Sum](05-toan-va-bit.md#p1785): cùng tư duy "mỗi bước thu hẹp tối đa bao nhiêu", dạng đơn giản hơn.
+- [1551. Minimum Operations to Make Array Equal](05-toan-va-bit.md#p1551): cân bằng tổng bằng thao tác chuyển giá trị, cần tính công thức.
+- [2541. Minimum Operations to Make Array Equal II](https://leetcode.com/problems/minimum-operations-to-make-array-equal-ii/): thao tác tác động lên hai mảng, phải kiểm tra điều kiện khả thi trước khi đếm.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Counting, Greedy, Hash Table)
+- [1054. Distant Barcodes](#p1054) (Array, Counting, Greedy, Hash Table)
+- [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Counting, Greedy, Hash Table)
+- [1481. Least Number of Unique Integers after K Removals](01-mang-va-bang-bam.md#p1481) (Array, Counting, Greedy, Hash Table)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p1798"></a>1798. Maximum Number of Consecutive Values You Can Make
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-consecutive-values-you-can-make/) · [Lời giải 4 ngôn ngữ](../../medium/1798-maximum-number-of-consecutive-values-you-can-make/)
+
+### Bài toán hỏi gì
+
+Có một túi đồng xu, mỗi đồng dùng tối đa một lần. Bắt đầu từ 0, hỏi có thể tạo ra **liên tiếp** bao nhiêu giá trị `0, 1, 2, ...` (đếm cả 0) bằng tổng của một số đồng xu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tính tập mọi tổng con (giống bài cái túi) rồi tìm giá trị nhỏ nhất bị thiếu. Với 4·10^4 đồng xu, tổng có thể tới hơn 10^9: không khả thi.
+- **Câu hỏi mở khóa:** giả sử đã chắc chắn tạo được mọi giá trị trong `[0, reach)`. Thêm một đồng xu `c` thì tạo được thêm những gì? Lấy mọi tổng cũ cộng thêm `c`: được cả khoảng `[c, c + reach)`.
+  - Nếu `c <= reach`, khoảng mới nối liền (hoặc chồng lên) khoảng cũ, nên giờ tạo được `[0, reach + c)`.
+  - Nếu `c > reach`, giá trị `reach` vẫn không tạo được: mọi đồng xu khác lớn hơn hoặc đã dùng, và các tổng nhỏ hơn đều chưa đủ.
+- Để mỗi đồng xu có cơ hội tốt nhất được "nối vào", xét đồng xu từ **nhỏ đến lớn**. Khi gặp đồng xu đầu tiên lớn hơn `reach` thì mọi đồng sau còn lớn hơn nữa, nên dừng được ngay.
+- Ta không cần biết **cách** tạo từng tổng, chỉ cần một bất biến về khoảng liên tục. Đó là điểm làm bài này từ quy hoạch động thành tham lam O(n log n).
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Lập luận bằng **bất biến** (invariant): một mệnh đề luôn đúng sau mỗi bước lặp.
+- Bài [330. Patching Array](#p0330) dùng đúng bất biến này.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `coins = [1, 4, 10, 3, 1]`, sau khi sắp xếp là `[1, 1, 3, 4, 10]`:
+
+```mermaid
+flowchart LR
+    S["reach = 1<br/>tạo được [0, 1)"] --> A["c = 1 ≤ 1<br/>reach = 2"]
+    A --> B["c = 1 ≤ 2<br/>reach = 3"]
+    B --> C["c = 3 ≤ 3<br/>reach = 6"]
+    C --> D["c = 4 ≤ 6<br/>reach = 10"]
+    D --> E["c = 10 ≤ 10<br/>reach = 20"]
+    E --> R(["Tạo được 0..19: đáp án 20"])
+```
+
+Vì sao `c <= reach` là điều kiện nối liền:
+
+```mermaid
+flowchart TD
+    O["Khoảng cũ: 0 ... reach - 1"] --> N["Cộng c vào mọi tổng cũ:<br/>c ... c + reach - 1"]
+    N --> Q{"c <= reach?"}
+    Q -- "Có: hai khoảng chạm nhau" --> M["Khoảng mới: 0 ... reach + c - 1"]
+    Q -- "Không: hở ở giá trị reach" --> X(["Dừng, đáp án là reach"])
+```
+
+### Các bước giải
+
+1. Sắp xếp đồng xu tăng dần.
+2. Đặt `reach = 1` (chưa dùng đồng nào thì chỉ tạo được 0).
+3. Với mỗi đồng `c`: nếu `c > reach` thì dừng; ngược lại `reach += c`.
+4. Trả về `reach`, chính là số giá trị `0 .. reach - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; vòng lặp sau đó O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (O(1) thêm nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Bất biến **"mọi giá trị trong [0, reach) đều tạo được"** là công cụ mạnh cho các bài tổng con liên tục; nó thay thế được cả một bảng DP.
+- Sắp xếp tăng dần để tham lam là cách hay gặp khi phần tử nhỏ "mở đường" cho phần tử lớn.
+- Kiểm tra tràn số: tổng tối đa 4·10^4 × 4·10^4 = 1.6·10^9, vẫn vừa số nguyên 32 bit có dấu.
+- Đừng quên 0 cũng được tính, nên giá trị khởi đầu là 1 chứ không phải 0.
+
+### Bài nâng cao gợi ý
+
+- [330. Patching Array](#p0330): cùng bất biến, nhưng khi bị hở thì phải **thêm** số nhỏ nhất có thể để vá.
+- [2952. Minimum Number of Coins to be Added](https://leetcode.com/problems/minimum-number-of-coins-to-be-added/): phiên bản đồng xu của bài vá mảng, cùng lập luận.
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): bài tổng con tổng quát, nơi bắt buộc dùng quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)

@@ -54,6 +54,9 @@ flowchart TD
 | 1569 | [Number of Ways to Reorder Array to Get Same BST](#p1569) | Khó | Divide and conquer with binomial interleavings |
 | 1606 | [Find Servers That Handled Most Number of Requests](#p1606) | Khó | Simulation with two heaps (busy by end time, free by rotated index) |
 | 1675 | [Minimize Deviation in Array](#p1675) | Khó | Double the odds, then keep halving the maximum with a max-heap |
+| 1705 | [Maximum Number of Eaten Apples](#p1705) | Trung bình | Greedy: min-heap by rot day, eat the apple that rots first |
+| 1738 | [Find Kth Largest XOR Coordinate Value](#p1738) | Trung bình | 2D prefix XOR, then sort the values |
+| 1792 | [Maximum Average Pass Ratio](#p1792) | Trung bình | Greedy with a max-heap on marginal gain |
 
 ---
 
@@ -220,10 +223,10 @@ flowchart LR
 
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
 - [912. Sort an Array](#p0912) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
 
 ---
 
@@ -475,9 +478,9 @@ flowchart TD
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Quickselect, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Quickselect, Sorting)
 - [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Quickselect, Sorting)
+- [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Quickselect, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
-- [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Sorting)
 
 ---
 
@@ -638,12 +641,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1763. Longest Nice Substring](04-xu-ly-chuoi.md#p1763) (Divide and Conquer, Hash Table, Sliding Window, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, Sliding Window, String)
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window, String)
 - [76. Minimum Window Substring](03-cua-so-truot.md#p0076) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424) (Hash Table, Sliding Window, String)
-- [438. Find All Anagrams in a String](03-cua-so-truot.md#p0438) (Hash Table, Sliding Window, String)
 
 ---
 
@@ -986,10 +989,10 @@ flowchart LR
 
 - [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
 - [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
 - [912. Sort an Array](#p0912) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
-- [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Math, Sorting)
 
 ---
 
@@ -1532,10 +1535,10 @@ flowchart LR
 
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Dynamic Programming, Math, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](13-cay-nhi-phan.md#p0108) (Array, Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
+- [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Combinatorics, Dynamic Programming, Fermat's Little Theorem, Math)
 - [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Dynamic Programming, Tree)
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Binary Tree, Divide and Conquer, Tree)
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](13-cay-nhi-phan.md#p0106) (Array, Binary Tree, Divide and Conquer, Tree)
-- [109. Convert Sorted List to Binary Search Tree](13-cay-nhi-phan.md#p0109) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
 
 ---
 
@@ -1703,3 +1706,256 @@ flowchart TD
 - [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
 - [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p1705"></a>1705. Maximum Number of Eaten Apples
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-eaten-apples/) · [Lời giải 4 ngôn ngữ](../../medium/1705-maximum-number-of-eaten-apples/)
+
+### Bài toán hỏi gì
+
+Mỗi ngày `i` một cái cây ra `apples[i]` quả táo, số táo này hỏng sau `days[i]` ngày (ăn được từ ngày `i` tới ngày `i + days[i] - 1`). Mỗi ngày ăn tối đa một quả, và có thể tiếp tục ăn sau ngày cuối cùng cây ra quả. Hỏi ăn được nhiều nhất bao nhiêu quả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi ngày quét lại toàn bộ các đợt táo còn tốt để chọn: O(n²), lại phải tự xử lý những đợt hết hạn.
+- **Câu hỏi thứ nhất:** có nên bỏ qua một ngày khi còn táo tốt không? Không: ăn một quả hôm nay không bao giờ làm kết quả tệ hơn.
+- **Câu hỏi thứ hai, quan trọng hơn:** ăn quả nào? Hãy ăn quả **sắp hỏng nhất**. Lập luận trao đổi: nếu phương án tối ưu hôm nay ăn quả hỏng muộn hơn, đổi sang quả hỏng sớm hơn thì quả hỏng muộn vẫn còn ăn được ở mọi ngày mà quả kia đã từng được dùng. Kết quả không giảm.
+- "Luôn lấy phần tử có hạn sớm nhất trong một tập thay đổi liên tục" chính là việc của **heap nhỏ nhất** (min-heap) theo ngày hỏng.
+- **Tối ưu thêm:** sau ngày cuối cùng không còn táo mới. Lúc đó lấy đợt hỏng sớm nhất và ăn liền `min(số quả, ngàyHỏng - ngày)` quả, nhảy thẳng qua nhiều ngày thay vì lặp từng ngày (táo có thể giữ tới 20000 ngày).
+
+### Kiến thức cần có trước
+
+- Heap / hàng đợi ưu tiên: thêm và lấy nhỏ nhất trong O(log n), như [215. Kth Largest Element in an Array](#p0215).
+- Tư duy tham lam theo hạn chót (deadline), lập luận trao đổi.
+
+### Ý tưởng và sơ đồ
+
+Mỗi ngày đi qua đúng một chuỗi quyết định:
+
+```mermaid
+flowchart TD
+    D["Ngày day"] --> A{"day < n và có táo mới?"}
+    A -- "Có" --> P["Đẩy (day + days[day], apples[day]) vào heap"]
+    A -- "Không" --> C
+    P --> C["Bỏ các đợt đã hỏng<br/>(ngàyHỏng <= day) hoặc đã hết"]
+    C --> E{"Heap rỗng?"}
+    E -- "Có" --> N["Sang ngày sau"]
+    E -- "Không" --> F{"day < n?"}
+    F -- "Có" --> G["Ăn 1 quả của đợt đầu heap"]
+    F -- "Không" --> H["Lấy đợt đầu heap<br/>ăn min(số quả, ngàyHỏng - day)<br/>nhảy qua bấy nhiêu ngày"]
+```
+
+Lần theo `apples = [1,2,3,5,2]`, `days = [3,2,1,4,2]` (đợt ghi dạng ngàyHỏng:sốQuả):
+
+```mermaid
+flowchart LR
+    D0["Ngày 0<br/>heap 3:1<br/>ăn, còn rỗng"] --> D1["Ngày 1<br/>heap 3:2<br/>ăn, còn 3:1"]
+    D1 --> D2["Ngày 2<br/>thêm 3:3<br/>ăn 1 quả hạn 3"]
+    D2 --> D3["Ngày 3<br/>đợt hạn 3 hỏng<br/>thêm 7:5, ăn"]
+    D3 --> D4["Ngày 4<br/>thêm 6:2, ăn đợt 6"]
+    D4 --> D5["Ngày 5 trở đi<br/>ăn 6:1 rồi 7:4<br/>được 2 quả"]
+    D5 --> R(["Tổng 7"])
+```
+
+### Các bước giải
+
+1. Tạo min-heap các cặp `(ngàyHỏng, sốQuả)`.
+2. Lặp `day` từ 0 khi còn ngày ra quả hoặc heap còn phần tử:
+   - nếu hôm nay có táo, đẩy đợt mới vào heap;
+   - loại bỏ các đợt đã hỏng hoặc đã hết;
+   - nếu heap rỗng, sang ngày sau;
+   - trước ngày cuối cùng: ăn một quả của đợt sắp hỏng nhất;
+   - sau đó: lấy đợt đầu, ăn `min(sốQuả, ngàyHỏng - day)` quả và nhảy bấy nhiêu ngày.
+3. Trả về số quả đã ăn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi đợt vào và ra heap một lần; giai đoạn sau ngày cuối xử lý mỗi đợt một lần.
+- **Bộ nhớ:** O(n) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"hạn chót sớm nhất trước" (earliest deadline first)** với heap: dùng cho mọi bài lập lịch có hạn dùng.
+- Xóa phần tử hết hạn **lười** (lazy deletion): không cần tìm và xóa giữa heap, chỉ bỏ khi chúng nổi lên đầu.
+- Khi không còn sự kiện mới, hãy tính theo khối thay vì mô phỏng từng bước.
+- Trong C#, `PriorityQueue` không cho sửa phần tử: lấy ra, giảm số quả, rồi đẩy lại.
+
+### Bài nâng cao gợi ý
+
+- [1353. Maximum Number of Events That Can Be Attended](11-tham-lam.md#p1353): cùng khuôn mẫu, mỗi ngày dự một sự kiện có hạn kết thúc sớm nhất.
+- [630. Course Schedule III](11-tham-lam.md#p0630): tham lam theo hạn chót kết hợp heap để đổi lựa chọn cũ.
+- [621. Task Scheduler](11-tham-lam.md#p0621): lập lịch từng đơn vị thời gian với ràng buộc, tư duy tham lam tương tự.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p1738"></a>1738. Find Kth Largest XOR Coordinate Value
+
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Bit Manipulation, Sorting, Heap (Priority Queue), Matrix, Prefix Sum, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/) · [Lời giải 4 ngôn ngữ](../../medium/1738-find-kth-largest-xor-coordinate-value/)
+
+### Bài toán hỏi gì
+
+Mỗi ô `(i, j)` của ma trận có một "giá trị tọa độ" bằng XOR của mọi phần tử trong hình chữ nhật từ góc trên trái `(0, 0)` đến ô đó. Tìm giá trị lớn thứ `k` trong tất cả các giá trị này (tính cả giá trị trùng nhau).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô, XOR lại toàn bộ hình chữ nhật của nó: O(m·n) mỗi ô, tổng O(m²n²). Với ma trận 1000 × 1000 là bất khả thi.
+- **Câu hỏi đúng:** giá trị của ô `(i, j)` có liên quan gì đến các ô lân cận đã tính? Đây chính là **tổng tiền tố 2 chiều**, chỉ đổi phép cộng thành XOR.
+- Với phép cộng ta dùng bao hàm loại trừ: `trên + trái - chéo + ô`. Với XOR, phép "trừ" chính là XOR (vì `x ^ x = 0`), nên công thức càng gọn: `trên ^ trái ^ chéo ^ ô`. Vùng chéo bị gộp hai lần trong `trên ^ trái` và tự triệt tiêu; XOR thêm một lần để đưa nó trở lại.
+- Khi đã có đủ `m·n` giá trị, phần còn lại là bài kinh điển "phần tử lớn thứ k": sắp xếp, heap kích thước `k`, hoặc quickselect.
+
+### Kiến thức cần có trước
+
+- Tính chất XOR: giao hoán, kết hợp, `x ^ x = 0`, `x ^ 0 = x`.
+- Tổng tiền tố 1 chiều và 2 chiều (bao hàm loại trừ).
+- Tìm phần tử lớn thứ k: sắp xếp hoặc heap, như [215. Kth Largest Element in an Array](#p0215).
+
+### Ý tưởng và sơ đồ
+
+Mỗi ô chỉ phụ thuộc ba ô đã tính trước nó:
+
+```mermaid
+flowchart LR
+    D["pre[i][j]<br/>(chéo trên trái)"] --> X["pre[i+1][j+1]"]
+    U["pre[i][j+1]<br/>(trên)"] --> X
+    L["pre[i+1][j]<br/>(trái)"] --> X
+    M["matrix[i][j]<br/>(ô hiện tại)"] --> X
+```
+
+Thêm một hàng và một cột số 0 ở viền giúp ô đầu hàng, đầu cột không cần xử lý riêng. Với ma trận `[[5, 2], [1, 6]]`:
+
+```mermaid
+flowchart TD
+    A["(0,0): 5"] --> B["(0,1): 5 ^ 2 = 7"]
+    A --> C["(1,0): 5 ^ 1 = 4"]
+    B --> E["(1,1): 7 ^ 4 ^ 5 ^ 6 = 0"]
+    C --> E
+    E --> S(["Sắp giảm dần: 7, 5, 4, 0<br/>k = 1 cho 7, k = 2 cho 5"])
+```
+
+### Các bước giải
+
+1. Tạo bảng `pre` kích thước `(m + 1) × (n + 1)` toàn 0.
+2. Duyệt từng ô theo hàng: `pre[i+1][j+1] = pre[i][j+1] ^ pre[i+1][j] ^ pre[i][j] ^ matrix[i][j]`, đưa giá trị vào danh sách.
+3. Sắp xếp danh sách giảm dần, trả về phần tử ở vị trí `k - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(mn log(mn)) do sắp xếp; phần dựng bảng chỉ O(mn). Dùng min-heap kích thước `k` thì O(mn log k), quickselect trung bình O(mn).
+- **Bộ nhớ:** O(mn) cho bảng và danh sách giá trị.
+
+### Sau bài này bạn nên biết
+
+- Mọi phép toán có **phần tử nghịch đảo** (cộng/trừ, XOR/XOR) đều dựng được "tiền tố" và truy vấn đoạn bằng bao hàm loại trừ. Phép `max`, `min` thì không.
+- Thêm viền 0 là mẹo chuẩn để bỏ mọi trường hợp đặc biệt ở hàng/cột đầu.
+- Bài "lớn thứ k" có ba lựa chọn với đánh đổi khác nhau: sắp xếp (đơn giản), heap (ít bộ nhớ khi `k` nhỏ), quickselect (nhanh trung bình).
+- Đề tính cả giá trị trùng: không được khử trùng trước khi chọn.
+
+### Bài nâng cao gợi ý
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2 chiều nguyên bản với phép cộng.
+- [1310. XOR Queries of a Subarray](18-mang-cong-don-va-cay-fenwick.md#p1310): tiền tố XOR một chiều để trả lời truy vấn đoạn.
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): tìm phần tử thứ k trong ma trận, có thể dùng heap hoặc tìm kiếm nhị phân theo giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Heap (Priority Queue), Quickselect, Sorting)
+- [218. The Skyline Problem](#p0218) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [324. Wiggle Sort II](#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix, Sorting)
+
+---
+
+## <a id="p1792"></a>1792. Maximum Average Pass Ratio
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-average-pass-ratio/) · [Lời giải 4 ngôn ngữ](../../medium/1792-maximum-average-pass-ratio/)
+
+### Bài toán hỏi gì
+
+Mỗi lớp có một số học sinh đỗ trên tổng số học sinh. Có thêm một số học sinh giỏi (chắc chắn đỗ) cần xếp vào các lớp. Xếp thế nào để **trung bình cộng tỉ lệ đỗ** của các lớp lớn nhất, và trả về giá trị trung bình đó (số thực).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi học sinh, duyệt mọi lớp để xem thêm vào lớp nào lợi nhất: O(extra · n), tới 10^10 phép tính khi cả hai cỡ 10^5. Quá chậm, nhưng ý tưởng "mỗi lần chọn lớp lợi nhất" lại đúng hướng.
+- **Đặt câu hỏi đúng:** thêm một học sinh đỗ vào lớp `p/t` thì tỉ lệ tăng bao nhiêu?
+  `gain(p, t) = (p+1)/(t+1) - p/t = (t - p) / (t(t + 1))`.
+- Quan sát hai điều:
+  1. Các lớp **độc lập**: thêm học sinh vào lớp này không làm đổi tỉ lệ lớp khác. Vì trung bình chia cho số lớp cố định, tối đa trung bình cũng là tối đa tổng các tỉ lệ.
+  2. Phần lợi của cùng một lớp **giảm dần** mỗi lần thêm (lợi ích biên giảm dần).
+- Với các phần lợi độc lập và giảm dần, **tham lam** là tối ưu: mỗi học sinh đi vào lớp có phần lợi kế tiếp lớn nhất ngay lúc đó. Nếu một phương án tối ưu đặt học sinh vào lớp có phần lợi nhỏ hơn, đổi sang lớp có phần lợi lớn hơn không làm kết quả kém đi.
+- "Lấy phần tử lớn nhất, sửa nó, rồi lấy lớn nhất tiếp" là đúng công việc của **hàng đợi ưu tiên** (max-heap), mỗi lần O(log n).
+- Bẫy hay gặp: luôn ưu tiên lớp có **tỉ lệ đỗ thấp nhất**. Lớp `1/100000` có tỉ lệ thấp hơn hẳn lớp `1/2`, nhưng thêm một người vào đó chỉ tăng khoảng 0.00001, còn vào lớp `1/2` thì tăng 1/6. Cái cần so là **phần lợi**, không phải tỉ lệ hiện tại.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên / heap: `heapq` của Python (min-heap, đẩy giá trị âm để có max-heap), `PriorityQueue` của C#, tự viết heap nhị phân trong JS/TS.
+- Biến đổi phân số đơn giản để rút gọn công thức phần lợi.
+- Lập luận tham lam bằng hoán đổi (exchange argument).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lớp `[[1,2],[3,5],[2,2]]`, có 2 học sinh thêm:
+
+```mermaid
+flowchart TD
+    S["Phần lợi ban đầu:<br/>1/2 → 0.1667, 3/5 → 0.0667, 2/2 → 0"] --> A["HS 1 vào lớp 1/2 → 2/3<br/>phần lợi mới 0.0833"]
+    A --> B["HS 2: lớn nhất vẫn là lớp 2/3<br/>→ 3/4"]
+    B --> R(["Trung bình (3/4 + 3/5 + 2/2) / 3 = 0.78333"])
+```
+
+Vòng lặp chính quanh heap:
+
+```mermaid
+flowchart LR
+    H["Max-heap theo gain(p, t)"] --> P["Lấy lớp có gain lớn nhất"]
+    P --> U["p += 1, t += 1<br/>tính gain mới"]
+    U --> Q{"Còn học sinh?"}
+    Q -- "Còn" --> H
+    Q -- "Hết" --> R(["Cộng p/t của mọi lớp<br/>chia cho số lớp"])
+```
+
+### Các bước giải
+
+1. Đưa mọi lớp vào max-heap, khóa là `gain(p, t) = (t - p) / (t(t + 1))`.
+2. Lặp `extraStudents` lần: lấy lớp đầu heap, tăng `p` và `t` lên 1, đưa lại vào heap với phần lợi mới.
+3. Tính tổng `p / t` của tất cả các lớp rồi chia cho số lớp.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + extra) · log n): dựng heap O(n), mỗi học sinh một lần lấy ra và đưa vào.
+- **Bộ nhớ:** O(n) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tham lam theo lợi ích biên"**: phân bổ từng đơn vị tài nguyên vào nơi lợi nhất lúc đó, đúng khi lợi ích độc lập và giảm dần.
+- Hãy tham lam theo **đại lượng thay đổi** (phần lợi), không theo trạng thái hiện tại (tỉ lệ).
+- Python chỉ có min-heap: đẩy `-gain` để mô phỏng max-heap. Trong JS/TS có thể sửa phần tử ở đỉnh rồi chỉ cần `siftDown`, khỏi lấy ra rồi đưa vào.
+- Kết quả là số thực: so sánh với sai số cho phép (ở đây 1e-5), đừng so bằng tuyệt đối.
+
+### Bài nâng cao gợi ý
+
+- [502. IPO](11-tham-lam.md#p0502): chọn dự án lợi nhất bằng heap, với điều kiện vốn thay đổi theo thời gian.
+- [871. Minimum Number of Refueling Stops](11-tham-lam.md#p0871): tham lam bằng max-heap, quyết định "trễ" khi cần.
+- [1642. Furthest Building You Can Reach](11-tham-lam.md#p1642): phân bổ tài nguyên có hạn (thang, gạch) bằng heap.
+- [2208. Minimum Operations to Halve Array Sum](https://leetcode.com/problems/minimum-operations-to-halve-array-sum/): cùng mẫu lấy phần tử lớn nhất, giảm nó, rồi đưa lại vào heap.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue))

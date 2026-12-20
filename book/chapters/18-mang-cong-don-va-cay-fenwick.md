@@ -73,6 +73,11 @@ flowchart TD
 | 1649 | [Create Sorted Array through Instructions](#p1649) | Khó | Fenwick tree counting smaller and larger values |
 | 1664 | [Ways to Make a Fair Array](#p1664) | Trung bình | Prefix sums by index parity; suffix parity flips |
 | 1685 | [Sum of Absolute Differences in a Sorted Array](#p1685) | Trung bình | Prefix sums on a sorted array |
+| 1712 | [Ways to Split Array Into Three Subarrays](#p1712) | Trung bình | Prefix sums with two monotonic pointers bounding the second cut |
+| 1737 | [Change Minimum Characters to Satisfy One of Three Conditions](#p1737) | Trung bình | Letter counts with prefix sums over every split letter |
+| 1744 | [Can You Eat Your Favorite Candy on Your Favorite Day?](#p1744) | Trung bình | Prefix sums and interval overlap |
+| 1749 | [Maximum Absolute Sum of Any Subarray](#p1749) | Trung bình | Prefix sums: largest prefix minus smallest prefix |
+| 1769 | [Minimum Number of Operations to Move All Balls to Each Box](#p1769) | Trung bình | Two sweeps carrying ball count and running cost |
 
 ---
 
@@ -1126,11 +1131,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
+- [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, String)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
 
 ---
 
@@ -1538,12 +1543,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
-- [502. IPO](11-tham-lam.md#p0502) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1956,7 +1961,7 @@ Các truy vấn của ví dụ: `[0, 1]` cho `2 ^ 0 = 2`, `[1, 2]` cho `6 ^ 1 = 
 
 - [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442): hai đoạn có XOR bằng nhau tương đương `prefix[i] == prefix[k + 1]`.
 - [560. Subarray Sum Equals K](#p0560): cùng mẫu tiền tố kết hợp bảng băm, nhưng với tổng.
-- [1738. Find Kth Largest XOR Coordinate Value](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/): tiền tố XOR trên ma trận hai chiều.
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738): tiền tố XOR trên ma trận hai chiều.
 - [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421): tối ưu XOR, cần trie theo bit.
 
 ### Bài liên quan (cùng tag)
@@ -1964,9 +1969,9 @@ Các truy vấn của ví dụ: `[0, 1]` cho `2 ^ 0 = 2`, `[1, 2]` cho `6 ^ 1 = 
 - [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995) (Array, Bit Manipulation, Prefix Sum)
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Bit Manipulation, Prefix Sum)
 - [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Bit Manipulation, Prefix Sum)
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Bit Manipulation, Prefix Sum)
 - [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
 - [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
-- [136. Single Number](05-toan-va-bit.md#p0136) (Array, Bit Manipulation)
 
 ---
 
@@ -2047,7 +2052,7 @@ Ví dụ ma trận 3 × 3 các số 1..9 với `k = 1`: ô giữa lấy cả lư
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Matrix, Prefix Sum)
 - [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) (Array, Matrix, Prefix Sum)
 - [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Matrix, Prefix Sum)
 
 ---
 
@@ -2627,8 +2632,8 @@ flowchart LR
 
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001): phiên bản cộng gốc của mẫu phần bù.
 - [1010. Pairs of Songs With Total Durations Divisible by 60](01-mang-va-bang-bam.md#p1010): đếm cặp bằng bảng tần suất phần dư.
-- [1711. Count Good Meals](https://leetcode.com/problems/count-good-meals/): đếm cặp có tổng là lũy thừa của 2, thử nhiều "đích" cho mỗi phần tử.
-- [1726. Tuple with Same Product](https://leetcode.com/problems/tuple-with-same-product/): đếm bộ bốn có tích bằng nhau, gom theo tích.
+- [1711. Count Good Meals](01-mang-va-bang-bam.md#p1711): đếm cặp có tổng là lũy thừa của 2, thử nhiều "đích" cho mỗi phần tử.
+- [1726. Tuple with Same Product](01-mang-va-bang-bam.md#p1726): đếm bộ bốn có tích bằng nhau, gom theo tích.
 
 ### Bài liên quan (cùng tag)
 
@@ -3051,7 +3056,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1769. Minimum Number of Operations to Move All Balls to Each Box](https://leetcode.com/problems/minimum-number-of-operations-to-move-all-balls-to-each-box/): cùng ý "đóng góp trái + phải", tính bằng hai lượt quét.
+- [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769): cùng ý "đóng góp trái + phải", tính bằng hai lượt quét.
 - [2615. Sum of Distances](https://leetcode.com/problems/sum-of-distances/): áp dụng công thức này cho từng nhóm chỉ số có cùng giá trị.
 - [2602. Minimum Operations to Make All Array Elements Equal](https://leetcode.com/problems/minimum-operations-to-make-all-array-elements-equal/): sắp xếp + tìm kiếm nhị phân + tổng tiền tố, trả lời nhiều truy vấn.
 - [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): tổng khoảng cách tới một điểm nhỏ nhất khi điểm đó là trung vị.
@@ -3064,3 +3069,416 @@ flowchart TD
 - [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Math, Prefix Sum)
 - [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248) (Array, Math, Prefix Sum)
 - [1352. Product of the Last K Numbers](15-thiet-ke-cau-truc-du-lieu.md#p1352) (Array, Math, Prefix Sum)
+
+---
+
+## <a id="p1712"></a>1712. Ways to Split Array Into Three Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/ways-to-split-array-into-three-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/1712-ways-to-split-array-into-three-subarrays/)
+
+### Bài toán hỏi gì
+
+Cắt một mảng số nguyên không âm thành ba đoạn liên tiếp, không rỗng, sao cho tổng đoạn trái ≤ tổng đoạn giữa ≤ tổng đoạn phải. Đếm số cách cắt, lấy phần dư khi chia cho `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp vị trí cắt `(i, j)` và tính tổng ba đoạn: O(n²) ngay cả khi dùng tổng tiền tố, quá chậm với `n` tới `10^5`.
+- **Biến điều kiện thành bất đẳng thức trên tổng tiền tố:** với `pre[i]` là tổng `i` phần tử đầu, ba đoạn là `pre[i]`, `pre[j] - pre[i]`, `total - pre[j]`. Cố định `i`, hai điều kiện trở thành:
+  - giữa ≥ trái: `pre[j] >= 2·pre[i]`;
+  - giữa ≤ phải: `2·pre[j] <= total + pre[i]`.
+- **Câu hỏi then chốt:** tập các `j` hợp lệ trông như thế nào? Vì các số **không âm**, `pre` không giảm. Vậy mỗi điều kiện cắt ra một khoảng liên tục, và các `j` hợp lệ là **một đoạn liền** `[lo, hi)`. Chỉ cần đếm độ dài đoạn đó, không cần duyệt từng `j`.
+- Tìm `lo`, `hi` cho mỗi `i` bằng tìm kiếm nhị phân là được O(n log n). Tốt hơn: khi `i` tăng, cả hai cận đều chỉ **tăng**, nên dùng **hai con trỏ** chỉ tiến về phía trước, tổng cộng O(n).
+- Dừng sớm khi `3·pre[i] > total`: đoạn trái đã lớn hơn một phần ba tổng, không thể có đoạn giữa và phải lớn hơn nó.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: [303. Range Sum Query - Immutable](#p0303).
+- Tìm kiếm nhị phân trên mảng không giảm: [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034).
+- Hai con trỏ đơn điệu (chỉ di chuyển một chiều).
+
+### Ý tưởng và sơ đồ
+
+Với mỗi vị trí cắt thứ nhất `i`, hai con trỏ đánh dấu đoạn các vị trí cắt thứ hai hợp lệ:
+
+```mermaid
+flowchart TD
+    I["Cắt thứ nhất tại i"] --> S{"3·pre[i] > total?"}
+    S -- "Có" --> STOP(["Dừng"])
+    S -- "Không" --> L["lo = max(lo, i+1)<br/>tiến lo khi pre[lo] < 2·pre[i]"]
+    L --> H["hi = max(hi, lo)<br/>tiến hi khi 2·pre[hi] <= total + pre[i]"]
+    H --> A["ways += hi - lo"]
+    A --> N["i + 1"] --> I
+```
+
+Lần theo `nums = [1, 2, 2, 2, 5, 0]`, `pre = [0, 1, 3, 5, 7, 12, 12]`, `total = 12`:
+
+```mermaid
+flowchart LR
+    A["i=1, trái=1<br/>cần pre[j] >= 2 và 2·pre[j] <= 13<br/>j thuộc {2, 3}: 2 cách"] --> B["i=2, trái=3<br/>cần pre[j] >= 6 và 2·pre[j] <= 15<br/>j = 4: 1 cách"]
+    B --> C["i=3, trái=5<br/>3·5 = 15 > 12: dừng"]
+    C --> R(["Tổng 3 cách"])
+```
+
+### Các bước giải
+
+1. Dựng tổng tiền tố `pre`, đặt `total = pre[n]`.
+2. Với `i` từ 1 tới `n - 2`, dừng khi `3·pre[i] > total`:
+   - đưa `lo` lên ít nhất `i + 1`, tiến `lo` khi `pre[lo] < 2·pre[i]`;
+   - đưa `hi` lên ít nhất `lo`, tiến `hi` khi `hi < n` và `2·pre[hi] <= total + pre[i]`;
+   - cộng `hi - lo` vào kết quả.
+3. Trả về kết quả chia lấy dư `10^9 + 7`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi con trỏ tiến tối đa `n` bước.
+- **Bộ nhớ:** O(n) cho mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **Cố định một biến, biến các điều kiện còn lại thành khoảng** cho biến kia, rồi đếm độ dài khoảng.
+- Tính **không âm** của dữ liệu là điều kiện để tổng tiền tố đơn điệu; thiếu nó, tìm kiếm nhị phân và hai con trỏ đều sai.
+- Khi cả hai cận chỉ tăng theo biến ngoài, thay tìm kiếm nhị phân bằng hai con trỏ để được O(n).
+- Số cách có thể vượt 32 bit (mảng toàn số 0 cho khoảng `5·10^9` cách): dùng biến 64 bit rồi lấy phần dư.
+
+### Bài nâng cao gợi ý
+
+- [1013. Partition Array Into Three Parts With Equal Sum](11-tham-lam.md#p1013): chia ba phần bằng nhau, bản dễ hơn của bài này.
+- [2270. Number of Ways to Split Array](https://leetcode.com/problems/number-of-ways-to-split-array/): đếm cách chia hai phần với tổng tiền tố.
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): chia mảng thành nhiều đoạn, tìm kiếm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [1508. Range Sum of Sorted Subarray Sums](08-tim-kiem-nhi-phan.md#p1508) (Array, Binary Search, Prefix Sum, Two Pointers)
+- [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167) (Array, Binary Search, Two Pointers)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
+
+---
+
+## <a id="p1737"></a>1737. Change Minimum Characters to Satisfy One of Three Conditions
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/change-minimum-characters-to-satisfy-one-of-three-conditions/) · [Lời giải 4 ngôn ngữ](../../medium/1737-change-minimum-characters-to-satisfy-one-of-three-conditions/)
+
+### Bài toán hỏi gì
+
+Có hai chuỗi chữ thường; mỗi thao tác đổi một ký tự bất kỳ thành chữ khác. Tìm số thao tác ít nhất để đạt **một trong ba** trạng thái: mọi chữ của chuỗi thứ nhất nhỏ hơn mọi chữ của chuỗi thứ hai, hoặc ngược lại, hoặc cả hai chuỗi chỉ gồm đúng một chữ cái chung.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử đổi từng ký tự sang từng chữ cái rồi kiểm tra điều kiện: bùng nổ tổ hợp, không khả thi.
+- **Quan sát 1: vị trí không quan trọng.** Điều kiện nào cũng chỉ nói về *tập chữ cái* xuất hiện, nên chỉ cần **đếm tần suất** 26 chữ của mỗi chuỗi.
+- **Quan sát 2: "mọi chữ của a nhỏ hơn mọi chữ của b"** tương đương với: tồn tại một **chữ ranh giới** `i` sao cho `a` chỉ dùng chữ `<= i` và `b` chỉ dùng chữ `> i`. Có 25 ranh giới (từ `a` đến `y`; không thể có chữ lớn hơn `z`).
+- Với một ranh giới cố định, chi phí rất rõ: phải đổi mọi chữ của `a` nằm **trên** ranh giới, và mọi chữ của `b` nằm **ở hoặc dưới** ranh giới. Hai đại lượng này là **tổng tiền tố** trên mảng đếm, cập nhật O(1) khi dời ranh giới.
+- **Điều kiện 3** là bài "giữ lại nhiều nhất": chọn chữ `c` xuất hiện nhiều nhất trong cả hai chuỗi, phần còn lại phải đổi.
+
+Vậy bài toán biến thành: duyệt 25 ranh giới × 2 chiều + 26 lựa chọn cho điều kiện 3, lấy nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 phần tử (như [242. Valid Anagram](01-mang-va-bang-bam.md#p0242)).
+- Tổng tiền tố: cộng dồn khi quét để biết "có bao nhiêu phần tử nhỏ hơn hoặc bằng `i`".
+- Tư duy "chi phí = tổng − phần được giữ lại".
+
+### Ý tưởng và sơ đồ
+
+Ba điều kiện là ba nhánh độc lập; đáp án là nhánh rẻ nhất:
+
+```mermaid
+flowchart TD
+    C["Đếm ca[26], cb[26]"] --> K1["Điều kiện 1: a nhỏ hơn b<br/>ranh giới i: (m - pa) + pb"]
+    C --> K2["Điều kiện 2: b nhỏ hơn a<br/>ranh giới i: (n - pb) + pa"]
+    C --> K3["Điều kiện 3: một chữ chung<br/>m + n - max(ca[c] + cb[c])"]
+    K1 --> MIN(["Lấy giá trị nhỏ nhất"])
+    K2 --> MIN
+    K3 --> MIN
+```
+
+Ở đây `pa`, `pb` là số chữ của `a`, `b` có giá trị `<= i`. Lấy ví dụ `a = "aba"`, `b = "caa"` (m = n = 3):
+
+```mermaid
+flowchart LR
+    I0["i = 'a'<br/>pa = 2, pb = 2<br/>đk1: 1 + 2 = 3<br/>đk2: 1 + 2 = 3"] --> I1["i = 'b'<br/>pa = 3, pb = 2<br/>đk1: 0 + 2 = 2<br/>đk2: 1 + 3 = 4"]
+    I1 --> I2["i = 'c'<br/>pa = 3, pb = 3<br/>đk1: 0 + 3 = 3<br/>đk2: 0 + 3 = 3"]
+    I2 --> R(["Tốt nhất: 2<br/>đk3 cho 6 - 4 = 2, cũng bằng 2"])
+```
+
+Tại ranh giới `'b'`, `a` đã thỏa sẵn (toàn chữ `<= b`), chỉ cần đổi hai chữ `'a'` của `b` thành chữ lớn hơn `'b'`.
+
+### Các bước giải
+
+1. Đếm `ca`, `cb` cho 26 chữ cái.
+2. `best = m + n - max_c(ca[c] + cb[c])` (điều kiện 3).
+3. Với `i` từ 0 đến 24: cộng `pa += ca[i]`, `pb += cb[i]`.
+4. Cập nhật `best` với `(m - pa) + pb` và `(n - pb) + pa`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + n + 26): đếm một lượt, quét 25 ranh giới.
+- **Bộ nhớ:** O(26) cho hai mảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện chỉ phụ thuộc **tập giá trị**, hãy bỏ thứ tự và làm việc trên **mảng đếm**.
+- "Mọi phần tử của A nhỏ hơn mọi phần tử của B" = "có một ngưỡng tách đôi". Liệt kê ngưỡng thay vì liệt kê cách đổi.
+- Bẫy biên: ranh giới chỉ chạy đến `'y'`; cho phép `'z'` sẽ đếm một trường hợp không thể (`b` phải lớn hơn `'z'`).
+- Đừng quên điều kiện "dễ" (cả hai thành một chữ); có lúc nó là đáp án tốt nhất.
+
+### Bài nâng cao gợi ý
+
+- [1347. Minimum Number of Steps to Make Two Strings Anagram](01-mang-va-bang-bam.md#p1347): cũng đếm tần suất để biết phải đổi bao nhiêu ký tự.
+- [1657. Determine if Two Strings Are Close](01-mang-va-bang-bam.md#p1657): so sánh hai chuỗi chỉ qua tập chữ cái và tập tần suất.
+- [1758. Minimum Changes To Make Alternating Binary String](04-xu-ly-chuoi.md#p1758): liệt kê vài "dạng đích" khả dĩ và tính chi phí từng dạng.
+
+### Bài liên quan (cùng tag)
+
+- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
+
+---
+
+## <a id="p1744"></a>1744. Can You Eat Your Favorite Candy on Your Favorite Day?
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/can-you-eat-your-favorite-candy-on-your-favorite-day/) · [Lời giải 4 ngôn ngữ](../../medium/1744-can-you-eat-your-favorite-candy-on-your-favorite-day/)
+
+### Bài toán hỏi gì
+
+Kẹo được ăn lần lượt theo loại: phải hết loại 0 mới được sang loại 1, v.v. Mỗi ngày (bắt đầu từ ngày 0) ăn ít nhất 1 và nhiều nhất `cap` viên. Với mỗi truy vấn (loại, ngày, cap), hỏi có cách ăn nào để vào đúng ngày đó ăn được một viên thuộc loại đó không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng ngày với mọi chiến lược ăn: số ngày lên tới 10^9, không thể.
+- **Đổi góc nhìn: đếm kẹo thay vì đếm ngày.** Xếp mọi viên kẹo thành một hàng theo thứ tự ăn. Loại `t` chiếm các vị trí từ `pre[t] + 1` đến `pre[t+1]`, với `pre` là tổng tiền tố số kẹo.
+- Đến hết ngày `d`, số viên đã ăn có thể là **bất kỳ** số nào trong đoạn `[d + 1, (d + 1)·cap]`: chậm nhất mỗi ngày 1 viên, nhanh nhất mỗi ngày `cap` viên, và mọi giá trị ở giữa đều đạt được.
+- Ngày `d` ăn được kẹo loại `t` khi và chỉ khi **hai đoạn giao nhau**: đoạn vị trí của loại `t` và đoạn số viên có thể đã ăn.
+- Hai đoạn `[a1, b1]` và `[a2, b2]` giao nhau khi `a1 <= b2` và `a2 <= b1`. Ở đây đó là: `d + 1 <= pre[t+1]` (đi chậm nhất vẫn chưa ăn hết loại `t`) và `(d + 1)·cap > pre[t]` (đi nhanh nhất đã chạm tới loại `t`).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố, như [303. Range Sum Query - Immutable](#p0303).
+- Điều kiện giao nhau của hai đoạn số.
+- Kiểu số 64 bit: `pre` lên tới khoảng 10^10, `(d + 1)·cap` lên tới khoảng 10^18.
+
+### Ý tưởng và sơ đồ
+
+Hai đoạn trên cùng một trục "số thứ tự viên kẹo":
+
+```mermaid
+flowchart LR
+    P["Loại t chiếm<br/>vị trí pre[t]+1 .. pre[t+1]"] --- OV{"Hai đoạn<br/>giao nhau?"}
+    E["Đến hết ngày d đã ăn<br/>d+1 .. (d+1)·cap viên"] --- OV
+    OV -- "Có" --> T(["true"])
+    OV -- "Không" --> F(["false"])
+```
+
+Ví dụ `candiesCount = [7, 4, 5, 3, 8]`, `pre = [0, 7, 11, 16, 19, 27]`, truy vấn `(4, 2, 4)`:
+
+```mermaid
+flowchart TD
+    A["Loại 4: vị trí 20..27"] --> C{"3 <= 27 và 12 > 19?"}
+    B["Ngày 2, cap 4: đã ăn 3..12 viên"] --> C
+    C -- "12 > 19 sai" --> R(["false: ăn nhanh nhất cũng chưa tới loại 4"])
+```
+
+### Các bước giải
+
+1. Dựng `pre` với `pre[0] = 0`, `pre[t+1] = pre[t] + candiesCount[t]` (kiểu 64 bit).
+2. Với mỗi truy vấn `(t, d, cap)`: trả lời `d + 1 <= pre[t+1]` và `(d + 1)·cap > pre[t]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q): dựng tiền tố một lượt, mỗi truy vấn O(1).
+- **Bộ nhớ:** O(n) cho mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Khi đề có "thời gian" và "số lượng", hãy thử **quy về cùng một trục** (ở đây là số thứ tự viên kẹo) để thấy cấu trúc đoạn.
+- Một tập trạng thái liên tục (mọi số từ min đến max đều đạt được) cho phép thay mô phỏng bằng **so sánh hai đầu mút**.
+- Bẫy lệch một: ngày đánh số từ 0 nên đến hết ngày `d` là `d + 1` ngày.
+- Bẫy tràn số: `(d + 1)·cap` vượt 32 bit; trong C# dùng `long`. Trong JavaScript, số này vượt 2^53 nhưng chỉ đem so với `pre` cỡ 10^10, nên sai số làm tròn không đổi kết quả so sánh.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các đoạn chồng nhau, luyện điều kiện giao đoạn.
+- [986. Interval List Intersections](02-hai-con-tro.md#p0986): tìm phần giao của hai danh sách đoạn.
+- [1094. Car Pooling](#p1094): tổng tiền tố trên trục thời gian để kiểm tra sức chứa.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p1749"></a>1749. Maximum Absolute Sum of Any Subarray
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/1749-maximum-absolute-sum-of-any-subarray/)
+
+### Bài toán hỏi gì
+
+Trong mọi mảng con liên tiếp (kể cả mảng rỗng), tìm giá trị tuyệt đối lớn nhất của tổng các phần tử.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp đầu cuối, tính tổng bằng tiền tố: O(n²). Với `n = 10^5` là quá chậm.
+- **Hướng 1, Kadane hai lần:** trị tuyệt đối lớn nhất thì hoặc là tổng **lớn nhất**, hoặc là đối của tổng **nhỏ nhất**. Chạy Kadane cho cả hai rồi lấy giá trị tuyệt đối lớn hơn. Đúng và O(n).
+- **Hướng 2, gọn hơn với tổng tiền tố:** gọi `pre[k]` là tổng `k` phần tử đầu, `pre[0] = 0`. Mọi tổng mảng con là `pre[j] - pre[i]`, nên trị tuyệt đối của nó là **khoảng cách giữa hai tiền tố**. Khoảng cách lớn nhất giữa hai số trong một tập là `max - min`.
+- Điều tuyệt vời: không cần quan tâm `max` đứng trước hay sau `min`. Nếu `max` đứng trước, mảng con giữa chúng có tổng âm, nhưng trị tuyệt đối vẫn là `max - min`. Vậy chỉ cần một lượt theo dõi tiền tố lớn nhất và nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và quan hệ "tổng đoạn = hiệu hai tiền tố".
+- Thuật toán Kadane ở [53. Maximum Subarray](10-quy-hoach-dong.md#p0053).
+- Ý tưởng "mua thấp bán cao" của [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): cũng là hiệu giữa hai điểm trên một đường cộng dồn.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, -5, 1, -4, 3, -2]`, các tiền tố là `0, 2, -3, -2, -6, -3, -5`:
+
+```mermaid
+flowchart LR
+    P0["pre = 0"] --> P1["2<br/>(max)"]
+    P1 --> P2["-3"]
+    P2 --> P3["-2"]
+    P3 --> P4["-6<br/>(min)"]
+    P4 --> P5["-3"]
+    P5 --> P6["-5"]
+    P6 --> R(["max - min = 2 - (-6) = 8<br/>mảng con [-5, 1, -4]"])
+```
+
+Mảng con `[-5, 1, -4]` có tổng `-8`, trị tuyệt đối 8, chính là đoạn nằm giữa tiền tố lớn nhất và tiền tố nhỏ nhất.
+
+So sánh hai hướng giải:
+
+```mermaid
+flowchart TD
+    Q["Trị tuyệt đối lớn nhất của tổng đoạn"] --> K["Kadane hai lần:<br/>max(maxSum, -minSum)"]
+    Q --> T["Tổng tiền tố:<br/>max(pre) - min(pre)"]
+    K --> O(["Cùng đáp án, O(n), O(1) bộ nhớ"])
+    T --> O
+```
+
+### Các bước giải
+
+1. Khởi tạo `hi = lo = cur = 0` (tiền tố rỗng).
+2. Với mỗi phần tử: `cur += x`, `hi = max(hi, cur)`, `lo = min(lo, cur)`.
+3. Trả về `hi - lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt duyệt.
+- **Bộ nhớ:** O(1): chỉ ba biến.
+
+### Sau bài này bạn nên biết
+
+- "Tổng đoạn" gần như luôn có thể viết thành **hiệu hai tiền tố**; câu hỏi về đoạn trở thành câu hỏi về cặp điểm.
+- Bỏ được ràng buộc thứ tự (nhờ trị tuyệt đối) thì bài toán cặp điểm suy biến thành `max - min`.
+- Đừng quên tiền tố rỗng `0`: thiếu nó thì mảng toàn dương sẽ bị trả lời sai.
+- Kadane và tổng tiền tố là hai góc nhìn của cùng một hiện tượng.
+
+### Bài nâng cao gợi ý
+
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): tổng đoạn con lớn nhất, nền tảng của Kadane.
+- [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): tích đoạn con lớn nhất, phải theo dõi đồng thời cực đại và cực tiểu như bài này.
+- [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918): kết hợp tổng lớn nhất và tổng nhỏ nhất để xử lý mảng vòng.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p1769"></a>1769. Minimum Number of Operations to Move All Balls to Each Box
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-move-all-balls-to-each-box/) · [Lời giải 4 ngôn ngữ](../../medium/1769-minimum-number-of-operations-to-move-all-balls-to-each-box/)
+
+### Bài toán hỏi gì
+
+Một dãy hộp, mỗi hộp chứa 0 hoặc 1 quả bóng; mỗi lần dời một quả bóng sang hộp kề bên tốn một thao tác. Với **mỗi** hộp, tính tổng số thao tác để dồn tất cả bóng về hộp đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi hộp `i`, cộng `|i - j|` cho mọi hộp `j` có bóng. O(n²): chạy được với n ≤ 2000, nhưng có cách tuyến tính đẹp hơn nhiều.
+- **Tách bài toán:** chi phí của hộp `i` = chi phí kéo các bóng **bên trái** về `i` + chi phí kéo các bóng **bên phải** về `i`. Hai phần này tính riêng được.
+- **Câu hỏi then chốt:** khi chuyển từ hộp `i` sang hộp `i + 1`, chi phí bên trái thay đổi thế nào? Mọi quả bóng ở vị trí `≤ i` đều xa thêm đúng 1 bước. Vậy chi phí tăng thêm đúng **số bóng đã gặp**.
+- Từ đó chỉ cần mang theo hai biến khi quét: `balls` (số bóng đã đi qua) và `cost` (chi phí hiện tại). Quét ngược lại từ phải cho phần bên phải.
+- Đây là mẫu **"tổng tiền tố của tổng tiền tố"**: `cost` là tổng dồn của `balls`, mà `balls` lại là tổng dồn của mảng bóng.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cách cập nhật tăng dần khi dịch chuyển một vị trí.
+- Mẫu quét hai chiều (trái sang phải rồi phải sang trái) như trong [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238).
+
+### Ý tưởng và sơ đồ
+
+Với `boxes = "110"`:
+
+```mermaid
+flowchart LR
+    subgraph T["Quét trái sang phải"]
+        L0["i=0: ghi 0<br/>balls=1, cost=1"] --> L1["i=1: ghi 1<br/>balls=2, cost=3"] --> L2["i=2: ghi 3<br/>balls=2, cost=5"]
+    end
+    subgraph P["Quét phải sang trái"]
+        R2["i=2: cộng 0<br/>balls=0, cost=0"] --> R1["i=1: cộng 0<br/>balls=1, cost=1"] --> R0["i=0: cộng 1<br/>balls=2, cost=3"]
+    end
+    T --> P --> A(["Kết quả [1, 1, 3]"])
+```
+
+Thứ tự trong mỗi bước rất quan trọng: **ghi chi phí trước**, rồi mới tính bóng của hộp hiện tại, vì bóng nằm ngay tại hộp `i` không tốn gì để về `i`.
+
+```mermaid
+flowchart TD
+    A["Đứng ở hộp i"] --> B["ans[i] += cost"]
+    B --> C{"hộp i có bóng?"}
+    C -- "Có" --> D["balls += 1"] --> E["cost += balls"]
+    C -- "Không" --> E
+    E --> F["sang hộp kế tiếp"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `ans` toàn 0, `balls = cost = 0`.
+2. Duyệt `i` từ trái sang phải: `ans[i] = cost`; nếu hộp `i` có bóng thì `balls += 1`; rồi `cost += balls`.
+3. Đặt lại `balls = cost = 0`, duyệt `i` từ phải sang trái với cùng quy tắc nhưng `ans[i] += cost`.
+4. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt quét.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Tổng khoảng cách tới một tập điểm có thể cập nhật **tăng dần** khi điểm gốc dịch đi một bước: thay đổi bằng (số điểm bên trái) trừ (số điểm bên phải).
+- Mẫu **quét hai chiều**: mỗi vị trí nhận đóng góp từ bên trái và bên phải, tính riêng rồi cộng lại.
+- Cẩn thận thứ tự "ghi rồi mới cập nhật" để không tính nhầm phần tử tại chính vị trí đó.
+
+### Bài nâng cao gợi ý
+
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): cùng kỹ thuật quét trái và quét phải rồi ghép.
+- [1685. Sum of Absolute Differences in a Sorted Array](#p1685): tổng khoảng cách tới mọi phần tử, giải bằng tổng tiền tố.
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): chọn điểm gom tốt nhất; trung vị làm tổng khoảng cách nhỏ nhất.
+
+### Bài liên quan (cùng tag)
+
+- [848. Shifting Letters](#p0848) (Array, Prefix Sum, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)

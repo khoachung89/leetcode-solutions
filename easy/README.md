@@ -1,6 +1,6 @@
 # Easy problems
 
-316 solved. Back to the [main index](../README.md).
+336 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -320,3 +320,23 @@
 | 1688 | [Count of Matches in Tournament](1688-count-of-matches-in-tournament/solution.md) | Easy | Math, Simulation | Math: every match eliminates one team |
 | 1694 | [Reformat Phone Number](1694-reformat-phone-number/solution.md) | Easy | String | Split into blocks of 3, handle the last 4 digits as 2+2 |
 | 1700 | [Number of Students Unable to Eat Lunch](1700-number-of-students-unable-to-eat-lunch/solution.md) | Easy | Array, Stack, Queue, Simulation | Count preferences; stop at the first sandwich nobody wants |
+| 1704 | [Determine if String Halves Are Alike](1704-determine-if-string-halves-are-alike/solution.md) | Easy | String, Counting | Count vowels with a single +1/-1 balance |
+| 1710 | [Maximum Units on a Truck](1710-maximum-units-on-a-truck/solution.md) | Easy | Array, Greedy, Sorting | Greedy: sort by units per box, fill from the top |
+| 1716 | [Calculate Money in Leetcode Bank](1716-calculate-money-in-leetcode-bank/solution.md) | Easy | Math | Closed-form sum of arithmetic series over full weeks and the remainder |
+| 1720 | [Decode XORed Array](1720-decode-xored-array/solution.md) | Easy | Array, Bit Manipulation | XOR is its own inverse: rebuild each element from the previous one |
+| 1725 | [Number Of Rectangles That Can Form The Largest Square](1725-number-of-rectangles-that-can-form-the-largest-square/solution.md) | Easy | Array | One pass tracking the maximum and its count |
+| 1732 | [Find the Highest Altitude](1732-find-the-highest-altitude/solution.md) | Easy | Array, Prefix Sum | Running prefix sum with a maximum |
+| 1736 | [Latest Time by Replacing Hidden Digits](1736-latest-time-by-replacing-hidden-digits/solution.md) | Easy | String, Greedy | Greedy digit by digit, largest digit that keeps a valid time |
+| 1742 | [Maximum Number of Balls in a Box](1742-maximum-number-of-balls-in-a-box/solution.md) | Easy | Hash Table, Math, Counting | Count by digit sum |
+| 1748 | [Sum of Unique Elements](1748-sum-of-unique-elements/solution.md) | Easy | Array, Hash Table, Counting | Frequency count |
+| 1752 | [Check if Array Is Sorted and Rotated](1752-check-if-array-is-sorted-and-rotated/solution.md) | Easy | Array | Count descents around the circle |
+| 1758 | [Minimum Changes To Make Alternating Binary String](1758-minimum-changes-to-make-alternating-binary-string/solution.md) | Easy | String | Count mismatches against one alternating pattern |
+| 1763 | [Longest Nice Substring](1763-longest-nice-substring/solution.md) | Easy | Hash Table, String, Divide and Conquer, Bit Manipulation, Sliding Window | Divide and conquer on characters missing their other case |
+| 1768 | [Merge Strings Alternately](1768-merge-strings-alternately/solution.md) | Easy | Two Pointers, String | Two pointers taking one character from each string in turn |
+| 1773 | [Count Items Matching a Rule](1773-count-items-matching-a-rule/solution.md) | Easy | Array, String | Map the rule key to a column index and count |
+| 1779 | [Find Nearest Point That Has the Same X or Y Coordinate](1779-find-nearest-point-that-has-the-same-x-or-y-coordinate/solution.md) | Easy | Array | Linear scan keeping the best index |
+| 1784 | [Check if Binary String Has at Most One Segment of Ones](1784-check-if-binary-string-has-at-most-one-segment-of-ones/solution.md) | Easy | String | Look for the pattern "01" |
+| 1790 | [Check if One String Swap Can Make Strings Equal](1790-check-if-one-string-swap-can-make-strings-equal/solution.md) | Easy | Hash Table, String, Counting | Collect mismatched positions |
+| 1791 | [Find Center of Star Graph](1791-find-center-of-star-graph/solution.md) | Easy | Graph Theory | Common endpoint of two edges |
+| 1796 | [Second Largest Digit in a String](1796-second-largest-digit-in-a-string/solution.md) | Easy | Hash Table, String | Track the top two distinct values |
+| 1800 | [Maximum Ascending Subarray Sum](1800-maximum-ascending-subarray-sum/solution.md) | Easy | Array | One pass, reset the running sum on a non-increase |

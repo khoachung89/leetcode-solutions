@@ -214,6 +214,13 @@ flowchart TD
 | 1687 | [Delivering Boxes from Storage to Ports](#p1687) | Khó | DP with a monotonic deque over a sliding window |
 | 1690 | [Stone Game VII](#p1690) | Trung bình | Interval DP on the score difference with prefix sums |
 | 1691 | [Maximum Height by Stacking Cuboids](#p1691) | Khó | Sort each cuboid and the list, then LIS-style DP |
+| 1745 | [Palindrome Partitioning IV](#p1745) | Khó | Palindrome DP table, then try both cut points |
+| 1751 | [Maximum Number of Events That Can Be Attended II](#p1751) | Khó | Sort by start, DP over (event, count) with binary search for the next event |
+| 1755 | [Closest Subsequence Sum](#p1755) | Khó | Meet in the middle: subset sums of two halves plus binary search |
+| 1770 | [Maximum Score from Performing Multiplication Operations](#p1770) | Khó | Bottom-up DP on (operation, taken from left) |
+| 1771 | [Maximize Palindrome Length From Subsequences](#p1771) | Khó | Longest palindromic subsequence DP on word1 + word2 with a crossing check |
+| 1787 | [Make the XOR of All Segments Equal to Zero](#p1787) | Khó | DP over XOR values per residue group |
+| 1799 | [Maximize Score After N Operations](#p1799) | Khó | Bitmask DP over used elements |
 
 ---
 
@@ -464,7 +471,7 @@ flowchart TD
 - [152. Maximum Product Subarray](#p0152): cùng ý "kết thúc tại i", nhưng vì số âm đổi dấu nên phải giữ cả tích lớn nhất và nhỏ nhất.
 - [918. Maximum Sum Circular Subarray](#p0918): mảng vòng; đáp án là max của Kadane thường và (tổng - đoạn có tổng nhỏ nhất).
 - [121. Best Time to Buy and Sell Stock](#p0121): Kadane trên dãy chênh lệch giá giữa hai ngày liên tiếp.
-- [1749. Maximum Absolute Sum of Any Subarray](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/): chạy Kadane cho cả max và min.
+- [1749. Maximum Absolute Sum of Any Subarray](18-mang-cong-don-va-cay-fenwick.md#p1749): chạy Kadane cho cả max và min.
 
 ### Bài liên quan (cùng tag)
 
@@ -4169,8 +4176,8 @@ flowchart LR
 - [1140. Stone Game II](#p1140) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1406. Stone Game III](#p1406) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1690. Stone Game VII](#p1690) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [913. Cat and Mouse](#p0913) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
-- [1510. Stone Game IV](#p1510) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 
 ---
 
@@ -7303,8 +7310,8 @@ Vì mỗi độ dài chỉ cần độ dài ngay trước, một mảng một ch
 - [1140. Stone Game II](#p1140) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1406. Stone Game III](#p1406) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1690. Stone Game VII](#p1690) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [913. Cat and Mouse](#p0913) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
-- [1510. Stone Game IV](#p1510) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 
 ---
 
@@ -7619,19 +7626,19 @@ Với đồ thị `[[2, 5], [3], [0, 4, 5], [1, 4, 5], [2, 3], [0, 2, 3]]`, tr�
 
 ### Bài nâng cao gợi ý
 
-- [1728. Cat and Mouse II](https://leetcode.com/problems/cat-and-mouse-ii/): cùng trò chơi trên lưới với bước nhảy dài, áp dụng y nguyên phân tích lùi.
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728): cùng trò chơi trên lưới với bước nhảy dài, áp dụng y nguyên phân tích lùi.
 - [877. Stone Game](#p0877): trò chơi không có chu trình, minimax bằng DP khoảng.
 - [486. Predict the Winner](#p0486): minimax với ghi nhớ, nền tảng cho tư duy trò chơi.
 - [292. Nim Game](05-toan-va-bit.md#p0292): thế thắng/thua đơn giản nhất, nhận ra chu kỳ.
 
 ### Bài liên quan (cùng tag)
 
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Dynamic Programming, Game Theory, Graph Theory, Math, Memoization, Minimax, Topological Sort, Zero-Sum Game)
 - [486. Predict the Winner](#p0486) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [877. Stone Game](#p0877) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1140. Stone Game II](#p1140) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1406. Stone Game III](#p1406) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1510. Stone Game IV](#p1510) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
-- [1690. Stone Game VII](#p1690) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 
 ---
 
@@ -7702,7 +7709,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [152. Maximum Product Subarray](#p0152): biến thể Kadane với phép nhân, phải giữ đồng thời max và min.
-- [1749. Maximum Absolute Sum of Any Subarray](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/): cũng cần cả Kadane max và Kadane min.
+- [1749. Maximum Absolute Sum of Any Subarray](18-mang-cong-don-va-cay-fenwick.md#p1749): cũng cần cả Kadane max và Kadane min.
 - [213. House Robber II](#p0213): một bài khác trên mảng vòng, tách thành hai bài mảng thẳng.
 - [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862): tổng tiền tố với hàng đợi đơn điệu, kỹ thuật thay thế cho bài này.
 
@@ -9737,8 +9744,8 @@ flowchart LR
 - [877. Stone Game](#p0877) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1406. Stone Game III](#p1406) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1690. Stone Game VII](#p1690) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [913. Cat and Mouse](#p0913) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
-- [1510. Stone Game IV](#p1510) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 
 ---
 
@@ -10528,7 +10535,7 @@ Chú ý dùng `≤` (cận trên) chứ không phải `<`: việc kết thúc l�
 
 ### Bài nâng cao gợi ý
 
-- [1751. Maximum Number of Events That Can Be Attended II](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/): thêm giới hạn chọn tối đa k sự kiện, DP thêm một chiều.
+- [1751. Maximum Number of Events That Can Be Attended II](#p1751): thêm giới hạn chọn tối đa k sự kiện, DP thêm một chiều.
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435): phiên bản không trọng số, tham lam theo điểm kết thúc.
 - [646. Maximum Length of Pair Chain](#p0646): chuỗi khoảng dài nhất, cùng ý sắp theo điểm kết thúc.
 - [1353. Maximum Number of Events That Can Be Attended](11-tham-lam.md#p1353): mỗi sự kiện chỉ cần một ngày, tham lam với hàng đợi ưu tiên.
@@ -10538,9 +10545,9 @@ Chú ý dùng `≤` (cận trên) chứ không phải `<`: việc kết thúc l�
 - [354. Russian Doll Envelopes](#p0354) (Array, Binary Search, Dynamic Programming, Sorting)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
 - [1187. Make Array Strictly Increasing](#p1187) (Array, Binary Search, Dynamic Programming, Sorting)
+- [1751. Maximum Number of Events That Can Be Attended II](#p1751) (Array, Binary Search, Dynamic Programming, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
 - [300. Longest Increasing Subsequence](#p0300) (Array, Binary Search, Dynamic Programming)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
 
 ---
 
@@ -10887,7 +10894,7 @@ Ví dụ `s = "abc"`, `k = 2`:
 
 - [131. Palindrome Partitioning](09-quay-lui.md#p0131): liệt kê mọi cách cắt thành các palindrome, bằng quay lui.
 - [132. Palindrome Partitioning II](#p0132): số vết cắt ít nhất để mọi đoạn là palindrome, không được sửa chữ.
-- [1745. Palindrome Partitioning IV](https://leetcode.com/problems/palindrome-partitioning-iv/): kiểm tra có cắt được thành đúng ba palindrome không, dùng lại bảng palindrome.
+- [1745. Palindrome Partitioning IV](#p1745): kiểm tra có cắt được thành đúng ba palindrome không, dùng lại bảng palindrome.
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): cùng khung "chia dãy thành k phần", nhưng tối thiểu hóa giá trị lớn nhất.
 
 ### Bài liên quan (cùng tag)
@@ -11169,7 +11176,7 @@ Ví dụ `s = "mbadm"`: hai chữ `m` ở hai đầu khớp nhau, còn lại `"b
 - [516. Longest Palindromic Subsequence](#p0516): chính là LPS dùng trong góc nhìn thứ hai.
 - [132. Palindrome Partitioning II](#p0132): số lần cắt ít nhất để mọi mảnh là palindrome, kết hợp hai bảng DP.
 - [72. Edit Distance](#p0072): khoảng cách chỉnh sửa giữa hai chuỗi, cùng họ DP chèn/xóa/thay.
-- [1771. Maximize Palindrome Length From Subsequences](https://leetcode.com/problems/maximize-palindrome-length-from-subsequences/): LPS trên chuỗi ghép với ràng buộc lấy từ cả hai phần.
+- [1771. Maximize Palindrome Length From Subsequences](#p1771): LPS trên chuỗi ghép với ràng buộc lấy từ cả hai phần.
 
 ### Bài liên quan (cùng tag)
 
@@ -11865,8 +11872,8 @@ Dù Alice làm gì, Bob luôn với tới viên 7, nên Alice thua 1 điểm.
 - [877. Stone Game](#p0877) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1140. Stone Game II](#p1140) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1690. Stone Game VII](#p1690) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [913. Cat and Mouse](#p0913) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
-- [1510. Stone Game IV](#p1510) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 
 ---
 
@@ -12308,10 +12315,10 @@ Bảng `apples` có thêm một hàng và một cột 0 ở cuối, để các c
 
 - [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Dynamic Programming, Matrix, Memoization)
 - [773. Sliding Puzzle](14-do-thi-bfs-dfs.md#p0773) (Array, Dynamic Programming, Matrix, Memoization)
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Array, Dynamic Programming, Matrix, Memoization)
 - [63. Unique Paths II](#p0063) (Array, Dynamic Programming, Matrix)
 - [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming, Matrix)
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
-- [139. Word Break](#p0139) (Array, Dynamic Programming, Memoization)
 
 ---
 
@@ -12914,7 +12921,7 @@ Vì sao tham lam thất bại: khi có nhiều hơn `k` môn sẵn sàng, chọn
 ### Bài nâng cao gợi ý
 
 - [2050. Parallel Courses III](https://leetcode.com/problems/parallel-courses-iii/): không giới hạn số môn mỗi kỳ nhưng có thời lượng, giải bằng sắp xếp tô pô và DP trên DAG.
-- [1723. Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/): DP trên bitmask kết hợp duyệt tập con.
+- [1723. Find Minimum Time to Finish All Jobs](09-quay-lui.md#p1723): DP trên bitmask kết hợp duyệt tập con.
 - [847. Shortest Path Visiting All Nodes](14-do-thi-bfs-dfs.md#p0847): BFS trên trạng thái (đỉnh, bitmask đã thăm).
 - [210. Course Schedule II](14-do-thi-bfs-dfs.md#p0210): sắp xếp tô pô cơ bản trên quan hệ tiên quyết.
 
@@ -13379,7 +13386,7 @@ Thứ tự tính: `i` giảm từ `n − 1` về 0, `j` tăng từ `i + 1`. Khi 
 - [1140. Stone Game II](#p1140) (Array, Dynamic Programming, Game Theory, Math)
 - [1406. Stone Game III](#p1406) (Array, Dynamic Programming, Game Theory, Math)
 - [1690. Stone Game VII](#p1690) (Array, Dynamic Programming, Game Theory, Math)
-- [313. Super Ugly Number](17-sap-xep-heap-chia-de-tri.md#p0313) (Array, Dynamic Programming, Math)
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Array, Dynamic Programming, Game Theory, Math)
 
 ---
 
@@ -13979,10 +13986,10 @@ flowchart LR
 
 - [1467. Probability of a Two Boxes Having The Same Number of Distinct Balls](05-toan-va-bit.md#p1467) (Array, Combinatorics, Dynamic Programming, Math)
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Combinatorics, Dynamic Programming, Math)
+- [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Combinatorics, Dynamic Programming, Math)
 - [62. Unique Paths](#p0062) (Combinatorics, Dynamic Programming, Math)
 - [313. Super Ugly Number](17-sap-xep-heap-chia-de-tri.md#p0313) (Array, Dynamic Programming, Math)
 - [368. Largest Divisible Subset](#p0368) (Array, Dynamic Programming, Math)
-- [396. Rotate Function](05-toan-va-bit.md#p0396) (Array, Dynamic Programming, Math)
 
 ---
 
@@ -14054,7 +14061,7 @@ Bảng `need` tính nhanh nhờ bit thấp nhất: `need[mask] = need[mask bỏ 
 
 - [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698): chia tập thành các nhóm bằng nhau, giải bằng quay lui hoặc bitmask.
 - [473. Matchsticks to Square](09-quay-lui.md#p0473): trường hợp riêng với 4 nhóm, cùng kỹ thuật.
-- [1723. Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/): giao tập con công việc cho từng người, DP trên tập con với duyệt `sub`.
+- [1723. Find Minimum Time to Finish All Jobs](09-quay-lui.md#p1723): giao tập con công việc cho từng người, DP trên tập con với duyệt `sub`.
 - [1986. Minimum Number of Work Sessions to Finish the Tasks](https://leetcode.com/problems/minimum-number-of-work-sessions-to-finish-the-tasks/): bitmask DP xếp việc vào các phiên có sức chứa giới hạn.
 
 ### Bài liên quan (cùng tag)
@@ -14329,7 +14336,7 @@ flowchart LR
 
 - [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698): chia thành k nhóm có tổng bằng nhau, cùng họ bitmask DP / quay lui.
 - [473. Matchsticks to Square](09-quay-lui.md#p0473): trường hợp k = 4 của bài trên.
-- [1723. Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/): chia việc cho k người, tối thiểu hóa nhóm nặng nhất, dùng DP trên tập con.
+- [1723. Find Minimum Time to Finish All Jobs](09-quay-lui.md#p1723): chia việc cho k người, tối thiểu hóa nhóm nặng nhất, dùng DP trên tập con.
 - [1986. Minimum Number of Work Sessions to Finish the Tasks](https://leetcode.com/problems/minimum-number-of-work-sessions-to-finish-the-tasks/): gom các việc thành ít phiên nhất, bitmask DP với giới hạn mỗi phiên.
 
 ### Bài liên quan (cùng tag)
@@ -14511,8 +14518,8 @@ Thử tay với `[1, 100, 1]`: người đi trước bỏ một viên 1 và đư
 - [877. Stone Game](#p0877) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1140. Stone Game II](#p1140) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1406. Stone Game III](#p1406) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 - [913. Cat and Mouse](#p0913) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
-- [1510. Stone Game IV](#p1510) (Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
 
 ---
 
@@ -14594,3 +14601,596 @@ Công thức: `dp[i] = c_i + max(dp[j])` trên mọi `j < i` mà `a_j <= a_i`, `
 - [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, Sorting)
 - [646. Maximum Length of Pair Chain](#p0646) (Array, Dynamic Programming, Sorting)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Sorting)
+
+---
+
+## <a id="p1745"></a>1745. Palindrome Partitioning IV
+
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-partitioning-iv/) · [Lời giải 4 ngôn ngữ](../../hard/1745-palindrome-partitioning-iv/)
+
+### Bài toán hỏi gì
+
+Kiểm tra xem một chuỗi có cắt được thành **đúng ba** đoạn khác rỗng, mỗi đoạn đều là palindrome hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp vị trí cắt `(i, j)`, với mỗi cặp kiểm tra ba đoạn bằng cách so ký tự hai đầu. Có O(n²) cặp, mỗi lần kiểm tra O(n), tổng O(n³): với `n = 2000` là 8·10^9 phép, quá chậm.
+- **Chỗ lãng phí:** cùng một đoạn `s[i..j]` bị kiểm tra palindrome đi kiểm tra lại cho rất nhiều cặp cắt. Đây là tín hiệu để **tính trước**.
+- **Quan sát quy hoạch động:** `s[i..j]` là palindrome khi hai ký tự đầu cuối bằng nhau **và** phần bên trong `s[i+1..j-1]` là palindrome (hoặc có độ dài 0, 1). Bảng `pal[i][j]` dựng được trong O(n²).
+- Có bảng rồi, mỗi lần hỏi "đoạn này có phải palindrome?" chỉ mất O(1). Duyệt mọi cặp cắt O(n²) là đủ.
+- Vì chỉ có **ba** đoạn, không cần DP phân đoạn tổng quát như [132. Palindrome Partitioning II](#p0132); hai vòng lặp cho hai vết cắt là đơn giản nhất.
+
+### Kiến thức cần có trước
+
+- Định nghĩa palindrome và kiểm tra bằng hai con trỏ.
+- Bảng palindrome `pal[i][j]` theo khoảng, như trong [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) và [131. Palindrome Partitioning](09-quay-lui.md#p0131).
+- Thứ tự điền bảng DP theo khoảng: `i` giảm dần, `j` tăng dần.
+
+### Ý tưởng và sơ đồ
+
+Sự phụ thuộc của bảng: mỗi ô cần ô "thu hẹp vào trong", nằm ở hàng dưới, cột trái. Vì vậy điền `i` từ dưới lên:
+
+```mermaid
+flowchart LR
+    IN["pal[i+1][j-1]<br/>(phần bên trong)"] --> CUR["pal[i][j]"]
+    EQ{"s[i] == s[j]?"} --> CUR
+    CUR --> USE["Dùng O(1) khi<br/>kiểm tra vết cắt"]
+```
+
+Sau đó duyệt hai vết cắt. Với `s = "abcbdd"`:
+
+```mermaid
+flowchart TD
+    A["Vết cắt 1 sau 'a'<br/>pal[0][0] đúng"] --> B["Vết cắt 2 sau 'bcb'<br/>pal[1][3] đúng"]
+    B --> C["Phần cuối 'dd'<br/>pal[4][5] đúng"]
+    C --> R(["true: 'a' | 'bcb' | 'dd'"])
+    A --> X["Vết cắt 2 sau 'b'<br/>'b' đúng, nhưng 'cbdd' sai"]
+    X --> B
+```
+
+Mẹo nhỏ: nếu đoạn đầu `s[0..i-1]` không phải palindrome thì bỏ qua cả vòng trong, tiết kiệm nhiều phép.
+
+### Các bước giải
+
+1. Tạo bảng `pal` kích thước `n × n`.
+2. Với `i` từ `n - 1` về 0, `j` từ `i` đến `n - 1`: `pal[i][j] = (s[i] == s[j]) and (j - i < 2 or pal[i+1][j-1])`.
+3. Với mỗi `i` từ 1 đến `n - 2` mà `pal[0][i-1]` đúng: thử mọi `j` từ `i` đến `n - 2`, nếu `pal[i][j]` và `pal[j+1][n-1]` cùng đúng thì trả về true.
+4. Không tìm thấy thì trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) cho bảng và O(n²) cho việc thử vết cắt.
+- **Bộ nhớ:** O(n²) cho bảng palindrome.
+
+### Sau bài này bạn nên biết
+
+- Khi một kiểm tra đắt bị lặp lại trên các đoạn con, hãy **tính trước bảng cho mọi đoạn**: đổi O(n) mỗi lần thành O(1).
+- Bảng palindrome theo khoảng là "viên gạch" dùng lại cho cả họ bài Palindrome Partitioning.
+- Khi số phần cố định và nhỏ (ở đây là 3), duyệt trực tiếp các vết cắt thường đơn giản hơn DP phân đoạn tổng quát.
+- Bẫy chỉ số: ba đoạn phải khác rỗng, nên `i >= 1` và `j <= n - 2`.
+
+### Bài nâng cao gợi ý
+
+- [131. Palindrome Partitioning](09-quay-lui.md#p0131): liệt kê mọi cách cắt thành các palindrome, dùng cùng bảng `pal` với quay lui.
+- [132. Palindrome Partitioning II](#p0132): số vết cắt ít nhất để mọi đoạn là palindrome, DP trên bảng `pal`.
+- [1278. Palindrome Partitioning III](#p1278): cắt thành đúng `k` đoạn và đổi ít ký tự nhất, DP hai chiều.
+- [647. Palindromic Substrings](#p0647): đếm số đoạn palindrome, cùng kỹ thuật mở rộng hoặc bảng khoảng.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+- [44. Wildcard Matching](#p0044) (Dynamic Programming, String)
+- [72. Edit Distance](#p0072) (Dynamic Programming, String)
+
+---
+
+## <a id="p1751"></a>1751. Maximum Number of Events That Can Be Attended II
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1751-maximum-number-of-events-that-can-be-attended-ii/)
+
+### Bài toán hỏi gì
+
+Có một danh sách sự kiện, mỗi sự kiện có ngày bắt đầu, ngày kết thúc (tính cả hai đầu) và một giá trị. Chọn **không quá `k`** sự kiện sao cho không có hai sự kiện nào trùng ngày, để tổng giá trị lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con có tối đa `k` sự kiện rồi kiểm tra trùng lịch. Số tập con là hàm mũ, không thể dùng.
+- **Tham lam có được không?** Chọn sự kiện giá trị lớn nhất trước có thể chặn mất hai sự kiện nhỏ hơn mà tổng lại lớn hơn. Chọn sự kiện kết thúc sớm nhất (như bài xếp lịch cổ điển) chỉ tối ưu **số lượng**, không tối ưu **giá trị**. Vậy cần quy hoạch động.
+- **Câu hỏi mở khóa:** nếu xếp sự kiện theo ngày bắt đầu và đứng ở sự kiện `i`, ta chỉ có hai lựa chọn: **bỏ qua** nó (sang `i + 1`), hoặc **lấy** nó; khi lấy thì mọi sự kiện bắt đầu trước hoặc đúng ngày kết thúc của nó đều bị loại, nên ta **nhảy thẳng** tới sự kiện đầu tiên bắt đầu sau ngày đó.
+- Vị trí nhảy tới tìm bằng **tìm kiếm nhị phân** trên mảng ngày bắt đầu (đã sắp xếp). Trạng thái chỉ cần hai thông tin: đang ở sự kiện nào, và còn được chọn bao nhiêu sự kiện. Đó là một bài "cái túi" trên dãy đã sắp xếp, với `n · k` trạng thái (đề giới hạn tích này khoảng 10^6).
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo khóa và tìm kiếm nhị phân "phần tử đầu tiên lớn hơn x" (`bisect_right`): [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Quy hoạch động chọn/không chọn, ví dụ [198. House Robber](#p0198).
+- Quy hoạch động với một chiều "số lần còn lại", ví dụ [123. Best Time to Buy and Sell Stock III](#p0123).
+
+### Ý tưởng và sơ đồ
+
+Gọi `dp[j][i]` là tổng giá trị lớn nhất khi chỉ xét các sự kiện từ `i` đến cuối và được chọn tối đa `j` sự kiện. Mỗi ô phụ thuộc vào ô bên phải cùng hàng và một ô ở hàng trên:
+
+```mermaid
+flowchart TD
+    S["Ở sự kiện i, còn j lượt chọn"] --> Q{"Lấy sự kiện i?"}
+    Q -- "Bỏ qua" --> A["dp[j][i+1]"]
+    Q -- "Lấy" --> B["value[i] + dp[j-1][nxt[i]]<br/>nxt[i]: sự kiện đầu tiên<br/>bắt đầu sau ngày kết thúc của i"]
+    A --> M(["dp[j][i] = max của hai nhánh"])
+    B --> M
+```
+
+Ví dụ: sự kiện (đã sắp) `[1,2,4]`, `[2,3,1]`, `[3,4,3]`, `k = 2`. Ta có `nxt = [2, 3, 3]` (sự kiện 0 kết thúc ngày 2, sự kiện đầu tiên bắt đầu sau ngày 2 là chỉ số 2).
+
+```mermaid
+flowchart LR
+    R1["Hàng j = 1<br/>i=2: 3<br/>i=1: max(3, 1) = 3<br/>i=0: max(3, 4) = 4"] --> R2["Hàng j = 2<br/>i=2: 3<br/>i=1: max(3, 1 + 0) = 3<br/>i=0: max(3, 4 + dp1[2] = 7) = 7"]
+    R2 --> ANS(["Đáp án dp[2][0] = 7"])
+```
+
+Lưu ý ngày kết thúc **tính cả**: sự kiện kết thúc ngày 2 và sự kiện bắt đầu ngày 2 là trùng nhau, nên điều kiện nhảy là "bắt đầu **lớn hơn hẳn** ngày kết thúc".
+
+### Các bước giải
+
+1. Sắp xếp sự kiện theo ngày bắt đầu.
+2. Với mỗi `i`, tìm nhị phân `nxt[i]`: chỉ số đầu tiên có ngày bắt đầu lớn hơn ngày kết thúc của `i` (không có thì là `n`).
+3. Khởi tạo hàng `prev` toàn 0 (chưa được chọn sự kiện nào).
+4. Lặp `k` lần: tạo hàng `cur`, đi từ phải sang trái, `cur[i] = max(cur[i+1], value[i] + prev[nxt[i]])`; rồi gán `prev = cur`.
+5. Trả về `prev[0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + n·k): sắp xếp, `n` lần tìm nhị phân và `n·k` ô DP, mỗi ô O(1).
+- **Bộ nhớ:** O(n): chỉ giữ hai hàng DP và mảng `nxt`.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"sắp theo thời điểm bắt đầu + nhảy tới sự kiện tương thích kế tiếp"** biến bài chọn khoảng không chồng nhau thành DP tuyến tính.
+- Khi có giới hạn "tối đa `k` lần", thêm một chiều đếm vào trạng thái và chỉ giữ hai hàng liên tiếp để tiết kiệm bộ nhớ.
+- Cẩn thận ranh giới **bao gồm hai đầu**: dùng `bisect_right` (lớn hơn hẳn) chứ không phải `bisect_left`.
+- Định nghĩa "tối đa `j`" (chứ không phải "đúng `j`") giúp hàng 0 toàn số 0 và không cần giá trị âm vô cùng.
+
+### Bài nâng cao gợi ý
+
+- [1235. Maximum Profit in Job Scheduling](#p1235): cùng mẫu nhưng không giới hạn số việc, chỉ còn DP một chiều.
+- [1353. Maximum Number of Events That Can Be Attended](11-tham-lam.md#p1353): mỗi sự kiện chỉ cần dự một ngày, giải bằng tham lam với heap.
+- [2054. Two Best Non-Overlapping Events](https://leetcode.com/problems/two-best-non-overlapping-events/): trường hợp riêng `k = 2`, có thể làm bằng tổng tiền tố cực đại.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): phiên bản tối ưu số lượng, nơi tham lam theo ngày kết thúc là đủ.
+
+### Bài liên quan (cùng tag)
+
+- [354. Russian Doll Envelopes](#p0354) (Array, Binary Search, Dynamic Programming, Sorting)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
+- [1187. Make Array Strictly Increasing](#p1187) (Array, Binary Search, Dynamic Programming, Sorting)
+- [1235. Maximum Profit in Job Scheduling](#p1235) (Array, Binary Search, Dynamic Programming, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [300. Longest Increasing Subsequence](#p0300) (Array, Binary Search, Dynamic Programming)
+
+---
+
+## <a id="p1755"></a>1755. Closest Subsequence Sum
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-subsequence-sum/) · [Lời giải 4 ngôn ngữ](../../hard/1755-closest-subsequence-sum/)
+
+### Bài toán hỏi gì
+
+Cho một mảng tối đa 40 số nguyên (có thể âm) và một giá trị `goal`. Chọn một tập con bất kỳ (kể cả rỗng) để tổng của nó gần `goal` nhất; trả về độ lệch tuyệt đối nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê 2^40 ≈ 10^12 tập con. Quá chậm.
+- **Quy hoạch động theo tổng (như bài cái túi)?** Giá trị lên tới ±10^7 nên miền tổng rộng tới hàng trăm triệu, và số tổng khác nhau có thể rất lớn. Không khả thi.
+- **Dấu hiệu nhận ra:** `n ≤ 40` là một con số rất "lạ": quá lớn cho 2^n, nhưng 2^(n/2) = 2^20 ≈ 10^6 thì dễ dàng. Đây là tín hiệu kinh điển của kỹ thuật **gặp nhau ở giữa (meet in the middle)**.
+- **Câu hỏi mở khóa:** một tập con của cả mảng = một tập con của **nửa trái** + một tập con của **nửa phải**. Nếu đã biết tổng trái `s`, ta chỉ cần tổng phải gần `goal - s` nhất. Câu hỏi "giá trị gần nhất với x trong một tập" được trả lời bằng **sắp xếp + tìm kiếm nhị phân**.
+- Vậy thay vì 2^40 cặp, ta có 2^20 truy vấn, mỗi truy vấn O(log 2^20) = O(20).
+
+### Kiến thức cần có trước
+
+- Sinh tất cả tổng tập con bằng cách nhân đôi danh sách: [78. Subsets](09-quay-lui.md#p0078).
+- Tìm kiếm nhị phân vị trí chèn (`bisect_left`) và kiểm tra hai phần tử kề: [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Ý tưởng ghép hai nửa để tìm tổng mục tiêu, giống [1. Two Sum](01-mang-va-bang-bam.md#p0001) nhưng tìm "gần nhất" thay vì "bằng".
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    N["nums (n <= 40)"] --> L["Nửa trái (n/2 phần tử)"]
+    N --> R["Nửa phải (n - n/2 phần tử)"]
+    L --> LS["Mọi tổng tập con trái<br/>tối đa 2^20 giá trị"]
+    R --> RS["Mọi tổng tập con phải<br/>rồi SẮP XẾP"]
+    LS --> Q["Với mỗi tổng trái s:<br/>tìm nhị phân goal - s trong RS"]
+    RS --> Q
+    Q --> A(["Lấy min độ lệch với hai láng giềng"])
+```
+
+Ví dụ `nums = [7, -9, 15, -2]`, `goal = -5`. Nửa trái `[7, -9]` cho tổng `{0, 7, -9, -2}`; nửa phải `[15, -2]` cho tổng đã sắp `[-2, 0, 13, 15]`.
+
+```mermaid
+flowchart LR
+    A["s = 0: cần -5<br/>gần nhất -2, lệch 3"] --> B["s = 7: cần -12<br/>gần nhất -2, lệch 10"]
+    B --> C["s = -9: cần 4<br/>láng giềng 0 và 13, lệch 4"]
+    C --> D["s = -2: cần -3<br/>gần nhất -2, lệch 1"]
+    D --> R(["Đáp án 1<br/>trái {7, -9} + phải {-2} = -4"])
+```
+
+Tập con tốt nhất là `{7, -9, -2}` với tổng `-4`, lệch 1 so với `-5`.
+
+### Các bước giải
+
+1. Chia `nums` thành hai nửa.
+2. Sinh mọi tổng tập con của mỗi nửa: bắt đầu từ `[0]`, với mỗi phần tử `x` thêm `s + x` cho mọi `s` đã có.
+3. Sắp xếp danh sách tổng của nửa phải.
+4. Với mỗi tổng trái `s`, tìm nhị phân vị trí đầu tiên `≥ goal - s`; so độ lệch với phần tử tại đó và phần tử ngay trước nó.
+5. Giữ độ lệch nhỏ nhất (dừng sớm nếu bằng 0) và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^(n/2) · n): sắp xếp 2^(n/2) tổng và 2^(n/2) lần tìm nhị phân, mỗi lần O(n/2).
+- **Bộ nhớ:** O(2^(n/2)) cho hai danh sách tổng.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc `n` khoảng 30-40 thường gợi ý **meet in the middle**: chia đôi, liệt kê mỗi nửa, rồi ghép bằng sắp xếp + tìm nhị phân hoặc hai con trỏ.
+- Khi tìm "gần nhất" bằng tìm nhị phân, luôn xét **cả hai láng giềng** của vị trí chèn.
+- Đừng quên tập con rỗng (tổng 0): đáp án không bao giờ vượt `|goal|`.
+- Tổng có thể vượt giới hạn `int` khi trừ với `goal`; C# dùng `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/): meet in the middle có thêm ràng buộc số phần tử mỗi nửa.
+- [416. Partition Equal Subset Sum](#p0416): tổng tập con khi miền giá trị nhỏ, giải bằng DP thay vì liệt kê.
+- [956. Tallest Billboard](#p0956): chia hai nhóm có tổng bằng nhau, cũng có lời giải meet in the middle.
+- [18. 4Sum](02-hai-con-tro.md#p0018): 4Sum, ghép hai cặp là một dạng "gặp nhau ở giữa" đơn giản.
+
+### Bài liên quan (cùng tag)
+
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle)
+- [473. Matchsticks to Square](09-quay-lui.md#p0473) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](09-quay-lui.md#p0526) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](#p0638) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](#p0691) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p1770"></a>1770. Maximum Score from Performing Multiplication Operations
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-from-performing-multiplication-operations/) · [Lời giải 4 ngôn ngữ](../../hard/1770-maximum-score-from-performing-multiplication-operations/)
+
+### Bài toán hỏi gì
+
+Có mảng `nums` và mảng hệ số `multipliers` (ngắn hơn hoặc bằng). Lần lượt với từng hệ số, ta bỏ một phần tử ở **đầu hoặc cuối** `nums`, nhân nó với hệ số hiện tại và cộng vào điểm. Tìm tổng điểm lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Tham lam thất bại:** luôn chọn đầu có tích lớn hơn không đúng, vì lựa chọn hôm nay quyết định phần tử nào còn lại cho các hệ số sau (có cả số âm, hệ số âm).
+- **Thử hết:** mỗi bước 2 lựa chọn, m bước là 2^m. Quá nhiều, nhưng nhiều nhánh dẫn tới **cùng một trạng thái**.
+- **Câu hỏi then chốt: cần nhớ gì để mô tả trạng thái?** Sau `i` thao tác, nếu đã lấy `left` lần từ đầu thì đã lấy `i - left` lần từ cuối. Phần còn lại của `nums` hoàn toàn xác định bởi cặp `(i, left)`: đầu đang ở `left`, cuối đang ở `n - 1 - (i - left)`.
+- Vậy chỉ có O(m²) trạng thái, **không phụ thuộc n** (n có thể tới 10^5). Đây là điểm mấu chốt: nếu chọn trạng thái `(đầu, cuối)` thì sẽ có O(n²) trạng thái, quá nhiều.
+- Định nghĩa `dp[i][left]` = điểm lớn nhất thu được từ thao tác `i` tới hết, khi đã lấy `left` phần tử từ đầu:
+  `dp[i][left] = max(mult[i]·nums[left] + dp[i+1][left+1], mult[i]·nums[right] + dp[i+1][left])`, với `dp[m][·] = 0`.
+- Hàng `i` chỉ phụ thuộc hàng `i + 1`, nên giữ một mảng một chiều là đủ.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động: định nghĩa trạng thái, công thức chuyển, trường hợp cơ sở.
+- Kỹ năng **chọn trạng thái nhỏ nhất** mô tả được tình huống: suy ra biến này từ biến kia.
+- Bài lấy phần tử từ hai đầu: [1423. Maximum Points You Can Obtain from Cards](03-cua-so-truot.md#p1423).
+
+### Ý tưởng và sơ đồ
+
+Cây lựa chọn với `nums = [1, 2, 3]`, `multipliers = [3, 2, 1]`; các nút có cùng `(i, left)` trùng nhau và chỉ cần tính một lần:
+
+```mermaid
+flowchart TD
+    A["(0, 0)<br/>còn [1,2,3]"] -- "đầu: 3×1" --> B["(1, 1)<br/>còn [2,3]"]
+    A -- "cuối: 3×3" --> C["(1, 0)<br/>còn [1,2]"]
+    B -- "cuối: 2×3" --> D["(2, 1)<br/>còn [2]"]
+    C -- "đầu: 2×1" --> D
+    C -- "cuối: 2×2" --> E["(2, 0)<br/>còn [1]"]
+    B -- "đầu: 2×2" --> F["(2, 2)<br/>còn [3]"]
+```
+
+Nút `(2, 1)` đạt được bằng hai đường: đó chính là chồng lấp bài toán con mà DP khai thác. Đáp án tốt nhất: cuối 3×3, cuối 2×2, rồi 1×1, tổng 14.
+
+Thứ tự tính bảng (từ dưới lên):
+
+```mermaid
+flowchart LR
+    M["Hàng i = m<br/>toàn 0"] --> M1["Hàng i = m-1<br/>left = 0..m-1"]
+    M1 --> M2["..."]
+    M2 --> Z["Hàng i = 0<br/>left = 0"]
+    Z --> R(["Đáp án dp[0][0]"])
+```
+
+### Các bước giải
+
+1. Tạo mảng `dp` độ dài `m + 1` toàn 0 (hàng `i = m`).
+2. Với `i` từ `m - 1` về 0: tạo hàng mới cho `left = 0..i`; tính `right = n - 1 - (i - left)` rồi lấy max của hai lựa chọn theo công thức trên.
+3. Thay `dp` bằng hàng mới.
+4. Trả về `dp[0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m²), không phụ thuộc độ dài `nums`.
+- **Bộ nhớ:** O(m) nhờ chỉ giữ một hàng.
+
+### Sau bài này bạn nên biết
+
+- Khi một biến suy ra được từ các biến khác (`right` từ `i` và `left`), đừng đưa nó vào trạng thái; đây là cách cắt từ O(n²) xuống O(m²).
+- Nhận diện bài **"lấy từ hai đầu"**: trạng thái thường là "đã lấy bao nhiêu từ mỗi đầu".
+- DP từ dưới lên với một hàng giúp tránh tràn đệ quy và tiết kiệm bộ nhớ (memo đệ quy dễ bị quá giới hạn bộ nhớ ở bài này).
+- Giá trị có thể âm, nên không khởi tạo "điểm tốt nhất" bằng 0 ở giữa chừng; công thức max hai nhánh đã xử lý đúng.
+
+### Bài nâng cao gợi ý
+
+- [1423. Maximum Points You Can Obtain from Cards](03-cua-so-truot.md#p1423): lấy từ hai đầu nhưng không có hệ số, giải bằng cửa sổ trượt.
+- [486. Predict the Winner](#p0486): hai người lần lượt lấy từ hai đầu, DP trên đoạn.
+- [877. Stone Game](#p0877): biến thể trò chơi lấy từ hai đầu.
+- [1690. Stone Game VII](#p1690): DP trên đoạn với điểm phụ thuộc phần còn lại.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p1771"></a>1771. Maximize Palindrome Length From Subsequences
+
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-palindrome-length-from-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/1771-maximize-palindrome-length-from-subsequences/)
+
+### Bài toán hỏi gì
+
+Chọn một dãy con **khác rỗng** từ `word1` và một dãy con **khác rỗng** từ `word2`, nối theo thứ tự đó sao cho được một chuỗi đối xứng (palindrome). Tìm độ dài lớn nhất, hoặc 0 nếu không làm được.
+
+### Cách nghĩ
+
+- **Đổi góc nhìn:** "dãy con của `word1` nối với dãy con của `word2`" chính là một **dãy con của `s = word1 + word2`**, với điều kiện phải lấy ít nhất một ký tự ở mỗi nửa.
+- Nếu bỏ điều kiện đó, đây là bài kinh điển **dãy con đối xứng dài nhất** (LPS) với DP trên đoạn: `dp[i][j]` = LPS của `s[i..j]`.
+- **Câu hỏi then chốt:** làm sao ép "mỗi nửa ít nhất một ký tự"? Trong một palindrome, cặp ký tự **ngoài cùng** là bằng nhau. Nếu cặp ngoài cùng có `i` nằm trong `word1` và `j` nằm trong `word2`, điều kiện tự động thỏa mãn.
+- Ngược lại, mọi đáp án hợp lệ có độ dài ≥ 2 đều có cặp ngoài cùng vắt qua ranh giới: ký tự đầu thuộc `word1`, ký tự cuối thuộc `word2`, và chúng bằng nhau.
+- Vậy chạy LPS bình thường, nhưng **chỉ ghi nhận đáp án** tại các ô `(i, j)` có `s[i] == s[j]`, `i < len(word1) ≤ j`. Giá trị là `dp[i+1][j-1] + 2`: phần bên trong được tự do lấy từ bất kỳ đâu.
+- **Bẫy thường gặp:** tính LPS riêng của từng từ rồi ghép, hoặc lấy `dp[0][n-1]` của cả chuỗi: cả hai đều có thể cho palindrome chỉ nằm trong một từ.
+
+### Kiến thức cần có trước
+
+- DP trên đoạn cho dãy con đối xứng dài nhất: [516. Longest Palindromic Subsequence](#p0516).
+- Phân biệt dãy con (subsequence) với chuỗi con (substring): [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005).
+- Thứ tự tính bảng DP trên đoạn: `i` giảm dần, `j` tăng dần.
+
+### Ý tưởng và sơ đồ
+
+Phụ thuộc của mỗi ô trong bảng LPS:
+
+```mermaid
+flowchart TD
+    C{"s[i] == s[j]?"}
+    C -- "Có" --> A["dp[i][j] = dp[i+1][j-1] + 2"]
+    A --> X{"i thuộc word1<br/>và j thuộc word2?"}
+    X -- "Có" --> U["cập nhật best"]
+    X -- "Không" --> K["chỉ lưu, không tính là đáp án"]
+    C -- "Không" --> B["dp[i][j] = max(dp[i+1][j], dp[i][j-1])"]
+```
+
+Ví dụ `word1 = "ab"`, `word2 = "ab"`, `s = "abab"` (ranh giới sau chỉ số 1):
+
+```mermaid
+flowchart LR
+    P1["cặp (0, 2): 'a'…'a'<br/>vắt qua ranh giới<br/>bên trong s[1..1] = 'b' → 1"] --> V1["ứng viên 1 + 2 = 3<br/>'aba'"]
+    P2["cặp (1, 3): 'b'…'b'<br/>vắt qua ranh giới<br/>bên trong s[2..2] = 'a' → 1"] --> V2["ứng viên 3<br/>'bab'"]
+    V1 --> R(["best = 3"])
+    V2 --> R
+```
+
+Với `word1 = "aa"`, `word2 = "bb"`: không có cặp bằng nhau nào vắt qua ranh giới, nên đáp án là 0, dù `dp` của cả chuỗi bằng 2.
+
+### Các bước giải
+
+1. Đặt `s = word1 + word2`, `n1 = len(word1)`, `best = 0`.
+2. Với `i` từ `n - 1` về 0: gán `dp[i][i] = 1`; với `j` từ `i + 1` tới `n - 1`:
+   - nếu `s[i] == s[j]`: `dp[i][j] = dp[i+1][j-1] + 2`, và nếu `i < n1 ≤ j` thì cập nhật `best`;
+   - ngược lại: `dp[i][j] = max(dp[i+1][j], dp[i][j-1])`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n1 + n2)²), mỗi ô tính O(1).
+- **Bộ nhớ:** O((n1 + n2)²) cho bảng; có thể giảm còn O(n) bằng hai hàng vì hàng `i` chỉ cần hàng `i + 1`.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc kiểu "phải dùng cả hai phần" thường được ép bằng cách **gắn điều kiện vào phần tử biên** (cặp ngoài cùng, phần tử đầu, phần tử cuối) thay vì thêm chiều cho trạng thái.
+- Bảng DP có thể chứa giá trị "không hợp lệ làm đáp án" nhưng vẫn cần cho các ô khác: tách việc **lưu** và việc **ghi nhận đáp án**.
+- Nối hai chuỗi lại là một mẹo hay để đưa bài "hai chuỗi" về bài "một chuỗi".
+
+### Bài nâng cao gợi ý
+
+- [516. Longest Palindromic Subsequence](#p0516): bài nền của kỹ thuật này.
+- [1312. Minimum Insertion Steps to Make a String Palindrome](#p1312): đáp án bằng độ dài trừ LPS.
+- [1143. Longest Common Subsequence](#p1143): LPS của `s` bằng LCS của `s` và chuỗi đảo ngược, một góc nhìn khác.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+- [44. Wildcard Matching](#p0044) (Dynamic Programming, String)
+- [72. Edit Distance](#p0072) (Dynamic Programming, String)
+
+---
+
+## <a id="p1787"></a>1787. Make the XOR of All Segments Equal to Zero
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Dynamic Programming, Bit Manipulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/make-the-xor-of-all-segments-equal-to-zero/) · [Lời giải 4 ngôn ngữ](../../hard/1787-make-the-xor-of-all-segments-equal-to-zero/)
+
+### Bài toán hỏi gì
+
+Cho mảng `nums` và số `k`. Hãy sửa ít phần tử nhất có thể (mỗi phần tử sửa thành giá trị bất kỳ) sao cho **mọi đoạn liên tiếp dài `k`** đều có XOR bằng 0. Trả về số lần sửa tối thiểu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách sửa là không tưởng; ngay cả việc đi từng cửa sổ rồi "vá" cũng không biết vá thế nào cho tối ưu, vì các cửa sổ chồng lên nhau.
+- **Câu hỏi mở khóa:** hai cửa sổ liền nhau `[i, i+k-1]` và `[i+1, i+k]` khác nhau đúng ở chỗ bỏ `nums[i]` và thêm `nums[i+k]`. Nếu cả hai đều có XOR bằng 0 thì `nums[i] XOR nums[i+k] = 0`, tức là **`nums[i] == nums[i+k]`**.
+- Vậy mảng kết quả phải **tuần hoàn chu kỳ `k`**: các vị trí có cùng `i mod k` (gọi là một *nhóm*) phải mang cùng một giá trị, và `k` giá trị của `k` nhóm phải XOR ra 0. Bài toán về các cửa sổ chồng chéo biến thành bài toán **chọn một giá trị cho mỗi nhóm**.
+- Chọn giá trị `v` cho nhóm có `size` phần tử, trong đó `v` xuất hiện `cnt[v]` lần, tốn `size - cnt[v]` lần sửa.
+- Các nhóm liên hệ với nhau chỉ qua tổng XOR, mà mọi giá trị đều nhỏ hơn 2^10 nên XOR chỉ có 1024 trạng thái. Đó là tín hiệu của **quy hoạch động theo giá trị XOR**: `dp[x]` = số lần sửa ít nhất cho các nhóm đã xét khi XOR các giá trị đã chọn là `x`.
+- **Cắt tỉa then chốt:** nếu nhóm nhận một giá trị *không xuất hiện* trong nhóm thì đằng nào cũng phải sửa toàn bộ `size` phần tử, và khi đó ta tự do chọn giá trị để đạt bất kỳ `x` nào. Chi phí của lựa chọn này là `min(dp) + size`, như nhau cho mọi `x`. Chỉ những giá trị thật sự có mặt trong nhóm mới cần xét riêng. Nhờ vậy không phải thử cả 1024 giá trị cho mỗi nhóm.
+
+### Kiến thức cần có trước
+
+- Tính chất XOR: `a XOR a = 0`, `a XOR 0 = a`, giao hoán và kết hợp.
+- Đếm tần suất bằng bảng băm.
+- Quy hoạch động theo trạng thái là một "giá trị tích lũy" (giống DP tổng con, nhưng phép cộng thay bằng XOR).
+
+### Ý tưởng và sơ đồ
+
+Từ điều kiện cửa sổ đến cấu trúc nhóm:
+
+```mermaid
+flowchart TD
+    A["Mọi cửa sổ dài k có XOR = 0"] --> B["Hai cửa sổ kề nhau:<br/>XOR khác nhau đúng nums[i] và nums[i+k]"]
+    B --> C["nums[i] == nums[i+k]"]
+    C --> D["Mảng tuần hoàn chu kỳ k:<br/>mỗi nhóm i mod k một giá trị"]
+    D --> E["Chọn k giá trị có XOR = 0<br/>với tổng chi phí nhỏ nhất"]
+```
+
+Chuyển trạng thái khi thêm một nhóm:
+
+```mermaid
+flowchart LR
+    P["dp cũ:<br/>1024 giá trị XOR"] --> O1["Cách 1: sửa cả nhóm<br/>new[x] = min(dp) + size<br/>cho mọi x"]
+    P --> O2["Cách 2: giữ giá trị v có trong nhóm<br/>new[x] = dp[x XOR v] + size - cnt[v]"]
+    O1 --> N["new[x] = min của hai cách"]
+    O2 --> N
+    N --> R(["Sau nhóm cuối:<br/>đáp án = dp[0]"])
+```
+
+Ví dụ `nums = [3, 4, 5, 2, 1, 7, 3, 4, 7]`, `k = 3`: các nhóm là `{3, 2, 3}`, `{4, 1, 4}`, `{5, 7, 7}`. Giữ 3, 4, 7 ở ba nhóm thì mỗi nhóm sửa 1 phần tử, nhưng `3 XOR 4 XOR 7 = 0` nên tổng chỉ tốn 3 lần sửa.
+
+### Các bước giải
+
+1. Khởi tạo `dp[0] = 0`, các `dp[x]` khác là vô cùng (1024 ô).
+2. Với mỗi nhóm `g = 0..k-1`: đếm `cnt` các giá trị ở chỉ số `g, g+k, ...` và kích thước `size`.
+3. Gán `new[x] = min(dp) + size` cho mọi `x`.
+4. Với mỗi `x` và mỗi `v` có trong nhóm: `new[x] = min(new[x], dp[x XOR v] + size - cnt[v])`.
+5. Thay `dp = new`. Kết thúc, trả về `dp[0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1024 · n): mỗi nhóm tốn 1024 × (số giá trị khác nhau trong nhóm), và tổng số giá trị khác nhau của mọi nhóm không quá n.
+- **Bộ nhớ:** O(1024 + n/k) cho hai hàng DP và bảng đếm của một nhóm.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện trên **mọi cửa sổ trượt** thường suy ra được quan hệ giữa `a[i]` và `a[i+k]` bằng cách so hai cửa sổ kề nhau. Đây là cách biến bài toán chồng chéo thành bài toán theo nhóm độc lập.
+- Khi các phần tử bị ràng buộc chỉ qua một đại lượng nhỏ (ở đây XOR < 1024), hãy làm **DP theo giá trị của đại lượng đó**.
+- Mẹo cắt tỉa "lựa chọn ngoài tập có sẵn đều tốn như nhau nên gộp thành một chuyển trạng thái" giảm độ phức tạp từ O(k · 1024²) xuống O(1024 · n).
+- Bẫy: quên trường hợp sửa cả nhóm thành giá trị không có mặt; khi đó DP chỉ xét giá trị có sẵn và có thể không đạt được XOR bằng 0.
+
+### Bài nâng cao gợi ý
+
+- [1310. XOR Queries of a Subarray](18-mang-cong-don-va-cay-fenwick.md#p1310): luyện tiền tố XOR, công cụ cơ bản cho các bài XOR trên đoạn.
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442): một bài khác dùng việc "XOR đoạn bằng 0" để suy ra cấu trúc.
+- [1879. Minimum XOR Sum of Two Arrays](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/): kết hợp XOR với quy hoạch động, lần này trên bitmask.
+
+### Bài liên quan (cùng tag)
+
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Array, Bit Manipulation, Counting, Dynamic Programming, Hash Table)
+- [1655. Distribute Repeating Integers](#p1655) (Array, Bit Manipulation, Counting, Dynamic Programming, Hash Table)
+- [691. Stickers to Spell Word](#p0691) (Array, Bit Manipulation, Dynamic Programming, Hash Table)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Dynamic Programming, Hash Table)
+- [996. Number of Squareful Arrays](09-quay-lui.md#p0996) (Array, Bit Manipulation, Dynamic Programming, Hash Table)
+- [1681. Minimum Incompatibility](#p1681) (Array, Bit Manipulation, Dynamic Programming, Hash Table)
+
+---
+
+## <a id="p1799"></a>1799. Maximize Score After N Operations
+
+**Độ khó:** Khó · **Tag:** Array, Math, Dynamic Programming, Backtracking, Bit Manipulation, Number Theory, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-score-after-n-operations/) · [Lời giải 4 ngôn ngữ](../../hard/1799-maximize-score-after-n-operations/)
+
+### Bài toán hỏi gì
+
+Cho mảng gồm `2n` số nguyên dương. Thực hiện `n` thao tác; thao tác thứ `i` (đếm từ 1) chọn và xóa hai phần tử, được `i × ƯCLN` của chúng. Hãy tìm tổng điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự ghép cặp. Số cách chia 14 phần tử thành 7 cặp có thứ tự là 14! / 2^7, khoảng 6.8·10^8: quá nhiều.
+- **Câu hỏi mở khóa:** khi đã chọn xong vài cặp, phần tương lai phụ thuộc vào gì? Chỉ vào **những phần tử nào đã bị dùng**. Số thứ tự thao tác tiếp theo cũng suy ra được: dùng `2t` phần tử rồi thì thao tác tiếp theo là số `t + 1`. Thứ tự ghép trước đó không ảnh hưởng nữa.
+- Mảng có tối đa 14 phần tử, nên tập "đã dùng" vừa trong một **bitmask** 14 bit (16384 trạng thái). Đây là tín hiệu rõ ràng của **quy hoạch động trên bitmask**.
+- `dp[mask]` = điểm tốt nhất sau khi đã xóa đúng các phần tử trong `mask`. Từ một trạng thái, thử mọi cặp `(i, j)` chưa dùng làm thao tác kế tiếp.
+- **Bẫy quan trọng:** trong bài ghép cặp thông thường, người ta hay chỉ ghép phần tử chưa dùng có chỉ số nhỏ nhất để tránh đếm trùng. Ở đây **không được** làm vậy, vì hệ số nhân phụ thuộc vào **thời điểm** ghép: một cặp có ƯCLN lớn nên để dành cho thao tác muộn (hệ số lớn). Ép phần tử nhỏ nhất phải ghép trước sẽ cố định thứ tự và bỏ lỡ đáp án. Ví dụ `[4, 8, 3, 6]`: ghép `(3, 6)` trước rồi `(4, 8)` sau được `1·3 + 2·4 = 11`, tốt hơn thứ tự ngược lại (10).
+- Bảng ƯCLN của mọi cặp tính một lần từ đầu, tránh tính lặp trong vòng DP.
+
+### Kiến thức cần có trước
+
+- Thuật toán Euclid tính ƯCLN.
+- Bitmask: bật bit `1 << i`, kiểm tra bit `(mask >> i) & 1`, đếm số bit 1 (popcount).
+- Quy hoạch động trên tập con (duyệt mask tăng dần vì mask kế tiếp luôn lớn hơn).
+
+### Ý tưởng và sơ đồ
+
+Một nhánh của không gian trạng thái với `nums = [3, 4, 6, 8]` (bit 0 là phần tử đầu tiên):
+
+```mermaid
+flowchart TD
+    S["mask 0000, điểm 0<br/>thao tác kế: 1"] -- "ghép 3 và 6: 1 × 3" --> A["mask 0101, điểm 3<br/>thao tác kế: 2"]
+    S -- "ghép 4 và 8: 1 × 4" --> B["mask 1010, điểm 4<br/>thao tác kế: 2"]
+    A -- "ghép 4 và 8: 2 × 4" --> F["mask 1111, điểm 11"]
+    B -- "ghép 3 và 6: 2 × 3" --> G["mask 1111, điểm 10"]
+    F --> R(["dp[1111] = max = 11"])
+    G --> R
+```
+
+Hai đường đi tới cùng trạng thái cuối nhưng khác điểm; DP giữ cái lớn hơn. Đó cũng là lý do phải thử mọi cặp chứ không chỉ cặp chứa phần tử nhỏ nhất.
+
+Chuyển trạng thái tổng quát:
+
+```mermaid
+flowchart LR
+    M["dp[mask] đã biết"] --> O["op = popcount(mask) / 2 + 1"]
+    O --> P["Với mỗi cặp i < j chưa dùng"]
+    P --> U["dp[mask | bit i | bit j] =<br/>max(..., dp[mask] + op × gcd(i, j))"]
+```
+
+### Các bước giải
+
+1. Tính bảng `g[i][j] = gcd(nums[i], nums[j])`.
+2. `dp[0] = 0`, các ô khác -1 (chưa đạt tới).
+3. Duyệt `mask` tăng dần, bỏ qua ô -1. Tính `op = popcount(mask) / 2 + 1`.
+4. Với mỗi cặp chỉ số chưa dùng `i < j`: cập nhật `dp[mask | 1<<i | 1<<j]` bằng `dp[mask] + op × g[i][j]` nếu lớn hơn.
+5. Trả về `dp` của mask đầy đủ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^m · m²) với `m = 2n ≤ 14`, khoảng 3·10^6 phép tính; cộng O(m² log V) cho bảng ƯCLN.
+- **Bộ nhớ:** O(2^m + m²).
+
+### Sau bài này bạn nên biết
+
+- Khi n rất nhỏ (≤ 20) và trạng thái là "tập đã dùng", hãy nghĩ ngay tới **DP bitmask**.
+- Thông tin "đã ở bước thứ mấy" nhiều khi suy ra được từ chính mask (qua popcount), không cần thêm chiều trạng thái.
+- Mẹo "luôn ghép phần tử tự do nhỏ nhất" chỉ đúng khi **giá trị của cặp không phụ thuộc thứ tự**. Hãy kiểm tra điều đó trước khi dùng.
+- Tính trước các đại lượng lặp lại (ở đây là ƯCLN) để vòng DP chỉ còn phép tra bảng.
+
+### Bài nâng cao gợi ý
+
+- [1879. Minimum XOR Sum of Two Arrays](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/): DP bitmask ghép phần tử của hai mảng.
+- [1947. Maximum Compatibility Score Sum](https://leetcode.com/problems/maximum-compatibility-score-sum/): ghép học sinh với người hướng dẫn, cùng khuôn DP trên tập đã dùng.
+- [526. Beautiful Arrangement](09-quay-lui.md#p0526): DP bitmask theo vị trí tiếp theo cần điền.
+- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698): bitmask kết hợp với tổng tích lũy.
+
+### Bài liên quan (cùng tag)
+
+- [996. Number of Squareful Arrays](09-quay-lui.md#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Math)
+- [473. Matchsticks to Square](09-quay-lui.md#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](09-quay-lui.md#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)

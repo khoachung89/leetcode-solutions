@@ -1,6 +1,6 @@
 # Hard problems
 
-283 solved. Back to the [main index](../README.md).
+303 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -287,3 +287,23 @@
 | 1687 | [Delivering Boxes from Storage to Ports](1687-delivering-boxes-from-storage-to-ports/solution.md) | Hard | Array, Dynamic Programming, Segment Tree, Queue, Heap (Priority Queue), Prefix Sum, Monotonic Queue | DP with a monotonic deque over a sliding window |
 | 1691 | [Maximum Height by Stacking Cuboids](1691-maximum-height-by-stacking-cuboids/solution.md) | Hard | Array, Dynamic Programming, Sorting | Sort each cuboid and the list, then LIS-style DP |
 | 1697 | [Checking Existence of Edge Length Limited Paths](1697-checking-existence-of-edge-length-limited-paths/solution.md) | Hard | Array, Two Pointers, Union-Find, Graph Theory, Sorting | Offline queries sorted by limit with union-find |
+| 1703 | [Minimum Adjacent Swaps for K Consecutive Ones](1703-minimum-adjacent-swaps-for-k-consecutive-ones/solution.md) | Hard | Array, Greedy, Sliding Window, Prefix Sum | Shift positions by index, then sliding window to the median with prefix sums |
+| 1707 | [Maximum XOR With an Element From Array](1707-maximum-xor-with-an-element-from-array/solution.md) | Hard | Array, Bit Manipulation, Trie | Offline queries sorted by limit + binary trie, greedy from the top bit |
+| 1713 | [Minimum Operations to Make a Subsequence](1713-minimum-operations-to-make-a-subsequence/solution.md) | Hard | Array, Hash Table, Binary Search, Greedy, Longest Increasing Subsequence | Map to target indices, then LIS with binary search |
+| 1719 | [Number Of Ways To Reconstruct A Tree](1719-number-of-ways-to-reconstruct-a-tree/solution.md) | Hard | Array, Hash Table, Tree, Graph Theory, Simulation | Degree ordering: each node's parent is its related node of smallest degree at least its own |
+| 1723 | [Find Minimum Time to Finish All Jobs](1723-find-minimum-time-to-finish-all-jobs/solution.md) | Hard | Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask | Binary search on the answer with a pruned backtracking feasibility check |
+| 1728 | [Cat and Mouse II](1728-cat-and-mouse-ii/solution.md) | Hard | Array, Math, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Minimax, Matrix, Game Theory, Zero-Sum Game | Retrograde BFS over game states (topological-sort minimax) |
+| 1735 | [Count Ways to Make Array With Product](1735-count-ways-to-make-array-with-product/solution.md) | Hard | Array, Math, Dynamic Programming, Combinatorics, Number Theory, Prime Factorization, Fermat's Little Theorem | Prime factorization and stars and bars per prime |
+| 1739 | [Building Boxes](1739-building-boxes/solution.md) | Hard | Math, Binary Search, Greedy | Greedy staircase pyramid in a corner |
+| 1745 | [Palindrome Partitioning IV](1745-palindrome-partitioning-iv/solution.md) | Hard | String, Dynamic Programming | Palindrome DP table, then try both cut points |
+| 1751 | [Maximum Number of Events That Can Be Attended II](1751-maximum-number-of-events-that-can-be-attended-ii/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting | Sort by start, DP over (event, count) with binary search for the next event |
+| 1755 | [Closest Subsequence Sum](1755-closest-subsequence-sum/solution.md) | Hard | Array, Two Pointers, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Bitmask | Meet in the middle: subset sums of two halves plus binary search |
+| 1761 | [Minimum Degree of a Connected Trio in a Graph](1761-minimum-degree-of-a-connected-trio-in-a-graph/solution.md) | Hard | Graph Theory, Enumeration | Degree counts plus a common-neighbour check per edge |
+| 1766 | [Tree of Coprimes](1766-tree-of-coprimes/solution.md) | Hard | Array, Math, Tree, Depth-First Search, Number Theory | DFS with a per-value stack of (node, depth) over values 1..50 |
+| 1770 | [Maximum Score from Performing Multiplication Operations](1770-maximum-score-from-performing-multiplication-operations/solution.md) | Hard | Array, Dynamic Programming | Bottom-up DP on (operation, taken from left) |
+| 1771 | [Maximize Palindrome Length From Subsequences](1771-maximize-palindrome-length-from-subsequences/solution.md) | Hard | String, Dynamic Programming | Longest palindromic subsequence DP on word1 + word2 with a crossing check |
+| 1776 | [Car Fleet II](1776-car-fleet-ii/solution.md) | Hard | Array, Math, Stack, Heap (Priority Queue), Monotonic Stack | Monotonic stack from the front car backwards |
+| 1782 | [Count Pairs Of Nodes](1782-count-pairs-of-nodes/solution.md) | Hard | Array, Hash Table, Two Pointers, Binary Search, Graph Theory, Sorting, Counting | Two pointers on sorted degrees, then correct connected pairs |
+| 1787 | [Make the XOR of All Segments Equal to Zero](1787-make-the-xor-of-all-segments-equal-to-zero/solution.md) | Hard | Array, Hash Table, Dynamic Programming, Bit Manipulation, Counting | DP over XOR values per residue group |
+| 1793 | [Maximum Score of a Good Subarray](1793-maximum-score-of-a-good-subarray/solution.md) | Hard | Array, Two Pointers, Binary Search, Stack, Monotonic Stack, Cartesian Tree | Greedy two pointers expanding from k |
+| 1799 | [Maximize Score After N Operations](1799-maximize-score-after-n-operations/solution.md) | Hard | Array, Math, Dynamic Programming, Backtracking, Bit Manipulation, Number Theory, Bitmask | Bitmask DP over used elements |

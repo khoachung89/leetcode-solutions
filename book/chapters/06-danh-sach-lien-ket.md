@@ -71,6 +71,7 @@ flowchart TD
 | 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](#p1171) | Trung bình | Prefix sums with a last-occurrence map, two passes |
 | 1290 | [Convert Binary Number in a Linked List to Integer](#p1290) | Dễ | Horner's rule while walking the list |
 | 1669 | [Merge In Between Linked Lists](#p1669) | Trung bình | Find the nodes around the cut and splice the second list in |
+| 1721 | [Swapping Nodes in a Linked List](#p1721) | Trung bình | Two pointers k apart to find the k-th node from the end, then swap values |
 
 ---
 
@@ -227,7 +228,7 @@ flowchart LR
 - [876. Middle of the Linked List](02-hai-con-tro.md#p0876): hai con trỏ nhanh/chậm (bước 2 và bước 1) để tìm điểm giữa.
 - [141. Linked List Cycle](#p0141): con trỏ nhanh/chậm để phát hiện chu trình.
 - [61. Rotate List](#p0061): cũng phải tìm điểm cắt tính từ cuối danh sách.
-- [1721. Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/): cùng lúc cần nút thứ k từ đầu và thứ k từ cuối.
+- [1721. Swapping Nodes in a Linked List](#p1721): cùng lúc cần nút thứ k từ đầu và thứ k từ cuối.
 
 ### Bài liên quan (cùng tag)
 
@@ -495,7 +496,7 @@ Ví dụ `1 → 2 → 3 → 4 → 5`: cặp (1,2) thành `2 → 1`, cặp (3,4) 
 - [25. Reverse Nodes in k-Group](#p0025): tổng quát từ nhóm 2 lên nhóm k, cần đảo cả nhóm.
 - [92. Reverse Linked List II](#p0092): đảo một đoạn bất kỳ, cũng dựa vào nút đứng trước đoạn.
 - [206. Reverse Linked List](#p0206): thao tác đảo cơ bản nhất, nên thuộc lòng.
-- [1721. Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/): đổi hai nút ở xa nhau.
+- [1721. Swapping Nodes in a Linked List](#p1721): đổi hai nút ở xa nhau.
 
 ### Bài liên quan (cùng tag)
 
@@ -2668,7 +2669,7 @@ flowchart TD
 - [92. Reverse Linked List II](#p0092): cũng tìm hai mối nối quanh một đoạn, nhưng phải đảo ngược đoạn giữa.
 - [25. Reverse Nodes in k-Group](#p0025): lặp lại thao tác cắt, đảo và khâu lại theo từng nhóm `k` nút.
 - [19. Remove Nth Node From End of List](#p0019): tìm nút đứng trước nút cần xóa, đếm từ cuối danh sách bằng hai con trỏ.
-- [1721. Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/): định vị hai nút theo vị trí từ đầu và từ cuối rồi hoán đổi.
+- [1721. Swapping Nodes in a Linked List](#p1721): định vị hai nút theo vị trí từ đầu và từ cuối rồi hoán đổi.
 
 ### Bài liên quan (cùng tag)
 
@@ -2678,3 +2679,81 @@ flowchart TD
 - [23. Merge k Sorted Lists](#p0023) (Linked List)
 - [24. Swap Nodes in Pairs](#p0024) (Linked List)
 - [25. Reverse Nodes in k-Group](#p0025) (Linked List)
+
+---
+
+## <a id="p1721"></a>1721. Swapping Nodes in a Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1721-swapping-nodes-in-a-linked-list/)
+
+### Bài toán hỏi gì
+
+Cho đầu một danh sách liên kết đơn và số `k`. Hoán đổi giá trị của nút thứ `k` tính từ đầu và nút thứ `k` tính từ cuối, rồi trả về đầu danh sách.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đi một lượt để đếm độ dài `L`, rồi đi lượt nữa tới nút thứ `k` và nút thứ `L - k + 1`. Vẫn O(n), nhưng cần hai lượt và phải biết độ dài.
+- **Câu hỏi then chốt:** *làm sao tìm nút thứ `k` từ cuối mà không biết độ dài?* Dùng **hai con trỏ cách nhau cố định**. Đặt `runner` ở nút thứ `k` từ đầu và `back` ở đầu danh sách, cho cả hai cùng tiến. Khi `runner` tới nút cuối, `back` cách cuối đúng `k - 1` nút, tức là nút thứ `k` từ cuối.
+- Nút thứ `k` từ đầu chính là vị trí xuất phát của `runner`, nên ta giữ lại nó làm `front`.
+- **Đổi giá trị hay đổi liên kết?** Đề chỉ cần kết quả có các giá trị đúng chỗ, nên hoán đổi `val` là đủ, tránh mọi rắc rối khi hai nút kề nhau hoặc trùng nhau.
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết đơn và cách duyệt.
+- Kỹ thuật hai con trỏ cách nhau `k`, xem [19. Remove Nth Node From End of List](#p0019).
+
+### Ý tưởng và sơ đồ
+
+Với `1 → 2 → 3 → 4 → 5`, `k = 2`:
+
+```mermaid
+flowchart TD
+    S["front đi 1 bước: front = 2<br/>runner = 2, back = 1"] --> M1["Tiến cùng nhau: runner = 3, back = 2"]
+    M1 --> M2["runner = 4, back = 3"]
+    M2 --> M3["runner = 5 (nút cuối), back = 4"]
+    M3 --> W["Đổi giá trị front (2) và back (4)"]
+    W --> R(["1 → 4 → 3 → 2 → 5"])
+```
+
+Khoảng cách giữa hai con trỏ là bất biến:
+
+```mermaid
+flowchart LR
+    B["back"] -- "luôn cách k - 1 nút" --> RN["runner"]
+    RN -- "runner ở cuối" --> K["back là nút thứ k từ cuối"]
+```
+
+Nếu danh sách có độ dài lẻ và `k` trỏ đúng giữa, `front` và `back` là cùng một nút, phép đổi không làm gì, vẫn đúng.
+
+### Các bước giải
+
+1. Cho `front` đi từ đầu `k - 1` bước.
+2. Đặt `runner = front`, `back = head`; trong khi `runner.next` tồn tại, tiến cả hai.
+3. Đổi `front.val` và `back.val`; trả về `head`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ vài con trỏ.
+
+### Sau bài này bạn nên biết
+
+- **Hai con trỏ cách nhau cố định** tìm nút thứ `k` từ cuối trong một lượt.
+- Khi đề cho phép, đổi **giá trị** đơn giản hơn nhiều so với đổi **liên kết**.
+- Kiểm tra trường hợp biên: danh sách một nút, `k = 1`, `k = n`, hai vị trí trùng nhau.
+
+### Bài nâng cao gợi ý
+
+- [19. Remove Nth Node From End of List](#p0019): xóa nút thứ `n` từ cuối, cùng kỹ thuật hai con trỏ.
+- [24. Swap Nodes in Pairs](#p0024): đổi chỗ từng cặp nút bằng cách nối lại liên kết, không đổi giá trị.
+- [61. Rotate List](#p0061): xoay danh sách, cần tìm nút thứ `k` từ cuối.
+- [876. Middle of the Linked List](02-hai-con-tro.md#p0876): hai con trỏ nhanh chậm tìm nút giữa.
+
+### Bài liên quan (cùng tag)
+
+- [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
+- [61. Rotate List](#p0061) (Linked List, Two Pointers)
+- [82. Remove Duplicates from Sorted List II](#p0082) (Linked List, Two Pointers)
+- [86. Partition List](#p0086) (Linked List, Two Pointers)
+- [141. Linked List Cycle](#p0141) (Linked List, Two Pointers)
+- [142. Linked List Cycle II](#p0142) (Linked List, Two Pointers)

@@ -49,6 +49,7 @@ flowchart TD
 | 820 | [Short Encoding of Words](#p0820) | Trung bình | Hash set: drop every word that is a proper suffix of another |
 | 1032 | [Stream of Characters](#p1032) | Khó | Trie of reversed words, walked from the newest letter |
 | 1268 | [Search Suggestions System](#p1268) | Trung bình | Sort, then lower-bound binary search per prefix |
+| 1707 | [Maximum XOR With an Element From Array](#p1707) | Khó | Offline queries sorted by limit + binary trie, greedy from the top bit |
 
 ---
 
@@ -477,7 +478,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1707. Maximum XOR With an Element From Array](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/): thêm giới hạn cho phần tử được chọn, cần trie kết hợp sắp xếp truy vấn ngoại tuyến.
+- [1707. Maximum XOR With an Element From Array](#p1707): thêm giới hạn cho phần tử được chọn, cần trie kết hợp sắp xếp truy vấn ngoại tuyến.
 - [1803. Count Pairs With XOR in a Range](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/): đếm cặp có XOR trong một khoảng, đếm trên trie nhị phân.
 - [208. Implement Trie (Prefix Tree)](#p0208): nền tảng cài đặt trie trước khi làm trie nhị phân.
 
@@ -1335,3 +1336,90 @@ Lưu ý: khi một tiền tố không còn khớp từ nào, mọi tiền tố d
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [472. Concatenated Words](#p0472) (Array, Sorting, String, Trie)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p1707"></a>1707. Maximum XOR With an Element From Array
+
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) · [Lời giải 4 ngôn ngữ](../../hard/1707-maximum-xor-with-an-element-from-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên không âm và nhiều truy vấn `[x, m]`. Với mỗi truy vấn, tìm giá trị lớn nhất của `x XOR v` trong số các phần tử `v` của mảng thỏa `v <= m`; nếu không có phần tử nào như vậy thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, duyệt cả mảng: O(n·q), tới `10^10` phép tính.
+- **Bỏ ràng buộc `m` trước:** "XOR lớn nhất của `x` với một phần tử trong tập" là bài quen thuộc. Lưu các số vào **trie nhị phân** (bit cao trước). Đi từ bit cao xuống, mỗi bước ưu tiên nhánh có bit **ngược** với bit của `x`, vì một bit 1 ở vị trí cao đáng giá hơn mọi tổ hợp bit thấp hơn cộng lại. Đây là tham lam đúng trên các bit.
+- **Thêm ràng buộc `m`:** mỗi truy vấn được phép dùng một tập con khác nhau. Xây trie riêng cho từng truy vấn thì quá đắt.
+- **Câu hỏi then chốt:** có bắt buộc trả lời truy vấn theo thứ tự đề cho không? Không! Ta biết hết truy vấn từ đầu, nên có thể **xử lý ngoại tuyến (offline)**: sắp xếp truy vấn theo `m` tăng dần, sắp xếp mảng. Trước mỗi truy vấn, chèn vào trie mọi số `<= m` chưa được chèn. Tập số được phép chỉ **lớn dần**, nên trie chỉ cần thêm, không bao giờ xóa, và mỗi số được chèn đúng một lần.
+- Cuối cùng ghi đáp án vào đúng vị trí gốc của truy vấn.
+
+### Kiến thức cần có trước
+
+- Phép XOR và thao tác bit: lấy bit thứ `b` bằng `(v >> b) & 1`.
+- Cây tiền tố (trie): [208. Implement Trie (Prefix Tree)](#p0208).
+- XOR lớn nhất bằng trie nhị phân: [421. Maximum XOR of Two Numbers in an Array](#p0421).
+- Sắp xếp chỉ số theo một khóa để xử lý truy vấn ngoại tuyến.
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý ngoại tuyến:
+
+```mermaid
+flowchart TD
+    A["Sắp xếp nums tăng dần"] --> B["Sắp xếp truy vấn theo m tăng dần"]
+    B --> C["Lấy truy vấn (x, m) tiếp theo"]
+    C --> D["Chèn vào trie mọi nums[j] <= m chưa chèn"]
+    D --> E{"Trie rỗng?"}
+    E -- "Có" --> F["Đáp án -1"]
+    E -- "Không" --> G["Đi trie từ bit cao:<br/>ưu tiên bit ngược với x"]
+    F --> H["Ghi vào vị trí gốc"]
+    G --> H
+    H --> C
+```
+
+Đi trie với `x = 5` (`101`) khi trie chứa `{0, 1, 2, 3, 4}` (xét 3 bit cho gọn):
+
+```mermaid
+flowchart LR
+    S["Bit 2: x có 1<br/>muốn 0: có<br/>kết quả 1xx"] --> T["Bit 1: x có 0<br/>muốn 1: có<br/>kết quả 11x"]
+    T --> U["Bit 0: x có 1<br/>muốn 0: có<br/>kết quả 111"]
+    U --> R(["XOR = 7, với v = 2"])
+```
+
+### Các bước giải
+
+1. Sắp xếp `nums`; sắp xếp chỉ số truy vấn theo `m`.
+2. Với mỗi truy vấn theo thứ tự đó, chèn các số `<= m` còn lại vào trie (30 bit, từ bit 29 xuống bit 0).
+3. Nếu chưa chèn số nào, đáp án là `-1`.
+4. Ngược lại, đi từ gốc: nếu có con với bit ngược bit của `x`, đi vào đó và bật bit tương ứng trong kết quả; nếu không, đi vào con còn lại.
+5. Ghi kết quả vào vị trí gốc của truy vấn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + q log q + 30·(n + q)): sắp xếp, rồi mỗi lần chèn hoặc truy vấn đi qua 30 bit.
+- **Bộ nhớ:** O(30·n) cho trie (lưu bằng mảng phẳng cho nhanh).
+
+### Sau bài này bạn nên biết
+
+- **Truy vấn ngoại tuyến:** khi ràng buộc của truy vấn là một ngưỡng, sắp xếp truy vấn theo ngưỡng để cấu trúc dữ liệu chỉ phải **thêm dần**.
+- **Trie nhị phân + tham lam bit cao** là công cụ chuẩn cho mọi bài "XOR lớn nhất".
+- Lưu trie bằng mảng chỉ số (thay vì đối tượng) giúp nhanh và tiết kiệm bộ nhớ khi có tới `3·10^6` nút.
+- Đừng quên trường hợp không có phần tử hợp lệ: trả `-1`.
+
+### Bài nâng cao gợi ý
+
+- [421. Maximum XOR of Two Numbers in an Array](#p0421): bài gốc về trie nhị phân và XOR lớn nhất.
+- [1697. Checking Existence of Edge Length Limited Paths](14-do-thi-bfs-dfs.md#p1697): cùng kỹ thuật sắp xếp truy vấn theo ngưỡng, nhưng kết hợp với DSU.
+- [1938. Maximum Genetic Difference Query](https://leetcode.com/problems/maximum-genetic-difference-query/): trie nhị phân có cả thêm và xóa, duyệt DFS trên cây.
+- [2935. Maximum Strong Pair XOR II](https://leetcode.com/problems/maximum-strong-pair-xor-ii/): trie nhị phân kết hợp cửa sổ trượt, cần xóa số khỏi trie.
+
+### Bài liên quan (cùng tag)
+
+- [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Bit Manipulation, Trie)
+- [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, Trie)
+- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+- [136. Single Number](05-toan-va-bit.md#p0136) (Array, Bit Manipulation)

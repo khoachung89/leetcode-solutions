@@ -81,6 +81,9 @@ flowchart TD
 | 1307 | [Verbal Arithmetic Puzzle](#p1307) | Khó | Column-by-column backtracking with carry, result digit forced |
 | 1593 | [Split a String Into the Max Number of Unique Substrings](#p1593) | Trung bình | Backtracking with a used set and pruning |
 | 1601 | [Maximum Number of Achievable Transfer Requests](#p1601) | Khó | Backtracking over request subsets with net-balance check and pruning |
+| 1718 | [Construct the Lexicographically Largest Valid Sequence](#p1718) | Trung bình | Backtracking left to right, trying the largest number first |
+| 1723 | [Find Minimum Time to Finish All Jobs](#p1723) | Khó | Binary search on the answer with a pruned backtracking feasibility check |
+| 1774 | [Closest Dessert Cost](#p1774) | Trung bình | Backtracking over 0/1/2 of each topping with pruning |
 
 ---
 
@@ -1746,7 +1749,7 @@ Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lư�
 
 - [698. Partition to K Equal Sum Subsets](#p0698): tổng quát từ 4 cạnh lên k nhóm, cùng kỹ thuật cắt tỉa hoặc bitmask DP.
 - [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): hai nhóm cùng tổng, giải bằng DP balo vì giá trị nhỏ.
-- [1723. Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/): chia việc cho k người để tối thiểu hóa tải lớn nhất, quay lui với cắt tỉa tương tự.
+- [1723. Find Minimum Time to Finish All Jobs](#p1723): chia việc cho k người để tối thiểu hóa tải lớn nhất, quay lui với cắt tỉa tương tự.
 - [2305. Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/): phiên bản nhỏ hơn của bài trên, tốt để luyện tập.
 
 ### Bài liên quan (cùng tag)
@@ -2252,7 +2255,7 @@ flowchart LR
 
 - [46. Permutations](#p0046): sinh mọi hoán vị, nền tảng cho việc liệt kê.
 - [539. Minimum Time Difference](05-toan-va-bit.md#p0539): cũng quy thời gian về phút, rồi sắp xếp để so sánh.
-- [1736. Latest Time by Replacing Hidden Digits](https://leetcode.com/problems/latest-time-by-replacing-hidden-digits/): tìm thời điểm muộn nhất nhưng ở đây tham lam theo vị trí lại đúng; so sánh để hiểu khi nào tham lam an toàn.
+- [1736. Latest Time by Replacing Hidden Digits](04-xu-ly-chuoi.md#p1736): tìm thời điểm muộn nhất nhưng ở đây tham lam theo vị trí lại đúng; so sánh để hiểu khi nào tham lam an toàn.
 
 ### Bài liên quan (cùng tag)
 
@@ -2512,8 +2515,8 @@ flowchart TD
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table, Math)
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
 - [1655. Distribute Repeating Integers](10-quy-hoach-dong.md#p1655) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Hash Table)
+- [1799. Maximize Score After N Operations](10-quy-hoach-dong.md#p1799) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Math)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
-- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -2951,7 +2954,7 @@ Với `11 × 13`, nhánh đầu tiên (luôn chọn cạnh lớn nhất) cho đ�
 - [473. Matchsticks to Square](#p0473): quay lui chia phần với cắt tỉa, sắp lựa chọn lớn trước.
 - [698. Partition to K Equal Sum Subsets](#p0698): cùng kỹ thuật quay lui có nhánh cận.
 - [37. Sudoku Solver](#p0037): quay lui lấp ô theo thứ tự cố định với ràng buộc chặt.
-- [1723. Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/): nhánh cận khi phân việc cho k người.
+- [1723. Find Minimum Time to Finish All Jobs](#p1723): nhánh cận khi phân việc cho k người.
 
 ### Bài liên quan (cùng tag)
 
@@ -3322,3 +3325,274 @@ Một yêu cầu từ tòa về chính nó không làm thay đổi `balance` nà
 - [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation)
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation)
+
+---
+
+## <a id="p1718"></a>1718. Construct the Lexicographically Largest Valid Sequence
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-the-lexicographically-largest-valid-sequence/) · [Lời giải 4 ngôn ngữ](../../medium/1718-construct-the-lexicographically-largest-valid-sequence/)
+
+### Bài toán hỏi gì
+
+Với số `n`, dựng một mảng dài `2n - 1` trong đó số 1 xuất hiện một lần, mỗi số từ 2 đến `n` xuất hiện đúng hai lần và hai lần xuất hiện của số `v` cách nhau đúng `v` vị trí. Trong mọi mảng hợp lệ, trả về mảng lớn nhất theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi mảng hợp lệ rồi chọn mảng lớn nhất. Số mảng hợp lệ có thể rất nhiều, và việc sinh hết là lãng phí vì ta chỉ cần một.
+- **Câu hỏi then chốt:** *thứ tự từ điển được quyết định ở đâu?* Ở **vị trí đầu tiên khác nhau**. Vậy muốn lớn nhất, ta phải làm cho ô 0 lớn nhất có thể, rồi ô 1 lớn nhất có thể (với ô 0 đã chốt), và cứ thế.
+- Điều này gợi ý **quay lui điền từ trái sang phải, thử số lớn trước**. Lời giải đầy đủ **đầu tiên** tìm được chắc chắn là lớn nhất, nên dừng ngay khi gặp.
+- Mỗi lần đặt `v` ở ô `i` thì ô `i + v` cũng bị chiếm, nên khi đi tiếp phải nhảy qua các ô đã được điền sẵn.
+- Với `n <= 20`, thứ tự "lớn trước" gần như luôn đi thẳng tới lời giải, gần như không phải quay lui nhiều.
+
+### Kiến thức cần có trước
+
+- Quay lui: chọn, đệ quy, hoàn tác; xem [46. Permutations](#p0046) và [51. N-Queens](#p0051).
+- Thứ tự từ điển trên mảng.
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi ô trống:
+
+```mermaid
+flowchart TD
+    I["Tìm ô trống đầu tiên i"] --> F{"Hết mảng?"}
+    F -- "Có" --> OK(["Thành công, dừng"])
+    F -- "Không" --> V["Thử v từ n xuống 1, chưa dùng"]
+    V --> J{"Ô j = i + v (hoặc i nếu v = 1)<br/>nằm trong mảng và trống?"}
+    J -- "Không" --> V
+    J -- "Có" --> P["Đặt v ở i và j, đệ quy"]
+    P --> R{"Đệ quy thành công?"}
+    R -- "Có" --> OK
+    R -- "Không" --> U["Xóa v khỏi i và j"] --> V
+```
+
+Ví dụ `n = 3` (mảng dài 5):
+
+```mermaid
+flowchart LR
+    A["Ô 0: đặt 3<br/>[3,_,_,3,_]"] --> B["Ô 1: 2 cần ô 3 (đã chiếm)<br/>đặt 1: [3,1,_,3,_]"]
+    B --> C["Ô 2: đặt 2 ở ô 2 và 4<br/>[3,1,2,3,2]"]
+    C --> D(["Đầy, trả về"])
+```
+
+Ở ô 1, số 2 không đặt được vì ô 3 đã có số 3, nên ta lùi xuống số 1. Không cần quay lui ở ví dụ này.
+
+### Các bước giải
+
+1. Tạo mảng `res` dài `2n - 1` toàn số 0 và mảng `used`.
+2. Hàm `place(i)`: bỏ qua các ô đã điền; nếu vượt cuối mảng thì trả về đúng.
+3. Thử `v` từ `n` xuống 1 chưa dùng: tính ô bạn `j`; nếu hợp lệ thì điền cả hai ô, gọi `place(i + 1)`; nếu thất bại thì xóa và thử số kế.
+4. Gọi `place(0)` và trả về `res`.
+
+### Độ phức tạp
+
+- **Thời gian:** về lý thuyết là hàm mũ, nhưng với `n <= 20` và thứ tự thử "lớn trước", việc tìm kiếm kết thúc gần như tức thì.
+- **Bộ nhớ:** O(n) cho mảng, cờ đánh dấu và ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **Lớn nhất theo từ điển + quay lui** = điền từ trái sang, thử lựa chọn lớn nhất trước, dừng ở lời giải đầu tiên.
+- Khi một lựa chọn chiếm **nhiều ô cùng lúc**, nhớ nhảy qua ô đã điền thay vì đặt đè.
+- Nhớ trường hợp đặc biệt: số 1 chỉ chiếm một ô.
+- Hoàn tác đầy đủ (cả hai ô và cờ `used`) khi quay lui, nếu không trạng thái sẽ bị bẩn.
+
+### Bài nâng cao gợi ý
+
+- [51. N-Queens](#p0051): N-Queens, quay lui đặt quân với ràng buộc lẫn nhau.
+- [37. Sudoku Solver](#p0037): Sudoku Solver, quay lui điền ô với nhiều ràng buộc hơn.
+- [526. Beautiful Arrangement](#p0526): quay lui xây hoán vị thỏa điều kiện theo vị trí.
+- [1415. The k-th Lexicographical String of All Happy Strings of Length n](04-xu-ly-chuoi.md#p1415): sinh chuỗi theo thứ tự từ điển bằng quay lui.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+- [46. Permutations](#p0046) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+- [51. N-Queens](#p0051) (Array, Backtracking)
+
+---
+
+## <a id="p1723"></a>1723. Find Minimum Time to Finish All Jobs
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [Lời giải 4 ngôn ngữ](../../hard/1723-find-minimum-time-to-finish-all-jobs/)
+
+### Bài toán hỏi gì
+
+Có tối đa 12 công việc, mỗi việc có thời lượng, và `k` người làm. Mỗi việc giao cho đúng một người; thời gian làm của một người là tổng thời lượng các việc của họ. Hỏi giá trị nhỏ nhất có thể của thời gian làm **lớn nhất** trong số các người.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách giao, `k^n` khả năng (tới 12^12), quá nhiều.
+- **Câu hỏi then chốt:** *"cực tiểu của cực đại" có gợi ý gì?* Đảo câu hỏi thành dạng có/không: **có thể giữ mọi người trong giới hạn `T` không?** Câu hỏi này đơn điệu theo `T` (giới hạn lớn hơn không bao giờ khó hơn), nên **tìm kiếm nhị phân trên đáp án** trong khoảng `[max(jobs), sum(jobs)]`.
+- **Kiểm tra khả thi** bằng quay lui giao từng việc cho từng người, kèm ba nhát cắt tỉa mạnh:
+  - **Việc lớn trước:** việc lớn khó xếp nhất, nên ngõ cụt lộ ra sớm, gần gốc cây tìm kiếm.
+  - **Tải bằng nhau là như nhau:** hai người đang có cùng tổng tải thì giao việc cho ai cũng cho trạng thái đối xứng; chỉ thử một.
+  - **Người trống thất bại thì dừng:** nếu giao việc cho một người đang trống mà thất bại, giao cho người trống khác cũng thất bại.
+- Có lời giải khác bằng quy hoạch động trên bitmask tập con, O(k · 3^n); cách tìm nhị phân + cắt tỉa dễ viết hơn và rất nhanh với `n <= 12`.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án (hàm kiểm tra đơn điệu), xem [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069).
+- Quay lui với hoàn tác trạng thái, xem [39. Combination Sum](#p0039).
+- Kỹ thuật phá đối xứng khi tìm kiếm.
+
+### Ý tưởng và sơ đồ
+
+Khung tổng thể:
+
+```mermaid
+flowchart TD
+    A["lo = max(jobs), hi = sum(jobs)"] --> B{"lo < hi?"}
+    B -- "Không" --> R(["Trả về lo"])
+    B -- "Có" --> C["mid = (lo + hi) / 2"]
+    C --> D{"fits(mid)?<br/>quay lui có cắt tỉa"}
+    D -- "Có" --> E["hi = mid"] --> B
+    D -- "Không" --> F["lo = mid + 1"] --> B
+```
+
+Bên trong `fits(T)`, quyết định cho việc thứ `i`:
+
+```mermaid
+flowchart TD
+    J["Việc i (đã sắp giảm dần)"] --> W["Xét người w lần lượt"]
+    W --> Q1{"Tải w đã thử<br/>hoặc tải + việc > T?"}
+    Q1 -- "Có" --> W
+    Q1 -- "Không" --> P["Giao việc, đệ quy i + 1"]
+    P --> Q2{"Thành công?"}
+    Q2 -- "Có" --> OK(["Khả thi"])
+    Q2 -- "Không" --> U["Gỡ việc ra"]
+    U --> Q3{"Người w trống?"}
+    Q3 -- "Có" --> NO(["Dừng thử việc i: thất bại"])
+    Q3 -- "Không" --> W
+```
+
+Ví dụ `jobs = [1, 2, 4, 7, 8]`, `k = 2`: tổng 22, nên giới hạn ít nhất là 11. Với `T = 11`, xếp `8 + 2 + 1` và `7 + 4` vừa khít, nên đáp án là 11.
+
+### Các bước giải
+
+1. Sắp xếp các việc giảm dần.
+2. Tìm nhị phân `T` trong `[max(jobs), sum(jobs)]`.
+3. `fits(T)`: quay lui theo từng việc, thử từng người còn chỗ, bỏ qua tải đã thử, gỡ khi thất bại và dừng khi người trống thất bại.
+4. Nếu `fits(mid)` đúng thì thu hẹp về nửa dưới, ngược lại nửa trên; trả về cận cuối.
+
+### Độ phức tạp
+
+- **Thời gian:** trường hợp xấu O(log(sum) · k^n), nhưng nhờ cắt tỉa, thực tế rất nhỏ với `n <= 12`.
+- **Bộ nhớ:** O(n + k) cho mảng tải và ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **"Cực tiểu của giá trị lớn nhất"** gần như luôn gợi ý tìm nhị phân trên đáp án.
+- **Phá đối xứng** (người có tải giống nhau, người trống) là chìa khóa làm quay lui nhanh.
+- Sắp xếp giảm dần trước khi quay lui giúp thất bại đến sớm.
+- Biết thêm phương án bitmask DP khi `n` nhỏ và cần độ phức tạp đảm bảo.
+
+### Bài nâng cao gợi ý
+
+- [698. Partition to K Equal Sum Subsets](#p0698): chia thành `k` nhóm tổng bằng nhau, cùng các nhát cắt tỉa.
+- [473. Matchsticks to Square](#p0473): trường hợp `k = 4` của bài chia nhóm.
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): tìm nhị phân trên đáp án, nhưng các phần phải liên tiếp nên kiểm tra tham lam.
+- [2305. Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/): gần như cùng bài với dữ liệu nhỏ hơn.
+
+### Bài liên quan (cùng tag)
+
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p1774"></a>1774. Closest Dessert Cost
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Knapsack Problem, Mixed Knapsack · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-dessert-cost/) · [Lời giải 4 ngôn ngữ](../../medium/1774-closest-dessert-cost/)
+
+### Bài toán hỏi gì
+
+Một món tráng miệng gồm đúng một loại đế và, với mỗi loại topping, có thể lấy 0, 1 hoặc 2 phần. Hãy tìm tổng giá gần giá mục tiêu nhất; nếu hai tổng cách đều mục tiêu thì chọn tổng rẻ hơn.
+
+### Cách nghĩ
+
+- **Đọc kỹ ràng buộc trước khi nghĩ thuật toán.** Có tối đa 10 đế và 10 loại topping. Mỗi topping có 3 lựa chọn, nên một đế chỉ có 3¹⁰ = 59 049 tổ hợp, nhân 10 đế là khoảng 600 nghìn. Con số này đủ nhỏ để **duyệt hết**. Đây là bài học quan trọng: không phải bài nào có tag "Knapsack" cũng cần DP.
+- **Mô hình hoá thành cây quyết định:** ở tầng `i` ta quyết định topping thứ `i` lấy mấy phần. Mỗi lá là một món tráng miệng hoàn chỉnh. DFS đi qua mọi nút và cập nhật đáp án tốt nhất.
+- **Cắt tỉa nhờ tính đơn điệu:** giá topping đều dương, nên dọc một nhánh giá chỉ **tăng**. Khi giá hiện tại đã `≥ target`, mọi thứ thêm vào chỉ đẩy nó ra xa hơn, nên dừng nhánh đó ngay. Cắt tỉa này không đổi độ phức tạp xấu nhất nhưng thường làm cây nhỏ đi rất nhiều.
+- **Cách khác (DP kiểu knapsack):** đánh dấu mọi tổng đạt được tới khoảng `2·target` trong mảng boolean, mỗi topping xử lý như "0, 1 hoặc 2 vật". Cách này hợp khi số topping lớn nhưng giá nhỏ. Với ràng buộc hiện tại, quay lui đơn giản và đủ nhanh.
+- **Đừng quên luật hoà:** so sánh theo cặp (khoảng cách tới target, giá). Khoảng cách nhỏ hơn thắng; bằng nhau thì giá nhỏ hơn thắng.
+
+### Kiến thức cần có trước
+
+- Đệ quy và quay lui: duyệt cây lựa chọn (xem [78. Subsets](#p0078), [39. Combination Sum](#p0039)).
+- Ý tưởng cắt tỉa nhánh khi biết chắc nhánh đó không thể tốt hơn.
+- Bài toán cái túi cơ bản, để hiểu lời giải DP thay thế.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định với đế giá 3, topping `[2, 5]`, target 9 (mỗi nút ghi giá hiện tại):
+
+```mermaid
+flowchart TD
+    R["Đế: 3"] -- "0 × 2" --> A["3"]
+    R -- "1 × 2" --> B["5"]
+    R -- "2 × 2" --> C["7"]
+    A -- "0 × 5" --> A0["3"]
+    A -- "1 × 5" --> A1["8 ✔ cách 1"]
+    A -- "2 × 5" --> A2["13"]
+    B -- "0 × 5" --> B0["5"]
+    B -- "1 × 5" --> B1["10 ✔ cách 1"]
+    B -- "2 × 5" --> B2["15"]
+    C -- "0 × 5" --> C0["7"]
+    C -- "1 × 5" --> C1["12"]
+    C -- "2 × 5" --> C2["17"]
+```
+
+Có hai tổng cùng cách 9 một đơn vị là 8 và 10; luật hoà chọn **8**. Với đế 10 thì ngay từ gốc giá đã `≥ 9`, nhánh dừng luôn mà không cần duyệt topping.
+
+Quy tắc xử lý tại mỗi nút:
+
+```mermaid
+flowchart TD
+    N["Nút (i, cur)"] --> U["So cur với best:<br/>khoảng cách nhỏ hơn thắng,<br/>bằng nhau thì giá nhỏ hơn thắng"]
+    U --> Q{"i = số topping<br/>hoặc cur ≥ target?"}
+    Q -- "Có" --> S(["Dừng nhánh"])
+    Q -- "Không" --> K["Gọi dfs(i+1, cur + k·topping[i])<br/>với k = 0, 1, 2"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `best` bằng giá đế đầu tiên.
+2. Với mỗi đế, gọi `dfs(0, giá đế)`.
+3. Trong `dfs(i, cur)`: cập nhật `best` theo luật so sánh; nếu đã hết topping hoặc `cur ≥ target` thì quay về.
+4. Ngược lại, gọi đệ quy với 0, 1, 2 phần topping `i`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 3^m) trong trường hợp xấu nhất (n đế, m topping), khoảng 600 nghìn nút.
+- **Bộ nhớ:** O(m) cho ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **Ước lượng không gian tìm kiếm** từ ràng buộc: 3¹⁰ hay 2²⁰ đều duyệt hết được; đó là tín hiệu cho quay lui.
+- **Cắt tỉa dựa trên tính đơn điệu:** khi giá trị chỉ tăng dọc nhánh, vượt ngưỡng là dừng.
+- Mỗi món có "0, 1 hoặc 2 lần" là một dạng **knapsack bị chặn số lượng**; khi giá trị nhỏ thì DP trên tổng là lựa chọn thay thế.
+- Cẩn thận luật hoà: so sánh theo cặp khoá thay vì chỉ một tiêu chí.
+
+### Bài nâng cao gợi ý
+
+- [39. Combination Sum](#p0039): quay lui chọn số lần dùng mỗi phần tử để đạt đúng một tổng.
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): DP knapsack trên tổng, cách thay thế khi không duyệt hết được.
+- [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755): tổng gần mục tiêu nhất nhưng với 40 phần tử, cần chia đôi (meet in the middle).
+- [518. Coin Change II](10-quy-hoach-dong.md#p0518): đếm số cách đạt tổng, knapsack không giới hạn số lượng.
+
+### Bài liên quan (cùng tag)
+
+- [494. Target Sum](10-quy-hoach-dong.md#p0494) (Array, Backtracking, Dynamic Programming, Knapsack Problem)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Dynamic Programming, Knapsack Problem)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming)
+- [322. Coin Change](10-quy-hoach-dong.md#p0322) (Array, Dynamic Programming, Knapsack Problem)
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416) (Array, Dynamic Programming, Knapsack Problem)
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Dynamic Programming)

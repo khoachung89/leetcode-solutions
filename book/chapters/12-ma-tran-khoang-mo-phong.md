@@ -89,6 +89,10 @@ flowchart TD
 | 1583 | [Count Unhappy Friends](#p1583) | Trung bình | Preference rank table, check friends preferred over the partner |
 | 1630 | [Arithmetic Subarrays](#p1630) | Trung bình | Min, max and a set per query (no sorting) |
 | 1674 | [Minimum Moves to Make Array Complementary](#p1674) | Trung bình | Difference array over every possible target sum |
+| 1706 | [Where Will the Ball Fall](#p1706) | Trung bình | Simulate each ball row by row, checking the neighbour board |
+| 1727 | [Largest Submatrix With Rearrangements](#p1727) | Trung bình | Column heights per row, sorted descending |
+| 1732 | [Find the Highest Altitude](#p1732) | Dễ | Running prefix sum with a maximum |
+| 1779 | [Find Nearest Point That Has the Same X or Y Coordinate](#p1779) | Dễ | Linear scan keeping the best index |
 
 ---
 
@@ -169,7 +173,7 @@ Khi chuyển vị, chỉ duyệt các ô **phía trên đường chéo** (`j > i
 - [883. Projection Area of 3D Shapes](05-toan-va-bit.md#p0883) (Array, Math, Matrix)
 - [892. Surface Area of 3D Shapes](05-toan-va-bit.md#p0892) (Array, Math, Matrix)
 - [1030. Matrix Cells in Distance Order](#p1030) (Array, Math, Matrix)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [1728. Cat and Mouse II](14-do-thi-bfs-dfs.md#p1728) (Array, Math, Matrix)
 
 ---
 
@@ -2115,8 +2119,8 @@ flowchart TD
 - [1253. Reconstruct a 2-Row Binary Matrix](11-tham-lam.md#p1253) (Array, Greedy, Matrix)
 - [1536. Minimum Swaps to Arrange a Binary Grid](11-tham-lam.md#p1536) (Array, Greedy, Matrix)
 - [1605. Find Valid Matrix Given Row and Column Sums](11-tham-lam.md#p1605) (Array, Greedy, Matrix)
+- [1727. Largest Submatrix With Rearrangements](#p1727) (Array, Greedy, Matrix)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 
 ---
 
@@ -2351,10 +2355,10 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 
 - [1275. Find Winner on a Tic Tac Toe Game](#p1275) (Array, Hash Table, Simulation)
 - [1562. Find Latest Group of Size M](#p1562) (Array, Hash Table, Simulation)
+- [1719. Number Of Ways To Reconstruct A Tree](14-do-thi-bfs-dfs.md#p1719) (Array, Hash Table, Simulation)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
-- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
 
 ---
 
@@ -3170,8 +3174,8 @@ flowchart LR
 - [1030. Matrix Cells in Distance Order](#p1030) (Array, Matrix, Sorting)
 - [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Matrix, Sorting)
 - [1632. Rank Transform of a Matrix](14-do-thi-bfs-dfs.md#p1632) (Array, Matrix, Sorting)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [1727. Largest Submatrix With Rearrangements](#p1727) (Array, Matrix, Sorting)
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Matrix, Sorting)
 
 ---
 
@@ -3814,3 +3818,310 @@ Ví dụ `nums = [1, 2, 4, 3]`, `limit = 4`: cặp `(1, 3)` có tổng 4, cặp 
 - [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
 - [974. Subarray Sums Divisible by K](18-mang-cong-don-va-cay-fenwick.md#p0974) (Array, Hash Table, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p1706"></a>1706. Where Will the Ball Fall
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/where-will-the-ball-fall/) · [Lời giải 4 ngôn ngữ](../../medium/1706-where-will-the-ball-fall/)
+
+### Bài toán hỏi gì
+
+Một hộp dạng lưới, mỗi ô có một tấm ván chéo: `1` nghiêng đẩy bi sang phải, `-1` nghiêng đẩy bi sang trái. Thả một viên bi vào đỉnh mỗi cột; với mỗi viên, cho biết nó rơi ra ở cột nào dưới đáy, hoặc `-1` nếu bị kẹt.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng** thuần túy: kích thước lưới nhỏ (tối đa 100 × 100), nên thả từng viên bi và theo nó qua từng hàng là đủ nhanh: O(m·n).
+- Phần cần suy nghĩ là: **khi nào bi bị kẹt?** Ở một hàng, bi đang ở cột `c` bị ván đẩy sang cột `c + d` với `d = grid[r][c]`. Có đúng hai tình huống kẹt:
+  - bị đẩy ra ngoài tường (cột mới nằm ngoài lưới);
+  - ô bên cạnh nghiêng **ngược chiều**, hai tấm ván tạo thành hình chữ V giữ bi lại.
+- Hai tình huống gộp thành một điều kiện duy nhất: bước đi hợp lệ khi và chỉ khi `nc = c + d` nằm trong lưới **và** `grid[r][nc] == d`. Viết được điều kiện gọn như vậy là bí quyết để code mô phỏng không bị rối.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo hàng và cột.
+- Tư duy mô phỏng: xác định trạng thái (cột hiện tại) và luật chuyển trạng thái qua mỗi hàng.
+
+### Ý tưởng và sơ đồ
+
+Luật xử lý một viên bi ở một hàng:
+
+```mermaid
+flowchart TD
+    S["Bi ở cột c, hàng r"] --> D["d = grid[r][c]<br/>nc = c + d"]
+    D --> Q1{"nc ngoài lưới?"}
+    Q1 -- "Có" --> K1(["Kẹt vào tường: -1"])
+    Q1 -- "Không" --> Q2{"grid[r][nc] == d?"}
+    Q2 -- "Không" --> K2(["Kẹt hình chữ V: -1"])
+    Q2 -- "Có" --> M["c = nc, xuống hàng r + 1"]
+```
+
+Lần theo viên bi thả ở cột 0 của lưới mẫu 5 × 5 (các hàng `[1,1,1,-1,-1]`, `[1,1,1,-1,-1]`, `[-1,-1,-1,1,1]`, `[1,1,1,1,-1]`, `[-1,-1,-1,-1,-1]`):
+
+```mermaid
+flowchart LR
+    R0["Hàng 0: cột 0, d=1<br/>sang cột 1"] --> R1["Hàng 1: cột 1, d=1<br/>sang cột 2"]
+    R1 --> R2["Hàng 2: cột 2, d=-1<br/>sang cột 1"]
+    R2 --> R3["Hàng 3: cột 1, d=1<br/>sang cột 2"]
+    R3 --> R4["Hàng 4: cột 2, d=-1<br/>sang cột 1"]
+    R4 --> OUT(["Rơi ra ở cột 1"])
+```
+
+Viên bi ở cột 2 thì kẹt ngay hàng 0: ván ở cột 2 đẩy sang phải (`1`) nhưng ván ở cột 3 nghiêng trái (`-1`), tạo hình chữ V.
+
+### Các bước giải
+
+1. Với mỗi cột xuất phát, đặt `c` bằng cột đó.
+2. Với từng hàng, tính `d = grid[r][c]` và `nc = c + d`.
+3. Nếu `nc` ngoài lưới hoặc `grid[r][nc] != d`, bi kẹt: ghi `-1` và dừng.
+4. Ngược lại gán `c = nc`; đi hết các hàng thì ghi `c`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n): `n` viên bi, mỗi viên đi qua tối đa `m` hàng.
+- **Bộ nhớ:** O(n) cho mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Trong bài mô phỏng, hãy tìm cách gộp các trường hợp đặc biệt thành **một điều kiện** ngắn gọn.
+- Luôn kiểm tra biên **trước** khi truy cập `grid[r][nc]` để tránh tràn chỉ số.
+- Có thể giải bằng quy hoạch động từ dưới lên (đáp án của mỗi ô hàng trên dựa vào hàng dưới), nhưng với kích thước này mô phỏng trực tiếp là đủ và dễ đọc hơn.
+
+### Bài nâng cao gợi ý
+
+- [1391. Check if There is a Valid Path in a Grid](14-do-thi-bfs-dfs.md#p1391): mỗi ô có kiểu đường nối, phải kiểm tra hai ô kề có khớp nhau không, giống điều kiện chữ V.
+- [289. Game of Life](#p0289): mô phỏng trên lưới với luật cục bộ theo hàng xóm.
+- [874. Walking Robot Simulation](#p0874): mô phỏng di chuyển có chướng ngại vật, luyện cách mã hóa hướng đi.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p1727"></a>1727. Largest Submatrix With Rearrangements
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-submatrix-with-rearrangements/) · [Lời giải 4 ngôn ngữ](../../medium/1727-largest-submatrix-with-rearrangements/)
+
+### Bài toán hỏi gì
+
+Cho ma trận 0/1, được phép sắp xếp lại thứ tự các **cột** tùy ý. Hỏi sau khi sắp xếp khéo nhất, hình chữ nhật con toàn số 1 lớn nhất có diện tích bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị cột rồi tìm hình chữ nhật toàn 1, số hoán vị là n!, vô vọng.
+- **Câu hỏi then chốt:** việc hoán vị cột làm mất thông tin gì và giữ lại thông tin gì? Thứ tự **hàng** không đổi, nên mỗi cột vẫn giữ nguyên "chuỗi số 1 liên tiếp kéo xuống tới hàng đang xét". Chỉ có **vị trí** của các cột là tự do.
+- **Cố định đáy:** giả sử hình chữ nhật có đáy ở hàng `r`. Với mỗi cột, gọi `heights[c]` là số ô 1 liên tiếp kết thúc tại hàng `r` (giống bài [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) và [85. Maximal Rectangle](07-ngan-xep.md#p0085)). Một hình chữ nhật đáy `r` cao `h` dùng được cột `c` khi `heights[c] ≥ h`.
+- Ở [85. Maximal Rectangle](07-ngan-xep.md#p0085) các cột bị khóa vị trí nên cần ngăn xếp đơn điệu. Ở đây cột tự do, nên **xếp cột cao nhất đứng cạnh nhau**: sắp `heights` giảm dần. Nếu dùng `k + 1` cột cao nhất thì chiều cao bị giới hạn bởi cột thấp nhất trong số đó, tức `ordered[k]`, diện tích `ordered[k] × (k + 1)`. Thử mọi `k` là xét hết khả năng tốt cho đáy này.
+- Tự do hoán vị biến một bài khó (ngăn xếp đơn điệu) thành một bài sắp xếp tham lam.
+
+### Kiến thức cần có trước
+
+- Mảng chiều cao theo cột, như trong [85. Maximal Rectangle](07-ngan-xep.md#p0085).
+- Sắp xếp và lập luận tham lam "chọn k phần tử lớn nhất".
+
+### Ý tưởng và sơ đồ
+
+Ma trận `[[0,0,1],[1,1,1],[1,0,1]]`, cập nhật chiều cao từng hàng rồi sắp giảm dần:
+
+```mermaid
+flowchart TD
+    R0["Hàng 0: heights = [0,0,1]<br/>sắp: [1,0,0] → max 1"] --> R1["Hàng 1: heights = [1,1,2]<br/>sắp: [2,1,1] → 2, 2, 3"]
+    R1 --> R2["Hàng 2: heights = [2,0,3]<br/>sắp: [3,2,0] → 3, 4"]
+    R2 --> A(["Đáp án 4"])
+```
+
+Với một đáy cố định, đọc mảng đã sắp:
+
+```mermaid
+flowchart LR
+    S["ordered = [3, 2, 0]"] --> K0["k=0: 3 × 1 = 3"]
+    K0 --> K1["k=1: 2 × 2 = 4"]
+    K1 --> K2["k=2: chiều cao 0, dừng"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `heights` toàn 0, độ dài bằng số cột.
+2. Với mỗi hàng: ô bằng 1 thì `heights[c] += 1`, ô bằng 0 thì `heights[c] = 0`.
+3. Sao chép và sắp `heights` giảm dần thành `ordered`.
+4. Với `k = 0, 1, ...` khi `ordered[k] > 0`: cập nhật đáp án bằng `ordered[k] × (k + 1)`.
+5. Trả về đáp án lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n log n), mỗi hàng sắp xếp một lần. (Có thể đạt O(m · n) bằng cách giữ thứ tự cột giữa các hàng, nhưng không cần thiết.)
+- **Bộ nhớ:** O(n) cho mảng chiều cao.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cố định đáy, đổi ma trận thành biểu đồ cột"** dùng cho mọi bài hình chữ nhật toàn 1.
+- Khi đề cho phép **sắp xếp lại tự do**, hãy hỏi: sau khi sắp xếp tối ưu thì cấu trúc trông thế nào? Thường câu trả lời là "sắp tăng/giảm dần", biến bài toán thành tham lam.
+- Phải sắp một **bản sao**, không sắp chính `heights`, vì hàng sau cần chiều cao theo đúng cột.
+
+### Bài nâng cao gợi ý
+
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): hình chữ nhật lớn nhất trong biểu đồ cột cố định, dùng ngăn xếp đơn điệu.
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085): cùng ma trận 0/1 nhưng không được đổi cột.
+- [221. Maximal Square](10-quy-hoach-dong.md#p0221): hình vuông toàn 1 lớn nhất, quy hoạch động.
+- [1277. Count Square Submatrices with All Ones](10-quy-hoach-dong.md#p1277): đếm mọi hình vuông toàn 1.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p1732"></a>1732. Find the Highest Altitude
+
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-highest-altitude/) · [Lời giải 4 ngôn ngữ](../../easy/1732-find-the-highest-altitude/)
+
+### Bài toán hỏi gì
+
+Một chuyến đi bắt đầu ở độ cao 0, mỗi phần tử của mảng cho biết độ cao thay đổi bao nhiêu khi sang điểm kế tiếp. Hãy tìm độ cao lớn nhất từng đạt được, tính cả điểm xuất phát.
+
+### Cách nghĩ
+
+- Độ cao tại mỗi điểm **không được cho trực tiếp**, chỉ có "chênh lệch". Câu hỏi tự nhiên: làm sao đi từ chênh lệch về giá trị thật? Trả lời: cộng dồn, tức là **tổng tiền tố**.
+- Độ cao tại điểm `i` = tổng của `i` phần tử chênh lệch đầu tiên. Không cần lưu cả mảng tổng tiền tố, vì ta chỉ cần giá trị lớn nhất: một biến chạy là đủ.
+- **Cái bẫy nhỏ:** điểm xuất phát (độ cao 0) cũng là một điểm. Nếu toàn đi xuống, đáp án là 0 chứ không phải một số âm. Vì vậy khởi tạo `highest = 0`.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố (prefix sum) và ý nghĩa "mảng chênh lệch" ngược lại của nó.
+- Tìm giá trị lớn nhất khi duyệt.
+
+### Ý tưởng và sơ đồ
+
+Với chênh lệch `[-5, 1, 5, 0, -7]`, các độ cao lần lượt là `0, -5, -4, 1, 1, -6`:
+
+```mermaid
+flowchart LR
+    P0["Điểm 0<br/>độ cao 0"] -- "-5" --> P1["-5"]
+    P1 -- "+1" --> P2["-4"]
+    P2 -- "+5" --> P3["1 (cao nhất)"]
+    P3 -- "+0" --> P4["1"]
+    P4 -- "-7" --> P5["-6"]
+```
+
+Quan hệ giữa hai mảng:
+
+```mermaid
+flowchart TD
+    G["Mảng chênh lệch gain"] -- "cộng dồn" --> A["Mảng độ cao<br/>(tổng tiền tố, bắt đầu từ 0)"]
+    A -- "lấy hiệu hai phần tử kề nhau" --> G
+    A --> M(["Lấy max, tính cả 0"])
+```
+
+### Các bước giải
+
+1. Đặt `altitude = 0`, `highest = 0`.
+2. Với mỗi chênh lệch `g`: `altitude += g`, rồi `highest = max(highest, altitude)`.
+3. Trả về `highest`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1), không cần lưu mảng tổng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **Mảng chênh lệch và tổng tiền tố là hai phép ngược nhau.** Thấy "thay đổi giữa các điểm liên tiếp" thì nghĩ ngay đến cộng dồn.
+- Khi chỉ cần một đại lượng tổng hợp (max, min, tổng) của tổng tiền tố, dùng biến chạy thay vì mảng.
+- Luôn hỏi: **giá trị ban đầu có được tính không?** Ở đây có, nên khởi tạo bằng 0.
+
+### Bài nâng cao gợi ý
+
+- [1480. Running Sum of 1d Array](01-mang-va-bang-bam.md#p1480): chính phép cộng dồn, ở dạng thuần nhất.
+- [724. Find Pivot Index](18-mang-cong-don-va-cay-fenwick.md#p0724): so sánh tổng tiền tố với tổng hậu tố.
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303): dùng mảng tổng tiền tố để trả lời tổng đoạn trong O(1).
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): tổng đoạn con lớn nhất, có thể nhìn như "tổng tiền tố trừ tổng tiền tố nhỏ nhất trước đó".
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p1779"></a>1779. Find Nearest Point That Has the Same X or Y Coordinate
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/find-nearest-point-that-has-the-same-x-or-y-coordinate/) · [Lời giải 4 ngôn ngữ](../../easy/1779-find-nearest-point-that-has-the-same-x-or-y-coordinate/)
+
+### Bài toán hỏi gì
+
+Bạn đứng ở toạ độ `(x, y)`. Trong danh sách điểm, chỉ những điểm cùng hoành độ hoặc cùng tung độ với bạn là hợp lệ. Trả về chỉ số của điểm hợp lệ có khoảng cách Manhattan nhỏ nhất (bằng nhau thì lấy chỉ số nhỏ hơn), hoặc -1 nếu không có điểm nào.
+
+### Cách nghĩ
+
+- Đây là bài **"tìm phần tử tốt nhất theo điều kiện"** cơ bản: một lượt duyệt, lọc theo điều kiện, giữ lại ứng viên tốt nhất.
+- **Khoảng cách Manhattan** là `|x1 − x2| + |y1 − y2|`. Với điểm hợp lệ, một trong hai số hạng bằng 0, nhưng ta cứ tính đủ công thức cho rõ ràng.
+- **Luật hoà theo chỉ số nhỏ** được xử lý miễn phí: duyệt từ trái sang phải và chỉ thay ứng viên khi khoảng cách **nhỏ hơn hẳn**. Nếu dùng `≤`, ta sẽ vô tình chọn chỉ số lớn hơn.
+- Không cần sắp xếp hay cấu trúc phức tạp: chỉ hỏi một lần, nên O(n) là tối ưu.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và giữ biến "tốt nhất đến hiện tại".
+- Khoảng cách Manhattan.
+
+### Ý tưởng và sơ đồ
+
+Vị trí `(3, 4)`, các điểm `[[1,2],[3,1],[2,4],[2,3],[4,4]]`:
+
+```mermaid
+flowchart TD
+    P0["0: (1,2)<br/>không cùng x, y → bỏ"] --> P1["1: (3,1)<br/>cùng x, khoảng cách 3 → best = 1"]
+    P1 --> P2["2: (2,4)<br/>cùng y, khoảng cách 1 → best = 2"]
+    P2 --> P3["3: (2,3)<br/>không hợp lệ → bỏ"]
+    P3 --> P4["4: (4,4)<br/>cùng y, khoảng cách 1<br/>không nhỏ hơn hẳn → giữ 2"]
+    P4 --> R(["Đáp án 2"])
+```
+
+Bước cuối minh hoạ vì sao phải so sánh **nhỏ hơn hẳn**: điểm 4 hoà với điểm 2 nhưng chỉ số lớn hơn.
+
+### Các bước giải
+
+1. `bestIdx = -1`, `bestDist = +∞`.
+2. Duyệt từng điểm `i`; nếu cùng `x` hoặc cùng `y` thì tính khoảng cách `d`.
+3. Nếu `d < bestDist`, cập nhật `bestIdx = i`, `bestDist = d`.
+4. Trả về `bestIdx`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi điểm xét một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **lọc + cực trị trong một lượt**, dùng ở rất nhiều bài.
+- Luật hoà "chỉ số nhỏ nhất" ⇔ duyệt xuôi và so sánh chặt `<`.
+- Khoảng cách Manhattan và cách tính nhanh.
+
+### Bài nâng cao gợi ý
+
+- [1266. Minimum Time Visiting All Points](05-toan-va-bit.md#p1266): khoảng cách trên lưới với đi chéo (khoảng cách Chebyshev).
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973): không chỉ một mà k điểm gần nhất, cần heap hoặc quickselect.
+- [1030. Matrix Cells in Distance Order](#p1030): sắp xếp mọi ô theo khoảng cách Manhattan tới một tâm.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)

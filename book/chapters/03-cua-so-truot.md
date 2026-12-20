@@ -75,6 +75,7 @@ flowchart TD
 | 1566 | [Detect Pattern of Length M Repeated K or More Times](#p1566) | Dễ | Count a run of arr[i] == arr[i + m] reaching m * (k - 1) |
 | 1658 | [Minimum Operations to Reduce X to Zero](#p1658) | Trung bình | Longest middle window with sum total - x |
 | 1695 | [Maximum Erasure Value](#p1695) | Trung bình | Sliding window with a hash set and running sum |
+| 1703 | [Minimum Adjacent Swaps for K Consecutive Ones](#p1703) | Khó | Shift positions by index, then sliding window to the median with prefix sums |
 
 ---
 
@@ -3364,3 +3365,86 @@ flowchart LR
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
 - [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
 - [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p1703"></a>1703. Minimum Adjacent Swaps for K Consecutive Ones
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-adjacent-swaps-for-k-consecutive-ones/) · [Lời giải 4 ngôn ngữ](../../hard/1703-minimum-adjacent-swaps-for-k-consecutive-ones/)
+
+### Bài toán hỏi gì
+
+Cho một mảng chỉ gồm 0 và 1 cùng số `k`. Mỗi bước được đổi chỗ hai phần tử kề nhau. Tìm số bước ít nhất để có `k` số 1 đứng liền nhau ở đâu đó trong mảng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nhóm `k` số 1 và mỗi vị trí đích, tính tổng quãng đường từng số 1 phải đi: O(n·k) cho mỗi lựa chọn, tổng cộng quá chậm với `n` tới `10^5`.
+- **Rút gọn bài toán:** đổi chỗ hai phần tử kề nhau thì chẳng ích gì khi cho hai số 1 vượt qua nhau. Vậy chỉ cần xét danh sách vị trí các số 1 `p[0], p[1], ...` và chọn `k` phần tử **liên tiếp** trong danh sách đó. Chi phí dồn chúng về các ô `s, s+1, ..., s+k-1` là `Σ |p[l+j] - (s + j)|`.
+- **Mẹo khử chỉ số:** đặt `q[i] = p[i] - i`. Khi đó `|p[l+j] - (s + j)| = |q[l+j] - (s - l)|`. Toàn bộ các số 1 phải dồn về **cùng một giá trị** `s' = s - l`. Bài toán "dồn về các ô liên tiếp" biến thành bài quen thuộc "dồn về một điểm".
+- **Dồn về một điểm thì chọn trung vị:** tổng khoảng cách tuyệt đối nhỏ nhất khi điểm đích là trung vị (giống bài gặp nhau tối ưu trên một trục).
+- `q` không giảm (vì `p` tăng ngặt), nên trung vị của cửa sổ `l..l+k-1` chính là `q[l + k/2]`. Với **tổng tiền tố** của `q`, tổng khoảng cách tới trung vị tính được trong O(1). Trượt cửa sổ qua mọi vị trí, lấy giá trị nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố để lấy tổng đoạn trong O(1), như [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303).
+- Tính chất trung vị tối thiểu hóa tổng khoảng cách tuyệt đối: [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462).
+- Cửa sổ trượt độ dài cố định.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1,0,0,0,0,0,1,1]`, `k = 3`: vị trí số 1 là `p = [0, 6, 7]`, suy ra `q = [0, 5, 5]`. Chỉ có một cửa sổ, trung vị là 5, chi phí `|0-5| + 0 + 0 = 5`.
+
+```mermaid
+flowchart LR
+    A["nums<br/>1 0 0 0 0 0 1 1"] --> B["p = vị trí số 1<br/>[0, 6, 7]"]
+    B --> C["q[i] = p[i] - i<br/>[0, 5, 5]"]
+    C --> D["Trung vị cửa sổ = 5"]
+    D --> E(["Chi phí = 5 + 0 + 0 = 5"])
+```
+
+Công thức chi phí một cửa sổ `[l, r]` với `mid = l + k/2` và tổng tiền tố `pre`:
+
+```mermaid
+flowchart TD
+    W["Cửa sổ q[l..r], trung vị m = q[mid]"] --> L["Nửa trái:<br/>m × (mid - l) - (pre[mid] - pre[l])"]
+    W --> R["Nửa phải:<br/>(pre[r+1] - pre[mid+1]) - m × (r - mid)"]
+    L --> S["cost = trái + phải"]
+    R --> S
+    S --> B(["best = min(best, cost)"])
+```
+
+Vì sao cần `q`? Nếu dồn thẳng `p` về trung vị, các số 1 sẽ chồng lên cùng một ô. Trừ đi chỉ số `i` chính là "chừa chỗ" cho mỗi số 1 một ô riêng.
+
+### Các bước giải
+
+1. Duyệt mảng, với số 1 thứ `i` ở vị trí `pos`, ghi `q[i] = pos - i`.
+2. Lập tổng tiền tố `pre` của `q`.
+3. Với mỗi `l` từ 0 tới `m - k`: `r = l + k - 1`, `mid = l + k/2`, tính chi phí theo công thức trên.
+4. Trả về chi phí nhỏ nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lần duyệt, một lần dựng tiền tố, một lần trượt cửa sổ.
+- **Bộ nhớ:** O(n) cho `q` và `pre`.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **`p[i] - i`** biến "xếp vào các ô liên tiếp" thành "dồn về một điểm". Gặp bài "gom phần tử thành khối" hãy nghĩ tới nó.
+- **Trung vị** là đáp án của mọi bài tối thiểu hóa tổng `|x - c|`.
+- Tổng khoảng cách tới trung vị trên một đoạn đã sắp xếp tính được trong O(1) nhờ tổng tiền tố: hai nửa trái và phải tách riêng.
+- Tổng trung gian có thể vượt 32 bit: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): bài gốc về trung vị và tổng khoảng cách.
+- [2134. Minimum Swaps to Group All 1's Together II](https://leetcode.com/problems/minimum-swaps-to-group-all-1-s-together-ii/): gom các số 1 nhưng đổi chỗ tùy ý, giải bằng cửa sổ trượt trên mảng vòng.
+- [2968. Apply Operations to Maximize Frequency Score](https://leetcode.com/problems/apply-operations-to-maximize-frequency-score/): cửa sổ trượt kết hợp chi phí dồn về trung vị bằng tổng tiền tố, đúng kỹ thuật của bài này.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Sliding Window)

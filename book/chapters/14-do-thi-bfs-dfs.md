@@ -141,6 +141,14 @@ flowchart TD
 | 1632 | [Rank Transform of a Matrix](#p1632) | Khó | Sort by value, union-find rows and columns per value |
 | 1654 | [Minimum Jumps to Reach Home](#p1654) | Trung bình | BFS over (position, last move was backward) with a bounded range |
 | 1697 | [Checking Existence of Edge Length Limited Paths](#p1697) | Khó | Offline queries sorted by limit with union-find |
+| 1719 | [Number Of Ways To Reconstruct A Tree](#p1719) | Khó | Degree ordering: each node's parent is its related node of smallest degree at least its own |
+| 1722 | [Minimize Hamming Distance After Swap Operations](#p1722) | Trung bình | Union-Find components, then match value counts inside each component |
+| 1728 | [Cat and Mouse II](#p1728) | Khó | Retrograde BFS over game states (topological-sort minimax) |
+| 1733 | [Minimum Number of People to Teach](#p1733) | Trung bình | Collect users in broken friendships, teach their most common language |
+| 1761 | [Minimum Degree of a Connected Trio in a Graph](#p1761) | Khó | Degree counts plus a common-neighbour check per edge |
+| 1765 | [Map of Highest Peak](#p1765) | Trung bình | Multi-source BFS from all water cells |
+| 1782 | [Count Pairs Of Nodes](#p1782) | Khó | Two pointers on sorted degrees, then correct connected pairs |
+| 1786 | [Number of Restricted Paths From First to Last Node](#p1786) | Trung bình | Dijkstra from the last node, then DP in order of distance |
 
 ---
 
@@ -937,12 +945,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [1728. Cat and Mouse II](#p1728) (Array, Dynamic Programming, Graph Theory, Matrix, Memoization, Topological Sort)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [773. Sliding Puzzle](#p0773) (Array, Breadth-First Search, Dynamic Programming, Matrix, Memoization)
 - [851. Loud and Rich](#p0851) (Array, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Breadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1591. Strange Printer II](#p1591) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
-- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
 
 ---
 
@@ -2919,8 +2927,8 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Dynamic Programming, Graph Theory)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -4107,9 +4115,9 @@ Ví dụ: cạnh `(0, 1, 10)`, `(0, 2, 1)`, `(1, 2, 2)`, `maxMoves = 6`. Dijkstr
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
-- [332. Reconstruct Itinerary](#p0332) (Graph Theory, Heap (Priority Queue))
 
 ---
 
@@ -4706,10 +4714,10 @@ flowchart TD
 
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Hash Table, Math, Number Theory)
 - [1627. Graph Connectivity With Threshold](#p1627) (Array, Math, Number Theory, Union-Find)
+- [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Math, Number Theory, Prime Factorization)
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Array, Hash Table, Union-Find)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 
 ---
 
@@ -5656,7 +5664,7 @@ flowchart TD
 
 - [994. Rotting Oranges](#p0994): BFS đa nguồn, đếm số phút đến khi lan hết.
 - [542. 01 Matrix](#p0542): cùng ý tưởng, nhưng trả về khoảng cách cho mọi ô.
-- [1765. Map of Highest Peak](https://leetcode.com/problems/map-of-highest-peak/): BFS đa nguồn từ ô nước để gán độ cao.
+- [1765. Map of Highest Peak](#p1765): BFS đa nguồn từ ô nước để gán độ cao.
 - [934. Shortest Bridge](#p0934): tìm một đảo rồi BFS đa nguồn từ cả đảo sang đảo kia.
 
 ### Bài liên quan (cùng tag)
@@ -5835,7 +5843,7 @@ flowchart TD
 
 - [547. Number of Provinces](#p0547): bài nhập môn đếm thành phần liên thông bằng union-find.
 - [721. Accounts Merge](#p0721): gom nhóm bằng union-find rồi sắp xếp trong từng nhóm, rất giống bài này.
-- [1722. Minimize Hamming Distance After Swap Operations](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/): cùng mô hình cặp đổi chỗ, nhưng so khớp với một mảng đích trong mỗi thành phần.
+- [1722. Minimize Hamming Distance After Swap Operations](#p1722): cùng mô hình cặp đổi chỗ, nhưng so khớp với một mảng đích trong mỗi thành phần.
 - [839. Similar String Groups](#p0839): thành phần liên thông giữa các chuỗi, cạnh được định nghĩa bằng phép đổi hai ký tự.
 
 ### Bài liên quan (cùng tag)
@@ -6733,8 +6741,8 @@ Người 3 tới được qua cả người 1 lẫn người 2, nhưng nhờ `se
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Graph Theory, Hash Table)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Graph Theory, Hash Table)
 - [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Hash Table, Sorting)
+- [1782. Count Pairs Of Nodes](#p1782) (Array, Graph Theory, Hash Table, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
-- [133. Clone Graph](#p0133) (Breadth-First Search, Graph Theory, Hash Table)
 
 ---
 
@@ -6908,11 +6916,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [399. Evaluate Division](#p0399) (Bellman–Ford Algorithm, Floyd–Warshall Algorithm, Graph Theory, Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
-- [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 
 ---
 
@@ -7856,9 +7864,9 @@ flowchart TD
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, Heap (Priority Queue))
 - [399. Evaluate Division](#p0399) (Array, Graph Theory, Shortest Path)
-- [778. Swim in Rising Water](#p0778) (Array, Dijkstra's Algorithm, Heap (Priority Queue))
 
 ---
 
@@ -8405,9 +8413,9 @@ flowchart TD
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Directed Acyclic Graph, Graph Theory, Matrix, Topological Sort)
 - [851. Loud and Rich](#p0851) (Array, Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1632. Rank Transform of a Matrix](#p1632) (Array, Graph Theory, Matrix, Topological Sort)
+- [1728. Cat and Mouse II](#p1728) (Array, Graph Theory, Matrix, Topological Sort)
 - [207. Course Schedule](#p0207) (Directed Acyclic Graph, Graph Theory, Topological Sort)
 - [1203. Sort Items by Groups Respecting Dependencies](#p1203) (Directed Acyclic Graph, Graph Theory, Topological Sort)
-- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Matrix)
 
 ---
 
@@ -8476,7 +8484,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997): suy ra đáp án chỉ từ bậc vào và bậc ra.
-- [1791. Find Center of Star Graph](https://leetcode.com/problems/find-center-of-star-graph/): nhận diện đỉnh trung tâm dựa vào bậc.
+- [1791. Find Center of Star Graph](01-mang-va-bang-bam.md#p1791): nhận diện đỉnh trung tâm dựa vào bậc.
 - [1557. Minimum Number of Vertices to Reach All Nodes](01-mang-va-bang-bam.md#p1557): đáp án là các đỉnh có bậc vào bằng 0, một ứng dụng khác của bậc.
 
 ### Bài liên quan (cùng tag)
@@ -8659,7 +8667,7 @@ Nếu `threshold = 0` thì `z = 1` nối mọi thành phố với nhau, đúng n
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
 - [1250. Check If It Is a Good Array](05-toan-va-bit.md#p1250) (Array, Math, Number Theory)
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Math, Union-Find)
-- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Math, Number Theory)
 
 ---
 
@@ -8833,9 +8841,9 @@ Sau đó giá trị 2 ở (0,2) và (2,0) không cùng hàng cùng cột nên l�
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Graph Theory, Matrix, Topological Sort)
 - [1591. Strange Printer II](#p1591) (Array, Graph Theory, Matrix, Topological Sort)
 - [1697. Checking Existence of Edge Length Limited Paths](#p1697) (Array, Graph Theory, Sorting, Union-Find)
+- [1728. Cat and Mouse II](#p1728) (Array, Graph Theory, Matrix, Topological Sort)
 - [130. Surrounded Regions](#p0130) (Array, Matrix, Union-Find)
 - [200. Number of Islands](#p0200) (Array, Matrix, Union-Find)
-- [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, Sorting)
 
 ---
 
@@ -9001,8 +9009,702 @@ Cạnh dài đúng 13 **không** được thêm cho truy vấn `limit = 13`, vì
 ### Bài liên quan (cùng tag)
 
 - [1632. Rank Transform of a Matrix](#p1632) (Array, Graph Theory, Sorting, Union-Find)
+- [1782. Count Pairs Of Nodes](#p1782) (Array, Graph Theory, Sorting, Two Pointers)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting, Two Pointers)
 - [75. Sort Colors](02-hai-con-tro.md#p0075) (Array, Sorting, Two Pointers)
-- [88. Merge Sorted Array](02-hai-con-tro.md#p0088) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p1719"></a>1719. Number Of Ways To Reconstruct A Tree
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Graph Theory, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/1719-number-of-ways-to-reconstruct-a-tree/)
+
+### Bài toán hỏi gì
+
+Cho danh sách các cặp nút. Đếm số cây có gốc dựng trên đúng các nút này sao cho hai nút tạo thành một cặp **khi và chỉ khi** nút này là tổ tiên của nút kia. Trả về 0 nếu không có cây nào, 1 nếu có đúng một cây, 2 nếu có nhiều hơn một.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn cha cho mỗi nút rồi kiểm tra. Số cách là hàm mũ theo số nút (tới 500 nút), hoàn toàn không khả thi.
+- **Gọi tên quan hệ:** hai nút "có liên hệ" khi chúng tạo thành một cặp. Gọi `deg(v)` là số nút có liên hệ với `v`. Trong cây hợp lệ, `v` liên hệ với **mọi tổ tiên và mọi con cháu** của nó.
+- **Quan sát 1:** gốc là tổ tiên của tất cả, nên `deg(gốc) = n - 1`. Không có nút như vậy thì trả về 0 ngay.
+- **Quan sát 2:** nếu `p` là tổ tiên của `v` thì mọi nút liên hệ với `v` (trừ `p`) cũng liên hệ với `p`: con cháu của `v` là con cháu của `p`, tổ tiên của `v` hoặc là `p`, hoặc là tổ tiên hay con cháu của `p`. Vậy **bậc không giảm khi đi lên** cây.
+- **Câu hỏi then chốt:** *cha của `v` là ai?* Là tổ tiên gần nhất, tức trong các nút liên hệ với `v` có bậc `>= deg(v)`, chọn nút có **bậc nhỏ nhất**. Chọn xong thì chỉ cần kiểm tra quan hệ bao hàm ở trên; sai ở bất kỳ nút nào là trả về 0.
+- **Khi nào nhiều cây?** Nếu `deg(cha) = deg(v)` thì hai tập liên hệ của chúng giống hệt nhau, nên đổi chỗ hai nút vẫn ra cây hợp lệ: đáp án là 2 (trừ khi nút khác làm hỏng thành 0).
+
+### Kiến thức cần có trước
+
+- Cây có gốc, quan hệ tổ tiên và con cháu; xem [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) để ôn cấu trúc cây.
+- Danh sách kề bằng tập hợp băm, tra cứu O(1).
+- Lập luận "bất biến cần có" để tìm điều kiện cần rồi kiểm tra đủ.
+
+### Ý tưởng và sơ đồ
+
+Xử lý một nút `v` không phải gốc:
+
+```mermaid
+flowchart TD
+    V["Nút v, bậc d"] --> P["Trong các nút liên hệ với v có bậc >= d,<br/>chọn nút bậc nhỏ nhất làm cha"]
+    P --> Q1{"Có cha?"}
+    Q1 -- "Không" --> Z(["Trả về 0"])
+    Q1 -- "Có" --> Q2{"Mọi nút liên hệ với v<br/>(trừ cha) đều liên hệ với cha?"}
+    Q2 -- "Không" --> Z
+    Q2 -- "Có" --> Q3{"bậc cha = d?"}
+    Q3 -- "Có" --> T["Ghi nhớ: đáp án là 2"]
+    Q3 -- "Không" --> N["Sang nút kế"]
+    T --> N
+```
+
+Ví dụ cặp `[[1,2],[2,3],[1,3]]`: mọi nút đều có bậc 2 = n - 1. Chọn 1 làm gốc. Nút 2 chọn cha bậc nhỏ nhất `>= 2` (là 1 hoặc 3, đều bậc 2), bậc bằng nhau nên đáp án 2. Thật vậy, chuỗi `1 → 2 → 3` và `1 → 3 → 2` đều hợp lệ.
+
+```mermaid
+flowchart LR
+    subgraph C1["Cây A"]
+        A1["1"] --> A2["2"] --> A3["3"]
+    end
+    subgraph C2["Cây B"]
+        B1["1"] --> B3["3"] --> B2["2"]
+    end
+```
+
+### Các bước giải
+
+1. Dựng tập liên hệ `adj[v]` từ các cặp; `n` là số nút khác nhau.
+2. Tìm một nút có bậc `n - 1` làm gốc; không có thì trả về 0.
+3. Với mỗi nút khác: chọn cha như trên; không có cha thì trả về 0.
+4. Kiểm tra mọi nút liên hệ với `v` (trừ cha) nằm trong `adj[cha]`; sai thì trả về 0.
+5. Nếu bậc cha bằng bậc `v`, đánh dấu đáp án 2.
+6. Trả về 2 nếu đã đánh dấu, ngược lại 1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m) với `m` cặp: mỗi nút duyệt tập liên hệ của mình hai lần, mỗi lần tra tập băm O(1).
+- **Bộ nhớ:** O(n + m) cho các tập liên hệ.
+
+### Sau bài này bạn nên biết
+
+- Biến "đếm cây" thành **kiểm tra một cấu trúc bắt buộc**: tìm điều kiện cần (bậc, bao hàm) đủ mạnh để xác định duy nhất cha của mỗi nút.
+- **Bậc là thứ tự tự nhiên** trên quan hệ tổ tiên: càng lên cao càng liên hệ với nhiều nút.
+- Tính không duy nhất đến từ **các nút không phân biệt được** (cùng tập liên hệ).
+- Không cần dựng cây thật; chỉ cần kiểm tra quan hệ cha con cục bộ.
+
+### Bài nâng cao gợi ý
+
+- [1361. Validate Binary Tree Nodes](#p1361): kiểm tra một tập quan hệ có tạo thành đúng một cây không.
+- [1462. Course Schedule IV](#p1462): truy vấn quan hệ tổ tiên trong đồ thị có hướng.
+- [2192. All Ancestors of a Node in a Directed Acyclic Graph](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/): tính tập tổ tiên của từng nút.
+- [310. Minimum Height Trees](#p0310): một bài khác suy luận cấu trúc cây từ bậc của các nút.
+
+### Bài liên quan (cùng tag)
+
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Hash Table, Tree)
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](13-cay-nhi-phan.md#p0106) (Array, Hash Table, Tree)
+- [690. Employee Importance](#p0690) (Array, Hash Table, Tree)
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874) (Array, Hash Table, Simulation)
+- [889. Construct Binary Tree from Preorder and Postorder Traversal](13-cay-nhi-phan.md#p0889) (Array, Hash Table, Tree)
+- [924. Minimize Malware Spread](#p0924) (Array, Graph Theory, Hash Table)
+
+---
+
+## <a id="p1722"></a>1722. Minimize Hamming Distance After Swap Operations
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/) · [Lời giải 4 ngôn ngữ](../../medium/1722-minimize-hamming-distance-after-swap-operations/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng cùng độ dài `source` và `target`, cùng một danh sách các cặp chỉ số mà ta được phép đổi chỗ hai phần tử của `source`, bao nhiêu lần và theo thứ tự nào cũng được. Hỏi số vị trí mà `source` và `target` vẫn khác nhau, nhỏ nhất là bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng các phép đổi chỗ để tìm cách sắp xếp tốt nhất. Không gian trạng thái là mọi hoán vị, quá lớn.
+- **Câu hỏi then chốt:** *với các phép đổi được phép, những phần tử nào có thể tới được những vị trí nào?* Coi chỉ số là đỉnh, mỗi cặp đổi chỗ là một cạnh. Trong một **thành phần liên thông**, các phép đổi lặp lại tạo ra được **mọi hoán vị** của các giá trị nằm trong đó (giống như các phép đổi kề nhau sinh ra mọi hoán vị).
+- Vậy mỗi thành phần là một **túi giá trị** sắp xếp tùy ý trên các vị trí của nó. Thứ tự không còn quan trọng, chỉ còn **số lượng** từng giá trị.
+- Trong một thành phần, mỗi giá trị cần của `target` mà túi còn cung cấp được thì khớp, không được thì tính là một vị trí sai. Các thành phần độc lập nhau, nên cộng lại.
+- Để tìm thành phần liên thông nhanh, dùng **Union-Find** (hoặc DFS).
+
+### Kiến thức cần có trước
+
+- Union-Find với nén đường đi, và tư duy đếm thành phần liên thông như [200. Number of Islands](#p0200).
+- Đếm tần suất bằng bảng băm.
+- Ý niệm: các phép đổi chỗ trên một đồ thị liên thông sinh ra mọi hoán vị.
+
+### Ý tưởng và sơ đồ
+
+Từ phép đổi chỗ tới túi giá trị:
+
+```mermaid
+flowchart LR
+    A["Cặp đổi chỗ = cạnh"] --> B["Union-Find gom chỉ số<br/>thành thành phần"]
+    B --> C["Mỗi thành phần: túi đếm<br/>giá trị của source"]
+    C --> D["Với mỗi i: lấy target[i]<br/>từ túi của thành phần"]
+    D --> E(["Không lấy được thì +1 sai"])
+```
+
+Ví dụ `source = [1, 2, 3, 4]`, `target = [2, 1, 4, 5]`, đổi được `[0, 1]` và `[2, 3]`:
+
+```mermaid
+flowchart TD
+    subgraph G1["Thành phần {0, 1}"]
+        X1["Túi: {1, 2}"] --> Y1["target cần 2, 1<br/>đều có, 0 sai"]
+    end
+    subgraph G2["Thành phần {2, 3}"]
+        X2["Túi: {3, 4}"] --> Y2["target cần 4 (có), 5 (không)<br/>1 sai"]
+    end
+    Y1 --> T(["Tổng: 1"])
+    Y2 --> T
+```
+
+### Các bước giải
+
+1. Khởi tạo Union-Find cho `n` chỉ số; hợp nhất hai đầu của mỗi cặp đổi chỗ.
+2. Với mỗi chỉ số `i`, tăng đếm `source[i]` trong túi của gốc `find(i)`.
+3. Với mỗi chỉ số `i`: nếu túi của `find(i)` còn `target[i]` thì giảm đếm, ngược lại tăng biến đếm sai.
+4. Trả về số vị trí sai.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) · α(n)) với `m` cặp đổi chỗ; α là hàm Ackermann ngược, gần như hằng số.
+- **Bộ nhớ:** O(n) cho mảng cha và các túi đếm.
+
+### Sau bài này bạn nên biết
+
+- **Đổi chỗ tùy ý trong một nhóm = sắp xếp tự do**: khi đó chỉ còn số lượng là quan trọng.
+- Nhận ra "phép biến đổi lặp lại không giới hạn" thường dẫn tới **thành phần liên thông**.
+- Union-Find cần cả nén đường đi (hoặc hợp theo hạng) để đạt gần O(1) mỗi thao tác.
+- Coi chừng giá trị lặp: túi phải là **multiset** (đếm), không phải tập hợp.
+
+### Bài nâng cao gợi ý
+
+- [1202. Smallest String With Swaps](#p1202): cùng mô hình thành phần, nhưng sắp xếp mỗi túi để có chuỗi nhỏ nhất.
+- [990. Satisfiability of Equality Equations](#p0990): Union-Find gom các biến bằng nhau rồi kiểm tra mâu thuẫn.
+- [721. Accounts Merge](#p0721): gom nhóm bằng Union-Find trên dữ liệu thực tế.
+- [547. Number of Provinces](#p0547): bài nhập môn đếm thành phần liên thông.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Depth-First Search, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Depth-First Search, Union-Find)
+- [399. Evaluate Division](#p0399) (Array, Depth-First Search, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Depth-First Search, Union-Find)
+- [721. Accounts Merge](#p0721) (Array, Depth-First Search, Union-Find)
+- [778. Swim in Rising Water](#p0778) (Array, Depth-First Search, Union-Find)
+
+---
+
+## <a id="p1728"></a>1728. Cat and Mouse II
+
+**Độ khó:** Khó · **Tag:** Array, Math, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Minimax, Matrix, Game Theory, Zero-Sum Game · [Đề bài trên LeetCode](https://leetcode.com/problems/cat-and-mouse-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1728-cat-and-mouse-ii/)
+
+### Bài toán hỏi gì
+
+Trên một lưới nhỏ có tường, chuột và mèo lần lượt di chuyển (chuột đi trước). Mỗi con được đứng yên hoặc nhảy thẳng theo một hướng tối đa một số ô cho trước, không xuyên tường. Mèo thắng nếu bắt được chuột hoặc tới chỗ thức ăn trước; chuột thắng nếu tới thức ăn; nếu ván kéo dài mãi thì mèo thắng. Hỏi chuột có chắc thắng không khi cả hai chơi tối ưu.
+
+### Cách nghĩ
+
+- **Trạng thái của ván** gồm ba thứ: ô của chuột, ô của mèo, và lượt ai. Lưới tối đa 8 × 8 nên có tối đa 64 × 64 × 2 = 8192 trạng thái, rất ít.
+- **Ngây thơ:** minimax đệ quy có ghi nhớ: "chuột thắng nếu có một nước đi dẫn tới trạng thái chuột thắng". Vấn đề là đồ thị trạng thái **có chu trình** (cả hai có thể đứng yên hoặc đi tới đi lui). Đệ quy gặp lại trạng thái đang tính dở thì không biết trả lời gì. Cách vá phổ biến là thêm số lượt vào trạng thái (giới hạn 1000 lượt của đề), nhưng như vậy số trạng thái nhân lên rất nhiều và lập luận dễ sai.
+- **Câu hỏi then chốt:** trạng thái nào biết chắc kết quả? Các trạng thái **kết thúc**: cùng ô (mèo thắng), mèo ở thức ăn (mèo thắng), chuột ở thức ăn (chuột thắng). Vậy hãy **đi ngược** từ chúng, giống sắp xếp tô-pô:
+  - Nếu trạng thái `S` là thắng cho người vừa đi tới `S`, thì trạng thái trước đó (đến lượt người ấy) cũng là thắng: chỉ việc đi nước này.
+  - Nếu `S` là thua cho người vừa đi, giảm "số nước đi chưa rõ kết quả" của trạng thái trước. Khi bộ đếm về 0, **mọi** nước đều thua, nên trạng thái trước là thắng cho đối thủ.
+- Trạng thái nào không bao giờ được quyết định là nơi không ai ép được thắng, ván có thể lặp vô hạn, và theo luật thì mèo thắng. Chu trình không còn là vấn đề.
+- Nhảy theo đường thẳng có tính đối xứng: ô `x` tới được ô `y` thì `y` cũng tới được `x`. Nhờ vậy danh sách "ô có thể đi tới" dùng luôn làm danh sách "ô có thể đến từ".
+
+### Kiến thức cần có trước
+
+- Minimax và khái niệm trạng thái thắng/thua trong trò chơi hai người, xem [292. Nim Game](05-toan-va-bit.md#p0292), [877. Stone Game](10-quy-hoach-dong.md#p0877).
+- Sắp xếp tô-pô bằng BFS với bậc vào (thuật toán Kahn).
+- Bài nền tảng cùng kỹ thuật: [913. Cat and Mouse](10-quy-hoach-dong.md#p0913).
+
+### Ý tưởng và sơ đồ
+
+Hai quy tắc lan truyền ngược khi một trạng thái vừa được quyết định:
+
+```mermaid
+flowchart TD
+    D["Trạng thái S vừa có kết quả"] --> P["Xét trạng thái trước P<br/>(người kia vừa đi từ P tới S)"]
+    P --> Q{"P đã có kết quả?"}
+    Q -- "Rồi" --> SKIP["Bỏ qua"]
+    Q -- "Chưa" --> W{"Người đi ở P thắng tại S?"}
+    W -- "Có" --> WIN["P: người đi ở P thắng<br/>đưa P vào hàng đợi"]
+    W -- "Không" --> DEC["degree[P] -= 1"]
+    DEC --> Z{"degree[P] = 0?"}
+    Z -- "Có" --> LOSE["P: người đi ở P thua<br/>đưa P vào hàng đợi"]
+    Z -- "Không" --> WAIT["Chờ thêm thông tin"]
+```
+
+Toàn bộ quy trình:
+
+```mermaid
+flowchart LR
+    A["Tính danh sách nước đi<br/>của chuột và mèo cho mỗi ô"] --> B["degree = số nước đi<br/>của người tới lượt"]
+    B --> C["Đánh dấu trạng thái kết thúc<br/>đưa vào hàng đợi"]
+    C --> E["BFS ngược theo hai quy tắc"]
+    E --> F{"(chuột, mèo, lượt chuột)<br/>là chuột thắng?"}
+    F -- "Có" --> T(["true"])
+    F -- "Không hoặc chưa rõ" --> N(["false"])
+```
+
+Ví dụ `["M.C...F"]`: với bước nhảy chuột 4, chuột nhảy qua mèo tới gần thức ăn; với bước nhảy 3 thì mèo luôn chặn kịp, nên trạng thái đầu không bao giờ được đánh dấu chuột thắng.
+
+### Các bước giải
+
+1. Tìm vị trí `M`, `C`, `F`. Với mỗi ô không phải tường, tính danh sách ô chuột tới được và ô mèo tới được (gồm cả chính ô đó vì được đứng yên).
+2. Khởi tạo `degree[m][c][lượt chuột] = số nước của chuột tại m`, `degree[m][c][lượt mèo] = số nước của mèo tại c`.
+3. Đánh dấu mọi trạng thái kết thúc và đưa vào hàng đợi.
+4. Lấy trạng thái ra, duyệt các trạng thái trước nó (nếu đang lượt chuột thì mèo vừa đi, và ngược lại), áp dụng hai quy tắc ở trên.
+5. Trả về việc trạng thái ban đầu (lượt chuột) có được đánh dấu chuột thắng hay không.
+
+### Độ phức tạp
+
+- **Thời gian:** O(S · (R + C)), với S = (R·C)² · 2 trạng thái và mỗi trạng thái có O(R + C) nước đi. Với lưới 8 × 8 chỉ vài trăm nghìn thao tác.
+- **Bộ nhớ:** O(S) cho kết quả và bậc.
+
+### Sau bài này bạn nên biết
+
+- Trò chơi trên **đồ thị có chu trình** nên giải bằng **phân tích ngược** (retrograde analysis) từ trạng thái kết thúc, không dùng đệ quy thuần.
+- "Thắng nếu **có một** nước dẫn tới thắng; thua nếu **mọi** nước dẫn tới thua": bộ đếm `degree` chính là cách kiểm tra "mọi" một cách tăng dần.
+- Trạng thái không được quyết định = hòa (lặp vô hạn); đọc kỹ luật để biết hòa thuộc về ai.
+- Kiểm tra lời giải bằng một chương trình vét cạn có giới hạn số lượt trên lưới nhỏ là cách rất tốt để bắt lỗi ở loại bài này.
+
+### Bài nâng cao gợi ý
+
+- [913. Cat and Mouse](10-quy-hoach-dong.md#p0913): phiên bản trên đồ thị, cùng kỹ thuật BFS ngược, là bài nên làm trước.
+- [1510. Stone Game IV](10-quy-hoach-dong.md#p1510): trò chơi không có chu trình, minimax quy hoạch động thuần.
+- [486. Predict the Winner](10-quy-hoach-dong.md#p0486): minimax theo hiệu điểm, quy hoạch động trên đoạn.
+- [292. Nim Game](05-toan-va-bit.md#p0292): nhập môn trạng thái thắng/thua.
+
+### Bài liên quan (cùng tag)
+
+- [913. Cat and Mouse](10-quy-hoach-dong.md#p0913) (Dynamic Programming, Game Theory, Graph Theory, Math, Memoization, Minimax, Topological Sort, Zero-Sum Game)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Dynamic Programming, Graph Theory, Matrix, Memoization, Topological Sort)
+- [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+- [877. Stone Game](10-quy-hoach-dong.md#p0877) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+- [1406. Stone Game III](10-quy-hoach-dong.md#p1406) (Array, Dynamic Programming, Game Theory, Math, Minimax, Zero-Sum Game)
+
+---
+
+## <a id="p1733"></a>1733. Minimum Number of People to Teach
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-people-to-teach/) · [Lời giải 4 ngôn ngữ](../../medium/1733-minimum-number-of-people-to-teach/)
+
+### Bài toán hỏi gì
+
+Có một số người dùng, mỗi người biết vài ngôn ngữ, và một danh sách cặp bạn bè. Được chọn **đúng một** ngôn ngữ để dạy cho một số người. Hỏi phải dạy ít nhất bao nhiêu người để mọi cặp bạn bè đều có chung ít nhất một ngôn ngữ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng ngôn ngữ `L`, rồi với mỗi cặp bạn chưa nói chuyện được thì dạy `L` cho ai chưa biết. Thực ra đây đã gần đúng lời giải, chỉ cần làm rõ "ai phải học".
+- **Bỏ phần không liên quan:** cặp bạn đã có ngôn ngữ chung thì ổn, không cần đụng tới, dù ngôn ngữ chung của họ không phải `L`.
+- **Câu hỏi then chốt:** với một cặp chưa có ngôn ngữ chung, sau khi dạy họ sẽ chung ngôn ngữ nào? Chỉ có thể là `L`, vì ngoài `L` không ai học thêm gì. Vậy **cả hai** người phải biết `L`.
+- Gọi `stuck` là tập người xuất hiện trong ít nhất một cặp "kẹt". Chọn `L` thì phải dạy đúng những người trong `stuck` chưa biết `L`, tức `|stuck| − số người trong stuck đã biết L`. Muốn ít nhất thì chọn `L` **được nhiều người trong stuck biết nhất**: một lựa chọn tham lam đơn giản.
+- Lưu ý: phải đếm theo **người** (dùng tập), không theo cặp, vì một người có thể nằm trong nhiều cặp kẹt nhưng chỉ cần dạy một lần.
+
+### Kiến thức cần có trước
+
+- Tập hợp (set) và phép kiểm tra hai tập có giao nhau không.
+- Đếm tần suất bằng mảng.
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý:
+
+```mermaid
+flowchart TD
+    A["Mỗi cặp bạn (u, v)"] --> Q{"Hai tập ngôn ngữ<br/>có giao nhau?"}
+    Q -- "Có" --> OK["Bỏ qua"]
+    Q -- "Không" --> S["Thêm u, v vào stuck"]
+    S --> C["Đếm số người trong stuck<br/>biết từng ngôn ngữ"]
+    C --> R(["|stuck| − max đếm"])
+```
+
+Ví dụ: 3 ngôn ngữ, người 1 biết {2}, người 2 biết {1, 3}, người 3 biết {1, 2}, người 4 biết {3}; bạn bè (1,4), (1,2), (3,4), (2,3):
+
+```mermaid
+flowchart LR
+    F1["(1,4): {2} và {3} kẹt"] --> ST["stuck = {1, 2, 3, 4}"]
+    F2["(1,2): {2} và {1,3} kẹt"] --> ST
+    F3["(3,4): {1,2} và {3} kẹt"] --> ST
+    F4["(2,3): chung 1, ổn"]
+    ST --> CNT["ngôn ngữ 1: 2 người<br/>ngôn ngữ 2: 2 người<br/>ngôn ngữ 3: 2 người"]
+    CNT --> ANS(["4 − 2 = 2"])
+```
+
+### Các bước giải
+
+1. Chuyển danh sách ngôn ngữ của mỗi người thành tập.
+2. Với mỗi cặp bạn mà hai tập rời nhau, thêm cả hai người vào `stuck`.
+3. Nếu `stuck` rỗng, trả về 0.
+4. Đếm cho mỗi ngôn ngữ số người trong `stuck` biết nó.
+5. Trả về `|stuck|` trừ số đếm lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(f · k + m · k), với f là số cặp bạn, m số người, k số ngôn ngữ mỗi người.
+- **Bộ nhớ:** O(m · k) cho các tập.
+
+### Sau bài này bạn nên biết
+
+- Bước đầu tiên của nhiều bài tham lam là **lọc bỏ phần đã thỏa mãn**, chỉ giữ phần "có vấn đề".
+- Ràng buộc "chỉ chọn một" thường khiến bài toán tách ra: thử từng lựa chọn, và mỗi lựa chọn có chi phí tính được trực tiếp.
+- Cẩn thận với **chỉ số bắt đầu từ 1** trong danh sách bạn bè, và với việc đếm trùng người.
+
+### Bài nâng cao gợi ý
+
+- [1615. Maximal Network Rank](#p1615): đếm trên các cạnh của đồ thị, chú ý cặp nối trực tiếp.
+- [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997): đếm bậc vào/ra từ danh sách cặp quan hệ.
+- [1557. Minimum Number of Vertices to Reach All Nodes](01-mang-va-bang-bam.md#p1557): chọn tập nhỏ nhất dựa trên một quan sát đơn giản về đồ thị.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Hash Table)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table)
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Hash Table)
+- [781. Rabbits in Forest](01-mang-va-bang-bam.md#p0781) (Array, Greedy, Hash Table)
+- [846. Hand of Straights](11-tham-lam.md#p0846) (Array, Greedy, Hash Table)
+- [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954) (Array, Greedy, Hash Table)
+
+---
+
+## <a id="p1761"></a>1761. Minimum Degree of a Connected Trio in a Graph
+
+**Độ khó:** Khó · **Tag:** Graph Theory, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-degree-of-a-connected-trio-in-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/1761-minimum-degree-of-a-connected-trio-in-a-graph/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị vô hướng. Một **bộ ba liên thông** là ba đỉnh đôi một có cạnh nối (một tam giác). **Bậc** của bộ ba là số cạnh có đúng một đầu nằm trong bộ ba. Tìm bậc nhỏ nhất của một bộ ba, hoặc trả về -1 nếu đồ thị không có tam giác.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba đỉnh `(u, v, w)`, kiểm tra ba cạnh, rồi đếm các cạnh đi ra ngoài bằng cách duyệt hàng xóm. Liệt kê là O(n³) và mỗi lần đếm thêm O(n): quá chậm.
+- **Câu hỏi 1: có cần duyệt để đếm cạnh đi ra không?** Không. Mỗi đỉnh của tam giác dùng đúng **2 cạnh** của nó để nối với hai đỉnh còn lại, mọi cạnh khác của nó đều đi ra ngoài. Vậy bậc của bộ ba là `deg(u) + deg(v) + deg(w) - 6`. Tính bậc từng đỉnh một lần là xong.
+- **Câu hỏi 2: liệt kê tam giác thế nào cho gọn?** Mỗi tam giác chứa một cạnh `(u, v)` và một đỉnh `w` kề cả `u` lẫn `v`. Duyệt mọi cạnh, rồi mọi `w`; với **ma trận kề**, kiểm tra "`w` kề `u` và `v`" là O(1).
+- Với `n ≤ 400`, ma trận kề chỉ có 160 000 ô, và số phép kiểm tra tối đa khoảng E·n, chấp nhận được.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng ma trận kề và danh sách kề; bậc của một đỉnh.
+- Liệt kê tam giác trong đồ thị.
+
+### Ý tưởng và sơ đồ
+
+Tách phần "đếm cạnh đi ra" khỏi phần "tìm tam giác":
+
+```mermaid
+flowchart TD
+    A["Đọc cạnh: ma trận kề adj, mảng bậc deg"] --> B["Với mỗi cạnh (u, v)"]
+    B --> C["Với mỗi đỉnh w"]
+    C --> Q{"adj[u][w] và adj[v][w]?"}
+    Q -- "Có: tam giác u-v-w" --> D["best = min(best,<br/>deg u + deg v + deg w - 6)"]
+    Q -- "Không" --> C
+    D --> C
+    C --> R(["best, hoặc -1 nếu không có tam giác"])
+```
+
+Ví dụ: 6 đỉnh, cạnh `1-2, 1-3, 3-2, 4-1, 5-2, 3-6`. Tam giác duy nhất là `{1, 2, 3}`, mỗi đỉnh có bậc 3:
+
+```mermaid
+flowchart LR
+    N1["1 (bậc 3)"] --- N2["2 (bậc 3)"]
+    N2 --- N3["3 (bậc 3)"]
+    N3 --- N1
+    N1 -- "ra ngoài" --- N4["4"]
+    N2 -- "ra ngoài" --- N5["5"]
+    N3 -- "ra ngoài" --- N6["6"]
+```
+
+Bậc của bộ ba = `3 + 3 + 3 - 6 = 3`, đúng bằng ba cạnh tới `4`, `5`, `6`.
+
+### Các bước giải
+
+1. Dựng ma trận kề (hoặc tập kề) và đếm bậc mọi đỉnh.
+2. Với mỗi cạnh `(u, v)`, với mỗi đỉnh `w` kề cả `u` và `v`, cập nhật `best = min(best, deg[u] + deg[v] + deg[w] - 6)`.
+3. Trả về `best`, hoặc -1 nếu chưa tìm thấy tam giác nào.
+
+### Độ phức tạp
+
+- **Thời gian:** O(E·n): mỗi cạnh thử mọi đỉnh thứ ba, mỗi lần kiểm tra O(1). (Bản Python lấy giao hai tập kề, cùng ý tưởng.)
+- **Bộ nhớ:** O(n²) cho ma trận kề.
+
+### Sau bài này bạn nên biết
+
+- Đừng tính lại thứ có thể **suy ra bằng công thức**: số cạnh đi ra của một cụm đỉnh = tổng bậc − 2 × số cạnh bên trong.
+- Liệt kê tam giác qua "cạnh + đỉnh chung" hiệu quả hơn liệt kê mọi bộ ba đỉnh.
+- Ma trận kề phù hợp khi `n` nhỏ (vài trăm) và cần kiểm tra cạnh tồn tại liên tục; khi `n` lớn và đồ thị thưa thì dùng tập kề và giao tập.
+- Mỗi tam giác bị gặp nhiều lần (qua mỗi cạnh của nó); với bài lấy min thì không sao, nhưng với bài **đếm** tam giác phải chia đúng số lần lặp.
+
+### Bài nâng cao gợi ý
+
+- [1615. Maximal Network Rank](#p1615): cũng dùng công thức tổng bậc trừ cạnh chung, cho cặp đỉnh.
+- [2242. Maximum Score of a Node Sequence](https://leetcode.com/problems/maximum-score-of-a-node-sequence/): duyệt cạnh làm trục giữa rồi chọn đỉnh hai đầu, cùng tư duy "cạnh + láng giềng".
+- [1782. Count Pairs Of Nodes](#p1782): đếm cặp đỉnh theo tổng bậc, có hiệu chỉnh cho các cạnh chung.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Graph Theory)
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Enumeration)
+- [207. Course Schedule](#p0207) (Graph Theory)
+- [210. Course Schedule II](#p0210) (Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Graph Theory)
+
+---
+
+## <a id="p1765"></a>1765. Map of Highest Peak
+
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/map-of-highest-peak/) · [Lời giải 4 ngôn ngữ](../../medium/1765-map-of-highest-peak/)
+
+### Bài toán hỏi gì
+
+Cho một lưới đánh dấu ô nước và ô đất. Cần gán cho mỗi ô một độ cao không âm: ô nước cao 0, hai ô kề nhau chênh nhau không quá 1, và ô cao nhất phải cao nhất có thể. Trả về lưới độ cao.
+
+### Cách nghĩ
+
+- **Hiểu ràng buộc trước khi tìm thuật toán:** đi từ một ô nước, mỗi bước sang ô kề chỉ tăng được tối đa 1. Vậy một ô đất **không thể** cao hơn khoảng cách (số bước) từ nó tới ô nước gần nhất.
+- **Câu hỏi then chốt:** nếu gán mỗi ô **đúng bằng** khoảng cách đó thì có hợp lệ không? Có: hai ô kề nhau có khoảng cách tới nước chênh nhau tối đa 1. Mỗi ô đã đạt giới hạn trên của chính nó, nên ô cao nhất cũng cao nhất có thể.
+- Bài toán tối ưu biến thành bài **tính khoảng cách ngắn nhất tới tập nguồn** trên lưới không trọng số.
+- **Ngây thơ:** BFS riêng từ mỗi ô nước rồi lấy min, tốn O((mn)²).
+- **Đúng cách:** **BFS đa nguồn**: cho tất cả ô nước vào hàng đợi cùng lúc với độ cao 0. BFS lan ra theo từng "vòng sóng"; ô nào được chạm tới đầu tiên thì khoảng cách đó là nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới với 4 hướng: [200. Number of Islands](#p0200).
+- Tính chất của BFS: trên đồ thị không trọng số, lần đầu chạm tới một đỉnh là theo đường ngắn nhất.
+- Ý tưởng một "siêu nguồn" nối tới mọi nguồn thật, chính là việc đưa mọi nguồn vào hàng đợi ban đầu.
+
+### Ý tưởng và sơ đồ
+
+BFS đa nguồn tương đương với BFS từ một siêu nguồn ảo nối tới mọi ô nước:
+
+```mermaid
+flowchart LR
+    S(["Siêu nguồn<br/>(ảo)"]) --> W1["Ô nước A<br/>độ cao 0"]
+    S --> W2["Ô nước B<br/>độ cao 0"]
+    W1 --> L1["Ô kề A<br/>độ cao 1"]
+    W2 --> L2["Ô kề B<br/>độ cao 1"]
+    L1 --> L3["Vòng tiếp theo<br/>độ cao 2"]
+    L2 --> L3
+```
+
+Ví dụ lưới 3×3 có nước ở `(0,2)` và `(1,0)`: các vòng sóng lan ra như sau.
+
+```mermaid
+flowchart TD
+    V0["Vòng 0: (0,2), (1,0) = 0"] --> V1["Vòng 1: (0,1), (1,2), (0,0), (1,1), (2,0) = 1"]
+    V1 --> V2["Vòng 2: (2,1), (2,2) = 2"]
+    V2 --> R(["Kết quả:<br/>1 1 0<br/>0 1 1<br/>1 2 2"])
+```
+
+Mỗi ô chỉ được gán đúng một lần (khi còn là -1), nên không có ô nào bị ghi đè bằng giá trị lớn hơn.
+
+### Các bước giải
+
+1. Tạo lưới `height` toàn -1 (chưa thăm).
+2. Mọi ô nước: gán 0 và đưa vào hàng đợi.
+3. Lấy từng ô ra; với mỗi ô kề còn -1, gán `height + 1` và đưa vào hàng đợi.
+4. Hàng đợi rỗng thì trả về `height`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô vào hàng đợi đúng một lần và xét 4 ô kề.
+- **Bộ nhớ:** O(m · n) cho lưới kết quả và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Với bài "tối đa hóa dưới ràng buộc chênh lệch kề nhau ≤ 1", hãy tìm **giới hạn trên** của mỗi ô; nếu giới hạn đó tự nó hợp lệ thì đó là đáp án.
+- **BFS đa nguồn** = đưa mọi nguồn vào hàng đợi ban đầu; không cần chạy BFS nhiều lần.
+- Dùng -1 làm dấu "chưa thăm" để vừa đánh dấu vừa lưu kết quả trên cùng một mảng.
+- Trong JS/TS, dùng chỉ số đầu hàng đợi thay cho `shift()` để tránh O(n) mỗi lần lấy ra.
+
+### Bài nâng cao gợi ý
+
+- [542. 01 Matrix](#p0542): gần như cùng bài, khoảng cách từ mỗi ô tới số 0 gần nhất.
+- [994. Rotting Oranges](#p0994): BFS đa nguồn, đếm số vòng sóng cần để lan hết.
+- [1162. As Far from Land as Possible](#p1162): BFS đa nguồn từ đất, hỏi ô nước xa đất nhất.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p1782"></a>1782. Count Pairs Of Nodes
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Two Pointers, Binary Search, Graph Theory, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-of-nodes/) · [Lời giải 4 ngôn ngữ](../../hard/1782-count-pairs-of-nodes/)
+
+### Bài toán hỏi gì
+
+Cho một đa đồ thị vô hướng (có thể có nhiều cạnh song song) với các đỉnh 1..n. Với mỗi cặp đỉnh `a < b`, đếm số cạnh chạm vào `a` hoặc `b`. Với mỗi truy vấn `q`, cho biết có bao nhiêu cặp đỉnh có số đó **lớn hơn hẳn** `q`.
+
+### Cách nghĩ
+
+- **Công thức cho một cặp:** số cạnh chạm `a` hoặc `b` là `deg[a] + deg[b] − shared(a, b)`, trong đó `shared` là số cạnh nối thẳng `a` với `b` (bị đếm hai lần trong tổng bậc). Đây là **nguyên lý bù trừ** quen thuộc.
+- **Ngây thơ:** duyệt mọi cặp cho mỗi truy vấn: O(n²) với n = 2·10⁴ là 2·10⁸ cặp mỗi truy vấn, quá chậm.
+- **Câu hỏi then chốt: phần nào làm khó?** Nếu không có `shared`, bài chỉ còn "đếm cặp có tổng > q" trên mảng bậc: **sắp xếp + hai con trỏ** giải trong O(n). Còn `shared` chỉ khác 0 với những cặp **có cạnh nối**, mà số cặp như vậy tối đa bằng số cạnh `E`.
+- **Tách bài thành hai phần:**
+  1. Đếm thô theo `deg[a] + deg[b] > q`, bỏ qua `shared`.
+  2. Sửa sai trên các cặp có cạnh nối: cặp nào được đếm ở bước 1 (`deg[a] + deg[b] > q`) nhưng thật ra không đạt (`deg[a] + deg[b] − shared ≤ q`) thì trừ đi 1.
+- Đây là mẫu tư duy **"tính xấp xỉ cho số đông, sửa riêng cho số ít ngoại lệ"**: khi ngoại lệ chỉ có O(E) mà toàn bộ là O(n²), hãy đếm theo công thức đơn giản rồi hiệu chỉnh.
+- **Hai con trỏ hoạt động thế nào?** Trên mảng bậc đã sắp xếp, nếu `d[lo] + d[hi] > q` thì mọi `lo' ∈ [lo, hi)` ghép với `hi` đều > q (vì `d[lo'] ≥ d[lo]`): cộng `hi − lo` và bỏ `hi`. Ngược lại `d[lo]` quá nhỏ để ghép với bất kỳ ai còn lại: tăng `lo`.
+
+### Kiến thức cần có trước
+
+- Bậc của đỉnh trong đồ thị, đa đồ thị và cạnh song song.
+- Sắp xếp + hai con trỏ đếm cặp có tổng vượt ngưỡng (xem [15. 3Sum](02-hai-con-tro.md#p0015), [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167)).
+- Bảng băm với khoá là cặp đỉnh `(min, max)`.
+- Nguyên lý bù trừ: `|A ∪ B| = |A| + |B| − |A ∩ B|`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ nhỏ: n = 3, ba cạnh song song nối 1 và 2. Bậc: `deg[1] = 3`, `deg[2] = 3`, `deg[3] = 0`. Truy vấn `q = 3`.
+
+Bước 1, hai con trỏ trên mảng bậc đã sắp xếp `[0, 3, 3]`:
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = 2<br/>0 + 3 = 3, không > 3"] -- "tăng lo" --> T["lo = 1, hi = 2<br/>3 + 3 = 6 > 3<br/>cộng hi − lo = 1"]
+    T -- "giảm hi" --> U(["lo = hi: dừng<br/>đếm thô = 1"])
+```
+
+Bước 2, sửa trên các cặp có cạnh nối:
+
+```mermaid
+flowchart LR
+    P["Cặp (1, 2), shared = 3"] --> Q1{"deg[1] + deg[2] = 6 > 3?"}
+    Q1 -- "Có, đã được đếm" --> Q2{"6 − 3 = 3 ≤ 3?"}
+    Q2 -- "Có, thật ra không đạt" --> F["Trừ 1"]
+    F --> R(["Đáp án 1 − 1 = 0"])
+```
+
+Kiểm tra lại: cặp (1, 2) chỉ chạm 3 cạnh; cặp (1, 3) và (2, 3) cũng chỉ chạm 3 cạnh. Không cặp nào > 3, đúng là 0.
+
+### Các bước giải
+
+1. Tính `deg` và bảng băm `shared[(min(u,v), max(u,v))]` đếm cạnh song song.
+2. Sắp xếp mảng bậc.
+3. Với mỗi truy vấn `q`:
+   - Hai con trỏ đếm số cặp có tổng bậc > `q`.
+   - Với mỗi cặp `(u, v)` trong `shared`: nếu `deg[u] + deg[v] > q` và `deg[u] + deg[v] − shared ≤ q` thì trừ 1.
+4. Trả về mảng kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + Q·(n + E)): sắp xếp một lần, mỗi truy vấn duyệt hai con trỏ O(n) và các cặp có cạnh O(E).
+- **Bộ nhớ:** O(n + E) cho bậc và bảng băm.
+
+### Sau bài này bạn nên biết
+
+- **Bù trừ:** số phần tử thuộc A hoặc B bằng tổng trừ phần giao; ở đây phần giao là cạnh nối thẳng hai đỉnh.
+- **Đếm thô rồi hiệu chỉnh ngoại lệ:** khi ngoại lệ ít (O(E)) so với toàn bộ (O(n²)), đừng xử lý từng cặp.
+- Hai con trỏ đếm cặp có tổng > ngưỡng trong O(n) trên mảng đã sắp xếp (hoặc dùng tìm kiếm nhị phân, O(n log n)).
+- Cạnh song song phải gộp theo cặp **không thứ tự**: khoá `(min, max)`; quên điều này sẽ đếm sai `shared`.
+
+### Bài nâng cao gợi ý
+
+- [1615. Maximal Network Rank](#p1615): cùng công thức `deg[a] + deg[b] − shared`, nhưng chỉ cần giá trị lớn nhất.
+- [2563. Count the Number of Fair Pairs](https://leetcode.com/problems/count-the-number-of-fair-pairs/): đếm cặp có tổng trong một khoảng bằng sắp xếp + hai con trỏ.
+- [881. Boats to Save People](02-hai-con-tro.md#p0881): hai con trỏ ghép cặp nặng nhẹ trên mảng đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
+- [923. 3Sum With Multiplicity](02-hai-con-tro.md#p0923) (Array, Counting, Hash Table, Sorting, Two Pointers)
+- [1346. Check If N and Its Double Exist](01-mang-va-bang-bam.md#p1346) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
+
+---
+
+## <a id="p1786"></a>1786. Number of Restricted Paths From First to Last Node
+
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/) · [Lời giải 4 ngôn ngữ](../../medium/1786-number-of-restricted-paths-from-first-to-last-node/)
+
+### Bài toán hỏi gì
+
+Cho đồ thị vô hướng liên thông có trọng số dương, đỉnh 1..n. Gọi `dist(x)` là khoảng cách ngắn nhất từ `x` tới đỉnh `n`. Đếm số đường đi từ đỉnh 1 tới đỉnh `n` mà dọc đường `dist` **giảm hẳn** sau mỗi bước, lấy modulo 10⁹ + 7.
+
+### Cách nghĩ
+
+- **Bài này là hai bài ghép lại.** Nhận ra điều đó là đã giải được một nửa.
+- **Phần 1: tính `dist`.** "Khoảng cách ngắn nhất từ mọi đỉnh tới `n`" trên đồ thị vô hướng chính là khoảng cách **từ `n`** tới mọi đỉnh: một lần **Dijkstra** từ `n` (trọng số dương).
+- **Phần 2: đếm đường đi.** Ngây thơ là DFS liệt kê mọi đường: số đường có thể bùng nổ theo hàm mũ.
+- **Câu hỏi then chốt:** ràng buộc "`dist` giảm hẳn" cho ta điều gì? Chỉ giữ các cạnh đi từ `dist` lớn sang `dist` nhỏ hơn, ta được một **đồ thị có hướng không chu trình (DAG)**: đi mãi mà `dist` cứ giảm thì không thể quay lại chỗ cũ. Và mọi đường trên DAG này đều tự động hợp lệ.
+- **Đếm đường trên DAG là quy hoạch động:** `ways[n] = 1`, `ways[u] = Σ ways[v]` với mọi láng giềng `v` có `dist[v] < dist[u]`.
+- **Thứ tự tính:** cần `ways[v]` trước `ways[u]` khi `dist[v] < dist[u]`. Vậy chỉ cần xử lý đỉnh theo **`dist` tăng dần**: sắp xếp theo `dist` chính là một thứ tự topo, không cần thuật toán Kahn riêng. (Cũng có thể dùng đệ quy có nhớ từ đỉnh 1.)
+- **Bẫy:** `dist` có thể lên tới khoảng 2·10⁹, vượt `int` 32-bit (C# phải dùng `long`); và nhớ lấy modulo khi cộng dồn.
+
+### Kiến thức cần có trước
+
+- Dijkstra với hàng đợi ưu tiên (xem [743. Network Delay Time](#p0743), [1514. Path with Maximum Probability](#p1514)).
+- Đếm đường đi trên DAG bằng DP, thứ tự topo.
+- Phép cộng modulo.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: cạnh `1–2 (3)`, `1–3 (3)`, `2–3 (1)`, `1–4 (2)`, `5–2 (2)`, `3–5 (1)`, `5–4 (10)`. Dijkstra từ 5 cho `dist = [1:4, 2:2, 3:1, 4:6, 5:0]`. Chỉ giữ các cạnh đi xuống `dist` nhỏ hơn, ta được DAG:
+
+```mermaid
+flowchart LR
+    N4["4<br/>dist 6"] --> N1["1<br/>dist 4"]
+    N4 --> N5["5<br/>dist 0"]
+    N1 --> N2["2<br/>dist 2"]
+    N1 --> N3["3<br/>dist 1"]
+    N2 --> N3
+    N2 --> N5
+    N3 --> N5
+```
+
+Tính `ways` theo `dist` tăng dần (5, 3, 2, 1):
+
+```mermaid
+flowchart TD
+    W5["ways[5] = 1"] --> W3["ways[3] = ways[5] = 1"]
+    W3 --> W2["ways[2] = ways[3] + ways[5] = 2"]
+    W2 --> W1["ways[1] = ways[2] + ways[3] = 3"]
+    W1 --> R(["Đáp án 3:<br/>1→2→5, 1→2→3→5, 1→3→5"])
+```
+
+Đỉnh 4 có `dist` lớn hơn đỉnh 1 nên không bao giờ nằm trên đường hợp lệ từ 1; ta dừng ngay sau khi tính xong đỉnh 1.
+
+### Các bước giải
+
+1. Dựng danh sách kề hai chiều.
+2. Dijkstra từ `n` để có `dist` (kiểu 64-bit).
+3. Sắp xếp các đỉnh theo `dist` tăng dần; `ways[n] = 1`.
+4. Với mỗi đỉnh `u` theo thứ tự đó: `ways[u] = Σ ways[v]` (mod 10⁹ + 7) trên láng giềng có `dist[v] < dist[u]`. Dừng khi xử lý xong đỉnh 1.
+5. Trả về `ways[1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((V + E) log V): Dijkstra, cộng sắp xếp O(V log V) và DP O(V + E).
+- **Bộ nhớ:** O(V + E).
+
+### Sau bài này bạn nên biết
+
+- Một ràng buộc "giá trị giảm hẳn" dọc đường đi biến đồ thị bất kỳ thành **DAG**, mở đường cho DP.
+- **Sắp xếp theo khoá đơn điệu = thứ tự topo** của DAG sinh ra bởi khoá đó.
+- Khoảng cách **tới** một đỉnh trên đồ thị vô hướng = khoảng cách **từ** đỉnh đó: chạy Dijkstra một lần từ đích.
+- Kết hợp Dijkstra + DP đếm đường là mẫu lặp lại nhiều lần (đếm đường ngắn nhất, đếm đường có điều kiện).
+
+### Bài nâng cao gợi ý
+
+- [1976. Number of Ways to Arrive at Destination](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/): đếm số đường **ngắn nhất**, lồng phép đếm ngay trong Dijkstra.
+- [329. Longest Increasing Path in a Matrix](#p0329): ràng buộc "tăng hẳn" cũng tạo DAG, giải bằng DP có nhớ.
+- [743. Network Delay Time](#p0743): Dijkstra thuần, nền tảng cho phần 1.
+
+### Bài liên quan (cùng tag)
+
+- [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)

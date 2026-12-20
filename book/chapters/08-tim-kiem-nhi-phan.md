@@ -80,6 +80,8 @@ flowchart TD
 | 1539 | [Kth Missing Positive Number](#p1539) | Dễ | Binary search on the count of missing numbers before each index |
 | 1552 | [Magnetic Force Between Two Balls](#p1552) | Trung bình | Binary search on the answer with a greedy feasibility check |
 | 1648 | [Sell Diminishing-Valued Colored Balls](#p1648) | Trung bình | Binary search the price threshold, then sum arithmetic series |
+| 1713 | [Minimum Operations to Make a Subsequence](#p1713) | Khó | Map to target indices, then LIS with binary search |
+| 1760 | [Minimum Limit of Balls in a Bag](#p1760) | Trung bình | Binary search on the answer (bag size) |
 
 ---
 
@@ -3511,3 +3513,169 @@ flowchart LR
 - [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p1713"></a>1713. Minimum Operations to Make a Subsequence
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Greedy, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-subsequence/) · [Lời giải 4 ngôn ngữ](../../hard/1713-minimum-operations-to-make-a-subsequence/)
+
+### Bài toán hỏi gì
+
+Cho mảng `target` gồm các số **đôi một khác nhau** và mảng `arr`. Ta được chèn số bất kỳ vào bất kỳ vị trí nào của `arr`. Hỏi cần ít nhất bao nhiêu lần chèn để `target` trở thành một dãy con (không cần liền nhau) của `arr`.
+
+### Cách nghĩ
+
+- **Đổi góc nhìn:** phần nào của `target` đã có sẵn trong `arr` theo đúng thứ tự thì giữ lại, phần còn lại phải chèn. Vậy đáp án là `len(target) - LCS(target, arr)`, với LCS là dãy con chung dài nhất.
+- **Ngây thơ:** quy hoạch động LCS cổ điển mất O(n·m). Với cả hai mảng dài tới 10^5, đó là 10^10 phép tính, không thể chạy.
+- **Câu hỏi then chốt:** *điều kiện "các số trong `target` khác nhau" cho ta thêm gì?* Mỗi giá trị của `arr` (nếu có trong `target`) ứng với **đúng một** chỉ số trong `target`. Thay mỗi phần tử của `arr` bằng chỉ số đó (bỏ các phần tử không có trong `target`).
+- Một dãy con chung khi đó chính là một dãy chỉ số **tăng ngặt** trong mảng mới. LCS biến thành **LIS** (dãy con tăng dài nhất), và LIS có thuật toán O(m log n) bằng tìm kiếm nhị phân.
+- Đây là mẫu đẹp: khi một trong hai dãy là một **hoán vị** (không lặp), LCS rút gọn về LIS.
+
+### Kiến thức cần có trước
+
+- Dãy con chung dài nhất (LCS) và vì sao nó tốn O(n·m).
+- Dãy con tăng dài nhất (LIS) bằng mảng `tails` và tìm kiếm nhị phân (patience sorting).
+- Bảng băm để ánh xạ giá trị sang chỉ số, xem [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+- Tìm kiếm nhị phân cận dưới (lower bound), xem [35. Search Insert Position](#p0035).
+
+### Ý tưởng và sơ đồ
+
+Quy trình chuyển bài toán:
+
+```mermaid
+flowchart LR
+    A["Số lần chèn ít nhất"] --> B["len(target) - LCS"]
+    B --> C{"target có giá trị lặp?"}
+    C -- "Không" --> D["Đổi arr thành chỉ số trong target"]
+    D --> E["LCS = LIS tăng ngặt<br/>O(m log n)"]
+    C -- "Có" --> F["LCS tổng quát O(n·m)"]
+```
+
+Ví dụ `target = [6, 4, 8, 1, 3, 2]`, `arr = [4, 7, 6, 2, 3, 8, 6, 1]`. Ánh xạ: 6→0, 4→1, 8→2, 1→3, 3→4, 2→5. Bỏ số 7, ta được dãy chỉ số `[1, 0, 5, 4, 2, 0, 3]`. Theo dõi mảng `tails`:
+
+```mermaid
+flowchart TD
+    S["tails = []"] --> A1["1: thêm → [1]"]
+    A1 --> A2["0: thay tails[0] → [0]"]
+    A2 --> A3["5: thêm → [0, 5]"]
+    A3 --> A4["4: thay tails[1] → [0, 4]"]
+    A4 --> A5["2: thay tails[1] → [0, 2]"]
+    A5 --> A6["0: thay tails[0] → [0, 2]"]
+    A6 --> A7["3: thêm → [0, 2, 3]"]
+    A7 --> R(["LIS = 3, đáp án 6 - 3 = 3"])
+```
+
+`tails[L]` là chỉ số cuối **nhỏ nhất** có thể của một dãy tăng dài `L + 1`. Giữ đuôi càng nhỏ càng dễ nối thêm về sau, nên ta luôn thay phần tử đầu tiên `>= i` bằng `i`. Dùng cận dưới (`>=`) để dãy **tăng ngặt**: hai lần xuất hiện của cùng một giá trị không được tính hai lần.
+
+### Các bước giải
+
+1. Lập bảng băm `pos`: giá trị của `target` → chỉ số.
+2. Duyệt `arr`, bỏ giá trị không có trong `pos`, còn lại lấy `i = pos[v]`.
+3. Tìm nhị phân vị trí đầu tiên trong `tails` có giá trị `>= i`; thay ở đó, hoặc nối vào cuối nếu không có.
+4. Trả về `len(target) - len(tails)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m log n): lập bảng O(n), mỗi phần tử của `arr` một lần tìm nhị phân trên `tails` (dài tối đa n).
+- **Bộ nhớ:** O(n) cho bảng băm và `tails`.
+
+### Sau bài này bạn nên biết
+
+- "Ít thao tác nhất để A thành dãy con của B" thường quy về **LCS**.
+- **LCS với một dãy không lặp = LIS** sau khi đổi giá trị thành vị trí. Đây là cách duy nhất để vượt rào O(n·m) ở bài này.
+- Phân biệt tăng ngặt (cận dưới, `bisect_left`) và không giảm (cận trên, `bisect_right`); chọn sai sẽ đếm trùng các giá trị lặp trong `arr`.
+- Mảng `tails` **không** phải là một LIS thực sự, chỉ độ dài của nó là đúng.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): bài LIS gốc, luyện kỹ mảng `tails`.
+- [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143): LCS tổng quát bằng quy hoạch động, để thấy vì sao bài này cần mẹo.
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): lại quy về LIS sau một bước sắp xếp khéo léo.
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671): dùng LIS từ hai phía để đếm số phần tử cần bỏ.
+
+### Bài liên quan (cùng tag)
+
+- [1488. Avoid Flood in The City](11-tham-lam.md#p1488) (Array, Binary Search, Greedy, Hash Table)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Longest Increasing Subsequence)
+- [334. Increasing Triplet Subsequence](11-tham-lam.md#p0334) (Array, Greedy, Longest Increasing Subsequence)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
+
+---
+
+## <a id="p1760"></a>1760. Minimum Limit of Balls in a Bag
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/) · [Lời giải 4 ngôn ngữ](../../medium/1760-minimum-limit-of-balls-in-a-bag/)
+
+### Bài toán hỏi gì
+
+Có các túi bóng. Mỗi thao tác chia một túi thành hai túi khác rỗng. Được làm tối đa `maxOperations` thao tác; hãy làm cho **túi lớn nhất** nhỏ nhất có thể và trả về kích thước đó.
+
+### Cách nghĩ
+
+- **Tham lam trực tiếp:** mỗi lần chia đôi túi lớn nhất? Sai: túi 9 với 2 thao tác, chia đôi được `4, 5` rồi `5` thành `2, 3`, túi lớn nhất là 4; nhưng chia thành `3, 3, 3` thì được 3. Cách chia tối ưu phụ thuộc vào đích, mà đích lại là thứ ta đang tìm.
+- **Câu hỏi mở khóa:** đảo câu hỏi. Thay vì "đáp án nhỏ nhất là bao nhiêu?", hãy hỏi "**nếu túi lớn nhất được phép là `c`, cần bao nhiêu thao tác?**".
+- Câu hỏi này dễ: mỗi túi độc lập, túi `x` phải thành ít nhất `ceil(x / c)` túi, tức là cần `ceil(x / c) - 1 = (x - 1) // c` lần chia.
+- **Đơn điệu:** `c` càng lớn thì số thao tác cần càng ít. Vậy tập các `c` khả thi có dạng `[đáp án, +∞)`, và ta **tìm kiếm nhị phân trên đáp án** trong khoảng `[1, max(nums)]`.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân tìm giá trị nhỏ nhất thỏa điều kiện đơn điệu: [35. Search Insert Position](#p0035), [278. First Bad Version](#p0278).
+- Công thức chia làm tròn lên: `ceil(x / c) = (x + c - 1) // c`.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = max(nums)"] --> C{"lo < hi?"}
+    C -- "Có" --> M["cap = (lo + hi) / 2<br/>ops = tổng (x - 1) // cap"]
+    M --> Q{"ops <= maxOperations?"}
+    Q -- "Khả thi" --> H["hi = cap"] --> C
+    Q -- "Không khả thi" --> L["lo = cap + 1"] --> C
+    C -- "Không" --> R(["Trả về lo"])
+```
+
+Ví dụ `nums = [2, 4, 8, 2]`, `maxOperations = 4`:
+
+```mermaid
+flowchart LR
+    A["[1, 8], cap 4<br/>ops = 0+0+1+0 = 1<br/>khả thi"] --> B["[1, 4], cap 2<br/>ops = 0+1+3+0 = 4<br/>khả thi"]
+    B --> C["[1, 2], cap 1<br/>ops = 1+3+7+1 = 12<br/>không khả thi"]
+    C --> D(["[2, 2]: đáp án 2"])
+```
+
+### Các bước giải
+
+1. Đặt `lo = 1`, `hi = max(nums)` (với `hi` thì không cần chia lần nào).
+2. Trong khi `lo < hi`: lấy `cap` ở giữa, tính `ops = Σ (x - 1) // cap`.
+3. Nếu `ops ≤ maxOperations` thì `hi = cap`, ngược lại `lo = cap + 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M) với M là túi lớn nhất: khoảng 30 vòng tìm nhị phân, mỗi vòng duyệt mảng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Dấu hiệu của **tìm kiếm nhị phân trên đáp án**: đề hỏi "giá trị lớn nhất nhỏ nhất" (hay ngược lại), và kiểm tra một đáp án cho trước thì dễ, đơn điệu.
+- `(x - 1) // c` là số lần cắt để mọi phần không vượt `c`; nhớ trừ 1 kẻo đếm thừa một lần cắt khi `x` chia hết cho `c`.
+- Tổng số thao tác có thể lớn (10^5 túi, mỗi túi tới 10^9 bóng, `cap = 1`): dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): cùng khung tìm nhị phân trên tốc độ, kiểm tra bằng tổng các phép chia làm tròn lên.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): tìm sức chứa nhỏ nhất, kiểm tra bằng tham lam.
+- [410. Split Array Largest Sum](#p0410): "tổng lớn nhất nhỏ nhất" khi chia mảng thành các đoạn liên tiếp.
+- [2064. Minimized Maximum of Products Distributed to Any Store](https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/): gần như cùng phép kiểm tra `ceil(x / c)`.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)

@@ -1,6 +1,6 @@
 # Medium problems
 
-705 solved. Back to the [main index](../README.md).
+741 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -709,3 +709,39 @@
 | 1690 | [Stone Game VII](1690-stone-game-vii/solution.md) | Medium | Array, Math, Dynamic Programming, Minimax, Game Theory, Zero-Sum Game | Interval DP on the score difference with prefix sums |
 | 1695 | [Maximum Erasure Value](1695-maximum-erasure-value/solution.md) | Medium | Array, Hash Table, Sliding Window | Sliding window with a hash set and running sum |
 | 1696 | [Jump Game VI](1696-jump-game-vi/solution.md) | Medium | Array, Dynamic Programming, Queue, Heap (Priority Queue), Monotonic Queue | DP with a monotonic deque over the last k states |
+| 1701 | [Average Waiting Time](1701-average-waiting-time/solution.md) | Medium | Array, Simulation | Simulate the chef's clock in one pass |
+| 1702 | [Maximum Binary String After Change](1702-maximum-binary-string-after-change/solution.md) | Medium | String, Greedy | Greedy: gather all zeros, keep exactly one |
+| 1705 | [Maximum Number of Eaten Apples](1705-maximum-number-of-eaten-apples/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy: min-heap by rot day, eat the apple that rots first |
+| 1706 | [Where Will the Ball Fall](1706-where-will-the-ball-fall/solution.md) | Medium | Array, Matrix, Simulation | Simulate each ball row by row, checking the neighbour board |
+| 1711 | [Count Good Meals](1711-count-good-meals/solution.md) | Medium | Array, Hash Table | Hash map complement lookup over the 22 possible powers of two |
+| 1712 | [Ways to Split Array Into Three Subarrays](1712-ways-to-split-array-into-three-subarrays/solution.md) | Medium | Array, Two Pointers, Binary Search, Prefix Sum | Prefix sums with two monotonic pointers bounding the second cut |
+| 1717 | [Maximum Score From Removing Substrings](1717-maximum-score-from-removing-substrings/solution.md) | Medium | String, Stack, Greedy | Greedy: remove the higher-scoring pair first, counting like a stack |
+| 1718 | [Construct the Lexicographically Largest Valid Sequence](1718-construct-the-lexicographically-largest-valid-sequence/solution.md) | Medium | Array, Backtracking | Backtracking left to right, trying the largest number first |
+| 1721 | [Swapping Nodes in a Linked List](1721-swapping-nodes-in-a-linked-list/solution.md) | Medium | Linked List, Two Pointers | Two pointers k apart to find the k-th node from the end, then swap values |
+| 1722 | [Minimize Hamming Distance After Swap Operations](1722-minimize-hamming-distance-after-swap-operations/solution.md) | Medium | Array, Depth-First Search, Union-Find | Union-Find components, then match value counts inside each component |
+| 1726 | [Tuple with Same Product](1726-tuple-with-same-product/solution.md) | Medium | Array, Hash Table, Counting | Count pair products in a hash map, 8 tuples per matching pair of pairs |
+| 1727 | [Largest Submatrix With Rearrangements](1727-largest-submatrix-with-rearrangements/solution.md) | Medium | Array, Greedy, Sorting, Matrix | Column heights per row, sorted descending |
+| 1733 | [Minimum Number of People to Teach](1733-minimum-number-of-people-to-teach/solution.md) | Medium | Array, Hash Table, Greedy | Collect users in broken friendships, teach their most common language |
+| 1734 | [Decode XORed Permutation](1734-decode-xored-permutation/solution.md) | Medium | Array, Bit Manipulation | XOR of 1..n against XOR of odd-indexed encoded values gives the first element |
+| 1737 | [Change Minimum Characters to Satisfy One of Three Conditions](1737-change-minimum-characters-to-satisfy-one-of-three-conditions/solution.md) | Medium | Hash Table, String, Counting, Prefix Sum | Letter counts with prefix sums over every split letter |
+| 1738 | [Find Kth Largest XOR Coordinate Value](1738-find-kth-largest-xor-coordinate-value/solution.md) | Medium | Array, Divide and Conquer, Bit Manipulation, Sorting, Heap (Priority Queue), Matrix, Prefix Sum, Quickselect | 2D prefix XOR, then sort the values |
+| 1743 | [Restore the Array From Adjacent Pairs](1743-restore-the-array-from-adjacent-pairs/solution.md) | Medium | Array, Hash Table, Depth-First Search | Adjacency map, walk from an end |
+| 1744 | [Can You Eat Your Favorite Candy on Your Favorite Day?](1744-can-you-eat-your-favorite-candy-on-your-favorite-day/solution.md) | Medium | Array, Prefix Sum | Prefix sums and interval overlap |
+| 1749 | [Maximum Absolute Sum of Any Subarray](1749-maximum-absolute-sum-of-any-subarray/solution.md) | Medium | Array, Dynamic Programming | Prefix sums: largest prefix minus smallest prefix |
+| 1750 | [Minimum Length of String After Deleting Similar Ends](1750-minimum-length-of-string-after-deleting-similar-ends/solution.md) | Medium | Two Pointers, String | Two pointers trimming equal runs from both ends |
+| 1753 | [Maximum Score From Removing Stones](1753-maximum-score-from-removing-stones/solution.md) | Medium | Math, Greedy, Heap (Priority Queue) | Greedy math: largest pile versus the other two |
+| 1754 | [Largest Merge Of Two Strings](1754-largest-merge-of-two-strings/solution.md) | Medium | Two Pointers, String, Greedy | Greedy: take from the lexicographically larger remaining suffix |
+| 1759 | [Count Number of Homogenous Substrings](1759-count-number-of-homogenous-substrings/solution.md) | Medium | Math, String | Run lengths: add the current run length at each character |
+| 1760 | [Minimum Limit of Balls in a Bag](1760-minimum-limit-of-balls-in-a-bag/solution.md) | Medium | Array, Binary Search | Binary search on the answer (bag size) |
+| 1764 | [Form Array by Concatenating Subarrays of Another Array](1764-form-array-by-concatenating-subarrays-of-another-array/solution.md) | Medium | Array, Two Pointers, Greedy, String Matching, Knuth–Morris–Pratt Algorithm | Greedy earliest match of each group in order |
+| 1765 | [Map of Highest Peak](1765-map-of-highest-peak/solution.md) | Medium | Array, Breadth-First Search, Matrix | Multi-source BFS from all water cells |
+| 1769 | [Minimum Number of Operations to Move All Balls to Each Box](1769-minimum-number-of-operations-to-move-all-balls-to-each-box/solution.md) | Medium | Array, String, Prefix Sum | Two sweeps carrying ball count and running cost |
+| 1774 | [Closest Dessert Cost](1774-closest-dessert-cost/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Knapsack Problem, Mixed Knapsack | Backtracking over 0/1/2 of each topping with pruning |
+| 1775 | [Equal Sum Arrays With Minimum Number of Operations](1775-equal-sum-arrays-with-minimum-number-of-operations/solution.md) | Medium | Array, Hash Table, Greedy, Counting | Greedy on counted gains, largest first |
+| 1780 | [Check if Number is a Sum of Powers of Three](1780-check-if-number-is-a-sum-of-powers-of-three/solution.md) | Medium | Math | Base-3 digits must be 0 or 1 |
+| 1781 | [Sum of Beauty of All Substrings](1781-sum-of-beauty-of-all-substrings/solution.md) | Medium | Hash Table, String, Counting | Extend each start, keep 26 running counts |
+| 1785 | [Minimum Elements to Add to Form a Given Sum](1785-minimum-elements-to-add-to-form-a-given-sum/solution.md) | Medium | Array, Greedy | Ceiling division of the gap by the limit |
+| 1786 | [Number of Restricted Paths From First to Last Node](1786-number-of-restricted-paths-from-first-to-last-node/solution.md) | Medium | Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm | Dijkstra from the last node, then DP in order of distance |
+| 1792 | [Maximum Average Pass Ratio](1792-maximum-average-pass-ratio/solution.md) | Medium | Array, Greedy, Heap (Priority Queue) | Greedy with a max-heap on marginal gain |
+| 1797 | [Design Authentication Manager](1797-design-authentication-manager/solution.md) | Medium | Hash Table, Linked List, Design, Doubly-Linked List | Hash map in expiry order with lazy eviction |
+| 1798 | [Maximum Number of Consecutive Values You Can Make](1798-maximum-number-of-consecutive-values-you-can-make/solution.md) | Medium | Array, Greedy, Sorting | Sort and grow the reachable prefix |
