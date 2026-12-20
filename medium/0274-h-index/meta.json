@@ -1,0 +1,8 @@
+{
+  "id": 274,
+  "title": "H-Index",
+  "slug": "h-index",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Counting Sort"],
+  "technique": "Counting sort with counts capped at n"
+}

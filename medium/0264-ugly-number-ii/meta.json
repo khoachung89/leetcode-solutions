@@ -1,0 +1,8 @@
+{
+  "id": 264,
+  "title": "Ugly Number II",
+  "slug": "ugly-number-ii",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "Dynamic Programming", "Heap (Priority Queue)"],
+  "technique": "DP with three pointers merging the x2, x3, x5 sequences"
+}

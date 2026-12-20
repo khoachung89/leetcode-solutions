@@ -1,0 +1,8 @@
+{
+  "id": 275,
+  "title": "H-Index II",
+  "slug": "h-index-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search for the first i with citations[i] >= n - i"
+}

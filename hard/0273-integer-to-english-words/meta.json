@@ -1,0 +1,8 @@
+{
+  "id": 273,
+  "title": "Integer to English Words",
+  "slug": "integer-to-english-words",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Recursion"],
+  "technique": "Split into 3-digit groups with scale words"
+}
