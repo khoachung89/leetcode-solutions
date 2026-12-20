@@ -1,0 +1,12 @@
+{
+  "function": "findKthNumber",
+  "cases": [
+    {"input": [13, 2], "output": 10},
+    {"input": [1, 1], "output": 1},
+    {"input": [13, 6], "output": 2},
+    {"input": [100, 10], "output": 17},
+    {"input": [10, 3], "output": 2},
+    {"input": [1000000000, 1000000000], "output": 999999999},
+    {"input": [681692778, 351251360], "output": 416126219}
+  ]
+}

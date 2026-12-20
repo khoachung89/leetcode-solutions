@@ -1,0 +1,8 @@
+{
+  "id": 424,
+  "title": "Longest Repeating Character Replacement",
+  "slug": "longest-repeating-character-replacement",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Sliding Window"],
+  "technique": "Sliding window that never shrinks, tracking the top letter count"
+}

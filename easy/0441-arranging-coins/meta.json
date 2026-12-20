@@ -1,0 +1,8 @@
+{
+  "id": 441,
+  "title": "Arranging Coins",
+  "slug": "arranging-coins",
+  "difficulty": "Easy",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Binary search on the number of full rows"
+}

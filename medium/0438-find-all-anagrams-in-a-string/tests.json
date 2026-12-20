@@ -1,0 +1,12 @@
+{
+  "function": "findAnagrams",
+  "cases": [
+    {"input": ["cbaebabacd", "abc"], "output": [0, 6]},
+    {"input": ["abab", "ab"], "output": [0, 1, 2]},
+    {"input": ["a", "ab"], "output": []},
+    {"input": ["aaaaa", "a"], "output": [0, 1, 2, 3, 4]},
+    {"input": ["abc", "abc"], "output": [0]},
+    {"input": ["xyz", "abc"], "output": []},
+    {"input": ["baa", "aa"], "output": [1]}
+  ]
+}

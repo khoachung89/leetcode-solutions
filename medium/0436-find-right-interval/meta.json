@@ -1,0 +1,8 @@
+{
+  "id": 436,
+  "title": "Find Right Interval",
+  "slug": "find-right-interval",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Sorting"],
+  "technique": "Sort starts with indices, binary search each end"
+}

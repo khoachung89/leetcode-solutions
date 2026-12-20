@@ -1,0 +1,8 @@
+{
+  "id": 438,
+  "title": "Find All Anagrams in a String",
+  "slug": "find-all-anagrams-in-a-string",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Sliding Window"],
+  "technique": "Fixed-size sliding window with a count of matched letters"
+}

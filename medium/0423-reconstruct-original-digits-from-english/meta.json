@@ -1,0 +1,8 @@
+{
+  "id": 423,
+  "title": "Reconstruct Original Digits from English",
+  "slug": "reconstruct-original-digits-from-english",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "String"],
+  "technique": "Letter counting with letters unique to each digit word"
+}

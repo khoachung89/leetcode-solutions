@@ -1,0 +1,26 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["AllOne", "inc", "inc", "getMaxKey", "getMinKey", "inc", "getMaxKey", "getMinKey"],
+     "args": [[], ["hello"], ["hello"], [], [], ["leet"], [], []],
+     "output": [null, null, null, "hello", "hello", null, "hello", "leet"]},
+    {"ops": ["AllOne", "getMaxKey", "getMinKey"],
+     "args": [[], [], []],
+     "output": [null, "", ""]},
+    {"ops": ["AllOne", "inc", "dec", "getMaxKey", "getMinKey"],
+     "args": [[], ["a"], ["a"], [], []],
+     "output": [null, null, null, "", ""]},
+    {"ops": ["AllOne", "inc", "inc", "getMaxKey", "getMinKey", "inc", "getMaxKey", "getMinKey"],
+     "args": [[], ["a"], ["b"], [], [], ["a"], [], []],
+     "output": [null, null, null, {"$oneOf": ["a", "b"]}, {"$oneOf": ["a", "b"]}, null, "a", "b"]},
+    {"ops": ["AllOne", "inc", "inc", "inc", "inc", "inc", "dec", "dec", "getMaxKey", "getMinKey", "dec", "getMaxKey", "getMinKey"],
+     "args": [[], ["a"], ["b"], ["b"], ["c"], ["c"], ["b"], ["c"], [], [], ["a"], [], []],
+     "output": [null, null, null, null, null, null, null, null, {"$oneOf": ["a", "b", "c"]}, {"$oneOf": ["a", "b", "c"]}, null, {"$oneOf": ["b", "c"]}, {"$oneOf": ["b", "c"]}]},
+    {"ops": ["AllOne", "inc", "inc", "inc", "inc", "inc", "inc", "dec", "dec", "getMinKey", "dec", "getMaxKey", "getMinKey"],
+     "args": [[], ["x"], ["x"], ["x"], ["y"], ["y"], ["z"], ["x"], ["x"], [], ["x"], [], []],
+     "output": [null, null, null, null, null, null, null, null, null, {"$oneOf": ["x", "z"]}, null, "y", "z"]},
+    {"ops": ["AllOne", "inc", "inc", "inc", "dec", "inc", "getMaxKey", "getMinKey"],
+     "args": [[], ["k"], ["k"], ["m"], ["k"], ["m"], [], []],
+     "output": [null, null, null, null, null, null, "m", "k"]}
+  ]
+}

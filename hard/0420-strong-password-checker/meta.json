@@ -1,0 +1,8 @@
+{
+  "id": 420,
+  "title": "Strong Password Checker",
+  "slug": "strong-password-checker",
+  "difficulty": "Hard",
+  "tags": ["String", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Case analysis on length with greedy deletions on runs by length mod 3"
+}
