@@ -1,0 +1,8 @@
+{
+  "id": 1402,
+  "title": "Reducing Dishes",
+  "slug": "reducing-dishes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Greedy", "Sorting"],
+  "technique": "Sort descending, add dishes while the running suffix sum stays positive"
+}

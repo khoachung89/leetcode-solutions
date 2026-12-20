@@ -1,0 +1,8 @@
+{
+  "id": 1417,
+  "title": "Reformat The String",
+  "slug": "reformat-the-string",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Split letters and digits, interleave starting with the larger group"
+}

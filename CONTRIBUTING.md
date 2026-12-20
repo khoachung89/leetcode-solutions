@@ -298,6 +298,9 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["noZeroPair", n]` | a pair `[a, b]` of positive integers, neither with a digit `0` in decimal, with `a + b = n` (1317) |
 | `["oddCounts", n]` | a string of `n` lowercase letters in which every letter that occurs occurs an odd number of times (1374) |
 | `["balancedBST", values]` | with a `TreeNode` return (read back in level order), `values` being the input tree in level order (nulls allowed): a binary tree whose in-order values are the non-null `values` sorted (so a BST with exactly those values) and in which, at every node, the two subtrees differ in height by at most 1 (1382) |
+| `["happyString", a, b, c]` | a string of at most `a` `'a'`s, `b` `'b'`s and `c` `'c'`s and nothing else, with no `"aaa"`, `"bbb"` or `"ccc"`, whose length is the largest possible. The validator computes that length itself: with the counts sorted `x >= y >= z`, it is `x + y + z` when `x <= 2 * (y + z + 1)` and `2 * (y + z + 1) + y + z` otherwise (checked against an exhaustive search) (1405) |
+| `["letterDigitAlternate", s]` | a rearrangement of `s` (lowercase letters and digits) in which letters and digits alternate; `""` exactly when none exists (the number of letters and of digits differ by more than 1) (1417) |
+| `["floodPlan", rains]` | a list with one value per day: `-1` on every rain day (`rains[i] > 0`) and a lake number `>= 1` on every dry day (`rains[i] == 0`), such that replaying it never rains on a lake that is still full (drying an empty lake does nothing); `[]` exactly when no plan exists, which the validator decides itself with an earliest-deadline-first sweep (each dry day dries the full lake that rains again soonest) (1488) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

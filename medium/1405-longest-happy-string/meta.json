@@ -1,0 +1,8 @@
+{
+  "id": 1405,
+  "title": "Longest Happy String",
+  "slug": "longest-happy-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy: write the most plentiful letter that does not make a triple"
+}

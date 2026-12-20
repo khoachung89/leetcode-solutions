@@ -1,0 +1,8 @@
+{
+  "id": 1401,
+  "title": "Circle and Rectangle Overlapping",
+  "slug": "circle-and-rectangle-overlapping",
+  "difficulty": "Medium",
+  "tags": ["Math", "Geometry"],
+  "technique": "Clamp the centre into the rectangle, compare squared distance"
+}

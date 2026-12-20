@@ -235,6 +235,16 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    level order, nulls allowed) a tree whose in-order values are values'
                                    non-null items sorted and in which every node's two subtrees differ in
                                    height by at most 1 (1382)
+      ["happyString", a, b, c]     a string of at most a 'a's, b 'b's, c 'c's (no other characters),
+                                   without "aaa", "bbb" or "ccc", of the largest possible length: with
+                                   the counts sorted x >= y >= z, x + y + z if x <= 2 * (y + z + 1), else
+                                   2 * (y + z + 1) + y + z (checked by exhaustive search) (1405)
+      ["letterDigitAlternate", s]  a rearrangement of s in which letters and digits alternate; "" exactly
+                                   when none exists (the counts differ by more than 1) (1417)
+      ["floodPlan", rains]         one value per day: -1 on rain days (rains[i] > 0), a lake >= 1 on dry
+                                   days, and replaying it never rains on a full lake (drying an empty
+                                   lake does nothing); [] exactly when no plan exists, which the validator
+                                   decides by an earliest-deadline-first sweep over the dry days (1488)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -1653,6 +1663,106 @@ def _v_balanced_bst(got, params, sigmas):
     return None
 
 
+def _happy_optimum(a, b, c):
+    """Longest string over at most a 'a's, b 'b's, c 'c's with no three equal letters in a row: with
+    the counts sorted x >= y >= z, everything fits unless x > 2 * (y + z + 1); then the other y + z
+    letters split the x's into y + z + 1 gaps of at most 2 each (checked against an exhaustive search
+    for every count up to 8)."""
+    x, y, z = sorted((a, b, c), reverse=True)
+    return x + y + z if x <= 2 * (y + z + 1) else 2 * (y + z + 1) + y + z
+
+
+def _v_happy_string(got, params, sigmas):
+    """[a, b, c]: a string with at most a 'a's, b 'b's and c 'c's and nothing else, with no "aaa",
+    "bbb" or "ccc", whose length is the largest possible (1405)."""
+    a, b, c = params
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    bad = sorted(set(got) - {"a", "b", "c"})
+    if bad:
+        return f"got {_short(got)}: {bad[0]!r} is not 'a', 'b' or 'c'"
+    for ch, lim in (("a", a), ("b", b), ("c", c)):
+        if got.count(ch) > lim:
+            return f"got {_short(got)}: {got.count(ch)} {ch!r}, want at most {lim}"
+    for run in ("aaa", "bbb", "ccc"):
+        if run in got:
+            return f"got {_short(got)}: {run!r} at index {got.index(run)}"
+    want = _happy_optimum(a, b, c)
+    if len(got) != want:
+        return f"got {_short(got)} of length {len(got)}, but the longest such string has length {want}"
+    return None
+
+
+def _v_letter_digit_alternate(got, params, sigmas):
+    """[s] (s: lowercase letters and digits): a rearrangement of s in which letters and digits
+    alternate; "" exactly when none exists (the two counts differ by more than 1) (1417)."""
+    (s,) = params
+    digits = sum(ch.isdigit() for ch in s)
+    if abs(digits - (len(s) - digits)) > 1:
+        return None if got == "" else f"got {_short(got)}, want \"\" ({digits} digits and {len(s) - digits} letters cannot alternate)"
+    why = _same_letters(got, s)
+    if why:
+        return why
+    for i in range(1, len(got)):
+        if got[i].isdigit() == got[i - 1].isdigit():
+            kind = "digits" if got[i].isdigit() else "letters"
+            return f"got {_short(got)}: two {kind} in a row at index {i - 1} and {i}"
+    return None
+
+
+def _flood_plan_exists(rains):
+    """Whether every repeat rain on a lake can be met by drying that lake on some dry day strictly
+    between its two rains, each dry day drying one lake. Decided by an earliest-deadline-first sweep
+    (each dry day serves the waiting need whose next rain comes soonest), a different greedy from the
+    usual earliest-free-dry-day solution; checked against an exhaustive search of all plans."""
+    import heapq
+    nxt_rain, seen = [None] * len(rains), {}
+    for day in range(len(rains) - 1, -1, -1):
+        lake = rains[day]
+        if lake > 0:
+            nxt_rain[day] = seen.get(lake)
+            seen[lake] = day
+    waiting, heap = set(), []  # deadlines (days of the next rain) of lakes that are full now
+    for day, lake in enumerate(rains):
+        if lake > 0:
+            if day in waiting:
+                return False  # the lake is still full and it rains on it again
+            if nxt_rain[day] is not None:
+                waiting.add(nxt_rain[day])
+                heapq.heappush(heap, nxt_rain[day])
+        elif heap:
+            waiting.discard(heapq.heappop(heap))
+    return True
+
+
+def _v_flood_plan(got, params, sigmas):
+    """[rains]: a plan of len(rains) integers, -1 on every rain day (rains[i] > 0) and a lake number
+    >= 1 on every dry day (rains[i] == 0), such that no rain ever falls on a full lake when the plan is
+    replayed (drying an empty lake does nothing); [] exactly when no plan exists, which the validator
+    decides with an earliest-deadline-first sweep over the dry days (1488)."""
+    (rains,) = params
+    if not _flood_plan_exists(rains):
+        return None if got == [] else f"got {_short(got)}, want [] (no plan avoids a flood)"
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) != len(rains):
+        return f"got {_short(got)}: {len(got)} values, want one per day ({len(rains)})"
+    full = set()
+    for day, (lake, act) in enumerate(zip(rains, got)):
+        if lake > 0:
+            if act != -1:
+                return f"got {_short(got)}: day {day} rains on lake {lake}, want -1 there, not {act}"
+            if lake in full:
+                return f"got {_short(got)}: lake {lake} is still full when it rains again on day {day}"
+            full.add(lake)
+        else:
+            if act < 1:
+                return f"got {_short(got)}: day {day} is dry, want a lake number >= 1 there, not {act}"
+            full.discard(act)
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1685,6 +1795,9 @@ VALIDATORS = {  # name -> (function, number of params)
     "noZeroPair": (_v_no_zero_pair, 1),
     "oddCounts": (_v_odd_counts, 1),
     "balancedBST": (_v_balanced_bst, 1),
+    "happyString": (_v_happy_string, 3),
+    "letterDigitAlternate": (_v_letter_digit_alternate, 1),
+    "floodPlan": (_v_flood_plan, 1),
 }
 
 

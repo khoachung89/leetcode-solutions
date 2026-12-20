@@ -1,0 +1,17 @@
+{
+  "function": "reformat",
+  "cases": [
+    {"input": ["a0b1c2"], "output": {"$check": ["letterDigitAlternate", "a0b1c2"]}},
+    {"input": ["leetcode"], "output": {"$check": ["letterDigitAlternate", "leetcode"]}},
+    {"input": ["1229857369"], "output": {"$check": ["letterDigitAlternate", "1229857369"]}},
+    {"input": ["covid2019"], "output": {"$check": ["letterDigitAlternate", "covid2019"]}},
+    {"input": ["ab123"], "output": {"$check": ["letterDigitAlternate", "ab123"]}},
+    {"input": ["a"], "output": {"$check": ["letterDigitAlternate", "a"]}},
+    {"input": ["7"], "output": {"$check": ["letterDigitAlternate", "7"]}},
+    {"input": ["a1"], "output": {"$check": ["letterDigitAlternate", "a1"]}},
+    {"input": ["ab"], "output": {"$check": ["letterDigitAlternate", "ab"]}},
+    {"input": ["12"], "output": {"$check": ["letterDigitAlternate", "12"]}},
+    {"input": ["aaaa111"], "output": {"$check": ["letterDigitAlternate", "aaaa111"]}},
+    {"input": ["z9y8x7w6v5u4t3s2r1q0p9"], "output": {"$check": ["letterDigitAlternate", "z9y8x7w6v5u4t3s2r1q0p9"]}}
+  ]
+}

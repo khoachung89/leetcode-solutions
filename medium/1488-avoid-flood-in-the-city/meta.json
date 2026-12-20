@@ -1,0 +1,8 @@
+{
+  "id": 1488,
+  "title": "Avoid Flood in The City",
+  "slug": "avoid-flood-in-the-city",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy: earliest free dry day after the lake filled, found with union-find"
+}
