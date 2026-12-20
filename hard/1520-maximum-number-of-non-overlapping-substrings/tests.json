@@ -1,0 +1,15 @@
+{
+  "function": "maxNumOfSubstrings",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["adefaddaccc"], "output": ["e", "f", "ccc"]},
+    {"input": ["abbaccd"], "output": ["d", "bb", "cc"]},
+    {"input": ["a"], "output": ["a"]},
+    {"input": ["abab"], "output": ["abab"]},
+    {"input": ["abc"], "output": ["a", "b", "c"]},
+    {"input": ["aaa"], "output": ["aaa"]},
+    {"input": ["cabcccbaa"], "output": ["cabcccbaa"]},
+    {"input": ["ababcdcd"], "output": ["abab", "cdcd"]},
+    {"input": ["bbcacbaba"], "output": ["bbcacbaba"]}
+  ]
+}

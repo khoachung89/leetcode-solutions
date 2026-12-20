@@ -1,0 +1,8 @@
+{
+  "id": 1529,
+  "title": "Minimum Suffix Flips",
+  "slug": "minimum-suffix-flips",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy"],
+  "technique": "Count the changes between neighbours, starting from '0'"
+}
