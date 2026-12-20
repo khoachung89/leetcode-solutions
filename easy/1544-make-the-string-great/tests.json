@@ -1,0 +1,13 @@
+{
+  "function": "makeGood",
+  "cases": [
+    {"input": ["leEeetcode"], "output": "leetcode"},
+    {"input": ["abBAcC"], "output": ""},
+    {"input": ["s"], "output": "s"},
+    {"input": ["aa"], "output": "aa"},
+    {"input": ["AbBcCa"], "output": ""},
+    {"input": ["Pp"], "output": ""},
+    {"input": ["aBcD"], "output": "aBcD"},
+    {"input": ["xAaAay"], "output": "xy"}
+  ]
+}

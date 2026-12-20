@@ -1,0 +1,12 @@
+{
+  "function": "threeConsecutiveOdds",
+  "cases": [
+    {"input": [[2, 6, 4, 1]], "output": false},
+    {"input": [[1, 2, 34, 3, 4, 5, 7, 23, 12]], "output": true},
+    {"input": [[1]], "output": false},
+    {"input": [[1, 3, 5]], "output": true},
+    {"input": [[1, 3, 2, 5, 7]], "output": false},
+    {"input": [[2, 4, 6, 1, 1, 1]], "output": true},
+    {"input": [[1, 1]], "output": false}
+  ]
+}

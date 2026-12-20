@@ -1,0 +1,8 @@
+{
+  "id": 1545,
+  "title": "Find Kth Bit in Nth Binary String",
+  "slug": "find-kth-bit-in-nth-binary-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Recursion", "Simulation"],
+  "technique": "Mirror k into the left half, tracking inversions"
+}

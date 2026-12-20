@@ -1,0 +1,8 @@
+{
+  "id": 1552,
+  "title": "Magnetic Force Between Two Balls",
+  "slug": "magnetic-force-between-two-balls",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Sorting"],
+  "technique": "Binary search on the answer with a greedy feasibility check"
+}
