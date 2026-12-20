@@ -1,0 +1,8 @@
+{
+  "id": 2187,
+  "title": "Minimum Time to Complete Trips",
+  "slug": "minimum-time-to-complete-trips",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer"
+}

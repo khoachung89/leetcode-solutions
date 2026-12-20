@@ -1,0 +1,8 @@
+{
+  "id": 2185,
+  "title": "Counting Words With a Given Prefix",
+  "slug": "counting-words-with-a-given-prefix",
+  "difficulty": "Easy",
+  "tags": ["Array", "String", "String Matching"],
+  "technique": "Check each word's prefix directly"
+}

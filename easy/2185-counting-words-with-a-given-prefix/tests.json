@@ -1,0 +1,9 @@
+{"function": "prefixCount", "cases": [
+    {"input": [["pay", "attention", "practice", "attend"], "at"], "output": 2},
+    {"input": [["leetcode", "win", "loops", "success"], "code"], "output": 0},
+    {"input": [["a"], "a"], "output": 1},
+    {"input": [["ab", "abc", "abcd"], "abcd"], "output": 1},
+    {"input": [["abc", "abc"], "abcde"], "output": 0},
+    {"input": [["xa", "ax"], "x"], "output": 1}
+  ]
+}

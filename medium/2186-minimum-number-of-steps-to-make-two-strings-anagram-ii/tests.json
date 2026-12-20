@@ -1,0 +1,9 @@
+{"function": "minSteps", "cases": [
+    {"input": ["leetcode", "coats"], "output": 7},
+    {"input": ["night", "thing"], "output": 0},
+    {"input": ["a", "b"], "output": 2},
+    {"input": ["aaa", "a"], "output": 2},
+    {"input": ["abc", "xyz"], "output": 6},
+    {"input": ["z", "z"], "output": 0}
+  ]
+}

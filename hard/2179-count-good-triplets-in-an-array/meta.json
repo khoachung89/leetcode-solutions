@@ -1,0 +1,8 @@
+{
+  "id": 2179,
+  "title": "Count Good Triplets in an Array",
+  "slug": "count-good-triplets-in-an-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Divide and Conquer", "Binary Indexed Tree", "Segment Tree", "Merge Sort", "Ordered Set"],
+  "technique": "Fix the middle element, count both sides with a Fenwick tree"
+}

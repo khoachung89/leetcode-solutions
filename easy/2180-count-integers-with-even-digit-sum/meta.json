@@ -1,0 +1,8 @@
+{
+  "id": 2180,
+  "title": "Count Integers With Even Digit Sum",
+  "slug": "count-integers-with-even-digit-sum",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Simulate: sum the digits of every number"
+}
