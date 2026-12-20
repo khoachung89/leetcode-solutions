@@ -1,0 +1,14 @@
+{
+  "function": "areAlmostEqual",
+  "cases": [
+    {"input": ["bank", "kanb"], "output": true},
+    {"input": ["attack", "defend"], "output": false},
+    {"input": ["kelb", "kelb"], "output": true},
+    {"input": ["abcd", "dcba"], "output": false},
+    {"input": ["a", "b"], "output": false},
+    {"input": ["ab", "ba"], "output": true},
+    {"input": ["aa", "ac"], "output": false},
+    {"input": ["abc", "bca"], "output": false},
+    {"input": ["caa", "aaz"], "output": false}
+  ]
+}

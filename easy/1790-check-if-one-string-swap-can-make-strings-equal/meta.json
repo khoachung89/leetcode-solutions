@@ -1,0 +1,8 @@
+{
+  "id": 1790,
+  "title": "Check if One String Swap Can Make Strings Equal",
+  "slug": "check-if-one-string-swap-can-make-strings-equal",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Collect mismatched positions"
+}

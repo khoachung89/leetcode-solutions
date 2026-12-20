@@ -1,0 +1,8 @@
+{
+  "id": 1799,
+  "title": "Maximize Score After N Operations",
+  "slug": "maximize-score-after-n-operations",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Number Theory", "Bitmask"],
+  "technique": "Bitmask DP over used elements"
+}
