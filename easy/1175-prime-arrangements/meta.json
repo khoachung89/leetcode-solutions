@@ -1,0 +1,8 @@
+{
+  "id": 1175,
+  "title": "Prime Arrangements",
+  "slug": "prime-arrangements",
+  "difficulty": "Easy",
+  "tags": ["Math", "Primality Test", "Sieve Theory", "Prime Number Sieve"],
+  "technique": "Sieve to count primes, then p! times (n - p)! modulo 1e9+7"
+}

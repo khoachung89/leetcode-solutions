@@ -1,0 +1,8 @@
+{
+  "id": 1178,
+  "title": "Number of Valid Words for Each Puzzle",
+  "slug": "number-of-valid-words-for-each-puzzle",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Bit Manipulation", "Trie"],
+  "technique": "Letter bitmasks counted in a hash map, then subset enumeration per puzzle"
+}

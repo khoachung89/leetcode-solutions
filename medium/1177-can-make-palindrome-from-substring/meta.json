@@ -1,0 +1,8 @@
+{
+  "id": 1177,
+  "title": "Can Make Palindrome from Substring",
+  "slug": "can-make-palindrome-from-substring",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Bit Manipulation", "Prefix Sum"],
+  "technique": "Prefix XOR of letter-parity bitmasks"
+}

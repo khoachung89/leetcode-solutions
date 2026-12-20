@@ -1,0 +1,8 @@
+{
+  "id": 1185,
+  "title": "Day of the Week",
+  "slug": "day-of-the-week",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Count days from a known Friday (1971-01-01), modulo 7"
+}

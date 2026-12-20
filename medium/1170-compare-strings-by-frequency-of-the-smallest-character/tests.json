@@ -1,0 +1,11 @@
+{
+  "function": "numSmallerByFrequency",
+  "cases": [
+    {"input": [["cbd"], ["zaaaz"]], "output": [1]},
+    {"input": [["bbb", "cc"], ["a", "aa", "aaa", "aaaa"]], "output": [1, 2]},
+    {"input": [["a"], ["b"]], "output": [0]},
+    {"input": [["aaaaaaaaaa"], ["aaaaaaaaaa", "zzzzzzzzzz", "a"]], "output": [0]},
+    {"input": [["xyz", "aab"], ["bb", "ccc", "d", "eeee"]], "output": [3, 2]},
+    {"input": [["abcd", "zz"], ["q"]], "output": [0, 0]}
+  ]
+}
