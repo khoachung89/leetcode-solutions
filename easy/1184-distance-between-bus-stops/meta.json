@@ -1,0 +1,8 @@
+{
+  "id": 1184,
+  "title": "Distance Between Bus Stops",
+  "slug": "distance-between-bus-stops",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "One direction's sum versus the total minus it"
+}

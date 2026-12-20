@@ -1,0 +1,8 @@
+{
+  "id": 1170,
+  "title": "Compare Strings by Frequency of the Smallest Character",
+  "slug": "compare-strings-by-frequency-of-the-smallest-character",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Binary Search", "Sorting"],
+  "technique": "Bucket counts of f(word) with suffix sums"
+}
