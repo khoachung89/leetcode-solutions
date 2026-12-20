@@ -1,0 +1,8 @@
+{
+  "id": 1191,
+  "title": "K-Concatenation Maximum Sum",
+  "slug": "k-concatenation-maximum-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Kadane on two copies plus (k - 2) times a positive total"
+}
