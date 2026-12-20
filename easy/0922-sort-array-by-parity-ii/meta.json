@@ -1,0 +1,8 @@
+{
+  "id": 922,
+  "title": "Sort Array By Parity II",
+  "slug": "sort-array-by-parity-ii",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers", "Sorting"],
+  "technique": "Two pointers over even and odd indexes, swapping misplaced pairs"
+}

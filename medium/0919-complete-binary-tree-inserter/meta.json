@@ -1,0 +1,8 @@
+{
+  "id": 919,
+  "title": "Complete Binary Tree Inserter",
+  "slug": "complete-binary-tree-inserter",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Breadth-First Search", "Design", "Binary Tree"],
+  "technique": "Level-order array of nodes; parent of index i is (i - 1) / 2"
+}

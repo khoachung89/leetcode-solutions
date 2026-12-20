@@ -1,0 +1,8 @@
+{
+  "id": 932,
+  "title": "Beautiful Array",
+  "slug": "beautiful-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Divide and Conquer"],
+  "technique": "Divide and conquer: odd half then even half, built by the maps 2x - 1 and 2x"
+}
