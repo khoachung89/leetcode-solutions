@@ -1,0 +1,16 @@
+{
+  "function": "checkSubarraySum",
+  "cases": [
+    {"input": [[23, 2, 4, 6, 7], 6], "output": true},
+    {"input": [[23, 2, 6, 4, 7], 6], "output": true},
+    {"input": [[23, 2, 6, 4, 7], 13], "output": false},
+    {"input": [[0], 1], "output": false},
+    {"input": [[0, 0], 1], "output": true},
+    {"input": [[5, 0, 0, 0], 3], "output": true},
+    {"input": [[6], 6], "output": false},
+    {"input": [[1, 0], 2], "output": false},
+    {"input": [[2, 4], 6], "output": true},
+    {"input": [[1, 2, 12], 6], "output": false},
+    {"input": [[1000000000, 1000000000, 1000000000], 2147483647], "output": false}
+  ]
+}

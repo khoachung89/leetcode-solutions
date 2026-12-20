@@ -1,0 +1,8 @@
+{
+  "id": 520,
+  "title": "Detect Capital",
+  "slug": "detect-capital",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Count capitals and check the three allowed patterns"
+}

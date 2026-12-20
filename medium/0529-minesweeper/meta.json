@@ -1,0 +1,8 @@
+{
+  "id": 529,
+  "title": "Minesweeper",
+  "slug": "minesweeper",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Matrix"],
+  "technique": "BFS flood fill that stops at numbered squares"
+}

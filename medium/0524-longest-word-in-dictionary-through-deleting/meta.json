@@ -1,0 +1,8 @@
+{
+  "id": 524,
+  "title": "Longest Word in Dictionary through Deleting",
+  "slug": "longest-word-in-dictionary-through-deleting",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "String", "Sorting"],
+  "technique": "Two-pointer subsequence check, keep the best candidate"
+}

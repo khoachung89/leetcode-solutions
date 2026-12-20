@@ -1,0 +1,13 @@
+{
+  "function": "findLUSlength",
+  "cases": [
+    {"input": [["aba", "cdc", "eae"]], "output": 3},
+    {"input": [["aaa", "aaa", "aa"]], "output": -1},
+    {"input": [["aabbcc", "aabbcc", "cb"]], "output": 2},
+    {"input": [["aabbcc", "aabbcc", "c"]], "output": -1},
+    {"input": [["abc", "abc"]], "output": -1},
+    {"input": [["a", "b", "c", "a"]], "output": 1},
+    {"input": [["abcd", "abcd", "abc", "ab", "xyz"]], "output": 3},
+    {"input": [["ab", "abcde"]], "output": 5}
+  ]
+}

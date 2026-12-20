@@ -1,0 +1,8 @@
+{
+  "id": 517,
+  "title": "Super Washing Machines",
+  "slug": "super-washing-machines",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy bound on boundary flow and per-machine surplus"
+}

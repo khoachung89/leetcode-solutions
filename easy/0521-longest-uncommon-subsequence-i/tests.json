@@ -1,0 +1,12 @@
+{
+  "function": "findLUSlength",
+  "cases": [
+    {"input": ["aba", "cdc"], "output": 3},
+    {"input": ["aaa", "bbb"], "output": 3},
+    {"input": ["aaa", "aaa"], "output": -1},
+    {"input": ["a", "a"], "output": -1},
+    {"input": ["abc", "abcde"], "output": 5},
+    {"input": ["ab", "ba"], "output": 2},
+    {"input": ["z", "zz"], "output": 2}
+  ]
+}
