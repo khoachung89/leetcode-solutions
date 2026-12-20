@@ -42,6 +42,7 @@ flowchart TD
 | 71 | [Simplify Path](#p0071) | Trung bình | Split on slashes and keep a stack of directory names |
 | 84 | [Largest Rectangle in Histogram](#p0084) | Khó | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
 | 85 | [Maximal Rectangle](#p0085) | Khó | Row-by-row column heights, then largest rectangle in a histogram per row |
+| 150 | [Evaluate Reverse Polish Notation](#p0150) | Trung bình | Operand stack: pop two on each operator |
 
 ---
 
@@ -292,7 +293,7 @@ Kết quả là `"/"` nối với các phần tử ngăn xếp bằng `"/"`; ng�
 - [1598. Crawler Log Folder](https://leetcode.com/problems/crawler-log-folder/): cùng mô hình vào/ra thư mục, chỉ cần đếm độ sâu.
 - [388. Longest Absolute File Path](https://leetcode.com/problems/longest-absolute-file-path/): dựng lại đường dẫn từ cấu trúc thụt lề, dùng ngăn xếp độ dài theo cấp.
 - [394. Decode String](https://leetcode.com/problems/decode-string/): ngăn xếp cho cấu trúc lồng nhau kiểu `k[...]`.
-- [150. Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/): token hóa rồi xử lý bằng ngăn xếp.
+- [150. Evaluate Reverse Polish Notation](#p0150): token hóa rồi xử lý bằng ngăn xếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -386,10 +387,10 @@ Với các cột cao bằng nhau, lấy ra khi `>=` vẫn đúng: cột bị l�
 
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
 
 ---
 
@@ -475,3 +476,89 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [32. Longest Valid Parentheses](#p0032) (Dynamic Programming, Stack)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+
+---
+
+## <a id="p0150"></a>150. Evaluate Reverse Polish Notation
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-reverse-polish-notation/) · [Lời giải 4 ngôn ngữ](../../medium/0150-evaluate-reverse-polish-notation/)
+
+### Bài toán hỏi gì
+
+Tính giá trị của một biểu thức số học viết theo **ký pháp Ba Lan ngược** (hậu tố), tức là mỗi toán tử đứng **sau** hai toán hạng của nó. Có bốn phép `+ - * /`, và phép chia số nguyên làm tròn về phía 0.
+
+### Cách nghĩ
+
+- **Cách quen thuộc với trung tố** (`(2 + 1) * 3`) cần xử lý ngoặc và độ ưu tiên. Ký pháp hậu tố (`2 1 + 3 *`) được thiết kế để **không cần** cả hai thứ đó.
+- **Câu hỏi then chốt:** khi gặp một toán tử, nó áp dụng cho những giá trị nào? Cho **hai giá trị gần nhất chưa được dùng**. "Gần nhất chưa dùng" chính là đỉnh của một **ngăn xếp**.
+- Vậy: gặp số thì đẩy vào; gặp toán tử thì lấy ra hai số, tính, đẩy kết quả trở lại. Kết quả trung gian lại trở thành một "toán hạng gần nhất chưa dùng" cho toán tử sau. Cuối cùng ngăn xếp còn đúng một số.
+- **Hai cái bẫy:**
+  - **Thứ tự toán hạng:** số lấy ra **đầu tiên** là toán hạng **bên phải**. Với `a b -` ta lấy `b` trước, rồi `a`, tính `a - b`. Sai thứ tự chỉ lộ ra với `-` và `/`.
+  - **Làm tròn khi chia:** đề yêu cầu cắt về phía 0. `//` của Python làm tròn **xuống** (`-7 // 2 = -4`), nên phải tự tính trên trị tuyệt đối rồi gắn dấu; JS/TS dùng `Math.trunc`; C# chia số nguyên vốn đã cắt về 0.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp (xem chương Ngăn xếp, [20. Valid Parentheses](#p0020)).
+- Ba kiểu ký pháp: tiền tố, trung tố, hậu tố.
+- Quy tắc làm tròn của phép chia số nguyên trong từng ngôn ngữ.
+
+### Ý tưởng và sơ đồ
+
+Biểu thức `4 13 5 / +` (tức `4 + 13 / 5`). Ngăn xếp ghi với đỉnh bên phải:
+
+```mermaid
+flowchart LR
+    T1["'4'<br/>[4]"] --> T2["'13'<br/>[4, 13]"]
+    T2 --> T3["'5'<br/>[4, 13, 5]"]
+    T3 --> T4["'/': b = 5, a = 13<br/>13 / 5 = 2<br/>[4, 2]"]
+    T4 --> T5["'+': b = 2, a = 4<br/>4 + 2 = 6<br/>[6]"]
+    T5 --> R(["Trả về 6"])
+```
+
+Biểu thức hậu tố thực chất là cách đọc **hậu thứ tự** của cây biểu thức; ngăn xếp làm đúng việc tính cây từ lá lên gốc:
+
+```mermaid
+flowchart TD
+    P["+"] --> L["4"]
+    P --> D["/"]
+    D --> A["13"]
+    D --> B["5"]
+```
+
+Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đúng dãy `4 13 5 / +`.
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng.
+2. Với mỗi ký hiệu:
+   - Nếu là toán tử: lấy `b` ra, rồi lấy `a` ra, đẩy `a op b` (chia thì cắt về 0).
+   - Nếu là số: chuyển thành số nguyên và đẩy vào.
+3. Trả về phần tử duy nhất còn lại trên ngăn xếp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký hiệu được xử lý một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp trong trường hợp xấu nhất (nhiều số liên tiếp).
+
+### Sau bài này bạn nên biết
+
+- Ngăn xếp là công cụ tự nhiên cho mọi cấu trúc "**cái gần nhất chưa xử lý**": ngoặc ([20. Valid Parentheses](#p0020)), biểu thức, đường dẫn ([71. Simplify Path](#p0071)).
+- Ký pháp hậu tố = hậu thứ tự của cây biểu thức ([145. Binary Tree Postorder Traversal](13-cay-nhi-phan.md#p0145)); trung tố = trung thứ tự. Bộ máy tính trung tố thường chuyển về hậu tố (thuật toán shunting-yard) rồi dùng đúng lời giải này.
+- Luôn kiểm tra **thứ tự toán hạng** với phép không giao hoán và **quy tắc làm tròn** của ngôn ngữ đang dùng; đây là hai lỗi kinh điển.
+- Nhận biết số âm như `-11`: so khớp cả chuỗi với bốn toán tử, đừng chỉ nhìn ký tự đầu.
+
+### Bài nâng cao gợi ý
+
+- [224. Basic Calculator](https://leetcode.com/problems/basic-calculator/): biểu thức trung tố với ngoặc và dấu cộng trừ; ngăn xếp lưu dấu và kết quả tạm.
+- [227. Basic Calculator II](https://leetcode.com/problems/basic-calculator-ii/): trung tố không ngoặc nhưng có độ ưu tiên `* /` cao hơn `+ -`.
+- [20. Valid Parentheses](#p0020): bài ngăn xếp nền tảng về khớp ngoặc.
+- [145. Binary Tree Postorder Traversal](13-cay-nhi-phan.md#p0145): hậu thứ tự trên cây, góc nhìn cây của ký pháp hậu tố.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Stack)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)

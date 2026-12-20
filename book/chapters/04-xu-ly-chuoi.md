@@ -124,7 +124,7 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 - [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm số đoạn palindrome; cùng cách mở rộng từ tâm, mỗi bước mở rộng là một đoạn.
 - [516. Longest Palindromic Subsequence](https://leetcode.com/problems/longest-palindromic-subsequence/): dãy con (không liên tiếp) nên phải dùng quy hoạch động.
 - [214. Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/): thêm ký tự vào đầu chuỗi; giải đẹp bằng bảng LPS của KMP ([28. Find the Index of the First Occurrence in a String](#p0028)).
-- [131. Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/): chia chuỗi thành các palindrome, kết hợp quay lui với bảng palindrome.
+- [131. Palindrome Partitioning](09-quay-lui.md#p0131): chia chuỗi thành các palindrome, kết hợp quay lui với bảng palindrome.
 
 ### Bài liên quan (cùng tag)
 
@@ -382,11 +382,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [5. Longest Palindromic Substring](#p0005) (String, Two Pointers)
+- [125. Valid Palindrome](02-hai-con-tro.md#p0125) (String, Two Pointers)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 - [6. Zigzag Conversion](#p0006) (String)
 - [8. String to Integer (atoi)](#p0008) (String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Two Pointers)
 
 ---
 

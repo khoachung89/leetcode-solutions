@@ -59,6 +59,15 @@ flowchart TD
 | 91 | [Decode Ways](#p0091) | Trung bình | Fibonacci-style DP over one- and two-digit endings |
 | 96 | [Unique Binary Search Trees](#p0096) | Trung bình | Catalan-number DP: sum over the root of left count times right count |
 | 97 | [Interleaving String](#p0097) | Trung bình | 2D prefix DP (rolled into one row): last char of s3 comes from s1 or s2 |
+| 115 | [Distinct Subsequences](#p0115) | Khó | Prefix-count DP on a 1D array, updated right to left |
+| 118 | [Pascal's Triangle](#p0118) | Dễ | Build each row from the previous one |
+| 119 | [Pascal's Triangle II](#p0119) | Dễ | One array updated in place from right to left |
+| 120 | [Triangle](#p0120) | Trung bình | Bottom-up DP from the last row, one row of memory |
+| 121 | [Best Time to Buy and Sell Stock](#p0121) | Dễ | One pass tracking the running minimum price |
+| 123 | [Best Time to Buy and Sell Stock III](#p0123) | Khó | State-machine DP with four running balances |
+| 132 | [Palindrome Partitioning II](#p0132) | Khó | Prefix DP on minimum cuts, palindromes found by expanding around centers |
+| 139 | [Word Break](#p0139) | Trung bình | Prefix DP over end positions, trying each word length |
+| 140 | [Word Break II](#p0140) | Khó | Backtracking with memoization on the suffix start index |
 
 ---
 
@@ -138,7 +147,7 @@ Hàng `i = m` (phần còn lại của `s` rỗng) rất quan trọng: mẫu nh�
 
 - [44. Wildcard Matching](#p0044): khớp mẫu với `?` và `*` độc lập; có thể dùng cùng khung DP, hoặc tham lam với O(1) bộ nhớ.
 - [72. Edit Distance](#p0072): DP hai chuỗi kinh điển, giúp quen với việc đọc các ô láng giềng.
-- [115. Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/): đếm số cách khớp thay vì chỉ hỏi có khớp không.
+- [115. Distinct Subsequences](#p0115): đếm số cách khớp thay vì chỉ hỏi có khớp không.
 
 ### Bài liên quan (cùng tag)
 
@@ -222,7 +231,7 @@ flowchart LR
 
 - [10. Regular Expression Matching](#p0010): khớp biểu thức chính quy với `.` và `*` gắn với ký tự trước; cần DP thật sự.
 - [72. Edit Distance](#p0072): luyện thêm DP trên hai chuỗi.
-- [115. Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/): đếm số cách khớp, phải dùng DP chứ không tham lam được.
+- [115. Distinct Subsequences](#p0115): đếm số cách khớp, phải dùng DP chứ không tham lam được.
 
 ### Bài liên quan (cùng tag)
 
@@ -308,7 +317,7 @@ flowchart TD
 
 - [152. Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/): cùng ý "kết thúc tại i", nhưng vì số âm đổi dấu nên phải giữ cả tích lớn nhất và nhỏ nhất.
 - [918. Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/): mảng vòng; đáp án là max của Kadane thường và (tổng - đoạn có tổng nhỏ nhất).
-- [121. Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/): Kadane trên dãy chênh lệch giá giữa hai ngày liên tiếp.
+- [121. Best Time to Buy and Sell Stock](#p0121): Kadane trên dãy chênh lệch giá giữa hai ngày liên tiếp.
 - [1749. Maximum Absolute Sum of Any Subarray](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/): chạy Kadane cho cả max và min.
 
 ### Bài liên quan (cùng tag)
@@ -399,7 +408,7 @@ flowchart TD
 
 - [63. Unique Paths II](#p0063): thêm ô cấm; ô cấm có 0 đường.
 - [64. Minimum Path Sum](#p0064): thay "đếm" bằng "chi phí nhỏ nhất", phép cộng thành `min`.
-- [120. Triangle](https://leetcode.com/problems/triangle/): DP trên tam giác, cùng ý "lấy từ các ô kề phía trên".
+- [120. Triangle](#p0120): DP trên tam giác, cùng ý "lấy từ các ô kề phía trên".
 - [980. Unique Paths III](https://leetcode.com/problems/unique-paths-iii/): đi được bốn hướng và phải qua mọi ô trống, DP lưới không còn dùng được, phải quay lui.
 
 ### Bài liên quan (cùng tag)
@@ -582,7 +591,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [120. Triangle](https://leetcode.com/problems/triangle/): DP đường đi nhỏ nhất trên tam giác, có thể tính từ dưới lên.
+- [120. Triangle](#p0120): DP đường đi nhỏ nhất trên tam giác, có thể tính từ dưới lên.
 - [931. Minimum Falling Path Sum](https://leetcode.com/problems/minimum-falling-path-sum/): mỗi ô nhận từ ba ô phía trên.
 - [174. Dungeon Game](https://leetcode.com/problems/dungeon-game/): phải DP ngược từ đích vì ràng buộc nằm ở mọi tiền tố đường đi.
 - [741. Cherry Pickup](https://leetcode.com/problems/cherry-pickup/): hai đường đi cùng lúc, trạng thái thành ba chiều.
@@ -674,10 +683,10 @@ Quy ước `ways(0) = 1` (chuỗi rỗng là một cách "đứng yên ở chân
 
 - [62. Unique Paths](#p0062) (Dynamic Programming, Math)
 - [96. Unique Binary Search Trees](#p0096) (Dynamic Programming, Math)
+- [139. Word Break](#p0139) (Dynamic Programming, Memoization)
+- [140. Word Break II](#p0140) (Dynamic Programming, Memoization)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming)
-- [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
-- [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
 
 ---
 
@@ -771,7 +780,7 @@ flowchart TD
 - [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): cùng khung bảng, chỉ đổi công thức (giống nhau thì +1 theo đường chéo).
 - [583. Delete Operation for Two Strings](https://leetcode.com/problems/delete-operation-for-two-strings/): chỉ được xóa; liên hệ trực tiếp với dãy con chung dài nhất.
 - [712. Minimum ASCII Delete Sum for Two Strings](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/): như 583 nhưng mỗi lần xóa có trọng số.
-- [115. Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/): đếm số cách thay vì tối ưu, cũng DP trên hai tiền tố.
+- [115. Distinct Subsequences](#p0115): đếm số cách thay vì tối ưu, cũng DP trên hai tiền tố.
 
 ### Bài liên quan (cùng tag)
 
@@ -940,7 +949,7 @@ Ví dụ có số 0: `"100"`. Sau `"10"` có 1 cách; chữ số `0` cuối khô
 ### Bài nâng cao gợi ý
 
 - [639. Decode Ways II](https://leetcode.com/problems/decode-ways-ii/): thêm ký tự `*` đại diện cho 1..9, số trường hợp ở mỗi cổng nhiều hơn và cần lấy modulo.
-- [139. Word Break](https://leetcode.com/problems/word-break/): tổng quát hóa "mảnh cuối có độ dài 1 hoặc 2" thành "mảnh cuối là một từ trong từ điển".
+- [139. Word Break](#p0139): tổng quát hóa "mảnh cuối có độ dài 1 hoặc 2" thành "mảnh cuối là một từ trong từ điển".
 - [1416. Restore The Array](https://leetcode.com/problems/restore-the-array/): mảnh cuối có thể dài nhiều chữ số, giới hạn bởi `k`.
 
 ### Bài liên quan (cùng tag)
@@ -1030,9 +1039,9 @@ flowchart LR
 - [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Dynamic Programming, Tree)
 - [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Search Tree, Binary Tree, Tree)
 - [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Binary Search Tree, Binary Tree, Tree)
-- [62. Unique Paths](#p0062) (Dynamic Programming, Math)
-- [70. Climbing Stairs](#p0070) (Dynamic Programming, Math)
-- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Tree)
+- [108. Convert Sorted Array to Binary Search Tree](13-cay-nhi-phan.md#p0108) (Binary Search Tree, Binary Tree, Tree)
+- [109. Convert Sorted List to Binary Search Tree](13-cay-nhi-phan.md#p0109) (Binary Search Tree, Binary Tree, Tree)
+- [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124) (Binary Tree, Dynamic Programming, Tree)
 
 ---
 
@@ -1103,7 +1112,7 @@ Khi cuộn còn một mảng `ok` dài `n + 1`: trước khi ghi `ok[j]`, nó v�
 ### Bài nâng cao gợi ý
 
 - [72. Edit Distance](#p0072): cùng khung hai tiền tố, chuyển từ khả thi sang tối ưu.
-- [115. Distinct Subsequences](https://leetcode.com/problems/distinct-subsequences/): đếm số cách một chuỗi xuất hiện như dãy con của chuỗi kia.
+- [115. Distinct Subsequences](#p0115): đếm số cách một chuỗi xuất hiện như dãy con của chuỗi kia.
 - [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): bài nền tảng của DP trên hai chuỗi.
 
 ### Bài liên quan (cùng tag)
@@ -1114,3 +1123,759 @@ Khi cuộn còn một mảng `ok` dài `n + 1`: trước khi ghi `ok[j]`, nó v�
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 - [44. Wildcard Matching](#p0044) (Dynamic Programming, String)
 - [72. Edit Distance](#p0072) (Dynamic Programming, String)
+
+---
+
+## <a id="p0115"></a>115. Distinct Subsequences
+
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/0115-distinct-subsequences/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi `s` và `t`. Đếm xem có bao nhiêu cách chọn ra một tập vị trí trong `s` (giữ nguyên thứ tự) sao cho các ký tự tại đó ghép lại đúng bằng `t`. Hai cách khác nhau nếu khác nhau ít nhất một vị trí được chọn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con vị trí của `s`, có 2^m tập. Hoặc đệ quy "dùng hay không dùng ký tự này", vẫn là cây nhị phân cao m. Không khả thi với `s` dài 1000.
+- **Nhìn vào ký tự cuối của `s`:** gọi `ways(i, j)` là số cách tạo `t[:j]` từ `s[:i]`. Với ký tự `s[i-1]` chỉ có hai khả năng:
+  - **Không dùng nó:** mọi cách tạo `t[:j]` từ `s[:i-1]` vẫn còn nguyên → `ways(i-1, j)`.
+  - **Dùng nó để khớp `t[j-1]`:** chỉ được khi hai ký tự bằng nhau, và khi đó phần trước phải tạo `t[:j-1]` từ `s[:i-1]` → `ways(i-1, j-1)`.
+- Hai nhóm này rời nhau và phủ hết mọi cách, nên cộng lại. Đây là đúng mẫu "nhìn bước cuối" của [70. Climbing Stairs](#p0070), chỉ là trên **hai chuỗi** nên trạng thái có hai chiều, giống [72. Edit Distance](#p0072) hay [97. Interleaving String](#p0097).
+- **Biên:** `ways(i, 0) = 1` (chuỗi rỗng tạo được đúng một cách: không chọn gì), `ways(0, j) = 0` với `j > 0`.
+- **Nén bộ nhớ:** hàng `i` chỉ cần hàng `i-1`. Giữ một mảng `dp[j]`, và cập nhật **từ phải sang trái** để `dp[j-1]` vẫn còn là giá trị của hàng cũ.
+- **Tràn số:** đáp án vừa 32 bit nhưng các ô trung gian có thể khổng lồ (ví dụ `s = "aaa...a"`, `t` kết thúc bằng chữ không có trong `s`). Vì chỉ có phép cộng số không âm, ô nào thực sự đóng góp vào đáp án thì không vượt quá đáp án; các ô khổng lồ không bao giờ chảy tới kết quả, nên tràn ở đó vô hại.
+
+### Kiến thức cần có trước
+
+- Khái niệm dãy con (subsequence): giữ thứ tự, không cần liên tiếp.
+- DP hai chuỗi với bảng `(i, j)`: [72. Edit Distance](#p0072), [97. Interleaving String](#p0097).
+- Kỹ thuật nén bảng 2D thành 1 hàng và chiều duyệt ngược (xem thêm [119. Pascal's Triangle II](#p0119)).
+
+### Ý tưởng và sơ đồ
+
+Mỗi ô của bảng phụ thuộc vào ô ngay trên, và (nếu ký tự khớp) ô chéo trên-trái:
+
+```mermaid
+flowchart TD
+    U["ways(i-1, j)<br/>bỏ qua s[i-1]"] -- "luôn cộng" --> C["ways(i, j)"]
+    D["ways(i-1, j-1)<br/>dùng s[i-1] khớp t[j-1]"] -- "chỉ khi s[i-1] == t[j-1]" --> C
+```
+
+Theo dõi mảng `dp` với `s = "babgbag"`, `t = "bag"` (dp = [rỗng, b, ba, bag]):
+
+```mermaid
+flowchart LR
+    S["khởi đầu<br/>[1, 0, 0, 0]"] --> A["'b'<br/>[1, 1, 0, 0]"]
+    A --> B["'a'<br/>[1, 1, 1, 0]"]
+    B --> C["'b'<br/>[1, 2, 1, 0]"]
+    C --> D["'g'<br/>[1, 2, 1, 1]"]
+    D --> E["'b'<br/>[1, 3, 1, 1]"]
+    E --> F["'a'<br/>[1, 3, 4, 1]"]
+    F --> G(["'g'<br/>[1, 3, 4, 5] → 5"])
+```
+
+Ở bước `'a'` thứ hai, `dp[2]` ("ba") tăng từ 1 lên 1 + 3 = 4: mỗi trong 3 cách tạo "b" trước đó đều nối được với chữ `a` mới này. Nếu duyệt từ trái sang phải, một ký tự `b` có thể vừa tăng `dp[1]` rồi lại được dùng ngay để tăng `dp[2]` trong cùng bước, tức dùng một vị trí hai lần.
+
+### Các bước giải
+
+1. Tạo `dp` dài `len(t) + 1`, toàn 0, đặt `dp[0] = 1`.
+2. Với mỗi ký tự `c` của `s`, cho `j` chạy từ `len(t)` về 1: nếu `t[j-1] == c` thì `dp[j] += dp[j-1]`.
+3. Trả về `dp[len(t)]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), với m = độ dài `s`, n = độ dài `t`.
+- **Bộ nhớ:** O(n) cho một hàng DP.
+
+### Sau bài này bạn nên biết
+
+- **DP hai chuỗi:** trạng thái `(i, j)` trên hai tiền tố, chuyển trạng thái bằng cách hỏi "ký tự cuối được dùng thế nào".
+- **Đếm thì cộng, tối ưu thì lấy min/max:** cùng một khung, chỉ khác phép gộp.
+- **Duyệt ngược khi nén mảng** mỗi khi ô mới cần giá trị cũ ở bên trái (giống balo 0/1).
+- **Tràn số trung gian:** hiểu ô nào ảnh hưởng tới đáp án giúp quyết định có cần số lớn hay không; trong C# dùng `long` với `unchecked`, trong JS mất chính xác ở ô không dùng tới là vô hại.
+
+### Bài nâng cao gợi ý
+
+- [392. Is Subsequence](https://leetcode.com/problems/is-subsequence/): chỉ hỏi có hay không, giải bằng hai con trỏ; nên làm trước để nắm khái niệm dãy con.
+- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): cùng bảng `(i, j)` trên hai chuỗi, nhưng tối ưu độ dài thay vì đếm.
+- [72. Edit Distance](#p0072): DP hai chuỗi với ba phép biến đổi, mở rộng tự nhiên của cách nghĩ ở bài này.
+- [940. Distinct Subsequences II](https://leetcode.com/problems/distinct-subsequences-ii/): đếm số dãy con **khác nhau** của một chuỗi, phải khéo loại trùng lặp.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+- [44. Wildcard Matching](#p0044) (Dynamic Programming, String)
+- [72. Edit Distance](#p0072) (Dynamic Programming, String)
+
+---
+
+## <a id="p0118"></a>118. Pascal's Triangle
+
+**Độ khó:** Dễ · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/pascals-triangle/) · [Lời giải 4 ngôn ngữ](../../easy/0118-pascals-triangle/)
+
+### Bài toán hỏi gì
+
+Sinh ra `numRows` hàng đầu tiên của tam giác Pascal, mỗi hàng là một danh sách số nguyên.
+
+### Cách nghĩ
+
+- Có thể tính từng phần tử bằng công thức tổ hợp C(i, j) = i! / (j! (i-j)!), nhưng giai thừa tăng rất nhanh (dễ tràn số) và mỗi phần tử tốn nhiều phép nhân.
+- **Quan sát:** tam giác Pascal được *định nghĩa* bằng quan hệ giữa hai hàng liền nhau: hai đầu luôn là 1, mỗi số bên trong bằng tổng hai số ngay phía trên nó. Đề bài đã cho sẵn công thức truy hồi, việc của ta chỉ là tính theo đúng thứ tự.
+- Hàng `i` chỉ phụ thuộc hàng `i - 1`, vậy dựng lần lượt từ trên xuống. Đây là dạng **DP từ dưới lên** đơn giản nhất: kết quả của bài toán con (hàng trước) được dùng lại ngay, không tính lại.
+- Vì đề yêu cầu trả về *mọi* hàng, ta giữ lại toàn bộ; bài [119. Pascal's Triangle II](#p0119) chỉ cần một hàng sẽ cho phép tiết kiệm bộ nhớ hơn.
+
+### Kiến thức cần có trước
+
+- Mảng hai chiều (danh sách các danh sách) với các hàng có độ dài khác nhau.
+- Khái niệm tổ hợp C(n, k) giúp hiểu ý nghĩa các con số, nhưng không bắt buộc.
+
+### Ý tưởng và sơ đồ
+
+Mỗi số bên trong nhận giá trị từ hai số phía trên:
+
+```mermaid
+flowchart TD
+    A["hàng 3: 1, 3, 3, 1"] --> B["1 + 3 = 4"]
+    A --> C["3 + 3 = 6"]
+    A --> D["3 + 1 = 4"]
+    B --> R["hàng 4: 1, 4, 6, 4, 1"]
+    C --> R
+    D --> R
+    E["hai đầu luôn là 1"] --> R
+```
+
+Quá trình dựng 5 hàng:
+
+```mermaid
+flowchart LR
+    R0["[1]"] --> R1["[1, 1]"] --> R2["[1, 2, 1]"] --> R3["[1, 3, 3, 1]"] --> R4(["[1, 4, 6, 4, 1]"])
+```
+
+Mẹo cài đặt: tạo hàng mới toàn số 1 với độ dài `len(prev) + 1`, rồi chỉ ghi đè các vị trí bên trong. Như vậy không phải xử lý riêng hai đầu, và hàng thứ hai `[1, 1]` tự đúng vì không có vị trí bên trong nào.
+
+### Các bước giải
+
+1. Bắt đầu với danh sách kết quả chứa hàng `[1]`.
+2. Với mỗi hàng tiếp theo, tạo mảng toàn 1 dài hơn hàng trước một phần tử.
+3. Với mỗi vị trí bên trong `j`, gán `prev[j-1] + prev[j]`.
+4. Thêm hàng vào kết quả, lặp tới khi đủ `numRows` hàng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(numRows²), mỗi phần tử một phép cộng.
+- **Bộ nhớ:** O(numRows²) cho chính kết quả; không cần thêm gì khác.
+
+### Sau bài này bạn nên biết
+
+- Khi đề cho sẵn quan hệ "giá trị này bằng tổ hợp của các giá trị trước", hãy tính theo thứ tự phụ thuộc: đó là DP.
+- Khởi tạo mảng bằng giá trị biên (ở đây là 1) giúp bỏ được các nhánh `if` cho trường hợp đặc biệt.
+- Số ở hàng `i`, vị trí `j` là C(i, j): tam giác Pascal xuất hiện ở nhiều bài đếm đường đi trên lưới.
+- Với 30 hàng, số lớn nhất là C(29, 14) = 77.558.760, vẫn vừa số nguyên 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [119. Pascal's Triangle II](#p0119): chỉ trả về một hàng, học cách cập nhật tại chỗ với O(k) bộ nhớ.
+- [120. Triangle](#p0120): cũng là tam giác số, nhưng tìm đường đi có tổng nhỏ nhất thay vì cộng.
+- [62. Unique Paths](#p0062): số đường đi trên lưới chính là một số trong tam giác Pascal; cùng kiểu truy hồi "cộng hai ô trước".
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0119"></a>119. Pascal's Triangle II
+
+**Độ khó:** Dễ · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/pascals-triangle-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0119-pascals-triangle-ii/)
+
+### Bài toán hỏi gì
+
+Chỉ trả về **một hàng** của tam giác Pascal theo chỉ số (đếm từ 0), và cố gắng chỉ dùng bộ nhớ cỡ độ dài hàng đó.
+
+### Cách nghĩ
+
+- **Cách thẳng:** dựng toàn bộ tam giác như [118. Pascal's Triangle](#p0118) rồi lấy hàng cuối. Đúng nhưng tốn O(k²) bộ nhớ cho những hàng sẽ vứt đi.
+- **Bước một:** mỗi hàng chỉ cần hàng ngay trước, nên giữ hai mảng `prev` và `cur` là đủ, O(k) bộ nhớ.
+- **Bước hai, câu hỏi then chốt:** có thể dùng **một mảng duy nhất**, biến hàng cũ thành hàng mới ngay tại chỗ không? Giá trị mới ở vị trí `j` cần `cũ[j-1]` và `cũ[j]`.
+  - Nếu cập nhật **từ trái sang phải**, khi tới `j` thì `row[j-1]` đã bị ghi đè bằng giá trị mới: sai.
+  - Nếu cập nhật **từ phải sang trái**, `row[j-1]` chưa bị đụng tới, vẫn là giá trị cũ: `row[j] += row[j-1]` là đúng.
+- Đây là kỹ thuật "chọn chiều duyệt để không đọc phải giá trị vừa ghi", sẽ gặp lại ở bài balo 0/1 và ở [115. Distinct Subsequences](#p0115).
+
+### Kiến thức cần có trước
+
+- Bài [118. Pascal's Triangle](#p0118): quan hệ giữa hai hàng liền nhau của tam giác Pascal.
+- Hiểu thứ tự đọc/ghi khi cập nhật mảng tại chỗ.
+
+### Ý tưởng và sơ đồ
+
+So sánh hai chiều cập nhật khi biến hàng `[1, 2, 1, 1]` (hàng 2 kèm một ô 1 dự phòng ở cuối) thành hàng 3:
+
+```mermaid
+flowchart TD
+    S["mảng: [1, 2, 1, 1]<br/>đúng phải ra [1, 3, 3, 1]"] --> L["Trái sang phải"]
+    S --> R["Phải sang trái"]
+    L --> L1["j=1: 2+1 = 3 → [1, 3, 1, 1]"] --> L2["j=2: 1+3 = 4 ✗<br/>đọc phải số 3 vừa ghi"]
+    R --> R1["j=2: 1+2 = 3 → [1, 2, 3, 1]"] --> R2(["j=1: 2+1 = 3 → [1, 3, 3, 1] ✓"])
+```
+
+Toàn bộ quá trình với `rowIndex = 4`, mảng khởi tạo toàn số 1:
+
+```mermaid
+flowchart LR
+    A["[1, 1, 1, 1, 1]"] -- "i=2" --> B["[1, 2, 1, 1, 1]"]
+    B -- "i=3" --> C["[1, 3, 3, 1, 1]"]
+    C -- "i=4" --> D(["[1, 4, 6, 4, 1]"])
+```
+
+Khởi tạo toàn số 1 có hai lợi ích: hai đầu của mọi hàng đã đúng sẵn, và phần đuôi chưa dùng tới cũng là 1, đúng bằng phần tử cuối của hàng tiếp theo.
+
+### Các bước giải
+
+1. Tạo mảng `row` gồm `rowIndex + 1` số 1.
+2. Với `i` từ 2 tới `rowIndex`: cho `j` chạy từ `i - 1` về 1, làm `row[j] += row[j-1]`.
+3. Trả về `row`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k²), với k = `rowIndex`.
+- **Bộ nhớ:** O(k), chỉ chính mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Nén DP xuống một mảng:** khi hàng mới chỉ phụ thuộc hàng cũ, có thể ghi đè tại chỗ, miễn là chọn đúng chiều duyệt.
+- Quy tắc nhớ: ô mới cần giá trị cũ **bên trái** → duyệt **từ phải sang**; cần giá trị cũ bên phải → duyệt từ trái sang (như [120. Triangle](#p0120)).
+- Có công thức trực tiếp C(k, j) = C(k, j-1) · (k - j + 1) / j cho O(k) thời gian, nhưng phép nhân trung gian cần số 64 bit.
+- Giá trị lớn nhất khi `rowIndex = 33` là 1.166.803.110, vừa khít số nguyên 32 bit có dấu.
+
+### Bài nâng cao gợi ý
+
+- [120. Triangle](#p0120): DP trên tam giác với một mảng, nhưng chiều duyệt ngược lại vì phụ thuộc khác.
+- [115. Distinct Subsequences](#p0115): DP hai chuỗi nén xuống một hàng, cũng phải duyệt từ phải sang trái.
+- [416. Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/): balo 0/1 nén một chiều, ví dụ kinh điển của "duyệt ngược để không dùng một phần tử hai lần".
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0120"></a>120. Triangle
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/triangle/) · [Lời giải 4 ngôn ngữ](../../medium/0120-triangle/)
+
+### Bài toán hỏi gì
+
+Cho một tam giác số (hàng đầu có 1 số, hàng sau nhiều hơn hàng trước một số). Đi từ đỉnh xuống đáy, mỗi bước xuống hàng dưới tới ô cùng chỉ số hoặc chỉ số + 1. Tìm tổng nhỏ nhất có thể của các ô đi qua.
+
+### Cách nghĩ
+
+- **Tham lam thử xem:** mỗi bước chọn ô con nhỏ hơn. Sai: một số nhỏ bây giờ có thể dẫn vào vùng toàn số lớn. Ví dụ `[[1], [2, 3], [9, 9, 1]]`: tham lam đi 1 → 2 → 9 = 12, nhưng 1 → 3 → 1 = 5.
+- **Vét cạn:** có 2^(n-1) đường đi, quá nhiều khi n = 200.
+- **Quan sát then chốt:** cách tốt nhất để đi từ ô `(i, j)` xuống đáy **không phụ thuộc** vào việc ta đến ô đó bằng đường nào. Rất nhiều đường đi qua cùng một ô, nên tính một lần và dùng lại: đó là DP.
+- Gọi `best(i, j)` là tổng nhỏ nhất từ `(i, j)` xuống đáy: `best(i, j) = tam_giac[i][j] + min(best(i+1, j), best(i+1, j+1))`. Ở hàng đáy, `best` chính là giá trị ô.
+- **Vì sao đi từ dưới lên?** Đi từ trên xuống cũng được, nhưng phải xử lý hai mép (ô ở mép chỉ có một cha) và cuối cùng phải tìm min trên cả hàng đáy. Đi từ dưới lên, mọi ô đều có đủ hai con, và đáp án gom về đúng một ô: đỉnh.
+- **Một mảng là đủ:** khi tính hàng `i` từ trái sang phải, `best[j]` chỉ bị ghi đè sau khi đã đọc xong `best[j]` và `best[j+1]` của hàng dưới; `best[j+1]` lúc đó vẫn là giá trị cũ.
+
+### Kiến thức cần có trước
+
+- DP trên lưới: [64. Minimum Path Sum](#p0064) (tổng nhỏ nhất trên lưới), [62. Unique Paths](#p0062).
+- Tam giác Pascal [118. Pascal's Triangle](#p0118) để quen cấu trúc "mỗi ô nối với hai ô ở hàng kề".
+- Nén DP xuống một mảng và chọn chiều duyệt (xem [119. Pascal's Triangle II](#p0119)).
+
+### Ý tưởng và sơ đồ
+
+Mỗi ô lấy giá trị của mình cộng với min của hai ô con đã tính:
+
+```mermaid
+flowchart TD
+    C["best(i, j) = ô (i, j) + min(...)"]
+    L["best(i+1, j)<br/>xuống thẳng"] --> C
+    R["best(i+1, j+1)<br/>xuống chéo phải"] --> C
+```
+
+Chạy trên ví dụ `[[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]]`, mảng `best` sau mỗi hàng:
+
+```mermaid
+flowchart TD
+    H3["đáy: best = [4, 1, 8, 3]"] --> H2["hàng 2: 6+min(4,1)=7, 5+min(1,8)=6, 7+min(8,3)=10<br/>best = [7, 6, 10, 3]"]
+    H2 --> H1["hàng 1: 3+min(7,6)=9, 4+min(6,10)=10<br/>best = [9, 10, ...]"]
+    H1 --> H0(["đỉnh: 2+min(9,10) = 11"])
+```
+
+Đường tối ưu là 2 → 3 → 5 → 1. Các ô đuôi của `best` (như số 3 còn sót) không bao giờ được đọc lại, nên không cần xóa.
+
+### Các bước giải
+
+1. Sao chép hàng cuối vào mảng `best`.
+2. Với mỗi hàng `i` từ áp chót lên đỉnh, với mỗi `j` trong hàng: `best[j] = tam_giac[i][j] + min(best[j], best[j+1])`.
+3. Trả về `best[0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), mỗi ô tính một lần, n là số hàng.
+- **Bộ nhớ:** O(n) cho `best`; dữ liệu vào không bị sửa.
+
+### Sau bài này bạn nên biết
+
+- **Tham lam cục bộ không đủ** khi lựa chọn bây giờ ảnh hưởng tới lựa chọn sau; dấu hiệu của DP là các bài toán con chồng lấn ("nhiều đường đi qua cùng một ô").
+- **Chọn chiều tính để công thức gọn:** đi ngược từ đích về nguồn thường xóa bỏ các trường hợp biên và gom đáp án về một ô.
+- Nén DP: ô mới cần giá trị cũ ở **bên phải** → duyệt từ trái sang; ngược với [119. Pascal's Triangle II](#p0119).
+- Nếu được phép sửa dữ liệu vào, có thể ghi `best` ngay vào tam giác để bộ nhớ thêm là O(1), nhưng thường không nên làm hỏng dữ liệu của người gọi.
+
+### Bài nâng cao gợi ý
+
+- [64. Minimum Path Sum](#p0064): tổng nhỏ nhất trên lưới chữ nhật, cùng mẫu "ô hiện tại + min hai hướng".
+- [931. Minimum Falling Path Sum](https://leetcode.com/problems/minimum-falling-path-sum/): đi từ trên xuống trên ma trận vuông với ba hướng, mở rộng trực tiếp của bài này.
+- [174. Dungeon Game](https://leetcode.com/problems/dungeon-game/): DP trên lưới bắt buộc phải tính từ đích ngược về, minh họa rõ vì sao chiều tính quan trọng.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0121"></a>121. Best Time to Buy and Sell Stock
+
+**Độ khó:** Dễ · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) · [Lời giải 4 ngôn ngữ](../../easy/0121-best-time-to-buy-and-sell-stock/)
+
+### Bài toán hỏi gì
+
+Cho giá cổ phiếu theo từng ngày. Chọn một ngày mua và một ngày bán **sau đó** để lãi nhiều nhất, chỉ được giao dịch một lần. Nếu không có cách nào có lãi thì trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp (ngày mua, ngày bán) với ngày mua đứng trước, O(n²). Với 10^5 ngày là khoảng 5 tỉ cặp, quá chậm.
+- **Cố định một đầu:** thay vì chọn cùng lúc hai ngày, hãy giả sử **hôm nay là ngày bán**. Khi đó câu hỏi chỉ còn: *nên mua vào ngày nào trước hôm nay?* Hiển nhiên là ngày có giá **thấp nhất** tính tới hôm nay.
+- Vậy chỉ cần đi một lượt, nhớ giá thấp nhất đã gặp (`lowest`), và mỗi ngày tính lãi nếu bán hôm nay: `giá - lowest`. Lấy max của các con số đó.
+- Đây cũng là một DP rất nhỏ: "đáp án cho i+1 ngày đầu = max(đáp án cho i ngày đầu, bán vào ngày i)". Trạng thái cần nhớ chỉ là hai số.
+- Một góc nhìn khác: lãi khi mua ngày a bán ngày b là tổng các chênh lệch giá từng ngày giữa a và b. Bài toán trở thành tìm **đoạn con có tổng lớn nhất** trên mảng chênh lệch, đúng là [53. Maximum Subarray](#p0053) (thuật toán Kadane).
+
+### Kiến thức cần có trước
+
+- Duyệt mảng một lượt với biến tích lũy (min/max chạy).
+- Bài [53. Maximum Subarray](#p0053) giúp thấy mối liên hệ với đoạn con tổng lớn nhất.
+
+### Ý tưởng và sơ đồ
+
+Với giá `[7, 1, 5, 3, 6, 4]`:
+
+```mermaid
+flowchart LR
+    D0["giá 7<br/>lowest 7<br/>lãi 0"] --> D1["giá 1<br/>lowest 1<br/>lãi 0"]
+    D1 --> D2["giá 5<br/>lowest 1<br/>lãi 4"]
+    D2 --> D3["giá 3<br/>lowest 1<br/>lãi 2"]
+    D3 --> D4["giá 6<br/>lowest 1<br/>lãi 5 ★"]
+    D4 --> D5["giá 4<br/>lowest 1<br/>lãi 3"]
+    D5 --> R(["best = 5"])
+```
+
+Việc xử lý mỗi ngày:
+
+```mermaid
+flowchart TD
+    P["Ngày mới với giá p"] --> M["lowest = min(lowest, p)"]
+    M --> G["best = max(best, p - lowest)"]
+    G --> N{"Còn ngày?"}
+    N -- "Có" --> P
+    N -- "Không" --> R(["Trả về best"])
+```
+
+Cập nhật `lowest` trước rồi mới tính lãi cũng không sao: nếu hôm nay là giá thấp nhất thì lãi tính ra bằng 0 (mua bán cùng ngày), không bao giờ vượt `best` ban đầu là 0.
+
+### Các bước giải
+
+1. Đặt `lowest = prices[0]`, `best = 0`.
+2. Với mỗi giá `p`: `lowest = min(lowest, p)`, rồi `best = max(best, p - lowest)`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), hai biến.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cố định một đầu, nhớ cái tốt nhất của phía còn lại"**: biến bài chọn cặp O(n²) thành một lượt duyệt với biến min/max chạy. Cùng họ với [1. Two Sum](01-mang-va-bang-bam.md#p0001) (nhớ giá trị đã gặp) và [11. Container With Most Water](02-hai-con-tro.md#p0011).
+- Bài toán mua bán có thể đổi thành bài đoạn con tổng lớn nhất trên mảng chênh lệch.
+- Đáp án tối thiểu là 0 (không giao dịch), nên khởi tạo `best = 0` chứ không phải số âm.
+- Ràng buộc thứ tự (mua trước, bán sau) được đảm bảo tự nhiên vì `lowest` chỉ gồm những ngày đã qua.
+
+### Bài nâng cao gợi ý
+
+- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122): được giao dịch bao nhiêu lần cũng được, chuyển sang tư duy tham lam.
+- [123. Best Time to Buy and Sell Stock III](#p0123): tối đa hai giao dịch, cần DP với nhiều trạng thái.
+- [309. Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/): thêm ngày nghỉ sau khi bán, luyện DP theo máy trạng thái.
+- [53. Maximum Subarray](#p0053): đoạn con tổng lớn nhất, bài toán gốc ẩn sau góc nhìn "mảng chênh lệch".
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0123"></a>123. Best Time to Buy and Sell Stock III
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0123-best-time-to-buy-and-sell-stock-iii/)
+
+### Bài toán hỏi gì
+
+Cho giá cổ phiếu theo từng ngày, tìm lợi nhuận lớn nhất nếu được thực hiện **tối đa hai** giao dịch mua-rồi-bán, và không bao giờ giữ quá một cổ phiếu cùng lúc (phải bán xong mới được mua lại).
+
+### Cách nghĩ
+
+- **Ngây thơ:** chọn một điểm chia `k`, lấy lợi nhuận tốt nhất của một giao dịch trong `[0, k)` cộng với lợi nhuận tốt nhất trong `[k, n)`. Thử mọi `k` và tính lại từ đầu mỗi lần là O(n²). Có thể cải tiến bằng hai mảng tiền tố/hậu tố để đạt O(n), nhưng tốn O(n) bộ nhớ.
+- **Câu hỏi then chốt:** tại mỗi ngày, ta đang ở **trạng thái** nào của kế hoạch? Chỉ có bốn mốc: đã mua lần 1, đã bán lần 1, đã mua lần 2, đã bán lần 2. Mỗi mốc chỉ phụ thuộc vào mốc ngay trước nó.
+- Với mỗi mốc, ta giữ **số dư tiền mặt tốt nhất** có thể đạt được khi đang ở mốc đó. Mỗi ngày, một mốc hoặc giữ nguyên (hôm nay không làm gì), hoặc được cải thiện bằng cách thực hiện hành động của mốc đó với giá hôm nay.
+- Đây là mẫu **DP máy trạng thái**: thay vì bảng `dp[ngày][số giao dịch][đang giữ?]`, ta nhận ra chỉ cần giá trị của ngày hôm trước, nên rút gọn còn bốn biến.
+- **Vì sao cập nhật cùng ngày theo thứ tự vẫn đúng?** Nếu `sell1` vừa dùng `buy1` của chính hôm nay, nghĩa là mua và bán cùng ngày, lợi nhuận 0. Giao dịch "rỗng" đó không bao giờ làm kết quả tốt hơn thực tế, nên không gây sai.
+- "Tối đa hai" được xử lý tự nhiên: giao dịch thứ hai có thể là giao dịch rỗng, nên `sell2 ≥ sell1`.
+
+### Kiến thức cần có trước
+
+- Bài một giao dịch: giữ giá thấp nhất đã gặp ([121. Best Time to Buy and Sell Stock](#p0121)).
+- Bài không giới hạn giao dịch ([122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122)).
+- Ý tưởng quy hoạch động: trạng thái, chuyển trạng thái, rút gọn bộ nhớ.
+
+### Ý tưởng và sơ đồ
+
+Bốn trạng thái nối tiếp nhau; mỗi mũi tên là một hành động với giá `p` của ngày đang xét:
+
+```mermaid
+flowchart LR
+    S0(["Bắt đầu"]) -- "mua, trả p" --> B1["buy1"]
+    B1 -- "bán, nhận p" --> S1["sell1"]
+    S1 -- "mua lại, trả p" --> B2["buy2"]
+    B2 -- "bán, nhận p" --> S2["sell2"]
+    B1 -- "không làm gì" --> B1
+    S1 -- "không làm gì" --> S1
+    B2 -- "không làm gì" --> B2
+    S2 -- "không làm gì" --> S2
+```
+
+Lần theo với `prices = [3, 3, 5, 0, 0, 3, 1, 4]` (chỉ ghi các ngày có thay đổi đáng kể):
+
+```mermaid
+flowchart LR
+    D0["Ngày 0, p=3<br/>buy1=-3 sell1=0<br/>buy2=-3 sell2=0"] --> D2["Ngày 2, p=5<br/>sell1=2, sell2=2"]
+    D2 --> D3["Ngày 3, p=0<br/>buy1=0, buy2=2"]
+    D3 --> D5["Ngày 5, p=3<br/>sell1=3, sell2=5"]
+    D5 --> D7["Ngày 7, p=4<br/>sell1=4, sell2=6"]
+    D7 --> R(["Kết quả: 6"])
+```
+
+Ở ngày 3, `buy2 = sell1 - 0 = 2`: ta "tái đầu tư" khoản lãi 2 của giao dịch đầu (mua 3 bán 5) để mua ở giá 0. Đến ngày 7, bán ở giá 4 cho tổng 6.
+
+### Các bước giải
+
+1. Khởi tạo `buy1 = buy2 = -prices[0]`, `sell1 = sell2 = 0`.
+2. Với mỗi giá `p` từ ngày thứ hai:
+   - `buy1 = max(buy1, -p)`
+   - `sell1 = max(sell1, buy1 + p)`
+   - `buy2 = max(buy2, sell1 - p)`
+   - `sell2 = max(sell2, buy2 + p)`
+3. Trả về `sell2`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt qua mảng giá.
+- **Bộ nhớ:** O(1), chỉ bốn biến.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **máy trạng thái** cho các bài mua bán cổ phiếu: liệt kê các trạng thái (đang giữ / không giữ, đã dùng bao nhiêu giao dịch), viết công thức chuyển, rồi rút gọn bộ nhớ.
+- Tổng quát hóa lên `k` giao dịch: dùng hai mảng `buy[1..k]`, `sell[1..k]`, mỗi `buy[j]` dựa trên `sell[j-1]`.
+- Khởi tạo bằng `-prices[0]` thay vì "âm vô cực" để tránh tràn số khi cộng (đặc biệt trong C#).
+- Thứ tự cập nhật trong cùng một ngày không làm sai kết quả vì giao dịch mua-bán cùng ngày có lãi bằng 0.
+
+### Bài nâng cao gợi ý
+
+- [188. Best Time to Buy and Sell Stock IV](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/): tối đa `k` giao dịch, tổng quát hóa trực tiếp bốn biến thành hai mảng.
+- [309. Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/): thêm trạng thái "nghỉ" sau khi bán.
+- [714. Best Time to Buy and Sell Stock with Transaction Fee](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/): mỗi lần bán bị trừ phí, vẫn là máy hai trạng thái.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0132"></a>132. Palindrome Partitioning II
+
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-partitioning-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0132-palindrome-partitioning-ii/)
+
+### Bài toán hỏi gì
+
+Cắt một chuỗi thành các đoạn đều là palindrome sao cho **số lần cắt ít nhất**, và trả về số lần cắt đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dùng quay lui như [131. Palindrome Partitioning](09-quay-lui.md#p0131) để sinh mọi cách cắt rồi lấy cách ít đoạn nhất. Số cách cắt là cấp số mũ, không khả thi với n = 2000.
+- **Nhận dạng:** chỉ cần **giá trị tối ưu**, không cần liệt kê → nghĩ tới **quy hoạch động**. Câu hỏi là nên định nghĩa trạng thái thế nào.
+- **Trạng thái theo tiền tố:** `cuts[k]` = số lần cắt ít nhất cho `k` ký tự đầu. Nếu đoạn cuối của tiền tố đó là palindrome `s[l..k-1]`, chi phí là `cuts[l] + 1`. Vậy `cuts[k] = min(cuts[l] + 1)` trên mọi `l` mà `s[l..k-1]` là palindrome.
+- **Mẹo khởi tạo:** đặt `cuts[0] = -1`. Khi cả tiền tố là palindrome, `cuts[0] + 1 = 0`, đúng là không cần cắt. Một con số "giả" giúp bỏ được trường hợp đặc biệt.
+- **Câu hỏi thứ hai:** kiểm tra mọi cặp `(l, k)` cần bảng `pal` O(n²) bộ nhớ như bài 131. Có cách nào không cần lưu bảng? Thay vì **hỏi** "đoạn này có phải palindrome không", hãy **sinh ra** mọi palindrome: từ mỗi tâm, mở rộng sang hai bên khi hai đầu còn bằng nhau (một lần cho độ dài lẻ, một lần cho độ dài chẵn). Mỗi palindrome `s[l..r]` tìm được thì cập nhật `cuts[r+1]` từ `cuts[l]`.
+- **Vì sao thứ tự đúng?** Duyệt tâm từ trái sang phải. Mọi palindrome kết thúc trước vị trí `l` có tâm nằm trước tâm hiện tại, nên `cuts[l]` đã là giá trị cuối cùng khi được dùng.
+- Kết quả: O(n²) thời gian nhưng chỉ O(n) bộ nhớ.
+
+### Kiến thức cần có trước
+
+- Mở rộng từ tâm để tìm palindrome ([5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005)).
+- Quy hoạch động trên tiền tố, kiểu "đoạn cuối là gì?" ([139. Word Break](#p0139)).
+- Bài liệt kê mọi cách cắt ([131. Palindrome Partitioning](09-quay-lui.md#p0131)).
+
+### Ý tưởng và sơ đồ
+
+Quan hệ phụ thuộc: một palindrome `s[l..r]` nối `cuts[l]` sang `cuts[r+1]`:
+
+```mermaid
+flowchart LR
+    CL["cuts[l]<br/>tiền tố trước đoạn"] -- "+ 1 lần cắt" --> CR["cuts[r+1]"]
+    P["s[l..r] là palindrome<br/>(tìm bằng mở rộng từ tâm)"] --> CR
+```
+
+Lần theo với `s = "aab"`, ban đầu `cuts = [-1, 0, 1, 2]`:
+
+```mermaid
+flowchart TD
+    C0["tâm 0: 'a' (0..0)<br/>cuts[1] = min(0, -1 + 1) = 0"] --> C01["tâm giữa 0 và 1: 'aa' (0..1)<br/>cuts[2] = min(1, -1 + 1) = 0"]
+    C01 --> C1["tâm 1: 'a' (1..1)<br/>cuts[2] = min(0, 0 + 1) = 0"]
+    C1 --> C2["tâm 2: 'b' (2..2)<br/>cuts[3] = min(2, 0 + 1) = 1"]
+    C2 --> R(["Kết quả cuts[3] = 1: aa | b"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `cuts[k] = k - 1` với `k = 0..n` (cắt giữa mọi ký tự; `-1` cho tiền tố rỗng).
+2. Với mỗi tâm `c`, xét hai cửa sổ ban đầu `(c, c)` và `(c, c + 1)`:
+   - khi `l ≥ 0`, `r < n` và `s[l] == s[r]`: cập nhật `cuts[r + 1] = min(cuts[r + 1], cuts[l] + 1)`, rồi `l--`, `r++`.
+3. Trả về `cuts[n]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), mỗi tâm mở rộng tối đa n bước.
+- **Bộ nhớ:** O(n) cho mảng `cuts`.
+
+### Sau bài này bạn nên biết
+
+- "Liệt kê" → quay lui; "tối ưu" → quy hoạch động. Cùng một bài toán có thể đổi hẳn kỹ thuật chỉ vì câu hỏi khác.
+- DP tiền tố với câu hỏi "**đoạn cuối** là gì?" dùng được cho rất nhiều bài chia chuỗi/mảng.
+- Giá trị khởi tạo `-1` cho tiền tố rỗng giúp tránh trường hợp đặc biệt.
+- **Sinh** các đối tượng hợp lệ (palindrome) thay vì **kiểm tra** mọi ứng viên có thể tiết kiệm cả bộ nhớ lẫn thời gian.
+- Phải xét **cả tâm lẻ lẫn tâm chẵn**, nếu không sẽ bỏ sót palindrome độ dài chẵn như `"aa"`.
+
+### Bài nâng cao gợi ý
+
+- [1278. Palindrome Partitioning III](https://leetcode.com/problems/palindrome-partitioning-iii/): được đổi ký tự và phải chia đúng `k` đoạn; DP hai chiều.
+- [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm palindrome bằng chính kỹ thuật mở rộng từ tâm.
+- [139. Word Break](#p0139): cùng khung DP tiền tố, điều kiện là đoạn cuối nằm trong từ điển.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](#p0010) (Dynamic Programming, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+- [44. Wildcard Matching](#p0044) (Dynamic Programming, String)
+- [72. Edit Distance](#p0072) (Dynamic Programming, String)
+
+---
+
+## <a id="p0139"></a>139. Word Break
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Dynamic Programming, Trie, Memoization, Brute-Force Search · [Đề bài trên LeetCode](https://leetcode.com/problems/word-break/) · [Lời giải 4 ngôn ngữ](../../medium/0139-word-break/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi `s` và một danh sách từ điển. Hỏi có thể cắt `s` thành các mảnh liên tiếp sao cho **mỗi mảnh đều là một từ trong từ điển** hay không. Một từ được dùng nhiều lần tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ (quay lui):** chọn từ đầu tiên khớp với đầu chuỗi, rồi đệ quy trên phần còn lại; nếu thất bại thì thử từ khác. Với chuỗi như `aaaa...ab` và từ điển `a, aa, aaa`, số cách cắt bùng nổ theo cấp số mũ mà cuối cùng đều thất bại vì chữ `b`.
+- **Quan sát:** khi quay lui, ta gặp **cùng một phần còn lại** của chuỗi rất nhiều lần (cắt `a|aa` hay `aa|a` đều để lại cùng một hậu tố). Câu trả lời cho một hậu tố không phụ thuộc vào cách ta đi tới nó. Đó là dấu hiệu của **quy hoạch động**: bài toán con trùng lặp.
+- **Chọn trạng thái:** `ok[i]` = tiền tố độ dài `i` (tức `s[0..i)`) có cắt được hay không. `ok[0] = true` (chuỗi rỗng).
+- **Chuyển trạng thái:** tiền tố độ dài `i` cắt được khi và chỉ khi **mảnh cuối cùng** là một từ `w` khớp với `s[i-|w|..i)` và phần trước nó cắt được: `ok[i] = OR( ok[i - |w|] và s[i-|w|..i) ∈ từ điển )`.
+- **Tối ưu nhỏ:** thay vì thử mọi điểm cắt `j < i` (O(n²) lần tra chuỗi), chỉ thử các **độ dài từ khác nhau** trong từ điển, vì mảnh cuối bắt buộc là một từ. Từ điển thường có ít độ dài khác nhau.
+- Đặt từ điển vào **tập băm** để tra mảnh trong O(độ dài mảnh).
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên tiền tố của chuỗi, giống [91. Decode Ways](#p0091) (mỗi bước nhìn lại một vài vị trí).
+- Tập băm và thao tác cắt chuỗi con.
+- Quay lui có ghi nhớ (memoization): hai cách nhìn cùng một lời giải.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "leetcode"`, từ điển `{leet, code}` (độ dài 4):
+
+```mermaid
+flowchart LR
+    O0["ok[0] = true<br/>chuỗi rỗng"] -- "s[0..4) = 'leet' có trong từ điển" --> O4["ok[4] = true"]
+    O4 -- "s[4..8) = 'code' có trong từ điển" --> O8(["ok[8] = true<br/>Trả về true"])
+```
+
+Các `ok[i]` khác (i = 1, 2, 3, 5, 6, 7) đều sai vì không có từ nào kết thúc đúng ở đó với phần trước cắt được.
+
+Ví dụ thất bại `s = "catsandog"`, từ điển `{cats, dog, sand, and, cat}`: hai cách cắt hợp lệ đi tới vị trí 7 nhưng không cách nào đi tiếp được tới 9.
+
+```mermaid
+flowchart TD
+    Z["ok[0] = true"] -- "'cat'" --> A["ok[3] = true"]
+    Z -- "'cats'" --> B["ok[4] = true"]
+    A -- "'sand'" --> C["ok[7] = true"]
+    B -- "'and'" --> C
+    C -- "'og' không phải từ" --> X(["ok[9] = false"])
+```
+
+Nút `ok[7]` được hai đường cùng đi tới: quay lui thường sẽ xét phần `"og"` hai lần, quy hoạch động chỉ xét một lần.
+
+### Các bước giải
+
+1. Cho các từ vào tập băm `words`; lấy danh sách các độ dài khác nhau, sắp tăng dần.
+2. Tạo mảng `ok` dài `n + 1`, `ok[0] = true`.
+3. Với `i` từ 1 đến `n`, với mỗi độ dài `L <= i`: nếu `ok[i - L]` và `s[i-L..i)` thuộc `words` thì đặt `ok[i] = true` và dừng thử.
+4. Trả về `ok[n]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · k · m), với k là số độ dài khác nhau và m là độ dài từ dài nhất (chi phí cắt và băm chuỗi con).
+- **Bộ nhớ:** O(n) cho bảng `ok`, cộng với tập từ.
+
+### Sau bài này bạn nên biết
+
+- Mẫu "**mảnh cuối cùng**": để biết tiền tố `i` có hợp lệ không, hãy hỏi mảnh cuối có thể là gì. Mẫu này xuất hiện ở rất nhiều bài chia chuỗi, chia mảng.
+- Quay lui + ghi nhớ và quy hoạch động từ dưới lên là **hai mặt của cùng một ý tưởng**; chọn cách nào dễ viết đúng hơn.
+- Duyệt theo độ dài từ (hoặc dùng **Trie** đi từ vị trí `i`) giúp tránh thử những điểm cắt vô ích.
+- Bài chỉ hỏi "có hay không", nên `ok[i]` là boolean. Khi đề hỏi **liệt kê mọi cách cắt** ([140. Word Break II](#p0140)) thì trạng thái phải lưu danh sách, và độ phức tạp phụ thuộc vào kích thước đầu ra.
+
+### Bài nâng cao gợi ý
+
+- [140. Word Break II](#p0140): cùng bài nhưng phải liệt kê mọi câu có thể tạo ra.
+- [472. Concatenated Words](https://leetcode.com/problems/concatenated-words/): kiểm tra từng từ có ghép được từ các từ khác trong danh sách không; chính bài này lặp lại nhiều lần.
+- [322. Coin Change](https://leetcode.com/problems/coin-change/): cùng mẫu "mảnh cuối là đồng xu nào", nhưng tối ưu số lượng thay vì hỏi có/không.
+- [91. Decode Ways](#p0091): quy hoạch động trên tiền tố với mảnh cuối dài 1 hoặc 2 ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table, Memoization, String, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+
+---
+
+## <a id="p0140"></a>140. Word Break II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/word-break-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0140-word-break-ii/)
+
+### Bài toán hỏi gì
+
+Giống [139. Word Break](#p0139): cắt chuỗi `s` thành các từ trong từ điển. Nhưng lần này phải **liệt kê tất cả** các cách cắt, mỗi cách viết thành một câu với các từ cách nhau bởi dấu cách. Thứ tự các câu không quan trọng.
+
+### Cách nghĩ
+
+- **Quay lui thuần:** thử mọi từ khớp với đầu chuỗi, đệ quy trên phần còn lại, khi hết chuỗi thì ghi lại câu đang xây. Đúng, nhưng cũng như [139. Word Break](#p0139), ta có thể đi vào cùng một hậu tố rất nhiều lần và mỗi lần lại tính lại từ đầu, kể cả những hậu tố **không cắt được** (ví dụ `aaaa...ab`).
+- **Câu hỏi then chốt:** kết quả của một hậu tố `s[start..]` có phụ thuộc vào việc ta đã cắt phần trước như thế nào không? Không. Vậy hãy định nghĩa hàm `sentencesFrom(start)` trả về **danh sách mọi câu** tạo được từ hậu tố đó, và **ghi nhớ** theo `start`.
+- Khi đó: `sentencesFrom(start)` = với mỗi từ `w` khớp tại `start`, ghép `w` vào đầu mỗi câu của `sentencesFrom(start + |w|)`. Trường hợp cơ sở: hết chuỗi thì trả về một câu rỗng `[""]` (chứ không phải danh sách rỗng, nếu không sẽ không câu nào được ghép).
+- Hậu tố không cắt được trả về danh sách rỗng và được ghi nhớ, nên nhánh chết bị cắt ngay ở lần gặp thứ hai.
+- **Lưu ý về độ phức tạp:** số câu có thể tăng theo cấp số mũ (ví dụ `aaaa...` với từ điển `a, aa`), nên không thuật toán nào nhanh hơn kích thước đầu ra. Ghi nhớ chỉ đảm bảo ta không tính lại những phần dùng chung. Một biến thể hay gặp: chạy DP của [139. Word Break](#p0139) trước để biết hậu tố nào cắt được, rồi chỉ quay lui vào những nhánh đó.
+
+### Kiến thức cần có trước
+
+- Lời giải quy hoạch động của [139. Word Break](#p0139).
+- Quay lui sinh mọi lời giải (xem [131. Palindrome Partitioning](09-quay-lui.md#p0131) về chia chuỗi thành các mảnh).
+- Ghi nhớ kết quả hàm đệ quy bằng bảng băm hoặc mảng theo tham số.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "catsanddog"`, từ điển `{cat, cats, and, sand, dog}`. Cây gọi đệ quy theo vị trí bắt đầu:
+
+```mermaid
+flowchart TD
+    R["sentencesFrom(0)"] -- "'cat'" --> A["sentencesFrom(3)"]
+    R -- "'cats'" --> B["sentencesFrom(4)"]
+    A -- "'sand'" --> C["sentencesFrom(7)"]
+    B -- "'and'" --> C2["sentencesFrom(7)<br/>lấy từ bộ nhớ"]
+    C -- "'dog'" --> E["sentencesFrom(10) = ['']"]
+    C --> CR["kết quả: ['dog']"]
+    C2 --> CR
+```
+
+Kết quả được ghép ngược từ dưới lên:
+
+```mermaid
+flowchart LR
+    D["từ 7: ['dog']"] --> S3["từ 3: 'sand' + ...<br/>['sand dog']"]
+    D --> S4["từ 4: 'and' + ...<br/>['and dog']"]
+    S3 --> S0["từ 0:<br/>'cat sand dog'<br/>'cats and dog'"]
+    S4 --> S0
+```
+
+Vị trí 7 chỉ được tính một lần dù có hai đường đi tới.
+
+### Các bước giải
+
+1. Cho từ điển vào tập băm; tạo bảng ghi nhớ `memo` theo vị trí bắt đầu.
+2. Định nghĩa `sentencesFrom(start)`:
+   - Nếu `start == n`, trả về `[""]`.
+   - Nếu `start` đã có trong `memo`, trả về kết quả đã lưu.
+   - Với mỗi `end` từ `start + 1` đến `n`: nếu `s[start..end)` là một từ, với mỗi câu `rest` của `sentencesFrom(end)`, thêm `word` (nếu `rest` rỗng) hoặc `word + " " + rest` vào kết quả.
+   - Lưu kết quả vào `memo[start]` rồi trả về.
+3. Trả về `sentencesFrom(0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² + S), trong đó S là tổng độ dài các câu được tạo ra: mỗi vị trí được mở rộng một lần với tối đa n điểm cắt, còn chi phí ghép chuỗi bị chặn bởi kích thước đầu ra (và các danh sách trung gian).
+- **Bộ nhớ:** O(n + S) cho bảng ghi nhớ và ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Khi đề chuyển từ "có hay không / đếm" sang "**liệt kê tất cả**", trạng thái DP chuyển từ boolean/số sang **danh sách lời giải**, và độ phức tạp bị chi phối bởi đầu ra.
+- Trường hợp cơ sở của bài liệt kê là "**một lời giải rỗng**" `[""]`, không phải "không có lời giải" `[]`. Nhầm hai thứ này là lỗi rất hay gặp.
+- Ghi nhớ cả **kết quả rỗng** để cắt tỉa những nhánh chắc chắn thất bại.
+- Có thể đổi chiều: tính `ok[]` của [139. Word Break](#p0139) trước, chỉ đệ quy vào vị trí cắt được.
+
+### Bài nâng cao gợi ý
+
+- [139. Word Break](#p0139): phiên bản chỉ hỏi có cắt được không.
+- [131. Palindrome Partitioning](09-quay-lui.md#p0131): liệt kê mọi cách chia chuỗi thành các mảnh đối xứng; cùng khung quay lui.
+- [472. Concatenated Words](https://leetcode.com/problems/concatenated-words/): kiểm tra mỗi từ có ghép được từ các từ khác không, thường dùng Trie hoặc DP.
+- [212. Word Search II](https://leetcode.com/problems/word-search-ii/): dùng Trie để tìm nhiều từ cùng lúc, kỹ thuật cũng giúp tăng tốc bài này.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](#p0139) (Array, Dynamic Programming, Hash Table, Memoization, String, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, Hash Table, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Backtracking, Dynamic Programming, String)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Backtracking, Hash Table)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)

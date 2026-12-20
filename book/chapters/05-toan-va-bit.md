@@ -46,6 +46,9 @@ flowchart TD
 | 50 | [Pow(x, n)](#p0050) | Trung bình | Binary exponentiation (repeated squaring), negative n via 1/x |
 | 60 | [Permutation Sequence](#p0060) | Khó | Factorial number system: pick each digit by dividing the rank by (n-1)! |
 | 89 | [Gray Code](#p0089) | Trung bình | Reflected binary code: the i-th value is i XOR (i >> 1) |
+| 136 | [Single Number](#p0136) | Dễ | XOR of all elements |
+| 137 | [Single Number II](#p0137) | Trung bình | Per-bit counting modulo 3 with two bit masks |
+| 149 | [Max Points on a Line](#p0149) | Khó | Fix an anchor point and count reduced slopes in a hash map |
 
 ---
 
@@ -206,7 +209,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [125. Valid Palindrome](https://leetcode.com/problems/valid-palindrome/): palindrome trên chuỗi với ký tự cần bỏ qua, dùng hai con trỏ.
+- [125. Valid Palindrome](02-hai-con-tro.md#p0125): palindrome trên chuỗi với ký tự cần bỏ qua, dùng hai con trỏ.
 - [234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/): cùng ý tưởng "đảo nửa sau rồi so", nhưng trên danh sách liên kết.
 - [7. Reverse Integer](#p0007): đảo cả số, nơi tràn số thực sự là vấn đề.
 
@@ -550,3 +553,263 @@ Cách xây phản chiếu (cùng kết quả): bắt đầu với `[0]`; với m
 - [90. Subsets II](09-quay-lui.md#p0090) (Backtracking, Bit Manipulation)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
 - [7. Reverse Integer](#p0007) (Math)
+
+---
+
+## <a id="p0136"></a>136. Single Number
+
+**Độ khó:** Dễ · **Tag:** Array, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/single-number/) · [Lời giải 4 ngôn ngữ](../../easy/0136-single-number/)
+
+### Bài toán hỏi gì
+
+Trong một mảng số nguyên, mọi giá trị xuất hiện đúng hai lần, trừ một giá trị chỉ xuất hiện một lần. Tìm giá trị đó với thời gian tuyến tính và bộ nhớ phụ hằng số.
+
+### Cách nghĩ
+
+- **Cách dễ nghĩ:** đếm số lần xuất hiện bằng bảng băm rồi tìm khóa có đếm bằng 1. O(n) thời gian nhưng O(n) bộ nhớ, trái yêu cầu.
+- **Sắp xếp rồi xét từng cặp:** O(1) bộ nhớ phụ (nếu sắp xếp tại chỗ) nhưng O(n log n).
+- **Câu hỏi then chốt:** có phép toán nào khiến hai số **giống nhau tự triệt tiêu**, bất kể chúng nằm ở đâu trong mảng? Phép cộng thì không (`a + a = 2a`), nhưng **XOR** thì có: `a ^ a = 0`, `a ^ 0 = a`.
+- XOR còn **giao hoán** và **kết hợp**, nên thứ tự không quan trọng: XOR cả mảng tương đương với việc gom từng cặp lại cạnh nhau, mỗi cặp thành 0, chỉ còn lại số lẻ loi.
+- Nhìn theo từng bit: XOR là phép cộng **modulo 2** trên mỗi bit. Mỗi bit của đáp án bằng số lần bit đó bật trong mảng, lấy modulo 2. Cách nhìn này sẽ mở rộng được cho [137. Single Number II](#p0137).
+
+### Kiến thức cần có trước
+
+- Biểu diễn nhị phân và các phép toán bit `&`, `|`, `^`.
+- Tính chất của XOR: `a ^ a = 0`, `a ^ 0 = a`, giao hoán, kết hợp.
+- Số âm được biểu diễn bằng bù hai; XOR vẫn đúng với số âm.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 1, 2, 1, 2]`:
+
+```mermaid
+flowchart LR
+    S["result = 0"] --> A["^ 4 → 4"]
+    A --> B["^ 1 → 5"]
+    B --> C["^ 2 → 7"]
+    C --> D["^ 1 → 6"]
+    D --> E["^ 2 → 4"]
+    E --> R(["Trả về 4"])
+```
+
+Các giá trị trung gian trông lộn xộn, nhưng nếu sắp lại thứ tự thì dễ thấy vì sao kết quả là 4:
+
+```mermaid
+flowchart TD
+    X["4 ^ 1 ^ 2 ^ 1 ^ 2"] --> Y["= 4 ^ (1 ^ 1) ^ (2 ^ 2)<br/>nhờ giao hoán và kết hợp"]
+    Y --> Z["= 4 ^ 0 ^ 0"]
+    Z --> W(["= 4"])
+```
+
+### Các bước giải
+
+1. Đặt `result = 0`.
+2. Với mỗi phần tử `x`, gán `result = result ^ x`.
+3. Trả về `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- XOR là công cụ "**triệt tiêu theo cặp**": bất cứ khi nào đề nói "mọi thứ xuất hiện hai lần trừ...", hãy nghĩ tới XOR.
+- XOR = cộng modulo 2 trên từng bit. Đổi modulo 2 thành modulo k là cách tổng quát hóa (xem [137. Single Number II](#p0137)).
+- Mẹo này không cần biết khoảng giá trị và không lo tràn số, khác với cách dùng tổng.
+- XOR cả mảng còn cho biết **XOR của hai số lẻ loi** khi có hai số như vậy; từ đó tách chúng ra bằng một bit khác nhau ([260. Single Number III](https://leetcode.com/problems/single-number-iii/)).
+
+### Bài nâng cao gợi ý
+
+- [137. Single Number II](#p0137): mọi số xuất hiện ba lần trừ một; XOR không còn đủ, cần đếm bit modulo 3.
+- [260. Single Number III](https://leetcode.com/problems/single-number-iii/): có hai số lẻ loi; XOR toàn mảng rồi chia nhóm theo một bit khác nhau.
+- [268. Missing Number](https://leetcode.com/problems/missing-number/): XOR các chỉ số với các giá trị để tìm số bị thiếu.
+- [389. Find the Difference](https://leetcode.com/problems/find-the-difference/): cùng mẹo XOR, áp dụng trên ký tự của hai chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+- [137. Single Number II](#p0137) (Array, Bit Manipulation)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+
+---
+
+## <a id="p0137"></a>137. Single Number II
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/single-number-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0137-single-number-ii/)
+
+### Bài toán hỏi gì
+
+Mọi giá trị trong mảng xuất hiện đúng ba lần, trừ một giá trị xuất hiện đúng một lần. Tìm giá trị đó trong thời gian tuyến tính, bộ nhớ phụ hằng số.
+
+### Cách nghĩ
+
+- **Bảng băm đếm số lần:** O(n) thời gian nhưng O(n) bộ nhớ.
+- **XOR như [136. Single Number](#p0136)?** Không được: ba bản sao `a ^ a ^ a = a`, không triệt tiêu.
+- **Câu hỏi then chốt:** XOR thực chất là gì? Là **đếm số lần mỗi bit bật, modulo 2**. Bài này cần đúng thứ đó nhưng **modulo 3**. Xét một vị trí bit: các giá trị xuất hiện ba lần đóng góp bội số của 3 vào số lần bit đó bật; số lẻ loi đóng góp thêm 0 hoặc 1. Vậy `count % 3` của mỗi bit chính là bit tương ứng của đáp án.
+- **Cách 1 (dễ hiểu):** với mỗi bit từ 0 đến 31, đếm số phần tử có bit đó bật, giữ bit nếu `count % 3 == 1`. O(32n), O(1) bộ nhớ. Ở ngôn ngữ số nguyên cố định 32 bit phải xử lý bit dấu cẩn thận.
+- **Cách 2 (cách repo dùng):** chạy **32 bộ đếm modulo 3 song song** bằng phép toán bit. Bộ đếm modulo 3 có ba trạng thái 0, 1, 2, cần hai bit để lưu: gom bit thấp của cả 32 bộ đếm vào số `ones`, bit cao vào số `twos`. Khi một bit của `x` bật, trạng thái tại vị trí đó đi vòng 0 → 1 → 2 → 0. Hai công thức sau thực hiện đúng vòng đó cho mọi bit cùng lúc:
+  - `ones = (ones ^ x) & ~twos`
+  - `twos = (twos ^ x) & ~ones`
+- Cuối cùng mọi bộ đếm ở trạng thái 0 hoặc 1, nên `ones` chính là đáp án.
+
+### Kiến thức cần có trước
+
+- Mẹo XOR của [136. Single Number](#p0136) và cách hiểu "XOR = cộng modulo 2 theo từng bit".
+- Phép toán bit `&`, `^`, `~` và biểu diễn bù hai.
+- Khái niệm máy trạng thái hữu hạn (một bộ đếm vòng).
+
+### Ý tưởng và sơ đồ
+
+Máy trạng thái của **một** vị trí bit khi bit đó của `x` bằng 1 (khi bằng 0 thì đứng yên). Trạng thái được mã hóa bằng cặp bit (`twos`, `ones`):
+
+```mermaid
+stateDiagram-v2
+    S0: Đếm 0, twos 0, ones 0
+    S1: Đếm 1, twos 0, ones 1
+    S2: Đếm 2, twos 1, ones 0
+    [*] --> S0
+    S0 --> S1: bit bật
+    S1 --> S2: bit bật
+    S2 --> S0: bit bật
+```
+
+Kiểm tra hai công thức trên một vị trí bit khi bit của `x` bật:
+
+```mermaid
+flowchart TD
+    A["Đếm 0: ones 0, twos 0"] --> A1["ones = (0 ^ 1) & ~0 = 1<br/>twos = (0 ^ 1) & ~1 = 0"]
+    A1 --> B["Đếm 1: ones 1, twos 0"]
+    B --> B1["ones = (1 ^ 1) & ~0 = 0<br/>twos = (0 ^ 1) & ~0 = 1"]
+    B1 --> C["Đếm 2: ones 0, twos 1"]
+    C --> C1["ones = (0 ^ 1) & ~1 = 0<br/>twos = (1 ^ 1) & ~0 = 0"]
+    C1 --> D(["Về đếm 0: ones 0, twos 0"])
+```
+
+Với `nums = [2, 2, 3, 2]` (nhị phân `10, 10, 11, 10`): bit 1 bật bốn lần, 4 mod 3 = 1; bit 0 bật một lần. Đáp án `11` = 3.
+
+### Các bước giải
+
+1. `ones = 0`, `twos = 0`.
+2. Với mỗi `x`: `ones = (ones ^ x) & ~twos`, sau đó `twos = (twos ^ x) & ~ones` (thứ tự quan trọng: dòng thứ hai dùng `ones` mới).
+3. Trả về `ones`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử hai phép gán.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Mọi thứ lặp k lần trừ một" → **đếm bit modulo k**. Với k = 2 đó là XOR.
+- Một số nguyên có thể chứa **32 bộ đếm 1-bit song song**; hai số nguyên chứa 32 bộ đếm 2-bit. Đây là kỹ thuật "bit-slicing".
+- Khi tự thiết kế công thức bit, hãy **kiểm chứng bằng bảng trạng thái** như sơ đồ trên thay vì đoán.
+- Cách đếm từng bit dễ viết hơn trong phỏng vấn; nhớ xử lý bit 31 (bit dấu) ở C#/Java, và trong Python phải đổi kết quả về số âm nếu bit 31 bật.
+
+### Bài nâng cao gợi ý
+
+- [136. Single Number](#p0136): phiên bản "hai lần", nền tảng của bài này.
+- [260. Single Number III](https://leetcode.com/problems/single-number-iii/): hai số lẻ loi, mỗi số khác xuất hiện hai lần.
+- [191. Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/): luyện thao tác đếm bit cơ bản.
+- [29. Divide Two Integers](#p0029): một bài khác cần tư duy theo từng bit và cẩn thận với bit dấu.
+
+### Bài liên quan (cùng tag)
+
+- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+- [136. Single Number](#p0136) (Array, Bit Manipulation)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+
+---
+
+## <a id="p0149"></a>149. Max Points on a Line
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor · [Đề bài trên LeetCode](https://leetcode.com/problems/max-points-on-a-line/) · [Lời giải 4 ngôn ngữ](../../hard/0149-max-points-on-a-line/)
+
+### Bài toán hỏi gì
+
+Cho các điểm phân biệt có tọa độ nguyên trên mặt phẳng. Tìm số điểm lớn nhất cùng nằm trên một đường thẳng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi cặp điểm xác định một đường thẳng; với mỗi cặp, đếm xem bao nhiêu điểm khác nằm trên đường đó. O(n²) cặp × O(n) kiểm tra = O(n³).
+- **Câu hỏi then chốt:** nếu **cố định một điểm** `A`, làm sao biết nhanh những điểm nào thẳng hàng với `A`? Mọi đường thẳng qua `A` được xác định hoàn toàn bởi **hướng** của nó. Hai điểm `B`, `C` thẳng hàng với `A` khi và chỉ khi vector `AB` và `AC` cùng hướng (hoặc ngược hướng). Vậy: nhóm các điểm khác theo hướng nhìn từ `A` bằng **bảng băm**, nhóm lớn nhất cộng thêm `A` là đường tốt nhất qua `A`.
+- Thử mọi điểm làm `A` là đủ, vì đường thẳng tốt nhất đi qua ít nhất một điểm. O(n²).
+- **Khó ở đâu: biểu diễn hướng thế nào cho đúng?**
+  - Dùng độ dốc dạng số thực `dy / dx`: dễ sai vì làm tròn (hai độ dốc rất gần nhau có thể bị coi là bằng), và phải xử lý riêng đường thẳng đứng (`dx = 0`).
+  - Dùng cặp số nguyên `(dx, dy)` **rút gọn** bằng ước chung lớn nhất: `(2, 4)` và `(1, 2)` thành cùng một khóa. Chính xác tuyệt đối.
+  - **Chuẩn hóa dấu:** `(1, 2)` và `(-1, -2)` là cùng một đường thẳng. Quy ước `dx > 0`, hoặc `dx = 0` thì `dy > 0`. Khi đó đường thẳng đứng thành `(0, 1)`, đường nằm ngang thành `(1, 0)`, không cần trường hợp riêng.
+- Đề đảm bảo các điểm phân biệt, nên không cần xử lý điểm trùng (nếu có, phải đếm riêng và cộng vào mọi nhóm).
+- Chỉ cần xét `j > i`: một đường chứa `i` và một điểm trước `i` đã được đếm khi cố định điểm đó.
+
+### Kiến thức cần có trước
+
+- Bảng băm để đếm nhóm ([1. Two Sum](01-mang-va-bang-bam.md#p0001), [49. Group Anagrams](01-mang-va-bang-bam.md#p0049)).
+- Thuật toán Euclid tìm ước chung lớn nhất (gcd).
+- Hình học cơ bản: hai vector cùng phương khi tỉ lệ tọa độ bằng nhau.
+
+### Ý tưởng và sơ đồ
+
+Cách tạo khóa hướng cho một cặp điểm:
+
+```mermaid
+flowchart TD
+    P["Điểm A = (x1, y1), B = (x2, y2)"] --> D["dx = x2 - x1, dy = y2 - y1"]
+    D --> G["g = gcd(|dx|, |dy|)<br/>dx = dx / g, dy = dy / g"]
+    G --> Q{"dx < 0, hoặc<br/>dx = 0 và dy < 0?"}
+    Q -- "Có" --> F["Đổi dấu cả hai"] --> K(["Khóa (dx, dy)"])
+    Q -- "Không" --> K
+```
+
+Ví dụ cố định `A = (1, 1)` với các điểm `(3, 2), (5, 3), (4, 1), (2, 3), (1, 4)`:
+
+```mermaid
+flowchart LR
+    A["A = (1, 1)"] --> K1["(3, 2): (2, 1)"]
+    A --> K2["(5, 3): (4, 2) → (2, 1)"]
+    A --> K3["(4, 1): (3, 0) → (1, 0)"]
+    A --> K4["(2, 3): (1, 2)"]
+    A --> K5["(1, 4): (0, 3) → (0, 1)"]
+    K1 --> R["Nhóm (2, 1) có 2 điểm<br/>đường qua A tốt nhất: 3 điểm"]
+    K2 --> R
+```
+
+Khi cố định `(3, 2)` thì `(4, 1)`, `(2, 3)`, `(1, 4)` cho các vector `(1, -1)`, `(-1, 1)` và `(-2, 2)`; sau khi rút gọn và chuẩn hóa dấu cả ba đều thành khóa `(1, -1)`. Ba điểm cộng thêm `(3, 2)` là **4**, chính là đáp án.
+
+### Các bước giải
+
+1. Nếu có không quá 2 điểm, trả về số điểm.
+2. Với mỗi điểm `i`: tạo bảng băm rỗng; với mỗi `j > i`, tính khóa hướng rút gọn và chuẩn hóa dấu, tăng đếm của khóa đó, cập nhật `best = max(best, đếm + 1)`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · log C), với log C là chi phí gcd trên tọa độ cỡ C.
+- **Bộ nhớ:** O(n) cho bảng băm của một điểm cố định.
+
+### Sau bài này bạn nên biết
+
+- **Cố định một phần tử rồi đếm bằng bảng băm** biến nhiều bài O(n³) thành O(n²).
+- Tránh số thực làm khóa băm; dùng **phân số rút gọn bằng gcd** kèm **chuẩn hóa dấu** để mỗi đối tượng có đúng một biểu diễn.
+- Một biểu diễn chuẩn tốt sẽ tự lo các trường hợp biên (đường đứng, đường ngang) thay vì phải viết `if` riêng.
+- Cẩn thận tràn số nếu tính tích chéo với tọa độ lớn; cách gcd chỉ dùng hiệu tọa độ nên an toàn với số nguyên 32 bit trong giới hạn của đề.
+
+### Bài nâng cao gợi ý
+
+- [1232. Check If It Is a Straight Line](https://leetcode.com/problems/check-if-it-is-a-straight-line/): phiên bản dễ, kiểm tra mọi điểm có thẳng hàng không bằng tích chéo.
+- [447. Number of Boomerangs](https://leetcode.com/problems/number-of-boomerangs/): cùng mẫu "cố định một điểm, đếm bằng bảng băm", nhưng nhóm theo khoảng cách.
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049): một bài khác cần tìm **biểu diễn chuẩn** làm khóa băm cho các phần tử tương đương.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)

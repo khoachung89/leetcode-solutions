@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 18 |
-| Medium | 63 |
-| Hard | 19 |
-| **Total** | **100** |
+| Easy | 32 |
+| Medium | 90 |
+| Hard | 28 |
+| **Total** | **150** |
 
-Covered so far: problems 1 to 100. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 150. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -140,3 +140,53 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 98 | [Validate Binary Search Tree](medium/0098-validate-binary-search-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | DFS passing down the open (low, high) interval each node must fit in |
 | 99 | [Recover Binary Search Tree](medium/0099-recover-binary-search-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | Morris in-order walk finds the two inversions, then swap the values |
 | 100 | [Same Tree](easy/0100-same-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Walk both trees in lockstep, comparing paired nodes |
+| 101 | [Symmetric Tree](easy/0101-symmetric-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Walk mirrored pairs of nodes with a stack |
+| 102 | [Binary Tree Level Order Traversal](medium/0102-binary-tree-level-order-traversal/solution.md) | Medium | Tree, Breadth-First Search, Binary Tree | BFS one level at a time |
+| 103 | [Binary Tree Zigzag Level Order Traversal](medium/0103-binary-tree-zigzag-level-order-traversal/solution.md) | Medium | Tree, Breadth-First Search, Binary Tree | BFS by levels, reversing every other level's values |
+| 104 | [Maximum Depth of Binary Tree](easy/0104-maximum-depth-of-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | BFS counting levels |
+| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](medium/0105-construct-binary-tree-from-preorder-and-inorder-traversal/solution.md) | Medium | Array, Hash Table, Divide and Conquer, Tree, Binary Tree | Divide and conquer on index ranges with a value-to-inorder-index map |
+| 106 | [Construct Binary Tree from Inorder and Postorder Traversal](medium/0106-construct-binary-tree-from-inorder-and-postorder-traversal/solution.md) | Medium | Array, Hash Table, Divide and Conquer, Tree, Binary Tree | Divide and conquer on index ranges with a value-to-inorder-index map |
+| 107 | [Binary Tree Level Order Traversal II](medium/0107-binary-tree-level-order-traversal-ii/solution.md) | Medium | Tree, Breadth-First Search, Binary Tree | BFS by levels, then reverse the list of levels |
+| 108 | [Convert Sorted Array to Binary Search Tree](easy/0108-convert-sorted-array-to-binary-search-tree/solution.md) | Easy | Array, Divide and Conquer, Tree, Binary Search Tree, Binary Tree | Divide and conquer: middle element as root |
+| 109 | [Convert Sorted List to Binary Search Tree](medium/0109-convert-sorted-list-to-binary-search-tree/solution.md) | Medium | Linked List, Divide and Conquer, Tree, Binary Search Tree, Binary Tree | Inorder simulation: build the tree by position while walking the list once |
+| 110 | [Balanced Binary Tree](easy/0110-balanced-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | Post-order DFS computing heights bottom-up, stopping at the first imbalance |
+| 111 | [Minimum Depth of Binary Tree](easy/0111-minimum-depth-of-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS that stops at the first leaf |
+| 112 | [Path Sum](easy/0112-path-sum/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS carrying the remaining sum down to each leaf |
+| 113 | [Path Sum II](medium/0113-path-sum-ii/solution.md) | Medium | Backtracking, Tree, Depth-First Search, Binary Tree | DFS backtracking with one shared path list |
+| 114 | [Flatten Binary Tree to Linked List](medium/0114-flatten-binary-tree-to-linked-list/solution.md) | Medium | Linked List, Stack, Tree, Depth-First Search, Binary Tree | Morris-style rewiring: splice the left subtree in before the right one |
+| 115 | [Distinct Subsequences](hard/0115-distinct-subsequences/solution.md) | Hard | String, Dynamic Programming | Prefix-count DP on a 1D array, updated right to left |
+| 116 | [Populating Next Right Pointers in Each Node](medium/0116-populating-next-right-pointers-in-each-node/solution.md) | Medium | Linked List, Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level walk over next pointers already set, O(1) space |
+| 117 | [Populating Next Right Pointers in Each Node II](medium/0117-populating-next-right-pointers-in-each-node-ii/solution.md) | Medium | Linked List, Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level walk over next pointers, building the next level behind a dummy head |
+| 118 | [Pascal's Triangle](easy/0118-pascals-triangle/solution.md) | Easy | Array, Dynamic Programming | Build each row from the previous one |
+| 119 | [Pascal's Triangle II](easy/0119-pascals-triangle-ii/solution.md) | Easy | Array, Dynamic Programming | One array updated in place from right to left |
+| 120 | [Triangle](medium/0120-triangle/solution.md) | Medium | Array, Dynamic Programming | Bottom-up DP from the last row, one row of memory |
+| 121 | [Best Time to Buy and Sell Stock](easy/0121-best-time-to-buy-and-sell-stock/solution.md) | Easy | Array, Dynamic Programming | One pass tracking the running minimum price |
+| 122 | [Best Time to Buy and Sell Stock II](medium/0122-best-time-to-buy-and-sell-stock-ii/solution.md) | Medium | Array, Dynamic Programming, Greedy | Greedy: sum every positive day-to-day difference |
+| 123 | [Best Time to Buy and Sell Stock III](hard/0123-best-time-to-buy-and-sell-stock-iii/solution.md) | Hard | Array, Dynamic Programming | State-machine DP with four running balances |
+| 124 | [Binary Tree Maximum Path Sum](hard/0124-binary-tree-maximum-path-sum/solution.md) | Hard | Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order DFS: best downward gain per node, answer bends at some node |
+| 125 | [Valid Palindrome](easy/0125-valid-palindrome/solution.md) | Easy | Two Pointers, String | Two pointers skipping non-alphanumeric characters |
+| 126 | [Word Ladder II](hard/0126-word-ladder-ii/solution.md) | Hard | Hash Table, String, Backtracking, Breadth-First Search, Bidirectional Search | Level BFS recording parents, then backtrack from the end word |
+| 127 | [Word Ladder](hard/0127-word-ladder/solution.md) | Hard | Hash Table, String, Breadth-First Search, Bidirectional Search | Bidirectional BFS over one-letter changes |
+| 128 | [Longest Consecutive Sequence](medium/0128-longest-consecutive-sequence/solution.md) | Medium | Array, Hash Table, Union-Find | Hash set, counting runs only from their smallest value |
+| 129 | [Sum Root to Leaf Numbers](medium/0129-sum-root-to-leaf-numbers/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | DFS carrying the number built so far (value * 10 + digit) |
+| 130 | [Surrounded Regions](medium/0130-surrounded-regions/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill from the border, then flip what was not reached |
+| 131 | [Palindrome Partitioning](medium/0131-palindrome-partitioning/solution.md) | Medium | String, Dynamic Programming, Backtracking | Backtracking over cut points with a precomputed palindrome table |
+| 132 | [Palindrome Partitioning II](hard/0132-palindrome-partitioning-ii/solution.md) | Hard | String, Dynamic Programming | Prefix DP on minimum cuts, palindromes found by expanding around centers |
+| 133 | [Clone Graph](medium/0133-clone-graph/solution.md) | Medium | Hash Table, Depth-First Search, Breadth-First Search, Graph Theory | BFS with an original-to-copy hash map |
+| 134 | [Gas Station](medium/0134-gas-station/solution.md) | Medium | Array, Greedy | Greedy single pass: reset the start when the tank goes negative |
+| 135 | [Candy](hard/0135-candy/solution.md) | Hard | Array, Greedy | Two greedy passes, left-to-right then right-to-left |
+| 136 | [Single Number](easy/0136-single-number/solution.md) | Easy | Array, Bit Manipulation | XOR of all elements |
+| 137 | [Single Number II](medium/0137-single-number-ii/solution.md) | Medium | Array, Bit Manipulation | Per-bit counting modulo 3 with two bit masks |
+| 138 | [Copy List with Random Pointer](medium/0138-copy-list-with-random-pointer/solution.md) | Medium | Hash Table, Linked List | Interleave copies with originals, then split (O(1) extra space) |
+| 139 | [Word Break](medium/0139-word-break/solution.md) | Medium | Array, Hash Table, String, Dynamic Programming, Trie, Memoization, Brute-Force Search | Prefix DP over end positions, trying each word length |
+| 140 | [Word Break II](hard/0140-word-break-ii/solution.md) | Hard | Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization | Backtracking with memoization on the suffix start index |
+| 141 | [Linked List Cycle](easy/0141-linked-list-cycle/solution.md) | Easy | Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm | Floyd's slow and fast pointers |
+| 142 | [Linked List Cycle II](medium/0142-linked-list-cycle-ii/solution.md) | Medium | Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm | Floyd's cycle detection, then a second walk from the head to the entry |
+| 143 | [Reorder List](medium/0143-reorder-list/solution.md) | Medium | Linked List, Two Pointers, Stack, Recursion | Find the middle, reverse the second half, merge alternately |
+| 144 | [Binary Tree Preorder Traversal](easy/0144-binary-tree-preorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Tree | Iterative DFS with an explicit stack (push right, then left) |
+| 145 | [Binary Tree Postorder Traversal](easy/0145-binary-tree-postorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Tree | Iterative DFS with a stack and a last-visited pointer |
+| 146 | [LRU Cache](medium/0146-lru-cache/solution.md) | Medium | Hash Table, Linked List, Design, Doubly-Linked List | Hash map plus doubly linked list ordered by recency |
+| 147 | [Insertion Sort List](medium/0147-insertion-sort-list/solution.md) | Medium | Linked List, Sorting | Insertion sort with a dummy head and a sorted-tail shortcut |
+| 148 | [Sort List](medium/0148-sort-list/solution.md) | Medium | Linked List, Two Pointers, Divide and Conquer, Sorting, Merge Sort | Bottom-up merge sort on the list (O(1) extra space) |
+| 149 | [Max Points on a Line](hard/0149-max-points-on-a-line/solution.md) | Hard | Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor | Fix an anchor point and count reduced slopes in a hash map |
+| 150 | [Evaluate Reverse Polish Notation](medium/0150-evaluate-reverse-polish-notation/solution.md) | Medium | Array, Math, Stack | Operand stack: pop two on each operator |

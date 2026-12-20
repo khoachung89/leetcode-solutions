@@ -1,6 +1,6 @@
 # Easy problems
 
-18 solved. Back to the [main index](../README.md).
+32 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -22,3 +22,17 @@
 | 88 | [Merge Sorted Array](0088-merge-sorted-array/solution.md) | Easy | Array, Two Pointers, Sorting | Three pointers filling nums1 from the back |
 | 94 | [Binary Tree Inorder Traversal](0094-binary-tree-inorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Tree | Iterative in-order walk with an explicit stack of left spines |
 | 100 | [Same Tree](0100-same-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Walk both trees in lockstep, comparing paired nodes |
+| 101 | [Symmetric Tree](0101-symmetric-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Walk mirrored pairs of nodes with a stack |
+| 104 | [Maximum Depth of Binary Tree](0104-maximum-depth-of-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | BFS counting levels |
+| 108 | [Convert Sorted Array to Binary Search Tree](0108-convert-sorted-array-to-binary-search-tree/solution.md) | Easy | Array, Divide and Conquer, Tree, Binary Search Tree, Binary Tree | Divide and conquer: middle element as root |
+| 110 | [Balanced Binary Tree](0110-balanced-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | Post-order DFS computing heights bottom-up, stopping at the first imbalance |
+| 111 | [Minimum Depth of Binary Tree](0111-minimum-depth-of-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS that stops at the first leaf |
+| 112 | [Path Sum](0112-path-sum/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS carrying the remaining sum down to each leaf |
+| 118 | [Pascal's Triangle](0118-pascals-triangle/solution.md) | Easy | Array, Dynamic Programming | Build each row from the previous one |
+| 119 | [Pascal's Triangle II](0119-pascals-triangle-ii/solution.md) | Easy | Array, Dynamic Programming | One array updated in place from right to left |
+| 121 | [Best Time to Buy and Sell Stock](0121-best-time-to-buy-and-sell-stock/solution.md) | Easy | Array, Dynamic Programming | One pass tracking the running minimum price |
+| 125 | [Valid Palindrome](0125-valid-palindrome/solution.md) | Easy | Two Pointers, String | Two pointers skipping non-alphanumeric characters |
+| 136 | [Single Number](0136-single-number/solution.md) | Easy | Array, Bit Manipulation | XOR of all elements |
+| 141 | [Linked List Cycle](0141-linked-list-cycle/solution.md) | Easy | Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm | Floyd's slow and fast pointers |
+| 144 | [Binary Tree Preorder Traversal](0144-binary-tree-preorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Tree | Iterative DFS with an explicit stack (push right, then left) |
+| 145 | [Binary Tree Postorder Traversal](0145-binary-tree-postorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Tree | Iterative DFS with a stack and a last-visited pointer |

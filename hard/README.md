@@ -1,6 +1,6 @@
 # Hard problems
 
-19 solved. Back to the [main index](../README.md).
+28 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -23,3 +23,12 @@
 | 84 | [Largest Rectangle in Histogram](0084-largest-rectangle-in-histogram/solution.md) | Hard | Array, Stack, Monotonic Stack, Range Minimum/Maximum Query | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
 | 85 | [Maximal Rectangle](0085-maximal-rectangle/solution.md) | Hard | Array, Dynamic Programming, Stack, Matrix, Monotonic Stack | Row-by-row column heights, then largest rectangle in a histogram per row |
 | 87 | [Scramble String](0087-scramble-string/solution.md) | Hard | String, Dynamic Programming | Interval DP over (length, start in s1, start in s2), trying every split kept or swapped |
+| 115 | [Distinct Subsequences](0115-distinct-subsequences/solution.md) | Hard | String, Dynamic Programming | Prefix-count DP on a 1D array, updated right to left |
+| 123 | [Best Time to Buy and Sell Stock III](0123-best-time-to-buy-and-sell-stock-iii/solution.md) | Hard | Array, Dynamic Programming | State-machine DP with four running balances |
+| 124 | [Binary Tree Maximum Path Sum](0124-binary-tree-maximum-path-sum/solution.md) | Hard | Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order DFS: best downward gain per node, answer bends at some node |
+| 126 | [Word Ladder II](0126-word-ladder-ii/solution.md) | Hard | Hash Table, String, Backtracking, Breadth-First Search, Bidirectional Search | Level BFS recording parents, then backtrack from the end word |
+| 127 | [Word Ladder](0127-word-ladder/solution.md) | Hard | Hash Table, String, Breadth-First Search, Bidirectional Search | Bidirectional BFS over one-letter changes |
+| 132 | [Palindrome Partitioning II](0132-palindrome-partitioning-ii/solution.md) | Hard | String, Dynamic Programming | Prefix DP on minimum cuts, palindromes found by expanding around centers |
+| 135 | [Candy](0135-candy/solution.md) | Hard | Array, Greedy | Two greedy passes, left-to-right then right-to-left |
+| 140 | [Word Break II](0140-word-break-ii/solution.md) | Hard | Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization | Backtracking with memoization on the suffix start index |
+| 149 | [Max Points on a Line](0149-max-points-on-a-line/solution.md) | Hard | Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor | Fix an anchor point and count reduced slopes in a hash map |

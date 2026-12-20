@@ -1,6 +1,6 @@
 # Medium problems
 
-63 solved. Back to the [main index](../README.md).
+90 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -67,3 +67,30 @@
 | 97 | [Interleaving String](0097-interleaving-string/solution.md) | Medium | String, Dynamic Programming | 2D prefix DP (rolled into one row): last char of s3 comes from s1 or s2 |
 | 98 | [Validate Binary Search Tree](0098-validate-binary-search-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | DFS passing down the open (low, high) interval each node must fit in |
 | 99 | [Recover Binary Search Tree](0099-recover-binary-search-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree | Morris in-order walk finds the two inversions, then swap the values |
+| 102 | [Binary Tree Level Order Traversal](0102-binary-tree-level-order-traversal/solution.md) | Medium | Tree, Breadth-First Search, Binary Tree | BFS one level at a time |
+| 103 | [Binary Tree Zigzag Level Order Traversal](0103-binary-tree-zigzag-level-order-traversal/solution.md) | Medium | Tree, Breadth-First Search, Binary Tree | BFS by levels, reversing every other level's values |
+| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](0105-construct-binary-tree-from-preorder-and-inorder-traversal/solution.md) | Medium | Array, Hash Table, Divide and Conquer, Tree, Binary Tree | Divide and conquer on index ranges with a value-to-inorder-index map |
+| 106 | [Construct Binary Tree from Inorder and Postorder Traversal](0106-construct-binary-tree-from-inorder-and-postorder-traversal/solution.md) | Medium | Array, Hash Table, Divide and Conquer, Tree, Binary Tree | Divide and conquer on index ranges with a value-to-inorder-index map |
+| 107 | [Binary Tree Level Order Traversal II](0107-binary-tree-level-order-traversal-ii/solution.md) | Medium | Tree, Breadth-First Search, Binary Tree | BFS by levels, then reverse the list of levels |
+| 109 | [Convert Sorted List to Binary Search Tree](0109-convert-sorted-list-to-binary-search-tree/solution.md) | Medium | Linked List, Divide and Conquer, Tree, Binary Search Tree, Binary Tree | Inorder simulation: build the tree by position while walking the list once |
+| 113 | [Path Sum II](0113-path-sum-ii/solution.md) | Medium | Backtracking, Tree, Depth-First Search, Binary Tree | DFS backtracking with one shared path list |
+| 114 | [Flatten Binary Tree to Linked List](0114-flatten-binary-tree-to-linked-list/solution.md) | Medium | Linked List, Stack, Tree, Depth-First Search, Binary Tree | Morris-style rewiring: splice the left subtree in before the right one |
+| 116 | [Populating Next Right Pointers in Each Node](0116-populating-next-right-pointers-in-each-node/solution.md) | Medium | Linked List, Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level walk over next pointers already set, O(1) space |
+| 117 | [Populating Next Right Pointers in Each Node II](0117-populating-next-right-pointers-in-each-node-ii/solution.md) | Medium | Linked List, Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level walk over next pointers, building the next level behind a dummy head |
+| 120 | [Triangle](0120-triangle/solution.md) | Medium | Array, Dynamic Programming | Bottom-up DP from the last row, one row of memory |
+| 122 | [Best Time to Buy and Sell Stock II](0122-best-time-to-buy-and-sell-stock-ii/solution.md) | Medium | Array, Dynamic Programming, Greedy | Greedy: sum every positive day-to-day difference |
+| 128 | [Longest Consecutive Sequence](0128-longest-consecutive-sequence/solution.md) | Medium | Array, Hash Table, Union-Find | Hash set, counting runs only from their smallest value |
+| 129 | [Sum Root to Leaf Numbers](0129-sum-root-to-leaf-numbers/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | DFS carrying the number built so far (value * 10 + digit) |
+| 130 | [Surrounded Regions](0130-surrounded-regions/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill from the border, then flip what was not reached |
+| 131 | [Palindrome Partitioning](0131-palindrome-partitioning/solution.md) | Medium | String, Dynamic Programming, Backtracking | Backtracking over cut points with a precomputed palindrome table |
+| 133 | [Clone Graph](0133-clone-graph/solution.md) | Medium | Hash Table, Depth-First Search, Breadth-First Search, Graph Theory | BFS with an original-to-copy hash map |
+| 134 | [Gas Station](0134-gas-station/solution.md) | Medium | Array, Greedy | Greedy single pass: reset the start when the tank goes negative |
+| 137 | [Single Number II](0137-single-number-ii/solution.md) | Medium | Array, Bit Manipulation | Per-bit counting modulo 3 with two bit masks |
+| 138 | [Copy List with Random Pointer](0138-copy-list-with-random-pointer/solution.md) | Medium | Hash Table, Linked List | Interleave copies with originals, then split (O(1) extra space) |
+| 139 | [Word Break](0139-word-break/solution.md) | Medium | Array, Hash Table, String, Dynamic Programming, Trie, Memoization, Brute-Force Search | Prefix DP over end positions, trying each word length |
+| 142 | [Linked List Cycle II](0142-linked-list-cycle-ii/solution.md) | Medium | Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm | Floyd's cycle detection, then a second walk from the head to the entry |
+| 143 | [Reorder List](0143-reorder-list/solution.md) | Medium | Linked List, Two Pointers, Stack, Recursion | Find the middle, reverse the second half, merge alternately |
+| 146 | [LRU Cache](0146-lru-cache/solution.md) | Medium | Hash Table, Linked List, Design, Doubly-Linked List | Hash map plus doubly linked list ordered by recency |
+| 147 | [Insertion Sort List](0147-insertion-sort-list/solution.md) | Medium | Linked List, Sorting | Insertion sort with a dummy head and a sorted-tail shortcut |
+| 148 | [Sort List](0148-sort-list/solution.md) | Medium | Linked List, Two Pointers, Divide and Conquer, Sorting, Merge Sort | Bottom-up merge sort on the list (O(1) extra space) |
+| 150 | [Evaluate Reverse Polish Notation](0150-evaluate-reverse-polish-notation/solution.md) | Medium | Array, Math, Stack | Operand stack: pop two on each operator |

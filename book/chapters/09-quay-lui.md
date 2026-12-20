@@ -58,6 +58,7 @@ flowchart TD
 | 79 | [Word Search](#p0079) | Trung bình | DFS backtracking from every cell, marking cells on the current path |
 | 90 | [Subsets II](#p0090) | Trung bình | Sort, then backtrack, skipping a repeated value at the same depth |
 | 93 | [Restore IP Addresses](#p0093) | Trung bình | Backtrack over four 1-3 digit parts, pruning by remaining length |
+| 131 | [Palindrome Partitioning](#p0131) | Trung bình | Backtracking over cut points with a precomputed palindrome table |
 
 ---
 
@@ -138,12 +139,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
-- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
-- [37. Sudoku Solver](#p0037) (Backtracking, Hash Table)
 
 ---
 
@@ -228,11 +229,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Dynamic Programming, String)
+- [131. Palindrome Partitioning](#p0131) (Backtracking, Dynamic Programming, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Dynamic Programming, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
-- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Bracket Sequences, String)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, String)
 
 ---
 
@@ -323,8 +324,8 @@ So với điền theo thứ tự đọc, MRV làm cây tìm kiếm hẹp lại �
 - [51. N-Queens](#p0051) (Algorithm X, Array, Backtracking)
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
 - [79. Word Search](#p0079) (Array, Backtracking, Matrix)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Hash Table)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table)
 
 ---
 
@@ -1100,11 +1101,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [37. Sudoku Solver](#p0037) (Array, Backtracking, Matrix)
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Depth-First Search, Matrix)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [39. Combination Sum](#p0039) (Array, Backtracking)
 
 ---
 
@@ -1258,7 +1259,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [131. Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/): cùng khuôn "chọn vị trí cắt tiếp theo", điều kiện mỗi phần là palindrome.
+- [131. Palindrome Partitioning](#p0131): cùng khuôn "chọn vị trí cắt tiếp theo", điều kiện mỗi phần là palindrome.
 - [306. Additive Number](https://leetcode.com/problems/additive-number/): chọn độ dài hai số đầu, phần còn lại bị xác định, kiểm tra luật số 0 đứng đầu.
 - [842. Split Array into Fibonacci Sequence](https://leetcode.com/problems/split-array-into-fibonacci-sequence/): cắt chuỗi thành dãy Fibonacci, quay lui với cắt tỉa theo giá trị.
 - [468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/): chỉ kiểm tra tính hợp lệ, nhưng phủ cả IPv6, luyện kỹ các điều kiện biên.
@@ -1268,6 +1269,89 @@ flowchart LR
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
 - [79. Word Search](#p0079) (Backtracking, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
-- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, String)
+- [131. Palindrome Partitioning](#p0131) (Backtracking, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, String)
+
+---
+
+## <a id="p0131"></a>131. Palindrome Partitioning
+
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-partitioning/) · [Lời giải 4 ngôn ngữ](../../medium/0131-palindrome-partitioning/)
+
+### Bài toán hỏi gì
+
+Cắt một chuỗi thành các đoạn liên tiếp sao cho **mọi đoạn** đều là palindrome, và liệt kê **tất cả** các cách cắt như vậy (thứ tự tùy ý).
+
+### Cách nghĩ
+
+- **Nhận dạng:** đề yêu cầu "liệt kê tất cả" → gần như chắc chắn là **quay lui**. Số cách cắt có thể lên tới 2^(n-1) (chuỗi gồm một chữ cái lặp lại), nên không có cách nào nhanh hơn kích thước đầu ra.
+- **Không gian lựa chọn:** một cách cắt là một tập các vị trí cắt. Quay lui theo kiểu: đứng ở vị trí `start`, chọn **đoạn tiếp theo** `s[start..end]`; chỉ đi tiếp khi đoạn đó là palindrome. Đây là **cắt tỉa sớm**: nhánh nào có đoạn không phải palindrome bị bỏ ngay, không cần sinh hết rồi lọc.
+- **Câu hỏi then chốt:** trong quá trình tìm kiếm, cùng một đoạn `s[i..j]` được kiểm tra palindrome **rất nhiều lần** ở các nhánh khác nhau. Mỗi lần kiểm tra mất O(n). Có thể tính trước không?
+- Có: `pal[i][j]` đúng khi `s[i] == s[j]` và phần bên trong `s[i+1..j-1]` là palindrome (hoặc có độ dài 0, 1). Đây là một **quy hoạch động** nhỏ; điền `i` từ phải sang trái để `pal[i+1][j-1]` đã có sẵn. Sau đó mỗi lần kiểm tra chỉ O(1).
+- Kết hợp **DP tiền xử lý + quay lui** là mẫu hay gặp: DP trả lời nhanh các câu hỏi lặp lại, quay lui lo phần liệt kê.
+
+### Kiến thức cần có trước
+
+- Quay lui: chọn, đệ quy, hoàn tác ([17. Letter Combinations of a Phone Number](#p0017), [39. Combination Sum](#p0039), [78. Subsets](#p0078)).
+- Kiểm tra palindrome và ý tưởng mở rộng từ trong ra ngoài ([5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005), [125. Valid Palindrome](02-hai-con-tro.md#p0125)).
+- Bảng DP hai chiều theo khoảng `[i, j]`.
+
+### Ý tưởng và sơ đồ
+
+Cây quay lui cho `s = "aab"` (mỗi cạnh là một đoạn được chọn; đoạn không phải palindrome bị cắt tỉa):
+
+```mermaid
+flowchart TD
+    R["start = 0<br/>parts = []"] -- "'a'" --> A["start = 1<br/>[a]"]
+    R -- "'aa'" --> B["start = 2<br/>[aa]"]
+    R -- "'aab' ✗" --> X1["bỏ"]
+    A -- "'a'" --> C["start = 2<br/>[a, a]"]
+    A -- "'ab' ✗" --> X2["bỏ"]
+    C -- "'b'" --> D(["[a, a, b] ✓"])
+    B -- "'b'" --> E(["[aa, b] ✓"])
+```
+
+Cách điền bảng `pal`: ô `[i][j]` phụ thuộc vào ô `[i+1][j-1]` nằm "bên trong", nên duyệt `i` giảm dần:
+
+```mermaid
+flowchart LR
+    IN["pal[i+1][j-1]<br/>đoạn bên trong"] --> OUT["pal[i][j]"]
+    EQ["s[i] == s[j]"] --> OUT
+    LEN["j - i < 2<br/>(đoạn dài 1 hoặc 2)"] --> OUT
+```
+
+### Các bước giải
+
+1. Điền `pal[i][j]` với `i` từ `n - 1` về 0, `j` từ `i` đến `n - 1`: `pal[i][j] = s[i] == s[j] and (j - i < 2 or pal[i+1][j-1])`.
+2. Hàm `cut(start)`: nếu `start == n`, lưu bản sao của `parts`.
+3. Ngược lại, với mỗi `end` từ `start` đến `n - 1` mà `pal[start][end]` đúng: thêm `s[start..end]` vào `parts`, gọi `cut(end + 1)`, rồi bỏ đoạn đó ra.
+4. Gọi `cut(0)` và trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·2^n) trong trường hợp xấu nhất (2^(n-1) cách cắt, mỗi cách sao chép O(n)); bảng DP tốn O(n²).
+- **Bộ nhớ:** O(n²) cho bảng, O(n) cho độ sâu đệ quy, chưa tính đầu ra.
+
+### Sau bài này bạn nên biết
+
+- Bài "liệt kê mọi cách chia chuỗi" → quay lui theo **vị trí cắt tiếp theo**.
+- **Tiền xử lý bằng DP** để mỗi bước kiểm tra trong quay lui là O(1).
+- Nhớ **sao chép** danh sách khi lưu đáp án; lưu tham chiếu sẽ bị thay đổi khi hoàn tác.
+- Thứ tự điền bảng DP theo khoảng: điền sao cho bài toán con (đoạn ngắn hơn bên trong) luôn có trước.
+- Nếu chỉ cần **số lần cắt ít nhất**, đừng liệt kê: chuyển sang DP thuần ([132. Palindrome Partitioning II](10-quy-hoach-dong.md#p0132)).
+
+### Bài nâng cao gợi ý
+
+- [132. Palindrome Partitioning II](10-quy-hoach-dong.md#p0132): chỉ hỏi số lần cắt ít nhất, chuyển hẳn sang quy hoạch động.
+- [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm mọi xâu con palindrome, dùng đúng bảng `pal` hoặc mở rộng từ tâm.
+- [93. Restore IP Addresses](#p0093): cùng khung quay lui "chọn đoạn tiếp theo", với điều kiện hợp lệ khác (mỗi đoạn là một số 0-255).
+
+### Bài liên quan (cùng tag)
+
+- [22. Generate Parentheses](#p0022) (Backtracking, Dynamic Programming, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Dynamic Programming, String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)

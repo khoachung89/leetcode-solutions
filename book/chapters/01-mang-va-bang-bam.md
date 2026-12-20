@@ -40,6 +40,7 @@ flowchart TD
 | 49 | [Group Anagrams](#p0049) | Trung bình | Hash map keyed by each word's sorted letters |
 | 66 | [Plus One](#p0066) | Dễ | Carry from the last digit; all nines grow by one digit |
 | 73 | [Set Matrix Zeroes](#p0073) | Trung bình | First row and column as zero markers (O(1) extra space) |
+| 128 | [Longest Consecutive Sequence](#p0128) | Trung bình | Hash set, counting runs only from their smallest value |
 
 ---
 
@@ -114,7 +115,7 @@ flowchart TD
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
 - [49. Group Anagrams](#p0049) (Array, Hash Table)
 - [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Hash Table)
 
 ---
 
@@ -353,12 +354,12 @@ Nếu đi hết từ đầu tiên mà không gặp khác biệt, cả từ đầ
 
 ### Bài liên quan (cùng tag)
 
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
 - [49. Group Anagrams](#p0049) (Array, String)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, String)
 - [1. Two Sum](#p0001) (Array)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
 
 ---
 
@@ -527,7 +528,7 @@ flowchart TD
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [49. Group Anagrams](#p0049) (Array, Hash Table)
 - [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Hash Table)
 
 ---
 
@@ -605,12 +606,12 @@ Từ rỗng không cần xử lý riêng: mọi chuỗi rỗng có khóa `""` v�
 
 ### Bài liên quan (cùng tag)
 
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
 - [1. Two Sum](#p0001) (Array, Hash Table)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](#p0012) (Hash Table, String)
 - [13. Roman to Integer](#p0013) (Hash Table, String)
-- [14. Longest Common Prefix](#p0014) (Array, String)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 
 ---
 
@@ -687,11 +688,11 @@ Trong đa số trường hợp, vòng lặp dừng ngay ở chữ số cuối, n
 ### Bài liên quan (cùng tag)
 
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
 - [1. Two Sum](#p0001) (Array)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
-- [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
-- [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
 
 ---
 
@@ -771,3 +772,90 @@ flowchart TD
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
 - [49. Group Anagrams](#p0049) (Array, Hash Table)
+
+---
+
+## <a id="p0128"></a>128. Longest Consecutive Sequence
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-consecutive-sequence/) · [Lời giải 4 ngôn ngữ](../../medium/0128-longest-consecutive-sequence/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên chưa sắp xếp, tìm độ dài dãy dài nhất gồm các giá trị liên tiếp nhau (như 4, 5, 6, 7), các phần tử có thể nằm ở bất kỳ vị trí nào trong mảng. Lời giải mong đợi chạy trong thời gian tuyến tính.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sắp xếp rồi đếm các đoạn liên tiếp, bỏ qua phần tử trùng. O(n log n): dễ, đúng, nhưng chưa đạt yêu cầu tuyến tính.
+- **Bỏ sắp xếp:** cho tất cả vào **tập băm** để hỏi "giá trị `v` có mặt không?" trong O(1). Từ mỗi số `x`, đi lên `x+1, x+2, ...` để đo dãy.
+- Nhưng nếu đi lên từ **mọi** số thì với mảng `1..n`, ta đi n + (n-1) + ... bước: O(n²).
+- **Câu hỏi then chốt:** dãy nào cần đo, và đo từ đâu? Mỗi dãy liên tiếp có **đúng một điểm bắt đầu**: số `x` mà `x - 1` **không** có trong tập. Chỉ đo từ những điểm đó.
+- Khi đó mỗi số chỉ được bước qua bởi đúng một lần đi lên (của dãy chứa nó), nên tổng công việc là O(n). Đây là phép **phân tích khấu hao** (amortized): vòng `while` bên trong trông như lồng nhau, nhưng tổng số bước của nó qua cả chương trình bị chặn bởi n.
+
+### Kiến thức cần có trước
+
+- Tập băm và tra cứu O(1) trung bình ([1. Two Sum](#p0001), [217. Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)).
+- Ý tưởng phân tích khấu hao: đếm tổng công việc thay vì nhân số vòng lặp.
+
+### Ý tưởng và sơ đồ
+
+Với `[100, 4, 200, 1, 3, 2]`, chỉ ba số là điểm bắt đầu:
+
+```mermaid
+flowchart LR
+    subgraph R1["Dãy bắt đầu từ 1"]
+        A1["1"] --> A2["2"] --> A3["3"] --> A4["4"]
+    end
+    subgraph R2["Dãy bắt đầu từ 100"]
+        B1["100"]
+    end
+    subgraph R3["Dãy bắt đầu từ 200"]
+        C1["200"]
+    end
+```
+
+Các số 2, 3, 4 có số liền trước trong tập nên bị bỏ qua ở vòng ngoài; chúng chỉ được thăm khi đi lên từ 1. Đáp án là 4.
+
+Quyết định cho mỗi số `x`:
+
+```mermaid
+flowchart TD
+    X["Lấy x trong tập"] --> Q{"x - 1 có trong tập?"}
+    Q -- "Có" --> SKIP["Bỏ qua: x không phải điểm bắt đầu"]
+    Q -- "Không" --> W["end = x<br/>tăng end khi end + 1 có trong tập"]
+    W --> U["best = max(best, end - x + 1)"]
+```
+
+### Các bước giải
+
+1. Tạo tập `values` từ mảng (tự loại trùng).
+2. Với mỗi `x` trong tập: nếu `x - 1` có trong tập thì bỏ qua.
+3. Ngược lại, tăng `end` từ `x` khi `end + 1` còn trong tập; cập nhật `best = max(best, end - x + 1)`.
+4. Trả về `best` (0 với mảng rỗng).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trung bình: vòng ngoài n lần, tổng các bước đi lên cũng tối đa n.
+- **Bộ nhớ:** O(n) cho tập băm.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **"chỉ bắt đầu từ đầu dãy"**: tránh đếm lặp bằng cách chọn một đại diện duy nhất cho mỗi nhóm.
+- Vòng lặp lồng nhau chưa chắc là O(n²); hãy đếm tổng số bước của vòng trong.
+- Duyệt trên **tập**, không trên mảng gốc, để phần tử trùng không gây thêm việc.
+- Tràn số: với C#, `x + 1` tại `int.MaxValue` bị quay về số âm; lời giải dùng `long`.
+- Cách khác: Union-Find gộp `x` với `x + 1`, cũng gần tuyến tính nhưng phức tạp hơn.
+
+### Bài nâng cao gợi ý
+
+- [41. First Missing Positive](#p0041): tìm số nguyên dương nhỏ nhất bị thiếu, O(n) thời gian và O(1) bộ nhớ.
+- [547. Number of Provinces](https://leetcode.com/problems/number-of-provinces/): luyện Union-Find, cách thứ hai để gom các giá trị liên tiếp.
+- [674. Longest Continuous Increasing Subsequence](https://leetcode.com/problems/longest-continuous-increasing-subsequence/): dãy tăng liên tiếp theo vị trí trong mảng, phân biệt với bài này.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](#p0041) (Array, Hash Table)
+- [49. Group Anagrams](#p0049) (Array, Hash Table)
+- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
