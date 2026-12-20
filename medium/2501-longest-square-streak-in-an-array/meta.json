@@ -1,0 +1,8 @@
+{
+  "id": 2501,
+  "title": "Longest Square Streak in an Array",
+  "slug": "longest-square-streak-in-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Dynamic Programming", "Sorting"],
+  "technique": "Hash set: follow the chain x, x^2, x^4, ..."
+}

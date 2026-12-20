@@ -1,0 +1,8 @@
+{
+  "id": 2515,
+  "title": "Shortest Distance to Target String in a Circular Array",
+  "slug": "shortest-distance-to-target-string-in-a-circular-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Linear scan with circular distance min(d, n - d)"
+}

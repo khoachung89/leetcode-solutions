@@ -1,0 +1,8 @@
+{
+  "id": 2509,
+  "title": "Cycle Length Queries in a Tree",
+  "slug": "cycle-length-queries-in-a-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "Tree", "Binary Tree", "Binary Lifting", "Lowest Common Ancestor"],
+  "technique": "LCA in a heap-numbered tree by halving labels"
+}

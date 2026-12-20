@@ -1,0 +1,8 @@
+{
+  "id": 2503,
+  "title": "Maximum Number of Points From Grid Queries",
+  "slug": "maximum-number-of-points-from-grid-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Breadth-First Search", "Union-Find", "Sorting", "Heap (Priority Queue)", "Matrix"],
+  "technique": "Offline sorted queries + min-heap flood fill"
+}

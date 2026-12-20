@@ -1,0 +1,8 @@
+{
+  "id": 2507,
+  "title": "Smallest Value After Replacing With Sum of Prime Factors",
+  "slug": "smallest-value-after-replacing-with-sum-of-prime-factors",
+  "difficulty": "Medium",
+  "tags": ["Math", "Simulation", "Number Theory", "Prime Factorization", "Primality Test", "Sieve Theory", "Prime Number Sieve"],
+  "technique": "Simulation with trial-division factorisation"
+}

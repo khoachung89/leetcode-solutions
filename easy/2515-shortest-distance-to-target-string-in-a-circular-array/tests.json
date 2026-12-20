@@ -1,0 +1,12 @@
+{
+  "function": "closestTarget",
+  "cases": [
+    {"input": [["hello", "i", "am", "leetcode", "hello"], "hello", 1], "output": 1},
+    {"input": [["a", "b", "leetcode"], "leetcode", 0], "output": 1},
+    {"input": [["i", "eat", "leetcode"], "ate", 0], "output": -1},
+    {"input": [["x"], "x", 0], "output": 0},
+    {"input": [["t", "a", "a", "a", "a", "a"], "t", 4], "output": 2},
+    {"input": [["a", "a", "t", "a", "a", "a", "a"], "t", 2], "output": 0},
+    {"input": [["a", "b", "c", "d"], "c", 0], "output": 2}
+  ]
+}
