@@ -1,0 +1,13 @@
+{
+  "function": "areNumbersAscending",
+  "cases": [
+    {"input": ["1 box has 3 blue 4 red 6 green and 12 yellow marbles"], "output": true},
+    {"input": ["hello world 5 x 5"], "output": false},
+    {"input": ["sunset is at 7 51 pm overnight lows will be in the low 50 and 60 s"], "output": false},
+    {"input": ["a 1 b 2"], "output": true},
+    {"input": ["3 cats and 2 dogs"], "output": false},
+    {"input": ["9 lives 10 tries 99 days"], "output": true},
+    {"input": ["2 up 3 then 3 again"], "output": false},
+    {"input": ["start 1 middle 99 end 100"], "output": true}
+  ]
+}

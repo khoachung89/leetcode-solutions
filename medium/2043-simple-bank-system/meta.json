@@ -1,0 +1,8 @@
+{
+  "id": 2043,
+  "title": "Simple Bank System",
+  "slug": "simple-bank-system",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Design", "Simulation"],
+  "technique": "Array of balances with validity checks before each change"
+}

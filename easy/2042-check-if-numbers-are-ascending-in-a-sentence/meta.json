@@ -1,0 +1,8 @@
+{
+  "id": 2042,
+  "title": "Check if Numbers Are Ascending in a Sentence",
+  "slug": "check-if-numbers-are-ascending-in-a-sentence",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Split into tokens and track the previous number"
+}
