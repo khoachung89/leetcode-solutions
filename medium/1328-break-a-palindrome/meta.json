@@ -1,0 +1,8 @@
+{
+  "id": 1328,
+  "title": "Break a Palindrome",
+  "slug": "break-a-palindrome",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy: first non-'a' in the left half, else last char to 'b'"
+}

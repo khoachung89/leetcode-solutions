@@ -1,0 +1,8 @@
+{
+  "id": 1330,
+  "title": "Reverse Subarray To Maximize Array Value",
+  "slug": "reverse-subarray-to-maximize-array-value",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Greedy"],
+  "technique": "Boundary-pair gain analysis (max of mins vs min of maxes)"
+}

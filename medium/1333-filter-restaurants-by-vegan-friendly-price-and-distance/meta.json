@@ -1,0 +1,8 @@
+{
+  "id": 1333,
+  "title": "Filter Restaurants by Vegan-Friendly, Price and Distance",
+  "slug": "filter-restaurants-by-vegan-friendly-price-and-distance",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting"],
+  "technique": "Filter, then sort by a composite key"
+}

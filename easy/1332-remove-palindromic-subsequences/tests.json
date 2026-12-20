@@ -1,0 +1,12 @@
+{
+  "function": "removePalindromeSub",
+  "cases": [
+    {"input": ["ababa"], "output": 1},
+    {"input": ["abb"], "output": 2},
+    {"input": ["baabb"], "output": 2},
+    {"input": ["a"], "output": 1},
+    {"input": ["ab"], "output": 2},
+    {"input": ["bbbb"], "output": 1},
+    {"input": [""], "output": 0}
+  ]
+}
