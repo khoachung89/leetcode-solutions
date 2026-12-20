@@ -1,0 +1,8 @@
+{
+  "id": 1686,
+  "title": "Stone Game VI",
+  "slug": "stone-game-vi",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy", "Minimax", "Sorting", "Heap (Priority Queue)", "Game Theory", "Zero-Sum Game"],
+  "technique": "Greedy by combined value a + b"
+}

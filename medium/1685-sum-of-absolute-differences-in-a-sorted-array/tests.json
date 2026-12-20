@@ -1,0 +1,11 @@
+{
+  "function": "getSumAbsoluteDifferences",
+  "cases": [
+    {"input": [[2, 3, 5]], "output": [4, 3, 5]},
+    {"input": [[1, 4, 6, 8, 10]], "output": [24, 15, 13, 15, 21]},
+    {"input": [[7]], "output": [0]},
+    {"input": [[3, 3, 3]], "output": [0, 0, 0]},
+    {"input": [[1, 10000]], "output": [9999, 9999]},
+    {"input": [[1, 1, 2, 2, 9]], "output": [10, 10, 9, 9, 30]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1684,
+  "title": "Count the Number of Consistent Strings",
+  "slug": "count-the-number-of-consistent-strings",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String", "Bit Manipulation", "Counting"],
+  "technique": "Bitmask of allowed letters"
+}

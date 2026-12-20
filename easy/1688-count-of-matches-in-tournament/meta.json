@@ -1,0 +1,8 @@
+{
+  "id": 1688,
+  "title": "Count of Matches in Tournament",
+  "slug": "count-of-matches-in-tournament",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Math: every match eliminates one team"
+}
