@@ -1,0 +1,8 @@
+{
+  "id": 816,
+  "title": "Ambiguous Coordinates",
+  "slug": "ambiguous-coordinates",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking", "Enumeration"],
+  "technique": "Enumerate the comma split, then the valid decimal forms of each side"
+}

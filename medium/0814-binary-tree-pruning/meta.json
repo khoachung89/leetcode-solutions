@@ -1,0 +1,8 @@
+{
+  "id": 814,
+  "title": "Binary Tree Pruning",
+  "slug": "binary-tree-pruning",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Post-order DFS that drops 0-leaves bottom-up"
+}

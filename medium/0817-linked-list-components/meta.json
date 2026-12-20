@@ -1,0 +1,8 @@
+{
+  "id": 817,
+  "title": "Linked List Components",
+  "slug": "linked-list-components",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Linked List"],
+  "technique": "Hash set plus counting where a run of wanted nodes ends"
+}

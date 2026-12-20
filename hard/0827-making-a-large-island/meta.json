@@ -1,0 +1,8 @@
+{
+  "id": 827,
+  "title": "Making A Large Island",
+  "slug": "making-a-large-island",
+  "difficulty": "Hard",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Label islands with their sizes, then try each water cell with its distinct neighbours"
+}
