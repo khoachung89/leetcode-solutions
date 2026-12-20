@@ -1,0 +1,8 @@
+{
+  "id": 1681,
+  "title": "Minimum Incompatibility",
+  "slug": "minimum-incompatibility",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Dynamic Programming", "Bit Manipulation", "Bitmask"],
+  "technique": "Bitmask DP over groups with precomputed valid subsets"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1687,
+  "title": "Delivering Boxes from Storage to Ports",
+  "slug": "delivering-boxes-from-storage-to-ports",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Segment Tree", "Queue", "Heap (Priority Queue)", "Prefix Sum", "Monotonic Queue"],
+  "technique": "DP with a monotonic deque over a sliding window"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1679,
+  "title": "Max Number of K-Sum Pairs",
+  "slug": "max-number-of-k-sum-pairs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Sorting"],
+  "technique": "Hash map of unmatched values (complement counting)"
+}

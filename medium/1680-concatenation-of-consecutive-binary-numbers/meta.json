@@ -1,0 +1,8 @@
+{
+  "id": 1680,
+  "title": "Concatenation of Consecutive Binary Numbers",
+  "slug": "concatenation-of-consecutive-binary-numbers",
+  "difficulty": "Medium",
+  "tags": ["Math", "Bit Manipulation", "Simulation"],
+  "technique": "Shift-and-add with modulo, bit length grows at powers of two"
+}
