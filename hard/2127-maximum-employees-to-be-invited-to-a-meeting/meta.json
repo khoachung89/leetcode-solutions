@@ -1,0 +1,8 @@
+{
+  "id": 2127,
+  "title": "Maximum Employees to Be Invited to a Meeting",
+  "slug": "maximum-employees-to-be-invited-to-a-meeting",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Depth-First Search", "Graph Theory", "Topological Sort", "Kosaraju's Algorithm", "Tarjan's SCC Algorithm"],
+  "technique": "Functional graph: topological peel, largest cycle vs. 2-cycles with longest tails"
+}

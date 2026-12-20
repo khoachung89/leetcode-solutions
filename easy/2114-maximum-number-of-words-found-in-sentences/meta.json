@@ -1,0 +1,8 @@
+{
+  "id": 2114,
+  "title": "Maximum Number of Words Found in Sentences",
+  "slug": "maximum-number-of-words-found-in-sentences",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Count spaces per sentence"
+}

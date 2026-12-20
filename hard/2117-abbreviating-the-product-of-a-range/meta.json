@@ -1,0 +1,8 @@
+{
+  "id": 2117,
+  "title": "Abbreviating the Product of a Range",
+  "slug": "abbreviating-the-product-of-a-range",
+  "difficulty": "Hard",
+  "tags": ["Math", "Number Theory"],
+  "technique": "Count 2s and 5s, track last digits mod 10^5 and leading digits as a float"
+}

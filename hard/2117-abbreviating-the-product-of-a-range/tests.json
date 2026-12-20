@@ -1,0 +1,16 @@
+{
+  "function": "abbreviateProduct",
+  "cases": [
+    {"input": [1, 4], "output": "24e0"},
+    {"input": [2, 11], "output": "399168e2"},
+    {"input": [371, 375], "output": "7219856259e3"},
+    {"input": [1, 1], "output": "1e0"},
+    {"input": [10000, 10000], "output": "1e4"},
+    {"input": [9999, 10000], "output": "9999e4"},
+    {"input": [1, 15], "output": "1307674368e3"},
+    {"input": [1, 16], "output": "20922...89888e3"},
+    {"input": [1, 25], "output": "15511...85984e6"},
+    {"input": [5000, 10000], "output": "33655...67232e1254"},
+    {"input": [1, 10000], "output": "28462...79008e2499"}
+  ]
+}

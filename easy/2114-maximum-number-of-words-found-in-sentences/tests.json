@@ -1,0 +1,11 @@
+{
+  "function": "mostWordsFound",
+  "cases": [
+    {"input": [["alice and bob love leetcode", "i think so too", "this is great thanks very much"]], "output": 6},
+    {"input": [["please wait", "continue to fight", "continue to win"]], "output": 3},
+    {"input": [["a"]], "output": 1},
+    {"input": [["one two", "x"]], "output": 2},
+    {"input": [["same len", "also two", "ab cd"]], "output": 2},
+    {"input": [["a b c d e f g h i j"]], "output": 10}
+  ]
+}
