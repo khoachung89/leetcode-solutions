@@ -1,0 +1,15 @@
+{
+  "function": "getHappyString",
+  "cases": [
+    {"input": [1, 3], "output": "c"},
+    {"input": [1, 4], "output": ""},
+    {"input": [3, 9], "output": "cab"},
+    {"input": [1, 1], "output": "a"},
+    {"input": [2, 6], "output": "cb"},
+    {"input": [2, 7], "output": ""},
+    {"input": [10, 1], "output": "ababababab"},
+    {"input": [10, 1536], "output": "cbcbcbcbcb"},
+    {"input": [10, 1537], "output": ""},
+    {"input": [4, 13], "output": "bcab"}
+  ]
+}

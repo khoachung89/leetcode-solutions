@@ -1,0 +1,8 @@
+{
+  "id": 1419,
+  "title": "Minimum Number of Frogs Croaking",
+  "slug": "minimum-number-of-frogs-croaking",
+  "difficulty": "Medium",
+  "tags": ["String", "Counting"],
+  "technique": "Count frogs waiting at each stage of 'croak'; answer is the peak number of unfinished croaks"
+}

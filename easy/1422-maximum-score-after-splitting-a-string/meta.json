@@ -1,0 +1,8 @@
+{
+  "id": 1422,
+  "title": "Maximum Score After Splitting a String",
+  "slug": "maximum-score-after-splitting-a-string",
+  "difficulty": "Easy",
+  "tags": ["String", "Prefix Sum"],
+  "technique": "Slide the cut left to right, updating zeros-left and ones-right counts"
+}
