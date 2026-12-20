@@ -1,0 +1,8 @@
+{
+  "id": 1288,
+  "title": "Remove Covered Intervals",
+  "slug": "remove-covered-intervals",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting"],
+  "technique": "Sort by start, longest first, and track the furthest end"
+}
