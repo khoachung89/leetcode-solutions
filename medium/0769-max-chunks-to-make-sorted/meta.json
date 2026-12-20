@@ -1,0 +1,8 @@
+{
+  "id": 769,
+  "title": "Max Chunks To Make Sorted",
+  "slug": "max-chunks-to-make-sorted",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Greedy", "Sorting", "Monotonic Stack"],
+  "technique": "Prefix maximum equals index"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 763,
+  "title": "Partition Labels",
+  "slug": "partition-labels",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Two Pointers", "String", "Greedy"],
+  "technique": "Greedy scan using each letter's last occurrence"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "pyramidTransition",
+  "cases": [
+    {"input": ["BCD", ["BCC", "CDE", "CEA", "FFF"]], "output": true},
+    {"input": ["AAAA", ["AAB", "AAC", "BCD", "BBE", "DEF"]], "output": false},
+    {"input": ["AB", ["ABC"]], "output": true},
+    {"input": ["AB", ["BAC"]], "output": false},
+    {"input": ["AAAAAA", ["AAA"]], "output": true},
+    {"input": ["ABCDEF", ["ABA", "BCA", "CDA", "DEA", "EFA"]], "output": false},
+    {"input": ["ABC", ["ABD", "ABE", "BCF", "EFA", "DFB"]], "output": true}
+  ]
+}

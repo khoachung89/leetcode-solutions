@@ -1,0 +1,8 @@
+{
+  "id": 754,
+  "title": "Reach a Number",
+  "slug": "reach-a-number",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Grow the sum 1+2+...+k until it reaches the target with even excess"
+}
