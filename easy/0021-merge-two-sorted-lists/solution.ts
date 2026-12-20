@@ -1,0 +1,19 @@
+import { ListNode } from "../../tools/ts/structures";
+
+export function mergeTwoLists(list1: ListNode | null, list2: ListNode | null): ListNode | null {
+  const dummy = new ListNode();
+  let tail = dummy;
+  while (list1 && list2) {
+    if (list1.val <= list2.val) {
+      // <= keeps equal values stable
+      tail.next = list1;
+      list1 = list1.next;
+    } else {
+      tail.next = list2;
+      list2 = list2.next;
+    }
+    tail = tail.next;
+  }
+  tail.next = list1 ?? list2; // attach whatever is left
+  return dummy.next;
+}

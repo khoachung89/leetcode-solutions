@@ -1,0 +1,12 @@
+{
+  "function": "letterCombinations",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["23"], "output": ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"]},
+    {"input": [""], "output": []},
+    {"input": ["2"], "output": ["a", "b", "c"]},
+    {"input": ["7"], "output": ["p", "q", "r", "s"]},
+    {"input": ["22"], "output": ["aa", "ab", "ac", "ba", "bb", "bc", "ca", "cb", "cc"]},
+    {"input": ["79"], "output": ["pw", "px", "py", "pz", "qw", "qx", "qy", "qz", "rw", "rx", "ry", "rz", "sw", "sx", "sy", "sz"]}
+  ]
+}

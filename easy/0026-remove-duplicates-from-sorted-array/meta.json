@@ -1,0 +1,8 @@
+{
+  "id": 26,
+  "title": "Remove Duplicates from Sorted Array",
+  "slug": "remove-duplicates-from-sorted-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers"],
+  "technique": "Read/write pointers: copy each new value to the write position"
+}
