@@ -1,0 +1,8 @@
+{
+  "id": 2255,
+  "title": "Count Prefixes of a Given String",
+  "slug": "count-prefixes-of-a-given-string",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Check each word with a prefix test"
+}

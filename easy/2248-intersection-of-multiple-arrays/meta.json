@@ -1,0 +1,8 @@
+{
+  "id": 2248,
+  "title": "Intersection of Multiple Arrays",
+  "slug": "intersection-of-multiple-arrays",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting", "Counting"],
+  "technique": "Count occurrences over all arrays; keep values seen in every array"
+}
