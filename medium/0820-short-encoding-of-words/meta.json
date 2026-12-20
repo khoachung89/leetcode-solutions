@@ -1,0 +1,8 @@
+{
+  "id": 820,
+  "title": "Short Encoding of Words",
+  "slug": "short-encoding-of-words",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Trie"],
+  "technique": "Hash set: drop every word that is a proper suffix of another"
+}

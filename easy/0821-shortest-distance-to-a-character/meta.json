@@ -1,0 +1,8 @@
+{
+  "id": 821,
+  "title": "Shortest Distance to a Character",
+  "slug": "shortest-distance-to-a-character",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers", "String"],
+  "technique": "Two passes: nearest occurrence on the left, then on the right"
+}

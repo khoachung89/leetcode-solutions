@@ -1,0 +1,8 @@
+{
+  "id": 818,
+  "title": "Race Car",
+  "slug": "race-car",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Heuristic Search", "A* Search"],
+  "technique": "Bottom-up DP over distance: overshoot to 2^n - 1 or stop at 2^(n-1) - 1 and back up"
+}

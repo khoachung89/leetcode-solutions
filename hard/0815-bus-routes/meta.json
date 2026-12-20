@@ -1,0 +1,8 @@
+{
+  "id": 815,
+  "title": "Bus Routes",
+  "slug": "bus-routes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Breadth-First Search"],
+  "technique": "Level BFS where one level is one bus ride; each route expanded once"
+}

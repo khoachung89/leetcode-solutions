@@ -1,0 +1,12 @@
+{
+  "function": "shortestToChar",
+  "cases": [
+    {"input": ["loveleetcode", "e"], "output": [3, 2, 1, 0, 1, 0, 0, 1, 2, 2, 1, 0]},
+    {"input": ["aaab", "b"], "output": [3, 2, 1, 0]},
+    {"input": ["a", "a"], "output": [0]},
+    {"input": ["baaa", "b"], "output": [0, 1, 2, 3]},
+    {"input": ["bbbb", "b"], "output": [0, 0, 0, 0]},
+    {"input": ["abaaaab", "b"], "output": [1, 0, 1, 2, 2, 1, 0]},
+    {"input": ["xaaax", "x"], "output": [0, 1, 2, 1, 0]}
+  ]
+}

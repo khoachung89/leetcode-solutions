@@ -1,0 +1,8 @@
+{
+  "id": 825,
+  "title": "Friends Of Appropriate Ages",
+  "slug": "friends-of-appropriate-ages",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Counting sort by age plus prefix sums over the allowed age window"
+}

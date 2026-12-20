@@ -1,0 +1,8 @@
+{
+  "id": 824,
+  "title": "Goat Latin",
+  "slug": "goat-latin",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "String simulation word by word"
+}

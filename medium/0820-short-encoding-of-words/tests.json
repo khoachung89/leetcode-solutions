@@ -1,0 +1,13 @@
+{
+  "function": "minimumLengthEncoding",
+  "cases": [
+    {"input": [["time", "me", "bell"]], "output": 10},
+    {"input": [["t"]], "output": 2},
+    {"input": [["time", "time", "time"]], "output": 5},
+    {"input": [["me", "time"]], "output": 5},
+    {"input": [["a", "ba", "cba", "dcba"]], "output": 5},
+    {"input": [["abc", "bcd", "cde"]], "output": 12},
+    {"input": [["time", "atime", "btime"]], "output": 12},
+    {"input": [["me", "em"]], "output": 6}
+  ]
+}
