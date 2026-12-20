@@ -1,0 +1,8 @@
+{
+  "id": 2008,
+  "title": "Maximum Earnings From Taxi",
+  "slug": "maximum-earnings-from-taxi",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Dynamic Programming", "Sorting"],
+  "technique": "DP over positions with rides grouped by end point"
+}

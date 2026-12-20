@@ -1,0 +1,13 @@
+{
+  "function": "maxProduct",
+  "cases": [
+    {"input": ["leetcodecom"], "output": 9},
+    {"input": ["bb"], "output": 1},
+    {"input": ["accbcaxxcxx"], "output": 25},
+    {"input": ["ab"], "output": 1},
+    {"input": ["aaaaaaaaaaaa"], "output": 36},
+    {"input": ["abcdefghijkl"], "output": 1},
+    {"input": ["abcabcabcabc"], "output": 36},
+    {"input": ["racecarxyzz"], "output": 14}
+  ]
+}

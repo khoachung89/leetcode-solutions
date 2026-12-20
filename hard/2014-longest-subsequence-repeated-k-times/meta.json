@@ -1,0 +1,8 @@
+{
+  "id": 2014,
+  "title": "Longest Subsequence Repeated k Times",
+  "slug": "longest-subsequence-repeated-k-times",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Two Pointers", "String", "Backtracking", "Counting", "Enumeration"],
+  "technique": "BFS over candidate subsequences built from frequent characters"
+}
