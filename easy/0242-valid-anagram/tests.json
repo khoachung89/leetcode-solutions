@@ -1,0 +1,13 @@
+{
+  "function": "isAnagram",
+  "cases": [
+    {"input": ["anagram", "nagaram"], "output": true},
+    {"input": ["rat", "car"], "output": false},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["a", "ab"], "output": false},
+    {"input": ["aab", "abb"], "output": false},
+    {"input": ["listen", "silent"], "output": true},
+    {"input": ["zzzz", "zzzz"], "output": true},
+    {"input": ["abc", "abd"], "output": false}
+  ]
+}

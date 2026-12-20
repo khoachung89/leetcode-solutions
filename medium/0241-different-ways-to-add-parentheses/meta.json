@@ -1,0 +1,8 @@
+{
+  "id": 241,
+  "title": "Different Ways to Add Parentheses",
+  "slug": "different-ways-to-add-parentheses",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Dynamic Programming", "Recursion", "Memoization", "Bracket Sequences"],
+  "technique": "Divide at each operator as the last one applied, memoised on token ranges"
+}
