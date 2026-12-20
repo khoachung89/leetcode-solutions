@@ -1,0 +1,8 @@
+{
+  "id": 221,
+  "title": "Maximal Square",
+  "slug": "maximal-square",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Bottom-up DP on the square ending at each cell, one rolling row"
+}

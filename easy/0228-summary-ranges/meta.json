@@ -1,0 +1,8 @@
+{
+  "id": 228,
+  "title": "Summary Ranges",
+  "slug": "summary-ranges",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Linear scan grouping runs of consecutive values"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 224,
+  "title": "Basic Calculator",
+  "slug": "basic-calculator",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Stack", "Recursion"],
+  "technique": "Running sum with a stack saving (result, sign) at each parenthesis"
+}

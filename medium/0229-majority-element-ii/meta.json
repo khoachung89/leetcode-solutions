@@ -1,0 +1,8 @@
+{
+  "id": 229,
+  "title": "Majority Element II",
+  "slug": "majority-element-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Counting", "Boyer–Moore Majority Vote Algorithm"],
+  "technique": "Boyer-Moore voting with two candidates, then a verification pass"
+}
