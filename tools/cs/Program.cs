@@ -346,6 +346,8 @@ public static class Harness
         if (typ == "QuadNode" || t == typeof(QuadNode)) return BuildQuad(node.AsArray());
         if (typ == "NaryNode" || t == typeof(NaryNode)) return BuildNary(node.AsArray());
         if (typ == "MultilevelNode" || t == typeof(MultilevelNode)) return BuildMultilevel(node.AsArray());
+        if (typ == "Employee[]" || t == typeof(IList<Employee>) || t == typeof(List<Employee>))
+            return BuildEmployees(node.AsArray());
         if (t == typeof(TreeLinkNode)) return BuildTree(node.AsArray(), v => new TreeLinkNode(v), (p, c) => p.left = c, (p, c) => p.right = c);
         if (t == typeof(RandomListNode))
         {
@@ -448,6 +450,12 @@ public static class Harness
             case RandomListNode rl: return RandomListToArray(rl);
             case GraphNode gn: return GraphToArray(gn);
             case NestedInteger ni: return NestedToJson(ni, 0);
+            case Employee emp:
+                {
+                    var subs = new JsonArray();
+                    foreach (var x in emp.subordinates ?? new List<int>()) subs.Add(x);
+                    return new JsonArray(JsonValue.Create(emp.id), JsonValue.Create(emp.importance), subs);
+                }
             case string s: return JsonValue.Create(s);
             case char ch: return JsonValue.Create(ch.ToString());
             case IDictionary: return JsonSerializer.SerializeToNode(o, Opts);
@@ -758,6 +766,19 @@ public static class Harness
 
     // LeetCode's N-ary tree form -> root: the root value, null, then each node's children (level order)
     // followed by a null, e.g. [1, null, 3, 2, 4, null, 5, 6].
+    // LeetCode 690's form [[id, importance, [subordinate ids]], ...] -> list of Employee.
+    static List<Employee> BuildEmployees(JsonArray a)
+    {
+        var list = new List<Employee>();
+        foreach (var row in a)
+        {
+            if (row is not JsonArray r || r.Count != 3 || r[2] is not JsonArray subs)
+                throw new Exception("Employee[]: each item must be [id, importance, [subordinate ids]]");
+            list.Add(new Employee(r[0].GetValue<int>(), r[1].GetValue<int>(), subs.Select(x => x.GetValue<int>()).ToList()));
+        }
+        return list;
+    }
+
     static NaryNode BuildNary(JsonArray a)
     {
         if (a.Count == 0 || a[0] == null) return null;

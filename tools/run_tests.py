@@ -74,6 +74,10 @@ TYPES (arguments and return values; anything else is plain JSON)
                    prev null. out (return or any returned MultilevelNode): the list must be flat; it reads
                    back as its values through next, and fails if a node's prev is not the node before it
                    (null for the head) or a child pointer is not null
+  Employee[]       argument (LeetCode 690): [[id, importance, [subordinate ids]], ...] -> a list of
+                   LeetCode's Employee (fields id, importance, subordinates; tools/structures provide
+                   the class in every language, C#: IList<Employee>); an Employee reads back as
+                   [id, importance, [subordinate ids]]
   Rand7            whole input ("types": {"input": "Rand7"}, LeetCode 470): [n] -> one Solution object, its
                    method called n times; rand7() (uniform 1..7) is supplied the LeetCode way: a module
                    global in Python and JS/TS (or a factory solution(rand7) if the module exports one), the
@@ -206,6 +210,8 @@ def _py_to_in(value, typ, ctx):
         return S.build_nary(value)
     if typ == "MultilevelNode":
         return S.build_multilevel(value)
+    if typ == "Employee[]":
+        return S.build_employees(value)
     return value
 
 
@@ -272,6 +278,8 @@ def _py_to_out(value, typ=None, ctx=None):
         return S.nary_to_array(value)
     if typ == "MultilevelNode" or isinstance(value, S.MultilevelNode):
         return S.multilevel_to_array(value)
+    if isinstance(value, S.Employee):
+        return S.employee_to_array(value)
     if typ == "RandomListNode" or isinstance(value, S.RandomListNode):
         _check_deep_copy(S.random_list_nodes(value), ctx)
         return S.random_list_to_array(value)

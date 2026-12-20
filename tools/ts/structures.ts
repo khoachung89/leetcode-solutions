@@ -154,3 +154,15 @@ export class MultilevelNode {
     this.child = child === undefined ? null : child;
   }
 }
+
+// LeetCode 690's Employee: id, importance and the ids of the direct subordinates.
+export class Employee {
+  id: number;
+  importance: number;
+  subordinates: number[];
+  constructor(id?: number, importance?: number, subordinates?: number[]) {
+    this.id = id === undefined ? 0 : id;
+    this.importance = importance === undefined ? 0 : importance;
+    this.subordinates = subordinates === undefined ? [] : subordinates;
+  }
+}

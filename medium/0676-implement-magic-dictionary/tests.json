@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["MagicDictionary", "buildDict", "search", "search", "search", "search"],
+     "args": [[], [["hello", "leetcode"]], ["hello"], ["hhllo"], ["hell"], ["leetcoded"]],
+     "output": [null, null, false, true, false, false]},
+    {"ops": ["MagicDictionary", "buildDict", "search", "search", "search"],
+     "args": [[], [["hello", "hallo"]], ["hello"], ["hallo"], ["hullo"]],
+     "output": [null, null, true, true, true]},
+    {"ops": ["MagicDictionary", "buildDict", "search", "search", "search", "search"],
+     "args": [[], [["a", "b"]], ["a"], ["c"], ["ab"], ["b"]],
+     "output": [null, null, true, true, false, true]},
+    {"ops": ["MagicDictionary", "buildDict", "search", "search", "search"],
+     "args": [[], [["z"]], ["z"], ["y"], ["zz"]],
+     "output": [null, null, false, true, false]},
+    {"ops": ["MagicDictionary", "buildDict", "search", "search", "search"],
+     "args": [[], [["abc", "abd", "xyz"]], ["abc"], ["xbc"], ["xbb"]],
+     "output": [null, null, true, true, false]}
+  ]
+}

@@ -57,6 +57,30 @@ function MultilevelNode(val, prev, next, child) {
   this.child = child === undefined ? null : child;
 }
 
+// LeetCode 690's Employee: id, importance and the ids of the direct subordinates.
+function Employee(id, importance, subordinates) {
+  this.id = id === undefined ? 0 : id;
+  this.importance = importance === undefined ? 0 : importance;
+  this.subordinates = subordinates === undefined || subordinates === null ? [] : subordinates;
+}
+
+// LeetCode 690's form [[id, importance, [subordinate ids]], ...] -> list of Employee.
+function buildEmployees(rows) {
+  return rows.map((row) => {
+    if (!Array.isArray(row) || row.length !== 3 || !Array.isArray(row[2]))
+      throw new Error("Employee[]: each item must be [id, importance, [subordinate ids]]");
+    return new Employee(row[0], row[1], row[2].slice());
+  });
+}
+
+// Employee (or anything shaped like it, e.g. the TypeScript class) -> [id, importance, [subordinate ids]].
+function looksLikeEmployee(v) {
+  return v && typeof v === "object" && "id" in v && "importance" in v && "subordinates" in v;
+}
+function employeeToArray(e) {
+  return [e.id, e.importance, (e.subordinates || []).slice()];
+}
+
 const LIMIT = 1000000;
 
 // LeetCode 284's iterator interface: next() and hasNext() over a list of integers.
@@ -502,6 +526,10 @@ function rand7CallLimit(n) {
 }
 
 module.exports = {
+  Employee,
+  buildEmployees,
+  looksLikeEmployee,
+  employeeToArray,
   QuadNode,
   NaryNode,
   MultilevelNode,

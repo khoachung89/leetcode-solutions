@@ -1,0 +1,8 @@
+{
+  "id": 676,
+  "title": "Implement Magic Dictionary",
+  "slug": "implement-magic-dictionary",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Depth-First Search", "Design", "Trie"],
+  "technique": "Wildcard pattern counts in a hash map"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 677,
+  "title": "Map Sum Pairs",
+  "slug": "map-sum-pairs",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Design", "Trie"],
+  "technique": "Trie with prefix sums updated by the change in value"
+}

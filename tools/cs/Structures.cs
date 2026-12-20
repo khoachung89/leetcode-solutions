@@ -193,3 +193,18 @@ public class SolBase
 
     public int rand7() => Rand7();
 }
+
+// LeetCode 690's Employee: id, importance and the ids of the direct subordinates.
+public class Employee
+{
+    public int id;
+    public int importance;
+    public IList<int> subordinates;
+    public Employee() { subordinates = new List<int>(); }
+    public Employee(int id, int importance, IList<int> subordinates = null)
+    {
+        this.id = id;
+        this.importance = importance;
+        this.subordinates = subordinates ?? new List<int>();
+    }
+}
