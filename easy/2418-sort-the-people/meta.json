@@ -1,0 +1,8 @@
+{
+  "id": 2418,
+  "title": "Sort the People",
+  "slug": "sort-the-people",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String", "Sorting"],
+  "technique": "Sort indexes by height in descending order"
+}

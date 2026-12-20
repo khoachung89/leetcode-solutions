@@ -1,0 +1,8 @@
+{
+  "id": 2416,
+  "title": "Sum of Prefix Scores of Strings",
+  "slug": "sum-of-prefix-scores-of-strings",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Trie", "Counting"],
+  "technique": "Trie with a pass-through counter on every node"
+}

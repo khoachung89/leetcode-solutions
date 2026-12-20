@@ -1,0 +1,8 @@
+{
+  "id": 2423,
+  "title": "Remove Letter To Equalize Frequency",
+  "slug": "remove-letter-to-equalize-frequency",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Count letters, then try removing each letter once"
+}
