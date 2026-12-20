@@ -1,0 +1,8 @@
+{
+  "id": 1131,
+  "title": "Maximum of Absolute Value Expression",
+  "slug": "maximum-of-absolute-value-expression",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Expand absolute values into 4 sign cases, max minus min"
+}

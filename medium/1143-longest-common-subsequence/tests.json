@@ -1,0 +1,14 @@
+{
+  "function": "longestCommonSubsequence",
+  "cases": [
+    {"input": ["abcde", "ace"], "output": 3},
+    {"input": ["abc", "abc"], "output": 3},
+    {"input": ["abc", "def"], "output": 0},
+    {"input": ["a", "a"], "output": 1},
+    {"input": ["a", "b"], "output": 0},
+    {"input": ["bl", "yby"], "output": 1},
+    {"input": ["ezupkr", "ubmrapg"], "output": 2},
+    {"input": ["aaaa", "aa"], "output": 2},
+    {"input": ["abcba", "abcbcba"], "output": 5}
+  ]
+}
