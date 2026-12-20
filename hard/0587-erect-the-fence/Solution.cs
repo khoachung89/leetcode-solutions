@@ -7,7 +7,7 @@ public class Solution
         // When every point is collinear both chains hold all of them, so merge without duplicates.
         var seen = new HashSet<(int, int)>();
         var result = new List<int[]>();
-        foreach (var p in Chain(pts).Concat(Chain(pts.Reverse())))
+        foreach (var p in Chain(pts).Concat(Chain(Enumerable.Reverse(pts))))
             if (seen.Add((p[0], p[1]))) result.Add(p);
         return result.ToArray();
     }
