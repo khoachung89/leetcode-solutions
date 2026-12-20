@@ -1,0 +1,8 @@
+{
+  "id": 377,
+  "title": "Combination Sum IV",
+  "slug": "combination-sum-iv",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Bottom-up DP over the target, counting ordered sequences"
+}

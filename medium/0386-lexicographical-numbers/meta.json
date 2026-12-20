@@ -1,0 +1,8 @@
+{
+  "id": 386,
+  "title": "Lexicographical Numbers",
+  "slug": "lexicographical-numbers",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Trie"],
+  "technique": "Iterative pre-order walk of the implicit digit trie"
+}

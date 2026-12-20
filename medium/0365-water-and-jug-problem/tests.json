@@ -1,0 +1,17 @@
+{
+  "function": "canMeasureWater",
+  "cases": [
+    {"input": [3, 5, 4], "output": true},
+    {"input": [2, 6, 5], "output": false},
+    {"input": [1, 2, 3], "output": true},
+    {"input": [4, 6, 0], "output": true},
+    {"input": [4, 6, 11], "output": false},
+    {"input": [6, 9, 15], "output": true},
+    {"input": [7, 11, 1], "output": true},
+    {"input": [2, 4, 3], "output": false},
+    {"input": [1, 1, 2], "output": true},
+    {"input": [13, 17, 29], "output": true},
+    {"input": [1000000, 999999, 1999999], "output": true},
+    {"input": [1000000, 500000, 750000], "output": false}
+  ]
+}

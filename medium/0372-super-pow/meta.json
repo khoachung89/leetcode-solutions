@@ -1,0 +1,8 @@
+{
+  "id": 372,
+  "title": "Super Pow",
+  "slug": "super-pow",
+  "difficulty": "Medium",
+  "tags": ["Math", "Divide and Conquer", "Euler's Totient Function", "Euler's Theorem"],
+  "technique": "Modular exponentiation digit by digit (Horner on the exponent)"
+}
