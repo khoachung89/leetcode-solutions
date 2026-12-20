@@ -269,6 +269,9 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["gardenColors", n, paths]` | a list of `n` values, each in `1..4`, in which the two gardens of every path (1-based `[x, y]`) differ (1042) |
 | `["noAdjacentEqualList", nums]` | a permutation of the integer list `nums` with no two equal neighbours (1054; for a string use `noAdjacentEqual`) |
 | `["shortestSupersequence", a, b]` | a string that has both `a` and `b` as subsequences and the shortest possible length, `len(a) + len(b) - LCS(a, b)` (1092) |
+| `["splitParentheses", seq]` | a list of `len(seq)` labels, each `0` or `1`, such that the characters marked `0` and those marked `1` each form a valid parentheses string and the larger of their two depths is `ceil(depth(seq) / 2)`, the smallest possible (1111) |
+| `["alphabetBoardPath", target]` | a string of moves `U`, `D`, `L`, `R`, `!` that starts on `'a'` of LeetCode 1138's board (rows `abcde` ... `uvwxy`, then a last row holding only `z`), never leaves the board, spells `target` with its `!` marks and has the shortest length: the Manhattan distances between consecutive letters (starting from `'a'`) plus `len(target)` (1138) |
+| `["zeroSumRemoval", values]` | with a `ListNode` return (read back as its values): a list that repeatedly removing consecutive zero-sum runs from `values` can leave, with no zero-sum run left in it. Reachable means `values` with some gaps taken out, each gap (before the first kept item, between two kept items, after the last) summing to zero (1171) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

@@ -1,0 +1,17 @@
+{
+  "function": "alphabetBoardPath",
+  "cases": [
+    {"input": ["leet"], "output": {"$check": ["alphabetBoardPath", "leet"]}},
+    {"input": ["code"], "output": {"$check": ["alphabetBoardPath", "code"]}},
+    {"input": ["z"], "output": {"$check": ["alphabetBoardPath", "z"]}},
+    {"input": ["zdz"], "output": {"$check": ["alphabetBoardPath", "zdz"]}},
+    {"input": ["a"], "output": "!"},
+    {"input": ["aaa"], "output": "!!!"},
+    {"input": ["ez"], "output": {"$check": ["alphabetBoardPath", "ez"]}},
+    {"input": ["ze"], "output": {"$check": ["alphabetBoardPath", "ze"]}},
+    {"input": ["uzu"], "output": {"$check": ["alphabetBoardPath", "uzu"]}},
+    {"input": ["yzy"], "output": {"$check": ["alphabetBoardPath", "yzy"]}},
+    {"input": ["zz"], "output": {"$check": ["alphabetBoardPath", "zz"]}},
+    {"input": ["thequickbrownfoxjumpsoverthelazydog"], "output": {"$check": ["alphabetBoardPath", "thequickbrownfoxjumpsoverthelazydog"]}}
+  ]
+}

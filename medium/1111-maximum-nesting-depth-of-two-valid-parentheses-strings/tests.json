@@ -1,0 +1,14 @@
+{
+  "function": "maxDepthAfterSplit",
+  "cases": [
+    {"input": ["(()())"], "output": {"$check": ["splitParentheses", "(()())"]}},
+    {"input": ["()(())()"], "output": {"$check": ["splitParentheses", "()(())()"]}},
+    {"input": ["()"], "output": {"$check": ["splitParentheses", "()"]}},
+    {"input": ["((()))"], "output": {"$check": ["splitParentheses", "((()))"]}},
+    {"input": ["(((())))()"], "output": {"$check": ["splitParentheses", "(((())))()"]}},
+    {"input": ["(())(())"], "output": {"$check": ["splitParentheses", "(())(())"]}},
+    {"input": ["()()()"], "output": {"$check": ["splitParentheses", "()()()"]}},
+    {"input": ["((((((((((()))))))))))"], "output": {"$check": ["splitParentheses", "((((((((((()))))))))))"]}},
+    {"input": ["(()(()(())))"], "output": {"$check": ["splitParentheses", "(()(()(())))"]}}
+  ]
+}

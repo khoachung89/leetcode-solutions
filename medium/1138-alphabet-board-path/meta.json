@@ -1,0 +1,8 @@
+{
+  "id": 1138,
+  "title": "Alphabet Board Path",
+  "slug": "alphabet-board-path",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String"],
+  "technique": "Grid coordinates with a safe move order"
+}

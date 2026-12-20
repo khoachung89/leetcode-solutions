@@ -1,0 +1,8 @@
+{
+  "id": 1111,
+  "title": "Maximum Nesting Depth of Two Valid Parentheses Strings",
+  "slug": "maximum-nesting-depth-of-two-valid-parentheses-strings",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Bracket Sequences"],
+  "technique": "Split by parity of nesting level"
+}

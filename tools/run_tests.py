@@ -192,6 +192,15 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    neighbours (1054; for strings use noAdjacentEqual)
       ["shortestSupersequence", a, b]  a string with a and b as subsequences and length
                                    len(a) + len(b) - LCS(a, b) (1092)
+      ["splitParentheses", seq]    one 0/1 label per character of seq, the characters marked 0 and those
+                                   marked 1 each a valid parentheses string, the larger of their depths
+                                   ceil(depth(seq) / 2) (1111)
+      ["alphabetBoardPath", target]  a string of U/D/L/R/! moves from 'a' on 1138's board (last row
+                                   only 'z') that never leaves it, whose '!' marks spell target, of the
+                                   shortest length: summed Manhattan distances + len(target) (1138)
+      ["zeroSumRemoval", values]   (ListNode return, read back as values) a list left by removing
+                                   consecutive zero-sum runs of values (values with gaps taken out,
+                                   every gap summing to zero) that has no zero-sum run left (1171)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -1272,6 +1281,118 @@ def _v_shortest_supersequence(got, params, sigmas):
     return None
 
 
+def _paren_depth(s):
+    """Nesting depth of a valid parentheses string, or None when s is not one."""
+    depth = best = 0
+    for ch in s:
+        depth += 1 if ch == "(" else -1
+        if depth < 0:
+            return None
+        best = max(best, depth)
+    return best if depth == 0 else None
+
+
+def _v_split_parentheses(got, params, sigmas):
+    """[seq]: (seq a valid parentheses string) a list of len(seq) values, each 0 or 1, such that the
+    characters marked 0 and those marked 1 each form a valid parentheses string and the larger of their
+    two depths is ceil(depth(seq) / 2), the smallest possible (1111)."""
+    (seq,) = params
+    if _paren_depth(seq) is None:
+        raise ValueError(f"seq = {_short(seq)} is not a valid parentheses string")
+    if not (isinstance(got, list) and all(v in (0, 1) and not isinstance(v, bool) for v in got)):
+        return f"got {_short(got)}, want a list of 0s and 1s"
+    if len(got) != len(seq):
+        return f"got {len(got)} labels, want one per character of seq ({len(seq)})"
+    depths = []
+    for part in (0, 1):
+        sub = "".join(ch for ch, g in zip(seq, got) if g == part)
+        d = _paren_depth(sub)
+        if d is None:
+            return f"got {_short(got)}: the characters marked {part} give {_short(sub)}, not a valid parentheses string"
+        depths.append(d)
+    want = (_paren_depth(seq) + 1) // 2
+    if max(depths) != want:
+        return (f"got {_short(got)}: depths {depths[0]} (marked 0) and {depths[1]} (marked 1), but the larger "
+                f"can be {want} (half the depth {_paren_depth(seq)} of seq, rounded up)")
+    return None
+
+
+ALPHABET_BOARD = ["abcde", "fghij", "klmno", "pqrst", "uvwxy", "z"]
+
+
+def _v_alphabet_board_path(got, params, sigmas):
+    """[target]: a string over U, D, L, R and !, starting on 'a' at the top left of LeetCode 1138's board
+    (rows "abcde", "fghij", "klmno", "pqrst", "uvwxy", "z"), that never leaves the board (the last row holds
+    only 'z'), whose '!' marks spell target, and whose length is the sum of the Manhattan distances
+    between consecutive letters (starting from 'a') plus len(target), the fewest moves possible (1138)."""
+    (target,) = params
+    pos = {ch: (r, c) for r, row in enumerate(ALPHABET_BOARD) for c, ch in enumerate(row)}
+    if not (isinstance(target, str) and all(ch in pos for ch in target)):
+        raise ValueError(f"target = {_short(target)} must be lowercase letters")
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    steps = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
+    r = c = 0
+    spelled = []
+    for i, mv in enumerate(got):
+        if mv == "!":
+            spelled.append(ALPHABET_BOARD[r][c])
+            if "".join(spelled) != target[:len(spelled)]:
+                return f"got {_short(got)}: the '!' at index {i} adds {ALPHABET_BOARD[r][c]!r}, spelling {_short(''.join(spelled))}, not a prefix of {_short(target)}"
+            continue
+        if mv not in steps:
+            return f"got {_short(got)}: character {mv!r} at index {i} is not one of U, D, L, R, !"
+        r, c = r + steps[mv][0], c + steps[mv][1]
+        if not (0 <= r < len(ALPHABET_BOARD) and 0 <= c < len(ALPHABET_BOARD[r])):
+            return f"got {_short(got)}: move {mv!r} at index {i} leaves the board (row {r}, column {c})"
+    if "".join(spelled) != target:
+        return f"got {_short(got)}: it spells {_short(''.join(spelled))}, want {_short(target)}"
+    want = len(target)
+    prev = (0, 0)
+    for ch in target:
+        want += abs(pos[ch][0] - prev[0]) + abs(pos[ch][1] - prev[1])
+        prev = pos[ch]
+    if len(got) != want:
+        return f"got {_short(got)} of length {len(got)}, but the shortest path has length {want}"
+    return None
+
+
+def _v_zero_sum_removal(got, params, sigmas):
+    """[values]: (a ListNode return, read back as its values) a list that removing consecutive
+    zero-sum runs from values, again and again, can leave, and that has no consecutive run summing to
+    zero left (1171). A result is reachable exactly when it is values with some gaps taken out, every
+    gap (before the first kept item, between two, after the last) summing to zero: each removal lies
+    inside one gap, and a zero-sum gap goes in one removal. The validator matches the items greedily
+    at the earliest index whose prefix sum is the result's prefix sum so far."""
+    (values,) = params
+    why = _int_list(got)
+    if why:
+        return why
+    seen = {0}
+    run = 0
+    for i, v in enumerate(got):
+        run += v
+        if run in seen:
+            return f"got {_short(got)}: a consecutive run ending at index {i} sums to zero, so it should be removed too"
+        seen.add(run)
+    prefix = [0]
+    for v in values:
+        prefix.append(prefix[-1] + v)
+    i = 0  # next index of values that may be kept
+    want = 0  # prefix sum of got so far: the prefix sum of values just before the next kept item
+    for t, v in enumerate(got):
+        while i < len(values) and not (prefix[i] == want and values[i] == v):
+            i += 1
+        if i == len(values):
+            return (f"got {_short(got)}: item {t} ({v}) cannot be kept with only zero-sum runs of "
+                    f"{_short(values)} removed before it")
+        want += v
+        i += 1
+    if prefix[-1] != want:
+        return f"got {_short(got)}: what follows its last item in {_short(values)} does not sum to zero"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1293,6 +1414,9 @@ VALIDATORS = {  # name -> (function, number of params)
     "gardenColors": (_v_garden_colors, 2),
     "noAdjacentEqualList": (_v_no_adjacent_equal_list, 1),
     "shortestSupersequence": (_v_shortest_supersequence, 2),
+    "splitParentheses": (_v_split_parentheses, 1),
+    "alphabetBoardPath": (_v_alphabet_board_path, 1),
+    "zeroSumRemoval": (_v_zero_sum_removal, 1),
 }
 
 
