@@ -1,0 +1,8 @@
+{
+  "id": 1566,
+  "title": "Detect Pattern of Length M Repeated K or More Times",
+  "slug": "detect-pattern-of-length-m-repeated-k-or-more-times",
+  "difficulty": "Easy",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Count a run of arr[i] == arr[i + m] reaching m * (k - 1)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1560,
+  "title": "Most Visited Sector in a Circular Track",
+  "slug": "most-visited-sector-in-a-circular-track",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Only the first and last sectors matter: full laps cancel out"
+}

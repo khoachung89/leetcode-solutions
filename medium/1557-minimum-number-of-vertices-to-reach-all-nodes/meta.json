@@ -1,0 +1,8 @@
+{
+  "id": 1557,
+  "title": "Minimum Number of Vertices to Reach All Nodes",
+  "slug": "minimum-number-of-vertices-to-reach-all-nodes",
+  "difficulty": "Medium",
+  "tags": ["Graph Theory", "Directed Acyclic Graph"],
+  "technique": "Collect the vertices with in-degree zero"
+}

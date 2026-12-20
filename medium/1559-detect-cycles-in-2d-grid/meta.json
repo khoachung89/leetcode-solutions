@@ -1,0 +1,8 @@
+{
+  "id": 1559,
+  "title": "Detect Cycles in 2D Grid",
+  "slug": "detect-cycles-in-2d-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Union-find over same-letter neighbours; an edge inside one set closes a cycle"
+}

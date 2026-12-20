@@ -1,0 +1,12 @@
+{
+  "function": "thousandSeparator",
+  "cases": [
+    {"input": [987], "output": "987"},
+    {"input": [1234], "output": "1.234"},
+    {"input": [0], "output": "0"},
+    {"input": [1000], "output": "1.000"},
+    {"input": [123456789], "output": "123.456.789"},
+    {"input": [2147483647], "output": "2.147.483.647"},
+    {"input": [100000], "output": "100.000"}
+  ]
+}

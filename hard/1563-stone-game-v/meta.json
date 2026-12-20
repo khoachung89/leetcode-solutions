@@ -1,0 +1,8 @@
+{
+  "id": 1563,
+  "title": "Stone Game V",
+  "slug": "stone-game-v",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Game Theory"],
+  "technique": "Interval DP with prefix maxima and a moving balance point, O(n^2)"
+}
