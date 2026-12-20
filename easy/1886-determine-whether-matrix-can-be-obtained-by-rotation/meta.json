@@ -1,0 +1,8 @@
+{
+  "id": 1886,
+  "title": "Determine Whether Matrix Can Be Obtained By Rotation",
+  "slug": "determine-whether-matrix-can-be-obtained-by-rotation",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Compare all four rotations through index formulas in one pass"
+}
