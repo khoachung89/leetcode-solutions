@@ -1,0 +1,8 @@
+{
+  "id": 991,
+  "title": "Broken Calculator",
+  "slug": "broken-calculator",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy in reverse: halve the target when even, else add 1"
+}

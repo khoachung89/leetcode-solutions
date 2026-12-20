@@ -1,0 +1,8 @@
+{
+  "id": 996,
+  "title": "Number of Squareful Arrays",
+  "slug": "number-of-squareful-arrays",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Bitmask"],
+  "technique": "Backtracking over distinct permutations with square-sum pruning"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 990,
+  "title": "Satisfiability of Equality Equations",
+  "slug": "satisfiability-of-equality-equations",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Union-Find", "Graph Theory"],
+  "technique": "Union-find: merge on ==, then check every !="
+}

@@ -1,0 +1,8 @@
+{
+  "id": 994,
+  "title": "Rotting Oranges",
+  "slug": "rotting-oranges",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Matrix"],
+  "technique": "Multi-source BFS, one level per minute"
+}

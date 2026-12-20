@@ -1,0 +1,8 @@
+{
+  "id": 987,
+  "title": "Vertical Order Traversal of a Binary Tree",
+  "slug": "vertical-order-traversal-of-a-binary-tree",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Tree", "Depth-First Search", "Breadth-First Search", "Sorting", "Binary Tree"],
+  "technique": "DFS with coordinates, then sort by (column, row, value)"
+}
