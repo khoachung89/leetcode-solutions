@@ -1,0 +1,8 @@
+{
+  "id": 1569,
+  "title": "Number of Ways to Reorder Array to Get Same BST",
+  "slug": "number-of-ways-to-reorder-array-to-get-same-bst",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Divide and Conquer", "Dynamic Programming", "Tree", "Union-Find", "Binary Search Tree", "Memoization", "Combinatorics", "Binary Tree", "Fermat's Little Theorem"],
+  "technique": "Divide and conquer with binomial interleavings"
+}

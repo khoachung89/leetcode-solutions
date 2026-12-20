@@ -1,0 +1,8 @@
+{
+  "id": 1575,
+  "title": "Count All Possible Routes",
+  "slug": "count-all-possible-routes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Memoization"],
+  "technique": "DP over (city, fuel left)"
+}

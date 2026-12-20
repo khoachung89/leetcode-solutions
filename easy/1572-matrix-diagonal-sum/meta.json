@@ -1,0 +1,8 @@
+{
+  "id": 1572,
+  "title": "Matrix Diagonal Sum",
+  "slug": "matrix-diagonal-sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Index arithmetic on both diagonals"
+}

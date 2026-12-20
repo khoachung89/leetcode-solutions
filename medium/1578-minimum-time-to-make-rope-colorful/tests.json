@@ -1,0 +1,12 @@
+{
+  "function": "minCost",
+  "cases": [
+    {"input": ["abaac", [1, 2, 3, 4, 5]], "output": 3},
+    {"input": ["abc", [1, 2, 3]], "output": 0},
+    {"input": ["aabaa", [1, 2, 3, 4, 1]], "output": 2},
+    {"input": ["a", [7]], "output": 0},
+    {"input": ["aaaa", [4, 1, 9, 2]], "output": 7},
+    {"input": ["bbbaab", [3, 5, 10, 7, 7, 1]], "output": 15},
+    {"input": ["abab", [10, 10, 10, 10]], "output": 0}
+  ]
+}
