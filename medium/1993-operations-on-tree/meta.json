@@ -1,0 +1,8 @@
+{
+  "id": 1993,
+  "title": "Operations on Tree",
+  "slug": "operations-on-tree",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Tree", "Depth-First Search", "Breadth-First Search", "Design"],
+  "technique": "Lock owner array, ancestor walk and subtree DFS"
+}

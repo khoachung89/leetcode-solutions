@@ -1,0 +1,8 @@
+{
+  "id": 1992,
+  "title": "Find All Groups of Farmland",
+  "slug": "find-all-groups-of-farmland",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Matrix"],
+  "technique": "Detect rectangle top-left corners, then extend"
+}

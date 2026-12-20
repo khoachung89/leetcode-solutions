@@ -1,0 +1,8 @@
+{
+  "id": 1998,
+  "title": "GCD Sort of an Array",
+  "slug": "gcd-sort-of-an-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Union-Find", "Sorting", "Number Theory", "Prime Factorization", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Union-find over prime factors (SPF sieve)"
+}

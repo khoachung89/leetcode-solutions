@@ -1,0 +1,12 @@
+{
+  "function": "reversePrefix",
+  "cases": [
+    {"input": ["abcdefd", "d"], "output": "dcbaefd"},
+    {"input": ["xyxzxe", "z"], "output": "zxyxxe"},
+    {"input": ["abcd", "z"], "output": "abcd"},
+    {"input": ["a", "a"], "output": "a"},
+    {"input": ["abc", "a"], "output": "abc"},
+    {"input": ["abc", "c"], "output": "cba"},
+    {"input": ["aaab", "b"], "output": "baaa"}
+  ]
+}

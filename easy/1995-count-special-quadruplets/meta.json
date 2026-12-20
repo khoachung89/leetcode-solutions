@@ -1,0 +1,8 @@
+{
+  "id": 1995,
+  "title": "Count Special Quadruplets",
+  "slug": "count-special-quadruplets",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Enumeration"],
+  "technique": "Meet in the middle: count d - c, match a + b"
+}

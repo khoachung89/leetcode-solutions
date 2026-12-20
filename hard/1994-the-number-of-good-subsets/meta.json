@@ -1,0 +1,8 @@
+{
+  "id": 1994,
+  "title": "The Number of Good Subsets",
+  "slug": "the-number-of-good-subsets",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Dynamic Programming", "Bit Manipulation", "Counting", "Number Theory", "Bitmask", "Sieve Theory"],
+  "technique": "Bitmask DP over the 10 primes below 30"
+}
