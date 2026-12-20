@@ -1,0 +1,11 @@
+{
+  "function": "numOfStrings",
+  "cases": [
+    {"input": [["a", "abc", "bc", "d"], "abc"], "output": 3},
+    {"input": [["a", "b", "c"], "aaaaabbbbb"], "output": 2},
+    {"input": [["a", "a", "a"], "ab"], "output": 3},
+    {"input": [["x"], "y"], "output": 0},
+    {"input": [["abc"], "abc"], "output": 1},
+    {"input": [["abcd", "cb", "ba"], "abc"], "output": 0}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1970,
+  "title": "Last Day Where You Can Still Cross",
+  "slug": "last-day-where-you-can-still-cross",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Reverse time + Union-Find with virtual top and bottom nodes"
+}

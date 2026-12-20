@@ -1,0 +1,8 @@
+{
+  "id": 1971,
+  "title": "Find if Path Exists in Graph",
+  "slug": "find-if-path-exists-in-graph",
+  "difficulty": "Easy",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "Union-Find connectivity"
+}
