@@ -1,0 +1,12 @@
+{
+  "function": "countCollisions",
+  "cases": [
+    {"input": ["RLRSLL"], "output": 5},
+    {"input": ["LLRR"], "output": 0},
+    {"input": ["S"], "output": 0},
+    {"input": ["RL"], "output": 2},
+    {"input": ["RRRSLLL"], "output": 6},
+    {"input": ["LRSRL"], "output": 3},
+    {"input": ["SSRSSRLLRSLLRSRSSRLRRRRLLRRLSSRR"], "output": 20}
+  ]
+}

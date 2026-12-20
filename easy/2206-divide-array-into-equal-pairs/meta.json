@@ -1,0 +1,8 @@
+{
+  "id": 2206,
+  "title": "Divide Array Into Equal Pairs",
+  "slug": "divide-array-into-equal-pairs",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Bit Manipulation", "Counting"],
+  "technique": "Counting: every value must occur an even number of times"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2211,
+  "title": "Count Collisions on a Road",
+  "slug": "count-collisions-on-a-road",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Simulation"],
+  "technique": "Trim escaping cars at both ends, count the remaining movers"
+}

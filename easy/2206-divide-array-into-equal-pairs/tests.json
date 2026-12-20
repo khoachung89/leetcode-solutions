@@ -1,0 +1,11 @@
+{
+  "function": "divideArray",
+  "cases": [
+    {"input": [[3, 2, 3, 2, 2, 2]], "output": true},
+    {"input": [[1, 2, 3, 4]], "output": false},
+    {"input": [[7, 7]], "output": true},
+    {"input": [[1, 1, 1, 1, 1, 2]], "output": false},
+    {"input": [[500, 1, 500, 1]], "output": true},
+    {"input": [[5, 5, 5, 6]], "output": false}
+  ]
+}

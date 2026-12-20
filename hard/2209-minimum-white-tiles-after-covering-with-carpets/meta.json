@@ -1,0 +1,8 @@
+{
+  "id": 2209,
+  "title": "Minimum White Tiles After Covering With Carpets",
+  "slug": "minimum-white-tiles-after-covering-with-carpets",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Prefix Sum"],
+  "technique": "DP over prefix length and carpets used"
+}
