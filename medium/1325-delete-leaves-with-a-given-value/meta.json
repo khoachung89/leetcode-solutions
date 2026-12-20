@@ -1,0 +1,8 @@
+{
+  "id": 1325,
+  "title": "Delete Leaves With a Given Value",
+  "slug": "delete-leaves-with-a-given-value",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Post-order pruning"
+}

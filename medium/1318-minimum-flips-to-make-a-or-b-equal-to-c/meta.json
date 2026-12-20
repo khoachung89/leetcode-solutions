@@ -1,0 +1,8 @@
+{
+  "id": 1318,
+  "title": "Minimum Flips to Make a OR b Equal to c",
+  "slug": "minimum-flips-to-make-a-or-b-equal-to-c",
+  "difficulty": "Medium",
+  "tags": ["Bit Manipulation"],
+  "technique": "Independent per-bit counting"
+}

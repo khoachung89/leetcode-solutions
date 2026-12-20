@@ -1,0 +1,8 @@
+{
+  "id": 1315,
+  "title": "Sum of Nodes with Even-Valued Grandparent",
+  "slug": "sum-of-nodes-with-even-valued-grandparent",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "DFS carrying parent and grandparent parity"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "maximum69Number",
+  "cases": [
+    {"input": [9669], "output": 9969},
+    {"input": [9996], "output": 9999},
+    {"input": [9999], "output": 9999},
+    {"input": [6], "output": 9},
+    {"input": [9], "output": 9},
+    {"input": [6666], "output": 9666},
+    {"input": [9696], "output": 9996}
+  ]
+}

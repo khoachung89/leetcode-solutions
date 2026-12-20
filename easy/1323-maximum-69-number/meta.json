@@ -1,0 +1,8 @@
+{
+  "id": 1323,
+  "title": "Maximum 69 Number",
+  "slug": "maximum-69-number",
+  "difficulty": "Easy",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy: flip the most significant 6"
+}

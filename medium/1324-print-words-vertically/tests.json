@@ -1,0 +1,12 @@
+{
+  "function": "printVertically",
+  "cases": [
+    {"input": ["HOW ARE YOU"], "output": ["HAY", "ORO", "WEU"]},
+    {"input": ["TO BE OR NOT TO BE"], "output": ["TBONTB", "OEROOE", "   T"]},
+    {"input": ["CONTEST IS COMING"], "output": ["CIC", "OSO", "N M", "T I", "E N", "S G", "T"]},
+    {"input": ["A"], "output": ["A"]},
+    {"input": ["HELLO"], "output": ["H", "E", "L", "L", "O"]},
+    {"input": ["A B C"], "output": ["ABC"]},
+    {"input": ["AB C DEF"], "output": ["ACD", "B E", "  F"]}
+  ]
+}
