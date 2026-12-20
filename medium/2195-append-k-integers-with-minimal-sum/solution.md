@@ -10,7 +10,7 @@ Pick `k` distinct positive integers that do not already occur in `nums`, as chea
 
 Greedily, the best choice is the `k` smallest positive integers missing from `nums`. With `k` up to 10^8 we cannot list them one by one, but we can count them in bulk.
 
-Start by assuming the answer is `1 + 2 + ... + k = k(k+1)/2`, the window `[1, top]` with `top = k`. Now go through the distinct values of `nums` in increasing order. A value `x <= top` sits inside the window, so it cannot be used: drop it from the sum and pull in the next number after the window, `top + 1`, which is guaranteed free (all values of `nums` up to `top` have been handled and the next one is larger than `x`). The sum changes by `(top + 1) - x` and `top` grows by 1. As soon as a value is larger than `top`, every later value is too, so we stop.
+Start by assuming the answer is `1 + 2 + ... + k = k(k+1)/2`, the window `[1, top]` with `top = k`. Now go through the distinct values of `nums` in increasing order. A value `x <= top` sits inside the window, so it cannot be used: drop it from the sum and pull in the next number after the window, `top + 1`. The sum changes by `(top + 1) - x` and `top` grows by 1. If `top + 1` is itself in `nums`, it is the very next distinct value in the sorted order, so the next iteration swaps it out in turn; when the loop stops, the window holds only free numbers. As soon as a value is larger than `top`, every later value is too, so we stop.
 
 Duplicates must be removed first, otherwise one taken value would be "swapped out" twice.
 
