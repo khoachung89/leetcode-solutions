@@ -1,0 +1,8 @@
+{
+  "id": 2382,
+  "title": "Maximum Segment Sum After Removals",
+  "slug": "maximum-segment-sum-after-removals",
+  "difficulty": "Hard",
+  "tags": ["Array", "Union-Find", "Prefix Sum", "Ordered Set"],
+  "technique": "Reverse the removals and merge segments with union-find"
+}

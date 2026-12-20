@@ -1,0 +1,8 @@
+{
+  "id": 2385,
+  "title": "Amount of Time for Binary Tree to Be Infected",
+  "slug": "amount-of-time-for-binary-tree-to-be-infected",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Parent map, then BFS from the start node"
+}

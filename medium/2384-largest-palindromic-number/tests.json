@@ -1,0 +1,13 @@
+{
+  "function": "largestPalindromic",
+  "cases": [
+    {"input": ["444947137"], "output": "7449447"},
+    {"input": ["00009"], "output": "9"},
+    {"input": ["0"], "output": "0"},
+    {"input": ["00"], "output": "0"},
+    {"input": ["00011"], "output": "10001"},
+    {"input": ["1234"], "output": "4"},
+    {"input": ["9988007"], "output": "9807089"},
+    {"input": ["0000"], "output": "0"}
+  ]
+}

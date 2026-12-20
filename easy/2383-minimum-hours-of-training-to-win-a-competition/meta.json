@@ -1,0 +1,8 @@
+{
+  "id": 2383,
+  "title": "Minimum Hours of Training to Win a Competition",
+  "slug": "minimum-hours-of-training-to-win-a-competition",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: energy from the total, experience topped up just in time"
+}
