@@ -49,6 +49,7 @@ flowchart TD
 | 65 | [Valid Number](#p0065) | Khó | Single scan with flags for digit, dot and exponent |
 | 67 | [Add Binary](#p0067) | Trung bình | Column addition from the right with a carry bit |
 | 68 | [Text Justification](#p0068) | Khó | Greedy line packing, then spread spaces with divmod (extra to the left) |
+| 214 | [Shortest Palindrome](#p0214) | Khó | KMP failure function on s + '#' + reverse(s) |
 
 ---
 
@@ -123,7 +124,7 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 
 - [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm số đoạn palindrome; cùng cách mở rộng từ tâm, mỗi bước mở rộng là một đoạn.
 - [516. Longest Palindromic Subsequence](https://leetcode.com/problems/longest-palindromic-subsequence/): dãy con (không liên tiếp) nên phải dùng quy hoạch động.
-- [214. Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/): thêm ký tự vào đầu chuỗi; giải đẹp bằng bảng LPS của KMP ([28. Find the Index of the First Occurrence in a String](#p0028)).
+- [214. Shortest Palindrome](#p0214): thêm ký tự vào đầu chuỗi; giải đẹp bằng bảng LPS của KMP ([28. Find the Index of the First Occurrence in a String](#p0028)).
 - [131. Palindrome Partitioning](09-quay-lui.md#p0131): chia chuỗi thành các palindrome, kết hợp quay lui với bảng palindrome.
 
 ### Bài liên quan (cùng tag)
@@ -376,17 +377,17 @@ flowchart TD
 
 - [459. Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/): dùng `lps[m-1]` để biết chuỗi có lặp từ một khối nhỏ hơn không.
 - [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): đáp án chính là `lps` của phần tử cuối.
-- [214. Shortest Palindrome](https://leetcode.com/problems/shortest-palindrome/): chạy hàm tiền tố trên `s + '#' + reverse(s)`.
+- [214. Shortest Palindrome](#p0214): chạy hàm tiền tố trên `s + '#' + reverse(s)`.
 - [686. Repeated String Match](https://leetcode.com/problems/repeated-string-match/): lặp văn bản đủ số lần rồi tìm mẫu, kết hợp với so khớp nhanh.
 
 ### Bài liên quan (cùng tag)
 
+- [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 - [5. Longest Palindromic Substring](#p0005) (String, Two Pointers)
 - [125. Valid Palindrome](02-hai-con-tro.md#p0125) (String, Two Pointers)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [6. Zigzag Conversion](#p0006) (String)
-- [8. String to Integer (atoi)](#p0008) (String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](02-hai-con-tro.md#p0165) (String, Two Pointers)
 
 ---
 
@@ -545,8 +546,8 @@ flowchart LR
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
 - [68. Text Justification](#p0068) (Simulation, String)
-- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Math, String)
+- [168. Excel Sheet Column Title](05-toan-va-bit.md#p0168) (Math, String)
 
 ---
 
@@ -608,7 +609,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [151. Reverse Words in a String](https://leetcode.com/problems/reverse-words-in-a-string/): tách và đảo thứ tự từ, xử lý dấu cách thừa ở mọi nơi.
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): tách và đảo thứ tự từ, xử lý dấu cách thừa ở mọi nơi.
 - [557. Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/): đảo ký tự trong từng từ, dùng cùng kỹ thuật tìm biên của từ.
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014): một bài chuỗi dễ khác, so sánh theo cột giữa nhiều chuỗi.
 
@@ -887,3 +888,83 @@ flowchart LR
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
 - [67. Add Binary](#p0067) (Simulation, String)
+
+---
+
+## <a id="p0214"></a>214. Shortest Palindrome
+
+**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function, Manacher, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-palindrome/) · [Lời giải 4 ngôn ngữ](../../hard/0214-shortest-palindrome/)
+
+### Bài toán hỏi gì
+
+Chỉ được thêm ký tự vào **đầu** một chuỗi. Hãy tạo ra chuỗi đối xứng (palindrome) ngắn nhất có thể theo cách đó.
+
+### Cách nghĩ
+
+- **Quy về câu hỏi đơn giản hơn:** kết quả có dạng `X + s` và phải đối xứng. Phần thêm vào `X` phải là ảnh gương của đuôi `s`. Đuôi nào? Phần nằm sau **tiền tố đối xứng dài nhất** của `s`. Nếu `s = p + t` với `p` đối xứng dài nhất, đáp án là `đảo(t) + p + t`.
+  - Ví dụ `s = "aacecaaa"`: tiền tố đối xứng dài nhất là `"aacecaa"`, đuôi là `"a"`, đáp án `"a" + s`.
+- **Ngây thơ:** thử từng tiền tố từ dài đến ngắn, kiểm tra đối xứng: O(n²). Với `n` đến 5·10⁴ và chuỗi như `"aaaa...ab"` thì chậm.
+- **Câu hỏi mở khóa:** tiền tố `p` của `s` đối xứng khi và chỉ khi `p` bằng chính nó đọc ngược, tức `p` xuất hiện như một **hậu tố** của `đảo(s)`. Vậy ta cần: *tiền tố dài nhất của `s` đồng thời là hậu tố của `đảo(s)`*. "Tiền tố dài nhất cũng là hậu tố" chính là định nghĩa của **hàm thất bại (failure function) của KMP**.
+- Ghép `s + "#" + đảo(s)` và tính hàm thất bại; giá trị ở vị trí cuối là độ dài cần tìm. Dấu `#` (không có trong `s`) chặn việc khớp tràn qua ranh giới, nếu không kết quả có thể dài hơn `n`.
+- Các cách khác cùng tag: băm lăn (rolling hash) so sánh tiền tố với bản đảo ngược, Z-algorithm, Manacher. KMP được chọn vì tuyến tính tuyệt đối, không có rủi ro đụng độ băm.
+
+### Kiến thức cần có trước
+
+- Định nghĩa chuỗi đối xứng; [5. Longest Palindromic Substring](#p0005) để quen với các bài palindrome.
+- Thuật toán KMP và mảng thất bại (xem [28. Find the Index of the First Occurrence in a String](#p0028)).
+
+### Ý tưởng và sơ đồ
+
+Từ câu hỏi về palindrome sang câu hỏi khớp chuỗi:
+
+```mermaid
+flowchart TD
+    A["Tìm tiền tố đối xứng dài nhất của s"] --> B["Tiền tố p đối xứng<br/>⇔ p là hậu tố của đảo(s)"]
+    B --> C["Ghép t = s + '#' + đảo(s)"]
+    C --> D["Hàm thất bại KMP tại cuối t<br/>= độ dài p"]
+    D --> E(["Đáp án = đảo(s)[0 : n - |p|] + s"])
+```
+
+Ví dụ `s = "abab"`: `t = "abab#baba"`. Hàm thất bại từng vị trí:
+
+```mermaid
+flowchart LR
+    T0["a:0"] --> T1["b:0"] --> T2["a:1"] --> T3["b:2"] --> T4["#:0"] --> T5["b:0"] --> T6["a:1"] --> T7["b:2"] --> T8["a:3"]
+```
+
+Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đuôi còn lại `"b"`, nên thêm `"b"` lên đầu: `"babab"`.
+
+### Các bước giải
+
+1. `rev = đảo(s)`, `combined = s + "#" + rev`.
+2. Tính mảng thất bại `fail` của `combined`: với mỗi `i`, lùi `k = fail[k-1]` khi ký tự không khớp, tăng `k` khi khớp.
+3. `keep = fail[cuối]` là độ dài tiền tố đối xứng dài nhất.
+4. Trả về `rev[0 : n - keep] + s`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mảng thất bại tính trong thời gian tuyến tính (tổng số lần lùi `k` không vượt quá số lần tăng).
+- **Bộ nhớ:** O(n) cho chuỗi ghép và mảng thất bại.
+
+### Sau bài này bạn nên biết
+
+- **Đổi câu hỏi:** "tiền tố đối xứng" thành "tiền tố khớp hậu tố của chuỗi đảo" biến bài palindrome thành bài khớp chuỗi.
+- Hàm thất bại KMP trả lời câu hỏi "tiền tố dài nhất cũng là hậu tố" cho mọi tiền tố của chuỗi, không chỉ để tìm mẫu.
+- Mẹo **ghép với ký tự phân cách** (`mẫu + "#" + văn bản`) dùng được cho cả KMP lẫn Z-algorithm.
+- Kiểm tra ca biên: chuỗi rỗng, chuỗi đã đối xứng, chuỗi toàn một ký tự.
+
+### Bài nâng cao gợi ý
+
+- [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): chính là giá trị cuối của hàm thất bại, luyện KMP thuần túy.
+- [459. Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/): dùng hàm thất bại để phát hiện chu kỳ của chuỗi.
+- [336. Palindrome Pairs](https://leetcode.com/problems/palindrome-pairs/): ghép hai từ thành palindrome, phải xét tiền tố và hậu tố đối xứng của từng từ.
+- [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm mọi đoạn đối xứng, cửa ngõ vào thuật toán Manacher.
+
+### Bài liên quan (cùng tag)
+
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
+- [5. Longest Palindromic Substring](#p0005) (Manacher, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)

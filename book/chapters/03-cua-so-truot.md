@@ -39,6 +39,8 @@ flowchart TD
 | 3 | [Longest Substring Without Repeating Characters](#p0003) | Trung bình | Sliding window with a last-seen index map |
 | 30 | [Substring with Concatenation of All Words](#p0030) | Khó | Word-sized sliding window with count maps, one pass per offset |
 | 76 | [Minimum Window Substring](#p0076) | Khó | Sliding window with a need-count table and a missing counter |
+| 209 | [Minimum Size Subarray Sum](#p0209) | Trung bình | Variable-size sliding window |
+| 220 | [Contains Duplicate III](#p0220) | Khó | Sliding window of value buckets of width valueDiff + 1 |
 
 ---
 
@@ -120,10 +122,10 @@ flowchart TD
 
 - [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
 - [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, String)
 
 ---
 
@@ -207,10 +209,10 @@ Xử lý khi một từ bị thừa: giả sử cần `{foo:1, bar:1}` mà cửa
 
 - [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
 - [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, String)
 
 ---
 
@@ -292,7 +294,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [209. Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/): cùng mẫu cửa sổ ngắn nhất, điều kiện "đủ" là tổng không nhỏ hơn đích.
+- [209. Minimum Size Subarray Sum](#p0209): cùng mẫu cửa sổ ngắn nhất, điều kiện "đủ" là tổng không nhỏ hơn đích.
 - [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/): cửa sổ độ dài cố định với bảng đếm, kiểm tra hoán vị.
 - [632. Smallest Range Covering Elements from K Lists](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/): cửa sổ ngắn nhất phủ đủ K nhóm, sau khi trộn và sắp xếp.
 - [239. Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/): cửa sổ cố định nhưng trạng thái là giá trị lớn nhất, cần hàng đợi đơn điệu.
@@ -301,7 +303,182 @@ flowchart TD
 
 - [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
 - [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, String)
+
+---
+
+## <a id="p0209"></a>209. Minimum Size Subarray Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-size-subarray-sum/) · [Lời giải 4 ngôn ngữ](../../medium/0209-minimum-size-subarray-sum/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên **dương** và một ngưỡng `target`. Tìm độ dài ngắn nhất của một đoạn con liên tiếp có tổng **không nhỏ hơn** `target`; nếu không đoạn nào đạt, trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi điểm đầu `i`, cộng dần sang phải đến khi đủ ngưỡng: O(n²). Với tổng tiền tố cũng chỉ giúp tính tổng mỗi đoạn nhanh hơn, số đoạn vẫn là O(n²).
+- **Quan sát then chốt:** mọi phần tử đều dương. Hệ quả là tổng của một đoạn có tính **đơn điệu**: kéo dài đoạn sang phải thì tổng tăng, cắt bớt đầu bên trái thì tổng giảm. Vậy nếu đoạn `[left, right]` đã đủ ngưỡng thì mọi đoạn dài hơn có cùng `right` cũng đủ, nhưng chúng không thể ngắn hơn, nên không cần xét.
+- Câu hỏi đúng cho mỗi `right` là: *điểm đầu xa nhất về bên phải mà đoạn vẫn đủ ngưỡng là đâu?* Khi `right` tăng, điểm đầu đó **không bao giờ lùi lại** (thêm phần tử chỉ làm tổng lớn hơn). Đây đúng là điều kiện để dùng **cửa sổ trượt co giãn**: hai con trỏ cùng chạy một chiều, mỗi con trỏ đi tối đa `n` bước.
+- **Lưu ý về điều kiện "dương":** nếu mảng có số âm, tính đơn điệu biến mất và cửa sổ trượt sai; khi đó cần tổng tiền tố kết hợp hàng đợi đơn điệu (xem bài nâng cao 862).
+- Cách thứ hai (tag Binary Search): tổng tiền tố tăng ngặt, nên với mỗi `i` có thể tìm nhị phân điểm cuối nhỏ nhất, được O(n log n). Đáng biết, nhưng cửa sổ trượt vừa nhanh hơn vừa gọn hơn.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ cùng chiều ([3. Longest Substring Without Repeating Characters](#p0003) là ví dụ cửa sổ trượt kinh điển).
+- Tổng tiền tố và tìm kiếm nhị phân, nếu muốn tự cài cách O(n log n).
+
+### Ý tưởng và sơ đồ
+
+Mỗi bước: mở rộng phải một ô, rồi co trái chừng nào tổng vẫn đủ ngưỡng. Quy tắc này gói trong một vòng lặp:
+
+```mermaid
+flowchart TD
+    A["right tiến 1 ô<br/>window += nums[right]"] --> Q{"window >= target?"}
+    Q -- "Có" --> U["best = min(best, right - left + 1)<br/>window -= nums[left], left tiến 1"]
+    U --> Q
+    Q -- "Không" --> N{"Còn phần tử?"}
+    N -- "Có" --> A
+    N -- "Không" --> R(["best nếu đã cập nhật, ngược lại 0"])
+```
+
+Vết chạy với `nums = [2, 3, 1, 2, 4, 3]`, `target = 7`:
+
+```mermaid
+flowchart LR
+    S1["[2,3,1,2]<br/>tổng 8, dài 4"] --> S2["co: [3,1,2]<br/>tổng 6"]
+    S2 --> S3["thêm 4: [3,1,2,4]<br/>tổng 10, dài 4"]
+    S3 --> S4["co: [1,2,4]<br/>tổng 7, dài 3"]
+    S4 --> S5["co: [2,4] tổng 6<br/>thêm 3: [2,4,3] tổng 9"]
+    S5 --> S6["co: [4,3]<br/>tổng 7, dài 2"]
+    S6 --> S7(["best = 2"])
+```
+
+### Các bước giải
+
+1. `left = 0`, `window = 0`, `best = n + 1` (giá trị "chưa tìm thấy").
+2. Với mỗi `right`, cộng `nums[right]` vào `window`.
+3. Trong khi `window >= target`: cập nhật `best`, trừ `nums[left]`, tăng `left`.
+4. Trả về `best` nếu `best <= n`, ngược lại trả về 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số được thêm vào và bỏ ra khỏi cửa sổ nhiều nhất một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Cửa sổ trượt chỉ đúng khi điều kiện **đơn điệu theo độ dài cửa sổ**; với mảng toàn số dương, "tổng ≥ ngưỡng" thỏa điều đó.
+- Mẫu "tìm cửa sổ **ngắn nhất** thỏa điều kiện": cập nhật đáp án **bên trong** vòng co trái. Ngược lại, "tìm cửa sổ **dài nhất**": co cho đến khi hợp lệ rồi cập nhật bên ngoài.
+- Dùng giá trị canh `n + 1` thay vì vô cực để tránh trường hợp đặc biệt khi trả về 0.
+- Trong C#, cộng dồn có thể dùng `long` cho an toàn khi ràng buộc lớn hơn.
+
+### Bài nâng cao gợi ý
+
+- [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự, cùng khuôn co–giãn nhưng điều kiện phức tạp hơn.
+- [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): cùng câu hỏi nhưng có số âm, cần tổng tiền tố và hàng đợi đơn điệu.
+- [713. Subarray Product Less Than K](https://leetcode.com/problems/subarray-product-less-than-k/): cửa sổ trượt với tích, đếm số đoạn thay vì tìm độ dài.
+- [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): tổng đúng bằng K và có số âm, chuyển sang tổng tiền tố với bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](08-tim-kiem-nhi-phan.md#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034) (Array, Binary Search)
+- [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](08-tim-kiem-nhi-phan.md#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0220"></a>220. Contains Duplicate III
+
+**Độ khó:** Khó · **Tag:** Array, Sliding Window, Sorting, Bucket Sort, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0220-contains-duplicate-iii/)
+
+### Bài toán hỏi gì
+
+Kiểm tra xem trong mảng có hai vị trí khác nhau cách nhau không quá `indexDiff` chỉ số, đồng thời giá trị chênh nhau không quá `valueDiff` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so mỗi phần tử với `indexDiff` phần tử trước nó: O(n·indexDiff), tức O(n²) khi `indexDiff` lớn.
+- **Tách hai điều kiện.** Điều kiện chỉ số là một **cửa sổ trượt**: đứng ở `i`, chỉ `indexDiff` giá trị ngay trước có ý nghĩa (như [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219)). Điều kiện giá trị biến câu hỏi thành: *trong cửa sổ, có giá trị nào nằm trong đoạn `[x - valueDiff, x + valueDiff]` không?*
+- **Cách thứ nhất, tập hợp có thứ tự:** giữ cửa sổ trong một cây cân bằng, tìm phần tử nhỏ nhất `≥ x - valueDiff` rồi xem nó có `≤ x + valueDiff` không. Mỗi bước O(log k). Tốt, nhưng Python và JS không có sẵn cấu trúc này.
+- **Câu hỏi then chốt:** ta không cần **thứ tự đầy đủ**, chỉ cần biết "có ai đủ gần không". Hãy **chia trục số thành các xô** rộng `w = valueDiff + 1`, xô của `x` là `floor(x / w)`:
+  - Hai giá trị **cùng xô** luôn chênh nhau tối đa `valueDiff` → gặp xô đã có người là có đáp án ngay. Hệ quả: mỗi xô trong cửa sổ chứa **nhiều nhất một** giá trị, nên bảng băm `xô → giá trị` là đủ.
+  - Giá trị đủ gần cũng có thể nằm ở **xô kề bên** (`b - 1` hoặc `b + 1`), phải so trực tiếp.
+  - Xô xa hơn thì chắc chắn chênh nhau hơn `valueDiff`, bỏ qua.
+- Đây là nguyên lý chuồng bồ câu áp dụng cho khoảng giá trị: chọn độ rộng xô sao cho "cùng xô" đồng nghĩa "đủ gần".
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước cố định ([219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219)).
+- Bảng băm ([1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+- Phép chia lấy phần nguyên **làm tròn xuống** với số âm (khác với chia làm tròn về 0).
+
+### Ý tưởng và sơ đồ
+
+Các xô với `valueDiff = 3` (độ rộng `w = 4`):
+
+```mermaid
+flowchart LR
+    BM1["xô -1<br/>-4 … -1"] --- B0["xô 0<br/>0 … 3"] --- B1["xô 1<br/>4 … 7"] --- B2["xô 2<br/>8 … 11"]
+```
+
+Một giá trị `x = 5` (xô 1) có thể gần một giá trị ở xô 0 (ví dụ 3, chênh 2) hoặc xô 2 (ví dụ 8, chênh 3), nhưng không bao giờ gần giá trị ở xô -1 hay xô 3. Quy trình cho mỗi phần tử:
+
+```mermaid
+flowchart TD
+    X["x = nums[i], b = floor(x / w)"] --> S{"xô b đã có giá trị?"}
+    S -- "Có" --> T(["true"])
+    S -- "Không" --> L{"xô b-1 có giá trị y<br/>với x - y ≤ valueDiff?"}
+    L -- "Có" --> T
+    L -- "Không" --> R{"xô b+1 có giá trị y<br/>với y - x ≤ valueDiff?"}
+    R -- "Có" --> T
+    R -- "Không" --> P["buckets[b] = x"]
+    P --> O{"i ≥ indexDiff?"}
+    O -- "Có" --> D["xóa xô của nums[i - indexDiff]<br/>(ra khỏi cửa sổ)"]
+    O -- "Không" --> NX["sang i + 1"]
+    D --> NX
+```
+
+### Các bước giải
+
+1. Đặt `w = valueDiff + 1`, bảng băm rỗng `buckets` (mã xô → giá trị).
+2. Với mỗi `i`, `x = nums[i]`, `b = floor(x / w)`:
+   - xô `b` đã có → trả về true;
+   - xô `b - 1` hoặc `b + 1` có giá trị chênh với `x` không quá `valueDiff` → trả về true;
+   - lưu `buckets[b] = x`;
+   - nếu `i >= indexDiff`, xóa xô của `nums[i - indexDiff]`.
+3. Trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử chỉ tra cứu ba xô và xóa một xô.
+- **Bộ nhớ:** O(min(n, indexDiff)), mỗi giá trị trong cửa sổ chiếm một xô.
+
+### Sau bài này bạn nên biết
+
+- **Chia xô** (bucketing) thay thế cho tập hợp có thứ tự khi câu hỏi chỉ là "có phần tử nào trong khoảng ±d không".
+- Chọn độ rộng `valueDiff + 1`, không phải `valueDiff`: với `valueDiff = 0`, độ rộng 0 sẽ gây chia cho 0, còn độ rộng 1 biến bài thành [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219).
+- **Số âm:** dùng chia làm tròn xuống. Trong C# phép `/` làm tròn về 0, nên `-1 / 2` và `1 / 2` cùng ra 0, gộp sai hai giá trị chênh nhau 2 vào một xô; cần hàm `floor` riêng. Python `//` và `Math.floor` trong JS đã đúng.
+- **Tràn số:** `valueDiff + 1` và hiệu hai giá trị có thể vượt int 32 bit; dùng `long` trong C#.
+- Xóa phần tử ra khỏi cửa sổ **sau** khi xét phần tử hiện tại, để cửa sổ luôn chứa đúng `indexDiff` giá trị trước `i`.
+
+### Bài nâng cao gợi ý
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219): phiên bản `valueDiff = 0`, chỉ cần bảng băm.
+- [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164): tìm khoảng cách lớn nhất giữa hai phần tử liên tiếp sau khi sắp xếp, cũng dùng chia xô và nguyên lý chuồng bồ câu để đạt O(n).
+- [239. Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/): một bài cửa sổ trượt khác, cần hàng đợi hai đầu đơn điệu để lấy max trong O(1).
+
+### Bài liên quan (cùng tag)
+
+- [164. Maximum Gap](17-sap-xep-heap-chia-de-tri.md#p0164) (Array, Bucket Sort, Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Sorting)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)

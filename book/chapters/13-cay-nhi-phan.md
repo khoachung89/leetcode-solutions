@@ -69,6 +69,7 @@ flowchart TD
 | 129 | [Sum Root to Leaf Numbers](#p0129) | Trung bình | DFS carrying the number built so far (value * 10 + digit) |
 | 144 | [Binary Tree Preorder Traversal](#p0144) | Dễ | Iterative DFS with an explicit stack (push right, then left) |
 | 145 | [Binary Tree Postorder Traversal](#p0145) | Dễ | Iterative DFS with a stack and a last-visited pointer |
+| 199 | [Binary Tree Right Side View](#p0199) | Trung bình | BFS by level, keeping the last node of each level |
 
 ---
 
@@ -146,7 +147,7 @@ Kết quả tăng dần vì cây mẫu là BST: đây là tính chất in-order 
 
 - [144. Binary Tree Preorder Traversal](#p0144): duyệt tiền thứ tự bằng ngăn xếp, dễ hơn in-order.
 - [145. Binary Tree Postorder Traversal](#p0145): duyệt hậu thứ tự lặp, khó hơn vì phải biết đã xong cây con phải chưa.
-- [173. Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/): biến vòng lặp của bài này thành bộ duyệt `next()` từng bước.
+- [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173): biến vòng lặp của bài này thành bộ duyệt `next()` từng bước.
 - [230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/): dừng in-order ở phần tử thứ k.
 
 ### Bài liên quan (cùng tag)
@@ -408,7 +409,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [98. Validate Binary Search Tree](#p0098): kiểm tra BST, cùng nền tảng in-order.
-- [173. Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/): đóng gói duyệt in-order thành bộ duyệt từng bước.
+- [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173): đóng gói duyệt in-order thành bộ duyệt từng bước.
 - [501. Find Mode in Binary Search Tree](https://leetcode.com/problems/find-mode-in-binary-search-tree/): câu hỏi mở rộng cũng yêu cầu O(1) bộ nhớ, hợp với Morris.
 - [230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/): in-order dừng sớm, có thể viết bằng Morris.
 
@@ -668,7 +669,7 @@ flowchart TD
 
 - [103. Binary Tree Zigzag Level Order Traversal](#p0103): cùng khung BFS theo tầng, nhưng đảo chiều đọc ở các tầng xen kẽ.
 - [107. Binary Tree Level Order Traversal II](#p0107): liệt kê các tầng từ dưới lên.
-- [199. Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/): mỗi tầng chỉ giữ nút cuối cùng.
+- [199. Binary Tree Right Side View](#p0199): mỗi tầng chỉ giữ nút cuối cùng.
 - [637. Average of Levels in Binary Tree](https://leetcode.com/problems/average-of-levels-in-binary-tree/): thay "ghi danh sách" bằng tính trung bình mỗi tầng.
 
 ### Bài liên quan (cùng tag)
@@ -752,7 +753,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [107. Binary Tree Level Order Traversal II](#p0107): thay đổi thứ tự của **các tầng** thay vì thứ tự **trong** tầng.
-- [199. Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/): một biến thể khác của BFS theo tầng, chỉ giữ nút cuối.
+- [199. Binary Tree Right Side View](#p0199): một biến thể khác của BFS theo tầng, chỉ giữ nút cuối.
 - [1609. Even Odd Tree](https://leetcode.com/problems/even-odd-tree/): kiểm tra điều kiện khác nhau ở tầng chẵn và tầng lẻ, cùng kiểu luân phiên theo tầng.
 
 ### Bài liên quan (cùng tag)
@@ -933,9 +934,9 @@ Kết quả: cây `3` với con trái `9`, con phải `20`; `20` có con trái `
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Divide and Conquer, Hash Table, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 
 ---
 
@@ -1021,9 +1022,9 @@ flowchart LR
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Divide and Conquer, Hash Table, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 
 ---
 
@@ -1441,7 +1442,7 @@ flowchart LR
 
 - [102. Binary Tree Level Order Traversal](#p0102): duyệt theo tầng đầy đủ, nền tảng của kỹ thuật BFS dùng ở bài này.
 - [112. Path Sum](#p0112): cũng là đường từ gốc tới lá, nhưng điều kiện là tổng giá trị thay vì độ dài.
-- [199. Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/): BFS theo tầng, lấy nút cuối cùng của mỗi tầng.
+- [199. Binary Tree Right Side View](#p0199): BFS theo tầng, lấy nút cuối cùng của mỗi tầng.
 - [752. Open the Lock](https://leetcode.com/problems/open-the-lock/): cùng tư duy "BFS dừng ở lần đầu chạm đích", nhưng trên đồ thị trạng thái.
 
 ### Bài liên quan (cùng tag)
@@ -1818,7 +1819,7 @@ flowchart TD
 
 - [117. Populating Next Right Pointers in Each Node II](#p0117): cùng yêu cầu nhưng cây bất kỳ; cần nút giả để xây danh sách tầng dưới.
 - [102. Binary Tree Level Order Traversal](#p0102): duyệt theo tầng bằng hàng đợi, nền tảng của cách ngây thơ.
-- [199. Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/): lấy nút cuối mỗi tầng, đúng các nút có `next` bằng `null`.
+- [199. Binary Tree Right Side View](#p0199): lấy nút cuối mỗi tầng, đúng các nút có `next` bằng `null`.
 - [662. Maximum Width of Binary Tree](https://leetcode.com/problems/maximum-width-of-binary-tree/): lại là xử lý theo tầng, nhưng cần đánh chỉ số vị trí như cây hoàn hảo.
 
 ### Bài liên quan (cùng tag)
@@ -1907,7 +1908,7 @@ flowchart TD
 
 - [102. Binary Tree Level Order Traversal](#p0102): duyệt theo tầng chuẩn; so sánh với cách đi tầng bằng `next` ở đây.
 - [103. Binary Tree Zigzag Level Order Traversal](#p0103): duyệt theo tầng zigzag, luyện xử lý theo từng tầng một.
-- [199. Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/): nút cuối mỗi tầng, chính là nút có `next` bằng `null` sau bài này.
+- [199. Binary Tree Right Side View](#p0199): nút cuối mỗi tầng, chính là nút có `next` bằng `null` sau bài này.
 - [114. Flatten Binary Tree to Linked List](#p0114): một bài khác sửa con trỏ cây tại chỗ với O(1) bộ nhớ.
 
 ### Bài liên quan (cùng tag)
@@ -2254,3 +2255,88 @@ flowchart TD
 - [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p0199"></a>199. Binary Tree Right Side View
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-right-side-view/) · [Lời giải 4 ngôn ngữ](../../medium/0199-binary-tree-right-side-view/)
+
+### Bài toán hỏi gì
+
+Đứng ở bên phải một cây nhị phân và nhìn vào, liệt kê giá trị của nút bạn thấy ở mỗi tầng, từ gốc xuống dưới.
+
+### Cách nghĩ
+
+- **Hiểu sai thường gặp:** "cứ đi theo con phải từ gốc xuống". Sai khi nhánh phải ngắn hơn nhánh trái: ở những tầng sâu hơn, nút của nhánh trái sẽ "lộ ra". Ví dụ cây `[1, 2, 3, 4]`: tầng thứ ba chỉ có nút 4, là con trái của 2.
+- **Câu hỏi then chốt:** ở mỗi tầng, nút nào được nhìn thấy? Chính là **nút phải nhất của tầng đó**, không quan trọng nó thuộc nhánh nào.
+- Vậy bài toán thực chất là "duyệt cây theo từng tầng và lấy phần tử cuối mỗi tầng". Duyệt theo tầng là việc của **BFS** ([102. Binary Tree Level Order Traversal](#p0102)): giữ danh sách nút của tầng hiện tại, sắp từ trái sang phải; phần tử cuối danh sách là đáp án cho tầng đó.
+- **Cách khác bằng DFS:** đi theo thứ tự gốc → phải → trái, mang theo độ sâu. Lần đầu tiên chạm tới một độ sâu mới, nút đó chắc chắn là nút phải nhất của tầng ấy (vì ta luôn ưu tiên bên phải). Ngắn gọn, nhưng đệ quy có thể sâu tới n với cây lệch.
+
+### Kiến thức cần có trước
+
+- Cấu trúc `TreeNode` và cách biểu diễn cây theo mảng tầng.
+- Duyệt theo tầng (BFS) với hàng đợi hoặc danh sách tầng: [102. Binary Tree Level Order Traversal](#p0102).
+- DFS mang theo độ sâu: [104. Maximum Depth of Binary Tree](#p0104).
+
+### Ý tưởng và sơ đồ
+
+Cây `[1, 2, 3, null, 5, null, 4]`, mũi tên chấm chỉ hướng nhìn từ bên phải:
+
+```mermaid
+flowchart TD
+    N1["1"] --> N2["2"]
+    N1 --> N3["3"]
+    N2 --> N5["5"]
+    N3 --> N4["4"]
+    E1(["thấy 1"]) -.- N1
+    E2(["thấy 3"]) -.- N3
+    E3(["thấy 4"]) -.- N4
+```
+
+Ở tầng thứ ba có hai nút 5 và 4; nút 4 ở bên phải nên che mất nút 5.
+
+Vòng lặp BFS theo tầng:
+
+```mermaid
+flowchart TD
+    S["level = [root] (rỗng nếu cây rỗng)"] --> Q{"level rỗng?"}
+    Q -- "Không" --> A["Ghi level[cuối].val vào kết quả"]
+    A --> B["Tạo tầng mới từ con trái rồi con phải<br/>của từng nút trong level"]
+    B --> Q
+    Q -- "Có" --> R(["Trả về kết quả"])
+```
+
+### Các bước giải
+
+1. Nếu cây rỗng, trả về danh sách rỗng.
+2. `level = [root]`.
+3. Khi `level` còn nút: thêm giá trị của nút cuối cùng vào kết quả; tạo tầng kế tiếp bằng cách lần lượt thêm con trái, con phải của từng nút.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được thăm một lần.
+- **Bộ nhớ:** O(w), với w là độ rộng lớn nhất của một tầng (tệ nhất O(n)).
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài về cây thực chất là **"làm gì đó với từng tầng"**: lấy phần tử đầu/cuối, max, trung bình, đảo chiều. Khung BFS theo tầng giải được tất cả.
+- "Nhìn từ bên phải" không có nghĩa là "chỉ đi nhánh phải"; hãy luôn thử cây lệch trái làm phản ví dụ.
+- Mẹo DFS "lần đầu chạm độ sâu mới" (so sánh `depth == len(result)`) rất hữu ích cho các bài kiểu nhìn từ một phía.
+
+### Bài nâng cao gợi ý
+
+- [102. Binary Tree Level Order Traversal](#p0102): khung duyệt theo tầng mà bài này dựa vào.
+- [103. Binary Tree Zigzag Level Order Traversal](#p0103): duyệt theo tầng nhưng đổi chiều xen kẽ.
+- [116. Populating Next Right Pointers in Each Node](#p0116): nối các nút cùng tầng bằng con trỏ `next`; nút cuối mỗi tầng cũng chính là nút "nhìn thấy từ bên phải".
+- [515. Find Largest Value in Each Tree Row](https://leetcode.com/problems/find-largest-value-in-each-tree-row/): cùng khung, thay "lấy nút cuối" bằng "lấy giá trị lớn nhất".
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)

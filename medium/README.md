@@ -1,6 +1,6 @@
 # Medium problems
 
-90 solved. Back to the [main index](../README.md).
+117 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -94,3 +94,30 @@
 | 147 | [Insertion Sort List](0147-insertion-sort-list/solution.md) | Medium | Linked List, Sorting | Insertion sort with a dummy head and a sorted-tail shortcut |
 | 148 | [Sort List](0148-sort-list/solution.md) | Medium | Linked List, Two Pointers, Divide and Conquer, Sorting, Merge Sort | Bottom-up merge sort on the list (O(1) extra space) |
 | 150 | [Evaluate Reverse Polish Notation](0150-evaluate-reverse-polish-notation/solution.md) | Medium | Array, Math, Stack | Operand stack: pop two on each operator |
+| 151 | [Reverse Words in a String](0151-reverse-words-in-a-string/solution.md) | Medium | Two Pointers, String | Scan from the right, cutting out each word with two pointers |
+| 152 | [Maximum Product Subarray](0152-maximum-product-subarray/solution.md) | Medium | Array, Dynamic Programming | DP tracking both the largest and smallest product ending here |
+| 153 | [Find Minimum in Rotated Sorted Array](0153-find-minimum-in-rotated-sorted-array/solution.md) | Medium | Array, Binary Search | Binary search comparing the middle with the right end |
+| 155 | [Min Stack](0155-min-stack/solution.md) | Medium | Stack, Design | Stack of (value, running minimum) pairs |
+| 162 | [Find Peak Element](0162-find-peak-element/solution.md) | Medium | Array, Binary Search | Binary search on the slope (compare mid with mid + 1) |
+| 164 | [Maximum Gap](0164-maximum-gap/solution.md) | Medium | Array, Sorting, Bucket Sort, Radix Sort, Pigeonhole Principle | Pigeonhole buckets keeping only each bucket's min and max |
+| 165 | [Compare Version Numbers](0165-compare-version-numbers/solution.md) | Medium | Two Pointers, String | Two pointers parsing one revision at a time |
+| 166 | [Fraction to Recurring Decimal](0166-fraction-to-recurring-decimal/solution.md) | Medium | Hash Table, Math, String | Long division, remembering where each remainder first appeared |
+| 167 | [Two Sum II - Input Array Is Sorted](0167-two-sum-ii-input-array-is-sorted/solution.md) | Medium | Array, Two Pointers, Binary Search | Two pointers moving inward from both ends |
+| 172 | [Factorial Trailing Zeroes](0172-factorial-trailing-zeroes/solution.md) | Medium | Math | Count factors of 5 (Legendre's formula) |
+| 173 | [Binary Search Tree Iterator](0173-binary-search-tree-iterator/solution.md) | Medium | Stack, Tree, Design, Binary Search Tree, Binary Tree, Iterator | Controlled in-order traversal with an explicit stack |
+| 179 | [Largest Number](0179-largest-number/solution.md) | Medium | Array, String, Greedy, Sorting | Sort by the concatenation comparator a+b vs b+a |
+| 187 | [Repeated DNA Sequences](0187-repeated-dna-sequences/solution.md) | Medium | Hash Table, String, Bit Manipulation, Sliding Window, Rolling Hash, Hash Function, Z Algorithm, Boyer–Moore String-Search Algorithm | Sliding window with a 2-bit rolling encoding and hash sets |
+| 189 | [Rotate Array](0189-rotate-array/solution.md) | Medium | Array, Math, Two Pointers | Three reversals in place |
+| 198 | [House Robber](0198-house-robber/solution.md) | Medium | Array, Dynamic Programming | Bottom-up DP keeping only the last two best totals |
+| 199 | [Binary Tree Right Side View](0199-binary-tree-right-side-view/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | BFS by level, keeping the last node of each level |
+| 200 | [Number of Islands](0200-number-of-islands/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill (iterative DFS) that sinks each island when first found |
+| 201 | [Bitwise AND of Numbers Range](0201-bitwise-and-of-numbers-range/solution.md) | Medium | Bit Manipulation | Common binary prefix of the two bounds |
+| 204 | [Count Primes](0204-count-primes/solution.md) | Medium | Array, Math, Enumeration, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve | Sieve of Eratosthenes starting each prime's sweep at its square |
+| 207 | [Course Schedule](0207-course-schedule/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph | Kahn's topological sort (BFS on in-degrees) |
+| 208 | [Implement Trie (Prefix Tree)](0208-implement-trie-prefix-tree/solution.md) | Medium | Hash Table, String, Design, Trie | Trie of child links with an end-of-word flag |
+| 209 | [Minimum Size Subarray Sum](0209-minimum-size-subarray-sum/solution.md) | Medium | Array, Binary Search, Sliding Window, Prefix Sum | Variable-size sliding window |
+| 210 | [Course Schedule II](0210-course-schedule-ii/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort | Kahn's topological sort (BFS on in-degrees) |
+| 211 | [Design Add and Search Words Data Structure](0211-design-add-and-search-words-data-structure/solution.md) | Medium | String, Depth-First Search, Design, Trie | Trie with depth-first search branching on wildcards |
+| 213 | [House Robber II](0213-house-robber-ii/solution.md) | Medium | Array, Dynamic Programming | Linear house-robber DP run twice, excluding the first or the last house |
+| 215 | [Kth Largest Element in an Array](0215-kth-largest-element-in-an-array/solution.md) | Medium | Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect | Quickselect with a random pivot and three-way partition |
+| 216 | [Combination Sum III](0216-combination-sum-iii/solution.md) | Medium | Array, Backtracking | Backtracking over increasing digits with sum pruning |

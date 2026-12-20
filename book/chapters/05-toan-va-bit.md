@@ -49,6 +49,15 @@ flowchart TD
 | 136 | [Single Number](#p0136) | Dễ | XOR of all elements |
 | 137 | [Single Number II](#p0137) | Trung bình | Per-bit counting modulo 3 with two bit masks |
 | 149 | [Max Points on a Line](#p0149) | Khó | Fix an anchor point and count reduced slopes in a hash map |
+| 166 | [Fraction to Recurring Decimal](#p0166) | Trung bình | Long division, remembering where each remainder first appeared |
+| 168 | [Excel Sheet Column Title](#p0168) | Dễ | Bijective base-26 conversion (subtract 1 before each digit) |
+| 171 | [Excel Sheet Column Number](#p0171) | Dễ | Horner's rule in bijective base 26 |
+| 172 | [Factorial Trailing Zeroes](#p0172) | Trung bình | Count factors of 5 (Legendre's formula) |
+| 190 | [Reverse Bits](#p0190) | Dễ | Shift bits out of n and into the result, 32 times |
+| 191 | [Number of 1 Bits](#p0191) | Dễ | Clear the lowest set bit with n & (n - 1) until n is 0 |
+| 201 | [Bitwise AND of Numbers Range](#p0201) | Trung bình | Common binary prefix of the two bounds |
+| 202 | [Happy Number](#p0202) | Dễ | Floyd's cycle detection on the digit-square sequence |
+| 204 | [Count Primes](#p0204) | Trung bình | Sieve of Eratosthenes starting each prime's sweep at its square |
 
 ---
 
@@ -124,7 +133,7 @@ Ví dụ `x = 1534236469`: sau 9 bước `r = 964632435`, lớn hơn `214748364`
 
 - [9. Palindrome Number](#p0009): kiểm tra số đối xứng bằng cách đảo **một nửa** chữ số, tránh hẳn chuyện tràn.
 - [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008): đọc số từ chuỗi với cùng kỹ thuật chặn tràn.
-- [190. Reverse Bits](https://leetcode.com/problems/reverse-bits/): đảo theo bit thay vì theo chữ số thập phân.
+- [190. Reverse Bits](#p0190): đảo theo bit thay vì theo chữ số thập phân.
 
 ### Bài liên quan (cùng tag)
 
@@ -543,7 +552,7 @@ Cách xây phản chiếu (cùng kết quả): bắt đầu với `[0]`; với m
 - [1238. Circular Permutation in Binary Representation](https://leetcode.com/problems/circular-permutation-in-binary-representation/): mã Gray bắt đầu từ một số cho trước; XOR cả dãy với số đó.
 - [78. Subsets](09-quay-lui.md#p0078): liệt kê mọi tập con; có thể dùng mặt nạ bit hoặc thứ tự mã Gray.
 - [338. Counting Bits](https://leetcode.com/problems/counting-bits/): một bài quy hoạch động nhỏ dựa trên quan hệ giữa `i` và `i >> 1`.
-- [191. Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/): thao tác bit cơ bản, đếm số bit 1.
+- [191. Number of 1 Bits](#p0191): thao tác bit cơ bản, đếm số bit 1.
 
 ### Bài liên quan (cùng tag)
 
@@ -713,7 +722,7 @@ Với `nums = [2, 2, 3, 2]` (nhị phân `10, 10, 11, 10`): bit 1 bật bốn l�
 
 - [136. Single Number](#p0136): phiên bản "hai lần", nền tảng của bài này.
 - [260. Single Number III](https://leetcode.com/problems/single-number-iii/): hai số lẻ loi, mỗi số khác xuất hiện hai lần.
-- [191. Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/): luyện thao tác đếm bit cơ bản.
+- [191. Number of 1 Bits](#p0191): luyện thao tác đếm bit cơ bản.
 - [29. Divide Two Integers](#p0029): một bài khác cần tư duy theo từng bit và cẩn thận với bit dấu.
 
 ### Bài liên quan (cùng tag)
@@ -813,3 +822,739 @@ Khi cố định `(3, 2)` thì `(4, 1)`, `(2, 3)`, `(1, 4)` cho các vector `(1,
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
+
+---
+
+## <a id="p0166"></a>166. Fraction to Recurring Decimal
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/fraction-to-recurring-decimal/) · [Lời giải 4 ngôn ngữ](../../medium/0166-fraction-to-recurring-decimal/)
+
+### Bài toán hỏi gì
+
+Cho tử số và mẫu số nguyên, viết giá trị phân số dưới dạng chuỗi thập phân. Nếu phần thập phân lặp vô hạn, đặt **khối lặp** trong ngoặc đơn, ví dụ `1/6` thành `"0.1(6)"`.
+
+### Cách nghĩ
+
+- **Ý tưởng sai đầu tiên:** tính bằng số thực rồi đổi ra chuỗi. Số thực chỉ có khoảng 15-17 chữ số có nghĩa và không biết đâu là khối lặp, nên hướng này không dùng được.
+- **Làm như trên giấy:** chia dài (long division). Sau phần nguyên, mỗi bước: nhân số dư với 10, viết chữ số `r*10 / d`, số dư mới là `r*10 % d`.
+- **Câu hỏi then chốt:** khi nào các chữ số bắt đầu lặp? Chữ số tiếp theo và số dư tiếp theo **chỉ phụ thuộc vào số dư hiện tại**. Vậy nếu một số dư xuất hiện **lần thứ hai**, mọi thứ từ lần đầu nó xuất hiện sẽ lặp lại y hệt, mãi mãi.
+- Điều đó biến bài toán thành **phát hiện chu trình** trên dãy số dư. Dùng bảng băm `số dư → vị trí chữ số nó sinh ra trong kết quả`; khi gặp lại số dư, chèn `(` tại vị trí đã lưu và thêm `)` ở cuối.
+- **Vì sao chắc chắn dừng?** Số dư nằm trong `1..d-1`, nên sau tối đa `d - 1` bước, hoặc số dư về 0 (số thập phân hữu hạn), hoặc một số dư lặp lại.
+- **Các bẫy biên:** dấu âm (chỉ thêm `-` khi đúng một trong hai số âm và kết quả khác 0); trị tuyệt đối của `-2^31` không vừa kiểu `int` 32 bit, nên trong C# phải dùng `long`.
+
+### Kiến thức cần có trước
+
+- Phép chia dài trên giấy, phép chia lấy nguyên và lấy dư.
+- Bảng băm để ghi nhớ trạng thái đã gặp (xem [1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+- Ý thức về tràn số với số nguyên 32 bit (xem [7. Reverse Integer](#p0007), [29. Divide Two Integers](#p0029)).
+
+### Ý tưởng và sơ đồ
+
+Với `4 / 333`, dãy số dư lặp sau ba bước:
+
+```mermaid
+flowchart LR
+    S["Phần nguyên 0<br/>r = 4"] --> A["r = 4 lưu vị trí 2<br/>40 / 333 = 0, r = 40"]
+    A --> B["r = 40 lưu vị trí 3<br/>400 / 333 = 1, r = 67"]
+    B --> C["r = 67 lưu vị trí 4<br/>670 / 333 = 2, r = 4"]
+    C --> D["r = 4 đã gặp ở vị trí 2"]
+    D --> R(["'0.(012)'"])
+```
+
+Ở đây "vị trí" là chỉ số trong danh sách ký tự kết quả `['0', '.', ...]`, nên chữ số đầu tiên sau dấu chấm có vị trí 2.
+
+Vòng chia dài và điểm dừng:
+
+```mermaid
+flowchart TD
+    I["Ghi dấu, phần nguyên n / d<br/>r = n % d"] --> Z{"r == 0?"}
+    Z -- "Có" --> DONE(["Trả về kết quả"])
+    Z -- "Không" --> DOT["Thêm dấu chấm"]
+    DOT --> Q{"r đã có trong bảng?"}
+    Q -- "Có, tại p" --> P["Chèn '(' tại p, thêm ')'"]
+    P --> DONE
+    Q -- "Chưa" --> W["Lưu r → vị trí hiện tại<br/>thêm chữ số r*10 / d<br/>r = r*10 % d"]
+    W --> Z2{"r == 0?"}
+    Z2 -- "Có" --> DONE
+    Z2 -- "Không" --> Q
+```
+
+### Các bước giải
+
+1. Tử số bằng 0 thì trả về `"0"`.
+2. Thêm `-` nếu đúng một trong hai số âm; làm việc tiếp với trị tuyệt đối `n`, `d` (kiểu 64 bit nếu cần).
+3. Thêm phần nguyên `n / d`; số dư `r = n % d`. Nếu `r == 0`, trả về.
+4. Thêm dấu chấm. Khi `r != 0`:
+   - Nếu `r` đã có trong bảng tại vị trí `p`: chèn `(` tại `p`, thêm `)`, dừng.
+   - Lưu `r → độ dài hiện tại`, thêm chữ số `r * 10 / d`, gán `r = r * 10 % d`.
+5. Ghép kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d) trong trường hợp xấu nhất, mỗi số dư khác nhau xuất hiện tối đa một lần (thực tế độ dài chu kỳ nhỏ hơn `d`).
+- **Bộ nhớ:** O(d) cho bảng băm và các chữ số.
+
+### Sau bài này bạn nên biết
+
+- Khi một quá trình có **trạng thái hữu hạn** và bước tiếp theo chỉ phụ thuộc trạng thái hiện tại, nó chắc chắn rơi vào chu trình. Phát hiện chu trình bằng bảng băm "trạng thái → thời điểm gặp".
+- Lưu **vị trí** gặp lần đầu (không chỉ "đã gặp hay chưa") để biết chu trình bắt đầu từ đâu.
+- Xử lý dấu tách riêng, làm việc với trị tuyệt đối, và nghĩ đến tràn số ở giá trị nhỏ nhất của `int`.
+- Mẫu số chỉ có ước nguyên tố 2 và 5 thì phân số luôn là số thập phân hữu hạn; ngược lại nó lặp.
+
+### Bài nâng cao gợi ý
+
+- [202. Happy Number](#p0202): lại là dãy trạng thái hữu hạn, phát hiện chu trình bằng bảng băm hoặc hai con trỏ nhanh chậm.
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): tìm điểm bắt đầu chu trình trong danh sách liên kết, tương tự việc tìm chỗ đặt `(`.
+- [29. Divide Two Integers](#p0029): chia số nguyên không dùng phép chia, cùng các bẫy về dấu và `-2^31`.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
+
+---
+
+## <a id="p0168"></a>168. Excel Sheet Column Title
+
+**Độ khó:** Dễ · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/excel-sheet-column-title/) · [Lời giải 4 ngôn ngữ](../../easy/0168-excel-sheet-column-title/)
+
+### Bài toán hỏi gì
+
+Cho một số thứ tự cột (bắt đầu từ 1), trả về nhãn chữ cái mà bảng tính dùng cho cột đó: 1 là `A`, 26 là `Z`, 27 là `AA`, và cứ thế tiếp tục.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đếm dần từ `A`, `B`, ... tăng nhãn như tăng một bộ đếm cho đến khi đủ số. Đúng, nhưng mất O(n) bước với n có thể lên tới hơn hai tỉ.
+- **Quan sát:** nhãn trông giống một số viết trong **hệ cơ số 26**, mỗi chữ cái là một chữ số. Vậy chỉ cần đổi cơ số như đổi từ thập phân sang nhị phân: lấy phần dư làm chữ số cuối, chia nguyên để sang chữ số kế tiếp.
+- **Cái bẫy:** hệ này **không có chữ số 0**. Các chữ cái biểu diễn 1..26 chứ không phải 0..25. Nếu làm thẳng `n % 26`, số 26 cho dư 0 (không có chữ nào ứng với 0) và sinh thêm một chữ số thừa ở đầu.
+- **Chìa khóa:** trước mỗi bước, trừ đi 1. Khi đó chữ số cuối nằm trong 0..25, ánh xạ thẳng sang `A..Z`, và phép chia nguyên cho 26 đưa ta đúng về phần còn lại. Hệ đếm kiểu này gọi là **cơ số 26 song ánh** (bijective base-26).
+
+### Kiến thức cần có trước
+
+- Đổi cơ số bằng cách lặp `% b` và `// b`.
+- Mã ký tự: `'A' + d` cho chữ cái thứ d (tính từ 0).
+- Bài ngược lại: [171. Excel Sheet Column Number](#p0171).
+
+### Ý tưởng và sơ đồ
+
+So sánh hai cách với `n = 26`: cách sai cho dư 0, cách đúng trừ 1 trước rồi mới lấy dư.
+
+```mermaid
+flowchart TD
+    N["n = 26"] --> W{"Lấy n % 26 ngay?"}
+    W -- "Sai" --> W1["26 % 26 = 0<br/>không có chữ cái cho 0"]
+    W -- "Đúng: trừ 1 trước" --> R1["n - 1 = 25<br/>25 % 26 = 25 → 'Z'"]
+    R1 --> R2["n = 25 // 26 = 0<br/>dừng"]
+    R2 --> OUT(["Kết quả: Z"])
+```
+
+Lần theo với `n = 701`:
+
+```mermaid
+flowchart LR
+    A["n = 701<br/>n - 1 = 700<br/>700 % 26 = 24 → 'Y'<br/>n = 700 // 26 = 26"] --> B["n = 26<br/>n - 1 = 25<br/>25 % 26 = 25 → 'Z'<br/>n = 25 // 26 = 0"]
+    B --> C(["Đảo lại: 'ZY'"])
+```
+
+Các chữ cái sinh ra từ phải sang trái (hàng đơn vị trước), nên cuối cùng phải đảo ngược.
+
+### Các bước giải
+
+1. Tạo danh sách chữ cái rỗng.
+2. Trong khi `n > 0`:
+   - `n = n - 1`.
+   - Thêm chữ cái `'A' + n % 26`.
+   - `n = n // 26`.
+3. Đảo ngược danh sách và ghép thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log₂₆ n), mỗi vòng lặp sinh một chữ cái.
+- **Bộ nhớ:** O(log₂₆ n) cho kết quả (tối đa 7 chữ cái với số nguyên 32 bit).
+
+### Sau bài này bạn nên biết
+
+- Đổi cơ số là mẫu "lấy dư, chia nguyên" lặp lại; chữ số sinh ra theo thứ tự ngược.
+- Khi chữ số bắt đầu từ 1 thay vì 0, hãy **dịch về 0** (trừ 1) trước khi lấy dư. Đây là lỗi lệch một (off-by-one) kinh điển.
+- Kiểm thử ngay tại các biên chuyển chữ: 26 (`Z`), 27 (`AA`), 52 (`AZ`), 702 (`ZZ`), 703 (`AAA`).
+
+### Bài nâng cao gợi ý
+
+- [171. Excel Sheet Column Number](#p0171): chiều ngược lại, từ nhãn ra số; dùng quy tắc Horner.
+- [405. Convert a Number to Hexadecimal](https://leetcode.com/problems/convert-a-number-to-hexadecimal/): đổi sang cơ số 16, thêm xử lý số âm bằng bù hai.
+- [504. Base 7](https://leetcode.com/problems/base-7/): luyện lại mẫu đổi cơ số với số âm và số 0.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, String)
+- [166. Fraction to Recurring Decimal](#p0166) (Math, String)
+- [171. Excel Sheet Column Number](#p0171) (Math, String)
+
+---
+
+## <a id="p0171"></a>171. Excel Sheet Column Number
+
+**Độ khó:** Dễ · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/excel-sheet-column-number/) · [Lời giải 4 ngôn ngữ](../../easy/0171-excel-sheet-column-number/)
+
+### Bài toán hỏi gì
+
+Cho nhãn cột của bảng tính (chuỗi chữ in hoa như `A`, `AB`, `ZY`), trả về số thứ tự của cột đó, bắt đầu từ 1. Đây là chiều ngược của bài [168. Excel Sheet Column Title](#p0168).
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh lần lượt các nhãn `A, B, ..., Z, AA, ...` và đếm cho đến khi gặp nhãn cần tìm. Chậm khủng khiếp với nhãn dài.
+- **Quan sát:** nhãn là một số trong hệ cơ số 26 với các chữ số `A = 1` đến `Z = 26`. Muốn đổi ra số, ta làm giống hệt khi đọc chuỗi `"123"` thành số 123.
+- **Quy tắc Horner:** đọc từ trái sang phải, mỗi khi gặp chữ số mới thì "đẩy" giá trị cũ sang trái một hàng (nhân với cơ số) rồi cộng chữ số mới. Không cần tính lũy thừa 26 riêng.
+- Vì chữ số chạy từ 1 đến 26 (không có 0), công thức `c - 'A' + 1` là đủ, không có trường hợp đặc biệt nào. Khác với chiều ngược (bài 168), ở đây không có bẫy lệch một.
+
+### Kiến thức cần có trước
+
+- Biểu diễn số trong một cơ số bất kỳ.
+- Mã ký tự: `c - 'A'` cho vị trí của chữ cái tính từ 0.
+- Kinh nghiệm chuyển chuỗi chữ số thành số, như [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008).
+
+### Ý tưởng và sơ đồ
+
+Lần theo với nhãn `"ZY"`:
+
+```mermaid
+flowchart LR
+    S["result = 0"] --> A["Đọc 'Z' = 26<br/>result = 0 × 26 + 26 = 26"]
+    A --> B["Đọc 'Y' = 25<br/>result = 26 × 26 + 25 = 701"]
+    B --> R(["Kết quả: 701"])
+```
+
+Horner thực chất là viết lại tổng `26·26¹ + 25·26⁰` theo kiểu lồng nhau `(26)·26 + 25`. Với nhãn dài hơn, ví dụ `"ABC"`: `((1)·26 + 2)·26 + 3 = 731`.
+
+```mermaid
+flowchart TD
+    X["Lấy chữ cái tiếp theo c"] --> D["d = c - 'A' + 1"]
+    D --> U["result = result × 26 + d"]
+    U --> Q{"Còn chữ cái?"}
+    Q -- "Có" --> X
+    Q -- "Không" --> OUT(["Trả về result"])
+```
+
+### Các bước giải
+
+1. `result = 0`.
+2. Với mỗi chữ cái `c` từ trái sang phải: `result = result * 26 + (c - 'A' + 1)`.
+3. Trả về `result`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L) với L là độ dài nhãn.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Quy tắc Horner** là cách chuẩn để đọc một chuỗi chữ số trong cơ số bất kỳ: `kết quả = kết quả × cơ số + chữ số`.
+- Hai bài 168 và 171 là cặp "mã hóa / giải mã"; kiểm tra chéo bằng cách cho kết quả của bài này vào bài kia.
+- Nhãn dài nhất trong giới hạn (`FXSHRXW`) cho đúng 2³¹ − 1; nhãn dài hơn sẽ tràn số nguyên 32 bit, nên trong bài toán tổng quát cần dùng kiểu 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [168. Excel Sheet Column Title](#p0168): chiều ngược lại, có bẫy "không có chữ số 0".
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013): cũng là đọc chuỗi ký hiệu thành số, nhưng quy tắc cộng/trừ phức tạp hơn.
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043): thao tác trên số biểu diễn bằng chuỗi chữ số, không được chuyển thẳng sang số nguyên.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, String)
+- [166. Fraction to Recurring Decimal](#p0166) (Math, String)
+- [168. Excel Sheet Column Title](#p0168) (Math, String)
+
+---
+
+## <a id="p0172"></a>172. Factorial Trailing Zeroes
+
+**Độ khó:** Trung bình · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/factorial-trailing-zeroes/) · [Lời giải 4 ngôn ngữ](../../medium/0172-factorial-trailing-zeroes/)
+
+### Bài toán hỏi gì
+
+Đếm xem `n!` có bao nhiêu chữ số 0 ở cuối, mà không tính trực tiếp giai thừa (vốn khổng lồ).
+
+### Cách nghĩ
+
+- **Ngây thơ:** tính `n!` rồi đếm số 0 ở cuối. Với `n = 10000`, `n!` có hơn 35 nghìn chữ số; số nguyên thường tràn ngay từ `n = 21`. Không khả thi.
+- **Câu hỏi đúng:** số 0 ở cuối sinh ra từ đâu? Mỗi số 0 cuối là một thừa số 10 = 2 × 5. Vậy số chữ số 0 cuối bằng số **cặp (2, 5)** trong phân tích thừa số nguyên tố của `n!`.
+- **Quan sát:** trong `1 × 2 × ... × n`, cứ hai số lại có một số chẵn, trong khi năm số mới có một bội của 5. Thừa số 2 luôn dư thừa, nên **thừa số 5 là thứ khan hiếm** quyết định đáp án.
+- **Đếm thừa số 5:** mỗi bội của 5 góp một thừa số 5; nhưng bội của 25 góp **hai**, bội của 125 góp ba, ... Vì vậy đáp án là `⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + ...` (công thức Legendre). Cộng dồn từng tầng: tầng 1 đếm mọi bội của 5 một lần, tầng 2 đếm thêm một lần cho bội của 25, v.v.
+
+### Kiến thức cần có trước
+
+- Phân tích thừa số nguyên tố.
+- Số bội của `d` trong `1..n` là `⌊n/d⌋`.
+- Phép chia nguyên.
+
+### Ý tưởng và sơ đồ
+
+Vì sao chỉ cần đếm thừa số 5:
+
+```mermaid
+flowchart LR
+    Z["Một số 0 ở cuối"] --> T["= một thừa số 10"]
+    T --> P["= 2 × 5"]
+    P --> Q{"Thừa số nào ít hơn<br/>trong n!?"}
+    Q -- "Luôn là 5" --> A(["Đáp án = số thừa số 5"])
+```
+
+Lần theo với `n = 125`, chia liên tiếp cho 5 và cộng các thương:
+
+```mermaid
+flowchart LR
+    A["125 // 5 = 25<br/>(bội của 5)"] --> B["25 // 5 = 5<br/>(bội của 25)"]
+    B --> C["5 // 5 = 1<br/>(bội của 125)"]
+    C --> D["1 // 5 = 0<br/>dừng"]
+    D --> R(["25 + 5 + 1 = 31"])
+```
+
+Chia `n` liên tiếp cho 5 cho đúng các số `⌊n/5⌋, ⌊n/25⌋, ...`, vì `⌊⌊n/5⌋/5⌋ = ⌊n/25⌋`. Cách này cũng tránh phải tính lũy thừa của 5 (có thể tràn số).
+
+### Các bước giải
+
+1. `count = 0`.
+2. Trong khi `n > 0`: `n = n // 5`, rồi `count += n`.
+3. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log₅ n), mỗi vòng chia `n` cho 5.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi đề hỏi về một tính chất của một số khổng lồ, hãy hỏi tính chất đó **sinh ra từ đâu** và đếm trực tiếp nguồn gốc ấy.
+- **Công thức Legendre**: số mũ của số nguyên tố `p` trong `n!` là `Σ ⌊n/pᵏ⌋`.
+- Đếm theo tầng: một phần tử góp nhiều đơn vị (như 25 góp hai thừa số 5) thì được đếm ở nhiều tầng, mỗi tầng một lần.
+- Chia `n` thay vì nhân lũy thừa để tránh tràn số.
+
+### Bài nâng cao gợi ý
+
+- [793. Preimage Size of Factorial Zeroes Function](https://leetcode.com/problems/preimage-size-of-factorial-zeroes-function/): chiều ngược lại, có bao nhiêu `x` để `x!` có đúng K số 0 cuối; kết hợp hàm của bài này với tìm kiếm nhị phân.
+- [204. Count Primes](#p0204): một bài số học khác về số nguyên tố, giải bằng sàng Eratosthenes.
+- [2117. Abbreviating the Product of a Range](https://leetcode.com/problems/abbreviating-the-product-of-a-range/): tích của một đoạn số, cần vừa đếm số 0 cuối vừa giữ các chữ số đầu và cuối.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+- [29. Divide Two Integers](#p0029) (Math)
+
+---
+
+## <a id="p0190"></a>190. Reverse Bits
+
+**Độ khó:** Dễ · **Tag:** Divide and Conquer, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-bits/) · [Lời giải 4 ngôn ngữ](../../easy/0190-reverse-bits/)
+
+### Bài toán hỏi gì
+
+Coi một số là đúng 32 bit (kể cả các số 0 ở đầu), hãy trả về số nhận được khi đọc 32 bit đó theo thứ tự ngược lại. Đầu vào và đầu ra đều là số nguyên **không dấu** 32 bit.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đổi số thành chuỗi nhị phân 32 ký tự, đảo chuỗi, rồi đổi lại thành số. Đúng, nhưng phải tạo chuỗi và phụ thuộc vào thư viện định dạng; trong phỏng vấn người ta muốn thấy bạn thao tác trực tiếp trên bit.
+- **Câu hỏi then chốt:** đảo một dãy là gì? Là **lấy phần tử ở một đầu ra và đẩy vào đầu kia** của một dãy mới, giống như chuyển đĩa từ chồng này sang chồng khác. Với bit, "lấy bit cuối" là `n & 1` rồi `n >>= 1`; "đẩy vào cuối kết quả" là `result = (result << 1) | bit`.
+- Bit đầu tiên lấy ra (bit thấp nhất của `n`) bị dịch trái thêm 31 lần nữa, nên cuối cùng nằm ở vị trí cao nhất: đúng là phép đảo.
+- **Bẫy:** phải chạy đủ 32 vòng, kể cả khi `n` đã về 0 sớm. Các số 0 ở cuối `n` chính là các bit 0 ở đầu kết quả; dừng sớm sẽ làm kết quả bị "hụt" vị trí.
+- **Bẫy ngôn ngữ:** trong JavaScript/TypeScript, toán tử bit làm việc trên số **có dấu** 32 bit, nên `1 << 31` ra số âm. Cần `>>> 0` để đưa về không dấu. C# dùng `uint`, Python không có giới hạn bit nên an toàn.
+
+### Kiến thức cần có trước
+
+- Biểu diễn nhị phân, các phép `&`, `|`, `<<`, `>>`.
+- Số có dấu và không dấu 32 bit (bù hai).
+- Bài khởi động về bit: [136. Single Number](#p0136) (XOR) để làm quen với tư duy thao tác bit.
+
+### Ý tưởng và sơ đồ
+
+Minh họa với 4 bit cho gọn, `n = 1101` (đảo thành `1011`):
+
+```mermaid
+flowchart LR
+    S["n = 1101<br/>result = 0000"] --> A["lấy bit 1<br/>n = 0110<br/>result = 0001"]
+    A --> B["lấy bit 0<br/>n = 0011<br/>result = 0010"]
+    B --> C["lấy bit 1<br/>n = 0001<br/>result = 0101"]
+    C --> D["lấy bit 1<br/>n = 0000<br/>result = 1011"]
+```
+
+Mỗi vòng lặp làm đúng một việc:
+
+```mermaid
+flowchart TD
+    I["i = 0"] --> Q{"i < 32?"}
+    Q -- "Có" --> B["bit = n & 1"]
+    B --> R["result = (result << 1) | bit"]
+    R --> N["n = n >> 1, i = i + 1"] --> Q
+    Q -- "Không" --> OUT(["Trả về result"])
+```
+
+Có một cách khác theo tinh thần **chia để trị** (nên thẻ của bài có Divide and Conquer): đổi chỗ hai nửa 16 bit, rồi trong mỗi nửa đổi chỗ hai khối 8 bit, rồi 4, 2, 1 bit, dùng mặt nạ như `0xFF00FF00`. Chỉ 5 bước, hữu ích khi hàm được gọi rất nhiều lần.
+
+### Các bước giải
+
+1. Đặt `result = 0`.
+2. Lặp đúng 32 lần: `result = (result << 1) | (n & 1)`, rồi `n >>= 1`.
+3. Trả về `result` (trong JS/TS dùng `>>> 0` để giữ giá trị không dấu).
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), luôn đúng 32 vòng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"rút bit ra, đẩy bit vào"**: `n & 1` + `n >> 1` để đọc từng bit; `(x << 1) | b` để ghi từng bit. Đây là phiên bản nhị phân của bài đảo chữ số thập phân ([7. Reverse Integer](#p0007)).
+- Khi đề nói "32 bit", số vòng lặp là cố định, không phụ thuộc vào giá trị của `n`.
+- Ngôn ngữ nào có số nguyên có dấu cho toán tử bit (JS, Java) thì phải để ý dấu; `>>>` là dịch phải không dấu.
+- Kỹ thuật mặt nạ hoán đổi khối bit là ví dụ đẹp của chia để trị trên bit.
+
+### Bài nâng cao gợi ý
+
+- [191. Number of 1 Bits](#p0191): cũng đọc từng bit, nhưng chỉ đếm bit 1; có mẹo `n & (n - 1)`.
+- [338. Counting Bits](https://leetcode.com/problems/counting-bits/): đếm bit cho mọi số từ 0 đến n, nối thao tác bit với quy hoạch động.
+- [7. Reverse Integer](#p0007): cùng ý "rút ra một đầu, đẩy vào đầu kia" nhưng với chữ số thập phân và có kiểm tra tràn số.
+
+### Bài liên quan (cùng tag)
+
+- [191. Number of 1 Bits](#p0191) (Bit Manipulation, Divide and Conquer)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Divide and Conquer)
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023) (Divide and Conquer)
+- [29. Divide Two Integers](#p0029) (Bit Manipulation)
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Divide and Conquer)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation)
+
+---
+
+## <a id="p0191"></a>191. Number of 1 Bits
+
+**Độ khó:** Dễ · **Tag:** Divide and Conquer, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-1-bits/) · [Lời giải 4 ngôn ngữ](../../easy/0191-number-of-1-bits/)
+
+### Bài toán hỏi gì
+
+Đếm số bit bằng 1 trong biểu diễn nhị phân của một số nguyên không âm 32 bit (còn gọi là trọng số Hamming hay "popcount").
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét lần lượt 32 bit, mỗi lần `n & 1` rồi `n >>= 1`, cộng dồn. Luôn tốn 32 bước, kể cả khi số chỉ có một bit 1.
+- **Câu hỏi then chốt:** có cách nào nhảy thẳng từ bit 1 này sang bit 1 kế tiếp, bỏ qua các bit 0 ở giữa không? Hãy nhìn xem phép `n - 1` làm gì với bit: nó biến **bit 1 thấp nhất** thành 0 và mọi bit 0 phía dưới thành 1, phần phía trên giữ nguyên.
+- Vì vậy `n & (n - 1)` **xóa đúng bit 1 thấp nhất** và không đụng gì khác. Lặp lại cho tới khi `n = 0`: số lần lặp chính là số bit 1. Đây là mẹo của Brian Kernighan.
+- Với số "thưa" (ít bit 1), cách này nhanh hơn hẳn; trường hợp xấu nhất vẫn là 32 bước.
+- **Bẫy ngôn ngữ:** trong JS/TS, `&` trả về số có dấu 32 bit, nên với `n = 4294967295` biến `n` có thể thành số âm giữa chừng. Không sao: mẫu bit vẫn đúng và vòng lặp vẫn dừng ở 0. C# nhận `uint` để chứa trọn dải không dấu.
+
+### Kiến thức cần có trước
+
+- Phép `&`, phép trừ trên số nhị phân (mượn bit).
+- Đọc từng bit bằng `n & 1` và `n >> 1` (xem [190. Reverse Bits](#p0190)).
+
+### Ý tưởng và sơ đồ
+
+Vì sao `n & (n - 1)` xóa bit 1 thấp nhất, với `n = 10110100`:
+
+```mermaid
+flowchart LR
+    A["n = 1011 0100"] --> B["n - 1 = 1011 0011<br/>bit 1 thấp nhất thành 0<br/>các bit dưới nó thành 1"]
+    B --> C["n & (n - 1) = 1011 0000<br/>chỉ mất đúng một bit 1"]
+```
+
+Chạy với `n = 11` (`1011`), cần 3 bước:
+
+```mermaid
+flowchart TD
+    S["n = 1011, count = 0"] --> A["n = 1011 & 1010 = 1010<br/>count = 1"]
+    A --> B["n = 1010 & 1001 = 1000<br/>count = 2"]
+    B --> C["n = 1000 & 0111 = 0000<br/>count = 3"]
+    C --> R(["n = 0, trả về 3"])
+```
+
+### Các bước giải
+
+1. `count = 0`.
+2. Khi `n != 0`: gán `n = n & (n - 1)` và tăng `count`.
+3. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k), với k là số bit 1 (tối đa 32).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- `n & (n - 1)`: xóa bit 1 thấp nhất. Hệ quả: `n > 0 && (n & (n - 1)) == 0` nghĩa là `n` là lũy thừa của 2.
+- `n & (-n)`: tách riêng bit 1 thấp nhất (dùng nhiều trong cây Fenwick).
+- Trong thực tế, đa số ngôn ngữ có sẵn hàm đếm bit (`int.bit_count()` trong Python 3.10+, `BitOperations.PopCount` trong C#), nhưng hiểu mẹo trên mới giúp bạn giải các bài biến thể.
+- Chú ý số có dấu/không dấu khi ngôn ngữ dùng số 32 bit có dấu cho toán tử bit.
+
+### Bài nâng cao gợi ý
+
+- [231. Power of Two](https://leetcode.com/problems/power-of-two/): áp dụng trực tiếp `n & (n - 1)`.
+- [338. Counting Bits](https://leetcode.com/problems/counting-bits/): đếm bit cho mọi số từ 0 tới n; `bits[i] = bits[i & (i - 1)] + 1` là quy hoạch động dựa đúng trên mẹo này.
+- [461. Hamming Distance](https://leetcode.com/problems/hamming-distance/): XOR hai số rồi đếm bit 1.
+- [201. Bitwise AND of Numbers Range](#p0201): cũng dùng `n & (n - 1)` để "gọt" bit thấp cho tới khi gặp tiền tố chung.
+
+### Bài liên quan (cùng tag)
+
+- [190. Reverse Bits](#p0190) (Bit Manipulation, Divide and Conquer)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Divide and Conquer)
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023) (Divide and Conquer)
+- [29. Divide Two Integers](#p0029) (Bit Manipulation)
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Divide and Conquer)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation)
+
+---
+
+## <a id="p0201"></a>201. Bitwise AND of Numbers Range
+
+**Độ khó:** Trung bình · **Tag:** Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/bitwise-and-of-numbers-range/) · [Lời giải 4 ngôn ngữ](../../medium/0201-bitwise-and-of-numbers-range/)
+
+### Bài toán hỏi gì
+
+Cho hai số `left ≤ right`, tính phép AND bit của **tất cả** các số nguyên từ `left` đến `right`, trong khi khoảng này có thể chứa tới khoảng hai tỷ số.
+
+### Cách nghĩ
+
+- **Ngây thơ:** AND lần lượt mọi số trong khoảng. Có thể dừng sớm khi kết quả về 0, nhưng với khoảng như `[1073741824, 2147483647]` kết quả không bao giờ về 0 và ta phải chạy cả tỷ vòng.
+- **Quan sát:** phép AND chỉ có thể **tắt** bit, không bao giờ bật. Một bit còn sống trong kết quả khi và chỉ khi nó bằng 1 ở **mọi** số trong khoảng.
+- **Câu hỏi then chốt:** khi đếm từ `left` lên `right`, những bit nào chắc chắn có lúc bằng 0? Viết `left` và `right` ở dạng nhị phân, tìm vị trí cao nhất mà chúng khác nhau (ở đó `left` có 0, `right` có 1). Để đi từ `left` lên `right`, phép đếm phải đi qua một số có dạng `tiền tố 1000...0` và số ngay trước nó `tiền tố 0111...1`. Hai số liền nhau này đã khiến **mọi bit từ vị trí khác nhau trở xuống** bằng 0 ở ít nhất một số.
+- Còn các bit phía trên vị trí đó giống nhau ở `left` và `right`, nên cũng giống nhau ở mọi số kẹp giữa: chúng được giữ nguyên.
+- Kết luận: **đáp án là tiền tố nhị phân chung của `left` và `right`, phần còn lại điền 0**. Tìm tiền tố chung rất dễ: dịch phải cả hai cho tới khi bằng nhau, nhớ số lần dịch, rồi dịch trái trở lại.
+
+### Kiến thức cần có trước
+
+- Phép AND, dịch bit; biểu diễn nhị phân của số liên tiếp.
+- Mẹo `n & (n - 1)` xóa bit 1 thấp nhất: [191. Number of 1 Bits](#p0191).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `left = 26`, `right = 30`:
+
+```mermaid
+flowchart LR
+    A["26 = 11010<br/>30 = 11110"] --> B["Tiền tố chung: 11<br/>khác nhau từ bit thứ 3 trở xuống"]
+    B --> C["Giữ 11, điền 0:<br/>11000 = 24"]
+```
+
+Kiểm tra bằng tay: 26, 27, 28, 29, 30 là `11010, 11011, 11100, 11101, 11110`; AND tất cả ra `11000 = 24`. Cặp 27 (`11011`) và 28 (`11100`) chính là "số `...0111` và số `...1000`" đã xóa sạch ba bit thấp.
+
+Thuật toán dịch bit:
+
+```mermaid
+flowchart TD
+    S["shift = 0"] --> Q{"left == right?"}
+    Q -- "Chưa" --> D["left >>= 1, right >>= 1<br/>shift += 1"] --> Q
+    Q -- "Rồi" --> R(["Trả về left << shift"])
+```
+
+Với 26 và 30: `(26, 30) → (13, 15) → (6, 7) → (3, 3)`, dịch 3 lần, đáp án `3 << 3 = 24`.
+
+### Các bước giải
+
+1. `shift = 0`.
+2. Khi `left != right`: dịch phải cả hai một bit, tăng `shift`.
+3. Trả về `left << shift`.
+
+Biến thể tương đương: khi `right > left`, gán `right = right & (right - 1)`; cuối cùng trả về `right`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), tối đa 31 lần dịch với số 31 bit.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- AND chỉ tắt bit, OR chỉ bật bit: dùng điều này để suy luận "bit nào sống sót" thay vì mô phỏng.
+- Trong một dãy số liên tiếp, bit càng thấp thì đổi giá trị càng thường xuyên; bit thấp nhất đổi ở mỗi bước.
+- Kỹ thuật **tiền tố nhị phân chung** xuất hiện lại trong cây trie nhị phân và các bài về khoảng.
+- Nếu `left = 0` thì đáp án luôn là 0; vòng lặp vẫn tự xử lý đúng trường hợp này.
+
+### Bài nâng cao gợi ý
+
+- [191. Number of 1 Bits](#p0191): luyện mẹo `n & (n - 1)` dùng trong biến thể của bài này.
+- [190. Reverse Bits](#p0190): luyện đọc và ghi từng bit.
+- [231. Power of Two](https://leetcode.com/problems/power-of-two/): một dòng `n & (n - 1)` nữa, củng cố trực giác về bit thấp nhất.
+- [338. Counting Bits](https://leetcode.com/problems/counting-bits/): kết hợp quan sát về bit với quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [29. Divide Two Integers](#p0029) (Bit Manipulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation)
+- [78. Subsets](09-quay-lui.md#p0078) (Bit Manipulation)
+- [89. Gray Code](#p0089) (Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Bit Manipulation)
+- [136. Single Number](#p0136) (Bit Manipulation)
+
+---
+
+## <a id="p0202"></a>202. Happy Number
+
+**Độ khó:** Dễ · **Tag:** Hash Table, Math, Two Pointers, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/happy-number/) · [Lời giải 4 ngôn ngữ](../../easy/0202-happy-number/)
+
+### Bài toán hỏi gì
+
+Từ một số nguyên dương, lặp lại việc thay nó bằng tổng bình phương các chữ số. Số đó "hạnh phúc" nếu quá trình này đến được 1; ngược lại nó sẽ chạy mãi mà không bao giờ gặp 1. Hãy xác định số đã cho có hạnh phúc không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** cứ mô phỏng cho tới khi gặp 1. Nhưng nếu không bao giờ gặp 1 thì sao? Ta cần biết lúc nào nên dừng.
+- **Quan sát 1, dãy không thể tăng mãi:** số có tối đa 10 chữ số thì tổng bình phương tối đa là 10 · 81 = 810. Từ đó trở đi mọi giá trị đều nhỏ (dưới vài trăm). Dãy sống trong một tập **hữu hạn**, nên chắc chắn sẽ có lúc lặp lại một giá trị đã gặp.
+- **Quan sát 2:** khi một giá trị lặp lại, dãy rơi vào một **chu trình**. 1 biến thành 1, nên "đến được 1" chính là rơi vào chu trình độ dài 1 tại số 1. Câu hỏi trở thành: **chu trình mà dãy rơi vào có chứa 1 không?**
+- Đây đúng là bài toán phát hiện chu trình trong danh sách liên kết ([141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141)), chỉ khác là "nút kế tiếp" được tính bằng hàm `step(x)` thay vì con trỏ `next`.
+- Hai cách: dùng **bảng băm** lưu các giá trị đã gặp (dừng khi gặp lại hoặc gặp 1), hoặc **thuật toán Floyd (rùa và thỏ)** với O(1) bộ nhớ: `slow` đi 1 bước, `fast` đi 2 bước. Nếu có 1, `fast` tới trước; nếu không, hai con trỏ gặp nhau trong chu trình.
+
+### Kiến thức cần có trước
+
+- Tách chữ số bằng `% 10` và `/ 10`.
+- Bảng băm (tập hợp) để nhớ giá trị đã gặp.
+- Phát hiện chu trình bằng hai con trỏ nhanh/chậm: [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141), [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142).
+
+### Ý tưởng và sơ đồ
+
+Số 19 là số hạnh phúc:
+
+```mermaid
+flowchart LR
+    A["19"] -- "1 + 81" --> B["82"]
+    B -- "64 + 4" --> C["68"]
+    C -- "36 + 64" --> D["100"]
+    D -- "1 + 0 + 0" --> E["1"]
+    E -- "1" --> E
+```
+
+Số 2 không hạnh phúc: dãy rơi vào một vòng lặp tám số không chứa 1:
+
+```mermaid
+flowchart LR
+    S["2"] --> F["4"]
+    F --> G["16"] --> H["37"] --> I["58"] --> J["89"]
+    J --> K["145"] --> L["42"] --> M["20"] --> F
+```
+
+Cấu trúc này giống chữ "rho" (ρ): một đoạn "đuôi" rồi đến một vòng. Floyd luôn phát hiện được vòng vì trong vòng, `fast` tiến lại gần `slow` thêm 1 bước sau mỗi lượt.
+
+### Các bước giải
+
+1. Viết hàm `step(x)`: tổng bình phương các chữ số của `x`.
+2. `slow = n`, `fast = step(n)`.
+3. Khi `fast != 1` và `slow != fast`: `slow = step(slow)`, `fast = step(step(fast))`.
+4. Trả về `fast == 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) cho bước đầu (số chữ số), sau đó chỉ một số bước bị chặn vì các giá trị đều nhỏ.
+- **Bộ nhớ:** O(1) với Floyd (O(số bước) nếu dùng bảng băm).
+
+### Sau bài này bạn nên biết
+
+- Mọi dãy `x → f(x)` trên một tập hữu hạn đều cuối cùng rơi vào chu trình. Đây là cách nhận ra bài toán "phát hiện chu trình" ẩn, không có danh sách liên kết nào cả.
+- Floyd áp dụng cho **bất kỳ hàm lặp nào**, không chỉ con trỏ `next`.
+- Đánh giá chặn trên (ở đây 810) là cách chứng minh thuật toán dừng; hãy tập thói quen này.
+- Kiểm tra `fast == 1` ngay trong điều kiện vòng lặp để dừng sớm: con trỏ nhanh luôn chạm 1 trước con trỏ chậm.
+
+### Bài nâng cao gợi ý
+
+- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141): phát hiện chu trình trong danh sách liên kết, nền tảng của Floyd.
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): tìm điểm bắt đầu của chu trình, bước thứ hai của Floyd.
+- [287. Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/): coi mảng là hàm `i → nums[i]` và dùng Floyd để tìm số trùng.
+- [258. Add Digits](https://leetcode.com/problems/add-digits/): một bài khác về lặp trên chữ số, có lời giải toán học O(1).
+
+### Bài liên quan (cùng tag)
+
+- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math)
+- [149. Max Points on a Line](#p0149) (Hash Table, Math)
+- [160. Intersection of Two Linked Lists](06-danh-sach-lien-ket.md#p0160) (Hash Table, Two Pointers)
+
+---
+
+## <a id="p0204"></a>204. Count Primes
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Enumeration, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve · [Đề bài trên LeetCode](https://leetcode.com/problems/count-primes/) · [Lời giải 4 ngôn ngữ](../../medium/0204-count-primes/)
+
+### Bài toán hỏi gì
+
+Đếm có bao nhiêu số nguyên tố nhỏ hơn hẳn một số nguyên không âm `n` cho trước (`n` có thể tới vài triệu).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `x < n`, kiểm tra nguyên tố bằng cách thử chia cho các số từ 2 đến `√x`. Tổng chi phí khoảng O(n·√n); với `n = 5 000 000` là hàng tỷ phép chia, quá chậm.
+- **Câu hỏi then chốt:** thay vì hỏi từng số "mày có phải nguyên tố không?", hãy để **mỗi số nguyên tố tự loại các bội của nó**. Số nào không bị ai loại thì là nguyên tố. Đó là **sàng Eratosthenes**: chia sẻ công việc giữa các số thay vì làm lại từ đầu cho từng số.
+- **Tinh chỉnh 1:** số nguyên tố `p` chỉ cần bắt đầu loại từ `p·p`. Mọi bội nhỏ hơn `k·p` (với `k < p`) có một ước nguyên tố nhỏ hơn `p`, nên đã bị loại trước đó.
+- **Tinh chỉnh 2:** hệ quả là khi `p·p ≥ n` thì không còn gì để loại; mọi số chưa bị loại còn lại đều là nguyên tố.
+- Tổng số lần đánh dấu là `n/2 + n/3 + n/5 + ...` trên các số nguyên tố, xấp xỉ `n · log log n`: gần như tuyến tính.
+
+### Kiến thức cần có trước
+
+- Định nghĩa số nguyên tố, ước số, bội số.
+- Mảng đánh dấu (boolean / byte) và vòng lặp với bước nhảy.
+- Ý thức về tràn số khi tính `i * i` trong ngôn ngữ dùng `int` 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Sàng với `n = 30` (chỉ ghi các số bị loại ở từng lượt):
+
+```mermaid
+flowchart TD
+    S["Các số 2..29, chưa loại số nào"] --> P2["p = 2: loại 4, 6, 8, ..., 28"]
+    P2 --> P3["p = 3: loại từ 9: 9, 15, 21, 27<br/>(12, 18, 24 đã bị 2 loại)"]
+    P3 --> P5["p = 5: loại từ 25: chỉ còn 25"]
+    P5 --> STOP["p = 7: 49 ≥ 30, dừng"]
+    STOP --> R(["Còn lại 2, 3, 5, 7, 11, 13, 17, 19, 23, 29<br/>đáp án 10"])
+```
+
+Vì sao bắt đầu từ `p·p` là đủ:
+
+```mermaid
+flowchart LR
+    A["Bội k·p với k < p"] --> B{"k có ước nguyên tố q < p"}
+    B --> C["q đã loại k·p<br/>ở lượt của q"]
+    C --> D["Không cần loại lại"]
+```
+
+### Các bước giải
+
+1. Nếu `n < 3`, trả về 0 (không có số nguyên tố nào nhỏ hơn 2).
+2. Tạo mảng đánh dấu kích thước `n`, ban đầu chưa số nào bị loại.
+3. Duyệt `i` từ 2: nếu `i` chưa bị loại thì `i` là nguyên tố; đếm nó và loại `i·i, i·i + i, ...` (nhỏ hơn `n`).
+4. Trả về số lượng đếm được.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log log n).
+- **Bộ nhớ:** O(n) cho mảng đánh dấu (dùng byte hoặc bit để tiết kiệm).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đảo chiều câu hỏi"**: thay vì kiểm tra từng phần tử, để mỗi "nguồn" lan ảnh hưởng tới các phần tử nó chi phối.
+- Bắt đầu từ `p·p` vừa tiết kiệm thời gian vừa là lý do dừng ở `√n`.
+- Bẫy tràn số: trong C#/Java, `i * i` có thể vượt `int` khi `i` lớn; dùng `long` hoặc kiểm tra `i ≤ n / i`.
+- Bẫy biên: đề hỏi số nhỏ **hơn hẳn** `n`, nên `n` không được tính kể cả khi nó là nguyên tố; `n = 0, 1, 2` đều cho 0.
+- Dùng mảng byte (`bytearray`, `Uint8Array`) thay cho danh sách đối tượng giúp tiết kiệm bộ nhớ và nhanh hơn rõ rệt.
+
+### Bài nâng cao gợi ý
+
+- [263. Ugly Number](https://leetcode.com/problems/ugly-number/): phân tích một số theo vài ước nguyên tố cố định.
+- [264. Ugly Number II](https://leetcode.com/problems/ugly-number-ii/): sinh dãy số theo thứ tự từ các ước nguyên tố, dùng nhiều con trỏ.
+- [1175. Prime Arrangements](https://leetcode.com/problems/prime-arrangements/): dùng chính phép đếm số nguyên tố của bài này rồi kết hợp tổ hợp.
+
+### Bài liên quan (cùng tag)
+
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
+- [149. Max Points on a Line](#p0149) (Array, Math)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
+- [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)

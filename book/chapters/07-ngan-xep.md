@@ -474,8 +474,8 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
 - [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming, Matrix)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [174. Dungeon Game](10-quy-hoach-dong.md#p0174) (Array, Dynamic Programming, Matrix)
 - [32. Longest Valid Parentheses](#p0032) (Dynamic Programming, Stack)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 
 ---
 

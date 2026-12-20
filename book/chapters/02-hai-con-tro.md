@@ -52,6 +52,10 @@ flowchart TD
 | 80 | [Remove Duplicates from Sorted Array II](#p0080) | Trung bình | Read/write pointers: keep a value unless it equals the one two slots back |
 | 88 | [Merge Sorted Array](#p0088) | Dễ | Three pointers filling nums1 from the back |
 | 125 | [Valid Palindrome](#p0125) | Dễ | Two pointers skipping non-alphanumeric characters |
+| 151 | [Reverse Words in a String](#p0151) | Trung bình | Scan from the right, cutting out each word with two pointers |
+| 165 | [Compare Version Numbers](#p0165) | Trung bình | Two pointers parsing one revision at a time |
+| 167 | [Two Sum II - Input Array Is Sorted](#p0167) | Trung bình | Two pointers moving inward from both ends |
+| 189 | [Rotate Array](#p0189) | Trung bình | Three reversals in place |
 
 ---
 
@@ -129,7 +133,7 @@ Khi hai thành cao bằng nhau, dời bên nào cũng an toàn: mọi bể còn 
 ### Bài nâng cao gợi ý
 
 - [42. Trapping Rain Water](#p0042): bẫy nước mưa, cũng hai con trỏ từ hai đầu, nhưng lý lẽ dựa trên cực đại hai phía.
-- [167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/): hai đầu tiến vào giữa ở dạng thuần túy nhất.
+- [167. Two Sum II - Input Array Is Sorted](#p0167): hai đầu tiến vào giữa ở dạng thuần túy nhất.
 - [15. 3Sum](#p0015): neo một phần tử rồi dùng đúng mẫu hai đầu để tìm cặp.
 
 ### Bài liên quan (cùng tag)
@@ -539,7 +543,7 @@ flowchart LR
 
 - [26. Remove Duplicates from Sorted Array](#p0026): điều kiện giữ là "khác phần tử cuối đã giữ".
 - [283. Move Zeroes](https://leetcode.com/problems/move-zeroes/): lọc bỏ số 0 rồi điền 0 vào phần còn lại, phải giữ thứ tự.
-- [203. Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/): cùng ý lọc theo giá trị, nhưng trên danh sách liên kết.
+- [203. Remove Linked List Elements](06-danh-sach-lien-ket.md#p0203): cùng ý lọc theo giá trị, nhưng trên danh sách liên kết.
 
 ### Bài liên quan (cùng tag)
 
@@ -801,7 +805,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/): quickselect, dùng bước phân hoạch để tìm phần tử thứ k trung bình O(n).
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): quickselect, dùng bước phân hoạch để tìm phần tử thứ k trung bình O(n).
 - [324. Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/): tìm trung vị rồi phân hoạch ba nhánh với chỉ số ánh xạ.
 - [905. Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity/): phân hoạch hai nhánh (chẵn/lẻ), bản đơn giản của bài này.
 
@@ -1056,7 +1060,342 @@ Ví dụ với `"No 'x' in Nixon"`: con trỏ trái gặp `N`, phải gặp `n` 
 
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 - [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
-- [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008) (String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+
+---
+
+## <a id="p0151"></a>151. Reverse Words in a String
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-words-in-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/0151-reverse-words-in-a-string/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi gồm các từ ngăn cách bởi một hoặc nhiều dấu cách (có thể có dấu cách thừa ở đầu và cuối). Hãy trả về các từ theo thứ tự ngược lại, nối với nhau bằng **đúng một** dấu cách, không có dấu cách ở hai đầu.
+
+### Cách nghĩ
+
+- **Cách nhanh nhất để viết:** tách chuỗi theo khoảng trắng (bỏ phần rỗng), đảo danh sách, nối lại. Trong Python chỉ một dòng `" ".join(reversed(s.split()))`. Đúng và O(n), nhưng nó giấu mất phần cần suy nghĩ: làm sao tự "cắt" ra từng từ khi không có hàm `split`.
+- **Câu hỏi then chốt:** nếu đọc chuỗi **từ phải sang trái**, ta gặp các từ theo thứ tự nào? Chính là thứ tự đáp án cần. Vậy không cần đảo gì cả, chỉ cần quét ngược và nhặt từng từ.
+- Để nhặt một từ chỉ cần **hai con trỏ**: `j` đánh dấu ký tự cuối của từ, `i` lùi dần đến dấu cách đứng trước từ. Đoạn `s[i+1..j]` là một từ.
+- Dấu cách thừa không cần xử lý riêng: vòng "bỏ qua dấu cách" nuốt hết chúng, và khi nối ta tự đặt đúng một dấu cách giữa các từ.
+- Biến thể khó hơn (đảo **tại chỗ** trên mảng ký tự, bộ nhớ O(1)): đảo cả chuỗi, rồi đảo lại từng từ. Hai lần đảo trả mỗi từ về đúng chiều nhưng thứ tự từ đã bị đảo.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo chỉ số, cắt chuỗi con (`slice`, `Substring`).
+- Kỹ thuật hai con trỏ cơ bản (xem [125. Valid Palindrome](#p0125)).
+- Biết rằng nối chuỗi lặp lại bằng `+` trong vòng lặp có thể tốn O(n²); nên gom vào danh sách hoặc `StringBuilder`.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "  hello world  "`, quét từ cuối về:
+
+```mermaid
+flowchart LR
+    S["i = 14<br/>bỏ qua 2 dấu cách"] --> A["j = 12, lùi i đến 7<br/>từ 'world'"]
+    A --> B["bỏ qua dấu cách<br/>j = 6, lùi i đến 1<br/>từ 'hello'"]
+    B --> C["bỏ qua dấu cách<br/>i = -1: dừng"]
+    C --> R(["'world hello'"])
+```
+
+Vòng lặp chính có ba pha lặp đi lặp lại:
+
+```mermaid
+flowchart TD
+    P["i trỏ vào cuối chuỗi"] --> SK["Lùi i khi s[i] là dấu cách"]
+    SK --> Q{"i < 0?"}
+    Q -- "Có" --> J(["Nối các từ bằng một dấu cách"])
+    Q -- "Không" --> E["j = i (cuối từ)"]
+    E --> W["Lùi i khi s[i] không phải dấu cách"]
+    W --> ADD["Thêm s[i+1..j] vào danh sách"]
+    ADD --> SK
+```
+
+### Các bước giải
+
+1. Đặt `i` ở ký tự cuối cùng, tạo danh sách `words` rỗng.
+2. Lùi `i` qua các dấu cách; nếu `i < 0` thì dừng.
+3. Đặt `j = i`, lùi `i` cho đến khi gặp dấu cách hoặc ra khỏi chuỗi.
+4. Thêm `s[i+1..j]` vào `words`, quay lại bước 2.
+5. Trả về `words` nối bằng một dấu cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được con trỏ `i` đi qua đúng một lần.
+- **Bộ nhớ:** O(n) cho danh sách từ và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi thứ tự cần ra là thứ tự ngược, hãy thử **duyệt ngược** thay vì đảo kết quả.
+- Mẫu "bỏ qua phần không quan tâm, rồi cắt một khối" dùng cho mọi bài tách token thủ công.
+- Mẹo **đảo hai lần** (đảo toàn bộ, rồi đảo từng khối) là cách đổi thứ tự các khối tại chỗ, cũng là cách xoay mảng với O(1) bộ nhớ.
+- Cẩn thận các trường hợp biên: chuỗi chỉ có một từ, chuỗi có dấu cách ở cả hai đầu, nhiều dấu cách liền nhau.
+
+### Bài nâng cao gợi ý
+
+- [557. Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/): giữ thứ tự từ nhưng đảo ký tự trong từng từ; nửa còn lại của mẹo đảo hai lần.
+- [189. Rotate Array](#p0189): dùng đúng mẹo đảo toàn bộ rồi đảo từng phần để xoay mảng tại chỗ.
+- [58. Length of Last Word](04-xu-ly-chuoi.md#p0058): một bài quét ngược chuỗi rất ngắn, cùng kỹ thuật bỏ qua dấu cách cuối.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+
+---
+
+## <a id="p0165"></a>165. Compare Version Numbers
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/compare-version-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0165-compare-version-numbers/)
+
+### Bài toán hỏi gì
+
+Hai chuỗi phiên bản gồm các số (gọi là "revision") ngăn cách bởi dấu chấm, ví dụ `1.02.3`. So sánh chúng lần lượt từng phần theo **giá trị số nguyên**: số 0 ở đầu không có nghĩa, phần thiếu coi như 0. Trả về -1, 0 hoặc 1.
+
+### Cách nghĩ
+
+- **Cách dễ viết:** tách mỗi chuỗi theo dấu chấm, đổi từng phần thành số, bù 0 cho danh sách ngắn hơn rồi so từng cặp. Đúng, O(n + m), nhưng tạo ra các mảng phụ.
+- **Hai cái bẫy cần nhìn ra trước khi viết code:**
+  - So sánh **chuỗi** là sai: `"10"` nhỏ hơn `"2"` theo thứ tự từ điển. Phải so **giá trị số**, và nhờ vậy `"01"` với `"001"` tự động bằng nhau.
+  - `1.0` và `1.0.0.0` phải bằng nhau: phần thiếu không phải "nhỏ hơn" mà là **0**.
+- **Câu hỏi then chốt:** có cần giữ cả danh sách các phần không? Không, vì ta so từng cặp theo thứ tự và dừng ngay khi khác nhau. Vậy chỉ cần **hai con trỏ**, mỗi con trỏ đọc phần tiếp theo của chuỗi mình thành một số.
+- Quy tắc "phần thiếu là 0" được cài đặt miễn phí: con trỏ đã hết chuỗi thì vòng đọc chữ số không chạy, giá trị đọc được là 0.
+
+### Kiến thức cần có trước
+
+- Đổi một dãy ký tự chữ số thành số: `a = a * 10 + chữ_số` (giống [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008)).
+- Kỹ thuật hai con trỏ chạy trên hai chuỗi khác nhau.
+
+### Ý tưởng và sơ đồ
+
+So `"1.2"` với `"1.10"`:
+
+```mermaid
+flowchart LR
+    S["i = 0, j = 0"] --> A["Đọc a = 1, b = 1<br/>bằng nhau, qua dấu chấm"]
+    A --> B["Đọc a = 2, b = 10<br/>2 < 10"]
+    B --> R(["Trả về -1"])
+```
+
+So `"1.0"` với `"1.0.0.0"`: sau hai phần đầu, chuỗi thứ nhất đã hết nên `a` luôn bằng 0:
+
+```mermaid
+flowchart TD
+    L{"Còn ký tự ở i hoặc j?"} -- "Không" --> Z(["Trả về 0"])
+    L -- "Có" --> RA["Đọc a từ version1<br/>(hết chuỗi thì a = 0)"]
+    RA --> RB["Đọc b từ version2<br/>(hết chuỗi thì b = 0)"]
+    RB --> Q{"a == b?"}
+    Q -- "Không" --> D(["Trả về -1 nếu a < b, ngược lại 1"])
+    Q -- "Có" --> SK["Bỏ qua dấu chấm ở cả hai"]
+    SK --> L
+```
+
+### Các bước giải
+
+1. `i = 0`, `j = 0`.
+2. Khi `i` hoặc `j` còn trong chuỗi:
+   - Đọc các chữ số của `version1` từ `i` đến dấu chấm (hoặc hết chuỗi) thành `a`.
+   - Tương tự với `version2` từ `j` thành `b`.
+   - Nếu `a != b`, trả về `-1` hoặc `1`.
+   - Tăng `i`, `j` thêm 1 để bỏ qua dấu chấm.
+3. Trả về 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m), mỗi ký tự được đọc một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ **ngữ nghĩa so sánh**: so số hay so chuỗi, phần thiếu được hiểu thế nào. Phần lớn lỗi của bài này nằm ở đó.
+- Hai con trỏ có thể chạy **không đồng bộ** trên hai dữ liệu khác nhau, miễn là chúng cùng tiến theo một "đơn vị logic" (ở đây là một revision).
+- Thiết kế vòng lặp để trường hợp đặc biệt (hết chuỗi) rơi vào giá trị mặc định đúng, thay vì viết nhánh riêng.
+- Nếu một phần có thể rất dài, giá trị có thể tràn số; có thể so sánh sau khi bỏ số 0 đầu (dài hơn thì lớn hơn) thay vì đổi ra số.
+
+### Bài nâng cao gợi ý
+
+- [8. String to Integer (atoi)](04-xu-ly-chuoi.md#p0008): đổi chuỗi thành số nguyên kèm xử lý dấu và tràn số.
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014): một bài khác so sánh nhiều chuỗi theo từng vị trí.
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068): xử lý chuỗi theo từng "khối" với nhiều quy tắc biên hơn.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
+
+---
+
+## <a id="p0167"></a>167. Two Sum II - Input Array Is Sorted
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · [Lời giải 4 ngôn ngữ](../../medium/0167-two-sum-ii-input-array-is-sorted/)
+
+### Bài toán hỏi gì
+
+Cho một mảng **đã sắp xếp không giảm** và một giá trị đích, tìm hai vị trí (đánh số từ 1) có tổng giá trị bằng đích. Đáp án luôn tồn tại và duy nhất; chỉ được dùng bộ nhớ phụ hằng số.
+
+### Cách nghĩ
+
+- **Dùng lại [1. Two Sum](01-mang-va-bang-bam.md#p0001):** bảng băm cho O(n) thời gian nhưng tốn O(n) bộ nhớ, vi phạm yêu cầu. Thử mọi cặp thì O(n²). Binary search phần bù cho từng phần tử được O(n log n) và O(1) bộ nhớ, tốt hơn nhưng chưa tận dụng hết dữ kiện.
+- **Câu hỏi then chốt:** mảng đã sắp xếp cho ta thông tin gì khi một tổng **quá nhỏ** hoặc **quá lớn**?
+- Xét cặp ngoài cùng: phần tử nhỏ nhất `numbers[lo]` và lớn nhất `numbers[hi]`.
+  - Tổng **nhỏ hơn** đích: ngay cả bạn đồng hành lớn nhất có thể (`numbers[hi]`) cũng không đủ cho `numbers[lo]`. Vậy `numbers[lo]` **không thể** nằm trong đáp án, bỏ nó: `lo += 1`.
+  - Tổng **lớn hơn** đích: lập luận đối xứng, `numbers[hi]` quá lớn với mọi bạn đồng hành còn lại, bỏ nó: `hi -= 1`.
+- Mỗi bước loại vĩnh viễn một phần tử mà không bao giờ loại nhầm phần tử của đáp án, nên sau tối đa `n - 1` bước ta gặp đáp án. Đây là lập luận **loại trừ**, nền tảng của mọi bài hai con trỏ đi từ hai đầu.
+
+### Kiến thức cần có trước
+
+- Bài [1. Two Sum](01-mang-va-bang-bam.md#p0001) và ý tưởng "phần bù".
+- Tính chất của mảng đã sắp xếp: dịch con trỏ trái làm tổng tăng (hoặc giữ nguyên), dịch con trỏ phải làm tổng giảm.
+
+### Ý tưởng và sơ đồ
+
+Với `numbers = [-10, -8, -2, 1, 2, 5, 6]`, `target = 0`:
+
+```mermaid
+flowchart LR
+    S["lo = 0 (-10), hi = 6 (6)<br/>tổng -4 < 0"] --> A["lo = 1 (-8)<br/>tổng -2 < 0"]
+    A --> B["lo = 2 (-2)<br/>tổng 4 > 0"]
+    B --> C["hi = 5 (5)<br/>tổng 3 > 0"]
+    C --> D["hi = 4 (2)<br/>tổng 0"]
+    D --> R(["Trả về [3, 5]"])
+```
+
+Hai con trỏ chỉ đi vào trong, không bao giờ lùi lại:
+
+```mermaid
+flowchart TD
+    L{"lo < hi?"} -- "Có" --> S["s = numbers[lo] + numbers[hi]"]
+    S --> Q{"So s với target"}
+    Q -- "bằng" --> R(["Trả về [lo + 1, hi + 1]"])
+    Q -- "nhỏ hơn" --> UP["lo += 1<br/>(numbers[lo] quá nhỏ với mọi bạn)"]
+    Q -- "lớn hơn" --> DN["hi -= 1<br/>(numbers[hi] quá lớn với mọi bạn)"]
+    UP --> L
+    DN --> L
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1`.
+2. Khi `lo < hi`, tính `s = numbers[lo] + numbers[hi]`:
+   - `s == target`: trả về `[lo + 1, hi + 1]`.
+   - `s < target`: `lo += 1`.
+   - `s > target`: `hi -= 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bước di chuyển một con trỏ, tổng cộng không quá `n - 1` bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Dữ liệu **đã sắp xếp** là tín hiệu mạnh cho hai con trỏ: một phép so sánh cho biết chắc chắn nên loại phần tử nào.
+- Cách chứng minh tính đúng: chỉ ra rằng phần tử bị loại không thể thuộc đáp án, ta gọi đó là lập luận loại trừ.
+- Đánh đổi so với [1. Two Sum](01-mang-va-bang-bam.md#p0001): hai con trỏ cần mảng đã sắp xếp nhưng chỉ dùng O(1) bộ nhớ; nếu phải tự sắp xếp và trả về chỉ số gốc thì cần nhớ lại chỉ số.
+- Bẫy nhỏ: đề đánh số từ 1, nhớ cộng 1 khi trả về.
+
+### Bài nâng cao gợi ý
+
+- [15. 3Sum](#p0015): cố định một phần tử rồi chạy đúng thuật toán này trên phần còn lại để tìm bộ ba.
+- [11. Container With Most Water](#p0011): hai con trỏ từ hai đầu với lập luận loại trừ khác, dựa trên chiều cao cột thấp hơn.
+- [653. Two Sum IV - Input is a BST](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/): tìm cặp có tổng cho trước khi dữ liệu nằm trong cây nhị phân tìm kiếm.
+- [18. 4Sum](#p0018): mở rộng lên bốn số, vẫn kết thúc bằng hai con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+
+---
+
+## <a id="p0189"></a>189. Rotate Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/rotate-array/) · [Lời giải 4 ngôn ngữ](../../medium/0189-rotate-array/)
+
+### Bài toán hỏi gì
+
+Dịch mọi phần tử của mảng sang phải `k` vị trí, phần tử rơi khỏi cuối thì quay vòng lên đầu. Phải sửa trực tiếp trên mảng, không trả về gì.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** lặp `k` lần, mỗi lần dịch cả mảng sang phải một ô. O(n·k), chậm khi `k` lớn.
+- **Ngây thơ 2:** dùng mảng phụ, đặt `nums[i]` vào vị trí `(i + k) mod n`, rồi chép lại. O(n) thời gian nhưng O(n) bộ nhớ, trong khi đề khuyến khích O(1).
+- **Bước đầu tiên luôn là `k = k mod n`:** quay `n` lần là quay về như cũ, nên `k` lớn hơn `n` chỉ có phần dư là có ý nghĩa.
+- **Quan sát then chốt:** sau khi quay, mảng là **hai khối đổi chỗ cho nhau**: khối `k` phần tử cuối lên đầu, khối `n − k` phần tử đầu xuống cuối, và mỗi khối giữ nguyên thứ tự bên trong. Câu hỏi: thao tác tại chỗ nào đổi chỗ được hai khối?
+- **Đảo ngược** cả mảng đưa hai khối về đúng vị trí, nhưng mỗi khối bị lật ngược bên trong. Đảo ngược riêng từng khối một lần nữa thì sửa lại thứ tự. Ba lần đảo, mỗi lần dùng hai con trỏ hoán đổi từ hai đầu, không cần mảng phụ.
+
+### Kiến thức cần có trước
+
+- Đảo ngược một đoạn mảng bằng hai con trỏ, như ở [344. Reverse String](https://leetcode.com/problems/reverse-string/) hay bước cuối của [31. Next Permutation](#p0031).
+- Phép lấy dư để xử lý quay vòng.
+
+### Ý tưởng và sơ đồ
+
+Gọi khối đầu là `X` (dài `n − k`) và khối cuối là `Y` (dài `k`). Ta muốn biến `X Y` thành `Y X`. Ký hiệu `X'` là `X` bị đảo ngược:
+
+```mermaid
+flowchart LR
+    A["X Y"] -- "đảo cả mảng" --> B["Y' X'"]
+    B -- "đảo k phần tử đầu" --> C["Y X'"]
+    C -- "đảo n - k phần tử còn lại" --> D(["Y X"])
+```
+
+Lần theo với `[1, 2, 3, 4, 5, 6, 7]`, `k = 3`:
+
+```mermaid
+flowchart TD
+    S["[1, 2, 3, 4, 5, 6, 7]"] -- "đảo toàn bộ" --> T1["[7, 6, 5, 4, 3, 2, 1]"]
+    T1 -- "đảo chỉ số 0..2" --> T2["[5, 6, 7, 4, 3, 2, 1]"]
+    T2 -- "đảo chỉ số 3..6" --> T3(["[5, 6, 7, 1, 2, 3, 4]"])
+```
+
+Khi `k mod n = 0`, lần đảo thứ hai rỗng và lần thứ ba đảo lại toàn bộ, mảng trở về như cũ: đúng như mong đợi.
+
+### Các bước giải
+
+1. `k = k mod n`.
+2. Đảo ngược toàn bộ mảng.
+3. Đảo ngược đoạn `[0, k − 1]`.
+4. Đảo ngược đoạn `[k, n − 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử bị hoán đổi tối đa hai lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẹo **ba lần đảo ngược** để đổi chỗ hai khối liền kề tại chỗ; dùng lại cho quay chuỗi và đảo thứ tự từ trong câu.
+- Luôn chuẩn hóa `k` bằng phép lấy dư trước khi dùng, nếu không sẽ truy cập ngoài mảng.
+- Còn một cách O(1) bộ nhớ khác: đi theo các **chu trình** `i → (i + k) mod n`; số chu trình là `gcd(n, k)`. Đúng nhưng dễ sai chi tiết hơn.
+- Bài kiểu "sửa tại chỗ": hàm không trả về gì, kết quả nằm trong mảng đầu vào.
+
+### Bài nâng cao gợi ý
+
+- [61. Rotate List](06-danh-sach-lien-ket.md#p0061): quay danh sách liên kết; cùng ý `k mod n` nhưng thao tác trên con trỏ thay vì chỉ số.
+- [151. Reverse Words in a String](#p0151): đảo thứ tự các từ; dùng đúng mẹo "đảo toàn bộ rồi đảo từng khối".
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048): quay ma trận 90 độ tại chỗ; ghép hai phép biến đổi đơn giản (chuyển vị và đảo hàng).
+- [796. Rotate String](https://leetcode.com/problems/rotate-string/): kiểm tra một chuỗi có phải bản quay của chuỗi kia; mẹo ghép chuỗi với chính nó.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)

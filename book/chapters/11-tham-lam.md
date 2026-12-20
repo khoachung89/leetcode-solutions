@@ -40,6 +40,7 @@ flowchart TD
 | 122 | [Best Time to Buy and Sell Stock II](#p0122) | Trung bình | Greedy: sum every positive day-to-day difference |
 | 134 | [Gas Station](#p0134) | Trung bình | Greedy single pass: reset the start when the tank goes negative |
 | 135 | [Candy](#p0135) | Khó | Two greedy passes, left-to-right then right-to-left |
+| 179 | [Largest Number](#p0179) | Trung bình | Sort by the concatenation comparator a+b vs b+a |
 
 ---
 
@@ -290,7 +291,7 @@ stateDiagram-v2
 ### Bài nâng cao gợi ý
 
 - [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123): giới hạn tối đa hai giao dịch, tham lam không còn đúng, phải dùng DP nhiều trạng thái.
-- [188. Best Time to Buy and Sell Stock IV](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/): tổng quát lên k giao dịch.
+- [188. Best Time to Buy and Sell Stock IV](10-quy-hoach-dong.md#p0188): tổng quát lên k giao dịch.
 - [714. Best Time to Buy and Sell Stock with Transaction Fee](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/): mỗi giao dịch mất phí, chính máy trạng thái hai trạng thái ở trên giải được.
 - [309. Best Time to Buy and Sell Stock with Cooldown](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/): thêm trạng thái "đang nghỉ" sau khi bán.
 
@@ -388,7 +389,7 @@ flowchart TD
 - [55. Jump Game](#p0055) (Array, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
 - [135. Candy](#p0135) (Array, Greedy)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [179. Largest Number](#p0179) (Array, Greedy)
 
 ---
 
@@ -467,4 +468,86 @@ flowchart TD
 - [55. Jump Game](#p0055) (Array, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
 - [134. Gas Station](#p0134) (Array, Greedy)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [179. Largest Number](#p0179) (Array, Greedy)
+
+---
+
+## <a id="p0179"></a>179. Largest Number
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-number/) · [Lời giải 4 ngôn ngữ](../../medium/0179-largest-number/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách số nguyên không âm, hãy xếp chúng nối tiếp nhau theo thứ tự sao cho số tạo thành là **lớn nhất**, và trả về số đó dưới dạng chuỗi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị rồi chọn chuỗi lớn nhất: O(n!·L). Không khả thi.
+- **Thử tham lam đơn giản và thấy sai:**
+  - Sắp giảm dần theo giá trị: `[10, 2]` cho `"102"`, nhưng `"210"` lớn hơn.
+  - Sắp giảm dần theo chuỗi (thứ tự từ điển): `[3, 30]` cho `"303"`, nhưng `"330"` lớn hơn. Chuỗi ngắn là tiền tố của chuỗi dài khiến so sánh từ điển bị lừa.
+- **Câu hỏi mở khóa:** đừng so sánh hai số riêng lẻ, hãy hỏi **"khi hai mảnh `a` và `b` đứng cạnh nhau, thứ tự nào tốt hơn?"**. Chỉ cần so sánh hai chuỗi `a + b` và `b + a`. Hai chuỗi này cùng độ dài, nên so sánh chuỗi chính là so sánh số.
+- **Vì sao quy tắc cục bộ cho kết quả toàn cục?** Quy tắc "a trước b nếu a+b > b+a" có tính bắc cầu (có thể chứng minh bằng cách xem mỗi mảnh như một phân số tuần hoàn), nên nó là một thứ tự hợp lệ để sắp xếp. Trong thứ tự đó, đổi chỗ bất kỳ hai mảnh kề nhau đều không làm số lớn hơn, nên không có cách xếp nào tốt hơn. Đây là lập luận **trao đổi (exchange argument)** quen thuộc của thuật toán tham lam.
+- **Trường hợp biên:** toàn số 0 thì kết quả nối là `"000"`, phải trả về `"0"`.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với hàm so sánh tùy chỉnh (comparator).
+- So sánh chuỗi theo thứ tự từ điển.
+- Lập luận trao đổi (exchange argument) để chứng minh một thuật toán tham lam là đúng.
+
+### Ý tưởng và sơ đồ
+
+Hàm so sánh quyết định thứ tự của từng cặp:
+
+```mermaid
+flowchart TD
+    P["Hai mảnh a, b"] --> C{"a+b so với b+a"}
+    C -- "a+b lớn hơn" --> A["a đứng trước b"]
+    C -- "b+a lớn hơn" --> B["b đứng trước a"]
+    C -- "bằng nhau" --> E["thứ tự nào cũng được"]
+```
+
+Áp dụng cho các cặp khó trong `[3, 30, 34, 5, 9]`:
+
+```mermaid
+flowchart LR
+    X1["3 và 30<br/>'330' > '303'<br/>→ 3 trước 30"] --> X2["3 và 34<br/>'334' < '343'<br/>→ 34 trước 3"]
+    X2 --> X3["Thứ tự cuối:<br/>9, 5, 34, 3, 30"]
+    X3 --> R(["'9534330'"])
+```
+
+Cặp `[121, 12]` cũng đáng chú ý: `'12112'` < `'12121'`, nên 12 đứng trước 121, cho `"12121"`.
+
+### Các bước giải
+
+1. Đổi mọi số thành chuỗi.
+2. Sắp xếp với quy tắc: `a` trước `b` khi `a + b > b + a`.
+3. Nếu chuỗi đầu tiên là `"0"`, mọi phần tử đều là 0: trả về `"0"`.
+4. Ngược lại, nối tất cả các chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n · L), L là số chữ số của số dài nhất; mỗi phép so sánh tạo chuỗi dài tối đa 2L.
+- **Bộ nhớ:** O(n · L) cho các chuỗi.
+
+### Sau bài này bạn nên biết
+
+- Khi thứ tự "tự nhiên" không đúng, hãy định nghĩa thứ tự bằng **câu hỏi về hai phần tử kề nhau**; nếu quy tắc đó bắc cầu, sắp xếp sẽ cho lời giải tối ưu.
+- Bẫy tiền tố trong so sánh chuỗi (`"3"` và `"30"`) và bẫy toàn số 0.
+- Trong C#, dùng `string.CompareOrdinal` để so sánh chữ số theo mã ký tự, tránh ảnh hưởng của văn hóa (culture).
+
+### Bài nâng cao gợi ý
+
+- [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/): tham lam trên các chữ số với ngăn xếp đơn điệu để tạo số nhỏ nhất.
+- [321. Create Maximum Number](https://leetcode.com/problems/create-maximum-number/): ghép hai mảng chữ số thành số lớn nhất; khó hơn nhiều, dùng lại ý so sánh chuỗi khi trộn.
+- [1029. Two City Scheduling](https://leetcode.com/problems/two-city-scheduling/): một bài tham lam khác mà thứ tự sắp xếp đến từ lập luận trao đổi hai phần tử.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)

@@ -1,6 +1,6 @@
 # Hard problems
 
-28 solved. Back to the [main index](../README.md).
+35 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -32,3 +32,10 @@
 | 135 | [Candy](0135-candy/solution.md) | Hard | Array, Greedy | Two greedy passes, left-to-right then right-to-left |
 | 140 | [Word Break II](0140-word-break-ii/solution.md) | Hard | Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization | Backtracking with memoization on the suffix start index |
 | 149 | [Max Points on a Line](0149-max-points-on-a-line/solution.md) | Hard | Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor | Fix an anchor point and count reduced slopes in a hash map |
+| 154 | [Find Minimum in Rotated Sorted Array II](0154-find-minimum-in-rotated-sorted-array-ii/solution.md) | Hard | Array, Binary Search | Binary search against the right end, shrinking by one on ties |
+| 174 | [Dungeon Game](0174-dungeon-game/solution.md) | Hard | Array, Dynamic Programming, Matrix | Backward DP from the goal, one row of state |
+| 188 | [Best Time to Buy and Sell Stock IV](0188-best-time-to-buy-and-sell-stock-iv/solution.md) | Hard | Array, Dynamic Programming | State-machine DP with k buy/sell pairs |
+| 212 | [Word Search II](0212-word-search-ii/solution.md) | Hard | Array, String, Backtracking, Trie, Matrix | Trie-guided backtracking with branch pruning |
+| 214 | [Shortest Palindrome](0214-shortest-palindrome/solution.md) | Hard | String, Rolling Hash, String Matching, Hash Function, Manacher, Z Algorithm, Knuth–Morris–Pratt Algorithm | KMP failure function on s + '#' + reverse(s) |
+| 218 | [The Skyline Problem](0218-the-skyline-problem/solution.md) | Hard | Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Sweep Line, Sorting, Heap (Priority Queue), Ordered Set | Divide and conquer: merge two skylines like merge sort |
+| 220 | [Contains Duplicate III](0220-contains-duplicate-iii/solution.md) | Hard | Array, Sliding Window, Sorting, Bucket Sort, Ordered Set | Sliding window of value buckets of width valueDiff + 1 |

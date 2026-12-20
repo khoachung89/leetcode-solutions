@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 32 |
-| Medium | 90 |
-| Hard | 28 |
-| **Total** | **150** |
+| Easy | 44 |
+| Medium | 117 |
+| Hard | 35 |
+| **Total** | **196** |
 
-Covered so far: problems 1 to 150. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 220. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -190,3 +190,78 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 148 | [Sort List](medium/0148-sort-list/solution.md) | Medium | Linked List, Two Pointers, Divide and Conquer, Sorting, Merge Sort | Bottom-up merge sort on the list (O(1) extra space) |
 | 149 | [Max Points on a Line](hard/0149-max-points-on-a-line/solution.md) | Hard | Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor | Fix an anchor point and count reduced slopes in a hash map |
 | 150 | [Evaluate Reverse Polish Notation](medium/0150-evaluate-reverse-polish-notation/solution.md) | Medium | Array, Math, Stack | Operand stack: pop two on each operator |
+| 151 | [Reverse Words in a String](medium/0151-reverse-words-in-a-string/solution.md) | Medium | Two Pointers, String | Scan from the right, cutting out each word with two pointers |
+| 152 | [Maximum Product Subarray](medium/0152-maximum-product-subarray/solution.md) | Medium | Array, Dynamic Programming | DP tracking both the largest and smallest product ending here |
+| 153 | [Find Minimum in Rotated Sorted Array](medium/0153-find-minimum-in-rotated-sorted-array/solution.md) | Medium | Array, Binary Search | Binary search comparing the middle with the right end |
+| 154 | [Find Minimum in Rotated Sorted Array II](hard/0154-find-minimum-in-rotated-sorted-array-ii/solution.md) | Hard | Array, Binary Search | Binary search against the right end, shrinking by one on ties |
+| 155 | [Min Stack](medium/0155-min-stack/solution.md) | Medium | Stack, Design | Stack of (value, running minimum) pairs |
+| 160 | [Intersection of Two Linked Lists](easy/0160-intersection-of-two-linked-lists/solution.md) | Easy | Hash Table, Linked List, Two Pointers | Two pointers that switch lists to cancel the length difference |
+| 162 | [Find Peak Element](medium/0162-find-peak-element/solution.md) | Medium | Array, Binary Search | Binary search on the slope (compare mid with mid + 1) |
+| 164 | [Maximum Gap](medium/0164-maximum-gap/solution.md) | Medium | Array, Sorting, Bucket Sort, Radix Sort, Pigeonhole Principle | Pigeonhole buckets keeping only each bucket's min and max |
+| 165 | [Compare Version Numbers](medium/0165-compare-version-numbers/solution.md) | Medium | Two Pointers, String | Two pointers parsing one revision at a time |
+| 166 | [Fraction to Recurring Decimal](medium/0166-fraction-to-recurring-decimal/solution.md) | Medium | Hash Table, Math, String | Long division, remembering where each remainder first appeared |
+| 167 | [Two Sum II - Input Array Is Sorted](medium/0167-two-sum-ii-input-array-is-sorted/solution.md) | Medium | Array, Two Pointers, Binary Search | Two pointers moving inward from both ends |
+| 168 | [Excel Sheet Column Title](easy/0168-excel-sheet-column-title/solution.md) | Easy | Math, String | Bijective base-26 conversion (subtract 1 before each digit) |
+| 169 | [Majority Element](easy/0169-majority-element/solution.md) | Easy | Array, Hash Table, Divide and Conquer, Sorting, Counting, Boyer–Moore Majority Vote Algorithm | Boyer-Moore majority vote |
+| 171 | [Excel Sheet Column Number](easy/0171-excel-sheet-column-number/solution.md) | Easy | Math, String | Horner's rule in bijective base 26 |
+| 172 | [Factorial Trailing Zeroes](medium/0172-factorial-trailing-zeroes/solution.md) | Medium | Math | Count factors of 5 (Legendre's formula) |
+| 173 | [Binary Search Tree Iterator](medium/0173-binary-search-tree-iterator/solution.md) | Medium | Stack, Tree, Design, Binary Search Tree, Binary Tree, Iterator | Controlled in-order traversal with an explicit stack |
+| 174 | [Dungeon Game](hard/0174-dungeon-game/solution.md) | Hard | Array, Dynamic Programming, Matrix | Backward DP from the goal, one row of state |
+| 179 | [Largest Number](medium/0179-largest-number/solution.md) | Medium | Array, String, Greedy, Sorting | Sort by the concatenation comparator a+b vs b+a |
+| 187 | [Repeated DNA Sequences](medium/0187-repeated-dna-sequences/solution.md) | Medium | Hash Table, String, Bit Manipulation, Sliding Window, Rolling Hash, Hash Function, Z Algorithm, Boyer–Moore String-Search Algorithm | Sliding window with a 2-bit rolling encoding and hash sets |
+| 188 | [Best Time to Buy and Sell Stock IV](hard/0188-best-time-to-buy-and-sell-stock-iv/solution.md) | Hard | Array, Dynamic Programming | State-machine DP with k buy/sell pairs |
+| 189 | [Rotate Array](medium/0189-rotate-array/solution.md) | Medium | Array, Math, Two Pointers | Three reversals in place |
+| 190 | [Reverse Bits](easy/0190-reverse-bits/solution.md) | Easy | Divide and Conquer, Bit Manipulation | Shift bits out of n and into the result, 32 times |
+| 191 | [Number of 1 Bits](easy/0191-number-of-1-bits/solution.md) | Easy | Divide and Conquer, Bit Manipulation | Clear the lowest set bit with n & (n - 1) until n is 0 |
+| 198 | [House Robber](medium/0198-house-robber/solution.md) | Medium | Array, Dynamic Programming | Bottom-up DP keeping only the last two best totals |
+| 199 | [Binary Tree Right Side View](medium/0199-binary-tree-right-side-view/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | BFS by level, keeping the last node of each level |
+| 200 | [Number of Islands](medium/0200-number-of-islands/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill (iterative DFS) that sinks each island when first found |
+| 201 | [Bitwise AND of Numbers Range](medium/0201-bitwise-and-of-numbers-range/solution.md) | Medium | Bit Manipulation | Common binary prefix of the two bounds |
+| 202 | [Happy Number](easy/0202-happy-number/solution.md) | Easy | Hash Table, Math, Two Pointers, Floyd's Cycle Finding Algorithm | Floyd's cycle detection on the digit-square sequence |
+| 203 | [Remove Linked List Elements](easy/0203-remove-linked-list-elements/solution.md) | Easy | Linked List, Recursion | Dummy head and a trailing pointer |
+| 204 | [Count Primes](medium/0204-count-primes/solution.md) | Medium | Array, Math, Enumeration, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve | Sieve of Eratosthenes starting each prime's sweep at its square |
+| 205 | [Isomorphic Strings](easy/0205-isomorphic-strings/solution.md) | Easy | Hash Table, String | Two hash maps checking the character mapping in both directions |
+| 206 | [Reverse Linked List](easy/0206-reverse-linked-list/solution.md) | Easy | Linked List, Recursion | Iterative pointer reversal with prev/cur |
+| 207 | [Course Schedule](medium/0207-course-schedule/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph | Kahn's topological sort (BFS on in-degrees) |
+| 208 | [Implement Trie (Prefix Tree)](medium/0208-implement-trie-prefix-tree/solution.md) | Medium | Hash Table, String, Design, Trie | Trie of child links with an end-of-word flag |
+| 209 | [Minimum Size Subarray Sum](medium/0209-minimum-size-subarray-sum/solution.md) | Medium | Array, Binary Search, Sliding Window, Prefix Sum | Variable-size sliding window |
+| 210 | [Course Schedule II](medium/0210-course-schedule-ii/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort | Kahn's topological sort (BFS on in-degrees) |
+| 211 | [Design Add and Search Words Data Structure](medium/0211-design-add-and-search-words-data-structure/solution.md) | Medium | String, Depth-First Search, Design, Trie | Trie with depth-first search branching on wildcards |
+| 212 | [Word Search II](hard/0212-word-search-ii/solution.md) | Hard | Array, String, Backtracking, Trie, Matrix | Trie-guided backtracking with branch pruning |
+| 213 | [House Robber II](medium/0213-house-robber-ii/solution.md) | Medium | Array, Dynamic Programming | Linear house-robber DP run twice, excluding the first or the last house |
+| 214 | [Shortest Palindrome](hard/0214-shortest-palindrome/solution.md) | Hard | String, Rolling Hash, String Matching, Hash Function, Manacher, Z Algorithm, Knuth–Morris–Pratt Algorithm | KMP failure function on s + '#' + reverse(s) |
+| 215 | [Kth Largest Element in an Array](medium/0215-kth-largest-element-in-an-array/solution.md) | Medium | Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect | Quickselect with a random pivot and three-way partition |
+| 216 | [Combination Sum III](medium/0216-combination-sum-iii/solution.md) | Medium | Array, Backtracking | Backtracking over increasing digits with sum pruning |
+| 217 | [Contains Duplicate](easy/0217-contains-duplicate/solution.md) | Easy | Array, Hash Table, Sorting | Hash set of values seen so far |
+| 218 | [The Skyline Problem](hard/0218-the-skyline-problem/solution.md) | Hard | Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Sweep Line, Sorting, Heap (Priority Queue), Ordered Set | Divide and conquer: merge two skylines like merge sort |
+| 219 | [Contains Duplicate II](easy/0219-contains-duplicate-ii/solution.md) | Easy | Array, Hash Table, Sliding Window | Hash map of each value's latest index |
+| 220 | [Contains Duplicate III](hard/0220-contains-duplicate-iii/solution.md) | Hard | Array, Sliding Window, Sorting, Bucket Sort, Ordered Set | Sliding window of value buckets of width valueDiff + 1 |
+
+## Skipped
+
+| # | Title | Difficulty | Reason |
+|---:|---|---|---|
+| 156 | [Binary Tree Upside Down](https://leetcode.com/problems/binary-tree-upside-down/) | Medium | Premium only |
+| 157 | [Read N Characters Given Read4](https://leetcode.com/problems/read-n-characters-given-read4/) | Easy | Premium only |
+| 158 | [Read N Characters Given read4 II - Call Multiple Times](https://leetcode.com/problems/read-n-characters-given-read4-ii-call-multiple-times/) | Hard | Premium only |
+| 159 | [Longest Substring with At Most Two Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-two-distinct-characters/) | Medium | Premium only |
+| 161 | [One Edit Distance](https://leetcode.com/problems/one-edit-distance/) | Medium | Premium only |
+| 163 | [Missing Ranges](https://leetcode.com/problems/missing-ranges/) | Easy | Premium only |
+| 170 | [Two Sum III - Data structure design](https://leetcode.com/problems/two-sum-iii-data-structure-design/) | Easy | Premium only |
+| 175 | [Combine Two Tables](https://leetcode.com/problems/combine-two-tables/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 176 | [Second Highest Salary](https://leetcode.com/problems/second-highest-salary/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 177 | [Nth Highest Salary](https://leetcode.com/problems/nth-highest-salary/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 178 | [Rank Scores](https://leetcode.com/problems/rank-scores/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 181 | [Employees Earning More Than Their Managers](https://leetcode.com/problems/employees-earning-more-than-their-managers/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 182 | [Duplicate Emails](https://leetcode.com/problems/duplicate-emails/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 183 | [Customers Who Never Order](https://leetcode.com/problems/customers-who-never-order/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 184 | [Department Highest Salary](https://leetcode.com/problems/department-highest-salary/) | Medium | SQL only (no Python/JS/TS/C# version) |
+| 185 | [Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries/) | Hard | SQL only (no Python/JS/TS/C# version) |
+| 186 | [Reverse Words in a String II](https://leetcode.com/problems/reverse-words-in-a-string-ii/) | Medium | Premium only |
+| 192 | [Word Frequency](https://leetcode.com/problems/word-frequency/) | Medium | Shell only (no Python/JS/TS/C# version) |
+| 193 | [Valid Phone Numbers](https://leetcode.com/problems/valid-phone-numbers/) | Easy | Shell only (no Python/JS/TS/C# version) |
+| 194 | [Transpose File](https://leetcode.com/problems/transpose-file/) | Medium | Shell only (no Python/JS/TS/C# version) |
+| 195 | [Tenth Line](https://leetcode.com/problems/tenth-line/) | Easy | Shell only (no Python/JS/TS/C# version) |
+| 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) | Easy | SQL only (no Python/JS/TS/C# version) |
+| 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) | Easy | SQL only (no Python/JS/TS/C# version) |

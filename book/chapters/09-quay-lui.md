@@ -59,6 +59,7 @@ flowchart TD
 | 90 | [Subsets II](#p0090) | Trung bình | Sort, then backtrack, skipping a repeated value at the same depth |
 | 93 | [Restore IP Addresses](#p0093) | Trung bình | Backtrack over four 1-3 digit parts, pruning by remaining length |
 | 131 | [Palindrome Partitioning](#p0131) | Trung bình | Backtracking over cut points with a precomputed palindrome table |
+| 216 | [Combination Sum III](#p0216) | Trung bình | Backtracking over increasing digits with sum pruning |
 
 ---
 
@@ -325,7 +326,7 @@ So với điền theo thứ tự đọc, MRV làm cây tìm kiếm hẹp lại �
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
 - [79. Word Search](#p0079) (Array, Backtracking, Matrix)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Hash Table)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, Matrix)
 
 ---
 
@@ -404,7 +405,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [40. Combination Sum II](#p0040): mỗi phần tử dùng một lần và input có giá trị trùng.
-- [216. Combination Sum III](https://leetcode.com/problems/combination-sum-iii/): thêm ràng buộc đúng `k` số.
+- [216. Combination Sum III](#p0216): thêm ràng buộc đúng `k` số.
 - [518. Coin Change II](https://leetcode.com/problems/coin-change-ii/): chỉ đếm số tổ hợp, giải bằng quy hoạch động thay vì liệt kê.
 - [377. Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/): đếm số **dãy có thứ tự**, cho thấy khác biệt giữa tổ hợp và hoán vị trong DP.
 
@@ -489,7 +490,7 @@ flowchart LR
 
 - [90. Subsets II](#p0090): cùng mẫu khử trùng nhưng không có tổng đích, mọi nút đều là đáp án.
 - [47. Permutations II](#p0047): khử trùng cho hoán vị.
-- [216. Combination Sum III](https://leetcode.com/problems/combination-sum-iii/): tổ hợp không lặp trên 1..9 với số phần tử cố định.
+- [216. Combination Sum III](#p0216): tổ hợp không lặp trên 1..9 với số phần tử cố định.
 - [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): chia mảng thành k nhóm có tổng bằng nhau, quay lui với cắt tỉa mạnh hơn.
 
 ### Bài liên quan (cùng tag)
@@ -917,7 +918,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [78. Subsets](#p0078): liệt kê mọi tập con, tức tổ hợp với mọi `k` cùng lúc.
-- [216. Combination Sum III](https://leetcode.com/problems/combination-sum-iii/): chọn `k` số trong 1..9 có tổng đích, thêm một điều kiện cắt tỉa theo tổng.
+- [216. Combination Sum III](#p0216): chọn `k` số trong 1..9 có tổng đích, thêm một điều kiện cắt tỉa theo tổng.
 - [39. Combination Sum](#p0039): tổ hợp có tổng đích và được dùng lại phần tử.
 - [1286. Iterator for Combination](https://leetcode.com/problems/iterator-for-combination/): sinh tổ hợp theo thứ tự từ điển, từng cái một, thay vì liệt kê hết.
 
@@ -1094,18 +1095,18 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [212. Word Search II](https://leetcode.com/problems/word-search-ii/): tìm nhiều từ cùng lúc, kết hợp quay lui trên lưới với cây tiền tố (Trie).
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212): tìm nhiều từ cùng lúc, kết hợp quay lui trên lưới với cây tiền tố (Trie).
 - [1219. Path with Maximum Gold](https://leetcode.com/problems/path-with-maximum-gold/): quay lui trên lưới, tìm đường có tổng lớn nhất thay vì khớp từ.
 - [980. Unique Paths III](https://leetcode.com/problems/unique-paths-iii/): đếm đường đi qua mọi ô trống đúng một lần, cùng kỹ thuật đánh dấu–khôi phục.
 
 ### Bài liên quan (cùng tag)
 
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, Matrix, String)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking, Matrix)
 - [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Depth-First Search, Matrix)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200) (Array, Depth-First Search, Matrix)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
-- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
-- [22. Generate Parentheses](#p0022) (Backtracking, String)
 
 ---
 
@@ -1355,3 +1356,96 @@ flowchart LR
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
+
+---
+
+## <a id="p0216"></a>216. Combination Sum III
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/combination-sum-iii/) · [Lời giải 4 ngôn ngữ](../../medium/0216-combination-sum-iii/)
+
+### Bài toán hỏi gì
+
+Tìm mọi tập gồm đúng `k` chữ số **khác nhau** trong khoảng 1 đến 9 có tổng bằng `n`. Mỗi tập chỉ liệt kê một lần, thứ tự các tập không quan trọng.
+
+### Cách nghĩ
+
+- **Không gian tìm kiếm rất nhỏ:** chỉ có 2⁹ = 512 tập con của các chữ số 1..9. Thậm chí duyệt hết bằng bitmask cũng được. Vậy câu hỏi không phải "có kịp không" mà là "viết sao cho gọn, không trùng, và tỉa hợp lý".
+- **Tránh trùng lặp:** `[1,2,4]` và `[2,1,4]` là cùng một tập. Cách chuẩn là **chỉ chọn chữ số tăng dần**: sau khi chọn `d`, lần chọn tiếp theo bắt đầu từ `d + 1`. Mỗi tập khi đó có đúng một cách sinh ra, và ràng buộc "khác nhau" cũng tự được thỏa.
+- **Tỉa:** vì các chữ số được thử theo thứ tự tăng, khi chữ số `d` đã lớn hơn phần tổng còn lại thì mọi chữ số sau cũng lớn hơn. Ta `break` cả vòng lặp, không chỉ bỏ qua `d`.
+- **Điều kiện dừng:** khi đã chọn đủ `k` chữ số thì dừng, ghi nhận nếu phần còn lại đúng bằng 0. Không cần đi sâu hơn `k` tầng.
+- So với [39. Combination Sum](#p0039) (được dùng lại phần tử) và [40. Combination Sum II](#p0040) (mảng có trùng lặp), bài này là phiên bản sạch nhất của khuôn "tổ hợp có tổng cho trước": tập ứng viên cố định, không trùng, thêm ràng buộc về **số lượng**.
+
+### Kiến thức cần có trước
+
+- Khuôn quay lui chọn → khám phá → hoàn tác ([17. Letter Combinations of a Phone Number](#p0017), [78. Subsets](#p0078)).
+- Sinh tổ hợp không trùng bằng chỉ số bắt đầu tăng dần ([77. Combinations](#p0077)).
+- [39. Combination Sum](#p0039) và [40. Combination Sum II](#p0040) cho các biến thể tổng cho trước.
+
+### Ý tưởng và sơ đồ
+
+Cây quay lui cho `k = 3`, `n = 7` (chỉ vẽ các nhánh đáng kể; ✗ là nhánh bị tỉa hoặc thất bại):
+
+```mermaid
+flowchart TD
+    R["[] còn 7"] --> A["[1] còn 6"]
+    R --> B["[2] còn 5"]
+    R --> C["[3] còn 4"]
+    A --> A2["[1,2] còn 4"]
+    A --> A3["[1,3] còn 3"]
+    A2 --> A24(["[1,2,4] còn 0: ghi nhận"])
+    A2 --> A23["[1,2,3] còn 1: đủ 3 số, ✗"]
+    A3 --> A3x["d = 4 > 3: break ✗"]
+    B --> B3["[2,3] còn 2"]
+    B3 --> B3x["d = 4 > 2: break ✗"]
+    C --> Cx["[3,4] còn 0: chưa đủ 3 số<br/>d = 5 > 0: break ✗"]
+```
+
+Quyết định tại mỗi lời gọi:
+
+```mermaid
+flowchart TD
+    S{"Đã đủ k chữ số?"} -- "Có" --> Z{"remaining == 0?"}
+    Z -- "Có" --> SAVE(["Ghi nhận bản sao path"])
+    Z -- "Không" --> BACK(["Quay lui"])
+    S -- "Chưa" --> L["Thử d = start .. 9"]
+    L --> T{"d > remaining?"}
+    T -- "Có" --> BACK
+    T -- "Không" --> P["Thêm d, đệ quy (d + 1, remaining - d), bỏ d"]
+    P --> L
+```
+
+### Các bước giải
+
+1. Hàm `backtrack(start, remaining)` với danh sách `path` hiện tại.
+2. Nếu `path` có đủ `k` phần tử: ghi nhận bản sao khi `remaining == 0`, rồi trả về.
+3. Ngược lại thử `d` từ `start` đến 9; dừng hẳn khi `d > remaining`.
+4. Thêm `d`, gọi `backtrack(d + 1, remaining - d)`, bỏ `d`.
+5. Bắt đầu bằng `backtrack(1, n)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(C(9, k) · k), bị chặn bởi 2⁹ tập con; thực tế là hằng số nhỏ.
+- **Bộ nhớ:** O(k) cho đệ quy và `path` (chưa kể kết quả).
+
+### Sau bài này bạn nên biết
+
+- **Chọn theo thứ tự tăng dần** là cách chuẩn để sinh tổ hợp không trùng mà không cần tập hợp để khử trùng.
+- Khi ứng viên được sắp xếp, tỉa bằng `break` thay vì `continue`.
+- Luôn ghi nhận **bản sao** của `path`, vì `path` còn bị sửa tiếp khi quay lui.
+- Có thể tỉa mạnh hơn bằng cận: tổng nhỏ nhất và lớn nhất của các chữ số còn có thể chọn; với bài này không cần.
+
+### Bài nâng cao gợi ý
+
+- [39. Combination Sum](#p0039): được dùng lại một phần tử nhiều lần, chỉ số bắt đầu không tăng sau khi chọn.
+- [40. Combination Sum II](#p0040): mảng có phần tử trùng, phải bỏ qua các giá trị bằng nhau ở cùng một tầng.
+- [377. Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/): đếm số **dãy** (có thứ tự) thay vì liệt kê tập, chuyển hẳn sang quy hoạch động.
+- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): quay lui chia mảng thành `k` nhóm cùng tổng, cần tỉa kỹ hơn nhiều.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+- [46. Permutations](#p0046) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+- [51. N-Queens](#p0051) (Array, Backtracking)

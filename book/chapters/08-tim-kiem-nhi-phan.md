@@ -46,6 +46,9 @@ flowchart TD
 | 69 | [Sqrt(x)](#p0069) | Dễ | Binary search for the largest r with r * r <= x |
 | 74 | [Search a 2D Matrix](#p0074) | Trung bình | Binary search over the matrix read as one flat sorted array |
 | 81 | [Search in Rotated Sorted Array II](#p0081) | Trung bình | Binary search on the sorted half, shrinking both ends when duplicates hide it |
+| 153 | [Find Minimum in Rotated Sorted Array](#p0153) | Trung bình | Binary search comparing the middle with the right end |
+| 154 | [Find Minimum in Rotated Sorted Array II](#p0154) | Khó | Binary search against the right end, shrinking by one on ties |
+| 162 | [Find Peak Element](#p0162) | Trung bình | Binary search on the slope (compare mid with mid + 1) |
 
 ---
 
@@ -216,9 +219,9 @@ Dấu `≤` trong `nums[lo] <= nums[mid]` quan trọng khi `lo == mid` (còn hai
 ### Bài nâng cao gợi ý
 
 - [81. Search in Rotated Sorted Array II](#p0081): cùng bài nhưng cho phép giá trị trùng, phải xử lý trường hợp không phân biệt được nửa nào có thứ tự.
-- [153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/): tìm chính điểm xoay bằng binary search.
-- [154. Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/): tìm điểm xoay khi có trùng lặp, trường hợp xấu O(n).
-- [162. Find Peak Element](https://leetcode.com/problems/find-peak-element/): một ví dụ khác của binary search trên dãy không sắp xếp nhưng vẫn loại được một nửa.
+- [153. Find Minimum in Rotated Sorted Array](#p0153): tìm chính điểm xoay bằng binary search.
+- [154. Find Minimum in Rotated Sorted Array II](#p0154): tìm điểm xoay khi có trùng lặp, trường hợp xấu O(n).
+- [162. Find Peak Element](#p0162): một ví dụ khác của binary search trên dãy không sắp xếp nhưng vẫn loại được một nửa.
 
 ### Bài liên quan (cùng tag)
 
@@ -227,7 +230,7 @@ Dấu `≤` trong `nums[lo] <= nums[mid]` quan trọng khi `lo == mid` (còn hai
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [153. Find Minimum in Rotated Sorted Array](#p0153) (Array, Binary Search)
 
 ---
 
@@ -304,7 +307,7 @@ Vì sao phải kiểm tra `first == n`? Khi mọi phần tử nhỏ hơn đích,
 - [35. Search Insert Position](#p0035): bản một ranh giới của cùng ý tưởng.
 - [2529. Maximum Count of Positive Integer and Negative Integer](https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/): hai lần lower bound (quanh số 0) để đếm số âm và số dương.
 - [275. H-Index II](https://leetcode.com/problems/h-index-ii/): tìm ranh giới trên mảng sắp xếp với điều kiện phụ thuộc cả giá trị lẫn chỉ số.
-- [153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/): tìm ranh giới khi mảng không còn sắp xếp hoàn toàn.
+- [153. Find Minimum in Rotated Sorted Array](#p0153): tìm ranh giới khi mảng không còn sắp xếp hoàn toàn.
 
 ### Bài liên quan (cùng tag)
 
@@ -313,7 +316,7 @@ Vì sao phải kiểm tra `first == n`? Khi mọi phần tử nhỏ hơn đích,
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [153. Find Minimum in Rotated Sorted Array](#p0153) (Array, Binary Search)
 
 ---
 
@@ -391,7 +394,7 @@ flowchart TD
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [153. Find Minimum in Rotated Sorted Array](#p0153) (Array, Binary Search)
 
 ---
 
@@ -627,8 +630,8 @@ Lưu ý nhánh "trái có thứ tự" ở đây vẫn đúng: khi không phải 
 
 ### Bài nâng cao gợi ý
 
-- [154. Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/): tìm điểm xoay khi có trùng, cùng mẹo thu hẹp đầu mút và cùng trường hợp xấu O(n).
-- [153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/): bản không trùng, luôn O(log n).
+- [154. Find Minimum in Rotated Sorted Array II](#p0154): tìm điểm xoay khi có trùng, cùng mẹo thu hẹp đầu mút và cùng trường hợp xấu O(n).
+- [153. Find Minimum in Rotated Sorted Array](#p0153): bản không trùng, luôn O(log n).
 - [34. Find First and Last Position of Element in Sorted Array](#p0034): một cách khác xử lý giá trị trùng trong binary search, bằng ranh giới.
 
 ### Bài liên quan (cùng tag)
@@ -638,4 +641,261 @@ Lưu ý nhánh "trái có thứ tự" ở đây vẫn đúng: khi không phải 
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [153. Find Minimum in Rotated Sorted Array](#p0153) (Array, Binary Search)
+
+---
+
+## <a id="p0153"></a>153. Find Minimum in Rotated Sorted Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0153-find-minimum-in-rotated-sorted-array/)
+
+### Bài toán hỏi gì
+
+Một mảng tăng dần gồm các giá trị khác nhau đã bị xoay (một phần đầu bị chuyển xuống cuối) với số bước không biết trước. Tìm giá trị nhỏ nhất trong O(log n).
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét cả mảng lấy min, O(n). Không đạt yêu cầu O(log n).
+- **Hình dung đúng:** mảng xoay là **hai đoạn tăng** nối nhau, và mọi phần tử đoạn đầu đều lớn hơn mọi phần tử đoạn sau. Giá trị nhỏ nhất chính là **phần tử đầu tiên của đoạn sau**, tức chỗ giá trị "tụt xuống".
+- **Câu hỏi then chốt:** nhìn `nums[mid]`, làm sao biết `mid` thuộc đoạn đầu hay đoạn sau? So với **đầu phải** `nums[hi]`:
+  - `nums[mid] > nums[hi]`: `mid` ở đoạn đầu (cao), chỗ tụt nằm **sau** `mid`, nên `lo = mid + 1`.
+  - `nums[mid] < nums[hi]`: đoạn `mid..hi` tăng liền mạch, không có gì bên phải nhỏ hơn `nums[mid]`; đáp án ở `mid` hoặc bên trái, nên `hi = mid` (không phải `mid - 1`, vì `mid` có thể chính là đáp án).
+- **Vì sao so với đầu phải mà không phải đầu trái?** Nếu đoạn đang xét không bị xoay (đã tăng hoàn toàn), so với đầu trái sẽ cho `nums[lo] <= nums[mid]` giống hệt trường hợp "đang ở đoạn cao", và ta sẽ đi sai hướng. So với `nums[hi]` thì trường hợp không xoay rơi tự nhiên vào nhánh `hi = mid`.
+- Đây là dạng **binary search tìm biên**: vòng `while lo < hi`, một nhánh `lo = mid + 1`, một nhánh `hi = mid`, kết thúc khi `lo == hi` là đáp án.
+
+### Kiến thức cần có trước
+
+- Binary search, đặc biệt dạng thu hẹp về một điểm (`lo < hi`, `hi = mid`) như trong [35. Search Insert Position](#p0035).
+- Cấu trúc mảng xoay đã gặp ở [33. Search in Rotated Sorted Array](#p0033).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 5, 6, 7, 0, 1, 2]`:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 6"] --> A["mid = 3: 7 > 2<br/>chỗ tụt bên phải<br/>lo = 4"]
+    A --> B["mid = 5: 1 < 2<br/>mid..hi tăng<br/>hi = 5"]
+    B --> C["mid = 4: 0 < 1<br/>hi = 4"]
+    C --> R(["lo = hi = 4<br/>trả về 0"])
+```
+
+Quyết định tại mỗi bước chỉ có hai nhánh:
+
+```mermaid
+flowchart TD
+    M["mid = (lo + hi) / 2"] --> Q{"nums[mid] > nums[hi]?"}
+    Q -- "Có: mid ở đoạn cao" --> L["lo = mid + 1"]
+    Q -- "Không: mid..hi tăng" --> H["hi = mid"]
+    L --> C{"lo < hi?"}
+    H --> C
+    C -- "Có" --> M
+    C -- "Không" --> R(["Trả về nums[lo]"])
+```
+
+Vì các giá trị khác nhau và `mid < hi`, trường hợp `nums[mid] == nums[hi]` không xảy ra.
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1`.
+2. Khi `lo < hi`: tính `mid`; nếu `nums[mid] > nums[hi]` thì `lo = mid + 1`, ngược lại `hi = mid`.
+3. Trả về `nums[lo]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), khoảng tìm kiếm giảm một nửa mỗi bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Binary search không cần mảng sắp xếp; nó cần một **phép thử chia mảng thành hai phần đơn điệu** ("trước chỗ tụt" và "từ chỗ tụt trở đi").
+- Chọn **mốc so sánh** khéo léo (ở đây là `nums[hi]`) giúp gộp trường hợp không xoay vào trường hợp chung.
+- Khi `mid` có thể là đáp án, dùng `hi = mid` và điều kiện `lo < hi` để tránh vòng lặp vô hạn và lỗi lệch một.
+- Biết vị trí min cũng là biết **số bước xoay**, từ đó giải được [33. Search in Rotated Sorted Array](#p0033) bằng hai lần binary search.
+
+### Bài nâng cao gợi ý
+
+- [154. Find Minimum in Rotated Sorted Array II](#p0154): cùng bài nhưng có giá trị trùng, phải xử lý trường hợp `nums[mid] == nums[hi]`.
+- [33. Search in Rotated Sorted Array](#p0033): tìm một giá trị đích trong mảng xoay.
+- [162. Find Peak Element](#p0162): binary search trên mảng không sắp xếp, dựa vào độ dốc.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0154"></a>154. Find Minimum in Rotated Sorted Array II
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0154-find-minimum-in-rotated-sorted-array-ii/)
+
+### Bài toán hỏi gì
+
+Giống [153. Find Minimum in Rotated Sorted Array](#p0153): tìm giá trị nhỏ nhất của một mảng không giảm đã bị xoay. Điểm khác: các giá trị **có thể trùng nhau**.
+
+### Cách nghĩ
+
+- **Xuất phát từ [153. Find Minimum in Rotated Sorted Array](#p0153):** so `nums[mid]` với `nums[hi]`. Hai trường hợp nghiêm ngặt vẫn đúng nguyên vẹn:
+  - `nums[mid] > nums[hi]`: chỗ tụt nằm sau `mid`, `lo = mid + 1`.
+  - `nums[mid] < nums[hi]`: đoạn `mid..hi` không giảm, `hi = mid`.
+- **Trường hợp mới `nums[mid] == nums[hi]`:** đây là chỗ trùng lặp phá hỏng thông tin. So sánh hai mảng `[1, 0, 1, 1, 1]` và `[1, 1, 1, 0, 1]`: cả hai đều có `nums[mid] == nums[hi] == 1`, nhưng chỗ tụt một bên nằm trái `mid`, một bên nằm phải. **Không có cách nào** biết nên bỏ nửa nào chỉ từ ba giá trị ta nhìn thấy.
+- **Câu hỏi then chốt:** nếu không bỏ được một nửa, có bỏ được **ít nhất một phần tử** một cách an toàn không? Có: bỏ `hi`. Vì `nums[hi] == nums[mid]`, giá trị đó vẫn còn ở `mid`, nên nếu `nums[hi]` là giá trị nhỏ nhất thì ta cũng không mất nó. (Đề chỉ hỏi **giá trị**, không hỏi chỉ số, nên điều này đủ.)
+- **Cái giá:** mỗi lần gặp bằng nhau ta chỉ thu hẹp một phần tử. Với mảng gần như toàn giá trị giống nhau, ví dụ `[1, 1, 1, ..., 0, 1, 1]`, thuật toán suy biến thành O(n). Đây là giới hạn của bài toán chứ không phải của cách giải: mọi thuật toán đều phải nhìn gần hết mảng mới tìm được số `0` lẻ loi đó.
+
+### Kiến thức cần có trước
+
+- Lời giải [153. Find Minimum in Rotated Sorted Array](#p0153) và lý do so với đầu phải.
+- Binary search dạng `while lo < hi` với `hi = mid`.
+- Phân tích trường hợp xấu nhất so với trường hợp trung bình.
+
+### Ý tưởng và sơ đồ
+
+Ba nhánh của mỗi bước:
+
+```mermaid
+flowchart TD
+    M["mid = (lo + hi) / 2"] --> Q{"So nums[mid] với nums[hi]"}
+    Q -- "lớn hơn" --> L["lo = mid + 1<br/>(bỏ nửa trái)"]
+    Q -- "nhỏ hơn" --> H["hi = mid<br/>(bỏ nửa phải)"]
+    Q -- "bằng" --> D["hi = hi - 1<br/>(chỉ bỏ một phần tử)"]
+    L --> C{"lo < hi?"}
+    H --> C
+    D --> C
+    C -- "Có" --> M
+    C -- "Không" --> R(["Trả về nums[lo]"])
+```
+
+Vết chạy với `nums = [1, 0, 1, 1, 1]`, trường hợp không phân biệt được bên:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 4"] --> A["mid = 2: 1 == 1<br/>hi = 3"]
+    A --> B["mid = 1: 0 < 1<br/>hi = 1"]
+    B --> C["mid = 0: 1 > 0<br/>lo = 1"]
+    C --> R(["lo = hi = 1<br/>trả về 0"])
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1`.
+2. Khi `lo < hi`, tính `mid`:
+   - `nums[mid] > nums[hi]`: `lo = mid + 1`.
+   - `nums[mid] < nums[hi]`: `hi = mid`.
+   - Bằng nhau: `hi -= 1`.
+3. Trả về `nums[lo]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) khi ít trùng lặp, O(n) trong trường hợp xấu nhất (nhiều giá trị bằng nhau).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi binary search gặp trường hợp **không đủ thông tin**, hãy tìm bước thu hẹp nhỏ nhất mà vẫn an toàn thay vì đoán.
+- Bỏ `hi` an toàn vì có bản sao ở `mid`; nhưng nếu đề hỏi **chỉ số** của điểm xoay, bước này có thể làm mất đáp án, phải cẩn thận hơn.
+- Trùng lặp thường là thứ biến O(log n) thành O(n) trong các bài mảng xoay (giống [81. Search in Rotated Sorted Array II](#p0081) so với [33. Search in Rotated Sorted Array](#p0033)).
+- Đừng bỏ `lo` trong trường hợp bằng nhau: `nums[lo]` không có bản sao được đảm bảo ở đâu.
+
+### Bài nâng cao gợi ý
+
+- [81. Search in Rotated Sorted Array II](#p0081): tìm một giá trị đích trong mảng xoay có trùng, cùng kỹ thuật thu hẹp từng phần tử.
+- [153. Find Minimum in Rotated Sorted Array](#p0153): phiên bản không trùng, nên đọc trước.
+- [33. Search in Rotated Sorted Array](#p0033): tìm kiếm trong mảng xoay giá trị khác nhau.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0162"></a>162. Find Peak Element
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-peak-element/) · [Lời giải 4 ngôn ngữ](../../medium/0162-find-peak-element/)
+
+### Bài toán hỏi gì
+
+Trong một mảng mà hai phần tử kề nhau luôn khác nhau, hãy tìm chỉ số của **một** "đỉnh", tức phần tử lớn hơn cả hai hàng xóm. Hai vị trí ngay ngoài mảng coi như âm vô cùng. Có thể có nhiều đỉnh, trả về đỉnh nào cũng được, và phải chạy trong O(log n).
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét tìm phần tử đầu tiên lớn hơn phần tử kế tiếp, hoặc lấy chỉ số của giá trị lớn nhất. Cả hai đúng (giá trị lớn nhất chắc chắn là đỉnh) nhưng O(n).
+- **Rào cản tâm lý:** mảng không sắp xếp, vậy binary search lấy gì để bỏ một nửa? Hãy nhớ: ta không cần tìm **mọi** đỉnh, chỉ cần một nửa mà **chắc chắn còn chứa ít nhất một đỉnh**.
+- **Quan sát then chốt (leo núi):** đứng ở `mid`, nhìn sang `mid + 1`.
+  - Nếu `nums[mid] < nums[mid + 1]`, ta đang **lên dốc** sang phải. Cứ đi tiếp về bên phải: hoặc dốc lên mãi đến cuối mảng (phần tử cuối là đỉnh vì bên ngoài là âm vô cùng), hoặc đến lúc nào đó đổi chiều đi xuống, và chỗ đổi chiều là đỉnh. Vậy đoạn `mid+1..hi` **chắc chắn** có đỉnh.
+  - Ngược lại ta đang **xuống dốc**, lập luận đối xứng cho thấy đoạn `lo..mid` có đỉnh (có thể chính `mid`).
+- Mỗi bước giữ một nửa có đỉnh, khoảng co lại đến một phần tử: phần tử đó là đỉnh.
+- Giả thiết "hai phần tử kề nhau khác nhau" rất quan trọng: nếu có đoạn bằng phẳng, câu hỏi "lên hay xuống" không còn trả lời được.
+
+### Kiến thức cần có trước
+
+- Binary search dạng thu hẹp về một điểm (`while lo < hi`, `hi = mid`), như [153. Find Minimum in Rotated Sorted Array](#p0153).
+- Ý tưởng **bất biến vòng lặp**: phát biểu điều luôn đúng với `[lo, hi]` và giữ nó qua mọi bước.
+
+### Ý tưởng và sơ đồ
+
+Bất biến: đoạn `[lo, hi]` luôn chứa ít nhất một đỉnh. Với `nums = [1, 2, 1, 3, 5, 6, 4]`:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 6"] --> A["mid = 3: 3 < 5<br/>lên dốc<br/>lo = 4"]
+    A --> B["mid = 5: 6 > 4<br/>xuống dốc<br/>hi = 5"]
+    B --> C["mid = 4: 5 < 6<br/>lên dốc<br/>lo = 5"]
+    C --> R(["lo = hi = 5<br/>đỉnh 6"])
+```
+
+Lần chạy này trả về `5`; chỉ số `1` (giá trị 2) cũng là một đỉnh hợp lệ, thuật toán chỉ đơn giản đi về phía khác.
+
+```mermaid
+flowchart TD
+    M["Lấy mid (luôn có mid + 1 vì mid < hi)"] --> Q{"nums[mid] < nums[mid + 1]?"}
+    Q -- "Có: lên dốc" --> R1["Đỉnh nằm ở mid+1..hi<br/>lo = mid + 1"]
+    Q -- "Không: xuống dốc" --> R2["Đỉnh nằm ở lo..mid<br/>hi = mid"]
+    R1 --> C{"lo < hi?"}
+    R2 --> C
+    C -- "Có" --> M
+    C -- "Không" --> E(["Trả về lo"])
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1`.
+2. Khi `lo < hi`: tính `mid`; nếu `nums[mid] < nums[mid + 1]` thì `lo = mid + 1`, ngược lại `hi = mid`.
+3. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Binary search là công cụ cho **"bỏ chắc chắn một nửa"**, không chỉ cho mảng sắp xếp. Hãy tìm một tính chất cục bộ (ở đây là độ dốc) đảm bảo nửa còn lại có đáp án.
+- Khi đề cho phép "trả về bất kỳ đáp án nào", thường đó là gợi ý rằng có lời giải nhanh hơn việc tìm đáp án "đẹp nhất".
+- Biên ảo âm vô cùng giúp phần tử ở hai đầu cũng có thể là đỉnh; nhờ `mid < hi` ta không bao giờ đọc ra ngoài mảng.
+- Bài kiểm thử cần chấp nhận nhiều đáp án (repo dùng `accept`).
+
+### Bài nâng cao gợi ý
+
+- [852. Peak Index in a Mountain Array](https://leetcode.com/problems/peak-index-in-a-mountain-array/): trường hợp đặc biệt chỉ có một đỉnh, cùng phép thử độ dốc.
+- [1095. Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array/): tìm đỉnh rồi binary search hai sườn núi.
+- [1901. Find a Peak Element II](https://leetcode.com/problems/find-a-peak-element-ii/): mở rộng lên ma trận hai chiều.
+- [153. Find Minimum in Rotated Sorted Array](#p0153): một bài binary search khác trên mảng không sắp xếp hoàn toàn.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)

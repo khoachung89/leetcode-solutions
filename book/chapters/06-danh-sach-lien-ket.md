@@ -57,6 +57,9 @@ flowchart TD
 | 143 | [Reorder List](#p0143) | Trung bình | Find the middle, reverse the second half, merge alternately |
 | 147 | [Insertion Sort List](#p0147) | Trung bình | Insertion sort with a dummy head and a sorted-tail shortcut |
 | 148 | [Sort List](#p0148) | Trung bình | Bottom-up merge sort on the list (O(1) extra space) |
+| 160 | [Intersection of Two Linked Lists](#p0160) | Dễ | Two pointers that switch lists to cancel the length difference |
+| 203 | [Remove Linked List Elements](#p0203) | Dễ | Dummy head and a trailing pointer |
+| 206 | [Reverse Linked List](#p0206) | Dễ | Iterative pointer reversal with prev/cur |
 
 ---
 
@@ -307,8 +310,8 @@ flowchart TD
 - [24. Swap Nodes in Pairs](#p0024) (Linked List, Recursion)
 - [25. Reverse Nodes in k-Group](#p0025) (Linked List, Recursion)
 - [143. Reorder List](#p0143) (Linked List, Recursion)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion)
-- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [203. Remove Linked List Elements](#p0203) (Linked List, Recursion)
+- [206. Reverse Linked List](#p0206) (Linked List, Recursion)
 
 ---
 
@@ -398,10 +401,10 @@ flowchart LR
 
 - [148. Sort List](#p0148) (Divide and Conquer, Linked List, Merge Sort)
 - [109. Convert Sorted List to Binary Search Tree](13-cay-nhi-phan.md#p0109) (Divide and Conquer, Linked List)
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Divide and Conquer, Heap (Priority Queue))
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Divide and Conquer, Heap (Priority Queue))
 - [2. Add Two Numbers](#p0002) (Linked List)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Divide and Conquer)
-- [19. Remove Nth Node From End of List](#p0019) (Linked List)
-- [21. Merge Two Sorted Lists](#p0021) (Linked List)
 
 ---
 
@@ -480,7 +483,7 @@ Ví dụ `1 → 2 → 3 → 4 → 5`: cặp (1,2) thành `2 → 1`, cặp (3,4) 
 
 - [25. Reverse Nodes in k-Group](#p0025): tổng quát từ nhóm 2 lên nhóm k, cần đảo cả nhóm.
 - [92. Reverse Linked List II](#p0092): đảo một đoạn bất kỳ, cũng dựa vào nút đứng trước đoạn.
-- [206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/): thao tác đảo cơ bản nhất, nên thuộc lòng.
+- [206. Reverse Linked List](#p0206): thao tác đảo cơ bản nhất, nên thuộc lòng.
 - [1721. Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/): đổi hai nút ở xa nhau.
 
 ### Bài liên quan (cùng tag)
@@ -489,8 +492,8 @@ Ví dụ `1 → 2 → 3 → 4 → 5`: cặp (1,2) thành `2 → 1`, cặp (3,4) 
 - [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
 - [25. Reverse Nodes in k-Group](#p0025) (Linked List, Recursion)
 - [143. Reorder List](#p0143) (Linked List, Recursion)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion)
-- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [203. Remove Linked List Elements](#p0203) (Linked List, Recursion)
+- [206. Reverse Linked List](#p0206) (Linked List, Recursion)
 
 ---
 
@@ -506,7 +509,7 @@ Chia danh sách liên kết thành các khối liên tiếp gồm `k` nút và *
 
 - **Ngây thơ:** chép k giá trị ra mảng, đảo, ghi lại vào nút. Đề cấm đổi giá trị, và cách này tốn O(k) bộ nhớ.
 - **Một cách khác tốn bộ nhớ:** đệ quy "đảo k nút đầu, nối vào kết quả đệ quy của phần còn lại". Đúng và gọn, nhưng sâu n/k tầng ngăn xếp.
-- **Chia nhỏ bài toán:** ta đã biết đảo cả danh sách bằng ba con trỏ ([206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)) và đã biết xử lý từng nhóm 2 nút với con trỏ `prev` đứng trước nhóm ([24. Swap Nodes in Pairs](#p0024)). Bài này là ghép hai kỹ năng: với mỗi nhóm, (1) kiểm tra có đủ k nút không, (2) đảo nhóm, (3) nối hai đầu nhóm vào phần còn lại.
+- **Chia nhỏ bài toán:** ta đã biết đảo cả danh sách bằng ba con trỏ ([206. Reverse Linked List](#p0206)) và đã biết xử lý từng nhóm 2 nút với con trỏ `prev` đứng trước nhóm ([24. Swap Nodes in Pairs](#p0024)). Bài này là ghép hai kỹ năng: với mỗi nhóm, (1) kiểm tra có đủ k nút không, (2) đảo nhóm, (3) nối hai đầu nhóm vào phần còn lại.
 - **Mẹo làm bước (3) gần như miễn phí:** khi đảo, thay vì khởi tạo `prev = null` như bình thường, hãy khởi tạo `prev = groupNext` (nút đầu của nhóm kế tiếp). Khi đảo xong, nút đầu cũ của nhóm (giờ là nút cuối) tự động trỏ đúng sang nhóm sau. Chỉ còn phải nối đầu: `groupPrev.next = kth`.
 - **Vì sao phải kiểm tra trước khi đảo?** Nếu đảo xong mới biết nhóm thiếu nút, ta phải đảo ngược lại. Đi trước k bước để "nhìn" là rẻ hơn nhiều.
 
@@ -580,8 +583,8 @@ Nhóm thứ hai (3, 4) cũng được đảo; nhóm cuối chỉ có nút 5, thi
 - [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
 - [24. Swap Nodes in Pairs](#p0024) (Linked List, Recursion)
 - [143. Reorder List](#p0143) (Linked List, Recursion)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion)
-- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [203. Remove Linked List Elements](#p0203) (Linked List, Recursion)
+- [206. Reverse Linked List](#p0206) (Linked List, Recursion)
 
 ---
 
@@ -603,7 +606,7 @@ Xoay một danh sách liên kết sang phải `k` lần, mỗi lần đưa nút 
 ### Kiến thức cần có trước
 
 - Duyệt danh sách và đếm độ dài.
-- Phép chia lấy dư để rút gọn số lần xoay (giống [189. Rotate Array](https://leetcode.com/problems/rotate-array/) trên mảng).
+- Phép chia lấy dư để rút gọn số lần xoay (giống [189. Rotate Array](02-hai-con-tro.md#p0189) trên mảng).
 - Tìm nút thứ n từ cuối: [19. Remove Nth Node From End of List](#p0019).
 
 ### Ý tưởng và sơ đồ
@@ -660,7 +663,7 @@ Một cách nhìn khác: nối đuôi vào đầu để tạo **vòng tròn**, r
 
 ### Bài nâng cao gợi ý
 
-- [189. Rotate Array](https://leetcode.com/problems/rotate-array/): cùng bài trên mảng; mẹo đảo ba lần để xoay tại chỗ.
+- [189. Rotate Array](02-hai-con-tro.md#p0189): cùng bài trên mảng; mẹo đảo ba lần để xoay tại chỗ.
 - [19. Remove Nth Node From End of List](#p0019): kỹ thuật tìm nút thứ n từ cuối.
 - [725. Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/): đếm độ dài trước rồi cắt danh sách thành nhiều đoạn.
 
@@ -750,7 +753,7 @@ Bước C và D cho thấy vì sao `prev` phải đứng yên sau khi bỏ một
 
 - [83. Remove Duplicates from Sorted List](#p0083): bản giữ lại một bản của mỗi giá trị.
 - [80. Remove Duplicates from Sorted Array II](02-hai-con-tro.md#p0080): trên mảng, giữ tối đa hai bản mỗi giá trị; cùng tư duy đoạn chạy.
-- [203. Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/): xóa mọi nút có giá trị cho trước, luyện nút giả.
+- [203. Remove Linked List Elements](#p0203): xóa mọi nút có giá trị cho trước, luyện nút giả.
 
 ### Bài liên quan (cùng tag)
 
@@ -833,7 +836,7 @@ flowchart LR
 
 - [82. Remove Duplicates from Sorted List II](#p0082): xóa sạch mọi giá trị bị lặp, cần nút giả và con trỏ đứng trước nhóm.
 - [26. Remove Duplicates from Sorted Array](02-hai-con-tro.md#p0026): cùng bài trên mảng, giải bằng hai con trỏ đọc/ghi.
-- [203. Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/): gỡ nút theo điều kiện, nút đầu có thể bị xóa.
+- [203. Remove Linked List Elements](#p0203): gỡ nút theo điều kiện, nút đầu có thể bị xóa.
 
 ### Bài liên quan (cùng tag)
 
@@ -937,7 +940,7 @@ Cho danh sách liên kết đơn và hai vị trí (đánh số từ 1) `left <=
 ### Cách nghĩ
 
 - **Ngây thơ:** chép giá trị của đoạn ra mảng, đảo mảng, ghi lại. O(n) bộ nhớ và chỉ đổi giá trị chứ không đổi nút.
-- **Cách "cắt, đảo, nối":** cắt đoạn ra, đảo nó như [206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/), rồi nối hai đầu vào. Làm được, nhưng phải nhớ bốn con trỏ biên (nút trước đoạn, đầu đoạn, cuối đoạn, nút sau đoạn) và nối lại cẩn thận.
+- **Cách "cắt, đảo, nối":** cắt đoạn ra, đảo nó như [206. Reverse Linked List](#p0206), rồi nối hai đầu vào. Làm được, nhưng phải nhớ bốn con trỏ biên (nút trước đoạn, đầu đoạn, cuối đoạn, nút sau đoạn) và nối lại cẩn thận.
 - **Cách "chèn lên đầu" gọn hơn:** đứng ở `before` (nút ngay trước đoạn) và nhìn `first` (nút đầu đoạn). Lặp lại `right - left` lần: nhấc nút **ngay sau `first`** ra và chèn vào ngay sau `before`, tức là lên đầu đoạn. Mỗi lần như vậy `first` trượt về sau một bậc, và đoạn phía trước nó đã được đảo. Đoạn luôn được nối liền với phần còn lại, nên không có bước "nối lại" nào ở cuối.
 - `left = 1` nghĩa là `before` không tồn tại; nút giả giải quyết ca này.
 
@@ -994,7 +997,7 @@ Bất biến: sau mỗi lần, đoạn từ `before.next` tới `first` là ph�
 
 ### Bài nâng cao gợi ý
 
-- [206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/): đảo toàn bộ, nền tảng của mọi bài đảo.
+- [206. Reverse Linked List](#p0206): đảo toàn bộ, nền tảng của mọi bài đảo.
 - [25. Reverse Nodes in k-Group](#p0025): đảo lặp lại theo từng nhóm k nút.
 - [234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/): đảo nửa sau để so sánh với nửa đầu trong O(1) bộ nhớ.
 - [143. Reorder List](#p0143): tìm giữa, đảo nửa sau, đan hai nửa.
@@ -1086,9 +1089,9 @@ Thứ tự lượt 2 và 3 không đảo được: nếu tách trước, mối l
 - [141. Linked List Cycle](#p0141) (Hash Table, Linked List)
 - [142. Linked List Cycle II](#p0142) (Hash Table, Linked List)
 - [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Hash Table, Linked List)
+- [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Hash Table)
 - [2. Add Two Numbers](#p0002) (Linked List)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table)
 
 ---
 
@@ -1157,18 +1160,18 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [142. Linked List Cycle II](#p0142): không chỉ phát hiện mà còn tìm **điểm vào** của chu trình, dùng thêm một lập luận về khoảng cách.
-- [202. Happy Number](https://leetcode.com/problems/happy-number/): dãy số sinh bởi một hàm; dùng rùa và thỏ để phát hiện lặp mà không cần tập băm.
+- [202. Happy Number](05-toan-va-bit.md#p0202): dãy số sinh bởi một hàm; dùng rùa và thỏ để phát hiện lặp mà không cần tập băm.
 - [876. Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/): cùng cặp con trỏ nhanh-chậm, dùng để tìm điểm giữa.
 - [287. Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/): coi mảng như danh sách liên kết ngầm và áp dụng Floyd.
 
 ### Bài liên quan (cùng tag)
 
 - [142. Linked List Cycle II](#p0142) (Floyd's Cycle Finding Algorithm, Hash Table, Linked List, Two Pointers)
+- [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List, Two Pointers)
+- [202. Happy Number](05-toan-va-bit.md#p0202) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [61. Rotate List](#p0061) (Linked List, Two Pointers)
 - [82. Remove Duplicates from Sorted List II](#p0082) (Linked List, Two Pointers)
-- [86. Partition List](#p0086) (Linked List, Two Pointers)
-- [138. Copy List with Random Pointer](#p0138) (Hash Table, Linked List)
 
 ---
 
@@ -1239,17 +1242,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [287. Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/): mảng giá trị `1..n` là một danh sách liên kết ngầm; số trùng chính là điểm vào vòng.
-- [160. Intersection of Two Linked Lists](https://leetcode.com/problems/intersection-of-two-linked-lists/): hai danh sách giao nhau; cũng dùng mẹo cân bằng quãng đường của hai con trỏ.
-- [202. Happy Number](https://leetcode.com/problems/happy-number/): phát hiện vòng lặp trong dãy số bằng rùa và thỏ.
+- [160. Intersection of Two Linked Lists](#p0160): hai danh sách giao nhau; cũng dùng mẹo cân bằng quãng đường của hai con trỏ.
+- [202. Happy Number](05-toan-va-bit.md#p0202): phát hiện vòng lặp trong dãy số bằng rùa và thỏ.
 
 ### Bài liên quan (cùng tag)
 
 - [141. Linked List Cycle](#p0141) (Floyd's Cycle Finding Algorithm, Hash Table, Linked List, Two Pointers)
+- [160. Intersection of Two Linked Lists](#p0160) (Hash Table, Linked List, Two Pointers)
+- [202. Happy Number](05-toan-va-bit.md#p0202) (Floyd's Cycle Finding Algorithm, Hash Table, Two Pointers)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [61. Rotate List](#p0061) (Linked List, Two Pointers)
 - [82. Remove Duplicates from Sorted List II](#p0082) (Linked List, Two Pointers)
-- [86. Partition List](#p0086) (Linked List, Two Pointers)
-- [138. Copy List with Random Pointer](#p0138) (Hash Table, Linked List)
 
 ---
 
@@ -1276,7 +1279,7 @@ Cho một danh sách liên kết đơn `L0 → L1 → … → Ln`. Hãy sắp x�
 
 - Duyệt và đổi con trỏ trong danh sách liên kết đơn ([2. Add Two Numbers](#p0002), [21. Merge Two Sorted Lists](#p0021)).
 - Hai con trỏ nhanh/chậm để tìm điểm giữa.
-- Đảo ngược danh sách liên kết bằng ba con trỏ `prev`, `cur`, `next` (xem [92. Reverse Linked List II](#p0092), [206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)).
+- Đảo ngược danh sách liên kết bằng ba con trỏ `prev`, `cur`, `next` (xem [92. Reverse Linked List II](#p0092), [206. Reverse Linked List](#p0206)).
 
 ### Ý tưởng và sơ đồ
 
@@ -1512,3 +1515,249 @@ flowchart TD
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Sorting, Two Pointers)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [61. Rotate List](#p0061) (Linked List, Two Pointers)
+
+---
+
+## <a id="p0160"></a>160. Intersection of Two Linked Lists
+
+**Độ khó:** Dễ · **Tag:** Hash Table, Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/intersection-of-two-linked-lists/) · [Lời giải 4 ngôn ngữ](../../easy/0160-intersection-of-two-linked-lists/)
+
+### Bài toán hỏi gì
+
+Hai danh sách liên kết đơn có thể "nhập làm một" tại một nút nào đó và dùng chung toàn bộ phần đuôi phía sau. Tìm nút chung đầu tiên đó (chung theo **danh tính**, tức cùng một đối tượng, không phải chỉ cùng giá trị), hoặc trả về null nếu hai danh sách không gặp nhau. Không được làm thay đổi cấu trúc danh sách.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút của A, duyệt cả B để xem có nút nào trùng: O(m·n).
+- **Dùng bảng băm:** cho mọi nút của A vào một tập hợp (theo địa chỉ), rồi duyệt B, nút đầu tiên có trong tập là đáp án. O(m + n) thời gian nhưng tốn O(m) bộ nhớ.
+- **Câu hỏi then chốt:** vì sao không đi song song hai con trỏ được? Vì phần riêng của hai danh sách dài khác nhau, nên hai con trỏ tới phần chung ở hai thời điểm khác nhau. Nếu **bù được độ lệch** thì chúng sẽ gặp nhau đúng tại nút chung.
+- Cách bù thứ nhất: đếm độ dài hai danh sách, cho con trỏ của danh sách dài đi trước một khoảng bằng hiệu độ dài.
+- Cách bù gọn hơn: gọi `a`, `b` là độ dài phần riêng, `c` là độ dài phần chung. Con trỏ đi hết A rồi **chuyển sang đầu B** sẽ đi qua `a + c + b` nút (cộng một bước ở null) trước khi vào phần chung lần hai; con trỏ đi B rồi chuyển sang A đi qua `b + c + a` nút, cũng cộng một bước ở null. Hai quãng đường bằng nhau, nên chúng tới nút chung **cùng lúc**. Nếu không có phần chung (`c = 0`), cả hai cùng tới null sau nhiều nhất `m + n + 1` bước, vòng lặp vẫn dừng.
+
+### Kiến thức cần có trước
+
+- Duyệt danh sách liên kết và so sánh nút theo danh tính (`is` trong Python, `===` trong JS/TS, so sánh tham chiếu trong C#).
+- Kỹ thuật hai con trỏ trên danh sách ([141. Linked List Cycle](#p0141), [19. Remove Nth Node From End of List](#p0019)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ A = `4 → 1 → 8 → 4 → 5`, B = `5 → 6 → 1 → 8 → 4 → 5`, phần chung bắt đầu ở nút `8`:
+
+```mermaid
+flowchart LR
+    A1["A: 4"] --> A2["1"] --> C1["8 (chung)"]
+    B1["B: 5"] --> B2["6"] --> B3["1"] --> C1
+    C1 --> C2["4"] --> C3["5"] --> N(["null"])
+```
+
+Phần riêng: `a = 2`, `b = 3`; phần chung `c = 3`. Hành trình của hai con trỏ:
+
+```mermaid
+flowchart TD
+    S["p bắt đầu ở A, q bắt đầu ở B"] --> P1["p đi qua 5 nút của A (2 riêng + 3 chung)<br/>tới null rồi nhảy sang đầu B"]
+    S --> Q1["q đi qua 6 nút của B (3 riêng + 3 chung)<br/>tới null rồi nhảy sang đầu A"]
+    P1 --> P2["p đi qua 3 nút riêng của B"]
+    Q1 --> Q2["q đi qua 2 nút riêng của A"]
+    P2 --> M(["Cả hai đã đi qua 2 + 3 + 3 = 8 nút<br/>và cùng bước vào nút 8: gặp nhau"])
+    Q2 --> M
+```
+
+Vòng lặp chỉ có một điều kiện `while p is not q`, nên trường hợp không giao nhau cũng được xử lý tự nhiên: cả hai cùng là null.
+
+### Các bước giải
+
+1. Đặt `p = headA`, `q = headB`.
+2. Trong khi `p` và `q` là hai nút khác nhau:
+   - `p` sang nút kế; nếu `p` đang là null thì nhảy về `headB`.
+   - `q` sang nút kế; nếu `q` đang là null thì nhảy về `headA`.
+3. Trả về `p` (nút chung, hoặc null).
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + n), mỗi con trỏ đi tối đa hết cả hai danh sách một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **So sánh theo danh tính** khác so sánh theo giá trị: hai nút cùng giá trị `1` ở hai danh sách không phải là điểm giao. Bộ test của repo cố ý kiểm tra điều này.
+- Mẹo "**đi hết đường mình rồi đi đường người kia**" là cách bù độ lệch độ dài mà không cần đếm. Nó xuất hiện lại khi tìm tổ tiên chung của hai nút có con trỏ cha.
+- Coi null là "một nút đặc biệt cuối cùng": nhờ vậy trường hợp không giao nhau không cần nhánh riêng.
+- Đề yêu cầu giữ nguyên danh sách: không được "đánh dấu" bằng cách sửa `next` hay giá trị.
+
+### Bài nâng cao gợi ý
+
+- [141. Linked List Cycle](#p0141): phát hiện chu trình bằng hai con trỏ nhanh/chậm, cùng họ kỹ thuật con trỏ trên danh sách.
+- [142. Linked List Cycle II](#p0142): tìm điểm bắt đầu chu trình, cũng dựa trên một lập luận về quãng đường bằng nhau.
+- [1650. Lowest Common Ancestor of a Binary Tree III](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/): hai nút có con trỏ cha; bài này chính là bài giao điểm hai danh sách trá hình.
+
+### Bài liên quan (cùng tag)
+
+- [141. Linked List Cycle](#p0141) (Hash Table, Linked List, Two Pointers)
+- [142. Linked List Cycle II](#p0142) (Hash Table, Linked List, Two Pointers)
+- [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
+- [61. Rotate List](#p0061) (Linked List, Two Pointers)
+- [82. Remove Duplicates from Sorted List II](#p0082) (Linked List, Two Pointers)
+- [86. Partition List](#p0086) (Linked List, Two Pointers)
+
+---
+
+## <a id="p0203"></a>203. Remove Linked List Elements
+
+**Độ khó:** Dễ · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-linked-list-elements/) · [Lời giải 4 ngôn ngữ](../../easy/0203-remove-linked-list-elements/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách liên kết và một giá trị, xóa mọi nút mang giá trị đó rồi trả về đầu của danh sách còn lại (có thể là danh sách rỗng).
+
+### Cách nghĩ
+
+- Trong danh sách liên kết đơn, muốn bỏ một nút thì phải sửa `next` của **nút đứng trước** nó. Vì vậy con trỏ duyệt nên đứng ở nút trước, và nhìn sang nút kế tiếp để quyết định.
+- **Vướng mắc:** nút đầu không có nút nào đứng trước. Cách viết thẳng sẽ cần một vòng lặp riêng "bỏ các nút đầu khớp giá trị" rồi mới xử lý phần giữa, rất dễ sót trường hợp (danh sách toàn giá trị cần xóa, danh sách rỗng...).
+- **Câu hỏi then chốt:** có cách nào để nút đầu cũng có "nút đứng trước" không? Có: tạo một **nút giả (dummy)** đặt trước đầu danh sách. Mọi nút thật giờ đều có nút đứng trước, một vòng lặp duy nhất xử lý tất cả. Đáp án là `dummy.next`.
+- Chi tiết nhỏ nhưng quan trọng: sau khi bỏ một nút, **không** tiến con trỏ, vì nút kế tiếp mới cũng có thể cần bỏ (ví dụ `7 → 7 → 7`).
+- Bài cũng có lời giải đệ quy rất gọn: xử lý phần đuôi trước, rồi quyết định giữ hay bỏ nút hiện tại. Nhưng đệ quy tốn O(n) ngăn xếp, nên ta chọn bản lặp.
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết đơn và thao tác nối lại con trỏ `next` ([21. Merge Two Sorted Lists](#p0021)).
+- Kỹ thuật nút giả ở đầu danh sách ([2. Add Two Numbers](#p0002), [19. Remove Nth Node From End of List](#p0019)).
+
+### Ý tưởng và sơ đồ
+
+Với danh sách `6 → 1 → 6 → 6 → 2`, xóa giá trị `6`:
+
+```mermaid
+flowchart LR
+    D["dummy"] --> A["6"] --> B["1"] --> C["6"] --> E["6"] --> F["2"] --> N(["null"])
+```
+
+Quyết định tại mỗi bước, với `prev` bắt đầu ở `dummy`:
+
+```mermaid
+flowchart TD
+    S["prev = dummy"] --> Q{"prev.next tồn tại?"}
+    Q -- "Không" --> R(["Trả về dummy.next"])
+    Q -- "Có" --> V{"prev.next.val == val?"}
+    V -- "Có" --> X["prev.next = prev.next.next<br/>(giữ nguyên prev)"]
+    V -- "Không" --> Y["prev = prev.next"]
+    X --> Q
+    Y --> Q
+```
+
+Diễn biến: `dummy` bỏ `6` đầu tiên, rồi tiến tới `1`; tại `1` bỏ liên tiếp hai nút `6`; tiến tới `2`; hết danh sách. Kết quả `1 → 2`.
+
+### Các bước giải
+
+1. Tạo `dummy` với `dummy.next = head`, đặt `prev = dummy`.
+2. Trong khi `prev.next` khác null:
+   - Nếu `prev.next.val == val`: nối tắt `prev.next = prev.next.next`.
+   - Ngược lại: `prev = prev.next`.
+3. Trả về `dummy.next`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được xét một lần.
+- **Bộ nhớ:** O(1) (chỉ thêm một nút giả).
+
+### Sau bài này bạn nên biết
+
+- **Nút giả** là cách chuẩn để xóa hoặc chèn ở đầu danh sách mà không cần trường hợp riêng; trả về `dummy.next` chứ không phải `head` cũ.
+- Khi xóa, con trỏ đứng ở **nút trước**; sau khi xóa thì đứng yên để kiểm tra nút mới.
+- Kiểm tra các trường hợp biên: danh sách rỗng, toàn bộ nút bị xóa, nút cuối bị xóa.
+
+### Bài nâng cao gợi ý
+
+- [83. Remove Duplicates from Sorted List](#p0083): xóa trùng lặp trong danh sách đã sắp xếp, cùng mẫu "đứng ở nút trước và nối tắt".
+- [82. Remove Duplicates from Sorted List II](#p0082): xóa toàn bộ các giá trị bị trùng, cần nút giả vì đầu danh sách có thể bị xóa.
+- [19. Remove Nth Node From End of List](#p0019): xóa nút thứ n từ cuối, kết hợp nút giả với hai con trỏ cách nhau n bước.
+- [237. Delete Node in a Linked List](https://leetcode.com/problems/delete-node-in-a-linked-list/): tình huống ngược lại, không có nút trước nên phải chép giá trị của nút sau.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List, Recursion)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
+- [24. Swap Nodes in Pairs](#p0024) (Linked List, Recursion)
+- [25. Reverse Nodes in k-Group](#p0025) (Linked List, Recursion)
+- [143. Reorder List](#p0143) (Linked List, Recursion)
+- [206. Reverse Linked List](#p0206) (Linked List, Recursion)
+
+---
+
+## <a id="p0206"></a>206. Reverse Linked List
+
+**Độ khó:** Dễ · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-linked-list/) · [Lời giải 4 ngôn ngữ](../../easy/0206-reverse-linked-list/)
+
+### Bài toán hỏi gì
+
+Đảo ngược thứ tự một danh sách liên kết đơn ngay trên chính các nút của nó, rồi trả về đầu mới.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chép các giá trị ra mảng, rồi tạo danh sách mới (hoặc ghi đè giá trị) theo thứ tự ngược. Đúng, nhưng tốn O(n) bộ nhớ và không thật sự "đảo các liên kết".
+- **Câu hỏi then chốt:** đảo cả danh sách nghĩa là mỗi mũi tên `a → b` phải thành `b → a`. Có thể đảo **từng mũi tên một** không? Có, nếu ta chia danh sách thành hai phần:
+  - phần **đã đảo**, đầu là `prev`;
+  - phần **chưa đảo**, bắt đầu ở `cur`.
+- Chuyển một nút từ phần chưa đảo sang đầu phần đã đảo chỉ là một phép gán `cur.next = prev`. Nhưng phép gán đó **cắt mất** đường tới phần còn lại, nên phải lưu `cur.next` vào biến tạm **trước**.
+- Lặp lại đến khi phần chưa đảo rỗng; lúc đó `prev` là đầu mới. Bất biến "hai phần rời nhau, mỗi phần là một danh sách hợp lệ" giúp ta tin vòng lặp đúng.
+- Cách đệ quy: đảo phần đuôi `head.next`, rồi móc `head` vào sau nút cuối của phần đuôi đã đảo (`head.next.next = head; head.next = null`). Gọn và đẹp, nhưng dùng O(n) ngăn xếp, có thể tràn với danh sách rất dài.
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết đơn và con trỏ `next` ([21. Merge Two Sorted Lists](#p0021)).
+- Biến tạm khi hoán đổi hoặc cắt liên kết.
+
+### Ý tưởng và sơ đồ
+
+Một bước của vòng lặp gồm ba phép gán theo đúng thứ tự:
+
+```mermaid
+flowchart LR
+    A["nxt = cur.next<br/>(giữ đường đi tiếp)"] --> B["cur.next = prev<br/>(đảo mũi tên)"] --> C["prev = cur<br/>cur = nxt<br/>(tiến cả hai)"]
+```
+
+Diễn biến với `1 → 2 → 3`:
+
+```mermaid
+flowchart TD
+    S["prev = null, cur = 1<br/>đã đảo: (rỗng) | chưa đảo: 1 → 2 → 3"] --> T1["đã đảo: 1 | chưa đảo: 2 → 3"]
+    T1 --> T2["đã đảo: 2 → 1 | chưa đảo: 3"]
+    T2 --> T3["đã đảo: 3 → 2 → 1 | chưa đảo: (rỗng)"]
+    T3 --> R(["cur = null, trả về prev = 3"])
+```
+
+### Các bước giải
+
+1. Đặt `prev = null`, `cur = head`.
+2. Trong khi `cur` khác null:
+   - `nxt = cur.next`;
+   - `cur.next = prev`;
+   - `prev = cur`, `cur = nxt`.
+3. Trả về `prev`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được xử lý một lần.
+- **Bộ nhớ:** O(1) cho bản lặp (O(n) ngăn xếp nếu dùng đệ quy).
+
+### Sau bài này bạn nên biết
+
+- Bộ ba **`prev` / `cur` / `nxt`** là "câu thần chú" của mọi bài đảo danh sách: lưu trước, đảo sau, rồi tiến.
+- Thứ tự phép gán là tất cả: gán `cur.next = prev` trước khi lưu `nxt` sẽ làm mất phần còn lại của danh sách.
+- Đảo danh sách là **khối xây dựng** cho nhiều bài khó hơn: đảo một đoạn, đảo theo nhóm k nút, kiểm tra đối xứng, sắp xếp lại danh sách.
+- Danh sách rỗng và một nút được xử lý tự nhiên, không cần nhánh riêng.
+
+### Bài nâng cao gợi ý
+
+- [92. Reverse Linked List II](#p0092): chỉ đảo đoạn từ vị trí left tới right; cần nối lại hai đầu đoạn đã đảo.
+- [25. Reverse Nodes in k-Group](#p0025): đảo theo từng nhóm k nút, dùng lại vòng lặp của bài này cho mỗi nhóm.
+- [234. Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/): đảo nửa sau rồi so sánh với nửa đầu, bộ nhớ O(1).
+- [143. Reorder List](#p0143): tìm giữa, đảo nửa sau, rồi đan xen hai nửa.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List, Recursion)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
+- [24. Swap Nodes in Pairs](#p0024) (Linked List, Recursion)
+- [25. Reverse Nodes in k-Group](#p0025) (Linked List, Recursion)
+- [143. Reorder List](#p0143) (Linked List, Recursion)
+- [203. Remove Linked List Elements](#p0203) (Linked List, Recursion)

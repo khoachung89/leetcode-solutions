@@ -41,6 +41,11 @@ flowchart TD
 | 66 | [Plus One](#p0066) | Dễ | Carry from the last digit; all nines grow by one digit |
 | 73 | [Set Matrix Zeroes](#p0073) | Trung bình | First row and column as zero markers (O(1) extra space) |
 | 128 | [Longest Consecutive Sequence](#p0128) | Trung bình | Hash set, counting runs only from their smallest value |
+| 169 | [Majority Element](#p0169) | Dễ | Boyer-Moore majority vote |
+| 187 | [Repeated DNA Sequences](#p0187) | Trung bình | Sliding window with a 2-bit rolling encoding and hash sets |
+| 205 | [Isomorphic Strings](#p0205) | Dễ | Two hash maps checking the character mapping in both directions |
+| 217 | [Contains Duplicate](#p0217) | Dễ | Hash set of values seen so far |
+| 219 | [Contains Duplicate II](#p0219) | Dễ | Hash map of each value's latest index |
 
 ---
 
@@ -104,7 +109,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/): cùng bài nhưng mảng đã sắp xếp, giải bằng hai con trỏ.
+- [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167): cùng bài nhưng mảng đã sắp xếp, giải bằng hai con trỏ.
 - [15. 3Sum](02-hai-con-tro.md#p0015): tìm bộ ba có tổng bằng 0; cố định một phần tử rồi đưa về bài toán hai số.
 - [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/): cùng mẫu "phần bù", nhưng áp dụng trên tổng tiền tố.
 
@@ -199,11 +204,11 @@ Lời giải trong repo gộp "lặp trong khi còn vừa" thành một phép `d
 ### Bài liên quan (cùng tag)
 
 - [13. Roman to Integer](#p0013) (Hash Table, Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
-- [49. Group Anagrams](#p0049) (Hash Table, String)
 
 ---
 
@@ -276,11 +281,11 @@ Một cách nghĩ tương đương: duyệt **từ phải sang trái**, giữ gi
 ### Bài liên quan (cùng tag)
 
 - [12. Integer to Roman](#p0012) (Hash Table, Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
 - [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
-- [49. Group Anagrams](#p0049) (Hash Table, String)
 
 ---
 
@@ -348,7 +353,7 @@ Nếu đi hết từ đầu tiên mà không gặp khác biệt, cả từ đầ
 
 ### Bài nâng cao gợi ý
 
-- [208. Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/): cấu trúc dữ liệu chuyên cho các câu hỏi về tiền tố.
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): cấu trúc dữ liệu chuyên cho các câu hỏi về tiền tố.
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): tìm một chuỗi trong chuỗi khác, cũng so sánh từng ký tự nhưng ở mọi vị trí bắt đầu.
 - [720. Longest Word in Dictionary](https://leetcode.com/problems/longest-word-in-dictionary/): kết hợp trie với tìm từ dài nhất dựng được từng chữ một.
 
@@ -356,10 +361,10 @@ Nếu đi hết từ đầu tiên mà không gặp khác biệt, cả từ đầ
 
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, String, Trie)
 - [49. Group Anagrams](#p0049) (Array, String)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 - [79. Word Search](09-quay-lui.md#p0079) (Array, String)
-- [1. Two Sum](#p0001) (Array)
 
 ---
 
@@ -608,10 +613,10 @@ Từ rỗng không cần xử lý riêng: mọi chuỗi rỗng có khóa `""` v�
 
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [169. Majority Element](#p0169) (Array, Hash Table, Sorting)
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Sorting, String)
+- [217. Contains Duplicate](#p0217) (Array, Hash Table, Sorting)
 - [1. Two Sum](#p0001) (Array, Hash Table)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](#p0012) (Hash Table, String)
-- [13. Roman to Integer](#p0013) (Hash Table, String)
 
 ---
 
@@ -690,9 +695,9 @@ Trong đa số trường hợp, vòng lặp dừng ngay ở chữ số cuối, n
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)
 - [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
+- [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math)
 - [1. Two Sum](#p0001) (Array)
-- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
 
 ---
 
@@ -793,7 +798,7 @@ Cho một mảng số nguyên chưa sắp xếp, tìm độ dài dãy dài nhấ
 
 ### Kiến thức cần có trước
 
-- Tập băm và tra cứu O(1) trung bình ([1. Two Sum](#p0001), [217. Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)).
+- Tập băm và tra cứu O(1) trung bình ([1. Two Sum](#p0001), [217. Contains Duplicate](#p0217)).
 - Ý tưởng phân tích khấu hao: đếm tổng công việc thay vì nhân số vòng lặp.
 
 ### Ý tưởng và sơ đồ
@@ -859,3 +864,415 @@ flowchart TD
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
 - [49. Group Anagrams](#p0049) (Array, Hash Table)
 - [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p0169"></a>169. Majority Element
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Divide and Conquer, Sorting, Counting, Boyer–Moore Majority Vote Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/majority-element/) · [Lời giải 4 ngôn ngữ](../../easy/0169-majority-element/)
+
+### Bài toán hỏi gì
+
+Một mảng chắc chắn có một giá trị chiếm **hơn một nửa** số phần tử. Hãy tìm giá trị đó.
+
+### Cách nghĩ
+
+- **Cách 1, đếm bằng bảng băm:** đếm số lần xuất hiện của từng giá trị, trả về giá trị có số đếm lớn hơn n/2. O(n) thời gian nhưng O(n) bộ nhớ.
+- **Cách 2, sắp xếp:** sau khi sắp xếp, phần tử ở giữa chắc chắn là đa số (vì nó chiếm hơn nửa mảng, nên đoạn của nó phải đi qua vị trí giữa). O(n log n).
+- **Câu hỏi mở khóa:** có cách nào O(1) bộ nhớ không? Hãy nghĩ theo kiểu **"bầu cử loại trừ"**: mỗi lần ghép một phiếu của giá trị A với một phiếu của giá trị khác B rồi bỏ cả hai đi. Mỗi lần bỏ như vậy, phe đa số mất nhiều nhất một phiếu, còn các phe khác mất ít nhất một phiếu. Vì phe đa số đông hơn tất cả phe còn lại cộng lại, nó không thể bị triệt tiêu hết.
+- Thuật toán **Boyer-Moore** làm việc "ghép cặp loại trừ" này trong một lượt chỉ với hai biến: một ứng viên và một bộ đếm. Bộ đếm là số phiếu của ứng viên **chưa bị ghép cặp**.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và bảng băm (đếm tần suất), như ở [1. Two Sum](#p0001).
+- Lập luận bằng bất biến: một tính chất được giữ đúng sau mỗi bước.
+
+### Ý tưởng và sơ đồ
+
+Quy tắc mỗi bước:
+
+```mermaid
+flowchart TD
+    X["Đọc phần tử x"] --> Z{"count == 0?"}
+    Z -- "Có" --> C["candidate = x"] --> E
+    Z -- "Không" --> E{"x == candidate?"}
+    E -- "Có" --> P["count + 1"]
+    E -- "Không" --> M["count - 1<br/>(ghép cặp và loại bỏ)"]
+```
+
+Lần theo với `[2, 2, 1, 1, 1, 2, 2]`:
+
+```mermaid
+flowchart LR
+    A["2: cand=2, c=1"] --> B["2: c=2"]
+    B --> C["1: c=1"]
+    C --> D["1: c=0"]
+    D --> E["1: cand=1, c=1"]
+    E --> F["2: c=0"]
+    F --> G["2: cand=2, c=1"]
+    G --> R(["Kết quả: 2"])
+```
+
+Để ý ở bước 5 ứng viên tạm thời là 1, nhưng phe 2 vẫn còn đủ phiếu để giành lại. Ứng viên giữa chừng có thể sai, chỉ ứng viên **cuối cùng** mới đảm bảo đúng, và chỉ khi đề hứa chắc chắn có phần tử đa số.
+
+### Các bước giải
+
+1. `candidate = 0`, `count = 0`.
+2. Với mỗi `x`: nếu `count == 0` thì `candidate = x`; sau đó `count += 1` nếu `x == candidate`, ngược lại `count -= 1`.
+3. Trả về `candidate`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1), chỉ hai biến.
+
+### Sau bài này bạn nên biết
+
+- **Boyer-Moore voting**: tìm phần tử đa số bằng cách triệt tiêu từng cặp khác nhau.
+- Nếu đề **không** đảm bảo tồn tại phần tử đa số, phải thêm một lượt thứ hai để đếm lại và xác nhận ứng viên.
+- Cùng một bài có nhiều lời giải với các đánh đổi khác nhau: bảng băm (dễ nghĩ, tốn bộ nhớ), sắp xếp (gọn, chậm hơn), chia để trị, và Boyer-Moore (tối ưu).
+
+### Bài nâng cao gợi ý
+
+- [229. Majority Element II](https://leetcode.com/problems/majority-element-ii/): tìm mọi giá trị xuất hiện hơn n/3 lần; mở rộng Boyer-Moore với hai ứng viên và bắt buộc có lượt xác nhận.
+- [136. Single Number](05-toan-va-bit.md#p0136): một ý tưởng "triệt tiêu" khác, dùng XOR để các cặp giống nhau tự khử nhau.
+- [1157. Online Majority Element In Subarray](https://leetcode.com/problems/online-majority-element-in-subarray/): hỏi phần tử đa số trên nhiều đoạn con, cần thêm cấu trúc dữ liệu.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Divide and Conquer, Hash Table)
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](13-cay-nhi-phan.md#p0106) (Array, Divide and Conquer, Hash Table)
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Divide and Conquer, Sorting)
+- [217. Contains Duplicate](#p0217) (Array, Hash Table, Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Divide and Conquer, Sorting)
+
+---
+
+## <a id="p0187"></a>187. Repeated DNA Sequences
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Bit Manipulation, Sliding Window, Rolling Hash, Hash Function, Z Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/repeated-dna-sequences/) · [Lời giải 4 ngôn ngữ](../../medium/0187-repeated-dna-sequences/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi ADN chỉ gồm bốn chữ `A`, `C`, `G`, `T`, liệt kê mọi chuỗi con dài đúng 10 ký tự xuất hiện **từ hai lần trở lên** (các lần xuất hiện được phép chồng lên nhau). Mỗi chuỗi chỉ liệt kê một lần, thứ tự tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí, so sánh đoạn 10 ký tự ở đó với mọi đoạn khác: O(n²·10). Quá chậm với n tới 10⁵.
+- **Câu hỏi "đã gặp chưa?"** lại là tín hiệu của **bảng băm**. Trượt một cửa sổ dài 10 qua chuỗi, đưa từng đoạn vào một tập hợp `seen`. Gặp lại đoạn đã có thì đó là đoạn lặp. Dùng thêm tập `added` để mỗi đoạn chỉ được báo một lần. Như vậy đã đạt O(n·10).
+- **Còn có thể tốt hơn:** mỗi bước, cắt chuỗi con dài 10 và băm nó đều tốn O(10). Câu hỏi: có cách biểu diễn cửa sổ mà cập nhật được trong O(1) khi trượt không?
+- **Quan sát then chốt:** bảng chữ cái chỉ có **4 ký tự**, mỗi ký tự vừa khít **2 bit** (`A=00, C=01, G=10, T=11`). Một cửa sổ 10 ký tự là một số nguyên **20 bit**, hai đoạn khác nhau cho hai số khác nhau (không có va chạm băm). Khi trượt: dịch trái 2 bit, OR ký tự mới vào, rồi AND với mặt nạ `2²⁰ − 1` để bỏ ký tự cũ rơi ra ngoài. Đây là một dạng **băm cuộn (rolling hash)** hoàn hảo.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt cố định độ dài, như ở [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (cửa sổ thay đổi) hay [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030).
+- Tập hợp băm để kiểm tra "đã gặp chưa" trong O(1), như ở [1. Two Sum](#p0001).
+- Phép dịch bit, OR, AND với mặt nạ.
+
+### Ý tưởng và sơ đồ
+
+Một bước trượt cửa sổ, minh họa với cửa sổ ngắn 3 ký tự (6 bit) cho dễ nhìn. Cửa sổ `"ACG"` = `00 01 10`, thêm `T`:
+
+```mermaid
+flowchart LR
+    A["window = 00 01 10<br/>('ACG')"] -- "dịch trái 2 bit" --> B["00 01 10 00"]
+    B -- "OR với T = 11" --> C["00 01 10 11"]
+    C -- "AND mặt nạ 6 bit" --> D["01 10 11<br/>('CGT')"]
+```
+
+Quy trình cho mỗi ký tự (cửa sổ thật dài 10):
+
+```mermaid
+flowchart TD
+    X["Đọc ký tự thứ i"] --> U["window = ((window << 2) | mã) & mask"]
+    U --> F{"i ≥ 9?<br/>(cửa sổ đủ 10)"}
+    F -- "Chưa" --> X
+    F -- "Rồi" --> S{"window trong seen?"}
+    S -- "Chưa" --> AS["thêm vào seen"] --> X
+    S -- "Có" --> AD{"window trong added?"}
+    AD -- "Chưa" --> OUT["thêm vào added<br/>ghi chuỗi con vào kết quả"] --> X
+    AD -- "Có" --> X
+```
+
+Với chuỗi 13 chữ `A`, cửa sổ `"AAAAAAAAAA"` xuất hiện ở vị trí 0, 1, 2, 3; lần thứ hai được ghi vào kết quả, lần thứ ba và tư bị chặn bởi `added`.
+
+### Các bước giải
+
+1. Nếu chuỗi dài không quá 10, trả về danh sách rỗng.
+2. Mã hóa `A, C, G, T` thành `0, 1, 2, 3`; `mask = 2²⁰ − 1`.
+3. Duyệt từng ký tự, cập nhật `window` như sơ đồ.
+4. Khi cửa sổ đã đủ 10 ký tự: nếu chưa có trong `seen` thì thêm vào; nếu đã có và chưa có trong `added` thì thêm vào `added` và ghi đoạn con kết thúc ở `i`.
+5. Trả về danh sách kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự xử lý O(1), cộng O(10) cho mỗi đoạn được báo.
+- **Bộ nhớ:** O(n) cho hai tập hợp (lưu số nguyên thay vì chuỗi nên nhẹ hơn nhiều).
+
+### Sau bài này bạn nên biết
+
+- **Băm cuộn**: biểu diễn cửa sổ bằng một con số cập nhật được trong O(1) khi trượt. Ở đây bảng chữ cái nhỏ nên mã hóa bit không có va chạm; với bảng chữ cái lớn, dùng Rabin-Karp (đa thức modulo) và phải tính đến va chạm.
+- Mẫu **hai tập hợp** (`seen` và `added`) để báo mỗi phần tử lặp đúng một lần.
+- Chú ý trường hợp chuỗi ngắn hơn hoặc bằng độ dài cửa sổ.
+
+### Bài nâng cao gợi ý
+
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): tìm chuỗi con, có thể giải bằng Rabin-Karp với băm cuộn.
+- [1044. Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/): tìm chuỗi con lặp dài nhất; kết hợp tìm kiếm nhị phân theo độ dài với băm cuộn.
+- [718. Maximum Length of Repeated Subarray](https://leetcode.com/problems/maximum-length-of-repeated-subarray/): đoạn con chung dài nhất của hai mảng; giải được bằng DP hoặc băm cuộn kèm tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214) (Hash Function, Rolling Hash, String, Z Algorithm)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, Sliding Window, String)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](03-cua-so-truot.md#p0076) (Hash Table, Sliding Window, String)
+- [12. Integer to Roman](#p0012) (Hash Table, String)
+
+---
+
+## <a id="p0205"></a>205. Isomorphic Strings
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/isomorphic-strings/) · [Lời giải 4 ngôn ngữ](../../easy/0205-isomorphic-strings/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi cùng độ dài. Hỏi có thể biến chuỗi thứ nhất thành chuỗi thứ hai bằng cách **đổi tên ký tự** không: mỗi ký tự luôn được đổi thành cùng một ký tự mới, và hai ký tự khác nhau không được đổi thành cùng một ký tự.
+
+### Cách nghĩ
+
+- **Hiểu đúng yêu cầu:** "đổi tên" ở đây là một **song ánh** giữa các ký tự xuất hiện trong `s` và các ký tự xuất hiện trong `t`. Có hai điều kiện:
+  - **nhất quán**: cùng một ký tự của `s` luôn đi với cùng một ký tự của `t`;
+  - **không trùng đích**: hai ký tự khác nhau của `s` không được dùng chung một ký tự của `t`.
+- **Cách sai thường gặp:** chỉ kiểm tra chiều `s → t`. Với `s = "ab"`, `t = "aa"`: `a → a`, `b → a` là nhất quán, nhưng hai ký tự trùng đích, nên đáp án là sai. Kiểm tra cả chiều `t → s` sẽ bắt được lỗi này (`a` của `t` vừa ứng với `a` vừa ứng với `b`).
+- **Câu hỏi then chốt:** làm sao kiểm tra song ánh trong một lượt? Giữ **hai bảng băm**, mỗi chiều một bảng. Khi đi qua từng cặp `(s[i], t[i])`, cặp đó phải khớp với cả hai bảng (hoặc ghi mới nếu ký tự chưa xuất hiện).
+- **Góc nhìn khác:** hai chuỗi đẳng cấu khi chúng có cùng **"mẫu hình"**, ví dụ `"paper"` và `"title"` đều có dạng `0 1 0 2 3` (đánh số ký tự theo thứ tự xuất hiện lần đầu). So sánh hai mẫu hình cũng là một lời giải.
+
+### Kiến thức cần có trước
+
+- Bảng băm (`dict`, `Map`, `Dictionary`) và thao tác tra/ghi: [1. Two Sum](#p0001).
+- Khái niệm ánh xạ, đơn ánh, song ánh.
+- Chuẩn hóa chuỗi về một "khóa" chung, như trong [49. Group Anagrams](#p0049).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "badc"`, `t = "baba"`, chiều `s → t` vẫn ổn ở bước cuối nhưng chiều ngược lại phát hiện xung đột:
+
+```mermaid
+flowchart LR
+    A["b-b: ghi b→b, b→b"] --> B["a-a: ghi a→a, a→a"]
+    B --> C["d-b: ghi d→b<br/>nhưng t đã có b→b"]
+    C --> R(["Xung đột: trả về false"])
+```
+
+Quyết định tại mỗi vị trí:
+
+```mermaid
+flowchart TD
+    X["Cặp (a, b) = (s[i], t[i])"] --> Q1{"a đã ánh xạ<br/>tới ký tự khác b?"}
+    Q1 -- "Có" --> F(["false"])
+    Q1 -- "Không" --> Q2{"b đã thuộc về<br/>ký tự khác a?"}
+    Q2 -- "Có" --> F
+    Q2 -- "Không" --> W["Ghi a→b và b→a<br/>sang vị trí kế"] --> X
+```
+
+Nếu đi hết chuỗi mà không xung đột, trả về true.
+
+### Các bước giải
+
+1. Tạo hai bảng `sToT` và `tToS`.
+2. Với mỗi vị trí `i`, đặt `a = s[i]`, `b = t[i]`:
+   - nếu `a` đã ánh xạ tới ký tự khác `b`, trả về false;
+   - nếu `b` đã được ký tự khác `a` chiếm, trả về false;
+   - ngược lại ghi `a → b` và `b → a`.
+3. Trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(k), k là số ký tự khác nhau (bị chặn bởi kích thước bảng chữ cái).
+
+### Sau bài này bạn nên biết
+
+- Kiểm tra **song ánh** cần hai chiều; một bảng chỉ đảm bảo tính nhất quán, không đảm bảo không trùng đích.
+- Mẫu **"chuẩn hóa về mẫu hình"**: đánh số theo thứ tự xuất hiện lần đầu để so sánh cấu trúc thay vì giá trị.
+- Khi bảng chữ cái nhỏ và cố định (ASCII), có thể thay bảng băm bằng mảng 256 phần tử cho nhanh hơn.
+- Đề cho phép mọi ký tự ASCII hợp lệ, kể cả chữ số, khoảng trắng và ký hiệu; đừng giả định chỉ có chữ thường.
+
+### Bài nâng cao gợi ý
+
+- [290. Word Pattern](https://leetcode.com/problems/word-pattern/): cùng ý tưởng song ánh, nhưng giữa ký tự và từ.
+- [890. Find and Replace Pattern](https://leetcode.com/problems/find-and-replace-pattern/): áp dụng kiểm tra đẳng cấu cho nhiều từ với một mẫu.
+- [49. Group Anagrams](#p0049): nhóm chuỗi theo một khóa chuẩn hóa, cùng tư duy "đưa về dạng chung".
+- [242. Valid Anagram](https://leetcode.com/problems/valid-anagram/): một kiểu so sánh hai chuỗi khác, dựa trên đếm tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](#p0012) (Hash Table, String)
+- [13. Roman to Integer](#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [49. Group Anagrams](#p0049) (Hash Table, String)
+
+---
+
+## <a id="p0217"></a>217. Contains Duplicate
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate/) · [Lời giải 4 ngôn ngữ](../../easy/0217-contains-duplicate/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, cho biết có giá trị nào xuất hiện từ hai lần trở lên hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so sánh mọi cặp `(i, j)`: O(n²). Với 10⁵ phần tử là khoảng 5·10⁹ phép so sánh, quá chậm.
+- **Câu hỏi đúng:** khi đứng ở phần tử `x`, ta chỉ cần biết *`x` đã từng xuất hiện chưa?* Đây là dấu hiệu kinh điển của **tập hợp băm**: thêm và tra cứu trung bình O(1). Đi một lượt, gặp lại giá trị đã có thì dừng ngay.
+- **Cách thứ hai:** sắp xếp rồi so sánh các cặp kề nhau, vì các giá trị bằng nhau sẽ đứng cạnh nhau. O(n log n) thời gian, O(1) bộ nhớ thêm nếu sắp xếp tại chỗ. Đây là lựa chọn khi bộ nhớ khan hiếm hoặc khi không được dùng bảng băm.
+- Đánh đổi quen thuộc: bảng băm mua tốc độ bằng bộ nhớ, sắp xếp làm ngược lại. Biết cả hai và lý do chọn quan trọng hơn bản thân lời giải.
+- Viết gọn kiểu `len(set(nums)) != len(nums)` cũng đúng, nhưng luôn duyệt hết mảng; vòng lặp với dừng sớm nhanh hơn khi trùng lặp xuất hiện sớm.
+
+### Kiến thức cần có trước
+
+- Tập hợp băm: `set` trong Python, `Set` trong JS/TS, `HashSet` trong C# (phương thức `Add` trả về `false` nếu phần tử đã có).
+- Mẫu "ghi nhớ những gì đã thấy" của [1. Two Sum](#p0001).
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp với dừng sớm:
+
+```mermaid
+flowchart TD
+    A["Lấy phần tử x tiếp theo"] --> Q{"x có trong seen?"}
+    Q -- "Có" --> T(["Trả về true"])
+    Q -- "Không" --> S["Thêm x vào seen"]
+    S --> M{"Còn phần tử?"}
+    M -- "Có" --> A
+    M -- "Không" --> F(["Trả về false"])
+```
+
+Vết chạy với `[1, 2, 3, 1]`:
+
+```mermaid
+flowchart LR
+    S0["seen = {}"] --> S1["x = 1<br/>seen = {1}"]
+    S1 --> S2["x = 2<br/>seen = {1,2}"]
+    S2 --> S3["x = 3<br/>seen = {1,2,3}"]
+    S3 --> S4(["x = 1: đã có, true"])
+```
+
+### Các bước giải
+
+1. Tạo tập rỗng `seen`.
+2. Duyệt từng giá trị: nếu đã có trong `seen` thì trả về `true`, ngược lại thêm vào.
+3. Hết vòng lặp, trả về `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trung bình, mỗi phần tử một lần tra cứu và một lần thêm.
+- **Bộ nhớ:** O(n) cho tập hợp.
+
+### Sau bài này bạn nên biết
+
+- Câu hỏi "đã gặp chưa?" gần như luôn dẫn tới tập hợp băm.
+- Biết phương án thay thế bằng sắp xếp và đánh đổi thời gian–bộ nhớ của nó.
+- Tận dụng giá trị trả về của thao tác thêm (`HashSet.Add` trong C#) để gộp kiểm tra và chèn làm một.
+- Dừng sớm khi đã có câu trả lời.
+
+### Bài nâng cao gợi ý
+
+- [219. Contains Duplicate II](#p0219): hai phần tử trùng phải cách nhau không quá `k` vị trí, dùng cửa sổ trượt với tập hợp.
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220): thêm ràng buộc chênh lệch giá trị, giải bằng chia thùng (bucket) hoặc tập có thứ tự.
+- [287. Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/): tìm giá trị trùng với O(1) bộ nhớ và không sửa mảng, bằng thuật toán rùa và thỏ.
+- [128. Longest Consecutive Sequence](#p0128): cũng dựa vào tập hợp băm để tra cứu O(1), nhưng hỏi về dãy số liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting)
+- [169. Majority Element](#p0169) (Array, Hash Table, Sorting)
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+
+---
+
+## <a id="p0219"></a>219. Contains Duplicate II
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0219-contains-duplicate-ii/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên và số `k`, kiểm tra xem có hai vị trí khác nhau mang **cùng giá trị** mà khoảng cách giữa hai chỉ số không vượt quá `k` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí `i`, so với `k` vị trí tiếp theo: O(n·k), thành O(n²) khi `k` lớn.
+- **Câu hỏi then chốt:** đứng ở vị trí `i` với giá trị `x`, trong các lần xuất hiện **trước đó** của `x`, lần nào đáng xét? Chỉ lần **gần nhất**. Nếu lần gần nhất đã cách quá `k` thì các lần cũ hơn còn cách xa hơn nữa.
+- Vậy chỉ cần nhớ, cho mỗi giá trị, **chỉ số gần nhất** đã gặp. "Nhớ theo giá trị, tra cứu nhanh" là việc của **bảng băm**, giống bài [1. Two Sum](#p0001).
+- Góc nhìn thứ hai, **cửa sổ trượt**: tại vị trí `i`, chỉ `k` giá trị ngay trước nó có ý nghĩa. Giữ một tập hợp đúng `k` giá trị đó; nếu `x` đã có trong tập thì có cặp hợp lệ. Cách này giới hạn bộ nhớ ở O(k), và là nền tảng cho bài khó hơn [220. Contains Duplicate III](03-cua-so-truot.md#p0220).
+
+### Kiến thức cần có trước
+
+- Bảng băm ([1. Two Sum](#p0001)).
+- Ý tưởng cửa sổ trượt kích thước cố định ([3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003)).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 1]`, `k = 3`, bảng `last` lưu giá trị → chỉ số gần nhất:
+
+```mermaid
+flowchart LR
+    A["i = 0, x = 1<br/>chưa có, last = {1: 0}"] --> B["i = 1, x = 2<br/>last = {1: 0, 2: 1}"]
+    B --> C["i = 2, x = 3<br/>last thêm 3: 2"]
+    C --> D["i = 3, x = 1<br/>có ở 0, 3 - 0 = 3 ≤ k"]
+    D --> R(["true"])
+```
+
+Khi một cặp ở quá xa, ta vẫn phải **cập nhật** chỉ số mới, vì lần xuất hiện mới gần hơn với các vị trí phía sau:
+
+```mermaid
+flowchart TD
+    X["Đọc x tại i"] --> Q{"x có trong last?"}
+    Q -- "Không" --> U["last[x] = i"]
+    Q -- "Có" --> K{"i - last[x] ≤ k?"}
+    K -- "Có" --> T(["trả về true"])
+    K -- "Không" --> U
+    U --> NX["sang i + 1"] --> X
+```
+
+### Các bước giải
+
+1. Tạo bảng băm rỗng `last` (giá trị → chỉ số gần nhất).
+2. Duyệt mảng; tại `i` với giá trị `x`: nếu `x` có trong `last` và `i - last[x] <= k` thì trả về true.
+3. Cập nhật `last[x] = i` rồi đi tiếp.
+4. Hết mảng mà không thấy thì trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử tra cứu và cập nhật bảng băm một lần.
+- **Bộ nhớ:** O(n) cho bảng băm; O(min(n, k)) nếu dùng biến thể tập hợp trượt.
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện là "gần nhau trong khoảng k", thường chỉ cần **ứng viên gần nhất** chứ không cần mọi ứng viên.
+- Cập nhật chỉ số **kể cả khi** cặp hiện tại không đạt; đây là lỗi hay gặp.
+- Bảng "giá trị → chỉ số gần nhất" và "tập hợp k phần tử cuối" là hai cách nhìn của cùng một ý; cách thứ hai mở rộng được khi điều kiện "bằng nhau" được nới lỏng thành "gần bằng nhau".
+
+### Bài nâng cao gợi ý
+
+- [217. Contains Duplicate](#p0217): phiên bản không giới hạn khoảng cách, chỉ cần một tập hợp.
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220): giá trị chỉ cần chênh nhau không quá một ngưỡng; cửa sổ trượt kết hợp chia xô.
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003): cửa sổ trượt với bảng băm lưu vị trí gần nhất của mỗi ký tự, cùng một kỹ thuật.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array, Hash Table)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, Sliding Window)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, Sliding Window)
+- [36. Valid Sudoku](#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](#p0041) (Array, Hash Table)

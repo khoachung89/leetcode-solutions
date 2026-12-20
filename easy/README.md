@@ -1,6 +1,6 @@
 # Easy problems
 
-32 solved. Back to the [main index](../README.md).
+44 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -36,3 +36,15 @@
 | 141 | [Linked List Cycle](0141-linked-list-cycle/solution.md) | Easy | Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm | Floyd's slow and fast pointers |
 | 144 | [Binary Tree Preorder Traversal](0144-binary-tree-preorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Tree | Iterative DFS with an explicit stack (push right, then left) |
 | 145 | [Binary Tree Postorder Traversal](0145-binary-tree-postorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Tree | Iterative DFS with a stack and a last-visited pointer |
+| 160 | [Intersection of Two Linked Lists](0160-intersection-of-two-linked-lists/solution.md) | Easy | Hash Table, Linked List, Two Pointers | Two pointers that switch lists to cancel the length difference |
+| 168 | [Excel Sheet Column Title](0168-excel-sheet-column-title/solution.md) | Easy | Math, String | Bijective base-26 conversion (subtract 1 before each digit) |
+| 169 | [Majority Element](0169-majority-element/solution.md) | Easy | Array, Hash Table, Divide and Conquer, Sorting, Counting, Boyer–Moore Majority Vote Algorithm | Boyer-Moore majority vote |
+| 171 | [Excel Sheet Column Number](0171-excel-sheet-column-number/solution.md) | Easy | Math, String | Horner's rule in bijective base 26 |
+| 190 | [Reverse Bits](0190-reverse-bits/solution.md) | Easy | Divide and Conquer, Bit Manipulation | Shift bits out of n and into the result, 32 times |
+| 191 | [Number of 1 Bits](0191-number-of-1-bits/solution.md) | Easy | Divide and Conquer, Bit Manipulation | Clear the lowest set bit with n & (n - 1) until n is 0 |
+| 202 | [Happy Number](0202-happy-number/solution.md) | Easy | Hash Table, Math, Two Pointers, Floyd's Cycle Finding Algorithm | Floyd's cycle detection on the digit-square sequence |
+| 203 | [Remove Linked List Elements](0203-remove-linked-list-elements/solution.md) | Easy | Linked List, Recursion | Dummy head and a trailing pointer |
+| 205 | [Isomorphic Strings](0205-isomorphic-strings/solution.md) | Easy | Hash Table, String | Two hash maps checking the character mapping in both directions |
+| 206 | [Reverse Linked List](0206-reverse-linked-list/solution.md) | Easy | Linked List, Recursion | Iterative pointer reversal with prev/cur |
+| 217 | [Contains Duplicate](0217-contains-duplicate/solution.md) | Easy | Array, Hash Table, Sorting | Hash set of values seen so far |
+| 219 | [Contains Duplicate II](0219-contains-duplicate-ii/solution.md) | Easy | Array, Hash Table, Sliding Window | Hash map of each value's latest index |
