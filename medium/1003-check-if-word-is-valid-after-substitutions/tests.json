@@ -1,0 +1,14 @@
+{
+  "function": "isValid",
+  "cases": [
+    {"input": ["aabcbc"], "output": true},
+    {"input": ["abcabcababcc"], "output": true},
+    {"input": ["abccba"], "output": false},
+    {"input": ["abc"], "output": true},
+    {"input": ["a"], "output": false},
+    {"input": ["cab"], "output": false},
+    {"input": ["aabbcc"], "output": false},
+    {"input": ["aaabcbcbc"], "output": true},
+    {"input": ["acb"], "output": false}
+  ]
+}

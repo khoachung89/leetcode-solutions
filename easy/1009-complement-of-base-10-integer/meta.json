@@ -1,0 +1,8 @@
+{
+  "id": 1009,
+  "title": "Complement of Base 10 Integer",
+  "slug": "complement-of-base-10-integer",
+  "difficulty": "Easy",
+  "tags": ["Bit Manipulation"],
+  "technique": "XOR with an all-ones mask of the same width"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1005,
+  "title": "Maximize Sum Of Array After K Negations",
+  "slug": "maximize-sum-of-array-after-k-negations",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy: sort, flip negatives, spend leftover flips on the smallest value"
+}

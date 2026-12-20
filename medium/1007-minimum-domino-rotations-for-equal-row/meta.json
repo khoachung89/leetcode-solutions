@@ -1,0 +1,8 @@
+{
+  "id": 1007,
+  "title": "Minimum Domino Rotations For Equal Row",
+  "slug": "minimum-domino-rotations-for-equal-row",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Try the two values of the first domino"
+}

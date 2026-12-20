@@ -1,0 +1,8 @@
+{
+  "id": 1001,
+  "title": "Grid Illumination",
+  "slug": "grid-illumination",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Hash counters per row, column and both diagonals"
+}

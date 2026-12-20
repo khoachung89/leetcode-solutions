@@ -1,0 +1,8 @@
+{
+  "id": 1006,
+  "title": "Clumsy Factorial",
+  "slug": "clumsy-factorial",
+  "difficulty": "Medium",
+  "tags": ["Math", "Stack", "Simulation"],
+  "technique": "Simulation in groups of four terms"
+}
