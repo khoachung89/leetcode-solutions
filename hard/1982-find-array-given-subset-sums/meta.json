@@ -1,0 +1,8 @@
+{
+  "id": 1982,
+  "title": "Find Array Given Subset Sums",
+  "slug": "find-array-given-subset-sums",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Sorting", "Counting"],
+  "technique": "Peel one element per round: gap of the two smallest sums, split into pairs, keep the half with 0"
+}

@@ -303,6 +303,10 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["letterDigitAlternate", s]` | a rearrangement of `s` (lowercase letters and digits) in which letters and digits alternate; `""` exactly when none exists (the number of letters and of digits differ by more than 1) (1417) |
 | `["floodPlan", rains]` | a list with one value per day: `-1` on every rain day (`rains[i] > 0`) and a lake number `>= 1` on every dry day (`rains[i] == 0`), such that replaying it never rains on a lake that is still full (drying an empty lake does nothing); `[]` exactly when no plan exists, which the validator decides itself with an earliest-deadline-first sweep (each dry day dries the full lake that rains again soonest) (1488) |
 | `["fillQuestionMarks", s]` | a string as long as `s` that keeps every character of `s` other than `'?'` at its index, has a lowercase letter wherever `s` has `'?'`, and has no two equal neighbours (1576) |
+| `["peakCell", mat]` | a cell `[i, j]` of `mat` whose value is strictly greater than each of its up to four neighbours, a neighbour outside the grid counting as `-1` (1901) |
+| `["noAverageNeighbor", nums]` | a permutation of `nums` in which no inner element equals the average of its two neighbours (`2 * a[i] != a[i - 1] + a[i + 1]`) (1968) |
+| `["missingBinaryString", nums]` | a string of `len(nums)` characters, each `'0'` or `'1'`, that is not one of `nums` (1980) |
+| `["subsetSumsArray", n, sums]` | an array of `n` integers whose multiset of `2^n` subset sums (the empty subset's `0` included) equals `sums`, in any order (1982) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

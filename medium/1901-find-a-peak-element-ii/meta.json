@@ -1,0 +1,8 @@
+{
+  "id": 1901,
+  "title": "Find a Peak Element II",
+  "slug": "find-a-peak-element-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Matrix"],
+  "technique": "Binary search on rows, comparing each row's maximum with the cell below"
+}

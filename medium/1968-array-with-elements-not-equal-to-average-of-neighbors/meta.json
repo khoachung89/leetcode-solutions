@@ -1,0 +1,8 @@
+{
+  "id": 1968,
+  "title": "Array With Elements Not Equal to Average of Neighbors",
+  "slug": "array-with-elements-not-equal-to-average-of-neighbors",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort, then swap neighbouring pairs to make a zigzag"
+}

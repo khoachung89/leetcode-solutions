@@ -1,0 +1,8 @@
+{
+  "id": 1980,
+  "title": "Find Unique Binary String",
+  "slug": "find-unique-binary-string",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Backtracking"],
+  "technique": "Cantor's diagonal argument: flip the i-th bit of the i-th string"
+}

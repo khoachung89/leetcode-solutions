@@ -250,6 +250,13 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["fillQuestionMarks", s]     a string as long as s that keeps every character of s other than '?'
                                    in place, has a lowercase letter where s has '?', and has no two equal
                                    neighbours (1576)
+      ["peakCell", mat]            a cell [i, j] whose value is strictly greater than each of its up to
+                                   four neighbours (outside the grid counts as -1) (1901)
+      ["noAverageNeighbor", nums]  a permutation of nums in which no inner element is the average of its
+                                   two neighbours (2 * a[i] != a[i - 1] + a[i + 1]) (1968)
+      ["missingBinaryString", nums]  a string of len(nums) characters '0'/'1' that is not in nums (1980)
+      ["subsetSumsArray", n, sums]  an array of n integers whose multiset of 2^n subset sums (the empty
+                                   subset's 0 included) equals sums, in any order (1982)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -1810,6 +1817,75 @@ def _v_fill_question_marks(got, params, sigmas):
             return f"got {_short(got)}: equal neighbours {got[i]!r} at index {i - 1} and {i}"
     return None
 
+def _v_peak_cell(got, params, sigmas):
+    """[mat]: a cell [i, j] of mat whose value is strictly greater than each of its up to four
+    neighbours (a neighbour outside the grid counts as -1) (1901)."""
+    (mat,) = params
+    why = _int_list(got, "a cell [i, j]")
+    if why:
+        return why
+    if len(got) != 2:
+        return f"got {_short(got)}, want a cell [i, j]"
+    i, j = got
+    if not (0 <= i < len(mat) and 0 <= j < len(mat[0])):
+        return f"got {_short(got)}: outside the {len(mat)} x {len(mat[0])} grid"
+    v = mat[i][j]
+    for di, dj in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        r, c = i + di, j + dj
+        w = mat[r][c] if 0 <= r < len(mat) and 0 <= c < len(mat[0]) else -1
+        if w >= v:
+            return f"got {_short(got)}: its value {v} is not greater than its neighbour {w} at [{r}, {c}]"
+    return None
+
+
+def _v_no_average_neighbor(got, params, sigmas):
+    """[nums]: a permutation of nums in which no inner element equals the average of its two
+    neighbours, i.e. 2 * a[i] != a[i - 1] + a[i + 1] for every 0 < i < len - 1 (1968)."""
+    (nums,) = params
+    why = _permutation_of(got, nums, "nums")
+    if why:
+        return why
+    for i in range(1, len(got) - 1):
+        if 2 * got[i] == got[i - 1] + got[i + 1]:
+            return (f"got {_short(got)}: {got[i]} at index {i} is the average of its neighbours "
+                    f"{got[i - 1]} and {got[i + 1]}")
+    return None
+
+
+def _v_missing_binary_string(got, params, sigmas):
+    """[nums] (n binary strings of length n): a binary string of length n that is not in nums (1980)."""
+    (nums,) = params
+    n = len(nums)
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    if len(got) != n or any(ch not in "01" for ch in got):
+        return f"got {_short(got)}, want a string of {n} characters '0' or '1'"
+    if got in nums:
+        return f"got {_short(got)}: it is in nums at index {nums.index(got)}"
+    return None
+
+
+def _v_subset_sums_array(got, params, sigmas):
+    """[n, sums] (sums: the 2^n subset sums of some array, in any order): an array of n integers
+    whose multiset of 2^n subset sums, the empty subset's 0 included, equals sums (1982)."""
+    n, sums = params
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) != n:
+        return f"got {_short(got)}: {len(got)} values, want n = {n}"
+    have = [0]
+    for x in got:
+        have += [s + x for s in have]
+    if sorted(have) != sorted(sums):
+        from collections import Counter
+        hc, sc = Counter(have), Counter(sums)
+        v = min(k for k in set(hc) | set(sc) if hc[k] != sc[k])
+        return (f"got {_short(got)}: its subset sums differ from sums: {v} is a subset sum "
+                f"{hc[v]} time(s), but sums holds it {sc[v]} time(s)")
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1847,6 +1923,10 @@ VALIDATORS = {  # name -> (function, number of params)
     "letterDigitAlternate": (_v_letter_digit_alternate, 1),
     "floodPlan": (_v_flood_plan, 1),
     "fillQuestionMarks": (_v_fill_question_marks, 1),
+    "peakCell": (_v_peak_cell, 1),
+    "noAverageNeighbor": (_v_no_average_neighbor, 1),
+    "missingBinaryString": (_v_missing_binary_string, 1),
+    "subsetSumsArray": (_v_subset_sums_array, 2),
 }
 
 
