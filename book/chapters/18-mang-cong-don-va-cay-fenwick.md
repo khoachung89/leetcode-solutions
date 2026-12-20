@@ -100,6 +100,10 @@ flowchart TD
 | 2381 | [Shifting Letters II](#p2381) | Trung bình | Difference array of range shifts, then prefix sum |
 | 2382 | [Maximum Segment Sum After Removals](#p2382) | Khó | Reverse the removals and merge segments with union-find |
 | 2391 | [Minimum Amount of Time to Collect Garbage](#p2391) | Trung bình | Count units plus prefix travel to each kind's last house |
+| 2407 | [Longest Increasing Subsequence II](#p2407) | Khó | DP over values with a max segment tree |
+| 2426 | [Number of Pairs Satisfying Inequality](#p2426) | Khó | Rewrite as d[i] <= d[j] + diff, count with a Fenwick tree |
+| 2438 | [Range Product Queries of Powers](#p2438) | Trung bình | Prefix sums of exponents of the set bits |
+| 2483 | [Minimum Penalty for a Shop](#p2483) | Trung bình | One-pass running balance (prefix sum of +1/-1) |
 
 ---
 
@@ -415,8 +419,8 @@ flowchart TD
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [2179. Count Good Triplets in an Array](#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2426. Number of Pairs Satisfying Inequality](#p2426) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
-- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 
 ---
 
@@ -500,8 +504,8 @@ Hai cặp bên trong là `(0, -2)` ở nửa trái (đoạn `[-2]`) và `(3, 2)`
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [2179. Count Good Triplets in an Array](#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2426. Number of Pairs Satisfying Inequality](#p2426) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
-- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 
 ---
 
@@ -993,10 +997,10 @@ flowchart TD
 
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Binary Search, Design, Ordered Set, Prefix Sum, Segment Tree)
 - [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Binary Search, Design, Ordered Set, Segment Tree)
+- [2424. Longest Uploaded Prefix](15-thiet-ke-cau-truc-du-lieu.md#p2424) (Binary Search, Design, Ordered Set, Segment Tree)
 - [315. Count of Smaller Numbers After Self](#p0315) (Binary Search, Ordered Set, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Binary Search, Ordered Set, Segment Tree)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Ordered Set)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Binary Search, Ordered Set, Prefix Sum)
 
 ---
 
@@ -1568,9 +1572,9 @@ flowchart TD
 - [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
 - [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Heap (Priority Queue), Simulation, Sorting)
-- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
-- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
+- [2402. Meeting Rooms III](17-sap-xep-heap-chia-de-tri.md#p2402) (Array, Heap (Priority Queue), Simulation, Sorting)
+- [2406. Divide Intervals Into Minimum Number of Groups](17-sap-xep-heap-chia-de-tri.md#p2406) (Array, Heap (Priority Queue), Prefix Sum, Sorting)
+- [2500. Delete Greatest Value in Each Row](17-sap-xep-heap-chia-de-tri.md#p2500) (Array, Heap (Priority Queue), Simulation, Sorting)
 
 ---
 
@@ -1993,7 +1997,7 @@ Các truy vấn của ví dụ: `[0, 1]` cho `2 ^ 0 = 2`, `[1, 2]` cho `6 ^ 1 = 
 - [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Bit Manipulation, Prefix Sum)
 - [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Bit Manipulation, Prefix Sum)
 - [1829. Maximum XOR for Each Query](05-toan-va-bit.md#p1829) (Array, Bit Manipulation, Prefix Sum)
-- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [2438. Range Product Queries of Powers](#p2438) (Array, Bit Manipulation, Prefix Sum)
 
 ---
 
@@ -2243,11 +2247,11 @@ Một cặp (trái nhỏ hơn, phải lớn hơn) cho đội tăng; (trái lớn
 ### Bài liên quan (cùng tag)
 
 - [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673) (Array, Binary Indexed Tree, Dynamic Programming, Segment Tree)
+- [2407. Longest Increasing Subsequence II](#p2407) (Array, Binary Indexed Tree, Dynamic Programming, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Segment Tree)
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Segment Tree)
-- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
 
 ---
 
@@ -2747,7 +2751,7 @@ flowchart LR
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Greedy, Prefix Sum, Sorting)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Greedy, Prefix Sum, Sorting)
 - [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Greedy, Prefix Sum, Sorting)
-- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
+- [2406. Divide Intervals Into Minimum Number of Groups](17-sap-xep-heap-chia-de-tri.md#p2406) (Array, Greedy, Prefix Sum, Sorting)
 
 ---
 
@@ -2919,8 +2923,8 @@ Chú ý các số **bằng** `x` không tính vào bên nào: vì thế `greater
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [2179. Count Good Triplets in an Array](#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2426. Number of Pairs Satisfying Inequality](#p2426) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
-- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 
 ---
 
@@ -3750,7 +3754,7 @@ flowchart TD
 - [1109. Corporate Flight Bookings](#p1109): mảng hiệu ở dạng thuần nhất, cộng số ghế cho cả đoạn chuyến bay.
 - [1094. Car Pooling](#p1094): mảng hiệu theo thời gian, kiểm tra sức chứa không bị vượt.
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): trộn các đoạn chồng nhau bằng sắp xếp, một cách khác để trả lời câu hỏi "có bị hở không".
-- [2406. Divide Intervals Into Minimum Number of Groups](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/): độ phủ lớn nhất của các đoạn chính là số nhóm cần, giải bằng quét mốc.
+- [2406. Divide Intervals Into Minimum Number of Groups](17-sap-xep-heap-chia-de-tri.md#p2406): độ phủ lớn nhất của các đoạn chính là số nhóm cần, giải bằng quét mốc.
 
 ### Bài liên quan (cùng tag)
 
@@ -4510,7 +4514,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [1422. Maximum Score After Splitting a String](04-xu-ly-chuoi.md#p1422): gần như cùng bài, nhưng mỗi phần phải khác rỗng.
-- [2483. Minimum Penalty for a Shop](https://leetcode.com/problems/minimum-penalty-for-a-shop/): cùng kỹ thuật điểm chạy qua các vị trí cắt, tìm cực tiểu thay vì cực đại.
+- [2483. Minimum Penalty for a Shop](#p2483): cùng kỹ thuật điểm chạy qua các vị trí cắt, tìm cực tiểu thay vì cực đại.
 - [724. Find Pivot Index](#p0724): so sánh tổng trái và tổng phải tại mỗi vị trí bằng một tổng chạy.
 
 ### Bài liên quan (cùng tag)
@@ -4603,8 +4607,8 @@ flowchart TD
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2426. Number of Pairs Satisfying Inequality](#p2426) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
-- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 
 ---
 
@@ -4688,7 +4692,7 @@ Khi kích thước cây làm tròn lên lũy thừa của 2, các lá đệm có
 - [307. Range Sum Query - Mutable](#p0307): cây phân đoạn cơ bản với cập nhật điểm và truy vấn khoảng.
 - [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): tổng đoạn con lớn nhất; lời giải chia để trị dùng đúng bộ "tiền tố, hậu tố, tốt nhất".
 - [699. Falling Squares](#p0699): cây phân đoạn với cập nhật khoảng, theo dõi chiều cao lớn nhất.
-- [2407. Longest Increasing Subsequence II](https://leetcode.com/problems/longest-increasing-subsequence-ii/): cây phân đoạn trên miền giá trị để tối ưu quy hoạch động.
+- [2407. Longest Increasing Subsequence II](#p2407): cây phân đoạn trên miền giá trị để tối ưu quy hoạch động.
 
 ### Bài liên quan (cùng tag)
 
@@ -5117,11 +5121,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1157. Online Majority Element In Subarray](#p1157) (Binary Indexed Tree, Binary Search, Design, Segment Tree)
+- [2424. Longest Uploaded Prefix](15-thiet-ke-cau-truc-du-lieu.md#p2424) (Binary Indexed Tree, Binary Search, Design, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Binary Indexed Tree, Design, Segment Tree)
 - [315. Count of Smaller Numbers After Self](#p0315) (Binary Indexed Tree, Binary Search, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Binary Indexed Tree, Binary Search, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Binary Indexed Tree, Binary Search, Segment Tree)
-- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Binary Search, Design, Segment Tree)
 
 ---
 
@@ -5189,7 +5193,7 @@ flowchart LR
 - [848. Shifting Letters](#p0848): bản đầu tiên, mỗi thao tác là một tiền tố, giải bằng tổng hậu tố.
 - [1109. Corporate Flight Bookings](#p1109): mảng hiệu thuần túy trên các đoạn đặt chỗ.
 - [1094. Car Pooling](#p1094): mảng hiệu theo thời gian để kiểm tra sức chứa.
-- [2406. Divide Intervals Into Minimum Number of Groups](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/): dùng mảng hiệu (quét sự kiện) để tìm số đoạn chồng nhau nhiều nhất.
+- [2406. Divide Intervals Into Minimum Number of Groups](17-sap-xep-heap-chia-de-tri.md#p2406): dùng mảng hiệu (quét sự kiện) để tìm số đoạn chồng nhau nhiều nhất.
 
 ### Bài liên quan (cùng tag)
 
@@ -5272,7 +5276,7 @@ flowchart TD
 
 - [1970. Last Day Where You Can Still Cross](14-do-thi-bfs-dfs.md#p1970): đảo ngược thời gian, thêm ô đất và dùng DSU để kiểm tra kết nối.
 - [1562. Find Latest Group of Size M](12-ma-tran-khoang-mo-phong.md#p1562): thêm dần từng vị trí, gộp đoạn liền kề và theo dõi độ dài.
-- [2421. Number of Good Paths](https://leetcode.com/problems/number-of-good-paths/): thêm đỉnh theo thứ tự giá trị và gộp bằng DSU.
+- [2421. Number of Good Paths](14-do-thi-bfs-dfs.md#p2421): thêm đỉnh theo thứ tự giá trị và gộp bằng DSU.
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): đoạn liên tiếp dài nhất, cũng có thể giải bằng DSU gộp các số kề nhau.
 
 ### Bài liên quan (cùng tag)
@@ -5357,7 +5361,7 @@ flowchart LR
 
 - [1480. Running Sum of 1d Array](01-mang-va-bang-bam.md#p1480): bài khởi động về tổng tiền tố.
 - [134. Gas Station](11-tham-lam.md#p0134): tổng tiền tố trên đường đi vòng tròn, quyết định điểm xuất phát.
-- [2483. Minimum Penalty for a Shop](https://leetcode.com/problems/minimum-penalty-for-a-shop/): tách chi phí thành hai phía và dùng tổng tiền tố để thử mọi điểm cắt.
+- [2483. Minimum Penalty for a Shop](#p2483): tách chi phí thành hai phía và dùng tổng tiền tố để thử mọi điểm cắt.
 
 ### Bài liên quan (cùng tag)
 
@@ -5367,3 +5371,345 @@ flowchart LR
 - [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
 - [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+
+---
+
+## <a id="p2407"></a>2407. Longest Increasing Subsequence II
+
+**Độ khó:** Khó · **Tag:** Array, Divide and Conquer, Dynamic Programming, Binary Indexed Tree, Segment Tree, Queue, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-increasing-subsequence-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2407-longest-increasing-subsequence-ii/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài dãy con **tăng chặt** dài nhất, với ràng buộc thêm: hai phần tử liền nhau trong dãy con chênh nhau **không quá `k`**.
+
+### Cách nghĩ
+
+- **Quy hoạch động cổ điển:** `dp[i]` = độ dài dãy tốt nhất kết thúc tại `i`, lấy max qua mọi `j < i` với `nums[i] - k ≤ nums[j] < nums[i]`. Đúng, nhưng O(n²) với n = 10⁵ là quá chậm.
+- **Mẹo LIS bằng tìm kiếm nhị phân** (mảng `tails` của [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300)) không dùng được nữa: nó chỉ giữ phần tử cuối nhỏ nhất cho mỗi độ dài, mà ràng buộc `k` có thể khiến phần tử cuối nhỏ nhất lại quá xa so với giá trị mới.
+- **Đổi chỉ mục của DP: từ vị trí sang giá trị.** Gọi `best[v]` = độ dài dãy dài nhất đã thấy kết thúc bằng giá trị `v`. Khi gặp `v`, phần tử đứng trước phải có giá trị trong `[v - k, v - 1]`. Vậy `best[v] = 1 + max(best[v-k .. v-1])`.
+- Điều kiện "đứng trước theo vị trí" được bảo đảm tự động vì ta xử lý mảng từ trái sang phải: lúc xét `v`, bảng chỉ chứa các phần tử đứng trước.
+- Mỗi bước cần **truy vấn max trên một đoạn giá trị** rồi **cập nhật một điểm**. Đây đúng là việc của **cây phân đoạn (segment tree)**: cả hai thao tác O(log M), với M là giá trị lớn nhất.
+
+### Kiến thức cần có trước
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): dạng DP gốc O(n²) và O(n log n).
+- Cây phân đoạn cho truy vấn max trên đoạn và cập nhật điểm (bản lặp, không đệ quy).
+- Ý tưởng DP "theo giá trị" thay vì "theo vị trí".
+
+### Ý tưởng và sơ đồ
+
+Mỗi phần tử tạo ra một truy vấn và một cập nhật:
+
+```mermaid
+flowchart LR
+    V["Đọc v"] --> Q["Truy vấn max trên<br/>giá trị [v - k, v - 1]"]
+    Q --> C["cur = max + 1"]
+    C --> U["Cập nhật lá v:<br/>best[v] = max(best[v], cur)"]
+    U --> A["Cập nhật đáp án"]
+```
+
+Vết chạy với `nums = [4, 2, 1, 4, 3, 4, 5, 8, 15]`, `k = 3`:
+
+```mermaid
+flowchart TD
+    A["4: đoạn [1,3] trống → best[4] = 1"] --> B["2: → best[2] = 1"]
+    B --> C["1: → best[1] = 1"]
+    C --> D["4: max [1,3] = 1 → best[4] = 2"]
+    D --> E["3: max [0,2] = 1 → best[3] = 2"]
+    E --> F["4: max [1,3] = 2 → best[4] = 3"]
+    F --> G["5: max [2,4] = 3 → best[5] = 4"]
+    G --> H["8: max [5,7] = 4 → best[8] = 5"]
+    H --> I["15: max [12,14] = 0 → best[15] = 1"]
+    I --> R(["Đáp án 5: 1, 3, 4, 5, 8"])
+```
+
+Chú ý bước `8`: phần tử trước nó phải trong `[5, 7]`, nên chỉ có `5` là hợp lệ; dãy `1, 3, 4, 5, 8` thỏa mọi bước nhảy ≤ 3.
+
+### Các bước giải
+
+1. Dựng cây phân đoạn max trên các giá trị `0..max(nums)`, mọi lá bằng 0.
+2. Với mỗi `v` theo thứ tự: `cur = 1 + query(max(0, v - k), v - 1)`.
+3. Nếu `cur` lớn hơn giá trị ở lá `v`, gán và cập nhật các nút tổ tiên.
+4. Ghi nhận `cur` lớn nhất làm đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M), mỗi phần tử một truy vấn và một cập nhật.
+- **Bộ nhớ:** O(M) cho cây phân đoạn.
+
+### Sau bài này bạn nên biết
+
+- Khi chuyển trạng thái DP là "max trên một **dải giá trị**", hãy đổi chỉ mục sang giá trị và dùng cấu trúc truy vấn đoạn.
+- Cây phân đoạn bản lặp (mảng kích thước 2·size) ngắn gọn và nhanh hơn bản đệ quy.
+- Cẩn thận biên: đoạn `[v - k, v - 1]` có thể chạm giá trị 0 hoặc rỗng khi `v = 1`; kẹp đầu trái về 0 để tránh chỉ số âm.
+- Cây Fenwick chỉ hỗ trợ max trên **tiền tố** thuận tiện; ở đây cần max trên đoạn bất kỳ nên cây phân đoạn phù hợp hơn.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): bài gốc, nên nắm cả hai lời giải.
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): vừa độ dài vừa số cách, có thể làm bằng cây trên giá trị.
+- [1626. Best Team With No Conflicts](10-quy-hoach-dong.md#p1626): sắp xếp rồi làm DP dạng LIS có trọng số.
+- [315. Count of Smaller Numbers After Self](#p0315): một bài khác dùng cây trên miền giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918) (Array, Divide and Conquer, Dynamic Programming, Monotonic Queue, Queue)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Monotonic Queue, Queue, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+
+---
+
+## <a id="p2426"></a>2426. Number of Pairs Satisfying Inequality
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-pairs-satisfying-inequality/) · [Lời giải 4 ngôn ngữ](../../hard/2426-number-of-pairs-satisfying-inequality/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng cùng độ dài và một số nguyên `diff`. Đếm số cặp chỉ số `i < j` thỏa `nums1[i] - nums1[j] ≤ nums2[i] - nums2[j] + diff`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `i < j`: O(n²), với n tới 10^5 là khoảng 5 · 10^9 phép so sánh. Quá chậm.
+- **Câu hỏi then chốt:** bất đẳng thức đang trộn lẫn chỉ số `i` và `j` ở cả hai vế. Có thể **gom theo chỉ số** không? Chuyển vế:
+  - `nums1[i] - nums2[i] ≤ nums1[j] - nums2[j] + diff`.
+- Đặt `d[k] = nums1[k] - nums2[k]`. Điều kiện trở thành **`d[i] ≤ d[j] + diff`** với `i < j`. Hai mảng gộp thành một!
+- Bài toán giờ là mẫu kinh điển: **với mỗi `j`, đếm bao nhiêu phần tử đứng trước có giá trị ≤ một ngưỡng**. Đây cùng họ với đếm nghịch thế ([493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493), [315. Count of Smaller Numbers After Self](#p0315)).
+- Công cụ: duyệt `j` từ trái sang phải, giữ một cấu trúc chứa các `d` đã gặp, hỏi "bao nhiêu giá trị ≤ `d[j] + diff`", rồi thêm `d[j]` vào. Vì `|d| ≤ 2 · 10^4`, miền giá trị nhỏ nên dùng thẳng **cây Fenwick (BIT)** đánh chỉ số theo giá trị, không cần nén tọa độ.
+- Lựa chọn khác: sắp xếp trộn (merge sort) đếm cặp chéo, hoặc danh sách có thứ tự với tìm kiếm nhị phân.
+- **Bẫy tràn số:** số cặp có thể tới khoảng 5 · 10^9, vượt `int` 32 bit. Trả về `long` trong C#.
+
+### Kiến thức cần có trước
+
+- Biến đổi đại số bất đẳng thức để tách biến.
+- Cây Fenwick: cập nhật điểm và truy vấn tổng tiền tố trong O(log V) ([307. Range Sum Query - Mutable](#p0307)).
+- Bài đếm cặp kiểu nghịch thế ([315. Count of Smaller Numbers After Self](#p0315)).
+
+### Ý tưởng và sơ đồ
+
+Biến đổi bài toán:
+
+```mermaid
+flowchart TD
+    A["nums1[i] - nums1[j] ≤ nums2[i] - nums2[j] + diff"] --> B["Chuyển vế: gom i một bên, j một bên"]
+    B --> C["d[i] ≤ d[j] + diff<br/>với d[k] = nums1[k] - nums2[k]"]
+    C --> D["Với mỗi j: đếm các i < j<br/>có d[i] ≤ d[j] + diff"]
+    D --> E(["Cây Fenwick theo giá trị"])
+```
+
+Lần theo `nums1 = [3, 2, 5]`, `nums2 = [2, 2, 1]`, `diff = 1`, nên `d = [1, 0, 4]`:
+
+```mermaid
+flowchart LR
+    J0["j = 0, d = 1<br/>ngưỡng 2, cây rỗng: +0<br/>thêm 1"] --> J1["j = 1, d = 0<br/>ngưỡng 1, có {1}: +1<br/>thêm 0"]
+    J1 --> J2["j = 2, d = 4<br/>ngưỡng 5, có {1, 0}: +2<br/>thêm 4"]
+    J2 --> R(["Tổng = 3"])
+```
+
+Ngưỡng `d[j] + diff` có thể vượt ra ngoài miền `[-20000, 20000]`: kẹp về `20000` nếu lớn hơn, và trả về 0 nếu nhỏ hơn `-20000`.
+
+### Các bước giải
+
+1. Tạo cây Fenwick cho các giá trị `-20000..20000` (cộng thêm `20001` để có chỉ số từ 1).
+2. Với mỗi `j`: tính `d = nums1[j] - nums2[j]` và `q = min(d + diff, 20000)`.
+3. Nếu `q ≥ -20000`, cộng vào đáp án tổng tiền tố đến `q`.
+4. Thêm `d` vào cây (tăng 1 tại vị trí của `d`).
+5. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log V) với V = 40001 giá trị có thể.
+- **Bộ nhớ:** O(V) cho cây Fenwick.
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện trên cặp `(i, j)` trộn lẫn hai chỉ số, hãy thử **chuyển vế để mỗi vế chỉ phụ thuộc một chỉ số**. Thường bài toán quy về một mảng duy nhất.
+- "Đếm phần tử phía trước thỏa ngưỡng" là việc của Fenwick, cây phân đoạn, hoặc merge sort.
+- Miền giá trị nhỏ thì đánh chỉ số trực tiếp; miền lớn thì nén tọa độ trước.
+- Luôn ước lượng độ lớn của đáp án đếm cặp để chọn kiểu số đủ rộng, và kẹp ngưỡng truy vấn vào miền của cây.
+
+### Bài nâng cao gợi ý
+
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp `i < j` với `nums[i] > 2 · nums[j]`, cùng khuôn đếm cặp có ngưỡng.
+- [315. Count of Smaller Numbers After Self](#p0315): đếm cho từng vị trí thay vì tổng.
+- [327. Count of Range Sum](#p0327): tổng tiền tố cộng đếm cặp trong một khoảng giá trị.
+- [2179. Count Good Triplets in an Array](#p2179): mở rộng sang bộ ba, dùng Fenwick hai lần.
+
+### Bài liên quan (cùng tag)
+
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2179. Count Good Triplets in an Array](#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p2438"></a>2438. Range Product Queries of Powers
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/range-product-queries-of-powers/) · [Lời giải 4 ngôn ngữ](../../medium/2438-range-product-queries-of-powers/)
+
+### Bài toán hỏi gì
+
+Viết `n` thành tổng của ít lũy thừa của 2 nhất, sắp xếp tăng dần thành mảng `powers`. Với mỗi truy vấn `[l, r]`, trả về tích các phần tử từ `l` đến `r` của mảng đó, lấy modulo 10⁹ + 7.
+
+### Cách nghĩ
+
+- **Mảng `powers` là gì?** Cách ít số hạng nhất để viết `n` thành tổng lũy thừa của 2 chính là **biểu diễn nhị phân**: mỗi bit 1 ở vị trí `b` cho một số hạng `2ᵇ`. Với `n ≤ 10⁹`, mảng có tối đa 30 phần tử.
+- **Ngây thơ:** mỗi truy vấn nhân trực tiếp các phần tử, tối đa 30 phép nhân. Với 10⁵ truy vấn vẫn chấp nhận được, nhưng còn một cái bẫy: trong JS, nhân hai số dư cỡ 10⁹ cho kết quả cỡ 10¹⁸, vượt quá độ chính xác của số thực 64 bit (2⁵³).
+- **Câu hỏi then chốt:** tích các lũy thừa của 2 có dạng gì? `2ᵃ · 2ᵇ = 2ᵃ⁺ᵇ`. Vậy **tích biến thành tổng số mũ**. Truy vấn tích trên đoạn trở thành truy vấn **tổng trên đoạn** của mảng số mũ: dùng tổng tiền tố.
+- Tổng số mũ lớn nhất là `0 + 1 + ... + 29 = 435` (hoặc 465 nếu cho phép bit 30). Ta lập sẵn bảng `pow2[e] = 2ᵉ mod p` bằng cách nhân đôi liên tiếp: mỗi bước chỉ nhân với 2, không bao giờ tràn.
+- Mỗi truy vấn còn O(1): một phép trừ tổng tiền tố và một lần tra bảng.
+
+### Kiến thức cần có trước
+
+- Biểu diễn nhị phân, kiểm tra bit `(n >> b) & 1`.
+- Tính chất lũy thừa: `2ᵃ · 2ᵇ = 2ᵃ⁺ᵇ`.
+- Tổng tiền tố cho truy vấn đoạn, như [303. Range Sum Query - Immutable](#p0303).
+- Lũy thừa modulo, như [50. Pow(x, n)](05-toan-va-bit.md#p0050).
+
+### Ý tưởng và sơ đồ
+
+Biến đổi từ tích sang tổng, ví dụ `n = 15 = 1111₂`:
+
+```mermaid
+flowchart LR
+    N["n = 15 = 1111₂"] --> P["powers = [1, 2, 4, 8]"]
+    P --> E["số mũ = [0, 1, 2, 3]"]
+    E --> PS["prefix = [0, 0, 1, 3, 6]"]
+    PS --> Q["Truy vấn [0, 3]:<br/>prefix[4] − prefix[0] = 6"]
+    Q --> R(["2⁶ = 64"])
+```
+
+Luồng trả lời một truy vấn:
+
+```mermaid
+flowchart TD
+    A["Truy vấn [l, r]"] --> B["e = prefix[r + 1] − prefix[l]"]
+    B --> C["Tra pow2[e]<br/>(lập sẵn bằng nhân đôi, mod p)"]
+    C --> D(["Đáp án"])
+```
+
+Kiểm tra lại: `1 · 2 · 4 · 8 = 64 = 2⁰⁺¹⁺²⁺³`.
+
+### Các bước giải
+
+1. Duyệt bit `b` từ 0 đến 30; nếu bit `b` của `n` bật, nối `prefix` thêm `prefix[cuối] + b`.
+2. Lập `pow2[0] = 1`, `pow2[e] = pow2[e − 1] · 2 mod (10⁹ + 7)` cho `e` đến tổng số mũ lớn nhất.
+3. Với mỗi truy vấn `[l, r]`, trả lời `pow2[prefix[r + 1] − prefix[l]]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n + q): tiền xử lý theo số bit, mỗi truy vấn O(1).
+- **Bộ nhớ:** O(log² n) cho bảng lũy thừa (vài trăm phần tử), cộng mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- "Tổng ít lũy thừa của 2 nhất" chính là **các bit 1** của số.
+- **Logarit hóa:** tích của lũy thừa cùng cơ số đổi thành tổng số mũ, từ đó dùng được mọi công cụ của tổng (tiền tố, cửa sổ trượt...).
+- Trong JS, tránh nhân hai số dư lớn; hoặc dùng BigInt, hoặc biến đổi để chỉ nhân với số nhỏ như ở đây.
+- Tổng tiền tố dùng mảng dài `len + 1` với `prefix[0] = 0` để công thức đoạn không cần xử lý riêng `l = 0`.
+
+### Bài nâng cao gợi ý
+
+- [231. Power of Two](05-toan-va-bit.md#p0231): nhận diện lũy thừa của 2 bằng phép bit.
+- [1310. XOR Queries of a Subarray](#p1310): cùng mẫu tiền tố cho truy vấn đoạn, với phép XOR.
+- [1352. Product of the Last K Numbers](15-thiet-ke-cau-truc-du-lieu.md#p1352): truy vấn tích trên đoạn bằng tích tiền tố, phải xử lý riêng số 0.
+
+### Bài liên quan (cùng tag)
+
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995) (Array, Bit Manipulation, Prefix Sum)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Bit Manipulation, Prefix Sum)
+- [1310. XOR Queries of a Subarray](#p1310) (Array, Bit Manipulation, Prefix Sum)
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Bit Manipulation, Prefix Sum)
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Bit Manipulation, Prefix Sum)
+- [1829. Maximum XOR for Each Query](05-toan-va-bit.md#p1829) (Array, Bit Manipulation, Prefix Sum)
+
+---
+
+## <a id="p2483"></a>2483. Minimum Penalty for a Shop
+
+**Độ khó:** Trung bình · **Tag:** String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-penalty-for-a-shop/) · [Lời giải 4 ngôn ngữ](../../medium/2483-minimum-penalty-for-a-shop/)
+
+### Bài toán hỏi gì
+
+Một chuỗi ghi lại, theo từng giờ, có khách đến (`Y`) hay không (`N`). Nếu đóng cửa từ giờ `j`, mỗi giờ mở cửa mà không có khách bị phạt 1 điểm, và mỗi giờ đã đóng cửa mà có khách cũng bị phạt 1 điểm. Tìm giờ đóng cửa **sớm nhất** có tổng phạt nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `j` từ 0 đến `n`, đếm lại số `N` trước `j` và số `Y` từ `j` trở đi: O(n²).
+- **Cải tiến bằng tổng tiền tố:** đếm trước số `N` của tiền tố và số `Y` của hậu tố, mỗi `j` là O(1). Được O(n), nhưng còn gọn hơn được nữa.
+- **Câu hỏi mở khóa:** dời giờ đóng cửa **thêm một giờ**, từ `j` sang `j + 1`, thì phạt thay đổi thế nào? Chỉ giờ `j` đổi trạng thái từ "đóng" sang "mở":
+  - giờ `j` có khách (`Y`): trước bị phạt vì đóng cửa, giờ được phục vụ, phạt **giảm 1**;
+  - giờ `j` không khách (`N`): trước không bị phạt, giờ mở cửa vô ích, phạt **tăng 1**.
+- Vậy so với đóng cửa ở giờ 0, "tiền tiết kiệm" khi đóng ở giờ `j` là một **tổng chạy** với `+1` cho mỗi `Y` và `−1` cho mỗi `N`. Giờ tốt nhất là nơi tổng chạy này **lớn nhất**, lấy lần đầu tiên đạt cực đại. Không cần biết giá trị phạt tuyệt đối.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và ý tưởng "chênh lệch khi dịch một bước".
+- Tìm cực đại của một dãy trong một lượt, như [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) hay [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `customers = "YYNY"`. Tổng chạy `gain` sau mỗi giờ:
+
+```mermaid
+flowchart LR
+    S["j = 0<br/>gain = 0"] -- "Y: +1" --> A["j = 1<br/>gain = 1"]
+    A -- "Y: +1" --> B["j = 2<br/>gain = 2 (cực đại)"]
+    B -- "N: −1" --> C["j = 3<br/>gain = 1"]
+    C -- "Y: +1" --> D["j = 4<br/>gain = 2 (bằng, không lấy)"]
+```
+
+Cực đại 2 xuất hiện lần đầu ở `j = 2`, nên đáp án là 2. Ở `j = 4` cũng đạt 2 nhưng ta cần giờ **sớm nhất**, vì vậy chỉ cập nhật khi **lớn hơn hẳn**.
+
+```mermaid
+flowchart TD
+    I["gain = 0, best = 0, bestHour = 0"] --> L["Đọc giờ i"]
+    L --> Q{"customers[i] = 'Y'?"}
+    Q -- "Có" --> P["gain += 1"]
+    Q -- "Không" --> M["gain −= 1"]
+    P --> U{"gain > best?"}
+    M --> U
+    U -- "Có" --> W["best = gain<br/>bestHour = i + 1"]
+    U -- "Không" --> L
+    W --> L
+    L -- "hết chuỗi" --> R(["Trả về bestHour"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `gain = 0`, `best = 0`, `bestHour = 0` (tương ứng đóng cửa ngay giờ 0).
+2. Duyệt từng giờ `i`: cộng `+1` nếu là `Y`, `−1` nếu là `N` vào `gain`.
+3. Nếu `gain > best` thì cập nhật `best = gain`, `bestHour = i + 1`.
+4. Trả về `bestHour`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi phải chọn một "điểm chia" tối ưu, hãy hỏi: **dịch điểm chia một bước thì chi phí đổi bao nhiêu?** Thường câu trả lời chỉ phụ thuộc phần tử vừa đi qua.
+- Không cần giá trị tuyệt đối của hàm mục tiêu, chỉ cần so sánh tương đối với một mốc (ở đây là giờ 0).
+- Yêu cầu "sớm nhất khi hòa" ↔ so sánh **nghiêm ngặt** `>`; yêu cầu "muộn nhất" ↔ `>=`. Đây là lỗi off-by-one rất hay gặp.
+
+### Bài nâng cao gợi ý
+
+- [1422. Maximum Score After Splitting a String](04-xu-ly-chuoi.md#p1422): chọn điểm chia chuỗi nhị phân, cùng mẫu chênh lệch khi dịch điểm chia.
+- [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): theo dõi cực trị trong một lượt, nền tảng cho mẫu "tổng chạy và cực đại".
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): tìm đoạn con có tổng lớn nhất, họ hàng gần của việc tìm cực đại tổng tiền tố.
+- [2222. Number of Ways to Select Buildings](10-quy-hoach-dong.md#p2222): đếm dựa trên thông tin tiền tố và hậu tố của chuỗi nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [848. Shifting Letters](#p0848) (Prefix Sum, String)
+- [903. Valid Permutations for DI Sequence](10-quy-hoach-dong.md#p0903) (Prefix Sum, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Prefix Sum, String)
+- [1208. Get Equal Substrings Within Budget](03-cua-so-truot.md#p1208) (Prefix Sum, String)
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](#p1371) (Prefix Sum, String)
+- [1422. Maximum Score After Splitting a String](04-xu-ly-chuoi.md#p1422) (Prefix Sum, String)

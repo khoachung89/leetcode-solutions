@@ -74,6 +74,12 @@ flowchart TD
 | 2233 | [Maximum Product After K Increments](#p2233) | Trung bình | Greedy: raise the minimum, done in bulk by leveling a sorted prefix |
 | 2274 | [Maximum Consecutive Floors Without Special Floors](#p2274) | Trung bình | Sort and take the largest gap |
 | 2386 | [Find the K-Sum of an Array](#p2386) | Khó | Max sum minus the k-th smallest loss, found with a min-heap |
+| 2402 | [Meeting Rooms III](#p2402) | Khó | Two heaps: free rooms by number, busy rooms by end time |
+| 2406 | [Divide Intervals Into Minimum Number of Groups](#p2406) | Trung bình | Sorted starts and ends, sweep for maximum overlap |
+| 2418 | [Sort the People](#p2418) | Dễ | Sort indexes by height in descending order |
+| 2456 | [Most Popular Video Creator](#p2456) | Trung bình | Hash maps of view totals and best video per creator |
+| 2462 | [Total Cost to Hire K Workers](#p2462) | Trung bình | Min-heap over two candidate ends with two pointers |
+| 2500 | [Delete Greatest Value in Each Row](#p2500) | Dễ | Sort each row, sum column maxima |
 
 ---
 
@@ -334,7 +340,7 @@ flowchart LR
 - [493. Reverse Pairs](#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [2179. Count Good Triplets in an Array](18-mang-cong-don-va-cay-fenwick.md#p2179) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
-- [215. Kth Largest Element in an Array](#p0215) (Array, Divide and Conquer, Heap (Priority Queue), Sorting)
+- [2426. Number of Pairs Satisfying Inequality](18-mang-cong-don-va-cay-fenwick.md#p2426) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 
 ---
 
@@ -830,8 +836,8 @@ flowchart LR
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [2179. Count Good Triplets in an Array](18-mang-cong-don-va-cay-fenwick.md#p2179) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
+- [2426. Number of Pairs Satisfying Inequality](18-mang-cong-don-va-cay-fenwick.md#p2426) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
-- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 
 ---
 
@@ -1630,7 +1636,7 @@ flowchart TD
 
 - [1882. Process Tasks Using Servers](#p1882): cùng mẫu hai heap, máy rảnh được chọn theo trọng số rồi chỉ số.
 - [1834. Single-Threaded CPU](#p1834): mô phỏng lịch xử lý tác vụ với heap theo thời gian xử lý.
-- [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): phòng họp thay cho máy chủ, có thêm việc hoãn cuộc họp khi hết phòng.
+- [2402. Meeting Rooms III](#p2402): phòng họp thay cho máy chủ, có thêm việc hoãn cuộc họp khi hết phòng.
 - [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857): heap kết hợp sắp xếp để giữ tập tốt nhất trong khi duyệt.
 
 ### Bài liên quan (cùng tag)
@@ -2067,9 +2073,9 @@ flowchart TD
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
 - [1606. Find Servers That Handled Most Number of Requests](#p1606) (Array, Heap (Priority Queue), Simulation)
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Heap (Priority Queue), Simulation)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [2402. Meeting Rooms III](#p2402) (Array, Heap (Priority Queue), Simulation)
+- [2462. Total Cost to Hire K Workers](#p2462) (Array, Heap (Priority Queue), Simulation)
+- [2500. Delete Greatest Value in Each Row](#p2500) (Array, Heap (Priority Queue), Simulation)
 
 ---
 
@@ -2408,7 +2414,7 @@ flowchart LR
 
 - [1834. Single-Threaded CPU](#p1834): một CPU, chọn công việc ngắn nhất trong số đã đến, cũng dùng heap và nhảy thời gian.
 - [1942. The Number of the Smallest Unoccupied Chair](#p1942): hai heap ghế trống / ghế đang dùng, rất giống bài này.
-- [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): lập lịch phòng họp có trì hoãn, phiên bản khó hơn của mẫu hai heap.
+- [2402. Meeting Rooms III](#p2402): lập lịch phòng họp có trì hoãn, phiên bản khó hơn của mẫu hai heap.
 
 ### Bài liên quan (cùng tag)
 
@@ -3409,3 +3415,484 @@ Các mất mát theo thứ tự: 0, 2, 2, 4, 4, ... nên tổng thứ 5 là `6 �
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Sorting)
 - [502. IPO](11-tham-lam.md#p0502) (Array, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2402"></a>2402. Meeting Rooms III
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/meeting-rooms-iii/) · [Lời giải 4 ngôn ngữ](../../hard/2402-meeting-rooms-iii/)
+
+### Bài toán hỏi gì
+
+Có `n` phòng họp đánh số `0..n-1` và một danh sách cuộc họp (mỗi cuộc có giờ bắt đầu riêng). Cuộc họp nào bắt đầu trước được xếp trước: vào phòng trống có số nhỏ nhất; nếu không còn phòng trống thì phải chờ phòng xong sớm nhất (hòa thì phòng số nhỏ hơn) và giữ nguyên thời lượng của nó. Hỏi phòng nào tổ chức nhiều cuộc họp nhất, hòa thì lấy phòng số nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cuộc họp, duyệt cả `n` phòng để tìm phòng trống số nhỏ nhất, hoặc phòng kết thúc sớm nhất. Mỗi cuộc họp tốn O(n), tổng O(m·n). Với `n` nhỏ (đề cho tới 100) cách này vẫn chạy, nhưng nó che mất cấu trúc thật của bài.
+- **Câu hỏi then chốt:** luật xếp phòng chỉ hỏi hai câu, lặp đi lặp lại: *"phòng trống nào có số nhỏ nhất?"* và *"phòng bận nào xong sớm nhất?"*. Hai câu "nhỏ nhất theo một tiêu chí, trong một tập liên tục thay đổi" chính là việc của **hàng đợi ưu tiên (heap)**.
+- Vì vậy dùng **hai heap**: `free` chứa số phòng trống, `busy` chứa cặp `(giờ kết thúc, số phòng)`. Thứ tự cặp tự động xử lý luật hòa: cùng giờ kết thúc thì phòng số nhỏ ra trước.
+- **Chuyển phòng giữa hai heap:** trước khi xếp cuộc họp bắt đầu lúc `s`, mọi phòng bận có giờ kết thúc `≤ s` đã rảnh, nên chuyển chúng sang `free`. Chú ý dấu `≤`: phòng xong đúng lúc `s` được dùng ngay.
+- **Khi phải chờ:** không cần mô phỏng thời gian trôi. Chỉ cần lấy phòng xong sớm nhất ra, cuộc họp bắt đầu đúng lúc phòng đó xong, nên giờ kết thúc mới là `finish + (end − start)`.
+- **Bẫy tràn số:** độ trễ cộng dồn. Tới 10⁵ cuộc họp, mỗi cuộc dài tới gần 5·10⁵, giờ kết thúc có thể lên khoảng 5·10¹⁰, vượt `int` 32 bit. Trong C# phải dùng `long`; ca kiểm thử cuối được dựng để bản dùng `int` chọn sai phòng.
+
+### Kiến thức cần có trước
+
+- Heap / hàng đợi ưu tiên và so sánh theo cặp (tuple).
+- Sắp xếp khoảng theo điểm bắt đầu, như [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+- Ý tưởng "sự kiện theo thời gian" (sweep line) trong mô phỏng.
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho mỗi cuộc họp `[start, end)`:
+
+```mermaid
+flowchart TD
+    M["Cuộc họp tiếp theo [start, end)"] --> R["Chuyển mọi phòng trong busy có<br/>giờ kết thúc ≤ start sang free"]
+    R --> Q{"free còn phòng?"}
+    Q -- "Có" --> A["room = phòng số nhỏ nhất trong free<br/>đẩy (end, room) vào busy"]
+    Q -- "Không" --> B["(finish, room) = phòng xong sớm nhất<br/>đẩy (finish + end − start, room) vào busy"]
+    A --> C["count[room] += 1"]
+    B --> C
+    C --> M
+```
+
+Lần theo ví dụ `n = 2`, các cuộc họp `[0,10], [1,5], [2,7], [3,4]`:
+
+```mermaid
+flowchart LR
+    S0["[0,10]: free = {0,1}<br/>vào phòng 0, xong lúc 10"] --> S1["[1,5]: free = {1}<br/>vào phòng 1, xong lúc 5"]
+    S1 --> S2["[2,7]: hết phòng<br/>chờ phòng 1 (xong 5)<br/>chạy 5 → 10"]
+    S2 --> S3["[3,4]: hết phòng<br/>busy = (10,0), (10,1)<br/>hòa → phòng 0, chạy 10 → 11"]
+    S3 --> E(["Đếm: phòng 0 = 2, phòng 1 = 2<br/>hòa → đáp án 0"])
+```
+
+Bước cuối cho thấy vì sao cặp `(giờ kết thúc, số phòng)` quan trọng: hai phòng cùng xong lúc 10, heap trả về phòng 0 trước.
+
+### Các bước giải
+
+1. Sắp xếp cuộc họp theo giờ bắt đầu.
+2. Đưa `0..n-1` vào heap `free`; heap `busy` rỗng; mảng `count` toàn 0.
+3. Với mỗi cuộc họp `[start, end]`:
+   1. Trong khi đỉnh `busy` có giờ kết thúc `≤ start`, lấy ra và đẩy số phòng vào `free`.
+   2. Nếu `free` khác rỗng: lấy phòng nhỏ nhất, đẩy `(end, room)` vào `busy`.
+   3. Ngược lại: lấy `(finish, room)` từ `busy`, đẩy `(finish + end − start, room)` trở lại.
+   4. Tăng `count[room]`.
+4. Trả về phòng có `count` lớn nhất, hòa thì số nhỏ nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log m + m log n): sắp xếp, rồi mỗi cuộc họp chỉ gây một số hằng lần thao tác heap (mỗi lần phòng rời `busy` sang `free` đều ứng với một lần nó được xếp vào trước đó).
+- **Bộ nhớ:** O(n + m) cho hai heap, mảng đếm và bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi luật chọn là "nhỏ nhất theo tiêu chí X trong một tập luôn biến đổi", hãy nghĩ ngay tới heap; khi có **hai** tập (rảnh / bận) thì thường là **hai heap** và chuyển phần tử qua lại.
+- Mã hóa luật hòa vào khóa so sánh (`(giờ, số phòng)`) giúp tránh các nhánh `if` dễ sai.
+- Không cần mô phỏng từng đơn vị thời gian: nhảy thẳng tới sự kiện tiếp theo (phòng xong sớm nhất).
+- Luôn ước lượng giá trị lớn nhất của các đại lượng **cộng dồn**: ở đây giờ kết thúc vượt 2³¹ dù mọi số trong đầu vào đều nhỏ.
+- Cẩn thận ranh giới `≤` hay `<`: khoảng nửa mở `[start, end)` nghĩa là phòng xong lúc `t` dùng được cho cuộc họp bắt đầu lúc `t`.
+
+### Bài nâng cao gợi ý
+
+- [253. Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/): bài gốc của chuỗi, đếm số phòng tối thiểu, cũng dùng heap giờ kết thúc.
+- [1882. Process Tasks Using Servers](#p1882): cùng khuôn hai heap rảnh / bận, khóa so sánh có thêm trọng số máy chủ.
+- [1942. The Number of the Smallest Unoccupied Chair](#p1942): hai heap ghế trống / ghế đang dùng, hỏi ghế của một người cụ thể.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): sự kiện lên / xuống xe theo thời gian, luyện tư duy sweep line.
+
+### Bài liên quan (cùng tag)
+
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Hash Table, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2406"></a>2406. Divide Intervals Into Minimum Number of Groups
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue), Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/) · [Lời giải 4 ngôn ngữ](../../medium/2406-divide-intervals-into-minimum-number-of-groups/)
+
+### Bài toán hỏi gì
+
+Cho các đoạn số nguyên **đóng** `[left, right]`. Xếp chúng vào ít nhóm nhất sao cho trong cùng một nhóm không có hai đoạn nào giao nhau (chạm nhau ở một đầu mút cũng tính là giao). Trả về số nhóm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xếp từng đoạn vào nhóm đầu tiên còn chỗ, kiểm tra mọi nhóm: O(n · số nhóm), có thể tới O(n²).
+- **Cận dưới tự nhiên:** nếu có một điểm `t` nằm trong `k` đoạn cùng lúc, thì `k` đoạn đó đôi một giao nhau, nên cần ít nhất `k` nhóm. Vậy đáp án ≥ **độ phủ lớn nhất** tại một điểm.
+- **Cận trên đạt được:** xét đoạn theo thứ tự đầu mút trái tăng dần, mỗi đoạn mới vào một nhóm đã "rảnh" (đoạn cuối của nhóm kết thúc trước nó), nếu không có thì mở nhóm mới. Mở nhóm mới chỉ xảy ra khi mọi nhóm đều đang bận tại điểm bắt đầu, tức độ phủ tại đó bằng số nhóm. Vậy số nhóm = độ phủ lớn nhất. Đây chính là bài "số phòng họp tối thiểu".
+- **Đếm độ phủ nhanh:** không cần biết nhóm nào rảnh, chỉ cần biết **có** nhóm rảnh hay không. Sắp xếp riêng các điểm bắt đầu và các điểm kết thúc; con trỏ `j` chỉ vào điểm kết thúc sớm nhất chưa được "tái sử dụng". Nếu `ends[j] < start` thì có một nhóm đã xong, dùng lại nó; ngược lại mở nhóm mới.
+- **Bẫy đầu mút:** đoạn đóng nên `[1, 5]` và `[5, 10]` giao nhau. Điều kiện tái sử dụng phải là `<` nghiêm ngặt, không phải `<=`.
+- Cách khác tương đương: min-heap chứa điểm kết thúc của các nhóm; hoặc mảng hiệu (difference array) cộng +1 tại `left`, −1 tại `right + 1` rồi lấy tiền tố lớn nhất.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và hai con trỏ.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): làm việc với đoạn sau khi sắp xếp theo đầu mút.
+- Ý tưởng quét sự kiện (sweep line).
+
+### Ý tưởng và sơ đồ
+
+Với các đoạn `[5,10], [6,8], [1,5], [2,3], [1,10]`: starts = `1, 1, 2, 5, 6`, ends = `3, 5, 8, 10, 10`.
+
+```mermaid
+flowchart TD
+    A["start 1: ends[0] = 3 không < 1<br/>mở nhóm → 1"] --> B["start 1: 3 không < 1<br/>mở nhóm → 2"]
+    B --> C["start 2: 3 không < 2<br/>mở nhóm → 3"]
+    C --> D["start 5: 3 < 5<br/>dùng lại, j = 1"]
+    D --> E["start 6: ends[1] = 5 < 6<br/>dùng lại, j = 2"]
+    E --> R(["3 nhóm"])
+```
+
+Quy tắc tại mỗi điểm bắt đầu:
+
+```mermaid
+flowchart LR
+    S["Điểm bắt đầu s"] --> Q{"ends[j] < s?"}
+    Q -- "Có: một nhóm đã xong" --> R1["j++ (dùng lại nhóm)"]
+    Q -- "Không: mọi nhóm đang bận" --> R2["groups++"]
+```
+
+### Các bước giải
+
+1. Tách và sắp xếp riêng mảng `starts` và mảng `ends`.
+2. `groups = 0`, `j = 0`.
+3. Với mỗi `s` trong `starts` (tăng dần): nếu `ends[j] < s` thì `j++`, ngược lại `groups++`.
+4. Trả về `groups`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần quét O(n).
+- **Bộ nhớ:** O(n) cho hai mảng đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- **Số nhóm tối thiểu = độ phủ lớn nhất**: một cặp cận dưới/cận trên khớp nhau là cách chứng minh tham lam rất gọn.
+- Sắp xếp riêng đầu và cuối đoạn là được, vì ta chỉ cần **số lượng** chứ không cần biết đoạn nào thuộc nhóm nào.
+- Luôn hỏi: đoạn đóng hay nửa mở? Một dấu `<` thay vì `<=` quyết định đúng sai.
+
+### Bài nâng cao gợi ý
+
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): tham lam theo đầu mút phải để bỏ ít đoạn nhất.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): cùng ý tưởng độ phủ, kiểm tra bằng mảng hiệu.
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732): độ phủ lớn nhất khi các đoạn được thêm dần.
+- [2402. Meeting Rooms III](#p2402): phân phòng bằng hai heap, theo dõi cả thời gian trễ.
+
+### Bài liên quan (cùng tag)
+
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Greedy, Prefix Sum, Sorting, Two Pointers)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Greedy, Sorting, Two Pointers)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p2418"></a>2418. Sort the People
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-people/) · [Lời giải 4 ngôn ngữ](../../easy/2418-sort-the-people/)
+
+### Bài toán hỏi gì
+
+Có hai mảng song song: tên và chiều cao của từng người (các chiều cao khác nhau). Trả về danh sách tên xếp từ người cao nhất đến người thấp nhất.
+
+### Cách nghĩ
+
+- Thứ tự cần sắp là theo **chiều cao**, nhưng thứ cần trả về là **tên**. Vấn đề chính là giữ liên kết giữa hai mảng khi sắp xếp.
+- **Cách sai dễ mắc:** sắp riêng mảng chiều cao rồi tra ngược tên bằng cách tìm theo tên hoặc dựng bảng băm từ tên sang chiều cao. Tên có thể **trùng nhau** (ví dụ hai người tên `"Bob"`), nên bảng băm theo tên sẽ ghi đè và làm mất người.
+- **Câu hỏi then chốt:** thứ gì gắn duy nhất với mỗi người? Chính là **chỉ số** `i`. Sắp xếp danh sách chỉ số `0..n-1` theo `heights[i]` giảm dần, rồi đọc `names[i]` theo thứ tự đó.
+- Cách tương đương: tạo các cặp `(chiều cao, tên)` và sắp xếp. Vì chiều cao khác nhau nên không bao giờ phải so sánh đến tên.
+- Bảng băm từ **chiều cao** sang tên cũng đúng (chiều cao là duy nhất), nhưng sắp chỉ số tổng quát hơn: vẫn chạy nếu đề cho phép chiều cao trùng.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với hàm so sánh tùy biến (`key` trong Python, `sort((a, b) => ...)` trong JS/TS, `Array.Sort` với `Comparison` trong C#).
+- Ý tưởng "sắp xếp gián tiếp" qua chỉ số.
+
+### Ý tưởng và sơ đồ
+
+Với tên `["Mary", "John", "Emma"]` và chiều cao `[180, 165, 170]`:
+
+```mermaid
+flowchart LR
+    I["Chỉ số [0, 1, 2]"] --> S["Sắp theo chiều cao giảm dần<br/>180, 170, 165"]
+    S --> O["Thứ tự chỉ số [0, 2, 1]"]
+    O --> N(["Tên: Mary, Emma, John"])
+```
+
+Vì sao không tra theo tên:
+
+```mermaid
+flowchart TD
+    Q{"Dùng gì làm khóa<br/>để giữ liên kết?"} -- "Tên" --> X["Hỏng khi tên trùng<br/>(hai người Bob)"]
+    Q -- "Chỉ số" --> OK["Luôn duy nhất,<br/>đúng trong mọi trường hợp"]
+```
+
+### Các bước giải
+
+1. Tạo danh sách chỉ số `0..n-1`.
+2. Sắp xếp danh sách đó sao cho `heights[i]` lớn hơn đứng trước.
+3. Trả về `names[i]` theo thứ tự chỉ số đã sắp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho phép sắp xếp.
+- **Bộ nhớ:** O(n) cho danh sách chỉ số.
+
+### Sau bài này bạn nên biết
+
+- Khi sắp xếp dữ liệu nằm ở **nhiều mảng song song**, hãy sắp **chỉ số** (hoặc sắp các bộ ghép), đừng sắp từng mảng riêng.
+- Đừng dùng một trường có thể trùng (như tên) làm khóa tra cứu.
+- Với JS/TS, hàm so sánh `b - a` cho thứ tự giảm dần; quên hàm so sánh thì `sort` sẽ so theo chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [451. Sort Characters By Frequency](#p0451): sắp theo một đại lượng phụ (tần suất) rồi dựng kết quả.
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): sắp với khóa hai tầng, có xử lý trường hợp bằng nhau.
+- [2191. Sort the Jumbled Numbers](#p2191): sắp theo một giá trị được biến đổi, cần giữ thứ tự ổn định.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Sorting, String)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Sorting, String)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Hash Table, Sorting, String)
+
+---
+
+## <a id="p2456"></a>2456. Most Popular Video Creator
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/most-popular-video-creator/) · [Lời giải 4 ngôn ngữ](../../medium/2456-most-popular-video-creator/)
+
+### Bài toán hỏi gì
+
+Mỗi video có người tạo, mã video và số lượt xem. Độ nổi tiếng của một người tạo là tổng lượt xem của mọi video của họ. Trả về mọi người tạo có độ nổi tiếng cao nhất, mỗi người kèm mã video được xem nhiều nhất của họ (nếu hòa lượt xem thì lấy mã nhỏ nhất theo thứ tự từ điển). Thứ tự các cặp trong kết quả tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi người tạo, duyệt lại toàn bộ danh sách để cộng lượt xem và tìm video tốt nhất: O(n · số người tạo), có thể O(n²).
+- **Tách bài thành hai câu hỏi độc lập về mỗi người tạo:** (1) tổng lượt xem là bao nhiêu, (2) video tốt nhất là video nào. Cả hai đều là **gộp theo nhóm** (group by): một lần duyệt, một hash map cho mỗi câu hỏi.
+- **Tổng** là phép cộng dồn bình thường. **Video tốt nhất** là phép "lấy cực đại có luật hòa": video mới thay video cũ khi lượt xem lớn hơn, **hoặc** lượt xem bằng nhau và mã nhỏ hơn. Không cần sắp xếp; so sánh ngay khi duyệt là đủ.
+- Sau khi duyệt xong, tìm tổng lớn nhất rồi lọc những người đạt đúng tổng đó. Có thể nhiều người cùng đạt, nên kết quả là danh sách.
+- **Bẫy tràn số:** tối đa 10⁵ video, mỗi video tới 10⁵ lượt xem, tổng một người có thể tới 10¹⁰, vượt `int` 32 bit. C# phải cộng vào `long`; ca kiểm thử cuối có một người đạt 3·10⁹ lượt, bản dùng `int` sẽ bị âm và chọn sai người. JavaScript dùng số thực 64 bit, chính xác tới 2⁵³ nên an toàn.
+- **So sánh chuỗi:** "thứ tự từ điển" ở đây là so từng ký tự. Trong C# dùng `string.CompareOrdinal` thay vì so sánh theo văn hóa (culture) mặc định.
+
+### Kiến thức cần có trước
+
+- Hash map để gộp theo khóa, như [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) gom các từ theo nhóm.
+- So sánh theo nhiều tiêu chí (lượt xem giảm dần, mã tăng dần).
+- Ước lượng giới hạn tổng để chọn kiểu số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Lần theo ví dụ: người tạo `alice, bob, alice, chris`, mã `one, two, three, four`, lượt xem `5, 10, 5, 4`.
+
+```mermaid
+flowchart LR
+    V1["alice, one, 5"] --> A["alice<br/>tổng = 10<br/>tốt nhất = (5, 'one')"]
+    V3["alice, three, 5<br/>hòa 5 lượt, 'three' > 'one'<br/>→ giữ 'one'"] --> A
+    V2["bob, two, 10"] --> B["bob<br/>tổng = 10<br/>tốt nhất = (10, 'two')"]
+    V4["chris, four, 4"] --> C["chris<br/>tổng = 4"]
+    A --> R(["tổng lớn nhất = 10<br/>kết quả: [alice, one], [bob, two]"])
+    B --> R
+```
+
+Luật cập nhật video tốt nhất của một người tạo:
+
+```mermaid
+flowchart TD
+    N["Video mới (id, v) của người c"] --> Q1{"c chưa có video tốt nhất?"}
+    Q1 -- "Đúng" --> U["best[c] = (v, id)"]
+    Q1 -- "Sai" --> Q2{"v > best.views?"}
+    Q2 -- "Đúng" --> U
+    Q2 -- "Sai" --> Q3{"v = best.views và id < best.id?"}
+    Q3 -- "Đúng" --> U
+    Q3 -- "Sai" --> K["Giữ nguyên"]
+```
+
+### Các bước giải
+
+1. Duyệt từng video `(c, id, v)`:
+   1. `total[c] += v`.
+   2. Cập nhật `best[c]` theo luật ở sơ đồ.
+2. `top = max(total)`.
+3. Với mỗi người `c` có `total[c] = top`, thêm `[c, best[c].id]` vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · L) với L là độ dài chuỗi dài nhất (băm và so sánh chuỗi), tức tuyến tính theo kích thước đầu vào.
+- **Bộ nhớ:** O(số người tạo) cho hai hash map.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **group by + aggregate**: một lần duyệt, mỗi đại lượng cần tính là một map (tổng, cực đại, đếm...).
+- Luật hòa nhiều tiêu chí nên viết thành một điều kiện so sánh rõ ràng, tránh sắp xếp không cần thiết.
+- Luôn kiểm tra giới hạn của **tổng**, không chỉ của từng phần tử.
+- Khi đề nói "thứ tự tùy ý", đừng tốn công sắp xếp kết quả; bộ kiểm thử ở đây so sánh không theo thứ tự.
+
+### Bài nâng cao gợi ý
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049): gom nhóm bằng hash map theo một khóa chuẩn hóa.
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): đếm theo nhóm rồi chọn k nhóm lớn nhất bằng heap hoặc bucket.
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692): đếm theo nhóm với luật hòa theo thứ tự từ điển, giống bài này.
+- [2353. Design a Food Rating System](15-thiet-ke-cau-truc-du-lieu.md#p2353): cực đại theo nhóm có luật hòa từ điển, nhưng giá trị thay đổi liên tục nên cần heap.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting, String)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [451. Sort Characters By Frequency](#p0451) (Hash Table, Heap (Priority Queue), Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
+
+---
+
+## <a id="p2462"></a>2462. Total Cost to Hire K Workers
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/total-cost-to-hire-k-workers/) · [Lời giải 4 ngôn ngữ](../../medium/2462-total-cost-to-hire-k-workers/)
+
+### Bài toán hỏi gì
+
+Các ứng viên xếp thành một hàng, mỗi người có một chi phí thuê. Ta thuê `k` người qua `k` vòng; ở mỗi vòng chỉ được chọn trong `candidates` người **đầu hàng** và `candidates` người **cuối hàng** còn lại, lấy người rẻ nhất (hòa thì người có chỉ số nhỏ hơn) rồi đưa họ ra khỏi hàng. Tính tổng chi phí.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi vòng quét lại `2·candidates` người ở hai đầu để tìm người rẻ nhất, rồi xóa khỏi mảng: O(k·candidates) cộng chi phí xóa, có thể tới 10¹⁰.
+- **Quan sát:** từ vòng này sang vòng sau, tập ứng viên chỉ thay đổi **một người ra, tối đa một người vào**: người vừa được thuê rời đi, và người kế tiếp **ở cùng phía** bước vào vùng được chọn. Một tập liên tục thêm và lấy phần tử nhỏ nhất: đó là việc của **min-heap**.
+- **Hai con trỏ** `lo` và `hi` đánh dấu người chưa vào vùng chọn kế tiếp ở bên trái và bên phải. Khi `lo > hi`, mọi người còn lại đều đã nằm trong heap, ta không thêm ai nữa. Đây là trường hợp hai vùng chồng lên nhau, cần xử lý cẩn thận để không đưa một người vào heap hai lần.
+- **Biết người vừa thuê thuộc phía nào?** Người bên trái luôn có chỉ số `< lo`, người bên phải có chỉ số `> hi`. Nhìn chỉ số là biết cần bổ sung từ phía nào.
+- **Luật hòa:** sắp heap theo cặp `(chi phí, chỉ số)` là tự động đúng luật "chỉ số nhỏ hơn thắng", nên chỉ cần **một** heap thay vì hai.
+
+### Kiến thức cần có trước
+
+- Hàng đợi ưu tiên: `heapq` trong Python, `PriorityQueue` trong C#, tự cài heap nhị phân trong JS/TS.
+- So sánh theo cặp (chi phí trước, chỉ số sau).
+- Kỹ thuật hai con trỏ tiến từ hai đầu: [11. Container With Most Water](02-hai-con-tro.md#p0011).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `costs = [17, 12, 10, 2, 7, 2, 11, 20, 8]`, `k = 3`, `candidates = 4`. Ban đầu heap chứa chỉ số 0..3 (trái) và 5..8 (phải), `lo = 4`, `hi = 4`.
+
+```mermaid
+flowchart TD
+    R1["Vòng 1: rẻ nhất (2, chỉ số 3)<br/>tổng = 2<br/>3 < lo nên thêm chỉ số 4, lo = 5"] --> R2["Vòng 2: rẻ nhất (2, chỉ số 5)<br/>tổng = 4<br/>lo > hi: không thêm ai"]
+    R2 --> R3["Vòng 3: rẻ nhất (7, chỉ số 4)<br/>tổng = 11"]
+    R3 --> A(["Đáp án 11"])
+```
+
+Quy trình mỗi vòng:
+
+```mermaid
+flowchart TD
+    P["Lấy (c, i) nhỏ nhất khỏi heap<br/>total += c"] --> Q{"lo ≤ hi?"}
+    Q -- "Không" --> N["Không bổ sung"]
+    Q -- "Có" --> S{"i < lo?"}
+    S -- "Có, bên trái" --> L["Đẩy (costs[lo], lo)<br/>lo += 1"]
+    S -- "Không, bên phải" --> H["Đẩy (costs[hi], hi)<br/>hi −= 1"]
+```
+
+### Các bước giải
+
+1. Đẩy tối đa `candidates` người từ trái (tăng `lo`), rồi tối đa `candidates` người từ phải (giảm `hi`), luôn giữ `lo ≤ hi` trước mỗi lần đẩy.
+2. Lặp `k` lần: lấy cặp `(chi phí, chỉ số)` nhỏ nhất, cộng vào tổng.
+3. Nếu còn người chưa vào heap (`lo ≤ hi`), bổ sung từ phía của người vừa thuê.
+4. Trả về tổng (kiểu 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O((candidates + k) · log candidates): mỗi thao tác heap trên tối đa `2·candidates` phần tử.
+- **Bộ nhớ:** O(candidates) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Khi "tập ứng viên" chỉ thay đổi từng chút một mỗi vòng, hãy duy trì nó bằng **heap** thay vì quét lại.
+- Mã hóa luật hòa vào **khóa so sánh** (`(chi phí, chỉ số)`) giúp gộp nhiều heap thành một.
+- Cẩn thận khi hai vùng ở hai đầu **chồng lên nhau**: dùng hai con trỏ và điều kiện `lo ≤ hi` để mỗi người chỉ vào heap một lần.
+- Tổng có thể tới 10⁵ · 10⁵ = 10¹⁰: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857): thuê `k` người với ràng buộc tỉ lệ lương, cũng dùng heap.
+- [1834. Single-Threaded CPU](#p1834): mô phỏng theo vòng với heap và luật hòa theo chỉ số.
+- [502. IPO](11-tham-lam.md#p0502): lần lượt mở rộng tập ứng viên và chọn tốt nhất bằng heap.
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): dùng heap để luôn lấy phần tử nhỏ nhất từ nhiều nguồn.
+
+### Bài liên quan (cùng tag)
+
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Heap (Priority Queue), Two Pointers)
+- [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Heap (Priority Queue), Two Pointers)
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Simulation, Two Pointers)
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
+- [1606. Find Servers That Handled Most Number of Requests](#p1606) (Array, Heap (Priority Queue), Simulation)
+- [1801. Number of Orders in the Backlog](#p1801) (Array, Heap (Priority Queue), Simulation)
+
+---
+
+## <a id="p2500"></a>2500. Delete Greatest Value in Each Row
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Heap (Priority Queue), Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-greatest-value-in-each-row/) · [Lời giải 4 ngôn ngữ](../../easy/2500-delete-greatest-value-in-each-row/)
+
+### Bài toán hỏi gì
+
+Cho một lưới số nguyên dương. Mỗi lượt, xóa phần tử lớn nhất của **mỗi hàng**, rồi cộng phần tử lớn nhất trong số vừa xóa vào điểm. Lặp tới khi lưới rỗng và trả về tổng điểm.
+
+### Cách nghĩ
+
+- **Mô phỏng trực tiếp:** mỗi lượt quét từng hàng tìm max rồi xóa: O(n) lượt, mỗi lượt O(m·n), tổng O(m·n²). Với lưới nhỏ (tối đa 50 x 50) vẫn chạy được, nhưng có cách gọn hơn.
+- **Quan sát:** thứ tự các phần tử bị xóa khỏi một hàng chính là thứ tự **giảm dần** của hàng đó. Vậy nếu sắp xếp trước từng hàng tăng dần, lượt thứ nhất xóa cột cuối, lượt thứ hai xóa cột kế cuối, và cứ thế.
+- Mỗi lượt tương ứng đúng một **cột** của lưới đã sắp xếp, và điểm của lượt đó là **max của cột**. Bài toán chỉ còn: sắp xếp từng hàng, cộng max từng cột.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng và duyệt ma trận theo cột.
+- Ý tưởng "sắp xếp trước để biến mô phỏng thành một lượt duyệt".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `grid = [[1, 2, 4], [3, 3, 1]]`. Sau khi sắp xếp từng hàng: `[1, 2, 4]` và `[1, 3, 3]`.
+
+```mermaid
+flowchart LR
+    G["Hàng đã sắp:<br/>1 2 4<br/>1 3 3"] --> C3["Lượt 1: cột cuối<br/>max(4, 3) = 4"]
+    C3 --> C2["Lượt 2: cột giữa<br/>max(2, 3) = 3"]
+    C2 --> C1["Lượt 3: cột đầu<br/>max(1, 1) = 1"]
+    C1 --> R(["Điểm = 4 + 3 + 1 = 8"])
+```
+
+### Các bước giải
+
+1. Sắp xếp tăng dần từng hàng của lưới.
+2. Với mỗi chỉ số cột `c`, lấy max của `row[c]` trên mọi hàng.
+3. Cộng các max đó và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n log n) cho việc sắp xếp `m` hàng độ dài `n`, cộng O(m · n) để quét cột.
+- **Bộ nhớ:** O(m · n) nếu sắp xếp trên bản sao, O(1) thêm nếu sắp xếp tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Khi một mô phỏng lặp đi lặp lại "lấy max/min", hãy nghĩ tới **sắp xếp một lần** để biết trước toàn bộ thứ tự.
+- Các hàng độc lập với nhau, nên sắp xếp riêng từng hàng là hợp lệ; chỉ bước tính điểm mới gộp theo cột.
+- Thứ tự cộng các cột không ảnh hưởng tổng, nên duyệt cột từ trái sang phải cũng được.
+
+### Bài nâng cao gợi ý
+
+- [2679. Sum in a Matrix](https://leetcode.com/problems/sum-in-a-matrix/): gần như cùng bài, cũng sắp xếp hàng rồi cộng max theo cột.
+- [1337. The K Weakest Rows in a Matrix](#p1337): kết hợp ma trận, sắp xếp và heap.
+- [2545. Sort the Students by Their Kth Score](https://leetcode.com/problems/sort-the-students-by-their-kth-score/): sắp xếp các hàng của ma trận theo một cột.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Heap (Priority Queue), Matrix, Sorting)
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation, Sorting)
+- [1337. The K Weakest Rows in a Matrix](#p1337) (Array, Heap (Priority Queue), Matrix, Sorting)
+- [1738. Find Kth Largest XOR Coordinate Value](#p1738) (Array, Heap (Priority Queue), Matrix, Sorting)
+- [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Heap (Priority Queue), Matrix, Sorting)
+- [2146. K Highest Ranked Items Within a Price Range](14-do-thi-bfs-dfs.md#p2146) (Array, Heap (Priority Queue), Matrix, Sorting)

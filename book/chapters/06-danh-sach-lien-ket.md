@@ -77,6 +77,7 @@ flowchart TD
 | 2095 | [Delete the Middle Node of a Linked List](#p2095) | Trung bình | Slow and fast pointers with a head start |
 | 2130 | [Maximum Twin Sum of a Linked List](#p2130) | Trung bình | Slow/fast pointers, reverse the second half |
 | 2181 | [Merge Nodes in Between Zeros](#p2181) | Trung bình | One pass with a running sum, emit a node at each zero |
+| 2487 | [Remove Nodes From Linked List](#p2487) | Trung bình | Reverse, keep nodes not below the running maximum, reverse back |
 
 ---
 
@@ -1357,10 +1358,10 @@ Nét đậm là con trỏ mới; vòng lặp dừng khi nửa sau hết nút. N�
 
 - [234. Palindrome Linked List](#p0234) (Linked List, Recursion, Stack, Two Pointers)
 - [2130. Maximum Twin Sum of a Linked List](#p2130) (Linked List, Stack, Two Pointers)
+- [2487. Remove Nodes From Linked List](#p2487) (Linked List, Recursion, Stack)
 - [2. Add Two Numbers](#p0002) (Linked List, Recursion)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
-- [24. Swap Nodes in Pairs](#p0024) (Linked List, Recursion)
 
 ---
 
@@ -1866,10 +1867,10 @@ Với độ dài lẻ, nút giữa chỉ thuộc nửa đã đảo, nên nửa �
 
 - [143. Reorder List](#p0143) (Linked List, Recursion, Stack, Two Pointers)
 - [2130. Maximum Twin Sum of a Linked List](#p2130) (Linked List, Stack, Two Pointers)
+- [2487. Remove Nodes From Linked List](#p2487) (Linked List, Recursion, Stack)
 - [2. Add Two Numbers](#p0002) (Linked List, Recursion)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 - [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
-- [24. Swap Nodes in Pairs](#p0024) (Linked List, Recursion)
 
 ---
 
@@ -3174,3 +3175,92 @@ flowchart TD
 - [2. Add Two Numbers](#p0002) (Linked List)
 - [19. Remove Nth Node From End of List](#p0019) (Linked List)
 - [21. Merge Two Sorted Lists](#p0021) (Linked List)
+
+---
+
+## <a id="p2487"></a>2487. Remove Nodes From Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Stack, Recursion, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-nodes-from-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2487-remove-nodes-from-linked-list/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách liên kết đơn. Xóa mọi nút mà phía sau nó (ở bất kỳ đâu về bên phải) có một nút mang giá trị **lớn hơn hẳn**, rồi trả về đầu danh sách còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, duyệt hết phần sau để xem có giá trị lớn hơn không: O(n²), quá chậm với 10⁵ nút.
+- **Viết lại điều kiện:** nút được giữ khi và chỉ khi giá trị của nó **≥ giá trị lớn nhất bên phải nó**. Đây là câu hỏi "phần tử lớn hơn tiếp theo", gợi ý **ngăn xếp đơn điệu**: duyệt từ trái, gặp phần tử lớn hơn thì bật các phần tử nhỏ hơn khỏi đỉnh. Kết quả là dãy không tăng.
+- **Cách gọn hơn cho danh sách liên kết:** "lớn nhất bên phải" khó tính vì ta chỉ đi được sang phải. Nhưng nếu **đảo ngược** danh sách, "bên phải" trở thành "những gì đã đi qua", và lớn nhất trong đó chỉ là một **cực đại chạy**.
+- Vậy: đảo ngược, đi một lượt giữ lại những nút ≥ cực đại hiện tại (nút được giữ cuối cùng chính là cực đại đó), rồi đảo ngược lại. Ba lượt tuyến tính, không cần bộ nhớ phụ.
+
+### Kiến thức cần có trước
+
+- Đảo ngược danh sách liên kết tại chỗ, xem [206. Reverse Linked List](#p0206).
+- Ý tưởng ngăn xếp đơn điệu, như [496. Next Greater Element I](07-ngan-xep.md#p0496).
+- Thao tác nối lại con trỏ `next` để "bỏ qua" nút.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `5 → 2 → 13 → 3 → 8`. Sau khi đảo: `8 → 3 → 13 → 2 → 5`, đi một lượt với cực đại chạy:
+
+```mermaid
+flowchart LR
+    A["8: nút đầu<br/>giữ, max = 8"] --> B["3 < 8<br/>bỏ"]
+    B --> C["13 ≥ 8<br/>giữ, max = 13"]
+    C --> D["2 < 13<br/>bỏ"]
+    D --> E["5 < 13<br/>bỏ"]
+    E --> F(["Còn 8 → 13<br/>đảo lại: 13 → 8"])
+```
+
+Toàn bộ quy trình:
+
+```mermaid
+flowchart TD
+    H["head"] --> R1["Đảo ngược danh sách"]
+    R1 --> K["keep = nút đầu (đuôi cũ, luôn được giữ)"]
+    K --> L{"Còn nút node?"}
+    L -- "Có" --> Q{"node.val ≥ keep.val?"}
+    Q -- "Có" --> A["keep.next = node<br/>keep = node"]
+    Q -- "Không" --> S["Bỏ qua node"]
+    A --> L
+    S --> L
+    L -- "Không" --> C["keep.next = null"]
+    C --> R2(["Đảo ngược lại và trả về"])
+```
+
+Chú ý dùng `≥` chứ không phải `>`: các giá trị **bằng nhau** đều được giữ, vì đề chỉ xóa khi bên phải có giá trị lớn hơn hẳn (ví dụ `1 → 1 → 1` giữ nguyên).
+
+### Các bước giải
+
+1. Đảo ngược danh sách.
+2. Đặt `keep` là nút đầu của danh sách đảo; duyệt các nút sau, nút nào có giá trị `≥ keep.val` thì nối vào sau `keep` và dời `keep` tới nó.
+3. Gán `keep.next = null` để cắt phần đuôi bị bỏ.
+4. Đảo ngược lại và trả về đầu mới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), ba lượt duyệt tuyến tính.
+- **Bộ nhớ:** O(1) ngoài danh sách, chỉ nối lại con trỏ.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "so với mọi phần tử bên phải" trên danh sách đơn thường dễ hơn nhiều sau khi **đảo ngược**: nó thành điều kiện trên phần đã duyệt.
+- Phần tử được giữ tạo thành dãy **không tăng**, chính là nội dung của ngăn xếp đơn điệu; đảo ngược chỉ là cách cài đặt không tốn bộ nhớ.
+- Đệ quy (xử lý phần sau trước) cũng cho lời giải ngắn, nhưng sâu 10⁵ tầng có thể tràn ngăn xếp.
+- Phân biệt `>` và `≥` khi có giá trị trùng.
+
+### Bài nâng cao gợi ý
+
+- [1019. Next Greater Node In Linked List](07-ngan-xep.md#p1019): tìm phần tử lớn hơn tiếp theo trên danh sách liên kết bằng ngăn xếp đơn điệu.
+- [739. Daily Temperatures](07-ngan-xep.md#p0739): bài ngăn xếp đơn điệu kinh điển trên mảng.
+- [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289): xóa phần tử theo từng vòng dựa trên hàng xóm, cần ngăn xếp đơn điệu kèm đếm.
+- [206. Reverse Linked List](#p0206): thao tác nền tảng dùng hai lần trong lời giải này.
+
+### Bài liên quan (cùng tag)
+
+- [143. Reorder List](#p0143) (Linked List, Recursion, Stack)
+- [234. Palindrome Linked List](#p0234) (Linked List, Recursion, Stack)
+- [1019. Next Greater Node In Linked List](07-ngan-xep.md#p1019) (Linked List, Monotonic Stack, Stack)
+- [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289) (Linked List, Monotonic Stack, Stack)
+- [2. Add Two Numbers](#p0002) (Linked List, Recursion)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)

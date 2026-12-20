@@ -100,6 +100,8 @@ flowchart TD
 | 2300 | [Successful Pairs of Spells and Potions](#p2300) | Trung bình | Sort potions, binary search the ceiling threshold per spell |
 | 2332 | [The Latest Time to Catch a Bus](#p2332) | Trung bình | Sorting and boarding simulation with two pointers |
 | 2389 | [Longest Subsequence With Limited Sum](#p2389) | Dễ | Sort, prefix sums, upper-bound binary search |
+| 2439 | [Minimize Maximum of Array](#p2439) | Trung bình | Prefix sum averages (ceil) |
+| 2448 | [Minimum Cost to Make Array Equal](#p2448) | Khó | Weighted median |
 
 ---
 
@@ -1445,12 +1447,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2439. Minimize Maximum of Array](#p2439) (Array, Binary Search, Dynamic Programming, Greedy, Prefix Sum)
 - [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Dynamic Programming, Greedy)
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum)
 - [2389. Longest Subsequence With Limited Sum](#p2389) (Array, Binary Search, Greedy, Prefix Sum)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -5195,6 +5197,165 @@ flowchart TD
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2448. Minimum Cost to Make Array Equal](#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
-- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)
+
+---
+
+## <a id="p2439"></a>2439. Minimize Maximum of Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-maximum-of-array/) · [Lời giải 4 ngôn ngữ](../../medium/2439-minimize-maximum-of-array/)
+
+### Bài toán hỏi gì
+
+Có một mảng số nguyên không âm. Mỗi thao tác lấy một đơn vị từ một ô (không phải ô đầu) và chuyển sang ô ngay bên trái nó. Được làm bao nhiêu lần tùy ý; hãy làm cho **giá trị lớn nhất** của mảng nhỏ nhất có thể và trả về giá trị đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng lần chuyển một đơn vị. Giá trị lên tới 10⁹ nên số thao tác khổng lồ, không khả thi.
+- **Cách quen thuộc:** "làm cái lớn nhất nhỏ nhất" gợi ý **tìm kiếm nhị phân trên đáp án**: đoán ngưỡng `M`, rồi đi từ phải sang trái, đẩy phần vượt `M` sang ô bên trái; ô đầu tiên còn vượt thì `M` không đạt. Cách này đúng, O(n log max).
+- **Câu hỏi then chốt:** đơn vị chỉ chạy **sang trái**. Vậy `i + 1` ô đầu tiên có thể nhận thêm, nhưng **không bao giờ mất** tổng `prefix[i]` của chúng. Dù làm gì, trong nhóm đó luôn có một ô chứa ít nhất `⌈prefix[i] / (i + 1)⌉`. Đây là một **cận dưới** cho mọi `i`.
+- Cận dưới lớn nhất có đạt được không? Có: đi từ trái sang phải, ô nào vượt mức thì đẩy phần thừa sang trái, nơi các ô trước còn chỗ vì trung bình tiền tố của chúng không vượt mức. Do đó đáp án chính là **`max⌈prefix[i] / (i + 1)⌉`**, một lượt duyệt là xong.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố.
+- Phép chia làm tròn lên với số nguyên: `⌈a / b⌉ = (a + b − 1) / b`.
+- Tìm kiếm nhị phân trên đáp án (để so sánh), như [410. Split Array Largest Sum](#p0410).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 7, 1, 6]`, tính trung bình làm tròn lên của từng tiền tố:
+
+```mermaid
+flowchart LR
+    A["i = 0<br/>prefix = 3<br/>⌈3/1⌉ = 3"] --> B["i = 1<br/>prefix = 10<br/>⌈10/2⌉ = 5"]
+    B --> C["i = 2<br/>prefix = 11<br/>⌈11/3⌉ = 4"]
+    C --> D["i = 3<br/>prefix = 17<br/>⌈17/4⌉ = 5"]
+    D --> R(["Đáp án = max = 5"])
+```
+
+Vì sao cận dưới cũng là đáp án: hình dung các ô như các cột nước chỉ được đổ sang trái.
+
+```mermaid
+flowchart TD
+    P["Nhóm i + 1 ô đầu<br/>giữ nguyên tổng prefix[i]"] --> L["Có ô ≥ ⌈prefix[i] / (i+1)⌉<br/>→ cận dưới"]
+    L --> M["M = max các cận dưới"]
+    M --> G["Duyệt trái → phải:<br/>ô vượt M đẩy phần thừa sang trái"]
+    G --> Q{"Các ô trước còn chỗ?"}
+    Q -- "Có, vì trung bình tiền tố ≤ M" --> R(["M đạt được → đáp án"])
+```
+
+### Các bước giải
+
+1. Đặt `prefix = 0` (kiểu 64-bit) và `best = 0`.
+2. Với mỗi chỉ số `i`: cộng `nums[i]` vào `prefix`, cập nhật `best = max(best, (prefix + i) / (i + 1))`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác chỉ **chuyển** giá trị theo một chiều, tổng tiền tố (hoặc hậu tố) là **bất biến một phía**: nó chỉ tăng hoặc chỉ giảm. Đó là nguồn của các cận dưới.
+- Mẫu "cận dưới + chứng minh đạt được" thường cho lời giải O(n), tốt hơn tìm nhị phân trên đáp án.
+- Tổng tiền tố có thể tới 10¹⁴: dùng `long` trong C#; trong JS số thực vẫn chính xác tới 2⁵³.
+- Làm tròn lên bằng `(a + i) / (i + 1)` với số nguyên, tránh sai số của phép chia thực.
+
+### Bài nâng cao gợi ý
+
+- [410. Split Array Largest Sum](#p0410): cực tiểu hóa giá trị lớn nhất bằng tìm nhị phân trên đáp án.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): cùng khuôn "đoán ngưỡng rồi kiểm tra tham lam".
+- [875. Koko Eating Bananas](#p0875): tìm nhị phân trên đáp án với hàm kiểm tra dùng phép chia làm tròn lên.
+- [1802. Maximum Value at a Given Index in a Bounded Array](#p1802): ước lượng tổng nhỏ nhất cần có để đạt một giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Dynamic Programming, Greedy, Prefix Sum)
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Dynamic Programming, Greedy)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum)
+- [2389. Longest Subsequence With Limited Sum](#p2389) (Array, Binary Search, Greedy, Prefix Sum)
+
+---
+
+## <a id="p2448"></a>2448. Minimum Cost to Make Array Equal
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equal/) · [Lời giải 4 ngôn ngữ](../../hard/2448-minimum-cost-to-make-array-equal/)
+
+### Bài toán hỏi gì
+
+Mỗi phần tử của mảng có thể tăng hoặc giảm 1 bao nhiêu lần tùy ý, và mỗi lần thay đổi phần tử `i` tốn `cost[i]`. Tìm tổng chi phí nhỏ nhất để mọi phần tử bằng nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi giá trị đích `t` trong khoảng `[min, max]` (tới 10⁶ giá trị), mỗi lần tính chi phí O(n): 10¹¹ phép tính. Quá chậm.
+- **Nhìn hàm chi phí:** `f(t) = Σ cost[i] · |nums[i] − t|`. Mỗi số hạng có dạng chữ V, nên `f` là **hàm lồi, tuyến tính từng khúc**, với các điểm gãy nằm đúng tại các giá trị của `nums`. Vậy đích tối ưu là một trong các `nums[i]`, và có thể **tìm nhị phân** trên hàm lồi.
+- **Câu hỏi sâu hơn: độ dốc của `f` là bao nhiêu?** Dịch `t` sang phải một đơn vị, mọi phần tử bên trái `t` tốn thêm, mọi phần tử bên phải tiết kiệm. Độ dốc = (tổng trọng số bên trái) − (tổng trọng số bên phải).
+- Độ dốc chuyển từ âm sang không âm đúng khi trọng số tích lũy từ trái đạt **một nửa tổng trọng số**. Điểm đó là **trung vị có trọng số**: như thể mỗi `nums[i]` được lặp lại `cost[i]` lần rồi lấy trung vị.
+- Vậy: sắp xếp, cộng dồn trọng số đến khi vượt nửa tổng, lấy giá trị tại đó làm đích. Chỉ cần sắp xếp và hai lượt duyệt.
+
+### Kiến thức cần có trước
+
+- Trung vị tối thiểu hóa tổng khoảng cách tuyệt đối, như [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462).
+- Hàm lồi và ý nghĩa của độ dốc.
+- Sắp xếp theo khóa (sắp xếp chỉ số theo `nums`).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 3, 5, 2]`, `cost = [2, 3, 1, 14]`, tổng trọng số là 20. Sắp xếp theo giá trị rồi cộng dồn:
+
+```mermaid
+flowchart LR
+    A["giá trị 1, trọng số 2<br/>tích lũy 2"] --> B["giá trị 2, trọng số 14<br/>tích lũy 16 ≥ 10"]
+    B --> T(["Đích = 2"])
+    T --> C["Chi phí:<br/>1·2 + 1·3 + 3·1 + 0·14 = 8"]
+```
+
+Vì sao trung vị có trọng số là tối ưu: theo dõi dấu của độ dốc.
+
+```mermaid
+flowchart TD
+    S["Đích t nằm trong vùng giá trị"] --> Q{"Trọng số bên trái t<br/>so với bên phải?"}
+    Q -- "Trái < Phải" --> R["Độ dốc âm<br/>dịch t sang phải có lợi"]
+    Q -- "Trái > Phải" --> L["Độ dốc dương<br/>dịch t sang trái có lợi"]
+    Q -- "Cân bằng (qua nửa tổng)" --> O(["t là trung vị có trọng số<br/>chi phí nhỏ nhất"])
+```
+
+### Các bước giải
+
+1. Sắp xếp các chỉ số theo `nums`.
+2. Tính `total = Σ cost`. Duyệt theo thứ tự đã sắp, cộng dồn `cost`; tại vị trí đầu tiên có `2 · acc ≥ total`, lấy giá trị đó làm đích.
+3. Trả về `Σ |nums[i] − đích| · cost[i]`, dùng số nguyên 64-bit.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho bước sắp xếp; phần còn lại O(n).
+- **Bộ nhớ:** O(n) cho mảng chỉ số đã sắp.
+
+### Sau bài này bạn nên biết
+
+- **Tổng khoảng cách tuyệt đối nhỏ nhất tại trung vị**; có trọng số thì tại **trung vị có trọng số**.
+- Hàm tổng của các hàm lồi là lồi: có thể tìm nhị phân, tam phân, hoặc phân tích độ dốc.
+- Điểm tối ưu của hàm tuyến tính từng khúc luôn nằm ở một điểm gãy, nên chỉ cần xét các giá trị có sẵn.
+- Chi phí có thể tới cỡ 10¹⁶: dùng `long` trong C#; trong JS mỗi số hạng ≤ 10¹² vẫn chính xác, nhưng tổng quá 2⁵³ sẽ mất độ chính xác.
+
+### Bài nâng cao gợi ý
+
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): phiên bản không trọng số, đích là trung vị.
+- [2033. Minimum Operations to Make a Uni-Value Grid](11-tham-lam.md#p2033): trung vị kèm điều kiện cùng số dư.
+- [2602. Minimum Operations to Make All Array Elements Equal](https://leetcode.com/problems/minimum-operations-to-make-all-array-elements-equal/): nhiều truy vấn đích, dùng sắp xếp, tổng tiền tố và tìm nhị phân.
+- [1478. Allocate Mailboxes](10-quy-hoach-dong.md#p1478): chia thành nhiều nhóm, mỗi nhóm dùng trung vị, kết hợp quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2389. Longest Subsequence With Limited Sum](#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)

@@ -207,6 +207,13 @@ flowchart TD
 | 2384 | [Largest Palindromic Number](#p2384) | Trung bình | Count digits, greedy pairs from 9 down, best odd digit in the middle |
 | 2390 | [Removing Stars From a String](#p2390) | Trung bình | Stack of kept characters |
 | 2399 | [Check Distances Between Same Letters](#p2399) | Dễ | Remember each letter's first index |
+| 2414 | [Length of the Longest Alphabetical Continuous Substring](#p2414) | Trung bình | One pass tracking the current run of consecutive letters |
+| 2437 | [Number of Valid Clock Times](#p2437) | Dễ | Count matching hours and minutes separately, then multiply |
+| 2446 | [Determine if Two Events Have Conflict](#p2446) | Dễ | Interval overlap via string comparison |
+| 2452 | [Words Within Two Edits of Dictionary](#p2452) | Trung bình | Brute-force comparison counting mismatched positions |
+| 2468 | [Split Message Based on Limit](#p2468) | Khó | Enumerate the part count with a running digit total, then cut greedily |
+| 2490 | [Circular Sentence](#p2490) | Dễ | Check characters around each space |
+| 2496 | [Maximum Value of a String in an Array](#p2496) | Dễ | Direct evaluation |
 
 ---
 
@@ -5298,11 +5305,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1960. Maximum Product of the Length of Two Palindromic Substrings](#p1960) (Hash Function, Rolling Hash, String, Two Pointers)
+- [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Dynamic Programming, Hash Function, Rolling Hash, String)
+- [2472. Maximum Number of Non-overlapping Palindrome Substrings](10-quy-hoach-dong.md#p2472) (Dynamic Programming, Greedy, String, Two Pointers)
 - [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String, Two Pointers)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
-- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String)
-- [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
 
 ---
 
@@ -7042,7 +7049,7 @@ flowchart TD
 
 - [870. Advantage Shuffle](11-tham-lam.md#p0870): chỉ cần thắng ở nhiều vị trí nhất, tham lam ghép giá trị nhỏ nhất đủ thắng.
 - [455. Assign Cookies](02-hai-con-tro.md#p0455): ghép hai mảng đã sắp xếp bằng hai con trỏ để thỏa nhiều nhất.
-- [2410. Maximum Matching of Players With Trainers](https://leetcode.com/problems/maximum-matching-of-players-with-trainers/): cùng mẫu ghép tham lam sau khi sắp xếp.
+- [2410. Maximum Matching of Players With Trainers](11-tham-lam.md#p2410): cùng mẫu ghép tham lam sau khi sắp xếp.
 
 ### Bài liên quan (cùng tag)
 
@@ -8319,11 +8326,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1397. Find All Good Strings](10-quy-hoach-dong.md#p1397) (Dynamic Programming, String, String Matching)
+- [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Dynamic Programming, String, String Matching)
 - [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (String, String Matching)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 
 ---
 
@@ -10471,7 +10478,7 @@ Hàng LCP chỉ cần một mảng: duyệt `j` **tăng dần** thì `lcp[j + 1]
 
 - [91. Decode Ways](10-quy-hoach-dong.md#p0091): bài cắt chuỗi đếm cách cơ bản, nên làm trước.
 - [1416. Restore The Array](10-quy-hoach-dong.md#p1416): cắt chuỗi thành các số trong một giới hạn, cùng mẫu DP theo vị trí cắt.
-- [2478. Number of Beautiful Partitions](https://leetcode.com/problems/number-of-beautiful-partitions/): đếm cách chia chuỗi có ràng buộc độ dài, cũng cần tổng tiền tố để tăng tốc.
+- [2478. Number of Beautiful Partitions](10-quy-hoach-dong.md#p2478): đếm cách chia chuỗi có ràng buộc độ dài, cũng cần tổng tiền tố để tăng tốc.
 - [1044. Longest Duplicate Substring](#p1044): so sánh đoạn con hiệu quả bằng hash và tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
@@ -10481,7 +10488,7 @@ Hàng LCP chỉ cần một mảng: duyệt `j` **tăng dần** thì `lcp[j + 1]
 - [1871. Jump Game VII](10-quy-hoach-dong.md#p1871) (Dynamic Programming, Prefix Sum, String)
 - [2209. Minimum White Tiles After Covering With Carpets](10-quy-hoach-dong.md#p2209) (Dynamic Programming, Prefix Sum, String)
 - [2222. Number of Ways to Select Buildings](10-quy-hoach-dong.md#p2222) (Dynamic Programming, Prefix Sum, String)
-- [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String)
+- [2478. Number of Beautiful Partitions](10-quy-hoach-dong.md#p2478) (Dynamic Programming, Prefix Sum, String)
 
 ---
 
@@ -13736,7 +13743,7 @@ flowchart TD
 
 - [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387): bài ngược lại, cần đếm tần suất trước rồi quét lần hai.
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003): tập đã gặp kết hợp cửa sổ trượt để tìm đoạn con không lặp dài nhất.
-- [2405. Optimal Partition of String](https://leetcode.com/problems/optimal-partition-of-string/): dùng mặt nạ 26 bit, mỗi lần gặp chữ lặp thì cắt một đoạn mới.
+- [2405. Optimal Partition of String](11-tham-lam.md#p2405): dùng mặt nạ 26 bit, mỗi lần gặp chữ lặp thì cắt một đoạn mới.
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287): tìm phần tử lặp nhưng không được dùng thêm bộ nhớ, cần ý tưởng khác hẳn.
 
 ### Bài liên quan (cùng tag)
@@ -13998,3 +14005,553 @@ flowchart TD
 - [336. Palindrome Pairs](#p0336) (Array, Hash Table, String)
 - [500. Keyboard Row](01-mang-va-bang-bam.md#p0500) (Array, Hash Table, String)
 - [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, String)
+
+---
+
+## <a id="p2414"></a>2414. Length of the Longest Alphabetical Continuous Substring
+
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/length-of-the-longest-alphabetical-continuous-substring/) · [Lời giải 4 ngôn ngữ](../../medium/2414-length-of-the-longest-alphabetical-continuous-substring/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường, tìm đoạn con liên tiếp dài nhất mà mỗi ký tự đứng ngay sau ký tự trước nó trong bảng chữ cái (như `"cde"`), rồi trả về độ dài đoạn đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi đoạn con `(i, j)` và kiểm tra từng cặp ký tự kề nhau: O(n²) đoạn, mỗi đoạn tốn thêm O(n). Quá chậm khi chuỗi dài tới 10^5.
+- **Câu hỏi then chốt:** một đoạn "liên tiếp theo bảng chữ cái" có tính chất gì? Nó được quyết định **hoàn toàn bởi từng cặp kề nhau**: đoạn hợp lệ khi và chỉ khi mọi cặp `s[k], s[k+1]` bên trong thỏa `s[k+1] = s[k] + 1`.
+- Vì điều kiện chỉ nhìn cặp kề nhau, chuỗi bị **cắt thành các "đợt" (run)** ở những chỗ điều kiện bị vỡ. Đoạn tốt nhất luôn là một đợt trọn vẹn: kéo dài nó sang hai bên chỉ có lợi cho đến khi chạm chỗ vỡ.
+- Vậy chỉ cần đi một lượt, giữ độ dài đợt đang kết thúc tại vị trí hiện tại: nối thêm 1 nếu điều kiện đúng, ngược lại đặt lại về 1. Đây là cùng khuôn với bài đếm dãy số 1 liên tiếp dài nhất.
+- **Chi tiết nhỏ:** `"za"` không phải liên tiếp, vì sau `z` không còn chữ nào. So sánh mã ký tự (`ord`, `charCodeAt`) tự động xử lý đúng: mã của `a` không bằng mã của `z` cộng 1.
+
+### Kiến thức cần có trước
+
+- Mã ký tự: `ord` trong Python, `charCodeAt` trong JS/TS, phép cộng trên `char` trong C#.
+- Mẫu "đếm đợt liên tiếp dài nhất" bằng một biến đếm và một biến lưu kỷ lục.
+
+### Ý tưởng và sơ đồ
+
+Lần theo chuỗi `"yzabcd"`: chỗ vỡ duy nhất là giữa `z` và `a`.
+
+```mermaid
+flowchart LR
+    Y["y<br/>run = 1"] --> Z["z<br/>run = 2"]
+    Z -- "a ≠ z + 1: vỡ" --> A["a<br/>run = 1"]
+    A --> B["b<br/>run = 2"]
+    B --> C["c<br/>run = 3"]
+    C --> D["d<br/>run = 4"]
+    D --> R(["best = 4"])
+```
+
+Quyết định tại mỗi bước chỉ phụ thuộc vào ký tự trước:
+
+```mermaid
+flowchart TD
+    S["Xét s[i], i ≥ 1"] --> Q{"s[i] = s[i-1] + 1?"}
+    Q -- "Có" --> I["run = run + 1"]
+    Q -- "Không" --> Rs["run = 1"]
+    I --> U["best = max(best, run)"]
+    Rs --> U
+```
+
+### Các bước giải
+
+1. Gán `run = best = 1` (chuỗi có ít nhất một ký tự).
+2. Với mỗi `i` từ 1 đến `n - 1`: nếu `s[i]` có mã bằng mã `s[i-1]` cộng 1 thì tăng `run`, ngược lại đặt `run = 1`.
+3. Cập nhật `best = max(best, run)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ vài biến.
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện của một đoạn chỉ phụ thuộc vào **các cặp kề nhau**, đoạn tối ưu là một đợt tối đa, và một lượt quét với biến đếm "đặt lại khi vỡ" là đủ.
+- Đừng tạo chuỗi con hay mảng phụ khi chỉ cần so sánh hai phần tử kề nhau.
+- Kiểm tra các trường hợp biên của bảng chữ cái (`z` rồi `a`) và chuỗi một ký tự.
+
+### Bài nâng cao gợi ý
+
+- [674. Longest Continuous Increasing Subsequence](12-ma-tran-khoang-mo-phong.md#p0674): cùng khuôn, điều kiện kề nhau là "tăng ngặt".
+- [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485): phiên bản đơn giản nhất của mẫu đếm đợt.
+- [845. Longest Mountain in Array](02-hai-con-tro.md#p0845): đợt có hai pha (lên rồi xuống), cần theo dõi trạng thái kỹ hơn.
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): "liên tiếp" theo giá trị nhưng không theo vị trí, phải đổi sang bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2437"></a>2437. Number of Valid Clock Times
+
+**Độ khó:** Dễ · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-clock-times/) · [Lời giải 4 ngôn ngữ](../../easy/2437-number-of-valid-clock-times/)
+
+### Bài toán hỏi gì
+
+Một giờ dạng `"hh:mm"` (hệ 24 giờ) bị che một số chữ số bằng dấu `?`. Đếm xem có bao nhiêu thời điểm hợp lệ từ 00:00 đến 23:59 có thể tạo ra khi điền các dấu `?`.
+
+### Cách nghĩ
+
+- **Cách xét từng trường hợp:** "`?` ở hàng chục giờ: nếu hàng đơn vị ≤ 3 thì có 3 lựa chọn, ngược lại 2; nếu cả hai đều là `?` thì 24..." Cách này đúng nhưng dễ sai vì nhiều nhánh, đặc biệt ràng buộc chéo giữa hai chữ số của giờ.
+- **Quan sát 1, tách độc lập:** phần giờ và phần phút không ảnh hưởng nhau. Số cách = (số giờ hợp lệ) × (số phút hợp lệ). Đây là **quy tắc nhân** trong tổ hợp.
+- **Quan sát 2, đổi hướng liệt kê:** thay vì sinh ra các cách điền `?`, hãy **liệt kê đáp án tiềm năng** và kiểm tra: chỉ có 24 giờ và 60 phút. Mỗi giá trị viết dạng hai chữ số rồi so với mẫu: khớp nếu mỗi ký tự mẫu là `?` hoặc trùng chữ số.
+- Tổng cộng 84 phép kiểm tra, không có nhánh đặc biệt nào, không thể sai trường hợp biên.
+
+### Kiến thức cần có trước
+
+- Quy tắc nhân: hai lựa chọn độc lập thì số tổ hợp là tích.
+- Định dạng số có số 0 đứng đầu (`05`, `00`).
+- So khớp chuỗi với ký tự đại diện đơn giản.
+
+### Ý tưởng và sơ đồ
+
+Tách bài toán thành hai phần độc lập rồi nhân:
+
+```mermaid
+flowchart LR
+    T["time = 'hh:mm'"] --> H["Mẫu giờ: time[0..1]<br/>thử 00..23"]
+    T --> M["Mẫu phút: time[3..4]<br/>thử 00..59"]
+    H --> CH["hours = số giờ khớp"]
+    M --> CM["minutes = số phút khớp"]
+    CH --> R(["Đáp án = hours × minutes"])
+    CM --> R
+```
+
+Kiểm tra một giá trị có khớp mẫu hay không, ví dụ mẫu giờ `"?4"`:
+
+```mermaid
+flowchart TD
+    V["Giá trị h, viết 2 chữ số"] --> Q1{"Ký tự 0 của mẫu là '?'<br/>hoặc bằng chữ số đầu?"}
+    Q1 -- "Không" --> NO["Không khớp"]
+    Q1 -- "Có" --> Q2{"Ký tự 1 của mẫu là '?'<br/>hoặc bằng chữ số sau?"}
+    Q2 -- "Không" --> NO
+    Q2 -- "Có" --> YES["Khớp: đếm thêm 1"]
+```
+
+Với `"?4"`: chỉ `04` và `14` khớp (`24` vượt quá 23), nên có 2 giờ.
+
+### Các bước giải
+
+1. Viết hàm `matches(pattern, value)`: đổi `value` thành chuỗi hai chữ số, so từng vị trí.
+2. Đếm `hours` = số `h` trong 0..23 khớp với `time[0..1]`.
+3. Đếm `minutes` = số `m` trong 0..59 khớp với `time[3..4]`.
+4. Trả về `hours × minutes`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1): đúng 84 lần kiểm tra.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi không gian đáp án nhỏ, **liệt kê đáp án và kiểm tra** thường đơn giản và an toàn hơn suy luận theo từng trường hợp.
+- Tìm các phần **độc lập** để áp dụng quy tắc nhân, thu nhỏ không gian liệt kê (84 thay vì 1440).
+- Luôn nhớ định dạng có số 0 đứng đầu khi so khớp chữ số theo vị trí.
+
+### Bài nâng cao gợi ý
+
+- [1736. Latest Time by Replacing Hidden Digits](#p1736): cùng dạng mẫu có `?`, nhưng tìm giờ lớn nhất thay vì đếm.
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949): liệt kê các hoán vị chữ số và kiểm tra tính hợp lệ của giờ.
+- [539. Minimum Time Difference](05-toan-va-bit.md#p0539): xử lý giờ dạng chuỗi bằng cách đổi sang phút.
+
+### Bài liên quan (cùng tag)
+
+- [816. Ambiguous Coordinates](#p0816) (Enumeration, String)
+- [906. Super Palindromes](05-toan-va-bit.md#p0906) (Enumeration, String)
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Enumeration, String)
+- [1625. Lexicographically Smallest String After Applying Operations](#p1625) (Enumeration, String)
+- [1638. Count Substrings That Differ by One Character](#p1638) (Enumeration, String)
+- [1849. Splitting a String Into Descending Consecutive Values](09-quay-lui.md#p1849) (Enumeration, String)
+
+---
+
+## <a id="p2446"></a>2446. Determine if Two Events Have Conflict
+
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/determine-if-two-events-have-conflict/) · [Lời giải 4 ngôn ngữ](../../easy/2446-determine-if-two-events-have-conflict/)
+
+### Bài toán hỏi gì
+
+Hai sự kiện diễn ra trong cùng một ngày, mỗi sự kiện có giờ bắt đầu và giờ kết thúc dạng `HH:MM` (tính cả hai đầu). Hỏi hai sự kiện có chung ít nhất một thời điểm hay không.
+
+### Cách nghĩ
+
+- **Cách thẳng:** đổi mỗi mốc giờ ra số phút rồi so sánh. Đúng, nhưng có một quan sát làm mọi thứ gọn hơn.
+- **Quan sát 1: chuỗi `HH:MM` có đủ hai chữ số** nên thứ tự từ điển của chuỗi trùng với thứ tự thời gian. So sánh chuỗi trực tiếp là đủ, không cần tách giờ phút.
+- **Quan sát 2: nghĩ theo phần bù.** Hai đoạn **không** giao nhau chỉ trong hai trường hợp: đoạn 1 kết thúc trước khi đoạn 2 bắt đầu, hoặc ngược lại. Vậy chúng giao nhau khi và chỉ khi **không** xảy ra trường hợp nào trong hai trường hợp đó.
+- Vì hai đầu đều được tính, chạm nhau tại đúng một phút (`02:00` kết thúc, `02:00` bắt đầu) vẫn là xung đột; dùng so sánh **nhỏ hơn nghiêm ngặt** là xử lý đúng điều này.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi theo thứ tự từ điển.
+- Điều kiện giao của hai đoạn thẳng, như trong [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) và [57. Insert Interval](12-ma-tran-khoang-mo-phong.md#p0057).
+
+### Ý tưởng và sơ đồ
+
+Ba tình huống tương đối của hai đoạn:
+
+```mermaid
+flowchart TD
+    Q1{"end1 < start2?"} -- "Có" --> N1(["Đoạn 1 nằm hẳn bên trái<br/>không xung đột"])
+    Q1 -- "Không" --> Q2{"end2 < start1?"}
+    Q2 -- "Có" --> N2(["Đoạn 2 nằm hẳn bên trái<br/>không xung đột"])
+    Q2 -- "Không" --> Y(["Hai đoạn giao nhau<br/>xung đột"])
+```
+
+Ví dụ `["01:15", "02:00"]` và `["02:00", "03:00"]`:
+
+```mermaid
+flowchart LR
+    A["01:15 → 02:00"] --> C["Chung mốc 02:00"]
+    B["02:00 → 03:00"] --> C
+    C --> R(["'02:00' < '02:00' sai ở cả hai phía<br/>→ true"])
+```
+
+### Các bước giải
+
+1. Nếu `event1[1] < event2[0]` (so sánh chuỗi), trả về `false`.
+2. Nếu `event2[1] < event1[0]`, trả về `false`.
+3. Ngược lại trả về `true`.
+
+Trong C#, dùng `string.CompareOrdinal` để so sánh theo mã ký tự, tránh ảnh hưởng của cài đặt ngôn ngữ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), chỉ vài phép so sánh chuỗi độ dài 5.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Hai đoạn đóng `[a, b]` và `[c, d]` giao nhau khi và chỉ khi `a ≤ d` và `c ≤ b`, hay tương đương `max(a, c) ≤ min(b, d)`.
+- Nghĩ theo **phần bù** (khi nào không giao) thường đơn giản hơn liệt kê mọi kiểu giao.
+- Định dạng có độ dài cố định, đệm số 0 (ngày giờ ISO, `HH:MM`) cho phép so sánh chuỗi thay cho so sánh số.
+- Đọc kỹ đầu mút đóng hay mở: nó quyết định dùng `<` hay `≤`.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các đoạn chồng lấn, dùng đúng điều kiện giao này sau khi sắp xếp.
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729): kiểm tra một lịch mới có xung đột với các lịch đã đặt.
+- [986. Interval List Intersections](02-hai-con-tro.md#p0986): tính phần giao của hai danh sách đoạn bằng hai con trỏ.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): tham lam để loại ít đoạn nhất cho hết chồng lấn.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p2452"></a>2452. Words Within Two Edits of Dictionary
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/words-within-two-edits-of-dictionary/) · [Lời giải 4 ngôn ngữ](../../medium/2452-words-within-two-edits-of-dictionary/)
+
+### Bài toán hỏi gì
+
+Có hai danh sách từ, tất cả cùng độ dài. Một lần sửa là thay một chữ cái bằng chữ khác. Hãy giữ lại (theo thứ tự ban đầu) những từ trong danh sách truy vấn có thể biến thành **một** từ nào đó của từ điển bằng tối đa hai lần sửa.
+
+### Cách nghĩ
+
+- Nhìn tên bài dễ nghĩ ngay tới khoảng cách sửa (edit distance) ở [72. Edit Distance](10-quy-hoach-dong.md#p0072) với chèn, xóa, thay. Nhưng ở đây **chỉ có thay**, và hai từ **cùng độ dài**, nên số lần sửa tối thiểu chính là **số vị trí khác nhau** (khoảng cách Hamming). Không cần quy hoạch động.
+- **Ước lượng kích thước:** tối đa 100 truy vấn, 100 từ trong từ điển, mỗi từ dài tối đa 100. So mọi cặp tốn khoảng 10⁶ phép so sánh ký tự: rất nhẹ. Vì vậy vét cạn là lời giải đúng đắn, không cần Trie dù nhãn bài có Trie.
+- **Cắt sớm:** chỉ cần biết số chỗ khác có vượt 2 hay không, nên dừng ngay khi thấy chỗ khác thứ ba. Và với mỗi truy vấn, dừng ngay khi tìm được một từ điển khớp.
+- Bài học ở đây là **đọc kỹ ràng buộc trước khi chọn cấu trúc dữ liệu**: đôi khi cách đơn giản nhất đã đủ nhanh.
+
+### Kiến thức cần có trước
+
+- Duyệt song song hai chuỗi theo chỉ số.
+- Khái niệm khoảng cách Hamming.
+- Thoát vòng lặp sớm (`break`, `any`, `some`).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: truy vấn `word`, từ điển có `wood`, `joke`, `moat`. So `word` với `wood`:
+
+```mermaid
+flowchart LR
+    P0["w = w<br/>khác: 0"] --> P1["o = o<br/>khác: 0"]
+    P1 --> P2["r ≠ o<br/>khác: 1"]
+    P2 --> P3["d = d<br/>khác: 1"]
+    P3 --> OK(["1 ≤ 2: giữ word"])
+```
+
+Quy trình cho mỗi truy vấn:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn q"] --> D["Lấy từ điển w kế tiếp"]
+    D --> C["Đếm vị trí q[i] ≠ w[i]<br/>dừng khi đếm vượt 2"]
+    C --> T{"Số chỗ khác ≤ 2?"}
+    T -- "Có" --> K(["Thêm q vào kết quả"])
+    T -- "Không" --> M{"Còn từ điển?"}
+    M -- "Còn" --> D
+    M -- "Hết" --> S(["Bỏ qua q"])
+```
+
+### Các bước giải
+
+1. Viết hàm `close(a, b)`: duyệt từng vị trí, đếm số chỗ khác, trả về `false` khi vượt 2.
+2. Với mỗi truy vấn theo thứ tự, nếu có từ điển `w` mà `close(q, w)` đúng thì thêm `q` vào kết quả.
+3. Trả về danh sách kết quả (giữ cả các truy vấn trùng nhau).
+
+### Độ phức tạp
+
+- **Thời gian:** O(q·d·n) trong trường hợp xấu nhất, khoảng 10⁶ thao tác.
+- **Bộ nhớ:** O(1) ngoài danh sách kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Chỉ có phép thay và cùng độ dài** thì khoảng cách sửa bằng khoảng cách Hamming: đừng dùng quy hoạch động không cần thiết.
+- Luôn **ước lượng số phép toán** từ ràng buộc; dưới khoảng 10⁷ thì vét cạn thường ổn.
+- **Thoát sớm** (ngưỡng 2, khớp đầu tiên) giúp vét cạn nhanh hơn nhiều trên thực tế.
+- Nhãn "Trie" của bài chỉ là một hướng khả dĩ (duyệt Trie với tối đa 2 lần "rẽ sai"), hữu ích khi từ điển rất lớn.
+
+### Bài nâng cao gợi ý
+
+- [72. Edit Distance](10-quy-hoach-dong.md#p0072): khoảng cách sửa đầy đủ với chèn, xóa, thay, cần quy hoạch động.
+- [461. Hamming Distance](05-toan-va-bit.md#p0461): khoảng cách Hamming giữa hai số nguyên bằng phép XOR.
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): nền tảng để làm phiên bản dùng Trie khi từ điển lớn.
+- [1638. Count Substrings That Differ by One Character](#p1638): đếm các cặp chuỗi con khác nhau đúng một ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, String, Trie)
+- [336. Palindrome Pairs](#p0336) (Array, String, Trie)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, String, Trie)
+
+---
+
+## <a id="p2468"></a>2468. Split Message Based on Limit
+
+**Độ khó:** Khó · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/split-message-based-on-limit/) · [Lời giải 4 ngôn ngữ](../../hard/2468-split-message-based-on-limit/)
+
+### Bài toán hỏi gì
+
+Cắt một tin nhắn thành nhiều phần, mỗi phần được gắn thêm hậu tố dạng `<i/k>` (số thứ tự và tổng số phần). Mọi phần sau khi gắn hậu tố phải dài đúng `limit` ký tự, riêng phần cuối được phép ngắn hơn. Cần dùng ít phần nhất; nếu không thể thì trả về danh sách rỗng.
+
+### Cách nghĩ
+
+- **Khó ở đâu?** Độ dài hậu tố phụ thuộc vào `k`, mà `k` lại phụ thuộc vào cách cắt: một vòng luẩn quẩn. Phải phá vòng này.
+- **Câu hỏi mở khóa:** nếu **biết trước `k`** thì sao? Khi đó hậu tố của phần `i` dài `3 + len(i) + len(k)` (ba ký tự `<`, `/`, `>` cộng số chữ số), nên phần `i` chứa đúng `limit − 3 − len(i) − len(k)` ký tự văn bản. Cách cắt bị ép hoàn toàn. Vậy chỉ cần **liệt kê `k`**.
+- **Sức chứa với `k` phần:** `room(k) = k · (limit − 3 − len(k)) − (len(1) + len(2) + ... + len(k))`. Giữ tổng số chữ số dưới dạng tổng cộng dồn, mỗi ứng viên `k` chỉ tốn O(1). Chọn `k` nhỏ nhất có `room(k) ≥ n`.
+- **Bẫy: `room(k)` không đơn điệu.** Khi `k` tăng thêm một chữ số (9 → 10, 99 → 100), **mọi** phần đều mất một ký tự chỗ trống, nên sức chứa có thể giảm đột ngột. Ví dụ 30 ký tự với `limit = 8`: 9 phần chỉ chứa 27 ký tự, nhưng 21 phần lại chứa vừa đủ 30. Vì vậy **không được tìm kiếm nhị phân** theo `k`; phải quét tuần tự.
+- **Khi nào dừng và trả về rỗng?** Nếu `3 + 2 · len(k) ≥ limit` thì ngay phần 1 cũng không còn chỗ cho văn bản, và `k` lớn hơn chỉ tệ hơn. Ngược lại, mỗi phần chứa ít nhất 1 ký tự, nên vòng quét chắc chắn dừng trước `k = n`.
+- **Phần cuối có rỗng không?** Không: với `k − 1` phần thì chưa đủ chỗ, mà `k − 1` phần đầu khi đánh số theo `k` còn ít chỗ hơn thế, nên phần thứ `k` luôn nhận ít nhất một ký tự.
+
+### Kiến thức cần có trước
+
+- Xử lý chuỗi: cắt chuỗi con, đếm số chữ số của một số.
+- Tư duy **liệt kê đại lượng ẩn** (enumeration): cố định một tham số khiến phần còn lại trở nên tầm thường.
+- Kỹ năng kiểm tra tính đơn điệu trước khi dùng tìm kiếm nhị phân, như [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp tìm `k`:
+
+```mermaid
+flowchart TD
+    S["k = 0, tổng chữ số = 0"] --> I["k = k + 1<br/>cộng len(k) vào tổng chữ số"]
+    I --> Q1{"3 + 2·len(k) ≥ limit?"}
+    Q1 -- "Có" --> E(["Trả về rỗng"])
+    Q1 -- "Không" --> Q2{"room(k) ≥ n?"}
+    Q2 -- "Chưa" --> I
+    Q2 -- "Đủ" --> B["Cắt tin nhắn với k phần"]
+```
+
+Vì sao không đơn điệu: ví dụ 30 ký tự, `limit = 8`.
+
+```mermaid
+flowchart LR
+    A["k = 9: hậu tố i/9 dài 5<br/>mỗi phần 3 ký tự<br/>sức chứa 27, thiếu"] --> B["k = 10..20: hậu tố dài 7 hoặc 6<br/>mỗi phần chỉ 1 hoặc 2 ký tự<br/>vẫn thiếu"]
+    B --> C["k = 21: 9 phần × 2 + 12 phần × 1<br/>sức chứa 30, vừa đủ"]
+```
+
+Với mẫu thứ hai, "short message" (13 ký tự) và `limit = 15`: `k = 1` chứa 10 ký tự (thiếu), `k = 2` chứa 20 (đủ), kết quả là `"short mess"` và `"age"` kèm hậu tố 1/2 và 2/2.
+
+### Các bước giải
+
+1. Với `k = 1, 2, ...`: cộng `len(k)` vào tổng chữ số; nếu `3 + 2 · len(k) ≥ limit` trả về rỗng; nếu `room(k) ≥ n` thì dừng.
+2. Với `i` từ 1 tới `k`: dựng hậu tố `<i/k>`, lấy tiếp `limit − len(hậu tố)` ký tự (phần cuối lấy phần còn lại), nối hậu tố vào và thêm vào kết quả.
+3. Trả về danh sách các phần.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k log k): tối đa `n` ứng viên, mỗi ứng viên O(1); khi dựng kết quả, phần văn bản tổng cộng `n` ký tự và mỗi hậu tố O(log k) ký tự.
+- **Bộ nhớ:** O(n + k log k) cho kết quả, O(1) phụ trợ.
+
+### Sau bài này bạn nên biết
+
+- Gặp vòng phụ thuộc ("kích thước phụ thuộc vào số lượng, số lượng phụ thuộc vào kích thước"), hãy **cố định một đại lượng** và liệt kê nó.
+- Luôn **kiểm tra tính đơn điệu** trước khi tìm kiếm nhị phân; các bước nhảy số chữ số (9 → 10) là nguồn phá đơn điệu kinh điển.
+- Có điều kiện dừng rõ ràng (`3 + 2 · len(k) ≥ limit`) để vòng lặp vô hạn không xảy ra.
+- Đếm số chữ số bằng tổng cộng dồn thay vì tính lại từ đầu mỗi lần.
+
+### Bài nâng cao gợi ý
+
+- [68. Text Justification](#p0068): căn đều văn bản, một bài cắt chuỗi theo độ dài dòng với nhiều trường hợp biên.
+- [2522. Partition String Into Substrings With Values at Most K](https://leetcode.com/problems/partition-string-into-substrings-with-values-at-most-k/): chia chuỗi thành ít đoạn nhất dưới một ràng buộc, giải bằng tham lam.
+
+### Bài liên quan (cùng tag)
+
+- [816. Ambiguous Coordinates](#p0816) (Enumeration, String)
+- [906. Super Palindromes](05-toan-va-bit.md#p0906) (Enumeration, String)
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Enumeration, String)
+- [1625. Lexicographically Smallest String After Applying Operations](#p1625) (Enumeration, String)
+- [1638. Count Substrings That Differ by One Character](#p1638) (Enumeration, String)
+- [1849. Splitting a String Into Descending Consecutive Values](09-quay-lui.md#p1849) (Enumeration, String)
+
+---
+
+## <a id="p2490"></a>2490. Circular Sentence
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/circular-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/2490-circular-sentence/)
+
+### Bài toán hỏi gì
+
+Một câu gồm các từ cách nhau đúng một dấu cách. Câu được gọi là "vòng tròn" nếu ký tự cuối của mỗi từ trùng ký tự đầu của từ kế tiếp, và ký tự cuối của từ cuối cùng trùng ký tự đầu của từ đầu tiên. Chữ hoa và chữ thường được coi là khác nhau. Hãy kiểm tra điều đó.
+
+### Cách nghĩ
+
+- **Cách tự nhiên:** tách câu thành danh sách từ, rồi so `words[i][-1]` với `words[(i + 1) % m][0]`. Đúng, O(n), nhưng tốn thêm bộ nhớ cho danh sách từ.
+- **Quan sát:** chỗ nối giữa hai từ chính là **dấu cách**. Ký tự ngay trước dấu cách là cuối từ trước, ký tự ngay sau là đầu từ sau. Vậy chỉ cần nhìn hai hàng xóm của mỗi dấu cách.
+- Chỗ nối "vòng" từ từ cuối về từ đầu không có dấu cách nào, nhưng nó tương ứng với **ký tự đầu tiên và ký tự cuối cùng của cả câu**.
+- Câu chỉ có một từ cũng tự nhiên được xử lý: không có dấu cách, chỉ còn phép so đầu cuối.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo chỉ số và so sánh ký tự.
+- Biết rằng so sánh ký tự phân biệt hoa thường theo mặc định.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ câu `"ab ba"`: đầu câu `a`, cuối câu `a`, khớp. Dấu cách ở vị trí 2 có hàng xóm `b` và `b`, khớp. Kết quả đúng.
+
+```mermaid
+flowchart TD
+    S["Câu đầu vào"] --> Q0{"ký tự đầu = ký tự cuối?"}
+    Q0 -- "Không" --> F(["false"])
+    Q0 -- "Có" --> L["Duyệt từng vị trí i"]
+    L --> Q1{"sentence[i] là dấu cách?"}
+    Q1 -- "Không" --> N["i tiếp theo"]
+    Q1 -- "Có" --> Q2{"sentence[i-1] = sentence[i+1]?"}
+    Q2 -- "Không" --> F
+    Q2 -- "Có" --> N
+    N --> L
+    L -- "Hết chuỗi" --> T(["true"])
+```
+
+### Các bước giải
+
+1. Nếu ký tự đầu khác ký tự cuối của câu, trả về `false`.
+2. Duyệt mọi vị trí `i`; nếu `sentence[i]` là dấu cách mà `sentence[i - 1] != sentence[i + 1]` thì trả về `false`.
+3. Trả về `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) với n là độ dài câu.
+- **Bộ nhớ:** O(1), không cần tách từ.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài về "từ" có thể giải trực tiếp trên chuỗi bằng cách nhìn vào **ranh giới** (dấu cách) thay vì tách mảng.
+- Điều kiện vòng tròn thường quy về so sánh phần tử đầu với phần tử cuối.
+- Đề đảm bảo không có dấu cách ở đầu/cuối và không có hai dấu cách liền nhau, nên `i - 1` và `i + 1` luôn hợp lệ; nếu không có đảm bảo đó cần kiểm tra biên.
+
+### Bài nâng cao gợi ý
+
+- [58. Length of Last Word](#p0058): làm việc với ranh giới từ ở cuối chuỗi.
+- [151. Reverse Words in a String](02-hai-con-tro.md#p0151): tách và đảo thứ tự từ, cần xử lý dấu cách cẩn thận hơn.
+- [1859. Sorting the Sentence](01-mang-va-bang-bam.md#p1859): một bài dễ khác về thao tác trên các từ của câu.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2496"></a>2496. Maximum Value of a String in an Array
+
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-a-string-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2496-maximum-value-of-a-string-in-an-array/)
+
+### Bài toán hỏi gì
+
+Mỗi chuỗi trong danh sách (gồm chữ số và chữ cái thường) có một "giá trị": nếu chuỗi chỉ toàn chữ số thì giá trị là số nguyên mà nó biểu diễn, còn lại thì giá trị là độ dài chuỗi. Trả về giá trị lớn nhất.
+
+### Cách nghĩ
+
+- Đây là bài mô phỏng trực tiếp: tính giá trị từng chuỗi theo đúng quy tắc rồi lấy max. Không có thuật toán ẩn nào.
+- Điểm cần cẩn thận nằm ở **phân loại** chuỗi:
+  - `"00012"` toàn chữ số nên giá trị là **12**, số 0 đứng đầu không làm hỏng việc đổi sang số.
+  - `"alic3"` có chữ cái nên giá trị là **độ dài** 5, dù có chứa chữ số.
+- Kiểm tra "toàn chữ số" nên dùng phép kiểm tra rõ ràng (biểu thức chính quy `^[0-9]+$`, `isdigit`, `char.IsAsciiDigit`) thay vì "thử đổi sang số rồi bắt lỗi", vì một số hàm đổi số (như `parseInt` trong JS) chấp nhận chuỗi kiểu `"12abc"`.
+- Độ dài chuỗi tối đa 9 nên số tối đa là 999 999 999, vừa kiểu số nguyên 32 bit.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng chuỗi, lấy độ dài chuỗi.
+- Chuyển chuỗi chữ số sang số nguyên và kiểm tra một ký tự có phải chữ số không.
+
+### Ý tưởng và sơ đồ
+
+Với `["alic3", "bob", "3", "4", "00000"]`: giá trị lần lượt là 5, 3, 3, 4, 0, nên đáp án 5.
+
+```mermaid
+flowchart TD
+    S["Lấy chuỗi s"] --> Q{"Mọi ký tự của s là chữ số?"}
+    Q -- "Có" --> N["giá trị = số nguyên của s<br/>ví dụ '00012' → 12"]
+    Q -- "Không" --> L["giá trị = độ dài s<br/>ví dụ 'alic3' → 5"]
+    N --> M["best = max(best, giá trị)"]
+    L --> M
+    M --> S
+```
+
+### Các bước giải
+
+1. Đặt `best = 0`.
+2. Với mỗi chuỗi `s`: nếu mọi ký tự là chữ số thì `v = int(s)`, ngược lại `v = len(s)`.
+3. Cập nhật `best = max(best, v)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các chuỗi).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài mô phỏng dễ sai ở **ranh giới phân loại**, hãy tự nghĩ ra ví dụ như `"0"`, `"00"`, `"a"` để thử.
+- Hiểu hành vi của hàm đổi chuỗi sang số trong từng ngôn ngữ: `parseInt("12abc")` trả về 12 trong JS, còn `int("12abc")` báo lỗi trong Python.
+- Số 0 ở đầu không ảnh hưởng tới giá trị số.
+
+### Bài nâng cao gợi ý
+
+- [8. String to Integer (atoi)](#p0008): đổi chuỗi sang số với đầy đủ quy tắc về dấu, khoảng trắng và tràn số.
+- [1805. Number of Different Integers in a String](01-mang-va-bang-bam.md#p1805): tách các số trong chuỗi, xử lý số 0 đứng đầu.
+- [1903. Largest Odd Number in String](#p1903): suy luận về giá trị số trực tiếp trên chuỗi chữ số.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)

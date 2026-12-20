@@ -164,6 +164,10 @@ flowchart TD
 | 2265 | [Count Nodes Equal to Average of Subtree](#p2265) | Trung bình | Post-order DFS returning (sum, size) |
 | 2331 | [Evaluate Boolean Binary Tree](#p2331) | Dễ | Post-order DFS |
 | 2385 | [Amount of Time for Binary Tree to Be Infected](#p2385) | Trung bình | Parent map, then BFS from the start node |
+| 2415 | [Reverse Odd Levels of Binary Tree](#p2415) | Trung bình | DFS over mirror-image node pairs, swapping values on odd levels |
+| 2458 | [Height of Binary Tree After Subtree Removal Queries](#p2458) | Khó | Per-depth top two heights after one DFS/BFS pass |
+| 2471 | [Minimum Number of Operations to Sort a Binary Tree by Level](#p2471) | Trung bình | Level-order BFS, then count permutation cycles per level |
+| 2476 | [Closest Nodes Queries in a Binary Search Tree](#p2476) | Trung bình | In-order traversal to a sorted array, then binary search per query |
 
 ---
 
@@ -2516,10 +2520,10 @@ Mỗi bước đi xuống một tầng, và mỗi bước tốn O(log n) để �
 
 - [1457. Pseudo-Palindromic Paths in a Binary Tree](#p1457) (Binary Tree, Bit Manipulation, Tree)
 - [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Binary Search, Bit Manipulation, Tree)
+- [2476. Closest Nodes Queries in a Binary Search Tree](#p2476) (Binary Search, Binary Tree, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Tree)
 - [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Tree)
-- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Tree)
 
 ---
 
@@ -9656,11 +9660,11 @@ stateDiagram-v2
 ### Bài liên quan (cùng tag)
 
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Math, Tree)
+- [2440. Create Components With Same Value](14-do-thi-bfs-dfs.md#p2440) (Array, Depth-First Search, Math, Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
 - [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Tree)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
 - [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Math, Number Theory)
-- [1110. Delete Nodes And Return Forest](#p1110) (Array, Depth-First Search, Tree)
 
 ---
 
@@ -9747,10 +9751,10 @@ flowchart TD
 
 - [653. Two Sum IV - Input is a BST](#p0653) (Binary Search Tree, Binary Tree, Depth-First Search, Hash Table, Tree)
 - [1110. Delete Nodes And Return Forest](#p1110) (Array, Binary Tree, Depth-First Search, Hash Table, Tree)
+- [2476. Closest Nodes Queries in a Binary Search Tree](#p2476) (Array, Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Hash Table, Tree)
-- [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Hash Table, Tree)
 
 ---
 
@@ -10420,3 +10424,352 @@ Lưu ý phút 1 có nút 1: đó là bước **đi lên cha**, thứ mà duyệt
 - [987. Vertical Order Traversal of a Binary Tree](#p0987) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [1261. Find Elements in a Contaminated Binary Tree](#p1261) (Binary Tree, Breadth-First Search, Depth-First Search, Hash Table, Tree)
+
+---
+
+## <a id="p2415"></a>2415. Reverse Odd Levels of Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-odd-levels-of-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/2415-reverse-odd-levels-of-binary-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân hoàn hảo (mọi tầng đều đầy), đảo ngược thứ tự các **giá trị** trên mỗi tầng lẻ (gốc là tầng 0) rồi trả về gốc. Hình dạng cây giữ nguyên, chỉ giá trị di chuyển.
+
+### Cách nghĩ
+
+- **Cách trực tiếp:** duyệt BFS theo tầng, gom các nút của tầng lẻ vào một danh sách, đảo ngược giá trị trong danh sách đó. Chạy được, O(n), nhưng cần danh sách cho cả tầng (tầng cuối chiếm một nửa số nút).
+- **Câu hỏi then chốt:** "đảo ngược một tầng" thực chất làm gì với từng nút? Nút thứ k từ trái **đổi giá trị** với nút thứ k từ phải. Hai nút đó là **ảnh gương** của nhau qua trục giữa của cây.
+- Ảnh gương có cấu trúc đệ quy rất gọn, giống bài kiểm tra cây đối xứng ([101. Symmetric Tree](#p0101)): nếu `a` và `b` là cặp gương thì các con của chúng ghép cặp thành `(a.left, b.right)` và `(a.right, b.left)`.
+- Vậy chỉ cần đi song song theo từng **cặp gương**, bắt đầu từ `(root.left, root.right)` ở tầng 1, và hoán đổi giá trị khi tầng là số lẻ. Mỗi nút (trừ gốc) thuộc đúng một cặp, nên không có hoán đổi nào bị làm hai lần.
+- Cây hoàn hảo đảm bảo `a` rỗng thì `b` cũng rỗng, nên điều kiện dừng đơn giản.
+
+### Kiến thức cần có trước
+
+- Duyệt cây bằng ngăn xếp hoặc đệ quy ([94. Binary Tree Inorder Traversal](#p0094), [104. Maximum Depth of Binary Tree](#p0104)).
+- Ý tưởng duyệt hai cây "gương" song song ([101. Symmetric Tree](#p0101)).
+- Duyệt theo tầng bằng hàng đợi ([102. Binary Tree Level Order Traversal](#p0102)) cho cách làm thay thế.
+
+### Ý tưởng và sơ đồ
+
+Cây `[1, 2, 3, 4, 5, 6, 7, 8, ..., 15]`. Ở tầng 1, cặp gương `(2, 3)` đổi giá trị. Ở tầng 3, các cặp gương là `(8, 15)`, `(9, 14)`, `(10, 13)`, `(11, 12)`: hoán đổi hết các cặp này chính là đảo ngược cả tầng.
+
+```mermaid
+flowchart TD
+    P1["Cặp (2, 3), tầng 1<br/>lẻ: đổi giá trị"] --> P2["Cặp (4, 7), tầng 2<br/>chẵn: giữ"]
+    P1 --> P3["Cặp (5, 6), tầng 2<br/>chẵn: giữ"]
+    P2 --> P4["(8, 15) đổi"]
+    P2 --> P5["(9, 14) đổi"]
+    P3 --> P6["(10, 13) đổi"]
+    P3 --> P7["(11, 12) đổi"]
+```
+
+Chú ý: cặp `(4, 7)` sinh ra `(4.left, 7.right) = (8, 15)` và `(4.right, 7.left) = (9, 14)`. Ghép chéo trái với phải là điều giữ cho hai nút luôn đối xứng.
+
+Xử lý một cặp lấy ra từ ngăn xếp:
+
+```mermaid
+flowchart TD
+    S["Lấy (a, b, tầng)"] --> Q0{"a rỗng?"}
+    Q0 -- "Có" --> K["Bỏ qua"]
+    Q0 -- "Không" --> Q1{"tầng lẻ?"}
+    Q1 -- "Có" --> W["Đổi a.val và b.val"]
+    Q1 -- "Không" --> PU
+    W --> PU["Đẩy (a.left, b.right) và<br/>(a.right, b.left), tầng + 1"]
+```
+
+### Các bước giải
+
+1. Đẩy `(root.left, root.right, 1)` vào ngăn xếp.
+2. Lấy `(a, b, tầng)`; nếu `a` rỗng thì bỏ qua.
+3. Nếu tầng lẻ, hoán đổi `a.val` và `b.val`.
+4. Đẩy `(a.left, b.right, tầng + 1)` và `(a.right, b.left, tầng + 1)`.
+5. Ngăn xếp rỗng thì trả về `root`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút thuộc đúng một cặp.
+- **Bộ nhớ:** O(n) cho ngăn xếp trong trường hợp xấu nhất; với đệ quy chỉ O(log n) vì cây hoàn hảo có chiều cao log n.
+
+### Sau bài này bạn nên biết
+
+- "Đảo ngược một dãy" tương đương "hoán đổi từng cặp đối xứng". Trên cây, cặp đối xứng là **cặp gương**, và có công thức con rõ ràng.
+- Duyệt **hai nút song song** là kỹ thuật mạnh: so sánh cây đối xứng, gộp hai cây, kiểm tra hai cây giống nhau.
+- Đổi giá trị thay vì đổi con trỏ giúp giữ nguyên hình dạng cây, đúng như đề yêu cầu.
+- Tầng được đánh số từ 0; nhầm chẵn/lẻ là lỗi phổ biến.
+
+### Bài nâng cao gợi ý
+
+- [101. Symmetric Tree](#p0101): kiểm tra cây đối xứng, cùng kiểu duyệt cặp gương.
+- [226. Invert Binary Tree](#p0226): lật cả cây bằng cách đổi con trỏ thay vì đổi giá trị.
+- [116. Populating Next Right Pointers in Each Node](#p0116): cây hoàn hảo, nối các nút cùng tầng; luyện thêm thao tác theo tầng.
+- [617. Merge Two Binary Trees](#p0617): duyệt song song hai cây khác nhau.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p2458"></a>2458. Height of Binary Tree After Subtree Removal Queries
+
+**Độ khó:** Khó · **Tag:** Array, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/height-of-binary-tree-after-subtree-removal-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2458-height-of-binary-tree-after-subtree-removal-queries/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân có các giá trị khác nhau từ 1 đến n và một danh sách truy vấn. Mỗi truy vấn chỉ vào một nút (không phải gốc): hãy tưởng tượng cắt bỏ toàn bộ cây con gốc tại nút đó và cho biết chiều cao của phần cây còn lại (số cạnh trên đường dài nhất từ gốc). Các truy vấn độc lập: sau mỗi truy vấn cây trở lại nguyên vẹn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, duyệt lại cả cây và bỏ qua nút bị cắt: O(n·q), tới 10¹⁰ phép toán khi n, q cỡ 10⁵. Quá chậm.
+- **Đổi góc nhìn: nhìn theo từng tầng.** Một đường đi từ gốc xuống mà chạm tới độ sâu `d` thì đi qua **đúng một** nút ở độ sâu `d`. Đường dài nhất đi qua nút `u` có độ dài `depth(u) + height(u)` (đi xuống tới `u`, rồi xuống tiếp đến lá sâu nhất trong cây con của `u`).
+- **Khi cắt nút `v` ở độ sâu `d`**, chỉ các đường đi qua `v` biến mất. Còn lại:
+  - các đường qua **nút khác cùng tầng `d`**: không bị ảnh hưởng, đóng góp `d + height(u)`;
+  - các đường **không chạm tới tầng `d`**: dài tối đa `d − 1`, và giá trị này luôn đạt được vì cha của `v` (ở tầng `d − 1`) vẫn còn.
+- Vậy đáp án = `max(giá trị lớn nhất của tầng d khi bỏ v, d − 1)`.
+- **"Lớn nhất khi bỏ đi một phần tử"** là mẫu quen thuộc: chỉ cần lưu **hai giá trị lớn nhất** của mỗi tầng và nút giữ giá trị lớn nhất. Nếu `v` chính là nút giữ giá trị lớn nhất thì dùng giá trị lớn thứ hai, ngược lại dùng giá trị lớn nhất.
+- Một lần duyệt cây để tính độ sâu và chiều cao, sau đó mỗi truy vấn trả lời trong O(1).
+
+### Kiến thức cần có trước
+
+- Độ sâu và chiều cao của nút, như [104. Maximum Depth of Binary Tree](#p0104).
+- Duyệt theo tầng (BFS) như [102. Binary Tree Level Order Traversal](#p0102), và tính chiều cao từ dưới lên.
+- Mẫu "giữ hai giá trị lớn nhất" để trả lời câu hỏi "lớn nhất trừ một phần tử".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây `[5, 8, 9, 2, 1, 3, 7, 4, 6]`. Ghi `depth + height` cho từng nút theo tầng:
+
+```mermaid
+flowchart TD
+    N5["5<br/>tầng 0: 0 + 3 = 3"] --> N8["8<br/>tầng 1: 1 + 2 = 3"]
+    N5 --> N9["9<br/>tầng 1: 1 + 1 = 2"]
+    N8 --> N2["2<br/>tầng 2: 2 + 1 = 3"]
+    N8 --> N1["1<br/>tầng 2: 2 + 0 = 2"]
+    N9 --> N3["3<br/>tầng 2: 2 + 0 = 2"]
+    N9 --> N7["7<br/>tầng 2: 2 + 0 = 2"]
+    N2 --> N4["4<br/>tầng 3: 3 + 0 = 3"]
+    N2 --> N6["6<br/>tầng 3: 3 + 0 = 3"]
+```
+
+Tầng 1 có lớn nhất 3 (nút 8), lớn thứ hai 2. Cắt nút 8: đáp án `max(2, 0) = 2`. Cắt nút 2 ở tầng 2: lớn nhất của tầng là 3 do chính nút 2 giữ, nên dùng lớn thứ hai là 2, đáp án `max(2, 1) = 2`. Cắt nút 4 ở tầng 3: nút 6 vẫn cho 3, đáp án 3.
+
+Quy trình trả lời một truy vấn:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn v, d = depth(v)"] --> C{"v là nút giữ best1[d]?"}
+    C -- "Có" --> B2["other = best2[d]"]
+    C -- "Không" --> B1["other = best1[d]"]
+    B2 --> M(["Trả về max(other, d − 1)"])
+    B1 --> M
+```
+
+### Các bước giải
+
+1. BFS từ gốc: ghi độ sâu mỗi nút và thứ tự duyệt (cha luôn đứng trước con).
+2. Duyệt thứ tự đó **ngược lại** để tính chiều cao (tính theo cạnh, lá có chiều cao 0) mà không cần đệ quy.
+3. Với mỗi tầng `d`, lưu `best1[d]`, nút đạt `best1[d]`, và `best2[d]` của đại lượng `d + height`.
+4. Mỗi truy vấn: chọn `best2[d]` nếu `v` là nút đạt `best1[d]`, ngược lại `best1[d]`; trả về max với `d − 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q): một lần duyệt cây, mỗi truy vấn O(1).
+- **Bộ nhớ:** O(n) cho độ sâu, chiều cao và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **Tiền xử lý rồi trả lời truy vấn O(1)** là cách thoát khỏi O(n·q) khi các truy vấn độc lập.
+- Mẫu **"top 2"**: muốn biết giá trị lớn nhất sau khi loại một phần tử bất kỳ, chỉ cần lưu hai giá trị lớn nhất và ai giữ giá trị lớn nhất.
+- Trong cây, mọi đường từ gốc chạm tới tầng `d` đi qua đúng một nút của tầng đó: đây là cách chia bài toán theo tầng rất mạnh.
+- Cây có thể suy biến thành đường thẳng dài 10⁵ nút: tránh đệ quy sâu (đặc biệt trong Python), dùng BFS và duyệt ngược như trên.
+- Đừng quên trường hợp tầng chỉ có một nút: đáp án lúc đó là `d − 1`.
+
+### Bài nâng cao gợi ý
+
+- [543. Diameter of Binary Tree](#p0543): kết hợp chiều cao hai nhánh tại mỗi nút.
+- [310. Minimum Height Trees](14-do-thi-bfs-dfs.md#p0310): chiều cao của cây khi đổi gốc.
+- [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834): kỹ thuật đổi gốc (rerooting) để trả lời cho mọi nút trong O(n).
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p2471"></a>2471. Minimum Number of Operations to Sort a Binary Tree by Level
+
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-sort-a-binary-tree-by-level/) · [Lời giải 4 ngôn ngữ](../../medium/2471-minimum-number-of-operations-to-sort-a-binary-tree-by-level/)
+
+### Bài toán hỏi gì
+
+Một thao tác là đổi chỗ giá trị của hai nút **cùng tầng** trong cây nhị phân (mọi giá trị đều khác nhau). Tìm số thao tác ít nhất để mỗi tầng, đọc từ trái sang phải, tăng dần.
+
+### Cách nghĩ
+
+- **Tách bài toán:** một phép đổi chỗ không bao giờ trộn hai tầng, nên các tầng **độc lập** với nhau. Đáp án là tổng của từng tầng. Lấy từng tầng bằng BFS theo tầng.
+- **Bài con:** ít phép đổi chỗ nhất để sắp xếp một dãy các số khác nhau. Thử tham lam "đưa phần tử nhỏ nhất về đúng chỗ" thì đúng nhưng cần lập luận; cách nhìn rõ ràng hơn là qua **hoán vị**.
+- **Câu hỏi mở khóa:** mỗi phần tử cần đi về vị trí nào? Gọi `target[i]` là chỉ số của `vals[i]` sau khi sắp xếp. `target` là một hoán vị, và mọi hoán vị tách thành các **chu trình** rời nhau.
+- Một chu trình độ dài `L` cần **đúng `L − 1`** phép đổi: mỗi lần đổi đưa một phần tử về nhà, lần cuối đưa cùng lúc hai phần tử. Không thể ít hơn, vì mỗi phép đổi chỉ tăng số chu trình lên tối đa 1, mà dãy đã sắp xếp có `n` chu trình (mỗi phần tử tự là một chu trình).
+- Vậy số phép đổi của một tầng = `kích thước tầng − số chu trình`.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo tầng bằng BFS: [102. Binary Tree Level Order Traversal](#p0102).
+- Sắp xếp chỉ số theo giá trị (argsort).
+- Khái niệm hoán vị và chu trình của hoán vị.
+
+### Ý tưởng và sơ đồ
+
+Một tầng có giá trị `[7, 6, 8, 5]`. Sắp xếp được `[5, 6, 7, 8]`, nên `target = [2, 1, 3, 0]`:
+
+```mermaid
+flowchart LR
+    P0["vị trí 0 (7)"] --> P2["vị trí 2 (8)"]
+    P2 --> P3["vị trí 3 (5)"]
+    P3 --> P0
+    P1["vị trí 1 (6)"] --> P1
+```
+
+Chu trình `0 → 2 → 3 → 0` dài 3 cần 2 phép đổi; chu trình `1 → 1` dài 1 cần 0. Tầng này tốn 2 phép đổi.
+
+Quy trình cho cả cây:
+
+```mermaid
+flowchart TD
+    S["level = [root]"] --> Q{"level rỗng?"}
+    Q -- "Không" --> V["Lấy giá trị các nút trong tầng"]
+    V --> T["Tính target bằng sắp xếp chỉ số"]
+    T --> C["Đi các chu trình, cộng L − 1 cho mỗi chu trình"]
+    C --> N["level = các con của tầng hiện tại"] --> Q
+    Q -- "Có" --> R(["Trả về tổng"])
+```
+
+### Các bước giải
+
+1. BFS: giữ danh sách các nút của tầng hiện tại.
+2. Với mỗi tầng, sắp xếp chỉ số theo giá trị để có `target[i]`.
+3. Dùng mảng đánh dấu, đi theo `target` để tìm từng chu trình, cộng `độ dài − 1`.
+4. Chuyển sang tầng con, lặp lại; trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), mỗi tầng được sắp xếp một lần.
+- **Bộ nhớ:** O(w) với `w` là độ rộng tầng lớn nhất.
+
+### Sau bài này bạn nên biết
+
+- **Số phép đổi chỗ tối thiểu để sắp xếp dãy phân biệt = n − số chu trình** của hoán vị. Đây là kết quả dùng lại rất nhiều.
+- Nếu đề hỏi phép đổi chỗ **kề nhau** thì đáp án khác hẳn: đó là số **nghịch thế**.
+- Khi các phần của bài toán độc lập (ở đây là các tầng), giải riêng rồi cộng lại.
+- Cẩn thận khi giá trị có thể trùng nhau: khi đó hoán vị đích không duy nhất và công thức chu trình cần thêm lập luận.
+
+### Bài nâng cao gợi ý
+
+- [765. Couples Holding Hands](11-tham-lam.md#p0765): số phép đổi chỗ tối thiểu, cũng đếm bằng chu trình (hoặc union-find).
+- [1609. Even Odd Tree](#p1609): kiểm tra tính chất tăng/giảm trên từng tầng của cây.
+- [103. Binary Tree Zigzag Level Order Traversal](#p0103): duyệt tầng zigzag, luyện thêm BFS theo tầng.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Tree)
+- [102. Binary Tree Level Order Traversal](#p0102) (Binary Tree, Breadth-First Search, Tree)
+- [103. Binary Tree Zigzag Level Order Traversal](#p0103) (Binary Tree, Breadth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Tree)
+- [107. Binary Tree Level Order Traversal II](#p0107) (Binary Tree, Breadth-First Search, Tree)
+
+---
+
+## <a id="p2476"></a>2476. Closest Nodes Queries in a Binary Search Tree
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/2476-closest-nodes-queries-in-a-binary-search-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân tìm kiếm (BST) và danh sách truy vấn. Với mỗi giá trị truy vấn `q`, trả về cặp gồm giá trị lớn nhất trong cây không vượt quá `q` và giá trị nhỏ nhất trong cây không nhỏ hơn `q`; thiếu bên nào thì ghi `-1` cho bên đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, đi từ gốc xuống như tìm kiếm trong BST, vừa đi vừa ghi nhận ứng viên "sàn" và "trần". Mỗi truy vấn tốn O(chiều cao). Nghe có vẻ là O(log n), nhưng đề **không hứa cây cân bằng**: một cây lệch hẳn về một phía có chiều cao n, và với 10⁵ truy vấn ta rơi vào O(n · m), quá chậm.
+- **Câu hỏi mở khóa:** điều gì của BST thật sự có ích ở đây? Không phải hình dạng cây, mà là **thứ tự**. Duyệt trung thứ tự (in-order) một BST cho ra dãy giá trị **đã sắp xếp tăng dần**.
+- Khi đã có mảng sắp xếp, "giá trị lớn nhất ≤ q" và "giá trị nhỏ nhất ≥ q" chính là hai hàng xóm của vị trí chèn `q`, tìm bằng **tìm kiếm nhị phân** trong O(log n), bất kể cây ban đầu méo mó ra sao.
+- Đây là một kiểu "đổi cấu trúc dữ liệu": trả giá O(n) một lần để chuyển sang dạng dễ truy vấn hơn, rồi mỗi truy vấn chỉ còn O(log n).
+
+### Kiến thức cần có trước
+
+- Tính chất BST và duyệt trung thứ tự, xem [94. Binary Tree Inorder Traversal](#p0094) và [98. Validate Binary Search Tree](#p0098).
+- Tìm kiếm nhị phân tìm vị trí chèn (cận dưới, `lower_bound`), xem [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Duyệt cây bằng ngăn xếp thay cho đệ quy, để không tràn ngăn xếp khi cây sâu tới 10⁵ tầng.
+
+### Ý tưởng và sơ đồ
+
+Hai pha: làm phẳng cây thành mảng, rồi trả lời từng truy vấn bằng tìm kiếm nhị phân.
+
+```mermaid
+flowchart LR
+    T["BST bất kỳ<br/>(có thể lệch)"] -- "duyệt in-order<br/>O(n)" --> A["Mảng tăng dần<br/>vals"]
+    A --> Q["Mỗi truy vấn q:<br/>tìm i đầu tiên với vals[i] ≥ q<br/>O(log n)"]
+    Q --> R(["[sàn, trần]"])
+```
+
+Ví dụ `vals = [1, 2, 4, 6, 9, 13, 14, 15]`, truy vấn `q = 5`: vị trí chèn là `i = 3` (giá trị 6). Vì `vals[3] ≠ 5`, sàn là phần tử đứng trước, `vals[2] = 4`; trần là `vals[3] = 6`. Kết quả `[4, 6]`.
+
+```mermaid
+flowchart TD
+    S["i = vị trí đầu tiên có vals[i] ≥ q"] --> E{"i < n và vals[i] = q?"}
+    E -- "Có" --> X(["[q, q]"])
+    E -- "Không" --> L{"i > 0?"}
+    L -- "Có" --> L1["sàn = vals[i − 1]"]
+    L -- "Không" --> L2["sàn = −1"]
+    L1 --> H{"i < n?"}
+    L2 --> H
+    H -- "Có" --> H1(["trần = vals[i]"])
+    H -- "Không" --> H2(["trần = −1"])
+```
+
+Chỉ cần **một** lần tìm kiếm nhị phân cho cả hai đầu: trần là `vals[i]`, sàn là `vals[i]` nếu trùng `q`, ngược lại là phần tử ngay trước.
+
+### Các bước giải
+
+1. Duyệt in-order bằng ngăn xếp, thu các giá trị vào mảng `vals` (tự động tăng dần).
+2. Với mỗi truy vấn `q`, tìm nhị phân chỉ số `i` nhỏ nhất có `vals[i] ≥ q`.
+3. Nếu `i < n` và `vals[i] = q`, ghi `[q, q]`.
+4. Ngược lại, sàn = `vals[i − 1]` (hoặc `−1` nếu `i = 0`), trần = `vals[i]` (hoặc `−1` nếu `i = n`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m log n): duyệt cây một lần, mỗi truy vấn một lần tìm nhị phân.
+- **Bộ nhớ:** O(n) cho mảng giá trị và ngăn xếp duyệt.
+
+### Sau bài này bạn nên biết
+
+- Độ phức tạp "O(log n) trên BST" chỉ đúng khi cây **cân bằng**. Đọc kỹ đề: nếu không có lời hứa đó, hãy làm phẳng cây.
+- In-order của BST = mảng đã sắp xếp. Rất nhiều bài BST trở thành bài mảng sau bước này.
+- Một lần `lower_bound` cho ra cả sàn lẫn trần; cẩn thận hai biên `i = 0` và `i = n`.
+- Với cây sâu, ưu tiên duyệt lặp bằng ngăn xếp để tránh tràn ngăn xếp đệ quy (đặc biệt trong Python).
+
+### Bài nâng cao gợi ý
+
+- [700. Search in a Binary Search Tree](#p0700): thao tác tìm kiếm cơ bản trên BST, nền tảng cho cách đi theo nhánh.
+- [530. Minimum Absolute Difference in BST](#p0530): cũng khai thác in-order để biến cây thành dãy tăng.
+- [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035): tìm vị trí chèn, đúng phép tìm nhị phân dùng cho mỗi truy vấn.
+- [230. Kth Smallest Element in a BST](#p0230): duyệt in-order lặp và dừng sớm ở phần tử thứ k.
+
+### Bài liên quan (cùng tag)
+
+- [1932. Merge BSTs to Create Single BST](#p1932) (Array, Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Search Tree, Binary Tree, Tree)
+- [230. Kth Smallest Element in a BST](#p0230) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)

@@ -97,6 +97,8 @@ flowchart TD
 | 2289 | [Steps to Make Array Non-decreasing](#p2289) | Trung bình | Monotonic stack storing the step each value is removed |
 | 2334 | [Subarray With Elements Greater Than Varying Threshold](#p2334) | Khó | Monotonic stack: widest window per minimum |
 | 2375 | [Construct Smallest Number From DI String](#p2375) | Trung bình | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
+| 2434 | [Using a Robot to Print the Lexicographically Smallest String](#p2434) | Trung bình | Greedy stack with suffix minimums |
+| 2454 | [Next Greater Element IV](#p2454) | Khó | Two monotonic stacks (waiting for first and second greater) |
 
 ---
 
@@ -1318,9 +1320,9 @@ flowchart LR
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Ordered Set, Stack)
 - [1574. Shortest Subarray to be Removed to Make Array Sorted](02-hai-con-tro.md#p1574) (Array, Binary Search, Monotonic Stack, Stack)
 - [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Binary Search, Monotonic Stack, Stack)
+- [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
-- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -2153,7 +2155,7 @@ flowchart TD
 - [769. Max Chunks To Make Sorted](#p0769) (Array, Monotonic Stack, Sorting, Stack)
 - [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
 - [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Monotonic Stack, Sorting, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [2454. Next Greater Element IV](#p2454) (Array, Monotonic Stack, Sorting, Stack)
 
 ---
 
@@ -4084,12 +4086,12 @@ Kết quả `[2, 1, 1.5, -1]`. Ở xe 0, ứng viên đúng là xe 3, đầu đo
 
 ### Bài liên quan (cùng tag)
 
+- [2454. Next Greater Element IV](#p2454) (Array, Heap (Priority Queue), Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [150. Evaluate Reverse Polish Notation](#p0150) (Array, Math, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
-- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -5206,3 +5208,173 @@ Với `"DDD"`: đẩy 1, 2, 3, 4 rồi mới lấy ra một lần, được `432
 - [921. Minimum Add to Make Parentheses Valid](#p0921) (Greedy, Stack, String)
 - [936. Stamping The Sequence](04-xu-ly-chuoi.md#p0936) (Greedy, Stack, String)
 - [1081. Smallest Subsequence of Distinct Characters](#p1081) (Greedy, Stack, String)
+
+---
+
+## <a id="p2434"></a>2434. Using a Robot to Print the Lexicographically Smallest String
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/using-a-robot-to-print-the-lexicographically-smallest-string/) · [Lời giải 4 ngôn ngữ](../../medium/2434-using-a-robot-to-print-the-lexicographically-smallest-string/)
+
+### Bài toán hỏi gì
+
+Robot có một chuỗi phụ `t` ban đầu rỗng. Mỗi bước nó có thể chuyển ký tự **đầu** của `s` vào **cuối** `t`, hoặc lấy ký tự **cuối** của `t` ghi ra giấy. Khi cả hai chuỗi đều rỗng, chuỗi trên giấy phải nhỏ nhất theo thứ tự từ điển. Trả về chuỗi đó.
+
+### Cách nghĩ
+
+- **Nhận diện cấu trúc:** `t` chỉ thêm và lấy ở cùng một đầu, nên `t` là **ngăn xếp**. Bài toán trở thành: với thứ tự đẩy cố định (thứ tự của `s`), chọn thời điểm bật ra để dãy bật ra nhỏ nhất.
+- **Ngây thơ:** thử mọi cách xen kẽ đẩy và bật: số khả năng tăng theo hàm mũ (số Catalan). Không khả thi.
+- **Tư duy tham lam theo từng vị trí:** chuỗi nhỏ nhất từ điển được quyết định bởi ký tự đầu tiên, rồi ký tự thứ hai... Ở mỗi thời điểm, ký tự tiếp theo ghi ra giấy chỉ có thể là **đỉnh ngăn xếp** hoặc một ký tự **còn trong `s`** (phải đẩy vào trước rồi mới bật).
+- **Câu hỏi then chốt:** có nên ghi đỉnh ngăn xếp `c` ngay bây giờ? Nếu trong phần còn lại của `s` có ký tự **nhỏ hơn** `c`, ta nên chờ: đẩy tiếp để đưa ký tự nhỏ đó ra trước. Nếu không có ký tự nào nhỏ hơn `c`, ghi `c` ngay là an toàn: không cách nào đặt được ký tự nhỏ hơn vào vị trí này. Khi bằng nhau, ghi luôn cũng không thiệt.
+- Để trả lời "phần còn lại có ký tự nhỏ hơn không" trong O(1), ta tính trước **min của mọi hậu tố**: `suffixMin[i]` là ký tự nhỏ nhất trong `s[i:]`.
+- Một lính canh lớn hơn `'z'` cho hậu tố rỗng giúp ngăn xếp tự bật hết ở cuối.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: đẩy, bật, xem đỉnh.
+- Mảng min/max theo hậu tố (tiền xử lý từ phải sang trái).
+- So sánh chuỗi theo thứ tự từ điển; tham lam theo từng vị trí.
+
+### Ý tưởng và sơ đồ
+
+Quy tắc ra quyết định sau mỗi lần đẩy `s[i]`:
+
+```mermaid
+flowchart TD
+    P["Đẩy s[i] vào ngăn xếp"] --> Q{"Ngăn xếp khác rỗng và<br/>đỉnh ≤ suffixMin[i+1]?"}
+    Q -- "Có" --> W["Bật đỉnh, ghi ra giấy"] --> Q
+    Q -- "Không" --> N["Sang ký tự tiếp theo i + 1"]
+```
+
+Ví dụ `s = "bdda"`, `suffixMin = [a, a, a, a, {]`:
+
+```mermaid
+flowchart LR
+    S1["Đẩy b<br/>stack: b<br/>min sau: a"] --> S2["Đẩy d<br/>stack: b d<br/>min sau: a"]
+    S2 --> S3["Đẩy d<br/>stack: b d d<br/>min sau: a"]
+    S3 --> S4["Đẩy a<br/>stack: b d d a<br/>min sau: {"]
+    S4 --> O(["Bật hết: a d d b<br/>kết quả 'addb'"])
+```
+
+Ba ký tự đầu đều phải chờ, vì chữ `a` ở cuối nhỏ hơn tất cả. Khi `a` đã vào ngăn xếp, không còn gì nhỏ hơn nên bật toàn bộ.
+
+### Các bước giải
+
+1. Tính `suffixMin[i]` từ phải sang trái; `suffixMin[n]` là lính canh `'{'`.
+2. Duyệt `i` từ 0 đến `n − 1`: đẩy `s[i]`.
+3. Trong khi ngăn xếp khác rỗng và đỉnh `≤ suffixMin[i + 1]`: bật đỉnh và nối vào kết quả.
+4. Trả về chuỗi kết quả (lính canh bảo đảm ngăn xếp rỗng ở cuối).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi ký tự được đẩy một lần và bật một lần.
+- **Bộ nhớ:** O(n) cho `suffixMin` và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi đề mô tả "thêm vào cuối, lấy ra từ cuối", hãy nhận ra **ngăn xếp** ngay.
+- Tham lam cho chuỗi nhỏ nhất từ điển: chốt từng vị trí từ trái sang, mỗi lần chọn ký tự nhỏ nhất **còn có thể** đặt vào.
+- Mẫu **min hậu tố** trả lời câu hỏi "phía sau còn gì nhỏ hơn không" trong O(1).
+- Cẩn thận dấu `≤` chứ không phải `<`: với ký tự bằng nhau, bật ngay không làm kết quả tệ hơn, còn chờ có thể khiến một ký tự lớn hơn bị kẹt bên dưới.
+
+### Bài nâng cao gợi ý
+
+- [316. Remove Duplicate Letters](#p0316): ngăn xếp tham lam cho chuỗi nhỏ nhất từ điển, có thêm ràng buộc mỗi chữ một lần.
+- [402. Remove K Digits](#p0402): ngăn xếp đơn điệu để có số nhỏ nhất.
+- [946. Validate Stack Sequences](#p0946): kiểm tra một dãy bật có thể đạt được với thứ tự đẩy cho trước.
+
+### Bài liên quan (cùng tag)
+
+- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
+- [402. Remove K Digits](#p0402) (Greedy, Stack, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, Hash Table, String)
+- [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
+- [726. Number of Atoms](04-xu-ly-chuoi.md#p0726) (Hash Table, Stack, String)
+- [736. Parse Lisp Expression](04-xu-ly-chuoi.md#p0736) (Hash Table, Stack, String)
+
+---
+
+## <a id="p2454"></a>2454. Next Greater Element IV
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Sorting, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-iv/) · [Lời giải 4 ngôn ngữ](../../hard/2454-next-greater-element-iv/)
+
+### Bài toán hỏi gì
+
+Với mỗi vị trí của mảng, nhìn sang phải và tìm phần tử **thứ hai** lớn hơn hẳn nó (không cần liền kề). Trả về giá trị đó, hoặc `-1` nếu bên phải có ít hơn hai phần tử lớn hơn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `i`, quét sang phải đếm các phần tử lớn hơn tới khi gặp cái thứ hai: O(n²).
+- **Nhớ lại bài "phần tử lớn hơn kế tiếp"** ([496. Next Greater Element I](#p0496), [739. Daily Temperatures](#p0739)): giữ một **ngăn xếp đơn điệu giảm** chứa các chỉ số "đang chờ" gặp phần tử lớn hơn. Khi giá trị mới `x` tới, mọi chỉ số trên đỉnh có giá trị nhỏ hơn `x` đều được "giải quyết".
+- **Câu hỏi then chốt:** ở bài này mỗi chỉ số phải được "vượt qua" **hai lần**. Vậy sau lần thứ nhất, nó chưa xong mà chuyển sang trạng thái "đã gặp một số lớn hơn, chờ số thứ hai". Ý tưởng: dùng **hai ngăn xếp**, giống hai phòng chờ:
+  - `first`: chưa gặp số lớn hơn nào.
+  - `second`: đã gặp đúng một số lớn hơn.
+- **Thứ tự xử lý rất quan trọng:** khi `x` tới, phải giải quyết `second` **trước**, rồi mới chuyển các chỉ số từ `first` sang `second`. Nếu làm ngược lại, chính `x` sẽ vừa là số lớn hơn thứ nhất vừa là thứ hai của cùng một chỉ số: sai.
+- **Giữ tính đơn điệu:** khối chỉ số rời `first` là phần đỉnh, có giá trị giảm dần từ đáy lên đỉnh và đều nhỏ hơn `x`. Còn những gì còn lại trong `second` đều ≥ `x`. Vậy đẩy khối này vào `second` **theo đúng thứ tự cũ** thì `second` vẫn giảm dần. Không cần heap hay sắp xếp.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu cho bài phần tử lớn hơn kế tiếp: [496. Next Greater Element I](#p0496), [503. Next Greater Element II](#p0503).
+- Lập luận "mỗi phần tử vào ra ngăn xếp tối đa một lần" để chứng minh O(n).
+
+### Ý tưởng và sơ đồ
+
+Mỗi chỉ số đi qua ba trạng thái:
+
+```mermaid
+stateDiagram-v2
+    [*] --> First: được đẩy vào first
+    First --> Second: gặp số lớn hơn thứ nhất
+    Second --> Done: gặp số lớn hơn thứ hai, ghi đáp án
+    First --> [*]: hết mảng, đáp án -1
+    Second --> [*]: hết mảng, đáp án -1
+```
+
+Theo dõi `nums = [2, 4, 0, 9, 6]` (ghi giá trị cho dễ đọc):
+
+```mermaid
+flowchart TD
+    S0["x = 2: first = [2], second = []"] --> S1["x = 4: 2 sang second<br/>first = [4], second = [2]"]
+    S1 --> S2["x = 0: không ai nhỏ hơn 0<br/>first = [4, 0], second = [2]"]
+    S2 --> S3["x = 9: second giải quyết 2 → đáp án 9<br/>rồi 4, 0 sang second<br/>first = [9], second = [4, 0]"]
+    S3 --> S4["x = 6: second giải quyết 0 và 4 → đáp án 6<br/>first = [9, 6], second = []"]
+    S4 --> R(["Kết quả [9, 6, 6, -1, -1]"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `ans` toàn `-1`, hai ngăn xếp rỗng `first`, `second`.
+2. Với mỗi chỉ số `i`, giá trị `x`:
+   1. Khi đỉnh `second` có giá trị nhỏ hơn `x`: lấy ra, gán đáp án là `x`.
+   2. Khi đỉnh `first` có giá trị nhỏ hơn `x`: lấy ra và gom vào danh sách tạm.
+   3. Đẩy danh sách tạm vào `second` theo thứ tự ban đầu (đảo ngược thứ tự đã lấy ra).
+   4. Đẩy `i` vào `first`.
+3. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số vào và ra mỗi ngăn xếp tối đa một lần.
+- **Bộ nhớ:** O(n) cho hai ngăn xếp và mảng đáp án.
+
+### Sau bài này bạn nên biết
+
+- Ngăn xếp đơn điệu có thể **xếp tầng**: muốn "lớn hơn thứ k" thì dùng k phòng chờ, mỗi phòng là một ngăn xếp.
+- Thứ tự cập nhật giữa các tầng là điểm dễ sai: xử lý tầng cao trước để một phần tử không được đếm hai lần.
+- Khi chuyển một khối từ ngăn xếp này sang ngăn xếp khác, hãy **giữ nguyên thứ tự** để bảo toàn tính đơn điệu.
+- "Lớn hơn hẳn" (strict): hai giá trị bằng nhau không giải quyết nhau, nên dùng `<` chứ không phải `<=`.
+- Cách khác: một ngăn xếp cho tầng một và một **min-heap** cho tầng hai, O(n log n); hai ngăn xếp gọn và nhanh hơn.
+
+### Bài nâng cao gợi ý
+
+- [503. Next Greater Element II](#p0503): mảng vòng, vẫn một ngăn xếp đơn điệu.
+- [739. Daily Temperatures](#p0739): khoảng cách tới phần tử lớn hơn kế tiếp.
+- [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu để tìm biên trái và phải cho mỗi cột.
+- [901. Online Stock Span](#p0901): ngăn xếp đơn điệu theo kiểu trực tuyến.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [456. 132 Pattern](#p0456) (Array, Binary Search, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Sorting, Stack)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [768. Max Chunks To Make Sorted II](#p0768) (Array, Monotonic Stack, Sorting, Stack)
+- [769. Max Chunks To Make Sorted](#p0769) (Array, Monotonic Stack, Sorting, Stack)

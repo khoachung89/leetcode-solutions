@@ -117,6 +117,11 @@ flowchart TD
 | 2352 | [Equal Row and Column Pairs](#p2352) | Trung bình | Hash rows, look up each column |
 | 2365 | [Task Scheduler II](#p2365) | Trung bình | Simulation with a map of next allowed day per task type |
 | 2373 | [Largest Local Values in a Matrix](#p2373) | Dễ | Scan every 3x3 window |
+| 2428 | [Maximum Sum of an Hourglass](#p2428) | Trung bình | Enumerate every 3 x 3 window |
+| 2432 | [The Employee That Worked on the Longest Task](#p2432) | Dễ | One pass tracking the previous end time |
+| 2460 | [Apply Operations to an Array](#p2460) | Dễ | Simulation then stable zero compaction |
+| 2465 | [Number of Distinct Averages](#p2465) | Dễ | Sort, pair ends with two pointers, set of sums |
+| 2482 | [Difference Between Ones and Zeros in Row and Column](#p2482) | Trung bình | Precompute row and column counts of ones |
 
 ---
 
@@ -711,12 +716,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2424. Longest Uploaded Prefix](15-thiet-ke-cau-truc-du-lieu.md#p2424) (Binary Search, Design, Hash Table, Ordered Set, Union-Find)
 - [1348. Tweet Counts Per Frequency](15-thiet-ke-cau-truc-du-lieu.md#p1348) (Binary Search, Design, Hash Table, Ordered Set)
 - [2034. Stock Price Fluctuation](15-thiet-ke-cau-truc-du-lieu.md#p2034) (Data Stream, Design, Hash Table, Ordered Set)
 - [729. My Calendar I](#p0729) (Binary Search, Design, Ordered Set)
 - [731. My Calendar II](#p0731) (Binary Search, Design, Ordered Set)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set)
-- [895. Maximum Frequency Stack](15-thiet-ke-cau-truc-du-lieu.md#p0895) (Design, Hash Table, Ordered Set)
 
 ---
 
@@ -1591,8 +1596,8 @@ Lời giải giữ hai danh sách song song `starts` và `ends` để tìm kiế
 - [731. My Calendar II](#p0731) (Design, Ordered Set, Segment Tree)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Design, Ordered Set, Segment Tree)
 - [2276. Count Integers in Intervals](#p2276) (Design, Ordered Set, Segment Tree)
+- [2424. Longest Uploaded Prefix](15-thiet-ke-cau-truc-du-lieu.md#p2424) (Design, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Ordered Set, Segment Tree)
-- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
 
 ---
 
@@ -2135,7 +2140,7 @@ flowchart TD
 
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): dùng thông tin hàng/cột để biến đổi ma trận.
 - [1380. Lucky Numbers in a Matrix](#p1380): so sánh min của hàng với max của cột.
-- [2482. Difference Between Ones and Zeros in Row and Column](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/): lại là tiền xử lý thống kê theo hàng và cột cho từng ô.
+- [2482. Difference Between Ones and Zeros in Row and Column](#p2482): lại là tiền xử lý thống kê theo hàng và cột cho từng ô.
 
 ### Bài liên quan (cùng tag)
 
@@ -5146,8 +5151,8 @@ flowchart TD
 - [2105. Watering Plants II](02-hai-con-tro.md#p2105) (Array, Simulation, Two Pointers)
 - [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Array, Simulation, Two Pointers)
 - [2149. Rearrange Array Elements by Sign](02-hai-con-tro.md#p2149) (Array, Simulation, Two Pointers)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Two Pointers)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
+- [2460. Apply Operations to an Array](#p2460) (Array, Simulation, Two Pointers)
+- [2462. Total Cost to Hire K Workers](17-sap-xep-heap-chia-de-tri.md#p2462) (Array, Simulation, Two Pointers)
 
 ---
 
@@ -5563,8 +5568,8 @@ flowchart TD
 - [729. My Calendar I](#p0729) (Design, Ordered Set, Segment Tree)
 - [731. My Calendar II](#p0731) (Design, Ordered Set, Segment Tree)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Design, Ordered Set, Segment Tree)
+- [2424. Longest Uploaded Prefix](15-thiet-ke-cau-truc-du-lieu.md#p2424) (Design, Ordered Set, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Ordered Set, Segment Tree)
-- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
 
 ---
 
@@ -6138,3 +6143,402 @@ flowchart LR
 - [54. Spiral Matrix](#p0054) (Array, Matrix)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p2428"></a>2428. Maximum Sum of an Hourglass
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-an-hourglass/) · [Lời giải 4 ngôn ngữ](../../medium/2428-maximum-sum-of-an-hourglass/)
+
+### Bài toán hỏi gì
+
+Một "đồng hồ cát" trong ma trận gồm 7 ô: ba ô liền nhau ở một hàng, ô chính giữa của hàng dưới nó, và ba ô liền nhau ở hàng tiếp theo, cùng các cột. Tìm tổng lớn nhất của một đồng hồ cát nằm trọn trong lưới.
+
+### Cách nghĩ
+
+- **Đếm số ứng viên trước:** mỗi đồng hồ cát được xác định duy nhất bởi ô góc trên bên trái `(i, j)`, với `i ≤ m − 3`, `j ≤ n − 3`. Có `(m − 2)(n − 2)` vị trí, tức là cỡ O(m · n).
+- **Chi phí mỗi ứng viên:** chỉ 7 ô, nghĩa là hằng số. Vậy duyệt hết đã là **tuyến tính theo kích thước lưới**, không thể tốt hơn vì phải đọc mọi ô ít nhất một lần.
+- **Có nên dùng tổng tiền tố 2D không?** Tổng tiền tố giúp khi khung lớn (k × k với k lớn), vì khi đó cộng trực tiếp tốn O(k²) mỗi khung. Ở đây khung cố định 3 × 3, tổng tiền tố chỉ làm code dài thêm mà không nhanh hơn. Bài học: **đánh giá chi phí trước khi chọn công cụ**.
+- Giá trị không âm nên khởi tạo kết quả bằng 0 là an toàn.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều, chỉ số hàng và cột.
+- Khái niệm "cửa sổ" cố định trượt trên lưới.
+- (Để so sánh) Tổng tiền tố 2D như trong [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304).
+
+### Ý tưởng và sơ đồ
+
+Hình dạng đồng hồ cát với góc trên trái `(i, j)`:
+
+```mermaid
+flowchart TD
+    subgraph T["Hàng i"]
+        A["(i, j)"] --- B["(i, j+1)"] --- C["(i, j+2)"]
+    end
+    subgraph M["Hàng i+1"]
+        D["(i+1, j+1)"]
+    end
+    subgraph Bt["Hàng i+2"]
+        E["(i+2, j)"] --- F["(i+2, j+1)"] --- G["(i+2, j+2)"]
+    end
+    B --> D
+    D --> F
+```
+
+Vòng duyệt các góc và cập nhật kết quả:
+
+```mermaid
+flowchart LR
+    S["best = 0"] --> L["Với mỗi góc (i, j)<br/>i ≤ m − 3, j ≤ n − 3"]
+    L --> SUM["s = 3 ô hàng i<br/>+ ô giữa hàng i+1<br/>+ 3 ô hàng i+2"]
+    SUM --> CMP{"s > best?"}
+    CMP -- "Có" --> UP["best = s"] --> L
+    CMP -- "Không" --> L
+    L -- "Hết góc" --> R(["Trả về best"])
+```
+
+Ví dụ lưới 3 × 3 chứa 1..9 chỉ có đúng một đồng hồ cát: `1 + 2 + 3 + 5 + 7 + 8 + 9 = 35`.
+
+### Các bước giải
+
+1. Gán `best = 0`.
+2. Với mỗi `i` từ 0 đến `m − 3`, mỗi `j` từ 0 đến `n − 3`: tính tổng 7 ô.
+3. Cập nhật `best` nếu tổng lớn hơn.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n): mỗi góc tốn 7 phép cộng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi hình cần xét có **kích thước cố định nhỏ**, liệt kê trực tiếp thường là lời giải tối ưu; đừng vội dùng cấu trúc phức tạp.
+- Xác định ứng viên bằng **một điểm neo** (ở đây là góc trên trái) giúp giới hạn vòng lặp rõ ràng và tránh lỗi tràn biên.
+- Cẩn thận biên: vòng lặp dừng ở `m − 3` và `n − 3` (bao gồm), không phải `m − 1`.
+
+### Bài nâng cao gợi ý
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2D, công cụ cần khi khung tùy ý.
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314): tổng của khối (2k+1) × (2k+1) quanh mỗi ô, nơi tổng tiền tố thực sự có lợi.
+- [221. Maximal Square](10-quy-hoach-dong.md#p0221): khung không cố định kích thước, phải dùng quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p2432"></a>2432. The Employee That Worked on the Longest Task
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/the-employee-that-worked-on-the-longest-task/) · [Lời giải 4 ngôn ngữ](../../easy/2432-the-employee-that-worked-on-the-longest-task/)
+
+### Bài toán hỏi gì
+
+Các công việc được làm nối tiếp nhau, bắt đầu từ thời điểm 0. Mỗi bản ghi cho biết ai làm việc đó và thời điểm việc đó kết thúc. Tìm nhân viên làm **một** việc lâu nhất; nếu hòa thì chọn mã nhân viên nhỏ nhất.
+
+### Cách nghĩ
+
+- **Dữ liệu cho thời điểm kết thúc, không cho thời lượng.** Câu hỏi đầu tiên là: việc thứ `i` bắt đầu khi nào? Vì các việc nối tiếp liền nhau, nó bắt đầu đúng lúc việc trước kết thúc. Vậy thời lượng = `leave_i − leave_{i−1}`, với việc đầu tiên thì "kết thúc trước đó" là 0.
+- Đây chính là phép **lấy hiệu các phần tử liền kề**, phép ngược của tổng tiền tố: các thời điểm kết thúc là tổng dồn của thời lượng.
+- Sau khi có thời lượng, chỉ cần một lần duyệt giữ **cặp (thời lượng tốt nhất, mã nhân viên)**. Chú ý: so sánh "lâu nhất" là trên **từng việc**, không cộng dồn theo nhân viên. Một người làm nhiều việc ngắn vẫn có thể thua người làm một việc dài.
+- Tham số `n` (số nhân viên) không cần dùng.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng, giữ giá trị lớn nhất đang có.
+- Xử lý tiêu chí phụ khi hòa (tie-break).
+- Quan hệ giữa tổng dồn và hiệu liền kề.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `logs = [[0, 3], [2, 5], [0, 9], [1, 15]]`:
+
+```mermaid
+flowchart LR
+    T0(["t = 0"]) -- "NV 0: 3" --> T3(["t = 3"])
+    T3 -- "NV 2: 2" --> T5(["t = 5"])
+    T5 -- "NV 0: 4" --> T9(["t = 9"])
+    T9 -- "NV 1: 6" --> T15(["t = 15"])
+```
+
+Việc dài nhất là 6 đơn vị của nhân viên 1. Nhân viên 0 tổng cộng làm 7 đơn vị nhưng không có việc nào dài 6, nên không thắng.
+
+Quy tắc cập nhật cho mỗi bản ghi:
+
+```mermaid
+flowchart TD
+    A["len = leave − prev"] --> Q1{"len > bestLen?"}
+    Q1 -- "Có" --> U["bestLen = len, bestId = id"]
+    Q1 -- "Không" --> Q2{"len == bestLen và id < bestId?"}
+    Q2 -- "Có" --> U
+    Q2 -- "Không" --> K["Giữ nguyên"]
+    U --> P["prev = leave"]
+    K --> P
+```
+
+### Các bước giải
+
+1. Đặt `prev = 0`, `bestLen = −1`, `bestId = −1`.
+2. Với mỗi `[id, leave]`: tính `len = leave − prev`.
+3. Nếu `len > bestLen`, hoặc bằng nhau mà `id < bestId`, cập nhật cặp tốt nhất.
+4. Gán `prev = leave`. Hết danh sách thì trả về `bestId`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m) với `m` bản ghi.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi dữ liệu là các **mốc thời gian liên tiếp**, độ dài từng đoạn là hiệu hai mốc liền kề; đừng quên mốc khởi đầu (ở đây là 0).
+- Đọc kỹ đơn vị so sánh: "việc dài nhất" khác với "nhân viên làm nhiều nhất".
+- Gộp điều kiện so sánh chính và tiêu chí phụ vào một biểu thức để tránh sót trường hợp hòa.
+
+### Bài nâng cao gợi ý
+
+- [495. Teemo Attacking](#p0495): cộng thời lượng các khoảng có thể chồng nhau.
+- [1854. Maximum Population Year](18-mang-cong-don-va-cay-fenwick.md#p1854): từ mốc bắt đầu và kết thúc suy ra giá trị theo thời gian.
+- [2409. Count Days Spent Together](05-toan-va-bit.md#p2409): tính độ dài phần giao của hai khoảng thời gian.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p2460"></a>2460. Apply Operations to an Array
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-operations-to-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2460-apply-operations-to-an-array/)
+
+### Bài toán hỏi gì
+
+Duyệt mảng từ trái sang phải; mỗi khi một phần tử bằng phần tử ngay sau nó thì nhân đôi phần tử đó và đặt phần tử sau thành 0. Các thao tác này làm tuần tự trên mảng đang thay đổi. Sau cùng, dồn mọi số 0 về cuối mảng nhưng giữ nguyên thứ tự các số khác 0.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: chỉ cần làm đúng những gì mô tả, nhưng phải để ý hai chỗ dễ sai.
+- **Thao tác tuần tự, tại chỗ:** khi so `a[i]` với `a[i + 1]`, ta phải dùng mảng **đã bị sửa** bởi bước trước. Ví dụ `[2, 2, 2]`: bước đầu cho `[4, 0, 2]`, bước sau so `0` với `2` nên không gộp. Nếu lỡ so trên mảng gốc ta sẽ gộp thêm một lần nữa và ra sai.
+- **Dồn số 0 ổn định:** đây chính là bài [283. Move Zeroes](02-hai-con-tro.md#p0283). Dùng một con trỏ ghi `w`: mỗi số khác 0 được ghi vào vị trí `w` rồi tăng `w`; phần còn lại là 0. Không được sắp xếp, vì sắp xếp làm mất thứ tự.
+- Có thể gộp hai lượt thành một (vừa gộp vừa ghi), nhưng tách hai lượt rõ ràng và ít lỗi hơn mà vẫn O(n).
+
+### Kiến thức cần có trước
+
+- Duyệt mảng với chỉ số và so sánh phần tử kề nhau.
+- Kỹ thuật con trỏ ghi để lọc/dồn phần tử: [27. Remove Element](02-hai-con-tro.md#p0027), [283. Move Zeroes](02-hai-con-tro.md#p0283).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[1, 2, 2, 1, 1, 0]`:
+
+```mermaid
+flowchart TD
+    S["[1, 2, 2, 1, 1, 0]"] --> I1["i = 1: 2 = 2<br/>[1, 4, 0, 1, 1, 0]"]
+    I1 --> I3["i = 3: 1 = 1<br/>[1, 4, 0, 2, 0, 0]"]
+    I3 --> I4["i = 4: 0 = 0, nhân đôi 0 vẫn là 0<br/>mảng không đổi"]
+    I4 --> C["Dồn số khác 0 lên đầu"]
+    C --> R(["[1, 4, 2, 0, 0, 0]"])
+```
+
+Lượt dồn với con trỏ ghi:
+
+```mermaid
+flowchart LR
+    X["Đọc a[r]"] --> Q{"a[r] ≠ 0?"}
+    Q -- "Có" --> W["res[w] = a[r]<br/>w += 1"]
+    Q -- "Không" --> N["Bỏ qua"]
+    W --> X
+    N --> X
+```
+
+### Các bước giải
+
+1. Sao chép mảng thành `a` (để không sửa đầu vào).
+2. Với `i` từ 0 đến `n − 2`: nếu `a[i] == a[i + 1]` thì `a[i] *= 2`, `a[i + 1] = 0`.
+3. Tạo mảng kết quả toàn 0; ghi lần lượt các phần tử khác 0 của `a` vào đầu mảng.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(n) cho mảng kết quả (có thể làm O(1) nếu sửa tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi đề nói "các thao tác được áp dụng **tuần tự**", hãy mô phỏng **tại chỗ** để bước sau thấy kết quả của bước trước.
+- Dồn phần tử ổn định bằng **con trỏ ghi** là mẫu hai con trỏ cơ bản, dùng lại rất nhiều.
+- Kiểm tra các trường hợp "dây chuyền" như `[2, 2, 2, 2]` (ra `[4, 4, 0, 0]`) và `[3, 3, 3]` (ra `[6, 3, 0]`).
+
+### Bài nâng cao gợi ý
+
+- [283. Move Zeroes](02-hai-con-tro.md#p0283): phần dồn số 0 của bài này, làm tại chỗ.
+- [1089. Duplicate Zeros](02-hai-con-tro.md#p1089): một bài mô phỏng tại chỗ khác, khó hơn vì phải ghi từ phải sang trái.
+- [26. Remove Duplicates from Sorted Array](02-hai-con-tro.md#p0026): con trỏ ghi để loại phần tử trùng trong mảng đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Simulation, Two Pointers)
+- [2105. Watering Plants II](02-hai-con-tro.md#p2105) (Array, Simulation, Two Pointers)
+- [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Array, Simulation, Two Pointers)
+- [2149. Rearrange Array Elements by Sign](02-hai-con-tro.md#p2149) (Array, Simulation, Two Pointers)
+- [2161. Partition Array According to Given Pivot](#p2161) (Array, Simulation, Two Pointers)
+- [2462. Total Cost to Hire K Workers](17-sap-xep-heap-chia-de-tri.md#p2462) (Array, Simulation, Two Pointers)
+
+---
+
+## <a id="p2465"></a>2465. Number of Distinct Averages
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-distinct-averages/) · [Lời giải 4 ngôn ngữ](../../easy/2465-number-of-distinct-averages/)
+
+### Bài toán hỏi gì
+
+Lặp lại việc rút ra số nhỏ nhất và số lớn nhất còn lại trong mảng, ghi lại trung bình cộng của hai số đó. Hỏi có bao nhiêu giá trị trung bình **khác nhau**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đúng như đề: mỗi lượt tìm min và max (O(n)) rồi xóa khỏi mảng. Tổng O(n²): chạy được với n nhỏ nhưng làm thừa việc.
+- **Quan sát 1:** sau khi **sắp xếp**, các lượt rút ra luôn là cặp `a[0]` với `a[n−1]`, rồi `a[1]` với `a[n−2]`, ... Hai con trỏ đi từ hai đầu vào giữa tái hiện toàn bộ quá trình mà không cần xóa gì.
+- **Quan sát 2:** trung bình là `tổng / 2`, nên hai trung bình bằng nhau **khi và chỉ khi** hai tổng bằng nhau. Lưu tổng (số nguyên) vào tập hợp thay vì lưu số thực: tránh hẳn chuyện so sánh số thực.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng.
+- Kỹ thuật hai con trỏ từ hai đầu, như [11. Container With Most Water](02-hai-con-tro.md#p0011) hay [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167).
+- Tập hợp (set) để đếm giá trị khác nhau.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 1, 4, 0, 3, 5]`, sau sắp xếp là `[0, 1, 3, 4, 4, 5]`:
+
+```mermaid
+flowchart LR
+    A["i=0, j=5<br/>0 + 5 = 5"] --> B["i=1, j=4<br/>1 + 4 = 5"]
+    B --> C["i=2, j=3<br/>3 + 4 = 7"]
+    C --> R(["Tập tổng {5, 7}<br/>đáp án 2"])
+```
+
+```mermaid
+flowchart TD
+    S["Sắp xếp, i = 0, j = n − 1"] --> Q{"i < j?"}
+    Q -- "Có" --> ADD["Thêm a[i] + a[j] vào tập<br/>i++, j--"] --> Q
+    Q -- "Không" --> OUT(["Trả về kích thước tập"])
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng.
+2. Đặt `i = 0`, `j = n − 1`; khi `i < j`, thêm `a[i] + a[j]` vào tập rồi dịch hai con trỏ vào trong.
+3. Trả về số phần tử của tập.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; vòng quét chỉ O(n).
+- **Bộ nhớ:** O(n) cho tập tổng (và bản sao đã sắp xếp).
+
+### Sau bài này bạn nên biết
+
+- "Lấy min và max lặp đi lặp lại" gần như luôn là tín hiệu: **sắp xếp rồi dùng hai con trỏ**.
+- Khi phép so sánh chỉ phụ thuộc vào một đại lượng tỉ lệ (ở đây trung bình = tổng / 2), hãy so sánh đại lượng nguyên đó để tránh sai số dấu phẩy động.
+- Đề đảm bảo `n` chẵn nên không có phần tử lẻ cuối cùng; nếu `n` lẻ, điều kiện `i < j` vẫn tự xử lý đúng.
+
+### Bài nâng cao gợi ý
+
+- [881. Boats to Save People](02-hai-con-tro.md#p0881): ghép người nhẹ nhất với nặng nhất bằng hai con trỏ sau khi sắp xếp.
+- [1877. Minimize Maximum Pair Sum in Array](02-hai-con-tro.md#p1877): chứng minh vì sao ghép đầu với cuối là tối ưu.
+- [2491. Divide Players Into Teams of Equal Skill](11-tham-lam.md#p2491): cũng ghép đầu với cuối, nhưng yêu cầu mọi tổng phải bằng nhau.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Sorting, Two Pointers)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Hash Table, Sorting, Two Pointers)
+- [923. 3Sum With Multiplicity](02-hai-con-tro.md#p0923) (Array, Hash Table, Sorting, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Hash Table, Sorting, Two Pointers)
+
+---
+
+## <a id="p2482"></a>2482. Difference Between Ones and Zeros in Row and Column
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/) · [Lời giải 4 ngôn ngữ](../../medium/2482-difference-between-ones-and-zeros-in-row-and-column/)
+
+### Bài toán hỏi gì
+
+Cho ma trận nhị phân `m × n`. Với mỗi ô, tính (số chữ số 1 trên hàng của nó + số chữ số 1 trên cột của nó) trừ đi (số chữ số 0 trên hàng + số chữ số 0 trên cột), và trả về ma trận các giá trị đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô, đếm lại cả hàng và cả cột: mỗi ô tốn O(m + n), tổng O(m · n · (m + n)). Với ma trận 10⁵ ô, có thể lên tới hàng chục tỷ phép tính.
+- **Quan sát then chốt:** giá trị của ô `(i, j)` không phụ thuộc vào chính ô đó, mà chỉ phụ thuộc vào **hai con số**: số 1 trên hàng `i` (gọi `r`) và số 1 trên cột `j` (gọi `c`). Mọi ô cùng hàng dùng chung `r`, mọi ô cùng cột dùng chung `c`.
+- Số 0 cũng không cần đếm riêng: hàng có `n` ô nên có `n − r` số 0; cột có `m` ô nên có `m − c` số 0.
+- Rút gọn: `r + c − (n − r) − (m − c) = 2r + 2c − m − n`. Vậy chỉ cần **đếm trước** số 1 của mỗi hàng và mỗi cột trong một lượt, sau đó mỗi ô là một phép tính O(1).
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận hai chiều.
+- Kỹ thuật **tiền xử lý**: tính một lần những đại lượng dùng chung, như trong [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `grid = [[0,1,1],[1,0,1],[0,0,1]]` (m = n = 3): số 1 theo hàng là `[2, 2, 1]`, theo cột là `[1, 1, 3]`.
+
+```mermaid
+flowchart LR
+    G["grid 3 × 3"] --> R["rowOnes = [2, 2, 1]"]
+    G --> C["colOnes = [1, 1, 3]"]
+    R --> F["diff[i][j] = 2·rowOnes[i] + 2·colOnes[j] − 6"]
+    C --> F
+    F --> O(["[[0, 0, 4],<br/>[0, 0, 4],<br/>[−2, −2, 2]]"])
+```
+
+Kiểm tra ô `(2, 0)`: hàng 2 có 1 số 1, cột 0 có 1 số 1, nên `2·1 + 2·1 − 6 = −2`. Đúng như đếm tay: 1 + 1 − 2 − 2 = −2.
+
+```mermaid
+flowchart TD
+    A["Lượt 1: duyệt mọi ô"] --> B["rowOnes[i] += grid[i][j]<br/>colOnes[j] += grid[i][j]"]
+    B --> C["Lượt 2: duyệt mọi ô"]
+    C --> D(["diff[i][j] = 2·rowOnes[i] + 2·colOnes[j] − m − n"])
+```
+
+### Các bước giải
+
+1. Tạo hai mảng `rowOnes` (dài m) và `colOnes` (dài n) toàn 0.
+2. Duyệt mọi ô, cộng giá trị ô vào `rowOnes[i]` và `colOnes[j]`.
+3. Tạo ma trận kết quả với `diff[i][j] = 2·rowOnes[i] + 2·colOnes[j] − m − n`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), hai lượt duyệt ma trận.
+- **Bộ nhớ:** O(m + n) ngoài ma trận kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi giá trị của một ô chỉ phụ thuộc vào **tổng của hàng và cột**, hãy tính trước các tổng đó thay vì đếm lại.
+- Đại lượng "bù" (số 0 = độ dài − số 1) giúp bớt một lần đếm và rút gọn công thức.
+- Viết công thức ra giấy và rút gọn trước khi code thường cho lời giải ngắn và ít lỗi hơn.
+
+### Bài nâng cao gợi ý
+
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): cũng dựa trên thông tin theo hàng và theo cột, với thử thách làm tại chỗ.
+- [1582. Special Positions in a Binary Matrix](#p1582): đếm số 1 theo hàng và cột rồi kiểm tra từng ô, cùng mẫu tiền xử lý.
+- [2133. Check if Every Row and Column Contains All Numbers](01-mang-va-bang-bam.md#p2133): duyệt và tổng hợp thông tin theo hàng và cột.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)

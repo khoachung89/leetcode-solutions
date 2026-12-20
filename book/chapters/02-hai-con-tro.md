@@ -2005,7 +2005,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [881. Boats to Save People](#p0881): ghép người thành cặp trên thuyền, sắp xếp rồi hai con trỏ từ hai đầu.
-- [2410. Maximum Matching of Players With Trainers](https://leetcode.com/problems/maximum-matching-of-players-with-trainers/): gần như cùng bài với tên khác, luyện lại đúng mẫu.
+- [2410. Maximum Matching of Players With Trainers](11-tham-lam.md#p2410): gần như cùng bài với tên khác, luyện lại đúng mẫu.
 - [135. Candy](11-tham-lam.md#p0135): bài chia kẹo tham lam khó hơn, cần hai lượt quét theo hai chiều.
 - [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452): một bài tham lam khác sau khi sắp xếp, chứng minh bằng "đẩy lựa chọn về biên".
 
@@ -3484,7 +3484,7 @@ Ba mảng con là `[2]`, `[2, 1]`, `[3]`.
 ### Bài nâng cao gợi ý
 
 - [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713): đếm mảng con bằng cửa sổ trượt, cũng cộng số đầu trái hợp lệ cho mỗi đầu phải.
-- [2444. Count Subarrays With Fixed Bounds](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/): yêu cầu min và max bằng đúng hai giá trị, dùng ba vị trí "gần nhất".
+- [2444. Count Subarrays With Fixed Bounds](03-cua-so-truot.md#p2444): yêu cầu min và max bằng đúng hai giá trị, dùng ba vị trí "gần nhất".
 - [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248): dùng mẹo hiệu "tối đa k" trừ "tối đa k − 1".
 - [907. Sum of Subarray Minimums](07-ngan-xep.md#p0907): thay vì đếm, cộng max/min của mọi mảng con bằng ngăn xếp đơn điệu.
 
@@ -6486,7 +6486,7 @@ flowchart TD
 - [881. Boats to Save People](#p0881): ghép người nặng nhất với người nhẹ nhất nếu vừa thuyền, cùng hai con trỏ.
 - [561. Array Partition](05-toan-va-bit.md#p0561): ghép cặp để tối đa tổng các giá trị nhỏ; tham lam là ghép các phần tử kề nhau sau khi sắp xếp.
 - [1679. Max Number of K-Sum Pairs](01-mang-va-bang-bam.md#p1679): đếm cặp có tổng bằng `k` bằng hai con trỏ hoặc bảng băm.
-- [2491. Divide Players Into Teams of Equal Skill](https://leetcode.com/problems/divide-players-into-teams-of-equal-skill/): cùng cách ghép hai đầu, kiểm tra mọi cặp có tổng bằng nhau.
+- [2491. Divide Players Into Teams of Equal Skill](11-tham-lam.md#p2491): cùng cách ghép hai đầu, kiểm tra mọi cặp có tổng bằng nhau.
 
 ### Bài liên quan (cùng tag)
 
@@ -6564,7 +6564,7 @@ flowchart LR
 
 - [516. Longest Palindromic Subsequence](10-quy-hoach-dong.md#p0516): dãy con palindrome dài nhất, quy hoạch động khoảng.
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm palindrome liên tiếp bằng mở rộng từ tâm.
-- [2484. Count Palindromic Subsequences](https://leetcode.com/problems/count-palindromic-subsequences/): đếm (có tính trùng lặp) palindrome độ dài 5, dùng đếm tiền tố và hậu tố.
+- [2484. Count Palindromic Subsequences](10-quy-hoach-dong.md#p2484): đếm (có tính trùng lặp) palindrome độ dài 5, dùng đếm tiền tố và hậu tố.
 
 ### Bài liên quan (cùng tag)
 
@@ -6732,8 +6732,8 @@ flowchart TD
 - [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Array, Simulation, Two Pointers)
 - [2149. Rearrange Array Elements by Sign](#p2149) (Array, Simulation, Two Pointers)
 - [2161. Partition Array According to Given Pivot](12-ma-tran-khoang-mo-phong.md#p2161) (Array, Simulation, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [2460. Apply Operations to an Array](12-ma-tran-khoang-mo-phong.md#p2460) (Array, Simulation, Two Pointers)
+- [2462. Total Cost to Hire K Workers](17-sap-xep-heap-chia-de-tri.md#p2462) (Array, Simulation, Two Pointers)
 
 ---
 
@@ -6810,8 +6810,8 @@ flowchart TD
 - [2105. Watering Plants II](#p2105) (Array, Simulation, Two Pointers)
 - [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Array, Simulation, Two Pointers)
 - [2161. Partition Array According to Given Pivot](12-ma-tran-khoang-mo-phong.md#p2161) (Array, Simulation, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [2460. Apply Operations to an Array](12-ma-tran-khoang-mo-phong.md#p2460) (Array, Simulation, Two Pointers)
+- [2462. Total Cost to Hire K Workers](17-sap-xep-heap-chia-de-tri.md#p2462) (Array, Simulation, Two Pointers)
 
 ---
 

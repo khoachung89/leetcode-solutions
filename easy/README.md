@@ -1,6 +1,6 @@
 # Easy problems
 
-453 solved. Back to the [main index](../README.md).
+474 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -457,3 +457,24 @@
 | 2389 | [Longest Subsequence With Limited Sum](2389-longest-subsequence-with-limited-sum/solution.md) | Easy | Array, Binary Search, Greedy, Sorting, Prefix Sum | Sort, prefix sums, upper-bound binary search |
 | 2395 | [Find Subarrays With Equal Sum](2395-find-subarrays-with-equal-sum/solution.md) | Easy | Array, Hash Table | Hash set of adjacent pair sums |
 | 2399 | [Check Distances Between Same Letters](2399-check-distances-between-same-letters/solution.md) | Easy | Array, Hash Table, String | Remember each letter's first index |
+| 2404 | [Most Frequent Even Element](2404-most-frequent-even-element/solution.md) | Easy | Array, Hash Table, Counting | Counting with a hash map, ties to the smallest |
+| 2409 | [Count Days Spent Together](2409-count-days-spent-together/solution.md) | Easy | Math, String | Convert dates to day-of-year, intersect ranges |
+| 2413 | [Smallest Even Multiple](2413-smallest-even-multiple/solution.md) | Easy | Math, Number Theory | Parity check (lcm with 2) |
+| 2418 | [Sort the People](2418-sort-the-people/solution.md) | Easy | Array, Hash Table, String, Sorting | Sort indexes by height in descending order |
+| 2423 | [Remove Letter To Equalize Frequency](2423-remove-letter-to-equalize-frequency/solution.md) | Easy | Hash Table, String, Counting | Count letters, then try removing each letter once |
+| 2427 | [Number of Common Factors](2427-number-of-common-factors/solution.md) | Easy | Math, Enumeration, Number Theory, Euclidean Algorithm, Greatest Common Divisor | Count divisors of the GCD up to its square root |
+| 2432 | [The Employee That Worked on the Longest Task](2432-the-employee-that-worked-on-the-longest-task/solution.md) | Easy | Array | One pass tracking the previous end time |
+| 2437 | [Number of Valid Clock Times](2437-number-of-valid-clock-times/solution.md) | Easy | String, Enumeration | Count matching hours and minutes separately, then multiply |
+| 2441 | [Largest Positive Integer That Exists With Its Negative](2441-largest-positive-integer-that-exists-with-its-negative/solution.md) | Easy | Array, Hash Table, Two Pointers, Sorting | Hash set lookup |
+| 2446 | [Determine if Two Events Have Conflict](2446-determine-if-two-events-have-conflict/solution.md) | Easy | Array, String | Interval overlap via string comparison |
+| 2451 | [Odd String Difference](2451-odd-string-difference/solution.md) | Easy | Array, Hash Table, String | Difference arrays as hash keys, find the unique one |
+| 2455 | [Average Value of Even Numbers That Are Divisible by Three](2455-average-value-of-even-numbers-that-are-divisible-by-three/solution.md) | Easy | Array, Math | Filter multiples of 6 and average |
+| 2460 | [Apply Operations to an Array](2460-apply-operations-to-an-array/solution.md) | Easy | Array, Two Pointers, Simulation | Simulation then stable zero compaction |
+| 2465 | [Number of Distinct Averages](2465-number-of-distinct-averages/solution.md) | Easy | Array, Hash Table, Two Pointers, Sorting | Sort, pair ends with two pointers, set of sums |
+| 2469 | [Convert the Temperature](2469-convert-the-temperature/solution.md) | Easy | Math | Direct formulas |
+| 2475 | [Number of Unequal Triplets in Array](2475-number-of-unequal-triplets-in-array/solution.md) | Easy | Array, Hash Table, Sorting | Count values, then before x group x after for each group |
+| 2481 | [Minimum Cuts to Divide a Circle](2481-minimum-cuts-to-divide-a-circle/solution.md) | Easy | Math, Geometry | Parity case analysis: diameters for even n, radii for odd n |
+| 2485 | [Find the Pivot Integer](2485-find-the-pivot-integer/solution.md) | Easy | Math, Prefix Sum | Algebra: the pivot is the square root of n(n+1)/2 |
+| 2490 | [Circular Sentence](2490-circular-sentence/solution.md) | Easy | String | Check characters around each space |
+| 2496 | [Maximum Value of a String in an Array](2496-maximum-value-of-a-string-in-an-array/solution.md) | Easy | Array, String | Direct evaluation |
+| 2500 | [Delete Greatest Value in Each Row](2500-delete-greatest-value-in-each-row/solution.md) | Easy | Array, Sorting, Heap (Priority Queue), Matrix, Simulation | Sort each row, sum column maxima |

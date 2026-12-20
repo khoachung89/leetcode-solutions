@@ -92,6 +92,8 @@ flowchart TD
 | 2336 | [Smallest Number in Infinite Set](#p2336) | Trung bình | Counter for the untouched tail plus a min-heap of added-back numbers |
 | 2349 | [Design a Number Container System](#p2349) | Trung bình | Per-number min-heaps of indexes with lazy deletion |
 | 2353 | [Design a Food Rating System](#p2353) | Trung bình | Per-cuisine max-heaps with lazy deletion |
+| 2408 | [Design SQL](#p2408) | Trung bình | Hash map of tables, each an ordered map from row id to row |
+| 2424 | [Longest Uploaded Prefix](#p2424) | Trung bình | Boolean array with a pointer that only moves forward |
 
 ---
 
@@ -3785,7 +3787,7 @@ flowchart LR
 - [2336. Smallest Number in Infinite Set](#p2336): gần như cùng bài nhưng tập vô hạn và được thêm lại số bất kỳ, phải chống trùng.
 - [1942. The Number of the Smallest Unoccupied Chair](17-sap-xep-heap-chia-de-tri.md#p1942): cấp ghế nhỏ nhất theo dòng thời gian, kết hợp đống ghế trống với đống người sắp rời đi.
 - [1882. Process Tasks Using Servers](17-sap-xep-heap-chia-de-tri.md#p1882): cấp máy chủ theo ưu tiên, máy bận quay lại đống rảnh theo thời gian.
-- [2402. Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/): cấp phòng họp nhỏ nhất còn trống, phải xử lý cả việc trì hoãn cuộc họp.
+- [2402. Meeting Rooms III](17-sap-xep-heap-chia-de-tri.md#p2402): cấp phòng họp nhỏ nhất còn trống, phải xử lý cả việc trì hoãn cuộc họp.
 
 ### Bài liên quan (cùng tag)
 
@@ -3989,8 +3991,8 @@ stateDiagram-v2
 - [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Ordered Set)
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -4498,7 +4500,7 @@ flowchart LR
 - [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Array, Binary Search, Design, Hash Table)
 - [1146. Snapshot Array](#p1146) (Array, Binary Search, Design, Hash Table)
 - [1157. Online Majority Element In Subarray](18-mang-cong-don-va-cay-fenwick.md#p1157) (Array, Binary Search, Design, Segment Tree)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+- [2424. Longest Uploaded Prefix](#p2424) (Binary Search, Design, Hash Table, Segment Tree)
 
 ---
 
@@ -4754,8 +4756,8 @@ flowchart TD
 - [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2353. Design a Food Rating System](#p2353) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
-- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -4836,8 +4838,8 @@ flowchart LR
 - [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2353. Design a Food Rating System](#p2353) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
-- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -4921,3 +4923,172 @@ flowchart TD
 - [1348. Tweet Counts Per Frequency](#p1348) (Design, Hash Table, Ordered Set, String)
 - [1418. Display Table of Food Orders in a Restaurant](01-mang-va-bang-bam.md#p1418) (Array, Hash Table, Ordered Set, String)
 - [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+
+---
+
+## <a id="p2408"></a>2408. Design SQL
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-sql/) · [Lời giải 4 ngôn ngữ](../../medium/2408-design-sql/)
+
+### Bài toán hỏi gì
+
+Xây một "cơ sở dữ liệu" tí hon trong bộ nhớ: lúc tạo được cho tên các bảng và số cột của từng bảng. Cần hỗ trợ bốn thao tác: chèn một hàng (`ins`, báo thành công hay không), xóa hàng theo mã (`rmv`), đọc một ô (`sel`, trả `"<null>"` nếu không tồn tại) và xuất cả bảng thành các dòng chữ `"mã,giá trị 1,giá trị 2,..."` (`exp`). Mã hàng của mỗi bảng bắt đầu từ 1, tăng sau mỗi lần chèn thành công và không bao giờ được dùng lại.
+
+### Cách nghĩ
+
+- Đây là bài **thiết kế**: không có thuật toán khó, cái khó là chọn đúng cấu trúc dữ liệu và **liệt kê đủ các trường hợp biên**.
+- **Mọi thao tác đều là tra cứu theo khóa:** theo tên bảng, rồi theo mã hàng, rồi theo số cột. Tra cứu theo khóa → **bảng băm (hash map)**, hai tầng: `tên bảng → bản ghi bảng`, và trong mỗi bảng `mã hàng → mảng giá trị`.
+- **Vì sao không dùng mảng các hàng?** Xóa hàng ở giữa mảng tốn O(r), hoặc phải để lại "lỗ" rồi bỏ qua khi xuất. Map theo mã hàng xóa trong O(1) và tự nhiên bỏ qua hàng đã xóa.
+- **Thứ tự khi xuất:** `exp` phải liệt kê theo mã tăng dần. Quan sát: mã chỉ tăng, nên **thứ tự chèn chính là thứ tự mã**. Vì thế một map giữ thứ tự chèn (`dict` của Python, `Map` của JS) là đủ. `Dictionary` của C# không cam kết thứ tự, nên dùng `SortedDictionary`.
+- **Bộ đếm mã riêng cho từng bảng** và chỉ tăng khi chèn thành công. Một lần chèn sai số cột không "tiêu" mất mã nào.
+- **Danh sách trường hợp trả `"<null>"`/`false`/bỏ qua:** bảng không tồn tại; hàng không tồn tại (chưa từng có hoặc đã xóa); cột ngoài khoảng `1..số cột`; hàng chèn có số giá trị khác số cột. Viết kiểm tra theo đúng thứ tự bảng → hàng → cột để không truy cập vào thứ chưa tồn tại.
+
+### Kiến thức cần có trước
+
+- Bảng băm và map lồng nhau.
+- Khác biệt giữa map giữ thứ tự chèn, map sắp xếp và map không thứ tự ở từng ngôn ngữ.
+- Chỉ số 1-based so với 0-based (`columnId − 1`).
+- Bài thiết kế quen thuộc như [146. LRU Cache](#p0146) để làm quen với khuôn "lớp + các phương thức".
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc dữ liệu:
+
+```mermaid
+flowchart LR
+    T["tables (hash map)"] --> A["'one' → cols = 2, nextId = 1<br/>rows = {}"]
+    T --> B["'two' → cols = 3, nextId = 3"]
+    B --> R1["rows: 2 → ['fourth','fifth','sixth']"]
+    B -.-> X["hàng 1 đã bị xóa:<br/>không còn trong rows,<br/>mã 1 không cấp lại"]
+```
+
+Luồng kiểm tra của `sel(name, rowId, columnId)`:
+
+```mermaid
+flowchart TD
+    S["sel(name, rowId, columnId)"] --> Q1{"Có bảng name?"}
+    Q1 -- "Không" --> N(["Trả về chuỗi báo rỗng<br/>(chữ null trong ngoặc nhọn)"])
+    Q1 -- "Có" --> Q2{"rows có rowId?"}
+    Q2 -- "Không" --> N
+    Q2 -- "Có" --> Q3{"1 ≤ columnId ≤ cols?"}
+    Q3 -- "Không" --> N
+    Q3 -- "Có" --> V(["rows[rowId][columnId − 1]"])
+```
+
+`ins` theo cùng khuôn: bảng tồn tại và độ dài hàng bằng `cols` thì lưu `rows[nextId] = row`, tăng `nextId`, trả `true`; ngược lại trả `false` và không đổi gì.
+
+### Các bước giải
+
+1. Hàm tạo: với mỗi cặp `(tên, số cột)` tạo bản ghi `{cols, nextId = 1, rows = map rỗng}`.
+2. `ins(name, row)`: nếu bảng không có hoặc `len(row) ≠ cols` thì trả `false`; ngược lại lưu bản sao của `row` dưới mã `nextId`, tăng `nextId`, trả `true`.
+3. `rmv(name, rowId)`: nếu bảng có thì xóa khóa `rowId` (không có thì thôi).
+4. `sel(name, rowId, columnId)`: kiểm tra bảng → hàng → cột như sơ đồ.
+5. `exp(name)`: với mỗi `(mã, hàng)` theo thứ tự mã, nối `mã` và các giá trị bằng dấu phẩy; bảng không có thì trả danh sách rỗng.
+
+### Độ phức tạp
+
+- **Thời gian:** `ins` O(c) để sao chép hàng c giá trị; `rmv`, `sel` O(1) trung bình (C# thêm O(log r) do `SortedDictionary`); `exp` tỉ lệ với độ dài văn bản xuất ra.
+- **Bộ nhớ:** O(tổng số giá trị đang lưu).
+
+### Sau bài này bạn nên biết
+
+- Với bài thiết kế, hãy viết ra **bảng mọi trường hợp biên** trước khi code: thứ gì có thể không tồn tại, thứ gì có thể sai kích thước.
+- Mã tự tăng không dùng lại cho phép lợi dụng "thứ tự chèn = thứ tự mã", tránh phải sắp xếp khi xuất.
+- Biết map của ngôn ngữ mình có giữ thứ tự hay không: `dict` (Python 3.7+) và `Map` (JS) giữ thứ tự chèn, `Dictionary` (C#) và `HashMap` (Java) thì không.
+- Lưu **bản sao** của mảng đầu vào nếu người gọi có thể sửa nó về sau.
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): LRU Cache, thiết kế kết hợp map với danh sách liên kết để giữ thứ tự sử dụng.
+- [1396. Design Underground System](#p1396): map lồng nhau theo khóa ghép, cùng tinh thần "tra cứu theo nhiều tầng".
+- [2349. Design a Number Container System](#p2349): map kèm cấu trúc có thứ tự để trả về phần tử nhỏ nhất.
+- [2353. Design a Food Rating System](#p2353): thiết kế với cập nhật và truy vấn cực trị theo nhóm.
+
+### Bài liên quan (cùng tag)
+
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table, String)
+- [2166. Design Bitset](05-toan-va-bit.md#p2166) (Array, Design, Hash Table, String)
+- [2227. Encrypt and Decrypt Strings](16-cay-tien-to-trie.md#p2227) (Array, Design, Hash Table, String)
+- [2353. Design a Food Rating System](#p2353) (Array, Design, Hash Table, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+
+---
+
+## <a id="p2424"></a>2424. Longest Uploaded Prefix
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Binary Search, Union-Find, Design, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-uploaded-prefix/) · [Lời giải 4 ngôn ngữ](../../medium/2424-longest-uploaded-prefix/)
+
+### Bài toán hỏi gì
+
+Các video đánh số `1..n` được tải lên lần lượt theo thứ tự bất kỳ, mỗi video đúng một lần. Ở mọi thời điểm cần trả lời: `i` lớn nhất sao cho các video `1, 2, ..., i` đều đã được tải lên (bằng 0 nếu video 1 chưa có).
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần hỏi `longest`, đếm từ 1 lên cho tới video đầu tiên còn thiếu. Mỗi truy vấn O(n), tổng có thể O(n²).
+- Các thẻ của bài (cây chỉ số nhị phân, cây phân đoạn, union-find, ordered set...) gợi ý những công cụ nặng. Nhưng trước khi dùng chúng, hãy hỏi: **đáp án có tính chất đặc biệt nào không?**
+- **Quan sát then chốt: đáp án không bao giờ giảm.** Video đã tải thì không bị xóa, nên khi `1..i` đã đủ thì mãi mãi đủ. Đại lượng chỉ tăng → dùng **một con trỏ chỉ đi tới**.
+- Sau mỗi lần đánh dấu một video, cho con trỏ `prefix` tiến lên trong khi video `prefix + 1` đã có. Video tới sớm chỉ nằm chờ trong mảng đánh dấu; khi khoảng trống trước nó được lấp, vòng lặp sẽ quét qua nó.
+- **Phân tích khấu hao:** một lần `upload` có thể đẩy con trỏ đi rất xa (ví dụ video 1 tới cuối cùng), nhưng **mỗi vị trí chỉ bị con trỏ bước qua đúng một lần** trong cả vòng đời đối tượng. Tổng công sức O(n), trung bình O(1) mỗi thao tác.
+- Mẹo nhỏ: thêm ô **lính canh** `n + 1` không bao giờ được đánh dấu, vòng lặp tự dừng mà không cần kiểm tra biên.
+
+### Kiến thức cần có trước
+
+- Mảng đánh dấu (boolean / bitmap).
+- Phân tích khấu hao (amortized): tổng chi phí chia đều cho các thao tác.
+- Ý tưởng "đại lượng đơn điệu thì dùng con trỏ một chiều", giống hai con trỏ trong [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003).
+
+### Ý tưởng và sơ đồ
+
+Lần theo ví dụ `n = 4`, tải lên 3, rồi 1, rồi 2:
+
+```mermaid
+flowchart LR
+    A["upload(3)<br/>đã có: {3}<br/>video 1 thiếu → prefix = 0"] --> B["upload(1)<br/>đã có: {1, 3}<br/>tiến qua 1, dừng ở 2<br/>prefix = 1"]
+    B --> C["upload(2)<br/>đã có: {1, 2, 3}<br/>tiến qua 2 và 3, dừng ở 4<br/>prefix = 3"]
+```
+
+Video 3 tới sớm nhất nhưng chỉ được "tính" ở bước cuối, khi khoảng trống tại 2 được lấp. Con trỏ không bao giờ lùi:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Mark: upload(video)
+    Mark --> Check: đánh dấu uploaded[video]
+    Check --> Advance: uploaded[prefix + 1] đúng
+    Advance --> Check: prefix += 1
+    Check --> [*]: uploaded[prefix + 1] sai
+```
+
+### Các bước giải
+
+1. Hàm tạo: mảng `uploaded` kích thước `n + 2` toàn `false`, `prefix = 0`.
+2. `upload(video)`: đặt `uploaded[video] = true`; trong khi `uploaded[prefix + 1]` đúng thì tăng `prefix`.
+3. `longest()`: trả về `prefix`.
+
+### Độ phức tạp
+
+- **Thời gian:** `upload` O(1) khấu hao (O(n) cho tất cả lần tải cộng lại), `longest` O(1).
+- **Bộ nhớ:** O(n) cho mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Trước khi rút ra cây phân đoạn hay union-find, hãy kiểm tra xem đáp án có **đơn điệu** không. Nếu có, một con trỏ thường đủ.
+- Khấu hao: vòng `while` bên trong một thao tác không có nghĩa là thao tác đó chậm, nếu tổng số bước của vòng lặp bị chặn trên toàn bộ quá trình.
+- Lính canh ở cuối mảng giúp vòng lặp gọn và tránh lỗi truy cập ngoài biên.
+- Nếu đề cho phép **xóa** video, đáp án mất tính đơn điệu và lúc đó mới cần tới cấu trúc như ordered set hoặc cây phân đoạn.
+
+### Bài nâng cao gợi ý
+
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): tìm dãy liên tiếp dài nhất trong tập số, cùng ý "nối các đoạn liên tiếp".
+- [2336. Smallest Number in Infinite Set](#p2336): con trỏ đơn điệu kết hợp với tập các số được trả lại.
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352): duy trì các đoạn liên tiếp khi số đến tùy ý, cần ordered map hoặc union-find.
+- [1488. Avoid Flood in The City](11-tham-lam.md#p1488): bài mô phỏng theo thời gian cần cấu trúc có thứ tự để tìm ngày khô kế tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table, Ordered Set, Union-Find)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Binary Indexed Tree, Heap (Priority Queue), Ordered Set, Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Binary Indexed Tree, Binary Search, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Binary Indexed Tree, Binary Search, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Binary Indexed Tree, Binary Search, Ordered Set, Segment Tree)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Binary Search, Design, Ordered Set, Segment Tree)

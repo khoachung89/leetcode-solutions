@@ -55,6 +55,7 @@ flowchart TD
 | 1948 | [Delete Duplicate Folders in System](#p1948) | Khó | Trie plus canonical subtree ids (sorted child signatures) counted in a hash map |
 | 2227 | [Encrypt and Decrypt Strings](#p2227) | Khó | Encrypt the dictionary up front and count the results |
 | 2261 | [K Divisible Elements Subarrays](#p2261) | Trung bình | Trie of subarrays: count new nodes while extending each start |
+| 2416 | [Sum of Prefix Scores of Strings](#p2416) | Khó | Trie with a pass-through counter on every node |
 
 ---
 
@@ -1865,3 +1866,87 @@ flowchart TD
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Hash Table, Rolling Hash)
 - [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Hash Table, Trie)
+
+---
+
+## <a id="p2416"></a>2416. Sum of Prefix Scores of Strings
+
+**Độ khó:** Khó · **Tag:** Array, String, Trie, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-prefix-scores-of-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2416-sum-of-prefix-scores-of-strings/)
+
+### Bài toán hỏi gì
+
+Với mỗi từ trong danh sách, xét mọi tiền tố khác rỗng của nó; điểm của một tiền tố là số từ trong danh sách bắt đầu bằng tiền tố đó. Trả về tổng điểm các tiền tố của từng từ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi từ và mỗi tiền tố, quét cả danh sách để đếm. Với n từ, độ dài tới L, chi phí cỡ O(n² · L²): không thể chạy.
+- **Cải tiến bằng bảng băm:** sinh mọi tiền tố của mọi từ, đếm vào một `dict`, rồi cộng lại. Đúng, nhưng tạo chuỗi tiền tố tốn O(L²) cho mỗi từ (mỗi tiền tố là một chuỗi mới cần sao chép và băm).
+- **Câu hỏi then chốt:** có cấu trúc nào mà "các tiền tố của một từ" là **một đường đi**, và các từ có chung tiền tố thì **đi chung đường**? Đó chính là **trie** (cây tiền tố, [208. Implement Trie (Prefix Tree)](#p0208)).
+- Trong trie, mỗi nút ứng với đúng một tiền tố. Nếu mỗi nút giữ một **bộ đếm "số từ đi qua"**, thì bộ đếm đó chính là điểm của tiền tố tương ứng.
+- Vậy làm hai lượt: lượt 1 chèn mọi từ và tăng bộ đếm dọc đường; lượt 2 đi lại đường của từng từ và cộng các bộ đếm. Mỗi ký tự được xử lý đúng hai lần.
+
+### Kiến thức cần có trước
+
+- Cấu trúc trie: nút con theo từng chữ cái, chèn và tìm theo đường đi ([208. Implement Trie (Prefix Tree)](#p0208)).
+- Bảng băm và đếm tần suất.
+- (Tối ưu) lưu trie trong mảng phẳng: `next[node * 26 + chữ]` thay vì đối tượng.
+
+### Ý tưởng và sơ đồ
+
+Danh sách `["abc", "ab", "bc", "b"]`. Mỗi nút ghi số từ đi qua nó:
+
+```mermaid
+flowchart TD
+    R["gốc"] --> A["a : 2"]
+    A --> AB["ab : 2"]
+    AB --> ABC["abc : 1"]
+    R --> B["b : 2"]
+    B --> BC["bc : 1"]
+```
+
+Điểm của `"abc"` = 2 (`a`) + 2 (`ab`) + 1 (`abc`) = 5. Điểm của `"b"` = 2. Không cần biết **những từ nào** đi qua, chỉ cần biết **bao nhiêu**.
+
+Hai lượt của thuật toán:
+
+```mermaid
+flowchart LR
+    W["Danh sách từ"] --> I["Lượt 1: chèn từng từ<br/>count[nút] += 1 dọc đường"]
+    I --> T["Trie có bộ đếm"]
+    T --> Q["Lượt 2: đi lại đường của từ<br/>cộng các count"]
+    Q --> O(["Kết quả từng từ"])
+```
+
+### Các bước giải
+
+1. Tạo trie chỉ có gốc.
+2. Với mỗi từ: đi từ gốc theo từng ký tự, tạo nút con nếu chưa có, tăng `count` của mỗi nút đi qua (không tính gốc).
+3. Với mỗi từ: đi lại đường của nó, cộng dồn `count` các nút, ghi vào kết quả.
+4. Trả về mảng kết quả theo thứ tự ban đầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(S), với S là tổng độ dài các từ; mỗi ký tự được duyệt hai lần.
+- **Bộ nhớ:** O(S · 26) với bảng con dạng mảng (O(S) nếu dùng bảng băm cho con).
+
+### Sau bài này bạn nên biết
+
+- Mọi câu hỏi "bao nhiêu chuỗi có tiền tố này" đều gợi ý **trie có bộ đếm đi qua**.
+- Trie chia sẻ phần chung giữa các chuỗi, nên tránh được chi phí O(L²) của việc tạo từng chuỗi tiền tố.
+- Gắn thông tin tổng hợp (đếm, tổng, giá trị lớn nhất) vào nút trie là kỹ thuật dùng lại rất nhiều.
+- Mảng phẳng `next` và `count` nhanh và ít bộ nhớ hơn đối tượng lồng nhau khi dữ liệu lớn.
+
+### Bài nâng cao gợi ý
+
+- [208. Implement Trie (Prefix Tree)](#p0208): nền tảng, cài đặt chèn và tìm.
+- [677. Map Sum Pairs](#p0677): trie gắn tổng giá trị trên mỗi nút, cùng ý tưởng "thông tin tổng hợp theo tiền tố".
+- [1268. Search Suggestions System](#p1268): dùng tiền tố để gợi ý từ.
+- [421. Maximum XOR of Two Numbers in an Array](#p0421): trie trên các bit thay vì chữ cái.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, String, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
+- [212. Word Search II](#p0212) (Array, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)

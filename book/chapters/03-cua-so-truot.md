@@ -94,6 +94,9 @@ flowchart TD
 | 2302 | [Count Subarrays With Score Less Than K](#p2302) | Khó | Variable-size sliding window counting subarrays per right end |
 | 2379 | [Minimum Recolors to Get K Consecutive Black Blocks](#p2379) | Dễ | Fixed-size sliding window counting white blocks |
 | 2398 | [Maximum Number of Robots Within Budget](#p2398) | Khó | Sliding window with a monotonic deque for the maximum |
+| 2401 | [Longest Nice Subarray](#p2401) | Trung bình | Sliding window with an OR mask of used bits |
+| 2444 | [Count Subarrays With Fixed Bounds](#p2444) | Khó | Last-seen positions |
+| 2461 | [Maximum Sum of Distinct Subarrays With Length K](#p2461) | Trung bình | Fixed-size sliding window with a count map |
 
 ---
 
@@ -3546,9 +3549,9 @@ flowchart LR
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Greedy, Prefix Sum)
-- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 
 ---
 
@@ -3710,7 +3713,7 @@ flowchart TD
 - [3. Longest Substring Without Repeating Characters](#p0003): chuỗi con dài nhất không lặp ký tự, cửa sổ trượt kích thước **thay đổi**.
 - [1456. Maximum Number of Vowels in a Substring of Given Length](#p1456): cửa sổ cố định dài `k` với bộ đếm cập nhật khi trượt.
 - [438. Find All Anagrams in a String](#p0438): cửa sổ cố định so khớp bảng tần suất.
-- [2461. Maximum Sum of Distinct Subarrays With Length K](https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/): cửa sổ cố định dài `k` cần mọi phần tử khác nhau, dùng bảng đếm.
+- [2461. Maximum Sum of Distinct Subarrays With Length K](#p2461): cửa sổ cố định dài `k` cần mọi phần tử khác nhau, dùng bảng đếm.
 
 ### Bài liên quan (cùng tag)
 
@@ -4688,9 +4691,9 @@ Mỗi lần `i` tiến, ta trừ độ dài đoạn `i` khỏi tổng phủ tr�
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Greedy, Prefix Sum)
-- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 
 ---
 
@@ -4766,7 +4769,7 @@ flowchart TD
 - [713. Subarray Product Less Than K](#p0713): cùng mẫu đếm mảng con với cửa sổ trượt, điều kiện là tích.
 - [209. Minimum Size Subarray Sum](#p0209): cửa sổ trượt tìm độ dài nhỏ nhất thay vì đếm.
 - [1248. Count Number of Nice Subarrays](#p1248): đếm mảng con bằng cửa sổ trượt kết hợp mẹo "nhiều nhất k trừ nhiều nhất k−1".
-- [2444. Count Subarrays With Fixed Bounds](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/): đếm mảng con theo đầu phải với điều kiện phức tạp hơn.
+- [2444. Count Subarrays With Fixed Bounds](#p2444): đếm mảng con theo đầu phải với điều kiện phức tạp hơn.
 
 ### Bài liên quan (cùng tag)
 
@@ -4942,3 +4945,254 @@ flowchart TD
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Heap (Priority Queue), Monotonic Queue, Queue, Sliding Window)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Heap (Priority Queue), Monotonic Queue, Prefix Sum, Queue)
+
+---
+
+## <a id="p2401"></a>2401. Longest Nice Subarray
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-nice-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/2401-longest-nice-subarray/)
+
+### Bài toán hỏi gì
+
+Tìm đoạn con liên tiếp dài nhất của mảng sao cho **mọi cặp** phần tử trong đoạn có phép AND bằng 0, tức là không có bit nào bật ở hai phần tử khác nhau trong cùng đoạn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn `[l, r]` và kiểm tra mọi cặp bên trong: O(n³), hoặc O(n²) nếu kiểm tra tăng dần. Quá chậm với n = 10⁵.
+- **Đổi góc nhìn từ "cặp" sang "tập bit":** điều kiện "mọi cặp AND bằng 0" nghĩa là các phần tử trong đoạn chiếm những **tập bit rời nhau**. Khi các tập rời nhau, phép OR của cả đoạn cho biết chính xác những bit nào đã bị chiếm. Một phần tử mới `x` thêm được vào đoạn khi và chỉ khi `used & x == 0`. Câu hỏi về O(k) cặp biến thành **một phép AND**.
+- **Tính đơn điệu:** nếu một đoạn là "đẹp" thì mọi đoạn con của nó cũng đẹp. Đây chính là dấu hiệu của **cửa sổ trượt**: mở rộng bên phải, khi vi phạm thì co bên trái.
+- **Gỡ phần tử ra khỏi OR thế nào?** Thông thường OR không đảo ngược được (không biết bit nào còn do phần tử khác bật). Nhưng ở đây các bit **rời nhau**, nên bit của `nums[left]` chỉ thuộc về nó: dùng XOR (hoặc `used & ~nums[left]`) là gỡ sạch.
+- Thêm một nhận xét thú vị: mỗi bit chỉ thuộc tối đa một phần tử (trừ số 0), nên một cửa sổ đẹp gồm các số khác 0 dài không quá 30. Điều này không cần cho thuật toán nhưng giúp ta tin rằng vòng `while` co cửa sổ không tốn kém.
+
+### Kiến thức cần có trước
+
+- Phép toán bit AND, OR, XOR và cách nhìn một số như một tập bit.
+- Cửa sổ trượt hai con trỏ, như ở [3. Longest Substring Without Repeating Characters](#p0003).
+
+### Ý tưởng và sơ đồ
+
+Theo dõi `used` (OR của cửa sổ) với `nums = [1, 3, 8, 48, 10]` (nhị phân: 1 = 000001, 3 = 000011, 8 = 001000, 48 = 110000, 10 = 001010):
+
+```mermaid
+flowchart TD
+    A["r = 0, x = 1<br/>used = 000001, cửa sổ [1]"] --> B["r = 1, x = 3<br/>3 & used ≠ 0 → bỏ 1<br/>used = 000011, cửa sổ [3]"]
+    B --> C["r = 2, x = 8: rời nhau<br/>used = 001011, cửa sổ [3, 8]"]
+    C --> D["r = 3, x = 48: rời nhau<br/>used = 111011, dài 3"]
+    D --> E["r = 4, x = 10 trùng bit với 3 và 8<br/>bỏ 3, rồi bỏ 8<br/>cửa sổ [48, 10]"]
+    E --> R(["Đáp án 3"])
+```
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart LR
+    X["Phần tử mới x"] --> Q{"used & x == 0?"}
+    Q -- "Không" --> S["used ^= nums[left]<br/>left++"] --> Q
+    Q -- "Có" --> ADD["used |= x<br/>cập nhật độ dài tốt nhất"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `used = 0`, `left = 0`, `best = 0`.
+2. Duyệt `right` từ trái sang phải với `x = nums[right]`.
+3. Trong khi `used & x != 0`: XOR `nums[left]` ra khỏi `used`, tăng `left`.
+4. `used |= x`, cập nhật `best = max(best, right - left + 1)`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử vào và ra cửa sổ đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "từng cặp rời nhau" thường gom được thành một **trạng thái tổng hợp** (ở đây là OR) để kiểm tra một phần tử mới trong O(1).
+- OR thường **không gỡ ra được**; chỉ gỡ được bằng XOR khi chắc chắn các bit rời nhau. Nếu không rời nhau, phải đếm số lần xuất hiện của từng bit (xem [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411)).
+- Cửa sổ trượt dùng được khi tính chất "tốt" **đóng với đoạn con**.
+
+### Bài nâng cao gợi ý
+
+- [3. Longest Substring Without Repeating Characters](#p0003): cùng khung cửa sổ trượt, điều kiện "không lặp ký tự" thay cho "không trùng bit".
+- [1695. Maximum Erasure Value](#p1695): cửa sổ trượt với các phần tử khác nhau, tối đa hóa tổng thay vì độ dài.
+- [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411): làm việc với OR khi bit có thể trùng, theo dõi vị trí gần nhất của từng bit.
+- [2275. Largest Combination With Bitwise AND Greater Than Zero](05-toan-va-bit.md#p2275): một bài khác suy nghĩ theo từng bit độc lập.
+
+### Bài liên quan (cùng tag)
+
+- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Bit Manipulation, Sliding Window)
+- [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411) (Array, Bit Manipulation, Sliding Window)
+- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+- [136. Single Number](05-toan-va-bit.md#p0136) (Array, Bit Manipulation)
+- [137. Single Number II](05-toan-va-bit.md#p0137) (Array, Bit Manipulation)
+
+---
+
+## <a id="p2444"></a>2444. Count Subarrays With Fixed Bounds
+
+**Độ khó:** Khó · **Tag:** Array, Queue, Sliding Window, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/) · [Lời giải 4 ngôn ngữ](../../hard/2444-count-subarrays-with-fixed-bounds/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con liên tiếp có giá trị nhỏ nhất **đúng bằng** `minK` và giá trị lớn nhất **đúng bằng** `maxK`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi cặp đầu–cuối và theo dõi min, max khi mở rộng: O(n²). Với n tới 10⁵ là quá chậm.
+- **Cố định đầu phải `i`, hỏi: những đầu trái `l` nào hợp lệ?** Ba điều kiện quyết định:
+  1. Đoạn `[l, i]` không được chứa phần tử nào nằm ngoài `[minK, maxK]`. Gọi `bad` là chỉ số gần nhất của phần tử "xấu" như vậy: cần `l > bad`.
+  2. Đoạn phải chứa ít nhất một `minK`: cần `l ≤ lastMin` (vị trí gần nhất của `minK`).
+  3. Đoạn phải chứa ít nhất một `maxK`: cần `l ≤ lastMax`.
+- Vậy các đầu trái hợp lệ là `bad + 1, ..., min(lastMin, lastMax)`, tổng cộng **`max(0, min(lastMin, lastMax) − bad)`** cách. Chỉ cần ba biến chỉ số, cập nhật khi duyệt một lượt.
+- Bài được gắn thẻ "hàng đợi đơn điệu", nhưng ở đây min và max là **giá trị cố định**, nên không cần cửa sổ trượt hay hàng đợi: chỉ cần nhớ **lần gặp gần nhất**.
+- Khi `minK == maxK`, một phần tử cập nhật cả hai chỉ số, công thức vẫn đúng.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật "cố định đầu phải, đếm số đầu trái hợp lệ" để đếm mảng con.
+- Ghi nhớ chỉ số gần nhất của một loại phần tử.
+- Mảng con có giới hạn trên, như [795. Number of Subarrays with Bounded Maximum](02-hai-con-tro.md#p0795).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 3, 5, 2, 7, 5]`, `minK = 1`, `maxK = 5`:
+
+```mermaid
+flowchart LR
+    I0["i=0, x=1<br/>lastMin=0, lastMax=−1<br/>+0"] --> I1["i=1, x=3<br/>+0"]
+    I1 --> I2["i=2, x=5<br/>lastMax=2<br/>min(0,2) − (−1) = 1"]
+    I2 --> I3["i=3, x=2<br/>vẫn +1"]
+    I3 --> I4["i=4, x=7 xấu<br/>bad=4, +0"]
+    I4 --> I5["i=5, x=5<br/>lastMax=5, lastMin=0 < bad<br/>+0"]
+    I5 --> R(["Tổng = 2"])
+```
+
+Vị trí tương đối của ba chỉ số với một đầu phải `i`:
+
+```mermaid
+flowchart LR
+    B["bad<br/>phần tử xấu gần nhất"] --> L["các đầu trái hợp lệ<br/>bad+1 … min(lastMin, lastMax)"]
+    L --> M["min(lastMin, lastMax)<br/>cả minK và maxK còn trong đoạn"]
+    M --> I["i<br/>đầu phải"]
+```
+
+### Các bước giải
+
+1. Đặt `bad = lastMin = lastMax = −1`, `count = 0` (64-bit).
+2. Với mỗi chỉ số `i`, giá trị `x`:
+   - nếu `x < minK` hoặc `x > maxK` thì `bad = i`;
+   - nếu `x == minK` thì `lastMin = i`; nếu `x == maxK` thì `lastMax = i`;
+   - cộng `max(0, min(lastMin, lastMax) − bad)` vào `count`.
+3. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu đếm mảng con: **cố định đầu phải, đếm đầu trái**; số đầu trái thường là hiệu của hai chỉ số.
+- Khi ràng buộc là "phải chứa phần tử X", hãy nhớ **vị trí gần nhất** của X.
+- Kết quả có thể tới khoảng 5·10⁹: dùng `long` trong C#.
+- Đừng để thẻ của đề dẫn dắt: hàng đợi đơn điệu chỉ cần khi min/max thay đổi theo cửa sổ.
+
+### Bài nâng cao gợi ý
+
+- [795. Number of Subarrays with Bounded Maximum](02-hai-con-tro.md#p0795): đếm mảng con có max trong một khoảng, cùng kỹ thuật chỉ số gần nhất.
+- [992. Subarrays with K Different Integers](#p0992): đếm mảng con "đúng bằng" bằng hiệu của hai lần đếm "nhiều nhất".
+- [2762. Continuous Subarrays](https://leetcode.com/problems/continuous-subarrays/): min và max thay đổi theo cửa sổ, cần hàng đợi đơn điệu thật sự.
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438): cửa sổ trượt với hai hàng đợi đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [239. Sliding Window Maximum](#p0239) (Array, Monotonic Queue, Queue, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1499. Max Value of Equation](#p1499) (Array, Monotonic Queue, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Monotonic Queue, Queue, Sliding Window)
+
+---
+
+## <a id="p2461"></a>2461. Maximum Sum of Distinct Subarrays With Length K
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/) · [Lời giải 4 ngôn ngữ](../../medium/2461-maximum-sum-of-distinct-subarrays-with-length-k/)
+
+### Bài toán hỏi gì
+
+Trong các đoạn con liên tiếp dài đúng `k` phần tử mà **mọi giá trị đều khác nhau**, tìm tổng lớn nhất. Nếu không có đoạn nào như vậy thì trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí bắt đầu, lấy `k` phần tử, kiểm tra trùng bằng tập hợp và tính tổng: O(n·k), tới 10¹⁰ khi n = k = 10⁵.
+- **Quan sát:** hai đoạn liên tiếp dài `k` chỉ khác nhau **một phần tử ở đầu và một ở cuối**. Vậy không cần tính lại từ đầu: cộng phần tử mới vào, trừ phần tử cũ ra. Đây là **cửa sổ trượt kích thước cố định**.
+- **Câu hỏi then chốt:** làm sao biết cửa sổ có toàn giá trị khác nhau trong O(1)? Giữ một bảng đếm `giá trị → số lần xuất hiện trong cửa sổ`, và **xóa khóa khi số đếm về 0**. Khi đó số khóa trong bảng = số giá trị khác nhau. Cửa sổ dài `k` hợp lệ khi và chỉ khi bảng có đúng `k` khóa.
+- Cách này tránh được việc đếm "số phần tử trùng" phức tạp: chỉ cần so kích thước bảng với `k`.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước cố định: [643. Maximum Average Subarray I](#p0643).
+- Bảng đếm tần suất và thao tác xóa khóa.
+- Số nguyên 64 bit: tổng có thể tới 10⁵ · 10⁵ = 10¹⁰, vượt `int` 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 5, 4, 2, 9, 9, 9]`, `k = 3`:
+
+```mermaid
+flowchart LR
+    W1["[1, 5, 4]<br/>3 khóa, tổng 10"] --> W2["[5, 4, 2]<br/>3 khóa, tổng 11"]
+    W2 --> W3["[4, 2, 9]<br/>3 khóa, tổng 15"]
+    W3 --> W4["[2, 9, 9]<br/>2 khóa: bỏ qua"]
+    W4 --> W5["[9, 9, 9]<br/>1 khóa: bỏ qua"]
+    W5 --> R(["Đáp án 15"])
+```
+
+Mỗi bước trượt:
+
+```mermaid
+flowchart TD
+    A["Thêm nums[i]:<br/>count[x] += 1, sum += x"] --> B{"i ≥ k?"}
+    B -- "Có" --> C["Bỏ nums[i − k]:<br/>count[y] −= 1, xóa khóa nếu về 0<br/>sum −= y"]
+    B -- "Không" --> D{"Cửa sổ đủ k và<br/>số khóa = k?"}
+    C --> D
+    D -- "Có" --> E["best = max(best, sum)"]
+    D -- "Không" --> F["Sang i tiếp theo"]
+    E --> F
+```
+
+### Các bước giải
+
+1. Khởi tạo bảng đếm rỗng, `sum = 0`, `best = 0`.
+2. Với mỗi chỉ số `i`: thêm `nums[i]` vào bảng và vào `sum`.
+3. Nếu `i ≥ k`: bớt `nums[i − k]` khỏi `sum` và bảng, xóa khóa khi số đếm về 0.
+4. Nếu `i ≥ k − 1` và bảng có đúng `k` khóa: cập nhật `best`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi phần tử được thêm và bớt đúng một lần.
+- **Bộ nhớ:** O(k) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Cửa sổ cố định: **thêm một, bớt một**, cập nhật thông tin tổng hợp trong O(1).
+- "Số giá trị khác nhau trong cửa sổ" = **số khóa của bảng đếm**, miễn là luôn xóa khóa có số đếm 0.
+- Đáp án mặc định 0 khi không có cửa sổ hợp lệ; vì các giá trị dương nên 0 không bao giờ lấn át một tổng thật.
+- Dùng `long` cho tổng trong C# (và Java) để tránh tràn số.
+
+### Bài nâng cao gợi ý
+
+- [3. Longest Substring Without Repeating Characters](#p0003): cửa sổ **co giãn** không chứa ký tự lặp, cùng ý tưởng theo dõi trùng lặp.
+- [1695. Maximum Erasure Value](#p1695): tổng lớn nhất của đoạn con có giá trị khác nhau, nhưng độ dài tùy ý.
+- [2841. Maximum Sum of Almost Unique Subarray](https://leetcode.com/problems/maximum-sum-of-almost-unique-subarray/): cửa sổ dài `k` cần ít nhất `m` giá trị khác nhau, tổng quát hóa trực tiếp bài này.
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
+- [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)

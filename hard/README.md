@@ -1,6 +1,6 @@
 # Hard problems
 
-419 solved. Back to the [main index](../README.md).
+441 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -423,3 +423,25 @@
 | 2386 | [Find the K-Sum of an Array](2386-find-the-k-sum-of-an-array/solution.md) | Hard | Array, Sorting, Heap (Priority Queue) | Max sum minus the k-th smallest loss, found with a min-heap |
 | 2392 | [Build a Matrix With Conditions](2392-build-a-matrix-with-conditions/solution.md) | Hard | Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph | Two independent topological sorts (rows and columns) |
 | 2398 | [Maximum Number of Robots Within Budget](2398-maximum-number-of-robots-within-budget/solution.md) | Hard | Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue | Sliding window with a monotonic deque for the maximum |
+| 2402 | [Meeting Rooms III](2402-meeting-rooms-iii/solution.md) | Hard | Array, Hash Table, Sorting, Heap (Priority Queue), Simulation | Two heaps: free rooms by number, busy rooms by end time |
+| 2407 | [Longest Increasing Subsequence II](2407-longest-increasing-subsequence-ii/solution.md) | Hard | Array, Divide and Conquer, Dynamic Programming, Binary Indexed Tree, Segment Tree, Queue, Monotonic Queue | DP over values with a max segment tree |
+| 2412 | [Minimum Money Required Before Transactions](2412-minimum-money-required-before-transactions/solution.md) | Hard | Array, Greedy, Sorting | Greedy: total loss plus the worst final transaction |
+| 2416 | [Sum of Prefix Scores of Strings](2416-sum-of-prefix-scores-of-strings/solution.md) | Hard | Array, String, Trie, Counting | Trie with a pass-through counter on every node |
+| 2421 | [Number of Good Paths](2421-number-of-good-paths/solution.md) | Hard | Array, Hash Table, Tree, Union-Find, Graph Theory, Sorting | Union-Find adding nodes in increasing value order |
+| 2426 | [Number of Pairs Satisfying Inequality](2426-number-of-pairs-satisfying-inequality/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set | Rewrite as d[i] <= d[j] + diff, count with a Fenwick tree |
+| 2430 | [Maximum Deletions on a String](2430-maximum-deletions-on-a-string/solution.md) | Hard | String, Dynamic Programming, Rolling Hash, String Matching, Hash Function | Suffix DP with a longest-common-prefix table |
+| 2435 | [Paths in Matrix Whose Sum Is Divisible by K](2435-paths-in-matrix-whose-sum-is-divisible-by-k/solution.md) | Hard | Array, Dynamic Programming, Matrix | Grid DP with the remainder as an extra state |
+| 2440 | [Create Components With Same Value](2440-create-components-with-same-value/solution.md) | Hard | Array, Math, Tree, Depth-First Search, Enumeration | Divisor enumeration + subtree sums |
+| 2444 | [Count Subarrays With Fixed Bounds](2444-count-subarrays-with-fixed-bounds/solution.md) | Hard | Array, Queue, Sliding Window, Monotonic Queue | Last-seen positions |
+| 2448 | [Minimum Cost to Make Array Equal](2448-minimum-cost-to-make-array-equal/solution.md) | Hard | Array, Binary Search, Greedy, Sorting, Prefix Sum | Weighted median |
+| 2449 | [Minimum Number of Operations to Make Arrays Similar](2449-minimum-number-of-operations-to-make-arrays-similar/solution.md) | Hard | Array, Greedy, Sorting | Sort by parity and pair up |
+| 2454 | [Next Greater Element IV](2454-next-greater-element-iv/solution.md) | Hard | Array, Binary Search, Stack, Sorting, Heap (Priority Queue), Monotonic Stack | Two monotonic stacks (waiting for first and second greater) |
+| 2458 | [Height of Binary Tree After Subtree Removal Queries](2458-height-of-binary-tree-after-subtree-removal-queries/solution.md) | Hard | Array, Tree, Depth-First Search, Breadth-First Search, Binary Tree | Per-depth top two heights after one DFS/BFS pass |
+| 2463 | [Minimum Total Distance Traveled](2463-minimum-total-distance-traveled/solution.md) | Hard | Array, Dynamic Programming, Sorting | Sort both sides, DP over factories taking a contiguous block of robots |
+| 2468 | [Split Message Based on Limit](2468-split-message-based-on-limit/solution.md) | Hard | String, Enumeration | Enumerate the part count with a running digit total, then cut greedily |
+| 2472 | [Maximum Number of Non-overlapping Palindrome Substrings](2472-maximum-number-of-non-overlapping-palindrome-substrings/solution.md) | Hard | Two Pointers, String, Dynamic Programming, Greedy | Greedy earliest end, checking only lengths k and k + 1 |
+| 2478 | [Number of Beautiful Partitions](2478-number-of-beautiful-partitions/solution.md) | Hard | String, Dynamic Programming, Prefix Sum | DP over legal cut points with a running prefix sum per layer |
+| 2484 | [Count Palindromic Subsequences](2484-count-palindromic-subsequences/solution.md) | Hard | String, Dynamic Programming | Fix the middle; prefix and suffix digit-pair counts (10 x 10) |
+| 2488 | [Count Subarrays With Median K](2488-count-subarrays-with-median-k/solution.md) | Hard | Array, Hash Table, Prefix Sum | Balance counting around k's position |
+| 2493 | [Divide Nodes Into the Maximum Number of Groups](2493-divide-nodes-into-the-maximum-number-of-groups/solution.md) | Hard | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | BFS from every node, best depth per component |
+| 2499 | [Minimum Total Cost to Make Arrays Unequal](2499-minimum-total-cost-to-make-arrays-unequal/solution.md) | Hard | Array, Hash Table, Greedy, Counting | Majority value among clashes, cheapest helpers greedily |
