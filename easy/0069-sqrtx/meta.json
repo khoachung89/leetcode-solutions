@@ -1,0 +1,8 @@
+{
+  "id": 69,
+  "title": "Sqrt(x)",
+  "slug": "sqrtx",
+  "difficulty": "Easy",
+  "tags": ["Math", "Binary Search", "Newton's Method"],
+  "technique": "Binary search for the largest r with r * r <= x"
+}

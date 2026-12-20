@@ -1,0 +1,8 @@
+{
+  "id": 66,
+  "title": "Plus One",
+  "slug": "plus-one",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Carry from the last digit; all nines grow by one digit"
+}

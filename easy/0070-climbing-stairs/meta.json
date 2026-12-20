@@ -1,0 +1,8 @@
+{
+  "id": 70,
+  "title": "Climbing Stairs",
+  "slug": "climbing-stairs",
+  "difficulty": "Easy",
+  "tags": ["Math", "Dynamic Programming", "Memoization"],
+  "technique": "Fibonacci recurrence with two rolling variables"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 68,
+  "title": "Text Justification",
+  "slug": "text-justification",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Simulation"],
+  "technique": "Greedy line packing, then spread spaces with divmod (extra to the left)"
+}

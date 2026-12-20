@@ -1,0 +1,8 @@
+{
+  "id": 63,
+  "title": "Unique Paths II",
+  "slug": "unique-paths-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Grid DP over one rolling row; blocked cells reset to zero"
+}
