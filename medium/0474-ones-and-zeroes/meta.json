@@ -1,0 +1,8 @@
+{
+  "id": 474,
+  "title": "Ones and Zeroes",
+  "slug": "ones-and-zeroes",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Dynamic Programming", "Knapsack Problem", "0-1 Knapsack"],
+  "technique": "0/1 knapsack with two capacities"
+}

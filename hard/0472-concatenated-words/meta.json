@@ -1,0 +1,8 @@
+{
+  "id": 472,
+  "title": "Concatenated Words",
+  "slug": "concatenated-words",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Dynamic Programming", "Depth-First Search", "Trie", "Sorting"],
+  "technique": "Sort by length, then word-break DP against shorter words"
+}

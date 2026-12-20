@@ -1,0 +1,13 @@
+{
+  "function": "findAllConcatenatedWordsInADict",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["cat", "cats", "catsdogcats", "dog", "dogcatsdog", "hippopotamuses", "rat", "ratcatdogcat"]], "output": ["catsdogcats", "dogcatsdog", "ratcatdogcat"]},
+    {"input": [["cat", "dog", "catdog"]], "output": ["catdog"]},
+    {"input": [["a"]], "output": []},
+    {"input": [["a", "aa", "aaa", "aaaa"]], "output": ["aa", "aaa", "aaaa"]},
+    {"input": [["abc", "def", "ghi"]], "output": []},
+    {"input": [["ab", "cd", "abc", "abcd"]], "output": ["abcd"]},
+    {"input": [["x", "xyx", "y", "yy", "xyxyy"]], "output": ["xyx", "yy", "xyxyy"]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 475,
+  "title": "Heaters",
+  "slug": "heaters",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Sort both lists, two pointers to the nearest heater"
+}

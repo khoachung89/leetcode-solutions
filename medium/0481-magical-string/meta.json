@@ -1,0 +1,8 @@
+{
+  "id": 481,
+  "title": "Magical String",
+  "slug": "magical-string",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Generate the string with a read pointer and a write end"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 482,
+  "title": "License Key Formatting",
+  "slug": "license-key-formatting",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Strip dashes, then group from the right"
+}

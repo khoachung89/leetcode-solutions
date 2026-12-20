@@ -1,0 +1,8 @@
+{
+  "id": 473,
+  "title": "Matchsticks to Square",
+  "slug": "matchsticks-to-square",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Bitmask"],
+  "technique": "Backtracking into four sides, longest sticks first, skipping equal sides"
+}
