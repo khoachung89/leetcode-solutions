@@ -1,0 +1,8 @@
+{
+  "id": 1884,
+  "title": "Egg Drop With 2 Eggs and N Floors",
+  "slug": "egg-drop-with-2-eggs-and-n-floors",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Reverse question: floors covered by k drops is k(k+1)/2"
+}

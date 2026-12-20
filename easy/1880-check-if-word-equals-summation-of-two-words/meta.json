@@ -1,0 +1,8 @@
+{
+  "id": 1880,
+  "title": "Check if Word Equals Summation of Two Words",
+  "slug": "check-if-word-equals-summation-of-two-words",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Read each word as a base-10 number (Horner's rule)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1883,
+  "title": "Minimum Skips to Arrive at Meeting On Time",
+  "slug": "minimum-skips-to-arrive-at-meeting-on-time",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP on (roads done, skips used) with integer-scaled time"
+}

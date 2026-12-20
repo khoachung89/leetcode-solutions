@@ -1,0 +1,8 @@
+{
+  "id": 1888,
+  "title": "Minimum Number of Flips to Make the Binary String Alternating",
+  "slug": "minimum-number-of-flips-to-make-the-binary-string-alternating",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Sliding Window"],
+  "technique": "Sliding window of length n over s + s"
+}

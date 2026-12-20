@@ -1,0 +1,12 @@
+{
+  "function": "isSumEqual",
+  "cases": [
+    {"input": ["acb", "cba", "cdb"], "output": true},
+    {"input": ["aaa", "a", "aab"], "output": false},
+    {"input": ["aaa", "a", "aaaa"], "output": true},
+    {"input": ["j", "j", "bi"], "output": true},
+    {"input": ["jjjjjjjj", "b", "baaaaaaaa"], "output": true},
+    {"input": ["b", "b", "b"], "output": false},
+    {"input": ["a", "a", "a"], "output": true}
+  ]
+}

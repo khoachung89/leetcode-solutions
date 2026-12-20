@@ -1,0 +1,8 @@
+{
+  "id": 1882,
+  "title": "Process Tasks Using Servers",
+  "slug": "process-tasks-using-servers",
+  "difficulty": "Medium",
+  "tags": ["Array", "Heap (Priority Queue)"],
+  "technique": "Two heaps (free and busy servers) with a time jump"
+}
