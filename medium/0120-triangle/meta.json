@@ -1,0 +1,8 @@
+{
+  "id": 120,
+  "title": "Triangle",
+  "slug": "triangle",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Bottom-up DP from the last row, one row of memory"
+}

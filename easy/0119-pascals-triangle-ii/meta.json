@@ -1,0 +1,8 @@
+{
+  "id": 119,
+  "title": "Pascal's Triangle II",
+  "slug": "pascals-triangle-ii",
+  "difficulty": "Easy",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "One array updated in place from right to left"
+}

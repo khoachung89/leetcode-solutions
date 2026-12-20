@@ -1,0 +1,8 @@
+{
+  "id": 112,
+  "title": "Path Sum",
+  "slug": "path-sum",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "DFS carrying the remaining sum down to each leaf"
+}
