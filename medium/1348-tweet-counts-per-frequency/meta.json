@@ -1,0 +1,8 @@
+{
+  "id": 1348,
+  "title": "Tweet Counts Per Frequency",
+  "slug": "tweet-counts-per-frequency",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Binary Search", "Design", "Sorting", "Ordered Set"],
+  "technique": "Sorted time lists per name, binary search and bucket by chunk"
+}

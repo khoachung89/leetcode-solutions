@@ -1,0 +1,13 @@
+{
+  "function": "minSteps",
+  "cases": [
+    {"input": ["bab", "aba"], "output": 1},
+    {"input": ["leetcode", "practice"], "output": 5},
+    {"input": ["anagram", "mangaar"], "output": 0},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["a", "z"], "output": 1},
+    {"input": ["aaaa", "bbbb"], "output": 4},
+    {"input": ["abcdef", "fedcba"], "output": 0},
+    {"input": ["aabbcc", "abcxyz"], "output": 3}
+  ]
+}

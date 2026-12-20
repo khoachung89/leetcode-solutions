@@ -1,0 +1,8 @@
+{
+  "id": 1349,
+  "title": "Maximum Students Taking Exam",
+  "slug": "maximum-students-taking-exam",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Matrix", "Bitmask", "Maximum Flow", "Maximum Matching", "Bipartite Graph", "Edmonds–Karp Algorithm", "MPM Algorithm", "Push-Relabel Algorithm", "Minimum Cut", "Matching (Graph)", "Flow Network", "Dinic's Algorithm"],
+  "technique": "Row-by-row bitmask DP"
+}
