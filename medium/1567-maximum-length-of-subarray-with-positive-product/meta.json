@@ -1,0 +1,8 @@
+{
+  "id": 1567,
+  "title": "Maximum Length of Subarray With Positive Product",
+  "slug": "maximum-length-of-subarray-with-positive-product",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy"],
+  "technique": "DP on positive and negative run lengths"
+}

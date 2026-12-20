@@ -1,0 +1,8 @@
+{
+  "id": 1578,
+  "title": "Minimum Time to Make Rope Colorful",
+  "slug": "minimum-time-to-make-rope-colorful",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy: keep the costliest balloon of each run"
+}

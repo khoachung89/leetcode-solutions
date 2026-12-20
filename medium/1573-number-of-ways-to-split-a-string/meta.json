@@ -1,0 +1,8 @@
+{
+  "id": 1573,
+  "title": "Number of Ways to Split a String",
+  "slug": "number-of-ways-to-split-a-string",
+  "difficulty": "Medium",
+  "tags": ["Math", "String"],
+  "technique": "Count gaps between the boundary ones"
+}
