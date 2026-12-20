@@ -1,0 +1,8 @@
+{
+  "id": 1207,
+  "title": "Unique Number of Occurrences",
+  "slug": "unique-number-of-occurrences",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Count with a hash map, check counts are distinct with a set"
+}

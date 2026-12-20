@@ -1,0 +1,8 @@
+{
+  "id": 1201,
+  "title": "Ugly Number III",
+  "slug": "ugly-number-iii",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search", "Combinatorics", "Number Theory", "Least Common Multiple", "Euclidean Algorithm", "Greatest Common Divisor", "Inclusion-Exclusion Principle"],
+  "technique": "Binary search on the answer with inclusion-exclusion counting"
+}

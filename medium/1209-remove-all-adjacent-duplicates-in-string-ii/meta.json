@@ -1,0 +1,8 @@
+{
+  "id": 1209,
+  "title": "Remove All Adjacent Duplicates in String II",
+  "slug": "remove-all-adjacent-duplicates-in-string-ii",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack"],
+  "technique": "Stack of (character, run length) pairs"
+}
