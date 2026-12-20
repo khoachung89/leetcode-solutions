@@ -1,0 +1,8 @@
+{
+  "id": 1562,
+  "title": "Find Latest Group of Size M",
+  "slug": "find-latest-group-of-size-m",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Simulation"],
+  "technique": "Track group lengths at the group ends and a count of size-m groups"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1558,
+  "title": "Minimum Numbers of Function Calls to Make Target Array",
+  "slug": "minimum-numbers-of-function-calls-to-make-target-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Bit Manipulation"],
+  "technique": "Count set bits, plus the shared doublings of the widest number"
+}

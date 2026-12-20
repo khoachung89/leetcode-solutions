@@ -1,0 +1,8 @@
+{
+  "id": 1556,
+  "title": "Thousand Separator",
+  "slug": "thousand-separator",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Cut the decimal string into groups of three from the right"
+}
