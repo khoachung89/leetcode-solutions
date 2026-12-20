@@ -1,0 +1,8 @@
+{
+  "id": 1871,
+  "title": "Jump Game VII",
+  "slug": "jump-game-vii",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Sliding Window", "Prefix Sum"],
+  "technique": "Reachability DP with a sliding-window count"
+}

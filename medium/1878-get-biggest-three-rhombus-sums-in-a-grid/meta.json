@@ -1,0 +1,8 @@
+{
+  "id": 1878,
+  "title": "Get Biggest Three Rhombus Sums in a Grid",
+  "slug": "get-biggest-three-rhombus-sums-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Sorting", "Heap (Priority Queue)", "Matrix", "Prefix Sum"],
+  "technique": "Enumerate every rhombus, keep the top three distinct sums"
+}

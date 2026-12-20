@@ -1,0 +1,8 @@
+{
+  "id": 1870,
+  "title": "Minimum Speed to Arrive on Time",
+  "slug": "minimum-speed-to-arrive-on-time",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer"
+}
