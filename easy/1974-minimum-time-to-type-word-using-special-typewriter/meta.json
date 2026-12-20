@@ -1,0 +1,8 @@
+{
+  "id": 1974,
+  "title": "Minimum Time to Type Word Using Special Typewriter",
+  "slug": "minimum-time-to-type-word-using-special-typewriter",
+  "difficulty": "Easy",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy: shorter arc on a circle of 26 letters"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1962,
+  "title": "Remove Stones to Minimize the Total",
+  "slug": "remove-stones-to-minimize-the-total",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy: always halve the largest pile (bucket counts as a max-heap)"
+}

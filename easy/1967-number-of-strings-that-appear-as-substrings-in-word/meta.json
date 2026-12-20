@@ -1,0 +1,8 @@
+{
+  "id": 1967,
+  "title": "Number of Strings That Appear as Substrings in Word",
+  "slug": "number-of-strings-that-appear-as-substrings-in-word",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Substring search for each pattern"
+}

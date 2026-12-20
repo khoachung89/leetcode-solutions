@@ -1,0 +1,8 @@
+{
+  "id": 1963,
+  "title": "Minimum Number of Swaps to Make the String Balanced",
+  "slug": "minimum-number-of-swaps-to-make-the-string-balanced",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Stack", "Greedy", "Bracket Sequences"],
+  "technique": "Greedy bracket matching: count unmatched closers"
+}
