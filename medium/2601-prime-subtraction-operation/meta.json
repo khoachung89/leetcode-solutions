@@ -1,0 +1,8 @@
+{
+  "id": 2601,
+  "title": "Prime Subtraction Operation",
+  "slug": "prime-subtraction-operation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Binary Search", "Greedy", "Number Theory"],
+  "technique": "Greedy: subtract the largest prime that keeps the array increasing"
+}

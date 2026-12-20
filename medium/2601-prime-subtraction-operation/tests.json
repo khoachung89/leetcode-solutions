@@ -1,0 +1,16 @@
+{
+  "function": "primeSubOperation",
+  "cases": [
+    {"input": [[4, 9, 6, 10]], "output": true},
+    {"input": [[6, 8, 11, 12]], "output": true},
+    {"input": [[5, 8, 3]], "output": false},
+    {"input": [[1]], "output": true},
+    {"input": [[1, 1]], "output": false},
+    {"input": [[2, 2]], "output": false},
+    {"input": [[1000]], "output": true},
+    {"input": [[5, 6]], "output": true},
+    {"input": [[3, 3, 3, 3]], "output": false},
+    {"input": [[998, 2]], "output": true},
+    {"input": [[1000, 1000, 1000, 1000]], "output": true}
+  ]
+}

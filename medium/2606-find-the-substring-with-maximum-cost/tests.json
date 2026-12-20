@@ -1,0 +1,12 @@
+{
+  "function": "maximumCostSubstring",
+  "cases": [
+    {"input": ["adaa", "d", [-1000]], "output": 2},
+    {"input": ["abc", "abc", [-1, -1, -1]], "output": 0},
+    {"input": ["z", "", []], "output": 26},
+    {"input": ["zzz", "z", [-1]], "output": 0},
+    {"input": ["abcab", "b", [-5]], "output": 4},
+    {"input": ["xay", "xy", [-1000, 1000]], "output": 1001},
+    {"input": ["aaaa", "a", [-1]], "output": 0}
+  ]
+}

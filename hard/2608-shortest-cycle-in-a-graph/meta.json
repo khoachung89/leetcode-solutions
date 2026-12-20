@@ -1,0 +1,8 @@
+{
+  "id": 2608,
+  "title": "Shortest Cycle in a Graph",
+  "slug": "shortest-cycle-in-a-graph",
+  "difficulty": "Hard",
+  "tags": ["Breadth-First Search", "Graph Theory"],
+  "technique": "BFS from every vertex; a non-tree edge closes a cycle"
+}

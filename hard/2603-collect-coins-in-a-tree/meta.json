@@ -1,0 +1,8 @@
+{
+  "id": 2603,
+  "title": "Collect Coins in a Tree",
+  "slug": "collect-coins-in-a-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "Tree", "Graph Theory", "Topological Sort"],
+  "technique": "Prune coinless leaves, then trim two leaf layers"
+}
