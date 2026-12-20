@@ -1,0 +1,8 @@
+{
+  "id": 2684,
+  "title": "Maximum Number of Moves in a Grid",
+  "slug": "maximum-number-of-moves-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Column-by-column reachability DP"
+}

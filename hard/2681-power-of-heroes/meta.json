@@ -1,0 +1,8 @@
+{
+  "id": 2681,
+  "title": "Power of Heroes",
+  "slug": "power-of-heroes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Sorting", "Prefix Sum"],
+  "technique": "Sort, fix the maximum, running weighted sum of minima"
+}

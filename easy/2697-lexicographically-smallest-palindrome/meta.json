@@ -1,0 +1,8 @@
+{
+  "id": 2697,
+  "title": "Lexicographically Smallest Palindrome",
+  "slug": "lexicographically-smallest-palindrome",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String", "Greedy"],
+  "technique": "Two pointers, keep the smaller letter of each pair"
+}

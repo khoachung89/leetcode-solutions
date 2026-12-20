@@ -1,0 +1,12 @@
+{
+  "function": "doesValidArrayExist",
+  "cases": [
+    {"input": [[1, 1, 0]], "output": true},
+    {"input": [[1, 1]], "output": true},
+    {"input": [[1, 0]], "output": false},
+    {"input": [[0]], "output": true},
+    {"input": [[1]], "output": false},
+    {"input": [[0, 0, 0, 0]], "output": true},
+    {"input": [[1, 0, 1, 1]], "output": false}
+  ]
+}

@@ -1,0 +1,7 @@
+from typing import List
+
+
+class Solution:
+    def countSeniors(self, details: List[str]) -> int:
+        # Characters 11 and 12 hold the age.
+        return sum(1 for d in details if int(d[11:13]) > 60)

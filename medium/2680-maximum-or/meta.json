@@ -1,0 +1,8 @@
+{
+  "id": 2680,
+  "title": "Maximum OR",
+  "slug": "maximum-or",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Bit Manipulation", "Prefix Sum"],
+  "technique": "Greedy: all doublings on one element, prefix and suffix OR"
+}

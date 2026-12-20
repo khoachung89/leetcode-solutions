@@ -1,0 +1,12 @@
+{
+  "function": "sumOfPower",
+  "cases": [
+    {"input": [[2, 1, 4]], "output": 141},
+    {"input": [[1, 1, 1]], "output": 7},
+    {"input": [[5]], "output": 125},
+    {"input": [[3, 3]], "output": 81},
+    {"input": [[1000000000]], "output": 999999664},
+    {"input": [[1000000000, 1000000000, 1]], "output": 999999126},
+    {"input": [[7, 2, 9, 2, 5]], "output": 5525}
+  ]
+}

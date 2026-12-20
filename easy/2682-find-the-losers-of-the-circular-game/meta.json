@@ -1,0 +1,8 @@
+{
+  "id": 2682,
+  "title": "Find the Losers of the Circular Game",
+  "slug": "find-the-losers-of-the-circular-game",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Simulation"],
+  "technique": "Simulation with a visited array"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2698,
+  "title": "Find the Punishment Number of an Integer",
+  "slug": "find-the-punishment-number-of-an-integer",
+  "difficulty": "Medium",
+  "tags": ["Math", "Backtracking"],
+  "technique": "Backtracking over digit splits of i squared"
+}

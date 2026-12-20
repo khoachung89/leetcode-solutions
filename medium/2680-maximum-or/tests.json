@@ -1,0 +1,12 @@
+{
+  "function": "maximumOr",
+  "cases": [
+    {"input": [[12, 9], 1], "output": 30},
+    {"input": [[8, 1, 2], 2], "output": 35},
+    {"input": [[1], 1], "output": 2},
+    {"input": [[1000000000], 15], "output": 32768000000000},
+    {"input": [[1, 2, 4], 1], "output": 11},
+    {"input": [[6, 1], 1], "output": 13},
+    {"input": [[3, 3, 3], 2], "output": 15}
+  ]
+}

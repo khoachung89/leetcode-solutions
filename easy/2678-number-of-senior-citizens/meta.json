@@ -1,0 +1,8 @@
+{
+  "id": 2678,
+  "title": "Number of Senior Citizens",
+  "slug": "number-of-senior-citizens",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Parse fixed-position digits"
+}
