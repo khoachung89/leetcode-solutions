@@ -1,0 +1,8 @@
+{
+  "id": 655,
+  "title": "Print Binary Tree",
+  "slug": "print-binary-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "Compute the height, then place each node at the middle of its column range"
+}

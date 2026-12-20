@@ -1,0 +1,8 @@
+{
+  "id": 665,
+  "title": "Non-decreasing Array",
+  "slug": "non-decreasing-array",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "Greedy single pass: at the one drop, lower the left value if possible, else raise the right"
+}

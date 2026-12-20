@@ -1,0 +1,8 @@
+{
+  "id": 661,
+  "title": "Image Smoother",
+  "slug": "image-smoother",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Clamp the 3x3 neighbourhood to the grid and average it"
+}

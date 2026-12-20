@@ -1,0 +1,8 @@
+{
+  "id": 653,
+  "title": "Two Sum IV - Input is a BST",
+  "slug": "two-sum-iv-input-is-a-bst",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "Two Pointers", "Tree", "Depth-First Search", "Breadth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "Tree traversal with a hash set of seen values"
+}

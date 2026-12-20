@@ -1,0 +1,8 @@
+{
+  "id": 652,
+  "title": "Find Duplicate Subtrees",
+  "slug": "find-duplicate-subtrees",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Post-order hashing: give each subtree shape an id from (left id, value, right id)"
+}
