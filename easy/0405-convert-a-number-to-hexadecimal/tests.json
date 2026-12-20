@@ -1,0 +1,13 @@
+{
+  "function": "toHex",
+  "cases": [
+    {"input": [26], "output": "1a"},
+    {"input": [-1], "output": "ffffffff"},
+    {"input": [0], "output": "0"},
+    {"input": [2147483647], "output": "7fffffff"},
+    {"input": [-2147483648], "output": "80000000"},
+    {"input": [16], "output": "10"},
+    {"input": [-16], "output": "fffffff0"},
+    {"input": [255], "output": "ff"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 417,
+  "title": "Pacific Atlantic Water Flow",
+  "slug": "pacific-atlantic-water-flow",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Matrix"],
+  "technique": "Reverse DFS uphill from each ocean, then intersect"
+}

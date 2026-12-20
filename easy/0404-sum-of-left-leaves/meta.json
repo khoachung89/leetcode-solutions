@@ -1,0 +1,8 @@
+{
+  "id": 404,
+  "title": "Sum of Left Leaves",
+  "slug": "sum-of-left-leaves",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Binary Tree"],
+  "technique": "DFS carrying an is-left-child flag"
+}

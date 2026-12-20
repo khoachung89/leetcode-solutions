@@ -1,0 +1,8 @@
+{
+  "id": 412,
+  "title": "Fizz Buzz",
+  "slug": "fizz-buzz",
+  "difficulty": "Easy",
+  "tags": ["Math", "String", "Simulation"],
+  "technique": "Simulation by concatenating labels"
+}

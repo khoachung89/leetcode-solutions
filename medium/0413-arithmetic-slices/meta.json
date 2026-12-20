@@ -1,0 +1,8 @@
+{
+  "id": 413,
+  "title": "Arithmetic Slices",
+  "slug": "arithmetic-slices",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Sliding Window"],
+  "technique": "DP on slices ending at each index"
+}

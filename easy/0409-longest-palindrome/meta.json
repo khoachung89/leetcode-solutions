@@ -1,0 +1,8 @@
+{
+  "id": 409,
+  "title": "Longest Palindrome",
+  "slug": "longest-palindrome",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Greedy"],
+  "technique": "Count letters, use all pairs plus one center"
+}

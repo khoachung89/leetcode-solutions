@@ -1,0 +1,8 @@
+{
+  "id": 419,
+  "title": "Battleships in a Board",
+  "slug": "battleships-in-a-board",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Matrix"],
+  "technique": "Count ship heads in one pass"
+}

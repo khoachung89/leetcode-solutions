@@ -1,0 +1,8 @@
+{
+  "id": 415,
+  "title": "Add Strings",
+  "slug": "add-strings",
+  "difficulty": "Easy",
+  "tags": ["Math", "String", "Simulation"],
+  "technique": "Digit-by-digit addition with carry"
+}

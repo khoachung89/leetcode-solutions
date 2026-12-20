@@ -1,0 +1,8 @@
+{
+  "id": 401,
+  "title": "Binary Watch",
+  "slug": "binary-watch",
+  "difficulty": "Easy",
+  "tags": ["Backtracking", "Bit Manipulation"],
+  "technique": "Enumerate all times and count set bits"
+}

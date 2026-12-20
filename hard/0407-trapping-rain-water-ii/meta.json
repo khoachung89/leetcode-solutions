@@ -1,0 +1,8 @@
+{
+  "id": 407,
+  "title": "Trapping Rain Water II",
+  "slug": "trapping-rain-water-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Breadth-First Search", "Heap (Priority Queue)", "Matrix"],
+  "technique": "Min-heap flood fill from the border inward"
+}

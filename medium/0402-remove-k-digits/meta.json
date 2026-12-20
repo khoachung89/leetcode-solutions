@@ -1,0 +1,8 @@
+{
+  "id": 402,
+  "title": "Remove K Digits",
+  "slug": "remove-k-digits",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Greedy", "Monotonic Stack"],
+  "technique": "Greedy monotonic increasing stack"
+}

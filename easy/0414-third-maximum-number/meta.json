@@ -1,0 +1,8 @@
+{
+  "id": 414,
+  "title": "Third Maximum Number",
+  "slug": "third-maximum-number",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting"],
+  "technique": "One pass keeping the top three distinct values"
+}

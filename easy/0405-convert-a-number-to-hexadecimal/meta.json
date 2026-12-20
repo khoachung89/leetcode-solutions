@@ -1,0 +1,8 @@
+{
+  "id": 405,
+  "title": "Convert a Number to Hexadecimal",
+  "slug": "convert-a-number-to-hexadecimal",
+  "difficulty": "Easy",
+  "tags": ["Math", "String", "Bit Manipulation"],
+  "technique": "Read 4 bits at a time from the unsigned 32-bit value"
+}

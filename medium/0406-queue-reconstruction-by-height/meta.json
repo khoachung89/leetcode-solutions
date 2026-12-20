@@ -1,0 +1,8 @@
+{
+  "id": 406,
+  "title": "Queue Reconstruction by Height",
+  "slug": "queue-reconstruction-by-height",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Indexed Tree", "Segment Tree", "Sorting"],
+  "technique": "Sort tallest first, insert at index k"
+}

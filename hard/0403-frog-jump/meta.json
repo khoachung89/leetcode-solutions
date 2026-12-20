@@ -1,0 +1,8 @@
+{
+  "id": 403,
+  "title": "Frog Jump",
+  "slug": "frog-jump",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP over (stone, last jump) with hash sets"
+}
