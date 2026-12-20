@@ -1,0 +1,8 @@
+{
+  "id": 1360,
+  "title": "Number of Days Between Two Dates",
+  "slug": "number-of-days-between-two-dates",
+  "difficulty": "Easy",
+  "tags": ["Math", "String"],
+  "technique": "Convert each date to a day count from a fixed epoch"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1353,
+  "title": "Maximum Number of Events That Can Be Attended",
+  "slug": "maximum-number-of-events-that-can-be-attended",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Day sweep with a min-heap of end days (earliest deadline first)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1359,
+  "title": "Count All Valid Pickup and Delivery Options",
+  "slug": "count-all-valid-pickup-and-delivery-options",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Combinatorics"],
+  "technique": "Counting by insertion: product of i(2i-1)"
+}

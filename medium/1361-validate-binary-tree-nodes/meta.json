@@ -1,0 +1,8 @@
+{
+  "id": 1361,
+  "title": "Validate Binary Tree Nodes",
+  "slug": "validate-binary-tree-nodes",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory", "Binary Tree"],
+  "technique": "In-degree check for a unique root, then BFS to confirm all nodes are reached"
+}

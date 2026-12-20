@@ -1,0 +1,8 @@
+{
+  "id": 1354,
+  "title": "Construct Target Array With Multiple Sums",
+  "slug": "construct-target-array-with-multiple-sums",
+  "difficulty": "Hard",
+  "tags": ["Array", "Heap (Priority Queue)"],
+  "technique": "Reverse simulation with a max-heap and modulo"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1352,
+  "title": "Product of the Last K Numbers",
+  "slug": "product-of-the-last-k-numbers",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Design", "Data Stream", "Prefix Sum"],
+  "technique": "Prefix products reset at every zero"
+}
