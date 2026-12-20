@@ -1,0 +1,8 @@
+{
+  "id": 1313,
+  "title": "Decompress Run-Length Encoded List",
+  "slug": "decompress-run-length-encoded-list",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Walk the (freq, val) pairs and expand each"
+}

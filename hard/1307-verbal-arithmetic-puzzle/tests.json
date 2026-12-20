@@ -1,0 +1,20 @@
+{
+  "function": "isSolvable",
+  "cases": [
+    {"input": [["SEND", "MORE"], "MONEY"], "output": true},
+    {"input": [["SIX", "SEVEN", "SEVEN"], "TWENTY"], "output": true},
+    {"input": [["LEET", "CODE"], "POINT"], "output": false},
+    {"input": [["THIS", "IS", "TOO"], "FUNNY"], "output": true},
+    {"input": [["A", "B"], "A"], "output": true},
+    {"input": [["A", "B"], "C"], "output": true},
+    {"input": [["A", "A"], "B"], "output": true},
+    {"input": [["AB", "CD"], "ABCDE"], "output": false},
+    {"input": [["ABCDE"], "AB"], "output": false},
+    {"input": [["A", "B"], "AA"], "output": false},
+    {"input": [["AB", "BA"], "CC"], "output": true},
+    {"input": [["CBA", "CBA", "CBA", "CBA", "CBA"], "EDD"], "output": false},
+    {"input": [["ABCDEF", "GHIJ"], "ABCDEFG"], "output": false},
+    {"input": [["ABCDEFG", "BCDEFGH", "CDEFGHI", "DEFGHIJ", "EFGHIJA"], "JIHGFED"], "output": false},
+    {"input": [["ABCDEFG", "GFEDCBA", "HIJHIJH", "JIHJIHJ", "ACEGIBD"], "BDFHJAC"], "output": false}
+  ]
+}
