@@ -46,6 +46,9 @@ flowchart TD
 | 438 | [Find All Anagrams in a String](#p0438) | Trung bình | Fixed-size sliding window with a count of matched letters |
 | 480 | [Sliding Window Median](#p0480) | Khó | Two heaps with lazy deletion |
 | 567 | [Permutation in String](#p0567) | Trung bình | Fixed-size sliding window with letter counts |
+| 632 | [Smallest Range Covering Elements from K Lists](#p0632) | Khó | K-way merge with a min-heap and a running maximum |
+| 643 | [Maximum Average Subarray I](#p0643) | Dễ | Fixed-size sliding window sum |
+| 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) | Khó | Window sums with best-left and best-right arrays |
 
 ---
 
@@ -301,7 +304,7 @@ flowchart TD
 
 - [209. Minimum Size Subarray Sum](#p0209): cùng mẫu cửa sổ ngắn nhất, điều kiện "đủ" là tổng không nhỏ hơn đích.
 - [567. Permutation in String](#p0567): cửa sổ độ dài cố định với bảng đếm, kiểm tra hoán vị.
-- [632. Smallest Range Covering Elements from K Lists](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/): cửa sổ ngắn nhất phủ đủ K nhóm, sau khi trộn và sắp xếp.
+- [632. Smallest Range Covering Elements from K Lists](#p0632): cửa sổ ngắn nhất phủ đủ K nhóm, sau khi trộn và sắp xếp.
 - [239. Sliding Window Maximum](#p0239): cửa sổ cố định nhưng trạng thái là giá trị lớn nhất, cần hàng đợi đơn điệu.
 
 ### Bài liên quan (cùng tag)
@@ -394,8 +397,8 @@ flowchart LR
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
-- [33. Search in Rotated Sorted Array](08-tim-kiem-nhi-phan.md#p0033) (Array, Binary Search)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
 
 ---
 
@@ -485,8 +488,8 @@ flowchart TD
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Sorting)
 - [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Sliding Window, Sorting)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Sliding Window, Sorting)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Sliding Window, Sorting)
 
 ---
 
@@ -581,11 +584,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [480. Sliding Window Median](#p0480) (Array, Heap (Priority Queue), Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Heap (Priority Queue), Sliding Window)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Heap (Priority Queue), Sliding Window)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Range Minimum/Maximum Query)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue))
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue))
-- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Sliding Window)
 
 ---
 
@@ -824,12 +827,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 - [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
 - [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -917,3 +920,253 @@ Chữ vào cửa sổ có `delta = -1`, chữ ra khỏi cửa sổ có `delta = 
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
 - [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
 - [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p0632"></a>632. Smallest Range Covering Elements from K Lists
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Sliding Window, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/) · [Lời giải 4 ngôn ngữ](../../hard/0632-smallest-range-covering-elements-from-k-lists/)
+
+### Bài toán hỏi gì
+
+Cho `k` danh sách số nguyên, mỗi danh sách đã sắp xếp tăng dần. Tìm đoạn `[a, b]` hẹp nhất chứa ít nhất một số của mọi danh sách; nếu hai đoạn rộng bằng nhau thì chọn đoạn có đầu `a` nhỏ hơn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp giá trị làm hai đầu và kiểm tra mọi danh sách: quá chậm.
+- **Đổi góc nhìn:** một đoạn hợp lệ tương ứng với việc **chọn một số từ mỗi danh sách**; đoạn hẹp nhất bao chúng là `[min, max]` của các số được chọn. Vậy ta tìm cách chọn sao cho `max - min` nhỏ nhất.
+- **Câu hỏi then chốt:** từ một lựa chọn hiện tại, làm sao có hy vọng thu hẹp? Đặt một con trỏ ở mỗi danh sách. Muốn đoạn hẹp hơn thì phải **nâng `min` lên** (con trỏ chỉ đi tới, không lùi, nên không hạ `max` được). Cách duy nhất để nâng `min` là đẩy con trỏ của chính danh sách đang giữ `min`.
+- Lặp lại: mỗi bước xét đoạn `[min, max]`, rồi đẩy con trỏ của `min`. Đây chính là **trộn k danh sách** ([23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023)), thêm việc theo dõi `max`.
+- Cấu trúc dữ liệu: **min-heap** cho `min` và danh sách chứa nó; `max` chỉ tăng nên một biến là đủ.
+- **Điểm dừng:** khi danh sách giữ `min` đã hết phần tử, mọi đoạn sau đó sẽ thiếu đại diện từ danh sách này (các giá trị của nó đều nhỏ hơn hoặc bằng `min` hiện tại), nên dừng.
+- **Hòa nhau:** các đoạn được xét theo `min` tăng dần, nên chỉ cập nhật khi rộng **thực sự nhỏ hơn** là tự động giữ đoạn có đầu nhỏ hơn.
+
+### Kiến thức cần có trước
+
+- Heap (hàng đợi ưu tiên) với phần tử là bộ (giá trị, chỉ số danh sách, vị trí).
+- Trộn k danh sách đã sắp xếp như [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023).
+- Ý tưởng cửa sổ trượt bao phủ mọi loại, như [76. Minimum Window Substring](#p0076).
+
+### Ý tưởng và sơ đồ
+
+Một vòng lặp:
+
+```mermaid
+flowchart TD
+    A["Heap chứa một số từ mỗi danh sách<br/>curMax = lớn nhất trong số đó"] --> B["Lấy min (danh sách i, vị trí p)"]
+    B --> C{"curMax - min < độ rộng tốt nhất?"}
+    C -- "Có" --> D["Ghi nhận [min, curMax]"]
+    C -- "Không" --> E{"Danh sách i còn phần tử sau p?"}
+    D --> E
+    E -- "Không" --> R(["Trả về đoạn tốt nhất"])
+    E -- "Có" --> F["Đẩy phần tử p+1 của danh sách i<br/>cập nhật curMax"] --> B
+```
+
+Lần theo ví dụ `[[4,10,15,24,26], [0,9,12,20], [5,18,22,30]]` (vài bước tiêu biểu):
+
+```mermaid
+flowchart LR
+    S1["{0, 4, 5}<br/>[0, 5] rộng 5"] --> S2["{4, 9, 5}<br/>[4, 9] rộng 5, không hơn"]
+    S2 --> S3["..."]
+    S3 --> S4["{20, 24, 22}<br/>[20, 24] rộng 4"]
+    S4 --> S5["lấy 20 ra: danh sách thứ hai<br/>đã hết, dừng"]
+    S5 --> R(["[20, 24]"])
+```
+
+### Các bước giải
+
+1. Đẩy phần tử đầu của mọi danh sách vào min-heap; `curMax` là lớn nhất trong chúng.
+2. Lặp: lấy `lo` nhỏ nhất (danh sách `i`, vị trí `p`).
+3. Nếu `curMax - lo` nhỏ hơn độ rộng tốt nhất, ghi nhận `[lo, curMax]`.
+4. Nếu danh sách `i` hết phần tử sau `p`, trả về đoạn tốt nhất; ngược lại đẩy phần tử kế tiếp và cập nhật `curMax`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(N log k), với N là tổng số phần tử; mỗi phần tử vào và ra heap tối đa một lần.
+- **Bộ nhớ:** O(k) cho heap.
+
+### Sau bài này bạn nên biết
+
+- "Chọn một phần tử từ mỗi nhóm, tối thiểu hóa max - min" là tín hiệu của **k con trỏ + heap**: luôn đẩy con trỏ đang giữ cực tiểu.
+- Biến cực đại không cần heap riêng khi các giá trị chỉ tăng.
+- Cách khác: trộn mọi phần tử thành một mảng (giá trị, nhãn danh sách) rồi chạy cửa sổ trượt bao phủ đủ k nhãn, giống [76. Minimum Window Substring](#p0076).
+- Thứ tự xét theo `min` tăng dần giúp xử lý điều kiện hòa mà không cần so sánh thêm.
+
+### Bài nâng cao gợi ý
+
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách bằng heap, nền tảng trực tiếp của bài này.
+- [76. Minimum Window Substring](#p0076): cửa sổ nhỏ nhất bao đủ mọi loại, chính là cách giải thứ hai sau khi trộn.
+- [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373): duyệt nhiều dãy đã sắp xếp bằng heap, đẩy dần con trỏ.
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): trộn các hàng đã sắp xếp bằng heap để tìm phần tử thứ k.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window, Sorting)
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p0643"></a>643. Maximum Average Subarray I
+
+**Độ khó:** Dễ · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-average-subarray-i/) · [Lời giải 4 ngôn ngữ](../../easy/0643-maximum-average-subarray-i/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên và số `k`, tìm đoạn con liên tiếp dài đúng `k` phần tử có trung bình cộng lớn nhất và trả về giá trị trung bình đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí bắt đầu, cộng lại `k` phần tử: O(n · k), có thể lên tới O(n²) khi `k` khoảng n/2.
+- **Quan sát 1:** mọi đoạn đều dài đúng `k`, nên so sánh trung bình cũng là so sánh **tổng**. Ta chỉ cần tìm tổng lớn nhất rồi chia một lần ở cuối.
+- **Quan sát 2 (mở khóa):** hai đoạn liền kề chung nhau `k - 1` phần tử. Khi dịch đoạn sang phải một bước, chỉ có **một phần tử vào** và **một phần tử ra**. Vậy tổng mới = tổng cũ + phần tử mới − phần tử cũ nhất, chỉ tốn O(1).
+- Đây là **cửa sổ trượt kích thước cố định**, dạng đơn giản nhất của kỹ thuật cửa sổ trượt.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và cộng dồn.
+- Ý tưởng tổng tiền tố: tổng đoạn `[i, j]` có thể tính từ các tổng đã biết.
+- Chia số thực ở bước cuối, tránh chia nguyên.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 12, -5, -6, 50, 3]`, `k = 4`:
+
+```mermaid
+flowchart LR
+    W0["[1, 12, -5, -6]<br/>tổng = 2"] -- "+50, -1" --> W1["[12, -5, -6, 50]<br/>tổng = 51"]
+    W1 -- "+3, -12" --> W2["[-5, -6, 50, 3]<br/>tổng = 42"]
+    W2 --> R(["Lớn nhất 51<br/>51 / 4 = 12.75"])
+```
+
+Mỗi bước trượt:
+
+```mermaid
+flowchart TD
+    A["Cửa sổ kết thúc tại i - 1"] --> B["window += nums[i]"]
+    B --> C["window -= nums[i - k]"]
+    C --> D["best = max(best, window)"]
+    D --> E{"Còn phần tử?"}
+    E -- "Có" --> A
+    E -- "Không" --> F(["Trả về best / k"])
+```
+
+### Các bước giải
+
+1. Tính tổng `k` phần tử đầu, gán cho `window` và `best`.
+2. Với `i` từ `k` đến `n - 1`: `window += nums[i] - nums[i - k]`, cập nhật `best`.
+3. Trả về `best / k` dưới dạng số thực.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử vào và ra cửa sổ đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Cửa sổ cố định:** khi mọi đoạn cùng độ dài, cập nhật tổng bằng "thêm một, bớt một" thay vì tính lại.
+- Biến bài toán trung bình thành bài toán tổng khi mẫu số không đổi; chỉ chia ở cuối để giảm sai số.
+- Khởi tạo `best` bằng tổng cửa sổ đầu tiên, không phải 0, vì mọi số có thể âm.
+- Khi độ dài đoạn **không cố định** (ví dụ "ít nhất `k` phần tử"), bài khó hơn hẳn và thường cần tìm nhị phân trên đáp án.
+
+### Bài nâng cao gợi ý
+
+- [209. Minimum Size Subarray Sum](#p0209): cửa sổ trượt có kích thước thay đổi.
+- [239. Sliding Window Maximum](#p0239): cửa sổ cố định nhưng cần giá trị lớn nhất, dùng hàng đợi hai đầu đơn điệu.
+- [1456. Maximum Number of Vowels in a Substring of Given Length](https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/): cùng khung cửa sổ cố định trên chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Sliding Window)
+- [220. Contains Duplicate III](#p0220) (Array, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Sliding Window)
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Sliding Window)
+
+---
+
+## <a id="p0689"></a>689. Maximum Sum of 3 Non-Overlapping Subarrays
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/0689-maximum-sum-of-3-non-overlapping-subarrays/)
+
+### Bài toán hỏi gì
+
+Cho mảng số dương và độ dài `k`. Chọn **ba đoạn con không chồng lên nhau**, mỗi đoạn dài đúng `k`, sao cho tổng của cả ba lớn nhất, rồi trả về chỉ số bắt đầu của ba đoạn. Nếu có nhiều cách cùng tổng lớn nhất, chọn danh sách chỉ số nhỏ nhất theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba điểm bắt đầu `a < b < c` với khoảng cách ít nhất `k`: O(n³) bộ, mỗi bộ tính tổng mất thêm thời gian. Quá chậm với n = 2 · 10⁴.
+- **Bước 1, nén bài toán:** mọi đoạn đều dài `k`, nên thay mảng bằng mảng **tổng cửa sổ** `w[i]` (tổng đoạn bắt đầu ở `i`), tính bằng cửa sổ trượt trong O(n). Bài toán thành: chọn ba chỉ số `a, b, c` cách nhau ít nhất `k` để `w[a] + w[b] + w[c]` lớn nhất.
+- **Bước 2, câu hỏi then chốt:** nếu **cố định đoạn giữa** `b` thì sao? Hai đoạn còn lại trở nên **độc lập**: đoạn trái là đoạn tốt nhất bắt đầu trong `[0, b - k]`, đoạn phải là đoạn tốt nhất bắt đầu trong `[b + k, cuối]`.
+- "Tốt nhất trong một tiền tố" và "tốt nhất trong một hậu tố" là thứ tính trước được bằng một lượt quét: `left[i]` và `right[i]`. Sau đó mỗi lựa chọn `b` chỉ tốn O(1).
+- Đây là mẫu **"cố định phần giữa, tiền xử lý hai phía"**, giống bài mua bán cổ phiếu hai lần.
+- **Thứ tự từ điển:** cần cẩn thận dấu so sánh.
+  - `left`: quét từ trái, chỉ cập nhật khi **lớn hơn hẳn**, giữ chỉ số sớm nhất khi bằng.
+  - `right`: quét từ phải, cập nhật khi **lớn hơn hoặc bằng**, để chỉ số nhỏ hơn thắng khi bằng.
+  - Vòng ngoài theo `b` tăng dần, chỉ cập nhật khi tổng **lớn hơn hẳn**.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt / tổng tiền tố để tính tổng đoạn trong O(1).
+- Mảng "max tiền tố" và "max hậu tố" (giống [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121) và [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 2, 1, 2, 6, 7, 5, 1]`, `k = 2`: `w = [3, 3, 3, 8, 13, 12, 6]`.
+
+```mermaid
+flowchart LR
+    W["w = 3, 3, 3, 8, 13, 12, 6"] --> L["left (chỉ số tốt nhất từ đầu)<br/>0, 0, 0, 3, 4, 4, 4"]
+    W --> R["right (chỉ số tốt nhất tới cuối)<br/>4, 4, 4, 4, 4, 5, 6"]
+    L --> J["Thử giữa b = 2..4"]
+    R --> J
+```
+
+Thử từng đoạn giữa:
+
+```mermaid
+flowchart TD
+    B2["b = 2: trái left[0] = 0, phải right[4] = 4<br/>3 + 3 + 13 = 19"] --> B3["b = 3: trái left[1] = 0, phải right[5] = 5<br/>3 + 8 + 12 = 23"]
+    B3 --> B4["b = 4: trái left[2] = 0, phải right[6] = 6<br/>3 + 13 + 6 = 22"]
+    B4 --> ANS(["Tốt nhất: 23 với [0, 3, 5]"])
+```
+
+### Các bước giải
+
+1. Tính `w` bằng cửa sổ trượt; `m = n - k + 1`.
+2. `left[0] = 0`; với `i` tăng: `left[i] = i` nếu `w[i] > w[left[i-1]]`, ngược lại `left[i-1]`.
+3. `right[m-1] = m-1`; với `i` giảm: `right[i] = i` nếu `w[i] >= w[right[i+1]]`, ngược lại `right[i+1]`.
+4. Với `b` từ `k` đến `m - k - 1`: `a = left[b-k]`, `c = right[b+k]`; nếu tổng lớn hơn hẳn kỷ lục thì lưu `[a, b, c]`.
+5. Trả về bộ đã lưu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): ba lượt quét tuyến tính.
+- **Bộ nhớ:** O(n) cho `w`, `left`, `right`.
+
+### Sau bài này bạn nên biết
+
+- Khi chọn **nhiều phần không chồng nhau**, cố định phần giữa để tách bài thành các bài độc lập ở hai phía.
+- Mảng "tốt nhất tới đây" từ trái và từ phải là công cụ tiền xử lý rất hay dùng.
+- Yêu cầu "nhỏ nhất theo thứ tự từ điển" được xử lý hoàn toàn bằng **dấu `>` hay `>=`** đúng chỗ; viết sai một dấu là sai đáp án.
+- Mở rộng cho m đoạn bất kỳ: DP `dp[j][i]` = tổng lớn nhất với j đoạn trong tiền tố i.
+
+### Bài nâng cao gợi ý
+
+- [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123): hai giao dịch không chồng nhau, cùng ý tưởng max từ trái và max từ phải.
+- [1031. Maximum Sum of Two Non-Overlapping Subarrays](https://leetcode.com/problems/maximum-sum-of-two-non-overlapping-subarrays/): hai đoạn có độ dài khác nhau, phải xét cả hai thứ tự.
+- [188. Best Time to Buy and Sell Stock IV](10-quy-hoach-dong.md#p0188): tổng quát hóa thành k phần, cần DP theo số phần.
+- [1013. Partition Array Into Three Parts With Equal Sum](https://leetcode.com/problems/partition-array-into-three-parts-with-equal-sum/): chia mảng thành ba phần, luyện tư duy tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Prefix Sum)
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Dynamic Programming, Sliding Window)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)

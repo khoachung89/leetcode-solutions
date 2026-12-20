@@ -1,6 +1,6 @@
 # Easy problems
 
-117 solved. Back to the [main index](../README.md).
+134 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -121,3 +121,20 @@
 | 594 | [Longest Harmonious Subsequence](0594-longest-harmonious-subsequence/solution.md) | Easy | Array, Hash Table, Sliding Window, Sorting, Counting | Count values, then pair each x with x + 1 |
 | 598 | [Range Addition II](0598-range-addition-ii/solution.md) | Easy | Array, Math | Intersect the rectangles: min rows times min columns |
 | 599 | [Minimum Index Sum of Two Lists](0599-minimum-index-sum-of-two-lists/solution.md) | Easy | Array, Hash Table, String | Hash map of first-list indices, track the minimum sum |
+| 605 | [Can Place Flowers](0605-can-place-flowers/solution.md) | Easy | Array, Greedy | Greedy left-to-right planting at every legal empty plot |
+| 617 | [Merge Two Binary Trees](0617-merge-two-binary-trees/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Simultaneous DFS over both trees, reusing a subtree when the other side is empty |
+| 628 | [Maximum Product of Three Numbers](0628-maximum-product-of-three-numbers/solution.md) | Easy | Array, Math, Sorting | One pass tracking the three largest and two smallest values |
+| 637 | [Average of Levels in Binary Tree](0637-average-of-levels-in-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order traversal (BFS by levels) |
+| 643 | [Maximum Average Subarray I](0643-maximum-average-subarray-i/solution.md) | Easy | Array, Sliding Window | Fixed-size sliding window sum |
+| 645 | [Set Mismatch](0645-set-mismatch/solution.md) | Easy | Array, Hash Table, Bit Manipulation, Sorting | Counting array over values 1..n |
+| 653 | [Two Sum IV - Input is a BST](0653-two-sum-iv-input-is-a-bst/solution.md) | Easy | Hash Table, Two Pointers, Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | Tree traversal with a hash set of seen values |
+| 657 | [Robot Return to Origin](0657-robot-return-to-origin/solution.md) | Easy | String, Simulation | Track the net displacement on both axes |
+| 661 | [Image Smoother](0661-image-smoother/solution.md) | Easy | Array, Matrix | Clamp the 3x3 neighbourhood to the grid and average it |
+| 671 | [Second Minimum Node In a Binary Tree](0671-second-minimum-node-in-a-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | DFS that stops at the first value above the root's minimum on each path |
+| 674 | [Longest Continuous Increasing Subsequence](0674-longest-continuous-increasing-subsequence/solution.md) | Easy | Array | One pass tracking the length of the current rising run |
+| 680 | [Valid Palindrome II](0680-valid-palindrome-ii/solution.md) | Easy | Two Pointers, String, Greedy | Two pointers; at the first mismatch try skipping either side once |
+| 682 | [Baseball Game](0682-baseball-game/solution.md) | Easy | Array, Stack, Simulation | Simulate the record with a stack of scores |
+| 693 | [Binary Number with Alternating Bits](0693-binary-number-with-alternating-bits/solution.md) | Easy | Bit Manipulation | XOR with a shifted copy, then all-ones test |
+| 696 | [Count Binary Substrings](0696-count-binary-substrings/solution.md) | Easy | Two Pointers, String | Run-length groups, add min of neighbouring runs |
+| 697 | [Degree of an Array](0697-degree-of-an-array/solution.md) | Easy | Array, Hash Table | One pass tracking first index and count per value |
+| 700 | [Search in a Binary Search Tree](0700-search-in-a-binary-search-tree/solution.md) | Easy | Tree, Binary Search Tree, Binary Tree | Walk down the BST, one side per step |

@@ -51,6 +51,8 @@ flowchart TD
 | 432 | [All O`one Data Structure](#p0432) | Khó | Hash map into a doubly linked list of count buckets |
 | 460 | [LFU Cache](#p0460) | Khó | Hash maps of key nodes and frequency lists |
 | 535 | [Encode and Decode TinyURL](#p0535) | Trung bình | Counter in base 62 with two hash maps |
+| 622 | [Design Circular Queue](#p0622) | Trung bình | Ring buffer with head index and count |
+| 641 | [Design Circular Deque](#p0641) | Trung bình | Ring buffer with head index and count |
 
 ---
 
@@ -298,7 +300,7 @@ Quan sát: mỗi nút được đẩy vào đúng một lần và lấy ra đún
 ### Bài nâng cao gợi ý
 
 - [230. Kth Smallest Element in a BST](13-cay-nhi-phan.md#p0230): gọi `next()` k lần chính là đáp án; cùng kỹ thuật duyệt trung thứ tự dừng sớm.
-- [653. Two Sum IV - Input is a BST](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/): dùng hai bộ lặp chạy ngược chiều (tăng và giảm) như hai con trỏ trên mảng đã sắp xếp.
+- [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653): dùng hai bộ lặp chạy ngược chiều (tăng và giảm) như hai con trỏ trên mảng đã sắp xếp.
 - [284. Peeking Iterator](#p0284): một bài thiết kế bộ lặp khác, thêm khả năng xem trước phần tử kế tiếp.
 - [341. Flatten Nested List Iterator](#p0341): biến duyệt cấu trúc lồng nhau thành bộ lặp bằng ngăn xếp, giống hệt ý tưởng ở đây.
 
@@ -382,7 +384,7 @@ flowchart LR
 
 - [232. Implement Queue using Stacks](#p0232): bài đối xứng, dùng hai ngăn xếp và phân tích khấu hao.
 - [155. Min Stack](#p0155): ngăn xếp có thêm `getMin` O(1), luyện ý tưởng lưu kèm thông tin ở mỗi tầng.
-- [622. Design Circular Queue](https://leetcode.com/problems/design-circular-queue/): tự cài hàng đợi trên mảng vòng, hiểu cách hàng đợi hoạt động bên trong.
+- [622. Design Circular Queue](#p0622): tự cài hàng đợi trên mảng vòng, hiểu cách hàng đợi hoạt động bên trong.
 
 ### Bài liên quan (cùng tag)
 
@@ -390,8 +392,8 @@ flowchart LR
 - [341. Flatten Nested List Iterator](#p0341) (Design, Queue, Stack)
 - [155. Min Stack](#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
-- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack)
+- [622. Design Circular Queue](#p0622) (Design, Queue)
+- [641. Design Circular Deque](#p0641) (Design, Queue)
 
 ---
 
@@ -471,8 +473,8 @@ flowchart LR
 - [341. Flatten Nested List Iterator](#p0341) (Design, Queue, Stack)
 - [155. Min Stack](#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
-- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Stack)
+- [622. Design Circular Queue](#p0622) (Design, Queue)
+- [641. Design Circular Deque](#p0641) (Design, Queue)
 
 ---
 
@@ -649,12 +651,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Heap (Priority Queue), Sorting, Two Pointers)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Sorting, Two Pointers)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Sorting, Two Pointers)
 - [75. Sort Colors](02-hai-con-tro.md#p0075) (Sorting, Two Pointers)
 - [88. Merge Sorted Array](02-hai-con-tro.md#p0088) (Sorting, Two Pointers)
-- [148. Sort List](06-danh-sach-lien-ket.md#p0148) (Sorting, Two Pointers)
 
 ---
 
@@ -1356,6 +1358,178 @@ Bộ kiểm thử của repo gọi `decode` trên chính giá trị mà `encode`
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Hash Table, String)
 - [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table, String)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Function, Hash Table, String)
+- [676. Implement Magic Dictionary](16-cay-tien-to-trie.md#p0676) (Design, Hash Table, String)
+- [677. Map Sum Pairs](16-cay-tien-to-trie.md#p0677) (Design, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+
+---
+
+## <a id="p0622"></a>622. Design Circular Queue
+
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/design-circular-queue/) · [Lời giải 4 ngôn ngữ](../../medium/0622-design-circular-queue/)
+
+### Bài toán hỏi gì
+
+Thiết kế một hàng đợi FIFO có sức chứa cố định `k`: thêm vào cuối, lấy ra ở đầu, xem phần tử đầu và cuối, và cho biết hàng đợi đang rỗng hay đầy. Thao tác không làm được thì trả về `false` (hoặc `-1` khi xem).
+
+### Cách nghĩ
+
+- **Ngây thơ:** dùng một mảng, thêm vào cuối, còn khi lấy ra ở đầu thì dịch mọi phần tử sang trái một ô. Mỗi lần `deQueue` mất O(k), và đó chính là điều đề bài muốn tránh.
+- **Câu hỏi mở khóa:** *vì sao phải dịch dữ liệu, khi có thể dịch cái "nhãn" chỉ vào đầu hàng?* Thay vì di chuyển phần tử, ta di chuyển chỉ số `head`. Khi `head` chạm cuối mảng, nó quay vòng về ô 0 bằng phép `% k`. Mảng lúc này giống một chiếc **vòng tròn**.
+- **Cái bẫy kinh điển:** nếu chỉ giữ hai chỉ số `head` và `tail`, trạng thái `head == tail` có thể là rỗng hoặc là đầy. Có hai cách gỡ: chừa trống một ô (mảng dài `k + 1`) hoặc giữ thêm biến đếm `count`. Ở đây ta chọn `count`: mọi vị trí khác đều tính ra được từ `head` và `count`, nên không còn mơ hồ.
+- Vị trí trống tiếp theo là `(head + count) % k`, phần tử cuối là `(head + count - 1) % k`. Mọi thao tác chỉ là vài phép tính số học: O(1).
+
+### Kiến thức cần có trước
+
+- Hàng đợi (queue) và nguyên tắc FIFO, ví dụ [102. Binary Tree Level Order Traversal](13-cay-nhi-phan.md#p0102) dùng hàng đợi để duyệt theo tầng.
+- Phép chia lấy dư `%` để "quay vòng" chỉ số.
+- Bài thiết kế lớp (design): giữ trạng thái trong các trường và cập nhật qua từng phương thức, như [146. LRU Cache](#p0146).
+
+### Ý tưởng và sơ đồ
+
+Lấy `k = 3`, chạy chuỗi thao tác: thêm 1, 2, 3, thêm 4 (thất bại vì đầy), lấy ra một phần tử, rồi thêm 4. Để ý phần tử 4 được ghi vào ô 0, tức là đã **quay vòng**:
+
+```mermaid
+flowchart TD
+    A["Khởi tạo: buf = [_, _, _]<br/>head = 0, count = 0"] --> B["enQueue 1, 2, 3<br/>buf = [1, 2, 3]<br/>head = 0, count = 3"]
+    B --> C["enQueue 4: count == k<br/>trả về false"]
+    C --> D["deQueue: head = 1, count = 2<br/>hàng đợi logic: [2, 3]"]
+    D --> E["enQueue 4: ghi vào (1 + 2) % 3 = 0<br/>buf = [4, 2, 3], count = 3"]
+    E --> F(["Rear = buf[(1 + 3 - 1) % 3] = buf[0] = 4"])
+```
+
+Mỗi thao tác chỉ cần trả lời một câu hỏi về `count` rồi tính chỉ số:
+
+```mermaid
+flowchart LR
+    Q{"Thao tác nào?"} -- "enQueue" --> E1{"count == k?"}
+    E1 -- "Có" --> F1(["false"])
+    E1 -- "Không" --> E2["buf[(head + count) % k] = v<br/>count++"]
+    Q -- "deQueue" --> D1{"count == 0?"}
+    D1 -- "Có" --> F2(["false"])
+    D1 -- "Không" --> D2["head = (head + 1) % k<br/>count--"]
+```
+
+Lưu ý `deQueue` không cần xóa giá trị cũ trong mảng: ô đó đã nằm ngoài vùng `[head, head + count)` nên coi như trống, lần ghi sau sẽ đè lên.
+
+### Các bước giải
+
+1. Khởi tạo mảng `buf` dài `k`, `head = 0`, `count = 0`.
+2. `enQueue(v)`: nếu `count == k` trả về `false`; ngược lại ghi `v` vào `(head + count) % k`, tăng `count`.
+3. `deQueue()`: nếu `count == 0` trả về `false`; ngược lại `head = (head + 1) % k`, giảm `count`.
+4. `Front()` trả về `buf[head]`, `Rear()` trả về `buf[(head + count - 1) % k]`; cả hai trả `-1` khi rỗng.
+5. `isEmpty()` là `count == 0`, `isFull()` là `count == k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) mỗi thao tác, chỉ vài phép so sánh và tính chỉ số.
+- **Bộ nhớ:** O(k) cho mảng cố định, không bao giờ cấp phát thêm.
+
+### Sau bài này bạn nên biết
+
+- **Bộ đệm vòng (ring buffer)**: di chuyển chỉ số thay vì di chuyển dữ liệu. Đây là cách các hàng đợi trong hệ điều hành, driver mạng hay bộ đệm âm thanh hoạt động.
+- Gỡ mơ hồ "rỗng hay đầy" bằng **biến đếm** (hoặc chừa trống một ô). Hãy chọn một cách và giữ nhất quán.
+- Mọi vị trí suy ra được thì đừng lưu riêng: lưu `head` và `count` là đủ, `tail` tự tính ra, ít trạng thái thì ít lỗi.
+- Trong ngôn ngữ mà `%` của số âm cho kết quả âm (JS, C#), khi lùi chỉ số phải viết `(i - 1 + k) % k`; bài [641. Design Circular Deque](#p0641) cần đúng điều này.
+
+### Bài nâng cao gợi ý
+
+- [641. Design Circular Deque](#p0641): cùng bộ đệm vòng nhưng thêm và bớt được ở cả hai đầu.
+- [232. Implement Queue using Stacks](#p0232): một cách khác để có hàng đợi O(1) khấu hao, từ hai ngăn xếp.
+- [1670. Design Front Middle Back Queue](https://leetcode.com/problems/design-front-middle-back-queue/): hàng đợi thêm và bớt được cả ở giữa, cần chia làm hai nửa.
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): ứng dụng hàng đợi hai đầu trong bài cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [641. Design Circular Deque](#p0641) (Array, Design, Linked List, Queue)
+- [146. LRU Cache](#p0146) (Design, Linked List)
+- [225. Implement Stack using Queues](#p0225) (Design, Queue)
+- [232. Implement Queue using Stacks](#p0232) (Design, Queue)
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Queue)
+- [284. Peeking Iterator](#p0284) (Array, Design)
+
+---
+
+## <a id="p0641"></a>641. Design Circular Deque
+
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/design-circular-deque/) · [Lời giải 4 ngôn ngữ](../../medium/0641-design-circular-deque/)
+
+### Bài toán hỏi gì
+
+Thiết kế một hàng đợi hai đầu (deque) có sức chứa cố định `k`: thêm và xóa được ở cả đầu lẫn cuối, xem phần tử ở hai đầu, và cho biết deque rỗng hay đầy. Thao tác không làm được thì trả về `false` (hoặc `-1` khi xem).
+
+### Cách nghĩ
+
+- **Ngây thơ:** dùng mảng thường, thêm vào đầu bằng cách dịch mọi phần tử sang phải. Mỗi lần `insertFront` mất O(k).
+- **Liên hệ bài đã biết:** [622. Design Circular Queue](#p0622) đã cho ta bộ đệm vòng với `head` và `count`, trong đó thêm cuối và xóa đầu đều O(1). Deque chỉ cần thêm hai thao tác đối xứng: **thêm ở đầu** và **xóa ở cuối**.
+- **Câu hỏi mở khóa:** *nếu xóa đầu là cho `head` tiến một bước, thì thêm đầu là gì?* Chính là cho `head` **lùi** một bước, cũng quay vòng: `head = (head - 1 + k) % k`, rồi ghi giá trị vào ô mới đó.
+- Còn **xóa cuối** thì đơn giản hơn nữa: cuối hàng luôn được tính từ `head + count - 1`, nên chỉ cần giảm `count`, không phải đụng tới chỉ số nào.
+- Một lựa chọn khác là danh sách liên kết đôi, cũng O(1) mỗi thao tác, nhưng mảng vòng gọn hơn, không cấp phát nút và thân thiện với bộ nhớ đệm CPU.
+
+### Kiến thức cần có trước
+
+- Bộ đệm vòng của [622. Design Circular Queue](#p0622).
+- Phép `%` với số âm: trong JS và C#, `-1 % 3` bằng `-1`, nên phải cộng thêm `k` trước khi lấy dư. Python thì `-1 % 3` bằng `2`.
+- Khái niệm deque (ví dụ `collections.deque` trong Python).
+
+### Ý tưởng và sơ đồ
+
+Với `k = 3`: thêm cuối 1, thêm cuối 2, thêm đầu 3. Lần thêm đầu làm `head` lùi từ 0 về 2 (quay vòng):
+
+```mermaid
+flowchart TD
+    A["Khởi tạo: buf = [_, _, _]<br/>head = 0, count = 0"] --> B["insertLast 1, insertLast 2<br/>buf = [1, 2, _], head = 0, count = 2"]
+    B --> C["insertFront 3: head = (0 - 1 + 3) % 3 = 2<br/>buf = [1, 2, 3], count = 3"]
+    C --> D["deque logic: [3, 1, 2]<br/>getFront = buf[2] = 3, getRear = buf[1] = 2"]
+    D --> E["deleteLast: count = 2<br/>deque logic: [3, 1]"]
+    E --> F(["insertFront 4: head = 1, buf = [1, 4, 3]<br/>deque logic: [4, 3, 1]"])
+```
+
+Bốn thao tác sửa đổi, mỗi cái đúng một dòng thay đổi trạng thái:
+
+```mermaid
+flowchart LR
+    S["Trạng thái: head, count"] --> IF["insertFront<br/>head = (head - 1 + k) % k<br/>buf[head] = v, count++"]
+    S --> IL["insertLast<br/>buf[(head + count) % k] = v<br/>count++"]
+    S --> DF["deleteFront<br/>head = (head + 1) % k<br/>count--"]
+    S --> DL["deleteLast<br/>count--"]
+```
+
+Trước mỗi thao tác thêm phải kiểm tra `count == k` (đầy), trước mỗi thao tác xóa kiểm tra `count == 0` (rỗng).
+
+### Các bước giải
+
+1. Khởi tạo mảng `buf` dài `k`, `head = 0`, `count = 0`.
+2. `insertFront(v)`: nếu đầy trả `false`; `head = (head - 1 + k) % k`; `buf[head] = v`; `count++`.
+3. `insertLast(v)`: nếu đầy trả `false`; ghi `v` vào `(head + count) % k`; `count++`.
+4. `deleteFront()`: nếu rỗng trả `false`; `head = (head + 1) % k`; `count--`.
+5. `deleteLast()`: nếu rỗng trả `false`; `count--`.
+6. `getFront()` là `buf[head]`, `getRear()` là `buf[(head + count - 1) % k]`, trả `-1` khi rỗng; `isEmpty`, `isFull` so `count` với 0 và `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) mỗi thao tác.
+- **Bộ nhớ:** O(k) cho mảng.
+
+### Sau bài này bạn nên biết
+
+- Deque trên mảng vòng chỉ là hàng đợi vòng cộng thêm hai thao tác **đối xứng**: lùi `head` khi thêm đầu, giảm `count` khi xóa cuối.
+- Cẩn thận với **số âm và `%`**: luôn viết `(i - 1 + k) % k` để code chạy đúng trong mọi ngôn ngữ.
+- Deque là công cụ nền cho nhiều kỹ thuật: hàng đợi đơn điệu (monotonic queue), BFS 0-1, cửa sổ trượt.
+- Khi cần cả "thêm/xóa ở giữa", mảng vòng không còn đủ; hãy nghĩ đến hai deque hoặc danh sách liên kết.
+
+### Bài nâng cao gợi ý
+
+- [622. Design Circular Queue](#p0622): phiên bản một đầu, nên làm trước.
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): hàng đợi đơn điệu trên deque, ứng dụng kinh điển nhất.
+- [1670. Design Front Middle Back Queue](https://leetcode.com/problems/design-front-middle-back-queue/): thêm thao tác ở giữa, giải bằng hai deque cân bằng.
+- [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): deque đơn điệu trên tổng tiền tố, bài khó.
+
+### Bài liên quan (cùng tag)
+
+- [622. Design Circular Queue](#p0622) (Array, Design, Linked List, Queue)
+- [146. LRU Cache](#p0146) (Design, Linked List)
+- [225. Implement Stack using Queues](#p0225) (Design, Queue)
+- [232. Implement Queue using Stacks](#p0232) (Design, Queue)
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Queue)
+- [284. Peeking Iterator](#p0284) (Array, Design)

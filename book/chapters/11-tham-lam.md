@@ -50,6 +50,12 @@ flowchart TD
 | 452 | [Minimum Number of Arrows to Burst Balloons](#p0452) | Trung bình | Greedy by earliest end after sorting |
 | 502 | [IPO](#p0502) | Khó | Greedy: sort by capital, max-heap of affordable profits |
 | 517 | [Super Washing Machines](#p0517) | Khó | Greedy bound on boundary flow and per-machine surplus |
+| 605 | [Can Place Flowers](#p0605) | Dễ | Greedy left-to-right planting at every legal empty plot |
+| 621 | [Task Scheduler](#p0621) | Trung bình | Counting formula: frames built around the most frequent task |
+| 630 | [Course Schedule III](#p0630) | Khó | Sort by deadline, max-heap of durations, drop the longest when late |
+| 649 | [Dota2 Senate](#p0649) | Trung bình | Two queues of turn indices (greedy ban of the next opponent) |
+| 659 | [Split Array into Consecutive Subsequences](#p0659) | Trung bình | Greedy with counts of unused values and of runs ending at each value |
+| 665 | [Non-decreasing Array](#p0665) | Trung bình | Greedy single pass: at the one drop, lower the left value if possible, else raise the right |
 
 ---
 
@@ -135,7 +141,7 @@ Mảng một phần tử trả về 0 vì vòng lặp không chạy lần nào.
 - [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
 - [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -221,7 +227,7 @@ flowchart LR
 - [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
 - [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -311,7 +317,7 @@ stateDiagram-v2
 - [376. Wiggle Subsequence](#p0376) (Array, Dynamic Programming, Greedy)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
 - [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -812,12 +818,12 @@ Lưu ý ở bước số 0: `first = 0` đứng sau `second = 4` về vị trí,
 
 ### Bài liên quan (cùng tag)
 
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Greedy, Longest Increasing Subsequence)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [45. Jump Game II](#p0045) (Array, Greedy)
 - [55. Jump Game](#p0055) (Array, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
 - [134. Gas Station](#p0134) (Array, Greedy)
-- [135. Candy](#p0135) (Array, Greedy)
 
 ---
 
@@ -901,7 +907,7 @@ Trong đoạn đơn điệu như `[1, 2, 3, 4]`, `up` cứ được gán lại `
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
 - [435. Non-overlapping Intervals](#p0435) (Array, Dynamic Programming, Greedy)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -980,7 +986,7 @@ flowchart LR
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Segment Tree)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Segment Tree)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673) (Array, Binary Indexed Tree, Segment Tree)
 
 ---
 
@@ -1049,17 +1055,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [452. Minimum Number of Arrows to Burst Balloons](#p0452): cùng tham lam theo điểm cuối, khác ở quy ước chạm nhau.
-- [646. Maximum Length of Pair Chain](https://leetcode.com/problems/maximum-length-of-pair-chain/): chính là bài chọn hoạt động dưới tên khác.
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646): chính là bài chọn hoạt động dưới tên khác.
 - [1235. Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/): thêm trọng số cho mỗi khoảng, tham lam không còn đúng, cần quy hoạch động kết hợp tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy, Sorting)
 - [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](#p0055) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Dynamic Programming, Greedy)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
-- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Dynamic Programming, Sorting)
 
 ---
 
@@ -1129,7 +1135,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [435. Non-overlapping Intervals](#p0435): cùng phép sắp theo điểm cuối; số đoạn phải xóa = n trừ số đoạn giữ được.
-- [646. Maximum Length of Pair Chain](https://leetcode.com/problems/maximum-length-of-pair-chain/): chọn chuỗi cặp dài nhất, lại là tham lam theo điểm cuối.
+- [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646): chọn chuỗi cặp dài nhất, lại là tham lam theo điểm cuối.
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp đoạn chồng nhau, nhưng sắp theo điểm đầu; so sánh để hiểu khi nào sắp theo đầu, khi nào theo cuối.
 - [1288. Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/): một biến thể khác về quan hệ giữa các đoạn sau khi sắp xếp.
 
@@ -1218,18 +1224,18 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [871. Minimum Number of Refueling Stops](https://leetcode.com/problems/minimum-number-of-refueling-stops/): cùng mẫu, thả các trạm xăng đã đi qua vào max-heap, chỉ đổ khi cần.
-- [630. Course Schedule III](https://leetcode.com/problems/course-schedule-iii/): sắp xếp theo hạn chót, dùng heap để bỏ khóa học tốn thời gian nhất.
+- [630. Course Schedule III](#p0630): sắp xếp theo hạn chót, dùng heap để bỏ khóa học tốn thời gian nhất.
 - [1353. Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/): sắp theo ngày bắt đầu, min-heap theo ngày kết thúc.
 - [857. Minimum Cost to Hire K Workers](https://leetcode.com/problems/minimum-cost-to-hire-k-workers/): sắp theo một tỉ lệ, heap giữ k phần tử tốt nhất.
 
 ### Bài liên quan (cùng tag)
 
+- [621. Task Scheduler](#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
-- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
-- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1311,3 +1317,510 @@ flowchart TD
 - [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
 - [134. Gas Station](#p0134) (Array, Greedy)
 - [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p0605"></a>605. Can Place Flowers
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/can-place-flowers/) · [Lời giải 4 ngôn ngữ](../../easy/0605-can-place-flowers/)
+
+### Bài toán hỏi gì
+
+Một luống hoa được mô tả bằng dãy 0 (ô trống) và 1 (ô đã trồng). Hai bông hoa không được nằm ở hai ô kề nhau. Hỏi có thể trồng thêm `n` bông mà vẫn giữ đúng quy tắc đó hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn tập ô trống để trồng, kiểm tra quy tắc, rồi xem tập lớn nhất có đủ `n` không. Số tập con là 2^(số ô trống), hoàn toàn bất khả thi.
+- **Câu hỏi then chốt:** thay vì hỏi "có trồng được `n` bông không", hãy hỏi "trồng được **tối đa** bao nhiêu bông?". Nếu tối đa ≥ `n` thì trả lời có.
+- **Tham lam từ trái sang phải:** gặp ô trống nào mà hai bên đều trống (hoặc là mép luống) thì trồng ngay. Vì sao không sợ "trồng sớm làm hỏng cơ hội sau"? Giả sử một cách tối ưu bỏ qua ô hợp lệ đầu tiên `i` và trồng ở ô `j > i` gần nhất. Dời bông ở `j` về `i` vẫn hợp lệ (bên trái `i` trống, bên phải `i` chỉ có thể xa hơn) và chỉ **giải phóng** thêm chỗ bên phải. Vậy luôn có một phương án tối ưu bắt đầu bằng lựa chọn tham lam.
+- Đây là ví dụ điển hình của lập luận **trao đổi (exchange argument)**: chứng minh lựa chọn tham lam không tệ hơn bất kỳ lựa chọn nào khác.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng, xử lý biên (ô đầu và ô cuối chỉ có một hàng xóm).
+- Ý niệm thuật toán tham lam: chọn tốt nhất ở hiện tại và chứng minh không mất gì.
+
+### Ý tưởng và sơ đồ
+
+Ta giữ một cờ `prevPlanted` cho biết ô ngay bên trái có hoa chưa (kể cả hoa vừa trồng). Như vậy không cần sửa mảng đầu vào.
+
+```mermaid
+flowchart TD
+    A["Xét ô i"] --> B{"flowerbed[i] = 1?"}
+    B -- "Có" --> C["prevPlanted = true"]
+    B -- "Không" --> D{"Bên trái trống<br/>và bên phải trống hoặc là mép?"}
+    D -- "Có" --> E["Trồng: n giảm 1<br/>prevPlanted = true"]
+    D -- "Không" --> F["prevPlanted = false"]
+    C --> G{"n = 0?"}
+    E --> G
+    F --> G
+    G -- "Có" --> R(["Trả về true"])
+    G -- "Không" --> H["Sang ô i + 1"] --> A
+```
+
+Lần theo ví dụ `[1, 0, 0, 0, 1]`:
+
+```mermaid
+flowchart LR
+    S["i=0: có hoa"] --> A["i=1: trái có hoa<br/>không trồng"]
+    A --> B["i=2: trái trống, phải trống<br/>trồng 1 bông"]
+    B --> C["i=3: trái vừa trồng<br/>không trồng"]
+    C --> D["i=4: có hoa"]
+    D --> R(["Tối đa 1 bông:<br/>n=1 → true, n=2 → false"])
+```
+
+### Các bước giải
+
+1. Đặt `prevPlanted = false`.
+2. Duyệt từng ô `i` khi `n > 0`:
+   - ô có hoa: bật cờ;
+   - ô trống, trái trống, phải trống hoặc là mép: trồng, giảm `n`, bật cờ;
+   - còn lại: tắt cờ.
+3. Trả về `n <= 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m), mỗi ô xét một lần, có thể dừng sớm khi đã đủ `n`.
+- **Bộ nhớ:** O(1), chỉ một cờ.
+
+### Sau bài này bạn nên biết
+
+- Biến câu hỏi "có làm được `n` không" thành "làm được tối đa bao nhiêu" thường mở ra lời giải tham lam hoặc quy hoạch động.
+- Lập luận trao đổi là cách chuẩn để tự thuyết phục rằng tham lam đúng.
+- Cẩn thận với **biên**: ô đầu không có hàng xóm trái, ô cuối không có hàng xóm phải. Trường hợp `n = 0` luôn đúng.
+- Dùng cờ trạng thái thay vì sửa đầu vào giúp lời giải không có tác dụng phụ.
+
+### Bài nâng cao gợi ý
+
+- [198. House Robber](10-quy-hoach-dong.md#p0198): cũng ràng buộc "không chọn hai ô kề nhau", nhưng mỗi ô có trọng số nên phải dùng quy hoạch động.
+- [213. House Robber II](10-quy-hoach-dong.md#p0213): thêm điều kiện dãy vòng tròn, buộc tách thành hai trường hợp.
+- [2086. Minimum Number of Food Buckets to Feed the Hamsters](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/): tham lam đặt vật ở vị trí "phục vụ được nhiều nhất", lập luận trao đổi tương tự.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p0621"></a>621. Task Scheduler
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/task-scheduler/) · [Lời giải 4 ngôn ngữ](../../medium/0621-task-scheduler/)
+
+### Bài toán hỏi gì
+
+Có các công việc mang nhãn chữ cái, mỗi việc tốn một đơn vị thời gian. Hai lần chạy cùng một nhãn phải cách nhau ít nhất `n` đơn vị (lấp bằng việc khác hoặc thời gian rảnh). Tìm tổng thời gian ngắn nhất để chạy hết mọi việc.
+
+### Cách nghĩ
+
+- **Mô phỏng:** mỗi chu kỳ `n + 1` ô, chọn các nhãn còn nhiều nhất bằng hàng đợi ưu tiên, lặp đến khi hết việc. Cách này đúng và cho cả lịch cụ thể, nhưng ta chỉ cần **độ dài**.
+- **Câu hỏi then chốt:** cái gì quyết định độ dài? Nhãn xuất hiện **nhiều nhất**. Nếu nhãn `A` xuất hiện `top` lần, các lần chạy của `A` chia dòng thời gian thành `top - 1` "khung" dài `n + 1` (một `A` rồi `n` ô chờ), cộng thêm một hàng cuối.
+- Nhãn nào cũng có số lần bằng `top` thì cũng cần một chỗ trong hàng cuối. Gọi số nhãn như vậy là `numTop`, ta có cận dưới:
+
+  `(top - 1) * (n + 1) + numTop`
+
+- Các nhãn còn lại được rải vào các ô chờ theo **từng cột**; vì mỗi nhãn ít hơn `top` lần, hai lần của nó luôn rơi vào hai khung khác nhau và cách nhau đủ xa.
+- Nếu số việc nhiều hơn số ô chờ, ta chỉ việc **nới rộng** khung, không cần ô rảnh nào: đáp án khi đó là số việc. Vậy đáp án là giá trị lớn hơn giữa công thức và `len(tasks)`.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 phần tử hoặc bảng băm.
+- Tư duy tham lam: xác định "nút cổ chai" của bài toán.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `A A A B B B`, `n = 2`: `top = 3`, `numTop = 2`.
+
+```mermaid
+flowchart LR
+    K1["Khung 1:<br/>A B rảnh"] --> K2["Khung 2:<br/>A B rảnh"] --> H["Hàng cuối:<br/>A B"]
+    H --> R(["(3-1)*3 + 2 = 8"])
+```
+
+Khi có nhiều nhãn hơn số ô chờ, khung chỉ dài ra và không còn ô rảnh:
+
+```mermaid
+flowchart TD
+    C["Đếm tần suất"] --> T["top, numTop"]
+    T --> F["frames = (top-1)*(n+1) + numTop"]
+    F --> Q{"frames < số việc?"}
+    Q -- "Có: thừa việc, không cần rảnh" --> R1(["Trả về số việc"])
+    Q -- "Không: còn ô rảnh" --> R2(["Trả về frames"])
+```
+
+### Các bước giải
+
+1. Đếm số lần của mỗi nhãn.
+2. Tìm `top` (số lần lớn nhất) và `numTop` (số nhãn đạt `top`).
+3. Trả về `max((top - 1) * (n + 1) + numTop, len(tasks))`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m) để đếm m việc; phần còn lại chỉ trên 26 nhãn.
+- **Bộ nhớ:** O(1), mảng 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài lập lịch có đáp án dạng **công thức** sau khi nhận ra phần tử chi phối (ở đây là nhãn nhiều nhất).
+- Luôn kiểm tra hai chế độ: "thiếu việc, phải chờ" và "thừa việc, không cần chờ". Quên `max` với số việc là lỗi phổ biến.
+- Khi đề yêu cầu **in ra lịch** chứ không chỉ độ dài, hãy dùng hàng đợi ưu tiên theo số lần còn lại.
+- `n = 0` thì đáp án luôn là số việc.
+
+### Bài nâng cao gợi ý
+
+- [767. Reorganize String](https://leetcode.com/problems/reorganize-string/): cùng ý tưởng "ký tự nhiều nhất quyết định", với khoảng cách 1 và phải dựng chuỗi.
+- [1054. Distant Barcodes](https://leetcode.com/problems/distant-barcodes/): sắp xếp lại để hai giá trị bằng nhau không đứng cạnh nhau.
+- [2365. Task Scheduler II](https://leetcode.com/problems/task-scheduler-ii/): thứ tự việc cố định, khoảng chờ tính bằng bảng băm lưu lần chạy trước.
+
+### Bài liên quan (cùng tag)
+
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table, Sorting)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p0630"></a>630. Course Schedule III
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0630-course-schedule-iii/)
+
+### Bài toán hỏi gì
+
+Mỗi khóa học có thời lượng (số ngày) và hạn chót phải học xong. Học lần lượt từng khóa, không song song, bắt đầu từ ngày 1. Hỏi học xong được nhiều nhất bao nhiêu khóa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con, kiểm tra xem có xếp lịch được không: O(2ⁿ). Ngay cả quy hoạch động theo (khóa, thời gian) cũng quá lớn khi số khóa và các hạn chót đều cỡ hàng chục nghìn.
+- **Bước 1, câu hỏi thứ tự:** nếu đã chọn một tập khóa học được, nên học theo thứ tự nào? Theo **hạn chót tăng dần**. Lập luận trao đổi: nếu hai khóa kề nhau bị ngược thứ tự hạn chót, đổi chỗ chúng không làm khóa nào trễ hạn. Vậy chỉ cần duyệt các khóa theo hạn chót và quyết định **giữ hay bỏ**.
+- **Bước 2, câu hỏi chọn lọc:** thêm khóa hiện tại vào tập. Nếu tổng thời gian vượt hạn chót của nó thì phải bỏ đúng một khóa (bỏ một là đủ vì trước đó tập đã hợp lệ). Bỏ khóa nào? Khóa **dài nhất** trong tập (có thể chính là khóa vừa thêm). Số khóa giữ nguyên như trước, nhưng tổng thời gian nhỏ nhất có thể, để lại nhiều chỗ nhất cho các khóa sau.
+- Bỏ một khóa chỉ làm các khóa khác kết thúc sớm hơn, nên tập còn lại vẫn hợp lệ.
+- Cần lấy nhanh phần tử lớn nhất trong tập liên tục thay đổi: **max-heap**.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa tùy chỉnh.
+- Hàng đợi ưu tiên (heap): thêm và lấy cực đại O(log n).
+- Lập luận trao đổi trong thuật toán tham lam.
+
+### Ý tưởng và sơ đồ
+
+Quy trình cho mỗi khóa (đã sắp theo hạn chót):
+
+```mermaid
+flowchart TD
+    A["Khóa (d, hạn)"] --> B["Đẩy d vào max-heap<br/>time += d"]
+    B --> Q{"time > hạn?"}
+    Q -- "Có" --> C["Lấy khóa dài nhất ra<br/>time -= max"]
+    Q -- "Không" --> N["Sang khóa tiếp"]
+    C --> N
+```
+
+Ví dụ `[[100,200],[200,1300],[1000,1250],[2000,3200]]`, sắp theo hạn chót: 200, 1250, 1300, 3200.
+
+```mermaid
+flowchart LR
+    S1["(100, 200)<br/>time = 100<br/>heap {100}"] --> S2["(1000, 1250)<br/>time = 1100<br/>heap {1000, 100}"]
+    S2 --> S3["(200, 1300)<br/>time = 1300<br/>heap {1000, 200, 100}"]
+    S3 --> S4["(2000, 3200)<br/>time = 3300 > 3200<br/>bỏ 2000, time = 1300"]
+    S4 --> R(["Còn 3 khóa"])
+```
+
+Ở bước cuối, khóa dài nhất chính là khóa vừa thêm nên nó bị bỏ, và tổng thời gian trở về 1300.
+
+### Các bước giải
+
+1. Sắp xếp các khóa theo hạn chót tăng dần.
+2. Với mỗi `(d, hạn)`: đẩy `d` vào max-heap, `time += d`.
+3. Nếu `time > hạn`: lấy phần tử lớn nhất ra khỏi heap và trừ khỏi `time`.
+4. Kích thước heap là đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và các thao tác heap.
+- **Bộ nhớ:** O(n) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tham lam có hối hận" (greedy with regret)**: cứ nhận, khi vi phạm thì trả lại lựa chọn tệ nhất đã nhận. Heap giúp tìm "lựa chọn tệ nhất" nhanh.
+- Lập lịch có hạn chót gần như luôn bắt đầu bằng **sắp theo hạn chót**.
+- Thay khóa dài nhất bằng khóa ngắn hơn không làm giảm số lượng mà còn tăng "khoảng trống" cho tương lai: đó là tiêu chí phụ giúp chọn giữa các phương án cùng số lượng.
+- C# `PriorityQueue` là min-heap; dùng độ ưu tiên âm để có max-heap. JS/TS không có heap sẵn, phải tự cài.
+
+### Bài nâng cao gợi ý
+
+- [1353. Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/): lập lịch theo ngày, dùng min-heap theo hạn chót.
+- [871. Minimum Number of Refueling Stops](https://leetcode.com/problems/minimum-number-of-refueling-stops/): cùng mẫu tham lam có hối hận, "dùng" trạm xăng lớn nhất đã đi qua khi cần.
+- [502. IPO](#p0502): sắp theo điều kiện mở khóa và dùng max-heap chọn lợi nhuận tốt nhất.
+- [207. Course Schedule](14-do-thi-bfs-dfs.md#p0207): cùng tên nhưng là bài đồ thị về điều kiện tiên quyết, đáng so sánh để thấy cách đọc đề quyết định kỹ thuật.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p0649"></a>649. Dota2 Senate
+
+**Độ khó:** Trung bình · **Tag:** String, Greedy, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/dota2-senate/) · [Lời giải 4 ngôn ngữ](../../medium/0649-dota2-senate/)
+
+### Bài toán hỏi gì
+
+Có các thượng nghị sĩ thuộc hai phe `R` (Radiant) và `D` (Dire), lần lượt hành động theo một thứ tự vòng tròn cố định. Đến lượt, một người còn quyền có thể tước quyền vĩnh viễn của một người phe kia, hoặc tuyên bố thắng nếu chỉ còn phe mình. Giả sử ai cũng chơi tối ưu, cho biết phe nào thắng.
+
+### Cách nghĩ
+
+- **Mô phỏng ngây thơ:** đi vòng tròn, mỗi người còn quyền tìm và cấm một đối thủ. Nếu mỗi lần tìm đối thủ phải quét cả chuỗi, tổng thời gian có thể lên O(n²).
+- **Câu hỏi chiến lược:** nên cấm **ai** trong phe đối thủ? Hãy cấm **đối thủ sắp được hành động tiếp theo**. Lý do: người đó là mối đe dọa gần nhất (nếu để lại, họ sẽ cấm một người phe ta sớm nhất). Cấm một đối thủ ở xa hơn không bao giờ tốt hơn, vì đối thủ gần vẫn kịp ra tay trước.
+- **Câu hỏi mở khóa về cấu trúc dữ liệu:** "đối thủ hành động tiếp theo" chính là người đứng **đầu hàng** của phe đó. Vậy giữ hai **hàng đợi** chỉ số, mỗi phe một hàng.
+- So sánh hai người đứng đầu: người có chỉ số nhỏ hơn được hành động trước, cấm người kia (lấy khỏi hàng mãi mãi), còn bản thân quay lại cuối hàng cho vòng sau với chỉ số `i + n`. Cộng `n` đảm bảo họ đứng sau mọi người còn chờ trong vòng hiện tại.
+- Phe nào hết người trước thì thua.
+
+### Kiến thức cần có trước
+
+- Hàng đợi (FIFO), như trong các bài mô phỏng lượt chơi.
+- Tư duy tham lam: chọn nước đi gây thiệt hại sớm nhất cho đối thủ.
+- Kỹ thuật "cộng n" để mô phỏng vòng tròn trên chỉ số tuyến tính.
+
+### Ý tưởng và sơ đồ
+
+Với `senate = "RDD"` (n = 3): hàng R = [0], hàng D = [1, 2].
+
+```mermaid
+sequenceDiagram
+    participant R as Hàng R
+    participant D as Hàng D
+    Note over R,D: R = [0], D = [1, 2]
+    R->>D: 0 < 1: R(0) cấm D(1), quay lại với 3
+    Note over R,D: R = [3], D = [2]
+    D->>R: 2 < 3: D(2) cấm R(3), quay lại với 5
+    Note over R,D: R = [], D = [5]
+    Note over D: Dire thắng
+```
+
+Một vòng so sánh:
+
+```mermaid
+flowchart TD
+    A["r = đầu hàng R<br/>d = đầu hàng D"] --> Q{"r < d?"}
+    Q -- "Có" --> RW["R hành động trước:<br/>bỏ d, đẩy r + n vào R"]
+    Q -- "Không" --> DW["D hành động trước:<br/>bỏ r, đẩy d + n vào D"]
+    RW --> C{"Cả hai hàng còn người?"}
+    DW --> C
+    C -- "Có" --> A
+    C -- "Không" --> E(["Phe còn người thắng"])
+```
+
+### Các bước giải
+
+1. Duyệt chuỗi, đẩy chỉ số của mỗi `R` vào hàng R và mỗi `D` vào hàng D.
+2. Trong khi cả hai hàng không rỗng: lấy `r` và `d` ở đầu hai hàng.
+3. Nếu `r < d`, đẩy `r + n` vào hàng R; ngược lại đẩy `d + n` vào hàng D.
+4. Trả về `Radiant` nếu hàng R còn người, ngược lại `Dire`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi lần so sánh loại vĩnh viễn một người.
+- **Bộ nhớ:** O(n) cho hai hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Trong trò chơi theo lượt, nước đi tham lam thường là "vô hiệu hóa mối đe dọa gần nhất"; hãy tự hỏi đối thủ nào sẽ hại mình sớm nhất.
+- Hàng đợi chỉ số + "cộng n khi quay vòng" là cách gọn để mô phỏng thứ tự vòng tròn mà không phải xóa phần tử giữa mảng.
+- Kiểm tra tính đúng của tham lam bằng mô phỏng vét cạn trên chuỗi ngắn.
+
+### Bài nâng cao gợi ý
+
+- [621. Task Scheduler](#p0621): tham lam kết hợp mô phỏng theo chu kỳ.
+- [950. Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order/): mô phỏng thứ tự bằng hàng đợi chỉ số.
+- [1700. Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/): mô phỏng hàng đợi vòng và nhận ra điều kiện dừng.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Queue, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+
+---
+
+## <a id="p0659"></a>659. Split Array into Consecutive Subsequences
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-into-consecutive-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/0659-split-array-into-consecutive-subsequences/)
+
+### Bài toán hỏi gì
+
+Cho một mảng đã sắp xếp (có thể lặp giá trị). Hỏi có chia được **toàn bộ** phần tử thành các dãy con gồm số nguyên liên tiếp (mỗi bước tăng đúng 1), mỗi dãy dài **ít nhất 3**, hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách gán phần tử vào các dãy (quay lui): bùng nổ tổ hợp.
+- **Nghĩ theo thứ tự:** vì mảng đã sắp xếp, ta xử lý giá trị từ nhỏ đến lớn. Khi gặp `x`, chỉ có hai lựa chọn: **nối** `x` vào một dãy đang kết thúc ở `x - 1`, hoặc **mở** dãy mới bắt đầu từ `x`.
+- **Câu hỏi then chốt:** khi cả hai đều được, chọn cái nào? Luôn **nối**. Lý do: nếu mở dãy mới từ `x`, nó vẫn cần `x + 1` và `x + 2`; trong khi nối vào dãy cũ thì không tạo thêm "món nợ" nào. Một dãy đã đủ dài thì kéo dài thêm vẫn hợp lệ. Có thể chứng minh bằng lập luận hoán đổi: mọi lời giải mở dãy mới đều đổi được sang lời giải nối mà không xấu đi.
+- **Khi mở dãy mới, hoàn thành nó ngay:** lấy luôn `x + 1` và `x + 2` từ kho chưa dùng. Nếu thiếu một trong hai, không có cách chia nào (vì `x` không nối được vào đâu và cũng không mở được dãy đủ dài). Lấy ngay giúp ta không bao giờ phải theo dõi các dãy "còn ngắn".
+- Chỉ cần hai bảng đếm: `left[v]` (số bản sao `v` chưa dùng) và `ends[v]` (số dãy đủ dài đang kết thúc ở `v`).
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất.
+- Tư duy tham lam và lập luận hoán đổi (exchange argument).
+- Dãy số liên tiếp ([128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128)).
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho mỗi giá trị `x`:
+
+```mermaid
+flowchart TD
+    X["Xét x theo thứ tự"] --> U{"left[x] > 0?"}
+    U -- "Không (đã bị dùng)" --> SK["Bỏ qua"]
+    U -- "Có" --> T["left[x] -= 1"]
+    T --> E{"ends[x-1] > 0?"}
+    E -- "Có" --> EXT["Nối: ends[x-1] -= 1<br/>ends[x] += 1"]
+    E -- "Không" --> N{"left[x+1] > 0 và<br/>left[x+2] > 0?"}
+    N -- "Có" --> NEW["Mở dãy x, x+1, x+2<br/>ends[x+2] += 1"]
+    N -- "Không" --> F(["Trả về sai"])
+```
+
+Ví dụ `[1, 2, 3, 3, 4, 5]`:
+
+```mermaid
+flowchart LR
+    A["x=1: mở 1,2,3<br/>ends[3]=1"] --> B["x=2, x=3 (bản 1): đã dùng, bỏ qua"]
+    B --> C["x=3 (bản 2): không dãy nào kết thúc ở 2<br/>mở 3,4,5 → ends[5]=1"]
+    C --> D["x=4, x=5: đã dùng"]
+    D --> R(["Đúng"])
+```
+
+Với `[1, 2, 3, 4, 4, 5]`: sau dãy `1, 2, 3, 4`, bản `4` thứ hai không nối được vào đâu (không dãy nào kết thúc ở 3) và cần `5, 6` để mở dãy mới, nhưng thiếu `6`, nên trả về sai.
+
+### Các bước giải
+
+1. Đếm mọi giá trị vào `left`.
+2. Duyệt `x` theo thứ tự; nếu `left[x] == 0` thì bỏ qua, ngược lại lấy một bản.
+3. Nếu `ends[x - 1] > 0`: chuyển một dãy từ kết thúc ở `x - 1` sang kết thúc ở `x`.
+4. Ngược lại, nếu còn `x + 1` và `x + 2`: dùng chúng và ghi một dãy kết thúc ở `x + 2`.
+5. Ngược lại trả về sai. Hết vòng lặp thì trả về đúng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử xử lý O(1).
+- **Bộ nhớ:** O(n) cho hai bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Tham lam "**nối trước, mở sau**" là mẫu chung cho bài chia dãy thành các đoạn liên tiếp.
+- Khi một đối tượng mới có yêu cầu tối thiểu (độ dài ≥ 3), hãy **thoả mãn yêu cầu ngay lúc tạo** để không phải theo dõi trạng thái "chưa đủ".
+- Mô tả trạng thái bằng **số đếm** thay vì danh sách các dãy cụ thể giúp thuật toán gọn và O(1) mỗi bước.
+- Một cách khác: heap theo độ dài các dãy đang kết thúc ở mỗi giá trị, nối vào dãy ngắn nhất; O(n log n).
+
+### Bài nâng cao gợi ý
+
+- [846. Hand of Straights](https://leetcode.com/problems/hand-of-straights/): chia thành các nhóm liên tiếp có độ dài **đúng bằng** k, tham lam từ giá trị nhỏ nhất.
+- [1296. Divide Array in Sets of K Consecutive Numbers](https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/): cùng bài toán với 846, ngữ cảnh khác.
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): dãy liên tiếp dài nhất, luyện tư duy "đầu dãy" với bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue))
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480) (Array, Hash Table, Heap (Priority Queue))
+- [502. IPO](#p0502) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p0665"></a>665. Non-decreasing Array
+
+**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/non-decreasing-array/) · [Lời giải 4 ngôn ngữ](../../medium/0665-non-decreasing-array/)
+
+### Bài toán hỏi gì
+
+Hỏi có thể biến một mảng thành **không giảm** bằng cách sửa **tối đa một** phần tử (thành giá trị tuỳ ý) hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử sửa từng vị trí rồi kiểm tra cả mảng: O(n²). Hoặc đếm số "điểm giảm" (`nums[i] < nums[i-1]`) và trả lời đúng nếu có tối đa một: **sai**! Phản ví dụ `[3, 4, 2, 3]` chỉ có một điểm giảm (4 → 2) nhưng không sửa được bằng một lần.
+- **Quan sát 1:** có hai điểm giảm thì chắc chắn sai, vì một lần sửa chỉ ảnh hưởng hai cặp kề nhau và không thể chữa hai chỗ cách xa. Vậy khó khăn nằm ở **cách sửa** điểm giảm duy nhất.
+- **Quan sát 2 (then chốt):** tại điểm giảm `i` có hai cách sửa:
+  - **Hạ** `nums[i-1]` xuống bằng `nums[i]`. Tốt hơn cho phần sau vì giữ giá trị thấp, nhưng chỉ hợp lệ nếu `nums[i-2] ≤ nums[i]` (hoặc `i - 1` là đầu mảng).
+  - **Nâng** `nums[i]` lên bằng `nums[i-1]`. Luôn giữ được phần trước, nhưng đặt "ngưỡng" cao hơn cho phần sau.
+- Tham lam: ưu tiên **hạ** khi được, vì giá trị nhỏ hơn không bao giờ làm phần sau khó hơn. Chỉ **nâng** khi hạ làm hỏng cặp phía trước.
+- Thay vì sửa mảng đầu vào, giữ biến `prev` là giá trị phần tử trước **sau khi sửa**.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng một lượt với biến trạng thái.
+- Tư duy tham lam: chọn phương án để lại nhiều "khoảng trống" nhất cho phần sau.
+- Kỹ năng tìm phản ví dụ cho lời giải đếm đơn giản.
+
+### Ý tưởng và sơ đồ
+
+Xử lý tại mỗi vị trí `i`:
+
+```mermaid
+flowchart TD
+    I["Xét nums[i]"] --> Q{"nums[i] ≥ prev?"}
+    Q -- "Có" --> OK["prev = nums[i]"]
+    Q -- "Không: điểm giảm" --> C{"Đã sửa lần nào?"}
+    C -- "Rồi" --> F(["Trả về sai"])
+    C -- "Chưa" --> D{"i < 2 hoặc<br/>nums[i-2] ≤ nums[i]?"}
+    D -- "Có" --> LOW["Hạ nums[i-1]<br/>prev = nums[i]"]
+    D -- "Không" --> UP["Nâng nums[i]<br/>prev giữ nguyên"]
+```
+
+Hai ví dụ cho thấy vì sao phải chọn đúng cách sửa:
+
+```mermaid
+flowchart LR
+    A["[1, 4, 2, 3]<br/>giảm tại 2, 1 ≤ 2"] --> A2["Hạ 4 thành 2: [1, 2, 2, 3]<br/>đúng"]
+    B["[3, 4, 2, 3]<br/>giảm tại 2, 3 > 2"] --> B2["Phải nâng 2 thành 4: [3, 4, 4, 3]<br/>3 < 4 lại giảm: sai"]
+```
+
+### Các bước giải
+
+1. `prev = nums[0]`, `changed = false`.
+2. Với mỗi `i ≥ 1`: nếu `nums[i] ≥ prev` thì `prev = nums[i]`, sang bước tiếp.
+3. Ngược lại: nếu `changed` đã đúng thì trả về sai; đặt `changed = true`.
+4. Nếu `i < 2` hoặc `nums[i-2] ≤ nums[i]` thì `prev = nums[i]` (hạ bên trái); ngược lại giữ `prev` (nâng bên phải).
+5. Hết mảng thì trả về đúng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Lời giải "đếm số chỗ vi phạm" thường **thiếu**: phải kiểm tra cách sửa có làm hỏng láng giềng không.
+- Tham lam "giữ giá trị nhỏ nhất có thể" là mẫu chung cho bài dãy tăng/không giảm (cũng là ý tưởng của LIS bằng tìm kiếm nhị phân).
+- Theo dõi giá trị **sau khi sửa** bằng biến riêng giúp không phải sửa mảng đầu vào.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): tổng quát hoá, giữ phần tử cuối nhỏ nhất cho mỗi độ dài.
+- [896. Monotonic Array](https://leetcode.com/problems/monotonic-array/): bài khởi động về kiểm tra tính đơn điệu.
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581): tìm đoạn ngắn nhất cần sắp xếp để cả mảng tăng.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)

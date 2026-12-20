@@ -41,6 +41,9 @@ flowchart TD
 | 421 | [Maximum XOR of Two Numbers in an Array](#p0421) | Trung bình | Greedy bit by bit with a hash set of prefixes |
 | 440 | [K-th Smallest in Lexicographical Order](#p0440) | Khó | Walk an implicit denary trie, skipping whole subtrees by size |
 | 472 | [Concatenated Words](#p0472) | Khó | Sort by length, then word-break DP against shorter words |
+| 648 | [Replace Words](#p0648) | Trung bình | Trie lookup of the shortest prefix |
+| 676 | [Implement Magic Dictionary](#p0676) | Trung bình | Wildcard pattern counts in a hash map |
+| 677 | [Map Sum Pairs](#p0677) | Trung bình | Trie with prefix sums updated by the change in value |
 
 ---
 
@@ -120,17 +123,17 @@ flowchart LR
 
 - [211. Design Add and Search Words Data Structure](#p0211): thêm ký tự đại diện `.`, biến bước đi theo chuỗi thành tìm kiếm theo chiều sâu.
 - [212. Word Search II](#p0212): tìm nhiều từ trong lưới chữ; trie giúp cắt nhánh quay lui ngay khi tiền tố không tồn tại.
-- [648. Replace Words](https://leetcode.com/problems/replace-words/): thay mỗi từ bằng gốc từ ngắn nhất, chỉ cần đi trie tới nút `isWord` đầu tiên.
+- [648. Replace Words](#p0648): thay mỗi từ bằng gốc từ ngắn nhất, chỉ cần đi trie tới nút `isWord` đầu tiên.
 - [1268. Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/): gợi ý sản phẩm theo từng chữ gõ vào, ứng dụng trực tiếp của trie.
 
 ### Bài liên quan (cùng tag)
 
+- [676. Implement Magic Dictionary](#p0676) (Design, Hash Table, String, Trie)
+- [677. Map Sum Pairs](#p0677) (Design, Hash Table, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
 - [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Table, String, Trie)
-- [535. Encode and Decode TinyURL](15-thiet-ke-cau-truc-du-lieu.md#p0535) (Design, Hash Table, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 
 ---
 
@@ -204,17 +207,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [212. Word Search II](#p0212): DFS trên lưới chữ kết hợp trie để tìm nhiều từ cùng lúc.
-- [676. Implement Magic Dictionary](https://leetcode.com/problems/implement-magic-dictionary/): tìm từ khác đúng một ký tự, cũng là DFS trên trie với một "lần sai" được phép.
+- [676. Implement Magic Dictionary](#p0676): tìm từ khác đúng một ký tự, cũng là DFS trên trie với một "lần sai" được phép.
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044): khớp mẫu có `?` và `*`; khi `*` khớp chuỗi dài tùy ý thì cần quy hoạch động thay vì trie.
 
 ### Bài liên quan (cùng tag)
 
+- [676. Implement Magic Dictionary](#p0676) (Depth-First Search, Design, String, Trie)
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, String, Trie)
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Depth-First Search, Design, String)
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Depth-First Search, Design, String)
 - [472. Concatenated Words](#p0472) (Depth-First Search, String, Trie)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (String, Trie)
-- [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search, String)
+- [677. Map Sum Pairs](#p0677) (Design, String, Trie)
 
 ---
 
@@ -395,10 +398,10 @@ Ví dụ tại `cur = 13` với `n = 13`: `130 > 13`, và `14 > 13` nên leo lê
 
 - [211. Design Add and Search Words Data Structure](#p0211) (Depth-First Search, Trie)
 - [472. Concatenated Words](#p0472) (Depth-First Search, Trie)
+- [676. Implement Magic Dictionary](#p0676) (Depth-First Search, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Trie)
 - [79. Word Search](09-quay-lui.md#p0079) (Depth-First Search)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Depth-First Search)
-- [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Depth-First Search)
 
 ---
 
@@ -480,7 +483,7 @@ flowchart LR
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, Trie)
 - [491. Non-decreasing Subsequences](09-quay-lui.md#p0491) (Array, Bit Manipulation, Hash Table)
-- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [645. Set Mismatch](01-mang-va-bang-bam.md#p0645) (Array, Bit Manipulation, Hash Table)
 
 ---
 
@@ -660,6 +663,255 @@ Mỗi mũi tên là một bước "từ điểm cắt `j` hợp lệ, đoạn `w
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String, Trie)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Depth-First Search, Sorting, String)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Sorting, String, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
-- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, String)
+
+---
+
+## <a id="p0648"></a>648. Replace Words
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-words/) · [Lời giải 4 ngôn ngữ](../../medium/0648-replace-words/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách "từ gốc" và một câu gồm các từ viết thường cách nhau bởi một dấu cách. Thay mỗi từ trong câu có tiền tố là một từ gốc bằng từ gốc **ngắn nhất** như vậy, rồi trả về câu mới.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi từ, so với từng từ gốc xem có phải tiền tố không: O(số từ · số gốc · độ dài), chậm khi cả hai danh sách đều lớn.
+- **Cải tiến bằng tập băm:** đưa các gốc vào một tập; với mỗi từ, thử các tiền tố độ dài 1, 2, 3... theo thứ tự và dừng ở tiền tố đầu tiên có trong tập. Tiền tố đầu tiên tìm thấy tự động là ngắn nhất. Nhưng mỗi lần cắt chuỗi và băm tốn O(L), nên một từ dài L tốn O(L²).
+- **Câu hỏi mở khóa:** các tiền tố `w[0..1], w[0..2], ...` lồng vào nhau, mỗi cái chỉ dài hơn cái trước một ký tự. Cấu trúc nào cho phép đi từ tiền tố này sang tiền tố kế tiếp trong O(1)? Đó là **cây tiền tố (trie)**: mỗi bước đi xuống một cạnh ứng với một ký tự.
+- Đi dọc trie theo các ký tự của từ: nút đầu tiên đánh dấu "kết thúc một gốc" cho ta gốc ngắn nhất; nếu rơi khỏi trie trước, không gốc nào khớp và giữ nguyên từ.
+
+### Kiến thức cần có trước
+
+- Cấu trúc trie: chèn và tìm tiền tố, như [208. Implement Trie (Prefix Tree)](#p0208).
+- Tách và nối chuỗi theo dấu cách.
+
+### Ý tưởng và sơ đồ
+
+Trie của các gốc `cat`, `bat`, `rat` (nút có dấu ✓ là kết thúc một gốc):
+
+```mermaid
+flowchart TD
+    R["gốc trie"] --> C["c"] --> CA["a"] --> CAT["t ✓"]
+    R --> B["b"] --> BA["a"] --> BAT["t ✓"]
+    R --> RR["r"] --> RA["a"] --> RAT["t ✓"]
+```
+
+Xử lý từ `cattle`: đi `c → a → t`, gặp ✓ ở ký tự thứ 3, thay bằng `cat`. Từ `the`: không có cạnh `t` từ gốc, giữ nguyên.
+
+```mermaid
+flowchart LR
+    W["Ký tự tiếp theo của từ"] --> Q{"Có cạnh trong trie?"}
+    Q -- "Không" --> K(["Giữ nguyên từ"])
+    Q -- "Có" --> M{"Nút mới là kết thúc gốc?"}
+    M -- "Có" --> P(["Thay bằng tiền tố đã đọc"])
+    M -- "Không" --> W
+```
+
+### Các bước giải
+
+1. Chèn mọi từ gốc vào trie, đánh dấu nút cuối của mỗi gốc.
+2. Tách câu thành các từ.
+3. Với mỗi từ, đi xuống trie theo từng ký tự; gặp nút kết thúc thì thay từ bằng tiền tố đã đọc; thiếu cạnh thì giữ nguyên.
+4. Nối các từ bằng một dấu cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(D + S), với D là tổng độ dài các gốc (xây trie) và S là độ dài câu (mỗi ký tự được xét nhiều nhất một lần).
+- **Bộ nhớ:** O(D) cho trie, cộng O(S) cho câu kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Trie là công cụ cho câu hỏi về tiền tố**: "từ này có tiền tố nào trong từ điển?", "những từ nào bắt đầu bằng...?".
+- Dừng ở nút kết thúc **đầu tiên** cho kết quả ngắn nhất; muốn dài nhất thì đi tiếp và nhớ nút kết thúc cuối cùng.
+- Với tập băm, thử tiền tố theo độ dài tăng dần cũng cho kết quả đúng, chỉ tốn hơn với từ dài; trong phỏng vấn nên nêu cả hai.
+- Khi chữ cái chỉ là `a` đến `z`, mảng 26 con nhanh và gọn hơn bảng băm ở mỗi nút.
+
+### Bài nâng cao gợi ý
+
+- [211. Design Add and Search Words Data Structure](#p0211): trie kết hợp ký tự đại diện, cần DFS.
+- [212. Word Search II](#p0212): trie dẫn đường cho quay lui trên lưới.
+- [720. Longest Word in Dictionary](https://leetcode.com/problems/longest-word-in-dictionary/): duyệt trie để tìm từ dài nhất xây dần từng ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, String, Trie)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+
+---
+
+## <a id="p0676"></a>676. Implement Magic Dictionary
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Depth-First Search, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-magic-dictionary/) · [Lời giải 4 ngôn ngữ](../../medium/0676-implement-magic-dictionary/)
+
+### Bài toán hỏi gì
+
+Nạp một danh sách từ khác nhau vào "từ điển", sau đó trả lời các truy vấn: từ được hỏi có thể biến thành một từ trong từ điển bằng cách đổi **đúng một** chữ cái (sang chữ khác) hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** so từ truy vấn với từng từ cùng độ dài trong từ điển, đếm số vị trí khác nhau, dừng khi thấy đúng 1. Mỗi truy vấn tốn O(n · L) với n từ.
+- **Ngây thơ 2:** với mỗi vị trí, thử thay bằng 25 chữ khác rồi tra trong tập hợp. Mỗi truy vấn sinh 25 · L chuỗi, mỗi chuỗi dài L.
+- **Câu hỏi mở khóa:** *hai từ "khác nhau đúng ở vị trí i" nghĩa là gì nếu ta che vị trí i đi?* Nghĩa là sau khi thay ô `i` bằng ký tự đại diện `*`, hai từ trở nên **giống hệt nhau**. Ví dụ `hello` và `hallo` đều thành `h*llo`.
+- Vậy ta tiền xử lý: với mỗi từ và mỗi vị trí, sinh **mẫu che** và đếm xem bao nhiêu từ cho ra mẫu đó. Truy vấn chỉ cần sinh L mẫu của nó rồi tra bảng băm.
+- **Cái bẫy:** "đổi đúng một chữ" cấm biến thành chính nó. Nếu từ truy vấn có sẵn trong từ điển, nó tự khớp mọi mẫu của chính nó với số đếm 1. Vì vậy ngưỡng là: số đếm phải **lớn hơn 1** khi từ truy vấn có trong từ điển, và **ít nhất 1** khi không có. Gọn lại: `count[mẫu] > own`, với `own` là 1 hoặc 0.
+- Tag Trie gợi ý một cách khác: DFS trên trie, cho phép "lệch" đúng một lần. Cách mẫu che ngắn gọn hơn và cũng nhanh với chuỗi ngắn.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất, như trong [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (gom nhóm từ theo một "khóa chuẩn hóa").
+- Thao tác cắt chuỗi `w[:i] + "*" + w[i+1:]`.
+- Ý tưởng ký tự đại diện trong [127. Word Ladder](14-do-thi-bfs-dfs.md#p0127) (Word Ladder), nơi mẫu che giúp tìm nhanh các từ kề nhau.
+
+### Ý tưởng và sơ đồ
+
+Từ điển `["hello", "hallo", "leetcode"]`. Hai từ `hello` và `hallo` cùng sinh mẫu `h*llo`, nên mẫu này có số đếm 2:
+
+```mermaid
+flowchart LR
+    W1["hello"] --> P1["*ello: 1"]
+    W1 --> P2["h*llo: 2"]
+    W1 --> P3["he*lo: 1"]
+    W2["hallo"] --> P2
+    W2 --> P4["*allo: 1"]
+    W2 --> P5["ha*lo: 1"]
+```
+
+(Mỗi từ còn sinh thêm các mẫu khác, sơ đồ chỉ vẽ vài mẫu.) Khi tra một từ, quyết định cho mỗi mẫu như sau:
+
+```mermaid
+flowchart TD
+    Q["Từ truy vấn q"] --> O{"q có trong từ điển?"}
+    O -- "Có" --> O1["own = 1"]
+    O -- "Không" --> O0["own = 0"]
+    O1 --> L["Với mỗi vị trí i: mẫu p = q che ô i"]
+    O0 --> L
+    L --> C{"count[p] > own?"}
+    C -- "Có" --> T(["true: có từ khác khớp ở mọi ô trừ ô i"])
+    C -- "Không, hết vị trí" --> F(["false"])
+```
+
+- Tra `hello` (có trong từ điển, `own = 1`): mẫu `h*llo` có số đếm 2 > 1, nên `true` (đổi thành `hallo`).
+- Nếu từ điển chỉ có `hello` thì mọi mẫu của `hello` có số đếm 1, không mẫu nào > 1, nên `false`.
+
+### Các bước giải
+
+1. `buildDict`: với mỗi từ `w` chưa gặp, thêm vào tập `words`; với mỗi `i`, tăng `count[w[:i] + "*" + w[i+1:]]`.
+2. `search(q)`: đặt `own = 1` nếu `q` thuộc `words`, ngược lại `0`.
+3. Với mỗi vị trí `i`, sinh mẫu của `q`; nếu `count[mẫu] > own` thì trả `true`.
+4. Hết vòng lặp, trả `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng L²) để dựng (mỗi từ có L mẫu, mỗi mẫu dài L); O(L²) cho mỗi truy vấn.
+- **Bộ nhớ:** O(tổng L²) cho các mẫu trong bảng băm.
+
+### Sau bài này bạn nên biết
+
+- **Mẫu che (wildcard bucket)**: "khác đúng một ký tự" tương đương "trùng nhau sau khi che một ô". Kỹ thuật này dùng lại ở Word Ladder và các bài đồ thị trên từ.
+- Khi đếm theo nhóm, luôn tự hỏi **phần tử có tự đếm chính nó không**. Ở đây so `count > own` xử lý gọn trường hợp đó, với điều kiện các từ trong từ điển khác nhau (ta loại trùng khi dựng).
+- Trie với DFS "cho phép sai một lần" là lời giải thay thế, hữu ích khi từ điển lớn và cần tiết kiệm bộ nhớ.
+
+### Bài nâng cao gợi ý
+
+- [127. Word Ladder](14-do-thi-bfs-dfs.md#p0127): Word Ladder, dùng chính mẫu che để nối các từ kề nhau rồi BFS.
+- [208. Implement Trie (Prefix Tree)](#p0208): nền tảng cho lời giải bằng trie.
+- [211. Design Add and Search Words Data Structure](#p0211): tìm kiếm với ký tự đại diện trên trie, cùng tinh thần DFS.
+- [648. Replace Words](#p0648): một bài thiết kế từ điển khác dùng trie.
+
+### Bài liên quan (cùng tag)
+
+- [208. Implement Trie (Prefix Tree)](#p0208) (Design, Hash Table, String, Trie)
+- [211. Design Add and Search Words Data Structure](#p0211) (Depth-First Search, Design, String, Trie)
+- [677. Map Sum Pairs](#p0677) (Design, Hash Table, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Depth-First Search, Design, String)
+
+---
+
+## <a id="p0677"></a>677. Map Sum Pairs
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/map-sum-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/0677-map-sum-pairs/)
+
+### Bài toán hỏi gì
+
+Duy trì một bảng ánh xạ từ khóa chuỗi sang giá trị nguyên (chèn lại khóa cũ thì giá trị mới thay giá trị cũ), và trả lời truy vấn: tổng giá trị của mọi khóa bắt đầu bằng một tiền tố cho trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu một bảng băm, khi hỏi tổng thì duyệt mọi khóa và cộng những khóa có tiền tố phù hợp. Mỗi truy vấn tốn O(n · L).
+- **Câu hỏi mở khóa:** *trong cấu trúc nào, "các khóa có cùng tiền tố" nằm gọn một chỗ?* Trong **trie**: mọi khóa bắt đầu bằng `ap` đều nằm trong cây con dưới nút `a → p`.
+- Thay vì duyệt cây con lúc truy vấn, ta **tính sẵn**: mỗi nút lưu `total` là tổng giá trị của mọi khóa đi qua nút đó. Truy vấn chỉ cần đi theo tiền tố rồi đọc một con số.
+- **Cái bẫy:** chèn lại một khóa đã có. Nếu cộng thẳng giá trị mới vào các nút, giá trị cũ vẫn còn nằm trong `total`. Cách đúng là cộng **độ chênh** `delta = mới - cũ`. Để biết giá trị cũ, giữ thêm một bảng băm `values`; với khóa mới thì giá trị cũ là 0.
+- Đây là một ý rất phổ biến: khi một phần tử thay đổi, ta cập nhật các "tổng gộp" chứa nó bằng độ chênh, giống như cập nhật cây Fenwick hay cây phân đoạn.
+
+### Kiến thức cần có trước
+
+- Trie: nút con theo từng ký tự, như [208. Implement Trie (Prefix Tree)](#p0208).
+- Bảng băm để nhớ giá trị hiện tại của từng khóa.
+- Ý tưởng "lưu tổng gộp ở nút cha" (tổng tiền tố, cây phân đoạn).
+
+### Ý tưởng và sơ đồ
+
+Sau `insert("apple", 3)` rồi `insert("app", 2)`, mỗi nút trên đường đi chứa tổng của các khóa đi qua nó:
+
+```mermaid
+flowchart TD
+    R["gốc"] --> A["a: 5"]
+    A --> P1["p: 5"]
+    P1 --> P2["p: 5<br/>(hết khóa app)"]
+    P2 --> L["l: 3"]
+    L --> E["e: 3<br/>(hết khóa apple)"]
+```
+
+`sum("ap")` đi `a → p` và đọc `5`. Bây giờ chèn lại `apple` với giá trị 10:
+
+```mermaid
+flowchart LR
+    S["insert apple, 10"] --> D["giá trị cũ = 3<br/>delta = 10 - 3 = 7"]
+    D --> U["cộng 7 vào a, p, p, l, e<br/>a: 12, p: 12, p: 12, l: 10, e: 10"]
+    U --> Q(["sum ap = 12 = 10 + 2"])
+```
+
+Nếu lỡ cộng 10 thay vì 7, `sum("ap")` sẽ ra 15, tính giá trị cũ của `apple` hai lần.
+
+### Các bước giải
+
+1. Giữ `values` (khóa → giá trị hiện tại) và trie với trường `total` ở mỗi nút.
+2. `insert(key, val)`: `delta = val - values.get(key, 0)`; gán `values[key] = val`; đi theo `key` trong trie, tạo nút nếu thiếu, cộng `delta` vào `total` của từng nút trên đường.
+3. `sum(prefix)`: đi theo `prefix`; thiếu ký tự nào thì trả 0; đi hết thì trả `total` của nút cuối.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L) cho mỗi `insert` và mỗi `sum`, với L là độ dài khóa hoặc tiền tố.
+- **Bộ nhớ:** O(tổng độ dài các khóa) cho trie và bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Trie không chỉ để tra "có hay không": gắn thêm **thông tin gộp** vào nút (tổng, số đếm, giá trị lớn nhất) để trả lời truy vấn theo tiền tố trong O(L).
+- **Cập nhật bằng độ chênh** là cách đúng khi một giá trị bị ghi đè và nó đã góp vào nhiều tổng gộp.
+- Đánh đổi kinh điển: dồn công sức vào lúc ghi để lúc đọc thật nhanh. Nếu truy vấn hiếm và chèn nhiều, duyệt cây con lúc hỏi có thể hợp lý hơn.
+
+### Bài nâng cao gợi ý
+
+- [208. Implement Trie (Prefix Tree)](#p0208): trie cơ bản, nền tảng của bài này.
+- [1268. Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/): truy vấn theo tiền tố, trả về các gợi ý thay vì một tổng.
+- [745. Prefix and Suffix Search](https://leetcode.com/problems/prefix-and-suffix-search/): tiền tố và hậu tố cùng lúc, cần mẹo dựng trie khéo hơn.
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): cùng ý cập nhật tổng gộp bằng độ chênh, trên mảng thay vì chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [208. Implement Trie (Prefix Tree)](#p0208) (Design, Hash Table, String, Trie)
+- [676. Implement Magic Dictionary](#p0676) (Design, Hash Table, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
+- [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Table, String, Trie)

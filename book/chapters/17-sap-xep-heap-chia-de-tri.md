@@ -125,10 +125,10 @@ flowchart TD
 
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Bucket Sort, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Bucket Sort, Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Bucket Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
-- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 
 ---
 
@@ -292,7 +292,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [850. Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/): diện tích hợp các hình chữ nhật, đường quét kết hợp nén toạ độ hoặc cây phân đoạn.
-- [699. Falling Squares](https://leetcode.com/problems/falling-squares/): độ cao chồng khối theo thời gian, luyện cây phân đoạn trên khoảng.
+- [699. Falling Squares](18-mang-cong-don-va-cay-fenwick.md#p0699): độ cao chồng khối theo thời gian, luyện cây phân đoạn trên khoảng.
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): một bài khác mà bước trộn của merge sort mang thêm thông tin.
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn nhiều danh sách đã sắp xếp, cùng ý tưởng trộn theo cặp hoặc dùng heap.
 
@@ -704,18 +704,18 @@ Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ t�
 ### Bài nâng cao gợi ý
 
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): chỉ lấy k phần tử nhiều nhất, cùng kỹ thuật xô hoặc heap.
-- [692. Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/): thêm luật hòa theo thứ tự từ điển, buộc phải nghĩ về so sánh tùy chỉnh hoặc heap.
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692): thêm luật hòa theo thứ tự từ điển, buộc phải nghĩ về so sánh tùy chỉnh hoặc heap.
 - [767. Reorganize String](https://leetcode.com/problems/reorganize-string/): dùng tần suất để xếp sao cho hai ký tự giống nhau không kề nhau, cần heap và lập luận tham lam.
 - [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): sắp theo tần suất tăng, hòa thì theo giá trị giảm.
 
 ### Bài liên quan (cùng tag)
 
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Counting, Hash Table, Sorting)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Counting, Hash Table, Sorting)
-- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Hash Table, Sorting, String)
-- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
 
 ---
 

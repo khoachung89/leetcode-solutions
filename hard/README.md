@@ -1,6 +1,6 @@
 # Hard problems
 
-82 solved. Back to the [main index](../README.md).
+94 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -86,3 +86,15 @@
 | 587 | [Erect the Fence](0587-erect-the-fence/solution.md) | Hard | Array, Math, Geometry, Convex Hull, Polygons | Andrew's monotone chain keeping collinear points |
 | 591 | [Tag Validator](0591-tag-validator/solution.md) | Hard | String, Stack | Left-to-right parser with a stack of open tags |
 | 600 | [Non-negative Integers without Consecutive Ones](0600-non-negative-integers-without-consecutive-ones/solution.md) | Hard | Dynamic Programming | Digit DP on bits with Fibonacci counts |
+| 629 | [K Inverse Pairs Array](0629-k-inverse-pairs-array/solution.md) | Hard | Dynamic Programming | DP over inserting the largest number, with a sliding-window sum |
+| 630 | [Course Schedule III](0630-course-schedule-iii/solution.md) | Hard | Array, Greedy, Sorting, Heap (Priority Queue) | Sort by deadline, max-heap of durations, drop the longest when late |
+| 632 | [Smallest Range Covering Elements from K Lists](0632-smallest-range-covering-elements-from-k-lists/solution.md) | Hard | Array, Hash Table, Greedy, Sliding Window, Sorting, Heap (Priority Queue) | K-way merge with a min-heap and a running maximum |
+| 639 | [Decode Ways II](0639-decode-ways-ii/solution.md) | Hard | String, Dynamic Programming | Linear DP with per-character and per-pair counts |
+| 664 | [Strange Printer](0664-strange-printer/solution.md) | Hard | String, Dynamic Programming | Interval DP: the last letter joins the turn of an earlier equal letter |
+| 668 | [Kth Smallest Number in Multiplication Table](0668-kth-smallest-number-in-multiplication-table/solution.md) | Hard | Math, Binary Search | Binary search on the answer, counting entries <= mid row by row |
+| 675 | [Cut Off Trees for Golf Event](0675-cut-off-trees-for-golf-event/solution.md) | Hard | Array, Breadth-First Search, Heap (Priority Queue), Matrix | Sort trees by height, then BFS for the shortest walk between consecutive targets |
+| 679 | [24 Game](0679-24-game/solution.md) | Hard | Array, Math, Backtracking | Backtracking: merge any two numbers with any operation until one value is left |
+| 685 | [Redundant Connection II](0685-redundant-connection-ii/solution.md) | Hard | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Two-parent candidates plus union-find cycle check |
+| 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](0689-maximum-sum-of-3-non-overlapping-subarrays/solution.md) | Hard | Array, Dynamic Programming, Sliding Window, Prefix Sum | Window sums with best-left and best-right arrays |
+| 691 | [Stickers to Spell Word](0691-stickers-to-spell-word/solution.md) | Hard | Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask | Bitmask DP over covered target positions |
+| 699 | [Falling Squares](0699-falling-squares/solution.md) | Hard | Array, Segment Tree, Ordered Set | Coordinate compression + segment tree with range assign / range max |

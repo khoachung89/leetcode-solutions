@@ -58,6 +58,8 @@ flowchart TD
 | 498 | [Diagonal Traverse](#p0498) | Trung bình | Walk diagonals by r + c, alternating direction |
 | 529 | [Minesweeper](#p0529) | Trung bình | BFS flood fill that stops at numbered squares |
 | 566 | [Reshape the Matrix](#p0566) | Dễ | Row-major index mapping |
+| 661 | [Image Smoother](#p0661) | Dễ | Clamp the 3x3 neighbourhood to the grid and average it |
+| 674 | [Longest Continuous Increasing Subsequence](#p0674) | Dễ | One pass tracking the length of the current rising run |
 
 ---
 
@@ -907,7 +909,7 @@ flowchart LR
 - [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation, String)
 - [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation, String)
 - [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [640. Solve the Equation](04-xu-ly-chuoi.md#p0640) (Math, Simulation, String)
 
 ---
 
@@ -976,7 +978,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): đếm thành phần liên thông tổng quát bằng loang.
-- [695. Max Area of Island](https://leetcode.com/problems/max-area-of-island/): loang để đo diện tích từng thành phần.
+- [695. Max Area of Island](14-do-thi-bfs-dfs.md#p0695): loang để đo diện tích từng thành phần.
 - [463. Island Perimeter](14-do-thi-bfs-dfs.md#p0463): một lượt duyệt, đếm cạnh dựa vào ô trên và ô trái, cùng tinh thần với bài này.
 
 ### Bài liên quan (cùng tag)
@@ -1219,7 +1221,7 @@ flowchart LR
 - [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [417. Pacific Atlantic Water Flow](14-do-thi-bfs-dfs.md#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
 - [463. Island Perimeter](14-do-thi-bfs-dfs.md#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
-- [79. Word Search](09-quay-lui.md#p0079) (Array, Depth-First Search, Matrix)
+- [695. Max Area of Island](14-do-thi-bfs-dfs.md#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix)
 
 ---
 
@@ -1294,3 +1296,160 @@ Mỗi ô ghi "vị trí cũ → vị trí mới": vị trí cũ tính với `n =
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+
+---
+
+## <a id="p0661"></a>661. Image Smoother
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/image-smoother/) · [Lời giải 4 ngôn ngữ](../../easy/0661-image-smoother/)
+
+### Bài toán hỏi gì
+
+Làm mịn một ảnh xám: mỗi ô được thay bằng trung bình (làm tròn xuống) của chính nó và các ô kề xung quanh (tối đa 8 ô) còn nằm trong ảnh.
+
+### Cách nghĩ
+
+- **Trực tiếp:** với mỗi ô, cộng khối 3 × 3 quanh nó. Mỗi ô tốn tối đa 9 phép cộng, tổng O(m · n), đã là tối ưu về bậc. Khó khăn thật sự nằm ở **biên** và ở **cách cập nhật**.
+- **Biên:** thay vì viết `if` cho 8 hướng, hãy **kẹp** (clamp) khoảng hàng thành `[max(0, i-1), min(m-1, i+1)]` và khoảng cột tương tự. Số ô trong khối tự động đúng: 4 ở góc, 6 ở cạnh, 9 ở giữa (ít hơn nếu ảnh chỉ có một hàng hoặc một cột).
+- **Cập nhật:** nếu ghi đè trực tiếp lên ảnh gốc, các ô sau sẽ dùng giá trị đã làm mịn của ô trước, sai. Ghi vào **lưới mới** (hoặc mã hoá cả giá trị cũ và mới trong một số nếu muốn O(1) bộ nhớ, vì giá trị chỉ tới 255).
+- Khi ảnh lớn và khối lớn (k × k thay vì 3 × 3), nên dùng **tổng tiền tố 2 chiều** để mỗi ô O(1); ở đây khối nhỏ nên không cần.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều, chỉ số hàng/cột.
+- Chia nguyên làm tròn xuống với số không âm.
+- Tuỳ chọn: tổng tiền tố hai chiều ([304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304)).
+
+### Ý tưởng và sơ đồ
+
+Số ô được tính trung bình phụ thuộc vị trí:
+
+```mermaid
+flowchart TD
+    C["Ô (i, j)"] --> R["Hàng: từ max(0, i-1) đến min(m-1, i+1)"]
+    C --> K["Cột: từ max(0, j-1) đến min(n-1, j+1)"]
+    R --> S["Cộng các ô trong khối, đếm số ô"]
+    K --> S
+    S --> O(["out[i][j] = tổng / số ô"])
+```
+
+Ví dụ ảnh `[[100, 200, 100], [200, 50, 200], [100, 200, 100]]`:
+
+```mermaid
+flowchart LR
+    A["Góc (0,0): 4 ô<br/>100+200+200+50 = 550<br/>550 / 4 = 137"] --> B["Cạnh (0,1): 6 ô<br/>850 / 6 = 141"]
+    B --> D["Giữa (1,1): 9 ô<br/>1250 / 9 = 138"]
+```
+
+### Các bước giải
+
+1. Tạo lưới kết quả cùng kích thước.
+2. Với mỗi ô `(i, j)`, duyệt các hàng và cột đã kẹp biên, cộng giá trị và đếm số ô.
+3. Ghi `tổng / số ô` (chia nguyên) vào lưới kết quả.
+4. Trả về lưới kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô xét tối đa 9 ô.
+- **Bộ nhớ:** O(m · n) cho lưới kết quả, O(1) phụ trợ.
+
+### Sau bài này bạn nên biết
+
+- **Kẹp biên** bằng `max`/`min` gọn và ít lỗi hơn liệt kê từng hướng.
+- Bài cập nhật đồng thời cả lưới thì không được ghi đè dữ liệu còn cần đọc: dùng lưới phụ hoặc mã hoá hai trạng thái trong một ô.
+- Khi khối lân cận to ra, chuyển sang tổng tiền tố 2 chiều.
+
+### Bài nâng cao gợi ý
+
+- [289. Game of Life](#p0289): cập nhật đồng thời dựa trên 8 ô kề, luyện kỹ thuật mã hoá trạng thái tại chỗ.
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2 chiều, trả lời tổng một hình chữ nhật trong O(1).
+- [1314. Matrix Block Sum](https://leetcode.com/problems/matrix-block-sum/): tổng khối k × k quanh mỗi ô, đúng chỗ dùng tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p0674"></a>674. Longest Continuous Increasing Subsequence
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-continuous-increasing-subsequence/) · [Lời giải 4 ngôn ngữ](../../easy/0674-longest-continuous-increasing-subsequence/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài của đoạn **liên tiếp** dài nhất trong mảng mà các phần tử tăng ngặt từ trái sang phải.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi điểm bắt đầu, đi sang phải cho tới khi dãy hết tăng. Trường hợp xấu (mảng tăng dần) mất O(n²).
+- **Quan sát:** một đoạn tăng ngặt chỉ bị **gãy** tại vị trí mà phần tử không lớn hơn phần tử ngay trước nó. Mọi đoạn tăng tối đại nằm giữa hai điểm gãy liên tiếp, và chúng không chồng lên nhau.
+- Vậy đi một lượt, giữ `run` = độ dài đoạn tăng **kết thúc tại vị trí hiện tại**: nếu bước đi lên thì `run + 1`, còn không thì bắt đầu lại từ 1. Đây là một DP một chiều rất nhỏ, chỉ cần nhớ giá trị trước.
+- Khác với [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): ở đây là **đoạn con liên tiếp**, không phải dãy con được bỏ phần tử, nên không cần xét mọi `j < i`.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng một lượt và so sánh phần tử kề nhau.
+- Phân biệt "đoạn con" (subarray, liên tiếp) và "dãy con" (subsequence, có thể bỏ phần tử).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 3, 5, 4, 7]`:
+
+```mermaid
+flowchart LR
+    A["1<br/>run = 1"] --> B["3 > 1<br/>run = 2"]
+    B --> C["5 > 3<br/>run = 3, best = 3"]
+    C --> D["4 ≤ 5: gãy<br/>run = 1"]
+    D --> E["7 > 4<br/>run = 2"]
+    E --> R(["best = 3"])
+```
+
+Quy tắc tại mỗi bước:
+
+```mermaid
+flowchart TD
+    X["Phần tử nums[i]"] --> Q{"i > 0 và nums[i-1] < nums[i]?"}
+    Q -- "Có" --> I["run = run + 1"]
+    Q -- "Không" --> S["run = 1"]
+    I --> B["best = max(best, run)"]
+    S --> B
+```
+
+### Các bước giải
+
+1. Đặt `best = 0`, `run = 0`.
+2. Duyệt từng phần tử: nếu lớn hơn phần tử trước thì `run += 1`, ngược lại `run = 1`.
+3. Cập nhật `best = max(best, run)`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"độ dài đoạn kết thúc tại i"**: chỉ phụ thuộc vào vị trí `i - 1`, nên DP rút gọn còn một biến.
+- "Tăng ngặt" nghĩa là hai phần tử bằng nhau làm gãy đoạn.
+- Đọc kỹ đề để phân biệt đoạn liên tiếp và dãy con; hai bài trông giống nhau nhưng lời giải khác hẳn.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): phiên bản dãy con, cần DP O(n²) hoặc O(n log n).
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): đếm số dãy con tăng dài nhất.
+- [978. Longest Turbulent Subarray](https://leetcode.com/problems/longest-turbulent-subarray/): đoạn liên tiếp với điều kiện xen kẽ lên xuống, cùng mẫu "đoạn kết thúc tại i".
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): một bài khác dùng mẫu "kết thúc tại i" (thuật toán Kadane).
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)

@@ -65,6 +65,7 @@ flowchart TD
 | 473 | [Matchsticks to Square](#p0473) | Trung bình | Backtracking into four sides, longest sticks first, skipping equal sides |
 | 491 | [Non-decreasing Subsequences](#p0491) | Trung bình | Backtracking with a per-level used set |
 | 526 | [Beautiful Arrangement](#p0526) | Trung bình | Bitmask DP over the set of used numbers |
+| 698 | [Partition to K Equal Sum Subsets](#p0698) | Trung bình | Bitmask DP filling buckets one at a time |
 
 ---
 
@@ -147,10 +148,10 @@ flowchart LR
 
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
-- [22. Generate Parentheses](#p0022) (Backtracking, String)
 
 ---
 
@@ -238,8 +239,8 @@ flowchart LR
 - [131. Palindrome Partitioning](#p0131) (Backtracking, Dynamic Programming, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Dynamic Programming, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Bracket Sequences, Dynamic Programming, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Dynamic Programming, String)
 
 ---
 
@@ -496,7 +497,7 @@ flowchart LR
 - [90. Subsets II](#p0090): cùng mẫu khử trùng nhưng không có tổng đích, mọi nút đều là đáp án.
 - [47. Permutations II](#p0047): khử trùng cho hoán vị.
 - [216. Combination Sum III](#p0216): tổ hợp không lặp trên 1..9 với số phần tử cố định.
-- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): chia mảng thành k nhóm có tổng bằng nhau, quay lui với cắt tỉa mạnh hơn.
+- [698. Partition to K Equal Sum Subsets](#p0698): chia mảng thành k nhóm có tổng bằng nhau, quay lui với cắt tỉa mạnh hơn.
 
 ### Bài liên quan (cùng tag)
 
@@ -839,7 +840,7 @@ Phép `and full` sau khi dịch trái loại bỏ các tấn công đã "trượ
 
 - [51. N-Queens](#p0051): bản liệt kê đầy đủ bàn cờ.
 - [37. Sudoku Solver](#p0037): dùng bitmask theo hàng, cột, khối để tìm chữ số hợp lệ cho Sudoku.
-- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): quay lui trên bitmask các phần tử đã dùng, có thể ghi nhớ trạng thái.
+- [698. Partition to K Equal Sum Subsets](#p0698): quay lui trên bitmask các phần tử đã dùng, có thể ghi nhớ trạng thái.
 - [473. Matchsticks to Square](#p0473): cùng họ bài phân hoạch, luyện cắt tỉa và bitmask.
 
 ### Bài liên quan (cùng tag)
@@ -1014,7 +1015,7 @@ Lưu ý khi tự viết: lấy kích thước `result` **trước** khi thêm (h
 
 - [90. Subsets II](#p0090): tập con khi mảng có giá trị lặp lại.
 - [1863. Sum of All Subset XOR Totals](https://leetcode.com/problems/sum-of-all-subset-xor-totals/): duyệt mọi tập con (hoặc dùng tính chất bit) để tính tổng XOR.
-- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): quay lui/bitmask trên tập con với ràng buộc tổng, khó hơn nhiều.
+- [698. Partition to K Equal Sum Subsets](#p0698): quay lui/bitmask trên tập con với ràng buộc tổng, khó hơn nhiều.
 - [89. Gray Code](05-toan-va-bit.md#p0089): mã Gray, một cách khác để đi qua mọi bitmask, mỗi bước đổi đúng một bit.
 
 ### Bài liên quan (cùng tag)
@@ -1023,8 +1024,8 @@ Lưu ý khi tự viết: lấy kích thước `result` **trước** khi thêm (h
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
 - [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation)
-- [37. Sudoku Solver](#p0037) (Array, Backtracking)
-- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -1191,8 +1192,8 @@ flowchart LR
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
 - [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation)
-- [37. Sudoku Solver](#p0037) (Array, Backtracking)
-- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -1350,17 +1351,17 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [132. Palindrome Partitioning II](10-quy-hoach-dong.md#p0132): chỉ hỏi số lần cắt ít nhất, chuyển hẳn sang quy hoạch động.
-- [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm mọi xâu con palindrome, dùng đúng bảng `pal` hoặc mở rộng từ tâm.
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm mọi xâu con palindrome, dùng đúng bảng `pal` hoặc mở rộng từ tâm.
 - [93. Restore IP Addresses](#p0093): cùng khung quay lui "chọn đoạn tiếp theo", với điều kiện hợp lệ khác (mỗi đoạn là một số 0-255).
 
 ### Bài liên quan (cùng tag)
 
 - [22. Generate Parentheses](#p0022) (Backtracking, Dynamic Programming, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Dynamic Programming, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Dynamic Programming, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 
 ---
 
@@ -1444,7 +1445,7 @@ flowchart TD
 - [39. Combination Sum](#p0039): được dùng lại một phần tử nhiều lần, chỉ số bắt đầu không tăng sau khi chọn.
 - [40. Combination Sum II](#p0040): mảng có phần tử trùng, phải bỏ qua các giá trị bằng nhau ở cùng một tầng.
 - [377. Combination Sum IV](10-quy-hoach-dong.md#p0377): đếm số **dãy** (có thứ tự) thay vì liệt kê tập, chuyển hẳn sang quy hoạch động.
-- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): quay lui chia mảng thành `k` nhóm cùng tổng, cần tỉa kỹ hơn nhiều.
+- [698. Partition to K Equal Sum Subsets](#p0698): quay lui chia mảng thành `k` nhóm cùng tổng, cần tỉa kỹ hơn nhiều.
 
 ### Bài liên quan (cùng tag)
 
@@ -1728,7 +1729,7 @@ Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lư�
 
 ### Bài nâng cao gợi ý
 
-- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): tổng quát từ 4 cạnh lên k nhóm, cùng kỹ thuật cắt tỉa hoặc bitmask DP.
+- [698. Partition to K Equal Sum Subsets](#p0698): tổng quát từ 4 cạnh lên k nhóm, cùng kỹ thuật cắt tỉa hoặc bitmask DP.
 - [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): hai nhóm cùng tổng, giải bằng DP balo vì giá trị nhỏ.
 - [1723. Find Minimum Time to Finish All Jobs](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/): chia việc cho k người để tối thiểu hóa tải lớn nhất, quay lui với cắt tỉa tương tự.
 - [2305. Fair Distribution of Cookies](https://leetcode.com/problems/fair-distribution-of-cookies/): phiên bản nhỏ hơn của bài trên, tốt để luyện tập.
@@ -1736,11 +1737,11 @@ Nhờ luật đối xứng, ở bước đầu ta không thử que 2 lần lư�
 ### Bài liên quan (cùng tag)
 
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming)
-- [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
-- [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -1817,12 +1818,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Hash Table)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking, Hash Table)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
-- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421) (Array, Bit Manipulation, Hash Table)
 
 ---
 
@@ -1897,16 +1898,101 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [667. Beautiful Arrangement II](https://leetcode.com/problems/beautiful-arrangement-ii/): tên giống nhưng là bài xây dựng trực tiếp, không cần tìm kiếm.
-- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): bitmask DP / quay lui trên tập các phần tử đã dùng.
+- [667. Beautiful Arrangement II](05-toan-va-bit.md#p0667): tên giống nhưng là bài xây dựng trực tiếp, không cần tìm kiếm.
+- [698. Partition to K Equal Sum Subsets](#p0698): bitmask DP / quay lui trên tập các phần tử đã dùng.
 - [847. Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/): BFS trên trạng thái (đỉnh, tập đã thăm), mở rộng của bitmask.
 - [46. Permutations](#p0046): hoán vị bằng quay lui, nền tảng cho cách vét cạn có cắt tỉa.
 
 ### Bài liên quan (cùng tag)
 
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming)
-- [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
-- [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
+
+---
+
+## <a id="p0698"></a>698. Partition to K Equal Sum Subsets
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) · [Lời giải 4 ngôn ngữ](../../medium/0698-partition-to-k-equal-sum-subsets/)
+
+### Bài toán hỏi gì
+
+Cho một mảng tối đa 16 số dương và số `k`. Hỏi có thể chia **toàn bộ** các số thành `k` nhóm có tổng bằng nhau hay không.
+
+### Cách nghĩ
+
+- **Điều kiện cần:** tổng phải chia hết cho `k`, mỗi nhóm có tổng `target = total / k`, và không số nào được lớn hơn `target`. Hai kiểm tra này loại nhanh nhiều trường hợp.
+- **Quay lui ngây thơ:** đặt lần lượt từng số vào một trong `k` "thùng". Có tới `k^n` cách, cần nhiều mẹo cắt tỉa (sắp giảm dần, bỏ qua thùng có cùng mức đầy) mới chạy kịp, và thời gian khó đoán.
+- **Câu hỏi then chốt:** nếu ta **lấp đầy từng thùng một**, theo thứ tự, thì trạng thái hiện tại cần những gì? Chỉ cần biết **tập các số đã dùng**. Từ tập đó suy ra được ngay mọi thứ khác: tổng các số đã dùng là `s`, số thùng đã đầy là `s / target`, thùng đang lấp có mức `s % target`.
+- Với n ≤ 16, tập các số đã dùng là một **bitmask** trong 2¹⁶ = 65536 trạng thái. Ta lưu `fill[mask]` = mức của thùng đang lấp, hoặc -1 nếu không thể đạt tới tập này mà không có thùng nào bị tràn.
+- Chuyển trạng thái: từ `mask` đạt được, thêm một số chưa dùng nếu nó **vừa chỗ trống** `target - fill[mask]`. Nếu thùng đầy đúng, mức quay về 0 và bắt đầu thùng mới (phép `% target` làm việc này tự động).
+- Đáp án là có khi trạng thái "dùng hết" đạt được (khi đó mức là 0, mọi thùng đều đầy).
+- **Cắt tỉa nhỏ:** sắp xếp tăng dần; khi một số không vừa thì mọi số sau cũng không vừa, dừng vòng trong.
+
+### Kiến thức cần có trước
+
+- Thao tác bitmask: kiểm tra, bật bit, duyệt mọi tập con.
+- Bài một chiều đơn giản hơn: [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416) (k = 2).
+- Ý tưởng DP trên tập con (xem [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 2, 3, 4]` (đã sắp), `k = 2`, `target = 5`. Một đường đi qua các trạng thái:
+
+```mermaid
+flowchart LR
+    S["mask 0000<br/>fill 0"] -- "thêm 1" --> A["0001<br/>fill 1"]
+    A -- "thêm 4" --> B["1001<br/>fill 5 % 5 = 0<br/>(thùng 1 đầy)"]
+    B -- "thêm 2" --> C["1011<br/>fill 2"]
+    C -- "thêm 3" --> D["1111<br/>fill 0"]
+    D --> OK(["Dùng hết, fill = 0: có thể chia"])
+```
+
+Thử thêm một số vào một trạng thái:
+
+```mermaid
+flowchart TD
+    M["mask đạt được, room = target - fill[mask]"] --> L["Duyệt nums[i] tăng dần, bỏ qua số đã dùng"]
+    L --> Q{"nums[i] > room?"}
+    Q -- "Có" --> BR(["Dừng: các số sau còn lớn hơn"])
+    Q -- "Không" --> SET["fill[mask | bit i] =<br/>(fill[mask] + nums[i]) % target"]
+    SET --> L
+```
+
+### Các bước giải
+
+1. Nếu `total % k != 0` hoặc số lớn nhất vượt `target`, trả về sai.
+2. Sắp xếp tăng dần; `fill[0] = 0`, mọi mask khác là -1.
+3. Duyệt `mask` tăng dần, bỏ qua mask chưa đạt; với mỗi số chưa dùng vừa chỗ trống, gán `fill` cho mask mới nếu chưa gán.
+4. Trả về `fill[toàn bộ] == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 2ⁿ): mỗi trạng thái thử tối đa n số.
+- **Bộ nhớ:** O(2ⁿ) cho mảng `fill`.
+
+### Sau bài này bạn nên biết
+
+- Khi các nhóm là **không phân biệt**, hãy lấp từng nhóm theo thứ tự; trạng thái khi đó chỉ còn là "tập đã dùng".
+- Nhiều thông tin tưởng cần lưu (số thùng đầy, mức hiện tại) thực ra **suy ra được** từ tập đã dùng; nhận ra điều này giúp trạng thái gọn.
+- Phép `% target` là cách gọn để "đóng thùng và mở thùng mới".
+- Giới hạn n ≤ 16 là lời gợi ý rõ ràng cho DP bitmask O(n · 2ⁿ).
+
+### Bài nâng cao gợi ý
+
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): trường hợp k = 2, giải bằng DP tổng con.
+- [473. Matchsticks to Square](#p0473): chính là bài này với k = 4.
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691): DP bitmask theo tập vị trí đã phủ.
+- [847. Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/): bitmask kết hợp BFS trên đồ thị.
+
+### Bài liên quan (cùng tag)
+
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Memoization)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming, Memoization)
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming, Memoization)
+- [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming, Memoization)

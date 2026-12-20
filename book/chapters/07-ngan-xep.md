@@ -53,6 +53,9 @@ flowchart TD
 | 456 | [132 Pattern](#p0456) | Trung bình | Monotonic stack from the right |
 | 496 | [Next Greater Element I](#p0496) | Dễ | Monotonic stack plus hash map |
 | 503 | [Next Greater Element II](#p0503) | Trung bình | Monotonic stack over two passes of the circular array |
+| 636 | [Exclusive Time of Functions](#p0636) | Trung bình | Call stack simulation with a running timestamp |
+| 678 | [Valid Parenthesis String](#p0678) | Trung bình | Greedy: track the range [lo, hi] of possible open-bracket counts |
+| 682 | [Baseball Game](#p0682) | Dễ | Simulate the record with a stack of scores |
 
 ---
 
@@ -136,11 +139,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Stack, String)
+- [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, String)
 - [71. Simplify Path](#p0071) (Stack, String)
 - [224. Basic Calculator](#p0224) (Stack, String)
 - [227. Basic Calculator II](#p0227) (Stack, String)
-- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, String)
 
 ---
 
@@ -219,16 +222,16 @@ Chú ý bước `i=4`: đoạn `()()` được đo trọn vẹn vì rào chắn 
 - [20. Valid Parentheses](#p0020): bài nền kiểm tra ngoặc hợp lệ.
 - [22. Generate Parentheses](09-quay-lui.md#p0022): sinh mọi dãy ngoặc hợp lệ.
 - [301. Remove Invalid Parentheses](09-quay-lui.md#p0301): xóa ít nhất dấu ngoặc để hợp lệ, liệt kê mọi kết quả bằng BFS/quay lui.
-- [678. Valid Parenthesis String](https://leetcode.com/problems/valid-parenthesis-string/): thêm ký tự `*` đại diện cho nhiều khả năng; tham lam với khoảng số dấu mở.
+- [678. Valid Parenthesis String](#p0678): thêm ký tự `*` đại diện cho nhiều khả năng; tham lam với khoảng số dấu mở.
 
 ### Bài liên quan (cùng tag)
 
+- [678. Valid Parenthesis String](#p0678) (Bracket Sequences, Dynamic Programming, Stack, String)
 - [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
 - [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488) (Dynamic Programming, Stack, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 
 ---
 
@@ -835,9 +838,9 @@ flowchart LR
 - [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
+- [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
 
 ---
 
@@ -1191,9 +1194,9 @@ flowchart TD
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
+- [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 - [20. Valid Parentheses](#p0020) (Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Stack, String)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Monotonic Stack, Stack)
 
 ---
 
@@ -1442,3 +1445,262 @@ Hai số 3 đều không có số lớn **hơn hẳn**, nên giữ -1. Đó là 
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
 - [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p0636"></a>636. Exclusive Time of Functions
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/exclusive-time-of-functions/) · [Lời giải 4 ngôn ngữ](../../medium/0636-exclusive-time-of-functions/)
+
+### Bài toán hỏi gì
+
+Một CPU đơn luồng ghi nhật ký mỗi khi một hàm bắt đầu hoặc kết thúc (có thể gọi lồng nhau, kể cả đệ quy). Với mỗi hàm, tính tổng thời gian CPU thực sự chạy **chính** hàm đó, không tính thời gian nằm trong các hàm con mà nó gọi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi hàm, lấy thời điểm kết thúc trừ thời điểm bắt đầu rồi trừ đi thời gian của các hàm con. Cách này phải ghép cặp start/end và tính lại thời gian con, rất rối khi lồng nhiều tầng hoặc đệ quy.
+- **Quan sát:** CPU đơn luồng nên tại mỗi thời điểm chỉ có **đúng một** hàm đang chạy: hàm được gọi gần nhất mà chưa kết thúc. "Gọi gần nhất, kết thúc trước" chính là **ngăn xếp** (call stack).
+- **Câu hỏi mở khóa:** thay vì tính thời gian của từng hàm từ đầu đến cuối, hãy hỏi *"đoạn thời gian giữa hai dòng nhật ký liên tiếp thuộc về ai?"* Câu trả lời luôn là hàm đang ở đỉnh ngăn xếp. Ta chỉ cần một biến `prev` đánh dấu đầu đoạn chưa được tính.
+- **Cái bẫy là quy ước thời gian:** `start` tại `t` nghĩa là đơn vị `t` đã thuộc hàm mới; `end` tại `t` nghĩa là đơn vị `t` vẫn thuộc hàm đang kết thúc. Vì vậy khi gặp `end` ta cộng `t - prev + 1` và đặt `prev = t + 1`.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và mô phỏng lời gọi hàm, như [20. Valid Parentheses](#p0020) (ghép ngoặc) và [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155).
+- Tách chuỗi theo ký tự phân cách.
+- Cẩn thận với khoảng đóng và khoảng nửa mở khi đếm đơn vị thời gian.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: `0:start:0`, `1:start:2`, `1:end:5`, `0:end:6` với hai hàm.
+
+```mermaid
+sequenceDiagram
+    participant S as Ngăn xếp
+    participant R as Kết quả
+    Note over S: 0:start:0, prev = 0
+    S->>S: đẩy 0
+    Note over S: 1:start:2, đỉnh là 0
+    S->>R: hàm 0 nhận 2 - 0 = 2
+    S->>S: đẩy 1, prev = 2
+    Note over S: 1:end:5
+    S->>R: hàm 1 nhận 5 - 2 + 1 = 4
+    S->>S: lấy ra 1, prev = 6
+    Note over S: 0:end:6
+    S->>R: hàm 0 nhận 6 - 6 + 1 = 1
+    Note over R: Kết quả [3, 4]
+```
+
+Xử lý một dòng nhật ký:
+
+```mermaid
+flowchart TD
+    L["Đọc id, loại, t"] --> Q{"Loại?"}
+    Q -- "start" --> S1{"Ngăn xếp rỗng?"}
+    S1 -- "Không" --> S2["res[đỉnh] += t - prev"]
+    S1 -- "Có" --> S3["Đẩy id, prev = t"]
+    S2 --> S3
+    Q -- "end" --> E1["Lấy đỉnh ra<br/>res[đỉnh] += t - prev + 1<br/>prev = t + 1"]
+```
+
+Đệ quy (cùng `id` xuất hiện nhiều lần trong ngăn xếp) không cần xử lý riêng: mỗi lần chạy vẫn cộng dồn vào cùng ô kết quả.
+
+### Các bước giải
+
+1. Tạo mảng kết quả `n` số 0, ngăn xếp rỗng, `prev = 0`.
+2. Với mỗi dòng, tách thành `id`, loại và `t`.
+3. Nếu là `start`: nếu ngăn xếp có phần tử, cộng `t - prev` cho đỉnh; đẩy `id`; `prev = t`.
+4. Nếu là `end`: lấy đỉnh ra, cộng `t - prev + 1`; `prev = t + 1`.
+5. Trả về mảng kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L) với L dòng nhật ký, mỗi dòng xử lý O(1) sau khi tách chuỗi.
+- **Bộ nhớ:** O(L) cho ngăn xếp khi các hàm lồng nhau sâu.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đoạn giữa hai sự kiện thuộc về ai"**: duyệt các sự kiện theo thời gian và gán đoạn vừa qua cho trạng thái hiện tại, thay vì tính từng đối tượng riêng.
+- Ngăn xếp là mô hình tự nhiên của mọi thứ lồng nhau: lời gọi hàm, ngoặc, thẻ HTML, thư mục.
+- Luôn kiểm tra quy ước đầu mút (bao gồm hay không bao gồm) bằng một ví dụ nhỏ trước khi viết công thức.
+
+### Bài nâng cao gợi ý
+
+- [71. Simplify Path](#p0071): rút gọn đường dẫn bằng ngăn xếp, một dạng "lồng nhau" khác.
+- [394. Decode String](#p0394): ngăn xếp lưu ngữ cảnh của từng tầng lồng nhau.
+- [150. Evaluate Reverse Polish Notation](#p0150): tính biểu thức hậu tố, luyện thêm mô phỏng bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Stack)
+- [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Stack)
+- [456. 132 Pattern](#p0456) (Array, Stack)
+
+---
+
+## <a id="p0678"></a>678. Valid Parenthesis String
+
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-parenthesis-string/) · [Lời giải 4 ngôn ngữ](../../medium/0678-valid-parenthesis-string/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm `(`, `)` và `*`, trong đó mỗi `*` có thể đóng vai `(`, `)` hoặc chuỗi rỗng. Hỏi có cách gán nào cho các `*` để chuỗi thành dãy ngoặc hợp lệ không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử cả 3 vai cho mỗi `*`, tức `3^k` cách. Quá chậm khi có nhiều `*`.
+- **Nhớ lại bài không có `*`:** dãy ngoặc hợp lệ khi bộ đếm "số ngoặc mở chưa đóng" không bao giờ âm và kết thúc bằng 0. Không cần ngăn xếp, chỉ cần **một số nguyên**.
+- **Khi có `*`:** sau mỗi tiền tố, bộ đếm không còn là một số mà là **một tập giá trị có thể**. Điều đẹp là tập này luôn là một **đoạn liên tiếp** `[lo, hi]`: `(` dời cả đoạn lên 1, `)` dời xuống 1, `*` mở rộng đoạn ra mỗi phía 1 (trừ 1, giữ nguyên, cộng 1).
+- Hai quy tắc cắt:
+  - Nếu `hi < 0`: kể cả khi mọi `*` đều là `(`, số `)` vẫn quá nhiều. Không cứu được, trả về false ngay.
+  - Nếu `lo < 0`: những lựa chọn làm bộ đếm âm là không hợp lệ, ta chỉ bỏ chúng đi, tức là kẹp `lo = max(lo, 0)`.
+- Cuối cùng chuỗi hợp lệ khi 0 nằm trong đoạn, tức `lo == 0`.
+- Lời giải này là **tham lam**, nhưng thực chất là DP trên tập trạng thái được nén thành hai đầu mút.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy ngoặc hợp lệ bằng bộ đếm hoặc ngăn xếp ([20. Valid Parentheses](#p0020)).
+- Ý tưởng theo dõi **tập trạng thái có thể** thay vì một trạng thái.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "(*))"`:
+
+```mermaid
+flowchart LR
+    S["Bắt đầu<br/>[0, 0]"] --> A["'('<br/>[1, 1]"]
+    A --> B["'*'<br/>[0, 2]"]
+    B --> C["')'<br/>[-1, 1] → kẹp [0, 1]"]
+    C --> D["')'<br/>[-1, 0] → kẹp [0, 0]"]
+    D --> R(["lo = 0: hợp lệ"])
+```
+
+Quy tắc cho từng ký tự:
+
+```mermaid
+flowchart TD
+    X["Ký tự ch"] --> Q{"ch là gì?"}
+    Q -- "'('" --> O["lo += 1, hi += 1"]
+    Q -- "')'" --> C["lo -= 1, hi -= 1"]
+    Q -- "'*'" --> W["lo -= 1, hi += 1"]
+    O --> H{"hi < 0?"}
+    C --> H
+    W --> H
+    H -- "Có" --> F(["Trả về false"])
+    H -- "Không" --> K["lo = max(lo, 0)<br/>sang ký tự tiếp"]
+```
+
+### Các bước giải
+
+1. Đặt `lo = hi = 0`.
+2. Với mỗi ký tự, cập nhật `lo`, `hi` như sơ đồ.
+3. Nếu `hi < 0` trả về false; sau đó kẹp `lo = max(lo, 0)`.
+4. Hết chuỗi, trả về `lo == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi một ký tự "có nhiều vai", hãy theo dõi **khoảng giá trị** thay vì thử từng khả năng; nếu tập trạng thái luôn liên tục thì hai số là đủ.
+- Kẹp `lo` về 0 là cách loại những nhánh vi phạm "không bao giờ âm" mà không cần nhớ chúng.
+- Một cách khác dễ chứng minh hơn: duyệt hai lượt (trái sang phải coi `*` là `(`, phải sang trái coi `*` là `)`), hoặc dùng hai ngăn xếp chỉ số.
+- Lưu ý `"*("` là sai: `(` cuối không có gì đóng, và thuật toán bắt được nhờ `lo = 1` ở cuối.
+
+### Bài nâng cao gợi ý
+
+- [20. Valid Parentheses](#p0020): kiểm tra ngoặc cơ bản với nhiều loại ngoặc.
+- [32. Longest Valid Parentheses](#p0032): đoạn con ngoặc hợp lệ dài nhất, dùng ngăn xếp hoặc DP.
+- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): đếm số ngoặc thiếu bằng cùng bộ đếm số ngoặc mở.
+- [1249. Minimum Remove to Make Valid Parentheses](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/): xóa ít ngoặc nhất để hợp lệ, cần nhớ vị trí bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [32. Longest Valid Parentheses](#p0032) (Bracket Sequences, Dynamic Programming, Stack, String)
+- [20. Valid Parentheses](#p0020) (Bracket Sequences, Stack, String)
+- [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Bracket Sequences, Dynamic Programming, String)
+- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
+
+---
+
+## <a id="p0682"></a>682. Baseball Game
+
+**Độ khó:** Dễ · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/baseball-game/) · [Lời giải 4 ngôn ngữ](../../easy/0682-baseball-game/)
+
+### Bài toán hỏi gì
+
+Mô phỏng sổ ghi điểm của một trận đấu theo danh sách thao tác: một số nguyên là ghi điểm mới, `+` ghi tổng hai điểm gần nhất, `D` ghi gấp đôi điểm gần nhất, `C` hủy điểm gần nhất. Trả về tổng các điểm còn lại cuối cùng.
+
+### Cách nghĩ
+
+- Mọi thao tác chỉ đụng tới **những điểm mới nhất**: đọc một hoặc hai phần tử cuối, thêm vào cuối, hoặc bỏ phần tử cuối.
+- `C` hủy điểm mới nhất, sau đó điểm "gần nhất" lại là điểm trước nó. Đây đúng là hành vi **vào sau ra trước** (LIFO) của **ngăn xếp**.
+- Vì vậy chỉ cần mô phỏng thẳng với một ngăn xếp, cuối cùng cộng tất cả. Không có mẹo nào hơn, cái cần học là **nhận ra cấu trúc dữ liệu phù hợp** từ cách thao tác truy cập dữ liệu.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: `push`, `pop`, đọc đỉnh và phần tử ngay dưới đỉnh.
+- Chuyển chuỗi thành số nguyên (kể cả số âm như `"-2"`).
+
+### Ý tưởng và sơ đồ
+
+Với thao tác `["5", "2", "C", "D", "+"]`:
+
+```mermaid
+flowchart LR
+    A["'5'<br/>[5]"] --> B["'2'<br/>[5, 2]"]
+    B --> C["'C'<br/>[5]"]
+    C --> D["'D'<br/>[5, 10]"]
+    D --> E["'+'<br/>[5, 10, 15]"]
+    E --> R(["Tổng 30"])
+```
+
+Phân loại thao tác:
+
+```mermaid
+flowchart TD
+    O["Thao tác op"] --> Q{"op là gì?"}
+    Q -- "'+'" --> P["push(top + phần tử dưới top)"]
+    Q -- "'D'" --> D["push(2 * top)"]
+    Q -- "'C'" --> C["pop()"]
+    Q -- "số" --> N["push(int(op))"]
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng.
+2. Duyệt từng thao tác và xử lý theo sơ đồ.
+3. Trả về tổng các phần tử trong ngăn xếp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) với n thao tác.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Dấu hiệu nhận ra ngăn xếp: chỉ truy cập **phần tử mới nhất**, và có thao tác "hủy cái vừa làm".
+- Kiểm tra thứ tự so sánh chuỗi: so `"+"`, `"D"`, `"C"` trước, phần còn lại mới là số (vì số có thể bắt đầu bằng `-`).
+- Đề đảm bảo các thao tác luôn hợp lệ (đủ phần tử khi cần); bài thực tế thì phải tự kiểm tra.
+
+### Bài nâng cao gợi ý
+
+- [150. Evaluate Reverse Polish Notation](#p0150): tính biểu thức ký pháp Ba Lan ngược, cùng kiểu "đọc thao tác, thao tác trên đỉnh ngăn xếp".
+- [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155): thiết kế ngăn xếp hỗ trợ lấy min trong O(1).
+- [227. Basic Calculator II](#p0227): dùng ngăn xếp để xử lý thứ tự ưu tiên phép toán.
+- [1047. Remove All Adjacent Duplicates In String](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/): ngăn xếp với thao tác "hủy" phần tử trên đỉnh.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Stack)

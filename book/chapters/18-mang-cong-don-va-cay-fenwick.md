@@ -1,4 +1,4 @@
-# Chương 18. Mảng cộng dồn và cây Fenwick
+# Chương 18. Mảng cộng dồn, cây Fenwick và cây phân đoạn
 
 Rất nhiều câu hỏi trên mảng có dạng "tổng (hoặc số lượng) của đoạn từ `i` đến `j` là bao nhiêu?". Cộng lại từng phần tử mỗi lần hỏi tốn O(n). Chương này trình bày hai công cụ để trả lời nhanh hơn: **mảng cộng dồn** (prefix sum) khi dữ liệu không đổi, và **cây Fenwick** (Binary Indexed Tree) khi dữ liệu vừa bị hỏi vừa bị sửa.
 
@@ -10,6 +10,7 @@ Rất nhiều câu hỏi trên mảng có dạng "tổng (hoặc số lượng) 
 - **Cộng dồn hai chiều và bao hàm loại trừ:** tổng hình chữ nhật = toàn khối trừ hai dải rồi cộng lại góc bị trừ hai lần ([304. Range Sum Query 2D - Immutable](#p0304)).
 - **Bit thấp nhất `i & -i`:** cây Fenwick dùng nó để biết mỗi ô phụ trách bao nhiêu phần tử, nhảy lên khi cập nhật và nhảy xuống khi tính tổng.
 - **Nén giá trị:** khi giá trị lớn hoặc âm, sắp xếp các giá trị khác nhau rồi thay mỗi giá trị bằng thứ hạng của nó, để dùng làm chỉ số trong cây Fenwick ([315. Count of Smaller Numbers After Self](#p0315)).
+- **Cây phân đoạn (segment tree):** mỗi nút giữ thông tin (tổng, lớn nhất...) của một đoạn, hai con chia đôi đoạn đó. Hỏi và sửa một đoạn đều O(log n). Khi cần gán cả một đoạn, dùng thêm nhãn "lười" (lazy) để chỉ đẩy xuống khi thật sự cần ([699. Falling Squares](#p0699)).
 - **Trộn trong merge sort để đếm cặp:** khi hai nửa đã có thứ tự, có thể đếm các cặp (một bên trái, một bên phải) thỏa điều kiện bằng hai con trỏ ([327. Count of Range Sum](#p0327)).
 
 ## Các mẫu tư duy thường gặp
@@ -19,6 +20,7 @@ Rất nhiều câu hỏi trên mảng có dạng "tổng (hoặc số lượng) 
 3. **Đếm "bao nhiêu phần tử đứng sau và nhỏ hơn":** duyệt từ phải sang trái, hỏi cây Fenwick số giá trị nhỏ hơn đã thấy, rồi thêm phần tử hiện tại vào cây ([315. Count of Smaller Numbers After Self](#p0315)).
 4. **Đếm đoạn có tổng trong khoảng:** đổi sang tiền tố, rồi đếm các cặp `P[j] - P[i]` nằm trong `[lower, upper]` bằng merge sort hoặc Fenwick ([327. Count of Range Sum](#p0327)).
 5. **Tiền tố kết hợp bảng băm:** đếm đoạn có tổng đúng bằng k bằng cách ghi số lần mỗi tổng tiền tố đã xuất hiện ([560. Subarray Sum Equals K](#p0560)).
+6. **Cần lớn nhất hoặc gán cả đoạn thì dùng cây phân đoạn:** Fenwick chỉ hợp với phép có nghịch đảo như cộng. Với "lớn nhất trên đoạn" kèm "gán đoạn", cây phân đoạn có nhãn lười là công cụ tự nhiên, thường đi cùng nén tọa độ ([699. Falling Squares](#p0699)).
 
 ```mermaid
 flowchart TD
@@ -28,6 +30,7 @@ flowchart TD
   A --> E{"Cần đếm cặp i < j<br/>thỏa điều kiện?"}
   E -- "So sánh giá trị" --> F["Nén giá trị + Fenwick,<br/>duyệt một chiều"]
   E -- "So sánh tổng tiền tố" --> G["Merge sort trên mảng tiền tố,<br/>đếm khi trộn"]
+  B -- "Có, sửa cả đoạn<br/>hoặc hỏi lớn nhất" --> H["Cây phân đoạn<br/>có nhãn lười"]
 ```
 
 ## Các bài trong chương
@@ -42,6 +45,7 @@ flowchart TD
 | 523 | [Continuous Subarray Sum](#p0523) | Trung bình | Prefix sums modulo k with the earliest index per remainder |
 | 525 | [Contiguous Array](#p0525) | Trung bình | Map 0 to -1, earliest index of each prefix sum |
 | 560 | [Subarray Sum Equals K](#p0560) | Trung bình | Prefix sum with a hash map of counts |
+| 699 | [Falling Squares](#p0699) | Khó | Coordinate compression + segment tree with range assign / range max |
 
 ---
 
@@ -277,7 +281,7 @@ flowchart LR
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673) (Array, Binary Indexed Tree, Segment Tree)
 
 ---
 
@@ -694,3 +698,89 @@ flowchart TD
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
+
+---
+
+## <a id="p0699"></a>699. Falling Squares
+
+**Độ khó:** Khó · **Tag:** Array, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/falling-squares/) · [Lời giải 4 ngôn ngữ](../../hard/0699-falling-squares/)
+
+### Bài toán hỏi gì
+
+Các hình vuông lần lượt được thả xuống trục số, mỗi hình cho bởi mép trái và độ dài cạnh. Một hình rơi thẳng xuống cho tới khi chạm đất hoặc chạm đỉnh một hình trước đó mà nó chồng lên (chỉ chạm mép thì không tính). Sau mỗi lần thả, cho biết chiều cao của chồng cao nhất từ trước tới giờ.
+
+### Cách nghĩ
+
+- **Mô hình hóa:** coi mặt đất là một "hồ sơ độ cao" trên các ô nguyên. Hình vuông phủ các ô `left .. left + side - 1`. Nó dừng ở độ cao **lớn nhất** đang có trên các ô đó, và sau khi dừng thì **mọi** ô ấy có độ cao `đáy + side`.
+- Vậy mỗi lần thả cần hai thao tác trên một đoạn: **hỏi max trên đoạn** và **gán cùng một giá trị cho cả đoạn**.
+- **Ngây thơ:** lưu danh sách các hình đã rơi; hình mới so với từng hình cũ xem có chồng lên không, lấy đỉnh cao nhất. O(n²), với n tới 1000 thì vẫn qua. Đây là lời giải nên nghĩ ra đầu tiên.
+- **Câu hỏi mở khóa cho lời giải tổng quát:** *cấu trúc nào làm cả "max đoạn" lẫn "gán đoạn" trong O(log n)?* Đó là **cây phân đoạn với cập nhật lười** (lazy propagation): nút giữ max của đoạn mình, và một nhãn "cả đoạn này vừa bị gán thành h" chưa đẩy xuống con.
+- **Trở ngại:** tọa độ lên tới cỡ 10⁸, không dựng cây trên từng ô được. Ta **nén tọa độ**: chỉ giữ ô đầu và ô cuối của mỗi hình. Hai đoạn ô đóng giao nhau khi và chỉ khi các chỉ số nén của chúng giao nhau, nên câu trả lời không đổi, và chỉ còn tối đa 2n điểm.
+- Để ý: dùng ô cuối `left + side - 1` (không phải `left + side`) chính là cách xử lý chi tiết "chạm mép không tính".
+
+### Kiến thức cần có trước
+
+- Cây phân đoạn: truy vấn và cập nhật đoạn, xem [307. Range Sum Query - Mutable](#p0307).
+- Cập nhật lười (lazy propagation): ghi nhãn ở nút cha, chỉ đẩy xuống khi cần đi sâu hơn.
+- Nén tọa độ: sắp xếp, loại trùng, ánh xạ giá trị sang chỉ số.
+- Kiểm tra hai đoạn giao nhau, như trong [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+
+### Ý tưởng và sơ đồ
+
+Thả ba hình `[1, 2]`, `[2, 3]`, `[6, 1]`. Các ô đầu/cuối là 1, 2, 2, 4, 6, 6; nén thành `[1, 2, 4, 6]` với chỉ số 0..3:
+
+```mermaid
+flowchart TD
+    A["Hình 1: ô 1..2 → chỉ số 0..1<br/>max đoạn = 0, cao = 0 + 2 = 2<br/>gán 0..1 = 2, best = 2"] --> B["Hình 2: ô 2..4 → chỉ số 1..2<br/>max đoạn = 2 (ô 2 thuộc hình 1)<br/>cao = 2 + 3 = 5, gán 1..2 = 5, best = 5"]
+    B --> C["Hình 3: ô 6..6 → chỉ số 3..3<br/>max đoạn = 0, cao = 1<br/>gán 3..3 = 1, best = 5"]
+    C --> R(["Kết quả: [2, 5, 5]"])
+```
+
+Mỗi lần gọi hàm trên cây phân đoạn quyết định theo vị trí của đoạn nút so với đoạn cần xử lý:
+
+```mermaid
+flowchart TD
+    N["Nút phụ trách đoạn lo..hi"] --> Q1{"Rời hẳn đoạn l..r?"}
+    Q1 -- "Có" --> Z(["query trả 0, assign bỏ qua"])
+    Q1 -- "Không" --> Q2{"Nằm trọn trong l..r?"}
+    Q2 -- "Có" --> W(["query trả top<br/>assign: top = lazy = h"])
+    Q2 -- "Không" --> P["Đẩy nhãn lazy xuống hai con"]
+    P --> C2["Gọi đệ quy hai con<br/>assign: top = max của hai con"]
+```
+
+Vì sao gán được thay vì "lấy max"? Độ cao mới `h` bằng max trên đoạn cộng `side`, nên `h` lớn hơn mọi giá trị đang có trong đoạn: gán đè là đúng. Nhãn lazy bằng 0 nghĩa là "không có gì", an toàn vì mọi độ cao được gán đều dương.
+
+### Các bước giải
+
+1. Gom `left` và `left + side - 1` của mọi hình, sắp xếp, loại trùng, ánh xạ sang chỉ số.
+2. Tạo cây phân đoạn trên `m` chỉ số với hai mảng `top` (max đoạn) và `lazy` (giá trị gán đang chờ).
+3. Với mỗi hình, lấy đoạn nén `[l, r]`: `h = query(l, r) + side`, rồi `assign(l, r, h)`.
+4. Cập nhật `best = max(best, h)` và thêm `best` vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): sắp xếp tọa độ, rồi mỗi hình một truy vấn và một lần gán O(log n).
+- **Bộ nhớ:** O(n) cho tọa độ nén và cây phân đoạn (4m phần tử).
+
+### Sau bài này bạn nên biết
+
+- Nhận diện cặp thao tác **"cập nhật đoạn + truy vấn đoạn"**: đó là tín hiệu của cây phân đoạn có lazy.
+- **Nén tọa độ** khi tọa độ lớn mà số điểm thật sự quan trọng ít; cẩn thận với ranh giới mở/đóng (ở đây là ô cuối `left + side - 1`).
+- Khi n nhỏ, lời giải O(n²) đơn giản là lựa chọn hợp lý; cây phân đoạn là công cụ cho n lớn hoặc nhiều truy vấn.
+- Đừng quên **đẩy nhãn lazy** trước khi đi xuống con, và **cập nhật lại nút cha** sau khi sửa con.
+
+### Bài nâng cao gợi ý
+
+- [307. Range Sum Query - Mutable](#p0307): cây phân đoạn cơ bản, nên nắm trước.
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): cũng là "hồ sơ độ cao" của các hình chữ nhật, giải bằng quét đường và heap.
+- [732. My Calendar III](https://leetcode.com/problems/my-calendar-iii/): đếm chồng chéo lớn nhất của các đoạn, giải được bằng cây phân đoạn động hoặc mảng hiệu.
+- [715. Range Module](https://leetcode.com/problems/range-module/): thêm, xóa và hỏi các đoạn, một bài cập nhật đoạn khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Ordered Set, Segment Tree)
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Segment Tree)

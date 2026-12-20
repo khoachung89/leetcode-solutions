@@ -96,6 +96,18 @@ flowchart TD
 | 572 | [Subtree of Another Tree](#p0572) | Dễ | DFS over every node plus a same-tree check |
 | 589 | [N-ary Tree Preorder Traversal](#p0589) | Dễ | Iterative DFS with an explicit stack |
 | 590 | [N-ary Tree Postorder Traversal](#p0590) | Dễ | Iterative DFS: mirrored preorder, then reverse |
+| 617 | [Merge Two Binary Trees](#p0617) | Dễ | Simultaneous DFS over both trees, reusing a subtree when the other side is empty |
+| 623 | [Add One Row to Tree](#p0623) | Trung bình | Level-order walk to depth - 1, then splice new nodes between parents and children |
+| 637 | [Average of Levels in Binary Tree](#p0637) | Dễ | Level-order traversal (BFS by levels) |
+| 652 | [Find Duplicate Subtrees](#p0652) | Trung bình | Post-order hashing: give each subtree shape an id from (left id, value, right id) |
+| 653 | [Two Sum IV - Input is a BST](#p0653) | Dễ | Tree traversal with a hash set of seen values |
+| 654 | [Maximum Binary Tree](#p0654) | Trung bình | Monotonic decreasing stack building a Cartesian tree in one pass |
+| 655 | [Print Binary Tree](#p0655) | Trung bình | Compute the height, then place each node at the middle of its column range |
+| 662 | [Maximum Width of Binary Tree](#p0662) | Trung bình | BFS with heap positions re-based on every level |
+| 669 | [Trim a Binary Search Tree](#p0669) | Trung bình | Use the BST order to drop whole subtrees that fall outside the range |
+| 671 | [Second Minimum Node In a Binary Tree](#p0671) | Dễ | DFS that stops at the first value above the root's minimum on each path |
+| 687 | [Longest Univalue Path](#p0687) | Trung bình | Post-order DFS returning one-sided arm length |
+| 700 | [Search in a Binary Search Tree](#p0700) | Dễ | Walk down the BST, one side per step |
 
 ---
 
@@ -524,7 +536,7 @@ flowchart LR
 - [101. Symmetric Tree](#p0101): kiểm tra cây đối xứng: duyệt song song nhưng ghép trái với phải.
 - [572. Subtree of Another Tree](#p0572): gọi bài này tại mỗi nút của cây lớn.
 - [951. Flip Equivalent Binary Trees](https://leetcode.com/problems/flip-equivalent-binary-trees/): được phép đổi chỗ hai con, mỗi cặp thử cả hai cách ghép.
-- [617. Merge Two Binary Trees](https://leetcode.com/problems/merge-two-binary-trees/): duyệt song song để dựng cây mới.
+- [617. Merge Two Binary Trees](#p0617): duyệt song song để dựng cây mới.
 
 ### Bài liên quan (cùng tag)
 
@@ -696,7 +708,7 @@ flowchart TD
 - [103. Binary Tree Zigzag Level Order Traversal](#p0103): cùng khung BFS theo tầng, nhưng đảo chiều đọc ở các tầng xen kẽ.
 - [107. Binary Tree Level Order Traversal II](#p0107): liệt kê các tầng từ dưới lên.
 - [199. Binary Tree Right Side View](#p0199): mỗi tầng chỉ giữ nút cuối cùng.
-- [637. Average of Levels in Binary Tree](https://leetcode.com/problems/average-of-levels-in-binary-tree/): thay "ghi danh sách" bằng tính trung bình mỗi tầng.
+- [637. Average of Levels in Binary Tree](#p0637): thay "ghi danh sách" bằng tính trung bình mỗi tầng.
 
 ### Bài liên quan (cùng tag)
 
@@ -959,10 +971,10 @@ Kết quả: cây `3` với con trái `9`, con phải `20`; `20` có con trái `
 
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Divide and Conquer, Hash Table, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
+- [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Hash Table)
-- [427. Construct Quad Tree](#p0427) (Array, Divide and Conquer, Tree)
 
 ---
 
@@ -1047,10 +1059,10 @@ flowchart LR
 
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Divide and Conquer, Hash Table, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
+- [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Tree, Divide and Conquer, Tree)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Divide and Conquer, Hash Table)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Hash Table)
-- [427. Construct Quad Tree](#p0427) (Array, Divide and Conquer, Tree)
 
 ---
 
@@ -1117,7 +1129,7 @@ flowchart TD
 
 - [102. Binary Tree Level Order Traversal](#p0102): bài gốc, nên làm trước.
 - [103. Binary Tree Zigzag Level Order Traversal](#p0103): thay đổi thứ tự trong từng tầng thay vì giữa các tầng.
-- [637. Average of Levels in Binary Tree](https://leetcode.com/problems/average-of-levels-in-binary-tree/): thêm một phép gộp trên mỗi tầng.
+- [637. Average of Levels in Binary Tree](#p0637): thêm một phép gộp trên mỗi tầng.
 - [1161. Maximum Level Sum of a Binary Tree](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/): tìm tầng có tổng lớn nhất, cùng khung BFS theo tầng.
 
 ### Bài liên quan (cùng tag)
@@ -1210,9 +1222,9 @@ flowchart TD
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Divide and Conquer, Tree)
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Search Tree, Binary Tree, Divide and Conquer, Tree)
+- [654. Maximum Binary Tree](#p0654) (Array, Binary Tree, Divide and Conquer, Tree)
 - [95. Unique Binary Search Trees II](#p0095) (Binary Search Tree, Binary Tree, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
-- [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -1846,7 +1858,7 @@ flowchart TD
 - [117. Populating Next Right Pointers in Each Node II](#p0117): cùng yêu cầu nhưng cây bất kỳ; cần nút giả để xây danh sách tầng dưới.
 - [102. Binary Tree Level Order Traversal](#p0102): duyệt theo tầng bằng hàng đợi, nền tảng của cách ngây thơ.
 - [199. Binary Tree Right Side View](#p0199): lấy nút cuối mỗi tầng, đúng các nút có `next` bằng `null`.
-- [662. Maximum Width of Binary Tree](https://leetcode.com/problems/maximum-width-of-binary-tree/): lại là xử lý theo tầng, nhưng cần đánh chỉ số vị trí như cây hoàn hảo.
+- [662. Maximum Width of Binary Tree](#p0662): lại là xử lý theo tầng, nhưng cần đánh chỉ số vị trí như cây hoàn hảo.
 
 ### Bài liên quan (cùng tag)
 
@@ -2020,7 +2032,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [543. Diameter of Binary Tree](#p0543): cùng mẫu gập tại một nút, nhưng đếm số cạnh thay vì tổng.
-- [687. Longest Univalue Path](https://leetcode.com/problems/longest-univalue-path/): đường gập tại một nút, chỉ nối các nút cùng giá trị.
+- [687. Longest Univalue Path](#p0687): đường gập tại một nút, chỉ nối các nút cùng giá trị.
 - [337. House Robber III](#p0337): DP trên cây, mỗi nút trả về hai giá trị (chọn / không chọn).
 
 ### Bài liên quan (cùng tag)
@@ -2029,8 +2041,8 @@ flowchart TD
 - [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [543. Diameter of Binary Tree](#p0543) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [563. Binary Tree Tilt](#p0563) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [687. Longest Univalue Path](#p0687) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
-- [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Dynamic Programming, Tree)
 
 ---
 
@@ -2715,7 +2727,7 @@ Trường hợp `p = 2`, `q = 4`: tại nút `6` cả hai nhỏ hơn nên sang t
 ### Bài nâng cao gợi ý
 
 - [236. Lowest Common Ancestor of a Binary Tree](#p0236): cùng câu hỏi nhưng trên cây thường, không còn giá trị để định hướng.
-- [700. Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/): nền tảng của việc đi một đường trên BST.
+- [700. Search in a Binary Search Tree](#p0700): nền tảng của việc đi một đường trên BST.
 - [450. Delete Node in a BST](#p0450): thao tác khó hơn trên BST, cũng bắt đầu bằng việc tìm đúng đường đi.
 - [1644. Lowest Common Ancestor of a Binary Tree II](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-ii/): `p` hoặc `q` có thể không có trong cây, phải kiểm tra thêm.
 
@@ -2896,9 +2908,9 @@ flowchart TD
 - [113. Path Sum II](#p0113) (Backtracking, Binary Tree, Depth-First Search, Tree)
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Depth-First Search, String, Tree)
 - [449. Serialize and Deserialize BST](#p0449) (Binary Tree, Depth-First Search, String, Tree)
+- [606. Construct String from Binary Tree](04-xu-ly-chuoi.md#p0606) (Binary Tree, Depth-First Search, String, Tree)
 - [79. Word Search](09-quay-lui.md#p0079) (Backtracking, Depth-First Search, String)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
-- [95. Unique Binary Search Trees II](#p0095) (Backtracking, Binary Tree, Tree)
 
 ---
 
@@ -2994,8 +3006,8 @@ Nút rỗng trả `(0, 0)`, nhờ vậy lá không cần xử lý riêng.
 - [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [543. Diameter of Binary Tree](#p0543) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [563. Binary Tree Tilt](#p0563) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [687. Longest Univalue Path](#p0687) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
-- [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Dynamic Programming, Tree)
 
 ---
 
@@ -3161,8 +3173,8 @@ Với nút trong, `val` không có ý nghĩa (LeetCode chấp nhận cả hai gi
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Divide and Conquer, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Divide and Conquer, Tree)
 - [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Divide and Conquer, Matrix)
+- [654. Maximum Binary Tree](#p0654) (Array, Divide and Conquer, Tree)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 
 ---
 
@@ -3417,10 +3429,10 @@ Bộ kiểm thử là phép **khứ hồi**: một codec mã hóa, một codec *
 
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Breadth-First Search, Depth-First Search, Design, String, Tree)
 - [530. Minimum Absolute Difference in BST](#p0530) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -3445,7 +3457,7 @@ Xóa nút mang một khóa cho trước khỏi cây nhị phân tìm kiếm (n�
 
 ### Kiến thức cần có trước
 
-- Tính chất BST và tìm kiếm trên BST ([98. Validate Binary Search Tree](#p0098), [700. Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree/)).
+- Tính chất BST và tìm kiếm trên BST ([98. Validate Binary Search Tree](#p0098), [700. Search in a Binary Search Tree](#p0700)).
 - Thứ tự giữa và khái niệm phần tử kế tiếp / liền trước.
 - Chèn vào BST ([701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/)): thao tác ngược, dễ hơn.
 
@@ -3505,7 +3517,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [669. Trim a Binary Search Tree](https://leetcode.com/problems/trim-a-binary-search-tree/): xóa cả một dải khóa ngoài đoạn cho trước, dùng cùng lập luận "cây con nào vẫn nằm đúng phía".
+- [669. Trim a Binary Search Tree](#p0669): xóa cả một dải khóa ngoài đoạn cho trước, dùng cùng lập luận "cây con nào vẫn nằm đúng phía".
 - [701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/): thao tác ngược, luyện việc đi xuống và gắn nút.
 - [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173): duyệt theo phần tử kế tiếp bằng ngăn xếp, khái niệm successor xuất hiện lại.
 - [285. Inorder Successor in BST](https://leetcode.com/problems/inorder-successor-in-bst/): tìm phần tử kế tiếp của một nút bất kỳ, kể cả khi nó không có cây con phải.
@@ -3675,7 +3687,7 @@ flowchart LR
 
 - [124. Binary Tree Maximum Path Sum](#p0124): DP trên cây, mỗi nút trả lên một giá trị "nhánh tốt nhất" và cập nhật đáp án toàn cục.
 - [543. Diameter of Binary Tree](#p0543): cùng khuôn hậu thứ tự, ghép kết quả hai con tại mỗi nút.
-- [652. Find Duplicate Subtrees](https://leetcode.com/problems/find-duplicate-subtrees/): thay "tổng" bằng "chữ ký" của cây con, đếm bằng bảng băm.
+- [652. Find Duplicate Subtrees](#p0652): thay "tổng" bằng "chữ ký" của cây con, đếm bằng bảng băm.
 - [501. Find Mode in Binary Search Tree](#p0501): đếm tần suất giá trị nút, tận dụng thứ tự của BST.
 
 ### Bài liên quan (cùng tag)
@@ -3684,8 +3696,8 @@ flowchart LR
 - [337. House Robber III](#p0337) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [543. Diameter of Binary Tree](#p0543) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [563. Binary Tree Tilt](#p0563) (Binary Tree, DP on Trees, Depth-First Search, Tree)
-- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
-- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+- [652. Find Duplicate Subtrees](#p0652) (Binary Tree, Depth-First Search, Hash Table, Tree)
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Depth-First Search, Hash Table, Tree)
 
 ---
 
@@ -3760,7 +3772,7 @@ Thứ tự lấy ra: 1 | 3, 2 | 6, 5, 4 | 7. Mỗi tầng đi từ phải sang t
 - [199. Binary Tree Right Side View](#p0199): lấy nút cuối của mỗi tầng, cùng kỹ thuật BFS.
 - [515. Find Largest Value in Each Tree Row](#p0515): thay vì vị trí, lấy giá trị lớn nhất của mỗi tầng.
 - [103. Binary Tree Zigzag Level Order Traversal](#p0103): đổi chiều duyệt xen kẽ giữa các tầng.
-- [662. Maximum Width of Binary Tree](https://leetcode.com/problems/maximum-width-of-binary-tree/): BFS kèm chỉ số vị trí của từng nút trong tầng.
+- [662. Maximum Width of Binary Tree](#p0662): BFS kèm chỉ số vị trí của từng nút trong tầng.
 
 ### Bài liên quan (cùng tag)
 
@@ -3835,7 +3847,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [637. Average of Levels in Binary Tree](https://leetcode.com/problems/average-of-levels-in-binary-tree/): cùng khuôn, phép gộp là trung bình (chú ý tràn số khi cộng).
+- [637. Average of Levels in Binary Tree](#p0637): cùng khuôn, phép gộp là trung bình (chú ý tràn số khi cộng).
 - [199. Binary Tree Right Side View](#p0199): lấy phần tử cuối của mỗi tầng.
 - [513. Find Bottom Left Tree Value](#p0513): chỉ quan tâm tầng sâu nhất.
 - [1161. Maximum Level Sum of a Binary Tree](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/): tìm tầng có tổng lớn nhất.
@@ -3928,11 +3940,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [449. Serialize and Deserialize BST](#p0449) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -4092,7 +4104,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [124. Binary Tree Maximum Path Sum](#p0124): cùng khung gập tại một nút, nhưng cộng giá trị và phải bỏ nhánh âm.
-- [687. Longest Univalue Path](https://leetcode.com/problems/longest-univalue-path/): đường gập chỉ được nối các nút cùng giá trị.
+- [687. Longest Univalue Path](#p0687): đường gập chỉ được nối các nút cùng giá trị.
 - [2246. Longest Path With Different Adjacent Characters](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/): đường kính trên cây tổng quát (nhiều con), chọn hai nhánh sâu nhất.
 
 ### Bài liên quan (cùng tag)
@@ -4101,8 +4113,8 @@ flowchart TD
 - [337. House Robber III](#p0337) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [563. Binary Tree Tilt](#p0563) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [687. Longest Univalue Path](#p0687) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
-- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -4129,7 +4141,7 @@ LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `QuadNode` (`
 ### Kiến thức cần có trước
 
 - Cây tứ phân và cách gộp bốn lá bằng nhau ([427. Construct Quad Tree](#p0427)).
-- Đệ quy song song trên hai cây ([100. Same Tree](#p0100), [617. Merge Two Binary Trees](https://leetcode.com/problems/merge-two-binary-trees/)).
+- Đệ quy song song trên hai cây ([100. Same Tree](#p0100), [617. Merge Two Binary Trees](#p0617)).
 - Phép OR với hằng số: `1 OR x = 1`, `0 OR x = x`.
 
 ### Ý tưởng và sơ đồ
@@ -4184,7 +4196,7 @@ Bộ kiểm thử của repo so cây trả về với cây **đã gộp** mong �
 ### Bài nâng cao gợi ý
 
 - [427. Construct Quad Tree](#p0427): dựng cây tứ phân từ lưới, nơi bước gộp bốn lá xuất hiện lần đầu.
-- [617. Merge Two Binary Trees](https://leetcode.com/problems/merge-two-binary-trees/): cùng kiểu đệ quy song song trên hai cây, trả cây con còn lại khi một bên rỗng.
+- [617. Merge Two Binary Trees](#p0617): cùng kiểu đệ quy song song trên hai cây, trả cây con còn lại khi một bên rỗng.
 - [100. Same Tree](#p0100): so sánh hai cây bằng đệ quy song song, nền tảng của mẫu này.
 
 ### Bài liên quan (cùng tag)
@@ -4194,7 +4206,7 @@ Bộ kiểm thử của repo so cây trả về với cây **đã gộp** mong �
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Divide and Conquer, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Divide and Conquer, Tree)
 - [427. Construct Quad Tree](#p0427) (Divide and Conquer, Tree)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Divide and Conquer)
+- [654. Maximum Binary Tree](#p0654) (Divide and Conquer, Tree)
 
 ---
 
@@ -4345,8 +4357,8 @@ Tổng độ nghiêng là `6 + 2 + 7 = 15`. Các giá trị được tính từ 
 - [337. House Robber III](#p0337) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [543. Diameter of Binary Tree](#p0543) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [687. Longest Univalue Path](#p0687) (Binary Tree, DP on Trees, Depth-First Search, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
-- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -4424,7 +4436,7 @@ Ví dụ `root = [3,4,5,1,2]`, `subRoot = [4,1,2]`: nút 4 của `root` có con 
 ### Bài nâng cao gợi ý
 
 - [100. Same Tree](#p0100): hạt nhân của bài này, so hai cây giống nhau.
-- [652. Find Duplicate Subtrees](https://leetcode.com/problems/find-duplicate-subtrees/): tuần tự hóa hoặc băm mọi cây con để tìm các cây con trùng nhau.
+- [652. Find Duplicate Subtrees](#p0652): tuần tự hóa hoặc băm mọi cây con để tìm các cây con trùng nhau.
 - [1367. Linked List in Binary Tree](https://leetcode.com/problems/linked-list-in-binary-tree/): cùng mẫu "neo ở mọi nút rồi so khớp", nhưng mẫu là một danh sách liên kết đi xuống.
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): tìm chuỗi con, nền tảng cho cách tuần tự hóa + KMP để đạt O(m + n).
 
@@ -4596,3 +4608,1005 @@ flowchart LR
 - [145. Binary Tree Postorder Traversal](#p0145) (Depth-First Search, Stack, Tree)
 - [341. Flatten Nested List Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0341) (Depth-First Search, Stack, Tree)
 - [589. N-ary Tree Preorder Traversal](#p0589) (Depth-First Search, Stack, Tree)
+
+---
+
+## <a id="p0617"></a>617. Merge Two Binary Trees
+
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-two-binary-trees/) · [Lời giải 4 ngôn ngữ](../../easy/0617-merge-two-binary-trees/)
+
+### Bài toán hỏi gì
+
+Chồng hai cây nhị phân lên nhau. Ở vị trí mà cả hai cây đều có nút, cây kết quả có nút mang tổng hai giá trị; ở vị trí chỉ một cây có nút, cây kết quả lấy luôn nút đó.
+
+### Cách nghĩ
+
+- **Duyệt song song:** hai cây được so khớp theo **vị trí**, nên ta đi xuống cả hai cùng lúc: gốc với gốc, trái với trái, phải với phải. Đây là khuôn "đệ quy trên hai cây" giống [100. Same Tree](#p0100) và [101. Symmetric Tree](#p0101).
+- **Câu hỏi then chốt:** khi một bên rỗng thì sao? Khi đó cây con kết quả **chính là** cây con của bên còn lại, không cần thăm thêm nút nào của nó. Trả về nguyên cây con đó.
+- Nhờ vậy ta chỉ làm việc trên phần **giao nhau** của hai cây, không phải trên toàn bộ nút.
+- Có nên dùng lại nút cũ hay tạo nút mới? Lời giải của ta tạo nút mới ở phần giao và dùng lại nguyên cây con ở phần không giao. Cách khác là cộng thẳng vào cây thứ nhất; cả hai đều được chấp nhận, nhưng nên nói rõ là có chia sẻ hay sửa đầu vào hay không.
+
+### Kiến thức cần có trước
+
+- Đệ quy trên cây nhị phân và trường hợp cơ sở `null`.
+- Duyệt hai cây song song như [100. Same Tree](#p0100).
+
+### Ý tưởng và sơ đồ
+
+Sơ đồ quyết định tại mỗi cặp vị trí:
+
+```mermaid
+flowchart TD
+    P["Cặp (a, b) ở cùng vị trí"] --> Q1{"a rỗng?"}
+    Q1 -- "Có" --> R1(["Trả về b (cả cây con)"])
+    Q1 -- "Không" --> Q2{"b rỗng?"}
+    Q2 -- "Có" --> R2(["Trả về a (cả cây con)"])
+    Q2 -- "Không" --> N["Nút mới: a.val + b.val"]
+    N --> L["trái = gộp(a.left, b.left)"]
+    N --> R["phải = gộp(a.right, b.right)"]
+```
+
+Ví dụ: cây 1 là `[1,3,2,5]`, cây 2 là `[2,1,3,null,4,null,7]`.
+
+```mermaid
+flowchart LR
+    A["gốc: 1 + 2 = 3"] --> B["trái: 3 + 1 = 4"]
+    A --> C["phải: 2 + 3 = 5"]
+    B --> D["trái-trái: 5 + rỗng → 5"]
+    B --> E["trái-phải: rỗng + 4 → 4"]
+    C --> F["phải-phải: rỗng + 7 → 7"]
+```
+
+Kết quả `[3,4,5,5,4,null,7]`. Các nút 5, 4, 7 được lấy nguyên từ cây gốc của chúng, không cần đệ quy thêm.
+
+### Các bước giải
+
+1. Nếu `root1` rỗng, trả về `root2`; nếu `root2` rỗng, trả về `root1`.
+2. Tạo nút mới với giá trị `root1.val + root2.val`.
+3. Con trái của nó là kết quả gộp hai con trái; con phải là kết quả gộp hai con phải.
+4. Trả về nút mới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(min(n1, n2)), chỉ thăm các vị trí có ở cả hai cây.
+- **Bộ nhớ:** O(min(h1, h2)) cho ngăn xếp đệ quy, cộng các nút mới ở phần giao.
+
+### Sau bài này bạn nên biết
+
+- Khuôn **đệ quy song song trên hai cây**: trường hợp cơ sở xử lý khi một hoặc cả hai bên rỗng.
+- Trả về nguyên một cây con là cách cắt tỉa tự nhiên, giúp độ phức tạp chỉ phụ thuộc phần giao.
+- Lưu ý về **chia sẻ nút**: cây kết quả dùng chung nút với cây đầu vào; nếu sau đó sửa một trong hai cây, cây kia cũng thay đổi.
+- Bài này cũng giải được bằng BFS với hàng đợi chứa các cặp nút.
+
+### Bài nâng cao gợi ý
+
+- [100. Same Tree](#p0100): duyệt song song hai cây để so sánh, khuôn đệ quy giống hệt.
+- [226. Invert Binary Tree](#p0226): một phép biến đổi cây khác bằng đệ quy trái/phải.
+- [1305. All Elements in Two Binary Search Trees](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/): "gộp" hai cây theo nghĩa khác, kết hợp duyệt trung thứ tự với trộn hai dãy đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p0623"></a>623. Add One Row to Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/add-one-row-to-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0623-add-one-row-to-tree/)
+
+### Bài toán hỏi gì
+
+Chèn vào cây nhị phân một hàng nút mới, tất cả cùng một giá trị, tại một độ sâu cho trước (gốc ở độ sâu 1). Các cây con cũ bắt đầu ở độ sâu đó bị đẩy xuống một tầng: cây con trái cũ treo vào bên trái nút mới bên trái, cây con phải cũ treo vào bên phải nút mới bên phải.
+
+### Cách nghĩ
+
+- **Xác định chỗ cần sửa:** hàng mới nằm **giữa** các nút ở độ sâu `depth - 1` và con của chúng. Vậy việc duy nhất là tìm đúng tập "cha" đó rồi nối lại con trỏ.
+- **Duyệt theo tầng (BFS)** là cách tự nhiên nhất để dừng đúng ở một độ sâu: đi xuống `depth - 2` lần, mỗi lần thay danh sách tầng hiện tại bằng danh sách các con khác rỗng.
+- **Thao tác nối:** với mỗi cha `p`, tạo `L = new(val)` với `L.left = p.left`, và `R = new(val)` với `R.right = p.right`; rồi đặt `p.left = L`, `p.right = R`. Con thiếu cũng không sao: nút mới vẫn được thêm, chỉ là treo `null`.
+- **Trường hợp đặc biệt:** `depth = 1` không có cha nào. Khi đó tạo gốc mới và treo cả cây cũ làm **con trái**. Quên trường hợp này là lỗi hay gặp nhất.
+- DFS mang theo độ sâu hiện tại cũng giải được, nhưng BFS làm lộ rõ khái niệm "tầng".
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo tầng như [102. Binary Tree Level Order Traversal](#p0102).
+- Thao tác con trỏ trên cây: lưu lại con cũ trước khi ghi đè.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây `[4,2,6,3,1,5]`, chèn hàng giá trị 1 ở độ sâu 2. Tầng cha là `[4]`:
+
+```mermaid
+flowchart TD
+    subgraph Truoc["Trước"]
+      A4["4"] --> A2["2"]
+      A4 --> A6["6"]
+    end
+    subgraph Sau["Sau"]
+      B4["4"] --> BL["1 (mới)"]
+      B4 --> BR["1 (mới)"]
+      BL --> B2["2 (con trái cũ)"]
+      BR --> B6["6 (con phải cũ)"]
+    end
+    Truoc --> Sau
+```
+
+Toàn bộ quy trình:
+
+```mermaid
+flowchart TD
+    S{"depth = 1?"} -- "Có" --> N(["Gốc mới, cây cũ làm con trái"])
+    S -- "Không" --> L["level = [root]"]
+    L --> D{"Đã ở độ sâu depth - 1?"}
+    D -- "Chưa" --> M["level = các con khác rỗng"] --> D
+    D -- "Rồi" --> J["Với mỗi cha: chèn hai nút mới<br/>giữa cha và hai con cũ"]
+    J --> R(["Trả về root"])
+```
+
+### Các bước giải
+
+1. Nếu `depth == 1`, trả về nút mới có con trái là `root`.
+2. Đặt `level = [root]`; lặp `depth - 2` lần: `level` = mọi con khác rỗng của các nút trong `level`.
+3. Với mỗi nút `p` trong `level`: `p.left = new(val, left=p.left)`, `p.right = new(val, right=p.right)`.
+4. Trả về `root`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trong trường hợp xấu nhất (mọi nút phía trên hàng mới được thăm).
+- **Bộ nhớ:** O(w), với w là độ rộng tầng lớn nhất được giữ trong danh sách.
+
+### Sau bài này bạn nên biết
+
+- Duyệt theo tầng là công cụ chuẩn khi đề nói về "độ sâu k" hay "hàng thứ k".
+- Khi chèn vào giữa cấu trúc liên kết (danh sách hay cây), luôn **giữ lại con trỏ cũ** trước khi ghi đè.
+- Kiểm tra riêng trường hợp thao tác trên gốc (`depth = 1`), tương tự nút giả (dummy) ở danh sách liên kết.
+- Nếu `depth` lớn hơn chiều cao cây + 1, danh sách tầng sẽ rỗng và cây không đổi; đề bảo đảm điều này không xảy ra.
+
+### Bài nâng cao gợi ý
+
+- [102. Binary Tree Level Order Traversal](#p0102): nền tảng duyệt theo tầng.
+- [199. Binary Tree Right Side View](#p0199): lấy phần tử cuối của mỗi tầng.
+- [515. Find Largest Value in Each Tree Row](#p0515): xử lý dữ liệu theo từng tầng.
+- [1161. Maximum Level Sum of a Binary Tree](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/): so sánh các tầng với nhau, cùng khung BFS.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p0637"></a>637. Average of Levels in Binary Tree
+
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/average-of-levels-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0637-average-of-levels-in-binary-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân, trả về danh sách trung bình cộng giá trị các nút ở từng tầng, từ gốc xuống dưới.
+
+### Cách nghĩ
+
+- Đề bài hỏi theo **tầng**, nên câu hỏi đầu tiên là: cách duyệt nào cho ta các nút **theo từng tầng**? Đó là **duyệt theo chiều rộng (BFS)**.
+- BFS thông thường chỉ cho một dòng nút liên tục; mẹo là xử lý **trọn một tầng mỗi vòng**: danh sách hiện tại là tầng `d`, con của chúng tạo thành tầng `d + 1`. Nhờ vậy ta biết chính xác tầng bắt đầu và kết thúc ở đâu.
+- Cách khác là DFS mang theo độ sâu, cộng dồn `tổng[d]` và `số_nút[d]`, cuối cùng chia. Cũng O(n), hữu ích khi đã có sẵn khung DFS.
+- **Chi tiết dễ sai:** tổng một tầng có thể vượt giới hạn số nguyên 32 bit (nhiều nút có giá trị gần 2³¹), nên cộng bằng kiểu 64 bit hoặc số thực, và phép chia phải là chia số thực.
+
+### Kiến thức cần có trước
+
+- Cây nhị phân và duyệt theo tầng, như [102. Binary Tree Level Order Traversal](#p0102).
+- Hàng đợi hoặc danh sách cho từng tầng.
+- Phân biệt chia nguyên và chia số thực trong từng ngôn ngữ.
+
+### Ý tưởng và sơ đồ
+
+Với cây `[3, 9, 20, null, null, 15, 7]`:
+
+```mermaid
+flowchart TD
+    N3["3"] --> N9["9"]
+    N3 --> N20["20"]
+    N20 --> N15["15"]
+    N20 --> N7["7"]
+    L0["Tầng 0: 3 / 1 = 3"] -.-> N3
+    L1["Tầng 1: (9 + 20) / 2 = 14.5"] -.-> N9
+    L2["Tầng 2: (15 + 7) / 2 = 11"] -.-> N15
+```
+
+Vòng lặp xử lý theo tầng:
+
+```mermaid
+flowchart LR
+    A["level = [gốc]"] --> B{"level rỗng?"}
+    B -- "Không" --> C["Cộng giá trị,<br/>ghi tổng / số nút"]
+    C --> D["Gom con trái, phải<br/>thành tầng mới"]
+    D --> B
+    B -- "Có" --> R(["Trả về danh sách"])
+```
+
+### Các bước giải
+
+1. Nếu cây rỗng, trả về danh sách rỗng; ngược lại `level = [gốc]`.
+2. Trong khi `level` còn nút: tính tổng (64 bit), thêm `tổng / số nút` vào kết quả.
+3. Gom các con khác null của mọi nút trong `level` thành tầng kế tiếp.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được thăm đúng một lần.
+- **Bộ nhớ:** O(w), với w là số nút của tầng rộng nhất.
+
+### Sau bài này bạn nên biết
+
+- Khung **BFS theo tầng** là khuôn mẫu cho mọi câu hỏi "mỗi tầng một giá trị": trung bình, lớn nhất, nút phải cùng, đi zigzag...
+- Có thể thay BFS bằng DFS mang theo độ sâu; chọn cách nào tùy thứ tự kết quả cần.
+- Luôn để ý tràn số khi cộng dồn nhiều giá trị lớn, và kiểu trả về là số thực.
+
+### Bài nâng cao gợi ý
+
+- [103. Binary Tree Zigzag Level Order Traversal](#p0103): cùng khung theo tầng nhưng đổi chiều xen kẽ.
+- [199. Binary Tree Right Side View](#p0199): lấy nút cuối của mỗi tầng.
+- [515. Find Largest Value in Each Tree Row](#p0515): thay trung bình bằng giá trị lớn nhất.
+- [429. N-ary Tree Level Order Traversal](#p0429): duyệt theo tầng trên cây nhiều nhánh.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p0652"></a>652. Find Duplicate Subtrees
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-duplicate-subtrees/) · [Lời giải 4 ngôn ngữ](../../medium/0652-find-duplicate-subtrees/)
+
+### Bài toán hỏi gì
+
+Trong một cây nhị phân, tìm các "hình dạng" cây con (cấu trúc và giá trị giống hệt nhau) xuất hiện từ hai lần trở lên. Với mỗi hình dạng như vậy, trả về gốc của **một** cây con đại diện; thứ tự kết quả không quan trọng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so từng cặp cây con bằng hàm so sánh hai cây ([100. Same Tree](#p0100)). Có O(n²) cặp, mỗi lần so tốn O(n), quá chậm.
+- **Cải tiến đầu tiên:** biến mỗi cây con thành một **chuỗi tuần tự hoá** (kiểu "giá trị, trái, phải" có đánh dấu null), rồi đếm chuỗi bằng bảng băm. Hai cây bằng nhau khi và chỉ khi chuỗi bằng nhau. Nhưng chuỗi của một nút dài bằng cả cây con của nó, nên trên cây dạng chuỗi tổng độ dài vẫn là O(n²).
+- **Câu hỏi then chốt:** để mô tả hình dạng một nút, ta có thật sự cần **toàn bộ** chuỗi của cây con trái không? Không: chỉ cần biết cây con trái **là hình dạng nào**. Nếu mỗi hình dạng đã có một **mã số** (id), thì hình dạng của nút được mô tả trọn vẹn bằng bộ ba `(id trái, giá trị, id phải)`.
+- Đây là kỹ thuật **đặt tên cho cấu trúc** (giống "hash-consing"): duyệt **hậu thứ tự** để con có id trước cha, tra bộ ba trong bảng băm; bộ ba mới thì cấp id mới. So sánh bộ ba số nguyên là O(1).
+- Mỗi id có một bộ đếm. Đúng lúc bộ đếm **chạm 2**, ta thêm nút vào kết quả. Nhờ vậy mỗi hình dạng chỉ được báo một lần dù xuất hiện 3, 4 lần.
+
+### Kiến thức cần có trước
+
+- Duyệt cây hậu thứ tự (con trước, cha sau), dùng ngăn xếp để tránh đệ quy quá sâu.
+- Bảng băm với khoá là bộ ba (tuple) hoặc chuỗi ghép.
+- So sánh hai cây ([100. Same Tree](#p0100)) và ý tưởng tuần tự hoá cây.
+
+### Ý tưởng và sơ đồ
+
+Cây ví dụ `[1, 2, 3, 4, null, 2, 4, null, null, 4]`. Cây rỗng có id 0. Duyệt từ lá lên:
+
+```mermaid
+flowchart TD
+    A["Lá 4 (lần 1)<br/>(0, 4, 0) → id 1, đếm 1"] --> B["Nút 2 có con trái 4<br/>(1, 2, 0) → id 2, đếm 1"]
+    C["Lá 4 (lần 2)<br/>(0, 4, 0) → id 1, đếm 2 ⇒ thêm [4]"] --> D["Nút 2 bên phải<br/>(1, 2, 0) → id 2, đếm 2 ⇒ thêm [2, 4]"]
+    E["Lá 4 (lần 3)<br/>id 1, đếm 3 ⇒ không thêm"] --> F["Nút 3<br/>(2, 3, 1) → id 3"]
+    D --> F
+    B --> G["Gốc 1<br/>(2, 1, 3) → id 4"]
+    F --> G
+```
+
+Vì sao bộ ba giữ được **cấu trúc**: nút `1` có con trái `1` cho bộ ba `(id lá 1, 1, 0)`, còn nút `1` có con phải `1` cho `(0, 1, id lá 1)`. Hai bộ ba khác nhau nên không bị nhầm là trùng.
+
+```mermaid
+flowchart LR
+    N["Nút đang xét<br/>(con đã có id)"] --> K["Khoá = (id trái, val, id phải)"]
+    K --> Q{"Khoá đã có id?"}
+    Q -- "Chưa" --> NEW["Cấp id mới"]
+    Q -- "Rồi" --> OLD["Dùng id cũ"]
+    NEW --> CNT["Tăng đếm[id]"]
+    OLD --> CNT
+    CNT --> T{"đếm == 2?"}
+    T -- "Có" --> ADD(["Thêm nút vào kết quả"])
+    T -- "Không" --> SKIP(["Bỏ qua"])
+```
+
+### Các bước giải
+
+1. Lấy danh sách nút theo thứ tự mà con luôn đứng trước cha (đảo ngược thứ tự gốc-phải-trái).
+2. Với mỗi nút, lập khoá `(id(trái), val, id(phải))`, cây rỗng có id 0; cấp id mới nếu khoá chưa có.
+3. Ghi id cho nút, tăng bộ đếm của id; khi bộ đếm vừa bằng 2, thêm nút vào kết quả.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút một lần tra bảng băm với khoá kích thước cố định.
+- **Bộ nhớ:** O(n) cho các bảng id, bộ đếm và danh sách duyệt.
+
+### Sau bài này bạn nên biết
+
+- **Đặt id cho cấu trúc con** là cách nén một đối tượng lớn (cây con) thành một số nhỏ, giúp so sánh và băm O(1).
+- Tuần tự hoá bằng chuỗi vẫn đúng nhưng phải có **dấu phân cách và dấu null**: thiếu dấu phân cách thì `1,11` và `11,1` dễ lẫn; thiếu null thì con trái và con phải bị lẫn.
+- Muốn báo mỗi nhóm trùng đúng một lần: thêm khi bộ đếm **bằng đúng 2**, không phải `>= 2`.
+- Cây sâu hàng nghìn tầng: nên duyệt bằng ngăn xếp thay vì đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [572. Subtree of Another Tree](#p0572): kiểm tra một cây có là cây con của cây khác; cùng ý tưởng tuần tự hoá hoặc đặt id.
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297): tuần tự hoá cây đầy đủ, hiểu kỹ vì sao cần đánh dấu null.
+- [100. Same Tree](#p0100): so sánh hai cây, nền tảng của khái niệm "cây con bằng nhau".
+
+### Bài liên quan (cùng tag)
+
+- [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, Depth-First Search, Hash Table, Tree)
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Tree, Depth-First Search, Hash Table, Tree)
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p0653"></a>653. Two Sum IV - Input is a BST
+
+**Độ khó:** Dễ · **Tag:** Hash Table, Two Pointers, Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/) · [Lời giải 4 ngôn ngữ](../../easy/0653-two-sum-iv-input-is-a-bst/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân tìm kiếm và số `k`, kiểm tra xem có hai nút **khác nhau** mà tổng giá trị bằng `k` hay không.
+
+### Cách nghĩ
+
+- **Nhận diện:** đây chính là Two Sum ([1. Two Sum](01-mang-va-bang-bam.md#p0001)), chỉ khác là các số nằm trong cây thay vì trong mảng. Câu hỏi then chốt vẫn y nguyên: khi đứng ở giá trị `v`, *giá trị `k - v` đã gặp chưa?*
+- **Cách 1, bảng băm:** duyệt cây theo thứ tự bất kỳ (DFS hay BFS đều được), giữ một tập các giá trị đã gặp. Tra trước, thêm sau, nên một nút không bao giờ ghép với chính nó. Cách này **không cần** tính chất BST.
+- **Cách 2, tận dụng BST:** duyệt in-order cho ra dãy **đã sắp xếp**, rồi dùng hai con trỏ từ hai đầu như [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167). Vẫn O(n) thời gian và O(n) bộ nhớ (cho mảng). Có thể giảm bộ nhớ xuống O(h) bằng hai bộ lặp BST chạy ngược chiều ([173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173)), nhưng code dài hơn.
+- Với n nhỏ và yêu cầu chỉ trả lời có/không, cách bảng băm gọn nhất, nên lời giải của repo chọn cách này.
+
+### Kiến thức cần có trước
+
+- Two Sum với bảng băm ([1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+- Duyệt cây bằng ngăn xếp (DFS) hoặc hàng đợi (BFS).
+- Tuỳ chọn: duyệt in-order của BST cho dãy tăng ([94. Binary Tree Inorder Traversal](#p0094)) và hai con trỏ trên mảng đã sắp xếp ([167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167)).
+
+### Ý tưởng và sơ đồ
+
+Cây `[5, 3, 6, 2, 4, null, 7]`, `k = 9`, duyệt bằng ngăn xếp (lấy nút trên cùng, đẩy con trái rồi con phải):
+
+```mermaid
+flowchart LR
+    S["seen = {}"] --> A["Nút 5: cần 4, chưa có<br/>seen = {5}"]
+    A --> B["Nút 6: cần 3, chưa có<br/>seen = {5, 6}"]
+    B --> C["Nút 7: cần 2, chưa có<br/>seen = {5, 6, 7}"]
+    C --> D["Nút 3: cần 6, CÓ"]
+    D --> R(["Trả về đúng"])
+```
+
+So sánh hai hướng tiếp cận:
+
+```mermaid
+flowchart TD
+    Q{"Có cần dùng tính chất BST?"} -- "Không" --> H["Duyệt bất kỳ + tập đã gặp<br/>O(n) thời gian, O(n) bộ nhớ"]
+    Q -- "Có" --> I["In-order → dãy tăng<br/>rồi hai con trỏ từ hai đầu"]
+    I --> J["Hai bộ lặp BST ngược chiều<br/>bộ nhớ chỉ O(h)"]
+```
+
+### Các bước giải
+
+1. Tạo tập `seen` rỗng và ngăn xếp chứa gốc.
+2. Lấy một nút ra; nếu `k - val` có trong `seen`, trả về đúng.
+3. Thêm `val` vào `seen`, đẩy các con khác rỗng vào ngăn xếp.
+4. Ngăn xếp rỗng thì trả về sai.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút xét một lần, tra tập trung bình O(1).
+- **Bộ nhớ:** O(n) cho tập và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Một bài "mới" thường là bài cũ đặt trên cấu trúc dữ liệu khác: tách phần **duyệt** (lấy lần lượt các giá trị) khỏi phần **logic** (Two Sum).
+- **Tra trước, thêm sau** để tránh ghép một phần tử với chính nó.
+- Biết khi nào dùng tính chất BST: nó cho thứ tự sắp xếp miễn phí, mở đường cho hai con trỏ và tiết kiệm bộ nhớ.
+- Trong C#, `k - val` có thể tràn `int` ở biên; dùng `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167): Two Sum trên mảng đã sắp xếp, nền tảng cho cách hai con trỏ.
+- [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173): bộ lặp BST, dùng để chạy hai con trỏ trên cây với bộ nhớ O(h).
+- [15. 3Sum](02-hai-con-tro.md#p0015): 3Sum, mở rộng Two Sum với sắp xếp và hai con trỏ.
+- [230. Kth Smallest Element in a BST](#p0230): thêm một bài tận dụng thứ tự in-order của BST.
+
+### Bài liên quan (cùng tag)
+
+- [449. Serialize and Deserialize BST](#p0449) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [530. Minimum Absolute Difference in BST](#p0530) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p0654"></a>654. Maximum Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Stack, Tree, Monotonic Stack, Binary Tree, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0654-maximum-binary-tree/)
+
+### Bài toán hỏi gì
+
+Dựng một cây từ mảng các số đôi một khác nhau: phần tử lớn nhất làm gốc, đoạn bên trái nó dựng thành cây con trái, đoạn bên phải dựng thành cây con phải, theo cùng quy tắc đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** làm đúng như định nghĩa, đệ quy: tìm max, chia đôi, gọi tiếp. Trung bình O(n log n), nhưng với mảng đã sắp xếp thì mỗi lần chỉ bóc được một phần tử, thành O(n²).
+- **Đổi góc nhìn:** cây này là **cây Descartes** (Cartesian tree): in-order của nó chính là mảng ban đầu, còn mỗi nút lớn hơn mọi nút trong cây con của nó (tính chất heap). Hỏi: cha của một phần tử `x` là ai? Đó là phần tử **nhỏ hơn** trong hai giá trị "lớn hơn gần nhất bên trái" và "lớn hơn gần nhất bên phải".
+- "Phần tử lớn hơn gần nhất" là tín hiệu kinh điển của **ngăn xếp đơn điệu**. Ta giữ ngăn xếp các nút giảm dần từ đáy lên đỉnh, đó chính là **sườn phải** của cây đã dựng cho phần mảng đã đọc.
+- Khi đọc `x`: mọi nút nhỏ hơn `x` trên đỉnh phải "chui xuống" dưới `x` vì chúng nằm bên trái `x` và nhỏ hơn nó. Nút bị lấy ra **cuối cùng** (lớn nhất trong số đó) thành con trái của `x`. Nút còn lại trên đỉnh (nếu có) lớn hơn `x`, nên `x` thành con phải của nó.
+
+### Kiến thức cần có trước
+
+- Đệ quy chia để trị trên mảng.
+- Ngăn xếp đơn điệu để tìm "phần tử lớn hơn gần nhất" (ví dụ [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084)).
+- Duyệt in-order cây nhị phân ([94. Binary Tree Inorder Traversal](#p0094)).
+
+### Ý tưởng và sơ đồ
+
+Mảng `[3, 2, 1, 6, 0, 5]`. Trạng thái ngăn xếp (đáy → đỉnh) sau mỗi bước:
+
+```mermaid
+flowchart TD
+    A["Đọc 3: ngăn xếp [3]"] --> B["Đọc 2: 2 là con phải của 3<br/>[3, 2]"]
+    B --> C["Đọc 1: 1 là con phải của 2<br/>[3, 2, 1]"]
+    C --> D["Đọc 6: lấy ra 1, 2, 3<br/>3 thành con trái của 6<br/>[6]"]
+    D --> E["Đọc 0: 0 là con phải của 6<br/>[6, 0]"]
+    E --> F["Đọc 5: lấy ra 0, 0 là con trái của 5<br/>5 là con phải của 6<br/>[6, 5]"]
+    F --> G(["Gốc = đáy ngăn xếp = 6"])
+```
+
+Cây kết quả:
+
+```mermaid
+flowchart TD
+    N6["6"] --> N3["3"]
+    N6 --> N5["5"]
+    N3 --> X1["(trống)"]
+    N3 --> N2["2"]
+    N2 --> X2["(trống)"]
+    N2 --> N1["1"]
+    N5 --> N0["0"]
+```
+
+Lưu ý: khi `6` lấy `3` làm con trái, cả chuỗi `3 → 2 → 1` đi theo, vì chúng đã được nối với nhau từ trước.
+
+### Các bước giải
+
+1. Duyệt từng `x`, tạo nút mới.
+2. Trong khi đỉnh ngăn xếp nhỏ hơn `x`: lấy ra, nhớ nút vừa lấy (`last`).
+3. Gán `last` làm con trái của nút mới.
+4. Nếu ngăn xếp còn phần tử, gán nút mới làm con phải của đỉnh.
+5. Đẩy nút mới vào; cuối cùng trả về đáy ngăn xếp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được đẩy vào và lấy ra tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp (trường hợp mảng giảm dần).
+
+### Sau bài này bạn nên biết
+
+- Định nghĩa đệ quy "lấy max làm gốc" chính là **cây Descartes**; dựng được trong O(n) bằng ngăn xếp đơn điệu.
+- Ngăn xếp đơn điệu không chỉ trả lời "phần tử lớn hơn gần nhất" mà còn lưu được **sườn phải** của một cây đang lớn dần.
+- Khi một cách chia để trị có thể suy biến thành O(n²), hãy hỏi: quan hệ cha-con có mô tả được bằng "láng giềng gần nhất" không?
+
+### Bài nâng cao gợi ý
+
+- [998. Maximum Binary Tree II](https://leetcode.com/problems/maximum-binary-tree-ii/): chèn thêm một phần tử vào cuối mảng, chính là một bước của thuật toán ngăn xếp.
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): hình chữ nhật lớn nhất trong biểu đồ cột, ví dụ kinh điển của ngăn xếp đơn điệu.
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105): dựng cây từ hai cách duyệt, một kiểu dựng cây từ mảng khác.
+- [1008. Construct Binary Search Tree from Preorder Traversal](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/): dựng BST từ preorder, cũng làm được O(n) bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Divide and Conquer, Tree)
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Divide and Conquer, Tree)
+- [108. Convert Sorted Array to Binary Search Tree](#p0108) (Array, Binary Tree, Divide and Conquer, Tree)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p0655"></a>655. Print Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/print-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0655-print-binary-tree/)
+
+### Bài toán hỏi gì
+
+"In" một cây nhị phân ra một lưới chuỗi: mỗi tầng là một hàng, số cột cố định, mỗi nút nằm chính giữa dải cột dành cho cây con của nó, ô trống là chuỗi rỗng.
+
+### Cách nghĩ
+
+- **Đừng nghĩ theo từng nút trước.** Câu hỏi đầu tiên là: lưới to bao nhiêu? Kích thước chỉ phụ thuộc **chiều cao** `h` (tính theo số cạnh): `h + 1` hàng và `2^(h+1) - 1` cột, đúng bằng số nút của một cây **hoàn hảo** cao `h` xếp theo in-order.
+- **Quan sát then chốt:** mỗi nút "sở hữu" một dải cột. Gốc sở hữu cả lưới và đứng ở giữa. Dải của nút được chia đôi cho hai con, mỗi con đứng giữa nửa của mình. Ở hàng `r`, khoảng cách từ cha xuống con theo chiều ngang là `2^(h - r - 1)`, giảm một nửa sau mỗi tầng.
+- Vậy chỉ cần **hai lượt**: một lượt tính chiều cao (BFS theo tầng hoặc DFS), một lượt đặt từng nút theo công thức. Không cần dựng cây hoàn hảo thật hay tính dải cột phức tạp.
+- Đây là kiểu bài "**tính kích thước trước, điền sau**": khi vị trí phụ thuộc vào một đại lượng toàn cục (chiều cao), hãy tính đại lượng đó trước.
+
+### Kiến thức cần có trước
+
+- Chiều cao cây ([104. Maximum Depth of Binary Tree](#p0104)); lưu ý bài này đo bằng **cạnh** nên lệch 1 so với số tầng.
+- Duyệt theo tầng ([102. Binary Tree Level Order Traversal](#p0102)) hoặc DFS bằng ngăn xếp.
+- Lũy thừa của 2 và phép dịch bit `1 << x`.
+
+### Ý tưởng và sơ đồ
+
+Cây `[1, 2, 3, null, 4]`: chiều cao `h = 2`, lưới 3 hàng × 7 cột. Gốc ở cột 3.
+
+```mermaid
+flowchart TD
+    R["1 tại (0, 3)<br/>độ lệch cho con: 2^(2-0-1) = 2"] --> L["2 tại (1, 3-2) = (1, 1)<br/>độ lệch: 2^(2-1-1) = 1"]
+    R --> RR["3 tại (1, 3+2) = (1, 5)"]
+    L --> LR["4 tại (2, 1+1) = (2, 2)"]
+```
+
+Mỗi nút đứng giữa dải cột của mình, dải chia đôi sau mỗi tầng:
+
+```mermaid
+flowchart LR
+    A["Hàng 0: dải [0..6], giữa = 3"] --> B["Hàng 1: dải [0..2] giữa 1<br/>và [4..6] giữa 5"]
+    B --> C["Hàng 2: dải [0..0], [2..2],<br/>[4..4], [6..6]"]
+```
+
+Lưới kết quả (ô trống để rỗng): hàng 0 có `1` ở cột 3; hàng 1 có `2` ở cột 1 và `3` ở cột 5; hàng 2 có `4` ở cột 2.
+
+### Các bước giải
+
+1. Tính chiều cao `h` bằng cách đi từng tầng.
+2. Tạo lưới `h + 1` hàng, mỗi hàng `2^(h+1) - 1` chuỗi rỗng.
+3. Đặt gốc tại `(0, (số cột - 1) / 2)`.
+4. Với nút ở `(r, c)`, đặt con trái tại `(r + 1, c - 2^(h-r-1))` và con phải tại `(r + 1, c + 2^(h-r-1))`.
+5. Trả về lưới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(h · 2^h), chủ yếu để tạo lưới; việc đặt nút chỉ O(n).
+- **Bộ nhớ:** O(h · 2^h) cho chính lưới kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi vị trí từng phần tử phụ thuộc kích thước toàn cục, tính kích thước trước rồi mới điền.
+- Cây hoàn hảo cao `h` có `2^(h+1) - 1` nút; in-order của nó cho đúng thứ tự cột.
+- Cẩn thận định nghĩa chiều cao: theo cạnh hay theo số tầng, lệch 1 là lỗi thường gặp.
+- Đổi giá trị số sang chuỗi khi điền (`str`, `String`, `ToString`).
+
+### Bài nâng cao gợi ý
+
+- [102. Binary Tree Level Order Traversal](#p0102): duyệt theo tầng, kỹ thuật dùng để tính chiều cao ở đây.
+- [662. Maximum Width of Binary Tree](#p0662): cùng ý tưởng đánh số vị trí như cây hoàn hảo.
+- [987. Vertical Order Traversal of a Binary Tree](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/): gán toạ độ (hàng, cột) cho từng nút rồi gom theo cột.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p0662"></a>662. Maximum Width of Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-width-of-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0662-maximum-width-of-binary-tree/)
+
+### Bài toán hỏi gì
+
+Độ rộng của một tầng là khoảng cách từ nút trái nhất đến nút phải nhất của tầng đó, **tính cả các vị trí trống ở giữa** như thể cây là cây đầy đủ. Tìm độ rộng lớn nhất trên mọi tầng.
+
+### Cách nghĩ
+
+- **Sai lầm thường gặp:** đếm số nút của mỗi tầng. Nhưng các vị trí trống ở giữa cũng được tính, nên cần biết **vị trí** của nút, không chỉ số lượng.
+- **Câu hỏi then chốt:** làm sao gán vị trí cho mỗi nút như trong cây đầy đủ? Dùng cách đánh số của **heap**: gốc là 0, con của vị trí `p` là `2p` và `2p + 1`. Khi đó độ rộng tầng = `vị trí cuối - vị trí đầu + 1`.
+- BFS theo tầng cho ta nút đầu và nút cuối của mỗi tầng một cách tự nhiên.
+- **Cạm bẫy tràn số:** vị trí nhân đôi sau mỗi tầng. Cây có thể sâu tới 3000 tầng dù rất "gầy", nên vị trí có thể lên tới `2^3000`, vượt xa 64 bit; trong JavaScript, số vượt `2^53` còn **mất độ chính xác** một cách im lặng.
+- **Cách gỡ:** chỉ có **hiệu** giữa các vị trí trong cùng tầng là quan trọng. Vậy ở mỗi tầng, trừ mọi vị trí cho vị trí đầu tầng trước khi tính con. Vị trí sau khi trừ luôn nhỏ hơn độ rộng tầng, mà đề bảo đảm độ rộng vừa số nguyên 32 bit có dấu. Trong C# vẫn dùng `long` vì `2p + 1` có thể vượt `int` ngay trước lần trừ tiếp theo.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo tầng (BFS) ([102. Binary Tree Level Order Traversal](#p0102)).
+- Đánh số nút kiểu heap: con của `p` là `2p` và `2p + 1` (hoặc `2p + 1`, `2p + 2` nếu đánh từ 0 theo kiểu khác).
+- Giới hạn của kiểu số: tràn `int`, độ chính xác của số thực 64 bit.
+
+### Ý tưởng và sơ đồ
+
+Cây `[1, 3, 2, 5, null, null, 9, 6, null, 7]`, vị trí đã chuẩn hoá theo từng tầng:
+
+```mermaid
+flowchart TD
+    A["Tầng 0: 1@0<br/>độ rộng 1"] --> B["Tầng 1: 3@0, 2@1<br/>độ rộng 2"]
+    B --> C["Tầng 2: 5@0, 9@3<br/>độ rộng 4"]
+    C --> D["Tầng 3: 6@0, 7@6<br/>độ rộng 7"]
+```
+
+Vì sao tầng 3 rộng 7: `5` ở vị trí 0 có con trái `6` ở `2·0 = 0`; `9` ở vị trí 3 có con trái `7` ở `2·3 = 6`. Độ rộng = `6 - 0 + 1 = 7`. Đáp án là 7.
+
+Vòng xử lý một tầng:
+
+```mermaid
+flowchart LR
+    L["Tầng hiện tại<br/>(nút, vị trí)"] --> F["first = vị trí nút đầu"]
+    F --> W["best = max(best, cuối - first + 1)"]
+    W --> N["Mỗi nút: p = vị trí - first<br/>con trái 2p, con phải 2p+1"]
+    N --> NX["Tầng kế tiếp"]
+    NX --> L
+```
+
+### Các bước giải
+
+1. Khởi tạo tầng đầu là `(gốc, 0)`, `best = 0`.
+2. Với mỗi tầng: `first` = vị trí nút đầu; cập nhật `best` với `cuối - first + 1`.
+3. Với mỗi nút `(node, pos)`, đặt `p = pos - first`; thêm con trái ở `2p`, con phải ở `2p + 1`.
+4. Lặp đến khi tầng rỗng; trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút xét một lần.
+- **Bộ nhớ:** O(w), với w là số nút của tầng đông nhất.
+
+### Sau bài này bạn nên biết
+
+- Đánh số kiểu heap biến "vị trí trong cây đầy đủ" thành số học đơn giản.
+- Khi chỉ cần **hiệu**, hãy **chuẩn hoá** (trừ mốc) để số không phình to; đây là cách chống tràn số tổng quát.
+- JavaScript không báo lỗi khi số vượt `2^53`, nó chỉ làm tròn: lỗi im lặng nguy hiểm hơn lỗi ném ra.
+- Test cần có cây "gầy mà sâu" (một chuỗi dài rồi tách hai nhánh) để bắt lỗi tràn số.
+
+### Bài nâng cao gợi ý
+
+- [958. Check Completeness of a Binary Tree](https://leetcode.com/problems/check-completeness-of-a-binary-tree/): cùng cách đánh số heap, kiểm tra cây có đầy đủ không.
+- [199. Binary Tree Right Side View](#p0199): một bài BFS theo tầng, lấy nút cuối mỗi tầng.
+- [655. Print Binary Tree](#p0655): đặt nút vào lưới theo vị trí của cây hoàn hảo.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [111. Minimum Depth of Binary Tree](#p0111) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [112. Path Sum](#p0112) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [116. Populating Next Right Pointers in Each Node](#p0116) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+
+---
+
+## <a id="p0669"></a>669. Trim a Binary Search Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/trim-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0669-trim-a-binary-search-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân tìm kiếm (BST) và đoạn `[low, high]`. Hãy bỏ mọi nút có giá trị nằm ngoài đoạn, giữ nguyên quan hệ cha con tương đối của các nút còn lại, và trả về gốc mới.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt cây, gom các giá trị hợp lệ rồi dựng lại BST. Tốn thêm bộ nhớ và làm thay đổi hình dạng cây, trong khi đề muốn giữ cấu trúc.
+- **Câu hỏi mấu chốt:** nếu một nút nhỏ hơn `low` thì sao? Theo tính chất BST, **toàn bộ cây con trái** của nó còn nhỏ hơn nữa, nên bị loại hết. Chỉ cây con phải có thể còn sót nút hợp lệ, và cây con phải đó (sau khi cắt) **thế chỗ** nút bị loại. Đối xứng với nút lớn hơn `high`.
+- Như vậy ta không cần xét từng nút: một phép so sánh loại được cả một nhánh. Đây là sức mạnh của BST.
+- Lời giải đệ quy rất gọn: `trim(node)` trả về `trim(node.right)` nếu node quá nhỏ, `trim(node.left)` nếu quá lớn, còn không thì cắt hai con rồi giữ node.
+- Bản lặp trong repo tránh đệ quy sâu: sau khi tìm được gốc nằm trong đoạn, nhánh trái của gốc chỉ có thể vi phạm cận **dưới** (mọi nút ở đó đều nhỏ hơn gốc, mà gốc ≤ `high`), nhánh phải chỉ có thể vi phạm cận **trên**. Vì vậy chỉ cần đi dọc hai "sống" trái và phải.
+
+### Kiến thức cần có trước
+
+- Tính chất BST: trái < nút < phải, áp dụng cho cả cây con ([98. Validate Binary Search Tree](#p0098)).
+- Duyệt cây đệ quy và cách "nối lại" con trỏ khi xóa nút.
+- Tìm kiếm trên BST ([700. Search in a Binary Search Tree](#p0700)).
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi nút trong bản đệ quy:
+
+```mermaid
+flowchart TD
+    N["Xét nút node"] --> Q1{"node rỗng?"}
+    Q1 -- "Có" --> R0(["Trả về null"])
+    Q1 -- "Không" --> Q2{"node.val < low?"}
+    Q2 -- "Có" --> RR["Bỏ node và cả cây con trái<br/>trả về trim(node.right)"]
+    Q2 -- "Không" --> Q3{"node.val > high?"}
+    Q3 -- "Có" --> RL["Bỏ node và cả cây con phải<br/>trả về trim(node.left)"]
+    Q3 -- "Không" --> K["node.left = trim(node.left)<br/>node.right = trim(node.right)<br/>giữ node"]
+```
+
+Ví dụ cây `3 (0 (_, 2 (1, _)), 4)` với đoạn `[1, 3]`:
+
+```mermaid
+flowchart LR
+    A["Gốc 3: trong đoạn, giữ"] --> B["Sống trái: 3.left = 0 < 1<br/>thay bằng 0.right = 2"]
+    B --> C["2.left = 1: hợp lệ<br/>đi xuống 1, hết"]
+    A --> D["Sống phải: 3.right = 4 > 3<br/>thay bằng 4.left = null"]
+    C --> R(["Kết quả: 3, 2, 1"])
+    D --> R
+```
+
+### Các bước giải
+
+1. Trong khi gốc nằm ngoài đoạn: nếu nhỏ hơn `low` thì đi sang con phải, nếu lớn hơn `high` thì đi sang con trái. Hết nút thì trả về null.
+2. Đi dọc con trái từ gốc: khi `node.left` nhỏ hơn `low`, thay nó bằng `node.left.right` và kiểm tra lại; sau đó đi xuống `node.left`.
+3. Làm đối xứng với con phải: khi `node.right` lớn hơn `high`, thay bằng `node.right.left`.
+4. Trả về gốc.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trường hợp xấu nhất, mỗi nút được đi qua tối đa một lần.
+- **Bộ nhớ:** O(1) cho bản lặp (bản đệ quy là O(h) do ngăn xếp gọi hàm).
+
+### Sau bài này bạn nên biết
+
+- Với BST, **một phép so sánh có thể loại cả một cây con**; hãy luôn hỏi "nút này sai thì nhánh nào chắc chắn sai theo?".
+- Mẫu đệ quy "hàm trả về gốc mới của cây con" giúp việc xóa/nối nút rất tự nhiên: `node.left = f(node.left)`.
+- Khi chuyển đệ quy sang vòng lặp, hãy tìm bất biến làm bài toán đơn giản hơn (ở đây: mỗi sống chỉ vi phạm một cận).
+- Đừng quên trường hợp mọi nút đều bị loại: trả về null.
+
+### Bài nâng cao gợi ý
+
+- [450. Delete Node in a BST](#p0450): xóa một nút cụ thể, phải xử lý trường hợp nút có hai con.
+- [701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/): thao tác ngược lại, dùng cùng mẫu "trả về gốc mới".
+- [538. Convert BST to Greater Tree](#p0538): thêm một bài biến đổi BST dựa trên thứ tự giá trị.
+- [108. Convert Sorted Array to Binary Search Tree](#p0108): dựng BST cân bằng từ mảng đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [230. Kth Smallest Element in a BST](#p0230) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [449. Serialize and Deserialize BST](#p0449) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [501. Find Mode in Binary Search Tree](#p0501) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p0671"></a>671. Second Minimum Node In a Binary Tree
+
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/second-minimum-node-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0671-second-minimum-node-in-a-binary-tree/)
+
+### Bài toán hỏi gì
+
+Một cây nhị phân đặc biệt: mỗi nút có 0 hoặc 2 con, và giá trị của nút cha bằng giá trị nhỏ hơn trong hai con. Tìm giá trị **phân biệt nhỏ thứ hai** trong cây, hoặc trả về `-1` nếu mọi giá trị đều bằng nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt cả cây, gom mọi giá trị vào tập hợp, sắp xếp rồi lấy phần tử thứ hai. Đúng, nhưng bỏ phí tính chất đặc biệt của cây.
+- **Quan sát:** cha là min của hai con, nên **gốc là giá trị nhỏ nhất của cả cây**, và đi xuống theo bất kỳ đường nào giá trị cũng **không giảm**.
+- Vậy giá trị nhỏ thứ hai là giá trị nhỏ nhất **khác gốc**. Trên mỗi đường đi, khi gặp nút đầu tiên lớn hơn gốc, mọi nút bên dưới nó đều ≥ nó, nên nút này là ứng viên duy nhất của nhánh đó: **không cần đi sâu hơn**.
+- Chỉ những nút có giá trị bằng gốc mới cần mở rộng tiếp.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo chiều sâu (DFS), bằng đệ quy hoặc ngăn xếp ([104. Maximum Depth of Binary Tree](#p0104)).
+- Ý tưởng **cắt tỉa** (pruning): dừng duyệt một nhánh khi biết chắc nó không thể cho kết quả tốt hơn.
+
+### Ý tưởng và sơ đồ
+
+Với cây `2 (2, 5 (5, 7))`: gốc là 2.
+
+```mermaid
+flowchart TD
+    R["2 (bằng gốc): mở rộng"] --> A["2 (bằng gốc): lá, không có ứng viên"]
+    R --> B["5 > 2: ứng viên, best = 5<br/>dừng, không xuống 5 và 7"]
+    B -.-> C["5"]
+    B -.-> D["7"]
+    A --> E(["Kết quả 5"])
+    B --> E
+```
+
+Quyết định tại mỗi nút khi duyệt:
+
+```mermaid
+flowchart LR
+    N["Lấy nút từ ngăn xếp"] --> Q{"val > gốc?"}
+    Q -- "Có" --> U["best = min(best, val)<br/>không đẩy con"]
+    Q -- "Không (bằng gốc)" --> P["Đẩy hai con vào ngăn xếp"]
+```
+
+### Các bước giải
+
+1. Nếu cây rỗng trả về `-1`. Đặt `smallest = root.val`, `best = -1`.
+2. Duyệt bằng ngăn xếp. Với mỗi nút, nếu `val > smallest`: cập nhật `best` (khi `best == -1` hoặc `val < best`) và không đẩy con.
+3. Ngược lại, đẩy hai con vào ngăn xếp.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trường hợp xấu nhất.
+- **Bộ nhớ:** O(h) cho ngăn xếp, với h là chiều cao cây.
+
+### Sau bài này bạn nên biết
+
+- Hãy đọc kỹ ràng buộc cấu trúc: "cha là min của con" biến cây thành một **min-heap**, gốc là nhỏ nhất.
+- Cắt tỉa dựa trên tính đơn điệu theo đường đi giúp bỏ qua cả nhánh lớn.
+- Cẩn thận giá trị biên: giá trị nút có thể là `2^31 - 1`, nên đừng dùng `INT_MAX` làm "chưa có đáp án"; dùng cờ riêng hoặc `-1` như ở đây.
+
+### Bài nâng cao gợi ý
+
+- [230. Kth Smallest Element in a BST](#p0230): tìm phần tử nhỏ thứ k, nhưng dựa trên thứ tự của BST.
+- [530. Minimum Absolute Difference in BST](#p0530): thêm một bài khai thác thứ tự giá trị trong cây.
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): bài toán "phần tử thứ k" tổng quát, dùng heap hoặc quickselect.
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p0687"></a>687. Longest Univalue Path
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-univalue-path/) · [Lời giải 4 ngôn ngữ](../../medium/0687-longest-univalue-path/)
+
+### Bài toán hỏi gì
+
+Trong một cây nhị phân, tìm đường đi dài nhất (đếm bằng **số cạnh**) mà mọi nút trên đường có **cùng một giá trị**. Đường đi có thể nằm ở bất kỳ đâu trong cây, không nhất thiết qua gốc.
+
+### Cách nghĩ
+
+- **Ngây thơ:** từ mỗi nút, thử đi xuống mọi hướng tìm đường cùng giá trị dài nhất qua nút đó. Mỗi nút có thể bị duyệt lại nhiều lần, tệ nhất O(n²).
+- **Câu hỏi then chốt:** một đường đi trong cây trông như thế nào? Nó luôn có **một nút cao nhất**, nơi đường "gập" lại: một nhánh đi xuống bên trái, một nhánh đi xuống bên phải (mỗi nhánh có thể rỗng).
+- Vậy nếu với mỗi nút ta biết "**cánh tay**" dài nhất đi xuống từ nó qua các nút cùng giá trị, thì đường gập tại nút đó dài `trái + phải`. Đáp án là giá trị lớn nhất trên mọi nút.
+- Cánh tay của một nút tính được từ cánh tay của con: con cùng giá trị thì cánh tay qua con là `cánh tay của con + 1`, khác giá trị thì là 0. Đây là **DP trên cây**, tính theo thứ tự hậu tố (con trước, cha sau).
+- **Điểm tinh tế:** hàm trả về cho cha `max(trái, phải)`, không phải `trái + phải`, vì đường đi lên tới cha chỉ được đi qua **một** nhánh; một đường không thể rẽ hai ngả rồi còn đi lên.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo thứ tự sau (post-order), đệ quy ([104. Maximum Depth of Binary Tree](#p0104)).
+- Mẫu "hàm trả về một giá trị, đồng thời cập nhật biến toàn cục" như trong [124. Binary Tree Maximum Path Sum](#p0124).
+
+### Ý tưởng và sơ đồ
+
+Cây `[5, 4, 5, 1, 1, null, 5]`. Mỗi nút ghi cánh tay trả về cho cha và giá trị `trái + phải` tại nút đó:
+
+```mermaid
+flowchart TD
+    A["5 (gốc)<br/>trái 0, phải 2<br/>gập: 2, trả về 2"] --> B["4<br/>hai con là 1, khác giá trị<br/>gập: 0, trả về 0"]
+    A --> C["5<br/>phải 1<br/>gập: 1, trả về 1"]
+    B --> D["1<br/>trả về 0"]
+    B --> E["1<br/>trả về 0"]
+    C --> F["5 (lá)<br/>trả về 0"]
+```
+
+Đường dài nhất là `5 → 5 → 5` đi xuống bên phải gốc, dài 2 cạnh.
+
+Quy tắc tại mỗi nút:
+
+```mermaid
+flowchart TD
+    N["Tính arm(left), arm(right)"] --> QL{"Con trái tồn tại<br/>và cùng giá trị?"}
+    QL -- "Có" --> L1["left = arm(left) + 1"]
+    QL -- "Không" --> L0["left = 0"]
+    L1 --> QR{"Con phải tồn tại<br/>và cùng giá trị?"}
+    L0 --> QR
+    QR -- "Có" --> R1["right = arm(right) + 1"]
+    QR -- "Không" --> R0["right = 0"]
+    R1 --> U["best = max(best, left + right)"]
+    R0 --> U
+    U --> RET(["Trả về max(left, right)"])
+```
+
+### Các bước giải
+
+1. Viết hàm `arm(node)`: nút rỗng trả về 0.
+2. Gọi đệ quy cho hai con.
+3. Mỗi bên giữ `arm(con) + 1` nếu con cùng giá trị, ngược lại 0.
+4. Cập nhật `best = max(best, left + right)`.
+5. Trả về `max(left, right)`. Gọi `arm(root)` và trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được thăm một lần.
+- **Bộ nhớ:** O(h) cho ngăn xếp đệ quy, h là chiều cao cây (O(n) nếu cây là một chuỗi; Python cần nâng giới hạn đệ quy).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đường gập tại nút cao nhất"**: mọi bài đường đi dài nhất/lớn nhất trong cây đều tách thành "cánh tay trái + cánh tay phải".
+- Phân biệt rõ **giá trị trả về cho cha** (một nhánh) và **giá trị dùng cập nhật đáp án** (hai nhánh).
+- Đếm theo **cạnh** hay theo **nút** là nguồn lỗi lệch một phổ biến; ở đây cây một nút cho kết quả 0.
+
+### Bài nâng cao gợi ý
+
+- [543. Diameter of Binary Tree](#p0543): cùng mẫu nhưng không có điều kiện giá trị bằng nhau.
+- [124. Binary Tree Maximum Path Sum](#p0124): tổng đường đi lớn nhất, cánh tay âm thì bỏ (lấy 0).
+- [979. Distribute Coins in Binary Tree](https://leetcode.com/problems/distribute-coins-in-binary-tree/): DP hậu tố trên cây, mỗi nút trả về một "dòng chảy" cho cha.
+- [337. House Robber III](#p0337): DP trên cây, mỗi nút trả về hai trạng thái.
+
+### Bài liên quan (cùng tag)
+
+- [124. Binary Tree Maximum Path Sum](#p0124) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [337. House Robber III](#p0337) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [508. Most Frequent Subtree Sum](#p0508) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [543. Diameter of Binary Tree](#p0543) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [563. Binary Tree Tilt](#p0563) (Binary Tree, DP on Trees, Depth-First Search, Tree)
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p0700"></a>700. Search in a Binary Search Tree
+
+**Độ khó:** Dễ · **Tag:** Tree, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/search-in-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0700-search-in-a-binary-search-tree/)
+
+### Bài toán hỏi gì
+
+Cho gốc của một cây nhị phân tìm kiếm (BST) và một giá trị. Tìm nút có giá trị đó và trả về nút ấy (kèm cả cây con của nó); nếu không có thì trả về rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt toàn bộ cây (DFS/BFS) để tìm giá trị: O(n). Cách này đúng với mọi cây nhị phân, nhưng bỏ phí tính chất BST.
+- **Câu hỏi then chốt:** tính chất BST cho ta biết gì khi đứng ở một nút? Mọi giá trị bên trái **nhỏ hơn**, mọi giá trị bên phải **lớn hơn**. Vậy chỉ một phép so sánh là biết giá trị cần tìm, nếu có, nằm ở **phía nào**; phía kia bị loại hoàn toàn.
+- Đây chính là **tìm kiếm nhị phân trên cây**: mỗi bước loại bỏ cả một cây con. Số bước bằng độ sâu của nút tìm được, tối đa là chiều cao cây.
+- Vì mỗi bước chỉ đi xuống **một** nhánh, không cần ngăn xếp hay đệ quy: một vòng lặp với một con trỏ là đủ, bộ nhớ O(1).
+- Trả về **chính nút** (không phải bản sao) nên cây con đi kèm tự nhiên.
+
+### Kiến thức cần có trước
+
+- Định nghĩa cây nhị phân tìm kiếm ([98. Validate Binary Search Tree](#p0098)).
+- Tìm kiếm nhị phân trên mảng đã sắp xếp ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)): cùng tư duy "loại một nửa".
+
+### Ý tưởng và sơ đồ
+
+Cây `[4, 2, 7, 1, 3]`, tìm giá trị 3:
+
+```mermaid
+flowchart TD
+    N4["4<br/>3 < 4: sang trái"] --> N2["2<br/>3 > 2: sang phải"]
+    N4 -.-> N7["7 (bị loại)"]
+    N2 -.-> N1["1 (bị loại)"]
+    N2 --> N3(["3: tìm thấy"])
+```
+
+Mỗi bước của vòng lặp:
+
+```mermaid
+flowchart TD
+    S["node = root"] --> Q1{"node rỗng<br/>hoặc node.val == val?"}
+    Q1 -- "Có" --> R(["Trả về node"])
+    Q1 -- "Không" --> Q2{"val < node.val?"}
+    Q2 -- "Có" --> L["node = node.left"] --> Q1
+    Q2 -- "Không" --> RR["node = node.right"] --> Q1
+```
+
+### Các bước giải
+
+1. Đặt `node = root`.
+2. Trong khi `node` khác rỗng và `node.val != val`: nếu `val < node.val` đi sang trái, ngược lại sang phải.
+3. Trả về `node` (rỗng nếu đã rơi khỏi cây).
+
+### Độ phức tạp
+
+- **Thời gian:** O(h), h là chiều cao cây: O(log n) nếu cây cân bằng, O(n) nếu cây lệch thành một chuỗi.
+- **Bộ nhớ:** O(1) với vòng lặp (đệ quy sẽ tốn O(h)).
+
+### Sau bài này bạn nên biết
+
+- Tính chất BST biến việc tìm kiếm thành **đi một đường từ gốc xuống**; đây là nền cho chèn, xóa, tìm cận trên/cận dưới trong BST.
+- Hiệu năng của BST phụ thuộc vào **chiều cao**; cây không cân bằng có thể suy biến thành danh sách liên kết.
+- Khi đệ quy chỉ đi xuống một nhánh (đệ quy đuôi), luôn có thể viết lại bằng vòng lặp để tiết kiệm bộ nhớ.
+
+### Bài nâng cao gợi ý
+
+- [701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/): đi xuống như khi tìm kiếm, gắn nút mới ở chỗ rơi khỏi cây.
+- [450. Delete Node in a BST](#p0450): tìm nút rồi xử lý ba trường hợp số con.
+- [235. Lowest Common Ancestor of a Binary Search Tree](#p0235): đi xuống cho đến khi hai giá trị tách sang hai phía.
+- [230. Kth Smallest Element in a BST](#p0230): dùng thứ tự in-order thay vì đường đi gốc-lá.
+
+### Bài liên quan (cùng tag)
+
+- [95. Unique Binary Search Trees II](#p0095) (Binary Search Tree, Binary Tree, Tree)
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Tree)
+- [108. Convert Sorted Array to Binary Search Tree](#p0108) (Binary Search Tree, Binary Tree, Tree)
+- [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Search Tree, Binary Tree, Tree)

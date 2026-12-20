@@ -72,6 +72,11 @@ flowchart TD
 | 541 | [Reverse String II](#p0541) | Dễ | Step by 2k; reverse the first k of each block with two pointers |
 | 557 | [Reverse Words in a String III](#p0557) | Dễ | Two pointers reversing each word |
 | 581 | [Shortest Unsorted Continuous Subarray](#p0581) | Trung bình | Two passes with running max and running min |
+| 611 | [Valid Triangle Number](#p0611) | Trung bình | Sort, fix the largest side, count pairs with two pointers |
+| 633 | [Sum of Square Numbers](#p0633) | Trung bình | Two pointers over square roots |
+| 658 | [Find K Closest Elements](#p0658) | Trung bình | Binary search on the left edge of the k-wide window |
+| 680 | [Valid Palindrome II](#p0680) | Dễ | Two pointers; at the first mismatch try skipping either side once |
+| 696 | [Count Binary Substrings](#p0696) | Dễ | Run-length groups, add min of neighbouring runs |
 
 ---
 
@@ -157,9 +162,9 @@ Khi hai thành cao bằng nhau, dời bên nào cũng an toàn: mọi bể còn 
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Two Pointers)
 - [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Two Pointers)
-- [18. 4Sum](#p0018) (Array, Two Pointers)
 
 ---
 
@@ -237,7 +242,7 @@ Chống trùng diễn ra ở hai tầng: **neo** (bỏ neo bằng neo trước) 
 
 - [16. 3Sum Closest](#p0016): cùng khung, nhưng tìm tổng **gần nhất** với một đích thay vì bằng 0.
 - [18. 4Sum](#p0018): thêm một tầng neo, cẩn thận tràn số.
-- [611. Valid Triangle Number](https://leetcode.com/problems/valid-triangle-number/): neo cạnh lớn nhất, hai con trỏ đếm cặp còn lại.
+- [611. Valid Triangle Number](#p0611): neo cạnh lớn nhất, hai con trỏ đếm cặp còn lại.
 
 ### Bài liên quan (cùng tag)
 
@@ -1068,7 +1073,7 @@ Ví dụ với `"No 'x' in Nixon"`: con trỏ trái gặp `N`, phải gặp `n` 
 
 ### Bài nâng cao gợi ý
 
-- [680. Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/): được xóa tối đa một ký tự; khi lệch thì thử bỏ bên trái hoặc bên phải.
+- [680. Valid Palindrome II](#p0680): được xóa tối đa một ký tự; khi lệch thì thử bỏ bên trái hoặc bên phải.
 - [234. Palindrome Linked List](06-danh-sach-lien-ket.md#p0234): cùng ý tưởng so hai đầu nhưng trên danh sách liên kết, cần đảo nửa sau.
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005): tìm xâu con palindrome dài nhất bằng cách mở rộng từ tâm.
 
@@ -1324,7 +1329,7 @@ flowchart TD
 
 - [15. 3Sum](#p0015): cố định một phần tử rồi chạy đúng thuật toán này trên phần còn lại để tìm bộ ba.
 - [11. Container With Most Water](#p0011): hai con trỏ từ hai đầu với lập luận loại trừ khác, dựa trên chiều cao cột thấp hơn.
-- [653. Two Sum IV - Input is a BST](https://leetcode.com/problems/two-sum-iv-input-is-a-bst/): tìm cặp có tổng cho trước khi dữ liệu nằm trong cây nhị phân tìm kiếm.
+- [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653): tìm cặp có tổng cho trước khi dữ liệu nằm trong cây nhị phân tìm kiếm.
 - [18. 4Sum](#p0018): mở rộng lên bốn số, vẫn kết thúc bằng hai con trỏ.
 
 ### Bài liên quan (cùng tag)
@@ -1334,7 +1339,7 @@ flowchart TD
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 - [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Two Pointers)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search)
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Two Pointers)
 
 ---
 
@@ -1715,7 +1720,7 @@ flowchart LR
 
 - [917. Reverse Only Letters](https://leetcode.com/problems/reverse-only-letters/): y hệt, bộ lọc là "chữ cái".
 - [125. Valid Palindrome](#p0125): hai con trỏ có bộ lọc để kiểm tra palindrome.
-- [680. Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/): hai con trỏ, được phép bỏ một ký tự.
+- [680. Valid Palindrome II](#p0680): hai con trỏ, được phép bỏ một ký tự.
 
 ### Bài liên quan (cùng tag)
 
@@ -1801,10 +1806,10 @@ flowchart TD
 
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String, Two Pointers)
 - [466. Count The Repetitions](#p0466) (Dynamic Programming, String, Two Pointers)
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 
 ---
 
@@ -1961,10 +1966,10 @@ flowchart LR
 
 - [75. Sort Colors](#p0075) (Array, Quicksort, Sorting, Two Pointers)
 - [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
-- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -2134,10 +2139,10 @@ flowchart TD
 
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String, Two Pointers)
 - [392. Is Subsequence](#p0392) (Dynamic Programming, String, Two Pointers)
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 
 ---
 
@@ -2207,7 +2212,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035): tìm vị trí chèn bằng nhị phân, chính là bước tìm hai lò kẹp một nhà.
-- [658. Find K Closest Elements](https://leetcode.com/problems/find-k-closest-elements/): tìm các phần tử gần một giá trị nhất trong mảng đã sắp xếp.
+- [658. Find K Closest Elements](#p0658): tìm các phần tử gần một giá trị nhất trong mảng đã sắp xếp.
 - [1552. Magnetic Force Between Two Balls](https://leetcode.com/problems/magnetic-force-between-two-balls/): tối ưu khoảng cách trên trục số bằng tìm kiếm nhị phân trên đáp án.
 - [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): luyện mẫu tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu.
 
@@ -2216,9 +2221,9 @@ flowchart LR
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](#p0658) (Array, Binary Search, Sorting, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
-- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
-- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -2385,7 +2390,7 @@ Ví dụ `["aabbcc", "aabbcc", "cb"]`: hai chuỗi `"aabbcc"` loại nhau; `"cb"
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Sorting, Two Pointers)
 - [524. Longest Word in Dictionary through Deleting](#p0524) (Array, Sorting, String, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Hash Table, Sorting, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Sorting, String)
 
 ---
 
@@ -2676,7 +2681,7 @@ flowchart RL
 
 ### Bài nâng cao gợi ý
 
-- [665. Non-decreasing Array](https://leetcode.com/problems/non-decreasing-array/): được sửa tối đa một phần tử để mảng không giảm; cũng là phân tích "chỗ gãy".
+- [665. Non-decreasing Array](11-tham-lam.md#p0665): được sửa tối đa một phần tử để mảng không giảm; cũng là phân tích "chỗ gãy".
 - [1574. Shortest Subarray to be Removed to Make Array Sorted](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/): bỏ đi (thay vì sắp xếp) một đoạn ngắn nhất, kết hợp tiền tố/hậu tố đã sắp xếp và hai con trỏ.
 - [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/): luyện ngăn xếp đơn điệu, cách tiếp cận khác cho bài này.
 
@@ -2685,6 +2690,422 @@ flowchart RL
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack, Two Pointers)
 - [42. Trapping Rain Water](#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
-- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p0611"></a>611. Valid Triangle Number
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-triangle-number/) · [Lời giải 4 ngôn ngữ](../../medium/0611-valid-triangle-number/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên không âm, đếm số bộ ba vị trí khác nhau sao cho ba giá trị tương ứng có thể làm độ dài ba cạnh của một tam giác (diện tích dương).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba, O(n³). Với n = 1000 là khoảng 1,7 × 10⁸ bộ, quá chậm.
+- **Rút gọn điều kiện:** ba bất đẳng thức tam giác nghe có vẻ phức tạp. Nhưng nếu biết `x ≤ y ≤ z` thì hai bất đẳng thức có `z` ở vế trái tự động đúng, chỉ còn **một** điều kiện: `x + y > z`. Muốn biết cạnh nào lớn nhất thì **sắp xếp**.
+- **Cố định cạnh lớn nhất:** với mỗi `a[k]`, đếm số cặp `i < j < k` có `a[i] + a[j] > a[k]`. Đây là bài "đếm cặp có tổng lớn hơn ngưỡng" trên đoạn đã sắp xếp, rất hợp với **hai con trỏ**.
+- **Mấu chốt đếm theo lô:** với `i` ở đầu và `j` ở cuối đoạn, nếu `a[i] + a[j] > a[k]` thì mọi `i'` từ `i` đến `j - 1` cũng thỏa với `j` (vì `a[i'] ≥ a[i]`). Cộng một lần `j - i` cặp rồi lùi `j`. Ngược lại, `a[i]` quá nhỏ với mọi `j` còn lại, nên tiến `i`. Mỗi bước loại bỏ hẳn một chỉ số, nên một lượt chỉ tốn O(k).
+- Số 0 không bao giờ thỏa điều kiện nên tự động bị loại, không cần xử lý riêng.
+
+### Kiến thức cần có trước
+
+- Bất đẳng thức tam giác.
+- Sắp xếp và kỹ thuật hai con trỏ trên mảng đã sắp xếp, như trong [15. 3Sum](#p0015).
+
+### Ý tưởng và sơ đồ
+
+Mảng `[2, 2, 3, 4]` sau sắp xếp, cố định `a[3] = 4`:
+
+```mermaid
+flowchart TD
+    S["k = 3, a[k] = 4<br/>i = 0, j = 2"] --> A{"a[0] + a[2] = 2 + 3 = 5 > 4?"}
+    A -- "Có" --> B["Cộng j - i = 2 cặp: (2,3), (2,3)<br/>j = 1"]
+    B --> C{"a[0] + a[1] = 4 > 4?"}
+    C -- "Không" --> D["i = 1, dừng vì i = j"]
+    D --> E["k = 2, a[k] = 3: cặp (2,2) có 4 > 3<br/>cộng 1"]
+    E --> R(["Tổng = 3"])
+```
+
+Quyết định ở mỗi bước của hai con trỏ:
+
+```mermaid
+flowchart LR
+    Q{"a[i] + a[j] > a[k]?"} -- "Có" --> Y["Mọi i' trong [i, j) đều được<br/>count += j - i; j giảm 1"]
+    Q -- "Không" --> N["a[i] quá nhỏ với mọi j còn lại<br/>i tăng 1"]
+    Y --> L{"i < j?"}
+    N --> L
+    L -- "Có" --> Q
+    L -- "Không" --> K(["Sang k tiếp theo"])
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng tăng dần.
+2. Với `k` từ cuối về 2: đặt `i = 0`, `j = k - 1`.
+3. Khi `i < j`: nếu `a[i] + a[j] > a[k]` thì `count += j - i`, `j -= 1`; ngược lại `i += 1`.
+4. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): sắp xếp O(n log n), mỗi `k` một lượt hai con trỏ O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (O(1) nếu được sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Sắp xếp thường biến một điều kiện đối xứng phức tạp thành một điều kiện duy nhất.
+- **Cố định một phần tử + hai con trỏ** là khung chung của 3Sum, 3Sum Closest và bài này.
+- Khi điều kiện đơn điệu theo `i`, hãy **đếm cả lô** (`j - i`) thay vì đếm từng cặp.
+- Cũng có thể dùng tìm kiếm nhị phân cho mỗi cặp `(i, j)`, được O(n² log n); hai con trỏ gọn hơn.
+
+### Bài nâng cao gợi ý
+
+- [15. 3Sum](#p0015): tìm bộ ba có tổng bằng 0, cùng khung cố định một phần tử rồi chạy hai con trỏ.
+- [16. 3Sum Closest](#p0016): tìm tổng ba số gần một đích nhất, điều chỉnh con trỏ theo dấu của sai số.
+- [976. Largest Perimeter Triangle](https://leetcode.com/problems/largest-perimeter-triangle/): cùng điều kiện tam giác sau sắp xếp, nhưng chỉ cần kiểm tra ba phần tử liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p0633"></a>633. Sum of Square Numbers
+
+**Độ khó:** Trung bình · **Tag:** Math, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-square-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0633-sum-of-square-numbers/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên không âm `c`, kiểm tra xem có tồn tại hai số nguyên không âm `a`, `b` sao cho `a² + b² = c` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(a, b)` với `a, b ≤ √c`, mất O(c). Với `c` gần 2³¹ thì √c khoảng 46 000, bình phương lên là hơn 2 tỉ phép thử: quá chậm.
+- **Bớt một chiều:** cố định `a`, khi đó `b² = c - a²` đã xác định; chỉ cần hỏi "số này có phải số chính phương không?" bằng căn bậc hai nguyên hoặc tìm nhị phân. Còn O(√c) hoặc O(√c · log c).
+- **Câu hỏi mở khóa:** dãy `0², 1², 2², ..., ⌊√c⌋²` là một **mảng đã sắp xếp**, và ta đang tìm hai phần tử (được phép trùng nhau) có tổng bằng `c`. Đây chính là Two Sum trên mảng đã sắp xếp!
+- Vì thế dùng **hai con trỏ**: `a` từ 0 đi lên, `b` từ `⌊√c⌋` đi xuống. Tổng nhỏ quá thì chỉ có cách tăng `a`; lớn quá thì chỉ có cách giảm `b`. Mỗi bước loại bỏ hẳn một giá trị, nên không bỏ sót nghiệm nào.
+- Điều kiện dừng là `a <= b` (không phải `a < b`), vì `a = b` là hợp lệ, ví dụ `2 = 1² + 1²`.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ trên mảng đã sắp xếp (xem [1. Two Sum](01-mang-va-bang-bam.md#p0001) và bản đã sắp xếp của nó).
+- Căn bậc hai nguyên, như [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069); cẩn thận sai số khi dùng `sqrt` của số thực.
+- Tràn số: `a² + b²` có thể vượt 2³¹ - 1, cần kiểu 64 bit trong C#.
+
+### Ý tưởng và sơ đồ
+
+Theo dõi hai con trỏ với `c = 13` (`⌊√13⌋ = 3`):
+
+```mermaid
+flowchart LR
+    S["a = 0, b = 3<br/>0 + 9 = 9 < 13"] -- "tăng a" --> A["a = 1, b = 3<br/>1 + 9 = 10 < 13"]
+    A -- "tăng a" --> B["a = 2, b = 3<br/>4 + 9 = 13"]
+    B --> R(["Tìm thấy: true"])
+```
+
+Quy tắc dịch chuyển ở mỗi bước:
+
+```mermaid
+flowchart TD
+    X["s = a² + b²"] --> Q{"So sánh s với c"}
+    Q -- "s = c" --> T(["Trả về true"])
+    Q -- "s < c" --> UA["a = a + 1<br/>(cần tổng lớn hơn)"]
+    Q -- "s > c" --> DB["b = b - 1<br/>(cần tổng nhỏ hơn)"]
+    UA --> C{"a <= b?"}
+    DB --> C
+    C -- "Có" --> X
+    C -- "Không" --> F(["Trả về false"])
+```
+
+Vì sao an toàn khi tăng `a` lúc tổng nhỏ? Với `a` hiện tại, `b` đang là giá trị lớn nhất còn lại, nên mọi `b' ≤ b` đều cho tổng còn nhỏ hơn. Vậy `a` này không thể nằm trong nghiệm, bỏ nó đi là đúng. Lập luận đối xứng cho việc giảm `b`.
+
+### Các bước giải
+
+1. Đặt `a = 0`, `b = ⌊√c⌋` (tính căn nguyên chính xác, chỉnh lại nếu `sqrt` số thực lệch một đơn vị).
+2. Trong khi `a <= b`: tính `s = a² + b²`.
+3. Nếu `s == c` thì trả về `true`; nếu `s < c` tăng `a`; ngược lại giảm `b`.
+4. Hai con trỏ vượt nhau mà chưa thấy thì trả về `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(√c), mỗi bước dịch một con trỏ và có tổng cộng khoảng √c vị trí.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhận ra "mảng ẩn đã sắp xếp": dãy bình phương, dãy tổng tiền tố dương... đều có thể dùng hai con trỏ dù không có mảng nào được cho sẵn.
+- Hai con trỏ đúng vì mỗi bước **loại bỏ** một ứng viên một cách chắc chắn; hãy tập chứng minh điều này thay vì chỉ nhớ mẫu.
+- Cẩn thận tràn số khi bình phương và sai số khi lấy căn của số thực.
+- Có lời giải toán học (định lý Fermat về tổng hai bình phương: mọi thừa số nguyên tố dạng `4k + 3` phải có số mũ chẵn), nhưng hai con trỏ dễ nghĩ ra hơn trong phỏng vấn.
+
+### Bài nâng cao gợi ý
+
+- [167. Two Sum II - Input Array Is Sorted](#p0167): mẫu hai con trỏ gốc trên mảng đã sắp xếp.
+- [367. Valid Perfect Square](05-toan-va-bit.md#p0367): kiểm tra số chính phương bằng tìm nhị phân, công cụ cho cách "cố định a".
+- [279. Perfect Squares](10-quy-hoach-dong.md#p0279): số bình phương ít nhất có tổng bằng n, mở rộng sang quy hoạch động.
+
+### Bài liên quan (cùng tag)
+
+- [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069) (Binary Search, Math)
+- [167. Two Sum II - Input Array Is Sorted](#p0167) (Binary Search, Two Pointers)
+- [189. Rotate Array](#p0189) (Math, Two Pointers)
+- [202. Happy Number](05-toan-va-bit.md#p0202) (Math, Two Pointers)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
+- [287. Find the Duplicate Number](#p0287) (Binary Search, Two Pointers)
+
+---
+
+## <a id="p0658"></a>658. Find K Closest Elements
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sliding Window, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-closest-elements/) · [Lời giải 4 ngôn ngữ](../../medium/0658-find-k-closest-elements/)
+
+### Bài toán hỏi gì
+
+Từ một mảng đã sắp xếp, lấy `k` giá trị gần `x` nhất và trả về theo thứ tự tăng dần. Nếu hai giá trị cách `x` bằng nhau thì ưu tiên giá trị nhỏ hơn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sắp xếp lại theo khoảng cách tới `x` rồi lấy `k` phần tử đầu, sau đó sắp xếp lại theo giá trị: O(n log n). Hoặc dùng heap kích thước `k`: O(n log k). Cả hai bỏ phí việc mảng **đã sắp xếp**.
+- **Quan sát 1:** kết quả luôn là một **đoạn liên tiếp** dài `k` trong mảng. Vậy câu hỏi thu gọn thành: đoạn bắt đầu ở đâu? Chỉ số đầu `lo` nằm trong `[0, n - k]`.
+- **Cách hai con trỏ:** bắt đầu với cả mảng, mỗi bước bỏ đầu nào xa `x` hơn cho đến khi còn `k` phần tử: O(n - k). Đã tốt, nhưng còn nhanh hơn được.
+- **Quan sát 2 (then chốt):** so sánh hai đoạn bắt đầu ở `mid` và `mid + 1`. Chúng chỉ khác nhau đúng một phần tử: `arr[mid]` (chỉ đoạn đầu có) và `arr[mid + k]` (chỉ đoạn sau có). Nếu `x - arr[mid] > arr[mid + k] - x` thì `arr[mid]` tệ hơn, điểm bắt đầu tốt nhất nằm **bên phải** `mid`. Ngược lại (kể cả hoà, vì ưu tiên số nhỏ) thì bắt đầu ở `mid` hoặc bên trái là đủ tốt.
+- Điều kiện này **đơn điệu** theo `mid`, nên tìm kiếm nhị phân trên vị trí bắt đầu: O(log(n - k)).
+- Viết **không dùng trị tuyệt đối** là cố ý: khi `x` nằm ngoài đoạn, `x - arr[mid]` có thể âm, và chính dấu đó cho hướng đúng; dùng `abs` sẽ sai với dữ liệu có phần tử lặp.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân dạng "tìm vị trí đầu tiên thoả điều kiện" ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035), [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034)).
+- Cửa sổ trượt kích thước cố định.
+- Hai con trỏ trên mảng đã sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+So sánh đoạn bắt đầu ở `mid` với đoạn dịch sang phải một ô:
+
+```mermaid
+flowchart TD
+    M["Ứng viên bắt đầu: mid"] --> C{"x - arr[mid] > arr[mid+k] - x ?"}
+    C -- "Đúng: arr[mid] xa hơn" --> R["lo = mid + 1<br/>(dịch cửa sổ sang phải)"]
+    C -- "Sai: arr[mid+k] xa hơn hoặc hoà" --> L["hi = mid<br/>(giữ hoặc dịch sang trái)"]
+    R --> LOOP{"lo < hi?"}
+    L --> LOOP
+    LOOP -- "Còn" --> M
+    LOOP -- "Hết" --> OUT(["Trả về arr[lo .. lo+k-1]"])
+```
+
+Ví dụ `arr = [1, 2, 3, 4, 5]`, `k = 4`, `x = 3`: `lo = 0`, `hi = 1`.
+
+```mermaid
+flowchart LR
+    A["lo=0, hi=1, mid=0<br/>so 3-1=2 với 5-3=2"] --> B["2 > 2 sai → hi = 0"]
+    B --> C(["lo = 0: [1, 2, 3, 4]"])
+```
+
+Hoà thì giữ bên trái, đúng với luật "ưu tiên giá trị nhỏ".
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - k`.
+2. Khi `lo < hi`: lấy `mid`; nếu `x - arr[mid] > arr[mid + k] - x` thì `lo = mid + 1`, ngược lại `hi = mid`.
+3. Trả về `k` phần tử bắt đầu từ `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log(n - k) + k): tìm kiếm cộng với sao chép kết quả.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án là một đoạn liên tiếp có độ dài cố định, hãy **tìm kiếm nhị phân trên điểm bắt đầu**.
+- So sánh hai ứng viên kề nhau, chúng chỉ khác nhau ở hai đầu, để có điều kiện đơn điệu.
+- Cẩn thận với luật hoà (tie-breaking) và với phần tử trùng lặp; viết điều kiện có dấu thay vì `abs`.
+- Khoảng tìm kiếm là `[0, n - k]`, không phải `[0, n - 1]`, để `mid + k` luôn hợp lệ.
+
+### Bài nâng cao gợi ý
+
+- [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): k điểm gần nhất khi dữ liệu không sắp xếp, dùng heap hoặc quickselect.
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): chọn phần tử thứ k, so sánh heap với quickselect.
+- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): tìm kiếm nhị phân trên giá trị đáp án, kết hợp hai con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p0680"></a>680. Valid Palindrome II
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-palindrome-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0680-valid-palindrome-ii/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi, hỏi có thể biến nó thành chuỗi đối xứng (palindrome) bằng cách xóa **tối đa một** ký tự hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử xóa từng ký tự (n cách), mỗi lần kiểm tra đối xứng mất O(n). Tổng O(n²).
+- **Quan sát:** kiểm tra đối xứng bằng hai con trỏ từ hai đầu đi vào. Chừng nào hai ký tự còn khớp, chúng chắc chắn được giữ lại; xóa chúng không giúp gì.
+- Tại **lần lệch đầu tiên** `s[i] != s[j]`, mọi cặp bên ngoài đã khớp, nên ký tự bị xóa **bắt buộc** là `s[i]` hoặc `s[j]`. Chỉ có hai khả năng.
+- Thử cả hai: phần giữa `s[i+1..j]` hoặc `s[i..j-1]` có đối xứng không. Vì chỉ được xóa một lần, hai lần kiểm tra này là kiểm tra thường, không rẽ nhánh thêm nữa.
+- Vì sao phải thử **cả hai** mà không chọn tham lam một bên? Ví dụ chuỗi dài trong bộ test: chỉ một trong hai cách bỏ đúng ký tự, bên còn lại sẽ lệch tiếp ở sâu bên trong.
+
+### Kiến thức cần có trước
+
+- Kiểm tra palindrome bằng hai con trỏ ([125. Valid Palindrome](#p0125)).
+- Lập luận "điểm lệch đầu tiên" để thu hẹp lựa chọn.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abca"`:
+
+```mermaid
+flowchart LR
+    A["i=0 'a', j=3 'a'<br/>khớp"] --> B["i=1 'b', j=2 'c'<br/>lệch"]
+    B --> C["Bỏ 'b': kiểm tra 'c'<br/>đối xứng"]
+    B --> D["Bỏ 'c': kiểm tra 'b'<br/>đối xứng"]
+    C --> R(["true"])
+    D --> R
+```
+
+Khung quyết định:
+
+```mermaid
+flowchart TD
+    S["i = 0, j = n - 1"] --> Q{"i < j?"}
+    Q -- "Không" --> T(["true: đã đối xứng"])
+    Q -- "Có" --> M{"s[i] == s[j]?"}
+    M -- "Có" --> N["i += 1, j -= 1"] --> Q
+    M -- "Không" --> TWO["isPal(i+1, j) hoặc isPal(i, j-1)"]
+    TWO --> R(["Kết quả"])
+```
+
+### Các bước giải
+
+1. Đặt `i = 0`, `j = n - 1`.
+2. Khi `i < j` và `s[i] == s[j]`, tiến hai con trỏ vào trong.
+3. Nếu gặp lệch, trả về `isPal(i + 1, j) || isPal(i, j - 1)`.
+4. Nếu hai con trỏ gặp nhau mà không lệch, trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt chính và tối đa hai lượt kiểm tra phần giữa.
+- **Bộ nhớ:** O(1), không tạo chuỗi con.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"điểm lệch đầu tiên"**: khi chỉ được sửa một lần, chỗ sai đầu tiên giới hạn lựa chọn xuống còn rất ít.
+- Khi có hai lựa chọn hợp lý, đừng tham lam chọn một: thử cả hai nếu chi phí mỗi lần chỉ là O(n).
+- Kiểm tra trên chỉ số thay vì cắt chuỗi con để giữ bộ nhớ O(1).
+- Nếu được xóa tối đa k ký tự, cách thử nhánh này nổ tổ hợp; khi đó cần quy hoạch động (dãy con đối xứng dài nhất).
+
+### Bài nâng cao gợi ý
+
+- [125. Valid Palindrome](#p0125): palindrome cơ bản với hai con trỏ, bỏ qua ký tự không phải chữ số/chữ cái.
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005): chuỗi con đối xứng dài nhất, mở rộng từ tâm.
+- [516. Longest Palindromic Subsequence](10-quy-hoach-dong.md#p0516): nền tảng DP cho phiên bản "xóa nhiều ký tự".
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm mọi chuỗi con đối xứng bằng mở rộng từ tâm.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [11. Container With Most Water](#p0011) (Greedy, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+
+---
+
+## <a id="p0696"></a>696. Count Binary Substrings
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-binary-substrings/) · [Lời giải 4 ngôn ngữ](../../easy/0696-count-binary-substrings/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chỉ gồm `0` và `1`. Đếm số chuỗi con có số `0` bằng số `1`, trong đó các `0` đứng liền nhau và các `1` đứng liền nhau (như `01`, `1100`, `000111`). Các chuỗi con giống nhau nhưng ở vị trí khác nhau được đếm riêng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi chuỗi con, kiểm tra điều kiện: O(n²) chuỗi con, mỗi chuỗi O(n) để kiểm tra, tổng O(n³). Quá chậm với n = 10⁵.
+- **Câu hỏi then chốt:** một chuỗi con hợp lệ **trông như thế nào**? Nó luôn có dạng `0...01...1` hoặc `1...10...0` với hai nửa dài bằng nhau. Điểm chuyển `0 → 1` (hoặc ngược lại) ở giữa phải là **ranh giới giữa hai khối** (run) liền kề trong chuỗi gốc.
+- Vậy chia chuỗi thành các **khối ký tự giống nhau liên tiếp**, ví dụ `00110011` thành các khối dài `2, 2, 2, 2`. Mọi chuỗi con hợp lệ nằm vắt qua đúng một ranh giới giữa hai khối kề nhau.
+- Hai khối kề nhau dài `p` và `q` cho ra bao nhiêu chuỗi con? Lấy `t` ký tự cuối của khối trước và `t` ký tự đầu của khối sau, với `t` từ 1 tới `min(p, q)`. Vậy đúng **`min(p, q)`** chuỗi.
+- Đáp án là tổng `min` của mọi cặp khối kề nhau. Chỉ cần nhớ độ dài khối trước và khối hiện tại, nên bộ nhớ O(1).
+
+### Kiến thức cần có trước
+
+- Mã hóa độ dài loạt (run-length): gom các ký tự giống nhau liên tiếp.
+- Đếm theo "điểm neo": gắn mỗi đối tượng cần đếm với một vị trí duy nhất để không đếm trùng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"0001110001"`: các khối là `000`, `111`, `000`, `1` với độ dài `3, 3, 3, 1`.
+
+```mermaid
+flowchart LR
+    A["000<br/>dài 3"] -- "min(3, 3) = 3" --> B["111<br/>dài 3"]
+    B -- "min(3, 3) = 3" --> C["000<br/>dài 3"]
+    C -- "min(3, 1) = 1" --> D["1<br/>dài 1"]
+    D --> T(["Tổng: 3 + 3 + 1 = 7"])
+```
+
+Ở ranh giới `000|111` có ba chuỗi: `01`, `0011`, `000111`. Ở ranh giới `000|1` chỉ có `01`, vì khối sau quá ngắn.
+
+Vòng lặp chỉ giữ hai số:
+
+```mermaid
+flowchart TD
+    S["prev = 0, cur = 1"] --> N{"s[i] == s[i-1]?"}
+    N -- "Có" --> I["cur += 1"]
+    N -- "Không" --> B["total += min(prev, cur)<br/>prev = cur, cur = 1"]
+    I --> E["i tiếp theo"]
+    B --> E
+    E --> F(["Hết chuỗi: total + min(prev, cur)"])
+```
+
+### Các bước giải
+
+1. `prev = 0`, `cur = 1`, `total = 0`.
+2. Với `i` từ 1: ký tự giống trước thì `cur += 1`; khác thì cộng `min(prev, cur)` vào `total`, rồi `prev = cur`, `cur = 1`.
+3. Cuối cùng cộng thêm `min(prev, cur)` cho cặp khối cuối và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt quét.
+- **Bộ nhớ:** O(1), chỉ ba biến.
+
+### Sau bài này bạn nên biết
+
+- Khi đối tượng cần đếm có cấu trúc "khối", hãy **nén chuỗi thành độ dài khối** trước khi nghĩ tiếp.
+- Đếm theo **điểm neo duy nhất** (ở đây là ranh giới giữa hai khối) giúp không đếm trùng và không bỏ sót.
+- Cạm bẫy: quên cộng cặp khối cuối cùng sau vòng lặp.
+
+### Bài nâng cao gợi ý
+
+- [485. Max Consecutive Ones](01-mang-va-bang-bam.md#p0485): luyện thao tác theo dõi độ dài khối.
+- [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/): khối được phép "lấp" k số 0, chuyển sang cửa sổ trượt.
+- [38. Count and Say](04-xu-ly-chuoi.md#p0038): mô tả chuỗi bằng độ dài khối, đúng tư duy run-length.
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm chuỗi con bằng cách mở rộng quanh một tâm, một kiểu "điểm neo" khác.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)

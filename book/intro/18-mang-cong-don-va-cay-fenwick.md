@@ -8,6 +8,7 @@ Rất nhiều câu hỏi trên mảng có dạng "tổng (hoặc số lượng) 
 - **Cộng dồn hai chiều và bao hàm loại trừ:** tổng hình chữ nhật = toàn khối trừ hai dải rồi cộng lại góc bị trừ hai lần ([[304]]).
 - **Bit thấp nhất `i & -i`:** cây Fenwick dùng nó để biết mỗi ô phụ trách bao nhiêu phần tử, nhảy lên khi cập nhật và nhảy xuống khi tính tổng.
 - **Nén giá trị:** khi giá trị lớn hoặc âm, sắp xếp các giá trị khác nhau rồi thay mỗi giá trị bằng thứ hạng của nó, để dùng làm chỉ số trong cây Fenwick ([[315]]).
+- **Cây phân đoạn (segment tree):** mỗi nút giữ thông tin (tổng, lớn nhất...) của một đoạn, hai con chia đôi đoạn đó. Hỏi và sửa một đoạn đều O(log n). Khi cần gán cả một đoạn, dùng thêm nhãn "lười" (lazy) để chỉ đẩy xuống khi thật sự cần ([[699|Falling Squares]]).
 - **Trộn trong merge sort để đếm cặp:** khi hai nửa đã có thứ tự, có thể đếm các cặp (một bên trái, một bên phải) thỏa điều kiện bằng hai con trỏ ([[327]]).
 
 ## Các mẫu tư duy thường gặp
@@ -17,6 +18,7 @@ Rất nhiều câu hỏi trên mảng có dạng "tổng (hoặc số lượng) 
 3. **Đếm "bao nhiêu phần tử đứng sau và nhỏ hơn":** duyệt từ phải sang trái, hỏi cây Fenwick số giá trị nhỏ hơn đã thấy, rồi thêm phần tử hiện tại vào cây ([[315]]).
 4. **Đếm đoạn có tổng trong khoảng:** đổi sang tiền tố, rồi đếm các cặp `P[j] - P[i]` nằm trong `[lower, upper]` bằng merge sort hoặc Fenwick ([[327]]).
 5. **Tiền tố kết hợp bảng băm:** đếm đoạn có tổng đúng bằng k bằng cách ghi số lần mỗi tổng tiền tố đã xuất hiện ([[560|Subarray Sum Equals K]]).
+6. **Cần lớn nhất hoặc gán cả đoạn thì dùng cây phân đoạn:** Fenwick chỉ hợp với phép có nghịch đảo như cộng. Với "lớn nhất trên đoạn" kèm "gán đoạn", cây phân đoạn có nhãn lười là công cụ tự nhiên, thường đi cùng nén tọa độ ([[699|Falling Squares]]).
 
 ```mermaid
 flowchart TD
@@ -26,4 +28,5 @@ flowchart TD
   A --> E{"Cần đếm cặp i < j<br/>thỏa điều kiện?"}
   E -- "So sánh giá trị" --> F["Nén giá trị + Fenwick,<br/>duyệt một chiều"]
   E -- "So sánh tổng tiền tố" --> G["Merge sort trên mảng tiền tố,<br/>đếm khi trộn"]
+  B -- "Có, sửa cả đoạn<br/>hoặc hỏi lớn nhất" --> H["Cây phân đoạn<br/>có nhãn lười"]
 ```

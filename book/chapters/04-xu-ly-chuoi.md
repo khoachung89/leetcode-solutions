@@ -66,6 +66,10 @@ flowchart TD
 | 537 | [Complex Number Multiplication](#p0537) | Trung bình | Parse both parts, apply (ac - bd) + (ad + bc)i |
 | 551 | [Student Attendance Record I](#p0551) | Dễ | One pass counting absences and the current late streak |
 | 591 | [Tag Validator](#p0591) | Khó | Left-to-right parser with a stack of open tags |
+| 606 | [Construct String from Binary Tree](#p0606) | Trung bình | Preorder DFS that keeps empty () only before a right child |
+| 640 | [Solve the Equation](#p0640) | Trung bình | Parse each side into (x coefficient, constant) |
+| 657 | [Robot Return to Origin](#p0657) | Dễ | Track the net displacement on both axes |
+| 686 | [Repeated String Match](#p0686) | Trung bình | KMP over the virtually repeated string |
 
 ---
 
@@ -138,7 +142,7 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 
 ### Bài nâng cao gợi ý
 
-- [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm số đoạn palindrome; cùng cách mở rộng từ tâm, mỗi bước mở rộng là một đoạn.
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm số đoạn palindrome; cùng cách mở rộng từ tâm, mỗi bước mở rộng là một đoạn.
 - [516. Longest Palindromic Subsequence](10-quy-hoach-dong.md#p0516): dãy con (không liên tiếp) nên phải dùng quy hoạch động.
 - [214. Shortest Palindrome](#p0214): thêm ký tự vào đầu chuỗi; giải đẹp bằng bảng LPS của KMP ([28. Find the Index of the First Occurrence in a String](#p0028)).
 - [131. Palindrome Partitioning](09-quay-lui.md#p0131): chia chuỗi thành các palindrome, kết hợp quay lui với bảng palindrome.
@@ -147,10 +151,10 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 
 - [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
 - [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (String, Two Pointers)
-- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Dynamic Programming, String)
 
 ---
 
@@ -394,16 +398,16 @@ flowchart TD
 - [459. Repeated Substring Pattern](#p0459): dùng `lps[m-1]` để biết chuỗi có lặp từ một khối nhỏ hơn không.
 - [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): đáp án chính là `lps` của phần tử cuối.
 - [214. Shortest Palindrome](#p0214): chạy hàm tiền tố trên `s + '#' + reverse(s)`.
-- [686. Repeated String Match](https://leetcode.com/problems/repeated-string-match/): lặp văn bản đủ số lần rồi tìm mẫu, kết hợp với so khớp nhanh.
+- [686. Repeated String Match](#p0686): lặp văn bản đủ số lần rồi tìm mẫu, kết hợp với so khớp nhanh.
 
 ### Bài liên quan (cùng tag)
 
+- [686. Repeated String Match](#p0686) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 - [5. Longest Palindromic Substring](#p0005) (String, Two Pointers)
 - [125. Valid Palindrome](02-hai-con-tro.md#p0125) (String, Two Pointers)
-- [151. Reverse Words in a String](02-hai-con-tro.md#p0151) (String, Two Pointers)
 
 ---
 
@@ -563,7 +567,7 @@ flowchart LR
 - [415. Add Strings](#p0415) (Math, Simulation, String)
 - [537. Complex Number Multiplication](#p0537) (Math, Simulation, String)
 - [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [640. Solve the Equation](#p0640) (Math, Simulation, String)
 
 ---
 
@@ -974,16 +978,16 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 - [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): chính là giá trị cuối của hàm thất bại, luyện KMP thuần túy.
 - [459. Repeated Substring Pattern](#p0459): dùng hàm thất bại để phát hiện chu kỳ của chuỗi.
 - [336. Palindrome Pairs](#p0336): ghép hai từ thành palindrome, phải xét tiền tố và hậu tố đối xứng của từng từ.
-- [647. Palindromic Substrings](https://leetcode.com/problems/palindromic-substrings/): đếm mọi đoạn đối xứng, cửa ngõ vào thuật toán Manacher.
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm mọi đoạn đối xứng, cửa ngõ vào thuật toán Manacher.
 
 ### Bài liên quan (cùng tag)
 
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [5. Longest Palindromic Substring](#p0005) (Manacher, String)
 - [336. Palindrome Pairs](#p0336) (Hash Function, String)
-- [535. Encode and Decode TinyURL](15-thiet-ke-cau-truc-du-lieu.md#p0535) (Hash Function, String)
 
 ---
 
@@ -1327,10 +1331,10 @@ Còn cặp `[2, 4]` (`"lls" + "sssll"` = `"llssssll"`) được tìm thấy khi 
 
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
+- [648. Replace Words](16-cay-tien-to-trie.md#p0648) (Array, Hash Table, String, Trie)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, String, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Hash Table, String)
-- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Hash Table, String, Trie)
 
 ---
 
@@ -1499,7 +1503,7 @@ flowchart TD
 - [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
 - [537. Complex Number Multiplication](#p0537) (Math, Simulation, String)
 - [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [640. Solve the Equation](#p0640) (Math, Simulation, String)
 
 ---
 
@@ -1735,17 +1739,17 @@ flowchart TD
 
 - [28. Find the Index of the First Occurrence in a String](#p0028): bài tìm chuỗi con, nơi KMP và hàm tiền tố xuất hiện lần đầu.
 - [214. Shortest Palindrome](#p0214): dùng hàm tiền tố trên `s + '#' + đảo(s)` để tìm tiền tố đối xứng dài nhất.
-- [686. Repeated String Match](https://leetcode.com/problems/repeated-string-match/): lặp một chuỗi bao nhiêu lần để chứa chuỗi kia, kết hợp tìm mẫu.
+- [686. Repeated String Match](#p0686): lặp một chuỗi bao nhiêu lần để chứa chuỗi kia, kết hợp tìm mẫu.
 - [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): hỏi thẳng đường biên dài nhất, chính là `pi[n - 1]`.
 
 ### Bài liên quan (cùng tag)
 
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (String, Z Algorithm)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 - [5. Longest Palindromic Substring](#p0005) (String)
-- [6. Zigzag Conversion](#p0006) (String)
 
 ---
 
@@ -2127,7 +2131,7 @@ flowchart TD
 
 - [43. Multiply Strings](#p0043): nhân hai số lớn dạng chuỗi, phần "toán" phức tạp hơn nhiều.
 - [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592): phân tích chuỗi phân số có dấu rồi cộng dồn.
-- [640. Solve the Equation](https://leetcode.com/problems/solve-the-equation/): phân tích biểu thức tuyến tính có dấu, gom hệ số.
+- [640. Solve the Equation](#p0640): phân tích biểu thức tuyến tính có dấu, gom hệ số.
 
 ### Bài liên quan (cùng tag)
 
@@ -2136,7 +2140,7 @@ flowchart TD
 - [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
 - [415. Add Strings](#p0415) (Math, Simulation, String)
 - [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [640. Solve the Equation](#p0640) (Math, Simulation, String)
 
 ---
 
@@ -2318,3 +2322,347 @@ sequenceDiagram
 - [224. Basic Calculator](07-ngan-xep.md#p0224) (Stack, String)
 - [227. Basic Calculator II](07-ngan-xep.md#p0227) (Stack, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Stack, String)
+
+---
+
+## <a id="p0606"></a>606. Construct String from Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** String, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-string-from-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0606-construct-string-from-binary-tree/)
+
+### Bài toán hỏi gì
+
+Chuyển một cây nhị phân thành chuỗi theo thứ tự tiền thứ tự (preorder): mỗi cây con được bọc trong một cặp ngoặc tròn, và bỏ đi mọi cặp ngoặc rỗng không cần thiết, miễn là từ chuỗi vẫn dựng lại được đúng cây.
+
+### Cách nghĩ
+
+- **Phần dễ:** tiền thứ tự cho ngay khuôn `giá_trị(trái)(phải)`. Viết đệ quy là xong.
+- **Phần cần suy nghĩ:** cặp ngoặc rỗng nào bỏ được? Hãy đặt mình vào vị trí người **đọc lại** chuỗi. Sau một giá trị, người đọc gặp 0, 1 hoặc 2 nhóm ngoặc.
+  - Không nhóm nào: nút lá. Vậy lá không cần ngoặc.
+  - Một nhóm: người đọc mặc định hiểu đó là **con trái**. Vậy thiếu con phải thì bỏ luôn, không mơ hồ.
+  - Nếu thiếu con trái nhưng có con phải mà ta bỏ `()`, người đọc sẽ tưởng con phải là con trái. Vì thế đây là **trường hợp duy nhất** phải giữ `()` rỗng.
+- Bài học: khi thiết kế một định dạng tuần tự hóa (serialization), hãy kiểm tra tính **giải mã được duy nhất** từ góc nhìn của bộ đọc.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo tiền thứ tự (đệ quy).
+- Xây chuỗi hiệu quả: gom vào danh sách / `StringBuilder` rồi nối một lần, tránh nối chuỗi liên tục tốn O(n²).
+
+### Ý tưởng và sơ đồ
+
+Quy tắc quyết định cho mỗi nút:
+
+```mermaid
+flowchart TD
+    N["Ghi giá trị nút"] --> L{"Là lá?"}
+    L -- "Có" --> X(["Xong, không ngoặc"])
+    L -- "Không" --> A["Ghi '(' + cây trái + ')'<br/>(giữ cả khi trái rỗng)"]
+    A --> R{"Có con phải?"}
+    R -- "Có" --> B["Ghi '(' + cây phải + ')'"]
+    R -- "Không" --> X
+    B --> X
+```
+
+Hai ví dụ cho thấy sự khác biệt:
+
+```mermaid
+flowchart LR
+    subgraph T1["Cây [1,2,3,4]"]
+      A1["1"] --> B1["2"]
+      A1 --> C1["3"]
+      B1 --> D1["4 (con trái)"]
+    end
+    subgraph T2["Cây [1,2,3,null,4]"]
+      A2["1"] --> B2["2"]
+      A2 --> C2["3"]
+      B2 --> D2["4 (con phải)"]
+    end
+    T1 --> S1(["1(2(4))(3)"])
+    T2 --> S2(["1(2()(4))(3)"])
+```
+
+Ở cây thứ hai, nút 2 không có con trái nên phải ghi `()` trước `(4)` để giữ 4 ở bên phải.
+
+### Các bước giải
+
+1. Nếu cây rỗng, trả về chuỗi rỗng.
+2. Hàm đệ quy `build(node)`: ghi giá trị; nếu là lá thì dừng.
+3. Ghi `(`, gọi `build` cho con trái nếu có, ghi `)`.
+4. Nếu có con phải: ghi `(`, gọi `build` cho con phải, ghi `)`.
+5. Nối các mảnh lại thành kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được ghi một lần, mỗi nút sinh tối đa 4 ký tự ngoặc.
+- **Bộ nhớ:** O(h) cho ngăn xếp đệ quy (h là chiều cao cây), cộng O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Tuần tự hóa cây = duyệt cây + quy ước đánh dấu chỗ trống. Câu hỏi luôn là: thông tin nào **bắt buộc** để giải mã duy nhất?
+- Số âm vẫn ổn vì dấu `-` không trùng với ký tự ngoặc.
+- Gom mảnh rồi nối một lần là thói quen tốt cho mọi bài sinh chuỗi lớn.
+
+### Bài nâng cao gợi ý
+
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297): tự thiết kế cả bộ mã hóa lẫn bộ giải mã.
+- [331. Verify Preorder Serialization of a Binary Tree](#p0331): kiểm tra một chuỗi tiền thứ tự có hợp lệ không mà không dựng cây.
+- [652. Find Duplicate Subtrees](13-cay-nhi-phan.md#p0652): dùng chuỗi tuần tự hóa của cây con làm khóa băm để tìm cây con trùng.
+
+### Bài liên quan (cùng tag)
+
+- [257. Binary Tree Paths](13-cay-nhi-phan.md#p0257) (Binary Tree, Depth-First Search, String, Tree)
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Depth-First Search, String, Tree)
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Tree, Depth-First Search, String, Tree)
+- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p0640"></a>640. Solve the Equation
+
+**Độ khó:** Trung bình · **Tag:** Math, String, Simulation, Linear Algebra · [Đề bài trên LeetCode](https://leetcode.com/problems/solve-the-equation/) · [Lời giải 4 ngôn ngữ](../../medium/0640-solve-the-equation/)
+
+### Bài toán hỏi gì
+
+Cho một phương trình bậc nhất ẩn `x` viết dưới dạng chuỗi (gồm số nguyên, hạng tử `x`, dấu `+`, `-` và một dấu `=`). Trả về `x=<giá trị>` nếu có nghiệm nguyên duy nhất, `Infinite solutions` nếu mọi `x` đều thỏa, `No solution` nếu không có nghiệm.
+
+### Cách nghĩ
+
+- Đây là bài **phân tích chuỗi** khoác áo toán. Phần toán rất đơn giản; phần khó là đọc đúng các hạng tử như `x`, `-x`, `0x`, `12x`, `-3`.
+- **Quan sát:** mỗi vế của phương trình bậc nhất, dù dài đến đâu, đều rút gọn được thành `a·x + b`. Vậy chỉ cần một hàm đọc một vế và trả về cặp (hệ số của `x`, hằng số).
+- Chuyển vế: `a₁·x + b₁ = a₂·x + b₂` tương đương `(a₁ - a₂)·x = b₂ - b₁`, đặt là `A·x = B`. Ba trường hợp:
+  - `A ≠ 0`: nghiệm duy nhất `B / A` (đề bảo đảm là số nguyên).
+  - `A = 0` và `B = 0`: vô số nghiệm.
+  - `A = 0` và `B ≠ 0`: vô nghiệm.
+- **Cách đọc một vế:** mỗi hạng tử có dạng `[dấu][chữ số][x]`. Đọc dấu (nếu có), đọc dãy chữ số, rồi xem ký tự kế tiếp có phải `x` không. Bẫy: `x` không có chữ số nghĩa là hệ số 1, còn `0x` là hệ số 0 (không được coi chuỗi số rỗng và số 0 là một).
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi bằng chỉ số và đọc số nhiều chữ số, như [8. String to Integer (atoi)](#p0008).
+- Giải phương trình bậc nhất và biện luận theo hệ số.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `x+5-3+x=6+x-2`:
+
+```mermaid
+flowchart LR
+    E["x+5-3+x = 6+x-2"] --> L["Vế trái: 2x + 2"]
+    E --> R["Vế phải: 1x + 4"]
+    L --> AB["A = 2 - 1 = 1<br/>B = 4 - 2 = 2"]
+    R --> AB
+    AB --> OUT(["x=2"])
+```
+
+Máy trạng thái đọc một hạng tử:
+
+```mermaid
+flowchart TD
+    S["Vị trí i"] --> SG{"Ký tự là + hoặc -?"}
+    SG -- "Có" --> SG1["Ghi dấu, i++"]
+    SG -- "Không" --> SG2["Dấu +"]
+    SG1 --> D["Đọc hết các chữ số"]
+    SG2 --> D
+    D --> X{"Ký tự tiếp theo là x?"}
+    X -- "Có" --> CX["hệ số += dấu · (số, hoặc 1 nếu không có chữ số)"]
+    X -- "Không" --> CC["hằng số += dấu · số"]
+    CX --> S
+    CC --> S
+```
+
+### Các bước giải
+
+1. Tách chuỗi tại dấu `=` thành vế trái và vế phải.
+2. Đọc mỗi vế thành `(a, b)` theo máy trạng thái trên.
+3. Tính `A = a_trái - a_phải`, `B = b_phải - b_trái`.
+4. Biện luận ba trường hợp và trả về chuỗi tương ứng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), duyệt chuỗi một lần.
+- **Bộ nhớ:** O(1) ngoài hai chuỗi con sau khi tách.
+
+### Sau bài này bạn nên biết
+
+- Với bài phân tích biểu thức, hãy **chuẩn hóa** sớm: rút mỗi phần về một dạng nhỏ gọn (ở đây là cặp `(a, b)`), rồi xử lý toán trên dạng đó.
+- Phân biệt "không có chữ số" với "chữ số 0" là lỗi kinh điển khi đọc hệ số.
+- Kiểm thử các trường hợp biên: `x=x`, `0x=0`, `-x=-1`, hằng số chỉ ở một vế.
+
+### Bài nâng cao gợi ý
+
+- [224. Basic Calculator](07-ngan-xep.md#p0224): phân tích biểu thức có ngoặc và dấu, cần ngăn xếp.
+- [227. Basic Calculator II](07-ngan-xep.md#p0227): thêm nhân chia và thứ tự ưu tiên toán tử.
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592): cùng kỹ thuật đọc từng hạng tử có dấu, nhưng với phân số.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Math, Simulation, String)
+- [67. Add Binary](#p0067) (Math, Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
+- [415. Add Strings](#p0415) (Math, Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Math, Simulation, String)
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
+
+---
+
+## <a id="p0657"></a>657. Robot Return to Origin
+
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/robot-return-to-origin/) · [Lời giải 4 ngôn ngữ](../../easy/0657-robot-return-to-origin/)
+
+### Bài toán hỏi gì
+
+Một robot xuất phát ở gốc toạ độ và đi theo một chuỗi lệnh lên, xuống, trái, phải (mỗi lệnh một bước). Hỏi cuối cùng robot có quay về đúng điểm xuất phát không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng bước, ghi lại toạ độ. Cách này đã là O(n) và hoàn toàn ổn.
+- **Quan sát:** **thứ tự** các lệnh không quan trọng, chỉ **độ dời tổng** mới quan trọng. Mỗi `U` triệt tiêu một `D`, mỗi `R` triệt tiêu một `L`.
+- Vì vậy chỉ cần hai biến đếm `x`, `y` (hoặc đếm số lần mỗi ký tự): về gốc khi và chỉ khi `#U = #D` và `#L = #R`.
+- Bài học tư duy: trước khi mô phỏng, hãy hỏi "kết quả phụ thuộc vào **cái gì**?" Ở đây nó chỉ phụ thuộc số lượng từng loại lệnh, nên ta có thể bỏ qua đường đi chi tiết.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi ký tự.
+- Hệ toạ độ hai chiều, vectơ dịch chuyển.
+
+### Ý tưởng và sơ đồ
+
+Chuỗi `"RRDDLLUU"`, theo dõi `(x, y)`:
+
+```mermaid
+flowchart LR
+    S["(0, 0)"] --> A["RR → (2, 0)"]
+    A --> B["DD → (2, -2)"]
+    B --> C["LL → (0, -2)"]
+    C --> D["UU → (0, 0)"]
+    D --> R(["Về gốc: đúng"])
+```
+
+Xử lý mỗi lệnh:
+
+```mermaid
+flowchart TD
+    M["Lệnh m"] --> Q{"m là gì?"}
+    Q -- "U" --> U["y = y + 1"]
+    Q -- "D" --> D["y = y - 1"]
+    Q -- "R" --> R["x = x + 1"]
+    Q -- "L" --> L["x = x - 1"]
+```
+
+Cuối cùng kiểm tra `x == 0` và `y == 0`.
+
+### Các bước giải
+
+1. Khởi tạo `x = 0`, `y = 0`.
+2. Duyệt từng lệnh, cập nhật `x` hoặc `y`.
+3. Trả về `x == 0 && y == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt qua chuỗi.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài mô phỏng chỉ cần **trạng thái cuối**, và trạng thái cuối nhiều khi là tổng các bước, không phụ thuộc thứ tự (tính giao hoán).
+- Đếm tần suất là một cách nén thông tin: từ cả chuỗi chỉ cần 4 con số.
+- Mẹo nhanh: chuỗi có độ dài lẻ thì chắc chắn không về gốc được (mỗi lần về cần số bước chẵn).
+
+### Bài nâng cao gợi ý
+
+- [874. Walking Robot Simulation](https://leetcode.com/problems/walking-robot-simulation/): robot có hướng quay và vật cản, phải mô phỏng thật.
+- [1041. Robot Bounded In Circle](https://leetcode.com/problems/robot-bounded-in-circle/): lặp lại chuỗi lệnh vô hạn lần, hỏi robot có bị giới hạn trong một vòng tròn không.
+- [1496. Path Crossing](https://leetcode.com/problems/path-crossing/): hỏi đường đi có đi qua một điểm hai lần không, khi đó thứ tự lại quan trọng.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Simulation, String)
+- [67. Add Binary](#p0067) (Simulation, String)
+- [68. Text Justification](#p0068) (Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Simulation, String)
+- [415. Add Strings](#p0415) (Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Simulation, String)
+
+---
+
+## <a id="p0686"></a>686. Repeated String Match
+
+**Độ khó:** Trung bình · **Tag:** String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/repeated-string-match/) · [Lời giải 4 ngôn ngữ](../../medium/0686-repeated-string-match/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi `a` và `b`. Hỏi cần ghép ít nhất bao nhiêu bản sao của `a` nối đuôi nhau để `b` trở thành một chuỗi con của kết quả; nếu không thể thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** cứ nối thêm `a` và gọi hàm tìm chuỗi con cho đến khi tìm thấy. Nhưng dừng khi nào để kết luận `-1`? Nếu không có giới hạn, vòng lặp có thể chạy mãi.
+- **Câu hỏi then chốt:** nếu `b` xuất hiện trong chuỗi vô hạn `aaaa...` thì nó **bắt đầu ở đâu**? Chuỗi vô hạn tuần hoàn với chu kỳ `|a|`, nên mọi lần xuất hiện bắt đầu ở vị trí `p` đều có bản sao bắt đầu ở `p mod |a|`. Vậy chỉ cần xét các điểm bắt đầu **trong bản sao đầu tiên** của `a`.
+- Hệ quả: lần xuất hiện sớm nhất kết thúc trước chỉ số `|a| + |b|`. Chỉ cần tìm trong tiền tố dài `|a| + |b|` của chuỗi vô hạn; không thấy thì chắc chắn `-1`. Đây cũng là lý do lời giải quen thuộc "thử `ceil(|b|/|a|)` và thêm một bản sao" là đủ.
+- Lần xuất hiện kết thúc ở chỉ số `i` cần `i / |a| + 1` bản sao (chia lấy phần nguyên). Lần xuất hiện **sớm nhất** cho số bản sao ít nhất.
+- **Chọn công cụ tìm kiếm:** hàm tìm chuỗi con có sẵn thường đủ nhanh, nhưng trong trường hợp xấu (như `a = "aaa...ab"`) có thể chậm. **KMP** đảm bảo O(|a| + |b|). Hơn nữa KMP đọc văn bản từng ký tự một, nên ta đọc ký tự thứ `i` là `a[i % |a|]` mà **không cần dựng** chuỗi lặp.
+
+### Kiến thức cần có trước
+
+- Tìm chuỗi con và thuật toán KMP với bảng "tiền tố cũng là hậu tố" ([28. Find the Index of the First Occurrence in a String](#p0028)).
+- Phép chia lấy dư để đi vòng trên một chuỗi tuần hoàn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `a = "abcd"`, `b = "cdabcdab"`. Chuỗi vô hạn là `abcd|abcd|abcd|...`; `b` bắt đầu ở chỉ số 2 (trong bản sao đầu) và kết thúc ở chỉ số 9.
+
+```mermaid
+flowchart LR
+    C1["Bản sao 1<br/>chỉ số 0..3<br/>ab[cd]"] --> C2["Bản sao 2<br/>chỉ số 4..7<br/>[abcd]"]
+    C2 --> C3["Bản sao 3<br/>chỉ số 8..11<br/>[ab]cd"]
+    C3 --> R(["Khớp kết thúc ở i = 9<br/>9 / 4 + 1 = 3 bản sao"])
+```
+
+Vòng lặp KMP trên văn bản "ảo":
+
+```mermaid
+flowchart TD
+    S["i = 0, j = 0"] --> L{"i < |a| + |b|?"}
+    L -- "Không" --> NO(["Trả về -1"])
+    L -- "Có" --> CH["c = a[i mod |a|]"]
+    CH --> FB["Khi j > 0 và c khác b[j]:<br/>j = fail[j - 1]"]
+    FB --> EQ{"c == b[j]?"}
+    EQ -- "Có" --> INC["j = j + 1"]
+    EQ -- "Không" --> FULL
+    INC --> FULL{"j == |b|?"}
+    FULL -- "Có" --> YES(["Trả về i / |a| + 1"])
+    FULL -- "Không" --> NX["i = i + 1"] --> L
+```
+
+### Các bước giải
+
+1. Dựng bảng `fail` của `b`: `fail[i]` là độ dài tiền tố dài nhất của `b[0..i]` đồng thời là hậu tố.
+2. Duyệt `i` từ 0 đến `|a| + |b| - 1`, ký tự hiện tại là `a[i % |a|]`, cập nhật `j` theo KMP.
+3. Khi `j == |b|`, trả về `i // |a| + 1`.
+4. Hết vòng mà chưa khớp thì trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|a| + |b|): dựng bảng O(|b|), quét văn bản O(|a| + |b|).
+- **Bộ nhớ:** O(|b|) cho bảng `fail`, không dựng chuỗi lặp.
+
+### Sau bài này bạn nên biết
+
+- Với cấu trúc **tuần hoàn**, hãy dùng tính tuần hoàn để **giới hạn không gian tìm kiếm** (chỉ xét điểm bắt đầu trong một chu kỳ).
+- Thuật toán xử lý văn bản theo luồng như KMP cho phép làm việc với văn bản "ảo" qua phép chia lấy dư, tiết kiệm bộ nhớ.
+- Cạm bẫy: chỉ thử đúng `ceil(|b|/|a|)` bản sao là thiếu; `b` có thể bắt đầu giữa bản sao đầu và cần thêm một bản nữa.
+
+### Bài nâng cao gợi ý
+
+- [28. Find the Index of the First Occurrence in a String](#p0028): bài gốc về tìm chuỗi con, nơi luyện KMP.
+- [459. Repeated Substring Pattern](#p0459): kiểm tra chuỗi có phải do một khúc lặp lại tạo thành, cũng dựa vào tính tuần hoàn và bảng KMP.
+- [214. Shortest Palindrome](#p0214): dùng bảng tiền tố-hậu tố của KMP trên chuỗi ghép.
+- [1044. Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/): bài khó hơn về chuỗi con lặp lại, dùng băm lăn kết hợp tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)

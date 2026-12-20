@@ -59,6 +59,7 @@ flowchart TD
 | 441 | [Arranging Coins](#p0441) | Dễ | Binary search on the number of full rows |
 | 483 | [Smallest Good Base](#p0483) | Khó | Try each digit count, binary search the base |
 | 540 | [Single Element in a Sorted Array](#p0540) | Trung bình | Binary search on even indices by pair alignment |
+| 668 | [Kth Smallest Number in Multiplication Table](#p0668) | Khó | Binary search on the answer, counting entries <= mid row by row |
 
 ---
 
@@ -1316,17 +1317,17 @@ flowchart LR
 
 - [240. Search a 2D Matrix II](#p0240): đường đi bậc thang để tìm một giá trị.
 - [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373): bảng tổng có hàng/cột tăng, giải bằng heap.
-- [668. Kth Smallest Number in Multiplication Table](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/): cùng kỹ thuật tìm nhị phân trên giá trị với bảng cửu chương.
+- [668. Kth Smallest Number in Multiplication Table](#p0668): cùng kỹ thuật tìm nhị phân trên giá trị với bảng cửu chương.
 - [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): tìm nhị phân trên giá trị kết hợp hai con trỏ để đếm.
 
 ### Bài liên quan (cùng tag)
 
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
 - [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
-- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1740,3 +1741,89 @@ flowchart TD
 - [35. Search Insert Position](#p0035) (Array, Binary Search)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
 - [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0668"></a>668. Kth Smallest Number in Multiplication Table
+
+**Độ khó:** Khó · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/) · [Lời giải 4 ngôn ngữ](../../hard/0668-kth-smallest-number-in-multiplication-table/)
+
+### Bài toán hỏi gì
+
+Tưởng tượng bảng cửu chương cỡ `m × n`, ô ở hàng `i`, cột `j` chứa `i * j`. Nếu viết mọi ô ra thành một dãy tăng dần (giữ cả giá trị lặp), số đứng ở vị trí thứ `k` là bao nhiêu?
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh hết `m * n` số rồi sắp xếp, hoặc dùng heap lấy dần `k` số nhỏ nhất. Bảng có thể lên tới 9 × 10^8 ô, nên cả hai cách đều không khả thi về thời gian lẫn bộ nhớ.
+- **Đổi câu hỏi:** thay vì hỏi "số thứ `k` là gì?", hãy hỏi ngược lại: *với một giá trị `x` cho trước, có bao nhiêu ô `≤ x`?* Câu hỏi này lại rất dễ. Hàng `i` là dãy `i, 2i, ..., n·i`, nên số ô `≤ x` trong hàng đó là `min(x / i, n)` (chia lấy phần nguyên). Cộng qua mọi hàng mất O(m).
+- Hàm đếm `count(x)` **không giảm** khi `x` tăng. Đây chính là dấu hiệu của **tìm kiếm nhị phân trên đáp án**: đáp án là giá trị `x` **nhỏ nhất** mà `count(x) ≥ k`.
+- Một băn khoăn tự nhiên: `x` tìm được có chắc là một ô thật của bảng không? Có. `count(x)` chỉ thay đổi tại những giá trị có trong bảng; nếu `x` không nằm trong bảng thì `count(x - 1) = count(x)`, mâu thuẫn với việc `x` là nhỏ nhất.
+- Mẹo nhỏ: đổi để `m` là cạnh ngắn hơn, vòng lặp đếm chạy theo cạnh ngắn.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân cổ điển và biến thể "tìm vị trí đầu tiên thỏa điều kiện" ([35. Search Insert Position](#p0035), [34. Find First and Last Position of Element in Sorted Array](#p0034)).
+- Ý tưởng tìm kiếm nhị phân trên **giá trị** thay vì trên chỉ số.
+- Phép chia nguyên và đếm bội số: trong `1..x` có `x / i` bội của `i`.
+
+### Ý tưởng và sơ đồ
+
+Với `m = 3`, `n = 3`, `k = 5`, bảng là `1 2 3 / 2 4 6 / 3 6 9`, dãy sắp xếp `1 2 2 3 3 4 6 6 9`, đáp án là 3.
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = 9"] --> M1["mid = 5<br/>đếm: 3 + 2 + 1 = 6 ≥ 5<br/>hi = 5"]
+    M1 --> M2["mid = 3<br/>đếm: 3 + 1 + 1 = 5 ≥ 5<br/>hi = 3"]
+    M2 --> M3["mid = 2<br/>đếm: 2 + 1 + 0 = 3 < 5<br/>lo = 3"]
+    M3 --> R(["lo = hi = 3: đáp án"])
+```
+
+Hàm đếm cho một giá trị `mid` đi qua từng hàng:
+
+```mermaid
+flowchart LR
+    X["mid"] --> R1["Hàng 1: min(mid / 1, n)"]
+    X --> R2["Hàng 2: min(mid / 2, n)"]
+    X --> R3["Hàng i: min(mid / i, n)"]
+    R1 --> C{"Tổng ≥ k?"}
+    R2 --> C
+    R3 --> C
+    C -- "Có" --> H["Đáp án ≤ mid: hi = mid"]
+    C -- "Không" --> L["Đáp án > mid: lo = mid + 1"]
+```
+
+### Các bước giải
+
+1. Nếu `m > n` thì đổi chỗ để `m` nhỏ hơn.
+2. Đặt `lo = 1`, `hi = m * n`.
+3. Khi `lo < hi`: lấy `mid`, tính `count = Σ min(mid / i, n)` với `i` từ 1 tới `m`.
+4. Nếu `count ≥ k` thì `hi = mid`, ngược lại `lo = mid + 1`.
+5. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(min(m, n) · log(m·n)): khoảng 30 bước nhị phân, mỗi bước đếm qua cạnh ngắn.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Tìm kiếm nhị phân trên đáp án**: khi không liệt kê được các ứng viên nhưng *kiểm tra/đếm* được "có bao nhiêu phần tử ≤ x", hãy tìm nhị phân trên `x`.
+- Phải chọn đúng biến thể "nhỏ nhất thỏa điều kiện" (`hi = mid` chứ không phải `hi = mid - 1`) để đáp án rơi đúng vào một giá trị có thật.
+- Cẩn thận tràn số: `m * n` có thể tới 9 × 10^8, vẫn vừa `int` 32 bit, nhưng `lo + hi` nên viết thành `lo + (hi - lo) / 2`.
+- Ma trận có hàng và cột đều tăng (như bảng cửu chương) luôn đếm được "số phần tử ≤ x" nhanh, đó là chìa khóa của cả một họ bài.
+
+### Bài nâng cao gợi ý
+
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378): cùng ý tưởng nhưng ma trận tùy ý đã sắp theo hàng và cột, đếm bằng cách đi bậc thang.
+- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): tìm nhị phân trên khoảng cách, đếm số cặp bằng hai con trỏ.
+- [786. K-th Smallest Prime Fraction](https://leetcode.com/problems/k-th-smallest-prime-fraction/): tìm nhị phân trên giá trị thực, đếm số phân số ≤ x.
+- [410. Split Array Largest Sum](#p0410): một bài kinh điển khác về tìm kiếm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [69. Sqrt(x)](#p0069) (Binary Search, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
+- [367. Valid Perfect Square](05-toan-va-bit.md#p0367) (Binary Search, Math)
+- [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
+- [441. Arranging Coins](#p0441) (Binary Search, Math)
+- [483. Smallest Good Base](#p0483) (Binary Search, Math)

@@ -104,6 +104,12 @@ flowchart TD
 | 592 | [Fraction Addition and Subtraction](#p0592) | Trung bình | Parse fractions and keep a reduced running sum with gcd |
 | 593 | [Valid Square](#p0593) | Trung bình | Sort the six squared pairwise distances |
 | 598 | [Range Addition II](#p0598) | Dễ | Intersect the rectangles: min rows times min columns |
+| 628 | [Maximum Product of Three Numbers](#p0628) | Dễ | One pass tracking the three largest and two smallest values |
+| 667 | [Beautiful Arrangement II](#p0667) | Trung bình | Constructive: ascending prefix, then a low-high zigzag for k distinct gaps |
+| 670 | [Maximum Swap](#p0670) | Trung bình | Greedy: first digit that has a bigger digit later, swapped with that digit's last copy |
+| 672 | [Bulb Switcher II](#p0672) | Trung bình | Only button parities matter; enumerate the 16 parity choices on the first 6 bulbs |
+| 679 | [24 Game](#p0679) | Khó | Backtracking: merge any two numbers with any operation until one value is left |
+| 693 | [Binary Number with Alternating Bits](#p0693) | Dễ | XOR with a shifted copy, then all-ones test |
 
 ---
 
@@ -2016,7 +2022,7 @@ Hai bản sao của cùng một giá trị luôn đi cùng nhánh, nên chúng t
 - [136. Single Number](#p0136): bài gốc, một số lẻ loi, XOR toàn mảng.
 - [137. Single Number II](#p0137): mọi số xuất hiện ba lần, cần đếm bit theo mod 3 thay vì XOR.
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268): XOR chỉ số với giá trị để tìm số thiếu.
-- [645. Set Mismatch](https://leetcode.com/problems/set-mismatch/): một số bị lặp và một số bị thiếu; có thể giải bằng đúng mẹo tách theo bit của bài này.
+- [645. Set Mismatch](01-mang-va-bang-bam.md#p0645): một số bị lặp và một số bị thiếu; có thể giải bằng đúng mẹo tách theo bit của bài này.
 
 ### Bài liên quan (cùng tag)
 
@@ -2257,12 +2263,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Bit Manipulation, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, String)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
 - [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
-- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
 
 ---
 
@@ -2329,7 +2335,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [672. Bulb Switcher II](https://leetcode.com/problems/bulb-switcher-ii/): biến thể với bốn thao tác, cũng giải bằng quan sát chu kỳ thay vì mô phỏng.
+- [672. Bulb Switcher II](#p0672): biến thể với bốn thao tác, cũng giải bằng quan sát chu kỳ thay vì mô phỏng.
 - [204. Count Primes](#p0204): sàng Eratosthenes, cùng cấu trúc "mỗi bước chạm các bội số".
 - [367. Valid Perfect Square](#p0367): kiểm tra số chính phương bằng tìm nhị phân, không dùng `sqrt`.
 
@@ -2575,8 +2581,8 @@ Mũi tên đi từ `i >> 1` tới `i`. Mỗi số chẵn có cùng số bit vớ
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Dynamic Programming)
 - [473. Matchsticks to Square](09-quay-lui.md#p0473) (Bit Manipulation, Dynamic Programming)
 - [526. Beautiful Arrangement](09-quay-lui.md#p0526) (Bit Manipulation, Dynamic Programming)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Bit Manipulation, Dynamic Programming)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Dynamic Programming)
 
 ---
 
@@ -2891,10 +2897,10 @@ flowchart TD
 
 - [149. Max Points on a Line](#p0149) (Euclidean Algorithm, Greatest Common Divisor, Math)
 - [592. Fraction Addition and Subtraction](#p0592) (Euclidean Algorithm, Greatest Common Divisor, Math)
+- [672. Bulb Switcher II](#p0672) (Breadth-First Search, Depth-First Search, Math)
 - [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
 - [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Breadth-First Search, Depth-First Search)
 - [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Breadth-First Search, Depth-First Search)
-- [111. Minimum Depth of Binary Tree](13-cay-nhi-phan.md#p0111) (Breadth-First Search, Depth-First Search)
 
 ---
 
@@ -2962,7 +2968,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069): lấy phần nguyên của căn bậc hai, cùng kỹ thuật nhưng trả về giá trị thay vì đúng/sai.
-- [633. Sum of Square Numbers](https://leetcode.com/problems/sum-of-square-numbers/): kiểm tra một số có là tổng hai bình phương, kết hợp hai con trỏ hoặc kiểm tra bình phương.
+- [633. Sum of Square Numbers](02-hai-con-tro.md#p0633): kiểm tra một số có là tổng hai bình phương, kết hợp hai con trỏ hoặc kiểm tra bình phương.
 - [279. Perfect Squares](10-quy-hoach-dong.md#p0279): số bình phương ít nhất có tổng bằng n, chuyển sang quy hoạch động.
 
 ### Bài liên quan (cùng tag)
@@ -3470,11 +3476,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Dynamic Programming, Memoization)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Bit Manipulation, Dynamic Programming, Memoization)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Dynamic Programming, Memoization)
+- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698) (Bit Manipulation, Dynamic Programming, Memoization)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Dynamic Programming, Greedy)
-- [55. Jump Game](11-tham-lam.md#p0055) (Dynamic Programming, Greedy)
-- [70. Climbing Stairs](10-quy-hoach-dong.md#p0070) (Dynamic Programming, Memoization)
-- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Dynamic Programming, Greedy)
 
 ---
 
@@ -4039,9 +4045,9 @@ Nếu chọn 2 (phần tử giữa còn lại) thì tổng là `1 + 0 + 7 + 8 = 
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Math, Sorting)
 - [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Math, Sorting)
 - [539. Minimum Time Difference](#p0539) (Array, Math, Sorting)
+- [628. Maximum Product of Three Numbers](#p0628) (Array, Math, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 
 ---
 
@@ -5168,7 +5174,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [166. Fraction to Recurring Decimal](#p0166): đổi phân số sang số thập phân tuần hoàn, cũng là số học chính xác với tử và mẫu.
-- [640. Solve the Equation](https://leetcode.com/problems/solve-the-equation/): đọc biểu thức tuyến tính từ chuỗi, cùng kỹ năng tách dấu và số.
+- [640. Solve the Equation](04-xu-ly-chuoi.md#p0640): đọc biểu thức tuyến tính từ chuỗi, cùng kỹ năng tách dấu và số.
 - [224. Basic Calculator](07-ngan-xep.md#p0224): tính biểu thức có dấu và ngoặc, bộ đọc chuỗi phức tạp hơn.
 - [1071. Greatest Common Divisor of Strings](https://leetcode.com/problems/greatest-common-divisor-of-strings/): ứng dụng thú vị của gcd trên chuỗi.
 
@@ -5340,3 +5346,493 @@ flowchart TD
 - [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
 - [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
 - [204. Count Primes](#p0204) (Array, Math)
+
+---
+
+## <a id="p0628"></a>628. Maximum Product of Three Numbers
+
+**Độ khó:** Dễ · **Tag:** Array, Math, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-three-numbers/) · [Lời giải 4 ngôn ngữ](../../easy/0628-maximum-product-of-three-numbers/)
+
+### Bài toán hỏi gì
+
+Chọn ba phần tử trong một mảng số nguyên (có thể có số âm và số 0) sao cho tích của chúng lớn nhất, và trả về tích đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba, O(n³).
+- **Trực giác đầu tiên:** lấy ba số lớn nhất. Đúng khi mọi số dương, nhưng sai với `[-10, -10, 1, 3, 2]`: ba số lớn nhất cho 6, còn `(-10) * (-10) * 3 = 300`.
+- **Câu hỏi then chốt:** số âm giúp được khi nào? Chỉ khi đi **theo cặp**, vì tích hai số âm là số dương. Cặp có tích lớn nhất là hai số **nhỏ nhất** (âm nhất). Số thứ ba khi đó nên là số lớn nhất.
+- Vậy chỉ có hai ứng viên: `max1 * max2 * max3` và `max1 * min1 * min2`. Mọi lựa chọn khác đều cải thiện được bằng cách thay một phần tử bằng một cực trị. (Nếu mọi số đều âm, ba số lớn nhất, tức gần 0 nhất, cho tích âm có trị tuyệt đối nhỏ nhất, vẫn nằm trong ứng viên thứ nhất.)
+- Sắp xếp cho O(n log n). Nhưng ta chỉ cần **năm giá trị**, nên một lượt duyệt giữ ba số lớn nhất và hai số nhỏ nhất là đủ, O(n).
+
+### Kiến thức cần có trước
+
+- Quy tắc dấu của phép nhân.
+- Kỹ thuật giữ k giá trị lớn nhất trong một lượt duyệt (dịch chuyển các biến).
+
+### Ý tưởng và sơ đồ
+
+Chọn giữa hai ứng viên:
+
+```mermaid
+flowchart TD
+    A["Một lượt duyệt"] --> B["Ba số lớn nhất:<br/>max1 ≥ max2 ≥ max3"]
+    A --> C["Hai số nhỏ nhất:<br/>min1 ≤ min2"]
+    B --> P1["Ứng viên 1: max1 * max2 * max3"]
+    B --> P2["Ứng viên 2: max1 * min1 * min2"]
+    C --> P2
+    P1 --> R(["Lấy giá trị lớn hơn"])
+    P2 --> R
+```
+
+Cách cập nhật khi gặp số `x` (phần cực đại; phần cực tiểu tương tự với hai biến):
+
+```mermaid
+flowchart LR
+    X["x"] --> Q1{"x > max1?"}
+    Q1 -- "Có" --> S1["max3 = max2, max2 = max1, max1 = x"]
+    Q1 -- "Không" --> Q2{"x > max2?"}
+    Q2 -- "Có" --> S2["max3 = max2, max2 = x"]
+    Q2 -- "Không" --> Q3{"x > max3?"}
+    Q3 -- "Có" --> S3["max3 = x"]
+```
+
+Lưu ý một phần tử có thể cập nhật **cả** nhóm cực đại lẫn nhóm cực tiểu (ví dụ khi mảng chỉ có 3 phần tử), nên hai nhóm phải được kiểm tra độc lập, không dùng `else` nối chúng.
+
+### Các bước giải
+
+1. Khởi tạo `max1 = max2 = max3 = -∞`, `min1 = min2 = +∞`.
+2. Với mỗi `x`, chèn vào đúng vị trí trong nhóm cực đại, rồi độc lập chèn vào nhóm cực tiểu.
+3. Trả về `max(max1*max2*max3, max1*min1*min2)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), năm biến.
+
+### Sau bài này bạn nên biết
+
+- Với bài tích, luôn nghĩ đến **số âm đi theo cặp** và **số 0**.
+- Liệt kê một số ít ứng viên rồi chứng minh không còn khả năng nào khác là kỹ thuật mạnh cho bài cực trị.
+- Khi chỉ cần vài phần tử lớn/nhỏ nhất, tránh sắp xếp cả mảng: giữ biến hoặc dùng heap kích thước k.
+- Với giới hạn giá trị của đề, tích vừa với số nguyên 32 bit; nếu giá trị lớn hơn thì cần kiểu 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): tích lớn nhất của mảng con liên tiếp, cũng phải theo dõi cả giá trị lớn nhất lẫn nhỏ nhất vì số âm đảo dấu.
+- [414. Third Maximum Number](01-mang-va-bang-bam.md#p0414): giữ ba giá trị lớn nhất phân biệt trong một lượt.
+- [1913. Maximum Product Difference Between Two Pairs](https://leetcode.com/problems/maximum-product-difference-between-two-pairs/): cùng khuôn chỉ cần vài cực trị, không cần sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Math, Sorting)
+- [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Math, Sorting)
+- [462. Minimum Moves to Equal Array Elements II](#p0462) (Array, Math, Sorting)
+- [539. Minimum Time Difference](#p0539) (Array, Math, Sorting)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+
+---
+
+## <a id="p0667"></a>667. Beautiful Arrangement II
+
+**Độ khó:** Trung bình · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/beautiful-arrangement-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0667-beautiful-arrangement-ii/)
+
+### Bài toán hỏi gì
+
+Sắp xếp các số `1..n` thành một dãy sao cho các hiệu tuyệt đối giữa hai phần tử kề nhau có **đúng `k` giá trị khác nhau** (`1 ≤ k < n`). Mọi dãy thoả mãn đều được chấp nhận.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh hoán vị rồi kiểm tra ([526. Beautiful Arrangement](09-quay-lui.md#p0526) làm kiểu quay lui). Với `n` lên tới 10⁴ thì không thể.
+- Đây là bài **xây dựng** (constructive): không cần tìm kiếm, chỉ cần một **mẫu** luôn đúng. Hãy thử tay với `n` nhỏ và hỏi: hai trường hợp cực đoan trông thế nào?
+  - `k = 1`: dãy tăng `1, 2, ..., n`, mọi hiệu bằng 1.
+  - `k = n - 1` (nhiều nhất có thể): **zigzag** giữa hai đầu, `1, n, 2, n-1, 3, ...`, cho các hiệu `n-1, n-2, ..., 1`, mỗi hiệu đúng một lần.
+- **Quan sát then chốt:** ghép hai mẫu. Dùng dãy tăng cho phần đầu (chỉ sinh hiệu 1), rồi zigzag trên `k + 1` số cuối để sinh đúng `k` hiệu `k, k-1, ..., 1`. Hiệu 1 xuất hiện ở cả hai phần, nên tổng số hiệu khác nhau vẫn là `k`.
+- Cụ thể: `1, 2, ..., n-k-1`, rồi `n-k, n, n-k+1, n-1, ...`. Bước nối từ `n-k-1` sang `n-k` có hiệu 1, không thêm giá trị mới.
+
+### Kiến thức cần có trước
+
+- Hoán vị và hiệu tuyệt đối.
+- Hai con trỏ chạy từ hai đầu vào giữa.
+- Tư duy xây dựng: thử trường hợp nhỏ, tìm mẫu, rồi chứng minh mẫu đúng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 6`, `k = 3`: phần tăng `1, 2`, rồi zigzag trên `3..6`.
+
+```mermaid
+flowchart LR
+    A["1"] -- "1" --> B["2"]
+    B -- "1" --> C["3"]
+    C -- "3" --> D["6"]
+    D -- "2" --> E["4"]
+    E -- "1" --> F["5"]
+```
+
+Các hiệu là `{1, 3, 2}`: đúng 3 giá trị khác nhau.
+
+Cách sinh phần zigzag bằng hai con trỏ:
+
+```mermaid
+flowchart TD
+    S["lo = n - k, hi = n"] --> Q{"lo ≤ hi?"}
+    Q -- "Có" --> P1["Thêm lo, lo = lo + 1"]
+    P1 --> Q2{"lo ≤ hi?"}
+    Q2 -- "Có" --> P2["Thêm hi, hi = hi - 1"]
+    P2 --> Q
+    Q2 -- "Không" --> DONE(["Xong"])
+    Q -- "Không" --> DONE
+```
+
+Mỗi lần chuyển giữa `lo` và `hi`, khoảng cách giữa hai con trỏ giảm 1, nên các hiệu giảm dần `k, k-1, ..., 1`.
+
+### Các bước giải
+
+1. Thêm `1, 2, ..., n - k - 1` vào kết quả.
+2. Đặt `lo = n - k`, `hi = n`.
+3. Khi `lo ≤ hi`: thêm `lo` rồi tăng `lo`; nếu vẫn `lo ≤ hi`, thêm `hi` rồi giảm `hi`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Bài "chỉ cần trả về **một** đáp án hợp lệ" thường là bài **xây dựng**: tìm mẫu thay vì tìm kiếm.
+- Kỹ thuật: hiểu hai trường hợp cực đoan, rồi **ghép** chúng để phủ mọi trường hợp ở giữa.
+- Zigzag hai đầu là công cụ quen thuộc để sinh các hiệu khác nhau (hoặc tổng xen kẽ).
+- Khi kiểm thử bài có nhiều đáp án, phải kiểm tra **tính chất** của đầu ra (hoặc liệt kê mọi đáp án với `n` nhỏ), không so với một đáp án cố định.
+
+### Bài nâng cao gợi ý
+
+- [526. Beautiful Arrangement](09-quay-lui.md#p0526): bài anh em, giải bằng quay lui vì ràng buộc khác hẳn.
+- [932. Beautiful Array](https://leetcode.com/problems/beautiful-array/): một bài xây dựng nổi tiếng, dùng chia để trị theo lẻ/chẵn.
+- [31. Next Permutation](02-hai-con-tro.md#p0031): sinh hoán vị kế tiếp, luyện thao tác trên hoán vị.
+
+### Bài liên quan (cùng tag)
+
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
+- [149. Max Points on a Line](#p0149) (Array, Math)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
+- [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
+- [204. Count Primes](#p0204) (Array, Math)
+
+---
+
+## <a id="p0670"></a>670. Maximum Swap
+
+**Độ khó:** Trung bình · **Tag:** Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-swap/) · [Lời giải 4 ngôn ngữ](../../medium/0670-maximum-swap/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên không âm, được phép đổi chỗ hai chữ số của nó **tối đa một lần**. Hỏi số lớn nhất có thể nhận được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp vị trí `(i, j)`, đổi chỗ rồi so sánh. Số có tối đa 9 chữ số nên cách này vẫn chạy được, nhưng là O(d²) và không dạy ta điều gì.
+- **Câu hỏi đúng:** so sánh hai số cùng độ dài là so sánh từ chữ số **cao nhất**. Vậy ta nên cải thiện chữ số càng bên trái càng tốt.
+- Chữ số nào có thể cải thiện? Chữ số ở vị trí `i` tăng được khi **bên phải nó có chữ số lớn hơn**. Chữ số đầu tiên (từ trái sang) thỏa điều kiện này là chỗ cần đổi; mọi chữ số trước nó đã "tốt nhất có thể" vì không có gì lớn hơn ở phía sau.
+- Đổi với chữ số nào? Với chữ số **lớn nhất** ở bên phải. Nếu chữ số lớn nhất xuất hiện nhiều lần, chọn **lần cuối cùng**: chữ số nhỏ bị đẩy về sau sẽ nằm càng xa bên phải càng tốt. Ví dụ `1993`: đổi `1` với `9` cuối cho `9913`, còn đổi với `9` đầu chỉ được `9193`.
+- Để kiểm tra nhanh "có chữ số lớn hơn ở phía sau không", lưu **vị trí xuất hiện cuối cùng** của mỗi chữ số 0–9. Tại vị trí `i`, thử các chữ số từ 9 xuống `digits[i] + 1`: chữ số đầu tiên có vị trí cuối lớn hơn `i` là đối tác cần đổi.
+
+### Kiến thức cần có trước
+
+- Tách số thành mảng chữ số (qua chuỗi hoặc chia 10).
+- Tư duy tham lam: tối ưu theo thứ tự ưu tiên từ cao xuống thấp.
+- Bảng tra cứu cỡ cố định (10 chữ số) thay cho bảng băm.
+
+### Ý tưởng và sơ đồ
+
+Với `num = 2736`: vị trí cuối `last[2]=0, last[7]=1, last[3]=2, last[6]=3`.
+
+```mermaid
+flowchart LR
+    A["i = 0, chữ số 2<br/>thử 9, 8: không có<br/>thử 7: last[7] = 1 > 0"] --> B["Đổi vị trí 0 và 1"]
+    B --> R(["7236"])
+```
+
+Quyết định tại mỗi vị trí:
+
+```mermaid
+flowchart TD
+    I["Vị trí i, chữ số d"] --> Q{"Có chữ số big > d<br/>với last[big] > i?<br/>(thử big từ 9 xuống)"}
+    Q -- "Có" --> S["Đổi digits[i] với digits[last[big]]"] --> R(["Trả về số mới"])
+    Q -- "Không" --> N["Sang i + 1"] --> I
+    N -- "Hết chữ số" --> K(["Giữ nguyên số"])
+```
+
+### Các bước giải
+
+1. Chuyển số thành mảng chữ số và ghi `last[d]` = vị trí cuối của chữ số `d`.
+2. Duyệt `i` từ trái sang phải; với mỗi `i`, thử `big` từ 9 xuống `digits[i] + 1`.
+3. Nếu `last[big] > i`, đổi `digits[i]` với `digits[last[big]]` và trả về số mới.
+4. Nếu không tìm thấy lần đổi nào có lợi, trả về số ban đầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d), mỗi chữ số thử tối đa 9 giá trị (d ≤ 9).
+- **Bộ nhớ:** O(d) cho mảng chữ số.
+
+### Sau bài này bạn nên biết
+
+- Khi so sánh số theo thứ tự từ điển, **vị trí cao nhất thay đổi được** quyết định tất cả: tham lam từ trái sang.
+- Khi có nhiều lựa chọn bằng nhau, hãy nghĩ xem lựa chọn nào để lại phần còn lại tốt nhất (ở đây: lấy bản sao cuối cùng).
+- Bảng `last[0..9]` là mẹo quen thuộc cho bài về chữ số: tra cứu O(1) không cần bảng băm.
+- Cẩn thận số `0` và các số đã giảm dần như `9973`: không đổi gì.
+
+### Bài nâng cao gợi ý
+
+- [31. Next Permutation](02-hai-con-tro.md#p0031): tìm hoán vị kế tiếp, cùng tư duy "vị trí nào đổi được và đổi với ai".
+- [556. Next Greater Element III](#p0556): áp dụng hoán vị kế tiếp lên chữ số của một số.
+- [402. Remove K Digits](07-ngan-xep.md#p0402): tham lam trên chữ số với ngăn xếp đơn điệu.
+- [738. Monotone Increasing Digits](https://leetcode.com/problems/monotone-increasing-digits/): một bài tham lam khác trên chữ số của số nguyên.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Greedy)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+
+---
+
+## <a id="p0672"></a>672. Bulb Switcher II
+
+**Độ khó:** Trung bình · **Tag:** Math, Bit Manipulation, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/bulb-switcher-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0672-bulb-switcher-ii/)
+
+### Bài toán hỏi gì
+
+Có `n` bóng đèn xếp hàng, ban đầu đều bật. Bốn nút bấm lần lượt đảo trạng thái: mọi bóng, các bóng số chẵn, các bóng số lẻ, và các bóng số `3k + 1`. Sau **đúng** `presses` lần bấm, có bao nhiêu trạng thái bật/tắt khác nhau có thể xảy ra?
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi dãy bấm, có `4^presses` dãy, và mỗi trạng thái dài `n` bóng. Với `presses` và `n` tới 1000 thì không thể.
+- **Quan sát 1, thứ tự không quan trọng:** mỗi nút là một phép XOR với một mặt nạ cố định. XOR có tính giao hoán, và XOR hai lần cùng một mặt nạ thì triệt tiêu. Vì vậy kết quả chỉ phụ thuộc vào **nút nào được bấm số lẻ lần**: chỉ có `2^4 = 16` lựa chọn.
+- **Lựa chọn nào đạt được với đúng `presses` lần bấm?** Nếu lựa chọn dùng `c` nút (mỗi nút bấm lẻ lần), cần ít nhất `c` lần bấm; số lần còn lại phải ghép thành từng cặp bấm cùng một nút để triệt tiêu, tức là `presses - c` phải **chẵn** và không âm.
+- **Quan sát 2, chu kỳ 6:** nút 2 và 3 lặp lại theo chu kỳ 2, nút 4 theo chu kỳ 3, nút 1 thì như nhau với mọi bóng. Vậy bóng `i` và bóng `i + 6` luôn cùng trạng thái: **6 bóng đầu quyết định cả hàng**. (Thật ra 3 bóng đầu đã đủ, nhưng dùng 6 thì lý do rõ ràng hơn.)
+- Gộp lại: thử 16 lựa chọn trên tối đa 6 bóng, biểu diễn bằng mặt nạ bit, đếm số kết quả khác nhau. Không cần BFS hay DFS dù đề gắn nhãn như vậy.
+
+### Kiến thức cần có trước
+
+- Phép XOR: giao hoán, kết hợp, `a ^ a = 0`.
+- Biểu diễn tập con bằng mặt nạ bit, duyệt `0..2^k - 1`, đếm số bit 1.
+- Bài [319. Bulb Switcher](#p0319) để làm quen với tư duy "chỉ tính chẵn lẻ số lần đảo".
+
+### Ý tưởng và sơ đồ
+
+Rút gọn bài toán qua hai bước:
+
+```mermaid
+flowchart TD
+    A["Dãy presses lần bấm<br/>4^presses khả năng"] -- "XOR giao hoán,<br/>bấm hai lần triệt tiêu" --> B["Chỉ cần biết nút nào bấm lẻ lần<br/>16 tập con"]
+    B -- "Mẫu lặp chu kỳ 6" --> C["Chỉ xét min(n, 6) bóng đầu"]
+    C --> D(["Đếm số mặt nạ khác nhau"])
+```
+
+Điều kiện để một tập con dùng `c` nút đạt được:
+
+```mermaid
+flowchart LR
+    T["Tập con c nút"] --> Q1{"c ≤ presses?"}
+    Q1 -- "Không" --> X(["Bỏ qua"])
+    Q1 -- "Có" --> Q2{"presses - c chẵn?"}
+    Q2 -- "Không" --> X
+    Q2 -- "Có" --> OK(["XOR các mặt nạ, thêm vào tập kết quả"])
+```
+
+Ví dụ `n = 3`, `presses = 1`: bốn tập con một nút cho bốn trạng thái khác nhau, đáp án 4.
+
+### Các bước giải
+
+1. Đặt `m = min(n, 6)`; dựng mặt nạ cho 4 nút trên `m` bóng (bit `i` ứng với bóng `i + 1`).
+2. Duyệt `choice` từ 0 tới 15; đếm `used` = số bit 1.
+3. Bỏ qua nếu `used > presses` hoặc `(presses - used)` lẻ.
+4. XOR mặt nạ của các nút được chọn, thêm kết quả vào tập.
+5. Trả về kích thước tập.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), luôn 16 tập con trên tối đa 6 bóng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi các thao tác là **đảo bit** (XOR), thứ tự không quan trọng và chỉ chẵn lẻ số lần là đáng kể: không gian trạng thái co lại rất mạnh.
+- Tìm **tính tuần hoàn** để thu nhỏ kích thước đầu vào (ở đây từ `n` bóng xuống 6).
+- Đừng quên ràng buộc "đúng `presses` lần": lần bấm thừa phải ghép cặp, nên cần điều kiện chẵn lẻ, và `presses = 0` chỉ cho đúng một trạng thái.
+
+### Bài nâng cao gợi ý
+
+- [319. Bulb Switcher](#p0319): bài gốc, chỉ cần đếm số ước để biết bóng bị đảo chẵn hay lẻ lần.
+- [995. Minimum Number of K Consecutive Bit Flips](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/): đảo đoạn bit liên tiếp, cũng dựa vào "đảo hai lần là triệt tiêu".
+- [78. Subsets](09-quay-lui.md#p0078): duyệt mọi tập con bằng mặt nạ bit, kỹ thuật dùng ở bước liệt kê 16 lựa chọn.
+
+### Bài liên quan (cùng tag)
+
+- [365. Water and Jug Problem](#p0365) (Breadth-First Search, Depth-First Search, Math)
+- [29. Divide Two Integers](#p0029) (Bit Manipulation, Math)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, Math)
+- [89. Gray Code](#p0089) (Bit Manipulation, Math)
+- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Breadth-First Search, Depth-First Search)
+- [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Breadth-First Search, Depth-First Search)
+
+---
+
+## <a id="p0679"></a>679. 24 Game
+
+**Độ khó:** Khó · **Tag:** Array, Math, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/24-game/) · [Lời giải 4 ngôn ngữ](../../hard/0679-24-game/)
+
+### Bài toán hỏi gì
+
+Có bốn lá bài mang giá trị từ 1 đến 9. Hỏi có thể dùng `+`, `-`, `*`, `/` (chia số thực, không làm tròn) cùng dấu ngoặc để ghép cả bốn số thành một biểu thức bằng 24 hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi biểu thức: hoán vị bốn số, chọn ba phép toán, chọn cách đặt ngoặc (5 dạng cây), rồi tính. Làm được nhưng liệt kê các dạng ngoặc rất dễ sót.
+- **Câu hỏi đúng:** một biểu thức có ngoặc được tính như thế nào? Luôn là **lấy hai giá trị hiện có, gộp thành một**, lặp lại cho tới khi còn một giá trị. Mọi cách đặt ngoặc đều tương ứng với một thứ tự gộp như vậy.
+- Vậy thay vì sinh biểu thức, ta **quay lui trên danh sách số**: chọn một cặp `(a, b)`, thay bằng một kết quả trong `a+b`, `a-b`, `b-a`, `a*b`, `a/b`, `b/a`, rồi đệ quy với danh sách ngắn hơn một phần tử. Khi còn một số, kiểm tra nó có bằng 24 không.
+- Kích thước tìm kiếm cố định: 6 cặp × 6 phép, rồi 3 cặp × 6, rồi 1 × 6, tức khoảng 6·6 · 3·6 · 6 ≈ 3900 lá. Rất nhỏ.
+- **Số thực:** phép chia tạo phân số (ví dụ `8 / (3 - 8/3) = 24`), nên so sánh với 24 bằng sai số `1e-6`, và bỏ qua phép chia cho số gần 0.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking) và đệ quy trên danh sách ([46. Permutations](09-quay-lui.md#p0046), [39. Combination Sum](09-quay-lui.md#p0039)).
+- Cách so sánh số thực với sai số (epsilon).
+- Hiểu biểu thức như một cây nhị phân: lá là số, nút trong là phép toán.
+
+### Ý tưởng và sơ đồ
+
+Một nhánh thành công với `[4, 1, 8, 7]`, cạnh đó là một nhánh phải quay lui:
+
+```mermaid
+flowchart TD
+    A["[4, 1, 8, 7]"] -- "gộp 8 và 4: 8 - 4 = 4" --> B["[1, 7, 4]"]
+    B -- "gộp 7 và 1: 7 - 1 = 6" --> C["[4, 6]"]
+    C -- "4 * 6" --> R(["24: thành công"])
+    A -- "gộp 4 và 1: 4 + 1 = 5" --> F["[8, 7, 5]"]
+    F -- "nếu không nhánh con nào ra 24" --> BT(["quay lui, thử cặp/phép khác"])
+```
+
+Khung đệ quy:
+
+```mermaid
+flowchart TD
+    S["solve(nums)"] --> Q{"Còn 1 số?"}
+    Q -- "Có" --> T(["|x - 24| < 1e-6 ?"])
+    Q -- "Không" --> P["Chọn cặp (a, b), phần còn lại rest"]
+    P --> O["Với mỗi kết quả r của a và b<br/>(bỏ chia cho 0)"]
+    O --> REC["solve(rest + [r])"]
+    REC -- "true" --> OK(["Trả về true"])
+    REC -- "false" --> O
+```
+
+### Các bước giải
+
+1. Chuyển bốn lá bài sang số thực.
+2. Hàm `solve(nums)`: nếu chỉ còn một số, trả về `|nums[0] - 24| < 1e-6`.
+3. Với mọi cặp `i < j`: tạo danh sách kết quả `a+b`, `a-b`, `b-a`, `a*b`, và `a/b`, `b/a` khi mẫu khác 0.
+4. Với mỗi kết quả, gọi `solve` trên các số còn lại cộng kết quả; có nhánh đúng thì trả về true.
+5. Hết mọi lựa chọn, trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), vì luôn có đúng bốn số, cây tìm kiếm có kích thước cố định (vài nghìn lá).
+- **Bộ nhớ:** O(1), độ sâu đệ quy tối đa 4.
+
+### Sau bài này bạn nên biết
+
+- Đổi cách nhìn: thay vì sinh **biểu thức** (khó vì ngoặc), hãy mô phỏng **quá trình tính** (gộp hai giá trị một lần). Cách này tự động bao trọn mọi kiểu đặt ngoặc.
+- Phép trừ và chia không giao hoán, nên phải thử cả `a - b` và `b - a`, `a / b` và `b / a`.
+- Luôn so sánh số thực bằng sai số, và chặn chia cho 0.
+- Với không gian tìm kiếm nhỏ cố định, vét cạn có cấu trúc là lời giải tốt nhất.
+
+### Bài nâng cao gợi ý
+
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241): liệt kê mọi kết quả của các cách đặt ngoặc, chia để trị theo phép toán.
+- [282. Expression Add Operators](09-quay-lui.md#p0282): chèn phép toán giữa các chữ số để đạt đích, quay lui có xử lý thứ tự ưu tiên.
+- [46. Permutations](09-quay-lui.md#p0046): hoán vị, nền tảng của việc chọn thứ tự trong quay lui.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Backtracking)
+- [39. Combination Sum](09-quay-lui.md#p0039) (Array, Backtracking)
+- [40. Combination Sum II](09-quay-lui.md#p0040) (Array, Backtracking)
+- [46. Permutations](09-quay-lui.md#p0046) (Array, Backtracking)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Backtracking)
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+
+---
+
+## <a id="p0693"></a>693. Binary Number with Alternating Bits
+
+**Độ khó:** Dễ · **Tag:** Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-number-with-alternating-bits/) · [Lời giải 4 ngôn ngữ](../../easy/0693-binary-number-with-alternating-bits/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên dương, kiểm tra trong dạng nhị phân của nó, mọi cặp bit kề nhau có **luôn khác nhau** hay không (như `101` hay `1010`).
+
+### Cách nghĩ
+
+- **Cách trực tiếp:** lấy từng bit từ phải sang trái (`n & 1`, rồi `n >>= 1`), so với bit trước. Tối đa 31 bước, hoàn toàn ổn. Nhưng bài này là dịp tốt để luyện tư duy **xử lý mọi bit cùng lúc**.
+- **Câu hỏi then chốt:** "mọi cặp bit kề nhau khác nhau" có thể viết thành phép toán nào trên cả số? So số với **chính nó dịch phải một bit**: bit `i` của `n >> 1` là bit `i + 1` của `n`. Vậy `x = n ^ (n >> 1)` có bit `i` bằng 1 đúng khi bit `i` và bit `i + 1` của `n` khác nhau.
+- Nếu `n` xen kẽ, `x` là một **khối toàn bit 1** từ bit 0 tới bit cao nhất của `n`, ví dụ `0b111`. Nếu không, `x` có một "lỗ" bit 0 ở giữa.
+- **Kiểm tra một số là khối toàn 1:** cộng thêm 1 thì khối 1 biến thành một lũy thừa của 2 (`0b111 + 1 = 0b1000`), không chung bit nào với số cũ. Vậy điều kiện là `x & (x + 1) == 0`. Đây là anh em của mẹo kiểm tra lũy thừa của 2 `x & (x - 1) == 0`.
+
+### Kiến thức cần có trước
+
+- Các phép bit: AND, XOR, dịch phải.
+- Mẹo `x & (x - 1)` xóa bit 1 thấp nhất ([231. Power of Two](#p0231), [191. Number of 1 Bits](#p0191)).
+
+### Ý tưởng và sơ đồ
+
+So sánh `n = 5` (xen kẽ) và `n = 11` (không xen kẽ):
+
+```mermaid
+flowchart TD
+    A["n = 5 = 101<br/>n >> 1 = 010"] --> B["x = 111"]
+    B --> C["x + 1 = 1000<br/>x & (x + 1) = 0"]
+    C --> T(["Đúng"])
+    D["n = 11 = 1011<br/>n >> 1 = 0101"] --> E["x = 1110"]
+    E --> F["x + 1 = 1111<br/>x & (x + 1) = 1110"]
+    F --> NO(["Sai"])
+```
+
+Với `n = 11`, bit 0 và bit 1 đều là 1, nên bit 0 của `x` là 0: khối 1 bị "thủng", phép kiểm tra phát hiện ngay.
+
+### Các bước giải
+
+1. Tính `x = n ^ (n >> 1)`.
+2. Trả về `(x & (x + 1)) == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), vài phép bit.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **So một số với chính nó dịch một bit** là cách kiểm tra quan hệ giữa các bit kề nhau trên toàn bộ số chỉ bằng một phép XOR.
+- Hai mẹo song sinh: `x & (x - 1) == 0` (x là lũy thừa của 2, hoặc 0) và `x & (x + 1) == 0` (x có dạng `0...0111...1`).
+- Cạm bẫy tràn số: với `n` gần `2^31 - 1`, `x + 1` có thể vượt `int`. Trong C# tính bằng `long`; trong JavaScript phép AND 32 bit vẫn cho đúng kết quả.
+
+### Bài nâng cao gợi ý
+
+- [191. Number of 1 Bits](#p0191): đếm bit 1 bằng mẹo `x & (x - 1)`.
+- [461. Hamming Distance](#p0461): XOR để tìm các vị trí bit khác nhau giữa hai số.
+- [338. Counting Bits](#p0338): dùng quan hệ giữa `i` và `i >> 1` để đếm bit cho mọi số.
+- [201. Bitwise AND of Numbers Range](#p0201): tư duy về tiền tố bit chung, khó hơn một bậc.
+
+### Bài liên quan (cùng tag)
+
+- [29. Divide Two Integers](#p0029) (Bit Manipulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation)
+- [78. Subsets](09-quay-lui.md#p0078) (Bit Manipulation)
+- [89. Gray Code](#p0089) (Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Bit Manipulation)
+- [136. Single Number](#p0136) (Bit Manipulation)
