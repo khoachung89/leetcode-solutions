@@ -1,0 +1,8 @@
+{
+  "id": 1643,
+  "title": "Kth Smallest Instructions",
+  "slug": "kth-smallest-instructions",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Combinatorics"],
+  "technique": "Build the answer letter by letter, counting paths with binomials"
+}

@@ -1,0 +1,14 @@
+{
+  "function": "kthSmallestPath",
+  "cases": [
+    {"input": [[2, 3], 1], "output": "HHHVV"},
+    {"input": [[2, 3], 2], "output": "HHVHV"},
+    {"input": [[2, 3], 3], "output": "HHVVH"},
+    {"input": [[2, 3], 10], "output": "VVHHH"},
+    {"input": [[1, 1], 2], "output": "VH"},
+    {"input": [[3, 0], 1], "output": "VVV"},
+    {"input": [[0, 4], 1], "output": "HHHH"},
+    {"input": [[15, 15], 155117520], "output": "VVVVVVVVVVVVVVVHHHHHHHHHHHHHHH"},
+    {"input": [[15, 15], 1], "output": "HHHHHHHHHHHHHHHVVVVVVVVVVVVVVV"}
+  ]
+}

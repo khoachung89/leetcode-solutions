@@ -1,0 +1,8 @@
+{
+  "id": 1646,
+  "title": "Get Maximum in Generated Array",
+  "slug": "get-maximum-in-generated-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Simulate the recurrence and track the maximum"
+}

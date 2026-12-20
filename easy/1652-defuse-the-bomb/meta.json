@@ -1,0 +1,8 @@
+{
+  "id": 1652,
+  "title": "Defuse the Bomb",
+  "slug": "defuse-the-bomb",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sliding Window"],
+  "technique": "Circular sliding window sum"
+}
