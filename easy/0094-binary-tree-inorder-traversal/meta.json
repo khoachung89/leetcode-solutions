@@ -1,0 +1,8 @@
+{
+  "id": 94,
+  "title": "Binary Tree Inorder Traversal",
+  "slug": "binary-tree-inorder-traversal",
+  "difficulty": "Easy",
+  "tags": ["Stack", "Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "Iterative in-order walk with an explicit stack of left spines"
+}

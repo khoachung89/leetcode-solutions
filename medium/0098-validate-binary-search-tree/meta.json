@@ -1,0 +1,8 @@
+{
+  "id": 98,
+  "title": "Validate Binary Search Tree",
+  "slug": "validate-binary-search-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "DFS passing down the open (low, high) interval each node must fit in"
+}

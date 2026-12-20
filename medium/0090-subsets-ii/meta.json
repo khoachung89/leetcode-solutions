@@ -1,0 +1,8 @@
+{
+  "id": 90,
+  "title": "Subsets II",
+  "slug": "subsets-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Backtracking", "Bit Manipulation"],
+  "technique": "Sort, then backtrack, skipping a repeated value at the same depth"
+}
