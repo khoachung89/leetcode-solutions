@@ -1,0 +1,8 @@
+{
+  "id": 2640,
+  "title": "Find the Score of All Prefixes of an Array",
+  "slug": "find-the-score-of-all-prefixes-of-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Running prefix maximum and running sum"
+}

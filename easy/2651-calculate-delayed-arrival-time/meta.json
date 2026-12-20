@@ -1,0 +1,8 @@
+{
+  "id": 2651,
+  "title": "Calculate Delayed Arrival Time",
+  "slug": "calculate-delayed-arrival-time",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Modulo 24 arithmetic"
+}

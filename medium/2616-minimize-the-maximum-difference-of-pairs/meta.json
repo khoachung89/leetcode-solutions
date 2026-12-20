@@ -1,0 +1,8 @@
+{
+  "id": 2616,
+  "title": "Minimize the Maximum Difference of Pairs",
+  "slug": "minimize-the-maximum-difference-of-pairs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Greedy", "Sorting"],
+  "technique": "Binary search on the answer with greedy adjacent pairing"
+}

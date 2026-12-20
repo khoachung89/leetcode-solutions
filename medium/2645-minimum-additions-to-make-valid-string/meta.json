@@ -1,0 +1,8 @@
+{
+  "id": 2645,
+  "title": "Minimum Additions to Make Valid String",
+  "slug": "minimum-additions-to-make-valid-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Stack", "Greedy"],
+  "technique": "Count \"abc\" blocks by counting non-increasing steps"
+}

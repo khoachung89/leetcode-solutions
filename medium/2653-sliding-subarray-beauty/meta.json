@@ -1,0 +1,8 @@
+{
+  "id": 2653,
+  "title": "Sliding Subarray Beauty",
+  "slug": "sliding-subarray-beauty",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window"],
+  "technique": "Sliding window with a counting array over the small value range"
+}
