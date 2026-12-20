@@ -1,0 +1,8 @@
+{
+  "id": 1593,
+  "title": "Split a String Into the Max Number of Unique Substrings",
+  "slug": "split-a-string-into-the-max-number-of-unique-substrings",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Backtracking"],
+  "technique": "Backtracking with a used set and pruning"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1591,
+  "title": "Strange Printer II",
+  "slug": "strange-printer-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Graph Theory", "Topological Sort", "Matrix", "Directed Acyclic Graph"],
+  "technique": "Bounding boxes and topological sort"
+}

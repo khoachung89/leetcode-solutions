@@ -1,0 +1,17 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["ThroneInheritance", "birth", "birth", "birth", "birth", "birth", "birth", "getInheritanceOrder", "death", "getInheritanceOrder"],
+     "args": [["king"], ["king", "andy"], ["king", "bob"], ["king", "catherine"], ["andy", "matthew"], ["bob", "alex"], ["bob", "asha"], [], ["bob"], []],
+     "output": [null, null, null, null, null, null, null, ["king", "andy", "matthew", "bob", "alex", "asha", "catherine"], null, ["king", "andy", "matthew", "alex", "asha", "catherine"]]},
+    {"ops": ["ThroneInheritance", "getInheritanceOrder", "death", "getInheritanceOrder"],
+     "args": [["solo"], [], ["solo"], []],
+     "output": [null, ["solo"], null, []]},
+    {"ops": ["ThroneInheritance", "birth", "birth", "death", "birth", "getInheritanceOrder"],
+     "args": [["k"], ["k", "a"], ["a", "b"], ["a"], ["b", "c"], []],
+     "output": [null, null, null, null, null, ["k", "b", "c"]]},
+    {"ops": ["ThroneInheritance", "birth", "birth", "birth", "death", "birth", "getInheritanceOrder"],
+     "args": [["r"], ["r", "x"], ["x", "x1"], ["r", "y"], ["r"], ["x1", "z"], []],
+     "output": [null, null, null, null, null, null, ["x", "x1", "z", "y"]]}
+  ]
+}

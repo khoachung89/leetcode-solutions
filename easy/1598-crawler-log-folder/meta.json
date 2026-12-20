@@ -1,0 +1,8 @@
+{
+  "id": 1598,
+  "title": "Crawler Log Folder",
+  "slug": "crawler-log-folder",
+  "difficulty": "Easy",
+  "tags": ["Array", "String", "Stack"],
+  "technique": "Depth counter as an implicit stack"
+}

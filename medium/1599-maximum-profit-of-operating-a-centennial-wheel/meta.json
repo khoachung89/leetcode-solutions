@@ -1,0 +1,8 @@
+{
+  "id": 1599,
+  "title": "Maximum Profit of Operating a Centennial Wheel",
+  "slug": "maximum-profit-of-operating-a-centennial-wheel",
+  "difficulty": "Medium",
+  "tags": ["Array", "Simulation"],
+  "technique": "Step-by-step simulation tracking the best prefix"
+}
