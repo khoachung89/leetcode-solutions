@@ -67,7 +67,10 @@ public static class Harness
         object ret = method.Invoke(target, callArgs);
         var argsOut = new JsonArray();
         foreach (var a in callArgs) argsOut.Add(ToOut(a));
-        return new JsonObject { ["ret"] = method.ReturnType == typeof(void) ? null : ToOut(ret), ["args"] = argsOut };
+        JsonNode retOut = method.ReturnType == typeof(void) ? null
+            : ret == null && (method.ReturnType == typeof(ListNode) || method.ReturnType == typeof(TreeNode)) ? new JsonArray()
+            : ToOut(ret);
+        return new JsonObject { ["ret"] = retOut, ["args"] = argsOut };
     }
 
     static JsonObject RunDesign(Assembly asm, string ns, JsonObject tc)
