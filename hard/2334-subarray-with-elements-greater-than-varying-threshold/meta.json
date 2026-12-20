@@ -1,0 +1,8 @@
+{
+  "id": 2334,
+  "title": "Subarray With Elements Greater Than Varying Threshold",
+  "slug": "subarray-with-elements-greater-than-varying-threshold",
+  "difficulty": "Hard",
+  "tags": ["Array", "Stack", "Union-Find", "Monotonic Stack"],
+  "technique": "Monotonic stack: widest window per minimum"
+}

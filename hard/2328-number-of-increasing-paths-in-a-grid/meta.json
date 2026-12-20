@@ -1,0 +1,8 @@
+{
+  "id": 2328,
+  "title": "Number of Increasing Paths in a Grid",
+  "slug": "number-of-increasing-paths-in-a-grid",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Depth-First Search", "Breadth-First Search", "Graph Theory", "Topological Sort", "Memoization", "Matrix"],
+  "technique": "DP over cells sorted by value (topological order)"
+}

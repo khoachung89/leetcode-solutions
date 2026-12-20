@@ -1,0 +1,8 @@
+{
+  "id": 2335,
+  "title": "Minimum Amount of Time to Fill Cups",
+  "slug": "minimum-amount-of-time-to-fill-cups",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Greedy lower bound: max(largest, ceil(sum / 2))"
+}

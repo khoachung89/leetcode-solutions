@@ -1,0 +1,13 @@
+{
+  "function": "fillCups",
+  "cases": [
+    {"input": [[1, 4, 2]], "output": 4},
+    {"input": [[5, 4, 4]], "output": 7},
+    {"input": [[5, 0, 0]], "output": 5},
+    {"input": [[0, 0, 0]], "output": 0},
+    {"input": [[1, 1, 1]], "output": 2},
+    {"input": [[0, 2, 2]], "output": 2},
+    {"input": [[100, 100, 100]], "output": 150},
+    {"input": [[3, 3, 1]], "output": 4}
+  ]
+}

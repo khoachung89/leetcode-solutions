@@ -1,0 +1,8 @@
+{
+  "id": 2326,
+  "title": "Spiral Matrix IV",
+  "slug": "spiral-matrix-iv",
+  "difficulty": "Medium",
+  "tags": ["Array", "Linked List", "Matrix", "Simulation"],
+  "technique": "Spiral simulation with direction turns"
+}
