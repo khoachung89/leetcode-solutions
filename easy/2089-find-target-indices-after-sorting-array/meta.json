@@ -1,0 +1,8 @@
+{
+  "id": 2089,
+  "title": "Find Target Indices After Sorting Array",
+  "slug": "find-target-indices-after-sorting-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search", "Sorting"],
+  "technique": "Counting smaller and equal values instead of sorting"
+}

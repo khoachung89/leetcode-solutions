@@ -1,0 +1,8 @@
+{
+  "id": 2094,
+  "title": "Finding 3-Digit Even Numbers",
+  "slug": "finding-3-digit-even-numbers",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Recursion", "Sorting", "Enumeration"],
+  "technique": "Enumerate the 450 candidates and check digit counts"
+}

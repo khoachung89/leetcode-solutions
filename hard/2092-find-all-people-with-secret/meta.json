@@ -1,0 +1,8 @@
+{
+  "id": 2092,
+  "title": "Find All People With Secret",
+  "slug": "find-all-people-with-secret",
+  "difficulty": "Hard",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory", "Sorting"],
+  "technique": "Union-find per time group, resetting people who did not learn it"
+}
