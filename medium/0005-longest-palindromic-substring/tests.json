@@ -1,0 +1,14 @@
+{
+  "function": "longestPalindrome",
+  "cases": [
+    {"input": ["babad"], "accept": ["bab", "aba"]},
+    {"input": ["cbbd"], "output": "bb"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["ac"], "accept": ["a", "c"]},
+    {"input": ["aaaa"], "output": "aaaa"},
+    {"input": ["forgeeksskeegfor"], "output": "geeksskeeg"},
+    {"input": ["abacdfgdcaba"], "output": "aba"},
+    {"input": ["racecar1"], "output": "racecar"},
+    {"input": ["xyzzyxabc"], "output": "xyzzyx"}
+  ]
+}

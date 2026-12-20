@@ -1,0 +1,8 @@
+{
+  "id": 13,
+  "title": "Roman to Integer",
+  "slug": "roman-to-integer",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "Math", "String"],
+  "technique": "Add each symbol, subtract it when a larger symbol follows"
+}

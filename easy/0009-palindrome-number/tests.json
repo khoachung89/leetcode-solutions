@@ -1,0 +1,16 @@
+{
+  "function": "isPalindrome",
+  "cases": [
+    {"input": [121], "output": true},
+    {"input": [-121], "output": false},
+    {"input": [10], "output": false},
+    {"input": [0], "output": true},
+    {"input": [7], "output": true},
+    {"input": [1221], "output": true},
+    {"input": [1231], "output": false},
+    {"input": [1000021], "output": false},
+    {"input": [2147483647], "output": false},
+    {"input": [1234554321], "output": true},
+    {"input": [-2147483648], "output": false}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 9,
+  "title": "Palindrome Number",
+  "slug": "palindrome-number",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Reverse the second half of the digits and compare"
+}

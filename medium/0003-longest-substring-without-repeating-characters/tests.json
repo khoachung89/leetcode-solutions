@@ -1,0 +1,14 @@
+{
+  "function": "lengthOfLongestSubstring",
+  "cases": [
+    {"input": ["abcabcbb"], "output": 3},
+    {"input": ["bbbbb"], "output": 1},
+    {"input": ["pwwkew"], "output": 3},
+    {"input": [""], "output": 0},
+    {"input": [" "], "output": 1},
+    {"input": ["abba"], "output": 2},
+    {"input": ["dvdf"], "output": 3},
+    {"input": ["tmmzuxt"], "output": 5},
+    {"input": ["a1 b!2"], "output": 6}
+  ]
+}

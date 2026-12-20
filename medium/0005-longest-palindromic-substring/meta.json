@@ -1,0 +1,8 @@
+{
+  "id": 5,
+  "title": "Longest Palindromic Substring",
+  "slug": "longest-palindromic-substring",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Dynamic Programming", "Manacher"],
+  "technique": "Expand around every centre (odd and even)"
+}

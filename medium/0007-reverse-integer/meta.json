@@ -1,0 +1,8 @@
+{
+  "id": 7,
+  "title": "Reverse Integer",
+  "slug": "reverse-integer",
+  "difficulty": "Medium",
+  "tags": ["Math"],
+  "technique": "Pop and push digits with an overflow check before each push"
+}
