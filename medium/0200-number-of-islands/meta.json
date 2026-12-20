@@ -1,0 +1,8 @@
+{
+  "id": 200,
+  "title": "Number of Islands",
+  "slug": "number-of-islands",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Union-Find", "Matrix"],
+  "technique": "Flood fill (iterative DFS) that sinks each island when first found"
+}

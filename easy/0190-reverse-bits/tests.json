@@ -1,0 +1,14 @@
+{
+  "function": "reverseBits",
+  "cases": [
+    {"input": [43261596], "output": 964176192},
+    {"input": [4294967293], "output": 3221225471},
+    {"input": [2147483644], "output": 1073741822},
+    {"input": [0], "output": 0},
+    {"input": [1], "output": 2147483648},
+    {"input": [4294967295], "output": 4294967295},
+    {"input": [2147483648], "output": 1},
+    {"input": [2863311530], "output": 1431655765},
+    {"input": [4026531840], "output": 15}
+  ]
+}

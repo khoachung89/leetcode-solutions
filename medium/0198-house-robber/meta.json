@@ -1,0 +1,8 @@
+{
+  "id": 198,
+  "title": "House Robber",
+  "slug": "house-robber",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Bottom-up DP keeping only the last two best totals"
+}

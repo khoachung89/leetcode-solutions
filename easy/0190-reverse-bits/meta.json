@@ -1,0 +1,8 @@
+{
+  "id": 190,
+  "title": "Reverse Bits",
+  "slug": "reverse-bits",
+  "difficulty": "Easy",
+  "tags": ["Divide and Conquer", "Bit Manipulation"],
+  "technique": "Shift bits out of n and into the result, 32 times"
+}
