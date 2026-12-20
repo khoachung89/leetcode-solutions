@@ -1,0 +1,12 @@
+{
+  "function": "countTexts",
+  "cases": [
+    {"input": ["22233"], "output": 8},
+    {"input": ["222222222222222222222222222222222222"], "output": 82876089},
+    {"input": ["2"], "output": 1},
+    {"input": ["7777"], "output": 8},
+    {"input": ["2222"], "output": 7},
+    {"input": ["23456789"], "output": 1},
+    {"input": ["99999"], "output": 15}
+  ]
+}

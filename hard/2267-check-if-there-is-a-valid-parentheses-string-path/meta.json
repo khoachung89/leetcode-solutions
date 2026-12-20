@@ -1,0 +1,8 @@
+{
+  "id": 2267,
+  "title": "Check if There Is a Valid Parentheses String Path",
+  "slug": "check-if-there-is-a-valid-parentheses-string-path",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix", "Bracket Sequences"],
+  "technique": "Grid DP over reachable bracket balances"
+}

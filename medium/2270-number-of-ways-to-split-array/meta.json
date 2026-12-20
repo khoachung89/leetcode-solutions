@@ -1,0 +1,8 @@
+{
+  "id": 2270,
+  "title": "Number of Ways to Split Array",
+  "slug": "number-of-ways-to-split-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Running prefix sum against the total"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2273,
+  "title": "Find Resultant Array After Removing Anagrams",
+  "slug": "find-resultant-array-after-removing-anagrams",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String", "Sorting"],
+  "technique": "Compare sorted-letter keys with the last kept word"
+}
