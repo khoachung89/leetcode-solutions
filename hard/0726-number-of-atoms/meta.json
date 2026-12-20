@@ -1,0 +1,8 @@
+{
+  "id": 726,
+  "title": "Number of Atoms",
+  "slug": "number-of-atoms",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Stack", "Sorting"],
+  "technique": "Stack of counters for nested groups"
+}

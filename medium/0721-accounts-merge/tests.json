@@ -1,0 +1,13 @@
+{
+  "function": "accountsMerge",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [[["John", "johnsmith@mail.com", "john_newyork@mail.com"], ["John", "johnsmith@mail.com", "john00@mail.com"], ["Mary", "mary@mail.com"], ["John", "johnnybravo@mail.com"]]], "output": [["John", "john00@mail.com", "john_newyork@mail.com", "johnsmith@mail.com"], ["Mary", "mary@mail.com"], ["John", "johnnybravo@mail.com"]]},
+    {"input": [[["Gabe", "Gabe0@m.co", "Gabe3@m.co", "Gabe1@m.co"], ["Kevin", "Kevin3@m.co", "Kevin5@m.co", "Kevin0@m.co"], ["Ethan", "Ethan5@m.co", "Ethan4@m.co", "Ethan0@m.co"], ["Hanzo", "Hanzo3@m.co", "Hanzo1@m.co", "Hanzo0@m.co"], ["Fern", "Fern5@m.co", "Fern1@m.co", "Fern0@m.co"]]], "output": [["Ethan", "Ethan0@m.co", "Ethan4@m.co", "Ethan5@m.co"], ["Gabe", "Gabe0@m.co", "Gabe1@m.co", "Gabe3@m.co"], ["Hanzo", "Hanzo0@m.co", "Hanzo1@m.co", "Hanzo3@m.co"], ["Kevin", "Kevin0@m.co", "Kevin3@m.co", "Kevin5@m.co"], ["Fern", "Fern0@m.co", "Fern1@m.co", "Fern5@m.co"]]},
+    {"input": [[["Alex", "a@x.com"]]], "output": [["Alex", "a@x.com"]]},
+    {"input": [[["Alex", "c@x.com", "b@x.com"], ["Alex", "b@x.com", "a@x.com"]]], "output": [["Alex", "a@x.com", "b@x.com", "c@x.com"]]},
+    {"input": [[["Sam", "s1@q.io", "s2@q.io"], ["Sam", "s4@q.io"], ["Sam", "s3@q.io", "s2@q.io"], ["Sam", "s5@q.io", "s3@q.io"]]], "output": [["Sam", "s1@q.io", "s2@q.io", "s3@q.io", "s5@q.io"], ["Sam", "s4@q.io"]]},
+    {"input": [[["Lee", "lee@a.com", "lee@a.com"], ["Lee", "lee@b.com"], ["Lee", "Lee_9@b.com", "lee@a.com"]]], "output": [["Lee", "Lee_9@b.com", "lee@a.com"], ["Lee", "lee@b.com"]]},
+    {"input": [[["Zed", "z1@k.org", "z2@k.org"], ["Zed", "z3@k.org", "z4@k.org"], ["Amy", "amy@k.org"], ["Zed", "z4@k.org", "z1@k.org"]]], "output": [["Zed", "z1@k.org", "z2@k.org", "z3@k.org", "z4@k.org"], ["Amy", "amy@k.org"]]}
+  ]
+}

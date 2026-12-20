@@ -1,0 +1,8 @@
+{
+  "id": 733,
+  "title": "Flood Fill",
+  "slug": "flood-fill",
+  "difficulty": "Easy",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Matrix"],
+  "technique": "Iterative DFS on the grid"
+}
