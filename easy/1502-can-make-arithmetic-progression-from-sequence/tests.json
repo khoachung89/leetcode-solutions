@@ -1,0 +1,13 @@
+{
+  "function": "canMakeArithmeticProgression",
+  "cases": [
+    {"input": [[3, 5, 1]], "output": true},
+    {"input": [[1, 2, 4]], "output": false},
+    {"input": [[7, 7]], "output": true},
+    {"input": [[5, 5, 5, 5]], "output": true},
+    {"input": [[-1000000, 0, 1000000]], "output": true},
+    {"input": [[10, -2, 4, 22, 16]], "output": true},
+    {"input": [[1, 1, 2]], "output": false},
+    {"input": [[0, 0, 0, 1]], "output": false}
+  ]
+}

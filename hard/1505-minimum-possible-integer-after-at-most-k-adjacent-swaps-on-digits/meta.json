@@ -1,0 +1,8 @@
+{
+  "id": 1505,
+  "title": "Minimum Possible Integer After at Most K Adjacent Swaps On Digits",
+  "slug": "minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits",
+  "difficulty": "Hard",
+  "tags": ["String", "Greedy", "Binary Indexed Tree", "Segment Tree"],
+  "technique": "Greedy smallest reachable digit, with a Fenwick tree for its current distance"
+}

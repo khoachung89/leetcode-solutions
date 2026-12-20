@@ -245,6 +245,9 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    days, and replaying it never rains on a full lake (drying an empty
                                    lake does nothing); [] exactly when no plan exists, which the validator
                                    decides by an earliest-deadline-first sweep over the dry days (1488)
+      ["fillQuestionMarks", s]     a string as long as s that keeps every character of s other than '?'
+                                   in place, has a lowercase letter where s has '?', and has no two equal
+                                   neighbours (1576)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -1763,6 +1766,27 @@ def _v_flood_plan(got, params, sigmas):
     return None
 
 
+
+def _v_fill_question_marks(got, params, sigmas):
+    """[s] (s: lowercase letters and '?'): a string of len(s) characters that keeps every non-'?'
+    character of s at its index, has a lowercase letter at every '?' of s, and has no two equal
+    neighbours (1576)."""
+    (s,) = params
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    if len(got) != len(s):
+        return f"got {_short(got)}: length {len(got)}, want {len(s)} (the length of s)"
+    for i, (want, ch) in enumerate(zip(s, got)):
+        if want == "?":
+            if not "a" <= ch <= "z":
+                return f"got {_short(got)}: the '?' at index {i} became {ch!r}, not a lowercase letter"
+        elif ch != want:
+            return f"got {_short(got)}: index {i} holds {ch!r}, but s has {want!r} there, which must stay"
+    for i in range(1, len(got)):
+        if got[i] == got[i - 1]:
+            return f"got {_short(got)}: equal neighbours {got[i]!r} at index {i - 1} and {i}"
+    return None
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1798,6 +1822,7 @@ VALIDATORS = {  # name -> (function, number of params)
     "happyString": (_v_happy_string, 3),
     "letterDigitAlternate": (_v_letter_digit_alternate, 1),
     "floodPlan": (_v_flood_plan, 1),
+    "fillQuestionMarks": (_v_fill_question_marks, 1),
 }
 
 
