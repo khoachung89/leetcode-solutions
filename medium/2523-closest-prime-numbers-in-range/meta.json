@@ -1,0 +1,8 @@
+{
+  "id": 2523,
+  "title": "Closest Prime Numbers in Range",
+  "slug": "closest-prime-numbers-in-range",
+  "difficulty": "Medium",
+  "tags": ["Math", "Number Theory", "Primality Test", "Sieve Theory", "Prime Number Sieve"],
+  "technique": "Sieve of Eratosthenes, then compare consecutive primes"
+}

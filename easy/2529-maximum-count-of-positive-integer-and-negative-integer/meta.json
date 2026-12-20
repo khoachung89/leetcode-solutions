@@ -1,0 +1,8 @@
+{
+  "id": 2529,
+  "title": "Maximum Count of Positive Integer and Negative Integer",
+  "slug": "maximum-count-of-positive-integer-and-negative-integer",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search", "Counting"],
+  "technique": "Two lower-bound binary searches (for 0 and for 1)"
+}

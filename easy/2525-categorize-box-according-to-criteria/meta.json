@@ -1,0 +1,8 @@
+{
+  "id": 2525,
+  "title": "Categorize Box According to Criteria",
+  "slug": "categorize-box-according-to-criteria",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Two boolean flags, 64-bit volume"
+}
