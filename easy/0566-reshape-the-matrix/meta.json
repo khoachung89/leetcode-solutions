@@ -1,0 +1,8 @@
+{
+  "id": 566,
+  "title": "Reshape the Matrix",
+  "slug": "reshape-the-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Row-major index mapping"
+}

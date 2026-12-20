@@ -1,0 +1,8 @@
+{
+  "id": 565,
+  "title": "Array Nesting",
+  "slug": "array-nesting",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search"],
+  "technique": "Cycle decomposition of a permutation"
+}

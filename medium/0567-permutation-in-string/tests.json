@@ -1,0 +1,14 @@
+{
+  "function": "checkInclusion",
+  "cases": [
+    {"input": ["ab", "eidbaooo"], "output": true},
+    {"input": ["ab", "eidboaoo"], "output": false},
+    {"input": ["abc", "ab"], "output": false},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["adc", "dcda"], "output": true},
+    {"input": ["aab", "abbb"], "output": false},
+    {"input": ["aab", "abab"], "output": true},
+    {"input": ["hello", "ooolleoooleh"], "output": false},
+    {"input": ["xyz", "abcdefzyx"], "output": true}
+  ]
+}

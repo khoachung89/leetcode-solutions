@@ -1,0 +1,8 @@
+{
+  "id": 561,
+  "title": "Array Partition",
+  "slug": "array-partition",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting", "Counting Sort"],
+  "technique": "Sort and sum every other element"
+}
