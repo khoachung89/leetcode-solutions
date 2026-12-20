@@ -1,0 +1,8 @@
+{
+  "id": 868,
+  "title": "Binary Gap",
+  "slug": "binary-gap",
+  "difficulty": "Easy",
+  "tags": ["Bit Manipulation"],
+  "technique": "Scan the bits, tracking the position of the previous 1"
+}

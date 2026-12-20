@@ -1,0 +1,8 @@
+{
+  "id": 860,
+  "title": "Lemonade Change",
+  "slug": "lemonade-change",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy change-making, paying back a 10 before two 5s"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 858,
+  "title": "Mirror Reflection",
+  "slug": "mirror-reflection",
+  "difficulty": "Medium",
+  "tags": ["Math", "Geometry", "Number Theory", "Least Common Multiple", "Greatest Common Divisor"],
+  "technique": "Unfold the reflections: reduce p and q by their gcd and check parities"
+}

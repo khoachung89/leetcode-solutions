@@ -1,0 +1,15 @@
+{
+  "function": "buddyStrings",
+  "cases": [
+    {"input": ["ab", "ba"], "output": true},
+    {"input": ["ab", "ab"], "output": false},
+    {"input": ["aa", "aa"], "output": true},
+    {"input": ["a", "b"], "output": false},
+    {"input": ["abc", "abcd"], "output": false},
+    {"input": ["abab", "abab"], "output": true},
+    {"input": ["abcd", "badc"], "output": false},
+    {"input": ["abcaa", "abcbb"], "output": false},
+    {"input": ["aaaaaaabc", "aaaaaaacb"], "output": true},
+    {"input": ["abc", "acd"], "output": false}
+  ]
+}

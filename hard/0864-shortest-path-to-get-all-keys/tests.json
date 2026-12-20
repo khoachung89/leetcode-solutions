@@ -1,0 +1,17 @@
+{
+  "function": "shortestPathAllKeys",
+  "cases": [
+    {"input": [["@.a..", "###.#", "b.A.B"]], "output": 8},
+    {"input": [["@..aA", "..B#.", "....b"]], "output": 6},
+    {"input": [["@Aa"]], "output": -1},
+    {"input": [["@a"]], "output": 1},
+    {"input": [["@#a"]], "output": -1},
+    {"input": [["@............................a"]], "output": 29},
+    {"input": [["@aA", "###", "bB."]], "output": -1},
+    {"input": [["a@b", "###", "..."]], "output": 3},
+    {"input": [["@.a.#", "#.#B.", "bA..."]], "output": 6},
+    {"input": [["@abcdef"]], "output": 6},
+    {"input": [["fedcba@"]], "output": 6},
+    {"input": [["@...a", ".###A", "b.BCc"]], "output": 10}
+  ]
+}

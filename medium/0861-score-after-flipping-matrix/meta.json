@@ -1,0 +1,8 @@
+{
+  "id": 861,
+  "title": "Score After Flipping Matrix",
+  "slug": "score-after-flipping-matrix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Bit Manipulation", "Matrix"],
+  "technique": "Greedy: make every row start with 1, then flip columns to a majority of 1s"
+}

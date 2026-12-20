@@ -1,0 +1,16 @@
+{
+  "function": "reorderedPowerOf2",
+  "cases": [
+    {"input": [1], "output": true},
+    {"input": [10], "output": false},
+    {"input": [46], "output": true},
+    {"input": [61], "output": true},
+    {"input": [24], "output": false},
+    {"input": [821], "output": true},
+    {"input": [1000000000], "output": false},
+    {"input": [4201], "output": true},
+    {"input": [10012], "output": false},
+    {"input": [125], "output": true},
+    {"input": [46875], "output": false}
+  ]
+}
