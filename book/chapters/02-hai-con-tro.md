@@ -1,1 +1,983 @@
 # Chương 2. Hai con trỏ
+
+Hai con trỏ (two pointers) là kỹ thuật dùng **hai chỉ số cùng di chuyển trên một mảng** (hoặc trên hai mảng) theo một quy tắc, sao cho mỗi bước loại bỏ được một phần không gian tìm kiếm. Nhờ đó, những bài mà lời giải ngây thơ phải xét mọi cặp O(n²) thường chỉ còn một lượt O(n), và hầu như không tốn bộ nhớ phụ.
+
+Sức mạnh của kỹ thuật này không nằm ở "có hai biến chỉ số", mà ở **lý lẽ loại trừ**: tại mỗi bước, ta chứng minh được rằng một trong hai đầu không thể nằm trong đáp án tốt hơn, nên bỏ nó đi mà không cần thử.
+
+## Kiến thức nền
+
+- **Mảng đã sắp xếp** là môi trường quen thuộc nhất: tổng của hai đầu quá nhỏ thì chỉ có thể tăng bằng cách dời đầu trái, quá lớn thì dời đầu phải. Nhiều bài phải **sắp xếp trước** (O(n log n)) để có tính chất này.
+- **Bất biến (invariant):** mỗi con trỏ chia mảng thành các vùng có ý nghĩa rõ ràng ("mọi thứ bên trái `k` là phần đã giữ lại", "mọi thứ bên phải `high` là số 2"). Viết bất biến ra giấy là cách chắc nhất để code đúng.
+- **Sửa tại chỗ (in-place):** con trỏ ghi không bao giờ vượt con trỏ đọc, nên không ghi đè lên dữ liệu chưa đọc.
+- **Chống trùng lặp:** sau khi sắp xếp, các giá trị bằng nhau đứng cạnh nhau; bỏ qua trùng chỉ là "giá trị này bằng giá trị trước thì bỏ".
+
+## Các mẫu tư duy thường gặp
+
+1. **Hai đầu tiến vào giữa (ngược chiều):** `left = 0`, `right = n - 1`. Mỗi bước dời một đầu dựa trên một lý lẽ loại trừ. Dùng cho tìm cặp trên mảng sắp xếp, bài chứa nước, bài bẫy nước mưa, đảo ngược.
+2. **Đọc và ghi (cùng chiều):** con trỏ đọc đi qua mọi phần tử, con trỏ ghi đánh dấu cuối phần "giữ lại". Dùng để lọc, nén, xóa trùng tại chỗ.
+3. **Neo một phần tử + hai con trỏ:** cố định một (hoặc vài) phần tử bằng vòng lặp ngoài, phần còn lại là bài tìm cặp. Đây là cách giải họ bài k-Sum: 3Sum, 4Sum, 3Sum gần nhất.
+4. **Phân hoạch bằng nhiều con trỏ:** chia mảng thành các vùng theo giá trị (bài lá cờ Hà Lan, bước phân hoạch của quicksort).
+5. **Trộn từ cuối:** khi trộn hai mảng đã sắp xếp vào chỗ trống ở cuối một mảng, đi từ cuối để không ghi đè dữ liệu chưa đọc.
+6. **Quét từ phải tìm "điểm gãy":** tìm vị trí cuối cùng mà một tính chất (ví dụ tăng dần) bị phá vỡ, rồi xử lý phần đuôi, như trong bài hoán vị kế tiếp.
+
+```mermaid
+flowchart TD
+    P["Bài toán trên mảng/chuỗi"] --> Q1{"Tìm cặp/bộ có tổng,<br/>hiệu, diện tích tối ưu?"}
+    Q1 -- "Có" --> Q2{"Mảng đã sắp xếp<br/>hoặc sắp xếp được?"}
+    Q2 -- "Có, cần cặp" --> T1["Hai đầu tiến vào giữa"]
+    Q2 -- "Có, cần bộ 3, 4" --> T3["Neo phần tử + hai con trỏ"]
+    Q2 -- "Không được sắp xếp<br/>(cần giữ chỉ số)" --> H["Bảng băm (chương 1)"]
+    Q1 -- "Không" --> Q3{"Lọc / xóa / nén<br/>tại chỗ?"}
+    Q3 -- "Có" --> T2["Đọc và ghi cùng chiều"]
+    Q3 -- "Không" --> Q4{"Chia mảng thành<br/>vài nhóm giá trị?"}
+    Q4 -- "Có" --> T4["Phân hoạch nhiều con trỏ"]
+    Q4 -- "Không" --> Q5{"Trộn hai dãy đã sắp xếp,<br/>chỗ trống ở cuối?"}
+    Q5 -- "Có" --> T5["Trộn từ cuối"]
+    Q5 -- "Không" --> O["Xem cửa sổ trượt,<br/>ngăn xếp đơn điệu, ..."]
+```
+
+## Các bài trong chương
+
+| # | Bài | Độ khó | Kỹ thuật |
+|---:|---|---|---|
+| 11 | [Container With Most Water](#p0011) | Trung bình | Two pointers from both ends, always moving the shorter wall |
+| 15 | [3Sum](#p0015) | Trung bình | Sort, then two pointers around each anchor, skipping duplicates |
+| 16 | [3Sum Closest](#p0016) | Trung bình | Sort, then two pointers per anchor while tracking the nearest sum |
+| 18 | [4Sum](#p0018) | Trung bình | Sort, fix two values, two pointers for the rest, skipping duplicates |
+| 26 | [Remove Duplicates from Sorted Array](#p0026) | Dễ | Read/write pointers: copy each new value to the write position |
+| 27 | [Remove Element](#p0027) | Dễ | Read/write two pointers, compacting kept values to the front |
+| 31 | [Next Permutation](#p0031) | Trung bình | Find the rightmost ascent, swap with its successor, reverse the suffix |
+| 42 | [Trapping Rain Water](#p0042) | Khó | Two pointers moving in from the lower wall, tracking running maxima |
+| 75 | [Sort Colors](#p0075) | Trung bình | Dutch national flag: three-way partition in one pass |
+| 80 | [Remove Duplicates from Sorted Array II](#p0080) | Trung bình | Read/write pointers: keep a value unless it equals the one two slots back |
+| 88 | [Merge Sorted Array](#p0088) | Dễ | Three pointers filling nums1 from the back |
+
+---
+
+## <a id="p0011"></a>11. Container With Most Water
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/container-with-most-water/) · [Lời giải 4 ngôn ngữ](../../medium/0011-container-with-most-water/)
+
+### Bài toán hỏi gì
+
+Cho một dãy cột có chiều cao khác nhau đặt cách đều trên trục hoành. Chọn hai cột làm hai thành của một bể nước sao cho lượng nước chứa được (chiều rộng × chiều cao của cột thấp hơn) là lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp cột, O(n²). Với 10⁵ cột là quá chậm.
+- **Bắt đầu từ đâu?** Cặp **rộng nhất** là cột đầu và cột cuối. Mọi cặp khác đều hẹp hơn, nên chỉ có thể thắng nếu **cao hơn**.
+- **Câu hỏi mở khóa:** *trong hai thành hiện tại, thành nào chắc chắn không thể thuộc một bể tốt hơn?* Xét thành **thấp hơn**. Mọi bể khác còn dùng thành này đều hẹp hơn (thành kia dời vào trong) và chiều cao vẫn bị chặn bởi chính thành thấp này. Vậy không bể nào trong số đó vượt được bể vừa đo. Ta có thể **loại thành thấp vĩnh viễn**.
+- Mỗi bước loại một cột, n − 1 bước là xong, và không bỏ sót cặp nào có thể là đáp án.
+- Dời thành **cao** thì vô ích: chiều rộng giảm, còn chiều cao vẫn bị thành thấp chặn.
+
+Đây là ví dụ kinh điển cho việc hai con trỏ không chỉ là "mẹo", mà là một **lập luận loại trừ** chặt chẽ.
+
+### Kiến thức cần có trước
+
+- Mẫu hai đầu tiến vào giữa (xem phần mở đầu chương).
+- Diện tích hình chữ nhật: rộng × cao, với chiều cao là `min` của hai thành.
+
+### Ý tưởng và sơ đồ
+
+Một bước của thuật toán:
+
+```mermaid
+flowchart TD
+    S["left = 0, right = n - 1"] --> A["Đo: (right - left) × min(h[left], h[right])<br/>cập nhật best"]
+    A --> Q{"h[left] nhỏ hơn h[right]?"}
+    Q -- "Có" --> L["Mọi bể còn dùng left đều tệ hơn<br/>left = left + 1"]
+    Q -- "Không" --> R["Mọi bể còn dùng right đều không tốt hơn<br/>right = right - 1"]
+    L --> C{"left nhỏ hơn right?"}
+    R --> C
+    C -- "Có" --> A
+    C -- "Không" --> D(["Trả về best"])
+```
+
+Vết chạy với chiều cao `[1, 8, 6, 2, 5, 4, 8, 3, 7]`:
+
+```mermaid
+flowchart LR
+    S1["l=0 (1), r=8 (7)<br/>8 × 1 = 8<br/>dời l"] --> S2["l=1 (8), r=8 (7)<br/>7 × 7 = 49<br/>dời r"]
+    S2 --> S3["l=1 (8), r=7 (3)<br/>6 × 3 = 18<br/>dời r"]
+    S3 --> S4["l=1 (8), r=6 (8)<br/>5 × 8 = 40<br/>bằng nhau, dời r"]
+    S4 --> S5["... các bể hẹp dần<br/>không vượt 49"]
+    S5 --> R(["best = 49"])
+```
+
+Khi hai thành cao bằng nhau, dời bên nào cũng an toàn: mọi bể còn dùng một trong hai thành đều hẹp hơn và bị chặn ở cùng chiều cao.
+
+### Các bước giải
+
+1. `left = 0`, `right = n - 1`, `best = 0`.
+2. Trong khi `left < right`:
+   - Cập nhật `best` với diện tích của cặp hiện tại.
+   - Nếu `height[left] < height[right]`, tăng `left`; ngược lại giảm `right`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bước dời đúng một con trỏ.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Bắt đầu từ cực trị của một chiều** (ở đây là rộng nhất), rồi chỉ dời theo hướng có cơ hội cải thiện chiều còn lại.
+- **Chứng minh loại trừ:** trước khi dời con trỏ, phải nói được "mọi cặp còn dùng phần tử này đều không tốt hơn". Không nói được thì hai con trỏ có thể sai.
+- Đừng nhầm với [42. Trapping Rain Water](#p0042): bài này chỉ dùng **hai** thành và bỏ qua các cột ở giữa; bài bẫy nước mưa cộng nước trên **mọi** cột.
+
+### Bài nâng cao gợi ý
+
+- [42. Trapping Rain Water](#p0042): bẫy nước mưa, cũng hai con trỏ từ hai đầu, nhưng lý lẽ dựa trên cực đại hai phía.
+- [167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/): hai đầu tiến vào giữa ở dạng thuần túy nhất.
+- [15. 3Sum](#p0015): neo một phần tử rồi dùng đúng mẫu hai đầu để tìm cặp.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+- [31. Next Permutation](#p0031) (Array, Two Pointers)
+
+---
+
+## <a id="p0015"></a>15. 3Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum/) · [Lời giải 4 ngôn ngữ](../../medium/0015-3sum/)
+
+### Bài toán hỏi gì
+
+Tìm **mọi bộ ba giá trị khác nhau** trong mảng (lấy ở ba vị trí khác nhau) có tổng bằng 0. Không được trả về hai bộ ba trùng nhau về giá trị.
+
+### Cách nghĩ
+
+- **Ngây thơ:** ba vòng lặp lồng nhau, O(n³), rồi dùng tập hợp để lọc bộ trùng. Chậm và việc lọc trùng rườm rà.
+- **Giảm số chiều:** nếu cố định phần tử đầu tiên `a`, phần còn lại là bài **tìm cặp `b + c = -a`**, tức [1. Two Sum](01-mang-va-bang-bam.md#p0001). Bài tìm cặp có hai cách: bảng băm, hoặc hai con trỏ nếu mảng đã sắp xếp.
+- **Vì sao chọn sắp xếp + hai con trỏ?** Sắp xếp tốn O(n log n), rẻ hơn O(n²) của phần chính, và đem lại hai lợi ích cùng lúc:
+  - Với mỗi neo, hai con trỏ tìm **mọi** cặp trong O(n) mà không cần bộ nhớ phụ.
+  - Các giá trị bằng nhau đứng cạnh nhau, nên **chống trùng** chỉ là "bằng giá trị trước thì bỏ qua", không cần tập hợp.
+- **Cắt tỉa:** sau khi sắp xếp, nếu neo đã dương thì mọi phần tử bên phải cũng dương, tổng không thể bằng 0: dừng luôn.
+
+### Kiến thức cần có trước
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001): mẫu "phần bù" của bài tìm cặp.
+- Hai đầu tiến vào giữa trên mảng đã sắp xếp (phần mở đầu chương, [11. Container With Most Water](#p0011)).
+- Sắp xếp và chi phí O(n log n).
+
+### Ý tưởng và sơ đồ
+
+Bài toán được hạ bậc như sau:
+
+```mermaid
+flowchart LR
+    A["3Sum: a + b + c = 0"] -- "sắp xếp, cố định a" --> B["2Sum trên đoạn đã sắp xếp:<br/>b + c = -a"]
+    B -- "hai con trỏ lo, hi" --> C["O(n) cho mỗi a"]
+    C --> D(["Tổng O(n²)"])
+```
+
+Vết chạy với `[-1, 0, 1, 2, -1, -4]`, sau khi sắp xếp là `[-4, -1, -1, 0, 1, 2]`:
+
+```mermaid
+flowchart TD
+    N1["Neo -4: cần b + c = 4<br/>mọi cặp đều quá nhỏ, lo chạy hết"] --> N2["Neo -1 (vị trí 1): cần 1"]
+    N2 --> P1["lo = -1, hi = 2: tổng 0<br/>ghi [-1, -1, 2], dời cả hai"]
+    P1 --> P2["lo = 0, hi = 1: tổng 0<br/>ghi [-1, 0, 1], dời cả hai"]
+    P2 --> N3["Neo -1 (vị trí 2): bằng neo trước, BỎ QUA"]
+    N3 --> N4["Neo 0: lo = 1, hi = 2, tổng 3 quá lớn, dời hi, hết"]
+    N4 --> R(["Kết quả: [-1, -1, 2] và [-1, 0, 1]"])
+```
+
+Chống trùng diễn ra ở hai tầng: **neo** (bỏ neo bằng neo trước) và **con trỏ giữa** (sau khi ghi một bộ, dời `lo` qua các giá trị bằng giá trị vừa dùng). Không cần dời `hi` qua giá trị trùng: khi `lo` đã đổi giá trị, tổng sẽ tự lệch và `hi` sẽ tự dời.
+
+### Các bước giải
+
+1. Sắp xếp mảng.
+2. Với mỗi chỉ số neo `i`:
+   - Nếu `nums[i] > 0`, dừng.
+   - Nếu `i > 0` và `nums[i] == nums[i - 1]`, bỏ qua.
+3. Đặt `lo = i + 1`, `hi = n - 1`; trong khi `lo < hi`:
+   - Tổng nhỏ hơn 0: tăng `lo`. Lớn hơn 0: giảm `hi`.
+   - Bằng 0: ghi bộ ba, tăng `lo`, giảm `hi`, rồi tăng `lo` qua các giá trị trùng.
+4. Trả về danh sách bộ ba.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): O(n log n) sắp xếp, cộng O(n) cho mỗi trong n neo.
+- **Bộ nhớ:** O(1) phụ ngoài kết quả (tùy ngôn ngữ, sắp xếp có thể dùng O(log n) đến O(n)).
+
+### Sau bài này bạn nên biết
+
+- **Hạ bậc bài toán:** k-Sum = cố định một phần tử + (k−1)-Sum, cho tới khi còn 2-Sum giải bằng hai con trỏ.
+- **Sắp xếp để chống trùng:** rẻ và gọn hơn nhiều so với lọc bằng tập hợp ở cuối.
+- Bẫy hay gặp: chống trùng neo bằng cách so với `nums[i + 1]` thay vì `nums[i - 1]` sẽ bỏ sót bộ như `[-1, -1, 2]`.
+
+### Bài nâng cao gợi ý
+
+- [16. 3Sum Closest](#p0016): cùng khung, nhưng tìm tổng **gần nhất** với một đích thay vì bằng 0.
+- [18. 4Sum](#p0018): thêm một tầng neo, cẩn thận tràn số.
+- [611. Valid Triangle Number](https://leetcode.com/problems/valid-triangle-number/): neo cạnh lớn nhất, hai con trỏ đếm cặp còn lại.
+
+### Bài liên quan (cùng tag)
+
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+
+---
+
+## <a id="p0016"></a>16. 3Sum Closest
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum-closest/) · [Lời giải 4 ngôn ngữ](../../medium/0016-3sum-closest/)
+
+### Bài toán hỏi gì
+
+Chọn ba phần tử ở ba vị trí khác nhau sao cho tổng của chúng **gần một giá trị đích nhất**, rồi trả về tổng đó. Đề đảm bảo đáp án là duy nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba, O(n³).
+- **Nhận ra họ hàng:** đây là [15. 3Sum](#p0015) nhưng thay "tổng bằng 0" bằng "tổng gần đích nhất". Khung giải giữ nguyên: sắp xếp, neo một phần tử, hai con trỏ cho hai phần tử còn lại.
+- **Câu hỏi mở khóa:** *khi không tìm "bằng", hai con trỏ còn biết đi hướng nào không?* Có. Với neo cố định, nếu tổng hiện tại **nhỏ hơn** đích thì mọi cặp dùng `lo` hiện tại với `hi` nhỏ hơn còn nhỏ hơn nữa, tức là xa đích hơn; chỉ có tăng `lo` mới có thể lại gần. Lập luận ngược lại cho trường hợp lớn hơn.
+- Vậy mỗi tổng mà hai con trỏ đi qua là một **ứng viên**; ta chỉ cần ghi lại ứng viên gần nhất. Nếu gặp đúng đích thì không gì gần hơn được: trả về ngay.
+- Khác với 3Sum, ở đây **không cần chống trùng**: ta chỉ trả về một con số, xét lại một bộ trùng cũng không sai.
+
+### Kiến thức cần có trước
+
+- [15. 3Sum](#p0015): khung sắp xếp + neo + hai con trỏ.
+- Khoảng cách tới đích bằng giá trị tuyệt đối `|tổng - đích|`.
+
+### Ý tưởng và sơ đồ
+
+Quyết định với mỗi tổng:
+
+```mermaid
+flowchart TD
+    T["total = nums[i] + nums[lo] + nums[hi]"] --> U{"|total - target| nhỏ hơn<br/>|best - target|?"}
+    U -- "Có" --> B["best = total"]
+    U -- "Không" --> Q
+    B --> Q{"So total với target"}
+    Q -- "Nhỏ hơn" --> L["lo = lo + 1 (cần tổng lớn hơn)"]
+    Q -- "Lớn hơn" --> H["hi = hi - 1 (cần tổng nhỏ hơn)"]
+    Q -- "Bằng" --> R(["Trả về total ngay"])
+```
+
+Vết chạy với `[-1, 2, 1, -4]`, đích 1, sau sắp xếp `[-4, -1, 1, 2]`, khởi tạo `best = -4 + -1 + 1 = -4`:
+
+```mermaid
+flowchart LR
+    A["Neo -4: lo=-1, hi=2<br/>tổng -3, gần hơn: best=-3<br/>nhỏ hơn đích, dời lo"] --> B["lo=1, hi=2<br/>tổng -1, gần hơn: best=-1<br/>dời lo, hết"]
+    B --> C["Neo -1: lo=1, hi=2<br/>tổng 2, cách 1: best=2<br/>lớn hơn đích, dời hi, hết"]
+    C --> R(["Trả về 2"])
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng; `best` = tổng ba phần tử đầu tiên.
+2. Với mỗi neo `i`: `lo = i + 1`, `hi = n - 1`.
+3. Trong khi `lo < hi`: tính `total`; nếu gần đích hơn `best` thì cập nhật; nhỏ hơn đích thì tăng `lo`, lớn hơn thì giảm `hi`, bằng thì trả về ngay.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): sắp xếp cộng một lượt hai con trỏ cho mỗi neo.
+- **Bộ nhớ:** O(1) phụ (ngoài bộ nhớ của sắp xếp).
+
+### Sau bài này bạn nên biết
+
+- Hai con trỏ trên mảng sắp xếp hoạt động cho mọi câu hỏi **đơn điệu** về tổng: bằng, gần nhất, nhỏ hơn, lớn hơn. Chỉ phần "ghi nhận ứng viên" thay đổi.
+- **Khởi tạo `best` bằng một bộ có thật** (ba phần tử đầu) thay vì "vô cực" để tránh tràn số khi tính khoảng cách.
+- Biết lúc nào **không cần** chống trùng: khi đầu ra là một giá trị, không phải danh sách bộ.
+
+### Bài nâng cao gợi ý
+
+- [15. 3Sum](#p0015): phiên bản tìm mọi bộ có tổng đúng bằng 0, phải chống trùng.
+- [18. 4Sum](#p0018): thêm một tầng neo.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+
+---
+
+## <a id="p0018"></a>18. 4Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/4sum/) · [Lời giải 4 ngôn ngữ](../../medium/0018-4sum/)
+
+### Bài toán hỏi gì
+
+Tìm mọi bộ bốn giá trị (ở bốn vị trí khác nhau) có tổng bằng một giá trị đích, không trả về bộ trùng về giá trị.
+
+### Cách nghĩ
+
+- **Ngây thơ:** bốn vòng lặp, O(n⁴). Với n = 200 là khoảng 1,6 tỉ bộ, không chấp nhận được.
+- **Nhận ra mẫu:** đây là [15. 3Sum](#p0015) thêm một tầng. Mẫu chung của họ k-Sum: **cố định một phần tử, giải (k−1)-Sum trên phần còn lại**, cho tới khi còn 2-Sum, giải bằng hai con trỏ trên mảng đã sắp xếp. Vậy 4Sum = hai vòng neo + hai con trỏ = O(n³).
+- **Chống trùng ở mỗi tầng:** neo thứ nhất bỏ qua nếu bằng neo thứ nhất trước đó; neo thứ hai bỏ qua nếu bằng giá trị ngay trước nó **trong cùng vòng** (điều kiện `j > i + 1`); con trỏ giữa dời qua giá trị trùng sau mỗi lần tìm thấy.
+- **Cái bẫy mới:** giá trị có thể tới ±10⁹, tổng bốn số lên tới ±4·10⁹, vượt kiểu `int` 32 bit. Trong C# phải cộng bằng `long`; Python có số nguyên lớn, còn số thực của JS/TS biểu diễn chính xác số nguyên tới 2⁵³ nên vẫn an toàn.
+- Có thể cắt tỉa thêm (dừng khi tổng nhỏ nhất có thể đã vượt đích, bỏ qua khi tổng lớn nhất có thể vẫn chưa tới), nhưng không đổi độ phức tạp.
+
+### Kiến thức cần có trước
+
+- [15. 3Sum](#p0015): neo + hai con trỏ + chống trùng.
+- Giới hạn kiểu số nguyên và tràn số.
+
+### Ý tưởng và sơ đồ
+
+Hạ bậc từng tầng:
+
+```mermaid
+flowchart LR
+    A["4Sum: a + b + c + d = target"] -- "cố định a (vòng i)" --> B["3Sum: b + c + d = target - a"]
+    B -- "cố định b (vòng j)" --> C["2Sum: c + d = target - a - b"]
+    C -- "hai con trỏ lo, hi" --> D(["O(n) mỗi cặp (i, j)<br/>tổng O(n³)"])
+```
+
+Chống trùng ở từng tầng:
+
+```mermaid
+flowchart TD
+    I["Vòng i"] --> I1{"i lớn hơn 0 và nums[i] = nums[i-1]?"}
+    I1 -- "Có" --> SKIP1["Bỏ qua i"]
+    I1 -- "Không" --> J["Vòng j từ i + 1"]
+    J --> J1{"j lớn hơn i + 1 và nums[j] = nums[j-1]?"}
+    J1 -- "Có" --> SKIP2["Bỏ qua j"]
+    J1 -- "Không" --> P["Hai con trỏ lo, hi<br/>(tổng tính bằng số 64 bit)"]
+    P --> F{"Tổng = target?"}
+    F -- "Có" --> REC["Ghi bộ bốn, dời lo, hi<br/>dời lo qua giá trị trùng"]
+    F -- "Không" --> MV["Nhỏ: tăng lo; lớn: giảm hi"]
+```
+
+Điều kiện `j > i + 1` rất quan trọng: giá trị đầu tiên của vòng `j` luôn được xét, kể cả khi nó bằng `nums[i]`. Nếu viết `j > 0` thì sẽ bỏ sót những bộ như `[2, 2, 2, 2]`.
+
+### Các bước giải
+
+1. Sắp xếp mảng.
+2. Với mỗi `i` (bỏ qua nếu trùng giá trị trước), với mỗi `j > i` (bỏ qua nếu `j > i + 1` và trùng giá trị trước):
+   - `lo = j + 1`, `hi = n - 1`; so tổng bốn số với `target` và dời con trỏ như 2Sum.
+   - Khi bằng: ghi bộ, dời cả hai con trỏ, dời `lo` qua giá trị trùng.
+3. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n³): hai vòng neo lồng nhau và một lượt hai con trỏ bên trong.
+- **Bộ nhớ:** O(1) phụ ngoài kết quả (và bộ nhớ của sắp xếp).
+
+### Sau bài này bạn nên biết
+
+- **Mẫu k-Sum tổng quát:** viết một hàm đệ quy `kSum(start, k, target)`: nếu `k == 2` thì hai con trỏ, ngược lại neo một phần tử và gọi `kSum(..., k - 1, ...)`. Độ phức tạp O(n^(k−1)).
+- **Chống trùng theo tầng:** mỗi tầng chỉ so với phần tử trước nó **trong cùng tầng**.
+- **Luôn ước lượng độ lớn của tổng** trước khi chọn kiểu dữ liệu.
+
+### Bài nâng cao gợi ý
+
+- [454. 4Sum II](https://leetcode.com/problems/4sum-ii/): bốn mảng riêng biệt, chỉ cần đếm; chia đôi và dùng bảng băm cho O(n²).
+- [15. 3Sum](#p0015): bài gốc của họ k-Sum.
+- [16. 3Sum Closest](#p0016): biến thể "gần nhất" của 3Sum.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+
+---
+
+## <a id="p0026"></a>26. Remove Duplicates from Sorted Array
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) · [Lời giải 4 ngôn ngữ](../../easy/0026-remove-duplicates-from-sorted-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng đã sắp xếp không giảm, xóa các giá trị trùng **ngay trên mảng** sao cho mỗi giá trị chỉ còn một lần, giữ nguyên thứ tự, rồi trả về số phần tử còn lại `k`. Phần mảng sau vị trí `k` không quan trọng.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** mỗi khi gặp phần tử trùng, dịch toàn bộ phần sau sang trái một ô. Mỗi lần dịch O(n), tổng O(n²).
+- **Ngây thơ 2:** chép các giá trị khác nhau sang một mảng mới rồi chép ngược lại: O(n) thời gian nhưng O(n) bộ nhớ, trái với yêu cầu làm tại chỗ.
+- **Câu hỏi mở khóa:** *làm sao biết một phần tử là "mới"?* Vì mảng đã sắp xếp, các giá trị bằng nhau đứng liền nhau, nên một phần tử là mới khi và chỉ khi nó **khác phần tử cuối cùng đã giữ lại**. Không cần tập hợp, chỉ cần so với một ô.
+- **Ý tưởng chép xuống:** thay vì xóa (tốn dịch chuyển), ta **chép những phần tử cần giữ** xuống đầu mảng. Một con trỏ **đọc** đi qua mọi phần tử, một con trỏ **ghi** `k` đánh dấu cuối đoạn đã giữ. Con trỏ ghi không bao giờ vượt con trỏ đọc, nên không ghi đè lên dữ liệu chưa đọc.
+
+### Kiến thức cần có trước
+
+- Mẫu đọc và ghi cùng chiều (phần mở đầu chương).
+- Ý nghĩa của "mảng đã sắp xếp": giá trị bằng nhau nằm liền nhau.
+- [27. Remove Element](#p0027) là bài cùng khung, dễ hơn một chút.
+
+### Ý tưởng và sơ đồ
+
+Bất biến: `nums[0..k)` luôn là các giá trị khác nhau đã gặp, theo thứ tự.
+
+```mermaid
+flowchart TD
+    S["k = 1 (phần tử đầu luôn giữ)"] --> R["Đọc nums[i], i từ 1"]
+    R --> Q{"nums[i] khác nums[k - 1]?"}
+    Q -- "Có, giá trị mới" --> W["nums[k] = nums[i]<br/>k = k + 1"]
+    Q -- "Không, trùng" --> N["Bỏ qua"]
+    W --> NX["i = i + 1"]
+    N --> NX
+    NX --> R
+```
+
+Vết chạy với `[1, 1, 2, 3, 3]`:
+
+```mermaid
+flowchart LR
+    A["k=1<br/>[1 | 1 2 3 3]"] -- "i=1: 1 trùng" --> B["k=1<br/>[1 | 1 2 3 3]"]
+    B -- "i=2: 2 mới, ghi vào ô 1" --> C["k=2<br/>[1 2 | 2 3 3]"]
+    C -- "i=3: 3 mới, ghi vào ô 2" --> D["k=3<br/>[1 2 3 | 3 3]"]
+    D -- "i=4: 3 trùng" --> E(["k = 3, giữ [1 2 3]"])
+```
+
+### Các bước giải
+
+1. `k = 1`.
+2. Với `i` từ 1 tới cuối: nếu `nums[i] != nums[k - 1]` thì `nums[k] = nums[i]`, `k += 1`.
+3. Trả về `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Xóa tại chỗ = chép những gì cần giữ xuống đầu mảng**, không phải dịch phần sau lên.
+- So với **phần tử cuối đã giữ** (`nums[k - 1]`) thay vì phần tử liền trước khi đọc (`nums[i - 1]`). Ở bài này hai cách cho cùng kết quả, nhưng cách so với phần đã giữ mới tổng quát hóa được sang [80. Remove Duplicates from Sorted Array II](#p0080).
+- Giả định mảng có ít nhất một phần tử; nếu ràng buộc cho phép mảng rỗng, phải trả về 0.
+
+### Bài nâng cao gợi ý
+
+- [80. Remove Duplicates from Sorted Array II](#p0080): cho phép mỗi giá trị xuất hiện tối đa hai lần, cùng khung đọc/ghi.
+- [27. Remove Element](#p0027): lọc theo một giá trị cho trước thay vì theo trùng lặp.
+- [283. Move Zeroes](https://leetcode.com/problems/move-zeroes/): lọc tại chỗ nhưng phải giữ các số 0 ở cuối mảng.
+- [83. Remove Duplicates from Sorted List](06-danh-sach-lien-ket.md#p0083): xóa trùng trên danh sách liên kết đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+- [31. Next Permutation](#p0031) (Array, Two Pointers)
+
+---
+
+## <a id="p0027"></a>27. Remove Element
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-element/) · [Lời giải 4 ngôn ngữ](../../easy/0027-remove-element/)
+
+### Bài toán hỏi gì
+
+Xóa mọi phần tử bằng một giá trị `val` cho trước **ngay trên mảng**, rồi trả về số phần tử còn lại `k`; `k` ô đầu tiên phải chứa đúng các phần tử được giữ (thứ tự không quan trọng).
+
+### Cách nghĩ
+
+- **Ngây thơ:** gặp phần tử bằng `val` thì dịch cả đoạn sau sang trái. Trường hợp xấu (gần như mọi phần tử bằng `val`) mất O(n²).
+- **Đổi góc nhìn:** đừng nghĩ "xóa cái xấu", hãy nghĩ **"giữ lại cái tốt"**. Mỗi phần tử khác `val` được chép xuống vị trí tiếp theo của đoạn kết quả. Đó là mẫu **đọc và ghi cùng chiều**.
+- **Vì sao an toàn khi ghi đè?** Con trỏ ghi `k` chỉ tăng khi con trỏ đọc cũng tăng, nên luôn `k ≤ i`. Ô bị ghi đè hoặc chính là ô đang đọc, hoặc là ô đã đọc xong.
+- **Biến thể:** vì đề cho phép thay đổi thứ tự, có cách thứ hai: gặp `val` thì đổi chỗ với phần tử cuối và thu ngắn mảng. Cách này ít phép ghi hơn khi `val` hiếm, nhưng cách đọc/ghi đơn giản và giữ nguyên thứ tự.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và ghi tại chỗ.
+- Mẫu đọc và ghi cùng chiều (phần mở đầu chương).
+
+### Ý tưởng và sơ đồ
+
+Một bước của con trỏ đọc:
+
+```mermaid
+flowchart TD
+    S["k = 0"] --> R["Đọc phần tử x tiếp theo"]
+    R --> Q{"x khác val?"}
+    Q -- "Có, giữ" --> W["nums[k] = x<br/>k = k + 1"]
+    Q -- "Không, bỏ" --> N["Không làm gì"]
+    W --> M{"Còn phần tử?"}
+    N --> M
+    M -- "Có" --> R
+    M -- "Không" --> D(["Trả về k"])
+```
+
+Vết chạy với `[3, 2, 2, 3]`, `val = 3`:
+
+```mermaid
+flowchart LR
+    A["Đọc 3: bỏ<br/>k=0"] --> B["Đọc 2: ghi ô 0<br/>k=1"] --> C["Đọc 2: ghi ô 1<br/>k=2"] --> D["Đọc 3: bỏ<br/>k=2"] --> E(["[2, 2, ...], k = 2"])
+```
+
+### Các bước giải
+
+1. `k = 0`.
+2. Với mỗi phần tử `x`: nếu `x != val` thì `nums[k] = x`, `k += 1`.
+3. Trả về `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử đọc một lần.
+- **Bộ nhớ:** O(1), sửa ngay trên mảng.
+
+### Sau bài này bạn nên biết
+
+- **Lọc tại chỗ** là một trong những dạng hai con trỏ phổ biến nhất: con trỏ đọc quyết định, con trỏ ghi thu gom.
+- Bất biến cần nhớ: `nums[0..k)` là kết quả đã lọc, và `k ≤ i` nên không mất dữ liệu.
+- Cùng khung này, chỉ đổi điều kiện giữ lại là giải được cả họ bài: xóa trùng ([26. Remove Duplicates from Sorted Array](#p0026), [80. Remove Duplicates from Sorted Array II](#p0080)), dồn số 0 ra cuối, lọc theo điều kiện bất kỳ.
+
+### Bài nâng cao gợi ý
+
+- [26. Remove Duplicates from Sorted Array](#p0026): điều kiện giữ là "khác phần tử cuối đã giữ".
+- [283. Move Zeroes](https://leetcode.com/problems/move-zeroes/): lọc bỏ số 0 rồi điền 0 vào phần còn lại, phải giữ thứ tự.
+- [203. Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/): cùng ý lọc theo giá trị, nhưng trên danh sách liên kết.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [31. Next Permutation](#p0031) (Array, Two Pointers)
+
+---
+
+## <a id="p0031"></a>31. Next Permutation
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/next-permutation/) · [Lời giải 4 ngôn ngữ](../../medium/0031-next-permutation/)
+
+### Bài toán hỏi gì
+
+Coi mảng là một hoán vị; biến đổi nó **tại chỗ** thành hoán vị kế tiếp theo thứ tự từ điển. Nếu đã là hoán vị lớn nhất, quay về hoán vị nhỏ nhất (sắp xếp tăng dần).
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi hoán vị, sắp xếp, tìm vị trí hiện tại rồi lấy cái kế tiếp. O(n! · n), vô vọng.
+- **Đổi sang ngôn ngữ số:** coi mảng như một số nhiều chữ số, ta muốn **tăng nó lên một lượng nhỏ nhất** mà vẫn dùng đúng các chữ số đó. Thay đổi càng ở bên phải thì lượng tăng càng nhỏ. Vậy câu hỏi là: *vị trí phải nhất có thể tăng được là đâu?*
+- **Quan sát 1:** một đoạn đuôi **giảm dần** (ví dụ `5 4 2`) đã là cách sắp xếp lớn nhất của chính nó, không có cách nào tăng nó mà chỉ đụng tới bên trong. Vậy phải đụng tới phần tử **ngay trước** đoạn đuôi giảm dài nhất: gọi là **điểm xoay** `i`, chỗ đầu tiên (nhìn từ phải) có `nums[i] < nums[i+1]`.
+- **Quan sát 2:** tăng `nums[i]` lên **ít nhất có thể**: thay nó bằng giá trị nhỏ nhất trong đuôi mà vẫn lớn hơn nó. Vì đuôi giảm dần, đó là phần tử **phải nhất** lớn hơn `nums[i]`.
+- **Quan sát 3:** sau khi đổi chỗ, đuôi vẫn giảm dần; để phần sau là nhỏ nhất, ta cần nó tăng dần, tức là chỉ cần **đảo ngược** đuôi (không cần sắp xếp).
+- Nếu không tìm thấy điểm xoay, cả mảng giảm dần (hoán vị lớn nhất); đảo ngược toàn bộ cho hoán vị nhỏ nhất. Cùng một bước đảo xử lý cả hai trường hợp.
+
+### Kiến thức cần có trước
+
+- Thứ tự từ điển (so sánh như so số hoặc so từ trong từ điển).
+- Đảo ngược một đoạn mảng bằng hai con trỏ ngược chiều.
+- Hoán vị là gì; bài sinh mọi hoán vị là [46. Permutations](09-quay-lui.md#p0046).
+
+### Ý tưởng và sơ đồ
+
+Ba bước trên `1 3 5 4 2`:
+
+```mermaid
+flowchart LR
+    A["1 3 5 4 2<br/>đuôi giảm: 5 4 2<br/>điểm xoay: 3"] -- "đổi 3 với 4<br/>(phải nhất, lớn hơn 3)" --> B["1 4 5 3 2<br/>đuôi vẫn giảm"]
+    B -- "đảo ngược đuôi" --> C(["1 4 2 3 5"])
+```
+
+Luồng quyết định:
+
+```mermaid
+flowchart TD
+    S["i = n - 2"] --> Q{"i ≥ 0 và nums[i] ≥ nums[i+1]?"}
+    Q -- "Có" --> L["i = i - 1"] --> Q
+    Q -- "Không" --> F{"i ≥ 0 (có điểm xoay)?"}
+    F -- "Có" --> J["Tìm j phải nhất với nums[j] lớn hơn nums[i]<br/>đổi nums[i], nums[j]"] --> REV["Đảo ngược nums[i+1 ..]"]
+    F -- "Không, mảng giảm hoàn toàn" --> REV
+    REV --> D(["Xong"])
+```
+
+Dùng `≥` khi tìm điểm xoay và `≤` khi tìm `j` là để xử lý đúng các giá trị trùng như `[1, 1, 5]` hay `[2, 2, 2]`.
+
+### Các bước giải
+
+1. Từ phải sang trái, tìm `i` đầu tiên có `nums[i] < nums[i + 1]`.
+2. Nếu có `i`: từ phải sang trái, tìm `j` đầu tiên có `nums[j] > nums[i]`; đổi chỗ hai phần tử.
+3. Đảo ngược đoạn `nums[i + 1 ..]` (nếu không có `i` thì `i = -1`, đảo cả mảng).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt quét và một lượt đảo, mỗi cái tuyến tính.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **"Thay đổi nhỏ nhất" thì đụng vào vị trí phải nhất có thể.** Câu này dùng lại cho mọi bài "số kế tiếp lớn hơn".
+- **Đuôi đơn điệu** là thông tin quý: đuôi giảm dần nghĩa là không thể tăng tại chỗ, và đảo nó là sắp xếp nó trong O(n).
+- Thuật toán này cũng là cách **liệt kê mọi hoán vị theo thứ tự** không cần đệ quy (như `std::next_permutation` của C++), tự nhiên xử lý được giá trị trùng.
+
+### Bài nâng cao gợi ý
+
+- [46. Permutations](09-quay-lui.md#p0046): sinh mọi hoán vị bằng quay lui; so sánh với cách lặp `next permutation`.
+- [47. Permutations II](09-quay-lui.md#p0047): hoán vị có phần tử trùng; vòng lặp "hoán vị kế tiếp" tự tránh trùng.
+- [60. Permutation Sequence](05-toan-va-bit.md#p0060): tìm thẳng hoán vị thứ k mà không phải gọi "kế tiếp" k lần.
+- [556. Next Greater Element III](https://leetcode.com/problems/next-greater-element-iii/): áp nguyên thuật toán này lên các chữ số của một số nguyên, cộng kiểm tra tràn 32 bit.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p0042"></a>42. Trapping Rain Water
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/trapping-rain-water/) · [Lời giải 4 ngôn ngữ](../../hard/0042-trapping-rain-water/)
+
+### Bài toán hỏi gì
+
+Cho một dãy cột có chiều rộng 1 và chiều cao khác nhau, như một mặt cắt địa hình. Sau khi mưa, tính tổng lượng nước đọng lại giữa các cột.
+
+### Cách nghĩ
+
+- **Đổi câu hỏi từ "cả vùng" sang "từng cột":** thay vì tìm các "hồ" nước (rất rối), hãy hỏi *trên đầu cột `i` có bao nhiêu nước?* Nước trên cột `i` dâng tới mức của **bức tường thấp hơn trong hai bức tường cao nhất hai bên**:
+  `nước[i] = min(maxTrái[i], maxPhải[i]) - height[i]`
+  (`maxTrái`, `maxPhải` tính cả chính cột `i`, nên không bao giờ âm).
+- **Ngây thơ:** với mỗi cột, quét sang trái và sang phải tìm hai cực đại: O(n²).
+- **Cải tiến 1 (quy hoạch động / tiền tố):** tính sẵn mảng `maxTrái` từ trái sang và `maxPhải` từ phải sang, rồi cộng công thức trên. O(n) thời gian, O(n) bộ nhớ. Đây đã là lời giải tốt và dễ hiểu.
+- **Câu hỏi mở khóa cho O(1) bộ nhớ:** *có thật cần biết chính xác cả hai cực đại không?* Ta chỉ cần biết **cực đại nào nhỏ hơn**, vì công thức dùng `min`.
+- Đặt hai con trỏ ở hai đầu, giữ `leftMax` (cao nhất đã thấy từ trái) và `rightMax` (từ phải). Nếu `height[left] < height[right]`, thì ở bên phải có một cột ít nhất cao bằng `height[right]`, cao hơn cột hiện tại; khi đó mức nước tại `left` bị chặn bởi `leftMax` chứ không phải bên phải. Nước ở `left` **đã xác định**: cộng vào và dời `left`. Lập luận đối xứng cho bên phải.
+- Mỗi bước chốt được một cột, n bước là xong.
+
+### Kiến thức cần có trước
+
+- Mảng cực đại tiền tố / hậu tố (prefix max, suffix max).
+- Hai đầu tiến vào giữa với lý lẽ loại trừ, như [11. Container With Most Water](#p0011).
+- Biết rằng `min(a, b)` chỉ phụ thuộc vào giá trị nhỏ hơn.
+
+### Ý tưởng và sơ đồ
+
+Công thức cho một cột và hai cách tính:
+
+```mermaid
+flowchart TD
+    W["nước[i] = min(maxTrái, maxPhải) - height[i]"] --> A["Cách 1: mảng maxTrái, maxPhải<br/>O(n) bộ nhớ"]
+    W --> B["Cách 2: hai con trỏ<br/>chỉ cần biết bên nào nhỏ hơn<br/>O(1) bộ nhớ"]
+    B --> Q{"height[left] nhỏ hơn height[right]?"}
+    Q -- "Có" --> L["Bên phải chắc chắn có tường đủ cao<br/>leftMax = max(leftMax, height[left])<br/>nước += leftMax - height[left]<br/>left = left + 1"]
+    Q -- "Không" --> R["Đối xứng: chốt cột right<br/>rightMax = max(rightMax, height[right])<br/>nước += rightMax - height[right]<br/>right = right - 1"]
+```
+
+Vết chạy với `[4, 2, 0, 3, 2, 5]`:
+
+```mermaid
+flowchart LR
+    S1["l=0 (4) nhỏ hơn r=5 (5)<br/>leftMax=4, +0"] --> S2["l=1 (2)<br/>leftMax=4, +2<br/>tổng 2"]
+    S2 --> S3["l=2 (0)<br/>+4, tổng 6"]
+    S3 --> S4["l=3 (3)<br/>+1, tổng 7"]
+    S4 --> S5["l=4 (2)<br/>+2, tổng 9"]
+    S5 --> R(["l = r: dừng, tổng 9"])
+```
+
+Cập nhật cực đại **trước** khi cộng: nếu cột hiện tại là cực đại mới, lượng cộng thêm tự bằng 0, không cần trường hợp riêng.
+
+### Các bước giải
+
+1. `left = 0`, `right = n - 1`, `leftMax = rightMax = water = 0`.
+2. Trong khi `left < right`:
+   - Nếu `height[left] < height[right]`: cập nhật `leftMax`, cộng `leftMax - height[left]`, tăng `left`.
+   - Ngược lại: cập nhật `rightMax`, cộng `rightMax - height[right]`, giảm `right`.
+3. Trả về `water`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi cột được chốt đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Phân rã theo phần tử:** tổng của cả vùng = tổng đóng góp của từng cột. Câu hỏi "mỗi phần tử đóng góp bao nhiêu?" thường mở ra lời giải.
+- **Từ mảng tiền tố đến hai con trỏ:** nếu công thức chỉ cần `min` của hai phía, ta có thể xử lý phía nhỏ hơn trước và bỏ hai mảng phụ.
+- Có thêm cách thứ ba bằng **ngăn xếp đơn điệu**, tính nước theo từng tầng ngang; nên biết vì nó dẫn tới các bài như [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084).
+- So với [11. Container With Most Water](#p0011): ở đó các cột giữa không chặn nước; ở đây mọi cột đều là địa hình.
+
+### Bài nâng cao gợi ý
+
+- [11. Container With Most Water](#p0011): chỉ hai thành, cùng ý dời phía thấp hơn.
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084): hình chữ nhật lớn nhất trong biểu đồ cột, dùng ngăn xếp đơn điệu.
+- [407. Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/): phiên bản 2D, thay hai con trỏ bằng hàng đợi ưu tiên từ biên vào trong.
+- [238. Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/): cùng kỹ thuật kết hợp thông tin tiền tố và hậu tố.
+
+### Bài liên quan (cùng tag)
+
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+
+---
+
+## <a id="p0075"></a>75. Sort Colors
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting, Quicksort, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-colors/) · [Lời giải 4 ngôn ngữ](../../medium/0075-sort-colors/)
+
+### Bài toán hỏi gì
+
+Mảng chỉ chứa ba giá trị 0, 1, 2 (ba màu). Sắp xếp lại **tại chỗ** để mọi số 0 đứng trước, rồi tới 1, rồi tới 2, không dùng hàm sắp xếp có sẵn. Câu hỏi mở rộng: làm trong một lượt với O(1) bộ nhớ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sắp xếp thông thường, O(n log n). Phí, vì chỉ có ba giá trị.
+- **Đếm:** đếm số lượng 0, 1, 2 rồi ghi lại mảng. O(n), O(1) bộ nhớ, nhưng **hai lượt**. Đây là câu trả lời đúng và đủ tốt trong thực tế.
+- **Câu hỏi mở khóa cho một lượt:** *có thể đặt mỗi phần tử vào đúng vùng ngay khi nhìn thấy nó không?* Nếu ta giữ sẵn ba vùng đã xong (0 ở đầu, 1 ở giữa, 2 ở cuối) và một vùng **chưa xét** nằm giữa, thì mỗi phần tử mới chỉ cần **một lần đổi chỗ** để vào vùng của nó. Đây là bài toán **lá cờ Hà Lan** của Dijkstra, tức phân hoạch ba nhánh.
+- Ba con trỏ `low`, `mid`, `high` chia mảng thành bốn vùng, và bất biến là chìa khóa của mọi chi tiết:
+  - `[0, low)`: toàn 0; `[low, mid)`: toàn 1; `[mid, high]`: chưa xét; `(high, n)`: toàn 2.
+- Chi tiết tinh tế: khi đổi một số 2 ra cuối, giá trị đổi về vị trí `mid` **chưa được xét**, nên **không** tăng `mid`. Khi đổi một số 0 về đầu, giá trị đổi về là phần tử thuộc vùng 1 (đã xét), nên tăng cả `low` và `mid`.
+
+### Kiến thức cần có trước
+
+- Sắp xếp đếm (counting sort) cho miền giá trị nhỏ.
+- Bước phân hoạch của quicksort (hai vùng quanh một chốt).
+- Tư duy bằng bất biến vùng (phần mở đầu chương).
+
+### Ý tưởng và sơ đồ
+
+Bốn vùng và ba con trỏ:
+
+```mermaid
+flowchart LR
+    Z["0 0 0<br/>[0, low)"] --- O["1 1 1<br/>[low, mid)"] --- U["? ? ? ?<br/>[mid, high]"] --- T["2 2 2<br/>(high, n)"]
+```
+
+Quyết định với `nums[mid]`:
+
+```mermaid
+flowchart TD
+    Q{"nums[mid] là gì?"} -- "0" --> A["Đổi với nums[low]<br/>low += 1, mid += 1"]
+    Q -- "1" --> B["Đã đúng chỗ<br/>mid += 1"]
+    Q -- "2" --> C["Đổi với nums[high]<br/>high -= 1<br/>mid GIỮ NGUYÊN (giá trị mới chưa xét)"]
+    A --> L{"mid ≤ high?"}
+    B --> L
+    C --> L
+    L -- "Có" --> Q
+    L -- "Không" --> D(["Xong"])
+```
+
+Vết chạy với `[2, 0, 2, 1, 1, 0]`:
+
+```mermaid
+flowchart LR
+    S0["[2 0 2 1 1 0]<br/>low=0 mid=0 high=5"] -- "2: đổi với ô 5" --> S1["[0 0 2 1 1 2]<br/>high=4"]
+    S1 -- "0: đổi với chính nó" --> S2["low=1 mid=1"]
+    S2 -- "0: đổi với chính nó" --> S3["low=2 mid=2"]
+    S3 -- "2: đổi với ô 4" --> S4["[0 0 1 1 2 2]<br/>high=3"]
+    S4 -- "1, 1: mid tới 4" --> S5(["mid lớn hơn high: xong"])
+```
+
+### Các bước giải
+
+1. `low = mid = 0`, `high = n - 1`.
+2. Trong khi `mid ≤ high`:
+   - `nums[mid] == 0`: đổi với `nums[low]`, tăng `low` và `mid`.
+   - `nums[mid] == 1`: tăng `mid`.
+   - `nums[mid] == 2`: đổi với `nums[high]`, giảm `high`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bước thu hẹp vùng chưa xét đúng một ô.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Phân hoạch ba nhánh** dùng cho mọi bài "chia mảng thành nhỏ hơn / bằng / lớn hơn chốt"; nó cũng là cách quicksort xử lý tốt mảng có nhiều giá trị trùng.
+- **Viết bất biến trước, code sau:** mọi câu hỏi "có tăng `mid` không?" đều trả lời được bằng cách nhìn vùng nào giá trị vừa đổi về thuộc vào.
+- Điều kiện dừng là `mid ≤ high` (không phải `<`): ô `high` vẫn chưa được xét.
+
+### Bài nâng cao gợi ý
+
+- [215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/): quickselect, dùng bước phân hoạch để tìm phần tử thứ k trung bình O(n).
+- [324. Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/): tìm trung vị rồi phân hoạch ba nhánh với chỉ số ánh xạ.
+- [905. Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity/): phân hoạch hai nhánh (chẵn/lẻ), bản đơn giản của bài này.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Quicksort, Sorting)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+
+---
+
+## <a id="p0080"></a>80. Remove Duplicates from Sorted Array II
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0080-remove-duplicates-from-sorted-array-ii/)
+
+### Bài toán hỏi gì
+
+Cho một mảng đã sắp xếp không giảm, xóa bớt tại chỗ sao cho mỗi giá trị xuất hiện **tối đa hai lần**, giữ thứ tự, rồi trả về độ dài phần còn lại `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đếm số lần đã gặp của giá trị hiện tại bằng một biến đếm, và dịch mảng khi phải xóa: phần dịch làm tốn O(n²).
+- **Nối tiếp [26. Remove Duplicates from Sorted Array](#p0026):** ta đã biết khung đọc/ghi: chép những phần tử cần giữ xuống đầu mảng, con trỏ ghi `k` đánh dấu cuối đoạn đã giữ. Câu hỏi còn lại chỉ là *điều kiện giữ* là gì.
+- **Câu hỏi mở khóa:** *khi nào phần tử `x` là bản sao thứ ba?* Vì đoạn đã giữ cũng đã sắp xếp, nếu đã có hai bản `x` thì chúng nằm ở hai ô cuối của đoạn, `nums[k-2]` và `nums[k-1]`. Mà `nums[k-2] == x` kéo theo `nums[k-1] == x` (đoạn sắp xếp, `x` lớn nhất). Vậy chỉ cần **so `x` với `nums[k - 2]`**: bằng thì bỏ, khác thì giữ.
+- Không cần biến đếm, không cần nhớ giá trị trước: toàn bộ "trạng thái" đã nằm sẵn trong đoạn kết quả.
+- **Tổng quát hóa:** cho phép tối đa `m` bản sao thì so với `nums[k - m]`. Bài [26. Remove Duplicates from Sorted Array](#p0026) chính là `m = 1`.
+
+### Kiến thức cần có trước
+
+- [26. Remove Duplicates from Sorted Array](#p0026): khung đọc/ghi để xóa trùng tại chỗ.
+- Tính chất đoạn con của mảng sắp xếp cũng được sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Điều kiện giữ một phần tử:
+
+```mermaid
+flowchart TD
+    X["Đọc x"] --> Q1{"k nhỏ hơn 2?"}
+    Q1 -- "Có" --> KEEP["nums[k] = x, k += 1"]
+    Q1 -- "Không" --> Q2{"x khác nums[k - 2]?"}
+    Q2 -- "Có" --> KEEP
+    Q2 -- "Không, đã có 2 bản" --> SKIP["Bỏ qua x"]
+```
+
+Vết chạy với `[1, 1, 1, 2, 2, 3]`:
+
+```mermaid
+flowchart LR
+    A["x=1, k=0: giữ<br/>[1]"] --> B["x=1, k=1: giữ<br/>[1 1]"]
+    B --> C["x=1: nums[0]=1 bằng x<br/>BỎ"]
+    C --> D["x=2: nums[0]=1 khác<br/>giữ [1 1 2]"]
+    D --> E["x=2: nums[1]=1 khác<br/>giữ [1 1 2 2]"]
+    E --> F["x=3: nums[2]=2 khác<br/>giữ [1 1 2 2 3]"]
+    F --> R(["k = 5"])
+```
+
+Lưu ý: ta so với `nums[k - 2]` (đoạn đã giữ), **không** so với `nums[i - 2]` (dữ liệu gốc). Sau khi đã ghi đè, dữ liệu gốc ở vị trí `i - 2` có thể đã bị thay đổi, nên so với nó là sai.
+
+### Các bước giải
+
+1. `k = 0`.
+2. Với mỗi `x` trong mảng: nếu `k < 2` hoặc `x != nums[k - 2]` thì `nums[k] = x`, `k += 1`.
+3. Trả về `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Để đoạn kết quả làm bộ nhớ trạng thái:** thay vì đếm, nhìn lại những gì đã ghi.
+- Mẫu "tối đa `m` bản sao" chỉ đổi một con số: `nums[k - m]`.
+- Bẫy hay gặp: so với dữ liệu gốc thay vì đoạn đã ghi, hoặc quên trường hợp `k < 2`.
+
+### Bài nâng cao gợi ý
+
+- [26. Remove Duplicates from Sorted Array](#p0026): trường hợp `m = 1`.
+- [27. Remove Element](#p0027): cùng khung đọc/ghi, điều kiện là khác một giá trị cho trước.
+- [82. Remove Duplicates from Sorted List II](06-danh-sach-lien-ket.md#p0082): trên danh sách liên kết, xóa **hết** các giá trị có trùng, khó hơn vì phải bỏ cả bản đầu tiên.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p0088"></a>88. Merge Sorted Array
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-sorted-array/) · [Lời giải 4 ngôn ngữ](../../easy/0088-merge-sorted-array/)
+
+### Bài toán hỏi gì
+
+Có hai mảng đã sắp xếp: `nums1` có `m` phần tử thật và thêm `n` ô trống ở cuối, `nums2` có `n` phần tử. Trộn `nums2` vào `nums1` sao cho `nums1` thành một mảng sắp xếp gồm cả `m + n` phần tử, làm ngay trên `nums1`.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** chép `nums2` vào chỗ trống rồi sắp xếp: O((m+n) log(m+n)), bỏ phí thông tin "đã sắp xếp".
+- **Ngây thơ 2:** trộn từ đầu như merge sort vào một mảng phụ rồi chép lại: O(m+n) thời gian nhưng O(m) bộ nhớ phụ. Nếu trộn từ đầu **ngay trên `nums1`** thì sẽ ghi đè lên các phần tử của `nums1` chưa kịp đọc.
+- **Câu hỏi mở khóa:** *chỗ trống nằm ở đâu?* Ở **cuối** `nums1`. Vậy hãy trộn **từ cuối**: phần tử lớn nhất trong hai đuôi được đặt vào ô trống cuối cùng.
+- **Vì sao không bao giờ ghi đè dữ liệu chưa đọc?** Vị trí ghi là `i + j + 1` (với `i`, `j` là chỉ số phần tử chưa trộn cuối cùng của hai mảng), luôn lớn hơn hoặc bằng `i + 1` vì `j ≥ 0`. Tức là con trỏ ghi luôn đứng sau con trỏ đọc của `nums1`.
+- Khi `nums2` đã hết, phần còn lại của `nums1` **đã nằm đúng chỗ**: dừng ngay. Ngược lại nếu `nums1` hết trước, chép nốt `nums2`.
+
+### Kiến thức cần có trước
+
+- Bước trộn (merge) của merge sort với hai con trỏ.
+- Mẫu "trộn từ cuối" (phần mở đầu chương).
+
+### Ý tưởng và sơ đồ
+
+Ba con trỏ và quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    S["i = m - 1, j = n - 1, write = m + n - 1"] --> Q0{"j ≥ 0?"}
+    Q0 -- "Không" --> D(["Xong: phần còn lại của nums1 đã đúng chỗ"])
+    Q0 -- "Có" --> Q{"i ≥ 0 và nums1[i] lớn hơn nums2[j]?"}
+    Q -- "Có" --> A["nums1[write] = nums1[i], i -= 1"]
+    Q -- "Không" --> B["nums1[write] = nums2[j], j -= 1"]
+    A --> W["write -= 1"] --> Q0
+    B --> W
+```
+
+Vết chạy với `nums1 = [1, 2, 3, _, _, _]`, `nums2 = [2, 5, 6]`:
+
+```mermaid
+flowchart LR
+    A["write=5<br/>3 vs 6: lấy 6"] --> B["write=4<br/>3 vs 5: lấy 5"]
+    B --> C["write=3<br/>3 vs 2: lấy 3"]
+    C --> D["write=2<br/>2 vs 2: không lớn hơn,<br/>lấy 2 của nums2"]
+    D --> E["nums2 hết: dừng"]
+    E --> R(["[1, 2, 2, 3, 5, 6]"])
+```
+
+Khi hai giá trị bằng nhau, lấy bên nào cũng đúng; lời giải lấy của `nums2` để vòng lặp kết thúc sớm hơn.
+
+### Các bước giải
+
+1. `i = m - 1`, `j = n - 1`, `write = m + n - 1`.
+2. Trong khi `j ≥ 0`:
+   - Nếu `i ≥ 0` và `nums1[i] > nums2[j]`: chép `nums1[i]` vào `write`, giảm `i`.
+   - Ngược lại: chép `nums2[j]` vào `write`, giảm `j`.
+   - Giảm `write`.
+3. Kết thúc (phần `nums1[0..i]` đã nằm đúng chỗ).
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + n), mỗi phần tử được ghi tối đa một lần.
+- **Bộ nhớ:** O(1) phụ.
+
+### Sau bài này bạn nên biết
+
+- **Ghi vào nơi có chỗ trống:** khi sửa tại chỗ, hãy đi theo hướng mà vùng ghi luôn là vùng "đã dùng xong" hoặc "đang trống".
+- Điều kiện vòng lặp là `j ≥ 0` chứ không phải `i ≥ 0`: phần dư của `nums1` không cần di chuyển, phần dư của `nums2` thì có.
+- Trường hợp biên: `m = 0` (chép toàn bộ `nums2`), `n = 0` (không làm gì).
+
+### Bài nâng cao gợi ý
+
+- [21. Merge Two Sorted Lists](06-danh-sach-lien-ket.md#p0021): trộn hai danh sách liên kết đã sắp xếp, cùng bước trộn nhưng chỉ cần nối lại con trỏ.
+- [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách, cần hàng đợi ưu tiên hoặc chia để trị.
+- [977. Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/): hai con trỏ từ hai đầu, ghi kết quả từ cuối về đầu.
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004): tìm trung vị của hai mảng đã sắp xếp mà không trộn hết, bằng tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)

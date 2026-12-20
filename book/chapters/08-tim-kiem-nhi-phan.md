@@ -1,1 +1,641 @@
 # Chương 8. Tìm kiếm nhị phân
+
+Tìm kiếm nhị phân (binary search) là kỹ thuật **loại bỏ một nửa không gian tìm kiếm sau mỗi lần hỏi**. Với n ứng viên, chỉ cần khoảng log₂ n câu hỏi: một triệu phần tử chỉ tốn khoảng 20 bước. Nhiều người nghĩ binary search chỉ dùng cho "tìm số trong mảng đã sắp xếp", nhưng điều kiện thật sự rộng hơn nhiều: chỉ cần **một câu hỏi có/không mà câu trả lời đổi chiều đúng một lần** khi đi qua các ứng viên.
+
+## Kiến thức nền
+
+- **Tính đơn điệu:** nếu điều kiện `P(x)` sai với mọi x nhỏ và đúng với mọi x lớn (dạng `sai...sai, đúng...đúng`), thì ranh giới giữa hai vùng tìm được bằng binary search. Mảng đã sắp xếp chỉ là trường hợp riêng: `P(i) = nums[i] >= target`.
+- **Bất biến của khoảng tìm kiếm:** luôn nói rõ `lo`, `hi` nghĩa là gì. Hai cách phổ biến:
+  - Khoảng đóng `[lo, hi]`, lặp `while lo <= hi`, cập nhật `lo = mid + 1` / `hi = mid - 1`. Hợp với "tìm đúng một giá trị".
+  - Khoảng nửa mở `[lo, hi)`, lặp `while lo < hi`, cập nhật `lo = mid + 1` / `hi = mid`. Hợp với "tìm ranh giới" (lower bound).
+- **Làm tròn `mid`:** khi nhánh cập nhật là `lo = mid`, phải lấy `mid` làm tròn lên (`(lo + hi + 1) // 2`), nếu không khoảng hai phần tử sẽ lặp mãi.
+- **Tràn số:** `lo + hi` hoặc `mid * mid` có thể vượt 32 bit trong C#/Java; dùng `lo + (hi - lo) / 2` và kiểu `long` khi cần. Python không tràn, JavaScript chính xác tới 2⁵³.
+- **Độ phức tạp:** O(log n) lần lặp, mỗi lần O(1) hoặc O(chi phí kiểm tra điều kiện).
+
+## Các mẫu tư duy thường gặp
+
+1. **Tìm đúng một giá trị** trên dãy đã sắp xếp: so sánh `nums[mid]` với đích, bỏ nửa không thể chứa nó ([74. Search a 2D Matrix](#p0074): coi ma trận như một mảng phẳng).
+2. **Tìm ranh giới (lower bound / upper bound):** tìm vị trí đầu tiên thỏa `nums[i] >= x`. Một hàm này giải được cả "vị trí chèn" ([35. Search Insert Position](#p0035)) lẫn "lần xuất hiện đầu và cuối" ([34. Find First and Last Position of Element in Sorted Array](#p0034)).
+3. **Tìm kiếm trên miền đáp án:** không có mảng nào cả, ta binary search trên chính giá trị đáp án với một điều kiện đơn điệu, ví dụ "r lớn nhất mà r² ≤ x" ([69. Sqrt(x)](#p0069)).
+4. **Dãy "gần như" sắp xếp:** mảng bị xoay vẫn cho phép biết ít nhất một nửa là có thứ tự, đủ để quyết định bỏ nửa nào ([33. Search in Rotated Sorted Array](#p0033), [81. Search in Rotated Sorted Array II](#p0081)).
+5. **Tìm điểm cắt:** binary search trên vị trí chia hai mảng thành nửa trái/nửa phải hợp lệ, như bài trung vị của hai mảng ([4. Median of Two Sorted Arrays](#p0004)).
+
+```mermaid
+flowchart TD
+    P["Bài toán có dấu hiệu O(log n)<br/>hoặc dữ liệu đã sắp xếp"] --> Q1{"Dữ liệu là mảng/ma trận<br/>đã sắp xếp hoàn toàn?"}
+    Q1 -- "Có" --> Q2{"Cần đúng một giá trị<br/>hay một ranh giới?"}
+    Q2 -- "Một giá trị" --> A1["Khoảng đóng [lo, hi]<br/>so sánh nums[mid] với đích"]
+    Q2 -- "Ranh giới / vị trí chèn" --> A2["Lower bound trên [lo, hi)"]
+    Q1 -- "Không" --> Q3{"Mảng sắp xếp nhưng bị xoay?"}
+    Q3 -- "Có" --> A3["Xác định nửa đã có thứ tự<br/>rồi quyết định giữ nửa nào"]
+    Q3 -- "Không" --> Q4{"Có điều kiện P(x) đơn điệu<br/>trên miền đáp án?"}
+    Q4 -- "Có" --> A4["Binary search trên đáp án<br/>(chú ý làm tròn mid, tràn số)"]
+    Q4 -- "Không" --> Q5{"Cần chia hai dãy<br/>thành hai nửa cân bằng?"}
+    Q5 -- "Có" --> A5["Binary search vị trí cắt"]
+    Q5 -- "Không" --> O["Có lẽ không phải binary search:<br/>xem hai con trỏ, bảng băm, ..."]
+```
+
+## Các bài trong chương
+
+| # | Bài | Độ khó | Kỹ thuật |
+|---:|---|---|---|
+| 4 | [Median of Two Sorted Arrays](#p0004) | Khó | Binary search for the partition point on the shorter array |
+| 33 | [Search in Rotated Sorted Array](#p0033) | Trung bình | Binary search that keeps the half which is still sorted |
+| 34 | [Find First and Last Position of Element in Sorted Array](#p0034) | Trung bình | Two lower-bound binary searches (target and target + 1) |
+| 35 | [Search Insert Position](#p0035) | Dễ | Lower-bound binary search for the first value >= target |
+| 69 | [Sqrt(x)](#p0069) | Dễ | Binary search for the largest r with r * r <= x |
+| 74 | [Search a 2D Matrix](#p0074) | Trung bình | Binary search over the matrix read as one flat sorted array |
+| 81 | [Search in Rotated Sorted Array II](#p0081) | Trung bình | Binary search on the sorted half, shrinking both ends when duplicates hide it |
+
+---
+
+## <a id="p0004"></a>4. Median of Two Sorted Arrays
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer · [Đề bài trên LeetCode](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [Lời giải 4 ngôn ngữ](../../hard/0004-median-of-two-sorted-arrays/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng, mỗi mảng đã sắp xếp tăng dần. Tìm trung vị của tất cả các số khi gộp hai mảng lại, trong thời gian logarit chứ không phải bằng cách trộn hai mảng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** trộn hai mảng như trong merge sort rồi lấy phần tử giữa, O(m + n). Cải tiến nhỏ: chỉ trộn tới giữa, vẫn O(m + n).
+- **Trung vị thực chất là gì?** Nó là điểm **chia đôi** tập hợp: nửa trái có (gần) một nửa số phần tử, và mọi phần tử bên trái ≤ mọi phần tử bên phải. Câu hỏi đổi thành: *cắt mỗi mảng ở đâu để hai phần trái gộp lại thành đúng nửa trái của tập hợp?*
+- **Bậc tự do chỉ có một:** nếu lấy `i` phần tử đầu của `a` vào nửa trái, thì phải lấy đúng `j = half − i` phần tử đầu của `b`, với `half = (m + n + 1) // 2`. Chọn `i` là xong; ta chỉ cần tìm đúng một con số trong `[0, m]`.
+- **Vì sao binary search được trên `i`?** Một lát cắt hợp lệ khi `a[i-1] ≤ b[j]` và `b[j-1] ≤ a[i]`. Nếu `a[i-1] > b[j]`, ta đã lấy **quá nhiều** từ `a`: mọi `i` lớn hơn còn tệ hơn, nên giảm `i`. Ngược lại nếu `b[j-1] > a[i]`, ta lấy **quá ít** từ `a`, tăng `i`. Đó là một điều kiện đơn điệu, đúng thứ binary search cần.
+- **Tìm trên mảng ngắn hơn:** để `j = half − i` luôn nằm trong `[0, n]`, và để số bước là log(min(m, n)).
+
+### Kiến thức cần có trước
+
+- Định nghĩa trung vị cho số phần tử chẵn và lẻ.
+- Binary search trên miền đáp án ([69. Sqrt(x)](#p0069)) và trên mảng có thứ tự ([35. Search Insert Position](#p0035)).
+- Trộn hai mảng đã sắp xếp ([88. Merge Sorted Array](02-hai-con-tro.md#p0088)) để hiểu lời giải ngây thơ.
+
+### Ý tưởng và sơ đồ
+
+Hình dung lát cắt với `a = [1, 3, 8]`, `b = [7, 9, 10, 11]` (tổng 7 phần tử, `half = 4`):
+
+```mermaid
+flowchart LR
+    subgraph L["Nửa trái (4 phần tử)"]
+        direction TB
+        AL["từ a: 1, 3<br/>aLeft = 3"]
+        BL["từ b: 7, 9<br/>bLeft = 9"]
+    end
+    subgraph R["Nửa phải (3 phần tử)"]
+        direction TB
+        AR["từ a: 8<br/>aRight = 8"]
+        BR["từ b: 10, 11<br/>bRight = 10"]
+    end
+    L --> C{"aLeft ≤ bRight: 3 ≤ 10<br/>bLeft ≤ aRight: 9 ≤ 8 ✗"}
+    R --> C
+    C --> D["bLeft quá lớn:<br/>lấy thêm từ a, tăng i"]
+```
+
+Các bước binary search trên `i ∈ [0, 3]` cho ví dụ đó:
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = 3"] --> A["i = 1, j = 3<br/>aLeft = 1, aRight = 3<br/>bLeft = 10, bRight = 11<br/>10 > 3: lấy quá ít từ a → lo = 2"]
+    A --> B["i = 2, j = 2<br/>aLeft = 3, aRight = 8<br/>bLeft = 9, bRight = 10<br/>9 > 8: lấy quá ít từ a → lo = 3"]
+    B --> C["i = 3, j = 1<br/>aLeft = 8, aRight = +∞<br/>bLeft = 7, bRight = 9<br/>8 ≤ 9 và 7 ≤ +∞: hợp lệ"]
+    C --> R(["Tổng lẻ: trung vị = max(8, 7) = 8"])
+```
+
+Kiểm tra: gộp lại là `1 3 7 8 9 10 11`, phần tử giữa đúng là 8. Khi một phía rỗng (`i = 0`, `i = m`, `j = 0`, `j = n`) ta dùng `−∞` / `+∞` để phép so sánh tự động đúng, không cần xét riêng.
+
+### Các bước giải
+
+1. Đặt `a` là mảng ngắn hơn (độ dài `m`), `b` là mảng dài hơn (độ dài `n`); `half = (m + n + 1) // 2`.
+2. Binary search `i` trong `[0, m]`, `j = half − i`.
+3. Đọc bốn giá trị biên `aLeft, aRight, bLeft, bRight`, thay bằng `±∞` khi vượt biên.
+4. Nếu `aLeft ≤ bRight` và `bLeft ≤ aRight`: tổng lẻ trả về `max(aLeft, bLeft)`; tổng chẵn trả về trung bình của `max(aLeft, bLeft)` và `min(aRight, bRight)`.
+5. Nếu `aLeft > bRight` thì `hi = i − 1`, ngược lại `lo = i + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log(min(m, n))).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Đổi bài toán "tìm giá trị" thành "tìm điểm cắt":** đặc trưng thứ tự (trái ≤ phải) thay cho việc thực sự trộn dữ liệu.
+- Giảm số biến tự do: hai chỉ số `i`, `j` bị ràng buộc bởi `i + j = half`, nên chỉ còn một biến để tìm.
+- Dùng giá trị canh (`±∞`) để loại bỏ các trường hợp biên.
+- `half = (m + n + 1) // 2` khiến nửa trái nhiều hơn một phần tử khi tổng lẻ, nên trung vị luôn là `max` của nửa trái.
+- Cách khác cũng O(log(m + n)): tìm phần tử nhỏ thứ k của hai mảng, mỗi bước loại `k/2` phần tử.
+
+### Bài nâng cao gợi ý
+
+- [295. Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/): trung vị khi dữ liệu đến liên tục, dùng hai heap thay vì binary search.
+- [2040. Kth Smallest Product of Two Sorted Arrays](https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/): binary search trên miền đáp án kết hợp đếm trên hai mảng đã sắp xếp.
+- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): cùng tư duy "phần tử thứ k" giải bằng binary search trên giá trị và đếm.
+- [410. Split Array Largest Sum](https://leetcode.com/problems/split-array-largest-sum/): binary search trên đáp án, một bài khó kinh điển để luyện mẫu này.
+
+### Bài liên quan (cùng tag)
+
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Divide and Conquer)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0033"></a>33. Search in Rotated Sorted Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/search-in-rotated-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0033-search-in-rotated-sorted-array/)
+
+### Bài toán hỏi gì
+
+Một mảng tăng dần gồm các giá trị khác nhau đã bị "xoay" tại một điểm không biết trước (phần đuôi bị chuyển lên đầu). Tìm chỉ số của một giá trị đích trong O(log n), hoặc trả về `-1` nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quét tuyến tính, O(n). Hoặc tìm điểm xoay trước (một lần binary search), rồi binary search trong đoạn phù hợp: đúng, O(log n), nhưng phải viết hai lần tìm kiếm.
+- **Binary search thường hỏng ở đâu?** Nó dựa vào câu hỏi "đích nằm bên trái hay bên phải `mid`?", câu hỏi này cần toàn bộ dãy có thứ tự. Mảng xoay thì không.
+- **Quan sát then chốt:** cắt mảng xoay ở bất kỳ `mid` nào, **ít nhất một nửa vẫn sắp xếp hoàn toàn**, vì điểm gãy chỉ có thể nằm ở một bên. Và với một đoạn đã sắp xếp, ta trả lời được ngay "đích có nằm trong đoạn này không" bằng cách nhìn hai đầu của nó.
+- Vậy mỗi bước: (1) xác định nửa nào đã có thứ tự, (2) hỏi đích có nằm trong khoảng giá trị của nửa đó không, (3) giữ nửa đó hoặc nửa kia. Vẫn bỏ một nửa mỗi bước, vẫn O(log n).
+- Nhận biết nửa có thứ tự: `nums[lo] <= nums[mid]` nghĩa là đoạn `lo..mid` không có điểm gãy.
+
+### Kiến thức cần có trước
+
+- Binary search trên khoảng đóng `[lo, hi]`.
+- Hiểu "xoay mảng": mảng xoay gồm hai đoạn tăng dần nối nhau, mọi phần tử đoạn đầu lớn hơn mọi phần tử đoạn sau.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 5, 6, 7, 0, 1, 2]`, `target = 0`:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 6"] --> A["mid = 3 (7)<br/>nums[0]=4 ≤ 7: trái có thứ tự<br/>0 không thuộc [4, 7)<br/>lo = 4"]
+    A --> B["mid = 5 (1)<br/>nums[4]=0 ≤ 1: trái có thứ tự<br/>0 thuộc [0, 1)<br/>hi = 4"]
+    B --> C["mid = 4 (0)<br/>bằng đích"]
+    C --> R(["Trả về 4"])
+```
+
+Quyết định tại mỗi bước:
+
+```mermaid
+flowchart TD
+    M["Lấy mid"] --> E{"nums[mid] == target?"}
+    E -- "Có" --> R(["Trả về mid"])
+    E -- "Không" --> Q{"nums[lo] ≤ nums[mid]?"}
+    Q -- "Có: nửa trái có thứ tự" --> L{"nums[lo] ≤ target < nums[mid]?"}
+    L -- "Có" --> GL["hi = mid - 1"]
+    L -- "Không" --> GR["lo = mid + 1"]
+    Q -- "Không: nửa phải có thứ tự" --> P{"nums[mid] < target ≤ nums[hi]?"}
+    P -- "Có" --> GR2["lo = mid + 1"]
+    P -- "Không" --> GL2["hi = mid - 1"]
+```
+
+Dấu `≤` trong `nums[lo] <= nums[mid]` quan trọng khi `lo == mid` (còn hai phần tử, ví dụ `[3, 1]`): đoạn một phần tử `lo..mid` luôn được coi là có thứ tự.
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1`.
+2. Khi `lo <= hi`, lấy `mid`. Nếu `nums[mid] == target`, trả về `mid`.
+3. Nếu nửa trái có thứ tự: giữ nửa trái khi `nums[lo] <= target < nums[mid]`, ngược lại giữ nửa phải.
+4. Nếu không, nửa phải có thứ tự: giữ nửa phải khi `nums[mid] < target <= nums[hi]`, ngược lại giữ nửa trái.
+5. Khoảng rỗng: trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Binary search không đòi toàn bộ dãy có thứ tự; nó chỉ cần **mỗi bước có cách loại bỏ chắc chắn một nửa**.
+- Mẫu "tìm nửa có thứ tự rồi kiểm tra khoảng" dùng lại cho nhiều bài mảng xoay.
+- Cẩn thận dấu `<` và `≤` ở hai đầu khoảng: đầu đã kiểm tra (`mid`) dùng dấu nghiêm ngặt, đầu chưa kiểm tra dùng `≤`.
+- Bài này dựa vào giả thiết **giá trị khác nhau**; khi có trùng lặp, phép thử `nums[lo] <= nums[mid]` có thể sai (xem [81. Search in Rotated Sorted Array II](#p0081)).
+
+### Bài nâng cao gợi ý
+
+- [81. Search in Rotated Sorted Array II](#p0081): cùng bài nhưng cho phép giá trị trùng, phải xử lý trường hợp không phân biệt được nửa nào có thứ tự.
+- [153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/): tìm chính điểm xoay bằng binary search.
+- [154. Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/): tìm điểm xoay khi có trùng lặp, trường hợp xấu O(n).
+- [162. Find Peak Element](https://leetcode.com/problems/find-peak-element/): một ví dụ khác của binary search trên dãy không sắp xếp nhưng vẫn loại được một nửa.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+
+---
+
+## <a id="p0034"></a>34. Find First and Last Position of Element in Sorted Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0034-find-first-and-last-position-of-element-in-sorted-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên không giảm (có thể có giá trị lặp lại) và một giá trị đích. Trả về chỉ số đầu tiên và chỉ số cuối cùng nơi đích xuất hiện, hoặc `[-1, -1]` nếu không có. Yêu cầu O(log n).
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** quét cả mảng, O(n).
+- **Ngây thơ 2:** binary search tìm được *một* bản sao của đích, rồi đi sang trái và sang phải tới khi hết bản sao. Nghe có vẻ log n, nhưng nếu mảng toàn là đích (`[8, 8, 8, ..., 8]`) thì bước "đi sang hai bên" là O(n).
+- **Câu hỏi đúng:** ta không cần tìm "một phần tử", ta cần tìm hai **ranh giới**: nơi bắt đầu khối các giá trị bằng đích và nơi khối đó kết thúc. Mỗi ranh giới là một binary search riêng.
+- **Một hàm cho cả hai:** `lower_bound(x)` = chỉ số đầu tiên có giá trị `≥ x`.
+  - Vị trí đầu = `lower_bound(target)`.
+  - Vị trí cuối = (vị trí đầu tiên có giá trị `> target`) − 1. Với số nguyên, "`> target`" chính là "`≥ target + 1`", nên vị trí cuối = `lower_bound(target + 1) − 1`.
+- Viết một hàm, gọi hai lần, tránh được cả đống điều kiện biên khi viết hai hàm "tìm trái nhất" và "tìm phải nhất" riêng.
+
+### Kiến thức cần có trước
+
+- Lower bound trên khoảng nửa mở ([35. Search Insert Position](#p0035)).
+- Kiểu số nguyên và tràn số (C#: `target + 1` khi `target = int.MaxValue`).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [5, 7, 7, 8, 8, 10]`, `target = 8`:
+
+```mermaid
+flowchart LR
+    subgraph arr["Mảng"]
+        direction LR
+        I0["0: 5"] --- I1["1: 7"] --- I2["2: 7"] --- I3["3: 8"] --- I4["4: 8"] --- I5["5: 10"]
+    end
+    LB1["lower_bound(8) = 3<br/>phần tử đầu ≥ 8"] -.-> I3
+    LB2["lower_bound(9) = 5<br/>phần tử đầu ≥ 9"] -.-> I5
+    LB2 --> RES(["Kết quả [3, 5 - 1] = [3, 4]"])
+    LB1 --> RES
+```
+
+Trường hợp đích vắng mặt cần kiểm tra ngay sau lần gọi đầu:
+
+```mermaid
+flowchart TD
+    A["first = lower_bound(target)"] --> Q{"first == n<br/>hoặc nums[first] ≠ target?"}
+    Q -- "Có" --> N(["Trả về [-1, -1]"])
+    Q -- "Không" --> B["last = lower_bound(target + 1) - 1"] --> R(["Trả về [first, last]"])
+```
+
+Vì sao phải kiểm tra `first == n`? Khi mọi phần tử nhỏ hơn đích, lower bound trả về `n`, và đọc `nums[n]` sẽ vượt mảng.
+
+### Các bước giải
+
+1. Viết `lower_bound(x)` trên `[0, n)`: nếu `nums[mid] < x` thì `lo = mid + 1`, ngược lại `hi = mid`.
+2. `first = lower_bound(target)`. Nếu `first == n` hoặc `nums[first] != target`, trả về `[-1, -1]`.
+3. Trả về `[first, lower_bound(target + 1) - 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), hai lần binary search.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Đếm số lần xuất hiện** của `x` trong mảng sắp xếp = `lower_bound(x + 1) - lower_bound(x)`, cũng O(log n).
+- Với số nguyên, upper bound (phần tử đầu `> x`) = lower bound của `x + 1`. Với số thực hay chuỗi thì không dùng mẹo này được; khi đó viết upper bound bằng điều kiện `nums[mid] <= x`.
+- Coi chừng tràn số ở `target + 1` trong các ngôn ngữ có `int` cố định.
+- Đừng "tìm một bản rồi lan ra": nó phá hỏng đảm bảo log n trong trường hợp xấu.
+
+### Bài nâng cao gợi ý
+
+- [35. Search Insert Position](#p0035): bản một ranh giới của cùng ý tưởng.
+- [2529. Maximum Count of Positive Integer and Negative Integer](https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/): hai lần lower bound (quanh số 0) để đếm số âm và số dương.
+- [275. H-Index II](https://leetcode.com/problems/h-index-ii/): tìm ranh giới trên mảng sắp xếp với điều kiện phụ thuộc cả giá trị lẫn chỉ số.
+- [153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/): tìm ranh giới khi mảng không còn sắp xếp hoàn toàn.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+
+---
+
+## <a id="p0035"></a>35. Search Insert Position
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/search-insert-position/) · [Lời giải 4 ngôn ngữ](../../easy/0035-search-insert-position/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên đã sắp xếp tăng dần, các giá trị khác nhau, và một giá trị đích. Trả về chỉ số của đích nếu nó có trong mảng; nếu không, trả về vị trí mà ta phải chèn nó vào để mảng vẫn có thứ tự. Yêu cầu thời gian logarit.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt từ trái sang phải, dừng ở phần tử đầu tiên không nhỏ hơn đích. O(n), đúng nhưng không đạt yêu cầu log n.
+- **Nhìn hai câu hỏi thành một:** "đích ở đâu?" và "chèn đích vào đâu?" thực chất cùng một đáp án: **chỉ số đầu tiên có giá trị ≥ đích**. Nếu đích có mặt, chỗ đó chứa đích; nếu không, đó đúng là chỗ đích thuộc về. Nếu mọi phần tử đều nhỏ hơn, đáp án là `n`.
+- **Vì sao binary search được:** điều kiện `nums[i] >= target` cho dãy kết quả dạng `sai, sai, ..., đúng, đúng`. Ta không tìm một giá trị, ta tìm **ranh giới** giữa hai vùng. Đây chính là hàm *lower bound* nổi tiếng, và nó sẽ quay lại ở rất nhiều bài khác.
+- Dùng khoảng nửa mở `[0, n)` thì đáp án "sau phần tử cuối" (`n`) tự nhiên nằm trong khoảng, không cần xét riêng.
+
+### Kiến thức cần có trước
+
+- Mảng đã sắp xếp, chỉ số bắt đầu từ 0.
+- Ý tưởng chia đôi: mỗi bước bỏ đi một nửa số ứng viên, nên chỉ cần khoảng log₂ n bước.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 3, 5, 6]`, `target = 4` (đáp án là 2, vì 4 nằm giữa 3 và 5):
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 4<br/>khoảng [0, 4)"] --> A["mid = 2, nums[2] = 5 ≥ 4<br/>ranh giới ở mid hoặc bên trái<br/>hi = 2"]
+    A --> B["mid = 1, nums[1] = 3 < 4<br/>ranh giới ở bên phải<br/>lo = 2"]
+    B --> R(["lo = hi = 2<br/>trả về 2"])
+```
+
+Bất biến cần giữ: mọi chỉ số `< lo` chắc chắn có giá trị nhỏ hơn đích, mọi chỉ số `≥ hi` chắc chắn có giá trị ≥ đích. Khi `lo == hi`, ranh giới chính là `lo`.
+
+```mermaid
+flowchart TD
+    L{"lo < hi?"} -- "Không" --> R(["Trả về lo"])
+    L -- "Có" --> M["mid = (lo + hi) // 2"]
+    M --> Q{"nums[mid] < target?"}
+    Q -- "Có: mid thuộc vùng 'quá nhỏ'" --> U["lo = mid + 1"] --> L
+    Q -- "Không: mid có thể là ranh giới" --> V["hi = mid"] --> L
+```
+
+### Các bước giải
+
+1. Đặt `lo = 0`, `hi = len(nums)`.
+2. Khi `lo < hi`: tính `mid`; nếu `nums[mid] < target` thì `lo = mid + 1`, ngược lại `hi = mid`.
+3. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), khoảng tìm kiếm giảm một nửa mỗi bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Lower bound** là viên gạch nền của binary search: thuộc lòng nó, nhiều bài khác chỉ là gọi lower bound một hai lần.
+- `hi = mid` (không phải `mid - 1`) vì `mid` vẫn có thể là đáp án; vòng lặp `lo < hi` vẫn dừng vì `mid` luôn nhỏ hơn `hi`.
+- Chọn `hi = n` chứ không phải `n - 1` để bao gồm cả khả năng "chèn vào cuối".
+- Thư viện chuẩn có sẵn: Python `bisect.bisect_left`, C# `Array.BinarySearch` (trả về bù bit `~index` khi không tìm thấy).
+
+### Bài nâng cao gợi ý
+
+- [34. Find First and Last Position of Element in Sorted Array](#p0034): dùng lower bound hai lần để tìm vị trí đầu và cuối của một giá trị lặp lại.
+- [704. Binary Search](https://leetcode.com/problems/binary-search/): bản cơ bản nhất, tìm đúng một giá trị, so sánh hai cách viết khoảng đóng và nửa mở.
+- [278. First Bad Version](https://leetcode.com/problems/first-bad-version/): cùng ranh giới `sai...đúng`, nhưng điều kiện là một hàm gọi API thay vì mảng.
+- [744. Find Smallest Letter Greater Than Target](https://leetcode.com/problems/find-smallest-letter-greater-than-target/): biến thể upper bound, có vòng quay về đầu mảng.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+
+---
+
+## <a id="p0069"></a>69. Sqrt(x)
+
+**Độ khó:** Dễ · **Tag:** Math, Binary Search, Newton's Method · [Đề bài trên LeetCode](https://leetcode.com/problems/sqrtx/) · [Lời giải 4 ngôn ngữ](../../easy/0069-sqrtx/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên không âm `x` (vừa với 32 bit), tính căn bậc hai của nó làm tròn xuống thành số nguyên, mà không được dùng hàm căn hay hàm lũy thừa có sẵn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử `r = 0, 1, 2, ...` cho tới khi `r * r > x`. Với `x ≈ 2·10⁹` cần khoảng 46 nghìn bước: chạy được, nhưng là O(√x) và không dạy ta điều gì.
+- **Đổi câu hỏi:** đáp án là **số `r` lớn nhất thỏa `r * r ≤ x`**. Điều kiện `r * r ≤ x` đúng với mọi `r` từ 0 tới đáp án và sai với mọi `r` lớn hơn: dãy `đúng...đúng, sai...sai`.
+- Không có mảng nào ở đây, nhưng binary search không cần mảng. Nó chỉ cần một **miền ứng viên có thứ tự** (`0..x`) và một **điều kiện đơn điệu**. Đây là mẫu "tìm kiếm trên miền đáp án", một trong những ý tưởng mạnh nhất của chương.
+- Hai cái bẫy mà bài dễ này cố tình đặt ra: **làm tròn `mid`** và **tràn số** khi tính `mid * mid`.
+
+### Kiến thức cần có trước
+
+- Lower bound và bất biến của khoảng tìm kiếm ([35. Search Insert Position](#p0035)).
+- Giới hạn của kiểu số: `int` 32 bit tối đa khoảng 2,1·10⁹; JavaScript chính xác tới 2⁵³.
+
+### Ý tưởng và sơ đồ
+
+Ta giữ `lo` là một giá trị **đã biết là thỏa** (`lo² ≤ x`) và `hi` là chặn trên. Vì nhánh thành công gán `lo = mid`, nếu `mid` làm tròn xuống thì với khoảng `[lo, lo+1]` ta có `mid = lo`, khoảng không co lại và vòng lặp chạy mãi. Do đó lấy `mid = (lo + hi + 1) // 2`.
+
+Trace với `x = 8` (đáp án 2):
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 8"] --> A["mid = 4, 16 > 8<br/>hi = 3"]
+    A --> B["mid = 2, 4 ≤ 8<br/>lo = 2"]
+    B --> C["mid = 3, 9 > 8<br/>hi = 2"]
+    C --> R(["lo = hi = 2<br/>trả về 2"])
+```
+
+```mermaid
+flowchart TD
+    L{"lo < hi?"} -- "Không" --> R(["Trả về lo"])
+    L -- "Có" --> M["mid = (lo + hi + 1) // 2<br/>làm tròn lên"]
+    M --> Q{"mid * mid ≤ x?<br/>(JS: mid ≤ x / mid,<br/>C#: tính bằng long)"}
+    Q -- "Có: mid hợp lệ" --> U["lo = mid"] --> L
+    Q -- "Không: mid quá lớn" --> V["hi = mid - 1"] --> L
+```
+
+Về tràn số: `mid` có thể tới khoảng 10⁹, `mid * mid` khoảng 10¹⁸, vượt `int` 32 bit. Lời giải C# đổi sang `long`; JavaScript so sánh `mid <= x / mid` để tích không vượt 2⁵³; Python không có giới hạn.
+
+### Các bước giải
+
+1. `lo = 0`, `hi = x`.
+2. Khi `lo < hi`: `mid = (lo + hi + 1) // 2`; nếu `mid * mid ≤ x` thì `lo = mid`, ngược lại `hi = mid - 1`.
+3. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log x), khoảng 31 vòng lặp với `x` 32 bit.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Binary search trên đáp án:** khi đề hỏi "giá trị lớn nhất/nhỏ nhất sao cho ...", hãy kiểm tra xem điều kiện có đơn điệu không.
+- Quy tắc làm tròn: cập nhật `lo = mid` thì `mid` làm tròn **lên**; cập nhật `hi = mid` thì làm tròn **xuống**.
+- Luôn ước lượng độ lớn của phép nhân trước khi viết; đổi `a * b ≤ c` thành `a ≤ c / b` là mẹo tránh tràn quen thuộc.
+- Phương pháp Newton (`r = (r + x / r) / 2`) hội tụ nhanh hơn, nhưng binary search dễ chứng minh đúng hơn.
+
+### Bài nâng cao gợi ý
+
+- [367. Valid Perfect Square](https://leetcode.com/problems/valid-perfect-square/): cùng cách tìm, chỉ khác câu hỏi cuối "có bằng đúng không".
+- [50. Pow(x, n)](05-toan-va-bit.md#p0050): phép lũy thừa nhanh, cũng dựa trên ý tưởng chia đôi số mũ.
+- [875. Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/): binary search trên miền đáp án với điều kiện phức tạp hơn (tốc độ ăn đủ nhanh hay chưa).
+- [1011. Capacity To Ship Packages Within D Days](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/): cùng khuôn "tìm giá trị nhỏ nhất thỏa điều kiện kiểm tra được bằng tham lam".
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [4. Median of Two Sorted Arrays](#p0004) (Binary Search)
+- [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
+- [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+
+---
+
+## <a id="p0074"></a>74. Search a 2D Matrix
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/search-a-2d-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0074-search-a-2d-matrix/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận `m × n` trong đó mỗi hàng tăng dần, và phần tử đầu của mỗi hàng lớn hơn phần tử cuối của hàng ngay trên. Cho biết một giá trị đích có nằm trong ma trận hay không, với thời gian logarit.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi ô, O(m·n). Khá hơn một chút: binary search trong từng hàng, O(m·log n). Cả hai đều bỏ phí tính chất thứ hai của đề.
+- **Quan sát then chốt:** hai tính chất cộng lại nghĩa là nếu đọc ma trận **theo từng hàng nối tiếp nhau**, ta được **một dãy tăng dần duy nhất** dài `m·n`. Ma trận chỉ là một mảng đã sắp xếp bị "gập" thành nhiều dòng.
+- Ta không cần dựng dãy đó ra (tốn O(m·n) bộ nhớ). Chỉ cần biết chuyển **chỉ số phẳng** `k` về tọa độ: hàng `k / n`, cột `k % n` (chia nguyên). Thế là binary search thông thường chạy thẳng trên ma trận.
+- Cách tương đương: binary search lần một để chọn hàng (hàng cuối có phần tử đầu ≤ đích), lần hai trong hàng đó. Cùng O(log(m·n)), nhưng cách "mảng phẳng" ngắn hơn và ít điều kiện biên hơn.
+
+### Kiến thức cần có trước
+
+- Binary search tìm đúng một giá trị trên khoảng đóng `[lo, hi]`.
+- Lưu trữ ma trận theo hàng (row-major): ô `(r, c)` có chỉ số phẳng `r·n + c`.
+
+### Ý tưởng và sơ đồ
+
+Ma trận 3 × 4 đọc như mảng phẳng:
+
+```mermaid
+flowchart LR
+    subgraph M["Ma trận 3 × 4"]
+        direction TB
+        R0["hàng 0: 1, 3, 5, 7"]
+        R1["hàng 1: 10, 11, 16, 20"]
+        R2["hàng 2: 23, 30, 34, 60"]
+    end
+    M --> F["Mảng phẳng chỉ số 0..11:<br/>1 3 5 7 10 11 16 20 23 30 34 60"]
+    F --> K["k = 6 → hàng 6 / 4 = 1<br/>cột 6 % 4 = 2 → giá trị 16"]
+```
+
+Trace tìm `target = 3`:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 11"] --> A["mid = 5 → (1, 1) = 11<br/>11 > 3: hi = 4"]
+    A --> B["mid = 2 → (0, 2) = 5<br/>5 > 3: hi = 1"]
+    B --> C["mid = 0 → (0, 0) = 1<br/>1 < 3: lo = 1"]
+    C --> D["mid = 1 → (0, 1) = 3<br/>bằng đích"]
+    D --> R(["Trả về true"])
+```
+
+### Các bước giải
+
+1. `lo = 0`, `hi = m·n - 1`.
+2. Khi `lo <= hi`: `mid = (lo + hi) / 2`, `value = matrix[mid / n][mid % n]`.
+3. Bằng đích thì trả `true`; nhỏ hơn thì `lo = mid + 1`; lớn hơn thì `hi = mid - 1`.
+4. Hết vòng lặp: trả `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log(m·n)) = O(log m + log n).
+- **Bộ nhớ:** O(1), không tạo mảng phẳng thật.
+
+### Sau bài này bạn nên biết
+
+- **Đổi chỉ số phẳng ↔ tọa độ 2 chiều** là kỹ năng dùng lại rất nhiều (duyệt lưới, union-find trên lưới, BFS mã hóa trạng thái).
+- Khi một cấu trúc "trông" hai chiều nhưng thứ tự thực chất là một chiều, hãy làm phẳng nó trong đầu.
+- Chia cho `n` (số cột), không phải `m`: nhầm chỗ này là lỗi phổ biến nhất.
+- Với ma trận lớn, `m·n` có thể tràn `int`; ở đây kích thước tối đa 100 × 100 nên an toàn.
+
+### Bài nâng cao gợi ý
+
+- [240. Search a 2D Matrix II](https://leetcode.com/problems/search-a-2d-matrix-ii/): chỉ hàng và cột riêng lẻ tăng dần, không còn làm phẳng được; dùng "bước cầu thang" từ góc trên phải, O(m + n).
+- [378. Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/): binary search trên miền giá trị, đếm số phần tử ≤ mid bằng bước cầu thang.
+- [33. Search in Rotated Sorted Array](#p0033): binary search khi thứ tự bị phá một phần do xoay mảng.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+
+---
+
+## <a id="p0081"></a>81. Search in Rotated Sorted Array II
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0081-search-in-rotated-sorted-array-ii/)
+
+### Bài toán hỏi gì
+
+Một mảng không giảm (được phép có giá trị trùng nhau) đã bị xoay tại một điểm không biết trước. Cho biết một giá trị đích có xuất hiện trong mảng hay không.
+
+### Cách nghĩ
+
+- Đây là [33. Search in Rotated Sorted Array](#p0033) cộng thêm **giá trị trùng**. Câu hỏi đầu tiên nên đặt ra: lập luận của bài 33 còn đúng ở chỗ nào, và hỏng ở chỗ nào?
+- Ý chính vẫn đúng: cắt ở `mid`, ít nhất một nửa có thứ tự. Thứ bị hỏng là **cách nhận biết** nửa nào có thứ tự. Ở bài 33, `nums[lo] <= nums[mid]` chắc chắn nghĩa là nửa trái không có điểm gãy. Giờ hãy xét `[1, 1, 1, 3, 1]`: `nums[lo] = nums[mid] = nums[hi] = 1`, điểm gãy nằm bên phải; còn với `[1, 3, 1, 1, 1]` thì điểm gãy nằm bên trái. Nhìn ba giá trị ở hai đầu và giữa, hai trường hợp giống hệt nhau.
+- **Thoát khỏi chỗ mập mờ:** khi `nums[lo] == nums[mid] == nums[hi]` và `nums[mid]` không phải đích, thì hai đầu cũng không phải đích (chúng bằng `nums[mid]`). Bỏ chúng đi (`lo++`, `hi--`) là an toàn, không mất đáp án. Sau vài lần như vậy, hoặc hai đầu khác nhau và ta lại phân biệt được, hoặc khoảng rỗng.
+- **Cái giá:** mỗi lần như vậy chỉ thu hẹp 2 phần tử, nên trường hợp xấu (gần như mọi giá trị bằng nhau) là O(n). Đây không phải do lời giải kém: một giá trị khác biệt có thể nằm ở **bất kỳ đâu** giữa một biển giá trị bằng nhau, và không thuật toán nào tìm được nó mà không xem gần hết các ô.
+
+### Kiến thức cần có trước
+
+- Lời giải và lập luận "nửa có thứ tự" của [33. Search in Rotated Sorted Array](#p0033).
+- Phân biệt độ phức tạp trung bình và trường hợp xấu nhất.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định so với bài 33 chỉ thêm một nhánh ở trên cùng:
+
+```mermaid
+flowchart TD
+    M["Lấy mid"] --> E{"nums[mid] == target?"}
+    E -- "Có" --> R(["Trả về true"])
+    E -- "Không" --> D{"nums[lo] == nums[mid] == nums[hi]?"}
+    D -- "Có: không biết nửa nào có thứ tự" --> S["lo++, hi--<br/>(hai đầu chắc chắn không phải đích)"]
+    D -- "Không" --> Q{"nums[lo] ≤ nums[mid]?"}
+    Q -- "Có" --> L["Nửa trái có thứ tự:<br/>xét target thuộc [nums[lo], nums[mid])"]
+    Q -- "Không" --> P["Nửa phải có thứ tự:<br/>xét target thuộc (nums[mid], nums[hi]]"]
+```
+
+Trace với `nums = [1, 0, 1, 1, 1]`, `target = 0`:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 4<br/>mid = 2: 1, 1, 1 bằng nhau"] --> A["lo = 1, hi = 3"]
+    A --> B["mid = 2 (1)<br/>nums[1]=0 ≤ 1: trái có thứ tự<br/>0 thuộc [0, 1): hi = 1"]
+    B --> C["mid = 1 (0)<br/>bằng đích"]
+    C --> R(["Trả về true"])
+```
+
+Lưu ý nhánh "trái có thứ tự" ở đây vẫn đúng: khi không phải cả ba giá trị bằng nhau, `nums[lo] <= nums[mid]` lại đảm bảo được nửa trái không có điểm gãy.
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1`.
+2. Khi `lo <= hi`: lấy `mid`; nếu `nums[mid] == target`, trả `true`.
+3. Nếu `nums[lo] == nums[mid] == nums[hi]`: `lo++`, `hi--`, sang vòng tiếp.
+4. Ngược lại xử lý như bài 33: nửa trái có thứ tự thì kiểm tra `nums[lo] <= target < nums[mid]`; nếu không thì nửa phải có thứ tự, kiểm tra `nums[mid] < target <= nums[hi]`.
+5. Hết vòng lặp: trả `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** trung bình O(log n), xấu nhất O(n) khi hầu hết các giá trị bằng nhau.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi thêm một ràng buộc mới (ở đây là trùng lặp), hãy tìm **chính xác** bước nào trong lập luận cũ bị hỏng, rồi chỉ vá bước đó.
+- Thao tác "loại bỏ phần tử chắc chắn không phải đáp án" là cách thoát khỏi trạng thái mập mờ mà vẫn đúng.
+- Biết lúc nào giới hạn dưới của bài toán là O(n): đừng cố tìm lời giải log n không tồn tại.
+
+### Bài nâng cao gợi ý
+
+- [154. Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/): tìm điểm xoay khi có trùng, cùng mẹo thu hẹp đầu mút và cùng trường hợp xấu O(n).
+- [153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/): bản không trùng, luôn O(log n).
+- [34. Find First and Last Position of Element in Sorted Array](#p0034): một cách khác xử lý giá trị trùng trong binary search, bằng ranh giới.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)

@@ -1,1 +1,1273 @@
 # Chương 9. Quay lui
+
+Quay lui (backtracking) là cách **liệt kê có hệ thống** mọi lời giải bằng cách xây dựng chúng từng bước: chọn một phương án cho bước hiện tại, đi sâu xuống bước tiếp theo, và khi quay về thì **hoàn tác** lựa chọn đó để thử phương án khác. Nó chính là tìm kiếm theo chiều sâu (DFS) trên một **cây quyết định** mà ta không bao giờ dựng ra thật sự: cây chỉ tồn tại qua các lời gọi đệ quy.
+
+## Kiến thức nền
+
+- **Đệ quy và ngăn xếp lời gọi:** mỗi lời gọi là một nút của cây; độ sâu đệ quy bằng độ cao của cây.
+- **Khuôn mẫu ba bước:** *chọn* (thêm vào `path`, đánh dấu đã dùng) → *khám phá* (gọi đệ quy) → *hoàn tác* (bỏ khỏi `path`, bỏ đánh dấu). Quên hoàn tác là lỗi số một.
+- **Sao chép khi ghi kết quả:** `path` được dùng chung, nên khi lưu đáp án phải lưu một bản sao (`path[:]`, `[...path]`, `new List<int>(path)`).
+- **Kích thước cây:** tập con 2ⁿ, hoán vị n!, tổ hợp C(n, k). Độ phức tạp thường được tính bằng *số đáp án × chi phí sao chép mỗi đáp án*.
+- **Cắt tỉa (pruning):** loại bỏ sớm một nhánh khi biết chắc nó không dẫn tới đáp án. Cắt tỉa tốt có thể biến bài "không chạy nổi" thành chạy tức thì.
+
+## Các mẫu tư duy thường gặp
+
+1. **Mỗi vị trí chọn một trong vài phương án:** chữ cái cho từng chữ số ([17. Letter Combinations of a Phone Number](#p0017)), độ dài từng phần địa chỉ IP ([93. Restore IP Addresses](#p0093)), cột cho quân hậu ở từng hàng ([51. N-Queens](#p0051), [52. N-Queens II](#p0052)), chữ số cho từng ô Sudoku ([37. Sudoku Solver](#p0037)).
+2. **Tổ hợp / tập con, tránh lặp thứ tự bằng chỉ số `start`:** chỉ chọn phần tử ở sau phần tử vừa chọn ([77. Combinations](#p0077), [78. Subsets](#p0078), [39. Combination Sum](#p0039)). Được dùng lại thì đệ quy từ `i`, không được dùng lại thì từ `i + 1`.
+3. **Hoán vị với mảng `used`:** mỗi vị trí thử mọi phần tử chưa dùng ([46. Permutations](#p0046)).
+4. **Input có phần tử trùng:** sắp xếp, rồi ở **cùng một tầng** chỉ thử mỗi giá trị một lần ([40. Combination Sum II](#p0040), [90. Subsets II](#p0090), [47. Permutations II](#p0047)).
+5. **Chỉ sinh tiền tố hợp lệ:** đặt luật sao cho mỗi bước đều giữ trạng thái hợp lệ, không cần lọc ở cuối ([22. Generate Parentheses](#p0022)).
+6. **Tìm đường trên lưới:** DFS từ mỗi ô, đánh dấu ô trên đường đi và khôi phục khi quay lui ([79. Word Search](#p0079)).
+7. **Ràng buộc chặt, chỉ cần một lời giải:** dùng bitmask để kiểm tra nhanh và chọn ô ít lựa chọn nhất trước ([37. Sudoku Solver](#p0037)).
+
+```mermaid
+flowchart TD
+    P["Bài toán: liệt kê / đếm / tìm<br/>mọi cấu hình thỏa ràng buộc"] --> G{"Mỗi vị trí chọn từ<br/>một tập phương án cố định?"}
+    G -- "Có" --> A4["Đệ quy theo vị trí:<br/>chữ số, hàng, ô, phần IP"]
+    G -- "Không, chọn phần tử từ input" --> Q1{"Thứ tự các phần tử<br/>có quan trọng?"}
+    Q1 -- "Có: hoán vị" --> A1["Mảng used,<br/>mỗi tầng thử mọi phần tử chưa dùng"]
+    Q1 -- "Không: tổ hợp / tập con" --> Q2{"Một phần tử được<br/>dùng nhiều lần?"}
+    Q2 -- "Có" --> A2["Vòng lặp từ start,<br/>đệ quy với i"]
+    Q2 -- "Không" --> A3["Vòng lặp từ start,<br/>đệ quy với i + 1"]
+    A1 --> Q3{"Input có giá trị trùng?"}
+    A2 --> Q3
+    A3 --> Q3
+    Q3 -- "Có" --> D["Sắp xếp, bỏ qua giá trị trùng<br/>ở cùng một tầng"]
+    Q3 -- "Không" --> Q4{"Có ràng buộc để<br/>loại nhánh sớm?"}
+    D --> Q4
+    A4 --> Q4
+    Q4 -- "Có" --> PR["Cắt tỉa: tổng vượt đích,<br/>không đủ phần tử, ô bị tấn công, ..."]
+    Q4 -- "Không" --> F["Quay lui thuần túy"]
+```
+
+## Các bài trong chương
+
+| # | Bài | Độ khó | Kỹ thuật |
+|---:|---|---|---|
+| 17 | [Letter Combinations of a Phone Number](#p0017) | Trung bình | Backtracking: pick one letter per digit, recurse, undo |
+| 22 | [Generate Parentheses](#p0022) | Trung bình | Backtracking with open/close counters that only build valid prefixes |
+| 37 | [Sudoku Solver](#p0037) | Khó | Backtracking with bitmask candidates, filling the most constrained cell first |
+| 39 | [Combination Sum](#p0039) | Trung bình | Backtracking over sorted candidates, reusing the current index |
+| 40 | [Combination Sum II](#p0040) | Trung bình | Backtracking over sorted input, skipping equal values at the same depth |
+| 46 | [Permutations](#p0046) | Trung bình | Backtracking with a used[] flag per position |
+| 47 | [Permutations II](#p0047) | Trung bình | Sort, then backtrack using equal values only in index order |
+| 51 | [N-Queens](#p0051) | Khó | Row-by-row backtracking with column and diagonal occupancy sets |
+| 52 | [N-Queens II](#p0052) | Khó | Row-by-row backtracking with bitmasks for attacked columns and diagonals |
+| 77 | [Combinations](#p0077) | Trung bình | Backtracking over increasing numbers, pruned when too few remain |
+| 78 | [Subsets](#p0078) | Trung bình | Iterative doubling: copy every subset so far and add the next number |
+| 79 | [Word Search](#p0079) | Trung bình | DFS backtracking from every cell, marking cells on the current path |
+| 90 | [Subsets II](#p0090) | Trung bình | Sort, then backtrack, skipping a repeated value at the same depth |
+| 93 | [Restore IP Addresses](#p0093) | Trung bình | Backtrack over four 1-3 digit parts, pruning by remaining length |
+
+---
+
+## <a id="p0017"></a>17. Letter Combinations of a Phone Number
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) · [Lời giải 4 ngôn ngữ](../../medium/0017-letter-combinations-of-a-phone-number/)
+
+### Bài toán hỏi gì
+
+Trên bàn phím điện thoại cũ, mỗi chữ số từ 2 đến 9 ứng với ba hoặc bốn chữ cái. Cho một chuỗi chữ số như vậy, liệt kê mọi chuỗi chữ cái có thể tạo ra bằng cách chọn một chữ cái cho mỗi chữ số. Chuỗi rỗng cho kết quả rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** nếu biết trước có đúng 2 chữ số, ta viết hai vòng `for` lồng nhau. Nhưng số chữ số thay đổi theo input, nên **số vòng lặp lồng nhau không cố định**. Đây là tín hiệu kinh điển: hãy thay các vòng lặp lồng nhau bằng **đệ quy**, mỗi tầng đệ quy đóng vai một vòng lặp.
+- Về mặt toán, đáp án là **tích Descartes** của các nhóm chữ cái. Mọi đáp án đều hợp lệ, không có ràng buộc nào để cắt tỉa, nên bài này là "bài tập khởi động" thuần khuôn mẫu quay lui: chọn, khám phá, hoàn tác.
+- Cây quyết định có độ sâu bằng số chữ số; mỗi nút ở tầng `i` có 3 hoặc 4 nhánh, ứng với các chữ cái của `digits[i]`. Mỗi lá là một đáp án.
+
+### Kiến thức cần có trước
+
+- Đệ quy cơ bản.
+- Bảng băm hoặc mảng để ánh xạ chữ số → chuỗi chữ cái.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định cho `digits = "23"` (chữ số 2 → `abc`, 3 → `def`):
+
+```mermaid
+flowchart TD
+    R["path rỗng<br/>i = 0, chữ số 2"] --> A["a"]
+    R --> B["b"]
+    R --> C["c"]
+    A --> AD(["ad"])
+    A --> AE(["ae"])
+    A --> AF(["af"])
+    B --> BD(["bd"])
+    B --> BE(["be"])
+    B --> BF(["bf"])
+    C --> CD(["cd"])
+    C --> CE(["ce"])
+    C --> CF(["cf"])
+```
+
+Mỗi nút chạy cùng một vòng lặp chọn–khám phá–hoàn tác:
+
+```mermaid
+flowchart LR
+    S["backtrack(i)"] --> Q{"i == len(digits)?"}
+    Q -- "Có" --> SAVE(["Lưu path thành chuỗi"])
+    Q -- "Không" --> L["Với mỗi chữ cái ch<br/>của digits[i]"]
+    L --> CH["Chọn: path.append(ch)"] --> EX["Khám phá: backtrack(i + 1)"] --> UN["Hoàn tác: path.pop()"] --> L
+```
+
+### Các bước giải
+
+1. Nếu `digits` rỗng, trả về danh sách rỗng.
+2. Chuẩn bị bảng chữ số → chữ cái và bộ đệm `path`.
+3. `backtrack(i)`: nếu `i == len(digits)` thì lưu `path`; ngược lại với mỗi chữ cái của `digits[i]`, thêm vào `path`, gọi `backtrack(i + 1)`, rồi bỏ ra.
+4. Gọi `backtrack(0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(4ⁿ · n): tối đa 4ⁿ chuỗi, mỗi chuỗi dài n khi ghép.
+- **Bộ nhớ:** O(n) cho đệ quy và `path`, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Số vòng lặp lồng nhau phụ thuộc input → đệ quy.** Đây là lý do quay lui tồn tại.
+- Khuôn mẫu ba bước chọn → khám phá → hoàn tác; dùng một `path` chung rồi hoàn tác thì rẻ hơn tạo chuỗi mới ở mỗi tầng.
+- Nhớ trường hợp input rỗng: đề muốn `[]`, không phải `[""]`.
+- Có thể giải không đệ quy bằng BFS: bắt đầu từ `[""]`, với mỗi chữ số thì nhân mỗi chuỗi hiện có với các chữ cái của nó.
+
+### Bài nâng cao gợi ý
+
+- [22. Generate Parentheses](#p0022): vẫn chọn một ký tự cho mỗi vị trí, nhưng có ràng buộc hợp lệ để cắt tỉa.
+- [784. Letter Case Permutation](https://leetcode.com/problems/letter-case-permutation/): mỗi chữ cái có hai lựa chọn hoa/thường, cùng khuôn tích Descartes.
+- [401. Binary Watch](https://leetcode.com/problems/binary-watch/): liệt kê có ràng buộc trên số bit bật, giải được bằng quay lui hoặc duyệt.
+- [39. Combination Sum](#p0039): chuyển từ "mỗi vị trí một nhóm cố định" sang tổ hợp có tổng đích.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
+- [22. Generate Parentheses](#p0022) (Backtracking, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [37. Sudoku Solver](#p0037) (Backtracking, Hash Table)
+
+---
+
+## <a id="p0022"></a>22. Generate Parentheses
+
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Backtracking, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/0022-generate-parentheses/)
+
+### Bài toán hỏi gì
+
+Cho số `n`, liệt kê mọi chuỗi gồm `n` dấu mở ngoặc tròn và `n` dấu đóng ngoặc tròn sao cho các cặp ngoặc khớp đúng (cân bằng).
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh tất cả 2²ⁿ chuỗi gồm `(` và `)`, rồi lọc những chuỗi cân bằng. Với `n = 8` đã là 65 536 chuỗi, hầu hết bị bỏ đi, mỗi lần kiểm tra mất O(n).
+- **Câu hỏi đúng:** thay vì "chuỗi này có hợp lệ không?" ở cuối, hãy hỏi ở **mỗi bước**: "thêm ký tự nào thì tiền tố **vẫn có thể** hoàn thành thành chuỗi hợp lệ?" Một tiền tố còn cứu được khi và chỉ khi:
+  - số `(` đã dùng không vượt `n`;
+  - số `)` không vượt số `(` (mỗi dấu đóng phải có dấu mở chưa khớp ở trước).
+- Vậy chỉ cần hai bộ đếm `opened`, `closed`. Thêm `(` khi `opened < n`; thêm `)` khi `closed < opened`. Mọi nhánh đi tới độ dài `2n` đều là đáp án, **không có nhánh chết, không cần lọc, không có trùng lặp**.
+- Đây là bài học cốt lõi của quay lui: **cắt tỉa bằng điều kiện hợp lệ của tiền tố** thay vì sinh hết rồi lọc.
+
+### Kiến thức cần có trước
+
+- Khuôn mẫu quay lui chọn → khám phá → hoàn tác ([17. Letter Combinations of a Phone Number](#p0017)).
+- Kiểm tra chuỗi ngoặc hợp lệ ([20. Valid Parentheses](07-ngan-xep.md#p0020)): bộ đếm số ngoặc mở chưa khớp không bao giờ âm và kết thúc ở 0.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định cho `n = 2`. Mỗi nút ghi tiền tố cùng `(opened, closed)`; nhánh bị cấm không được vẽ ra vì ta không bao giờ đi vào:
+
+```mermaid
+flowchart TD
+    R["'' (0,0)"] -- "(" --> A["( (1,0)"]
+    A -- "(" --> B["(( (2,0)"]
+    A -- ")" --> C["() (1,1)"]
+    B -- ")" --> D["(() (2,1)"]
+    D -- ")" --> E(["(()) ✓"])
+    C -- "(" --> F["()( (2,1)"]
+    F -- ")" --> G(["()() ✓"])
+```
+
+Ở gốc, `)` bị cấm vì `closed < opened` sai; ở `((`, `(` bị cấm vì đã dùng đủ `n`. Luật quyết định tại mỗi nút:
+
+```mermaid
+flowchart LR
+    S["Nút (opened, closed)"] --> Q0{"len(path) == 2n?"}
+    Q0 -- "Có" --> SAVE(["Lưu đáp án"])
+    Q0 -- "Không" --> Q1{"opened < n?"}
+    Q1 -- "Có" --> O["Thử thêm '('"]
+    Q1 -- "Không" --> Q2
+    O --> Q2{"closed < opened?"}
+    Q2 -- "Có" --> C["Thử thêm ')'"]
+    Q2 -- "Không" --> X(["Quay về"])
+```
+
+### Các bước giải
+
+1. `backtrack(opened, closed)` với bộ đệm `path` dùng chung.
+2. Nếu `path` dài `2n`, lưu lại và quay về.
+3. Nếu `opened < n`: thêm `(`, gọi `backtrack(opened + 1, closed)`, bỏ ra.
+4. Nếu `closed < opened`: thêm `)`, gọi `backtrack(opened, closed + 1)`, bỏ ra.
+5. Bắt đầu bằng `backtrack(0, 0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(Cₙ · n), với Cₙ là số Catalan thứ n (xấp xỉ 4ⁿ / n^1.5), chính là số đáp án; mỗi đáp án dài 2n.
+- **Bộ nhớ:** O(n) cho đệ quy và `path`, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Cắt tỉa theo tiền tố hợp lệ:** nếu luật đảm bảo mọi nhánh đều dẫn tới đáp án, thời gian tỉ lệ thuận với kích thước đáp án, tốt nhất có thể.
+- Số chuỗi ngoặc cân bằng là **số Catalan**; dãy này còn đếm số cây nhị phân, số cách tam giác hóa đa giác ([96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096)).
+- Trạng thái của chuỗi ngoặc gói gọn trong vài bộ đếm, không cần ngăn xếp khi chỉ có một loại ngoặc.
+- Có thể giải bằng quy hoạch động: mọi chuỗi có dạng `(A)B` với A, B là các chuỗi cân bằng nhỏ hơn.
+
+### Bài nâng cao gợi ý
+
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): tìm đoạn ngoặc cân bằng dài nhất, cùng phép đếm mở/đóng nhưng giải bằng ngăn xếp hoặc DP.
+- [301. Remove Invalid Parentheses](https://leetcode.com/problems/remove-invalid-parentheses/): quay lui/BFS để xóa ít ký tự nhất cho chuỗi hợp lệ, cần cắt tỉa cẩn thận hơn nhiều.
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096): cũng ra số Catalan, nhìn từ góc độ quy hoạch động.
+- [921. Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/): dùng đúng hai bộ đếm của bài này để đo chuỗi "thiếu" bao nhiêu ngoặc.
+
+### Bài liên quan (cùng tag)
+
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Dynamic Programming, String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Bracket Sequences, String)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, String)
+
+---
+
+## <a id="p0037"></a>37. Sudoku Solver
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Backtracking, Matrix, Algorithm X, Dancing Links · [Đề bài trên LeetCode](https://leetcode.com/problems/sudoku-solver/) · [Lời giải 4 ngôn ngữ](../../hard/0037-sudoku-solver/)
+
+### Bài toán hỏi gì
+
+Điền vào mọi ô trống của một bàn Sudoku 9 × 9 (sửa trực tiếp trên bàn) sao cho mỗi hàng, mỗi cột và mỗi khối 3 × 3 chứa đủ các chữ số 1 đến 9, mỗi chữ số một lần. Đề đảm bảo có đúng một lời giải.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chữ số cho mọi ô trống: 9^(số ô trống), với 50 ô trống là con số thiên văn.
+- **Quay lui cơ bản:** điền từng ô theo thứ tự đọc, chỉ đặt chữ số **hợp lệ tại thời điểm đó**, và lùi lại khi một ô không còn chữ số nào. Đây đã là lời giải đúng, nhưng có hai chỗ chậm: kiểm tra hợp lệ bằng cách quét hàng, cột, khối (27 ô), và **thứ tự điền ô** ngây thơ khiến ta đoán bừa ở những ô còn nhiều khả năng trong khi một ô khác chỉ còn một khả năng.
+- **Cải tiến 1, bitmask cho tính hợp lệ:** mỗi hàng, cột, khối giữ một số 9 bit (bit `d` bật = chữ số `d` đã dùng). Tập chữ số còn được phép ở ô `(r, c)` là một biểu thức: `ALL & ~(rows[r] | cols[c] | boxes[b])`. Đặt hay gỡ một chữ số là một phép OR/XOR trên ba số.
+- **Cải tiến 2, ô bị ràng buộc nhiều nhất trước** (heuristic MRV, "minimum remaining values"): luôn chọn ô trống có **ít ứng viên nhất**. Ô một ứng viên thì điền không cần đoán; ô không ứng viên báo bế tắc ngay lập tức, trước khi ta lãng phí công sức ở các ô khác. Đây là nguyên lý chung của bài toán thỏa mãn ràng buộc: *thất bại càng sớm càng tốt*.
+- Với hai cải tiến này, ngay cả các đề "khó nhất" cũng chỉ cần vài trăm tới vài nghìn bước.
+
+### Kiến thức cần có trước
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra một bàn Sudoku có hợp lệ không, và công thức chỉ số khối `(r // 3) * 3 + c // 3`.
+- Quay lui với hoàn tác ([51. N-Queens](#p0051)).
+- Thao tác bit: OR, AND, phần bù, `x & -x`, đếm số bit bật (xem [52. N-Queens II](#p0052)).
+
+### Ý tưởng và sơ đồ
+
+Tính ứng viên của một ô bằng bitmask:
+
+```mermaid
+flowchart LR
+    R["rows[r]: đã dùng 1, 5, 9"] --> U["Hợp: đã dùng<br/>1, 2, 5, 7, 8, 9"]
+    C["cols[c]: đã dùng 2, 5, 8"] --> U
+    B["boxes[b]: đã dùng 7, 9"] --> U
+    U --> K["Ứng viên = ALL and not hợp<br/>= {3, 4, 6}"]
+```
+
+Một bước của `fill(k)`:
+
+```mermaid
+flowchart TD
+    S["fill(k)"] --> D{"k == số ô trống?"}
+    D -- "Có" --> OK(["true: đã điền xong"])
+    D -- "Không" --> P["Trong các ô còn trống,<br/>chọn ô ít ứng viên nhất,<br/>đổi chỗ nó về vị trí k"]
+    P --> Z{"Ô đó có 0 ứng viên?"}
+    Z -- "Có" --> NO(["false: bế tắc, quay lui"])
+    Z -- "Không" --> L["Lấy ứng viên thấp nhất: bit = mask and -mask"]
+    L --> PUT["Bật bit ở hàng, cột, khối;<br/>ghi chữ số vào ô"]
+    PUT --> REC{"fill(k + 1)?"}
+    REC -- "true" --> OK
+    REC -- "false" --> UNDO["Tắt bit ở hàng, cột, khối"]
+    UNDO --> MORE{"Còn ứng viên?"}
+    MORE -- "Có" --> L
+    MORE -- "Không" --> RESET["Trả ô về '.'"] --> NO
+```
+
+So với điền theo thứ tự đọc, MRV làm cây tìm kiếm hẹp lại đáng kể: phần lớn các bước chỉ có một nhánh.
+
+### Các bước giải
+
+1. Duyệt bàn cờ: ghi danh sách ô trống, bật bit cho mọi chữ số có sẵn ở mask hàng, cột, khối tương ứng.
+2. `fill(k)` điền các ô trống từ vị trí `k` trở đi, như sơ đồ trên.
+3. Gọi `fill(0)`; bàn cờ được giải tại chỗ.
+
+### Độ phức tạp
+
+- **Thời gian:** cấp số mũ trong trường hợp xấu (đây là bài tìm kiếm), nhưng bị chặn vì bàn cờ cố định 9 × 9; với bitmask và MRV, đề thông thường chỉ cần vài trăm đến vài nghìn bước.
+- **Bộ nhớ:** O(81) = O(1) cho các mask, danh sách ô trống và độ sâu đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **Thứ tự lựa chọn quan trọng ngang với việc cắt tỉa:** chọn biến có ít giá trị nhất trước (MRV) là heuristic mạnh nhất cho bài toán thỏa mãn ràng buộc.
+- **Bitmask cho tập nhỏ cố định** (9 chữ số, n cột) biến kiểm tra O(n) thành O(1).
+- Khi chỉ cần **một** lời giải, cho đệ quy trả về `bool` và dừng ngay khi `true`, đừng duyệt tiếp.
+- Nhớ khôi phục ô về trống khi mọi ứng viên đều thất bại, để tầng trên thấy đúng trạng thái.
+- Phiên bản tổng quát hơn là bài toán phủ chính xác, giải bằng Algorithm X với Dancing Links của Knuth.
+
+### Bài nâng cao gợi ý
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): bản chỉ kiểm tra tính hợp lệ, nền cho bài này.
+- [52. N-Queens II](#p0052): cùng kỹ thuật bitmask + quay lui trên bàn cờ.
+- [51. N-Queens](#p0051): quay lui thỏa mãn ràng buộc có thứ tự hàng cố định, để so sánh với cách chọn ô động.
+- [980. Unique Paths III](https://leetcode.com/problems/unique-paths-iii/): quay lui trên lưới với điều kiện phủ mọi ô, luyện thêm cắt tỉa.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [51. N-Queens](#p0051) (Algorithm X, Array, Backtracking)
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
+- [79. Word Search](#p0079) (Array, Backtracking, Matrix)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table)
+
+---
+
+## <a id="p0039"></a>39. Combination Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/combination-sum/) · [Lời giải 4 ngôn ngữ](../../medium/0039-combination-sum/)
+
+### Bài toán hỏi gì
+
+Cho một tập số nguyên dương đôi một khác nhau và một tổng đích. Liệt kê mọi tổ hợp (mỗi số được chọn bao nhiêu lần cũng được) có tổng đúng bằng đích; mỗi tổ hợp chỉ xuất hiện một lần, thứ tự tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** ở mỗi bước thử thêm *bất kỳ* số nào, dừng khi tổng ≥ đích. Cách này sinh `[2, 3]` và `[3, 2]` như hai đáp án khác nhau; phải lọc trùng ở cuối, và cây tìm kiếm phình to vô ích.
+- **Dạng chuẩn để tránh trùng:** như [77. Combinations](#p0077), viết tổ hợp theo thứ tự chỉ số không giảm. Sau khi chọn `candidates[i]`, lần chọn kế tiếp chỉ được lấy từ chỉ số `i` trở đi.
+- **Điểm khác với tổ hợp thường:** được dùng lại một số nhiều lần, nên lời gọi đệ quy tiếp tục từ **chính `i`**, không phải `i + 1`. Một ký tự trong code quyết định ngữ nghĩa "có lặp" hay "không lặp".
+- **Cắt tỉa nhờ sắp xếp:** nếu mảng tăng dần và `candidates[i]` đã lớn hơn phần còn thiếu, mọi số sau nó cũng vậy; `break` ngay thay vì `continue`. Trạng thái của nút chỉ cần `(start, remaining)`.
+
+### Kiến thức cần có trước
+
+- Tổ hợp với chỉ số `start` ([77. Combinations](#p0077)).
+- Sắp xếp và lý do sắp xếp giúp cắt tỉa.
+
+### Ý tưởng và sơ đồ
+
+Cây cho `candidates = [2, 3, 6, 7]`, `target = 7`. Nhãn nút là `path` và phần còn thiếu:
+
+```mermaid
+flowchart TD
+    R["[ ] còn 7"] --> A["[2] còn 5"]
+    R --> B["[3] còn 4"]
+    R --> C["[6] còn 1"]
+    R --> D(["[7] còn 0 ✓"])
+    A --> A2["[2,2] còn 3"]
+    A --> A3["[2,3] còn 2"]
+    A2 --> A22["[2,2,2] còn 1"]
+    A2 --> A23(["[2,2,3] còn 0 ✓"])
+    A22 -.-> X1["2 > 1: break"]
+    A3 -.-> X2["chỉ được chọn từ 3: 3 > 2, break"]
+    B --> B3["[3,3] còn 1"]
+    B3 -.-> X3["3 > 1: break"]
+    C -.-> X4["6 > 1: break"]
+```
+
+Nhánh `[3]` không quay lại chọn 2, nên `[3, 2, 2]` không bao giờ được sinh ra lần nữa. Quyết định ở mỗi nút:
+
+```mermaid
+flowchart LR
+    S["backtrack(start, remaining)"] --> Q{"remaining == 0?"}
+    Q -- "Có" --> SAVE(["Lưu bản sao path"])
+    Q -- "Không" --> L["Với i từ start"]
+    L --> P{"candidates[i] > remaining?"}
+    P -- "Có" --> BR(["break: các số sau còn lớn hơn"])
+    P -- "Không" --> GO["Thêm, backtrack(i, remaining - c),<br/>bỏ ra"] --> L
+```
+
+### Các bước giải
+
+1. Sắp xếp `candidates`.
+2. `backtrack(start, remaining)`: nếu `remaining == 0` thì lưu bản sao `path`.
+3. Với `i` từ `start`: nếu `candidates[i] > remaining` thì dừng vòng lặp; ngược lại thêm, gọi `backtrack(i, remaining − candidates[i])`, bỏ ra.
+4. Gọi `backtrack(0, target)`.
+
+### Độ phức tạp
+
+- **Thời gian:** cấp số mũ trong trường hợp xấu; cây sâu tối đa `target / min(candidates)`, mỗi đáp án tốn O(độ dài) để sao chép. Cắt tỉa trên mảng đã sắp xếp loại phần lớn nhánh chết.
+- **Bộ nhớ:** O(target / min(candidates)) cho đệ quy và `path`, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- **`i` hay `i + 1`** trong lời gọi đệ quy = "được dùng lại" hay "mỗi phần tử một lần".
+- Sắp xếp biến `continue` thành `break`: cắt cả dải nhánh thay vì từng nhánh.
+- Nếu đề chỉ hỏi **số lượng** tổ hợp thì không cần liệt kê: đó là bài quy hoạch động kiểu "đổi tiền".
+- Truyền `remaining` (giảm dần) thay vì `sum` (tăng dần) cho điều kiện dừng gọn hơn.
+
+### Bài nâng cao gợi ý
+
+- [40. Combination Sum II](#p0040): mỗi phần tử dùng một lần và input có giá trị trùng.
+- [216. Combination Sum III](https://leetcode.com/problems/combination-sum-iii/): thêm ràng buộc đúng `k` số.
+- [518. Coin Change II](https://leetcode.com/problems/coin-change-ii/): chỉ đếm số tổ hợp, giải bằng quy hoạch động thay vì liệt kê.
+- [377. Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/): đếm số **dãy có thứ tự**, cho thấy khác biệt giữa tổ hợp và hoán vị trong DP.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+- [46. Permutations](#p0046) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+- [51. N-Queens](#p0051) (Array, Backtracking)
+- [78. Subsets](#p0078) (Array, Backtracking)
+
+---
+
+## <a id="p0040"></a>40. Combination Sum II
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/combination-sum-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0040-combination-sum-ii/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách số nguyên dương có thể có giá trị lặp lại và một tổng đích. Liệt kê mọi tổ hợp phân biệt có tổng bằng đích, trong đó mỗi phần tử của danh sách chỉ được dùng tối đa một lần, và không tổ hợp nào được lặp lại.
+
+### Cách nghĩ
+
+- Bắt đầu từ [39. Combination Sum](#p0039) và hỏi: hai thay đổi của đề ảnh hưởng gì?
+- **Thay đổi 1, mỗi phần tử một lần:** sau khi chọn chỉ số `i`, đệ quy tiếp từ `i + 1` thay vì `i`. Chỉ một ký tự.
+- **Thay đổi 2, input có trùng:** với `[1, 1, 2, 5, 6, 7, 10]`, đích 8, chọn "số 1 thứ nhất" rồi 7 hay "số 1 thứ hai" rồi 7 đều cho `[1, 7]`. Đây đúng là tình huống của [90. Subsets II](#p0090): cùng một giá trị bị thử hai lần **ở cùng một vị trí** trong tổ hợp.
+- **Cách sửa:** sắp xếp; trong một vòng lặp, bỏ qua `candidates[i]` nếu `i > start` và nó bằng phần tử ngay trước. Lưu ý `i > start`, không phải `i > 0`: lấy số 1 thứ hai **ngay sau** số 1 thứ nhất (tầng sâu hơn) là hợp lệ và tạo ra `[1, 1, 6]`.
+- Cắt tỉa `break` khi phần tử lớn hơn phần còn thiếu, như bài 39.
+- Có thể dùng `set` để lọc trùng ở cuối, nhưng khi input có nhiều số lặp, số nhánh trùng tăng theo cấp số mũ: khử trùng lúc sinh mới là lời giải đúng.
+
+### Kiến thức cần có trước
+
+- [39. Combination Sum](#p0039): khung quay lui với `start`, `remaining` và cắt tỉa.
+- [90. Subsets II](#p0090): mẫu khử trùng "bỏ qua giá trị trùng ở cùng tầng".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ nhỏ `candidates = [1, 1, 2]` (gọi hai số 1 là `1a`, `1b`), `target = 3`:
+
+```mermaid
+flowchart TD
+    R["[ ] còn 3<br/>start = 0"] --> A["[1a] còn 2"]
+    R -.-> RX["1b cùng tầng với 1a:<br/>bỏ qua"]
+    R --> C["[2] còn 1"]
+    A --> A1["[1a,1b] còn 1<br/>(i == start: được phép)"]
+    A --> A2(["[1a,2] còn 0 ✓"])
+    A1 -.-> X1["2 > 1: break"]
+    C -.-> X2["hết phần tử"]
+```
+
+Nếu không có luật bỏ qua, nhánh `[1b]` sẽ sinh lại `[1b, 2]`, trùng với `[1a, 2]`. Hai luật lọc trong vòng lặp:
+
+```mermaid
+flowchart LR
+    S["Xét chỉ số i ≥ start"] --> P{"candidates[i] > remaining?"}
+    P -- "Có" --> BR(["break"])
+    P -- "Không" --> Q{"i > start và<br/>bằng phần tử trước?"}
+    Q -- "Có" --> SK["continue"]
+    Q -- "Không" --> GO["Thêm, backtrack(i + 1, ...),<br/>bỏ ra"]
+```
+
+### Các bước giải
+
+1. Sắp xếp `candidates`.
+2. `backtrack(start, remaining)`: nếu `remaining == 0` thì lưu bản sao `path`.
+3. Với `i` từ `start`: nếu `candidates[i] > remaining` thì `break`; nếu `i > start` và `candidates[i] == candidates[i − 1]` thì `continue`; ngược lại thêm, gọi `backtrack(i + 1, remaining − candidates[i])`, bỏ ra.
+4. Gọi `backtrack(0, target)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2ⁿ · n) trong trường hợp xấu (mỗi phần tử lấy hoặc bỏ, mỗi đáp án sao chép O(n)); sắp xếp và cắt tỉa khiến thực tế nhanh hơn nhiều.
+- **Bộ nhớ:** O(n) cho đệ quy và `path`, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- Một bài "mới" thường là bài cũ cộng vài thay đổi; xác định từng thay đổi tác động vào **dòng code nào**.
+- Thứ tự hai điều kiện trong vòng lặp: `break` (cắt cả dải) trước, `continue` (bỏ một phần tử) sau.
+- Mẫu `i > start && a[i] == a[i-1]` là chung cho mọi bài tổ hợp/tập con có trùng.
+
+### Bài nâng cao gợi ý
+
+- [90. Subsets II](#p0090): cùng mẫu khử trùng nhưng không có tổng đích, mọi nút đều là đáp án.
+- [47. Permutations II](#p0047): khử trùng cho hoán vị.
+- [216. Combination Sum III](https://leetcode.com/problems/combination-sum-iii/): tổ hợp không lặp trên 1..9 với số phần tử cố định.
+- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): chia mảng thành k nhóm có tổng bằng nhau, quay lui với cắt tỉa mạnh hơn.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [46. Permutations](#p0046) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+- [51. N-Queens](#p0051) (Array, Backtracking)
+- [78. Subsets](#p0078) (Array, Backtracking)
+
+---
+
+## <a id="p0046"></a>46. Permutations
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/permutations/) · [Lời giải 4 ngôn ngữ](../../medium/0046-permutations/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên đôi một khác nhau, trả về mọi cách sắp xếp thứ tự (hoán vị) các phần tử của nó, theo thứ tự tùy ý.
+
+### Cách nghĩ
+
+- Có n! hoán vị, nên không có lời giải nào nhanh hơn O(n · n!): câu hỏi là làm sao sinh **đủ và không trùng** một cách gọn gàng.
+- **Khác tổ hợp ở đâu?** Ở tổ hợp ([77. Combinations](#p0077)), `[1, 2]` và `[2, 1]` là một nên ta ép thứ tự tăng bằng `start`. Ở hoán vị, chúng là hai đáp án khác nhau, nên tại **mỗi vị trí ta được chọn bất kỳ phần tử nào chưa dùng**, kể cả phần tử đứng trước trong mảng. `start` không còn dùng được.
+- Thứ cần nhớ giờ là "phần tử nào đã nằm trong `path`". Tìm trong `path` mất O(n); một mảng boolean `used` trả lời trong O(1). Khi quay lui, ta hoàn tác cả `path` lẫn `used`.
+- Cách thứ hai không cần `used`: **hoán đổi tại chỗ**. Ở vị trí `k`, đổi `nums[k]` với từng `nums[i]` (`i ≥ k`), đệ quy cho `k + 1`, rồi đổi lại. Phần đầu `nums[0..k-1]` là đoạn đã chọn, phần sau là các phần tử còn lại. Hai cách duyệt cùng một cây.
+
+### Kiến thức cần có trước
+
+- Khuôn mẫu quay lui chọn → khám phá → hoàn tác ([17. Letter Combinations of a Phone Number](#p0017)).
+- n! và vì sao số hoán vị tăng rất nhanh (10! ≈ 3,6 triệu).
+
+### Ý tưởng và sơ đồ
+
+Cây cho `nums = [1, 2, 3]`: tầng 1 có 3 lựa chọn, tầng 2 có 2, tầng 3 có 1, tổng 3! = 6 lá:
+
+```mermaid
+flowchart TD
+    R["[ ]"] --> A["[1]"]
+    R --> B["[2]"]
+    R --> C["[3]"]
+    A --> A2["[1,2]"] --> A23(["[1,2,3]"])
+    A --> A3["[1,3]"] --> A32(["[1,3,2]"])
+    B --> B1["[2,1]"] --> B13(["[2,1,3]"])
+    B --> B3["[2,3]"] --> B31(["[2,3,1]"])
+    C --> C1["[3,1]"] --> C12(["[3,1,2]"])
+    C --> C2["[3,2]"] --> C21(["[3,2,1]"])
+```
+
+Vòng đời của cờ `used` trong một lần thử:
+
+```mermaid
+sequenceDiagram
+    participant L as Vòng lặp ở tầng k
+    participant S as path và used
+    participant D as Tầng k + 1
+    L->>S: used[i] = true, path.append(nums[i])
+    L->>D: backtrack()
+    D-->>L: đã thử hết các nhánh con
+    L->>S: path.pop(), used[i] = false
+    Note over L,S: Trạng thái trở lại như trước,<br/>sẵn sàng thử i tiếp theo
+```
+
+### Các bước giải
+
+1. Chuẩn bị `path` rỗng và `used` gồm `n` giá trị `false`.
+2. `backtrack()`: nếu `path` đủ `n` phần tử, lưu bản sao.
+3. Ngược lại, với mỗi `i` chưa `used`: đánh dấu, thêm `nums[i]`, gọi `backtrack()`, bỏ ra và bỏ đánh dấu.
+4. Gọi `backtrack()` một lần.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · n!): n! hoán vị, mỗi cái sao chép O(n); công việc ở các nút trong chỉ thêm một hằng số.
+- **Bộ nhớ:** O(n) cho đệ quy, `path` và `used`, cộng O(n · n!) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Tổ hợp dùng `start`, hoán vị dùng `used`.** Hỏi "thứ tự có quan trọng không?" để chọn.
+- Hoàn tác phải đối xứng với thao tác chọn: thứ gì đã đổi trước lời gọi thì phải khôi phục sau lời gọi.
+- Cách hoán đổi tại chỗ tiết kiệm bộ nhớ nhưng thứ tự đầu ra không theo từ điển.
+- Hoán vị theo thứ tự từ điển có thể sinh từng cái một bằng thuật toán "hoán vị kế tiếp" ([31. Next Permutation](02-hai-con-tro.md#p0031)), không cần đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [47. Permutations II](#p0047): hoán vị khi mảng có giá trị trùng.
+- [31. Next Permutation](02-hai-con-tro.md#p0031): sinh hoán vị kế tiếp theo thứ tự từ điển, O(n) mỗi bước.
+- [60. Permutation Sequence](05-toan-va-bit.md#p0060): tìm thẳng hoán vị thứ k mà không liệt kê, dùng hệ đếm giai thừa.
+- [784. Letter Case Permutation](https://leetcode.com/problems/letter-case-permutation/): một bài "hoán vị" mà thực chất là tích Descartes, để luyện phân biệt.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+- [51. N-Queens](#p0051) (Array, Backtracking)
+- [78. Subsets](#p0078) (Array, Backtracking)
+
+---
+
+## <a id="p0047"></a>47. Permutations II
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/permutations-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0047-permutations-ii/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên có thể chứa giá trị lặp lại, trả về mọi hoán vị **phân biệt** của nó, mỗi hoán vị đúng một lần, theo thứ tự tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chạy lời giải [46. Permutations](#p0046) rồi cho kết quả vào một tập băm để loại trùng. Với `[1, 1, 1, 1, 1, 1, 2]` có 7! = 5040 dãy được sinh ra nhưng chỉ có 7 hoán vị phân biệt: gần như toàn bộ công sức bị vứt đi.
+- **Vì sao trùng?** Hai số 1 hoán đổi vị trí cho nhau tạo ra cùng một dãy. Nếu đặt tên `1a`, `1b`, thì `[1a, 1b, 2]` và `[1b, 1a, 2]` là hai đường đi khác nhau trong cây nhưng cho cùng đáp án.
+- **Ý tưởng then chốt:** quy định một **thứ tự bắt buộc giữa các bản sao bằng nhau**: `1a` luôn được đặt trước `1b`. Khi đó mỗi hoán vị phân biệt ứng với đúng một đường đi. Sau khi sắp xếp, luật này viết thành: chỉ được dùng `nums[i]` nếu bản ngay trước nó (`nums[i-1]` cùng giá trị) **đã được dùng**.
+- Tương đương với nói: ở một tầng, nếu `nums[i-1]` cùng giá trị và **chưa dùng**, thì `nums[i-1]` vừa được thử ở tầng này rồi bị hoàn tác. Thử `nums[i]` bây giờ chỉ lặp lại đúng nhánh đó. Đây chính là luật "bỏ qua giá trị trùng ở cùng tầng" của [90. Subsets II](#p0090), phát biểu lại cho trường hợp dùng `used` thay vì `start`.
+
+### Kiến thức cần có trước
+
+- [46. Permutations](#p0046): hoán vị với mảng `used`.
+- [90. Subsets II](#p0090) hoặc [40. Combination Sum II](#p0040): mẫu khử trùng sau khi sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Cây cho `nums = [1a, 1b, 2]` (đã sắp xếp). Nhánh đứt nét bị cắt bởi luật "`1b` chỉ được dùng khi `1a` đã dùng":
+
+```mermaid
+flowchart TD
+    R["[ ]"] --> A["[1a]"]
+    R -.-> BX["[1b]: 1a chưa dùng,<br/>bỏ qua"]
+    R --> C["[2]"]
+    A --> A1["[1a,1b]"] --> A12(["[1,1,2]"])
+    A --> A2["[1a,2]"] --> A21(["[1,2,1]"])
+    C --> C1["[2,1a]"] --> C11(["[2,1,1]"])
+    C -.-> CX["[2,1b]: 1a chưa dùng,<br/>bỏ qua"]
+```
+
+Đúng 3 hoán vị, không sinh ra bản trùng nào. Điều kiện bỏ qua trong vòng lặp:
+
+```mermaid
+flowchart LR
+    S["Xét chỉ số i"] --> U{"used[i]?"}
+    U -- "Có" --> SK1["Bỏ qua"]
+    U -- "Không" --> Q{"i > 0, nums[i] == nums[i-1]<br/>và used[i-1] là false?"}
+    Q -- "Có" --> SK2["Bỏ qua: sẽ lặp lại<br/>nhánh của nums[i-1]"]
+    Q -- "Không" --> GO["Đặt nums[i], đệ quy, hoàn tác"]
+```
+
+### Các bước giải
+
+1. Sắp xếp `nums` để các giá trị bằng nhau nằm cạnh nhau.
+2. `backtrack()`: nếu `path` đủ `n`, lưu bản sao.
+3. Với mỗi `i`: bỏ qua nếu `used[i]`; bỏ qua nếu `i > 0`, `nums[i] == nums[i − 1]` và `used[i − 1]` là `false`; ngược lại đánh dấu, thêm, đệ quy, hoàn tác.
+4. Gọi `backtrack()`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · n!) trong trường hợp xấu (mọi giá trị khác nhau); khi có trùng, chỉ các hoán vị phân biệt được tạo ra.
+- **Bộ nhớ:** O(n) cho đệ quy, `path` và `used`, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Khử trùng bằng cách áp thứ tự lên các bản sao bằng nhau** là kỹ thuật tổng quát: chọn một "đại diện chuẩn" cho mỗi lớp tương đương.
+- Có một biến thể dùng `used[i-1]` là `true` thay vì `false`: nó cũng đúng (ép thứ tự ngược lại) nhưng cắt tỉa muộn hơn nhiều. Dùng `!used[i-1]`.
+- Một cách khác không cần sắp xếp: ở mỗi tầng giữ một tập băm các giá trị đã thử, hoặc đệ quy trên bảng đếm tần suất (giá trị → số lần còn lại).
+- Số hoán vị phân biệt = n! chia cho tích giai thừa số lần lặp của từng giá trị.
+
+### Bài nâng cao gợi ý
+
+- [31. Next Permutation](02-hai-con-tro.md#p0031): thuật toán hoán vị kế tiếp tự nhiên bỏ qua trùng lặp, cho một cách khác liệt kê hoán vị phân biệt.
+- [1079. Letter Tile Possibilities](https://leetcode.com/problems/letter-tile-possibilities/): đếm mọi dãy khác rỗng tạo từ các ô chữ có trùng, dùng bảng đếm tần suất.
+- [491. Non-decreasing Subsequences](https://leetcode.com/problems/non-decreasing-subsequences/): khử trùng ở từng tầng khi không được sắp xếp input.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+
+---
+
+## <a id="p0051"></a>51. N-Queens
+
+**Độ khó:** Khó · **Tag:** Array, Backtracking, Algorithm X · [Đề bài trên LeetCode](https://leetcode.com/problems/n-queens/) · [Lời giải 4 ngôn ngữ](../../hard/0051-n-queens/)
+
+### Bài toán hỏi gì
+
+Đặt `n` quân hậu lên bàn cờ `n × n` sao cho không hai quân nào ăn được nhau (cùng hàng, cùng cột hoặc cùng đường chéo). Trả về mọi cách đặt, mỗi cách được vẽ bằng `n` chuỗi, `Q` là quân hậu và `.` là ô trống.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chọn `n` ô trong `n²` ô rồi kiểm tra: C(64, 8) ≈ 4,4 tỷ cách với `n = 8`. Không khả thi.
+- **Bỏ đi bậc tự do thừa:** mỗi hàng phải có **đúng một** quân hậu (n quân, n hàng, không hai quân cùng hàng). Vậy chỉ cần chọn **một cột cho mỗi hàng**, đi từng hàng một. Không gian giảm còn nⁿ, và ràng buộc hàng được thỏa tự động.
+- **Kiểm tra sớm thay vì kiểm tra cuối:** khi đặt quân ở hàng `r`, chỉ cần biết nó có bị các quân ở hàng trên tấn công không. Nếu một hàng không còn cột an toàn nào, cả nhánh chết, quay lui ngay. Cắt tỉa này mạnh tới mức với `n = 8` chỉ có vài nghìn nút được thăm.
+- **Kiểm tra trong O(1):** mọi ô trên một đường chéo `\` có cùng `row − col`, mọi ô trên đường chéo `/` có cùng `row + col`. Ba tập hợp (cột, `row − col`, `row + col`) trả lời "ô này có bị tấn công?" mà không cần quét bàn cờ.
+
+### Kiến thức cần có trước
+
+- Khuôn mẫu quay lui chọn → khám phá → hoàn tác ([17. Letter Combinations of a Phone Number](#p0017)), hoán vị với `used` ([46. Permutations](#p0046)): chọn cột cho từng hàng mà không trùng cột chính là sinh hoán vị có thêm ràng buộc.
+- Hình học lưới: đặc trưng của đường chéo theo `r − c` và `r + c`.
+
+### Ý tưởng và sơ đồ
+
+Đặc trưng đường chéo trên bàn 4 × 4: ô `(1, 2)` nằm trên chéo `\` có `r − c = −1` và chéo `/` có `r + c = 3`. Mọi ô có cùng một trong hai giá trị đó đều bị quân ở `(1, 2)` tấn công theo đường chéo.
+
+```mermaid
+flowchart LR
+    Q["Quân hậu ở (1, 2)"] --> C["Cột 2 bị chiếm"]
+    Q --> D["Chéo r - c = -1 bị chiếm:<br/>(0,1), (2,3)"]
+    Q --> A["Chéo r + c = 3 bị chiếm:<br/>(0,3), (2,1), (3,0)"]
+```
+
+Tìm kiếm với `n = 4` (cột được chọn ở mỗi hàng; nhánh bế tắc được quay lui):
+
+```mermaid
+flowchart TD
+    R["hàng 0"] --> A["cột 0"]
+    R --> B["cột 1"]
+    A --> A2["hàng 1: cột 2"]
+    A --> A3["hàng 1: cột 3"]
+    A2 --> A2X["hàng 2: không còn cột<br/>quay lui"]
+    A3 --> A31["hàng 2: cột 1"]
+    A31 --> A31X["hàng 3: không còn cột<br/>quay lui"]
+    B --> B3["hàng 1: cột 3"]
+    B3 --> B30["hàng 2: cột 0"]
+    B30 --> B302(["hàng 3: cột 2<br/>.Q.. / ...Q / Q... / ..Q."])
+    R -.-> CD["cột 2, cột 3: đối xứng,<br/>cột 2 cho lời giải thứ hai"]
+```
+
+### Các bước giải
+
+1. Mảng `cols[r]` lưu cột của quân ở hàng `r`; ba tập: cột đã dùng, `row − col` đã dùng, `row + col` đã dùng.
+2. `place(row)`: nếu `row == n`, dựng bàn cờ từ `cols` và lưu.
+3. Ngược lại, với mỗi cột `c` không nằm trong cả ba tập: ghi `cols[row] = c`, thêm vào ba tập, gọi `place(row + 1)`, rồi xóa khỏi ba tập.
+4. Gọi `place(0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n!) trong trường hợp xấu (hàng `r` có tối đa `n − r` cột trống), thực tế ít hơn nhiều nhờ cắt theo đường chéo; mỗi lời giải dựng bàn cờ mất O(n²).
+- **Bộ nhớ:** O(n) cho các tập và đệ quy, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Giảm không gian tìm kiếm bằng cấu trúc của đề** (mỗi hàng một quân) trước khi nghĩ tới cắt tỉa.
+- **Mã hóa đường chéo bằng `r − c` và `r + c`**: dùng lại trong mọi bài lưới có đường chéo. Nếu dùng mảng thay cho tập, dời `r − c` thêm `n − 1` để chỉ số không âm.
+- Kiểm tra ràng buộc **tăng dần** (chỉ so với các quân đã đặt) rẻ hơn nhiều so với kiểm tra cả bàn cờ ở cuối.
+- Có thể dùng đối xứng (chỉ thử nửa số cột ở hàng đầu rồi lật gương) để giảm một nửa công việc.
+
+### Bài nâng cao gợi ý
+
+- [52. N-Queens II](#p0052): chỉ đếm số cách, cho phép thu gọn trạng thái thành bitmask.
+- [37. Sudoku Solver](#p0037): cũng là bài thỏa mãn ràng buộc trên lưới, nhưng có thêm heuristic chọn ô.
+- [1001. Grid Illumination](https://leetcode.com/problems/grid-illumination/): dùng đúng mẹo khóa `r − c`, `r + c` để đếm ô bị chiếu sáng theo hàng, cột, chéo.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Algorithm X, Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+- [46. Permutations](#p0046) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+- [52. N-Queens II](#p0052) (Algorithm X, Backtracking)
+
+---
+
+## <a id="p0052"></a>52. N-Queens II
+
+**Độ khó:** Khó · **Tag:** Backtracking, Algorithm X · [Đề bài trên LeetCode](https://leetcode.com/problems/n-queens-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0052-n-queens-ii/)
+
+### Bài toán hỏi gì
+
+Đếm số cách đặt `n` quân hậu lên bàn cờ `n × n` sao cho không hai quân nào ăn được nhau. Chỉ cần con số, không cần vẽ bàn cờ.
+
+### Cách nghĩ
+
+- Cây tìm kiếm giống hệt [51. N-Queens](#p0051): mỗi hàng một quân, đi từng hàng, quay lui khi hàng không còn cột an toàn. Câu hỏi mới: khi **chỉ đếm**, ta có thể làm trạng thái **nhỏ và nhanh hơn** không?
+- **Nhìn từ góc của hàng hiện tại:** thứ ta thực sự cần biết không phải "những đường chéo nào đã bị chiếm" mà là "**những cột nào của hàng này** đang bị tấn công". Đó là một tập con của `n` cột, nên một số nguyên `n` bit là đủ.
+- Ba nguồn tấn công, ba bitmask:
+  - `cols`: cột đã có quân. Không đổi khi xuống hàng.
+  - `diag`: các ô bị tấn công theo chéo đi xuống về một phía. Xuống một hàng, mỗi tấn công dịch đi một cột: **dịch trái 1 bit**.
+  - `anti`: chéo đi xuống về phía kia: **dịch phải 1 bit**.
+- Cột trống của hàng hiện tại là `free = full & ~(cols | diag | anti)`. Lấy từng cột trống bằng `free & -free` (bit thấp nhất), không cần vòng lặp qua mọi cột. Toàn bộ trạng thái là ba số nguyên truyền theo tham số, nên "hoàn tác" là miễn phí: chỉ cần không sửa biến của tầng cha.
+
+### Kiến thức cần có trước
+
+- [51. N-Queens](#p0051): quay lui theo hàng và lý do cắt tỉa theo cột, đường chéo.
+- Thao tác bit: `&`, `|`, `~`, dịch bit, mẹo `x & -x` lấy bit thấp nhất (xem chương Toán học và thao tác bit, ví dụ [89. Gray Code](05-toan-va-bit.md#p0089)).
+
+### Ý tưởng và sơ đồ
+
+Một quân ở cột 2 (bit `00100`, `n = 5`) tấn công hàng kế tiếp như thế nào:
+
+```mermaid
+flowchart TD
+    Q["Hàng r: quân ở bit 00100"] --> C["cols: 00100<br/>cột 2 vẫn bị chiếm"]
+    Q --> D["diag dịch trái: 01000<br/>cột 3 bị chéo tấn công"]
+    Q --> A["anti dịch phải: 00010<br/>cột 1 bị chéo tấn công"]
+    C --> F["Hàng r + 1: bị chặn 01110<br/>free = 11111 and not 01110 = 10001"]
+    D --> F
+    A --> F
+```
+
+Vòng lặp tại mỗi tầng:
+
+```mermaid
+flowchart TD
+    S["count(cols, diag, anti)"] --> E{"cols == full?"}
+    E -- "Có: đã đặt đủ n quân" --> ONE(["return 1"])
+    E -- "Không" --> F["free = full and not (cols or diag or anti)"]
+    F --> L{"free ≠ 0?"}
+    L -- "Không" --> RET(["return total"])
+    L -- "Có" --> B["bit = free and -free<br/>free = free xor bit"]
+    B --> REC["total += count(cols or bit,<br/>((diag or bit) shl 1) and full,<br/>(anti or bit) shr 1)"]
+    REC --> L
+```
+
+Phép `and full` sau khi dịch trái loại bỏ các tấn công đã "trượt ra ngoài" mép bàn cờ; dịch phải thì bit tự rơi mất.
+
+### Các bước giải
+
+1. `full = (1 << n) − 1`.
+2. `count(cols, diag, anti)`: nếu `cols == full` trả 1.
+3. Tính `free`; với mỗi bit trống, cộng dồn `count(cols | bit, ((diag | bit) << 1) & full, (anti | bit) >> 1)`.
+4. Trả về `count(0, 0, 0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n!) trong trường hợp xấu, với cắt tỉa rất mạnh; mỗi bước chỉ vài phép toán bit.
+- **Bộ nhớ:** O(n) cho đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **Chọn trạng thái theo câu hỏi:** đếm thì không cần lưu lời giải, nên trạng thái co lại thành ba số nguyên.
+- **Bitmask như một tập nhỏ:** hợp, giao, phần bù, lấy phần tử nhỏ nhất đều O(1).
+- Tư duy "tấn công trượt theo hàng" (dịch bit) thay cho "đường chéo cố định" (`r ± c`) là cùng một thông tin, nhìn từ góc khác.
+- Trạng thái truyền theo giá trị thì không cần bước hoàn tác.
+
+### Bài nâng cao gợi ý
+
+- [51. N-Queens](#p0051): bản liệt kê đầy đủ bàn cờ.
+- [37. Sudoku Solver](#p0037): dùng bitmask theo hàng, cột, khối để tìm chữ số hợp lệ cho Sudoku.
+- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): quay lui trên bitmask các phần tử đã dùng, có thể ghi nhớ trạng thái.
+- [473. Matchsticks to Square](https://leetcode.com/problems/matchsticks-to-square/): cùng họ bài phân hoạch, luyện cắt tỉa và bitmask.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Algorithm X, Backtracking)
+- [51. N-Queens](#p0051) (Algorithm X, Backtracking)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking)
+- [22. Generate Parentheses](#p0022) (Backtracking)
+- [39. Combination Sum](#p0039) (Backtracking)
+- [40. Combination Sum II](#p0040) (Backtracking)
+
+---
+
+## <a id="p0077"></a>77. Combinations
+
+**Độ khó:** Trung bình · **Tag:** Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/combinations/) · [Lời giải 4 ngôn ngữ](../../medium/0077-combinations/)
+
+### Bài toán hỏi gì
+
+Cho hai số `n` và `k`, liệt kê mọi cách chọn `k` số khác nhau trong `1..n`. Thứ tự bên trong một cách chọn không quan trọng: `[1, 2]` và `[2, 1]` là một.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi dãy `k` số (có thứ tự) rồi loại các dãy trùng tập hợp. Một tổ hợp bị sinh ra `k!` lần, quá lãng phí.
+- **Câu hỏi đúng:** làm sao để mỗi tổ hợp **chỉ có đúng một cách được sinh ra**? Chọn một "dạng chuẩn" cho nó: viết các số **theo thứ tự tăng dần**. Khi đó sau khi chọn `i`, số tiếp theo chỉ được lấy từ `i + 1..n`. Tham số `start` của đệ quy chính là cách mã hóa quy tắc này.
+- **Cắt tỉa:** nếu `path` còn thiếu `r = k − len(path)` số, thì số tiếp theo không được lớn hơn `n − r + 1`, vì sau nó phải còn đủ `r − 1` số. Các nhánh vượt mốc này chắc chắn chết. Cắt chúng đi khiến **mọi lá ta chạm tới đều là đáp án**.
+- Ý tưởng "dạng chuẩn + chỉ số `start`" là chìa khóa chung của mọi bài tổ hợp/tập con ([39. Combination Sum](#p0039), [40. Combination Sum II](#p0040), [78. Subsets](#p0078), [90. Subsets II](#p0090)).
+
+### Kiến thức cần có trước
+
+- Khuôn mẫu quay lui ([17. Letter Combinations of a Phone Number](#p0017)).
+- Số tổ hợp C(n, k) = n! / (k!·(n − k)!).
+
+### Ý tưởng và sơ đồ
+
+Cây cho `n = 4`, `k = 2`. Ở tầng đầu, mốc cuối là `4 − 2 + 1 = 3`, nên nhánh bắt đầu bằng 4 bị cắt:
+
+```mermaid
+flowchart TD
+    R["[ ]<br/>start = 1, tối đa 3"] --> A["[1]"]
+    R --> B["[2]"]
+    R --> C["[3]"]
+    R -.-> X["[4]: bị cắt,<br/>không còn số nào sau 4"]
+    A --> A2(["[1,2]"])
+    A --> A3(["[1,3]"])
+    A --> A4(["[1,4]"])
+    B --> B3(["[2,3]"])
+    B --> B4(["[2,4]"])
+    C --> C4(["[3,4]"])
+```
+
+Mốc cắt tỉa được tính lại ở mỗi nút:
+
+```mermaid
+flowchart LR
+    S["backtrack(start)"] --> Q{"len(path) == k?"}
+    Q -- "Có" --> SAVE(["Lưu bản sao path"])
+    Q -- "Không" --> L["last = n - (k - len(path)) + 1"]
+    L --> F["Với i từ start tới last:<br/>thêm i, backtrack(i + 1), bỏ i"]
+```
+
+### Các bước giải
+
+1. `backtrack(start)`: nếu `path` đủ `k` số, lưu bản sao và quay về.
+2. Tính `last = n − (k − len(path)) + 1`.
+3. Với `i` từ `start` tới `last`: thêm `i`, gọi `backtrack(i + 1)`, bỏ `i`.
+4. Gọi `backtrack(1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k · C(n, k)): có C(n, k) đáp án, mỗi lần sao chép O(k); nhờ cắt tỉa, số nút trong cũng bị chặn bởi cùng bậc đó.
+- **Bộ nhớ:** O(k) cho đệ quy và `path`, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Tránh trùng bằng dạng chuẩn:** chỉ sinh các tổ hợp có thứ tự tăng; tham số `start` là công cụ để làm vậy.
+- **Cắt tỉa theo "còn đủ chỗ không":** đếm số phần tử còn lại trước khi đi sâu.
+- Lưu **bản sao** của `path`, không lưu chính `path`, nếu không mọi đáp án sẽ cùng trỏ tới một danh sách rỗng ở cuối.
+- Phân biệt tổ hợp (C(n, k)) và hoán vị (n!/(n − k)!): khác nhau ở chỗ có dùng `start` hay `used`.
+
+### Bài nâng cao gợi ý
+
+- [78. Subsets](#p0078): liệt kê mọi tập con, tức tổ hợp với mọi `k` cùng lúc.
+- [216. Combination Sum III](https://leetcode.com/problems/combination-sum-iii/): chọn `k` số trong 1..9 có tổng đích, thêm một điều kiện cắt tỉa theo tổng.
+- [39. Combination Sum](#p0039): tổ hợp có tổng đích và được dùng lại phần tử.
+- [1286. Iterator for Combination](https://leetcode.com/problems/iterator-for-combination/): sinh tổ hợp theo thứ tự từ điển, từng cái một, thay vì liệt kê hết.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking)
+- [22. Generate Parentheses](#p0022) (Backtracking)
+- [37. Sudoku Solver](#p0037) (Backtracking)
+- [39. Combination Sum](#p0039) (Backtracking)
+- [40. Combination Sum II](#p0040) (Backtracking)
+- [46. Permutations](#p0046) (Backtracking)
+
+---
+
+## <a id="p0078"></a>78. Subsets
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/subsets/) · [Lời giải 4 ngôn ngữ](../../medium/0078-subsets/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên đôi một khác nhau, trả về mọi tập con của nó (tập lũy thừa), kể cả tập rỗng và toàn bộ mảng. Thứ tự liệt kê tùy ý.
+
+### Cách nghĩ
+
+- Mỗi phần tử có đúng hai trạng thái: **có mặt hoặc vắng mặt** trong tập con. `n` phần tử cho 2ⁿ tập con. Không có lời giải nào nhanh hơn O(2ⁿ), vì riêng việc in đáp án đã tốn chừng đó. Câu hỏi thật sự là: cách nào **gọn và không sót, không trùng**?
+- Có ba góc nhìn, cùng một độ phức tạp:
+  1. **Quay lui có/không:** cây nhị phân độ sâu `n`, mỗi tầng quyết định lấy hay bỏ một phần tử; mỗi lá là một tập con.
+  2. **Bitmask:** số `mask` từ `0` tới `2ⁿ − 1`, bit `j` bật nghĩa là lấy `nums[j]`.
+  3. **Nhân đôi lặp (lời giải của kho):** giả sử đã có mọi tập con của `i` phần tử đầu. Tập con của `i + 1` phần tử đầu gồm chính chúng (không có `nums[i]`) và bản sao của từng cái có thêm `nums[i]`. Danh sách nhân đôi sau mỗi phần tử.
+- Cách 3 là **quy nạp** biến thành code: không đệ quy, không `path`, không hoàn tác, rất khó viết sai. Nó cũng là góc nhìn quy hoạch động: lời giải cho `i + 1` được xây từ lời giải cho `i`.
+
+### Kiến thức cần có trước
+
+- Tập lũy thừa và vì sao có 2ⁿ phần tử.
+- Biểu diễn nhị phân của số nguyên (cho cách bitmask).
+- Quay lui với chỉ số `start` ([77. Combinations](#p0077)).
+
+### Ý tưởng và sơ đồ
+
+Nhân đôi với `nums = [1, 2, 3]`:
+
+```mermaid
+flowchart LR
+    S["[ [ ] ]"] -- "thêm 1" --> A["[ ], [1]"]
+    A -- "thêm 2" --> B["[ ], [1],<br/>[2], [1,2]"]
+    B -- "thêm 3" --> C["[ ], [1], [2], [1,2],<br/>[3], [1,3], [2,3], [1,2,3]"]
+```
+
+Cùng tập kết quả nhìn bằng cây có/không, mỗi tầng một phần tử:
+
+```mermaid
+flowchart TD
+    R["Bắt đầu"] -- "lấy 1" --> A["[1]"]
+    R -- "bỏ 1" --> B["[ ]"]
+    A -- "lấy 2" --> A1["[1,2]"]
+    A -- "bỏ 2" --> A0["[1]"]
+    B -- "lấy 2" --> B1["[2]"]
+    B -- "bỏ 2" --> B0["[ ]"]
+    A1 --> L1(["[1,2,3] / [1,2]"])
+    A0 --> L2(["[1,3] / [1]"])
+    B1 --> L3(["[2,3] / [2]"])
+    B0 --> L4(["[3] / [ ]"])
+```
+
+Mỗi tầng của cây tương ứng với một lần "nhân đôi" ở sơ đồ trên.
+
+### Các bước giải
+
+1. `result = [[]]`.
+2. Với mỗi `x` trong `nums`: với từng tập con hiện có trong `result`, thêm một bản sao có `x` ở cuối vào `result`.
+3. Trả về `result`.
+
+Lưu ý khi tự viết: lấy kích thước `result` **trước** khi thêm (hoặc dựng danh sách mới rồi nối vào), nếu không vòng lặp sẽ chạy cả vào các phần tử vừa thêm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 2ⁿ): 2ⁿ tập con, mỗi lần sao chép tối đa O(n).
+- **Bộ nhớ:** O(n · 2ⁿ) cho kết quả; O(1) phụ trợ.
+
+### Sau bài này bạn nên biết
+
+- **Một bài, ba cách:** quay lui, bitmask, nhân đôi. Biết đổi qua lại giúp chọn cách gọn nhất cho từng biến thể.
+- Bitmask `0..2ⁿ − 1` là cách liệt kê tập con chuẩn khi `n ≤ 20`; nó cũng là nền cho DP trên tập con.
+- Khi số đáp án là cấp số mũ, độ phức tạp tối ưu là *số đáp án × kích thước mỗi đáp án*, đừng cố làm nhanh hơn.
+- Nếu input có phần tử trùng, cả ba cách đều sinh ra tập con trùng: xem [90. Subsets II](#p0090).
+
+### Bài nâng cao gợi ý
+
+- [90. Subsets II](#p0090): tập con khi mảng có giá trị lặp lại.
+- [1863. Sum of All Subset XOR Totals](https://leetcode.com/problems/sum-of-all-subset-xor-totals/): duyệt mọi tập con (hoặc dùng tính chất bit) để tính tổng XOR.
+- [698. Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): quay lui/bitmask trên tập con với ràng buộc tổng, khó hơn nhiều.
+- [89. Gray Code](05-toan-va-bit.md#p0089): mã Gray, một cách khác để đi qua mọi bitmask, mỗi bước đổi đúng một bit.
+
+### Bài liên quan (cùng tag)
+
+- [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+- [46. Permutations](#p0046) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+
+---
+
+## <a id="p0079"></a>79. Word Search
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Backtracking, Depth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/word-search/) · [Lời giải 4 ngôn ngữ](../../medium/0079-word-search/)
+
+### Bài toán hỏi gì
+
+Cho một lưới chữ cái và một từ. Hỏi có thể đánh vần từ đó bằng một đường đi qua các ô kề nhau (lên, xuống, trái, phải) hay không, với điều kiện không ô nào được dùng hai lần trong cùng một đường đi.
+
+### Cách nghĩ
+
+- Không có cấu trúc nào để "nhảy thẳng" tới đáp án: đường đi có thể bắt đầu ở bất kỳ ô nào và rẽ bất kỳ hướng nào. Đây là bài **tìm kiếm**, và câu hỏi là làm sao tìm kiếm **có kỷ luật** và **cắt tỉa sớm**.
+- **Mô hình:** mỗi trạng thái là `(ô hiện tại, đã khớp bao nhiêu ký tự)`. Từ một trạng thái, chỉ có tối đa 4 bước đi, và chỉ những ô chứa đúng ký tự tiếp theo mới đáng đi. DFS đi sâu theo một đường; khi bế tắc thì lùi lại đúng một bước và thử hướng khác: chính là quay lui trên lưới.
+- **Ràng buộc "không dùng lại ô"** chỉ áp dụng cho đường đi hiện tại, không phải toàn cục: một ô bị cấm trong nhánh này vẫn được dùng ở nhánh khác. Vì vậy dấu "đã thăm" phải được **gỡ ra khi quay lui**. Mẹo gọn: ghi đè ô bằng một ký tự đánh dấu khi đi vào và khôi phục khi đi ra, khỏi cần mảng `visited` riêng.
+- **Cắt tỉa rẻ mà hiệu quả** (lời giải của kho):
+  - *Đếm chữ cái:* nếu lưới có ít bản sao của một chữ cái hơn số từ cần, trả `false` ngay, không cần tìm.
+  - *Bắt đầu từ đầu hiếm hơn:* đánh vần ngược cũng cho cùng tập đường đi. Nếu chữ cái cuối hiếm hơn chữ cái đầu trong lưới, đảo từ lại: ít điểm xuất phát hơn, ít nhánh hơn. Với các test đối kháng kiểu `AAAA...AB`, mẹo này cứu cả bài.
+
+### Kiến thức cần có trước
+
+- DFS trên lưới, tọa độ hàng–cột và bốn hướng đi.
+- Khuôn mẫu quay lui chọn → khám phá → hoàn tác ([17. Letter Combinations of a Phone Number](#p0017)).
+- Đếm tần suất bằng bảng băm (chương 1).
+
+### Ý tưởng và sơ đồ
+
+Một DFS trên lưới 2 × 3 với từ `ABCB` (không được dùng lại chữ `B` đầu tiên):
+
+```mermaid
+flowchart TD
+    G["Lưới:<br/>A B C<br/>D E B"] --> S["Xuất phát (0,0) = A, khớp 1"]
+    S --> B1["(0,1) = B, khớp 2"]
+    B1 --> C1["(0,2) = C, khớp 3"]
+    C1 --> X1["(0,1) = B nhưng đang trên đường đi:<br/>bị chặn bởi dấu đánh dấu"]
+    C1 --> B2(["(1,2) = B, khớp 4: tìm thấy"])
+```
+
+Những gì xảy ra trong một lời gọi `dfs(r, c, i)`:
+
+```mermaid
+flowchart TD
+    A{"i == len(word)?"} -- "Có" --> T(["true"])
+    A -- "Không" --> B{"Ngoài lưới hoặc<br/>board[r][c] ≠ word[i]?"}
+    B -- "Có" --> F(["false"])
+    B -- "Không" --> M["Đánh dấu ô (ghi đè bằng ký tự lạ)"]
+    M --> N["Thử 4 ô kề với i + 1"]
+    N --> R["Khôi phục ô về word[i]"]
+    R --> O(["Trả về: có hướng nào thành công?"])
+```
+
+Ô đánh dấu không bao giờ bằng một chữ cái của từ, nên phép so sánh `board[r][c] ≠ word[i]` tự động chặn việc đi lại ô cũ.
+
+### Các bước giải
+
+1. Đếm chữ cái trong lưới và trong từ; nếu thiếu chữ nào thì trả `false`.
+2. Nếu chữ cái đầu của từ phổ biến hơn chữ cái cuối trong lưới, đảo ngược từ.
+3. `dfs(r, c, i)` như sơ đồ trên.
+4. Trả `true` nếu `dfs(r, c, 0)` thành công ở bất kỳ ô nào.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n · 3^L) với lưới m × n và từ dài L: sau bước đầu, mỗi ô có tối đa 3 hướng chưa đi.
+- **Bộ nhớ:** O(L) cho đệ quy; lưới được đánh dấu tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- **Đánh dấu tại chỗ + khôi phục** là cách quay lui trên lưới tiết kiệm bộ nhớ. Nhớ khôi phục **trước khi return**, kể cả khi đã tìm thấy, nếu lưới cần giữ nguyên.
+- Dừng sớm: `or` ngắn mạch giữa bốn hướng giúp thoát ngay khi một hướng thành công.
+- "Đã thăm" trong quay lui là **theo đường đi**, khác "đã thăm" trong BFS/DFS duyệt đồ thị là **toàn cục**.
+- Kiểm tra điều kiện cần (đếm chữ cái) trước khi tìm kiếm cấp số mũ thường rẻ và rất đáng.
+
+### Bài nâng cao gợi ý
+
+- [212. Word Search II](https://leetcode.com/problems/word-search-ii/): tìm nhiều từ cùng lúc, kết hợp quay lui trên lưới với cây tiền tố (Trie).
+- [1219. Path with Maximum Gold](https://leetcode.com/problems/path-with-maximum-gold/): quay lui trên lưới, tìm đường có tổng lớn nhất thay vì khớp từ.
+- [980. Unique Paths III](https://leetcode.com/problems/unique-paths-iii/): đếm đường đi qua mọi ô trống đúng một lần, cùng kỹ thuật đánh dấu–khôi phục.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking, Matrix)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [22. Generate Parentheses](#p0022) (Backtracking, String)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+
+---
+
+## <a id="p0090"></a>90. Subsets II
+
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/subsets-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0090-subsets-ii/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên có thể chứa giá trị lặp lại, liệt kê mọi tập con của nó. Hai tập con có cùng các giá trị (bất kể thứ tự) được coi là một, nên mỗi tập chỉ được xuất hiện một lần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi tập con như [78. Subsets](#p0078), sắp xếp từng tập, cho vào một `set` để loại trùng. Đúng, nhưng vẫn sinh ra mọi bản trùng rồi mới vứt đi, và phải băm từng danh sách.
+- **Trùng lặp sinh ra từ đâu?** Với `[1, 2, 2]`, chọn "số 2 thứ nhất" hay "số 2 thứ hai" làm phần tử tiếp theo cho ra cùng một tập con. Gốc rễ là: **ở cùng một vị trí trong tập con, ta thử cùng một giá trị hai lần**.
+- **Cách sửa tận gốc:** sắp xếp để các giá trị bằng nhau nằm cạnh nhau. Trong **một tầng** của cây (một vòng `for` của một lời gọi), chỉ cho phép chọn **bản đầu tiên** của mỗi giá trị; các bản sau ở cùng tầng bị bỏ qua. Tầng sâu hơn vẫn được chọn bản kế tiếp, đó là cách `[2, 2]` được tạo ra.
+- Điều kiện là `i > start` chứ không phải `i > 0`: `i == start` nghĩa là phần tử này là lựa chọn đầu tiên ở tầng hiện tại, luôn hợp lệ, kể cả khi nó bằng phần tử ngay trước (phần tử đó đã được chọn ở tầng trên).
+- Khác với [77. Combinations](#p0077), ở đây **mọi nút** của cây đều là một tập con (không chỉ lá), nên ta ghi kết quả ngay khi vào hàm.
+
+### Kiến thức cần có trước
+
+- Liệt kê tập con không trùng ([78. Subsets](#p0078)) và chỉ số `start` ([77. Combinations](#p0077)).
+- Sắp xếp để gom các giá trị bằng nhau.
+
+### Ý tưởng và sơ đồ
+
+Cây cho `nums = [1, 2, 2]` (đã sắp xếp; `2a`, `2b` là hai bản của số 2). Mỗi nút là một tập con được ghi lại:
+
+```mermaid
+flowchart TD
+    R["[ ]"] --> A["[1]"]
+    R --> B["[2a]"]
+    R -.-> BX["2b ở cùng tầng với 2a:<br/>bỏ qua"]
+    A --> A1["[1,2a]"]
+    A -.-> AX["2b: bỏ qua"]
+    A1 --> A2(["[1,2a,2b]"])
+    B --> B2(["[2a,2b]"])
+```
+
+Kết quả: `[ ]`, `[1]`, `[1,2]`, `[1,2,2]`, `[2]`, `[2,2]`, đúng 6 tập, không trùng. Luật bỏ qua tại mỗi vòng lặp:
+
+```mermaid
+flowchart LR
+    S["Trong backtrack(start),<br/>xét chỉ số i"] --> Q{"i > start và<br/>nums[i] == nums[i-1]?"}
+    Q -- "Có: giá trị này đã thử ở tầng này" --> SK["Bỏ qua i"]
+    Q -- "Không" --> GO["Thêm nums[i],<br/>backtrack(i + 1), bỏ ra"]
+```
+
+### Các bước giải
+
+1. Sắp xếp `nums`.
+2. `backtrack(start)`: ghi bản sao của `path` vào kết quả.
+3. Với `i` từ `start` tới hết: nếu `i > start` và `nums[i] == nums[i − 1]` thì bỏ qua; ngược lại thêm `nums[i]`, gọi `backtrack(i + 1)`, bỏ ra.
+4. Gọi `backtrack(0)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 2ⁿ) trong trường hợp xấu nhất (mọi giá trị khác nhau); ít hơn khi có trùng vì chỉ sinh tập con phân biệt.
+- **Bộ nhớ:** O(n) cho đệ quy và `path`, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Mẫu khử trùng chuẩn:** sắp xếp + "bỏ qua giá trị trùng ở cùng tầng" (`i > start && nums[i] == nums[i-1]`). Thuộc lòng dòng này, nó dùng cho [40. Combination Sum II](#p0040) và (với biến thể `used`) cho [47. Permutations II](#p0047).
+- Phân biệt "cùng tầng" (anh em trong cây, phải khử trùng) với "khác tầng" (cha–con, được phép).
+- Khử trùng ngay khi sinh tốt hơn lọc bằng `set` ở cuối: nhanh hơn và không cần băm danh sách.
+- Cách nhân đôi của [78. Subsets](#p0078) cũng sửa được: khi gặp giá trị lặp, chỉ nhân đôi phần vừa được thêm ở bước trước.
+
+### Bài nâng cao gợi ý
+
+- [40. Combination Sum II](#p0040): cùng mẫu khử trùng, thêm điều kiện tổng bằng đích.
+- [47. Permutations II](#p0047): khử trùng cho hoán vị, nơi không có `start` mà dùng mảng `used`.
+- [491. Non-decreasing Subsequences](https://leetcode.com/problems/non-decreasing-subsequences/): không được sắp xếp input, phải khử trùng mỗi tầng bằng một tập băm cục bộ.
+
+### Bài liên quan (cùng tag)
+
+- [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+- [46. Permutations](#p0046) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+
+---
+
+## <a id="p0093"></a>93. Restore IP Addresses
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/restore-ip-addresses/) · [Lời giải 4 ngôn ngữ](../../medium/0093-restore-ip-addresses/)
+
+### Bài toán hỏi gì
+
+Một chuỗi chữ số là một địa chỉ IPv4 đã bị mất các dấu chấm. Liệt kê mọi cách đặt lại ba dấu chấm để được địa chỉ hợp lệ: bốn số, mỗi số từ 0 đến 255, không có số 0 đứng đầu (riêng `0` thì được). Không được thêm, bớt hay đổi chỗ chữ số.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt ba dấu chấm vào `len(s) − 1` khe: C(len − 1, 3) cách, rồi kiểm tra. Chạy được vì chuỗi ngắn, nhưng đa số cách vô nghĩa (phần dài 5 chữ số, ...).
+- **Đổi góc nhìn:** địa chỉ là **4 phần, mỗi phần dài 1 đến 3 chữ số**. Vậy chỉ có tối đa 3⁴ = 81 cách cắt. Quay lui: ở mỗi bước chọn độ dài phần tiếp theo (1, 2 hoặc 3) và **kiểm tra ngay** phần đó.
+- **Cắt tỉa theo độ dài còn lại:** nếu còn `k` phần phải đặt, số chữ số còn lại phải nằm trong `[k, 3k]`. Ngoài khoảng này thì nhánh chết chắc. Một hệ quả dễ chịu: chuỗi dài hơn 12 hoặc ngắn hơn 4 bị loại ngay ở gốc.
+- **Cắt tỉa theo tính đơn điệu:** nếu một phần bắt đầu bằng `0` mà dài hơn 1, hoặc giá trị vượt 255, thì phần dài hơn bắt đầu cùng chỗ cũng sai. Vì thế dùng `break` thay vì `continue`.
+- Bài này cho thấy một kiểu quay lui khác với tổ hợp/hoán vị: lựa chọn ở mỗi bước là **vị trí cắt**, giống bài phân hoạch chuỗi.
+
+### Kiến thức cần có trước
+
+- Khuôn mẫu quay lui ([17. Letter Combinations of a Phone Number](#p0017)).
+- Cắt chuỗi con và chuyển sang số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Một phần cây cho `s = "25525511135"` (11 chữ số). Nhãn nút là các phần đã chọn; phần lớn nhánh bị cắt bởi luật độ dài:
+
+```mermaid
+flowchart TD
+    R["còn 11 chữ số, 4 phần<br/>cần 4..12: tiếp tục"] --> A["255"]
+    R -.-> R1["2: còn 10 cho 3 phần,<br/>vượt 9: cắt"]
+    R --> R2["25: còn 9 cho 3 phần,<br/>đi tiếp nhưng '525' > 255<br/>nên không ra đáp án"]
+    A --> B["255.255<br/>còn 5 cho 2 phần"]
+    B --> C1["255.255.11<br/>còn 3 cho 1 phần"]
+    B --> C2["255.255.111<br/>còn 2 cho 1 phần"]
+    C1 --> D1(["255.255.11.135 ✓"])
+    C2 --> D2(["255.255.111.35 ✓"])
+```
+
+Kiểm tra một phần ứng viên:
+
+```mermaid
+flowchart LR
+    P["piece = s[start : start + len]"] --> Z{"len > 1 và<br/>bắt đầu bằng 0?"}
+    Z -- "Có" --> BR(["break: dài hơn cũng sai"])
+    Z -- "Không" --> V{"giá trị > 255?"}
+    V -- "Có" --> BR
+    V -- "Không" --> GO["Thêm vào parts,<br/>đệ quy, bỏ ra"]
+```
+
+### Các bước giải
+
+1. `backtrack(start)` với danh sách `parts` đã chọn.
+2. Nếu đã đủ 4 phần: chỉ ghi kết quả (nối bằng dấu chấm) khi đã dùng hết chuỗi; quay về.
+3. Với `k` phần còn thiếu, nếu số chữ số còn lại không thuộc `[k, 3k]`, quay về.
+4. Với độ dài 1, 2, 3: lấy `piece`; nếu có số 0 đứng đầu hoặc vượt 255 thì dừng vòng lặp; ngược lại thêm, đệ quy với `start + len`, bỏ ra.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1): tối đa 81 cách cắt, mỗi phần độ dài hằng số (chuỗi chỉ có ích tới 12 chữ số).
+- **Bộ nhớ:** O(1) ngoài kết quả.
+
+### Sau bài này bạn nên biết
+
+- **Cắt tỉa theo "còn đủ / không quá nhiều"** là mẫu chung khi số phần và độ dài mỗi phần bị giới hạn.
+- Để ý tính đơn điệu trong vòng lặp lựa chọn: nếu lựa chọn này hỏng thì các lựa chọn "lớn hơn" cũng hỏng, dùng `break`.
+- Luật số 0 đứng đầu là cái bẫy kinh điển: `"0"` hợp lệ, `"01"`, `"00"` thì không.
+- Với kích thước bị chặn bởi hằng số, độ phức tạp là O(1), nhưng hãy vẫn nói rõ hằng số đó là bao nhiêu.
+
+### Bài nâng cao gợi ý
+
+- [131. Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/): cùng khuôn "chọn vị trí cắt tiếp theo", điều kiện mỗi phần là palindrome.
+- [306. Additive Number](https://leetcode.com/problems/additive-number/): chọn độ dài hai số đầu, phần còn lại bị xác định, kiểm tra luật số 0 đứng đầu.
+- [842. Split Array into Fibonacci Sequence](https://leetcode.com/problems/split-array-into-fibonacci-sequence/): cắt chuỗi thành dãy Fibonacci, quay lui với cắt tỉa theo giá trị.
+- [468. Validate IP Address](https://leetcode.com/problems/validate-ip-address/): chỉ kiểm tra tính hợp lệ, nhưng phủ cả IPv6, luyện kỹ các điều kiện biên.
+
+### Bài liên quan (cùng tag)
+
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [22. Generate Parentheses](#p0022) (Backtracking, String)
+- [79. Word Search](#p0079) (Backtracking, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String)
+- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006) (String)
