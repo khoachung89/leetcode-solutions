@@ -1,0 +1,8 @@
+{
+  "id": 1759,
+  "title": "Count Number of Homogenous Substrings",
+  "slug": "count-number-of-homogenous-substrings",
+  "difficulty": "Medium",
+  "tags": ["Math", "String"],
+  "technique": "Run lengths: add the current run length at each character"
+}

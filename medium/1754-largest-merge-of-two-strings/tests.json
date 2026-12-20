@@ -1,0 +1,13 @@
+{
+  "function": "largestMerge",
+  "cases": [
+    {"input": ["cabaa", "bcaaa"], "output": "cbcabaaaaa"},
+    {"input": ["abcabc", "abdcaba"], "output": "abdcabcabcaba"},
+    {"input": ["a", "b"], "output": "ba"},
+    {"input": ["aaa", "aaa"], "output": "aaaaaa"},
+    {"input": ["ab", "aba"], "output": "ababa"},
+    {"input": ["z", "zzzz"], "output": "zzzzz"},
+    {"input": ["bab", "ba"], "output": "bbaba"},
+    {"input": ["ca", "cb"], "output": "ccba"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1760,
+  "title": "Minimum Limit of Balls in a Bag",
+  "slug": "minimum-limit-of-balls-in-a-bag",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer (bag size)"
+}

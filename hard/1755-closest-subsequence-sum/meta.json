@@ -1,0 +1,8 @@
+{
+  "id": 1755,
+  "title": "Closest Subsequence Sum",
+  "slug": "closest-subsequence-sum",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Dynamic Programming", "Bit Manipulation", "Meet in the Middle", "Sorting", "Bitmask"],
+  "technique": "Meet in the middle: subset sums of two halves plus binary search"
+}

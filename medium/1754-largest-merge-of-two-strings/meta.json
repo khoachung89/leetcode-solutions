@@ -1,0 +1,8 @@
+{
+  "id": 1754,
+  "title": "Largest Merge Of Two Strings",
+  "slug": "largest-merge-of-two-strings",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Greedy"],
+  "technique": "Greedy: take from the lexicographically larger remaining suffix"
+}

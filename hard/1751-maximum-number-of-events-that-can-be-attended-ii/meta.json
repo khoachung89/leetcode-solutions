@@ -1,0 +1,8 @@
+{
+  "id": 1751,
+  "title": "Maximum Number of Events That Can Be Attended II",
+  "slug": "maximum-number-of-events-that-can-be-attended-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Sorting"],
+  "technique": "Sort by start, DP over (event, count) with binary search for the next event"
+}
