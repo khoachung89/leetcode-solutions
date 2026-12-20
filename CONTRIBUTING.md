@@ -307,6 +307,9 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["noAverageNeighbor", nums]` | a permutation of `nums` in which no inner element equals the average of its two neighbours (`2 * a[i] != a[i - 1] + a[i + 1]`) (1968) |
 | `["missingBinaryString", nums]` | a string of `len(nums)` characters, each `'0'` or `'1'`, that is not one of `nums` (1980) |
 | `["subsetSumsArray", n, sums]` | an array of `n` integers whose multiset of `2^n` subset sums (the empty subset's `0` included) equals `sums`, in any order (1982) |
+| `["missingRolls", rolls, mean, n]` | a list of `n` values, each in `1..6`, that added to `rolls` make the mean of all `len(rolls) + n` values exactly `mean`; `[]` exactly when no such values exist (the missing total is below `n` or above `6 * n`) (2028) |
+| `["validArrangement", pairs]` | every pair of `pairs` exactly once (duplicates counted), in an order where each pair's end equals the next pair's start (2097) |
+| `["maxSumSubsequence", nums, k]` | a subsequence of `nums` (original order) of length `k` whose sum is the largest possible, the sum of the `k` largest values (2099) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

@@ -1,0 +1,8 @@
+{
+  "id": 2028,
+  "title": "Find Missing Observations",
+  "slug": "find-missing-observations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Simulation"],
+  "technique": "Arithmetic: compute the missing total and spread it evenly"
+}

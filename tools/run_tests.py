@@ -257,6 +257,13 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["missingBinaryString", nums]  a string of len(nums) characters '0'/'1' that is not in nums (1980)
       ["subsetSumsArray", n, sums]  an array of n integers whose multiset of 2^n subset sums (the empty
                                    subset's 0 included) equals sums, in any order (1982)
+      ["missingRolls", rolls, mean, n]  n values in 1..6 that, added to rolls, make the mean exactly
+                                   mean; [] exactly when none exist (the missing total is outside
+                                   n..6n) (2028)
+      ["validArrangement", pairs]  every pair of pairs exactly once, in an order where each pair's end
+                                   equals the next pair's start (2097)
+      ["maxSumSubsequence", nums, k]  a subsequence of nums (original order) of length k whose sum is
+                                   the largest possible, that of the k largest values (2099)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -1886,6 +1893,65 @@ def _v_subset_sums_array(got, params, sigmas):
     return None
 
 
+def _v_missing_rolls(got, params, sigmas):
+    """[rolls, mean, n]: n values in 1..6 that, added to rolls, give a mean of exactly mean;
+    [] exactly when no such values exist (the missing total is not in n..6n) (2028)."""
+    rolls, mean, n = params
+    need = mean * (len(rolls) + n) - sum(rolls)
+    possible = n <= need <= 6 * n
+    why = _int_list(got)
+    if why:
+        return why
+    if not possible:
+        return None if got == [] else (f"got {_short(got)}, want []: the missing rolls must total {need}, "
+                                       f"outside {n}..{6 * n}")
+    if got == []:
+        return f"got [], but the missing rolls can total {need} (within {n}..{6 * n})"
+    if len(got) != n:
+        return f"got {_short(got)}: {len(got)} values, want n = {n}"
+    bad = [x for x in got if not 1 <= x <= 6]
+    if bad:
+        return f"got {_short(got)}: {bad[0]} is not a die value 1..6"
+    if sum(got) != need:
+        return f"got {_short(got)}: they total {sum(got)}, want {need} for a mean of {mean}"
+    return None
+
+
+def _v_valid_arrangement(got, params, sigmas):
+    """[pairs]: the pairs in an order where each pair's end equals the next pair's start, every
+    given pair used exactly once (2097)."""
+    (pairs,) = params
+    if not (isinstance(got, list) and all(isinstance(p, list) and len(p) == 2 and
+                                          all(isinstance(x, int) and not isinstance(x, bool) for x in p)
+                                          for p in got)):
+        return f"got {_short(got)}, want a list of [start, end] pairs"
+    from collections import Counter
+    if len(got) != len(pairs) or Counter(map(tuple, got)) != Counter(map(tuple, pairs)):
+        return f"got {_short(got)}: not the given pairs, each used exactly once"
+    for i in range(len(got) - 1):
+        if got[i][1] != got[i + 1][0]:
+            return (f"got {_short(got)}: pair {i} ends at {got[i][1]} but pair {i + 1} "
+                    f"starts at {got[i + 1][0]}")
+    return None
+
+
+def _v_max_sum_subsequence(got, params, sigmas):
+    """[nums, k]: a subsequence of nums (original order) of length k whose sum is the largest
+    possible, the sum of the k largest values (2099)."""
+    nums, k = params
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) != k:
+        return f"got {_short(got)}: {len(got)} values, want k = {k}"
+    if not _is_subsequence(got, nums):
+        return f"got {_short(got)}: not a subsequence of nums (in order)"
+    best = sum(sorted(nums)[len(nums) - k:]) if k else 0
+    if sum(got) != best:
+        return f"got {_short(got)}: sum {sum(got)}, want the largest possible {best}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1927,6 +1993,9 @@ VALIDATORS = {  # name -> (function, number of params)
     "noAverageNeighbor": (_v_no_average_neighbor, 1),
     "missingBinaryString": (_v_missing_binary_string, 1),
     "subsetSumsArray": (_v_subset_sums_array, 2),
+    "missingRolls": (_v_missing_rolls, 3),
+    "validArrangement": (_v_valid_arrangement, 1),
+    "maxSumSubsequence": (_v_max_sum_subsequence, 2),
 }
 
 

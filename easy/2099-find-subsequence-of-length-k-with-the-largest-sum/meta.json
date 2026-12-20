@@ -1,0 +1,8 @@
+{
+  "id": 2099,
+  "title": "Find Subsequence of Length K With the Largest Sum",
+  "slug": "find-subsequence-of-length-k-with-the-largest-sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Pick the k largest by index, then restore original order"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2007,
+  "title": "Find Original Array From Doubled Array",
+  "slug": "find-original-array-from-doubled-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy", "Sorting"],
+  "technique": "Greedy matching from the smallest value with a counter"
+}

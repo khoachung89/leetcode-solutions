@@ -1,0 +1,15 @@
+{
+  "function": "missingRolls",
+  "cases": [
+    {"input": [[3, 2, 4, 3], 4, 2], "output": {"$check": ["missingRolls", [3, 2, 4, 3], 4, 2]}},
+    {"input": [[1, 5, 6], 3, 4], "output": {"$check": ["missingRolls", [1, 5, 6], 3, 4]}},
+    {"input": [[1, 2, 3, 4], 6, 4], "output": {"$check": ["missingRolls", [1, 2, 3, 4], 6, 4]}},
+    {"input": [[6], 1, 1], "output": {"$check": ["missingRolls", [6], 1, 1]}},
+    {"input": [[1], 1, 3], "output": {"$check": ["missingRolls", [1], 1, 3]}},
+    {"input": [[6, 6], 6, 5], "output": {"$check": ["missingRolls", [6, 6], 6, 5]}},
+    {"input": [[1, 1], 6, 1], "output": {"$check": ["missingRolls", [1, 1], 6, 1]}},
+    {"input": [[4, 4, 4], 4, 7], "output": {"$check": ["missingRolls", [4, 4, 4], 4, 7]}},
+    {"input": [[6, 6, 6, 6], 1, 2], "output": {"$check": ["missingRolls", [6, 6, 6, 6], 1, 2]}},
+    {"input": [[1, 2], 3, 100000], "output": {"$check": ["missingRolls", [1, 2], 3, 100000]}}
+  ]
+}
