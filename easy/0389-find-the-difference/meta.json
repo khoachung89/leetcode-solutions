@@ -1,0 +1,8 @@
+{
+  "id": 389,
+  "title": "Find the Difference",
+  "slug": "find-the-difference",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Bit Manipulation", "Sorting"],
+  "technique": "XOR of all character codes"
+}

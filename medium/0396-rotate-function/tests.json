@@ -1,0 +1,11 @@
+{
+  "function": "maxRotateFunction",
+  "cases": [
+    {"input": [[4, 3, 2, 6]], "output": 26},
+    {"input": [[100]], "output": 0},
+    {"input": [[1, 2]], "output": 2},
+    {"input": [[-1, -2, -3]], "output": -5},
+    {"input": [[0, 0, 0, 0]], "output": 0},
+    {"input": [[5, -5, 5, -5, 5]], "output": 30}
+  ]
+}

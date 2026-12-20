@@ -1,0 +1,8 @@
+{
+  "id": 399,
+  "title": "Evaluate Division",
+  "slug": "evaluate-division",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory", "Shortest Path", "Bellman–Ford Algorithm", "Floyd–Warshall Algorithm"],
+  "technique": "Weighted union-find (ratio to root)"
+}

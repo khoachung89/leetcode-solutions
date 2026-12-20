@@ -1,0 +1,8 @@
+{
+  "id": 395,
+  "title": "Longest Substring with At Least K Repeating Characters",
+  "slug": "longest-substring-with-at-least-k-repeating-characters",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Divide and Conquer", "Sliding Window"],
+  "technique": "Divide and conquer on letters that occur fewer than k times"
+}

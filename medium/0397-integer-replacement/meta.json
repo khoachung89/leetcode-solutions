@@ -1,0 +1,8 @@
+{
+  "id": 397,
+  "title": "Integer Replacement",
+  "slug": "integer-replacement",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Greedy", "Bit Manipulation", "Memoization"],
+  "technique": "Greedy on the last two bits"
+}

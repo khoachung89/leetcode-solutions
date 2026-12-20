@@ -1,0 +1,8 @@
+{
+  "id": 391,
+  "title": "Perfect Rectangle",
+  "slug": "perfect-rectangle",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Geometry", "Sweep Line"],
+  "technique": "Area sum plus odd-corner set"
+}

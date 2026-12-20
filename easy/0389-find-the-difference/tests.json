@@ -1,0 +1,11 @@
+{
+  "function": "findTheDifference",
+  "cases": [
+    {"input": ["abcd", "abcde"], "output": "e"},
+    {"input": ["", "y"], "output": "y"},
+    {"input": ["a", "aa"], "output": "a"},
+    {"input": ["xyz", "zqyx"], "output": "q"},
+    {"input": ["aabb", "babab"], "output": "b"},
+    {"input": ["zzzz", "zzzzz"], "output": "z"}
+  ]
+}

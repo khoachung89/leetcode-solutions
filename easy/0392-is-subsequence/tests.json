@@ -1,0 +1,13 @@
+{
+  "function": "isSubsequence",
+  "cases": [
+    {"input": ["abc", "ahbgdc"], "output": true},
+    {"input": ["axc", "ahbgdc"], "output": false},
+    {"input": ["", "ahbgdc"], "output": true},
+    {"input": ["", ""], "output": true},
+    {"input": ["a", ""], "output": false},
+    {"input": ["aaa", "aa"], "output": false},
+    {"input": ["aab", "abab"], "output": true},
+    {"input": ["abc", "abc"], "output": true}
+  ]
+}

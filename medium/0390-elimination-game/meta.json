@@ -1,0 +1,8 @@
+{
+  "id": 390,
+  "title": "Elimination Game",
+  "slug": "elimination-game",
+  "difficulty": "Medium",
+  "tags": ["Math", "Recursion"],
+  "technique": "Track the head of an arithmetic sequence"
+}
