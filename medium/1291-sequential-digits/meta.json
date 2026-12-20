@@ -1,0 +1,8 @@
+{
+  "id": 1291,
+  "title": "Sequential Digits",
+  "slug": "sequential-digits",
+  "difficulty": "Medium",
+  "tags": ["Enumeration"],
+  "technique": "Enumerate windows of \"123456789\" by length"
+}

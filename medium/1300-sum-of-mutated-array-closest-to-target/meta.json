@@ -1,0 +1,8 @@
+{
+  "id": 1300,
+  "title": "Sum of Mutated Array Closest to Target",
+  "slug": "sum-of-mutated-array-closest-to-target",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Sorting"],
+  "technique": "Sort, then solve for the cap on the right segment"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1299,
+  "title": "Replace Elements with Greatest Element on Right Side",
+  "slug": "replace-elements-with-greatest-element-on-right-side",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Right-to-left scan with a running maximum"
+}
