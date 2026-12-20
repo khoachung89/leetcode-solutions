@@ -1,0 +1,8 @@
+{
+  "id": 2598,
+  "title": "Smallest Missing Non-negative Integer After Operations",
+  "slug": "smallest-missing-non-negative-integer-after-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Greedy"],
+  "technique": "Count residues mod value, greedily build 0, 1, 2, ..."
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2591,
+  "title": "Distribute Money to Maximum Children",
+  "slug": "distribute-money-to-maximum-children",
+  "difficulty": "Easy",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy: give 1 each, then 7 more, fix two corner cases"
+}

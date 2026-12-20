@@ -1,0 +1,8 @@
+{
+  "id": 2596,
+  "title": "Check Knight Tour Configuration",
+  "slug": "check-knight-tour-configuration",
+  "difficulty": "Medium",
+  "tags": ["Array", "Depth-First Search", "Breadth-First Search", "Matrix", "Simulation"],
+  "technique": "Position table + check each consecutive move"
+}

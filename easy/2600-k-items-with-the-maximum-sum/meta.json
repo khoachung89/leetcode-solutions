@@ -1,0 +1,8 @@
+{
+  "id": 2600,
+  "title": "K Items With the Maximum Sum",
+  "slug": "k-items-with-the-maximum-sum",
+  "difficulty": "Easy",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy: ones, then zeros, then minus ones"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2589,
+  "title": "Minimum Time to Complete All Tasks",
+  "slug": "minimum-time-to-complete-all-tasks",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Stack", "Greedy", "Sorting"],
+  "technique": "Greedy by end time, fill latest free seconds"
+}
