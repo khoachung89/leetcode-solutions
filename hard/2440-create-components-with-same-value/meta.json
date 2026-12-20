@@ -1,0 +1,8 @@
+{
+  "id": 2440,
+  "title": "Create Components With Same Value",
+  "slug": "create-components-with-same-value",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Tree", "Depth-First Search", "Enumeration"],
+  "technique": "Divisor enumeration + subtree sums"
+}

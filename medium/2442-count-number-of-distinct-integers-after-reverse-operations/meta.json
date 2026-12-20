@@ -1,0 +1,8 @@
+{
+  "id": 2442,
+  "title": "Count Number of Distinct Integers After Reverse Operations",
+  "slug": "count-number-of-distinct-integers-after-reverse-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Counting"],
+  "technique": "Hash set + digit reversal"
+}
