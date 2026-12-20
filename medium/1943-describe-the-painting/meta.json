@@ -1,0 +1,8 @@
+{
+  "id": 1943,
+  "title": "Describe the Painting",
+  "slug": "describe-the-painting",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Prefix Sum"],
+  "technique": "Sweep line over a difference map, keeping every endpoint as a boundary"
+}

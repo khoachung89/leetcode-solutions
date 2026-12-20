@@ -1,0 +1,8 @@
+{
+  "id": 1945,
+  "title": "Sum of Digits of String After Convert",
+  "slug": "sum-of-digits-of-string-after-convert",
+  "difficulty": "Easy",
+  "tags": ["String", "Simulation"],
+  "technique": "Simulation with digit sums, skipping the long digit string"
+}

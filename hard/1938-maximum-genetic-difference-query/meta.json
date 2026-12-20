@@ -1,0 +1,8 @@
+{
+  "id": 1938,
+  "title": "Maximum Genetic Difference Query",
+  "slug": "maximum-genetic-difference-query",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Bit Manipulation", "Depth-First Search", "Trie"],
+  "technique": "Offline DFS with a binary trie that holds the root-to-node path"
+}

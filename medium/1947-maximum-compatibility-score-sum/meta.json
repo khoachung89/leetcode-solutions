@@ -1,0 +1,8 @@
+{
+  "id": 1947,
+  "title": "Maximum Compatibility Score Sum",
+  "slug": "maximum-compatibility-score-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Bitmask", "Hungarian Algorithm", "Bipartite Graph", "Successive Shortest Path Algorithm", "Matching (Graph)", "Perfect Matching", "Minimum-Cost Flow", "Flow Network"],
+  "technique": "Bitmask DP over the set of mentors already assigned"
+}

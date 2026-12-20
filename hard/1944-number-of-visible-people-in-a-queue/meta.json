@@ -1,0 +1,8 @@
+{
+  "id": 1944,
+  "title": "Number of Visible People in a Queue",
+  "slug": "number-of-visible-people-in-a-queue",
+  "difficulty": "Hard",
+  "tags": ["Array", "Stack", "Monotonic Stack"],
+  "technique": "Monotonic decreasing stack scanned from the right"
+}

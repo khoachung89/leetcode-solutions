@@ -1,0 +1,8 @@
+{
+  "id": 1946,
+  "title": "Largest Number After Mutating Substring",
+  "slug": "largest-number-after-mutating-substring",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Greedy"],
+  "technique": "Greedy: start at the first improvable digit, stop at the first worse one"
+}

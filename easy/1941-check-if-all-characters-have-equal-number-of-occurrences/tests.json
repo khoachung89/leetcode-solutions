@@ -1,0 +1,12 @@
+{
+  "function": "areOccurrencesEqual",
+  "cases": [
+    {"input": ["abacbc"], "output": true},
+    {"input": ["aaabb"], "output": false},
+    {"input": ["z"], "output": true},
+    {"input": ["zzzz"], "output": true},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": true},
+    {"input": ["aabbc"], "output": false},
+    {"input": ["abab"], "output": true}
+  ]
+}

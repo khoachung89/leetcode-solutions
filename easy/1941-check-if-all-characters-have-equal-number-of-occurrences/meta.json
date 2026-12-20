@@ -1,0 +1,8 @@
+{
+  "id": 1941,
+  "title": "Check if All Characters Have Equal Number of Occurrences",
+  "slug": "check-if-all-characters-have-equal-number-of-occurrences",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Count letters, then check the non-zero counts are all equal"
+}
