@@ -1,0 +1,8 @@
+{
+  "id": 690,
+  "title": "Employee Importance",
+  "slug": "employee-importance",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Tree", "Depth-First Search", "Breadth-First Search"],
+  "technique": "Hash map by id + DFS over subordinates"
+}

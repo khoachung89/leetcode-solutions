@@ -43,6 +43,9 @@ the same way in all four languages (say in the problem's solution.md that LeetCo
 (null/None for a list; 0 in C#), `getList()` (null/None for an integer; `[]` in TypeScript), `setInteger(value)`,
 `add(elem)`; in C# `IsInteger`, `GetInteger`, `GetList` (`IList<NestedInteger>`), `SetInteger`, `Add`.
 
+`Employee` (LeetCode 690) keeps LeetCode's own name and fields, available the same way: `id`, `importance`,
+`subordinates` (a list of ids; `IList<int>` in C#); constructor `Employee(id, importance, subordinates)`.
+
 Constructors: `TreeLinkNode(val, left, right, next)`, `RandomListNode(val, next, random)`
 (C#: `RandomListNode(val)`), `GraphNode(val, neighbors)`, `NaryNode(val, children)`,
 `MultilevelNode(val, prev, next, child)`, `QuadNode(val, isLeaf, topLeft, topRight, bottomLeft, bottomRight)`;
@@ -139,6 +142,9 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
     nodes of each level (a level's first node has `prev` null). As a return value the list must be flat: it reads back
     as its values through `next`, and the case fails if a node's `prev` is not the node before it (null for the head)
     or any `child` is not null.
+  - `Employee[]` (argument, for LeetCode 690): `[[id, importance, [subordinate ids]], ...]`, built as a list of
+    `Employee` (C#: `IList<Employee>`). A returned or read-back `Employee` reads as `[id, importance, [subordinate ids]]`.
+    Example: `"types": {"args": ["Employee[]", null]}`, `{"input": [[[1, 5, [2]], [2, 3, []]], 1], "output": 8}`.
   - `Rand7` (whole input, for LeetCode 470): `"types": {"input": "Rand7"}` with `input` written as `[n]` (LeetCode's
     number of calls). The harness makes one `Solution` object (or takes the exported function) and calls the function
     `n` times (at most 10^6), supplying `rand7()` (uniform 1..7) the way LeetCode does: a global of the solution's

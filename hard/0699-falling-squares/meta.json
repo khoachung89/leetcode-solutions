@@ -1,0 +1,8 @@
+{
+  "id": 699,
+  "title": "Falling Squares",
+  "slug": "falling-squares",
+  "difficulty": "Hard",
+  "tags": ["Array", "Segment Tree", "Ordered Set"],
+  "technique": "Coordinate compression + segment tree with range assign / range max"
+}

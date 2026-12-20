@@ -72,6 +72,15 @@ class MultilevelNode:
         self.child = child
 
 
+class Employee:
+    """LeetCode 690's Employee: id, importance and the ids of the direct subordinates."""
+
+    def __init__(self, id: int = 0, importance: int = 0, subordinates=None):
+        self.id = id
+        self.importance = importance
+        self.subordinates = subordinates if subordinates is not None else []
+
+
 class Iterator:
     """LeetCode 284's iterator interface: next() and hasNext() over a list of integers."""
 
@@ -501,6 +510,21 @@ def nary_to_array(root) -> list:
     while out and out[-1] is None:
         out.pop()
     return out
+
+
+def build_employees(rows) -> list:
+    """LeetCode 690's form [[id, importance, [subordinate ids]], ...] -> list of Employee."""
+    out = []
+    for row in rows:
+        if not (isinstance(row, list) and len(row) == 3 and isinstance(row[2], list)):
+            raise ValueError("Employee[]: each item must be [id, importance, [subordinate ids]]")
+        out.append(Employee(row[0], row[1], list(row[2])))
+    return out
+
+
+def employee_to_array(e) -> list:
+    """Employee -> [id, importance, [subordinate ids]]."""
+    return [e.id, e.importance, list(e.subordinates or [])]
 
 
 def build_multilevel(values):

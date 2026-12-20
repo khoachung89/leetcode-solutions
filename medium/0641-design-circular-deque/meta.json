@@ -1,0 +1,8 @@
+{
+  "id": 641,
+  "title": "Design Circular Deque",
+  "slug": "design-circular-deque",
+  "difficulty": "Medium",
+  "tags": ["Array", "Linked List", "Design", "Queue"],
+  "technique": "Ring buffer with head index and count"
+}

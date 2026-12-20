@@ -34,6 +34,7 @@ function toIn(value, type, ctx) {
   if (type === "QuadNode") return S.buildQuad(value);
   if (type === "NaryNode") return S.buildNary(value);
   if (type === "MultilevelNode") return S.buildMultilevel(value);
+  if (type === "Employee[]") return S.buildEmployees(value);
   return value;
 }
 
@@ -107,6 +108,7 @@ function toOut(value, type, ctx) {
   if (type === "QuadNode" || looksLikeQuad(value)) return S.quadToArray(value);
   if (type === "NaryNode" || looksLikeNary(value)) return S.naryToArray(value);
   if (type === "MultilevelNode" || looksLikeMultilevel(value)) return S.multilevelToArray(value);
+  if (S.looksLikeEmployee(value)) return S.employeeToArray(value);
   if (type === "RandomListNode") {
     checkDeepCopy(S.randomListNodes(value), ctx);
     return S.randomListToArray(value);

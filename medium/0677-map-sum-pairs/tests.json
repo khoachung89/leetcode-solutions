@@ -1,0 +1,17 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["MapSum", "insert", "sum", "insert", "sum"],
+     "args": [[], ["apple", 3], ["ap"], ["app", 2], ["ap"]],
+     "output": [null, null, 3, null, 5]},
+    {"ops": ["MapSum", "insert", "insert", "sum", "insert", "sum", "sum"],
+     "args": [[], ["apple", 3], ["app", 2], ["ap"], ["apple", 10], ["ap"], ["apple"]],
+     "output": [null, null, null, 5, null, 12, 10]},
+    {"ops": ["MapSum", "sum", "insert", "sum", "sum", "sum"],
+     "args": [[], ["a"], ["a", 1], ["a"], ["ab"], ["b"]],
+     "output": [null, 0, null, 1, 0, 0]},
+    {"ops": ["MapSum", "insert", "insert", "insert", "sum", "sum", "insert", "sum"],
+     "args": [[], ["aa", 1000], ["ab", 1000], ["b", 7], ["a"], ["aa"], ["aa", 0], ["a"]],
+     "output": [null, null, null, null, 2000, 1000, null, 1000]}
+  ]
+}
