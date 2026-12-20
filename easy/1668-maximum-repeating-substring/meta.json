@@ -1,0 +1,8 @@
+{
+  "id": 1668,
+  "title": "Maximum Repeating Substring",
+  "slug": "maximum-repeating-substring",
+  "difficulty": "Easy",
+  "tags": ["String", "Dynamic Programming", "String Matching"],
+  "technique": "Grow the repetition while it is still a substring"
+}

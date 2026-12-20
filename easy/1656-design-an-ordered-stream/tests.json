@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["OrderedStream", "insert", "insert", "insert", "insert", "insert"],
+     "args": [[5], [3, "ccccc"], [1, "aaaaa"], [2, "bbbbb"], [5, "eeeee"], [4, "ddddd"]],
+     "output": [null, [], ["aaaaa"], ["bbbbb", "ccccc"], [], ["ddddd", "eeeee"]]},
+    {"ops": ["OrderedStream", "insert"],
+     "args": [[1], [1, "zzzzz"]],
+     "output": [null, ["zzzzz"]]},
+    {"ops": ["OrderedStream", "insert", "insert", "insert", "insert"],
+     "args": [[4], [1, "aaaaa"], [2, "bbbbb"], [3, "ccccc"], [4, "ddddd"]],
+     "output": [null, ["aaaaa"], ["bbbbb"], ["ccccc"], ["ddddd"]]},
+    {"ops": ["OrderedStream", "insert", "insert", "insert", "insert"],
+     "args": [[4], [4, "ddddd"], [3, "ccccc"], [2, "bbbbb"], [1, "aaaaa"]],
+     "output": [null, [], [], [], ["aaaaa", "bbbbb", "ccccc", "ddddd"]]},
+    {"ops": ["OrderedStream", "insert", "insert", "insert"],
+     "args": [[3], [2, "bbbbb"], [1, "aaaaa"], [3, "ccccc"]],
+     "output": [null, [], ["aaaaa", "bbbbb"], ["ccccc"]]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "function": "maxRepeating",
+  "cases": [
+    {"input": ["ababc", "ab"], "output": 2},
+    {"input": ["ababc", "ba"], "output": 1},
+    {"input": ["ababc", "ac"], "output": 0},
+    {"input": ["a", "a"], "output": 1},
+    {"input": ["a", "ab"], "output": 0},
+    {"input": ["aaaaa", "aa"], "output": 2},
+    {"input": ["aaabaaaabaaabaaaabaaaabaaaaba", "aaaba"], "output": 4},
+    {"input": ["abcabcxabcabcabc", "abc"], "output": 3}
+  ]
+}

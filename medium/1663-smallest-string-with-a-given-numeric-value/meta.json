@@ -1,0 +1,8 @@
+{
+  "id": 1663,
+  "title": "Smallest String With A Given Numeric Value",
+  "slug": "smallest-string-with-a-given-numeric-value",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy: start with all 'a', pour the rest into the right end"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1665,
+  "title": "Minimum Initial Energy to Finish Tasks",
+  "slug": "minimum-initial-energy-to-finish-tasks",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy: sort by slack (minimum - actual), exchange argument"
+}

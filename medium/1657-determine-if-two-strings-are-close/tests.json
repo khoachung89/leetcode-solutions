@@ -1,0 +1,14 @@
+{
+  "function": "closeStrings",
+  "cases": [
+    {"input": ["abc", "bca"], "output": true},
+    {"input": ["a", "aa"], "output": false},
+    {"input": ["cabbba", "abbccc"], "output": true},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["aab", "bbc"], "output": false},
+    {"input": ["uau", "ssx"], "output": false},
+    {"input": ["aabbbc", "abbccc"], "output": true},
+    {"input": ["aaab", "abbb"], "output": true},
+    {"input": ["aabb", "abbb"], "output": false}
+  ]
+}

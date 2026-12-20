@@ -1,0 +1,16 @@
+{
+  "function": "getMaxGridHappiness",
+  "cases": [
+    {"input": [2, 3, 1, 2], "output": 240},
+    {"input": [3, 1, 2, 1], "output": 260},
+    {"input": [2, 2, 4, 0], "output": 240},
+    {"input": [1, 1, 0, 0], "output": 0},
+    {"input": [1, 1, 1, 0], "output": 120},
+    {"input": [1, 1, 0, 1], "output": 40},
+    {"input": [3, 3, 0, 6], "output": 520},
+    {"input": [1, 5, 0, 5], "output": 360},
+    {"input": [2, 4, 3, 3], "output": 530},
+    {"input": [4, 4, 6, 0], "output": 720},
+    {"input": [5, 5, 6, 6], "output": 1240}
+  ]
+}

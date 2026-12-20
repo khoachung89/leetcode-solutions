@@ -1,0 +1,8 @@
+{
+  "id": 1659,
+  "title": "Maximize Grid Happiness",
+  "slug": "maximize-grid-happiness",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Bit Manipulation", "Memoization", "Bitmask"],
+  "technique": "Cell-by-cell DP with a base-3 profile of the last n cells"
+}
