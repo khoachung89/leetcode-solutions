@@ -1,0 +1,16 @@
+{
+  "function": "crackSafe",
+  "cases": [
+    {"input": [1, 2], "output": {"$check": ["deBruijn", 1, 2]}},
+    {"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}},
+    {"input": [1, 1], "output": "0"},
+    {"input": [4, 1], "output": "0000"},
+    {"input": [1, 10], "output": {"$check": ["deBruijn", 1, 10]}},
+    {"input": [2, 10], "output": {"$check": ["deBruijn", 2, 10]}},
+    {"input": [3, 3], "output": {"$check": ["deBruijn", 3, 3]}},
+    {"input": [4, 2], "output": {"$check": ["deBruijn", 4, 2]}},
+    {"input": [4, 4], "output": {"$check": ["deBruijn", 4, 4]}},
+    {"input": [3, 10], "output": {"$check": ["deBruijn", 3, 10]}},
+    {"input": [4, 8], "output": {"$check": ["deBruijn", 4, 8]}}
+  ]
+}

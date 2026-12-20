@@ -1,0 +1,8 @@
+{
+  "id": 732,
+  "title": "My Calendar III",
+  "slug": "my-calendar-iii",
+  "difficulty": "Hard",
+  "tags": ["Binary Search", "Design", "Segment Tree", "Prefix Sum", "Ordered Set"],
+  "technique": "Sweep line over a sorted map of +1/-1 events"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 791,
+  "title": "Custom Sort String",
+  "slug": "custom-sort-string",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Sorting"],
+  "technique": "Counting sort over a custom alphabet"
+}

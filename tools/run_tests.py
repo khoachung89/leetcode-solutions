@@ -129,6 +129,20 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    100 lattice points in all, every point is its own cell; otherwise each
                                    rectangle is split at its middle into up to 2 x 2 boxes weighted by
                                    their own lattice points
+  {"$check": [name, *params]}       a named validator judges the result by a property, for problems with
+                                   many valid answers (optional "sigmas" for the distribution ones). A
+                                   failure names the validator and says what is wrong; a malformed check
+                                   fails the case as "bad check in tests.json". Validators (VALIDATORS):
+      ["deBruijn", n, k]           a string of length k^n + n - 1 over digits 0..k-1 whose n-digit
+                                   windows are all distinct, i.e. holds every n-digit code once (753)
+      ["noAdjacentEqual", s]       a rearrangement of s with no two equal neighbours; "" exactly when
+                                   none exists (a character fills more than ceil(len(s) / 2)) (767)
+      ["respectsOrder", order, s]  a rearrangement of s in which the characters of order keep order's
+                                   relative order; other characters may stand anywhere (791)
+      ["uniformInts", lo, hi, excluded]  ($sample result) every value an integer in lo..hi not in
+                                   excluded, all such integers equally likely: each is its own cell when
+                                   there are at most 100, else 16 equal-width buckets of lo..hi are
+                                   weighted by their allowed integers (710, huge ranges)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -503,7 +517,7 @@ def _deep_sort(v):
 
 
 CHECK_KEYS = ("$oneOf", "$permutationOf", "$distribution", "$uniformOver", "$uniformPermutations",
-              "$inCircle", "$uniformInCircle", "$inRects", "$uniformInRects")
+              "$inCircle", "$uniformInCircle", "$inRects", "$uniformInRects", "$check")
 REGION_CHECKS = ("$uniformInCircle", "$uniformInRects")  # distribution checks over regions of the plane
 RECT_POINT_CELLS = 100  # $uniformInRects: up to this many lattice points in all, every point is its own cell
 DEFAULT_SIGMAS = 7  # two-sided normal tail ~2.6e-12 per value: a correct solution practically never fails
@@ -619,8 +633,166 @@ def _region_cells(chk):
     return {k: (lab, w / wsum) for k, (lab, w) in weights.items()}, cell_of
 
 
+# ---------------------------------------------------------------- named validators ($check)
+# {"$check": [name, *params]} (optional "sigmas") judges a result with VALIDATORS[name]. A validator
+# is fn(got, params, sigmas) -> None when accepted, else a reason; it is registered with its number of
+# params. Add a validator here (and to the CHECKS docstring / CONTRIBUTING.md) to judge a problem with
+# many valid answers by a property instead of listing them all.
+def _v_de_bruijn(got, params, sigmas):
+    """[n, k]: a string of length k^n + n - 1 over the digits 0..k-1 whose n-digit windows are all
+    distinct, so every n-digit code appears exactly once (a de Bruijn sequence written out)."""
+    n, k = params
+    want_len = k ** n + n - 1
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    if len(got) != want_len:
+        return f"got a string of length {len(got)}, want k^n + n - 1 = {k}^{n} + {n} - 1 = {want_len}"
+    digits = "0123456789"[:k]
+    for i, ch in enumerate(got):
+        if ch not in digits:
+            return f"character {ch!r} at index {i} is not a digit in 0..{k - 1}"
+    seen = {}
+    for i in range(len(got) - n + 1):
+        w = got[i:i + n]
+        if w in seen:
+            return (f"code {w!r} appears at index {seen[w]} and again at {i}, "
+                    f"so some code never appears (got {_short(got)})")
+        seen[w] = i
+    return None
+
+
+def _same_letters(got, s):
+    """None when got is a rearrangement of s, else a reason."""
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    if sorted(got) == sorted(s):
+        return None
+    from collections import Counter
+    extra = Counter(got) - Counter(s)
+    missing = Counter(s) - Counter(got)
+    parts = []
+    if missing:
+        parts.append("missing " + ", ".join(f"{c!r} x{m}" for c, m in sorted(missing.items())))
+    if extra:
+        parts.append("extra " + ", ".join(f"{c!r} x{m}" for c, m in sorted(extra.items())))
+    return f"got {_short(got)}, not a rearrangement of {_short(s)} ({'; '.join(parts)})"
+
+
+def _v_no_adjacent_equal(got, params, sigmas):
+    """[s]: a rearrangement of s in which no two neighbours are equal; when no such rearrangement
+    exists (some character fills more than half of s, rounded up), the result must be ""."""
+    (s,) = params
+    from collections import Counter
+    if s and max(Counter(s).values()) > (len(s) + 1) // 2:
+        return None if got == "" else f"got {_short(got)}, want \"\" (no rearrangement of {_short(s)} works)"
+    why = _same_letters(got, s)
+    if why:
+        return why
+    for i in range(1, len(got)):
+        if got[i] == got[i - 1]:
+            return f"got {_short(got)}: equal neighbours {got[i]!r} at index {i - 1} and {i}"
+    return None
+
+
+def _v_respects_order(got, params, sigmas):
+    """[order, s]: a rearrangement of s in which the characters that occur in order keep order's
+    relative order (all copies of an earlier one before any copy of a later one); characters not in
+    order may stand anywhere."""
+    order, s = params
+    why = _same_letters(got, s)
+    if why:
+        return why
+    rank = {c: i for i, c in enumerate(order)}
+    last = None  # (index in got, character) of the last ranked character seen
+    for i, c in enumerate(got):
+        if c in rank:
+            if last is not None and rank[c] < rank[last[1]]:
+                return (f"got {_short(got)}: {c!r} at index {i} comes after {last[1]!r} at index {last[0]}, "
+                        f"but {c!r} is before {last[1]!r} in order {_short(order)}")
+            last = (i, c)
+    return None
+
+
+def _v_uniform_ints(got, params, sigmas):
+    """[lo, hi, excluded] ($sample result): every sampled value an integer in lo..hi not in excluded,
+    and every such allowed integer equally likely. With at most 100 allowed integers each is its own
+    cell; otherwise lo..hi is cut into 16 equal-width buckets, each weighted by its allowed integers."""
+    lo, hi, excluded = params
+    if not (isinstance(got, list) and all(isinstance(p, list) and len(p) == 2 for p in got)):
+        return f"uniformInts needs a $sample result, got {_short(got)}"
+    banned = {x for x in excluded if lo <= x <= hi}
+    allowed = hi - lo + 1 - len(banned)
+    if allowed <= 0:
+        raise ValueError("uniformInts: no allowed integer")
+    if allowed <= RECT_POINT_CELLS:
+        cells = {v: 1 for v in range(lo, hi + 1) if v not in banned}
+
+        def cell_of(v):
+            return v
+    else:
+        nb = 16
+        width = (hi - lo + 1 + nb - 1) // nb
+        cells = {}
+        for b in range(nb):
+            a, z = lo + b * width, min(hi, lo + (b + 1) * width - 1)
+            if a > hi:
+                break
+            w = z - a + 1 - sum(1 for x in banned if a <= x <= z)
+            if w:
+                cells[b] = w
+
+        def cell_of(v):
+            return (v - lo) // width
+    n = sum(c for _, c in got)
+    counts = {}
+    for v, c in got:
+        if not _is_num(v) or v != int(v) or not lo <= v <= hi or int(v) in banned:
+            return f"sampled {_short(v)} ({c} of {n} times), which is not an allowed integer in {lo}..{hi}"
+        k = cell_of(int(v))
+        counts[k] = counts.get(k, 0) + c
+    for k, w in cells.items():
+        p = w / allowed
+        c = counts.get(k, 0)
+        mean, sd = n * p, (n * p * (1 - p)) ** 0.5
+        if abs(c - mean) > sigmas * sd + 1e-9:
+            what = f"value {k}" if allowed <= RECT_POINT_CELLS else \
+                f"bucket {lo + k * width}..{min(hi, lo + (k + 1) * width - 1)}"
+            return (f"{what} came {c} of {n} times, expected about {mean:.0f} "
+                    f"(more than {sigmas} standard deviations off: not uniform)")
+    return None
+
+
+VALIDATORS = {  # name -> (function, number of params)
+    "deBruijn": (_v_de_bruijn, 2),
+    "noAdjacentEqual": (_v_no_adjacent_equal, 1),
+    "respectsOrder": (_v_respects_order, 2),
+    "uniformInts": (_v_uniform_ints, 3),
+}
+
+
+def _named_check(got, chk):
+    """{"$check": [name, *params]}: a mistake in the check itself fails the case with a reason
+    that says so (it never stops the run)."""
+    spec = chk["$check"]
+    if not (isinstance(spec, list) and spec and isinstance(spec[0], str)):
+        return 'bad check in tests.json: write {"$check": [name, ...params]}'
+    name, params = spec[0], spec[1:]
+    if name not in VALIDATORS:
+        return f"bad check in tests.json: unknown validator {name!r} (known: {', '.join(sorted(VALIDATORS))})"
+    fn, arity = VALIDATORS[name]
+    if len(params) != arity:
+        return f"bad check in tests.json: {name} takes {arity} params, got {len(params)}"
+    try:
+        why = fn(got, params, chk.get("sigmas", DEFAULT_SIGMAS))
+    except (ValueError, TypeError) as e:
+        return f"bad check in tests.json: {name}: {e}"
+    return None if why is None else f"$check {name}: {why}"
+
+
 def _check(got, chk, tol):
     """Judge one value against a check object; None when accepted, else a reason."""
+    if "$check" in chk:
+        return _named_check(got, chk)
     if "$inCircle" in chk:
         if _circle_offset(got, chk["$inCircle"]) is not None:
             return None

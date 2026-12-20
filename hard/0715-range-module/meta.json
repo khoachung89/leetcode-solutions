@@ -1,0 +1,8 @@
+{
+  "id": 715,
+  "title": "Range Module",
+  "slug": "range-module",
+  "difficulty": "Hard",
+  "tags": ["Design", "Segment Tree", "Ordered Set"],
+  "technique": "Sorted disjoint intervals, merge on add and split on remove"
+}

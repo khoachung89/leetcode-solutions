@@ -1,0 +1,8 @@
+{
+  "id": 729,
+  "title": "My Calendar I",
+  "slug": "my-calendar-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Design", "Segment Tree", "Ordered Set"],
+  "technique": "Sorted disjoint intervals, binary search for the neighbours"
+}

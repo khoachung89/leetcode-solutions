@@ -1,0 +1,14 @@
+{
+  "function": "customSortString",
+  "cases": [
+    {"input": ["cba", "abcd"], "output": {"$check": ["respectsOrder", "cba", "abcd"]}},
+    {"input": ["bcafg", "abcd"], "output": {"$check": ["respectsOrder", "bcafg", "abcd"]}},
+    {"input": ["kqep", "pekeq"], "output": "kqeep"},
+    {"input": ["abc", "xyz"], "output": {"$check": ["respectsOrder", "abc", "xyz"]}},
+    {"input": ["a", "a"], "output": "a"},
+    {"input": ["zyxwvutsrqponmlkjihgfedcba", "thequickbrownfoxjumpsoverthelazydog"], "output": {"$check": ["respectsOrder", "zyxwvutsrqponmlkjihgfedcba", "thequickbrownfoxjumpsoverthelazydog"]}},
+    {"input": ["hucw", "utzoampdgkalexslxoqfkdjoczajxtuhqyxvlfatmptqdsochtdzgypsfkgqwbgqbcamdqnqztaqhqanirikahtmalzqjjxtqfnh"], "output": {"$check": ["respectsOrder", "hucw", "utzoampdgkalexslxoqfkdjoczajxtuhqyxvlfatmptqdsochtdzgypsfkgqwbgqbcamdqnqztaqhqanirikahtmalzqjjxtqfnh"]}},
+    {"input": ["q", "qqqqqqqqqqaqqqqqqqqqb"], "output": {"$check": ["respectsOrder", "q", "qqqqqqqqqqaqqqqqqqqqb"]}},
+    {"input": ["edcba", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeezzzcccccccccccccccccccccccccccccccccccccccccccccccccc"], "output": {"$check": ["respectsOrder", "edcba", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeezzzcccccccccccccccccccccccccccccccccccccccccccccccccc"]}}
+  ]
+}

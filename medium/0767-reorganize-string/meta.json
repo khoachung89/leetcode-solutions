@@ -1,0 +1,8 @@
+{
+  "id": 767,
+  "title": "Reorganize String",
+  "slug": "reorganize-string",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Greedy", "Sorting", "Heap (Priority Queue)", "Counting"],
+  "technique": "Count letters, fill even slots then odd slots starting with the commonest"
+}
