@@ -1,0 +1,8 @@
+{
+  "id": 925,
+  "title": "Long Pressed Name",
+  "slug": "long-pressed-name",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers, extra chars must repeat the previous one"
+}

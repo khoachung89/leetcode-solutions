@@ -1,0 +1,13 @@
+{
+  "function": "wordSubsets",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["amazon", "apple", "facebook", "google", "leetcode"], ["e", "o"]], "output": ["facebook", "google", "leetcode"]},
+    {"input": [["amazon", "apple", "facebook", "google", "leetcode"], ["l", "e"]], "output": ["apple", "google", "leetcode"]},
+    {"input": [["amazon", "apple", "facebook", "google", "leetcode"], ["oo"]], "output": ["facebook", "google"]},
+    {"input": [["amazon", "apple", "facebook", "google", "leetcode"], ["lo", "eo"]], "output": ["google", "leetcode"]},
+    {"input": [["abc", "def"], ["z"]], "output": []},
+    {"input": [["a"], ["a", "a", "a"]], "output": ["a"]},
+    {"input": [["aab", "ab", "bba"], ["aa", "b"]], "output": ["aab"]}
+  ]
+}

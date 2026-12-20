@@ -1,0 +1,8 @@
+{
+  "id": 918,
+  "title": "Maximum Sum Circular Subarray",
+  "slug": "maximum-sum-circular-subarray",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Dynamic Programming", "Queue", "Monotonic Queue"],
+  "technique": "Kadane for max and min, wrap = total - min"
+}

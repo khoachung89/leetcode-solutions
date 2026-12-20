@@ -1,0 +1,8 @@
+{
+  "id": 929,
+  "title": "Unique Email Addresses",
+  "slug": "unique-email-addresses",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Normalize local part, count with a hash set"
+}

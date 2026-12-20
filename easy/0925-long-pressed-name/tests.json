@@ -1,0 +1,15 @@
+{
+  "function": "isLongPressedName",
+  "cases": [
+    {"input": ["alex", "aaleex"], "output": true},
+    {"input": ["saeed", "ssaaedd"], "output": false},
+    {"input": ["a", "b"], "output": false},
+    {"input": ["a", "aaaa"], "output": true},
+    {"input": ["alex", "alexxr"], "output": false},
+    {"input": ["abc", "ab"], "output": false},
+    {"input": ["leelee", "lleeelee"], "output": true},
+    {"input": ["vtkgn", "vttkgnn"], "output": true},
+    {"input": ["aab", "ab"], "output": false},
+    {"input": ["ab", "ab"], "output": true}
+  ]
+}

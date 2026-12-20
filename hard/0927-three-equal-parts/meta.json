@@ -1,0 +1,8 @@
+{
+  "id": 927,
+  "title": "Three Equal Parts",
+  "slug": "three-equal-parts",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math"],
+  "technique": "Count ones, align three pointers from each part's first one"
+}

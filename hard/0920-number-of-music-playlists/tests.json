@@ -1,0 +1,16 @@
+{
+  "function": "numMusicPlaylists",
+  "cases": [
+    {"input": [3, 3, 1], "output": 6},
+    {"input": [2, 3, 0], "output": 6},
+    {"input": [2, 3, 1], "output": 2},
+    {"input": [1, 1, 0], "output": 1},
+    {"input": [1, 3, 0], "output": 1},
+    {"input": [3, 5, 1], "output": 42},
+    {"input": [4, 6, 2], "output": 168},
+    {"input": [3, 4, 2], "output": 6},
+    {"input": [100, 100, 0], "output": 437918130},
+    {"input": [100, 100, 99], "output": 437918130},
+    {"input": [37, 50, 10], "output": 314022214}
+  ]
+}
