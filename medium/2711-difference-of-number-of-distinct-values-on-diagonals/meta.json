@@ -1,0 +1,8 @@
+{
+  "id": 2711,
+  "title": "Difference of Number of Distinct Values on Diagonals",
+  "slug": "difference-of-number-of-distinct-values-on-diagonals",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Matrix"],
+  "technique": "Walk each diagonal twice with a set: prefix and suffix distinct counts"
+}

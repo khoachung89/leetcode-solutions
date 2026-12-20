@@ -1,0 +1,8 @@
+{
+  "id": 2712,
+  "title": "Minimum Cost to Make All Characters Equal",
+  "slug": "minimum-cost-to-make-all-characters-equal",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy: each boundary costs min(i, n - i)"
+}

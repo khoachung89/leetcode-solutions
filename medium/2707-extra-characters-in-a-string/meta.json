@@ -1,0 +1,8 @@
+{
+  "id": 2707,
+  "title": "Extra Characters in a String",
+  "slug": "extra-characters-in-a-string",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Dynamic Programming", "Trie"],
+  "technique": "Suffix DP over a word set: skip a character or jump over a matching word"
+}

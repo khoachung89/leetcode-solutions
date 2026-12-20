@@ -1,0 +1,8 @@
+{
+  "id": 2719,
+  "title": "Count of Integers",
+  "slug": "count-of-integers",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Dynamic Programming"],
+  "technique": "Digit DP: count(num2) - count(num1) plus a check of num1"
+}

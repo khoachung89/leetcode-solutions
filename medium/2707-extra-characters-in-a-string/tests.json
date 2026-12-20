@@ -1,0 +1,12 @@
+{
+  "function": "minExtraChar",
+  "cases": [
+    {"input": ["leetscode", ["leet", "code", "leetcode"]], "output": 1},
+    {"input": ["sayhelloworld", ["hello", "world"]], "output": 3},
+    {"input": ["a", ["b"]], "output": 1},
+    {"input": ["abc", ["abc"]], "output": 0},
+    {"input": ["aaaaa", ["aa", "aaa"]], "output": 0},
+    {"input": ["abcde", ["ab", "bcde", "abc"]], "output": 1},
+    {"input": ["xyzxyz", ["xy", "zx", "yz"]], "output": 0}
+  ]
+}

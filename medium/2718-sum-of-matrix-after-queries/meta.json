@@ -1,0 +1,8 @@
+{
+  "id": 2718,
+  "title": "Sum of Matrix After Queries",
+  "slug": "sum-of-matrix-after-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Process queries backwards, counting untouched rows and columns"
+}
