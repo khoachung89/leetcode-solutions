@@ -1,0 +1,8 @@
+{
+  "id": 931,
+  "title": "Minimum Falling Path Sum",
+  "slug": "minimum-falling-path-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Row-by-row DP over the three cells above"
+}

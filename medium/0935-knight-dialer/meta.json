@@ -1,0 +1,8 @@
+{
+  "id": 935,
+  "title": "Knight Dialer",
+  "slug": "knight-dialer",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming"],
+  "technique": "DP over the last digit, one layer per length"
+}

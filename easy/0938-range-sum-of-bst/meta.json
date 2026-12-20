@@ -1,0 +1,8 @@
+{
+  "id": 938,
+  "title": "Range Sum of BST",
+  "slug": "range-sum-of-bst",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Binary Search Tree", "Binary Tree"],
+  "technique": "DFS that prunes subtrees outside the range"
+}
