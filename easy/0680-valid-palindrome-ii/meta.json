@@ -1,0 +1,8 @@
+{
+  "id": 680,
+  "title": "Valid Palindrome II",
+  "slug": "valid-palindrome-ii",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String", "Greedy"],
+  "technique": "Two pointers; at the first mismatch try skipping either side once"
+}

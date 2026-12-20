@@ -1,0 +1,15 @@
+{
+  "function": "maximumSwap",
+  "cases": [
+    {"input": [2736], "output": 7236},
+    {"input": [9973], "output": 9973},
+    {"input": [0], "output": 0},
+    {"input": [1993], "output": 9913},
+    {"input": [98368], "output": 98863},
+    {"input": [10], "output": 10},
+    {"input": [100000000], "output": 100000000},
+    {"input": [99999999], "output": 99999999},
+    {"input": [12], "output": 21},
+    {"input": [100000009], "output": 900000001}
+  ]
+}

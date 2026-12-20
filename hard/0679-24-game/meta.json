@@ -1,0 +1,8 @@
+{
+  "id": 679,
+  "title": "24 Game",
+  "slug": "24-game",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Backtracking"],
+  "technique": "Backtracking: merge any two numbers with any operation until one value is left"
+}

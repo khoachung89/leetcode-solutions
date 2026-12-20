@@ -1,0 +1,8 @@
+{
+  "id": 674,
+  "title": "Longest Continuous Increasing Subsequence",
+  "slug": "longest-continuous-increasing-subsequence",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "One pass tracking the length of the current rising run"
+}

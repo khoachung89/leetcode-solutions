@@ -1,0 +1,8 @@
+{
+  "id": 672,
+  "title": "Bulb Switcher II",
+  "slug": "bulb-switcher-ii",
+  "difficulty": "Medium",
+  "tags": ["Math", "Bit Manipulation", "Depth-First Search", "Breadth-First Search"],
+  "technique": "Only button parities matter; enumerate the 16 parity choices on the first 6 bulbs"
+}

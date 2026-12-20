@@ -1,0 +1,16 @@
+{
+  "function": "validPalindrome",
+  "cases": [
+    {"input": ["aba"], "output": true},
+    {"input": ["abca"], "output": true},
+    {"input": ["abc"], "output": false},
+    {"input": ["a"], "output": true},
+    {"input": ["ab"], "output": true},
+    {"input": ["deeee"], "output": true},
+    {"input": ["eeeed"], "output": true},
+    {"input": ["abccdba"], "output": true},
+    {"input": ["abcdcbea"], "output": true},
+    {"input": ["aguokepatgbnvfqmgmlcupuufxoohdfpgjdmysgvhmvffcnqxjjxqncffvmhvgsymdjgpfdhooxfuupuculmgmqfvnbgtapekouga"], "output": true},
+    {"input": ["abcdeba"], "output": false}
+  ]
+}

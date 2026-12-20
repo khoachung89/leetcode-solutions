@@ -1,0 +1,8 @@
+{
+  "id": 671,
+  "title": "Second Minimum Node In a Binary Tree",
+  "slug": "second-minimum-node-in-a-binary-tree",
+  "difficulty": "Easy",
+  "tags": ["Tree", "Depth-First Search", "Binary Tree"],
+  "technique": "DFS that stops at the first value above the root's minimum on each path"
+}
