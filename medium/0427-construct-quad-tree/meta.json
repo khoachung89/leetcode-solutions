@@ -1,0 +1,8 @@
+{
+  "id": 427,
+  "title": "Construct Quad Tree",
+  "slug": "construct-quad-tree",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Tree", "Matrix"],
+  "technique": "Divide and conquer, merging four equal leaves bottom-up"
+}

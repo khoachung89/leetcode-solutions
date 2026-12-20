@@ -60,6 +60,27 @@ TYPES (arguments and return values; anything else is plain JSON)
                    hasNext()/next() (tools/structures) in py/js/ts, an IEnumerator<int> in C# that is
                    already moved to the first element (MoveNext called once), as on LeetCode
   Ignored          return only: the value is not checked (reads back as null)
+  QuadNode         LeetCode's quad-tree Node (427, 558): in/out as LeetCode's level order of [isLeaf, val]
+                   pairs (1/0), null for a missing child; every node (a leaf too) is followed in the queue
+                   by its four children (topLeft, topRight, bottomLeft, bottomRight), so a leaf takes four
+                   nulls; trailing nulls dropped. An internal node's val is free on LeetCode, so it always
+                   reads back as [0, 1]: write internal nodes as [0, 1] in "output".
+  NaryNode         LeetCode's N-ary tree Node (429, 559, 589, 590): in/out as LeetCode's form, the root
+                   value, null, then each node's children in level order, each group ended by null
+                   ([1, null, 3, 2, 4, null, 5, 6]); [] = null
+  MultilevelNode   LeetCode 430's Node (val, prev, next, child). in: LeetCode's form, the first level's
+                   values and a null, then for each child level k nulls (it hangs off node k of the level
+                   read before it), its values and a null; prev links each level, a level's first node has
+                   prev null. out (return or any returned MultilevelNode): the list must be flat; it reads
+                   back as its values through next, and fails if a node's prev is not the node before it
+                   (null for the head) or a child pointer is not null
+  Rand7            whole input ("types": {"input": "Rand7"}, LeetCode 470): [n] -> one Solution object, its
+                   method called n times; rand7() (uniform 1..7) is supplied the LeetCode way: a module
+                   global in Python and JS/TS (or a factory solution(rand7) if the module exports one), the
+                   base class SolBase in C# (Rand7, alias rand7). The result is a histogram [[value, times],
+                   ...] like a $sample op (judge it with $uniformOver). The case fails if rand7 is called
+                   fewer than n times in all (the answer must come from rand7) or more than 100 * n + 100
+                   times (the call over the limit throws at once, so an endless loop fails fast).
 
 DESIGN TYPES ("design": true)
   "types": {"ctor": [type, ...], "methods": {"name": {"args": [type, ...], "return": type}}}
@@ -84,8 +105,21 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
   {"$distribution": [[v, w], ...]} ($sample result) value v with probability w / sum of weights
   {"$uniformPermutations": [v,..]} ($sample result) every ordering of the items' positions equally
                                    likely (at most 8 items; equal-looking orderings are merged)
-  Distribution checks fail when a value outside the support appears, or when a value's count is more
-  than "sigmas" (default 7) standard deviations from n * p. With n * p in the thousands, a correct
+  {"$inCircle": [r, x, y]}         the result is a point [px, py] inside or on the circle of radius r
+                                   around (x, y) (LeetCode 478; tolerance scales with the coordinates)
+  {"$inRects": [[a, b, x, y], ...]}  the result is an integer point [px, py] inside one of the rectangles
+                                   (corners (a, b) and (x, y) inclusive; LeetCode 497)
+  {"$uniformInCircle": [r, x, y]}  ($sample result) every point inside the circle (else it fails as never
+                                   valid) and spread uniformly by area: 4 rings of equal area (radius
+                                   r * sqrt(k / 4)) times 4 quadrants make 16 cells of probability 1/16
+  {"$uniformInRects": [[a, b, x, y], ...]}  ($sample result) every point an integer point inside a
+                                   rectangle, and every integer point equally likely: a rectangle weighs
+                                   its lattice points (x - a + 1) * (y - b + 1), not its area. With at most
+                                   100 lattice points in all, every point is its own cell; otherwise each
+                                   rectangle is split at its middle into up to 2 x 2 boxes weighted by
+                                   their own lattice points
+  Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
+  is more than "sigmas" (default 7) standard deviations from n * p. With n * p in the thousands, a correct
   solution fails with probability ~1e-11 per value (deterministic in practice), while biased solutions
   (naive shuffle, skipped elements, wrong weights) are far outside the bound.
 
@@ -103,6 +137,7 @@ import copy
 import importlib.util
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -155,6 +190,12 @@ def _py_to_in(value, typ, ctx):
         return S.build_nested(value)
     if typ == "NestedInteger[]":
         return [S.build_nested(v) for v in value]
+    if typ == "QuadNode":
+        return S.build_quad(value)
+    if typ == "NaryNode":
+        return S.build_nary(value)
+    if typ == "MultilevelNode":
+        return S.build_multilevel(value)
     return value
 
 
@@ -215,6 +256,12 @@ def _py_to_out(value, typ=None, ctx=None):
         return S.nested_to_json(value)
     if typ == "TreeLinkNode" or isinstance(value, S.TreeLinkNode):
         return S.link_tree_to_array(value)
+    if typ == "QuadNode" or isinstance(value, S.QuadNode):
+        return S.quad_to_array(value)
+    if typ == "NaryNode" or isinstance(value, S.NaryNode):
+        return S.nary_to_array(value)
+    if typ == "MultilevelNode" or isinstance(value, S.MultilevelNode):
+        return S.multilevel_to_array(value)
     if typ == "RandomListNode" or isinstance(value, S.RandomListNode):
         _check_deep_copy(S.random_list_nodes(value), ctx)
         return S.random_list_to_array(value)
@@ -323,6 +370,8 @@ def _py_run_case(mod, spec, tc):
             return -1 if num > pick else 1 if num < pick else 0
         mod.guess = guess
         args, arg_types = [n], [None]
+    elif whole == "Rand7":
+        return _py_run_rand7(mod, spec, tc)
     else:
         args = _py_build_args(copy.deepcopy(tc["input"]), arg_types, ctx)
     ret = getattr(mod.Solution(), spec["function"])(*args)
@@ -333,6 +382,36 @@ def _py_run_case(mod, spec, tc):
     arg_ctx = {"cycle": ctx.get("cycle", []), "tree": ctx.get("tree"), "list_head": ctx.get("list_head")}
     return {"ret": ret_out,
             "args": [_py_to_out(a, arg_types[i] if i < len(arg_types) else None, arg_ctx) for i, a in enumerate(args)]}
+
+
+def _py_run_rand7(mod, spec, tc):
+    """LeetCode 470: rand7() is a global of the solution's module; one Solution object, its method is
+    called n times. The result is a histogram [[value, times], ...] like a $sample op."""
+    import structures as S
+    n = tc["input"][0]
+    if not 0 < n <= PSEUDO_LIMIT:
+        raise ValueError("Rand7: n must be in 1..%d" % PSEUDO_LIMIT)
+    limit = S.rand7_call_limit(n)
+    calls = [0]
+
+    def rand7():  # LeetCode defines it as a global of the solution's module
+        calls[0] += 1
+        if calls[0] > limit:  # stop an endless rejection loop at once
+            raise RuntimeError(f"rand7 called more than {limit} times for {n} calls")
+        return random.randint(1, 7)
+    mod.rand7 = rand7
+    method = getattr(mod.Solution(), spec["function"])
+    hist = {}
+    for _ in range(n):
+        v = _py_to_out(method())
+        k = json.dumps(v, sort_keys=True)
+        if k in hist:
+            hist[k][1] += 1
+        else:
+            hist[k] = [v, 1]
+    if calls[0] < n:
+        raise RuntimeError(f"rand7 called {calls[0]} times for {n} calls: the result must come from rand7")
+    return {"ret": list(hist.values()), "args": []}
 
 
 def py_worker(manifest_path):
@@ -380,7 +459,10 @@ def _deep_sort(v):
     return v
 
 
-CHECK_KEYS = ("$oneOf", "$permutationOf", "$distribution", "$uniformOver", "$uniformPermutations")
+CHECK_KEYS = ("$oneOf", "$permutationOf", "$distribution", "$uniformOver", "$uniformPermutations",
+              "$inCircle", "$uniformInCircle", "$inRects", "$uniformInRects")
+REGION_CHECKS = ("$uniformInCircle", "$uniformInRects")  # distribution checks over regions of the plane
+RECT_POINT_CELLS = 100  # $uniformInRects: up to this many lattice points in all, every point is its own cell
 DEFAULT_SIGMAS = 7  # two-sided normal tail ~2.6e-12 per value: a correct solution practically never fails
 
 
@@ -409,8 +491,101 @@ def _distribution(chk):
     return {k: (v, w / total) for k, (v, w) in merged.items()}
 
 
+def _is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _circle_offset(p, circle):
+    """[x, y] inside (or on) the circle [radius, xCenter, yCenter] -> (dx, dy, distance); else None.
+    The tolerance scales with the coordinates, so rounding near a large center does not fail a point."""
+    r, xc, yc = circle
+    if not (isinstance(p, list) and len(p) == 2 and all(_is_num(c) for c in p)):
+        return None
+    dx, dy = p[0] - xc, p[1] - yc
+    d = (dx * dx + dy * dy) ** 0.5
+    if d > r + 1e-9 * (r + abs(xc) + abs(yc)) + 1e-12:
+        return None
+    return dx, dy, d
+
+
+def _rect_of(p, rects):
+    """Index of the first rectangle [a, b, x, y] (corners inclusive) holding the integer point p, else None."""
+    if not (isinstance(p, list) and len(p) == 2 and all(isinstance(c, int) and not isinstance(c, bool) for c in p)):
+        return None
+    for i, (a, b, x, y) in enumerate(rects):
+        if a <= p[0] <= x and b <= p[1] <= y:
+            return i
+    return None
+
+
+def _halves(lo, hi):
+    """Split the integer range lo..hi into at most two ranges at its middle."""
+    if lo >= hi:
+        return [(lo, hi)]
+    mid = (lo + hi) // 2
+    return [(lo, mid), (mid + 1, hi)]
+
+
+def _region_cells(chk):
+    """A region check -> (cells {key: (label, p)}, cell_of(value) -> key or None).
+    $uniformInCircle: 4 rings of equal area (radius r * sqrt(k / 4)) times 4 quadrants: 16 cells of
+    probability 1/16. $uniformInRects: every integer point is equally likely, so a rectangle weighs its
+    number of lattice points (x - a + 1) * (y - b + 1); with at most RECT_POINT_CELLS points in all, every
+    point is a cell, otherwise each rectangle is split at its middle into up to 2 x 2 boxes, each weighted
+    by its own lattice points."""
+    if "$uniformInCircle" in chk:
+        circle = chk["$uniformInCircle"]
+        cells = {f"ring {ring} quadrant {q}": (f"ring {ring} quadrant {q}", 1 / 16)
+                 for ring in range(4) for q in range(4)}
+
+        def cell_of(v):
+            off = _circle_offset(v, circle)
+            if off is None:
+                return None
+            dx, dy, d = off
+            ring = min(3, int(4 * (d / circle[0]) ** 2)) if circle[0] > 0 else 0
+            return f"ring {ring} quadrant {(dx >= 0) + 2 * (dy >= 0)}"
+        return cells, cell_of
+    rects = chk["$uniformInRects"]
+    total = sum((x - a + 1) * (y - b + 1) for a, b, x, y in rects)
+    if total <= RECT_POINT_CELLS:
+        weights = {}
+        for a, b, x, y in rects:
+            for px in range(a, x + 1):
+                for py in range(b, y + 1):
+                    weights[_key([px, py])] = ([px, py], 1)
+
+        def cell_of(v):
+            return _key(v) if _rect_of(v, rects) is not None else None
+    else:
+        weights, boxes = {}, []
+        for i, (a, b, x, y) in enumerate(rects):
+            for xs in _halves(a, x):
+                for ys in _halves(b, y):
+                    label = f"rect {i} box x {xs[0]}..{xs[1]} y {ys[0]}..{ys[1]}"
+                    weights[label] = (label, (xs[1] - xs[0] + 1) * (ys[1] - ys[0] + 1))
+                    boxes.append((i, xs, ys, label))
+
+        def cell_of(v):
+            i = _rect_of(v, rects)
+            if i is None:
+                return None
+            return next(lab for j, xs, ys, lab in boxes
+                        if j == i and xs[0] <= v[0] <= xs[1] and ys[0] <= v[1] <= ys[1])
+    wsum = sum(w for _, w in weights.values())
+    return {k: (lab, w / wsum) for k, (lab, w) in weights.items()}, cell_of
+
+
 def _check(got, chk, tol):
     """Judge one value against a check object; None when accepted, else a reason."""
+    if "$inCircle" in chk:
+        if _circle_offset(got, chk["$inCircle"]) is not None:
+            return None
+        return f"got {_short(got)}, want a point [x, y] inside the circle [radius, x, y] = {_short(chk['$inCircle'])}"
+    if "$inRects" in chk:
+        if _rect_of(got, chk["$inRects"]) is not None:
+            return None
+        return f"got {_short(got)}, want an integer point [x, y] inside one of the rectangles {_short(chk['$inRects'])}"
     if "$oneOf" in chk:
         if any(_eq(got, e, tol) for e in chk["$oneOf"]):
             return None
@@ -423,14 +598,20 @@ def _check(got, chk, tol):
     # distribution checks judge the histogram [[value, times], ...] that a $sample op returns
     if not (isinstance(got, list) and all(isinstance(p, list) and len(p) == 2 for p in got)):
         return f"distribution checks need a $sample result, got {_short(got)}"
-    dist = _distribution(chk)
+    if any(k in chk for k in REGION_CHECKS):
+        dist, cell_of = _region_cells(chk)
+    else:
+        dist = _distribution(chk)
+
+        def cell_of(v):
+            return _key(v) if _key(v) in dist else None
     counts = {}
+    n = sum(c for _, c in got)
     for v, c in got:
-        counts[_key(v)] = counts.get(_key(v), 0) + c
-    n = sum(counts.values())
-    for k, c in counts.items():
-        if k not in dist:
-            return f"sampled {k} ({c} of {n} times), which is never a valid result"
+        k = cell_of(v)
+        if k is None:
+            return f"sampled {_short(v)} ({c} of {n} times), which is never a valid result"
+        counts[k] = counts.get(k, 0) + c
     sigmas = chk.get("sigmas", DEFAULT_SIGMAS)
     for k, (v, p) in dist.items():
         c = counts.get(k, 0)

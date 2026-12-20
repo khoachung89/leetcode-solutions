@@ -1,0 +1,8 @@
+{
+  "id": 478,
+  "title": "Generate Random Point in a Circle",
+  "slug": "generate-random-point-in-a-circle",
+  "difficulty": "Medium",
+  "tags": ["Math", "Geometry", "Rejection Sampling", "Randomized"],
+  "technique": "Polar sampling with distance r * sqrt(u) (inverse transform)"
+}

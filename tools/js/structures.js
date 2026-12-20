@@ -33,6 +33,30 @@ function GraphNode(val, neighbors) {
   this.neighbors = neighbors === undefined ? [] : neighbors;
 }
 
+// Quad-tree node (LeetCode calls it Node in 427 and 558). val and isLeaf are booleans.
+function QuadNode(val, isLeaf, topLeft, topRight, bottomLeft, bottomRight) {
+  this.val = val === undefined ? false : val;
+  this.isLeaf = isLeaf === undefined ? false : isLeaf;
+  this.topLeft = topLeft === undefined ? null : topLeft;
+  this.topRight = topRight === undefined ? null : topRight;
+  this.bottomLeft = bottomLeft === undefined ? null : bottomLeft;
+  this.bottomRight = bottomRight === undefined ? null : bottomRight;
+}
+
+// N-ary tree node (LeetCode calls it Node in 429, 559, 589, 590).
+function NaryNode(val, children) {
+  this.val = val === undefined ? null : val;
+  this.children = children === undefined || children === null ? [] : children;
+}
+
+// Doubly linked list node with a child list (LeetCode calls it Node in 430).
+function MultilevelNode(val, prev, next, child) {
+  this.val = val === undefined ? 0 : val;
+  this.prev = prev === undefined ? null : prev;
+  this.next = next === undefined ? null : next;
+  this.child = child === undefined ? null : child;
+}
+
 const LIMIT = 1000000;
 
 // LeetCode 284's iterator interface: next() and hasNext() over a list of integers.
@@ -346,7 +370,148 @@ function checkGuessGame(spec) {
   return { n, pick };
 }
 
+// LeetCode's quad-tree form -> root: level order of [isLeaf, val] pairs (1/0), null for no node.
+// Every node, leaf or not, is followed in the queue by its four children, so a leaf takes four nulls.
+function buildQuad(values) {
+  if (!values || values.length === 0 || values[0] === null) return null;
+  const make = (p) => new QuadNode(!!p[1], !!p[0]);
+  const root = make(values[0]);
+  const queue = [root];
+  let head = 0;
+  let i = 1;
+  while (head < queue.length && i < values.length) {
+    const node = queue[head++];
+    const kids = [];
+    for (let k = 0; k < 4; k++, i++) {
+      const v = i < values.length ? values[i] : null;
+      const kid = v === null ? null : make(v);
+      kids.push(kid);
+      if (kid) queue.push(kid);
+    }
+    [node.topLeft, node.topRight, node.bottomLeft, node.bottomRight] = kids;
+  }
+  return root;
+}
+
+// Quad tree -> LeetCode's form [[isLeaf, val], ...], null for a missing child, trailing nulls removed.
+// An internal node's val may be anything on LeetCode, so it always reads back as [0, 1].
+function quadToArray(root) {
+  const out = [];
+  const queue = [root];
+  for (let head = 0; head < queue.length; head++) {
+    const node = queue[head];
+    if (!node) {
+      out.push(null);
+      continue;
+    }
+    out.push(node.isLeaf ? [1, node.val ? 1 : 0] : [0, 1]);
+    queue.push(node.topLeft || null, node.topRight || null, node.bottomLeft || null, node.bottomRight || null);
+    if (queue.length > LIMIT) throw new Error("quad tree too large (cycle?)");
+  }
+  while (out.length && out[out.length - 1] === null) out.pop();
+  return out;
+}
+
+// LeetCode's N-ary tree form -> root: the root value, null, then each node's children (level order)
+// followed by a null, e.g. [1, null, 3, 2, 4, null, 5, 6].
+function buildNary(values) {
+  if (!values || values.length === 0 || values[0] === null) return null;
+  const root = new NaryNode(values[0]);
+  const queue = [root];
+  let head = 0;
+  let i = 2; // skip the root and the null after it
+  while (i < values.length) {
+    if (head >= queue.length) throw new Error("NaryNode: more child groups than nodes");
+    const node = queue[head++];
+    for (; i < values.length && values[i] !== null; i++) {
+      const child = new NaryNode(values[i]);
+      node.children.push(child);
+      queue.push(child);
+    }
+    i++; // the null that ends this node's group
+  }
+  return root;
+}
+
+// N-ary tree -> LeetCode's form (see buildNary), trailing nulls removed; null -> [].
+function naryToArray(root) {
+  if (!root) return [];
+  const out = [root.val, null];
+  const queue = [root];
+  for (let head = 0; head < queue.length; head++) {
+    for (const child of queue[head].children || []) {
+      out.push(child.val);
+      queue.push(child);
+    }
+    out.push(null);
+    if (queue.length > LIMIT) throw new Error("N-ary tree too large (cycle?)");
+  }
+  while (out.length && out[out.length - 1] === null) out.pop();
+  return out;
+}
+
+// LeetCode 430's form -> head. The first level's values end with a null; each later level starts with
+// k nulls (its parent is node k of the level read just before), then its values and a null.
+function buildMultilevel(values) {
+  let i = 0;
+  const readLevel = () => {
+    const nodes = [];
+    for (; i < values.length && values[i] !== null; i++) {
+      const node = new MultilevelNode(values[i]);
+      if (nodes.length) {
+        nodes[nodes.length - 1].next = node;
+        node.prev = nodes[nodes.length - 1];
+      }
+      nodes.push(node);
+    }
+    i++; // skip the null that ends the level
+    return nodes;
+  };
+  let level = readLevel();
+  const head = level.length ? level[0] : null;
+  while (i < values.length) {
+    let k = 0;
+    for (; i < values.length && values[i] === null; i++) k++;
+    if (i >= values.length) break;
+    if (k >= level.length) throw new Error("MultilevelNode: a child level hangs off node " + k + " of a level of " + level.length + " nodes");
+    const parent = level[k];
+    level = readLevel();
+    parent.child = level[0];
+  }
+  return head;
+}
+
+// A flat multilevel list (LeetCode 430's result) -> its values through next. Every node's prev must be the
+// node before it (null for the head) and every child must be null.
+function multilevelToArray(head) {
+  const out = [];
+  let prev = null;
+  for (let node = head; node; prev = node, node = node.next) {
+    if ((node.prev || null) !== prev)
+      throw new Error("prev pointer of node " + out.length + " (value " + node.val + ") is not the node before it");
+    if (node.child) throw new Error("child pointer of node " + out.length + " (value " + node.val + ") is not null");
+    out.push(node.val);
+    if (out.length > LIMIT) throw new Error("linked list too long (cycle?)");
+  }
+  return out;
+}
+
+// Most rand7 calls n rand10 calls may make (LeetCode 470): generous, 100 per call plus 100.
+function rand7CallLimit(n) {
+  return 100 * n + 100;
+}
+
 module.exports = {
+  QuadNode,
+  NaryNode,
+  MultilevelNode,
+  buildQuad,
+  quadToArray,
+  buildNary,
+  naryToArray,
+  buildMultilevel,
+  multilevelToArray,
+  rand7CallLimit,
   Iterator,
   NestedInteger,
   buildNested,

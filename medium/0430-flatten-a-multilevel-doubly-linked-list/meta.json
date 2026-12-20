@@ -1,0 +1,8 @@
+{
+  "id": 430,
+  "title": "Flatten a Multilevel Doubly Linked List",
+  "slug": "flatten-a-multilevel-doubly-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Depth-First Search", "Doubly-Linked List"],
+  "technique": "Splice each child level in place while walking (O(1) extra space)"
+}

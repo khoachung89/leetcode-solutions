@@ -1,0 +1,8 @@
+{
+  "id": 497,
+  "title": "Random Point in Non-overlapping Rectangles",
+  "slug": "random-point-in-non-overlapping-rectangles",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Binary Search", "Reservoir Sampling", "Prefix Sum", "Ordered Set", "Randomized"],
+  "technique": "Prefix sums of point counts plus binary search on one random ticket"
+}

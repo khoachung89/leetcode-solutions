@@ -1,0 +1,15 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["Solution", "randPoint", "randPoint", "randPoint"], "args": [[1.0, 0.0, 0.0], [], [], []],
+     "output": [null, {"$inCircle": [1.0, 0.0, 0.0]}, {"$inCircle": [1.0, 0.0, 0.0]}, {"$inCircle": [1.0, 0.0, 0.0]}]},
+    {"ops": ["Solution", "$sample"], "args": [[1.0, 0.0, 0.0], ["randPoint", 32000]],
+     "output": [null, {"$uniformInCircle": [1.0, 0.0, 0.0]}]},
+    {"ops": ["Solution", "randPoint", "$sample"], "args": [[100000000, 10000000, -10000000], [], ["randPoint", 32000]],
+     "output": [null, {"$inCircle": [100000000, 10000000, -10000000]}, {"$uniformInCircle": [100000000, 10000000, -10000000]}]},
+    {"ops": ["Solution", "$sample", "randPoint"], "args": [[0.01, -10000000, 10000000], ["randPoint", 32000], []],
+     "output": [null, {"$uniformInCircle": [0.01, -10000000, 10000000]}, {"$inCircle": [0.01, -10000000, 10000000]}]},
+    {"ops": ["Solution", "$sample"], "args": [[5.5, 3, -2.5], ["randPoint", 32000]],
+     "output": [null, {"$uniformInCircle": [5.5, 3, -2.5]}]}
+  ]
+}
