@@ -1,0 +1,13 @@
+{
+  "function": "hasAllCodes",
+  "cases": [
+    {"input": ["00110110", 2], "output": true},
+    {"input": ["0110", 1], "output": true},
+    {"input": ["0110", 2], "output": false},
+    {"input": ["0", 1], "output": false},
+    {"input": ["01", 2], "output": false},
+    {"input": ["0001011100", 3], "output": true},
+    {"input": ["00000000001111111111", 3], "output": false},
+    {"input": ["1", 20], "output": false}
+  ]
+}

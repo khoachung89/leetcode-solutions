@@ -1,0 +1,8 @@
+{
+  "id": 1462,
+  "title": "Course Schedule IV",
+  "slug": "course-schedule-iv",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory", "Topological Sort"],
+  "technique": "Topological order with propagated reachability"
+}
