@@ -1,0 +1,8 @@
+{
+  "id": 1840,
+  "title": "Maximum Building Height",
+  "slug": "maximum-building-height",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Sorting"],
+  "technique": "Sort limits, propagate them left and right, then peak between neighbours"
+}

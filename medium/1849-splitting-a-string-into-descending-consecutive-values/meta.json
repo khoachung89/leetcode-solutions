@@ -1,0 +1,8 @@
+{
+  "id": 1849,
+  "title": "Splitting a String Into Descending Consecutive Values",
+  "slug": "splitting-a-string-into-descending-consecutive-values",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking", "Enumeration"],
+  "technique": "Try every first piece, then backtrack with the next value forced"
+}

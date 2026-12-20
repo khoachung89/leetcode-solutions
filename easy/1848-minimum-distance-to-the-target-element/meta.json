@@ -1,0 +1,8 @@
+{
+  "id": 1848,
+  "title": "Minimum Distance to the Target Element",
+  "slug": "minimum-distance-to-the-target-element",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Expand outwards from start until the target is hit"
+}
