@@ -1,0 +1,12 @@
+{
+  "function": "countGoodNumbers",
+  "cases": [
+    {"input": [1], "output": 5},
+    {"input": [4], "output": 400},
+    {"input": [50], "output": 564908303},
+    {"input": [2], "output": 20},
+    {"input": [3], "output": 100},
+    {"input": [1000000000000000], "output": 711414395},
+    {"input": [999999999999999], "output": 927853604}
+  ]
+}

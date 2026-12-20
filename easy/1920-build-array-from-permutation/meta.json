@@ -1,0 +1,8 @@
+{
+  "id": 1920,
+  "title": "Build Array from Permutation",
+  "slug": "build-array-from-permutation",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "In-place encoding of two values per slot"
+}

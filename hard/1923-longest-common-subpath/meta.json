@@ -1,0 +1,8 @@
+{
+  "id": 1923,
+  "title": "Longest Common Subpath",
+  "slug": "longest-common-subpath",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Rolling Hash", "Suffix Array", "Hash Function", "Suffix Automaton", "Suffix Tree"],
+  "technique": "Binary search on length with double rolling hash"
+}

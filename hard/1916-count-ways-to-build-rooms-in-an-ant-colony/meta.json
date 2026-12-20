@@ -1,0 +1,8 @@
+{
+  "id": 1916,
+  "title": "Count Ways to Build Rooms in an Ant Colony",
+  "slug": "count-ways-to-build-rooms-in-an-ant-colony",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Tree", "Depth-First Search", "Graph Theory", "Topological Sort", "Combinatorics", "DP on Trees", "Fermat's Little Theorem"],
+  "technique": "Tree topological orders: n! divided by subtree sizes"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1915,
+  "title": "Number of Wonderful Substrings",
+  "slug": "number-of-wonderful-substrings",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Bit Manipulation", "Prefix Sum"],
+  "technique": "Prefix parity bitmask with counts"
+}
