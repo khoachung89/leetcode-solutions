@@ -1,0 +1,8 @@
+{
+  "id": 2155,
+  "title": "All Divisions With the Highest Score of a Binary Array",
+  "slug": "all-divisions-with-the-highest-score-of-a-binary-array",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "Running score updated one split at a time"
+}

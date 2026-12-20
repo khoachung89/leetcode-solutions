@@ -1,0 +1,8 @@
+{
+  "id": 2163,
+  "title": "Minimum Difference in Sums After Removal of Elements",
+  "slug": "minimum-difference-in-sums-after-removal-of-elements",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Heap (Priority Queue)"],
+  "technique": "Prefix min-sums and suffix max-sums with heaps"
+}
