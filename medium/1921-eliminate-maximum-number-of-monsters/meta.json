@@ -1,0 +1,8 @@
+{
+  "id": 1921,
+  "title": "Eliminate Maximum Number of Monsters",
+  "slug": "eliminate-maximum-number-of-monsters",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy by arrival time (counting sort)"
+}

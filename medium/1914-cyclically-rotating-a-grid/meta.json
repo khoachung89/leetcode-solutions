@@ -1,0 +1,8 @@
+{
+  "id": 1914,
+  "title": "Cyclically Rotating a Grid",
+  "slug": "cyclically-rotating-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Flatten each layer and shift by k mod its length"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1926,
+  "title": "Nearest Exit from Entrance in Maze",
+  "slug": "nearest-exit-from-entrance-in-maze",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Matrix"],
+  "technique": "BFS from the entrance, stop at the first border cell"
+}

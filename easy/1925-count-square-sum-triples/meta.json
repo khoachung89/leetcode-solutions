@@ -1,0 +1,8 @@
+{
+  "id": 1925,
+  "title": "Count Square Sum Triples",
+  "slug": "count-square-sum-triples",
+  "difficulty": "Easy",
+  "tags": ["Math", "Enumeration"],
+  "technique": "Enumerate (a, b) and test c with an integer square root"
+}

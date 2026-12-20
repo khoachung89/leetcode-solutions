@@ -1,0 +1,8 @@
+{
+  "id": 1922,
+  "title": "Count Good Numbers",
+  "slug": "count-good-numbers",
+  "difficulty": "Medium",
+  "tags": ["Math", "Recursion"],
+  "technique": "Product rule with fast modular exponentiation"
+}
