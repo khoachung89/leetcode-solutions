@@ -64,6 +64,10 @@ flowchart TD
 | 1172 | [Dinner Plate Stacks](#p1172) | Khó | List of stacks plus a lazy min-heap of indexes with room |
 | 1206 | [Design Skiplist](#p1206) | Khó | Skip list with randomized tower heights |
 | 1286 | [Iterator for Combination](#p1286) | Trung bình | Next combination by advancing an index array |
+| 1348 | [Tweet Counts Per Frequency](#p1348) | Trung bình | Sorted time lists per name, binary search and bucket by chunk |
+| 1352 | [Product of the Last K Numbers](#p1352) | Trung bình | Prefix products reset at every zero |
+| 1357 | [Apply Discount Every n Orders](#p1357) | Trung bình | Price lookup table plus a customer counter |
+| 1396 | [Design Underground System](#p1396) | Trung bình | Two hash maps: open trips and running totals per route |
 
 ---
 
@@ -1960,10 +1964,10 @@ stateDiagram-v2
 
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
 - [1172. Dinner Plate Stacks](#p1172) (Design, Hash Table, Stack)
+- [1348. Tweet Counts Per Frequency](#p1348) (Design, Hash Table, Ordered Set)
 - [146. LRU Cache](#p0146) (Design, Hash Table)
 - [155. Min Stack](#p0155) (Design, Stack)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
-- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
 
 ---
 
@@ -2289,7 +2293,7 @@ Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các 
 
 - [2336. Smallest Number in Infinite Set](https://leetcode.com/problems/smallest-number-in-infinite-set/): cùng ý "tập các chỗ trống, luôn lấy cái nhỏ nhất" bằng min-heap.
 - [895. Maximum Frequency Stack](#p0895): một thiết kế ngăn xếp khác, gom nhiều chồng theo tần suất.
-- [1381. Design a Stack With Increment Operation](https://leetcode.com/problems/design-a-stack-with-increment-operation/): luyện thiết kế ngăn xếp có thao tác đặc biệt với chi phí khấu hao thấp.
+- [1381. Design a Stack With Increment Operation](07-ngan-xep.md#p1381): luyện thiết kế ngăn xếp có thao tác đặc biệt với chi phí khấu hao thấp.
 - [155. Min Stack](#p0155): bài thiết kế ngăn xếp nền tảng, giữ thêm thông tin phụ cho mỗi tầng.
 
 ### Bài liên quan (cùng tag)
@@ -2480,3 +2484,342 @@ Ta luôn giữ sẵn tổ hợp **sẽ trả về lần tới**; `next()` dựng
 - [93. Restore IP Addresses](09-quay-lui.md#p0093) (Backtracking, String)
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, String)
 - [131. Palindrome Partitioning](09-quay-lui.md#p0131) (Backtracking, String)
+
+---
+
+## <a id="p1348"></a>1348. Tweet Counts Per Frequency
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Design, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/tweet-counts-per-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/1348-tweet-counts-per-frequency/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp ghi nhận các tweet (tên và thời điểm tính bằng giây). Với một tên và một khoảng thời gian đóng, lớp phải trả về số tweet trong từng "khúc" liên tiếp dài một phút, một giờ hoặc một ngày, tính từ đầu khoảng; khúc cuối có thể bị cắt ngắn bởi điểm kết thúc.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu mọi thời điểm của mỗi tên trong một danh sách chưa sắp, mỗi truy vấn duyệt hết danh sách. Đúng, nhưng mỗi truy vấn tốn O(số tweet của tên đó) dù khoảng hỏi rất hẹp.
+- **Câu hỏi then chốt:** truy vấn chỉ quan tâm các thời điểm nằm trong `[start, end]`. Nếu danh sách **đã sắp xếp**, hai lần tìm kiếm nhị phân cho ngay đoạn liên quan, không phải chạm vào tweet nằm ngoài.
+- **Đánh số khúc:** với độ dài khúc `size` (60, 3600 hoặc 86400), một tweet tại `time` rơi vào khúc `(time − start) / size` (chia nguyên). Số khúc là `(end − start) / size + 1`, nên khúc cuối tự động bị cắt ngắn.
+- Các tweet trùng thời điểm là các tweet khác nhau, phải giữ hết trong danh sách.
+- Mỗi tên có danh sách riêng: bảng băm từ tên tới danh sách thời điểm đã sắp.
+
+### Kiến thức cần có trước
+
+- Bảng băm, thiết kế lớp với trạng thái.
+- Tìm kiếm nhị phân cận dưới / cận trên ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035), [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034)).
+- Chia nguyên để gom giá trị vào các thùng (bucket).
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc dữ liệu và luồng một truy vấn:
+
+```mermaid
+flowchart TD
+    R["recordTweet(name, time)"] --> I["Chèn time vào danh sách đã sắp<br/>của name (vị trí tìm nhị phân)"]
+    Q["getTweetCountsPerFrequency<br/>(freq, name, start, end)"] --> Z["size theo freq<br/>counts = (end − start) / size + 1 số 0"]
+    Z --> B["lo = vị trí đầu tiên có time ≥ start<br/>hi = vị trí đầu tiên có time > end"]
+    B --> L["Với mỗi time trong [lo, hi):<br/>counts[(time − start) / size]++"]
+    L --> O(["Trả về counts"])
+```
+
+Ví dụ: các tweet tại 30, 100, 100, 200; hỏi theo phút trong `[40, 160]`. Có (160 − 40) / 60 + 1 = 3 khúc:
+
+```mermaid
+flowchart LR
+    K0["Khúc 0: [40, 99]<br/>0 tweet"] --> K1["Khúc 1: [100, 159]<br/>2 tweet (100, 100)"]
+    K1 --> K2["Khúc 2: [160, 160]<br/>0 tweet"]
+```
+
+Tweet tại 30 và 200 nằm ngoài khoảng nên tìm kiếm nhị phân bỏ qua chúng ngay. Đáp án `[0, 2, 0]`.
+
+### Các bước giải
+
+1. Giữ bảng băm `tên → danh sách thời điểm đã sắp`.
+2. `recordTweet`: tìm nhị phân vị trí rồi chèn để danh sách vẫn sắp.
+3. `getTweetCountsPerFrequency`: chọn `size`, tạo mảng đếm toàn 0 với `(end − start) / size + 1` phần tử.
+4. Tìm `lo` (time ≥ start đầu tiên) và `hi` (time > end đầu tiên).
+5. Mỗi thời điểm trong `[lo, hi)` cộng 1 vào khúc `(time − start) / size`; trả về mảng đếm. Tên chưa có tweet thì trả về toàn 0.
+
+### Độ phức tạp
+
+- **Thời gian:** ghi nhận O(n) do chèn vào giữa mảng (tìm vị trí chỉ O(log n)); truy vấn O(log n + k + c) với `k` tweet trong khoảng và `c` khúc.
+- **Bộ nhớ:** O(n) cho mọi thời điểm đã ghi.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"danh sách sắp xếp theo khóa + tìm nhị phân theo khoảng"** cho các truy vấn đếm trong khoảng thời gian.
+- Gom vào thùng bằng `(giá trị − gốc) / độ_rộng`; số thùng là `(cuối − đầu) / độ_rộng + 1` với khoảng đóng.
+- Khi cần chèn nhanh hơn, dùng cấu trúc có thứ tự (cây cân bằng, `SortedList`); với ràng buộc của bài, mảng sắp xếp là đủ.
+- Phân biệt cận dưới (`≥`) và cận trên (`>`) để không bỏ sót tweet nằm đúng tại `start` hoặc `end`.
+
+### Bài nâng cao gợi ý
+
+- [933. Number of Recent Calls](#p0933): đếm sự kiện trong cửa sổ thời gian trượt, dùng hàng đợi.
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981): bảng băm tới danh sách thời điểm đã sắp, tìm nhị phân giá trị mới nhất trước một mốc.
+- [1146. Snapshot Array](#p1146): lưu lịch sử theo phiên bản và tìm nhị phân, cùng tư duy.
+
+### Bài liên quan (cùng tag)
+
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table, Ordered Set)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Binary Search, Hash Table, Sorting, String)
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981) (Binary Search, Design, Hash Table, String)
+- [1170. Compare Strings by Frequency of the Smallest Character](08-tim-kiem-nhi-phan.md#p1170) (Binary Search, Hash Table, Sorting, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table, String)
+
+---
+
+## <a id="p1352"></a>1352. Product of the Last K Numbers
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Design, Data Stream, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/product-of-the-last-k-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/1352-product-of-the-last-k-numbers/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp nhận lần lượt các số nguyên không âm và trả lời được ngay: tích của `k` số được thêm vào gần đây nhất là bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu danh sách, mỗi truy vấn nhân `k` số cuối: O(k) mỗi lần, tệ khi có hàng chục nghìn truy vấn với `k` lớn.
+- **Liên tưởng:** với **tổng** của `k` số cuối, ta dùng **tổng tiền tố**: lấy tổng toàn bộ trừ tổng của phần trước đó. Phép nhân cũng có "phép ngược" là phép chia, nên **tích tiền tố** cũng làm được: tích `k` số cuối = tích tất cả / tích của phần trước `k` số đó.
+- **Chướng ngại:** số 0. Một khi tích tiền tố chạm 0 thì mọi tích sau đều là 0 và không chia ngược lại được nữa.
+- **Quan sát gỡ rối:** mọi cửa sổ chứa số 0 đều có tích 0. Vậy những gì đứng **trước** số 0 gần nhất không bao giờ giúp được ta nữa. Cứ gặp 0 là **xóa sạch** và bắt đầu lại danh sách tích tiền tố. Khi truy vấn `k` lớn hơn số phần tử từ lần reset gần nhất, cửa sổ chắc chắn bao trùm số 0 đó, đáp án là 0.
+- Đề bài đảm bảo tích của mọi đoạn liên tiếp không chứa 0 vừa với số nguyên 32 bit, nên các tích tiền tố (từ sau số 0 gần nhất) cũng không tràn.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cách trả lời tổng đoạn trong O(1), như [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303).
+- Bài thiết kế lớp: khởi tạo trạng thái, các phương thức cập nhật và truy vấn.
+
+### Ý tưởng và sơ đồ
+
+Giữ mảng `prefix` bắt đầu bằng `[1]` (phần tử canh). `prefix[i]` là tích của `i` số đầu tiên kể từ số 0 gần nhất.
+
+Vết chạy với chuỗi thêm `3, 0, 2, 5, 4` rồi truy vấn:
+
+```mermaid
+flowchart LR
+    A["add 3<br/>prefix = [1, 3]"] --> B["add 0<br/>reset: prefix = [1]"]
+    B --> C["add 2<br/>[1, 2]"]
+    C --> D["add 5<br/>[1, 2, 10]"]
+    D --> E["add 4<br/>[1, 2, 10, 40]"]
+    E --> F["k = 2: 40 / 2 = 20<br/>k = 3: 40 / 1 = 40<br/>k = 4: 4 ≥ độ dài → 0"]
+```
+
+Quy tắc trả lời truy vấn:
+
+```mermaid
+flowchart TD
+    Q["getProduct(k)"] --> C{"k ≥ len(prefix)?"}
+    C -- "Có: cửa sổ chứa số 0" --> Z(["Trả về 0"])
+    C -- "Không" --> D(["prefix[-1] / prefix[-1 - k]"])
+```
+
+Phần tử canh `1` ở đầu giúp công thức chia vẫn đúng khi `k` bằng đúng số phần tử kể từ lần reset.
+
+### Các bước giải
+
+1. Khởi tạo `prefix = [1]`.
+2. `add(num)`: nếu `num == 0` thì `prefix = [1]`; ngược lại nối thêm `prefix[-1] * num`.
+3. `getProduct(k)`: nếu `k ≥ len(prefix)` trả về 0; ngược lại trả về `prefix[-1] / prefix[-1 - k]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mỗi `add` và mỗi `getProduct`.
+- **Bộ nhớ:** O(n) cho mảng tích tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Kỹ thuật **tiền tố** áp dụng cho mọi phép toán có phép ngược: tổng (trừ), tích (chia), XOR (XOR lại).
+- Phần tử làm hỏng phép ngược (ở đây là 0) thường xử lý bằng cách **chia dữ liệu thành các đoạn** không chứa nó.
+- Phần tử canh ở đầu mảng tiền tố giúp tránh trường hợp đặc biệt.
+- Luôn kiểm tra tràn số: trong C# nên giữ tích bằng `long` dù đề bảo đảm 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): tích tiền tố và hậu tố, không được dùng phép chia.
+- [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): tích lớn nhất của đoạn con, số 0 và số âm cũng làm "đứt" đoạn.
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): tổng tiền tố kết hợp bảng băm để đếm đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Design, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design, Prefix Sum)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Math)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Math)
+- [384. Shuffle an Array](19-ngau-nhien-va-lay-mau.md#p0384) (Array, Design, Math)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Math, Prefix Sum)
+
+---
+
+## <a id="p1357"></a>1357. Apply Discount Every n Orders
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-discount-every-n-orders/) · [Lời giải 4 ngôn ngữ](../../medium/1357-apply-discount-every-n-orders/)
+
+### Bài toán hỏi gì
+
+Thiết kế máy tính tiền cho một cửa hàng: biết đơn giá từng sản phẩm, và cứ mỗi khách thứ `n` thì được giảm một tỷ lệ phần trăm cố định. Với mỗi khách (danh sách mã sản phẩm và số lượng), trả về số tiền phải trả.
+
+### Cách nghĩ
+
+- Bài thiết kế này không có "mẹo" thuật toán; điểm cần nghĩ là **trạng thái nào phải lưu giữa các lần gọi**.
+- **Tra giá:** danh sách sản phẩm và danh sách giá là hai mảng song song. Nếu mỗi dòng hóa đơn lại dò tuyến tính để tìm giá thì mỗi hóa đơn tốn O(k · P). Chuyển sang **bảng băm** `mã → giá` ngay trong hàm khởi tạo, mỗi lần tra chỉ O(1). Vì mã sản phẩm nhỏ (≤ 200), một mảng đánh chỉ số theo mã cũng được.
+- **Ai được giảm giá:** chỉ cần một **bộ đếm khách**. Khách thứ `count` được giảm khi `count % n == 0`. Không cần reset bộ đếm.
+- **Số thực:** kết quả là số tiền có phần thập phân. Tính tổng bằng số nguyên trước, chỉ nhân với `(100 - discount) / 100` ở cuối, để sai số làm tròn ít nhất. Kết quả được so sánh với sai số cho phép (1e-5).
+
+### Kiến thức cần có trước
+
+- Bảng băm để tra cứu O(1).
+- Cấu trúc một bài thiết kế lớp: hàm khởi tạo lưu trạng thái, phương thức dùng và cập nhật trạng thái.
+- Phép chia lấy dư để nhận biết "mỗi lần thứ `n`".
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý một hóa đơn:
+
+```mermaid
+flowchart TD
+    A["getBill(product, amount)"] --> B["count = count + 1"]
+    B --> C["bill = Σ price[product[i]] · amount[i]"]
+    C --> D{"count % n == 0?"}
+    D -- "Có" --> E(["bill · (100 - discount) / 100"])
+    D -- "Không" --> F(["bill"])
+```
+
+Ví dụ với `n = 3`, giảm 50%: khách 1, 2 trả đủ; khách 3 được giảm; khách 4, 5 trả đủ; khách 6 được giảm.
+
+```mermaid
+sequenceDiagram
+    participant K as Khách
+    participant C as Cashier
+    K->>C: khách 1 (tổng 500)
+    C-->>K: 500
+    K->>C: khách 2 (tổng 4000)
+    C-->>K: 4000
+    K->>C: khách 3 (tổng 1600)
+    C-->>K: 800 (giảm 50%)
+    K->>C: khách 6 (tổng 14700)
+    C-->>K: 7350 (giảm 50%)
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo: lưu `n`, `discount`; dựng bảng băm `mã → giá`; đặt `count = 0`.
+2. `getBill`: tăng `count`; cộng dồn giá nhân số lượng của từng dòng.
+3. Nếu `count` chia hết cho `n`, trả về tổng sau giảm giá; ngược lại trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(P) cho khởi tạo với P sản phẩm; O(k) cho mỗi hóa đơn có k dòng.
+- **Bộ nhớ:** O(P) cho bảng giá.
+
+### Sau bài này bạn nên biết
+
+- Trong bài thiết kế, hãy **tiền xử lý dữ liệu tĩnh** (bảng giá) một lần trong hàm khởi tạo để các thao tác lặp lại nhanh.
+- Bộ đếm cộng với phép `% n` là cách gọn nhất để làm việc "cứ mỗi lần thứ n".
+- Với tiền tệ, cộng bằng số nguyên rồi mới chia ở bước cuối; trong hệ thống thật nên dùng kiểu thập phân thay vì số thực nhị phân.
+- C# cần trả về `double`; viết `/ 100.0` để không bị chia nguyên.
+
+### Bài nâng cao gợi ý
+
+- [1396. Design Underground System](#p1396): bài thiết kế dùng bảng băm lưu trạng thái giữa các lần gọi.
+- [146. LRU Cache](#p0146): thiết kế với yêu cầu O(1) chặt chẽ hơn, kết hợp bảng băm và danh sách liên kết.
+- [1352. Product of the Last K Numbers](#p1352): thiết kế với luồng dữ liệu và tích tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
+- [705. Design HashSet](#p0705) (Array, Design, Hash Table)
+- [706. Design HashMap](#p0706) (Array, Design, Hash Table)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
+- [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Array, Design, Hash Table)
+
+---
+
+## <a id="p1396"></a>1396. Design Underground System
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-underground-system/) · [Lời giải 4 ngôn ngữ](../../medium/1396-design-underground-system/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp ghi nhận hành khách quẹt thẻ vào ga và ra ga (mã thẻ, tên ga, thời điểm), và khi được hỏi thì trả về **thời gian đi trung bình** của mọi chuyến đã hoàn tất từ một ga cho trước tới một ga khác. Chiều đi có ý nghĩa: A → B khác B → A.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu mọi chuyến đi vào một danh sách, khi hỏi thì quét toàn bộ để lọc đúng tuyến và tính trung bình. Mỗi truy vấn O(số chuyến), quá chậm khi có nhiều truy vấn.
+- **Câu hỏi đúng:** để tính trung bình, ta thật sự cần gì? Chỉ cần **tổng thời gian** và **số chuyến** của từng tuyến. Không cần nhớ từng chuyến riêng lẻ.
+- Vậy tách trạng thái thành hai phần độc lập:
+  1. **Chuyến đang dở:** mã thẻ → (ga vào, thời điểm vào). Một thẻ chỉ ở trong một chuyến tại một thời điểm, nên khi ra ga ta tra và xóa đúng mục này.
+  2. **Thống kê theo tuyến:** cặp có thứ tự (ga đi, ga đến) → (tổng thời gian, số chuyến), cộng dồn mỗi lần một chuyến hoàn tất.
+- Mọi thao tác đều là tra cứu bảng băm, nên O(1) trung bình, và truy vấn trung bình chỉ là một phép chia.
+- **Chi tiết khóa:** khóa tuyến phải giữ thứ tự. Python và C# dùng tuple; JS/TS ghép chuỗi `"đi,đến"` (an toàn vì tên ga chỉ có chữ và số, không chứa dấu phẩy).
+
+### Kiến thức cần có trước
+
+- Bảng băm với khóa ghép (tuple hoặc chuỗi ghép).
+- Bài thiết kế lớp với trạng thái, như [146. LRU Cache](#p0146) hay [155. Min Stack](#p0155).
+- Chia số thực: trả về kiểu `double` / `float`, tránh chia nguyên.
+
+### Ý tưởng và sơ đồ
+
+Luồng dữ liệu giữa hai bảng băm:
+
+```mermaid
+flowchart LR
+    CI["checkIn(id, ga, t)"] --> ACT["active[id] = (ga, t)"]
+    CO["checkOut(id, ga2, t2)"] --> TAKE["Lấy và xóa active[id] = (ga, t)"]
+    TAKE --> ST["stats[(ga, ga2)]:<br/>tổng += t2 - t<br/>số chuyến += 1"]
+    Q["getAverageTime(a, b)"] --> DIV["tổng / số chuyến của (a, b)"]
+    ST -.-> DIV
+```
+
+Một chuỗi thao tác cụ thể:
+
+```mermaid
+sequenceDiagram
+    participant U as Người gọi
+    participant S as UndergroundSystem
+    U->>S: checkIn(10, Leyton, 3)
+    U->>S: checkOut(10, Paradise, 8)
+    Note over S: tuyến Leyton→Paradise: tổng 5, 1 chuyến
+    U->>S: getAverageTime(Leyton, Paradise)
+    S-->>U: 5.0
+    U->>S: checkIn(5, Leyton, 10)
+    U->>S: checkOut(5, Paradise, 16)
+    Note over S: tổng 11, 2 chuyến
+    U->>S: getAverageTime(Leyton, Paradise)
+    S-->>U: 5.5
+```
+
+### Các bước giải
+
+1. `checkIn(id, station, t)`: lưu `active[id] = (station, t)`.
+2. `checkOut(id, station, t)`: lấy và xóa `(start, t0) = active[id]`; cộng `t - t0` vào tổng của tuyến `(start, station)` và tăng số chuyến.
+3. `getAverageTime(a, b)`: trả về `tổng / số chuyến` của tuyến `(a, b)` dưới dạng số thực.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) trung bình cho mỗi lời gọi (cộng chi phí băm tên ga).
+- **Bộ nhớ:** O(P + R), với P là số hành khách đang trong chuyến và R là số tuyến khác nhau.
+
+### Sau bài này bạn nên biết
+
+- Khi chỉ cần một **thống kê gộp** (trung bình, tổng, đếm), hãy lưu các đại lượng cộng dồn thay vì dữ liệu thô.
+- Tách **trạng thái tạm** (chuyến đang dở) khỏi **trạng thái tích lũy** (thống kê) giúp thiết kế rõ ràng và dễ dọn dẹp bộ nhớ.
+- Khóa của cặp có thứ tự: đừng sắp xếp hai đầu, vì A → B khác B → A.
+- Trong C#, tổng thời gian nên dùng `long` để an toàn khi có nhiều chuyến dài.
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): thiết kế cấu trúc kết hợp bảng băm và danh sách liên kết, mọi thao tác O(1).
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981): bảng băm kết hợp tìm kiếm nhị phân theo thời gian.
+- [1348. Tweet Counts Per Frequency](#p1348): gom nhóm sự kiện theo khoảng thời gian, cũng là bài thiết kế thống kê.
+
+### Bài liên quan (cùng tag)
+
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table, String)
+- [535. Encode and Decode TinyURL](#p0535) (Design, Hash Table, String)
+- [676. Implement Magic Dictionary](16-cay-tien-to-trie.md#p0676) (Design, Hash Table, String)
+- [677. Map Sum Pairs](16-cay-tien-to-trie.md#p0677) (Design, Hash Table, String)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Design, Hash Table, String)
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981) (Design, Hash Table, String)

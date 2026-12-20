@@ -1,6 +1,6 @@
 # Hard problems
 
-203 solved. Back to the [main index](../README.md).
+224 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -207,3 +207,24 @@
 | 1289 | [Minimum Falling Path Sum II](1289-minimum-falling-path-sum-ii/solution.md) | Hard | Array, Dynamic Programming, Matrix | Row-by-row DP keeping the two smallest sums |
 | 1293 | [Shortest Path in a Grid with Obstacles Elimination](1293-shortest-path-in-a-grid-with-obstacles-elimination/solution.md) | Hard | Array, Breadth-First Search, Matrix | BFS over (cell, eliminations left) |
 | 1298 | [Maximum Candies You Can Get from Boxes](1298-maximum-candies-you-can-get-from-boxes/solution.md) | Hard | Array, Breadth-First Search, Graph Theory | BFS that opens a box once it is both held and unlockable |
+| 1301 | [Number of Paths with Max Score](1301-number-of-paths-with-max-score/solution.md) | Hard | Array, Dynamic Programming, Matrix | Grid DP storing (best score, count of best paths) |
+| 1307 | [Verbal Arithmetic Puzzle](1307-verbal-arithmetic-puzzle/solution.md) | Hard | Array, Math, String, Backtracking | Column-by-column backtracking with carry, result digit forced |
+| 1312 | [Minimum Insertion Steps to Make a String Palindrome](1312-minimum-insertion-steps-to-make-a-string-palindrome/solution.md) | Hard | String, Dynamic Programming | Interval DP on s[i..j] with a 1D rolling array |
+| 1316 | [Distinct Echo Substrings](1316-distinct-echo-substrings/solution.md) | Hard | String, Trie, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree | Longest-common-prefix DP with first-occurrence test |
+| 1320 | [Minimum Distance to Type a Word Using Two Fingers](1320-minimum-distance-to-type-a-word-using-two-fingers/solution.md) | Hard | String, Dynamic Programming | DP over the idle finger's position |
+| 1326 | [Minimum Number of Taps to Open to Water a Garden](1326-minimum-number-of-taps-to-open-to-water-a-garden/solution.md) | Hard | Array, Dynamic Programming, Greedy | Interval cover as Jump Game II greedy |
+| 1330 | [Reverse Subarray To Maximize Array Value](1330-reverse-subarray-to-maximize-array-value/solution.md) | Hard | Array, Math, Greedy | Boundary-pair gain analysis (max of mins vs min of maxes) |
+| 1335 | [Minimum Difficulty of a Job Schedule](1335-minimum-difficulty-of-a-job-schedule/solution.md) | Hard | Array, Dynamic Programming | Partition DP over days with a running max |
+| 1340 | [Jump Game V](1340-jump-game-v/solution.md) | Hard | Array, Dynamic Programming, Sorting | DP over indices sorted by height |
+| 1345 | [Jump Game IV](1345-jump-game-iv/solution.md) | Hard | Array, Hash Table, Breadth-First Search | BFS, clearing each value group after its first use |
+| 1349 | [Maximum Students Taking Exam](1349-maximum-students-taking-exam/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask, Maximum Flow, Maximum Matching, Bipartite Graph, Edmonds–Karp Algorithm, MPM Algorithm, Push-Relabel Algorithm, Minimum Cut, Matching (Graph), Flow Network, Dinic's Algorithm | Row-by-row bitmask DP |
+| 1354 | [Construct Target Array With Multiple Sums](1354-construct-target-array-with-multiple-sums/solution.md) | Hard | Array, Heap (Priority Queue) | Reverse simulation with a max-heap and modulo |
+| 1359 | [Count All Valid Pickup and Delivery Options](1359-count-all-valid-pickup-and-delivery-options/solution.md) | Hard | Math, Dynamic Programming, Combinatorics | Counting by insertion: product of i(2i-1) |
+| 1363 | [Largest Multiple of Three](1363-largest-multiple-of-three/solution.md) | Hard | Array, Math, Dynamic Programming, Greedy, Sorting | Digit counting with greedy removal by remainder mod 3 |
+| 1368 | [Minimum Cost to Make at Least One Valid Path in a Grid](1368-minimum-cost-to-make-at-least-one-valid-path-in-a-grid/solution.md) | Hard | Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm | 0-1 BFS (deque shortest path with edge weights 0 and 1) |
+| 1373 | [Maximum Sum BST in Binary Tree](1373-maximum-sum-bst-in-binary-tree/solution.md) | Hard | Dynamic Programming, Tree, Depth-First Search, Binary Search Tree, Binary Tree, DP on Trees | Post-order DP returning (is BST, min, max, sum) per subtree |
+| 1377 | [Frog Position After T Seconds](1377-frog-position-after-t-seconds/solution.md) | Hard | Tree, Depth-First Search, Breadth-First Search, Graph Theory | BFS with path probabilities |
+| 1383 | [Maximum Performance of a Team](1383-maximum-performance-of-a-team/solution.md) | Hard | Array, Greedy, Sorting, Heap (Priority Queue) | Sort by efficiency and keep top-k speeds in a min-heap |
+| 1388 | [Pizza With 3n Slices](1388-pizza-with-3n-slices/solution.md) | Hard | Array, Dynamic Programming, Greedy, Heap (Priority Queue) | Circular DP choosing non-adjacent slices |
+| 1392 | [Longest Happy Prefix](1392-longest-happy-prefix/solution.md) | Hard | String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm | KMP prefix function |
+| 1397 | [Find All Good Strings](1397-find-all-good-strings/solution.md) | Hard | String, Dynamic Programming, String Matching | Digit DP with a KMP automaton |

@@ -1,6 +1,6 @@
 # Medium problems
 
-553 solved. Back to the [main index](../README.md).
+595 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -557,3 +557,45 @@
 | 1296 | [Divide Array in Sets of K Consecutive Numbers](1296-divide-array-in-sets-of-k-consecutive-numbers/solution.md) | Medium | Array, Hash Table, Greedy, Sorting | Greedy from the smallest value with a count map |
 | 1297 | [Maximum Number of Occurrences of a Substring](1297-maximum-number-of-occurrences-of-a-substring/solution.md) | Medium | Hash Table, String, Sliding Window | Fixed window of minSize plus a substring count map |
 | 1300 | [Sum of Mutated Array Closest to Target](1300-sum-of-mutated-array-closest-to-target/solution.md) | Medium | Array, Binary Search, Sorting | Sort, then solve for the cap on the right segment |
+| 1302 | [Deepest Leaves Sum](1302-deepest-leaves-sum/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | BFS level by level, keep the last level's sum |
+| 1305 | [All Elements in Two Binary Search Trees](1305-all-elements-in-two-binary-search-trees/solution.md) | Medium | Tree, Depth-First Search, Binary Search Tree, Sorting, Binary Tree | In-order traversal of each BST, then merge two sorted lists |
+| 1306 | [Jump Game III](1306-jump-game-iii/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search | BFS over indexes with a visited array |
+| 1310 | [XOR Queries of a Subarray](1310-xor-queries-of-a-subarray/solution.md) | Medium | Array, Bit Manipulation, Prefix Sum | Prefix XOR: range XOR = prefix[r+1] ^ prefix[l] |
+| 1311 | [Get Watched Videos by Your Friends](1311-get-watched-videos-by-your-friends/solution.md) | Medium | Array, Hash Table, Breadth-First Search, Graph Theory, Sorting | Level-by-level BFS, then count and sort by (frequency, name) |
+| 1314 | [Matrix Block Sum](1314-matrix-block-sum/solution.md) | Medium | Array, Matrix, Prefix Sum | 2D prefix sums with clamped rectangle bounds |
+| 1315 | [Sum of Nodes with Even-Valued Grandparent](1315-sum-of-nodes-with-even-valued-grandparent/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS carrying parent and grandparent parity |
+| 1318 | [Minimum Flips to Make a OR b Equal to c](1318-minimum-flips-to-make-a-or-b-equal-to-c/solution.md) | Medium | Bit Manipulation | Independent per-bit counting |
+| 1319 | [Number of Operations to Make Network Connected](1319-number-of-operations-to-make-network-connected/solution.md) | Medium | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Union-Find component count |
+| 1324 | [Print Words Vertically](1324-print-words-vertically/solution.md) | Medium | Array, String, Simulation | Column-wise simulation with right trim |
+| 1325 | [Delete Leaves With a Given Value](1325-delete-leaves-with-a-given-value/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Post-order pruning |
+| 1328 | [Break a Palindrome](1328-break-a-palindrome/solution.md) | Medium | String, Greedy | Greedy: first non-'a' in the left half, else last char to 'b' |
+| 1329 | [Sort the Matrix Diagonally](1329-sort-the-matrix-diagonally/solution.md) | Medium | Array, Sorting, Matrix | Collect, sort and write back each diagonal |
+| 1333 | [Filter Restaurants by Vegan-Friendly, Price and Distance](1333-filter-restaurants-by-vegan-friendly-price-and-distance/solution.md) | Medium | Array, Sorting | Filter, then sort by a composite key |
+| 1334 | [Find the City With the Smallest Number of Neighbors at a Threshold Distance](1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/solution.md) | Medium | Dynamic Programming, Graph Theory, Shortest Path, Dijkstra's Algorithm, Bellman–Ford Algorithm, Floyd–Warshall Algorithm | Floyd–Warshall all-pairs shortest paths |
+| 1338 | [Reduce Array Size to The Half](1338-reduce-array-size-to-the-half/solution.md) | Medium | Array, Hash Table, Greedy, Sorting, Heap (Priority Queue) | Greedy: remove the most frequent values first |
+| 1339 | [Maximum Product of Splitted Binary Tree](1339-maximum-product-of-splitted-binary-tree/solution.md) | Medium | Tree, Depth-First Search, Binary Tree | Subtree sums in post-order, best split near half the total |
+| 1343 | [Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](1343-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/solution.md) | Medium | Array, Sliding Window | Fixed-size sliding window sum |
+| 1344 | [Angle Between Hands of a Clock](1344-angle-between-hands-of-a-clock/solution.md) | Medium | Math | Angular speed of each hand, take the smaller arc |
+| 1347 | [Minimum Number of Steps to Make Two Strings Anagram](1347-minimum-number-of-steps-to-make-two-strings-anagram/solution.md) | Medium | Hash Table, String, Counting | Letter count difference, sum the positive part |
+| 1348 | [Tweet Counts Per Frequency](1348-tweet-counts-per-frequency/solution.md) | Medium | Hash Table, String, Binary Search, Design, Sorting, Ordered Set | Sorted time lists per name, binary search and bucket by chunk |
+| 1352 | [Product of the Last K Numbers](1352-product-of-the-last-k-numbers/solution.md) | Medium | Array, Math, Design, Data Stream, Prefix Sum | Prefix products reset at every zero |
+| 1353 | [Maximum Number of Events That Can Be Attended](1353-maximum-number-of-events-that-can-be-attended/solution.md) | Medium | Array, Greedy, Sorting, Heap (Priority Queue) | Day sweep with a min-heap of end days (earliest deadline first) |
+| 1357 | [Apply Discount Every n Orders](1357-apply-discount-every-n-orders/solution.md) | Medium | Array, Hash Table, Design | Price lookup table plus a customer counter |
+| 1358 | [Number of Substrings Containing All Three Characters](1358-number-of-substrings-containing-all-three-characters/solution.md) | Medium | Hash Table, String, Sliding Window | Count by right end using the last position of each letter |
+| 1361 | [Validate Binary Tree Nodes](1361-validate-binary-tree-nodes/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Binary Tree | In-degree check for a unique root, then BFS to confirm all nodes are reached |
+| 1362 | [Closest Divisors](1362-closest-divisors/solution.md) | Medium | Math, Prime Factorization | Scan divisors downward from the square root |
+| 1366 | [Rank Teams by Votes](1366-rank-teams-by-votes/solution.md) | Medium | Array, Hash Table, String, Sorting, Counting | Per-position vote counts as a sort key |
+| 1367 | [Linked List in Binary Tree](1367-linked-list-in-binary-tree/solution.md) | Medium | Linked List, Tree, Depth-First Search, Binary Tree | KMP automaton carried down a tree DFS |
+| 1371 | [Find the Longest Substring Containing Vowels in Even Counts](1371-find-the-longest-substring-containing-vowels-in-even-counts/solution.md) | Medium | Hash Table, String, Bit Manipulation, Prefix Sum | Prefix parity bitmask with first-occurrence table |
+| 1372 | [Longest ZigZag Path in a Binary Tree](1372-longest-zigzag-path-in-a-binary-tree/solution.md) | Medium | Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees | Top-down DFS carrying the zigzag length for each last direction |
+| 1375 | [Number of Times Binary String Is Prefix-Aligned](1375-number-of-times-binary-string-is-prefix-aligned/solution.md) | Medium | Array | Running prefix maximum |
+| 1376 | [Time Needed to Inform All Employees](1376-time-needed-to-inform-all-employees/solution.md) | Medium | Tree, Depth-First Search, Breadth-First Search | DFS over the management tree |
+| 1381 | [Design a Stack With Increment Operation](1381-design-a-stack-with-increment-operation/solution.md) | Medium | Array, Stack, Design | Lazy increments on an array stack |
+| 1382 | [Balance a Binary Search Tree](1382-balance-a-binary-search-tree/solution.md) | Medium | Divide and Conquer, Greedy, Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order to a sorted list, then rebuild from the middle out |
+| 1386 | [Cinema Seat Allocation](1386-cinema-seat-allocation/solution.md) | Medium | Array, Hash Table, Greedy, Bit Manipulation | Per-row bitmask of reserved seats |
+| 1387 | [Sort Integers by The Power Value](1387-sort-integers-by-the-power-value/solution.md) | Medium | Dynamic Programming, Memoization, Sorting | Memoized Collatz steps and custom sort |
+| 1390 | [Four Divisors](1390-four-divisors/solution.md) | Medium | Array, Math, Prime Factorization, Sieve Theory | Divisor enumeration up to the square root |
+| 1391 | [Check if There is a Valid Path in a Grid](1391-check-if-there-is-a-valid-path-in-a-grid/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | DFS with two-way connection check |
+| 1395 | [Count Number of Teams](1395-count-number-of-teams/solution.md) | Medium | Array, Dynamic Programming, Binary Indexed Tree, Segment Tree | Fix the middle element and count both sides |
+| 1396 | [Design Underground System](1396-design-underground-system/solution.md) | Medium | Hash Table, String, Design | Two hash maps: open trips and running totals per route |
+| 1400 | [Construct K Palindrome Strings](1400-construct-k-palindrome-strings/solution.md) | Medium | Hash Table, String, Greedy, Counting | Count letters with odd frequency |

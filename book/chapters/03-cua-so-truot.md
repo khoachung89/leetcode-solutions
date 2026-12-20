@@ -65,6 +65,8 @@ flowchart TD
 | 1234 | [Replace the Substring for Balanced String](#p1234) | Trung bình | Shortest window whose outside stays within quota |
 | 1248 | [Count Number of Nice Subarrays](#p1248) | Trung bình | Prefix counts of odd numbers |
 | 1297 | [Maximum Number of Occurrences of a Substring](#p1297) | Trung bình | Fixed window of minSize plus a substring count map |
+| 1343 | [Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](#p1343) | Trung bình | Fixed-size sliding window sum |
+| 1358 | [Number of Substrings Containing All Three Characters](#p1358) | Trung bình | Count by right end using the last position of each letter |
 
 ---
 
@@ -1019,10 +1021,10 @@ flowchart LR
 
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [1338. Reduce Array Size to The Half](11-tham-lam.md#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [480. Sliding Window Median](#p0480) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
-- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window, Sorting)
 
 ---
 
@@ -2535,6 +2537,171 @@ flowchart LR
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187): đếm chuỗi con độ dài cố định xuất hiện nhiều lần, có thể dùng mã hóa bit thay chuỗi.
 - [438. Find All Anagrams in a String](#p0438): cửa sổ trượt cố định với mảng tần suất 26 chữ cái.
 - [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044): chuỗi con lặp dài nhất, kết hợp tìm kiếm nhị phân với băm cuộn.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p1343"></a>1343. Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold
+
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/) · [Lời giải 4 ngôn ngữ](../../medium/1343-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/)
+
+### Bài toán hỏi gì
+
+Đếm số đoạn con liên tiếp có đúng `k` phần tử mà trung bình cộng không nhỏ hơn một ngưỡng cho trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí bắt đầu, cộng lại `k` phần tử. Tổng chi phí O(n·k), có thể tới 10¹⁰ phép tính.
+- **Bỏ phép chia:** "trung bình ≥ ngưỡng" tương đương "tổng ≥ k · ngưỡng". So sánh số nguyên, không dính sai số số thực.
+- **Quan sát then chốt:** hai cửa sổ liền nhau chung nhau `k − 1` phần tử. Tổng cửa sổ mới = tổng cũ + phần tử vừa vào − phần tử vừa ra. Mỗi lần trượt chỉ tốn O(1).
+- Đây là mẫu **cửa sổ trượt kích thước cố định**, đơn giản nhất trong họ cửa sổ trượt.
+
+### Kiến thức cần có trước
+
+- Mảng, vòng lặp, tổng.
+- Cửa sổ trượt cơ bản, ví dụ [643. Maximum Average Subarray I](#p0643).
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [2,2,2,2,5,5,5,8]`, `k = 3`, ngưỡng 4, cần tổng ≥ 12:
+
+```mermaid
+flowchart LR
+    W1["[2,2,2] tổng 6"] -- "+2 −2" --> W2["[2,2,2] tổng 6"]
+    W2 -- "+5 −2" --> W3["[2,2,5] tổng 9"]
+    W3 -- "+5 −2" --> W4["[2,5,5] tổng 12 ✓"]
+    W4 -- "+5 −2" --> W5["[5,5,5] tổng 15 ✓"]
+    W5 -- "+8 −5" --> W6["[5,5,8] tổng 18 ✓"]
+```
+
+Ba cửa sổ đạt, đáp án 3. Mỗi mũi tên chỉ là một phép cộng và một phép trừ.
+
+```mermaid
+flowchart TD
+    I["target = k · threshold<br/>window = tổng k phần tử đầu"] --> C1{"window ≥ target?"}
+    C1 -- "Có" --> A1["count++"] --> L
+    C1 -- "Không" --> L["i = k"]
+    L --> Q{"i < n?"}
+    Q -- "Có" --> S["window += arr[i] − arr[i − k]"] --> C2{"window ≥ target?"}
+    C2 -- "Có" --> A2["count++"] --> N["i++"] --> Q
+    C2 -- "Không" --> N
+    Q -- "Không" --> R(["Trả về count"])
+```
+
+### Các bước giải
+
+1. Tính `target = k · threshold`.
+2. Cộng `k` phần tử đầu; đếm nếu đạt.
+3. Với `i` từ `k` tới cuối: cộng `arr[i]`, trừ `arr[i − k]`, đếm nếu đạt.
+4. Trả về số đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử vào và ra cửa sổ một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Biến điều kiện về trung bình thành điều kiện về tổng để tránh phép chia và số thực.
+- Mẫu cửa sổ trượt cố định: khởi tạo cửa sổ đầu, rồi "vào một, ra một".
+- Chú ý tràn số: `k · threshold` và tổng cửa sổ có thể lớn, C# dùng `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [643. Maximum Average Subarray I](#p0643): cùng cửa sổ cố định, nhưng tìm trung bình lớn nhất.
+- [1456. Maximum Number of Vowels in a Substring of Given Length](https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/): cửa sổ cố định trên chuỗi, đếm nguyên âm.
+- [2090. K Radius Subarray Averages](https://leetcode.com/problems/k-radius-subarray-averages/): tính trung bình cửa sổ tại mọi tâm.
+- [239. Sliding Window Maximum](#p0239): cửa sổ cố định nhưng cần giá trị lớn nhất, phải dùng hàng đợi đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Sliding Window)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Sliding Window)
+- [220. Contains Duplicate III](#p0220) (Array, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Sliding Window)
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Sliding Window)
+
+---
+
+## <a id="p1358"></a>1358. Number of Substrings Containing All Three Characters
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/) · [Lời giải 4 ngôn ngữ](../../medium/1358-number-of-substrings-containing-all-three-characters/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chỉ gồm các chữ `a`, `b`, `c`. Đếm số chuỗi con (liên tiếp) chứa **mỗi** chữ trong ba chữ ấy ít nhất một lần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp đầu, cuối rồi kiểm tra: O(n²) chuỗi con, mỗi chuỗi kiểm tra thêm chi phí. Với n = 5 · 10⁴ là quá chậm.
+- **Quan sát đơn điệu:** nếu `s[j..i]` đã chứa đủ ba chữ thì mọi chuỗi con **dài hơn về bên trái** `s[j'..i]` với `j' < j` cũng chứa đủ. Tính chất "đã đủ thì mở rộng vẫn đủ" là dấu hiệu của **cửa sổ trượt** dạng "ít nhất".
+- **Câu hỏi mấu chốt:** cố định điểm cuối `i`. Điểm đầu `j` xa nhất về bên phải mà vẫn đủ ba chữ là ở đâu? Chuỗi `s[j..i]` chứa chữ `a` khi và chỉ khi `j ≤ last[a]` (vị trí xuất hiện gần nhất của `a` tính đến `i`). Cần cả ba chữ, nên điều kiện là `j ≤ min(last[a], last[b], last[c])`.
+- Vậy số chuỗi con tốt kết thúc tại `i` là **`min(last) + 1`** (các điểm đầu từ 0 tới `min(last)`). Nếu một chữ chưa xuất hiện, `last` của nó là -1 và công thức tự cho 0. Không cần con trỏ trái tường minh, không cần vòng lặp lồng nhau.
+- Đây chính là cửa sổ trượt, chỉ là vị trí con trỏ trái được tính thẳng bằng `min(last)`.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt và tính đơn điệu khi mở rộng/thu hẹp cửa sổ, như [3. Longest Substring Without Repeating Characters](#p0003) và [76. Minimum Window Substring](#p0076).
+- Kỹ thuật **đếm theo điểm cuối**: tổng số đối tượng = tổng theo từng điểm cuối `i`.
+
+### Ý tưởng và sơ đồ
+
+Vết chạy với `s = "abcabc"`:
+
+```mermaid
+flowchart LR
+    I0["i = 0 'a'<br/>last = (0, -1, -1)<br/>+0"] --> I1["i = 1 'b'<br/>last = (0, 1, -1)<br/>+0"]
+    I1 --> I2["i = 2 'c'<br/>last = (0, 1, 2)<br/>+1"]
+    I2 --> I3["i = 3 'a'<br/>last = (3, 1, 2)<br/>+2"]
+    I3 --> I4["i = 4 'b'<br/>last = (3, 4, 2)<br/>+3"]
+    I4 --> I5["i = 5 'c'<br/>last = (3, 4, 5)<br/>+4"]
+    I5 --> R(["Tổng 10"])
+```
+
+Tại `i = 4`, `min(last) = 2`: các điểm đầu 0, 1, 2 đều cho chuỗi con chứa đủ (`"abcab"`, `"bcab"`, `"cab"`), còn điểm đầu 3 thì `"ab"` thiếu `c`.
+
+```mermaid
+flowchart TD
+    A["Đọc s[i], cập nhật last[s[i]] = i"] --> B["m = min(last[a], last[b], last[c])"]
+    B --> C{"m = -1?"}
+    C -- "Có: còn thiếu chữ" --> D["cộng 0"]
+    C -- "Không" --> E["cộng m + 1<br/>(điểm đầu 0..m)"]
+    D --> F["i = i + 1"]
+    E --> F
+```
+
+### Các bước giải
+
+1. Khởi tạo `last = [-1, -1, -1]`, `total = 0`.
+2. Với mỗi `i`: gán `last[s[i]] = i`, rồi cộng `min(last) + 1` vào `total`.
+3. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt, mỗi bước O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài "đếm chuỗi con thỏa điều kiện **ít nhất**" thường giải bằng: cố định điểm cuối, tìm điểm đầu xa nhất còn hợp lệ, cộng số điểm đầu.
+- Lưu **vị trí xuất hiện gần nhất** của từng ký tự là cách nhanh để biết cửa sổ ngắn nhất kết thúc tại `i` chứa đủ ký tự.
+- Mẹo liên quan: "đúng K" = "ít nhất K" − "ít nhất K + 1" (hoặc "nhiều nhất K" − "nhiều nhất K − 1").
+- Kết quả có thể tới khoảng 1,25 · 10⁹, vẫn vừa `int` 32 bit nhưng sát giới hạn; với ràng buộc lớn hơn phải dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự cho trước.
+- [992. Subarrays with K Different Integers](#p0992): đếm đoạn có đúng K giá trị khác nhau bằng hiệu hai lần đếm "nhiều nhất".
+- [1248. Count Number of Nice Subarrays](#p1248): cùng mẫu đếm theo điểm cuối với điều kiện "đúng K".
 
 ### Bài liên quan (cùng tag)
 

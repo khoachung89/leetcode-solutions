@@ -105,6 +105,13 @@ flowchart TD
 | 1221 | [Split a String in Balanced Strings](#p1221) | Dễ | Greedy cut whenever the running balance hits zero |
 | 1233 | [Remove Sub-Folders from the Filesystem](#p1233) | Trung bình | Sort, then compare with the last kept folder plus a slash |
 | 1247 | [Minimum Swaps to Make Strings Equal](#p1247) | Trung bình | Count the two kinds of mismatch and pair them greedily |
+| 1309 | [Decrypt String from Alphabet to Integer Mapping](#p1309) | Dễ | Left-to-right scan, look two characters ahead for '#' |
+| 1316 | [Distinct Echo Substrings](#p1316) | Khó | Longest-common-prefix DP with first-occurrence test |
+| 1324 | [Print Words Vertically](#p1324) | Trung bình | Column-wise simulation with right trim |
+| 1328 | [Break a Palindrome](#p1328) | Trung bình | Greedy: first non-'a' in the left half, else last char to 'b' |
+| 1374 | [Generate a String With Characters That Have Odd Counts](#p1374) | Dễ | Parity case split: n of one letter, or n - 1 of one and 1 of another |
+| 1392 | [Longest Happy Prefix](#p1392) | Khó | KMP prefix function |
+| 1400 | [Construct K Palindrome Strings](#p1400) | Trung bình | Count letters with odd frequency |
 
 ---
 
@@ -431,7 +438,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [459. Repeated Substring Pattern](#p0459): dùng `lps[m-1]` để biết chuỗi có lặp từ một khối nhỏ hơn không.
-- [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): đáp án chính là `lps` của phần tử cuối.
+- [1392. Longest Happy Prefix](#p1392): đáp án chính là `lps` của phần tử cuối.
 - [214. Shortest Palindrome](#p0214): chạy hàm tiền tố trên `s + '#' + reverse(s)`.
 - [686. Repeated String Match](#p0686): lặp văn bản đủ số lần rồi tìm mẫu, kết hợp với so khớp nhanh.
 
@@ -440,9 +447,9 @@ flowchart TD
 - [686. Repeated String Match](#p0686) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 - [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (String, String Matching, Two Pointers)
-- [1044. Longest Duplicate Substring](#p1044) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 
 ---
 
@@ -937,12 +944,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1324. Print Words Vertically](#p1324) (Array, Simulation, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [43. Multiply Strings](#p0043) (Simulation, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
 - [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
-- [67. Add Binary](#p0067) (Simulation, String)
 
 ---
 
@@ -1010,19 +1017,19 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 
 ### Bài nâng cao gợi ý
 
-- [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): chính là giá trị cuối của hàm thất bại, luyện KMP thuần túy.
+- [1392. Longest Happy Prefix](#p1392): chính là giá trị cuối của hàm thất bại, luyện KMP thuần túy.
 - [459. Repeated Substring Pattern](#p0459): dùng hàm thất bại để phát hiện chu kỳ của chuỗi.
 - [336. Palindrome Pairs](#p0336): ghép hai từ thành palindrome, phải xét tiền tố và hậu tố đối xứng của từng từ.
 - [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm mọi đoạn đối xứng, cửa ngõ vào thuật toán Manacher.
 
 ### Bài liên quan (cùng tag)
 
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Z Algorithm)
-- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Hash Function, Rolling Hash, String)
 
 ---
 
@@ -1775,16 +1782,16 @@ flowchart TD
 - [28. Find the Index of the First Occurrence in a String](#p0028): bài tìm chuỗi con, nơi KMP và hàm tiền tố xuất hiện lần đầu.
 - [214. Shortest Palindrome](#p0214): dùng hàm tiền tố trên `s + '#' + đảo(s)` để tìm tiền tố đối xứng dài nhất.
 - [686. Repeated String Match](#p0686): lặp một chuỗi bao nhiêu lần để chứa chuỗi kia, kết hợp tìm mẫu.
-- [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): hỏi thẳng đường biên dài nhất, chính là `pi[n - 1]`.
+- [1392. Longest Happy Prefix](#p1392): hỏi thẳng đường biên dài nhất, chính là `pi[n - 1]`.
 
 ### Bài liên quan (cùng tag)
 
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (String, Z Algorithm)
 - [796. Rotate String](#p0796) (String, String Matching)
-- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (String, String Matching)
 
 ---
 
@@ -2698,9 +2705,9 @@ flowchart TD
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 - [1044. Longest Duplicate Substring](#p1044) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
-- [796. Rotate String](#p0796) (String, String Matching)
 
 ---
 
@@ -3294,7 +3301,7 @@ flowchart TD
 - [459. Repeated Substring Pattern](#p0459) (String, String Matching)
 - [686. Repeated String Match](#p0686) (String, String Matching)
 - [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (String, String Matching)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [1392. Longest Happy Prefix](#p1392) (String, String Matching)
 
 ---
 
@@ -4792,17 +4799,17 @@ flowchart TD
 
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187): cùng ý tưởng cửa sổ băm nhưng độ dài cố định, bài khởi động tốt.
 - [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718): tìm đoạn chung dài nhất của hai mảng, giải bằng DP hoặc nhị phân kèm rolling hash.
-- [1316. Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/): đếm chuỗi con dạng `aa` bằng băm tiền tố.
+- [1316. Distinct Echo Substrings](#p1316): đếm chuỗi con dạng `aa` bằng băm tiền tố.
 - [214. Shortest Palindrome](#p0214): một ứng dụng khác của băm chuỗi (hoặc KMP).
 
 ### Bài liên quan (cùng tag)
 
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, Hash Function, Rolling Hash, Sliding Window, String, Z Algorithm)
+- [1316. Distinct Echo Substrings](#p1316) (Hash Function, Rolling Hash, String, Suffix Array, Suffix Automaton, Suffix Tree)
 - [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Binary Search, Hash Function, Rolling Hash, Sliding Window)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String, Z Algorithm)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
-- [686. Repeated String Match](#p0686) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
-- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Hash Function, Rolling Hash, String)
 
 ---
 
@@ -5102,7 +5109,7 @@ Cả hai đường đều dài 9 bước, nhưng chỉ đường "trái trước
 
 ### Bài nâng cao gợi ý
 
-- [1320. Minimum Distance to Type a Word Using Two Fingers](https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/): cùng kiểu bảng chữ và khoảng cách Manhattan, nhưng hai ngón tay nên cần quy hoạch động.
+- [1320. Minimum Distance to Type a Word Using Two Fingers](10-quy-hoach-dong.md#p1320): cùng kiểu bảng chữ và khoảng cách Manhattan, nhưng hai ngón tay nên cần quy hoạch động.
 - [514. Freedom Trail](10-quy-hoach-dong.md#p0514): gõ chữ bằng vòng xoay, chọn vị trí tối ưu bằng quy hoạch động.
 - [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874): mô phỏng di chuyển trên lưới có vật cản.
 - [657. Robot Return to Origin](#p0657): bài nhập môn về chuỗi lệnh U/D/L/R.
@@ -5188,9 +5195,9 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1392. Longest Happy Prefix](https://leetcode.com/problems/longest-happy-prefix/): tìm biên dài nhất của chuỗi bằng hàm tiền tố hoặc băm cuộn.
+- [1392. Longest Happy Prefix](#p1392): tìm biên dài nhất của chuỗi bằng hàm tiền tố hoặc băm cuộn.
 - [214. Shortest Palindrome](#p0214): dùng tiền tố/hậu tố khớp nhau (KMP) để tìm tiền tố đối xứng dài nhất.
-- [1316. Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/): băm cuộn để so sánh hai nửa chuỗi con trong O(1).
+- [1316. Distinct Echo Substrings](#p1316): băm cuộn để so sánh hai nửa chuỗi con trong O(1).
 - [28. Find the Index of the First Occurrence in a String](#p0028): nền tảng so khớp chuỗi, nơi KMP xuất hiện lần đầu.
 
 ### Bài liên quan (cùng tag)
@@ -5456,11 +5463,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Greedy, String)
+- [1400. Construct K Palindrome Strings](#p1400) (Counting, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
 - [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
-- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, String)
 
 ---
 
@@ -5622,3 +5629,584 @@ Ví dụ `s1 = "xxxy"`, `s2 = "yyyx"`: `xy = 3`, `yx = 1`. Ghép một cặp `x/
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [67. Add Binary](#p0067) (Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Math, String)
+
+---
+
+## <a id="p1309"></a>1309. Decrypt String from Alphabet to Integer Mapping
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/decrypt-string-from-alphabet-to-integer-mapping/) · [Lời giải 4 ngôn ngữ](../../easy/1309-decrypt-string-from-alphabet-to-integer-mapping/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm chữ số và ký tự `#` mã hóa các chữ cái thường: một chữ số `1` đến `9` ứng với `a` đến `i`, còn hai chữ số kèm `#` phía sau (`10#` đến `26#`) ứng với `j` đến `z`. Hãy giải mã chuỗi.
+
+### Cách nghĩ
+
+- **Chỗ khó duy nhất:** khi gặp chữ số `1`, ta chưa biết nó là chữ `a` hay là chữ số đầu của `1x#`. Đọc tuần tự mà chỉ nhìn ký tự hiện tại thì không phân biệt được.
+- **Quan sát:** mã hai chữ số luôn có `#` nằm **đúng hai vị trí sau** chữ số đầu của nó. Vậy chỉ cần **nhìn trước** `s[i + 2]`: nếu là `#` thì đọc ba ký tự, ngược lại đọc một ký tự. Mỗi quyết định là chắc chắn, không cần quay lui.
+- **Cách tương đương:** đọc **từ phải sang trái**: gặp `#` thì biết ngay hai ký tự trước nó là một mã, còn lại là mã một chữ số; sau đó đảo kết quả.
+- Khác với [91. Decode Ways](10-quy-hoach-dong.md#p0091) (nhiều cách giải mã nên phải đếm bằng DP), ở đây ký tự `#` làm cho mã **không mơ hồ**, nên chỉ cần một lượt quét tham lam.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi bằng chỉ số và nhảy nhiều bước một lúc.
+- Đổi số thành chữ cái bằng mã ký tự: `chr(ord('a') + k - 1)`.
+- So sánh với [91. Decode Ways](10-quy-hoach-dong.md#p0091) để hiểu khi nào giải mã cần DP, khi nào chỉ cần quét.
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi vị trí `i`:
+
+```mermaid
+flowchart TD
+    A["Đứng ở vị trí i"] --> Q{"i + 2 < n và s[i+2] == '#'?"}
+    Q -- "Có" --> T["mã = s[i..i+1] (10 đến 26)<br/>i = i + 3"]
+    Q -- "Không" --> O["mã = s[i] (1 đến 9)<br/>i = i + 1"]
+    T --> W["Thêm chữ cái thứ 'mã'"]
+    O --> W
+    W --> E{"i < n?"}
+    E -- "Còn" --> A
+    E -- "Hết" --> R(["Ghép kết quả"])
+```
+
+Thử với `s = "10#11#12"`:
+
+```mermaid
+flowchart LR
+    S0["i=0: s[2]='#'<br/>mã 10 → j"] --> S1["i=3: s[5]='#'<br/>mã 11 → k"]
+    S1 --> S2["i=6: s[8] không có<br/>mã 1 → a"]
+    S2 --> S3["i=7: s[9] không có<br/>mã 2 → b"]
+    S3 --> R(["'jkab'"])
+```
+
+Lưu ý ở `i = 6`, ký tự `1` không phải đầu của mã `12` vì sau `12` không có `#`.
+
+### Các bước giải
+
+1. Đặt `i = 0`, danh sách kết quả rỗng.
+2. Nếu `i + 2 < n` và `s[i + 2] == '#'`: mã là hai chữ số `s[i]s[i+1]`, tăng `i` thêm 3.
+3. Ngược lại: mã là `s[i]`, tăng `i` thêm 1.
+4. Thêm chữ cái `'a' + mã - 1`; lặp tới hết chuỗi rồi ghép lại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đọc một lần.
+- **Bộ nhớ:** O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Kỹ thuật **nhìn trước (lookahead)** cố định một vài ký tự giúp phân tích chuỗi không mơ hồ chỉ bằng một lượt.
+- Khi ký hiệu kết thúc nằm **sau** mã, duyệt **ngược** thường tự nhiên hơn.
+- Kiểm tra biên `i + 2 < n` trước khi truy cập để không vượt chỉ số.
+- Trong ngôn ngữ có chuỗi bất biến, gom vào danh sách hoặc `StringBuilder` rồi ghép một lần, tránh nối chuỗi O(n²).
+
+### Bài nâng cao gợi ý
+
+- [91. Decode Ways](10-quy-hoach-dong.md#p0091): giải mã số thành chữ khi **không** có dấu phân cách, phải đếm số cách bằng DP.
+- [394. Decode String](07-ngan-xep.md#p0394): giải mã có lồng nhau, cần stack.
+- [1313. Decompress Run-Length Encoded List](01-mang-va-bang-bam.md#p1313): một dạng giải nén đơn giản khác, đọc theo cặp.
+- [443. String Compression](02-hai-con-tro.md#p0443): chiều ngược lại, nén chuỗi tại chỗ.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p1316"></a>1316. Distinct Echo Substrings
+
+**Độ khó:** Khó · **Tag:** String, Trie, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-echo-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/1316-distinct-echo-substrings/)
+
+### Bài toán hỏi gì
+
+Đếm số chuỗi con **khác nhau** (không rỗng) của một chuỗi mà có dạng `xx`, tức là một chuỗi `x` nào đó viết lặp lại hai lần liền nhau. Cùng một nội dung xuất hiện ở nhiều vị trí chỉ tính một lần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí bắt đầu `i` và mọi nửa độ dài `L`, so sánh hai nửa ký tự-theo-ký tự, rồi bỏ chuỗi tìm được vào một tập hợp. Có O(n²) cặp `(i, L)`, mỗi lần so sánh và băm chuỗi tốn O(n), tổng O(n³): với `n = 2000` là quá chậm, nhất là với chuỗi như `"aaaa..."`.
+- Có **hai câu hỏi** tách biệt cần trả lời nhanh:
+  1. `text[i : i + 2L]` có phải dạng `xx` không?
+  2. Nếu có, nội dung này đã được đếm ở một vị trí trước đó chưa?
+- **Chìa khóa:** cả hai câu hỏi đều quy về **độ dài tiền tố chung dài nhất** (LCP) của hai hậu tố. Gọi `lcp(i, j)` là số ký tự đầu trùng nhau của `text[i:]` và `text[j:]`.
+  1. Hai nửa bằng nhau khi và chỉ khi `lcp(i, i + L) ≥ L`.
+  2. Chuỗi con độ dài `m` bắt đầu ở `p` đã xuất hiện trước đó khi và chỉ khi có `q < p` với `lcp(q, p) ≥ m`. Vậy chỉ cần biết `best[p] = max lcp(q, p)` trên mọi `q < p`: nó là **lần xuất hiện đầu tiên** khi `best[p] < m`. Chỉ đếm lần xuất hiện đầu tiên thì mỗi nội dung được đếm đúng một lần.
+- `lcp` có công thức quy hoạch động rất gọn: nếu `text[i] == text[j]` thì `lcp(i, j) = lcp(i + 1, j + 1) + 1`, ngược lại bằng 0. Hàng `i` chỉ phụ thuộc hàng `i + 1`, nên chỉ cần giữ hai mảng, bộ nhớ O(n).
+- Nhiều lời giải dùng **băm lăn** (rolling hash); cách LCP ở đây chậm ngang bằng nhưng **tất định**, không có rủi ro va chạm băm.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên hai chỉ số và kỹ thuật giữ hai hàng để tiết kiệm bộ nhớ, như trong [72. Edit Distance](10-quy-hoach-dong.md#p0072).
+- Khái niệm hậu tố, tiền tố chung dài nhất.
+- (Tùy chọn) Băm lăn để so sánh chuỗi con trong O(1).
+
+### Ý tưởng và sơ đồ
+
+Với `text = "abab"`: `lcp(0, 2) = 2` (cả hai hậu tố bắt đầu bằng `"ab"`). Lấy `i = 0`, `L = 2`: `lcp(0, 2) = 2 ≥ 2` nên `"abab"` là dạng `xx`, và vì `best[0] = 0 < 4` nó là lần đầu xuất hiện.
+
+```mermaid
+flowchart TD
+    A["Xét i, L với i + 2L ≤ n"] --> B{"lcp(i, i + L) ≥ L?"}
+    B -- "Không" --> N["Không phải dạng xx"]
+    B -- "Có" --> C{"best[i] < 2L?"}
+    C -- "Không" --> D["Đã xuất hiện ở vị trí sớm hơn<br/>bỏ qua"]
+    C -- "Có" --> E(["Lần đầu xuất hiện: đếm + 1"])
+```
+
+Hàng `lcp` được tính từ dưới lên, mỗi ô dựa vào ô chéo dưới-phải:
+
+```mermaid
+flowchart LR
+    R1["Hàng i + 1<br/>lcp(i+1, j+1)"] -- "nếu text[i] == text[j]: + 1" --> R0["Hàng i<br/>lcp(i, j)"]
+    R0 -- "cập nhật" --> B["best[j] = max(best[j], lcp(i, j))"]
+```
+
+Vì `best[i]` cần mọi hàng `q < i` mà ta lại đi từ dưới lên, lời giải chạy **hai lượt**: lượt 1 tính xong mảng `best`, lượt 2 tính lại các hàng và đếm.
+
+Ví dụ `"aaaa"`: các chuỗi dạng `xx` là `"aa"` (ở 0, 1, 2) và `"aaaa"` (ở 0). Ở vị trí 1, `best[1] = lcp(0, 1) = 3 ≥ 2` nên `"aa"` không bị đếm lại. Đáp án là 2.
+
+### Các bước giải
+
+1. Lượt 1: với `i` từ `n - 1` về 0, tính hàng `lcp(i, ·)` từ hàng trước; với mỗi `j > i`, cập nhật `best[j]`.
+2. Lượt 2: tính lại các hàng theo cùng thứ tự. Với hàng `i` và mỗi `L` sao cho `i + 2L ≤ n`, nếu `lcp(i, i + L) ≥ L` và `best[i] < 2L` thì tăng biến đếm.
+3. Trả về biến đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): hai lượt qua mọi cặp `i < j`, cộng O(n) giá trị `L` cho mỗi `i`.
+- **Bộ nhớ:** O(n): hai hàng `lcp` và mảng `best`.
+
+### Sau bài này bạn nên biết
+
+- **Đếm phần tử khác nhau** không nhất thiết cần tập hợp: chỉ đếm "lần xuất hiện đầu tiên" là một mẹo chống trùng rất mạnh.
+- Bảng LCP giữa mọi cặp hậu tố là công cụ đa năng: kiểm tra chuỗi lặp, so sánh chuỗi con, tìm chuỗi con lặp lại dài nhất.
+- Khi một hàng DP chỉ phụ thuộc hàng kề, hãy nén về hai mảng; nếu cần thông tin "tổng hợp từ mọi hàng", cân nhắc chạy hai lượt.
+- Băm lăn nhanh và phổ biến, nhưng nhớ rằng nó có xác suất va chạm; lời giải tất định đôi khi đáng giá hơn.
+
+### Bài nâng cao gợi ý
+
+- [459. Repeated Substring Pattern](#p0459): kiểm tra cả chuỗi có phải một mẫu lặp nhiều lần hay không, bước đệm cho tư duy "chuỗi lặp".
+- [1044. Longest Duplicate Substring](#p1044): tìm chuỗi con xuất hiện ít nhất hai lần dài nhất, cần băm lăn kết hợp tìm kiếm nhị phân hoặc mảng hậu tố.
+- [1461. Check If a String Contains All Binary Codes of Size K](https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/): đếm chuỗi con khác nhau có độ dài cố định, luyện kỹ năng mã hóa cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Suffix Array, Suffix Automaton, Suffix Tree)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
+- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String)
+- [336. Palindrome Pairs](#p0336) (Hash Function, String, Trie)
+- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Hash Function, Rolling Hash, String)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String)
+
+---
+
+## <a id="p1324"></a>1324. Print Words Vertically
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/print-words-vertically/) · [Lời giải 4 ngôn ngữ](../../medium/1324-print-words-vertically/)
+
+### Bài toán hỏi gì
+
+Cho một câu gồm các từ cách nhau bởi dấu cách. Viết mỗi từ theo chiều dọc thành một cột (giữ thứ tự các từ), rồi trả về danh sách các hàng đọc từ trái sang phải. Từ ngắn để lại khoảng trống bằng dấu cách, nhưng không hàng nào được kết thúc bằng dấu cách.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: không có thuật toán ẩn, cái khó nằm ở việc mô tả chính xác đầu ra.
+- **Câu hỏi đúng:** hàng thứ `i` của kết quả gồm những gì? Đó là **chữ cái thứ `i` của từng từ**, theo thứ tự từ. Từ nào không đủ dài thì góp một dấu cách. Nói cách khác, ta đang **chuyển vị** một ma trận ký tự có các hàng dài ngắn khác nhau.
+- Số hàng của kết quả bằng độ dài từ dài nhất.
+- **Chi tiết dễ sai:** dấu cách ở giữa hàng là bắt buộc (giữ đúng cột cho các từ phía sau), còn dấu cách ở cuối hàng thì phải bỏ. Dấu cách cuối hàng chỉ đến từ các từ ngắn nằm ở cuối câu, nên chỉ cần **cắt khoảng trắng bên phải** mỗi hàng sau khi dựng xong.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi thành các từ (`split`).
+- Duyệt ma trận theo cột thay vì theo hàng (chuyển vị).
+- Hàm cắt khoảng trắng bên phải: `rstrip` trong Python, `TrimEnd` trong C#, biểu thức chính quy `/ +$/` trong JS/TS.
+
+### Ý tưởng và sơ đồ
+
+Với câu `"TO BE OR NOT TO BE"`, xếp các từ thành cột:
+
+```mermaid
+flowchart LR
+    W["Các từ: TO, BE, OR, NOT, TO, BE<br/>độ dài lớn nhất = 3"] --> R0["Hàng 0: chữ đầu mỗi từ<br/>'TBONTB'"]
+    W --> R1["Hàng 1: chữ thứ hai<br/>'OEROOE'"]
+    W --> R2["Hàng 2: chỉ NOT có chữ thứ ba<br/>'   T  ' → cắt phải → '   T'"]
+```
+
+Quy trình dựng một hàng:
+
+```mermaid
+flowchart TD
+    A["Hàng i, chuỗi rỗng"] --> B["Lấy từ kế tiếp w"]
+    B --> C{"i < len(w)?"}
+    C -- "Có" --> D["Thêm w[i]"]
+    C -- "Không" --> E["Thêm dấu cách"]
+    D --> F{"Còn từ?"}
+    E --> F
+    F -- "Còn" --> B
+    F -- "Hết" --> G(["Cắt dấu cách bên phải, thêm vào kết quả"])
+```
+
+Để ý hàng 2: ba dấu cách đầu phải giữ nguyên, vì nhờ chúng chữ `T` mới nằm đúng cột của từ `NOT`.
+
+### Các bước giải
+
+1. Tách câu thành danh sách từ; tính `h` = độ dài từ dài nhất.
+2. Với mỗi `i` từ 0 đến `h - 1`: dựng hàng bằng cách lấy `w[i]` hoặc dấu cách cho từng từ `w`.
+3. Cắt các dấu cách ở cuối hàng rồi thêm vào kết quả.
+4. Trả về danh sách các hàng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(w · h), với `w` là số từ và `h` là độ dài từ dài nhất.
+- **Bộ nhớ:** O(w · h) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "in theo kiểu lạ" thực chất là **chuyển vị** hoặc duyệt ma trận theo thứ tự khác; hãy xác định công thức cho phần tử ở hàng `i`, cột `j`.
+- Xử lý điều kiện "không có khoảng trắng thừa" **sau cùng** thường đơn giản hơn là cố tránh nó trong lúc dựng.
+- Dùng `StringBuilder` (C#) hoặc `join` (Python, JS) để nối chuỗi trong vòng lặp, tránh tạo chuỗi mới liên tục.
+
+### Bài nâng cao gợi ý
+
+- [6. Zigzag Conversion](#p0006): sắp lại ký tự theo hình zigzag, cũng là bài tìm công thức hàng cho từng ký tự.
+- [498. Diagonal Traverse](12-ma-tran-khoang-mo-phong.md#p0498): duyệt ma trận theo đường chéo, luyện cách đổi thứ tự duyệt.
+- [68. Text Justification](#p0068): căn đều văn bản, mô phỏng chuỗi với nhiều quy tắc về khoảng trắng hơn hẳn.
+
+### Bài liên quan (cùng tag)
+
+- [68. Text Justification](#p0068) (Array, Simulation, String)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [43. Multiply Strings](#p0043) (Simulation, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+
+---
+
+## <a id="p1328"></a>1328. Break a Palindrome
+
+**Độ khó:** Trung bình · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/break-a-palindrome/) · [Lời giải 4 ngôn ngữ](../../medium/1328-break-a-palindrome/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi đối xứng (palindrome) gồm chữ thường. Hãy đổi **đúng một** ký tự để chuỗi không còn đối xứng, và chuỗi kết quả phải nhỏ nhất theo thứ tự từ điển. Nếu không làm được thì trả về chuỗi rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí `i` và mọi chữ cái `c`, tạo chuỗi mới, kiểm tra có còn đối xứng không, giữ chuỗi nhỏ nhất. Mất O(26 · n²). Đúng nhưng thừa.
+- **Muốn nhỏ nhất theo từ điển thì nghĩ gì?** Chuỗi nhỏ hơn khi ký tự **đầu tiên khác nhau** nhỏ hơn. Vậy ta muốn hạ một ký tự càng sớm càng tốt, và hạ xuống mức thấp nhất là `'a'`.
+- **Câu hỏi then chốt:** đổi ở đâu thì chắc chắn phá được tính đối xứng? Nếu đổi ở nửa trái, ký tự đối xứng bên phải vẫn giữ giá trị cũ, nên chuỗi chắc chắn hết đối xứng. Riêng **ký tự giữa** của chuỗi độ dài lẻ là ảnh gương của chính nó: đổi nó thì chuỗi vẫn đối xứng, nên bỏ qua.
+- **Trường hợp xấu:** nếu nửa trái toàn `'a'` thì không có cách nào làm chuỗi nhỏ hơn. Khi đó buộc phải làm nó lớn hơn, và lớn lên ít nhất là tăng ký tự **cuối cùng** từ `'a'` thành `'b'`.
+- Chuỗi một ký tự luôn đối xứng dù đổi thế nào, nên trả về rỗng.
+
+### Kiến thức cần có trước
+
+- Thứ tự từ điển: so sánh từ ký tự đầu tiên khác nhau.
+- Chuỗi đối xứng và vị trí đối xứng `i ↔ n - 1 - i`, như trong [125. Valid Palindrome](02-hai-con-tro.md#p0125).
+- Tư duy tham lam: chọn thay đổi sớm nhất có lợi.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định của lời giải:
+
+```mermaid
+flowchart TD
+    S["Chuỗi đối xứng độ dài n"] --> L{"n = 1?"}
+    L -- "Có" --> E1(["Trả về chuỗi rỗng"])
+    L -- "Không" --> F{"Nửa trái có ký tự khác 'a'?"}
+    F -- "Có, tại vị trí i đầu tiên" --> A(["Đổi s[i] thành 'a'"])
+    F -- "Không" --> B(["Đổi ký tự cuối thành 'b'"])
+```
+
+Ba ví dụ nhỏ:
+
+```mermaid
+flowchart LR
+    X1["abccba"] --> Y1["vị trí 1 là 'b'<br/>đổi thành 'a'"] --> Z1(["aaccba"])
+    X2["aba"] --> Y2["nửa trái chỉ có 'a'<br/>chữ 'b' ở giữa không tính"] --> Z2(["abb"])
+    X3["aaaa"] --> Y3["nửa trái toàn 'a'"] --> Z3(["aaab"])
+```
+
+Ví dụ `"aba"` cho thấy vì sao phải bỏ qua ký tự giữa: đổi `'b'` thành `'a'` cho `"aaa"`, vẫn đối xứng.
+
+### Các bước giải
+
+1. Nếu độ dài là 1, trả về `""`.
+2. Duyệt `i` từ `0` đến `n/2 - 1`. Gặp ký tự đầu tiên khác `'a'` thì đổi thành `'a'` và trả về.
+3. Nếu không gặp, đổi ký tự cuối thành `'b'` và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), duyệt nửa chuỗi một lần.
+- **Bộ nhớ:** O(n) cho bản sao có thể sửa của chuỗi (chuỗi bất biến trong Python, JS, C#).
+
+### Sau bài này bạn nên biết
+
+- Bài "nhỏ nhất theo từ điển" thường giải bằng tham lam: cải thiện vị trí **sớm nhất** có thể.
+- Với chuỗi đối xứng, chỉ cần xét nửa trái; ký tự giữa của độ dài lẻ là trường hợp đặc biệt.
+- Luôn kiểm tra trường hợp "không thể cải thiện": khi đó chọn cách làm xấu đi **ít nhất** (ở vị trí muộn nhất).
+
+### Bài nâng cao gợi ý
+
+- [680. Valid Palindrome II](02-hai-con-tro.md#p0680): được xóa tối đa một ký tự để thành đối xứng, cũng là tư duy "một thay đổi".
+- [1312. Minimum Insertion Steps to Make a String Palindrome](10-quy-hoach-dong.md#p1312): theo chiều ngược lại, thêm ít ký tự nhất để thành đối xứng, giải bằng quy hoạch động.
+- [5. Longest Palindromic Substring](#p0005): tìm chuỗi con đối xứng dài nhất, luyện thêm cách nhìn vị trí đối xứng.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+- [420. Strong Password Checker](#p0420) (Greedy, String)
+
+---
+
+## <a id="p1374"></a>1374. Generate a String With Characters That Have Odd Counts
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-a-string-with-characters-that-have-odd-counts/) · [Lời giải 4 ngôn ngữ](../../easy/1374-generate-a-string-with-characters-that-have-odd-counts/)
+
+### Bài toán hỏi gì
+
+Tạo một chuỗi gồm đúng `n` chữ cái thường sao cho mỗi chữ cái xuất hiện trong chuỗi đều xuất hiện một **số lẻ** lần. Đáp án nào thỏa cũng được chấp nhận.
+
+### Cách nghĩ
+
+- **Đừng vội tìm kiếm:** bài không cho dữ liệu nào ngoài `n`, và ta được chọn chữ cái tùy ý. Đây là bài **xây dựng**; câu hỏi là *cách chia `n` thành các số lẻ đơn giản nhất là gì?*
+- Chuỗi là tổng các số lần xuất hiện của từng chữ cái, mỗi số phải lẻ. Vậy bài toán thực chất là: **viết `n` thành tổng các số lẻ**.
+- **Quan sát về chẵn lẻ:** tổng của một số lẻ các số lẻ là lẻ, tổng của một số chẵn các số lẻ là chẵn.
+  - `n` lẻ: một số hạng là đủ, chính `n`. Chuỗi là `n` chữ `a`.
+  - `n` chẵn: một chữ cái không đủ (số lần sẽ chẵn). Cần ít nhất hai số hạng lẻ: `(n - 1) + 1`. Chuỗi là `n - 1` chữ `a` rồi một chữ `b`.
+- Không cần đếm, không cần thử: chỉ một phép kiểm tra `n % 2`.
+
+### Kiến thức cần có trước
+
+- Tính chẵn lẻ: lẻ + lẻ = chẵn, chẵn - 1 = lẻ.
+- Tạo chuỗi lặp ký tự (`"a" * k` trong Python, `"a".repeat(k)` trong JS/TS, `new string('a', k)` trong C#).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    N["n"] --> P{"n % 2 == 1?"}
+    P -- "Lẻ" --> O["n lần 'a'<br/>'a' xuất hiện n lần (lẻ)"]
+    P -- "Chẵn" --> E["(n - 1) lần 'a' + 1 lần 'b'<br/>n - 1 lẻ, 1 lẻ"]
+    O --> R(["Trả về chuỗi"])
+    E --> R
+```
+
+Ví dụ cụ thể:
+
+```mermaid
+flowchart LR
+    A["n = 4"] --> A2["'aaab'<br/>a: 3, b: 1"]
+    B["n = 7"] --> B2["'aaaaaaa'<br/>a: 7"]
+    C["n = 2"] --> C2["'ab'<br/>a: 1, b: 1"]
+```
+
+### Các bước giải
+
+1. Nếu `n` lẻ, trả về `n` chữ `'a'`.
+2. Ngược lại, trả về `n - 1` chữ `'a'` nối với một chữ `'b'`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để tạo chuỗi kết quả.
+- **Bộ nhớ:** O(1) ngoài chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "xây dựng" quy về một lập luận **chẵn lẻ** ngắn gọn; hãy viết điều kiện thành phương trình về số lượng trước khi viết code.
+- Đếm số lần xuất hiện và tính chẵn lẻ của chúng là chìa khóa ở nhiều bài chuỗi, đặc biệt các bài về palindrome (một palindrome có tối đa một ký tự xuất hiện lẻ lần).
+- Với `n = 2`, đáp án `"ab"` dùng hai chữ cái khác nhau, mỗi chữ một lần: kiểm tra biên nhỏ cho chắc.
+
+### Bài nâng cao gợi ý
+
+- [1304. Find N Unique Integers Sum up to Zero](05-toan-va-bit.md#p1304): bài xây dựng cùng kiểu, tách trường hợp theo chẵn lẻ của `n`.
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409): dùng chẵn lẻ của số lần xuất hiện để tính độ dài palindrome dài nhất.
+- [1400. Construct K Palindrome Strings](#p1400): số ký tự xuất hiện lẻ lần quyết định có chia được thành `k` palindrome không.
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371): mã hóa chẵn lẻ của số lần xuất hiện thành bitmask, kết hợp tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p1392"></a>1392. Longest Happy Prefix
+
+**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-happy-prefix/) · [Lời giải 4 ngôn ngữ](../../hard/1392-longest-happy-prefix/)
+
+### Bài toán hỏi gì
+
+Tìm chuỗi dài nhất vừa là **tiền tố** vừa là **hậu tố** của `s`, nhưng không được là chính `s`. Nếu không có, trả về chuỗi rỗng. Chuỗi như vậy thường gọi là **biên** (border) của `s`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi độ dài `L` từ `n - 1` xuống 1 và so sánh `s[0..L)` với `s[n-L..n)`. Mỗi phép so sánh O(n), tổng O(n²): với n = 10⁵ là quá chậm, nhất là với chuỗi như `"aaaa...ab"`.
+- **Câu hỏi đúng:** thay vì chỉ hỏi biên của cả chuỗi, hãy hỏi biên của **mọi tiền tố** `s[0..i]`. Đó chính là **hàm tiền tố** `pi[i]` của thuật toán KMP, và nó có thể tính tăng dần.
+- **Vì sao tính tăng dần được:** nếu biên của `s[0..i-1]` dài `k` và `s[i] == s[k]`, biên mới dài `k + 1`. Nếu không khớp, ứng viên tiếp theo không phải `k - 1` mà là **biên của biên**, tức `pi[k - 1]`: mọi biên của một chuỗi chính là biên dài nhất, biên của biên đó, và cứ thế.
+- **Vì sao tuyến tính:** mỗi bước `i`, `k` tăng tối đa 1; mỗi lần lùi `k` giảm ít nhất 1. Tổng số lần lùi không vượt quá tổng số lần tăng, nên toàn bộ O(n).
+- Đáp án là `s[0 .. pi[n-1])`.
+- Cách khác: **băm lăn** (rolling hash) so sánh hash của tiền tố và hậu tố cùng độ dài, cũng O(n) nhưng có rủi ro va chạm hash. Thuật toán Z cũng giải được. KMP thì chính xác tuyệt đối.
+
+### Kiến thức cần có trước
+
+- Khái niệm tiền tố, hậu tố của chuỗi.
+- Ý tưởng tìm chuỗi con của [28. Find the Index of the First Occurrence in a String](#p0028), nơi hàm tiền tố KMP thường được giới thiệu.
+- Phân tích độ phức tạp khấu hao (amortized).
+
+### Ý tưởng và sơ đồ
+
+Tính `pi` cho `s = "ababab"`:
+
+```mermaid
+flowchart LR
+    I1["i = 1, 'b' vs s[0] = 'a'<br/>không khớp, pi = 0"] --> I2["i = 2, 'a' vs s[0]<br/>khớp, pi = 1"]
+    I2 --> I3["i = 3, 'b' vs s[1]<br/>khớp, pi = 2"]
+    I3 --> I4["i = 4, 'a' vs s[2]<br/>khớp, pi = 3"]
+    I4 --> I5["i = 5, 'b' vs s[3]<br/>khớp, pi = 4"]
+    I5 --> R(["Đáp án: s[0..4) = 'abab'"])
+```
+
+Khi không khớp, ta nhảy theo chuỗi biên thay vì bắt đầu lại từ đầu:
+
+```mermaid
+flowchart TD
+    A["Đang có k = pi[i-1]"] --> B{"k > 0 và s[i] khác s[k]?"}
+    B -- "Có" --> C["k = pi[k - 1]<br/>(thử biên ngắn hơn)"] --> B
+    B -- "Không" --> D{"s[i] == s[k]?"}
+    D -- "Có" --> E["k = k + 1"]
+    D -- "Không" --> F["k giữ 0"]
+    E --> G["pi[i] = k"]
+    F --> G
+```
+
+Ví dụ `s = "aabaaab"`: tới `i = 5`, `k = 2` ("aa") nhưng `s[5] = 'a'` khác `s[2] = 'b'`; nhảy về `k = pi[1] = 1`, lúc này `s[5] == s[1]`, nên `pi[5] = 2`. Rồi `pi[6] = 3`, đáp án `"aab"`.
+
+### Các bước giải
+
+1. Tạo `pi` dài `n`, toàn 0; đặt `k = 0`.
+2. Với `i` từ 1 đến `n - 1`: trong khi `k > 0` và `s[i] != s[k]`, gán `k = pi[k - 1]`; nếu `s[i] == s[k]` thì tăng `k`; lưu `pi[i] = k`.
+3. Trả về `s[:pi[n - 1]]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), lập luận khấu hao như trên.
+- **Bộ nhớ:** O(n) cho mảng `pi`.
+
+### Sau bài này bạn nên biết
+
+- **Hàm tiền tố** là công cụ gốc của nhiều bài chuỗi: tìm mẫu, đếm chu kỳ, tìm biên, xây automaton KMP.
+- Chuỗi biên của một chuỗi là `pi[n-1]`, `pi[pi[n-1]-1]`, ... ; đây là ý tưởng "nhảy theo biên".
+- Chu kỳ nhỏ nhất của `s` là `n - pi[n-1]`; nếu nó chia hết `n`, chuỗi là lặp của một khối.
+- Băm lăn nhanh và dễ viết nhưng cần chọn cơ số, modulo cẩn thận và chấp nhận rủi ro va chạm.
+
+### Bài nâng cao gợi ý
+
+- [28. Find the Index of the First Occurrence in a String](#p0028): dùng hàm tiền tố để tìm mẫu trong O(n + m).
+- [459. Repeated Substring Pattern](#p0459): kiểm tra chuỗi có phải lặp của một khối, dùng `n - pi[n-1]`.
+- [214. Shortest Palindrome](#p0214): ghép `s + '#' + reverse(s)` rồi lấy biên dài nhất.
+- [1397. Find All Good Strings](10-quy-hoach-dong.md#p1397): dùng automaton KMP bên trong một DP chữ số.
+
+### Bài liên quan (cùng tag)
+
+- [214. Shortest Palindrome](#p0214) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
+- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Z Algorithm)
+
+---
+
+## <a id="p1400"></a>1400. Construct K Palindrome Strings
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-k-palindrome-strings/) · [Lời giải 4 ngôn ngữ](../../medium/1400-construct-k-palindrome-strings/)
+
+### Bài toán hỏi gì
+
+Hỏi có thể dùng **tất cả** các chữ cái của `s` (mỗi chữ đúng một lần, được sắp xếp lại tùy ý) để tạo ra đúng `k` chuỗi palindrome không rỗng hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử chia chữ cái vào `k` nhóm theo mọi cách rồi kiểm tra từng nhóm: bùng nổ tổ hợp.
+- **Câu hỏi đúng:** vì được sắp xếp lại tự do, thứ duy nhất quan trọng là **số lượng mỗi chữ cái**. Vậy một palindrome đòi hỏi gì ở số lượng? Mọi chữ phải đi theo **cặp** đối xứng, trừ tối đa **một** chữ đứng ở tâm. Nói cách khác, một palindrome chứa tối đa một chữ có số lần lẻ.
+- Gọi `odd` là số chữ cái xuất hiện lẻ lần trong `s`. Mỗi chữ như vậy phải có ít nhất một bản nằm ở tâm của một palindrome riêng, nên cần **ít nhất `odd`** palindrome: điều kiện `odd ≤ k`.
+- Mỗi palindrome phải có ít nhất một chữ, nên cần `k ≤ len(s)`.
+- **Hai điều kiện đó cũng đủ.** Tách ra `k - 1` palindrome một chữ cái: trước hết lấy một bản của mỗi chữ lẻ (nếu `odd = k` thì chừa lại một chữ lẻ), sau đó tách các cặp thành hai chữ đơn, và nếu còn thiếu đúng một thì lấy một chữ từ một cặp. Phần còn lại không rỗng (vì `k ≤ len(s)`) và có tối đa một chữ lẻ, nên xếp được thành palindrome cuối cùng.
+- Đây là kiểu bài **tham lam / đếm** điển hình: lý luận về cận dưới và cận trên, rồi chứng minh mọi giá trị ở giữa đều đạt được.
+
+### Kiến thức cần có trước
+
+- Tính chất đếm của palindrome: tối đa một ký tự có tần suất lẻ, như trong [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409).
+- Đếm tần suất bằng mảng 26 ô.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "annabelle"`, `k = 2`:
+
+```mermaid
+flowchart LR
+    S["annabelle"] --> C["Đếm: a 2, n 2, b 1, e 2, l 2"]
+    C --> O["odd = 1 (chỉ có b)"]
+    O --> Q["1 ≤ 2 ≤ 9"]
+    Q --> R(["true, ví dụ 'anna' và 'elble'"])
+```
+
+Với `s = "leetcode"`, `k = 3`: `l, t, c, o, d` đều xuất hiện lẻ lần, `odd = 5 > 3`, nên không thể.
+
+Cây quyết định:
+
+```mermaid
+flowchart TD
+    A{"k > len(s)?"} -- "Có" --> F(["false: không đủ chữ cho k chuỗi"])
+    A -- "Không" --> B["Đếm odd = số chữ có tần suất lẻ"]
+    B --> C{"odd ≤ k?"}
+    C -- "Có" --> T(["true"])
+    C -- "Không" --> F2(["false: quá nhiều tâm lẻ"])
+```
+
+### Các bước giải
+
+1. Nếu `k > len(s)`, trả về `false`.
+2. Đếm tần suất của từng chữ cái.
+3. Tính `odd` là số chữ có tần suất lẻ.
+4. Trả về `odd ≤ k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để đếm.
+- **Bộ nhớ:** O(1), 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi được **sắp xếp lại tự do**, hãy quy bài toán về **tần suất** ký tự.
+- Đặc trưng của palindrome theo tần suất: số ký tự lẻ quyết định số "tâm" cần dùng.
+- Mẫu chứng minh tham lam: tìm cận dưới và cận trên, rồi chỉ ra một cách xây dựng cho mọi giá trị nằm giữa.
+- Đừng quên các điều kiện biên tầm thường như `k > len(s)`.
+
+### Bài nâng cao gợi ý
+
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409): dùng đúng tính chất "tối đa một chữ lẻ" để dựng palindrome dài nhất.
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177): cùng ý tưởng đếm chữ lẻ nhưng trên nhiều đoạn con, dùng tổng tiền tố bit.
+- [131. Palindrome Partitioning](09-quay-lui.md#p0131): chia chuỗi (không sắp xếp lại) thành palindrome, cần quay lui.
+
+### Bài liên quan (cùng tag)
+
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Greedy, Hash Table, String)
+- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
+- [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, String)
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, Hash Table, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)

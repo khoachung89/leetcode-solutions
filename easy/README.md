@@ -1,6 +1,6 @@
 # Easy problems
 
-236 solved. Back to the [main index](../README.md).
+258 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -240,3 +240,25 @@
 | 1290 | [Convert Binary Number in a Linked List to Integer](1290-convert-binary-number-in-a-linked-list-to-integer/solution.md) | Easy | Linked List, Math | Horner's rule while walking the list |
 | 1295 | [Find Numbers with Even Number of Digits](1295-find-numbers-with-even-number-of-digits/solution.md) | Easy | Array, Math | Count digits by repeated division |
 | 1299 | [Replace Elements with Greatest Element on Right Side](1299-replace-elements-with-greatest-element-on-right-side/solution.md) | Easy | Array | Right-to-left scan with a running maximum |
+| 1304 | [Find N Unique Integers Sum up to Zero](1304-find-n-unique-integers-sum-up-to-zero/solution.md) | Easy | Array, Math | Symmetric pairs k and -k, plus 0 when n is odd |
+| 1309 | [Decrypt String from Alphabet to Integer Mapping](1309-decrypt-string-from-alphabet-to-integer-mapping/solution.md) | Easy | String | Left-to-right scan, look two characters ahead for '#' |
+| 1313 | [Decompress Run-Length Encoded List](1313-decompress-run-length-encoded-list/solution.md) | Easy | Array | Walk the (freq, val) pairs and expand each |
+| 1317 | [Convert Integer to the Sum of Two No-Zero Integers](1317-convert-integer-to-the-sum-of-two-no-zero-integers/solution.md) | Easy | Math | Try a = 1, 2, ... and check both parts digit by digit |
+| 1323 | [Maximum 69 Number](1323-maximum-69-number/solution.md) | Easy | Math, Greedy | Greedy: flip the most significant 6 |
+| 1331 | [Rank Transform of an Array](1331-rank-transform-of-an-array/solution.md) | Easy | Array, Hash Table, Sorting | Sort distinct values, map value to rank |
+| 1332 | [Remove Palindromic Subsequences](1332-remove-palindromic-subsequences/solution.md) | Easy | Two Pointers, String | Observation: answer is 1 if palindrome, else 2 |
+| 1337 | [The K Weakest Rows in a Matrix](1337-the-k-weakest-rows-in-a-matrix/solution.md) | Easy | Array, Binary Search, Sorting, Heap (Priority Queue), Matrix | Binary search soldier counts, sort by (count, index) |
+| 1342 | [Number of Steps to Reduce a Number to Zero](1342-number-of-steps-to-reduce-a-number-to-zero/solution.md) | Easy | Math, Bit Manipulation | Count bits: length plus ones minus one |
+| 1346 | [Check If N and Its Double Exist](1346-check-if-n-and-its-double-exist/solution.md) | Easy | Array, Hash Table, Two Pointers, Binary Search, Sorting | Hash set of seen values, look up double and half |
+| 1351 | [Count Negative Numbers in a Sorted Matrix](1351-count-negative-numbers-in-a-sorted-matrix/solution.md) | Easy | Array, Binary Search, Matrix | Staircase walk from the bottom-left corner |
+| 1356 | [Sort Integers by The Number of 1 Bits](1356-sort-integers-by-the-number-of-1-bits/solution.md) | Easy | Array, Bit Manipulation, Sorting, Counting | Sort with a composite key (popcount, value) |
+| 1360 | [Number of Days Between Two Dates](1360-number-of-days-between-two-dates/solution.md) | Easy | Math, String | Convert each date to a day count from a fixed epoch |
+| 1365 | [How Many Numbers Are Smaller Than the Current Number](1365-how-many-numbers-are-smaller-than-the-current-number/solution.md) | Easy | Array, Hash Table, Sorting, Counting Sort | Counting array with prefix sums |
+| 1370 | [Increasing Decreasing String](1370-increasing-decreasing-string/solution.md) | Easy | Hash Table, String, Counting | Letter counts swept up and down alternately |
+| 1374 | [Generate a String With Characters That Have Odd Counts](1374-generate-a-string-with-characters-that-have-odd-counts/solution.md) | Easy | String | Parity case split: n of one letter, or n - 1 of one and 1 of another |
+| 1379 | [Find a Corresponding Node of a Binary Tree in a Clone of That Tree](1379-find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Lockstep DFS over both trees, matching target by identity |
+| 1380 | [Lucky Numbers in a Matrix](1380-lucky-numbers-in-a-matrix/solution.md) | Easy | Array, Matrix | Row minima and column maxima |
+| 1385 | [Find the Distance Value Between Two Arrays](1385-find-the-distance-value-between-two-arrays/solution.md) | Easy | Array, Two Pointers, Binary Search, Sorting | Sorting and binary search |
+| 1389 | [Create Target Array in the Given Order](1389-create-target-array-in-the-given-order/solution.md) | Easy | Array, Simulation | Simulate list insertions |
+| 1394 | [Find Lucky Integer in an Array](1394-find-lucky-integer-in-an-array/solution.md) | Easy | Array, Hash Table, Counting | Frequency count |
+| 1399 | [Count Largest Group](1399-count-largest-group/solution.md) | Easy | Hash Table, Math, Counting | Count group sizes by digit sum |

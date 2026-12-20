@@ -80,6 +80,8 @@ flowchart TD
 | 1222 | [Queens That Can Attack the King](#p1222) | Trung bình | Walk the 8 rays out from the king |
 | 1260 | [Shift 2D Grid](#p1260) | Dễ | Index arithmetic on the flattened grid |
 | 1275 | [Find Winner on a Tic Tac Toe Game](#p1275) | Dễ | Signed line counters (+1 for A, -1 for B) |
+| 1329 | [Sort the Matrix Diagonally](#p1329) | Trung bình | Collect, sort and write back each diagonal |
+| 1380 | [Lucky Numbers in a Matrix](#p1380) | Dễ | Row minima and column maxima |
 
 ---
 
@@ -674,12 +676,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1348. Tweet Counts Per Frequency](15-thiet-ke-cau-truc-du-lieu.md#p1348) (Binary Search, Design, Hash Table, Ordered Set)
 - [729. My Calendar I](#p0729) (Binary Search, Design, Ordered Set)
 - [731. My Calendar II](#p0731) (Binary Search, Design, Ordered Set)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set)
 - [895. Maximum Frequency Stack](15-thiet-ke-cau-truc-du-lieu.md#p0895) (Design, Hash Table, Ordered Set)
 - [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Binary Search, Design, Hash Table)
-- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981) (Binary Search, Design, Hash Table)
 
 ---
 
@@ -1383,7 +1385,7 @@ flowchart LR
 
 - [289. Game of Life](#p0289): cập nhật đồng thời dựa trên 8 ô kề, luyện kỹ thuật mã hoá trạng thái tại chỗ.
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): tổng tiền tố 2 chiều, trả lời tổng một hình chữ nhật trong O(1).
-- [1314. Matrix Block Sum](https://leetcode.com/problems/matrix-block-sum/): tổng khối k × k quanh mỗi ô, đúng chỗ dùng tổng tiền tố.
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314): tổng khối k × k quanh mỗi ô, đúng chỗ dùng tổng tiền tố.
 
 ### Bài liên quan (cùng tag)
 
@@ -1870,7 +1872,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [498. Diagonal Traverse](#p0498): duyệt ma trận theo đường chéo, dùng khóa `r + c`.
-- [1329. Sort the Matrix Diagonally](https://leetcode.com/problems/sort-the-matrix-diagonally/): gom các ô theo khóa `r - c` rồi sắp từng đường chéo.
+- [1329. Sort the Matrix Diagonally](#p1329): gom các ô theo khóa `r - c` rồi sắp từng đường chéo.
 - [48. Rotate Image](#p0048): xoay ma trận tại chỗ, luyện thao tác chỉ số hai chiều.
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra ràng buộc trên hàng, cột và khối của một lưới.
 
@@ -2097,7 +2099,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): dùng thông tin hàng/cột để biến đổi ma trận.
-- [1380. Lucky Numbers in a Matrix](https://leetcode.com/problems/lucky-numbers-in-a-matrix/): so sánh min của hàng với max của cột.
+- [1380. Lucky Numbers in a Matrix](#p1380): so sánh min của hàng với max của cột.
 - [2482. Difference Between Ones and Zeros in Row and Column](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/): lại là tiền xử lý thống kê theo hàng và cột cho từng ô.
 
 ### Bài liên quan (cùng tag)
@@ -3078,3 +3080,165 @@ flowchart TD
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p1329"></a>1329. Sort the Matrix Diagonally
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-matrix-diagonally/) · [Lời giải 4 ngôn ngữ](../../medium/1329-sort-the-matrix-diagonally/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận số nguyên. Sắp xếp tăng dần từng **đường chéo** chạy từ trên trái xuống dưới phải, mỗi đường chéo độc lập với nhau, rồi trả về ma trận.
+
+### Cách nghĩ
+
+- **Vấn đề thật sự** không nằm ở việc sắp xếp, mà ở việc **duyệt đúng** từng đường chéo.
+- **Quan sát 1:** đi dọc một đường chéo thì cả hàng và cột cùng tăng 1, nên hiệu `r - c` không đổi. Mỗi đường chéo ứng với một giá trị `r - c`.
+- **Quan sát 2:** mọi đường chéo đều bắt đầu ở **hàng đầu tiên** hoặc **cột đầu tiên**. Vậy có đúng `m + n - 1` đường chéo, và ta biết điểm xuất phát của từng cái.
+- Từ đó cách làm rất tự nhiên: với mỗi điểm xuất phát, đi dọc đường chéo để lấy các giá trị ra, sắp xếp, rồi đi lại đúng đường đó để ghi vào.
+- Một cách khác là gom các ô theo khóa `r - c` vào bảng băm. Cách đi từ điểm xuất phát gọn hơn và không cần bảng băm.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo chỉ số hàng, cột.
+- Sắp xếp một mảng con.
+- Nhận ra bất biến `r - c` của đường chéo, gặp trong bài xoay ma trận [48. Rotate Image](#p0048).
+
+### Ý tưởng và sơ đồ
+
+Ma trận 3 × 4, đánh dấu các đường chéo theo `r - c`:
+
+```mermaid
+flowchart LR
+    subgraph H["Bắt đầu ở hàng 0"]
+        A0["(0,0): r-c = 0"]
+        A1["(0,1): r-c = -1"]
+        A2["(0,2): r-c = -2"]
+        A3["(0,3): r-c = -3"]
+    end
+    subgraph C["Bắt đầu ở cột 0"]
+        B1["(1,0): r-c = 1"]
+        B2["(2,0): r-c = 2"]
+    end
+```
+
+Xử lý một đường chéo, ví dụ đường bắt đầu ở `(0, 0)` của ma trận `[[3,3,1,1],[2,2,1,2],[1,1,1,2]]`:
+
+```mermaid
+flowchart LR
+    R["Đọc (0,0), (1,1), (2,2)<br/>được [3, 2, 1]"] --> S["Sắp xếp<br/>[1, 2, 3]"]
+    S --> W["Ghi lại theo đúng thứ tự<br/>(0,0)=1, (1,1)=2, (2,2)=3"]
+```
+
+Độ dài đường chéo bắt đầu ở `(r, c)` là `min(m - r, n - c)`.
+
+### Các bước giải
+
+1. Liệt kê điểm xuất phát: `(0, c)` với mọi cột, và `(r, 0)` với `r ≥ 1`.
+2. Với mỗi điểm, độ dài `len = min(m - r, n - c)`.
+3. Đọc các giá trị `mat[r + k][c + k]`, sắp xếp, ghi lại theo cùng đường.
+4. Trả về ma trận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n · log(min(m, n))), mỗi ô được sắp xếp đúng một lần trong một đường chéo dài tối đa `min(m, n)`.
+- **Bộ nhớ:** O(min(m, n)) cho một đường chéo tại một thời điểm.
+
+### Sau bài này bạn nên biết
+
+- Đường chéo chính có bất biến `r - c`; đường chéo phụ có bất biến `r + c`. Đây là chìa khóa của mọi bài duyệt chéo.
+- Mẫu "lấy ra, xử lý, ghi lại" giúp tách bài toán ma trận phức tạp thành bài toán mảng một chiều quen thuộc.
+- Vì giá trị nhỏ (đến 100), có thể thay sắp xếp bằng đếm phân phối để đạt O(m · n).
+
+### Bài nâng cao gợi ý
+
+- [766. Toeplitz Matrix](#p0766): kiểm tra mọi đường chéo có cùng giá trị, cùng cách duyệt theo `r - c`.
+- [498. Diagonal Traverse](#p0498): duyệt ma trận theo đường chéo phụ, dùng bất biến `r + c`.
+- [48. Rotate Image](#p0048): xoay ma trận tại chỗ, luyện thêm các phép biến đổi chỉ số.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
+- [1030. Matrix Cells in Distance Order](#p1030) (Array, Matrix, Sorting)
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Matrix, Sorting)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+
+---
+
+## <a id="p1380"></a>1380. Lucky Numbers in a Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/lucky-numbers-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/1380-lucky-numbers-in-a-matrix/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận gồm các số **khác nhau**. Tìm mọi phần tử vừa là nhỏ nhất trong hàng của nó, vừa là lớn nhất trong cột của nó. Thứ tự kết quả tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô, quét cả hàng và cả cột để kiểm tra. Mỗi ô mất O(m + n), tổng O(m·n·(m + n)). Chạy được với ma trận nhỏ nhưng làm lặp lại rất nhiều.
+- **Đặt câu hỏi đúng:** giá trị nhỏ nhất của một hàng không phụ thuộc ta đang xét ô nào. Vậy **tính trước** min mỗi hàng và max mỗi cột, mỗi thứ một lần.
+- Một ô may mắn khi giá trị của nó vừa nằm trong tập "min hàng" vừa nằm trong tập "max cột". Vì các giá trị khác nhau, một con số xuất hiện ở cả hai tập thì chắc chắn là **cùng một ô**. Bài toán trở thành **giao của hai tập hợp**.
+- Thêm một nhận xét đẹp: có **nhiều nhất một** số may mắn. Giả sử `a` (ô hàng r1, cột c1) và `b` (hàng r2, cột c2) cùng may mắn, gọi `x` là ô (r1, c2). Khi đó `a < x` (a là min hàng r1) và `x < b` (b là max cột c2), nên `a < b`. Đổi vai trò thì `b < a`. Mâu thuẫn. Lời giải không cần dùng điều này, nhưng nó giúp kiểm tra kết quả.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo hàng và theo cột.
+- Tập hợp (set) và phép tra cứu O(1).
+
+### Ý tưởng và sơ đồ
+
+Ma trận `[[3,7,8],[9,11,13],[15,16,17]]`:
+
+```mermaid
+flowchart LR
+    M["Ma trận 3 x 3"] --> R["Min hàng: 3, 9, 15"]
+    M --> C["Max cột: 15, 16, 17"]
+    R --> I{"Giao hai tập"}
+    C --> I
+    I --> A(["[15]"])
+```
+
+Lập luận vì sao không thể có hai số may mắn, với ô trung gian `x`:
+
+```mermaid
+flowchart LR
+    A["a: min của hàng r1"] -- "a < x<br/>(cùng hàng r1)" --> X["x tại (r1, c2)"]
+    X -- "x < b<br/>(cùng cột c2)" --> B["b: max của cột c2"]
+    B -.-> K(["a < b, đối xứng cho b < a<br/>mâu thuẫn"])
+```
+
+### Các bước giải
+
+1. Đưa min của từng hàng vào một tập `rowMins`.
+2. Với mỗi cột, tính max của cột đó.
+3. Nếu max cột nằm trong `rowMins`, thêm nó vào kết quả.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô được đọc hằng số lần.
+- **Bộ nhớ:** O(m + n) cho min hàng và max cột.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **tiền xử lý theo hàng / cột**: thông tin chỉ phụ thuộc hàng hoặc cột thì tính một lần, rồi tra cứu cho từng ô.
+- Điều kiện "các giá trị khác nhau" cho phép so sánh **giá trị** thay vì **vị trí**. Nếu có giá trị trùng, phải lưu cả chỉ số cột của min hàng.
+- Hãy nắm lập luận "nhiều nhất một đáp án" (kiểu điểm yên ngựa): code không cần đến nó, nhưng nó giúp hiểu sâu bài và tự kiểm tra kết quả.
+
+### Bài nâng cao gợi ý
+
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073): cũng tiền xử lý thông tin theo hàng và cột trước khi sửa ma trận.
+- [867. Transpose Matrix](#p0867): luyện thao tác đổi vai trò hàng và cột.
+- [54. Spiral Matrix](#p0054): duyệt ma trận theo thứ tự phức tạp hơn, luyện kiểm soát biên.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)

@@ -49,6 +49,8 @@ flowchart TD
 | 1051 | [Height Checker](#p1051) | Dễ | Counting sort, then compare position by position |
 | 1122 | [Relative Sort Array](#p1122) | Dễ | Counting sort guided by the order of arr2 |
 | 1200 | [Minimum Absolute Difference](#p1200) | Dễ | Sort, then scan adjacent gaps |
+| 1333 | [Filter Restaurants by Vegan-Friendly, Price and Distance](#p1333) | Trung bình | Filter, then sort by a composite key |
+| 1337 | [The K Weakest Rows in a Matrix](#p1337) | Dễ | Binary search soldier counts, sort by (count, index) |
 
 ---
 
@@ -721,7 +723,7 @@ Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ t�
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [1054. Distant Barcodes](11-tham-lam.md#p1054) (Counting, Hash Table, Heap (Priority Queue), Sorting)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
+- [1366. Rank Teams by Votes](01-mang-va-bang-bam.md#p1366) (Counting, Hash Table, Sorting, String)
 
 ---
 
@@ -1141,7 +1143,7 @@ flowchart TD
 - [274. H-Index](01-mang-va-bang-bam.md#p0274) (Array, Counting Sort, Sorting)
 - [561. Array Partition](05-toan-va-bit.md#p0561) (Array, Counting Sort, Sorting)
 - [912. Sort an Array](#p0912) (Array, Counting Sort, Sorting)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [1365. How Many Numbers Are Smaller Than the Current Number](01-mang-va-bang-bam.md#p1365) (Array, Counting Sort, Sorting)
 
 ---
 
@@ -1214,10 +1216,10 @@ flowchart TD
 
 - [75. Sort Colors](02-hai-con-tro.md#p0075) (Array, Bubble Sort, Quicksort, Sorting)
 - [1051. Height Checker](#p1051) (Array, Bubble Sort, Counting Sort, Sorting)
+- [1365. How Many Numbers Are Smaller Than the Current Number](01-mang-va-bang-bam.md#p1365) (Array, Counting Sort, Hash Table, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Quicksort, Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
-- [217. Contains Duplicate](01-mang-va-bang-bam.md#p0217) (Array, Hash Table, Sorting)
 
 ---
 
@@ -1292,3 +1294,157 @@ flowchart TD
 - [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
 - [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p1333"></a>1333. Filter Restaurants by Vegan-Friendly, Price and Distance
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/filter-restaurants-by-vegan-friendly-price-and-distance/) · [Lời giải 4 ngôn ngữ](../../medium/1333-filter-restaurants-by-vegan-friendly-price-and-distance/)
+
+### Bài toán hỏi gì
+
+Mỗi nhà hàng được mô tả bởi `[id, điểm đánh giá, có món chay, giá, khoảng cách]`. Lọc ra các nhà hàng thỏa ba điều kiện (chay nếu được yêu cầu, giá và khoảng cách không vượt giới hạn), rồi trả về danh sách `id` theo điểm giảm dần, hòa điểm thì `id` lớn đứng trước.
+
+### Cách nghĩ
+
+- Đây là bài **lọc rồi sắp xếp**, kỹ năng hằng ngày khi làm việc với dữ liệu, giống câu SQL `WHERE ... ORDER BY rating DESC, id DESC`.
+- **Chỗ dễ sai nhất là điều kiện chay:** cờ `veganFriendly = 0` nghĩa là "không yêu cầu", tức nhận cả nhà hàng chay lẫn không chay, **không** phải "chỉ nhận nhà hàng không chay". Điều kiện đúng: `veganFriendly == 0 or r[2] == 1`.
+- **Chỗ thứ hai là khóa sắp xếp ghép:** sắp theo hai tiêu chí cùng giảm dần. Trong Python dùng khóa `(-rating, -id)`; trong JS/TS dùng hàm so sánh `y.rating - x.rating || y.id - x.id`; trong C# dùng `OrderByDescending(...).ThenByDescending(...)`.
+- Lọc **trước** rồi mới sắp xếp để không tốn công sắp các phần tử bị loại.
+
+### Kiến thức cần có trước
+
+- Lọc mảng theo điều kiện.
+- Sắp xếp với hàm so sánh hoặc khóa nhiều tiêu chí.
+- Logic Boolean: biểu diễn "nếu có yêu cầu thì phải thỏa" bằng `không yêu cầu OR thỏa`.
+
+### Ý tưởng và sơ đồ
+
+Dòng chảy dữ liệu:
+
+```mermaid
+flowchart LR
+    A["Danh sách nhà hàng"] --> F1{"vegan = 0<br/>hoặc nhà hàng chay?"}
+    F1 -- "Đạt" --> F2{"giá ≤ maxPrice<br/>và khoảng cách ≤ maxDistance?"}
+    F1 -- "Loại" --> X["bỏ qua"]
+    F2 -- "Loại" --> X
+    F2 -- "Đạt" --> S["sắp xếp theo<br/>điểm giảm, rồi id giảm"]
+    S --> R(["danh sách id"])
+```
+
+Cách so sánh hai nhà hàng `x`, `y` trong bước sắp xếp:
+
+```mermaid
+flowchart TD
+    C{"điểm x khác điểm y?"} -- "Có" --> H(["điểm cao hơn đứng trước"])
+    C -- "Không" --> I(["id lớn hơn đứng trước"])
+```
+
+### Các bước giải
+
+1. Giữ nhà hàng `r` nếu `(veganFriendly == 0 or r[2] == 1)` và `r[3] <= maxPrice` và `r[4] <= maxDistance`.
+2. Sắp xếp danh sách còn lại theo điểm giảm dần, hòa thì theo `id` giảm dần.
+3. Trả về các `id`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp.
+- **Bộ nhớ:** O(n) cho danh sách đã lọc.
+
+### Sau bài này bạn nên biết
+
+- Cờ "có yêu cầu hay không" được viết thành `not required or satisfied`, rất hay gặp khi lọc dữ liệu.
+- Sắp xếp nhiều tiêu chí: Python dùng tuple làm khóa (đổi dấu để giảm dần), JS/TS nối các phép so sánh bằng `||`, C# dùng `ThenBy`.
+- Hàm so sánh trong JS phải trả về số, không phải Boolean.
+
+### Bài nâng cao gợi ý
+
+- [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): sắp xếp hai tiêu chí ngược chiều nhau (tần suất tăng, giá trị giảm).
+- [937. Reorder Data in Log Files](04-xu-ly-chuoi.md#p0937): hàm so sánh nhiều tầng với các nhóm phần tử khác nhau.
+- [179. Largest Number](11-tham-lam.md#p0179): hàm so sánh không tầm thường, so hai cách ghép chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p1337"></a>1337. The K Weakest Rows in a Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/1337-the-k-weakest-rows-in-a-matrix/)
+
+### Bài toán hỏi gì
+
+Mỗi hàng của một ma trận 0/1 có tất cả số 1 (binh lính) đứng trước tất cả số 0. Hàng ít lính hơn thì "yếu" hơn; cùng số lính thì hàng có chỉ số nhỏ hơn yếu hơn. Trả về chỉ số của `k` hàng yếu nhất, từ yếu đến mạnh.
+
+### Cách nghĩ
+
+- **Bước 1, đếm lính:** đếm từng số 1 mất O(n) mỗi hàng. Nhưng đề cho một tính chất rất mạnh: các số 1 **dồn hết về đầu hàng**. Vậy số lính chính là **vị trí số 0 đầu tiên**, và hàng là một dãy đơn điệu `1...10...0`. Tìm ranh giới trong dãy đơn điệu là việc của **tìm kiếm nhị phân**, O(log n).
+- **Bước 2, xếp hạng:** độ yếu được xác định bởi cặp `(số lính, chỉ số)`. Sắp xếp các chỉ số hàng theo cặp này rồi lấy `k` phần tử đầu.
+- **Lựa chọn khác:** dùng đống cực đại kích thước `k` để giữ `k` hàng yếu nhất, O(m log k). Có lợi khi `k` rất nhỏ so với `m`; với ràng buộc nhỏ của bài, sắp xếp là đủ và dễ đọc hơn.
+- Tie-break theo chỉ số là tự nhiên nếu đưa chỉ số vào khóa sắp xếp.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân tìm ranh giới (vị trí đầu tiên thỏa điều kiện), như [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Sắp xếp theo khóa nhiều tiêu chí.
+- (Tùy chọn) đống / hàng đợi ưu tiên cho bài top-k.
+
+### Ý tưởng và sơ đồ
+
+Tìm số lính trong hàng `[1, 1, 1, 0, 0]` bằng tìm kiếm nhị phân trên `[lo, hi) = [0, 5)`:
+
+```mermaid
+flowchart LR
+    A["lo=0, hi=5<br/>mid=2: row[2]=1"] --> B["lo=3, hi=5<br/>mid=4: row[4]=0"]
+    B --> C["lo=3, hi=4<br/>mid=3: row[3]=0"]
+    C --> D(["lo=hi=3<br/>3 lính"])
+```
+
+Với ma trận ví dụ có số lính theo hàng `[2, 4, 1, 2, 5]` và `k = 3`:
+
+```mermaid
+flowchart TD
+    M["cặp (lính, hàng)<br/>(2,0) (4,1) (1,2) (2,3) (5,4)"] --> S["sắp xếp<br/>(1,2) (2,0) (2,3) (4,1) (5,4)"]
+    S --> K(["lấy 3 đầu: [2, 0, 3]"])
+```
+
+Hàng 0 và hàng 3 cùng 2 lính, hàng 0 có chỉ số nhỏ hơn nên đứng trước.
+
+### Các bước giải
+
+1. Với mỗi hàng, tìm kiếm nhị phân vị trí số 0 đầu tiên; đó là số lính.
+2. Sắp xếp các chỉ số hàng theo `(số lính, chỉ số)`.
+3. Trả về `k` chỉ số đầu tiên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log n + m log m) với `m` hàng dài `n`.
+- **Bộ nhớ:** O(m) cho mảng số lính và danh sách chỉ số.
+
+### Sau bài này bạn nên biết
+
+- Dữ liệu **có cấu trúc đơn điệu** (dồn 1 về đầu, đã sắp xếp) là tín hiệu dùng tìm kiếm nhị phân.
+- Mẫu tìm ranh giới với khoảng nửa mở `[lo, hi)` trả về đúng "số phần tử thỏa điều kiện".
+- Bài top-k: sắp xếp toàn bộ (đơn giản) hoặc đống kích thước `k` (tiết kiệm khi `k` nhỏ).
+- Đưa chỉ số vào khóa sắp xếp giúp phá hòa ổn định, không phụ thuộc thuật toán sắp xếp có ổn định hay không.
+
+### Bài nâng cao gợi ý
+
+- [215. Kth Largest Element in an Array](#p0215): bài top-k kinh điển với đống hoặc quickselect.
+- [973. K Closest Points to Origin](#p0973): top-k theo một khóa tính toán, dùng đống kích thước `k`.
+- [1351. Count Negative Numbers in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p1351): tận dụng tính đơn điệu theo hàng và cột của ma trận để đếm nhanh.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Matrix, Sorting)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
+- [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [1268. Search Suggestions System](16-cay-tien-to-trie.md#p1268) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)

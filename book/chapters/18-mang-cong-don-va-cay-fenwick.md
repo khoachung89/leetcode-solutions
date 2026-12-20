@@ -59,6 +59,10 @@ flowchart TD
 | 1124 | [Longest Well-Performing Interval](#p1124) | Trung bình | +1/-1 prefix sums with a map of first occurrences |
 | 1157 | [Online Majority Element In Subarray](#p1157) | Khó | Segment tree of Boyer-Moore votes + binary search on positions |
 | 1292 | [Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) | Trung bình | 2D prefix sums, grow the best side by one |
+| 1310 | [XOR Queries of a Subarray](#p1310) | Trung bình | Prefix XOR: range XOR = prefix[r+1] ^ prefix[l] |
+| 1314 | [Matrix Block Sum](#p1314) | Trung bình | 2D prefix sums with clamped rectangle bounds |
+| 1371 | [Find the Longest Substring Containing Vowels in Even Counts](#p1371) | Trung bình | Prefix parity bitmask with first-occurrence table |
+| 1395 | [Count Number of Teams](#p1395) | Trung bình | Fix the middle element and count both sides |
 
 ---
 
@@ -125,10 +129,10 @@ flowchart LR
 
 - [304. Range Sum Query 2D - Immutable](#p0304) (Array, Design, Prefix Sum)
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Design, Prefix Sum)
+- [1352. Product of the Last K Numbers](15-thiet-ke-cau-truc-du-lieu.md#p1352) (Array, Design, Prefix Sum)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
 - [284. Peeking Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0284) (Array, Design)
-- [307. Range Sum Query - Mutable](#p0307) (Array, Design)
 
 ---
 
@@ -199,7 +203,7 @@ Với ma trận mẫu, truy vấn `(2, 1, 4, 3)` cho 8: bảng cho phép lấy k
 
 ### Bài nâng cao gợi ý
 
-- [1314. Matrix Block Sum](https://leetcode.com/problems/matrix-block-sum/): áp dụng trực tiếp bảng tiền tố 2D cho mọi ô.
+- [1314. Matrix Block Sum](#p1314): áp dụng trực tiếp bảng tiền tố 2D cho mọi ô.
 - [221. Maximal Square](10-quy-hoach-dong.md#p0221): DP trên ma trận với cùng kiểu phụ thuộc trên, trái, chéo.
 - [307. Range Sum Query - Mutable](#p0307): khi dữ liệu thay đổi, chuyển sang cây Fenwick (và có thể mở rộng lên 2D).
 - [85. Maximal Rectangle](07-ngan-xep.md#p0085): hình chữ nhật lớn nhất toàn số 1, kết hợp tích lũy theo hàng với ngăn xếp.
@@ -211,7 +215,7 @@ Với ma trận mẫu, truy vấn `(2, 1, 4, 3)` cho 8: bảng cho phép lấy k
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Design, Prefix Sum)
 - [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Matrix, Prefix Sum)
 - [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) (Array, Matrix, Prefix Sum)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [1314. Matrix Block Sum](#p1314) (Array, Matrix, Prefix Sum)
 
 ---
 
@@ -1874,3 +1878,336 @@ Ví dụ ba hàng `1 1 3 2 4 3 2`, ngưỡng 4: tại ô `(2, 2)` hình vuông `
 - [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Matrix)
 - [304. Range Sum Query 2D - Immutable](#p0304) (Array, Matrix, Prefix Sum)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Matrix)
+
+---
+
+## <a id="p1310"></a>1310. XOR Queries of a Subarray
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/xor-queries-of-a-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/1310-xor-queries-of-a-subarray/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên dương và nhiều truy vấn `[l, r]`. Với mỗi truy vấn, trả về XOR của mọi phần tử từ chỉ số `l` đến `r` (tính cả hai đầu).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, XOR lần lượt các phần tử trong đoạn. Mỗi truy vấn tốn tới O(n), tổng O(n · q); với n và q cỡ 3 · 10⁴ là gần 10⁹ phép tính.
+- **Câu hỏi đúng:** với **tổng** đoạn, ta đã biết mẹo tổng tiền tố: `sum(l..r) = prefix[r + 1] - prefix[l]`. Mẹo đó dựa trên việc phép cộng có **phép ngược** là phép trừ. XOR có phép ngược không?
+- **Có, và nó chính là XOR:** `x ^ x = 0` và `x ^ 0 = x`. Nên nếu `prefix[i]` là XOR của `i` phần tử đầu thì `prefix[r + 1] ^ prefix[l]` sẽ triệt tiêu phần chung `0..l-1`, còn lại đúng đoạn `l..r`.
+- Một lượt O(n) dựng mảng tiền tố, sau đó mỗi truy vấn chỉ là một phép XOR.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố cho truy vấn đoạn, như [303. Range Sum Query - Immutable](#p0303).
+- Tính chất của XOR: giao hoán, kết hợp, `x ^ x = 0`, `x ^ 0 = x`; xem [136. Single Number](05-toan-va-bit.md#p0136).
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [1, 3, 4, 8]`, mảng tiền tố có độ dài `n + 1`:
+
+```mermaid
+flowchart LR
+    P0["prefix[0] = 0"] -- "^ 1" --> P1["prefix[1] = 1"]
+    P1 -- "^ 3" --> P2["prefix[2] = 2"]
+    P2 -- "^ 4" --> P3["prefix[3] = 6"]
+    P3 -- "^ 8" --> P4["prefix[4] = 14"]
+```
+
+Vì sao `prefix[r + 1] ^ prefix[l]` đúng, minh họa cho truy vấn `[1, 2]`:
+
+```mermaid
+flowchart TD
+    A["prefix[3] = a0 ^ a1 ^ a2"] --> X["XOR hai giá trị"]
+    B["prefix[1] = a0"] --> X
+    X --> C["a0 ^ a0 bị triệt tiêu thành 0"]
+    C --> R(["Còn lại a1 ^ a2 = 3 ^ 4 = 7"])
+```
+
+Các truy vấn của ví dụ: `[0, 1]` cho `2 ^ 0 = 2`, `[1, 2]` cho `6 ^ 1 = 7`, `[0, 3]` cho `14 ^ 0 = 14`, `[3, 3]` cho `14 ^ 6 = 8`.
+
+### Các bước giải
+
+1. Tạo `prefix` độ dài `n + 1`, `prefix[0] = 0`, `prefix[i + 1] = prefix[i] ^ arr[i]`.
+2. Với mỗi truy vấn `[l, r]`, kết quả là `prefix[r + 1] ^ prefix[l]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q): một lượt dựng tiền tố, mỗi truy vấn O(1).
+- **Bộ nhớ:** O(n) cho mảng tiền tố (chưa tính kết quả).
+
+### Sau bài này bạn nên biết
+
+- Mẫu tiền tố áp dụng cho **mọi phép toán có tính kết hợp và có phép ngược** (cộng/trừ, XOR/XOR, nhân/chia khi không có số 0). Với `min`/`max` không có phép ngược, cần cấu trúc khác như sparse table hay segment tree.
+- Dùng mảng độ dài `n + 1` với `prefix[0]` là phần tử trung hòa để công thức không cần xử lý riêng `l = 0`.
+- XOR của hai số nguyên không vượt quá phạm vi bit của chúng, nên không lo tràn số như với tổng.
+- Tiền tố XOR còn dùng để đếm đoạn có XOR bằng giá trị cho trước, kết hợp với bảng băm như mẫu "phần bù".
+
+### Bài nâng cao gợi ý
+
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/): hai đoạn có XOR bằng nhau tương đương `prefix[i] == prefix[k + 1]`.
+- [560. Subarray Sum Equals K](#p0560): cùng mẫu tiền tố kết hợp bảng băm, nhưng với tổng.
+- [1738. Find Kth Largest XOR Coordinate Value](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/): tiền tố XOR trên ma trận hai chiều.
+- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421): tối ưu XOR, cần trie theo bit.
+
+### Bài liên quan (cùng tag)
+
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995) (Array, Bit Manipulation, Prefix Sum)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Bit Manipulation, Prefix Sum)
+- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+- [136. Single Number](05-toan-va-bit.md#p0136) (Array, Bit Manipulation)
+- [137. Single Number II](05-toan-va-bit.md#p0137) (Array, Bit Manipulation)
+
+---
+
+## <a id="p1314"></a>1314. Matrix Block Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/matrix-block-sum/) · [Lời giải 4 ngôn ngữ](../../medium/1314-matrix-block-sum/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận số và số `k`. Với mỗi ô, cần tính tổng tất cả các ô nằm trong hình vuông "bán kính" `k` quanh nó (lệch tối đa `k` hàng và `k` cột), phần nào tràn ra ngoài lưới thì bỏ đi. Kết quả là một ma trận cùng kích thước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô, cộng lại toàn bộ khối quanh nó. Mỗi khối có tới `(2k + 1)²` ô, nên tổng chi phí là O(m · n · k²). Với lưới 100 × 100 và `k` lớn, con số này lên tới hàng trăm triệu phép cộng.
+- **Câu hỏi đúng:** mỗi đáp án chỉ là **tổng của một hình chữ nhật**. Ta đang tính đi tính lại những vùng chồng lên nhau rất nhiều. Có cách nào trả lời "tổng hình chữ nhật bất kỳ" trong O(1) không?
+- Có: **tổng tiền tố hai chiều**. Gọi `pre[i][j]` là tổng khối góc trên trái gồm `i` hàng đầu và `j` cột đầu. Khi đó tổng của một hình chữ nhật bất kỳ là tổ hợp của đúng 4 giá trị `pre`, theo nguyên lý bao hàm - loại trừ.
+- Phần còn lại chỉ là **kẹp biên**: hàng từ `max(0, i - k)` đến `min(m, i + k + 1)` (không tính đầu mút phải), cột tương tự. Nhờ dùng bảng kích thước `(m + 1) × (n + 1)` với hàng/cột 0 toàn số 0, ta không phải xử lý riêng các trường hợp sát mép.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố một chiều: tổng đoạn `[l, r)` bằng `pre[r] - pre[l]`.
+- Nguyên lý bao hàm - loại trừ cho hai tập chồng nhau.
+- Duyệt ma trận hai vòng lặp và chỉ số hàng/cột.
+
+### Ý tưởng và sơ đồ
+
+Xây bảng theo công thức: ô mới = giá trị hiện tại + khối phía trên + khối bên trái − phần góc bị cộng hai lần.
+
+```mermaid
+flowchart LR
+    A["pre[i][j+1]<br/>khối phía trên"] --> S["pre[i+1][j+1]"]
+    B["pre[i+1][j]<br/>khối bên trái"] --> S
+    C["mat[i][j]<br/>ô hiện tại"] --> S
+    D["pre[i][j]<br/>góc bị cộng 2 lần"] -- "trừ đi" --> S
+```
+
+Truy vấn hình chữ nhật hàng `[r1, r2)`, cột `[c1, c2)` làm ngược lại:
+
+```mermaid
+flowchart TD
+    T["Lấy pre[r2][c2]<br/>toàn bộ khối tới góc dưới phải"] --> U["Trừ pre[r1][c2]<br/>dải phía trên"]
+    U --> V["Trừ pre[r2][c1]<br/>dải bên trái"]
+    V --> W["Cộng lại pre[r1][c1]<br/>góc trên trái bị trừ hai lần"]
+    W --> R(["Tổng của hình chữ nhật"])
+```
+
+Ví dụ ma trận 3 × 3 các số 1..9 với `k = 1`: ô giữa lấy cả lưới nên được 45; ô góc trên trái chỉ lấy khối 2 × 2 `{1, 2, 4, 5}` nên được 12. Cả hai đều chỉ tốn 4 lần tra bảng.
+
+### Các bước giải
+
+1. Tạo `pre` kích thước `(m + 1) × (n + 1)`, toàn 0.
+2. Với mỗi ô `(i, j)`: `pre[i+1][j+1] = mat[i][j] + pre[i][j+1] + pre[i+1][j] - pre[i][j]`.
+3. Với mỗi ô `(i, j)`, tính `r1 = max(0, i - k)`, `r2 = min(m, i + k + 1)`, `c1 = max(0, j - k)`, `c2 = min(n, j + k + 1)`.
+4. Đáp án ô đó là `pre[r2][c2] - pre[r1][c2] - pre[r2][c1] + pre[r1][c1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n): một lượt dựng bảng, một lượt trả lời, mỗi ô O(1) bất kể `k`.
+- **Bộ nhớ:** O(m · n) cho bảng tiền tố (chưa kể ma trận kết quả).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"nhiều truy vấn tổng hình chữ nhật"** gần như luôn dẫn tới tổng tiền tố 2D: tiền xử lý O(m · n), mỗi truy vấn O(1).
+- Thêm một hàng và một cột 0 ở đầu bảng giúp loại bỏ mọi `if` ở biên.
+- Dùng khoảng nửa mở `[r1, r2)` giúp công thức gọn và tránh lỗi lệch một (off-by-one).
+- Khi `k` lớn hơn kích thước lưới, phép kẹp tự động biến khối thành cả lưới, không cần xử lý riêng.
+
+### Bài nâng cao gợi ý
+
+- [304. Range Sum Query 2D - Immutable](#p0304): đúng công thức này nhưng dưới dạng lớp nhận nhiều truy vấn.
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292): tổng tiền tố 2D kết hợp tìm kiếm nhị phân trên cạnh hình vuông.
+- [1074. Number of Submatrices That Sum to Target](#p1074): cố định cặp hàng, đưa về bài tổng đoạn bằng `k` với bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) (Array, Matrix, Prefix Sum)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+
+---
+
+## <a id="p1371"></a>1371. Find the Longest Substring Containing Vowels in Even Counts
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/) · [Lời giải 4 ngôn ngữ](../../medium/1371-find-the-longest-substring-containing-vowels-in-even-counts/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài chuỗi con liên tiếp dài nhất trong đó mỗi nguyên âm `a, e, i, o, u` xuất hiện một số **chẵn** lần (0 lần cũng là chẵn).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chuỗi con và đếm nguyên âm: O(n²) chuỗi con, mỗi chuỗi kiểm tra thêm chi phí. Với n tới 5 · 10⁵ thì không được.
+- **Chỉ tính chẵn lẻ:** ta không cần biết mỗi nguyên âm xuất hiện bao nhiêu lần, chỉ cần biết **chẵn hay lẻ**. Năm nguyên âm, mỗi cái một bit chẵn/lẻ, gói vào **một số 5 bit** (`mask`), có 32 giá trị.
+- **Tiền tố:** gọi `mask(i)` là trạng thái chẵn lẻ của `i` ký tự đầu. Đọc thêm một nguyên âm thì **lật** bit của nó (phép XOR); phụ âm không đổi gì.
+- **Câu hỏi then chốt:** chuỗi con từ vị trí `j` tới `i` có mọi nguyên âm chẵn khi nào? Khi số lần xuất hiện trong đoạn đó chẵn, tức là chẵn lẻ ở hai đầu **bằng nhau**: `mask(i) == mask(j)`. XOR "trừ" hai tiền tố giống như phép trừ trong tổng tiền tố.
+- **Muốn dài nhất:** với mỗi `i`, cần `j` **sớm nhất** có cùng `mask`. Chỉ có 32 mask, nên một mảng `first[mask]` ghi lại lần đầu mỗi mask xuất hiện là đủ. Đặt `first[0] = 0` cho tiền tố rỗng, để chuỗi con bắt đầu từ đầu chuỗi cũng được tính.
+- Đây chính là mẫu "đoạn con dài nhất có tổng bằng 0" ([525. Contiguous Array](#p0525)), chỉ thay phép cộng bằng phép XOR.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và mẹo "hai tiền tố bằng nhau ⇒ đoạn giữa có tổng 0", như [560. Subarray Sum Equals K](#p0560).
+- Phép XOR và mặt nạ bit (phần mở đầu chương Toán và bit).
+- Bảng ghi "lần đầu xuất hiện" để tối đa độ dài.
+
+### Ý tưởng và sơ đồ
+
+Gán bit: `a = 1, e = 2, i = 4, o = 8, u = 16`. Với `s = "xaeiouaeioux"`, mask sau mỗi ký tự:
+
+```mermaid
+flowchart LR
+    P0["tiền tố rỗng<br/>mask 0, first[0] = 0"] --> P1["'x'<br/>mask 0, dài 1"]
+    P1 --> P2["'aeiou'<br/>mask lật dần<br/>1, 3, 7, 15, 31"]
+    P2 --> P3["'aeiou'<br/>lật lại<br/>30, 28, 24, 16, 0"]
+    P3 --> P4["'x' cuối<br/>mask 0, i = 12<br/>dài 12 - 0 = 12"]
+```
+
+Mask 0 xuất hiện ở tiền tố rỗng và ở cuối chuỗi, nên toàn bộ chuỗi (độ dài 12) có mọi nguyên âm chẵn.
+
+Xử lý từng ký tự:
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự thứ i"] --> V{"Là nguyên âm?"}
+    V -- "Có" --> X["mask ^= bit của nó"]
+    V -- "Không" --> F
+    X --> F{"first[mask] đã có?"}
+    F -- "Chưa" --> S["first[mask] = i"]
+    F -- "Rồi" --> B["best = max(best, i - first[mask])"]
+```
+
+### Các bước giải
+
+1. Tạo `first` gồm 32 ô giá trị -1, đặt `first[0] = 0`; `mask = 0`, `best = 0`.
+2. Với `i` từ 1 tới `n`: nếu `s[i - 1]` là nguyên âm thì lật bit tương ứng của `mask`.
+3. Nếu `first[mask]` chưa có, gán `first[mask] = i`; nếu có rồi, cập nhật `best = max(best, i - first[mask])`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ 32 ô cho bảng `first`.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "chẵn/lẻ" → nghĩ tới **XOR** và **mặt nạ bit**. Nhiều điều kiện chẵn lẻ gói được vào một số nguyên.
+- Mẫu **"tiền tố + bảng lần đầu xuất hiện"** áp dụng cho mọi phép toán "trừ được": cộng (tổng bằng k), XOR (chẵn lẻ), cộng ±1 (cân bằng 0/1).
+- Nhớ khởi tạo trạng thái của **tiền tố rỗng**; quên nó sẽ bỏ sót các đoạn bắt đầu từ đầu chuỗi.
+- Không gian trạng thái nhỏ (32) cho phép dùng mảng thay bảng băm.
+
+### Bài nâng cao gợi ý
+
+- [525. Contiguous Array](#p0525): cùng mẫu, với phép cộng ±1 thay cho XOR.
+- [1915. Number of Wonderful Substrings](https://leetcode.com/problems/number-of-wonderful-substrings/): đếm chuỗi con có tối đa một chữ cái lẻ; mask 10 bit và thử lật từng bit.
+- [1542. Find Longest Awesome Substring](https://leetcode.com/problems/find-longest-awesome-substring/): chuỗi con dài nhất hoán vị được thành chuỗi đối xứng; mask chẵn lẻ của 10 chữ số.
+
+### Bài liên quan (cùng tag)
+
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Bit Manipulation, Hash Table, Prefix Sum, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Hash Table, String)
+- [756. Pyramid Transition Matrix](09-quay-lui.md#p0756) (Bit Manipulation, Hash Table, String)
+- [1016. Binary String With Substrings Representing 1 To N](04-xu-ly-chuoi.md#p1016) (Bit Manipulation, Hash Table, String)
+
+---
+
+## <a id="p1395"></a>1395. Count Number of Teams
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-teams/) · [Lời giải 4 ngôn ngữ](../../medium/1395-count-number-of-teams/)
+
+### Bài toán hỏi gì
+
+Cho điểm đánh giá (đôi một khác nhau) của những người đứng thành hàng. Đếm số bộ ba vị trí `i < j < k` mà điểm của họ **tăng dần ngặt** hoặc **giảm dần ngặt**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba, ba vòng lặp lồng nhau, O(n³). Với n = 1000 là khoảng 1,7 · 10⁸ bộ, chậm.
+- **Câu hỏi đúng:** trong một bộ ba, phần tử nào "kiểm soát" điều kiện? Chính là **phần tử giữa** `j`: nó phải lớn hơn bên trái và nhỏ hơn bên phải (tăng), hoặc ngược lại (giảm).
+- **Cố định phần tử giữa.** Khi `j` đã cố định, việc chọn người bên trái và người bên phải **độc lập** với nhau, nên số cách là tích:
+  - tăng dần: `lessLeft · greaterRight`;
+  - giảm dần: `greaterLeft · lessRight`.
+- Vì điểm đôi một khác nhau, `greaterLeft = j - lessLeft` và `greaterRight = (n - 1 - j) - lessRight`. Chỉ cần đếm hai đại lượng.
+- Đếm bằng cách quét hai bên mất O(n) cho mỗi `j`, tổng O(n²), đủ nhanh cho n ≤ 1000.
+- Muốn nhanh hơn (n lớn), thay việc quét bằng **cây Fenwick** trên thứ hạng của điểm để đếm "bao nhiêu số nhỏ hơn đã gặp" trong O(log n), tổng O(n log n).
+
+### Kiến thức cần có trước
+
+- Nguyên lý nhân trong tổ hợp: hai lựa chọn độc lập thì nhân số cách.
+- Kỹ thuật "cố định một phần tử" để giảm số vòng lặp, như trong [15. 3Sum](02-hai-con-tro.md#p0015).
+- (Nâng cao) Cây Fenwick cho truy vấn đếm tiền tố.
+
+### Ý tưởng và sơ đồ
+
+Với `rating = [2, 5, 3, 4, 1]`, xét từng vị trí giữa:
+
+```mermaid
+flowchart TD
+    J1["j = 1, giá trị 5<br/>trái: nhỏ hơn 1, lớn hơn 0<br/>phải: nhỏ hơn 3, lớn hơn 0"] --> V1["1·0 + 0·3 = 0"]
+    J2["j = 2, giá trị 3<br/>trái: nhỏ hơn 1, lớn hơn 1<br/>phải: nhỏ hơn 1, lớn hơn 1"] --> V2["1·1 + 1·1 = 2"]
+    J3["j = 3, giá trị 4<br/>trái: nhỏ hơn 2, lớn hơn 1<br/>phải: nhỏ hơn 1, lớn hơn 0"] --> V3["2·0 + 1·1 = 1"]
+    V1 --> T(["Tổng = 3"])
+    V2 --> T
+    V3 --> T
+```
+
+Ba đội là `(2, 3, 4)`, `(5, 3, 1)` và `(5, 4, 1)`.
+
+Bức tranh tổng quát của việc ghép hai phía:
+
+```mermaid
+flowchart LR
+    L1["Bên trái nhỏ hơn"] --> M["Phần tử giữa j"]
+    M --> R1["Bên phải lớn hơn"]
+    L2["Bên trái lớn hơn"] --> M
+    M --> R2["Bên phải nhỏ hơn"]
+```
+
+Một cặp (trái nhỏ hơn, phải lớn hơn) cho đội tăng; (trái lớn hơn, phải nhỏ hơn) cho đội giảm. Không có cách ghép nào khác hợp lệ.
+
+### Các bước giải
+
+1. Với mỗi `j` từ 1 đến `n - 2`:
+2. Đếm `lessLeft` (bên trái nhỏ hơn) và `lessRight` (bên phải nhỏ hơn).
+3. Suy ra `greaterLeft = j - lessLeft`, `greaterRight = n - 1 - j - lessRight`.
+4. Cộng `lessLeft · greaterRight + greaterLeft · lessRight` vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đếm bộ ba (hay bộ k) có cấu trúc: **cố định phần tử giữa** rồi nhân số lựa chọn hai bên.
+- Đếm "bao nhiêu phần tử bên trái nhỏ hơn" là bài toán kinh điển của cây Fenwick / cây phân đoạn, gắn với đếm nghịch thế.
+- Kết quả tối đa là C(1000, 3) ≈ 1,66 · 10⁸, vẫn vừa số nguyên 32 bit; với n lớn hơn phải dùng 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [315. Count of Smaller Numbers After Self](#p0315): đếm số nhỏ hơn bên phải cho từng vị trí bằng Fenwick hoặc merge sort.
+- [334. Increasing Triplet Subsequence](11-tham-lam.md#p0334): chỉ cần biết có tồn tại bộ ba tăng, giải O(n) với hai biến.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp thỏa bất đẳng thức, cùng họ kỹ thuật đếm bằng cây Fenwick.
+
+### Bài liên quan (cùng tag)
+
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673) (Array, Binary Indexed Tree, Dynamic Programming, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Segment Tree)
+- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)

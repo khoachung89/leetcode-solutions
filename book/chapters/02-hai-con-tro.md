@@ -105,6 +105,7 @@ flowchart TD
 | 1023 | [Camelcase Matching](#p1023) | Trung bình | Two pointers: subsequence check that rejects extra uppercase |
 | 1089 | [Duplicate Zeros](#p1089) | Dễ | Count the shift, then copy backwards in place |
 | 1237 | [Find Positive Integer Solution for a Given Equation](#p1237) | Trung bình | Two pointers on a monotone grid (staircase walk) |
+| 1332 | [Remove Palindromic Subsequences](#p1332) | Dễ | Observation: answer is 1 if palindrome, else 2 |
 
 ---
 
@@ -3703,7 +3704,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [1365. How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/): đếm phân phối và tổng tiền tố trên miền giá trị nhỏ.
+- [1365. How Many Numbers Are Smaller Than the Current Number](01-mang-va-bang-bam.md#p1365): đếm phân phối và tổng tiền tố trên miền giá trị nhỏ.
 - [274. H-Index](01-mang-va-bang-bam.md#p0274): H-index, cũng giải được bằng đếm phân phối thay cho sắp xếp.
 - [881. Boats to Save People](#p0881): sắp xếp rồi hai con trỏ với điều kiện ghép cặp.
 
@@ -5397,7 +5398,7 @@ Kết quả `[[1,4],[2,3],[3,2],[4,1]]`. Thứ tự các cặp không quan trọ
 ### Bài nâng cao gợi ý
 
 - [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240): cùng kỹ thuật bậc thang trên ma trận thật.
-- [1351. Count Negative Numbers in a Sorted Matrix](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/): đi bậc thang để đếm thay vì tìm.
+- [1351. Count Negative Numbers in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p1351): đi bậc thang để đếm thay vì tìm.
 - [633. Sum of Square Numbers](#p0633): hai con trỏ trên `a^2 + b^2 = c`, đúng là trường hợp `f(x, y) = x^2 + y^2`.
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): kết hợp bậc thang với tìm nhị phân trên giá trị.
 
@@ -5409,3 +5410,78 @@ Kết quả `[[1,4],[2,3],[3,2],[4,1]]`. Thứ tự các cặp không quan trọ
 - [189. Rotate Array](#p0189) (Math, Two Pointers)
 - [202. Happy Number](05-toan-va-bit.md#p0202) (Math, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
+
+---
+
+## <a id="p1332"></a>1332. Remove Palindromic Subsequences
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../easy/1332-remove-palindromic-subsequences/)
+
+### Bài toán hỏi gì
+
+Một chuỗi chỉ gồm `'a'` và `'b'`. Mỗi bước được xóa một **dãy con** (không cần liên tiếp) có tính đối xứng. Hỏi cần ít nhất bao nhiêu bước để chuỗi thành rỗng.
+
+### Cách nghĩ
+
+- **Cái bẫy:** đọc nhầm "dãy con" thành "chuỗi con liên tiếp" sẽ dẫn đến quy hoạch động phức tạp. Hãy đọc kỹ đề.
+- **Dãy con** được phép bỏ qua ký tự. Vậy tất cả chữ `'a'` gộp lại là `"aaa..."`, một dãy con đối xứng. Tương tự với tất cả chữ `'b'`.
+- **Hệ quả:** chỉ cần **tối đa 2 bước**: xóa hết `'a'`, rồi xóa hết `'b'`.
+- Khi nào chỉ cần 1 bước? Khi toàn bộ chuỗi đã đối xứng. Ngược lại, chuỗi không đối xứng thì không thể xóa hết trong một bước (vì bước đó phải xóa cả chuỗi).
+- Chuỗi rỗng cần 0 bước.
+- Đáp án chỉ có thể là 0, 1 hoặc 2. Bài "Easy" này thực ra là bài kiểm tra khả năng **quan sát** chứ không phải kỹ thuật.
+
+### Kiến thức cần có trước
+
+- Phân biệt **dãy con** (subsequence) và **chuỗi con** (substring).
+- Kiểm tra chuỗi đối xứng bằng hai con trỏ, như [125. Valid Palindrome](#p0125).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Chuỗi s chỉ gồm a và b"] --> E{"s rỗng?"}
+    E -- "Có" --> Z(["0 bước"])
+    E -- "Không" --> P{"s đối xứng?"}
+    P -- "Có" --> O(["1 bước: xóa cả chuỗi"])
+    P -- "Không" --> T(["2 bước: xóa hết 'a', rồi hết 'b'"])
+```
+
+Ví dụ với `s = "baabb"`:
+
+```mermaid
+flowchart LR
+    A["baabb"] -- "xóa dãy con 'aa'" --> B["bbb"]
+    B -- "xóa dãy con 'bbb'" --> C(["chuỗi rỗng sau 2 bước"])
+```
+
+### Các bước giải
+
+1. Nếu chuỗi rỗng, trả về 0.
+2. Dùng hai con trỏ `i` từ đầu, `j` từ cuối; nếu gặp `s[i] != s[j]` thì trả về 2.
+3. Nếu hai con trỏ gặp nhau mà không lệch, trả về 1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho việc kiểm tra đối xứng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ đề: "subsequence" và "substring" dẫn tới hai bài toán rất khác nhau.
+- Khi bảng chữ cái rất nhỏ, hãy hỏi "nhóm theo ký tự thì sao?"; đáp án có khi chỉ là hằng số.
+- Chứng minh cận trên (luôn làm được trong 2 bước) và cận dưới (không đối xứng thì không thể 1 bước) là cách chắc chắn để tin vào một đáp án "quá đơn giản".
+
+### Bài nâng cao gợi ý
+
+- [516. Longest Palindromic Subsequence](10-quy-hoach-dong.md#p0516): dãy con đối xứng dài nhất, bài quy hoạch động kinh điển.
+- [680. Valid Palindrome II](#p0680): kiểm tra đối xứng khi được xóa một ký tự, mở rộng kỹ thuật hai con trỏ.
+- [1312. Minimum Insertion Steps to Make a String Palindrome](10-quy-hoach-dong.md#p1312): liên hệ giữa dãy con đối xứng và số thao tác tối thiểu.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)

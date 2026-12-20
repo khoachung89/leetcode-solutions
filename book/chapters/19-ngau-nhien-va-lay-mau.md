@@ -211,7 +211,7 @@ Bộ kiểm thử không thể đòi một thứ tự cố định. Một lần 
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Array, Math, Randomized)
 - [528. Random Pick with Weight](#p0528) (Array, Math, Randomized)
 - [710. Random Pick with Blacklist](#p0710) (Array, Math, Randomized)
-- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [1352. Product of the Last K Numbers](15-thiet-ke-cau-truc-du-lieu.md#p1352) (Array, Design, Math)
 
 ---
 

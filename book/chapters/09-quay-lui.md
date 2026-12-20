@@ -78,6 +78,7 @@ flowchart TD
 | 1239 | [Maximum Length of a Concatenated String with Unique Characters](#p1239) | Trung bình | Backtracking over subsets with letter bitmasks |
 | 1240 | [Tiling a Rectangle with the Fewest Squares](#p1240) | Khó | Skyline backtracking with branch-and-bound pruning |
 | 1255 | [Maximum Score Words Formed by Letters](#p1255) | Khó | Backtracking over subsets of words with letter counts |
+| 1307 | [Verbal Arithmetic Puzzle](#p1307) | Khó | Column-by-column backtracking with carry, result digit forced |
 
 ---
 
@@ -1556,12 +1557,12 @@ Ví dụ `1+2*3`: sau `1+2` có `value = 3`, `last = 2`. Gặp `*3`: bỏ `2` ra
 
 ### Bài liên quan (cùng tag)
 
+- [1307. Verbal Arithmetic Puzzle](#p1307) (Backtracking, Math, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
-- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, String)
 
 ---
 
@@ -3046,3 +3047,96 @@ flowchart LR
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p1307"></a>1307. Verbal Arithmetic Puzzle
+
+**Độ khó:** Khó · **Tag:** Array, Math, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/verbal-arithmetic-puzzle/) · [Lời giải 4 ngôn ngữ](../../hard/1307-verbal-arithmetic-puzzle/)
+
+### Bài toán hỏi gì
+
+Mỗi chữ cái in hoa đại diện cho một chữ số khác nhau. Hỏi có cách gán nào để tổng các từ (đọc như số) bằng đúng từ kết quả, với điều kiện số có từ hai chữ số trở lên thì không bắt đầu bằng 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị gán chữ số cho tối đa 10 chữ cái: tới 10! ≈ 3,6 triệu cách, mỗi cách phải đổi các từ thành số và cộng. Trên giấy thì được, nhưng mọi nhánh sai chỉ bị phát hiện **ở cuối cùng**, sau khi đã gán hết.
+- **Câu hỏi then chốt:** con người giải câu đố kiểu `SEND + MORE = MONEY` thế nào? Ta **cộng từng cột từ phải sang trái, có nhớ**. Ở cột hàng đơn vị, khi đã biết `D` và `E` thì `Y` **bị ép**: `Y = (D + E) mod 10`, và số nhớ là `(D + E) / 10`. Ta không cần "thử" `Y`.
+- Từ đó có thuật toán **quay lui theo cột**:
+  - trong một cột, gán lần lượt các chữ cái *của các từ* chưa có giá trị, cộng dồn vào `total` (khởi đầu bằng số nhớ);
+  - khi hết từ trong cột, chữ cái của kết quả ở cột đó phải bằng `total mod 10`. Nếu chữ cái đó đã có giá trị khác, hoặc chữ số đã bị chiếm, nhánh này **chết ngay**.
+- Nhờ vậy một lựa chọn sai bị loại ở **cột kế tiếp** chứ không phải ở cuối, cây tìm kiếm bị cắt tỉa rất mạnh; và các chữ cái chỉ xuất hiện ở kết quả không bao giờ phải thử.
+- **Cắt tỉa thêm từ độ dài:** tổng của các từ có số chữ số bằng từ dài nhất hoặc hơn đúng một (tối đa 5 từ, mỗi từ nhỏ hơn 10^L, tổng nhỏ hơn 5 · 10^L). Kết quả dài hơn hoặc ngắn hơn khoảng đó thì trả về `false` ngay.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking) với đánh dấu và hoàn tác, như [46. Permutations](#p0046) hay [37. Sudoku Solver](#p0037).
+- Phép cộng có nhớ theo từng chữ số, như [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002).
+- Bảng ánh xạ chữ cái sang chữ số và mảng đánh dấu chữ số đã dùng.
+
+### Ý tưởng và sơ đồ
+
+Trạng thái đệ quy là `(cột, hàng, total)`. Các hàng `0..k-1` là các từ, "hàng k" là kết quả:
+
+```mermaid
+flowchart TD
+    S["dfs(col, row, total)"] --> C0{"col == độ dài kết quả?"}
+    C0 -- "Có" --> R0(["Thành công nếu total == 0<br/>(không còn số nhớ)"])
+    C0 -- "Không" --> C1{"row == số từ?"}
+    C1 -- "Có: tới hàng kết quả" --> F["chữ cái kết quả bị ép = total mod 10"]
+    F --> F2{"Khớp hoặc gán được?"}
+    F2 -- "Không" --> X(["Cắt nhánh"])
+    F2 -- "Có" --> NX["dfs(col + 1, 0, total / 10)"]
+    C1 -- "Không" --> W{"Từ đủ dài cho cột này?"}
+    W -- "Không" --> SK["dfs(col, row + 1, total)"]
+    W -- "Có" --> L{"Chữ cái đã có giá trị?"}
+    L -- "Có" --> AD["dfs(col, row + 1, total + giá trị)"]
+    L -- "Chưa" --> TRY["Thử từng chữ số còn trống<br/>(chữ cái đầu: bỏ số 0)<br/>quay lui nếu thất bại"]
+```
+
+Cột hàng đơn vị của `SEND + MORE = MONEY`: thử `D`, thử `E`, rồi `Y` bị ép.
+
+```mermaid
+flowchart LR
+    A["Cột 0: total = 0"] --> B["Gán D = 7<br/>total = 7"]
+    B --> C["Gán E = 5<br/>total = 12"]
+    C --> D["Y bị ép = 2<br/>nhớ 1"]
+    D --> E2["Cột 1: total = 1<br/>N, R chưa gán..."]
+```
+
+Nếu ở đâu đó trong nhánh này chữ số 2 đã bị một chữ cái khác chiếm, `Y` không gán được và ta quay lại thử giá trị khác cho `E` ngay, không phải đi hết các cột còn lại.
+
+### Các bước giải
+
+1. Nếu kết quả ngắn hơn từ dài nhất hoặc dài hơn nó quá một ký tự, trả về `false`.
+2. Đánh dấu các chữ cái đứng đầu một từ (hoặc kết quả) có độ dài lớn hơn 1: chúng không được bằng 0.
+3. Gọi `dfs(0, 0, 0)` với các quy tắc ở sơ đồ; mỗi lần gán chữ số phải đánh dấu đã dùng và hoàn tác khi quay lui.
+4. Trả về kết quả của lời gọi đó.
+
+### Độ phức tạp
+
+- **Thời gian:** trường hợp xấu nhất vẫn bị chặn bởi số cách gán (≤ 10!), nhưng phép kiểm tra từng cột loại bỏ gần như mọi nhánh sai sớm; trên thực tế chạy trong vài chục mili giây.
+- **Bộ nhớ:** O(L · W) cho độ sâu đệ quy (L cột, W từ), cộng bảng 26 chữ cái và 10 chữ số.
+
+### Sau bài này bạn nên biết
+
+- **Quay lui hiệu quả là quay lui kiểm tra sớm**: sắp xếp thứ tự gán sao cho ràng buộc được kiểm tra càng sớm càng tốt.
+- **Biến bị ép** (forced variable): khi một giá trị suy ra được từ các giá trị khác thì tính nó, đừng thử nó.
+- Đừng quên các ràng buộc phụ: không có số 0 đứng đầu (trừ số một chữ số), các chữ cái khác nhau phải mang chữ số khác nhau, và **không còn số nhớ** sau cột cuối.
+- Một cách khác là gán "trọng số" cho mỗi chữ cái (tổng các lũy thừa 10 ở vế trái trừ vế phải) rồi tìm cách gán để tổng trọng số bằng 0; cách này cần thêm cận trên/cận dưới để cắt tỉa.
+
+### Bài nâng cao gợi ý
+
+- [37. Sudoku Solver](#p0037): quay lui với ràng buộc dày đặc, cũng thắng nhờ kiểm tra sớm.
+- [51. N-Queens](#p0051): quay lui có cắt tỉa theo hàng, mẫu đánh dấu/hoàn tác kinh điển.
+- [282. Expression Add Operators](#p0282): quay lui trên chuỗi chữ số với phép tính, phải mang theo giá trị đang tính.
+- [1240. Tiling a Rectangle with the Fewest Squares](#p1240): quay lui khó với cắt tỉa theo cận.
+
+### Bài liên quan (cùng tag)
+
+- [79. Word Search](#p0079) (Array, Backtracking, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, String)
+- [282. Expression Add Operators](#p0282) (Backtracking, Math, String)
+- [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Array, Math, String)
+- [679. 24 Game](05-toan-va-bit.md#p0679) (Array, Backtracking, Math)

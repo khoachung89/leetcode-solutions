@@ -77,6 +77,7 @@ flowchart TD
 | 1190 | [Reverse Substrings Between Each Pair of Parentheses](#p1190) | Trung bình | Stack-matched pairs, then a wormhole walk that flips direction |
 | 1209 | [Remove All Adjacent Duplicates in String II](#p1209) | Trung bình | Stack of (character, run length) pairs |
 | 1249 | [Minimum Remove to Make Valid Parentheses](#p1249) | Trung bình | Stack of open-bracket indexes, drop unmatched brackets |
+| 1381 | [Design a Stack With Increment Operation](#p1381) | Trung bình | Lazy increments on an array stack |
 
 ---
 
@@ -3469,3 +3470,85 @@ flowchart LR
 - [224. Basic Calculator](#p0224) (Stack, String)
 - [227. Basic Calculator II](#p0227) (Stack, String)
 - [316. Remove Duplicate Letters](#p0316) (Stack, String)
+
+---
+
+## <a id="p1381"></a>1381. Design a Stack With Increment Operation
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-stack-with-increment-operation/) · [Lời giải 4 ngôn ngữ](../../medium/1381-design-a-stack-with-increment-operation/)
+
+### Bài toán hỏi gì
+
+Thiết kế một ngăn xếp có sức chứa tối đa, hỗ trợ: đẩy vào (bỏ qua nếu đầy), lấy ra (trả về -1 nếu rỗng), và một thao tác cộng thêm một giá trị cho `k` phần tử **ở đáy** ngăn xếp (hoặc cho tất cả nếu ít hơn `k`).
+
+### Cách nghĩ
+
+- **Ngây thơ:** `increment(k, val)` duyệt `k` phần tử đầu mảng và cộng trực tiếp. Mỗi lần O(k), với nhiều lệnh tăng liên tiếp sẽ thành O(k) mỗi thao tác. Với giới hạn của bài vẫn qua được, nhưng có cách đẹp hơn.
+- **Câu hỏi mở khóa:** ta có thật sự cần giá trị mới của các phần tử ở đáy **ngay bây giờ** không? Không. Ta chỉ **nhìn thấy** một phần tử khi nó lên đỉnh và bị `pop`. Vậy có thể **ghi nợ** phần cộng thêm và chỉ thanh toán lúc lấy ra. Đây là tư duy **lan truyền lười** (lazy propagation).
+- Ghi nợ ở đâu? Thao tác tăng ảnh hưởng một **đoạn liên tục từ đáy** `0..i`. Chỉ cần ghi tại biên trên: `inc[i] += val`, nghĩa là "mọi phần tử từ `i` trở xuống còn nợ `val`".
+- Khi `pop` phần tử ở chỉ số `i`: nó nhận `inc[i]`. Phần tử ngay dưới (chỉ số `i-1`) cũng nằm trong mọi đoạn đó, nên **chuyển khoản nợ xuống**: `inc[i-1] += inc[i]`. Mọi thao tác thành O(1).
+- Lưu ý đoạn tăng bị cắt bởi kích thước hiện tại: `i = min(k, size) - 1`. Phần tử đẩy vào **sau** lệnh tăng thì không được hưởng: nó mang ô `inc` riêng bằng 0, còn các khoản nợ bên dưới chỉ được chuyển **xuống**, không bao giờ chuyển lên.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp cài bằng mảng: [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155).
+- Ý tưởng mảng hiệu (difference array): ghi thay đổi tại biên của đoạn thay vì cập nhật cả đoạn.
+
+### Ý tưởng và sơ đồ
+
+Sức chứa 3. Đẩy 1, 2, 3; tăng 2 phần tử đáy thêm 100; rồi lấy ra lần lượt:
+
+```mermaid
+flowchart TD
+    A["items = [1, 2, 3]<br/>inc = [0, 0, 0]"] --> B["increment(2, 100)<br/>i = 1: inc = [0, 100, 0]"]
+    B --> C["pop: lấy 3 + inc[2] = 3<br/>chuyển 0 xuống: inc = [0, 100]"]
+    C --> D["pop: lấy 2 + inc[1] = 102<br/>chuyển 100 xuống: inc = [100]"]
+    D --> E["pop: lấy 1 + inc[0] = 101<br/>inc = []"]
+    E --> F["pop: rỗng, trả về -1"]
+```
+
+Vòng đời của một khoản nợ:
+
+```mermaid
+stateDiagram-v2
+    [*] --> GhiNo: increment ghi vào inc[i]
+    GhiNo --> ThanhToan: phần tử i bị pop
+    ThanhToan --> ChuyenXuong: cộng dồn vào inc[i-1]
+    ChuyenXuong --> GhiNo: chờ phần tử i-1 bị pop
+    ThanhToan --> [*]: ngăn xếp đã rỗng
+```
+
+### Các bước giải
+
+1. Giữ hai mảng song song `items` và `inc`.
+2. `push(x)`: nếu chưa đầy, thêm `x` vào `items` và `0` vào `inc`.
+3. `pop()`: nếu rỗng trả về -1. Ngược lại lấy `add = inc` của đỉnh, cộng `add` vào `inc` của phần tử mới ở đỉnh (nếu còn), trả về `items` đỉnh cộng `add`.
+4. `increment(k, val)`: `i = min(k, size) - 1`; nếu `i >= 0` thì `inc[i] += val`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mỗi thao tác.
+- **Bộ nhớ:** O(maxSize).
+
+### Sau bài này bạn nên biết
+
+- **Lười có chủ đích:** chỉ tính khi thật sự cần đọc. Đây là ý tưởng nền của cây phân đoạn có lazy propagation.
+- Một cập nhật trên **đoạn tiền tố** có thể ghi tại **một điểm** (biên phải), rồi "trượt" dần khi cấu trúc co lại.
+- Khi `push` phải đặt `inc` mới bằng **0**: phần tử vào sau không hưởng các lần tăng trước đó. Quên điều này là lỗi phổ biến nếu tái sử dụng mảng cố định.
+- Cẩn thận `k` lớn hơn kích thước hiện tại và trường hợp ngăn xếp rỗng khi `increment`.
+
+### Bài nâng cao gợi ý
+
+- [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155): ngăn xếp kèm thông tin phụ (min) cho mỗi tầng, cùng kỹ thuật "lưu thêm một mảng song song".
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): mảng hiệu thuần túy, cộng vào cả đoạn bằng hai điểm biên.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): mảng hiệu trên trục thời gian để kiểm tra sức chứa.
+- [895. Maximum Frequency Stack](15-thiet-ke-cau-truc-du-lieu.md#p0895): thiết kế ngăn xếp khó hơn, kết hợp bảng băm và nhiều ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Stack)
+- [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
+- [155. Min Stack](15-thiet-ke-cau-truc-du-lieu.md#p0155) (Design, Stack)
+- [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173) (Design, Stack)

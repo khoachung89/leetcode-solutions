@@ -72,6 +72,8 @@ flowchart TD
 | 1170 | [Compare Strings by Frequency of the Smallest Character](#p1170) | Trung bình | Bucket counts of f(word) with suffix sums |
 | 1283 | [Find the Smallest Divisor Given a Threshold](#p1283) | Trung bình | Binary search on the answer |
 | 1300 | [Sum of Mutated Array Closest to Target](#p1300) | Trung bình | Sort, then solve for the cap on the right segment |
+| 1351 | [Count Negative Numbers in a Sorted Matrix](#p1351) | Dễ | Staircase walk from the bottom-left corner |
+| 1385 | [Find the Distance Value Between Two Arrays](#p1385) | Dễ | Sorting and binary search |
 
 ---
 
@@ -581,7 +583,7 @@ flowchart LR
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Matrix)
 - [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Matrix)
 - [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Binary Search, Matrix)
-- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Binary Search, Matrix)
 
 ---
 
@@ -1000,7 +1002,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378): cùng loại ma trận; tìm kiếm nhị phân trên giá trị kết hợp đếm bằng bước bậc thang.
-- [1351. Count Negative Numbers in a Sorted Matrix](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/): đếm theo đường bậc thang trong O(m + n).
+- [1351. Count Negative Numbers in a Sorted Matrix](#p1351): đếm theo đường bậc thang trong O(m + n).
 - [74. Search a 2D Matrix](#p0074): so sánh để thấy khi nào ma trận trải phẳng được.
 - [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167): hai con trỏ trên mảng sắp xếp, phiên bản một chiều của cùng ý tưởng loại bỏ.
 
@@ -1334,12 +1336,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Binary Search, Heap (Priority Queue), Matrix, Sorting)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [1268. Search Suggestions System](16-cay-tien-to-trie.md#p1268) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
-- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -2396,12 +2398,12 @@ Ví dụ với `'love'`: `get('love', 15)` cho `lo = 1` (vì 20 > 15), trả `va
 
 ### Bài liên quan (cùng tag)
 
+- [1348. Tweet Counts Per Frequency](15-thiet-ke-cau-truc-du-lieu.md#p1348) (Binary Search, Design, Hash Table, String)
 - [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table, String)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table)
 - [535. Encode and Decode TinyURL](15-thiet-ke-cau-truc-du-lieu.md#p0535) (Design, Hash Table, String)
 - [676. Implement Magic Dictionary](16-cay-tien-to-trie.md#p0676) (Design, Hash Table, String)
 - [677. Map Sum Pairs](16-cay-tien-to-trie.md#p0677) (Design, Hash Table, String)
-- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Design, Hash Table, String)
 
 ---
 
@@ -2648,8 +2650,8 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [1365. How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/): cùng mẫu đếm theo giá trị + tổng tiền tố trên miền giá trị nhỏ.
-- [1385. Find the Distance Value Between Two Arrays](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/): đếm phần tử thỏa điều kiện so sánh, giải gọn bằng sắp xếp + tìm kiếm nhị phân.
+- [1365. How Many Numbers Are Smaller Than the Current Number](01-mang-va-bang-bam.md#p1365): cùng mẫu đếm theo giá trị + tổng tiền tố trên miền giá trị nhỏ.
+- [1385. Find the Distance Value Between Two Arrays](#p1385): đếm phần tử thỏa điều kiện so sánh, giải gọn bằng sắp xếp + tìm kiếm nhị phân.
 - [2389. Longest Subsequence With Limited Sum](https://leetcode.com/problems/longest-subsequence-with-limited-sum/): sắp xếp, tổng tiền tố rồi tìm kiếm nhị phân cho từng truy vấn.
 - [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): luyện thêm việc biến phần tử thành "tần suất" rồi xử lý trên đó.
 
@@ -2832,3 +2834,177 @@ Vì sao làm tròn vẫn nằm trong đoạn đúng? Lần kiểm tra trước (
 - [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
 - [436. Find Right Interval](#p0436) (Array, Binary Search, Sorting)
+
+---
+
+## <a id="p1351"></a>1351. Count Negative Numbers in a Sorted Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/1351-count-negative-numbers-in-a-sorted-matrix/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận mà mỗi hàng và mỗi cột đều được sắp xếp **giảm dần** (không tăng). Đếm xem có bao nhiêu ô mang giá trị âm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt hết `m · n` ô và đếm. Đúng, nhưng bỏ phí hoàn toàn thông tin "đã sắp xếp".
+- **Dùng một nửa thông tin:** mỗi hàng giảm dần, nên các số âm của hàng đó là một **đoạn đuôi**. Tìm kiếm nhị phân vị trí số âm đầu tiên trong từng hàng: O(m log n). Tốt hơn, nhưng vẫn chưa dùng tới việc **cột** cũng giảm dần.
+- **Câu hỏi mấu chốt:** khi đi từ một hàng lên hàng ngay trên nó, vị trí số âm đầu tiên thay đổi thế nào? Vì cột giảm dần từ trên xuống, ô phía trên luôn **lớn hơn hoặc bằng** ô phía dưới. Một ô ở trên mà âm thì ô ngay dưới nó chắc chắn âm. Nói ngược lại: đi **lên** thì ranh giới âm chỉ có thể **lùi sang phải** (hoặc đứng yên), không bao giờ sang trái.
+- Ranh giới di chuyển một chiều như vậy là dấu hiệu của **đi cầu thang** (staircase): bắt đầu từ góc dưới bên trái, mỗi bước loại bỏ hẳn một hàng hoặc một cột. Tổng số bước không quá `m + n`.
+- Tại sao chọn góc dưới trái? Ở góc đó, đi lên làm giá trị **tăng**, đi sang phải làm giá trị **giảm**: hai hướng có tác dụng ngược nhau, nên mỗi lần so sánh đều cho ta biết chắc chắn nên đi hướng nào. Góc trên phải cũng có tính chất đó; còn góc trên trái hay dưới phải thì không.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo hàng, cột.
+- Ý tưởng tìm kiếm trên ma trận sắp xếp, như [74. Search a 2D Matrix](#p0074).
+- Hiểu vì sao một con trỏ chỉ đi một chiều cho độ phức tạp tuyến tính (giống hai con trỏ).
+
+### Ý tưởng và sơ đồ
+
+Đứng tại ô `(r, c)`:
+
+- Nếu `grid[r][c] < 0` thì mọi ô bên phải trong cùng hàng cũng âm: cộng ngay `n - c` rồi **đi lên** (hàng này đã xong).
+- Nếu không âm thì mọi ô phía trên trong cùng cột cũng không âm: **sang phải** (cột này không còn gì để đếm).
+
+```mermaid
+flowchart TD
+    S["r = m - 1, c = 0, count = 0"] --> Q{"Còn trong ma trận?"}
+    Q -- "Không" --> R(["Trả về count"])
+    Q -- "Có" --> N{"grid[r][c] < 0?"}
+    N -- "Có" --> U["count += n - c<br/>r = r - 1 (lên)"]
+    N -- "Không" --> V["c = c + 1 (sang phải)"]
+    U --> Q
+    V --> Q
+```
+
+Vết đi trên ma trận 4 × 4 `[[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]`:
+
+```mermaid
+flowchart LR
+    A["(3,0) = -1<br/>+4, lên"] --> B["(2,0) = 1<br/>sang phải"]
+    B --> C["(2,1) = 1<br/>sang phải"]
+    C --> D["(2,2) = -1<br/>+2, lên"]
+    D --> E["(1,2) = 1<br/>sang phải"]
+    E --> F["(1,3) = -1<br/>+1, lên"]
+    F --> G["(0,3) = -1<br/>+1, lên"]
+    G --> H(["Tổng = 8"])
+```
+
+Đường đi trông như một bậc thang đi từ góc dưới trái lên góc trên phải, bám sát ranh giới giữa vùng không âm và vùng âm.
+
+### Các bước giải
+
+1. Đặt `r = m - 1`, `c = 0`, `count = 0`.
+2. Khi `r ≥ 0` và `c < n`:
+   - nếu `grid[r][c] < 0`: `count += n - c`, giảm `r`;
+   - ngược lại: tăng `c`.
+3. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + n), mỗi bước làm `r` giảm hoặc `c` tăng, không bao giờ quay lại.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Ma trận sắp xếp theo **cả hàng lẫn cột** gợi ý ngay kỹ thuật **đi cầu thang từ một góc** mà hai hướng đi có tác dụng ngược nhau.
+- Khi đếm, đừng đếm từng ô: một phép so sánh có thể khẳng định cả một đoạn (ở đây là `n - c` ô) cùng lúc.
+- Tìm kiếm nhị phân từng hàng là phương án dự phòng tốt, O(m log n), khi chỉ hàng được sắp xếp.
+- Cẩn thận chiều sắp xếp: bài này giảm dần, nên vùng âm nằm ở góc dưới phải chứ không phải góc trên trái.
+
+### Bài nâng cao gợi ý
+
+- [240. Search a 2D Matrix II](#p0240): cùng kiểu ma trận, đi cầu thang để tìm một giá trị.
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378): kết hợp đếm kiểu cầu thang với tìm kiếm nhị phân trên đáp án.
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337): đếm phần đầu/đuôi của mỗi hàng bằng tìm kiếm nhị phân rồi sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
+- [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Matrix)
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Matrix)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Binary Search, Matrix)
+
+---
+
+## <a id="p1385"></a>1385. Find the Distance Value Between Two Arrays
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/1385-find-the-distance-value-between-two-arrays/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng số nguyên và một số `d`. Đếm xem có bao nhiêu phần tử của mảng thứ nhất mà **mọi** phần tử của mảng thứ hai đều cách nó **xa hơn** `d`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `x` trong `arr1`, so với từng phần tử của `arr2`. Tốn O(n·m). Với giới hạn nhỏ của bài thì vẫn qua, nhưng đây là dịp tốt để luyện một mẫu quan trọng.
+- **Đổi góc nhìn:** "`x` cách mọi `y` xa hơn `d`" tương đương "**không có** `y` nào nằm trong đoạn `[x - d, x + d]`". Bài toán biến thành câu hỏi: *một đoạn số có chứa phần tử nào của `arr2` không?*
+- Câu hỏi về **khoảng giá trị** gợi ý ngay: **sắp xếp** `arr2` rồi **tìm kiếm nhị phân**. Tìm phần tử đầu tiên `≥ x - d` (lower bound). Nếu nó không tồn tại hoặc lớn hơn `x + d`, đoạn đó trống, `x` được tính.
+- Cách khác tương đương: chỉ cần so `x` với hai láng giềng gần nhất của nó trong `arr2` đã sắp (phần tử lớn nhất `≤ x` và nhỏ nhất `≥ x`). Phần tử gần `x` nhất luôn là một trong hai.
+
+### Kiến thức cần có trước
+
+- Sắp xếp.
+- Tìm kiếm nhị phân dạng lower bound: [35. Search Insert Position](#p0035).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `arr1 = [4, 5, 8]`, `arr2` sắp xếp thành `[1, 8, 9, 10]`, `d = 2`:
+
+```mermaid
+flowchart TD
+    X4["x = 4, đoạn [2, 6]<br/>lower bound của 2 là 8"] --> C4{"8 > 6 ?"}
+    C4 -- "Có, đoạn trống" --> Y4["Tính x = 4"]
+    X5["x = 5, đoạn [3, 7]<br/>lower bound của 3 là 8"] --> C5{"8 > 7 ?"}
+    C5 -- "Có, đoạn trống" --> Y5["Tính x = 5"]
+    X8["x = 8, đoạn [6, 10]<br/>lower bound của 6 là 8"] --> C8{"8 > 10 ?"}
+    C8 -- "Không, 8 nằm trong đoạn" --> N8["Bỏ x = 8"]
+```
+
+Kết quả: 2.
+
+Hình dung trên trục số: `arr2` là các điểm cố định, mỗi `x` mở một "cửa sổ" bán kính `d`; ta chỉ hỏi cửa sổ có chứa điểm nào không.
+
+```mermaid
+flowchart LR
+    L["x - d"] --- X["x"] --- R["x + d"]
+    B["lower_bound(x - d)"] --> Q{"tồn tại và ≤ x + d ?"}
+    Q -- "Có" --> BAD(["x bị loại"])
+    Q -- "Không" --> GOOD(["x được tính"])
+```
+
+### Các bước giải
+
+1. Sắp xếp một bản sao của `arr2`.
+2. Với mỗi `x` trong `arr1`, tìm chỉ số đầu tiên có giá trị `≥ x - d`.
+3. Nếu chỉ số vượt cuối mảng, hoặc giá trị tại đó `> x + d`, tăng biến đếm.
+4. Trả về biến đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log m + n log m): sắp xếp `arr2` và một lần tìm kiếm nhị phân cho mỗi phần tử của `arr1`.
+- **Bộ nhớ:** O(m) cho bản sao đã sắp (hoặc O(1) nếu được phép sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Câu hỏi "**có phần tử nào trong khoảng [L, R]?**" trên tập tĩnh: sắp xếp + lower bound của `L`, rồi so với `R`.
+- "Phần tử gần nhất" trong mảng đã sắp nằm ở **vị trí chèn** hoặc ngay trước nó.
+- Có thể sắp cả hai mảng và dùng hai con trỏ, cũng O((n + m) log) vì phải sắp xếp, nhưng tiết kiệm phần tìm kiếm.
+- Chú ý điều kiện nghiêm ngặt: "xa hơn `d`" nghĩa là `|x - y| > d`, nên `y` đúng bằng `x ± d` vẫn làm `x` bị loại.
+
+### Bài nâng cao gợi ý
+
+- [475. Heaters](02-hai-con-tro.md#p0475): với mỗi ngôi nhà tìm lò sưởi gần nhất bằng tìm kiếm nhị phân, rồi lấy max.
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658): tìm vị trí chèn rồi mở rộng hai phía, hoặc tìm nhị phân trực tiếp trên cửa sổ.
+- [2300. Successful Pairs of Spells and Potions](https://leetcode.com/problems/successful-pairs-of-spells-and-potions/): sắp một mảng, với mỗi phần tử mảng kia đếm bằng một lần lower bound.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](02-hai-con-tro.md#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sorting, Two Pointers)
