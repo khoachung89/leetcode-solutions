@@ -1,0 +1,13 @@
+{
+  "function": "minimumMoves",
+  "cases": [
+    {"input": ["XXX"], "output": 1},
+    {"input": ["XXOX"], "output": 2},
+    {"input": ["OOOO"], "output": 0},
+    {"input": ["X"], "output": 1},
+    {"input": ["OOX"], "output": 1},
+    {"input": ["XOOX"], "output": 2},
+    {"input": ["XOXOXOX"], "output": 2},
+    {"input": ["XXXXXXX"], "output": 3}
+  ]
+}

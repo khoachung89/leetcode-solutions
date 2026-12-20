@@ -1,0 +1,8 @@
+{
+  "id": 2024,
+  "title": "Maximize the Confusion of an Exam",
+  "slug": "maximize-the-confusion-of-an-exam",
+  "difficulty": "Medium",
+  "tags": ["String", "Binary Search", "Sliding Window", "Prefix Sum"],
+  "technique": "Sliding window while the rarer letter count stays at most k"
+}

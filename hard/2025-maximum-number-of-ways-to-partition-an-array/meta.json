@@ -1,0 +1,8 @@
+{
+  "id": 2025,
+  "title": "Maximum Number of Ways to Partition an Array",
+  "slug": "maximum-number-of-ways-to-partition-an-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Counting", "Enumeration", "Prefix Sum"],
+  "technique": "Prefix-sum gaps in two hash maps, split by the changed index"
+}

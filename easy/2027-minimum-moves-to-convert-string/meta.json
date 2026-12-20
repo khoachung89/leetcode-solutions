@@ -1,0 +1,8 @@
+{
+  "id": 2027,
+  "title": "Minimum Moves to Convert String",
+  "slug": "minimum-moves-to-convert-string",
+  "difficulty": "Easy",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy: start a 3-wide move at the leftmost remaining X"
+}

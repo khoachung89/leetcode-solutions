@@ -1,0 +1,8 @@
+{
+  "id": 2018,
+  "title": "Check if Word Can Be Placed In Crossword",
+  "slug": "check-if-word-can-be-placed-in-crossword",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Enumeration"],
+  "technique": "Split rows and columns into '#'-bounded runs, match the word both ways"
+}

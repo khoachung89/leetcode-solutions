@@ -1,0 +1,8 @@
+{
+  "id": 2017,
+  "title": "Grid Game",
+  "slug": "grid-game",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Prefix Sum"],
+  "technique": "Try every turn column with prefix and suffix sums, minimize the max"
+}
