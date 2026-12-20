@@ -1,0 +1,8 @@
+{
+  "id": 1819,
+  "title": "Number of Different Subsequences GCDs",
+  "slug": "number-of-different-subsequences-gcds",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Counting", "Number Theory", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Enumerate each candidate gcd over its multiples (harmonic sum)"
+}

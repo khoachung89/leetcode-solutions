@@ -1,0 +1,8 @@
+{
+  "id": 1822,
+  "title": "Sign of the Product of an Array",
+  "slug": "sign-of-the-product-of-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Track the sign only, never the product"
+}
