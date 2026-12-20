@@ -1,0 +1,8 @@
+{
+  "id": 173,
+  "title": "Binary Search Tree Iterator",
+  "slug": "binary-search-tree-iterator",
+  "difficulty": "Medium",
+  "tags": ["Stack", "Tree", "Design", "Binary Search Tree", "Binary Tree", "Iterator"],
+  "technique": "Controlled in-order traversal with an explicit stack"
+}

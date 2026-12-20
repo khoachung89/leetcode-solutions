@@ -1,0 +1,8 @@
+{
+  "id": 220,
+  "title": "Contains Duplicate III",
+  "slug": "contains-duplicate-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Sliding Window", "Sorting", "Bucket Sort", "Ordered Set"],
+  "technique": "Sliding window of value buckets of width valueDiff + 1"
+}

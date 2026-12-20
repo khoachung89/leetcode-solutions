@@ -32,6 +32,13 @@ TYPES (arguments and return values; anything else is plain JSON)
   GraphNode        in/out: adjacency list, node i+1 has neighbours adj[i]; [] = null; deep copy
   CycleList        argument only: [values, pos], tail linked to node pos (-1 = no cycle)
   ListNodeIndex    return only: index of the returned node in the CycleList argument, null -> -1
+  IntersectLists   whole input ("types": {"input": "IntersectLists"}): [intersectVal, listA, listB,
+                   skipA, skipB] -> two ListNode heads sharing listA's tail from skipA by identity
+  IntersectNode    return only: value of the returned node, which must be that shared node; null -> null
+
+DESIGN TYPES ("design": true)
+  "types": {"ctor": [type, ...], "methods": {"name": {"args": [type, ...], "return": type}}}
+  converts constructor and method arguments / return values with the TYPES above (all optional)
 
 JUDGE MODES
   exact             return value must equal output
@@ -111,6 +118,12 @@ def _py_to_out(value, typ=None, ctx=None):
             if n is value:
                 return i
         raise RuntimeError("returned node is not a node of the input list")
+    if typ == "IntersectNode":
+        if value is None:
+            return None
+        if value is ctx.get("intersect"):
+            return value.val
+        raise RuntimeError("returned node is not the node shared by both input lists")
     if typ == "TreeLinkNode" or isinstance(value, S.TreeLinkNode):
         return S.link_tree_to_array(value)
     if typ == "RandomListNode" or isinstance(value, S.RandomListNode):
@@ -132,21 +145,31 @@ def _py_to_out(value, typ=None, ctx=None):
 
 
 def _py_run_case(mod, spec, tc):
+    types = spec.get("types", {})
     if spec.get("design"):
-        out, obj = [], None
+        out, obj, ctx = [], None, {}
+        ctor_types = types.get("ctor", [])
+        methods = types.get("methods", {})
         for i, op in enumerate(tc["ops"]):
-            args = copy.deepcopy(tc["args"][i]) if i < len(tc["args"]) else []
+            raw = copy.deepcopy(tc["args"][i]) if i < len(tc["args"]) else []
+            mt = {"args": ctor_types} if i == 0 else methods.get(op, {})
+            at = mt.get("args", [])
+            args = [_py_to_in(v, at[j] if j < len(at) else None, ctx) for j, v in enumerate(raw)]
             if i == 0:
                 obj = getattr(mod, op)(*args)
                 out.append(None)
             else:
-                out.append(_py_to_out(getattr(obj, op)(*args)))
+                out.append(_py_to_out(getattr(obj, op)(*args), mt.get("return"), ctx))
         return {"ret": out, "args": []}
-    types = spec.get("types", {})
     arg_types = types.get("args", [])
     ctx = {}
-    args = [_py_to_in(v, arg_types[i] if i < len(arg_types) else None, ctx)
-            for i, v in enumerate(copy.deepcopy(tc["input"]))]
+    if types.get("input") == "IntersectLists":
+        import structures as S
+        head_a, head_b, ctx["intersect"] = S.build_intersect_lists(copy.deepcopy(tc["input"]))
+        args, arg_types = [head_a, head_b], ["ListNode", "ListNode"]
+    else:
+        args = [_py_to_in(v, arg_types[i] if i < len(arg_types) else None, ctx)
+                for i, v in enumerate(copy.deepcopy(tc["input"]))]
     ret = getattr(mod.Solution(), spec["function"])(*args)
     ret_out = _py_to_out(ret, types.get("return"), ctx)
     arg_ctx = {"cycle": ctx.get("cycle", [])}  # arguments are read back without the deep-copy check

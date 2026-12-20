@@ -199,7 +199,34 @@ function cycleListToArray(nodes) {
   return [nodes.map((n) => n.val), nodes.indexOf(tailNext)];
 }
 
+// LeetCode 160's input [intersectVal, listA, listB, skipA, skipB] -> { headA, headB, shared }.
+// listB's own first skipB nodes link to listA's node at skipA, so both lists share that tail by identity.
+function buildIntersectLists(spec) {
+  const [intersectVal, listA, listB, skipA, skipB] = spec;
+  const nodesA = listA.map((v) => new ListNode(v));
+  for (let i = 0; i + 1 < nodesA.length; i++) nodesA[i].next = nodesA[i + 1];
+  const shared = skipA >= 0 && skipA < nodesA.length ? nodesA[skipA] : null;
+  if (!shared) {
+    if (intersectVal !== 0 || skipB !== listB.length)
+      throw new Error("IntersectLists: no shared tail needs intersectVal 0 and skipB == len(listB)");
+  } else if (
+    JSON.stringify(listA.slice(skipA)) !== JSON.stringify(listB.slice(skipB)) ||
+    listA[skipA] !== intersectVal
+  ) {
+    throw new Error("IntersectLists: listA[skipA:] and listB[skipB:] must be the same values, starting with intersectVal");
+  }
+  const ownB = listB.slice(0, skipB).map((v) => new ListNode(v));
+  for (let i = 0; i + 1 < ownB.length; i++) ownB[i].next = ownB[i + 1];
+  let headB = shared;
+  if (ownB.length) {
+    ownB[ownB.length - 1].next = shared;
+    headB = ownB[0];
+  }
+  return { headA: nodesA.length ? nodesA[0] : null, headB, shared };
+}
+
 module.exports = {
+  buildIntersectLists,
   ListNode,
   TreeNode,
   TreeLinkNode,

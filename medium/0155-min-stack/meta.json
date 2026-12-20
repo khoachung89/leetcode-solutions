@@ -1,0 +1,8 @@
+{
+  "id": 155,
+  "title": "Min Stack",
+  "slug": "min-stack",
+  "difficulty": "Medium",
+  "tags": ["Stack", "Design"],
+  "technique": "Stack of (value, running minimum) pairs"
+}

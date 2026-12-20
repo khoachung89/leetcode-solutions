@@ -52,6 +52,11 @@ function toOut(value, type, ctx) {
     if (i < 0) throw new Error("returned node is not a node of the input list");
     return i;
   }
+  if (type === "IntersectNode") {
+    if (value === null || value === undefined) return null;
+    if (value === ctx.intersect) return value.val;
+    throw new Error("returned node is not the node shared by both input lists");
+  }
   if (value === undefined) return null;
   if (type === "TreeLinkNode") return S.linkTreeToArray(value);
   if (type === "RandomListNode") {
@@ -75,24 +80,36 @@ function runCase(mod, spec, tc) {
   if (spec.design) {
     const out = [];
     let obj = null;
+    const ctx = { inputs: new Set(), cycle: null };
+    const methods = types.methods || {};
     tc.ops.forEach((op, i) => {
-      const args = tc.args[i] || [];
+      const mt = i === 0 ? { args: types.ctor } : methods[op] || {};
+      const at = mt.args || [];
+      const args = JSON.parse(JSON.stringify(tc.args[i] || [])).map((v, j) => toIn(v, at[j], ctx));
       if (i === 0) {
         const Cls = mod[op];
         if (!Cls) throw new Error("class not exported: " + op);
         obj = new Cls(...args);
         out.push(null);
       } else {
-        out.push(toOut(obj[op](...args), null));
+        out.push(toOut(obj[op](...args), mt.return || null, ctx));
       }
     });
     return { ret: out, args: [] };
   }
   const fn = mod[spec.function];
   if (typeof fn !== "function") throw new Error("function not exported: " + spec.function);
-  const argTypes = types.args || [];
-  const ctx = { inputs: new Set(), cycle: null };
-  const args = JSON.parse(JSON.stringify(tc.input)).map((v, i) => toIn(v, argTypes[i], ctx));
+  let argTypes = types.args || [];
+  const ctx = { inputs: new Set(), cycle: null, intersect: null };
+  let args;
+  if (types.input === "IntersectLists") {
+    const built = S.buildIntersectLists(JSON.parse(JSON.stringify(tc.input)));
+    ctx.intersect = built.shared;
+    args = [built.headA, built.headB];
+    argTypes = ["ListNode", "ListNode"];
+  } else {
+    args = JSON.parse(JSON.stringify(tc.input)).map((v, i) => toIn(v, argTypes[i], ctx));
+  }
   const ret = fn(...args);
   const retOut = toOut(ret, types.return, ctx);
   const argCtx = { inputs: new Set(), cycle: ctx.cycle }; // arguments are read back without the deep-copy check

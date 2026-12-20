@@ -1,0 +1,13 @@
+{
+  "function": "removeElements",
+  "types": {"args": ["ListNode", null], "return": "ListNode"},
+  "cases": [
+    {"input": [[1, 2, 6, 3, 4, 5, 6], 6], "output": [1, 2, 3, 4, 5]},
+    {"input": [[], 1], "output": []},
+    {"input": [[7, 7, 7, 7], 7], "output": []},
+    {"input": [[1, 2, 3], 4], "output": [1, 2, 3]},
+    {"input": [[5, 5, 1, 5, 2, 5], 5], "output": [1, 2]},
+    {"input": [[1], 1], "output": []},
+    {"input": [[2, 1, 1], 1], "output": [2]}
+  ]
+}

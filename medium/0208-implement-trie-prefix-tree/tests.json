@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["Trie", "insert", "search", "search", "startsWith", "insert", "search"],
+     "args": [[], ["apple"], ["apple"], ["app"], ["app"], ["app"], ["app"]],
+     "output": [null, null, true, false, true, null, true]},
+    {"ops": ["Trie", "search", "startsWith", "insert", "startsWith", "search", "search"],
+     "args": [[], ["a"], ["a"], ["a"], ["a"], ["a"], ["aa"]],
+     "output": [null, false, false, null, true, true, false]},
+    {"ops": ["Trie", "insert", "insert", "search", "startsWith", "startsWith", "search"],
+     "args": [[], ["car"], ["cart"], ["car"], ["cart"], ["carts"], ["ca"]],
+     "output": [null, null, null, true, true, false, false]},
+    {"ops": ["Trie", "insert", "insert", "search", "search", "startsWith"],
+     "args": [[], ["dog"], ["dog"], ["dog"], ["do"], ["d"]],
+     "output": [null, null, null, true, false, true]},
+    {"ops": ["Trie", "insert", "insert", "search", "search", "startsWith", "startsWith"],
+     "args": [[], ["abc"], ["xyz"], ["abd"], ["xyz"], ["xy"], ["b"]],
+     "output": [null, null, null, false, true, true, false]}
+  ]
+}

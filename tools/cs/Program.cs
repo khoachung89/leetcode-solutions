@@ -32,7 +32,7 @@ public static class Harness
                     try
                     {
                         results.Add(spec["design"]?.GetValue<bool>() == true
-                            ? RunDesign(asm, ns, tc.AsObject())
+                            ? RunDesign(asm, ns, spec, tc.AsObject())
                             : RunCase(asm, ns, spec, tc.AsObject()));
                     }
                     catch (Exception e)
@@ -57,16 +57,27 @@ public static class Harness
         var type = asm.GetType(ns + ".Solution") ?? throw new Exception("type not found: " + ns + ".Solution");
         string fname = spec["function"].GetValue<string>();
         var input = tc["input"].AsArray();
+        bool intersect = spec["types"]?["input"]?.GetValue<string>() == "IntersectLists";
+        int argCount = intersect ? 2 : input.Count;
         var method = type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
-            .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == input.Count)
+            .Where(m => string.Equals(m.Name, fname, StringComparison.OrdinalIgnoreCase) && m.GetParameters().Length == argCount)
             .FirstOrDefault() ?? throw new Exception("method not found: " + fname);
         var ps = method.GetParameters();
         var argTypes = spec["types"]?["args"]?.AsArray();
         string retType = spec["types"]?["return"]?.GetValue<string>();
-        string ArgType(int i) => argTypes != null && i < argTypes.Count ? argTypes[i]?.GetValue<string>() : null;
+        string ArgType(int i) => intersect ? "ListNode"
+            : argTypes != null && i < argTypes.Count ? argTypes[i]?.GetValue<string>() : null;
         var ctx = new Ctx();
         var callArgs = new object[ps.Length];
-        for (int i = 0; i < ps.Length; i++) callArgs[i] = ToIn(input[i], ps[i].ParameterType, ArgType(i), ctx);
+        if (intersect)
+        {
+            var (headA, headB, shared) = BuildIntersectLists(input);
+            ctx.Intersect = shared;
+            callArgs[0] = headA;
+            callArgs[1] = headB;
+        }
+        else
+            for (int i = 0; i < ps.Length; i++) callArgs[i] = ToIn(input[i], ps[i].ParameterType, ArgType(i), ctx);
         object target = method.IsStatic ? null : Activator.CreateInstance(type);
         object ret = method.Invoke(target, callArgs);
         var rt = method.ReturnType;
@@ -75,43 +86,53 @@ public static class Harness
             : ret == null && (rt == typeof(ListNode) || rt == typeof(TreeNode) || rt == typeof(TreeLinkNode)
                               || rt == typeof(RandomListNode) || rt == typeof(GraphNode)) ? new JsonArray()
             : ToOut(ret, null, ctx);
-        var argCtx = new Ctx { Cycle = ctx.Cycle }; // arguments are read back without the deep-copy check
+        var argCtx = new Ctx { Cycle = ctx.Cycle, Intersect = ctx.Intersect }; // arguments are read back without the deep-copy check
         var argsOut = new JsonArray();
         for (int i = 0; i < callArgs.Length; i++) argsOut.Add(ToOut(callArgs[i], ArgType(i), argCtx));
         return new JsonObject { ["ret"] = retOut, ["args"] = argsOut };
     }
 
-    static JsonObject RunDesign(Assembly asm, string ns, JsonObject tc)
+    // Design problems. Optional spec "types": {"ctor": [type, ...], "methods": {"name": {"args": [...], "return": type}}}.
+    static JsonObject RunDesign(Assembly asm, string ns, JsonObject spec, JsonObject tc)
     {
         var ops = tc["ops"].AsArray();
         var argLists = tc["args"].AsArray();
         var outArr = new JsonArray();
         string className = ops[0].GetValue<string>();
         var type = asm.GetType(ns + "." + className) ?? throw new Exception("type not found: " + className);
+        var types = spec["types"]?.AsObject();
+        var ctx = new Ctx();
         object obj = null;
         for (int i = 0; i < ops.Count; i++)
         {
-            var a = argLists[i]?.AsArray() ?? new JsonArray();
+            var a = i < argLists.Count ? argLists[i]?.AsArray() ?? new JsonArray() : new JsonArray();
+            string name = ops[i].GetValue<string>();
+            var mt = i == 0 ? null : types?["methods"]?[name]?.AsObject();
+            var at = i == 0 ? types?["ctor"]?.AsArray() : mt?["args"]?.AsArray();
+            string retType = mt?["return"]?.GetValue<string>();
             if (i == 0)
             {
                 var ctor = type.GetConstructors().First(c => c.GetParameters().Length == a.Count);
-                obj = ctor.Invoke(ConvertArgs(ctor.GetParameters(), a));
+                obj = ctor.Invoke(ConvertArgs(ctor.GetParameters(), a, at, ctx));
                 outArr.Add(null);
                 continue;
             }
-            string name = ops[i].GetValue<string>();
             var m = type.GetMethods(BindingFlags.Public | BindingFlags.Instance)
                 .First(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase) && x.GetParameters().Length == a.Count);
-            object r = m.Invoke(obj, ConvertArgs(m.GetParameters(), a));
-            outArr.Add(m.ReturnType == typeof(void) ? null : ToOut(r));
+            object r = m.Invoke(obj, ConvertArgs(m.GetParameters(), a, at, ctx));
+            outArr.Add(m.ReturnType == typeof(void) ? null : retType != null ? ToOut(r, retType, ctx) : ToOut(r));
         }
         return new JsonObject { ["ret"] = outArr, ["args"] = new JsonArray() };
     }
 
-    static object[] ConvertArgs(ParameterInfo[] ps, JsonArray a)
+    static object[] ConvertArgs(ParameterInfo[] ps, JsonArray a, JsonArray types, Ctx ctx)
     {
         var res = new object[ps.Length];
-        for (int i = 0; i < ps.Length; i++) res[i] = ToIn(a[i], ps[i].ParameterType);
+        for (int i = 0; i < ps.Length; i++)
+        {
+            string typ = types != null && i < types.Count ? types[i]?.GetValue<string>() : null;
+            res[i] = ToIn(a[i], ps[i].ParameterType, typ, ctx);
+        }
         return res;
     }
 
@@ -120,6 +141,7 @@ public static class Harness
     {
         public readonly HashSet<object> Inputs = new(ReferenceEqualityComparer.Instance);
         public List<ListNode> Cycle;
+        public ListNode Intersect; // the shared node of an IntersectLists input (null: the lists do not meet)
     }
 
     static object ToIn(JsonNode node, Type t) => ToIn(node, t, null, new Ctx());
@@ -165,6 +187,10 @@ public static class Harness
                     if (i < 0) throw new Exception("returned node is not a node of the input list");
                     return JsonValue.Create(i);
                 }
+            case "IntersectNode":
+                if (o == null) return null;
+                if (ReferenceEquals(o, ctx.Intersect)) return JsonValue.Create(((ListNode)o).val);
+                throw new Exception("returned node is not the node shared by both input lists");
             case "TreeLinkNode": return LinkTreeToArray((TreeLinkNode)o);
             case "RandomListNode":
                 CheckDeepCopy(RandomListNodes((RandomListNode)o), ctx);
@@ -371,6 +397,31 @@ public static class Harness
         int pos = spec.Count > 1 && spec[1] != null ? spec[1].GetValue<int>() : -1;
         if (nodes.Count > 0 && pos >= 0) nodes[^1].next = nodes[pos];
         return (nodes.Count > 0 ? nodes[0] : null, nodes);
+    }
+
+    // LeetCode 160's input [intersectVal, listA, listB, skipA, skipB] -> two heads and their shared node.
+    // listB's own first skipB nodes link to listA's node at skipA, so both lists share that tail by identity.
+    static (ListNode, ListNode, ListNode) BuildIntersectLists(JsonArray spec)
+    {
+        int intersectVal = spec[0].GetValue<int>();
+        var listA = spec[1].AsArray().Select(v => v.GetValue<int>()).ToList();
+        var listB = spec[2].AsArray().Select(v => v.GetValue<int>()).ToList();
+        int skipA = spec[3].GetValue<int>(), skipB = spec[4].GetValue<int>();
+        var nodesA = listA.Select(v => new ListNode(v)).ToList();
+        for (int i = 0; i + 1 < nodesA.Count; i++) nodesA[i].next = nodesA[i + 1];
+        var shared = skipA >= 0 && skipA < nodesA.Count ? nodesA[skipA] : null;
+        if (shared == null)
+        {
+            if (intersectVal != 0 || skipB != listB.Count)
+                throw new Exception("IntersectLists: no shared tail needs intersectVal 0 and skipB == len(listB)");
+        }
+        else if (!listA.Skip(skipA).SequenceEqual(listB.Skip(skipB)) || listA[skipA] != intersectVal)
+            throw new Exception("IntersectLists: listA[skipA:] and listB[skipB:] must be the same values, starting with intersectVal");
+        var ownB = listB.Take(skipB).Select(v => new ListNode(v)).ToList();
+        for (int i = 0; i + 1 < ownB.Count; i++) ownB[i].next = ownB[i + 1];
+        ListNode headB = shared;
+        if (ownB.Count > 0) { ownB[^1].next = shared; headB = ownB[0]; }
+        return (nodesA.Count > 0 ? nodesA[0] : null, headB, shared);
     }
 
     // Read a CycleList argument back as [values, pos] from the nodes built for it.

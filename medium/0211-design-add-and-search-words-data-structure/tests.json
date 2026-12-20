@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search", "search"],
+     "args": [[], ["bad"], ["dad"], ["mad"], ["pad"], ["bad"], [".ad"], ["b.."]],
+     "output": [null, null, null, null, false, true, true, true]},
+    {"ops": ["WordDictionary", "search", "addWord", "search", "search", "search"],
+     "args": [[], ["."], ["a"], ["."], [".."], ["a"]],
+     "output": [null, false, null, true, false, true]},
+    {"ops": ["WordDictionary", "addWord", "addWord", "search", "search", "search", "search"],
+     "args": [[], ["at"], ["and"], ["a"], [".at"], ["a."], ["..d"]],
+     "output": [null, null, null, false, false, true, true]},
+    {"ops": ["WordDictionary", "addWord", "search", "search", "search"],
+     "args": [[], ["abc"], ["..."], ["...."], [".b"]],
+     "output": [null, null, true, false, false]},
+    {"ops": ["WordDictionary", "addWord", "addWord", "search", "search"],
+     "args": [[], ["xy"], ["xz"], ["x."], [".q"]],
+     "output": [null, null, null, true, false]}
+  ]
+}

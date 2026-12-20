@@ -220,3 +220,31 @@ def cycle_list_to_array(nodes) -> list:
     tail_next = nodes[-1].next
     pos = next((i for i, n in enumerate(nodes) if n is tail_next), -1)
     return [[n.val for n in nodes], pos]
+
+
+def build_intersect_lists(spec):
+    """LeetCode 160's input [intersectVal, listA, listB, skipA, skipB] -> (headA, headB, shared).
+
+    listA keeps all its nodes. listB gets its own first skipB nodes, then links to listA's node at
+    index skipA, so both lists share that tail by identity. With skipA == len(listA) the lists do not
+    meet, shared is None and intersectVal must be 0."""
+    intersect_val, list_a, list_b, skip_a, skip_b = spec
+    nodes_a = [ListNode(v) for v in list_a]
+    for i in range(len(nodes_a) - 1):
+        nodes_a[i].next = nodes_a[i + 1]
+    shared = nodes_a[skip_a] if 0 <= skip_a < len(nodes_a) else None
+    if shared is None:
+        if intersect_val != 0 or skip_b != len(list_b):
+            raise ValueError("IntersectLists: no shared tail needs intersectVal 0 and skipB == len(listB)")
+    elif list_a[skip_a:] != list_b[skip_b:] or list_a[skip_a] != intersect_val:
+        raise ValueError("IntersectLists: listA[skipA:] and listB[skipB:] must be the same values, "
+                         "starting with intersectVal")
+    own_b = [ListNode(v) for v in list_b[:skip_b]]
+    for i in range(len(own_b) - 1):
+        own_b[i].next = own_b[i + 1]
+    if own_b:
+        own_b[-1].next = shared
+        head_b = own_b[0]
+    else:
+        head_b = shared
+    return (nodes_a[0] if nodes_a else None), head_b, shared

@@ -74,11 +74,23 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
   - `ListNodeIndex` (return only, for a function that returns a `ListNode` of a `CycleList` argument): the result is
     the **index** of the returned node in that list, compared by identity (so duplicate values are safe); null is `-1`,
     and a node that is not in the list fails the case.
+  - `IntersectLists` (whole input, for LeetCode 160): set `"types": {"input": "IntersectLists"}` (instead of `args`) and
+    write `input` in LeetCode's form `[intersectVal, listA, listB, skipA, skipB]`. The harness builds listA, then gives
+    listB its own first `skipB` nodes followed by listA's node at index `skipA`, so the two lists share that tail **by
+    identity**, and calls the function with the two heads. With no shared tail use `skipA = len(listA)`,
+    `skipB = len(listB)` and `intersectVal = 0`. An input whose tails do not match (`listA[skipA:]` must equal
+    `listB[skipB:]` and start with `intersectVal`) fails the case with an error that says so.
+  - `IntersectNode` (return only, with an `IntersectLists` input): the result is the returned node's **value**, or null.
+    A returned node that is not the shared node itself (for example a new node with the same value) fails the case.
   - With `inplace`, a typed argument is read back with its type after the call (a `CycleList` reads back as `[values, pos]`).
 - `judge.mode`: `exact` (default), `float`, `unordered`, `unordered_nested`,
   `inplace` (compare argument `arg` after the call, for void functions),
   `k_prefix` (function returns k and leaves the answer in the first k items of argument `arg`; add `"sorted": true` when order does not matter).
 - Design problems: `{"design": true, "cases": [{"ops": ["LRUCache", "put", "get"], "args": [[2], [1, 1], [1]], "output": [null, null, 1]}]}`.
+  - Constructor and method arguments and return values can use the structure types above:
+    `"types": {"ctor": ["TreeNode"], "methods": {"name": {"args": [type, ...], "return": type}}}`.
+    Every key is optional; untyped values stay plain JSON as before. Example (173 BST Iterator):
+    `{"design": true, "types": {"ctor": ["TreeNode"]}, "cases": [{"ops": ["BSTIterator", "next"], "args": [[[2, 1, 3]], []], "output": [null, 1]}]}`.
 
 Each problem has the LeetCode sample cases (rewritten as data) plus edge cases of our own:
 empty or single-element inputs, duplicates, negatives, limits of the constraints, and so on.

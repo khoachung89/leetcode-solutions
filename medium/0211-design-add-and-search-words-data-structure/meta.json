@@ -1,0 +1,8 @@
+{
+  "id": 211,
+  "title": "Design Add and Search Words Data Structure",
+  "slug": "design-add-and-search-words-data-structure",
+  "difficulty": "Medium",
+  "tags": ["String", "Depth-First Search", "Design", "Trie"],
+  "technique": "Trie with depth-first search branching on wildcards"
+}

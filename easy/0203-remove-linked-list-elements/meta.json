@@ -1,0 +1,8 @@
+{
+  "id": 203,
+  "title": "Remove Linked List Elements",
+  "slug": "remove-linked-list-elements",
+  "difficulty": "Easy",
+  "tags": ["Linked List", "Recursion"],
+  "technique": "Dummy head and a trailing pointer"
+}

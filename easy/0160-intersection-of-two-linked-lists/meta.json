@@ -1,0 +1,8 @@
+{
+  "id": 160,
+  "title": "Intersection of Two Linked Lists",
+  "slug": "intersection-of-two-linked-lists",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "Linked List", "Two Pointers"],
+  "technique": "Two pointers that switch lists to cancel the length difference"
+}
