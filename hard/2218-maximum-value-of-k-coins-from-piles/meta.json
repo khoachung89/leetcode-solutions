@@ -1,0 +1,8 @@
+{
+  "id": 2218,
+  "title": "Maximum Value of K Coins From Piles",
+  "slug": "maximum-value-of-k-coins-from-piles",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Group knapsack DP over piles with prefix sums"
+}

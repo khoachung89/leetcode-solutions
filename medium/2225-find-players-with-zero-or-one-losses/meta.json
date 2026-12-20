@@ -1,0 +1,8 @@
+{
+  "id": 2225,
+  "title": "Find Players With Zero or One Losses",
+  "slug": "find-players-with-zero-or-one-losses",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Counting"],
+  "technique": "Count losses per player in a hash map"
+}

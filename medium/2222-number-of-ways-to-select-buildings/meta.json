@@ -1,0 +1,8 @@
+{
+  "id": 2222,
+  "title": "Number of Ways to Select Buildings",
+  "slug": "number-of-ways-to-select-buildings",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Counting subsequences by extending shorter patterns"
+}

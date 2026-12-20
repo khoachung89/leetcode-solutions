@@ -1,0 +1,8 @@
+{
+  "id": 2224,
+  "title": "Minimum Number of Operations to Convert Time",
+  "slug": "minimum-number-of-operations-to-convert-time",
+  "difficulty": "Easy",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy with the largest step first"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2223,
+  "title": "Sum of Scores of Built Strings",
+  "slug": "sum-of-scores-of-built-strings",
+  "difficulty": "Hard",
+  "tags": ["String", "Binary Search", "Rolling Hash", "Suffix Array", "String Matching", "Hash Function", "Z Algorithm", "Knuth–Morris–Pratt Algorithm"],
+  "technique": "Z-function"
+}
