@@ -1,0 +1,12 @@
+{
+  "function": "intersection",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [[1, 2, 2, 1], [2, 2]], "output": [2]},
+    {"input": [[4, 9, 5], [9, 4, 9, 8, 4]], "output": [4, 9]},
+    {"input": [[1, 2, 3], [4, 5, 6]], "output": []},
+    {"input": [[7], [7]], "output": [7]},
+    {"input": [[0, 0, 0], [0]], "output": [0]},
+    {"input": [[1000, 1, 500, 2], [2, 1000, 3, 1000]], "output": [2, 1000]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "function": "reverseVowels",
+  "cases": [
+    {"input": ["IceCreAm"], "output": "AceCreIm"},
+    {"input": ["leetcode"], "output": "leotcede"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["bcdfg"], "output": "bcdfg"},
+    {"input": ["aA"], "output": "Aa"},
+    {"input": ["hello world"], "output": "hollo werld"},
+    {"input": ["Euston saw I was not Sue."], "output": "euston saw I was not SuE."},
+    {"input": ["  "], "output": "  "}
+  ]
+}

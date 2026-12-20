@@ -1,0 +1,8 @@
+{
+  "id": 344,
+  "title": "Reverse String",
+  "slug": "reverse-string",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two pointers swapping from both ends"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 355,
+  "title": "Design Twitter",
+  "slug": "design-twitter",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Linked List", "Design", "Heap (Priority Queue)"],
+  "technique": "Per-user timestamped tweet lists merged with a max-heap (k-way merge)"
+}

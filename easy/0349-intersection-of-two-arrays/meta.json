@@ -1,0 +1,8 @@
+{
+  "id": 349,
+  "title": "Intersection of Two Arrays",
+  "slug": "intersection-of-two-arrays",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Hash set of one array, remove on first match"
+}

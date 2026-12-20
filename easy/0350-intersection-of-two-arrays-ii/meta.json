@@ -1,0 +1,8 @@
+{
+  "id": 350,
+  "title": "Intersection of Two Arrays II",
+  "slug": "intersection-of-two-arrays-ii",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Count the shorter array, consume counts while scanning the other"
+}

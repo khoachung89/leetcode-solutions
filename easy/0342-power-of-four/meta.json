@@ -1,0 +1,8 @@
+{
+  "id": 342,
+  "title": "Power of Four",
+  "slug": "power-of-four",
+  "difficulty": "Easy",
+  "tags": ["Math", "Bit Manipulation", "Recursion"],
+  "technique": "Single set bit at an even position (bit mask 0x55555555)"
+}
