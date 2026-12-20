@@ -119,6 +119,7 @@ flowchart TD
 | 1855 | [Maximum Distance Between a Pair of Values](#p1855) | Trung bình | Two pointers |
 | 1877 | [Minimize Maximum Pair Sum in Array](#p1877) | Trung bình | Sort, then pair smallest with largest (two pointers) |
 | 1930 | [Unique Length-3 Palindromic Subsequences](#p1930) | Trung bình | First/last occurrence per letter, bitmask of distinct letters between |
+| 2091 | [Removing Minimum and Maximum From Array](#p2091) | Trung bình | Compare the three ways to reach both positions |
 
 ---
 
@@ -1615,12 +1616,12 @@ Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát t�
 
 ### Bài liên quan (cùng tag)
 
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 - [457. Circular Array Loop](#p0457) (Array, Floyd's Cycle Finding Algorithm, Two Pointers)
-- [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
 
 ---
 
@@ -2813,11 +2814,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [826. Most Profit Assigning Work](#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
 - [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
-- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -3799,17 +3800,17 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [455. Assign Cookies](#p0455): ghép cặp tham lam trên hai dãy đã sắp xếp, nhưng mỗi bánh chỉ dùng một lần.
-- [2070. Most Beautiful Item for Each Query](https://leetcode.com/problems/most-beautiful-item-for-each-query/): cùng mẫu max tiền tố theo khóa, trả lời từng truy vấn.
+- [2070. Most Beautiful Item for Each Query](08-tim-kiem-nhi-phan.md#p2070): cùng mẫu max tiền tố theo khóa, trả lời từng truy vấn.
 - [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): khi các việc chiếm thời gian và không được chồng lên nhau, phải dùng DP + tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
 - [611. Valid Triangle Number](#p0611) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
 - [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
-- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -4044,8 +4045,8 @@ flowchart LR
 - [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Dynamic Programming, Two Pointers)
 - [1537. Get the Maximum Score](#p1537) (Array, Dynamic Programming, Two Pointers)
 - [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Dynamic Programming, Two Pointers)
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Dynamic Programming, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
 
 ---
 
@@ -6569,3 +6570,80 @@ flowchart LR
 - [1915. Number of Wonderful Substrings](05-toan-va-bit.md#p1915) (Bit Manipulation, Hash Table, Prefix Sum, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
 - [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)
+
+---
+
+## <a id="p2091"></a>2091. Removing Minimum and Maximum From Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/removing-minimum-and-maximum-from-array/) · [Lời giải 4 ngôn ngữ](../../medium/2091-removing-minimum-and-maximum-from-array/)
+
+### Bài toán hỏi gì
+
+Cho mảng các số phân biệt. Mỗi lần chỉ được xoá một phần tử ở đầu hoặc ở cuối mảng. Hỏi cần ít nhất bao nhiêu lần xoá để cả phần tử nhỏ nhất lẫn lớn nhất đều bị xoá.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng mọi cách xoá (bao nhiêu từ đầu, bao nhiêu từ cuối): O(n²) cách, hoặc tìm kiếm trạng thái. Không cần thiết.
+- **Quan sát:** chỉ có **hai vị trí** quan trọng, của min và của max. Gọi chúng theo thứ tự là `i ≤ j`. Mọi phần tử khác chỉ là "vật cản" phải xoá trên đường đi.
+- Để xoá một phần tử ở vị trí `p`, hoặc xoá từ đầu `p + 1` phần tử, hoặc xoá từ cuối `n - p` phần tử. Với hai vị trí, chỉ có ba kế hoạch hợp lý:
+  - cả hai từ đầu: xoá tới `j`, tốn `j + 1`;
+  - cả hai từ cuối: xoá tới `i`, tốn `n - i`;
+  - `i` từ đầu và `j` từ cuối: tốn `(i + 1) + (n - j)`.
+- Kế hoạch "`j` từ đầu, `i` từ cuối" luôn tệ hơn vì hai phần đè lên nhau, nên bỏ qua. Đáp án là min của ba số. Đây là kiểu **tham lam bằng liệt kê vài trường hợp**: khi chỉ vài vị trí quyết định, hãy liệt kê hết các cách tiếp cận chúng.
+
+### Kiến thức cần có trước
+
+- Tìm chỉ số của min và max trong một lượt duyệt.
+- Đếm phần tử: từ đầu tới `p` có `p + 1` phần tử, từ `p` tới cuối có `n - p` phần tử.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[2, 10, 7, 5, 4, 1, 8, 6]`: max 10 ở vị trí 1, min 1 ở vị trí 5, `n = 8`, nên `i = 1`, `j = 5`.
+
+```mermaid
+flowchart TD
+    P["i = 1, j = 5, n = 8"] --> A["Cả hai từ đầu<br/>j + 1 = 6"]
+    P --> B["Cả hai từ cuối<br/>n - i = 7"]
+    P --> C["i từ đầu, j từ cuối<br/>(1+1) + (8-5) = 5"]
+    A --> M(["min = 5"])
+    B --> M
+    C --> M
+```
+
+Hình dung trên mảng: kế hoạch thứ ba cắt hai đầu, giữ lại đoạn giữa.
+
+```mermaid
+flowchart LR
+    F["xoá 2 từ đầu<br/>2, 10"] --> K["giữ lại<br/>7, 5, 4"] --> E["xoá 3 từ cuối<br/>1, 8, 6"]
+```
+
+### Các bước giải
+
+1. Tìm chỉ số `a` của min và `b` của max; đặt `i = min(a, b)`, `j = max(a, b)`.
+2. Trả về `min(j + 1, n - i, i + 1 + n - j)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để tìm hai chỉ số.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài "chỉ xoá ở hai đầu" thường quy về: **phần còn lại là một đoạn liên tiếp ở giữa**.
+- Khi chỉ có vài điểm quyết định, **liệt kê tất cả các kế hoạch** rồi lấy tốt nhất, thay vì mô phỏng.
+- Cẩn thận lỗi lệch một: xoá tới chỉ số `p` từ đầu là `p + 1` lần, từ cuối là `n - p` lần.
+- Mảng một phần tử: min và max trùng nhau, công thức vẫn cho 1.
+
+### Bài nâng cao gợi ý
+
+- [1423. Maximum Points You Can Obtain from Cards](03-cua-so-truot.md#p1423): lấy từ hai đầu, chuyển thành cửa sổ trượt trên phần giữ lại.
+- [1658. Minimum Operations to Reduce X to Zero](03-cua-so-truot.md#p1658): xoá từ hai đầu sao cho tổng bằng x, tìm đoạn giữa dài nhất.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Greedy)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Greedy)
+- [134. Gas Station](11-tham-lam.md#p0134) (Array, Greedy)
+- [135. Candy](11-tham-lam.md#p0135) (Array, Greedy)

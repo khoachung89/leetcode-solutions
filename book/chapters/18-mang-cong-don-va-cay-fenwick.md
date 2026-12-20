@@ -84,6 +84,10 @@ flowchart TD
 | 1906 | [Minimum Absolute Difference Queries](#p1906) | Trung bình | Prefix counts per value over a small value range |
 | 1943 | [Describe the Painting](#p1943) | Trung bình | Sweep line over a difference map, keeping every endpoint as a boundary |
 | 1991 | [Find the Middle Index in Array](#p1991) | Dễ | Running prefix sum compared with total minus prefix |
+| 2012 | [Sum of Beauty in the Array](#p2012) | Trung bình | Prefix maximum and suffix minimum arrays |
+| 2025 | [Maximum Number of Ways to Partition an Array](#p2025) | Khó | Prefix-sum gaps in two hash maps, split by the changed index |
+| 2055 | [Plates Between Candles](#p2055) | Trung bình | Prefix sums plus nearest-candle arrays |
+| 2100 | [Find Good Days to Rob the Bank](#p2100) | Trung bình | Run lengths from both sides (prefix/suffix DP) |
 
 ---
 
@@ -1138,10 +1142,10 @@ flowchart TD
 
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
 - [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
+- [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
-- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
 
 ---
 
@@ -3484,10 +3488,10 @@ flowchart TD
 
 - [848. Shifting Letters](#p0848) (Array, Prefix Sum, String)
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
+- [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 - [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, String)
-- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
 
 ---
 
@@ -3566,11 +3570,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1862. Sum of Floored Pairs](#p1862) (Array, Counting, Prefix Sum)
+- [2025. Maximum Number of Ways to Partition an Array](#p2025) (Array, Counting, Prefix Sum)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting)
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
-- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
 
 ---
 
@@ -3657,10 +3661,10 @@ flowchart LR
 
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Math, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Math, Prefix Sum)
+- [2025. Maximum Number of Ways to Partition an Array](#p2025) (Array, Counting, Enumeration, Prefix Sum)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration, Math)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 
 ---
 
@@ -4000,3 +4004,352 @@ flowchart TD
 - [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2012"></a>2012. Sum of Beauty in the Array
+
+**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-beauty-in-the-array/) · [Lời giải 4 ngôn ngữ](../../medium/2012-sum-of-beauty-in-the-array/)
+
+### Bài toán hỏi gì
+
+Mỗi phần tử bên trong mảng (trừ hai đầu) được chấm điểm: 2 nếu nó lớn hơn hẳn **mọi** phần tử bên trái và nhỏ hơn hẳn **mọi** phần tử bên phải; nếu không thì 1 nếu nó nằm hẳn giữa hai hàng xóm; còn lại 0. Tính tổng điểm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `i`, quét toàn bộ bên trái và bên phải, O(n²).
+- **Quan sát then chốt:** "lớn hơn mọi phần tử bên trái" tương đương "lớn hơn **phần tử lớn nhất** bên trái". Tương tự, "nhỏ hơn mọi phần tử bên phải" là "nhỏ hơn **phần tử nhỏ nhất** bên phải". Một điều kiện "với mọi" biến thành một phép so sánh với một con số tổng hợp.
+- Các con số tổng hợp đó là **max tiền tố** và **min hậu tố**, tính trước được trong O(n). Max tiền tố còn có thể mang theo khi duyệt từ trái sang, chỉ min hậu tố cần một mảng.
+- Điều kiện 1 điểm chỉ nhìn hai hàng xóm, đã là O(1).
+- Chú ý thứ tự: kiểm tra điều kiện 2 điểm **trước**, vì mọi phần tử đạt 2 điểm cũng thỏa điều kiện 1 điểm.
+
+### Kiến thức cần có trước
+
+- Mảng tiền tố/hậu tố (prefix/suffix), như [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238).
+- Ý tưởng max trái/max phải trong [42. Trapping Rain Water](02-hai-con-tro.md#p0042).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 4]`:
+
+```mermaid
+flowchart LR
+    subgraph T["Bảng phụ"]
+        P["maxTrái: -, 1, 2, -"]
+        S["minPhải: -, 3, 4, -"]
+    end
+    A["i = 1, giá trị 2<br/>1 < 2 < 3 → +2"] --> B["i = 2, giá trị 3<br/>2 < 3 < 4 → +2"]
+    B --> R(["Tổng 4"])
+```
+
+Cây quyết định cho từng `i`:
+
+```mermaid
+flowchart TD
+    I["Phần tử nums[i]"] --> Q1{"maxTrái < nums[i] < minPhải?"}
+    Q1 -- "Có" --> T2(["+2"])
+    Q1 -- "Không" --> Q2{"nums[i-1] < nums[i] < nums[i+1]?"}
+    Q2 -- "Có" --> T1(["+1"])
+    Q2 -- "Không" --> T0(["+0"])
+```
+
+### Các bước giải
+
+1. Tính `suffixMin[i] = min(nums[i..n-1])` bằng một lượt từ phải sang trái.
+2. Đặt `prefixMax = nums[0]`, duyệt `i` từ 1 đến `n - 2`.
+3. Nếu `prefixMax < nums[i] < suffixMin[i + 1]` cộng 2; ngược lại nếu `nums[i-1] < nums[i] < nums[i+1]` cộng 1.
+4. Cập nhật `prefixMax = max(prefixMax, nums[i])`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(n) cho mảng min hậu tố.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện **"với mọi phần tử bên trái/phải"** gần như luôn quy về max/min tiền tố hoặc hậu tố.
+- Một phía có thể tính "trực tuyến" khi duyệt, phía còn lại tính trước bằng một mảng.
+- Chú ý dấu **nhỏ hơn hẳn**: phần tử bằng nhau không được tính.
+
+### Bài nâng cao gợi ý
+
+- [915. Partition Array into Disjoint Intervals](#p0915): tìm điểm cắt mà max bên trái ≤ min bên phải, cùng cặp mảng tiền tố/hậu tố.
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): đếm điểm cắt dựa trên max tiền tố.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): dùng max trái và max phải để tính lượng nước đọng tại mỗi cột.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p2025"></a>2025. Maximum Number of Ways to Partition an Array
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Counting, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-ways-to-partition-an-array/) · [Lời giải 4 ngôn ngữ](../../hard/2025-maximum-number-of-ways-to-partition-an-array/)
+
+### Bài toán hỏi gì
+
+Một điểm chia (pivot) cắt mảng thành phần trái và phần phải, cả hai khác rỗng; điểm chia là "tốt" nếu hai phần có tổng bằng nhau. Bạn được đổi **tối đa một** phần tử thành giá trị `k`. Tìm số điểm chia tốt lớn nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử đổi từng vị trí `j` (và trường hợp không đổi), mỗi lần tính lại tổng tiền tố và đếm điểm chia tốt: O(n²). Với `n` tới 10^5 thì quá chậm.
+- **Mô tả mỗi điểm chia bằng một con số:** gọi **độ lệch** của điểm chia trước chỉ số `p` là `trái - phải = 2 · prefix(p) - total`. Điểm chia tốt khi độ lệch bằng 0. Không đổi gì thì đáp án là số độ lệch bằng 0.
+- **Câu hỏi then chốt: đổi `nums[j]` ảnh hưởng thế nào tới từng độ lệch?** Đặt `d = k - nums[j]`.
+  - Điểm chia nằm **sau** `j` (`j` thuộc phần trái): tổng trái tăng `d`, độ lệch thành `gap + d`. Tốt khi `gap == -d`.
+  - Điểm chia nằm **trước hoặc tại** `j` (`j` thuộc phần phải): tổng phải tăng `d`, độ lệch thành `gap - d`. Tốt khi `gap == d`.
+- Vậy với mỗi `j` chỉ cần **hai phép đếm**: bao nhiêu điểm chia bên trái `j` có độ lệch `d`, và bao nhiêu điểm chia bên phải có độ lệch `-d`. Hai bảng băm tần suất `before` / `after` trả lời trong O(1), và khi `j` dịch sang phải, đúng một điểm chia chuyển từ `after` sang `before`.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và cách tính tổng trái / phải tại một điểm chia, như [724. Find Pivot Index](#p0724).
+- Bảng băm đếm tần suất.
+- Kỹ thuật "quét và chuyển phần tử giữa hai cấu trúc" (trái / phải của con trỏ quét).
+
+### Ý tưởng và sơ đồ
+
+Khi quét tới vị trí `j`, các điểm chia được chia làm hai nhóm, mỗi nhóm cần một điều kiện khác nhau:
+
+```mermaid
+flowchart LR
+    subgraph BEFORE["before: điểm chia p ≤ j"]
+        B1["j nằm ở phần phải<br/>cần gap == d"]
+    end
+    subgraph AFTER["after: điểm chia p > j"]
+        A1["j nằm ở phần trái<br/>cần gap == -d"]
+    end
+    J["Đổi nums[j] thành k<br/>d = k - nums[j]"] --> B1
+    J --> A1
+    B1 --> SUM["ứng viên = before[d] + after[-d]"]
+    A1 --> SUM
+```
+
+Trace với `nums = [2, -1, 2]`, `k = 3`: `total = 3`, hai điểm chia có độ lệch `2·2 - 3 = 1` và `2·1 - 3 = -1`. Không đổi gì: 0 điểm chia tốt.
+
+```mermaid
+flowchart TD
+    J0["j = 0: d = 1<br/>before rỗng, after có gap -1: 1<br/>ứng viên 1"] --> M1["chuyển gap 1 sang before"]
+    M1 --> J1["j = 1: d = 4<br/>before[4] = 0, after[-4] = 0<br/>ứng viên 0"]
+    J1 --> M2["chuyển gap -1 sang before"]
+    M2 --> J2["j = 2: d = 1<br/>before[1] = 1, after rỗng<br/>ứng viên 1"]
+    J2 --> R(["Đáp án 1"])
+```
+
+Kiểm chứng: đổi `nums[0]` thành 3 được `[3, -1, 2]`. Chia sau phần tử đầu cho 3 và 1, không bằng; chia sau phần tử thứ hai cho 3 + (-1) = 2 và 2, bằng nhau. Đúng một điểm chia tốt.
+
+### Các bước giải
+
+1. Tính `total` và độ lệch của `n - 1` điểm chia bằng tổng tiền tố chạy.
+2. `best` = số độ lệch bằng 0 (phương án không đổi).
+3. Đưa mọi độ lệch vào `after`; `before` rỗng.
+4. Với `j` từ 0 tới `n - 1`: `d = k - nums[j]`; `best = max(best, before[d] + after[-d])`; rồi chuyển độ lệch của điểm chia `j + 1` (nếu có) từ `after` sang `before`.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lượt tính độ lệch và một lượt quét, mỗi thao tác bảng băm O(1) trung bình.
+- **Bộ nhớ:** O(n) cho mảng độ lệch và hai bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Biểu diễn mỗi điểm chia bằng **một đại lượng** (độ lệch) biến câu hỏi "có cân bằng không" thành "đại lượng có bằng một giá trị không", và một thay đổi cục bộ thành một **phép dịch** đại lượng đó.
+- Khi một thay đổi tác động **khác nhau** lên hai phía của vị trí thay đổi, hãy tách dữ liệu thành hai bảng (trước / sau) và chuyển dần khi quét.
+- Tổng có thể tới khoảng 10^10, vượt 32 bit: dùng `long` trong C#.
+- Đừng quên phương án **không đổi gì**; nó có thể tốt hơn mọi phương án đổi.
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](#p0724): tìm điểm chia cân bằng, nền tảng của bài này.
+- [2270. Number of Ways to Split Array](https://leetcode.com/problems/number-of-ways-to-split-array/): đếm điểm chia theo so sánh tổng trái và tổng phải.
+- [1013. Partition Array Into Three Parts With Equal Sum](11-tham-lam.md#p1013): chia thành ba phần bằng tổng tiền tố.
+- [560. Subarray Sum Equals K](#p0560): bảng băm tần suất của tổng tiền tố để đếm đoạn con.
+
+### Bài liên quan (cùng tag)
+
+- [1862. Sum of Floored Pairs](#p1862) (Array, Counting, Enumeration, Prefix Sum)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table)
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p2055"></a>2055. Plates Between Candles
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/plates-between-candles/) · [Lời giải 4 ngôn ngữ](../../medium/2055-plates-between-candles/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm đĩa `*` và nến `|`. Với mỗi truy vấn là một đoạn chỉ số, đếm số đĩa nằm trong đoạn mà có nến ở bên trái **và** nến ở bên phải, cả hai nến cũng phải nằm trong đoạn đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, quét cả đoạn để tìm đĩa bị kẹp giữa hai nến: O(n) mỗi truy vấn, tổng O(n · q). Với n và q đều đến 10^5 thì quá chậm.
+- **Nhìn lại định nghĩa:** một đĩa được tính khi và chỉ khi nó nằm giữa **nến trái nhất** và **nến phải nhất** của đoạn. Mọi đĩa ở ngoài hai nến đó đều thiếu một phía; mọi đĩa ở giữa đều có đủ hai phía.
+- Vậy mỗi truy vấn chỉ cần ba thông tin:
+  1. nến đầu tiên ở vị trí `>= left`,
+  2. nến cuối cùng ở vị trí `<= right`,
+  3. số đĩa giữa hai vị trí đó.
+- Cả ba đều **tính trước được** trong O(n): hai mảng "nến gần nhất" (quét trái sang phải và phải sang trái) và một mảng tổng tiền tố đếm đĩa. Mỗi truy vấn trở thành O(1).
+- Có thể thay hai mảng nến gần nhất bằng danh sách vị trí nến và tìm kiếm nhị phân; cùng ý tưởng, thêm hệ số log.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: số phần tử thỏa điều kiện trong `[a, b)` là `prefix[b] - prefix[a]`.
+- Mảng "phần tử gần nhất bên trái/phải" xây bằng một lượt quét.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "**|**|***|"`, truy vấn `[2, 5]`:
+
+```mermaid
+flowchart LR
+    Q["Truy vấn [2, 5]"] --> A["right[2] = 2<br/>nến đầu tiên từ 2 trở đi"]
+    Q --> B["left[5] = 5<br/>nến cuối cùng tới 5"]
+    A --> C{"2 nhỏ hơn 5?"}
+    B --> C
+    C -- "Có" --> D["plates[5] - plates[2]<br/>= 4 - 2 = 2"]
+    D --> R(["Đáp án 2"])
+```
+
+Ba mảng tính trước, đọc theo từng chỉ số:
+
+| i | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| s[i] | đĩa | đĩa | nến | đĩa | đĩa | nến | đĩa | đĩa | đĩa | nến |
+| plates[i] (đĩa trước i) | 0 | 1 | 2 | 2 | 3 | 4 | 4 | 5 | 6 | 7 |
+| left[i] | -1 | -1 | 2 | 2 | 2 | 5 | 5 | 5 | 5 | 9 |
+| right[i] | 2 | 2 | 2 | 5 | 5 | 5 | 9 | 9 | 9 | 9 |
+
+Trường hợp đoạn không có đủ hai nến: `right[lo]` khi đó sẽ vượt qua `left[hi]` (hoặc bằng nhau nếu chỉ có một nến), nên điều kiện `a < b` tự loại bỏ.
+
+```mermaid
+flowchart TD
+    S["a = right[lo], b = left[hi]"] --> Q{"a nhỏ hơn b?"}
+    Q -- "Có: ít nhất hai nến trong đoạn" --> Y(["plates[b] - plates[a]"])
+    Q -- "Không: không có hoặc chỉ một nến" --> N(["0"])
+```
+
+### Các bước giải
+
+1. Xây `plates` dài `n + 1`: `plates[i + 1] = plates[i] + (s[i] == '*')`.
+2. Quét trái sang phải, ghi `left[i]` = vị trí nến gần nhất tại hoặc trước `i` (mặc định -1).
+3. Quét phải sang trái, ghi `right[i]` = vị trí nến gần nhất tại hoặc sau `i` (mặc định n).
+4. Với truy vấn `[lo, hi]`: `a = right[lo]`, `b = left[hi]`; nếu `a < b` thì đáp án là `plates[b] - plates[a]`, ngược lại là 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q): ba lượt quét chuỗi và O(1) cho mỗi truy vấn.
+- **Bộ nhớ:** O(n) cho ba mảng phụ.
+
+### Sau bài này bạn nên biết
+
+- **Nhiều truy vấn trên cùng dữ liệu tĩnh:** tính trước để mỗi truy vấn còn O(1) hoặc O(log n).
+- **Thu hẹp đoạn về "mốc" gần nhất** rồi dùng tổng tiền tố là mẫu rất phổ biến.
+- Mảng "gần nhất bên trái/phải" là phiên bản đơn giản của ngăn xếp đơn điệu (ở đây điều kiện chỉ là "là nến", không cần so sánh).
+- Cẩn thận lệch một: `plates[b] - plates[a]` đếm đĩa trong `[a, b)`, và vì `a`, `b` là nến nên không đếm thừa.
+
+### Bài nâng cao gợi ý
+
+- [303. Range Sum Query - Immutable](#p0303): bài nền của tổng tiền tố cho truy vấn đoạn.
+- [821. Shortest Distance to a Character](02-hai-con-tro.md#p0821): cùng kỹ thuật hai lượt quét tìm vị trí gần nhất bên trái và bên phải.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): Trapping Rain Water, cũng cần thông tin "tốt nhất bên trái/phải" của mỗi vị trí.
+- [2100. Find Good Days to Rob the Bank](#p2100): mảng tiền tố và hậu tố trả lời điều kiện ở hai phía của mỗi chỉ số.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
+- [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713) (Array, Binary Search, Prefix Sum)
+
+---
+
+## <a id="p2100"></a>2100. Find Good Days to Rob the Bank
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-good-days-to-rob-the-bank/) · [Lời giải 4 ngôn ngữ](../../medium/2100-find-good-days-to-rob-the-bank/)
+
+### Bài toán hỏi gì
+
+Cho số lượng bảo vệ trực mỗi ngày và một số `time`. Một ngày `i` là "tốt" nếu trong `time` ngày dẫn tới `i` số bảo vệ không hề tăng, và trong `time` ngày sau `i` số bảo vệ không hề giảm (cả hai khoảng phải nằm trong mảng). Trả về tất cả các ngày tốt, thứ tự tuỳ ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ngày, kiểm tra `time` bước bên trái và `time` bước bên phải: O(n · time), tới 10^10 khi cả hai lớn.
+- **Quan sát:** điều kiện "không tăng suốt `time` bước trước `i`" chỉ phụ thuộc vào **chuỗi không tăng liên tiếp dài nhất kết thúc ở `i`**. Nếu chuỗi đó dài ít nhất `time` bước thì thoả.
+- Độ dài chuỗi đó tính được bằng một công thức truy hồi đơn giản: `down[i] = down[i-1] + 1` nếu `security[i] ≤ security[i-1]`, ngược lại `0`. Tương tự từ phải sang cho chuỗi không giảm: `up[i] = up[i+1] + 1` nếu `security[i] ≤ security[i+1]`.
+- Đây là mẫu **tiền xử lý hai phía** (giống [42. Trapping Rain Water](02-hai-con-tro.md#p0042) hay [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238)): mỗi vị trí cần thông tin bên trái và bên phải, ta tính sẵn hai mảng rồi kết hợp.
+- Điều kiện "khoảng phải nằm trong mảng" tự động được đảm bảo: `down[i] ≥ time` nghĩa là có ít nhất `time` ngày trước `i`.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động một chiều kiểu "độ dài chuỗi liên tiếp kết thúc tại i".
+- Mẫu mảng tiền tố/hậu tố như [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238).
+- Phân biệt "không tăng" (≤) với "giảm ngặt" (<): ngày bằng nhau vẫn được tính.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `security = [5, 3, 3, 3, 5, 6, 2]`, `time = 2`:
+
+```mermaid
+flowchart LR
+    S["security: 5 3 3 3 5 6 2"] --> D["down: 0 1 2 3 0 0 1"]
+    S --> U["up:   0 4 3 2 1 0 0"]
+    D --> K["cần down ≥ 2 và up ≥ 2"]
+    U --> K
+    K --> R(["ngày 2 (2, 3) và ngày 3 (3, 2)"])
+```
+
+Cách tính mỗi mảng:
+
+```mermaid
+flowchart TD
+    A["Duyệt trái sang phải"] --> Q{"security[i] ≤ security[i-1]?"}
+    Q -- "Có" --> I["down[i] = down[i-1] + 1"]
+    Q -- "Không" --> Z["down[i] = 0"]
+    B["Duyệt phải sang trái"] --> Q2{"security[i] ≤ security[i+1]?"}
+    Q2 -- "Có" --> I2["up[i] = up[i+1] + 1"]
+    Q2 -- "Không" --> Z2["up[i] = 0"]
+```
+
+### Các bước giải
+
+1. Tạo `down` và `up` độ dài `n`, toàn 0.
+2. Duyệt từ trái sang phải để điền `down`; duyệt từ phải sang trái để điền `up`.
+3. Thu mọi `i` có `down[i] ≥ time` và `up[i] ≥ time`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): ba lượt duyệt tuyến tính.
+- **Bộ nhớ:** O(n) cho hai mảng.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "suốt k bước liên tiếp" thường quy về **độ dài chuỗi liên tiếp** tính bằng DP một chiều.
+- **Tiền xử lý từ hai phía** biến kiểm tra O(k) mỗi vị trí thành O(1).
+- Chú ý dấu `≤` so với `<`: đề cho phép bằng nhau.
+- `time = 0` làm mọi ngày đều tốt; công thức xử lý tự nhiên vì mọi độ dài đều ≥ 0.
+
+### Bài nâng cao gợi ý
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): tính sẵn giá trị lớn nhất bên trái và bên phải của mỗi vị trí.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): mẫu tiền tố/hậu tố kinh điển.
+- [845. Longest Mountain in Array](02-hai-con-tro.md#p0845): chuỗi tăng rồi giảm, kết hợp độ dài lên và xuống tại đỉnh.
+- [941. Valid Mountain Array](02-hai-con-tro.md#p0941): phiên bản đơn giản kiểm tra hình núi.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Prefix Sum)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](03-cua-so-truot.md#p0689) (Array, Dynamic Programming, Prefix Sum)
+- [813. Largest Sum of Averages](10-quy-hoach-dong.md#p0813) (Array, Dynamic Programming, Prefix Sum)
+- [1000. Minimum Cost to Merge Stones](10-quy-hoach-dong.md#p1000) (Array, Dynamic Programming, Prefix Sum)
+- [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Dynamic Programming, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Dynamic Programming, Prefix Sum)

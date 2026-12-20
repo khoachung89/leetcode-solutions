@@ -64,6 +64,7 @@ flowchart TD
 | 1882 | [Process Tasks Using Servers](#p1882) | Trung bình | Two heaps (free and busy servers) with a time jump |
 | 1942 | [The Number of the Smallest Unoccupied Chair](#p1942) | Trung bình | Event sweep with two min-heaps (free chairs, leaving times) |
 | 1962 | [Remove Stones to Minimize the Total](#p1962) | Trung bình | Greedy: always halve the largest pile (bucket counts as a max-heap) |
+| 2054 | [Two Best Non-Overlapping Events](#p2054) | Trung bình | Sort by start, suffix maximum and binary search |
 
 ---
 
@@ -2230,11 +2231,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1818. Minimum Absolute Sum Difference](08-tim-kiem-nhi-phan.md#p1818) (Array, Binary Search, Ordered Set, Sorting)
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Ordered Set, Sorting)
 - [218. The Skyline Problem](#p0218) (Array, Ordered Set, Sorting)
 - [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
-- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -2580,3 +2581,86 @@ Vì sao xử lý cả lô `t` đống cùng lúc là đúng? Các đống cùng 
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
 - [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
 - [857. Minimum Cost to Hire K Workers](11-tham-lam.md#p0857) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p2054"></a>2054. Two Best Non-Overlapping Events
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/two-best-non-overlapping-events/) · [Lời giải 4 ngôn ngữ](../../medium/2054-two-best-non-overlapping-events/)
+
+### Bài toán hỏi gì
+
+Mỗi sự kiện có thời điểm bắt đầu, kết thúc (tính cả hai đầu) và một giá trị. Chọn **tối đa hai** sự kiện không chồng lên nhau (sự kiện sau phải bắt đầu sau khi sự kiện trước kết thúc hẳn) sao cho tổng giá trị lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp sự kiện, kiểm tra không chồng nhau, lấy tổng lớn nhất: O(n²). Với n đến 10^5 là quá chậm.
+- **Cố định một nửa:** chỉ có hai sự kiện, nên hãy cố định sự kiện **diễn ra trước**. Khi đó câu hỏi còn lại rất gọn: *trong các sự kiện bắt đầu sau thời điểm `end` của nó, giá trị lớn nhất là bao nhiêu?*
+- **Biến "những sự kiện bắt đầu sau `end`" thành một đoạn liên tiếp:** sắp xếp theo thời điểm bắt đầu. Khi đó các ứng viên là một **hậu tố** của mảng đã sắp xếp, bắt đầu từ chỉ số đầu tiên có `start > end`. Chỉ số đó tìm được bằng tìm kiếm nhị phân.
+- **"Giá trị lớn nhất của một hậu tố"** là thứ tính trước được trong O(n): `best[i] = max(best[i+1], value[i])`. Mỗi truy vấn sau đó là O(1).
+- Trường hợp chỉ chọn một sự kiện được xử lý tự nhiên bằng cách đặt `best[n] = 0` (không có sự kiện thứ hai).
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng theo một khóa.
+- Tìm kiếm nhị phân dạng "vị trí đầu tiên thỏa điều kiện" như [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Mảng cực đại hậu tố (suffix max), một biến thể của tổng tiền tố.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[[1,3,2],[4,5,2],[2,4,3]]`. Sắp xếp theo `start`: `[1,3,2], [2,4,3], [4,5,2]`. Mảng hậu tố `best = [3, 3, 2, 0]`.
+
+```mermaid
+flowchart LR
+    E0["[1,3,2]<br/>start đầu tiên lớn hơn 3: chỉ số 2<br/>2 + best[2] = 4"] --> E1["[2,4,3]<br/>không có start lớn hơn 4: chỉ số 3<br/>3 + best[3] = 3"]
+    E1 --> E2["[4,5,2]<br/>chỉ số 3<br/>2 + 0 = 2"]
+    E2 --> R(["Đáp án 4"])
+```
+
+Quan hệ giữa ba mảng: tìm kiếm nhị phân trên `start` cho ra vị trí, mảng `best` cho ra giá trị tốt nhất từ vị trí đó.
+
+```mermaid
+flowchart TD
+    A["Sự kiện thứ nhất: (start, end, value)"] --> B["Tìm nhị phân: idx = chỉ số đầu tiên<br/>có start lớn hơn end"]
+    B --> C["best[idx]: giá trị lớn nhất<br/>trong các sự kiện idx..n-1"]
+    C --> D["ứng viên = value + best[idx]"]
+    D --> E(["answer = max(answer, ứng viên)"])
+```
+
+Chú ý điều kiện là `start > end`, **không phải** `>=`: đầu mút được tính vào sự kiện, nên một sự kiện kết thúc lúc 3 và một sự kiện bắt đầu lúc 3 vẫn chồng nhau.
+
+### Các bước giải
+
+1. Sắp xếp sự kiện theo thời điểm bắt đầu.
+2. Tạo `best` dài `n + 1`, `best[n] = 0`, rồi đi từ phải sang trái: `best[i] = max(best[i+1], value[i])`.
+3. Với mỗi sự kiện, tìm nhị phân chỉ số `idx` đầu tiên có `start > end` của nó.
+4. Cập nhật `answer = max(answer, value + best[idx])`.
+5. Trả về `answer`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và n lần tìm kiếm nhị phân.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp và mảng `best`.
+
+### Sau bài này bạn nên biết
+
+- **Chọn hai thứ không xung đột:** cố định một thứ, rồi hỏi "thứ tốt nhất tương thích với nó". Nếu tập tương thích là một đoạn liên tiếp sau khi sắp xếp, dùng cực đại tiền tố/hậu tố.
+- **Sắp xếp + tìm nhị phân + mảng hậu tố** là bộ ba rất hay đi cùng nhau trong bài lịch trình.
+- Cẩn thận đầu mút tính cả hai phía (`>` hay `>=`).
+- Cách khác: sắp xếp theo `end`, dùng hàng đợi ưu tiên hoặc quét sự kiện; tổng quát hóa lên k sự kiện thì cần quy hoạch động.
+
+### Bài nâng cao gợi ý
+
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): không giới hạn số công việc, cần quy hoạch động kết hợp tìm kiếm nhị phân.
+- [1751. Maximum Number of Events That Can Be Attended II](10-quy-hoach-dong.md#p1751): tổng quát lên tối đa k sự kiện, DP hai chiều.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): tham lam theo thời điểm kết thúc, nền tảng cho các bài khoảng.
+- [2008. Maximum Earnings From Taxi](10-quy-hoach-dong.md#p2008): lịch trình có giá trị, DP theo thời gian.
+
+### Bài liên quan (cùng tag)
+
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
+- [1187. Make Array Strictly Increasing](10-quy-hoach-dong.md#p1187) (Array, Binary Search, Dynamic Programming, Sorting)

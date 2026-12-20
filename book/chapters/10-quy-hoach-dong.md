@@ -238,6 +238,8 @@ flowchart TD
 | 1959 | [Minimum Total Space Wasted With K Resizing Operations](#p1959) | Trung bình | Partition DP into at most k + 1 blocks |
 | 1981 | [Minimize the Difference Between Target and Chosen Elements](#p1981) | Trung bình | Reachable-sum DP capped at target plus the smallest sum above it |
 | 1997 | [First Day Where You Have Been in All the Rooms](#p1997) | Trung bình | DP on first-arrival day with prefix reset |
+| 2008 | [Maximum Earnings From Taxi](#p2008) | Trung bình | DP over positions with rides grouped by end point |
+| 2088 | [Count Fertile Pyramids in a Land](#p2088) | Khó | DP on apex height from the three cells below, run twice |
 
 ---
 
@@ -410,7 +412,7 @@ flowchart LR
 - [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Dynamic Programming, Greedy, String)
 - [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Dynamic Programming, Greedy, String)
 - [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Dynamic Programming, Greedy, String)
-- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [2086. Minimum Number of Food Buckets to Feed the Hamsters](11-tham-lam.md#p2086) (Dynamic Programming, Greedy, String)
 
 ---
 
@@ -1957,9 +1959,9 @@ Nút `ok[7]` được hai đường cùng đi tới: quay lui thường sẽ xé
 - [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table, Memoization, String, Trie)
 - [691. Stickers to Spell Word](#p0691) (Array, Dynamic Programming, Hash Table, Memoization, String)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Hash Table, String, Trie)
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Array, Dynamic Programming, Hash Table, Memoization, String)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
 - [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, String, Trie)
-- [648. Replace Words](16-cay-tien-to-trie.md#p0648) (Array, Hash Table, String, Trie)
 
 ---
 
@@ -2047,8 +2049,8 @@ Vị trí 7 chỉ được tính một lần dù có hai đường đi tới.
 - [691. Stickers to Spell Word](#p0691) (Array, Backtracking, Dynamic Programming, Hash Table, Memoization, String)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Hash Table, String, Trie)
 - [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Array, Backtracking, Dynamic Programming, Hash Table, String)
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Array, Dynamic Programming, Hash Table, Memoization, String)
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, String, Trie)
-- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
 
 ---
 
@@ -2315,7 +2317,7 @@ Lần theo với `k = 2`, `prices = [3, 2, 6, 5, 0, 3]`: `sell[1]` đạt 4 ở 
 
 - [309. Best Time to Buy and Sell Stock with Cooldown](#p0309): thêm trạng thái "nghỉ một ngày" sau khi bán.
 - [714. Best Time to Buy and Sell Stock with Transaction Fee](#p0714): mỗi lần bán bị trừ phí; vẫn là máy hai trạng thái.
-- [2034. Stock Price Fluctuation](https://leetcode.com/problems/stock-price-fluctuation/): chuyển sang bài thiết kế cấu trúc dữ liệu theo dõi giá cổ phiếu có cập nhật.
+- [2034. Stock Price Fluctuation](15-thiet-ke-cau-truc-du-lieu.md#p2034): chuyển sang bài thiết kế cấu trúc dữ liệu theo dõi giá cổ phiếu có cập nhật.
 
 ### Bài liên quan (cùng tag)
 
@@ -2676,10 +2678,10 @@ flowchart TD
 
 - [509. Fibonacci Number](05-toan-va-bit.md#p0509) (Dynamic Programming, Math, Memoization, Recursion)
 - [1611. Minimum One Bit Operations to Make Integers Zero](05-toan-va-bit.md#p1611) (Dynamic Programming, Math, Memoization, Recursion)
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Dynamic Programming, Math, Memoization, String)
 - [10. Regular Expression Matching](#p0010) (Dynamic Programming, Recursion, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Bracket Sequences, Dynamic Programming, String)
 - [32. Longest Valid Parentheses](07-ngan-xep.md#p0032) (Bracket Sequences, Dynamic Programming, String)
-- [44. Wildcard Matching](#p0044) (Dynamic Programming, Recursion, String)
 
 ---
 
@@ -2769,9 +2771,9 @@ Bước chọn 6 cho thấy vì sao phải tăng cả hai con trỏ: nếu chỉ
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Dynamic Programming, Hash Table, Math)
 - [996. Number of Squareful Arrays](09-quay-lui.md#p0996) (Dynamic Programming, Hash Table, Math)
 - [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Dynamic Programming, Hash Table, Math)
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Dynamic Programming, Hash Table, Math)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math)
-- [62. Unique Paths](#p0062) (Dynamic Programming, Math)
 
 ---
 
@@ -6987,10 +6989,10 @@ flowchart TD
 
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Hash Table, Sorting)
 - [1048. Longest String Chain](#p1048) (Array, Dynamic Programming, Hash Table, Sorting)
+- [2008. Maximum Earnings From Taxi](#p2008) (Array, Dynamic Programming, Hash Table, Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting)
 - [139. Word Break](#p0139) (Array, Dynamic Programming, Hash Table)
 - [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Hash Table, Sorting)
 
 ---
 
@@ -8729,7 +8731,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [121. Best Time to Buy and Sell Stock](#p0121): cùng mẫu giữ cực trị tiền tố, phiên bản kinh điển nhất.
-- [2016. Maximum Difference Between Increasing Elements](https://leetcode.com/problems/maximum-difference-between-increasing-elements/): gần như [121. Best Time to Buy and Sell Stock](#p0121), luyện tập lại cùng ý tưởng.
+- [2016. Maximum Difference Between Increasing Elements](11-tham-lam.md#p2016): gần như [121. Best Time to Buy and Sell Stock](#p0121), luyện tập lại cùng ý tưởng.
 - [1131. Maximum of Absolute Value Expression](05-toan-va-bit.md#p1131): phá dấu giá trị tuyệt đối thành nhiều trường hợp, mỗi trường hợp là một bài tách biến như bài này.
 
 ### Bài liên quan (cùng tag)
@@ -8820,10 +8822,10 @@ Lưu ý phải lấy `max` khi ghi `dp[i][d]`: với giá trị lặp lại, nhi
 
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Hash Table)
 - [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](#p1477) (Array, Binary Search, Dynamic Programming, Hash Table)
+- [2008. Maximum Earnings From Taxi](#p2008) (Array, Binary Search, Dynamic Programming, Hash Table)
 - [139. Word Break](#p0139) (Array, Dynamic Programming, Hash Table)
 - [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
-- [300. Longest Increasing Subsequence](#p0300) (Array, Binary Search, Dynamic Programming)
 
 ---
 
@@ -9231,7 +9233,7 @@ Nếu duyệt `s` từ nhỏ lên lớn, một viên đá có thể bị cộng 
 
 - [416. Partition Equal Subset Sum](#p0416): hỏi có chia được hai nhóm tổng bằng nhau không, đúng phần lõi của bài này.
 - [494. Target Sum](#p0494): gán dấu ± để đạt một tổng cho trước, đếm số cách; cùng phép biến đổi "dấu → tập con".
-- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/): cùng mục tiêu nhưng giá trị lớn và nhóm phải bằng kích thước, cần meet-in-the-middle.
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035): cùng mục tiêu nhưng giá trị lớn và nhóm phải bằng kích thước, cần meet-in-the-middle.
 
 ### Bài liên quan (cùng tag)
 
@@ -10563,8 +10565,8 @@ Chú ý dùng `≤` (cận trên) chứ không phải `<`: việc kết thúc l�
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
 - [1187. Make Array Strictly Increasing](#p1187) (Array, Binary Search, Dynamic Programming, Sorting)
 - [1751. Maximum Number of Events That Can Be Attended II](#p1751) (Array, Binary Search, Dynamic Programming, Sorting)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
-- [300. Longest Increasing Subsequence](#p0300) (Array, Binary Search, Dynamic Programming)
+- [2008. Maximum Earnings From Taxi](#p2008) (Array, Binary Search, Dynamic Programming, Sorting)
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Dynamic Programming, Sorting)
 
 ---
 
@@ -12766,8 +12768,8 @@ flowchart TD
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Hash Table)
 - [1027. Longest Arithmetic Subsequence](#p1027) (Array, Binary Search, Dynamic Programming, Hash Table)
 - [1658. Minimum Operations to Reduce X to Zero](03-cua-so-truot.md#p1658) (Array, Binary Search, Hash Table, Sliding Window)
-- [139. Word Break](#p0139) (Array, Dynamic Programming, Hash Table)
-- [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table)
+- [2008. Maximum Earnings From Taxi](#p2008) (Array, Binary Search, Dynamic Programming, Hash Table)
+- [2009. Minimum Number of Operations to Make Array Continuous](03-cua-so-truot.md#p2009) (Array, Binary Search, Hash Table, Sliding Window)
 
 ---
 
@@ -12937,7 +12939,7 @@ Vì sao tham lam thất bại: khi có nhiều hơn `k` môn sẵn sàng, chọn
 
 ### Bài nâng cao gợi ý
 
-- [2050. Parallel Courses III](https://leetcode.com/problems/parallel-courses-iii/): không giới hạn số môn mỗi kỳ nhưng có thời lượng, giải bằng sắp xếp tô pô và DP trên DAG.
+- [2050. Parallel Courses III](14-do-thi-bfs-dfs.md#p2050): không giới hạn số môn mỗi kỳ nhưng có thời lượng, giải bằng sắp xếp tô pô và DP trên DAG.
 - [1723. Find Minimum Time to Finish All Jobs](09-quay-lui.md#p1723): DP trên bitmask kết hợp duyệt tập con.
 - [847. Shortest Path Visiting All Nodes](14-do-thi-bfs-dfs.md#p0847): BFS trên trạng thái (đỉnh, bitmask đã thăm).
 - [210. Course Schedule II](14-do-thi-bfs-dfs.md#p0210): sắp xếp tô pô cơ bản trên quan hệ tiên quyết.
@@ -14772,7 +14774,7 @@ Lưu ý ngày kết thúc **tính cả**: sự kiện kết thúc ngày 2 và s�
 
 - [1235. Maximum Profit in Job Scheduling](#p1235): cùng mẫu nhưng không giới hạn số việc, chỉ còn DP một chiều.
 - [1353. Maximum Number of Events That Can Be Attended](11-tham-lam.md#p1353): mỗi sự kiện chỉ cần dự một ngày, giải bằng tham lam với heap.
-- [2054. Two Best Non-Overlapping Events](https://leetcode.com/problems/two-best-non-overlapping-events/): trường hợp riêng `k = 2`, có thể làm bằng tổng tiền tố cực đại.
+- [2054. Two Best Non-Overlapping Events](17-sap-xep-heap-chia-de-tri.md#p2054): trường hợp riêng `k = 2`, có thể làm bằng tổng tiền tố cực đại.
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435): phiên bản tối ưu số lượng, nơi tham lam theo ngày kết thúc là đủ.
 
 ### Bài liên quan (cùng tag)
@@ -14781,8 +14783,8 @@ Lưu ý ngày kết thúc **tính cả**: sự kiện kết thúc ngày 2 và s�
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
 - [1187. Make Array Strictly Increasing](#p1187) (Array, Binary Search, Dynamic Programming, Sorting)
 - [1235. Maximum Profit in Job Scheduling](#p1235) (Array, Binary Search, Dynamic Programming, Sorting)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
-- [300. Longest Increasing Subsequence](#p0300) (Array, Binary Search, Dynamic Programming)
+- [2008. Maximum Earnings From Taxi](#p2008) (Array, Binary Search, Dynamic Programming, Sorting)
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Dynamic Programming, Sorting)
 
 ---
 
@@ -14855,19 +14857,19 @@ Tập con tốt nhất là `{7, -9, -2}` với tổng `-4`, lệch 1 so với `-
 
 ### Bài nâng cao gợi ý
 
-- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/): meet in the middle có thêm ràng buộc số phần tử mỗi nửa.
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035): meet in the middle có thêm ràng buộc số phần tử mỗi nửa.
 - [416. Partition Equal Subset Sum](#p0416): tổng tập con khi miền giá trị nhỏ, giải bằng DP thay vì liệt kê.
 - [956. Tallest Billboard](#p0956): chia hai nhóm có tổng bằng nhau, cũng có lời giải meet in the middle.
 - [18. 4Sum](02-hai-con-tro.md#p0018): 4Sum, ghép hai cặp là một dạng "gặp nhau ở giữa" đơn giản.
 
 ### Bài liên quan (cùng tag)
 
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle, Sorting, Two Pointers)
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle)
 - [473. Matchsticks to Square](09-quay-lui.md#p0473) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](09-quay-lui.md#p0526) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
 - [638. Shopping Offers](#p0638) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
 - [691. Stickers to Spell Word](#p0691) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
-- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -16656,3 +16658,166 @@ Kiểm chứng bằng tay: ngày 0 phòng 0, ngày 1 phòng 0, ngày 2 phòng 1,
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
 - [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
 - [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p2008"></a>2008. Maximum Earnings From Taxi
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Dynamic Programming, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-earnings-from-taxi/) · [Lời giải 4 ngôn ngữ](../../medium/2008-maximum-earnings-from-taxi/)
+
+### Bài toán hỏi gì
+
+Một chiếc taxi chạy một chiều qua các điểm 1 đến `n`, mỗi lúc chở tối đa một khách. Mỗi yêu cầu có điểm đón, điểm trả và tiền boa; chở khách đó được trả quãng đường cộng tiền boa. Chọn các chuyến (chuyến mới có thể bắt đầu ngay tại điểm vừa trả khách) để tổng tiền lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập chuyến không chồng nhau, số tập tăng theo cấp số nhân.
+- **Nhận dạng bài:** đây là **lập lịch khoảng có trọng số** (weighted interval scheduling): chọn các đoạn `[start, end]` không chồng lấn, tối đa tổng trọng số. Mẫu chuẩn là sắp theo điểm kết thúc rồi DP kèm tìm kiếm nhị phân, như [1235. Maximum Profit in Job Scheduling](#p1235).
+- **Tận dụng giới hạn:** tọa độ chỉ từ 1 tới `n` (≤ 10^5), nên ta có thể đánh chỉ số DP theo **vị trí** thay vì theo chuyến, khỏi sắp xếp và khỏi tìm kiếm nhị phân.
+- **Định nghĩa trạng thái:** `dp[p]` = tiền nhiều nhất kiếm được khi xe đã tới điểm `p`. Để tới `p` chỉ có hai khả năng:
+  - Không có khách nào xuống tại `p`: giữ nguyên `dp[p - 1]`.
+  - Vừa trả một khách của chuyến `(s, p, tip)`: chuyến đó được nhận khi xe ở `s`, nên được `dp[s] + (p - s + tip)`.
+- Gom các chuyến theo **điểm trả** để khi tính `dp[p]` chỉ duyệt đúng những chuyến kết thúc tại `p`; mỗi chuyến được xét đúng một lần.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động một chiều kiểu "lấy hoặc bỏ", như [198. House Robber](#p0198).
+- Gom nhóm bằng mảng danh sách (bucket).
+- Dùng số nguyên 64 bit khi tổng có thể vượt 2^31.
+
+### Ý tưởng và sơ đồ
+
+Phụ thuộc của một ô DP:
+
+```mermaid
+flowchart LR
+    P1["dp[p - 1]<br/>đi qua p, không trả khách"] --> DP["dp[p] = max(...)"]
+    S["dp[s] + (p - s + tip)<br/>với mỗi chuyến (s, p, tip)"] --> DP
+```
+
+Ví dụ `n = 5`, chuyến `[2, 5, 4]` và `[1, 5, 1]`:
+
+```mermaid
+flowchart TD
+    D1["dp[1] = 0"] --> D2["dp[2] = 0"] --> D3["dp[3] = 0"] --> D4["dp[4] = 0"]
+    D4 --> D5["dp[5] = max(dp[4] = 0,<br/>dp[2] + 3 + 4 = 7,<br/>dp[1] + 4 + 1 = 5) = 7"]
+    D5 --> R(["Đáp án 7"])
+```
+
+### Các bước giải
+
+1. Tạo `ending[p]`: danh sách `(start, end - start + tip)` của các chuyến trả khách tại `p`.
+2. `dp[0..n] = 0`. Với `p` từ 1 tới `n`: `dp[p] = dp[p - 1]`, rồi với mỗi chuyến trong `ending[p]` cập nhật `dp[p] = max(dp[p], dp[start] + gain)`.
+3. Trả về `dp[n]` (kiểu `long` trong C#).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m) với m là số chuyến.
+- **Bộ nhớ:** O(n + m).
+
+### Sau bài này bạn nên biết
+
+- Nhận ra **lập lịch khoảng có trọng số** dưới lớp vỏ câu chuyện.
+- Khi tọa độ nhỏ, DP **theo tọa độ** thay cho "sắp xếp + tìm kiếm nhị phân".
+- Trạng thái "tốt nhất tới vị trí p" luôn có chuyển trạng thái "không làm gì" từ `p - 1`, giúp `dp` không giảm.
+- Chuyến kết thúc tại `s` và chuyến bắt đầu tại `s` không chồng nhau: dùng `dp[start]`, không phải `dp[start - 1]`.
+
+### Bài nâng cao gợi ý
+
+- [1235. Maximum Profit in Job Scheduling](#p1235): cùng mô hình nhưng thời gian tới 10^9, buộc phải sắp xếp và tìm kiếm nhị phân.
+- [1751. Maximum Number of Events That Can Be Attended II](#p1751): thêm giới hạn số sự kiện được chọn, DP hai chiều.
+- [2054. Two Best Non-Overlapping Events](17-sap-xep-heap-chia-de-tri.md#p2054): chỉ chọn tối đa hai đoạn, luyện kỹ thuật max hậu tố kèm tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting)
+- [354. Russian Doll Envelopes](#p0354) (Array, Binary Search, Dynamic Programming, Sorting)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Sorting)
+
+---
+
+## <a id="p2088"></a>2088. Count Fertile Pyramids in a Land
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/) · [Lời giải 4 ngôn ngữ](../../hard/2088-count-fertile-pyramids-in-a-land/)
+
+### Bài toán hỏi gì
+
+Cho một lưới 0/1 (ô 1 là đất màu mỡ). Đếm tất cả các "kim tự tháp" (đỉnh ở trên, mỗi hàng bên dưới rộng thêm một ô về mỗi phía) và các "kim tự tháp ngược" (đỉnh ở dưới, mở rộng lên trên) chỉ gồm ô 1 và cao ít nhất hai hàng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô làm đỉnh, thử từng chiều cao và kiểm tra cả hình. Một kim tự tháp chiều cao `h` có khoảng `h²` ô, nên tổng chi phí có thể lên tới O(m · n · min(m, n)²): quá chậm cho lưới lớn.
+- **Câu hỏi then chốt:** một kim tự tháp cao `t` với đỉnh ở `(i, j)` gồm những gì? Bỏ đỉnh đi, phần còn lại chính là **ba kim tự tháp cao `t - 1`** có đỉnh ở ba ô ngay bên dưới: `(i+1, j-1)`, `(i+1, j)`, `(i+1, j+1)`. Chúng chồng lên nhau và phủ kín đúng phần thân bên dưới.
+- Từ đó có công thức quy hoạch động: gọi `h(i, j)` là chiều cao lớn nhất của kim tự tháp có đỉnh ở `(i, j)`. Với ô 1 không nằm ở mép trái/phải: `h(i, j) = 1 + min(h(i+1, j-1), h(i+1, j), h(i+1, j+1))`. Ô 0 cho `h = 0`, ô 1 ở mép chỉ cao được `1`.
+- **Đếm:** nếu đỉnh cao tối đa `h`, thì mọi chiều cao `2, 3, ..., h` đều là một kim tự tháp khác nhau, nên đỉnh này góp `h - 1`.
+- Kim tự tháp ngược chỉ là kim tự tháp thường trên lưới **lật ngược**: chạy lại cùng hàm với thứ tự hàng đảo chiều. Không cần viết hai công thức.
+- Đây là "họ hàng" của bài hình vuông lớn nhất ([221. Maximal Square](#p0221)): ở đó một hình vuông cần ba hình vuông nhỏ hơn ở trái, trên, chéo; ở đây là ba ô bên dưới.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên lưới, đặc biệt mẫu "lấy min của ba hàng xóm" như [221. Maximal Square](#p0221).
+- Tối ưu bộ nhớ DP: chỉ giữ hàng ngay trước đó.
+- Kỹ thuật tái sử dụng: biến đổi đầu vào (lật lưới) thay vì viết lại thuật toán.
+
+### Ý tưởng và sơ đồ
+
+Một kim tự tháp cao 3 tại đỉnh `A` được ghép từ ba kim tự tháp cao 2 ở ba ô ngay dưới:
+
+```mermaid
+flowchart TD
+    A["Đỉnh (i, j)<br/>muốn cao t"] --> L["(i+1, j-1)<br/>cần cao ≥ t-1"]
+    A --> M["(i+1, j)<br/>cần cao ≥ t-1"]
+    A --> R["(i+1, j+1)<br/>cần cao ≥ t-1"]
+    L --> K["h(i, j) = 1 + min(ba giá trị)"]
+    M --> K
+    R --> K
+    K --> C(["Góp h - 1 kim tự tháp"])
+```
+
+Ví dụ lưới 2 × 4 `[[0,1,1,0],[1,1,1,1]]`, tính từ hàng dưới lên:
+
+```mermaid
+flowchart LR
+    B["Hàng dưới: 1 1 1 1<br/>h = 1 1 1 1 (mép và hàng cuối)"] --> T["Hàng trên: 0 1 1 0<br/>h = 0 2 2 0"]
+    T --> S["Kim tự tháp: (2-1) + (2-1) = 2"]
+    S --> I["Lật lưới, đếm ngược: 0"]
+    I --> Z(["Tổng = 2"])
+```
+
+Thứ tự tính rất quan trọng: `h` của một hàng phụ thuộc hàng **bên dưới**, nên với kim tự tháp thường ta duyệt từ dưới lên; với kim tự tháp ngược ta duyệt từ trên xuống.
+
+### Các bước giải
+
+1. Viết hàm `count(rows)`: duyệt các hàng theo thứ tự cho trước, giữ mảng `below` là chiều cao của hàng vừa xử lý.
+2. Với mỗi ô của hàng hiện tại: ô 0 cho 0; ô 1 ở mép cho 1; ô 1 khác cho `1 + min` của ba ô liền kề trong `below`. Cộng `h - 1` vào tổng.
+3. Kết quả là `count(lưới duyệt từ dưới lên) + count(lưới duyệt từ trên xuống)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n): mỗi ô tính O(1), chạy hai lượt.
+- **Bộ nhớ:** O(n): chỉ giữ hai hàng chiều cao.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"hình lớn = hình nhỏ hơn ở các hàng xóm, lấy min"** áp dụng cho hình vuông, kim tự tháp và nhiều hình có cấu trúc lặp.
+- **Đếm bằng chiều cao tối đa:** một đỉnh có `h` tối đa sinh ra đúng `h - 1` hình (hoặc `h` hình nếu hình cao 1 cũng tính), không cần liệt kê.
+- **Lật đầu vào** để tái dùng lời giải cho bài toán đối xứng.
+- Cẩn thận với cột mép: ô ở cột 0 hoặc cột cuối không có đủ ba hàng xóm, nên chỉ cao được 1.
+
+### Bài nâng cao gợi ý
+
+- [221. Maximal Square](#p0221): hình vuông toàn 1 lớn nhất, cùng công thức min của ba hàng xóm.
+- [1277. Count Square Submatrices with All Ones](#p1277): đếm mọi hình vuông, dùng đúng mẹo "đỉnh cao h góp h hình".
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085): hình chữ nhật toàn 1 lớn nhất, cần thêm ngăn xếp đơn điệu theo từng hàng.
+
+### Bài liên quan (cùng tag)
+
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming, Matrix)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming, Matrix)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
+- [174. Dungeon Game](#p0174) (Array, Dynamic Programming, Matrix)
+- [221. Maximal Square](#p0221) (Array, Dynamic Programming, Matrix)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Dynamic Programming, Matrix)

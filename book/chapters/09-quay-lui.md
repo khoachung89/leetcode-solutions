@@ -86,6 +86,9 @@ flowchart TD
 | 1774 | [Closest Dessert Cost](#p1774) | Trung bình | Backtracking over 0/1/2 of each topping with pruning |
 | 1849 | [Splitting a String Into Descending Consecutive Values](#p1849) | Trung bình | Try every first piece, then backtrack with the next value forced |
 | 1986 | [Minimum Number of Work Sessions to Finish the Tasks](#p1986) | Trung bình | Bitmask DP storing (sessions, time used in the last session) |
+| 2035 | [Partition Array Into Two Arrays to Minimize Sum Difference](#p2035) | Khó | Meet in the middle grouped by subset size, binary search |
+| 2056 | [Number of Valid Move Combinations On Chessboard](#p2056) | Khó | Backtracking over each piece's moves with a per-second collision check |
+| 2065 | [Maximum Path Quality of a Graph](#p2065) | Khó | Backtracking DFS bounded by the time budget, with visit counts |
 
 ---
 
@@ -1380,8 +1383,8 @@ flowchart LR
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Dynamic Programming, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Dynamic Programming, String)
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Dynamic Programming, String)
+- [2002. Maximum Product of the Length of Two Palindromic Subsequences](04-xu-ly-chuoi.md#p2002) (Backtracking, Dynamic Programming, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 
 ---
 
@@ -2187,8 +2190,8 @@ flowchart LR
 - [756. Pyramid Transition Matrix](#p0756) (Backtracking, Bit Manipulation, String)
 - [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239) (Backtracking, Bit Manipulation, String)
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Bit Manipulation, String)
+- [2002. Maximum Product of the Length of Two Palindromic Subsequences](04-xu-ly-chuoi.md#p2002) (Backtracking, Bit Manipulation, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
-- [22. Generate Parentheses](#p0022) (Backtracking, String)
 
 ---
 
@@ -2598,11 +2601,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Counting, Hash Table, String)
+- [2014. Longest Subsequence Repeated k Times](04-xu-ly-chuoi.md#p2014) (Backtracking, Counting, Hash Table, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
 - [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
-- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
 
 ---
 
@@ -3322,11 +3325,11 @@ Một yêu cầu từ tòa về chính nó không làm thay đổi `balance` nà
 ### Bài liên quan (cùng tag)
 
 - [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863) (Array, Backtracking, Bit Manipulation, Enumeration)
+- [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044) (Array, Backtracking, Bit Manipulation, Enumeration)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
 - [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation)
 - [491. Non-decreasing Subsequences](#p0491) (Array, Backtracking, Bit Manipulation)
-- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation)
 
 ---
 
@@ -3688,10 +3691,10 @@ flowchart TD
 
 - [816. Ambiguous Coordinates](04-xu-ly-chuoi.md#p0816) (Backtracking, Enumeration, String)
 - [949. Largest Time for Given Digits](#p0949) (Backtracking, Enumeration, String)
+- [2014. Longest Subsequence Repeated k Times](04-xu-ly-chuoi.md#p2014) (Backtracking, Enumeration, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
 - [79. Word Search](#p0079) (Backtracking, String)
-- [93. Restore IP Addresses](#p0093) (Backtracking, String)
 
 ---
 
@@ -3773,3 +3776,268 @@ flowchart LR
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p2035"></a>2035. Partition Array Into Two Arrays to Minimize Sum Difference
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Ordered Set, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/) · [Lời giải 4 ngôn ngữ](../../hard/2035-partition-array-into-two-arrays-to-minimize-sum-difference/)
+
+### Bài toán hỏi gì
+
+Mảng có `2n` số nguyên (có thể âm) phải chia thành hai mảng, mỗi mảng **đúng `n`** phần tử. Tìm giá trị nhỏ nhất của trị tuyệt đối hiệu hai tổng.
+
+### Cách nghĩ
+
+- **Đổi bài:** nếu một nửa có tổng `S` thì hiệu là `|total - 2S|`. Vậy cần chọn `n` phần tử có tổng **gần `total / 2` nhất**.
+- **Ngây thơ:** thử mọi cách chọn `n` trong `2n`: C(30, 15) ≈ 1,55·10^8 tổ hợp, mỗi cái lại phải cộng tổng, quá chậm.
+- **DP theo tổng (kiểu cái túi)?** Giá trị tới ±10^7, có số âm, nên bảng theo tổng quá lớn. Đây là tín hiệu: `n` nhỏ (≤ 15) nhưng giá trị lớn, nghĩ tới **duyệt bitmask**.
+- **2^30 vẫn quá nhiều, nhưng 2^15 = 32768 thì rất nhỏ.** Đó là ý tưởng **gặp nhau ở giữa (meet in the middle)**: chia mảng thành nửa trái và nửa phải, mỗi nửa `n` phần tử, liệt kê riêng mọi tập con của từng nửa, rồi ghép.
+- **Câu hỏi mở khóa:** ghép thế nào để vẫn đảm bảo "đúng `n` phần tử"? Nếu lấy `k` phần tử từ nửa trái thì phải lấy **đúng `n - k`** từ nửa phải. Vì vậy ta **nhóm tổng tập con theo kích thước**: `left[k]` và `right[n - k]`.
+- Với mỗi tổng trái `a` (kích thước `k`), cần tổng phải `b` gần `total/2 - a` nhất. Sắp xếp `right[n - k]` rồi **tìm kiếm nhị phân**, xét hai ứng viên kề vị trí tìm được.
+
+### Kiến thức cần có trước
+
+- Duyệt mọi tập con bằng bitmask.
+- Tìm kiếm nhị phân (lower bound) trên mảng đã sắp xếp.
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001): tư duy "phần bù": biết `a`, phần còn thiếu là bao nhiêu.
+- Bài chia tập con có tổng bằng nhau (cái túi) để thấy vì sao DP theo tổng không dùng được ở đây.
+
+### Ý tưởng và sơ đồ
+
+Sơ đồ gặp nhau ở giữa:
+
+```mermaid
+flowchart TD
+    A["nums (2n phần tử)"] --> L["Nửa trái: n phần tử"]
+    A --> R["Nửa phải: n phần tử"]
+    L --> LS["2^n tổng tập con<br/>nhóm theo kích thước k"]
+    R --> RS["2^n tổng tập con<br/>nhóm theo kích thước, sắp xếp"]
+    LS --> M["Với mỗi a trong left[k]:<br/>tìm nhị phân trong right[n - k]<br/>giá trị gần total/2 - a"]
+    RS --> M
+    M --> O(["min |total - 2(a + b)|"])
+```
+
+Ví dụ `[3, 9, 7, 3]`, `n = 2`, `total = 22`, mục tiêu tổng 11. Trái `[3, 9]`, phải `[7, 3]`:
+
+```mermaid
+flowchart LR
+    K0["k = 0: a = 0<br/>right[2] = {10}<br/>hiệu |22 - 20| = 2"] --> K1["k = 1: a ∈ {3, 9}<br/>right[1] = {3, 7}<br/>a=3,b=7 → 10 → hiệu 2<br/>a=9,b=3 → 12 → hiệu 2"]
+    K1 --> K2["k = 2: a = 12<br/>right[0] = {0}<br/>hiệu 2"]
+    K2 --> R(["Đáp án 2"])
+```
+
+### Các bước giải
+
+1. Tách `nums` thành nửa trái và nửa phải, mỗi nửa `n` phần tử; tính `total`.
+2. Với mỗi nửa, duyệt `2^n` mask, cộng tổng và đếm số bit, đưa tổng vào danh sách theo số bit.
+3. Sắp xếp mọi danh sách của nửa phải.
+4. Với mỗi `k` và mỗi `a` trong `left[k]`: tìm vị trí `j` của `(total - 2a) / 2` (làm tròn xuống) trong `right[n - k]`, thử `j - 1` và `j`, cập nhật `|total - 2(a + b)|`.
+5. Trả về giá trị nhỏ nhất (dừng sớm khi gặp 0).
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^n · n): sinh tổng O(2^n · n), sắp xếp và tìm nhị phân O(2^n · log 2^n) = O(2^n · n).
+- **Bộ nhớ:** O(2^n) cho các danh sách tổng.
+
+### Sau bài này bạn nên biết
+
+- Dấu hiệu dùng **meet in the middle**: n khoảng 30–40, giá trị lớn (DP theo tổng không khả thi), và 2^n quá lớn nhưng 2^(n/2) thì nhỏ.
+- Khi có ràng buộc số lượng phần tử, hãy **nhóm theo kích thước** trước khi ghép, thay vì ghép tùy ý.
+- Với số âm, phép chia làm tròn xuống khác nhau giữa các ngôn ngữ (Python `//` làm tròn xuống, C# `/` làm tròn về 0). Hãy viết hàm chia làm tròn xuống riêng hoặc luôn xét cả hai ứng viên kề nhau.
+- Ghép hai danh sách cũng có thể dùng hai con trỏ (một tăng, một giảm) thay cho tìm kiếm nhị phân.
+
+### Bài nâng cao gợi ý
+
+- [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755): meet in the middle thuần túy, không ràng buộc kích thước.
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): chia tập khi giá trị nhỏ, giải bằng DP cái túi.
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805): chia tập có ràng buộc kích thước, cũng dùng gặp nhau ở giữa hoặc DP theo kích thước.
+- [1049. Last Stone Weight II](10-quy-hoach-dong.md#p1049): thu nhỏ hiệu hai nhóm, giải bằng DP theo tổng.
+
+### Bài liên quan (cùng tag)
+
+- [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle, Sorting, Two Pointers)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation, Sorting)
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Bit Manipulation, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p2056"></a>2056. Number of Valid Move Combinations On Chessboard
+
+**Độ khó:** Khó · **Tag:** Array, String, Backtracking, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/) · [Lời giải 4 ngôn ngữ](../../hard/2056-number-of-valid-move-combinations-on-chessboard/)
+
+### Bài toán hỏi gì
+
+Trên bàn cờ 8 x 8 có tối đa bốn quân (xe, tượng, và nhiều nhất một hậu). Mỗi quân chọn một ô đích theo một hướng đi hợp lệ của nó (hoặc đứng yên), rồi tất cả cùng trượt mỗi giây một ô và dừng ở đích của mình. Đếm số cách chọn đích sao cho không lúc nào hai quân đứng chung một ô.
+
+### Cách nghĩ
+
+- **Ước lượng không gian tìm kiếm trước:** hậu có tối đa 27 ô đích + đứng yên = 28 lựa chọn, xe luôn có 14 + 1 = 15, tượng tối đa 13 + 1 = 14. Bốn quân cho dưới 100 nghìn tổ hợp. Vậy **liệt kê hết là khả thi**; cái khó không nằm ở tốc độ mà ở việc kiểm tra va chạm cho đúng.
+- **Cái khó thật sự là thời gian:** hai quân có thể va nhau giữa đường, hoặc một quân đã dừng và quân khác đi ngang qua ô đó sau này. So sánh chỉ ô đích là sai.
+- **Câu hỏi then chốt:** làm sao biến "va chạm theo thời gian" thành phép so sánh đơn giản? Hãy mô tả mỗi nước đi bằng một **dòng thời gian**: ô mà quân đứng ở giây 1, 2, ..., 7. Không nước đi nào kéo dài quá 7 giây trên bàn 8 x 8, và sau khi tới đích quân giữ nguyên ô. Hai nước đi xung đột khi và chỉ khi hai dòng thời gian trùng nhau ở một giây nào đó.
+- Với dòng thời gian tính sẵn, bài toán thành **quay lui** cổ điển: chọn nước cho quân 0, rồi quân 1 (chỉ nhận nước không xung đột với các nước đã chọn), ... Cắt nhánh ngay khi một cặp xung đột.
+- Lưu ý: hai quân kề nhau đi ngược chiều và "đổi chỗ" giữa hai giây không bị tính là va chạm, vì đề chỉ xét vị trí ở các thời điểm nguyên. Dòng thời gian mô tả đúng quy tắc này.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking) với cắt nhánh, như [46. Permutations](#p0046) hay [51. N-Queens](#p0051).
+- Mô phỏng di chuyển theo vector hướng `(dr, dc)` trên lưới.
+
+### Ý tưởng và sơ đồ
+
+Dòng thời gian của một nước đi xuất phát từ `(r, c)`, hướng `(dr, dc)`, quãng `d`: ở giây `t`, quân đứng tại `(r + dr · min(t, d), c + dc · min(t, d))`.
+
+```mermaid
+flowchart LR
+    A["Xe ở (1,1), đi phải 3 ô"] --> T1["t = 1: (1,2)"]
+    T1 --> T2["t = 2: (1,3)"]
+    T2 --> T3["t = 3: (1,4)"]
+    T3 --> T4["t = 4..7: (1,4)<br/>đứng yên tại đích"]
+```
+
+Hai quân va chạm khi dòng thời gian trùng ở cùng một giây:
+
+```mermaid
+flowchart TD
+    X["Xe A ở (1,1) đi phải 3 ô<br/>Xe B ở (1,2) đứng yên"] --> C{"Giây 1: A ở (1,2), B ở (1,2)?"}
+    C -- "Trùng" --> BAD(["Tổ hợp không hợp lệ"])
+    Y["Xe A ở (1,1) đứng yên<br/>Xe B ở (1,2) đi phải 2 ô"] --> D{"Có giây nào trùng ô?"}
+    D -- "Không" --> GOOD(["Tổ hợp hợp lệ"])
+```
+
+Cây quay lui: mỗi tầng là một quân, mỗi nhánh là một nước đi, nhánh bị cắt ngay khi xung đột với nước đã chọn ở tầng trên.
+
+```mermaid
+flowchart TD
+    R["Quân 0: thử từng nước"] --> M1["Nước a của quân 0"]
+    R --> M2["Nước b của quân 0"]
+    M1 --> Q1{"Nước x của quân 1<br/>xung đột với a?"}
+    Q1 -- "Có" --> CUT["Cắt nhánh"]
+    Q1 -- "Không" --> NEXT["Sang quân 2 ..."]
+    NEXT --> LEAF(["Đủ quân: đếm 1"])
+```
+
+### Các bước giải
+
+1. Với mỗi quân, lấy tập hướng: xe 4 hướng thẳng, tượng 4 hướng chéo, hậu cả 8.
+2. Sinh các nước đi: "đứng yên" (ô hiện tại lặp 7 lần), và với mỗi hướng, mỗi quãng `d` còn nằm trong bàn, tạo dòng thời gian 7 ô theo công thức `min(t, d)`.
+3. Quay lui theo thứ tự quân. Ở quân `i`, thử từng nước; chỉ nhận nếu dòng thời gian của nó khác mọi dòng đã chọn ở **mọi** giây.
+4. Khi tất cả quân đều đã chọn, cộng 1 vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(M^k · k · 7) trong trường hợp xấu nhất, với M ≤ 28 nước mỗi quân và k ≤ 4 quân; cắt nhánh giảm đáng kể trên thực tế.
+- **Bộ nhớ:** O(k · M · 7) cho các dòng thời gian và O(k) cho độ sâu đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **Ước lượng kích thước không gian tìm kiếm trước khi tìm thuật toán thông minh.** Ở bài "Hard" này, lời giải là vét cạn; độ khó nằm ở mô hình hóa.
+- **Biểu diễn chuyển động theo thời gian thành mảng vị trí** biến điều kiện va chạm phức tạp thành phép so sánh từng phần tử.
+- Đừng quên các trường hợp: quân đứng yên bị quân khác đi qua, quân đến đích sớm rồi bị quân khác đi vào, hai quân cùng đích.
+- Mã hóa ô `(r, c)` thành một số `r · 8 + c` cho so sánh nhanh.
+
+### Bài nâng cao gợi ý
+
+- [51. N-Queens](#p0051): N-Queens, quay lui đặt quân với kiểm tra xung đột.
+- [37. Sudoku Solver](#p0037): Sudoku Solver, quay lui có cắt nhánh trên lưới.
+- [1222. Queens That Can Attack the King](12-ma-tran-khoang-mo-phong.md#p1222): đi theo 8 hướng trên bàn cờ, luyện mô hình hướng `(dr, dc)`.
+- [999. Available Captures for Rook](12-ma-tran-khoang-mo-phong.md#p0999): trượt theo hướng cho tới khi bị chặn.
+
+### Bài liên quan (cùng tag)
+
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation, String)
+- [79. Word Search](#p0079) (Array, Backtracking, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, String)
+- [949. Largest Time for Given Digits](#p0949) (Array, Backtracking, String)
+
+---
+
+## <a id="p2065"></a>2065. Maximum Path Quality of a Graph
+
+**Độ khó:** Khó · **Tag:** Array, Backtracking, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-path-quality-of-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/2065-maximum-path-quality-of-a-graph/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị vô hướng, mỗi đỉnh có một giá trị và mỗi cạnh có thời gian đi qua. Ta xuất phát từ đỉnh 0, đi tùy ý (được quay lại đỉnh và cạnh cũ) rồi phải về lại đỉnh 0 trong giới hạn thời gian. Chất lượng của hành trình là tổng giá trị các đỉnh **khác nhau** đã ghé; tìm chất lượng lớn nhất.
+
+### Cách nghĩ
+
+- **Phản xạ đầu tiên thường sai hướng:** "đường đi tối ưu trên đồ thị có trọng số" khiến ta nghĩ tới Dijkstra hay quy hoạch động theo trạng thái. Nhưng điểm số phụ thuộc vào **tập** đỉnh đã ghé, nên trạng thái gồm cả một tập con: với n tới 1000 thì không thể quy hoạch động theo bitmask.
+- **Đọc kỹ ràng buộc:** mỗi cạnh tốn ít nhất 10, tổng thời gian tối đa 100, nên một hành trình có **tối đa 10 cạnh**. Thêm nữa, mỗi đỉnh có tối đa 4 cạnh. Số hành trình xuất phát từ 0 vì vậy không quá 4^10 ≈ 10^6.
+- Khi không gian tìm kiếm đã nhỏ như thế, **vét cạn bằng quay lui** là lời giải đúng và đủ nhanh. Đây là bài học chính: ràng buộc nhỏ một cách "kỳ lạ" là lời mời dùng tìm kiếm đầy đủ.
+- **Chi tiết cần cẩn thận:** được đi lại đỉnh cũ, nên không thể dùng mảng `visited` kiểu true/false rồi cấm quay lại. Thay vào đó dùng **bộ đếm số lần đang có mặt trên đường đi**: chỉ cộng giá trị khi bộ đếm từ 0 lên 1, và khi quay lui thì giảm bộ đếm. Nhờ vậy một đỉnh ghé hai lần vẫn chỉ tính một lần, và quay lui khôi phục đúng trạng thái.
+- Mỗi lần DFS đứng ở đỉnh 0 là một hành trình hợp lệ đã khép lại: cập nhật đáp án tại đó (kể cả hành trình rỗng chỉ có đỉnh 0).
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề.
+- DFS đệ quy và quay lui (làm, đệ quy, hoàn tác), như ở [79. Word Search](#p0079).
+- Kỹ năng ước lượng số trạng thái từ ràng buộc đề bài.
+
+### Ý tưởng và sơ đồ
+
+Đồ thị nhỏ: giá trị `[0, 32, 10, 43]`, cạnh 0-1 (10), 1-2 (15), 0-3 (10), thời gian 49. Một phần cây tìm kiếm:
+
+```mermaid
+flowchart TD
+    R["Ở 0, còn 49, điểm 0"] --> A["Đến 1, còn 39, điểm 32"]
+    R --> B["Đến 3, còn 39, điểm 43"]
+    A --> A0["Về 0, còn 29, điểm 32<br/>ghi nhận 32"]
+    A --> A2["Đến 2, còn 24, điểm 42<br/>không về kịp 0"]
+    A0 --> A03["Đến 3, còn 19, điểm 75"]
+    A03 --> A030(["Về 0, còn 9, điểm 75<br/>ghi nhận 75"])
+    B --> B0["Về 0, còn 29, điểm 43"]
+    B0 --> B01["Đến 1, còn 19, điểm 75"]
+    B01 --> B010(["Về 0, còn 9, điểm 75"])
+```
+
+Quy tắc cộng điểm với bộ đếm lượt có mặt:
+
+```mermaid
+flowchart LR
+    S["Đi sang đỉnh v qua cạnh tốn t"] --> C{"t không vượt thời gian còn lại?"}
+    C -- "Không" --> X["Bỏ qua cạnh này"]
+    C -- "Có" --> V{"visits[v] = 0?"}
+    V -- "Có" --> G["Cộng values[v]"] --> U["visits[v]++, đệ quy"]
+    V -- "Không" --> U
+    U --> B["Quay lui: visits[v]--"]
+```
+
+### Các bước giải
+
+1. Xây danh sách kề hai chiều từ các cạnh.
+2. Khởi tạo `visits[0] = 1`, gọi `dfs(0, maxTime, values[0])`.
+3. Trong `dfs(node, còn, điểm)`: nếu `node == 0` thì cập nhật đáp án bằng `điểm`.
+4. Với mỗi láng giềng `v` có thời gian cạnh `t ≤ còn`: tính phần cộng thêm (giá trị nếu `visits[v] == 0`), tăng `visits[v]`, đệ quy với `còn - t`, rồi giảm `visits[v]`.
+5. Trả về đáp án lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d^L) với `d ≤ 4` là bậc lớn nhất và `L ≤ maxTime / 10 ≤ 10` là số cạnh tối đa của một hành trình, tức khoảng 10^6 bước.
+- **Bộ nhớ:** O(n + e) cho đồ thị, cộng O(L) cho ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- **Đọc ràng buộc trước khi chọn thuật toán:** cận dưới của trọng số cạnh chặn độ sâu, bậc tối đa chặn độ rộng. Tích của chúng cho ra kích thước cây tìm kiếm.
+- **Bộ đếm thay cho cờ visited** khi được phép ghé lại: tránh cộng trùng mà vẫn quay lui chính xác.
+- Có thể tỉa nhánh mạnh hơn bằng khoảng cách ngắn nhất từ mỗi đỉnh về 0 (tính bằng Dijkstra): nếu thời gian còn lại không đủ để về thì dừng nhánh đó sớm. Với ràng buộc của bài này thì không bắt buộc.
+
+### Bài nâng cao gợi ý
+
+- [1219. Path with Maximum Gold](#p1219): quay lui trên lưới, cộng giá trị ô và hoàn tác khi lùi.
+- [980. Unique Paths III](#p0980): vét cạn mọi đường đi phải phủ hết ô trống, cũng dựa vào kích thước nhỏ.
+- [79. Word Search](#p0079): mẫu quay lui kinh điển với đánh dấu và bỏ đánh dấu.
+
+### Bài liên quan (cùng tag)
+
+- [37. Sudoku Solver](#p0037) (Array, Backtracking)
+- [39. Combination Sum](#p0039) (Array, Backtracking)
+- [40. Combination Sum II](#p0040) (Array, Backtracking)
+- [46. Permutations](#p0046) (Array, Backtracking)
+- [47. Permutations II](#p0047) (Array, Backtracking)
+- [51. N-Queens](#p0051) (Array, Backtracking)

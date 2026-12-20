@@ -82,6 +82,11 @@ flowchart TD
 | 1865 | [Finding Pairs With a Certain Sum](#p1865) | Trung bình | Hash map of the long array's values, scan the short array |
 | 1912 | [Design Movie Rental System](#p1912) | Khó | Min-heaps with lazy deletion |
 | 1993 | [Operations on Tree](#p1993) | Trung bình | Lock owner array, ancestor walk and subtree DFS |
+| 2013 | [Detect Squares](#p2013) | Trung bình | Point counts with diagonal enumeration |
+| 2034 | [Stock Price Fluctuation](#p2034) | Trung bình | Hash map plus two heaps with lazy deletion |
+| 2043 | [Simple Bank System](#p2043) | Trung bình | Array of balances with validity checks before each change |
+| 2069 | [Walking Robot Simulation II](#p2069) | Trung bình | Track the position as an offset along the perimeter, modulo its length |
+| 2080 | [Range Frequency Queries](#p2080) | Trung bình | Index lists per value plus binary search |
 
 ---
 
@@ -684,8 +689,8 @@ flowchart LR
 - [703. Kth Largest Element in a Stream](#p0703) (Data Stream, Design, Heap (Priority Queue))
 - [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Heap (Priority Queue), Sorting, Two Pointers)
 - [1825. Finding MK Average](#p1825) (Data Stream, Design, Heap (Priority Queue))
+- [2034. Stock Price Fluctuation](#p2034) (Data Stream, Design, Heap (Priority Queue))
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Sorting, Two Pointers)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Sorting, Two Pointers)
 
 ---
 
@@ -1892,10 +1897,10 @@ flowchart TD
 
 - [1825. Finding MK Average](#p1825) (Design, Heap (Priority Queue), Ordered Set)
 - [1912. Design Movie Rental System](#p1912) (Design, Heap (Priority Queue), Ordered Set)
+- [2034. Stock Price Fluctuation](#p2034) (Design, Heap (Priority Queue), Ordered Set)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Heap (Priority Queue), Ordered Set)
 - [295. Find Median from Data Stream](#p0295) (Design, Heap (Priority Queue))
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Ordered Set)
-- [355. Design Twitter](#p0355) (Design, Heap (Priority Queue))
 
 ---
 
@@ -1980,8 +1985,8 @@ stateDiagram-v2
 - [1172. Dinner Plate Stacks](#p1172) (Design, Hash Table, Stack)
 - [1348. Tweet Counts Per Frequency](#p1348) (Design, Hash Table, Ordered Set)
 - [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Ordered Set)
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Ordered Set)
 - [146. LRU Cache](#p0146) (Design, Hash Table)
-- [155. Min Stack](#p0155) (Design, Stack)
 
 ---
 
@@ -2059,11 +2064,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [284. Peeking Iterator](#p0284) (Array, Design, Iterator)
+- [2013. Detect Squares](#p2013) (Array, Counting, Design)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting)
 - [173. Binary Search Tree Iterator](#p0173) (Design, Iterator)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting)
 - [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Design)
-- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design)
 
 ---
 
@@ -2224,11 +2229,11 @@ Luôn tồn tại mục như vậy vì mục đầu tiên có mã 0.
 ### Bài liên quan (cùng tag)
 
 - [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Array, Binary Search, Design, Hash Table)
+- [2080. Range Frequency Queries](#p2080) (Array, Binary Search, Design, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table)
-- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
 
 ---
 
@@ -2315,9 +2320,9 @@ Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các 
 - [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
 - [895. Maximum Frequency Stack](#p0895) (Design, Hash Table, Stack)
 - [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue))
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue))
 - [146. LRU Cache](#p0146) (Design, Hash Table)
 - [155. Min Stack](#p0155) (Design, Stack)
-- [173. Binary Search Tree Iterator](#p0173) (Design, Stack)
 
 ---
 
@@ -3250,11 +3255,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [900. RLE Iterator](#p0900) (Counting, Design)
+- [2013. Detect Squares](#p2013) (Counting, Design)
+- [2043. Simple Bank System](#p2043) (Design, Simulation)
+- [2069. Walking Robot Simulation II](#p2069) (Design, Simulation)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Simulation)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Simulation)
-- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation)
-- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Simulation)
 
 ---
 
@@ -3424,12 +3429,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2013. Detect Squares](#p2013) (Array, Data Stream, Design, Hash Table)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table)
 - [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
 - [705. Design HashSet](#p0705) (Array, Design, Hash Table)
 - [706. Design HashMap](#p0706) (Array, Design, Hash Table)
-- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
 
 ---
 
@@ -3699,12 +3704,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2034. Stock Price Fluctuation](#p2034) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
 - [295. Find Median from Data Stream](#p0295) (Data Stream, Design, Heap (Priority Queue))
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Ordered Set)
 - [703. Kth Largest Element in a Stream](#p0703) (Data Stream, Design, Heap (Priority Queue))
 - [855. Exam Room](#p0855) (Design, Heap (Priority Queue), Ordered Set)
 - [933. Number of Recent Calls](#p0933) (Data Stream, Design, Queue)
-- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Heap (Priority Queue), Ordered Set, Queue)
 
 ---
 
@@ -3975,12 +3980,12 @@ stateDiagram-v2
 
 ### Bài liên quan (cùng tag)
 
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Ordered Set)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
 - [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
 - [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
 
 ---
 
@@ -4059,7 +4064,7 @@ flowchart TD
 - [146. LRU Cache](#p0146): bài thiết kế kinh điển kết hợp nhiều cấu trúc để mọi thao tác đều O(1).
 - [1483. Kth Ancestor of a Tree Node](#p1483): cũng đi lên theo mảng cha, nhưng cần nhảy nhị phân để trả lời nhanh.
 - [236. Lowest Common Ancestor of a Binary Tree](13-cay-nhi-phan.md#p0236): phối hợp thông tin từ cây con và tổ tiên.
-- [2003. Smallest Missing Genetic Value in Each Subtree](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/): truy vấn trên mọi cây con của một cây cho bằng mảng cha.
+- [2003. Smallest Missing Genetic Value in Each Subtree](13-cay-nhi-phan.md#p2003): truy vấn trên mọi cây con của một cây cho bằng mảng cha.
 
 ### Bài liên quan (cùng tag)
 
@@ -4069,3 +4074,423 @@ flowchart TD
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Breadth-First Search, Depth-First Search, Design, Tree)
 - [653. Two Sum IV - Input is a BST](13-cay-nhi-phan.md#p0653) (Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table)
+
+---
+
+## <a id="p2013"></a>2013. Detect Squares
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Counting, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/detect-squares/) · [Lời giải 4 ngôn ngữ](../../medium/2013-detect-squares/)
+
+### Bài toán hỏi gì
+
+Thiết kế một cấu trúc nhận dần các điểm trên lưới (điểm có thể trùng, mỗi bản sao tính riêng). Với một điểm truy vấn, đếm số cách chọn ba điểm đã lưu để cùng điểm truy vấn tạo thành một **hình vuông có cạnh song song trục** và diện tích dương.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi bộ ba điểm đã lưu, O(m³) mỗi truy vấn, quá chậm.
+- **Một hình vuông được xác định bởi bao nhiêu thông tin?** Biết điểm truy vấn `(x, y)` và **một** đỉnh khác là đủ, nếu chọn khéo. Chọn đỉnh **cùng cột** `(x, py)` với `py ≠ y`: cạnh là `d = py - y`, hai đỉnh còn lại hoặc ở bên phải `(x + d, y), (x + d, py)`, hoặc ở bên trái `(x - d, y), (x - d, py)`.
+- Vậy mỗi truy vấn chỉ cần duyệt các điểm **trong cột của nó**, không phải toàn bộ tập điểm.
+- **Điểm trùng:** nếu mỗi góc có nhiều bản sao, số hình vuông là **tích** số bản sao của ba góc (quy tắc nhân). Nên ta lưu **số lần xuất hiện** của mỗi điểm, không lưu danh sách bản sao.
+- **Cấu trúc dữ liệu:** bảng đếm `cnt[x][y]` (tọa độ chỉ 0..1000 nên mảng 1001×1001 là đủ) và, cho mỗi cột, danh sách các `y` **khác nhau** đã xuất hiện. `add` là O(1), `count` tỉ lệ với số điểm khác nhau trong cột.
+- Cách chọn "đỉnh cùng cột" tránh được việc phải kiểm tra điều kiện đường chéo `|dx| = |dy|` trên mọi điểm; đó là một biến thể tương đương nhưng chậm hơn.
+
+### Kiến thức cần có trước
+
+- Bảng băm/mảng đếm tần suất.
+- Quy tắc nhân trong tổ hợp.
+- Bài thiết kế lớp có trạng thái, như [146. LRU Cache](#p0146).
+
+### Ý tưởng và sơ đồ
+
+Từ điểm truy vấn và đỉnh cùng cột suy ra hai hình vuông khả dĩ:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn (x, y)"] --> C["Đỉnh cùng cột (x, py), py ≠ y<br/>d = py - y"]
+    C --> R["Vuông bên phải:<br/>(x + d, y) và (x + d, py)"]
+    C --> L["Vuông bên trái:<br/>(x - d, y) và (x - d, py)"]
+    R --> M["cộng cnt[x][py] × cnt[x+d][y] × cnt[x+d][py]"]
+    L --> N["cộng cnt[x][py] × cnt[x-d][y] × cnt[x-d][py]"]
+```
+
+Ví dụ: thêm `(3,10)`, `(11,2)`, `(3,2)`, truy vấn `(11,10)`. Cột 11 có `y = 2`, nên `d = 2 - 10 = -8`:
+
+```mermaid
+flowchart LR
+    A["Cột 11: py = 2<br/>cnt[11][2] = 1"] --> B["nx = 11 + (-8) = 3<br/>cnt[3][10] = 1, cnt[3][2] = 1<br/>→ 1"]
+    A --> C["nx = 11 - (-8) = 19<br/>không có điểm → 0"]
+    B --> R(["Kết quả 1"])
+    C --> R
+```
+
+Thêm một bản sao `(11,2)` nữa thì `cnt[11][2] = 2` và kết quả thành 2.
+
+### Các bước giải
+
+1. `add(x, y)`: nếu `cnt[x][y]` đang là 0 thì thêm `y` vào danh sách của cột `x`; tăng `cnt[x][y]`.
+2. `count(x, y)`: với mỗi `py` trong cột `x`, bỏ qua `py = y`; đặt `d = py - y`, `c = cnt[x][py]`.
+3. Với `nx` thuộc `{x + d, x - d}` nằm trong lưới, cộng `c × cnt[nx][y] × cnt[nx][py]`.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** `add` O(1); `count` O(k) với k là số điểm khác nhau trong cột truy vấn.
+- **Bộ nhớ:** O(G²) cho bảng đếm với G = 1001 (dùng bảng băm thì O(số điểm khác nhau)).
+
+### Sau bài này bạn nên biết
+
+- Tìm **tham số ít nhất** xác định đối tượng hình học (ở đây: một đỉnh cùng cột) để giảm số thứ phải liệt kê.
+- Điểm trùng xử lý bằng **đếm + quy tắc nhân**, không lưu từng bản sao.
+- Loại trường hợp suy biến (diện tích 0) bằng điều kiện `d ≠ 0`.
+- Tọa độ nhỏ cho phép dùng mảng thay bảng băm, tra cứu nhanh và đơn giản.
+
+### Bài nâng cao gợi ý
+
+- [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939): tìm hình chữ nhật song song trục có diện tích nhỏ nhất, cũng dựa vào tra cứu góc đối diện.
+- [963. Minimum Area Rectangle II](05-toan-va-bit.md#p0963): hình chữ nhật xoay tùy ý, cần nhóm theo tâm và độ dài đường chéo.
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149): một bài hình học điểm khác dùng bảng băm để gom nhóm.
+
+### Bài liên quan (cùng tag)
+
+- [1656. Design an Ordered Stream](#p1656) (Array, Data Stream, Design, Hash Table)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+
+---
+
+## <a id="p2034"></a>2034. Stock Price Fluctuation
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/stock-price-fluctuation/) · [Lời giải 4 ngôn ngữ](../../medium/2034-stock-price-fluctuation/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `StockPrice` nhận các bản ghi `(thời điểm, giá)` đến không theo thứ tự; bản ghi mới cho cùng một thời điểm sẽ **sửa** giá cũ. Lớp phải trả lời: giá ở thời điểm mới nhất, giá cao nhất và giá thấp nhất trong các bản ghi hiện hành (đã sửa).
+
+### Cách nghĩ
+
+- **`current()` là phần dễ:** bảng băm `thời điểm → giá` luôn giữ giá đúng, cộng thêm một biến `latest` lưu thời điểm lớn nhất từng thấy.
+- **Ngây thơ cho max/min:** mỗi lần hỏi thì quét cả bảng băm: O(n) mỗi truy vấn, quá chậm với 10^5 thao tác.
+- **Muốn dùng heap, nhưng vướng phép sửa.** Heap trả max/min trong O(1), nhưng khi một giá bị sửa, ta phải xóa phần tử cũ nằm đâu đó giữa heap, việc mà heap thông thường không hỗ trợ.
+- **Câu hỏi mở khóa:** có thật sự phải xóa ngay không? Không! Chỉ cần đảm bảo **đỉnh heap đúng khi ta nhìn vào nó**. Đó là kỹ thuật **xóa lười (lazy deletion)**:
+  - Mỗi lần `update`, đẩy `(giá, thời điểm)` vào cả heap max lẫn heap min, để nguyên các bản ghi cũ.
+  - Khi hỏi max, nhìn đỉnh `(p, t)`. Đối chiếu với "nguồn sự thật" là bảng băm: nếu `prices[t] != p` thì bản ghi đã lỗi thời, bỏ đi và nhìn tiếp.
+- Mỗi phần tử được đẩy vào một lần và bị bỏ ra tối đa một lần, nên chi phí **khấu hao** O(log n) mỗi thao tác.
+- Phương án khác: một tập có thứ tự cho phép trùng (multiset, `SortedList`) lưu các giá; khi sửa thì xóa giá cũ, thêm giá mới. Cũng O(log n), nhưng không phải ngôn ngữ nào cũng có sẵn.
+
+### Kiến thức cần có trước
+
+- Bảng băm.
+- Heap / hàng đợi ưu tiên (min-heap, max-heap; trong Python max-heap bằng cách đổi dấu).
+- Khái niệm độ phức tạp khấu hao.
+- [155. Min Stack](#p0155): thiết kế cấu trúc dữ liệu trả min nhanh.
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc gồm ba phần, bảng băm là "trọng tài":
+
+```mermaid
+flowchart LR
+    U["update(t, p)"] --> H["prices[t] = p<br/>latest = max(latest, t)"]
+    U --> MX["heap max: thêm (p, t)"]
+    U --> MN["heap min: thêm (p, t)"]
+    MX -. "đối chiếu khi hỏi" .-> H
+    MN -. "đối chiếu khi hỏi" .-> H
+```
+
+Truy vấn `maximum()` với xóa lười:
+
+```mermaid
+flowchart TD
+    A["Nhìn đỉnh heap max: (p, t)"] --> Q{"prices[t] == p?"}
+    Q -- "Không: bản ghi đã bị sửa" --> P["Bỏ đỉnh"] --> A
+    Q -- "Có" --> R(["Trả về p"])
+```
+
+Ví dụ: `update(1, 10)`, `update(2, 5)`, rồi sửa `update(1, 3)`. Heap max chứa `(10,1), (5,2), (3,1)`. Khi hỏi max, đỉnh `(10, 1)` không khớp với `prices[1] = 3` nên bị bỏ; đỉnh mới `(5, 2)` khớp, trả về 5.
+
+### Các bước giải
+
+1. `update(t, p)`: ghi `prices[t] = p`, cập nhật `latest`, đẩy `(p, t)` vào heap max và heap min.
+2. `current()`: trả về `prices[latest]`.
+3. `maximum()`: trong khi đỉnh heap max `(p, t)` có `prices[t] != p` thì bỏ đỉnh; trả về `p` của đỉnh.
+4. `minimum()`: tương tự với heap min.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) khấu hao mỗi thao tác (mỗi bản ghi vào và ra heap tối đa một lần).
+- **Bộ nhớ:** O(n), n là số lần `update` (heap giữ cả bản ghi cũ).
+
+### Sau bài này bạn nên biết
+
+- **Xóa lười** là mẫu chuẩn khi cần "heap có xóa": giữ một nguồn sự thật bên ngoài và chỉ dọn rác ở đỉnh.
+- Điều kiện kiểm tra lỗi thời phải dựa vào nguồn sự thật (giá hiện hành của thời điểm), không dựa vào việc "đã thấy bản ghi mới hơn".
+- Một giá bị sửa về đúng giá cũ vẫn đúng: bản ghi cũ và mới đều khớp, trả về cùng giá trị.
+- Đánh đổi: bộ nhớ heap có thể lớn hơn số bản ghi hiện hành; nếu cần, định kỳ xây lại heap.
+
+### Bài nâng cao gợi ý
+
+- [295. Find Median from Data Stream](#p0295): hai heap trên luồng dữ liệu, nền tảng cho nhiều bài thiết kế.
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): heap max với xóa lười các tòa nhà đã kết thúc.
+- [1825. Finding MK Average](#p1825): luồng dữ liệu với cửa sổ trượt, cần cấu trúc có thứ tự hỗ trợ xóa.
+- [146. LRU Cache](#p0146): một bài thiết kế kinh điển khác kết hợp bảng băm với cấu trúc thứ hai.
+
+### Bài liên quan (cùng tag)
+
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table, Ordered Set)
+- [1825. Finding MK Average](#p1825) (Data Stream, Design, Heap (Priority Queue), Ordered Set)
+- [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [295. Find Median from Data Stream](#p0295) (Data Stream, Design, Heap (Priority Queue))
+- [355. Design Twitter](#p0355) (Design, Hash Table, Heap (Priority Queue))
+- [703. Kth Largest Element in a Stream](#p0703) (Data Stream, Design, Heap (Priority Queue))
+
+---
+
+## <a id="p2043"></a>2043. Simple Bank System
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/simple-bank-system/) · [Lời giải 4 ngôn ngữ](../../medium/2043-simple-bank-system/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `Bank` quản lý một dãy tài khoản đánh số từ 1, mỗi tài khoản có số dư ban đầu. Lớp hỗ trợ chuyển tiền giữa hai tài khoản, gửi tiền và rút tiền; mỗi thao tác trả về việc nó có hợp lệ hay không (số tài khoản phải tồn tại, không tài khoản nào bị âm tiền), và thao tác không hợp lệ thì không được thay đổi gì.
+
+### Cách nghĩ
+
+- **Trạng thái tối thiểu:** tài khoản được đánh số liên tiếp `1..n`, nên chỉ cần một mảng số dư, tài khoản `a` nằm ở chỉ số `a - 1`. Không cần bảng băm.
+- **Điểm mấu chốt của bài thiết kế kiểu "giao dịch":** *kiểm tra trước, thay đổi sau*. Một lần chuyển tiền gồm hai bước (trừ bên gửi, cộng bên nhận). Nếu trừ xong mới phát hiện tài khoản nhận không tồn tại, ta đã để lại trạng thái hỏng. Vì vậy mọi điều kiện (hai số tài khoản hợp lệ, đủ tiền) phải được kiểm tra **hết** trước khi chạm vào số dư.
+- **Thứ tự kiểm tra cũng quan trọng:** phải kiểm tra số tài khoản hợp lệ **trước** khi đọc `balance[a - 1]`, nếu không sẽ truy cập ngoài mảng.
+- **Kiểu dữ liệu:** số dư và số tiền có thể tới 10^12, vượt `int` 32 bit, nên C# dùng `long`; số trong JS vẫn chính xác ở mức này.
+- Chuyển tiền cho chính mình (`a = b`) vẫn đúng tự nhiên: trừ rồi cộng lại cùng một ô.
+
+### Kiến thức cần có trước
+
+- Mảng và ánh xạ chỉ số 1-based sang 0-based.
+- Bài thiết kế lớp có trạng thái, ví dụ [155. Min Stack](#p0155) (Min Stack) hoặc [146. LRU Cache](#p0146) (LRU Cache).
+
+### Ý tưởng và sơ đồ
+
+Luồng xử lý của `transfer(a, b, money)`: mọi nhánh thất bại đều kết thúc **trước** khi có thay đổi nào.
+
+```mermaid
+flowchart TD
+    T["transfer(a, b, money)"] --> V1{"1 <= a <= n và<br/>1 <= b <= n?"}
+    V1 -- "Không" --> F(["false, không đổi gì"])
+    V1 -- "Có" --> V2{"balance[a-1] >= money?"}
+    V2 -- "Không" --> F
+    V2 -- "Có" --> U["balance[a-1] -= money<br/>balance[b-1] += money"]
+    U --> OK(["true"])
+```
+
+Một chuỗi thao tác trên số dư `[10, 100, 20, 50, 30]`:
+
+```mermaid
+flowchart LR
+    S0["[10, 100, 20, 50, 30]"] -- "withdraw(3, 10): true" --> S1["[10, 100, 10, 50, 30]"]
+    S1 -- "transfer(5, 1, 20): true" --> S2["[30, 100, 10, 50, 10]"]
+    S2 -- "deposit(5, 20): true" --> S3["[30, 100, 10, 50, 30]"]
+    S3 -- "transfer(3, 4, 15): false<br/>(chỉ có 10)" --> S3
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo lưu mảng số dư.
+2. Hàm phụ `valid(a)`: trả về `1 <= a <= n`.
+3. `transfer(a, b, money)`: nếu một trong hai tài khoản không hợp lệ hoặc `balance[a-1] < money` thì trả false; ngược lại trừ bên `a`, cộng bên `b`, trả true.
+4. `deposit(a, money)`: nếu `a` không hợp lệ trả false; ngược lại cộng tiền, trả true.
+5. `withdraw(a, money)`: nếu `a` không hợp lệ hoặc không đủ tiền trả false; ngược lại trừ tiền, trả true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mỗi thao tác.
+- **Bộ nhớ:** O(n) cho mảng số dư.
+
+### Sau bài này bạn nên biết
+
+- **Kiểm tra trước, thay đổi sau** là nguyên tắc nền của mọi thao tác kiểu giao dịch: thất bại thì không để lại dấu vết.
+- Kiểm tra chỉ số hợp lệ trước khi truy cập mảng; thứ tự điều kiện trong biểu thức `||`/`&&` có tác dụng "ngắt mạch" bảo vệ phép truy cập phía sau.
+- Chọn kiểu số theo giới hạn đề (ở đây là `long`), đừng mặc định `int`.
+
+### Bài nâng cao gợi ý
+
+- [1396. Design Underground System](#p1396): thiết kế lớp lưu trạng thái tạm (khách đang trong hành trình) và thống kê, dùng bảng băm.
+- [2034. Stock Price Fluctuation](#p2034): thiết kế lớp phải cho phép sửa dữ liệu cũ mà vẫn trả lời nhanh giá lớn nhất, nhỏ nhất.
+- [146. LRU Cache](#p0146): bài thiết kế kinh điển cần kết hợp hai cấu trúc để mọi thao tác O(1).
+
+### Bài liên quan (cùng tag)
+
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
+- [705. Design HashSet](#p0705) (Array, Design, Hash Table)
+- [706. Design HashMap](#p0706) (Array, Design, Hash Table)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874) (Array, Hash Table, Simulation)
+
+---
+
+## <a id="p2069"></a>2069. Walking Robot Simulation II
+
+**Độ khó:** Trung bình · **Tag:** Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/walking-robot-simulation-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2069-walking-robot-simulation-ii/)
+
+### Bài toán hỏi gì
+
+Thiết kế một robot trên lưới `width x height`, bắt đầu ở góc dưới trái `(0, 0)` và quay mặt về hướng Đông. Mỗi bước nó tiến một ô; nếu ô phía trước nằm ngoài lưới thì nó quay trái 90 độ rồi thử lại. Cần hỗ trợ ba thao tác: đi `num` bước, hỏi vị trí hiện tại và hỏi hướng hiện tại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng bước một. Mỗi lần gọi có thể tới 10^5 bước và có tới 10^4 lần gọi, tức khoảng 10^9 bước: quá chậm.
+- **Quan sát then chốt:** robot xuất phát ở góc và chỉ quay khi chạm biên, nên nó **không bao giờ rời khỏi đường viền**. Nó cứ chạy vòng quanh chu vi hình chữ nhật theo chiều ngược kim đồng hồ.
+- Vậy trạng thái của robot chỉ là **một con số**: quãng đường đã đi dọc đường viền, lấy theo modulo chu vi `P = 2(w - 1) + 2(h - 1)`. Thao tác `step` thành một phép cộng và một phép modulo, dù `num` lớn đến đâu.
+- Vị trí và hướng được "giải mã" từ con số này bằng cách xem nó rơi vào cạnh nào: đáy (đi Đông), cạnh phải (đi Bắc), đỉnh (đi Tây), cạnh trái (đi Nam).
+- **Cái bẫy duy nhất là gốc tọa độ.** Lúc mới tạo, robot ở `(0, 0)` và nhìn về Đông. Nhưng khi đã đi và dừng lại ở `(0, 0)` sau trọn vòng, nó vừa đi xuống cạnh trái nên đang nhìn về **Nam**. Cùng một offset 0 nhưng hai hướng khác nhau, nên cần thêm cờ `moved`.
+- Tương tự ở các góc khác: robot đứng ở góc nhưng **chưa** quay, vì nó chỉ quay khi thử bước tiếp. Nên góc thuộc về cạnh mà robot vừa đi tới.
+
+### Kiến thức cần có trước
+
+- Thiết kế lớp với trạng thái và phương thức (bài thiết kế).
+- Phép modulo để "cuộn" chuyển động có chu kỳ.
+- Bài mô phỏng robot cơ bản: [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874).
+
+### Ý tưởng và sơ đồ
+
+Với lưới `6 x 3`, chu vi `P = 2·5 + 2·2 = 14`. Offset trên đường viền được chia thành bốn đoạn:
+
+```mermaid
+flowchart LR
+    O0["offset 0<br/>(0,0)"] -- "1..5: Đông" --> O5["offset 5<br/>(5,0)"]
+    O5 -- "6..7: Bắc" --> O7["offset 7<br/>(5,2)"]
+    O7 -- "8..12: Tây" --> O12["offset 12<br/>(0,2)"]
+    O12 -- "13..14, mà 14 chính là 0: Nam" --> O0
+```
+
+Giải mã hướng từ offset `i` và cờ `moved`:
+
+```mermaid
+flowchart TD
+    I["offset i"] --> Z{"i = 0?"}
+    Z -- "Có" --> MV{"Đã từng đi?"}
+    MV -- "Chưa" --> E1(["East"])
+    MV -- "Rồi" --> S1(["South"])
+    Z -- "Không" --> A{"i không vượt w - 1?"}
+    A -- "Có" --> E2(["East"])
+    A -- "Không" --> B{"i không vượt (w-1) + (h-1)?"}
+    B -- "Có" --> N(["North"])
+    B -- "Không" --> C{"i không vượt 2(w-1) + (h-1)?"}
+    C -- "Có" --> W(["West"])
+    C -- "Không" --> S2(["South"])
+```
+
+Ví dụ trên lưới `6 x 3`: đi 2, rồi 2 thì offset 4, vị trí `(4, 0)`, hướng Đông. Đi thêm 2, 1, 4 thì offset 11, nằm trên cạnh đỉnh: `x = 5 - (11 - 7) = 1`, vị trí `(1, 2)`, hướng Tây.
+
+### Các bước giải
+
+1. Hàm khởi tạo lưu `w`, `h`, chu vi `P`, `idx = 0`, `moved = false`.
+2. `step(num)`: nếu `num > 0` thì `moved = true`, `idx = (idx + num) % P`.
+3. `getPos()`: lần lượt trừ độ dài từng cạnh khỏi `idx` để biết nằm trên cạnh nào rồi tính tọa độ: đáy `(i, 0)`, phải `(w-1, i)`, đỉnh `(w-1-i, h-1)`, trái `(0, h-1-i)`.
+4. `getDir()`: dùng các mốc `w-1`, `(w-1)+(h-1)`, `2(w-1)+(h-1)` như sơ đồ, với trường hợp đặc biệt offset 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mỗi thao tác.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Rút gọn trạng thái:** trước khi mô phỏng, hãy hỏi "trạng thái thật sự cần nhớ là gì?". Ở đây một số nguyên thay được cả cặp tọa độ và hướng.
+- **Chuyển động có chu kỳ thì dùng modulo**, nhưng phải xem lại những điểm mà modulo "đánh đồng" hai trạng thái khác nhau (offset 0 trước và sau khi đi).
+- Các góc là chỗ dễ sai lệch một đơn vị; hãy tự hỏi robot đang "đến" góc hay "rời" góc.
+- Viết một bộ mô phỏng từng bước để đối chiếu là cách kiểm thử rất hiệu quả cho bài thiết kế kiểu này.
+
+### Bài nâng cao gợi ý
+
+- [1041. Robot Bounded In Circle](12-ma-tran-khoang-mo-phong.md#p1041): cũng là nhận ra tính tuần hoàn của chuyển động robot.
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054): duyệt xoắn ốc, luyện xử lý biên và đổi hướng ở góc.
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874): phiên bản đầu, mô phỏng trực tiếp với chướng ngại vật.
+
+### Bài liên quan (cùng tag)
+
+- [1603. Design Parking System](#p1603) (Design, Simulation)
+- [2043. Simple Bank System](#p2043) (Design, Simulation)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Simulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation)
+
+---
+
+## <a id="p2080"></a>2080. Range Frequency Queries
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/range-frequency-queries/) · [Lời giải 4 ngôn ngữ](../../medium/2080-range-frequency-queries/)
+
+### Bài toán hỏi gì
+
+Thiết kế một cấu trúc dữ liệu trên một mảng **không đổi**, trả lời nhanh nhiều truy vấn dạng: giá trị `value` xuất hiện bao nhiêu lần trong đoạn chỉ số từ `left` đến `right` (tính cả hai đầu)?
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn duyệt đoạn `[left, right]` và đếm, O(n) mỗi truy vấn. Với tới 10^5 truy vấn trên mảng 10^5 phần tử, tổng là 10^10: quá chậm.
+- **Thử tổng tiền tố?** Với [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303), ta lưu tổng tiền tố. Ở đây cần tiền tố **cho từng giá trị**: mảng `n × (số giá trị khác nhau)`, quá tốn bộ nhớ khi có tới 10^4 giá trị.
+- **Câu hỏi mở khóa:** với một giá trị cố định, thứ duy nhất quan trọng là **những vị trí nó xuất hiện**. Nếu có danh sách vị trí đã sắp xếp của `value`, câu hỏi trở thành: *có bao nhiêu phần tử của danh sách này nằm trong `[left, right]`?*
+- Đếm phần tử nằm trong một khoảng của danh sách đã sắp xếp chính là việc của **tìm kiếm nhị phân**: vị trí đầu tiên `≥ right + 1` trừ vị trí đầu tiên `≥ left`.
+- Tổng độ dài mọi danh sách vị trí bằng `n`, nên bộ nhớ chỉ O(n). Duyệt mảng từ trái sang phải thì mỗi danh sách tự động đã sắp xếp, không cần sắp xếp thêm.
+
+### Kiến thức cần có trước
+
+- Bảng băm ánh xạ giá trị → danh sách.
+- Tìm kiếm nhị phân dạng `lower_bound` (xem [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035) và [34. Find First and Last Position of Element in Sorted Array](08-tim-kiem-nhi-phan.md#p0034)).
+- Thiết kế lớp: tiền xử lý trong hàm khởi tạo, truy vấn nhiều lần (như [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303)).
+
+### Ý tưởng và sơ đồ
+
+Với `arr = [12, 33, 4, 56, 22, 2, 34, 33, 22, 12, 34, 56]`, bảng vị trí có ví dụ `33 → [1, 7]`, `22 → [4, 8]`, `4 → [2]`.
+
+```mermaid
+flowchart LR
+    A["arr"] --> M["Bảng vị trí<br/>4 → [2]<br/>22 → [4, 8]<br/>33 → [1, 7]<br/>..."]
+    M --> Q1["query(1, 2, 4)<br/>danh sách [2]<br/>lb(3) - lb(1) = 1 - 0"]
+    M --> Q2["query(0, 11, 33)<br/>danh sách [1, 7]<br/>lb(12) - lb(0) = 2 - 0"]
+    Q1 --> R1(["1"])
+    Q2 --> R2(["2"])
+```
+
+Hai lần tìm nhị phân cắt danh sách vị trí thành ba phần, phần giữa là câu trả lời:
+
+```mermaid
+flowchart LR
+    L["Vị trí < left<br/>(trước lb(left))"] --> MID["left ≤ vị trí ≤ right<br/>đếm = lb(right + 1) - lb(left)"]
+    MID --> Rr["Vị trí > right<br/>(từ lb(right + 1))"]
+```
+
+### Các bước giải
+
+1. Khởi tạo: duyệt `arr`, thêm chỉ số `i` vào cuối danh sách `pos[arr[i]]`.
+2. Truy vấn: nếu `value` không có trong bảng, trả về `0`.
+3. Ngược lại, trả về `lowerBound(pos[value], right + 1) - lowerBound(pos[value], left)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để xây dựng; O(log n) cho mỗi truy vấn.
+- **Bộ nhớ:** O(n), tổng độ dài các danh sách vị trí.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"danh sách vị trí + tìm nhị phân"**: đếm số lần xuất hiện của một giá trị trong một đoạn mà không cần cấu trúc phức tạp.
+- Đếm phần tử trong khoảng `[a, b]` của mảng sắp xếp: `lb(b + 1) - lb(a)` (hoặc `upper_bound(b) - lower_bound(a)`).
+- Khi tiền xử lý "theo mọi giá trị" tốn quá nhiều bộ nhớ, hãy chỉ lưu **những gì thực sự xuất hiện**.
+- Bài có thẻ Segment Tree: cây phân đoạn với bảng đếm ở mỗi nút cũng giải được, nhưng nặng hơn nhiều so với cần thiết.
+
+### Bài nâng cao gợi ý
+
+- [2055. Plates Between Candles](18-mang-cong-don-va-cay-fenwick.md#p2055): truy vấn đoạn trên mảng không đổi, kết hợp tiền tố với vị trí gần nhất.
+- [1146. Snapshot Array](#p1146): lưu lịch sử theo từng chỉ số, truy vấn bằng tìm nhị phân.
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): khi mảng được cập nhật, cần cây Fenwick hoặc cây phân đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Design, Segment Tree)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Design, Segment Tree)
+- [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Array, Binary Search, Design, Hash Table)
+- [1146. Snapshot Array](#p1146) (Array, Binary Search, Design, Hash Table)
+- [1157. Online Majority Element In Subarray](18-mang-cong-don-va-cay-fenwick.md#p1157) (Array, Binary Search, Design, Segment Tree)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)

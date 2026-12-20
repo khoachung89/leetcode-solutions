@@ -1,6 +1,6 @@
 # Hard problems
 
-340 solved. Back to the [main index](../README.md).
+359 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -344,3 +344,22 @@
 | 1987 | [Number of Unique Good Subsequences](1987-number-of-unique-good-subsequences/solution.md) | Hard | String, Dynamic Programming | Count distinct subsequences by their last character |
 | 1994 | [The Number of Good Subsets](1994-the-number-of-good-subsets/solution.md) | Hard | Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Counting, Number Theory, Bitmask, Sieve Theory | Bitmask DP over the 10 primes below 30 |
 | 1998 | [GCD Sort of an Array](1998-gcd-sort-of-an-array/solution.md) | Hard | Array, Math, Union-Find, Sorting, Number Theory, Prime Factorization, Euclidean Algorithm, Greatest Common Divisor | Union-find over prime factors (SPF sieve) |
+| 2003 | [Smallest Missing Genetic Value in Each Subtree](2003-smallest-missing-genetic-value-in-each-subtree/solution.md) | Hard | Array, Dynamic Programming, Tree, Depth-First Search, Union-Find | Walk up from the node holding 1, DFS new subtrees into a seen set |
+| 2009 | [Minimum Number of Operations to Make Array Continuous](2009-minimum-number-of-operations-to-make-array-continuous/solution.md) | Hard | Array, Hash Table, Binary Search, Sliding Window | Sort unique values and slide a window of width n |
+| 2014 | [Longest Subsequence Repeated k Times](2014-longest-subsequence-repeated-k-times/solution.md) | Hard | Hash Table, Two Pointers, String, Backtracking, Counting, Enumeration | BFS over candidate subsequences built from frequent characters |
+| 2019 | [The Score of Students Solving Math Expression](2019-the-score-of-students-solving-math-expression/solution.md) | Hard | Array, Hash Table, Math, String, Dynamic Programming, Stack, Memoization | Interval DP over value sets, capped above 1000 |
+| 2025 | [Maximum Number of Ways to Partition an Array](2025-maximum-number-of-ways-to-partition-an-array/solution.md) | Hard | Array, Hash Table, Counting, Enumeration, Prefix Sum | Prefix-sum gaps in two hash maps, split by the changed index |
+| 2030 | [Smallest K-Length Subsequence With Occurrences of a Letter](2030-smallest-k-length-subsequence-with-occurrences-of-a-letter/solution.md) | Hard | String, Stack, Greedy, Monotonic Stack | Monotonic stack with quota guards |
+| 2035 | [Partition Array Into Two Arrays to Minimize Sum Difference](2035-partition-array-into-two-arrays-to-minimize-sum-difference/solution.md) | Hard | Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Ordered Set, Bitmask | Meet in the middle grouped by subset size, binary search |
+| 2040 | [Kth Smallest Product of Two Sorted Arrays](2040-kth-smallest-product-of-two-sorted-arrays/solution.md) | Hard | Array, Binary Search | Binary search on the answer with per-row counting |
+| 2045 | [Second Minimum Time to Reach Destination](2045-second-minimum-time-to-reach-destination/solution.md) | Hard | Breadth-First Search, Graph Theory, Shortest Path, Dijkstra's Algorithm, K Shortest Path | BFS keeping the two smallest distinct edge counts per node |
+| 2050 | [Parallel Courses III](2050-parallel-courses-iii/solution.md) | Hard | Array, Dynamic Programming, Graph Theory, Topological Sort, Directed Acyclic Graph | Kahn topological order with longest-path DP |
+| 2056 | [Number of Valid Move Combinations On Chessboard](2056-number-of-valid-move-combinations-on-chessboard/solution.md) | Hard | Array, String, Backtracking, Simulation | Backtracking over each piece's moves with a per-second collision check |
+| 2060 | [Check if an Original String Exists Given Two Encoded Strings](2060-check-if-an-original-string-exists-given-two-encoded-strings/solution.md) | Hard | String, Dynamic Programming | Memoized DFS on (i, j, length difference) |
+| 2065 | [Maximum Path Quality of a Graph](2065-maximum-path-quality-of-a-graph/solution.md) | Hard | Array, Backtracking, Graph Theory | Backtracking DFS bounded by the time budget, with visit counts |
+| 2071 | [Maximum Number of Tasks You Can Assign](2071-maximum-number-of-tasks-you-can-assign/solution.md) | Hard | Array, Two Pointers, Binary Search, Greedy, Queue, Sorting, Monotonic Queue | Binary search on k with a greedy deque check |
+| 2076 | [Process Restricted Friend Requests](2076-process-restricted-friend-requests/solution.md) | Hard | Union-Find, Graph Theory | Union-find, check every restriction before each merge |
+| 2081 | [Sum of k-Mirror Numbers](2081-sum-of-k-mirror-numbers/solution.md) | Hard | Math, Enumeration | Generate decimal palindromes in order from their halves, test base k |
+| 2088 | [Count Fertile Pyramids in a Land](2088-count-fertile-pyramids-in-a-land/solution.md) | Hard | Array, Dynamic Programming, Matrix | DP on apex height from the three cells below, run twice |
+| 2092 | [Find All People With Secret](2092-find-all-people-with-secret/solution.md) | Hard | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Sorting | Union-find per time group, resetting people who did not learn it |
+| 2097 | [Valid Arrangement of Pairs](2097-valid-arrangement-of-pairs/solution.md) | Hard | Array, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph | Eulerian path (Hierholzer's algorithm) |

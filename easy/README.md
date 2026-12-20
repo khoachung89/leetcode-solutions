@@ -1,6 +1,6 @@
 # Easy problems
 
-374 solved. Back to the [main index](../README.md).
+393 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -378,3 +378,22 @@
 | 1991 | [Find the Middle Index in Array](1991-find-the-middle-index-in-array/solution.md) | Easy | Array, Prefix Sum | Running prefix sum compared with total minus prefix |
 | 1995 | [Count Special Quadruplets](1995-count-special-quadruplets/solution.md) | Easy | Array, Hash Table, Enumeration | Meet in the middle: count d - c, match a + b |
 | 2000 | [Reverse Prefix of Word](2000-reverse-prefix-of-word/solution.md) | Easy | Two Pointers, String, Stack | Find first occurrence, reverse the prefix |
+| 2006 | [Count Number of Pairs With Absolute Difference K](2006-count-number-of-pairs-with-absolute-difference-k/solution.md) | Easy | Array, Hash Table, Counting | Hash map counting of value plus and minus k |
+| 2011 | [Final Value of Variable After Performing Operations](2011-final-value-of-variable-after-performing-operations/solution.md) | Easy | Array, String, Simulation | Simulation by the middle character |
+| 2016 | [Maximum Difference Between Increasing Elements](2016-maximum-difference-between-increasing-elements/solution.md) | Easy | Array | One pass keeping the running minimum |
+| 2022 | [Convert 1D Array Into 2D Array](2022-convert-1d-array-into-2d-array/solution.md) | Easy | Array, Matrix, Simulation | Size check, then slice row by row (index r * n + c) |
+| 2027 | [Minimum Moves to Convert String](2027-minimum-moves-to-convert-string/solution.md) | Easy | String, Greedy | Greedy: start a 3-wide move at the leftmost remaining X |
+| 2032 | [Two Out of Three](2032-two-out-of-three/solution.md) | Easy | Array, Hash Table, Bit Manipulation | Bitmask of source arrays per value |
+| 2037 | [Minimum Number of Moves to Seat Everyone](2037-minimum-number-of-moves-to-seat-everyone/solution.md) | Easy | Array, Greedy, Sorting, Counting Sort | Sort both and pair in order |
+| 2042 | [Check if Numbers Are Ascending in a Sentence](2042-check-if-numbers-are-ascending-in-a-sentence/solution.md) | Easy | String | Split into tokens and track the previous number |
+| 2047 | [Number of Valid Words in a Sentence](2047-number-of-valid-words-in-a-sentence/solution.md) | Easy | String | Split into tokens and validate each with one scan |
+| 2053 | [Kth Distinct String in an Array](2053-kth-distinct-string-in-an-array/solution.md) | Easy | Array, Hash Table, String, Counting | Count occurrences, then scan in order |
+| 2057 | [Smallest Index With Equal Value](2057-smallest-index-with-equal-value/solution.md) | Easy | Array | Linear scan with a modulo check |
+| 2062 | [Count Vowel Substrings of a String](2062-count-vowel-substrings-of-a-string/solution.md) | Easy | Hash Table, String | One pass tracking the last index of each vowel and of the last consonant |
+| 2068 | [Check Whether Two Strings are Almost Equivalent](2068-check-whether-two-strings-are-almost-equivalent/solution.md) | Easy | Hash Table, String, Counting | One 26-slot array of count differences |
+| 2073 | [Time Needed to Buy Tickets](2073-time-needed-to-buy-tickets/solution.md) | Easy | Array, Queue, Simulation | Count each person's purchases before person k finishes, in one pass |
+| 2078 | [Two Furthest Houses With Different Colors](2078-two-furthest-houses-with-different-colors/solution.md) | Easy | Array, Greedy | Greedy: pair each house with the first or last house |
+| 2085 | [Count Common Words With One Occurrence](2085-count-common-words-with-one-occurrence/solution.md) | Easy | Array, Hash Table, String, Counting | Two frequency maps |
+| 2089 | [Find Target Indices After Sorting Array](2089-find-target-indices-after-sorting-array/solution.md) | Easy | Array, Binary Search, Sorting | Counting smaller and equal values instead of sorting |
+| 2094 | [Finding 3-Digit Even Numbers](2094-finding-3-digit-even-numbers/solution.md) | Easy | Array, Hash Table, Recursion, Sorting, Enumeration | Enumerate the 450 candidates and check digit counts |
+| 2099 | [Find Subsequence of Length K With the Largest Sum](2099-find-subsequence-of-length-k-with-the-largest-sum/solution.md) | Easy | Array, Hash Table, Sorting, Heap (Priority Queue) | Pick the k largest by index, then restore original order |

@@ -156,6 +156,8 @@ flowchart TD
 | 1609 | [Even Odd Tree](#p1609) | Trung bình | Level-order BFS checking parity and strict order per level |
 | 1766 | [Tree of Coprimes](#p1766) | Khó | DFS with a per-value stack of (node, depth) over values 1..50 |
 | 1932 | [Merge BSTs to Create Single BST](#p1932) | Khó | Pick the root that is no leaf, graft trees at matching leaves while checking BST bounds |
+| 2003 | [Smallest Missing Genetic Value in Each Subtree](#p2003) | Khó | Walk up from the node holding 1, DFS new subtrees into a seen set |
+| 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](#p2096) | Trung bình | Root-to-node paths, strip the common prefix (LCA) |
 
 ---
 
@@ -2784,9 +2786,9 @@ Trường hợp `p = 2`, `q = 4`: tại nút `6` cả hai nhỏ hơn nên sang t
 - [236. Lowest Common Ancestor of a Binary Tree](#p0236) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [2096. Step-By-Step Directions From a Binary Tree Node to Another](#p2096) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
-- [230. Kth Smallest Element in a BST](#p0230) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -2869,9 +2871,9 @@ Với cách đệ quy, cây con gốc `2` nhận "có 7" từ trái và "có 4" 
 - [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [2096. Step-By-Step Directions From a Binary Tree Node to Another](#p2096) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
 - [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
-- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
 
 ---
 
@@ -5978,7 +5980,7 @@ Nút 1 được tìm thấy nhờ cạnh đi lên `5 → 3`; đó chính là ph�
 
 - [2385. Amount of Time for Binary Tree to Be Infected](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/): cùng kỹ thuật cha + BFS, hỏi số tầng tối đa.
 - [236. Lowest Common Ancestor of a Binary Tree](#p0236): lời giải trong repo cũng dựng bảng cha để đi lên.
-- [2096. Step-By-Step Directions From a Binary Tree Node to Another](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/): đường đi giữa hai nút phải đi lên tới tổ tiên chung rồi đi xuống.
+- [2096. Step-By-Step Directions From a Binary Tree Node to Another](#p2096): đường đi giữa hai nút phải đi lên tới tổ tiên chung rồi đi xuống.
 
 ### Bài liên quan (cùng tag)
 
@@ -7752,7 +7754,7 @@ flowchart TD
 - [449. Serialize and Deserialize BST](#p0449) (Binary Tree, Depth-First Search, String, Tree)
 - [606. Construct String from Binary Tree](04-xu-ly-chuoi.md#p0606) (Binary Tree, Depth-First Search, String, Tree)
 - [988. Smallest String Starting From Leaf](#p0988) (Binary Tree, Depth-First Search, String, Tree)
-- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [2096. Step-By-Step Directions From a Binary Tree Node to Another](#p2096) (Binary Tree, Depth-First Search, String, Tree)
 
 ---
 
@@ -8172,7 +8174,7 @@ Vì `n` lẻ nên không có hòa: vùng lớn nhất hoặc quá nửa, hoặc 
 
 ### Bài nâng cao gợi ý
 
-- [2049. Count Nodes With the Highest Score](https://leetcode.com/problems/count-nodes-with-the-highest-score/): cùng mẫu bỏ một nút tách cây thành trái, phải, phía cha, nhưng làm cho mọi nút.
+- [2049. Count Nodes With the Highest Score](14-do-thi-bfs-dfs.md#p2049): cùng mẫu bỏ một nút tách cây thành trái, phải, phía cha, nhưng làm cho mọi nút.
 - [1339. Maximum Product of Splitted Binary Tree](#p1339): cắt một cạnh, dùng kích thước (tổng) cây con và phần bù `tổng - cây con`.
 - [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834): dùng kích thước cây con để "đổi gốc" (rerooting), bước tiếp theo của tư duy cây con và phần bù.
 - [979. Distribute Coins in Binary Tree](#p0979): DFS hậu thứ tự trả về một đại lượng của cây con để quyết định chi phí qua mỗi cạnh.
@@ -8763,7 +8765,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [508. Most Frequent Subtree Sum](#p0508): cũng tính tổng mọi cây con, nhưng đếm tần suất.
-- [2049. Count Nodes With the Highest Score](https://leetcode.com/problems/count-nodes-with-the-highest-score/): xóa một nút tách cây thành nhiều phần, điểm là tích kích thước các phần, cùng mẫu cây con và phần bù.
+- [2049. Count Nodes With the Highest Score](14-do-thi-bfs-dfs.md#p2049): xóa một nút tách cây thành nhiều phần, điểm là tích kích thước các phần, cùng mẫu cây con và phần bù.
 - [2322. Minimum Score After Removals on a Tree](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/): cắt hai cạnh, cần thêm quan hệ tổ tiên giữa các cây con.
 - [124. Binary Tree Maximum Path Sum](#p0124): một bài "giá trị suy từ con" khó hơn trên cây nhị phân.
 
@@ -9743,3 +9745,172 @@ flowchart TD
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Hash Table, Tree)
 - [106. Construct Binary Tree from Inorder and Postorder Traversal](#p0106) (Array, Binary Tree, Hash Table, Tree)
+
+---
+
+## <a id="p2003"></a>2003. Smallest Missing Genetic Value in Each Subtree
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/) · [Lời giải 4 ngôn ngữ](../../hard/2003-smallest-missing-genetic-value-in-each-subtree/)
+
+### Bài toán hỏi gì
+
+Cho một cây có gốc (dưới dạng mảng cha), mỗi nút mang một giá trị gen dương **khác nhau**. Với từng nút, tìm số nguyên dương nhỏ nhất **không** xuất hiện trong cây con của nút đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, thu thập mọi giá trị trong cây con rồi tìm số thiếu nhỏ nhất. Cây dạng chuỗi làm tổng kích thước các cây con lên tới O(n²).
+- **Hỏi: khi nào đáp án khác 1?** Chỉ khi cây con chứa giá trị 1. Vì giá trị đôi một khác nhau, số 1 nằm ở **đúng một** nút `p`. Mọi cây con không chứa `p` đều thiếu số 1, đáp án là 1, xong.
+- **Những cây con chứa `p`** là cây con của `p` và của các **tổ tiên** của `p`: chúng nằm trên một đường đi duy nhất từ `p` lên gốc. Bài toán co lại còn một đường đi.
+- **Tính đơn điệu:** đi lên từ `p`, mỗi cây con **chứa** cây con trước đó. Tập giá trị chỉ lớn thêm, nên số thiếu nhỏ nhất chỉ **tăng** chứ không giảm. Vậy dùng một tập `seen` chung và một con trỏ `missing` chỉ tiến về phía trước.
+- **Không thăm lại:** ở mỗi tổ tiên, chỉ cần thêm những nút chưa từng thêm (các nhánh "anh em" mới). Đánh dấu `visited` khiến cả hành trình thăm mỗi nút đúng một lần, tổng O(n).
+- Lời giải này gộp hai kỹ thuật: **thu hẹp phạm vi** (chỉ một đường đi đáng xét) và **tích lũy đơn điệu** (tập lớn dần, con trỏ chỉ tăng), giống tinh thần của [41. First Missing Positive](01-mang-va-bang-bam.md#p0041).
+
+### Kiến thức cần có trước
+
+- Dựng danh sách con từ mảng cha; DFS bằng ngăn xếp để tránh tràn đệ quy.
+- Tìm số dương nhỏ nhất bị thiếu, như [41. First Missing Positive](01-mang-va-bang-bam.md#p0041).
+- Khái niệm tổ tiên và cây con.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: `parents = [-1, 0, 1, 0, 3, 3]`, `nums = [5, 4, 6, 2, 1, 3]`. Số 1 ở nút 4; đường đi lên là 4 → 3 → 0.
+
+```mermaid
+flowchart TD
+    N0["nút 0 (5)"] --> N1["nút 1 (4)"]
+    N0 --> N3["nút 3 (2)"]
+    N1 --> N2["nút 2 (6)"]
+    N3 --> N4["nút 4 (1) ← chứa số 1"]
+    N3 --> N5["nút 5 (3)"]
+```
+
+Đi lên dọc đường đó, mỗi bước chỉ thêm phần mới:
+
+```mermaid
+flowchart LR
+    A["Nút 4<br/>thêm {1}<br/>missing = 2"] --> B["Nút 3<br/>thêm {2, 3}<br/>missing = 4"]
+    B --> C["Nút 0<br/>thêm {5, 4, 6}<br/>missing = 7"]
+    C --> R(["Các nút khác: 1<br/>đáp án [7,1,1,4,2,1]"])
+```
+
+Ở nút 3, nút 4 đã thăm nên DFS bỏ qua; chỉ nút 3 và nút 5 được thêm. Ở nút 0, nhánh 1–2 là phần mới.
+
+### Các bước giải
+
+1. Đặt mọi đáp án bằng 1. Tìm nút `p` có giá trị 1; nếu không có, trả về luôn.
+2. Dựng `children` từ mảng cha.
+3. Lặp với `node = p` cho tới khi vượt quá gốc:
+   - DFS từ `node`, bỏ qua nút đã thăm, đánh dấu `seen[nums[x]]`.
+   - Tăng `missing` khi `seen[missing]` còn đúng; gán `ans[node] = missing`.
+   - `node = parents[node]`.
+4. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + V) với V là giá trị lớn nhất: mỗi nút được thêm một lần, `missing` chỉ tăng.
+- **Bộ nhớ:** O(n + V) cho danh sách con, cờ đã thăm và mảng `seen`.
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án "tầm thường" cho phần lớn đối tượng, hãy tìm **tập nhỏ** những đối tượng có đáp án không tầm thường (ở đây: một đường đi lên gốc).
+- **Tập lồng nhau → con trỏ đơn điệu:** tập lớn dần thì số thiếu nhỏ nhất không bao giờ giảm, tổng chi phí khấu hao O(V).
+- Dùng `visited` chung giữa các lần DFS để tổng công việc tuyến tính.
+- Cây sâu tới 10^5: dùng ngăn xếp tường minh thay vì đệ quy (nhất là trong Python).
+
+### Bài nâng cao gợi ý
+
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): số dương nhỏ nhất bị thiếu trong mảng, phiên bản không có cây.
+- [1519. Number of Nodes in the Sub-Tree With the Same Label](14-do-thi-bfs-dfs.md#p1519): thống kê giá trị theo cây con bằng DFS gộp kết quả từ con lên cha.
+- [2049. Count Nodes With the Highest Score](14-do-thi-bfs-dfs.md#p2049): cũng cho cây bằng mảng cha, tính đại lượng theo kích thước cây con.
+
+### Bài liên quan (cùng tag)
+
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Dynamic Programming, Tree, Union-Find)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [124. Binary Tree Maximum Path Sum](#p0124) (Depth-First Search, Dynamic Programming, Tree)
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Depth-First Search, Union-Find)
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200) (Array, Depth-First Search, Union-Find)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Depth-First Search, Dynamic Programming)
+
+---
+
+## <a id="p2096"></a>2096. Step-By-Step Directions From a Binary Tree Node to Another
+
+**Độ khó:** Trung bình · **Tag:** String, Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Đề bài trên LeetCode](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) · [Lời giải 4 ngôn ngữ](../../medium/2096-step-by-step-directions-from-a-binary-tree-node-to-another/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân có các giá trị khác nhau, cùng hai giá trị `startValue` và `destValue`. Mô tả đường đi ngắn nhất từ nút xuất phát tới nút đích bằng một chuỗi các bước: `L` (xuống con trái), `R` (xuống con phải), `U` (lên cha).
+
+### Cách nghĩ
+
+- **Ngây thơ:** coi cây là đồ thị vô hướng (thêm cạnh lên cha) rồi BFS từ nút xuất phát, ghi lại bước đi. Đúng, O(n), nhưng phải dựng danh sách kề và truy vết đường đi.
+- **Quan sát về cấu trúc cây:** giữa hai nút trong cây chỉ có **một** đường đơn, và nó luôn đi **lên** tới tổ tiên chung thấp nhất (LCA) rồi **xuống**. Phần đi lên chỉ toàn `U`; phần đi xuống là chuỗi `L`/`R`.
+- **Câu hỏi then chốt:** làm sao tìm LCA mà không cần thuật toán LCA riêng? Viết đường đi từ gốc tới mỗi nút dưới dạng chuỗi `L`/`R`. Hai chuỗi này **cùng bắt đầu bằng đường từ gốc tới LCA**, nên **tiền tố chung dài nhất** chính là đường tới LCA.
+- Bỏ tiền tố chung đi: phần còn lại của chuỗi xuất phát cho biết phải đi lên bao nhiêu bước (mỗi ký tự thành một `U`), phần còn lại của chuỗi đích là đường đi xuống, dùng nguyên.
+- **Bẫy:** cây có thể sâu tới 10^5 (giống danh sách), đệ quy dễ tràn ngăn xếp. Dùng DFS lặp, ghi cha và bước đi của từng nút, rồi dựng đường bằng cách đi ngược lên gốc và đảo chuỗi.
+
+### Kiến thức cần có trước
+
+- Duyệt cây bằng ngăn xếp (DFS lặp).
+- Tổ tiên chung thấp nhất, xem [236. Lowest Common Ancestor of a Binary Tree](#p0236).
+- Ghi đường đi từ gốc tới nút như [257. Binary Tree Paths](#p0257).
+- Tiền tố chung của hai chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây `[5, 1, 2, 3, null, 6, 4]`, đi từ 3 tới 6:
+
+```mermaid
+flowchart TD
+    N5["5 (gốc, LCA)"] -- "L" --> N1["1"]
+    N5 -- "R" --> N2["2"]
+    N1 -- "L" --> N3["3 (xuất phát)"]
+    N2 -- "L" --> N6["6 (đích)"]
+    N2 -- "R" --> N4["4"]
+```
+
+```mermaid
+flowchart LR
+    P["đường tới 3: 'LL'<br/>đường tới 6: 'RL'"] --> C["tiền tố chung: '' (LCA là gốc)"]
+    C --> U["còn lại của 3: 'LL' → 'UU'"]
+    C --> D["còn lại của 6: 'RL'"]
+    U --> R(["'UU' + 'RL' = 'UURL'"])
+    D --> R
+```
+
+Nếu đích nằm trong cây con của nút xuất phát, phần còn lại của chuỗi xuất phát rỗng, nên không có `U` nào: công thức vẫn đúng.
+
+### Các bước giải
+
+1. DFS lặp từ gốc, với mỗi con ghi `parent[con]` và `step[con]` (`L` hoặc `R`).
+2. Dựng `s` = đường từ gốc tới `startValue` và `d` = đường tới `destValue`: đi ngược theo `parent`, gom các bước, rồi đảo lại.
+3. Tính `c` = độ dài tiền tố chung của `s` và `d`.
+4. Trả về `'U'` lặp `len(s) - c` lần, nối với `d[c:]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho DFS và dựng hai đường đi.
+- **Bộ nhớ:** O(n) cho bảng cha, ngăn xếp và hai chuỗi.
+
+### Sau bài này bạn nên biết
+
+- **LCA = tiền tố chung của hai đường đi từ gốc**: một cách tìm LCA rất gọn khi đằng nào cũng cần đường đi.
+- Mọi đường đi trong cây có dạng "lên tới LCA rồi xuống"; khoảng cách = độ sâu(a) + độ sâu(b) - 2 · độ sâu(LCA).
+- Cây sâu → tránh đệ quy, dùng ngăn xếp và bảng cha.
+- Ghép chuỗi bằng danh sách rồi `join` (hoặc `StringBuilder`) để tránh O(n²) khi nối từng ký tự.
+
+### Bài nâng cao gợi ý
+
+- [236. Lowest Common Ancestor of a Binary Tree](#p0236): tìm LCA trực tiếp bằng đệ quy.
+- [257. Binary Tree Paths](#p0257): liệt kê mọi đường từ gốc tới lá.
+- [863. All Nodes Distance K in Binary Tree](#p0863): thêm cạnh lên cha rồi BFS, cách tiếp cận "cây thành đồ thị".
+
+### Bài liên quan (cùng tag)
+
+- [235. Lowest Common Ancestor of a Binary Search Tree](#p0235) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [236. Lowest Common Ancestor of a Binary Tree](#p0236) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [865. Smallest Subtree with all the Deepest Nodes](#p0865) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [1123. Lowest Common Ancestor of Deepest Leaves](#p1123) (Binary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree)
+- [257. Binary Tree Paths](#p0257) (Binary Tree, Depth-First Search, String, Tree)
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Depth-First Search, String, Tree)

@@ -72,6 +72,9 @@ flowchart TD
 | 1290 | [Convert Binary Number in a Linked List to Integer](#p1290) | Dễ | Horner's rule while walking the list |
 | 1669 | [Merge In Between Linked Lists](#p1669) | Trung bình | Find the nodes around the cut and splice the second list in |
 | 1721 | [Swapping Nodes in a Linked List](#p1721) | Trung bình | Two pointers k apart to find the k-th node from the end, then swap values |
+| 2058 | [Find the Minimum and Maximum Number of Nodes Between Critical Points](#p2058) | Trung bình | One pass remembering the first and previous critical index |
+| 2074 | [Reverse Nodes in Even Length Groups](#p2074) | Trung bình | Count each group, then reverse it in place when its length is even |
+| 2095 | [Delete the Middle Node of a Linked List](#p2095) | Trung bình | Slow and fast pointers with a head start |
 
 ---
 
@@ -586,7 +589,7 @@ Nhóm thứ hai (3, 4) cũng được đảo; nhóm cuối chỉ có nút 5, thi
 
 - [24. Swap Nodes in Pairs](#p0024): trường hợp riêng k = 2, nên làm trước bài này.
 - [92. Reverse Linked List II](#p0092): đảo một đoạn duy nhất từ vị trí `left` tới `right`.
-- [2074. Reverse Nodes in Even Length Groups](https://leetcode.com/problems/reverse-nodes-in-even-length-groups/): nhóm có độ dài tăng dần, chỉ đảo nhóm có số nút chẵn.
+- [2074. Reverse Nodes in Even Length Groups](#p2074): nhóm có độ dài tăng dần, chỉ đảo nhóm có số nút chẵn.
 - [143. Reorder List](#p0143): kết hợp tìm điểm giữa, đảo nửa sau và đan xen hai nửa.
 
 ### Bài liên quan (cùng tag)
@@ -1926,7 +1929,7 @@ Nút đối tượng chứa `1` ban đầu bị tách khỏi danh sách; nút `n
 
 - [203. Remove Linked List Elements](#p0203): xóa mọi nút có một giá trị cho trước, luyện nút giả.
 - [19. Remove Nth Node From End of List](#p0019): xóa nút thứ n tính từ cuối, cần tìm đúng nút đứng trước bằng hai con trỏ.
-- [2095. Delete the Middle Node of a Linked List](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/): tìm nút đứng trước điểm giữa bằng con trỏ nhanh và chậm.
+- [2095. Delete the Middle Node of a Linked List](#p2095): tìm nút đứng trước điểm giữa bằng con trỏ nhanh và chậm.
 
 ### Bài liên quan (cùng tag)
 
@@ -2748,6 +2751,258 @@ Nếu danh sách có độ dài lẻ và `k` trỏ đúng giữa, `front` và `b
 - [24. Swap Nodes in Pairs](#p0024): đổi chỗ từng cặp nút bằng cách nối lại liên kết, không đổi giá trị.
 - [61. Rotate List](#p0061): xoay danh sách, cần tìm nút thứ `k` từ cuối.
 - [876. Middle of the Linked List](02-hai-con-tro.md#p0876): hai con trỏ nhanh chậm tìm nút giữa.
+
+### Bài liên quan (cùng tag)
+
+- [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
+- [61. Rotate List](#p0061) (Linked List, Two Pointers)
+- [82. Remove Duplicates from Sorted List II](#p0082) (Linked List, Two Pointers)
+- [86. Partition List](#p0086) (Linked List, Two Pointers)
+- [141. Linked List Cycle](#p0141) (Linked List, Two Pointers)
+- [142. Linked List Cycle II](#p0142) (Linked List, Two Pointers)
+
+---
+
+## <a id="p2058"></a>2058. Find the Minimum and Maximum Number of Nodes Between Critical Points
+
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) · [Lời giải 4 ngôn ngữ](../../medium/2058-find-the-minimum-and-maximum-number-of-nodes-between-critical-points/)
+
+### Bài toán hỏi gì
+
+Trong một danh sách liên kết, một nút (có cả nút trước và nút sau) là **điểm tới hạn** nếu nó là đỉnh cục bộ (lớn hơn hẳn hai bên) hoặc đáy cục bộ (nhỏ hơn hẳn hai bên). Trả về khoảng cách nhỏ nhất và lớn nhất giữa hai điểm tới hạn khác nhau, hoặc `[-1, -1]` nếu có ít hơn hai điểm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** gom tất cả chỉ số tới hạn vào một mảng, rồi xét mọi cặp: O(k²) với k điểm tới hạn. Hoặc gom xong rồi mới tính: tốn O(k) bộ nhớ.
+- **Câu hỏi then chốt cho khoảng cách lớn nhất:** cặp nào xa nhau nhất? Chắc chắn là **điểm tới hạn đầu tiên và cuối cùng**. Vậy chỉ cần nhớ chỉ số đầu tiên.
+- **Câu hỏi then chốt cho khoảng cách nhỏ nhất:** cặp gần nhất có thể "nhảy cóc" qua một điểm khác không? Không: nếu giữa hai điểm có điểm thứ ba, thì một trong hai đoạn con còn ngắn hơn. Vậy cặp gần nhất luôn là **hai điểm liên tiếp**, chỉ cần nhớ điểm tới hạn trước đó.
+- Danh sách liên kết chỉ đi tới được, nên ta trượt một "cửa sổ" ba nút `prev, cur, next` để kiểm tra đỉnh/đáy, đồng thời đếm chỉ số. Tất cả trong một lượt, O(1) bộ nhớ.
+
+### Kiến thức cần có trước
+
+- Duyệt danh sách liên kết với nhiều con trỏ, như ở [2. Add Two Numbers](#p0002) hoặc [19. Remove Nth Node From End of List](#p0019).
+- Khái niệm cực trị cục bộ (đỉnh, đáy) với so sánh **nghiêm ngặt**.
+
+### Ý tưởng và sơ đồ
+
+Với danh sách `5 → 3 → 1 → 2 → 5 → 1 → 2` (chỉ số bắt đầu từ 0):
+
+```mermaid
+flowchart LR
+    N0["0: 5"] --> N1["1: 3"] --> N2["2: 1<br/>ĐÁY"] --> N3["3: 2"] --> N4["4: 5<br/>ĐỈNH"] --> N5["5: 1<br/>ĐÁY"] --> N6["6: 2"]
+```
+
+Điểm tới hạn ở chỉ số 2, 4, 5. Khoảng cách nhỏ nhất là giữa hai điểm liên tiếp gần nhau nhất (4 và 5: 1), lớn nhất là đầu với cuối (5 - 2 = 3). Đáp án `[1, 3]`.
+
+Cách cập nhật khi gặp một điểm tới hạn mới:
+
+```mermaid
+flowchart TD
+    S["Cửa sổ prev, cur, next<br/>index là chỉ số của cur"] --> Q{"cur là đỉnh hoặc đáy?"}
+    Q -- "Không" --> M["Trượt cửa sổ, index + 1"]
+    Q -- "Có" --> F{"first == -1?"}
+    F -- "Có" --> SF["first = index"]
+    F -- "Không" --> SM["minGap = min(minGap, index - last)"]
+    SF --> SL["last = index"]
+    SM --> SL
+    SL --> M
+    M --> S
+```
+
+Cuối cùng, nếu `first == last` (không có điểm nào hoặc chỉ có một), trả về `[-1, -1]`; ngược lại trả về `[minGap, last - first]`.
+
+### Các bước giải
+
+1. Đặt `first = last = -1`, `minGap = vô cùng`; `prev = head`, `cur = head.next`, `index = 1`.
+2. Khi `cur` và `cur.next` còn tồn tại: kiểm tra `cur` có lớn hơn hẳn hoặc nhỏ hơn hẳn cả `prev` lẫn `cur.next`.
+3. Nếu có: lần đầu thì gán `first = index`; các lần sau cập nhật `minGap` bằng `index - last`. Luôn gán `last = index`.
+4. Trượt cửa sổ sang phải, tăng `index`.
+5. Trả về `[-1, -1]` nếu `first == last`, ngược lại `[minGap, last - first]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), duyệt danh sách đúng một lần.
+- **Bộ nhớ:** O(1), chỉ vài biến.
+
+### Sau bài này bạn nên biết
+
+- **Cực trị của khoảng cách trên các điểm đã sắp xếp:** lớn nhất là đầu và cuối, nhỏ nhất luôn nằm giữa hai điểm liên tiếp. Nhận xét này giúp bỏ được mảng phụ.
+- **Cửa sổ ba nút** là cách tự nhiên để xét "hàng xóm" trên danh sách liên kết.
+- Bẫy: các giá trị bằng nhau (`2, 2, 2`) không tạo điểm tới hạn vì so sánh là nghiêm ngặt; nút đầu và nút cuối không bao giờ là điểm tới hạn.
+- Dùng `first == last` để phát hiện trường hợp có ít hơn hai điểm là một mẹo gọn.
+
+### Bài nâng cao gợi ý
+
+- [162. Find Peak Element](08-tim-kiem-nhi-phan.md#p0162): Find Peak Element, cũng là bài về đỉnh cục bộ nhưng trên mảng và giải bằng tìm kiếm nhị phân.
+- [852. Peak Index in a Mountain Array](08-tim-kiem-nhi-phan.md#p0852): tìm đỉnh của mảng hình núi.
+- [876. Middle of the Linked List](02-hai-con-tro.md#p0876): thêm một mẫu duyệt danh sách liên kết với hai con trỏ.
+- [1019. Next Greater Node In Linked List](07-ngan-xep.md#p1019): so sánh giá trị giữa các nút, cần ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List)
+- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List)
+- [23. Merge k Sorted Lists](#p0023) (Linked List)
+- [24. Swap Nodes in Pairs](#p0024) (Linked List)
+- [25. Reverse Nodes in k-Group](#p0025) (Linked List)
+
+---
+
+## <a id="p2074"></a>2074. Reverse Nodes in Even Length Groups
+
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-nodes-in-even-length-groups/) · [Lời giải 4 ngôn ngữ](../../medium/2074-reverse-nodes-in-even-length-groups/)
+
+### Bài toán hỏi gì
+
+Cắt một danh sách liên kết thành các nhóm liên tiếp có kích thước 1, 2, 3, ... (nhóm cuối có thể thiếu). Đảo ngược thứ tự nút trong mọi nhóm có **số nút thực tế** là số chẵn, rồi trả về danh sách.
+
+### Cách nghĩ
+
+- Bài này không cần ý tưởng thuật toán mới, mà là bài tập **thao tác con trỏ chính xác**. Khung quen thuộc: giữ con trỏ `prev` trỏ vào nút ngay trước nhóm hiện tại, xử lý nhóm, rồi dời `prev` tới cuối nhóm.
+- **Cái bẫy:** quyết định đảo hay không dựa vào **độ dài thực tế**, không phải kích thước danh nghĩa. Nhóm cuối danh nghĩa có thể là 5 nhưng chỉ còn 4 nút, và khi đó phải đảo. Vì vậy luôn **đếm trước** số nút của nhóm.
+- Đếm xong thì ta cũng đã có luôn nút ngay sau nhóm (`node`). Đảo ngược đoạn bằng ba con trỏ, nhưng bắt đầu chuỗi đảo từ `p = node` thay vì `null`: nút đầu cũ sau khi đảo sẽ tự nối vào phần còn lại của danh sách.
+- Sau khi đảo, nút đầu cũ (`first`) trở thành nút cuối của nhóm, nên nó chính là `prev` cho nhóm sau. Nếu không đảo thì chỉ cần đi tiếp `count` bước.
+- Nhóm đầu tiên luôn có 1 nút (lẻ) nên ta có thể bắt đầu với `prev = head` và kích thước 2, không cần nút giả.
+
+### Kiến thức cần có trước
+
+- Đảo ngược danh sách liên kết bằng ba con trỏ: [206. Reverse Linked List](#p0206).
+- Đảo ngược một đoạn con và nối lại hai đầu: [92. Reverse Linked List II](#p0092).
+
+### Ý tưởng và sơ đồ
+
+Danh sách `5 → 2 → 6 → 3 → 9 → 1 → 7 → 3 → 8 → 4`, các nhóm có kích thước 1, 2, 3, 4:
+
+```mermaid
+flowchart LR
+    G1["Nhóm 1: [5]<br/>1 nút, giữ"] --> G2["Nhóm 2: [2, 6]<br/>2 nút, đảo thành [6, 2]"]
+    G2 --> G3["Nhóm 3: [3, 9, 1]<br/>3 nút, giữ"]
+    G3 --> G4["Nhóm 4: [7, 3, 8, 4]<br/>4 nút, đảo thành [4, 8, 3, 7]"]
+    G4 --> R(["5, 6, 2, 3, 9, 1, 4, 8, 3, 7"])
+```
+
+Xử lý một nhóm:
+
+```mermaid
+flowchart TD
+    A["prev đứng trước nhóm, size = kích thước danh nghĩa"] --> C["Đếm tối đa size nút từ prev.next<br/>count = số nút thực tế, node = nút sau nhóm"]
+    C --> Q{"count chẵn?"}
+    Q -- "Có" --> R["Đảo count nút với p = node<br/>prev.next = đầu mới<br/>prev = first (nút đầu cũ)"]
+    Q -- "Không" --> S["Dời prev tiến count bước"]
+    R --> N["size = size + 1"]
+    S --> N
+    N --> L{"prev.next còn nút?"}
+    L -- "Còn" --> A
+    L -- "Hết" --> E(["Trả về head"])
+```
+
+Ví dụ nhóm cuối bị thiếu: `[1, 1, 0, 6, 5]` có nhóm 3 danh nghĩa nhưng chỉ còn `[6, 5]` (2 nút, chẵn) nên vẫn đảo, cho `[1, 0, 1, 5, 6]`.
+
+### Các bước giải
+
+1. `prev = head`, `size = 2`.
+2. Khi `prev` và `prev.next` còn tồn tại: đếm `count` nút (tối đa `size`) bắt đầu từ `prev.next`, để `node` dừng ở nút sau nhóm.
+3. Nếu `count` chẵn: đảo `count` nút với `p = node`, `c = first`; sau vòng lặp gán `prev.next = p`, `prev = first`.
+4. Nếu lẻ: cho `prev` tiến `count` bước.
+5. Tăng `size` và lặp lại; cuối cùng trả về `head` (đầu danh sách không bao giờ đổi).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi nút được đếm một lần và được di chuyển (đảo hoặc đi qua) một lần.
+- **Bộ nhớ:** O(1), chỉ dùng vài con trỏ.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"prev đứng trước đoạn cần xử lý"** giúp nối lại danh sách sau khi đảo mà không phải xử lý riêng nút đầu.
+- **Khởi tạo chuỗi đảo bằng nút sau đoạn** (`p = node`) là mẹo gọn để đoạn đã đảo tự nối vào phần sau.
+- Luôn dựa vào **số nút thực tế** của nhóm cuối; đây là lỗi phổ biến nhất của bài.
+- Nhận ra khi nào không cần nút giả: ở đây nút đầu không bao giờ bị đảo nên `head` giữ nguyên.
+
+### Bài nâng cao gợi ý
+
+- [25. Reverse Nodes in k-Group](#p0025): đảo theo nhóm k cố định, và nhóm cuối không đủ k thì giữ nguyên.
+- [24. Swap Nodes in Pairs](#p0024): trường hợp riêng đảo từng cặp, luyện nối con trỏ.
+- [92. Reverse Linked List II](#p0092): đảo một đoạn bất kỳ, nền tảng trực tiếp của bài này.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List)
+- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List)
+- [23. Merge k Sorted Lists](#p0023) (Linked List)
+- [24. Swap Nodes in Pairs](#p0024) (Linked List)
+- [25. Reverse Nodes in k-Group](#p0025) (Linked List)
+
+---
+
+## <a id="p2095"></a>2095. Delete the Middle Node of a Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2095-delete-the-middle-node-of-a-linked-list/)
+
+### Bài toán hỏi gì
+
+Xoá nút ở giữa của một danh sách liên kết đơn có `n` nút, tức nút ở vị trí `⌊n / 2⌋` (đánh số từ 0), rồi trả về đầu danh sách. Với `n` chẵn, đó là nút thứ hai trong hai nút ở giữa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đi một lượt để đếm `n`, đi lượt thứ hai tới nút đứng trước vị trí `⌊n / 2⌋` rồi bỏ qua nút giữa. Đúng, O(n), nhưng cần hai lượt.
+- **Một lượt:** cặp con trỏ **chậm/nhanh** (nhanh đi 2 bước khi chậm đi 1). Khi nhanh tới cuối, chậm ở giữa, như trong [876. Middle of the Linked List](02-hai-con-tro.md#p0876).
+- **Câu hỏi then chốt:** để xoá một nút trong danh sách liên kết đơn, ta cần nút **đứng trước** nó. Làm sao để con trỏ chậm dừng sớm một nút? Cho con trỏ nhanh **đi trước hai bước** (bắt đầu ở `head.next.next`). Như vậy điểm dừng của chậm lùi lại đúng một vị trí.
+- **Trường hợp biên:** danh sách một nút thì nút đó chính là giữa, kết quả là danh sách rỗng. Cần xử lý trước vì `head.next.next` không tồn tại.
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết đơn: xoá nút bằng `prev.next = prev.next.next`.
+- Hai con trỏ chậm/nhanh, như [876. Middle of the Linked List](02-hai-con-tro.md#p0876) và [141. Linked List Cycle](#p0141).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `1 → 3 → 4 → 7 → 1 → 2 → 6` (`n = 7`, giữa là chỉ số 3, giá trị 7):
+
+```mermaid
+flowchart LR
+    S0["slow = 1 (chỉ số 0)<br/>fast = 4 (chỉ số 2)"] --> S1["slow = 3 (1)<br/>fast = 1 (4)"]
+    S1 --> S2["slow = 4 (2)<br/>fast = 6 (6)"]
+    S2 --> D["fast.next rỗng: dừng<br/>slow.next = 7 là nút giữa"]
+    D --> R(["1 → 3 → 4 → 1 → 2 → 6"])
+```
+
+Vì sao bắt đầu nhanh ở `head.next.next`:
+
+```mermaid
+flowchart TD
+    A{"Danh sách có ít hơn 2 nút?"} -- "Có" --> N(["Trả về null"])
+    A -- "Không" --> B["slow = head<br/>fast = head.next.next"]
+    B --> C{"fast và fast.next tồn tại?"}
+    C -- "Có" --> M["slow đi 1, fast đi 2"] --> C
+    C -- "Không" --> X["slow.next = slow.next.next"] --> H(["Trả về head"])
+```
+
+### Các bước giải
+
+1. Nếu danh sách rỗng hoặc chỉ có một nút, trả về `null`.
+2. `slow = head`, `fast = head.next.next`.
+3. Khi `fast` và `fast.next` còn tồn tại: `slow = slow.next`, `fast = fast.next.next`.
+4. `slow.next = slow.next.next`; trả về `head`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Điều chỉnh điểm xuất phát** của con trỏ nhanh để chọn chính xác nút dừng (giữa trái, giữa phải, hay nút trước giữa).
+- Để xoá trong danh sách đơn, luôn nhắm tới **nút đứng trước**; nút giả (dummy) là cách khác để tránh trường hợp đặc biệt.
+- Kiểm tra tay với `n = 1, 2, 3, 4` để chắc chắn không lệch một: `n = 2` xoá nút thứ hai, `n = 4` xoá nút chỉ số 2.
+
+### Bài nâng cao gợi ý
+
+- [876. Middle of the Linked List](02-hai-con-tro.md#p0876): tìm nút giữa bằng chậm/nhanh.
+- [19. Remove Nth Node From End of List](#p0019): xoá nút thứ k từ cuối, dùng hai con trỏ cách nhau k bước.
+- [143. Reorder List](#p0143): tìm giữa, đảo nửa sau rồi trộn xen kẽ.
+- [234. Palindrome Linked List](#p0234): tìm giữa và đảo nửa sau để so sánh.
 
 ### Bài liên quan (cùng tag)
 

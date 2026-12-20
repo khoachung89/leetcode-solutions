@@ -603,11 +603,11 @@ Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đú
 ### Bài liên quan (cùng tag)
 
 - [1776. Car Fleet II](#p1776) (Array, Math, Stack)
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Array, Math, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
 - [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
-- [85. Maximal Rectangle](#p0085) (Array, Stack)
 
 ---
 
@@ -782,9 +782,9 @@ Ví dụ này cho thấy vì sao phải làm tròn về 0: `-3 // 2` trong Pytho
 - [224. Basic Calculator](#p0224) (Math, Stack, String)
 - [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Math, Stack, String)
 - [1896. Minimum Cost to Change the Final Value of Expression](#p1896) (Math, Stack, String)
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Math, Stack, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
-- [20. Valid Parentheses](#p0020) (Stack, String)
 
 ---
 
@@ -870,10 +870,10 @@ flowchart LR
 
 - [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
 - [1081. Smallest Subsequence of Distinct Characters](#p1081) (Greedy, Monotonic Stack, Stack, String)
+- [2030. Smallest K-Length Subsequence With Occurrences of a Letter](04-xu-ly-chuoi.md#p2030) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
 - [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
-- [768. Max Chunks To Make Sorted II](#p0768) (Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -1226,10 +1226,10 @@ flowchart TD
 
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
 - [1081. Smallest Subsequence of Distinct Characters](#p1081) (Greedy, Monotonic Stack, Stack, String)
+- [2030. Smallest K-Length Subsequence With Occurrences of a Letter](04-xu-ly-chuoi.md#p2030) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
 - [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
-- [768. Max Chunks To Make Sorted II](#p0768) (Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -2965,10 +2965,10 @@ Tại bước gặp `b` thứ hai, `d > b` nhưng `d` không xuất hiện nữa
 
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
 - [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
+- [2030. Smallest K-Length Subsequence With Occurrences of a Letter](04-xu-ly-chuoi.md#p2030) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
 - [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
-- [768. Max Chunks To Make Sorted II](#p0768) (Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -4264,12 +4264,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Dynamic Programming, Math, Stack, String)
 - [32. Longest Valid Parentheses](#p0032) (Dynamic Programming, Stack, String)
 - [224. Basic Calculator](#p0224) (Math, Stack, String)
 - [227. Basic Calculator II](#p0227) (Math, Stack, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Math, String)
 - [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488) (Dynamic Programming, Stack, String)
-- [678. Valid Parenthesis String](#p0678) (Dynamic Programming, Stack, String)
 
 ---
 

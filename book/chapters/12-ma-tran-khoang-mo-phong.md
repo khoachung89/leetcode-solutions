@@ -99,6 +99,9 @@ flowchart TD
 | 1895 | [Largest Magic Square](#p1895) | Trung bình | Row and column prefix sums, sizes tried largest first |
 | 1914 | [Cyclically Rotating a Grid](#p1914) | Trung bình | Flatten each layer and shift by k mod its length |
 | 1958 | [Check if Move is Legal](#p1958) | Trung bình | Walk the eight directions from the move |
+| 2018 | [Check if Word Can Be Placed In Crossword](#p2018) | Trung bình | Split rows and columns into '#'-bounded runs, match the word both ways |
+| 2022 | [Convert 1D Array Into 2D Array](#p2022) | Dễ | Size check, then slice row by row (index r * n + c) |
+| 2073 | [Time Needed to Buy Tickets](#p2073) | Dễ | Count each person's purchases before person k finishes, in one pass |
 
 ---
 
@@ -694,11 +697,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1348. Tweet Counts Per Frequency](15-thiet-ke-cau-truc-du-lieu.md#p1348) (Binary Search, Design, Hash Table, Ordered Set)
+- [2034. Stock Price Fluctuation](15-thiet-ke-cau-truc-du-lieu.md#p2034) (Data Stream, Design, Hash Table, Ordered Set)
 - [729. My Calendar I](#p0729) (Binary Search, Design, Ordered Set)
 - [731. My Calendar II](#p0731) (Binary Search, Design, Ordered Set)
 - [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set)
 - [895. Maximum Frequency Stack](15-thiet-ke-cau-truc-du-lieu.md#p0895) (Design, Hash Table, Ordered Set)
-- [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Binary Search, Design, Hash Table)
 
 ---
 
@@ -2198,7 +2201,7 @@ flowchart TD
 
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149): gom các cặp điểm theo hệ số góc, cùng ý "đếm theo khóa sinh ra từ cặp".
 - [447. Number of Boomerangs](01-mang-va-bang-bam.md#p0447): đếm theo khoảng cách từ mỗi điểm.
-- [2013. Detect Squares](https://leetcode.com/problems/detect-squares/): đếm hình dựa trên tọa độ điểm đã lưu.
+- [2013. Detect Squares](15-thiet-ke-cau-truc-du-lieu.md#p2013): đếm hình dựa trên tọa độ điểm đã lưu.
 
 ### Bài liên quan (cùng tag)
 
@@ -2354,7 +2357,7 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 ### Bài nâng cao gợi ý
 
 - [1041. Robot Bounded In Circle](#p1041): mô phỏng một lượt rồi lập luận về hướng để biết robot có quay vòng không.
-- [2069. Walking Robot Simulation II](https://leetcode.com/problems/walking-robot-simulation-ii/): robot chạy quanh viền lưới, cần rút gọn số bước bằng modulo chu vi.
+- [2069. Walking Robot Simulation II](15-thiet-ke-cau-truc-du-lieu.md#p2069): robot chạy quanh viền lưới, cần rút gọn số bước bằng modulo chu vi.
 - [54. Spiral Matrix](#p0054): duyệt xoắn ốc, cũng dùng vector hướng và quay khi gặp "tường".
 
 ### Bài liên quan (cùng tag)
@@ -2362,9 +2365,9 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 - [1275. Find Winner on a Tic Tac Toe Game](#p1275) (Array, Hash Table, Simulation)
 - [1562. Find Latest Group of Size M](#p1562) (Array, Hash Table, Simulation)
 - [1719. Number Of Ways To Reconstruct A Tree](14-do-thi-bfs-dfs.md#p1719) (Array, Hash Table, Simulation)
+- [2043. Simple Bank System](15-thiet-ke-cau-truc-du-lieu.md#p2043) (Array, Hash Table, Simulation)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 
 ---
 
@@ -2523,9 +2526,9 @@ flowchart TD
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Simulation, Sorting)
 - [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Queue, Simulation)
 - [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823) (Array, Queue, Simulation)
+- [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Queue, Sorting)
+- [2073. Time Needed to Buy Tickets](#p2073) (Array, Queue, Simulation)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
 
 ---
 
@@ -4203,7 +4206,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [441. Arranging Coins](08-tim-kiem-nhi-phan.md#p0441): tìm `k` lớn nhất với `k(k + 1) / 2 ≤ n`, cùng phép ước lượng tổng cấp số cộng.
-- [2079. Watering Plants](https://leetcode.com/problems/watering-plants/): mô phỏng với tài nguyên cạn dần và quay về nạp lại.
+- [2079. Watering Plants](11-tham-lam.md#p2079): mô phỏng với tài nguyên cạn dần và quay về nạp lại.
 - [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823): mô phỏng đơn giản, sau đó có thể tối ưu bằng công thức truy hồi.
 
 ### Bài liên quan (cùng tag)
@@ -4634,9 +4637,240 @@ Ví dụ: đặt quân đen, đi xuống gặp `W, W, W` rồi gặp `B`: đoạ
 
 ### Bài liên quan (cùng tag)
 
+- [2018. Check if Word Can Be Placed In Crossword](#p2018) (Array, Enumeration, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](#p0048) (Array, Matrix)
 - [54. Spiral Matrix](#p0054) (Array, Matrix)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix)
-- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p2018"></a>2018. Check if Word Can Be Placed In Crossword
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-word-can-be-placed-in-crossword/) · [Lời giải 4 ngôn ngữ](../../medium/2018-check-if-word-can-be-placed-in-crossword/)
+
+### Bài toán hỏi gì
+
+Một bảng ô chữ có ô trống (`' '`), ô bị chặn (`'#'`) và ô đã có sẵn chữ cái. Hỏi có thể điền một từ vào bảng theo hàng ngang hoặc cột dọc, đọc theo chiều nào cũng được, sao cho từ lấp **kín** một dãy ô không bị chặn (hai đầu dãy phải là `'#'` hoặc mép bảng) và mọi chữ cái có sẵn trong dãy đều khớp với từ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi ô làm điểm bắt đầu, mọi hướng trong 4 hướng, kiểm tra ô trước điểm đầu và ô sau điểm cuối có bị chặn không, rồi so từng chữ. Làm được, nhưng rất dễ sai ở các điều kiện biên.
+- **Đọc lại điều kiện biên:** "hai đầu phải là `'#'` hoặc mép bảng" có nghĩa là từ phải nằm trong **một dãy tối đại** các ô không bị chặn, và dãy đó dài đúng bằng từ. Từ không thể nằm ở giữa một dãy dài hơn.
+- Vậy thay vì liệt kê điểm bắt đầu, hãy **liệt kê các khe**: cắt mỗi hàng và mỗi cột tại các ô `'#'`. Mỗi mảnh là một khe ứng viên, và chỉ những khe dài đúng `len(word)` mới đáng xét.
+- **Giảm 4 hướng xuống 2:** điền từ phải sang trái vào một khe cũng chính là điền **từ đảo ngược** từ trái sang phải. Nên chỉ cần quét hàng và cột, mỗi khe so với `word` và `word` đảo.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo hàng và theo cột.
+- Tách chuỗi theo ký tự phân cách (`split`).
+- Bài tìm từ trên lưới như [79. Word Search](09-quay-lui.md#p0079), để thấy sự khác biệt: ở đây từ đi thẳng, không rẽ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ một hàng `a _ # _ c _` (dấu gạch dưới là ô trống) với từ `bcd`: cắt tại `'#'` cho hai khe, chỉ khe dài 3 mới được thử.
+
+```mermaid
+flowchart LR
+    ROW["Hàng: a, trống, #, trống, c, trống"] --> SPLIT["Cắt tại ô #"]
+    SPLIT --> S1["Khe 1: a, trống<br/>dài 2, bỏ qua"]
+    SPLIT --> S2["Khe 2: trống, c, trống<br/>dài 3, so với bcd: khớp"]
+```
+
+Với mỗi khe đúng độ dài, quy tắc khớp rất đơn giản:
+
+```mermaid
+flowchart TD
+    K["Khe dài đúng len(word)"] --> F{"Mọi ô là trống<br/>hoặc trùng chữ của word?"}
+    F -- "Có" --> YES(["Trả về true"])
+    F -- "Không" --> R{"Mọi ô là trống<br/>hoặc trùng chữ của word đảo?"}
+    R -- "Có" --> YES
+    R -- "Không" --> NEXT["Xét khe tiếp theo"]
+```
+
+Ví dụ khe `a _ c` khớp với từ `cba` vì từ đảo là `abc`: ô 0 là `a`, ô 1 trống, ô 2 là `c`.
+
+### Các bước giải
+
+1. Tạo danh sách các chuỗi: mỗi hàng là một chuỗi, mỗi cột là một chuỗi.
+2. Tách mỗi chuỗi theo `'#'`.
+3. Với mỗi mảnh có độ dài bằng `len(word)`, kiểm tra khớp với `word` hoặc với `word` đảo (ô trống khớp mọi chữ).
+4. Gặp khe khớp thì trả về `true`; hết mà không có thì trả về `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n): mỗi ô thuộc một hàng và một cột, mỗi lần được so tối đa hai lần.
+- **Bộ nhớ:** O(m · n) cho các chuỗi hàng và cột (có thể giảm về O(max(m, n)) nếu xử lý từng hàng / cột một).
+
+### Sau bài này bạn nên biết
+
+- Khi đề có ràng buộc "phải chạm biên", hãy chuyển nó thành cấu trúc: ở đây là **khe tối đại** giữa các vật cản, giúp bỏ hẳn phần kiểm tra biên dễ sai.
+- Mẹo **đảo ngược** để gộp các hướng đối xứng: duyệt một chiều với dữ liệu đảo thay vì viết code cho chiều ngược.
+- Coi cột như một "hàng" thứ hai giúp dùng chung một hàm kiểm tra cho cả hai hướng.
+
+### Bài nâng cao gợi ý
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): duyệt kiểm tra theo hàng, cột và khối trên lưới.
+- [79. Word Search](09-quay-lui.md#p0079): tìm từ trên lưới khi đường đi được phép rẽ, cần quay lui.
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212): tìm nhiều từ cùng lúc, kết hợp quay lui với cây tiền tố (trie).
+
+### Bài liên quan (cùng tag)
+
+- [1958. Check if Move is Legal](#p1958) (Array, Enumeration, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+
+---
+
+## <a id="p2022"></a>2022. Convert 1D Array Into 2D Array
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-1d-array-into-2d-array/) · [Lời giải 4 ngôn ngữ](../../easy/2022-convert-1d-array-into-2d-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng một chiều và hai số `m`, `n`. Hãy xếp các phần tử thành một ma trận `m` hàng, `n` cột theo đúng thứ tự, lấp từng hàng từ trái sang phải. Nếu mảng không có đúng `m · n` phần tử thì trả về ma trận rỗng.
+
+### Cách nghĩ
+
+- Bài không có "mẹo" thuật toán; điều cần thấy là **mảng phẳng và ma trận theo hàng (row-major) là cùng một dữ liệu**: ô `(r, c)` nằm ở chỉ số phẳng `r · n + c`, và ngược lại chỉ số `i` ứng với ô `(i / n, i % n)`.
+- Vì vậy việc duy nhất có thể "thất bại" là **kích thước không khớp**. Kiểm tra điều đó trước, sau đó hàng `r` chỉ là đoạn `[r · n, (r + 1) · n)` của mảng.
+- Đây cũng là cách bộ nhớ máy tính lưu một mảng hai chiều liền khối, nên công thức `r · n + c` sẽ còn gặp lại rất nhiều (ví dụ khi đánh số các ô lưới cho union-find hay BFS).
+
+### Kiến thức cần có trước
+
+- Mảng hai chiều và chỉ số hàng / cột.
+- Phép chia nguyên và phép lấy dư.
+- Cắt đoạn mảng (`slice`) trong ngôn ngữ bạn dùng.
+
+### Ý tưởng và sơ đồ
+
+Với `original = [1, 2, 3, 4, 5, 6]`, `m = 3`, `n = 2`:
+
+```mermaid
+flowchart LR
+    A["original<br/>chỉ số 0..5"] --> R0["hàng 0 = chỉ số 0..1<br/>[1, 2]"]
+    A --> R1["hàng 1 = chỉ số 2..3<br/>[3, 4]"]
+    A --> R2["hàng 2 = chỉ số 4..5<br/>[5, 6]"]
+```
+
+Toàn bộ logic là một phép kiểm tra rồi cắt đoạn:
+
+```mermaid
+flowchart TD
+    S["Nhận original, m, n"] --> Q{"m · n == độ dài?"}
+    Q -- "Không" --> E(["Trả về []"])
+    Q -- "Có" --> C["Hàng r = original[r·n .. (r+1)·n - 1]"]
+    C --> R(["Trả về m hàng"])
+```
+
+### Các bước giải
+
+1. Nếu `m · n` khác độ dài `original`, trả về `[]`.
+2. Với `r` từ 0 tới `m - 1`, lấy `n` phần tử bắt đầu từ `r · n` làm hàng `r`.
+3. Trả về ma trận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n) để sao chép (O(1) khi kích thước không khớp).
+- **Bộ nhớ:** O(m · n) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Công thức **row-major** `i = r · n + c` và chiều ngược `r = i / n`, `c = i % n`: dùng để "làm phẳng" lưới thành một dãy và ngược lại.
+- Kiểm tra điều kiện không hợp lệ **trước** khi cấp phát bộ nhớ.
+- Khi `m · n` có thể lớn, cẩn thận tràn số ở các ngôn ngữ có kiểu số nguyên cố định.
+
+### Bài nâng cao gợi ý
+
+- [566. Reshape the Matrix](#p0566): đổi hình một ma trận sang kích thước khác, cùng công thức chỉ số phẳng.
+- [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074): tìm kiếm nhị phân trên ma trận bằng cách coi nó là một mảng phẳng đã sắp xếp.
+- [54. Spiral Matrix](#p0054): duyệt ma trận theo một thứ tự khác (xoắn ốc), luyện điều khiển chỉ số hàng / cột.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p2073"></a>2073. Time Needed to Buy Tickets
+
+**Độ khó:** Dễ · **Tag:** Array, Queue, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-needed-to-buy-tickets/) · [Lời giải 4 ngôn ngữ](../../easy/2073-time-needed-to-buy-tickets/)
+
+### Bài toán hỏi gì
+
+Một hàng người xếp hàng mua vé, mỗi người cần một số vé. Mỗi giây người đầu hàng mua đúng một vé; nếu còn cần thêm thì quay về cuối hàng, mua đủ rồi thì rời đi. Hỏi sau bao nhiêu giây người ở vị trí `k` mua xong.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng hàng đợi thật. Đúng, và với ràng buộc nhỏ của bài thì cũng đủ nhanh, nhưng số bước bằng tổng số vé được bán, tỷ lệ với `n · tickets[k]`.
+- **Đếm thay vì mô phỏng:** mỗi giây bán đúng một vé, nên thời gian cần tìm chính là **tổng số vé đã bán cho tới lúc người `k` xong**. Ta chỉ cần biết mỗi người mua được bao nhiêu vé trong khoảng thời gian đó.
+- Người `k` cần `t = tickets[k]` lượt, tức hàng phải "đi vòng" `t` lần.
+  - Người đứng **trước hoặc chính là** `k` được phục vụ trong cả `t` vòng: mua `min(tickets[i], t)` vé.
+  - Người đứng **sau** `k` chỉ kịp `t - 1` vòng, vì ở vòng thứ `t` người `k` xong và mọi thứ dừng lại trước khi tới lượt họ: mua `min(tickets[i], t - 1)` vé.
+- Người mua xong sớm rời hàng không làm sai lập luận: họ chỉ đơn giản dừng ở số vé của mình, đúng như phép `min`.
+
+### Kiến thức cần có trước
+
+- Hàng đợi FIFO (để hiểu mô phỏng gốc).
+- Tư duy "đếm đóng góp của từng phần tử" thay vì mô phỏng từng bước.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `tickets = [2, 3, 2]`, `k = 2`, nên `t = 2`:
+
+```mermaid
+flowchart LR
+    P0["Người 0 (trước k)<br/>min(2, 2) = 2"] --> S(["Tổng 2 + 2 + 2 = 6 giây"])
+    P1["Người 1 (trước k)<br/>min(3, 2) = 2"] --> S
+    P2["Người 2 = k<br/>min(2, 2) = 2"] --> S
+```
+
+Ví dụ `tickets = [5, 1, 1, 1]`, `k = 0`, nên `t = 5`: người 0 mua 5 vé, ba người sau mỗi người mua `min(1, 4) = 1` vé, tổng 8 giây.
+
+```mermaid
+flowchart TD
+    I["Xét người i"] --> Q{"i không vượt k?"}
+    Q -- "Có" --> A["Cộng min(tickets[i], t)"]
+    Q -- "Không" --> B["Cộng min(tickets[i], t - 1)"]
+```
+
+### Các bước giải
+
+1. Gán `t = tickets[k]`, `total = 0`.
+2. Với mỗi `i`: nếu `i ≤ k` cộng `min(tickets[i], t)`, ngược lại cộng `min(tickets[i], t - 1)`.
+3. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi mỗi bước của mô phỏng tiêu đúng một đơn vị tài nguyên, **thời gian = tổng tài nguyên đã tiêu**: đếm thẳng phần của từng người.
+- Chú ý ranh giới lệch một: người đứng sau `k` có ít hơn **một** lượt. Đây là chỗ dễ sai nhất.
+- Mô phỏng bằng hàng đợi vẫn là cách kiểm tra lại công thức rất tốt trên ví dụ nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700): bài hàng đợi khác cũng có thể thay mô phỏng bằng đếm.
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823): mô phỏng vòng tròn có thể rút gọn thành công thức truy hồi.
+- [950. Reveal Cards In Increasing Order](#p0950): dùng hàng đợi để dựng ngược một quá trình mô phỏng.
+
+### Bài liên quan (cùng tag)
+
+- [950. Reveal Cards In Increasing Order](#p0950) (Array, Queue, Simulation)
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Queue, Simulation)
+- [1823. Find the Winner of the Circular Game](05-toan-va-bit.md#p1823) (Array, Queue, Simulation)
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)

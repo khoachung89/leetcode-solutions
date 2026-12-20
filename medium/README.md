@@ -1,6 +1,6 @@
 # Medium problems
 
-817 solved. Back to the [main index](../README.md).
+856 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -821,3 +821,42 @@
 | 1993 | [Operations on Tree](1993-operations-on-tree/solution.md) | Medium | Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Design | Lock owner array, ancestor walk and subtree DFS |
 | 1996 | [The Number of Weak Characters in the Game](1996-the-number-of-weak-characters-in-the-game/solution.md) | Medium | Array, Stack, Greedy, Sorting, Monotonic Stack | Sort by attack desc / defense asc, track max defense |
 | 1997 | [First Day Where You Have Been in All the Rooms](1997-first-day-where-you-have-been-in-all-the-rooms/solution.md) | Medium | Array, Dynamic Programming | DP on first-arrival day with prefix reset |
+| 2001 | [Number of Pairs of Interchangeable Rectangles](2001-number-of-pairs-of-interchangeable-rectangles/solution.md) | Medium | Array, Hash Table, Math, Counting, Number Theory | Reduce each ratio by its gcd and count equal ratios |
+| 2002 | [Maximum Product of the Length of Two Palindromic Subsequences](2002-maximum-product-of-the-length-of-two-palindromic-subsequences/solution.md) | Medium | String, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask | Bitmask enumeration with best-palindrome-in-submask DP |
+| 2007 | [Find Original Array From Doubled Array](2007-find-original-array-from-doubled-array/solution.md) | Medium | Array, Hash Table, Greedy, Sorting | Greedy matching from the smallest value with a counter |
+| 2008 | [Maximum Earnings From Taxi](2008-maximum-earnings-from-taxi/solution.md) | Medium | Array, Hash Table, Binary Search, Dynamic Programming, Sorting | DP over positions with rides grouped by end point |
+| 2012 | [Sum of Beauty in the Array](2012-sum-of-beauty-in-the-array/solution.md) | Medium | Array | Prefix maximum and suffix minimum arrays |
+| 2013 | [Detect Squares](2013-detect-squares/solution.md) | Medium | Array, Hash Table, Design, Counting, Data Stream | Point counts with diagonal enumeration |
+| 2017 | [Grid Game](2017-grid-game/solution.md) | Medium | Array, Matrix, Prefix Sum | Try every turn column with prefix and suffix sums, minimize the max |
+| 2018 | [Check if Word Can Be Placed In Crossword](2018-check-if-word-can-be-placed-in-crossword/solution.md) | Medium | Array, Matrix, Enumeration | Split rows and columns into '#'-bounded runs, match the word both ways |
+| 2023 | [Number of Pairs of Strings With Concatenation Equal to Target](2023-number-of-pairs-of-strings-with-concatenation-equal-to-target/solution.md) | Medium | Array, Hash Table, String, Counting | Count strings, look up the suffix each prefix needs |
+| 2024 | [Maximize the Confusion of an Exam](2024-maximize-the-confusion-of-an-exam/solution.md) | Medium | String, Binary Search, Sliding Window, Prefix Sum | Sliding window while the rarer letter count stays at most k |
+| 2028 | [Find Missing Observations](2028-find-missing-observations/solution.md) | Medium | Array, Math, Simulation | Arithmetic: compute the missing total and spread it evenly |
+| 2029 | [Stone Game IX](2029-stone-game-ix/solution.md) | Medium | Array, Math, Greedy, Minimax, Counting, Game Theory, Nim Game, Zero-Sum Game | Count residues mod 3 and case analysis |
+| 2033 | [Minimum Operations to Make a Uni-Value Grid](2033-minimum-operations-to-make-a-uni-value-grid/solution.md) | Medium | Array, Math, Sorting, Matrix | Same remainder check, then move everything to the median |
+| 2034 | [Stock Price Fluctuation](2034-stock-price-fluctuation/solution.md) | Medium | Hash Table, Design, Heap (Priority Queue), Data Stream, Ordered Set | Hash map plus two heaps with lazy deletion |
+| 2038 | [Remove Colored Pieces if Both Neighbors are the Same Color](2038-remove-colored-pieces-if-both-neighbors-are-the-same-color/solution.md) | Medium | Math, String, Greedy, Game Theory | Count each player's independent moves |
+| 2039 | [The Time When the Network Becomes Idle](2039-the-time-when-the-network-becomes-idle/solution.md) | Medium | Array, Breadth-First Search, Graph Theory | BFS distances, then a formula for the last resend |
+| 2043 | [Simple Bank System](2043-simple-bank-system/solution.md) | Medium | Array, Hash Table, Design, Simulation | Array of balances with validity checks before each change |
+| 2044 | [Count Number of Maximum Bitwise-OR Subsets](2044-count-number-of-maximum-bitwise-or-subsets/solution.md) | Medium | Array, Backtracking, Bit Manipulation, Enumeration | Include/exclude DFS with early count once the OR is full |
+| 2048 | [Next Greater Numerically Balanced Number](2048-next-greater-numerically-balanced-number/solution.md) | Medium | Hash Table, Math, Backtracking, Counting, Enumeration | Enumerate candidates upward with a digit count check |
+| 2049 | [Count Nodes With the Highest Score](2049-count-nodes-with-the-highest-score/solution.md) | Medium | Array, Tree, Depth-First Search, Binary Tree, DP on Trees | Subtree sizes, product of the remaining parts |
+| 2054 | [Two Best Non-Overlapping Events](2054-two-best-non-overlapping-events/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Sorting, Heap (Priority Queue) | Sort by start, suffix maximum and binary search |
+| 2055 | [Plates Between Candles](2055-plates-between-candles/solution.md) | Medium | Array, String, Binary Search, Prefix Sum | Prefix sums plus nearest-candle arrays |
+| 2058 | [Find the Minimum and Maximum Number of Nodes Between Critical Points](2058-find-the-minimum-and-maximum-number-of-nodes-between-critical-points/solution.md) | Medium | Linked List | One pass remembering the first and previous critical index |
+| 2059 | [Minimum Operations to Convert Number](2059-minimum-operations-to-convert-number/solution.md) | Medium | Array, Breadth-First Search | BFS over the values 0..1000 |
+| 2063 | [Vowels of All Substrings](2063-vowels-of-all-substrings/solution.md) | Medium | Math, String, Dynamic Programming, Combinatorics | Contribution counting: each vowel appears in (i + 1) * (n - i) substrings |
+| 2064 | [Minimized Maximum of Products Distributed to Any Store](2064-minimized-maximum-of-products-distributed-to-any-store/solution.md) | Medium | Array, Binary Search, Greedy | Binary search on the answer with a ceiling-division count |
+| 2069 | [Walking Robot Simulation II](2069-walking-robot-simulation-ii/solution.md) | Medium | Design, Simulation | Track the position as an offset along the perimeter, modulo its length |
+| 2070 | [Most Beautiful Item for Each Query](2070-most-beautiful-item-for-each-query/solution.md) | Medium | Array, Binary Search, Sorting | Sort by price, prefix maximum of beauty, binary search each query |
+| 2074 | [Reverse Nodes in Even Length Groups](2074-reverse-nodes-in-even-length-groups/solution.md) | Medium | Linked List | Count each group, then reverse it in place when its length is even |
+| 2075 | [Decode the Slanted Ciphertext](2075-decode-the-slanted-ciphertext/solution.md) | Medium | String, Simulation | Read the matrix along diagonals, trim trailing spaces |
+| 2079 | [Watering Plants](2079-watering-plants/solution.md) | Medium | Array, Simulation | Simulation, adding 2i steps for each refill |
+| 2080 | [Range Frequency Queries](2080-range-frequency-queries/solution.md) | Medium | Array, Hash Table, Binary Search, Design, Segment Tree | Index lists per value plus binary search |
+| 2086 | [Minimum Number of Food Buckets to Feed the Hamsters](2086-minimum-number-of-food-buckets-to-feed-the-hamsters/solution.md) | Medium | String, Dynamic Programming, Greedy | Greedy: prefer the empty cell to the right |
+| 2087 | [Minimum Cost Homecoming of a Robot in a Grid](2087-minimum-cost-homecoming-of-a-robot-in-a-grid/solution.md) | Medium | Array, Greedy | Greedy: sum the rows and columns that must be entered |
+| 2090 | [K Radius Subarray Averages](2090-k-radius-subarray-averages/solution.md) | Medium | Array, Sliding Window | Fixed-size sliding window sum |
+| 2091 | [Removing Minimum and Maximum From Array](2091-removing-minimum-and-maximum-from-array/solution.md) | Medium | Array, Greedy | Compare the three ways to reach both positions |
+| 2095 | [Delete the Middle Node of a Linked List](2095-delete-the-middle-node-of-a-linked-list/solution.md) | Medium | Linked List, Two Pointers | Slow and fast pointers with a head start |
+| 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](2096-step-by-step-directions-from-a-binary-tree-node-to-another/solution.md) | Medium | String, Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor | Root-to-node paths, strip the common prefix (LCA) |
+| 2100 | [Find Good Days to Rob the Bank](2100-find-good-days-to-rob-the-bank/solution.md) | Medium | Array, Dynamic Programming, Prefix Sum | Run lengths from both sides (prefix/suffix DP) |

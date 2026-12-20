@@ -125,6 +125,14 @@ flowchart TD
 | 1968 | [Array With Elements Not Equal to Average of Neighbors](#p1968) | Trung bình | Sort, then swap neighbouring pairs to make a zigzag |
 | 1975 | [Maximum Matrix Sum](#p1975) | Trung bình | Greedy: parity of negatives, sacrifice the smallest magnitude |
 | 1982 | [Find Array Given Subset Sums](#p1982) | Khó | Peel one element per round: gap of the two smallest sums, split into pairs, keep the half with 0 |
+| 2016 | [Maximum Difference Between Increasing Elements](#p2016) | Dễ | One pass keeping the running minimum |
+| 2017 | [Grid Game](#p2017) | Trung bình | Try every turn column with prefix and suffix sums, minimize the max |
+| 2033 | [Minimum Operations to Make a Uni-Value Grid](#p2033) | Trung bình | Same remainder check, then move everything to the median |
+| 2078 | [Two Furthest Houses With Different Colors](#p2078) | Dễ | Greedy: pair each house with the first or last house |
+| 2079 | [Watering Plants](#p2079) | Trung bình | Simulation, adding 2i steps for each refill |
+| 2086 | [Minimum Number of Food Buckets to Feed the Hamsters](#p2086) | Trung bình | Greedy: prefer the empty cell to the right |
+| 2087 | [Minimum Cost Homecoming of a Robot in a Grid](#p2087) | Trung bình | Greedy: sum the rows and columns that must be entered |
+| 2099 | [Find Subsequence of Length K With the Largest Sum](#p2099) | Dễ | Pick the k largest by index, then restore original order |
 
 ---
 
@@ -1463,7 +1471,7 @@ flowchart LR
 
 - [198. House Robber](10-quy-hoach-dong.md#p0198): cũng ràng buộc "không chọn hai ô kề nhau", nhưng mỗi ô có trọng số nên phải dùng quy hoạch động.
 - [213. House Robber II](10-quy-hoach-dong.md#p0213): thêm điều kiện dãy vòng tròn, buộc tách thành hai trường hợp.
-- [2086. Minimum Number of Food Buckets to Feed the Hamsters](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/): tham lam đặt vật ở vị trí "phục vụ được nhiều nhất", lập luận trao đổi tương tự.
+- [2086. Minimum Number of Food Buckets to Feed the Hamsters](#p2086): tham lam đặt vật ở vị trí "phục vụ được nhiều nhất", lập luận trao đổi tương tự.
 
 ### Bài liên quan (cùng tag)
 
@@ -3610,7 +3618,7 @@ Kiểm tra sớm: nếu độ dài mảng không chia hết cho `k` thì trả v
 
 - [846. Hand of Straights](#p0846): cùng một bài toán với tên khác, dùng để tự kiểm tra lại.
 - [659. Split Array into Consecutive Subsequences](#p0659): nhóm liên tiếp có độ dài tối thiểu 3 nhưng không cố định, tham lam khó hơn.
-- [2007. Find Original Array From Doubled Array](https://leetcode.com/problems/find-original-array-from-doubled-array/): cũng xử lý từ giá trị nhỏ nhất, ghép mỗi số với số gấp đôi nó.
+- [2007. Find Original Array From Doubled Array](01-mang-va-bang-bam.md#p2007): cũng xử lý từ giá trị nhỏ nhất, ghép mỗi số với số gấp đôi nó.
 
 ### Bài liên quan (cùng tag)
 
@@ -5209,7 +5217,7 @@ flowchart TD
 - [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Greedy, Math, Sorting)
 - [1363. Largest Multiple of Three](05-toan-va-bit.md#p1363) (Array, Greedy, Math, Sorting)
 - [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Array, Greedy, Math, Sorting)
-- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [2029. Stone Game IX](05-toan-va-bit.md#p2029) (Array, Game Theory, Greedy, Math)
 
 ---
 
@@ -5769,8 +5777,8 @@ flowchart LR
 - [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488) (Dynamic Programming, Stack, String)
 - [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Dynamic Programming, Stack, String)
 - [1896. Minimum Cost to Change the Final Value of Expression](07-ngan-xep.md#p1896) (Dynamic Programming, Stack, String)
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Dynamic Programming, Stack, String)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 
 ---
 
@@ -6004,12 +6012,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2029. Stone Game IX](05-toan-va-bit.md#p2029) (Array, Game Theory, Greedy, Math, Minimax, Zero-Sum Game)
 - [486. Predict the Winner](10-quy-hoach-dong.md#p0486) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
 - [877. Stone Game](10-quy-hoach-dong.md#p0877) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1406. Stone Game III](10-quy-hoach-dong.md#p1406) (Array, Game Theory, Math, Minimax, Zero-Sum Game)
 - [1561. Maximum Number of Coins You Can Get](#p1561) (Array, Game Theory, Greedy, Math, Sorting)
-- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648) (Array, Greedy, Heap (Priority Queue), Math, Sorting)
 
 ---
 
@@ -6560,11 +6568,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [561. Array Partition](05-toan-va-bit.md#p0561) (Array, Counting Sort, Greedy, Sorting)
+- [2037. Minimum Number of Moves to Seat Everyone](01-mang-va-bang-bam.md#p2037) (Array, Counting Sort, Greedy, Sorting)
 - [179. Largest Number](#p0179) (Array, Greedy, Sorting)
 - [274. H-Index](01-mang-va-bang-bam.md#p0274) (Array, Counting Sort, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 - [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
-- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
 
 ---
 
@@ -6801,7 +6809,7 @@ flowchart TD
 
 - [134. Gas Station](#p0134): bài trạm xăng trên vòng tròn, cũng suy luận dựa vào tổng toàn vòng.
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528): tổng tiền tố cộng tìm nhị phân để xác định vị trí của một con số trong các đoạn trọng số.
-- [2073. Time Needed to Buy Tickets](https://leetcode.com/problems/time-needed-to-buy-tickets/): hàng đợi xoay vòng, tính kết quả mà không mô phỏng từng lượt.
+- [2073. Time Needed to Buy Tickets](12-ma-tran-khoang-mo-phong.md#p2073): hàng đợi xoay vòng, tính kết quả mà không mô phỏng từng lượt.
 
 ### Bài liên quan (cùng tag)
 
@@ -7145,12 +7153,12 @@ Nếu đổi thành `"80??"`, hiệu bắt buộc là `8 − 9 = −1 ≠ 0`, Al
 
 ### Bài liên quan (cùng tag)
 
+- [2038. Remove Colored Pieces if Both Neighbors are the Same Color](04-xu-ly-chuoi.md#p2038) (Game Theory, Greedy, Math, String)
 - [843. Guess the Word](14-do-thi-bfs-dfs.md#p0843) (Game Theory, Math, String)
 - [1247. Minimum Swaps to Make Strings Equal](04-xu-ly-chuoi.md#p1247) (Greedy, Math, String)
 - [1561. Maximum Number of Coins You Can Get](#p1561) (Game Theory, Greedy, Math)
 - [1686. Stone Game VI](#p1686) (Game Theory, Greedy, Math)
 - [1903. Largest Odd Number in String](04-xu-ly-chuoi.md#p1903) (Greedy, Math, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 
 ---
 
@@ -7542,9 +7550,9 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954): cùng kỹ thuật ghép cặp bằng bảng đếm, với cặp `(x, 2x)`.
-- [2007. Find Original Array From Doubled Array](https://leetcode.com/problems/find-original-array-from-doubled-array/): dựng lại mảng gốc từ mảng đã gấp đôi, rất gần với bước tách đôi ở đây.
+- [2007. Find Original Array From Doubled Array](01-mang-va-bang-bam.md#p2007): dựng lại mảng gốc từ mảng đã gấp đôi, rất gần với bước tách đôi ở đây.
 - [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755): làm việc với tổng tập con khi `2^n` quá lớn, dùng gặp nhau ở giữa.
-- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/): một bài tổng tập con khó khác, cũng gặp nhau ở giữa.
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035): một bài tổng tập con khó khác, cũng gặp nhau ở giữa.
 
 ### Bài liên quan (cùng tag)
 
@@ -7554,3 +7562,648 @@ flowchart LR
 - [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Hash Table, Sorting)
 - [621. Task Scheduler](#p0621) (Array, Counting, Hash Table, Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, Sorting)
+
+---
+
+## <a id="p2016"></a>2016. Maximum Difference Between Increasing Elements
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-difference-between-increasing-elements/) · [Lời giải 4 ngôn ngữ](../../easy/2016-maximum-difference-between-increasing-elements/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên, chọn hai vị trí `i < j` sao cho `nums[i] < nums[j]` (tăng **nghiêm ngặt**) và hiệu `nums[j] - nums[i]` lớn nhất. Nếu không có cặp nào như vậy thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(i, j)`, O(n²). Với mảng nhỏ thì chấp nhận được, nhưng đây là bài tập để luyện một mẫu quan trọng hơn.
+- **Cố định đầu phải:** nếu đã chọn `j`, thì `i` tốt nhất là vị trí có giá trị **nhỏ nhất** trong đoạn bên trái `j`. Mọi lựa chọn khác đều cho hiệu nhỏ hơn.
+- Vậy câu hỏi "cặp tốt nhất" biến thành "giá trị nhỏ nhất bên trái là gì?", và đại lượng này cập nhật được trong O(1) khi đi từ trái sang phải: **giữ min chạy (running minimum)**.
+- Đây chính là bài mua bán cổ phiếu một lần ([121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121)) với hai khác biệt nhỏ: hiệu bằng 0 không được tính (phải tăng nghiêm ngặt), và khi không có cặp nào thì trả `-1` chứ không phải 0.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng một lượt và cập nhật giá trị lớn nhất / nhỏ nhất.
+- Mẫu "cố định một đầu, tối ưu đầu còn lại" như trong [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [7, 1, 5, 4]`:
+
+```mermaid
+flowchart LR
+    S["lowest = 7<br/>best = -1"] --> A["x = 1: không lớn hơn 7<br/>lowest = 1"]
+    A --> B["x = 5 lớn hơn 1<br/>best = 5 - 1 = 4"]
+    B --> C["x = 4 lớn hơn 1<br/>4 - 1 = 3, best giữ 4"]
+    C --> R(["Trả về 4"])
+```
+
+Mỗi bước chỉ có một quyết định: phần tử mới **lớn hơn** min hiện tại thì nó là ứng viên đầu phải; ngược lại (kể cả **bằng**) thì nó trở thành min mới. Đưa trường hợp bằng nhau vào nhánh "min mới" là cách tự nhiên để không bao giờ ghi nhận hiệu 0.
+
+```mermaid
+flowchart TD
+    X["Lấy phần tử x tiếp theo"] --> Q{"x > lowest?"}
+    Q -- "Có" --> U["best = max(best, x - lowest)"]
+    Q -- "Không (nhỏ hơn hoặc bằng)" --> L["lowest = x"]
+    U --> X
+    L --> X
+```
+
+### Các bước giải
+
+1. `best = -1`, `lowest = nums[0]`.
+2. Với mỗi `x` từ phần tử thứ hai: nếu `x > lowest` thì cập nhật `best` bằng `x - lowest`; ngược lại gán `lowest = x`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1), chỉ hai biến.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **min/max chạy**: khi đáp án cho mỗi `j` chỉ phụ thuộc vào một thống kê đơn giản của đoạn bên trái, hãy duy trì thống kê đó thay vì quét lại.
+- Đọc kỹ điều kiện "nghiêm ngặt" và giá trị mặc định: `-1` khác 0, và chỉ một dấu `<` hay `<=` sai là hỏng các test có phần tử bằng nhau.
+
+### Bài nâng cao gợi ý
+
+- [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): cùng mẫu min chạy, là phiên bản gốc của bài này.
+- [1014. Best Sightseeing Pair](10-quy-hoach-dong.md#p1014): giữ max chạy của một biểu thức `values[i] + i` thay vì một giá trị thô.
+- [2874. Maximum Value of an Ordered Triplet II](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-ii/): mở rộng lên bộ ba, cần giữ đồng thời max chạy và hiệu tốt nhất chạy.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p2017"></a>2017. Grid Game
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/grid-game/) · [Lời giải 4 ngôn ngữ](../../medium/2017-grid-game/)
+
+### Bài toán hỏi gì
+
+Một lưới 2 hàng, hai robot cùng đi từ góc trên trái xuống góc dưới phải, chỉ được sang phải hoặc xuống. Robot thứ nhất đi trước và nhặt sạch điểm trên đường đi của nó; robot thứ hai đi sau, nhặt tối đa phần còn lại. Robot thứ nhất muốn robot thứ hai được **ít nhất**. Tính số điểm robot thứ hai nhận được khi cả hai chơi tối ưu.
+
+### Cách nghĩ
+
+- **Cái bẫy tham lam:** để robot 1 đi đường có tổng lớn nhất cho chính nó (kiểu [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064)) **không** đúng. Mục tiêu của robot 1 là làm phần còn lại tốt nhất của đối thủ nhỏ nhất, đó là bài toán minimax chứ không phải tối đa hóa của mình.
+- **Không gian lựa chọn nhỏ hơn ta tưởng:** lưới chỉ có 2 hàng, nên mọi đường đi đều xuống **đúng một lần**. Một đường đi được xác định hoàn toàn bởi cột `c` nơi nó rẽ xuống. Chỉ có `n` đường đi cho robot 1.
+- **Sau khi robot 1 đi qua cột `c`**, chỉ còn hai dải có điểm: hàng trên **bên phải** `c` và hàng dưới **bên trái** `c`. Robot 2 cũng chỉ xuống một lần, nên không thể lấy cả hai dải: nó lấy dải lớn hơn.
+- Vậy đáp án là `min theo c của max(tổng hậu tố hàng trên sau c, tổng tiền tố hàng dưới trước c)`. Hai tổng này cập nhật O(1) khi `c` dịch sang phải: **tổng tiền tố / hậu tố chạy**.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và tổng hậu tố, cập nhật khi di chuyển một điểm cắt.
+- Tư duy minimax đơn giản: người đi trước chọn phương án mà **phản ứng tốt nhất** của đối thủ là tệ nhất.
+
+### Ý tưởng và sơ đồ
+
+Khi robot 1 rẽ xuống ở cột `c`, phần điểm còn lại chia làm hai mảnh rời nhau:
+
+```mermaid
+flowchart LR
+    subgraph TOP["Hàng trên"]
+        T1["cột 0..c<br/>robot 1 đã lấy"] --> T2["cột c+1..n-1<br/>topRest"]
+    end
+    subgraph BOT["Hàng dưới"]
+        B1["cột 0..c-1<br/>bottomRest"] --> B2["cột c..n-1<br/>robot 1 đã lấy"]
+    end
+    T2 --> R["Robot 2 lấy<br/>max(topRest, bottomRest)"]
+    B1 --> R
+```
+
+Trace với lưới `[[2, 5, 4], [1, 5, 1]]` (tổng hàng trên 11):
+
+```mermaid
+flowchart TD
+    C0["c = 0: topRest = 9, bottomRest = 0<br/>robot 2 được 9"] --> C1["c = 1: topRest = 4, bottomRest = 1<br/>robot 2 được 4"]
+    C1 --> C2["c = 2: topRest = 0, bottomRest = 6<br/>robot 2 được 6"]
+    C2 --> R(["min(9, 4, 6) = 4"])
+```
+
+Tham lam cho chính robot 1 có thể sai: với lưới `[[0, 3, 4], [4, 3, 0]]`, robot 1 tự nhặt được nhiều nhất (7 điểm) khi rẽ ở cột 0 hoặc cột 2, nhưng khi đó robot 2 còn 7 điểm. Rẽ ở cột 1 thì robot 1 chỉ nhặt 6 điểm, nhưng robot 2 chỉ còn 4.
+
+### Các bước giải
+
+1. `topRest` = tổng cả hàng trên, `bottomRest = 0`, `best = +∞`.
+2. Với mỗi cột `c` từ trái sang phải:
+   - `topRest -= grid[0][c]` (giờ là các ô hàng trên nằm sau `c`);
+   - `best = min(best, max(topRest, bottomRest))`;
+   - `bottomRest += grid[1][c]` (chuẩn bị cho cột tiếp theo).
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt qua các cột.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trước khi dùng DP hay tìm kiếm, hãy **đếm số lựa chọn thực sự**: ở đây hình dạng lưới ép mọi đường đi về một tham số duy nhất (cột rẽ).
+- Trong trò chơi hai người, "tối đa cho mình" và "tối thiểu cho đối thủ" là hai mục tiêu khác nhau.
+- Tổng có thể vượt 32 bit (tới khoảng 5 · 10^9), nên C# trả về `long`.
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](18-mang-cong-don-va-cay-fenwick.md#p0724): duyệt điểm cắt với tổng trái và tổng phải chạy song song.
+- [2270. Number of Ways to Split Array](https://leetcode.com/problems/number-of-ways-to-split-array/): cùng kỹ thuật tiền tố / hậu tố tại mỗi điểm chia.
+- [1423. Maximum Points You Can Obtain from Cards](03-cua-so-truot.md#p1423): chọn cách chia giữa phần đầu và phần cuối mảng, tính bằng tổng tiền tố.
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064): bài đường đi tổng nhỏ nhất trên lưới tổng quát, để so sánh với trường hợp 2 hàng đặc biệt này.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p2033"></a>2033. Minimum Operations to Make a Uni-Value Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-uni-value-grid/) · [Lời giải 4 ngôn ngữ](../../medium/2033-minimum-operations-to-make-a-uni-value-grid/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác cộng hoặc trừ một số `x` cố định vào một ô của lưới. Tìm số thao tác ít nhất để mọi ô bằng nhau, hoặc trả về `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi giá trị đích có thể rồi tính chi phí: phạm vi giá trị lớn, và mỗi lần tính mất O(mn).
+- **Câu hỏi 1: khi nào không thể?** Cộng/trừ `x` không bao giờ đổi phần dư khi chia cho `x`. Hai ô có phần dư khác nhau thì mãi mãi khác nhau: trả về `-1`. Ngược lại, mọi ô cùng phần dư `r` và mọi đích `t` có cùng phần dư đều đạt được.
+- **Câu hỏi 2: đích nào rẻ nhất?** Chi phí đưa mọi ô về `t` là `Σ |v - t| / x`. Bài toán thu về: chọn `t` để **tổng khoảng cách tuyệt đối** nhỏ nhất. Đây là tính chất kinh điển của **trung vị**.
+- **Vì sao trung vị?** Đặt `t` trên trục số. Nếu bên trái `t` có ít điểm hơn bên phải, dịch `t` sang phải một đơn vị làm giảm tổng (nhiều điểm lại gần hơn số điểm ra xa). Cân bằng xảy ra khi hai bên có số điểm bằng nhau, tức là tại trung vị.
+- Trung vị là một trong các giá trị của lưới, nên nó tự động có đúng phần dư `r`. Không cần lo đích "lệch nhịp".
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư và tính bất biến của phần dư khi cộng bội số.
+- Sắp xếp; trung vị của một dãy.
+- Duỗi ma trận thành mảng một chiều.
+
+### Ý tưởng và sơ đồ
+
+Quy trình quyết định:
+
+```mermaid
+flowchart TD
+    G["Duỗi lưới thành mảng và sắp xếp"] --> Q{"Mọi giá trị cùng phần dư mod x?"}
+    Q -- "Không" --> N(["Trả về -1"])
+    Q -- "Có" --> M["Lấy trung vị m"]
+    M --> S(["Trả về Σ |v - m| / x"])
+```
+
+Ví dụ lưới `[[2, 4], [6, 8]]`, `x = 2`: mọi giá trị chẵn. Mảng đã sắp `[2, 4, 6, 8]`, trung vị lấy phần tử giữa là `6` (với số phần tử chẵn, bất kỳ điểm nào giữa hai phần tử giữa đều tối ưu):
+
+```mermaid
+flowchart LR
+    A["2 → 6<br/>|2-6|/2 = 2"] --> B["4 → 6<br/>1"]
+    B --> C["6 → 6<br/>0"]
+    C --> D["8 → 6<br/>1"]
+    D --> R(["Tổng 4 thao tác"])
+```
+
+Chọn `4` làm đích cũng cho 1 + 0 + 1 + 2 = 4: đúng như lập luận, mọi điểm giữa hai phần tử giữa đều tối ưu.
+
+### Các bước giải
+
+1. Duỗi lưới thành mảng `vals`, sắp xếp.
+2. Lấy `r = vals[0] % x`; nếu giá trị nào có phần dư khác `r`, trả về `-1`.
+3. `m = vals[len / 2]`.
+4. Trả về tổng `|v - m| / x`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(mn log(mn)) do sắp xếp; dùng quickselect để tìm trung vị thì trung bình O(mn).
+- **Bộ nhớ:** O(mn) cho mảng duỗi.
+
+### Sau bài này bạn nên biết
+
+- **Trung vị tối thiểu hóa tổng khoảng cách tuyệt đối**; trung bình cộng tối thiểu hóa tổng bình phương khoảng cách. Đừng nhầm hai điều này.
+- Trước khi tối ưu, hãy kiểm tra **tính khả thi** bằng một bất biến (ở đây là phần dư).
+- Chia cho `x` ở cuối là an toàn vì mọi hiệu `v - m` đều chia hết cho `x` sau khi đã kiểm tra phần dư.
+- Tổng có thể tới khoảng 10^9; trong ngôn ngữ có số nguyên 32 bit hãy để ý tràn số khi giới hạn lớn hơn.
+
+### Bài nâng cao gợi ý
+
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): đúng mô hình "đưa về trung vị" trên mảng một chiều.
+- [453. Minimum Moves to Equal Array Elements](05-toan-va-bit.md#p0453): một biến thể với thao tác khác, cần đổi góc nhìn.
+- [2448. Minimum Cost to Make Array Equal](https://leetcode.com/problems/minimum-cost-to-make-array-equal/): mỗi phần tử có trọng số, đáp án là trung vị có trọng số.
+
+### Bài liên quan (cùng tag)
+
+- [1030. Matrix Cells in Distance Order](12-ma-tran-khoang-mo-phong.md#p1030) (Array, Math, Matrix, Sorting)
+- [1878. Get Biggest Three Rhombus Sums in a Grid](12-ma-tran-khoang-mo-phong.md#p1878) (Array, Math, Matrix, Sorting)
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math, Matrix)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Math, Sorting)
+- [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Math, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
+
+---
+
+## <a id="p2078"></a>2078. Two Furthest Houses With Different Colors
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/two-furthest-houses-with-different-colors/) · [Lời giải 4 ngôn ngữ](../../easy/2078-two-furthest-houses-with-different-colors/)
+
+### Bài toán hỏi gì
+
+Các ngôi nhà xếp thành một hàng, mỗi nhà sơn một màu, và có ít nhất hai màu khác nhau. Tìm khoảng cách chỉ số lớn nhất giữa hai nhà có màu khác nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(i, j)`, O(n²). Với `n ≤ 100` thì vẫn chạy được, nhưng có một quan sát đẹp hơn nhiều.
+- **Câu hỏi mở khóa:** cặp xa nhất có nhất thiết dùng đến **một trong hai đầu** của hàng không? Trực giác: muốn xa thì phải kéo về hai mép.
+- **Chứng minh ngắn:** lấy một cặp tối ưu `(i, j)`, `i < j`, màu khác nhau.
+  - Nếu nhà `0` khác màu nhà `j`, cặp `(0, j)` xa ít nhất bằng.
+  - Nếu không, nhà `0` cùng màu nhà `j`, tức khác màu nhà `i`. Khi đó, nếu nhà `n - 1` khác màu nhà `i` thì `(i, n - 1)` xa ít nhất bằng; còn nếu nhà `n - 1` cùng màu nhà `i` thì nhà `0` và nhà `n - 1` khác màu nhau, cặp `(0, n - 1)` là xa nhất có thể.
+- Vậy chỉ cần ghép mỗi nhà với **nhà đầu** và **nhà cuối**: O(n), không cần bộ nhớ thêm.
+- Cách còn gọn hơn: tìm nhà đầu tiên khác màu nhà cuối (từ trái), và nhà cuối cùng khác màu nhà đầu (từ phải); lấy khoảng cách lớn hơn. Lời giải của chúng ta làm tương đương trong một vòng lặp.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và cập nhật giá trị lớn nhất.
+- Lập luận tham lam bằng "đổi chỗ": chứng minh luôn có lời giải tối ưu với một dạng đặc biệt.
+
+### Ý tưởng và sơ đồ
+
+Với `colors = [1, 8, 3, 8, 3]` (`n = 5`): nhà `0` màu 1, nhà `4` màu 3.
+
+```mermaid
+flowchart LR
+    A["i = 0, màu 1<br/>khác nhà cuối (3): 4 - 0 = 4"] --> B["i = 1, màu 8<br/>khác nhà cuối: 3<br/>khác nhà đầu: 1"]
+    B --> C["i = 2..4<br/>các ứng viên đều ≤ 4"]
+    C --> R(["Kết quả 4"])
+```
+
+Lập luận "luôn có đáp án chạm một đầu":
+
+```mermaid
+flowchart TD
+    S["Cặp tối ưu (i, j), màu khác nhau"] --> Q1{"màu nhà 0 khác màu nhà j?"}
+    Q1 -- "Có" --> A1(["(0, j) không kém hơn"])
+    Q1 -- "Không" --> Q2{"màu nhà n-1 khác màu nhà i?"}
+    Q2 -- "Có" --> A2(["(i, n-1) không kém hơn"])
+    Q2 -- "Không" --> A3(["nhà 0 và nhà n-1 khác màu:<br/>(0, n-1) là xa nhất"])
+```
+
+### Các bước giải
+
+1. `best = 0`.
+2. Với mỗi `i`: nếu `colors[i] != colors[n - 1]`, cập nhật `best` bằng `n - 1 - i`.
+3. Nếu `colors[i] != colors[0]`, cập nhật `best` bằng `i`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài "khoảng cách xa nhất thỏa điều kiện", hãy thử hỏi: **đáp án có buộc phải chạm biên không?** Nếu có, không gian tìm kiếm giảm từ O(n²) cặp xuống O(n).
+- Lập luận "đổi một đầu ra biên mà không làm tệ hơn" là khuôn mẫu chứng minh tham lam rất hay gặp.
+- Đề đảm bảo có ít nhất hai màu, nên kết quả luôn ≥ 1.
+
+### Bài nâng cao gợi ý
+
+- [1855. Maximum Distance Between a Pair of Values](02-hai-con-tro.md#p1855): khoảng cách xa nhất giữa hai mảng không tăng, dùng hai con trỏ.
+- [2016. Maximum Difference Between Increasing Elements](#p2016): giữ giá trị nhỏ nhất bên trái khi duyệt.
+- [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): cùng mẫu "ghép mỗi phần tử với điểm tốt nhất đã thấy".
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p2079"></a>2079. Watering Plants
+
+**Độ khó:** Trung bình · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/watering-plants/) · [Lời giải 4 ngôn ngữ](../../medium/2079-watering-plants/)
+
+### Bài toán hỏi gì
+
+Các cây đứng ở vị trí `0..n-1`, dòng sông ở vị trí `-1`. Bạn xuất phát từ sông với bình đầy và tưới các cây theo thứ tự. Trước một cây, nếu nước còn lại không đủ cho cây đó, bạn phải quay về sông đổ đầy rồi quay lại. Đếm tổng số bước đã đi.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: quy tắc đã cố định hoàn toàn (thứ tự tưới, khi nào bắt buộc quay về). Không có lựa chọn nào để tối ưu, nên việc của ta là đếm cho đúng và nhanh.
+- **Ngây thơ:** mô phỏng từng bước đi một (đi về sông từng ô, đi lại từng ô). Tổng số bước có thể tới cỡ n², vẫn chạy được, nhưng không cần.
+- **Câu hỏi mở khóa:** một lần quay về tốn bao nhiêu bước? Khi đang đứng ở cây `i - 1` và cần tưới cây `i`: đi từ `i - 1` về `-1` là `i` bước, quay lại `i - 1` là `i` bước nữa. Vậy mỗi lần đổ nước tốn đúng **`2i` bước thêm**, cộng với 1 bước bình thường để tiến lên cây `i`.
+- Với công thức này, mỗi cây chỉ cần O(1) phép tính.
+- **Chú ý:** điều kiện quay về là `nước < nhu cầu` (không đủ), không phải `nước ≤ nhu cầu`. Khi vừa đủ, ta vẫn tưới được.
+
+### Kiến thức cần có trước
+
+- Mô phỏng tuần tự với biến trạng thái (lượng nước còn lại).
+- Đếm khoảng cách trên trục số: từ `a` đến `b` là `|a - b|` bước.
+
+### Ý tưởng và sơ đồ
+
+Với `plants = [2, 2, 3, 3]`, `capacity = 5`:
+
+```mermaid
+flowchart LR
+    S["Sông, nước 5"] -- "+1" --> P0["Cây 0: còn 3"]
+    P0 -- "+1" --> P1["Cây 1: còn 1"]
+    P1 -- "1 < 3: về sông và quay lại +4<br/>tiến lên +1" --> P2["Cây 2: còn 2"]
+    P2 -- "2 < 3: về sông +6<br/>tiến lên +1" --> P3["Cây 3: còn 2"]
+    P3 --> R(["1 + 1 + 5 + 7 = 14"])
+```
+
+Quyết định tại mỗi cây:
+
+```mermaid
+flowchart TD
+    A["Đứng ở cây i - 1, nước = w"] --> Q{"w < plants[i]?"}
+    Q -- "Có" --> B["steps += 2i<br/>w = capacity"]
+    Q -- "Không" --> C["giữ nguyên"]
+    B --> D["steps += 1<br/>w -= plants[i]"]
+    C --> D
+```
+
+### Các bước giải
+
+1. `steps = 0`, `water = capacity`.
+2. Với mỗi cây `i`: nếu `water < plants[i]`, cộng `2 * i` vào `steps` và đổ đầy bình.
+3. Cộng `1` bước để đến cây `i`, trừ `plants[i]` khỏi `water`.
+4. Trả về `steps`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trong bài mô phỏng, hãy tìm **công thức cho một "đoạn lặp"** (ở đây là một chuyến về sông) thay vì mô phỏng từng bước đơn vị.
+- Cẩn thận lệch một: đứng ở `i - 1` thì về sông `-1` mất `i` bước, không phải `i - 1` hay `i + 1`.
+- Điều kiện "không đủ" là so sánh nghiêm ngặt `<`.
+
+### Bài nâng cao gợi ý
+
+- [2105. Watering Plants II](https://leetcode.com/problems/watering-plants-ii/): hai người tưới từ hai đầu, kết hợp mô phỏng với hai con trỏ.
+- [2073. Time Needed to Buy Tickets](12-ma-tran-khoang-mo-phong.md#p2073): mô phỏng hàng đợi nhưng tính bằng công thức cho từng người.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): theo dõi sức chứa dọc đường đi, dùng mảng hiệu.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](12-ma-tran-khoang-mo-phong.md#p0289) (Array, Simulation)
+- [495. Teemo Attacking](12-ma-tran-khoang-mo-phong.md#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](12-ma-tran-khoang-mo-phong.md#p0498) (Array, Simulation)
+
+---
+
+## <a id="p2086"></a>2086. Minimum Number of Food Buckets to Feed the Hamsters
+
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/) · [Lời giải 4 ngôn ngữ](../../medium/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/)
+
+### Bài toán hỏi gì
+
+Một chuỗi đánh dấu chuột hamster (`'H'`) và ô trống (`'.'`). Đặt một xô thức ăn vào ô trống thì nó nuôi được các con hamster ngay bên trái và ngay bên phải. Tìm số xô ít nhất để mọi con hamster đều có thức ăn, hoặc `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt xô vào các ô trống, 2^(số ô trống) khả năng. Hoặc quy hoạch động theo vị trí với trạng thái "ô trước có xô không". DP đúng, nhưng có cách đơn giản hơn.
+- **Duyệt trái sang phải và hỏi:** khi gặp một con hamster chưa được nuôi, nó **bắt buộc** cần một xô ở bên trái hoặc bên phải. Đặt ở đâu tốt hơn?
+- **Quan sát tham lam:** xô bên trái chỉ có thể nuôi thêm con hamster ở xa hơn về bên trái, mà mọi con ở bên trái đã được nuôi rồi. Xô bên phải thì có thể nuôi **thêm** con hamster cách hai ô phía trước (mẫu `H.H` chỉ cần một xô ở giữa). Vậy bên phải **không bao giờ tệ hơn**: ưu tiên đặt bên phải.
+- Chỉ khi bên phải không đặt được (là `H` hoặc hết chuỗi) mới đặt bên trái. Nếu cả hai bên đều không được, con hamster này không thể ăn: trả về `-1`.
+- Một con hamster đã có xô ngay bên trái (do con trước đặt) thì bỏ qua.
+
+### Kiến thức cần có trước
+
+- Tham lam với lập luận "lựa chọn này không bao giờ tệ hơn" (chương Tham lam).
+- Duyệt chuỗi và đánh dấu trực tiếp lên mảng ký tự.
+- Bài tương tự về đặt vật trên hàng: [605. Can Place Flowers](#p0605).
+
+### Ý tưởng và sơ đồ
+
+Quyết định cho mỗi con hamster ở vị trí `i`:
+
+```mermaid
+flowchart TD
+    H["Gặp 'H' tại i"] --> Q0{"s[i-1] là xô?"}
+    Q0 -- "Có" --> SKIP(["Đã được nuôi, bỏ qua"])
+    Q0 -- "Không" --> Q1{"s[i+1] là ô trống?"}
+    Q1 -- "Có" --> R["Đặt xô ở i+1<br/>(có thể nuôi cả con ở i+2)"]
+    Q1 -- "Không" --> Q2{"s[i-1] là ô trống?"}
+    Q2 -- "Có" --> L["Đặt xô ở i-1"]
+    Q2 -- "Không" --> F(["Trả về -1"])
+```
+
+Ví dụ `"H.H.H.H"`: ưu tiên bên phải giúp mỗi xô nuôi hai con.
+
+```mermaid
+flowchart LR
+    A["i=0: đặt xô ở 1<br/>HBH.H.H"] --> B["i=2: bên trái là xô, bỏ qua"]
+    B --> C["i=4: đặt xô ở 5<br/>HBH.HBH"]
+    C --> D["i=6: bên trái là xô, bỏ qua"]
+    D --> R(["2 xô"])
+```
+
+Nếu ưu tiên bên trái, với `".H.H."` ta sẽ đặt xô ở vị trí 0 rồi ở vị trí 2, tốn 2 xô, trong khi chỉ cần 1 xô ở vị trí 2.
+
+### Các bước giải
+
+1. Chép chuỗi vào mảng ký tự để đánh dấu, `buckets = 0`.
+2. Với mỗi `i` có `s[i] == 'H'`: nếu `s[i - 1]` là `'B'`, bỏ qua.
+3. Ngược lại, nếu `s[i + 1]` là `'.'`, đặt `'B'` ở đó và tăng `buckets`.
+4. Ngược lại, nếu `s[i - 1]` là `'.'`, đặt `'B'` ở đó và tăng `buckets`.
+5. Nếu không bên nào được, trả về `-1`. Hết vòng lặp, trả về `buckets`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(n) cho bản sao có thể sửa (có thể giảm về O(1) nếu chỉ nhớ vị trí xô cuối cùng).
+
+### Sau bài này bạn nên biết
+
+- Khuôn mẫu tham lam khi duyệt trái sang phải: phần bên trái đã xong, nên lựa chọn **"đẩy về phía trước"** (sang phải) luôn có lợi ít nhất bằng.
+- Kiểm tra biên `i - 1 ≥ 0` và `i + 1 < n` cẩn thận; chuỗi một ký tự `"H"` phải ra `-1`.
+- Bài có thẻ DP: quy hoạch động cũng giải được, nhưng tham lam cho lời giải gọn và dễ chứng minh hơn.
+
+### Bài nâng cao gợi ý
+
+- [605. Can Place Flowers](#p0605): đặt vật vào ô trống với ràng buộc hàng xóm, tham lam trái sang phải.
+- [2209. Minimum White Tiles After Covering With Carpets](https://leetcode.com/problems/minimum-white-tiles-after-covering-with-carpets/): phủ chuỗi bằng thảm, cần quy hoạch động.
+- [763. Partition Labels](#p0763): tham lam duyệt một lượt, quyết định dựa trên những gì phía trước.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
+- [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Dynamic Programming, Greedy, String)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Dynamic Programming, Greedy, String)
+- [1578. Minimum Time to Make Rope Colorful](#p1578) (Dynamic Programming, Greedy, String)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
+
+---
+
+## <a id="p2087"></a>2087. Minimum Cost Homecoming of a Robot in a Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-homecoming-of-a-robot-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/2087-minimum-cost-homecoming-of-a-robot-in-a-grid/)
+
+### Bài toán hỏi gì
+
+Một robot di chuyển từng ô (lên, xuống, trái, phải) trên lưới, từ ô xuất phát về ô nhà. Đi vào một ô thuộc hàng `r` bằng bước dọc tốn `rowCosts[r]`; đi vào một ô thuộc cột `c` bằng bước ngang tốn `colCosts[c]`. Mọi chi phí đều không âm. Tìm tổng chi phí nhỏ nhất để về nhà.
+
+### Cách nghĩ
+
+- **Phản xạ đầu tiên:** lưới, chi phí, đường đi ngắn nhất, vậy dùng **Dijkstra**? Đúng, nhưng lưới tới 10^5 × 10^5 ô, không thể chạy.
+- **Câu hỏi mở khóa:** chi phí chỉ phụ thuộc vào **hàng hoặc cột được bước vào**, không phụ thuộc vị trí chính xác. Vậy có những khoản chi phí nào **không thể tránh** được?
+- Để đi từ hàng `r0` tới hàng `r1`, mọi đường đi phải bước vào **mỗi hàng nằm giữa** (sau `r0`, tính cả `r1`) ít nhất một lần, bằng một bước dọc. Tương tự cho các cột. Đó là chi phí tối thiểu bắt buộc.
+- Đường đi thẳng (đi dọc tới `r1`, rồi đi ngang tới `c1`) trả **đúng mỗi khoản bắt buộc một lần** và không trả gì thêm. Mọi bước đi vòng chỉ cộng thêm chi phí không âm. Vậy đường thẳng là tối ưu.
+- **Bài học lớn:** trước khi dùng thuật toán đồ thị nặng, hãy xem cấu trúc chi phí có cho phép **tách độc lập** từng chiều không.
+
+### Kiến thức cần có trước
+
+- Lập luận chặn dưới: chỉ ra chi phí tối thiểu bắt buộc, rồi chỉ ra một lời giải đạt đúng chặn đó.
+- Tham lam trên lưới, tách chiều dọc và chiều ngang (xem [62. Unique Paths](10-quy-hoach-dong.md#p0062) cho cách nhìn tách hai chiều).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `startPos = [1, 0]`, `homePos = [2, 3]`, `rowCosts = [5, 4, 3]`, `colCosts = [8, 2, 6, 7]`:
+
+```mermaid
+flowchart LR
+    S["(1, 0)"] -- "xuống hàng 2: +3" --> A["(2, 0)"]
+    A -- "sang cột 1: +2" --> B["(2, 1)"]
+    B -- "sang cột 2: +6" --> C["(2, 2)"]
+    C -- "sang cột 3: +7" --> H(["(2, 3) tổng 18"])
+```
+
+Vì sao không có đường nào rẻ hơn:
+
+```mermaid
+flowchart TD
+    P["Mọi đường từ (r0, c0) đến (r1, c1)"] --> R["Phải bước vào mỗi hàng giữa r0 và r1<br/>ít nhất một lần"]
+    P --> C["Phải bước vào mỗi cột giữa c0 và c1<br/>ít nhất một lần"]
+    R --> LB["Chặn dưới = tổng rowCosts các hàng đó<br/>+ tổng colCosts các cột đó"]
+    C --> LB
+    LB --> ST(["Đường thẳng đạt đúng chặn dưới<br/>nên là tối ưu"])
+```
+
+### Các bước giải
+
+1. Đặt `r = startPos[0]`. Trong khi `r != homePos[0]`: bước `r` một đơn vị về phía `homePos[0]` và cộng `rowCosts[r]`.
+2. Đặt `c = startPos[1]`. Trong khi `c != homePos[1]`: bước `c` một đơn vị về phía `homePos[1]` và cộng `colCosts[c]`.
+3. Trả về tổng. Hàng và cột xuất phát không bị tính phí.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + n), nhiều nhất duyệt hết số hàng và số cột.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Chặn dưới + lời giải đạt chặn** là cách chứng minh tối ưu gọn gàng nhất cho nhiều bài tham lam.
+- Không phải bài lưới có chi phí nào cũng cần Dijkstra: khi chi phí tách được theo từng chiều, đáp án là tổng đơn giản.
+- Chú ý chiều đi: robot có thể phải đi lên hoặc sang trái, nên bước là `+1` hoặc `-1`; ô xuất phát không được tính, ô nhà thì có.
+- Điều kiện "chi phí không âm" là then chốt; nếu có chi phí âm, đi vòng có thể có lợi.
+
+### Bài nâng cao gợi ý
+
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064): đường đi chi phí nhỏ nhất trên lưới khi chỉ đi phải/xuống, cần quy hoạch động.
+- [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631): chi phí phụ thuộc cặp ô liền kề, phải dùng Dijkstra hoặc tìm nhị phân.
+- [2120. Execution of All Suffix Instructions Staying in a Grid](https://leetcode.com/problems/execution-of-all-suffix-instructions-staying-in-a-grid/): mô phỏng robot trên lưới theo chuỗi lệnh.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p2099"></a>2099. Find Subsequence of Length K With the Largest Sum
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-subsequence-of-length-k-with-the-largest-sum/) · [Lời giải 4 ngôn ngữ](../../easy/2099-find-subsequence-of-length-k-with-the-largest-sum/)
+
+### Bài toán hỏi gì
+
+Chọn ra `k` phần tử của một mảng, giữ nguyên thứ tự xuất hiện của chúng, sao cho tổng lớn nhất. Trả về các phần tử đã chọn; nếu có nhiều cách chọn tốt nhất thì cách nào cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi dãy con độ dài `k`, có `C(n, k)` dãy. Quá nhiều.
+- **Câu hỏi mở khoá:** điều kiện "giữ thứ tự" có thực sự **hạn chế** việc chọn không? Không: dãy con được phép bỏ qua bất kỳ phần tử nào, nên **mọi** tập `k` vị trí đều là một dãy con hợp lệ. Thứ tự chỉ ảnh hưởng tới cách **in** kết quả, không ảnh hưởng tới việc **chọn**.
+- Vậy tổng lớn nhất đến từ `k` giá trị lớn nhất. Việc còn lại là nhớ **vị trí** của chúng để xếp lại đúng thứ tự gốc.
+- **Kỹ thuật:** sắp xếp các **chỉ số** theo giá trị giảm dần, lấy `k` chỉ số đầu, sắp các chỉ số đó tăng dần rồi đọc giá trị. Ghi chỉ số thay vì giá trị là chìa khoá để không mất thông tin thứ tự.
+
+### Kiến thức cần có trước
+
+- Dãy con (subsequence) khác đoạn con (subarray): dãy con được bỏ phần tử, đoạn con phải liền nhau.
+- Sắp xếp với khoá tuỳ chỉnh (sắp chỉ số theo giá trị).
+- Tuỳ chọn: hàng đợi ưu tiên (heap) để lấy `k` phần tử lớn nhất.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [-1, -2, 3, 4]`, `k = 3`:
+
+```mermaid
+flowchart LR
+    A["Chỉ số 0..3<br/>giá trị -1, -2, 3, 4"] --> B["Sắp theo giá trị giảm<br/>chỉ số 3, 2, 0, 1"]
+    B --> C["Lấy 3 chỉ số đầu<br/>3, 2, 0"]
+    C --> D["Sắp lại tăng dần<br/>0, 2, 3"]
+    D --> R(["[-1, 3, 4]"])
+```
+
+Hai giai đoạn tách biệt: **chọn** theo giá trị, **xuất** theo vị trí.
+
+```mermaid
+flowchart TD
+    Q["Dãy con độ dài k"] --> P{"Thứ tự có giới hạn<br/>việc chọn không?"}
+    P -- "không: bỏ phần tử tuỳ ý" --> S["Chọn k giá trị lớn nhất"]
+    S --> O["Giữ chỉ số để xuất<br/>theo thứ tự gốc"]
+```
+
+### Các bước giải
+
+1. Tạo danh sách chỉ số `0..n-1`, sắp theo `nums[i]` giảm dần.
+2. Giữ `k` chỉ số đầu tiên.
+3. Sắp các chỉ số đó tăng dần.
+4. Trả về `nums[i]` cho từng chỉ số đã giữ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp. Dùng min-heap kích thước `k` thì còn O(n log k).
+- **Bộ nhớ:** O(n) cho mảng chỉ số.
+
+### Sau bài này bạn nên biết
+
+- **Hỏi xem ràng buộc có thật sự ràng buộc không:** "giữ thứ tự" nghe như khó, nhưng với dãy con nó gần như vô hại. Nhiều bài dễ hơn vẻ ngoài vì lý do này.
+- **Sắp chỉ số, đừng sắp giá trị** khi sau đó còn cần vị trí gốc; đây là mẹo dùng lại rất nhiều.
+- **Top-k:** sắp xếp (O(n log n)), heap kích thước `k` (O(n log k)), hoặc quickselect (trung bình O(n)) đều dùng được; chọn theo kích thước dữ liệu.
+- Khi có giá trị bằng nhau, nhiều đáp án cùng đúng; kiểm thử phải kiểm tra tính chất (độ dài `k`, là dãy con, đạt tổng lớn nhất).
+
+### Bài nâng cao gợi ý
+
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): tìm phần tử lớn thứ `k`, nền tảng của heap và quickselect.
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): top-k nhưng theo tần suất, kết hợp bảng băm với heap.
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973): top-k theo một khoá tự định nghĩa (khoảng cách).
+
+### Bài liên quan (cùng tag)
+
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](#p0621) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [1338. Reduce Array Size to The Half](#p1338) (Array, Hash Table, Heap (Priority Queue), Sorting)
