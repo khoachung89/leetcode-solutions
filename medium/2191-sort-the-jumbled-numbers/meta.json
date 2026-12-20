@@ -1,0 +1,8 @@
+{
+  "id": 2191,
+  "title": "Sort the Jumbled Numbers",
+  "slug": "sort-the-jumbled-numbers",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting"],
+  "technique": "Precompute mapped keys, then stable sort"
+}

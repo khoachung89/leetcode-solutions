@@ -1,0 +1,8 @@
+{
+  "id": 2197,
+  "title": "Replace Non-Coprime Numbers in Array",
+  "slug": "replace-non-coprime-numbers-in-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Stack", "Number Theory", "Least Common Multiple", "Greatest Common Divisor"],
+  "technique": "Stack merging with gcd/lcm"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2193,
+  "title": "Minimum Number of Moves to Make Palindrome",
+  "slug": "minimum-number-of-moves-to-make-palindrome",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Greedy", "Binary Indexed Tree"],
+  "technique": "Greedy two pointers: fix the outer pair, bubble the partner"
+}

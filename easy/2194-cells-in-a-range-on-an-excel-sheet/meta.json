@@ -1,0 +1,8 @@
+{
+  "id": 2194,
+  "title": "Cells in a Range on an Excel Sheet",
+  "slug": "cells-in-a-range-on-an-excel-sheet",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Nested loops over column and row characters"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2190,
+  "title": "Most Frequent Number Following Key In an Array",
+  "slug": "most-frequent-number-following-key-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Count the successors of key with a hash map"
+}
