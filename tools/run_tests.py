@@ -94,6 +94,14 @@ TYPES (arguments and return values; anything else is plain JSON)
                    too many guesses, or you did not find the secret word." A call past allowedGuesses
                    throws at once (the case fails fast). Bad input (secret not in words, repeated words,
                    unequal lengths, allowedGuesses < 1) fails the case.
+  MountainArray    whole input ("types": {"input": "MountainArray"}, LeetCode 1095): [target, arr] ->
+                   calls the function with (target, mountainArr), where mountainArr is LeetCode's
+                   MountainArray (tools/structures in every language; C# Get/Length, aliases get/length)
+                   over arr: get(index) returns arr[index], length() its length. arr must be a mountain
+                   (at least 3 integers, strictly rising to a peak inside it, then strictly falling), else
+                   the case fails. get calls are counted: the 101st (LeetCode's limit is 100) throws at
+                   once, and so does an index outside arr; length() is free. The result is the return
+                   value, judged as usual.
 
 DESIGN TYPES ("design": true)
   "types": {"ctor": [type, ...], "methods": {"name": {"args": [type, ...], "return": type}}}
@@ -176,6 +184,14 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    children, swapped, make the preorder equal voyage, in any order;
                                    [-1] only when impossible (971)
       ["noTripleRun", a, b]        a string of exactly a 'a's and b 'b's without "aaa" or "bbb" (984)
+      ["cellsByDistance", rows, cols, rCenter, cCenter]  every cell [r, c] of the grid exactly once,
+                                   Manhattan distances to (rCenter, cCenter) never decreasing (1030)
+      ["gardenColors", n, paths]   n values, each in 1..4, the two (1-based) ends of every path
+                                   different (1042)
+      ["noAdjacentEqualList", nums]  a permutation of the integer list nums with no two equal
+                                   neighbours (1054; for strings use noAdjacentEqual)
+      ["shortestSupersequence", a, b]  a string with a and b as subsequences and length
+                                   len(a) + len(b) - LCS(a, b) (1092)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -466,6 +482,9 @@ def _py_run_case(mod, spec, tc):
         words, secret, allowed = copy.deepcopy(tc["input"])
         master = S.Master(list(words), secret, allowed)
         args, arg_types = [words, master], [None, "Ignored"]
+    elif whole == "MountainArray":
+        target, arr = copy.deepcopy(tc["input"])
+        args, arg_types = [target, S.MountainArray(arr)], [None, "Ignored"]
     else:
         args = _py_build_args(copy.deepcopy(tc["input"]), arg_types, ctx)
     ret = getattr(mod.Solution(), spec["function"])(*args)
@@ -1169,6 +1188,90 @@ def _v_no_triple_run(got, params, sigmas):
     return None
 
 
+def _v_cells_by_distance(got, params, sigmas):
+    """[rows, cols, rCenter, cCenter]: every cell [r, c] of a rows x cols grid exactly once, in an
+    order whose Manhattan distances to (rCenter, cCenter) never decrease; ties in any order (1030)."""
+    rows, cols, rc, cc = params
+    if not (isinstance(got, list) and all(
+            isinstance(p, list) and len(p) == 2 and all(isinstance(x, int) and not isinstance(x, bool) for x in p)
+            for p in got)):
+        return f"got {_short(got)}, want a list of cells [r, c]"
+    if len(got) != rows * cols:
+        return f"got {len(got)} cells, want {rows * cols} (every cell of the {rows} x {cols} grid once)"
+    seen = set()
+    for i, (r, c) in enumerate(got):
+        if not (0 <= r < rows and 0 <= c < cols):
+            return f"cell {[r, c]} at index {i} is outside the {rows} x {cols} grid"
+        if (r, c) in seen:
+            return f"cell {[r, c]} at index {i} appears twice"
+        seen.add((r, c))
+    prev = None
+    for i, (r, c) in enumerate(got):
+        d = abs(r - rc) + abs(c - cc)
+        if prev is not None and d < prev:
+            return (f"cell {[r, c]} at index {i} is at distance {d} from {[rc, cc]}, "
+                    f"closer than the cell before it (distance {prev})")
+        prev = d
+    return None
+
+
+def _v_garden_colors(got, params, sigmas):
+    """[n, paths]: a list of n flower types, each in 1..4, in which the two gardens of every path
+    (1-based [x, y]) get different types (1042)."""
+    n, paths = params
+    why = _int_list(got)
+    if why:
+        return why
+    if len(got) != n:
+        return f"got {len(got)} values, want one per garden ({n})"
+    for i, x in enumerate(got):
+        if not 1 <= x <= 4:
+            return f"got {_short(got)}: garden {i + 1} has type {x}, want 1..4"
+    for x, y in paths:
+        if got[x - 1] == got[y - 1]:
+            return f"got {_short(got)}: gardens {x} and {y} share a path and both have type {got[x - 1]}"
+    return None
+
+
+def _v_no_adjacent_equal_list(got, params, sigmas):
+    """[nums]: a permutation of the integer list nums with no two equal neighbours (1054; the input
+    always allows one, so there is no impossible case). For strings use noAdjacentEqual."""
+    (nums,) = params
+    why = _permutation_of(got, nums, f"nums = {_short(nums)}")
+    if why:
+        return why
+    for i in range(1, len(got)):
+        if got[i] == got[i - 1]:
+            return f"got {_short(got)}: equal neighbours {got[i]} at index {i - 1} and {i}"
+    return None
+
+
+def _is_subsequence(a, s):
+    it = iter(s)
+    return all(ch in it for ch in a)
+
+
+def _v_shortest_supersequence(got, params, sigmas):
+    """[a, b]: a string that has both a and b as subsequences and whose length is
+    len(a) + len(b) - LCS(a, b), the shortest possible (1092; LCS by the O(len(a) * len(b)) DP)."""
+    a, b = params
+    if not isinstance(got, str):
+        return f"got {_short(got)}, want a string"
+    for name, w in (("a", a), ("b", b)):
+        if not _is_subsequence(w, got):
+            return f"got {_short(got)}: {name} = {_short(w)} is not a subsequence of it"
+    prev = [0] * (len(b) + 1)
+    for x in a:
+        cur = [0] * (len(b) + 1)
+        for j, y in enumerate(b):
+            cur[j + 1] = prev[j] + 1 if x == y else max(prev[j + 1], cur[j])
+        prev = cur
+    want = len(a) + len(b) - prev[-1]
+    if len(got) != want:
+        return f"got {_short(got)} of length {len(got)}, but the shortest common supersequence has length {want}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -1186,6 +1289,10 @@ VALIDATORS = {  # name -> (function, number of params)
     "pancakeFlips": (_v_pancake_flips, 1),
     "flipMatchVoyage": (_v_flip_match_voyage, 2),
     "noTripleRun": (_v_no_triple_run, 2),
+    "cellsByDistance": (_v_cells_by_distance, 4),
+    "gardenColors": (_v_garden_colors, 2),
+    "noAdjacentEqualList": (_v_no_adjacent_equal_list, 1),
+    "shortestSupersequence": (_v_shortest_supersequence, 2),
 }
 
 

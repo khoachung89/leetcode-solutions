@@ -623,3 +623,46 @@ class Master:
     def verdict(self) -> str:
         """LeetCode's judge message: found when the secret was guessed within allowedGuesses."""
         return MASTER_FOUND if self.found else MASTER_NOT_FOUND
+
+
+MOUNTAIN_GET_LIMIT = 100
+
+
+class MountainArray:
+    """LeetCode 1095's MountainArray: get(index) returns the element at index, length() the number of
+    elements. The harness builds it from the input [target, arr]; arr must be a mountain (at least 3
+    integers, strictly rising to a peak that is not at either end, then strictly falling). get calls
+    are counted, and the call past the limit (LeetCode's 100) raises at once, so a linear scan fails
+    fast; an index outside the array raises too. length() is free."""
+
+    def __init__(self, arr, limit=MOUNTAIN_GET_LIMIT):
+        check_mountain(arr)
+        self._arr = list(arr)
+        self.limit = limit
+        self.calls = 0
+
+    def get(self, index: int) -> int:
+        self.calls += 1
+        if self.calls > self.limit:  # stop at once instead of letting a linear scan run
+            raise RuntimeError(f"MountainArray.get called more than {self.limit} times")
+        if not isinstance(index, int) or isinstance(index, bool) or not 0 <= index < len(self._arr):
+            raise IndexError(f"MountainArray.get({index!r}): index outside 0..{len(self._arr) - 1}")
+        return self._arr[index]
+
+    def length(self) -> int:
+        return len(self._arr)
+
+
+def check_mountain(arr):
+    """Raise ValueError unless arr is a mountain array (LeetCode 852 / 1095)."""
+    if not isinstance(arr, list) or len(arr) < 3 or not all(
+            isinstance(x, int) and not isinstance(x, bool) for x in arr):
+        raise ValueError("MountainArray: arr must be a list of at least 3 integers")
+    i = 0
+    while i + 1 < len(arr) and arr[i] < arr[i + 1]:
+        i += 1
+    peak = i
+    while i + 1 < len(arr) and arr[i] > arr[i + 1]:
+        i += 1
+    if peak == 0 or peak == len(arr) - 1 or i != len(arr) - 1:
+        raise ValueError("MountainArray: arr must rise strictly to a peak inside it, then fall strictly")

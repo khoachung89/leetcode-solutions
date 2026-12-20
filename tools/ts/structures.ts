@@ -191,3 +191,25 @@ export class Master {
     return m;
   }
 }
+
+// LeetCode 1095's MountainArray API: get(index) returns the element at index, length() the number
+// of elements. The harness supplies the object (built from [target, arr] by tools/js/structures.js);
+// the get call past LeetCode's limit of 100 throws, and so does an index outside the array.
+export class MountainArray {
+  private arr: number[];
+  limit: number;
+  calls = 0;
+  constructor(arr: number[], limit = 100) {
+    this.arr = arr.slice();
+    this.limit = limit;
+  }
+  get(index: number): number {
+    if (++this.calls > this.limit) throw new Error("MountainArray.get called more than " + this.limit + " times");
+    if (!(Number.isInteger(index) && index >= 0 && index < this.arr.length))
+      throw new Error("MountainArray.get(" + index + "): index outside 0.." + (this.arr.length - 1));
+    return this.arr[index];
+  }
+  length(): number {
+    return this.arr.length;
+  }
+}

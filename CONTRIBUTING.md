@@ -163,6 +163,15 @@ Design problems (for example LRU Cache) use a class named like the LeetCode clas
     secret was never guessed the result is `"Either you took too many guesses, or you did not find the secret word."`,
     and a call past `allowedGuesses` throws at once, so the case fails fast. An input whose secret is not in `words`,
     whose words repeat or differ in length, or whose `allowedGuesses` is below 1 fails the case.
+  - `MountainArray` (whole input, for LeetCode 1095): `"types": {"input": "MountainArray"}` with `input` written as
+    `[target, arr]`. The function is called with `(target, mountainArr)`, where `mountainArr` is LeetCode's
+    `MountainArray` over `arr` (provided in `tools/` in every language; in TypeScript
+    `import { MountainArray } from "../../tools/ts/structures"` for the type; in C# the class `MountainArray` with
+    `Get` and `Length`, aliases `get` and `length`): `get(index)` returns `arr[index]` and `length()` its length.
+    The result is the function's return value, judged as usual. `get` calls are counted: the 101st call (LeetCode's
+    limit is 100) throws at once, so a linear scan fails fast, and so does an index outside `arr`; `length()` is free.
+    An `arr` that is not a mountain (at least 3 integers, strictly rising to a peak inside it, then strictly falling)
+    fails the case.
   - With `inplace`, a typed argument is read back with its type after the call (a `CycleList` reads back as `[values, pos]`).
 - `judge.mode`: `exact` (default), `float`, `unordered`, `unordered_nested`,
   `inplace` (compare argument `arg` after the call, for void functions),
@@ -256,6 +265,10 @@ a malformed check (unknown name, wrong number of params) fails the case as `bad 
 | `["pancakeFlips", arr]` | a list of at most `10 * len(arr)` flip sizes, each in `1..len(arr)`, such that reversing that prefix for each one in turn sorts `arr` (969) |
 | `["flipMatchVoyage", root, voyage]` | (`root` in level order, distinct values) the values of the fewest nodes whose children, swapped, make the preorder equal `voyage`, in any order; `[-1]` only when no flips work (971). The minimal set is unique, so this is set equality with the forced flips |
 | `["noTripleRun", a, b]` | a string of exactly `a` `'a'`s and `b` `'b'`s with no `"aaa"` and no `"bbb"` (984) |
+| `["cellsByDistance", rows, cols, rCenter, cCenter]` | every cell `[r, c]` of the `rows x cols` grid exactly once, in an order whose Manhattan distances to `(rCenter, cCenter)` never decrease (ties in any order) (1030) |
+| `["gardenColors", n, paths]` | a list of `n` values, each in `1..4`, in which the two gardens of every path (1-based `[x, y]`) differ (1042) |
+| `["noAdjacentEqualList", nums]` | a permutation of the integer list `nums` with no two equal neighbours (1054; for a string use `noAdjacentEqual`) |
+| `["shortestSupersequence", a, b]` | a string that has both `a` and `b` as subsequences and the shortest possible length, `len(a) + len(b) - LCS(a, b)` (1092) |
 
 Example (753): `{"input": [2, 2], "output": {"$check": ["deBruijn", 2, 2]}}`; in a design case (710):
 `"output": [null, {"$check": ["uniformInts", 0, 999999999, [0, 5]]}]`.

@@ -248,3 +248,42 @@ public class Master
     // LeetCode's judge message: found when the secret was guessed within allowedGuesses.
     public string Verdict() => IsFound ? Found : NotFound;
 }
+
+// LeetCode 1095's MountainArray: Get(index) (get also works) returns the element at index, Length()
+// (length also works) the number of elements. The harness builds it from the input [target, arr]; arr
+// must be a mountain. Get calls are counted: the call past the limit (LeetCode's 100) throws at once,
+// and so does an index outside the array. Length is free.
+public class MountainArray
+{
+    public const int GetLimit = 100;
+    private readonly int[] arr;
+    public readonly int Limit;
+    public int Calls;
+
+    public MountainArray(int[] arr, int limit = GetLimit)
+    {
+        if (arr == null || arr.Length < 3) throw new Exception("MountainArray: arr must be a list of at least 3 integers");
+        int i = 0;
+        while (i + 1 < arr.Length && arr[i] < arr[i + 1]) i++;
+        int peak = i;
+        while (i + 1 < arr.Length && arr[i] > arr[i + 1]) i++;
+        if (peak == 0 || peak == arr.Length - 1 || i != arr.Length - 1)
+            throw new Exception("MountainArray: arr must rise strictly to a peak inside it, then fall strictly");
+        this.arr = (int[])arr.Clone();
+        Limit = limit;
+    }
+
+    public int Get(int index)
+    {
+        if (++Calls > Limit) throw new Exception($"MountainArray.get called more than {Limit} times");
+        if (index < 0 || index >= arr.Length)
+            throw new Exception($"MountainArray.get({index}): index outside 0..{arr.Length - 1}");
+        return arr[index];
+    }
+
+    public int get(int index) => Get(index);
+
+    public int Length() => arr.Length;
+
+    public int length() => Length();
+}

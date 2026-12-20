@@ -1,0 +1,8 @@
+{
+  "id": 1030,
+  "title": "Matrix Cells in Distance Order",
+  "slug": "matrix-cells-in-distance-order",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Geometry", "Sorting", "Matrix"],
+  "technique": "Bucket sort by distance"
+}

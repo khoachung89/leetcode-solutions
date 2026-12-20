@@ -1,0 +1,8 @@
+{
+  "id": 1042,
+  "title": "Flower Planting With No Adjacent",
+  "slug": "flower-planting-with-no-adjacent",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory", "Graph Coloring"],
+  "technique": "Greedy graph coloring"
+}

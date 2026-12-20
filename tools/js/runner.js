@@ -275,6 +275,11 @@ function runCase(mod, spec, tc) {
     if (typeof fn !== "function") throw new Error("function not exported: " + spec.function);
     fn(words, master); // findSecretWord returns nothing: the result is LeetCode's verdict
     return { ret: master.verdict(), args: [words, null] };
+  } else if (types.input === "MountainArray") {
+    // LeetCode 1095: [target, arr] -> findInMountainArray(target, mountainArr)
+    const [target, arr] = JSON.parse(JSON.stringify(tc.input));
+    args = [target, new S.MountainArray(arr)];
+    argTypes = [null, "Ignored"];
   } else {
     args = buildArgs(JSON.parse(JSON.stringify(tc.input)), argTypes, ctx, null);
   }

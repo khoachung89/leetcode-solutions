@@ -563,7 +563,46 @@ class Master {
   }
 }
 
+const MOUNTAIN_GET_LIMIT = 100;
+
+// Throws unless arr is a mountain array (LeetCode 852 / 1095): at least 3 integers, strictly rising
+// to a peak that is not at either end, then strictly falling.
+function checkMountain(arr) {
+  if (!Array.isArray(arr) || arr.length < 3 || !arr.every((x) => Number.isInteger(x)))
+    throw new Error("MountainArray: arr must be a list of at least 3 integers");
+  let i = 0;
+  while (i + 1 < arr.length && arr[i] < arr[i + 1]) i++;
+  const peak = i;
+  while (i + 1 < arr.length && arr[i] > arr[i + 1]) i++;
+  if (peak === 0 || peak === arr.length - 1 || i !== arr.length - 1)
+    throw new Error("MountainArray: arr must rise strictly to a peak inside it, then fall strictly");
+}
+
+// LeetCode 1095's MountainArray: get(index) returns the element at index, length() the number of
+// elements. get calls are counted; the call past the limit (LeetCode's 100) throws at once, and so
+// does an index outside the array. length() is free.
+class MountainArray {
+  constructor(arr, limit = MOUNTAIN_GET_LIMIT) {
+    checkMountain(arr);
+    this._arr = arr.slice();
+    this.limit = limit;
+    this.calls = 0;
+  }
+  get(index) {
+    // stop at once instead of letting a linear scan run
+    if (++this.calls > this.limit) throw new Error("MountainArray.get called more than " + this.limit + " times");
+    if (!(Number.isInteger(index) && index >= 0 && index < this._arr.length))
+      throw new Error("MountainArray.get(" + index + "): index outside 0.." + (this._arr.length - 1));
+    return this._arr[index];
+  }
+  length() {
+    return this._arr.length;
+  }
+}
+
 module.exports = {
+  MountainArray,
+  checkMountain,
   Master,
   Employee,
   buildEmployees,

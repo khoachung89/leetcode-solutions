@@ -1,0 +1,8 @@
+{
+  "id": 1092,
+  "title": "Shortest Common Supersequence",
+  "slug": "shortest-common-supersequence",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Longest Common Subsequence"],
+  "technique": "LCS table and reconstruction"
+}
