@@ -1,0 +1,12 @@
+{
+  "function": "countElements",
+  "cases": [
+    {"input": [[11, 7, 2, 15]], "output": 2},
+    {"input": [[-3, 3, 3, 90]], "output": 2},
+    {"input": [[5]], "output": 0},
+    {"input": [[4, 4, 4, 4]], "output": 0},
+    {"input": [[1, 2]], "output": 0},
+    {"input": [[1, 1, 2, 2, 3, 3]], "output": 2},
+    {"input": [[-100000, 0, 100000, -100000, 100000]], "output": 1}
+  ]
+}

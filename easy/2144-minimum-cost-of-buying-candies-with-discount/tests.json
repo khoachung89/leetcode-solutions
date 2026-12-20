@@ -1,0 +1,12 @@
+{
+  "function": "minimumCost",
+  "cases": [
+    {"input": [[1, 2, 3]], "output": 5},
+    {"input": [[6, 5, 7, 9, 2, 2]], "output": 23},
+    {"input": [[5, 5]], "output": 10},
+    {"input": [[7]], "output": 7},
+    {"input": [[4, 4, 4, 4, 4, 4]], "output": 16},
+    {"input": [[1, 100, 50, 2, 3, 99, 1]], "output": 205},
+    {"input": [[100, 100, 100]], "output": 200}
+  ]
+}
