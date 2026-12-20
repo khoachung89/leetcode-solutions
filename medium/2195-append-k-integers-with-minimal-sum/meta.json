@@ -1,0 +1,8 @@
+{
+  "id": 2195,
+  "title": "Append K Integers With Minimal Sum",
+  "slug": "append-k-integers-with-minimal-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy", "Sorting"],
+  "technique": "Sort distinct values and slide the 1..k window (arithmetic series)"
+}

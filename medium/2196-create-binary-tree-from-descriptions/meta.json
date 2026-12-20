@@ -1,0 +1,8 @@
+{
+  "id": 2196,
+  "title": "Create Binary Tree From Descriptions",
+  "slug": "create-binary-tree-from-descriptions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Tree", "Binary Tree"],
+  "technique": "Hash map of nodes; root is the parent that is never a child"
+}
