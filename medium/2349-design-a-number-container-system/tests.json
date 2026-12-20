@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["NumberContainers", "find", "change", "change", "change", "change", "find", "change", "find"],
+     "args": [[], [10], [2, 10], [1, 10], [3, 10], [5, 10], [10], [1, 20], [10]],
+     "output": [null, -1, null, null, null, null, 1, null, 2]},
+    {"ops": ["NumberContainers", "find"],
+     "args": [[], [7]],
+     "output": [null, -1]},
+    {"ops": ["NumberContainers", "change", "find", "change", "find", "find", "change", "find", "find"],
+     "args": [[], [4, 1], [1], [4, 2], [1], [2], [4, 1], [1], [2]],
+     "output": [null, null, 4, null, -1, 4, null, 4, -1]},
+    {"ops": ["NumberContainers", "change", "change", "change", "find", "change", "find", "change", "find"],
+     "args": [[], [1000000000, 1000000000], [1, 5], [1, 5], [5], [1, 6], [5], [7, 5], [1000000000]],
+     "output": [null, null, null, null, 1, null, -1, null, 1000000000]},
+    {"ops": ["NumberContainers", "change", "change", "change", "change", "find", "change", "find", "change", "find"],
+     "args": [[], [3, 8], [2, 8], [1, 9], [2, 9], [8], [3, 9], [9], [1, 8], [8]],
+     "output": [null, null, null, null, null, 3, null, 1, null, 1]}
+  ]
+}

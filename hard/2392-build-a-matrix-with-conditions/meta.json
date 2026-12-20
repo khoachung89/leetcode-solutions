@@ -1,0 +1,8 @@
+{
+  "id": 2392,
+  "title": "Build a Matrix With Conditions",
+  "slug": "build-a-matrix-with-conditions",
+  "difficulty": "Hard",
+  "tags": ["Array", "Graph Theory", "Topological Sort", "Matrix", "Directed Acyclic Graph"],
+  "technique": "Two independent topological sorts (rows and columns)"
+}

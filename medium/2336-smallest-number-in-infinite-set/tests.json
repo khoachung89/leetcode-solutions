@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["SmallestInfiniteSet", "addBack", "popSmallest", "popSmallest", "popSmallest", "addBack", "popSmallest", "popSmallest", "popSmallest"],
+     "args": [[], [2], [], [], [], [1], [], [], []],
+     "output": [null, null, 1, 2, 3, null, 1, 4, 5]},
+    {"ops": ["SmallestInfiniteSet", "popSmallest", "popSmallest"],
+     "args": [[], [], []],
+     "output": [null, 1, 2]},
+    {"ops": ["SmallestInfiniteSet", "popSmallest", "popSmallest", "popSmallest", "addBack", "addBack", "addBack", "popSmallest", "popSmallest", "popSmallest", "popSmallest"],
+     "args": [[], [], [], [], [3], [1], [3], [], [], [], []],
+     "output": [null, 1, 2, 3, null, null, null, 1, 3, 4, 5]},
+    {"ops": ["SmallestInfiniteSet", "addBack", "addBack", "popSmallest", "popSmallest", "popSmallest"],
+     "args": [[], [1000], [1], [], [], []],
+     "output": [null, null, null, 1, 2, 3]},
+    {"ops": ["SmallestInfiniteSet", "popSmallest", "addBack", "popSmallest", "addBack", "addBack", "popSmallest", "popSmallest"],
+     "args": [[], [], [1], [], [1], [1], [], []],
+     "output": [null, 1, null, 1, null, null, 1, 2]}
+  ]
+}

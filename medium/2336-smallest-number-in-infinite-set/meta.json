@@ -1,0 +1,8 @@
+{
+  "id": 2336,
+  "title": "Smallest Number in Infinite Set",
+  "slug": "smallest-number-in-infinite-set",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Design", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Counter for the untouched tail plus a min-heap of added-back numbers"
+}

@@ -273,6 +273,10 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["archeryPlan", numArrows, aliceArrows]  12 non-negative counts summing to numArrows whose score
                                    (k summed over the sections k where got[k] > aliceArrows[k]) is the
                                    largest possible (the validator tries all 2^12 winning sets) (2212)
+      ["conditionMatrix", k, rowConditions, colConditions]  a k x k matrix holding each of 1..k once
+                                   and 0 elsewhere, every [above, below] pair in strictly higher / lower
+                                   rows and every [left, right] pair in strictly lower / higher columns;
+                                   [] exactly when the row or the column conditions hold a cycle (2392)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -2041,6 +2045,48 @@ def _v_archery_plan(got, params, sigmas):
     return None
 
 
+def _v_condition_matrix(got, params, sigmas):
+    """[k, rowConditions, colConditions]: a k x k matrix holding each of 1..k exactly once and 0
+    everywhere else, in which every [above, below] of rowConditions has above in a strictly higher
+    row than below and every [left, right] of colConditions has left in a strictly lower column than
+    right; [] exactly when no such matrix exists, which the validator decides itself: the row graph and
+    the column graph on 1..k must both be acyclic (2392)."""
+    k, row_cond, col_cond = params
+    nodes = range(1, k + 1)
+    for what, conds in (("rowConditions", row_cond), ("colConditions", col_cond)):
+        for pair in conds:
+            if not (isinstance(pair, list) and len(pair) == 2 and all(1 <= v <= k for v in pair)):
+                raise ValueError(f"{what} holds {pair!r}, want a pair of values in 1..{k}")
+    cyclic = [what for what, conds in (("rowConditions", row_cond), ("colConditions", col_cond))
+              if _topo_order(nodes, [tuple(c) for c in conds]) is None]
+    if cyclic:
+        return None if got == [] else f"got {_short(got)}, want [] ({' and '.join(cyclic)} hold a cycle)"
+    if not (isinstance(got, list) and len(got) == k and all(_int_list(r) is None and len(r) == k for r in got)):
+        return f"got {_short(got)}, want {k} rows of {k} integers"
+    where = {}
+    for r, row in enumerate(got):
+        for c, v in enumerate(row):
+            if v == 0:
+                continue
+            if not 1 <= v <= k:
+                return f"got {_short(got)}: row {r}, column {c} holds {v}, want 0 or a value in 1..{k}"
+            if v in where:
+                return f"got {_short(got)}: {v} stands at {list(where[v])} and again at [{r}, {c}]"
+            where[v] = (r, c)
+    missing = [v for v in nodes if v not in where]
+    if missing:
+        return f"got {_short(got)}: {missing[0]} is missing"
+    for a, b in row_cond:
+        if where[a][0] >= where[b][0]:
+            return (f"got {_short(got)}: {a} (row {where[a][0]}) must be in a row above {b} "
+                    f"(row {where[b][0]})")
+    for a, b in col_cond:
+        if where[a][1] >= where[b][1]:
+            return (f"got {_short(got)}: {a} (column {where[a][1]}) must be in a column left of {b} "
+                    f"(column {where[b][1]})")
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -2088,6 +2134,7 @@ VALIDATORS = {  # name -> (function, number of params)
     "recoveredArray": (_v_recovered_array, 1),
     "maxEvenSplit": (_v_max_even_split, 1),
     "archeryPlan": (_v_archery_plan, 2),
+    "conditionMatrix": (_v_condition_matrix, 3),
 }
 
 

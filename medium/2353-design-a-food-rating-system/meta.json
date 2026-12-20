@@ -1,0 +1,8 @@
+{
+  "id": 2353,
+  "title": "Design a Food Rating System",
+  "slug": "design-a-food-rating-system",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Design", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Per-cuisine max-heaps with lazy deletion"
+}

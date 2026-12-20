@@ -1,0 +1,8 @@
+{
+  "id": 2349,
+  "title": "Design a Number Container System",
+  "slug": "design-a-number-container-system",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Design", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Per-number min-heaps of indexes with lazy deletion"
+}
