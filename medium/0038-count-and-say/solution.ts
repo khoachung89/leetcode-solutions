@@ -1,0 +1,15 @@
+export function countAndSay(n: number): string {
+  let s = "1";
+  for (let step = 1; step < n; step++) {
+    const parts: string[] = [];
+    for (let i = 0; i < s.length; ) {
+      // extend j over the run of equal digits starting at i
+      let j = i;
+      while (j < s.length && s[j] === s[i]) j++;
+      parts.push(String(j - i), s[i]);
+      i = j;
+    }
+    s = parts.join("");
+  }
+  return s;
+}

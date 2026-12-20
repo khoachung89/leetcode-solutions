@@ -1,0 +1,8 @@
+{
+  "id": 37,
+  "title": "Sudoku Solver",
+  "slug": "sudoku-solver",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Backtracking", "Matrix", "Algorithm X", "Dancing Links"],
+  "technique": "Backtracking with bitmask candidates, filling the most constrained cell first"
+}

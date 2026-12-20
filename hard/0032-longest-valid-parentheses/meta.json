@@ -1,0 +1,8 @@
+{
+  "id": 32,
+  "title": "Longest Valid Parentheses",
+  "slug": "longest-valid-parentheses",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Stack", "Bracket Sequences"],
+  "technique": "Stack of indices with a sentinel marking the last unmatched position"
+}

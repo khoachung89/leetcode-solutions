@@ -1,0 +1,8 @@
+{
+  "id": 27,
+  "title": "Remove Element",
+  "slug": "remove-element",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers"],
+  "technique": "Read/write two pointers, compacting kept values to the front"
+}

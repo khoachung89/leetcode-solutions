@@ -1,0 +1,13 @@
+{
+  "function": "strStr",
+  "cases": [
+    {"input": ["sadbutsad", "sad"], "output": 0},
+    {"input": ["leetcode", "leeto"], "output": -1},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["abc", "c"], "output": 2},
+    {"input": ["aaa", "aaaa"], "output": -1},
+    {"input": ["mississippi", "issip"], "output": 4},
+    {"input": ["aabaaabaaac", "aabaaac"], "output": 4},
+    {"input": ["ababcabab", "abab"], "output": 0}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 29,
+  "title": "Divide Two Integers",
+  "slug": "divide-two-integers",
+  "difficulty": "Medium",
+  "tags": ["Math", "Bit Manipulation"],
+  "technique": "Repeated doubling of the divisor, computed in negative numbers to avoid overflow"
+}
