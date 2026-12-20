@@ -108,6 +108,8 @@ flowchart TD
 | 671 | [Second Minimum Node In a Binary Tree](#p0671) | Dễ | DFS that stops at the first value above the root's minimum on each path |
 | 687 | [Longest Univalue Path](#p0687) | Trung bình | Post-order DFS returning one-sided arm length |
 | 700 | [Search in a Binary Search Tree](#p0700) | Dễ | Walk down the BST, one side per step |
+| 701 | [Insert into a Binary Search Tree](#p0701) | Trung bình | Walk down the BST and attach a new leaf at the empty spot |
+| 783 | [Minimum Distance Between BST Nodes](#p0783) | Dễ | In-order traversal, compare neighbours |
 
 ---
 
@@ -1481,7 +1483,7 @@ flowchart LR
 - [102. Binary Tree Level Order Traversal](#p0102): duyệt theo tầng đầy đủ, nền tảng của kỹ thuật BFS dùng ở bài này.
 - [112. Path Sum](#p0112): cũng là đường từ gốc tới lá, nhưng điều kiện là tổng giá trị thay vì độ dài.
 - [199. Binary Tree Right Side View](#p0199): BFS theo tầng, lấy nút cuối cùng của mỗi tầng.
-- [752. Open the Lock](https://leetcode.com/problems/open-the-lock/): cùng tư duy "BFS dừng ở lần đầu chạm đích", nhưng trên đồ thị trạng thái.
+- [752. Open the Lock](14-do-thi-bfs-dfs.md#p0752): cùng tư duy "BFS dừng ở lần đầu chạm đích", nhưng trên đồ thị trạng thái.
 
 ### Bài liên quan (cùng tag)
 
@@ -3430,9 +3432,9 @@ Bộ kiểm thử là phép **khứ hồi**: một codec mã hóa, một codec *
 - [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Binary Tree, Breadth-First Search, Depth-First Search, Design, String, Tree)
 - [530. Minimum Absolute Difference in BST](#p0530) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [653. Two Sum IV - Input is a BST](#p0653) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [783. Minimum Distance Between BST Nodes](#p0783) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
-- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -3459,7 +3461,7 @@ Xóa nút mang một khóa cho trước khỏi cây nhị phân tìm kiếm (n�
 
 - Tính chất BST và tìm kiếm trên BST ([98. Validate Binary Search Tree](#p0098), [700. Search in a Binary Search Tree](#p0700)).
 - Thứ tự giữa và khái niệm phần tử kế tiếp / liền trước.
-- Chèn vào BST ([701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/)): thao tác ngược, dễ hơn.
+- Chèn vào BST ([701. Insert into a Binary Search Tree](#p0701)): thao tác ngược, dễ hơn.
 
 ### Ý tưởng và sơ đồ
 
@@ -3518,7 +3520,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [669. Trim a Binary Search Tree](#p0669): xóa cả một dải khóa ngoài đoạn cho trước, dùng cùng lập luận "cây con nào vẫn nằm đúng phía".
-- [701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/): thao tác ngược, luyện việc đi xuống và gắn nút.
+- [701. Insert into a Binary Search Tree](#p0701): thao tác ngược, luyện việc đi xuống và gắn nút.
 - [173. Binary Search Tree Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0173): duyệt theo phần tử kế tiếp bằng ngăn xếp, khái niệm successor xuất hiện lại.
 - [285. Inorder Successor in BST](https://leetcode.com/problems/inorder-successor-in-bst/): tìm phần tử kế tiếp của một nút bất kỳ, kể cả khi nó không có cây con phải.
 
@@ -3932,7 +3934,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [783. Minimum Distance Between BST Nodes](https://leetcode.com/problems/minimum-distance-between-bst-nodes/): cùng bài, lời giải y hệt.
+- [783. Minimum Distance Between BST Nodes](#p0783): cùng bài, lời giải y hệt.
 - [501. Find Mode in Binary Search Tree](#p0501): in-order và đếm các giá trị bằng nhau liên tiếp.
 - [230. Kth Smallest Element in a BST](#p0230): in-order và dừng ở phần tử thứ k.
 - [99. Recover Binary Search Tree](#p0099): dùng "phần tử trước" trong in-order để tìm hai nút bị đổi chỗ.
@@ -3941,10 +3943,10 @@ flowchart TD
 
 - [449. Serialize and Deserialize BST](#p0449) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [653. Two Sum IV - Input is a BST](#p0653) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [783. Minimum Distance Between BST Nodes](#p0783) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -5027,10 +5029,10 @@ flowchart TD
 
 - [449. Serialize and Deserialize BST](#p0449) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [530. Minimum Absolute Difference in BST](#p0530) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [783. Minimum Distance Between BST Nodes](#p0783) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 - [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
 - [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
-- [101. Symmetric Tree](#p0101) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -5352,7 +5354,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [450. Delete Node in a BST](#p0450): xóa một nút cụ thể, phải xử lý trường hợp nút có hai con.
-- [701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/): thao tác ngược lại, dùng cùng mẫu "trả về gốc mới".
+- [701. Insert into a Binary Search Tree](#p0701): thao tác ngược lại, dùng cùng mẫu "trả về gốc mới".
 - [538. Convert BST to Greater Tree](#p0538): thêm một bài biến đổi BST dựa trên thứ tự giá trị.
 - [108. Convert Sorted Array to Binary Search Tree](#p0108): dựng BST cân bằng từ mảng đã sắp xếp.
 
@@ -5597,7 +5599,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [701. Insert into a Binary Search Tree](https://leetcode.com/problems/insert-into-a-binary-search-tree/): đi xuống như khi tìm kiếm, gắn nút mới ở chỗ rơi khỏi cây.
+- [701. Insert into a Binary Search Tree](#p0701): đi xuống như khi tìm kiếm, gắn nút mới ở chỗ rơi khỏi cây.
 - [450. Delete Node in a BST](#p0450): tìm nút rồi xử lý ba trường hợp số con.
 - [235. Lowest Common Ancestor of a Binary Search Tree](#p0235): đi xuống cho đến khi hai giá trị tách sang hai phía.
 - [230. Kth Smallest Element in a BST](#p0230): dùng thứ tự in-order thay vì đường đi gốc-lá.
@@ -5610,3 +5612,171 @@ flowchart TD
 - [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Tree)
 - [108. Convert Sorted Array to Binary Search Tree](#p0108) (Binary Search Tree, Binary Tree, Tree)
 - [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Search Tree, Binary Tree, Tree)
+
+---
+
+## <a id="p0701"></a>701. Insert into a Binary Search Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-into-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0701-insert-into-a-binary-search-tree/)
+
+### Bài toán hỏi gì
+
+Cho gốc của một cây nhị phân tìm kiếm (BST) và một giá trị chưa có trong cây. Hãy thêm giá trị đó vào sao cho cây vẫn là BST, rồi trả về gốc. Có nhiều hình dạng cây hợp lệ; lời giải của ta dùng cách chuẩn: giá trị mới trở thành một **lá mới**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** gom mọi giá trị ra mảng, thêm giá trị mới, sắp xếp rồi dựng lại BST: O(n log n) và phá bỏ cấu trúc cây cũ. Quá đắt cho một thao tác "chèn một phần tử".
+- **Câu hỏi then chốt:** nếu ta **tìm** giá trị này trong cây (như [700. Search in a Binary Search Tree](#p0700)), chuyện gì xảy ra? Vì giá trị chưa có, đường tìm kiếm sẽ "rơi" khỏi cây tại một con trỏ rỗng. Chỗ rơi đó chính là nơi giá trị **đáng lẽ phải nằm**.
+- Tại sao gắn lá ở đó là đúng? Trên đường đi xuống, ở mỗi tổ tiên ta đã rẽ đúng phía theo phép so sánh. Vậy nút mới nằm đúng phía của **mọi** tổ tiên, nên tính chất BST được giữ mà không nút cũ nào phải di chuyển.
+- Mỗi bước chỉ đi xuống một nhánh, nên một vòng lặp với một con trỏ là đủ, không cần đệ quy.
+- Còn các cây hợp lệ khác (ví dụ đưa giá trị mới lên làm gốc rồi xếp lại)? Chúng đúng nhưng phải sửa nhiều con trỏ hơn. Chèn vào lá là cách đơn giản và là cách các cấu trúc BST thực tế vẫn làm trước khi cân bằng lại.
+
+### Kiến thức cần có trước
+
+- Định nghĩa BST và kiểm tra BST ([98. Validate Binary Search Tree](#p0098)).
+- Tìm kiếm trong BST: đi một đường từ gốc xuống ([700. Search in a Binary Search Tree](#p0700)).
+
+### Ý tưởng và sơ đồ
+
+Cây `[4, 2, 7, 1, 3]`, chèn 5: đi xuống như khi tìm 5, rơi khỏi cây ở con trái của 7.
+
+```mermaid
+flowchart TD
+    N4["4<br/>5 > 4: sang phải"] --> N7["7<br/>5 < 7: sang trái"]
+    N4 -.-> N2["2 (không cần xét)"]
+    N7 --> NEW(["con trái của 7 đang rỗng<br/>gắn lá mới 5 tại đây"])
+    N7 -.-> R7["con phải của 7"]
+```
+
+Vòng lặp ở mỗi nút:
+
+```mermaid
+flowchart TD
+    S{"root rỗng?"} -- "Có" --> RET0(["Trả về nút mới"])
+    S -- "Không" --> C["node = root"] --> Q{"val < node.val?"}
+    Q -- "Có" --> QL{"node.left rỗng?"}
+    Q -- "Không" --> QR{"node.right rỗng?"}
+    QL -- "Có" --> AL(["node.left = nút mới<br/>trả về root"])
+    QL -- "Không" --> ML["node = node.left"] --> Q
+    QR -- "Có" --> AR(["node.right = nút mới<br/>trả về root"])
+    QR -- "Không" --> MR["node = node.right"] --> Q
+```
+
+Lưu ý: ta trả về **gốc cũ**, không phải nút mới; chỉ khi cây rỗng thì nút mới mới là gốc.
+
+### Các bước giải
+
+1. Tạo nút mới chứa `val`. Nếu cây rỗng, trả về nút đó.
+2. Bắt đầu từ gốc. Nếu `val` nhỏ hơn giá trị nút hiện tại, định sang trái; ngược lại sang phải.
+3. Nếu con ở phía định đi đang rỗng, gắn nút mới vào đó và trả về gốc.
+4. Nếu không, đi xuống con đó và lặp lại bước 2.
+
+### Độ phức tạp
+
+- **Thời gian:** O(h), h là chiều cao cây: O(log n) khi cây cân bằng, O(n) khi cây lệch thành chuỗi.
+- **Bộ nhớ:** O(1) với vòng lặp (bản đệ quy tốn O(h) ngăn xếp).
+
+### Sau bài này bạn nên biết
+
+- **Chèn = tìm kiếm thất bại + gắn lá.** Mẫu "đi xuống đến chỗ rơi khỏi cây" là nền của chèn, tìm cận dưới/cận trên trong BST.
+- Khi bài nói "có nhiều đáp án hợp lệ", hãy chọn cách thay đổi ít nhất; ở đây chỉ một con trỏ bị sửa.
+- Chèn liên tục các giá trị tăng dần sẽ tạo ra một chuỗi, làm mọi thao tác thành O(n). Đó là lý do cây cân bằng (AVL, đỏ đen) tồn tại.
+- Nhớ trường hợp cây rỗng: quên nó là lỗi phổ biến nhất của bài này.
+
+### Bài nâng cao gợi ý
+
+- [450. Delete Node in a BST](#p0450): thao tác ngược lại, khó hơn vì nút bị xóa có thể có hai con.
+- [108. Convert Sorted Array to Binary Search Tree](#p0108): dựng BST cân bằng từ mảng đã sắp xếp, tránh trường hợp cây suy biến.
+- [1382. Balance a Binary Search Tree](https://leetcode.com/problems/balance-a-binary-search-tree/): cân bằng lại một BST đã lệch bằng duyệt in-order rồi dựng lại.
+- [98. Validate Binary Search Tree](#p0098): kiểm tra lại rằng cây sau khi chèn vẫn là BST hợp lệ.
+
+### Bài liên quan (cùng tag)
+
+- [95. Unique Binary Search Trees II](#p0095) (Binary Search Tree, Binary Tree, Tree)
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Tree)
+- [108. Convert Sorted Array to Binary Search Tree](#p0108) (Binary Search Tree, Binary Tree, Tree)
+- [109. Convert Sorted List to Binary Search Tree](#p0109) (Binary Search Tree, Binary Tree, Tree)
+
+---
+
+## <a id="p0783"></a>783. Minimum Distance Between BST Nodes
+
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-distance-between-bst-nodes/) · [Lời giải 4 ngôn ngữ](../../easy/0783-minimum-distance-between-bst-nodes/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân tìm kiếm có ít nhất hai nút. Tìm hiệu nhỏ nhất giữa giá trị của hai nút khác nhau bất kỳ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lấy mọi giá trị, so sánh mọi cặp: O(n²). Hoặc gom giá trị rồi sắp xếp: O(n log n). Cả hai đều bỏ phí tính chất BST.
+- **Quan sát:** trong một dãy **đã sắp xếp**, cặp có hiệu nhỏ nhất luôn là **hai phần tử kề nhau**. (Nếu `a < b < c` thì `c - a` lớn hơn cả `b - a` và `c - b`.)
+- **Câu hỏi then chốt:** làm sao có dãy sắp xếp từ BST mà không cần sắp xếp? **Duyệt trung thứ tự** (trái, gốc, phải) của BST cho ra các giá trị theo thứ tự tăng dần.
+- Vậy chỉ cần duyệt trung thứ tự, nhớ giá trị vừa thăm trước đó, và so sánh với giá trị hiện tại. Không cần lưu cả dãy.
+- Bài này giống hệt [530. Minimum Absolute Difference in BST](#p0530).
+
+### Kiến thức cần có trước
+
+- Định nghĩa BST ([98. Validate Binary Search Tree](#p0098)).
+- Duyệt trung thứ tự, cả đệ quy lẫn dùng ngăn xếp ([94. Binary Tree Inorder Traversal](#p0094)).
+
+### Ý tưởng và sơ đồ
+
+Cây `[4, 2, 6, 1, 3]`:
+
+```mermaid
+flowchart TD
+    N4["4"] --> N2["2"]
+    N4 --> N6["6"]
+    N2 --> N1["1"]
+    N2 --> N3["3"]
+```
+
+Thứ tự thăm trung thứ tự và hiệu với giá trị trước đó:
+
+```mermaid
+flowchart LR
+    V1["1<br/>(chưa có trước)"] --> V2["2<br/>hiệu 1"]
+    V2 --> V3["3<br/>hiệu 1"]
+    V3 --> V4["4<br/>hiệu 1"]
+    V4 --> V6["6<br/>hiệu 2"]
+    V6 --> R(["Nhỏ nhất: 1"])
+```
+
+Duyệt bằng ngăn xếp: đi xuống trái hết mức và đẩy các nút vào ngăn xếp; lấy nút trên đỉnh ra để "thăm"; rồi chuyển sang cây con phải của nó.
+
+### Các bước giải
+
+1. Khởi tạo `best = vô cùng`, `prev = rỗng`, ngăn xếp rỗng, `node = root`.
+2. Khi ngăn xếp còn phần tử hoặc `node` khác rỗng: đẩy `node` và đi sang trái cho tới khi rỗng.
+3. Lấy một nút ra; nếu có `prev` thì cập nhật `best = min(best, node.val - prev)`; đặt `prev = node.val`.
+4. Chuyển `node` sang con phải và lặp lại.
+5. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút được đẩy và lấy ra một lần.
+- **Bộ nhớ:** O(h) cho ngăn xếp, h là chiều cao cây.
+
+### Sau bài này bạn nên biết
+
+- **BST + duyệt trung thứ tự = dãy đã sắp xếp miễn phí.** Rất nhiều bài BST quy về "xử lý dãy tăng dần".
+- "Hiệu nhỏ nhất" trên dãy sắp xếp chỉ cần xét các cặp kề nhau.
+- Hiệu luôn không âm vì giá trị sau lớn hơn giá trị trước, không cần lấy trị tuyệt đối.
+
+### Bài nâng cao gợi ý
+
+- [530. Minimum Absolute Difference in BST](#p0530): cùng bài, luyện lại bằng đệ quy.
+- [230. Kth Smallest Element in a BST](#p0230): dừng duyệt trung thứ tự ở phần tử thứ k.
+- [501. Find Mode in Binary Search Tree](#p0501): đếm các giá trị bằng nhau liên tiếp trong dãy trung thứ tự.
+
+### Bài liên quan (cùng tag)
+
+- [449. Serialize and Deserialize BST](#p0449) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [530. Minimum Absolute Difference in BST](#p0530) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [653. Two Sum IV - Input is a BST](#p0653) (Binary Search Tree, Binary Tree, Breadth-First Search, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Search Tree, Binary Tree, Depth-First Search, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Breadth-First Search, Depth-First Search, Tree)

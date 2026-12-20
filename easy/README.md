@@ -1,6 +1,6 @@
 # Easy problems
 
-134 solved. Back to the [main index](../README.md).
+152 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -138,3 +138,21 @@
 | 696 | [Count Binary Substrings](0696-count-binary-substrings/solution.md) | Easy | Two Pointers, String | Run-length groups, add min of neighbouring runs |
 | 697 | [Degree of an Array](0697-degree-of-an-array/solution.md) | Easy | Array, Hash Table | One pass tracking first index and count per value |
 | 700 | [Search in a Binary Search Tree](0700-search-in-a-binary-search-tree/solution.md) | Easy | Tree, Binary Search Tree, Binary Tree | Walk down the BST, one side per step |
+| 703 | [Kth Largest Element in a Stream](0703-kth-largest-element-in-a-stream/solution.md) | Easy | Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream | Min-heap of size k |
+| 704 | [Binary Search](0704-binary-search/solution.md) | Easy | Array, Binary Search | Classic binary search on a closed interval |
+| 705 | [Design HashSet](0705-design-hashset/solution.md) | Easy | Array, Hash Table, Linked List, Design, Hash Function | Bucket array with separate chaining |
+| 706 | [Design HashMap](0706-design-hashmap/solution.md) | Easy | Array, Hash Table, Linked List, Design, Hash Function | Bucket array with separate chaining of key-value pairs |
+| 709 | [To Lower Case](0709-to-lower-case/solution.md) | Easy | String | ASCII offset for 'A'..'Z' |
+| 717 | [1-bit and 2-bit Characters](0717-1-bit-and-2-bit-characters/solution.md) | Easy | Array | Linear decode, jump 1 or 2 bits |
+| 724 | [Find Pivot Index](0724-find-pivot-index/solution.md) | Easy | Array, Prefix Sum | Prefix sum against the total |
+| 728 | [Self Dividing Numbers](0728-self-dividing-numbers/solution.md) | Easy | Math | Digit check by brute force |
+| 733 | [Flood Fill](0733-flood-fill/solution.md) | Easy | Array, Depth-First Search, Breadth-First Search, Matrix | Iterative DFS on the grid |
+| 744 | [Find Smallest Letter Greater Than Target](0744-find-smallest-letter-greater-than-target/solution.md) | Easy | Array, Binary Search | Binary search for the first greater letter with wrap-around |
+| 746 | [Min Cost Climbing Stairs](0746-min-cost-climbing-stairs/solution.md) | Easy | Array, Dynamic Programming | Bottom-up DP with two rolling values |
+| 747 | [Largest Number At Least Twice of Others](0747-largest-number-at-least-twice-of-others/solution.md) | Easy | Array, Sorting | One pass tracking the largest and second largest |
+| 748 | [Shortest Completing Word](0748-shortest-completing-word/solution.md) | Easy | Array, Hash Table, String | Letter count comparison |
+| 762 | [Prime Number of Set Bits in Binary Representation](0762-prime-number-of-set-bits-in-binary-representation/solution.md) | Easy | Math, Bit Manipulation, Primality Test | Popcount checked against a bitmask of small primes |
+| 766 | [Toeplitz Matrix](0766-toeplitz-matrix/solution.md) | Easy | Array, Matrix | Compare each cell with its upper-left neighbour |
+| 771 | [Jewels and Stones](0771-jewels-and-stones/solution.md) | Easy | Hash Table, String | Hash set membership count |
+| 783 | [Minimum Distance Between BST Nodes](0783-minimum-distance-between-bst-nodes/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal, compare neighbours |
+| 796 | [Rotate String](0796-rotate-string/solution.md) | Easy | String, String Matching | Search goal inside s + s |

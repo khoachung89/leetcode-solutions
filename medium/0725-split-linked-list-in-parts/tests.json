@@ -2,9 +2,9 @@
   "function": "splitListToParts",
   "types": {"args": ["ListNode", null], "return": "ListNode[]"},
   "cases": [
-    {"input": [[1, 2, 3], 5], "accept": [[[1], [2], [3], [], []], [[1], [2], [3], null, null]]},
+    {"input": [[1, 2, 3], 5], "output": [[1], [2], [3], [], []]},
     {"input": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3], "output": [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10]]},
-    {"input": [[], 3], "accept": [[[], [], []], [null, null, null]]},
+    {"input": [[], 3], "output": [[], [], []]},
     {"input": [[7], 1], "output": [[7]]},
     {"input": [[1, 2, 3, 4], 2], "output": [[1, 2], [3, 4]]},
     {"input": [[1, 2, 3, 4, 5, 6, 7], 4], "output": [[1, 2], [3, 4], [5, 6], [7]]},

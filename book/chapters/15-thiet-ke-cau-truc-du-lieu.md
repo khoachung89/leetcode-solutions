@@ -53,6 +53,9 @@ flowchart TD
 | 535 | [Encode and Decode TinyURL](#p0535) | Trung bình | Counter in base 62 with two hash maps |
 | 622 | [Design Circular Queue](#p0622) | Trung bình | Ring buffer with head index and count |
 | 641 | [Design Circular Deque](#p0641) | Trung bình | Ring buffer with head index and count |
+| 703 | [Kth Largest Element in a Stream](#p0703) | Dễ | Min-heap of size k |
+| 705 | [Design HashSet](#p0705) | Dễ | Bucket array with separate chaining |
+| 706 | [Design HashMap](#p0706) | Dễ | Bucket array with separate chaining of key-value pairs |
 
 ---
 
@@ -135,7 +138,7 @@ flowchart TD
 
 - [460. LFU Cache](#p0460): loại theo **tần suất** dùng ít nhất, hòa thì theo LRU; cần bảng băm từ tần suất tới danh sách đôi.
 - [155. Min Stack](#p0155): một bài thiết kế khác, giữ thêm thông tin phụ để trả lời truy vấn trong O(1).
-- [706. Design HashMap](https://leetcode.com/problems/design-hashmap/): tự cài đặt bảng băm, phần nền của bài này.
+- [706. Design HashMap](#p0706): tự cài đặt bảng băm, phần nền của bài này.
 - [380. Insert Delete GetRandom O(1)](#p0380): lại ghép bảng băm với một cấu trúc khác (mảng) để mọi thao tác đều O(1).
 
 ### Bài liên quan (cùng tag)
@@ -143,9 +146,9 @@ flowchart TD
 - [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
+- [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
+- [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
 - [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
-- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
-- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
 
 ---
 
@@ -308,10 +311,10 @@ Quan sát: mỗi nút được đẩy vào đúng một lần và lấy ra đún
 
 - [341. Flatten Nested List Iterator](#p0341) (Design, Iterator, Stack, Tree)
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Search Tree, Binary Tree, Design, Tree)
+- [703. Kth Largest Element in a Stream](#p0703) (Binary Search Tree, Binary Tree, Design, Tree)
 - [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Binary Tree, Stack, Tree)
 - [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
-- [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Search Tree, Binary Tree, Tree)
 
 ---
 
@@ -645,18 +648,18 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [480. Sliding Window Median](03-cua-so-truot.md#p0480): trung vị của cửa sổ trượt; phải xóa phần tử cũ khỏi hai đống, thường dùng xóa lười.
-- [703. Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/): chỉ cần một đống kích thước k, phiên bản đơn giản của ý tưởng "giữ ranh giới".
+- [703. Kth Largest Element in a Stream](#p0703): chỉ cần một đống kích thước k, phiên bản đơn giản của ý tưởng "giữ ranh giới".
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): phần tử thứ k với dữ liệu tĩnh, so sánh đống với chọn nhanh (quickselect).
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004): trung vị của hai mảng đã sắp xếp, cũng là bài tìm "điểm cắt" nhưng bằng tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Heap (Priority Queue), Sorting, Two Pointers)
+- [703. Kth Largest Element in a Stream](#p0703) (Data Stream, Design, Heap (Priority Queue))
+- [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Heap (Priority Queue), Sorting, Two Pointers)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Sorting, Two Pointers)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Sorting, Two Pointers)
-- [75. Sort Colors](02-hai-con-tro.md#p0075) (Sorting, Two Pointers)
-- [88. Merge Sorted Array](02-hai-con-tro.md#p0088) (Sorting, Two Pointers)
 
 ---
 
@@ -931,9 +934,9 @@ flowchart TD
 - [146. LRU Cache](#p0146) (Design, Hash Table, Linked List)
 - [432. All O`one Data Structure](#p0432) (Design, Hash Table, Linked List)
 - [460. LFU Cache](#p0460) (Design, Hash Table, Linked List)
+- [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
+- [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023) (Heap (Priority Queue), Linked List)
-- [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
-- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
 
 ---
 
@@ -1009,16 +1012,16 @@ Kiểm thử bài ngẫu nhiên thế nào? Không thể đòi một giá trị 
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381): cho phép trùng lặp, mỗi giá trị cần một tập chỉ số.
 - [146. LRU Cache](#p0146): LRU Cache, lại là bảng băm ghép với một cấu trúc khác (danh sách liên kết đôi).
 - [398. Random Pick Index](19-ngau-nhien-va-lay-mau.md#p0398): chọn ngẫu nhiên đều một chỉ số mang giá trị cho trước.
-- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn ngẫu nhiên trừ một danh sách đen, dùng lại mẹo ánh xạ phần tử "xấu" sang phần tử ở cuối.
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710): chọn ngẫu nhiên trừ một danh sách đen, dùng lại mẹo ánh xạ phần tử "xấu" sang phần tử ở cuối.
 
 ### Bài liên quan (cùng tag)
 
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table, Math, Randomized)
 - [384. Shuffle an Array](19-ngau-nhien-va-lay-mau.md#p0384) (Array, Design, Math, Randomized)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Hash Table, Math, Randomized)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
-- [398. Random Pick Index](19-ngau-nhien-va-lay-mau.md#p0398) (Hash Table, Math, Randomized)
 
 ---
 
@@ -1099,10 +1102,10 @@ Kiểm thử: một lần `getRandom` được chấp nhận nếu là một tro
 
 - [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table, Math, Randomized)
 - [384. Shuffle an Array](19-ngau-nhien-va-lay-mau.md#p0384) (Array, Design, Math, Randomized)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Hash Table, Math, Randomized)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
-- [398. Random Pick Index](19-ngau-nhien-va-lay-mau.md#p0398) (Hash Table, Math, Randomized)
 
 ---
 
@@ -1182,9 +1185,9 @@ flowchart TD
 - [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [460. LFU Cache](#p0460) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
+- [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
+- [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
 - [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
-- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
-- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
 
 ---
 
@@ -1273,9 +1276,9 @@ flowchart TD
 - [146. LRU Cache](#p0146) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [432. All O`one Data Structure](#p0432) (Design, Doubly-Linked List, Hash Table, Linked List)
 - [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
+- [705. Design HashSet](#p0705) (Design, Hash Table, Linked List)
+- [706. Design HashMap](#p0706) (Design, Hash Table, Linked List)
 - [138. Copy List with Random Pointer](06-danh-sach-lien-ket.md#p0138) (Hash Table, Linked List)
-- [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141) (Hash Table, Linked List)
-- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142) (Hash Table, Linked List)
 
 ---
 
@@ -1350,7 +1353,7 @@ Bộ kiểm thử của repo gọi `decode` trên chính giá trị mà `encode`
 
 - [297. Serialize and Deserialize Binary Tree](#p0297): mã hóa một cấu trúc thành chuỗi và khôi phục lại, lần này chuỗi phải tự mang đủ thông tin.
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449): tận dụng tính chất cây tìm kiếm để chuỗi mã hóa gọn hơn.
-- [706. Design HashMap](https://leetcode.com/problems/design-hashmap/): tự cài đặt bảng băm mà bài này dùng sẵn.
+- [706. Design HashMap](#p0706): tự cài đặt bảng băm mà bài này dùng sẵn.
 - [380. Insert Delete GetRandom O(1)](#p0380): một bài thiết kế khác kết hợp bảng băm với mảng.
 
 ### Bài liên quan (cùng tag)
@@ -1360,7 +1363,7 @@ Bộ kiểm thử của repo gọi `decode` trên chính giá trị mà `encode`
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Function, Hash Table, String)
 - [676. Implement Magic Dictionary](16-cay-tien-to-trie.md#p0676) (Design, Hash Table, String)
 - [677. Map Sum Pairs](16-cay-tien-to-trie.md#p0677) (Design, Hash Table, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [705. Design HashSet](#p0705) (Design, Hash Function, Hash Table)
 
 ---
 
@@ -1442,11 +1445,11 @@ Lưu ý `deQueue` không cần xóa giá trị cũ trong mảng: ô đó đã n�
 ### Bài liên quan (cùng tag)
 
 - [641. Design Circular Deque](#p0641) (Array, Design, Linked List, Queue)
+- [705. Design HashSet](#p0705) (Array, Design, Linked List)
+- [706. Design HashMap](#p0706) (Array, Design, Linked List)
 - [146. LRU Cache](#p0146) (Design, Linked List)
 - [225. Implement Stack using Queues](#p0225) (Design, Queue)
 - [232. Implement Queue using Stacks](#p0232) (Design, Queue)
-- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Queue)
-- [284. Peeking Iterator](#p0284) (Array, Design)
 
 ---
 
@@ -1528,8 +1531,250 @@ Trước mỗi thao tác thêm phải kiểm tra `count == k` (đầy), trước
 ### Bài liên quan (cùng tag)
 
 - [622. Design Circular Queue](#p0622) (Array, Design, Linked List, Queue)
+- [705. Design HashSet](#p0705) (Array, Design, Linked List)
+- [706. Design HashMap](#p0706) (Array, Design, Linked List)
 - [146. LRU Cache](#p0146) (Design, Linked List)
 - [225. Implement Stack using Queues](#p0225) (Design, Queue)
 - [232. Implement Queue using Stacks](#p0232) (Design, Queue)
-- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Queue)
-- [284. Peeking Iterator](#p0284) (Array, Design)
+
+---
+
+## <a id="p0703"></a>703. Kth Largest Element in a Stream
+
+**Độ khó:** Dễ · **Tag:** Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-largest-element-in-a-stream/) · [Lời giải 4 ngôn ngữ](../../easy/0703-kth-largest-element-in-a-stream/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp nhận vào số `k` cố định và một danh sách số ban đầu. Sau đó các số mới đến lần lượt; sau mỗi lần thêm, lớp phải trả về số lớn thứ `k` trong tất cả các số đã thấy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ mọi số trong một mảng, mỗi lần thêm thì sắp xếp lại và lấy phần tử thứ `k` từ cuối: O(n log n) cho mỗi lần thêm. Giữ mảng luôn sắp xếp và chèn đúng chỗ thì còn O(n) mỗi lần, vẫn chậm khi luồng dữ liệu dài.
+- **Câu hỏi then chốt:** những số nào **có thể** là đáp án, bây giờ hoặc sau này? Một số đã rơi ra ngoài nhóm `k` số lớn nhất thì không bao giờ quay lại được: số mới đến chỉ có thể đẩy ngưỡng **lên**, không bao giờ kéo xuống. Vậy chỉ cần giữ đúng `k` số lớn nhất.
+- Trong nhóm `k` số đó, đáp án là số **nhỏ nhất** của nhóm. Ta cần lấy nhanh phần tử nhỏ nhất và thay nó khi có số lớn hơn đến: đó đúng là việc của **min-heap** kích thước `k`.
+- Nghe ngược đời: tìm số **lớn** thứ k lại dùng heap **nhỏ** nhất. Lý do: heap đóng vai "người gác cổng", đỉnh heap là ngưỡng vào cửa của nhóm top k.
+
+### Kiến thức cần có trước
+
+- Heap nhị phân (hàng đợi ưu tiên): đẩy vào, lấy đỉnh, thay đỉnh đều O(log k). Python có `heapq`, C# có `PriorityQueue`, JS/TS phải tự viết một heap nhỏ.
+- Bài thiết kế lớp (design): hàm khởi tạo và phương thức, như [155. Min Stack](#p0155).
+
+### Ý tưởng và sơ đồ
+
+Với `k = 3`, số ban đầu `[4, 5, 8, 2]`, heap giữ 3 số lớn nhất `{4, 5, 8}`, đỉnh là 4. Lần lượt thêm 3, 5, 10, 9, 4:
+
+```mermaid
+flowchart LR
+    H0["heap {4,5,8}<br/>đỉnh 4"] -- "thêm 3: 3 ≤ 4, bỏ qua" --> H1["{4,5,8}<br/>trả về 4"]
+    H1 -- "thêm 5: thay 4" --> H2["{5,5,8}<br/>trả về 5"]
+    H2 -- "thêm 10: thay 5" --> H3["{5,8,10}<br/>trả về 5"]
+    H3 -- "thêm 9: thay 5" --> H4["{8,9,10}<br/>trả về 8"]
+    H4 -- "thêm 4: bỏ qua" --> H5["{8,9,10}<br/>trả về 8"]
+```
+
+Quyết định ở mỗi lần thêm:
+
+```mermaid
+flowchart TD
+    A["add(val)"] --> Q1{"heap có ít hơn k phần tử?"}
+    Q1 -- "Có" --> P["đẩy val vào heap"] --> R(["trả về đỉnh heap"])
+    Q1 -- "Không" --> Q2{"val > đỉnh heap?"}
+    Q2 -- "Có" --> REP["thay đỉnh bằng val<br/>rồi vun lại heap"] --> R
+    Q2 -- "Không" --> R
+```
+
+Nhánh "ít hơn k phần tử" cần thiết vì danh sách ban đầu có thể có ít hơn `k` số (thậm chí rỗng).
+
+### Các bước giải
+
+1. Hàm khởi tạo: lưu `k`, tạo min-heap rỗng, gọi `add` cho từng số ban đầu.
+2. `add(val)`: nếu heap chưa đủ `k` phần tử, đẩy `val` vào.
+3. Nếu đã đủ và `val` lớn hơn đỉnh, thay đỉnh bằng `val` (một thao tác vun xuống, rẻ hơn lấy ra rồi đẩy vào).
+4. Trả về đỉnh heap.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log k) cho mỗi lần `add`; khởi tạo O(n log k).
+- **Bộ nhớ:** O(k), heap không bao giờ giữ quá `k` số.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"top k bằng heap kích thước k"**: lớn thứ k thì dùng min-heap, nhỏ thứ k thì dùng max-heap. Bộ nhớ chỉ O(k) dù luồng dữ liệu dài vô hạn.
+- Với **luồng dữ liệu** (data stream), hãy hỏi "phần nào của quá khứ còn ảnh hưởng tới đáp án tương lai?" và chỉ giữ phần đó.
+- Thao tác "thay đỉnh" (`heapreplace`, `EnqueueDequeue`) tiết kiệm một lần vun so với lấy ra rồi đẩy vào.
+- Phần tử trùng nhau vẫn được đếm riêng: ba số 5 chiếm ba chỗ trong top k.
+
+### Bài nâng cao gợi ý
+
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): cùng câu hỏi nhưng trên mảng cố định; có thêm lời giải quickselect O(n) trung bình.
+- [295. Find Median from Data Stream](#p0295): dùng **hai** heap để giữ trung vị của một luồng.
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): heap kích thước k trên tần suất thay vì giá trị.
+- [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): top k theo khoảng cách, cùng mẫu heap giới hạn kích thước.
+
+### Bài liên quan (cùng tag)
+
+- [173. Binary Search Tree Iterator](#p0173) (Binary Search Tree, Binary Tree, Design, Tree)
+- [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Binary Search Tree, Binary Tree, Design, Tree)
+- [95. Unique Binary Search Trees II](13-cay-nhi-phan.md#p0095) (Binary Search Tree, Binary Tree, Tree)
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Search Tree, Binary Tree, Tree)
+- [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Binary Search Tree, Binary Tree, Tree)
+- [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Binary Search Tree, Binary Tree, Tree)
+
+---
+
+## <a id="p0705"></a>705. Design HashSet
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/design-hashset/) · [Lời giải 4 ngôn ngữ](../../easy/0705-design-hashset/)
+
+### Bài toán hỏi gì
+
+Tự cài đặt một tập hợp (set) các số nguyên không âm với ba thao tác: thêm, xóa và kiểm tra có hay không, mà không được dùng bảng băm có sẵn của ngôn ngữ.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** giữ mọi khóa trong một danh sách và tìm tuần tự: mỗi thao tác O(n).
+- **Ngây thơ 2:** khóa nằm trong khoảng 0..10⁶, vậy dùng một mảng boolean 10⁶ + 1 ô: mỗi thao tác O(1). Đúng và nhanh, nhưng tốn bộ nhớ cố định cho cả miền giá trị dù chỉ lưu vài khóa, và không dùng được khi miền khóa lớn (ví dụ số 64 bit).
+- **Câu hỏi then chốt:** làm sao có tốc độ gần như mảng mà bộ nhớ chỉ tỉ lệ với số khóa thật sự lưu? Câu trả lời là **bảng băm**: một mảng **nhỏ** gồm B "thùng" (bucket), và một **hàm băm** ánh xạ khóa vào chỉ số thùng, ở đây `key % B`.
+- Hai khóa khác nhau có thể rơi vào cùng thùng (**va chạm**). Cách xử lý đơn giản nhất là **chuỗi riêng** (separate chaining): mỗi thùng là một danh sách nhỏ các khóa.
+- Chọn B là **số nguyên tố** (1009) để các khóa có quy luật (ví dụ toàn số chẵn, hay bội của 10) vẫn rải đều các thùng. Với khoảng 10⁴ thao tác, mỗi thùng chỉ có vài khóa.
+
+### Kiến thức cần có trước
+
+- Mảng và phép chia lấy dư.
+- Danh sách (list) hoặc danh sách liên kết để làm chuỗi trong mỗi thùng.
+- Biết bảng băm dùng để làm gì, như trong [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+
+### Ý tưởng và sơ đồ
+
+Mỗi khóa đi qua hàm băm để chọn thùng, rồi thao tác chỉ diễn ra trong thùng đó:
+
+```mermaid
+flowchart LR
+    K1["key = 3"] -- "3 % 1009 = 3" --> B3["thùng 3: [3, 1012]"]
+    K2["key = 1012"] -- "1012 % 1009 = 3" --> B3
+    K3["key = 1009"] -- "1009 % 1009 = 0" --> B0["thùng 0: [1009]"]
+    K4["key = 7"] -- "7 % 1009 = 7" --> B7["thùng 7: [7]"]
+```
+
+Khóa 3 và 1012 **va chạm** ở thùng 3 nên cùng nằm trong một danh sách. `contains(1012)` chỉ phải quét thùng 3, không đụng tới hàng nghìn thùng khác.
+
+```mermaid
+flowchart TD
+    OP["add / remove / contains(key)"] --> H["b = buckets[key % 1009]"]
+    H --> Q{"key có trong b?"}
+    Q -- "add, chưa có" --> A["thêm key vào b"]
+    Q -- "remove, có" --> R["xóa key khỏi b"]
+    Q -- "contains" --> C(["trả về có / không"])
+```
+
+### Các bước giải
+
+1. Tạo 1009 thùng rỗng.
+2. `add(key)`: lấy thùng `key % 1009`; nếu chưa có `key` thì thêm vào (set không chứa trùng).
+3. `remove(key)`: nếu `key` có trong thùng thì xóa.
+4. `contains(key)`: kiểm tra `key` có trong thùng.
+
+### Độ phức tạp
+
+- **Thời gian:** trung bình O(1) mỗi thao tác (quét một thùng dài khoảng n / 1009); xấu nhất O(n) nếu mọi khóa cùng rơi vào một thùng.
+- **Bộ nhớ:** O(B + n), B thùng cộng n khóa đã lưu.
+
+### Sau bài này bạn nên biết
+
+- Bảng băm = **mảng thùng + hàm băm + cách xử lý va chạm**. Hiệu năng O(1) chỉ là trung bình, phụ thuộc vào việc khóa rải đều.
+- **Hệ số tải** (số khóa / số thùng) quyết định độ dài chuỗi. Thư viện thật sẽ **tăng gấp đôi số thùng và băm lại** khi hệ số tải vượt ngưỡng (khoảng 0.75).
+- Chuỗi riêng là một cách; cách khác là **địa chỉ mở** (open addressing): khi va chạm thì dò sang ô kế tiếp.
+- Khi xóa khỏi danh sách mà thứ tự không quan trọng, có thể đổi chỗ với phần tử cuối rồi bỏ phần tử cuối để xóa O(1).
+
+### Bài nâng cao gợi ý
+
+- [706. Design HashMap](#p0706): cùng cấu trúc, mỗi phần tử trong thùng mang thêm một giá trị.
+- [146. LRU Cache](#p0146): kết hợp bảng băm với danh sách liên kết đôi để có cache O(1).
+- [380. Insert Delete GetRandom O(1)](#p0380): kết hợp bảng băm với mảng để lấy ngẫu nhiên O(1).
+
+### Bài liên quan (cùng tag)
+
+- [706. Design HashMap](#p0706) (Array, Design, Hash Function, Hash Table, Linked List)
+- [146. LRU Cache](#p0146) (Design, Hash Table, Linked List)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Function, Hash Table)
+- [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
+
+---
+
+## <a id="p0706"></a>706. Design HashMap
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/design-hashmap/) · [Lời giải 4 ngôn ngữ](../../easy/0706-design-hashmap/)
+
+### Bài toán hỏi gì
+
+Tự cài đặt một bảng ánh xạ (map) từ khóa nguyên không âm sang giá trị nguyên, với ba thao tác: đặt giá trị cho khóa (thêm mới hoặc ghi đè), lấy giá trị (trả về `-1` nếu không có) và xóa khóa. Không được dùng bảng băm có sẵn.
+
+### Cách nghĩ
+
+- Đây là "anh em" của [705. Design HashSet](#p0705). Một set chỉ cần nhớ khóa; một map phải nhớ **cặp (khóa, giá trị)**. Mọi thứ khác giữ nguyên: mảng thùng, hàm băm `key % 1009`, chuỗi riêng khi va chạm.
+- **Ngây thơ:** mảng 10⁶ + 1 ô, giá trị mặc định `-1`. Nhanh nhưng tốn bộ nhớ cho toàn miền khóa, và lẫn lộn giữa "chưa có khóa" với "giá trị là -1" nếu đề cho phép giá trị âm.
+- **Điểm mới so với set:** `put` phải **tìm trước khi thêm**. Nếu khóa đã có, ghi đè giá trị; nếu không, ta sẽ có hai cặp cùng khóa trong một thùng và `get` có thể trả về giá trị cũ.
+- Vì thế mỗi phần tử trong thùng nên là một đối tượng **sửa được tại chỗ** (danh sách `[key, value]`, mảng `int[2]`), để ghi đè không phải xóa rồi thêm.
+
+### Kiến thức cần có trước
+
+- Cấu trúc bảng băm với chuỗi riêng ([705. Design HashSet](#p0705)).
+- Cách dùng map có sẵn của ngôn ngữ, để biết hành vi cần mô phỏng ([1. Two Sum](01-mang-va-bang-bam.md#p0001)).
+
+### Ý tưởng và sơ đồ
+
+Trạng thái sau `put(1, 1)`, `put(1010, 5)`, `put(2, 2)`: khóa 1 và 1010 va chạm ở thùng 1.
+
+```mermaid
+flowchart LR
+    T0["thùng 0: rỗng"]
+    T1["thùng 1: [1 → 1], [1010 → 5]"]
+    T2["thùng 2: [2 → 2]"]
+    G["get(1010)"] -- "1010 % 1009 = 1" --> T1
+    T1 -- "quét, gặp khóa 1010" --> V(["trả về 5"])
+```
+
+Luồng của `put`, chỗ khác biệt chính so với set:
+
+```mermaid
+flowchart TD
+    P["put(key, value)"] --> B["b = buckets[key % 1009]"] --> Q{"có cặp nào trong b<br/>với khóa == key?"}
+    Q -- "Có" --> U["ghi đè: cặp.value = value"]
+    Q -- "Không" --> A["thêm cặp [key, value] vào b"]
+```
+
+### Các bước giải
+
+1. Tạo 1009 thùng rỗng; mỗi thùng chứa các cặp `[key, value]`.
+2. `put(key, value)`: quét thùng của `key`; có thì ghi đè, không thì thêm cặp mới.
+3. `get(key)`: quét thùng, trả về giá trị nếu thấy, ngược lại `-1`.
+4. `remove(key)`: tìm cặp có khóa `key`, đổi chỗ với cặp cuối thùng rồi bỏ cặp cuối.
+
+### Độ phức tạp
+
+- **Thời gian:** trung bình O(1) mỗi thao tác; xấu nhất O(n) khi mọi khóa dồn về một thùng.
+- **Bộ nhớ:** O(B + n), B thùng và n cặp đã lưu.
+
+### Sau bài này bạn nên biết
+
+- Map = set + giá trị đi kèm. Khi tự cài đặt, luôn xử lý trường hợp **khóa đã tồn tại** trong `put`.
+- Giá trị đặc biệt như `-1` cho "không tìm thấy" chỉ an toàn khi đề đảm bảo giá trị thật không bao giờ là `-1`; trong code thực tế nên trả về kiểu "có hoặc không" (Optional, `TryGetValue`).
+- Thư viện chuẩn còn làm thêm: **băm lại** khi hệ số tải cao, và (như Java 8) đổi chuỗi dài thành cây cân bằng để chặn trường hợp xấu.
+
+### Bài nâng cao gợi ý
+
+- [705. Design HashSet](#p0705): phiên bản chỉ có khóa của cùng cấu trúc.
+- [146. LRU Cache](#p0146): map + danh sách liên kết đôi để biết khóa nào ít dùng gần đây nhất.
+- [380. Insert Delete GetRandom O(1)](#p0380): map từ giá trị sang chỉ số mảng, để xóa và lấy ngẫu nhiên O(1).
+- [981. Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/): mỗi khóa giữ nhiều giá trị theo thời gian, tra cứu bằng tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [705. Design HashSet](#p0705) (Array, Design, Hash Function, Hash Table, Linked List)
+- [146. LRU Cache](#p0146) (Design, Hash Table, Linked List)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Function, Hash Table)
+- [355. Design Twitter](#p0355) (Design, Hash Table, Linked List)
+- [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)

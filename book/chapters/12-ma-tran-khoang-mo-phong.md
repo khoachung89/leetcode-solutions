@@ -60,6 +60,12 @@ flowchart TD
 | 566 | [Reshape the Matrix](#p0566) | Dễ | Row-major index mapping |
 | 661 | [Image Smoother](#p0661) | Dễ | Clamp the 3x3 neighbourhood to the grid and average it |
 | 674 | [Longest Continuous Increasing Subsequence](#p0674) | Dễ | One pass tracking the length of the current rising run |
+| 715 | [Range Module](#p0715) | Khó | Sorted disjoint intervals, merge on add and split on remove |
+| 729 | [My Calendar I](#p0729) | Trung bình | Sorted disjoint intervals, binary search for the neighbours |
+| 731 | [My Calendar II](#p0731) | Trung bình | Keep bookings and their pairwise overlaps; reject anything touching an overlap |
+| 733 | [Flood Fill](#p0733) | Dễ | Iterative DFS on the grid |
+| 766 | [Toeplitz Matrix](#p0766) | Dễ | Compare each cell with its upper-left neighbour |
+| 794 | [Valid Tic-Tac-Toe State](#p0794) | Trung bình | Check move counts against who has a winning line |
 
 ---
 
@@ -135,12 +141,12 @@ Khi chuyển vị, chỉ duyệt các ô **phía trên đường chéo** (`j > i
 
 ### Bài liên quan (cùng tag)
 
+- [782. Transform to Chessboard](05-toan-va-bit.md#p0782) (Array, Math, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [54. Spiral Matrix](#p0054) (Array, Matrix)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix)
 - [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
-- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Matrix)
 
 ---
 
@@ -230,8 +236,8 @@ flowchart TD
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -395,7 +401,7 @@ stateDiagram-v2
 
 - [56. Merge Intervals](#p0056): phiên bản tổng quát, dữ liệu chưa sắp.
 - [352. Data Stream as Disjoint Intervals](#p0352): chèn liên tục nhiều điểm, cần cấu trúc có thứ tự (cây cân bằng) để mỗi lần chèn nhanh.
-- [715. Range Module](https://leetcode.com/problems/range-module/): thêm, xóa, truy vấn khoảng liên tục; mở rộng trực tiếp của ý tưởng ba khối.
+- [715. Range Module](#p0715): thêm, xóa, truy vấn khoảng liên tục; mở rộng trực tiếp của ý tưởng ba khối.
 - [986. Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/): quét song song hai danh sách khoảng đã sắp.
 
 ### Bài liên quan (cùng tag)
@@ -484,8 +490,8 @@ Với `n` chẵn, vòng cuối là khung 2 x 2, đủ bốn lượt và không c
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -571,8 +577,8 @@ Ví dụ hàng `[1, 1, 1]` (lưới 1×3): hai ô ở mép chỉ có 1 hàng xó
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -649,17 +655,17 @@ flowchart LR
 
 - [57. Insert Interval](#p0057): chèn một đoạn vào danh sách đoạn đã sắp, cùng tư duy hàng xóm.
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): tìm dãy số liên tiếp dài nhất, có thể giải bằng set hoặc union-find.
-- [715. Range Module](https://leetcode.com/problems/range-module/): thêm/xóa/truy vấn các đoạn tùy ý, cần ordered map.
+- [715. Range Module](#p0715): thêm/xóa/truy vấn các đoạn tùy ý, cần ordered map.
 - [2276. Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/): thêm đoạn và đếm số nguyên được phủ.
 
 ### Bài liên quan (cùng tag)
 
+- [729. My Calendar I](#p0729) (Binary Search, Design, Ordered Set)
+- [731. My Calendar II](#p0731) (Binary Search, Design, Ordered Set)
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set)
 - [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Hash Table, Union-Find)
 - [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Design, Hash Table)
 - [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Hash Table)
-- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295) (Data Stream, Design)
-- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Binary Search, Ordered Set)
 
 ---
 
@@ -741,11 +747,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Ordered Set, Prefix Sum)
+- [731. My Calendar II](#p0731) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Matrix)
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
-- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -899,7 +905,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [1195. Fizz Buzz Multithreaded](https://leetcode.com/problems/fizz-buzz-multithreaded/): cùng quy tắc nhưng in bằng bốn luồng, luyện đồng bộ hóa.
-- [728. Self Dividing Numbers](https://leetcode.com/problems/self-dividing-numbers/): duyệt một khoảng số và kiểm tra điều kiện chia hết theo từng chữ số.
+- [728. Self Dividing Numbers](05-toan-va-bit.md#p0728): duyệt một khoảng số và kiểm tra điều kiện chia hết theo từng chữ số.
 - [258. Add Digits](05-toan-va-bit.md#p0258): bài số học nhỏ, có lời giải O(1) bằng quan sát phép chia dư.
 
 ### Bài liên quan (cùng tag)
@@ -1131,8 +1137,8 @@ flowchart TD
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -1209,7 +1215,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [733. Flood Fill](https://leetcode.com/problems/flood-fill/): phiên bản loang cơ bản nhất, 4 hướng.
+- [733. Flood Fill](#p0733): phiên bản loang cơ bản nhất, 4 hướng.
 - [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): đếm thành phần liên thông bằng loang.
 - [419. Battleships in a Board](#p0419): một bài khác về đọc và phân tích bàn cờ ký tự.
 - [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130): loang từ biên để quyết định vùng nào bị lật.
@@ -1294,8 +1300,8 @@ Mỗi ô ghi "vị trí cũ → vị trí mới": vị trí cũ tính với `n =
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
 - [289. Game of Life](#p0289) (Array, Matrix, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 
 ---
 
@@ -1453,3 +1459,493 @@ flowchart TD
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p0715"></a>715. Range Module
+
+**Độ khó:** Khó · **Tag:** Design, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/range-module/) · [Lời giải 4 ngôn ngữ](../../hard/0715-range-module/)
+
+### Bài toán hỏi gì
+
+Thiết kế một cấu trúc theo dõi một tập số thực thông qua các khoảng nửa mở `[l, r)`: `addRange` bắt đầu theo dõi cả khoảng, `removeRange` thôi theo dõi cả khoảng, còn `queryRange` hỏi xem **mọi** số trong `[l, r)` có đang được theo dõi hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đánh dấu từng số nguyên trong một mảng hay tập hợp. Toạ độ tới `10^9` và mỗi khoảng có thể dài cả tỉ: không khả thi.
+- **Đổi góc nhìn:** tập được theo dõi luôn là **hợp của một số khoảng**. Câu hỏi là: lưu hợp ấy ở dạng nào để ba thao tác đều dễ? Câu trả lời là **dạng chuẩn**: danh sách các khoảng **rời nhau, không chạm nhau**, sắp theo đầu trái. Hai khoảng chạm nhau như `[1, 5)` và `[5, 10)` phải gộp thành `[1, 10)`.
+- **Vì sao dạng chuẩn giúp truy vấn:** nếu các khoảng đã gộp hết, thì `[l, r)` được phủ kín **khi và chỉ khi một khoảng duy nhất** phủ nó. Ứng viên duy nhất là khoảng cuối cùng bắt đầu ở `≤ l`. Một lần tìm kiếm nhị phân là đủ.
+- **Vì sao dạng chuẩn giúp thêm và xóa:** các khoảng bị `[l, r)` "đụng tới" luôn nằm **liền nhau** trong danh sách đã sắp. Vì các khoảng rời nhau nên cả đầu trái lẫn đầu phải đều tăng dần, và hai lần tìm kiếm nhị phân cho ra biên `i … j-1` của khối đó. Thêm thì thay cả khối bằng một khoảng gộp; xóa thì thay cả khối bằng tối đa hai mẩu thừa ở hai đầu.
+- **Chỗ tinh tế:** điều kiện "đụng tới" khác nhau giữa thêm và xóa. Khi thêm, khoảng **chạm** cũng phải gộp (`end >= l`, `start <= r`). Khi xóa, chỉ khoảng **giao thật sự** mới bị cắt (`end > l`, `start < r`).
+- Cây phân đoạn động (segment tree) cũng giải được bài này với mọi thao tác O(log C); danh sách khoảng đã sắp đơn giản hơn nhiều và đủ nhanh.
+
+### Kiến thức cần có trước
+
+- Gộp khoảng: [56. Merge Intervals](#p0056) và chèn khoảng: [57. Insert Interval](#p0057).
+- Tìm kiếm nhị phân "vị trí đầu tiên thỏa điều kiện" ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)), phân biệt `bisect_left` và `bisect_right`.
+- Quy ước khoảng nửa mở `[l, r)`.
+
+### Ý tưởng và sơ đồ
+
+Một chuỗi thao tác và trạng thái danh sách khoảng sau mỗi bước:
+
+```mermaid
+flowchart TD
+    A["addRange(10, 20)<br/>[10, 20)"] --> B["removeRange(14, 16)<br/>[10, 14) [16, 20)"]
+    B --> C["queryRange(10, 14) → true<br/>khoảng [10, 14) phủ kín"]
+    C --> D["queryRange(13, 15) → false<br/>số 14 không được theo dõi"]
+    D --> E["addRange(12, 17)<br/>gộp cả khối → [10, 20)"]
+```
+
+Ba thao tác đều bắt đầu bằng việc tìm một khối liền nhau, chỉ khác điều kiện biên:
+
+```mermaid
+flowchart LR
+    OP{"Thao tác?"} -- "add [l, r)" --> AD["khối: end >= l và start <= r<br/>thay bằng một khoảng<br/>[min(l, đầu khối), max(r, cuối khối))"]
+    OP -- "remove [l, r)" --> RM["khối: end > l và start < r<br/>giữ lại mẩu trái [đầu khối, l)<br/>và mẩu phải [r, cuối khối) nếu có"]
+    OP -- "query [l, r)" --> QR["i = khoảng cuối có start <= l<br/>trả ends[i] >= r"]
+```
+
+Lời giải giữ hai danh sách song song `starts` và `ends` để tìm kiếm nhị phân trên từng danh sách một cách trực tiếp.
+
+### Các bước giải
+
+1. Giữ `starts`, `ends` đã sắp, mô tả các khoảng rời nhau và không chạm nhau.
+2. `addRange(l, r)`: `i` = chỉ số đầu tiên có `end >= l`, `j` = chỉ số đầu tiên có `start > r`. Nếu `i < j`, mở rộng `l = min(l, starts[i])`, `r = max(r, ends[j-1])`. Thay khối `i … j-1` bằng `[l, r)`.
+3. `removeRange(l, r)`: `i` = đầu tiên có `end > l`, `j` = đầu tiên có `start >= r`. Nếu khối rỗng thì thôi. Thay khối bằng `[starts[i], l)` (nếu `starts[i] < l`) và `[r, ends[j-1])` (nếu `ends[j-1] > r`).
+4. `queryRange(l, r)`: `i` = chỉ số cuối có `start <= l`; trả `i >= 0 và ends[i] >= r`.
+
+### Độ phức tạp
+
+- **Thời gian:** tìm kiếm O(log n); thay một khối trong mảng tốn O(n) trường hợp xấu nhất. Dùng cây cân bằng (ordered map) thì mỗi khoảng bị xóa tốn O(log n), tính khấu hao O(log n) mỗi thao tác, vì mỗi khoảng chỉ được tạo và xóa một lần.
+- **Bộ nhớ:** O(n) cho các khoảng.
+
+### Sau bài này bạn nên biết
+
+- **Giữ dữ liệu ở dạng chuẩn** (rời nhau, đã gộp, đã sắp) làm mọi truy vấn đơn giản đi: "phủ kín" trở thành "một khoảng phủ".
+- Với tập khoảng rời nhau đã sắp, các khoảng giao với một đoạn cho trước luôn là **một khối liền nhau**, tìm bằng hai lần tìm kiếm nhị phân.
+- Phân biệt "chạm" và "giao" với khoảng nửa mở: thêm thì gộp cả khi chạm, xóa thì chỉ cắt khi giao.
+- Khi xóa, nhớ giữ lại hai mẩu thừa; quên mẩu bên phải là lỗi hay gặp.
+
+### Bài nâng cao gợi ý
+
+- [352. Data Stream as Disjoint Intervals](#p0352): cũng duy trì tập khoảng rời nhau, thêm từng số một.
+- [729. My Calendar I](#p0729): tập khoảng rời nhau, chỉ cần kiểm tra hai hàng xóm khi thêm.
+- [699. Falling Squares](18-mang-cong-don-va-cay-fenwick.md#p0699): cập nhật và truy vấn trên các khoảng, hợp với cây phân đoạn có nén toạ độ.
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732): đếm độ chồng lấn lớn nhất, quét đường hoặc cây phân đoạn động.
+
+### Bài liên quan (cùng tag)
+
+- [729. My Calendar I](#p0729) (Design, Ordered Set, Segment Tree)
+- [731. My Calendar II](#p0731) (Design, Ordered Set, Segment Tree)
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Design, Ordered Set, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Ordered Set, Segment Tree)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Ordered Set, Segment Tree)
+
+---
+
+## <a id="p0729"></a>729. My Calendar I
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Design, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/my-calendar-i/) · [Lời giải 4 ngôn ngữ](../../medium/0729-my-calendar-i/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lịch nhận lần lượt các lượt đặt chỗ dạng nửa mở `[start, end)`. Một lượt chỉ được nhận nếu nó không trùng bất kỳ thời điểm nào với các lượt đã nhận trước đó; `book` trả về có nhận hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so lượt mới với **mọi** lượt đã nhận. Hai khoảng `[a, b)` và `[s, e)` giao nhau khi `a < e` và `s < b`. Mỗi lần O(n), tổng O(n²); với 1000 lượt gọi thì vẫn chạy được, và đây là một lời giải hợp lệ.
+- **Câu hỏi giúp làm tốt hơn:** các lượt đã nhận **không bao giờ chồng nhau**. Vậy nếu sắp chúng theo đầu trái thì đầu phải cũng tăng dần. Lượt mới có thể đụng tới ai? Chỉ có **hai hàng xóm**: lượt cuối cùng bắt đầu không muộn hơn `start`, và lượt đầu tiên bắt đầu sau `start`. Mọi lượt xa hơn bên trái còn kết thúc sớm hơn hàng xóm trái; mọi lượt xa hơn bên phải còn bắt đầu muộn hơn hàng xóm phải.
+- Vậy chỉ cần **tìm kiếm nhị phân** vị trí chèn rồi so hai lần. Đây là phiên bản thủ công của một "tập có thứ tự" (ordered set / `TreeMap` với `floorKey` và `ceilingKey`).
+- **Khoảng nửa mở** làm hai lượt "chạm nhau" như `[10, 20)` và `[20, 30)` là hợp lệ, nên phải dùng so sánh chặt.
+
+### Kiến thức cần có trước
+
+- Điều kiện giao nhau của hai khoảng nửa mở.
+- Tìm kiếm nhị phân vị trí chèn ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)), khác biệt giữa `bisect_left` và `bisect_right`.
+- Gộp/chèn khoảng: [56. Merge Intervals](#p0056), [57. Insert Interval](#p0057).
+
+### Ý tưởng và sơ đồ
+
+Các lượt đã nhận `[5, 10)`, `[20, 30)`. Lượt mới `[12, 22)`:
+
+```mermaid
+flowchart LR
+    P["hàng xóm trái<br/>[5, 10)"] --> N["lượt mới<br/>[12, 22)"] --> Q["hàng xóm phải<br/>[20, 30)"]
+    P -. "10 <= 12: không giao" .-> N
+    Q -. "20 < 22: giao!" .-> N
+```
+
+Quy trình quyết định cho một lượt:
+
+```mermaid
+flowchart TD
+    S["book(s, e)"] --> I["i = số lượt có start <= s<br/>(tìm kiếm nhị phân)"]
+    I --> L{"i > 0 và ends[i-1] > s?"}
+    L -- "Có" --> F(["false: hàng xóm trái tràn sang"])
+    L -- "Không" --> R{"i < n và starts[i] < e?"}
+    R -- "Có" --> F2(["false: hàng xóm phải bắt đầu quá sớm"])
+    R -- "Không" --> OK(["chèn vào vị trí i, true"])
+```
+
+### Các bước giải
+
+1. Giữ hai danh sách song song `starts`, `ends`, sắp theo đầu trái.
+2. `book(s, e)`: tìm `i` = số lượt có `start <= s`.
+3. Nếu lượt `i - 1` kết thúc sau `s`, hoặc lượt `i` bắt đầu trước `e`, trả `false`.
+4. Ngược lại chèn `(s, e)` vào vị trí `i`, trả `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) để tìm; chèn vào mảng tốn O(n). Với cây cân bằng (ordered set) thì cả hai đều O(log n).
+- **Bộ nhớ:** O(n) cho các lượt đã nhận.
+
+### Sau bài này bạn nên biết
+
+- Với tập khoảng **rời nhau**, thứ tự theo đầu trái cũng là thứ tự theo đầu phải, nên chỉ cần kiểm tra **hai hàng xóm**.
+- Điều kiện giao `a < e và s < b` cho khoảng nửa mở; viết nhầm thành `<=` sẽ từ chối các lượt chỉ chạm nhau.
+- Nhận ra một bài "thiết kế" thực chất là bài **tập có thứ tự**: các ngôn ngữ có sẵn `TreeMap` (Java), `SortedList` (Python, thư viện ngoài); khi không có, tìm kiếm nhị phân trên mảng đã sắp là đủ dùng.
+
+### Bài nâng cao gợi ý
+
+- [731. My Calendar II](#p0731): cho phép trùng tối đa hai lớp, cần nhớ thêm các đoạn đã bị đặt hai lần.
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732): đếm độ chồng lấn lớn nhất, kỹ thuật quét đường.
+- [715. Range Module](#p0715): thêm, xóa và truy vấn trên tập khoảng rời nhau.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): chọn nhiều khoảng rời nhau nhất, tham lam theo đầu phải.
+
+### Bài liên quan (cùng tag)
+
+- [731. My Calendar II](#p0731) (Array, Binary Search, Design, Ordered Set, Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Search, Ordered Set, Segment Tree)
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p0731"></a>731. My Calendar II
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/my-calendar-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0731-my-calendar-ii/)
+
+### Bài toán hỏi gì
+
+Giống My Calendar I, nhưng một thời điểm được phép bị đặt **hai** lần. Lượt đặt `[start, end)` chỉ bị từ chối nếu nhận nó sẽ làm một thời điểm nào đó bị đặt ba lần. `book` trả về có nhận hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi lượt mới, tính độ chồng lấn lớn nhất trong `[start, end)` bằng cách xét mọi lượt cũ, chẳng hạn đếm số lượt phủ tại từng đầu mút. Đúng nhưng tốn O(n²) mỗi lần.
+- **Câu hỏi then chốt:** khi nào một thời điểm thành "ba lớp"? Đúng khi lượt mới phủ lên một thời điểm **đã hai lớp**. Vậy không cần đếm độ sâu, chỉ cần biết **những đoạn đang hai lớp** ở đâu.
+- **Duy trì hai danh sách:** mọi lượt đã nhận, và các đoạn đã bị đặt hai lần. Lượt mới:
+  - giao với một đoạn hai lớp nào đó → từ chối;
+  - ngược lại → nhận, và phần giao của nó với **từng** lượt cũ trở thành đoạn hai lớp mới.
+- **Vì sao các đoạn hai lớp không bao giờ chồng nhau:** nếu một thời điểm nằm trong hai đoạn hai lớp khác nhau, nó phải được phủ bởi ít nhất ba lượt khác nhau, điều mà bước kiểm tra đã ngăn. Nhờ đó danh sách này luôn có ít hơn 2n đoạn.
+- Cách tổng quát hơn là **quét đường** (sweep line) với bản đồ `+1/-1` như ở [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732), hoặc cây phân đoạn có "max + cộng đoạn lười". Với giới hạn 1000 lượt gọi, hai danh sách là gọn nhất.
+
+### Kiến thức cần có trước
+
+- Giao của hai khoảng nửa mở: `[max(a, s), min(b, e))`, khác rỗng khi đầu trái nhỏ hơn đầu phải.
+- [729. My Calendar I](#p0729): phiên bản một lớp.
+
+### Ý tưởng và sơ đồ
+
+Mẫu của đề: các lượt `[10, 20)`, `[50, 60)`, `[10, 40)`, `[5, 15)`, `[5, 10)`, `[25, 55)`:
+
+```mermaid
+flowchart TD
+    A["[10, 20) nhận<br/>hai lớp: (trống)"] --> B["[50, 60) nhận<br/>hai lớp: (trống)"]
+    B --> C["[10, 40) nhận<br/>hai lớp: [10, 20)"]
+    C --> D["[5, 15) giao [10, 20) hai lớp<br/>từ chối"]
+    D --> E["[5, 10) nhận<br/>giao [10, 20) rỗng (chỉ chạm)"]
+    E --> F["[25, 55) nhận<br/>hai lớp thêm: [25, 40), [50, 55)"]
+```
+
+Quy trình cho một lượt:
+
+```mermaid
+flowchart LR
+    S["book(s, e)"] --> Q{"giao đoạn<br/>hai lớp nào?"}
+    Q -- "Có" --> NO(["false"])
+    Q -- "Không" --> ADD["với mỗi lượt cũ [a, b):<br/>thêm [max(a, s), min(b, e))<br/>vào danh sách hai lớp nếu khác rỗng"]
+    ADD --> YES(["lưu [s, e), true"])
+```
+
+### Các bước giải
+
+1. Giữ `booked` (mọi lượt đã nhận) và `overlaps` (các đoạn hai lớp).
+2. `book(s, e)`: nếu có `[a, b)` trong `overlaps` với `a < e` và `s < b`, trả `false`.
+3. Với mỗi `[a, b)` trong `booked`, nếu `max(a, s) < min(b, e)` thì thêm đoạn đó vào `overlaps`.
+4. Thêm `[s, e)` vào `booked`, trả `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) mỗi lần gọi, O(n²) tổng cộng.
+- **Bộ nhớ:** O(n): `booked` có n lượt, `overlaps` có ít hơn 2n đoạn vì chúng rời nhau.
+
+### Sau bài này bạn nên biết
+
+- Đổi câu hỏi "độ sâu tối đa là bao nhiêu?" thành "có chạm vào vùng đã đủ sâu chưa?": chỉ cần lưu **vùng nguy hiểm**, không cần đếm lại.
+- Phải kiểm tra trước, cập nhật sau: nếu thêm phần giao vào `overlaps` trước rồi mới từ chối, dữ liệu sẽ bị bẩn.
+- Mẫu này mở rộng kém khi giới hạn là k lớp; khi đó dùng quét đường hoặc cây phân đoạn.
+
+### Bài nâng cao gợi ý
+
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732): trả về độ chồng lấn lớn nhất sau mỗi lượt, mọi lượt đều được nhận.
+- [1094. Car Pooling](https://leetcode.com/problems/car-pooling/): kiểm tra sức chứa bằng mảng hiệu (difference array), cùng tinh thần quét đường.
+- [715. Range Module](#p0715): thao tác thêm/xóa/truy vấn trên tập khoảng rời nhau.
+- [699. Falling Squares](18-mang-cong-don-va-cay-fenwick.md#p0699): cập nhật lấy max trên đoạn, hợp với cây phân đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [729. My Calendar I](#p0729) (Array, Binary Search, Design, Ordered Set, Segment Tree)
+- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set, Prefix Sum, Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set, Segment Tree)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Binary Search, Ordered Set, Prefix Sum)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Search, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p0733"></a>733. Flood Fill
+
+**Độ khó:** Dễ · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/flood-fill/) · [Lời giải 4 ngôn ngữ](../../easy/0733-flood-fill/)
+
+### Bài toán hỏi gì
+
+Cho một ảnh dạng lưới số, một ô bắt đầu và một màu mới. Tô màu mới cho ô bắt đầu và mọi ô nối với nó qua các ô kề trên/dưới/trái/phải có cùng màu ban đầu, giống công cụ "đổ màu" trong phần mềm vẽ.
+
+### Cách nghĩ
+
+- Đây là bài **duyệt thành phần liên thông trên lưới**: các ô là đỉnh, hai ô kề nhau cùng màu ban đầu thì có cạnh. Cần đi qua đúng thành phần chứa ô bắt đầu.
+- DFS hoặc BFS đều được. Điểm tinh tế là **đánh dấu đã thăm**: ta không cần mảng `visited` riêng, vì một ô đã tô màu mới sẽ không còn mang màu ban đầu nữa, nên điều kiện `image[r][c] == start` tự loại nó.
+- **Bẫy:** nếu màu mới **bằng** màu ban đầu, việc tô không làm thay đổi gì, và cách "dùng màu làm dấu đã thăm" sẽ quay vòng mãi. Phải trả về ngay trong trường hợp này.
+- Nên **tô ngay khi đẩy vào ngăn xếp** (không đợi lúc lấy ra) để một ô không bị đẩy nhiều lần.
+- Dùng ngăn xếp tường minh thay cho đệ quy để tránh tràn ngăn xếp gọi hàm trên lưới lớn.
+
+### Kiến thức cần có trước
+
+- Mảng hai chiều, kiểm tra biên.
+- DFS/BFS cơ bản ([200. Number of Islands](14-do-thi-bfs-dfs.md#p0200)).
+
+### Ý tưởng và sơ đồ
+
+Lưới 3×3, bắt đầu ở giữa, màu ban đầu 1, màu mới 2:
+
+```mermaid
+flowchart TD
+    C["(1,1) tô 2"] --> U["(0,1) tô 2"]
+    C --> L["(1,0) tô 2"]
+    U --> UL["(0,0) tô 2"]
+    U --> UR["(0,2) tô 2"]
+    L --> D["(2,0) tô 2"]
+    C -.-> X["(1,2) = 0: dừng"]
+    C -.-> Y["(2,1) = 0: dừng"]
+```
+
+Ô (2,2) cũng có màu 1 nhưng bị ngăn cách bởi các ô 0, nên không được tô.
+
+Vòng lặp xử lý:
+
+```mermaid
+flowchart TD
+    S{"màu ban đầu == màu mới?"} -- "Có" --> R0(["Trả về ảnh"])
+    S -- "Không" --> P["Tô ô đầu, đẩy vào ngăn xếp"]
+    P --> Q{"Ngăn xếp rỗng?"}
+    Q -- "Có" --> R(["Trả về ảnh"])
+    Q -- "Không" --> T["Lấy ô (r, c)"]
+    T --> N["Với 4 ô kề trong lưới<br/>có màu ban đầu: tô rồi đẩy vào"] --> Q
+```
+
+### Các bước giải
+
+1. Lưu `start = image[sr][sc]`; nếu bằng màu mới thì trả về ảnh.
+2. Tô ô đầu và đẩy vào ngăn xếp.
+3. Lặp: lấy một ô, xét 4 ô kề; ô nào trong lưới và có màu `start` thì tô và đẩy vào.
+4. Trả về ảnh khi ngăn xếp rỗng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(rows · cols), mỗi ô được tô và xét tối đa một lần.
+- **Bộ nhớ:** O(rows · cols) cho ngăn xếp trong trường hợp xấu nhất.
+
+### Sau bài này bạn nên biết
+
+- Khung "duyệt lưới 4 hướng" là nền tảng của rất nhiều bài: đảo, vùng bao, đường đi ngắn nhất trên lưới.
+- **Sửa dữ liệu tại chỗ làm dấu đã thăm** tiết kiệm bộ nhớ, nhưng phải chắc dấu đó không trùng trạng thái ban đầu.
+- Đánh dấu lúc đẩy vào, không phải lúc lấy ra, để tránh trùng lặp.
+
+### Bài nâng cao gợi ý
+
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): lặp flood fill từ mọi ô chưa thăm để đếm thành phần.
+- [695. Max Area of Island](14-do-thi-bfs-dfs.md#p0695): flood fill có đếm kích thước thành phần.
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130): flood fill từ biên để tìm vùng không bị bao.
+- [463. Island Perimeter](14-do-thi-bfs-dfs.md#p0463): duyệt lưới đếm cạnh tiếp giáp với nước.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](14-do-thi-bfs-dfs.md#p0417) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [463. Island Perimeter](14-do-thi-bfs-dfs.md#p0463) (Array, Breadth-First Search, Depth-First Search, Matrix)
+- [529. Minesweeper](#p0529) (Array, Breadth-First Search, Depth-First Search, Matrix)
+
+---
+
+## <a id="p0766"></a>766. Toeplitz Matrix
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/toeplitz-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0766-toeplitz-matrix/)
+
+### Bài toán hỏi gì
+
+Kiểm tra xem một ma trận có hằng số trên mọi đường chéo chạy từ trên-trái xuống dưới-phải hay không (ma trận Toeplitz).
+
+### Cách nghĩ
+
+- **Cách trực tiếp:** liệt kê từng đường chéo (bắt đầu từ mỗi ô của hàng đầu và cột đầu), đi dọc theo nó và so sánh mọi phần tử với phần tử đầu tiên. Đúng, nhưng phải viết hai vòng khởi đầu và tính toán điểm dừng.
+- **Đổi câu hỏi:** "mọi phần tử trên một đường chéo bằng nhau" tương đương với "mỗi phần tử bằng **phần tử liền trước** trên đường chéo của nó". Phần tử liền trước của `(r, c)` chính là ô trên-trái `(r - 1, c - 1)`.
+- Vậy chỉ cần một vòng lặp đôi qua mọi ô không nằm ở hàng đầu hoặc cột đầu, so sánh với ô trên-trái. Tính bắc cầu của phép bằng lo phần còn lại.
+- **Câu hỏi mở rộng thường gặp:** nếu ma trận quá lớn, mỗi lần chỉ đọc được một hàng thì sao? Phép so sánh chỉ cần hàng ngay trước, nên giữ hai hàng trong bộ nhớ là đủ.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều bằng chỉ số hàng và cột.
+- Đặc điểm đường chéo chính: các ô trên cùng một đường chéo có cùng hiệu `r - c`.
+
+### Ý tưởng và sơ đồ
+
+Với ma trận
+`[[1, 2, 3, 4], [5, 1, 2, 3], [9, 5, 1, 2]]`, mỗi ô ở hàng 2 trở đi chỉ cần nhìn lên trên-trái:
+
+```mermaid
+flowchart LR
+    A["(0,0) = 1"] --> B["(1,1) = 1"] --> C["(2,2) = 1"]
+    D["(0,1) = 2"] --> E["(1,2) = 2"] --> F["(2,3) = 2"]
+    G["(1,0) = 5"] --> H["(2,1) = 5"]
+```
+
+Mỗi mũi tên là một phép so sánh; mọi phép đều bằng nên ma trận là Toeplitz. Logic kiểm tra:
+
+```mermaid
+flowchart TD
+    S["Ô (r, c) với r ≥ 1, c ≥ 1"] --> Q{"Bằng ô (r-1, c-1)?"}
+    Q -- "Không" --> F(["Trả về false"])
+    Q -- "Có" --> N["Sang ô tiếp theo"]
+    N --> S
+    N -- "Hết ô" --> T(["Trả về true"])
+```
+
+### Các bước giải
+
+1. Duyệt `r` từ 1 tới số hàng − 1, `c` từ 1 tới số cột − 1.
+2. Nếu `matrix[r][c] != matrix[r - 1][c - 1]` thì trả về sai.
+3. Duyệt xong mà không có sai khác thì trả về đúng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô được so sánh một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Thuộc tính "toàn bộ nhóm bằng nhau" thường kiểm tra được bằng "mỗi phần tử bằng phần tử liền kề" nhờ tính bắc cầu.
+- Các ô trên cùng đường chéo chính có cùng `r - c`; các ô trên cùng đường chéo phụ có cùng `r + c`. Đây là khóa tiện lợi khi cần gom nhóm theo đường chéo.
+- Ma trận một hàng hoặc một cột luôn thỏa mãn: vòng lặp không chạy lần nào và trả về đúng.
+
+### Bài nâng cao gợi ý
+
+- [498. Diagonal Traverse](#p0498): duyệt ma trận theo đường chéo, dùng khóa `r + c`.
+- [1329. Sort the Matrix Diagonally](https://leetcode.com/problems/sort-the-matrix-diagonally/): gom các ô theo khóa `r - c` rồi sắp từng đường chéo.
+- [48. Rotate Image](#p0048): xoay ma trận tại chỗ, luyện thao tác chỉ số hai chiều.
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra ràng buộc trên hàng, cột và khối của một lưới.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)
+
+---
+
+## <a id="p0794"></a>794. Valid Tic-Tac-Toe State
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-tic-tac-toe-state/) · [Lời giải 4 ngôn ngữ](../../medium/0794-valid-tic-tac-toe-state/)
+
+### Bài toán hỏi gì
+
+Cho một bàn cờ caro 3 x 3 gồm `X`, `O` và ô trống. Hỏi thế cờ này có thể xuất hiện trong một ván thật hay không, biết X đi trước, hai bên đi luân phiên, và ván dừng ngay khi có người tạo được một hàng ba.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi ván cờ có thể (chỉ khoảng vài nghìn thế cờ) rồi tra xem bàn cờ có trong đó không. Chạy được vì bàn nhỏ, nhưng không dạy ta điều gì và không mở rộng được.
+- **Đổi câu hỏi:** thay vì "có chuỗi nước đi nào dẫn tới đây không?", hãy hỏi "một thế cờ hợp lệ **bắt buộc** phải thỏa những gì?". Đó là tư duy **bất biến**.
+- **Bất biến 1, số quân:** X đi trước và luân phiên nên `x = o` (vừa tới lượt X) hoặc `x = o + 1` (vừa tới lượt O).
+- **Bất biến 2, X thắng:** nếu X có hàng ba thì nước cuối là của X, nên `x = o + 1`.
+- **Bất biến 3, O thắng:** nếu O có hàng ba thì nước cuối là của O, nên `x = o`.
+- **Vì sao đủ?** Bất biến 2 và 3 không thể cùng đúng, nên không bao giờ cả hai cùng thắng. Khi chỉ một bên có hàng (có thể hai hàng), các hàng đó luôn chung một ô (hai hàng rời nhau cần 6 quân cùng loại, nhiều hơn số quân một bên có trong ván 3 x 3), nên ô chung có thể là nước đi cuối và trước đó chưa ai thắng. Kiểm tra vét cạn mọi bàn cờ cũng cho kết quả khớp với ba quy tắc.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều, kiểm tra 8 đường thắng (3 hàng, 3 cột, 2 đường chéo).
+- Tư duy bất biến: tìm điều kiện cần, rồi kiểm tra chúng có đủ không.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định:
+
+```mermaid
+flowchart TD
+    S["Đếm x, o"] --> Q1{"o ≤ x ≤ o + 1?"}
+    Q1 -- "Không" --> F1(["Sai: số quân vô lý"])
+    Q1 -- "Có" --> Q2{"X có hàng ba và x ≠ o + 1?"}
+    Q2 -- "Có" --> F2(["Sai: X thắng nhưng<br/>O vẫn đi tiếp"])
+    Q2 -- "Không" --> Q3{"O có hàng ba và x ≠ o?"}
+    Q3 -- "Có" --> F3(["Sai: O thắng nhưng<br/>X vẫn đi tiếp"])
+    Q3 -- "Không" --> T(["Hợp lệ"])
+```
+
+Vài ví dụ:
+
+```mermaid
+flowchart LR
+    A["'O  ' / '   ' / '   '<br/>x = 0, o = 1<br/>O đi trước: sai"] --> B["'XOX' / ' X ' / '   '<br/>x = 3, o = 1<br/>X đi hai lần liền: sai"]
+    B --> C["'XXX' / '   ' / 'OOO'<br/>cả hai thắng: sai"]
+    C --> D["'XOX' / 'O O' / 'XOX'<br/>x = 4, o = 4, không ai thắng: hợp lệ"]
+```
+
+### Các bước giải
+
+1. Đếm số `X` và `O`; nếu không thỏa `o ≤ x ≤ o + 1` thì trả về sai.
+2. Kiểm tra 8 đường để biết X có thắng, O có thắng.
+3. Nếu X thắng mà `x ≠ o + 1`, hoặc O thắng mà `x ≠ o`, trả về sai; còn lại trả về đúng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), bàn cờ cố định 3 x 3.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài "trạng thái này có đạt được không?" thường giải bằng **điều kiện cần** dựa trên quy tắc chơi, sau đó lập luận (hoặc kiểm tra vét cạn) rằng chúng đủ.
+- Cẩn thận các ca biên: hai đường thắng cùng lúc của một bên (hợp lệ nếu chung một ô), cả hai bên cùng thắng (luôn sai).
+- Khi không gian trạng thái nhỏ, vét cạn là cách tốt để **kiểm chứng** lời giải bằng bất biến.
+
+### Bài nâng cao gợi ý
+
+- [1275. Find Winner on a Tic Tac Toe Game](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/): cho chuỗi nước đi, xác định người thắng hoặc hòa.
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036): kiểm tra tính hợp lệ của bảng Sudoku bằng các ràng buộc hàng, cột, khối.
+- [37. Sudoku Solver](09-quay-lui.md#p0037): từ kiểm tra hợp lệ sang tìm lời giải bằng quay lui.
+- [909. Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/): mô phỏng luật chơi trên bàn cờ, kết hợp BFS.
+
+### Bài liên quan (cùng tag)
+
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+- [48. Rotate Image](#p0048) (Array, Matrix)
+- [54. Spiral Matrix](#p0054) (Array, Matrix)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Matrix)

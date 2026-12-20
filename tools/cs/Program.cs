@@ -462,7 +462,11 @@ public static class Harness
             case IEnumerable e:
                 {
                     var arr = new JsonArray();
-                    foreach (var x in e) arr.Add(ToOut(x));
+                    var et = e.GetType().IsArray ? e.GetType().GetElementType()
+                        : e.GetType().IsGenericType ? e.GetType().GetGenericArguments()[0] : null;
+                    // a null node inside a ListNode[] / TreeNode[] reads back as [], as in py/js/ts
+                    bool nodeElems = et == typeof(ListNode) || et == typeof(TreeNode);
+                    foreach (var x in e) arr.Add(x == null && nodeElems ? new JsonArray() : ToOut(x));
                     return arr;
                 }
             default: return JsonSerializer.SerializeToNode(o, o.GetType(), Opts);

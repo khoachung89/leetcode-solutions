@@ -46,6 +46,9 @@ flowchart TD
 | 525 | [Contiguous Array](#p0525) | Trung bình | Map 0 to -1, earliest index of each prefix sum |
 | 560 | [Subarray Sum Equals K](#p0560) | Trung bình | Prefix sum with a hash map of counts |
 | 699 | [Falling Squares](#p0699) | Khó | Coordinate compression + segment tree with range assign / range max |
+| 724 | [Find Pivot Index](#p0724) | Dễ | Prefix sum against the total |
+| 732 | [My Calendar III](#p0732) | Khó | Sweep line over a sorted map of +1/-1 events |
+| 798 | [Smallest Rotation with Highest Score](#p0798) | Khó | Difference array over rotations (each element scores on a cyclic range of k) |
 
 ---
 
@@ -111,11 +114,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [304. Range Sum Query 2D - Immutable](#p0304) (Array, Design, Prefix Sum)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Design, Prefix Sum)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
 - [284. Peeking Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0284) (Array, Design)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Design)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
 
 ---
 
@@ -195,10 +198,10 @@ Với ma trận mẫu, truy vấn `(2, 1, 4, 3)` cho 8: bảng cho phép lấy k
 
 - [303. Range Sum Query - Immutable](#p0303) (Array, Design, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Design, Prefix Sum)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Matrix)
 
 ---
 
@@ -361,8 +364,8 @@ flowchart TD
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search, Divide and Conquer)
-- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Divide and Conquer)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -446,8 +449,8 @@ Hai cặp bên trong là `(0, -2)` ở nửa trái (đoạn `[-2]`) và `(3, 2)`
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search, Divide and Conquer)
-- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Divide and Conquer)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Segment Tree)
 
 ---
 
@@ -773,8 +776,8 @@ Vì sao gán được thay vì "lấy max"? Độ cao mới `h` bằng max trên
 
 - [307. Range Sum Query - Mutable](#p0307): cây phân đoạn cơ bản, nên nắm trước.
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): cũng là "hồ sơ độ cao" của các hình chữ nhật, giải bằng quét đường và heap.
-- [732. My Calendar III](https://leetcode.com/problems/my-calendar-iii/): đếm chồng chéo lớn nhất của các đoạn, giải được bằng cây phân đoạn động hoặc mảng hiệu.
-- [715. Range Module](https://leetcode.com/problems/range-module/): thêm, xóa và hỏi các đoạn, một bài cập nhật đoạn khó hơn.
+- [732. My Calendar III](#p0732): đếm chồng chéo lớn nhất của các đoạn, giải được bằng cây phân đoạn động hoặc mảng hiệu.
+- [715. Range Module](12-ma-tran-khoang-mo-phong.md#p0715): thêm, xóa và hỏi các đoạn, một bài cập nhật đoạn khó hơn.
 
 ### Bài liên quan (cùng tag)
 
@@ -782,5 +785,246 @@ Vì sao gán được thay vì "lấy max"? Độ cao mới `h` bằng max trên
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Ordered Set, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Array, Ordered Set, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Ordered Set, Segment Tree)
-- [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Ordered Set)
-- [307. Range Sum Query - Mutable](#p0307) (Array, Segment Tree)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Ordered Set, Segment Tree)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Ordered Set, Segment Tree)
+
+---
+
+## <a id="p0724"></a>724. Find Pivot Index
+
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-pivot-index/) · [Lời giải 4 ngôn ngữ](../../easy/0724-find-pivot-index/)
+
+### Bài toán hỏi gì
+
+Tìm vị trí đầu tiên (từ trái sang) trong mảng sao cho tổng các phần tử bên trái nó bằng tổng các phần tử bên phải nó; phía nào không có phần tử thì tổng bằng 0. Không có vị trí như vậy thì trả về -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí, cộng lại toàn bộ bên trái và bên phải: O(n²).
+- **Câu hỏi then chốt:** khi đi từ trái sang, tổng bên trái chỉ cần **cộng dồn**. Còn tổng bên phải thì sao? Nếu biết **tổng cả mảng** `total`, thì bên phải tại `i` chính là `total - left - nums[i]`. Không cần mảng phụ nào.
+- Đây là ứng dụng đơn giản nhất của **tổng tiền tố**: một đại lượng của "phần còn lại" suy ra được từ tổng toàn cục trừ đi phần đã đi qua.
+- Chú ý mảng có thể có số âm, nên không thể dùng hai con trỏ kiểu "bên nào nhỏ thì tiến"; tổng không đơn điệu.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng, cộng dồn.
+- Ý niệm tổng tiền tố ([303. Range Sum Query - Immutable](#p0303)).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 7, 3, 6, 5, 6]`, `total = 28`:
+
+```mermaid
+flowchart LR
+    A["i = 0<br/>left 0, right 27"] --> B["i = 1<br/>left 1, right 20"]
+    B --> C["i = 2<br/>left 8, right 17"]
+    C --> D["i = 3<br/>left 11, right 11"]
+    D --> R(["Bằng nhau: trả về 3"])
+```
+
+Quy tắc kiểm tra tại mỗi bước:
+
+```mermaid
+flowchart TD
+    X["Xét nums[i], left = tổng trước i"] --> Q{"left == total - left - nums[i]?"}
+    Q -- "Có" --> OK(["Trả về i"])
+    Q -- "Không" --> U["left += nums[i]"] --> X
+```
+
+### Các bước giải
+
+1. Tính `total` của cả mảng.
+2. `left = 0`; duyệt `i` từ 0: nếu `left == total - left - nums[i]` thì trả về `i`.
+3. Ngược lại cộng `nums[i]` vào `left`.
+4. Hết mảng mà chưa tìm thấy thì trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẹo "**phần bên phải = tổng - phần bên trái - phần tử hiện tại**" giúp tránh mảng hậu tố.
+- Kiểm tra **trước** khi cộng phần tử hiện tại vào `left`, vì phần tử trục không thuộc bên nào.
+- Vị trí 0 và vị trí cuối vẫn có thể là đáp án (một bên rỗng có tổng 0), ví dụ `[2, 1, -1]` trả về 0.
+
+### Bài nâng cao gợi ý
+
+- [1991. Find the Middle Index in Array](https://leetcode.com/problems/find-the-middle-index-in-array/): cùng bài với cách phát biểu khác.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): tích tiền tố và hậu tố thay cho tổng.
+- [560. Subarray Sum Equals K](#p0560): tổng tiền tố kết hợp bảng băm để đếm mảng con.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p0732"></a>732. My Calendar III
+
+**Độ khó:** Khó · **Tag:** Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/my-calendar-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0732-my-calendar-iii/)
+
+### Bài toán hỏi gì
+
+Mọi lượt đặt `[start, end)` đều được nhận. Sau mỗi lượt, cho biết số lượt lớn nhất cùng phủ một thời điểm tính đến lúc đó (độ chồng lấn lớn nhất).
+
+### Cách nghĩ
+
+- **Ngây thơ:** sau mỗi lượt, với từng đầu mút đã xuất hiện, đếm xem có bao nhiêu lượt phủ nó. O(n²) mỗi lần, O(n³) tổng; với 400 lượt gọi là quá chậm một cách không cần thiết.
+- **Đổi góc nhìn: quét đường.** Thay mỗi lượt bằng hai **sự kiện**: `+1` tại `start` và `-1` tại `end`. Đi qua các mốc thời gian theo thứ tự tăng dần và cộng dồn, ta có đúng số lượt đang phủ đoạn giữa hai mốc liên tiếp. Độ chồng lấn lớn nhất là giá trị cộng dồn lớn nhất.
+- Đây chính là **mảng hiệu** (difference array) quen thuộc, chỉ khác là toạ độ tới `10^9` nên ta dùng một **bản đồ có thứ tự** (thời điểm → thay đổi) thay cho mảng.
+- **Khoảng nửa mở được xử lý tự nhiên:** tại cùng một thời điểm, `-1` của lượt kết thúc và `+1` của lượt bắt đầu nằm chung một mục trong bản đồ và triệt tiêu nhau trước khi cộng dồn, nên hai lượt chỉ chạm nhau không bị tính là chồng.
+- **Khi nào cần mạnh hơn:** nếu số lượt gọi lớn, mỗi lần quét lại O(n) trở thành nút thắt; khi đó dùng **cây phân đoạn động** với "cộng đoạn lười + max", mỗi lượt O(log C). Với giới hạn của bài, quét lại là đủ và dễ đúng hơn nhiều.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và mảng hiệu ([303. Range Sum Query - Immutable](#p0303)).
+- Bản đồ có thứ tự (`SortedDictionary` trong C#), hoặc mảng đã sắp cộng tìm kiếm nhị phân để chèn.
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729), [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731): các phiên bản trước của cùng bài.
+
+### Ý tưởng và sơ đồ
+
+Mẫu của đề, sau khi đã đặt đủ sáu lượt `[10, 20)`, `[50, 60)`, `[10, 40)`, `[5, 15)`, `[5, 10)`, `[25, 55)`, bản đồ sự kiện và giá trị cộng dồn là:
+
+```mermaid
+flowchart LR
+    T5["t = 5<br/>+2 → 2"] --> T10["t = 10<br/>+2 - 1 → 3"]
+    T10 --> T15["t = 15<br/>-1 → 2"] --> T20["t = 20<br/>-1 → 1"]
+    T20 --> T25["t = 25<br/>+1 → 2"] --> T40["t = 40<br/>-1 → 1"]
+    T40 --> T50["t = 50<br/>+1 → 2"] --> T55["t = 55<br/>-1 → 1"] --> T60["t = 60<br/>-1 → 0"]
+```
+
+Giá trị lớn nhất là 3 (trên đoạn `[10, 15)`), khớp với đáp án cuối `3`. Chuỗi đáp án sau từng lượt là `1, 1, 2, 3, 3, 3`.
+
+Mỗi lần `book`:
+
+```mermaid
+flowchart TD
+    B["book(s, e)"] --> U["delta[s] += 1<br/>delta[e] -= 1"]
+    U --> W["duyệt các mốc theo thứ tự<br/>running += delta[t]"]
+    W --> M["best = max(best, running)"]
+    M --> R(["trả best"])
+```
+
+### Các bước giải
+
+1. Giữ bản đồ có thứ tự `delta` (thời điểm → thay đổi số lượt).
+2. `book(s, e)`: `delta[s] += 1`, `delta[e] -= 1`.
+3. Duyệt `delta` theo thời điểm tăng dần, cộng dồn và ghi lại giá trị lớn nhất.
+4. Trả giá trị lớn nhất đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) mỗi lần gọi (chèn O(log n) với bản đồ cây, hoặc O(n) với mảng; quét O(n)), O(n²) tổng.
+- **Bộ nhớ:** O(n) cho bản đồ sự kiện.
+
+### Sau bài này bạn nên biết
+
+- **Quét đường + sự kiện `+1/-1`** là công cụ chuẩn cho mọi câu hỏi "tại một thời điểm có bao nhiêu khoảng đang mở".
+- Khi toạ độ lớn và thưa, thay mảng hiệu bằng bản đồ có thứ tự (nén toạ độ ngầm).
+- Gộp sự kiện cùng thời điểm vào một mục để khoảng nửa mở được xử lý đúng mà không cần quy tắc ưu tiên riêng.
+- Nhận ra lúc nào cần nâng lên cây phân đoạn động: khi số truy vấn lớn và mỗi truy vấn cần max trên đoạn.
+
+### Bài nâng cao gợi ý
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): quét đường với các sự kiện, cần thêm heap để biết chiều cao lớn nhất.
+- [1094. Car Pooling](https://leetcode.com/problems/car-pooling/): mảng hiệu trên toạ độ nhỏ, kiểm tra sức chứa.
+- [699. Falling Squares](#p0699): max trên đoạn với cập nhật, cây phân đoạn có nén toạ độ.
+- [715. Range Module](12-ma-tran-khoang-mo-phong.md#p0715): duy trì tập khoảng rời nhau với thêm, xóa và truy vấn.
+
+### Bài liên quan (cùng tag)
+
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Binary Search, Design, Ordered Set, Prefix Sum, Segment Tree)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Binary Search, Design, Ordered Set, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Binary Search, Ordered Set, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Binary Search, Ordered Set, Segment Tree)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Ordered Set)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Binary Search, Ordered Set, Prefix Sum)
+
+---
+
+## <a id="p0798"></a>798. Smallest Rotation with Highest Score
+
+**Độ khó:** Khó · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-rotation-with-highest-score/) · [Lời giải 4 ngôn ngữ](../../hard/0798-smallest-rotation-with-highest-score/)
+
+### Bài toán hỏi gì
+
+Xoay trái mảng `k` bước (phần tử `nums[k]` lên đầu). Sau khi xoay, mỗi phần tử có giá trị **không lớn hơn chỉ số mới** của nó được 1 điểm. Tìm `k` cho tổng điểm cao nhất; nếu hòa, chọn `k` nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi `k`, chấm điểm lại cả mảng: O(n²), với n = 10⁵ là quá chậm.
+- **Lật góc nhìn:** thay vì hỏi "với mỗi `k`, có bao nhiêu phần tử được điểm?", hãy hỏi "**với mỗi phần tử, những `k` nào cho nó điểm?**". Nếu tập đó có cấu trúc đẹp (một đoạn), ta cộng dồn được cho mọi `k` cùng lúc.
+- **Tính tập `k` cho phần tử ở chỉ số `i`, giá trị `v`:** sau khi xoay trái `k`, nó nằm ở chỉ số `(i - k) mod n`. Nó được điểm khi chỉ số mới `j` thuộc `v, v+1, ..., n-1`. Ngược lại, `k = (i - j) mod n`. Khi `j` chạy từ `n - 1` lùi về `v`, `k` chạy liên tục từ `(i + 1) mod n` tới `(i - v) mod n`. Đó là **một đoạn vòng** gồm đúng `n - v` giá trị của `k`.
+- **Cộng 1 trên một đoạn cho n phần tử** là việc của **mảng hiệu (difference array)**: mỗi đoạn tốn O(1), cuối cùng lấy tổng tiền tố ra điểm của từng `k`. Đoạn vòng bị "quấn" qua `n - 1` thì tách làm hai đoạn thường.
+- Duyệt `k` tăng dần, chỉ cập nhật khi **lớn hơn hẳn** để tự động chọn `k` nhỏ nhất khi hòa.
+
+### Kiến thức cần có trước
+
+- Mảng hiệu: cộng một giá trị lên đoạn `[a, b]` bằng `diff[a] += 1`, `diff[b+1] -= 1`, rồi lấy tổng tiền tố.
+- Số học modulo cho chỉ số vòng tròn (cẩn thận số âm trong JS, C#).
+- Bài xoay mảng cơ bản: [189. Rotate Array](02-hai-con-tro.md#p0189).
+
+### Ý tưởng và sơ đồ
+
+Phần tử nào cho điểm ở những `k` nào, ví dụ `nums = [2, 3, 1, 4, 0]` (n = 5):
+
+```mermaid
+flowchart TD
+    E0["i = 0, v = 2<br/>k từ 1 tới 3"] --> D["Mảng hiệu<br/>cộng 1 trên từng đoạn"]
+    E1["i = 1, v = 3<br/>k từ 2 tới 3"] --> D
+    E2["i = 2, v = 1<br/>k từ 3 tới 1 (quấn: 3..4 và 0..1)"] --> D
+    E3["i = 3, v = 4<br/>k từ 4 tới 4"] --> D
+    E4["i = 4, v = 0<br/>k từ 0 tới 4 (mọi k)"] --> D
+    D --> P["Tổng tiền tố: điểm theo k<br/>[2, 3, 3, 4, 3]"]
+    P --> R(["k tốt nhất = 3"])
+```
+
+Cách đổi một đoạn vòng thành thao tác trên mảng hiệu:
+
+```mermaid
+flowchart TD
+    S["lo = (i + 1) mod n<br/>hi = (i - v) mod n"] --> Q{"lo ≤ hi?"}
+    Q -- "Có" --> A["Cộng 1 trên [lo, hi]"]
+    Q -- "Không (quấn vòng)" --> B["Cộng 1 trên [lo, n - 1]<br/>và trên [0, hi]"]
+```
+
+### Các bước giải
+
+1. Tạo `diff` dài `n + 1`, toàn số 0.
+2. Với mỗi `i`, giá trị `v`: tính `lo = (i + 1) mod n`, `hi = (i - v) mod n` (lấy modulo không âm); cộng 1 trên đoạn vòng `[lo, hi]` như sơ đồ.
+3. Cộng dồn `diff` theo `k = 0 .. n-1`; giữ `k` đầu tiên có điểm lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi phần tử cập nhật O(1), thêm một lượt tổng tiền tố.
+- **Bộ nhớ:** O(n) cho mảng hiệu.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đổi vai trò vòng lặp"**: từ "mỗi truy vấn đếm phần tử" sang "mỗi phần tử đóng góp cho một đoạn truy vấn", rồi dùng mảng hiệu.
+- Đoạn trên vòng tròn: tách thành hai đoạn khi quấn qua cuối.
+- Trong JS và C#, `%` có thể trả số âm; dùng `((a % n) + n) % n`.
+- Kiểm chứng nhanh bằng lời giải O(n²) trên mảng nhỏ: lỗi lệch một ở biên đoạn rất dễ xảy ra.
+
+### Bài nâng cao gợi ý
+
+- [1094. Car Pooling](https://leetcode.com/problems/car-pooling/): mảng hiệu trên trục thời gian để kiểm tra sức chứa.
+- [1109. Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/): cộng giá trị trên nhiều đoạn, bài mảng hiệu kinh điển.
+- [2381. Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii/): mảng hiệu kết hợp phép dịch vòng chữ cái.
+- [1674. Minimum Moves to Make Array Complementary](https://leetcode.com/problems/minimum-moves-to-make-array-complementary/): mảng hiệu trên miền đáp án, cùng tư duy "mỗi phần tử đóng góp cho một đoạn".
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)

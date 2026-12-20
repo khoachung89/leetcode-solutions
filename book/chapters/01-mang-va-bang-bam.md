@@ -80,6 +80,13 @@ flowchart TD
 | 645 | [Set Mismatch](#p0645) | Dễ | Counting array over values 1..n |
 | 692 | [Top K Frequent Words](#p0692) | Trung bình | Count with a hash map, order by (count desc, word asc) |
 | 697 | [Degree of an Array](#p0697) | Dễ | One pass tracking first index and count per value |
+| 717 | [1-bit and 2-bit Characters](#p0717) | Dễ | Linear decode, jump 1 or 2 bits |
+| 747 | [Largest Number At Least Twice of Others](#p0747) | Dễ | One pass tracking the largest and second largest |
+| 748 | [Shortest Completing Word](#p0748) | Dễ | Letter count comparison |
+| 771 | [Jewels and Stones](#p0771) | Dễ | Hash set membership count |
+| 781 | [Rabbits in Forest](#p0781) | Trung bình | Greedy grouping by answer value |
+| 791 | [Custom Sort String](#p0791) | Trung bình | Counting sort over a custom alphabet |
+| 792 | [Number of Matching Subsequences](#p0792) | Trung bình | One scan of s with words waiting in buckets by their next letter |
 
 ---
 
@@ -240,9 +247,9 @@ Lời giải trong repo gộp "lặp trong khi còn vừa" thành một phép `d
 - [13. Roman to Integer](#p0013) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [423. Reconstruct Original Digits from English](#p0423) (Hash Table, Math, String)
+- [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
-- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
 
 ---
 
@@ -317,9 +324,9 @@ Một cách nghĩ tương đương: duyệt **từ phải sang trái**, giữ gi
 - [12. Integer to Roman](#p0012) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [423. Reconstruct Original Digits from English](#p0423) (Hash Table, Math, String)
+- [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
-- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
 
 ---
 
@@ -389,7 +396,7 @@ Nếu đi hết từ đầu tiên mà không gặp khác biệt, cả từ đầ
 
 - [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): cấu trúc dữ liệu chuyên cho các câu hỏi về tiền tố.
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): tìm một chuỗi trong chuỗi khác, cũng so sánh từng ký tự nhưng ở mọi vị trí bắt đầu.
-- [720. Longest Word in Dictionary](https://leetcode.com/problems/longest-word-in-dictionary/): kết hợp trie với tìm từ dài nhất dựng được từng chữ một.
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720): kết hợp trie với tìm từ dài nhất dựng được từng chữ một.
 
 ### Bài liên quan (cùng tag)
 
@@ -647,10 +654,10 @@ Từ rỗng không cần xử lý riêng: mọi chuỗi rỗng có khóa `""` v�
 
 - [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
 - [692. Top K Frequent Words](#p0692) (Array, Hash Table, Sorting, String)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Sorting, String)
+- [792. Number of Matching Subsequences](#p0792) (Array, Hash Table, Sorting, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
-- [169. Majority Element](#p0169) (Array, Hash Table, Sorting)
-- [179. Largest Number](11-tham-lam.md#p0179) (Array, Sorting, String)
 
 ---
 
@@ -892,12 +899,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Hash Table, Union-Find)
 - [1. Two Sum](#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
 - [49. Group Anagrams](#p0049) (Array, Hash Table)
-- [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
 
 ---
 
@@ -1054,7 +1061,7 @@ Với chuỗi 13 chữ `A`, cửa sổ `"AAAAAAAAAA"` xuất hiện ở vị tr�
 
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028): tìm chuỗi con, có thể giải bằng Rabin-Karp với băm cuộn.
 - [1044. Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/): tìm chuỗi con lặp dài nhất; kết hợp tìm kiếm nhị phân theo độ dài với băm cuộn.
-- [718. Maximum Length of Repeated Subarray](https://leetcode.com/problems/maximum-length-of-repeated-subarray/): đoạn con chung dài nhất của hai mảng; giải được bằng DP hoặc băm cuộn kèm tìm kiếm nhị phân.
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718): đoạn con chung dài nhất của hai mảng; giải được bằng DP hoặc băm cuộn kèm tìm kiếm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
@@ -1555,7 +1562,7 @@ flowchart TD
 
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042): nước đọng tại mỗi cột phụ thuộc vào cột cao nhất bên trái và bên phải, đúng mẫu hai lượt quét.
 - [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): tích trên đoạn con, phải theo dõi cả giá trị lớn nhất và nhỏ nhất vì số âm.
-- [724. Find Pivot Index](https://leetcode.com/problems/find-pivot-index/): so sánh tổng bên trái và bên phải tại mỗi vị trí.
+- [724. Find Pivot Index](18-mang-cong-don-va-cay-fenwick.md#p0724): so sánh tổng bên trái và bên phải tại mỗi vị trí.
 - [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): tổng tiền tố kết hợp bảng băm.
 
 ### Bài liên quan (cùng tag)
@@ -1647,7 +1654,7 @@ flowchart TD
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Hash Table, Sorting, String)
 - [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Hash Table, Sorting, String)
 - [692. Top K Frequent Words](#p0692) (Hash Table, Sorting, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Hash Table, Sorting, String)
 
 ---
 
@@ -1712,12 +1719,12 @@ Gom lại: `0, 1, 3` mỗi số xuất hiện hai lần (một lần là chỉ s
 
 ### Bài liên quan (cùng tag)
 
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Hash Table, Math, Sorting)
 - [349. Intersection of Two Arrays](#p0349) (Array, Binary Search, Hash Table, Sorting)
 - [350. Intersection of Two Arrays II](#p0350) (Array, Binary Search, Hash Table, Sorting)
 - [532. K-diff Pairs in an Array](#p0532) (Array, Binary Search, Hash Table, Sorting)
 - [645. Set Mismatch](#p0645) (Array, Bit Manipulation, Hash Table, Sorting)
-- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting)
-- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [792. Number of Matching Subsequences](#p0792) (Array, Binary Search, Hash Table, Sorting)
 
 ---
 
@@ -1965,8 +1972,8 @@ flowchart TD
 - [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 - [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](#p0012) (Hash Table, String)
 
 ---
 
@@ -2276,8 +2283,8 @@ flowchart TD
 - [387. First Unique Character in a String](#p0387) (Counting, Hash Table, String)
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 - [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](#p0012) (Hash Table, String)
 
 ---
 
@@ -2357,8 +2364,8 @@ flowchart TD
 - [383. Ransom Note](#p0383) (Counting, Hash Table, String)
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, String)
 - [692. Top K Frequent Words](#p0692) (Counting, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](#p0012) (Hash Table, String)
 
 ---
 
@@ -2434,12 +2441,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, Hash Table, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](#p0012) (Hash Table, String)
 - [13. Roman to Integer](#p0013) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
-- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 
 ---
 
@@ -2512,7 +2519,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): lớn thứ k tổng quát, dùng heap hoặc Quickselect.
-- [703. Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/): giữ min-heap kích thước k khi dữ liệu đến liên tục.
+- [703. Kth Largest Element in a Stream](15-thiet-ke-cau-truc-du-lieu.md#p0703): giữ min-heap kích thước k khi dữ liệu đến liên tục.
 - [628. Maximum Product of Three Numbers](05-toan-va-bit.md#p0628): giữ ba số lớn nhất và hai số nhỏ nhất trong một lượt.
 
 ### Bài liên quan (cùng tag)
@@ -2595,9 +2602,9 @@ Ví dụ `"owoztneoer"`: đếm được `z = 1`, `w = 1`, `o = 3`. Vậy có m�
 - [12. Integer to Roman](#p0012) (Hash Table, Math, String)
 - [13. Roman to Integer](#p0013) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
+- [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Hash Table, Math, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
-- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
 
 ---
 
@@ -3043,7 +3050,7 @@ flowchart TD
 
 - [242. Valid Anagram](#p0242): đếm tần suất ký tự bằng mảng 26 phần tử.
 - [1160. Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/): kiểm tra từ có gõ được từ một kho chữ cái, dùng bảng đếm.
-- [771. Jewels and Stones](https://leetcode.com/problems/jewels-and-stones/): tra cứu tập ký tự bằng bảng băm.
+- [771. Jewels and Stones](#p0771): tra cứu tập ký tự bằng bảng băm.
 
 ### Bài liên quan (cùng tag)
 
@@ -3925,9 +3932,9 @@ flowchart TD
 - [347. Top K Frequent Elements](#p0347) (Array, Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
-- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting, String)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String, Trie)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
+- [792. Number of Matching Subsequences](#p0792) (Array, Hash Table, Sorting, String, Trie)
 
 ---
 
@@ -4009,3 +4016,565 @@ flowchart TD
 - [41. First Missing Positive](#p0041) (Array, Hash Table)
 - [49. Group Anagrams](#p0049) (Array, Hash Table)
 - [73. Set Matrix Zeroes](#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p0717"></a>717. 1-bit and 2-bit Characters
+
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/1-bit-and-2-bit-characters/) · [Lời giải 4 ngôn ngữ](../../easy/0717-1-bit-and-2-bit-characters/)
+
+### Bài toán hỏi gì
+
+Có hai loại ký tự được mã hóa bằng bit: ký tự một bit là `0`, ký tự hai bit là `10` hoặc `11`. Cho một mảng bit luôn kết thúc bằng `0`, hỏi bit `0` cuối cùng có buộc phải được đọc như một ký tự một bit đứng riêng không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chia mảng thành các ký tự (quay lui). Nhưng thật ra không có "nhiều cách chia" nào cả.
+- **Quan sát then chốt:** đọc từ trái sang, mã này **không mập mờ**. Gặp `0` thì chắc chắn đó là một ký tự trọn vẹn (không ký tự hai bit nào bắt đầu bằng `0`). Gặp `1` thì chắc chắn nó kéo theo bit kế tiếp. Đây là một **mã tiền tố** (prefix code): không mã nào là phần đầu của mã khác, nên chỉ có đúng một cách giải mã.
+- Vậy cứ giải mã thử: đứng ở `i`, nhảy 1 bước nếu `bits[i] == 0`, nhảy 2 bước nếu `bits[i] == 1`, tức là nhảy `bits[i] + 1`.
+- Dừng khi `i` chạm hoặc vượt chỉ số cuối. Nếu **dừng đúng tại** chỉ số cuối, bit `0` cuối là ký tự riêng. Nếu **nhảy qua** nó, bit đó là nửa sau của một cặp `10`.
+- Một lối nghĩ khác, còn gọn hơn: chỉ cần đếm số bit `1` liên tiếp ngay trước bit cuối. Số chẵn thì chúng tự ghép cặp với nhau và bit cuối đứng riêng; số lẻ thì bit `1` cuối cùng nuốt bit `0` cuối.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng với bước nhảy thay đổi.
+- Ý niệm về mã hóa có độ dài thay đổi (như UTF-8).
+
+### Ý tưởng và sơ đồ
+
+Hai ví dụ, mỗi mũi tên là một ký tự được đọc:
+
+```mermaid
+flowchart LR
+    subgraph A["bits = 1 0 0"]
+        A0["i=0, bit 1<br/>đọc '10'"] --> A2(["i=2 = chỉ số cuối<br/>đứng riêng: true"])
+    end
+    subgraph B["bits = 1 1 1 0"]
+        B0["i=0, bit 1<br/>đọc '11'"] --> B2["i=2, bit 1<br/>đọc '10'"] --> B4(["i=4, đã vượt chỉ số cuối 3<br/>false"])
+    end
+```
+
+Vòng lặp giải mã:
+
+```mermaid
+flowchart TD
+    S["i = 0, last = n - 1"] --> Q{"i < last?"}
+    Q -- "Có" --> J["i += bits[i] + 1"] --> Q
+    Q -- "Không" --> R(["trả về i == last"])
+```
+
+### Các bước giải
+
+1. Đặt `i = 0` và `last = n - 1`.
+2. Trong khi `i < last`, cộng `bits[i] + 1` vào `i`.
+3. Trả về `i == last`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bit được đọc tối đa một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trước khi quay lui, hãy hỏi: **có thật sự nhiều lựa chọn không?** Mã tiền tố chỉ có một cách giải mã, nên một lượt tham lam là đủ.
+- Mẹo "nhảy theo giá trị" (`i += bits[i] + 1`) gặp lại ở các bài giải mã độ dài thay đổi.
+- Lối đếm số `1` liền trước bit cuối cho thấy: nhiều khi chỉ phần **cuối** của dữ liệu mới quyết định đáp án.
+
+### Bài nâng cao gợi ý
+
+- [393. UTF-8 Validation](04-xu-ly-chuoi.md#p0393): giải mã một mã độ dài thay đổi thật sự, mỗi ký tự 1 đến 4 byte.
+- [91. Decode Ways](10-quy-hoach-dong.md#p0091): mã có thể đọc theo nhiều cách, phải đếm số cách bằng quy hoạch động.
+- [55. Jump Game](11-tham-lam.md#p0055): nhảy trong mảng theo giá trị phần tử, nhưng được chọn độ dài bước.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p0747"></a>747. Largest Number At Least Twice of Others
+
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-number-at-least-twice-of-others/) · [Lời giải 4 ngôn ngữ](../../easy/0747-largest-number-at-least-twice-of-others/)
+
+### Bài toán hỏi gì
+
+Trong một mảng có giá trị lớn nhất là duy nhất. Trả về chỉ số của giá trị lớn nhất nếu nó **lớn hơn hoặc bằng hai lần** mọi phần tử khác, ngược lại trả về -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tìm giá trị lớn nhất, rồi duyệt lại để so với từng phần tử khác. Hai lượt, O(n), vẫn ổn. Hoặc sắp xếp rồi so hai phần tử cuối, mất O(n log n) và làm mất chỉ số gốc.
+- **Quan sát then chốt:** "lớn hơn gấp đôi **mọi** phần tử khác" tương đương "lớn hơn gấp đôi phần tử **lớn thứ hai**". Phần tử lớn thứ hai là đối thủ khó nhất; vượt qua nó thì vượt qua tất cả.
+- Vậy chỉ cần một lượt duyệt, giữ hai giá trị lớn nhất và chỉ số của giá trị lớn nhất. Đây là mẫu "theo dõi top-2" rất hay gặp.
+- Khởi tạo hai giá trị bằng -1 (nhỏ hơn mọi phần tử không âm) để không phải xử lý riêng phần tử đầu.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và cập nhật giá trị lớn nhất.
+- Cách cập nhật đồng thời "lớn nhất" và "lớn nhì" mà không làm mất giá trị cũ.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 6, 1, 0]`:
+
+```mermaid
+flowchart LR
+    S["best = -1, second = -1"] --> A["x = 3: best = 3, idx = 0"]
+    A --> B["x = 6: second = 3<br/>best = 6, idx = 1"]
+    B --> C["x = 1, x = 0: không đổi"]
+    C --> D{"6 ≥ 2 × 3?"}
+    D -- "Có" --> R(["Trả về 1"])
+```
+
+Quy tắc cập nhật cho mỗi phần tử:
+
+```mermaid
+flowchart TD
+    X["Phần tử x tại i"] --> Q1{"x > best?"}
+    Q1 -- "Có" --> U1["second = best<br/>best = x, idx = i"]
+    Q1 -- "Không" --> Q2{"x > second?"}
+    Q2 -- "Có" --> U2["second = x"]
+    Q2 -- "Không" --> N["Bỏ qua"]
+```
+
+Thứ tự gán quan trọng: phải chuyển `best` cũ xuống `second` **trước** khi ghi đè `best`.
+
+### Các bước giải
+
+1. Đặt `best = second = idx = -1`.
+2. Với mỗi `x` tại chỉ số `i`: nếu `x > best` thì `second = best`, `best = x`, `idx = i`; ngược lại nếu `x > second` thì `second = x`.
+3. Nếu `best >= 2 * second` trả về `idx`, ngược lại trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "so với mọi phần tử khác" thường thu gọn về "so với phần tử cực trị kế tiếp".
+- Mẫu **top-2 trong một lượt** và thứ tự cập nhật đúng.
+- Không cần sắp xếp khi chỉ cần một vài phần tử lớn nhất; với k phần tử lớn nhất tổng quát, nghĩ tới heap.
+- Dấu `>=` (chứ không phải `>`): "ít nhất gấp đôi" cho phép bằng.
+
+### Bài nâng cao gợi ý
+
+- [414. Third Maximum Number](#p0414): mở rộng mẫu lên top-3 với giá trị phân biệt.
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): tổng quát lên phần tử lớn thứ k, dùng heap hoặc quickselect.
+- [169. Majority Element](#p0169): một lượt duyệt với ít biến trạng thái (thuật toán bỏ phiếu Boyer-Moore).
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p0748"></a>748. Shortest Completing Word
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-completing-word/) · [Lời giải 4 ngôn ngữ](../../easy/0748-shortest-completing-word/)
+
+### Bài toán hỏi gì
+
+Từ một biển số xe, lấy ra các chữ cái (bỏ qua chữ số, khoảng trắng, không phân biệt hoa thường). Trong danh sách từ, tìm từ **ngắn nhất** chứa đủ các chữ cái đó kể cả số lần lặp; nếu nhiều từ cùng độ dài thì lấy từ xuất hiện trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi từ, lần lượt "gạch" từng chữ của biển số khỏi một bản sao của từ. Mỗi lần gạch phải tìm trong chuỗi, tốn O(P · L) mỗi từ.
+- **Câu hỏi then chốt:** "chứa đủ các chữ cái kể cả số lần lặp" không quan tâm thứ tự, chỉ quan tâm **số lượng từng chữ**. Vậy biểu diễn cả biển số lẫn từ bằng **mảng đếm 26 phần tử**, rồi so sánh từng vị trí: từ hợp lệ khi `have[c] ≥ need[c]` với mọi chữ `c`.
+- Đây là phép so sánh **đa tập (multiset)**: một đa tập chứa đa tập kia.
+- **Xử lý hòa:** duyệt từ theo thứ tự và chỉ nhận từ mới khi nó **ngắn hơn hẳn** đáp án hiện tại. Nhờ vậy từ đầu tiên ở mỗi độ dài được giữ lại, không cần thêm logic. Cũng có thể bỏ qua sớm những từ không ngắn hơn để khỏi đếm.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất ký tự bằng mảng 26 phần tử (`ord(ch) - ord('a')`).
+- Chuẩn hóa chuỗi: chuyển chữ thường, lọc ký tự không phải chữ cái.
+- Bài so sánh đếm ký tự cơ bản: [242. Valid Anagram](#p0242).
+
+### Ý tưởng và sơ đồ
+
+Với biển số `"1s3 PSt"`: các chữ cái là `s, p, s, t`, tức cần `s: 2, p: 1, t: 1`.
+
+```mermaid
+flowchart TD
+    N["need: s=2, p=1, t=1"] --> W1["step: s=1 → thiếu s"]
+    N --> W2["steps: s=2, t=1, p=1 → đủ<br/>đáp án = steps (5 ký tự)"]
+    N --> W3["stripe: 6 ký tự, không ngắn hơn → bỏ qua"]
+    N --> W4["stepple: 7 ký tự → bỏ qua"]
+    W2 --> R(["Kết quả: steps"])
+```
+
+Xử lý mỗi từ:
+
+```mermaid
+flowchart TD
+    X["Từ w"] --> Q1{"Đã có đáp án và<br/>len(w) ≥ len(đáp án)?"}
+    Q1 -- "Có" --> SK(["Bỏ qua"])
+    Q1 -- "Không" --> C["Đếm chữ của w vào have"]
+    C --> Q2{"have[c] ≥ need[c] với mọi c?"}
+    Q2 -- "Có" --> A(["đáp án = w"])
+    Q2 -- "Không" --> SK
+```
+
+### Các bước giải
+
+1. Duyệt biển số, với mỗi ký tự là chữ cái: chuyển thường và tăng `need`.
+2. Duyệt các từ theo thứ tự; bỏ qua từ không ngắn hơn đáp án hiện tại.
+3. Đếm chữ của từ vào `have`; nếu `have` phủ `need` ở cả 26 vị trí thì cập nhật đáp án.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(P + tổng độ dài các từ + 26 · số từ).
+- **Bộ nhớ:** O(1), hai mảng 26 phần tử.
+
+### Sau bài này bạn nên biết
+
+- Bài "chứa đủ các ký tự" không phụ thuộc thứ tự nên quy về **so sánh mảng đếm**.
+- Chuẩn hóa đầu vào (hoa/thường, ký tự không phải chữ) trước khi đếm.
+- Điều kiện "ngắn hơn hẳn" cộng với duyệt theo thứ tự là cách tự nhiên để chọn phần tử **xuất hiện đầu tiên** khi hòa.
+- Mảng đếm cố định 26 phần tử nhanh và gọn hơn bảng băm khi bảng chữ cái nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [383. Ransom Note](#p0383): kiểm tra một đa tập ký tự có nằm trong đa tập kia.
+- [76. Minimum Window Substring](03-cua-so-truot.md#p0076): tìm cửa sổ ngắn nhất chứa đủ ký tự, kết hợp mảng đếm với cửa sổ trượt.
+- [438. Find All Anagrams in a String](03-cua-so-truot.md#p0438): so sánh mảng đếm trên cửa sổ trượt cố định.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String)
+- [500. Keyboard Row](#p0500) (Array, Hash Table, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, String)
+
+---
+
+## <a id="p0771"></a>771. Jewels and Stones
+
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/jewels-and-stones/) · [Lời giải 4 ngôn ngữ](../../easy/0771-jewels-and-stones/)
+
+### Bài toán hỏi gì
+
+Có một chuỗi liệt kê các loại "đá quý" (mỗi ký tự là một loại) và một chuỗi các viên đá bạn đang giữ (mỗi ký tự là một viên). Đếm xem trong số đá bạn giữ có bao nhiêu viên là đá quý. Chữ hoa và chữ thường được coi là khác nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi viên đá, quét lại cả chuỗi đá quý để xem nó có nằm trong đó không. Mất O(j · s). Với dữ liệu nhỏ thì vẫn chạy, nhưng đây là thói quen xấu.
+- **Câu hỏi đúng:** với mỗi viên đá, ta chỉ hỏi đúng một điều: *ký tự này có thuộc tập đá quý không?* Đó là câu hỏi **thành viên của tập hợp**.
+- Câu hỏi "có thuộc tập không" là việc của **tập băm (hash set)**: tra cứu trung bình O(1). Dựng tập một lần, rồi quét đá một lượt.
+- Vì chỉ có tối đa 52 chữ cái, ta cũng có thể dùng một mảng đánh dấu 128 ô theo mã ASCII; về bản chất vẫn là "bảng tra cứu".
+
+### Kiến thức cần có trước
+
+- Duyệt từng ký tự của chuỗi.
+- Tập băm: `set` (Python), `Set` (JS/TS), `HashSet<char>` (C#).
+- Mẫu "ghi nhớ để tra cứu nhanh" như ở [1. Two Sum](#p0001).
+
+### Ý tưởng và sơ đồ
+
+Với `jewels = "aA"`, `stones = "aAAbbbb"`:
+
+```mermaid
+flowchart LR
+    J["jewels = aA"] --> S["Tập đá quý {a, A}"]
+    S --> C1["a: có → 1"]
+    C1 --> C2["A: có → 2"]
+    C2 --> C3["A: có → 3"]
+    C3 --> C4["b, b, b, b: không"]
+    C4 --> R(["Kết quả 3"])
+```
+
+Mỗi viên đá chỉ đi qua một câu hỏi:
+
+```mermaid
+flowchart TD
+    X["Lấy viên đá c"] --> Q{"c có trong tập đá quý?"}
+    Q -- "Có" --> INC["count += 1"] --> N["Viên tiếp theo"]
+    Q -- "Không" --> N
+    N --> X
+```
+
+### Các bước giải
+
+1. Đưa mọi ký tự của `jewels` vào một tập băm.
+2. Duyệt `stones`, đếm các ký tự có trong tập.
+3. Trả về số đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(j + s): dựng tập O(j), quét đá O(s).
+- **Bộ nhớ:** O(j) cho tập (tối đa 52 phần tử, nên thực chất là hằng số).
+
+### Sau bài này bạn nên biết
+
+- Khi phải hỏi lặp đi lặp lại "phần tử này có thuộc nhóm kia không", hãy **dựng tập trước**, đừng quét lại mỗi lần.
+- Bảng chữ cái nhỏ và cố định thì mảng đánh dấu theo mã ký tự cũng là một bảng băm "hoàn hảo".
+- Chú ý phân biệt hoa thường: đề bài coi `a` và `A` là hai loại khác nhau, nên không được chuẩn hóa về chữ thường.
+
+### Bài nâng cao gợi ý
+
+- [383. Ransom Note](#p0383): thay vì "có hay không", phải đếm số lần xuất hiện của từng ký tự.
+- [242. Valid Anagram](#p0242): so sánh hai bảng đếm tần suất.
+- [349. Intersection of Two Arrays](#p0349): giao của hai tập, cùng ý dựng tập rồi tra cứu.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](#p0012) (Hash Table, String)
+- [13. Roman to Integer](#p0013) (Hash Table, String)
+- [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Hash Table, String)
+- [30. Substring with Concatenation of All Words](03-cua-so-truot.md#p0030) (Hash Table, String)
+- [49. Group Anagrams](#p0049) (Hash Table, String)
+
+---
+
+## <a id="p0781"></a>781. Rabbits in Forest
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/rabbits-in-forest/) · [Lời giải 4 ngôn ngữ](../../medium/0781-rabbits-in-forest/)
+
+### Bài toán hỏi gì
+
+Trong rừng có một số con thỏ, mỗi con có một màu. Hỏi vài con thỏ: "có bao nhiêu con **khác** cùng màu với bạn?", các câu trả lời nằm trong một mảng. Tìm số thỏ ít nhất có thể có trong rừng.
+
+### Cách nghĩ
+
+- **Dịch câu trả lời:** con thỏ trả lời `a` nghĩa là nhóm màu của nó có **đúng `a + 1` con** (tính cả nó).
+- Để ít thỏ nhất, ta muốn các con trả lời giống nhau **dùng chung nhóm màu** càng nhiều càng tốt. Nhưng một nhóm kích thước `a + 1` chỉ chứa được tối đa `a + 1` con đã được hỏi.
+- Hai con trả lời khác nhau **không thể** cùng màu (vì nhóm của chúng có kích thước khác nhau). Vậy bài toán tách độc lập theo từng giá trị câu trả lời.
+- Với `c` con cùng trả lời `a`: cần ít nhất `ceil(c / (a + 1))` nhóm, mỗi nhóm đóng góp đủ `a + 1` con (kể cả những con không được hỏi). Đây là phép **tham lam lấp đầy từng nhóm**: lấp đầy nhóm trước rồi mới mở nhóm mới không bao giờ tệ hơn.
+- Ví dụ `[10, 10, 10]`: ba con cùng một nhóm 11 con, đáp án 11, không phải 33.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm.
+- Phép chia làm tròn lên với số nguyên: `ceil(c / s) = (c + s - 1) / s`.
+- Lập luận tham lam đơn giản: gom nhóm tối đa.
+
+### Ý tưởng và sơ đồ
+
+Với `answers = [1, 1, 2]`:
+
+```mermaid
+flowchart TD
+    A["Đếm: {1: 2 con, 2: 1 con}"] --> B["Câu trả lời 1: nhóm cỡ 2<br/>2 con → 1 nhóm → 2 thỏ"]
+    A --> C["Câu trả lời 2: nhóm cỡ 3<br/>1 con → 1 nhóm → 3 thỏ"]
+    B --> S(["Tổng 2 + 3 = 5"])
+    C --> S
+```
+
+Khi số con vượt sức chứa một nhóm, ví dụ năm con trả lời `1` (nhóm cỡ 2):
+
+```mermaid
+flowchart LR
+    R["5 con trả lời 1"] --> G1["Nhóm 1: 2 con"]
+    R --> G2["Nhóm 2: 2 con"]
+    R --> G3["Nhóm 3: 1 con + 1 con chưa hỏi"]
+    G1 --> T(["3 nhóm x 2 = 6 thỏ"])
+    G2 --> T
+    G3 --> T
+```
+
+### Các bước giải
+
+1. Đếm số con cho mỗi câu trả lời `a`.
+2. Với mỗi cặp `(a, c)`: `size = a + 1`, `groups = (c + size - 1) / size`, cộng `groups * size` vào tổng.
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt đếm và một lượt qua các giá trị khác nhau.
+- **Bộ nhớ:** O(m), m là số câu trả lời khác nhau.
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ câu chữ: "bao nhiêu con **khác**" nên kích thước nhóm là `a + 1`, không phải `a`. Đây là lỗi lệch một hay gặp.
+- Khi các phần tử chỉ có thể kết hợp với phần tử **cùng loại**, hãy tách bài theo từng loại rồi cộng lại.
+- Công thức chia làm tròn lên bằng số nguyên tránh lỗi số thực.
+
+### Bài nâng cao gợi ý
+
+- [1282. Group the People Given the Group Size They Belong To](https://leetcode.com/problems/group-the-people-given-the-group-size-they-belong-to/): cùng ý gom người theo kích thước nhóm, nhưng phải xuất ra các nhóm cụ thể.
+- [846. Hand of Straights](https://leetcode.com/problems/hand-of-straights/): chia các lá bài thành các nhóm liên tiếp, tham lam kết hợp đếm tần suất.
+- [621. Task Scheduler](11-tham-lam.md#p0621): lập luận đếm theo nhóm và khe trống để tìm giá trị nhỏ nhất.
+
+### Bài liên quan (cùng tag)
+
+- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
+- [268. Missing Number](#p0268) (Array, Hash Table, Math)
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
+- [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
+- [447. Number of Boomerangs](#p0447) (Array, Hash Table, Math)
+
+---
+
+## <a id="p0791"></a>791. Custom Sort String
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/custom-sort-string/) · [Lời giải 4 ngôn ngữ](../../medium/0791-custom-sort-string/)
+
+### Bài toán hỏi gì
+
+Chuỗi `order` liệt kê một số chữ cái khác nhau theo một thứ tự tùy chọn. Hãy hoán vị chuỗi `s` sao cho các chữ của `s` có mặt trong `order` xuất hiện theo đúng thứ tự đó; các chữ không có trong `order` đứng ở đâu cũng được.
+
+### Cách nghĩ
+
+- **Cách thẳng:** sắp `s` bằng một hàm so sánh tùy chỉnh, khóa của mỗi chữ là vị trí của nó trong `order` (chữ không có thì cho khóa tùy ý, ví dụ 26). O(n log n), đúng và ngắn gọn.
+- **Câu hỏi giúp làm tốt hơn:** bảng chữ cái chỉ có 26 chữ. Khi số loại giá trị rất nhỏ, sắp xếp bằng so sánh là thừa: dùng **sắp xếp đếm** (counting sort). Đếm mỗi chữ xuất hiện bao nhiêu lần trong `s`, rồi **in ra theo thứ tự của `order`**, mỗi chữ lặp lại đúng số lần đếm được.
+- Các chữ không có trong `order` được viết nối vào cuối (đầu hay giữa cũng hợp lệ). Vì thế bài có nhiều đáp án đúng; bộ kiểm thử của repo kiểm tra tính chất: kết quả là hoán vị của `s`, và các chữ có trong `order` đi theo đúng thứ tự tương đối của `order`.
+- Bài này là ví dụ nhỏ cho một ý lớn: **"thứ tự" chỉ là một ánh xạ từ giá trị sang hạng**, có thể thay bảng chữ cái chuẩn bằng bất kỳ bảng nào.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 phần tử hoặc bảng băm.
+- Sắp xếp đếm và sắp xếp với khóa tùy chỉnh.
+- [242. Valid Anagram](#p0242): so hai chuỗi bằng bảng đếm.
+
+### Ý tưởng và sơ đồ
+
+Với `order = "cba"`, `s = "abcdab"`:
+
+```mermaid
+flowchart LR
+    C["Đếm s:<br/>a:2, b:2, c:1, d:1"] --> O1["theo order: c → 'c'"]
+    O1 --> O2["b → 'bb'"] --> O3["a → 'aa'"]
+    O3 --> REST["chữ còn lại: d → 'd'"]
+    REST --> R(["'cbbaad'"])
+```
+
+Hai cách nghĩ và chi phí của chúng:
+
+```mermaid
+flowchart TD
+    Q{"Số loại giá trị nhỏ<br/>(26 chữ cái)?"} -- "Không" --> SORT["sắp xếp với khóa = hạng trong order<br/>O(n log n)"]
+    Q -- "Có" --> CNT["đếm rồi in theo order<br/>O(|order| + n)"]
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi chữ trong `s`.
+2. Duyệt `order`: với mỗi chữ, nối nó `count` lần vào kết quả rồi đặt `count = 0`.
+3. Nối mọi chữ còn `count > 0`, mỗi chữ `count` lần.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|order| + |s|).
+- **Bộ nhớ:** O(26) cho bảng đếm, cộng chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi miền giá trị nhỏ (chữ cái, chữ số, điểm số), **sắp xếp đếm** thắng sắp xếp so sánh.
+- "Thứ tự tùy chỉnh" = ánh xạ giá trị → hạng; dùng được cả cho sắp xếp lẫn kiểm tra một danh sách đã đúng thứ tự chưa.
+- Nhớ đặt lại bảng đếm về 0 sau khi in chữ trong `order`, nếu không chữ đó bị in hai lần ở bước cuối.
+- Bài có nhiều đáp án: kiểm tra bằng tính chất (hoán vị + thứ tự tương đối), không so chuỗi cứng.
+
+### Bài nâng cao gợi ý
+
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): sắp theo tần suất, cũng dùng bảng đếm (hoặc bucket sort).
+- [1122. Relative Sort Array](https://leetcode.com/problems/relative-sort-array/): cùng ý tưởng trên mảng số, phần không có trong thứ tự thì sắp tăng dần.
+- [953. Verifying an Alien Dictionary](https://leetcode.com/problems/verifying-an-alien-dictionary/): dùng bảng hạng tùy chỉnh để kiểm tra một danh sách từ đã đúng thứ tự chưa.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](#p0049) (Hash Table, Sorting, String)
+- [242. Valid Anagram](#p0242) (Hash Table, Sorting, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Hash Table, Sorting, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Hash Table, Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Hash Table, Sorting, String)
+- [692. Top K Frequent Words](#p0692) (Hash Table, Sorting, String)
+
+---
+
+## <a id="p0792"></a>792. Number of Matching Subsequences
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Binary Search, Dynamic Programming, Trie, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-matching-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/0792-number-of-matching-subsequences/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi `s` và một danh sách từ. Đếm xem bao nhiêu từ là **dãy con** của `s`, tức là lấy được từ `s` bằng cách xóa bớt ký tự mà không đổi thứ tự (từ trùng lặp được đếm riêng).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi từ, chạy hai con trỏ như [392. Is Subsequence](02-hai-con-tro.md#p0392). Mỗi lần kiểm tra quét lại cả `s`, tổng O(|s| · số từ): với `s` dài 5·10⁴ và 5000 từ thì quá chậm.
+- **Quan sát 1:** so khớp dãy con theo kiểu **tham lam** (gặp ký tự cần thì lấy ngay) luôn tối ưu. Vậy trạng thái của một từ chỉ là **vị trí ký tự tiếp theo nó đang chờ**.
+- **Quan sát 2:** việc quét `s` là giống nhau cho mọi từ. Thay vì quét `s` một lần cho mỗi từ, hãy quét `s` **một lần duy nhất** và cho tất cả các từ cùng tiến.
+- **Câu hỏi then chốt:** khi `s` hiện ra ký tự `c`, những từ nào tiến được? Chính là những từ đang chờ `c`. Nên ta xếp các từ vào **26 "phòng chờ"** theo ký tự chúng đang chờ. Gặp `c`, ta mở phòng `c`, cho từng từ trong đó tiến một bước rồi chuyển sang phòng của ký tự kế tiếp (hoặc đếm nếu từ đã khớp hết).
+- Mỗi từ chỉ di chuyển một lần cho mỗi ký tự của nó, nên tổng công việc là |s| cộng tổng độ dài các từ.
+- **Cách khác:** lưu danh sách vị trí của mỗi ký tự trong `s` rồi tìm nhị phân vị trí kế tiếp cho từng ký tự của từ; cũng nhanh, thêm thừa số log.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng hai con trỏ: [392. Is Subsequence](02-hai-con-tro.md#p0392).
+- Gom nhóm bằng mảng 26 danh sách (bucket theo chữ cái).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "abcde"`, từ: `a`, `bb`, `acd`, `ace`. Ghi `từ@vị trí` để chỉ ký tự đang chờ:
+
+```mermaid
+flowchart TD
+    S0["Ban đầu<br/>phòng a: a@0, acd@0, ace@0<br/>phòng b: bb@0"] --> S1["Đọc 'a'<br/>a xong (đếm 1)<br/>acd@1 sang phòng c, ace@1 sang phòng c"]
+    S1 --> S2["Đọc 'b'<br/>bb@1 vẫn chờ b, vào phòng b mới"]
+    S2 --> S3["Đọc 'c'<br/>acd@2 sang phòng d, ace@2 sang phòng e"]
+    S3 --> S4["Đọc 'd'<br/>acd xong (đếm 2)"]
+    S4 --> S5["Đọc 'e'<br/>ace xong (đếm 3)"]
+    S5 --> R(["Kết quả 3, bb còn chờ 'b'"])
+```
+
+Xử lý một ký tự của `s`:
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự c của s"] --> T["Lấy toàn bộ phòng c<br/>thay bằng phòng rỗng"]
+    T --> W["Với mỗi (từ i, vị trí p)"]
+    W --> P["p = p + 1"]
+    P --> Q{"p = độ dài từ?"}
+    Q -- "Có" --> CNT["count + 1"]
+    Q -- "Không" --> MV["Đưa (i, p) vào phòng words[i][p]"]
+```
+
+Lưu ý thay phòng `c` bằng phòng **mới** trước khi duyệt: từ như `bb` cần `b` lần nữa phải chờ ký tự `b` **sau**, không được dùng lại ký tự hiện tại.
+
+### Các bước giải
+
+1. Đưa mỗi từ vào phòng của ký tự đầu tiên với vị trí 0.
+2. Duyệt từng ký tự `c` của `s`: lấy phòng `c` ra, gán phòng `c` thành rỗng.
+3. Với mỗi cặp `(i, p)` vừa lấy: tăng `p`; nếu hết từ thì đếm, nếu không thì đưa vào phòng của `words[i][p]`.
+4. Trả về số đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|s| + tổng độ dài các từ).
+- **Bộ nhớ:** O(số từ) cho các phòng chờ.
+
+### Sau bài này bạn nên biết
+
+- Khi nhiều truy vấn cùng quét một chuỗi, hãy **xử lý song song** chúng trong một lần quét, mỗi truy vấn giữ trạng thái nhỏ.
+- Mẫu "phòng chờ theo sự kiện kế tiếp" (bucket theo ký tự chờ) là phiên bản đơn giản của ý tưởng automat.
+- Bẫy: cập nhật phòng đang duyệt tại chỗ dễ khiến một từ dùng một ký tự hai lần.
+
+### Bài nâng cao gợi ý
+
+- [524. Longest Word in Dictionary through Deleting](02-hai-con-tro.md#p0524): cũng kiểm tra nhiều từ là dãy con, thêm tiêu chí chọn từ tốt nhất.
+- [1023. Camelcase Matching](https://leetcode.com/problems/camelcase-matching/): so khớp dãy con có thêm ràng buộc về chữ hoa.
+- [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số cách một chuỗi xuất hiện như dãy con, cần quy hoạch động.
+- [2486. Append Characters to String to Make Subsequence](https://leetcode.com/problems/append-characters-to-string-to-make-subsequence/): so khớp tham lam để biết phần còn thiếu.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, Hash Table, String, Trie)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, Sorting, String, Trie)
+- [692. Top K Frequent Words](#p0692) (Array, Hash Table, Sorting, String, Trie)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, Sorting, String, Trie)
+- [49. Group Anagrams](#p0049) (Array, Hash Table, Sorting, String)

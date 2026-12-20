@@ -1,6 +1,6 @@
 # Medium problems
 
-302 solved. Back to the [main index](../README.md).
+343 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -306,3 +306,44 @@
 | 692 | [Top K Frequent Words](0692-top-k-frequent-words/solution.md) | Medium | Array, Hash Table, String, Trie, Sorting, Heap (Priority Queue), Bucket Sort, Counting | Count with a hash map, order by (count desc, word asc) |
 | 695 | [Max Area of Island](0695-max-area-of-island/solution.md) | Medium | Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix | Flood fill with an explicit stack |
 | 698 | [Partition to K Equal Sum Subsets](0698-partition-to-k-equal-sum-subsets/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask | Bitmask DP filling buckets one at a time |
+| 701 | [Insert into a Binary Search Tree](0701-insert-into-a-binary-search-tree/solution.md) | Medium | Tree, Binary Search Tree, Binary Tree | Walk down the BST and attach a new leaf at the empty spot |
+| 707 | [Design Linked List](0707-design-linked-list/solution.md) | Medium | Linked List, Design | Singly linked list with a sentinel head and a size counter |
+| 712 | [Minimum ASCII Delete Sum for Two Strings](0712-minimum-ascii-delete-sum-for-two-strings/solution.md) | Medium | String, Dynamic Programming, Longest Common Subsequence | LCS-style 2D DP on prefixes, kept in one row |
+| 713 | [Subarray Product Less Than K](0713-subarray-product-less-than-k/solution.md) | Medium | Array, Binary Search, Sliding Window, Prefix Sum | Variable-size sliding window on the product |
+| 714 | [Best Time to Buy and Sell Stock with Transaction Fee](0714-best-time-to-buy-and-sell-stock-with-transaction-fee/solution.md) | Medium | Array, Dynamic Programming, Greedy | Two-state DP (cash / hold) in O(1) space |
+| 718 | [Maximum Length of Repeated Subarray](0718-maximum-length-of-repeated-subarray/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Sliding Window, Rolling Hash, Hash Function | Longest common substring DP, one row filled right to left |
+| 720 | [Longest Word in Dictionary](0720-longest-word-in-dictionary/solution.md) | Medium | Array, Hash Table, String, Trie, Sorting | Sorting with a set of buildable prefixes |
+| 721 | [Accounts Merge](0721-accounts-merge/solution.md) | Medium | Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting | Union-find over emails |
+| 722 | [Remove Comments](0722-remove-comments/solution.md) | Medium | Array, String | Character scan with a block-comment state |
+| 725 | [Split Linked List in Parts](0725-split-linked-list-in-parts/solution.md) | Medium | Linked List | Count the length, then cut into sized parts |
+| 729 | [My Calendar I](0729-my-calendar-i/solution.md) | Medium | Array, Binary Search, Design, Segment Tree, Ordered Set | Sorted disjoint intervals, binary search for the neighbours |
+| 731 | [My Calendar II](0731-my-calendar-ii/solution.md) | Medium | Array, Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set | Keep bookings and their pairwise overlaps; reject anything touching an overlap |
+| 735 | [Asteroid Collision](0735-asteroid-collision/solution.md) | Medium | Array, Stack, Simulation | Stack simulation |
+| 738 | [Monotone Increasing Digits](0738-monotone-increasing-digits/solution.md) | Medium | Math, Greedy | Greedy digit scan from the right |
+| 739 | [Daily Temperatures](0739-daily-temperatures/solution.md) | Medium | Array, Stack, Monotonic Stack | Monotonic decreasing stack of indices |
+| 740 | [Delete and Earn](0740-delete-and-earn/solution.md) | Medium | Array, Hash Table, Dynamic Programming | Value buckets plus House Robber DP |
+| 743 | [Network Delay Time](0743-network-delay-time/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm | Dijkstra's shortest paths (dense version) |
+| 752 | [Open the Lock](0752-open-the-lock/solution.md) | Medium | Array, Hash Table, String, Breadth-First Search, Bidirectional Search | Breadth-first search over lock states |
+| 754 | [Reach a Number](0754-reach-a-number/solution.md) | Medium | Math, Binary Search | Grow the sum 1+2+...+k until it reaches the target with even excess |
+| 756 | [Pyramid Transition Matrix](0756-pyramid-transition-matrix/solution.md) | Medium | Hash Table, String, Backtracking, Bit Manipulation | DFS building each row from allowed blocks, memoizing failed rows |
+| 763 | [Partition Labels](0763-partition-labels/solution.md) | Medium | Hash Table, Two Pointers, String, Greedy | Greedy scan using each letter's last occurrence |
+| 764 | [Largest Plus Sign](0764-largest-plus-sign/solution.md) | Medium | Array, Dynamic Programming | Four-direction DP of consecutive ones arm lengths |
+| 767 | [Reorganize String](0767-reorganize-string/solution.md) | Medium | Hash Table, String, Greedy, Sorting, Heap (Priority Queue), Counting | Count letters, fill even slots then odd slots starting with the commonest |
+| 769 | [Max Chunks To Make Sorted](0769-max-chunks-to-make-sorted/solution.md) | Medium | Array, Stack, Greedy, Sorting, Monotonic Stack | Prefix maximum equals index |
+| 775 | [Global and Local Inversions](0775-global-and-local-inversions/solution.md) | Medium | Array, Math | Distance of each value from its index |
+| 777 | [Swap Adjacent in LR String](0777-swap-adjacent-in-lr-string/solution.md) | Medium | Two Pointers, String | Two pointers over the non-X characters |
+| 779 | [K-th Symbol in Grammar](0779-k-th-symbol-in-grammar/solution.md) | Medium | Math, Bit Manipulation, Recursion | Parity of set bits in k - 1 |
+| 781 | [Rabbits in Forest](0781-rabbits-in-forest/solution.md) | Medium | Array, Hash Table, Math, Greedy | Greedy grouping by answer value |
+| 784 | [Letter Case Permutation](0784-letter-case-permutation/solution.md) | Medium | String, Backtracking, Bit Manipulation | Iterative expansion of prefixes |
+| 785 | [Is Graph Bipartite?](0785-is-graph-bipartite/solution.md) | Medium | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph | BFS two-colouring |
+| 786 | [K-th Smallest Prime Fraction](0786-k-th-smallest-prime-fraction/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting, Heap (Priority Queue) | Binary search on the fraction value with a two-pointer count |
+| 787 | [Cheapest Flights Within K Stops](0787-cheapest-flights-within-k-stops/solution.md) | Medium | Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path | Bellman-Ford limited to k + 1 rounds |
+| 788 | [Rotated Digits](0788-rotated-digits/solution.md) | Medium | Math, Dynamic Programming | DP on numbers: classify x from x / 10 and its last digit |
+| 789 | [Escape The Ghosts](0789-escape-the-ghosts/solution.md) | Medium | Array, Math | Compare Manhattan distances to the target |
+| 790 | [Domino and Tromino Tiling](0790-domino-and-tromino-tiling/solution.md) | Medium | Dynamic Programming | Linear DP with the recurrence f(n) = 2 f(n-1) + f(n-3) |
+| 791 | [Custom Sort String](0791-custom-sort-string/solution.md) | Medium | Hash Table, String, Sorting | Counting sort over a custom alphabet |
+| 792 | [Number of Matching Subsequences](0792-number-of-matching-subsequences/solution.md) | Medium | Array, Hash Table, String, Binary Search, Dynamic Programming, Trie, Sorting | One scan of s with words waiting in buckets by their next letter |
+| 794 | [Valid Tic-Tac-Toe State](0794-valid-tic-tac-toe-state/solution.md) | Medium | Array, Matrix | Check move counts against who has a winning line |
+| 795 | [Number of Subarrays with Bounded Maximum](0795-number-of-subarrays-with-bounded-maximum/solution.md) | Medium | Array, Two Pointers | One pass tracking the last too-big and last in-range index |
+| 797 | [All Paths From Source to Target](0797-all-paths-from-source-to-target/solution.md) | Medium | Backtracking, Depth-First Search, Breadth-First Search, Graph Theory, Directed Acyclic Graph | Backtracking DFS on a DAG |
+| 799 | [Champagne Tower](0799-champagne-tower/solution.md) | Medium | Dynamic Programming | Row-by-row simulation of the overflow (Pascal-triangle DP) |

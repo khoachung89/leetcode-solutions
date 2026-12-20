@@ -77,6 +77,10 @@ flowchart TD
 | 658 | [Find K Closest Elements](#p0658) | Trung bình | Binary search on the left edge of the k-wide window |
 | 680 | [Valid Palindrome II](#p0680) | Dễ | Two pointers; at the first mismatch try skipping either side once |
 | 696 | [Count Binary Substrings](#p0696) | Dễ | Run-length groups, add min of neighbouring runs |
+| 719 | [Find K-th Smallest Pair Distance](#p0719) | Khó | Binary search on the answer with a sliding-window count |
+| 777 | [Swap Adjacent in LR String](#p0777) | Trung bình | Two pointers over the non-X characters |
+| 786 | [K-th Smallest Prime Fraction](#p0786) | Trung bình | Binary search on the fraction value with a two-pointer count |
+| 795 | [Number of Subarrays with Bounded Maximum](#p0795) | Trung bình | One pass tracking the last too-big and last in-range index |
 
 ---
 
@@ -1410,7 +1414,7 @@ Khi `k mod n = 0`, lần đảo thứ hai rỗng và lần thứ ba đảo lại
 - [61. Rotate List](06-danh-sach-lien-ket.md#p0061): quay danh sách liên kết; cùng ý `k mod n` nhưng thao tác trên con trỏ thay vì chỉ số.
 - [151. Reverse Words in a String](#p0151): đảo thứ tự các từ; dùng đúng mẹo "đảo toàn bộ rồi đảo từng khối".
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048): quay ma trận 90 độ tại chỗ; ghép hai phép biến đổi đơn giản (chuyển vị và đảo hàng).
-- [796. Rotate String](https://leetcode.com/problems/rotate-string/): kiểm tra một chuỗi có phải bản quay của chuỗi kia; mẹo ghép chuỗi với chính nó.
+- [796. Rotate String](04-xu-ly-chuoi.md#p0796): kiểm tra một chuỗi có phải bản quay của chuỗi kia; mẹo ghép chuỗi với chính nó.
 
 ### Bài liên quan (cùng tag)
 
@@ -1797,7 +1801,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): chính là câu hỏi mở rộng, nhiều chuỗi `s` trên một `t`.
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): chính là câu hỏi mở rộng, nhiều chuỗi `s` trên một `t`.
 - [524. Longest Word in Dictionary through Deleting](#p0524): dùng hàm kiểm tra dãy con này cho cả một từ điển.
 - [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): phiên bản tối ưu hóa, cần bảng quy hoạch động hai chiều.
 - [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số cách `s` xuất hiện như dãy con của `t`, quy hoạch động thay cho tham lam.
@@ -2131,7 +2135,7 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [392. Is Subsequence](#p0392): nền tảng kiểm tra dãy con bằng tham lam.
-- [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): kiểm tra nhiều chuỗi là dãy con cùng lúc, cần tổ chức con trỏ khéo léo.
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): kiểm tra nhiều chuỗi là dãy con cùng lúc, cần tổ chức con trỏ khéo léo.
 - [957. Prison Cells After N Days](https://leetcode.com/problems/prison-cells-after-n-days/): cùng mẫu "trạng thái hữu hạn → có chu kỳ → nhảy qua bằng phép chia dư".
 - [202. Happy Number](05-toan-va-bit.md#p0202): phát hiện chu trình trong một dãy lặp đơn giản.
 
@@ -2223,7 +2227,7 @@ flowchart LR
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
 - [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
 - [658. Find K Closest Elements](#p0658) (Array, Binary Search, Sorting, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [719. Find K-th Smallest Pair Distance](#p0719) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -2380,7 +2384,7 @@ Ví dụ `["aabbcc", "aabbcc", "cb"]`: hai chuỗi `"aabbcc"` loại nhau; `"cb"
 ### Bài nâng cao gợi ý
 
 - [524. Longest Word in Dictionary through Deleting](#p0524): cùng phép kiểm tra dãy con, chọn từ tốt nhất theo hai tiêu chí.
-- [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): kiểm tra rất nhiều từ với một chuỗi, cần tăng tốc bằng nhóm theo ký tự chờ.
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): kiểm tra rất nhiều từ với một chuỗi, cần tăng tốc bằng nhóm theo ký tự chờ.
 - [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): dãy con chung dài nhất, DP hai chiều.
 
 ### Bài liên quan (cùng tag)
@@ -2458,8 +2462,8 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [792. Number of Matching Subsequences](https://leetcode.com/problems/number-of-matching-subsequences/): nhiều từ cùng kiểm tra trên một chuỗi, cần cách nhanh hơn từng từ một.
-- [720. Longest Word in Dictionary](https://leetcode.com/problems/longest-word-in-dictionary/): cũng chọn từ dài nhất rồi nhỏ nhất, nhưng điều kiện xây dựng từng chữ một (dùng Trie hoặc tập hợp).
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): nhiều từ cùng kiểm tra trên một chuỗi, cần cách nhanh hơn từng từ một.
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720): cũng chọn từ dài nhất rồi nhỏ nhất, nhưng điều kiện xây dựng từng chữ một (dùng Trie hoặc tập hợp).
 - [522. Longest Uncommon Subsequence II](#p0522): cùng công cụ kiểm tra dãy con, áp dụng giữa các chuỗi trong danh sách.
 
 ### Bài liên quan (cùng tag)
@@ -2683,16 +2687,16 @@ flowchart RL
 
 - [665. Non-decreasing Array](11-tham-lam.md#p0665): được sửa tối đa một phần tử để mảng không giảm; cũng là phân tích "chỗ gãy".
 - [1574. Shortest Subarray to be Removed to Make Array Sorted](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/): bỏ đi (thay vì sắp xếp) một đoạn ngắn nhất, kết hợp tiền tố/hậu tố đã sắp xếp và hai con trỏ.
-- [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/): luyện ngăn xếp đơn điệu, cách tiếp cận khác cho bài này.
+- [739. Daily Temperatures](07-ngan-xep.md#p0739): luyện ngăn xếp đơn điệu, cách tiếp cận khác cho bài này.
 
 ### Bài liên quan (cùng tag)
 
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack, Two Pointers)
+- [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
 - [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -2934,16 +2938,16 @@ Hoà thì giữ bên trái, đúng với luật "ưu tiên giá trị nhỏ".
 
 - [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): k điểm gần nhất khi dữ liệu không sắp xếp, dùng heap hoặc quickselect.
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): chọn phần tử thứ k, so sánh heap với quickselect.
-- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): tìm kiếm nhị phân trên giá trị đáp án, kết hợp hai con trỏ.
+- [719. Find K-th Smallest Pair Distance](#p0719): tìm kiếm nhị phân trên giá trị đáp án, kết hợp hai con trỏ.
 
 ### Bài liên quan (cùng tag)
 
+- [786. K-th Smallest Prime Fraction](#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
-- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -3021,12 +3025,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [11. Container With Most Water](#p0011) (Greedy, Two Pointers)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [125. Valid Palindrome](#p0125) (String, Two Pointers)
-- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 
 ---
 
@@ -3109,3 +3113,343 @@ flowchart TD
 - [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 - [165. Compare Version Numbers](#p0165) (String, Two Pointers)
 - [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0719"></a>719. Find K-th Smallest Pair Distance
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) · [Lời giải 4 ngôn ngữ](../../hard/0719-find-k-th-smallest-pair-distance/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên và số `k`. Xét khoảng cách (giá trị tuyệt đối của hiệu) giữa mọi cặp phần tử ở hai vị trí khác nhau; trả về khoảng cách nhỏ thứ `k` trong số đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê cả n(n-1)/2 khoảng cách, sắp xếp rồi lấy phần tử thứ k. Với n cỡ 10⁴ là khoảng 5·10⁷ cặp: quá nhiều cả về thời gian lẫn bộ nhớ. Dùng heap cũng vẫn phải đụng tới rất nhiều cặp.
+- **Đổi câu hỏi:** thay vì hỏi "khoảng cách thứ k là bao nhiêu?", hãy hỏi câu dễ hơn: *"có bao nhiêu cặp có khoảng cách ≤ d?"*. Gọi số đó là `count(d)`.
+- `count(d)` **tăng dần theo d** (d lớn hơn thì cặp thỏa mãn chỉ nhiều thêm). Đáp án chính là giá trị d nhỏ nhất sao cho `count(d) ≥ k`. Đây là dấu hiệu kinh điển của **tìm kiếm nhị phân trên đáp án**: miền tìm là `[0, max - min]`, không phải các chỉ số của mảng.
+- Còn lại là đếm `count(d)` thật nhanh. Sau khi **sắp xếp**, với mỗi `right`, các `left` thỏa `a[right] - a[left] ≤ d` tạo thành một đoạn liên tục kết thúc ngay trước `right`. Khi `right` tăng, đầu trái của đoạn chỉ tiến lên, không bao giờ lùi: đó là **cửa sổ trượt**, đếm trong O(n).
+- Vì sao kết quả chắc chắn là một khoảng cách có thật? Nếu d nhỏ nhất thỏa `count(d) ≥ k` không phải khoảng cách của cặp nào, thì `count(d - 1) = count(d)`, mâu thuẫn với tính "nhỏ nhất".
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tìm kiếm nhị phân ([35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035)), đặc biệt dạng "tìm giá trị nhỏ nhất thỏa điều kiện đơn điệu".
+- Kỹ thuật hai con trỏ / cửa sổ trượt ([3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003)).
+
+### Ý tưởng và sơ đồ
+
+Khung tìm kiếm nhị phân trên đáp án:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp mảng<br/>lo = 0, hi = max - min"] --> Q{"lo < hi?"}
+    Q -- "Không" --> R(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi) / 2<br/>đếm count(mid) bằng cửa sổ trượt"]
+    M --> C{"count(mid) ≥ k?"}
+    C -- "Có: đáp án ≤ mid" --> H["hi = mid"] --> Q
+    C -- "Không: đáp án > mid" --> L["lo = mid + 1"] --> Q
+```
+
+Đếm `count(2)` trên mảng đã sắp xếp `[1, 3, 4, 7, 9]`:
+
+```mermaid
+flowchart LR
+    A["right = 1 (3)<br/>left = 0<br/>+1"] --> B["right = 2 (4)<br/>4 - 1 > 2: left = 1<br/>+1"]
+    B --> C["right = 3 (7)<br/>left tiến tới 3<br/>+0"]
+    C --> D["right = 4 (9)<br/>9 - 7 ≤ 2, left = 3<br/>+1"]
+    D --> E(["count(2) = 3"])
+```
+
+Ba cặp đó là (1,3), (3,4), (7,9). Con trỏ `left` chỉ đi tới, nên cả lượt đếm là O(n).
+
+### Các bước giải
+
+1. Sắp xếp mảng.
+2. Đặt `lo = 0`, `hi = a[n-1] - a[0]`.
+3. Trong khi `lo < hi`: lấy `mid`, đếm số cặp có hiệu ≤ `mid` bằng cửa sổ trượt (với mỗi `right`, đẩy `left` tới khi `a[right] - a[left] ≤ mid`, cộng `right - left`).
+4. Nếu số cặp ≥ k thì `hi = mid`, ngược lại `lo = mid + 1`.
+5. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + n log W), W là hiệu lớn nhất: sắp xếp một lần, mỗi bước nhị phân đếm O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (O(1) nếu sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi đề hỏi "phần tử thứ k" của một tập **quá lớn để liệt kê**, hãy nghĩ tới nhị phân trên giá trị cùng một hàm đếm đơn điệu.
+- Mẫu "nhỏ nhất thỏa điều kiện": `hi = mid` khi thỏa, `lo = mid + 1` khi không; vòng lặp `lo < hi` dừng đúng tại đáp án.
+- Để ý kiểu của biến đếm: số cặp tăng theo n², với n cỡ 10⁴ thì khoảng 5·10⁷ vẫn vừa số nguyên 32 bit, nhưng n lớn hơn sẽ tràn (bản C# dùng `long` cho chắc).
+
+### Bài nâng cao gợi ý
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): cùng ý tưởng nhị phân trên giá trị, đếm theo hàng/cột của ma trận.
+- [668. Kth Smallest Number in Multiplication Table](08-tim-kiem-nhi-phan.md#p0668): hàm đếm là tổng `min(mid / i, n)` trên từng hàng.
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): nhị phân trên đáp án với một phép kiểm tra tham lam.
+- [786. K-th Smallest Prime Fraction](#p0786): "thứ k" trên tập các phân số, có thể nhị phân trên số thực.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p0777"></a>777. Swap Adjacent in LR String
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/swap-adjacent-in-lr-string/) · [Lời giải 4 ngôn ngữ](../../medium/0777-swap-adjacent-in-lr-string/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi chỉ gồm `L`, `R`, `X`. Một bước biến đổi được thay `XL` thành `LX` hoặc `RX` thành `XR`. Hỏi có thể biến chuỗi đầu thành chuỗi đích bằng các bước như vậy không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** coi mỗi chuỗi là một trạng thái và BFS mọi phép biến đổi. Số trạng thái tăng theo hàm mũ, không khả thi với chuỗi dài.
+- **Đổi cách đọc phép biến đổi:** `XL → LX` nghĩa là quân `L` **bước sang trái** một ô trống; `RX → XR` nghĩa là quân `R` **bước sang phải** một ô trống. `X` chỉ là ô trống. Vậy đây là bài toán **các quân cờ trượt trên một hàng**.
+- Từ hình ảnh đó, ba bất biến hiện ra ngay:
+  1. Các quân **không bao giờ vượt qua nhau** (chúng chỉ đổi chỗ với ô trống), nên bỏ hết `X` đi thì hai chuỗi phải có **cùng dãy L/R**.
+  2. Quân `L` thứ k chỉ đi sang trái, nên vị trí của nó trong chuỗi đầu phải **≥** vị trí trong chuỗi đích.
+  3. Quân `R` thứ k chỉ đi sang phải, nên vị trí trong chuỗi đầu phải **≤** vị trí trong chuỗi đích.
+- Ba điều kiện này cũng **đủ**: có thể di chuyển các quân lần lượt (L từ trái sang, R từ phải sang) mà không quân nào chắn đường quân nào.
+- Kiểm tra ba điều kiện bằng **hai con trỏ** ghép cặp quân thứ k của hai chuỗi, bỏ qua `X`.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật hai con trỏ trên hai chuỗi.
+- Tư duy **bất biến**: tìm thứ không đổi dưới mọi phép biến đổi.
+- So khớp hai chuỗi khi bỏ qua một loại ký tự, như trong [844. Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/).
+
+### Ý tưởng và sơ đồ
+
+Với `start = "RXXLRXRXL"`, `result = "XRLXXRRLX"`, ghép quân theo thứ tự (bỏ X):
+
+```mermaid
+flowchart LR
+    P1["R: 0 → 1<br/>sang phải, hợp lệ"] --> P2["L: 3 → 2<br/>sang trái, hợp lệ"]
+    P2 --> P3["R: 4 → 5<br/>hợp lệ"]
+    P3 --> P4["R: 6 → 6<br/>đứng yên"]
+    P4 --> P5["L: 8 → 7<br/>hợp lệ"]
+    P5 --> OK(["true"])
+```
+
+Luồng kiểm tra tại mỗi cặp quân:
+
+```mermaid
+flowchart TD
+    S["Bỏ qua X ở cả hai chuỗi"] --> E{"Một bên hết chuỗi?"}
+    E -- "Có" --> B(["Trả về: cả hai cùng hết?"])
+    E -- "Không" --> C{"Hai ký tự giống nhau?"}
+    C -- "Không" --> F(["false"])
+    C -- "Có, là L" --> L{"i ≥ j?"}
+    C -- "Có, là R" --> R{"i ≤ j?"}
+    L -- "Không" --> F
+    R -- "Không" --> F
+    L -- "Có" --> N["i++, j++"]
+    R -- "Có" --> N
+    N --> S
+```
+
+### Các bước giải
+
+1. Nếu hai chuỗi khác độ dài, trả về false.
+2. Đặt `i = j = 0`. Lặp: đưa `i` qua các `X` của `start`, `j` qua các `X` của `result`.
+3. Nếu một con trỏ chạm cuối, trả về việc cả hai cùng chạm cuối (số quân phải bằng nhau).
+4. Nếu `start[i] != result[j]` trả về false; nếu là `L` mà `i < j`, hoặc `R` mà `i > j`, trả về false.
+5. Tăng cả hai con trỏ và lặp lại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi con trỏ chỉ đi tiến.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi gặp phép biến đổi chuỗi cục bộ, hãy **diễn giải nó thành chuyển động** (quân nào đi đâu); bất biến thường lộ ra ngay.
+- Điều kiện cần không phải lúc nào cũng đủ; ở đây cần thêm lập luận "có thể di chuyển từng quân mà không bị chắn".
+- Lỗi hay gặp: chỉ so sánh dãy L/R mà quên hướng di chuyển, hoặc quên trường hợp một chuỗi còn quân mà chuỗi kia đã hết.
+
+### Bài nâng cao gợi ý
+
+- [2337. Move Pieces to Obtain a String](https://leetcode.com/problems/move-pieces-to-obtain-a-string/): gần như cùng bài, ô trống ký hiệu khác; luyện lại để chắc tay.
+- [844. Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/): hai con trỏ đi ngược, bỏ qua các ký tự bị xóa.
+- [392. Is Subsequence](#p0392): ghép cặp ký tự theo thứ tự bằng hai con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p0786"></a>786. K-th Smallest Prime Fraction
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-smallest-prime-fraction/) · [Lời giải 4 ngôn ngữ](../../medium/0786-k-th-smallest-prime-fraction/)
+
+### Bài toán hỏi gì
+
+Cho một mảng tăng dần gồm số 1 và các số nguyên tố khác nhau. Mỗi cặp chỉ số `i < j` tạo ra một phân số `arr[i] / arr[j]`. Hãy trả về tử số và mẫu số của phân số nhỏ thứ `k` trong tất cả các phân số đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh hết n² phân số, sắp xếp, lấy phần tử thứ `k`. Mất O(n² log n) thời gian và O(n²) bộ nhớ, quá nặng khi n vài nghìn.
+- **Cải tiến bằng heap:** giống bài "gộp n danh sách đã sắp", mỗi tử số `arr[i]` cho một dãy phân số tăng dần theo mẫu số giảm. Rút `k` lần từ heap, mất O(k log n). Tốt hơn, nhưng `k` có thể tới cỡ n²/2.
+- **Câu hỏi then chốt:** thay vì hỏi "phân số thứ k là gì?", hãy hỏi câu dễ hơn: *có bao nhiêu phân số không vượt quá một giá trị `x`?* Câu này trả lời được trong O(n), và số đếm **tăng dần theo `x`**. Hàm đơn điệu như vậy là tín hiệu của **tìm kiếm nhị phân trên đáp án**.
+- **Đếm bằng hai con trỏ:** với tử số `arr[i]` cố định, các mẫu số thỏa `arr[i] / arr[j] ≤ x` là một **hậu tố** của mảng (mẫu càng lớn, phân số càng nhỏ). Khi `i` tăng, tử số lớn hơn nên hậu tố đó chỉ có thể **co lại về bên phải**: con trỏ `j` chỉ tiến, không lùi. Một lượt quét đếm được tất cả.
+- **Lấy đáp án:** trong lúc đếm, ghi nhớ phân số lớn nhất còn `≤ x`. Khi số đếm đúng bằng `k`, phân số lớn nhất ấy chính là phân số thứ `k`. Vì các mẫu là số nguyên tố khác nhau nên mọi phân số đều khác nhau, luôn có một khoảng `x` cho đúng `k` phân số.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên miền giá trị (binary search on answer), ví dụ [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069).
+- Kỹ thuật hai con trỏ chạy cùng chiều trên mảng đã sắp xếp.
+- So sánh phân số bằng nhân chéo: `a/b < c/d` khi `a·d < c·b` (tránh sai số số thực).
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp tìm kiếm nhị phân trên `x` trong khoảng `(0, 1)`:
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = 1"] --> M["mid = (lo + hi) / 2"]
+    M --> C["Đếm số phân số ≤ mid<br/>và nhớ phân số lớn nhất p/q trong số đó"]
+    C --> Q{"count so với k?"}
+    Q -- "count = k" --> R(["Trả về [p, q]"])
+    Q -- "count < k" --> L["lo = mid"] --> M
+    Q -- "count > k" --> H["hi = mid"] --> M
+```
+
+Lượt đếm với `arr = [1, 2, 3, 5]`, `x = 0.5`. Con trỏ `j` chỉ đi sang phải:
+
+```mermaid
+flowchart LR
+    A["i = 0, tử 1<br/>1/2 ≤ 0.5 ngay<br/>j = 1, cộng 3"] --> B["i = 1, tử 2<br/>2/2, 2/3 quá lớn<br/>j tiến tới 3 (2/5)<br/>cộng 1"]
+    B --> C["i = 2, tử 3<br/>3/5 quá lớn<br/>j = 4, cộng 0"]
+    C --> D(["Tổng 4 phân số ≤ 0.5<br/>lớn nhất là 1/2"])
+```
+
+### Các bước giải
+
+1. Đặt `lo = 0`, `hi = 1`.
+2. Lấy `mid` ở giữa. Quét `i` từ 0 đến n-2, đẩy `j` sang phải khi `arr[i] > mid · arr[j]`; cộng `n - j` vào số đếm; cập nhật phân số lớn nhất `p/q` bằng nhân chéo.
+3. Nếu số đếm bằng `k`, trả về `[p, q]`; nếu nhỏ hơn thì `lo = mid`, ngược lại `hi = mid`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log W): mỗi lượt đếm O(n); khoảng cách giữa hai phân số kề nhau ít nhất 1/max², nên chỉ cần khoảng 2·log₂(max) vòng chia đôi.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"phần tử thứ k" ⇒ "đếm số phần tử ≤ x" + tìm kiếm nhị phân**: dùng được khi không thể liệt kê nhưng đếm thì rẻ.
+- Đếm trên "ma trận ngầm" có hàng và cột đều đơn điệu bằng một đường đi bậc thang (hai con trỏ), giống bài tìm trong ma trận đã sắp.
+- Tìm kiếm nhị phân trên số thực: không cần điều kiện dừng theo sai số, chỉ cần dừng khi số đếm khớp. Dùng nhân chéo để so sánh phân số cho chính xác; trong C# nên ép sang `long` khi nhân.
+
+### Bài nâng cao gợi ý
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): cùng mẫu đếm bậc thang trên ma trận sắp xếp, nhưng giá trị là số nguyên.
+- [668. Kth Smallest Number in Multiplication Table](08-tim-kiem-nhi-phan.md#p0668): bảng cửu chương là ma trận ngầm, đếm mỗi hàng bằng phép chia.
+- [719. Find K-th Smallest Pair Distance](#p0719): tìm nhị phân trên khoảng cách, đếm cặp bằng cửa sổ trượt.
+- [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373): phiên bản dùng heap, cần liệt kê cả k cặp.
+
+### Bài liên quan (cùng tag)
+
+- [658. Find K Closest Elements](#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p0795"></a>795. Number of Subarrays with Bounded Maximum
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/) · [Lời giải 4 ngôn ngữ](../../medium/0795-number-of-subarrays-with-bounded-maximum/)
+
+### Bài toán hỏi gì
+
+Cho mảng số nguyên và hai số `left ≤ right`. Đếm số mảng con liên tiếp, khác rỗng, có phần tử lớn nhất nằm trong đoạn `[left, right]`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi cặp đầu mút, vừa mở rộng vừa cập nhật max: O(n²). Với n = 10⁵ là quá chậm.
+- **Cố định đầu phải:** hãy hỏi "có bao nhiêu mảng con hợp lệ **kết thúc tại `j`**?". Điểm bắt đầu `i` phải thỏa hai điều kiện:
+  - đoạn `[i, j]` **không chứa** phần tử nào lớn hơn `right`: `i` phải nằm sau `lastBig`, vị trí gần nhất có giá trị `> right`;
+  - đoạn `[i, j]` **chứa ít nhất một** phần tử `≥ left` (để max đủ lớn): `i` phải không vượt quá `lastIn`, vị trí gần nhất có giá trị `≥ left`.
+- Vì mọi giá trị `> right` cũng `≥ left`, nên luôn có `lastIn ≥ lastBig`. Các điểm bắt đầu hợp lệ là `lastBig + 1 .. lastIn`, tổng cộng `lastIn - lastBig` cái (bằng 0 nếu chưa gặp phần tử trong đoạn kể từ phần tử quá lớn gần nhất).
+- Chỉ cần hai biến nhớ vị trí, một lượt quét là xong.
+- **Cách nhìn khác:** đáp án = (số mảng con có max ≤ `right`) − (số mảng con có max ≤ `left - 1`). Mỗi phần đếm dễ dàng bằng độ dài đoạn liên tiếp. Đây là mẫu "đếm theo khoảng = hiệu hai lần đếm theo ngưỡng".
+
+### Kiến thức cần có trước
+
+- Đếm mảng con bằng cách cố định đầu phải (mỗi `j` góp số mảng con kết thúc tại `j`).
+- Ý tưởng tổng tiền tố cho đếm: `count(a ≤ v ≤ b) = count(v ≤ b) − count(v ≤ a − 1)`.
+
+### Ý tưởng và sơ đồ
+
+Xử lý một phần tử:
+
+```mermaid
+flowchart TD
+    J["Đọc nums[j]"] --> Q1{"nums[j] > right?"}
+    Q1 -- "Có" --> B["lastBig = j"]
+    Q1 -- "Không" --> Q2
+    B --> Q2{"nums[j] ≥ left?"}
+    Q2 -- "Có" --> I["lastIn = j"]
+    Q2 -- "Không" --> ADD
+    I --> ADD["total += lastIn - lastBig"]
+```
+
+Dò vết với `nums = [2, 1, 4, 3]`, `left = 2`, `right = 3`:
+
+```mermaid
+flowchart LR
+    A["j = 0, giá trị 2<br/>lastIn = 0, lastBig = -1<br/>+1 → 1"] --> B["j = 1, giá trị 1<br/>không đổi<br/>+1 → 2"]
+    B --> C["j = 2, giá trị 4<br/>lastBig = lastIn = 2<br/>+0 → 2"]
+    C --> D["j = 3, giá trị 3<br/>lastIn = 3<br/>+1 → 3"]
+```
+
+Ba mảng con là `[2]`, `[2, 1]`, `[3]`.
+
+### Các bước giải
+
+1. `lastBig = lastIn = -1`, `total = 0`.
+2. Với mỗi `j`: nếu `nums[j] > right` thì `lastBig = j`; nếu `nums[j] ≥ left` thì `lastIn = j`.
+3. Cộng `lastIn - lastBig` vào `total`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cố định đầu phải, đếm đầu trái hợp lệ"**: biến bài đếm mảng con O(n²) thành O(n) khi tập đầu trái hợp lệ là một đoạn.
+- Ràng buộc "max trong khoảng" tách thành hai ràng buộc một phía: không có phần tử quá lớn, và có ít nhất một phần tử đủ lớn.
+- Mẹo **hiệu hai ngưỡng** áp dụng cho nhiều bài "đúng k" hoặc "trong khoảng".
+
+### Bài nâng cao gợi ý
+
+- [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713): đếm mảng con bằng cửa sổ trượt, cũng cộng số đầu trái hợp lệ cho mỗi đầu phải.
+- [2444. Count Subarrays With Fixed Bounds](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/): yêu cầu min và max bằng đúng hai giá trị, dùng ba vị trí "gần nhất".
+- [1248. Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/): dùng mẹo hiệu "tối đa k" trừ "tối đa k − 1".
+- [907. Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/): thay vì đếm, cộng max/min của mọi mảng con bằng ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)

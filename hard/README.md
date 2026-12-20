@@ -1,6 +1,6 @@
 # Hard problems
 
-94 solved. Back to the [main index](../README.md).
+116 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -98,3 +98,25 @@
 | 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](0689-maximum-sum-of-3-non-overlapping-subarrays/solution.md) | Hard | Array, Dynamic Programming, Sliding Window, Prefix Sum | Window sums with best-left and best-right arrays |
 | 691 | [Stickers to Spell Word](0691-stickers-to-spell-word/solution.md) | Hard | Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask | Bitmask DP over covered target positions |
 | 699 | [Falling Squares](0699-falling-squares/solution.md) | Hard | Array, Segment Tree, Ordered Set | Coordinate compression + segment tree with range assign / range max |
+| 710 | [Random Pick with Blacklist](0710-random-pick-with-blacklist/solution.md) | Hard | Array, Hash Table, Math, Binary Search, Sorting, Randomized | Draw from a shrunk range and remap blacklisted numbers to the tail |
+| 715 | [Range Module](0715-range-module/solution.md) | Hard | Design, Segment Tree, Ordered Set | Sorted disjoint intervals, merge on add and split on remove |
+| 719 | [Find K-th Smallest Pair Distance](0719-find-k-th-smallest-pair-distance/solution.md) | Hard | Array, Two Pointers, Binary Search, Sorting | Binary search on the answer with a sliding-window count |
+| 726 | [Number of Atoms](0726-number-of-atoms/solution.md) | Hard | Hash Table, String, Stack, Sorting | Stack of counters for nested groups |
+| 730 | [Count Different Palindromic Subsequences](0730-count-different-palindromic-subsequences/solution.md) | Hard | String, Dynamic Programming | Interval DP over distinct palindromes |
+| 732 | [My Calendar III](0732-my-calendar-iii/solution.md) | Hard | Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set | Sweep line over a sorted map of +1/-1 events |
+| 736 | [Parse Lisp Expression](0736-parse-lisp-expression/solution.md) | Hard | Hash Table, String, Stack, Recursion | Recursive descent parser with a scope stack |
+| 741 | [Cherry Pickup](0741-cherry-pickup/solution.md) | Hard | Array, Dynamic Programming, Matrix | DP on two simultaneous walkers by step count |
+| 745 | [Prefix and Suffix Search](0745-prefix-and-suffix-search/solution.md) | Hard | Array, Hash Table, String, Design, Trie | Hash map of every prefix#suffix pair |
+| 749 | [Contain Virus](0749-contain-virus/solution.md) | Hard | Array, Depth-First Search, Breadth-First Search, Matrix, Simulation | Repeated flood fill simulation |
+| 753 | [Cracking the Safe](0753-cracking-the-safe/solution.md) | Hard | String, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Eulerian Graph | Euler circuit on the de Bruijn graph (Hierholzer) |
+| 757 | [Set Intersection Size At Least Two](0757-set-intersection-size-at-least-two/solution.md) | Hard | Array, Greedy, Sorting | Greedy by right end, keeping the two largest chosen points |
+| 761 | [Special Binary String](0761-special-binary-string/solution.md) | Hard | String, Divide and Conquer, Sorting | Divide and conquer: split into top-level special blocks, recurse, sort descending |
+| 765 | [Couples Holding Hands](0765-couples-holding-hands/solution.md) | Hard | Greedy, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Greedy swap with a position index (cycles of couples) |
+| 768 | [Max Chunks To Make Sorted II](0768-max-chunks-to-make-sorted-ii/solution.md) | Hard | Array, Stack, Greedy, Sorting, Monotonic Stack | Monotonic stack of chunk maxima |
+| 770 | [Basic Calculator IV](0770-basic-calculator-iv/solution.md) | Hard | Hash Table, Math, String, Stack, Recursion | Recursive descent parser over polynomials keyed by sorted variable lists |
+| 773 | [Sliding Puzzle](0773-sliding-puzzle/solution.md) | Hard | Array, Dynamic Programming, Backtracking, Breadth-First Search, Memoization, Matrix, Heuristic Search, Bidirectional Search, A* Search | BFS over board states |
+| 778 | [Swim in Rising Water](0778-swim-in-rising-water/solution.md) | Hard | Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Minimax, Heap (Priority Queue), Matrix, Dijkstra's Algorithm | Union-find, flooding cells in order of elevation |
+| 780 | [Reaching Points](0780-reaching-points/solution.md) | Hard | Math, Euclidean Algorithm, Greatest Common Divisor | Work backwards with modulo (Euclid style) |
+| 782 | [Transform to Chessboard](0782-transform-to-chessboard/solution.md) | Hard | Array, Math, Bit Manipulation, Matrix | Row/column pattern checks and mismatch counting |
+| 793 | [Preimage Size of Factorial Zeroes Function](0793-preimage-size-of-factorial-zeroes-function/solution.md) | Hard | Math, Binary Search | Binary search on a monotone function (lower bounds of k and k + 1) |
+| 798 | [Smallest Rotation with Highest Score](0798-smallest-rotation-with-highest-score/solution.md) | Hard | Array, Prefix Sum | Difference array over rotations (each element scores on a cyclic range of k) |

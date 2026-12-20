@@ -65,6 +65,8 @@ flowchart TD
 | 328 | [Odd Even Linked List](#p0328) | Trung bình | Two interleaved chains, then link odd tail to even head |
 | 430 | [Flatten a Multilevel Doubly Linked List](#p0430) | Trung bình | Splice each child level in place while walking (O(1) extra space) |
 | 445 | [Add Two Numbers II](#p0445) | Trung bình | Stacks to add from the least significant digit, prepend result nodes |
+| 707 | [Design Linked List](#p0707) | Trung bình | Singly linked list with a sentinel head and a size counter |
+| 725 | [Split Linked List in Parts](#p0725) | Trung bình | Count the length, then cut into sized parts |
 
 ---
 
@@ -670,7 +672,7 @@ Một cách nhìn khác: nối đuôi vào đầu để tạo **vòng tròn**, r
 
 - [189. Rotate Array](02-hai-con-tro.md#p0189): cùng bài trên mảng; mẹo đảo ba lần để xoay tại chỗ.
 - [19. Remove Nth Node From End of List](#p0019): kỹ thuật tìm nút thứ n từ cuối.
-- [725. Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/): đếm độ dài trước rồi cắt danh sách thành nhiều đoạn.
+- [725. Split Linked List in Parts](#p0725): đếm độ dài trước rồi cắt danh sách thành nhiều đoạn.
 
 ### Bài liên quan (cùng tag)
 
@@ -920,7 +922,7 @@ flowchart LR
 
 - [328. Odd Even Linked List](#p0328): chia nút theo vị trí chẵn/lẻ rồi ghép, cùng mẫu.
 - [75. Sort Colors](02-hai-con-tro.md#p0075): phân hoạch ba nhóm trên mảng (cờ Hà Lan), tại chỗ.
-- [725. Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/): cắt danh sách thành nhiều phần, lại phải cắt đúng `next` ở cuối mỗi phần.
+- [725. Split Linked List in Parts](#p0725): cắt danh sách thành nhiều phần, lại phải cắt đúng `next` ở cuối mỗi phần.
 - [148. Sort List](#p0148): sắp xếp toàn bộ danh sách; phân hoạch hoặc trộn đều dùng được.
 
 ### Bài liên quan (cùng tag)
@@ -2003,7 +2005,7 @@ flowchart TD
 
 - [86. Partition List](#p0086): tách danh sách theo giá trị thay vì vị trí, cùng ý "hai chuỗi rồi nối".
 - [143. Reorder List](#p0143): đan xen nửa đầu với nửa sau đảo ngược, thao tác con trỏ phức tạp hơn.
-- [725. Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/): chia danh sách thành k phần gần bằng nhau.
+- [725. Split Linked List in Parts](#p0725): chia danh sách thành k phần gần bằng nhau.
 
 ### Bài liên quan (cùng tag)
 
@@ -2181,3 +2183,174 @@ flowchart TD
 - [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Math, Stack)
 - [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Stack)
 - [227. Basic Calculator II](07-ngan-xep.md#p0227) (Math, Stack)
+
+---
+
+## <a id="p0707"></a>707. Design Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0707-design-linked-list/)
+
+### Bài toán hỏi gì
+
+Tự viết một lớp danh sách liên kết hỗ trợ thao tác theo chỉ số: đọc giá trị tại vị trí `index`, chèn vào đầu, chèn vào cuối, chèn trước vị trí `index`, và xóa phần tử tại `index`. Chỉ số không hợp lệ thì đọc trả về `-1`, còn chèn/xóa thì không làm gì.
+
+### Cách nghĩ
+
+- Bài không có "thuật toán" khó; cái khó là **viết đúng** với ít trường hợp đặc biệt nhất. Cách viết ngây thơ thường có một rừng `if`: danh sách rỗng, chèn vào đầu (phải đổi `head`), xóa phần tử đầu, xóa phần tử cuối...
+- **Câu hỏi then chốt:** vì sao chèn/xóa ở đầu lại đặc biệt? Vì phần tử đầu **không có nút đứng trước**, còn mọi phần tử khác thì có. Nếu ta thêm một nút giả (**sentinel**, dummy) đứng trước vị trí 0, thì **mọi** vị trí đều có nút đứng trước, và mọi thao tác chèn/xóa trở thành cùng một đoạn code: "đi tới nút đứng trước `index`, sửa một con trỏ".
+- Công cụ thứ hai là biến **size**. Có nó, kiểm tra chỉ số hợp lệ là O(1), không phải đi hết danh sách để biết độ dài, và `addAtTail(val)` chỉ là `addAtIndex(size, val)`.
+- Chú ý ranh giới khác nhau: đọc/xóa cần `0 <= index < size`, nhưng chèn cho phép `index == size` (nghĩa là thêm vào cuối).
+
+### Kiến thức cần có trước
+
+- Nút danh sách liên kết đơn: giá trị và con trỏ `next` ([2. Add Two Numbers](#p0002), [21. Merge Two Sorted Lists](#p0021)).
+- Kỹ thuật nút giả ở đầu danh sách ([19. Remove Nth Node From End of List](#p0019), [203. Remove Linked List Elements](#p0203)).
+
+### Ý tưởng và sơ đồ
+
+Mọi thao tác đều quy về một hàm phụ `before(index)`: đi từ nút giả `index` bước.
+
+```mermaid
+flowchart LR
+    D["dummy"] --> A["1<br/>chỉ số 0"] --> B["3<br/>chỉ số 1"] --> N(["null"])
+    P["before(1) = nút 1"] -.-> A
+```
+
+Chèn 2 vào chỉ số 1 (`addAtIndex(1, 2)`): `prev = before(1)`, nút mới trỏ tới `prev.next`, rồi `prev.next` trỏ tới nút mới. Thứ tự hai lệnh này quan trọng: làm ngược sẽ mất phần đuôi danh sách.
+
+```mermaid
+flowchart LR
+    D["dummy"] --> A["1 (prev)"]
+    A -- "bước 2: prev.next = nút mới" --> X["2 (nút mới)"]
+    X -- "bước 1: nút mới.next = prev.next" --> B["3"]
+    B --> N(["null"])
+```
+
+Xóa tại chỉ số 1 thì ngược lại: `prev.next = prev.next.next`, nút bị bỏ qua sẽ được bộ thu gom rác dọn.
+
+### Các bước giải
+
+1. Lưu một nút giả `dummy` và `size = 0`.
+2. `before(index)`: bắt đầu từ `dummy`, đi `index` bước theo `next`.
+3. `get(index)`: nếu `0 <= index < size` trả về `before(index).next.val`, ngược lại `-1`.
+4. `addAtIndex(index, val)`: nếu `0 <= index <= size`, chèn nút mới sau `before(index)` và tăng `size`.
+5. `addAtHead(val)` = `addAtIndex(0, val)`; `addAtTail(val)` = `addAtIndex(size, val)`.
+6. `deleteAtIndex(index)`: nếu `0 <= index < size`, bỏ qua nút sau `before(index)` và giảm `size`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(index) mỗi thao tác, nên `addAtTail` là O(n). Giữ thêm con trỏ `tail` (hoặc dùng danh sách liên kết đôi và đi từ phía gần hơn) sẽ đưa hai đầu về O(1).
+- **Bộ nhớ:** O(n) cho các nút.
+
+### Sau bài này bạn nên biết
+
+- **Nút giả** xóa bỏ trường hợp đặc biệt "không có nút đứng trước". Đây là thói quen nên có trong mọi bài sửa danh sách liên kết.
+- Giữ **kích thước** riêng giúp kiểm tra ranh giới O(1) và tránh đi hết danh sách.
+- Viết một hàm phụ chung (`before`) rồi xây mọi thao tác trên nó giúp code ngắn và ít lỗi.
+- Ranh giới chèn (`<= size`) khác ranh giới đọc/xóa (`< size`): sai một ký tự là lỗi lệch một (off-by-one).
+
+### Bài nâng cao gợi ý
+
+- [206. Reverse Linked List](#p0206): thao tác con trỏ cơ bản nhất, cần nắm chắc thứ tự gán.
+- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146): danh sách liên kết đôi với hai nút giả, kết hợp bảng băm.
+- [641. Design Circular Deque](15-thiet-ke-cau-truc-du-lieu.md#p0641): thiết kế hàng đợi hai đầu với thêm/xóa O(1) ở cả hai phía.
+- [19. Remove Nth Node From End of List](#p0019): xóa phần tử thứ n từ cuối, dùng nút giả và hai con trỏ.
+
+### Bài liên quan (cùng tag)
+
+- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146) (Design, Linked List)
+- [355. Design Twitter](15-thiet-ke-cau-truc-du-lieu.md#p0355) (Design, Linked List)
+- [432. All O`one Data Structure](15-thiet-ke-cau-truc-du-lieu.md#p0432) (Design, Linked List)
+- [460. LFU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0460) (Design, Linked List)
+- [622. Design Circular Queue](15-thiet-ke-cau-truc-du-lieu.md#p0622) (Design, Linked List)
+- [641. Design Circular Deque](15-thiet-ke-cau-truc-du-lieu.md#p0641) (Design, Linked List)
+
+---
+
+## <a id="p0725"></a>725. Split Linked List in Parts
+
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/split-linked-list-in-parts/) · [Lời giải 4 ngôn ngữ](../../medium/0725-split-linked-list-in-parts/)
+
+### Bài toán hỏi gì
+
+Chia một danh sách liên kết thành `k` đoạn liên tiếp sao cho kích thước các đoạn chênh nhau không quá 1 và các đoạn lớn đứng trước. Nếu danh sách ngắn hơn `k` thì các đoạn cuối là rỗng.
+
+### Cách nghĩ
+
+- Bài này không có "thuật toán khó", cái khó là **xác định kích thước trước rồi mới cắt**. Nếu vừa đi vừa đoán thì không biết đoạn nào phải dài hơn.
+- **Quan sát:** với độ dài L, chia đều được `size = L // k` nút mỗi đoạn, còn dư `extra = L % k` nút. Để chênh lệch không quá 1 và đoạn lớn đứng trước, chỉ có một cách: **`extra` đoạn đầu mỗi đoạn thêm 1 nút**. Kích thước được quyết định hoàn toàn trước khi cắt.
+- Vậy cần hai lượt: một lượt **đếm** độ dài, một lượt **cắt**. Cắt nghĩa là tới nút cuối của mỗi đoạn thì đặt `next = null`, nhớ giữ lại nút kế tiếp để bắt đầu đoạn sau.
+- Ta tái sử dụng chính các nút của danh sách, không tạo nút mới.
+
+### Kiến thức cần có trước
+
+- Duyệt và cắt danh sách liên kết ([2. Add Two Numbers](#p0002), [19. Remove Nth Node From End of List](#p0019)).
+- Phép chia lấy thương và dư.
+
+### Ý tưởng và sơ đồ
+
+`L = 10`, `k = 3`: `size = 3`, `extra = 1`, nên kích thước là 4, 3, 3.
+
+```mermaid
+flowchart LR
+    subgraph P1["Đoạn 1 (4 nút)"]
+        A1["1"] --> A2["2"] --> A3["3"] --> A4["4"]
+    end
+    subgraph P2["Đoạn 2 (3 nút)"]
+        B1["5"] --> B2["6"] --> B3["7"]
+    end
+    subgraph P3["Đoạn 3 (3 nút)"]
+        C1["8"] --> C2["9"] --> C3["10"]
+    end
+    A4 -. "cắt" .-> B1
+    B3 -. "cắt" .-> C1
+```
+
+Khi `L < k` (ví dụ `[1, 2, 3]`, `k = 5`): `size = 0`, `extra = 3`, ba đoạn đầu mỗi đoạn một nút, hai đoạn sau rỗng.
+
+```mermaid
+flowchart TD
+    S["Đếm L<br/>size = L // k, extra = L % k"] --> F["i = 0"]
+    F --> H["parts[i] = node hiện tại<br/>len = size + (i < extra ? 1 : 0)"]
+    H --> W["Đi len - 1 bước"]
+    W --> C{"node khác rỗng<br/>và len > 0?"}
+    C -- "Có" --> X["nxt = node.next<br/>node.next = null<br/>node = nxt"] --> N["i += 1"]
+    C -- "Không" --> N
+    N --> Q{"i < k?"}
+    Q -- "Có" --> H
+    Q -- "Không" --> R(["Trả về parts"])
+```
+
+### Các bước giải
+
+1. Đếm độ dài L.
+2. Tính `size = L // k`, `extra = L % k`.
+3. Với `i` từ 0 tới k-1: ghi nút hiện tại làm đầu đoạn; tính `len = size + (1 nếu i < extra)`; tiến `len - 1` bước; nếu đoạn không rỗng thì cắt `next` và chuyển sang nút kế.
+4. Trả về mảng `k` đầu đoạn (đoạn rỗng là null).
+
+### Độ phức tạp
+
+- **Thời gian:** O(L + k).
+- **Bộ nhớ:** O(k) cho mảng kết quả; không tạo nút mới.
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài danh sách liên kết trở nên dễ khi bạn **đếm độ dài trước**.
+- Công thức "chia đều, `L % k` phần đầu nhận thêm một" dùng được ở mọi bài chia việc cân bằng.
+- Khi cắt, luôn **lưu `next` trước khi đặt về null**, nếu không sẽ mất phần còn lại.
+- Đoạn rỗng là `null` chứ không phải một nút giả; khi `L < k`, vòng cắt phải bỏ qua các đoạn có độ dài 0.
+
+### Bài nâng cao gợi ý
+
+- [61. Rotate List](#p0061): cũng đếm độ dài trước rồi cắt và nối lại danh sách.
+- [86. Partition List](#p0086): tách danh sách thành hai phần theo giá trị rồi nối.
+- [328. Odd Even Linked List](#p0328): tách theo vị trí chẵn lẻ, giữ nguyên nút.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List)
+- [19. Remove Nth Node From End of List](#p0019) (Linked List)
+- [21. Merge Two Sorted Lists](#p0021) (Linked List)
+- [23. Merge k Sorted Lists](#p0023) (Linked List)
+- [24. Swap Nodes in Pairs](#p0024) (Linked List)
+- [25. Reverse Nodes in k-Group](#p0025) (Linked List)

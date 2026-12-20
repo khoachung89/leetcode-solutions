@@ -60,6 +60,8 @@ flowchart TD
 | 483 | [Smallest Good Base](#p0483) | Khó | Try each digit count, binary search the base |
 | 540 | [Single Element in a Sorted Array](#p0540) | Trung bình | Binary search on even indices by pair alignment |
 | 668 | [Kth Smallest Number in Multiplication Table](#p0668) | Khó | Binary search on the answer, counting entries <= mid row by row |
+| 704 | [Binary Search](#p0704) | Dễ | Classic binary search on a closed interval |
+| 744 | [Find Smallest Letter Greater Than Target](#p0744) | Dễ | Binary search for the first greater letter with wrap-around |
 
 ---
 
@@ -143,7 +145,7 @@ Kiểm tra: gộp lại là `1 3 7 8 9 10 11`, phần tử giữa đúng là 8. 
 
 - [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): trung vị khi dữ liệu đến liên tục, dùng hai heap thay vì binary search.
 - [2040. Kth Smallest Product of Two Sorted Arrays](https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/): binary search trên miền đáp án kết hợp đếm trên hai mảng đã sắp xếp.
-- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): cùng tư duy "phần tử thứ k" giải bằng binary search trên giá trị và đếm.
+- [719. Find K-th Smallest Pair Distance](02-hai-con-tro.md#p0719): cùng tư duy "phần tử thứ k" giải bằng binary search trên giá trị và đếm.
 - [410. Split Array Largest Sum](#p0410): binary search trên đáp án, một bài khó kinh điển để luyện mẫu này.
 
 ### Bài liên quan (cùng tag)
@@ -394,9 +396,9 @@ flowchart TD
 ### Bài nâng cao gợi ý
 
 - [34. Find First and Last Position of Element in Sorted Array](#p0034): dùng lower bound hai lần để tìm vị trí đầu và cuối của một giá trị lặp lại.
-- [704. Binary Search](https://leetcode.com/problems/binary-search/): bản cơ bản nhất, tìm đúng một giá trị, so sánh hai cách viết khoảng đóng và nửa mở.
+- [704. Binary Search](#p0704): bản cơ bản nhất, tìm đúng một giá trị, so sánh hai cách viết khoảng đóng và nửa mở.
 - [278. First Bad Version](#p0278): cùng ranh giới `sai...đúng`, nhưng điều kiện là một hàm gọi API thay vì mảng.
-- [744. Find Smallest Letter Greater Than Target](https://leetcode.com/problems/find-smallest-letter-greater-than-target/): biến thể upper bound, có vòng quay về đầu mảng.
+- [744. Find Smallest Letter Greater Than Target](#p0744): biến thể upper bound, có vòng quay về đầu mảng.
 
 ### Bài liên quan (cùng tag)
 
@@ -567,9 +569,9 @@ flowchart LR
 - [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Matrix)
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Matrix)
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Matrix)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
-- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 
 ---
 
@@ -1097,7 +1099,7 @@ Có các phiên bản `1..n` phát hành theo thứ tự; kể từ một phiên
 
 ### Kiến thức cần có trước
 
-- Tìm kiếm nhị phân cơ bản ([35. Search Insert Position](#p0035), [704. Binary Search](https://leetcode.com/problems/binary-search/)).
+- Tìm kiếm nhị phân cơ bản ([35. Search Insert Position](#p0035), [704. Binary Search](#p0704)).
 - Tràn số nguyên 32 bit: `lo + hi` có thể vượt quá `2^31 - 1`.
 - Bài tương tác: hàm `isBadVersion` do hệ thống cung cấp, ta chỉ gọi nó.
 
@@ -1184,7 +1186,7 @@ Có một số bí mật trong đoạn `1..n`. Ta được gọi hàm `guess(num
 
 ### Kiến thức cần có trước
 
-- Tìm kiếm nhị phân trên khoảng đóng ([35. Search Insert Position](#p0035), [704. Binary Search](https://leetcode.com/problems/binary-search/)).
+- Tìm kiếm nhị phân trên khoảng đóng ([35. Search Insert Position](#p0035), [704. Binary Search](#p0704)).
 - Tràn số nguyên 32 bit khi tính `lo + hi`.
 - Bài tương tác: hàm `guess` do hệ thống cung cấp, ta chỉ gọi.
 
@@ -1318,16 +1320,16 @@ flowchart LR
 - [240. Search a 2D Matrix II](#p0240): đường đi bậc thang để tìm một giá trị.
 - [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373): bảng tổng có hàng/cột tăng, giải bằng heap.
 - [668. Kth Smallest Number in Multiplication Table](#p0668): cùng kỹ thuật tìm nhị phân trên giá trị với bảng cửu chương.
-- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): tìm nhị phân trên giá trị kết hợp hai con trỏ để đếm.
+- [719. Find K-th Smallest Pair Distance](02-hai-con-tro.md#p0719): tìm nhị phân trên giá trị kết hợp hai con trỏ để đếm.
 
 ### Bài liên quan (cùng tag)
 
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
+- [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
 - [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue), Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Sorting)
-- [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
 
 ---
 
@@ -1815,8 +1817,8 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378): cùng ý tưởng nhưng ma trận tùy ý đã sắp theo hàng và cột, đếm bằng cách đi bậc thang.
-- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): tìm nhị phân trên khoảng cách, đếm số cặp bằng hai con trỏ.
-- [786. K-th Smallest Prime Fraction](https://leetcode.com/problems/k-th-smallest-prime-fraction/): tìm nhị phân trên giá trị thực, đếm số phân số ≤ x.
+- [719. Find K-th Smallest Pair Distance](02-hai-con-tro.md#p0719): tìm nhị phân trên khoảng cách, đếm số cặp bằng hai con trỏ.
+- [786. K-th Smallest Prime Fraction](02-hai-con-tro.md#p0786): tìm nhị phân trên giá trị thực, đếm số phân số ≤ x.
 - [410. Split Array Largest Sum](#p0410): một bài kinh điển khác về tìm kiếm nhị phân trên đáp án.
 
 ### Bài liên quan (cùng tag)
@@ -1827,3 +1829,164 @@ flowchart LR
 - [400. Nth Digit](05-toan-va-bit.md#p0400) (Binary Search, Math)
 - [441. Arranging Coins](#p0441) (Binary Search, Math)
 - [483. Smallest Good Base](#p0483) (Binary Search, Math)
+
+---
+
+## <a id="p0704"></a>704. Binary Search
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-search/) · [Lời giải 4 ngôn ngữ](../../easy/0704-binary-search/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên đã sắp xếp tăng dần, các phần tử khác nhau, và một giá trị đích. Trả về chỉ số của giá trị đích trong mảng, hoặc `-1` nếu không có, với thời gian logarit.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt từ đầu đến cuối, O(n). Cách này không dùng tới việc mảng đã sắp xếp.
+- **Câu hỏi then chốt:** nhìn **một** phần tử ở giữa, ta biết được gì? Vì mảng tăng dần, nếu `nums[mid] < target` thì mọi phần tử bên trái `mid` còn nhỏ hơn nữa, không thể là đích. Một phép so sánh loại được **một nửa** mảng.
+- Lặp lại việc loại một nửa: sau khoảng log₂(n) bước vùng tìm kiếm còn rỗng hoặc đã tìm thấy. Với n = 10⁴ chỉ cần khoảng 14 bước.
+- Cái khó của tìm kiếm nhị phân không phải ý tưởng mà là **ranh giới**: `lo <= hi` hay `lo < hi`, `hi = mid` hay `hi = mid - 1`. Cách an toàn là giữ một **bất biến** rõ ràng: "nếu đích có trong mảng thì nó nằm trong đoạn đóng `[lo, hi]`". Mọi lựa chọn đều suy ra từ câu này.
+
+### Kiến thức cần có trước
+
+- Mảng, chỉ số và khái niệm mảng đã sắp xếp.
+- Ý niệm logarit: chia đôi liên tục thì sau log₂(n) lần còn 1.
+
+### Ý tưởng và sơ đồ
+
+Mảng `[-1, 0, 3, 5, 9, 12]`, tìm 9:
+
+```mermaid
+flowchart LR
+    S1["lo=0, hi=5<br/>mid=2, nums[2]=3 < 9<br/>lo = 3"] --> S2["lo=3, hi=5<br/>mid=4, nums[4]=9"]
+    S2 --> R(["tìm thấy, trả về 4"])
+```
+
+Cách giữ bất biến "đích nằm trong `[lo, hi]`":
+
+```mermaid
+flowchart TD
+    A{"lo <= hi?<br/>(đoạn còn phần tử)"} -- "Không" --> NF(["trả về -1"])
+    A -- "Có" --> M["mid = (lo + hi) / 2"] --> Q{"so sánh nums[mid] với target"}
+    Q -- "bằng" --> F(["trả về mid"])
+    Q -- "nhỏ hơn" --> L["lo = mid + 1<br/>(mid và bên trái bị loại)"] --> A
+    Q -- "lớn hơn" --> H["hi = mid - 1<br/>(mid và bên phải bị loại)"] --> A
+```
+
+Vì `mid` đã được kiểm tra, ta loại luôn nó (`mid + 1`, `mid - 1`), nên đoạn luôn co lại và vòng lặp chắc chắn dừng.
+
+### Các bước giải
+
+1. `lo = 0`, `hi = n - 1`.
+2. Trong khi `lo <= hi`: tính `mid` ở giữa.
+3. Nếu `nums[mid] == target`, trả về `mid`.
+4. Nếu `nums[mid] < target`, đặt `lo = mid + 1`; ngược lại đặt `hi = mid - 1`.
+5. Hết vòng lặp mà chưa thấy thì trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n), mỗi bước đoạn tìm kiếm giảm một nửa.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Viết tìm kiếm nhị phân bằng cách **phát biểu bất biến trước**, rồi chọn điều kiện dừng và cách cập nhật cho khớp với bất biến đó.
+- Trong ngôn ngữ có số nguyên tràn (C#, Java), tính `mid = lo + (hi - lo) / 2` thay vì `(lo + hi) / 2`.
+- Tìm kiếm nhị phân không chỉ dành cho "tìm giá trị": nó áp dụng cho mọi bài có tính **đơn điệu** (một điều kiện sai ở nửa đầu, đúng ở nửa sau).
+- Biến thể "tìm vị trí chèn" hay "vị trí đầu tiên ≥ target" chỉ khác ở bất biến và cách trả về.
+
+### Bài nâng cao gợi ý
+
+- [35. Search Insert Position](#p0035): khi không tìm thấy, trả về vị trí chèn; chính là `lo` lúc vòng lặp dừng.
+- [34. Find First and Last Position of Element in Sorted Array](#p0034): tìm vị trí đầu và cuối của một giá trị lặp lại bằng hai lần tìm kiếm nhị phân cận.
+- [33. Search in Rotated Sorted Array](#p0033): mảng đã sắp xếp nhưng bị xoay; phải xác định nửa nào còn sắp xếp.
+- [278. First Bad Version](#p0278): tìm kiếm nhị phân trên một điều kiện đúng/sai thay vì trên giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p0744"></a>744. Find Smallest Letter Greater Than Target
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-smallest-letter-greater-than-target/) · [Lời giải 4 ngôn ngữ](../../easy/0744-find-smallest-letter-greater-than-target/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách chữ cái thường đã sắp xếp (có thể lặp) và một chữ cái mục tiêu. Tìm chữ cái nhỏ nhất trong danh sách mà **lớn hơn hẳn** mục tiêu; nếu không có thì vòng lại, trả về chữ cái đầu tiên.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt từ đầu, gặp chữ đầu tiên lớn hơn mục tiêu thì trả về. O(n), đúng nhưng bỏ phí việc danh sách đã sắp xếp.
+- **Câu hỏi đúng:** trong dãy đã sắp, các chữ `≤ target` nằm liền nhau ở đầu, các chữ `> target` nằm liền nhau ở cuối. Ta cần **ranh giới** giữa hai phần, tức chỉ số đầu tiên có chữ `> target`. Đây là phép tìm "cận trên" (upper bound), làm được bằng **tìm kiếm nhị phân** trong O(log n).
+- **Chi tiết đáng chú ý:**
+  - Dùng khoảng nửa mở `[lo, hi)` với `hi = len`, để kết quả có thể là `len` (không có chữ nào lớn hơn).
+  - Phải dùng `<=` khi so sánh để nhảy qua cả những chữ **bằng** mục tiêu (trường hợp lặp như `e, e, e, k`).
+  - Trường hợp vòng lại xử lý gọn bằng `letters[lo % len]`.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân cơ bản: [35. Search Insert Position](#p0035).
+- Phân biệt cận dưới (phần tử đầu tiên `≥ x`) và cận trên (phần tử đầu tiên `> x`): [34. Find First and Last Position of Element in Sorted Array](#p0034).
+
+### Ý tưởng và sơ đồ
+
+Với `letters = [c, f, j]`, `target = c`:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = 3"] --> A["mid = 1: f > c<br/>hi = 1"]
+    A --> B["mid = 0: c ≤ c<br/>lo = 1"]
+    B --> R(["lo = hi = 1, trả về letters[1] = f"])
+```
+
+Quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    M["mid = (lo + hi) / 2"] --> Q{"letters[mid] ≤ target?"}
+    Q -- "Có: đáp án ở bên phải" --> L["lo = mid + 1"]
+    Q -- "Không: mid có thể là đáp án" --> H["hi = mid"]
+    L --> C{"lo < hi?"}
+    H --> C
+    C -- "Có" --> M
+    C -- "Không" --> R(["Trả về letters[lo % len]"])
+```
+
+### Các bước giải
+
+1. Đặt `lo = 0`, `hi = len(letters)`.
+2. Khi `lo < hi`: tính `mid`; nếu `letters[mid] <= target` thì `lo = mid + 1`, ngược lại `hi = mid`.
+3. Trả về `letters[lo % len(letters)]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu tìm nhị phân "chỉ số đầu tiên thỏa điều kiện" với khoảng nửa mở `[lo, hi)`: vòng lặp luôn dừng và `lo` chính là ranh giới.
+- Đổi `<` thành `<=` là đổi từ cận dưới sang cận trên; đây là nguồn lỗi phổ biến khi có phần tử lặp.
+- Phép `% len` là cách gọn để xử lý "vòng lại" trên mảng tròn.
+
+### Bài nâng cao gợi ý
+
+- [34. Find First and Last Position of Element in Sorted Array](#p0034): tìm cả cận dưới và cận trên của một giá trị.
+- [704. Binary Search](#p0704): tìm nhị phân dạng cơ bản nhất.
+- [153. Find Minimum in Rotated Sorted Array](#p0153): tìm nhị phân trên mảng đã sắp xếp rồi bị xoay vòng.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)

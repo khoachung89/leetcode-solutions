@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 134 |
-| Medium | 302 |
-| Hard | 94 |
-| **Total** | **530** |
+| Easy | 152 |
+| Medium | 343 |
+| Hard | 116 |
+| **Total** | **611** |
 
-Covered so far: problems 1 to 700. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 799. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -570,6 +570,87 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 698 | [Partition to K Equal Sum Subsets](medium/0698-partition-to-k-equal-sum-subsets/solution.md) | Medium | Array, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask | Bitmask DP filling buckets one at a time |
 | 699 | [Falling Squares](hard/0699-falling-squares/solution.md) | Hard | Array, Segment Tree, Ordered Set | Coordinate compression + segment tree with range assign / range max |
 | 700 | [Search in a Binary Search Tree](easy/0700-search-in-a-binary-search-tree/solution.md) | Easy | Tree, Binary Search Tree, Binary Tree | Walk down the BST, one side per step |
+| 701 | [Insert into a Binary Search Tree](medium/0701-insert-into-a-binary-search-tree/solution.md) | Medium | Tree, Binary Search Tree, Binary Tree | Walk down the BST and attach a new leaf at the empty spot |
+| 703 | [Kth Largest Element in a Stream](easy/0703-kth-largest-element-in-a-stream/solution.md) | Easy | Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream | Min-heap of size k |
+| 704 | [Binary Search](easy/0704-binary-search/solution.md) | Easy | Array, Binary Search | Classic binary search on a closed interval |
+| 705 | [Design HashSet](easy/0705-design-hashset/solution.md) | Easy | Array, Hash Table, Linked List, Design, Hash Function | Bucket array with separate chaining |
+| 706 | [Design HashMap](easy/0706-design-hashmap/solution.md) | Easy | Array, Hash Table, Linked List, Design, Hash Function | Bucket array with separate chaining of key-value pairs |
+| 707 | [Design Linked List](medium/0707-design-linked-list/solution.md) | Medium | Linked List, Design | Singly linked list with a sentinel head and a size counter |
+| 709 | [To Lower Case](easy/0709-to-lower-case/solution.md) | Easy | String | ASCII offset for 'A'..'Z' |
+| 710 | [Random Pick with Blacklist](hard/0710-random-pick-with-blacklist/solution.md) | Hard | Array, Hash Table, Math, Binary Search, Sorting, Randomized | Draw from a shrunk range and remap blacklisted numbers to the tail |
+| 712 | [Minimum ASCII Delete Sum for Two Strings](medium/0712-minimum-ascii-delete-sum-for-two-strings/solution.md) | Medium | String, Dynamic Programming, Longest Common Subsequence | LCS-style 2D DP on prefixes, kept in one row |
+| 713 | [Subarray Product Less Than K](medium/0713-subarray-product-less-than-k/solution.md) | Medium | Array, Binary Search, Sliding Window, Prefix Sum | Variable-size sliding window on the product |
+| 714 | [Best Time to Buy and Sell Stock with Transaction Fee](medium/0714-best-time-to-buy-and-sell-stock-with-transaction-fee/solution.md) | Medium | Array, Dynamic Programming, Greedy | Two-state DP (cash / hold) in O(1) space |
+| 715 | [Range Module](hard/0715-range-module/solution.md) | Hard | Design, Segment Tree, Ordered Set | Sorted disjoint intervals, merge on add and split on remove |
+| 717 | [1-bit and 2-bit Characters](easy/0717-1-bit-and-2-bit-characters/solution.md) | Easy | Array | Linear decode, jump 1 or 2 bits |
+| 718 | [Maximum Length of Repeated Subarray](medium/0718-maximum-length-of-repeated-subarray/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Sliding Window, Rolling Hash, Hash Function | Longest common substring DP, one row filled right to left |
+| 719 | [Find K-th Smallest Pair Distance](hard/0719-find-k-th-smallest-pair-distance/solution.md) | Hard | Array, Two Pointers, Binary Search, Sorting | Binary search on the answer with a sliding-window count |
+| 720 | [Longest Word in Dictionary](medium/0720-longest-word-in-dictionary/solution.md) | Medium | Array, Hash Table, String, Trie, Sorting | Sorting with a set of buildable prefixes |
+| 721 | [Accounts Merge](medium/0721-accounts-merge/solution.md) | Medium | Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting | Union-find over emails |
+| 722 | [Remove Comments](medium/0722-remove-comments/solution.md) | Medium | Array, String | Character scan with a block-comment state |
+| 724 | [Find Pivot Index](easy/0724-find-pivot-index/solution.md) | Easy | Array, Prefix Sum | Prefix sum against the total |
+| 725 | [Split Linked List in Parts](medium/0725-split-linked-list-in-parts/solution.md) | Medium | Linked List | Count the length, then cut into sized parts |
+| 726 | [Number of Atoms](hard/0726-number-of-atoms/solution.md) | Hard | Hash Table, String, Stack, Sorting | Stack of counters for nested groups |
+| 728 | [Self Dividing Numbers](easy/0728-self-dividing-numbers/solution.md) | Easy | Math | Digit check by brute force |
+| 729 | [My Calendar I](medium/0729-my-calendar-i/solution.md) | Medium | Array, Binary Search, Design, Segment Tree, Ordered Set | Sorted disjoint intervals, binary search for the neighbours |
+| 730 | [Count Different Palindromic Subsequences](hard/0730-count-different-palindromic-subsequences/solution.md) | Hard | String, Dynamic Programming | Interval DP over distinct palindromes |
+| 731 | [My Calendar II](medium/0731-my-calendar-ii/solution.md) | Medium | Array, Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set | Keep bookings and their pairwise overlaps; reject anything touching an overlap |
+| 732 | [My Calendar III](hard/0732-my-calendar-iii/solution.md) | Hard | Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set | Sweep line over a sorted map of +1/-1 events |
+| 733 | [Flood Fill](easy/0733-flood-fill/solution.md) | Easy | Array, Depth-First Search, Breadth-First Search, Matrix | Iterative DFS on the grid |
+| 735 | [Asteroid Collision](medium/0735-asteroid-collision/solution.md) | Medium | Array, Stack, Simulation | Stack simulation |
+| 736 | [Parse Lisp Expression](hard/0736-parse-lisp-expression/solution.md) | Hard | Hash Table, String, Stack, Recursion | Recursive descent parser with a scope stack |
+| 738 | [Monotone Increasing Digits](medium/0738-monotone-increasing-digits/solution.md) | Medium | Math, Greedy | Greedy digit scan from the right |
+| 739 | [Daily Temperatures](medium/0739-daily-temperatures/solution.md) | Medium | Array, Stack, Monotonic Stack | Monotonic decreasing stack of indices |
+| 740 | [Delete and Earn](medium/0740-delete-and-earn/solution.md) | Medium | Array, Hash Table, Dynamic Programming | Value buckets plus House Robber DP |
+| 741 | [Cherry Pickup](hard/0741-cherry-pickup/solution.md) | Hard | Array, Dynamic Programming, Matrix | DP on two simultaneous walkers by step count |
+| 743 | [Network Delay Time](medium/0743-network-delay-time/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm | Dijkstra's shortest paths (dense version) |
+| 744 | [Find Smallest Letter Greater Than Target](easy/0744-find-smallest-letter-greater-than-target/solution.md) | Easy | Array, Binary Search | Binary search for the first greater letter with wrap-around |
+| 745 | [Prefix and Suffix Search](hard/0745-prefix-and-suffix-search/solution.md) | Hard | Array, Hash Table, String, Design, Trie | Hash map of every prefix#suffix pair |
+| 746 | [Min Cost Climbing Stairs](easy/0746-min-cost-climbing-stairs/solution.md) | Easy | Array, Dynamic Programming | Bottom-up DP with two rolling values |
+| 747 | [Largest Number At Least Twice of Others](easy/0747-largest-number-at-least-twice-of-others/solution.md) | Easy | Array, Sorting | One pass tracking the largest and second largest |
+| 748 | [Shortest Completing Word](easy/0748-shortest-completing-word/solution.md) | Easy | Array, Hash Table, String | Letter count comparison |
+| 749 | [Contain Virus](hard/0749-contain-virus/solution.md) | Hard | Array, Depth-First Search, Breadth-First Search, Matrix, Simulation | Repeated flood fill simulation |
+| 752 | [Open the Lock](medium/0752-open-the-lock/solution.md) | Medium | Array, Hash Table, String, Breadth-First Search, Bidirectional Search | Breadth-first search over lock states |
+| 753 | [Cracking the Safe](hard/0753-cracking-the-safe/solution.md) | Hard | String, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Eulerian Graph | Euler circuit on the de Bruijn graph (Hierholzer) |
+| 754 | [Reach a Number](medium/0754-reach-a-number/solution.md) | Medium | Math, Binary Search | Grow the sum 1+2+...+k until it reaches the target with even excess |
+| 756 | [Pyramid Transition Matrix](medium/0756-pyramid-transition-matrix/solution.md) | Medium | Hash Table, String, Backtracking, Bit Manipulation | DFS building each row from allowed blocks, memoizing failed rows |
+| 757 | [Set Intersection Size At Least Two](hard/0757-set-intersection-size-at-least-two/solution.md) | Hard | Array, Greedy, Sorting | Greedy by right end, keeping the two largest chosen points |
+| 761 | [Special Binary String](hard/0761-special-binary-string/solution.md) | Hard | String, Divide and Conquer, Sorting | Divide and conquer: split into top-level special blocks, recurse, sort descending |
+| 762 | [Prime Number of Set Bits in Binary Representation](easy/0762-prime-number-of-set-bits-in-binary-representation/solution.md) | Easy | Math, Bit Manipulation, Primality Test | Popcount checked against a bitmask of small primes |
+| 763 | [Partition Labels](medium/0763-partition-labels/solution.md) | Medium | Hash Table, Two Pointers, String, Greedy | Greedy scan using each letter's last occurrence |
+| 764 | [Largest Plus Sign](medium/0764-largest-plus-sign/solution.md) | Medium | Array, Dynamic Programming | Four-direction DP of consecutive ones arm lengths |
+| 765 | [Couples Holding Hands](hard/0765-couples-holding-hands/solution.md) | Hard | Greedy, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Greedy swap with a position index (cycles of couples) |
+| 766 | [Toeplitz Matrix](easy/0766-toeplitz-matrix/solution.md) | Easy | Array, Matrix | Compare each cell with its upper-left neighbour |
+| 767 | [Reorganize String](medium/0767-reorganize-string/solution.md) | Medium | Hash Table, String, Greedy, Sorting, Heap (Priority Queue), Counting | Count letters, fill even slots then odd slots starting with the commonest |
+| 768 | [Max Chunks To Make Sorted II](hard/0768-max-chunks-to-make-sorted-ii/solution.md) | Hard | Array, Stack, Greedy, Sorting, Monotonic Stack | Monotonic stack of chunk maxima |
+| 769 | [Max Chunks To Make Sorted](medium/0769-max-chunks-to-make-sorted/solution.md) | Medium | Array, Stack, Greedy, Sorting, Monotonic Stack | Prefix maximum equals index |
+| 770 | [Basic Calculator IV](hard/0770-basic-calculator-iv/solution.md) | Hard | Hash Table, Math, String, Stack, Recursion | Recursive descent parser over polynomials keyed by sorted variable lists |
+| 771 | [Jewels and Stones](easy/0771-jewels-and-stones/solution.md) | Easy | Hash Table, String | Hash set membership count |
+| 773 | [Sliding Puzzle](hard/0773-sliding-puzzle/solution.md) | Hard | Array, Dynamic Programming, Backtracking, Breadth-First Search, Memoization, Matrix, Heuristic Search, Bidirectional Search, A* Search | BFS over board states |
+| 775 | [Global and Local Inversions](medium/0775-global-and-local-inversions/solution.md) | Medium | Array, Math | Distance of each value from its index |
+| 777 | [Swap Adjacent in LR String](medium/0777-swap-adjacent-in-lr-string/solution.md) | Medium | Two Pointers, String | Two pointers over the non-X characters |
+| 778 | [Swim in Rising Water](hard/0778-swim-in-rising-water/solution.md) | Hard | Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Minimax, Heap (Priority Queue), Matrix, Dijkstra's Algorithm | Union-find, flooding cells in order of elevation |
+| 779 | [K-th Symbol in Grammar](medium/0779-k-th-symbol-in-grammar/solution.md) | Medium | Math, Bit Manipulation, Recursion | Parity of set bits in k - 1 |
+| 780 | [Reaching Points](hard/0780-reaching-points/solution.md) | Hard | Math, Euclidean Algorithm, Greatest Common Divisor | Work backwards with modulo (Euclid style) |
+| 781 | [Rabbits in Forest](medium/0781-rabbits-in-forest/solution.md) | Medium | Array, Hash Table, Math, Greedy | Greedy grouping by answer value |
+| 782 | [Transform to Chessboard](hard/0782-transform-to-chessboard/solution.md) | Hard | Array, Math, Bit Manipulation, Matrix | Row/column pattern checks and mismatch counting |
+| 783 | [Minimum Distance Between BST Nodes](easy/0783-minimum-distance-between-bst-nodes/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal, compare neighbours |
+| 784 | [Letter Case Permutation](medium/0784-letter-case-permutation/solution.md) | Medium | String, Backtracking, Bit Manipulation | Iterative expansion of prefixes |
+| 785 | [Is Graph Bipartite?](medium/0785-is-graph-bipartite/solution.md) | Medium | Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph | BFS two-colouring |
+| 786 | [K-th Smallest Prime Fraction](medium/0786-k-th-smallest-prime-fraction/solution.md) | Medium | Array, Two Pointers, Binary Search, Sorting, Heap (Priority Queue) | Binary search on the fraction value with a two-pointer count |
+| 787 | [Cheapest Flights Within K Stops](medium/0787-cheapest-flights-within-k-stops/solution.md) | Medium | Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path | Bellman-Ford limited to k + 1 rounds |
+| 788 | [Rotated Digits](medium/0788-rotated-digits/solution.md) | Medium | Math, Dynamic Programming | DP on numbers: classify x from x / 10 and its last digit |
+| 789 | [Escape The Ghosts](medium/0789-escape-the-ghosts/solution.md) | Medium | Array, Math | Compare Manhattan distances to the target |
+| 790 | [Domino and Tromino Tiling](medium/0790-domino-and-tromino-tiling/solution.md) | Medium | Dynamic Programming | Linear DP with the recurrence f(n) = 2 f(n-1) + f(n-3) |
+| 791 | [Custom Sort String](medium/0791-custom-sort-string/solution.md) | Medium | Hash Table, String, Sorting | Counting sort over a custom alphabet |
+| 792 | [Number of Matching Subsequences](medium/0792-number-of-matching-subsequences/solution.md) | Medium | Array, Hash Table, String, Binary Search, Dynamic Programming, Trie, Sorting | One scan of s with words waiting in buckets by their next letter |
+| 793 | [Preimage Size of Factorial Zeroes Function](hard/0793-preimage-size-of-factorial-zeroes-function/solution.md) | Hard | Math, Binary Search | Binary search on a monotone function (lower bounds of k and k + 1) |
+| 794 | [Valid Tic-Tac-Toe State](medium/0794-valid-tic-tac-toe-state/solution.md) | Medium | Array, Matrix | Check move counts against who has a winning line |
+| 795 | [Number of Subarrays with Bounded Maximum](medium/0795-number-of-subarrays-with-bounded-maximum/solution.md) | Medium | Array, Two Pointers | One pass tracking the last too-big and last in-range index |
+| 796 | [Rotate String](easy/0796-rotate-string/solution.md) | Easy | String, String Matching | Search goal inside s + s |
+| 797 | [All Paths From Source to Target](medium/0797-all-paths-from-source-to-target/solution.md) | Medium | Backtracking, Depth-First Search, Breadth-First Search, Graph Theory, Directed Acyclic Graph | Backtracking DFS on a DAG |
+| 798 | [Smallest Rotation with Highest Score](hard/0798-smallest-rotation-with-highest-score/solution.md) | Hard | Array, Prefix Sum | Difference array over rotations (each element scores on a cyclic range of k) |
+| 799 | [Champagne Tower](medium/0799-champagne-tower/solution.md) | Medium | Dynamic Programming | Row-by-row simulation of the overflow (Pascal-triangle DP) |
 
 ## Skipped
 
@@ -745,3 +826,21 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 681 | [Next Closest Time](https://leetcode.com/problems/next-closest-time/) | Medium | Premium only |
 | 683 | [K Empty Slots](https://leetcode.com/problems/k-empty-slots/) | Hard | Premium only |
 | 694 | [Number of Distinct Islands](https://leetcode.com/problems/number-of-distinct-islands/) | Medium | Premium only |
+| 702 | [Search in a Sorted Array of Unknown Size](https://leetcode.com/problems/search-in-a-sorted-array-of-unknown-size/) | Medium | Premium only |
+| 708 | [Insert into a Sorted Circular Linked List](https://leetcode.com/problems/insert-into-a-sorted-circular-linked-list/) | Medium | Premium only |
+| 711 | [Number of Distinct Islands II](https://leetcode.com/problems/number-of-distinct-islands-ii/) | Hard | Premium only |
+| 716 | [Max Stack](https://leetcode.com/problems/max-stack/) | Hard | Premium only |
+| 723 | [Candy Crush](https://leetcode.com/problems/candy-crush/) | Medium | Premium only |
+| 727 | [Minimum Window Subsequence](https://leetcode.com/problems/minimum-window-subsequence/) | Hard | Premium only |
+| 734 | [Sentence Similarity](https://leetcode.com/problems/sentence-similarity/) | Easy | Premium only |
+| 737 | [Sentence Similarity II](https://leetcode.com/problems/sentence-similarity-ii/) | Medium | Premium only |
+| 742 | [Closest Leaf in a Binary Tree](https://leetcode.com/problems/closest-leaf-in-a-binary-tree/) | Medium | Premium only |
+| 750 | [Number Of Corner Rectangles](https://leetcode.com/problems/number-of-corner-rectangles/) | Medium | Premium only |
+| 751 | [IP to CIDR](https://leetcode.com/problems/ip-to-cidr/) | Medium | Premium only |
+| 755 | [Pour Water](https://leetcode.com/problems/pour-water/) | Medium | Premium only |
+| 758 | [Bold Words in String](https://leetcode.com/problems/bold-words-in-string/) | Medium | Premium only |
+| 759 | [Employee Free Time](https://leetcode.com/problems/employee-free-time/) | Hard | Premium only |
+| 760 | [Find Anagram Mappings](https://leetcode.com/problems/find-anagram-mappings/) | Easy | Premium only |
+| 772 | [Basic Calculator III](https://leetcode.com/problems/basic-calculator-iii/) | Hard | Premium only |
+| 774 | [Minimize Max Distance to Gas Station](https://leetcode.com/problems/minimize-max-distance-to-gas-station/) | Hard | Premium only |
+| 776 | [Split BST](https://leetcode.com/problems/split-bst/) | Medium | Premium only |

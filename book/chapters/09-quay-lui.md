@@ -66,6 +66,8 @@ flowchart TD
 | 491 | [Non-decreasing Subsequences](#p0491) | Trung bình | Backtracking with a per-level used set |
 | 526 | [Beautiful Arrangement](#p0526) | Trung bình | Bitmask DP over the set of used numbers |
 | 698 | [Partition to K Equal Sum Subsets](#p0698) | Trung bình | Bitmask DP filling buckets one at a time |
+| 756 | [Pyramid Transition Matrix](#p0756) | Trung bình | DFS building each row from allowed blocks, memoizing failed rows |
+| 784 | [Letter Case Permutation](#p0784) | Trung bình | Iterative expansion of prefixes |
 
 ---
 
@@ -140,7 +142,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [22. Generate Parentheses](#p0022): vẫn chọn một ký tự cho mỗi vị trí, nhưng có ràng buộc hợp lệ để cắt tỉa.
-- [784. Letter Case Permutation](https://leetcode.com/problems/letter-case-permutation/): mỗi chữ cái có hai lựa chọn hoa/thường, cùng khuôn tích Descartes.
+- [784. Letter Case Permutation](#p0784): mỗi chữ cái có hai lựa chọn hoa/thường, cùng khuôn tích Descartes.
 - [401. Binary Watch](05-toan-va-bit.md#p0401): liệt kê có ràng buộc trên số bit bật, giải được bằng quay lui hoặc duyệt.
 - [39. Combination Sum](#p0039): chuyển từ "mỗi vị trí một nhóm cố định" sang tổ hợp có tổng đích.
 
@@ -149,9 +151,9 @@ flowchart LR
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Hash Table, String)
+- [756. Pyramid Transition Matrix](#p0756) (Backtracking, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, String)
 
 ---
 
@@ -585,7 +587,7 @@ sequenceDiagram
 - [47. Permutations II](#p0047): hoán vị khi mảng có giá trị trùng.
 - [31. Next Permutation](02-hai-con-tro.md#p0031): sinh hoán vị kế tiếp theo thứ tự từ điển, O(n) mỗi bước.
 - [60. Permutation Sequence](05-toan-va-bit.md#p0060): tìm thẳng hoán vị thứ k mà không liệt kê, dùng hệ đếm giai thừa.
-- [784. Letter Case Permutation](https://leetcode.com/problems/letter-case-permutation/): một bài "hoán vị" mà thực chất là tích Descartes, để luyện phân biệt.
+- [784. Letter Case Permutation](#p0784): một bài "hoán vị" mà thực chất là tích Descartes, để luyện phân biệt.
 
 ### Bài liên quan (cùng tag)
 
@@ -1996,3 +1998,176 @@ flowchart TD
 - [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, Dynamic Programming, Memoization)
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming, Memoization)
+
+---
+
+## <a id="p0756"></a>756. Pyramid Transition Matrix
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/pyramid-transition-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0756-pyramid-transition-matrix/)
+
+### Bài toán hỏi gì
+
+Xếp một kim tự tháp bằng các khối màu (chữ cái): mỗi khối nằm trên hai khối kề nhau ở hàng dưới, và chỉ một số bộ ba (trái, phải, trên) được phép. Cho hàng đáy, hỏi có xếp được tới đỉnh (một khối duy nhất) hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với hàng đáy dài `n`, thử mọi cách chọn khối cho từng vị trí của mọi hàng phía trên. Số tổ hợp tăng theo hàm mũ của tổng số ô, quá nhiều nếu không cắt tỉa.
+- **Cấu trúc bài toán:** hàng trên chỉ phụ thuộc vào hàng ngay dưới nó. Nói cách khác, **trạng thái** của bài toán chỉ là "hàng hiện tại là chuỗi gì". Hai cách xây khác nhau mà cùng tạo ra một hàng thì phần còn lại của bài toán giống hệt nhau.
+- Đây là dấu hiệu của **quay lui có ghi nhớ**: thử từng hàng kế tiếp bằng DFS, và nhớ các hàng đã chứng minh là ngõ cụt để không bao giờ thử lại.
+- **Tiền xử lý:** gom các bộ ba được phép theo cặp đáy, ví dụ `"AB" → ['C', 'D']`. Khi xây hàng kế tiếp, tại mỗi cặp kề nhau ta chỉ duyệt danh sách đỉnh hợp lệ, và nếu một cặp không có đỉnh nào thì nhánh đó dừng ngay.
+- Hai tầng đệ quy lồng nhau: tầng ngoài đi lên từng hàng, tầng trong chọn từng khối trong một hàng. Hàng có tối đa 6 chữ cái A–F nên số hàng khác nhau là hữu hạn và nhỏ, bộ nhớ ghi nhớ rất hiệu quả.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking): chọn, đệ quy, hoàn tác. Xem [46. Permutations](#p0046) và [79. Word Search](#p0079).
+- Bảng băm để gom nhóm và tập hợp để ghi nhớ trạng thái.
+- Ý tưởng ghi nhớ kết quả theo trạng thái như trong [139. Word Break](10-quy-hoach-dong.md#p0139).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ đáy `"BCD"`, các bộ ba cho phép: `BCC`, `CDE`, `CEA`, `FFF`.
+
+```mermaid
+flowchart TD
+    R0["Hàng 'BCD'"] --> P1{"Cặp BC → ?"}
+    P1 -- "C" --> P2{"Cặp CD → ?"}
+    P2 -- "E" --> R1["Hàng 'CE'"]
+    R1 --> P3{"Cặp CE → ?"}
+    P3 -- "A" --> R2(["Hàng 'A': tới đỉnh"])
+```
+
+Khi một hàng thất bại, nó vào tập `failed`. Lần sau, dù được tạo ra từ một con đường khác, ta trả lời "không" ngay:
+
+```mermaid
+flowchart LR
+    X["Gọi solve(row)"] --> L{"Độ dài 1?"}
+    L -- "Có" --> T(["true"])
+    L -- "Không" --> F{"row trong failed?"}
+    F -- "Có" --> N(["false"])
+    F -- "Không" --> B["Thử mọi hàng kế tiếp<br/>bằng DFS từng khối"]
+    B -- "Có hàng giải được" --> T
+    B -- "Không hàng nào" --> S["Thêm row vào failed"] --> N
+```
+
+### Các bước giải
+
+1. Tạo bảng `tops`: cặp hai chữ → danh sách chữ được đặt lên trên.
+2. `solve(row)`: nếu `row` dài 1 thì trả về đúng; nếu `row` nằm trong `failed` thì trả về sai.
+3. Dựng hàng kế tiếp bằng đệ quy `build(i)`: tại cặp `row[i..i+1]`, thử từng đỉnh hợp lệ, nối vào hàng mới, đi tiếp `i + 1`; khi đủ độ dài thì gọi `solve` cho hàng mới.
+4. Nếu không hàng kế tiếp nào giải được, thêm `row` vào `failed` và trả về sai.
+
+### Độ phức tạp
+
+- **Thời gian:** hàm mũ theo độ dài đáy trong trường hợp xấu nhất (một hàng dài `m` có tới 6^(m-1) hàng kế tiếp), nhưng nhờ ghi nhớ mỗi hàng chỉ được mở rộng một lần và đáy dài tối đa 6 nên vẫn nhanh.
+- **Bộ nhớ:** số hàng được ghi nhớ cộng độ sâu đệ quy O(n).
+
+### Sau bài này bạn nên biết
+
+- Hãy hỏi "trạng thái tối thiểu quyết định phần còn lại là gì?". Ở đây là chuỗi hàng hiện tại, không phải đường đi tạo ra nó. Có trạng thái gọn thì ghi nhớ được.
+- Chỉ cần ghi nhớ các trạng thái **thất bại**: khi gặp trạng thái thành công ta dừng toàn bộ tìm kiếm ngay.
+- Tiền xử lý dữ liệu thành dạng tra cứu (cặp → danh sách đỉnh) giúp cắt tỉa sớm: cặp không có đỉnh làm nhánh chết ngay lập tức.
+- Nhớ hoàn tác (`pop`) sau mỗi lựa chọn khi dùng chung một danh sách tạm.
+
+### Bài nâng cao gợi ý
+
+- [698. Partition to K Equal Sum Subsets](#p0698): quay lui với ghi nhớ theo trạng thái bitmask.
+- [403. Frog Jump](10-quy-hoach-dong.md#p0403): DFS có ghi nhớ trên trạng thái (vị trí, bước nhảy cuối).
+- [473. Matchsticks to Square](#p0473): quay lui chia nhóm, cắt tỉa và ghi nhớ trạng thái.
+- [118. Pascal's Triangle](10-quy-hoach-dong.md#p0118): dựng tam giác Pascal từng hàng, hàng sau chỉ phụ thuộc hàng trước, nhưng không có lựa chọn nên không cần quay lui.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Bit Manipulation, Hash Table, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
+- [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, Hash Table, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Bit Manipulation, Hash Table, String)
+
+---
+
+## <a id="p0784"></a>784. Letter Case Permutation
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/letter-case-permutation/) · [Lời giải 4 ngôn ngữ](../../medium/0784-letter-case-permutation/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi gồm chữ cái và chữ số. Liệt kê mọi chuỗi có thể có khi mỗi chữ cái được tự do chọn viết hoa hay viết thường (chữ số giữ nguyên). Thứ tự kết quả không quan trọng.
+
+### Cách nghĩ
+
+- **Đếm trước:** mỗi chữ cái là một lựa chọn hai khả năng, độc lập với nhau; chữ số không có lựa chọn. Với L chữ cái, có đúng **2^L** kết quả. Kết quả đã lớn cỡ hàm mũ, nên không thuật toán nào nhanh hơn kích thước đầu ra; việc cần làm là sinh chúng gọn gàng.
+- Đây là bài **liệt kê tổ hợp** kinh điển, có ba cách nhìn tương đương:
+  1. **Quay lui (DFS):** đi từng vị trí, gặp chữ cái thì rẽ hai nhánh, gặp chữ số thì đi thẳng; tới cuối chuỗi thì ghi kết quả.
+  2. **Mở rộng theo tầng (BFS):** giữ danh sách mọi tiền tố đã sinh; mỗi ký tự mới nối vào mọi tiền tố (chữ cái làm danh sách gấp đôi). Đây là cách repo chọn vì không cần đệ quy.
+  3. **Mặt nạ bit:** mỗi số từ 0 đến 2^L - 1 mô tả một cách chọn hoa/thường cho L chữ cái.
+- Cả ba đều là cùng một cây quyết định nhị phân, chỉ khác thứ tự duyệt.
+
+### Kiến thức cần có trước
+
+- Quay lui sinh tập con: [78. Subsets](#p0078).
+- Sinh tổ hợp từ các lựa chọn cho từng vị trí: [17. Letter Combinations of a Phone Number](#p0017).
+- Chuyển chữ hoa/thường và kiểm tra một ký tự có phải chữ cái.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định cho `"a1b2"`:
+
+```mermaid
+flowchart TD
+    R["''"] --> A1["a"]
+    R --> A2["A"]
+    A1 --> B1["a1"]
+    A2 --> B2["A1"]
+    B1 --> C1["a1b"]
+    B1 --> C2["a1B"]
+    B2 --> C3["A1b"]
+    B2 --> C4["A1B"]
+    C1 --> D1(["a1b2"])
+    C2 --> D2(["a1B2"])
+    C3 --> D3(["A1b2"])
+    C4 --> D4(["A1B2"])
+```
+
+Cách mở rộng theo tầng xử lý từng ký tự cho cả danh sách:
+
+```mermaid
+flowchart LR
+    S["['']"] -- "a: gấp đôi" --> T1["[a, A]"]
+    T1 -- "1: nối thêm" --> T2["[a1, A1]"]
+    T2 -- "b: gấp đôi" --> T3["[a1b, a1B, A1b, A1B]"]
+    T3 -- "2: nối thêm" --> T4(["4 chuỗi kết quả"])
+```
+
+### Các bước giải
+
+1. Bắt đầu với danh sách chỉ chứa chuỗi rỗng.
+2. Với mỗi ký tự `ch`: nếu là chữ cái, thay mỗi tiền tố `p` bằng hai chuỗi `p + thường(ch)` và `p + hoa(ch)`; nếu là chữ số, nối `ch` vào mỗi tiền tố.
+3. Trả về danh sách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^L · n): có tối đa 2^L chuỗi, mỗi chuỗi dài n.
+- **Bộ nhớ:** O(2^L · n) cho kết quả (không tránh được vì phải trả về hết).
+
+### Sau bài này bạn nên biết
+
+- Bài "liệt kê mọi khả năng" có độ phức tạp chặn dưới bởi **kích thước đầu ra**; hãy đếm trước để biết bao nhiêu là chấp nhận được.
+- Quay lui, mở rộng theo tầng và mặt nạ bit là ba cách duyệt **cùng một cây quyết định**.
+- Bẫy nhỏ: gọi đổi hoa/thường trên chữ số vẫn trả về chính nó; nếu không kiểm tra chữ cái mà cứ thêm cả hai phiên bản thì sẽ sinh kết quả trùng lặp.
+- Mẹo bit: trong ASCII, chữ hoa và chữ thường chỉ khác nhau ở bit 5 (giá trị 32), nên `ch ^ 32` đổi hoa thường.
+
+### Bài nâng cao gợi ý
+
+- [78. Subsets](#p0078): sinh mọi tập con, cùng cây quyết định "chọn hay không".
+- [17. Letter Combinations of a Phone Number](#p0017): mỗi vị trí có 3-4 lựa chọn thay vì 2.
+- [22. Generate Parentheses](#p0022): quay lui có điều kiện cắt nhánh (số ngoặc mở và đóng).
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Bit Manipulation, String)
+- [756. Pyramid Transition Matrix](#p0756) (Backtracking, Bit Manipulation, String)
+- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [22. Generate Parentheses](#p0022) (Backtracking, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, String)
+- [78. Subsets](#p0078) (Backtracking, Bit Manipulation)

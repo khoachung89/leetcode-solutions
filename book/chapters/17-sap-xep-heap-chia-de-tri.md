@@ -202,7 +202,7 @@ flowchart LR
 
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): đếm tần suất rồi chọn `k` phần tử lớn nhất, bằng heap, quickselect hoặc bucket.
 - [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/): quickselect theo khoảng cách, trả về cả `k` phần tử chứ không chỉ một.
-- [703. Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/): dữ liệu đến dần, min-heap kích thước `k` là lựa chọn tự nhiên.
+- [703. Kth Largest Element in a Stream](15-thiet-ke-cau-truc-du-lieu.md#p0703): dữ liệu đến dần, min-heap kích thước `k` là lựa chọn tự nhiên.
 - [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): giữ trung vị động bằng hai heap.
 
 ### Bài liên quan (cùng tag)
@@ -535,7 +535,7 @@ flowchart LR
 
 - [23. Merge k Sorted Lists](06-danh-sach-lien-ket.md#p0023): trộn k danh sách liên kết, khuôn mẫu gốc của kỹ thuật heap này.
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): cùng bảng hàng/cột tăng, giải được bằng heap hoặc tìm nhị phân trên giá trị.
-- [719. Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/): phần tử thứ k trong tập cặp, dùng tìm nhị phân trên đáp án.
+- [719. Find K-th Smallest Pair Distance](02-hai-con-tro.md#p0719): phần tử thứ k trong tập cặp, dùng tìm nhị phân trên đáp án.
 - [1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/): mở rộng từ hai mảng lên nhiều hàng.
 
 ### Bài liên quan (cùng tag)
@@ -705,17 +705,17 @@ Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ t�
 
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): chỉ lấy k phần tử nhiều nhất, cùng kỹ thuật xô hoặc heap.
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692): thêm luật hòa theo thứ tự từ điển, buộc phải nghĩ về so sánh tùy chỉnh hoặc heap.
-- [767. Reorganize String](https://leetcode.com/problems/reorganize-string/): dùng tần suất để xếp sao cho hai ký tự giống nhau không kề nhau, cần heap và lập luận tham lam.
+- [767. Reorganize String](11-tham-lam.md#p0767): dùng tần suất để xếp sao cho hai ký tự giống nhau không kề nhau, cần heap và lập luận tham lam.
 - [1636. Sort Array by Increasing Frequency](https://leetcode.com/problems/sort-array-by-increasing-frequency/): sắp theo tần suất tăng, hòa thì theo giá trị giảm.
 
 ### Bài liên quan (cùng tag)
 
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Counting, Hash Table, Sorting)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Counting, Hash Table, Sorting)
 
 ---
 
@@ -799,5 +799,5 @@ flowchart LR
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Merge Sort, Ordered Set, Segment Tree, Treap)
 - [218. The Skyline Problem](#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Ordered Set, Segment Tree)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Binary Search, Divide and Conquer)
-- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Binary Search, Divide and Conquer)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Ordered Set, Segment Tree)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Segment Tree)

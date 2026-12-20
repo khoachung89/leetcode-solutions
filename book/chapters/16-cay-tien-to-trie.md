@@ -44,6 +44,8 @@ flowchart TD
 | 648 | [Replace Words](#p0648) | Trung bình | Trie lookup of the shortest prefix |
 | 676 | [Implement Magic Dictionary](#p0676) | Trung bình | Wildcard pattern counts in a hash map |
 | 677 | [Map Sum Pairs](#p0677) | Trung bình | Trie with prefix sums updated by the change in value |
+| 720 | [Longest Word in Dictionary](#p0720) | Trung bình | Sorting with a set of buildable prefixes |
+| 745 | [Prefix and Suffix Search](#p0745) | Khó | Hash map of every prefix#suffix pair |
 
 ---
 
@@ -130,10 +132,10 @@ flowchart LR
 
 - [676. Implement Magic Dictionary](#p0676) (Design, Hash Table, String, Trie)
 - [677. Map Sum Pairs](#p0677) (Design, Hash Table, String, Trie)
+- [745. Prefix and Suffix Search](#p0745) (Design, Hash Table, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
 - [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
-- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Table, String, Trie)
 
 ---
 
@@ -660,12 +662,12 @@ Mỗi mũi tên là một bước "từ điểm cắt `j` hợp lệ, đoạn `w
 
 ### Bài liên quan (cùng tag)
 
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Sorting, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String, Trie)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Depth-First Search, Sorting, String)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Sorting, String, Trie)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [720. Longest Word in Dictionary](#p0720) (Array, Sorting, String, Trie)
 
 ---
 
@@ -734,7 +736,7 @@ flowchart LR
 
 - [211. Design Add and Search Words Data Structure](#p0211): trie kết hợp ký tự đại diện, cần DFS.
 - [212. Word Search II](#p0212): trie dẫn đường cho quay lui trên lưới.
-- [720. Longest Word in Dictionary](https://leetcode.com/problems/longest-word-in-dictionary/): duyệt trie để tìm từ dài nhất xây dần từng ký tự.
+- [720. Longest Word in Dictionary](#p0720): duyệt trie để tìm từ dài nhất xây dần từng ký tự.
 
 ### Bài liên quan (cùng tag)
 
@@ -742,8 +744,8 @@ flowchart LR
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, String, Trie)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [720. Longest Word in Dictionary](#p0720) (Array, Hash Table, String, Trie)
+- [745. Prefix and Suffix Search](#p0745) (Array, Hash Table, String, Trie)
 
 ---
 
@@ -831,9 +833,9 @@ flowchart TD
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, Hash Table, String, Trie)
 - [211. Design Add and Search Words Data Structure](#p0211) (Depth-First Search, Design, String, Trie)
 - [677. Map Sum Pairs](#p0677) (Design, Hash Table, String, Trie)
+- [745. Prefix and Suffix Search](#p0745) (Design, Hash Table, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
-- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Depth-First Search, Design, String)
 
 ---
 
@@ -904,14 +906,174 @@ Nếu lỡ cộng 10 thay vì 7, `sum("ap")` sẽ ra 15, tính giá trị cũ c�
 
 - [208. Implement Trie (Prefix Tree)](#p0208): trie cơ bản, nền tảng của bài này.
 - [1268. Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/): truy vấn theo tiền tố, trả về các gợi ý thay vì một tổng.
-- [745. Prefix and Suffix Search](https://leetcode.com/problems/prefix-and-suffix-search/): tiền tố và hậu tố cùng lúc, cần mẹo dựng trie khéo hơn.
+- [745. Prefix and Suffix Search](#p0745): tiền tố và hậu tố cùng lúc, cần mẹo dựng trie khéo hơn.
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): cùng ý cập nhật tổng gộp bằng độ chênh, trên mảng thay vì chuỗi.
 
 ### Bài liên quan (cùng tag)
 
 - [208. Implement Trie (Prefix Tree)](#p0208) (Design, Hash Table, String, Trie)
 - [676. Implement Magic Dictionary](#p0676) (Design, Hash Table, String, Trie)
+- [745. Prefix and Suffix Search](#p0745) (Design, Hash Table, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
 - [211. Design Add and Search Words Data Structure](#p0211) (Design, String, Trie)
-- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Table, String, Trie)
+
+---
+
+## <a id="p0720"></a>720. Longest Word in Dictionary
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Trie, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-word-in-dictionary/) · [Lời giải 4 ngôn ngữ](../../medium/0720-longest-word-in-dictionary/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách từ. Tìm từ dài nhất có thể "xây" dần từng chữ cái, nghĩa là mọi tiền tố của nó (bỏ dần chữ cuối) cũng đều có trong danh sách. Nếu nhiều từ cùng dài, chọn từ nhỏ nhất theo thứ tự từ điển; không có từ nào thì trả về chuỗi rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi từ, kiểm tra từng tiền tố có trong một tập hợp không. Với tổng độ dài S, mỗi từ dài L tốn O(L²) để cắt chuỗi, vẫn chấp nhận được nhưng lặp lại nhiều việc.
+- **Quan sát then chốt:** một từ xây được **khi và chỉ khi** từ đó bỏ đi chữ cuối cũng xây được (chuỗi rỗng coi như xây được). Đây là định nghĩa **đệ quy**: thông tin của từ dài phụ thuộc vào đúng một từ ngắn hơn một chữ.
+- Vậy nếu xét các từ theo **độ dài tăng dần**, khi tới một từ thì tiền tố của nó đã được quyết định xong. Chỉ cần một tập `built` chứa các từ đã xây được và một phép tra.
+- Còn chuyện hòa: nếu trong cùng độ dài ta cũng sắp xếp **theo bảng chữ cái**, thì từ xây được **đầu tiên** của mỗi độ dài mới chính là từ nhỏ nhất. Chỉ cập nhật đáp án khi độ dài **tăng ngặt**.
+- Cách khác là dựng **Trie** rồi DFS chỉ đi qua các nút đánh dấu "kết thúc từ"; ý tưởng giống hệt, chỉ là cấu trúc khác.
+
+### Kiến thức cần có trước
+
+- Tập hợp băm và sắp xếp với khóa ghép (độ dài, chuỗi).
+- Khái niệm tiền tố; biết Trie là một điểm cộng ([208. Implement Trie (Prefix Tree)](#p0208)).
+
+### Ý tưởng và sơ đồ
+
+Với các từ `["b", "ba", "a", "ab"]`, sau khi sắp xếp: `a, b, ab, ba`.
+
+```mermaid
+flowchart LR
+    S["built = {''}<br/>best = ''"] --> A["'a': '' có<br/>best = 'a'"]
+    A --> B["'b': '' có<br/>cùng độ dài, giữ 'a'"]
+    B --> C["'ab': 'a' có<br/>best = 'ab'"]
+    C --> D["'ba': 'b' có<br/>cùng độ dài, giữ 'ab'"]
+    D --> R(["Kết quả 'ab'"])
+```
+
+Quan hệ "xây từ" tạo thành một cây (chính là Trie), từ cần tìm là đường đi sâu nhất mà mọi nút đều là từ:
+
+```mermaid
+flowchart TD
+    E["(rỗng)"] --> W1["w"] --> W2["wo"] --> W3["wor"] --> W4["worl"] --> W5(["world"])
+```
+
+### Các bước giải
+
+1. Sắp xếp các từ theo (độ dài, chuỗi).
+2. `built = {""}`, `best = ""`.
+3. Với mỗi từ: nếu `word[:-1]` thuộc `built` thì thêm từ vào `built`; nếu nó dài hơn `best` thì cập nhật `best`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(S log n) cho việc sắp xếp (so sánh chuỗi) cộng O(S) cho cắt và tra cứu, S là tổng độ dài các từ.
+- **Bộ nhớ:** O(S) cho tập `built`.
+
+### Sau bài này bạn nên biết
+
+- Khi một thuộc tính được định nghĩa qua "phiên bản nhỏ hơn một bước", hãy **xử lý theo thứ tự kích thước** để phụ thuộc luôn có sẵn, giống DP.
+- Chọn khóa sắp xếp khéo có thể giải quyết luôn quy tắc phá hòa, khỏi viết so sánh riêng.
+- Cẩn thận thứ tự so sánh chuỗi trong C#: dùng `StringComparer.Ordinal` để khớp với thứ tự mã ký tự.
+
+### Bài nâng cao gợi ý
+
+- [208. Implement Trie (Prefix Tree)](#p0208): cài đặt cấu trúc mà bài này có thể dùng thay cho tập băm.
+- [648. Replace Words](#p0648): dùng Trie để tìm tiền tố ngắn nhất có trong từ điển.
+- [211. Design Add and Search Words Data Structure](#p0211): Trie kết hợp tìm kiếm với ký tự đại diện.
+
+### Bài liên quan (cùng tag)
+
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Sorting, String, Trie)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Hash Table, Sorting, String, Trie)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
+
+---
+
+## <a id="p0745"></a>745. Prefix and Suffix Search
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/prefix-and-suffix-search/) · [Lời giải 4 ngôn ngữ](../../hard/0745-prefix-and-suffix-search/)
+
+### Bài toán hỏi gì
+
+Thiết kế lớp `WordFilter` nhận một danh sách từ. Truy vấn `f(pref, suff)` trả về **chỉ số lớn nhất** của một từ vừa bắt đầu bằng `pref` vừa kết thúc bằng `suff`, hoặc -1 nếu không có từ nào như vậy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn duyệt mọi từ từ cuối lên, kiểm tra tiền tố và hậu tố. Với 10⁴ từ và 10⁴ truy vấn là khoảng 10⁸ phép so sánh chuỗi: quá chậm.
+- **Câu hỏi then chốt:** dữ liệu cố định, truy vấn nhiều. Vậy hãy **trả giá lúc dựng** để truy vấn rẻ. Câu hỏi là: có bao nhiêu cặp `(tiền tố, hậu tố)` khác nhau mà một từ thỏa mãn?
+- **Quan sát:** mỗi từ dài tối đa 7 ký tự, nên có tối đa 8 tiền tố và 8 hậu tố (kể cả chuỗi rỗng), tức chỉ **64 cặp**. Với 10⁴ từ, tổng cộng khoảng 640 nghìn cặp: hoàn toàn lưu được.
+- Ghép mỗi cặp thành một khóa `tiền_tố + "#" + hậu_tố` và lưu vào bảng băm, giá trị là chỉ số từ. Thêm các từ **theo thứ tự**, từ sau ghi đè từ trước, nên mỗi khóa tự động giữ chỉ số lớn nhất.
+- Ký tự `#` (không phải chữ thường) ngăn hai cách tách khác nhau trùng khóa: `"ab" + "c"` khác `"a" + "bc"`.
+- **Cách khác, cùng tinh thần:** trie chứa các chuỗi `hậu_tố + "#" + từ`; truy vấn đi theo `suff + "#" + pref`. Mỗi nút trie lưu chỉ số lớn nhất đi qua nó. Hai cách cùng ý tưởng "liệt kê mọi hậu tố lúc dựng"; bảng băm ngắn gọn hơn khi từ ngắn.
+
+### Kiến thức cần có trước
+
+- Bảng băm với khóa là chuỗi.
+- Trie và truy vấn theo tiền tố: [208. Implement Trie (Prefix Tree)](#p0208).
+- Đánh đổi chi phí dựng và chi phí truy vấn trong bài thiết kế.
+
+### Ý tưởng và sơ đồ
+
+Các khóa sinh ra từ từ `"ape"` ở chỉ số 2 (chỉ liệt kê một phần):
+
+```mermaid
+flowchart LR
+    W["ape (chỉ số 2)"] --> P0["tiền tố ''"]
+    W --> P1["tiền tố 'a'"]
+    W --> P3["tiền tố 'ape'"]
+    P1 --> K1["'a#e' → 2"]
+    P1 --> K2["'a#pe' → 2"]
+    P1 --> K3["'a#' → 2"]
+    P0 --> K4["'#ape' → 2"]
+    P3 --> K5["'ape#ape' → 2"]
+```
+
+Toàn bộ vòng đời của cấu trúc:
+
+```mermaid
+flowchart TD
+    C["Dựng: với từ w ở chỉ số i<br/>mọi tiền tố p, mọi hậu tố s"] --> S["index[p + '#' + s] = i<br/>(từ sau ghi đè từ trước)"]
+    S --> Q["Truy vấn f(pref, suff)"]
+    Q --> L{"pref + '#' + suff có trong index?"}
+    L -- "Có" --> R1(["Trả về chỉ số đã lưu"])
+    L -- "Không" --> R2(["Trả về -1"])
+```
+
+### Các bước giải
+
+1. Hàm dựng: với mỗi từ `w` tại chỉ số `i`, với mỗi độ dài tiền tố `p` từ 0 đến `len(w)` và mỗi vị trí bắt đầu hậu tố `s` từ 0 đến `len(w)`, gán `index[w[:p] + "#" + w[s:]] = i`.
+2. `f(pref, suff)`: tra khóa `pref + "#" + suff`, trả về giá trị hoặc -1.
+
+### Độ phức tạp
+
+- **Thời gian:** dựng O(N · L³) (L² khóa mỗi từ, mỗi khóa dài tối đa 2L, với L ≤ 7); mỗi truy vấn O(L) để tạo và băm khóa.
+- **Bộ nhớ:** O(N · L³) cho các khóa.
+
+### Sau bài này bạn nên biết
+
+- Trong bài thiết kế, hãy hỏi: **tập truy vấn có thể có là bao lớn?** Nếu nhỏ, tính trước tất cả.
+- Mẹo **ghép khóa với ký tự phân cách** để biến truy vấn hai điều kiện thành một lần tra bảng.
+- Ghi đè theo thứ tự chèn là cách rẻ để giữ "chỉ số lớn nhất" mà không cần so sánh.
+- Ràng buộc nhỏ (độ dài ≤ 7) thường là gợi ý về lời giải liệt kê.
+
+### Bài nâng cao gợi ý
+
+- [208. Implement Trie (Prefix Tree)](#p0208): cấu trúc trie nền tảng cho các truy vấn tiền tố.
+- [211. Design Add and Search Words Data Structure](#p0211): trie với ký tự đại diện, kết hợp DFS.
+- [1032. Stream of Characters](https://leetcode.com/problems/stream-of-characters/): trie trên các từ đảo ngược để khớp hậu tố của luồng ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
+- [208. Implement Trie (Prefix Tree)](#p0208) (Design, Hash Table, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String, Trie)
+- [648. Replace Words](#p0648) (Array, Hash Table, String, Trie)
+- [676. Implement Magic Dictionary](#p0676) (Design, Hash Table, String, Trie)

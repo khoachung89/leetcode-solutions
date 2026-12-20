@@ -70,6 +70,13 @@ flowchart TD
 | 640 | [Solve the Equation](#p0640) | Trung bình | Parse each side into (x coefficient, constant) |
 | 657 | [Robot Return to Origin](#p0657) | Dễ | Track the net displacement on both axes |
 | 686 | [Repeated String Match](#p0686) | Trung bình | KMP over the virtually repeated string |
+| 709 | [To Lower Case](#p0709) | Dễ | ASCII offset for 'A'..'Z' |
+| 722 | [Remove Comments](#p0722) | Trung bình | Character scan with a block-comment state |
+| 726 | [Number of Atoms](#p0726) | Khó | Stack of counters for nested groups |
+| 736 | [Parse Lisp Expression](#p0736) | Khó | Recursive descent parser with a scope stack |
+| 761 | [Special Binary String](#p0761) | Khó | Divide and conquer: split into top-level special blocks, recurse, sort descending |
+| 770 | [Basic Calculator IV](#p0770) | Khó | Recursive descent parser over polynomials keyed by sorted variable lists |
+| 796 | [Rotate String](#p0796) | Dễ | Search goal inside s + s |
 
 ---
 
@@ -1078,10 +1085,10 @@ Nhánh `n >= 20` bị bỏ qua với 10..19, nên các số này rơi thẳng xu
 
 - [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Recursion, String)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Math, Recursion, String)
+- [770. Basic Calculator IV](#p0770) (Math, Recursion, String)
 - [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math, Recursion)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
 
 ---
 
@@ -1333,8 +1340,8 @@ Còn cặp `[2, 4]` (`"lls" + "sssll"` = `"llssssll"`) được tìm thấy khi 
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String, Trie)
 - [648. Replace Words](16-cay-tien-to-trie.md#p0648) (Array, Hash Table, String, Trie)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, String, Trie)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [720. Longest Word in Dictionary](16-cay-tien-to-trie.md#p0720) (Array, Hash Table, String, Trie)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Hash Table, String, Trie)
 
 ---
 
@@ -1587,12 +1594,12 @@ Chỉ những bước đi qua một bội của 3 mới có lời. Dãy đang �
 
 ### Bài liên quan (cùng tag)
 
+- [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Heap (Priority Queue), String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Heap (Priority Queue), String)
 - [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
-- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
 
 ---
 
@@ -1748,8 +1755,8 @@ flowchart TD
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (String, Z Algorithm)
+- [796. Rotate String](#p0796) (String, String Matching)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
-- [5. Longest Palindromic Substring](#p0005) (String)
 
 ---
 
@@ -1982,7 +1989,7 @@ Ví dụ: `"FlaG"` có 2 chữ hoa, không bằng 4, không bằng 0, không b�
 
 ### Bài nâng cao gợi ý
 
-- [709. To Lower Case](https://leetcode.com/problems/to-lower-case/): thao tác cơ bản với mã ký tự hoa/thường.
+- [709. To Lower Case](#p0709): thao tác cơ bản với mã ký tự hoa/thường.
 - [2129. Capitalize the Title](https://leetcode.com/problems/capitalize-the-title/): chiều ngược lại, tự viết hoa theo quy tắc cho từng từ.
 - [125. Valid Palindrome](02-hai-con-tro.md#p0125): duyệt chuỗi có lọc ký tự và bỏ qua hoa/thường.
 
@@ -2664,5 +2671,599 @@ flowchart TD
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
+- [796. Rotate String](#p0796) (String, String Matching)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+
+---
+
+## <a id="p0709"></a>709. To Lower Case
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/to-lower-case/) · [Lời giải 4 ngôn ngữ](../../easy/0709-to-lower-case/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi ký tự ASCII in được, trả về chuỗi mới trong đó mọi chữ cái in hoa được đổi thành chữ thường; các ký tự khác giữ nguyên.
+
+### Cách nghĩ
+
+- Cách nhanh nhất là gọi hàm có sẵn (`lower()`, `toLowerCase()`, `ToLower()`). Bài dễ này có giá trị ở chỗ khác: hiểu **ký tự thực chất là số**.
+- **Quan sát then chốt:** trong bảng ASCII, `A`..`Z` có mã 65..90 và `a`..`z` có mã 97..122. Hai dãy song song và cách nhau đúng **32**. Vậy một chữ in hoa thành chữ thường chỉ bằng cách cộng 32 vào mã của nó.
+- Phải kiểm tra ký tự có nằm trong `A`..`Z` không. Nếu cộng 32 cho mọi ký tự, `@` (64) sẽ thành `` ` `` (96), `[` sẽ thành `{`: sai.
+- Thú vị: 32 = 2⁵, nên đổi sang chữ thường cũng là **bật bit thứ 5** (`c | 32`). Đây là lý do bảng ASCII được thiết kế như vậy.
+
+### Kiến thức cần có trước
+
+- Mã ASCII của ký tự: `ord`/`chr` trong Python, `charCodeAt`/`String.fromCharCode` trong JS, ép kiểu `char` ↔ `int` trong C#.
+- Chuỗi bất biến (immutable) trong Python, JS, C#: phải tạo chuỗi mới hoặc dùng mảng ký tự.
+
+### Ý tưởng và sơ đồ
+
+Mỗi ký tự đi qua một phép kiểm tra duy nhất:
+
+```mermaid
+flowchart TD
+    C["ký tự c"] --> Q{"'A' <= c <= 'Z'?<br/>(mã 65 đến 90)"}
+    Q -- "Có" --> L["c = c + 32"] --> OUT["ghi vào kết quả"]
+    Q -- "Không" --> OUT
+```
+
+Ví dụ với `"Hi @Z"`:
+
+```mermaid
+flowchart LR
+    H["'H' (72)"] -- "+32" --> h["'h' (104)"]
+    I["'i' (105)"] -- "giữ nguyên" --> i2["'i'"]
+    AT["'@' (64)"] -- "ngoài A..Z, giữ" --> at2["'@'"]
+    Z["'Z' (90)"] -- "+32" --> z["'z' (122)"]
+```
+
+### Các bước giải
+
+1. Duyệt từng ký tự của chuỗi.
+2. Nếu ký tự nằm giữa `A` và `Z`, cộng 32 vào mã của nó.
+3. Ghép ký tự (đã đổi hoặc không) vào kết quả và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Ký tự là số; nhiều bài chuỗi dùng phép trừ `c - 'a'` để biến chữ cái thành chỉ số 0..25 (đếm tần suất bằng mảng 26 ô).
+- Luôn kiểm tra **khoảng** trước khi biến đổi mã ký tự, để không làm hỏng ký tự đặc biệt.
+- Cộng chuỗi trong vòng lặp có thể tốn O(n²) ở một số ngôn ngữ; dùng mảng ký tự rồi ghép một lần (`join`, `new string(chars)`) là thói quen tốt.
+- Ngoài ASCII (tiếng Việt có dấu, tiếng Đức...), đổi hoa/thường phức tạp hơn nhiều; khi đó hãy dùng hàm thư viện.
+
+### Bài nâng cao gợi ý
+
+- [125. Valid Palindrome](02-hai-con-tro.md#p0125): phải chuẩn hóa chữ hoa/thường và bỏ ký tự không phải chữ/số trước khi so sánh.
+- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242): dùng `c - 'a'` làm chỉ số mảng đếm.
+- [344. Reverse String](02-hai-con-tro.md#p0344): thao tác trên mảng ký tự tại chỗ.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p0722"></a>722. Remove Comments
+
+**Độ khó:** Trung bình · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-comments/) · [Lời giải 4 ngôn ngữ](../../medium/0722-remove-comments/)
+
+### Bài toán hỏi gì
+
+Cho mã nguồn C++ dưới dạng danh sách các dòng. Hãy xóa chú thích dòng `//` và chú thích khối `/* ... */` (có thể kéo dài nhiều dòng), rồi trả về các dòng còn lại không rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dùng tìm-thay thế từng dòng một: tìm `//`, tìm `/*`, cắt chuỗi. Cách này vỡ ngay ở các trường hợp chồng nhau: `//` nằm trong chú thích khối, `/*` nằm sau `//`, hay `/*/` (dấu `*` của `/*` không thể dùng lại để đóng khối).
+- **Quan sát then chốt:** ý nghĩa của mỗi ký tự chỉ phụ thuộc vào **một bit trạng thái**: ta đang ở **trong** hay **ngoài** chú thích khối. Đây là một **máy trạng thái hữu hạn** hai trạng thái; quét trái sang phải một lần là đủ.
+  - Ngoài khối: gặp `/*` thì vào khối (nhảy 2 ký tự), gặp `//` thì bỏ phần còn lại của dòng, ký tự khác thì giữ lại.
+  - Trong khối: chỉ `*/` có ý nghĩa (thoát khối, nhảy 2 ký tự); mọi thứ khác bị bỏ.
+- **Bẫy nối dòng:** chú thích khối có thể "nuốt" ký tự xuống dòng, nên phần trước `/*` và phần sau `*/` ở dòng khác **ghép thành một dòng**. Vì vậy bộ đệm chỉ được xả ra kết quả ở cuối dòng nguồn **khi không còn ở trong khối**.
+- Ưu tiên theo thứ tự xuất hiện: cái nào bắt đầu trước thì thắng. Quét tuần tự đảm bảo điều đó một cách tự nhiên.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi bằng chỉ số, so khớp hai ký tự liên tiếp.
+- Ý niệm máy trạng thái ([8. String to Integer (atoi)](#p0008), [65. Valid Number](#p0065) là các bài phân tích chuỗi theo trạng thái).
+
+### Ý tưởng và sơ đồ
+
+Máy trạng thái khi đọc từng ký tự:
+
+```mermaid
+stateDiagram-v2
+    state "Ngoài khối" as Ngoai
+    state "Trong khối" as Trong
+    state "Bỏ hết phần còn lại của dòng" as BoDong
+    [*] --> Ngoai
+    Ngoai --> Trong: gặp /*
+    Trong --> Ngoai: gặp */
+    Ngoai --> Ngoai: ký tự thường (giữ lại)
+    Trong --> Trong: ký tự khác (bỏ)
+    Ngoai --> BoDong: gặp //
+    BoDong --> Ngoai: sang dòng mới
+```
+
+Ví dụ nối dòng với nguồn `["p/*q", "*/", "r"]`:
+
+```mermaid
+flowchart LR
+    A["Dòng 1: giữ 'p'<br/>gặp /*: vào khối<br/>chưa xả bộ đệm"] --> B["Dòng 2: gặp */<br/>thoát khối<br/>bộ đệm 'p' được xả"]
+    B --> C["Dòng 3: giữ 'r'<br/>xả 'r'"]
+    C --> R(["Kết quả ['p', 'r']"])
+```
+
+Nếu thay bằng `["a/*x", "y*/b"]` thì sau khi thoát khối ta còn đọc thêm `b` trên cùng dòng nên kết quả là một dòng `"ab"`.
+
+### Các bước giải
+
+1. `in_block = False`, bộ đệm rỗng, danh sách kết quả rỗng.
+2. Với mỗi dòng, duyệt `i` từ đầu:
+   - trong khối: nếu thấy `*/` thì `in_block = False`, `i += 2`; không thì `i += 1`;
+   - ngoài khối: `/*` thì vào khối, `i += 2`; `//` thì dừng dòng này; còn lại thêm ký tự vào bộ đệm.
+3. Cuối dòng, nếu không trong khối và bộ đệm khác rỗng: đẩy bộ đệm vào kết quả rồi xóa bộ đệm.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng số ký tự), mỗi ký tự được xét một lần.
+- **Bộ nhớ:** O(tổng số ký tự) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Bài phân tích cú pháp nhỏ thường gọn nhất khi viết thành **máy trạng thái**: liệt kê trạng thái, rồi mỗi trạng thái phản ứng với ký tự nào.
+- Luôn tự hỏi: *ký tự này có thể được dùng cho hai vai trò cùng lúc không?* (`/*/` không đóng khối).
+- Trạng thái có thể **vượt qua ranh giới dòng**; đừng reset nó khi sang dòng mới.
+
+### Bài nâng cao gợi ý
+
+- [71. Simplify Path](07-ngan-xep.md#p0071): xử lý đường dẫn bằng cách tách và dùng ngăn xếp.
+- [591. Tag Validator](#p0591): phân tích cú pháp phức tạp hơn với thẻ lồng nhau và vùng CDATA.
+- [65. Valid Number](#p0065): kiểm tra số hợp lệ bằng máy trạng thái.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
+- [68. Text Justification](#p0068) (Array, String)
+- [79. Word Search](09-quay-lui.md#p0079) (Array, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String)
+
+---
+
+## <a id="p0726"></a>726. Number of Atoms
+
+**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-atoms/) · [Lời giải 4 ngôn ngữ](../../hard/0726-number-of-atoms/)
+
+### Bài toán hỏi gì
+
+Cho một công thức hóa học gồm tên nguyên tố (một chữ hoa, có thể theo sau bởi chữ thường), số đếm và các cặp ngoặc lồng nhau có hệ số nhân. Trả về chuỗi liệt kê từng nguyên tố theo thứ tự từ điển kèm tổng số nguyên tử, bỏ số 1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** khai triển ngoặc bằng cách lặp lại chuỗi bên trong nhiều lần rồi đếm. Hệ số có thể lớn và lồng nhiều tầng, chuỗi khai triển phình theo cấp số nhân.
+- **Quan sát then chốt:** ta không cần chuỗi khai triển, chỉ cần **số đếm**. Một nhóm trong ngoặc tương đương với một **bảng đếm** (nguyên tố → số lượng); hệ số sau `)` chỉ việc **nhân** mọi số trong bảng đó.
+- Ngoặc lồng nhau, nhóm trong phải xong trước nhóm ngoài: đúng cấu trúc **ngăn xếp**. Gặp `(` thì đẩy một bảng đếm mới; gặp `)` thì lấy bảng trên đỉnh ra, nhân hệ số, rồi **cộng dồn vào bảng ngay dưới**.
+- Phần còn lại là **đọc token** cẩn thận: tên nguyên tố = một chữ hoa + các chữ thường; số đếm có thể nhiều chữ số; thiếu số nghĩa là 1. Hệ số sau `)` đọc bằng cùng hàm.
+- Cuối cùng sắp xếp tên theo mã ký tự (H trước He, vì "H" là tiền tố của "He").
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bài ngoặc hợp lệ ([20. Valid Parentheses](07-ngan-xep.md#p0020)).
+- Bảng băm đếm tần suất.
+- Đọc số nhiều chữ số khi duyệt chuỗi ([8. String to Integer (atoi)](#p0008)).
+
+### Ý tưởng và sơ đồ
+
+Công thức `Mg(OH)2`:
+
+```mermaid
+flowchart LR
+    A["Đọc Mg<br/>đáy: Mg 1"] --> B["Gặp (<br/>đẩy bảng mới"]
+    B --> C["Đọc O, H<br/>đỉnh: O 1, H 1"]
+    C --> D["Gặp ) và hệ số 2<br/>nhân: O 2, H 2"]
+    D --> E["Cộng vào đáy<br/>Mg 1, O 2, H 2"]
+    E --> R(["Sắp xếp: H2MgO2"])
+```
+
+Cách xử lý từng loại ký tự:
+
+```mermaid
+flowchart TD
+    X["Ký tự hiện tại"] --> Q{"Loại?"}
+    Q -- "(" --> P["Đẩy bảng đếm rỗng"]
+    Q -- ")" --> C["Đọc hệ số m (mặc định 1)<br/>lấy bảng đỉnh ra<br/>cộng count · m vào bảng dưới"]
+    Q -- "Chữ hoa" --> N["Đọc tên + số đếm<br/>cộng vào bảng đỉnh"]
+    P --> X
+    C --> X
+    N --> X
+```
+
+### Các bước giải
+
+1. Ngăn xếp ban đầu chứa một bảng đếm rỗng.
+2. Duyệt chuỗi:
+   - `(`: đẩy bảng mới.
+   - `)`: đọc hệ số, lấy bảng đỉnh ra, cộng từng mục nhân hệ số vào bảng mới trên đỉnh.
+   - chữ hoa: đọc tên nguyên tố và số đếm, cộng vào bảng đỉnh.
+3. Lấy bảng còn lại, sắp xếp tên theo mã ký tự, ghép tên với số đếm (bỏ số 1).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · d + m log m), d là độ sâu lồng ngoặc, m số nguyên tố khác nhau: mỗi lần đóng ngoặc gộp một bảng không quá m mục.
+- **Bộ nhớ:** O(n) cho ngăn xếp các bảng.
+
+### Sau bài này bạn nên biết
+
+- Với cấu trúc lồng nhau, ngăn xếp có thể chứa **cả một trạng thái** (ở đây là bảng đếm), không chỉ ký tự.
+- **Tránh khai triển**: làm việc với dạng nén (số đếm, hệ số) thay vì sinh ra chuỗi thật.
+- Tách riêng hàm đọc số dùng chung cho số đếm sau nguyên tố và hệ số sau `)`.
+- Thứ tự sắp xếp chuỗi phải là thứ tự mã ký tự; trong C# dùng `StringComparer.Ordinal`.
+
+### Bài nâng cao gợi ý
+
+- [394. Decode String](07-ngan-xep.md#p0394): ngăn xếp với hệ số lặp, nhưng phải sinh chuỗi thật.
+- [224. Basic Calculator](07-ngan-xep.md#p0224): ngăn xếp xử lý ngoặc và dấu trong biểu thức.
+- [736. Parse Lisp Expression](#p0736): phân tích biểu thức lồng nhau có thêm phạm vi biến.
+- [385. Mini Parser](07-ngan-xep.md#p0385): dựng cấu trúc lồng từ chuỗi bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
+- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Hash Table, Sorting, String)
+- [389. Find the Difference](05-toan-va-bit.md#p0389) (Hash Table, Sorting, String)
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Hash Table, Sorting, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Hash Table, Sorting, String)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Hash Table, Sorting, String)
+
+---
+
+## <a id="p0736"></a>736. Parse Lisp Expression
+
+**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/parse-lisp-expression/) · [Lời giải 4 ngôn ngữ](../../hard/0736-parse-lisp-expression/)
+
+### Bài toán hỏi gì
+
+Tính giá trị một biểu thức viết theo kiểu Lisp gồm số nguyên, biến và ba dạng: `add` (cộng hai biểu thức), `mult` (nhân hai biểu thức) và `let` (gán lần lượt các biến rồi tính biểu thức cuối). Biến trong `let` bên trong che biến cùng tên ở ngoài, và hết `let` thì phạm vi đó biến mất.
+
+### Cách nghĩ
+
+- Văn phạm này **đệ quy**: một biểu thức là một số, một biến, hoặc một cặp ngoặc chứa từ khóa và các **biểu thức con**. Cách tự nhiên nhất là viết **bộ phân tích đệ quy xuống** (recursive descent): mỗi lần gặp `(` thì gọi hàm đệ quy, hàm trả về giá trị và vị trí đọc tiến lên ngay sau `)` tương ứng.
+- Đánh giá **ngay khi đọc** (không dựng cây cú pháp) là đủ, vì mỗi biểu thức chỉ được tính một lần.
+- **Phạm vi biến:** `let` lồng nhau đúng kiểu vào sau ra trước, nên dùng **ngăn xếp các bảng băm**: vào `let` thì đẩy một bảng mới; phép gán ghi vào bảng trên đỉnh; tra biến thì tìm từ đỉnh xuống đáy (bảng trong cùng thắng); ra khỏi `let` thì bỏ bảng.
+- **Chỗ dễ sai:** trong `let`, làm sao phân biệt "tên biến sắp được gán" với "biểu thức cuối cùng là một biến"? Đọc token tên; nếu ngay sau nó là `)` thì đó là biểu thức cuối, lùi vị trí về đầu token và tính nó như một biểu thức. Nếu sau nó là dấu cách thì là phép gán. Biểu thức cuối là số hoặc ngoặc thì không bắt đầu bằng chữ thường nên tự thoát vòng.
+- Phép gán dùng giá trị **tại thời điểm gán**, kể cả khi vế phải nhắc tới chính biến đó (`x (add x 1)` đọc `x` cũ).
+
+### Kiến thức cần có trước
+
+- Đệ quy và ngăn xếp ([20. Valid Parentheses](07-ngan-xep.md#p0020), [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150)).
+- Phân tích chuỗi theo token, đọc số âm.
+- Phạm vi biến (scope) và hiện tượng che tên (shadowing).
+
+### Ý tưởng và sơ đồ
+
+Biểu thức `(let x 2 (mult x (let x 3 y 4 (add x y))))`:
+
+```mermaid
+flowchart TD
+    L1["let: phạm vi 1<br/>x = 2"] --> M["mult x (...)"]
+    M --> X1["x tra được 2 (phạm vi 1)"]
+    M --> L2["let: phạm vi 2<br/>x = 3, y = 4"]
+    L2 --> A["add x y<br/>x = 3 (phạm vi 2 che phạm vi 1)<br/>= 7"]
+    X1 --> R(["2 · 7 = 14"])
+    A --> R
+```
+
+Bên trong hàm `parse()`:
+
+```mermaid
+flowchart TD
+    S{"Ký tự hiện tại là '('?"} -- "Không" --> T{"Token là số?"}
+    T -- "Có" --> N(["Trả về số"])
+    T -- "Không" --> V(["Tra biến từ phạm vi trong cùng"])
+    S -- "Có" --> K{"Từ khóa"}
+    K -- "add / mult" --> AM["parse() hai lần, cộng hoặc nhân"]
+    K -- "let" --> P["Đẩy phạm vi mới"]
+    P --> Q{"Token chữ thường<br/>và không theo sau bởi ')'?"}
+    Q -- "Có" --> G["Gán biến = parse()"] --> Q
+    Q -- "Không" --> F["Giá trị = parse() biểu thức cuối<br/>bỏ phạm vi"]
+```
+
+### Các bước giải
+
+1. Giữ vị trí đọc `pos` và ngăn xếp phạm vi.
+2. `parse()`: nếu không phải `(`, đọc token tới dấu cách hoặc `)`; là số thì trả số, không thì tra biến từ trong ra ngoài.
+3. Nếu là `(`: đọc từ khóa. `add`/`mult`: tính hai biểu thức con, bỏ qua dấu cách và `)`, trả kết quả.
+4. `let`: đẩy phạm vi; lặp đọc cặp (tên, giá trị) chừng nào token kế tiếp là tên không đứng ngay trước `)`; sau đó tính biểu thức cuối, bỏ `)`, bỏ phạm vi và trả giá trị.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · d), n là độ dài chuỗi, d độ sâu lồng: mỗi ký tự đọc một lần, mỗi lần tra biến có thể duyệt qua d phạm vi.
+- **Bộ nhớ:** O(n) cho đệ quy và các bảng phạm vi.
+
+### Sau bài này bạn nên biết
+
+- Văn phạm đệ quy → hàm đệ quy, mỗi luật một nhánh; đây là cách viết trình thông dịch nhỏ.
+- Phạm vi lồng nhau = **ngăn xếp bảng băm**; tra từ đỉnh xuống cho hiệu ứng che tên.
+- Khi cú pháp mơ hồ cục bộ, **nhìn trước một ký tự** (lookahead) hoặc lùi lại vị trí là kỹ thuật chuẩn.
+- Token số có thể âm: kiểm tra dấu `-` trước khi coi là tên biến.
+
+### Bài nâng cao gợi ý
+
+- [224. Basic Calculator](07-ngan-xep.md#p0224): phân tích biểu thức trung tố có ngoặc.
+- [726. Number of Atoms](#p0726): phân tích công thức lồng nhau bằng ngăn xếp.
+- [394. Decode String](07-ngan-xep.md#p0394): đệ quy hoặc ngăn xếp trên cấu trúc lồng.
+- [385. Mini Parser](07-ngan-xep.md#p0385): dựng cấu trúc lồng từ chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [770. Basic Calculator IV](#p0770) (Hash Table, Recursion, Stack, String)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Recursion, Stack, String)
+- [394. Decode String](07-ngan-xep.md#p0394) (Recursion, Stack, String)
+- [726. Number of Atoms](#p0726) (Hash Table, Stack, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Recursion, String)
+
+---
+
+## <a id="p0761"></a>761. Special Binary String
+
+**Độ khó:** Khó · **Tag:** String, Divide and Conquer, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/special-binary-string/) · [Lời giải 4 ngôn ngữ](../../hard/0761-special-binary-string/)
+
+### Bài toán hỏi gì
+
+Một chuỗi nhị phân "đặc biệt" có số chữ 1 bằng số chữ 0 và mọi tiền tố đều có số chữ 1 không ít hơn số chữ 0. Được phép đổi chỗ hai chuỗi con đặc biệt **liền kề** bao nhiêu lần tùy ý; tìm chuỗi lớn nhất theo thứ tự từ điển có thể đạt được.
+
+### Cách nghĩ
+
+- **Đổi góc nhìn:** coi `1` là dấu mở ngoặc và `0` là dấu đóng ngoặc. Chuỗi đặc biệt chính là một **dãy ngoặc hợp lệ**. Bài toán trở thành sắp xếp lại cấu trúc ngoặc lồng nhau.
+- **Ngây thơ:** BFS trên mọi chuỗi đạt được bằng các phép đổi chỗ. Số trạng thái bùng nổ, chỉ dùng được để kiểm tra với chuỗi rất ngắn.
+- **Phân rã:** cắt chuỗi tại mỗi điểm số dư (số 1 trừ số 0) trở về 0. Ta được các **khối cấp cao nhất**, mỗi khối có dạng `1 + bên_trong + 0`, và `bên_trong` lại là một chuỗi đặc biệt (có thể rỗng).
+- **Hai mức tự do độc lập:**
+  1. Các khối cấp cao liền kề nhau, đổi chỗ được, mà đổi chỗ kề nhau sinh ra mọi hoán vị, nên ta sắp các khối theo thứ tự tùy ý.
+  2. Bên trong một khối, ta chỉ có thể sắp lại phần `bên_trong`, và đó chính là bài toán gốc nhỏ hơn.
+- Vậy đây là **chia để trị**: tối ưu từng phần bên trong bằng đệ quy, bọc lại thành `1...0`, rồi sắp các khối giảm dần và nối lại.
+- **Vì sao sắp giảm dần là tối ưu?** Một khối cấp cao chỉ trở về số dư 0 ở cuối, nên không khối nào là tiền tố thật sự của khối khác. Với các mảnh không là tiền tố của nhau, đặt mảnh lớn hơn trước luôn cho chuỗi ghép lớn hơn.
+
+### Kiến thức cần có trước
+
+- Dãy ngoặc hợp lệ và kỹ thuật đếm số dư, xem [20. Valid Parentheses](07-ngan-xep.md#p0020) và [22. Generate Parentheses](09-quay-lui.md#p0022).
+- Đệ quy, chia để trị.
+- So sánh chuỗi theo thứ tự từ điển và sắp xếp chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"11011000"`: số dư chỉ về 0 ở cuối nên cả chuỗi là một khối, bên trong là `"101100"`.
+
+```mermaid
+flowchart TD
+    A["'11011000' = 1 + '101100' + 0"] --> B["Giải '101100'"]
+    B --> C["Khối cấp cao: '10' và '1100'"]
+    C --> D["'1100' = 1 + '10' + 0<br/>bên trong đã tối ưu"]
+    D --> E["Sắp giảm dần: '1100', '10'"]
+    E --> F["Ghép: '110010'"]
+    F --> G(["Bọc lại: '1' + '110010' + '0'<br/>= '11100100'"])
+```
+
+Cây đệ quy giống như cây của cấu trúc ngoặc: mỗi khối là một nút, các khối con nằm trong `bên_trong` là con của nó. Ở mỗi nút ta sắp các con giảm dần.
+
+```mermaid
+flowchart LR
+    S["Duyệt, cộng 1 cho '1', trừ 1 cho '0'"] --> Z{"Số dư = 0?"}
+    Z -- "Chưa" --> S
+    Z -- "Rồi" --> K["Cắt khối, đệ quy phần bên trong"]
+    K -- "Còn ký tự" --> S
+    K -- "Hết chuỗi" --> SORT["Sắp khối giảm dần, nối lại"]
+```
+
+### Các bước giải
+
+1. Duyệt chuỗi với biến `số_dư` và vị trí bắt đầu khối `start`.
+2. Khi `số_dư` về 0 tại `i`, khối là `s[start..i]`; thêm `"1" + giải(s[start+1..i-1]) + "0"` vào danh sách và đặt `start = i + 1`.
+3. Sắp danh sách khối giảm dần, nối lại và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) trong trường hợp xấu nhất: mỗi tầng lồng nhau quét lại chuỗi con của nó và tạo chuỗi mới.
+- **Bộ nhớ:** O(n²) cho các chuỗi con trong trường hợp lồng sâu, độ sâu đệ quy O(n).
+
+### Sau bài này bạn nên biết
+
+- Chuỗi 0/1 cân bằng với điều kiện tiền tố chính là dãy ngoặc. Nhận ra điều này mở ra cả kho công cụ về ngoặc.
+- Phép "đổi chỗ phần tử kề nhau" tùy ý nghĩa là được sắp xếp tùy ý. Bài toán biến thành chọn thứ tự tốt nhất.
+- Khi cấu trúc lồng nhau, hãy tách thành "cấp cao nhất" và "phần bên trong", rồi xem hai phần có độc lập không.
+- Sắp chuỗi giảm dần để có phép ghép lớn nhất chỉ đúng khi không mảnh nào là tiền tố của mảnh khác; trường hợp tổng quát cần bộ so sánh `x + y` với `y + x`.
+
+### Bài nâng cao gợi ý
+
+- [179. Largest Number](11-tham-lam.md#p0179): ghép các mảnh để được số lớn nhất, cần bộ so sánh `x + y` với `y + x`.
+- [856. Score of Parentheses](https://leetcode.com/problems/score-of-parentheses/): tính giá trị trên cấu trúc ngoặc lồng nhau bằng đệ quy hoặc ngăn xếp.
+- [32. Longest Valid Parentheses](07-ngan-xep.md#p0032): dùng số dư và ngăn xếp để tìm đoạn ngoặc hợp lệ dài nhất.
+- [1111. Maximum Nesting Depth of Two Valid Parentheses Strings](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/): chia một dãy ngoặc thành hai dãy hợp lệ dựa trên độ sâu.
+
+### Bài liên quan (cùng tag)
+
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Sorting, String)
+- [148. Sort List](06-danh-sach-lien-ket.md#p0148) (Divide and Conquer, Sorting)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Divide and Conquer, Sorting)
+- [179. Largest Number](11-tham-lam.md#p0179) (Sorting, String)
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Divide and Conquer, Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Divide and Conquer, Sorting)
+
+---
+
+## <a id="p0770"></a>770. Basic Calculator IV
+
+**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator-iv/) · [Lời giải 4 ngôn ngữ](../../hard/0770-basic-calculator-iv/)
+
+### Bài toán hỏi gì
+
+Rút gọn một biểu thức gồm số nguyên, biến chữ thường, các phép `+`, `-`, `*` và dấu ngoặc, sau khi thay một số biến bằng giá trị cho trước. Kết quả là một đa thức, xuất ra dưới dạng danh sách hạng tử như `"-2*a*b"` theo thứ tự quy định: bậc cao trước, cùng bậc thì so danh sách biến theo thứ tự từ điển, hằng số cuối cùng, bỏ mọi hạng tử có hệ số 0.
+
+### Cách nghĩ
+
+- **Khó ở đâu?** Không thể "tính ra một số" như các bài máy tính trước, vì còn biến chưa biết. Nhưng ta vẫn tính được nếu đổi **kiểu giá trị**: mỗi biểu thức con không phải là một số mà là một **đa thức**.
+- **Biểu diễn đa thức:** bảng băm từ "hạng tử" sang hệ số. Hạng tử là danh sách biến đã sắp (ví dụ `a*a*b` là `["a", "a", "b"]`), hằng số là danh sách rỗng. Sắp biến bên trong hạng tử giúp `a*b` và `b*a` trở thành cùng một khóa.
+- **Các phép toán trên đa thức:**
+  - Cộng, trừ: gộp hai bảng, cộng hoặc trừ hệ số theo khóa.
+  - Nhân: nhân mọi cặp hạng tử, nối hai danh sách biến rồi sắp lại, nhân hệ số.
+- **Phân tích cú pháp:** dùng **đệ quy xuống** (recursive descent) theo độ ưu tiên quen thuộc:
+  - `biểu_thức = hạng (('+' | '-') hạng)*`
+  - `hạng = nhân_tử ('*' nhân_tử)*`
+  - `nhân_tử = số | tên | '(' biểu_thức ')'`
+  
+  Mỗi hàm trả về một đa thức. Biến có giá trị cho trước được thay bằng hằng số ngay khi đọc.
+- **Định dạng đầu ra:** lọc hệ số 0, sắp theo khóa `(−bậc, danh sách biến)`. Mẹo cài đặt: nếu nối danh sách biến bằng `*` thì so sánh chuỗi cũng cho cùng thứ tự, vì ký tự `*` nhỏ hơn mọi chữ cái.
+
+### Kiến thức cần có trước
+
+- Phân tích biểu thức có ngoặc và độ ưu tiên, xem [224. Basic Calculator](07-ngan-xep.md#p0224) và [227. Basic Calculator II](07-ngan-xep.md#p0227).
+- Bảng băm với khóa là chuỗi hoặc bộ (tuple).
+- Nhân đa thức: phân phối mọi hạng tử của đa thức này với mọi hạng tử của đa thức kia.
+
+### Ý tưởng và sơ đồ
+
+Cây phân tích của `(e + 8) * (e - 8)` và đa thức tại mỗi nút:
+
+```mermaid
+flowchart TD
+    M["*<br/>→ e·e − 64"] --> L["+<br/>→ e + 8"]
+    M --> R["−<br/>→ e − 8"]
+    L --> L1["e → {[e]: 1}"]
+    L --> L2["8 → {[]: 8}"]
+    R --> R1["e → {[e]: 1}"]
+    R --> R2["8 → {[]: 8}"]
+```
+
+Phép nhân tạo ra bốn hạng tử `e·e`, `−8e`, `8e`, `−64`; hai hạng tử bậc 1 triệt tiêu và bị lọc vì hệ số 0. Kết quả: `["1*e*e", "-64"]`.
+
+Quy trình tổng thể:
+
+```mermaid
+flowchart LR
+    T["Tách token:<br/>tên, số, ( ) + - *"] --> P["Đệ quy xuống<br/>mỗi hàm trả về đa thức"]
+    P --> F["Lọc hệ số 0"]
+    F --> S["Sắp theo (−bậc, danh sách biến)"]
+    S --> O(["Định dạng 'hệ_số*biến*...'"])
+```
+
+### Các bước giải
+
+1. Tách biểu thức thành token: dãy chữ/số liền nhau là một token, mỗi ký tự `( ) + - *` là một token, bỏ khoảng trắng.
+2. `nhân_tử()`: gặp `(` thì gọi `biểu_thức()` rồi bỏ qua `)`; gặp số thì trả về hằng; gặp tên đã biết giá trị thì trả về hằng; ngược lại trả về `{[tên]: 1}`.
+3. `hạng()`: nhân liên tiếp các nhân tử nối bằng `*`.
+4. `biểu_thức()`: cộng hoặc trừ liên tiếp các hạng nối bằng `+`, `-`.
+5. Lọc hạng tử hệ số 0, sắp bậc giảm dần rồi theo danh sách biến, định dạng thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** phân tích cú pháp O(độ dài biểu thức); mỗi phép nhân tốn O(|p| · |q| · d log d) với `d` là số biến trong một hạng tử. Tổng chi phí bị chặn bởi kích thước các đa thức trung gian.
+- **Bộ nhớ:** tỉ lệ với số hạng tử nhân với bậc của đa thức lớn nhất, cộng độ sâu đệ quy theo số tầng ngoặc.
+
+### Sau bài này bạn nên biết
+
+- Một bộ phân tích biểu thức không quan tâm "giá trị" là gì: chỉ cần định nghĩa được cộng, trừ, nhân cho kiểu giá trị mới (số, đa thức, ma trận...), toàn bộ khung phân tích giữ nguyên.
+- Chuẩn hóa khóa (sắp danh sách biến) để các hạng tử bằng nhau về mặt toán học trùng khóa.
+- Đọc kỹ đặc tả đầu ra: thứ tự sắp, cách ghi hệ số `1*` và `-1*`, hằng số đứng cuối, bỏ hệ số 0 kể cả khi kết quả rỗng.
+- Đệ quy xuống với ba hàm `biểu_thức / hạng / nhân_tử` là khung chuẩn cho mọi bài có độ ưu tiên toán tử.
+
+### Bài nâng cao gợi ý
+
+- [224. Basic Calculator](07-ngan-xep.md#p0224): cộng trừ với ngoặc, nền tảng cho phần phân tích cú pháp.
+- [227. Basic Calculator II](07-ngan-xep.md#p0227): thêm nhân chia và độ ưu tiên toán tử.
+- [736. Parse Lisp Expression](#p0736): phân tích biểu thức lồng nhau có biến và phạm vi.
+- [1096. Brace Expansion II](https://leetcode.com/problems/brace-expansion-ii/): đổi kiểu giá trị thành tập chuỗi, phép "nhân" là ghép tích Descartes, cùng khung đệ quy xuống.
+
+### Bài liên quan (cùng tag)
+
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Recursion, Stack, String)
+- [736. Parse Lisp Expression](#p0736) (Hash Table, Recursion, Stack, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
+- [227. Basic Calculator II](07-ngan-xep.md#p0227) (Math, Stack, String)
+
+---
+
+## <a id="p0796"></a>796. Rotate String
+
+**Độ khó:** Dễ · **Tag:** String, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/rotate-string/) · [Lời giải 4 ngôn ngữ](../../easy/0796-rotate-string/)
+
+### Bài toán hỏi gì
+
+Cho hai chuỗi `s` và `goal`. Hỏi có thể biến `s` thành `goal` bằng cách liên tục chuyển ký tự đầu của `s` xuống cuối hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử cả `n` phép xoay, mỗi lần tạo chuỗi mới và so sánh với `goal`. O(n²), với chuỗi ngắn thì vẫn ổn.
+- **Quan sát then chốt:** một phép xoay cắt `s` thành `A + B` rồi ghép thành `B + A`. Nếu viết `s` hai lần liền: `A + B + A + B`, thì `B + A` nằm ngay ở giữa.
+- Vậy **mọi phép xoay của `s` đều là chuỗi con của `s + s`**, và ngược lại mỗi cửa sổ dài `n` trong `s + s` đều là một phép xoay. Bài toán trở thành: hai chuỗi cùng độ dài và `goal` xuất hiện trong `s + s`.
+- Đừng quên kiểm tra độ dài: `goal = "a"` nằm trong `"aaaa"` nhưng không phải là phép xoay của `"aa"`.
+
+### Kiến thức cần có trước
+
+- Tìm chuỗi con (hàm có sẵn, hoặc KMP như ở [28. Find the Index of the First Occurrence in a String](#p0028)).
+- Thao tác cắt ghép chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abcde"`, `goal = "cdeab"`:
+
+```mermaid
+flowchart LR
+    S["s = abcde<br/>A = ab, B = cde"] --> D["s + s = ab|cdeab|cde"]
+    D --> F["Cửa sổ giữa:<br/>cdeab = B + A"]
+    F --> R(["goal có trong s + s: đúng"])
+```
+
+Quy trình:
+
+```mermaid
+flowchart TD
+    I["Nhận s, goal"] --> Q1{"Cùng độ dài?"}
+    Q1 -- "Không" --> N(["Sai"])
+    Q1 -- "Có" --> Q2{"goal là chuỗi con của s + s?"}
+    Q2 -- "Có" --> Y(["Đúng"])
+    Q2 -- "Không" --> N
+```
+
+### Các bước giải
+
+1. Nếu độ dài khác nhau, trả về sai.
+2. Trả về `goal` có xuất hiện trong `s + s` hay không.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) với tìm chuỗi con đơn giản, O(n) nếu dùng KMP; với n ≤ 100 thì không đáng kể.
+- **Bộ nhớ:** O(n) cho chuỗi `s + s`.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **nhân đôi chuỗi/mảng** để biến bài vòng tròn thành bài tuyến tính: mọi phép xoay thành một cửa sổ liên tiếp.
+- Luôn kiểm tra điều kiện độ dài trước khi dùng mẹo chuỗi con.
+- Muốn đảm bảo O(n) trong mọi trường hợp, kết hợp với KMP hoặc Z-function.
+
+### Bài nâng cao gợi ý
+
+- [459. Repeated Substring Pattern](#p0459): cũng dùng mẹo `s + s` để kiểm tra chuỗi có tuần hoàn không.
+- [686. Repeated String Match](#p0686): lặp chuỗi đủ số lần rồi tìm chuỗi con.
+- [189. Rotate Array](02-hai-con-tro.md#p0189): xoay mảng tại chỗ bằng ba lần đảo ngược.
+- [503. Next Greater Element II](07-ngan-xep.md#p0503): mảng vòng tròn xử lý bằng cách duyệt hai vòng (nhân đôi ngầm).
+
+### Bài liên quan (cùng tag)
+
+- [28. Find the Index of the First Occurrence in a String](#p0028) (String, String Matching)
+- [214. Shortest Palindrome](#p0214) (String, String Matching)
+- [459. Repeated Substring Pattern](#p0459) (String, String Matching)
+- [686. Repeated String Match](#p0686) (String, String Matching)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
 - [5. Longest Palindromic Substring](#p0005) (String)

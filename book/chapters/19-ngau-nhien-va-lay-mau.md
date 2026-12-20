@@ -46,6 +46,7 @@ flowchart TD
 | 497 | [Random Point in Non-overlapping Rectangles](#p0497) | Trung bình | Prefix sums of point counts plus binary search on one random ticket |
 | 519 | [Random Flip Matrix](#p0519) | Trung bình | Virtual Fisher-Yates shuffle with a hash map of moved slots |
 | 528 | [Random Pick with Weight](#p0528) | Trung bình | Prefix sums plus binary search on one random ticket |
+| 710 | [Random Pick with Blacklist](#p0710) | Khó | Draw from a shrunk range and remap blacklisted numbers to the tail |
 
 ---
 
@@ -209,8 +210,8 @@ Bộ kiểm thử không thể đòi một thứ tự cố định. Một lần 
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Design, Math, Randomized)
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Array, Math, Randomized)
 - [528. Random Pick with Weight](#p0528) (Array, Math, Randomized)
+- [710. Random Pick with Blacklist](#p0710) (Array, Math, Randomized)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
-- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
 
 ---
 
@@ -278,7 +279,7 @@ Bộ kiểm thử chấp nhận một lần `pick` nếu kết quả là một t
 - [382. Linked List Random Node](#p0382): lấy mẫu hồ chứa trên danh sách liên kết.
 - [528. Random Pick with Weight](#p0528): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380): chọn ngẫu nhiên khi tập phần tử thay đổi.
-- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn đều trong một khoảng trừ các giá trị cấm, lại là bài tiền xử lý bằng bảng băm.
+- [710. Random Pick with Blacklist](#p0710): chọn đều trong một khoảng trừ các giá trị cấm, lại là bài tiền xử lý bằng bảng băm.
 
 ### Bài liên quan (cùng tag)
 
@@ -287,7 +288,7 @@ Bộ kiểm thử chấp nhận một lần `pick` nếu kết quả là một t
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Hash Table, Math, Randomized)
 - [382. Linked List Random Node](#p0382) (Math, Randomized, Reservoir Sampling)
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Math, Randomized, Reservoir Sampling)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
+- [710. Random Pick with Blacklist](#p0710) (Hash Table, Math, Randomized)
 
 ---
 
@@ -517,17 +518,17 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm là điểm nguyên nằm 
 
 - [528. Random Pick with Weight](#p0528): chính khuôn tổng tiền tố + tìm kiếm nhị phân, ở dạng tổng quát nhất.
 - [478. Generate Random Point in a Circle](#p0478): điểm đều trong miền liên tục, cần biến đổi ngược hoặc loại bỏ.
-- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn đều trên một khoảng trừ đi danh sách đen, ánh xạ lại các số bị cấm.
+- [710. Random Pick with Blacklist](#p0710): chọn đều trên một khoảng trừ đi danh sách đen, ánh xạ lại các số bị cấm.
 - [519. Random Flip Matrix](#p0519): chọn ô ngẫu nhiên không lặp lại, cũng dùng ý tưởng đánh số phẳng.
 
 ### Bài liên quan (cùng tag)
 
 - [528. Random Pick with Weight](#p0528) (Array, Binary Search, Math, Prefix Sum, Randomized)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Ordered Set, Prefix Sum)
+- [710. Random Pick with Blacklist](#p0710) (Array, Binary Search, Math, Randomized)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Ordered Set, Prefix Sum)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
-- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Ordered Set)
-- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Ordered Set)
 
 ---
 
@@ -600,7 +601,7 @@ Bộ kiểm thử của repo kiểm tra ba điều: trên lưới nhỏ, lật h
 
 ### Bài nâng cao gợi ý
 
-- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): cùng tư duy "ánh xạ lại vài vị trí bị cấm" để chọn đều trên một khoảng lớn.
+- [710. Random Pick with Blacklist](#p0710): cùng tư duy "ánh xạ lại vài vị trí bị cấm" để chọn đều trên một khoảng lớn.
 - [384. Shuffle an Array](#p0384): Fisher-Yates đầy đủ, nền tảng của bài này.
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380): đổi chỗ với phần tử cuối để xóa O(1) và chọn đều.
 - [528. Random Pick with Weight](#p0528): chọn ngẫu nhiên khi các lựa chọn có trọng số khác nhau.
@@ -612,7 +613,7 @@ Bộ kiểm thử của repo kiểm tra ba điều: trên lưới nhỏ, lật h
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Hash Table, Math, Randomized)
 - [382. Linked List Random Node](#p0382) (Math, Randomized, Reservoir Sampling)
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Math, Randomized, Reservoir Sampling)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math)
+- [710. Random Pick with Blacklist](#p0710) (Hash Table, Math, Randomized)
 
 ---
 
@@ -680,15 +681,109 @@ Bộ kiểm thử của repo gọi `pickIndex` hàng chục nghìn lần và so 
 ### Bài nâng cao gợi ý
 
 - [497. Random Point in Non-overlapping Rectangles](#p0497): cùng khuôn, trọng số là số điểm nguyên của mỗi hình chữ nhật, sau đó đổi vé thành tọa độ.
-- [710. Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/): chọn đều trên một khoảng trừ danh sách đen bằng cách ánh xạ lại các số bị cấm.
+- [710. Random Pick with Blacklist](#p0710): chọn đều trên một khoảng trừ danh sách đen bằng cách ánh xạ lại các số bị cấm.
 - [519. Random Flip Matrix](#p0519): chọn ngẫu nhiên không lặp lại trên một không gian rất lớn.
 - [384. Shuffle an Array](#p0384): một kỹ thuật ngẫu nhiên nền tảng khác, xáo trộn Fisher-Yates.
 
 ### Bài liên quan (cùng tag)
 
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Array, Binary Search, Math, Prefix Sum, Randomized)
+- [710. Random Pick with Blacklist](#p0710) (Array, Binary Search, Math, Randomized)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Math, Randomized)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Math, Randomized)
+
+---
+
+## <a id="p0710"></a>710. Random Pick with Blacklist
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Binary Search, Sorting, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-with-blacklist/) · [Lời giải 4 ngôn ngữ](../../hard/0710-random-pick-with-blacklist/)
+
+### Bài toán hỏi gì
+
+Có các số nguyên `0 … n-1`, trong đó một số nằm trong "danh sách đen". Xây một đối tượng có `pick()` trả về một số **không** bị cấm, mọi số được phép có xác suất như nhau. `n` có thể tới cả tỉ, còn danh sách đen thì ngắn, và đề muốn gọi hàm sinh ngẫu nhiên càng ít càng tốt.
+
+### Cách nghĩ
+
+- **Ngây thơ 1:** liệt kê mọi số được phép vào một mảng rồi chọn đều một phần tử. Đúng và O(1) mỗi lần chọn, nhưng với `n = 10^9` thì mảng đó không thể tạo nổi.
+- **Ngây thơ 2:** rút đều trong `0 … n-1`, trúng số bị cấm thì rút lại. Phân phối vẫn đều, nhưng khi danh sách đen chiếm gần hết khoảng thì phải rút rất nhiều lần; đề lại yêu cầu ít lần gọi random.
+- **Câu hỏi then chốt:** có đúng `bound = n - m` số được phép (`m` là độ dài danh sách đen). Vậy chỉ cần **một** lần rút đều trong `0 … bound-1`, miễn là ta có một **song ánh** từ `bound` ô đó sang `bound` số được phép.
+- **Song ánh rẻ nhất:** giữ nguyên các số được phép nằm trong "phần đầu" `0 … bound-1`; còn mỗi số bị cấm trong phần đầu thì "mượn" một số được phép ở "phần đuôi" `bound … n-1`. Đếm thử: phần đuôi có `m` ô; số ô bị cấm ở đuôi cộng số ô bị cấm ở đầu bằng `m`, nên số ô **được phép** ở đuôi đúng bằng số ô bị cấm ở đầu. Ghép cặp vừa khít.
+- Bảng ánh xạ chỉ có tối đa `m` mục, nên bộ nhớ không phụ thuộc `n`. Đây là ý tưởng "dồn những phần tử xấu ra cuối" quen thuộc, chỉ khác là ta không di chuyển gì thật cả: một bảng băm đóng vai mảng ảo.
+
+### Kiến thức cần có trước
+
+- Bảng băm và tập hợp (tra cứu O(1)).
+- Chọn ngẫu nhiên đều trong một khoảng; hiểu vì sao một song ánh giữ nguyên phân phối đều.
+- Ý tưởng "mảng ảo" bằng bảng băm, như ở [519. Random Flip Matrix](#p0519) và [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380).
+
+### Ý tưởng và sơ đồ
+
+Với `n = 7`, danh sách đen `[2, 3, 5]`: `bound = 4`. Phần đầu là `0 1 2 3`, phần đuôi là `4 5 6`. Ở đầu, 2 và 3 bị cấm; ở đuôi, 4 và 6 được phép. Ghép 2 → 6, 3 → 4 (thứ tự ghép không quan trọng, miễn là một-một):
+
+```mermaid
+flowchart LR
+    subgraph H["Phần đầu: rút đều trong 0..3"]
+        H0["0"]
+        H1["1"]
+        H2["2 (cấm)"]
+        H3["3 (cấm)"]
+    end
+    subgraph T["Phần đuôi 4..6"]
+        T4["4"]
+        T5["5 (cấm)"]
+        T6["6"]
+    end
+    H2 -- "ánh xạ" --> T6
+    H3 -- "ánh xạ" --> T4
+```
+
+Mỗi ô ở phần đầu có xác suất 1/4, và bốn ô ấy tương ứng một-một với bốn số được phép `{0, 1, 4, 6}`, nên mỗi số được phép có xác suất đúng 1/4.
+
+Cách dựng bảng: một con trỏ `tail` chạy từ `n - 1` đi xuống, bỏ qua các số bị cấm:
+
+```mermaid
+flowchart TD
+    S["Duyệt từng b trong danh sách đen"] --> Q{"b < bound?"}
+    Q -- "Không (b ở đuôi)" --> S
+    Q -- "Có" --> W{"tail bị cấm?"}
+    W -- "Có" --> D["tail -= 1"] --> W
+    W -- "Không" --> M["remap[b] = tail<br/>tail -= 1"] --> S
+```
+
+Bộ kiểm thử của repo gọi `pick` hàng chục nghìn lần và kiểm tra tần suất: với khoảng nhỏ thì mỗi số một ô, với `n = 10^9` thì chia khoảng thành 16 ngăn và so tần suất từng ngăn. Một lời giải ánh xạ mọi số cấm vào **cùng** một số đuôi vẫn trả kết quả hợp lệ nhưng lệch phân phối, và bị bắt ngay.
+
+### Các bước giải
+
+1. `bound = n - len(blacklist)`; đưa danh sách đen vào một tập hợp.
+2. `tail = n - 1`. Với mỗi số cấm `b < bound`: lùi `tail` qua các số bị cấm, gán `remap[b] = tail`, rồi lùi `tail` thêm một.
+3. `pick()`: rút `x` đều trong `0 … bound-1`; trả `remap[x]` nếu có, ngược lại trả `x`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m) để dựng (con trỏ `tail` chỉ đi xuống, tổng cộng tối đa `m` bước thừa), O(1) mỗi lần `pick`.
+- **Bộ nhớ:** O(m) cho tập hợp và bảng ánh xạ, không phụ thuộc `n`.
+
+### Sau bài này bạn nên biết
+
+- **Chọn đều trên "khoảng trừ đi vài lỗ" = thu nhỏ khoảng + song ánh.** Không cần liệt kê phần còn lại, chỉ cần sửa những chỗ hỏng.
+- Một lần rút ngẫu nhiên đi qua một song ánh vẫn cho phân phối đều; lấy mẫu loại bỏ (rút lại) cũng đều nhưng số lần rút không bị chặn.
+- Cẩn thận con trỏ `tail` phải bỏ qua cả các số cấm nằm ở đuôi, nếu không sẽ ánh xạ vào một số bị cấm.
+- Danh sách đen có thể không sắp xếp và có số nằm ở đuôi; số ở đuôi không cần ánh xạ.
+
+### Bài nâng cao gợi ý
+
+- [528. Random Pick with Weight](#p0528): chọn theo trọng số bằng tổng tiền tố và tìm kiếm nhị phân.
+- [519. Random Flip Matrix](#p0519): chọn không lặp lại trên không gian rất lớn, cùng kỹ thuật "mảng ảo" bằng bảng băm và hoán đổi với phần đuôi.
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380): giữ một mảng dày đặc để chọn đều, xóa bằng cách đổi chỗ với phần tử cuối.
+- [398. Random Pick Index](#p0398): chọn đều một chỉ số mang giá trị cho trước, bằng lấy mẫu hồ chứa (reservoir sampling).
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table, Math, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting)
+- [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math, Randomized)
+- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math, Randomized)
+- [497. Random Point in Non-overlapping Rectangles](#p0497) (Array, Binary Search, Math, Randomized)

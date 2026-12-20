@@ -49,6 +49,8 @@ flowchart TD
 | 632 | [Smallest Range Covering Elements from K Lists](#p0632) | Khó | K-way merge with a min-heap and a running maximum |
 | 643 | [Maximum Average Subarray I](#p0643) | Dễ | Fixed-size sliding window sum |
 | 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) | Khó | Window sums with best-left and best-right arrays |
+| 713 | [Subarray Product Less Than K](#p0713) | Trung bình | Variable-size sliding window on the product |
+| 718 | [Maximum Length of Repeated Subarray](#p0718) | Trung bình | Longest common substring DP, one row filled right to left |
 
 ---
 
@@ -388,17 +390,17 @@ flowchart LR
 
 - [76. Minimum Window Substring](#p0076): cửa sổ ngắn nhất chứa đủ các ký tự, cùng khuôn co–giãn nhưng điều kiện phức tạp hơn.
 - [862. Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): cùng câu hỏi nhưng có số âm, cần tổng tiền tố và hàng đợi đơn điệu.
-- [713. Subarray Product Less Than K](https://leetcode.com/problems/subarray-product-less-than-k/): cửa sổ trượt với tích, đếm số đoạn thay vì tìm độ dài.
+- [713. Subarray Product Less Than K](#p0713): cửa sổ trượt với tích, đếm số đoạn thay vì tìm độ dài.
 - [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): tổng đúng bằng K và có số âm, chuyển sang tổng tiền tố với bảng băm.
 
 ### Bài liên quan (cùng tag)
 
+- [713. Subarray Product Less Than K](#p0713) (Array, Binary Search, Prefix Sum, Sliding Window)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window)
-- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
 
 ---
 
@@ -1167,6 +1169,175 @@ flowchart TD
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Prefix Sum)
 - [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Dynamic Programming, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
+- [718. Maximum Length of Repeated Subarray](#p0718) (Array, Dynamic Programming, Sliding Window)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
-- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
+
+---
+
+## <a id="p0713"></a>713. Subarray Product Less Than K
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/subarray-product-less-than-k/) · [Lời giải 4 ngôn ngữ](../../medium/0713-subarray-product-less-than-k/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên dương và một số `k`. Đếm số mảng con liên tiếp có tích các phần tử **nhỏ hơn hẳn** `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp đầu–cuối, nhân dần: O(n²). Với n = 3·10⁴ là khoảng 4,5·10⁸ phép tính, quá chậm.
+- **Quan sát then chốt:** mọi số đều **dương** (≥ 1). Vậy kéo dài mảng con thì tích **không giảm**, thu ngắn thì tích **không tăng**. Tính đơn điệu này là dấu hiệu của **cửa sổ trượt**.
+- Cố định đầu phải `right`. Gọi `left` là vị trí bắt đầu **xa nhất về bên trái** sao cho tích `nums[left..right]` còn nhỏ hơn `k`. Khi đó **mọi** vị trí bắt đầu từ `left` đến `right` đều hợp lệ (cửa sổ ngắn hơn có tích nhỏ hơn). Đó là `right - left + 1` mảng con, cộng một lần, không cần liệt kê.
+- Khi `right` tăng, `left` chỉ có thể **đi tới**, không bao giờ lùi: nếu bắt đầu từ `left` đã quá lớn với đầu phải cũ thì với đầu phải mới còn lớn hơn. Nên cả hai con trỏ cùng đi một chiều, tổng O(n).
+- **Bẫy:** nếu `k <= 1`, không tích nào của số dương nhỏ hơn `k`. Phải trả về 0 ngay, nếu không vòng thu cửa sổ sẽ đẩy `left` vượt `right`.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước thay đổi ([3. Longest Substring Without Repeating Characters](#p0003), [209. Minimum Size Subarray Sum](#p0209)).
+- Cách đếm mảng con theo đầu phải: mỗi đầu phải đóng góp một số mảng con kết thúc tại nó.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [10, 5, 2, 6]`, `k = 100`:
+
+```mermaid
+flowchart TD
+    R0["right=0: tích 10, left=0<br/>+1 → 1"] --> R1["right=1: tích 50, left=0<br/>+2 → 3"]
+    R1 --> R2["right=2: tích 100 ≥ 100<br/>chia 10, left=1, tích 10<br/>+2 → 5"]
+    R2 --> R3["right=3: tích 60, left=1<br/>+3 → 8"]
+    R3 --> ANS(["đáp án 8"])
+```
+
+Ở `right = 3`, ba mảng con được đếm là `[6]`, `[2, 6]`, `[5, 2, 6]`: tất cả mảng con kết thúc ở 6 và bắt đầu trong cửa sổ.
+
+Vòng lặp tổng quát:
+
+```mermaid
+flowchart TD
+    S{"k <= 1?"} -- "Có" --> Z(["trả về 0"])
+    S -- "Không" --> M["prod *= nums[right]"] --> Q{"prod >= k?"}
+    Q -- "Có" --> SH["prod /= nums[left]<br/>left += 1"] --> Q
+    Q -- "Không" --> C["count += right - left + 1"] --> N["right += 1"] --> M
+```
+
+### Các bước giải
+
+1. Nếu `k <= 1`, trả về 0.
+2. `prod = 1`, `left = 0`, `count = 0`.
+3. Với mỗi `right`: nhân `nums[right]` vào `prod`.
+4. Trong khi `prod >= k`: chia `prod` cho `nums[left]`, tăng `left`.
+5. Cộng `right - left + 1` vào `count`.
+6. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra khỏi cửa sổ đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Cửa sổ trượt dùng được khi điều kiện **đơn điệu** theo độ dài cửa sổ; ở đây nhờ mọi số dương. Có số 0 hoặc số âm thì mẫu này hỏng.
+- Mẹo đếm **"mọi mảng con kết thúc tại right"** = `right - left + 1` xuất hiện rất nhiều trong bài đếm mảng con.
+- Tích vẫn nhỏ (dưới `k · max`) vì ta chia ngay khi vượt `k`, nên không tràn số; trong C# dùng `long` cho chắc.
+- Lối khác: lấy logarit để biến tích thành tổng rồi tìm kiếm nhị phân trên tổng tiền tố, O(n log n); nhưng dễ lỗi làm tròn số thực.
+
+### Bài nâng cao gợi ý
+
+- [209. Minimum Size Subarray Sum](#p0209): cùng cửa sổ trượt trên số dương, nhưng tìm độ dài nhỏ nhất với tổng ≥ target.
+- [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): tích lớn nhất của mảng con khi có số âm và số 0; cửa sổ trượt không dùng được, phải dùng DP.
+- [992. Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/): đếm mảng con bằng hiệu của hai lần đếm "tối đa k".
+- [904. Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/): cửa sổ trượt dài nhất với ràng buộc số loại phần tử.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window)
+
+---
+
+## <a id="p0718"></a>718. Maximum Length of Repeated Subarray
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Sliding Window, Rolling Hash, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-length-of-repeated-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/0718-maximum-length-of-repeated-subarray/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng số nguyên. Tìm độ dài lớn nhất của một đoạn **liên tiếp** các giá trị xuất hiện y hệt trong cả hai mảng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cặp vị trí bắt đầu `(i, j)`, đi tiếp chừng nào hai bên còn bằng nhau: O(m · n · min(m, n)), tới 10⁹ phép so sánh khi hai mảng dài 1000 và giống nhau nhiều.
+- **Câu hỏi then chốt:** cách ngây thơ lặp lại việc gì? Nếu đoạn chung bắt đầu ở `(i, j)` dài 5, thì đoạn bắt đầu ở `(i+1, j+1)` dài 4: ta đếm lại cùng những phép so sánh. Hãy đổi góc nhìn: thay vì cố định **điểm đầu**, cố định **điểm cuối**.
+- Gọi `dp[i][j]` là độ dài đoạn chung dài nhất **kết thúc đúng tại** `nums1[i-1]` và `nums2[j-1]`:
+  - Nếu hai giá trị khác nhau, không đoạn chung nào kết thúc ở đây: `0`.
+  - Nếu bằng nhau, đoạn đó là đoạn kết thúc ngay trước ở **cả hai** mảng, dài thêm 1: `dp[i-1][j-1] + 1`.
+- Đáp án là ô lớn nhất trong bảng. Đây là bài **xâu con chung dài nhất** (longest common substring) trên mảng.
+- So với LCS ([1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)): ở LCS, khi không khớp ta **mượn** giá trị từ ô trên hoặc trái, vì dãy con được phép bỏ qua phần tử. Ở đây đoạn phải liên tiếp nên không khớp là **về 0**. Một chữ "liên tiếp" làm thay đổi công thức.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên hai dãy theo tiền tố ([72. Edit Distance](10-quy-hoach-dong.md#p0072), [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)).
+- Kỹ thuật nén bảng 2D thành một hàng, duyệt ngược để không ghi đè ô cần đọc.
+
+### Ý tưởng và sơ đồ
+
+Với `nums1 = [1, 2, 3, 2, 1]`, `nums2 = [3, 2, 1, 4, 7]`, đoạn chung dài nhất là `[3, 2, 1]`. Các ô khớp nối nhau theo **đường chéo**:
+
+```mermaid
+flowchart LR
+    C1["nums1[2]=3, nums2[0]=3<br/>dp = 0 + 1 = 1"] -- "chéo" --> C2["nums1[3]=2, nums2[1]=2<br/>dp = 1 + 1 = 2"]
+    C2 -- "chéo" --> C3["nums1[4]=1, nums2[2]=1<br/>dp = 2 + 1 = 3"]
+    C3 --> ANS(["đáp án 3"])
+```
+
+Mỗi ô chỉ đọc ô chéo trên-trái. Nén thành một hàng `dp[j]` và duyệt `j` **từ phải sang trái**, để lúc tính `dp[j]` thì `dp[j-1]` vẫn là giá trị của hàng trước:
+
+```mermaid
+flowchart TD
+    A["với mỗi a trong nums1"] --> J["j chạy từ m xuống 1"]
+    J --> Q{"a == nums2[j-1]?"}
+    Q -- "Có" --> E["dp[j] = dp[j-1] + 1<br/>cập nhật best"]
+    Q -- "Không" --> Z["dp[j] = 0"]
+    E --> J
+    Z --> J
+```
+
+Nếu duyệt trái sang phải, `dp[j-1]` đã bị ghi giá trị của hàng **hiện tại**, và một giá trị lặp như `[0, 0, 0]` sẽ bị đếm sai.
+
+### Các bước giải
+
+1. Tạo `dp` dài `m + 1` toàn 0 (m là độ dài `nums2`), `best = 0`.
+2. Với mỗi giá trị `a` của `nums1`, cho `j` chạy từ `m` xuống 1.
+3. Nếu `a == nums2[j-1]`: `dp[j] = dp[j-1] + 1`, cập nhật `best`. Ngược lại `dp[j] = 0`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), tối đa 10⁶ ô.
+- **Bộ nhớ:** O(n), một hàng.
+
+### Sau bài này bạn nên biết
+
+- **Dãy con** (subsequence) và **đoạn con** (substring / subarray) khác nhau ở bước "không khớp": mượn từ ô bên cạnh hay về 0.
+- Định nghĩa DP "kết thúc đúng tại" là chìa khóa cho các bài đoạn liên tiếp; đáp án là **cực đại trên cả bảng**, không phải ô cuối.
+- Khi nén DP còn một hàng, hướng duyệt phụ thuộc vào ô cần đọc: đọc ô chéo trái thì duyệt ngược.
+- Cách khác: **tìm kiếm nhị phân trên độ dài** kết hợp **băm cuộn** (rolling hash), O((m + n) log) cho mảng rất dài; tính đơn điệu ở đây là "có đoạn chung dài L thì có đoạn chung dài L - 1".
+
+### Bài nâng cao gợi ý
+
+- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/): phiên bản dãy con, khác đúng một dòng công thức.
+- [1044. Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/): tìm kiếm nhị phân trên độ dài cộng băm cuộn, bắt buộc vì chuỗi rất dài.
+- [712. Minimum ASCII Delete Sum for Two Strings](10-quy-hoach-dong.md#p0712): một DP hai chuỗi khác với trọng số.
+- [72. Edit Distance](10-quy-hoach-dong.md#p0072): DP hai chuỗi kinh điển với ba thao tác.
+
+### Bài liên quan (cùng tag)
+
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, Sliding Window)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Sliding Window)
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Dynamic Programming)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Dynamic Programming)
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Dynamic Programming, Sliding Window)

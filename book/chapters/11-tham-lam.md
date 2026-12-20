@@ -56,6 +56,10 @@ flowchart TD
 | 649 | [Dota2 Senate](#p0649) | Trung bình | Two queues of turn indices (greedy ban of the next opponent) |
 | 659 | [Split Array into Consecutive Subsequences](#p0659) | Trung bình | Greedy with counts of unused values and of runs ending at each value |
 | 665 | [Non-decreasing Array](#p0665) | Trung bình | Greedy single pass: at the one drop, lower the left value if possible, else raise the right |
+| 757 | [Set Intersection Size At Least Two](#p0757) | Khó | Greedy by right end, keeping the two largest chosen points |
+| 763 | [Partition Labels](#p0763) | Trung bình | Greedy scan using each letter's last occurrence |
+| 765 | [Couples Holding Hands](#p0765) | Khó | Greedy swap with a position index (cycles of couples) |
+| 767 | [Reorganize String](#p0767) | Trung bình | Count letters, fill even slots then odd slots starting with the commonest |
 
 ---
 
@@ -307,7 +311,7 @@ stateDiagram-v2
 
 - [123. Best Time to Buy and Sell Stock III](10-quy-hoach-dong.md#p0123): giới hạn tối đa hai giao dịch, tham lam không còn đúng, phải dùng DP nhiều trạng thái.
 - [188. Best Time to Buy and Sell Stock IV](10-quy-hoach-dong.md#p0188): tổng quát lên k giao dịch.
-- [714. Best Time to Buy and Sell Stock with Transaction Fee](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/): mỗi giao dịch mất phí, chính máy trạng thái hai trạng thái ở trên giải được.
+- [714. Best Time to Buy and Sell Stock with Transaction Fee](10-quy-hoach-dong.md#p0714): mỗi giao dịch mất phí, chính máy trạng thái hai trạng thái ở trên giải được.
 - [309. Best Time to Buy and Sell Stock with Cooldown](10-quy-hoach-dong.md#p0309): thêm trạng thái "đang nghỉ" sau khi bán.
 
 ### Bài liên quan (cùng tag)
@@ -651,10 +655,10 @@ flowchart LR
 
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack, Two Pointers)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
+- [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768) (Array, Greedy, Monotonic Stack, Stack)
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769) (Array, Greedy, Monotonic Stack, Stack)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy, Two Pointers)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
-- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
-- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -1472,7 +1476,7 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [767. Reorganize String](https://leetcode.com/problems/reorganize-string/): cùng ý tưởng "ký tự nhiều nhất quyết định", với khoảng cách 1 và phải dựng chuỗi.
+- [767. Reorganize String](#p0767): cùng ý tưởng "ký tự nhiều nhất quyết định", với khoảng cách 1 và phải dựng chuỗi.
 - [1054. Distant Barcodes](https://leetcode.com/problems/distant-barcodes/): sắp xếp lại để hai giá trị bằng nhau không đứng cạnh nhau.
 - [2365. Task Scheduler II](https://leetcode.com/problems/task-scheduler-ii/): thứ tự việc cố định, khoảng chờ tính bằng bảng băm lưu lần chạy trước.
 
@@ -1481,9 +1485,9 @@ flowchart TD
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [767. Reorganize String](#p0767) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table, Sorting)
-- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1824,3 +1828,327 @@ flowchart LR
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p0757"></a>757. Set Intersection Size At Least Two
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/set-intersection-size-at-least-two/) · [Lời giải 4 ngôn ngữ](../../hard/0757-set-intersection-size-at-least-two/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách đoạn số nguyên đóng `[a, b]`. Chọn một tập số nguyên ít phần tử nhất sao cho mỗi đoạn chứa **ít nhất hai** số trong tập.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập điểm, hàm mũ. Hoặc quy hoạch động trên tọa độ, nhưng tọa độ lên tới 10^8 nên không ổn.
+- **Phiên bản dễ hơn:** nếu mỗi đoạn chỉ cần **một** điểm, ta biết mẹo kinh điển: sắp theo đầu mút phải, và mỗi khi đoạn chưa được phủ thì đặt điểm ở **đầu mút phải** của nó. Lý do: điểm đặt càng xa về bên phải càng có cơ hội nằm trong các đoạn kết thúc muộn hơn.
+- **Mở rộng sang hai điểm:** giữ nguyên tinh thần. Duyệt theo đầu mút phải tăng dần; đoạn hiện tại `[s, e]` nếu còn thiếu điểm thì thêm điểm ở sát `e` nhất có thể (`e`, rồi `e - 1`).
+- **Cần nhớ gì?** Vì điểm luôn được đặt ở đầu mút phải của đoạn đang xét, và các đầu mút phải tăng dần, nên mọi điểm đã chọn đều `≤ e`. Một đoạn `[s, e]` chứa bao nhiêu điểm chỉ phụ thuộc vào việc các điểm lớn nhất có `≥ s` hay không. Vì vậy chỉ cần nhớ **hai điểm lớn nhất** `a < b`.
+- **Chi tiết khi trùng đầu mút phải:** đặt đoạn có đầu mút trái **lớn hơn** (đoạn hẹp hơn) lên trước. Đoạn hẹp khó thỏa hơn; xử lý nó trước thì các điểm thêm vào cũng nằm trong đoạn rộng cùng đầu mút phải. Nếu làm ngược lại, ta có thể đặt điểm cho đoạn rộng ở chỗ mà đoạn hẹp không dùng được.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa nhiều thành phần.
+- Thuật toán tham lam trên đoạn: sắp theo đầu mút phải, như bài [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (gộp đoạn) và bài phủ một điểm cho mỗi đoạn.
+- Lập luận "đổi chỗ" (exchange argument) để chứng minh tham lam đúng.
+
+### Ý tưởng và sơ đồ
+
+Ba trường hợp khi gặp đoạn `[s, e]` với hai điểm lớn nhất `a < b`:
+
+```mermaid
+flowchart TD
+    I["Đoạn [s, e], hai điểm lớn nhất a < b"] --> Q1{"s > b?"}
+    Q1 -- "Có: không điểm nào trong đoạn" --> C2["Thêm e - 1 và e<br/>a = e - 1, b = e, đếm += 2"]
+    Q1 -- "Không" --> Q2{"s > a?"}
+    Q2 -- "Có: chỉ b trong đoạn" --> C1["Thêm e<br/>a = b, b = e, đếm += 1"]
+    Q2 -- "Không: đủ hai điểm" --> C0["Bỏ qua"]
+```
+
+Theo dõi trên `[[1,3],[3,7],[8,9]]` (đã sắp):
+
+```mermaid
+flowchart LR
+    S0["a = -1, b = -1"] --> S1["[1,3]: s > b<br/>thêm 2, 3"]
+    S1 --> S2["[3,7]: a = 2 < s = 3 ≤ b<br/>thêm 7"]
+    S2 --> S3["[8,9]: s > b = 7<br/>thêm 8, 9"]
+    S3 --> R(["Tổng 5 điểm"])
+```
+
+### Các bước giải
+
+1. Sắp các đoạn theo `(đầu phải tăng, đầu trái giảm)`.
+2. Đặt `a = b = -1`, `đếm = 0`.
+3. Với mỗi `[s, e]`: nếu `s > b` thì thêm hai điểm `e - 1, e`; nếu `a < s ≤ b` thì thêm `e`; ngược lại không làm gì.
+4. Trả về `đếm`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần duyệt O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp (O(1) nếu sắp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Mẫu "đặt điểm ở đầu mút phải" tổng quát hóa được: cần `k` điểm thì đặt `k` điểm sát đầu mút phải nhất có thể.
+- Chỉ cần lưu phần trạng thái thực sự ảnh hưởng tới quyết định sau (ở đây là hai điểm lớn nhất), không cần lưu cả tập.
+- Thứ tự phụ khi khóa chính bằng nhau có thể quyết định tính đúng đắn: luôn tự hỏi "nếu hai phần tử có cùng khóa chính thì xử lý cái nào trước?".
+- Kiểm thử bằng cách so với lời giải vét cạn trên tọa độ nhỏ là cách nhanh nhất để bắt lỗi tham lam.
+
+### Bài nâng cao gợi ý
+
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452): phiên bản mỗi đoạn chỉ cần một điểm.
+- [435. Non-overlapping Intervals](#p0435): tham lam theo đầu mút phải để giữ nhiều đoạn rời nhau nhất.
+- [1288. Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/): cũng cần sắp theo một khóa và xử lý khéo trường hợp trùng khóa chính.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): nền tảng của các bài xử lý đoạn sau khi sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p0763"></a>763. Partition Labels
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-labels/) · [Lời giải 4 ngôn ngữ](../../medium/0763-partition-labels/)
+
+### Bài toán hỏi gì
+
+Cắt một chuỗi thành nhiều đoạn liên tiếp nhất có thể sao cho mỗi chữ cái chỉ xuất hiện trong đúng một đoạn, rồi trả về độ dài các đoạn theo thứ tự.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí cắt và kiểm tra từng đoạn có chung chữ cái với đoạn khác không, rất tốn kém.
+- **Câu hỏi đúng:** một đoạn chứa chữ `c` thì phải kéo dài ít nhất tới **lần xuất hiện cuối cùng** của `c`. Vậy nếu biết trước vị trí cuối của mỗi chữ, ta biết mỗi đoạn "bắt buộc phải với tới đâu".
+- Khi duyệt từ trái sang phải trong một đoạn, giữ `end` là vị trí cuối xa nhất của các chữ đã gặp. Mỗi chữ mới có thể đẩy `end` ra xa hơn.
+- Khi chỉ số `i` chạm đúng `end`, mọi chữ trong đoạn đều không còn xuất hiện về sau, nên cắt ở đây là hợp lệ. Cắt **sớm nhất có thể** để còn chỗ cho nhiều đoạn hơn: đây là lựa chọn tham lam và nó không bao giờ làm hỏng phần sau.
+- Thực chất mỗi chữ cái tạo ra một đoạn `[lần đầu, lần cuối]`, và bài toán là gộp các đoạn chồng nhau như [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056), chỉ là ta gộp ngay trong lúc duyệt.
+
+### Kiến thức cần có trước
+
+- Bảng băm hoặc mảng 26 phần tử để lưu vị trí cuối.
+- Gộp đoạn chồng nhau, bài [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+- Mẫu "với tới xa nhất" như bài [55. Jump Game](#p0055).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "ababcbacadefegdehijhklij"`, đoạn đầu chứa `a` nên phải tới vị trí 8 (chữ `a` cuối):
+
+```mermaid
+flowchart LR
+    A["i = 0, 'a'<br/>end = 8"] --> B["i = 1..7<br/>b, c cuối ở 5, 7<br/>end vẫn 8"]
+    B --> C["i = 8 = end<br/>cắt: độ dài 9"]
+    C --> D["i = 9, 'd': end = 14<br/>'e' cuối ở 15: end = 15<br/>i = 15 = end, cắt: độ dài 7"]
+    D --> E["phần còn lại<br/>độ dài 8"]
+```
+
+Quy tắc ở mỗi bước:
+
+```mermaid
+flowchart TD
+    X["Đọc s[i]"] --> U["end = max(end, last[s[i]])"]
+    U --> Q{"i == end?"}
+    Q -- "Có" --> CUT["Ghi độ dài end - start + 1<br/>start = i + 1"]
+    Q -- "Không" --> NEXT["i tăng 1"]
+    CUT --> NEXT
+    NEXT --> X
+```
+
+### Các bước giải
+
+1. Ghi vị trí xuất hiện cuối của mỗi chữ.
+2. Duyệt với `start = end = 0`; tại `i`, đặt `end = max(end, last[s[i]])`.
+3. Nếu `i == end`, thêm `end - start + 1` vào kết quả và đặt `start = i + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt chuỗi.
+- **Bộ nhớ:** O(1), tối đa 26 chữ cái (không kể kết quả).
+
+### Sau bài này bạn nên biết
+
+- Tiền xử lý "lần xuất hiện cuối" biến câu hỏi toàn cục ("chữ này còn xuất hiện sau không?") thành phép tra O(1).
+- Mẫu "đẩy biên xa nhất rồi cắt khi chạm biên" xuất hiện trong nhiều bài: nhảy xa, gộp đoạn, chia mảng.
+- Cắt sớm nhất có thể thường là lựa chọn tham lam tối ưu khi muốn **nhiều** đoạn nhất.
+
+### Bài nâng cao gợi ý
+
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): cùng mẫu "cắt khi biên xa nhất bằng chỉ số hiện tại", áp dụng cho hoán vị.
+- [915. Partition Array into Disjoint Intervals](https://leetcode.com/problems/partition-array-into-disjoint-intervals/): tìm vị trí cắt dựa trên cực đại tiền tố và cực tiểu hậu tố.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các đoạn chồng nhau một cách tường minh.
+- [45. Jump Game II](#p0045): biên xa nhất theo từng "tầng", cùng ý tưởng đẩy biên.
+
+### Bài liên quan (cùng tag)
+
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, Hash Table, String)
+- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Hash Table, String, Two Pointers)
+- [567. Permutation in String](03-cua-so-truot.md#p0567) (Hash Table, String, Two Pointers)
+- [680. Valid Palindrome II](02-hai-con-tro.md#p0680) (Greedy, String, Two Pointers)
+- [767. Reorganize String](#p0767) (Greedy, Hash Table, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+
+---
+
+## <a id="p0765"></a>765. Couples Holding Hands
+
+**Độ khó:** Khó · **Tag:** Greedy, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/couples-holding-hands/) · [Lời giải 4 ngôn ngữ](../../hard/0765-couples-holding-hands/)
+
+### Bài toán hỏi gì
+
+Có `n` cặp đôi ngồi trên một hàng `2n` ghế; người `2k` và người `2k + 1` là một cặp. Mỗi lần đổi chỗ hai người bất kỳ. Tìm số lần đổi ít nhất để mọi cặp ngồi cạnh nhau trên các cặp ghế `(0, 1)`, `(2, 3)`, ...
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên mọi cách xếp chỗ, số trạng thái là `(2n)!`, không khả thi.
+- **Tham lam thử xem:** đi qua từng cặp ghế từ trái sang phải. Nếu người ở ghế `2i` chưa ngồi cạnh bạn đời (`row[2i] xor 1`), kéo bạn đời về ghế `2i + 1` bằng một lần đổi. Mỗi lần đổi chắc chắn xếp xong một cặp và không phá cặp nào đã xong. Nhưng liệu có tối ưu?
+- **Chứng minh bằng đồ thị:** coi mỗi cặp ghế là một đỉnh; mỗi cặp đôi là một cạnh nối hai cặp ghế mà hai người đang ngồi. Mỗi đỉnh có đúng hai đầu cạnh, nên đồ thị tách thành các **chu trình**. Một chu trình gồm `c` cặp ghế cần đúng `c - 1` lần đổi: trạng thái đích có `n` chu trình (mỗi cặp tự khép kín), mà một lần đổi tăng số chu trình lên nhiều nhất 1.
+- Vậy đáp án là `n − số chu trình`, và cách tham lam trên đạt đúng con số đó vì mỗi lần đổi tách ra đúng một chu trình mới. Có thể giải bằng Union-Find đếm thành phần, nhưng cách tham lam với mảng vị trí gọn hơn.
+- **Mẹo `xor 1`:** bạn đời của `x` là `x ^ 1` (đổi bit cuối), tránh phải xét chẵn lẻ.
+
+### Kiến thức cần có trước
+
+- Phép `xor` và mẹo `x ^ 1` để lấy "số kề cùng cặp".
+- Phân rã hoán vị thành chu trình; số lần đổi tối thiểu để sắp một hoán vị bằng `n − số chu trình`.
+- Mảng vị trí (chỉ mục ngược) để tìm một phần tử trong O(1).
+
+### Ý tưởng và sơ đồ
+
+Với hàng `[0, 2, 1, 3]`:
+
+```mermaid
+flowchart LR
+    A["Ghế (0,1): 0 và 2<br/>bạn của 0 là 1, ở ghế 2"] --> B["Đổi 2 với 1<br/>hàng: 0 1 2 3"]
+    B --> C["Ghế (2,3): 2 và 3<br/>đã đúng"]
+    C --> R(["1 lần đổi"])
+```
+
+Góc nhìn chu trình với `[0, 2, 4, 6, 7, 1, 3, 5]`: bốn cặp ghế tạo thành một chu trình dài 4, nên cần `4 − 1 = 3` lần đổi.
+
+```mermaid
+flowchart LR
+    G0["Ghế 0-1<br/>(0, 2)"] -- "cặp 2-3" --> G3["Ghế 6-7<br/>(3, 5)"]
+    G3 -- "cặp 4-5" --> G1["Ghế 2-3<br/>(4, 6)"]
+    G1 -- "cặp 6-7" --> G2["Ghế 4-5<br/>(7, 1)"]
+    G2 -- "cặp 0-1" --> G0
+```
+
+### Các bước giải
+
+1. Sao chép hàng ghế và tạo `pos[người] = ghế`.
+2. Với `i = 0, 2, 4, ...`: `partner = row[i] ^ 1`.
+3. Nếu `row[i + 1] != partner`: đổi `partner` với người ở `row[i + 1]`, cập nhật `pos` của cả hai, tăng bộ đếm.
+4. Trả về bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi cặp ghế xử lý O(1).
+- **Bộ nhớ:** O(n) cho mảng vị trí.
+
+### Sau bài này bạn nên biết
+
+- Bài toán "đổi chỗ ít nhất" thường quy về **đếm chu trình**: đáp án là số phần tử trừ số chu trình.
+- Tham lam "sửa ngay chỗ sai đầu tiên" đúng khi mỗi bước tạo ra đúng một thành phần hoàn chỉnh mà không phá thành phần khác.
+- Khi phải đổi chỗ nhiều lần, giữ mảng vị trí đồng bộ với mảng giá trị, nếu không việc tìm kiếm sẽ thành O(n) mỗi lần.
+- Đừng sửa mảng đầu vào của người gọi nếu không cần: sao chép trước khi đổi chỗ.
+
+### Bài nâng cao gợi ý
+
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): đặt mỗi số về đúng vị trí bằng các lần đổi chỗ theo chu trình.
+- [2471. Minimum Number of Operations to Sort a Binary Tree by Level](https://leetcode.com/problems/minimum-number-of-operations-to-sort-a-binary-tree-by-level/): số lần đổi tối thiểu để sắp mỗi tầng, bằng số phần tử trừ số chu trình.
+- [854. K-Similar Strings](https://leetcode.com/problems/k-similar-strings/): đổi chỗ tối thiểu giữa hai chuỗi, khó hơn vì có ký tự lặp nên chu trình không duy nhất.
+- [1202. Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/): Union-Find gom các vị trí được phép đổi chỗ với nhau.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](14-do-thi-bfs-dfs.md#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [547. Number of Provinces](14-do-thi-bfs-dfs.md#p0547) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [684. Redundant Connection](14-do-thi-bfs-dfs.md#p0684) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [685. Redundant Connection II](14-do-thi-bfs-dfs.md#p0685) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [785. Is Graph Bipartite?](14-do-thi-bfs-dfs.md#p0785) (Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Breadth-First Search, Depth-First Search, Union-Find)
+
+---
+
+## <a id="p0767"></a>767. Reorganize String
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Greedy, Sorting, Heap (Priority Queue), Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/reorganize-string/) · [Lời giải 4 ngôn ngữ](../../medium/0767-reorganize-string/)
+
+### Bài toán hỏi gì
+
+Sắp xếp lại các chữ cái của một chuỗi (chữ thường) sao cho không có hai ký tự kề nhau giống nhau. Trả về một cách sắp bất kỳ, hoặc chuỗi rỗng nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị: n! cách, vô vọng.
+- **Khi nào không thể?** Một chuỗi dài `n` có `⌈n/2⌉` vị trí chẵn `0, 2, 4, …`, đôi một không kề nhau, và không thể đặt nhiều hơn `⌈n/2⌉` bản của cùng một chữ mà không có hai bản kề nhau. Vậy nếu chữ phổ biến nhất xuất hiện nhiều hơn `⌈n/2⌉` lần thì trả `""`.
+- **Điều ngạc nhiên là điều kiện đó cũng đủ.** Chỉ cần **xây** được một cách sắp. Cách tham lam phổ biến dùng heap: mỗi bước lấy chữ còn nhiều nhất khác chữ vừa đặt. Đúng, nhưng O(n log 26) và hơi rườm.
+- **Cách gọn hơn: rải vào vị trí chẵn rồi vị trí lẻ.** Viết các chữ lần lượt vào `0, 2, 4, …`; hết chỗ chẵn thì tiếp tục `1, 3, 5, …`. Các bản của một chữ cách nhau hai ô trong mỗi lượt rải, nên chỉ có thể kề nhau ở chỗ "vòng" từ cuối dãy chẵn sang đầu dãy lẻ.
+- **Đặt chữ phổ biến nhất trước** để chặn đúng chỗ đó: nó có tối đa `⌈n/2⌉` bản nên nằm gọn trong các ô chẵn, không bao giờ vòng. Một chữ khác muốn tự chạm mình khi vòng sẽ cần ít nhất `⌈n/2⌉` bản, điều không thể vì chữ phổ biến nhất (đặt trước nó) đã chiếm ít nhất ngần ấy ô.
+- Vì có rất nhiều đáp án đúng, bộ kiểm thử của repo không so chuỗi cố định mà kiểm tra: kết quả là một hoán vị của đầu vào, không có hai ký tự kề nhau giống nhau, và là `""` đúng khi không thể.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 26 phần tử hoặc bảng băm.
+- Lập luận "nguyên lý chuồng bồ câu" để chứng minh không thể.
+- (Tùy chọn) Heap ưu tiên, cho cách giải tham lam bằng heap.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "aaabbc"` (`n = 6`, `a` xuất hiện 3 = `⌈6/2⌉` lần, vẫn được):
+
+```mermaid
+flowchart LR
+    A["Đặt a vào 0, 2, 4<br/>a _ a _ a _"] --> B["Đặt b: hết ô chẵn,<br/>vòng sang 1, 3<br/>a b a b a _"]
+    B --> C["Đặt c vào 5<br/>a b a b a c"]
+```
+
+Quyết định tổng thể:
+
+```mermaid
+flowchart TD
+    S["Đếm tần suất,<br/>top = chữ nhiều nhất"] --> Q{"count[top] > (n + 1) / 2?"}
+    Q -- "Có" --> E(["trả chuỗi rỗng"])
+    Q -- "Không" --> F["i = 0; rải top trước,<br/>rồi các chữ còn lại"]
+    F --> G["mỗi bản: res[i] = chữ, i += 2<br/>nếu i >= n thì i = 1"]
+    G --> R(["nối res lại"])
+```
+
+### Các bước giải
+
+1. Đếm tần suất; tìm `top` là chữ xuất hiện nhiều nhất.
+2. Nếu `count[top] > (n + 1) / 2` (chia nguyên), trả `""`.
+3. Duyệt các chữ, `top` trước tiên; mỗi bản đặt vào `res[i]` rồi `i += 2`; khi `i >= n` thì đặt `i = 1`.
+4. Nối `res` thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + 26).
+- **Bộ nhớ:** O(n) cho kết quả, O(26) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- **Kiểm tra khả thi bằng đếm**: chữ phổ biến nhất không được vượt `⌈n/2⌉`; điều kiện cần này hóa ra cũng là đủ.
+- Mẹo **rải chẵn trước, lẻ sau** biến bài "không kề nhau" thành bài đặt chỗ, không cần heap.
+- Thứ tự rải quan trọng: chữ nhiều nhất phải đi đầu, nếu không nó có thể vòng và tự chạm mình.
+- Với bài có nhiều đáp án, tự viết bộ kiểm tra tính chất thay vì so với một đáp án mẫu.
+
+### Bài nâng cao gợi ý
+
+- [621. Task Scheduler](#p0621): cùng ý "chữ nhiều nhất quyết định", nhưng khoảng cách bắt buộc là `n` và được chèn thời gian nghỉ.
+- [1054. Distant Barcodes](https://leetcode.com/problems/distant-barcodes/): gần như cùng bài trên mảng số, áp dụng thẳng mẹo rải chẵn/lẻ.
+- [984. String Without AAA or BBB](https://leetcode.com/problems/string-without-aaa-or-bbb/): tham lam với giới hạn không quá hai ký tự giống nhau liên tiếp.
+- [1405. Longest Happy String](https://leetcode.com/problems/longest-happy-string/): tham lam bằng heap với ba chữ cái và giới hạn liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
+- [621. Task Scheduler](#p0621) (Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
