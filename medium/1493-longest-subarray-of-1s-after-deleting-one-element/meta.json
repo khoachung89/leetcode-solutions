@@ -1,0 +1,8 @@
+{
+  "id": 1493,
+  "title": "Longest Subarray of 1's After Deleting One Element",
+  "slug": "longest-subarray-of-1s-after-deleting-one-element",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Sliding Window"],
+  "technique": "Sliding window holding at most one zero"
+}

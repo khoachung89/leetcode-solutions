@@ -1,0 +1,8 @@
+{
+  "id": 1496,
+  "title": "Path Crossing",
+  "slug": "path-crossing",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Simulate the walk with a hash set of visited points"
+}

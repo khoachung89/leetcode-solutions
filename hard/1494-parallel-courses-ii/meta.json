@@ -1,0 +1,8 @@
+{
+  "id": 1494,
+  "title": "Parallel Courses II",
+  "slug": "parallel-courses-ii",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Bit Manipulation", "Graph Theory", "Bitmask", "Directed Acyclic Graph"],
+  "technique": "Bitmask DP over finished courses, taking all ready courses or a k-subset of them"
+}

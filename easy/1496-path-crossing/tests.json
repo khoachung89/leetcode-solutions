@@ -1,0 +1,12 @@
+{
+  "function": "isPathCrossing",
+  "cases": [
+    {"input": ["NES"], "output": false},
+    {"input": ["NESWW"], "output": true},
+    {"input": ["N"], "output": false},
+    {"input": ["NS"], "output": true},
+    {"input": ["EEEENNNN"], "output": false},
+    {"input": ["NNEESSS"], "output": false},
+    {"input": ["NNEESSWW"], "output": true}
+  ]
+}

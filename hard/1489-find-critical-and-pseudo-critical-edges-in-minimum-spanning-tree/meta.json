@@ -1,0 +1,8 @@
+{
+  "id": 1489,
+  "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",
+  "slug": "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree",
+  "difficulty": "Hard",
+  "tags": ["Union-Find", "Graph Theory", "Sorting", "Minimum Spanning Tree", "Strongly Connected Component", "Prim's Algorithm", "Kruskal's Algorithm", "Borůvka's Algorithm"],
+  "technique": "Kruskal rerun per edge with that edge removed, then forced"
+}
