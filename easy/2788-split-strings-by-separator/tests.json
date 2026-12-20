@@ -1,0 +1,11 @@
+{
+  "function": "splitWordsBySeparator",
+  "cases": [
+    {"input": [["one.two.three", "four.five", "six"], "."], "output": ["one", "two", "three", "four", "five", "six"]},
+    {"input": [["$easy$", "$problem$"], "$"], "output": ["easy", "problem"]},
+    {"input": [["|||"], "|"], "output": []},
+    {"input": [["a..b", ".c."], "."], "output": ["a", "b", "c"]},
+    {"input": [["abc"], "#"], "output": ["abc"]},
+    {"input": [["@@a@", "@", "b@c"], "@"], "output": ["a", "b", "c"]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2784,
+  "title": "Check if Array is Good",
+  "slug": "check-if-array-is-good",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Counting with the length fixing the maximum"
+}

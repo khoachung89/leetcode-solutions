@@ -1,0 +1,8 @@
+{
+  "id": 2798,
+  "title": "Number of Employees Who Met the Target",
+  "slug": "number-of-employees-who-met-the-target",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Single pass count"
+}

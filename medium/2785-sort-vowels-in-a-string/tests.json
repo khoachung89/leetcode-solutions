@@ -1,0 +1,12 @@
+{
+  "function": "sortVowels",
+  "cases": [
+    {"input": ["lEetcOde"], "output": "lEOtcede"},
+    {"input": ["lYmpH"], "output": "lYmpH"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["UoIea"], "output": "IUaeo"},
+    {"input": ["xyz"], "output": "xyz"},
+    {"input": ["bAcEdA"], "output": "bAcAdE"},
+    {"input": ["uoiea"], "output": "aeiou"}
+  ]
+}

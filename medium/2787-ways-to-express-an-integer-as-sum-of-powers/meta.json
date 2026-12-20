@@ -1,0 +1,8 @@
+{
+  "id": 2787,
+  "title": "Ways to Express an Integer as Sum of Powers",
+  "slug": "ways-to-express-an-integer-as-sum-of-powers",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming"],
+  "technique": "0/1 knapsack counting over the powers"
+}
