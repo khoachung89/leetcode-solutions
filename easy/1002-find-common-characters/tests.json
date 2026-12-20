@@ -1,0 +1,12 @@
+{
+  "function": "commonChars",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["bella", "label", "roller"]], "output": ["e", "l", "l"]},
+    {"input": [["cool", "lock", "cook"]], "output": ["c", "o"]},
+    {"input": [["abc"]], "output": ["a", "b", "c"]},
+    {"input": [["abc", "def"]], "output": []},
+    {"input": [["aaa", "aa", "aaaa"]], "output": ["a", "a"]},
+    {"input": [["zz", "zaz", "zzz"]], "output": ["z", "z"]}
+  ]
+}

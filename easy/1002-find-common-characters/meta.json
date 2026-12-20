@@ -1,0 +1,8 @@
+{
+  "id": 1002,
+  "title": "Find Common Characters",
+  "slug": "find-common-characters",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Minimum of per-word letter counts"
+}

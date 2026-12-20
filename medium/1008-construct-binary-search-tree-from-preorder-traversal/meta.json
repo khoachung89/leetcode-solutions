@@ -1,0 +1,8 @@
+{
+  "id": 1008,
+  "title": "Construct Binary Search Tree from Preorder Traversal",
+  "slug": "construct-binary-search-tree-from-preorder-traversal",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Tree", "Binary Search Tree", "Monotonic Stack", "Binary Tree"],
+  "technique": "Monotonic stack of nodes awaiting a right child"
+}
