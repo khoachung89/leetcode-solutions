@@ -1,0 +1,8 @@
+{
+  "id": 1540,
+  "title": "Can Convert String in K Moves",
+  "slug": "can-convert-string-in-k-moves",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String"],
+  "technique": "Count positions per shift amount; repeated shifts wait 26 moves each"
+}

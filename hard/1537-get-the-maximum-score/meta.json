@@ -1,0 +1,8 @@
+{
+  "id": 1537,
+  "title": "Get the Maximum Score",
+  "slug": "get-the-maximum-score",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Dynamic Programming", "Greedy"],
+  "technique": "Two pointers summing each array between common values, keeping the larger segment"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 1535,
+  "title": "Find the Winner of an Array Game",
+  "slug": "find-the-winner-of-an-array-game",
+  "difficulty": "Medium",
+  "tags": ["Array", "Simulation"],
+  "technique": "One-pass champion tracking with a win streak counter"
+}

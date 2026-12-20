@@ -1,0 +1,8 @@
+{
+  "id": 1534,
+  "title": "Count Good Triplets",
+  "slug": "count-good-triplets",
+  "difficulty": "Easy",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Brute-force enumeration with early pruning on the first pair"
+}

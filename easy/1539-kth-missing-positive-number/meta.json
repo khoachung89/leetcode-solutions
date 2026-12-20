@@ -1,0 +1,8 @@
+{
+  "id": 1539,
+  "title": "Kth Missing Positive Number",
+  "slug": "kth-missing-positive-number",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the count of missing numbers before each index"
+}

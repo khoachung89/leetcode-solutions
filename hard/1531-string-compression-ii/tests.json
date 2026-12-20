@@ -1,0 +1,14 @@
+{
+  "function": "getLengthOfOptimalCompression",
+  "cases": [
+    {"input": ["aaabcccd", 2], "output": 4},
+    {"input": ["aabbaa", 2], "output": 2},
+    {"input": ["aaaaaaaaaaa", 0], "output": 3},
+    {"input": ["a", 1], "output": 0},
+    {"input": ["abc", 0], "output": 3},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 0], "output": 4},
+    {"input": ["aaaaaaaaaab", 1], "output": 3},
+    {"input": ["abcdefghij", 10], "output": 0},
+    {"input": ["aaaaaaaaaba", 1], "output": 3}
+  ]
+}
