@@ -1,0 +1,8 @@
+{
+  "id": 771,
+  "title": "Jewels and Stones",
+  "slug": "jewels-and-stones",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Hash set membership count"
+}

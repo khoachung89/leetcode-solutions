@@ -1,0 +1,8 @@
+{
+  "id": 784,
+  "title": "Letter Case Permutation",
+  "slug": "letter-case-permutation",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking", "Bit Manipulation"],
+  "technique": "Iterative expansion of prefixes"
+}

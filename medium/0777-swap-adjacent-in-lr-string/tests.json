@@ -1,0 +1,15 @@
+{
+  "function": "canTransform",
+  "cases": [
+    {"input": ["RXXLRXRXL", "XRLXXRRLX"], "output": true},
+    {"input": ["X", "L"], "output": false},
+    {"input": ["X", "X"], "output": true},
+    {"input": ["XL", "LX"], "output": true},
+    {"input": ["RX", "XR"], "output": true},
+    {"input": ["XR", "RX"], "output": false},
+    {"input": ["LX", "XL"], "output": false},
+    {"input": ["XXRXXLXXXX", "XXXXRXXLXX"], "output": false},
+    {"input": ["RL", "LR"], "output": false},
+    {"input": ["XXXXXLXXXX", "LXXXXXXXXX"], "output": true}
+  ]
+}

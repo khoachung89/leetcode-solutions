@@ -1,0 +1,8 @@
+{
+  "id": 782,
+  "title": "Transform to Chessboard",
+  "slug": "transform-to-chessboard",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Bit Manipulation", "Matrix"],
+  "technique": "Row/column pattern checks and mismatch counting"
+}

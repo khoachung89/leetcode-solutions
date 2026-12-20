@@ -1,0 +1,12 @@
+{
+  "function": "letterCasePermutation",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": ["a1b2"], "output": ["a1b2", "a1B2", "A1b2", "A1B2"]},
+    {"input": ["3z4"], "output": ["3z4", "3Z4"]},
+    {"input": ["12345"], "output": ["12345"]},
+    {"input": ["C"], "output": ["c", "C"]},
+    {"input": ["aB"], "output": ["ab", "aB", "Ab", "AB"]},
+    {"input": ["0x9Y"], "output": ["0x9y", "0x9Y", "0X9y", "0X9Y"]}
+  ]
+}
