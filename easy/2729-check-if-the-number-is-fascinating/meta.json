@@ -1,0 +1,8 @@
+{
+  "id": 2729,
+  "title": "Check if The Number is Fascinating",
+  "slug": "check-if-the-number-is-fascinating",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "Math"],
+  "technique": "Concatenate n, 2n, 3n and check the digits 1-9 appear once"
+}

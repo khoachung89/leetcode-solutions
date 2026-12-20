@@ -1,0 +1,15 @@
+{
+  "function": "canTraverseAllPairs",
+  "cases": [
+    {"input": [[2, 3, 6]], "output": true},
+    {"input": [[3, 9, 5]], "output": false},
+    {"input": [[4, 3, 12, 8]], "output": true},
+    {"input": [[1]], "output": true},
+    {"input": [[1, 1]], "output": false},
+    {"input": [[7]], "output": true},
+    {"input": [[5, 5, 5]], "output": true},
+    {"input": [[6, 10, 15, 49]], "output": false},
+    {"input": [[6, 10, 15, 21, 49]], "output": true},
+    {"input": [[99991, 99989]], "output": false}
+  ]
+}

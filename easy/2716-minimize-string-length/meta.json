@@ -1,0 +1,8 @@
+{
+  "id": 2716,
+  "title": "Minimize String Length",
+  "slug": "minimize-string-length",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Count distinct characters with a set"
+}

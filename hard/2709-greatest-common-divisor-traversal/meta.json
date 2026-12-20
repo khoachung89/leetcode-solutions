@@ -1,0 +1,8 @@
+{
+  "id": 2709,
+  "title": "Greatest Common Divisor Traversal",
+  "slug": "greatest-common-divisor-traversal",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Union-Find", "Number Theory", "Prime Factorization", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Union-find joining each index with its prime factors (smallest-prime-factor sieve)"
+}

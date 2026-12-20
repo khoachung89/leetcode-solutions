@@ -1,0 +1,8 @@
+{
+  "id": 2717,
+  "title": "Semi-Ordered Permutation",
+  "slug": "semi-ordered-permutation",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Find positions of 1 and n; subtract one swap when they cross"
+}

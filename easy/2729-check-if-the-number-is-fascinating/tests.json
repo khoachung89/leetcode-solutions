@@ -1,0 +1,12 @@
+{
+  "function": "isFascinating",
+  "cases": [
+    {"input": [192], "output": true},
+    {"input": [100], "output": false},
+    {"input": [327], "output": true},
+    {"input": [273], "output": true},
+    {"input": [111], "output": false},
+    {"input": [999], "output": false},
+    {"input": [123], "output": false}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "function": "maxStrength",
+  "cases": [
+    {"input": [[3, -1, -5, 2, 5, -9]], "output": 1350},
+    {"input": [[-4, -5, -4]], "output": 20},
+    {"input": [[-5]], "output": -5},
+    {"input": [[0]], "output": 0},
+    {"input": [[-5, 0]], "output": 0},
+    {"input": [[0, 0, -1, -2]], "output": 2},
+    {"input": [[9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]], "output": 2541865828329},
+    {"input": [[-1, 0, 0]], "output": 0}
+  ]
+}

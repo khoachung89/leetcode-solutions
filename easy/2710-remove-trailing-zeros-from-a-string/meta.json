@@ -1,0 +1,8 @@
+{
+  "id": 2710,
+  "title": "Remove Trailing Zeros From a String",
+  "slug": "remove-trailing-zeros-from-a-string",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Scan from the end past the zeros"
+}
