@@ -1,0 +1,12 @@
+{
+  "function": "smallestNumber",
+  "cases": [
+    {"input": ["IIIDIDDD"], "output": "123549876"},
+    {"input": ["DDD"], "output": "4321"},
+    {"input": ["I"], "output": "12"},
+    {"input": ["D"], "output": "21"},
+    {"input": ["IIIIIIII"], "output": "123456789"},
+    {"input": ["DDDDDDDD"], "output": "987654321"},
+    {"input": ["DIDI"], "output": "21435"}
+  ]
+}

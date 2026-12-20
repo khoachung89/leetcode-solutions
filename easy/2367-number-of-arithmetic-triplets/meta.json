@@ -1,0 +1,8 @@
+{
+  "id": 2367,
+  "title": "Number of Arithmetic Triplets",
+  "slug": "number-of-arithmetic-triplets",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Enumeration"],
+  "technique": "Hash set lookup of x - diff and x - 2*diff"
+}

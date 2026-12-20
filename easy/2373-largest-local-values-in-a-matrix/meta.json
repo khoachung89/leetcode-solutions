@@ -1,0 +1,8 @@
+{
+  "id": 2373,
+  "title": "Largest Local Values in a Matrix",
+  "slug": "largest-local-values-in-a-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Scan every 3x3 window"
+}

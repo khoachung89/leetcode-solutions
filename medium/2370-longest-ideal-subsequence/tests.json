@@ -1,0 +1,12 @@
+{
+  "function": "longestIdealString",
+  "cases": [
+    {"input": ["acfgbd", 2], "output": 4},
+    {"input": ["abcd", 3], "output": 4},
+    {"input": ["z", 0], "output": 1},
+    {"input": ["azazaz", 0], "output": 3},
+    {"input": ["azazaz", 25], "output": 6},
+    {"input": ["pvjcci", 4], "output": 2},
+    {"input": ["dcba", 1], "output": 4}
+  ]
+}
