@@ -1,0 +1,8 @@
+{
+  "id": 3531,
+  "title": "Count Covered Buildings",
+  "slug": "count-covered-buildings",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Min and max per row and per column"
+}

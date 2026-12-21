@@ -1,0 +1,8 @@
+{
+  "id": 3529,
+  "title": "Count Cells in Overlapping Horizontal and Vertical Substrings",
+  "slug": "count-cells-in-overlapping-horizontal-and-vertical-substrings",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Rolling Hash", "String Matching", "Matrix", "Hash Function"],
+  "technique": "KMP on row-major and column-major strings, difference array coverage"
+}

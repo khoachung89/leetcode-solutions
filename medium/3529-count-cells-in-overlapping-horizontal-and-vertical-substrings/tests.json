@@ -1,0 +1,13 @@
+{
+  "function": "countCells",
+  "cases": [
+    {"input": [[["a", "a", "c", "c"], ["b", "b", "b", "c"], ["a", "a", "b", "a"], ["c", "a", "a", "c"], ["a", "a", "b", "a"]], "abaca"], "output": 1},
+    {"input": [[["c", "a", "a", "a"], ["a", "a", "b", "a"], ["b", "b", "a", "a"], ["a", "a", "b", "a"]], "aba"], "output": 4},
+    {"input": [[["a"]], "a"], "output": 1},
+    {"input": [[["a"]], "b"], "output": 0},
+    {"input": [[["a", "a"], ["a", "a"]], "aaaa"], "output": 4},
+    {"input": [[["a", "b", "c"]], "abc"], "output": 3},
+    {"input": [[["a", "b"], ["b", "a"]], "ab"], "output": 1},
+    {"input": [[["x", "y", "x"], ["y", "x", "y"], ["x", "y", "x"]], "xyx"], "output": 9}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "function": "findCommonResponse",
+  "cases": [
+    {"input": [[["good", "ok", "good", "ok"], ["ok", "bad", "good", "ok", "ok"], ["good"], ["bad"]]], "output": "good"},
+    {"input": [[["good", "ok", "good"], ["ok", "bad"], ["bad", "notsure"], ["great", "good"]]], "output": "bad"},
+    {"input": [[["solo"]]], "output": "solo"},
+    {"input": [[["zeta", "zeta", "zeta"], ["alpha"], ["beta"]]], "output": "alpha"},
+    {"input": [[["b", "a"], ["a", "b"], ["c", "c", "c", "c"]]], "output": "a"},
+    {"input": [[["ab", "a"], ["ab"], ["a"]]], "output": "a"},
+    {"input": [[["x", "y"], ["y"], ["z", "y", "x"]]], "output": "y"}
+  ]
+}

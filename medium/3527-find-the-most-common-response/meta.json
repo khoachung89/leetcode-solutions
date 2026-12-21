@@ -1,0 +1,8 @@
+{
+  "id": 3527,
+  "title": "Find the Most Common Response",
+  "slug": "find-the-most-common-response",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Counting"],
+  "technique": "Per-day deduplication with a set, then counting"
+}

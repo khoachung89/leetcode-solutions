@@ -1,0 +1,8 @@
+{
+  "id": 3533,
+  "title": "Concatenated Divisibility",
+  "slug": "concatenated-divisibility",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Bitmask"],
+  "technique": "Bitmask DP on (used set, remainder), then greedy reconstruction"
+}
