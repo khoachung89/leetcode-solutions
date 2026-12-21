@@ -1,0 +1,13 @@
+{
+  "function": "minChanges",
+  "cases": [
+    {"input": ["1001"], "output": 2},
+    {"input": ["10"], "output": 1},
+    {"input": ["0000"], "output": 0},
+    {"input": ["11"], "output": 0},
+    {"input": ["01"], "output": 1},
+    {"input": ["010101"], "output": 3},
+    {"input": ["11001100"], "output": 0},
+    {"input": ["1110000011"], "output": 1}
+  ]
+}

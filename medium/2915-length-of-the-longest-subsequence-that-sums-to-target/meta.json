@@ -1,0 +1,8 @@
+{
+  "id": 2915,
+  "title": "Length of the Longest Subsequence That Sums to Target",
+  "slug": "length-of-the-longest-subsequence-that-sums-to-target",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Knapsack Problem", "0-1 Knapsack"],
+  "technique": "0/1 knapsack DP on the sum"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2908,
+  "title": "Minimum Sum of Mountain Triplets I",
+  "slug": "minimum-sum-of-mountain-triplets-i",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Fix the peak, take the smallest value on each side"
+}

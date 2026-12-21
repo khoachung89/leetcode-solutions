@@ -1,0 +1,8 @@
+{
+  "id": 2910,
+  "title": "Minimum Number of Groups to Create a Valid Assignment",
+  "slug": "minimum-number-of-groups-to-create-a-valid-assignment",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy"],
+  "technique": "Try group sizes from the smallest frequency down"
+}
