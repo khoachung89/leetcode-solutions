@@ -1,0 +1,8 @@
+{
+  "id": 2899,
+  "title": "Last Visited Integers",
+  "slug": "last-visited-integers",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Simulation with a run counter"
+}

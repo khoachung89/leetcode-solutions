@@ -1,0 +1,8 @@
+{
+  "id": 2911,
+  "title": "Minimum Changes to Make K Semi-palindromes",
+  "slug": "minimum-changes-to-make-k-semi-palindromes",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Dynamic Programming"],
+  "technique": "Divisor cost table plus partition DP"
+}

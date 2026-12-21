@@ -1,0 +1,8 @@
+{
+  "id": 2909,
+  "title": "Minimum Sum of Mountain Triplets II",
+  "slug": "minimum-sum-of-mountain-triplets-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Prefix and suffix minimums around each peak"
+}

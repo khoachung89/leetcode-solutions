@@ -1,0 +1,14 @@
+{
+  "function": "minimumChanges",
+  "cases": [
+    {"input": ["abcac", 2], "output": 1},
+    {"input": ["abcdef", 2], "output": 2},
+    {"input": ["aabbaa", 3], "output": 0},
+    {"input": ["ab", 1], "output": 1},
+    {"input": ["abab", 1], "output": 0},
+    {"input": ["abcabc", 1], "output": 0},
+    {"input": ["zyxwvutsrq", 2], "output": 4},
+    {"input": ["aabbcc", 3], "output": 0},
+    {"input": ["abcdefgh", 1], "output": 4}
+  ]
+}
