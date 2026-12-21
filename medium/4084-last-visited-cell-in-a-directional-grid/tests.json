@@ -1,0 +1,12 @@
+{"function": "lastVisitedCell",
+  "cases": [
+    {"input": [[["R", "D"], ["U", "L"]]], "output": [1, 0]},
+    {"input": [[["R", "R", "R"]]], "output": [0, 2]},
+    {"input": [[["L"]]], "output": [0, 0]},
+    {"input": [[["U"]]], "output": [0, 0]},
+    {"input": [[["D"], ["D"], ["U"]]], "output": [2, 0]},
+    {"input": [[["R", "D"], ["L", "L"]]], "output": [1, 0]},
+    {"input": [[["R", "R", "D"], ["D", "L", "L"], ["R", "R", "U"]]], "output": [2, 2]},
+    {"input": [[["D", "L"], ["R", "U"]]], "output": [0, 1]}
+  ]
+}

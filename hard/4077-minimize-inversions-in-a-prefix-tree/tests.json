@@ -1,0 +1,12 @@
+{"function": "minInversions",
+  "cases": [
+    {"input": [["bad", "bag", "fig", "fed"], [3, 1, 0, 2]], "output": 2},
+    {"input": [["ab", "ac", "ba", "bc"], [0, 3, 1, 2]], "output": 1},
+    {"input": [["a"], [0]], "output": 0},
+    {"input": [["a", "ab", "abc"], [2, 1, 0]], "output": 3},
+    {"input": [["b", "a"], [0, 1]], "output": 0},
+    {"input": [["ab", "a", "b", "ba"], [3, 0, 2, 1]], "output": 3},
+    {"input": [["abc", "abd", "ab", "ac", "b", "bj", "c"], [6, 3, 0, 5, 1, 2, 4]], "output": 5},
+    {"input": [["j", "ja", "jb", "jc", "jd", "je"], [5, 4, 3, 2, 1, 0]], "output": 5}
+  ]
+}

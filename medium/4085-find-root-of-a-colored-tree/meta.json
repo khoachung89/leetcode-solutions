@@ -1,0 +1,8 @@
+{
+  "id": 4085,
+  "title": "Find Root of a Colored Tree",
+  "slug": "find-root-of-a-colored-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Graph"],
+  "technique": "Orient every edge by the colour step"
+}

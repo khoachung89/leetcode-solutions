@@ -1,0 +1,8 @@
+{
+  "id": 4086,
+  "title": "Minimum Interval Selection to Cover Target Intervals",
+  "slug": "minimum-interval-selection-to-cover-target-intervals",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Merge targets + greedy furthest reach"
+}

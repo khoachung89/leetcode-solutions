@@ -1,0 +1,22 @@
+{"design": true,
+  "cases": [
+    {"ops": ["BusBooking", "toggle", "toggle", "getTotalTime", "getMinTime", "toggle", "toggle", "getTotalTime", "getMinTime"],
+     "args": [[20], ["B3"], ["A3"], [], [], ["C3"], ["D3"], [], []],
+     "output": [null, null, null, 4, 2, null, null, 8, 4]},
+    {"ops": ["BusBooking", "toggle", "toggle", "getTotalTime", "toggle", "toggle", "toggle", "getTotalTime", "getMinTime"],
+     "args": [[10], ["C7"], ["D7"], [], ["D7"], ["C7"], ["D7"], [], []],
+     "output": [null, null, null, 4, null, null, null, 1, 1]},
+    {"ops": ["BusBooking", "getTotalTime", "getMinTime"],
+     "args": [[1], [], []],
+     "output": [null, 0, 0]},
+    {"ops": ["BusBooking", "toggle", "toggle", "getTotalTime", "getMinTime", "toggle", "getTotalTime", "getMinTime"],
+     "args": [[1], ["A1"], ["B1"], [], [], ["A1"], [], []],
+     "output": [null, null, null, 2, 2, null, 1, 1]},
+    {"ops": ["BusBooking", "toggle", "toggle", "getTotalTime", "toggle", "getTotalTime", "getMinTime", "toggle", "getTotalTime", "getMinTime"],
+     "args": [[12], ["C12"], ["D12"], [], ["C12"], [], [], ["C12"], [], []],
+     "output": [null, null, null, 4, null, 3, 1, null, 4, 2]},
+    {"ops": ["BusBooking", "toggle", "toggle", "toggle", "toggle", "getTotalTime", "getMinTime", "toggle", "toggle", "getTotalTime", "getMinTime"],
+     "args": [[100000], ["B100000"], ["A100000"], ["B1"], ["D1"], [], [], ["B100000"], ["A1"], [], []],
+     "output": [null, null, null, null, null, 6, 4, null, null, 8, 4]}
+  ]
+}

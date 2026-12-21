@@ -1,0 +1,8 @@
+{
+  "id": 4084,
+  "title": "Last Visited Cell in a Directional Grid",
+  "slug": "last-visited-cell-in-a-directional-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Simulation with a visited grid"
+}
