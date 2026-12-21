@@ -1,0 +1,12 @@
+{
+  "function": "concatHex36",
+  "cases": [
+    {"input": [13], "output": "A91P1"},
+    {"input": [36], "output": "5101000"},
+    {"input": [1], "output": "11"},
+    {"input": [2], "output": "48"},
+    {"input": [6], "output": "2460"},
+    {"input": [35], "output": "4C9X2Z"},
+    {"input": [1000], "output": "F4240GJDGXS"}
+  ]
+}

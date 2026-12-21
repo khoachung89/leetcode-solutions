@@ -1,0 +1,8 @@
+{
+  "id": 3609,
+  "title": "Minimum Moves to Reach Target in Grid",
+  "slug": "minimum-moves-to-reach-target-in-grid",
+  "difficulty": "Hard",
+  "tags": ["Math"],
+  "technique": "Work backwards from the target (forced reverse moves)"
+}

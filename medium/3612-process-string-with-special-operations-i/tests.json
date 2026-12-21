@@ -1,0 +1,12 @@
+{
+  "function": "processStr",
+  "cases": [
+    {"input": ["a#b%*"], "output": "ba"},
+    {"input": ["z*#"], "output": ""},
+    {"input": ["*%#"], "output": ""},
+    {"input": ["abc"], "output": "abc"},
+    {"input": ["ab%c#"], "output": "bacbac"},
+    {"input": ["cd%#*#"], "output": "dcddcd"},
+    {"input": ["a###"], "output": "aaaaaaaa"}
+  ]
+}

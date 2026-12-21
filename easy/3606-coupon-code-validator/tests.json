@@ -1,0 +1,11 @@
+{
+  "function": "validateCoupons",
+  "cases": [
+    {"input": [["SAVE20", "", "PHARMA5", "SAVE@20"], ["restaurant", "grocery", "pharmacy", "restaurant"], [true, true, true, true]], "output": ["PHARMA5", "SAVE20"]},
+    {"input": [["GROCERY15", "ELECTRONICS_50", "DISCOUNT10"], ["grocery", "electronics", "invalid"], [false, true, true]], "output": ["ELECTRONICS_50"]},
+    {"input": [["a"], ["toys"], [true]], "output": []},
+    {"input": [["X_1"], ["pharmacy"], [false]], "output": []},
+    {"input": [["b", "a", "B", "_", "9", "a b"], ["grocery", "grocery", "grocery", "restaurant", "electronics", "grocery"], [true, true, true, true, true, true]], "output": ["9", "B", "a", "b", "_"]},
+    {"input": [["dup", "dup", "zz", "aa"], ["restaurant", "restaurant", "electronics", "Electronics"], [true, true, true, true]], "output": ["zz", "dup", "dup"]}
+  ]
+}

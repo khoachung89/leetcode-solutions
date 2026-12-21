@@ -1,0 +1,8 @@
+{
+  "id": 3606,
+  "title": "Coupon Code Validator",
+  "slug": "coupon-code-validator",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "String", "Sorting"],
+  "technique": "Filter then sort by (category rank, code)"
+}

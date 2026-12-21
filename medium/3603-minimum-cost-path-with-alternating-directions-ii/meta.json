@@ -1,0 +1,8 @@
+{
+  "id": 3603,
+  "title": "Minimum Cost Path with Alternating Directions II",
+  "slug": "minimum-cost-path-with-alternating-directions-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Grid DP (right/down) with per-cell wait cost"
+}

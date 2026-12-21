@@ -1,0 +1,8 @@
+{
+  "id": 3602,
+  "title": "Hexadecimal and Hexatrigesimal Conversion",
+  "slug": "hexadecimal-and-hexatrigesimal-conversion",
+  "difficulty": "Easy",
+  "tags": ["Math", "String"],
+  "technique": "Base conversion by repeated division"
+}

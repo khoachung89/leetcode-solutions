@@ -1,0 +1,8 @@
+{
+  "id": 3608,
+  "title": "Minimum Time for K Connected Components",
+  "slug": "minimum-time-for-k-connected-components",
+  "difficulty": "Medium",
+  "tags": ["Binary Search", "Union-Find", "Graph Theory", "Sorting"],
+  "technique": "Reverse time: add edges by decreasing time with Union-Find"
+}

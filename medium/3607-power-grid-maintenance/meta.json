@@ -1,0 +1,8 @@
+{
+  "id": 3607,
+  "title": "Power Grid Maintenance",
+  "slug": "power-grid-maintenance",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Union-Find + per-component sorted list with a lazy forward pointer"
+}

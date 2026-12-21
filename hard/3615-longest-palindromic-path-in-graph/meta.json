@@ -1,0 +1,8 @@
+{
+  "id": 3615,
+  "title": "Longest Palindromic Path in Graph",
+  "slug": "longest-palindromic-path-in-graph",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Bit Manipulation", "Graph Theory", "Bitmask"],
+  "technique": "Bitmask state search growing the palindrome from its centre"
+}

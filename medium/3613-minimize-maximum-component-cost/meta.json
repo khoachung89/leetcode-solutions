@@ -1,0 +1,8 @@
+{
+  "id": 3613,
+  "title": "Minimize Maximum Component Cost",
+  "slug": "minimize-maximum-component-cost",
+  "difficulty": "Medium",
+  "tags": ["Binary Search", "Union-Find", "Graph Theory", "Sorting"],
+  "technique": "Kruskal stopped at k components"
+}

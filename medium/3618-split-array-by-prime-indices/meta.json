@@ -1,0 +1,8 @@
+{
+  "id": 3618,
+  "title": "Split Array by Prime Indices",
+  "slug": "split-array-by-prime-indices",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Number Theory"],
+  "technique": "Sieve of Eratosthenes on indexes + signed sum"
+}

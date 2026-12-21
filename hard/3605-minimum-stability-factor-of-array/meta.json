@@ -1,0 +1,8 @@
+{
+  "id": 3605,
+  "title": "Minimum Stability Factor of Array",
+  "slug": "minimum-stability-factor-of-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Binary Search", "Greedy", "Segment Tree", "Number Theory"],
+  "technique": "Binary search on answer + greedy interval stabbing with GCD sparse table"
+}

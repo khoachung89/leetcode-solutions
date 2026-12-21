@@ -1,0 +1,8 @@
+{
+  "id": 3614,
+  "title": "Process String with Special Operations II",
+  "slug": "process-string-with-special-operations-ii",
+  "difficulty": "Hard",
+  "tags": ["String", "Simulation"],
+  "technique": "Track lengths forward, map the index backward"
+}

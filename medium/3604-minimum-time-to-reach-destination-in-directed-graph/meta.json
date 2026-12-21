@@ -1,0 +1,8 @@
+{
+  "id": 3604,
+  "title": "Minimum Time to Reach Destination in Directed Graph",
+  "slug": "minimum-time-to-reach-destination-in-directed-graph",
+  "difficulty": "Medium",
+  "tags": ["Graph Theory", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Dijkstra on earliest arrival time with edge time windows"
+}
