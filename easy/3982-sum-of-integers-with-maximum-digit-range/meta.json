@@ -1,0 +1,8 @@
+{
+  "id": 3982,
+  "title": "Sum of Integers with Maximum Digit Range",
+  "slug": "sum-of-integers-with-maximum-digit-range",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Digit extraction with a running maximum and sum"
+}

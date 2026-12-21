@@ -1,0 +1,8 @@
+{
+  "id": 3981,
+  "title": "Count Distinct Ways to Form Target from Two Strings",
+  "slug": "count-distinct-ways-to-form-target-from-two-strings",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Prefix Sum"],
+  "technique": "3D DP with suffix sums, minus single-string counts"
+}

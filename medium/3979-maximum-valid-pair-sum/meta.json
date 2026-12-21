@@ -1,0 +1,8 @@
+{
+  "id": 3979,
+  "title": "Maximum Valid Pair Sum",
+  "slug": "maximum-valid-pair-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Enumerate the right index with a lagged prefix maximum"
+}

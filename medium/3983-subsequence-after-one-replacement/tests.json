@@ -1,0 +1,15 @@
+{
+  "function": "canMakeSubsequence",
+  "cases": [
+    {"input": ["cat", "chat"], "output": true},
+    {"input": ["plane", "apple"], "output": false},
+    {"input": ["a", "b"], "output": true},
+    {"input": ["ab", "a"], "output": false},
+    {"input": ["abc", "abc"], "output": true},
+    {"input": ["xyz", "abc"], "output": false},
+    {"input": ["abz", "ab"], "output": false},
+    {"input": ["zbc", "abc"], "output": true},
+    {"input": ["axc", "abc"], "output": true},
+    {"input": ["aaab", "abab"], "output": true}
+  ]
+}
