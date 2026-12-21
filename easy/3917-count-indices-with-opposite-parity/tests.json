@@ -1,0 +1,10 @@
+{
+  "function": "countOppositeParity",
+  "cases": [
+    {"input": [[1, 2, 3, 4]], "output": [2, 1, 1, 0]},
+    {"input": [[1]], "output": [0]},
+    {"input": [[2, 4, 6]], "output": [0, 0, 0]},
+    {"input": [[1, 1, 2, 2]], "output": [2, 2, 0, 0]},
+    {"input": [[100, 99, 100, 99]], "output": [2, 1, 1, 0]}
+  ]
+}

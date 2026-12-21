@@ -1,0 +1,8 @@
+{
+  "id": 3914,
+  "title": "Minimum Operations to Make Array Non Decreasing",
+  "slug": "minimum-operations-to-make-array-non-decreasing",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Sum of drops in the difference array"
+}

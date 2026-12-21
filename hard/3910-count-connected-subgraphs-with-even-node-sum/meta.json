@@ -1,0 +1,8 @@
+{
+  "id": 3910,
+  "title": "Count Connected Subgraphs with Even Node Sum",
+  "slug": "count-connected-subgraphs-with-even-node-sum",
+  "difficulty": "Hard",
+  "tags": ["Array", "Bit Manipulation", "Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory", "Enumeration"],
+  "technique": "Subset enumeration with bitmask flood fill"
+}

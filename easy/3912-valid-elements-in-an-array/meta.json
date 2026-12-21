@@ -1,0 +1,8 @@
+{
+  "id": 3912,
+  "title": "Valid Elements in an Array",
+  "slug": "valid-elements-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Prefix and suffix maximum"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3915,
+  "title": "Maximum Sum of Alternating Subsequence With Distance at Least K",
+  "slug": "maximum-sum-of-alternating-subsequence-with-distance-at-least-k",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Segment Tree"],
+  "technique": "Up/down DP with Fenwick prefix maximum over values"
+}

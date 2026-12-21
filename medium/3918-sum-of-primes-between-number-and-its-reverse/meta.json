@@ -1,0 +1,8 @@
+{
+  "id": 3918,
+  "title": "Sum of Primes Between Number and Its Reverse",
+  "slug": "sum-of-primes-between-number-and-its-reverse",
+  "difficulty": "Medium",
+  "tags": ["Math", "Number Theory"],
+  "technique": "Digit reversal and sieve of Eratosthenes"
+}
