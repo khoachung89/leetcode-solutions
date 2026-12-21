@@ -1,0 +1,8 @@
+{
+  "id": 3941,
+  "title": "Password Strength",
+  "slug": "password-strength",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String"],
+  "technique": "Set of distinct characters"
+}

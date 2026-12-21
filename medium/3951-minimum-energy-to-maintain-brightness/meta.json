@@ -1,0 +1,8 @@
+{
+  "id": 3951,
+  "title": "Minimum Energy to Maintain Brightness",
+  "slug": "minimum-energy-to-maintain-brightness",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting"],
+  "technique": "Bulbs per unit times merged interval length"
+}

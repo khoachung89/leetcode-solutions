@@ -1,0 +1,8 @@
+{
+  "id": 3943,
+  "title": "Number of Pairs After Increment",
+  "slug": "number-of-pairs-after-increment",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Divide and Conquer", "Counting"],
+  "technique": "Sqrt decomposition with per-block hash counts and lazy add"
+}

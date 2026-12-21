@@ -1,0 +1,12 @@
+{
+  "function": "passwordStrength",
+  "cases": [
+    {"input": ["aA1!"], "output": 11},
+    {"input": ["bbB11#"], "output": 11},
+    {"input": ["a"], "output": 1},
+    {"input": ["$$$$"], "output": 5},
+    {"input": ["!@#$"], "output": 20},
+    {"input": ["aaaaZZZZ9999"], "output": 6},
+    {"input": ["abcABC0123"], "output": 21}
+  ]
+}

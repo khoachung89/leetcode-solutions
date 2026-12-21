@@ -1,0 +1,14 @@
+{
+  "function": "consecutiveSetBits",
+  "cases": [
+    {"input": [6], "output": true},
+    {"input": [5], "output": false},
+    {"input": [0], "output": false},
+    {"input": [1], "output": false},
+    {"input": [3], "output": true},
+    {"input": [7], "output": false},
+    {"input": [27], "output": false},
+    {"input": [13], "output": true},
+    {"input": [100000], "output": false}
+  ]
+}
