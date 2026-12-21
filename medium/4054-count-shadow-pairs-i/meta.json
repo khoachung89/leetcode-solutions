@@ -1,0 +1,8 @@
+{
+  "id": 4054,
+  "title": "Count Shadow Pairs I",
+  "slug": "count-shadow-pairs-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Monotonic Stack"],
+  "technique": "Next smaller element with a monotonic stack"
+}

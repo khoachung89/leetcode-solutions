@@ -1,0 +1,8 @@
+{
+  "id": 4048,
+  "title": "Count Values With Equally Spaced Occurrences I",
+  "slug": "count-values-with-equally-spaced-occurrences-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Group indices by value"
+}

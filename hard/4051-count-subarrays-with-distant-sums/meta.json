@@ -1,0 +1,8 @@
+{
+  "id": 4051,
+  "title": "Count Subarrays with Distant Sums",
+  "slug": "count-subarrays-with-distant-sums",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Binary Indexed Tree", "Segment Tree", "Prefix Sum"],
+  "technique": "Prefix sums with a Fenwick tree over ranks"
+}

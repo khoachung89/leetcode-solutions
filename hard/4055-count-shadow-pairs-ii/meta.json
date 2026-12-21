@@ -1,0 +1,8 @@
+{
+  "id": 4055,
+  "title": "Count Shadow Pairs II",
+  "slug": "count-shadow-pairs-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Divide and Conquer", "Stack", "Binary Indexed Tree", "Segment Tree", "Sorting", "Monotonic Stack"],
+  "technique": "Divide and conquer with a Fenwick tree (empty-rectangle pairs)"
+}

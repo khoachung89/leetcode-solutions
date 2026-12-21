@@ -1,0 +1,8 @@
+{
+  "id": 4056,
+  "title": "Number of Intersecting Interval Pairs I",
+  "slug": "number-of-intersecting-interval-pairs-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Binary Search", "Sorting", "Enumeration"],
+  "technique": "Check every pair"
+}

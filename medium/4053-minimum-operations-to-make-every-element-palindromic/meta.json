@@ -1,0 +1,8 @@
+{
+  "id": 4053,
+  "title": "Minimum Operations to Make Every Element Palindromic",
+  "slug": "minimum-operations-to-make-every-element-palindromic",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Precomputed palindromes split by parity + binary search"
+}

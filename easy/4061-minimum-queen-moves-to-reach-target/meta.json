@@ -1,0 +1,8 @@
+{
+  "id": 4061,
+  "title": "Minimum Queen Moves to Reach Target",
+  "slug": "minimum-queen-moves-to-reach-target",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Case analysis on row, column and diagonal"
+}

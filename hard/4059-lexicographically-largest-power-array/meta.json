@@ -1,0 +1,8 @@
+{
+  "id": 4059,
+  "title": "Lexicographically Largest Power Array",
+  "slug": "lexicographically-largest-power-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Bit Manipulation"],
+  "technique": "Greedy block refinement from the highest bit"
+}
