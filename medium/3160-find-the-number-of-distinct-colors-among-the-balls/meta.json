@@ -1,0 +1,8 @@
+{
+  "id": 3160,
+  "title": "Find the Number of Distinct Colors Among the Balls",
+  "slug": "find-the-number-of-distinct-colors-among-the-balls",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Simulation"],
+  "technique": "Two hash maps with color counts"
+}

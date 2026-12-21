@@ -1,0 +1,8 @@
+{
+  "id": 3152,
+  "title": "Special Array II",
+  "slug": "special-array-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Prefix Sum"],
+  "technique": "Prefix count of same-parity neighbours"
+}

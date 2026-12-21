@@ -1,0 +1,8 @@
+{
+  "id": 3159,
+  "title": "Find Occurrences of an Element in an Array",
+  "slug": "find-occurrences-of-an-element-in-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Precomputed occurrence index list"
+}

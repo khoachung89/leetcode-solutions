@@ -1,0 +1,8 @@
+{
+  "id": 3153,
+  "title": "Sum of Digit Differences of All Pairs",
+  "slug": "sum-of-digit-differences-of-all-pairs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Counting"],
+  "technique": "Per-digit-position counting"
+}

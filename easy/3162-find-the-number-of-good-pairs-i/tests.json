@@ -1,0 +1,11 @@
+{
+  "function": "numberOfPairs",
+  "cases": [
+    {"input": [[1, 3, 4], [1, 3, 4], 1], "output": 5},
+    {"input": [[1, 2, 4, 12], [2, 4], 3], "output": 2},
+    {"input": [[1], [1], 1], "output": 1},
+    {"input": [[5, 7], [50], 50], "output": 0},
+    {"input": [[6, 6, 6], [1, 2, 3, 6], 1], "output": 12},
+    {"input": [[50, 25, 10], [5, 1], 5], "output": 5}
+  ]
+}
