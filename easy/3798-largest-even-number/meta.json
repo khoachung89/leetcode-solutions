@@ -1,0 +1,8 @@
+{
+  "id": 3798,
+  "title": "Largest Even Number",
+  "slug": "largest-even-number",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Cut after the last even digit"
+}

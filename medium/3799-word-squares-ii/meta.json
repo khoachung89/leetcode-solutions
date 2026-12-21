@@ -1,0 +1,8 @@
+{
+  "id": 3799,
+  "title": "Word Squares II",
+  "slug": "word-squares-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Backtracking", "Sorting", "Enumeration"],
+  "technique": "Enumerate ordered quadruples of distinct words"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3784,
+  "title": "Minimum Deletion Cost to Make All Characters Equal",
+  "slug": "minimum-deletion-cost-to-make-all-characters-equal",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Enumeration"],
+  "technique": "Total cost minus the largest per-character cost sum"
+}

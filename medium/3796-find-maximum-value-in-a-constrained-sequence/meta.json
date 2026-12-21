@@ -1,0 +1,8 @@
+{
+  "id": 3796,
+  "title": "Find Maximum Value in a Constrained Sequence",
+  "slug": "find-maximum-value-in-a-constrained-sequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Forward and backward upper-bound passes"
+}

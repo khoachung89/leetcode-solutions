@@ -1,0 +1,8 @@
+{
+  "id": 3791,
+  "title": "Number of Balanced Integers in a Range",
+  "slug": "number-of-balanced-integers-in-a-range",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming"],
+  "technique": "Digit DP on alternating digit sum"
+}

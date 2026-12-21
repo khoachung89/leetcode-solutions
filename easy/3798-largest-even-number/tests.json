@@ -1,0 +1,12 @@
+{
+  "function": "largestEven",
+  "cases": [
+    {"input": ["1112"], "output": "1112"},
+    {"input": ["221"], "output": "22"},
+    {"input": ["1"], "output": ""},
+    {"input": ["2"], "output": "2"},
+    {"input": ["111"], "output": ""},
+    {"input": ["2111"], "output": "2"},
+    {"input": ["1212111"], "output": "1212"}
+  ]
+}

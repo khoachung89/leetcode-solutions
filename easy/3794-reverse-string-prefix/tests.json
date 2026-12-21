@@ -1,0 +1,11 @@
+{
+  "function": "reversePrefix",
+  "cases": [
+    {"input": ["abcd", 2], "output": "bacd"},
+    {"input": ["xyz", 3], "output": "zyx"},
+    {"input": ["hey", 1], "output": "hey"},
+    {"input": ["a", 1], "output": "a"},
+    {"input": ["racecar", 7], "output": "racecar"},
+    {"input": ["abcdef", 5], "output": "edcbaf"}
+  ]
+}
