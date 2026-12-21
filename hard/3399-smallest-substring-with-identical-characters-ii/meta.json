@@ -1,0 +1,8 @@
+{
+  "id": 3399,
+  "title": "Smallest Substring With Identical Characters II",
+  "slug": "smallest-substring-with-identical-characters-ii",
+  "difficulty": "Hard",
+  "tags": ["String", "Binary Search"],
+  "technique": "Binary search on the answer, run splitting"
+}

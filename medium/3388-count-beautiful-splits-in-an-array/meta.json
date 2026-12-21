@@ -1,0 +1,8 @@
+{
+  "id": 3388,
+  "title": "Count Beautiful Splits in an Array",
+  "slug": "count-beautiful-splits-in-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Z-function plus rolling LCP rows"
+}

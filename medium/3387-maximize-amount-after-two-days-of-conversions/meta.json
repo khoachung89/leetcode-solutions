@@ -1,0 +1,8 @@
+{
+  "id": 3387,
+  "title": "Maximize Amount After Two Days of Conversions",
+  "slug": "maximize-amount-after-two-days-of-conversions",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Depth-First Search", "Breadth-First Search", "Graph Theory"],
+  "technique": "DFS conversion rates per day, combine through a shared currency"
+}

@@ -1,0 +1,11 @@
+{
+  "function": "countSubarrays",
+  "cases": [
+    {"input": [[1, 2, 1, 4, 1]], "output": 1},
+    {"input": [[1, 1, 1]], "output": 0},
+    {"input": [[0, 0, 0]], "output": 1},
+    {"input": [[-1, -4, -1]], "output": 1},
+    {"input": [[1, 4, 1, 4, 1]], "output": 2},
+    {"input": [[100, -100, -50]], "output": 0}
+  ]
+}

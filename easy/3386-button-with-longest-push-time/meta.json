@@ -1,0 +1,8 @@
+{
+  "id": 3386,
+  "title": "Button with Longest Push Time",
+  "slug": "button-with-longest-push-time",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Single pass over consecutive time differences"
+}
