@@ -1,0 +1,8 @@
+{
+  "id": 3316,
+  "title": "Find Maximum Removals From Source String",
+  "slug": "find-maximum-removals-from-source-string",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Two Pointers", "String", "Dynamic Programming"],
+  "technique": "Subsequence DP over source with removal counts"
+}

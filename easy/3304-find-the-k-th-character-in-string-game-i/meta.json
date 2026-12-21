@@ -1,0 +1,8 @@
+{
+  "id": 3304,
+  "title": "Find the K-th Character in String Game I",
+  "slug": "find-the-k-th-character-in-string-game-i",
+  "difficulty": "Easy",
+  "tags": ["Math", "Bit Manipulation", "Recursion", "Simulation"],
+  "technique": "Popcount of k - 1"
+}

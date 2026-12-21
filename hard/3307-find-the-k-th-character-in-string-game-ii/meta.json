@@ -1,0 +1,8 @@
+{
+  "id": 3307,
+  "title": "Find the K-th Character in String Game II",
+  "slug": "find-the-k-th-character-in-string-game-ii",
+  "difficulty": "Hard",
+  "tags": ["Math", "Bit Manipulation", "Recursion"],
+  "technique": "Binary digits of k - 1 select the shifting operations"
+}

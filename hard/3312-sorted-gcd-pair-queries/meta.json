@@ -1,0 +1,8 @@
+{
+  "id": 3312,
+  "title": "Sorted GCD Pair Queries",
+  "slug": "sorted-gcd-pair-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Binary Search", "Combinatorics", "Counting", "Number Theory", "Prefix Sum", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Exact-gcd pair counts by inclusion-exclusion over multiples, prefix sums and binary search"
+}

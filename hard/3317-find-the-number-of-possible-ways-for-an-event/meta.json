@@ -1,0 +1,8 @@
+{
+  "id": 3317,
+  "title": "Find the Number of Possible Ways for an Event",
+  "slug": "find-the-number-of-possible-ways-for-an-event",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Combinatorics"],
+  "technique": "Surjection DP with binomials and powers of y"
+}
