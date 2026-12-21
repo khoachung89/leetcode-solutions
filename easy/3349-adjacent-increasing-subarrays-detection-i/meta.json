@@ -1,0 +1,8 @@
+{
+  "id": 3349,
+  "title": "Adjacent Increasing Subarrays Detection I",
+  "slug": "adjacent-increasing-subarrays-detection-i",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Increasing run lengths"
+}

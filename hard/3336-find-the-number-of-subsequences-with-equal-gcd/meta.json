@@ -1,0 +1,8 @@
+{
+  "id": 3336,
+  "title": "Find the Number of Subsequences With Equal GCD",
+  "slug": "find-the-number-of-subsequences-with-equal-gcd",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Number Theory", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "DP over pairs of running GCDs"
+}

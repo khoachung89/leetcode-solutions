@@ -1,0 +1,8 @@
+{
+  "id": 3335,
+  "title": "Total Characters in String After Transformations I",
+  "slug": "total-characters-in-string-after-transformations-i",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "String", "Dynamic Programming", "Counting"],
+  "technique": "Count DP over 26 letters"
+}

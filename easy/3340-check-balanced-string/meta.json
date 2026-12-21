@@ -1,0 +1,8 @@
+{
+  "id": 3340,
+  "title": "Check Balanced String",
+  "slug": "check-balanced-string",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Alternating digit sum"
+}

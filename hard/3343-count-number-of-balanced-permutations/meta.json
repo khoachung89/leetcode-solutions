@@ -1,0 +1,8 @@
+{
+  "id": 3343,
+  "title": "Count Number of Balanced Permutations",
+  "slug": "count-number-of-balanced-permutations",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Dynamic Programming", "Combinatorics"],
+  "technique": "Knapsack DP with multinomial counting"
+}

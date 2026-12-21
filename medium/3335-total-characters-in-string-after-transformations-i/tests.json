@@ -1,0 +1,12 @@
+{
+  "function": "lengthAfterTransformations",
+  "cases": [
+    {"input": ["abcyy", 2], "output": 7},
+    {"input": ["azbk", 1], "output": 5},
+    {"input": ["z", 1], "output": 2},
+    {"input": ["a", 1], "output": 1},
+    {"input": ["z", 27], "output": 4},
+    {"input": ["zzzz", 100000], "output": 281132931},
+    {"input": ["leetcode", 1000], "output": 279226797}
+  ]
+}
