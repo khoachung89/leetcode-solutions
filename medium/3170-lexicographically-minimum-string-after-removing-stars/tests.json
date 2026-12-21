@@ -1,0 +1,13 @@
+{
+  "function": "clearStars",
+  "cases": [
+    {"input": ["aaba*"], "output": "aab"},
+    {"input": ["abc"], "output": "abc"},
+    {"input": ["a*"], "output": ""},
+    {"input": ["z"], "output": "z"},
+    {"input": ["dcba**"], "output": "dc"},
+    {"input": ["bab*a*"], "output": "bb"},
+    {"input": ["ab*c*d"], "output": "cd"},
+    {"input": ["aa*a*b*"], "output": "b"}
+  ]
+}

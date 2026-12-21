@@ -1,0 +1,8 @@
+{
+  "id": 3171,
+  "title": "Find Subarray With Bitwise OR Closest to K",
+  "slug": "find-subarray-with-bitwise-or-closest-to-k",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Bit Manipulation", "Segment Tree"],
+  "technique": "Distinct OR values of subarrays ending at each index"
+}

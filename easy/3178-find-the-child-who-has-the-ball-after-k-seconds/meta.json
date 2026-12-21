@@ -1,0 +1,8 @@
+{
+  "id": 3178,
+  "title": "Find the Child Who Has the Ball After K Seconds",
+  "slug": "find-the-child-who-has-the-ball-after-k-seconds",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Reduce modulo the round-trip period"
+}

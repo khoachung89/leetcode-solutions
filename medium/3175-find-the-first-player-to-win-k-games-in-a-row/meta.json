@@ -1,0 +1,8 @@
+{
+  "id": 3175,
+  "title": "Find The First Player to win K Games in a Row",
+  "slug": "find-the-first-player-to-win-k-games-in-a-row",
+  "difficulty": "Medium",
+  "tags": ["Array", "Simulation"],
+  "technique": "One-pass champion simulation"
+}
