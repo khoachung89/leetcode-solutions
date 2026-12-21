@@ -1,0 +1,8 @@
+{
+  "id": 3584,
+  "title": "Maximum Product of First and Last Elements of a Subsequence",
+  "slug": "maximum-product-of-first-and-last-elements-of-a-subsequence",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers"],
+  "technique": "Prefix min and max at distance m - 1"
+}

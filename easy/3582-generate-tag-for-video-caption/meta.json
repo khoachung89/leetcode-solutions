@@ -1,0 +1,8 @@
+{
+  "id": 3582,
+  "title": "Generate Tag for Video Caption",
+  "slug": "generate-tag-for-video-caption",
+  "difficulty": "Easy",
+  "tags": ["String", "Simulation"],
+  "technique": "String building and filtering"
+}

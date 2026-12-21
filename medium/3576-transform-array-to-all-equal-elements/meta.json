@@ -1,0 +1,8 @@
+{
+  "id": 3576,
+  "title": "Transform Array to All Equal Elements",
+  "slug": "transform-array-to-all-equal-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy left-to-right pair flips for each target"
+}

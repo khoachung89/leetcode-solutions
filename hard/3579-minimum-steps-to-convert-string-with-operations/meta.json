@@ -1,0 +1,8 @@
+{
+  "id": 3579,
+  "title": "Minimum Steps to Convert String with Operations",
+  "slug": "minimum-steps-to-convert-string-with-operations",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Partition DP with swap-pair counting per segment"
+}

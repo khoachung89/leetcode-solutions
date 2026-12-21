@@ -1,0 +1,8 @@
+{
+  "id": 3573,
+  "title": "Best Time to Buy and Sell Stock V",
+  "slug": "best-time-to-buy-and-sell-stock-v",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "State DP: free / long / short per transaction count"
+}

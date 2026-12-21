@@ -1,0 +1,15 @@
+{
+  "function": "minOperations",
+  "cases": [
+    {"input": ["abcdf", "dacbe"], "output": 4},
+    {"input": ["abceded", "baecfef"], "output": 4},
+    {"input": ["abcdef", "fedabc"], "output": 2},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["a", "b"], "output": 1},
+    {"input": ["ab", "ba"], "output": 1},
+    {"input": ["abc", "abc"], "output": 0},
+    {"input": ["abcd", "dcba"], "output": 1},
+    {"input": ["aabb", "bbaa"], "output": 1},
+    {"input": ["zzzz", "yyyy"], "output": 4}
+  ]
+}

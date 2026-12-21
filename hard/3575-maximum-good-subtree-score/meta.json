@@ -1,0 +1,8 @@
+{
+  "id": 3575,
+  "title": "Maximum Good Subtree Score",
+  "slug": "maximum-good-subtree-score",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Tree", "Depth-First Search", "Bitmask"],
+  "technique": "Tree DP over digit bitmasks with submask merging"
+}

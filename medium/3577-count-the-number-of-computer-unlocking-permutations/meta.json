@@ -1,0 +1,8 @@
+{
+  "id": 3577,
+  "title": "Count the Number of Computer Unlocking Permutations",
+  "slug": "count-the-number-of-computer-unlocking-permutations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Brainteaser", "Combinatorics"],
+  "technique": "Brainteaser: every computer must beat computer 0, answer (n-1)!"
+}
