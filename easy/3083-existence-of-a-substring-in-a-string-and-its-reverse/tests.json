@@ -1,0 +1,13 @@
+{
+  "function": "isSubstringPresent",
+  "cases": [
+    {"input": ["leetcode"], "output": true},
+    {"input": ["abcba"], "output": true},
+    {"input": ["abcd"], "output": false},
+    {"input": ["a"], "output": false},
+    {"input": ["aa"], "output": true},
+    {"input": ["ab"], "output": false},
+    {"input": ["abxba"], "output": true},
+    {"input": ["zyxwv"], "output": false}
+  ]
+}

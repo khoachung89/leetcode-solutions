@@ -1,0 +1,8 @@
+{
+  "id": 3077,
+  "title": "Maximum Strength of K Disjoint Subarrays",
+  "slug": "maximum-strength-of-k-disjoint-subarrays",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "DP over subarray count with open/closed states"
+}

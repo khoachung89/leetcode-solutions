@@ -1,0 +1,13 @@
+{
+  "function": "minimumDeletions",
+  "cases": [
+    {"input": ["aabcaba", 0], "output": 3},
+    {"input": ["dabdcbdcdcd", 2], "output": 2},
+    {"input": ["aaabaaa", 2], "output": 1},
+    {"input": ["a", 0], "output": 0},
+    {"input": ["abc", 0], "output": 0},
+    {"input": ["aaaaab", 100000], "output": 0},
+    {"input": ["aaaaabbc", 1], "output": 3},
+    {"input": ["zzzzzzzzzz", 0], "output": 0}
+  ]
+}

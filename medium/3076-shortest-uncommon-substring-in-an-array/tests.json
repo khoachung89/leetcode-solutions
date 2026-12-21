@@ -1,0 +1,12 @@
+{
+  "function": "shortestSubstrings",
+  "cases": [
+    {"input": [["cab", "ad", "bad", "c"]], "output": ["ab", "", "ba", ""]},
+    {"input": [["abc", "bcd", "abcd"]], "output": ["", "", "abcd"]},
+    {"input": [["a", "b"]], "output": ["a", "b"]},
+    {"input": [["aa", "aa"]], "output": ["", ""]},
+    {"input": [["zyx", "xyz"]], "output": ["yx", "xy"]},
+    {"input": [["abab", "ba", "ab"]], "output": ["aba", "", ""]},
+    {"input": [["dcba", "a", "b", "c", "d"]], "output": ["ba", "", "", "", ""]}
+  ]
+}

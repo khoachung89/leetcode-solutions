@@ -1,0 +1,8 @@
+{
+  "id": 3081,
+  "title": "Replace Question Marks in String to Minimize Its Value",
+  "slug": "replace-question-marks-in-string-to-minimize-its-value",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Greedy", "Sorting", "Heap (Priority Queue)", "Counting"],
+  "technique": "Greedy least-frequent letter, then sort"
+}

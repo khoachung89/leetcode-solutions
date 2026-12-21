@@ -1,0 +1,8 @@
+{
+  "id": 3083,
+  "title": "Existence of a Substring in a String and Its Reverse",
+  "slug": "existence-of-a-substring-in-a-string-and-its-reverse",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Hash set of adjacent pairs"
+}

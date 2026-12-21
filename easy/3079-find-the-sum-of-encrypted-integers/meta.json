@@ -1,0 +1,8 @@
+{
+  "id": 3079,
+  "title": "Find the Sum of Encrypted Integers",
+  "slug": "find-the-sum-of-encrypted-integers",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Digit manipulation"
+}

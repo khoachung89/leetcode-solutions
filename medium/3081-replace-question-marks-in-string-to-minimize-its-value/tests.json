@@ -1,0 +1,12 @@
+{
+  "function": "minimizeStringValue",
+  "cases": [
+    {"input": ["???"], "output": "abc"},
+    {"input": ["a?a?"], "output": "abac"},
+    {"input": ["abc"], "output": "abc"},
+    {"input": ["?"], "output": "a"},
+    {"input": ["b??"], "output": "bac"},
+    {"input": ["??????????????????????????????"], "output": "aabbccddefghijklmnopqrstuvwxyz"},
+    {"input": ["abcdefghijklmnopqrstuvwxy??"], "output": "abcdefghijklmnopqrstuvwxyaz"}
+  ]
+}
