@@ -1,0 +1,13 @@
+{
+  "function": "hasMatch",
+  "cases": [
+    {"input": ["leetcode", "ee*e"], "output": true},
+    {"input": ["car", "c*v"], "output": false},
+    {"input": ["luck", "u*"], "output": true},
+    {"input": ["a", "*"], "output": true},
+    {"input": ["abc", "*c"], "output": true},
+    {"input": ["abc", "abc*"], "output": true},
+    {"input": ["aba", "ab*ab"], "output": false},
+    {"input": ["xyabzab", "ab*ab"], "output": true}
+  ]
+}

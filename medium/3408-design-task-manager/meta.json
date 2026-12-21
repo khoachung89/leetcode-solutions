@@ -1,0 +1,8 @@
+{
+  "id": 3408,
+  "title": "Design Task Manager",
+  "slug": "design-task-manager",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Design", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Max-heap with lazy deletion checked against a hash map"
+}

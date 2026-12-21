@@ -1,0 +1,8 @@
+{
+  "id": 3404,
+  "title": "Count Special Subsequences",
+  "slug": "count-special-subsequences",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Enumeration"],
+  "technique": "Count reduced ratios of the left pair, look them up from the right pair"
+}

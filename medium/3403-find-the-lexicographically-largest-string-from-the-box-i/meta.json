@@ -1,0 +1,8 @@
+{
+  "id": 3403,
+  "title": "Find the Lexicographically Largest String From the Box I",
+  "slug": "find-the-lexicographically-largest-string-from-the-box-i",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Enumeration"],
+  "technique": "Longest allowed piece from every start, keep the maximum"
+}

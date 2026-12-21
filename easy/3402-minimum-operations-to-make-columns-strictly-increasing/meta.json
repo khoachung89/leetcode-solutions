@@ -1,0 +1,8 @@
+{
+  "id": 3402,
+  "title": "Minimum Operations to Make Columns Strictly Increasing",
+  "slug": "minimum-operations-to-make-columns-strictly-increasing",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Matrix"],
+  "technique": "Greedy: raise each cell to just above the one above it"
+}

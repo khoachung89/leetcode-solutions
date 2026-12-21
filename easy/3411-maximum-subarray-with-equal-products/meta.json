@@ -1,0 +1,8 @@
+{
+  "id": 3411,
+  "title": "Maximum Subarray With Equal Products",
+  "slug": "maximum-subarray-with-equal-products",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Sliding Window", "Enumeration", "Number Theory"],
+  "technique": "Enumerate subarrays with running gcd, lcm and product, stop when the product is too big"
+}

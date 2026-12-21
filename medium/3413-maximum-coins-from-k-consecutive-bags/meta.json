@@ -1,0 +1,8 @@
+{
+  "id": 3413,
+  "title": "Maximum Coins From K Consecutive Bags",
+  "slug": "maximum-coins-from-k-consecutive-bags",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy", "Sliding Window", "Sorting", "Prefix Sum"],
+  "technique": "Sliding window anchored at segment ends, run on the line and its mirror"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3417,
+  "title": "Zigzag Grid Traversal With Skip",
+  "slug": "zigzag-grid-traversal-with-skip",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Simulate the snake order with one global take/skip flag"
+}

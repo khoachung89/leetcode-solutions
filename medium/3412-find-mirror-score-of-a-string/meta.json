@@ -1,0 +1,8 @@
+{
+  "id": 3412,
+  "title": "Find Mirror Score of a String",
+  "slug": "find-mirror-score-of-a-string",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Stack", "Simulation"],
+  "technique": "One stack of unmarked indexes per letter"
+}

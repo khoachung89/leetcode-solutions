@@ -1,0 +1,12 @@
+{
+  "function": "answerString",
+  "cases": [
+    {"input": ["dbca", 2], "output": "dbc"},
+    {"input": ["gggg", 4], "output": "g"},
+    {"input": ["abc", 1], "output": "abc"},
+    {"input": ["abz", 2], "output": "z"},
+    {"input": ["zazb", 2], "output": "zb"},
+    {"input": ["aaab", 3], "output": "b"},
+    {"input": ["bab", 2], "output": "ba"}
+  ]
+}

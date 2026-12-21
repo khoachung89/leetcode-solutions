@@ -1,0 +1,8 @@
+{
+  "id": 3410,
+  "title": "Maximize Subarray Sum After Removing All Occurrences of One Element",
+  "slug": "maximize-subarray-sum-after-removing-all-occurrences-of-one-element",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Divide and Conquer", "Dynamic Programming", "Segment Tree", "Prefix Sum"],
+  "technique": "Segment tree of max-subarray nodes; zero out each negative value in turn"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3409,
+  "title": "Longest Subsequence With Decreasing Adjacent Difference",
+  "slug": "longest-subsequence-with-decreasing-adjacent-difference",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP over (last value, last difference) with suffix maxima"
+}
