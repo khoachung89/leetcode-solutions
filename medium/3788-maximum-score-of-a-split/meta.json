@@ -1,0 +1,8 @@
+{
+  "id": 3788,
+  "title": "Maximum Score of a Split",
+  "slug": "maximum-score-of-a-split",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Prefix sums with a suffix minimum"
+}

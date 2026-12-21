@@ -1,0 +1,8 @@
+{
+  "id": 3790,
+  "title": "Smallest All-Ones Multiple",
+  "slug": "smallest-all-ones-multiple",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math"],
+  "technique": "Remainder iteration with pigeonhole bound"
+}

@@ -1,0 +1,10 @@
+{
+  "function": "wordSquares",
+  "cases": [
+    {"input": [["able", "area", "echo", "also"]], "output": [["able", "area", "echo", "also"], ["area", "able", "also", "echo"]]},
+    {"input": [["code", "cafe", "eden", "edge"]], "output": []},
+    {"input": [["aaaa", "bbbb", "cccc", "dddd"]], "output": []},
+    {"input": [["abba", "acca", "adda", "aeea"]], "output": [["abba", "acca", "adda", "aeea"], ["abba", "acca", "aeea", "adda"], ["abba", "adda", "acca", "aeea"], ["abba", "adda", "aeea", "acca"], ["abba", "aeea", "acca", "adda"], ["abba", "aeea", "adda", "acca"], ["acca", "abba", "adda", "aeea"], ["acca", "abba", "aeea", "adda"], ["acca", "adda", "abba", "aeea"], ["acca", "adda", "aeea", "abba"], ["acca", "aeea", "abba", "adda"], ["acca", "aeea", "adda", "abba"], ["adda", "abba", "acca", "aeea"], ["adda", "abba", "aeea", "acca"], ["adda", "acca", "abba", "aeea"], ["adda", "acca", "aeea", "abba"], ["adda", "aeea", "abba", "acca"], ["adda", "aeea", "acca", "abba"], ["aeea", "abba", "acca", "adda"], ["aeea", "abba", "adda", "acca"], ["aeea", "acca", "abba", "adda"], ["aeea", "acca", "adda", "abba"], ["aeea", "adda", "abba", "acca"], ["aeea", "adda", "acca", "abba"]]},
+    {"input": [["bxxb", "axxb", "byya", "bzza", "axxa"]], "output": [["bxxb", "byya", "bzza", "axxa"], ["bxxb", "bzza", "byya", "axxa"], ["byya", "bxxb", "axxa", "bzza"], ["bzza", "bxxb", "axxa", "byya"]]}
+  ]
+}

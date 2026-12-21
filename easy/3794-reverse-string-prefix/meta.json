@@ -1,0 +1,8 @@
+{
+  "id": 3794,
+  "title": "Reverse String Prefix",
+  "slug": "reverse-string-prefix",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Two-pointer reversal of a prefix"
+}

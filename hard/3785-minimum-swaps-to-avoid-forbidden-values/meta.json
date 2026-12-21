@@ -1,0 +1,8 @@
+{
+  "id": 3785,
+  "title": "Minimum Swaps to Avoid Forbidden Values",
+  "slug": "minimum-swaps-to-avoid-forbidden-values",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Greedy", "Counting"],
+  "technique": "Hall-type feasibility check plus pairing of fixed points"
+}

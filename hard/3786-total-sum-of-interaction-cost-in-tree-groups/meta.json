@@ -1,0 +1,8 @@
+{
+  "id": 3786,
+  "title": "Total Sum of Interaction Cost in Tree Groups",
+  "slug": "total-sum-of-interaction-cost-in-tree-groups",
+  "difficulty": "Hard",
+  "tags": ["Array", "Tree", "Depth-First Search"],
+  "technique": "Edge contribution with per-group subtree counts"
+}

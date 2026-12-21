@@ -1,0 +1,8 @@
+{
+  "id": 3789,
+  "title": "Minimum Cost to Acquire Required Items",
+  "slug": "minimum-cost-to-acquire-required-items",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Try the breakpoints of a piecewise-linear cost"
+}
