@@ -1,0 +1,8 @@
+{
+  "id": 4116,
+  "title": "Assign Umbrella on Rainy Days",
+  "slug": "assign-umbrella-on-rainy-days",
+  "difficulty": "Easy",
+  "tags": [],
+  "technique": "Day-by-day simulation with two counters"
+}

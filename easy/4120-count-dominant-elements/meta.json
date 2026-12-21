@@ -1,0 +1,8 @@
+{
+  "id": 4120,
+  "title": "Count Dominant Elements",
+  "slug": "count-dominant-elements",
+  "difficulty": "Easy",
+  "tags": [],
+  "technique": "Single pass, compare without division"
+}

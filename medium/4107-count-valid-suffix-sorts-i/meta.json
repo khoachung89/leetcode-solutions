@@ -1,0 +1,8 @@
+{
+  "id": 4107,
+  "title": "Count Valid Suffix Sorts I",
+  "slug": "count-valid-suffix-sorts-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Common prefix plus sorted-suffix bound"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 4113,
+  "title": "Game of Divisible Sums",
+  "slug": "game-of-divisible-sums",
+  "difficulty": "Medium",
+  "tags": [],
+  "technique": "Minimax DP on the score difference"
+}

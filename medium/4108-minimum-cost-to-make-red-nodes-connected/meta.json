@@ -1,0 +1,8 @@
+{
+  "id": 4108,
+  "title": "Minimum Cost to Make Red Nodes Connected",
+  "slug": "minimum-cost-to-make-red-nodes-connected",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Tree", "Depth-First Search"],
+  "technique": "Tree DP over the topmost red node"
+}

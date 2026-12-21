@@ -1,0 +1,14 @@
+{
+  "function": "assignUmbrella",
+  "cases": [
+    {"input": [[1, 1, 0, 1, 1]], "output": ["Alice", "Bob", "None", "Alice", "Bob"]},
+    {"input": [[0, 1, 0, 1]], "output": ["None", "Bob", "None", "Bob"]},
+    {"input": [[1]], "output": ["Bob"]},
+    {"input": [[0]], "output": ["None"]},
+    {"input": [[1, 1, 1, 1]], "output": ["Alice", "Bob", "Alice", "Bob"]},
+    {"input": [[1, 0, 1, 1, 1]], "output": ["Bob", "None", "Alice", "Alice", "Bob"]},
+    {"input": [[0, 0, 0]], "output": ["None", "None", "None"]},
+    {"input": [[1, 1, 1, 1, 1, 1, 0, 1]], "output": ["Alice", "Bob", "Alice", "Bob", "Alice", "Bob", "None", "Bob"]},
+    {"input": [[1, 0, 1, 0, 1, 1, 1, 1, 1]], "output": ["Bob", "None", "Bob", "None", "Alice", "Alice", "Alice", "Bob", "Bob"]}
+  ]
+}
