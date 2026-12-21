@@ -1,0 +1,8 @@
+{
+  "id": 3734,
+  "title": "Lexicographically Smallest Palindromic Permutation Greater Than Target",
+  "slug": "lexicographically-smallest-palindromic-permutation-greater-than-target",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Enumeration"],
+  "technique": "Enumerate the first position that exceeds target in the first half"
+}

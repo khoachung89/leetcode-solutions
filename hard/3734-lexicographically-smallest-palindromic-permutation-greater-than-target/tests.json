@@ -1,0 +1,15 @@
+{
+  "function": "lexPalindromicPermutation",
+  "cases": [
+    {"input": ["baba", "abba"], "output": "baab"},
+    {"input": ["baba", "bbaa"], "output": ""},
+    {"input": ["abaac", "abaca"], "output": ""},
+    {"input": ["a", "a"], "output": ""},
+    {"input": ["b", "a"], "output": "b"},
+    {"input": ["abc", "aaa"], "output": ""},
+    {"input": ["aabb", "zzzz"], "output": ""},
+    {"input": ["aabbc", "aaaaa"], "output": "abcba"},
+    {"input": ["aaaa", "aaab"], "output": ""},
+    {"input": ["abcabcd", "abcdcba"], "output": "acbdbca"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3733,
+  "title": "Minimum Time to Complete All Deliveries",
+  "slug": "minimum-time-to-complete-all-deliveries",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Binary search on time with inclusion-exclusion counts"
+}

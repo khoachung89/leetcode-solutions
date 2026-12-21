@@ -1,0 +1,8 @@
+{
+  "id": 3728,
+  "title": "Stable Subarrays With Equal Boundary and Interior Sum",
+  "slug": "stable-subarrays-with-equal-boundary-and-interior-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Prefix sums with a hash map keyed by (value, needed prefix)"
+}
