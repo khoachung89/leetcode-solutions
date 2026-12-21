@@ -1,0 +1,8 @@
+{
+  "id": 2831,
+  "title": "Find the Longest Equal Subarray",
+  "slug": "find-the-longest-equal-subarray",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Sliding Window"],
+  "technique": "Sliding window over each value's index list"
+}

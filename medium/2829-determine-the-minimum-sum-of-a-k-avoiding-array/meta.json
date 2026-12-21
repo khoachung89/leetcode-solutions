@@ -1,0 +1,8 @@
+{
+  "id": 2829,
+  "title": "Determine the Minimum Sum of a k-avoiding Array",
+  "slug": "determine-the-minimum-sum-of-a-k-avoiding-array",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy smallest values, closed-form sum"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "isAcronym",
+  "cases": [
+    {"input": [["alice", "bob", "charlie"], "abc"], "output": true},
+    {"input": [["an", "apple"], "a"], "output": false},
+    {"input": [["never", "gonna", "give", "up", "on", "you"], "ngguoy"], "output": true},
+    {"input": [["x"], "x"], "output": true},
+    {"input": [["x"], "y"], "output": false},
+    {"input": [["ab", "cd"], "abc"], "output": false},
+    {"input": [["ab", "cd"], "ca"], "output": false}
+  ]
+}

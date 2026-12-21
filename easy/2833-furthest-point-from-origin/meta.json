@@ -1,0 +1,8 @@
+{
+  "id": 2833,
+  "title": "Furthest Point From Origin",
+  "slug": "furthest-point-from-origin",
+  "difficulty": "Easy",
+  "tags": ["String", "Counting"],
+  "technique": "Count L, R and wildcards; wildcards follow the majority"
+}
