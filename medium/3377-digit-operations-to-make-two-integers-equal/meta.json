@@ -1,0 +1,8 @@
+{
+  "id": 3377,
+  "title": "Digit Operations to Make Two Integers Equal",
+  "slug": "digit-operations-to-make-two-integers-equal",
+  "difficulty": "Medium",
+  "tags": ["Math", "Graph Theory", "Heap (Priority Queue)", "Number Theory", "Shortest Path"],
+  "technique": "Dijkstra over non-prime numbers with node-weighted costs"
+}

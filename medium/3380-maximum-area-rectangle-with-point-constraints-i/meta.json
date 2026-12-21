@@ -1,0 +1,8 @@
+{
+  "id": 3380,
+  "title": "Maximum Area Rectangle With Point Constraints I",
+  "slug": "maximum-area-rectangle-with-point-constraints-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Binary Indexed Tree", "Segment Tree", "Geometry", "Sorting", "Enumeration"],
+  "technique": "Enumerate diagonal pairs and check the box"
+}

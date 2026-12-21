@@ -1,0 +1,8 @@
+{
+  "id": 3367,
+  "title": "Maximize Sum of Weights after Edge Removals",
+  "slug": "maximize-sum-of-weights-after-edge-removals",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Tree", "Depth-First Search", "Sorting"],
+  "technique": "Tree DP keeping the best k or k-1 child-edge gains"
+}

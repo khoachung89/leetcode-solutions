@@ -1,0 +1,8 @@
+{
+  "id": 3373,
+  "title": "Maximize the Number of Target Nodes After Connecting Trees II",
+  "slug": "maximize-the-number-of-target-nodes-after-connecting-trees-ii",
+  "difficulty": "Hard",
+  "tags": ["Tree", "Depth-First Search", "Breadth-First Search"],
+  "technique": "Two-coloring of both trees by depth parity"
+}

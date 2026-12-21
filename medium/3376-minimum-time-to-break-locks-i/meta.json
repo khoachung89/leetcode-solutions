@@ -1,0 +1,8 @@
+{
+  "id": 3376,
+  "title": "Minimum Time to Break Locks I",
+  "slug": "minimum-time-to-break-locks-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Breadth-First Search", "Bitmask"],
+  "technique": "Bitmask DP over broken locks"
+}

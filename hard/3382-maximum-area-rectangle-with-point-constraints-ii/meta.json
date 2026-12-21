@@ -1,0 +1,8 @@
+{
+  "id": 3382,
+  "title": "Maximum Area Rectangle With Point Constraints II",
+  "slug": "maximum-area-rectangle-with-point-constraints-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Binary Indexed Tree", "Segment Tree", "Geometry", "Sorting"],
+  "technique": "Sweep by x with adjacent y-pairs and a Fenwick tree"
+}
