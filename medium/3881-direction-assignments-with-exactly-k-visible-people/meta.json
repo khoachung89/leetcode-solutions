@@ -1,0 +1,8 @@
+{
+  "id": 3881,
+  "title": "Direction Assignments with Exactly K Visible People",
+  "slug": "direction-assignments-with-exactly-k-visible-people",
+  "difficulty": "Medium",
+  "tags": ["Math", "Combinatorics"],
+  "technique": "Binomial coefficient with modular inverse"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3872,
+  "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+  "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+  "difficulty": "Medium",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Prefix and suffix runs, enumerate the changed element"
+}

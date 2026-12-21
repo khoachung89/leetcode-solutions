@@ -1,0 +1,14 @@
+{
+  "function": "countVisiblePeople",
+  "cases": [
+    {"input": [3, 1, 0], "output": 2},
+    {"input": [3, 2, 1], "output": 4},
+    {"input": [1, 0, 0], "output": 2},
+    {"input": [5, 0, 4], "output": 2},
+    {"input": [5, 4, 0], "output": 2},
+    {"input": [100000, 500, 50000], "output": 149033233},
+    {"input": [100000, 99999, 99999], "output": 2},
+    {"input": [100000, 0, 1], "output": 199998},
+    {"input": [10, 3, 7], "output": 72}
+  ]
+}

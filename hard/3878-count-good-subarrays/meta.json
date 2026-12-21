@@ -1,0 +1,8 @@
+{
+  "id": 3878,
+  "title": "Count Good Subarrays",
+  "slug": "count-good-subarrays",
+  "difficulty": "Hard",
+  "tags": ["Array", "Stack", "Bit Manipulation", "Monotonic Stack"],
+  "technique": "Contribution counting with per-bit nearest blockers"
+}

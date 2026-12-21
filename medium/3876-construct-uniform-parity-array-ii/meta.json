@@ -1,0 +1,8 @@
+{
+  "id": 3876,
+  "title": "Construct Uniform Parity Array II",
+  "slug": "construct-uniform-parity-array-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Parity case analysis on the minimum"
+}
