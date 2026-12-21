@@ -1,0 +1,8 @@
+{
+  "id": 2849,
+  "title": "Determine if a Cell Is Reachable at a Given Time",
+  "slug": "determine-if-a-cell-is-reachable-at-a-given-time",
+  "difficulty": "Medium",
+  "tags": ["Math"],
+  "technique": "Chebyshev distance with a zero-distance special case"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2840,
+  "title": "Check if Strings Can be Made Equal With Operations II",
+  "slug": "check-if-strings-can-be-made-equal-with-operations-ii",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Sorting"],
+  "technique": "Letter counts per index parity"
+}

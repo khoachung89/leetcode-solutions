@@ -1,0 +1,12 @@
+{
+  "function": "canBeEqual",
+  "cases": [
+    {"input": ["abcd", "cdab"], "output": true},
+    {"input": ["abcd", "dacb"], "output": false},
+    {"input": ["aaaa", "aaaa"], "output": true},
+    {"input": ["abcd", "abcd"], "output": true},
+    {"input": ["abcd", "cbad"], "output": true},
+    {"input": ["abab", "baba"], "output": false},
+    {"input": ["abcd", "abce"], "output": false}
+  ]
+}

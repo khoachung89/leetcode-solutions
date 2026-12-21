@@ -1,0 +1,8 @@
+{
+  "id": 2848,
+  "title": "Points That Intersect With Cars",
+  "slug": "points-that-intersect-with-cars",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Difference array over the number line"
+}

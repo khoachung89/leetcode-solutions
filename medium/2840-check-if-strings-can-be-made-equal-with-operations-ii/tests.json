@@ -1,0 +1,12 @@
+{
+  "function": "checkStrings",
+  "cases": [
+    {"input": ["abcdba", "cabdab"], "output": true},
+    {"input": ["abe", "bea"], "output": false},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["a", "b"], "output": false},
+    {"input": ["ab", "ba"], "output": false},
+    {"input": ["abcabc", "cbacba"], "output": true},
+    {"input": ["aabb", "bbaa"], "output": true}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2845,
+  "title": "Count of Interesting Subarrays",
+  "slug": "count-of-interesting-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Prefix count modulo with a hash map"
+}

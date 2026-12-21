@@ -1,0 +1,13 @@
+{
+  "function": "countKSubsequencesWithMaxBeauty",
+  "cases": [
+    {"input": ["bcca", 2], "output": 4},
+    {"input": ["abbcd", 4], "output": 2},
+    {"input": ["a", 1], "output": 1},
+    {"input": ["aaaa", 2], "output": 0},
+    {"input": ["abcdefghijklmnopqrstuvwxyz", 13], "output": 10400600},
+    {"input": ["aabbccdd", 2], "output": 24},
+    {"input": ["zzzzzyyyx", 3], "output": 15},
+    {"input": ["abc", 27], "output": 0}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2846,
+  "title": "Minimum Edge Weight Equilibrium Queries in a Tree",
+  "slug": "minimum-edge-weight-equilibrium-queries-in-a-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Tree", "Depth-First Search"],
+  "technique": "LCA with binary lifting and prefix weight counts"
+}

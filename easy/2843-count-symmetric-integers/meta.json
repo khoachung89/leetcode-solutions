@@ -1,0 +1,8 @@
+{
+  "id": 2843,
+  "title": "Count Symmetric Integers",
+  "slug": "count-symmetric-integers",
+  "difficulty": "Easy",
+  "tags": ["Math", "Enumeration"],
+  "technique": "Enumerate and compare half digit sums"
+}
