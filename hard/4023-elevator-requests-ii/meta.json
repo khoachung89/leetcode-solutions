@@ -1,0 +1,8 @@
+{
+  "id": 4023,
+  "title": "Elevator Requests II",
+  "slug": "elevator-requests-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Sorting"],
+  "technique": "Interval DP on a line"
+}

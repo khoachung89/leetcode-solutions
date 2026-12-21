@@ -1,0 +1,8 @@
+{
+  "id": 4030,
+  "title": "Check ASCII Palindromic",
+  "slug": "check-ascii-palindromic",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String", "Bit Manipulation"],
+  "technique": "Two pointers + bit reversal"
+}

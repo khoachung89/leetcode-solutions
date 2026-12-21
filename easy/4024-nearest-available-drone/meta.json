@@ -1,0 +1,8 @@
+{
+  "id": 4024,
+  "title": "Nearest Available Drone",
+  "slug": "nearest-available-drone",
+  "difficulty": "Easy",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Linear scan"
+}

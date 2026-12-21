@@ -1,0 +1,8 @@
+{
+  "id": 4017,
+  "title": "Peaks in Array II",
+  "slug": "peaks-in-array-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Divide and Conquer", "Segment Tree"],
+  "technique": "Segment tree with pair-count merge"
+}

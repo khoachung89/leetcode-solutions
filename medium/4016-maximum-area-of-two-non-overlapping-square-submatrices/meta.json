@@ -1,0 +1,8 @@
+{
+  "id": 4016,
+  "title": "Maximum Area of Two Non-Overlapping Square Submatrices",
+  "slug": "maximum-area-of-two-non-overlapping-square-submatrices",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Matrix"],
+  "technique": "Square DP + bounding box of corners"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 4021,
+  "title": "Minimum Operations to Make a Rotated Palindrome I",
+  "slug": "minimum-operations-to-make-a-rotated-palindrome-i",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Enumeration"],
+  "technique": "Enumerate rotations"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "isPalindromic",
+  "cases": [
+    {"input": ["ff"], "output": true},
+    {"input": ["leet"], "output": false},
+    {"input": ["a"], "output": false},
+    {"input": ["f"], "output": true},
+    {"input": ["z"], "output": false},
+    {"input": ["ffff"], "output": true},
+    {"input": ["fff"], "output": true},
+    {"input": ["ab"], "output": false}
+  ]
+}

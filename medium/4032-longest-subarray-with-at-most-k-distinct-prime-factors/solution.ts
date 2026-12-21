@@ -1,0 +1,34 @@
+export function longestSubarray(nums: number[], k: number): number {
+  let limit = 0;
+  for (const x of nums) limit = Math.max(limit, x);
+  const spf = new Int32Array(limit + 1).map((_, i) => i); // smallest prime factor sieve
+  for (let i = 2; i * i <= limit; i++) {
+    if (spf[i] !== i) continue;
+    for (let j = i * i; j <= limit; j += i) if (spf[j] === j) spf[j] = i;
+  }
+  const primes = (x: number): number[] => {
+    const out: number[] = [];
+    while (x > 1) {
+      const p = spf[x];
+      out.push(p);
+      while (x % p === 0) x /= p;
+    }
+    return out;
+  };
+  const factors = nums.map(primes);
+  const count = new Map<number, number>(); // prime -> how many window elements have it
+  let best = 0, left = 0;
+  for (let right = 0; right < nums.length; right++) {
+    for (const p of factors[right]) count.set(p, (count.get(p) ?? 0) + 1);
+    while (count.size > k) {
+      for (const p of factors[left]) {
+        const c = count.get(p)! - 1;
+        if (c === 0) count.delete(p);
+        else count.set(p, c);
+      }
+      left++;
+    }
+    best = Math.max(best, right - left + 1);
+  }
+  return best;
+}
