@@ -1,0 +1,17 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["Spreadsheet", "getValue", "setCell", "getValue", "setCell", "getValue", "resetCell", "getValue"],
+     "args": [[3], ["=5+7"], ["A1", 10], ["=A1+6"], ["B2", 15], ["=A1+B2"], ["A1"], ["=A1+B2"]],
+     "output": [null, 12, null, 16, null, 25, null, 15]},
+    {"ops": ["Spreadsheet", "getValue", "getValue", "resetCell", "getValue"],
+     "args": [[1], ["=0+0"], ["=Z1+A1"], ["C1"], ["=C1+100000"]],
+     "output": [null, 0, 0, null, 100000]},
+    {"ops": ["Spreadsheet", "setCell", "setCell", "getValue", "getValue", "setCell", "getValue"],
+     "args": [[1000], ["Z1000", 100000], ["A1", 7], ["=Z1000+Z1000"], ["=A1+A1"], ["A1", 3], ["=A1+Z1000"]],
+     "output": [null, null, null, 200000, 14, null, 100003]},
+    {"ops": ["Spreadsheet", "setCell", "resetCell", "resetCell", "getValue", "setCell", "getValue"],
+     "args": [[5], ["B3", 9], ["B3"], ["B3"], ["=B3+12"], ["B3", 0], ["=12+B3"]],
+     "output": [null, null, null, null, 12, null, 12]}
+  ]
+}

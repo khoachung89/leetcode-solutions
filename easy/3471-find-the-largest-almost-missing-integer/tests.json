@@ -1,0 +1,12 @@
+{"function": "largestInteger", "cases": [
+    {"input": [[3, 9, 2, 1, 7], 3], "output": 7},
+    {"input": [[3, 9, 7, 2, 1, 7], 4], "output": 3},
+    {"input": [[0, 0], 1], "output": -1},
+    {"input": [[5], 1], "output": 5},
+    {"input": [[4, 1, 4], 3], "output": 4},
+    {"input": [[2, 8, 2], 2], "output": -1},
+    {"input": [[1, 2, 3, 2], 1], "output": 3},
+    {"input": [[6, 1, 6], 2], "output": -1},
+    {"input": [[0, 50, 0], 1], "output": 50}
+  ]
+}

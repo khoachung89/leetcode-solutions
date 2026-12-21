@@ -1,0 +1,11 @@
+{"function": "maxSum", "cases": [
+    {"input": [[1, 2, 3, 4, 5]], "output": 15},
+    {"input": [[1, 1, 0, 1, 1]], "output": 1},
+    {"input": [[1, 2, -1, -2, 1, 0, -1]], "output": 3},
+    {"input": [[-5]], "output": -5},
+    {"input": [[-3, -1, -2]], "output": -1},
+    {"input": [[0, -1, 0]], "output": 0},
+    {"input": [[100, 100, -100]], "output": 100},
+    {"input": [[-1, 0, 2, 2, 3]], "output": 5}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3471,
+  "title": "Find the Largest Almost Missing Integer",
+  "slug": "find-the-largest-almost-missing-integer",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Case analysis on k with counting"
+}

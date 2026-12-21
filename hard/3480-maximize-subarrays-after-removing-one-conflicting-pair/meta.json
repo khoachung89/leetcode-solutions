@@ -1,0 +1,8 @@
+{
+  "id": 3480,
+  "title": "Maximize Subarrays After Removing One Conflicting Pair",
+  "slug": "maximize-subarrays-after-removing-one-conflicting-pair",
+  "difficulty": "Hard",
+  "tags": ["Array", "Segment Tree", "Enumeration", "Prefix Sum"],
+  "technique": "Sweep right ends tracking two largest left bounds"
+}

@@ -1,0 +1,12 @@
+{"function": "longestPalindromicSubsequence", "cases": [
+    {"input": ["abced", 2], "output": 3},
+    {"input": ["aaazzz", 4], "output": 6},
+    {"input": ["a", 0], "output": 1},
+    {"input": ["az", 0], "output": 1},
+    {"input": ["az", 1], "output": 2},
+    {"input": ["abcdef", 0], "output": 1},
+    {"input": ["abcba", 0], "output": 5},
+    {"input": ["amza", 13], "output": 4},
+    {"input": ["xyzabc", 200], "output": 6}
+  ]
+}

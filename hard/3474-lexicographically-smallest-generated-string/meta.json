@@ -1,0 +1,8 @@
+{
+  "id": 3474,
+  "title": "Lexicographically Smallest Generated String",
+  "slug": "lexicographically-smallest-generated-string",
+  "difficulty": "Hard",
+  "tags": ["String", "Greedy", "String Matching"],
+  "technique": "Greedy fill then break windows from the right"
+}

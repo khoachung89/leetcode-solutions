@@ -1,0 +1,14 @@
+{"function": "generateString", "cases": [
+    {"input": ["TFTF", "ab"], "output": "ababa"},
+    {"input": ["TFTF", "abc"], "output": ""},
+    {"input": ["F", "d"], "output": "a"},
+    {"input": ["F", "a"], "output": "b"},
+    {"input": ["T", "z"], "output": "z"},
+    {"input": ["FF", "a"], "output": "bb"},
+    {"input": ["TT", "ab"], "output": ""},
+    {"input": ["FT", "ab"], "output": "aab"},
+    {"input": ["FFF", "aa"], "output": "abab"},
+    {"input": ["TFT", "aaa"], "output": ""},
+    {"input": ["FTF", "aba"], "output": "aabaa"}
+  ]
+}
