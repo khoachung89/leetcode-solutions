@@ -1,0 +1,8 @@
+{
+  "id": 3420,
+  "title": "Count Non-Decreasing Subarrays After K Operations",
+  "slug": "count-non-decreasing-subarrays-after-k-operations",
+  "difficulty": "Hard",
+  "tags": ["Array", "Stack", "Segment Tree", "Queue", "Sliding Window", "Monotonic Stack", "Monotonic Queue"],
+  "technique": "Two pointers with a deque of prefix-maximum blocks"
+}

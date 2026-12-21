@@ -1,0 +1,8 @@
+{
+  "id": 3433,
+  "title": "Count Mentions Per User",
+  "slug": "count-mentions-per-user",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Sorting", "Simulation"],
+  "technique": "Sort events, then simulate with online-again times"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3434,
+  "title": "Maximum Frequency After Subarray Operation",
+  "slug": "maximum-frequency-after-subarray-operation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Dynamic Programming", "Greedy", "Enumeration", "Prefix Sum"],
+  "technique": "Kadane's algorithm per candidate value"
+}

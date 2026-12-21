@@ -1,0 +1,8 @@
+{
+  "id": 3429,
+  "title": "Paint House IV",
+  "slug": "paint-house-iv",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP over mirrored pairs from the ends inward"
+}

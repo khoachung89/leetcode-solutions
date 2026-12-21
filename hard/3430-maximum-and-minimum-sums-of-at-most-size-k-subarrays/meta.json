@@ -1,0 +1,8 @@
+{
+  "id": 3430,
+  "title": "Maximum and Minimum Sums of at Most Size K Subarrays",
+  "slug": "maximum-and-minimum-sums-of-at-most-size-k-subarrays",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Stack", "Monotonic Stack"],
+  "technique": "Monotonic stack contribution with a length cap"
+}

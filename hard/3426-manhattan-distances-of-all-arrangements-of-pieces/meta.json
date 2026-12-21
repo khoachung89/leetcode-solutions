@@ -1,0 +1,8 @@
+{
+  "id": 3426,
+  "title": "Manhattan Distances of All Arrangements of Pieces",
+  "slug": "manhattan-distances-of-all-arrangements-of-pieces",
+  "difficulty": "Hard",
+  "tags": ["Math", "Combinatorics"],
+  "technique": "Contribution of each cell pair times a binomial coefficient"
+}

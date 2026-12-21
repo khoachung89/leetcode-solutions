@@ -1,0 +1,8 @@
+{
+  "id": 3419,
+  "title": "Minimize the Maximum Edge Weight of Graph",
+  "slug": "minimize-the-maximum-edge-weight-of-graph",
+  "difficulty": "Medium",
+  "tags": ["Binary Search", "Depth-First Search", "Breadth-First Search", "Graph Theory", "Shortest Path"],
+  "technique": "Binary search on the answer + BFS on reversed edges"
+}

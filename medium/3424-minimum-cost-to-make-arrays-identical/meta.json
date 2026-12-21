@@ -1,0 +1,8 @@
+{
+  "id": 3424,
+  "title": "Minimum Cost to Make Arrays Identical",
+  "slug": "minimum-cost-to-make-arrays-identical",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Compare direct cost with sorted matching plus k"
+}
