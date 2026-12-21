@@ -1,0 +1,6 @@
+export function gcdOfOddEvenSums(n: number): number {
+  let a = n * n; // 1 + 3 + ... + (2n - 1)
+  let b = n * (n + 1); // 2 + 4 + ... + 2n
+  while (b !== 0) [a, b] = [b, a % b];
+  return a; // always equals n
+}

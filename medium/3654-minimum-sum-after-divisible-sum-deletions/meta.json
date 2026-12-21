@@ -1,0 +1,8 @@
+{
+  "id": 3654,
+  "title": "Minimum Sum After Divisible Sum Deletions",
+  "slug": "minimum-sum-after-divisible-sum-deletions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Prefix-sum remainders with DP"
+}

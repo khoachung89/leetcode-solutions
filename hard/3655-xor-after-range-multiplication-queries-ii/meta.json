@@ -1,0 +1,8 @@
+{
+  "id": 3655,
+  "title": "XOR After Range Multiplication Queries II",
+  "slug": "xor-after-range-multiplication-queries-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Divide and Conquer", "Prefix Sum"],
+  "technique": "Square-root decomposition with multiplicative difference arrays"
+}

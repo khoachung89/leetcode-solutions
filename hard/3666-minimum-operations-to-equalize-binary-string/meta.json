@@ -1,0 +1,8 @@
+{
+  "id": 3666,
+  "title": "Minimum Operations to Equalize Binary String",
+  "slug": "minimum-operations-to-equalize-binary-string",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Breadth-First Search", "Union-Find", "Ordered Set"],
+  "technique": "Counting argument on flip totals"
+}

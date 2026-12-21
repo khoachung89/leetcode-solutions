@@ -1,0 +1,8 @@
+{
+  "id": 3663,
+  "title": "Find The Least Frequent Digit",
+  "slug": "find-the-least-frequent-digit",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Math", "Counting"],
+  "technique": "Digit counting"
+}

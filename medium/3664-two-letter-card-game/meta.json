@@ -1,0 +1,8 @@
+{
+  "id": 3664,
+  "title": "Two-Letter Card Game",
+  "slug": "two-letter-card-game",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Counting", "Enumeration"],
+  "technique": "Matching in a complete multipartite graph, enumerating the wildcard split"
+}

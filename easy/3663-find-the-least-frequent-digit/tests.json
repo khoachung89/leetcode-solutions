@@ -1,0 +1,11 @@
+{
+  "function": "getLeastFrequentDigit",
+  "cases": [
+    {"input": [1553322], "output": 1},
+    {"input": [723344511], "output": 2},
+    {"input": [7], "output": 7},
+    {"input": [1000], "output": 1},
+    {"input": [2147483647], "output": 1},
+    {"input": [9988], "output": 8}
+  ]
+}
