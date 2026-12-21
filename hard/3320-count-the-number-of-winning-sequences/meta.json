@@ -1,0 +1,8 @@
+{
+  "id": 3320,
+  "title": "Count The Number of Winning Sequences",
+  "slug": "count-the-number-of-winning-sequences",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "DP over last move and score difference"
+}

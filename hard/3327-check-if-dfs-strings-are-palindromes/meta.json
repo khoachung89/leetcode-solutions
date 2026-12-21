@@ -1,0 +1,8 @@
+{
+  "id": 3327,
+  "title": "Check if DFS Strings Are Palindromes",
+  "slug": "check-if-dfs-strings-are-palindromes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "String", "Tree", "Depth-First Search", "Hash Function"],
+  "technique": "Post-order string plus Manacher"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3330,
+  "title": "Find the Original Typed String I",
+  "slug": "find-the-original-typed-string-i",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Count adjacent equal letters"
+}

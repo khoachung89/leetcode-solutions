@@ -1,0 +1,8 @@
+{
+  "id": 3326,
+  "title": "Minimum Division Operations to Make Array Non Decreasing",
+  "slug": "minimum-division-operations-to-make-array-non-decreasing",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy", "Number Theory"],
+  "technique": "Greedy right to left with a smallest-prime-factor sieve"
+}

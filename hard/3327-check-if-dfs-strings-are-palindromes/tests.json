@@ -1,0 +1,12 @@
+{
+  "function": "findAnswer",
+  "cases": [
+    {"input": [[-1, 0, 0, 1, 1, 2], "aababa"], "output": [true, true, false, true, true, true]},
+    {"input": [[-1, 0, 0, 0, 0], "aabcb"], "output": [true, true, true, true, true]},
+    {"input": [[-1], "z"], "output": [true]},
+    {"input": [[-1, 0], "ab"], "output": [false, true]},
+    {"input": [[-1, 0, 1, 2], "abba"], "output": [true, false, false, true]},
+    {"input": [[-1, 0, 0], "abc"], "output": [false, true, true]},
+    {"input": [[-1, 0, 0, 1, 1], "aabba"], "output": [false, false, true, true, true]}
+  ]
+}
