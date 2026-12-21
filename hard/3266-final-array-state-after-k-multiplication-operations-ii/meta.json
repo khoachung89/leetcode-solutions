@@ -1,0 +1,8 @@
+{
+  "id": 3266,
+  "title": "Final Array State After K Multiplication Operations II",
+  "slug": "final-array-state-after-k-multiplication-operations-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Heap simulation until a round-robin cycle, then fast power"
+}

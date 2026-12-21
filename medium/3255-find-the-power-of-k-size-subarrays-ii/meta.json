@@ -1,0 +1,8 @@
+{
+  "id": 3255,
+  "title": "Find the Power of K-Size Subarrays II",
+  "slug": "find-the-power-of-k-size-subarrays-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sliding Window"],
+  "technique": "Track the length of the current run of +1 steps"
+}

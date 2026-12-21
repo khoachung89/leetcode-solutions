@@ -1,0 +1,8 @@
+{
+  "id": 3260,
+  "title": "Find the Largest Palindrome Divisible by K",
+  "slug": "find-the-largest-palindrome-divisible-by-k",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Dynamic Programming", "Greedy", "Number Theory"],
+  "technique": "Reachable-remainder DP, then greedy digits from the outside in"
+}

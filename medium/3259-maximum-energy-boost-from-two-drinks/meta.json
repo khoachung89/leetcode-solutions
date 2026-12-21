@@ -1,0 +1,8 @@
+{
+  "id": 3259,
+  "title": "Maximum Energy Boost From Two Drinks",
+  "slug": "maximum-energy-boost-from-two-drinks",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Two-state DP; a switch skips one hour"
+}

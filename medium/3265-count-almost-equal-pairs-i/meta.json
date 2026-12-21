@@ -1,0 +1,8 @@
+{
+  "id": 3265,
+  "title": "Count Almost Equal Pairs I",
+  "slug": "count-almost-equal-pairs-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Counting", "Enumeration"],
+  "technique": "Sort, then look up every one-swap variant in a counter"
+}

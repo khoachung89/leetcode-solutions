@@ -1,0 +1,8 @@
+{
+  "id": 3256,
+  "title": "Maximum Value Sum by Placing Three Rooks I",
+  "slug": "maximum-value-sum-by-placing-three-rooks-i",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix", "Enumeration"],
+  "technique": "Top-3 columns per row, prefix and suffix; enumerate the middle row"
+}

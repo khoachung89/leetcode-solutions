@@ -1,0 +1,8 @@
+{
+  "id": 3261,
+  "title": "Count Substrings That Satisfy K-Constraint II",
+  "slug": "count-substrings-that-satisfy-k-constraint-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Binary Search", "Sliding Window", "Prefix Sum"],
+  "technique": "Sliding window bounds plus prefix sums per query"
+}
