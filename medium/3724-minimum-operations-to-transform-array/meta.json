@@ -1,0 +1,8 @@
+{
+  "id": 3724,
+  "title": "Minimum Operations to Transform Array",
+  "slug": "minimum-operations-to-transform-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Sum of distances plus the cheapest moment to copy"
+}

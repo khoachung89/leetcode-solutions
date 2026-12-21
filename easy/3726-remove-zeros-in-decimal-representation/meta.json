@@ -1,0 +1,8 @@
+{
+  "id": 3726,
+  "title": "Remove Zeros in Decimal Representation",
+  "slug": "remove-zeros-in-decimal-representation",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Digit-by-digit rebuild"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3727,
+  "title": "Maximum Alternating Sum of Squares",
+  "slug": "maximum-alternating-sum-of-squares",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort squares, largest half gets the plus signs"
+}

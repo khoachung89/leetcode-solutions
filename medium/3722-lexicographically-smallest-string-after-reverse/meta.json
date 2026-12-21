@@ -1,0 +1,8 @@
+{
+  "id": 3722,
+  "title": "Lexicographically Smallest String After Reverse",
+  "slug": "lexicographically-smallest-string-after-reverse",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "Binary Search", "Enumeration"],
+  "technique": "Enumerate every prefix and suffix reversal"
+}

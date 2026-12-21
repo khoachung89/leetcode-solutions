@@ -1,0 +1,13 @@
+{
+  "function": "maxSumOfSquares",
+  "cases": [
+    {"input": [2, 3], "output": "30"},
+    {"input": [2, 17], "output": "98"},
+    {"input": [1, 10], "output": ""},
+    {"input": [1, 9], "output": "9"},
+    {"input": [3, 27], "output": "999"},
+    {"input": [5, 1], "output": "10000"},
+    {"input": [4, 20], "output": "9920"},
+    {"input": [6, 55], "output": ""}
+  ]
+}

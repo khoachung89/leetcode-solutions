@@ -1,0 +1,8 @@
+{
+  "id": 3729,
+  "title": "Count Distinct Subarrays Divisible by K in Sorted Array",
+  "slug": "count-distinct-subarrays-divisible-by-k-in-sorted-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Prefix-sum remainders minus duplicates from equal-value runs"
+}

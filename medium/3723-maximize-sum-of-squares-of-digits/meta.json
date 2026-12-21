@@ -1,0 +1,8 @@
+{
+  "id": 3723,
+  "title": "Maximize Sum of Squares of Digits",
+  "slug": "maximize-sum-of-squares-of-digits",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy: as many 9s as possible, digits in descending order"
+}

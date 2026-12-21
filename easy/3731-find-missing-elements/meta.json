@@ -1,0 +1,8 @@
+{
+  "id": 3731,
+  "title": "Find Missing Elements",
+  "slug": "find-missing-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Hash set scan between min and max"
+}

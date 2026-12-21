@@ -1,0 +1,13 @@
+{
+  "function": "lexSmallest",
+  "cases": [
+    {"input": ["dcab"], "output": "acdb"},
+    {"input": ["abba"], "output": "aabb"},
+    {"input": ["zxy"], "output": "xzy"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["aaaa"], "output": "aaaa"},
+    {"input": ["ba"], "output": "ab"},
+    {"input": ["cbazyx"], "output": "abczyx"},
+    {"input": ["abcd"], "output": "abcd"}
+  ]
+}
