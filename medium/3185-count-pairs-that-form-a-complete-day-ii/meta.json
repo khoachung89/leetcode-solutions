@@ -1,0 +1,8 @@
+{
+  "id": 3185,
+  "title": "Count Pairs That Form a Complete Day II",
+  "slug": "count-pairs-that-form-a-complete-day-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Counting remainders mod 24"
+}

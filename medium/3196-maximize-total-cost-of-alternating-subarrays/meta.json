@@ -1,0 +1,8 @@
+{
+  "id": 3196,
+  "title": "Maximize Total Cost of Alternating Subarrays",
+  "slug": "maximize-total-cost-of-alternating-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Two-state DP on the sign of each element"
+}

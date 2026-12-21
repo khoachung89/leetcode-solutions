@@ -1,0 +1,8 @@
+{
+  "id": 3193,
+  "title": "Count the Number of Inversions",
+  "slug": "count-the-number-of-inversions",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Prefix-by-prefix inversion DP with prefix sums"
+}

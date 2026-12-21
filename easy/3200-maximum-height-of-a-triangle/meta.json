@@ -1,0 +1,8 @@
+{
+  "id": 3200,
+  "title": "Maximum Height of a Triangle",
+  "slug": "maximum-height-of-a-triangle",
+  "difficulty": "Easy",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Simulate both starting colours"
+}

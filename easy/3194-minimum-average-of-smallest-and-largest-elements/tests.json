@@ -1,0 +1,13 @@
+{
+  "function": "minimumAverage",
+  "judge": {"mode": "float"},
+  "cases": [
+    {"input": [[7, 8, 3, 4, 15, 13, 4, 1]], "output": 5.5},
+    {"input": [[1, 9, 8, 3, 10, 5]], "output": 5.5},
+    {"input": [[1, 2, 3, 7, 8, 9]], "output": 5.0},
+    {"input": [[1, 2]], "output": 1.5},
+    {"input": [[50, 50, 50, 50]], "output": 50.0},
+    {"input": [[1, 1, 50, 50]], "output": 25.5},
+    {"input": [[10, 1, 2, 3]], "output": 2.5}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "function": "countCompleteDayPairs",
+  "cases": [
+    {"input": [[12, 12, 30, 24, 24]], "output": 2},
+    {"input": [[72, 48, 24, 3]], "output": 3},
+    {"input": [[5]], "output": 0},
+    {"input": [[24, 48, 72, 96]], "output": 6},
+    {"input": [[1, 23, 25, 47, 11, 13]], "output": 5},
+    {"input": [[1000000000, 1000000000]], "output": 0},
+    {"input": [[12, 36, 60, 84, 108]], "output": 10}
+  ]
+}
