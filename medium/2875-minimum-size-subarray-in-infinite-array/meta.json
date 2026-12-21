@@ -1,0 +1,8 @@
+{
+  "id": 2875,
+  "title": "Minimum Size Subarray in Infinite Array",
+  "slug": "minimum-size-subarray-in-infinite-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Prefix Sum"],
+  "technique": "Whole copies plus a sliding window over the doubled array"
+}

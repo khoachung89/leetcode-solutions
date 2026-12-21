@@ -1,0 +1,8 @@
+{
+  "id": 2895,
+  "title": "Minimum Processing Time",
+  "slug": "minimum-processing-time",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort both, pair earliest processor with longest tasks"
+}

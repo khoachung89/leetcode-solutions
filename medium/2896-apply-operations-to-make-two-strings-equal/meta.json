@@ -1,0 +1,8 @@
+{
+  "id": 2896,
+  "title": "Apply Operations to Make Two Strings Equal",
+  "slug": "apply-operations-to-make-two-strings-equal",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "DP over mismatch positions with half-cost x"
+}

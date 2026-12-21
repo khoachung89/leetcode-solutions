@@ -1,0 +1,8 @@
+{
+  "id": 2871,
+  "title": "Split Array Into Maximum Number of Subarrays",
+  "slug": "split-array-into-maximum-number-of-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Bit Manipulation"],
+  "technique": "Greedy cut whenever the running AND hits zero"
+}

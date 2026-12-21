@@ -1,0 +1,8 @@
+{
+  "id": 2874,
+  "title": "Maximum Value of an Ordered Triplet II",
+  "slug": "maximum-value-of-an-ordered-triplet-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "One pass tracking best prefix max and best difference"
+}
