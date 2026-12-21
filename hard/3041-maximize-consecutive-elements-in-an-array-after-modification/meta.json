@@ -1,0 +1,8 @@
+{
+  "id": 3041,
+  "title": "Maximize Consecutive Elements in an Array After Modification",
+  "slug": "maximize-consecutive-elements-in-an-array-after-modification",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Sorting"],
+  "technique": "Sort, then DP on the value a run ends at"
+}

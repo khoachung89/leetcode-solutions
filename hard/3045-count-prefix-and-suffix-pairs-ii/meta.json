@@ -1,0 +1,8 @@
+{
+  "id": 3045,
+  "title": "Count Prefix and Suffix Pairs II",
+  "slug": "count-prefix-and-suffix-pairs-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Trie", "Rolling Hash", "String Matching", "Hash Function", "Z Algorithm"],
+  "technique": "Trie over (prefix char, suffix char) pairs"
+}

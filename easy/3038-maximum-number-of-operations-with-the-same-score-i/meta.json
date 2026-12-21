@@ -1,0 +1,8 @@
+{
+  "id": 3038,
+  "title": "Maximum Number of Operations With the Same Score I",
+  "slug": "maximum-number-of-operations-with-the-same-score-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Simulation over consecutive pairs"
+}

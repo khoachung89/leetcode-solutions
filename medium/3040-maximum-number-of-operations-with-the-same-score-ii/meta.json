@@ -1,0 +1,8 @@
+{
+  "id": 3040,
+  "title": "Maximum Number of Operations With the Same Score II",
+  "slug": "maximum-number-of-operations-with-the-same-score-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Memoization"],
+  "technique": "Interval DP for each of three scores"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3033,
+  "title": "Modify the Matrix",
+  "slug": "modify-the-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Column maximum, then fill"
+}

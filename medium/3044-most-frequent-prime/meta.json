@@ -1,0 +1,8 @@
+{
+  "id": 3044,
+  "title": "Most Frequent Prime",
+  "slug": "most-frequent-prime",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Matrix", "Counting", "Enumeration", "Number Theory", "Primality Test", "Sieve Theory", "Prime Number Sieve"],
+  "technique": "Enumerate 8-direction rays, count primes"
+}
