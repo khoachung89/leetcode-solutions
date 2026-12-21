@@ -1,0 +1,8 @@
+{
+  "id": 4118,
+  "title": "Minimum Operations to Make Mountain Array I",
+  "slug": "minimum-operations-to-make-mountain-array-i",
+  "difficulty": "Medium",
+  "tags": [],
+  "technique": "Value DP from both ends, meet at the peak"
+}

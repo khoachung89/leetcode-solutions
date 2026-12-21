@@ -1,0 +1,8 @@
+{
+  "id": 4114,
+  "title": "Count Consistent Subarrays II",
+  "slug": "count-consistent-subarrays-ii",
+  "difficulty": "Hard",
+  "tags": [],
+  "technique": "Distinct AND values per right end plus last occurrence"
+}

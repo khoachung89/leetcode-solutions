@@ -1,0 +1,8 @@
+{
+  "id": 4109,
+  "title": "Count Valid Suffix Sorts II",
+  "slug": "count-valid-suffix-sorts-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Rolling Hash", "String Matching", "Counting", "Hash Function"],
+  "technique": "Z-function, sliding multiset and run starts"
+}

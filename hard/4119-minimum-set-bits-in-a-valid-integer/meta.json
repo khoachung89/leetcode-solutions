@@ -1,0 +1,8 @@
+{
+  "id": 4119,
+  "title": "Minimum Set Bits in a Valid Integer",
+  "slug": "minimum-set-bits-in-a-valid-integer",
+  "difficulty": "Hard",
+  "tags": [],
+  "technique": "Window ANDs plus subset-sum (SOS) over bit masks"
+}

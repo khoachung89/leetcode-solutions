@@ -1,0 +1,8 @@
+{
+  "id": 4111,
+  "title": "Count Consistent Subarrays I",
+  "slug": "count-consistent-subarrays-i",
+  "difficulty": "Easy",
+  "tags": [],
+  "technique": "All subarrays with running AND and min"
+}

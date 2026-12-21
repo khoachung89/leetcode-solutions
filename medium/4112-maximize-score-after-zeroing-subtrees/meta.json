@@ -1,0 +1,8 @@
+{
+  "id": 4112,
+  "title": "Maximize Score After Zeroing Subtrees",
+  "slug": "maximize-score-after-zeroing-subtrees",
+  "difficulty": "Medium",
+  "tags": [],
+  "technique": "Tree DP: drop the weakest child"
+}

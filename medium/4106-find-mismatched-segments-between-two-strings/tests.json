@@ -1,0 +1,13 @@
+{
+  "function": "findMismatchedSegments",
+  "cases": [
+    {"input": ["earth", "empty"], "output": [["ar", "mp"], ["h", "y"]]},
+    {"input": ["action", "nation"], "output": [["ac", "na"]]},
+    {"input": ["hot", "hot"], "output": []},
+    {"input": ["a", "b"], "output": [["a", "b"]]},
+    {"input": ["z", "z"], "output": []},
+    {"input": ["abcd", "bcda"], "output": [["abcd", "bcda"]]},
+    {"input": ["abab", "aaaa"], "output": [["b", "a"], ["b", "a"]]},
+    {"input": ["xyzzy", "aazzb"], "output": [["xy", "aa"], ["y", "b"]]}
+  ]
+}
