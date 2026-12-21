@@ -1,0 +1,12 @@
+{
+  "function": "maximizeSquareHoleArea",
+  "cases": [
+    {"input": [2, 1, [2, 3], [2]], "output": 4},
+    {"input": [1, 1, [2], [2]], "output": 4},
+    {"input": [2, 3, [2, 3], [2, 4]], "output": 4},
+    {"input": [5, 5, [6, 2, 4, 3, 5], [2, 3, 4, 5, 6]], "output": 36},
+    {"input": [5, 5, [2, 3, 4], [2]], "output": 4},
+    {"input": [10, 10, [2, 4, 6, 8], [3, 5, 7]], "output": 4},
+    {"input": [4, 6, [5, 3, 4], [7, 2, 3, 4]], "output": 16}
+  ]
+}

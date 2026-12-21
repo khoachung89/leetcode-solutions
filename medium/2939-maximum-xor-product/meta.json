@@ -1,0 +1,8 @@
+{
+  "id": 2939,
+  "title": "Maximum Xor Product",
+  "slug": "maximum-xor-product",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy", "Bit Manipulation"],
+  "technique": "Greedy bit assignment from the top, balancing the two factors"
+}

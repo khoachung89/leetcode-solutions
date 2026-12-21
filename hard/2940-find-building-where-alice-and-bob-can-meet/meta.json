@@ -1,0 +1,8 @@
+{
+  "id": 2940,
+  "title": "Find Building Where Alice and Bob Can Meet",
+  "slug": "find-building-where-alice-and-bob-can-meet",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Stack", "Binary Indexed Tree", "Segment Tree", "Heap (Priority Queue)", "Monotonic Stack"],
+  "technique": "Offline queries, right-to-left monotonic stack with binary search"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "findMinimumOperations",
+  "cases": [
+    {"input": ["abc", "abb", "ab"], "output": 2},
+    {"input": ["dac", "bac", "cac"], "output": -1},
+    {"input": ["a", "a", "a"], "output": 0},
+    {"input": ["abcd", "abcd", "abcd"], "output": 0},
+    {"input": ["a", "ab", "abcdef"], "output": 6},
+    {"input": ["xa", "ya", "za"], "output": -1},
+    {"input": ["abc", "abd", "abe"], "output": 3}
+  ]
+}

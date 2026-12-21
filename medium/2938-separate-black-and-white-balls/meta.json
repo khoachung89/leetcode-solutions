@@ -1,0 +1,8 @@
+{
+  "id": 2938,
+  "title": "Separate Black and White Balls",
+  "slug": "separate-black-and-white-balls",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Greedy"],
+  "technique": "Count inversions: ones seen before each zero"
+}

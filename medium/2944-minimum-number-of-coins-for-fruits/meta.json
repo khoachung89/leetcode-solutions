@@ -1,0 +1,8 @@
+{
+  "id": 2944,
+  "title": "Minimum Number of Coins for Fruits",
+  "slug": "minimum-number-of-coins-for-fruits",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Queue", "Heap (Priority Queue)", "Monotonic Queue"],
+  "technique": "Suffix DP with a sliding-window minimum (monotonic deque)"
+}

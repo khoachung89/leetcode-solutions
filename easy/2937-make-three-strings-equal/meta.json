@@ -1,0 +1,8 @@
+{
+  "id": 2937,
+  "title": "Make Three Strings Equal",
+  "slug": "make-three-strings-equal",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Longest common prefix"
+}

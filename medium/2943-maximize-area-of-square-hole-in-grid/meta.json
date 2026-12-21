@@ -1,0 +1,8 @@
+{
+  "id": 2943,
+  "title": "Maximize Area of Square Hole in Grid",
+  "slug": "maximize-area-of-square-hole-in-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting"],
+  "technique": "Sort and find the longest run of consecutive bars"
+}
