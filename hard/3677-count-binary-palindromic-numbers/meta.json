@@ -1,0 +1,8 @@
+{
+  "id": 3677,
+  "title": "Count Binary Palindromic Numbers",
+  "slug": "count-binary-palindromic-numbers",
+  "difficulty": "Hard",
+  "tags": ["Math", "Bit Manipulation"],
+  "technique": "Count by length, then mirror the first half of n"
+}

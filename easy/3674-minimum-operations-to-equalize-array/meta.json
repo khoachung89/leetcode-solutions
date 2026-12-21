@@ -1,0 +1,8 @@
+{
+  "id": 3674,
+  "title": "Minimum Operations to Equalize Array",
+  "slug": "minimum-operations-to-equalize-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation", "Brainteaser"],
+  "technique": "Observation: one whole-array AND suffices"
+}

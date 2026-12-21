@@ -1,0 +1,8 @@
+{
+  "id": 3685,
+  "title": "Subsequence Sum After Capping Elements",
+  "slug": "subsequence-sum-after-capping-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Dynamic Programming", "Sorting"],
+  "technique": "Sort, grow a subset-sum DP as x rises, try j capped copies"
+}

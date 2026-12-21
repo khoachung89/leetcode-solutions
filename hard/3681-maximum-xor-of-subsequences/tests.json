@@ -1,0 +1,13 @@
+{
+  "function": "maxXorSubsequences",
+  "cases": [
+    {"input": [[1, 2, 3]], "output": 3},
+    {"input": [[5, 2]], "output": 7},
+    {"input": [[0, 0]], "output": 0},
+    {"input": [[7, 7]], "output": 7},
+    {"input": [[1000000000, 999999999]], "output": 1000000000},
+    {"input": [[8, 1, 2, 4]], "output": 15},
+    {"input": [[536870912, 536870911, 1]], "output": 1073741823},
+    {"input": [[6, 10, 12]], "output": 12}
+  ]
+}

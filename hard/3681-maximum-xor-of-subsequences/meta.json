@@ -1,0 +1,8 @@
+{
+  "id": 3681,
+  "title": "Maximum XOR of Subsequences",
+  "slug": "maximum-xor-of-subsequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Greedy", "Bit Manipulation"],
+  "technique": "XOR linear basis (Gaussian elimination over GF(2))"
+}
