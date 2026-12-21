@@ -1,0 +1,13 @@
+{
+  "function": "minOperations",
+  "cases": [
+    {"input": ["yz"], "output": 2},
+    {"input": ["a"], "output": 0},
+    {"input": ["aaaa"], "output": 0},
+    {"input": ["b"], "output": 25},
+    {"input": ["z"], "output": 1},
+    {"input": ["zbz"], "output": 25},
+    {"input": ["abcxyz"], "output": 25},
+    {"input": ["amz"], "output": 14}
+  ]
+}

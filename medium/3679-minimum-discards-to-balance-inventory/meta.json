@@ -1,0 +1,8 @@
+{
+  "id": 3679,
+  "title": "Minimum Discards to Balance Inventory",
+  "slug": "minimum-discards-to-balance-inventory",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Simulation", "Counting"],
+  "technique": "Greedy sliding window over kept items"
+}

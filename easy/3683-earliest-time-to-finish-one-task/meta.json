@@ -1,0 +1,8 @@
+{
+  "id": 3683,
+  "title": "Earliest Time to Finish One Task",
+  "slug": "earliest-time-to-finish-one-task",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Minimum of start plus duration"
+}

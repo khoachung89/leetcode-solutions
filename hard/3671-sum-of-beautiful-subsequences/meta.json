@@ -1,0 +1,8 @@
+{
+  "id": 3671,
+  "title": "Sum of Beautiful Subsequences",
+  "slug": "sum-of-beautiful-subsequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Binary Indexed Tree", "Number Theory"],
+  "technique": "Count per divisor with a Fenwick tree, then inclusion-exclusion over multiples"
+}

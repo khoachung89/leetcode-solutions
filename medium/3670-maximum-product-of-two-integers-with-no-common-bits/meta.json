@@ -1,0 +1,8 @@
+{
+  "id": 3670,
+  "title": "Maximum Product of Two Integers With No Common Bits",
+  "slug": "maximum-product-of-two-integers-with-no-common-bits",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation"],
+  "technique": "Sum over subsets DP (best submask value)"
+}

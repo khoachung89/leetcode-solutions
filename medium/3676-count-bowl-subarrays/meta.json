@@ -1,0 +1,8 @@
+{
+  "id": 3676,
+  "title": "Count Bowl Subarrays",
+  "slug": "count-bowl-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Monotonic Stack"],
+  "technique": "Monotonic decreasing stack (pairs that see each other)"
+}

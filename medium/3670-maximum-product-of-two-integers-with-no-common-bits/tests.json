@@ -1,0 +1,13 @@
+{
+  "function": "maxProduct",
+  "cases": [
+    {"input": [[1, 2, 3, 4, 5, 6, 7]], "output": 12},
+    {"input": [[5, 6, 4]], "output": 0},
+    {"input": [[64, 8, 32]], "output": 2048},
+    {"input": [[3, 3]], "output": 0},
+    {"input": [[1, 1]], "output": 0},
+    {"input": [[524288, 524287]], "output": 274877382656},
+    {"input": [[1000000, 1000000, 48575]], "output": 48575000000},
+    {"input": [[2, 2, 1]], "output": 2}
+  ]
+}
