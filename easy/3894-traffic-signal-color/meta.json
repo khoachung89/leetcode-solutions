@@ -1,0 +1,8 @@
+{
+  "id": 3894,
+  "title": "Traffic Signal Color",
+  "slug": "traffic-signal-color",
+  "difficulty": "Easy",
+  "tags": ["Math", "String", "Simulation"],
+  "technique": "Simple conditionals"
+}

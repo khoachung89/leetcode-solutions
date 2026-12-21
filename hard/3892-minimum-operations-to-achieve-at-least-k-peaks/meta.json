@@ -1,0 +1,8 @@
+{
+  "id": 3892,
+  "title": "Minimum Operations to Achieve At Least K Peaks",
+  "slug": "minimum-operations-to-achieve-at-least-k-peaks",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Regret greedy on a circular linked list"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3896,
+  "title": "Minimum Operations to Transform Array into Alternating Prime",
+  "slug": "minimum-operations-to-transform-array-into-alternating-prime",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Two Pointers", "Binary Search", "Sorting", "Number Theory"],
+  "technique": "Sieve with next-prime table"
+}

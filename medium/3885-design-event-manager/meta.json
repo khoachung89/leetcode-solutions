@@ -1,0 +1,8 @@
+{
+  "id": 3885,
+  "title": "Design Event Manager",
+  "slug": "design-event-manager",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Design", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Max-heap with lazy deletion"
+}
