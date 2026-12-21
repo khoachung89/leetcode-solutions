@@ -1,0 +1,14 @@
+{
+  "function": "generateSchedule",
+  "cases": [
+    {"input": [3], "output": {"$check": ["roundRobinSchedule", 3]}},
+    {"input": [5], "output": {"$check": ["roundRobinSchedule", 5]}},
+    {"input": [2], "output": {"$check": ["roundRobinSchedule", 2]}},
+    {"input": [4], "output": {"$check": ["roundRobinSchedule", 4]}},
+    {"input": [6], "output": {"$check": ["roundRobinSchedule", 6]}},
+    {"input": [7], "output": {"$check": ["roundRobinSchedule", 7]}},
+    {"input": [8], "output": {"$check": ["roundRobinSchedule", 8]}},
+    {"input": [11], "output": {"$check": ["roundRobinSchedule", 11]}},
+    {"input": [50], "output": {"$check": ["roundRobinSchedule", 50]}}
+  ]
+}

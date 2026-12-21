@@ -1,0 +1,8 @@
+{
+  "id": 3804,
+  "title": "Number of Centered Subarrays",
+  "slug": "number-of-centered-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Enumeration"],
+  "technique": "Enumerate subarrays by start, growing a running sum and a value set"
+}

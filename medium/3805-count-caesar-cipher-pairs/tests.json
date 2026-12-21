@@ -1,0 +1,12 @@
+{
+  "function": "countPairs",
+  "cases": [
+    {"input": [["fusion", "layout"]], "output": 1},
+    {"input": [["ab", "aa", "za", "aa"]], "output": 2},
+    {"input": [["z"]], "output": 0},
+    {"input": [["a", "b", "c", "z"]], "output": 6},
+    {"input": [["abc", "bcd", "xyz", "yza", "acb"]], "output": 6},
+    {"input": [["az", "ba", "zy", "ab"]], "output": 3},
+    {"input": [["aa", "aa", "aa", "aa", "aa", "aa"]], "output": 15}
+  ]
+}

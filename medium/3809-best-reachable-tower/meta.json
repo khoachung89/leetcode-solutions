@@ -1,0 +1,8 @@
+{
+  "id": 3809,
+  "title": "Best Reachable Tower",
+  "slug": "best-reachable-tower",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "Single scan keeping the best (quality, coordinate) so far"
+}

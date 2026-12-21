@@ -1,0 +1,8 @@
+{
+  "id": 3811,
+  "title": "Number of Alternating XOR Partitions",
+  "slug": "number-of-alternating-xor-partitions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Dynamic Programming", "Bit Manipulation"],
+  "technique": "Prefix XOR DP with two hash maps (last block target1 or target2)"
+}

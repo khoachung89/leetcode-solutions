@@ -1,0 +1,8 @@
+{
+  "id": 3806,
+  "title": "Maximum Bitwise AND After Increment Operations",
+  "slug": "maximum-bitwise-and-after-increment-operations",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Bit Manipulation", "Sorting"],
+  "technique": "Greedy bit by bit from the top, cheapest raise per number, m smallest costs"
+}

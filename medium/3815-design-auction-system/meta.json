@@ -1,0 +1,8 @@
+{
+  "id": 3815,
+  "title": "Design Auction System",
+  "slug": "design-auction-system",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Design", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Per-item max-heap with lazy deletion, checked against a bid map"
+}

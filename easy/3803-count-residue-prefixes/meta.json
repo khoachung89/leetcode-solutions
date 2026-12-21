@@ -1,0 +1,8 @@
+{
+  "id": 3803,
+  "title": "Count Residue Prefixes",
+  "slug": "count-residue-prefixes",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "One pass with a set of seen letters"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3818,
+  "title": "Minimum Prefix Removal to Make Array Strictly Increasing",
+  "slug": "minimum-prefix-removal-to-make-array-strictly-increasing",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "Find the longest strictly increasing suffix"
+}

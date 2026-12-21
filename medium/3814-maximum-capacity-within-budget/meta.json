@@ -1,0 +1,8 @@
+{
+  "id": 3814,
+  "title": "Maximum Capacity Within Budget",
+  "slug": "maximum-capacity-within-budget",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Sorting"],
+  "technique": "Sort by cost, binary search the partner range, prefix maximum"
+}

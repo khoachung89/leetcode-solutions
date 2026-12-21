@@ -1,0 +1,8 @@
+{
+  "id": 3813,
+  "title": "Vowel-Consonant Score",
+  "slug": "vowel-consonant-score",
+  "difficulty": "Easy",
+  "tags": ["String", "Simulation"],
+  "technique": "Count vowels and consonants, skipping digits and spaces"
+}

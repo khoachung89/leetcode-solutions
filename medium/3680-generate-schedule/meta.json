@@ -1,0 +1,8 @@
+{
+  "id": 3680,
+  "title": "Generate Schedule",
+  "slug": "generate-schedule",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy"],
+  "technique": "Construction by circular gap, with the gap-1 pairs reordered"
+}

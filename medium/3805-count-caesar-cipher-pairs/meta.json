@@ -1,0 +1,8 @@
+{
+  "id": 3805,
+  "title": "Count Caesar Cipher Pairs",
+  "slug": "count-caesar-cipher-pairs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "String", "Counting"],
+  "technique": "Normalize each word to start with 'a', count equal keys"
+}

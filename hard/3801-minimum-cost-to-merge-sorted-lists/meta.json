@@ -1,0 +1,8 @@
+{
+  "id": 3801,
+  "title": "Minimum Cost to Merge Sorted Lists",
+  "slug": "minimum-cost-to-merge-sorted-lists",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Dynamic Programming", "Bit Manipulation"],
+  "technique": "Bitmask DP over submasks, medians by binary search on value"
+}

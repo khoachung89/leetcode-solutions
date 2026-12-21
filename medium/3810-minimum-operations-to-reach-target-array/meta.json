@@ -1,0 +1,8 @@
+{
+  "id": 3810,
+  "title": "Minimum Operations to Reach Target Array",
+  "slug": "minimum-operations-to-reach-target-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy"],
+  "technique": "Count distinct starting values at mismatched positions"
+}
