@@ -1,0 +1,8 @@
+{
+  "id": 3488,
+  "title": "Closest Equal Element Queries",
+  "slug": "closest-equal-element-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search"],
+  "technique": "Group indices by value, circular neighbours"
+}

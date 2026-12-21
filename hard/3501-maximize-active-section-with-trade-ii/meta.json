@@ -1,0 +1,8 @@
+{
+  "id": 3501,
+  "title": "Maximize Active Section with Trade II",
+  "slug": "maximize-active-section-with-trade-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Binary Search", "Segment Tree"],
+  "technique": "Zero runs + binary search + sparse table on adjacent pair sums"
+}

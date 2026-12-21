@@ -1,0 +1,8 @@
+{
+  "id": 3490,
+  "title": "Count Beautiful Numbers",
+  "slug": "count-beautiful-numbers",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming"],
+  "technique": "Digit DP over (digit sum, digit product)"
+}

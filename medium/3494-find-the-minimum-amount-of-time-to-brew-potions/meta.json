@@ -1,0 +1,8 @@
+{
+  "id": 3494,
+  "title": "Find the Minimum Amount of Time to Brew Potions",
+  "slug": "find-the-minimum-amount-of-time-to-brew-potions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Simulation", "Prefix Sum"],
+  "technique": "Greedy earliest start with prefix sums"
+}

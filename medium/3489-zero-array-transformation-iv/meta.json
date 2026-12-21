@@ -1,0 +1,8 @@
+{
+  "id": 3489,
+  "title": "Zero Array Transformation IV",
+  "slug": "zero-array-transformation-iv",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Per-index subset-sum DP over the queries"
+}
