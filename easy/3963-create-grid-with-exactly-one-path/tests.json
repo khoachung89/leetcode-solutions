@@ -1,0 +1,12 @@
+{
+  "function": "createGrid",
+  "cases": [
+    {"input": [2, 3], "output": {"$check": ["gridPaths", 2, 3, 1]}},
+    {"input": [3, 3], "output": {"$check": ["gridPaths", 3, 3, 1]}},
+    {"input": [1, 4], "output": {"$check": ["gridPaths", 1, 4, 1]}},
+    {"input": [1, 1], "output": {"$check": ["gridPaths", 1, 1, 1]}},
+    {"input": [5, 1], "output": {"$check": ["gridPaths", 5, 1, 1]}},
+    {"input": [25, 25], "output": {"$check": ["gridPaths", 25, 25, 1]}},
+    {"input": [4, 7], "output": {"$check": ["gridPaths", 4, 7, 1]}}
+  ]
+}

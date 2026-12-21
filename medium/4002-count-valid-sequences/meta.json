@@ -1,0 +1,8 @@
+{
+  "id": 4002,
+  "title": "Count Valid Sequences",
+  "slug": "count-valid-sequences",
+  "difficulty": "Medium",
+  "tags": ["Math", "Combinatorics"],
+  "technique": "Complement counting with stars and bars"
+}

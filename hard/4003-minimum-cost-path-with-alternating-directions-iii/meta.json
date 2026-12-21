@@ -1,0 +1,8 @@
+{
+  "id": 4003,
+  "title": "Minimum Cost Path with Alternating Directions III",
+  "slug": "minimum-cost-path-with-alternating-directions-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Graph Theory", "Heap (Priority Queue)", "Matrix", "Shortest Path"],
+  "technique": "Dijkstra on (cell, action parity) states"
+}

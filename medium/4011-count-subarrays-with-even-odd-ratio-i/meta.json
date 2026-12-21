@@ -1,0 +1,8 @@
+{
+  "id": 4011,
+  "title": "Count Subarrays With Even Odd Ratio I",
+  "slug": "count-subarrays-with-even-odd-ratio-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Binary Indexed Tree", "Segment Tree", "Merge Sort", "Prefix Sum"],
+  "technique": "Weighted prefix sums, count non-increasing pairs with a Fenwick tree"
+}

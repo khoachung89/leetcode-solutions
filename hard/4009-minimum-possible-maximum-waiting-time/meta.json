@@ -1,0 +1,8 @@
+{
+  "id": 4009,
+  "title": "Minimum Possible Maximum Waiting Time",
+  "slug": "minimum-possible-maximum-waiting-time",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Memoization"],
+  "technique": "Layered DP over fuel left and relative free times"
+}

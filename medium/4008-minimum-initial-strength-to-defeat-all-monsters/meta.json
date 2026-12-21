@@ -1,0 +1,8 @@
+{
+  "id": 4008,
+  "title": "Minimum Initial Strength to Defeat All Monsters",
+  "slug": "minimum-initial-strength-to-defeat-all-monsters",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy", "Prefix Sum"],
+  "technique": "Difference array plus backward requirement scan"
+}
