@@ -1,0 +1,8 @@
+{
+  "id": 3468,
+  "title": "Find the Number of Copy Arrays",
+  "slug": "find-the-number-of-copy-arrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Intersect the ranges allowed for the first element"
+}

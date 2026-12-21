@@ -1,0 +1,8 @@
+{
+  "id": 3454,
+  "title": "Separate Squares II",
+  "slug": "separate-squares-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Segment Tree", "Sweep Line"],
+  "technique": "Sweep line with a segment tree over x, then interpolate inside one strip"
+}

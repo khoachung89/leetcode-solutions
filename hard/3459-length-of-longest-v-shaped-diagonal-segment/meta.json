@@ -1,0 +1,8 @@
+{
+  "id": 3459,
+  "title": "Length of Longest V-Shaped Diagonal Segment",
+  "slug": "length-of-longest-v-shaped-diagonal-segment",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Memoization", "Matrix"],
+  "technique": "DP per diagonal direction with and without the turn"
+}

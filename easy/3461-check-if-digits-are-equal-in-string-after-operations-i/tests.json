@@ -1,0 +1,11 @@
+{
+  "function": "hasSameDigits",
+  "cases": [
+    {"input": ["3902"], "output": true},
+    {"input": ["34789"], "output": false},
+    {"input": ["111"], "output": true},
+    {"input": ["123"], "output": false},
+    {"input": ["909"], "output": true},
+    {"input": ["0000000"], "output": true}
+  ]
+}
