@@ -1,0 +1,8 @@
+{
+  "id": 3314,
+  "title": "Construct the Minimum Bitwise Array I",
+  "slug": "construct-the-minimum-bitwise-array-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "Clear the top bit of the trailing ones"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3311,
+  "title": "Construct 2D Grid Matching Graph Layout",
+  "slug": "construct-2d-grid-matching-graph-layout",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Graph Theory", "Matrix"],
+  "technique": "Corner by minimum degree, build the first row, then peel rows"
+}

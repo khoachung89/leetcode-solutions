@@ -1,0 +1,8 @@
+{
+  "id": 3309,
+  "title": "Maximum Possible Number by Binary Concatenation",
+  "slug": "maximum-possible-number-by-binary-concatenation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Enumeration"],
+  "technique": "Try all orders of the three binary strings"
+}

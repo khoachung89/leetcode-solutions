@@ -1,0 +1,11 @@
+{
+  "function": "maxGoodNumber",
+  "cases": [
+    {"input": [[1, 2, 3]], "output": 30},
+    {"input": [[2, 8, 16]], "output": 1296},
+    {"input": [[1, 1, 1]], "output": 7},
+    {"input": [[127, 127, 127]], "output": 2097151},
+    {"input": [[1, 127, 64]], "output": 32704},
+    {"input": [[5, 4, 3]], "output": 236}
+  ]
+}

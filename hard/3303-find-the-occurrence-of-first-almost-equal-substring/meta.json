@@ -1,0 +1,8 @@
+{
+  "id": 3303,
+  "title": "Find the Occurrence of First Almost Equal Substring",
+  "slug": "find-the-occurrence-of-first-almost-equal-substring",
+  "difficulty": "Hard",
+  "tags": ["String", "String Matching", "Knuth–Morris–Pratt Algorithm"],
+  "technique": "Z-function on the string and its reverse (prefix + suffix match)"
+}

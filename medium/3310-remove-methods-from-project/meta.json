@@ -1,0 +1,8 @@
+{
+  "id": 3310,
+  "title": "Remove Methods From Project",
+  "slug": "remove-methods-from-project",
+  "difficulty": "Medium",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory"],
+  "technique": "DFS for the reachable set, then check incoming edges"
+}

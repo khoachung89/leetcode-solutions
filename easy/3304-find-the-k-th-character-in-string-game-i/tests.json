@@ -1,0 +1,13 @@
+{
+  "function": "kthCharacter",
+  "cases": [
+    {"input": [5], "output": "b"},
+    {"input": [10], "output": "c"},
+    {"input": [1], "output": "a"},
+    {"input": [2], "output": "b"},
+    {"input": [3], "output": "b"},
+    {"input": [256], "output": "i"},
+    {"input": [500], "output": "h"},
+    {"input": [499], "output": "g"}
+  ]
+}
