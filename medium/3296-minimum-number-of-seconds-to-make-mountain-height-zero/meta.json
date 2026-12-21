@@ -1,0 +1,8 @@
+{
+  "id": 3296,
+  "title": "Minimum Number of Seconds to Make Mountain Height Zero",
+  "slug": "minimum-number-of-seconds-to-make-mountain-height-zero",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Binary Search", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Binary search on the answer"
+}

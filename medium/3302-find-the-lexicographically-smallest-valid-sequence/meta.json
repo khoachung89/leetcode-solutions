@@ -1,0 +1,8 @@
+{
+  "id": 3302,
+  "title": "Find the Lexicographically Smallest Valid Sequence",
+  "slug": "find-the-lexicographically-smallest-valid-sequence",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Dynamic Programming", "Greedy"],
+  "technique": "Suffix match table plus greedy with one mismatch"
+}

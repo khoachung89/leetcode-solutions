@@ -1,0 +1,14 @@
+{
+  "function": "maximumTotalSum",
+  "cases": [
+    {"input": [[2, 3, 4, 3]], "output": 10},
+    {"input": [[15, 10]], "output": 25},
+    {"input": [[2, 2, 1]], "output": -1},
+    {"input": [[1]], "output": 1},
+    {"input": [[1000000000, 1000000000, 1000000000]], "output": 2999999997},
+    {"input": [[5, 5, 5, 5, 5]], "output": 15},
+    {"input": [[5, 5, 5, 5, 5, 5]], "output": -1},
+    {"input": [[1, 1]], "output": -1},
+    {"input": [[3, 1, 2]], "output": 6}
+  ]
+}

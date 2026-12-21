@@ -1,0 +1,8 @@
+{
+  "id": 3291,
+  "title": "Minimum Number of Valid Strings to Form Target I",
+  "slug": "minimum-number-of-valid-strings-to-form-target-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Binary Search", "Dynamic Programming", "Greedy", "Trie", "Segment Tree", "Rolling Hash", "String Matching", "Hash Function"],
+  "technique": "Z-function per word plus greedy jumps"
+}

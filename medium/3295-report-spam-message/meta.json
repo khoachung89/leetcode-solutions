@@ -1,0 +1,8 @@
+{
+  "id": 3295,
+  "title": "Report Spam Message",
+  "slug": "report-spam-message",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String"],
+  "technique": "Hash set lookup with a counter"
+}

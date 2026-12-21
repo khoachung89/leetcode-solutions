@@ -1,0 +1,15 @@
+{
+  "function": "validSequence",
+  "cases": [
+    {"input": ["vbcca", "abc"], "output": [0, 1, 2]},
+    {"input": ["bacdc", "abc"], "output": [1, 2, 4]},
+    {"input": ["aaaaaa", "aaabc"], "output": []},
+    {"input": ["abc", "ab"], "output": [0, 1]},
+    {"input": ["ab", "z"], "output": [0]},
+    {"input": ["xyz", "ab"], "output": []},
+    {"input": ["xbz", "ab"], "output": [0, 1]},
+    {"input": ["cbaab", "ab"], "output": [0, 1]},
+    {"input": ["zzzzab", "ab"], "output": [0, 5]},
+    {"input": ["aaaaaaaaab", "bb"], "output": [0, 9]}
+  ]
+}

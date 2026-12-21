@@ -1,0 +1,12 @@
+{
+  "function": "reportSpam",
+  "cases": [
+    {"input": [["hello", "world", "leetcode"], ["world", "hello"]], "output": true},
+    {"input": [["hello", "programming", "fun"], ["world", "programming", "leetcode"]], "output": false},
+    {"input": [["a"], ["a"]], "output": false},
+    {"input": [["a", "a"], ["a"]], "output": true},
+    {"input": [["spam", "x", "y"], ["spam", "spam"]], "output": false},
+    {"input": [["ab", "abc", "b"], ["abcd", "a", "bc"]], "output": false},
+    {"input": [["one", "two", "three", "two"], ["two"]], "output": true}
+  ]
+}

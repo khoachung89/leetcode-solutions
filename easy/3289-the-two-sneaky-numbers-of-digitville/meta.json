@@ -1,0 +1,8 @@
+{
+  "id": 3289,
+  "title": "The Two Sneaky Numbers of Digitville",
+  "slug": "the-two-sneaky-numbers-of-digitville",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Math"],
+  "technique": "Seen array to spot repeats"
+}
