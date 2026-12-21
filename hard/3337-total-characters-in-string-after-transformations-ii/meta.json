@@ -1,0 +1,8 @@
+{
+  "id": 3337,
+  "title": "Total Characters in String After Transformations II",
+  "slug": "total-characters-in-string-after-transformations-ii",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Math", "String", "Dynamic Programming", "Counting"],
+  "technique": "Matrix exponentiation on letter counts"
+}

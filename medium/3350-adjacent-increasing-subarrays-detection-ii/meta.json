@@ -1,0 +1,8 @@
+{
+  "id": 3350,
+  "title": "Adjacent Increasing Subarrays Detection II",
+  "slug": "adjacent-increasing-subarrays-detection-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Increasing run lengths"
+}

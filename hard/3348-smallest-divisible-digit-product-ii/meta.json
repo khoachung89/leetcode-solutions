@@ -1,0 +1,8 @@
+{
+  "id": 3348,
+  "title": "Smallest Divisible Digit Product II",
+  "slug": "smallest-divisible-digit-product-ii",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Backtracking", "Greedy", "Number Theory"],
+  "technique": "Greedy suffix with prime-factor need"
+}
