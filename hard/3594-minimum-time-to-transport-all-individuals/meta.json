@@ -1,0 +1,8 @@
+{
+  "id": 3594,
+  "title": "Minimum Time to Transport All Individuals",
+  "slug": "minimum-time-to-transport-all-individuals",
+  "difficulty": "Hard",
+  "tags": ["Array", "Bit Manipulation", "Graph Theory", "Heap (Priority Queue)", "Shortest Path", "Bitmask"],
+  "technique": "Dijkstra over (bitmask, stage, boat side) states"
+}

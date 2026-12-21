@@ -1,0 +1,8 @@
+{
+  "id": 3597,
+  "title": "Partition String",
+  "slug": "partition-string",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Trie", "Simulation"],
+  "technique": "Trie walk, cut when a new node is created"
+}

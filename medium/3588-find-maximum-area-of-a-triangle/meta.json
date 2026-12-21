@@ -1,0 +1,8 @@
+{
+  "id": 3588,
+  "title": "Find Maximum Area of a Triangle",
+  "slug": "find-maximum-area-of-a-triangle",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Greedy", "Geometry", "Enumeration"],
+  "technique": "Extremes per row and column, farthest opposite point"
+}

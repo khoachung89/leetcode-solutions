@@ -1,0 +1,8 @@
+{
+  "id": 3593,
+  "title": "Minimum Increments to Equalize Leaf Paths",
+  "slug": "minimum-increments-to-equalize-leaf-paths",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Tree", "Depth-First Search"],
+  "technique": "Post-order tree DP on the heaviest root-to-leaf sum"
+}
