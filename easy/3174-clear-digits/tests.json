@@ -1,0 +1,12 @@
+{
+  "function": "clearDigits",
+  "cases": [
+    {"input": ["abc"], "output": "abc"},
+    {"input": ["cb34"], "output": ""},
+    {"input": ["a"], "output": "a"},
+    {"input": ["a1"], "output": ""},
+    {"input": ["ab1c2d"], "output": "ad"},
+    {"input": ["abc12de3"], "output": "ad"},
+    {"input": ["x9yz"], "output": "yz"}
+  ]
+}

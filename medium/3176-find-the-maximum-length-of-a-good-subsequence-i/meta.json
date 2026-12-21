@@ -1,0 +1,8 @@
+{
+  "id": 3176,
+  "title": "Find the Maximum Length of a Good Subsequence I",
+  "slug": "find-the-maximum-length-of-a-good-subsequence-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Dynamic Programming"],
+  "technique": "DP by last value and change count, with a running best per count"
+}

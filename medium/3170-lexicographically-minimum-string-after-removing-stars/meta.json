@@ -1,0 +1,8 @@
+{
+  "id": 3170,
+  "title": "Lexicographically Minimum String After Removing Stars",
+  "slug": "lexicographically-minimum-string-after-removing-stars",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Stack", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy with one stack of positions per letter"
+}
