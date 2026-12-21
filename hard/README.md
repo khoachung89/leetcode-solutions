@@ -1,6 +1,6 @@
 # Hard problems
 
-756 solved. Back to the [main index](../README.md).
+790 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -760,3 +760,37 @@
 | 3989 | [Maximum Consistent Columns in a Grid](3989-maximum-consistent-columns-in-a-grid/solution.md) | Hard | Array, Dynamic Programming, Matrix | Longest-chain DP over columns |
 | 3995 | [Minimum Cost to Convert String III](3995-minimum-cost-to-convert-string-iii/solution.md) | Hard | Array, String, Dynamic Programming | Prefix DP over non-overlapping rule applications |
 | 3999 | [Minimum Number of String Groups Through Transformations](3999-minimum-number-of-string-groups-through-transformations/solution.md) | Hard | Hash Table, Two Pointers, String | Canonical least rotation of even and odd parts |
+| 4003 | [Minimum Cost Path with Alternating Directions III](4003-minimum-cost-path-with-alternating-directions-iii/solution.md) | Hard | Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path | Dijkstra on (cell, action parity) states |
+| 4007 | [Widest Possible Fence](4007-widest-possible-fence/solution.md) | Hard | Array, Hash Table, Counting, Enumeration | Enumerate value pairs, group by target sum |
+| 4009 | [Minimum Possible Maximum Waiting Time](4009-minimum-possible-maximum-waiting-time/solution.md) | Hard | Array, Dynamic Programming, Memoization | Layered DP over fuel left and relative free times |
+| 4013 | [Count Subarrays With Even Odd Ratio II](4013-count-subarrays-with-even-odd-ratio-ii/solution.md) | Hard | Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Prefix Sum | Weighted prefix sums, count non-increasing pairs with a Fenwick tree |
+| 4017 | [Peaks in Array II](4017-peaks-in-array-ii/solution.md) | Hard | Array, Divide and Conquer, Segment Tree | Segment tree with pair-count merge |
+| 4023 | [Elevator Requests II](4023-elevator-requests-ii/solution.md) | Hard | Array, Dynamic Programming, Sorting | Interval DP on a line |
+| 4027 | [Elevator Requests III](4027-elevator-requests-iii/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Sorting, Bitmask | Bitmask DP over orders |
+| 4033 | [Valid K-Unique Subarrays I](4033-valid-k-unique-subarrays-i/solution.md) | Hard | Array, Hash Table, Bit Manipulation, Binary Indexed Tree, Segment Tree, Sliding Window, Hash Function, Prefix Sum | Offline BIT distinct count plus XOR-hash parity check |
+| 4037 | [Maximum Valid Split Positions II](4037-maximum-valid-split-positions-ii/solution.md) | Hard | Array, Math, Enumeration, Number Theory | Prefix/suffix gcd with binary search on a sparse table |
+| 4041 | [Minimum Operations to Form Subset Sum II](4041-minimum-operations-to-form-subset-sum-ii/solution.md) | Hard | Array, Dynamic Programming | Group knapsack over halve-then-double values |
+| 4046 | [Minimum Cost Path With At Most K Turns](4046-minimum-cost-path-with-at-most-k-turns/solution.md) | Hard | Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path | Layered DP by turns with straight-line sweeps |
+| 4051 | [Count Subarrays with Distant Sums](4051-count-subarrays-with-distant-sums/solution.md) | Hard | Array, Binary Search, Binary Indexed Tree, Segment Tree, Prefix Sum | Prefix sums with a Fenwick tree over ranks |
+| 4055 | [Count Shadow Pairs II](4055-count-shadow-pairs-ii/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
+| 4059 | [Lexicographically Largest Power Array](4059-lexicographically-largest-power-array/solution.md) | Hard | Array, Greedy, Bit Manipulation | Greedy block refinement from the highest bit |
+| 4064 | [Longest Subarray Divisible by K with At Most One Negation II](4064-longest-subarray-divisible-by-k-with-at-most-one-negation-ii/solution.md) | Hard | Array, Hash Table, Binary Search, Prefix Sum | Prefix residues: first/last occurrence plus next-position search |
+| 4068 | [Maximize Meeting Earnings with Idle Gaps](4068-maximize-meeting-earnings-with-idle-gaps/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting | DP over meetings sorted by end with prefix max and binary search |
+| 4073 | [Count Good Strings](4073-count-good-strings/solution.md) | Hard |  | Odd-run compositions are Fibonacci; fast doubling |
+| 4077 | [Minimize Inversions in a Prefix Tree](4077-minimize-inversions-in-a-prefix-tree/solution.md) | Hard | Array, String, Trie, Dynamic Programming, Bitmask, Sorting | Trie + bitmask DP over child orders |
+| 4081 | [Prime Subset Selection II](4081-prime-subset-selection-ii/solution.md) | Hard | Math, Dynamic Programming, Number Theory | Suffix subset-sum DP + greedy rebuild |
+| 4086 | [Minimum Interval Selection to Cover Target Intervals](4086-minimum-interval-selection-to-cover-target-intervals/solution.md) | Hard | Array, Greedy, Sorting | Merge targets + greedy furthest reach |
+| 4091 | [Count Magical Substring Pairs II](4091-count-magical-substring-pairs-ii/solution.md) | Hard |  | Per-split distinct-count histograms from last/next occurrences |
+| 4095 | [Count Frequency Staircase Subarrays II](4095-count-frequency-staircase-subarrays-ii/solution.md) | Hard |  | Triangular lengths with occurrence-index windows |
+| 4100 | [Minimum Cost Path With Even XOR Parity](4100-minimum-cost-path-with-even-xor-parity/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search | Tree DP on popcount parity of downward paths |
+| 4105 | [Repeated String Match II](4105-repeated-string-match-ii/solution.md) | Hard | Math, String, String Matching, Number Theory | Offsets into the period, checked over one lcm |
+| 4109 | [Count Valid Suffix Sorts II](4109-count-valid-suffix-sorts-ii/solution.md) | Hard | Array, Hash Table, Sliding Window, Rolling Hash, String Matching, Counting, Hash Function | Z-function, sliding multiset and run starts |
+| 4114 | [Count Consistent Subarrays II](4114-count-consistent-subarrays-ii/solution.md) | Hard |  | Distinct AND values per right end plus last occurrence |
+| 4119 | [Minimum Set Bits in a Valid Integer](4119-minimum-set-bits-in-a-valid-integer/solution.md) | Hard |  | Window ANDs plus subset-sum (SOS) over bit masks |
+| 4123 | [Minimum Cost to Delete Array](4123-minimum-cost-to-delete-array/solution.md) | Hard | Array, Greedy | Nested deletions: pick an even number of interior endpoints |
+| 4128 | [Weighted Range Sum Queries](4128-weighted-range-sum-queries/solution.md) | Hard | Array, Binary Indexed Tree, Segment Tree | Two Fenwick trees: sum of a[i] and sum of i * a[i] |
+| 4133 | [Longest Mirror Subsequence](4133-longest-mirror-subsequence/solution.md) | Hard | Array, Dynamic Programming | Prefix and suffix (count, sum) reachability, then try every split |
+| 4137 | [Sort Array Using Prefix Reversals II](4137-sort-array-using-prefix-reversals-ii/solution.md) | Hard | Array, Graph, Breadth-First Search, Shortest Path, Heap (Priority Queue) | Dijkstra over permutations |
+| 4142 | [Smallest Balanced Split Queries](4142-smallest-balanced-split-queries/solution.md) | Hard | Hash Table, String, Prefix Sum | Monotone balance at first/last occurrences |
+| 4147 | [Sum of Subarray Extremum Ratios II](4147-sum-of-subarray-extremum-ratios-ii/solution.md) | Hard | Array, Math, Divide and Conquer, Prefix Sum | Divide and conquer with prefix sums |
+| 4151 | [Sum of Subarray Extremum Ratios IV](4151-sum-of-subarray-extremum-ratios-iv/solution.md) | Hard | Array, Math, Monotonic Stack, Union Find | Min contribution, harmonic thresholds, offline DSU |

@@ -106,6 +106,7 @@ flowchart TD
 | 3815 | [Design Auction System](#p3815) | Trung bình | Per-item max-heap with lazy deletion, checked against a bid map |
 | 3829 | [Design Ride Sharing System](#p3829) | Trung bình | Two FIFO queues with lazy deletion of cancelled riders |
 | 3885 | [Design Event Manager](#p3885) | Trung bình | Max-heap with lazy deletion |
+| 4080 | [Design Bus Seat Booking System](#p4080) | Trung bình | Per-seat cost bookkeeping |
 
 ---
 
@@ -6107,3 +6108,80 @@ Chú ý trường hợp đổi ưu tiên A → B → A: trong heap có hai bản
 - [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+
+---
+
+## <a id="p4080"></a>4080. Design Bus Seat Booking System
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-bus-seat-booking-system/) · [Lời giải 4 ngôn ngữ](../../medium/4080-design-bus-seat-booking-system/)
+
+### Bài toán hỏi gì
+
+Xe buýt có nhiều hàng, mỗi hàng bốn ghế A, B, C, D (A, D sát cửa sổ; B, C ở giữa, A cạnh B, D cạnh C). Đặt ghế mất 1 giây, riêng ghế cửa sổ mất 3 giây nếu ghế giữa bên cạnh đã có người đặt. Cần hỗ trợ: bật/tắt đặt một ghế, tổng thời gian thực tế của các ghế đang được đặt (theo đúng thứ tự đã đặt), và tổng thời gian nhỏ nhất có thể nếu được chọn thứ tự đặt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần hỏi tổng thì phát lại toàn bộ lịch sử thao tác: O(số thao tác) mỗi truy vấn, tới 10^10 khi có 10^5 lệnh.
+- **Đọc kỹ ghi chú:** chi phí của một ghế được **chốt tại lúc đặt**; đặt hay hủy ghế khác sau đó không làm thay đổi nó. Vậy chỉ cần lưu chi phí của từng ghế và một tổng chạy: đặt thì cộng, hủy thì trừ.
+- **Tổng nhỏ nhất:** sự kiện "đắt" duy nhất là đặt ghế cửa sổ **sau** ghế giữa cạnh nó. Nếu đặt hết các ghế cửa sổ trước rồi mới đặt ghế giữa thì không ghế nào bị phạt, nên đáp án luôn là **số ghế đang được đặt**. Đây là bài "thiết kế" mà phần khó nằm ở việc nhận ra truy vấn khó nhìn có lời giải O(1).
+
+### Kiến thức cần có trước
+
+- Thiết kế lớp với trạng thái duy trì dần (incremental bookkeeping).
+- Mảng hoặc bảng băm để lưu thông tin theo khóa (ở đây khóa là hàng và ký tự ghế).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 2: đặt C7, đặt D7, hủy D7, hủy C7, đặt lại D7.
+
+```mermaid
+flowchart LR
+    A["đặt C7<br/>giá 1, tổng 1"] --> B["đặt D7, C7 đã đặt<br/>giá 3, tổng 4"]
+    B --> C["hủy D7<br/>tổng 1"]
+    C --> D["hủy C7<br/>tổng 0"]
+    D --> E["đặt D7, C7 trống<br/>giá 1, tổng 1"]
+    E --> R(["getTotalTime = 1<br/>getMinTime = 1"])
+```
+
+```mermaid
+flowchart TD
+    T["toggle(seat)"] --> Q{"ghế đang được đặt?"}
+    Q -- "Có" --> U["tổng -= cost[seat]<br/>cost[seat] = 0, đếm -= 1"]
+    Q -- "Không" --> W{"cửa sổ và ghế giữa<br/>bên cạnh đã đặt?"}
+    W -- "Có" --> C3["giá 3"]
+    W -- "Không" --> C1["giá 1"]
+    C3 --> S["lưu giá, tổng += giá, đếm += 1"]
+    C1 --> S
+```
+
+### Các bước giải
+
+1. Lưu `cost[hàng][ghế]` (0 nghĩa là trống), biến `total` và biến đếm `booked`.
+2. `toggle`: tách ký tự ghế và số hàng. Nếu ghế đang đặt thì trừ chi phí và xóa; ngược lại tính giá (3 nếu là A với B đã đặt hoặc D với C đã đặt, còn lại 1), lưu lại, cộng vào tổng.
+3. `getTotalTime` trả về `total`; `getMinTime` trả về `booked`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) mỗi thao tác (cộng chi phí đọc số hàng trong chuỗi).
+- **Bộ nhớ:** O(n) cho bảng chi phí.
+
+### Sau bài này bạn nên biết
+
+- Khi một giá trị "đóng băng" tại thời điểm tạo, hãy lưu nó cùng đối tượng thay vì tính lại; tổng chạy cho phép trả lời O(1).
+- Câu hỏi "thứ tự tốt nhất" đôi khi có lời giải hiển nhiên: tìm sự kiện gây chi phí và xem có thứ tự nào tránh được hoàn toàn không.
+- Số hàng có thể nhiều chữ số (`D20`, `B100000`): đừng chỉ đọc một ký tự.
+
+### Bài nâng cao gợi ý
+
+- [1845. Seat Reservation Manager](#p1845): thiết kế đặt ghế với hàng đợi ưu tiên.
+- [1386. Cinema Seat Allocation](11-tham-lam.md#p1386): phân tích từng hàng ghế theo các khối ghế liền nhau.
+- [855. Exam Room](#p0855): thiết kế chọn ghế xa người khác nhất, cần cấu trúc có thứ tự.
+
+### Bài liên quan (cùng tag)
+
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208) (Design, Hash Table, String)
+- [535. Encode and Decode TinyURL](#p0535) (Design, Hash Table, String)
+- [676. Implement Magic Dictionary](16-cay-tien-to-trie.md#p0676) (Design, Hash Table, String)
+- [677. Map Sum Pairs](16-cay-tien-to-trie.md#p0677) (Design, Hash Table, String)
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Design, Hash Table, String)
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981) (Design, Hash Table, String)

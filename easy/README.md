@@ -1,6 +1,6 @@
 # Easy problems
 
-731 solved. Back to the [main index](../README.md).
+759 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -729,9 +729,37 @@
 | 3950 | [Exactly One Consecutive Set Bits Pair](3950-exactly-one-consecutive-set-bits-pair/solution.md) | Easy | Bit Manipulation | n & (n >> 1), then power-of-two test |
 | 3954 | [Sum of Compatible Numbers in Range I](3954-sum-of-compatible-numbers-in-range-i/solution.md) | Easy | Dynamic Programming, Bit Manipulation, Enumeration | Brute force over the range with bitwise AND |
 | 3959 | [Check Good Integer](3959-check-good-integer/solution.md) | Easy | Math, Simulation | Digit extraction |
+| 3963 | [Create Grid With Exactly One Path](3963-create-grid-with-exactly-one-path/solution.md) | Easy |  | Construction: open first row and last column |
 | 3978 | [Unique Middle Element](3978-unique-middle-element/solution.md) | Easy | Array, Counting | Count occurrences of the middle value |
 | 3982 | [Sum of Integers with Maximum Digit Range](3982-sum-of-integers-with-maximum-digit-range/solution.md) | Easy | Array, Math | Digit extraction with a running maximum and sum |
 | 3986 | [Number of Elapsed Seconds Between Two Times](3986-number-of-elapsed-seconds-between-two-times/solution.md) | Easy | Math, String | Convert to seconds since midnight |
 | 3992 | [Rearrange String to Avoid Character Pair](3992-rearrange-string-to-avoid-character-pair/solution.md) | Easy | Two Pointers, String, Sorting | Counting: y block, others, x block |
 | 3996 | [Even Number of Knight Moves](3996-even-number-of-knight-moves/solution.md) | Easy | Array, Math | Board colouring parity |
 | 4000 | [Largest Integer With Given Digit Sum](4000-largest-integer-with-given-digit-sum/solution.md) | Easy | Math, Greedy | Greedy: nines first |
+| 4006 | [Count Valid Prefixes](4006-count-valid-prefixes/solution.md) | Easy | String, Counting | Running balance of zeros minus ones |
+| 4010 | [Maximize Pair Strength Using GCD](4010-maximize-pair-strength-using-gcd/solution.md) | Easy | Array, Math, Enumeration, Number Theory | Enumerate pairs, product of gcd cofactors |
+| 4020 | [Elevator Requests I](4020-elevator-requests-i/solution.md) | Easy | Array, Simulation | Simulation |
+| 4024 | [Nearest Available Drone](4024-nearest-available-drone/solution.md) | Easy | Array, Enumeration | Linear scan |
+| 4030 | [Check ASCII Palindromic](4030-check-ascii-palindromic/solution.md) | Easy | Two Pointers, String, Bit Manipulation | Two pointers + bit reversal |
+| 4038 | [Count Integers Appearing in a Single Block](4038-count-integers-appearing-in-a-single-block/solution.md) | Easy | Array, Hash Table, Counting | First/last occurrence span versus count |
+| 4043 | [Count Rotations With Exactly K Equal Adjacent Pairs](4043-count-rotations-with-exactly-k-equal-adjacent-pairs/solution.md) | Easy | String, Sliding Window, Enumeration | Cyclic equal-pair count minus the cut pair |
+| 4048 | [Count Values With Equally Spaced Occurrences I](4048-count-values-with-equally-spaced-occurrences-i/solution.md) | Easy | Array, Hash Table | Group indices by value |
+| 4052 | [Cyclically Shift Rows and Columns](4052-cyclically-shift-rows-and-columns/solution.md) | Easy | Array, Matrix, Simulation | Index arithmetic modulo n |
+| 4056 | [Number of Intersecting Interval Pairs I](4056-number-of-intersecting-interval-pairs-i/solution.md) | Easy | Array, Binary Search, Sorting, Enumeration | Check every pair |
+| 4061 | [Minimum Queen Moves to Reach Target](4061-minimum-queen-moves-to-reach-target/solution.md) | Easy | Array, Math | Case analysis on row, column and diagonal |
+| 4065 | [Rearrange Array by Removing Distinct Values](4065-rearrange-array-by-removing-distinct-values/solution.md) | Easy | Array, Hash Table, Sorting, Heap (Priority Queue), Simulation, Counting, Ordered Set | Counting, then round-by-round output |
+| 4070 | [Minimum Rotations to Dial a Number I](4070-minimum-rotations-to-dial-a-number-i/solution.md) | Easy |  | Circular distance simulation |
+| 4074 | [Maximum Product Pair With Target Sum](4074-maximum-product-pair-with-target-sum/solution.md) | Easy |  | Hash map of value to first index |
+| 4078 | [Three Fibonacci Sum](4078-three-fibonacci-sum/solution.md) | Easy | Math | Sliding window over Fibonacci numbers |
+| 4083 | [Minimum Deletions to Make Array Sharp](4083-minimum-deletions-to-make-array-sharp/solution.md) | Easy | Array, Greedy, Bit Manipulation | Count equal neighbours |
+| 4088 | [Difference Between Peaks and Valleys](4088-difference-between-peaks-and-valleys/solution.md) | Easy | Array | Single pass |
+| 4092 | [Binary Digit Score](4092-binary-digit-score/solution.md) | Easy |  | Popcount and a case split |
+| 4097 | [Minimum Value of Merged Integers](4097-minimum-value-of-merged-integers/solution.md) | Easy |  | Simulation with string concatenation |
+| 4111 | [Count Consistent Subarrays I](4111-count-consistent-subarrays-i/solution.md) | Easy |  | All subarrays with running AND and min |
+| 4116 | [Assign Umbrella on Rainy Days](4116-assign-umbrella-on-rainy-days/solution.md) | Easy |  | Day-by-day simulation with two counters |
+| 4120 | [Count Dominant Elements](4120-count-dominant-elements/solution.md) | Easy |  | Single pass, compare without division |
+| 4125 | [Find the Mirror Exception](4125-find-the-mirror-exception/solution.md) | Easy | Array, Hash Table, Math | Hash set lookup of each reversed value |
+| 4134 | [K-Step Array Simulation](4134-k-step-array-simulation/solution.md) | Easy | Array, Simulation | Step-by-step simulation with a fresh copy per step |
+| 4139 | [Longest Subsequence With Prime Differences I](4139-longest-subsequence-with-prime-differences-i/solution.md) | Easy | Array, Math, Dynamic Programming, Number Theory | O(n^2) DP over index gaps |
+| 4144 | [Sum of Subarray Extremum Ratios I](4144-sum-of-subarray-extremum-ratios-i/solution.md) | Easy | Array, Math, Enumeration | Enumerate subarrays with running max/min |
+| 4148 | [Total Character Score](4148-total-character-score/solution.md) | Easy | Hash Table, String, Counting | Count letters, cap by limit |

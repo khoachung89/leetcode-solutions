@@ -87,6 +87,10 @@ flowchart TD
 | 2551 | [Put Marbles in Bags](#p2551) | Khó | Greedy: sort boundary pair sums |
 | 2558 | [Take Gifts From the Richest Pile](#p2558) | Dễ | Max-heap simulation |
 | 2593 | [Find Score of an Array After Marking All Elements](#p2593) | Trung bình | Sort indices by (value, index) and simulate marking |
+| 4055 | [Count Shadow Pairs II](#p4055) | Khó | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
+| 4065 | [Rearrange Array by Removing Distinct Values](#p4065) | Dễ | Counting, then round-by-round output |
+| 4099 | [Minimum Operations to Sort With Locked Indices](#p4099) | Trung bình | Forced unlocks plus inversion count (Fenwick tree) |
+| 4147 | [Sum of Subarray Extremum Ratios II](#p4147) | Khó | Divide and conquer with prefix sums |
 
 ---
 
@@ -1650,10 +1654,10 @@ flowchart TD
 
 - [3507. Minimum Pair Removal to Sort Array I](06-danh-sach-lien-ket.md#p3507) (Array, Heap (Priority Queue), Ordered Set, Simulation)
 - [3510. Minimum Pair Removal to Sort Array II](06-danh-sach-lien-ket.md#p3510) (Array, Heap (Priority Queue), Ordered Set, Simulation)
+- [4065. Rearrange Array by Removing Distinct Values](#p4065) (Array, Heap (Priority Queue), Ordered Set, Simulation)
 - [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue), Ordered Set)
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Heap (Priority Queue), Ordered Set)
-- [1675. Minimize Deviation in Array](#p1675) (Array, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -3511,9 +3515,9 @@ Bước cuối cho thấy vì sao cặp `(giờ kết thúc, số phòng)` quan 
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [2593. Find Score of an Array After Marking All Elements](#p2593) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [3080. Mark Elements on Array by Performing Queries](01-mang-va-bang-bam.md#p3080) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [4065. Rearrange Array by Removing Distinct Values](#p4065) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue), Sorting)
-- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -4474,6 +4478,335 @@ flowchart TD
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [2402. Meeting Rooms III](#p2402) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [3080. Mark Elements on Array by Performing Queries](01-mang-va-bang-bam.md#p3080) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [4065. Rearrange Array by Removing Distinct Values](#p4065) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue), Sorting)
-- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p4055"></a>4055. Count Shadow Pairs II
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-shadow-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4055-count-shadow-pairs-ii/)
+
+### Bài toán hỏi gì
+
+Đếm số cặp `i < j` có `nums[i] < nums[j]` mà giữa chúng không có phần tử nào có giá trị nằm **chặt giữa** `nums[i]` và `nums[j]`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `j`, đi ngược sang trái và kiểm tra, O(n²) = 2.5·10^9 với n = 5·10^4: quá chậm.
+- **Hình học hóa:** vẽ mỗi phần tử thành điểm `(chỉ số, giá trị)`. Cặp hợp lệ khi **hình chữ nhật mở** có góc dưới-trái là điểm `i` và góc trên-phải là điểm `j` không chứa điểm nào khác. Đây là bài đếm "cặp trội trực tiếp" (direct dominance), một bài kinh điển của hình học tính toán.
+- **Chia để trị theo chỉ số:** cắt đôi tại `mid`. Cặp nằm gọn trong một nửa được đếm đệ quy. Với cặp vắt ngang (`i` bên trái, `j` bên phải), điểm chặn chỉ có thể là:
+  - một điểm bên trái, sau `i`, có giá trị trong `(nums[i], nums[j])`. Gọi `cap[i]` là giá trị **nhỏ nhất lớn hơn** `nums[i]` trong các điểm bên trái sau `i`. Không bị chặn khi `nums[j] ≤ cap[i]`.
+  - một điểm bên phải, trước `j`, có giá trị trong khoảng đó. Gọi `floor[j]` là giá trị **lớn nhất nhỏ hơn** `nums[j]` trong các điểm bên phải trước `j`. Không bị chặn khi `nums[i] ≥ floor[j]`.
+- Mấu chốt: hai điều kiện **tách rời**, mỗi điều kiện chỉ phụ thuộc vào một phía. Cặp vắt ngang hợp lệ khi `floor[j] ≤ nums[i] < nums[j] ≤ cap[i]`. Đây là bài đếm 2 chiều ngoại tuyến: sắp xếp và dùng cây Fenwick.
+- `cap` và `floor` là truy vấn **phần tử kế tiếp / liền trước** trong tập đang lớn dần, cũng làm được bằng Fenwick (đếm tiền tố rồi tìm phần tử thứ k bằng cách đi xuống cây).
+
+### Kiến thức cần có trước
+
+- Chia để trị kiểu merge sort để đếm cặp ([493. Reverse Pairs](#p0493), [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315)).
+- Cây Fenwick: cộng điểm, đếm tiền tố, tìm phần tử thứ k.
+- Nén giá trị thành thứ hạng.
+- Phiên bản dễ hơn: [4054. Count Shadow Pairs I](07-ngan-xep.md#p4054).
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc chia để trị:
+
+```mermaid
+flowchart TD
+    A["solve(lo, hi)"] --> B["solve(lo, mid)"]
+    A --> C["solve(mid, hi)"]
+    A --> D["Nửa trái, quét phải sang trái:<br/>cap[i] = giá trị kế tiếp lớn hơn"]
+    A --> E["Nửa phải, quét trái sang phải:<br/>floor[j] = giá trị liền trước nhỏ hơn"]
+    D --> F["Đếm cặp floor[j] ≤ v[i] < v[j] ≤ cap[i]"]
+    E --> F
+```
+
+Ví dụ `nums = [3, 1, 4, 2, 5]`, cắt sau chỉ số 1: trái `[3, 1]`, phải `[4, 2, 5]`.
+
+```mermaid
+flowchart LR
+    L0["i = 0 (3): sau nó có 1, không lớn hơn<br/>cap = vô cùng"] --> X["Cặp vắt ngang"]
+    L1["i = 1 (1): cuối nửa trái<br/>cap = vô cùng"] --> X
+    R2["j = 2 (4): floor = -vô cùng"] --> X
+    R3["j = 3 (2): trước nó có 4, không nhỏ hơn<br/>floor = -vô cùng"] --> X
+    R4["j = 4 (5): trước nó có 4, 2<br/>floor = 4"] --> X
+    X --> Y["(0,2) (1,2) (1,3) hợp lệ<br/>(0,4) (1,4) bị 4 chặn"]
+```
+
+Cộng thêm hai cặp `(2, 4)` và `(3, 4)` được đếm đệ quy trong nửa phải, tổng là 5.
+
+Đếm cặp vắt ngang: sắp các điểm phải theo giá trị giảm dần; mỗi lần, "kích hoạt" mọi điểm trái có `cap ≥ v[j]` vào Fenwick theo thứ hạng giá trị, rồi đếm số điểm đã kích hoạt có thứ hạng trong `[floor[j], v[j])`. Vì `v[j]` giảm dần, tập kích hoạt chỉ lớn thêm.
+
+### Các bước giải
+
+1. Nén giá trị thành thứ hạng `0..m-1`; dùng chung một cây Fenwick, mọi phép thêm đều được hoàn tác sau khi dùng.
+2. `solve(lo, hi)`: nếu ít hơn 2 điểm thì trả 0; gọi đệ quy hai nửa.
+3. Quét nửa trái từ phải sang trái: `cap[i]` = thứ hạng kế tiếp lớn hơn trong cây (hoặc `m` nếu không có), rồi thêm `rank[i]`.
+4. Quét nửa phải từ trái sang phải: `floor[j]` = thứ hạng liền trước nhỏ hơn (hoặc 0), rồi thêm `rank[j]`.
+5. Sắp xếp và quét như trên để cộng số cặp vắt ngang.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log² n): mỗi tầng đệ quy tốn O(n log n), có log n tầng.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "không có phần tử nào nằm giữa cả về vị trí lẫn giá trị" là bài **hình chữ nhật rỗng**; nghĩ theo điểm trên mặt phẳng giúp thấy cấu trúc.
+- Trong chia để trị, hãy tìm cách để điều kiện cho cặp vắt ngang **tách thành phần chỉ phụ thuộc bên trái và phần chỉ phụ thuộc bên phải**.
+- Fenwick không chỉ đếm: "tìm phần tử thứ k" bằng cách đi xuống theo lũy thừa 2 cho truy vấn kế tiếp/liền trước mà không cần cây cân bằng.
+- Kết quả có thể tới khoảng 1.25·10^9 cặp: vẫn vừa `int`, nhưng cộng dồn bằng 64 bit cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [4054. Count Shadow Pairs I](07-ngan-xep.md#p4054): chỉ chặn bởi phần tử nhỏ hơn, giải bằng ngăn xếp đơn điệu.
+- [493. Reverse Pairs](#p0493): đếm cặp vắt ngang trong merge sort, nền tảng của kỹ thuật này.
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327): chia để trị trên tiền tố, đếm cặp có hiệu nằm trong một đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [2736. Maximum Sum Queries](07-ngan-xep.md#p2736) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Sorting, Stack)
+- [2940. Find Building Where Alice and Bob Can Meet](07-ngan-xep.md#p2940) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Stack)
+- [218. The Skyline Problem](#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree, Sorting)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Segment Tree)
+- [493. Reverse Pairs](#p0493) (Array, Binary Indexed Tree, Binary Search, Divide and Conquer, Segment Tree)
+
+---
+
+## <a id="p4065"></a>4065. Rearrange Array by Removing Distinct Values
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation, Counting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-array-by-removing-distinct-values/) · [Lời giải 4 ngôn ngữ](../../easy/4065-rearrange-array-by-removing-distinct-values/)
+
+### Bài toán hỏi gì
+
+Lặp lại cho tới khi mảng rỗng: lấy ra mỗi giá trị khác nhau đang có đúng một bản sao, ghi chúng theo thứ tự tăng dần vào cuối kết quả. Trả về dãy kết quả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đúng như mô tả: mỗi vòng tìm tập giá trị khác nhau, sắp xếp, xóa một bản sao. Với `n ≤ 100` vẫn chạy được, nhưng xóa phần tử khỏi mảng là việc rườm rà.
+- **Quan sát:** vòng thứ `r` (đếm từ 0) lấy đúng những giá trị có **số lần xuất hiện lớn hơn `r`**. Giá trị xuất hiện 3 lần sẽ góp mặt ở vòng 0, 1, 2 rồi biến mất.
+- Vậy chỉ cần **đếm tần suất** một lần, sắp các giá trị khác nhau một lần, rồi in từng vòng.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm hoặc mảng đếm.
+- Sắp xếp các khóa.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 1, 3, 2, 1, 3]`: đếm được `1 → 2`, `2 → 1`, `3 → 3`.
+
+```mermaid
+flowchart LR
+    C["đếm: 1→2, 2→1, 3→3"] --> R0["vòng 0: đếm > 0<br/>1, 2, 3"]
+    R0 --> R1["vòng 1: đếm > 1<br/>1, 3"]
+    R1 --> R2["vòng 2: đếm > 2<br/>3"]
+    R2 --> A(["[1, 2, 3, 1, 3, 3]"])
+```
+
+```mermaid
+flowchart TD
+    A["Đếm tần suất, sắp giá trị tăng dần"] --> B["r = 0"]
+    B --> Q{"r < tần suất lớn nhất?"}
+    Q -- "Có" --> C["Ghi mọi giá trị có đếm > r"]
+    C --> D["r = r + 1"]
+    D --> Q
+    Q -- "Không" --> E(["trả kết quả"])
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của từng giá trị.
+2. Sắp các giá trị khác nhau tăng dần.
+3. Với `r` từ 0 tới `maxCount - 1`, ghi theo thứ tự mọi giá trị có số lần xuất hiện lớn hơn `r`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d log d + d · maxCount), với `d` là số giá trị khác nhau; tối đa O(n^2), rất nhỏ khi `n ≤ 100`.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi quá trình mô phỏng lặp lại theo "vòng", hãy hỏi: phần tử nào còn sống ở vòng `r`? Thường câu trả lời chỉ phụ thuộc tần suất.
+- Đếm một lần, sắp một lần, rồi sinh kết quả: tránh xóa phần tử nhiều lần.
+
+### Bài nâng cao gợi ý
+
+- [2610. Convert an Array Into a 2D Array With Conditions](01-mang-va-bang-bam.md#p2610): cùng ý tưởng, mỗi hàng chứa các giá trị khác nhau còn lại.
+- [1370. Increasing Decreasing String](01-mang-va-bang-bam.md#p1370): lấy ký tự theo vòng, xen kẽ tăng và giảm dần.
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): sắp xếp theo tần suất rồi theo giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](11-tham-lam.md#p1054) (Array, Counting, Hash Table, Heap (Priority Queue), Sorting)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [2402. Meeting Rooms III](#p2402) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+
+---
+
+## <a id="p4099"></a>4099. Minimum Operations to Sort With Locked Indices
+
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Merge Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-with-locked-indices/) · [Lời giải 4 ngôn ngữ](../../medium/4099-minimum-operations-to-sort-with-locked-indices/)
+
+### Bài toán hỏi gì
+
+Cho một hoán vị của `1..n` và một mảng đánh dấu vị trí nào bị khóa. Chỉ được đổi chỗ hai phần tử kề nhau khi cả hai vị trí đều mở; được mở khóa vĩnh viễn tối đa `k` vị trí. Tìm tổng số thao tác (đổi chỗ + mở khóa) ít nhất để sắp xếp tăng dần, hoặc -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập vị trí để mở khóa rồi đếm số lần đổi chỗ là hàm mũ. Cần hiểu bản chất của một vị trí **vẫn còn khóa**.
+- **Quan sát 1:** vị trí bị khóa không bao giờ tham gia đổi chỗ, nên giá trị ở đó đứng yên, và không giá trị nào **vượt qua** được nó. Vì vậy vị trí `i` chỉ có thể giữ khóa nếu `nums[i] = i + 1` **và** đoạn trước nó chứa đúng các giá trị `1..i`, tương đương **max tiền tố tới `i` bằng `i + 1`**.
+- **Quan sát 2:** các vị trí thỏa điều kiện đó có thể **cùng lúc** giữ khóa: mỗi vị trí là một "vách ngăn" mà hai bên đã có đúng tập giá trị của mình. Những vị trí bị khóa không thỏa thì **bắt buộc** phải mở.
+- **Quan sát 3:** số lần đổi chỗ kề nhau tối thiểu để sắp xếp là **số nghịch thế**. Khi các khối giữa các vách ngăn đã chứa đúng giá trị của mình, không có nghịch thế nào vắt qua vách, nên số lần đổi chỗ đúng bằng số nghịch thế của cả mảng. Mở thêm khóa không làm giảm con số này.
+- Kết luận: đáp án = số nghịch thế + số khóa bắt buộc mở (nếu không vượt `k`).
+
+### Kiến thức cần có trước
+
+- Nghịch thế và sắp xếp nổi bọt: mỗi lần đổi chỗ kề nhau giảm đúng một nghịch thế.
+- Đếm nghịch thế bằng cây Fenwick (BIT) hoặc sắp xếp trộn.
+- Ý tưởng "max tiền tố = i + 1" như trong bài chia khối có thể sắp riêng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 1, 2]`, `locked = [1, 0, 1]`, `k = 2`:
+
+```mermaid
+flowchart LR
+    I0["i = 0: giá trị 3, max 3<br/>cần 1 → phải mở"] --> I1["i = 1: không khóa"]
+    I1 --> I2["i = 2: giá trị 2, cần 3<br/>→ phải mở"]
+    I2 --> C["Bắt buộc mở 2 ≤ k = 2"]
+    C --> V["Nghịch thế: (3,1), (3,2) = 2"]
+    V --> R(["2 + 2 = 4"])
+```
+
+Điều kiện giữ khóa cho một vị trí:
+
+```mermaid
+flowchart TD
+    L["Vị trí i đang khóa"] --> Q1{"nums[i] = i + 1?"}
+    Q1 -- "Không" --> U["Bắt buộc mở"]
+    Q1 -- "Có" --> Q2{"max(nums[0..i]) = i + 1?"}
+    Q2 -- "Không" --> U
+    Q2 -- "Có" --> K["Giữ khóa: là vách ngăn hợp lệ"]
+```
+
+### Các bước giải
+
+1. Duyệt mảng với max tiền tố; đếm số vị trí khóa không thỏa `nums[i] = i + 1 = max tiền tố`.
+2. Nếu số đó lớn hơn `k`, trả về -1.
+3. Đếm nghịch thế bằng cây Fenwick: duyệt từ phải sang, cộng số giá trị nhỏ hơn đã gặp, rồi thêm giá trị hiện tại.
+4. Trả về số nghịch thế + số khóa phải mở.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc đếm nghịch thế; phần kiểm tra khóa là O(n).
+- **Bộ nhớ:** O(n) cho cây Fenwick.
+
+### Sau bài này bạn nên biết
+
+- Số lần đổi chỗ kề nhau ít nhất để sắp xếp = số nghịch thế; đây là bất biến cực kỳ hữu ích.
+- "Không phần tử nào cần vượt qua vị trí i" ⇔ tiền tố tới i là đúng tập `1..i+1` ⇔ max tiền tố bằng `i + 1` (vì là hoán vị).
+- Tách chi phí thành các phần độc lập (mở khóa và đổi chỗ) rồi chứng minh từng phần đạt cận dưới.
+
+### Bài nâng cao gợi ý
+
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): đúng điều kiện max tiền tố bằng chỉ số để chia khối.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế theo từng phần tử bằng BIT.
+- [493. Reverse Pairs](#p0493): biến thể đếm cặp nghịch thế bằng sắp xếp trộn.
+- [775. Global and Local Inversions](05-toan-va-bit.md#p0775): lập luận về nghịch thế trong hoán vị.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree, Sorting)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Merge Sort, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Merge Sort, Segment Tree)
+- [493. Reverse Pairs](#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Merge Sort, Segment Tree)
+- [1649. Create Sorted Array through Instructions](18-mang-cong-don-va-cay-fenwick.md#p1649) (Array, Binary Indexed Tree, Divide and Conquer, Merge Sort, Segment Tree)
+- [2179. Count Good Triplets in an Array](18-mang-cong-don-va-cay-fenwick.md#p2179) (Array, Binary Indexed Tree, Divide and Conquer, Merge Sort, Segment Tree)
+
+---
+
+## <a id="p4147"></a>4147. Sum of Subarray Extremum Ratios II
+
+**Độ khó:** Khó · **Tag:** Array, Math, Divide and Conquer, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4147-sum-of-subarray-extremum-ratios-ii/)
+
+### Bài toán hỏi gì
+
+Giống phiên bản I: cộng `max / min` (số thực) của mọi mảng con, nhưng mảng dài tới `5·10^4`, nên không thể duyệt từng mảng con.
+
+### Cách nghĩ
+
+- **Ngây thơ:** O(n²) như bản I là khoảng 1,25·10^9 mảng con, quá chậm.
+- **Thử kỹ thuật đóng góp:** với tổng max hay tổng min, ta cho mỗi phần tử "nhận" các mảng con mà nó là max (ngăn xếp đơn điệu). Nhưng ở đây là **tỉ số** của max và min cùng một mảng con, hai đại lượng dính vào nhau, không tách thành tổng riêng được.
+- **Câu hỏi mở khoá:** nếu mọi mảng con đều **đi qua một điểm cố định** `mid`, max và min của chúng có cấu trúc gì? Khi đó `[l, r]` gồm phần trái `[l, mid]` và phần phải `[mid+1, r]`. Max của cả đoạn là max của hai phần, min cũng vậy.
+- Đó là chìa khoá của **chia để trị**: chia đôi, đệ quy hai nửa, chỉ cần đếm các mảng con **cắt qua giữa**.
+- Khi `l` lùi sang trái, max trái `LM` chỉ tăng, min trái `Lm` chỉ giảm. Bên phải, max tiền tố `RM[r]` tăng, min tiền tố `Rm[r]` giảm theo `r`. Do đó hai ranh giới `p1` (từ đây max đến từ bên phải) và `p2` (từ đây min đến từ bên phải) **chỉ dịch sang phải**: hai con trỏ.
+- Hai ranh giới chia nửa phải thành tối đa ba khối, mỗi khối có công thức đóng bằng tổng tiền tố. Mỗi tầng O(n), có log n tầng.
+
+### Kiến thức cần có trước
+
+- Chia để trị trên mảng (giống đếm nghịch thế bằng merge sort).
+- Max/min tiền tố và tổng tiền tố.
+- Hai con trỏ đơn điệu.
+- Phiên bản nhỏ: [4144. Sum of Subarray Extremum Ratios I](05-toan-va-bit.md#p4144).
+
+### Ý tưởng và sơ đồ
+
+Với một `l` cố định, nửa phải chia thành ba khối theo `a = min(p1, p2)` và `b = max(p1, p2)`:
+
+```mermaid
+flowchart LR
+    K1["r trong [mid+1, a)<br/>max = LM, min = Lm<br/>cộng (số r)·LM/Lm"] --> K2["r trong [a, b)<br/>nếu p1 < p2: RM[r]/Lm<br/>nếu p2 < p1: LM/Rm[r]"]
+    K2 --> K3["r trong [b, hi]<br/>RM[r]/Rm[r]<br/>tổng tiền tố có sẵn"]
+```
+
+Khối giữa: nếu max đã sang phải nhưng min chưa, ta cần `Σ RM[r]` rồi chia một lần cho `Lm`; ngược lại cần `LM · Σ 1/Rm[r]`. Vì thế chuẩn bị ba mảng tổng tiền tố: `RM/Rm`, `RM`, `1/Rm`.
+
+```mermaid
+flowchart TD
+    D["solve(lo, hi)"] --> SPLIT["mid = (lo+hi)/2<br/>đệ quy [lo, mid] và [mid+1, hi]"]
+    SPLIT --> PRE["Nửa phải: RM, Rm và 3 tổng tiền tố"]
+    PRE --> LOOP["l từ mid lùi về lo: cập nhật LM, Lm"]
+    LOOP --> PTR["đẩy p1 khi RM[p1] ≤ LM<br/>đẩy p2 khi Rm[p2] ≥ Lm"]
+    PTR --> ADD["cộng ba khối"]
+    ADD --> LOOP
+```
+
+### Các bước giải
+
+1. Mỗi mảng con một phần tử đóng góp 1.
+2. Với mỗi đoạn `[lo, hi]` (dùng ngăn xếp thay đệ quy), lấy `mid`, dựng `RM`, `Rm` và ba tổng tiền tố cho nửa phải.
+3. Lùi `l` từ `mid` về `lo`, cập nhật `LM`, `Lm`, đẩy `p1`, `p2`, cộng đóng góp ba khối.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), mỗi tầng chia để trị làm việc tuyến tính.
+- **Bộ nhớ:** O(n) cho các mảng của một lần chia.
+
+### Sau bài này bạn nên biết
+
+- Khi đại lượng của mảng con phụ thuộc **đồng thời** max và min, kỹ thuật đóng góp khó áp dụng; chia để trị với "mảng con cắt qua giữa" là lựa chọn mạnh.
+- Với mảng con cắt qua giữa, các ranh giới "phía nào thắng" luôn đơn điệu → hai con trỏ.
+- Tổng số thực rất lớn (tới khoảng 10^13): sai số tương đối của `double` vẫn rất nhỏ, nhưng tránh trừ hai số gần bằng nhau không cần thiết.
+
+### Bài nâng cao gợi ý
+
+- [4151. Sum of Subarray Extremum Ratios IV](07-ngan-xep.md#p4151): tỉ số làm tròn xuống, giá trị phân biệt, dùng đóng góp của min và ngưỡng điều hoà.
+- [2104. Sum of Subarray Ranges](07-ngan-xep.md#p2104): max - min tách được thành hai tổng, giải bằng ngăn xếp đơn điệu.
+- [2281. Sum of Total Strength of Wizards](07-ngan-xep.md#p2281): kết hợp min của mảng con với tổng, cần đóng góp và tổng tiền tố của tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Math, Prefix Sum)
+- [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Array, Math, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Math, Prefix Sum)
+- [932. Beautiful Array](05-toan-va-bit.md#p0932) (Array, Divide and Conquer, Math)
+- [973. K Closest Points to Origin](#p0973) (Array, Divide and Conquer, Math)
+- [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Math, Prefix Sum)

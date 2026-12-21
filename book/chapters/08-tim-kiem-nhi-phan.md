@@ -145,6 +145,12 @@ flowchart TD
 | 3920 | [Maximize Fixed Points After Deletions](#p3920) | Khó | Sort by (index - value) then strictly increasing LIS |
 | 3924 | [Minimum Threshold Path With Limited Heavy Edges](#p3924) | Khó | Binary search on threshold with 0-1 BFS |
 | 3985 | [Palindromic Subarray Sum](#p3985) | Khó | Manacher's algorithm with prefix sums |
+| 4008 | [Minimum Initial Strength to Defeat All Monsters](#p4008) | Trung bình | Difference array plus backward requirement scan |
+| 4012 | [Count of Unfinished Tasks After Each Shift](#p4012) | Trung bình | Prefix sums plus binary search on work done |
+| 4031 | [Find All Numbers Disappeared in an Array II](#p4031) | Trung bình | Presence array scan |
+| 4053 | [Minimum Operations to Make Every Element Palindromic](#p4053) | Trung bình | Precomputed palindromes split by parity + binary search |
+| 4056 | [Number of Intersecting Interval Pairs I](#p4056) | Dễ | Check every pair |
+| 4057 | [Number of Intersecting Interval Pairs II](#p4057) | Trung bình | Complement counting with sorted starts |
 
 ---
 
@@ -7173,8 +7179,8 @@ Ví dụ `s = "000001"`, `numOps = 1`: run `[5, 1]`. Với `m = 1`: lệch so v�
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Enumeration)
 - [2970. Count the Number of Incremovable Subarrays I](02-hai-con-tro.md#p2970) (Array, Binary Search, Enumeration)
 - [3825. Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND](#p3825) (Array, Binary Search, Enumeration)
+- [4056. Number of Intersecting Interval Pairs I](#p4056) (Array, Binary Search, Enumeration)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
-- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 
 ---
 
@@ -9009,3 +9015,469 @@ Vì `right` chỉ tăng, tổng số lần mở rộng là O(n).
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
 - [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713) (Array, Binary Search, Prefix Sum)
+
+---
+
+## <a id="p4008"></a>4008. Minimum Initial Strength to Defeat All Monsters
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-initial-strength-to-defeat-all-monsters/) · [Lời giải 4 ngôn ngữ](../../medium/4008-minimum-initial-strength-to-defeat-all-monsters/)
+
+### Bài toán hỏi gì
+
+Đánh các quái vật từ trái sang phải. Các "tăng lực" theo đoạn cho thêm một **phần thưởng tạm thời** chỉ dùng để xét có thắng được quái hay không. Thắng quái `i` khi `sức mạnh + bonus[i] ≥ monsters[i]`, sau đó sức mạnh giảm đi `monsters[i]` (không xuống dưới 0). Tìm sức mạnh ban đầu nhỏ nhất để thắng hết.
+
+### Cách nghĩ
+
+- **Bước 1, phần thưởng:** mỗi tăng lực cộng `v` cho cả đoạn `[l, r]`. Cộng từng phần tử là O(n · số tăng lực); dùng **mảng hiệu** (difference array) thì chỉ O(1) mỗi đoạn và một lần cộng dồn.
+- **Bước 2, ngây thơ:** sức mạnh ban đầu càng lớn thì ở mọi thời điểm sức mạnh càng lớn (hoặc bằng), nên khả năng thắng là **đơn điệu**. Có thể tìm nhị phân đáp án, mỗi lần mô phỏng O(n). Được, nhưng còn cách gọn hơn.
+- **Nghĩ ngược từ cuối:** gọi `need` là sức mạnh tối thiểu phải có khi gặp quái `i` để thắng phần còn lại. Sau quái cuối, `need = 0`.
+  - Để thắng quái `i`: cần `S ≥ monsters[i] - bonus[i]`.
+  - Sau trận, còn `max(0, S - monsters[i])`. Nếu `need` kế tiếp là 0 thì việc chặn ở 0 đã đủ. Nếu `need` kế tiếp dương thì phép chặn không giúp gì, buộc `S ≥ need_kế + monsters[i]`.
+- Lấy max các điều kiện là xong; chú ý điều kiện thứ hai **chỉ áp dụng khi `need_kế > 0`**: đó là chỗ phép "chặn ở 0" làm bài toán khác một phép trừ thông thường.
+
+### Kiến thức cần có trước
+
+- Mảng hiệu cho cập nhật theo đoạn: [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109).
+- Suy luận ngược từ đích, như trong [174. Dungeon Game](10-quy-hoach-dong.md#p0174).
+- Tìm nhị phân trên đáp án (cách làm thay thế).
+
+### Ý tưởng và sơ đồ
+
+Với `monsters = [5, 10, 15]`, `boosts = [[1,1,10]]` ⇒ `bonus = [0, 10, 0]`:
+
+```mermaid
+flowchart RL
+    Z["Sau quái 2<br/>need = 0"] --> C["Quái 2: cần 15 - 0 = 15<br/>need_kế = 0 nên bỏ qua<br/>need = 15"]
+    C --> B["Quái 1: cần 10 - 10 = 0<br/>need_kế = 15 nên cần 15 + 10<br/>need = 25"]
+    B --> A["Quái 0: cần 5<br/>need_kế = 25 nên cần 25 + 5<br/>need = 30"]
+    A --> R(["Đáp án 30"])
+```
+
+Công thức cho một bước lùi:
+
+```mermaid
+flowchart TD
+    S["Biết need_kế cho quái i + 1"] --> Q{"need_kế > 0?"}
+    Q -- "Có" --> K["c2 = need_kế + monsters[i]"]
+    Q -- "Không" --> Z["c2 = 0 (phép chặn ở 0 đã đủ)"]
+    K --> M["need = max(0, monsters[i] - bonus[i], c2)"]
+    Z --> M
+```
+
+### Các bước giải
+
+1. Dựng `diff`: `diff[l] += v`, `diff[r + 1] -= v`; cộng dồn ra `bonus`.
+2. `need = 0`.
+3. Duyệt `i` từ `n - 1` về `0`, cập nhật `need` theo công thức.
+4. Trả về `need` (kiểu 64 bit, có thể tới khoảng `5 · 10^13`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + b), `b` là số tăng lực.
+- **Bộ nhớ:** O(n) cho mảng phần thưởng.
+
+### Sau bài này bạn nên biết
+
+- Nhiều cập nhật cộng theo đoạn rồi mới đọc ⇒ mảng hiệu.
+- Bài "giá trị ban đầu nhỏ nhất để đi hết" thường giải được bằng **đi ngược** với một biến yêu cầu, gọn hơn tìm nhị phân.
+- Phép `max(0, ...)` phá tính tuyến tính: phải tách trường hợp yêu cầu phía sau bằng 0 hay dương.
+- Tổng phần thưởng và sức mạnh vượt `int` 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [174. Dungeon Game](10-quy-hoach-dong.md#p0174): Dungeon Game, máu tối thiểu ban đầu, cũng giải bằng cách đi ngược từ đích.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): mảng hiệu trên các mốc thời gian.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): tìm nhị phân trên đáp án nhờ tính đơn điệu, đúng cách làm thay thế đã nêu ở phần Cách nghĩ.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum)
+- [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum)
+- [2389. Longest Subsequence With Limited Sum](#p2389) (Array, Binary Search, Greedy, Prefix Sum)
+- [2439. Minimize Maximum of Array](#p2439) (Array, Binary Search, Greedy, Prefix Sum)
+
+---
+
+## <a id="p4012"></a>4012. Count of Unfinished Tasks After Each Shift
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-unfinished-tasks-after-each-shift/) · [Lời giải 4 ngôn ngữ](../../medium/4012-count-of-unfinished-tasks-after-each-shift/)
+
+### Bài toán hỏi gì
+
+Các công việc có thời lượng cho trước được làm lần lượt qua từng ca. Việc làm dở được làm tiếp ở ca sau. Khi một ca làm xong công việc cuối cùng, phần thời gian còn lại của ca bị bỏ, và ca tiếp theo bắt đầu lại từ công việc đầu tiên. Sau mỗi ca, cho biết còn bao nhiêu công việc chưa xong hẳn (việc đang làm dở cũng tính là chưa xong).
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng công việc trong mỗi ca. Một ca có thể dài tới `10^9` và bao trùm rất nhiều công việc, nên tổng số bước có thể là `n · m = 10^10`.
+- **Câu hỏi then chốt:** trạng thái của cả quá trình gồm những gì? Chỉ một con số: `done`, tổng lượng công việc đã làm kể từ lần bắt đầu lại gần nhất. Biết `done` là biết hết: công việc nào đã xong, công việc nào đang dở.
+- **Từ `done` ra số việc đã xong:** việc thứ `k` xong khi tổng thời lượng của `k` việc đầu `≤ done`. Mảng tiền tố tăng dần nên đếm số tiền tố `≤ done` bằng **tìm nhị phân**.
+- **Xử lý lần làm lại:** nếu `done + s` đạt tới tổng toàn bộ, mọi việc xong, đáp án 0 và `done` về 0 (phần thừa bị bỏ, không chuyển sang vòng sau).
+
+### Kiến thức cần có trước
+
+- Mảng tổng tiền tố.
+- Tìm nhị phân "số phần tử ≤ x" trên mảng tăng (upper bound).
+- Mô phỏng có vòng lặp lại: [1894. Find the Student that Will Replace the Chalk](11-tham-lam.md#p1894).
+
+### Ý tưởng và sơ đồ
+
+Với `tasks = [2,3,4]` (tiền tố `[2, 5, 9]`, tổng 9) và `shifts = [20, 4, 5]`:
+
+```mermaid
+flowchart LR
+    A["Ca 0: done 0 + 20 ≥ 9<br/>xong hết → 0<br/>done = 0"] --> B["Ca 1: done = 4<br/>tiền tố ≤ 4: {2} → 1 việc xong<br/>còn 2"]
+    B --> C["Ca 2: 4 + 5 = 9 ≥ 9<br/>xong hết → 0<br/>done = 0"]
+```
+
+Quyết định cho mỗi ca:
+
+```mermaid
+flowchart TD
+    S["Ca dài s"] --> Q{"done + s ≥ tổng?"}
+    Q -- "Có" --> A["Ghi 0<br/>done = 0 (bỏ thời gian thừa)"]
+    Q -- "Không" --> B["done += s"]
+    B --> C["k = số tiền tố ≤ done<br/>(tìm nhị phân)"]
+    C --> D["Ghi n - k"]
+```
+
+### Các bước giải
+
+1. Dựng mảng tiền tố của `tasks` (kiểu 64 bit, tổng tới `10^14`), lấy `total`.
+2. `done = 0`.
+3. Với mỗi ca `s`: nếu `done + s ≥ total` thì ghi 0 và đặt `done = 0`; ngược lại `done += s`, ghi `n - upper_bound(prefix, done)`.
+4. Trả về danh sách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m log n), `n` công việc và `m` ca.
+- **Bộ nhớ:** O(n) cho mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Tìm **biến trạng thái tối thiểu** của một quá trình mô phỏng; thường là một tổng tích lũy.
+- "Đã đi qua bao nhiêu mốc với tổng lũy kế này?" ⇒ tiền tố + tìm nhị phân.
+- Phân biệt `≤` và `<` khi tìm nhị phân: việc vừa đúng xong (tiền tố bằng `done`) là việc đã hoàn thành.
+- Thời gian thừa bị **bỏ**, không cộng dồn: đây là chỗ khác với phép lấy dư `done mod total`.
+
+### Bài nâng cao gợi ý
+
+- [1894. Find the Student that Will Replace the Chalk](11-tham-lam.md#p1894): vòng lặp lại theo chu kỳ với tiền tố và tìm nhị phân.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): chia dãy công việc theo sức chứa, tư duy về tổng lũy kế.
+- [2589. Minimum Time to Complete All Tasks](11-tham-lam.md#p2589): lập lịch công việc theo thời gian, khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
+- [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713) (Array, Binary Search, Prefix Sum)
+
+---
+
+## <a id="p4031"></a>4031. Find All Numbers Disappeared in an Array II
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4031-find-all-numbers-disappeared-in-an-array-ii/)
+
+### Bài toán hỏi gì
+
+Cho mảng số và đoạn `[lower, upper]`. Liệt kê các đoạn liên tiếp các số trong `[lower, upper]` không xuất hiện trong mảng, dưới dạng cặp `[đầu, cuối]` theo thứ tự tăng dần.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi số trong đoạn, tìm trong mảng: O(n · độ dài đoạn), quá chậm.
+- Giá trị chỉ tới 10^5, nên dùng **bảng đánh dấu** có mặt/vắng mặt: tra cứu O(1), không cần sắp xếp.
+- Sau đó quét `x` từ `lower` tới `upper`: gặp số vắng mặt thì mở một đoạn mới, kéo dài khi số tiếp theo còn vắng, rồi đóng đoạn. Số ngoài đoạn và số trùng lặp không ảnh hưởng.
+- Cách khác là sắp xếp và xét khoảng trống giữa các phần tử liên tiếp (O(n log n)), cũng đúng nhưng phải cẩn thận với trùng lặp và biên.
+
+### Kiến thức cần có trước
+
+- Mảng đánh dấu / đếm theo giá trị: [448. Find All Numbers Disappeared in an Array](01-mang-va-bang-bam.md#p0448).
+- Gom các phần tử liên tiếp thành đoạn: [228. Summary Ranges](01-mang-va-bang-bam.md#p0228).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 9, 7]`, đoạn `[1, 12]`:
+
+```mermaid
+flowchart LR
+    A["1, 2 vắng"] --> B["3 có"]
+    B --> C["4, 5, 6 vắng"]
+    C --> D["7 có"]
+    D --> E["8 vắng"]
+    E --> F["9 có"]
+    F --> G["10, 11, 12 vắng"]
+    G --> R(["[1,2] [4,6] [8,8] [10,12]"])
+```
+
+```mermaid
+flowchart TD
+    S["x = lower"] --> Q{"x ≤ upper?"}
+    Q -- "Không" --> O(["trả kết quả"])
+    Q -- "Có" --> P{"present[x]?"}
+    P -- "Có" --> N["x++"]
+    N --> Q
+    P -- "Không" --> K["begin = x<br/>tăng x khi còn vắng"]
+    K --> W["thêm [begin, x - 1]"]
+    W --> Q
+```
+
+### Các bước giải
+
+1. Tạo bảng `present` cỡ `upper + 2`, đánh dấu các giá trị của `nums` không vượt `upper`.
+2. Duyệt `x` từ `lower`; bỏ qua số có mặt.
+3. Gặp số vắng: ghi `begin`, tăng `x` tới hết dãy vắng, thêm `[begin, x - 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + upper).
+- **Bộ nhớ:** O(upper).
+
+### Sau bài này bạn nên biết
+
+- Khi miền giá trị nhỏ, bảng đánh dấu thay được tập băm và sắp xếp.
+- Mẫu "mở đoạn, kéo dài, đóng đoạn" dùng cho mọi bài gom phần tử liên tiếp.
+- Bảng cỡ `upper + 2` giúp vòng kéo dài không bao giờ đọc ra ngoài mảng.
+
+### Bài nâng cao gợi ý
+
+- [448. Find All Numbers Disappeared in an Array](01-mang-va-bang-bam.md#p0448): phiên bản gốc, có thể làm với bộ nhớ O(1) bằng đánh dấu âm.
+- [228. Summary Ranges](01-mang-va-bang-bam.md#p0228): gom các số có mặt thành đoạn, ngược lại với bài này.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
+- [436. Find Right Interval](#p0436) (Array, Binary Search, Sorting)
+
+---
+
+## <a id="p4053"></a>4053. Minimum Operations to Make Every Element Palindromic
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/) · [Lời giải 4 ngôn ngữ](../../medium/4053-minimum-operations-to-make-every-element-palindromic/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác cộng 2 hoặc trừ 2 vào một phần tử. Tìm số thao tác ít nhất để mọi phần tử đều trở thành **số dương đối xứng** (đọc xuôi ngược như nhau); các phần tử được phép thành những số đối xứng khác nhau.
+
+### Cách nghĩ
+
+- **Tách bài:** các phần tử độc lập với nhau, nên đáp án là tổng chi phí của từng phần tử.
+- **Bất biến chẵn lẻ:** cộng/trừ 2 không đổi tính chẵn lẻ. Số lẻ chỉ tới được số đối xứng lẻ, số chẵn chỉ tới số đối xứng chẵn. Chi phí đi từ `x` tới `p` là `|x - p| / 2`.
+- Vậy với mỗi `x`, cần số đối xứng **cùng chẵn lẻ gần nhất**, ở ngay dưới hoặc ngay trên `x`.
+- **Ngây thơ:** dò từng số `x, x ± 2, x ± 4, ...` cho tới khi gặp số đối xứng. Khoảng cách có thể rất lớn: với `x = 10^9` (chẵn), số đối xứng chẵn gần nhất là 899999998, cách hơn 10^8. Quá chậm.
+- **Quan sát then chốt:** số đối xứng rất **thưa**: chỉ khoảng 2·10^5 số có tối đa 10 chữ số. Ta liệt kê hết một lần, chia theo chẵn lẻ, rồi **tìm kiếm nhị phân** cho mỗi phần tử.
+- 10 chữ số là đủ: phía trên mọi `x ≤ 10^9` luôn có 1000000001 (lẻ) và 2000000002 (chẵn); phía dưới luôn có 1 và 2.
+
+### Kiến thức cần có trước
+
+- Sinh số đối xứng từ **nửa đầu**: viết nửa đầu rồi nối phần đảo ngược (bỏ chữ số giữa nếu độ dài lẻ).
+- Tìm kiếm nhị phân lower bound.
+- Kiểm tra số đối xứng ([9. Palindrome Number](05-toan-va-bit.md#p0009)).
+
+### Ý tưởng và sơ đồ
+
+Sinh số đối xứng theo độ dài, nửa đầu tăng dần nên danh sách tự động được sắp xếp:
+
+```mermaid
+flowchart LR
+    H1["nửa đầu 12<br/>độ dài 3"] --> P1["121"]
+    H2["nửa đầu 12<br/>độ dài 4"] --> P2["1221"]
+    H3["nửa đầu 23<br/>độ dài 3"] --> P3["232"]
+    P1 -- "chữ số cuối lẻ" --> O["danh sách lẻ"]
+    P2 -- "chữ số cuối lẻ" --> O
+    P3 -- "chữ số cuối chẵn" --> E["danh sách chẵn"]
+```
+
+Xử lý một phần tử, ví dụ `x = 125`:
+
+```mermaid
+flowchart TD
+    A["x = 125, lẻ"] --> B["Tìm trong danh sách số đối xứng lẻ"]
+    B --> C["Số đầu tiên ≥ 125: 131<br/>Số ngay trước: 121"]
+    C --> D["min(131 - 125, 125 - 121) = 4"]
+    D --> R(["Chi phí 4 / 2 = 2"])
+```
+
+### Các bước giải
+
+1. Một lần duy nhất: với mỗi độ dài 1..10 và mỗi nửa đầu, tạo số đối xứng; đưa vào danh sách chẵn hoặc lẻ (cả hai đã sắp xếp).
+2. Với mỗi `x`, chọn danh sách cùng chẵn lẻ, tìm chỉ số đầu tiên có giá trị `≥ x`.
+3. Lấy khoảng cách nhỏ nhất tới phần tử đó và phần tử ngay trước, chia 2, cộng vào tổng (64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(P + n log P) với P ≈ 2·10^5 số đối xứng sinh một lần.
+- **Bộ nhớ:** O(P).
+
+### Sau bài này bạn nên biết
+
+- Tìm **bất biến** của thao tác (ở đây là chẵn lẻ) để thu hẹp tập đích.
+- Khi tập đích thưa và có cấu trúc (số đối xứng, lũy thừa, số chính phương), hãy **liệt kê trước** rồi tìm kiếm nhị phân thay vì dò từng bước.
+- Cẩn thận biên: số đối xứng phải dương và phía trên `10^9` cần tới số 10 chữ số; tổng chi phí cần 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [564. Find the Closest Palindrome](05-toan-va-bit.md#p0564): tìm số đối xứng gần nhất cho số rất lớn, phải xây ứng viên từ nửa đầu thay vì liệt kê.
+- [2967. Minimum Cost to Make Array Equalindromic](#p2967): đưa cả mảng về cùng một số đối xứng, kết hợp trung vị với tìm số đối xứng gần nhất.
+- [906. Super Palindromes](05-toan-va-bit.md#p0906): liệt kê số đối xứng từ nửa đầu để đếm trong một khoảng lớn.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p4056"></a>4056. Number of Intersecting Interval Pairs I
+
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-i/) · [Lời giải 4 ngôn ngữ](../../easy/4056-number-of-intersecting-interval-pairs-i/)
+
+### Bài toán hỏi gì
+
+Cho tối đa 100 đoạn đóng trên trục số, đếm số cặp đoạn có ít nhất một điểm chung (chạm nhau ở đầu mút cũng tính).
+
+### Cách nghĩ
+
+- Với n ≤ 100, chỉ có tối đa 4950 cặp: **thử mọi cặp** là đủ nhanh. Phần đáng học là cách kiểm tra hai đoạn giao nhau cho gọn và đúng.
+- **Câu hỏi đúng:** khi nào hai đoạn `[a, b]` và `[c, d]` có điểm chung? Phần giao (nếu có) là `[max(a, c), min(b, d)]`. Phần giao khác rỗng khi và chỉ khi `max(a, c) ≤ min(b, d)`.
+- Một công thức duy nhất bao trùm mọi trường hợp: lồng nhau, chồng một phần, chạm đầu mút, không thứ tự trước sau. Không cần tách nhiều nhánh `if`.
+- Dấu `≤` (không phải `<`) là vì đoạn **đóng**: chạm nhau tại một điểm vẫn tính là giao.
+
+### Kiến thức cần có trước
+
+- Đoạn đóng và phần giao của hai đoạn.
+- Hai vòng lặp lồng nhau duyệt mọi cặp `i < j`.
+
+### Ý tưởng và sơ đồ
+
+Kiểm tra một cặp:
+
+```mermaid
+flowchart TD
+    A["Hai đoạn [a, b] và [c, d]"] --> B["lo = max(a, c), hi = min(b, d)"]
+    B --> Q{"lo ≤ hi ?"}
+    Q -- "Có" --> Y(["Giao nhau: đếm"])
+    Q -- "Không" --> N(["Rời nhau"])
+```
+
+Với `[[1, 2], [2, 3], [3, 4]]`: cặp đầu có `lo = hi = 2`, cặp thứ hai `lo = hi = 3` (chạm nhau), còn `[1, 2]` và `[3, 4]` có `lo = 3 > hi = 2` nên rời nhau. Đáp án 2.
+
+### Các bước giải
+
+1. Duyệt mọi cặp `i < j`.
+2. Nếu `max(start_i, start_j) ≤ min(end_i, end_j)` thì tăng biến đếm.
+3. Trả về biến đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), tối đa khoảng 5000 phép kiểm tra.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Công thức **giao hai đoạn**: `[max của đầu, min của cuối]`, khác rỗng khi đầu ≤ cuối. Dùng lại được ở rất nhiều bài về khoảng.
+- Đoạn đóng dùng `≤`, đoạn nửa mở `[a, b)` dùng `<`: đọc đề kỹ chỗ này.
+- Khi giới hạn nhỏ, lời giải trực tiếp là lựa chọn tốt; phiên bản giới hạn lớn cần ý tưởng khác (đếm phần bù).
+
+### Bài nâng cao gợi ý
+
+- [4057. Number of Intersecting Interval Pairs II](#p4057): cùng câu hỏi với 10^5 đoạn, đếm cặp rời nhau bằng sắp xếp và tìm kiếm nhị phân.
+- [986. Interval List Intersections](02-hai-con-tro.md#p0986): dùng đúng công thức giao hai đoạn để liệt kê phần giao của hai danh sách.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp các đoạn chồng nhau sau khi sắp xếp theo đầu mút trái.
+
+### Bài liên quan (cùng tag)
+
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Enumeration, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
+
+---
+
+## <a id="p4057"></a>4057. Number of Intersecting Interval Pairs II
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4057-number-of-intersecting-interval-pairs-ii/)
+
+### Bài toán hỏi gì
+
+Giống phần I: đếm số cặp đoạn đóng có điểm chung (chạm nhau cũng tính), nhưng có tới 10^5 đoạn nên không thể thử mọi cặp.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp như phần I, khoảng 5·10^9 phép: quá chậm.
+- **Đếm phần bù:** "giao nhau" có nhiều hình dạng (lồng, chồng, chạm), nhưng "rời nhau" chỉ có một: **một đoạn kết thúc trước khi đoạn kia bắt đầu** (`end_x < start_y`). Đếm cặp rời nhau rồi lấy tổng số cặp `n(n-1)/2` trừ đi.
+- **Đếm mỗi cặp rời nhau đúng một lần:** trong cặp rời nhau, đúng một đoạn kết thúc trước. Cho mỗi đoạn `x` đếm các đoạn `y` có `start_y > end_x`; cặp chỉ được đếm từ phía đoạn kết thúc trước. Đoạn `x` không tự đếm chính nó vì `start_x ≤ end_x`.
+- "Có bao nhiêu điểm đầu lớn hơn `e`?" trên mảng điểm đầu đã sắp xếp chỉ là một lần **tìm kiếm nhị phân** (upper bound).
+
+### Kiến thức cần có trước
+
+- Công thức giao hai đoạn ([4056. Number of Intersecting Interval Pairs I](#p4056)).
+- Sắp xếp và tìm kiếm nhị phân upper bound.
+- Tư duy đếm phần bù: tổng trừ phần không thỏa.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A["Tổng số cặp: n(n-1)/2"] --> C["Đáp án = tổng - rời nhau"]
+    B["Sắp xếp các điểm đầu"] --> D["Với mỗi đoạn có cuối e:<br/>đếm điểm đầu > e"]
+    D --> E["rời nhau = tổng các số đếm"]
+    E --> C
+```
+
+Ví dụ `[[1, 2], [2, 3], [3, 4]]`, điểm đầu sắp xếp `[1, 2, 3]`:
+
+```mermaid
+flowchart LR
+    X1["[1, 2]: đầu > 2 → {3}<br/>1 cặp rời"] --> S["rời nhau = 1"]
+    X2["[2, 3]: đầu > 3 → không có"] --> S
+    X3["[3, 4]: đầu > 4 → không có"] --> S
+    S --> R(["3 - 1 = 2"])
+```
+
+Cặp rời nhau duy nhất `([1, 2], [3, 4])` được đếm từ phía `[1, 2]`, đoạn kết thúc trước.
+
+### Các bước giải
+
+1. Lấy mảng các điểm đầu và sắp xếp.
+2. Với mỗi đoạn có điểm cuối `e`, cộng `n - upper_bound(starts, e)` vào `disjoint`.
+3. Trả về `n(n-1)/2 - disjoint` (64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và n lần tìm kiếm nhị phân.
+- **Bộ nhớ:** O(n) cho mảng điểm đầu.
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện "thỏa" có nhiều dạng mà điều kiện "không thỏa" chỉ có một dạng, hãy **đếm phần bù**.
+- Đếm cặp không thứ tự cần cách gán mỗi cặp cho đúng một phần tử (ở đây: đoạn kết thúc trước) để không đếm trùng.
+- Với 10^5 đoạn, số cặp tới khoảng 5·10^9: cần kiểu 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [4056. Number of Intersecting Interval Pairs I](#p4056): phiên bản nhỏ, thử mọi cặp.
+- [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251): đếm đoạn chứa một điểm bằng hai mảng đầu/cuối đã sắp xếp và tìm kiếm nhị phân.
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435): tham lam theo điểm cuối để giữ nhiều đoạn rời nhau nhất.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
+- [436. Find Right Interval](#p0436) (Array, Binary Search, Sorting)

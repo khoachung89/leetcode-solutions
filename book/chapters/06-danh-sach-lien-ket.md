@@ -1534,10 +1534,10 @@ flowchart TD
 
 - [23. Merge k Sorted Lists](#p0023) (Divide and Conquer, Linked List, Merge Sort)
 - [912. Sort an Array](17-sap-xep-heap-chia-de-tri.md#p0912) (Divide and Conquer, Merge Sort, Sorting)
+- [4099. Minimum Operations to Sort With Locked Indices](17-sap-xep-heap-chia-de-tri.md#p4099) (Divide and Conquer, Merge Sort, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Sorting, Two Pointers)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Sorting, Two Pointers)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Sorting, Two Pointers)
-- [19. Remove Nth Node From End of List](#p0019) (Linked List, Two Pointers)
 
 ---
 
@@ -3586,11 +3586,11 @@ Chú ý: luật chọn cặp **không** nhắm vào chỗ đang sai thứ tự. 
 ### Bài liên quan (cùng tag)
 
 - [3510. Minimum Pair Removal to Sort Array II](#p3510) (Array, Doubly-Linked List, Hash Table, Heap (Priority Queue), Linked List, Ordered Set, Simulation)
+- [4065. Rearrange Array by Removing Distinct Values](17-sap-xep-heap-chia-de-tri.md#p4065) (Array, Hash Table, Heap (Priority Queue), Ordered Set, Simulation)
 - [1606. Find Servers That Handled Most Number of Requests](17-sap-xep-heap-chia-de-tri.md#p1606) (Array, Heap (Priority Queue), Ordered Set, Simulation)
 - [1912. Design Movie Rental System](15-thiet-ke-cau-truc-du-lieu.md#p1912) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2353. Design a Food Rating System](15-thiet-ke-cau-truc-du-lieu.md#p2353) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation)
-- [2402. Meeting Rooms III](17-sap-xep-heap-chia-de-tri.md#p2402) (Array, Hash Table, Heap (Priority Queue), Simulation)
 
 ---
 
@@ -3674,8 +3674,8 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [3507. Minimum Pair Removal to Sort Array I](#p3507) (Array, Doubly-Linked List, Hash Table, Heap (Priority Queue), Linked List, Ordered Set, Simulation)
+- [4065. Rearrange Array by Removing Distinct Values](17-sap-xep-heap-chia-de-tri.md#p4065) (Array, Hash Table, Heap (Priority Queue), Ordered Set, Simulation)
 - [1606. Find Servers That Handled Most Number of Requests](17-sap-xep-heap-chia-de-tri.md#p1606) (Array, Heap (Priority Queue), Ordered Set, Simulation)
 - [1912. Design Movie Rental System](15-thiet-ke-cau-truc-du-lieu.md#p1912) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2353. Design a Food Rating System](15-thiet-ke-cau-truc-du-lieu.md#p2353) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation)
-- [2402. Meeting Rooms III](17-sap-xep-heap-chia-de-tri.md#p2402) (Array, Hash Table, Heap (Priority Queue), Simulation)

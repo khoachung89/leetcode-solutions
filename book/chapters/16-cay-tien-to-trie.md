@@ -63,6 +63,7 @@ flowchart TD
 | 3485 | [Longest Common Prefix of K Strings After Removal](#p3485) | Khó | Trie with prefix counts per depth |
 | 3597 | [Partition String](#p3597) | Trung bình | Trie walk, cut when a new node is created |
 | 3845 | [Maximum Subarray XOR with Bounded Range](#p3845) | Khó | Sliding window with monotonic deques and a counted binary trie |
+| 4077 | [Minimize Inversions in a Prefix Tree](#p4077) | Khó | Trie + bitmask DP over child orders |
 
 ---
 
@@ -681,10 +682,10 @@ Mỗi mũi tên là một bước "từ điểm cắt `j` hợp lệ, đoạn `w
 
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Sorting, String, Trie)
 - [1948. Delete Duplicate Folders in System](#p1948) (Array, Depth-First Search, Sorting, String, Trie)
+- [4077. Minimize Inversions in a Prefix Tree](#p4077) (Array, Dynamic Programming, Sorting, String, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String, Trie)
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Depth-First Search, Sorting, String)
-- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Sorting, String, Trie)
 
 ---
 
@@ -2039,7 +2040,7 @@ Mảng `[1, 2, 3, 4, 5]`: khi `y = 4`, cửa sổ là `{2, 3, 4}` (vì `1 < 4/2`
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, Trie)
 - [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Hash Table, Trie)
 - [3845. Maximum Subarray XOR with Bounded Range](#p3845) (Array, Bit Manipulation, Sliding Window, Trie)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
+- [4033. Valid K-Unique Subarrays I](18-mang-cong-don-va-cay-fenwick.md#p4033) (Array, Bit Manipulation, Hash Table, Sliding Window)
 
 ---
 
@@ -2526,3 +2527,98 @@ Ví dụ `nums = [5, 4, 5, 6]`, `k = 2`: cả mảng hợp lệ (6 - 4 = 2), và
 - [3191. Minimum Operations to Make Binary Array Elements Equal to One I](10-quy-hoach-dong.md#p3191) (Array, Bit Manipulation, Prefix Sum, Queue, Sliding Window)
 - [3578. Count Partitions With Max-Min Difference at Most K](03-cua-so-truot.md#p3578) (Array, Monotonic Queue, Prefix Sum, Queue, Sliding Window)
 - [3956. Maximum Sum of M Non-Overlapping Subarrays I](10-quy-hoach-dong.md#p3956) (Array, Monotonic Queue, Prefix Sum, Queue, Sliding Window)
+
+---
+
+## <a id="p4077"></a>4077. Minimize Inversions in a Prefix Tree
+
+**Độ khó:** Khó · **Tag:** Array, String, Trie, Dynamic Programming, Bitmask, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-inversions-in-a-prefix-tree/) · [Lời giải 4 ngôn ngữ](../../hard/4077-minimize-inversions-in-a-prefix-tree/)
+
+### Bài toán hỏi gì
+
+Dựng cây tiền tố (trie) từ các từ; tại mỗi nút được tự chọn thứ tự thăm các con. Duyệt tiền thứ tự cho ra một dãy chỉ số từ, và ta muốn dãy này lệch khỏi thứ tự đích `target` ít nhất: trả về số cặp nghịch thế nhỏ nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách sắp con ở mọi nút: số khả năng là tích các giai thừa, bùng nổ ngay.
+- **Đổi mỗi từ thành vị trí của nó trong `target`.** Khi đó ta đếm số cặp trong dãy duyệt mà số đứng trước lớn hơn số đứng sau.
+- **Quan sát then chốt:** trong duyệt tiền thứ tự, mỗi cây con là **một khối liên tiếp**. Vậy các cặp nghịch thế chia thành ba loại hoàn toàn tách biệt:
+  1. cặp nằm trong cùng một cây con của một con: giải đệ quy, độc lập;
+  2. cặp giữa từ ở chính nút (luôn đứng đầu khối) và các từ bên dưới: số này cố định, không phụ thuộc lựa chọn;
+  3. cặp giữa hai khối con khác nhau: chỉ phụ thuộc **khối nào đứng trước**.
+- Loại 3 cho ta trọng số cặp: đặt khối `A` trước `B` tốn `w[A][B]` = số cặp `a > b`; đặt ngược lại tốn `|A|·|B| - w[A][B]`. Bài toán tại mỗi nút trở thành: sắp xếp tối đa 10 khối (chữ `a`–`j`) để tổng chi phí theo cặp nhỏ nhất.
+- Bài toán sắp thứ tự theo chi phí cặp nói chung là khó, nhưng với ≤ 10 phần tử thì **quy hoạch động bitmask** trên tập các khối đã đặt là chính xác: thêm khối `j` vào sau tập `mask` tốn đúng `Σ_{i∈mask} w[i][j]`, không phụ thuộc thứ tự bên trong `mask`.
+- Để đếm `w` nhanh, mỗi nút trả về danh sách vị trí đã sắp xếp của cây con; đếm cặp `a > b` giữa hai danh sách đã sắp chỉ cần hai con trỏ.
+
+### Kiến thức cần có trước
+
+- Cây tiền tố (trie) và duyệt tiền thứ tự (xem [208. Implement Trie (Prefix Tree)](#p0208)).
+- Đếm nghịch thế giữa hai dãy đã sắp xếp bằng hai con trỏ (giống bước trộn của merge sort).
+- Quy hoạch động trên bitmask.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 1: từ `bad, bag, fig, fed` có vị trí đích `2, 1, 3, 0`.
+
+```mermaid
+flowchart TD
+    R["gốc"] --> B["b: khối {1, 2}"]
+    R --> F["f: khối {0, 3}"]
+    B --> BA["ba"] --> D["bad: 2"]
+    BA --> G["bag: 1"]
+    F --> FE["fe → fed: 0"]
+    F --> FI["fi → fig: 3"]
+```
+
+- Ở `ba`: đặt `bag (1)` trước `bad (2)`: 0 nghịch thế.
+- Ở `f`: đặt `fed (0)` trước `fig (3)`: 0 nghịch thế.
+- Ở gốc: `b` trước `f` tốn số cặp `a > b` giữa `{1, 2}` và `{0, 3}` là 2; `f` trước `b` tốn `2·2 - 2 = 2`. Chọn được 2, đó là đáp án.
+
+Quy hoạch động bitmask tại một nút có 3 con `X, Y, Z`:
+
+```mermaid
+flowchart LR
+    E["dp[∅] = 0"] --> X1["dp[{X}]"]
+    E --> Y1["dp[{Y}]"]
+    X1 -- "+ w[X][Y]" --> XY["dp[{X, Y}]"]
+    Y1 -- "+ w[Y][X]" --> XY
+    XY -- "+ w[X][Z] + w[Y][Z]" --> ALL(["dp[{X, Y, Z}]"])
+```
+
+Tổng `Σ_{i∈mask} w[i][j]` được tính trước cho mọi `mask` bằng cách bóc bit thấp nhất: `add[j][mask] = add[j][mask bỏ bit thấp] + w[bit thấp][j]`.
+
+### Các bước giải
+
+1. Ánh xạ mỗi chỉ số từ sang vị trí của nó trong `target`; dựng trie, đánh dấu nút cuối mỗi từ bằng vị trí đó.
+2. DFS hậu thứ tự. Tại nút có các danh sách con đã sắp `L_1..L_c`:
+   - nếu `c ≥ 2`: tính `w[i][j]` bằng hai con trỏ, `w[j][i] = |L_i|·|L_j| - w[i][j]`; tính `add`, chạy DP bitmask và cộng `dp[full]` vào đáp án;
+   - trộn các danh sách con; nếu nút mang một từ ở vị trí `p`, cộng số vị trí nhỏ hơn `p` (tìm nhị phân) rồi chèn `p`.
+3. Trả về tổng đã cộng dồn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(T + Σ c·kích thước cây con + Σ 2^c·c), với T ≤ 20n là số nút trie. Nút nhiều con thì cần nhiều từ bên dưới, nên phần bitmask bị chặn (cỡ 10^7 phép tính trong trường hợp xấu nhất).
+- **Bộ nhớ:** O(T + 2^10·10).
+
+### Sau bài này bạn nên biết
+
+- Duyệt tiền thứ tự biến mỗi cây con thành một khối liên tiếp; nhờ vậy chi phí "giữa các khối" tách khỏi chi phí "trong khối".
+- Nghịch thế giữa hai khối chỉ phụ thuộc thứ tự hai khối, và hai thứ tự có tổng chi phí `|A|·|B|` khi các giá trị phân biệt.
+- Bitmask DP là công cụ chuẩn cho bài "sắp xếp tối ưu một tập nhỏ" khi chi phí thêm một phần tử chỉ phụ thuộc tập đã đặt.
+- Cẩn thận tràn số: số nghịch thế tới cỡ n²/2.
+
+### Bài nâng cao gợi ý
+
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế theo từng phần tử bằng trộn hoặc cây Fenwick.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): biến thể đếm cặp trong lúc trộn hai nửa đã sắp.
+- [943. Find the Shortest Superstring](10-quy-hoach-dong.md#p0943): bitmask DP sắp thứ tự các phần tử với chi phí theo cặp.
+- [1986. Minimum Number of Work Sessions to Finish the Tasks](09-quay-lui.md#p1986): thêm một bài bitmask DP trên tập nhỏ.
+
+### Bài liên quan (cùng tag)
+
+- [472. Concatenated Words](#p0472) (Array, Dynamic Programming, Sorting, String, Trie)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Sorting, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String, Trie)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Bitmask, Dynamic Programming, String)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Sorting, String, Trie)

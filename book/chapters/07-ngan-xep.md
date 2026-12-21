@@ -121,6 +121,10 @@ flowchart TD
 | 3746 | [Minimum String Length After Balanced Removals](#p3746) | Trung bình | Counting: balanced removals cancel a/b pairs |
 | 3834 | [Merge Adjacent Equal Elements](#p3834) | Trung bình | Stack that merges the top pair while equal |
 | 3878 | [Count Good Subarrays](#p3878) | Khó | Contribution counting with per-bit nearest blockers |
+| 4045 | [Count Robot Groups](#p4045) | Trung bình | Right-to-left monotonic stack with exact catch-up times |
+| 4054 | [Count Shadow Pairs I](#p4054) | Trung bình | Next smaller element with a monotonic stack |
+| 4103 | [Remove Elements by Type and Color](#p4103) | Trung bình | Stack of runs (confluent removal) |
+| 4151 | [Sum of Subarray Extremum Ratios IV](#p4151) | Khó | Min contribution, harmonic thresholds, offline DSU |
 
 ---
 
@@ -5396,10 +5400,10 @@ flowchart TD
 
 - [2736. Maximum Sum Queries](#p2736) (Array, Binary Search, Monotonic Stack, Sorting, Stack)
 - [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Binary Search, Heap (Priority Queue), Monotonic Stack, Stack)
+- [4055. Count Shadow Pairs II](17-sap-xep-heap-chia-de-tri.md#p4055) (Array, Binary Search, Monotonic Stack, Sorting, Stack)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [456. 132 Pattern](#p0456) (Array, Binary Search, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Sorting, Stack)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -5557,12 +5561,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [4055. Count Shadow Pairs II](17-sap-xep-heap-chia-de-tri.md#p4055) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Sorting, Stack)
 - [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Stack)
 - [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Monotonic Stack, Sorting, Stack)
 - [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Binary Indexed Tree, Binary Search, Segment Tree, Sorting)
 - [3762. Minimum Operations to Equalize Subarrays](18-mang-cong-don-va-cay-fenwick.md#p3762) (Array, Binary Indexed Tree, Binary Search, Segment Tree, Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree, Sorting)
-- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
 
 ---
 
@@ -5977,11 +5981,11 @@ Sau khi trả lời, ở `i = 3` ta bỏ tòa 4 (cao 2 ≤ 5) rồi đẩy 3, ng
 ### Bài liên quan (cùng tag)
 
 - [2736. Maximum Sum Queries](#p2736) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Stack)
+- [4055. Count Shadow Pairs II](17-sap-xep-heap-chia-de-tri.md#p4055) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Stack)
 - [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Heap (Priority Queue), Monotonic Stack, Stack)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Heap (Priority Queue), Segment Tree)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
-- [456. 132 Pattern](#p0456) (Array, Binary Search, Monotonic Stack, Stack)
 
 ---
 
@@ -7201,3 +7205,340 @@ flowchart TD
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 - [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
 - [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p4045"></a>4045. Count Robot Groups
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-robot-groups/) · [Lời giải 4 ngôn ngữ](../../medium/4045-count-robot-groups/)
+
+### Bài toán hỏi gì
+
+Các robot đứng ở các vị trí tăng dần, cùng chạy sang phải với vận tốc riêng. Khi hai robot hoặc hai nhóm cách nhau không quá `distance`, chúng nhập thành một nhóm; nhóm sau đó đi theo đúng vị trí và vận tốc của **robot ngoài cùng bên phải**. Hỏi cuối cùng còn bao nhiêu nhóm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng theo sự kiện thời gian: tìm cặp kề nhau sẽ gặp sớm nhất, nhập lại, lặp. Cần hàng đợi ưu tiên, xử lý các lần nhập đồng thời, và so sánh thời gian chính xác. Làm được nhưng dễ sai.
+- **Quan sát 1, nhóm chính là robot dẫn đầu:** vị trí của nhóm luôn là vị trí của robot phải nhất, và robot đó không đổi khi nhóm nuốt thêm robot bên trái. Vậy mỗi nhóm đi đúng quỹ đạo thẳng `p + v·t` của robot dẫn đầu.
+- **Quan sát 2, bên trái không ảnh hưởng bên phải:** robot bên trái chỉ bị nuốt vào nhóm phía trước, không bao giờ làm thay đổi quỹ đạo của nhóm đó. Nên có thể xử lý **từ phải sang trái**, giống bài Car Fleet.
+- **Robot `i` nhìn thấy gì phía trước?** Tại thời điểm `t`, nhóm ngay trước nó được dẫn bởi robot gần nhất bên phải **chưa bị nuốt**. Gọi `T[j]` là thời điểm robot `j` bị nuốt. Khi đó các "người dẫn" lần lượt là một dãy `j1, j2, ...` với `T` tăng dần: `j1` dẫn trong `[0, T[j1]]`, `j2` dẫn trong `[T[j1], T[j2]]`, v.v. Dãy này chính là một **ngăn xếp đơn điệu**.
+- **Trên mỗi khoảng, khoảng cách là hàm bậc nhất theo t**, nên robot `i` bị nuốt trong khoảng đó khi: khoảng cách ngay đầu khoảng đã `≤ distance`, hoặc `i` nhanh hơn và thời điểm đuổi kịp `(khoảng cách - distance) / (hiệu vận tốc)` không vượt quá cuối khoảng. Người dẫn nào hết khoảng mà `i` chưa tới được thì bị bỏ khỏi ngăn xếp, vì với mọi robot bên trái hơn nó cũng đã biến mất trước lúc đó.
+- **Thời gian chính xác:** các lần nhập đồng thời (ví dụ chạm `distance` đúng lúc người dẫn bị nuốt) đòi hỏi so sánh phân số chính xác: lưu thời gian dạng tử/mẫu và so sánh bằng nhân chéo (tích tới 10^18, vừa `long`; JavaScript dùng `BigInt`).
+
+### Kiến thức cần có trước
+
+- Bài [853. Car Fleet](#p0853): xử lý xe từ phải sang trái bằng ngăn xếp.
+- Ngăn xếp đơn điệu và phân tích khấu hao.
+- So sánh phân số bằng nhân chéo, tránh sai số số thực.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ vị trí `[1, 5, 6, 20]`, vận tốc `[4, 3, 2, 3]`, `distance = 1`, xử lý từ phải:
+
+```mermaid
+flowchart TD
+    R4["R4 (20, v3): không ai phía trước<br/>không bị nuốt"] --> R3["R3 (6, v2): chậm hơn R4, cách 14<br/>không bị nuốt, ngăn xếp chỉ còn R3"]
+    R3 --> R2["R2 (5, v3): cách R3 đúng 1<br/>bị nuốt tại t = 0"]
+    R2 --> R1["R1 (1, v4): người dẫn R2 trong [0, 0]: chưa tới<br/>người dẫn R3 trong [0, vô cùng]: đuổi kịp tại t = 2"]
+    R1 --> A(["Không bị nuốt: R4, R3, đáp án 2"])
+```
+
+Xét một người dẫn `j` trên khoảng `[start, end]`:
+
+```mermaid
+flowchart TD
+    S["Đỉnh ngăn xếp j, khoảng [start, T[j]]"] --> G{"khoảng cách tại start ≤ distance?"}
+    G -- "Có" --> H["i bị nuốt tại start"]
+    G -- "Không" --> F{"v_i > v_j và thời điểm đuổi kịp ≤ T[j]?"}
+    F -- "Có" --> H2["i bị nuốt tại thời điểm đó"]
+    F -- "Không" --> P["bỏ j, start = T[j], xét người dẫn kế"]
+    P --> S
+    H --> PU["Nếu T[j] = T[i] thì bỏ j; đẩy i vào ngăn xếp"]
+    H2 --> PU
+```
+
+### Các bước giải
+
+1. Duyệt `i` từ `n - 1` về 0, `start = 0`.
+2. Lặp với đỉnh ngăn xếp `j`: kiểm tra khoảng cách tại `start`; nếu không, và `i` nhanh hơn, tính thời điểm đuổi kịp và so với `T[j]`. Nếu bị nuốt: ghi `T[i]`, bỏ `j` nếu `T[j] = T[i]`, dừng. Nếu không: bỏ `j`, `start = T[j]`.
+3. Nếu `i` không bao giờ bị nuốt, xóa sạch ngăn xếp (nó che mọi robot phía sau). Đẩy `i`.
+4. Đáp án = số robot không bao giờ bị nuốt.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi robot vào và ra ngăn xếp tối đa một lần.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi đối tượng phía sau không ảnh hưởng đối tượng phía trước, hãy xử lý từ phía trước về: mỗi bài toán con trở nên "tĩnh".
+- "Người gần nhất còn sống tại thời điểm t" là cấu trúc ngăn xếp đơn điệu theo thời điểm biến mất.
+- Bài có sự kiện đồng thời: dùng số học chính xác (phân số) và khoảng đóng ở hai đầu.
+
+### Bài nâng cao gợi ý
+
+- [853. Car Fleet](#p0853): phiên bản có đích cố định và nhập khi đuổi kịp hẳn.
+- [1776. Car Fleet II](#p1776): thời điểm va chạm của từng xe, cùng kỹ thuật ngăn xếp từ phải sang.
+- [735. Asteroid Collision](#p0735): mô phỏng va chạm bằng ngăn xếp.
+- [2211. Count Collisions on a Road](#p2211): đếm va chạm bằng lập luận về hướng chuyển động.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p4054"></a>4054. Count Shadow Pairs I
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-shadow-pairs-i/) · [Lời giải 4 ngôn ngữ](../../medium/4054-count-shadow-pairs-i/)
+
+### Bài toán hỏi gì
+
+Đếm số cặp chỉ số `i < j` có `nums[i] < nums[j]` mà giữa chúng không có phần tử nào **nhỏ hơn** `nums[i]`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp và quét đoạn giữa: O(n³), hoặc O(n²) nếu duy trì giá trị nhỏ nhất khi kéo `j`. Với n = 10^5 vẫn quá chậm.
+- **Cố định đầu trái `i`:** đi dần sang phải từ `i`. Các cặp còn hợp lệ cho tới khi gặp phần tử **đầu tiên nhỏ hơn** `nums[i]`, gọi vị trí đó là `s`. Từ `s` trở đi, mọi đối tác đều bị `s` chặn. Vậy đối tác của `i` nằm gọn trong cửa sổ `(i, s)`.
+- **Trong cửa sổ có gì?** Không có gì nhỏ hơn `nums[i]` (đó là định nghĩa của `s`), nên mỗi phần tử hoặc **bằng** hoặc **lớn hơn** `nums[i]`. Số đối tác = độ dài cửa sổ trừ số phần tử bằng `nums[i]` trong cửa sổ.
+- `s` chính là bài toán kinh điển **phần tử nhỏ hơn kế tiếp**, giải cho mọi `i` bằng một **ngăn xếp đơn điệu** trong O(n).
+- Số phần tử bằng nhau: lưu danh sách chỉ số của từng giá trị (đã tăng dần), tìm kiếm nhị phân xem bao nhiêu chỉ số rơi vào `(i, s)`.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu tìm phần tử nhỏ hơn/lớn hơn kế tiếp ([496. Next Greater Element I](#p0496)).
+- Gom chỉ số theo giá trị bằng bảng băm và tìm kiếm nhị phân.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [6, 7, 6, 6, 7]`. Không có phần tử nào nhỏ hơn 6 nên cửa sổ của mọi số 6 kéo tới hết mảng; số 7 ở chỉ số 1 bị số 6 ngay sau chặn:
+
+```mermaid
+flowchart LR
+    I0["i = 0 (6): cửa sổ (0, 5)<br/>4 ô, có 2 số 6 → 2 cặp"] --> I1["i = 1 (7): s = 2<br/>cửa sổ rỗng → 0"]
+    I1 --> I2["i = 2 (6): cửa sổ (2, 5)<br/>2 ô, có 1 số 6 → 1"]
+    I2 --> I3["i = 3 (6): cửa sổ (3, 5)<br/>1 ô → 1"]
+    I3 --> I4["i = 4 (7): rỗng → 0"]
+    I4 --> R(["Tổng 4"])
+```
+
+Ngăn xếp tìm phần tử nhỏ hơn kế tiếp: chỉ số nằm trong ngăn xếp cho tới khi gặp giá trị **nhỏ hơn hẳn** nó.
+
+```mermaid
+flowchart TD
+    A["Xét chỉ số i"] --> Q{"đỉnh ngăn xếp có giá trị > nums[i]?"}
+    Q -- "Có" --> P["next[đỉnh] = i, bỏ đỉnh"] --> Q
+    Q -- "Không" --> PUSH["đẩy i vào ngăn xếp"] --> NXT["sang i + 1"]
+```
+
+Chú ý: dùng `>` chặt. Giá trị bằng nhau không chặn nhau (ví dụ cặp `(0, 4)` ở trên vẫn hợp lệ dù giữa có hai số 6).
+
+### Các bước giải
+
+1. Tính `next[i]` (mặc định `n`) bằng ngăn xếp tăng dần.
+2. Gom chỉ số theo giá trị.
+3. Với mỗi `i`: `eq` = số chỉ số cùng giá trị trong `(i, next[i])` (tìm kiếm nhị phân); cộng `next[i] - i - 1 - eq`.
+4. Trả về tổng (64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), ngăn xếp O(n) và một tìm kiếm nhị phân cho mỗi `i`.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cố định một đầu, tìm biên chặn"**: điều kiện "không có phần tử nào nhỏ hơn ở giữa" biến thành một cửa sổ kết thúc tại phần tử nhỏ hơn kế tiếp.
+- Khi biết mọi phần tử trong cửa sổ đều `≥ x`, đếm phần tử `> x` chỉ cần trừ đi các phần tử bằng `x`.
+- Phân biệt so sánh chặt và không chặt trong ngăn xếp đơn điệu; đây là nguồn lỗi phổ biến khi có giá trị trùng.
+
+### Bài nâng cao gợi ý
+
+- [4055. Count Shadow Pairs II](17-sap-xep-heap-chia-de-tri.md#p4055): điều kiện chặn đổi thành "nằm giữa hai giá trị", khó hơn hẳn, cần chia để trị.
+- [907. Sum of Subarray Minimums](#p0907): dùng phần tử nhỏ hơn trước/sau để đếm vùng ảnh hưởng của mỗi phần tử.
+- [503. Next Greater Element II](#p0503): ngăn xếp đơn điệu trên mảng vòng.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p4103"></a>4103. Remove Elements by Type and Color
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-elements-by-type-and-color/) · [Lời giải 4 ngôn ngữ](../../medium/4103-remove-elements-by-type-and-color/)
+
+### Bài toán hỏi gì
+
+Mỗi phần tử có một loại và một màu. Một thao tác xóa đúng `groupSize[t]` phần tử **liền nhau** cùng loại `t` và cùng màu; sau đó phần còn lại khép lại. Hỏi có xóa hết được mảng không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự xóa là tìm kiếm hàm mũ. Câu hỏi đặt ra: **thứ tự xóa có quan trọng không?**
+- Coi mỗi cặp (loại, màu) là một "chữ cái". Thao tác là luật viết lại: một khối `g` chữ cái giống nhau liền nhau thì biến mất (`g` phụ thuộc chữ cái).
+- **Quan sát then chốt:** hai lần xóa có thể chồng lên nhau chỉ khi chúng cùng một chữ cái, trên một khối dài hơn `g`; khi đó xóa khối nào cũng để lại cùng một chuỗi. Các lần xóa không chồng nhau thì độc lập. Hệ viết lại như vậy là **hợp lưu**: mọi cách xóa đến khi không xóa được nữa đều dẫn tới **cùng một chuỗi cuối**.
+- Vậy chỉ cần **một** chiến lược xóa tham lam bất kỳ, rồi xem chuỗi cuối có rỗng không. Chiến lược tự nhiên nhất là ngăn xếp các "khối" (như bài xóa ký tự trùng kề nhau): đẩy từng phần tử vào, khối trên đỉnh vừa đủ `g` thì xóa ngay, khối bên dưới lộ ra và có thể tiếp tục lớn lên khi gặp phần tử cùng loại.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bài xóa ký tự trùng kề nhau (xóa từng cặp, xóa từng nhóm k).
+- Nén chuỗi thành các khối (giá trị, độ dài).
+- Ý tưởng "kết quả không phụ thuộc thứ tự" (bất biến) để biện minh cho tham lam.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 1: loại `[0,1,1,0]`, màu `[5,3,3,5]`, kích thước nhóm `[2,2]`:
+
+```mermaid
+flowchart LR
+    S0["Ngăn xếp rỗng"] --> S1["+(0,5): [(0,5)×1]"]
+    S1 --> S2["+(1,3): [(0,5)×1, (1,3)×1]"]
+    S2 --> S3["+(1,3): (1,3)×2 = nhóm 2<br/>→ xóa, còn [(0,5)×1]"]
+    S3 --> S4["+(0,5): (0,5)×2 = nhóm 2<br/>→ xóa, rỗng"]
+    S4 --> R(["true"])
+```
+
+Xử lý một phần tử:
+
+```mermaid
+flowchart TD
+    E["Phần tử (t, màu)"] --> Q{"Đỉnh ngăn xếp cùng (t, màu)?"}
+    Q -- "Có" --> INC["Tăng độ dài khối đỉnh"]
+    Q -- "Không" --> PUSH["Đẩy khối mới độ dài 1"]
+    INC --> F{"Độ dài = groupSize[t]?"}
+    PUSH --> F
+    F -- "Có" --> POP["Xóa khối đỉnh"]
+    F -- "Không" --> NEXT["Phần tử tiếp theo"]
+    POP --> NEXT
+```
+
+Một điểm dễ sai: khối dài hơn `g` không bao giờ xuất hiện trên ngăn xếp, vì ta xóa ngay khi độ dài chạm `g`. Điều này đúng với tính hợp lưu: xóa sớm hay muộn đều cho cùng kết quả.
+
+### Các bước giải
+
+1. Dùng ngăn xếp các khối `(loại, màu, độ dài)`.
+2. Với mỗi phần tử, nếu khối đỉnh cùng loại và màu thì tăng độ dài, ngược lại đẩy khối mới độ dài 1.
+3. Nếu độ dài khối đỉnh bằng `groupSize[loại]` thì lấy khối đó ra.
+4. Trả về `true` khi ngăn xếp rỗng ở cuối.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi phần tử được đẩy và lấy ra tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi các thao tác "xóa cục bộ" không xung đột (hợp lưu), kết quả cuối là duy nhất và **một** chiến lược tham lam bất kỳ là đủ.
+- Ngăn xếp các khối là công cụ chuẩn cho bài "xóa nhóm liền nhau rồi khép lại".
+- Khóa so sánh ở đây là **cặp** (loại, màu): hai phần tử cùng màu khác loại không gộp được.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](#p1047): phiên bản xóa từng cặp.
+- [1209. Remove All Adjacent Duplicates in String II](#p1209): xóa nhóm k ký tự bằng ngăn xếp khối, gần nhất với bài này.
+- [488. Zuma Game](14-do-thi-bfs-dfs.md#p0488): khi được chèn thêm phần tử, thứ tự lại quan trọng và cần tìm kiếm.
+- [546. Remove Boxes](10-quy-hoach-dong.md#p0546): xóa nhóm có tính điểm, cần quy hoạch động khoảng.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Stack)
+- [150. Evaluate Reverse Polish Notation](#p0150) (Array, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Stack)
+- [456. 132 Pattern](#p0456) (Array, Stack)
+
+---
+
+## <a id="p4151"></a>4151. Sum of Subarray Extremum Ratios IV
+
+**Độ khó:** Khó · **Tag:** Array, Math, Monotonic Stack, Union Find · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iv/) · [Lời giải 4 ngôn ngữ](../../hard/4151-sum-of-subarray-extremum-ratios-iv/)
+
+### Bài toán hỏi gì
+
+Mảng gồm các giá trị **phân biệt** (tới `10^5`). Với mỗi mảng con, lấy phần nguyên của max chia min; tính tổng trên mọi mảng con.
+
+### Cách nghĩ
+
+- **Ngây thơ:** O(n²) mảng con, không khả thi.
+- **Chia để trị như bản II?** Khối giữa cần `Σ floor(RM[r] / Lm)`, không có tổng tiền tố cho phép chia làm tròn với mẫu thay đổi. Hướng này bế tắc.
+- **Đóng góp theo phần tử nhỏ nhất:** giá trị phân biệt nên mỗi mảng con có đúng một vị trí min. Với ngăn xếp đơn điệu, phần tử `v = nums[i]` là min của mọi `[l, r]` với `L[i] < l ≤ i ≤ r < R[i]` (`L`, `R` là phần tử nhỏ hơn gần nhất hai bên).
+- **Biến phép chia làm tròn thành phép đếm:** `floor(mx / v) = số k ≥ 1 sao cho mx ≥ k·v`. Đổi thứ tự tổng: với mỗi ngưỡng `T = k·v`, đếm số mảng con của `i` có max `≥ T`. Phần bù (max `< T`) dễ đếm: tìm vị trí gần nhất hai bên có giá trị `≥ T`, gọi `a`, `b` (kẹp trong `L[i]`, `R[i]`), có `(i - a)(b - i)` mảng con toàn giá trị nhỏ hơn `T`.
+- **Vì sao không quá nhiều ngưỡng?** `k` chỉ chạy tới khi `k·v` vượt max của cửa sổ `(L[i], R[i])`, tức nhiều nhất `10^5 / v` lần. Giá trị phân biệt nên tổng là chuỗi điều hoà: khoảng `10^5 · ln(10^5) ≈ 1,2·10^6` truy vấn.
+- **Trả lời truy vấn "gần nhất có giá trị ≥ T" thật nhanh:** xử lý ngoại tuyến theo `T` tăng dần. Tại ngưỡng `T`, mọi vị trí có giá trị `< T` coi như bị xoá; vị trí còn lại gần nhất chính là đáp án. Xoá dần và tìm phần tử chưa xoá gần nhất là việc của **DSU "nhảy qua phần tử đã xoá"**, gần như O(1).
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu tìm phần tử nhỏ hơn gần nhất: [907. Sum of Subarray Minimums](#p0907).
+- Sparse table cho truy vấn max đoạn O(1).
+- Chuỗi điều hoà `Σ N/v ≈ N ln N`.
+- DSU dùng để "nhảy tới phần tử chưa bị xoá kế tiếp".
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 5, 3]`, xét `v = 2` tại `i = 0`: cửa sổ là toàn mảng, có 3 mảng con `[2]`, `[2,5]`, `[2,5,3]`, max của cửa sổ là 5 nên `k` chạy 1, 2:
+
+```mermaid
+flowchart LR
+    K1["k=1, T=2<br/>mọi 3 mảng con đều đạt<br/>+3"] --> K2["k=2, T=4<br/>chỉ [2] có max < 4<br/>+3 - 1 = 2"]
+    K2 --> K3["k=3, T=6 vượt max 5<br/>dừng"]
+    K3 --> S(["Đóng góp của 2: 5"])
+```
+
+Hai phần tử còn lại: `5` đóng góp 1 (`[5]`), `3` có cửa sổ `[5, 3]` và `[3]`: `k = 1` cho 2. Tổng `5 + 1 + 2 = 8`.
+
+Luồng xử lý ngoại tuyến:
+
+```mermaid
+flowchart TD
+    PRE["Ngăn xếp đơn điệu: L, R<br/>sparse table: max cửa sổ"] --> BK["Với mỗi i: cộng (i-L)(R-i)<br/>đưa i vào giỏ T = 2v, 3v, ... ≤ max cửa sổ"]
+    BK --> TL["T = 2, 3, ..., maxV"]
+    TL --> DEL["Xoá vị trí của giá trị T-1 khỏi hai DSU"]
+    DEL --> QRY["Với i trong giỏ T: a = gần nhất bên trái còn lại,<br/>b = gần nhất bên phải còn lại"]
+    QRY --> ADD["cộng (i-L)(R-i) - (i-a)(b-i)"]
+    ADD --> TL
+```
+
+### Các bước giải
+
+1. Ngăn xếp đơn điệu tính `L[i]`, `R[i]`; sparse table cho max đoạn; mảng `pos[giá trị]`.
+2. Với mỗi `i`: cộng `(i - L[i])(R[i] - i)` (ứng với `k = 1`) và đưa `i` vào giỏ của từng ngưỡng `T = 2v, 3v, ...` không vượt max cửa sổ.
+3. Duyệt `T` từ 2 tới max: xoá `pos[T - 1]` khỏi DSU trái và DSU phải.
+4. Với mỗi `i` trong giỏ `T`: tìm `a`, `b` qua DSU (kẹp bởi `L[i]`, `R[i]`), cộng `(i - L[i])(R[i] - i) - (i - a)(b - i)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + V log V · α(n)), với `V = max(nums)`; phần thứ hai đến từ chuỗi điều hoà.
+- **Bộ nhớ:** O(n log n + V log V) cho sparse table và các giỏ truy vấn.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **`floor(x / y) = số k ≥ 1 với x ≥ k·y`** biến phép chia làm tròn thành tổng các câu hỏi ngưỡng.
+- Giá trị **phân biệt** + bước nhảy theo bội số → tổng điều hoà, một cận rất hay gặp.
+- Truy vấn "phần tử gần nhất ≥ T" với T tăng dần = xoá dần + DSU nhảy; xử lý ngoại tuyến thường đơn giản hơn cấu trúc trực tuyến.
+- Đáp án có thể tới khoảng 10^14, cần số 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [4147. Sum of Subarray Extremum Ratios II](17-sap-xep-heap-chia-de-tri.md#p4147): cùng đại lượng nhưng chia số thực, giải bằng chia để trị.
+- [907. Sum of Subarray Minimums](#p0907): nền tảng của kỹ thuật đóng góp theo min.
+- [1856. Maximum Subarray Min-Product](#p1856): lại là "mỗi phần tử làm min của cửa sổ của nó", kết hợp tổng tiền tố.
+- [2281. Sum of Total Strength of Wizards](#p2281): đóng góp theo min ở mức khó, cần tổng tiền tố bậc hai.
+
+### Bài liên quan (cùng tag)
+
+- [1776. Car Fleet II](#p1776) (Array, Math, Monotonic Stack)
+- [2818. Apply Operations to Maximize Score](#p2818) (Array, Math, Monotonic Stack)
+- [3430. Maximum and Minimum Sums of at Most Size K Subarrays](#p3430) (Array, Math, Monotonic Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack)
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)

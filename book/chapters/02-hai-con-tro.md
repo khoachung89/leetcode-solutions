@@ -165,6 +165,10 @@ flowchart TD
 | 3992 | [Rearrange String to Avoid Character Pair](#p3992) | Dễ | Counting: y block, others, x block |
 | 3998 | [Transform Binary String Using Subsequence Sort](#p3998) | Trung bình | Prefix-count dominance with late wildcards |
 | 3999 | [Minimum Number of String Groups Through Transformations](#p3999) | Khó | Canonical least rotation of even and odd parts |
+| 4001 | [Aggregate Two Time Series](#p4001) | Trung bình | Two-pointer merge of sorted series |
+| 4014 | [Minimum Total Price After Applying Discounts](#p4014) | Trung bình | Sort both, pair largest with largest |
+| 4026 | [Maximum Gap Between Stations](#p4026) | Trung bình | Greedy leftmost / rightmost matching |
+| 4030 | [Check ASCII Palindromic](#p4030) | Dễ | Two pointers + bit reversal |
 
 ---
 
@@ -10290,3 +10294,317 @@ Dừng khi `i`, `j` hoặc `k` chạm độ dài; điểm bắt đầu tốt nh�
 - [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Hash Table, String, Two Pointers)
 - [2014. Longest Subsequence Repeated k Times](04-xu-ly-chuoi.md#p2014) (Hash Table, String, Two Pointers)
 - [3316. Find Maximum Removals From Source String](#p3316) (Hash Table, String, Two Pointers)
+
+---
+
+## <a id="p4001"></a>4001. Aggregate Two Time Series
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/aggregate-two-time-series/) · [Lời giải 4 ngôn ngữ](../../medium/4001-aggregate-two-time-series/)
+
+### Bài toán hỏi gì
+
+Có hai chuỗi thời gian, mỗi chuỗi là các cặp `[mốc thời gian, giá trị]` đã sắp tăng dần theo mốc. Ở mỗi mốc xuất hiện trong ít nhất một chuỗi, cộng giá trị của hai chuỗi; chuỗi nào không có mốc đó thì "mượn" giá trị của mốc **kế tiếp** của chính nó, hoặc 0 nếu không còn mốc nào sau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** gom mọi mốc vào một tập, sắp xếp, rồi với mỗi mốc tìm nhị phân trong từng chuỗi để biết giá trị cần mượn. Đúng, O((n1 + n2) log), nhưng bỏ phí điều đề cho sẵn: hai chuỗi **đã sắp xếp**.
+- **Quan sát then chốt:** khi duyệt các mốc theo thứ tự tăng, "mốc kế tiếp của chuỗi 1 tính từ mốc `t`" chỉ có thể **tiến lên**, không bao giờ lùi. Một con trỏ cho mỗi chuỗi là đủ.
+- Đây đúng là bước **trộn (merge)** của merge sort: mỗi lần lấy mốc nhỏ hơn ở hai đầu con trỏ, ghi kết quả, rồi đẩy con trỏ nào có mốc bằng mốc vừa xử lý.
+- Điểm tinh tế: con trỏ luôn đứng ở phần tử đầu tiên có mốc **≥** mốc hiện tại. Nếu mốc bằng, đó là giá trị thật; nếu lớn hơn, đó chính là giá trị "mượn" theo đề. Một quy tắc phục vụ cả hai trường hợp.
+
+### Kiến thức cần có trước
+
+- Trộn hai mảng/danh sách đã sắp xếp: [88. Merge Sorted Array](#p0088), [21. Merge Two Sorted Lists](06-danh-sach-lien-ket.md#p0021).
+- Kỹ thuật hai con trỏ trên hai dãy.
+
+### Ý tưởng và sơ đồ
+
+Với `series1 = [[1,3],[4,1]]`, `series2 = [[2,2],[5,2]]`:
+
+```mermaid
+flowchart LR
+    S["i ở (1,3), j ở (2,2)"] --> A["t = 1: 3 + 2 = 5<br/>i tiến"]
+    A --> B["t = 2: i ở (4,1), j ở (2,2)<br/>1 + 2 = 3, j tiến"]
+    B --> C["t = 4: 1 + 2 = 3<br/>i hết chuỗi"]
+    C --> D["t = 5: 0 + 2 = 2"]
+    D --> R(["[[1,5],[2,3],[4,3],[5,2]]"])
+```
+
+Mỗi vòng lặp làm đúng một việc theo sơ đồ sau:
+
+```mermaid
+flowchart TD
+    L{"Còn chuỗi nào chưa hết?"} -- "Không" --> F(["Trả kết quả"])
+    L -- "Có" --> T["t = mốc nhỏ nhất dưới hai con trỏ"]
+    T --> V["v1 = giá trị dưới i (0 nếu hết)<br/>v2 = giá trị dưới j (0 nếu hết)"]
+    V --> W["Ghi [t, v1 + v2]"]
+    W --> M["Con trỏ nào có mốc = t thì tiến"]
+    M --> L
+```
+
+### Các bước giải
+
+1. Đặt `i = j = 0`.
+2. Trong khi còn ít nhất một chuỗi chưa duyệt hết:
+   - `t` là mốc nhỏ hơn giữa hai phần tử đang trỏ (bỏ qua chuỗi đã hết);
+   - lấy giá trị dưới mỗi con trỏ (0 nếu chuỗi đã hết), ghi `[t, tổng]`;
+   - tiến mọi con trỏ có mốc bằng `t`.
+3. Trả về danh sách thu được, vốn đã tăng dần theo mốc.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n1 + n2), mỗi phần tử được đi qua đúng một lần.
+- **Bộ nhớ:** O(n1 + n2) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi hai dãy đã sắp xếp và ta cần "phần tử kế tiếp ≥ x" cho các `x` tăng dần, hãy nghĩ tới hai con trỏ thay vì tìm nhị phân lặp lại.
+- Viết điều kiện chọn mốc cẩn thận khi một chuỗi đã hết: so sánh với phần tử không tồn tại là lỗi kinh điển.
+- Mốc trùng nhau phải đẩy **cả hai** con trỏ, nếu không sẽ in một mốc hai lần.
+- Tổng hai giá trị tối đa `2 · 10^9`, vẫn vừa kiểu `int` 32 bit (giới hạn khoảng `2.147 · 10^9`), nhưng sát nút: luôn ước lượng trước.
+
+### Bài nâng cao gợi ý
+
+- [88. Merge Sorted Array](#p0088): trộn hai mảng đã sắp xếp tại chỗ, cùng khung hai con trỏ.
+- [21. Merge Two Sorted Lists](06-danh-sach-lien-ket.md#p0021): trộn hai danh sách liên kết, cùng tư duy trên cấu trúc khác.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): xử lý các sự kiện theo thời gian, bước tiếp theo khi các mốc đến từ nhiều nguồn.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p4014"></a>4014. Minimum Total Price After Applying Discounts
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-total-price-after-applying-discounts/) · [Lời giải 4 ngôn ngữ](../../medium/4014-minimum-total-price-after-applying-discounts/)
+
+### Bài toán hỏi gì
+
+Có các món hàng với giá cho trước và các phiếu giảm giá theo phần trăm. Mỗi phiếu dùng cho tối đa một món, mỗi món nhận tối đa một phiếu. Tìm tổng tiền phải trả nhỏ nhất (không làm tròn).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách gán phiếu cho món: số cách gán bùng nổ theo giai thừa. Hoặc mô hình ghép cặp có trọng số (thuật toán Hungary), quá nặng cho `10^5`.
+- **Đổi mục tiêu:** tổng phải trả nhỏ nhất ⇔ **tiền tiết kiệm** lớn nhất. Phiếu `d` đặt lên món giá `p` tiết kiệm `p · d / 100`.
+- **Hai nhận xét tham lam:**
+  - Dùng càng nhiều phiếu càng tốt: `k = min(số món, số phiếu)`, vì mỗi phiếu đều tiết kiệm được một phần dương.
+  - Phiếu lớn nhất nên vào món đắt nhất. Đây là **bất đẳng thức sắp xếp lại** (rearrangement inequality): với hai dãy, tổng các tích lớn nhất khi cả hai cùng sắp theo một chiều. Nếu có cặp "chéo" (phiếu lớn trên món rẻ, phiếu nhỏ trên món đắt), đổi chéo lại chỉ làm tăng tiết kiệm.
+- Từ đó `k` phiếu lớn nhất ghép với `k` món đắt nhất, theo thứ tự giảm dần.
+- **Tránh sai số:** tính mọi thứ bằng số nguyên theo "phần trăm đồng" (`100 · tổng giá - Σ p · d`), chỉ chia 100 một lần cuối.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tham lam ghép cặp: [455. Assign Cookies](#p0455).
+- Lập luận "đổi chỗ" (exchange argument) để chứng minh tham lam đúng.
+- Tránh sai số số thực bằng cách tính trên số nguyên.
+
+### Ý tưởng và sơ đồ
+
+Với `prices = [10, 30, 21]`, `discounts = [50, 60]`:
+
+```mermaid
+flowchart LR
+    P["Giá giảm dần: 30, 21, 10"] --> M["Ghép: 30 với 60%<br/>21 với 50%<br/>10 không phiếu"]
+    D["Phiếu giảm dần: 60, 50"] --> M
+    M --> S["Tiết kiệm: 1800 + 1050 = 2850 (phần trăm)"]
+    S --> R(["(6100 - 2850) / 100 = 32.5"])
+```
+
+Vì sao không ghép chéo:
+
+```mermaid
+flowchart TD
+    A["p1 > p2, d1 > d2"] --> B["Thẳng: p1·d1 + p2·d2"]
+    A --> C["Chéo: p1·d2 + p2·d1"]
+    B --> E["Hiệu = (p1 - p2)(d1 - d2) > 0"]
+    C --> E
+    E --> F(["Ghép thẳng luôn tiết kiệm hơn"])
+```
+
+### Các bước giải
+
+1. Sắp giá và phiếu giảm dần.
+2. `saved = Σ p[i] · d[i]` với `i < min(số món, số phiếu)` (số nguyên 64 bit).
+3. Trả về `(100 · Σ prices - saved) / 100`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + m log m) cho hai lần sắp xếp.
+- **Bộ nhớ:** O(n + m) cho bản sao đã sắp.
+
+### Sau bài này bạn nên biết
+
+- Tối thiểu chi phí ⇔ tối đa phần giảm; đổi mục tiêu thường làm lời giải hiện rõ.
+- Bất đẳng thức sắp xếp lại: tổng tích lớn nhất khi hai dãy cùng chiều, nhỏ nhất khi ngược chiều.
+- Chứng minh tham lam bằng lập luận đổi chỗ hai phần tử.
+- Giữ số nguyên càng lâu càng tốt, chỉ chuyển sang số thực ở bước cuối.
+
+### Bài nâng cao gợi ý
+
+- [1877. Minimize Maximum Pair Sum in Array](#p1877): ghép cặp ngược chiều sau khi sắp xếp, mặt kia của cùng bất đẳng thức.
+- [870. Advantage Shuffle](11-tham-lam.md#p0870): ghép hai dãy bằng tham lam có sắp xếp, phức tạp hơn một chút.
+- [455. Assign Cookies](#p0455): ghép cặp tham lam hai dãy đã sắp, dạng nhập môn.
+
+### Bài liên quan (cùng tag)
+
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
+- [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
+- [881. Boats to Save People](#p0881) (Array, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p4026"></a>4026. Maximum Gap Between Stations
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-gap-between-stations/) · [Lời giải 4 ngôn ngữ](../../medium/4026-maximum-gap-between-stations/)
+
+### Bài toán hỏi gì
+
+Có chuỗi kỹ năng của công nhân và chuỗi kỹ năng của các trạm. Mỗi công nhân, theo thứ tự, được gán một trạm cùng chữ cái với chỉ số tăng nghiêm ngặt. Hãy làm cho bước nhảy chỉ số lớn nhất giữa hai công nhân liên tiếp là lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** DP trên (công nhân, trạm) là O(n·m), quá lớn với 10^5.
+- **Đáp án là một bước nhảy duy nhất:** ta chỉ cần làm **một** khoảng `j_i - j_{i-1}` thật lớn. Vậy xét từng cặp công nhân liên tiếp `i-1`, `i` riêng rẽ.
+- Để khoảng đó lớn nhất: đặt công nhân `i-1` **sớm nhất có thể**, công nhân `i` **muộn nhất có thể**.
+- **Sớm nhất:** khớp tham lam từ trái (như kiểm tra dãy con, bài [392. Is Subsequence](#p0392)) cho mỗi công nhân vị trí sớm nhất mà các công nhân trước vẫn xếp được. **Muộn nhất:** khớp tham lam từ phải cho mỗi công nhân vị trí muộn nhất mà các công nhân sau vẫn xếp được.
+- Ghép phần trái (sớm nhất cho `0..i-1`) với phần phải (muộn nhất cho `i..n-1`) luôn hợp lệ vì `earliest[i-1] < latest[i]` khi có ít nhất một cách gán. Vậy đáp án là `max(latest[i] - earliest[i-1])`.
+
+### Kiến thức cần có trước
+
+- Khớp dãy con tham lam: [392. Is Subsequence](#p0392).
+- Kỹ thuật tiền tố/hậu tố: tính thông tin từ hai phía rồi ghép tại điểm cắt.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `skill = "cbc"`, `station = "cbcdbc"`:
+
+```mermaid
+flowchart LR
+    subgraph L["khớp từ trái (sớm nhất)"]
+        E0["c → 0"] --> E1["b → 1"] --> E2["c → 2"]
+    end
+    subgraph R["khớp từ phải (muộn nhất)"]
+        T2["c → 5"] --> T1["b → 4"] --> T0["c → 2"]
+    end
+```
+
+```mermaid
+flowchart TD
+    A["i = 1: latest[1] - earliest[0] = 4 - 0 = 4"] --> M(["max = 4"])
+    B["i = 2: latest[2] - earliest[1] = 5 - 1 = 4"] --> M
+```
+
+### Các bước giải
+
+1. Quét trái sang phải với con trỏ trạm, ghi `earliest[i]` là trạm đầu tiên khớp `skill[i]`.
+2. Quét phải sang trái, ghi `latest[i]` là trạm cuối cùng khớp `skill[i]`.
+3. Trả về `max(latest[i] - earliest[i-1])` với `i ≥ 1`, hoặc 0 nếu chỉ một công nhân.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi mục tiêu là cực đại của **một** đại lượng cục bộ, hãy cố định vị trí đó rồi tối ưu hai phía độc lập.
+- Khớp tham lam từ trái cho vị trí sớm nhất, từ phải cho vị trí muộn nhất; hai mảng này là công cụ chuẩn cho bài dãy con.
+- Cần lập luận vì sao ghép hai nửa vẫn hợp lệ (`earliest[i-1] < latest[i]`).
+
+### Bài nâng cao gợi ý
+
+- [392. Is Subsequence](#p0392): khớp tham lam cơ bản.
+- [2565. Subsequence With the Minimum Score](#p2565): ghép tiền tố khớp từ trái và hậu tố khớp từ phải.
+- [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898): kiểm tra dãy con lặp lại kết hợp tìm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [680. Valid Palindrome II](#p0680) (Greedy, String, Two Pointers)
+- [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, String, Two Pointers)
+- [942. DI String Match](#p0942) (Greedy, String, Two Pointers)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
+- [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)
+- [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](05-toan-va-bit.md#p1850) (Greedy, String, Two Pointers)
+
+---
+
+## <a id="p4030"></a>4030. Check ASCII Palindromic
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/check-ascii-palindromic/) · [Lời giải 4 ngôn ngữ](../../easy/4030-check-ascii-palindromic/)
+
+### Bài toán hỏi gì
+
+Thay mỗi chữ cái trong chuỗi bằng mã ASCII 8 bit của nó (giữ số 0 đầu), nối lại thành một chuỗi nhị phân. Hỏi chuỗi nhị phân đó có phải palindrome không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng chuỗi `8n` bit rồi kiểm tra palindrome: đúng và đủ nhanh, nhưng có cách nhìn gọn hơn.
+- **Câu hỏi then chốt:** lật ngược toàn bộ chuỗi bit làm gì với từng byte? Nó đảo **thứ tự các byte** và đồng thời đảo **thứ tự bit trong mỗi byte**. Vậy chuỗi bit là palindrome khi và chỉ khi với mọi `i`, byte của `s[i]` bằng byte **đảo bit** của `s[n-1-i]`.
+- Với chữ ở giữa (độ dài lẻ), byte của nó phải tự đối xứng.
+- Dùng hai con trỏ như kiểm tra palindrome thông thường, chỉ thay phép so sánh ký tự bằng so sánh "byte với byte đảo".
+
+### Kiến thức cần có trước
+
+- Palindrome và hai con trỏ: [125. Valid Palindrome](#p0125).
+- Đảo bit trong một số nguyên: [190. Reverse Bits](05-toan-va-bit.md#p0190).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "ff"`: `f` = 102 = `01100110`, đảo bit vẫn là `01100110`, nên khớp.
+
+```mermaid
+flowchart LR
+    A["s[0] = f<br/>01100110"] -- "so với đảo bit của s[1]" --> B["đảo(01100110) = 01100110"]
+    B --> R(["bằng nhau: true"])
+```
+
+```mermaid
+flowchart TD
+    I["i = 0, j = n - 1"] --> C{"i ≤ j?"}
+    C -- "Không" --> T(["true"])
+    C -- "Có" --> D{"code(s[i]) = reverse8(code(s[j]))?"}
+    D -- "Không" --> F(["false"])
+    D -- "Có" --> M["i++, j--"]
+    M --> C
+```
+
+### Các bước giải
+
+1. Hai con trỏ `i` từ đầu, `j` từ cuối.
+2. Khi `i ≤ j`: nếu mã của `s[i]` khác mã đảo 8 bit của `s[j]` thì trả về false; ngược lại dịch hai con trỏ.
+3. Trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) (mỗi lần đảo bit tốn 8 bước).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đảo một chuỗi được ghép từ các khối = đảo thứ tự khối **và** đảo bên trong mỗi khối.
+- Điều kiện `i ≤ j` (không phải `i < j`) để kiểm tra cả phần tử giữa khi nó phải tự đối xứng.
+- Đảo bit cố định độ rộng: lặp đúng 8 lần, không dừng khi số về 0.
+
+### Bài nâng cao gợi ý
+
+- [190. Reverse Bits](05-toan-va-bit.md#p0190): đảo bit 32 bit.
+- [9. Palindrome Number](05-toan-va-bit.md#p0009) Palindrome Number: palindrome trên chữ số thay vì ký tự.
+- [125. Valid Palindrome](#p0125): hai con trỏ trên chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [3750. Minimum Number of Flips to Reverse Binary String](04-xu-ly-chuoi.md#p3750) (Bit Manipulation, String, Two Pointers)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Bit Manipulation, String)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)

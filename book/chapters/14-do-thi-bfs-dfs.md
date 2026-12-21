@@ -263,6 +263,12 @@ flowchart TD
 | 3928 | [Minimum Cost to Buy Apples II](#p3928) | Khó | Per-source Dijkstra on a two-layer state graph |
 | 3970 | [Shortest Path With At Most K Consecutive Identical Characters](#p3970) | Trung bình | Dijkstra on (node, current run length) states |
 | 3977 | [Minimum Time to Reach Target With Limited Power](#p3977) | Khó | DP over (remaining power, node), power strictly decreasing |
+| 4003 | [Minimum Cost Path with Alternating Directions III](#p4003) | Khó | Dijkstra on (cell, action parity) states |
+| 4046 | [Minimum Cost Path With At Most K Turns](#p4046) | Khó | Layered DP by turns with straight-line sweeps |
+| 4122 | [Earliest Signal Activation Times](#p4122) | Trung bình | Dijkstra over arrival events, counting signals per node |
+| 4135 | [Minimum Steps to Target Cell](#p4135) | Trung bình | Multi-source BFS from every open boundary side |
+| 4136 | [Minimum Operations to Make Array Palindromic](#p4136) | Trung bình | Union-find over mirrored value pairs |
+| 4137 | [Sort Array Using Prefix Reversals II](#p4137) | Khó | Dijkstra over permutations |
 
 ---
 
@@ -4143,10 +4149,10 @@ Nếu đánh dấu theo ô, bước thứ hai vào `(0,2)` sẽ bị chặn và 
 
 - [1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](#p1284) (Array, Bit Manipulation, Breadth-First Search, Matrix)
 - [3568. Minimum Moves to Clean the Classroom](#p3568) (Array, Bit Manipulation, Breadth-First Search, Matrix)
+- [4135. Minimum Steps to Target Cell](#p4135) (Array, Bit Manipulation, Breadth-First Search, Matrix)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
-- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
 
 ---
 
@@ -6512,7 +6518,7 @@ flowchart TD
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Hash Table, Matrix)
 - [2732. Find a Good Subset of the Matrix](05-toan-va-bit.md#p2732) (Array, Bit Manipulation, Hash Table, Matrix)
 - [3552. Grid Teleportation Traversal](#p3552) (Array, Breadth-First Search, Hash Table, Matrix)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [4135. Minimum Steps to Target Cell](#p4135) (Array, Bit Manipulation, Breadth-First Search, Matrix)
 
 ---
 
@@ -13326,7 +13332,7 @@ Ví dụ lưới `[[0,1],[2,5]]`: đến ô `(0,1)` lúc 1. Ô đích đòi 5, `
 - [3286. Find a Safe Walk Through a Grid](#p3286) (Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [3341. Find Minimum Time to Reach Last Room I](#p3341) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [3342. Find Minimum Time to Reach Last Room II](#p3342) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)
+- [4003. Minimum Cost Path with Alternating Directions III](#p4003) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 
 ---
 
@@ -14526,7 +14532,7 @@ Tìm LCA bằng nhảy nhị phân: đưa nút sâu hơn lên cùng độ sâu b
 - [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 - [3575. Maximum Good Subtree Score](13-cay-nhi-phan.md#p3575) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 - [3585. Find Weighted Median Node in Tree](13-cay-nhi-phan.md#p3585) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
-- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [4100. Minimum Cost Path With Even XOR Parity](13-cay-nhi-phan.md#p4100) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 
 ---
 
@@ -16560,7 +16566,7 @@ flowchart TD
 - [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [3341. Find Minimum Time to Reach Last Room I](#p3341) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [3342. Find Minimum Time to Reach Last Room II](#p3342) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Graph Theory, Matrix)
+- [4003. Minimum Cost Path with Alternating Directions III](#p4003) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 
 ---
 
@@ -16978,7 +16984,7 @@ flowchart TD
 - [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [3286. Find a Safe Walk Through a Grid](#p3286) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [3342. Find Minimum Time to Reach Last Room II](#p3342) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
-- [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [4003. Minimum Cost Path with Alternating Directions III](#p4003) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 
 ---
 
@@ -17055,7 +17061,7 @@ flowchart TD
 - [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [3286. Find a Safe Walk Through a Grid](#p3286) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 - [3341. Find Minimum Time to Reach Last Room I](#p3341) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
-- [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [4003. Minimum Cost Path with Alternating Directions III](#p4003) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
 
 ---
 
@@ -17983,7 +17989,7 @@ Lưu ý: đến nơi với năng lượng 0 vẫn hợp lệ (nhặt được r�
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Hash Table, Matrix)
 - [2732. Find a Good Subset of the Matrix](05-toan-va-bit.md#p2732) (Array, Bit Manipulation, Hash Table, Matrix)
 - [3552. Grid Teleportation Traversal](#p3552) (Array, Breadth-First Search, Hash Table, Matrix)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [4135. Minimum Steps to Target Cell](#p4135) (Array, Bit Manipulation, Breadth-First Search, Matrix)
 
 ---
 
@@ -19550,3 +19556,501 @@ flowchart TD
 - [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p4003"></a>4003. Minimum Cost Path with Alternating Directions III
+
+**Độ khó:** Khó · **Tag:** Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-iii/) · [Lời giải 4 ngôn ngữ](../../hard/4003-minimum-cost-path-with-alternating-directions-iii/)
+
+### Bài toán hỏi gì
+
+Đi từ ô trên trái tới ô dưới phải của lưới `m x n`. Vào ô `(i, j)` tốn `(i + 1)(j + 1)` (kể cả ô xuất phát). Các hành động được đánh số 1, 2, 3, ...: hành động lẻ "nên" đi phải hoặc xuống, hành động chẵn "nên" đi trái hoặc lên. Đi ngược quy tắc phải trả thêm phạt của ô đang rời; cũng có thể đứng chờ tại chỗ với giá bằng phạt của ô đó. Mỗi hành động làm đổi tính chẵn lẻ. Tìm tổng chi phí nhỏ nhất.
+
+### Cách nghĩ
+
+- **Thử quy hoạch động theo hàng/cột như [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064)?** Không được: ở đây được đi cả bốn hướng và được đứng chờ, nên đường tối ưu có thể vòng vèo (ví dụ chờ một nhịp với phạt 0 để lần đi tiếp theo hợp quy tắc). Không có thứ tự tô bảng nào bảo đảm ô trước đã tối ưu.
+- **Câu hỏi then chốt:** để quyết định tương lai, ta cần nhớ gì về quá khứ? Chỉ hai điều: **đang ở ô nào** và **hành động kế tiếp là chẵn hay lẻ**. Tổng thời gian đã qua không quan trọng.
+- Vậy dựng đồ thị trạng thái `(ô, tính chẵn lẻ)`, có `2 · m · n` đỉnh. Mỗi hành động là một cạnh có trọng số **không âm** tới một trạng thái có tính chẵn lẻ ngược lại.
+- Đồ thị có chu trình, trọng số không âm, cần đường ngắn nhất từ một nguồn: đó chính là **Dijkstra**.
+- Đây là mẫu "mở rộng trạng thái" (state expansion): khi chi phí của bước đi phụ thuộc vào một thông tin phụ (ở đây là nhịp chẵn lẻ), ghép thông tin đó vào đỉnh.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên: [743. Network Delay Time](#p0743).
+- Dijkstra trên lưới: [1631. Path With Minimum Effort](#p1631).
+- Mã hóa trạng thái thành số nguyên: `2 · (i · n + j) + p`.
+
+### Ý tưởng và sơ đồ
+
+Từ một trạng thái `(i, j, p)` có năm loại cạnh, tất cả đều dẫn tới tính chẵn lẻ `1 - p`:
+
+```mermaid
+flowchart TD
+    S["Trạng thái (i, j, p)<br/>p = 1: lần tới là hành động lẻ"] --> W["Đứng chờ<br/>giá = phạt[i][j]"]
+    S --> F["Đi phải hoặc xuống<br/>giá = phí vào ô mới<br/>+ phạt nếu p = 0"]
+    S --> B["Đi trái hoặc lên<br/>giá = phí vào ô mới<br/>+ phạt nếu p = 1"]
+    W --> N["Trạng thái mới với 1 - p"]
+    F --> N
+    B --> N
+```
+
+Ví dụ `2 x 2`, phạt `[[0,7],[3,2]]`: đứng chờ ở ô đầu (phạt 0) để đổi nhịp, sau đó đi phải "sai nhịp" nhưng phạt của ô đầu là 0, rồi đi xuống đúng nhịp:
+
+```mermaid
+flowchart LR
+    A["(0,0) p=1<br/>tổng 1"] -- "chờ: +0" --> B["(0,0) p=0<br/>tổng 1"]
+    B -- "phải, sai nhịp: +2 +0" --> C["(0,1) p=1<br/>tổng 3"]
+    C -- "xuống, đúng nhịp: +4" --> D(["(1,1)<br/>tổng 7"])
+```
+
+### Các bước giải
+
+1. Mã hóa trạng thái `s = 2 · (i · n + j) + p`; mảng `dist` kích thước `2 · m · n`, khởi tạo vô cùng.
+2. `dist[(0,0), p = 1] = 1`, đẩy vào hàng đợi ưu tiên.
+3. Lấy trạng thái gần nhất; bỏ qua nếu đã lỗi thời. Nếu là ô đích, trả về khoảng cách.
+4. Nới lỏng cạnh chờ và tối đa bốn cạnh di chuyển như sơ đồ trên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(V log V) với `V = 2 · m · n ≤ 2 · 10^5`, mỗi đỉnh có tối đa 5 cạnh.
+- **Bộ nhớ:** O(V) cho `dist` và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Khi chi phí một bước phụ thuộc "nhịp", "số lần đã dùng", "hướng vừa đi"..., hãy đưa thông tin đó vào trạng thái rồi chạy thuật toán đồ thị quen thuộc.
+- Được đi lùi hoặc đứng chờ là dấu hiệu quy hoạch động theo thứ tự hàng/cột sẽ sai; khi đó dùng Dijkstra (trọng số không âm) thay vì DP.
+- Dừng ngay khi lấy đỉnh đích ra khỏi hàng đợi: lúc đó khoảng cách đã tối ưu.
+- Tổng chi phí vượt `int` 32 bit, dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [3596. Minimum Cost Path with Alternating Directions I](https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-i/) và [3603. Minimum Cost Path with Alternating Directions II](10-quy-hoach-dong.md#p3603): các phiên bản trước của cùng chủ đề, gợi ý cách quy tắc chẵn lẻ biến đổi.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): mở rộng trạng thái bằng "số lần phá tường còn lại".
+- [787. Cheapest Flights Within K Stops](#p0787): thêm "số chặng đã bay" vào trạng thái của đường ngắn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [3286. Find a Safe Walk Through a Grid](#p3286) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [3341. Find Minimum Time to Reach Last Room I](#p3341) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [3342. Find Minimum Time to Reach Last Room II](#p3342) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+
+---
+
+## <a id="p4046"></a>4046. Minimum Cost Path With At Most K Turns
+
+**Độ khó:** Khó · **Tag:** Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-path-with-at-most-k-turns/) · [Lời giải 4 ngôn ngữ](../../hard/4046-minimum-cost-path-with-at-most-k-turns/)
+
+### Bài toán hỏi gì
+
+Đi từ ô trên trái tới ô dưới phải của lưới, mỗi bước sang một ô kề theo bốn hướng, trả chi phí bằng giá trị mỗi ô ghé qua (ghé lại thì trả lại). Một lần **rẽ** là khi hướng của hai bước liên tiếp khác nhau. Tìm chi phí nhỏ nhất với tối đa `k` lần rẽ, hoặc `-1`.
+
+### Cách nghĩ
+
+- **Trạng thái tự nhiên:** (ô, hướng vừa đi, số lần rẽ đã dùng). Có 75 · 75 · 4 · 75 ≈ 1,7 triệu trạng thái, chạy Dijkstra được nhưng nặng, nhất là với hàng đợi ưu tiên.
+- **Nhìn đường đi theo đoạn thẳng:** đường có `t` lần rẽ gồm `t + 1` **đoạn thẳng**. Vậy xử lý theo **tầng** số lần rẽ: tầng 0 là các đoạn thẳng xuất phát từ góc; mỗi tầng sau thêm một lần rẽ và một đoạn thẳng mới.
+- **Trong một tầng không cần Dijkstra:** một đoạn thẳng theo hướng `d` chỉ đi một chiều dọc theo một hàng hoặc cột. Quét hàng/cột theo đúng chiều đó với một "giá tốt nhất đang chạy" là đủ: giá để bước vào ô kế = min(đang đi thẳng theo `d` tới ô hiện tại, vừa rẽ sang `d` tại ô hiện tại) + giá ô kế. Giá ô không âm nên không có chu trình âm phá vỡ thứ tự.
+- **Chuyển tầng:** rẽ tại ô `c` sang hướng `d` có giá bằng min của `arrive[e][c]` với mọi `e ≠ d`. Quay đầu cũng tính là rẽ và được phép.
+- Mỗi tầng O(4 · m · n), tổng O(k · m · n) ≈ 1,7 triệu bước.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên lưới như [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064).
+- Quy hoạch động theo tầng của một tài nguyên giới hạn (số lần rẽ, số điểm dừng), như [787. Cheapest Flights Within K Stops](#p0787).
+- Đường đi ngắn nhất với trọng số không âm.
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc theo tầng:
+
+```mermaid
+flowchart TD
+    L0["Tầng 0: từ góc, đi thẳng theo 4 hướng"] --> T1["Rẽ: ready[d][c] = min arrive[e][c], e khác d"]
+    T1 --> S1["Tầng 1: quét thẳng mọi hàng/cột theo từng hướng"]
+    S1 --> T2["Rẽ lần nữa"]
+    T2 --> S2["Tầng 2 ... tới tầng k"]
+    S2 --> A(["Đáp án = min arrive[d][đích]"])
+```
+
+Ví dụ `[[2,7,3],[1,4,5]]`, `k = 1`: đi xuống rồi rẽ phải:
+
+```mermaid
+flowchart LR
+    A["(0,0) giá 2"] -- "xuống, tầng 0" --> B["(1,0) tổng 3"]
+    B -- "rẽ phải: tầng 1" --> C["(1,1) tổng 7"]
+    C -- "thẳng" --> D["(1,2) tổng 12"]
+```
+
+Đi phải trước rồi rẽ xuống tốn `2 + 7 + 3 + 5 = 17`, đắt hơn, nên đáp án là 12.
+
+### Các bước giải
+
+1. Nếu lưới 1 x 1, trả về `grid[0][0]`.
+2. `arrive` toàn vô cực; `ready[d][góc] = grid[0][0]` cho cả bốn hướng.
+3. Với tầng 0..k: từ tầng 1 trở đi dựng lại `ready` từ `arrive`; với mỗi hướng, quét mọi hàng (hoặc cột) theo chiều đó, `run = min(arrive[d][c], ready[d][c])`, cập nhật `arrive[d][ô kế] = min(..., run + giá ô kế)`.
+4. Trả về min của `arrive[d][đích]`, hoặc `-1` nếu vẫn vô cực.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k · m · n), mỗi tầng quét lưới một số lần hằng.
+- **Bộ nhớ:** O(m · n) cho hai bảng 4 hướng.
+
+### Sau bài này bạn nên biết
+
+- Giới hạn "tối đa k lần X" thường gợi ý **quy hoạch động theo tầng X**, mỗi tầng giải bằng cấu trúc đơn giản hơn.
+- Đoạn thẳng một chiều trong lưới = quét tuyến tính với giá tốt nhất đang chạy, không cần hàng đợi ưu tiên.
+- Giữ `arrive` cộng dồn qua các tầng để có nghĩa "tối đa" chứ không phải "đúng" `k` lần rẽ.
+
+### Bài nâng cao gợi ý
+
+- [787. Cheapest Flights Within K Stops](#p0787): Bellman-Ford theo tầng với giới hạn số điểm dừng.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): thêm một chiều tài nguyên vào trạng thái BFS.
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368): chi phí khi đổi hướng, giải bằng BFS 0-1.
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064): quy hoạch động lưới cơ bản.
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [3286. Find a Safe Walk Through a Grid](#p3286) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [3341. Find Minimum Time to Reach Last Room I](#p3341) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+- [3342. Find Minimum Time to Reach Last Room II](#p3342) (Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path)
+
+---
+
+## <a id="p4122"></a>4122. Earliest Signal Activation Times
+
+**Độ khó:** Trung bình · **Tag:** Graph, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-signal-activation-times/) · [Lời giải 4 ngôn ngữ](../../medium/4122-earliest-signal-activation-times/)
+
+### Bài toán hỏi gì
+
+Trên một đồ thị có hướng với độ trễ dương trên mỗi cạnh, đỉnh 0 bật lúc thời điểm 0; mỗi đỉnh khi bật sẽ gửi một tín hiệu theo từng cạnh đi ra. Một đỉnh khác chỉ bật khi đã nhận tín hiệu từ đủ một số lượng đỉnh kề vào khác nhau. Tính thời điểm bật sớm nhất của mọi đỉnh (hoặc -1 nếu không bao giờ bật).
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng theo từng đơn vị thời gian. Độ trễ tới 10^9 nên không thể.
+- **Liên tưởng:** với yêu cầu bằng 1, thời điểm bật chính là **đường đi ngắn nhất** từ 0, tức Dijkstra ([743. Network Delay Time](#p0743)).
+- **Khác biệt:** đỉnh `v` không được "chốt" bởi tín hiệu đầu tiên mà bởi tín hiệu thứ `requiredSignals[v]`. Thời điểm bật = giá trị nhỏ thứ `k` trong các thời điểm tín hiệu đến.
+- **Câu hỏi then chốt:** làm sao biết khi nào đã thấy đủ `k` tín hiệu sớm nhất? Hãy đưa **từng sự kiện tín hiệu đến** `(thời điểm, đỉnh)` vào một heap nhỏ nhất. Sự kiện ra khỏi heap theo đúng thứ tự thời gian, nên sự kiện thứ `k` của `v` chính là thời điểm bật.
+- **Vì sao đúng:** độ trễ ≥ 1, nên mọi tín hiệu do một đỉnh bật muộn hơn gửi đi đều đến muộn hơn; không có gì "chen ngang" phía trước được nữa. Đây là bất biến giống hệt Dijkstra.
+- Mỗi đỉnh chỉ gửi một lần và giữa hai đỉnh có tối đa một cạnh, nên đếm sự kiện cũng là đếm số đỉnh kề vào khác nhau.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra và lý do nó cần trọng số không âm.
+- Heap (hàng đợi ưu tiên): `heapq` trong Python, `PriorityQueue` trong C#, tự viết heap nhị phân trong JS/TS.
+- Tư duy "mô phỏng theo sự kiện" (event-driven simulation).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: cạnh `0→1 (2)`, `1→2 (3)`, `0→2 (5)`, `2→3 (1)`, yêu cầu của đỉnh 2 là 2 tín hiệu.
+
+```mermaid
+sequenceDiagram
+    participant H as Heap sự kiện
+    participant N as Trạng thái đỉnh
+    Note over N: Đỉnh 0 bật lúc 0, đẩy (2, đỉnh 1) và (5, đỉnh 2)
+    H->>N: (2, đỉnh 1): đủ 1/1 nên bật lúc 2
+    Note over H: Đẩy (2 + 3 = 5, đỉnh 2)
+    H->>N: (5, đỉnh 2): mới 1/2
+    H->>N: (5, đỉnh 2): đủ 2/2 nên bật lúc 5
+    Note over H: Đẩy (6, đỉnh 3)
+    H->>N: (6, đỉnh 3): đủ 1/1 nên bật lúc 6
+```
+
+Xử lý một sự kiện:
+
+```mermaid
+flowchart TD
+    P["Lấy sự kiện sớm nhất (t, v)"] --> A{"v đã bật?"}
+    A -- "Rồi" --> P
+    A -- "Chưa" --> C["Tăng bộ đếm của v"]
+    C --> Q{"Bộ đếm = yêu cầu của v?"}
+    Q -- "Chưa" --> P
+    Q -- "Đủ" --> S["ans[v] = t<br/>đẩy (t + d, w) cho mỗi cạnh v → w"]
+    S --> P
+```
+
+Ở ví dụ 4 của đề, đỉnh 2 và 3 chờ lẫn nhau theo vòng tròn: không sự kiện nào tạo ra lần bật, heap cạn và cả hai giữ -1. Thuật toán tự xử lý trường hợp này, không cần phát hiện chu trình.
+
+### Các bước giải
+
+1. Lập danh sách kề đi ra. Đặt `ans[0] = 0`, đẩy `(delay, v)` cho mọi cạnh từ 0.
+2. Lặp khi heap còn phần tử: lấy `(t, v)` nhỏ nhất; bỏ qua nếu `v` đã bật (kể cả đỉnh 0).
+3. Tăng `received[v]`. Khi bằng `requiredSignals[v]`, gán `ans[v] = t` và đẩy `(t + d, w)` cho mỗi cạnh `v → w` tới đỉnh chưa bật.
+4. Đỉnh không bao giờ bật giữ giá trị -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + E) log E): mỗi cạnh sinh tối đa một sự kiện.
+- **Bộ nhớ:** O(n + E).
+
+### Sau bài này bạn nên biết
+
+- Dijkstra có thể tổng quát hóa: thay vì "lần đến đầu tiên chốt đỉnh", có thể là "lần đến thứ k chốt đỉnh", miễn là trọng số dương để thứ tự thời gian được bảo toàn.
+- Đưa **sự kiện** vào heap thay vì "khoảng cách tạm thời" giúp code rất gọn, không cần cập nhật giảm khóa.
+- Thời điểm có thể tới khoảng 10^14: dùng `long` trong C#; trong JS/TS vẫn chính xác vì nhỏ hơn 2^53.
+- Đỉnh 0 đã bật sẵn, mọi tín hiệu tới nó đều bị bỏ qua.
+
+### Bài nâng cao gợi ý
+
+- [743. Network Delay Time](#p0743): phiên bản yêu cầu một tín hiệu, Dijkstra thuần.
+- [2050. Parallel Courses III](#p2050): đỉnh chỉ bắt đầu khi **mọi** đỉnh trước đã xong, tức yêu cầu bằng bậc vào trên DAG.
+- [207. Course Schedule](#p0207): đếm bậc vào rồi "mở khóa" đỉnh khi đủ điều kiện, cùng tinh thần với bộ đếm tín hiệu.
+- [1976. Number of Ways to Arrive at Destination](#p1976): Dijkstra kèm thông tin phụ trên mỗi đỉnh.
+
+### Bài liên quan (cùng tag)
+
+- [4137. Sort Array Using Prefix Reversals II](#p4137) (Graph, Heap (Priority Queue), Shortest Path)
+- [743. Network Delay Time](#p0743) (Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Heap (Priority Queue), Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Heap (Priority Queue), Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p4135"></a>4135. Minimum Steps to Target Cell
+
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Bit Manipulation, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-steps-to-target-cell/) · [Lời giải 4 ngôn ngữ](../../medium/4135-minimum-steps-to-target-cell/)
+
+### Bài toán hỏi gì
+
+Mỗi ô của lưới lưu một mặt nạ 4 bit cho biết cạnh nào đang mở (1 lên, 2 phải, 4 xuống, 8 trái); hai ô kề nhau luôn thống nhất về cạnh chung. Ta chỉ được vào lưới từ ngoài qua một cạnh mở trên biên, và di chuyển giữa các ô qua cạnh mở; mỗi lần vào hoặc di chuyển tốn 1 bước. Tìm số bước ít nhất để tới ô đích, hoặc -1.
+
+### Cách nghĩ
+
+- Mọi bước đều tốn 1, nên đây là **đường đi ngắn nhất trên đồ thị không trọng số**: BFS.
+- **Điểm khác thường:** không có ô xuất phát cố định. Hãy tưởng tượng một đỉnh ảo "bên ngoài" nối với mọi ô biên có cạnh mở hướng ra ngoài, với chi phí 1. BFS từ đỉnh ảo đó tương đương với **BFS đa nguồn**: đưa tất cả các ô "cửa vào" vào hàng đợi ngay từ đầu với khoảng cách 1.
+- **Đọc cạnh từ mặt nạ bit:** đi theo hướng `d` được khi bit `d` của ô hiện tại bật và ô kề nằm trong lưới. Đề đảm bảo hai ô kề thống nhất, nên chỉ cần kiểm tra ô đang đứng.
+- Một ô biên là cửa vào khi bit trỏ ra ngoài bật: hàng 0 với bit lên, hàng cuối với bit xuống, cột 0 với bit trái, cột cuối với bit phải. Ô góc có thể có hai hướng ra ngoài; chỉ cần đưa vào hàng đợi một lần.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới và lý do BFS cho đường đi ngắn nhất khi mọi cạnh bằng nhau ([1091. Shortest Path in Binary Matrix](#p1091)).
+- BFS đa nguồn ([994. Rotting Oranges](#p0994)).
+- Kiểm tra bit bằng phép `&`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 1: lưới `[[3, 12, 0], [0, 3, 8]]`, đích `(1, 2)`. Chỉ ô `(0, 0)` có cạnh lên (bit 1) hướng ra ngoài:
+
+```mermaid
+flowchart LR
+    O(["Bên ngoài"]) -- "1 bước" --> A["(0,0) = 3<br/>lên, phải"]
+    A -- "phải" --> B["(0,1) = 12<br/>xuống, trái"]
+    B -- "xuống" --> C["(1,1) = 3<br/>lên, phải"]
+    C -- "phải" --> D(["(1,2) = 8<br/>đích, 4 bước"])
+```
+
+Xử lý một ô trong BFS:
+
+```mermaid
+flowchart TD
+    P["Lấy ô (r, c) khỏi hàng đợi"] --> L["Duyệt 4 hướng: bit 1, 2, 4, 8"]
+    L --> Q{"Bit bật và ô kề nằm trong lưới<br/>và chưa thăm?"}
+    Q -- "Có" --> S["dist kề = dist hiện tại + 1<br/>đưa vào hàng đợi"]
+    Q -- "Không" --> L
+```
+
+Ở ví dụ 2, mọi cạnh mở đều nối các ô với nhau, không cạnh nào hướng ra ngoài: hàng đợi ban đầu rỗng và đáp án là -1.
+
+### Các bước giải
+
+1. Với mỗi ô, kiểm tra bốn bit; nếu một bit bật và bước theo hướng đó ra khỏi lưới, gán khoảng cách 1 và đưa ô vào hàng đợi (dừng kiểm tra ô đó).
+2. Chạy BFS: lấy ô ra, với mỗi bit bật mà ô kề nằm trong lưới và chưa thăm, gán khoảng cách bằng hiện tại cộng 1 và đưa vào hàng đợi.
+3. Trả về khoảng cách của ô đích (-1 nếu chưa bao giờ tới).
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô vào hàng đợi tối đa một lần.
+- **Bộ nhớ:** O(m · n) cho mảng khoảng cách và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- "Nhiều điểm xuất phát cùng chi phí" = BFS đa nguồn, tương đương thêm một đỉnh nguồn ảo.
+- Mặt nạ bit là cách gọn để mô tả tường/cửa của ô; ánh xạ mỗi bit sang một vector `(dr, dc)`.
+- Lưu lưới 2 chiều thành chỉ số phẳng `r · n + c` giúp hàng đợi và mảng khoảng cách nhẹ hơn.
+
+### Bài nâng cao gợi ý
+
+- [1391. Check if There is a Valid Path in a Grid](#p1391): mỗi ô là một loại ống nối các hướng, cùng ý tưởng đọc hướng mở từ ô.
+- [1926. Nearest Exit from Entrance in Maze](#p1926): bài ngược lại, đi từ trong ra cửa gần nhất bằng BFS.
+- [994. Rotting Oranges](#p0994): BFS đa nguồn kinh điển trên lưới.
+- [1091. Shortest Path in Binary Matrix](#p1091): BFS đường đi ngắn nhất trên lưới.
+
+### Bài liên quan (cùng tag)
+
+- [864. Shortest Path to Get All Keys](#p0864) (Array, Bit Manipulation, Breadth-First Search, Matrix)
+- [1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](#p1284) (Array, Bit Manipulation, Breadth-First Search, Matrix)
+- [3568. Minimum Moves to Clean the Classroom](#p3568) (Array, Bit Manipulation, Breadth-First Search, Matrix)
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p4136"></a>4136. Minimum Operations to Make Array Palindromic
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Union Find · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/) · [Lời giải 4 ngôn ngữ](../../medium/4136-minimum-operations-to-make-array-palindromic/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác chọn một giá trị `x` và đổi **mọi** chỗ có `x` thành một giá trị `y`. Hỏi cần ít nhất bao nhiêu thao tác để mảng trở thành mảng đối xứng (palindrome).
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng: gặp cặp đối xứng khác nhau thì đổi một bên thành bên kia. Cách này dễ đếm sai, vì một lần đổi `x` ảnh hưởng tới mọi vị trí chứa `x`, có thể sửa luôn (hoặc làm hỏng) những cặp khác.
+- **Đổi góc nhìn:** đừng nghĩ theo vị trí, hãy nghĩ theo **giá trị**. Cặp vị trí `i` và `n - 1 - i` buộc hai giá trị `nums[i]` và `nums[n-1-i]` cuối cùng phải **bằng nhau**. Đó là một quan hệ "phải gộp làm một" giữa hai giá trị.
+- Vẽ đồ thị: đỉnh là giá trị, cạnh nối hai giá trị của mỗi cặp đối xứng. Mọi giá trị trong cùng một **thành phần liên thông** phải trở thành một giá trị duy nhất.
+- Một thao tác gộp hai giá trị hiện có thành một, nên số giá trị khác nhau trong một thành phần giảm nhiều nhất 1. Thành phần có `c` giá trị cần đúng `c - 1` thao tác (đổi hết về một giá trị đại diện).
+- Tổng `Σ (c - 1)` chính là **số lần hợp thành công** khi chạy Union-Find trên các cặp đối xứng. Thế là bài toán thành một vòng lặp với DSU.
+
+### Kiến thức cần có trước
+
+- Mảng đối xứng và hai con trỏ từ hai đầu.
+- Union-Find (DSU) với nén đường đi.
+- Ý tưởng "mỗi thao tác giảm số thành phần nhiều nhất 1", quen thuộc từ các bài đếm số cạnh cần thêm để đồ thị liên thông.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 3, 1, 4]`, các cặp đối xứng là `(1, 4)`, `(2, 1)`, `(3, 3)`:
+
+```mermaid
+flowchart LR
+    P1["cặp (1, 4)<br/>gộp 1 với 4<br/>ops = 1"] --> P2["cặp (2, 1)<br/>gộp 2 với nhóm {1, 4}<br/>ops = 2"]
+    P2 --> P3["cặp (3, 3)<br/>đã cùng nhóm<br/>ops giữ 2"]
+    P3 --> R(["Kết quả 2"])
+```
+
+Đồ thị giá trị tương ứng: một thành phần `{1, 2, 4}` (3 giá trị, cần 2 thao tác) và thành phần `{3}` (không cần gì).
+
+```mermaid
+flowchart TD
+    Q["Lấy cặp nums[i], nums[j]"] --> F{"find(a) == find(b)?"}
+    F -- "Bằng" --> SKIP["Không tốn thao tác"]
+    F -- "Khác" --> U["union(a, b)<br/>ops += 1"]
+    SKIP --> NX["i += 1, j -= 1"]
+    U --> NX
+    NX --> Q
+```
+
+### Các bước giải
+
+1. Đặt `i = 0`, `j = n - 1`, `ops = 0`; DSU lưu theo giá trị (bảng băm, vì giá trị tới `10^9`).
+2. Khi `i < j`: tìm gốc của `nums[i]` và `nums[j]`.
+3. Nếu khác gốc thì hợp lại và tăng `ops`.
+4. Dịch hai con trỏ vào trong; hết vòng thì trả về `ops`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·α(n)), mỗi cặp một lần `find`/`union`.
+- **Bộ nhớ:** O(n) cho bảng cha của DSU.
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác tác động lên **mọi bản sao của một giá trị**, hãy mô hình hoá theo giá trị chứ không theo vị trí.
+- "Các thứ phải bằng nhau" → thành phần liên thông; "số thao tác gộp tối thiểu" → `số phần tử - số thành phần`.
+- Nhớ dùng bảng băm cho DSU khi khoá là giá trị lớn, thay vì mảng.
+
+### Bài nâng cao gợi ý
+
+- [990. Satisfiability of Equality Equations](#p0990): cũng là gom các biến "phải bằng nhau" bằng DSU.
+- [1061. Lexicographically Smallest Equivalent String](#p1061): DSU trên chữ cái, chọn đại diện nhỏ nhất của mỗi nhóm.
+- [721. Accounts Merge](#p0721): gộp các nhóm qua phần tử chung, cùng kỹ thuật DSU theo khoá băm.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table)
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table)
+
+---
+
+## <a id="p4137"></a>4137. Sort Array Using Prefix Reversals II
+
+**Độ khó:** Khó · **Tag:** Array, Graph, Breadth-First Search, Shortest Path, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-array-using-prefix-reversals-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4137-sort-array-using-prefix-reversals-ii/)
+
+### Bài toán hỏi gì
+
+Mảng là một hoán vị của `0..n-1` với `n ≤ 8`. Có một số độ dài tiền tố được phép đảo ngược, mỗi độ dài có giá riêng. Tìm tổng chi phí nhỏ nhất để sắp xếp tăng dần, hoặc `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tìm một chiến lược tham lam kiểu "pancake sort" (đưa phần tử lớn nhất về cuối). Nhưng ở đây chỉ một số độ dài được phép và mỗi độ dài có giá khác nhau, nên không có công thức tham lam nào đảm bảo tối ưu, thậm chí có thể không sắp được.
+- **Nhìn vào ràng buộc:** `n ≤ 8` là gợi ý cực mạnh. Số hoán vị chỉ có `8! = 40320`. Ta hoàn toàn có thể coi **mỗi cách sắp xếp là một đỉnh** của đồ thị.
+- Mỗi phép đảo tiền tố là một **cạnh có trọng số dương** từ trạng thái này sang trạng thái khác. Câu hỏi "chi phí nhỏ nhất để đi từ trạng thái đầu tới trạng thái đã sắp xếp" chính là **đường đi ngắn nhất** → Dijkstra.
+- Nếu tất cả giá bằng nhau thì BFS là đủ; giá khác nhau nên cần hàng đợi ưu tiên.
+- Không tới được trạng thái đích ↔ các phép đảo được phép không sinh ra hoán vị cần thiết → trả về `-1`.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên.
+- Tìm kiếm trên không gian trạng thái (BFS/Dijkstra trên "đồ thị ẩn" không dựng sẵn).
+- Mã hoá trạng thái để làm khoá bảng băm (tuple, chuỗi, hoặc số nguyên ghép bit).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 2, 0, 1]`, cho phép đảo tiền tố độ dài 2, 3, 4 với giá 2, 3, 7. Một đoạn của đồ thị trạng thái:
+
+```mermaid
+flowchart LR
+    S["[3,2,0,1]<br/>dist 0"] -- "đảo 4, giá 7" --> A["[1,0,2,3]<br/>dist 7"]
+    S -- "đảo 2, giá 2" --> B["[2,3,0,1]<br/>dist 2"]
+    S -- "đảo 3, giá 3" --> C["[0,2,3,1]<br/>dist 3"]
+    A -- "đảo 2, giá 2" --> G(["[0,1,2,3]<br/>dist 9"])
+```
+
+Dijkstra lấy ra trạng thái rẻ nhất trước; khi trạng thái đã sắp xếp được lấy ra khỏi hàng đợi thì chi phí của nó là tối ưu.
+
+```mermaid
+flowchart TD
+    POP["Lấy (d, trạng thái) rẻ nhất"] --> GOAL{"Đã sắp xếp?"}
+    GOAL -- "Có" --> RET(["Trả về d"])
+    GOAL -- "Không" --> OLD{"d > dist đã biết?"}
+    OLD -- "Có" --> POP
+    OLD -- "Không" --> EXP["Thử mọi độ dài pre[k]:<br/>đảo tiền tố, nd = d + cost[k]"]
+    EXP --> RELAX["Nếu nd nhỏ hơn thì cập nhật và đẩy vào hàng đợi"]
+    RELAX --> POP
+```
+
+### Các bước giải
+
+1. Mã hoá trạng thái đầu; trạng thái đích là mảng đã sắp xếp.
+2. Chạy Dijkstra: hàng đợi ưu tiên theo chi phí, bảng `dist` theo trạng thái.
+3. Mỗi lần lấy ra một trạng thái, thử tất cả phép đảo được phép và nới lỏng.
+4. Gặp trạng thái đích thì trả về chi phí; hàng đợi rỗng thì trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n!·m·(n + log(n!·m))) với `m` số phép đảo; mỗi trạng thái mở rộng một lần, mỗi phép đảo tốn O(n).
+- **Bộ nhớ:** O(n!·n) cho bảng khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc rất nhỏ (`n ≤ 8`, `n ≤ 10`) thường mời bạn **duyệt toàn bộ không gian trạng thái**.
+- Bài "chi phí nhỏ nhất qua các phép biến đổi" = đường đi ngắn nhất trên đồ thị ẩn; trọng số khác nhau → Dijkstra, bằng nhau → BFS.
+- Mã hoá trạng thái gọn (3 bit mỗi phần tử) giúp bảng băm nhanh hơn nhiều so với chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [969. Pancake Sorting](02-hai-con-tro.md#p0969): đảo tiền tố tự do, chỉ cần một dãy thao tác bất kỳ, giải bằng tham lam.
+- [773. Sliding Puzzle](#p0773): BFS trên không gian các cách xếp của một bảng nhỏ.
+- [743. Network Delay Time](#p0743): Dijkstra cơ bản trên đồ thị cho sẵn.
+- [854. K-Similar Strings](#p0854): BFS trên không gian trạng thái với phép hoán đổi.
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Breadth-First Search, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Breadth-First Search, Heap (Priority Queue), Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Breadth-First Search, Heap (Priority Queue), Shortest Path)
+- [3286. Find a Safe Walk Through a Grid](#p3286) (Array, Breadth-First Search, Heap (Priority Queue), Shortest Path)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Shortest Path)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Heap (Priority Queue))

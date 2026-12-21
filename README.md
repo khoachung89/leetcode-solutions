@@ -16,12 +16,12 @@ Problem statements belong to LeetCode, so each write-up links to the problem ins
 
 | Difficulty | Solved |
 |---|---:|
-| Easy | 731 |
-| Medium | 1569 |
-| Hard | 756 |
-| **Total** | **3056** |
+| Easy | 759 |
+| Medium | 1640 |
+| Hard | 790 |
+| **Total** | **3189** |
 
-Covered so far: problems 1 to 4000. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
+Covered so far: problems 1 to 4151. Premium-only problems, and SQL or shell problems that have no Python/JS/TS/C# version, are skipped and listed at the end.
 
 ## Running the tests
 
@@ -3065,6 +3065,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 3960 | [Frequency Balance Subarray](medium/3960-frequency-balance-subarray/solution.md) | Medium | Array, Hash Table, Counting | Enumerate starts with frequency-of-frequency counts |
 | 3961 | [Maximize Sum of Device Ratings](medium/3961-maximize-sum-of-device-ratings/solution.md) | Medium | Array, Greedy, Sorting, Matrix | Greedy exchange argument with a single sink device |
 | 3962 | [Maximum Subarray Sum After at Most K Swaps](hard/3962-maximum-subarray-sum-after-at-most-k-swaps/solution.md) | Hard | Array, Hash Table, Greedy, Binary Indexed Tree, Sorting, Heap (Priority Queue), Ordered Set | Fenwick tree order statistics over value ranks |
+| 3963 | [Create Grid With Exactly One Path](easy/3963-create-grid-with-exactly-one-path/solution.md) | Easy |  | Construction: open first row and last column |
 | 3964 | [Minimum Lights to Illuminate a Road](medium/3964-minimum-lights-to-illuminate-a-road/solution.md) | Medium | Array, Prefix Sum | Difference array plus greedy covering |
 | 3965 | [Finish Time of Tasks I](medium/3965-finish-time-of-tasks-i/solution.md) | Medium | Array, Dynamic Programming, Tree, Depth-First Search | Post-order tree DP |
 | 3966 | [Count Good Integers in a Range](hard/3966-count-good-integers-in-a-range/solution.md) | Hard | Math, Dynamic Programming | Digit DP |
@@ -3086,6 +3087,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 3985 | [Palindromic Subarray Sum](hard/3985-palindromic-subarray-sum/solution.md) | Hard | Array, Binary Search, Hash Function, Prefix Sum | Manacher's algorithm with prefix sums |
 | 3986 | [Number of Elapsed Seconds Between Two Times](easy/3986-number-of-elapsed-seconds-between-two-times/solution.md) | Easy | Math, String | Convert to seconds since midnight |
 | 3987 | [Minimum Total Cost to Process All Elements](medium/3987-minimum-total-cost-to-process-all-elements/solution.md) | Medium | Array, Math, Simulation | Count operations from the total, then arithmetic series |
+| 3988 | [Create Grid With Exactly K Paths I](medium/3988-create-grid-with-exactly-k-paths-i/solution.md) | Medium | Array, Math, Matrix, Combinatorics | Construction: two-row strip |
 | 3989 | [Maximum Consistent Columns in a Grid](hard/3989-maximum-consistent-columns-in-a-grid/solution.md) | Hard | Array, Dynamic Programming, Matrix | Longest-chain DP over columns |
 | 3992 | [Rearrange String to Avoid Character Pair](easy/3992-rearrange-string-to-avoid-character-pair/solution.md) | Easy | Two Pointers, String, Sorting | Counting: y block, others, x block |
 | 3993 | [Maximum Value of an Alternating Sequence](medium/3993-maximum-value-of-an-alternating-sequence/solution.md) | Medium | Math, Greedy | Greedy zigzag: +m then -1 |
@@ -3096,6 +3098,137 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 3998 | [Transform Binary String Using Subsequence Sort](medium/3998-transform-binary-string-using-subsequence-sort/solution.md) | Medium | Array, Two Pointers, String, Greedy | Prefix-count dominance with late wildcards |
 | 3999 | [Minimum Number of String Groups Through Transformations](hard/3999-minimum-number-of-string-groups-through-transformations/solution.md) | Hard | Hash Table, Two Pointers, String | Canonical least rotation of even and odd parts |
 | 4000 | [Largest Integer With Given Digit Sum](easy/4000-largest-integer-with-given-digit-sum/solution.md) | Easy | Math, Greedy | Greedy: nines first |
+| 4001 | [Aggregate Two Time Series](medium/4001-aggregate-two-time-series/solution.md) | Medium | Array, Two Pointers | Two-pointer merge of sorted series |
+| 4002 | [Count Valid Sequences](medium/4002-count-valid-sequences/solution.md) | Medium | Math, Combinatorics | Complement counting with stars and bars |
+| 4003 | [Minimum Cost Path with Alternating Directions III](hard/4003-minimum-cost-path-with-alternating-directions-iii/solution.md) | Hard | Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path | Dijkstra on (cell, action parity) states |
+| 4006 | [Count Valid Prefixes](easy/4006-count-valid-prefixes/solution.md) | Easy | String, Counting | Running balance of zeros minus ones |
+| 4007 | [Widest Possible Fence](hard/4007-widest-possible-fence/solution.md) | Hard | Array, Hash Table, Counting, Enumeration | Enumerate value pairs, group by target sum |
+| 4008 | [Minimum Initial Strength to Defeat All Monsters](medium/4008-minimum-initial-strength-to-defeat-all-monsters/solution.md) | Medium | Array, Binary Search, Greedy, Prefix Sum | Difference array plus backward requirement scan |
+| 4009 | [Minimum Possible Maximum Waiting Time](hard/4009-minimum-possible-maximum-waiting-time/solution.md) | Hard | Array, Dynamic Programming, Memoization | Layered DP over fuel left and relative free times |
+| 4010 | [Maximize Pair Strength Using GCD](easy/4010-maximize-pair-strength-using-gcd/solution.md) | Easy | Array, Math, Enumeration, Number Theory | Enumerate pairs, product of gcd cofactors |
+| 4011 | [Count Subarrays With Even Odd Ratio I](medium/4011-count-subarrays-with-even-odd-ratio-i/solution.md) | Medium | Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Prefix Sum | Weighted prefix sums, count non-increasing pairs with a Fenwick tree |
+| 4012 | [Count of Unfinished Tasks After Each Shift](medium/4012-count-of-unfinished-tasks-after-each-shift/solution.md) | Medium | Array, Binary Search, Prefix Sum | Prefix sums plus binary search on work done |
+| 4013 | [Count Subarrays With Even Odd Ratio II](hard/4013-count-subarrays-with-even-odd-ratio-ii/solution.md) | Hard | Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Prefix Sum | Weighted prefix sums, count non-increasing pairs with a Fenwick tree |
+| 4014 | [Minimum Total Price After Applying Discounts](medium/4014-minimum-total-price-after-applying-discounts/solution.md) | Medium | Array, Two Pointers, Greedy, Sorting | Sort both, pair largest with largest |
+| 4015 | [Weighted Sum of a Tree](medium/4015-weighted-sum-of-a-tree/solution.md) | Medium | Array, Tree, Depth-First Search | BFS depths from a parent array, then one weighted sum |
+| 4016 | [Maximum Area of Two Non-Overlapping Square Submatrices](medium/4016-maximum-area-of-two-non-overlapping-square-submatrices/solution.md) | Medium | Array, Binary Search, Dynamic Programming, Matrix | Square DP + bounding box of corners |
+| 4017 | [Peaks in Array II](hard/4017-peaks-in-array-ii/solution.md) | Hard | Array, Divide and Conquer, Segment Tree | Segment tree with pair-count merge |
+| 4020 | [Elevator Requests I](easy/4020-elevator-requests-i/solution.md) | Easy | Array, Simulation | Simulation |
+| 4021 | [Minimum Operations to Make a Rotated Palindrome I](medium/4021-minimum-operations-to-make-a-rotated-palindrome-i/solution.md) | Medium | Math, String, Enumeration | Enumerate rotations |
+| 4022 | [K-th Digit in Infinite String](medium/4022-k-th-digit-in-infinite-string/solution.md) | Medium | Math, Binary Search | Digit-length counting |
+| 4023 | [Elevator Requests II](hard/4023-elevator-requests-ii/solution.md) | Hard | Array, Dynamic Programming, Sorting | Interval DP on a line |
+| 4024 | [Nearest Available Drone](easy/4024-nearest-available-drone/solution.md) | Easy | Array, Enumeration | Linear scan |
+| 4025 | [Minimize the Maximum Waiting Time at Synchronized Traffic Lights](medium/4025-minimize-the-maximum-waiting-time-at-synchronized-traffic-lights/solution.md) | Medium | Array, Greedy | Greedy: longest green |
+| 4026 | [Maximum Gap Between Stations](medium/4026-maximum-gap-between-stations/solution.md) | Medium | Two Pointers, String, Greedy | Greedy leftmost / rightmost matching |
+| 4027 | [Elevator Requests III](hard/4027-elevator-requests-iii/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Sorting, Bitmask | Bitmask DP over orders |
+| 4030 | [Check ASCII Palindromic](easy/4030-check-ascii-palindromic/solution.md) | Easy | Two Pointers, String, Bit Manipulation | Two pointers + bit reversal |
+| 4031 | [Find All Numbers Disappeared in an Array II](medium/4031-find-all-numbers-disappeared-in-an-array-ii/solution.md) | Medium | Array, Binary Search, Sorting | Presence array scan |
+| 4032 | [Longest Subarray With at Most K Distinct Prime Factors](medium/4032-longest-subarray-with-at-most-k-distinct-prime-factors/solution.md) | Medium | Array, Hash Table, Math, Sliding Window, Number Theory | Sliding window + SPF sieve |
+| 4033 | [Valid K-Unique Subarrays I](hard/4033-valid-k-unique-subarrays-i/solution.md) | Hard | Array, Hash Table, Bit Manipulation, Binary Indexed Tree, Segment Tree, Sliding Window, Hash Function, Prefix Sum | Offline BIT distinct count plus XOR-hash parity check |
+| 4034 | [Minimum Bishop Moves to Reach Target](medium/4034-minimum-bishop-moves-to-reach-target/solution.md) | Medium | Array, Math | Square colour and diagonal case analysis |
+| 4035 | [Maximum Valid Split Positions I](medium/4035-maximum-valid-split-positions-i/solution.md) | Medium | Array, Math, Enumeration, Number Theory | Try every removal with prefix and suffix gcd |
+| 4036 | [Lexicographically Largest String After Pair Transformations](medium/4036-lexicographically-largest-string-after-pair-transformations/solution.md) | Medium | Array, String, Greedy, Bit Manipulation | Greedy binary decomposition capped at z |
+| 4037 | [Maximum Valid Split Positions II](hard/4037-maximum-valid-split-positions-ii/solution.md) | Hard | Array, Math, Enumeration, Number Theory | Prefix/suffix gcd with binary search on a sparse table |
+| 4038 | [Count Integers Appearing in a Single Block](easy/4038-count-integers-appearing-in-a-single-block/solution.md) | Easy | Array, Hash Table, Counting | First/last occurrence span versus count |
+| 4039 | [Sum of Decoded Numbers](medium/4039-sum-of-decoded-numbers/solution.md) | Medium | Array, Math, Simulation | Digit split plus fast modular exponentiation |
+| 4040 | [Minimum Operations to Form Subset Sum I](medium/4040-minimum-operations-to-form-subset-sum-i/solution.md) | Medium | Array, Dynamic Programming | Group knapsack over reachable values |
+| 4041 | [Minimum Operations to Form Subset Sum II](hard/4041-minimum-operations-to-form-subset-sum-ii/solution.md) | Hard | Array, Dynamic Programming | Group knapsack over halve-then-double values |
+| 4043 | [Count Rotations With Exactly K Equal Adjacent Pairs](easy/4043-count-rotations-with-exactly-k-equal-adjacent-pairs/solution.md) | Easy | String, Sliding Window, Enumeration | Cyclic equal-pair count minus the cut pair |
+| 4044 | [Count Good Cyclic Rotations](medium/4044-count-good-cyclic-rotations/solution.md) | Medium | Array, Sliding Window, Prefix Sum | Sliding window over the circular array |
+| 4045 | [Count Robot Groups](medium/4045-count-robot-groups/solution.md) | Medium | Array, Stack, Monotonic Stack | Right-to-left monotonic stack with exact catch-up times |
+| 4046 | [Minimum Cost Path With At Most K Turns](hard/4046-minimum-cost-path-with-at-most-k-turns/solution.md) | Hard | Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path | Layered DP by turns with straight-line sweeps |
+| 4048 | [Count Values With Equally Spaced Occurrences I](easy/4048-count-values-with-equally-spaced-occurrences-i/solution.md) | Easy | Array, Hash Table | Group indices by value |
+| 4049 | [Count Values With Equally Spaced Occurrences II](medium/4049-count-values-with-equally-spaced-occurrences-ii/solution.md) | Medium | Array, Hash Table | Hash map of last index and gap |
+| 4050 | [Minimum Days to Score Exactly N Points](medium/4050-minimum-days-to-score-exactly-n-points/solution.md) | Medium | Math, Dynamic Programming | Unbounded knapsack over triangular numbers |
+| 4051 | [Count Subarrays with Distant Sums](hard/4051-count-subarrays-with-distant-sums/solution.md) | Hard | Array, Binary Search, Binary Indexed Tree, Segment Tree, Prefix Sum | Prefix sums with a Fenwick tree over ranks |
+| 4052 | [Cyclically Shift Rows and Columns](easy/4052-cyclically-shift-rows-and-columns/solution.md) | Easy | Array, Matrix, Simulation | Index arithmetic modulo n |
+| 4053 | [Minimum Operations to Make Every Element Palindromic](medium/4053-minimum-operations-to-make-every-element-palindromic/solution.md) | Medium | Array, Binary Search | Precomputed palindromes split by parity + binary search |
+| 4054 | [Count Shadow Pairs I](medium/4054-count-shadow-pairs-i/solution.md) | Medium | Array, Stack, Monotonic Stack | Next smaller element with a monotonic stack |
+| 4055 | [Count Shadow Pairs II](hard/4055-count-shadow-pairs-ii/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
+| 4056 | [Number of Intersecting Interval Pairs I](easy/4056-number-of-intersecting-interval-pairs-i/solution.md) | Easy | Array, Binary Search, Sorting, Enumeration | Check every pair |
+| 4057 | [Number of Intersecting Interval Pairs II](medium/4057-number-of-intersecting-interval-pairs-ii/solution.md) | Medium | Array, Binary Search, Sorting | Complement counting with sorted starts |
+| 4058 | [Maximum Pulse Value After One Subarray Rotation](medium/4058-maximum-pulse-value-after-one-subarray-rotation/solution.md) | Medium | Array, Dynamic Programming, Prefix Sum | Delta formula with prefix sums and running maxima by parity |
+| 4059 | [Lexicographically Largest Power Array](hard/4059-lexicographically-largest-power-array/solution.md) | Hard | Array, Greedy, Bit Manipulation | Greedy block refinement from the highest bit |
+| 4061 | [Minimum Queen Moves to Reach Target](easy/4061-minimum-queen-moves-to-reach-target/solution.md) | Easy | Array, Math | Case analysis on row, column and diagonal |
+| 4062 | [Transform Array Using Pair Operations](medium/4062-transform-array-using-pair-operations/solution.md) | Medium | Array, Brainteaser | Invariant: the total sum is preserved |
+| 4063 | [Longest Subarray Divisible by K with At Most One Negation I](medium/4063-longest-subarray-divisible-by-k-with-at-most-one-negation-i/solution.md) | Medium | Array, Hash Table, Prefix Sum | Prefix sums with a set of doubled residues |
+| 4064 | [Longest Subarray Divisible by K with At Most One Negation II](hard/4064-longest-subarray-divisible-by-k-with-at-most-one-negation-ii/solution.md) | Hard | Array, Hash Table, Binary Search, Prefix Sum | Prefix residues: first/last occurrence plus next-position search |
+| 4065 | [Rearrange Array by Removing Distinct Values](easy/4065-rearrange-array-by-removing-distinct-values/solution.md) | Easy | Array, Hash Table, Sorting, Heap (Priority Queue), Simulation, Counting, Ordered Set | Counting, then round-by-round output |
+| 4066 | [Maximum Equal Adjacent Pairs After at Most One Replacement](medium/4066-maximum-equal-adjacent-pairs-after-at-most-one-replacement/solution.md) | Medium | Array, Hash Table, Counting | Count adjacent unordered value pairs |
+| 4067 | [Longest Subarray With Restricted Pair Sums](medium/4067-longest-subarray-with-restricted-pair-sums/solution.md) | Medium | Array, Hash Table, Sliding Window | Sliding window with an incremental count of bad value pairs |
+| 4068 | [Maximize Meeting Earnings with Idle Gaps](hard/4068-maximize-meeting-earnings-with-idle-gaps/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting | DP over meetings sorted by end with prefix max and binary search |
+| 4070 | [Minimum Rotations to Dial a Number I](easy/4070-minimum-rotations-to-dial-a-number-i/solution.md) | Easy |  | Circular distance simulation |
+| 4071 | [Minimum Rotations to Dial a Number II](medium/4071-minimum-rotations-to-dial-a-number-ii/solution.md) | Medium |  | Suffix reversal changes only one boundary cost |
+| 4072 | [Maximum Alternating Subarray Sum With One Deletion](medium/4072-maximum-alternating-subarray-sum-with-one-deletion/solution.md) | Medium |  | State DP: last sign and whether the deletion is used |
+| 4073 | [Count Good Strings](hard/4073-count-good-strings/solution.md) | Hard |  | Odd-run compositions are Fibonacci; fast doubling |
+| 4074 | [Maximum Product Pair With Target Sum](easy/4074-maximum-product-pair-with-target-sum/solution.md) | Easy |  | Hash map of value to first index |
+| 4075 | [Longest Resilient Subarray I](medium/4075-longest-resilient-subarray-i/solution.md) | Medium |  | Equal residues within runs; length step k / gcd(r, k) |
+| 4076 | [Longest Resilient Subarray II](medium/4076-longest-resilient-subarray-ii/solution.md) | Medium | Array, Math, Number Theory | Runs of equal residues mod k |
+| 4077 | [Minimize Inversions in a Prefix Tree](hard/4077-minimize-inversions-in-a-prefix-tree/solution.md) | Hard | Array, String, Trie, Dynamic Programming, Bitmask, Sorting | Trie + bitmask DP over child orders |
+| 4078 | [Three Fibonacci Sum](easy/4078-three-fibonacci-sum/solution.md) | Easy | Math | Sliding window over Fibonacci numbers |
+| 4079 | [Prime Subset Selection I](medium/4079-prime-subset-selection-i/solution.md) | Medium | Math, Greedy, Number Theory | Sieve + take the smallest primes |
+| 4080 | [Design Bus Seat Booking System](medium/4080-design-bus-seat-booking-system/solution.md) | Medium | Hash Table, String, Design | Per-seat cost bookkeeping |
+| 4081 | [Prime Subset Selection II](hard/4081-prime-subset-selection-ii/solution.md) | Hard | Math, Dynamic Programming, Number Theory | Suffix subset-sum DP + greedy rebuild |
+| 4083 | [Minimum Deletions to Make Array Sharp](easy/4083-minimum-deletions-to-make-array-sharp/solution.md) | Easy | Array, Greedy, Bit Manipulation | Count equal neighbours |
+| 4084 | [Last Visited Cell in a Directional Grid](medium/4084-last-visited-cell-in-a-directional-grid/solution.md) | Medium | Array, Matrix, Simulation | Simulation with a visited grid |
+| 4085 | [Find Root of a Colored Tree](medium/4085-find-root-of-a-colored-tree/solution.md) | Medium | Tree, Graph | Orient every edge by the colour step |
+| 4086 | [Minimum Interval Selection to Cover Target Intervals](hard/4086-minimum-interval-selection-to-cover-target-intervals/solution.md) | Hard | Array, Greedy, Sorting | Merge targets + greedy furthest reach |
+| 4088 | [Difference Between Peaks and Valleys](easy/4088-difference-between-peaks-and-valleys/solution.md) | Easy | Array | Single pass |
+| 4089 | [Count Subarrays With Loose Bounds](medium/4089-count-subarrays-with-loose-bounds/solution.md) | Medium | Array, Math | Count runs of in-range values |
+| 4090 | [Count Magical Substring Pairs I](medium/4090-count-magical-substring-pairs-i/solution.md) | Medium | Hash Table, String, Counting | Distinct-count buckets per split point |
+| 4091 | [Count Magical Substring Pairs II](hard/4091-count-magical-substring-pairs-ii/solution.md) | Hard |  | Per-split distinct-count histograms from last/next occurrences |
+| 4092 | [Binary Digit Score](easy/4092-binary-digit-score/solution.md) | Easy |  | Popcount and a case split |
+| 4093 | [Maximize Sum After At Most K Digit Rearrangements](medium/4093-maximize-sum-after-at-most-k-digit-rearrangements/solution.md) | Medium |  | Greedy: take the k largest rearrangement gains |
+| 4094 | [Count Frequency Staircase Subarrays I](medium/4094-count-frequency-staircase-subarrays-i/solution.md) | Medium |  | Enumerate starts, track how many values match their rank |
+| 4095 | [Count Frequency Staircase Subarrays II](hard/4095-count-frequency-staircase-subarrays-ii/solution.md) | Hard |  | Triangular lengths with occurrence-index windows |
+| 4097 | [Minimum Value of Merged Integers](easy/4097-minimum-value-of-merged-integers/solution.md) | Easy |  | Simulation with string concatenation |
+| 4098 | [Minimize the Maximum Value of GCD-Connected Array](medium/4098-minimize-the-maximum-value-of-gcd-connected-array/solution.md) | Medium | Math, Greedy, Number Theory | Parity steps and the smallest prime factor |
+| 4099 | [Minimum Operations to Sort With Locked Indices](medium/4099-minimum-operations-to-sort-with-locked-indices/solution.md) | Medium | Array, Divide and Conquer, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Merge Sort | Forced unlocks plus inversion count (Fenwick tree) |
+| 4100 | [Minimum Cost Path With Even XOR Parity](hard/4100-minimum-cost-path-with-even-xor-parity/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search | Tree DP on popcount parity of downward paths |
+| 4102 | [Count Valid Substrings I](medium/4102-count-valid-substrings-i/solution.md) | Medium | String, Enumeration | Count by right end after the last forbidden occurrence |
+| 4103 | [Remove Elements by Type and Color](medium/4103-remove-elements-by-type-and-color/solution.md) | Medium | Array, Stack | Stack of runs (confluent removal) |
+| 4104 | [Count Valid Substrings II](medium/4104-count-valid-substrings-ii/solution.md) | Medium | Hash Table, String, Enumeration | Greedy latest a-b-c chain per right end |
+| 4105 | [Repeated String Match II](hard/4105-repeated-string-match-ii/solution.md) | Hard | Math, String, String Matching, Number Theory | Offsets into the period, checked over one lcm |
+| 4106 | [Find Mismatched Segments Between Two Strings](medium/4106-find-mismatched-segments-between-two-strings/solution.md) | Medium | String | Linear scan over maximal runs |
+| 4107 | [Count Valid Suffix Sorts I](medium/4107-count-valid-suffix-sorts-i/solution.md) | Medium | Array, Hash Table, Counting | Common prefix plus sorted-suffix bound |
+| 4108 | [Minimum Cost to Make Red Nodes Connected](medium/4108-minimum-cost-to-make-red-nodes-connected/solution.md) | Medium | String, Dynamic Programming, Tree, Depth-First Search | Tree DP over the topmost red node |
+| 4109 | [Count Valid Suffix Sorts II](hard/4109-count-valid-suffix-sorts-ii/solution.md) | Hard | Array, Hash Table, Sliding Window, Rolling Hash, String Matching, Counting, Hash Function | Z-function, sliding multiset and run starts |
+| 4111 | [Count Consistent Subarrays I](easy/4111-count-consistent-subarrays-i/solution.md) | Easy |  | All subarrays with running AND and min |
+| 4112 | [Maximize Score After Zeroing Subtrees](medium/4112-maximize-score-after-zeroing-subtrees/solution.md) | Medium |  | Tree DP: drop the weakest child |
+| 4113 | [Game of Divisible Sums](medium/4113-game-of-divisible-sums/solution.md) | Medium |  | Minimax DP on the score difference |
+| 4114 | [Count Consistent Subarrays II](hard/4114-count-consistent-subarrays-ii/solution.md) | Hard |  | Distinct AND values per right end plus last occurrence |
+| 4116 | [Assign Umbrella on Rainy Days](easy/4116-assign-umbrella-on-rainy-days/solution.md) | Easy |  | Day-by-day simulation with two counters |
+| 4117 | [Minimum Range After Sum Operations](medium/4117-minimum-range-after-sum-operations/solution.md) | Medium |  | Invariant after the first move |
+| 4118 | [Minimum Operations to Make Mountain Array I](medium/4118-minimum-operations-to-make-mountain-array-i/solution.md) | Medium |  | Value DP from both ends, meet at the peak |
+| 4119 | [Minimum Set Bits in a Valid Integer](hard/4119-minimum-set-bits-in-a-valid-integer/solution.md) | Hard |  | Window ANDs plus subset-sum (SOS) over bit masks |
+| 4120 | [Count Dominant Elements](easy/4120-count-dominant-elements/solution.md) | Easy |  | Single pass, compare without division |
+| 4121 | [Minimum Cost to Make All Array Elements Equal](medium/4121-minimum-cost-to-make-all-array-elements-equal/solution.md) | Medium | Array, Greedy | Keep the longest usable run of equal values |
+| 4122 | [Earliest Signal Activation Times](medium/4122-earliest-signal-activation-times/solution.md) | Medium | Graph, Heap (Priority Queue), Shortest Path | Dijkstra over arrival events, counting signals per node |
+| 4123 | [Minimum Cost to Delete Array](hard/4123-minimum-cost-to-delete-array/solution.md) | Hard | Array, Greedy | Nested deletions: pick an even number of interior endpoints |
+| 4125 | [Find the Mirror Exception](easy/4125-find-the-mirror-exception/solution.md) | Easy | Array, Hash Table, Math | Hash set lookup of each reversed value |
+| 4126 | [Count Valid K-Distance Strings](medium/4126-count-valid-k-distance-strings/solution.md) | Medium | Math, Combinatorics | Product rule: 26^k * 25^(n-k) with fast power |
+| 4127 | [Maximum Billboard Revenue](medium/4127-maximum-billboard-revenue/solution.md) | Medium | Array, Binary Search, Dynamic Programming | Prefix and suffix DP, then try each digital city |
+| 4128 | [Weighted Range Sum Queries](hard/4128-weighted-range-sum-queries/solution.md) | Hard | Array, Binary Indexed Tree, Segment Tree | Two Fenwick trees: sum of a[i] and sum of i * a[i] |
+| 4130 | [Time Needed to Receive Candy](medium/4130-time-needed-to-receive-candy/solution.md) | Medium | Math, Simulation | Simulate each bag with spill-over between the two queues |
+| 4131 | [Decrypt the Message](medium/4131-decrypt-the-message/solution.md) | Medium | String | Split tokens, shift letters back by key mod 26 |
+| 4132 | [Valid Prefix Sum Rearrangement](medium/4132-valid-prefix-sum-rearrangement/solution.md) | Medium | Array, Greedy, Sorting, Prefix Sum | Sort ascending, then fix the one prefix that hits k with a swap |
+| 4133 | [Longest Mirror Subsequence](hard/4133-longest-mirror-subsequence/solution.md) | Hard | Array, Dynamic Programming | Prefix and suffix (count, sum) reachability, then try every split |
+| 4134 | [K-Step Array Simulation](easy/4134-k-step-array-simulation/solution.md) | Easy | Array, Simulation | Step-by-step simulation with a fresh copy per step |
+| 4135 | [Minimum Steps to Target Cell](medium/4135-minimum-steps-to-target-cell/solution.md) | Medium | Array, Breadth-First Search, Bit Manipulation, Matrix | Multi-source BFS from every open boundary side |
+| 4136 | [Minimum Operations to Make Array Palindromic](medium/4136-minimum-operations-to-make-array-palindromic/solution.md) | Medium | Array, Hash Table, Union Find | Union-find over mirrored value pairs |
+| 4137 | [Sort Array Using Prefix Reversals II](hard/4137-sort-array-using-prefix-reversals-ii/solution.md) | Hard | Array, Graph, Breadth-First Search, Shortest Path, Heap (Priority Queue) | Dijkstra over permutations |
+| 4139 | [Longest Subsequence With Prime Differences I](easy/4139-longest-subsequence-with-prime-differences-i/solution.md) | Easy | Array, Math, Dynamic Programming, Number Theory | O(n^2) DP over index gaps |
+| 4140 | [Count Pairs With Equal Digit Sum and Index Gap](medium/4140-count-pairs-with-equal-digit-sum-and-index-gap/solution.md) | Medium | Array, Hash Table, Math, Counting | Sliding counter of digit sums |
+| 4141 | [Longest Subsequence With Prime Differences II](medium/4141-longest-subsequence-with-prime-differences-ii/solution.md) | Medium | Array, Math, Dynamic Programming, Number Theory | Sieve plus O(n^2) DP |
+| 4142 | [Smallest Balanced Split Queries](hard/4142-smallest-balanced-split-queries/solution.md) | Hard | Hash Table, String, Prefix Sum | Monotone balance at first/last occurrences |
+| 4144 | [Sum of Subarray Extremum Ratios I](easy/4144-sum-of-subarray-extremum-ratios-i/solution.md) | Easy | Array, Math, Enumeration | Enumerate subarrays with running max/min |
+| 4145 | [Count Subarrays With Exactly Two Equal Endpoints](medium/4145-count-subarrays-with-exactly-two-equal-endpoints/solution.md) | Medium | Array, Hash Table, Counting | Count consecutive equal-value pairs |
+| 4146 | [Maximum Score With Switching and Decay Penalties I](medium/4146-maximum-score-with-switching-and-decay-penalties-i/solution.md) | Medium | Array, Dynamic Programming | DP over state and run length |
+| 4147 | [Sum of Subarray Extremum Ratios II](hard/4147-sum-of-subarray-extremum-ratios-ii/solution.md) | Hard | Array, Math, Divide and Conquer, Prefix Sum | Divide and conquer with prefix sums |
+| 4148 | [Total Character Score](easy/4148-total-character-score/solution.md) | Easy | Hash Table, String, Counting | Count letters, cap by limit |
+| 4149 | [Sum of Subarray Extremum Ratios III](medium/4149-sum-of-subarray-extremum-ratios-iii/solution.md) | Medium | Array, Math, Counting | Count subarrays inside equal runs |
+| 4150 | [Count Good Arrays](medium/4150-count-good-arrays/solution.md) | Medium | Array, Dynamic Programming | DP over the last value |
+| 4151 | [Sum of Subarray Extremum Ratios IV](hard/4151-sum-of-subarray-extremum-ratios-iv/solution.md) | Hard | Array, Math, Monotonic Stack, Union Find | Min contribution, harmonic thresholds, offline DSU |
 
 ## Skipped
 
@@ -4043,3 +4176,23 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 3973 | [Distinct Gate Paths to LCA](https://leetcode.com/problems/distinct-gate-paths-to-lca/) | Hard | Premium only |
 | 3990 | [Create Grid With Exactly K Paths II](https://leetcode.com/problems/create-grid-with-exactly-k-paths-ii/) | Hard | Premium only |
 | 3991 | [Sort Array Using Prefix Reversals](https://leetcode.com/problems/sort-array-using-prefix-reversals/) | Medium | Premium only |
+| 4004 | [Minimum Moves to Balance Circular Array II](https://leetcode.com/problems/minimum-moves-to-balance-circular-array-ii/) | Hard | Premium only |
+| 4005 | [Minimum Operations to Make Array Equal III](https://leetcode.com/problems/minimum-operations-to-make-array-equal-iii/) | Hard | Premium only |
+| 4018 | [Total Sum of Interaction Cost in Tree Groups II](https://leetcode.com/problems/total-sum-of-interaction-cost-in-tree-groups-ii/) | Hard | Premium only |
+| 4019 | [Merge Close Characters II](https://leetcode.com/problems/merge-close-characters-ii/) | Medium | Premium only |
+| 4028 | [Minimum Operations to Make a Rotated Palindrome II](https://leetcode.com/problems/minimum-operations-to-make-a-rotated-palindrome-ii/) | Hard | Premium only |
+| 4029 | [Elevator Requests IV](https://leetcode.com/problems/elevator-requests-iv/) | Hard | Premium only |
+| 4042 | [Valid K-Unique Subarrays II](https://leetcode.com/problems/valid-k-unique-subarrays-ii/) | Hard | Premium only |
+| 4047 | [Minimum Operations to Make XOR of All Elements Zero](https://leetcode.com/problems/minimum-operations-to-make-xor-of-all-elements-zero/) | Hard | Premium only |
+| 4060 | [Count Evenly Good Integers](https://leetcode.com/problems/count-evenly-good-integers/) | Hard | Premium only |
+| 4069 | [Best Time to Buy and Sell Stock with Cooldown II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown-ii/) | Medium | Premium only |
+| 4082 | [Minimum Operations to Stabilize a Binary Tree](https://leetcode.com/problems/minimum-operations-to-stabilize-a-binary-tree/) | Hard | Premium only |
+| 4087 | [Maximum Subarray Sum of Fixed Length After at Most K Swaps](https://leetcode.com/problems/maximum-subarray-sum-of-fixed-length-after-at-most-k-swaps/) | Medium | Premium only |
+| 4096 | [Simulate Bomb Explosions and Falling Boxes](https://leetcode.com/problems/simulate-bomb-explosions-and-falling-boxes/) | Medium | Premium only |
+| 4101 | [Find All Numbers Disappeared in an Array III](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array-iii/) | Medium | Premium only |
+| 4110 | [Find the Maximum Length of Valid Subsequence III](https://leetcode.com/problems/find-the-maximum-length-of-valid-subsequence-iii/) | Medium | Premium only |
+| 4115 | [Sum of Compatible Numbers in Range II](https://leetcode.com/problems/sum-of-compatible-numbers-in-range-ii/) | Hard | Premium only |
+| 4124 | [Minimum Operations to Make Mountain Array II](https://leetcode.com/problems/minimum-operations-to-make-mountain-array-ii/) | Hard | Premium only |
+| 4129 | [Count K-Products in Range](https://leetcode.com/problems/count-k-products-in-range/) | Hard | Premium only |
+| 4138 | [Minimum Operations to Achieve at Least K Peaks II](https://leetcode.com/problems/minimum-operations-to-achieve-at-least-k-peaks-ii/) | Hard | Premium only |
+| 4143 | [Minimum Moves to Reach Target With a Pawn](https://leetcode.com/problems/minimum-moves-to-reach-target-with-a-pawn/) | Hard | Premium only |

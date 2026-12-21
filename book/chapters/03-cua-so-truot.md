@@ -154,6 +154,10 @@ flowchart TD
 | 3835 | [Count Subarrays With Cost Less Than or Equal to K](#p3835) | Trung bình | Sliding window with monotonic max and min deques |
 | 3859 | [Count Subarrays With K Distinct Integers](#p3859) | Khó | Two sliding windows for exactly k distinct plus a lazy min-heap of m-th-last positions |
 | 3969 | [Valid Subarrays With Matching Sum Digits I](#p3969) | Trung bình | Enumerate all subarrays with running sums |
+| 4032 | [Longest Subarray With at Most K Distinct Prime Factors](#p4032) | Trung bình | Sliding window + SPF sieve |
+| 4043 | [Count Rotations With Exactly K Equal Adjacent Pairs](#p4043) | Dễ | Cyclic equal-pair count minus the cut pair |
+| 4044 | [Count Good Cyclic Rotations](#p4044) | Trung bình | Sliding window over the circular array |
+| 4067 | [Longest Subarray With Restricted Pair Sums](#p4067) | Trung bình | Sliding window with an incremental count of bad value pairs |
 
 ---
 
@@ -1696,8 +1700,8 @@ Lưu ý thứ tự: **tra trước, ghi sau**, để không ghép một tiền t
 - [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [2875. Minimum Size Subarray in Infinite Array](#p2875) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [3969. Valid Subarrays With Matching Sum Digits I](#p3969) (Array, Hash Table, Prefix Sum, Sliding Window)
+- [4033. Valid K-Unique Subarrays I](18-mang-cong-don-va-cay-fenwick.md#p4033) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
-- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 
 ---
 
@@ -1868,9 +1872,9 @@ flowchart LR
 - [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Hash Table, Sliding Window)
 - [3679. Minimum Discards to Balance Inventory](#p3679) (Array, Counting, Hash Table, Sliding Window)
 - [3859. Count Subarrays With K Distinct Integers](#p3859) (Array, Counting, Hash Table, Sliding Window)
+- [4109. Count Valid Suffix Sorts II](04-xu-ly-chuoi.md#p4109) (Array, Counting, Hash Table, Sliding Window)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
 
 ---
 
@@ -6401,8 +6405,8 @@ flowchart LR
 - [1248. Count Number of Nice Subarrays](#p1248) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [3969. Valid Subarrays With Matching Sum Digits I](#p3969) (Array, Hash Table, Prefix Sum, Sliding Window)
+- [4033. Valid K-Unique Subarrays I](18-mang-cong-don-va-cay-fenwick.md#p4033) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
-- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 
 ---
 
@@ -9498,9 +9502,9 @@ flowchart LR
 - [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Hash Table, Sliding Window)
 - [992. Subarrays with K Different Integers](#p0992) (Array, Counting, Hash Table, Sliding Window)
 - [3859. Count Subarrays With K Distinct Integers](#p3859) (Array, Counting, Hash Table, Sliding Window)
+- [4065. Rearrange Array by Removing Distinct Values](17-sap-xep-heap-chia-de-tri.md#p4065) (Array, Counting, Hash Table, Simulation)
+- [4109. Count Valid Suffix Sorts II](04-xu-ly-chuoi.md#p4109) (Array, Counting, Hash Table, Sliding Window)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
-- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
 
 ---
 
@@ -9825,9 +9829,9 @@ flowchart LR
 - [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Hash Table, Sliding Window)
 - [992. Subarrays with K Different Integers](#p0992) (Array, Counting, Hash Table, Sliding Window)
 - [3679. Minimum Discards to Balance Inventory](#p3679) (Array, Counting, Hash Table, Sliding Window)
+- [4109. Count Valid Suffix Sorts II](04-xu-ly-chuoi.md#p4109) (Array, Counting, Hash Table, Sliding Window)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
 
 ---
 
@@ -9913,3 +9917,320 @@ flowchart LR
 - [2025. Maximum Number of Ways to Partition an Array](18-mang-cong-don-va-cay-fenwick.md#p2025) (Array, Enumeration, Hash Table, Prefix Sum)
 - [2875. Minimum Size Subarray in Infinite Array](#p2875) (Array, Hash Table, Prefix Sum, Sliding Window)
 - [3434. Maximum Frequency After Subarray Operation](10-quy-hoach-dong.md#p3434) (Array, Enumeration, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p4032"></a>4032. Longest Subarray With at Most K Distinct Prime Factors
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Sliding Window, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/) · [Lời giải 4 ngôn ngữ](../../medium/4032-longest-subarray-with-at-most-k-distinct-prime-factors/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài mảng con dài nhất sao cho hợp các thừa số nguyên tố phân biệt của mọi phần tử trong nó có không quá `k` số.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi mảng con và hợp tập thừa số: O(n²), quá chậm với 10^5.
+- **Tính đơn điệu:** thêm phần tử chỉ làm tập nguyên tố lớn lên. Nếu một cửa sổ hợp lệ thì mọi cửa sổ con của nó cũng hợp lệ. Đây chính là điều kiện để dùng **cửa sổ trượt** hai con trỏ.
+- **Duy trì gì trong cửa sổ?** Với mỗi số nguyên tố, đếm có bao nhiêu phần tử trong cửa sổ chứa nó. Số khóa của bảng đếm chính là số nguyên tố phân biệt. Khi bớt phần tử bên trái, giảm đếm và xóa khóa về 0.
+- **Phân tích nhanh:** sàng ước nguyên tố nhỏ nhất (SPF) tới `max(nums)`; mỗi số ≤ 10^5 có nhiều nhất 6 thừa số nguyên tố phân biệt, nên mỗi bước cửa sổ là O(1) thực tế.
+- Một phần tử tự nó đã có hơn `k` nguyên tố thì cửa sổ co về rỗng, độ dài 0 ở vị trí đó.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với bảng đếm: [3. Longest Substring Without Repeating Characters](#p0003) Longest Substring Without Repeating Characters, [904. Fruit Into Baskets](#p0904).
+- Sàng Eratosthenes và ước nguyên tố nhỏ nhất.
+- Thừa số nguyên tố phân biệt: [2521. Distinct Prime Factors of Product of Array](05-toan-va-bit.md#p2521).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [7, 6, 10, 12, 11]`, `k = 3`:
+
+```mermaid
+flowchart TD
+    A["[7]: {7}"] --> B["[7, 6]: {7, 2, 3}"]
+    B --> C["thêm 10: {7, 2, 3, 5} quá 3<br/>bỏ 7: {2, 3, 5}, độ dài 2"]
+    C --> D["thêm 12: {2, 3, 5}, độ dài 3"]
+    D --> E["thêm 11: {2, 3, 5, 11} quá 3<br/>bỏ 6, 10: còn {2, 3, 11}"]
+    E --> R(["dài nhất = 3"])
+```
+
+```mermaid
+flowchart LR
+    R1["right tiến:<br/>tăng đếm các nguyên tố của nums[right]"] --> Q{"số khóa > k?"}
+    Q -- "Có" --> L1["left tiến:<br/>giảm đếm, xóa khóa về 0"]
+    L1 --> Q
+    Q -- "Không" --> U["cập nhật độ dài lớn nhất"]
+```
+
+### Các bước giải
+
+1. Sàng SPF tới `max(nums)`; lập danh sách nguyên tố phân biệt của từng phần tử.
+2. Với mỗi `right`: tăng đếm các nguyên tố của `nums[right]`.
+3. Khi số nguyên tố phân biệt vượt `k`: giảm đếm các nguyên tố của `nums[left]`, xóa khóa về 0, tăng `left`.
+4. Cập nhật đáp án với `right - left + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(M log log M + n·w), với `M = max(nums)` và `w ≤ 6`.
+- **Bộ nhớ:** O(M + n).
+
+### Sau bài này bạn nên biết
+
+- "Ràng buộc chỉ xấu đi khi cửa sổ lớn lên" là dấu hiệu của cửa sổ trượt "nhiều nhất k loại".
+- Đếm theo khóa và xóa khóa khi về 0 để kích thước bảng đúng bằng số loại.
+- Sàng SPF cho phép phân tích nhiều số trong O(log x) mỗi số.
+
+### Bài nâng cao gợi ý
+
+- [904. Fruit Into Baskets](#p0904): cửa sổ trượt với nhiều nhất 2 loại.
+- [992. Subarrays with K Different Integers](#p0992): đếm mảng con có đúng k loại bằng hiệu hai cửa sổ "nhiều nhất".
+- [2521. Distinct Prime Factors of Product of Array](05-toan-va-bit.md#p2521): thực hành phân tích thừa số phân biệt.
+
+### Bài liên quan (cùng tag)
+
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Hash Table, Math, Number Theory)
+- [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Hash Table, Math, Number Theory)
+- [1248. Count Number of Nice Subarrays](#p1248) (Array, Hash Table, Math, Sliding Window)
+- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Hash Table, Math, Number Theory)
+- [2001. Number of Pairs of Interchangeable Rectangles](01-mang-va-bang-bam.md#p2001) (Array, Hash Table, Math, Number Theory)
+- [2183. Count Array Pairs Divisible by K](05-toan-va-bit.md#p2183) (Array, Hash Table, Math, Number Theory)
+
+---
+
+## <a id="p4043"></a>4043. Count Rotations With Exactly K Equal Adjacent Pairs
+
+**Độ khó:** Dễ · **Tag:** String, Sliding Window, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-rotations-with-exactly-k-equal-adjacent-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/4043-count-rotations-with-exactly-k-equal-adjacent-pairs/)
+
+### Bài toán hỏi gì
+
+Xét cả `n` phép xoay vòng của một chuỗi. Điểm của một phép xoay là số vị trí mà ký tự bằng ký tự ngay sau nó. Đếm số phép xoay có điểm đúng bằng `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng từng phép xoay và đếm, O(n²). Với `n ≤ 100` vẫn chạy tốt, nhưng có cách nhìn hay hơn và O(n).
+- **Nhìn chuỗi như một vòng tròn:** mọi phép xoay đều là cùng một vòng tròn ký tự, chỉ khác **chỗ cắt**. Trên vòng tròn có `total` cặp kề bằng nhau, kể cả cặp (ký tự cuối, ký tự đầu).
+- Phép xoay bắt đầu tại `r` là vòng tròn bị cắt giữa vị trí `r - 1` và `r`. Mọi cặp kề khác vẫn còn nguyên; chỉ cặp bị cắt biến mất. Vậy điểm = `total - [s[r-1] == s[r]]`.
+- Đây là mẫu tư duy "đừng mô phỏng từng biến thể, hãy tìm phần chung và phần khác nhau".
+
+### Kiến thức cần có trước
+
+- Chỉ số vòng (modulo `n`).
+- Đếm cặp kề bằng nhau trong chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abca"`: vòng tròn có đúng một cặp bằng nhau là (a cuối, a đầu), nên `total = 1`.
+
+```mermaid
+flowchart LR
+    R0["r = 0: cắt cặp (a, a)<br/>điểm = 1 - 1 = 0"] --> K["k = 0: đếm 1"]
+    R1["r = 1: cắt (a, b)<br/>điểm = 1"]
+    R2["r = 2: cắt (b, c)<br/>điểm = 1"]
+    R3["r = 3: cắt (c, a)<br/>điểm = 1"]
+```
+
+Quy trình chung:
+
+```mermaid
+flowchart TD
+    A["same[i] = 1 nếu s[i] = s[(i+1) mod n]"] --> B["total = tổng same"]
+    B --> C["Với mỗi r: điểm = total - same[r-1]"]
+    C --> D{"điểm = k?"}
+    D -- "Có" --> E["đếm + 1"]
+```
+
+### Các bước giải
+
+1. Tính `same[i]` cho mọi `i` theo chỉ số vòng, và `total`.
+2. Với mỗi `r` từ 0 tới `n - 1`, điểm là `total - same[(r - 1 + n) % n]`.
+3. Đếm các `r` có điểm bằng `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho mảng `same` (có thể O(1) nếu tính lại khi cần).
+
+### Sau bài này bạn nên biết
+
+- Các phép xoay là "một vòng tròn, nhiều chỗ cắt": tính đại lượng trên vòng tròn một lần, rồi chỉ điều chỉnh phần bị cắt.
+- Cẩn thận chỉ số `r - 1` khi `r = 0`: phải lấy theo modulo.
+- Chuỗi toàn một ký tự: mọi phép xoay đều có điểm `n - 1`.
+
+### Bài nâng cao gợi ý
+
+- [796. Rotate String](04-xu-ly-chuoi.md#p0796): nhận diện phép xoay bằng chuỗi nhân đôi.
+- [1888. Minimum Number of Flips to Make the Binary String Alternating](#p1888): xét mọi phép xoay bằng cửa sổ trượt trên chuỗi nhân đôi.
+- [2134. Minimum Swaps to Group All 1's Together II](#p2134): bài toán trên mảng vòng với cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [3445. Maximum Difference Between Even and Odd Frequency II](#p3445) (Enumeration, Sliding Window, String)
+- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Sliding Window, String)
+
+---
+
+## <a id="p4044"></a>4044. Count Good Cyclic Rotations
+
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-cyclic-rotations/) · [Lời giải 4 ngôn ngữ](../../medium/4044-count-good-cyclic-rotations/)
+
+### Bài toán hỏi gì
+
+Cho mảng độ dài chẵn `n`. Đếm số phép xoay vòng mà tổng nửa đầu **lớn hơn hẳn** tổng nửa sau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi phép xoay, cộng lại hai nửa: O(n) mỗi phép, tổng O(n²) = 10^10 khi `n = 10^5`. Quá chậm.
+- **Một tổng là đủ:** nửa sau = `total - nửa đầu`. Điều kiện `nửa đầu > total - nửa đầu` tương đương `2 · nửa đầu > total`. Chỉ cần theo dõi tổng nửa đầu.
+- **Nửa đầu của phép xoay bắt đầu tại `r`** là `n/2` phần tử liên tiếp trên vòng tròn từ `r`. Khi `r` tăng 1, cửa sổ trượt một bước: thêm phần tử `(r + n/2) mod n`, bỏ phần tử `r`. Đây là **cửa sổ trượt cố định độ dài** trên mảng vòng.
+- Tổng lên tới 10^14, cần số nguyên 64 bit (C# `long`; double của JavaScript vẫn chính xác vì nhỏ hơn 2^53).
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt độ dài cố định.
+- Chỉ số vòng bằng modulo (hoặc nhân đôi mảng).
+- Biến đổi bất đẳng thức để bớt đại lượng phải theo dõi.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 4, 5, 6]`, `total = 21`, cửa sổ dài 3:
+
+```mermaid
+flowchart LR
+    A["r = 0: 1+2+3 = 6<br/>12 > 21? không"] --> B["r = 1: 9<br/>18 > 21? không"]
+    B --> C["r = 2: 12<br/>24 > 21: tốt"]
+    C --> D["r = 3: 15: tốt"]
+    D --> E["r = 4: 12: tốt"]
+    E --> F["r = 5: 9: không"]
+    F --> R(["3 phép xoay tốt"])
+```
+
+Một bước trượt:
+
+```mermaid
+flowchart TD
+    W["window = tổng nums[r .. r + n/2 - 1] (vòng)"] --> C{"2 · window > total?"}
+    C -- "Có" --> G["good + 1"]
+    C -- "Không" --> S["giữ nguyên"]
+    G --> M["window += nums[(r + n/2) mod n] - nums[r]"]
+    S --> M
+    M --> W
+```
+
+### Các bước giải
+
+1. Tính `total` và `window` = tổng `n/2` phần tử đầu.
+2. Với `r` từ 0 tới `n - 1`: nếu `2 · window > total` thì tăng `good`; rồi trượt cửa sổ.
+3. Trả về `good`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- So sánh hai phần bù nhau của một tổng cố định chỉ cần một phần: `A > total - A` ⇔ `2A > total`.
+- Mảng vòng + đoạn liên tiếp độ dài cố định ⇒ cửa sổ trượt với chỉ số modulo.
+- Để ý dấu "lớn hơn hẳn": trường hợp bằng nhau không được đếm.
+
+### Bài nâng cao gợi ý
+
+- [1423. Maximum Points You Can Obtain from Cards](#p1423): lấy hai đầu mảng, đổi góc nhìn thành cửa sổ ở giữa.
+- [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918): mảng vòng và phần bù của tổng.
+- [396. Rotate Function](05-toan-va-bit.md#p0396): tính đại lượng cho mọi phép xoay bằng công thức truy hồi O(1) mỗi bước.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Prefix Sum, Sliding Window)
+- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Prefix Sum, Sliding Window)
+
+---
+
+## <a id="p4067"></a>4067. Longest Subarray With Restricted Pair Sums
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-with-restricted-pair-sums/) · [Lời giải 4 ngôn ngữ](../../medium/4067-longest-subarray-with-restricted-pair-sums/)
+
+### Bài toán hỏi gì
+
+Một mảng con là tốt nếu không có phần tử nào trong nó bằng tổng của hai phần tử khác (ở hai vị trí khác nhau) cũng trong mảng con đó. Tìm độ dài lớn nhất của mảng con tốt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi mảng con, kiểm tra mọi bộ ba: O(n^2 · n^3), hoàn toàn không khả thi.
+- **Tính đơn điệu:** nếu một mảng con tốt thì mọi mảng con nhỏ hơn của nó cũng tốt (bỏ phần tử không tạo ra bộ ba mới). Đây là dấu hiệu của **cửa sổ trượt**: mở rộng phải, khi xấu thì thu hẹp trái.
+- **Khó khăn:** cần biết *ngay lập tức* cửa sổ có xấu không, kể cả sau khi bỏ phần tử bên trái.
+- **Câu hỏi mở khóa:** giá trị chỉ từ 1 tới 500. Một bộ ba xấu thực chất là phát biểu về **giá trị**: có `a ≤ b` sao cho cửa sổ chứa `a`, `b` (hai bản sao nếu `a == b`) và cả `a + b`. Vì mọi giá trị dương, `a + b` lớn hơn cả `a` lẫn `b`, nên ba vị trí tự động khác nhau.
+- **Đếm tăng dần:** giữ `bad` = số cặp giá trị `(a, b)` đang "thành hiện thực" trong cửa sổ. Khi số lượng của một giá trị `v` thay đổi, chỉ những cặp nhắc tới `v` mới đổi trạng thái: `v` là một số hạng (cặp `(a, v)`) hoặc `v` là tổng (cặp `(a, v - a)`). Trừ đóng góp của chúng trước khi đổi, cộng lại sau khi đổi: O(500) mỗi lần.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với điều kiện đơn điệu ([3. Longest Substring Without Repeating Characters](#p0003), [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438)).
+- Mảng đếm khi miền giá trị nhỏ.
+- Kỹ thuật "trừ đóng góp cũ, cộng đóng góp mới" khi cập nhật một bộ đếm tổng hợp.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 3, 5, 3, 2, 1]`:
+
+```mermaid
+flowchart LR
+    W1["[2, 3]<br/>bad = 0"] --> W2["thêm 5: [2, 3, 5]<br/>2 + 3 = 5, bad = 1"]
+    W2 --> W3["bỏ 2: [3, 5]<br/>bad = 0"]
+    W3 --> W4["thêm 3: [3, 5, 3]<br/>bad = 0, dài 3"]
+    W4 --> W5["thêm 2: 2 + 3 = 5<br/>thu hẹp tới [3, 2]"]
+```
+
+Cập nhật khi số lượng của `v` thay đổi:
+
+```mermaid
+flowchart TD
+    A["bad -= số cặp xấu chứa v"] --> B["cnt[v] += delta"]
+    B --> C["bad += số cặp xấu chứa v"]
+    C --> D{"bad > 0?"}
+    D -- "Có" --> E["bỏ nums[left], left += 1"]
+    E --> D
+    D -- "Không" --> F["best = max(best, độ dài cửa sổ)"]
+```
+
+### Các bước giải
+
+1. `cnt[v]` đếm giá trị trong cửa sổ, `bad` đếm cặp giá trị xấu đang thành hiện thực.
+2. Hàm cập nhật `v`: `bad -= touching(v)`, đổi `cnt[v]`, `bad += touching(v)`, trong đó `touching(v)` đếm các cặp `(a, v)` có `a + v ≤ max` và các cặp `(a, v - a)` đang xấu.
+3. Với mỗi đầu phải, thêm `nums[right]`; khi `bad > 0` thì bỏ `nums[left]` và tăng `left`.
+4. Cập nhật độ dài lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · V) với `V = max(nums) ≤ 500`: mỗi phần tử vào và ra cửa sổ một lần.
+- **Bộ nhớ:** O(V).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "tồn tại bộ ba thỏa X" trên một cửa sổ có thể được duy trì bằng **số lượng chứng cứ** thay vì kiểm tra lại từ đầu.
+- Khi miền giá trị nhỏ, chuyển bài toán về giá trị (không phải chỉ số) giúp bỏ qua chuyện vị trí trùng nhau.
+- Trường hợp `a == b` cần hai bản sao: đừng quên.
+
+### Bài nâng cao gợi ý
+
+- [2401. Longest Nice Subarray](#p2401): cửa sổ trượt với điều kiện trên mọi cặp phần tử.
+- [2367. Number of Arithmetic Triplets](01-mang-va-bang-bam.md#p2367): đếm bộ ba theo giá trị bằng tập hợp.
+- [15. 3Sum](02-hai-con-tro.md#p0015): tìm bộ ba có tổng cho trước, nền tảng cho bài toán `a + b = c`.
+- [2958. Length of Longest Subarray With at Most K Frequency](#p2958): cửa sổ trượt dài nhất với bộ đếm tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
+- [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)

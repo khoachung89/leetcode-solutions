@@ -193,6 +193,11 @@ flowchart TD
 | 3939 | [Count Non Adjacent Subsets in a Rooted Tree](#p3939) | Khó | Tree DP (take / skip) over sums modulo k |
 | 3965 | [Finish Time of Tasks I](#p3965) | Trung bình | Post-order tree DP |
 | 3997 | [Count Dominant Nodes in a Binary Tree](#p3997) | Trung bình | Post-order DFS returning subtree maximum |
+| 4015 | [Weighted Sum of a Tree](#p4015) | Trung bình | BFS depths from a parent array, then one weighted sum |
+| 4085 | [Find Root of a Colored Tree](#p4085) | Trung bình | Orient every edge by the colour step |
+| 4100 | [Minimum Cost Path With Even XOR Parity](#p4100) | Khó | Tree DP on popcount parity of downward paths |
+| 4108 | [Minimum Cost to Make Red Nodes Connected](#p4108) | Trung bình | Tree DP over the topmost red node |
+| 4112 | [Maximize Score After Zeroing Subtrees](#p4112) | Trung bình | Tree DP: drop the weakest child |
 
 ---
 
@@ -11658,7 +11663,7 @@ flowchart LR
 - [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 - [3575. Maximum Good Subtree Score](#p3575) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 - [3585. Find Weighted Median Node in Tree](#p3585) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
-- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [4100. Minimum Cost Path With Even XOR Parity](#p4100) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 
 ---
 
@@ -11903,7 +11908,7 @@ Vì `B[0] = 0` luôn đúng, lựa chọn "chỉ dùng phần của A" cũng đ�
 - [3553. Minimum Weighted Subgraph With the Required Paths II](#p3553) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 - [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 - [3585. Find Weighted Median Node in Tree](#p3585) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
-- [473. Matchsticks to Square](09-quay-lui.md#p0473) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [4100. Minimum Cost Path With Even XOR Parity](#p4100) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 
 ---
 
@@ -12909,3 +12914,406 @@ flowchart LR
 - [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
 - [101. Symmetric Tree](#p0101) (Binary Tree, Depth-First Search, Tree)
 - [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Depth-First Search, Tree)
+
+---
+
+## <a id="p4015"></a>4015. Weighted Sum of a Tree
+
+**Độ khó:** Trung bình · **Tag:** Array, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/weighted-sum-of-a-tree/) · [Lời giải 4 ngôn ngữ](../../medium/4015-weighted-sum-of-a-tree/)
+
+### Bài toán hỏi gì
+
+Cây có gốc 0 được cho bằng mảng cha, mỗi nút có một giá trị. Gốc có độ sâu 1, chiều cao `h` là độ sâu lớn nhất. Nút ở độ sâu `d` đóng góp `giá trị · (h - d + 1)`, tức là càng gần gốc càng được nhân nhiều. Tính tổng.
+
+### Cách nghĩ
+
+- **Vướng mắc:** trọng số của một nút phụ thuộc chiều cao của **cả cây**, mà ta chỉ biết `h` sau khi đã thấy mọi nút. Không thể tính dồn trong một lượt duyệt đơn giản (trừ khi tách công thức).
+- **Hai lượt là đủ:** lượt 1 tính độ sâu mọi nút (và từ đó `h`); lượt 2 cộng `nums[i] · (h - depth[i] + 1)`.
+- **Bẫy thứ tự chỉ số:** đề chỉ bảo đảm `parent` tạo thành cây, không bảo đảm `parent[i] < i`. Tính `depth[i] = depth[parent[i]] + 1` theo thứ tự chỉ số có thể đọc độ sâu của cha khi chưa tính. Vì vậy dựng danh sách con rồi duyệt BFS từ gốc.
+- **Tránh đệ quy sâu:** cây có thể là một chuỗi dài `10^5` nút; DFS đệ quy dễ tràn ngăn xếp. BFS lặp an toàn.
+- **Cách nhìn khác (tùy chọn):** `Σ nums · (h + 1) - Σ nums · depth`, chỉ cần tổng giá trị, tổng `giá trị · độ sâu` và `h`, nhưng vẫn phải biết `h` sau cùng.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây bằng mảng cha và dựng danh sách con.
+- Duyệt theo tầng (BFS): [102. Binary Tree Level Order Traversal](#p0102).
+- Độ sâu và chiều cao cây: [104. Maximum Depth of Binary Tree](#p0104).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `parent = [-1,0,0,0,2,2]`, `nums = [5,2,3,1,4,6]`, chiều cao 3:
+
+```mermaid
+flowchart TD
+    N0["0: giá trị 5, độ sâu 1<br/>5 · 3 = 15"] --> N1["1: giá trị 2, độ sâu 2<br/>2 · 2 = 4"]
+    N0 --> N2["2: giá trị 3, độ sâu 2<br/>3 · 2 = 6"]
+    N0 --> N3["3: giá trị 1, độ sâu 2<br/>1 · 2 = 2"]
+    N2 --> N4["4: giá trị 4, độ sâu 3<br/>4 · 1 = 4"]
+    N2 --> N5["5: giá trị 6, độ sâu 3<br/>6 · 1 = 6"]
+```
+
+Tổng `15 + 4 + 6 + 2 + 4 + 6 = 37`. Quy trình hai lượt:
+
+```mermaid
+flowchart LR
+    A["Dựng danh sách con<br/>từ parent"] --> B["BFS từ gốc<br/>depth[con] = depth[cha] + 1"]
+    B --> C["h = max(depth)"]
+    C --> D(["Σ nums[i] · (h - depth[i] + 1)"])
+```
+
+### Các bước giải
+
+1. Dựng `children` từ mảng `parent`.
+2. BFS từ nút 0 với `depth[0] = 1`.
+3. `h = max(depth)`.
+4. Trả về tổng `nums[i] · (h - depth[i] + 1)` bằng số 64 bit.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho danh sách con, độ sâu và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- Khi đại lượng của từng phần tử phụ thuộc một giá trị toàn cục (ở đây là `h`), làm hai lượt: tính giá trị toàn cục trước, rồi tổng hợp.
+- Mảng cha không bảo đảm thứ tự; đừng giả định `parent[i] < i`.
+- Với cây có thể rất sâu, ưu tiên duyệt lặp (BFS hoặc ngăn xếp tự quản) thay cho đệ quy.
+- Tổng có thể tới khoảng `5 · 10^15`: cần kiểu 64 bit (vẫn dưới `2^53` nên số thực JS còn chính xác).
+
+### Bài nâng cao gợi ý
+
+- [1302. Deepest Leaves Sum](#p1302): cũng cần biết tầng sâu nhất, gộp được vào một lượt BFS.
+- [104. Maximum Depth of Binary Tree](#p0104): tính chiều cao cây, bước đầu tiên của bài này.
+- [102. Binary Tree Level Order Traversal](#p0102): duyệt theo tầng, cách tự nhiên để gán độ sâu cho mọi nút.
+
+### Bài liên quan (cùng tag)
+
+- [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Array, Depth-First Search, Tree)
+- [1766. Tree of Coprimes](#p1766) (Array, Depth-First Search, Tree)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Tree)
+- [1932. Merge BSTs to Create Single BST](#p1932) (Array, Depth-First Search, Tree)
+- [1993. Operations on Tree](15-thiet-ke-cau-truc-du-lieu.md#p1993) (Array, Depth-First Search, Tree)
+
+---
+
+## <a id="p4085"></a>4085. Find Root of a Colored Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/find-root-of-a-colored-tree/) · [Lời giải 4 ngôn ngữ](../../medium/4085-find-root-of-a-colored-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây, mỗi đỉnh tô một trong ba màu R, B, W. Tìm một đỉnh làm gốc sao cho mỗi đỉnh có tối đa hai con và các tầng (theo độ sâu) có màu đồng nhất, đi theo vòng R → B → W → R. Trả về đỉnh đó hoặc -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng đỉnh làm gốc rồi BFS kiểm tra: O(n²), quá chậm với n = 10^5.
+- **Dịch điều kiện về từng cạnh.** "Mọi đỉnh ở độ sâu `d` có màu thứ `d` trong vòng" tương đương với: mỗi cạnh cha → con đi từ màu `c` sang **màu kế tiếp** của `c`. (Màu của gốc cố định điểm bắt đầu của vòng, ba chuỗi trong đề chỉ là ba điểm xuất phát.)
+- **Quan sát then chốt:** vòng có độ dài 3, nên với hai màu khác nhau, đúng **một** chiều là "màu kế tiếp". Vì thế mỗi cạnh có **hướng bị ép buộc**: biết ngay đầu nào là cha. Cạnh có hai đầu cùng màu thì không thể nào thỏa.
+- Khi mọi cạnh đã có hướng, một cách chọn gốc hợp lệ phải biến các hướng này thành cây có gốc: gốc có bậc vào 0, mọi đỉnh khác có bậc vào đúng 1. Do đó **nhiều nhất một** đỉnh có thể là gốc, và ta tìm nó bằng cách đếm bậc vào.
+- Điều kiện "tối đa hai con": con của gốc là mọi đỉnh kề, nên cần bậc của gốc ≤ 2. Các đỉnh khác mất một đỉnh kề cho cha và đề đảm bảo bậc ≤ 3, nên tự động có ≤ 2 con.
+
+### Kiến thức cần có trước
+
+- Cây, bậc của đỉnh, định hướng cạnh và bậc vào.
+- Số học modulo 3 để mô tả vòng màu.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 1: màu `B R R W B` cho các đỉnh 0..4, cạnh `3-1, 3-2, 1-4, 2-0`.
+
+```mermaid
+flowchart TD
+    N3["3: W<br/>bậc vào 0"] -- "W → R" --> N1["1: R"]
+    N3 -- "W → R" --> N2["2: R"]
+    N1 -- "R → B" --> N4["4: B"]
+    N2 -- "R → B" --> N0["0: B"]
+```
+
+Đỉnh 3 là đỉnh duy nhất có bậc vào 0 và có bậc 2, nên đáp án là 3.
+
+Ví dụ 2 thất bại vì một đỉnh nhận hai cạnh vào:
+
+```mermaid
+flowchart LR
+    A["0: R"] -- "R → B" --> B["1: B"]
+    C["2: R"] -- "R → B" --> B
+    C -- "R → B" --> D["3: B"]
+    B --> X(["đỉnh 1 có bậc vào 2: -1"])
+```
+
+### Các bước giải
+
+1. Đổi màu thành số R = 0, B = 1, W = 2.
+2. Với mỗi cạnh `(u, v)`: nếu cùng màu, trả về -1; nếu `màu[v] = màu[u] + 1 (mod 3)` thì tăng bậc vào của `v`, ngược lại tăng bậc vào của `u`. Đồng thời đếm bậc.
+3. Nếu có đỉnh bậc vào ≥ 2, hoặc số đỉnh bậc vào 0 khác 1, trả về -1.
+4. Trả về đỉnh có bậc vào 0 nếu bậc của nó ≤ 2, ngược lại -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "theo tầng" thường dịch được thành điều kiện trên từng cạnh cha → con.
+- Khi mỗi cạnh có hướng bị ép buộc, bài "chọn gốc" biến thành đếm bậc vào: cây có gốc ⇔ đúng một đỉnh bậc vào 0, còn lại bậc vào 1.
+- Đề nói "trả về bất kỳ", nhưng phân tích cho thấy nghiệm là duy nhất nếu tồn tại.
+
+### Bài nâng cao gợi ý
+
+- [310. Minimum Height Trees](14-do-thi-bfs-dfs.md#p0310): chọn gốc tối ưu cho cây, cần nhìn cấu trúc toàn cục.
+- [1361. Validate Binary Tree Nodes](14-do-thi-bfs-dfs.md#p1361): kiểm tra một tập cạnh có hướng có tạo thành cây nhị phân bằng bậc vào.
+- [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997): tìm đỉnh đặc biệt chỉ bằng đếm bậc vào và bậc ra.
+- [785. Is Graph Bipartite?](14-do-thi-bfs-dfs.md#p0785): tô màu đồ thị theo quy luật giữa hai đầu mỗi cạnh.
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](#p0094) (Tree)
+- [95. Unique Binary Search Trees II](#p0095) (Tree)
+- [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Tree)
+- [98. Validate Binary Search Tree](#p0098) (Tree)
+- [99. Recover Binary Search Tree](#p0099) (Tree)
+- [100. Same Tree](#p0100) (Tree)
+
+---
+
+## <a id="p4100"></a>4100. Minimum Cost Path With Even XOR Parity
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-path-with-even-xor-parity/) · [Lời giải 4 ngôn ngữ](../../hard/4100-minimum-cost-path-with-even-xor-parity/)
+
+### Bài toán hỏi gì
+
+Cho một cây có trọng số trên cạnh, mỗi đỉnh mang một giá trị. Tìm đường đi giữa hai đỉnh khác nhau có tổng trọng số nhỏ nhất sao cho XOR các giá trị của mọi đỉnh trên đường có **số bit 1 chẵn**; nếu không có, trả về -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp đỉnh, đi đường nối và tính XOR là O(n²) trở lên, quá chậm với n = 10⁵.
+- **Quan sát then chốt:** số bit 1 của `x XOR y` có **cùng tính chẵn lẻ** với (số bit 1 của x + số bit 1 của y), vì các bit trùng nhau bị triệt tiêu theo cặp. Vậy chỉ cần gắn cho mỗi đỉnh một bit `b = popcount(value) mod 2`, và đường đi hợp lệ khi XOR các bit `b` trên đường bằng 0.
+- Bài toán trở thành: **đường đi rẻ nhất trên cây với nhãn chẵn lẻ**, một dạng quy hoạch động trên cây kinh điển (như bài đường đi có tổng lớn nhất).
+- Với mỗi đỉnh `u`, giữ `down[u][p]` = chi phí nhỏ nhất của đường đi xuống bắt đầu tại `u` (riêng `u` cũng tính, chi phí 0) có tính chẵn lẻ `p`. Khi ghép thêm một con `v` qua cạnh chi phí `c`, mọi đường đi có đỉnh cao nhất là `u` tạo bởi một nhánh đã có trong `down[u][p]` và nhánh mới `down[v][p] + c`: hai nửa cùng tính chẵn lẻ thì XOR bằng 0.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên cây, ghép từng con vào cha: [124. Binary Tree Maximum Path Sum](#p0124).
+- Tính chất XOR và popcount.
+- Duyệt cây không đệ quy (để tránh tràn ngăn xếp khi cây là một đường dài).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 1: giá trị `[3, 1, 7, 1, 3]` có popcount `2, 1, 3, 1, 2`, tức bit chẵn lẻ `[0, 1, 1, 1, 0]`. Cạnh `0-1` (4), `0-2` (6), `0-3` (3), `3-4` (5):
+
+```mermaid
+flowchart TD
+    N0["0 (b = 0)"] -- "4" --> N1["1 (b = 1)"]
+    N0 -- "6" --> N2["2 (b = 1)"]
+    N0 -- "3" --> N3["3 (b = 1)"]
+    N3 -- "5" --> N4["4 (b = 0)"]
+    N1 -.-> X["Đường 1 - 0 - 3: 1 ⊕ 0 ⊕ 1 = 0<br/>chi phí 4 + 3 = 7 (tốt nhất)"]
+```
+
+Bước ghép một con `v` vào cha `u`:
+
+```mermaid
+flowchart TD
+    A["down[u] = các đường từ u đi xuống các con đã xét<br/>down[v] = các đường từ v đi xuống"] --> B["Ứng viên: down[u][p] + c + down[v][p]<br/>với p = 0 và p = 1"]
+    B --> C["Cập nhật đáp án"]
+    C --> D["down[u][b(u) ⊕ q] = min(..., down[v][q] + c)"]
+    D --> E(["Sang con tiếp theo"])
+```
+
+Thứ tự quan trọng: **cập nhật đáp án trước, ghép con sau**, để một đường không đi xuống cùng một nhánh hai lần.
+
+### Các bước giải
+
+1. Tính bit chẵn lẻ của popcount cho mỗi đỉnh.
+2. Duyệt DFS bằng ngăn xếp từ đỉnh 0 để có thứ tự cha trước con, lưu cha và chi phí cạnh lên cha.
+3. Khởi tạo `down[u][b(u)] = 0`, tính chẵn lẻ còn lại là vô cùng.
+4. Xử lý các đỉnh theo thứ tự ngược: với mỗi con `v` của `u`, cập nhật đáp án với `down[u][p] + c + down[v][p]`, rồi ghép `down[v]` vào `down[u]`.
+5. Trả về đáp án hoặc -1; cộng chi phí bằng số 64-bit.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi cạnh được ghép một lần với hằng số phép tính.
+- **Bộ nhớ:** O(n) cho danh sách kề và bảng `down`.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "số bit 1 chẵn của XOR" chỉ phụ thuộc vào **tính chẵn lẻ của popcount** từng phần tử: rút gọn giá trị lớn về một bit.
+- Khuôn mẫu "đường đi tốt nhất trên cây": mỗi đỉnh lưu nhánh xuống tốt nhất theo trạng thái, ghép hai nhánh tại đỉnh cao nhất.
+- Lưu ý: LeetCode khai báo kiểu trả về `int`, nhưng tổng chi phí có thể vượt 2³¹ về lý thuyết; hãy tính bằng 64-bit bên trong.
+
+### Bài nâng cao gợi ý
+
+- [124. Binary Tree Maximum Path Sum](#p0124): khuôn mẫu ghép hai nhánh tại đỉnh cao nhất.
+- [543. Diameter of Binary Tree](#p0543): đường dài nhất trên cây, cùng cấu trúc quy hoạch động.
+- [2246. Longest Path With Different Adjacent Characters](#p2246): đường đi trên cây có ràng buộc giữa các đỉnh.
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442): khai thác tính chất XOR để rút gọn điều kiện.
+
+### Bài liên quan (cùng tag)
+
+- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](14-do-thi-bfs-dfs.md#p2846) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [2920. Maximum Points After Collecting Coins From All Nodes](14-do-thi-bfs-dfs.md#p2920) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3553. Minimum Weighted Subgraph With the Required Paths II](#p3553) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3575. Maximum Good Subtree Score](#p3575) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3585. Find Weighted Median Node in Tree](#p3585) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p4108"></a>4108. Minimum Cost to Make Red Nodes Connected
+
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-red-nodes-connected/) · [Lời giải 4 ngôn ngữ](../../medium/4108-minimum-cost-to-make-red-nodes-connected/)
+
+### Bài toán hỏi gì
+
+Mỗi đỉnh của một cây có gốc được tô đỏ hoặc xanh. Đổi màu một đỉnh tốn chi phí bằng kích thước cây con của nó. Tìm tổng chi phí nhỏ nhất để mọi đỉnh đỏ tạo thành **một** thành phần liên thông (không còn đỉnh đỏ nào cũng được chấp nhận).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập đỉnh để đổi màu: 2^n trường hợp. Không khả thi.
+- **Đổi góc nhìn từ "thao tác" sang "kết quả cuối":** thứ tự đổi màu không quan trọng, chi phí chỉ phụ thuộc vào **tập đỏ cuối cùng** `S`. Chi phí = tổng `size[u]` của các đỉnh có màu cuối khác màu ban đầu, tức các đỉnh xanh nằm trong `S` và các đỉnh đỏ nằm ngoài `S`.
+- **Cấu trúc của `S`:** một tập liên thông trong cây có gốc luôn có **đúng một đỉnh cao nhất** `t`. Từ `t` đi xuống, mỗi đỉnh con hoặc thuộc `S` (và tiếp tục quyết định cho con của nó), hoặc bị cắt khỏi `S` (khi đó cả cây con của nó phải xanh hết).
+- Đây chính là dạng **DP trên cây hai trạng thái**: với mỗi đỉnh `u` cần biết
+  - `out[u]`: chi phí để cả cây con của `u` xanh hết = tổng `size` của các đỉnh đỏ trong đó;
+  - `in[u]`: chi phí nhỏ nhất trong cây con của `u` khi `u` đỏ và phần đỏ trong cây con là một khối chứa `u`.
+- Với đỉnh cao nhất `t`, mọi đỉnh ngoài cây con của `t` phải xanh: chi phí `out[gốc] - out[t]`. Lấy min trên mọi `t`, cùng phương án "không đỏ nào" là `out[gốc]`.
+
+### Kiến thức cần có trước
+
+- Duyệt cây (BFS/DFS) từ gốc, tính kích thước cây con.
+- DP trên cây: tính giá trị của cha từ giá trị của các con, xử lý theo thứ tự ngược BFS để tránh đệ quy sâu.
+- Ý tưởng "đỉnh cao nhất của một thành phần liên thông" như trong [124. Binary Tree Maximum Path Sum](#p0124).
+
+### Ý tưởng và sơ đồ
+
+Công thức chuyển trạng thái tại một đỉnh `u`:
+
+```mermaid
+flowchart TD
+    U["Đỉnh u, giả sử u đỏ"] --> C0{"u ban đầu xanh?"}
+    C0 -- "Có" --> P1["cộng size[u] (đổi xanh → đỏ)"]
+    C0 -- "Không" --> P0["cộng 0"]
+    P1 --> CH["Với mỗi con v: cộng min(in[v], out[v])"]
+    P0 --> CH
+    CH --> R(["in[u]"])
+```
+
+Ví dụ chuỗi `0 - 1 - 2` với màu `R B R`, kích thước `3, 2, 1`. Tổng `out[0] = 3 + 1 = 4`:
+
+```mermaid
+flowchart LR
+    T2["t = 2<br/>in = 0<br/>ngoài: 4 - 1 = 3<br/>tổng 3"] --> T1["t = 1<br/>in = 2 + min(0, 1) = 2<br/>ngoài: 4 - 1 = 3<br/>tổng 5"]
+    T1 --> T0["t = 0<br/>in = 0 + min(2, 1) = 1<br/>ngoài: 0<br/>tổng 1"]
+    T0 --> A(["min(4, 3, 5, 1) = 1"])
+```
+
+Kết quả 1: giữ đỉnh 0 đỏ, cắt cây con của đỉnh 1 (đổi đỉnh 2 thành xanh với chi phí 1).
+
+### Các bước giải
+
+1. Dựng danh sách kề, chạy BFS từ đỉnh 0 để có thứ tự và cha của từng đỉnh.
+2. Duyệt ngược BFS để tính `size`.
+3. Khởi tạo `out[u] = size[u]` nếu `u` đỏ, `in[u] = size[u]` nếu `u` xanh.
+4. Duyệt ngược BFS: `out[cha] += out[u]`, `in[cha] += min(in[u], out[u])`.
+5. Trả về `min(out[0], min_t (in[t] + out[0] - out[t]))`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi đỉnh và cạnh được xét hằng số lần.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi chi phí của mỗi thao tác độc lập và thứ tự không quan trọng, hãy **tối ưu trên trạng thái cuối** thay vì trên chuỗi thao tác.
+- Mẫu **"đỉnh cao nhất"** để liệt kê các tập liên thông trong cây: DP `in/out` rồi ghép với phần bên ngoài.
+- Chi phí có thể lên tới cỡ `n²/4` (khoảng 2,5 · 10^9 với n = 10^5): phải dùng số nguyên 64 bit.
+- Dùng BFS thay cho đệ quy để không tràn ngăn xếp với cây dạng chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [337. House Robber III](#p0337): DP trên cây hai trạng thái (chọn/không chọn đỉnh).
+- [968. Binary Tree Cameras](#p0968): DP trên cây với nhiều trạng thái hơn cho mỗi đỉnh.
+- [124. Binary Tree Maximum Path Sum](#p0124): kỹ thuật xét mỗi đỉnh làm "đỉnh cao nhất" của một đường đi.
+
+### Bài liên quan (cùng tag)
+
+- [124. Binary Tree Maximum Path Sum](#p0124) (Depth-First Search, Dynamic Programming, Tree)
+- [257. Binary Tree Paths](#p0257) (Depth-First Search, String, Tree)
+- [297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297) (Depth-First Search, String, Tree)
+- [337. House Robber III](#p0337) (Depth-First Search, Dynamic Programming, Tree)
+- [449. Serialize and Deserialize BST](#p0449) (Depth-First Search, String, Tree)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Depth-First Search, Dynamic Programming, String)
+
+---
+
+## <a id="p4112"></a>4112. Maximize Score After Zeroing Subtrees
+
+**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-score-after-zeroing-subtrees/) · [Lời giải 4 ngôn ngữ](../../medium/4112-maximize-score-after-zeroing-subtrees/)
+
+### Bài toán hỏi gì
+
+Trong một cây có gốc, mỗi đỉnh trong (không phải lá) phải chọn một con và xóa về 0 điểm của **toàn bộ cây con** của đứa con đó: có thể bỏ qua nếu `op = 0`, bắt buộc nếu `op = 1`. Hãy chọn sao cho tổng điểm còn lại lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn con cho mọi đỉnh trong: tích số con của các đỉnh, bùng nổ theo cấp số nhân.
+- **Bỏ qua yếu tố gây nhiễu "thứ tự xử lý":** xóa về 0 là thao tác lũy đẳng, nên kết quả cuối chỉ là **hợp** các cây con bị chọn. Thứ tự không quan trọng.
+- **Câu hỏi then chốt:** một khi cây con của `v` bị xóa, mọi lựa chọn bên trong nó không còn ảnh hưởng gì. Vậy với mỗi đỉnh `u` chỉ cần biết: "nếu `u` không bị tổ tiên xóa, cây con của `u` giữ được tối đa bao nhiêu điểm?" Gọi đó là `best[u]`.
+- Tại `u`: mỗi con `v` đóng góp `best[v]` nếu giữ, 0 nếu bị xóa. `u` được xóa tối đa / đúng một con, nên con nên hy sinh là con có `best[v]` **nhỏ nhất**:
+  - `op = 1`: bắt buộc trừ đi `min best[v]` (kể cả khi nó dương);
+  - `op = 0`: chỉ trừ khi `min best[v] < 0` (xóa một cây con âm thì có lợi).
+- Đây là DP trên cây một trạng thái, tham lam tại mỗi nút.
+
+### Kiến thức cần có trước
+
+- Dựng cây từ mảng `parent`, duyệt BFS và xử lý ngược thứ tự để tính từ lá lên gốc.
+- DP trên cây: giá trị của cha được ghép từ giá trị của các con.
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại một đỉnh trong:
+
+```mermaid
+flowchart TD
+    U["Đỉnh u có các con v"] --> S["tổng = score[u] + Σ best[v]"]
+    S --> M["low = min best[v]"]
+    M --> Q{"op[u] = 1?"}
+    Q -- "Có" --> A["best[u] = tổng - low"]
+    Q -- "Không" --> Q2{"low < 0?"}
+    Q2 -- "Có" --> A
+    Q2 -- "Không" --> B["best[u] = tổng"]
+```
+
+Ví dụ mẫu thứ nhất, tính từ dưới lên (lá giữ nguyên điểm: 4→3, 5→2, 6→3, 7→-3):
+
+```mermaid
+flowchart LR
+    N1["đỉnh 1 (op 1)<br/>6 + 3 - 3 = 6"] --> N0
+    N2["đỉnh 2 (op 0)<br/>1 + 2 = 3"] --> N0
+    N3["đỉnh 3 (op 0)<br/>2 + 3 - 3 - (-3) = 5"] --> N0
+    N0["đỉnh 0 (op 1)<br/>5 + 6 + 3 + 5 - 3 = 16"]
+```
+
+### Các bước giải
+
+1. Dựng danh sách con từ `parent`, lấy thứ tự BFS từ gốc.
+2. Duyệt ngược BFS: lá có `best = score`; đỉnh trong tính tổng và min của `best` các con rồi áp quy tắc trên.
+3. Trả về `best[0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi cạnh xét một lần.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác "xóa cả cây con", hãy định nghĩa trạng thái là "đỉnh này **còn sống**"; phần bị xóa đóng góp 0 và không cần đệ quy vào.
+- "Bắt buộc chọn đúng một" khác "chọn tối đa một" ở chỗ phải trừ cả khi giá trị dương: đừng quên trường hợp này.
+- Điểm có thể âm, nên lựa chọn "không xóa gì" không phải lúc nào cũng tốt nhất.
+
+### Bài nâng cao gợi ý
+
+- [2925. Maximum Score After Applying Operations on a Tree](14-do-thi-bfs-dfs.md#p2925): chọn đỉnh để lấy điểm với ràng buộc trên mọi đường gốc-lá, cùng tư duy "giữ / hy sinh" trên cây.
+- [337. House Robber III](#p0337): DP trên cây hai trạng thái.
+- [1339. Maximum Product of Splitted Binary Tree](#p1339): tính tổng cây con rồi thử cắt từng cạnh.

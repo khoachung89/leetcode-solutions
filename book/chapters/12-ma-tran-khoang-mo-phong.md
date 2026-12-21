@@ -141,6 +141,12 @@ flowchart TD
 | 3701 | [Compute Alternating Sum](#p3701) | Dễ | Single pass with a sign by index parity |
 | 3933 | [Largest Local Values in a Matrix II](#p3933) | Trung bình | Per-value 2D prefix sums of larger cells |
 | 3964 | [Minimum Lights to Illuminate a Road](#p3964) | Trung bình | Difference array plus greedy covering |
+| 4020 | [Elevator Requests I](#p4020) | Dễ | Simulation |
+| 4052 | [Cyclically Shift Rows and Columns](#p4052) | Dễ | Index arithmetic modulo n |
+| 4084 | [Last Visited Cell in a Directional Grid](#p4084) | Trung bình | Simulation with a visited grid |
+| 4116 | [Assign Umbrella on Rainy Days](#p4116) | Dễ | Day-by-day simulation with two counters |
+| 4130 | [Time Needed to Receive Candy](#p4130) | Trung bình | Simulate each bag with spill-over between the two queues |
+| 4134 | [K-Step Array Simulation](#p4134) | Dễ | Step-by-step simulation with a fresh copy per step |
 
 ---
 
@@ -8070,3 +8076,441 @@ flowchart TD
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p4020"></a>4020. Elevator Requests I
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/elevator-requests-i/) · [Lời giải 4 ngôn ngữ](../../easy/4020-elevator-requests-i/)
+
+### Bài toán hỏi gì
+
+Thang máy bắt đầu ở tầng 0 và phục vụ các yêu cầu tầng theo đúng thứ tự cho trước, mỗi giây đi một tầng. Tính tổng thời gian.
+
+### Cách nghĩ
+
+- Thứ tự đã cố định nên không có gì để tối ưu: thời gian chỉ là tổng quãng đường giữa các điểm dừng liên tiếp, bắt đầu từ tầng 0.
+- Quãng đường giữa tầng `a` và `b` là `|a - b|`; yêu cầu trùng tầng hiện tại tốn 0 giây.
+- Đây là bài mở đầu cho chuỗi "Elevator Requests": ở các phiên bản sau, ta được **chọn thứ tự**, và đó mới là chỗ khó.
+
+### Kiến thức cần có trước
+
+- Vòng lặp và giá trị tuyệt đối.
+- Mô phỏng theo từng bước.
+
+### Ý tưởng và sơ đồ
+
+Với `requests = [2, 1, 4, 3]`:
+
+```mermaid
+flowchart LR
+    S["tầng 0"] -- "2 giây" --> A["tầng 2"]
+    A -- "1 giây" --> B["tầng 1"]
+    B -- "3 giây" --> C["tầng 4"]
+    C -- "1 giây" --> D["tầng 3"]
+    D --> R(["tổng 7 giây"])
+```
+
+```mermaid
+flowchart TD
+    I["floor = 0, total = 0"] --> L{"còn yêu cầu r?"}
+    L -- "Có" --> U["total += |r - floor|<br/>floor = r"]
+    U --> L
+    L -- "Không" --> O(["trả về total"])
+```
+
+### Các bước giải
+
+1. Đặt `floor = 0`, `total = 0`.
+2. Với mỗi yêu cầu `r`: cộng `|r - floor|` vào `total`, rồi gán `floor = r`.
+3. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(số yêu cầu).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi thứ tự đã cố định, bài toán chỉ là mô phỏng; hãy nhận ra điều đó trước khi nghĩ thuật toán phức tạp.
+- Tham số `n` (số tầng) không cần dùng: đừng bị đánh lạc hướng bởi dữ kiện thừa.
+
+### Bài nâng cao gợi ý
+
+- [4023. Elevator Requests II](10-quy-hoach-dong.md#p4023): được chọn thứ tự để giảm tổng thời gian chờ, dùng DP đoạn.
+- [4027. Elevator Requests III](10-quy-hoach-dong.md#p4027): yêu cầu xuất hiện theo thời gian, dùng DP bitmask.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)
+
+---
+
+## <a id="p4052"></a>4052. Cyclically Shift Rows and Columns
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/cyclically-shift-rows-and-columns/) · [Lời giải 4 ngôn ngữ](../../easy/4052-cyclically-shift-rows-and-columns/)
+
+### Bài toán hỏi gì
+
+Cho lưới vuông `n x n`. Đầu tiên xoay vòng mỗi hàng sang trái theo số bước riêng của hàng đó, sau đó xoay vòng mỗi cột của lưới mới lên trên theo số bước riêng của cột. Trả về lưới cuối cùng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dịch từng bước một (mỗi lần dịch một ô) rồi lặp `k` lần: đúng nhưng rườm rà và dễ sai.
+- **Đổi chiều câu hỏi:** thay vì hỏi "ô này đi đâu?", hãy hỏi "ô đích `(i, j)` **lấy giá trị từ đâu**?". Sau khi xoay hàng sang trái `k` bước, cột `j` chứa thứ trước đó ở cột `(j + k) mod n`. Sau khi xoay cột lên `k` bước, hàng `i` chứa thứ trước đó ở hàng `(i + k) mod n`.
+- Cách "kéo về" (pull) này cho công thức trực tiếp, không cần mảng tạm cho từng bước dịch và không lo ghi đè.
+- Thứ tự quan trọng: cột được xoay trên lưới **đã** xoay hàng.
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư để quay vòng chỉ số.
+- Xoay mảng một chiều ([189. Rotate Array](02-hai-con-tro.md#p0189)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `grid = [[1, 2], [3, 4]]`, `rowShift = [1, 0]`, `colShift = [0, 1]`:
+
+```mermaid
+flowchart LR
+    A["Lưới ban đầu<br/>1 2<br/>3 4"] -- "hàng 0 sang trái 1" --> B["Sau xoay hàng<br/>2 1<br/>3 4"]
+    B -- "cột 1 lên trên 1" --> C["Kết quả<br/>2 4<br/>3 1"]
+```
+
+Công thức cho từng ô:
+
+```mermaid
+flowchart TD
+    R["rows[i][j] = grid[i][(j + rowShift[i]) mod n]"] --> C["res[i][j] = rows[(i + colShift[j]) mod n][j]"]
+```
+
+### Các bước giải
+
+1. Tạo lưới `rows` với `rows[i][j] = grid[i][(j + rowShift[i]) % n]`.
+2. Tạo lưới `res` với `res[i][j] = rows[(i + colShift[j]) % n][j]`.
+3. Trả về `res`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), mỗi ô được tính hai lần.
+- **Bộ nhớ:** O(n²) cho hai lưới mới.
+
+### Sau bài này bạn nên biết
+
+- Với các phép biến đổi vị trí, công thức **"ô đích lấy từ đâu"** thường gọn và an toàn hơn "ô nguồn đi đâu".
+- Xoay trái `k` bước tương đương đọc tại `(j + k) mod n`; xoay phải là `(j - k + n) mod n`.
+- Khi các phép biến đổi nối tiếp nhau, hãy áp dụng đúng thứ tự đề yêu cầu.
+
+### Bài nâng cao gợi ý
+
+- [1260. Shift 2D Grid](#p1260): dịch toàn bộ lưới như một mảng phẳng, cũng giải bằng chỉ số mod.
+- [189. Rotate Array](02-hai-con-tro.md#p0189): xoay mảng một chiều tại chỗ với O(1) bộ nhớ.
+- [48. Rotate Image](#p0048): xoay ma trận 90 độ tại chỗ, một phép biến đổi vị trí khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p4084"></a>4084. Last Visited Cell in a Directional Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/last-visited-cell-in-a-directional-grid/) · [Lời giải 4 ngôn ngữ](../../medium/4084-last-visited-cell-in-a-directional-grid/)
+
+### Bài toán hỏi gì
+
+Mỗi ô của lưới ghi một hướng (L, R, U, D). Bắt đầu ở ô góc trên trái, lần lượt đi theo hướng ghi trong ô hiện tại; dừng ngay trước bước sẽ ra khỏi lưới hoặc quay lại một ô đã đi qua, và trả về tọa độ ô cuối cùng.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: đường đi hoàn toàn xác định, không có lựa chọn nào.
+- **Câu hỏi về chi phí:** liệu có đi vô hạn không? Không, vì quá trình dừng ngay khi sắp vào ô đã thăm, nên mỗi ô được vào nhiều nhất một lần, tổng số bước ≤ `m·n` ≤ 10^5.
+- Vậy chỉ cần một bảng đánh dấu ô đã thăm và một vòng lặp. Điều cần cẩn thận là thứ tự kiểm tra: tính ô kế tiếp, kiểm tra "ra ngoài" trước rồi mới "đã thăm", và **không** di chuyển khi điều kiện dừng xảy ra.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới với vector hướng `(dr, dc)`.
+- Mảng đánh dấu đã thăm.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 1: lưới `[[R, D], [U, L]]`.
+
+```mermaid
+flowchart LR
+    A["(0, 0): R"] --> B["(0, 1): D"]
+    B --> C["(1, 1): L"]
+    C --> D["(1, 0): U"]
+    D -- "(0, 0) đã thăm: dừng" --> R(["trả về [1, 0]"])
+```
+
+```mermaid
+flowchart TD
+    S["r, c = 0, 0; đánh dấu"] --> N["tính ô kế tiếp theo grid[r][c]"]
+    N --> Q{"ra ngoài lưới<br/>hoặc đã thăm?"}
+    Q -- "Có" --> R(["trả về [r, c]"])
+    Q -- "Không" --> M["đánh dấu, chuyển tới ô đó"] --> N
+```
+
+### Các bước giải
+
+1. Đánh dấu `(0, 0)` đã thăm.
+2. Lặp: từ ký tự ở ô hiện tại tính ô kế tiếp.
+3. Nếu ô đó nằm ngoài lưới hoặc đã thăm, trả về ô hiện tại.
+4. Ngược lại đánh dấu và di chuyển tới ô đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô vào nhiều nhất một lần.
+- **Bộ nhớ:** O(m·n) cho bảng đã thăm.
+
+### Sau bài này bạn nên biết
+
+- Trước khi mô phỏng, hãy chứng minh quá trình dừng và chặn số bước; ở đây "không vào lại ô cũ" cho chặn `m·n`.
+- Với lưới có `m·n ≤ 10^5` nhưng một chiều có thể tới 10^5, nên cấp phát theo `m·n` chứ không theo `max(m, n)²`.
+- Tách biệt "tính bước tiếp" và "kiểm tra hợp lệ" giúp tránh lỗi đi lố một bước.
+
+### Bài nâng cao gợi ý
+
+- [54. Spiral Matrix](#p0054): mô phỏng đi xoắn ốc trên ma trận.
+- [874. Walking Robot Simulation](#p0874): mô phỏng robot với chướng ngại vật.
+- [1391. Check if There is a Valid Path in a Grid](14-do-thi-bfs-dfs.md#p1391): mỗi ô quy định hướng nối, kiểm tra đường đi.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p4116"></a>4116. Assign Umbrella on Rainy Days
+
+**Độ khó:** Dễ · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/assign-umbrella-on-rainy-days/) · [Lời giải 4 ngôn ngữ](../../easy/4116-assign-umbrella-on-rainy-days/)
+
+### Bài toán hỏi gì
+
+Alice và Bob dùng chung một chiếc ô qua nhiều ngày. Bob cần ô vào mọi ngày mưa; Alice chỉ cần vào ngày mưa mà ngày hôm sau cũng mưa. Khi cả hai cùng cần, ô thuộc về người đã nhận ít lần hơn (hòa thì Alice). Cho biết mỗi ngày ai nhận ô.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: quy tắc mỗi ngày chỉ phụ thuộc vào ngày hôm nay, ngày mai và hai bộ đếm. Không có gì để tối ưu, chỉ cần làm đúng thứ tự kiểm tra.
+- **Quan sát giúp code gọn:** Alice cần ô thì chắc chắn hôm nay mưa, nên Bob cũng cần. Vì vậy chỉ có ba tình huống: không ai cần, chỉ Bob cần, cả hai cùng cần. Không bao giờ có "chỉ Alice cần".
+- Với tình huống cả hai cùng cần, điều kiện Alice thắng là `alice <= bob` (ít hơn hoặc hòa).
+
+### Kiến thức cần có trước
+
+- Duyệt mảng có nhìn trước một phần tử (`i + 1 < n`).
+- Biến đếm và rẽ nhánh `if / else if / else`.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    D["Ngày i"] --> R{"rain[i] == 1?"}
+    R -- "Không" --> N["None"]
+    R -- "Có" --> A{"ngày mai cũng mưa<br/>và alice <= bob?"}
+    A -- "Có" --> AL["Alice, alice += 1"]
+    A -- "Không" --> B["Bob, bob += 1"]
+```
+
+Ví dụ `rain = [1, 0, 1, 1, 1]`:
+
+```mermaid
+flowchart LR
+    D0["Ngày 0: chỉ Bob cần<br/>Bob (A0, B1)"] --> D1["Ngày 1: không mưa<br/>None"]
+    D1 --> D2["Ngày 2: cả hai cần<br/>0 < 1 → Alice (A1, B1)"]
+    D2 --> D3["Ngày 3: cả hai cần<br/>hòa → Alice (A2, B1)"]
+    D3 --> D4["Ngày 4: ngày cuối, chỉ Bob<br/>Bob (A2, B2)"]
+```
+
+### Các bước giải
+
+1. Đặt `alice = bob = 0`.
+2. Với mỗi ngày `i`: nếu không mưa, ghi `"None"`.
+3. Nếu mưa, ngày mai tồn tại và cũng mưa, và `alice <= bob`: ghi `"Alice"` và tăng `alice`.
+4. Ngược lại (vẫn mưa): ghi `"Bob"` và tăng `bob`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Trước khi code mô phỏng, hãy rút gọn các trường hợp: quan hệ "A cần ⇒ B cần" bỏ được một nhánh.
+- Kiểm tra biên khi nhìn trước phần tử kế tiếp (ngày cuối cùng Alice không bao giờ cần ô).
+- Đọc kỹ luật hòa: "ít hơn hoặc bằng" khác "ít hơn".
+
+### Bài nâng cao gợi ý
+
+- [2073. Time Needed to Buy Tickets](#p2073): mô phỏng hàng đợi theo lượt.
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700): mô phỏng với quy tắc nhận/nhường.
+- [495. Teemo Attacking](#p0495): duyệt theo thời gian, xử lý phần chồng lấn giữa hai sự kiện kề nhau.
+
+---
+
+## <a id="p4130"></a>4130. Time Needed to Receive Candy
+
+**Độ khó:** Trung bình · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-needed-to-receive-candy/) · [Lời giải 4 ngôn ngữ](../../medium/4130-time-needed-to-receive-candy/)
+
+### Bài toán hỏi gì
+
+Có hai hàng: người lớn và trẻ em (Bob đứng cuối hàng trẻ em). Cứ mỗi 5 phút, bắt đầu từ phút 0, cửa hàng phát một túi 12 viên kẹo: bình thường 8 viên cho hàng trẻ em và 4 viên cho hàng người lớn, phần một hàng dùng không hết thì chuyển sang hàng kia. Hỏi Bob nhận kẹo vào phút thứ mấy.
+
+### Cách nghĩ
+
+- **Mô phỏng trực tiếp** là đủ: mỗi hàng tối đa 101 người, mỗi túi phát ít nhất 8 viên cho trẻ em, nên chỉ cần khoảng 13 túi.
+- **Chỉ cần đếm, không cần danh sách người:** Bob luôn đứng cuối, nên Bob nhận kẹo ở túi đầu tiên mà phần của hàng trẻ em **đủ cho cả hàng**.
+- **Phần của mỗi hàng trong một túi:**
+  - trẻ em: `8 + max(0, 4 − số người lớn)` (thêm phần người lớn dùng không hết);
+  - người lớn: `4 + max(0, 8 − số trẻ em)`.
+- Cẩn thận: phần dư được tính dựa trên số người **trước** khi phát của túi đó, và cả hai hàng nhận kẹo cùng lúc.
+
+### Kiến thức cần có trước
+
+- Mô phỏng theo vòng (mỗi vòng là một túi kẹo).
+- Hàm `max`/`min` để xử lý "dùng không hết thì chuyển".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `numAdults = 6`, `numChildren = 16` (hàng trẻ em có 17 người kể cả Bob):
+
+```mermaid
+flowchart LR
+    T0["Phút 0<br/>người lớn 6, trẻ em 17<br/>phần trẻ em = 8 < 17"] --> T1["Phút 5<br/>người lớn 2, trẻ em 9<br/>phần trẻ em = 8 + 2 = 10 ≥ 9"]
+    T1 --> R(["Bob nhận kẹo lúc phút 5"])
+```
+
+Một vòng mô phỏng:
+
+```mermaid
+flowchart TD
+    S["Bắt đầu túi mới tại phút time"] --> C["childShare = 8 + max(0, 4 − adults)"]
+    C --> Q{"children ≤ childShare?"}
+    Q -- "Có" --> R(["Trả về time"])
+    Q -- "Không" --> U["adults −= min(adults, 4 + max(0, 8 − children))<br/>children −= childShare<br/>time += 5"]
+    U --> S
+```
+
+### Các bước giải
+
+1. `adults = numAdults`, `children = numChildren + 1`, `time = 0`.
+2. Tính `childShare`. Nếu `children ≤ childShare`, trả về `time`.
+3. Ngược lại, trừ số người lớn được phát, trừ `childShare` trẻ em, cộng 5 phút và lặp lại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(numChildren / 8) vòng, mỗi vòng O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với hàng đợi chỉ quan tâm "người cuối", không cần lưu từng người: chỉ cần đếm.
+- Khi tài nguyên dư được chuyển qua lại, tính phần của mỗi bên từ trạng thái **đầu vòng** để tránh lỗi thứ tự.
+- Với ràng buộc nhỏ, mô phỏng rõ ràng thường an toàn hơn tìm công thức đóng; muốn chắc chắn hơn, đối chiếu với một bản mô phỏng từng người cho mọi cặp đầu vào.
+
+### Bài nâng cao gợi ý
+
+- [2073. Time Needed to Buy Tickets](#p2073): mô phỏng hàng đợi rồi rút gọn bằng cách đếm.
+- [1103. Distribute Candies to People](05-toan-va-bit.md#p1103): phát kẹo theo vòng, mô phỏng hoặc dùng công thức.
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700): hàng đợi chỉ cần đếm số lượng thay vì mô phỏng từng người.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation)
+- [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Simulation)
+- [412. Fizz Buzz](#p0412) (Math, Simulation)
+- [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation)
+- [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation)
+
+---
+
+## <a id="p4134"></a>4134. K-Step Array Simulation
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/k-step-array-simulation/) · [Lời giải 4 ngôn ngữ](../../easy/4134-k-step-array-simulation/)
+
+### Bài toán hỏi gì
+
+Lặp `k` lần một quy tắc cục bộ: ở mỗi bước, phần tử nào lớn hơn hẳn hàng xóm bên trái thì tăng 1, phần tử nào không lớn hơn hàng xóm bên phải thì giảm 1, mọi so sánh dựa trên mảng ở đầu bước. Trả về mảng sau đúng `k` bước.
+
+### Cách nghĩ
+
+- Ràng buộc nhỏ (`n, k ≤ 100`), nên **mô phỏng trực tiếp** O(n · k) là lời giải đúng đắn.
+- Điểm duy nhất cần cẩn thận là chữ **"đồng thời"**: mọi so sánh trong một bước phải đọc giá trị **cũ**. Nếu sửa trực tiếp trên mảng đang đọc, phần tử `i` sẽ so sánh với `nums[i − 1]` đã bị sửa, cho kết quả sai.
+- Cách khắc phục chuẩn: **bộ đệm đôi**. Đọc từ `cur`, ghi vào bản sao `nxt`, cuối bước gán `cur = nxt`.
+- Hai quy tắc độc lập với nhau: một phần tử có thể vừa tăng vừa giảm (tổng thay đổi 0).
+
+### Kiến thức cần có trước
+
+- Sao chép mảng và tránh dùng chung tham chiếu.
+- Kỹ thuật bộ đệm đôi cho mô phỏng cập nhật đồng thời, như trong [289. Game of Life](#p0289).
+
+### Ý tưởng và sơ đồ
+
+Một bước với `[3, 1, 2, 4, 2]`:
+
+```mermaid
+flowchart LR
+    A["i=0: 3<br/>3 ≤ 1? không<br/>giữ 3"] --> B["i=1: 1<br/>1 > 3? không, 1 ≤ 2? có<br/>thành 0"]
+    B --> C["i=2: 2<br/>2 > 1 có, 2 ≤ 4 có<br/>giữ 2"]
+    C --> D["i=3: 4<br/>4 > 2 có, 4 ≤ 2 không<br/>thành 5"]
+    D --> E["i=4: 2<br/>2 > 4? không<br/>giữ 2"]
+    E --> R(["[3, 0, 2, 5, 2]"])
+```
+
+Vòng lặp mô phỏng:
+
+```mermaid
+flowchart TD
+    S["cur = bản sao nums"] --> L{"Đã đủ k bước?"}
+    L -- "Rồi" --> R(["Trả về cur"])
+    L -- "Chưa" --> N["nxt = bản sao cur"]
+    N --> U["Với mỗi i: so sánh trên cur,<br/>sửa nxt[i]"]
+    U --> G["cur = nxt"]
+    G --> L
+```
+
+### Các bước giải
+
+1. `cur` = bản sao của `nums`.
+2. Lặp `k` lần: tạo `nxt` = bản sao `cur`; với mỗi `i`, nếu `i > 0` và `cur[i] > cur[i − 1]` thì `nxt[i] += 1`; nếu `i < n − 1` và `cur[i] ≤ cur[i + 1]` thì `nxt[i] −= 1`; rồi `cur = nxt`.
+3. Trả về `cur`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · k).
+- **Bộ nhớ:** O(n) cho hai mảng.
+
+### Sau bài này bạn nên biết
+
+- "Cập nhật đồng thời" = đọc trạng thái cũ, ghi trạng thái mới: dùng hai mảng hoặc mã hóa trạng thái cũ ngay trong ô.
+- Chú ý dấu so sánh không đối xứng: bên trái là `>` (chặt), bên phải là `≤` (không chặt).
+- Giá trị có thể âm sau vài bước; đề không giới hạn ở số dương.
+
+### Bài nâng cao gợi ý
+
+- [289. Game of Life](#p0289): cập nhật đồng thời trên lưới, có thể làm tại chỗ bằng mã hóa trạng thái.
+- [957. Prison Cells After N Days](05-toan-va-bit.md#p0957): mô phỏng nhiều bước với `n` rất lớn, cần phát hiện chu kỳ.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)
