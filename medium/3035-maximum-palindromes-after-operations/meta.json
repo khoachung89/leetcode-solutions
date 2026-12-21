@@ -1,0 +1,8 @@
+{
+  "id": 3035,
+  "title": "Maximum Palindromes After Operations",
+  "slug": "maximum-palindromes-after-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Greedy", "Sorting", "Counting"],
+  "technique": "Count letter pairs, fill shortest words first"
+}

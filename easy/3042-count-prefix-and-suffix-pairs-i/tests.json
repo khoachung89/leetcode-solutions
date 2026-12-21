@@ -1,0 +1,11 @@
+{
+  "function": "countPrefixSuffixPairs",
+  "cases": [
+    {"input": [["a", "aba", "ababa", "aa"]], "output": 4},
+    {"input": [["pa", "papa", "ma", "mama"]], "output": 2},
+    {"input": [["abab", "ab"]], "output": 0},
+    {"input": [["a"]], "output": 0},
+    {"input": [["x", "x", "x"]], "output": 3},
+    {"input": [["ab", "abab", "abcab", "ba"]], "output": 2}
+  ]
+}

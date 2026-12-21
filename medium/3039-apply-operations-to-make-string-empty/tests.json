@@ -1,0 +1,12 @@
+{
+  "function": "lastNonEmptyString",
+  "cases": [
+    {"input": ["aabcbbca"], "output": "ba"},
+    {"input": ["abcd"], "output": "abcd"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["zzz"], "output": "z"},
+    {"input": ["baab"], "output": "ab"},
+    {"input": ["cbacab"], "output": "cab"},
+    {"input": ["xyzzyx"], "output": "zyx"}
+  ]
+}

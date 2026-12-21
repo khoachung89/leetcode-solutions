@@ -1,0 +1,8 @@
+{
+  "id": 3036,
+  "title": "Number of Subarrays That Match a Pattern II",
+  "slug": "number-of-subarrays-that-match-a-pattern-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Rolling Hash", "String Matching", "Hash Function"],
+  "technique": "KMP over the sign sequence"
+}

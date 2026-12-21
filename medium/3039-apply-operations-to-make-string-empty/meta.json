@@ -1,0 +1,8 @@
+{
+  "id": 3039,
+  "title": "Apply Operations to Make String Empty",
+  "slug": "apply-operations-to-make-string-empty",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Counting"],
+  "technique": "Max frequency letters ordered by last index"
+}

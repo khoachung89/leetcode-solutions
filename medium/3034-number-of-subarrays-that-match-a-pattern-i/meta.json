@@ -1,0 +1,8 @@
+{
+  "id": 3034,
+  "title": "Number of Subarrays That Match a Pattern I",
+  "slug": "number-of-subarrays-that-match-a-pattern-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Rolling Hash", "String Matching", "Hash Function"],
+  "technique": "Brute-force window check on comparison signs"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "maxSelectedElements",
+  "cases": [
+    {"input": [[2, 1, 5, 1, 1]], "output": 3},
+    {"input": [[1, 4, 7, 10]], "output": 1},
+    {"input": [[1]], "output": 1},
+    {"input": [[1, 1, 1]], "output": 2},
+    {"input": [[1, 2, 3]], "output": 3},
+    {"input": [[3, 3, 3, 4, 4]], "output": 3},
+    {"input": [[8, 10, 6, 12, 9, 12, 2, 3, 13, 19, 11, 18, 10, 16]], "output": 8}
+  ]
+}
