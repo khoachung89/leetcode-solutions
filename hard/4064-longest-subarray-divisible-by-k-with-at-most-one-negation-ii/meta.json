@@ -1,0 +1,8 @@
+{
+  "id": 4064,
+  "title": "Longest Subarray Divisible by K with At Most One Negation II",
+  "slug": "longest-subarray-divisible-by-k-with-at-most-one-negation-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Binary Search", "Prefix Sum"],
+  "technique": "Prefix residues: first/last occurrence plus next-position search"
+}

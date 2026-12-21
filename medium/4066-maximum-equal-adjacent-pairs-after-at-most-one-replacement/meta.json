@@ -1,0 +1,8 @@
+{
+  "id": 4066,
+  "title": "Maximum Equal Adjacent Pairs After at Most One Replacement",
+  "slug": "maximum-equal-adjacent-pairs-after-at-most-one-replacement",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Count adjacent unordered value pairs"
+}

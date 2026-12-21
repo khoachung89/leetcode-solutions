@@ -1,0 +1,8 @@
+{
+  "id": 4072,
+  "title": "Maximum Alternating Subarray Sum With One Deletion",
+  "slug": "maximum-alternating-subarray-sum-with-one-deletion",
+  "difficulty": "Medium",
+  "tags": [],
+  "technique": "State DP: last sign and whether the deletion is used"
+}

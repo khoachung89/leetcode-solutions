@@ -1,0 +1,8 @@
+{
+  "id": 4065,
+  "title": "Rearrange Array by Removing Distinct Values",
+  "slug": "rearrange-array-by-removing-distinct-values",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting", "Heap (Priority Queue)", "Simulation", "Counting", "Ordered Set"],
+  "technique": "Counting, then round-by-round output"
+}

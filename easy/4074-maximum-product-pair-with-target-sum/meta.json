@@ -1,0 +1,8 @@
+{
+  "id": 4074,
+  "title": "Maximum Product Pair With Target Sum",
+  "slug": "maximum-product-pair-with-target-sum",
+  "difficulty": "Easy",
+  "tags": [],
+  "technique": "Hash map of value to first index"
+}

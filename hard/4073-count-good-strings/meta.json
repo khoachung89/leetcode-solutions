@@ -1,0 +1,8 @@
+{
+  "id": 4073,
+  "title": "Count Good Strings",
+  "slug": "count-good-strings",
+  "difficulty": "Hard",
+  "tags": [],
+  "technique": "Odd-run compositions are Fibonacci; fast doubling"
+}

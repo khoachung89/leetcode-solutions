@@ -1,0 +1,11 @@
+{
+  "function": "minRotations",
+  "cases": [
+    {"input": ["0192837465"], "output": 25},
+    {"input": ["1200210200"], "output": 12},
+    {"input": ["0000000000"], "output": 0},
+    {"input": ["5555555555"], "output": 5},
+    {"input": ["9090909090"], "output": 10},
+    {"input": ["1357913579"], "output": 19}
+  ]
+}

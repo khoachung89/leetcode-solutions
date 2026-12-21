@@ -1,0 +1,8 @@
+{
+  "id": 4071,
+  "title": "Minimum Rotations to Dial a Number II",
+  "slug": "minimum-rotations-to-dial-a-number-ii",
+  "difficulty": "Medium",
+  "tags": [],
+  "technique": "Suffix reversal changes only one boundary cost"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 4067,
+  "title": "Longest Subarray With Restricted Pair Sums",
+  "slug": "longest-subarray-with-restricted-pair-sums",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window"],
+  "technique": "Sliding window with an incremental count of bad value pairs"
+}
