@@ -1,0 +1,8 @@
+{
+  "id": 3195,
+  "title": "Find the Minimum Area to Cover All Ones I",
+  "slug": "find-the-minimum-area-to-cover-all-ones-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix"],
+  "technique": "Bounding box in one scan"
+}

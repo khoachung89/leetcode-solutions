@@ -1,0 +1,8 @@
+{
+  "id": 3197,
+  "title": "Find the Minimum Area to Cover All Ones II",
+  "slug": "find-the-minimum-area-to-cover-all-ones-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Matrix", "Enumeration"],
+  "technique": "Enumerate the six guillotine splits, bounding box per part"
+}

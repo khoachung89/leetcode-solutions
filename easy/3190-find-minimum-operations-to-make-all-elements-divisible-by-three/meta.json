@@ -1,0 +1,8 @@
+{
+  "id": 3190,
+  "title": "Find Minimum Operations to Make All Elements Divisible by Three",
+  "slug": "find-minimum-operations-to-make-all-elements-divisible-by-three",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Count non-multiples of 3"
+}

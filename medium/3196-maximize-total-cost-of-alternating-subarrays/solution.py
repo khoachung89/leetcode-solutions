@@ -1,0 +1,11 @@
+from typing import List
+
+
+class Solution:
+    def maximumTotalCost(self, nums: List[int]) -> int:
+        # plus  = best total when the current element is taken with sign +
+        # minus = best total when it is taken with sign - (it continues a subarray)
+        plus, minus = nums[0], float("-inf")
+        for x in nums[1:]:
+            plus, minus = max(plus, minus) + x, plus - x
+        return max(plus, minus)
