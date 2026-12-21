@@ -1,0 +1,8 @@
+{
+  "id": 3650,
+  "title": "Minimum Cost Path with Edge Reversals",
+  "slug": "minimum-cost-path-with-edge-reversals",
+  "difficulty": "Medium",
+  "tags": ["Graph Theory", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Dijkstra with doubled reverse edges"
+}

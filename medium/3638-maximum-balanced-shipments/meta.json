@@ -1,0 +1,8 @@
+{
+  "id": 3638,
+  "title": "Maximum Balanced Shipments",
+  "slug": "maximum-balanced-shipments",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Stack", "Greedy", "Monotonic Stack"],
+  "technique": "Greedy: close at first drop"
+}

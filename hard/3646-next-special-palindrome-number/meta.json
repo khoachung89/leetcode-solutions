@@ -1,0 +1,8 @@
+{
+  "id": 3646,
+  "title": "Next Special Palindrome Number",
+  "slug": "next-special-palindrome-number",
+  "difficulty": "Hard",
+  "tags": ["Backtracking", "Bit Manipulation"],
+  "technique": "Precompute all candidates + binary search"
+}

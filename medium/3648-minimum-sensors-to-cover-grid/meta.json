@@ -1,0 +1,8 @@
+{
+  "id": 3648,
+  "title": "Minimum Sensors to Cover Grid",
+  "slug": "minimum-sensors-to-cover-grid",
+  "difficulty": "Medium",
+  "tags": ["Math"],
+  "technique": "Ceiling division"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3636,
+  "title": "Threshold Majority Queries",
+  "slug": "threshold-majority-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Binary Search", "Divide and Conquer", "Counting", "Prefix Sum"],
+  "technique": "Rollback Mo's algorithm"
+}

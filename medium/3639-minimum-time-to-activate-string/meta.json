@@ -1,0 +1,8 @@
+{
+  "id": 3639,
+  "title": "Minimum Time to Activate String",
+  "slug": "minimum-time-to-activate-string",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on time"
+}
