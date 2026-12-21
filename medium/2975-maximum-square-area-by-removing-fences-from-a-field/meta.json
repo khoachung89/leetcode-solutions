@@ -1,0 +1,8 @@
+{
+  "id": 2975,
+  "title": "Maximum Square Area by Removing Fences From a Field",
+  "slug": "maximum-square-area-by-removing-fences-from-a-field",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Enumeration"],
+  "technique": "Set of all pairwise gaps, intersect both directions"
+}

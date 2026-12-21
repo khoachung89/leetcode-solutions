@@ -1,0 +1,8 @@
+{
+  "id": 2998,
+  "title": "Minimum Number of Operations to Make X and Y Equal",
+  "slug": "minimum-number-of-operations-to-make-x-and-y-equal",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Breadth-First Search", "Memoization"],
+  "technique": "Memoized recursion around multiples of 5 and 11"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2996,
+  "title": "Smallest Missing Integer Greater Than Sequential Prefix Sum",
+  "slug": "smallest-missing-integer-greater-than-sequential-prefix-sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Scan prefix, then hash set lookup"
+}

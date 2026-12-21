@@ -1,0 +1,8 @@
+{
+  "id": 2980,
+  "title": "Check if Bitwise OR Has Trailing Zeros",
+  "slug": "check-if-bitwise-or-has-trailing-zeros",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "Count even numbers"
+}

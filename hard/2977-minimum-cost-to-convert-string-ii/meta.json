@@ -1,0 +1,8 @@
+{
+  "id": 2977,
+  "title": "Minimum Cost to Convert String II",
+  "slug": "minimum-cost-to-convert-string-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Dynamic Programming", "Graph Theory", "Trie", "Shortest Path"],
+  "technique": "Trie ids + Floyd-Warshall + prefix DP"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3000,
+  "title": "Maximum Area of Longest Diagonal Rectangle",
+  "slug": "maximum-area-of-longest-diagonal-rectangle",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Single pass comparing squared diagonals"
+}
