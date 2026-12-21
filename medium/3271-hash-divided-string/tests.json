@@ -1,0 +1,12 @@
+{
+  "function": "stringHash",
+  "cases": [
+    {"input": ["abcd", 2], "output": "bf"},
+    {"input": ["mxz", 3], "output": "i"},
+    {"input": ["a", 1], "output": "a"},
+    {"input": ["zzzz", 1], "output": "zzzz"},
+    {"input": ["zzzz", 4], "output": "w"},
+    {"input": ["aaaaaa", 3], "output": "aa"},
+    {"input": ["abcdefghijklmnopqrstuvwxyz", 13], "output": "an"}
+  ]
+}

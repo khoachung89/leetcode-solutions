@@ -1,0 +1,12 @@
+{
+  "function": "checkTwoChessboards",
+  "cases": [
+    {"input": ["a1", "c3"], "output": true},
+    {"input": ["a1", "h3"], "output": false},
+    {"input": ["a1", "a1"], "output": true},
+    {"input": ["a1", "h8"], "output": true},
+    {"input": ["a8", "h1"], "output": true},
+    {"input": ["d4", "d5"], "output": false},
+    {"input": ["b1", "a2"], "output": true}
+  ]
+}

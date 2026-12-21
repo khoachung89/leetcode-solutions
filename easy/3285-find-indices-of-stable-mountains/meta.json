@@ -1,0 +1,8 @@
+{
+  "id": 3285,
+  "title": "Find Indices of Stable Mountains",
+  "slug": "find-indices-of-stable-mountains",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Single pass"
+}

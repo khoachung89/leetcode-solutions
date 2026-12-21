@@ -1,0 +1,13 @@
+{
+  "function": "countGoodIntegers",
+  "cases": [
+    {"input": [3, 5], "output": 27},
+    {"input": [1, 4], "output": 2},
+    {"input": [5, 6], "output": 2468},
+    {"input": [1, 1], "output": 9},
+    {"input": [2, 1], "output": 9},
+    {"input": [10, 1], "output": 41457024},
+    {"input": [10, 9], "output": 4610368},
+    {"input": [9, 7], "output": 36789447}
+  ]
+}

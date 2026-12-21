@@ -1,0 +1,8 @@
+{
+  "id": 3286,
+  "title": "Find a Safe Walk Through a Grid",
+  "slug": "find-a-safe-walk-through-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Graph Theory", "Heap (Priority Queue)", "Matrix", "Shortest Path"],
+  "technique": "0-1 BFS"
+}

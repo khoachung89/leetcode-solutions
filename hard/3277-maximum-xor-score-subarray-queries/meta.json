@@ -1,0 +1,8 @@
+{
+  "id": 3277,
+  "title": "Maximum XOR Score Subarray Queries",
+  "slug": "maximum-xor-score-subarray-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Interval DP on the XOR triangle"
+}

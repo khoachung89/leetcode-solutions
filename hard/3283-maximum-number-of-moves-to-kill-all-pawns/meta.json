@@ -1,0 +1,8 @@
+{
+  "id": 3283,
+  "title": "Maximum Number of Moves to Kill All Pawns",
+  "slug": "maximum-number-of-moves-to-kill-all-pawns",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Bit Manipulation", "Breadth-First Search", "Game Theory", "Bitmask"],
+  "technique": "BFS distances plus minimax bitmask DP"
+}

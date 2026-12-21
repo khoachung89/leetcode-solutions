@@ -1,0 +1,8 @@
+{
+  "id": 3282,
+  "title": "Reach End of Array With Max Score",
+  "slug": "reach-end-of-array-with-max-score",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: prefix maximum per step"
+}

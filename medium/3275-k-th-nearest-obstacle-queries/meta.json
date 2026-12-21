@@ -1,0 +1,8 @@
+{
+  "id": 3275,
+  "title": "K-th Nearest Obstacle Queries",
+  "slug": "k-th-nearest-obstacle-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Heap (Priority Queue)"],
+  "technique": "Max-heap of the k smallest distances"
+}
