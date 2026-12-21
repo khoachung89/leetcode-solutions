@@ -1,0 +1,8 @@
+{
+  "id": 4026,
+  "title": "Maximum Gap Between Stations",
+  "slug": "maximum-gap-between-stations",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Greedy"],
+  "technique": "Greedy leftmost / rightmost matching"
+}

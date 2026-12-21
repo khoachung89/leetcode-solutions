@@ -1,0 +1,8 @@
+{
+  "id": 4025,
+  "title": "Minimize the Maximum Waiting Time at Synchronized Traffic Lights",
+  "slug": "minimize-the-maximum-waiting-time-at-synchronized-traffic-lights",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: longest green"
+}

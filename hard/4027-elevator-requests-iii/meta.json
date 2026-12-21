@@ -1,0 +1,8 @@
+{
+  "id": 4027,
+  "title": "Elevator Requests III",
+  "slug": "elevator-requests-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Sorting", "Bitmask"],
+  "technique": "Bitmask DP over orders"
+}

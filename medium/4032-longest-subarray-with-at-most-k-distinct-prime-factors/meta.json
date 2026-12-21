@@ -1,0 +1,8 @@
+{
+  "id": 4032,
+  "title": "Longest Subarray With at Most K Distinct Prime Factors",
+  "slug": "longest-subarray-with-at-most-k-distinct-prime-factors",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Sliding Window", "Number Theory"],
+  "technique": "Sliding window + SPF sieve"
+}

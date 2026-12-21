@@ -1,0 +1,8 @@
+{
+  "id": 4022,
+  "title": "K-th Digit in Infinite String",
+  "slug": "k-th-digit-in-infinite-string",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Digit-length counting"
+}

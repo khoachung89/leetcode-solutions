@@ -1,0 +1,8 @@
+{
+  "id": 3988,
+  "title": "Create Grid With Exactly K Paths I",
+  "slug": "create-grid-with-exactly-k-paths-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Matrix", "Combinatorics"],
+  "technique": "Construction: two-row strip"
+}

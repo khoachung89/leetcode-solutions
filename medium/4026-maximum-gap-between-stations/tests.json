@@ -1,0 +1,14 @@
+{
+  "function": "maximumGap",
+  "cases": [
+    {"input": ["aa", "aaaa"], "output": 3},
+    {"input": ["xyz", "xyzz"], "output": 2},
+    {"input": ["cbc", "cbcdbc"], "output": 4},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["a", "bab"], "output": 0},
+    {"input": ["ab", "ab"], "output": 1},
+    {"input": ["ab", "aaabbb"], "output": 5},
+    {"input": ["abc", "zazbzcz"], "output": 2},
+    {"input": ["aba", "abababab"], "output": 5}
+  ]
+}
