@@ -299,6 +299,9 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["tripleGroups", nums, k]    groups of 3 that together hold exactly the multiset nums, each with
                                    max - min <= k, in any order; [] exactly when none exists (decided by
                                    the sorted greedy, which is exact) (2966)
+      ["roundRobinSchedule", n]    n*(n-1) matches [home, away], every ordered pair of different teams
+                                   0..n-1 exactly once, no team on two consecutive days; [] exactly
+                                   when n < 5, where no such schedule exists (3680)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -2370,6 +2373,30 @@ def _v_triple_groups(got, params, sigmas):
     return None
 
 
+def _v_round_robin(got, params, sigmas):
+    """[n]: a list of n*(n-1) matches [home, away] holding every ordered pair of different teams
+    in 0..n-1 exactly once, with no team playing on two consecutive days; [] exactly when n < 5
+    (for n <= 4 two consecutive matches would need 4 distinct teams each time, which runs out of
+    pairs; from n = 5 a schedule exists) (3680)."""
+    (n,) = params
+    if not (isinstance(got, list) and all(_int_list(g) is None for g in got)):
+        return f"got {_short(got)}, want a list of [home, away] pairs"
+    if n < 5:
+        return None if got == [] else f"got {_short(got)}, want [] (no schedule exists for n = {n})"
+    if len(got) != n * (n - 1):
+        return f"got {len(got)} matches, want n*(n-1) = {n * (n - 1)}"
+    seen = set()
+    for d, g in enumerate(got):
+        if len(g) != 2 or g[0] == g[1] or not all(0 <= t < n for t in g):
+            return f"day {d}: {_short(g)} is not a match between two different teams in 0..{n - 1}"
+        if tuple(g) in seen:
+            return f"day {d}: match {_short(g)} is played twice"
+        seen.add(tuple(g))
+        if d and set(g) & set(got[d - 1]):
+            return f"day {d}: {_short(g)} shares a team with day {d - 1}'s {_short(got[d - 1])}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -2425,6 +2452,7 @@ VALIDATORS = {  # name -> (function, number of params)
     "hammingGroups": (_v_hamming_groups, 2),
     "indexValueGap": (_v_index_value_gap, 3),
     "tripleGroups": (_v_triple_groups, 2),
+    "roundRobinSchedule": (_v_round_robin, 1),
 }
 
 
