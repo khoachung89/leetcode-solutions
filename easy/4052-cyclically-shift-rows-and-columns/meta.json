@@ -1,0 +1,8 @@
+{
+  "id": 4052,
+  "title": "Cyclically Shift Rows and Columns",
+  "slug": "cyclically-shift-rows-and-columns",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix", "Simulation"],
+  "technique": "Index arithmetic modulo n"
+}

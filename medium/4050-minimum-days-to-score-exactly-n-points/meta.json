@@ -1,0 +1,8 @@
+{
+  "id": 4050,
+  "title": "Minimum Days to Score Exactly N Points",
+  "slug": "minimum-days-to-score-exactly-n-points",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Unbounded knapsack over triangular numbers"
+}

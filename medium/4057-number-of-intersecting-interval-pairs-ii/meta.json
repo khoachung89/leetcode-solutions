@@ -1,0 +1,8 @@
+{
+  "id": 4057,
+  "title": "Number of Intersecting Interval Pairs II",
+  "slug": "number-of-intersecting-interval-pairs-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Sorting"],
+  "technique": "Complement counting with sorted starts"
+}
