@@ -1,0 +1,8 @@
+{
+  "id": 3850,
+  "title": "Count Sequences to K",
+  "slug": "count-sequences-to-k",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Memoization", "Number Theory"],
+  "technique": "DP over prime exponent vectors (2, 3, 5)"
+}

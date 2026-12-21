@@ -1,0 +1,14 @@
+{
+  "function": "almostPalindromic",
+  "cases": [
+    {"input": ["abca"], "output": 4},
+    {"input": ["abba"], "output": 4},
+    {"input": ["zzabba"], "output": 5},
+    {"input": ["ab"], "output": 2},
+    {"input": ["aa"], "output": 2},
+    {"input": ["abcd"], "output": 2},
+    {"input": ["aaaaa"], "output": 5},
+    {"input": ["abcdcxba"], "output": 8},
+    {"input": ["aaabbaabbbababbabaabbaaabaaaabbbaaaaabaabaaabbaaabababbaababbaaabaaaabaaababbbbbaaaabaaabaabbaaabaabbaaabbabaaaabbbaaababaaabbbaaabbbabbaaabababaababbbbbaabaaabbaaaabaaabaabababaabaabbaabbbaabaaababaa"], "output": 24}
+  ]
+}

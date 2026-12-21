@@ -1,0 +1,8 @@
+{
+  "id": 3848,
+  "title": "Check Digitorial Permutation",
+  "slug": "check-digitorial-permutation",
+  "difficulty": "Medium",
+  "tags": ["Math", "Counting"],
+  "technique": "Invariant factorial sum and digit multiset comparison"
+}

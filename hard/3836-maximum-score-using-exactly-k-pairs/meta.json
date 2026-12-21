@@ -1,0 +1,8 @@
+{
+  "id": 3836,
+  "title": "Maximum Score Using Exactly K Pairs",
+  "slug": "maximum-score-using-exactly-k-pairs",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Three-dimensional DP over prefixes and pair count"
+}

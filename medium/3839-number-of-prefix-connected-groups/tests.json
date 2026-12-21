@@ -1,0 +1,13 @@
+{
+  "function": "prefixConnected",
+  "cases": [
+    {"input": [["apple", "apply", "banana", "bandit"], 2], "output": 2},
+    {"input": [["car", "cat", "cartoon"], 3], "output": 1},
+    {"input": [["bat", "dog", "dog", "doggy", "bat"], 3], "output": 2},
+    {"input": [["a"], 1], "output": 0},
+    {"input": [["ab", "ab", "ab"], 3], "output": 0},
+    {"input": [["abc", "abd", "abe", "xbc"], 1], "output": 1},
+    {"input": [["abc", "abd", "abe", "xbc"], 2], "output": 1},
+    {"input": [["aa", "aa", "b", "b", "c"], 1], "output": 2}
+  ]
+}

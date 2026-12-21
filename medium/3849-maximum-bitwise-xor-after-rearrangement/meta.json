@@ -1,0 +1,8 @@
+{
+  "id": 3849,
+  "title": "Maximum Bitwise XOR After Rearrangement",
+  "slug": "maximum-bitwise-xor-after-rearrangement",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy", "Bit Manipulation"],
+  "technique": "Greedy from the most significant bit"
+}

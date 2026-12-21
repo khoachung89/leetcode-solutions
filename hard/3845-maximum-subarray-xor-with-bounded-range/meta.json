@@ -1,0 +1,8 @@
+{
+  "id": 3845,
+  "title": "Maximum Subarray XOR with Bounded Range",
+  "slug": "maximum-subarray-xor-with-bounded-range",
+  "difficulty": "Hard",
+  "tags": ["Array", "Bit Manipulation", "Trie", "Queue", "Sliding Window", "Prefix Sum", "Monotonic Queue"],
+  "technique": "Sliding window with monotonic deques and a counted binary trie"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3838,
+  "title": "Weighted Word Mapping",
+  "slug": "weighted-word-mapping",
+  "difficulty": "Easy",
+  "tags": ["Array", "String", "Simulation"],
+  "technique": "Direct simulation with modular mapping"
+}

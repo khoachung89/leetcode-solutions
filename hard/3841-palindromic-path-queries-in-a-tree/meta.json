@@ -1,0 +1,8 @@
+{
+  "id": 3841,
+  "title": "Palindromic Path Queries in a Tree",
+  "slug": "palindromic-path-queries-in-a-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Divide and Conquer", "Bit Manipulation", "Tree", "Depth-First Search", "Binary Indexed Tree", "Segment Tree"],
+  "technique": "Euler tour + XOR Fenwick tree + binary-lifting LCA"
+}

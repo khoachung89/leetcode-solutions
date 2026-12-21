@@ -1,0 +1,8 @@
+{
+  "id": 3844,
+  "title": "Longest Almost-Palindromic Substring",
+  "slug": "longest-almost-palindromic-substring",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Dynamic Programming"],
+  "technique": "Center expansion with one skip"
+}
