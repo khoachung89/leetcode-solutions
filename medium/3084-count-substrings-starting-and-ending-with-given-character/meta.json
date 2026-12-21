@@ -1,0 +1,8 @@
+{
+  "id": 3084,
+  "title": "Count Substrings Starting and Ending with Given Character",
+  "slug": "count-substrings-starting-and-ending-with-given-character",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Counting"],
+  "technique": "Counting pairs (combinatorics)"
+}

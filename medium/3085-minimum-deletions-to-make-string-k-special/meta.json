@@ -1,0 +1,8 @@
+{
+  "id": 3085,
+  "title": "Minimum Deletions to Make String K-Special",
+  "slug": "minimum-deletions-to-make-string-k-special",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Greedy", "Sorting", "Counting"],
+  "technique": "Try every kept minimum frequency"
+}

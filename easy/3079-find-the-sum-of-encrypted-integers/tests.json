@@ -1,0 +1,12 @@
+{
+  "function": "sumOfEncryptedInt",
+  "cases": [
+    {"input": [[1, 2, 3]], "output": 6},
+    {"input": [[10, 21, 31]], "output": 66},
+    {"input": [[1000]], "output": 1111},
+    {"input": [[999, 1]], "output": 1000},
+    {"input": [[523, 213]], "output": 888},
+    {"input": [[7]], "output": 7},
+    {"input": [[1000, 1000, 1000]], "output": 3333}
+  ]
+}

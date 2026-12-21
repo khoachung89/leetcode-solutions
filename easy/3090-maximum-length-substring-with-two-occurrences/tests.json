@@ -1,0 +1,12 @@
+{
+  "function": "maximumLengthSubstring",
+  "cases": [
+    {"input": ["bcbbbcba"], "output": 4},
+    {"input": ["aaaa"], "output": 2},
+    {"input": ["ab"], "output": 2},
+    {"input": ["aabbcc"], "output": 6},
+    {"input": ["abcabcabc"], "output": 6},
+    {"input": ["zz"], "output": 2},
+    {"input": ["aaabbbaaa"], "output": 4}
+  ]
+}

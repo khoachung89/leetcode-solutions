@@ -1,0 +1,8 @@
+{
+  "id": 3080,
+  "title": "Mark Elements on Array by Performing Queries",
+  "slug": "mark-elements-on-array-by-performing-queries",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Sorted index order with a moving pointer"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3075,
+  "title": "Maximize Happiness of Selected Children",
+  "slug": "maximize-happiness-of-selected-children",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort descending, greedy"
+}
