@@ -1,0 +1,8 @@
+{
+  "id": 3869,
+  "title": "Count Fancy Numbers in a Range",
+  "slug": "count-fancy-numbers-in-a-range",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Digit DP on digit sum plus enumeration of monotone numbers"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3877,
+  "title": "Minimum Removals to Achieve Target XOR",
+  "slug": "minimum-removals-to-achieve-target-xor",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation"],
+  "technique": "Knapsack DP over XOR values"
+}

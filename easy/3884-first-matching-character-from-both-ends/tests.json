@@ -1,0 +1,14 @@
+{
+  "function": "firstMatchingIndex",
+  "cases": [
+    {"input": ["abcacbd"], "output": 1},
+    {"input": ["abc"], "output": 1},
+    {"input": ["abcdab"], "output": -1},
+    {"input": ["a"], "output": 0},
+    {"input": ["ab"], "output": -1},
+    {"input": ["aa"], "output": 0},
+    {"input": ["abcd"], "output": -1},
+    {"input": ["zyxwvuuvwxyz"], "output": 0},
+    {"input": ["abcdefghija"], "output": 0}
+  ]
+}

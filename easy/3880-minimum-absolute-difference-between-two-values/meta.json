@@ -1,0 +1,8 @@
+{
+  "id": 3880,
+  "title": "Minimum Absolute Difference Between Two Values",
+  "slug": "minimum-absolute-difference-between-two-values",
+  "difficulty": "Easy",
+  "tags": ["Array", "Enumeration"],
+  "technique": "One pass tracking the last position of each value"
+}

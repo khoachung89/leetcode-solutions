@@ -1,0 +1,8 @@
+{
+  "id": 3871,
+  "title": "Count Commas in Range II",
+  "slug": "count-commas-in-range-ii",
+  "difficulty": "Medium",
+  "tags": ["Math"],
+  "technique": "Count per comma position"
+}

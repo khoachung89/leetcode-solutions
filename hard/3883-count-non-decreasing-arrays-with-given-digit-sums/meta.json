@@ -1,0 +1,8 @@
+{
+  "id": 3883,
+  "title": "Count Non Decreasing Arrays With Given Digit Sums",
+  "slug": "count-non-decreasing-arrays-with-given-digit-sums",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "DP over last value with prefix sums"
+}
