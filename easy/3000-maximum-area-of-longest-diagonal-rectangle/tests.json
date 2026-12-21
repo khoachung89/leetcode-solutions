@@ -1,0 +1,12 @@
+{
+  "function": "areaOfMaxDiagonal",
+  "cases": [
+    {"input": [[[9, 3], [8, 6]]], "output": 48},
+    {"input": [[[3, 4], [4, 3]]], "output": 12},
+    {"input": [[[1, 1]]], "output": 1},
+    {"input": [[[6, 5], [8, 1], [1, 8]]], "output": 8},
+    {"input": [[[2, 6], [5, 1], [3, 10], [8, 4]]], "output": 30},
+    {"input": [[[100, 100], [1, 100]]], "output": 10000},
+    {"input": [[[1, 7], [5, 5]]], "output": 25}
+  ]
+}

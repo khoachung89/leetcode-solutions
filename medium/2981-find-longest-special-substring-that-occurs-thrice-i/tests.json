@@ -1,0 +1,12 @@
+{
+  "function": "maximumLength",
+  "cases": [
+    {"input": ["aaaa"], "output": 2},
+    {"input": ["abcdef"], "output": -1},
+    {"input": ["abcaba"], "output": 1},
+    {"input": ["aaa"], "output": 1},
+    {"input": ["aaabaaa"], "output": 2},
+    {"input": ["zzzzzzzzzz"], "output": 8},
+    {"input": ["aabbaabbaa"], "output": 2}
+  ]
+}

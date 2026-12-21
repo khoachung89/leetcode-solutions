@@ -1,0 +1,8 @@
+{
+  "id": 2999,
+  "title": "Count the Number of Powerful Integers",
+  "slug": "count-the-number-of-powerful-integers",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Dynamic Programming"],
+  "technique": "Digit counting over the free prefix"
+}

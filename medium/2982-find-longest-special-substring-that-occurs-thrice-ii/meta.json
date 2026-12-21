@@ -1,0 +1,8 @@
+{
+  "id": 2982,
+  "title": "Find Longest Special Substring That Occurs Thrice II",
+  "slug": "find-longest-special-substring-that-occurs-thrice-ii",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Binary Search", "Sliding Window", "Counting"],
+  "technique": "Three longest runs per letter"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "minOperations",
+  "cases": [
+    {"input": [[2, 1, 3, 4], 1], "output": 2},
+    {"input": [[2, 0, 2, 0], 0], "output": 0},
+    {"input": [[0], 1000000], "output": 7},
+    {"input": [[5], 5], "output": 0},
+    {"input": [[1000000, 1000000], 0], "output": 0},
+    {"input": [[0, 0, 0], 1048575], "output": 20},
+    {"input": [[7, 8], 0], "output": 4}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "function": "minimumCost",
+  "cases": [
+    {"input": ["abcd", "acbe", ["a", "b", "c", "c", "e", "d"], ["b", "c", "b", "e", "b", "e"], [2, 5, 5, 1, 2, 20]], "output": 28},
+    {"input": ["aaaa", "bbbb", ["a", "c"], ["c", "b"], [1, 2]], "output": 12},
+    {"input": ["abcd", "abce", ["a"], ["e"], [10000]], "output": -1},
+    {"input": ["xyz", "xyz", ["a"], ["b"], [5]], "output": 0},
+    {"input": ["a", "b", ["a", "a", "a", "c"], ["b", "b", "c", "b"], [9, 7, 1, 2]], "output": 3},
+    {"input": ["ab", "ba", ["a", "b"], ["b", "a"], [1000000, 1000000]], "output": 2000000},
+    {"input": ["z", "a", ["a"], ["z"], [1]], "output": -1}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2976,
+  "title": "Minimum Cost to Convert String I",
+  "slug": "minimum-cost-to-convert-string-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Graph Theory", "Shortest Path"],
+  "technique": "Floyd-Warshall on the 26 letters"
+}
