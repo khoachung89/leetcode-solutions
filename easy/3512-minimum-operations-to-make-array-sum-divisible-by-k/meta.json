@@ -1,0 +1,8 @@
+{
+  "id": 3512,
+  "title": "Minimum Operations to Make Array Sum Divisible by K",
+  "slug": "minimum-operations-to-make-array-sum-divisible-by-k",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Remainder of the sum"
+}

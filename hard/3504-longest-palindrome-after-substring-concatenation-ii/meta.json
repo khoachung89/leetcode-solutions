@@ -1,0 +1,8 @@
+{
+  "id": 3504,
+  "title": "Longest Palindrome After Substring Concatenation II",
+  "slug": "longest-palindrome-after-substring-concatenation-ii",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Dynamic Programming"],
+  "technique": "Mirror-match DP plus longest palindrome at each end"
+}

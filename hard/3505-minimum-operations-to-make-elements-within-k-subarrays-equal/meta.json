@@ -1,0 +1,8 @@
+{
+  "id": 3505,
+  "title": "Minimum Operations to Make Elements Within K Subarrays Equal",
+  "slug": "minimum-operations-to-make-elements-within-k-subarrays-equal",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Dynamic Programming", "Sliding Window", "Heap (Priority Queue)"],
+  "technique": "Sliding-window median with Fenwick trees, then DP over windows"
+}

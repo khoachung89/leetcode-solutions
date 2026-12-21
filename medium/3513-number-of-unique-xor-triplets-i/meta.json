@@ -1,0 +1,8 @@
+{
+  "id": 3513,
+  "title": "Number of Unique XOR Triplets I",
+  "slug": "number-of-unique-xor-triplets-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Bit Manipulation"],
+  "technique": "Power-of-two closure"
+}
