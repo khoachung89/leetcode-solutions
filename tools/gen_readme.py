@@ -53,6 +53,8 @@ def skip_reason(p):
         return "pandas only (DataFrame exercise, no JS/TS/C# version)"
     if p.get("only") == "JavaScript":
         return "JavaScript only (JS language exercise, no Python/C# version)"
+    if p.get("only") == "SQL":
+        return "SQL only (no Python/JS/TS/C# version)"
     tags = set(p.get("tags", []))
     if tags and tags <= {"Database"}:
         return "SQL only (no Python/JS/TS/C# version)"
