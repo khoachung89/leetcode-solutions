@@ -1,0 +1,8 @@
+{
+  "id": 4010,
+  "title": "Maximize Pair Strength Using GCD",
+  "slug": "maximize-pair-strength-using-gcd",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Enumeration", "Number Theory"],
+  "technique": "Enumerate pairs, product of gcd cofactors"
+}

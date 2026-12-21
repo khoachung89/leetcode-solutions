@@ -1,0 +1,8 @@
+{
+  "id": 3963,
+  "title": "Create Grid With Exactly One Path",
+  "slug": "create-grid-with-exactly-one-path",
+  "difficulty": "Easy",
+  "tags": [],
+  "technique": "Construction: open first row and last column"
+}

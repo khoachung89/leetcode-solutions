@@ -1,0 +1,8 @@
+{
+  "id": 4007,
+  "title": "Widest Possible Fence",
+  "slug": "widest-possible-fence",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Counting", "Enumeration"],
+  "technique": "Enumerate value pairs, group by target sum"
+}

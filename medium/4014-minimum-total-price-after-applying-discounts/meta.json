@@ -1,0 +1,8 @@
+{
+  "id": 4014,
+  "title": "Minimum Total Price After Applying Discounts",
+  "slug": "minimum-total-price-after-applying-discounts",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Greedy", "Sorting"],
+  "technique": "Sort both, pair largest with largest"
+}

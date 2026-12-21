@@ -1,0 +1,8 @@
+{
+  "id": 4012,
+  "title": "Count of Unfinished Tasks After Each Shift",
+  "slug": "count-of-unfinished-tasks-after-each-shift",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Prefix Sum"],
+  "technique": "Prefix sums plus binary search on work done"
+}
