@@ -1,0 +1,11 @@
+{
+  "function": "stringIndices",
+  "cases": [
+    {"input": [["abcd", "bcd", "xbcd"], ["cd", "bcd", "xyz"]], "output": [1, 1, 1]},
+    {"input": [["abcdefgh", "poiuygh", "ghghgh"], ["gh", "acbfgh", "acbfegh"]], "output": [2, 0, 2]},
+    {"input": [["a"], ["b"]], "output": [0]},
+    {"input": [["ab", "b", "cb"], ["b", "zab", "q"]], "output": [1, 0, 1]},
+    {"input": [["xyz", "yz", "z", "xyz"], ["xyz", "wxyz", "az", "zz"]], "output": [0, 0, 2, 2]},
+    {"input": [["aaaa", "aa", "aaa"], ["a", "aaaaa", "b"]], "output": [1, 0, 1]}
+  ]
+}

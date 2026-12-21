@@ -1,0 +1,8 @@
+{
+  "id": 3099,
+  "title": "Harshad Number",
+  "slug": "harshad-number",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Digit sum and a divisibility check"
+}

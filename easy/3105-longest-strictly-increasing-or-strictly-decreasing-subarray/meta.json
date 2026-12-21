@@ -1,0 +1,8 @@
+{
+  "id": 3105,
+  "title": "Longest Strictly Increasing or Strictly Decreasing Subarray",
+  "slug": "longest-strictly-increasing-or-strictly-decreasing-subarray",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "One pass tracking increasing and decreasing run lengths"
+}
