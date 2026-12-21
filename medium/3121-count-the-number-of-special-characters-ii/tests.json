@@ -1,0 +1,15 @@
+{
+  "function": "numberOfSpecialChars",
+  "cases": [
+    {"input": ["aaAbcBC"], "output": 3},
+    {"input": ["abc"], "output": 0},
+    {"input": ["AbBCab"], "output": 0},
+    {"input": ["a"], "output": 0},
+    {"input": ["aA"], "output": 1},
+    {"input": ["Aa"], "output": 0},
+    {"input": ["aAa"], "output": 0},
+    {"input": ["abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"], "output": 26},
+    {"input": ["AAaa"], "output": 0},
+    {"input": ["zZzZ"], "output": 0}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "function": "isValid",
+  "cases": [
+    {"input": ["234Adas"], "output": true},
+    {"input": ["b3"], "output": false},
+    {"input": ["a3$e"], "output": false},
+    {"input": ["aBc"], "output": true},
+    {"input": ["AEI"], "output": false},
+    {"input": ["123"], "output": false},
+    {"input": ["bcd"], "output": false},
+    {"input": ["ab"], "output": false},
+    {"input": ["UuE6"], "output": false},
+    {"input": ["b@c"], "output": false},
+    {"input": ["Ya1"], "output": true},
+    {"input": ["#ab"], "output": false}
+  ]
+}

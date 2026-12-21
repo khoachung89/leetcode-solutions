@@ -1,0 +1,8 @@
+{
+  "id": 3131,
+  "title": "Find the Integer Added to Array I",
+  "slug": "find-the-integer-added-to-array-i",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Difference of minimums"
+}

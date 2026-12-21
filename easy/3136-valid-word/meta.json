@@ -1,0 +1,8 @@
+{
+  "id": 3136,
+  "title": "Valid Word",
+  "slug": "valid-word",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Single scan with character classes"
+}

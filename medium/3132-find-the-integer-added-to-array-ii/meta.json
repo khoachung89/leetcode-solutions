@@ -1,0 +1,8 @@
+{
+  "id": 3132,
+  "title": "Find the Integer Added to Array II",
+  "slug": "find-the-integer-added-to-array-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Sorting", "Enumeration"],
+  "technique": "Sorting plus subsequence check for three candidates"
+}
