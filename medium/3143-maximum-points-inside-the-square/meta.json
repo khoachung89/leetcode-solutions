@@ -1,0 +1,8 @@
+{
+  "id": 3143,
+  "title": "Maximum Points Inside the Square",
+  "slug": "maximum-points-inside-the-square",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Binary Search", "Sorting"],
+  "technique": "Track nearest and second-nearest distance per tag"
+}

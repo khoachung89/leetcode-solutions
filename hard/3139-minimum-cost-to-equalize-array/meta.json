@@ -1,0 +1,8 @@
+{
+  "id": 3139,
+  "title": "Minimum Cost to Equalize Array",
+  "slug": "minimum-cost-to-equalize-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Enumeration"],
+  "technique": "Enumerate the final value, pair increments greedily"
+}

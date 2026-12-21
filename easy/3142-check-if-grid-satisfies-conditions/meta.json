@@ -1,0 +1,8 @@
+{
+  "id": 3142,
+  "title": "Check if Grid Satisfies Conditions",
+  "slug": "check-if-grid-satisfies-conditions",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix"],
+  "technique": "Compare each cell with its lower and right neighbour"
+}

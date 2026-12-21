@@ -1,0 +1,12 @@
+{
+  "function": "minAnagramLength",
+  "cases": [
+    {"input": ["abba"], "output": 2},
+    {"input": ["cdef"], "output": 4},
+    {"input": ["z"], "output": 1},
+    {"input": ["aaaaaa"], "output": 1},
+    {"input": ["abcbcacab"], "output": 3},
+    {"input": ["aabb"], "output": 4},
+    {"input": ["abababab"], "output": 2}
+  ]
+}

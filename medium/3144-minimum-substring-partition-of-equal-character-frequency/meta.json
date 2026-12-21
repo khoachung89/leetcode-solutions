@@ -1,0 +1,8 @@
+{
+  "id": 3144,
+  "title": "Minimum Substring Partition of Equal Character Frequency",
+  "slug": "minimum-substring-partition-of-equal-character-frequency",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Dynamic Programming", "Counting"],
+  "technique": "Prefix DP, balance test by max count times distinct letters"
+}

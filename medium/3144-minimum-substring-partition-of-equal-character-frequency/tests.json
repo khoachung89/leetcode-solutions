@@ -1,0 +1,14 @@
+{
+  "function": "minimumSubstringsInPartition",
+  "cases": [
+    {"input": ["fabccddg"], "output": 3},
+    {"input": ["abababaccddb"], "output": 2},
+    {"input": ["a"], "output": 1},
+    {"input": ["aaaa"], "output": 1},
+    {"input": ["abcabc"], "output": 1},
+    {"input": ["aab"], "output": 2},
+    {"input": ["abcdab"], "output": 2},
+    {"input": ["aabbccd"], "output": 2},
+    {"input": ["bacacbacaccabccbacaababcaccccaccabcaacbabacacababcbcaaaaaccaaaabacbabcccabacabaaccbccacaaaaabacbaccbacabacbabacaccbaabbccbccbbbcacacccbabccbabcbaabababbaaccccbbbaacaacababaaabbcaaabaccbaabcacccccacbccaaabbbcbaacccbbcacaaabbaccbbcaaaabccbbaaacbacaabaaaaccbccaabbababccbcccbacbccaaaabacbbaabacbaaccccaccaccaaaccbacabaacabcbbcbabcccabcaaacaacbbacaacacaabaccbbccbcbbaaaabcbcacbbcabcababbacabaaaaabacbbbaccbcbaccabbbbcbccacabcaacccbcaccccaaacabbabcbccbccaaaacbbcbcaaaaacabccabcccbbaabbbcabbbccaabaaabaaaccbcbbcabbaabccabaacbcbcbccbccabaccacccbccbccabbabaccbbabbbbccbccccabbcbccabbbacbabaccbbbacbabacaaacbaaacaababacaacabcbbcbbbacabbcbcbbcbaaacacabababbaacaccaaacbacbaacccccbbabcbcaabbacacabbbbbabbccbbbabbaacbbcbccaabcbcababcacbccaacabcaccabcbcbbaaacccbccaaaaaacbabaaabbacaacbbacccbccacaccbaabbbccbacabbcaacacaacbcbcacbaabbccbacbbcbcbabbbccccababbcacccbabaccbbabaabbbabbcaabcbcbcabbbcbccbcccbbcbabbbcccaaccacacbcacabcccababbabbbbacaccaaaacbaabbacbccacacbaacbaaaabcbcbbcbbaacbccaaabcababbccccbbbaccbccccbca"], "output": 45}
+  ]
+}

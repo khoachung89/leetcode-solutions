@@ -1,0 +1,8 @@
+{
+  "id": 3148,
+  "title": "Maximum Difference Score in a Grid",
+  "slug": "maximum-difference-score-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Telescoping sum plus 2D prefix minimum"
+}

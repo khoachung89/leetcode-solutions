@@ -1,0 +1,8 @@
+{
+  "id": 3147,
+  "title": "Taking Maximum Energy From the Mystic Dungeon",
+  "slug": "taking-maximum-energy-from-the-mystic-dungeon",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Suffix sums with stride k"
+}

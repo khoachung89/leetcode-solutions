@@ -1,0 +1,11 @@
+{
+  "function": "isArraySpecial",
+  "cases": [
+    {"input": [[1]], "output": true},
+    {"input": [[2, 1, 4]], "output": true},
+    {"input": [[4, 3, 1, 6]], "output": false},
+    {"input": [[2, 2]], "output": false},
+    {"input": [[1, 2, 3, 4, 5, 6]], "output": true},
+    {"input": [[100, 99, 98, 96]], "output": false}
+  ]
+}

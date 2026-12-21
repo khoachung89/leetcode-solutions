@@ -1,0 +1,8 @@
+{
+  "id": 3137,
+  "title": "Minimum Number of Operations to Make Word K-Periodic",
+  "slug": "minimum-number-of-operations-to-make-word-k-periodic",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Count the k-length blocks, keep the most common one"
+}

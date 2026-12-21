@@ -1,0 +1,11 @@
+{
+  "function": "findPermutationDifference",
+  "cases": [
+    {"input": ["abc", "bac"], "output": 2},
+    {"input": ["abcde", "edbac"], "output": 12},
+    {"input": ["a", "a"], "output": 0},
+    {"input": ["xyz", "xyz"], "output": 0},
+    {"input": ["ab", "ba"], "output": 2},
+    {"input": ["abcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcba"], "output": 338}
+  ]
+}
