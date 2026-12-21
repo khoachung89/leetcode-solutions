@@ -1,0 +1,8 @@
+{
+  "id": 3543,
+  "title": "Maximum Weighted K-Edge Path",
+  "slug": "maximum-weighted-k-edge-path",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Dynamic Programming", "Graph Theory"],
+  "technique": "Layered DP with reachable-sum bitsets"
+}

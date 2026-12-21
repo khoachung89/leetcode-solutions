@@ -1,0 +1,8 @@
+{
+  "id": 3545,
+  "title": "Minimum Deletions for At Most K Distinct Characters",
+  "slug": "minimum-deletions-for-at-most-k-distinct-characters",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Greedy", "Sorting", "Counting"],
+  "technique": "Greedy: delete the rarest letters"
+}

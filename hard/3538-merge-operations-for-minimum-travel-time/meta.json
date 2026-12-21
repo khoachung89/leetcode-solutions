@@ -1,0 +1,8 @@
+{
+  "id": 3538,
+  "title": "Merge Operations for Minimum Travel Time",
+  "slug": "merge-operations-for-minimum-travel-time",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "DP over kept signs (last two kept, merges used)"
+}

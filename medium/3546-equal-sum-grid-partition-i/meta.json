@@ -1,0 +1,8 @@
+{
+  "id": 3546,
+  "title": "Equal Sum Grid Partition I",
+  "slug": "equal-sum-grid-partition-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Enumeration", "Prefix Sum"],
+  "technique": "Prefix sums over rows and columns"
+}

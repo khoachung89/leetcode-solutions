@@ -1,0 +1,8 @@
+{
+  "id": 3547,
+  "title": "Maximum Sum of Edge Values in a Graph",
+  "slug": "maximum-sum-of-edge-values-in-a-graph",
+  "difficulty": "Hard",
+  "tags": ["Math", "Greedy", "Graph Theory"],
+  "technique": "Greedy zigzag placement around the largest value"
+}

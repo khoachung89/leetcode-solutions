@@ -1,0 +1,8 @@
+{
+  "id": 3537,
+  "title": "Fill a Special Grid",
+  "slug": "fill-a-special-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Matrix"],
+  "technique": "Recursive quadrant filling (divide and conquer)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3542,
+  "title": "Minimum Operations to Convert All Elements to Zero",
+  "slug": "minimum-operations-to-convert-all-elements-to-zero",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Stack", "Greedy", "Monotonic Stack"],
+  "technique": "Monotonic stack"
+}
