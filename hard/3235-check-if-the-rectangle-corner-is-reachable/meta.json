@@ -1,0 +1,8 @@
+{
+  "id": 3235,
+  "title": "Check if the Rectangle Corner Is Reachable",
+  "slug": "check-if-the-rectangle-corner-is-reachable",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Depth-First Search", "Breadth-First Search", "Union-Find", "Geometry"],
+  "technique": "Union circles that touch inside the rectangle; fail if a group links top/left to bottom/right"
+}

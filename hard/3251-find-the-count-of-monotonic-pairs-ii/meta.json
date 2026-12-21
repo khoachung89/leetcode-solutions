@@ -1,0 +1,8 @@
+{
+  "id": 3251,
+  "title": "Find the Count of Monotonic Pairs II",
+  "slug": "find-the-count-of-monotonic-pairs-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Combinatorics", "Prefix Sum"],
+  "technique": "Subtract forced rises, then count with C(m + n, n)"
+}

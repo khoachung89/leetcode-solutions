@@ -1,0 +1,8 @@
+{
+  "id": 3241,
+  "title": "Time Taken to Mark All Nodes",
+  "slug": "time-taken-to-mark-all-nodes",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Tree", "Depth-First Search", "Graph Theory", "DP on Trees"],
+  "technique": "Rerooting DP with the two best child paths"
+}

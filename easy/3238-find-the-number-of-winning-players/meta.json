@@ -1,0 +1,8 @@
+{
+  "id": 3238,
+  "title": "Find the Number of Winning Players",
+  "slug": "find-the-number-of-winning-players",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Count balls per player and color"
+}

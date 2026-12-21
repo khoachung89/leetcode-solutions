@@ -1,0 +1,11 @@
+{
+  "function": "finalPositionOfSnake",
+  "cases": [
+    {"input": [2, ["RIGHT", "DOWN"]], "output": 3},
+    {"input": [3, ["DOWN", "RIGHT", "UP"]], "output": 1},
+    {"input": [2, ["DOWN"]], "output": 2},
+    {"input": [4, ["RIGHT", "RIGHT", "RIGHT", "DOWN", "DOWN", "DOWN"]], "output": 15},
+    {"input": [3, ["RIGHT", "LEFT", "DOWN", "UP"]], "output": 0},
+    {"input": [10, ["DOWN", "DOWN", "RIGHT", "RIGHT", "RIGHT", "UP", "LEFT"]], "output": 12}
+  ]
+}

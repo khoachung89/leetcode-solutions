@@ -1,0 +1,8 @@
+{
+  "id": 3242,
+  "title": "Design Neighbor Sum Service",
+  "slug": "design-neighbor-sum-service",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Design", "Matrix", "Simulation"],
+  "technique": "Map each value to its cell, then sum the in-grid neighbours"
+}

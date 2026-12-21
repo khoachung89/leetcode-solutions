@@ -1,0 +1,8 @@
+{
+  "id": 3239,
+  "title": "Minimum Number of Flips to Make Binary Grid Palindromic I",
+  "slug": "minimum-number-of-flips-to-make-binary-grid-palindromic-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Matrix"],
+  "technique": "Count mismatched mirror pairs for rows and for columns, take the smaller"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3249,
+  "title": "Count the Number of Good Nodes",
+  "slug": "count-the-number-of-good-nodes",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Depth-First Search"],
+  "technique": "Post-order subtree sizes, compare children's sizes"
+}
