@@ -1,0 +1,8 @@
+{
+  "id": 3630,
+  "title": "Partition Array for Maximum XOR and AND",
+  "slug": "partition-array-for-maximum-xor-and-and",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Greedy", "Bit Manipulation", "Enumeration"],
+  "technique": "Enumerate the AND group + XOR linear basis on the free bits"
+}

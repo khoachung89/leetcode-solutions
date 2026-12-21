@@ -1,0 +1,8 @@
+{
+  "id": 3627,
+  "title": "Maximum Median Sum of Subsequences of Size 3",
+  "slug": "maximum-median-sum-of-subsequences-of-size-3",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Greedy", "Sorting", "Game Theory"],
+  "technique": "Sort + greedy pick of every second largest"
+}
