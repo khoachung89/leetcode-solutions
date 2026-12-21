@@ -1,0 +1,8 @@
+{
+  "id": 3234,
+  "title": "Count the Number of Substrings With Dominant Ones",
+  "slug": "count-the-number-of-substrings-with-dominant-ones",
+  "difficulty": "Medium",
+  "tags": ["String", "Enumeration"],
+  "technique": "Enumerate the zero count up to sqrt(n)"
+}

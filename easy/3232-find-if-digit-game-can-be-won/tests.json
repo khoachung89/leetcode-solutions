@@ -1,0 +1,13 @@
+{
+  "function": "canAliceWin",
+  "cases": [
+    {"input": [[1, 2, 3, 4, 10]], "output": false},
+    {"input": [[1, 2, 3, 4, 5, 14]], "output": true},
+    {"input": [[5, 5, 5, 25]], "output": true},
+    {"input": [[1]], "output": true},
+    {"input": [[99]], "output": true},
+    {"input": [[9, 1, 10]], "output": false},
+    {"input": [[10, 99]], "output": true},
+    {"input": [[9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 90]], "output": false}
+  ]
+}

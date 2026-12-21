@@ -1,0 +1,8 @@
+{
+  "id": 3227,
+  "title": "Vowels Game in a String",
+  "slug": "vowels-game-in-a-string",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Brainteaser", "Game Theory"],
+  "technique": "Game theory: Alice wins iff a vowel exists"
+}

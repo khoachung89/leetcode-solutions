@@ -1,0 +1,13 @@
+{
+  "function": "nonSpecialCount",
+  "cases": [
+    {"input": [5, 7], "output": 3},
+    {"input": [4, 16], "output": 11},
+    {"input": [1, 1], "output": 1},
+    {"input": [1, 4], "output": 3},
+    {"input": [4, 4], "output": 0},
+    {"input": [8, 8], "output": 1},
+    {"input": [1, 1000000000], "output": 999996599},
+    {"input": [999999000, 1000000000], "output": 1001}
+  ]
+}

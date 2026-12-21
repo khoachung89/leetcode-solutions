@@ -1,0 +1,12 @@
+{
+  "function": "losingPlayer",
+  "cases": [
+    {"input": [2, 7], "output": "Alice"},
+    {"input": [4, 11], "output": "Bob"},
+    {"input": [1, 1], "output": "Bob"},
+    {"input": [1, 4], "output": "Alice"},
+    {"input": [100, 3], "output": "Bob"},
+    {"input": [3, 100], "output": "Alice"},
+    {"input": [100, 100], "output": "Alice"}
+  ]
+}

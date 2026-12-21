@@ -1,0 +1,12 @@
+{
+  "function": "minimumLength",
+  "cases": [
+    {"input": ["abaacbcbb"], "output": 5},
+    {"input": ["aa"], "output": 2},
+    {"input": ["a"], "output": 1},
+    {"input": ["aaa"], "output": 1},
+    {"input": ["aaaa"], "output": 2},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": 26},
+    {"input": ["zzzzzzzzzzzyyyyyy"], "output": 3}
+  ]
+}

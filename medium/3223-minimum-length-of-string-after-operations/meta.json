@@ -1,0 +1,8 @@
+{
+  "id": 3223,
+  "title": "Minimum Length of String After Operations",
+  "slug": "minimum-length-of-string-after-operations",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Count each letter's parity"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3228,
+  "title": "Maximum Number of Operations to Move Ones to the End",
+  "slug": "maximum-number-of-operations-to-move-ones-to-the-end",
+  "difficulty": "Medium",
+  "tags": ["String", "Greedy", "Counting"],
+  "technique": "Greedy counting of ones before each zero block"
+}

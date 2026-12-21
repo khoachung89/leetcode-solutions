@@ -1,0 +1,8 @@
+{
+  "id": 3222,
+  "title": "Find the Winning Player in Coin Game",
+  "slug": "find-the-winning-player-in-coin-game",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation", "Game Theory"],
+  "technique": "Count the number of moves"
+}
