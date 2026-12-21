@@ -1,0 +1,8 @@
+{
+  "id": 3560,
+  "title": "Find Minimum Log Transportation Cost",
+  "slug": "find-minimum-log-transportation-cost",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Case analysis: cut the long log into k and the rest"
+}

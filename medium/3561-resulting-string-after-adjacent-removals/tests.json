@@ -1,0 +1,12 @@
+{
+  "function": "resultingString",
+  "cases": [
+    {"input": ["abc"], "output": "c"},
+    {"input": ["adcb"], "output": ""},
+    {"input": ["zadb"], "output": "db"},
+    {"input": ["az"], "output": ""},
+    {"input": ["aa"], "output": "aa"},
+    {"input": ["bab"], "output": "b"},
+    {"input": ["acegz"], "output": "acegz"}
+  ]
+}

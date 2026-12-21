@@ -1,0 +1,12 @@
+{
+  "function": "sumOfLargestPrimes",
+  "cases": [
+    {"input": ["12234"], "output": 1469},
+    {"input": ["111"], "output": 11},
+    {"input": ["0"], "output": 0},
+    {"input": ["4"], "output": 0},
+    {"input": ["0002"], "output": 2},
+    {"input": ["9999999967"], "output": 10000010901},
+    {"input": ["2357"], "output": 2387}
+  ]
+}

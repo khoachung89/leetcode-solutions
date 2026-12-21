@@ -1,0 +1,8 @@
+{
+  "id": 3561,
+  "title": "Resulting String After Adjacent Removals",
+  "slug": "resulting-string-after-adjacent-removals",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Simulation"],
+  "technique": "Stack cancellation"
+}

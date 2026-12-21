@@ -1,0 +1,13 @@
+{
+  "function": "lexicographicallySmallestString",
+  "cases": [
+    {"input": ["abc"], "output": "a"},
+    {"input": ["bcda"], "output": ""},
+    {"input": ["zdce"], "output": "zdce"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["za"], "output": ""},
+    {"input": ["cab"], "output": "c"},
+    {"input": ["bacb"], "output": ""},
+    {"input": ["zbaz"], "output": "zb"}
+  ]
+}

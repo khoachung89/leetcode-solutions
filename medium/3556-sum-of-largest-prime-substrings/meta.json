@@ -1,0 +1,8 @@
+{
+  "id": 3556,
+  "title": "Sum of Largest Prime Substrings",
+  "slug": "sum-of-largest-prime-substrings",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "String", "Sorting", "Number Theory"],
+  "technique": "Enumerate substrings, trial-division primality"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3552,
+  "title": "Grid Teleportation Traversal",
+  "slug": "grid-teleportation-traversal",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Breadth-First Search", "Matrix"],
+  "technique": "0-1 BFS with one-time portals"
+}

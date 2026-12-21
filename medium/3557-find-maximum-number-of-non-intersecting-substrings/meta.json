@@ -1,0 +1,8 @@
+{
+  "id": 3557,
+  "title": "Find Maximum Number of Non Intersecting Substrings",
+  "slug": "find-maximum-number-of-non-intersecting-substrings",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy earliest end with first-occurrence map"
+}
