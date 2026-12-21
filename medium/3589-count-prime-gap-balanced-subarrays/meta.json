@@ -1,0 +1,8 @@
+{
+  "id": 3589,
+  "title": "Count Prime-Gap Balanced Subarrays",
+  "slug": "count-prime-gap-balanced-subarrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Queue", "Sliding Window", "Number Theory", "Monotonic Queue"],
+  "technique": "Sieve plus sliding window with monotonic deques"
+}

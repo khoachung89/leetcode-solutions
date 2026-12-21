@@ -1,0 +1,12 @@
+{
+  "function": "partitionString",
+  "cases": [
+    {"input": ["abbccccd"], "output": ["a", "b", "bc", "c", "cc", "d"]},
+    {"input": ["aaaa"], "output": ["a", "aa"]},
+    {"input": ["z"], "output": ["z"]},
+    {"input": ["aa"], "output": ["a"]},
+    {"input": ["abcabcabc"], "output": ["a", "b", "c", "ab", "ca", "bc"]},
+    {"input": ["aaaaaaaaaa"], "output": ["a", "aa", "aaa", "aaaa"]},
+    {"input": ["ababab"], "output": ["a", "b", "ab"]}
+  ]
+}

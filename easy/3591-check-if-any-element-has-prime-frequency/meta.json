@@ -1,0 +1,8 @@
+{
+  "id": 3591,
+  "title": "Check if Any Element Has Prime Frequency",
+  "slug": "check-if-any-element-has-prime-frequency",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Math", "Counting", "Number Theory"],
+  "technique": "Frequency count plus trial-division primality"
+}

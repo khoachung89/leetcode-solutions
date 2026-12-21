@@ -1,0 +1,8 @@
+{
+  "id": 3598,
+  "title": "Longest Common Prefix Between Adjacent Strings After Removals",
+  "slug": "longest-common-prefix-between-adjacent-strings-after-removals",
+  "difficulty": "Medium",
+  "tags": ["Array", "String"],
+  "technique": "Prefix and suffix maxima of adjacent LCPs"
+}

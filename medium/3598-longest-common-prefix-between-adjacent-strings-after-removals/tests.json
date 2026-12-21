@@ -1,0 +1,12 @@
+{
+  "function": "longestCommonPrefix",
+  "cases": [
+    {"input": [["jump", "run", "run", "jump", "run"]], "output": [3, 0, 0, 3, 3]},
+    {"input": [["dog", "racer", "car"]], "output": [0, 0, 0]},
+    {"input": [["solo"]], "output": [0]},
+    {"input": [["ab", "abc"]], "output": [0, 0]},
+    {"input": [["abc", "xyz", "abd"]], "output": [0, 2, 0]},
+    {"input": [["aaaa", "aaaa", "aaaa", "aaaa"]], "output": [4, 4, 4, 4]},
+    {"input": [["flower", "flow", "x", "flight", "fly"]], "output": [2, 2, 4, 4, 4]}
+  ]
+}

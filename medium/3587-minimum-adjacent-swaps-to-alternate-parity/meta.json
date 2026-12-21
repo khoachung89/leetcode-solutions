@@ -1,0 +1,8 @@
+{
+  "id": 3587,
+  "title": "Minimum Adjacent Swaps to Alternate Parity",
+  "slug": "minimum-adjacent-swaps-to-alternate-parity",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy matching of evens to target slots"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3599,
+  "title": "Partition Array to Minimize XOR",
+  "slug": "partition-array-to-minimize-xor",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Prefix Sum"],
+  "technique": "Partition DP with prefix XOR"
+}

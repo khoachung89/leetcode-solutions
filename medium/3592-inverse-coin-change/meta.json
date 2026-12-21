@@ -1,0 +1,8 @@
+{
+  "id": 3592,
+  "title": "Inverse Coin Change",
+  "slug": "inverse-coin-change",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Greedy reconstruction with unbounded-knapsack counting"
+}

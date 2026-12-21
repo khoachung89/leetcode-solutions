@@ -1,0 +1,8 @@
+{
+  "id": 3590,
+  "title": "Kth Smallest Path XOR Sum",
+  "slug": "kth-smallest-path-xor-sum",
+  "difficulty": "Hard",
+  "tags": ["Array", "Tree", "Depth-First Search", "Ordered Set"],
+  "technique": "Small-to-large (sack) with a Fenwick tree for k-th order"
+}
