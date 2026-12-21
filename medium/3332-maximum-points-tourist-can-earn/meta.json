@@ -1,0 +1,8 @@
+{
+  "id": 3332,
+  "title": "Maximum Points Tourist Can Earn",
+  "slug": "maximum-points-tourist-can-earn",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "DP over days and current city"
+}

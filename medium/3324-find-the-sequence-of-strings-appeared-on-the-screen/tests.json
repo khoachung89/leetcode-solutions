@@ -1,0 +1,11 @@
+{
+  "function": "stringSequence",
+  "cases": [
+    {"input": ["abc"], "output": ["a", "aa", "ab", "aba", "abb", "abc"]},
+    {"input": ["he"], "output": ["a", "b", "c", "d", "e", "f", "g", "h", "ha", "hb", "hc", "hd", "he"]},
+    {"input": ["a"], "output": ["a"]},
+    {"input": ["z"], "output": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"]},
+    {"input": ["aaa"], "output": ["a", "aa", "aaa"]},
+    {"input": ["ba"], "output": ["a", "b", "ba"]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3333,
+  "title": "Find the Original Typed String II",
+  "slug": "find-the-original-typed-string-ii",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Complement counting with prefix-sum DP"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3321,
+  "title": "Find X-Sum of All K-Long Subarrays II",
+  "slug": "find-x-sum-of-all-k-long-subarrays-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Heap (Priority Queue)"],
+  "technique": "Sliding window with an offline-compressed Fenwick tree"
+}

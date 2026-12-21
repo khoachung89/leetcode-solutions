@@ -1,0 +1,8 @@
+{
+  "id": 3318,
+  "title": "Find X-Sum of All K-Long Subarrays I",
+  "slug": "find-x-sum-of-all-k-long-subarrays-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Heap (Priority Queue)"],
+  "technique": "Brute-force frequency count per window"
+}

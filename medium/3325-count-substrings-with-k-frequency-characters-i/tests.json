@@ -1,0 +1,12 @@
+{
+  "function": "numberOfSubstrings",
+  "cases": [
+    {"input": ["abacb", 2], "output": 4},
+    {"input": ["abcde", 1], "output": 15},
+    {"input": ["a", 1], "output": 1},
+    {"input": ["a", 2], "output": 0},
+    {"input": ["aaaa", 2], "output": 6},
+    {"input": ["abcabc", 3], "output": 0},
+    {"input": ["zzazz", 3], "output": 3}
+  ]
+}
