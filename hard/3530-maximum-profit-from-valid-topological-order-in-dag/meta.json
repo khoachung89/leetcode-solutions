@@ -1,0 +1,8 @@
+{
+  "id": 3530,
+  "title": "Maximum Profit from Valid Topological Order in DAG",
+  "slug": "maximum-profit-from-valid-topological-order-in-dag",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Graph Theory", "Topological Sort", "Bitmask"],
+  "technique": "Bitmask DP over sets of already placed nodes"
+}

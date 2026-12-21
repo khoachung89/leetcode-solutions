@@ -1,0 +1,8 @@
+{
+  "id": 3519,
+  "title": "Count Numbers with Non-Decreasing Digits",
+  "slug": "count-numbers-with-non-decreasing-digits",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Dynamic Programming"],
+  "technique": "Base conversion, digit DP with stars-and-bars counting"
+}

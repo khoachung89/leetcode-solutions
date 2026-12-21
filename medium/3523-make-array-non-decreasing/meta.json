@@ -1,0 +1,8 @@
+{
+  "id": 3523,
+  "title": "Make Array Non-decreasing",
+  "slug": "make-array-non-decreasing",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Greedy", "Monotonic Stack"],
+  "technique": "Greedy: count prefix-maximum elements"
+}
