@@ -1,0 +1,8 @@
+{
+  "id": 2954,
+  "title": "Count the Number of Infection Sequences",
+  "slug": "count-the-number-of-infection-sequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Combinatorics", "Fermat's Little Theorem"],
+  "technique": "Combinatorics: multinomial over gaps with 2^(g-1) for inner gaps"
+}

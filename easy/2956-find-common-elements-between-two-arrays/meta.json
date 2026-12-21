@@ -1,0 +1,8 @@
+{
+  "id": 2956,
+  "title": "Find Common Elements Between Two Arrays",
+  "slug": "find-common-elements-between-two-arrays",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Hash sets for membership counts"
+}

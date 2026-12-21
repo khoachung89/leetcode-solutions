@@ -1,0 +1,8 @@
+{
+  "id": 2949,
+  "title": "Count Beautiful Substrings II",
+  "slug": "count-beautiful-substrings-ii",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Math", "String", "Number Theory", "Prefix Sum"],
+  "technique": "Prefix balance plus length modulo 2d in a hash map"
+}

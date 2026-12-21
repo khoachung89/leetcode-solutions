@@ -1,0 +1,8 @@
+{
+  "id": 2952,
+  "title": "Minimum Number of Coins to be Added",
+  "slug": "minimum-number-of-coins-to-be-added",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy reachable-sum range (patching)"
+}

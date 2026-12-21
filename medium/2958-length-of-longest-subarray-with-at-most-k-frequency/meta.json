@@ -1,0 +1,8 @@
+{
+  "id": 2958,
+  "title": "Length of Longest Subarray With at Most K Frequency",
+  "slug": "length-of-longest-subarray-with-at-most-k-frequency",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window"],
+  "technique": "Sliding window with a frequency map"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2957,
+  "title": "Remove Adjacent Almost-Equal Characters",
+  "slug": "remove-adjacent-almost-equal-characters",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy scan, change every second character of a bad run"
+}

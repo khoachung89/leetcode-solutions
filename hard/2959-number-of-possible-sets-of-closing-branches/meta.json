@@ -1,0 +1,8 @@
+{
+  "id": 2959,
+  "title": "Number of Possible Sets of Closing Branches",
+  "slug": "number-of-possible-sets-of-closing-branches",
+  "difficulty": "Hard",
+  "tags": ["Bit Manipulation", "Graph Theory", "Heap (Priority Queue)", "Enumeration", "Shortest Path"],
+  "technique": "Enumerate subsets with bitmask, Floyd-Warshall on each"
+}

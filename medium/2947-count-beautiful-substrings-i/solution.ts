@@ -1,0 +1,14 @@
+export function beautifulSubstrings(s: string, k: number): number {
+  const isVowel = (ch: string): boolean => "aeiou".includes(ch);
+  const n = s.length;
+  let count = 0;
+  for (let i = 0; i < n; i++) {
+    let v = 0, c = 0;
+    for (let j = i; j < n; j++) {
+      if (isVowel(s[j])) v++;
+      else c++;
+      if (v === c && (v * c) % k === 0) count++;
+    }
+  }
+  return count;
+}

@@ -1,0 +1,12 @@
+{"function": "removeAlmostEqualCharacters", "cases": [
+    {"input": ["aaaaa"], "output": 2},
+    {"input": ["abddez"], "output": 2},
+    {"input": ["zyxyxyz"], "output": 3},
+    {"input": ["a"], "output": 0},
+    {"input": ["ac"], "output": 0},
+    {"input": ["ab"], "output": 1},
+    {"input": ["abc"], "output": 1},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": 13},
+    {"input": ["azazaz"], "output": 0}
+  ]
+}
