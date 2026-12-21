@@ -1,0 +1,8 @@
+{
+  "id": 3992,
+  "title": "Rearrange String to Avoid Character Pair",
+  "slug": "rearrange-string-to-avoid-character-pair",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String", "Sorting"],
+  "technique": "Counting: y block, others, x block"
+}

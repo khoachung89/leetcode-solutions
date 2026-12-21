@@ -1,0 +1,11 @@
+{
+  "function": "transformStr",
+  "cases": [
+    {"input": ["101", ["1?1", "0?1", "0?0"]], "output": [true, true, false]},
+    {"input": ["1100", ["0011", "11?1", "1?1?"]], "output": [true, false, true]},
+    {"input": ["1010", ["0011"]], "output": [true]},
+    {"input": ["0", ["0", "1", "?"]], "output": [true, false, true]},
+    {"input": ["0011", ["0011", "0101", "?1?1", "1???"]], "output": [true, false, false, false]},
+    {"input": ["111000", ["000111", "??????", "1?0?1?", "011100"]], "output": [true, true, true, true]}
+  ]
+}

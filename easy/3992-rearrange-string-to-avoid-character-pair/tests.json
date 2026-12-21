@@ -1,0 +1,12 @@
+{
+  "function": "rearrangeString",
+  "cases": [
+    {"input": ["aabc", "a", "c"], "output": {"$check": ["respectsOrder", "ca", "aabc"]}},
+    {"input": ["dcab", "d", "b"], "output": {"$check": ["respectsOrder", "bd", "dcab"]}},
+    {"input": ["axe", "o", "x"], "output": {"$check": ["respectsOrder", "xo", "axe"]}},
+    {"input": ["xyxyxy", "x", "y"], "output": {"$check": ["respectsOrder", "yx", "xyxyxy"]}},
+    {"input": ["zzz", "a", "z"], "output": {"$check": ["respectsOrder", "za", "zzz"]}},
+    {"input": ["abab", "b", "a"], "output": {"$check": ["respectsOrder", "ab", "abab"]}},
+    {"input": ["q", "q", "r"], "output": {"$check": ["respectsOrder", "rq", "q"]}}
+  ]
+}

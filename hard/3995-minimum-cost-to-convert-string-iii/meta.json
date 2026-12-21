@@ -1,0 +1,8 @@
+{
+  "id": 3995,
+  "title": "Minimum Cost to Convert String III",
+  "slug": "minimum-cost-to-convert-string-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Dynamic Programming"],
+  "technique": "Prefix DP over non-overlapping rule applications"
+}

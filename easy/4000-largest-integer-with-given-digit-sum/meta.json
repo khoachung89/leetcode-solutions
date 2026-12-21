@@ -1,0 +1,8 @@
+{
+  "id": 4000,
+  "title": "Largest Integer With Given Digit Sum",
+  "slug": "largest-integer-with-given-digit-sum",
+  "difficulty": "Easy",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy: nines first"
+}

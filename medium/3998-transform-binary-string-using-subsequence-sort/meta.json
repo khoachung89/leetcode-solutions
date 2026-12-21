@@ -1,0 +1,8 @@
+{
+  "id": 3998,
+  "title": "Transform Binary String Using Subsequence Sort",
+  "slug": "transform-binary-string-using-subsequence-sort",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "String", "Greedy"],
+  "technique": "Prefix-count dominance with late wildcards"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3984,
+  "title": "Divisible Game",
+  "slug": "divisible-game",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming", "Enumeration", "Number Theory"],
+  "technique": "Per-divisor max range sum over multiples"
+}

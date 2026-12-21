@@ -1,0 +1,8 @@
+{
+  "id": 3999,
+  "title": "Minimum Number of String Groups Through Transformations",
+  "slug": "minimum-number-of-string-groups-through-transformations",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Two Pointers", "String"],
+  "technique": "Canonical least rotation of even and odd parts"
+}
