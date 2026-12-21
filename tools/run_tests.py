@@ -303,6 +303,9 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
                                    '.' cells from the top-left to the bottom-right corner; [] exactly when
                                    no grid has k paths: a 1-wide grid allows only k = 1, otherwise k must be
                                    at most C(m+n-2, m-1) (exact for k <= 4) (3963, 3988)
+      ["noPrefixSum", nums, k]     a rearrangement of nums with no prefix sum equal to k; [] exactly when
+                                   none exists: sum(nums) == k, or every value equals x with k a multiple
+                                   of x and k / x <= len(nums) (4132)
       ["roundRobinSchedule", n]    n*(n-1) matches [home, away], every ordered pair of different teams
                                    0..n-1 exactly once, no team on two consecutive days; [] exactly
                                    when n < 5, where no such schedule exists (3680)
@@ -2427,6 +2430,32 @@ def _v_grid_paths(got, params, sigmas):
     return None
 
 
+def _v_no_prefix_sum(got, params, sigmas):
+    """[nums, k]: a permutation of nums in which no prefix sum equals k; [] exactly when none exists,
+    which happens only when the full sum is k or all values are equal and k is reached on the way
+    (checked by brute force on random small cases) (4132)."""
+    nums, k = params
+    from collections import Counter
+    exists = sum(nums) != k
+    if exists and nums and all(v == nums[0] for v in nums) and nums[0] and k % nums[0] == 0 \
+            and 0 < k // nums[0] <= len(nums):
+        exists = False
+    if not isinstance(got, list):
+        return f"got {_short(got)}, want a list"
+    if got == [] and nums:
+        return None if not exists else f"got [], but a rearrangement with no prefix sum {k} exists"
+    if not exists:
+        return f"got {_short(got)}, want []: every rearrangement reaches prefix sum {k}"
+    if Counter(got) != Counter(nums):
+        return f"got {_short(got)}, which is not a rearrangement of nums"
+    s = 0
+    for i, v in enumerate(got):
+        s += v
+        if s == k:
+            return f"got {_short(got)}: the prefix ending at index {i} sums to {k}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -2484,6 +2513,7 @@ VALIDATORS = {  # name -> (function, number of params)
     "tripleGroups": (_v_triple_groups, 2),
     "roundRobinSchedule": (_v_round_robin, 1),
     "gridPaths": (_v_grid_paths, 3),
+    "noPrefixSum": (_v_no_prefix_sum, 2),
 }
 
 
