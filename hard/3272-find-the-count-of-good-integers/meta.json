@@ -1,0 +1,8 @@
+{
+  "id": 3272,
+  "title": "Find the Count of Good Integers",
+  "slug": "find-the-count-of-good-integers",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Math", "Combinatorics", "Enumeration"],
+  "technique": "Enumerate palindromes, count digit permutations"
+}

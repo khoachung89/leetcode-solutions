@@ -1,0 +1,8 @@
+{
+  "id": 3281,
+  "title": "Maximize Score of Numbers in Ranges",
+  "slug": "maximize-score-of-numbers-in-ranges",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Greedy", "Sorting"],
+  "technique": "Binary search on the answer with a greedy check"
+}

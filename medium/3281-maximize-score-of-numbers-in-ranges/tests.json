@@ -1,0 +1,12 @@
+{
+  "function": "maxPossibleScore",
+  "cases": [
+    {"input": [[6, 0, 3], 2], "output": 4},
+    {"input": [[2, 6, 13, 13], 5], "output": 5},
+    {"input": [[5, 5], 0], "output": 0},
+    {"input": [[0, 1000000000], 1000000000], "output": 2000000000},
+    {"input": [[0, 0, 0], 10], "output": 5},
+    {"input": [[1, 10], 0], "output": 9},
+    {"input": [[0, 0, 0, 0], 0], "output": 0}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3271,
+  "title": "Hash Divided String",
+  "slug": "hash-divided-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Simulation"],
+  "technique": "Chunked simulation"
+}

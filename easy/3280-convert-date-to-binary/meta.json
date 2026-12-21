@@ -1,0 +1,8 @@
+{
+  "id": 3280,
+  "title": "Convert Date to Binary",
+  "slug": "convert-date-to-binary",
+  "difficulty": "Easy",
+  "tags": ["Math", "String"],
+  "technique": "Split and convert to binary"
+}
