@@ -1,0 +1,13 @@
+{
+  "function": "candyDistribution",
+  "cases": [
+    {"input": [9, 15], "output": 5},
+    {"input": [6, 16], "output": 5},
+    {"input": [7, 3], "output": 0},
+    {"input": [0, 0], "output": 0},
+    {"input": [0, 100], "output": 40},
+    {"input": [100, 100], "output": 60},
+    {"input": [3, 11], "output": 5},
+    {"input": [2, 9], "output": 0}
+  ]
+}

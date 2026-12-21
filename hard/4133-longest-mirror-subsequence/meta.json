@@ -1,0 +1,8 @@
+{
+  "id": 4133,
+  "title": "Longest Mirror Subsequence",
+  "slug": "longest-mirror-subsequence",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Prefix and suffix (count, sum) reachability, then try every split"
+}

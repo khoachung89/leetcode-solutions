@@ -1,0 +1,8 @@
+{
+  "id": 4123,
+  "title": "Minimum Cost to Delete Array",
+  "slug": "minimum-cost-to-delete-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy"],
+  "technique": "Nested deletions: pick an even number of interior endpoints"
+}

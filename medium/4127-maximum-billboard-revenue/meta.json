@@ -1,0 +1,8 @@
+{
+  "id": 4127,
+  "title": "Maximum Billboard Revenue",
+  "slug": "maximum-billboard-revenue",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Dynamic Programming"],
+  "technique": "Prefix and suffix DP, then try each digital city"
+}

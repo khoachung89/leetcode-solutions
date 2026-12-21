@@ -1,0 +1,10 @@
+{
+  "function": "decryptMessage",
+  "cases": [
+    {"input": ["abc#1"], "output": "zab"},
+    {"input": ["az#2 bcd#27"], "output": "yx abc"},
+    {"input": ["a#26"], "output": "a"},
+    {"input": ["xyz#1000000000 q#13 hello#52"], "output": "lmn d hello"},
+    {"input": ["b#1 b#2 b#3"], "output": "a z y"}
+  ]
+}

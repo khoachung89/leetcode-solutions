@@ -1,0 +1,8 @@
+{
+  "id": 4130,
+  "title": "Time Needed to Receive Candy",
+  "slug": "time-needed-to-receive-candy",
+  "difficulty": "Medium",
+  "tags": ["Math", "Simulation"],
+  "technique": "Simulate each bag with spill-over between the two queues"
+}

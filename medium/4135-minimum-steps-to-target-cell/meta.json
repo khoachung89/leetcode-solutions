@@ -1,0 +1,8 @@
+{
+  "id": 4135,
+  "title": "Minimum Steps to Target Cell",
+  "slug": "minimum-steps-to-target-cell",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Bit Manipulation", "Matrix"],
+  "technique": "Multi-source BFS from every open boundary side"
+}
