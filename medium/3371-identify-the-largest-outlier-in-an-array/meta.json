@@ -1,0 +1,8 @@
+{
+  "id": 3371,
+  "title": "Identify the Largest Outlier in an Array",
+  "slug": "identify-the-largest-outlier-in-an-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Counting", "Enumeration"],
+  "technique": "Total sum with a value-count map"
+}

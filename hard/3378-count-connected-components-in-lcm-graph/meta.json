@@ -1,0 +1,8 @@
+{
+  "id": 3378,
+  "title": "Count Connected Components in LCM Graph",
+  "slug": "count-connected-components-in-lcm-graph",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Union-Find", "Number Theory", "Least Common Multiple", "Euclidean Algorithm", "Greatest Common Divisor"],
+  "technique": "Union-find over multiples up to the threshold"
+}

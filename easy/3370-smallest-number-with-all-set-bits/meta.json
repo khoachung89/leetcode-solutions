@@ -1,0 +1,8 @@
+{
+  "id": 3370,
+  "title": "Smallest Number With All Set Bits",
+  "slug": "smallest-number-with-all-set-bits",
+  "difficulty": "Easy",
+  "tags": ["Math", "Bit Manipulation"],
+  "technique": "Next all-ones bit pattern"
+}

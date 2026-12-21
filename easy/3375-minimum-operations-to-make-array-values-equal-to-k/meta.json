@@ -1,0 +1,8 @@
+{
+  "id": 3375,
+  "title": "Minimum Operations to Make Array Values Equal to K",
+  "slug": "minimum-operations-to-make-array-values-equal-to-k",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Count distinct values above k"
+}

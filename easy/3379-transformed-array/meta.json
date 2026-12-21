@@ -1,0 +1,8 @@
+{
+  "id": 3379,
+  "title": "Transformed Array",
+  "slug": "transformed-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Circular index arithmetic"
+}
