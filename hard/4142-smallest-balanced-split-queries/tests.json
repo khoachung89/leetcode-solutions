@@ -1,0 +1,12 @@
+{
+  "function": "balancedSplits",
+  "cases": [
+    {"input": ["abcba", ["ac", "aa", "bb", "yz"]], "output": [-1, 0, 1, 0]},
+    {"input": ["aabbc", ["ac", "ab", "cc", "dz"]], "output": [2, 1, -1, 0]},
+    {"input": ["ab", ["ab", "aa", "yz"]], "output": [0, -1, 0]},
+    {"input": ["aaaa", ["aa", "az", "bz"]], "output": [0, 0, 0]},
+    {"input": ["abcabc", ["ac", "ab", "bc", "cc", "az"]], "output": [2, 1, 2, 2, 2]},
+    {"input": ["zyxwvu", ["az", "uz", "uv", "wz"]], "output": [2, 2, 4, 1]},
+    {"input": ["abacabadabacaba", ["ad", "bd", "cd", "dd", "ab"]], "output": [-1, -1, -1, -1, 1]}
+  ]
+}

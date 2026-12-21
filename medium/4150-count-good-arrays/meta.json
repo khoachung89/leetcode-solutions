@@ -1,0 +1,8 @@
+{
+  "id": 4150,
+  "title": "Count Good Arrays",
+  "slug": "count-good-arrays",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP over the last value"
+}

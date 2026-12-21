@@ -1,0 +1,8 @@
+{
+  "id": 4146,
+  "title": "Maximum Score With Switching and Decay Penalties I",
+  "slug": "maximum-score-with-switching-and-decay-penalties-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "DP over state and run length"
+}

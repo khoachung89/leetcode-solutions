@@ -1,0 +1,8 @@
+{
+  "id": 4149,
+  "title": "Sum of Subarray Extremum Ratios III",
+  "slug": "sum-of-subarray-extremum-ratios-iii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Counting"],
+  "technique": "Count subarrays inside equal runs"
+}

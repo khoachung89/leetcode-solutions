@@ -1,0 +1,8 @@
+{
+  "id": 4137,
+  "title": "Sort Array Using Prefix Reversals II",
+  "slug": "sort-array-using-prefix-reversals-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Graph", "Breadth-First Search", "Shortest Path", "Heap (Priority Queue)"],
+  "technique": "Dijkstra over permutations"
+}

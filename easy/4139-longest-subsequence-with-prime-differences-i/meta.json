@@ -1,0 +1,8 @@
+{
+  "id": 4139,
+  "title": "Longest Subsequence With Prime Differences I",
+  "slug": "longest-subsequence-with-prime-differences-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Dynamic Programming", "Number Theory"],
+  "technique": "O(n^2) DP over index gaps"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 4151,
+  "title": "Sum of Subarray Extremum Ratios IV",
+  "slug": "sum-of-subarray-extremum-ratios-iv",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Monotonic Stack", "Union Find"],
+  "technique": "Min contribution, harmonic thresholds, offline DSU"
+}

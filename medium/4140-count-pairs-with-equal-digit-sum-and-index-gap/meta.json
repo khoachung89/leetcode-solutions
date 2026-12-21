@@ -1,0 +1,8 @@
+{
+  "id": 4140,
+  "title": "Count Pairs With Equal Digit Sum and Index Gap",
+  "slug": "count-pairs-with-equal-digit-sum-and-index-gap",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Counting"],
+  "technique": "Sliding counter of digit sums"
+}

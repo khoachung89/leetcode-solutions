@@ -1,0 +1,8 @@
+{
+  "id": 4142,
+  "title": "Smallest Balanced Split Queries",
+  "slug": "smallest-balanced-split-queries",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Prefix Sum"],
+  "technique": "Monotone balance at first/last occurrences"
+}
