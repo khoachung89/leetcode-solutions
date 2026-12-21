@@ -1,0 +1,8 @@
+{
+  "id": 3113,
+  "title": "Find the Number of Subarrays Where Boundary Elements Are Maximum",
+  "slug": "find-the-number-of-subarrays-where-boundary-elements-are-maximum",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Stack", "Monotonic Stack"],
+  "technique": "Monotonic decreasing stack with counts of equal values"
+}

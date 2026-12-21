@@ -1,0 +1,8 @@
+{
+  "id": 3116,
+  "title": "Kth Smallest Amount With Single Denomination Combination",
+  "slug": "kth-smallest-amount-with-single-denomination-combination",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Binary Search", "Bit Manipulation", "Combinatorics", "Number Theory"],
+  "technique": "Binary search on the answer with inclusion-exclusion over subset LCMs"
+}

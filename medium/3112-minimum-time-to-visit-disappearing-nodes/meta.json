@@ -1,0 +1,8 @@
+{
+  "id": 3112,
+  "title": "Minimum Time to Visit Disappearing Nodes",
+  "slug": "minimum-time-to-visit-disappearing-nodes",
+  "difficulty": "Medium",
+  "tags": ["Array", "Graph Theory", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Dijkstra that skips arrivals at or after a node's deadline"
+}

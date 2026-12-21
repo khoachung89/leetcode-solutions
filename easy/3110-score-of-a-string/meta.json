@@ -1,0 +1,8 @@
+{
+  "id": 3110,
+  "title": "Score of a String",
+  "slug": "score-of-a-string",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Single pass over adjacent pairs"
+}

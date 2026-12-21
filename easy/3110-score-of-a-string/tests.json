@@ -1,0 +1,11 @@
+{
+  "function": "scoreOfString",
+  "cases": [
+    {"input": ["hello"], "output": 13},
+    {"input": ["zaz"], "output": 50},
+    {"input": ["aa"], "output": 0},
+    {"input": ["az"], "output": 25},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": 25},
+    {"input": ["azazaz"], "output": 125}
+  ]
+}

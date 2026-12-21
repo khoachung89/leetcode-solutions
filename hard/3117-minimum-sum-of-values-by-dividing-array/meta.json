@@ -1,0 +1,8 @@
+{
+  "id": 3117,
+  "title": "Minimum Sum of Values by Dividing Array",
+  "slug": "minimum-sum-of-values-by-dividing-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Bit Manipulation", "Segment Tree", "Queue"],
+  "technique": "Forward DP over (piece index, running AND) with few distinct ANDs"
+}
