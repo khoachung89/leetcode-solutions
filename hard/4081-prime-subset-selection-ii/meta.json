@@ -1,0 +1,8 @@
+{
+  "id": 4081,
+  "title": "Prime Subset Selection II",
+  "slug": "prime-subset-selection-ii",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Number Theory"],
+  "technique": "Suffix subset-sum DP + greedy rebuild"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 4078,
+  "title": "Three Fibonacci Sum",
+  "slug": "three-fibonacci-sum",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Sliding window over Fibonacci numbers"
+}

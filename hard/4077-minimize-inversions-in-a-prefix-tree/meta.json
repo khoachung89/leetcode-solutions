@@ -1,0 +1,8 @@
+{
+  "id": 4077,
+  "title": "Minimize Inversions in a Prefix Tree",
+  "slug": "minimize-inversions-in-a-prefix-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Trie", "Dynamic Programming", "Bitmask", "Sorting"],
+  "technique": "Trie + bitmask DP over child orders"
+}

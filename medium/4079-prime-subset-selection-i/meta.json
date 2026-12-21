@@ -1,0 +1,8 @@
+{
+  "id": 4079,
+  "title": "Prime Subset Selection I",
+  "slug": "prime-subset-selection-i",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy", "Number Theory"],
+  "technique": "Sieve + take the smallest primes"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 4083,
+  "title": "Minimum Deletions to Make Array Sharp",
+  "slug": "minimum-deletions-to-make-array-sharp",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Bit Manipulation"],
+  "technique": "Count equal neighbours"
+}

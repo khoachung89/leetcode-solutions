@@ -1,0 +1,8 @@
+{
+  "id": 4080,
+  "title": "Design Bus Seat Booking System",
+  "slug": "design-bus-seat-booking-system",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Design"],
+  "technique": "Per-seat cost bookkeeping"
+}

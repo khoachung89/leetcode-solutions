@@ -1,0 +1,8 @@
+{
+  "id": 4090,
+  "title": "Count Magical Substring Pairs I",
+  "slug": "count-magical-substring-pairs-i",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Distinct-count buckets per split point"
+}

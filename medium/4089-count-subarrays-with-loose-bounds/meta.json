@@ -1,0 +1,8 @@
+{
+  "id": 4089,
+  "title": "Count Subarrays With Loose Bounds",
+  "slug": "count-subarrays-with-loose-bounds",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Count runs of in-range values"
+}
