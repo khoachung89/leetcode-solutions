@@ -130,6 +130,12 @@ flowchart TD
 | 3161 | [Block Placement Queries](#p3161) | Khó | Offline reverse with max segment tree and union-find |
 | 3169 | [Count Days Without Meetings](#p3169) | Trung bình | Sort and merge intervals |
 | 3187 | [Peaks in Array](#p3187) | Khó | Fenwick tree over peak flags |
+| 3212 | [Count Submatrices With Equal Frequency of X and Y](#p3212) | Trung bình | 2D prefix sums of X minus Y and of X |
+| 3245 | [Alternating Groups III](#p3245) | Khó | Fenwick trees over break positions and over run lengths |
+| 3354 | [Make Array Elements Equal to Zero](#p3354) | Dễ | Prefix sums: compare the totals on both sides of each zero |
+| 3355 | [Zero Array Transformation I](#p3355) | Trung bình | Difference array of query coverage |
+| 3361 | [Shift Distance Between Two Strings](#p3361) | Trung bình | Circular prefix sums of shift costs |
+| 3381 | [Maximum Subarray Sum With Length Divisible by K](#p3381) | Trung bình | Prefix sums with minimum per index remainder |
 
 ---
 
@@ -615,10 +621,10 @@ Chú ý nhánh "Không": ta **không** cập nhật `first[rem]`, vì vị trí 
 
 - [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248) (Array, Hash Table, Math, Prefix Sum)
 - [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Hash Table, Math, Prefix Sum)
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Hash Table, Math, Prefix Sum)
 - [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
-- [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
 
 ---
 
@@ -2516,9 +2522,9 @@ flowchart TD
 - [1140. Stone Game II](10-quy-hoach-dong.md#p1140) (Array, Dynamic Programming, Math, Prefix Sum)
 - [1872. Stone Game VIII](10-quy-hoach-dong.md#p1872) (Array, Dynamic Programming, Math, Prefix Sum)
 - [2681. Power of Heroes](#p2681) (Array, Dynamic Programming, Math, Prefix Sum)
+- [3250. Find the Count of Monotonic Pairs I](10-quy-hoach-dong.md#p3250) (Array, Dynamic Programming, Math, Prefix Sum)
+- [3251. Find the Count of Monotonic Pairs II](10-quy-hoach-dong.md#p3251) (Array, Dynamic Programming, Math, Prefix Sum)
 - [313. Super Ugly Number](17-sap-xep-heap-chia-de-tri.md#p0313) (Array, Dynamic Programming, Math)
-- [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Dynamic Programming, Math)
-- [396. Rotate Function](05-toan-va-bit.md#p0396) (Array, Dynamic Programming, Math)
 
 ---
 
@@ -3202,10 +3208,10 @@ flowchart LR
 
 - [1508. Range Sum of Sorted Subarray Sums](08-tim-kiem-nhi-phan.md#p1508) (Array, Binary Search, Prefix Sum, Two Pointers)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Prefix Sum, Two Pointers)
+- [3356. Zero Array Transformation II](08-tim-kiem-nhi-phan.md#p3356) (Array, Binary Search, Prefix Sum, Two Pointers)
 - [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167) (Array, Binary Search, Two Pointers)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Two Pointers)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
 
 ---
 
@@ -3613,10 +3619,10 @@ flowchart TD
 
 - [1862. Sum of Floored Pairs](#p1862) (Array, Counting, Prefix Sum)
 - [2025. Maximum Number of Ways to Partition an Array](#p2025) (Array, Counting, Prefix Sum)
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Counting, Prefix Sum)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting)
-- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
 
 ---
 
@@ -3701,12 +3707,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Binary Search, Counting, Math, Prefix Sum)
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Math, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Math, Prefix Sum)
 - [2025. Maximum Number of Ways to Partition an Array](#p2025) (Array, Counting, Enumeration, Prefix Sum)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Enumeration, Prefix Sum)
 - [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Counting, Enumeration, Math)
-- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration, Math)
 
 ---
 
@@ -4215,10 +4221,10 @@ Kiểm chứng: đổi `nums[0]` thành 3 được `[3, -1, 2]`. Chia sau phần
 
 - [1862. Sum of Floored Pairs](#p1862) (Array, Counting, Enumeration, Prefix Sum)
 - [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Counting, Enumeration, Hash Table)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table)
-- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [3265. Count Almost Equal Pairs I](01-mang-va-bang-bam.md#p3265) (Array, Counting, Enumeration, Hash Table)
+- [3267. Count Almost Equal Pairs II](01-mang-va-bang-bam.md#p3267) (Array, Counting, Enumeration, Hash Table)
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Counting, Hash Table, Prefix Sum)
+- [3371. Identify the Largest Outlier in an Array](01-mang-va-bang-bam.md#p3371) (Array, Counting, Enumeration, Hash Table)
 
 ---
 
@@ -4306,12 +4312,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3261. Count Substrings That Satisfy K-Constraint II](03-cua-so-truot.md#p3261) (Array, Binary Search, Prefix Sum, String)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
 - [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
 - [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
-- [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713) (Array, Binary Search, Prefix Sum)
 
 ---
 
@@ -7861,3 +7867,492 @@ Lưu ý: đoạn có độ dài 1 hoặc 2 (`r - l < 2`) không có chỉ số b
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Segment Tree)
 - [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
 - [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Segment Tree)
+
+---
+
+## <a id="p3212"></a>3212. Count Submatrices With Equal Frequency of X and Y
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-submatrices-with-equal-frequency-of-x-and-y/) · [Lời giải 4 ngôn ngữ](../../medium/3212-count-submatrices-with-equal-frequency-of-x-and-y/)
+
+### Bài toán hỏi gì
+
+Một lưới chứa các ký tự `'X'`, `'Y'` và `'.'`. Đếm số ma trận con **chứa ô góc trên trái** `(0, 0)`, có số `X` bằng số `Y`, và có ít nhất một `X`.
+
+### Cách nghĩ
+
+- **Đọc kỹ điều kiện:** "chứa ô `(0, 0)`" nghĩa là góc trên trái của ma trận con bị cố định. Ma trận con chỉ còn phụ thuộc vào **góc dưới phải** `(i, j)`. Vậy chỉ có `rows × cols` ứng viên, không phải O(rows² · cols²).
+- **Ngây thơ:** với mỗi góc dưới phải, đếm lại mọi ô bên trong: O((rows · cols)²), quá chậm với lưới 1000 × 1000.
+- **Mỗi ứng viên là một hình chữ nhật tiền tố**, đúng chỗ của **tổng tiền tố 2D**.
+- **Mẹo gộp hai điều kiện:** gán `X = +1`, `Y = -1`, `. = 0`. Số `X` bằng số `Y` khi và chỉ khi tổng bằng 0. Thêm một tổng tiền tố thứ hai đếm `X` để đảm bảo có ít nhất một `X`.
+- **Tiết kiệm bộ nhớ:** không cần cả bảng 2D. Duyệt từng hàng, giữ tổng theo cột `colBal[j]` (qua các hàng đã duyệt), rồi cộng dồn dọc theo hàng: giá trị cộng dồn tại cột `j` chính là tổng hình chữ nhật `(0,0)..(i,j)`.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố 2D: [304. Range Sum Query 2D - Immutable](#p0304).
+- Mẹo "số A bằng số B ⇔ tổng ±1 bằng 0", như ở [525. Contiguous Array](#p0525).
+
+### Ý tưởng và sơ đồ
+
+Cách xây tổng hình chữ nhật tiền tố bằng tổng cột cộng dồn theo hàng:
+
+```mermaid
+flowchart TD
+    H["Duyệt hàng i"] --> C["Cập nhật colBal[j], colX[j]<br/>bằng ô (i, j)"]
+    C --> S["Quét j từ trái sang<br/>bal += colBal[j], xs += colX[j]"]
+    S --> Q{"bal == 0 và xs > 0?"}
+    Q -- "Có" --> P["count += 1"]
+    Q -- "Không" --> N["Sang cột tiếp theo"]
+    P --> N
+```
+
+Ví dụ lưới hai hàng `X Y .` và `Y . .`. Bảng `bal` (X trừ Y) của hình chữ nhật tiền tố tại mỗi góc, kèm `xs`:
+
+```mermaid
+flowchart LR
+    A["(0,0): bal 1, xs 1"] --> B["(0,1): bal 0, xs 1<br/>đếm"]
+    B --> C["(0,2): bal 0, xs 1<br/>đếm"]
+    D["(1,0): bal 0, xs 1<br/>đếm"] --> E["(1,1): bal -1, xs 1"]
+    E --> F["(1,2): bal -1, xs 1"]
+    A --> D
+```
+
+Có 3 góc thỏa mãn, nên đáp án là 3. Lưới toàn dấu `.` cho `bal = 0` khắp nơi nhưng `xs = 0`, nên không góc nào được đếm: đó là lý do cần tổng thứ hai.
+
+### Các bước giải
+
+1. Tạo `colBal` và `colX` dài `cols`, toàn 0.
+2. Với mỗi hàng: đặt `bal = xs = 0`; với mỗi cột `j`, cập nhật `colBal[j]` (+1 cho `X`, -1 cho `Y`) và `colX[j]` (+1 cho `X`).
+3. Cộng `bal += colBal[j]`, `xs += colX[j]`; nếu `bal == 0` và `xs > 0`, tăng đáp án.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(rows · cols), mỗi ô xử lý một lần.
+- **Bộ nhớ:** O(cols) cho hai mảng tổng cột.
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ ràng buộc "chứa ô góc": nó biến bài đếm ma trận con O(n⁴) thành bài đếm góc O(n²).
+- Mẫu "hai loại bằng nhau" chuyển thành "tổng ±1 bằng 0" dùng được cả 1D lẫn 2D.
+- Tổng hình chữ nhật tiền tố có thể tính dần với O(cols) bộ nhớ: tổng cột qua các hàng, cộng dồn theo hàng.
+- Điều kiện phụ ("ít nhất một X") cần một đại lượng riêng; đừng quên trường hợp toàn ô trống.
+
+### Bài nâng cao gợi ý
+
+- [3070. Count Submatrices with Top-Left Element and Sum Less Than k](#p3070): cùng dạng ma trận con chứa góc trên trái, điều kiện là tổng nhỏ hơn k.
+- [1074. Number of Submatrices That Sum to Target](#p1074): ma trận con bất kỳ, cần cố định cặp hàng rồi dùng bảng băm tổng tiền tố.
+- [525. Contiguous Array](#p0525): phiên bản 1D của "số 0 bằng số 1" với đoạn con bất kỳ.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](#p1314) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p3245"></a>3245. Alternating Groups III
+
+**Độ khó:** Khó · **Tag:** Array, Binary Indexed Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/alternating-groups-iii/) · [Lời giải 4 ngôn ngữ](../../hard/3245-alternating-groups-iii/)
+
+### Bài toán hỏi gì
+
+Các viên gạch xếp thành **vòng tròn**, mỗi viên màu 0 hoặc 1. Có hai loại truy vấn: đếm số nhóm liên tiếp có kích thước cho trước mà màu **xen kẽ** nhau, và đổi màu một viên gạch.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn đếm, thử mọi điểm bắt đầu và kiểm tra cửa sổ: O(n·size). Với 5·10^4 viên và 5·10^4 truy vấn là quá chậm.
+- **Đổi góc nhìn sang "chỗ gãy":** gọi vị trí `i` là **chỗ gãy** nếu viên `i` và viên `i + 1` (theo vòng) cùng màu. Một nhóm xen kẽ là một cửa sổ **không chứa chỗ gãy nào bên trong**. Các chỗ gãy chia vòng tròn thành những **đoạn xen kẽ tối đại**.
+- Một đoạn xen kẽ độ dài `L` chứa đúng `L - size + 1` nhóm kích thước `size` (nếu `L ≥ size`). Vậy:
+  - đáp án = (tổng `L`) − (size − 1) × (số đoạn), lấy trên các đoạn có `L ≥ size`;
+  - nếu không có chỗ gãy nào, cả vòng xen kẽ và mọi điểm trong `n` điểm bắt đầu đều hợp lệ: đáp án `n`.
+- Phép "tổng và số lượng các đoạn có độ dài ≥ size" là truy vấn hậu tố trên **mảng đếm theo độ dài**: dùng **hai cây Fenwick** (một đếm số đoạn, một cộng tổng độ dài), mỗi truy vấn O(log n).
+- **Đổi màu** viên `i` chỉ ảnh hưởng tới hai chỗ gãy tiềm năng: `i - 1` và `i`. Thêm một chỗ gãy `p` nằm giữa hai chỗ gãy `q` và `r` thì đoạn `q..r` tách thành `q..p` và `p..r`; bỏ chỗ gãy thì ngược lại. Để tìm `q` và `r` (chỗ gãy liền trước, liền sau, có quay vòng) ta cần một tập có thứ tự; ở đây dùng **cây Fenwick thứ ba** trên vị trí chỗ gãy cùng phép tìm phần tử thứ k.
+
+### Kiến thức cần có trước
+
+- Cây Fenwick (Binary Indexed Tree): cộng điểm, tổng tiền tố, tìm phần tử thứ k ([307. Range Sum Query - Mutable](#p0307)).
+- Xử lý chỉ số quay vòng bằng phép lấy dư.
+- Bài nền [3208. Alternating Groups II](03-cua-so-truot.md#p3208): đếm nhóm xen kẽ không có truy vấn sửa.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ vòng `[0, 0, 1, 0, 1, 1]`. Xét từng cặp kề nhau (cặp cuối nối viên 5 với viên 0): chỉ viên 0 và 1 (cùng màu 0) và viên 4 và 5 (cùng màu 1) trùng màu, nên có hai chỗ gãy ở vị trí 0 và 4:
+
+```mermaid
+flowchart LR
+    B0["Gãy tại 0"] --> R1["Đoạn viên 1..4<br/>màu 0,1,0,1<br/>L = 4"]
+    R1 --> B4["Gãy tại 4"]
+    B4 --> R2["Đoạn viên 5, 0<br/>màu 1,0<br/>L = 2"]
+    R2 --> B0
+```
+
+Hỏi `size = 3`: chỉ đoạn `L = 4` đủ dài, cho `4 - 3 + 1 = 2` nhóm.
+
+Cập nhật khi thêm một chỗ gãy `p`:
+
+```mermaid
+flowchart TD
+    A["Thêm chỗ gãy p"] --> Q{"Đang có chỗ gãy nào?"}
+    Q -- "Không" --> F["Thêm đoạn độ dài n"]
+    Q -- "Có" --> N["Tìm q (gãy liền trước) và r (gãy liền sau)<br/>bằng Fenwick vị trí, có quay vòng"]
+    N --> S["Bỏ đoạn gap(q, r)<br/>thêm đoạn gap(q, p) và gap(p, r)"]
+    F --> M(["Đánh dấu p trong Fenwick vị trí"])
+    S --> M
+```
+
+Ở đây `gap(a, b) = (b - a) mod n`, và bằng `n` khi kết quả là 0 (chỉ có một chỗ gãy, đoạn vòng cả vòng tròn).
+
+### Các bước giải
+
+1. Tìm mọi chỗ gãy ban đầu và thêm lần lượt bằng thủ tục "thêm chỗ gãy".
+2. Truy vấn đếm `size`: nếu không có chỗ gãy trả về `n`; ngược lại lấy `cnt` và `sum` của các đoạn có độ dài ≥ `size` từ hai Fenwick theo độ dài, trả về `sum - (size - 1) * cnt`.
+3. Truy vấn đổi màu viên `i`: nếu màu không đổi thì bỏ qua. Ngược lại bỏ các chỗ gãy ở `i - 1` và `i` (nếu có), đổi màu, rồi thêm lại những vị trí trong hai vị trí đó còn là chỗ gãy.
+4. Thủ tục "bỏ chỗ gãy" làm ngược với "thêm": gộp hai đoạn kề thành một; bỏ chỗ gãy cuối cùng thì xóa đoạn độ dài `n`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q) log n): mỗi thêm/bỏ chỗ gãy và mỗi truy vấn đếm là một số hằng phép Fenwick.
+- **Bộ nhớ:** O(n) cho ba cây Fenwick.
+
+### Sau bài này bạn nên biết
+
+- Đếm "cửa sổ thỏa điều kiện" thường quy về **các đoạn tối đại**: đoạn dài `L` cho `L - k + 1` cửa sổ dài `k`.
+- Thay vì lưu đoạn, hãy lưu **ranh giới** (chỗ gãy); cập nhật một điểm chỉ chạm vào ranh giới quanh nó.
+- "Số lượng và tổng các phần tử ≥ x" với thêm/xóa động: hai Fenwick đánh chỉ số theo giá trị.
+- Fenwick cũng làm được tập có thứ tự (tìm phần tử thứ k), hữu ích khi ngôn ngữ không có sẵn cây cân bằng.
+- Vòng tròn: trường hợp không có chỗ gãy và có đúng một chỗ gãy cần xử lý cẩn thận.
+
+### Bài nâng cao gợi ý
+
+- [3206. Alternating Groups I](03-cua-so-truot.md#p3206): nhóm xen kẽ kích thước 3 trên vòng, bài khởi động.
+- [3208. Alternating Groups II](03-cua-so-truot.md#p3208): kích thước bất kỳ, không có truy vấn sửa; cửa sổ trượt trên vòng.
+- [307. Range Sum Query - Mutable](#p0307): bài nền về cây Fenwick hoặc cây phân đoạn.
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352): duy trì tập các đoạn khi thêm điểm, cùng tư duy tách/gộp đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Ordered Set)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Ordered Set)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Ordered Set)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Ordered Set)
+- [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Ordered Set)
+- [2179. Count Good Triplets in an Array](#p2179) (Array, Binary Indexed Tree, Ordered Set)
+
+---
+
+## <a id="p3354"></a>3354. Make Array Elements Equal to Zero
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/make-array-elements-equal-to-zero/) · [Lời giải 4 ngôn ngữ](../../easy/3354-make-array-elements-equal-to-zero/)
+
+### Bài toán hỏi gì
+
+Chọn một vị trí đang chứa 0 làm điểm xuất phát và chọn hướng trái hoặc phải. Con trỏ đi từng bước: gặp số 0 thì đi tiếp, gặp số dương thì giảm nó đi 1 rồi quay đầu. Khi con trỏ ra khỏi mảng thì dừng. Đếm số cách chọn (điểm xuất phát, hướng) để cuối cùng mọi phần tử đều bằng 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng mọi lựa chọn. Mỗi lần mô phỏng có thể dài tới tổng các giá trị nhân độ dài mảng. Với đề nhỏ thì vẫn chạy, nhưng ta muốn hiểu bản chất.
+- **Quan sát hành vi:** xuất phát từ một số 0, con trỏ đi về một phía cho tới khi gặp số dương, trừ 1 rồi quay đầu. Nó băng qua vùng số 0 ở giữa, sang phía bên kia, trừ 1 rồi lại quay đầu. Như vậy con trỏ **lần lượt lấy 1 đơn vị từ bên trái, rồi bên phải, rồi bên trái...** (bắt đầu từ phía mình hướng tới trước).
+- Câu hỏi chỉ còn là: hai phía có cạn **cùng lúc** không? Gọi `left` là tổng bên trái, `right` là tổng bên phải điểm xuất phát.
+  - `left == right`: luân phiên lấy thì hai bên cạn đúng lúc, đi hướng nào cũng được, cộng 2.
+  - Chênh nhau đúng 1: phải đi về phía **lớn hơn** trước, cộng 1.
+  - Chênh từ 2 trở lên: khi một bên cạn, con trỏ chạy ra khỏi mảng ở phía đó trong khi bên kia còn dư.
+- Vậy chỉ cần tổng tiền tố, không cần mô phỏng.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng bên phải = tổng toàn mảng trừ tổng bên trái.
+- Kỹ năng "mô phỏng trong đầu" vài bước để tìm quy luật, giống [724. Find Pivot Index](#p0724).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    Z["Vị trí i có nums[i] = 0"] --> LR["left = tổng trước i<br/>right = tổng sau i"]
+    LR --> Q{"So sánh left và right"}
+    Q -- "Bằng nhau" --> T2["Cả hai hướng đều được: +2"]
+    Q -- "Chênh đúng 1" --> T1["Chỉ hướng về phía lớn hơn: +1"]
+    Q -- "Chênh từ 2" --> T0["Không hướng nào: +0"]
+```
+
+Lần theo `nums = [1, 0, 2, 0, 3]`, tổng là 6:
+
+```mermaid
+flowchart LR
+    A["i = 1: left = 1, right = 5<br/>chênh 4: +0"] --> B["i = 3: left = 3, right = 3<br/>bằng nhau: +2"]
+    B --> R(["Đáp án 2"])
+```
+
+### Các bước giải
+
+1. Tính tổng `total`.
+2. Duyệt mảng với tổng tiền tố `left`; tại mỗi số 0, `right = total - left`.
+3. Cộng 2 nếu `left == right`, cộng 1 nếu `|left - right| == 1`.
+4. Cộng phần tử hiện tại vào `left` rồi đi tiếp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "mô phỏng" thực ra có bất biến đơn giản. Hãy chạy tay vài bước và hỏi: *đại lượng nào thay đổi đều đặn?* Ở đây là hai tổng giảm luân phiên.
+- Mẫu "tổng bên trái / tổng bên phải" với tổng tiền tố giúp xét mọi điểm chia trong O(n).
+- Đừng quên trường hợp mảng toàn số 0: mỗi số 0 đóng góp 2.
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](#p0724): tìm điểm mà tổng hai bên bằng nhau, cùng kỹ thuật tổng tiền tố.
+- [1991. Find the Middle Index in Array](#p1991): biến thể gần như giống hệt của bài trên.
+- [3355. Zero Array Transformation I](#p3355): một bài khác cũng hỏi "có đưa mảng về toàn 0 được không", dùng mảng hiệu.
+
+### Bài liên quan (cùng tag)
+
+- [1094. Car Pooling](#p1094) (Array, Prefix Sum, Simulation)
+- [1894. Find the Student that Will Replace the Chalk](11-tham-lam.md#p1894) (Array, Prefix Sum, Simulation)
+- [3028. Ant on the Boundary](01-mang-va-bang-bam.md#p3028) (Array, Prefix Sum, Simulation)
+- [3179. Find the N-th Value After K Seconds](05-toan-va-bit.md#p3179) (Array, Prefix Sum, Simulation)
+- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Simulation)
+
+---
+
+## <a id="p3355"></a>3355. Zero Array Transformation I
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/zero-array-transformation-i/) · [Lời giải 4 ngôn ngữ](../../medium/3355-zero-array-transformation-i/)
+
+### Bài toán hỏi gì
+
+Mỗi truy vấn là một đoạn `[l, r]`; khi áp dụng nó, ta được chọn tùy ý một số chỉ số trong đoạn và giảm mỗi chỉ số đó đi 1. Áp dụng lần lượt mọi truy vấn, hỏi có thể đưa mảng về toàn 0 hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, duyệt cả đoạn để tăng bộ đếm. Mất O(n · q), có thể tới 10^10.
+- **Quan sát 1:** các chỉ số **độc lập** với nhau. Chỉ số `i` giảm được tối đa bằng số truy vấn chứa nó, và giảm ít hơn cũng được (chỉ cần không chọn nó). Vậy điều kiện cần và đủ: với mọi `i`, `nums[i] <= cover[i]`, trong đó `cover[i]` là số truy vấn chứa `i`.
+- **Quan sát 2:** tính `cover` cho mọi `i` là bài "cộng 1 trên nhiều đoạn" kinh điển. **Mảng hiệu** biến mỗi đoạn thành hai thao tác điểm: `+1` tại `l`, `-1` tại `r + 1`. Cộng dồn từ trái sang phải sẽ ra `cover[i]`.
+- Câu hỏi "có thể hay không" được thay bằng phép so sánh từng điểm, nhờ nhận ra không có ràng buộc nào giữa các chỉ số.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và **mảng hiệu** (difference array).
+- Bài cộng giá trị trên nhiều đoạn như [1109. Corporate Flight Bookings](#p1109).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart LR
+    Q["Truy vấn [l, r]"] --> D["diff[l] += 1<br/>diff[r + 1] -= 1"]
+    D --> P["Cộng dồn diff<br/>ra cover[i]"]
+    P --> C{"cover[i] >= nums[i]<br/>với mọi i?"}
+    C -- "Có" --> T(["true"])
+    C -- "Không" --> F(["false"])
+```
+
+Lần theo `nums = [4, 3, 2, 1]`, truy vấn `[1, 3]` và `[0, 2]`:
+
+```mermaid
+flowchart TD
+    A["diff sau hai truy vấn:<br/>[+1, +1, 0, -1, -1]"] --> B["cover = [1, 2, 2, 1]"]
+    B --> C["i = 0: cover 1 < nums 4"]
+    C --> R(["false"])
+```
+
+### Các bước giải
+
+1. Tạo `diff` dài `n + 1`; với mỗi truy vấn `diff[l] += 1`, `diff[r + 1] -= 1`.
+2. Duyệt `i` từ 0, giữ `cover += diff[i]`.
+3. Nếu `cover < nums[i]` thì trả về false.
+4. Duyệt xong thì trả về true.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q).
+- **Bộ nhớ:** O(n) cho mảng hiệu.
+
+### Sau bài này bạn nên biết
+
+- Mảng hiệu là công cụ chuẩn cho "nhiều cập nhật đoạn, đọc sau một lần". Nhớ cấp phát dư một ô cho `r + 1`.
+- Trước khi giải "có làm được không", hãy hỏi: các phần tử có ràng buộc lẫn nhau không? Nếu không, bài toán tách thành n kiểm tra độc lập.
+- Bài này mở đầu chuỗi ba bài: phiên bản II hỏi số truy vấn ít nhất, phiên bản III hỏi bỏ được nhiều truy vấn nhất.
+
+### Bài nâng cao gợi ý
+
+- [1109. Corporate Flight Bookings](#p1109): mảng hiệu ở dạng thuần nhất.
+- [2381. Shifting Letters II](#p2381): mảng hiệu trên các phép dịch chữ cái.
+- [3356. Zero Array Transformation II](08-tim-kiem-nhi-phan.md#p3356): thêm giá trị giảm cho mỗi truy vấn và hỏi số truy vấn đầu tiên ít nhất.
+- [3362. Zero Array Transformation III](11-tham-lam.md#p3362): chọn giữ ít truy vấn nhất bằng tham lam với heap.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p3361"></a>3361. Shift Distance Between Two Strings
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/shift-distance-between-two-strings/) · [Lời giải 4 ngôn ngữ](../../medium/3361-shift-distance-between-two-strings/)
+
+### Bài toán hỏi gì
+
+Mỗi ký tự của `s` phải biến thành ký tự cùng vị trí của `t`. Mỗi bước có thể dịch ký tự lên chữ cái kế tiếp (z quay về a) với chi phí phụ thuộc chữ cái đang rời đi, hoặc lùi về chữ cái trước (a quay về z) với chi phí khác, cũng phụ thuộc chữ cái đang rời đi. Tìm tổng chi phí nhỏ nhất.
+
+### Cách nghĩ
+
+- **Tách bài:** các vị trí độc lập, nên tổng nhỏ nhất bằng tổng chi phí nhỏ nhất của từng vị trí.
+- **Một vị trí:** đi từ chữ `x` tới chữ `y` trên một vòng tròn 26 điểm. Đi lòng vòng hay đổi hướng giữa chừng chỉ lặp lại chữ đã qua, chi phí không âm nên không bao giờ có lợi. Vậy chỉ có hai ứng viên: **đi tiến hẳn** hoặc **đi lùi hẳn**.
+  - Tiến: trả `nextCost[x] + nextCost[x+1] + ... + nextCost[y-1]` (theo vòng).
+  - Lùi: trả `previousCost[x] + previousCost[x-1] + ... + previousCost[y+1]` (theo vòng).
+- Tính trực tiếp mỗi tổng mất tới 26 bước; với chuỗi dài 10^5 vẫn ổn, nhưng **tổng tiền tố** gọn hơn và tránh lỗi.
+- **Mẹo vòng tròn:** viết bảng chữ cái hai lần (52 ô). Một đoạn quấn qua z sẽ thành một đoạn liền trên mảng nhân đôi, chỉ cần một phép trừ tiền tố.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố trên mảng.
+- Kỹ thuật **nhân đôi mảng** để xử lý cấu trúc vòng, như trong các bài mảng vòng.
+- Bài dịch chữ cái như [848. Shifting Letters](#p0848).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart LR
+    X["Chữ x"] -- "tiến: nextCost[x .. y-1]" --> Y["Chữ y"]
+    X -- "lùi: previousCost[y+1 .. x]" --> Y
+    Y --> M(["Chọn chi phí nhỏ hơn"])
+```
+
+Với tiền tố `nxt[i]` = tổng `nextCost[j mod 26]` với `j < i`, và tương tự `prv`:
+
+```mermaid
+flowchart TD
+    A["Tiến: y' = y + 26 nếu y < x<br/>cost = nxt[y'] - nxt[x]"] --> C["min(tiến, lùi)"]
+    B["Lùi: x' = x + 26 nếu x < y<br/>cost = prv[x' + 1] - prv[y + 1]"] --> C
+    C --> S["Cộng vào tổng (64 bit)"]
+```
+
+Ví dụ: `s = "abab"`, `t = "baba"`, `nextCost[a] = 100`, `previousCost[a] = 1`, `previousCost[b] = 100`, các chi phí khác bằng 0. Biến `a` thành `b`: tiến tốn 100, lùi đi `a → z → ... → b` tốn `previousCost[a] = 1` cộng các chữ ở giữa (bằng 0), tổng 1. Biến `b` thành `a`: tiến đi `b → c → ... → z → a` tốn 0, lùi tốn 100. Bốn vị trí cho tổng 1 + 0 + 1 + 0 = 2.
+
+### Các bước giải
+
+1. Dựng `nxt` và `prv` dài 53 trên chỉ số 0..51, chỉ số `i` dùng chi phí của chữ `i mod 26`.
+2. Với từng vị trí, tính chi phí tiến và lùi bằng công thức trên.
+3. Cộng chi phí nhỏ hơn vào tổng, trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + 26).
+- **Bộ nhớ:** O(1) (hai mảng 53 phần tử).
+
+### Sau bài này bạn nên biết
+
+- Trên vòng tròn với chi phí không âm, đường ngắn nhất giữa hai điểm chỉ đi một chiều.
+- Nhân đôi mảng biến đoạn quấn vòng thành đoạn liền, rất tiện cho tổng tiền tố.
+- Để ý ai trả phí: ở đây phí tính theo chữ **đang rời đi**, nên khoảng chỉ số của tiến và lùi lệch nhau một ô. Đây là chỗ dễ sai off-by-one nhất.
+- Tổng có thể tới cỡ 10^15: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [848. Shifting Letters](#p0848): dịch chữ cái theo vòng với tổng hậu tố.
+- [2381. Shifting Letters II](#p2381): nhiều phép dịch trên đoạn, kết hợp mảng hiệu.
+- [3355. Zero Array Transformation I](#p3355): một bài khác dùng tổng tiền tố để gom chi phí của nhiều đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [848. Shifting Letters](#p0848) (Array, Prefix Sum, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Prefix Sum, String)
+- [1769. Minimum Number of Operations to Move All Balls to Each Box](#p1769) (Array, Prefix Sum, String)
+- [2055. Plates Between Candles](#p2055) (Array, Prefix Sum, String)
+- [2381. Shifting Letters II](#p2381) (Array, Prefix Sum, String)
+- [2391. Minimum Amount of Time to Collect Garbage](#p2391) (Array, Prefix Sum, String)
+
+---
+
+## <a id="p3381"></a>3381. Maximum Subarray Sum With Length Divisible by K
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-sum-with-length-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../medium/3381-maximum-subarray-sum-with-length-divisible-by-k/)
+
+### Bài toán hỏi gì
+
+Tìm tổng lớn nhất của một mảng con liên tiếp có **độ dài chia hết cho `k`**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn có độ dài là bội của `k`, O(n²/k) đoạn; với k = 1 là O(n²), quá chậm.
+- **Công cụ quen thuộc:** với tổng tiền tố `P`, đoạn `(i, j]` có tổng `P[j] - P[i]` và độ dài `j - i`. Muốn tổng lớn nhất khi cố định `j`, ta cần `P[i]` **nhỏ nhất** trong các `i` hợp lệ, giống hệt bài mua bán cổ phiếu [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121).
+- **Câu hỏi then chốt:** `i` nào hợp lệ? Độ dài `j - i` chia hết cho `k` **khi và chỉ khi `i ≡ j (mod k)`**. Vậy các vị trí tiền tố chia thành `k` "nhóm dư", và đoạn hợp lệ chỉ nối hai vị trí trong **cùng nhóm**.
+- Lời giải: duyệt `j`, giữ `minPre[r]` là tiền tố nhỏ nhất đã thấy ở nhóm dư `r`. Mỗi bước tra đúng nhóm `j mod k`.
+- Khởi tạo: tiền tố rỗng `P[0] = 0` thuộc nhóm 0; các nhóm khác chưa có ai (vô cực).
+- Tổng có thể tới 2·10^5 · 10^9, cần số nguyên 64 bit.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng đoạn bằng hiệu hai tiền tố.
+- Mẫu "giữ giá trị nhỏ nhất đã gặp" trong [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121).
+- Đồng dư: `j - i` chia hết cho `k` khi `i mod k == j mod k`.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [-5, 1, 2, -3, 4]`, `k = 2`. Tiền tố `P = [0, -5, -4, -2, -5, -1]`:
+
+```mermaid
+flowchart LR
+    J2["j = 2 (dư 0): P = -4<br/>min dư 0 = 0, ứng viên -4"] --> J3["j = 3 (dư 1): P = -2<br/>min dư 1 = -5, ứng viên 3"]
+    J3 --> J4["j = 4 (dư 0): P = -5<br/>min dư 0 = -4, ứng viên -1"]
+    J4 --> J5["j = 5 (dư 1): P = -1<br/>min dư 1 = -5, ứng viên 4"]
+    J5 --> R(["Đáp án 4: đoạn [1, 2, -3, 4]"])
+```
+
+Các nhóm dư tách biệt nhau:
+
+```mermaid
+flowchart TD
+    P["Các vị trí tiền tố 0..n"] --> G0["Nhóm dư 0: 0, k, 2k, ..."]
+    P --> G1["Nhóm dư 1: 1, k+1, ..."]
+    P --> GK["... nhóm dư k-1"]
+    G0 --> T["Đoạn hợp lệ chỉ nối hai vị trí cùng nhóm<br/>nên mỗi nhóm giữ một min riêng"]
+    G1 --> T
+    GK --> T
+```
+
+### Các bước giải
+
+1. Tạo `minPre` gồm `k` ô vô cực; đặt `minPre[0] = 0`.
+2. Duyệt `j = 1..n`, cộng dồn `pre += nums[j-1]`, đặt `r = j mod k`.
+3. Nếu `minPre[r]` đã có giá trị, cập nhật đáp án bằng `pre - minPre[r]`.
+4. Cập nhật `minPre[r] = min(minPre[r], pre)`.
+5. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(k) cho mảng `minPre`.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc "độ dài chia hết cho `k`" chuyển thành "hai đầu tiền tố **cùng số dư** theo `k`".
+- Mẫu tổng quát: tổng tiền tố + bảng tra theo một khóa (số dư, giá trị, ...) giải được rất nhiều bài về mảng con.
+- Thứ tự quan trọng: **tra trước, cập nhật sau**, để không dùng đoạn rỗng tại chính `j`.
+- Đáp án có thể âm (mọi phần tử âm); đừng khởi tạo đáp án bằng 0.
+
+### Bài nâng cao gợi ý
+
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053): tổng mảng con lớn nhất không ràng buộc độ dài.
+- [974. Subarray Sums Divisible by K](#p0974): đếm đoạn theo số dư của **tổng** thay vì độ dài.
+- [523. Continuous Subarray Sum](#p0523): tổng tiền tố kết hợp số dư và độ dài tối thiểu.
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)

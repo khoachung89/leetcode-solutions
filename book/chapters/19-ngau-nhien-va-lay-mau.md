@@ -690,9 +690,9 @@ Bộ kiểm thử của repo gọi `pickIndex` hàng chục nghìn lần và so 
 - [497. Random Point in Non-overlapping Rectangles](#p0497) (Array, Binary Search, Math, Prefix Sum, Randomized)
 - [710. Random Pick with Blacklist](#p0710) (Array, Binary Search, Math, Randomized)
 - [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Math, Prefix Sum)
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Binary Search, Math, Prefix Sum)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
-- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 
 ---
 

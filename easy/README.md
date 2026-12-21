@@ -1,6 +1,6 @@
 # Easy problems
 
-600 solved. Back to the [main index](../README.md).
+633 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -604,3 +604,36 @@
 | 3190 | [Find Minimum Operations to Make All Elements Divisible by Three](3190-find-minimum-operations-to-make-all-elements-divisible-by-three/solution.md) | Easy | Array, Math | Count non-multiples of 3 |
 | 3194 | [Minimum Average of Smallest and Largest Elements](3194-minimum-average-of-smallest-and-largest-elements/solution.md) | Easy | Array, Two Pointers, Sorting | Sort, then pair ends with two pointers |
 | 3200 | [Maximum Height of a Triangle](3200-maximum-height-of-a-triangle/solution.md) | Easy | Array, Enumeration | Simulate both starting colours |
+| 3206 | [Alternating Groups I](3206-alternating-groups-i/solution.md) | Easy | Array, Sliding Window | Check each tile against its circular neighbours |
+| 3210 | [Find the Encrypted String](3210-find-the-encrypted-string/solution.md) | Easy | String | Left rotation by k mod n |
+| 3216 | [Lexicographically Smallest String After a Swap](3216-lexicographically-smallest-string-after-a-swap/solution.md) | Easy | String, Greedy | Greedy: first same-parity descent, swap it |
+| 3222 | [Find the Winning Player in Coin Game](3222-find-the-winning-player-in-coin-game/solution.md) | Easy | Math, Simulation, Game Theory | Count the number of moves |
+| 3226 | [Number of Bit Changes to Make Two Integers Equal](3226-number-of-bit-changes-to-make-two-integers-equal/solution.md) | Easy | Bit Manipulation | Bit masks: subset test and popcount |
+| 3232 | [Find if Digit Game Can Be Won](3232-find-if-digit-game-can-be-won/solution.md) | Easy | Array, Math | Compare two sums |
+| 3238 | [Find the Number of Winning Players](3238-find-the-number-of-winning-players/solution.md) | Easy | Array, Hash Table, Counting | Count balls per player and color |
+| 3242 | [Design Neighbor Sum Service](3242-design-neighbor-sum-service/solution.md) | Easy | Array, Hash Table, Design, Matrix, Simulation | Map each value to its cell, then sum the in-grid neighbours |
+| 3248 | [Snake in Matrix](3248-snake-in-matrix/solution.md) | Easy | Array, String, Simulation | Simulate row and column moves |
+| 3258 | [Count Substrings That Satisfy K-Constraint I](3258-count-substrings-that-satisfy-k-constraint-i/solution.md) | Easy | String, Sliding Window | Sliding window counting valid starts per end |
+| 3264 | [Final Array State After K Multiplication Operations I](3264-final-array-state-after-k-multiplication-operations-i/solution.md) | Easy | Array, Math, Heap (Priority Queue), Simulation | Simulation: multiply the first minimum k times |
+| 3270 | [Find the Key of the Numbers](3270-find-the-key-of-the-numbers/solution.md) | Easy | Math | Digit-by-digit minimum with % 10 and / 10 |
+| 3274 | [Check if Two Chessboard Squares Have the Same Color](3274-check-if-two-chessboard-squares-have-the-same-color/solution.md) | Easy | Math, String | Parity of coordinates |
+| 3280 | [Convert Date to Binary](3280-convert-date-to-binary/solution.md) | Easy | Math, String | Split and convert to binary |
+| 3285 | [Find Indices of Stable Mountains](3285-find-indices-of-stable-mountains/solution.md) | Easy | Array | Single pass |
+| 3289 | [The Two Sneaky Numbers of Digitville](3289-the-two-sneaky-numbers-of-digitville/solution.md) | Easy | Array, Hash Table, Math | Seen array to spot repeats |
+| 3300 | [Minimum Element After Replacement With Digit Sum](3300-minimum-element-after-replacement-with-digit-sum/solution.md) | Easy | Array, Math | Digit sum by repeated division |
+| 3304 | [Find the K-th Character in String Game I](3304-find-the-k-th-character-in-string-game-i/solution.md) | Easy | Math, Bit Manipulation, Recursion, Simulation | Popcount of k - 1 |
+| 3314 | [Construct the Minimum Bitwise Array I](3314-construct-the-minimum-bitwise-array-i/solution.md) | Easy | Array, Bit Manipulation | Clear the top bit of the trailing ones |
+| 3318 | [Find X-Sum of All K-Long Subarrays I](3318-find-x-sum-of-all-k-long-subarrays-i/solution.md) | Easy | Array, Hash Table, Sliding Window, Heap (Priority Queue) | Brute-force frequency count per window |
+| 3330 | [Find the Original Typed String I](3330-find-the-original-typed-string-i/solution.md) | Easy | String | Count adjacent equal letters |
+| 3340 | [Check Balanced String](3340-check-balanced-string/solution.md) | Easy | String | Alternating digit sum |
+| 3345 | [Smallest Divisible Digit Product I](3345-smallest-divisible-digit-product-i/solution.md) | Easy | Math, Enumeration | Brute-force search upward |
+| 3349 | [Adjacent Increasing Subarrays Detection I](3349-adjacent-increasing-subarrays-detection-i/solution.md) | Easy | Array | Increasing run lengths |
+| 3354 | [Make Array Elements Equal to Zero](3354-make-array-elements-equal-to-zero/solution.md) | Easy | Array, Simulation, Prefix Sum | Prefix sums: compare the totals on both sides of each zero |
+| 3360 | [Stone Removal Game](3360-stone-removal-game/solution.md) | Easy | Math, Simulation | Direct simulation |
+| 3364 | [Minimum Positive Sum Subarray](3364-minimum-positive-sum-subarray/solution.md) | Easy | Array, Sliding Window, Prefix Sum | Enumerate all subarrays with running sums |
+| 3370 | [Smallest Number With All Set Bits](3370-smallest-number-with-all-set-bits/solution.md) | Easy | Math, Bit Manipulation | Next all-ones bit pattern |
+| 3375 | [Minimum Operations to Make Array Values Equal to K](3375-minimum-operations-to-make-array-values-equal-to-k/solution.md) | Easy | Array, Hash Table | Count distinct values above k |
+| 3379 | [Transformed Array](3379-transformed-array/solution.md) | Easy | Array, Simulation | Circular index arithmetic |
+| 3386 | [Button with Longest Push Time](3386-button-with-longest-push-time/solution.md) | Easy | Array | Single pass over consecutive time differences |
+| 3392 | [Count Subarrays of Length Three With a Condition](3392-count-subarrays-of-length-three-with-a-condition/solution.md) | Easy | Array | Sliding window of size three |
+| 3396 | [Minimum Number of Operations to Make Elements in Array Distinct](3396-minimum-number-of-operations-to-make-elements-in-array-distinct/solution.md) | Easy | Array, Hash Table | Scan from the right for the last duplicate |

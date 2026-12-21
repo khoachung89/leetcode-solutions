@@ -3589,12 +3589,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3362. Zero Array Transformation III](11-tham-lam.md#p3362) (Array, Greedy, Heap (Priority Queue), Prefix Sum, Sorting, Two Pointers)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Greedy, Prefix Sum, Sorting, Two Pointers)
 - [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting, Two Pointers)
 - [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Sorting, Two Pointers)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Greedy, Sorting, Two Pointers)
-- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
 
 ---
 

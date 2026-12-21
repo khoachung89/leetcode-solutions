@@ -235,6 +235,13 @@ flowchart TD
 | 3031 | [Minimum Time to Revert Word to Initial State II](#p3031) | Khó | Z-function on suffixes at multiples of k |
 | 3034 | [Number of Subarrays That Match a Pattern I](#p3034) | Trung bình | Brute-force window check on comparison signs |
 | 3036 | [Number of Subarrays That Match a Pattern II](#p3036) | Khó | KMP over the sign sequence |
+| 3213 | [Construct String with Minimum Cost](#p3213) | Khó | Aho-Corasick matches feeding a prefix DP |
+| 3234 | [Count the Number of Substrings With Dominant Ones](#p3234) | Trung bình | Enumerate the zero count up to sqrt(n) |
+| 3291 | [Minimum Number of Valid Strings to Form Target I](#p3291) | Trung bình | Z-function per word plus greedy jumps |
+| 3292 | [Minimum Number of Valid Strings to Form Target II](#p3292) | Khó | Z-function per word plus greedy jumps |
+| 3303 | [Find the Occurrence of First Almost Equal Substring](#p3303) | Khó | Z-function on the string and its reverse (prefix + suffix match) |
+| 3327 | [Check if DFS Strings Are Palindromes](#p3327) | Khó | Post-order string plus Manacher |
+| 3388 | [Count Beautiful Splits in an Array](#p3388) | Trung bình | Z-function plus rolling LCP rows |
 
 ---
 
@@ -1072,7 +1079,7 @@ flowchart LR
 - [2056. Number of Valid Move Combinations On Chessboard](09-quay-lui.md#p2056) (Array, Simulation, String)
 - [2109. Adding Spaces to a String](#p2109) (Array, Simulation, String)
 - [2744. Find Maximum Number of String Pairs](01-mang-va-bang-bam.md#p2744) (Array, Simulation, String)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [3248. Snake in Matrix](01-mang-va-bang-bam.md#p3248) (Array, Simulation, String)
 
 ---
 
@@ -5325,12 +5332,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Dynamic Programming, Greedy, Hash Function, Rolling Hash, String)
+- [3292. Minimum Number of Valid Strings to Form Target II](#p3292) (Dynamic Programming, Greedy, Hash Function, Rolling Hash, String)
 - [1960. Maximum Product of the Length of Two Palindromic Substrings](#p1960) (Hash Function, Rolling Hash, String, Two Pointers)
 - [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Dynamic Programming, Hash Function, Rolling Hash, String)
 - [2472. Maximum Number of Non-overlapping Palindrome Substrings](10-quy-hoach-dong.md#p2472) (Dynamic Programming, Greedy, String, Two Pointers)
 - [3006. Find Beautiful Indices in the Given Array I](#p3006) (Hash Function, Rolling Hash, String, Two Pointers)
-- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Hash Function, Rolling Hash, String, Two Pointers)
-- [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String, Two Pointers)
 
 ---
 
@@ -5923,7 +5930,7 @@ Ví dụ `"aaaa"`: các chuỗi dạng `xx` là `"aa"` (ở 0, 1, 2) và `"aaaa"
 - [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Rolling Hash, String, Suffix Array)
 - [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Hash Function, Rolling Hash, String, Trie)
 - [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Hash Function, Rolling Hash, String, Trie)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Hash Function, Rolling Hash, String, Trie)
 
 ---
 
@@ -6006,7 +6013,7 @@ flowchart TD
 - [2056. Number of Valid Move Combinations On Chessboard](09-quay-lui.md#p2056) (Array, Simulation, String)
 - [2109. Adding Spaces to a String](#p2109) (Array, Simulation, String)
 - [2744. Find Maximum Number of String Pairs](01-mang-va-bang-bam.md#p2744) (Array, Simulation, String)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [3248. Snake in Matrix](01-mang-va-bang-bam.md#p3248) (Array, Simulation, String)
 
 ---
 
@@ -6583,7 +6590,7 @@ flowchart TD
 - [2301. Match Substring After Replacement](#p2301) (Array, String, String Matching)
 - [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, String, String Matching)
 - [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, String, String Matching)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Array, String, String Matching)
 
 ---
 
@@ -8270,11 +8277,11 @@ Ba cặp đó là `("a", "b")` ở `t[0]`, `("ab", "bb")`, và `("a", "b")` ở 
 ### Bài liên quan (cùng tag)
 
 - [2272. Substring With Largest Variance](10-quy-hoach-dong.md#p2272) (Dynamic Programming, Enumeration, Hash Table, String)
+- [3389. Minimum Operations to Make Character Frequencies Equal](10-quy-hoach-dong.md#p3389) (Dynamic Programming, Enumeration, Hash Table, String)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Dynamic Programming, Hash Table, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Dynamic Programming, Hash Table, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Dynamic Programming, Hash Table, String)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Dynamic Programming, Hash Table, String)
-- [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828) (Dynamic Programming, Hash Table, String)
 
 ---
 
@@ -8349,9 +8356,9 @@ flowchart TD
 - [1397. Find All Good Strings](10-quy-hoach-dong.md#p1397) (Dynamic Programming, String, String Matching)
 - [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Dynamic Programming, String, String Matching)
 - [2851. String Transformation](#p2851) (Dynamic Programming, String, String Matching)
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Dynamic Programming, String, String Matching)
+- [3292. Minimum Number of Valid Strings to Form Target II](#p3292) (Dynamic Programming, String, String Matching)
 - [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String)
-- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
 
 ---
 
@@ -10913,9 +10920,9 @@ flowchart LR
 - [1079. Letter Tile Possibilities](09-quay-lui.md#p1079) (Backtracking, Counting, Hash Table, String)
 - [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Backtracking, Counting, Hash Table, String)
 - [2048. Next Greater Numerically Balanced Number](05-toan-va-bit.md#p2048) (Backtracking, Counting, Enumeration, Hash Table)
+- [3389. Minimum Operations to Make Character Frequencies Equal](10-quy-hoach-dong.md#p3389) (Counting, Enumeration, Hash Table, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, Hash Table, String)
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Backtracking, Hash Table, String)
 
 ---
 
@@ -11509,12 +11516,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3343. Count Number of Balanced Permutations](10-quy-hoach-dong.md#p3343) (Combinatorics, Dynamic Programming, Math, String)
+- [3352. Count K-Reducible Numbers Less Than N](05-toan-va-bit.md#p3352) (Combinatorics, Dynamic Programming, Math, String)
 - [62. Unique Paths](10-quy-hoach-dong.md#p0062) (Combinatorics, Dynamic Programming, Math)
 - [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Math, String)
 - [458. Poor Pigs](05-toan-va-bit.md#p0458) (Combinatorics, Dynamic Programming, Math)
 - [902. Numbers At Most N Given Digit Set](05-toan-va-bit.md#p0902) (Dynamic Programming, Math, String)
-- [920. Number of Music Playlists](10-quy-hoach-dong.md#p0920) (Combinatorics, Dynamic Programming, Math)
-- [1359. Count All Valid Pickup and Delivery Options](05-toan-va-bit.md#p1359) (Combinatorics, Dynamic Programming, Math)
 
 ---
 
@@ -12328,7 +12335,7 @@ flowchart TD
 - [2301. Match Substring After Replacement](#p2301) (Array, String, String Matching)
 - [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, String, String Matching)
 - [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, String, String Matching)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Array, String, String Matching)
 
 ---
 
@@ -13454,7 +13461,7 @@ flowchart TD
 - [2272. Substring With Largest Variance](10-quy-hoach-dong.md#p2272) (Enumeration, Hash Table, String)
 - [2306. Naming a Company](01-mang-va-bang-bam.md#p2306) (Enumeration, Hash Table, String)
 - [2947. Count Beautiful Substrings I](#p2947) (Enumeration, Hash Table, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [3389. Minimum Operations to Make Character Frequencies Equal](10-quy-hoach-dong.md#p3389) (Enumeration, Hash Table, String)
 
 ---
 
@@ -14899,9 +14906,9 @@ Nếu thay ô cuối `lcp[3][3]` thành 3, bước dựng vẫn ra `abab`, nhưn
 - [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Dynamic Programming, Greedy, String)
 - [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Dynamic Programming, Matrix, Union-Find)
 - [2900. Longest Unequal Adjacent Groups Subsequence I](01-mang-va-bang-bam.md#p2900) (Array, Dynamic Programming, Greedy, String)
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Array, Dynamic Programming, Greedy, String)
+- [3292. Minimum Number of Valid Strings to Form Target II](#p3292) (Array, Dynamic Programming, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
-- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -15603,10 +15610,10 @@ flowchart TD
 
 - [2949. Count Beautiful Substrings II](#p2949) (Hash Table, Math, Number Theory, Prefix Sum, String)
 - [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Enumeration, Hash Table, Math, Number Theory)
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Hash Table, Math, Number Theory, Prefix Sum)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
-- [204. Count Primes](05-toan-va-bit.md#p0204) (Enumeration, Math, Number Theory)
 
 ---
 
@@ -15693,11 +15700,11 @@ Ba chuỗi đẹp là `"ab"`, `"ba"` và `"abba"`.
 ### Bài liên quan (cùng tag)
 
 - [2947. Count Beautiful Substrings I](#p2947) (Hash Table, Math, Number Theory, Prefix Sum, String)
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Hash Table, Math, Number Theory, Prefix Sum)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [423. Reconstruct Original Digits from English](01-mang-va-bang-bam.md#p0423) (Hash Table, Math, String)
-- [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Hash Table, Math, Prefix Sum)
 
 ---
 
@@ -16189,9 +16196,9 @@ flowchart TD
 - [3036. Number of Subarrays That Match a Pattern II](#p3036) (Array, Hash Function, Rolling Hash, String Matching)
 - [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, Hash Function, Rolling Hash, String Matching)
 - [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, Hash Function, Rolling Hash, String Matching)
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Array, Hash Function, Rolling Hash, String Matching)
+- [3292. Minimum Number of Valid Strings to Form Target II](#p3292) (Array, Hash Function, Rolling Hash, String Matching)
 - [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String Matching)
-- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Array, Hash Function, Rolling Hash)
-- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String Matching)
 
 ---
 
@@ -16273,6 +16280,608 @@ flowchart TD
 - [3034. Number of Subarrays That Match a Pattern I](#p3034) (Array, Hash Function, Rolling Hash, String Matching)
 - [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, Hash Function, Rolling Hash, String Matching)
 - [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, Hash Function, Rolling Hash, String Matching)
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Array, Hash Function, Rolling Hash, String Matching)
+- [3292. Minimum Number of Valid Strings to Form Target II](#p3292) (Array, Hash Function, Rolling Hash, String Matching)
 - [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String Matching)
-- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Array, Hash Function, Rolling Hash)
-- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String Matching)
+
+---
+
+## <a id="p3213"></a>3213. Construct String with Minimum Cost
+
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Suffix Array · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-string-with-minimum-cost/) · [Lời giải 4 ngôn ngữ](../../hard/3213-construct-string-with-minimum-cost/)
+
+### Bài toán hỏi gì
+
+Bắt đầu từ chuỗi rỗng, mỗi lần được nối thêm một từ trong danh sách (mỗi từ có giá, dùng lại được nhiều lần), và phải thu được đúng chuỗi `target`. Tìm tổng giá nhỏ nhất, hoặc `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Khung quy hoạch động** khá rõ, giống [139. Word Break](10-quy-hoach-dong.md#p0139): `dp[i]` là giá rẻ nhất để dựng `target[:i]`, và
+  `dp[i] = min(dp[i - len(w)] + cost(w))` trên mọi từ `w` **kết thúc đúng tại vị trí `i`** của `target`.
+- **Cái khó là tìm các từ đó nhanh.** Thử mọi từ ở mọi vị trí: O(n · tổng độ dài), với n và tổng độ dài đều tới 5·10^4 là quá chậm.
+- **Nhận xét giới hạn:** tổng độ dài các từ là `L`, nên số **độ dài khác nhau** không quá khoảng `sqrt(2L)` (khoảng 316). Tại mỗi vị trí, với mỗi độ dài chỉ có tối đa **một** đoạn kết thúc ở đó. Vậy mỗi vị trí chỉ có tối đa ~316 ứng viên.
+- **Công cụ liệt kê đúng các từ kết thúc tại `i`:** automaton **Aho-Corasick**. Cho `target` chạy qua automaton; trạng thái tại `i` là tiền tố-của-từ dài nhất trùng với hậu tố của `target[:i]`. Đi theo **liên kết đầu ra** (output link: hậu tố gần nhất là một từ trọn vẹn) sẽ thăm đúng mọi từ kết thúc tại `i`, mỗi từ một lần, với độ sâu nút là độ dài từ.
+- Các từ trùng nhau chỉ cần giữ giá rẻ nhất tại nút cuối.
+- Cách khác phổ biến: băm cuộn (rolling hash), nhóm từ theo độ dài, tra bảng băm cho từng độ dài. Ý tưởng giống hệt (≤ sqrt độ dài khác nhau), nhưng phải lo va chạm băm và tràn số (đặc biệt trong JavaScript). Aho-Corasick cho kết quả tất định nên ở đây chọn cách này.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên tiền tố chuỗi: [139. Word Break](10-quy-hoach-dong.md#p0139), [140. Word Break II](10-quy-hoach-dong.md#p0140).
+- Cây tiền tố (trie): [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208).
+- Hàm thất bại của KMP, nền tảng cho liên kết thất bại của Aho-Corasick: [28. Find the Index of the First Occurrence in a String](#p0028).
+- Nhận xét "tổng độ dài L ⇒ chỉ O(sqrt L) độ dài khác nhau".
+
+### Ý tưởng và sơ đồ
+
+Toàn cảnh thuật toán:
+
+```mermaid
+flowchart TD
+    W["Danh sách từ + giá"] --> T["Dựng trie<br/>nút cuối giữ giá rẻ nhất"]
+    T --> B["BFS: liên kết thất bại,<br/>chuyển trạng thái đầy đủ,<br/>liên kết đầu ra"]
+    B --> S["Chạy target qua automaton"]
+    S --> C["Tại vị trí i: đi chuỗi liên kết đầu ra"]
+    C --> D["dp[i] = min(dp[i - depth(v)] + cost(v))"]
+    D --> R(["dp[n] hoặc -1"])
+```
+
+Ví dụ `target = "abcdef"`, các từ `abdef(100), abc(1), d(1), def(10), ef(5)`. Những từ kết thúc tại từng vị trí, và giá trị `dp`:
+
+```mermaid
+flowchart LR
+    P0["dp[0] = 0"] --> P3["i=3: 'abc'<br/>dp[3] = 0 + 1 = 1"]
+    P3 --> P4["i=4: 'd'<br/>dp[4] = 1 + 1 = 2"]
+    P4 --> P6["i=6: 'def' từ dp[3]: 11<br/>'ef' từ dp[4]: 7"]
+    P6 --> R(["dp[6] = 7"])
+```
+
+Tại `i = 6`, trạng thái automaton là nút `"def"`; liên kết đầu ra dẫn tới `"ef"` (hậu tố là một từ). Từ `"abdef"` không khớp vì `target` không chứa nó. Đáp án 7.
+
+Vì sao liên kết đầu ra đi qua mỗi độ dài nhiều nhất một lần? Mỗi bước theo liên kết làm hậu tố **ngắn đi**, và mọi nút trên chuỗi đều là hậu tố của `target[:i]`; hai từ cùng độ dài cùng là hậu tố thì trùng nhau.
+
+### Các bước giải
+
+1. Chèn từng từ vào trie; tại nút cuối, `cost[u] = min(cost[u], giá)`; lưu `depth` mỗi nút.
+2. BFS từ gốc: với nút `u` và ký tự `c`, nếu thiếu con thì `goto[u][c] = goto[fail[u]][c]`, ngược lại `fail[con] = goto[fail[u]][c]`.
+3. `out[u] = fail[u]` nếu `fail[u]` kết thúc một từ, ngược lại `out[u] = out[fail[u]]` (0 là "không có").
+4. `dp[0] = 0`; với `i` từ 1 tới `n`: `state = goto[state][target[i-1]]`; bắt đầu từ `state` (nếu là từ) hoặc `out[state]`; với mỗi nút `v` trên chuỗi, thử `dp[i - depth[v]] + cost[v]`.
+5. Trả về `dp[n]`, hoặc `-1` nếu vẫn vô cực.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26 · L + n · sqrt(L)): dựng automaton tuyến tính theo tổng độ dài từ, mỗi vị trí của `target` đi tối đa O(sqrt L) liên kết.
+- **Bộ nhớ:** O(26 · L + n) cho bảng chuyển trạng thái và mảng `dp`.
+
+### Sau bài này bạn nên biết
+
+- "Tổng độ dài bị chặn bởi L" ⇒ "số độ dài khác nhau ≤ sqrt(2L)": một nhận xét căn bậc hai rất hay gặp.
+- Aho-Corasick = trie + liên kết thất bại kiểu KMP; liên kết đầu ra giúp liệt kê mọi mẫu kết thúc tại một vị trí mà không duyệt các nút không phải từ.
+- Bảng chuyển trạng thái đầy đủ (`goto` cho mọi ký tự) giúp bước chạy trên `target` là O(1) mỗi ký tự.
+- Gộp từ trùng lặp bằng cách giữ giá nhỏ nhất ở nút cuối.
+- Băm cuộn là phương án thay thế nhanh để viết, nhưng cần cẩn thận va chạm và tràn số.
+
+### Bài nâng cao gợi ý
+
+- [1032. Stream of Characters](16-cay-tien-to-trie.md#p1032): nhận ký tự từng cái và hỏi có từ nào kết thúc tại đó, đúng bài toán mà liên kết đầu ra giải quyết.
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291): dựng `target` từ các tiền tố của từ, số mảnh ít nhất.
+- [3292. Minimum Number of Valid Strings to Form Target II](#p3292): phiên bản lớn hơn, cần hàm Z hoặc băm để đạt tuyến tính.
+- [140. Word Break II](10-quy-hoach-dong.md#p0140): liệt kê mọi cách tách chuỗi thành các từ.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, String)
+- [474. Ones and Zeroes](10-quy-hoach-dong.md#p0474) (Array, Dynamic Programming, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Dynamic Programming, String)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, String)
+
+---
+
+## <a id="p3234"></a>3234. Count the Number of Substrings With Dominant Ones
+
+**Độ khó:** Trung bình · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-substrings-with-dominant-ones/) · [Lời giải 4 ngôn ngữ](../../medium/3234-count-the-number-of-substrings-with-dominant-ones/)
+
+### Bài toán hỏi gì
+
+Một chuỗi con nhị phân được gọi là "trội" khi số chữ 1 của nó lớn hơn hoặc bằng **bình phương** số chữ 0 của nó. Đếm số chuỗi con trội.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp đầu, cuối với số đếm tích luỹ: O(n^2) = 1.6 * 10^9 với `n = 4 * 10^4`, quá chậm.
+- **Khai thác bình phương:** một chuỗi con trội có `z` số 0 thì có ít nhất `z^2` số 1, nên độ dài ít nhất `z^2 + z`. Vì độ dài không vượt `n`, ta có `z <= sqrt(n) ≈ 200`. Số 0 trong chuỗi con trội **rất ít**.
+- Vậy thay vì duyệt điểm cuối, với mỗi điểm đầu `i` ta duyệt **số lượng số 0** `z = 0, 1, 2, ...` chỉ tới khoảng 200.
+- **Cố định `i` và `z`:** các điểm cuối có đúng `z` số 0 tạo thành một đoạn liên tục: từ vị trí số 0 thứ `z` (tính từ `i`) đến ngay trước số 0 thứ `z + 1`. Trong đoạn này số chữ 1 bằng `độ dài - z` và tăng theo điểm cuối, nên điều kiện trội chỉ là một **chặn dưới** của điểm cuối: `cuối >= i + z^2 + z - 1`.
+- Mỗi cặp `(i, z)` đóng góp kích thước giao của hai đoạn, tính O(1). Tổng O(n sqrt n) ≈ 8 * 10^6 phép tính.
+
+### Kiến thức cần có trước
+
+- Lưu vị trí các số 0 vào một mảng để nhảy nhanh tới số 0 thứ `k`.
+- Đếm chuỗi con theo điểm đầu, như [1513. Number of Substrings With Only 1s](05-toan-va-bit.md#p1513).
+- Tư duy "giới hạn nhỏ ẩn": một tham số bị chặn bởi căn bậc hai nhờ ràng buộc của đề.
+
+### Ý tưởng và sơ đồ
+
+Với điểm đầu `i`, các điểm cuối được chia theo số 0 đã gặp:
+
+```mermaid
+flowchart LR
+    I["Điểm đầu i"] --> Z0["z = 0<br/>cuối thuộc [i, zero1 - 1]"]
+    Z0 --> Z1["z = 1<br/>cuối thuộc [zero1, zero2 - 1]<br/>và cuối >= i + 1"]
+    Z1 --> Z2["z = 2<br/>cuối thuộc [zero2, zero3 - 1]<br/>và cuối >= i + 5"]
+    Z2 --> ZK["... dừng khi i + z^2 + z - 1 >= n<br/>hoặc hết số 0"]
+```
+
+Ở đây `zero1, zero2, ...` là các số 0 đầu tiên, thứ hai, ... tính từ vị trí `i`.
+
+Ví dụ `s = "00011"`, điểm đầu `i = 2`: số 0 duy nhất từ `i` trở đi là chỉ số 2.
+
+```mermaid
+flowchart TD
+    A["i = 2, z = 0<br/>đoạn cuối [2, 1] rỗng: +0"] --> B["z = 1<br/>cuối thuộc [2, 4], cần cuối >= 3<br/>+2 (chuỗi '01' và '011')"]
+    B --> C["z = 2: hết số 0, dừng"]
+```
+
+Cộng tất cả điểm đầu: `i = 0` và `i = 1` không đóng góp gì, `i = 2` góp 2, `i = 3` góp 2 (`"1"`, `"11"`), `i = 4` góp 1. Tổng 5.
+
+### Các bước giải
+
+1. Lưu vị trí các số 0 vào mảng `zeros`; giữ con trỏ `idx` tới số 0 đầu tiên ở vị trí `>= i` (chỉ tiến về phía trước).
+2. Với `z = 0`: cộng số điểm cuối từ `i` đến ngay trước `zeros[idx]` (hoặc `n - 1`).
+3. Với `z >= 1`: điểm cuối thuộc `[zeros[idx+z-1], zeros[idx+z] - 1]` (hoặc tới `n - 1`) và phải `>= i + z^2 + z - 1`; cộng kích thước phần giao.
+4. Dừng tăng `z` khi hết số 0 hoặc `i + z^2 + z - 1 >= n`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n sqrt(n)), vì mỗi điểm đầu thử tối đa khoảng `sqrt(n)` giá trị `z`.
+- **Bộ nhớ:** O(n) cho mảng vị trí số 0.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc dạng `a >= b^2` ngầm cho biết `b <= sqrt(n)`; đó là chìa khoá để đổi biến cần duyệt.
+- Khi cố định đầu và "số phần tử đặc biệt" bên trong, các điểm cuối hợp lệ thường là một đoạn liên tục, đếm được trong O(1).
+- Đáp án tối đa khoảng `n(n+1)/2 ≈ 8 * 10^8`, vẫn vừa số nguyên 32 bit, nhưng tính `z * z` trong C# nên dùng `long` cho chắc.
+
+### Bài nâng cao gợi ý
+
+- [1513. Number of Substrings With Only 1s](05-toan-va-bit.md#p1513): trường hợp `z = 0` thuần tuý, đếm chuỗi con toàn 1.
+- [1358. Number of Substrings Containing All Three Characters](03-cua-so-truot.md#p1358): đếm chuỗi con theo điểm đầu với điểm cuối nhỏ nhất hợp lệ.
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): so sánh số 0 và số 1 trong đoạn con, nhưng với điều kiện tuyến tính dùng tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [816. Ambiguous Coordinates](#p0816) (Enumeration, String)
+- [906. Super Palindromes](05-toan-va-bit.md#p0906) (Enumeration, String)
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Enumeration, String)
+- [1625. Lexicographically Smallest String After Applying Operations](#p1625) (Enumeration, String)
+- [1638. Count Substrings That Differ by One Character](#p1638) (Enumeration, String)
+- [1849. Splitting a String Into Descending Consecutive Values](09-quay-lui.md#p1849) (Enumeration, String)
+
+---
+
+## <a id="p3291"></a>3291. Minimum Number of Valid Strings to Form Target I
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Binary Search, Dynamic Programming, Greedy, Trie, Segment Tree, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-i/) · [Lời giải 4 ngôn ngữ](../../medium/3291-minimum-number-of-valid-strings-to-form-target-i/)
+
+### Bài toán hỏi gì
+
+Một xâu được gọi là hợp lệ nếu nó là tiền tố của ít nhất một từ trong danh sách. Hãy cắt `target` thành ít mảnh hợp lệ nhất, hoặc trả về `-1` nếu không cắt được.
+
+### Cách nghĩ
+
+- **Ngây thơ, quy hoạch động kiểu Word Break:** `dp[i]` là số mảnh ít nhất để ghép `target[0..i)`. Từ mỗi `i` thử mọi độ dài mảnh, kiểm tra có phải tiền tố của một từ không. Dùng trie thì đi từ `i` theo trie đến khi rơi khỏi trie, tổng chi phí O(n · độ dài từ dài nhất), có thể tới 2,5·10^7.
+- **Quan sát 1, tiền tố đóng với phép rút ngắn:** nếu tiền tố dài `L` của một từ khớp với `target` tại vị trí `i`, thì mọi tiền tố ngắn hơn của cùng từ đó cũng khớp. Vậy từ `i` ta nhảy được tới **mọi** vị trí trong đoạn `i+1 .. i+reach[i]`, với `reach[i]` là tiền tố từ dài nhất bắt đầu tại `i`.
+- **Quan sát 2, đây chính là Jump Game II:** bước nhảy có dạng một đoạn liên tục, nên số mảnh ít nhất tính được bằng tham lam theo "tầng": đi hết vùng có thể tới với `c` mảnh, vùng xa nhất tiếp theo là vùng của `c + 1` mảnh.
+- **Tính `reach[i]` nhanh:** với mỗi từ, chạy hàm Z trên `word + "#" + target`. Giá trị Z tại vị trí `i` của `target` là độ dài tiền tố chung dài nhất của từ và `target[i..]`, đúng thứ ta cần. Lấy max qua mọi từ. Dấu `#` không xuất hiện trong chữ thường nên giá trị Z tự bị chặn bởi độ dài từ.
+
+### Kiến thức cần có trước
+
+- Hàm Z (Z-function) cho so khớp xâu tuyến tính; liên quan [28. Find the Index of the First Occurrence in a String](#p0028).
+- Bài nhảy ít bước nhất: [45. Jump Game II](11-tham-lam.md#p0045).
+- Quy hoạch động tách xâu: [139. Word Break](10-quy-hoach-dong.md#p0139).
+
+### Ý tưởng và sơ đồ
+
+Toàn bộ lời giải có hai pha:
+
+```mermaid
+flowchart LR
+    W["Mỗi từ w"] --> Z["Hàm Z trên w + '#' + target"]
+    Z --> R["reach[i] = max độ dài khớp tại i"]
+    R --> G["Tham lam Jump Game II<br/>trên các đoạn [i+1, i+reach[i]]"]
+    G --> A(["Số mảnh ít nhất hoặc -1"])
+```
+
+Ví dụ `words = ["abc", "aaaaa", "bcdef"]`, `target = "aabcdabc"`: `reach` bắt đầu bằng `[2, 3, 3, ...]`. Từ vị trí 0 tới được 1..2, từ đó tới được tới 5 (`"bcd"` của `"bcdef"` bắt đầu ở 2), rồi `"abc"` phủ phần cuối. Ba mảnh: `"aa" + "bcd" + "abc"`.
+
+Vòng tham lam:
+
+```mermaid
+flowchart TD
+    I["i chạy từ 0"] --> F["far = max(far, i + reach[i])"]
+    F --> Q{"i == end?"}
+    Q -- "Không" --> I
+    Q -- "Có" --> K{"far <= i?"}
+    K -- "Có" --> NO(["Trả về -1"])
+    K -- "Không" --> C["count += 1, end = far"]
+    C --> D{"end >= n?"}
+    D -- "Có" --> OK(["Trả về count"])
+    D -- "Không" --> I
+```
+
+### Các bước giải
+
+1. Với mỗi từ, dựng `s = word + "#" + target`, tính mảng Z, cập nhật `reach[i] = max(reach[i], z[len(word) + 1 + i])`.
+2. Duyệt `i` từ 0, duy trì `far` (xa nhất tới được) và `end` (biên của số mảnh hiện tại).
+3. Khi `i == end`: nếu `far <= i` thì kẹt, trả `-1`; ngược lại tăng số mảnh và đặt `end = far`; dừng khi `end >= n`.
+4. Trả về số mảnh.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ + số từ · n).
+- **Bộ nhớ:** O(n + độ dài từ dài nhất).
+
+### Sau bài này bạn nên biết
+
+- Khi tập "bước đi hợp lệ" từ một vị trí là **một đoạn liên tục**, đừng quy hoạch động O(n²): dùng tham lam kiểu Jump Game II.
+- Tính chất "tiền tố của tiền tố vẫn là tiền tố" biến một bài nhiều lựa chọn thành một con số duy nhất `reach[i]`.
+- Hàm Z trên `mẫu + ký tự phân cách + văn bản` là cách nhanh để biết độ khớp tiền tố tại mọi vị trí.
+- Với phiên bản này, trie + quy hoạch động cũng qua được; phiên bản II buộc phải tuyến tính hơn.
+
+### Bài nâng cao gợi ý
+
+- [3292. Minimum Number of Valid Strings to Form Target II](#p3292): cùng bài với dữ liệu lớn gấp mười, phải dùng so khớp tuyến tính.
+- [1326. Minimum Number of Taps to Open to Water a Garden](11-tham-lam.md#p1326): phủ đoạn bằng ít khoảng nhất, cùng tham lam theo tầng.
+- [1024. Video Stitching](11-tham-lam.md#p1024): ghép các đoạn phim ít nhất để phủ một khoảng thời gian.
+- [45. Jump Game II](11-tham-lam.md#p0045): bài gốc của vòng tham lam ở đây.
+
+### Bài liên quan (cùng tag)
+
+- [3292. Minimum Number of Valid Strings to Form Target II](#p3292) (Array, Binary Search, Dynamic Programming, Greedy, Hash Function, Rolling Hash, Segment Tree, String, String Matching)
+- [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Array, Binary Search, Dynamic Programming, Hash Function, Rolling Hash)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, String, Trie)
+- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Dynamic Programming, Greedy, Hash Function, Rolling Hash, String)
+
+---
+
+## <a id="p3292"></a>3292. Minimum Number of Valid Strings to Form Target II
+
+**Độ khó:** Khó · **Tag:** Array, String, Binary Search, Dynamic Programming, Greedy, Segment Tree, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3292-minimum-number-of-valid-strings-to-form-target-ii/)
+
+### Bài toán hỏi gì
+
+Giống phiên bản I: một mảnh hợp lệ là tiền tố của một từ nào đó trong danh sách, cần ghép `target` từ ít mảnh hợp lệ nhất (hoặc `-1`). Khác biệt là `target` dài tới 5·10^4 và từng từ cũng có thể rất dài.
+
+### Cách nghĩ
+
+- **Vì sao cách của bản I dễ hỏng:** quy hoạch động thử mọi độ dài mảnh là O(n²) = 2,5·10^9; đi trie từ mỗi vị trí cũng O(n · độ dài từ), quá chậm khi từ dài. Cần tránh "thử từng độ dài".
+- **Chỉ cần một con số mỗi vị trí:** vì tiền tố ngắn hơn của một tiền tố khớp vẫn khớp, mọi thông tin hữu ích tại vị trí `i` gói gọn trong `reach[i]`, độ dài tiền tố từ dài nhất bắt đầu ở `i`. Từ `i` nhảy được tới bất kỳ đâu trong `i+1 .. i+reach[i]`.
+- **Tính `reach` tuyến tính:** hàm Z trên `word + "#" + target` cho độ khớp tiền tố tại mọi vị trí trong thời gian `len(word) + n`. Lặp qua tối đa 100 từ, tổng khoảng 5·10^6 bước, chấp nhận được.
+- **Số mảnh ít nhất:** bài toán trở thành nhảy ít bước nhất trên các đoạn, giải bằng tham lam theo tầng O(n) như [45. Jump Game II](11-tham-lam.md#p0045).
+- Các lối khác cũng đúng: băm lăn + tìm kiếm nhị phân độ dài (vì "khớp" đơn điệu theo độ dài), hoặc Aho–Corasick với nhận xét "số mảnh ít nhất không giảm theo độ dài tiền tố". Hàm Z đơn giản và tất định nhất.
+
+### Kiến thức cần có trước
+
+- Hàm Z và lời giải bản I: [3291. Minimum Number of Valid Strings to Form Target I](#p3291).
+- Tham lam nhảy theo tầng: [45. Jump Game II](11-tham-lam.md#p0045).
+- Hiểu vì sao một ràng buộc "đơn điệu" cho phép thay tập lựa chọn bằng một giá trị biên.
+
+### Ý tưởng và sơ đồ
+
+Cách hàm Z cho `reach` khi `word = "ab"`, `target = "abaab"`:
+
+```mermaid
+flowchart LR
+    S["s = 'ab#abaab'"] --> Z["Z tại phần target:<br/>2, 0, 1, 2, 0"]
+    Z --> R["reach = [2, 0, 1, 2, 0]"]
+    R --> J["Từ 0 tới 1..2<br/>từ 2 tới 3<br/>từ 3 tới 4..5"]
+    J --> A(["3 mảnh: 'ab' + 'a' + 'ab'"])
+```
+
+So sánh chi phí các hướng tiếp cận:
+
+```mermaid
+flowchart TD
+    Q{"Từ vị trí i<br/>cần biết gì?"} --> A["Mọi độ dài mảnh khớp<br/>DP O(n²): quá chậm"]
+    Q --> B["Chỉ độ dài khớp dài nhất<br/>reach[i]"]
+    B --> C["Hàm Z mỗi từ<br/>O(len(word) + n)"]
+    C --> D["Tham lam theo tầng O(n)"]
+```
+
+### Các bước giải
+
+1. Khởi tạo `reach` toàn 0.
+2. Với mỗi từ: tính Z của `word + "#" + target`, cập nhật `reach[i]` bằng giá trị lớn hơn.
+3. Tham lam: duy trì `far` và `end`; mỗi khi `i` chạm `end`, nếu `far <= i` trả `-1`, ngược lại tăng số mảnh và đặt `end = far`.
+4. Khi `end >= n`, trả về số mảnh.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ + số từ · n).
+- **Bộ nhớ:** O(n + độ dài từ dài nhất).
+
+### Sau bài này bạn nên biết
+
+- Bản "II" của một bài thường đòi bạn tìm **đại lượng tóm tắt** thay cho việc liệt kê lựa chọn. Ở đây là `reach[i]`.
+- Hàm Z, KMP, băm lăn đều trả lời "độ khớp tiền tố tại mọi vị trí"; chọn cái bạn viết đúng nhanh nhất.
+- Tham lam theo tầng chỉ đúng khi bước nhảy là đoạn liên tục; hãy chứng minh điều đó trước khi dùng.
+- Đừng quên trường hợp kẹt: một vị trí không khớp chữ cái đầu của từ nào thì `reach` bằng 0.
+
+### Bài nâng cao gợi ý
+
+- [2223. Sum of Scores of Built Strings](#p2223): ứng dụng trực tiếp của hàm Z.
+- [1326. Minimum Number of Taps to Open to Water a Garden](11-tham-lam.md#p1326): phủ đoạn bằng ít khoảng nhất, cùng vòng tham lam.
+- [139. Word Break](10-quy-hoach-dong.md#p0139): bài tách xâu gốc, nơi quy hoạch động thử mọi độ dài là đủ.
+
+### Bài liên quan (cùng tag)
+
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Array, Binary Search, Dynamic Programming, Greedy, Hash Function, Rolling Hash, Segment Tree, String, String Matching)
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Array, Binary Search, Dynamic Programming, Hash Function, Rolling Hash)
+- [1147. Longest Chunked Palindrome Decomposition](#p1147) (Dynamic Programming, Greedy, Hash Function, Rolling Hash, String)
+- [2223. Sum of Scores of Built Strings](#p2223) (Binary Search, Hash Function, Rolling Hash, String, String Matching)
+- [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Dynamic Programming, Hash Function, Rolling Hash, String, String Matching)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Binary Search, Hash Function, Rolling Hash, String, String Matching)
+
+---
+
+## <a id="p3303"></a>3303. Find the Occurrence of First Almost Equal Substring
+
+**Độ khó:** Khó · **Tag:** String, String Matching, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-occurrence-of-first-almost-equal-substring/) · [Lời giải 4 ngôn ngữ](../../hard/3303-find-the-occurrence-of-first-almost-equal-substring/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi `s` và chuỗi mẫu `pattern`. Tìm chỉ số nhỏ nhất mà đoạn con của `s` bắt đầu tại đó, dài bằng mẫu, khác mẫu **nhiều nhất một ký tự**. Không có đoạn nào như vậy thì trả về -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí bắt đầu, so từng ký tự với mẫu và đếm chỗ khác. Mất O(n · m), quá chậm khi cả hai chuỗi dài tới 10^5.
+- **Đổi góc nhìn:** "khác nhiều nhất một ký tự" nghĩa là gì? Nếu chỗ sai đầu tiên nằm ở vị trí `p`, thì mọi thứ **sau** `p` phải khớp hoàn toàn. Tức là: phần khớp từ **bên trái** cộng phần khớp từ **bên phải** phải phủ ít nhất `m - 1` ký tự.
+- Vậy với cửa sổ bắt đầu ở `i`, ta cần hai con số:
+  - `pre(i)`: tiền tố chung dài nhất của `s[i..]` và `pattern`;
+  - `suf(i)`: hậu tố chung dài nhất của `s[..i+m-1]` và `pattern`.
+  Điều kiện là `pre(i) + suf(i) >= m - 1`.
+- "Tiền tố chung dài nhất của mẫu với mọi hậu tố của văn bản" chính là việc của **hàm Z** (Z-function) trên chuỗi `pattern + ký tự phân cách + s`. Hậu tố chung thì làm y hệt trên **hai chuỗi đảo ngược**.
+- Hai lần hàm Z, mỗi lần O(n + m), rồi kiểm từng cửa sổ trong O(1). Câu hỏi mở rộng của đề (cho phép k chỗ sai) sẽ không còn dùng mẹo này được, nhưng với đúng một chỗ sai thì ghép trái và phải là đủ.
+
+### Kiến thức cần có trước
+
+- Hàm Z: `z[i]` là độ dài tiền tố chung dài nhất của chuỗi và hậu tố bắt đầu tại `i`, tính trong O(n) nhờ "hộp Z" `[l, r)`.
+- So khớp chuỗi cơ bản như [28. Find the Index of the First Occurrence in a String](#p0028), và ý tưởng nối mẫu với văn bản bằng một ký tự phân cách.
+- Đảo chuỗi để biến bài toán hậu tố thành bài toán tiền tố.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abcdefg"`, `pattern = "bcdffg"` (m = 6), xét cửa sổ `i = 1` là `"bcdefg"`:
+
+```mermaid
+flowchart LR
+    W["Cửa sổ i = 1<br/>bcdefg"] --> P["Khớp từ trái: b c d<br/>pre = 3"]
+    W --> S["Khớp từ phải: g f<br/>suf = 2"]
+    P --> C{"pre + suf = 5 >= m - 1 = 5 ?"}
+    S --> C
+    C -- "Đúng" --> R(["Trả về 1"])
+```
+
+Cửa sổ `i = 0` là `"abcdef"`: `pre = 0` (a khác b), `suf = 0` (f khác g), tổng 0 < 5 nên bỏ qua.
+
+Cách lấy hai con số từ hai mảng Z:
+
+```mermaid
+flowchart TD
+    A["z1 = Z(pattern + sep + s)"] --> B["pre(i) = z1[m + 1 + i]"]
+    C["z2 = Z(rev(pattern) + sep + rev(s))"] --> D["Cửa sổ kết thúc ở i + m - 1<br/>bắt đầu trong rev(s) tại n - i - m"]
+    D --> E["suf(i) = z2[m + 1 + n - i - m]"]
+    B --> F{"pre + suf >= m - 1 ?"}
+    E --> F
+    F -- "Có" --> G(["Trả về i"])
+    F -- "Không" --> H["Sang i + 1"]
+```
+
+Ký tự phân cách (không xuất hiện trong hai chuỗi) bảo đảm giá trị Z không vượt quá `m`.
+
+### Các bước giải
+
+1. Tính `z1` trên `pattern + sep + s`.
+2. Tính `z2` trên `rev(pattern) + sep + rev(s)`.
+3. Với `i = 0 .. n - m`: lấy `pre = z1[m + 1 + i]`, `suf = z2[m + 1 + (n - i - m)]`.
+4. Gặp `i` đầu tiên có `pre + suf >= m - 1` thì trả về `i`; hết vòng lặp thì trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m), hai lần hàm Z và một lượt quét.
+- **Bộ nhớ:** O(n + m) cho chuỗi nối và mảng Z.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"khớp trái + khớp phải"**: một chỗ sai duy nhất chia cửa sổ thành hai phần khớp hoàn toàn.
+- Hàm Z (hoặc KMP) trên `pattern + sep + text` cho độ dài khớp tiền tố tại mọi vị trí cùng lúc; đảo chuỗi để có hậu tố.
+- Cẩn thận chỉ số khi đổi vị trí từ chuỗi gốc sang chuỗi đảo: cửa sổ `[i, i+m-1]` bắt đầu tại `n - i - m` trong chuỗi đảo.
+- Khi `pre = m` (khớp hoàn toàn) điều kiện cũng đúng, nên không cần xử lý riêng.
+
+### Bài nâng cao gợi ý
+
+- [1392. Longest Happy Prefix](#p1392): luyện hàm Z / hàm tiền tố trên chính một chuỗi.
+- [214. Shortest Palindrome](#p0214): nối chuỗi với bản đảo của nó rồi dùng KMP hoặc Z.
+- [3031. Minimum Time to Revert Word to Initial State II](#p3031): dùng hàm Z để kiểm nhanh hậu tố nào trùng tiền tố.
+- [3036. Number of Subarrays That Match a Pattern II](#p3036): đưa bài toán mảng về so khớp chuỗi tuyến tính.
+
+### Bài liên quan (cùng tag)
+
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching)
+- [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching)
+- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching)
+- [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching)
+- [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching)
+- [2223. Sum of Scores of Built Strings](#p2223) (Knuth–Morris–Pratt Algorithm, String, String Matching)
+
+---
+
+## <a id="p3327"></a>3327. Check if DFS Strings Are Palindromes
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Tree, Depth-First Search, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-dfs-strings-are-palindromes/) · [Lời giải 4 ngôn ngữ](../../hard/3327-check-if-dfs-strings-are-palindromes/)
+
+### Bài toán hỏi gì
+
+Cho một cây có gốc 0, mỗi nút mang một chữ cái. Từ một nút, ta tạo chuỗi bằng cách duyệt hậu thứ tự: lần lượt đi vào các con theo chỉ số tăng dần, rồi ghi chữ của chính nút đó. Với **mỗi** nút, hỏi chuỗi tạo ra từ nút đó có phải palindrome không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, chạy DFS tạo chuỗi rồi kiểm tra palindrome. Mỗi lần tốn O(kích thước cây con), tổng O(n²) với cây dạng đường thẳng.
+- **Quan sát 1, mọi chuỗi đều nằm sẵn trong một chuỗi lớn:** chạy hậu thứ tự **một lần** từ gốc. Chuỗi của nút `v` chính là một **đoạn liên tiếp** của chuỗi lớn này: bắt đầu từ chữ đầu tiên ghi được khi vào cây con `v`, kết thúc ở chữ của `v`. Vậy chỉ cần ghi `start[v]` và `end[v]`.
+- Bài toán cây biến thành bài toán chuỗi: *với n đoạn `[start, end]` của một chuỗi, đoạn nào là palindrome?*
+- **Quan sát 2, trả lời nhiều truy vấn palindrome:** thuật toán **Manacher** tính, cho mọi tâm, bán kính palindrome dài nhất quanh tâm đó trong O(n). Một đoạn là palindrome khi và chỉ khi palindrome dài nhất quanh **tâm của đoạn** dài ít nhất bằng đoạn.
+- Cách khác là băm chuỗi xuôi và ngược (rolling hash); Manacher cho kết quả tất định, không lo đụng độ băm.
+
+### Kiến thức cần có trước
+
+- Duyệt cây hậu thứ tự và thứ tự Euler: cây con là một đoạn liên tiếp.
+- Kiểm tra palindrome và ý tưởng mở rộng từ tâm, như [5. Longest Palindromic Substring](#p0005).
+- Thuật toán Manacher (chèn `#` để gộp hai trường hợp độ dài chẵn và lẻ).
+
+### Ý tưởng và sơ đồ
+
+Cây của ví dụ đầu: `parent = [-1, 0, 0, 1, 1, 2]`, `s = "aababa"`.
+
+```mermaid
+flowchart TD
+    N0["0: a"] --> N1["1: a"]
+    N0 --> N2["2: b"]
+    N1 --> N3["3: a"]
+    N1 --> N4["4: b"]
+    N2 --> N5["5: a"]
+```
+
+Hậu thứ tự từ gốc cho chuỗi lớn `"abaaba"` (3, 4, 1, 5, 2, 0). Mỗi cây con là một đoạn:
+
+```mermaid
+flowchart LR
+    S["Chuỗi lớn: a b a a b a<br/>chỉ số 0..5"] --> C1["nút 1: đoạn [0, 2] = 'aba' → đúng"]
+    S --> C2["nút 2: đoạn [3, 4] = 'ab' → sai"]
+    S --> C0["nút 0: đoạn [0, 5] = 'abaaba' → đúng"]
+    S --> C3["nút lá: đoạn 1 ký tự → luôn đúng"]
+```
+
+Kiểm tra bằng Manacher: trên chuỗi `t = #a#b#a#a#b#a#`, ký tự `s[i]` nằm ở `t[2i + 1]`, và đoạn `[l, r]` có tâm tại `t[l + r + 1]`. Đoạn là palindrome khi `rad[l + r + 1] ≥ r - l + 1`.
+
+### Các bước giải
+
+1. Lập danh sách con; duyệt `i` tăng dần nên các con tự động theo thứ tự tăng.
+2. Duyệt hậu thứ tự bằng ngăn xếp `(nút, chỉ số con kế tiếp)`; khi vào nút ghi `start`, khi rời nút ghi chữ và `end`.
+3. Chạy Manacher trên chuỗi đã chèn `#`, được mảng `rad`.
+4. Với mỗi nút `v`, trả lời `rad[start[v] + end[v] + 1] ≥ end[v] - start[v] + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): một lần duyệt cây và một lần Manacher.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- **Làm phẳng cây:** thứ tự duyệt (tiền tự hoặc hậu tự) biến mỗi cây con thành một đoạn liên tiếp, đưa bài toán cây về bài toán mảng hoặc chuỗi.
+- Manacher trả lời "đoạn `[l, r]` có phải palindrome không" trong O(1) sau O(n) tiền xử lý.
+- Với cây sâu tới 10^5 tầng, phải duyệt bằng ngăn xếp tường minh thay cho đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [5. Longest Palindromic Substring](#p0005): palindrome dài nhất, nơi Manacher thường được giới thiệu.
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm mọi chuỗi con palindrome, Manacher cho lời giải O(n).
+- [214. Shortest Palindrome](#p0214): tiền tố palindrome dài nhất, giải bằng KMP hoặc băm.
+- [3331. Find Subtree Sizes After Changes](14-do-thi-bfs-dfs.md#p3331): một bài cây khác cùng kỳ thi, cũng dựa trên duyệt DFS và chữ cái của nút.
+
+### Bài liên quan (cùng tag)
+
+- [1948. Delete Duplicate Folders in System](16-cay-tien-to-trie.md#p1948) (Array, Depth-First Search, Hash Function, Hash Table, String)
+- [3331. Find Subtree Sizes After Changes](14-do-thi-bfs-dfs.md#p3331) (Array, Depth-First Search, Hash Table, String, Tree)
+- [336. Palindrome Pairs](#p0336) (Array, Hash Function, Hash Table, String)
+- [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Hash Table, Tree)
+- [721. Accounts Merge](14-do-thi-bfs-dfs.md#p0721) (Array, Depth-First Search, Hash Table, String)
+- [839. Similar String Groups](14-do-thi-bfs-dfs.md#p0839) (Array, Depth-First Search, Hash Table, String)
+
+---
+
+## <a id="p3388"></a>3388. Count Beautiful Splits in an Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-beautiful-splits-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/3388-count-beautiful-splits-in-an-array/)
+
+### Bài toán hỏi gì
+
+Đếm số cách cắt một mảng thành ba đoạn liên tiếp, đều khác rỗng, sao cho đoạn thứ nhất là tiền tố của đoạn thứ hai, hoặc đoạn thứ hai là tiền tố của đoạn thứ ba (thỏa một trong hai là đủ).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp điểm cắt `(i, j)` (O(n²) cặp), mỗi cặp so sánh phần tử từng cái một (O(n)). Tổng O(n³), với n = 5000 là quá chậm.
+- **Câu hỏi then chốt:** "đoạn A là tiền tố của đoạn B" nghĩa là gì nếu cả hai đều nằm trong cùng một mảng? Đoạn A bắt đầu ở vị trí `p`, đoạn B bắt đầu ở `q`; điều kiện là `len(A) <= len(B)` và **tiền tố chung dài nhất** của hai hậu tố `nums[p:]` và `nums[q:]` dài ít nhất `len(A)`.
+- Vậy mọi phép so sánh quy về một đại lượng: `lcp(p, q)`. Nếu tra được `lcp` trong O(1), tổng chi phí chỉ còn O(n²).
+- Với cắt tại `0 < i < j < n`:
+  - đoạn 1 là tiền tố đoạn 2 ⇔ `j - i >= i` và `lcp(0, i) >= i`;
+  - đoạn 2 là tiền tố đoạn 3 ⇔ `j - i <= n - j` và `lcp(i, j) >= j - i`.
+- `lcp(0, i)` cho mọi `i` chính là **hàm Z** của mảng, tính trong O(n).
+- `lcp(i, j)` có công thức quy hoạch động: nếu `nums[i] == nums[j]` thì `lcp(i, j) = lcp(i+1, j+1) + 1`, ngược lại bằng 0. Bảng đầy đủ là n² số (25 triệu), nhưng hàng `i` chỉ cần hàng `i+1`, nên giữ **hai hàng cuộn** là đủ.
+- Dùng phép OR giữa hai điều kiện để một cách cắt thỏa cả hai chỉ được đếm một lần.
+
+### Kiến thức cần có trước
+
+- Hàm Z (Z-function) cho chuỗi/mảng.
+- DP tiền tố chung dài nhất giữa hai hậu tố, giống bảng của [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143) nhưng chỉ đi chéo.
+- Kỹ thuật cuộn hàng (rolling array) để giảm bộ nhớ DP.
+
+### Ý tưởng và sơ đồ
+
+Sự phụ thuộc trong bảng LCP: mỗi ô chỉ nhìn ô chéo dưới-phải, nên duyệt `i` từ lớn đến nhỏ:
+
+```mermaid
+flowchart LR
+    A["lcp(i+1, j+1)<br/>hàng trước"] -- "nếu nums[i] == nums[j]: +1" --> B["lcp(i, j)<br/>hàng hiện tại"]
+    C["nums[i] khác nums[j]"] --> Z["lcp(i, j) = 0"]
+```
+
+Ví dụ `nums = [1,1,2,1]` (n = 4). Các cách cắt `(i, j)`:
+
+```mermaid
+flowchart TD
+    S["Các cặp cắt"] --> P1["(1,2): [1] [1] [2,1]<br/>đoạn 1 là tiền tố đoạn 2: có"]
+    S --> P2["(1,3): [1] [1,2] [1]<br/>đoạn 1 là tiền tố đoạn 2: có"]
+    S --> P3["(2,3): [1,1] [2] [1]<br/>đoạn 2 dài 1 nhưng đoạn 1 dài 2: không<br/>[2] với [1]: không"]
+    P1 --> R(["Đếm được 2"])
+    P2 --> R
+    P3 --> R
+```
+
+Với `(1,2)`: `z[1] = lcp(0,1) = 1 >= 1` và `j - i = 1 >= 1`, nên thỏa điều kiện đầu.
+
+### Các bước giải
+
+1. Tính mảng Z: `z[i] = lcp(0, i)`.
+2. Duyệt `i` từ `n-1` xuống `1`, dựng hàng `cur[j] = lcp(i, j)` cho `j > i` từ hàng trước `nxt`.
+3. Với mỗi `j` từ `i+1` đến `n-1`, đặt `len = j - i`; đếm nếu `(z[i] >= i và len >= i)` hoặc `(len <= n - j và cur[j] >= len)`.
+4. Đổi vai trò `cur`, `nxt` và tiếp tục.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi hàng O(n) để dựng và O(n) để đếm.
+- **Bộ nhớ:** O(n): mảng Z và hai hàng cuộn.
+
+### Sau bài này bạn nên biết
+
+- Mọi câu hỏi "đoạn này có là tiền tố/bằng đoạn kia không" trong cùng một dãy đều quy về **LCP của hai hậu tố**.
+- LCP với vị trí 0 là hàm Z; LCP giữa hai vị trí bất kỳ là DP chéo O(n²), hoặc mảng hậu tố + RMQ nếu cần nhanh hơn.
+- Khi đếm "A hoặc B", kiểm tra cả hai trong cùng một vòng lặp với OR thay vì đếm riêng rồi cộng (tránh đếm trùng).
+- Nhớ điều kiện độ dài: đoạn ngắn hơn mới có thể là tiền tố.
+
+### Bài nâng cao gợi ý
+
+- [28. Find the Index of the First Occurrence in a String](#p0028): tìm mẫu trong chuỗi; luyện hàm Z hoặc KMP.
+- [1392. Longest Happy Prefix](#p1392): tiền tố đồng thời là hậu tố, dùng hàm tiền tố hoặc Z.
+- [2223. Sum of Scores of Built Strings](#p2223): tổng các giá trị Z, áp dụng trực tiếp hàm Z.
+- [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143): luyện cách dựng và cuộn bảng DP hai chiều.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](10-quy-hoach-dong.md#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) (Array, Dynamic Programming)

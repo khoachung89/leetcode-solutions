@@ -95,6 +95,7 @@ flowchart TD
 | 2698 | [Find the Punishment Number of an Integer](#p2698) | Trung bình | Backtracking over digit splits of i squared |
 | 2767 | [Partition String Into Minimum Beautiful Substrings](#p2767) | Trung bình | DP over cut positions with a set of powers |
 | 2850 | [Minimum Moves to Spread Stones Over Grid](#p2850) | Trung bình | Backtracking assignment of surplus stones to empty cells |
+| 3211 | [Generate Binary Strings Without Adjacent Zeros](#p3211) | Trung bình | Backtracking that never places two zeros in a row |
 
 ---
 
@@ -1574,11 +1575,11 @@ Ví dụ `1+2*3`: sau `1+2` có `value = 3`, `last = 2`. Gặp `*3`: bỏ `2` ra
 ### Bài liên quan (cùng tag)
 
 - [1307. Verbal Arithmetic Puzzle](#p1307) (Backtracking, Math, String)
+- [3348. Smallest Divisible Digit Product II](05-toan-va-bit.md#p3348) (Backtracking, Math, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
-- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, String)
 
 ---
 
@@ -2197,7 +2198,7 @@ flowchart LR
 - [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239) (Backtracking, Bit Manipulation, String)
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Bit Manipulation, String)
 - [2002. Maximum Product of the Length of Two Palindromic Subsequences](04-xu-ly-chuoi.md#p2002) (Backtracking, Bit Manipulation, String)
-- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
+- [3211. Generate Binary Strings Without Adjacent Zeros](#p3211) (Backtracking, Bit Manipulation, String)
 
 ---
 
@@ -2355,7 +2356,7 @@ flowchart LR
 - [773. Sliding Puzzle](14-do-thi-bfs-dfs.md#p0773) (Backtracking, Breadth-First Search)
 - [797. All Paths From Source to Target](14-do-thi-bfs-dfs.md#p0797) (Backtracking, Breadth-First Search)
 - [1096. Brace Expansion II](#p1096) (Backtracking, Breadth-First Search)
-- [17. Letter Combinations of a Phone Number](#p0017) (Backtracking)
+- [3376. Minimum Time to Break Locks I](10-quy-hoach-dong.md#p3376) (Backtracking, Breadth-First Search)
 
 ---
 
@@ -4565,3 +4566,94 @@ flowchart TD
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
 - [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p3211"></a>3211. Generate Binary Strings Without Adjacent Zeros
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/) · [Lời giải 4 ngôn ngữ](../../medium/3211-generate-binary-strings-without-adjacent-zeros/)
+
+### Bài toán hỏi gì
+
+Liệt kê mọi chuỗi nhị phân độ dài `n` không có hai chữ số `0` đứng cạnh nhau (tức là mọi cặp ký tự kề nhau chứa ít nhất một `1`). Thứ tự kết quả tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh cả 2^n chuỗi rồi lọc những chuỗi không chứa `"00"`. Đúng, và với `n ≤ 18` vẫn chạy được, nhưng phần lớn công sức bị bỏ đi khi số chuỗi hợp lệ chỉ cỡ Fibonacci, ít hơn 2^n nhiều.
+- **Cắt tỉa từ gốc:** xây chuỗi từ trái sang phải, kiểm tra ràng buộc **ngay khi đặt ký tự**:
+  - `1` luôn đặt được;
+  - `0` chỉ đặt được ở đầu chuỗi hoặc ngay sau một `1`.
+- Như vậy mọi nhánh của đệ quy đều dẫn tới một chuỗi hợp lệ, không có nhánh chết: công việc tỉ lệ với kích thước đầu ra.
+- **Đếm thử:** gọi `f(n)` là số chuỗi hợp lệ. Chuỗi kết thúc bằng `1` thì phần trước tùy ý hợp lệ (`f(n-1)`); kết thúc bằng `0` thì ký tự trước phải là `1` (`f(n-2)`). Vậy `f(n) = f(n-1) + f(n-2)`, đúng là dãy Fibonacci, giống [70. Climbing Stairs](10-quy-hoach-dong.md#p0070).
+- Cách khác dùng bit: duyệt mọi mặt nạ `m` từ 0 tới 2^n - 1, giữ những `m` mà phần bù `~m` (trong n bit) không có hai bit 1 kề nhau, tức `(x & (x >> 1)) == 0` với `x` là phần bù. Ngắn gọn nhưng vẫn duyệt 2^n.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking): thêm, đệ quy, gỡ ra. Xem [22. Generate Parentheses](#p0022) và [78. Subsets](#p0078).
+- Truyền bộ đệm chung thay vì tạo chuỗi mới ở mỗi bước.
+
+### Ý tưởng và sơ đồ
+
+Cây đệ quy với `n = 3`; nhánh `0` chỉ mở khi ký tự trước là `1` hoặc đang ở đầu:
+
+```mermaid
+flowchart TD
+    R["''"] --> A["'0'"]
+    R --> B["'1'"]
+    A --> A1["'01'"]
+    B --> B0["'10'"]
+    B --> B1["'11'"]
+    A1 --> L1(["010"])
+    A1 --> L2(["011"])
+    B0 --> L3(["101"])
+    B1 --> L4(["110"])
+    B1 --> L5(["111"])
+```
+
+Năm lá ứng với `f(3) = 5`. Nút `'0'` chỉ có một con (`'01'`) vì `'00'` bị cắt ngay.
+
+Quyết định ở mỗi nút:
+
+```mermaid
+flowchart LR
+    S["Tiền tố độ dài i"] --> D{"i == n?"}
+    D -- "Có" --> O(["Ghi nhận chuỗi"])
+    D -- "Không" --> Z{"i == 0 hoặc<br/>ký tự cuối là '1'?"}
+    Z -- "Có" --> T0["Thử thêm '0'"]
+    Z -- "Không" --> T1["Chỉ thử '1'"]
+    T0 --> T1
+```
+
+### Các bước giải
+
+1. Dùng bộ đệm `buf` và danh sách kết quả.
+2. Hàm `build(i)`: nếu `i == n`, ghi `buf` vào kết quả.
+3. Nếu `i == 0` hoặc `buf[i-1] == '1'`: thêm `'0'`, gọi `build(i + 1)`, gỡ ra.
+4. Thêm `'1'`, gọi `build(i + 1)`, gỡ ra.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · F(n + 2)): có F(n + 2) chuỗi, mỗi chuỗi tốn O(n) để ghi.
+- **Bộ nhớ:** O(n) cho đệ quy và bộ đệm, chưa kể đầu ra.
+
+### Sau bài này bạn nên biết
+
+- Kiểm tra ràng buộc **khi chọn** thay vì **khi đã xong** loại bỏ toàn bộ nhánh chết.
+- Ràng buộc "không có hai X kề nhau" thường sinh ra dãy Fibonacci; nhận ra điều này giúp ước lượng kích thước đầu ra.
+- Mẹo bit `x & (x >> 1) == 0` kiểm tra "không có hai bit 1 kề nhau".
+- Khi đề cho phép thứ tự tùy ý, đừng tốn công sắp xếp.
+
+### Bài nâng cao gợi ý
+
+- [600. Non-negative Integers without Consecutive Ones](10-quy-hoach-dong.md#p0600): đếm (không liệt kê) số không có hai bit 1 kề nhau, cần quy hoạch động theo chữ số.
+- [22. Generate Parentheses](#p0022): quay lui với ràng buộc kiểm tra ngay khi đặt ký tự.
+- [70. Climbing Stairs](10-quy-hoach-dong.md#p0070): công thức Fibonacci đứng sau số lượng chuỗi ở bài này.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Bit Manipulation, String)
+- [756. Pyramid Transition Matrix](#p0756) (Backtracking, Bit Manipulation, String)
+- [784. Letter Case Permutation](#p0784) (Backtracking, Bit Manipulation, String)
+- [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239) (Backtracking, Bit Manipulation, String)
+- [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Bit Manipulation, String)
+- [2002. Maximum Product of the Length of Two Palindromic Subsequences](04-xu-ly-chuoi.md#p2002) (Backtracking, Bit Manipulation, String)

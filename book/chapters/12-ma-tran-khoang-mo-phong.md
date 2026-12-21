@@ -3120,11 +3120,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [2352. Equal Row and Column Pairs](#p2352) (Array, Hash Table, Matrix, Simulation)
+- [3242. Design Neighbor Sum Service](15-thiet-ke-cau-truc-du-lieu.md#p3242) (Array, Hash Table, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
-- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
 
 ---
 
@@ -4324,10 +4324,10 @@ flowchart TD
 
 - [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Two Pointers)
 - [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Matrix, Two Pointers)
+- [3239. Minimum Number of Flips to Make Binary Grid Palindromic I](02-hai-con-tro.md#p3239) (Array, Matrix, Two Pointers)
+- [3240. Minimum Number of Flips to Make Binary Grid Palindromic II](02-hai-con-tro.md#p3240) (Array, Matrix, Two Pointers)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Two Pointers)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Two Pointers)
-- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Two Pointers)
 
 ---
 
@@ -4667,7 +4667,7 @@ Ví dụ: đặt quân đen, đi xuống gặp `W, W, W` rồi gặp `B`: đoạ
 - [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Matrix)
 - [3127. Make a Square with the Same Color](01-mang-va-bang-bam.md#p3127) (Array, Enumeration, Matrix)
 - [3197. Find the Minimum Area to Cover All Ones II](10-quy-hoach-dong.md#p3197) (Array, Enumeration, Matrix)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [3256. Maximum Value Sum by Placing Three Rooks I](10-quy-hoach-dong.md#p3256) (Array, Enumeration, Matrix)
 
 ---
 
@@ -4747,7 +4747,7 @@ Ví dụ khe `a _ c` khớp với từ `cba` vì từ đảo là `abc`: ô 0 là
 - [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Matrix)
 - [3127. Make a Square with the Same Color](01-mang-va-bang-bam.md#p3127) (Array, Enumeration, Matrix)
 - [3197. Find the Minimum Area to Cover All Ones II](10-quy-hoach-dong.md#p3197) (Array, Enumeration, Matrix)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [3256. Maximum Value Sum by Placing Three Rooks I](10-quy-hoach-dong.md#p3256) (Array, Enumeration, Matrix)
 
 ---
 
@@ -5982,11 +5982,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1275. Find Winner on a Tic Tac Toe Game](#p1275) (Array, Hash Table, Matrix, Simulation)
+- [3242. Design Neighbor Sum Service](15-thiet-ke-cau-truc-du-lieu.md#p3242) (Array, Hash Table, Matrix, Simulation)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
 - [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
 - [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
-- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
 
 ---
 

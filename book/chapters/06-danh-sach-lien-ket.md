@@ -80,6 +80,7 @@ flowchart TD
 | 2487 | [Remove Nodes From Linked List](#p2487) | Trung bình | Reverse, keep nodes not below the running maximum, reverse back |
 | 2807 | [Insert Greatest Common Divisors in Linked List](#p2807) | Trung bình | Single pass splicing a GCD node between neighbours |
 | 2816 | [Double a Number Represented as a Linked List](#p2816) | Trung bình | Look-ahead carry: next digit >= 5 adds one |
+| 3217 | [Delete Nodes From Linked List Present in Array](#p3217) | Trung bình | Hash set lookup with a dummy head |
 
 ---
 
@@ -2442,10 +2443,10 @@ flowchart TD
 
 - [705. Design HashSet](15-thiet-ke-cau-truc-du-lieu.md#p0705) (Array, Hash Table, Linked List)
 - [706. Design HashMap](15-thiet-ke-cau-truc-du-lieu.md#p0706) (Array, Hash Table, Linked List)
+- [3217. Delete Nodes From Linked List Present in Array](#p3217) (Array, Hash Table, Linked List)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
-- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041) (Array, Hash Table)
 
 ---
 
@@ -3422,3 +3423,89 @@ Lưu ý thứ tự: khi sửa nút hiện tại ta đọc giá trị **gốc** c
 - [143. Reorder List](#p0143) (Linked List, Stack)
 - [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Math, Stack)
 - [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Stack)
+
+---
+
+## <a id="p3217"></a>3217. Delete Nodes From Linked List Present in Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/) · [Lời giải 4 ngôn ngữ](../../medium/3217-delete-nodes-from-linked-list-present-in-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số và một danh sách liên kết. Xóa khỏi danh sách mọi nút có giá trị xuất hiện trong mảng, trả về đầu của danh sách còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, tìm giá trị của nó trong mảng bằng duyệt tuyến tính: O(n · m), với cả hai tới 10^5 là quá chậm.
+- **Câu hỏi "giá trị này có trong tập không?"** là dấu hiệu của **bảng băm**: đưa mảng vào một tập hợp, mỗi lần tra O(1).
+- **Phần còn lại là xóa nút khỏi danh sách liên kết**, giống hệt [203. Remove Linked List Elements](#p0203), chỉ khác điều kiện xóa:
+  - Đầu danh sách cũng có thể bị xóa (thậm chí nhiều nút đầu liên tiếp). Thay vì xử lý riêng, đặt một **nút giả** (dummy) trước đầu.
+  - Luôn đứng ở nút `prev` và xét `prev.next`. Xóa thì nối `prev.next = prev.next.next` và **đứng yên**, vì nút mới đứng sau cũng cần xét.
+
+### Kiến thức cần có trước
+
+- Danh sách liên kết đơn và thao tác nối lại con trỏ.
+- Kỹ thuật nút giả: [203. Remove Linked List Elements](#p0203), [82. Remove Duplicates from Sorted List II](#p0082).
+- Tập hợp băm (`set`, `Set`, `HashSet`).
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp xóa với nút giả:
+
+```mermaid
+flowchart TD
+    S["prev = dummy, dummy.next = head"] --> Q{"prev.next tồn tại?"}
+    Q -- "Không" --> R(["Trả về dummy.next"])
+    Q -- "Có" --> H{"prev.next.val trong tập?"}
+    H -- "Có" --> D["prev.next = prev.next.next<br/>(không di chuyển prev)"]
+    H -- "Không" --> M["prev = prev.next"]
+    D --> Q
+    M --> Q
+```
+
+Vết chạy với tập `{1, 2, 3}` và danh sách `1 → 2 → 3 → 4 → 5`:
+
+```mermaid
+flowchart LR
+    A["dummy → 1 → 2 → 3 → 4 → 5"] --> B["xóa 1: dummy → 2 → ..."]
+    B --> C["xóa 2: dummy → 3 → ..."]
+    C --> D["xóa 3: dummy → 4 → 5"]
+    D --> E["4, 5 giữ lại, prev tiến"]
+    E --> R(["Kết quả 4 → 5"])
+```
+
+Ba lần xóa liên tiếp đều xảy ra khi `prev` vẫn là `dummy`. Nếu sau mỗi lần xóa ta lại tiến `prev`, nút `2` sẽ bị bỏ sót.
+
+### Các bước giải
+
+1. Tạo tập hợp từ `nums`.
+2. Tạo `dummy` với `dummy.next = head`, đặt `prev = dummy`.
+3. Khi `prev.next` khác rỗng: nếu giá trị của nó thuộc tập, nối `prev.next = prev.next.next`; ngược lại, `prev = prev.next`.
+4. Trả về `dummy.next`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): dựng tập O(m), duyệt danh sách O(n).
+- **Bộ nhớ:** O(m) cho tập hợp.
+
+### Sau bài này bạn nên biết
+
+- Nút giả loại bỏ trường hợp đặc biệt "xóa đầu danh sách"; hãy dùng nó mặc định cho mọi bài xóa nút.
+- Sau khi xóa `prev.next`, **không** tiến `prev`: lỗi này làm sót các nút cần xóa liên tiếp.
+- Tách bài thành hai câu hỏi độc lập: "kiểm tra thành viên" (bảng băm) và "xóa nút" (con trỏ).
+- Mảng có thể chứa giá trị trùng lặp hoặc không xuất hiện trong danh sách; tập hợp xử lý cả hai.
+
+### Bài nâng cao gợi ý
+
+- [203. Remove Linked List Elements](#p0203): cùng kỹ thuật, điều kiện xóa là bằng một giá trị.
+- [82. Remove Duplicates from Sorted List II](#p0082): xóa mọi nút có giá trị bị lặp trong danh sách đã sắp xếp, cũng cần nút giả.
+- [2487. Remove Nodes From Linked List](#p2487): xóa nút nếu có giá trị lớn hơn ở phía sau, cần ngăn xếp hoặc đảo danh sách.
+
+### Bài liên quan (cùng tag)
+
+- [705. Design HashSet](15-thiet-ke-cau-truc-du-lieu.md#p0705) (Array, Hash Table, Linked List)
+- [706. Design HashMap](15-thiet-ke-cau-truc-du-lieu.md#p0706) (Array, Hash Table, Linked List)
+- [817. Linked List Components](#p0817) (Array, Hash Table, Linked List)
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)

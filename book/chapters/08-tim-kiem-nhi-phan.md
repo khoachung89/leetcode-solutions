@@ -117,6 +117,13 @@ flowchart TD
 | 2967 | [Minimum Cost to Make Array Equalindromic](#p2967) | Trung bình | Median, then the nearest palindromes on each side |
 | 3048 | [Earliest Second to Mark Indices I](#p3048) | Trung bình | Binary search on the answer with a greedy check |
 | 3049 | [Earliest Second to Mark Indices II](#p3049) | Khó | Binary search on the answer, backward greedy with a min-heap |
+| 3281 | [Maximize Score of Numbers in Ranges](#p3281) | Trung bình | Binary search on the answer with a greedy check |
+| 3288 | [Length of the Longest Increasing Path](#p3288) | Khó | LIS on the points below and above the fixed point |
+| 3296 | [Minimum Number of Seconds to Make Mountain Height Zero](#p3296) | Trung bình | Binary search on the answer |
+| 3356 | [Zero Array Transformation II](#p3356) | Trung bình | Sweep with a difference array, adding queries only when needed |
+| 3357 | [Minimize the Maximum Adjacent Element Difference](#p3357) | Khó | Binary search on the answer with two fill values fixed by the bound |
+| 3398 | [Smallest Substring With Identical Characters I](#p3398) | Khó | Binary search on the answer, run splitting |
+| 3399 | [Smallest Substring With Identical Characters II](#p3399) | Khó | Binary search on the answer, run splitting |
 
 ---
 
@@ -3546,8 +3553,8 @@ flowchart LR
 - [2333. Minimum Sum of Squared Difference](11-tham-lam.md#p2333) (Array, Binary Search, Greedy, Heap (Priority Queue), Sorting)
 - [2790. Maximum Number of Groups With Increasing Length](#p2790) (Array, Binary Search, Greedy, Math, Sorting)
 - [2967. Minimum Cost to Make Array Equalindromic](#p2967) (Array, Binary Search, Greedy, Math, Sorting)
+- [3296. Minimum Number of Seconds to Make Mountain Height Zero](#p3296) (Array, Binary Search, Greedy, Heap (Priority Queue), Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
-- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -4723,7 +4730,7 @@ flowchart TD
 - [1187. Make Array Strictly Increasing](10-quy-hoach-dong.md#p1187) (Array, Binary Search, Longest Increasing Subsequence)
 - [1713. Minimum Operations to Make a Subsequence](#p1713) (Array, Binary Search, Longest Increasing Subsequence)
 - [1964. Find the Longest Valid Obstacle Course at Each Position](#p1964) (Array, Binary Search, Longest Increasing Subsequence)
-- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [3288. Length of the Longest Increasing Path](#p3288) (Array, Binary Search, Longest Increasing Subsequence)
 
 ---
 
@@ -5627,8 +5634,8 @@ flowchart TD
 - [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Counting)
 - [2856. Minimum Array Length After Pair Removals](02-hai-con-tro.md#p2856) (Array, Binary Search, Counting)
 - [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Counting)
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Binary Search, Counting)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
-- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 
 ---
 
@@ -5712,8 +5719,8 @@ Không cần biết **cách chọn** cụ thể, chỉ cần biết **có đạt
 - [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Dynamic Programming, Greedy)
 - [2439. Minimize Maximum of Array](#p2439) (Array, Binary Search, Dynamic Programming, Greedy)
 - [2616. Minimize the Maximum Difference of Pairs](#p2616) (Array, Binary Search, Dynamic Programming, Greedy)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
-- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
+- [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Array, Binary Search, Dynamic Programming, Greedy)
+- [3292. Minimum Number of Valid Strings to Form Target II](04-xu-ly-chuoi.md#p3292) (Array, Binary Search, Dynamic Programming, Greedy)
 
 ---
 
@@ -6638,6 +6645,598 @@ Với `t = 5` thì số giây không đủ, nên đáp án là 6.
 - [1488. Avoid Flood in The City](11-tham-lam.md#p1488) (Array, Binary Search, Greedy, Heap (Priority Queue))
 - [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Heap (Priority Queue))
 - [2333. Minimum Sum of Squared Difference](11-tham-lam.md#p2333) (Array, Binary Search, Greedy, Heap (Priority Queue))
+- [3296. Minimum Number of Seconds to Make Mountain Height Zero](#p3296) (Array, Binary Search, Greedy, Heap (Priority Queue))
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue))
 - [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy)
-- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p3281"></a>3281. Maximize Score of Numbers in Ranges
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-score-of-numbers-in-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/3281-maximize-score-of-numbers-in-ranges/)
+
+### Bài toán hỏi gì
+
+Mỗi `start[i]` cho một đoạn `[start[i], start[i] + d]`, mọi đoạn dài như nhau. Chọn trong mỗi đoạn đúng một số nguyên sao cho **hiệu nhỏ nhất** giữa hai số bất kỳ đã chọn là **lớn nhất** có thể. Trả về hiệu đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn số trong các đoạn: số khả năng là (d + 1)^n, bất khả thi.
+- **Dấu hiệu nhận dạng:** "làm cho giá trị nhỏ nhất càng lớn càng tốt" (max-min) gợi ý **tìm kiếm nhị phân trên đáp án**. Thay vì hỏi "đáp án là bao nhiêu", ta hỏi câu dễ hơn: *với khoảng cách `g`, có chọn được các số cách nhau ít nhất `g` không?*
+- **Tính đơn điệu:** nếu làm được với `g` thì cũng làm được với mọi `g' < g`. Vậy tập các `g` khả thi là một đoạn `[0, đáp án]`, đúng điều kiện để chặt nhị phân.
+- **Kiểm tra `g` bằng tham lam:** vì các đoạn cùng độ dài, sắp xếp theo đầu đoạn cũng là sắp xếp theo cuối đoạn, nên các số chọn được có thể xếp theo đúng thứ tự đó. Đặt mỗi số **thấp nhất có thể**: `max(số trước + g, start[i])`. Đặt thấp chỉ để lại nhiều chỗ hơn cho các đoạn sau, nên nếu cách tham lam này vượt quá `start[i] + d` thì không cách nào làm được.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án: [875. Koko Eating Bananas](#p0875), [1011. Capacity To Ship Packages Within D Days](#p1011).
+- Lập luận tham lam "đặt sớm nhất có thể".
+- Sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Với `start = [6, 0, 3]`, `d = 2`: sau khi sắp xếp có các đoạn `[0,2]`, `[3,5]`, `[6,8]`. Kiểm tra `g = 4`:
+
+```mermaid
+flowchart LR
+    A["Đoạn [0,2]<br/>chọn 0"] --> B["Đoạn [3,5]<br/>max(0 + 4, 3) = 4 ≤ 5<br/>chọn 4"]
+    B --> C["Đoạn [6,8]<br/>max(4 + 4, 6) = 8 ≤ 8<br/>chọn 8"]
+    C --> OK(["g = 4 khả thi"])
+```
+
+Thử `g = 5`: đoạn thứ hai cần `max(0 + 5, 3) = 5 ≤ 5`, đoạn thứ ba cần `max(10, 6) = 10 > 8`, thất bại. Vậy đáp án là 4.
+
+Khung tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    I["lo = 0, hi = (max + d - min) / (n - 1)"] --> Q{"lo < hi ?"}
+    Q -- "Không" --> R(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi + 1) / 2"]
+    M --> F{"feasible(mid)?"}
+    F -- "Có" --> L["lo = mid"] --> Q
+    F -- "Không" --> H["hi = mid - 1"] --> Q
+```
+
+Cận trên: `n` số nằm trong `[min, max + d]` nên có `n - 1` khoảng giữa chúng, khoảng nhỏ nhất không vượt quá trung bình.
+
+### Các bước giải
+
+1. Sắp xếp `start`.
+2. Tìm kiếm nhị phân `g` trong `[0, (start[n-1] + d - start[0]) / (n - 1)]`, lấy `mid` làm tròn lên để vòng lặp luôn tiến.
+3. Hàm kiểm tra: `cur = start[0]`; với mỗi `s` tiếp theo, `cur = max(cur + g, s)`; thất bại nếu `cur > s + d`.
+4. Trả về `g` lớn nhất khả thi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + n log R), với R là miền giá trị (khoảng 2·10^9, nên log R khoảng 31).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **max-min / min-max → chặt nhị phân đáp án + kiểm tra tham lam**. Rất nhiều bài "đặt đồ vật cách xa nhau nhất" theo đúng khuôn này.
+- Khi tìm giá trị lớn nhất thỏa mãn, dùng `mid = (lo + hi + 1) / 2` và `lo = mid`; nếu làm tròn xuống, vòng lặp có thể đứng yên mãi.
+- Tràn số: `start[i] + d` và `cur + g` có thể vượt 2^31 - 1; dùng `long` trong C#.
+- Điều kiện "các đoạn cùng độ dài" là thứ cho phép sắp xếp theo đầu đoạn; với độ dài khác nhau, cần lập luận cẩn thận hơn.
+
+### Bài nâng cao gợi ý
+
+- [1552. Magnetic Force Between Two Balls](#p1552): đặt các quả bóng vào vị trí cố định sao cho khoảng cách nhỏ nhất lớn nhất, cùng khuôn chặt nhị phân + tham lam.
+- [2517. Maximum Tastiness of Candy Basket](#p2517): chọn k phần tử có hiệu nhỏ nhất lớn nhất.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): phiên bản min-max của cùng kỹ thuật.
+
+### Bài liên quan (cùng tag)
+
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Sorting)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Sorting)
+- [2071. Maximum Number of Tasks You Can Assign](#p2071) (Array, Binary Search, Greedy, Sorting)
+- [2141. Maximum Running Time of N Computers](#p2141) (Array, Binary Search, Greedy, Sorting)
+
+---
+
+## <a id="p3288"></a>3288. Length of the Longest Increasing Path
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sorting, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/length-of-the-longest-increasing-path/) · [Lời giải 4 ngôn ngữ](../../hard/3288-length-of-the-longest-increasing-path/)
+
+### Bài toán hỏi gì
+
+Có một tập điểm phân biệt trên mặt phẳng. Một đường đi là dãy điểm mà cả hoành độ lẫn tung độ đều tăng ngặt từ điểm này sang điểm kế. Tìm độ dài lớn nhất của một đường đi bắt buộc phải đi qua điểm có chỉ số `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng đồ thị "điểm A đi được tới điểm B", rồi quy hoạch động trên đồ thị có hướng không chu trình. Số cạnh có thể là O(n²) với `n` tới 10^5, quá chậm.
+- **Điểm bắt buộc cắt bài toán làm đôi:** gọi `P = (xk, yk)`. Mọi điểm đứng trước `P` trên đường đi phải nằm **ngặt ở góc dưới trái** của `P`, mọi điểm đứng sau phải nằm **ngặt ở góc trên phải**. Hai nhóm này không liên quan nhau, nên đáp án = `1 + chuỗi dài nhất ở góc dưới trái + chuỗi dài nhất ở góc trên phải`. Những điểm còn lại (cùng hàng, cùng cột, hay ở hai góc kia) không bao giờ dùng được.
+- **Chuỗi tăng ngặt theo hai chiều là LIS:** sắp xếp theo `x` rồi tìm dãy con tăng ngặt theo `y`. Cái bẫy là hai điểm cùng `x`: chúng không được nối với nhau. Mẹo kinh điển (giống bài phong bì búp bê Nga): khi `x` bằng nhau, sắp `y` **giảm dần**, để trong cùng một cột không thể chọn hai điểm vào một dãy tăng.
+- LIS với mảng `tails` và tìm kiếm nhị phân cho O(n log n).
+
+### Kiến thức cần có trước
+
+- Dãy con tăng dài nhất O(n log n): [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300).
+- Mẹo sắp xếp phụ giảm dần khi khoá chính bằng nhau: [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354).
+- Tìm kiếm nhị phân cận dưới (lower bound).
+
+### Ý tưởng và sơ đồ
+
+Phân loại điểm quanh điểm bắt buộc:
+
+```mermaid
+flowchart TD
+    P["Mỗi điểm Q"] --> A{"Q.x < xk và Q.y < yk?"}
+    A -- "Có" --> L["Nhóm dưới trái<br/>có thể đứng trước P"]
+    A -- "Không" --> B{"Q.x > xk và Q.y > yk?"}
+    B -- "Có" --> R["Nhóm trên phải<br/>có thể đứng sau P"]
+    B -- "Không" --> X["Không bao giờ dùng được"]
+    L --> S(["Đáp án = LIS dưới trái + 1 + LIS trên phải"])
+    R --> S
+```
+
+Ví dụ `[[3,1],[2,2],[4,1],[0,0],[5,3]]`, `k = 1` nên `P = (2, 2)`. Dưới trái chỉ có `(0, 0)`, trên phải chỉ có `(5, 3)`. Đáp án `1 + 1 + 1 = 3`: `(0,0) → (2,2) → (5,3)`.
+
+Vì sao `y` giảm dần khi cùng `x`:
+
+```mermaid
+flowchart LR
+    A["Cột x = 1: điểm y = 1, 2, 3"] --> B["Sắp y tăng: 1, 2, 3<br/>LIS sai = 3"]
+    A --> C["Sắp y giảm: 3, 2, 1<br/>LIS đúng = 1"]
+```
+
+### Các bước giải
+
+1. Lấy `xk, yk` của điểm thứ `k`.
+2. Lọc hai nhóm: dưới trái và trên phải (so sánh ngặt cả hai toạ độ).
+3. Với mỗi nhóm: sắp theo `x` tăng, `y` giảm; chạy LIS ngặt trên `y` bằng `tails` và cận dưới.
+4. Trả về tổng hai độ dài cộng 1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và LIS.
+- **Bộ nhớ:** O(n) cho hai nhóm và mảng `tails`.
+
+### Sau bài này bạn nên biết
+
+- Một điểm **bắt buộc** trên đường đi thường tách bài toán thành hai bài con độc lập, trước và sau nó.
+- Chuỗi tăng ngặt theo hai chiều quy về LIS sau khi sắp xếp; cặp khoá bằng nhau phải sắp ngược để không bị ghép nhầm.
+- LIS **ngặt** dùng cận dưới (`bisect_left`), LIS không giảm dùng cận trên. Nhầm hai cái này là lỗi rất hay gặp.
+
+### Bài nâng cao gợi ý
+
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): cùng mẹo sắp xếp hai chiều rồi LIS, không có điểm bắt buộc.
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): không chỉ độ dài mà còn đếm số dãy dài nhất.
+- [1626. Best Team With No Conflicts](10-quy-hoach-dong.md#p1626): sắp theo một khoá rồi quy hoạch động kiểu LIS theo khoá còn lại.
+
+### Bài liên quan (cùng tag)
+
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Longest Increasing Subsequence, Sorting)
+- [1187. Make Array Strictly Increasing](10-quy-hoach-dong.md#p1187) (Array, Binary Search, Longest Increasing Subsequence, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Longest Increasing Subsequence)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
+
+---
+
+## <a id="p3296"></a>3296. Minimum Number of Seconds to Make Mountain Height Zero
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-seconds-to-make-mountain-height-zero/) · [Lời giải 4 ngôn ngữ](../../medium/3296-minimum-number-of-seconds-to-make-mountain-height-zero/)
+
+### Bài toán hỏi gì
+
+Nhiều công nhân cùng lúc hạ độ cao một ngọn núi. Công nhân có hệ số `t` muốn hạ thêm `x` đơn vị thì mất `t · (1 + 2 + ... + x)` giây. Tìm số giây ít nhất để các công nhân cùng nhau hạ hết độ cao của núi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chia việc từng đơn vị một: mỗi lần giao đơn vị tiếp theo cho công nhân sẽ xong sớm nhất (dùng heap). Cách này đúng nhưng tốn O(H log w), lại phải lý luận tham lam cẩn thận.
+- **Câu hỏi đảo ngược:** thay vì hỏi "cần bao lâu?", hãy hỏi "**trong `T` giây có xong không?**". Câu hỏi này dễ trả lời: các công nhân làm song song và độc lập, nên mỗi người cứ làm được càng nhiều càng tốt trong `T` giây, rồi cộng lại so với `H`.
+- **Tính đơn điệu:** nếu xong được trong `T` giây thì cũng xong được trong mọi thời gian lớn hơn. Đây là điều kiện để **tìm kiếm nhị phân trên đáp án**.
+- **Một công nhân làm được bao nhiêu trong `T` giây?** Cần `x` lớn nhất với `t · x(x+1)/2 ≤ T`, tức `x(x+1)/2 ≤ c` với `c = floor(T / t)`. Giải phương trình bậc hai: `x = floor((sqrt(8c + 1) - 1) / 2)`, rồi chỉnh thêm một bước nếu sai số dấu phẩy động.
+- **Cận trên:** công nhân nhanh nhất làm một mình: `min(t) · H(H+1)/2`.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án, như [875. Koko Eating Bananas](#p0875).
+- Tổng cấp số cộng `1 + 2 + ... + x = x(x+1)/2` và giải bất phương trình bậc hai.
+- Số nguyên 64 bit và giới hạn 2^53 của số trong JavaScript.
+
+### Ý tưởng và sơ đồ
+
+Khung tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    A["lo = 1, hi = min(t)·H(H+1)/2"] --> B{"lo < hi?"}
+    B -- "Không" --> R(["Trả về lo"])
+    B -- "Có" --> M["mid = lo + (hi - lo) / 2"]
+    M --> C["Tổng x của mọi công nhân trong mid giây"]
+    C --> D{"Tổng >= H?"}
+    D -- "Có" --> E["hi = mid"]
+    D -- "Không" --> F["lo = mid + 1"]
+    E --> B
+    F --> B
+```
+
+Ví dụ `H = 4`, `workerTimes = [2, 1, 1]`, thử `T = 3`:
+
+```mermaid
+flowchart LR
+    W1["t = 2: c = 1<br/>x = 1"] --> S["Tổng = 1 + 2 + 2 = 5 >= 4"]
+    W2["t = 1: c = 3<br/>x = 2 vì 1 + 2 = 3"] --> S
+    W3["t = 1: c = 3<br/>x = 2"] --> S
+    S --> OK(["T = 3 đủ; T = 2 thì tổng chỉ 1 + 1 + 1 = 3"])
+```
+
+### Các bước giải
+
+1. Đặt `lo = 1`, `hi = min(workerTimes) · H(H+1)/2`.
+2. Với `mid`, cộng `x` lớn nhất của từng công nhân (dừng cộng sớm khi đã đủ `H`).
+3. Đủ thì `hi = mid`, thiếu thì `lo = mid + 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(w · log(min(t) · H²)), với `w` là số công nhân; khoảng 50 vòng tìm kiếm.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án là "thời gian ít nhất" và câu hỏi "có kịp trong `T` không" đơn điệu, nghĩ ngay tới **tìm kiếm nhị phân trên đáp án**.
+- Kiểm tra khả thi thường dễ hơn tối ưu trực tiếp: ở đây các công nhân trở nên độc lập.
+- Dùng căn bậc hai cho nhanh nhưng luôn **chỉnh lại bằng số nguyên** vì sai số dấu phẩy động.
+- Cận trên tới khoảng 5·10^15: cần 64 bit, và trong JavaScript phải viết `lo + (hi - lo) / 2` vì `lo + hi` có thể vượt 2^53 làm vòng lặp không dừng.
+
+### Bài nâng cao gợi ý
+
+- [2594. Minimum Time to Repair Cars](#p2594): gần như cùng mô hình, thời gian tăng theo bình phương số xe sửa.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
+- [875. Koko Eating Bananas](#p0875): bài nhập môn của mẫu này.
+
+### Bài liên quan (cùng tag)
+
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Heap (Priority Queue), Math)
+- [1488. Avoid Flood in The City](11-tham-lam.md#p1488) (Array, Binary Search, Greedy, Heap (Priority Queue))
+- [1686. Stone Game VI](11-tham-lam.md#p1686) (Array, Greedy, Heap (Priority Queue), Math)
+- [2333. Minimum Sum of Squared Difference](11-tham-lam.md#p2333) (Array, Binary Search, Greedy, Heap (Priority Queue))
+- [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358) (Array, Binary Search, Greedy, Math)
+- [2601. Prime Subtraction Operation](#p2601) (Array, Binary Search, Greedy, Math)
+
+---
+
+## <a id="p3356"></a>3356. Zero Array Transformation II
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/zero-array-transformation-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3356-zero-array-transformation-ii/)
+
+### Bài toán hỏi gì
+
+Mỗi truy vấn `[l, r, val]` cho phép giảm mỗi chỉ số trong đoạn một lượng tùy ý từ 0 tới `val`, độc lập giữa các chỉ số. Tìm `k` nhỏ nhất sao cho chỉ dùng `k` truy vấn đầu tiên là đưa được mảng về toàn 0; nếu dùng hết vẫn không được thì trả về -1.
+
+### Cách nghĩ
+
+- Như bài [3355. Zero Array Transformation I](18-mang-cong-don-va-cay-fenwick.md#p3355), các chỉ số độc lập: với `k` truy vấn đầu, chỉ số `i` giảm được tối đa `power_k[i]` = tổng `val` của các truy vấn chứa `i`. Điều kiện: `power_k[i] >= nums[i]` với mọi `i`.
+- **Hướng 1, tìm nhị phân theo `k`:** `power_k` chỉ tăng khi `k` tăng, nên tính chất "làm được" là đơn điệu. Mỗi lần kiểm tra dùng mảng hiệu O(n + k), tổng O((n + q) log q). Đã đủ tốt.
+- **Hướng 2, quét một lần (đẹp hơn):** đi từ trái sang phải. Tại chỉ số `i`, nếu năng lực hiện có chưa đủ thì **buộc** phải lấy thêm truy vấn tiếp theo. Ta chỉ lấy khi bị buộc, nên số truy vấn đã lấy luôn là nhỏ nhất cho phần mảng đã đi qua.
+  - Truy vấn mới lấy có thể nằm hẳn bên trái `i`: nó không còn giúp ai, chỉ được đếm vào `k`.
+  - Nếu nó phủ `i`, phần từ `max(l, i)` tới `r` được ghi vào mảng hiệu; phần bên trái `i` không cần ghi vì đã xử lý xong.
+- Hai con trỏ ở đây là `i` (chỉ số mảng) và `k` (truy vấn); cả hai chỉ tiến, nên tổng thời gian tuyến tính.
+
+### Kiến thức cần có trước
+
+- Mảng hiệu, xem [3355. Zero Array Transformation I](18-mang-cong-don-va-cay-fenwick.md#p3355).
+- Tìm nhị phân trên đáp án khi điều kiện đơn điệu.
+- Tư duy "chỉ lấy khi bị buộc" của các bài tham lam quét trái sang phải.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    I["Tới chỉ số i<br/>power += diff[i]"] --> Q{"power >= nums[i] ?"}
+    Q -- "Có" --> N["Sang i + 1"]
+    Q -- "Không" --> E{"Còn truy vấn?"}
+    E -- "Không" --> F(["Trả về -1"])
+    E -- "Có" --> T["Lấy truy vấn k, k += 1"]
+    T --> C{"r >= i ?"}
+    C -- "Không" --> Q
+    C -- "Có" --> A["Cộng val vào power nếu l <= i,<br/>ngược lại ghi diff[l] += val;<br/>diff[r + 1] -= val"]
+    A --> Q
+```
+
+Lần theo `nums = [2, 0, 2]`, truy vấn `[0,2,1]`, `[0,2,1]`, `[1,1,3]`:
+
+```mermaid
+flowchart LR
+    A["i = 0: power 0 < 2<br/>lấy q0: power 1<br/>lấy q1: power 2"] --> B["i = 1: power 2 >= 0"]
+    B --> C["i = 2: power 2 >= 2"]
+    C --> R(["k = 2"])
+```
+
+### Các bước giải
+
+1. `diff` dài `n + 1`, `power = 0`, `k = 0`.
+2. Với mỗi `i`: `power += diff[i]`; trong khi `power < nums[i]`: nếu hết truy vấn trả về -1; lấy truy vấn `k` rồi tăng `k`; nếu `r >= i` thì áp dụng phần `[max(l, i), r]` của nó.
+3. Trả về `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q), mỗi chỉ số và mỗi truy vấn được xét một lần.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án là "số tiền tố ít nhất" và điều kiện đơn điệu, luôn có lời giải tìm nhị phân; thường có thêm lời giải quét một lần nếu xử lý được theo thứ tự chỉ số.
+- Mẹo "cắt phần đã qua": khi thêm đoạn muộn vào mảng hiệu, chỉ ghi từ vị trí hiện tại trở đi.
+- Trường hợp `k = 0`: nếu mảng vốn toàn 0, vòng `while` không chạy lần nào.
+
+### Bài nâng cao gợi ý
+
+- [3355. Zero Array Transformation I](18-mang-cong-don-va-cay-fenwick.md#p3355): bản kiểm tra có hay không, nền tảng của bài này.
+- [3362. Zero Array Transformation III](11-tham-lam.md#p3362): được chọn truy vấn tùy ý, dùng tham lam với heap.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): mảng hiệu trên các khoảng thời gian, so với sức chứa.
+
+### Bài liên quan (cùng tag)
+
+- [1508. Range Sum of Sorted Subarray Sums](#p1508) (Array, Binary Search, Prefix Sum, Two Pointers)
+- [1712. Ways to Split Array Into Three Subarrays](18-mang-cong-don-va-cay-fenwick.md#p1712) (Array, Binary Search, Prefix Sum, Two Pointers)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Prefix Sum, Two Pointers)
+- [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167) (Array, Binary Search, Two Pointers)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Two Pointers)
+
+---
+
+## <a id="p3357"></a>3357. Minimize the Maximum Adjacent Element Difference
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-the-maximum-adjacent-element-difference/) · [Lời giải 4 ngôn ngữ](../../hard/3357-minimize-the-maximum-adjacent-element-difference/)
+
+### Bài toán hỏi gì
+
+Mảng có một số ô bị thiếu (ghi `-1`). Ta chọn **một lần** một cặp số nguyên dương `(x, y)` rồi điền mỗi ô thiếu bằng `x` hoặc `y`. Hãy làm cho chênh lệch tuyệt đối lớn nhất giữa hai phần tử kề nhau nhỏ nhất có thể, và trả về giá trị đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(x, y)` và mọi cách điền. Miền giá trị tới 10^9, số ô thiếu tới 10^5: hoàn toàn bất khả.
+- **Bước 1, đổi câu hỏi:** "nhỏ nhất của lớn nhất" gợi ý **tìm nhị phân trên đáp án**. Thay vì tối ưu, ta hỏi: *với ngưỡng `d`, có điền được để mọi chênh lệch kề nhau không vượt `d` không?* Nếu `d` làm được thì mọi `d' > d` cũng làm được.
+- **Bước 2, cố định cặp số:** mỗi giá trị đã biết đứng cạnh một ô thiếu phải nằm trong khoảng `d` của `x` hoặc của `y`. Gọi `m` là giá trị nhỏ nhất, `M` là giá trị lớn nhất trong số đó. Có thể chứng minh luôn được phép chọn `x = m + d` và `y = M - d`:
+  - giá trị nào được `x` phục vụ đều nằm trong `[m, x + d]`; đẩy `x` lên `m + d` vẫn phục vụ được chúng, và kéo `x`, `y` lại gần nhau hơn (có lợi khi một đoạn thiếu dùng cả hai số);
+  - lập luận đối xứng cho `y`.
+  Nhờ vậy mỗi lần kiểm tra không còn phải đoán `x`, `y`.
+- **Bước 3, kiểm tra từng đoạn `-1` độc lập:**
+  - đoạn chạm biên mảng: giá trị đã biết duy nhất bên cạnh phải gần `x` hoặc `y`;
+  - đoạn dài 1 kẹp giữa `a` và `b`: cần **một** số trong `{x, y}` gần cả `a` lẫn `b`;
+  - đoạn dài từ 2: có thể đặt số gần `a` ở đầu đoạn, số gần `b` ở cuối đoạn, miễn hai số đó cách nhau không quá `d`.
+- Các cặp giá trị đã biết đứng cạnh nhau cho một cận dưới cố định của đáp án.
+
+### Kiến thức cần có trước
+
+- Tìm nhị phân trên đáp án với hàm kiểm tra đơn điệu, như [1552. Magnetic Force Between Two Balls](#p1552).
+- Lập luận "đẩy về cực biên" (exchange argument) để cố định tham số.
+- Chia mảng thành các đoạn liên tiếp cùng tính chất.
+
+### Ý tưởng và sơ đồ
+
+Khung tổng thể:
+
+```mermaid
+flowchart TD
+    S["Quét một lượt:<br/>base = chênh lệch lớn nhất giữa hai số đã biết kề nhau<br/>m, M = min, max các số đã biết cạnh ô -1"] --> B["Tìm nhị phân d trong [base, M - m]"]
+    B --> F["feasible(d): x = m + d, y = M - d"]
+    F --> R["Kiểm tra từng đoạn -1"]
+    R -- "Mọi đoạn ổn" --> H["Thu hẹp sang trái"]
+    R -- "Có đoạn hỏng" --> L["Thu hẹp sang phải"]
+```
+
+Kiểm tra một đoạn `-1` kẹp giữa `a` và `b`:
+
+```mermaid
+flowchart TD
+    G["Đoạn -1 giữa a và b"] --> Q{"Độ dài đoạn = 1 ?"}
+    Q -- "Có" --> O["Cần z trong {x, y}<br/>với |a - z| <= d và |b - z| <= d"]
+    Q -- "Không" --> T["Cần z1, z2 trong {x, y}<br/>|a - z1| <= d, |b - z2| <= d, |z1 - z2| <= d"]
+```
+
+Ví dụ `[1, 2, -1, 10, 8]`: `base = max(1, 2) = 2`, `m = 2`, `M = 10`. Với `d = 4`: `x = 6`, `y = 6`, ô thiếu điền 6, chênh lệch 4 và 4. Với `d = 3`: `x = 5`, `y = 7`, đoạn dài 1 cần một số cách cả 2 và 10 không quá 3, không có. Đáp án 4.
+
+### Các bước giải
+
+1. Quét các cặp kề nhau: cặp toàn số đã biết cập nhật `base`; cặp có đúng một `-1` cập nhật `m`, `M`.
+2. Nếu không có số đã biết nào cạnh `-1` (mảng không có `-1` hoặc toàn `-1`), trả về `base`.
+3. Ghi lại các đoạn `-1`: giá trị trái (hoặc không có), giá trị phải (hoặc không có), độ dài.
+4. Tìm nhị phân `d` trên `[base, max(base, M - m)]` với hàm `feasible` như trên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log V), V là khoảng giá trị.
+- **Bộ nhớ:** O(n) cho danh sách đoạn.
+
+### Sau bài này bạn nên biết
+
+- "Tối thiểu hóa giá trị lớn nhất" gần như luôn gợi ý tìm nhị phân trên đáp án.
+- Khi hàm kiểm tra có tham số tự do (`x`, `y`), hãy tìm lập luận đẩy tham số về biên để cố định nó theo `d`.
+- Phân biệt đoạn thiếu dài 1 và dài từ 2: chỉ đoạn dài mới cho phép "chuyển" từ `x` sang `y`.
+- Trong C# nên dùng `long` cho `m + d` để không phải lo tràn khi giá trị gần 10^9.
+
+### Bài nâng cao gợi ý
+
+- [1552. Magnetic Force Between Two Balls](#p1552): tìm nhị phân trên khoảng cách với kiểm tra tham lam.
+- [2616. Minimize the Maximum Difference of Pairs](#p2616): "nhỏ nhất của lớn nhất" với kiểm tra tham lam trên mảng đã sắp xếp.
+- [410. Split Array Largest Sum](#p0410): bài kinh điển của tìm nhị phân trên đáp án.
+- [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631): tối thiểu hóa chênh lệch lớn nhất trên đường đi, giải được bằng tìm nhị phân và BFS.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy)
+- [1488. Avoid Flood in The City](11-tham-lam.md#p1488) (Array, Binary Search, Greedy)
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy)
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Greedy)
+
+---
+
+## <a id="p3398"></a>3398. Smallest Substring With Identical Characters I
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-substring-with-identical-characters-i/) · [Lời giải 4 ngôn ngữ](../../hard/3398-smallest-substring-with-identical-characters-i/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi nhị phân độ dài tối đa 1000 và được lật (0 thành 1 hoặc ngược lại) nhiều nhất `numOps` ký tự. Hãy làm cho khối ký tự giống nhau liên tiếp dài nhất trở nên ngắn nhất có thể, và trả về độ dài đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập vị trí để lật: số tổ hợp khổng lồ.
+- **Đảo câu hỏi:** thay vì "lật sao cho khối dài nhất nhỏ nhất", hỏi "**muốn mọi khối ≤ m thì cần ít nhất bao nhiêu lần lật?**". Nếu đạt được `m` thì cũng đạt được mọi giá trị lớn hơn, nên đáp án có tính **đơn điệu**: tìm kiếm nhị phân trên `m`.
+- **Đếm số lần lật cho một `m >= 2`:** các khối tối đại (run) xử lý độc lập. Một run dài `L` cần `floor(L / (m+1))` lần lật: lật ký tự thứ `m+1`, `2(m+1)`, ... Mỗi lần lật "chặt" run thành các mảnh ≤ m. Khi `m >= 2` luôn có thể đặt các vị trí lật **bên trong** run (nếu lần lật cuối rơi đúng mép, dịch nó sang trái một bước), nên ký tự bị lật không nhập vào run bên cạnh.
+- **Trường hợp đặc biệt `m = 1`:** công thức trên sai. Ví dụ run `"00"` cần `floor(2/2) = 1` lần lật, nhưng lật ký tự thứ hai sẽ dính vào run kế tiếp (vốn là `1`). Thực ra `m = 1` nghĩa là chuỗi **xen kẽ hoàn toàn**: chỉ có hai đích `0101...` và `1010...`; chi phí là số vị trí khác đích, lấy đích rẻ hơn.
+- Với n ≤ 1000, ngay cả thử mọi `m` từ 1 đến n (O(n²)) cũng chạy kịp; nhưng tìm kiếm nhị phân cho lời giải dùng được luôn cho phiên bản II.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án (binary search on answer) với hàm kiểm tra đơn điệu.
+- Tách chuỗi thành các run ký tự giống nhau.
+- Bài chuỗi xen kẽ: [1758. Minimum Changes To Make Alternating Binary String](04-xu-ly-chuoi.md#p1758).
+
+### Ý tưởng và sơ đồ
+
+Chặt một run `"0000000"` (L = 7) với `m = 2`: cần `floor(7/3) = 2` lần lật:
+
+```mermaid
+flowchart LR
+    A["00"] --> F1["lật: 1"] --> B["00"] --> F2["lật: 1"] --> C["0"]
+    C --> R(["Mảnh dài nhất 2, dùng 2 lần lật"])
+```
+
+Tìm kiếm nhị phân với hàm kiểm tra:
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = n"] --> Q{"lo < hi ?"}
+    Q -- "Có" --> M["mid = (lo + hi) / 2"]
+    M --> C{"mid == 1 ?"}
+    C -- "Có" --> A["cost = min(lệch so với 0101..., lệch so với 1010...)"]
+    C -- "Không" --> B["cost = tổng floor(L / (mid+1)) trên các run"]
+    A --> K{"cost <= numOps ?"}
+    B --> K
+    K -- "Có" --> H["hi = mid"] --> Q
+    K -- "Không" --> L["lo = mid + 1"] --> Q
+    Q -- "Không" --> R(["Trả về lo"])
+```
+
+Ví dụ `s = "000001"`, `numOps = 1`: run `[5, 1]`. Với `m = 1`: lệch so với `010101` là 2, so với `101010` là 4, cần 2 > 1. Với `m = 2`: `floor(5/3) + floor(1/3) = 1` ≤ 1, đạt. Đáp án 2.
+
+### Các bước giải
+
+1. Tách `s` thành danh sách độ dài run.
+2. Tìm kiếm nhị phân `m` trên `[1, n]`.
+3. Hàm kiểm tra: `m = 1` thì so với hai chuỗi xen kẽ; `m >= 2` thì cộng `floor(L / (m+1))` trên các run.
+4. Trả về `m` nhỏ nhất đạt yêu cầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): log n lần kiểm tra, mỗi lần O(n).
+- **Bộ nhớ:** O(n) cho danh sách run.
+
+### Sau bài này bạn nên biết
+
+- "Tối thiểu hóa giá trị lớn nhất" gần như luôn gợi ý **tìm kiếm nhị phân trên đáp án**.
+- Công thức chặt một đoạn dài `L` thành các mảnh ≤ m bằng các "vách ngăn" chiếm chỗ: `floor(L / (m+1))`.
+- Luôn kiểm tra trường hợp biên của công thức (ở đây `m = 1`), nơi giả thiết "vách ngăn không ảnh hưởng hàng xóm" bị phá vỡ.
+
+### Bài nâng cao gợi ý
+
+- [3399. Smallest Substring With Identical Characters II](#p3399): cùng bài với n tới 10^5; lời giải này dùng nguyên vẹn.
+- [1760. Minimum Limit of Balls in a Bag](#p1760): tìm kiếm nhị phân trên đáp án, chi phí chia mỗi túi cũng là phép chia làm tròn.
+- [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424): thay đổi tối đa k ký tự, nhưng tối đa hóa khối giống nhau thay vì tối thiểu hóa.
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): phiên bản nhị phân của bài trên, cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Enumeration)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Enumeration)
+- [2970. Count the Number of Incremovable Subarrays I](02-hai-con-tro.md#p2970) (Array, Binary Search, Enumeration)
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+
+---
+
+## <a id="p3399"></a>3399. Smallest Substring With Identical Characters II
+
+**Độ khó:** Khó · **Tag:** String, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-substring-with-identical-characters-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3399-smallest-substring-with-identical-characters-ii/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi nhị phân độ dài tối đa 10^5 và được lật (0 thành 1 hoặc ngược lại) nhiều nhất `numOps` ký tự. Hãy làm cho khối ký tự giống nhau liên tiếp dài nhất trở nên ngắn nhất có thể, và trả về độ dài đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập vị trí để lật: số tổ hợp khổng lồ.
+- **Đảo câu hỏi:** thay vì "lật sao cho khối dài nhất nhỏ nhất", hỏi "**muốn mọi khối ≤ m thì cần ít nhất bao nhiêu lần lật?**". Nếu đạt được `m` thì cũng đạt được mọi giá trị lớn hơn, nên đáp án có tính **đơn điệu**: tìm kiếm nhị phân trên `m`.
+- **Đếm số lần lật cho một `m >= 2`:** các khối tối đại (run) xử lý độc lập. Một run dài `L` cần `floor(L / (m+1))` lần lật: lật ký tự thứ `m+1`, `2(m+1)`, ... Mỗi lần lật "chặt" run thành các mảnh ≤ m. Khi `m >= 2` luôn có thể đặt các vị trí lật **bên trong** run (nếu lần lật cuối rơi đúng mép, dịch nó sang trái một bước), nên ký tự bị lật không nhập vào run bên cạnh.
+- **Trường hợp đặc biệt `m = 1`:** công thức trên sai. Ví dụ run `"00"` cần `floor(2/2) = 1` lần lật, nhưng lật ký tự thứ hai sẽ dính vào run kế tiếp (vốn là `1`). Thực ra `m = 1` nghĩa là chuỗi **xen kẽ hoàn toàn**: chỉ có hai đích `0101...` và `1010...`; chi phí là số vị trí khác đích, lấy đích rẻ hơn.
+- Với n tới 10^5, thử tuyến tính mọi `m` (O(n²)) là quá chậm; tìm kiếm nhị phân đưa về O(n log n). Đây chính là khác biệt với phiên bản I.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án (binary search on answer) với hàm kiểm tra đơn điệu.
+- Tách chuỗi thành các run ký tự giống nhau.
+- Bài chuỗi xen kẽ: [1758. Minimum Changes To Make Alternating Binary String](04-xu-ly-chuoi.md#p1758).
+
+### Ý tưởng và sơ đồ
+
+Chặt một run `"0000000"` (L = 7) với `m = 2`: cần `floor(7/3) = 2` lần lật:
+
+```mermaid
+flowchart LR
+    A["00"] --> F1["lật: 1"] --> B["00"] --> F2["lật: 1"] --> C["0"]
+    C --> R(["Mảnh dài nhất 2, dùng 2 lần lật"])
+```
+
+Tìm kiếm nhị phân với hàm kiểm tra:
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = n"] --> Q{"lo < hi ?"}
+    Q -- "Có" --> M["mid = (lo + hi) / 2"]
+    M --> C{"mid == 1 ?"}
+    C -- "Có" --> A["cost = min(lệch so với 0101..., lệch so với 1010...)"]
+    C -- "Không" --> B["cost = tổng floor(L / (mid+1)) trên các run"]
+    A --> K{"cost <= numOps ?"}
+    B --> K
+    K -- "Có" --> H["hi = mid"] --> Q
+    K -- "Không" --> L["lo = mid + 1"] --> Q
+    Q -- "Không" --> R(["Trả về lo"])
+```
+
+Ví dụ `s = "000001"`, `numOps = 1`: run `[5, 1]`. Với `m = 1`: lệch so với `010101` là 2, so với `101010` là 4, cần 2 > 1. Với `m = 2`: `floor(5/3) + floor(1/3) = 1` ≤ 1, đạt. Đáp án 2.
+
+### Các bước giải
+
+1. Tách `s` thành danh sách độ dài run.
+2. Tìm kiếm nhị phân `m` trên `[1, n]`.
+3. Hàm kiểm tra: `m = 1` thì so với hai chuỗi xen kẽ; `m >= 2` thì cộng `floor(L / (m+1))` trên các run.
+4. Trả về `m` nhỏ nhất đạt yêu cầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): log n lần kiểm tra, mỗi lần O(n).
+- **Bộ nhớ:** O(n) cho danh sách run.
+
+### Sau bài này bạn nên biết
+
+- "Tối thiểu hóa giá trị lớn nhất" gần như luôn gợi ý **tìm kiếm nhị phân trên đáp án**.
+- Công thức chặt một đoạn dài `L` thành các mảnh ≤ m bằng các "vách ngăn" chiếm chỗ: `floor(L / (m+1))`.
+- Luôn kiểm tra trường hợp biên của công thức (ở đây `m = 1`), nơi giả thiết "vách ngăn không ảnh hưởng hàng xóm" bị phá vỡ.
+
+### Bài nâng cao gợi ý
+
+- [3398. Smallest Substring With Identical Characters I](#p3398): cùng bài với n nhỏ; có thể thử mọi `m` tuyến tính.
+- [1760. Minimum Limit of Balls in a Bag](#p1760): tìm kiếm nhị phân trên đáp án, chi phí chia mỗi túi cũng là phép chia làm tròn.
+- [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424): thay đổi tối đa k ký tự, nhưng tối đa hóa khối giống nhau thay vì tối thiểu hóa.
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): phiên bản nhị phân của bài trên, cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Binary Search, String)
+- [902. Numbers At Most N Given Digit Set](05-toan-va-bit.md#p0902) (Binary Search, String)
+- [981. Time Based Key-Value Store](#p0981) (Binary Search, String)
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044) (Binary Search, String)
+- [1170. Compare Strings by Frequency of the Smallest Character](#p1170) (Binary Search, String)
+- [1208. Get Equal Substrings Within Budget](03-cua-so-truot.md#p1208) (Binary Search, String)

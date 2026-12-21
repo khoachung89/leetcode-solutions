@@ -109,6 +109,7 @@ flowchart TD
 | 2945 | [Find Maximum Non-decreasing Array Length](#p2945) | Khó | Prefix-sum DP with a monotonic queue of split points |
 | 3113 | [Find the Number of Subarrays Where Boundary Elements Are Maximum](#p3113) | Khó | Monotonic decreasing stack with counts of equal values |
 | 3170 | [Lexicographically Minimum String After Removing Stars](#p3170) | Trung bình | Greedy with one stack of positions per letter |
+| 3229 | [Minimum Operations to Make Array Equal to Target](#p3229) | Khó | Greedy on the difference array (rising edges) |
 
 ---
 
@@ -3235,11 +3236,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
+- [3229. Minimum Operations to Make Array Equal to Target](#p3229) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
-- [654. Maximum Binary Tree](13-cay-nhi-phan.md#p0654) (Array, Cartesian Tree, Monotonic Stack, Stack)
 
 ---
 
@@ -4792,12 +4793,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3378. Count Connected Components in LCM Graph](05-toan-va-bit.md#p3378) (Array, Greatest Common Divisor, Least Common Multiple, Math, Number Theory)
 - [858. Mirror Reflection](05-toan-va-bit.md#p0858) (Greatest Common Divisor, Least Common Multiple, Math, Number Theory)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Greatest Common Divisor, Math, Number Theory)
 - [1201. Ugly Number III](05-toan-va-bit.md#p1201) (Greatest Common Divisor, Least Common Multiple, Math, Number Theory)
 - [1250. Check If It Is a Good Array](05-toan-va-bit.md#p1250) (Array, Greatest Common Divisor, Math, Number Theory)
 - [1819. Number of Different Subsequences GCDs](05-toan-va-bit.md#p1819) (Array, Greatest Common Divisor, Math, Number Theory)
-- [1979. Find Greatest Common Divisor of Array](05-toan-va-bit.md#p1979) (Array, Greatest Common Divisor, Math, Number Theory)
 
 ---
 
@@ -6217,3 +6218,93 @@ flowchart TD
 - [2813. Maximum Elegance of a K-Length Subsequence](11-tham-lam.md#p2813) (Greedy, Hash Table, Heap (Priority Queue), Stack)
 - [3081. Replace Question Marks in String to Minimize Its Value](11-tham-lam.md#p3081) (Greedy, Hash Table, Heap (Priority Queue), String)
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
+
+---
+
+## <a id="p3229"></a>3229. Minimum Operations to Make Array Equal to Target
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-equal-to-target/) · [Lời giải 4 ngôn ngữ](../../hard/3229-minimum-operations-to-make-array-equal-to-target/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác chọn một đoạn con liên tiếp và cộng 1 vào mọi phần tử của đoạn, hoặc trừ 1 khỏi mọi phần tử của đoạn. Tìm số thao tác ít nhất để biến `nums` thành `target`.
+
+### Cách nghĩ
+
+- **Rút gọn:** chỉ lượng cần thay đổi `d[i] = target[i] - nums[i]` là quan trọng. Bài trở thành: từ mảng toàn 0, dùng ít thao tác cộng/trừ 1 trên đoạn nhất để tạo ra `d`.
+- **Trường hợp chỉ có số dương:** đây là bài "xếp gạch" kinh điển. Hình dung `d` như các cột cao; một thao tác là đặt một thanh gạch nằm ngang phủ một đoạn. Đi từ trái sang phải: nếu cột `i` không cao hơn cột `i-1`, mọi thanh gạch cần cho cột `i` có thể là **kéo dài** của thanh gạch ở cột `i-1`. Chỉ khi cột cao lên, phần chênh `d[i] - d[i-1]` mới cần thanh gạch mới.
+- **Có cả số âm:** một thao tác cộng và một thao tác trừ không bao giờ nên phủ lên nhau (chúng triệt tiêu nhau, lãng phí). Vậy các đoạn dương và đoạn âm được xử lý độc lập, cùng một quy tắc với giá trị tuyệt đối.
+- **Khi đổi dấu** (hoặc phần tử trước bằng 0), không có thao tác nào kéo dài được, nên phải trả toàn bộ `|d[i]|`.
+- Kết hợp lại: một lượt duyệt, mỗi bước cộng `max(0, |d[i]| - |d[i-1]|)` nếu cùng dấu, ngược lại cộng `|d[i]|`.
+
+### Kiến thức cần có trước
+
+- Mảng hiệu: thao tác trên đoạn tương ứng với hai thay đổi ở hai đầu.
+- Bài nền tảng [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (chỉ có thao tác cộng).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 3, 2]`, `target = [2, 1, 4]`: `d = [1, -2, 2]`.
+
+```mermaid
+flowchart LR
+    S["prev = 0, res = 0"] --> A["d = 1<br/>khác dấu với 0<br/>res += 1 → 1"]
+    A --> B["d = -2<br/>đổi dấu<br/>res += 2 → 3"]
+    B --> C["d = 2<br/>đổi dấu<br/>res += 2 → 5"]
+    C --> R(["5 thao tác"])
+```
+
+Ví dụ `nums = [3, 5, 1, 2]`, `target = [4, 6, 2, 4]`: `d = [1, 1, 1, 2]`, toàn dương.
+
+```mermaid
+flowchart LR
+    A["d = 1<br/>res = 1"] --> B["d = 1<br/>cùng dấu, không cao hơn<br/>kéo dài, res = 1"]
+    B --> C["d = 1<br/>kéo dài, res = 1"]
+    C --> D["d = 2<br/>cao hơn 1<br/>res += 1 → 2"]
+    D --> R(["2 thao tác"])
+```
+
+Quy tắc mỗi bước:
+
+```mermaid
+flowchart TD
+    X["d = target[i] - nums[i]"] --> Q{"d và prev cùng dấu (khác 0)?"}
+    Q -- "Có" --> U["res += max(0, |d| - |prev|)"]
+    Q -- "Không" --> V["res += |d|"]
+    U --> P["prev = d"]
+    V --> P
+```
+
+### Các bước giải
+
+1. Đặt `prev = 0`, `res = 0` (kiểu 64 bit).
+2. Với mỗi `i`, tính `d = target[i] - nums[i]`.
+3. Nếu `d` và `prev` cùng dấu dương hoặc cùng dấu âm: `res += max(0, |d| - |prev|)`; ngược lại `res += |d|`.
+4. Gán `prev = d`, sang phần tử tiếp theo. Cuối cùng trả về `res`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu "xếp gạch": số thao tác trên đoạn ít nhất để tạo một dãy không âm bằng tổng các **bước tăng** (rising edges) của dãy, tính từ 0.
+- Khi có hai loại thao tác ngược nhau, hãy kiểm tra xem chúng có nên chồng lên nhau không; thường là không, và bài tách thành các phần độc lập.
+- Tổng có thể tới 10^8 * 10^5: cần 64 bit trong C#; JavaScript an toàn vì nhỏ hơn 2^53.
+- Kiểm tra "cùng dấu" bằng `d * prev > 0` gọn nhưng có thể tràn ở ngôn ngữ khác; so sánh từng dấu an toàn hơn.
+
+### Bài nâng cao gợi ý
+
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526): phiên bản chỉ có thao tác cộng, chính là mẫu xếp gạch.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): chiều ngược lại, áp dụng nhiều thao tác trên đoạn bằng mảng hiệu.
+- [3224. Minimum Array Changes to Make Differences Equal](01-mang-va-bang-bam.md#p3224): cũng dùng tư duy mảng hiệu để đếm chi phí.
+
+### Bài liên quan (cùng tag)
+
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)

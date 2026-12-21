@@ -97,6 +97,8 @@ flowchart TD
 | 2502 | [Design Memory Allocator](#p2502) | Trung bình | Owner array with a leftmost free-run scan |
 | 2526 | [Find Consecutive Integers from a Data Stream](#p2526) | Trung bình | Running streak counter |
 | 2671 | [Frequency Tracker](#p2671) | Trung bình | Two hash maps: value counts and counts of counts |
+| 3242 | [Design Neighbor Sum Service](#p3242) | Dễ | Map each value to its cell, then sum the in-grid neighbours |
+| 3275 | [K-th Nearest Obstacle Queries](#p3275) | Trung bình | Max-heap of the k smallest distances |
 
 ---
 
@@ -3007,11 +3009,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design, Matrix)
+- [3242. Design Neighbor Sum Service](#p3242) (Array, Design, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
 - [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Matrix)
-- [59. Spiral Matrix II](12-ma-tran-khoang-mo-phong.md#p0059) (Array, Matrix)
 
 ---
 
@@ -4331,11 +4333,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [2502. Design Memory Allocator](#p2502) (Array, Design, Hash Table, Simulation)
+- [3242. Design Neighbor Sum Service](#p3242) (Array, Design, Hash Table, Simulation)
 - [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
 - [705. Design HashSet](#p0705) (Array, Design, Hash Table)
 - [706. Design HashMap](#p0706) (Array, Design, Hash Table)
-- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
 
 ---
 
@@ -4424,8 +4426,8 @@ Ví dụ trên lưới `6 x 3`: đi 2, rồi 2 thì offset 4, vị trí `(4, 0)`
 - [2043. Simple Bank System](#p2043) (Design, Simulation)
 - [2296. Design a Text Editor](#p2296) (Design, Simulation)
 - [2502. Design Memory Allocator](#p2502) (Design, Simulation)
+- [3242. Design Neighbor Sum Service](#p3242) (Design, Simulation)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Simulation)
 
 ---
 
@@ -5178,11 +5180,11 @@ Chú ý bước `allocate(1, 1)` thứ hai: ô 1 vừa bị chiếm nên chuỗi
 ### Bài liên quan (cùng tag)
 
 - [2043. Simple Bank System](#p2043) (Array, Design, Hash Table, Simulation)
+- [3242. Design Neighbor Sum Service](#p3242) (Array, Design, Hash Table, Simulation)
 - [380. Insert Delete GetRandom O(1)](#p0380) (Array, Design, Hash Table)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Array, Design, Hash Table)
 - [705. Design HashSet](#p0705) (Array, Design, Hash Table)
 - [706. Design HashMap](#p0706) (Array, Design, Hash Table)
-- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table)
 
 ---
 
@@ -5340,3 +5342,164 @@ flowchart TD
 - [355. Design Twitter](#p0355) (Design, Hash Table)
 - [380. Insert Delete GetRandom O(1)](#p0380) (Design, Hash Table)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) (Design, Hash Table)
+
+---
+
+## <a id="p3242"></a>3242. Design Neighbor Sum Service
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Design, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/design-neighbor-sum-service/) · [Lời giải 4 ngôn ngữ](../../easy/3242-design-neighbor-sum-service/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp nhận lưới vuông `n x n` chứa mỗi số từ `0` tới `n² - 1` đúng một lần. Với một giá trị cho trước, trả về tổng các ô kề cạnh (trên, dưới, trái, phải) hoặc tổng các ô kề chéo của ô chứa giá trị đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần hỏi, quét cả lưới để tìm ô chứa giá trị: O(n²) mỗi truy vấn.
+- **Quan sát:** các giá trị khác nhau, nên mỗi giá trị ứng với **đúng một ô**. Ghi lại vị trí một lần trong hàm khởi tạo, sau đó mỗi truy vấn chỉ là tra cứu O(1) rồi cộng tối đa 4 ô.
+- Vì giá trị nằm trong `0..n²-1`, có thể dùng mảng thay cho bảng băm; ở đây dùng bảng băm cho dễ đọc.
+- Phần còn lại là kỹ thuật quen thuộc: mảng **độ lệch hướng** và kiểm tra ô có nằm trong lưới không.
+
+### Kiến thức cần có trước
+
+- Bảng băm ánh xạ giá trị → vị trí.
+- Duyệt hàng xóm trong lưới bằng mảng độ lệch `(di, dj)` ([289. Game of Life](12-ma-tran-khoang-mo-phong.md#p0289)).
+
+### Ý tưởng và sơ đồ
+
+Lưới `[[0,1,2],[3,4,5],[6,7,8]]`, truy vấn với giá trị 4 (ở ô `(1, 1)`):
+
+```mermaid
+flowchart LR
+    V["Giá trị 4"] --> P["pos[4] = (1, 1)"]
+    P --> A["Kề cạnh: 1 + 7 + 3 + 5 = 16"]
+    P --> D["Kề chéo: 0 + 2 + 6 + 8 = 16"]
+```
+
+Với giá trị 8 ở góc `(2, 2)`, chỉ ô chéo `(1, 1)` nằm trong lưới, nên tổng chéo là 4.
+
+```mermaid
+flowchart TD
+    Q["Truy vấn value"] --> L["(i, j) = pos[value]"]
+    L --> F["Với mỗi độ lệch (di, dj)"]
+    F --> C{"(i+di, j+dj) nằm trong lưới?"}
+    C -- "Có" --> S["Cộng grid[i+di][j+dj]"]
+    C -- "Không" --> K["Bỏ qua"]
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo: lưu lưới và ghi `pos[giá trị] = (hàng, cột)` cho mọi ô.
+2. `adjacentSum`: cộng các ô hợp lệ tại độ lệch `(-1,0), (1,0), (0,-1), (0,1)`.
+3. `diagonalSum`: như trên với `(-1,-1), (-1,1), (1,-1), (1,1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) cho khởi tạo, O(1) cho mỗi truy vấn.
+- **Bộ nhớ:** O(n²) cho bảng vị trí.
+
+### Sau bài này bạn nên biết
+
+- Bài thiết kế thường xoay quanh câu hỏi: **tính trước gì trong hàm khởi tạo** để truy vấn nhanh.
+- Mảng độ lệch hướng giúp code ngắn và tránh lỗi sao chép; dùng chung một hàm cho hai loại hàng xóm.
+- Luôn kiểm tra biên khi lấy hàng xóm ở cạnh và góc lưới.
+
+### Bài nâng cao gợi ý
+
+- [289. Game of Life](12-ma-tran-khoang-mo-phong.md#p0289): đếm hàng xóm cả kề cạnh lẫn kề chéo cho mọi ô.
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314): tổng một vùng quanh mỗi ô, dùng tổng tiền tố hai chiều.
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): bài thiết kế với tiền xử lý để trả lời tổng hình chữ nhật trong O(1).
+
+### Bài liên quan (cùng tag)
+
+- [1275. Find Winner on a Tic Tac Toe Game](12-ma-tran-khoang-mo-phong.md#p1275) (Array, Hash Table, Matrix, Simulation)
+- [2043. Simple Bank System](#p2043) (Array, Design, Hash Table, Simulation)
+- [2352. Equal Row and Column Pairs](12-ma-tran-khoang-mo-phong.md#p2352) (Array, Hash Table, Matrix, Simulation)
+- [2502. Design Memory Allocator](#p2502) (Array, Design, Hash Table, Simulation)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+
+---
+
+## <a id="p3275"></a>3275. K-th Nearest Obstacle Queries
+
+**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-nearest-obstacle-queries/) · [Lời giải 4 ngôn ngữ](../../medium/3275-k-th-nearest-obstacle-queries/)
+
+### Bài toán hỏi gì
+
+Các vật cản lần lượt được đặt vào mặt phẳng tại những điểm khác nhau. Sau mỗi lần đặt, cho biết khoảng cách Manhattan `|x| + |y|` từ gốc tọa độ đến vật cản gần thứ `k`, hoặc `-1` nếu chưa đủ `k` vật cản.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sau mỗi truy vấn, sắp xếp lại toàn bộ khoảng cách rồi lấy phần tử thứ `k`. Với `q` tới 2·10^5, chi phí O(q² log q) là quá lớn.
+- **Câu hỏi then chốt:** khi các giá trị chỉ được **thêm vào** và không bao giờ bị xóa, ta thực sự cần nhớ những gì để trả lời "phần tử nhỏ thứ k"? Chỉ cần `k` giá trị nhỏ nhất. Một khoảng cách đã lớn hơn `k` giá trị khác thì mãi mãi lớn hơn chúng, không bao giờ quay lại vị trí thứ `k` được.
+- Trong `k` giá trị nhỏ nhất ấy, đáp án là **giá trị lớn nhất**. Cấu trúc giữ được "lớn nhất" và cho phép thay nó nhanh chính là **max-heap kích thước k**.
+- Khi có khoảng cách mới `d`: nếu heap chưa đủ `k`, thêm vào; nếu `d` nhỏ hơn đỉnh, đỉnh bị loại (nó giờ là nhỏ thứ `k + 1`) và `d` vào thay; nếu không, bỏ qua `d`.
+
+### Kiến thức cần có trước
+
+- Heap (hàng đợi ưu tiên): thêm và lấy đỉnh O(log k). Python chỉ có min-heap nên lưu số âm; C# dùng `PriorityQueue` với độ ưu tiên `-d`; JS/TS tự viết heap.
+- Bài kinh điển "phần tử lớn thứ k": [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215).
+- Khoảng cách Manhattan.
+
+### Ý tưởng và sơ đồ
+
+Với truy vấn `[1,2], [3,4], [2,3], [-3,0]` và `k = 2` (khoảng cách 3, 7, 5, 3):
+
+```mermaid
+flowchart LR
+    Q1["d = 3<br/>heap {3}<br/>chưa đủ k → -1"] --> Q2["d = 7<br/>heap {7, 3}<br/>đỉnh 7"]
+    Q2 --> Q3["d = 5 < 7<br/>bỏ 7, thêm 5<br/>heap {5, 3} → 5"]
+    Q3 --> Q4["d = 3 < 5<br/>bỏ 5, thêm 3<br/>heap {3, 3} → 3"]
+    Q4 --> R(["[-1, 7, 5, 3]"])
+```
+
+Quyết định tại mỗi truy vấn:
+
+```mermaid
+flowchart TD
+    D["d = |x| + |y|"] --> A{"heap có ít hơn k phần tử?"}
+    A -- "Có" --> P["Thêm d"]
+    A -- "Không" --> B{"d < đỉnh heap?"}
+    B -- "Có" --> R["Thay đỉnh bằng d"]
+    B -- "Không" --> S["Bỏ qua d"]
+    P --> O{"heap đủ k?"}
+    R --> O
+    S --> O
+    O -- "Có" --> T["Ghi đỉnh heap"]
+    O -- "Không" --> U["Ghi -1"]
+```
+
+### Các bước giải
+
+1. Tạo max-heap rỗng.
+2. Với mỗi truy vấn, tính `d = |x| + |y|`.
+3. Nếu heap có ít hơn `k` phần tử, thêm `d`; ngược lại, nếu `d` nhỏ hơn đỉnh thì thay đỉnh bằng `d`.
+4. Ghi đỉnh heap nếu heap có đủ `k` phần tử, ngược lại ghi `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(q log k), mỗi truy vấn tốn nhiều nhất một thao tác heap.
+- **Bộ nhớ:** O(k) ngoài kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"k nhỏ nhất dùng max-heap, k lớn nhất dùng min-heap"**: nghe ngược nhưng hợp lý, vì đỉnh heap là phần tử **biên** cần bị loại đầu tiên.
+- Dữ liệu chỉ thêm, không xóa, cho phép vứt bỏ vĩnh viễn những gì đã vượt khỏi top k.
+- Dùng thao tác "thay đỉnh" (`heapreplace`, `DequeueEnqueue`) gộp lấy ra và thêm vào thành một lần sàng, nhanh hơn hai thao tác riêng.
+- Tọa độ tới 10^9 nên khoảng cách tới 2·10^9: vẫn vừa số nguyên 32 bit có dấu, nhưng chỉ vừa sát; cộng thêm gì nữa là phải dùng 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [703. Kth Largest Element in a Stream](#p0703): cùng mẫu heap kích thước k trên luồng dữ liệu.
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973): k điểm gần gốc nhất theo khoảng cách Euclid.
+- [295. Find Median from Data Stream](#p0295): hai heap để giữ trung vị khi dữ liệu liên tục được thêm.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Heap (Priority Queue))
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue))
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Heap (Priority Queue))
+- [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue))
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue))
+- [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373) (Array, Heap (Priority Queue))

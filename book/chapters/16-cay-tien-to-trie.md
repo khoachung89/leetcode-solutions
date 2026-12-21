@@ -1868,8 +1868,8 @@ flowchart TD
 - [1948. Delete Duplicate Folders in System](#p1948) (Array, Hash Function, Hash Table, Trie)
 - [3042. Count Prefix and Suffix Pairs I](#p3042) (Array, Hash Function, Rolling Hash, Trie)
 - [3045. Count Prefix and Suffix Pairs II](#p3045) (Array, Hash Function, Rolling Hash, Trie)
+- [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Array, Hash Function, Rolling Hash, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
 
 ---
 
@@ -2108,11 +2108,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [3045. Count Prefix and Suffix Pairs II](#p3045) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
+- [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
+- [3292. Minimum Number of Valid Strings to Form Target II](04-xu-ly-chuoi.md#p3292) (Array, Hash Function, Rolling Hash, String, String Matching)
 - [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214) (Hash Function, Rolling Hash, String, String Matching)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Function, String, Trie)
 - [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (Array, String, String Matching, Trie)
-- [1316. Distinct Echo Substrings](04-xu-ly-chuoi.md#p1316) (Hash Function, Rolling Hash, String, Trie)
-- [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392) (Hash Function, Rolling Hash, String, String Matching)
 
 ---
 
@@ -2197,11 +2197,11 @@ Cộng `ends` trong lúc đi và chỉ tăng `ends` sau khi đi xong đảm bả
 ### Bài liên quan (cùng tag)
 
 - [3042. Count Prefix and Suffix Pairs I](#p3042) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
+- [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
 - [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
 - [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
 - [2223. Sum of Scores of Built Strings](04-xu-ly-chuoi.md#p2223) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
 - [3006. Find Beautiful Indices in the Given Array I](04-xu-ly-chuoi.md#p3006) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
-- [3008. Find Beautiful Indices in the Given Array II](04-xu-ly-chuoi.md#p3008) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
 
 ---
 

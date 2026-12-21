@@ -140,6 +140,10 @@ flowchart TD
 | 2972 | [Count the Number of Incremovable Subarrays II](#p2972) | Khó | Increasing prefix and suffix with two pointers |
 | 3132 | [Find the Integer Added to Array II](#p3132) | Trung bình | Sorting plus subsequence check for three candidates |
 | 3186 | [Maximum Total Damage With Spell Casting](#p3186) | Trung bình | Sort distinct values, DP with a lagging pointer |
+| 3239 | [Minimum Number of Flips to Make Binary Grid Palindromic I](#p3239) | Trung bình | Count mismatched mirror pairs for rows and for columns, take the smaller |
+| 3240 | [Minimum Number of Flips to Make Binary Grid Palindromic II](#p3240) | Trung bình | Mirror groups of four, then fix the middle row/column pairs for the count mod 4 |
+| 3302 | [Find the Lexicographically Smallest Valid Sequence](#p3302) | Trung bình | Suffix match table plus greedy with one mismatch |
+| 3316 | [Find Maximum Removals From Source String](#p3316) | Trung bình | Subsequence DP over source with removal counts |
 
 ---
 
@@ -5266,10 +5270,10 @@ flowchart LR
 
 - [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, String, String Matching, Trie)
 - [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, String, String Matching, Trie)
+- [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Array, String, String Matching, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, String Matching, Two Pointers)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
 
 ---
 
@@ -5754,12 +5758,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3218. Minimum Cost for Cutting Cake I](10-quy-hoach-dong.md#p3218) (Array, Dynamic Programming, Greedy, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
 - [42. Trapping Rain Water](#p0042) (Array, Dynamic Programming, Two Pointers)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
 - [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
-- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
 
 ---
 
@@ -8268,3 +8272,335 @@ flowchart TD
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
 - [923. 3Sum With Multiplicity](#p0923) (Array, Counting, Hash Table, Sorting, Two Pointers)
+
+---
+
+## <a id="p3239"></a>3239. Minimum Number of Flips to Make Binary Grid Palindromic I
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-flips-to-make-binary-grid-palindromic-i/) · [Lời giải 4 ngôn ngữ](../../medium/3239-minimum-number-of-flips-to-make-binary-grid-palindromic-i/)
+
+### Bài toán hỏi gì
+
+Cho một lưới 0/1. Lật ít ô nhất sao cho **mọi hàng** đều đối xứng (đọc xuôi ngược như nhau), **hoặc** sao cho **mọi cột** đều đối xứng. Chỉ cần đạt một trong hai mục tiêu.
+
+### Cách nghĩ
+
+- Chữ "hoặc" là gợi ý quan trọng: hai mục tiêu **độc lập**, nên tính chi phí của từng mục tiêu rồi lấy cái nhỏ hơn.
+- Với mục tiêu "mọi hàng đối xứng": ô `(i, j)` phải bằng ô `(i, n-1-j)`. Các cặp như vậy không dùng chung ô nào, nên mỗi cặp khác nhau tốn **đúng một** lần lật (lật một trong hai ô), cặp giống nhau tốn 0. Không có lựa chọn nào ảnh hưởng tới cặp khác, nên tham lam từng cặp là tối ưu.
+- Mục tiêu "mọi cột đối xứng" làm tương tự với cặp `(i, j)` và `(m-1-i, j)`.
+- Ô nằm chính giữa một hàng có độ dài lẻ tự đối xứng với chính nó, không tốn gì.
+
+### Kiến thức cần có trước
+
+- Kiểm tra chuỗi đối xứng bằng hai con trỏ ([125. Valid Palindrome](#p0125)).
+- Duyệt mảng hai chiều theo hàng và theo cột.
+
+### Ý tưởng và sơ đồ
+
+Với lưới `[[1,0,0],[0,0,0],[0,0,1]]`:
+
+```mermaid
+flowchart LR
+    G["Lưới 3 x 3"] --> R["Theo hàng:<br/>hàng 0: (1,0) khác → 1<br/>hàng 1: (0,0) → 0<br/>hàng 2: (0,1) khác → 1<br/>tổng 2"]
+    G --> C["Theo cột:<br/>cột 0: (1,0) khác → 1<br/>cột 1: (0,0) → 0<br/>cột 2: (0,1) khác → 1<br/>tổng 2"]
+    R --> M(["min(2, 2) = 2"])
+    C --> M
+```
+
+Hai con trỏ trên một hàng:
+
+```mermaid
+flowchart TD
+    S["j = 0, k = n - 1"] --> Q{"j < k?"}
+    Q -- "Không" --> E(["Hết hàng"])
+    Q -- "Có" --> D{"grid[i][j] khác grid[i][k]?"}
+    D -- "Có" --> A["chi phí + 1"] --> N["j + 1, k - 1"]
+    D -- "Không" --> N
+    N --> Q
+```
+
+### Các bước giải
+
+1. Đếm số cặp đối xứng khác nhau trên tất cả các hàng: `rowCost`.
+2. Đếm số cặp đối xứng khác nhau trên tất cả các cột: `colCost`.
+3. Trả về `min(rowCost, colCost)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô được xem tối đa hai lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi các ràng buộc chia thành **các nhóm rời nhau**, tối ưu từng nhóm riêng là tối ưu toàn cục.
+- "Mục tiêu A hoặc mục tiêu B" thường có nghĩa là tính riêng hai chi phí rồi lấy min.
+- Bài tiếp theo ([3240. Minimum Number of Flips to Make Binary Grid Palindromic II](#p3240)) đòi **cả hàng lẫn cột** cùng lúc, khi đó các nhóm có 4 ô và xuất hiện thêm điều kiện về tổng.
+
+### Bài nâng cao gợi ý
+
+- [3240. Minimum Number of Flips to Make Binary Grid Palindromic II](#p3240): phiên bản khó hơn, các nhóm gồm 4 ô và thêm ràng buộc chia hết cho 4.
+- [2697. Lexicographically Smallest Palindrome](#p2697): cũng xử lý từng cặp đối xứng độc lập, nhưng tối ưu thứ tự từ điển.
+- [1328. Break a Palindrome](04-xu-ly-chuoi.md#p1328): suy luận trên cặp đối xứng theo chiều ngược lại.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](#p0832) (Array, Matrix, Two Pointers)
+- [1861. Rotating the Box](12-ma-tran-khoang-mo-phong.md#p1861) (Array, Matrix, Two Pointers)
+- [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Matrix, Two Pointers)
+- [3240. Minimum Number of Flips to Make Binary Grid Palindromic II](#p3240) (Array, Matrix, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+
+---
+
+## <a id="p3240"></a>3240. Minimum Number of Flips to Make Binary Grid Palindromic II
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-flips-to-make-binary-grid-palindromic-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3240-minimum-number-of-flips-to-make-binary-grid-palindromic-ii/)
+
+### Bài toán hỏi gì
+
+Cho một lưới 0/1. Lật ít ô nhất sao cho **mọi hàng và mọi cột** đều đối xứng, đồng thời tổng số ô bằng 1 trong cả lưới **chia hết cho 4**.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách lật là 2^(m·n), không thể. Cần hiểu cấu trúc của lưới "đối xứng cả hai chiều".
+- **Quan sát 1, chia nhóm:** khi cả hàng và cột đối xứng, ô `(i, j)` phải bằng ba ô gương của nó: `(i, n-1-j)`, `(m-1-i, j)`, `(m-1-i, n-1-j)`. Lưới tách thành các nhóm rời nhau:
+  - **nhóm 4 ô** ở bốn góc phần tư;
+  - **ô trung tâm** (khi cả m và n lẻ), đứng một mình;
+  - **các cặp 2 ô** trên hàng giữa (m lẻ) và cột giữa (n lẻ).
+- **Quan sát 2, nhóm 4 ô không ảnh hưởng tới điều kiện chia hết:** nhóm 4 ô hoặc toàn 0 hoặc toàn 1, đóng góp 0 hoặc 4 số 1. Vậy chỉ cần chọn rẻ nhất: `min(số1, 4 - số1)`.
+- **Ô trung tâm** đóng góp 0 hoặc 1. Nếu là 1 thì tổng lẻ, không thể chia hết cho 4 (mọi nhóm khác đóng góp số chẵn). Vậy ô trung tâm **bắt buộc là 0**.
+- **Các cặp ở hàng/cột giữa** đóng góp 0 hoặc 2. Đây là chỗ duy nhất quyết định tổng mod 4. Gọi `diff` là số cặp đang lệch (một 0 một 1) và `ones` là số ô 1 trong các cặp đã là `11`.
+  - Mỗi cặp lệch tốn đúng 1 lần lật, và ta **tự do chọn** biến nó thành `00` hay `11`. Nếu `diff > 0`, luôn chọn được sao cho tổng chia hết cho 4 mà không tốn thêm: chi phí `diff`.
+  - Nếu `diff = 0` và `ones % 4 == 2`, phải phá một cặp `11` thành `00`: thêm 2 lần lật.
+
+### Kiến thức cần có trước
+
+- Bài nền [3239. Minimum Number of Flips to Make Binary Grid Palindromic I](#p3239): chia lưới thành các cặp đối xứng độc lập.
+- Lập luận theo số dư (mod 2, mod 4).
+
+### Ý tưởng và sơ đồ
+
+Phân loại ô trong lưới 3 x 3 (m, n đều lẻ):
+
+```mermaid
+flowchart TD
+    G["Lưới 3 x 3"] --> F["Nhóm 4 ô: bốn góc<br/>(0,0) (0,2) (2,0) (2,2)<br/>góp 0 hoặc 4 số 1"]
+    G --> P["Cặp ở hàng giữa: (1,0)-(1,2)<br/>cặp ở cột giữa: (0,1)-(2,1)<br/>mỗi cặp góp 0 hoặc 2"]
+    G --> C["Ô trung tâm (1,1)<br/>bắt buộc bằng 0"]
+```
+
+Ví dụ `[[1,0,0],[0,1,0],[0,0,1]]`: bốn góc có hai số 1, tốn 2 lần lật; ô trung tâm là 1, tốn 1; các cặp giữa đều là `00`. Tổng 3.
+
+Quyết định cho các cặp ở hàng/cột giữa:
+
+```mermaid
+flowchart TD
+    S["Đếm diff (cặp lệch) và ones (số 1 trong các cặp 11)"] --> Q{"diff > 0?"}
+    Q -- "Có" --> A(["Cộng diff: mỗi cặp lệch chọn 00 hoặc 11<br/>để tổng chia hết cho 4"])
+    Q -- "Không" --> Q2{"ones % 4 == 2?"}
+    Q2 -- "Có" --> B(["Cộng 2: biến một cặp 11 thành 00"])
+    Q2 -- "Không" --> C(["Cộng 0"])
+```
+
+### Các bước giải
+
+1. Với mỗi nhóm 4 ô, đếm số 1 và cộng `min(số1, 4 - số1)`.
+2. Nếu m và n đều lẻ, cộng giá trị ô trung tâm.
+3. Duyệt các cặp trên hàng giữa (m lẻ) và cột giữa (n lẻ): đếm `diff` và `ones`.
+4. Nếu `diff > 0` cộng `diff`; ngược lại nếu `ones % 4 == 2` cộng 2.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô thuộc đúng một nhóm.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi có ràng buộc toàn cục (tổng chia hết cho 4), hãy xem **mỗi nhóm đóng góp gì theo modulo**. Phần lớn nhóm thường "trung lập", chỉ vài nhóm quyết định số dư.
+- Một lựa chọn **tự do không tốn thêm chi phí** (cặp lệch chọn 00 hay 11) là "van điều chỉnh" để sửa ràng buộc toàn cục.
+- Đừng quên các trường hợp suy biến: lưới một hàng, một cột, hoặc chỉ một ô.
+
+### Bài nâng cao gợi ý
+
+- [3239. Minimum Number of Flips to Make Binary Grid Palindromic I](#p3239): phiên bản nhẹ, chỉ hàng hoặc chỉ cột.
+- [1400. Construct K Palindrome Strings](04-xu-ly-chuoi.md#p1400): lập luận theo tính chẵn lẻ của số đếm để quyết định có xây được đối xứng hay không.
+- [2697. Lexicographically Smallest Palindrome](#p2697): xử lý từng cặp đối xứng độc lập.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](#p0832) (Array, Matrix, Two Pointers)
+- [1861. Rotating the Box](12-ma-tran-khoang-mo-phong.md#p1861) (Array, Matrix, Two Pointers)
+- [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Matrix, Two Pointers)
+- [3239. Minimum Number of Flips to Make Binary Grid Palindromic I](#p3239) (Array, Matrix, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+
+---
+
+## <a id="p3302"></a>3302. Find the Lexicographically Smallest Valid Sequence
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-lexicographically-smallest-valid-sequence/) · [Lời giải 4 ngôn ngữ](../../medium/3302-find-the-lexicographically-smallest-valid-sequence/)
+
+### Bài toán hỏi gì
+
+Chọn `len(word2)` chỉ số tăng dần trong `word1` sao cho các ký tự tại đó ghép lại thành `word2`, được phép sai khác ở **tối đa một** vị trí. Trả về dãy chỉ số nhỏ nhất theo thứ tự từ điển, hoặc mảng rỗng nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi tổ hợp chỉ số, hoặc thử từng vị trí sai khác rồi kiểm tra dãy con, O(n · m) hay tệ hơn, không đạt với `n` tới 3·10^5.
+- **Nhỏ nhất theo từ điển = tham lam từ trái:** muốn dãy chỉ số nhỏ nhất, mỗi chỉ số phải nhỏ nhất có thể, chọn lần lượt từ trái sang phải, *miễn là vẫn còn hoàn thành được phần còn lại*.
+- **Hai loại lựa chọn tại vị trí `i`** khi đang cần `word2[j]`:
+  - `word1[i] == word2[j]`: lấy luôn. Không tốn lượt sai khác, và lấy sớm không bao giờ làm hỏng phần sau.
+  - Khác nhau: có thể lấy `i` bằng cách dùng lượt sai khác duy nhất, nhưng chỉ khi **phần còn lại `word2[j+1..]` vẫn khớp chính xác** được trong `word1[i+1..]`.
+- **Câu hỏi then chốt:** làm sao kiểm tra "phần đuôi của `word2` có là dãy con của `word1[i+1..]` không" trong O(1)? Tính trước từ phải sang trái mảng `suf[i]` = độ dài đuôi dài nhất của `word2` là dãy con của `word1[i..]` (khớp tham lam từ cuối). Điều kiện dùng lượt sai khác tại `i` là `suf[i + 1] >= m - j - 1`.
+- Dùng lượt sai khác ở vị trí sớm nhất có thể cho chỉ số nhỏ hơn mọi lựa chọn muộn hơn, nên tham lam là đúng.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng hai con trỏ: [392. Is Subsequence](#p0392).
+- Mảng hậu tố tính trước để trả lời câu hỏi "phần còn lại có làm được không".
+- Thứ tự từ điển của dãy số và lý do tham lam từ trái.
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi vị trí `i` của `word1`:
+
+```mermaid
+flowchart TD
+    I["Vị trí i, cần word2[j]"] --> A{"word1[i] == word2[j]?"}
+    A -- "Có" --> T["Lấy i, j += 1"]
+    A -- "Không" --> B{"Chưa dùng sai khác<br/>và suf[i+1] >= m - j - 1?"}
+    B -- "Có" --> U["Lấy i, dùng sai khác, j += 1"]
+    B -- "Không" --> S["Bỏ qua i"]
+    T --> N["i += 1"]
+    U --> N
+    S --> N
+```
+
+Ví dụ `word1 = "bacdc"`, `word2 = "abc"`. Khớp `"abc"` từ cuối trên `word1` cho `suf = [2, 1, 1, 1, 1, 0]`: chẳng hạn `suf[1] = 1` vì trong `"acdc"` chỉ đuôi `"c"` khớp được (không có `b`).
+
+```mermaid
+flowchart LR
+    A["i = 0 'b', cần 'a'<br/>suf[1] = 1 < 2: bỏ qua"] --> B["i = 1 'a', cần 'a'<br/>khớp: lấy 1"]
+    B --> C["i = 2 'c', cần 'b'<br/>suf[3] = 1 >= 1: dùng sai khác, lấy 2"]
+    C --> D["i = 3 'd', cần 'c'<br/>đã dùng sai khác: bỏ qua"]
+    D --> E["i = 4 'c', cần 'c'<br/>khớp: lấy 4"]
+    E --> R(["Kết quả [1, 2, 4]"])
+```
+
+Tại `i = 0` không được dùng sai khác vì sau đó phải khớp chính xác `"bc"` trong `"acdc"`, điều không thể. Mảng `suf` phát hiện điều này ngay mà không cần thử.
+
+### Các bước giải
+
+1. Từ phải sang trái, khớp tham lam `word2` từ cuối để có `suf[i]` cho mọi `i`, với `suf[n] = 0`.
+2. Từ trái sang phải với `j = 0`, `used = false`: khớp thì lấy; khác nhau mà chưa dùng sai khác và `suf[i + 1] >= m - j - 1` thì lấy và đánh dấu đã dùng.
+3. Dừng khi `j == m`.
+4. Trả về dãy chỉ số nếu đã đặt đủ `m` ký tự, ngược lại trả mảng rỗng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt quét.
+- **Bộ nhớ:** O(n) cho mảng `suf`.
+
+### Sau bài này bạn nên biết
+
+- Bài "nhỏ nhất theo từ điển" thường là **tham lam từ trái kèm kiểm tra khả thi** cho phần còn lại.
+- Kiểm tra khả thi O(1) nhờ mảng hậu tố tính trước là mẫu rất mạnh; nó cũng xuất hiện ở các bài xoá đoạn con để giữ dãy con.
+- Ưu tiên khớp chính xác trước, chỉ "tiêu" lượt sai khác khi thật sự giúp chỉ số nhỏ hơn và vẫn hoàn thành được.
+- Tự lần ví dụ bằng tay để bắt lỗi chỉ số lệch một ở `suf[i + 1]`.
+
+### Bài nâng cao gợi ý
+
+- [2565. Subsequence With the Minimum Score](#p2565): dùng cặp mảng tiền tố và hậu tố khớp dãy con, gần nhất với kỹ thuật ở đây.
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): kiểm tra nhiều dãy con cùng lúc.
+- [392. Is Subsequence](#p0392): nền tảng hai con trỏ cho kiểm tra dãy con.
+
+### Bài liên quan (cùng tag)
+
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Dynamic Programming, Greedy, String, Two Pointers)
+- [2472. Maximum Number of Non-overlapping Palindrome Substrings](10-quy-hoach-dong.md#p2472) (Dynamic Programming, Greedy, String, Two Pointers)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (Dynamic Programming, String, Two Pointers)
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
+- [392. Is Subsequence](#p0392) (Dynamic Programming, String, Two Pointers)
+- [466. Count The Repetitions](#p0466) (Dynamic Programming, String, Two Pointers)
+
+---
+
+## <a id="p3316"></a>3316. Find Maximum Removals From Source String
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/find-maximum-removals-from-source-string/) · [Lời giải 4 ngôn ngữ](../../medium/3316-find-maximum-removals-from-source-string/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi `source`, chuỗi `pattern` (là dãy con của `source`) và danh sách các vị trí được phép xóa. Mỗi thao tác xóa một ký tự ở vị trí được phép, với điều kiện sau mỗi lần xóa `pattern` vẫn là dãy con của phần còn lại. Hỏi xóa được nhiều nhất bao nhiêu ký tự.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con các vị trí xóa: 2^n, không thể. Hoặc tìm kiếm nhị phân số lần xóa như bài cũ [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898), nhưng ở đây ta được **chọn** vị trí nào để xóa chứ không phải xóa theo thứ tự cho sẵn.
+- **Đảo góc nhìn:** thay vì chọn cái để xóa, hãy chọn cái để **giữ**. Ta giữ một cách nhúng `pattern` vào `source` (mỗi ký tự của mẫu ứng với một vị trí). Mọi vị trí được phép xóa mà **không** nằm trong cách nhúng đó đều xóa được hết, và thứ tự xóa không quan trọng.
+- Vậy bài toán thành: tìm cách nhúng `pattern` dùng **ít vị trí-được-phép-xóa nhất**, tức để lại nhiều vị trí-được-xóa nhất.
+- Đây là quy hoạch động dãy con quen thuộc: `dp[j]` = số vị trí xóa được nhiều nhất trong phần đã duyệt của `source`, khi phần đó đã khớp `j` ký tự đầu của mẫu.
+- Với ký tự `source[i]` (đặt `t = 1` nếu xóa được, ngược lại 0): **không dùng** nó cho mẫu thì `dp[j] + t`; **dùng** nó làm `pattern[j-1]` (nếu trùng) thì `dp[j-1]`.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng hai con trỏ ([392. Is Subsequence](#p0392)).
+- Quy hoạch động trên hai chuỗi kiểu [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143), và cách nén về một mảng bằng duyệt `j` từ phải sang trái.
+
+### Ý tưởng và sơ đồ
+
+Chuyển trạng thái tại mỗi ký tự `source[i]`:
+
+```mermaid
+flowchart TD
+    S["dp[j] trước khi xét source[i]"] --> A["Không dùng source[i]<br/>dp[j] + t (xóa nó nếu được)"]
+    S --> Q{"source[i] = pattern[j-1] ?"}
+    Q -- "Có" --> B["Dùng source[i] làm pattern[j-1]<br/>lấy dp[j-1] cũ"]
+    A --> M(["dp[j] mới = max của các lựa chọn"])
+    B --> M
+```
+
+Ví dụ `source = "bcda"`, `pattern = "d"`, được xóa vị trí 0 và 3:
+
+```mermaid
+flowchart LR
+    I0["i = 0, b, t = 1<br/>dp = [1, -inf]"] --> I1["i = 1, c, t = 0<br/>dp = [1, -inf]"]
+    I1 --> I2["i = 2, d, t = 0<br/>dp = [1, 1]"]
+    I2 --> I3["i = 3, a, t = 1<br/>dp = [2, 2]"]
+    I3 --> R(["dp[1] = 2: xóa cả b và a"])
+```
+
+### Các bước giải
+
+1. Đánh dấu các vị trí được phép xóa.
+2. `dp[0] = 0`, `dp[j] = -vô cùng` với `j > 0`.
+3. Với mỗi `i`, duyệt `j = m .. 1`: `skip = dp[j] + t`; nếu `source[i] == pattern[j-1]` thì `dp[j] = max(skip, dp[j-1])`, ngược lại `dp[j] = skip`. Sau đó `dp[0] += t`.
+4. Trả về `dp[m]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m).
+- **Bộ nhớ:** O(n + m).
+
+### Sau bài này bạn nên biết
+
+- "Xóa nhiều nhất mà vẫn giữ tính chất" thường tương đương "giữ ít nhất để thỏa tính chất": hãy chọn góc dễ mô hình hơn.
+- Ràng buộc "sau mỗi lần xóa" là đánh lạc hướng: nếu trạng thái cuối hợp lệ thì mọi trạng thái trung gian cũng hợp lệ vì chúng chứa nhiều ký tự hơn.
+- Nén DP hai chiều về một chiều: duyệt `j` ngược để `dp[j-1]` vẫn là giá trị của hàng trước.
+- Khởi tạo `-vô cùng` cho trạng thái không đạt được, tránh cộng nhầm.
+
+### Bài nâng cao gợi ý
+
+- [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898): xóa theo thứ tự cho trước, giải bằng tìm kiếm nhị phân và kiểm tra dãy con.
+- [115. Distinct Subsequences](10-quy-hoach-dong.md#p0115): đếm số cách nhúng một chuỗi làm dãy con của chuỗi khác, cùng khung DP.
+- [1143. Longest Common Subsequence](10-quy-hoach-dong.md#p1143): DP dãy con kinh điển trên hai chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Array, Dynamic Programming, Hash Table, String, Two Pointers)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, Hash Table, String)
+- [522. Longest Uncommon Subsequence II](#p0522) (Array, Hash Table, String, Two Pointers)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Dynamic Programming, Hash Table, String)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Hash Table, String)
