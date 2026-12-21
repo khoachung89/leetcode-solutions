@@ -1,0 +1,8 @@
+{
+  "id": 3905,
+  "title": "Multi Source Flood Fill",
+  "slug": "multi-source-flood-fill",
+  "difficulty": "Medium",
+  "tags": ["Array", "Breadth-First Search", "Matrix"],
+  "technique": "Multi-source BFS seeded by decreasing colour"
+}

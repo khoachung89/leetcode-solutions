@@ -1,0 +1,13 @@
+{
+  "function": "sumOfPrimesInRange",
+  "cases": [
+    {"input": [13], "output": 132},
+    {"input": [10], "output": 17},
+    {"input": [8], "output": 0},
+    {"input": [1], "output": 0},
+    {"input": [2], "output": 2},
+    {"input": [1000], "output": 76127},
+    {"input": [120], "output": 1516},
+    {"input": [11], "output": 11}
+  ]
+}

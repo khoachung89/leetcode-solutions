@@ -1,0 +1,13 @@
+{
+  "function": "countGoodIntegersOnPath",
+  "cases": [
+    {"input": [8, 10, "DDDRRR"], "output": 2},
+    {"input": [123456789, 123456790, "DDRRDR"], "output": 1},
+    {"input": [1288561398769758, 1288561398769758, "RRRDDD"], "output": 0},
+    {"input": [1, 1, "RDRDRD"], "output": 1},
+    {"input": [10, 99, "RRRDDD"], "output": 90},
+    {"input": [1000000000000000, 1000000000000000, "DDDRRR"], "output": 0},
+    {"input": [1, 1000000, "DRDRDR"], "output": 219999},
+    {"input": [1, 9000000000000000, "DDDRRR"], "output": 11438999999999}
+  ]
+}

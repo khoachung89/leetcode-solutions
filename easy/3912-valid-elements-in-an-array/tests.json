@@ -1,0 +1,12 @@
+{
+  "function": "findValidElements",
+  "cases": [
+    {"input": [[1, 2, 4, 2, 3, 2]], "output": [1, 2, 4, 3, 2]},
+    {"input": [[5, 5, 5, 5]], "output": [5, 5]},
+    {"input": [[1]], "output": [1]},
+    {"input": [[3, 3]], "output": [3, 3]},
+    {"input": [[1, 2, 3, 4]], "output": [1, 2, 3, 4]},
+    {"input": [[2, 1, 1, 2]], "output": [2, 2]},
+    {"input": [[1, 100, 1]], "output": [1, 100, 1]}
+  ]
+}

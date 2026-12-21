@@ -1,0 +1,8 @@
+{
+  "id": 3917,
+  "title": "Count Indices With Opposite Parity",
+  "slug": "count-indices-with-opposite-parity",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Suffix parity counts"
+}

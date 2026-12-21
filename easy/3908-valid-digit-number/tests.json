@@ -1,0 +1,12 @@
+{
+  "function": "validDigit",
+  "cases": [
+    {"input": [101, 0], "output": true},
+    {"input": [232, 2], "output": false},
+    {"input": [5, 1], "output": false},
+    {"input": [0, 0], "output": false},
+    {"input": [100000, 0], "output": true},
+    {"input": [9, 9], "output": false},
+    {"input": [12345, 5], "output": true}
+  ]
+}

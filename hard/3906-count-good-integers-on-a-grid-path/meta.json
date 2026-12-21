@@ -1,0 +1,8 @@
+{
+  "id": 3906,
+  "title": "Count Good Integers on a Grid Path",
+  "slug": "count-good-integers-on-a-grid-path",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming"],
+  "technique": "Digit DP on the last path digit"
+}

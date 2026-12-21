@@ -1,0 +1,13 @@
+{
+  "function": "sortVowels",
+  "cases": [
+    {"input": ["leetcode"], "output": "leetcedo"},
+    {"input": ["aeiaaioooa"], "output": "aaaaoooiie"},
+    {"input": ["baeiou"], "output": "baeiou"},
+    {"input": ["xyz"], "output": "xyz"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["uoiea"], "output": "uoiea"},
+    {"input": ["bbuubbaa"], "output": "bbuubbaa"},
+    {"input": ["ueue"], "output": "uuee"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3913,
+  "title": "Sort Vowels by Frequency",
+  "slug": "sort-vowels-by-frequency",
+  "difficulty": "Medium",
+  "tags": ["String", "Sorting", "Counting"],
+  "technique": "Count, sort five keys, refill vowel slots"
+}

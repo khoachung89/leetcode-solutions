@@ -1,0 +1,8 @@
+{
+  "id": 3908,
+  "title": "Valid Digit Number",
+  "slug": "valid-digit-number",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Check the decimal string"
+}
