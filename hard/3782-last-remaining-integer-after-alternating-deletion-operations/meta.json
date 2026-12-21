@@ -1,0 +1,8 @@
+{
+  "id": 3782,
+  "title": "Last Remaining Integer After Alternating Deletion Operations",
+  "slug": "last-remaining-integer-after-alternating-deletion-operations",
+  "difficulty": "Hard",
+  "tags": ["Math", "Recursion"],
+  "technique": "Track the survivors as an arithmetic progression"
+}

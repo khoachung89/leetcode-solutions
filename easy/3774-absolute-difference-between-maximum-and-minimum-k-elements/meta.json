@@ -1,0 +1,8 @@
+{
+  "id": 3774,
+  "title": "Absolute Difference Between Maximum and Minimum K Elements",
+  "slug": "absolute-difference-between-maximum-and-minimum-k-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting"],
+  "technique": "Sort, then sum both ends"
+}

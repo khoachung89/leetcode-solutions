@@ -1,0 +1,8 @@
+{
+  "id": 3781,
+  "title": "Maximum Score After Binary Swaps",
+  "slug": "maximum-score-after-binary-swaps",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Greedy with a max-heap over the prefix"
+}

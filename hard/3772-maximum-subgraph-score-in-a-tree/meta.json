@@ -1,0 +1,8 @@
+{
+  "id": 3772,
+  "title": "Maximum Subgraph Score in a Tree",
+  "slug": "maximum-subgraph-score-in-a-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Tree", "Depth-First Search"],
+  "technique": "Tree DP with rerooting"
+}

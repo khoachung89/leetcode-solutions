@@ -1,0 +1,8 @@
+{
+  "id": 3770,
+  "title": "Largest Prime from Consecutive Prime Sum",
+  "slug": "largest-prime-from-consecutive-prime-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Number Theory"],
+  "technique": "Sieve of Eratosthenes plus running prime sum"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3776,
+  "title": "Minimum Moves to Balance Circular Array",
+  "slug": "minimum-moves-to-balance-circular-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy: pull from nearest neighbours outward"
+}
