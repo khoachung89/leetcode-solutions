@@ -1,0 +1,8 @@
+{
+  "id": 3364,
+  "title": "Minimum Positive Sum Subarray",
+  "slug": "minimum-positive-sum-subarray",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sliding Window", "Prefix Sum"],
+  "technique": "Enumerate all subarrays with running sums"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3356,
+  "title": "Zero Array Transformation II",
+  "slug": "zero-array-transformation-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Prefix Sum"],
+  "technique": "Sweep with a difference array, adding queries only when needed"
+}

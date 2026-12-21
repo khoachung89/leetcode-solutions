@@ -1,0 +1,8 @@
+{
+  "id": 3362,
+  "title": "Zero Array Transformation III",
+  "slug": "zero-array-transformation-iii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Greedy", "Sorting", "Heap (Priority Queue)", "Prefix Sum"],
+  "technique": "Sweep with a max-heap of right ends, greedily keeping the farthest-reaching queries"
+}

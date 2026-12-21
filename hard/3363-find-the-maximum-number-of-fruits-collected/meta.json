@@ -1,0 +1,8 @@
+{
+  "id": 3363,
+  "title": "Find the Maximum Number of Fruits Collected",
+  "slug": "find-the-maximum-number-of-fruits-collected",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Diagonal path plus a row-by-row DP for each of the other two children"
+}

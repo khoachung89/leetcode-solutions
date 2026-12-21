@@ -1,0 +1,8 @@
+{
+  "id": 3357,
+  "title": "Minimize the Maximum Adjacent Element Difference",
+  "slug": "minimize-the-maximum-adjacent-element-difference",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Greedy"],
+  "technique": "Binary search on the answer with two fill values fixed by the bound"
+}

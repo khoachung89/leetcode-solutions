@@ -1,0 +1,8 @@
+{
+  "id": 3355,
+  "title": "Zero Array Transformation I",
+  "slug": "zero-array-transformation-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Difference array of query coverage"
+}

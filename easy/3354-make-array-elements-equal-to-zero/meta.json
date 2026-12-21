@@ -1,0 +1,8 @@
+{
+  "id": 3354,
+  "title": "Make Array Elements Equal to Zero",
+  "slug": "make-array-elements-equal-to-zero",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation", "Prefix Sum"],
+  "technique": "Prefix sums: compare the totals on both sides of each zero"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3365,
+  "title": "Rearrange K Substrings to Form Target String",
+  "slug": "rearrange-k-substrings-to-form-target-string",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Sorting"],
+  "technique": "Compare the multisets of fixed-length chunks"
+}
