@@ -1,0 +1,8 @@
+{
+  "id": 3397,
+  "title": "Maximum Number of Distinct Elements After Operations",
+  "slug": "maximum-number-of-distinct-elements-after-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort and greedily take the smallest free value"
+}

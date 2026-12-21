@@ -1,0 +1,8 @@
+{
+  "id": 3389,
+  "title": "Minimum Operations to Make Character Frequencies Equal",
+  "slug": "minimum-operations-to-make-character-frequencies-equal",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Dynamic Programming", "Counting", "Enumeration"],
+  "technique": "Enumerate target frequency, DP over letters with shift-to-next carry"
+}

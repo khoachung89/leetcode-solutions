@@ -1,0 +1,8 @@
+{
+  "id": 3396,
+  "title": "Minimum Number of Operations to Make Elements in Array Distinct",
+  "slug": "minimum-number-of-operations-to-make-elements-in-array-distinct",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Scan from the right for the last duplicate"
+}

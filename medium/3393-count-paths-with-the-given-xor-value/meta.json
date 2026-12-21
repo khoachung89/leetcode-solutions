@@ -1,0 +1,8 @@
+{
+  "id": 3393,
+  "title": "Count Paths With the Given XOR Value",
+  "slug": "count-paths-with-the-given-xor-value",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Matrix"],
+  "technique": "Grid DP over (cell, XOR value)"
+}

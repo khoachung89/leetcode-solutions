@@ -1,0 +1,14 @@
+{
+  "function": "makeStringGood",
+  "cases": [
+    {"input": ["acab"], "output": 1},
+    {"input": ["wddw"], "output": 0},
+    {"input": ["aaabc"], "output": 2},
+    {"input": ["z"], "output": 0},
+    {"input": ["aab"], "output": 1},
+    {"input": ["aaaab"], "output": 1},
+    {"input": ["yzzz"], "output": 1},
+    {"input": ["abbcccddddeeeee"], "output": 4},
+    {"input": ["fcgabibfjaidabggbdbigajbdjajjgadaicegcibjeicbjjdfbibjajdhigfhjhfedcdbjeihfhejbbigcfchgabijfffjhjhbbehbaejhegfahfcjbhadecdgghbchgiecgiegfgdcbccddahjceeacgifjjfcijahiggggbhgadbdhcbfjabajcibfjabdjgcefjfhbbhhhhebcbfehciadifciaiebeifcfdiiifdjddgddihfaaehedjfhffbdbdhdfdhjjahfbbgdhcgfbghgbcccacjhcjjhfciicaabicgddaedeidjfeigcafhjigiciciiahcjaccchjbiafiiihbiaddeabihiabhfjijidehiihidieidhcgbghfbdgbdebcfcechdbghcdcgigfgdffbfafihhagfijeibbdbbeeacecgegciijhfbeacgbeabebjdbebhafigejcaidbceacdeeidehicefaeaaaiid"], "output": 45}
+  ]
+}

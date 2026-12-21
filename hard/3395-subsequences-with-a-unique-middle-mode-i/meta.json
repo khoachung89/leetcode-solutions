@@ -1,0 +1,8 @@
+{
+  "id": 3395,
+  "title": "Subsequences with a Unique Middle Mode I",
+  "slug": "subsequences-with-a-unique-middle-mode-i",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Combinatorics"],
+  "technique": "Fix the middle, count by occurrences of its value with inclusion-exclusion"
+}
