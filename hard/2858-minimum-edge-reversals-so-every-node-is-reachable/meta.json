@@ -1,0 +1,8 @@
+{
+  "id": 2858,
+  "title": "Minimum Edge Reversals So Every Node Is Reachable",
+  "slug": "minimum-edge-reversals-so-every-node-is-reachable",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Depth-First Search", "Breadth-First Search", "Graph Theory"],
+  "technique": "Rerooting DP on a tree with 0/1 edge costs"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2859,
+  "title": "Sum of Values at Indices With K Set Bits",
+  "slug": "sum-of-values-at-indices-with-k-set-bits",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "Popcount of each index"
+}

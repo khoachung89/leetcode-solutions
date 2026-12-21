@@ -1,0 +1,8 @@
+{
+  "id": 2862,
+  "title": "Maximum Element-Sum of a Complete Subset of Indices",
+  "slug": "maximum-element-sum-of-a-complete-subset-of-indices",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Number Theory"],
+  "technique": "Group indices by square-free part (s * j^2)"
+}

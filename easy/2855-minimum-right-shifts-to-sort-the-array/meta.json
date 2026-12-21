@@ -1,0 +1,8 @@
+{
+  "id": 2855,
+  "title": "Minimum Right Shifts to Sort the Array",
+  "slug": "minimum-right-shifts-to-sort-the-array",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Find the single descent of a rotated sorted array"
+}

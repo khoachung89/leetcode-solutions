@@ -1,0 +1,8 @@
+{
+  "id": 2856,
+  "title": "Minimum Array Length After Pair Removals",
+  "slug": "minimum-array-length-after-pair-removals",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Two Pointers", "Binary Search", "Greedy", "Counting"],
+  "technique": "Majority count decides the leftover"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2865,
+  "title": "Beautiful Towers I",
+  "slug": "beautiful-towers-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Monotonic Stack"],
+  "technique": "Try every peak, spread running minimums outward"
+}
