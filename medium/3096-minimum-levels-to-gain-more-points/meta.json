@@ -1,0 +1,8 @@
+{
+  "id": 3096,
+  "title": "Minimum Levels to Gain More Points",
+  "slug": "minimum-levels-to-gain-more-points",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Prefix sum against the total"
+}

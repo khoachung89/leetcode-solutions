@@ -1,0 +1,8 @@
+{
+  "id": 3097,
+  "title": "Shortest Subarray With OR at Least K II",
+  "slug": "shortest-subarray-with-or-at-least-k-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Sliding Window"],
+  "technique": "Sliding window with per-bit counts"
+}

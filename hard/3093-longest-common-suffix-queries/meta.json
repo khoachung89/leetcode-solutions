@@ -1,0 +1,8 @@
+{
+  "id": 3093,
+  "title": "Longest Common Suffix Queries",
+  "slug": "longest-common-suffix-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Trie"],
+  "technique": "Trie of reversed words storing the best index per node"
+}

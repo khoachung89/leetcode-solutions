@@ -1,0 +1,8 @@
+{
+  "id": 3098,
+  "title": "Find the Sum of Subsequence Powers",
+  "slug": "find-the-sum-of-subsequence-powers",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Sorting"],
+  "technique": "Count subsequences with every gap at least d, then take differences"
+}
