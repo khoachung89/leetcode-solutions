@@ -1,0 +1,11 @@
+{
+  "function": "canReach",
+  "cases": [
+    {"input": [[1, 1], [2, 2]], "output": true},
+    {"input": [[4, 5], [6, 6]], "output": false},
+    {"input": [[0, 0], [0, 0]], "output": true},
+    {"input": [[0, 0], [7, 7]], "output": true},
+    {"input": [[0, 0], [0, 1]], "output": false},
+    {"input": [[3, 4], [5, 5]], "output": false}
+  ]
+}

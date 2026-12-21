@@ -1,0 +1,8 @@
+{
+  "id": 3993,
+  "title": "Maximum Value of an Alternating Sequence",
+  "slug": "maximum-value-of-an-alternating-sequence",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy zigzag: +m then -1"
+}

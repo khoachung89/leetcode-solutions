@@ -1,0 +1,8 @@
+{
+  "id": 3989,
+  "title": "Maximum Consistent Columns in a Grid",
+  "slug": "maximum-consistent-columns-in-a-grid",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Longest-chain DP over columns"
+}

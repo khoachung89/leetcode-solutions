@@ -1,0 +1,8 @@
+{
+  "id": 3994,
+  "title": "Minimum Adjacent Swaps to Partition Array",
+  "slug": "minimum-adjacent-swaps-to-partition-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Count inversions of three labels"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3986,
+  "title": "Number of Elapsed Seconds Between Two Times",
+  "slug": "number-of-elapsed-seconds-between-two-times",
+  "difficulty": "Easy",
+  "tags": ["Math", "String"],
+  "technique": "Convert to seconds since midnight"
+}

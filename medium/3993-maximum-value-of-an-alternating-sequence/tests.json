@@ -1,0 +1,12 @@
+{
+  "function": "maximumValue",
+  "cases": [
+    {"input": [4, 3, 5], "output": 12},
+    {"input": [2, 4, 3], "output": 7},
+    {"input": [1, 7, 100], "output": 7},
+    {"input": [3, 10, 1], "output": 11},
+    {"input": [5, 1, 1], "output": 2},
+    {"input": [1000000000, 1000000000, 100000], "output": 50000500000001},
+    {"input": [999999999, 1, 2], "output": 500000001}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3996,
+  "title": "Even Number of Knight Moves",
+  "slug": "even-number-of-knight-moves",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Board colouring parity"
+}

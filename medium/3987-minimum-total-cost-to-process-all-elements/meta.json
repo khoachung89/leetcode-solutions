@@ -1,0 +1,8 @@
+{
+  "id": 3987,
+  "title": "Minimum Total Cost to Process All Elements",
+  "slug": "minimum-total-cost-to-process-all-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Simulation"],
+  "technique": "Count operations from the total, then arithmetic series"
+}
