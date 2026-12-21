@@ -1,0 +1,8 @@
+{
+  "id": 2815,
+  "title": "Max Pair Sum in an Array",
+  "slug": "max-pair-sum-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Bucket by largest digit, keep the best value per bucket"
+}

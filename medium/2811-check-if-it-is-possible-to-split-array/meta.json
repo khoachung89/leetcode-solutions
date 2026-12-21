@@ -1,0 +1,8 @@
+{
+  "id": 2811,
+  "title": "Check if it is Possible to Split Array",
+  "slug": "check-if-it-is-possible-to-split-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy observation: some adjacent pair must reach m"
+}

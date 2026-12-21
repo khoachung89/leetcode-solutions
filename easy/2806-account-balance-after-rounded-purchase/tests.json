@@ -1,0 +1,14 @@
+{
+  "function": "accountBalanceAfterPurchase",
+  "cases": [
+    {"input": [9], "output": 90},
+    {"input": [15], "output": 80},
+    {"input": [10], "output": 90},
+    {"input": [0], "output": 100},
+    {"input": [4], "output": 100},
+    {"input": [5], "output": 90},
+    {"input": [100], "output": 0},
+    {"input": [96], "output": 0},
+    {"input": [94], "output": 10}
+  ]
+}

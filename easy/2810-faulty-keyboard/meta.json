@@ -1,0 +1,8 @@
+{
+  "id": 2810,
+  "title": "Faulty Keyboard",
+  "slug": "faulty-keyboard",
+  "difficulty": "Easy",
+  "tags": ["String", "Simulation"],
+  "technique": "Lazy reversal: double-ended buffer plus a direction flag"
+}

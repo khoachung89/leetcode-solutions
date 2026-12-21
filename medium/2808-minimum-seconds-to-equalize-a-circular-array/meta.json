@@ -1,0 +1,8 @@
+{
+  "id": 2808,
+  "title": "Minimum Seconds to Equalize a Circular Array",
+  "slug": "minimum-seconds-to-equalize-a-circular-array",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Largest circular gap between equal values, halved"
+}

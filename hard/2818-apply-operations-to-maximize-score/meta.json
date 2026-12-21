@@ -1,0 +1,8 @@
+{
+  "id": 2818,
+  "title": "Apply Operations to Maximize Score",
+  "slug": "apply-operations-to-maximize-score",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Stack", "Greedy", "Sorting", "Monotonic Stack", "Number Theory"],
+  "technique": "Prime-factor sieve, monotonic stack for subarray counts, greedy by value with fast power"
+}
