@@ -1,0 +1,8 @@
+{
+  "id": 3867,
+  "title": "Sum of GCD of Formed Pairs",
+  "slug": "sum-of-gcd-of-formed-pairs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Two Pointers", "Sorting", "Simulation", "Number Theory"],
+  "technique": "Running maximum, sort, then two pointers from both ends"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3866,
+  "title": "First Unique Even Element",
+  "slug": "first-unique-even-element",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Count frequencies, then scan in order"
+}

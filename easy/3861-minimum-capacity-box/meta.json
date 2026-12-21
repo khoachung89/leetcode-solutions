@@ -1,0 +1,8 @@
+{
+  "id": 3861,
+  "title": "Minimum Capacity Box",
+  "slug": "minimum-capacity-box",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Single scan keeping the best fitting index"
+}

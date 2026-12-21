@@ -1,0 +1,41 @@
+export function makeParityAlternating(nums: number[]): number[] {
+  const n = nums.length;
+  const fits = (x: number, i: number, start: number): boolean => (x & 1) === (start ^ (i & 1));
+  const costs = [0, 1].map((start) => {
+    let c = 0;
+    for (let i = 0; i < n; i++) if (!fits(nums[i], i, start)) c++;
+    return c;
+  });
+  const best = Math.min(costs[0], costs[1]);
+  let bestRange = Infinity;
+  for (const start of [0, 1]) {
+    if (costs[start] !== best) continue;
+    // Candidate values: the element itself, or x - 1 / x + 1 when it must change.
+    const vals: number[] = [];
+    const owners: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const x = nums[i];
+      if (fits(x, i, start)) {
+        vals.push(x);
+        owners.push(i);
+      } else {
+        vals.push(x - 1, x + 1);
+        owners.push(i, i);
+      }
+    }
+    const order = vals.map((_, idx) => idx).sort((a, b) => vals[a] - vals[b]);
+    const count: number[] = new Array(n).fill(0);
+    let covered = 0;
+    let left = 0;
+    for (const idx of order) {
+      if (count[owners[idx]]++ === 0) covered++;
+      while (covered === n) {
+        const lo = order[left];
+        bestRange = Math.min(bestRange, vals[idx] - vals[lo]);
+        if (--count[owners[lo]] === 0) covered--;
+        left++;
+      }
+    }
+  }
+  return [best, bestRange];
+}

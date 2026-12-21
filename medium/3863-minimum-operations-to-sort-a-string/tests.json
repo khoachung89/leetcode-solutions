@@ -1,0 +1,16 @@
+{
+  "function": "minOperations",
+  "cases": [
+    {"input": ["dog"], "output": 1},
+    {"input": ["card"], "output": 2},
+    {"input": ["gf"], "output": -1},
+    {"input": ["a"], "output": 0},
+    {"input": ["abc"], "output": 0},
+    {"input": ["cba"], "output": 3},
+    {"input": ["dcba"], "output": 3},
+    {"input": ["bab"], "output": 1},
+    {"input": ["cbca"], "output": 2},
+    {"input": ["zza"], "output": 2},
+    {"input": ["bcaa"], "output": 2}
+  ]
+}

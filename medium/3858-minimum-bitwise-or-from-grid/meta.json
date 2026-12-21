@@ -1,0 +1,8 @@
+{
+  "id": 3858,
+  "title": "Minimum Bitwise OR From Grid",
+  "slug": "minimum-bitwise-or-from-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Bit Manipulation", "Matrix"],
+  "technique": "Greedy bit by bit from the highest, keeping a forbidden-bit mask"
+}

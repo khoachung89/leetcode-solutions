@@ -1,0 +1,8 @@
+{
+  "id": 3863,
+  "title": "Minimum Operations to Sort a String",
+  "slug": "minimum-operations-to-sort-a-string",
+  "difficulty": "Medium",
+  "tags": ["String"],
+  "technique": "Case analysis on where the minimum and maximum characters sit"
+}
