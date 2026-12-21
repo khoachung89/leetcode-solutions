@@ -1,0 +1,8 @@
+{
+  "id": 3455,
+  "title": "Shortest Matching Substring",
+  "slug": "shortest-matching-substring",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Binary Search", "String Matching"],
+  "technique": "KMP occurrence lists and two pointers around the middle part"
+}

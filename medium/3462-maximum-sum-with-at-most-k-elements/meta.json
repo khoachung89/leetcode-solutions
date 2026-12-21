@@ -1,0 +1,8 @@
+{
+  "id": 3462,
+  "title": "Maximum Sum With at Most K Elements",
+  "slug": "maximum-sum-with-at-most-k-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)", "Matrix"],
+  "technique": "Take each row's best, then the global top k"
+}

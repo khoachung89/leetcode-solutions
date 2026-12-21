@@ -1,0 +1,8 @@
+{
+  "id": 3457,
+  "title": "Eat Pizzas!",
+  "slug": "eat-pizzas",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort, then greedily take the heaviest for odd days"
+}

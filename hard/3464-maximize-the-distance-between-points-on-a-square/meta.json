@@ -1,0 +1,8 @@
+{
+  "id": 3464,
+  "title": "Maximize the Distance Between Points on a Square",
+  "slug": "maximize-the-distance-between-points-on-a-square",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Binary Search", "Geometry", "Sorting"],
+  "technique": "Binary search on the answer with a greedy walk around the perimeter"
+}

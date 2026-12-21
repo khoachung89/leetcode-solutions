@@ -1,0 +1,14 @@
+{
+  "function": "maxSubstringLength",
+  "cases": [
+    {"input": ["abcdbaefab", 2], "output": true},
+    {"input": ["cdefdc", 3], "output": false},
+    {"input": ["abeabe", 0], "output": true},
+    {"input": ["aaaa", 1], "output": false},
+    {"input": ["ab", 2], "output": true},
+    {"input": ["abc", 3], "output": true},
+    {"input": ["abac", 1], "output": true},
+    {"input": ["abcba", 1], "output": true},
+    {"input": ["aabbcc", 3], "output": true}
+  ]
+}

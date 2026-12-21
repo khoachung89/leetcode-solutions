@@ -1,0 +1,15 @@
+{
+  "function": "shortestMatchingSubstring",
+  "cases": [
+    {"input": ["abaacbaecebce", "ba*c*ce"], "output": 8},
+    {"input": ["baccbaadbc", "cc*baa*adb"], "output": -1},
+    {"input": ["a", "**"], "output": 0},
+    {"input": ["madlogic", "*adlogi*"], "output": 6},
+    {"input": ["abc", "a**"], "output": 1},
+    {"input": ["abc", "**d"], "output": -1},
+    {"input": ["aaaa", "a*a*a"], "output": 3},
+    {"input": ["aa", "a*a*a"], "output": -1},
+    {"input": ["xyzxyz", "z*x*"], "output": 2},
+    {"input": ["ab", "b*a*"], "output": -1}
+  ]
+}

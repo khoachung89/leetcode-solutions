@@ -1,0 +1,8 @@
+{
+  "id": 3458,
+  "title": "Select K Disjoint Special Substrings",
+  "slug": "select-k-disjoint-special-substrings",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Dynamic Programming", "Greedy", "Sorting"],
+  "technique": "Closed intervals per character, then greedy interval scheduling"
+}

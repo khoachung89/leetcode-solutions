@@ -1,0 +1,8 @@
+{
+  "id": 3467,
+  "title": "Transform Array by Parity",
+  "slug": "transform-array-by-parity",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Counting"],
+  "technique": "Count the evens"
+}

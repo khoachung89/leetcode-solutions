@@ -1,0 +1,12 @@
+{
+  "function": "hasSpecialSubstring",
+  "cases": [
+    {"input": ["aaabaaa", 3], "output": true},
+    {"input": ["abc", 2], "output": false},
+    {"input": ["a", 1], "output": true},
+    {"input": ["aaaa", 2], "output": false},
+    {"input": ["aaaa", 4], "output": true},
+    {"input": ["abbbcc", 2], "output": true},
+    {"input": ["aab", 1], "output": true}
+  ]
+}

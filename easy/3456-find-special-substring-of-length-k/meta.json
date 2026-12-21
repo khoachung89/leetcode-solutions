@@ -1,0 +1,8 @@
+{
+  "id": 3456,
+  "title": "Find Special Substring of Length K",
+  "slug": "find-special-substring-of-length-k",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Scan maximal runs"
+}
