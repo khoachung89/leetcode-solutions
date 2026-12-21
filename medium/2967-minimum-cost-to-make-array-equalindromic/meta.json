@@ -1,0 +1,8 @@
+{
+  "id": 2967,
+  "title": "Minimum Cost to Make Array Equalindromic",
+  "slug": "minimum-cost-to-make-array-equalindromic",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Binary Search", "Greedy", "Sorting"],
+  "technique": "Median, then the nearest palindromes on each side"
+}

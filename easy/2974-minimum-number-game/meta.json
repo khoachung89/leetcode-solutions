@@ -1,0 +1,8 @@
+{
+  "id": 2974,
+  "title": "Minimum Number Game",
+  "slug": "minimum-number-game",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Sort, then swap each adjacent pair"
+}
