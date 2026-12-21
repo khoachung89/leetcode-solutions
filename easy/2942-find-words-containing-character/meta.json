@@ -1,0 +1,8 @@
+{
+  "id": 2942,
+  "title": "Find Words Containing Character",
+  "slug": "find-words-containing-character",
+  "difficulty": "Easy",
+  "tags": ["Array", "String"],
+  "technique": "Linear scan"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2933,
+  "title": "High-Access Employees",
+  "slug": "high-access-employees",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Sorting"],
+  "technique": "Group by name, sort times, check windows of three"
+}

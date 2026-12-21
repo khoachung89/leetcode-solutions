@@ -1,0 +1,12 @@
+{
+  "function": "findWordsContaining",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [["leet", "code"], "e"], "output": [0, 1]},
+    {"input": [["abc", "bcd", "aaaa", "cbc"], "a"], "output": [0, 2]},
+    {"input": [["abc", "bcd", "aaaa", "cbc"], "z"], "output": []},
+    {"input": [["a"], "a"], "output": [0]},
+    {"input": [["xyz", "zzz", "yx"], "z"], "output": [0, 1]},
+    {"input": [["b", "b", "b"], "b"], "output": [0, 1, 2]}
+  ]
+}
