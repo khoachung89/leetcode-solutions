@@ -1,0 +1,8 @@
+{
+  "id": 2850,
+  "title": "Minimum Moves to Spread Stones Over Grid",
+  "slug": "minimum-moves-to-spread-stones-over-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Backtracking", "Bit Manipulation", "Matrix", "Bitmask"],
+  "technique": "Backtracking assignment of surplus stones to empty cells"
+}

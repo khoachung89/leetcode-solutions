@@ -1,0 +1,13 @@
+{
+  "function": "numberOfWays",
+  "cases": [
+    {"input": ["abcd", "cdab", 2], "output": 2},
+    {"input": ["ababab", "ababab", 1], "output": 2},
+    {"input": ["ab", "ba", 1], "output": 1},
+    {"input": ["ab", "ab", 1], "output": 0},
+    {"input": ["aaaa", "aaaa", 1000000000000000], "output": 468606845},
+    {"input": ["abcabc", "bcabca", 1000000000000001], "output": 350239803},
+    {"input": ["abc", "acb", 5], "output": 0},
+    {"input": ["aaa", "aaa", 3], "output": 8}
+  ]
+}

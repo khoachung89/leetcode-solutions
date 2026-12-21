@@ -1,0 +1,8 @@
+{
+  "id": 2851,
+  "title": "String Transformation",
+  "slug": "string-transformation",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Dynamic Programming", "String Matching"],
+  "technique": "KMP rotation matching plus closed-form rotation counting"
+}

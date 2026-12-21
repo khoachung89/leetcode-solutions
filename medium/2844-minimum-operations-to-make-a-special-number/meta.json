@@ -1,0 +1,8 @@
+{
+  "id": 2844,
+  "title": "Minimum Operations to Make a Special Number",
+  "slug": "minimum-operations-to-make-a-special-number",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Greedy", "Enumeration"],
+  "technique": "Enumerate the four two-digit endings greedily"
+}

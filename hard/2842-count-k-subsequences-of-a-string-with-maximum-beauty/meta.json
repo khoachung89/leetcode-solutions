@@ -1,0 +1,8 @@
+{
+  "id": 2842,
+  "title": "Count K-Subsequences of a String With Maximum Beauty",
+  "slug": "count-k-subsequences-of-a-string-with-maximum-beauty",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Math", "String", "Greedy", "Sorting", "Combinatorics", "Fermat's Little Theorem"],
+  "technique": "Greedy top-k frequencies with combinations"
+}
