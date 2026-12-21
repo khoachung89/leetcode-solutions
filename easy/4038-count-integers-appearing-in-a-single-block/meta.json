@@ -1,0 +1,8 @@
+{
+  "id": 4038,
+  "title": "Count Integers Appearing in a Single Block",
+  "slug": "count-integers-appearing-in-a-single-block",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "First/last occurrence span versus count"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 4040,
+  "title": "Minimum Operations to Form Subset Sum I",
+  "slug": "minimum-operations-to-form-subset-sum-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Group knapsack over reachable values"
+}

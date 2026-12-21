@@ -1,0 +1,8 @@
+{
+  "id": 4034,
+  "title": "Minimum Bishop Moves to Reach Target",
+  "slug": "minimum-bishop-moves-to-reach-target",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Square colour and diagonal case analysis"
+}

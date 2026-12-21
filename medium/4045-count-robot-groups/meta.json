@@ -1,0 +1,8 @@
+{
+  "id": 4045,
+  "title": "Count Robot Groups",
+  "slug": "count-robot-groups",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Monotonic Stack"],
+  "technique": "Right-to-left monotonic stack with exact catch-up times"
+}

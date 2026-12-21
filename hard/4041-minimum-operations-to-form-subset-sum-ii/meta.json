@@ -1,0 +1,8 @@
+{
+  "id": 4041,
+  "title": "Minimum Operations to Form Subset Sum II",
+  "slug": "minimum-operations-to-form-subset-sum-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Group knapsack over halve-then-double values"
+}

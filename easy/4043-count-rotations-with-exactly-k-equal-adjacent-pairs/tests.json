@@ -1,0 +1,12 @@
+{
+  "function": "countRotations",
+  "cases": [
+    {"input": ["aab", 1], "output": 2},
+    {"input": ["abca", 0], "output": 1},
+    {"input": ["aa", 1], "output": 2},
+    {"input": ["aa", 0], "output": 0},
+    {"input": ["zzzz", 3], "output": 4},
+    {"input": ["abab", 0], "output": 4},
+    {"input": ["aabb", 1], "output": 2}
+  ]
+}

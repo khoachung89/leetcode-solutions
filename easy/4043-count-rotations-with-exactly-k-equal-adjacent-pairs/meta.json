@@ -1,0 +1,8 @@
+{
+  "id": 4043,
+  "title": "Count Rotations With Exactly K Equal Adjacent Pairs",
+  "slug": "count-rotations-with-exactly-k-equal-adjacent-pairs",
+  "difficulty": "Easy",
+  "tags": ["String", "Sliding Window", "Enumeration"],
+  "technique": "Cyclic equal-pair count minus the cut pair"
+}
