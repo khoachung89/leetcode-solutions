@@ -1,0 +1,8 @@
+{
+  "id": 3145,
+  "title": "Find Products of Elements of Big Array",
+  "slug": "find-products-of-elements-of-big-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Bit Manipulation"],
+  "technique": "Binary search on per-bit counts, product as a power of two"
+}

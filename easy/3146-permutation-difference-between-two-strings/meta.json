@@ -1,0 +1,8 @@
+{
+  "id": 3146,
+  "title": "Permutation Difference between Two Strings",
+  "slug": "permutation-difference-between-two-strings",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String"],
+  "technique": "Store each letter's index, sum the index gaps"
+}

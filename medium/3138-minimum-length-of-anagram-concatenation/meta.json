@@ -1,0 +1,8 @@
+{
+  "id": 3138,
+  "title": "Minimum Length of Anagram Concatenation",
+  "slug": "minimum-length-of-anagram-concatenation",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Try divisors of n, compare letter counts of each block"
+}
