@@ -1,0 +1,13 @@
+{
+  "function": "maxDistance",
+  "cases": [
+    {"input": ["NWSE", 1], "output": 3},
+    {"input": ["NSWWEW", 3], "output": 6},
+    {"input": ["N", 0], "output": 1},
+    {"input": ["NS", 0], "output": 1},
+    {"input": ["NSNS", 0], "output": 1},
+    {"input": ["SSSS", 2], "output": 4},
+    {"input": ["NSNSNS", 1], "output": 3},
+    {"input": ["EWEWEWEW", 8], "output": 8}
+  ]
+}

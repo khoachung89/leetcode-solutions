@@ -1,0 +1,8 @@
+{
+  "id": 3441,
+  "title": "Minimum Cost Good Caption",
+  "slug": "minimum-cost-good-caption",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Suffix DP over runs with greedy rebuild"
+}

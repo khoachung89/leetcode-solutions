@@ -1,0 +1,15 @@
+{
+  "function": "minCostGoodCaption",
+  "cases": [
+    {"input": ["cdcd"], "output": "cccc"},
+    {"input": ["aca"], "output": "aaa"},
+    {"input": ["bc"], "output": ""},
+    {"input": ["a"], "output": ""},
+    {"input": ["zzz"], "output": "zzz"},
+    {"input": ["abcdef"], "output": "bbbeee"},
+    {"input": ["aaabbbb"], "output": "aaabbbb"},
+    {"input": ["azaza"], "output": "aaaaa"},
+    {"input": ["abcdefghij"], "output": "bbbbfffiii"},
+    {"input": ["zzyyxxwwv"], "output": "zzzxxxwww"}
+  ]
+}

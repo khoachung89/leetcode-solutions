@@ -1,0 +1,8 @@
+{
+  "id": 3452,
+  "title": "Sum of Good Numbers",
+  "slug": "sum-of-good-numbers",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Direct scan"
+}

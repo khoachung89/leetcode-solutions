@@ -1,0 +1,8 @@
+{
+  "id": 3444,
+  "title": "Minimum Increments for Target Multiples in an Array",
+  "slug": "minimum-increments-for-target-multiples-in-an-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Bit Manipulation", "Number Theory", "Bitmask"],
+  "technique": "Bitmask DP over target subsets with LCM"
+}
