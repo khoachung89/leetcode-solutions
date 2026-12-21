@@ -1,0 +1,8 @@
+{
+  "id": 3959,
+  "title": "Check Good Integer",
+  "slug": "check-good-integer",
+  "difficulty": "Easy",
+  "tags": ["Math", "Simulation"],
+  "technique": "Digit extraction"
+}

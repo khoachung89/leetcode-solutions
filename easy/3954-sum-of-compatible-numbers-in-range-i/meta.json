@@ -1,0 +1,8 @@
+{
+  "id": 3954,
+  "title": "Sum of Compatible Numbers in Range I",
+  "slug": "sum-of-compatible-numbers-in-range-i",
+  "difficulty": "Easy",
+  "tags": ["Dynamic Programming", "Bit Manipulation", "Enumeration"],
+  "technique": "Brute force over the range with bitwise AND"
+}

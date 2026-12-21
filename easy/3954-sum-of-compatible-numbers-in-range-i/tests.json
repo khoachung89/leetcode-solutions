@@ -1,0 +1,12 @@
+{
+  "function": "sumOfGoodIntegers",
+  "cases": [
+    {"input": [2, 3], "output": 10},
+    {"input": [5, 1], "output": 0},
+    {"input": [1, 1], "output": 2},
+    {"input": [100, 100], "output": 2480},
+    {"input": [63, 1], "output": 64},
+    {"input": [64, 100], "output": 7418},
+    {"input": [7, 8], "output": 8}
+  ]
+}

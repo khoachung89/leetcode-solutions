@@ -1,0 +1,8 @@
+{
+  "id": 3952,
+  "title": "Maximum Total Value of Covered Indices",
+  "slug": "maximum-total-value-of-covered-indices",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy per block of consecutive tokens"
+}

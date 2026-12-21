@@ -1,0 +1,8 @@
+{
+  "id": 3953,
+  "title": "Maximum Score with Co-Prime Element",
+  "slug": "maximum-score-with-co-prime-element",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Combinatorics", "Enumeration", "Number Theory"],
+  "technique": "Moebius inversion to count coprime elements"
+}

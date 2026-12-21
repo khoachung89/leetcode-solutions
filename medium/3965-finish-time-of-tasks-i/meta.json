@@ -1,0 +1,8 @@
+{
+  "id": 3965,
+  "title": "Finish Time of Tasks I",
+  "slug": "finish-time-of-tasks-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Tree", "Depth-First Search"],
+  "technique": "Post-order tree DP"
+}
