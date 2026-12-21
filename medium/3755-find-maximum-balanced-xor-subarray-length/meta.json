@@ -1,0 +1,8 @@
+{
+  "id": 3755,
+  "title": "Find Maximum Balanced XOR Subarray Length",
+  "slug": "find-maximum-balanced-xor-subarray-length",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Bit Manipulation", "Prefix Sum"],
+  "technique": "Prefix XOR and parity balance in a hash map"
+}

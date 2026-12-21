@@ -1,0 +1,8 @@
+{
+  "id": 3757,
+  "title": "Number of Effective Subsequences",
+  "slug": "number-of-effective-subsequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Bit Manipulation", "Combinatorics"],
+  "technique": "Inclusion-exclusion with sum over subsets"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3767,
+  "title": "Maximize Points After Choosing K Tasks",
+  "slug": "maximize-points-after-choosing-k-tasks",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Greedy on sorted gains"
+}

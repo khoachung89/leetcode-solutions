@@ -1,0 +1,8 @@
+{
+  "id": 3753,
+  "title": "Total Waviness of Numbers in Range II",
+  "slug": "total-waviness-of-numbers-in-range-ii",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Digit DP with the last two digits"
+}

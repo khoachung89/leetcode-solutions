@@ -1,0 +1,8 @@
+{
+  "id": 3752,
+  "title": "Lexicographically Smallest Negated Permutation that Sums to Target",
+  "slug": "lexicographically-smallest-negated-permutation-that-sums-to-target",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Two Pointers", "Greedy", "Sorting"],
+  "technique": "Greedy: negate the largest values first"
+}
