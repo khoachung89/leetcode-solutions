@@ -1,0 +1,8 @@
+{
+  "id": 3568,
+  "title": "Minimum Moves to Clean the Classroom",
+  "slug": "minimum-moves-to-clean-the-classroom",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Bit Manipulation", "Breadth-First Search", "Matrix"],
+  "technique": "BFS over (cell, litter mask) keeping the best energy"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3578,
+  "title": "Count Partitions With Max-Min Difference at Most K",
+  "slug": "count-partitions-with-max-min-difference-at-most-k",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Queue", "Sliding Window", "Prefix Sum", "Monotonic Queue"],
+  "technique": "Prefix-sum DP with monotonic deques"
+}

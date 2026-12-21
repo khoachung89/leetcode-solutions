@@ -1,0 +1,13 @@
+{
+  "function": "generateTag",
+  "cases": [
+    {"input": ["Leetcode daily streak achieved"], "output": "#leetcodeDailyStreakAchieved"},
+    {"input": [" can I Go There"], "output": "#canIGoThere"},
+    {"input": ["hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"], "output": "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"},
+    {"input": [" "], "output": "#"},
+    {"input": ["HELLO wORLD"], "output": "#helloWorld"},
+    {"input": ["a"], "output": "#a"},
+    {"input": ["  multiple   spaces here  "], "output": "#multipleSpacesHere"},
+    {"input": ["ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab"], "output": "#abAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbA"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "function": "minMoves",
+  "cases": [
+    {"input": [["S.", "XL"], 2], "output": 2},
+    {"input": [["LS", "RL"], 4], "output": 3},
+    {"input": [["L.S", "RXL"], 3], "output": -1},
+    {"input": [["S"], 1], "output": 0},
+    {"input": [["SL"], 1], "output": 1},
+    {"input": [["S.L"], 1], "output": -1},
+    {"input": [["SXL"], 5], "output": -1},
+    {"input": [["L.R.S.L"], 4], "output": 10},
+    {"input": [["S...", "XXX.", "L.R.", "XXXL"], 5], "output": -1},
+    {"input": [["SL.L.L.L.L", "..........", "L.L.L.L.L."], 30], "output": 20}
+  ]
+}

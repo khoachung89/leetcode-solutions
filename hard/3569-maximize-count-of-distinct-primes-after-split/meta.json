@@ -1,0 +1,8 @@
+{
+  "id": 3569,
+  "title": "Maximize Count of Distinct Primes After Split",
+  "slug": "maximize-count-of-distinct-primes-after-split",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Segment Tree", "Number Theory", "Ordered Set"],
+  "technique": "Segment tree with range add over split points, lazy heaps per prime"
+}
