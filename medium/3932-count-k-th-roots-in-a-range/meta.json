@@ -1,0 +1,8 @@
+{
+  "id": 3932,
+  "title": "Count K-th Roots in a Range",
+  "slug": "count-k-th-roots-in-a-range",
+  "difficulty": "Medium",
+  "tags": ["Math", "Binary Search"],
+  "technique": "Integer k-th root by binary search"
+}

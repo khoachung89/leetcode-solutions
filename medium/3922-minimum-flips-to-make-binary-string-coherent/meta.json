@@ -1,0 +1,8 @@
+{
+  "id": 3922,
+  "title": "Minimum Flips to Make Binary String Coherent",
+  "slug": "minimum-flips-to-make-binary-string-coherent",
+  "difficulty": "Medium",
+  "tags": ["String"],
+  "technique": "Classify coherent strings into three shapes"
+}

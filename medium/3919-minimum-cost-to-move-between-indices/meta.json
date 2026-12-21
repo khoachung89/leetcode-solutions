@@ -1,0 +1,8 @@
+{
+  "id": 3919,
+  "title": "Minimum Cost to Move Between Indices",
+  "slug": "minimum-cost-to-move-between-indices",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Prefix Sum"],
+  "technique": "Per-gap cheapest crossing cost with directional prefix sums"
+}

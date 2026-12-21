@@ -1,0 +1,8 @@
+{
+  "id": 3933,
+  "title": "Largest Local Values in a Matrix II",
+  "slug": "largest-local-values-in-a-matrix-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Prefix Sum"],
+  "technique": "Per-value 2D prefix sums of larger cells"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3924,
+  "title": "Minimum Threshold Path With Limited Heavy Edges",
+  "slug": "minimum-threshold-path-with-limited-heavy-edges",
+  "difficulty": "Hard",
+  "tags": ["Binary Search", "Breadth-First Search", "Graph Theory"],
+  "technique": "Binary search on threshold with 0-1 BFS"
+}

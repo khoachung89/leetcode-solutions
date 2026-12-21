@@ -1,0 +1,8 @@
+{
+  "id": 3926,
+  "title": "Count Valid Word Occurrences",
+  "slug": "count-valid-word-occurrences",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Counting"],
+  "technique": "Linear scan tokenizer with a hash map of word counts"
+}

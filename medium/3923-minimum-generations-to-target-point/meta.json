@@ -1,0 +1,8 @@
+{
+  "id": 3923,
+  "title": "Minimum Generations to Target Point",
+  "slug": "minimum-generations-to-target-point",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Simulation"],
+  "technique": "Generation-by-generation set expansion"
+}

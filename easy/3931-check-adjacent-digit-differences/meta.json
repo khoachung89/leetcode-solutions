@@ -1,0 +1,8 @@
+{
+  "id": 3931,
+  "title": "Check Adjacent Digit Differences",
+  "slug": "check-adjacent-digit-differences",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Single pass over neighbours"
+}

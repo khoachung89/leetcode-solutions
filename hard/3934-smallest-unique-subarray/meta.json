@@ -1,0 +1,8 @@
+{
+  "id": 3934,
+  "title": "Smallest Unique Subarray",
+  "slug": "smallest-unique-subarray",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Binary Search", "Rolling Hash", "Suffix Array", "Hash Function"],
+  "technique": "Binary search on length with double rolling hash"
+}
