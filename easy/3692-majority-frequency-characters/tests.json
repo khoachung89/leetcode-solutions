@@ -1,0 +1,13 @@
+{
+  "function": "majorityFrequencyGroup",
+  "cases": [
+    {"input": ["aaabbbccdddde"], "accept": ["ab", "ba"]},
+    {"input": ["abcd"], "accept": ["abcd", "abdc", "acbd", "acdb", "adbc", "adcb", "bacd", "badc", "bcad", "bcda", "bdac", "bdca", "cabd", "cadb", "cbad", "cbda", "cdab", "cdba", "dabc", "dacb", "dbac", "dbca", "dcab", "dcba"]},
+    {"input": ["pfpfgi"], "accept": ["fp", "pf"]},
+    {"input": ["z"], "accept": ["z"]},
+    {"input": ["aabbc"], "accept": ["ab", "ba"]},
+    {"input": ["aabbccdef"], "accept": ["abc", "acb", "bac", "bca", "cab", "cba"]},
+    {"input": ["zzzzyyyx"], "accept": ["z"]},
+    {"input": ["qqqwwweeerrrty"], "accept": ["eqrw", "eqwr", "erqw", "erwq", "ewqr", "ewrq", "qerw", "qewr", "qrew", "qrwe", "qwer", "qwre", "reqw", "rewq", "rqew", "rqwe", "rweq", "rwqe", "weqr", "werq", "wqer", "wqre", "wreq", "wrqe"]}
+  ]
+}

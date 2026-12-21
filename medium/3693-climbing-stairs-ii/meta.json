@@ -1,0 +1,8 @@
+{
+  "id": 3693,
+  "title": "Climbing Stairs II",
+  "slug": "climbing-stairs-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "1D DP over the last three steps"
+}

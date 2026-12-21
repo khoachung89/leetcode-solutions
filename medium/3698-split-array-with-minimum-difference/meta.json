@@ -1,0 +1,8 @@
+{
+  "id": 3698,
+  "title": "Split Array With Minimum Difference",
+  "slug": "split-array-with-minimum-difference",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Prefix/suffix monotonic flags with prefix sums"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3694,
+  "title": "Distinct Points Reachable After Substring Removal",
+  "slug": "distinct-points-reachable-after-substring-removal",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Sliding Window", "Prefix Sum"],
+  "technique": "Fixed-size sliding window with a set of displacements"
+}

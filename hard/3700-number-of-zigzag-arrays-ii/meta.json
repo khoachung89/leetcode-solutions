@@ -1,0 +1,8 @@
+{
+  "id": 3700,
+  "title": "Number of ZigZag Arrays II",
+  "slug": "number-of-zigzag-arrays-ii",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Linear DP lifted to matrix exponentiation"
+}

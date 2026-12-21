@@ -1,0 +1,8 @@
+{
+  "id": 3697,
+  "title": "Compute Decimal Representation",
+  "slug": "compute-decimal-representation",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Digit extraction with a place value"
+}

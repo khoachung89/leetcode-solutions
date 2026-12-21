@@ -1,0 +1,8 @@
+{
+  "id": 3689,
+  "title": "Maximum Total Subarray Value I",
+  "slug": "maximum-total-subarray-value-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: reuse the whole array k times"
+}

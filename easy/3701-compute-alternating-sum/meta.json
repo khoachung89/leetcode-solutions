@@ -1,0 +1,8 @@
+{
+  "id": 3701,
+  "title": "Compute Alternating Sum",
+  "slug": "compute-alternating-sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Single pass with a sign by index parity"
+}

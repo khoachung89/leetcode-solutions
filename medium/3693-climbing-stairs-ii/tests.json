@@ -1,0 +1,13 @@
+{
+  "function": "climbStairs",
+  "cases": [
+    {"input": [4, [1, 2, 3, 4]], "output": 13},
+    {"input": [4, [5, 1, 6, 2]], "output": 11},
+    {"input": [3, [9, 8, 3]], "output": 12},
+    {"input": [1, [5]], "output": 6},
+    {"input": [2, [1, 1]], "output": 4},
+    {"input": [3, [1, 100, 1]], "output": 7},
+    {"input": [6, [10000, 1, 10000, 10000, 1, 10000]], "output": 10016},
+    {"input": [7, [1, 1, 1, 1, 1, 1, 1]], "output": 14}
+  ]
+}

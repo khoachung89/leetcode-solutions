@@ -1,0 +1,8 @@
+{
+  "id": 3695,
+  "title": "Maximize Alternating Sum Using Swaps",
+  "slug": "maximize-alternating-sum-using-swaps",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Union-Find", "Sorting"],
+  "technique": "Union-Find components, largest values to even slots"
+}
