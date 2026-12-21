@@ -1,0 +1,13 @@
+{
+  "function": "findLatestTime",
+  "cases": [
+    {"input": ["1?:?4"], "output": "11:54"},
+    {"input": ["0?:5?"], "output": "09:59"},
+    {"input": ["??:??"], "output": "11:59"},
+    {"input": ["?2:??"], "output": "02:59"},
+    {"input": ["?1:?0"], "output": "11:50"},
+    {"input": ["00:00"], "output": "00:00"},
+    {"input": ["1?:0?"], "output": "11:09"},
+    {"input": ["?0:?9"], "output": "10:59"}
+  ]
+}

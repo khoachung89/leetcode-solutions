@@ -1,0 +1,12 @@
+{
+  "function": "maximumPrimeDifference",
+  "cases": [
+    {"input": [[4, 2, 9, 5, 3]], "output": 3},
+    {"input": [[4, 8, 2, 8]], "output": 0},
+    {"input": [[2]], "output": 0},
+    {"input": [[97, 1, 1, 1, 89]], "output": 4},
+    {"input": [[1, 1, 1, 97, 100, 100]], "output": 0},
+    {"input": [[1, 49, 3, 91, 7, 100]], "output": 2},
+    {"input": [[2, 2, 2, 2]], "output": 3}
+  ]
+}

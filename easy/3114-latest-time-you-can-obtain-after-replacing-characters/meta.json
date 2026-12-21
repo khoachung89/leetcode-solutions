@@ -1,0 +1,8 @@
+{
+  "id": 3114,
+  "title": "Latest Time You Can Obtain After Replacing Characters",
+  "slug": "latest-time-you-can-obtain-after-replacing-characters",
+  "difficulty": "Easy",
+  "tags": ["String", "Enumeration"],
+  "technique": "Enumerate all 720 times from latest to earliest"
+}

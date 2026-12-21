@@ -1,0 +1,8 @@
+{
+  "id": 3115,
+  "title": "Maximum Prime Difference",
+  "slug": "maximum-prime-difference",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Number Theory", "Primality Test"],
+  "technique": "First and last prime index by trial division"
+}

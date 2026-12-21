@@ -1,0 +1,8 @@
+{
+  "id": 3111,
+  "title": "Minimum Rectangles to Cover Points",
+  "slug": "minimum-rectangles-to-cover-points",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort x-coordinates, greedy interval covering"
+}

@@ -1,0 +1,15 @@
+{
+  "function": "getSmallestString",
+  "cases": [
+    {"input": ["zbbz", 3], "output": "aaaz"},
+    {"input": ["xaxcd", 4], "output": "aawcd"},
+    {"input": ["lol", 0], "output": "lol"},
+    {"input": ["a", 5], "output": "a"},
+    {"input": ["z", 1], "output": "a"},
+    {"input": ["n", 12], "output": "b"},
+    {"input": ["n", 13], "output": "a"},
+    {"input": ["yz", 2], "output": "az"},
+    {"input": ["yz", 3], "output": "aa"},
+    {"input": ["mmm", 2000], "output": "aaa"}
+  ]
+}
