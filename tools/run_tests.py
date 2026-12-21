@@ -299,6 +299,10 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["tripleGroups", nums, k]    groups of 3 that together hold exactly the multiset nums, each with
                                    max - min <= k, in any order; [] exactly when none exists (decided by
                                    the sorted greedy, which is exact) (2966)
+      ["gridPaths", m, n, k]       m strings of length n over '.' and '#' with exactly k right/down paths of
+                                   '.' cells from the top-left to the bottom-right corner; [] exactly when
+                                   no grid has k paths: a 1-wide grid allows only k = 1, otherwise k must be
+                                   at most C(m+n-2, m-1) (exact for k <= 4) (3963, 3988)
       ["roundRobinSchedule", n]    n*(n-1) matches [home, away], every ordered pair of different teams
                                    0..n-1 exactly once, no team on two consecutive days; [] exactly
                                    when n < 5, where no such schedule exists (3680)
@@ -2397,6 +2401,32 @@ def _v_round_robin(got, params, sigmas):
     return None
 
 
+def _v_grid_paths(got, params, sigmas):
+    """[m, n, k]: m strings of length n over '.' and '#' whose number of right/down paths of '.'
+    cells from (0, 0) to (m-1, n-1) is exactly k; [] exactly when no grid has k paths. A 1-wide grid
+    has at most one path; otherwise every k from 1 to C(m+n-2, m-1) is reachable for the small k
+    these problems use (k <= 4, checked exhaustively up to 4 x 4) (3963, 3988)."""
+    m, n, k = params
+    from math import comb
+    exists = k == 1 if min(m, n) == 1 else 1 <= k <= comb(m + n - 2, m - 1)
+    if not (isinstance(got, list) and all(isinstance(r, str) for r in got)):
+        return f"got {_short(got)}, want a list of strings"
+    if got == []:
+        return None if not exists else f"got [], but a {m} x {n} grid with {k} paths exists"
+    if not exists:
+        return f"got {_short(got)}, want []: no {m} x {n} grid has exactly {k} paths"
+    if len(got) != m or any(len(r) != n or set(r) - {'.', '#'} for r in got):
+        return f"got {_short(got)}, want {m} strings of length {n} over '.' and '#'"
+    ways = [[0] * n for _ in range(m)]
+    for i in range(m):
+        for j in range(n):
+            if got[i][j] == '.':
+                ways[i][j] = 1 if i == j == 0 else (ways[i - 1][j] if i else 0) + (ways[i][j - 1] if j else 0)
+    if ways[m - 1][n - 1] != k:
+        return f"got {_short(got)}: it has {ways[m - 1][n - 1]} paths, want {k}"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -2453,6 +2483,7 @@ VALIDATORS = {  # name -> (function, number of params)
     "indexValueGap": (_v_index_value_gap, 3),
     "tripleGroups": (_v_triple_groups, 2),
     "roundRobinSchedule": (_v_round_robin, 1),
+    "gridPaths": (_v_grid_paths, 3),
 }
 
 
