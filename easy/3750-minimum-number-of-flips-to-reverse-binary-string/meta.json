@@ -1,0 +1,8 @@
+{
+  "id": 3750,
+  "title": "Minimum Number of Flips to Reverse Binary String",
+  "slug": "minimum-number-of-flips-to-reverse-binary-string",
+  "difficulty": "Easy",
+  "tags": ["Math", "Two Pointers", "String", "Bit Manipulation"],
+  "technique": "Compare mirrored bits"
+}

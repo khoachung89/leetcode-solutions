@@ -1,0 +1,8 @@
+{
+  "id": 3745,
+  "title": "Maximize Expression of Three Elements",
+  "slug": "maximize-expression-of-three-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting", "Enumeration"],
+  "technique": "Two largest minus the smallest"
+}

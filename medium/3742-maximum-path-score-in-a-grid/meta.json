@@ -1,0 +1,8 @@
+{
+  "id": 3742,
+  "title": "Maximum Path Score in a Grid",
+  "slug": "maximum-path-score-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Grid DP over (cell, cost)"
+}

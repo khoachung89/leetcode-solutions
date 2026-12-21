@@ -1,0 +1,13 @@
+{
+  "function": "totalWaviness",
+  "cases": [
+    {"input": [120, 130], "output": 3},
+    {"input": [198, 202], "output": 3},
+    {"input": [4848, 4848], "output": 2},
+    {"input": [1, 99], "output": 0},
+    {"input": [1, 100000], "output": 166005},
+    {"input": [101, 101], "output": 1},
+    {"input": [100, 100], "output": 0},
+    {"input": [90909, 90919], "output": 31}
+  ]
+}

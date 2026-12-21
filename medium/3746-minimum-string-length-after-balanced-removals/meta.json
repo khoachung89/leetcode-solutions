@@ -1,0 +1,8 @@
+{
+  "id": 3746,
+  "title": "Minimum String Length After Balanced Removals",
+  "slug": "minimum-string-length-after-balanced-removals",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Counting"],
+  "technique": "Counting: balanced removals cancel a/b pairs"
+}

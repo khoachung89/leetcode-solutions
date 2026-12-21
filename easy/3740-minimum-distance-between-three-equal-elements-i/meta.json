@@ -1,0 +1,8 @@
+{
+  "id": 3740,
+  "title": "Minimum Distance Between Three Equal Elements I",
+  "slug": "minimum-distance-between-three-equal-elements-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Group indices by value, consecutive triples"
+}

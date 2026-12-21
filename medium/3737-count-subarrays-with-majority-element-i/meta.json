@@ -1,0 +1,8 @@
+{
+  "id": 3737,
+  "title": "Count Subarrays With Majority Element I",
+  "slug": "count-subarrays-with-majority-element-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Divide and Conquer", "Segment Tree", "Merge Sort", "Counting", "Prefix Sum"],
+  "technique": "Enumerate subarrays with a running count"
+}
