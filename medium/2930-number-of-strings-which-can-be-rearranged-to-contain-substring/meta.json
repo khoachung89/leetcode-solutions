@@ -1,0 +1,8 @@
+{
+  "id": 2930,
+  "title": "Number of Strings Which Can Be Rearranged to Contain Substring",
+  "slug": "number-of-strings-which-can-be-rearranged-to-contain-substring",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming", "Combinatorics"],
+  "technique": "Inclusion-exclusion with modular powers"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2925,
+  "title": "Maximum Score After Applying Operations on a Tree",
+  "slug": "maximum-score-after-applying-operations-on-a-tree",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Tree", "Depth-First Search", "DP on Trees"],
+  "technique": "Tree DP on the cheapest value to leave behind"
+}

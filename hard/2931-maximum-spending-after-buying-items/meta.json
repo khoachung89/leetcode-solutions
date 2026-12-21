@@ -1,0 +1,8 @@
+{
+  "id": 2931,
+  "title": "Maximum Spending After Buying Items",
+  "slug": "maximum-spending-after-buying-items",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)", "Matrix"],
+  "technique": "Greedy: buy cheapest first, by sorting all items"
+}

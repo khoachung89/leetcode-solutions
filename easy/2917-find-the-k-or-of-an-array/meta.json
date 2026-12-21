@@ -1,0 +1,8 @@
+{
+  "id": 2917,
+  "title": "Find the K-or of an Array",
+  "slug": "find-the-k-or-of-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "Count set bits per position"
+}
