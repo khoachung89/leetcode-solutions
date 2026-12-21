@@ -1,0 +1,8 @@
+{
+  "id": 4148,
+  "title": "Total Character Score",
+  "slug": "total-character-score",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Count letters, cap by limit"
+}

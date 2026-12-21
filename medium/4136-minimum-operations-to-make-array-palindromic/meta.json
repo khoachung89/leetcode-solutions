@@ -1,0 +1,8 @@
+{
+  "id": 4136,
+  "title": "Minimum Operations to Make Array Palindromic",
+  "slug": "minimum-operations-to-make-array-palindromic",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Union Find"],
+  "technique": "Union-find over mirrored value pairs"
+}

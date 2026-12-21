@@ -1,0 +1,8 @@
+{
+  "id": 4147,
+  "title": "Sum of Subarray Extremum Ratios II",
+  "slug": "sum-of-subarray-extremum-ratios-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Divide and Conquer", "Prefix Sum"],
+  "technique": "Divide and conquer with prefix sums"
+}
