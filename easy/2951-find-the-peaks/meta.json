@@ -1,0 +1,8 @@
+{
+  "id": 2951,
+  "title": "Find the Peaks",
+  "slug": "find-the-peaks",
+  "difficulty": "Easy",
+  "tags": ["Array", "Enumeration"],
+  "technique": "Single linear scan comparing each element with both neighbours"
+}

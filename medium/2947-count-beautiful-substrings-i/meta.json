@@ -1,0 +1,8 @@
+{
+  "id": 2947,
+  "title": "Count Beautiful Substrings I",
+  "slug": "count-beautiful-substrings-i",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "String", "Enumeration", "Number Theory", "Prefix Sum"],
+  "technique": "Enumerate substrings with running vowel and consonant counts"
+}
