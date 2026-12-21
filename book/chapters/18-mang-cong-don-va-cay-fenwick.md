@@ -114,6 +114,14 @@ flowchart TD
 | 2659 | [Make Array Empty](#p2659) | Khó | Sort positions by value; count wrap-arounds |
 | 2681 | [Power of Heroes](#p2681) | Khó | Sort, fix the maximum, running weighted sum of minima |
 | 2772 | [Apply Operations to Make All Array Elements Equal to Zero](#p2772) | Trung bình | Greedy with a difference array |
+| 2817 | [Minimum Absolute Difference Between Elements With Constraint](#p2817) | Trung bình | Ordered set (Fenwick tree over ranks) with predecessor/successor queries |
+| 2845 | [Count of Interesting Subarrays](#p2845) | Trung bình | Prefix count modulo with a hash map |
+| 2873 | [Maximum Value of an Ordered Triplet I](#p2873) | Dễ | One pass tracking best prefix max and best difference |
+| 2874 | [Maximum Value of an Ordered Triplet II](#p2874) | Trung bình | One pass tracking best prefix max and best difference |
+| 2909 | [Minimum Sum of Mountain Triplets II](#p2909) | Trung bình | Prefix and suffix minimums around each peak |
+| 2913 | [Subarrays Distinct Element Sum of Squares I](#p2913) | Dễ | Brute force over all subarrays with a set |
+| 2916 | [Subarrays Distinct Element Sum of Squares II](#p2916) | Khó | Sweep the right end with range-add range-sum Fenwick trees |
+| 2926 | [Maximum Balanced Subsequence Sum](#p2926) | Khó | DP on nums[i] - i with a Fenwick tree of prefix maxima |
 
 ---
 
@@ -1749,9 +1757,9 @@ flowchart TD
 - [496. Next Greater Element I](07-ngan-xep.md#p0496) (Array, Hash Table, Monotonic Stack, Stack)
 - [1856. Maximum Subarray Min-Product](07-ngan-xep.md#p1856) (Array, Monotonic Stack, Prefix Sum, Stack)
 - [2281. Sum of Total Strength of Wizards](07-ngan-xep.md#p2281) (Array, Monotonic Stack, Prefix Sum, Stack)
+- [2945. Find Maximum Non-decreasing Array Length](07-ngan-xep.md#p2945) (Array, Monotonic Stack, Prefix Sum, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](07-ngan-xep.md#p0084) (Array, Monotonic Stack, Stack)
-- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -2258,10 +2266,10 @@ Một cặp (trái nhỏ hơn, phải lớn hơn) cho đội tăng; (trái lớn
 
 - [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673) (Array, Binary Indexed Tree, Dynamic Programming, Segment Tree)
 - [2407. Longest Increasing Subsequence II](#p2407) (Array, Binary Indexed Tree, Dynamic Programming, Segment Tree)
+- [2926. Maximum Balanced Subsequence Sum](#p2926) (Array, Binary Indexed Tree, Dynamic Programming, Segment Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Segment Tree)
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Segment Tree)
-- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Segment Tree)
 
 ---
 
@@ -6539,3 +6547,652 @@ flowchart LR
 - [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2817"></a>2817. Minimum Absolute Difference Between Elements With Constraint
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/) · [Lời giải 4 ngôn ngữ](../../medium/2817-minimum-absolute-difference-between-elements-with-constraint/)
+
+### Bài toán hỏi gì
+
+Tìm hiệu tuyệt đối nhỏ nhất giữa hai giá trị trong mảng sao cho vị trí của chúng cách nhau ít nhất `x`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp `(i, j)` với `|i - j| >= x`: O(n²), quá chậm với n = 10⁵.
+- **Cố định một đầu:** duyệt `j` từ `x` tới cuối. Các đối tác hợp lệ ở bên trái `j` là chỉ số `0..j-x`, và tập này **chỉ lớn dần** khi `j` tăng: mỗi bước chỉ thêm đúng `nums[j - x]`. (Cặp có đối tác bên phải được xét khi `j` là đầu bên phải.)
+- **Trong tập đó, đối tác tốt nhất** của `nums[j]` là giá trị gần nó nhất: phần tử lớn nhất `<= nums[j]` (tiền nhiệm) hoặc nhỏ nhất `> nums[j]` (kế nhiệm). Đây là truy vấn kinh điển của **tập có thứ tự**.
+- C# có `SortedSet`, nhưng Python, JavaScript và TypeScript không có sẵn. Để cả bốn ngôn ngữ dùng cùng một thuật toán, ta tự dựng tập có thứ tự bằng **nén toạ độ + cây Fenwick** đếm số phần tử theo hạng: tổng tiền tố cho biết có bao nhiêu phần tử `<= nums[j]`, và truy vấn "phần tử nhỏ thứ k" (nhảy nhị phân trên cây Fenwick) biến con số đó thành tiền nhiệm và kế nhiệm.
+- Với `x = 0`, một phần tử được ghép với chính nó, nên đáp án là 0.
+
+### Kiến thức cần có trước
+
+- Nén toạ độ: sắp xếp giá trị phân biệt và đánh hạng.
+- Cây Fenwick (BIT): cập nhật điểm, tổng tiền tố, tìm phần tử thứ k, như trong [315. Count of Smaller Numbers After Self](#p0315).
+- Tìm nhị phân tiền nhiệm/kế nhiệm trên tập đã sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Một bước của vòng quét:
+
+```mermaid
+flowchart TD
+    A["Thêm hạng của nums[j - x] vào cây Fenwick"] --> B["below = số phần tử <= nums[j]"]
+    B --> C{"below > 0?"}
+    C -- "Có" --> P["Tiền nhiệm = phần tử thứ below<br/>cập nhật nums[j] - tiền nhiệm"]
+    C -- "Không" --> D
+    P --> D{"below < size?"}
+    D -- "Có" --> S["Kế nhiệm = phần tử thứ below + 1<br/>cập nhật kế nhiệm - nums[j]"]
+    D -- "Không" --> N["j = j + 1"]
+    S --> N
+```
+
+Lần theo `nums = [5, 3, 2, 10, 15]`, `x = 1`:
+
+```mermaid
+flowchart LR
+    J1["j = 1: tập {5}<br/>so 3 với 5: 2"] --> J2["j = 2: tập {3, 5}<br/>so 2 với 3: 1"]
+    J2 --> J3["j = 3: tập {2, 3, 5}<br/>so 10 với 5: 5"]
+    J3 --> J4["j = 4: tập {2, 3, 5, 10}<br/>so 15 với 10: 5"]
+    J4 --> R(["Đáp án 1"])
+```
+
+### Các bước giải
+
+1. Nếu `x == 0`, trả về 0.
+2. Sắp xếp các giá trị phân biệt, gán hạng `1..m`.
+3. Với `j = x .. n-1`: thêm hạng của `nums[j - x]` vào cây; `below = prefix(hạng của nums[j])`.
+4. Nếu `below > 0`, tiền nhiệm là phần tử thứ `below`; nếu `below < size`, kế nhiệm là phần tử thứ `below + 1`; cập nhật đáp án.
+5. Dừng sớm nếu đáp án bằng 0; trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): sắp xếp, và mỗi thao tác Fenwick O(log n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc "cách nhau ít nhất `x`" biến thành **cửa sổ chỉ lớn dần**: thêm `nums[j - x]` trước khi xét `j`.
+- "Giá trị gần nhất trong tập động" = tiền nhiệm/kế nhiệm trong tập có thứ tự.
+- Khi ngôn ngữ thiếu cây cân bằng, Fenwick trên hạng đã nén là cách thay thế gọn: tổng tiền tố + tìm phần tử thứ k.
+- Hiệu có thể tới gần 1e9, vẫn vừa `int`, nhưng tính bằng `long` cho an toàn khi trừ.
+
+### Bài nâng cao gợi ý
+
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220): tìm cặp gần giá trị trong cửa sổ chỉ số, dùng tập có thứ tự hoặc chia xô.
+- [315. Count of Smaller Numbers After Self](#p0315): Fenwick trên hạng nén, luyện đúng công cụ của bài này.
+- [1818. Minimum Absolute Sum Difference](08-tim-kiem-nhi-phan.md#p1818): tìm giá trị gần nhất bằng tìm nhị phân trên mảng đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Search, Ordered Set)
+- [327. Count of Range Sum](#p0327) (Array, Binary Search, Ordered Set)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Ordered Set)
+- [456. 132 Pattern](07-ngan-xep.md#p0456) (Array, Binary Search, Ordered Set)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Search, Ordered Set)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Ordered Set)
+
+---
+
+## <a id="p2845"></a>2845. Count of Interesting Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-interesting-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2845-count-of-interesting-subarrays/)
+
+### Bài toán hỏi gì
+
+Gọi một phần tử là "được đánh dấu" nếu nó chia cho `modulo` dư `k`. Đếm số mảng con liên tiếp mà số phần tử được đánh dấu, lấy dư cho `modulo`, cũng bằng `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi cặp đầu–cuối và đếm phần tử được đánh dấu, O(n²) (có tổng tiền tố) với `n` tới 10⁵, quá chậm.
+- **Bước đơn giản hóa:** thay mỗi phần tử bằng 1 nếu được đánh dấu, 0 nếu không. Giá trị cụ thể của phần tử không còn quan trọng; bài toán thành đếm mảng con có **tổng** thỏa điều kiện.
+- **Tổng tiền tố:** gọi `P[i]` là số phần tử được đánh dấu trong `i` phần tử đầu. Mảng con `(l, r]` có tổng `P[r] - P[l]`. Điều kiện `(P[r] - P[l]) mod modulo = k` tương đương `P[l] ≡ P[r] - k (mod modulo)`.
+- Đây chính là mẫu **"phần bù trên tổng tiền tố"** như bài đếm mảng con có tổng bằng K: khi đứng ở `r`, hỏi "đã có bao nhiêu tiền tố trước đó có số dư bằng `(P[r] - k) mod modulo`?". Bảng băm trả lời trong O(1).
+- Lưu tiền tố theo modulo để giá trị nhỏ, và nhớ chuẩn hóa số dư âm (C#, JS, TS có `%` trả về số âm).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và mẫu "phần bù" của [1. Two Sum](01-mang-va-bang-bam.md#p0001), [560. Subarray Sum Equals K](#p0560).
+- Số học đồng dư: `(a - b) mod m = k` tương đương `b ≡ a - k (mod m)`.
+- Lấy dư không âm: `((x % m) + m) % m`.
+
+### Ý tưởng và sơ đồ
+
+Một bước của vòng lặp:
+
+```mermaid
+flowchart TD
+    A["Đọc x"] --> M{"x mod modulo = k?"}
+    M -- "có" --> I["prefix = (prefix + 1) mod modulo"]
+    M -- "không" --> L
+    I --> L["ans += seen[(prefix - k) mod modulo]"]
+    L --> S["seen[prefix] += 1"]
+```
+
+Lần theo `nums = [3, 2, 4]`, `modulo = 2`, `k = 1` (chỉ 3 được đánh dấu):
+
+```mermaid
+flowchart LR
+    S0["Khởi đầu: seen = {0: 1}"] --> A["x = 3: prefix = 1<br/>cần 0: +1"]
+    A --> B["x = 2: prefix = 1<br/>cần 0: +1"]
+    B --> C["x = 4: prefix = 1<br/>cần 0: +1"]
+    C --> R(["Đáp án = 3"])
+```
+
+Ba mảng con thỏa là `[3]`, `[3, 2]`, `[3, 2, 4]`, mỗi cái đều bắt đầu từ tiền tố rỗng (`P = 0`).
+
+### Các bước giải
+
+1. `seen = {0: 1}` cho tiền tố rỗng, `prefix = 0`, `ans = 0`.
+2. Với mỗi phần tử: nếu được đánh dấu, `prefix = (prefix + 1) mod modulo`.
+3. Cộng `seen[(prefix - k) mod modulo]` (chuẩn hóa không âm) vào `ans`.
+4. Tăng `seen[prefix]`.
+5. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử một lần tra và một lần cập nhật bảng băm.
+- **Bộ nhớ:** O(min(n, modulo)) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Biến điều kiện về dạng **0/1** rồi đếm bằng tổng tiền tố là một bước đơn giản hóa rất mạnh.
+- Mẫu "tra trước, lưu sau" với `seen = {0: 1}` để tính cả mảng con bắt đầu từ đầu mảng.
+- Đáp án có thể tới khoảng `n²/2`, cần kiểu 64 bit trong C#. Trường hợp `modulo = 1` khiến mọi mảng con đều thỏa.
+
+### Bài nâng cao gợi ý
+
+- [974. Subarray Sums Divisible by K](#p0974): cùng mẫu tổng tiền tố theo modulo.
+- [1248. Count Number of Nice Subarrays](03-cua-so-truot.md#p1248): cũng là đếm phần tử "được đánh dấu" (số lẻ) trong mảng con.
+- [523. Continuous Subarray Sum](#p0523): tổng tiền tố theo modulo kèm điều kiện độ dài.
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p2873"></a>2873. Maximum Value of an Ordered Triplet I
+
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-i/) · [Lời giải 4 ngôn ngữ](../../easy/2873-maximum-value-of-an-ordered-triplet-i/)
+
+### Bài toán hỏi gì
+
+Với ba chỉ số `i < j < k`, giá trị của bộ ba là `(nums[i] - nums[j]) * nums[k]`. Tìm giá trị lớn nhất, hoặc 0 nếu mọi bộ ba đều cho số âm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** ba vòng lặp, O(n³). Với bản dễ này (n nhỏ) vẫn chạy được, nhưng hãy tìm cách tốt hơn vì bản khó [2874. Maximum Value of an Ordered Triplet II](#p2874) cần nó.
+- **Cố định phần tử cuối:** khi `k` cố định, `nums[k]` dương, nên ta muốn `nums[i] - nums[j]` lớn nhất với `i < j < k`. Đây là một đại lượng chỉ phụ thuộc vào **tiền tố** trước `k`.
+- **Lặp lại ý đó một tầng nữa:** khi `j` cố định, `nums[i] - nums[j]` lớn nhất khi `nums[i]` là giá trị lớn nhất trước `j`.
+- Vậy khi quét trái sang phải, chỉ cần giữ hai con số: `maxI` (giá trị lớn nhất đã gặp) và `maxDiff` (hiệu lớn nhất `nums[i] - nums[j]` đã gặp). Mỗi phần tử mới lần lượt đóng vai `k`, rồi `j`, rồi `i`. Thứ tự cập nhật này đảm bảo `i < j < k`.
+- Vì đáp án tối thiểu là 0, khởi tạo mọi thứ bằng 0 là đủ.
+
+### Kiến thức cần có trước
+
+- Mẫu "giữ giá trị tốt nhất của tiền tố", như trong [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121).
+- Tư duy "cố định phần tử bên phải, hỏi điều tốt nhất bên trái".
+
+### Ý tưởng và sơ đồ
+
+Mỗi phần tử `x` được dùng theo ba vai, theo đúng thứ tự:
+
+```mermaid
+flowchart LR
+    X["Phần tử x"] --> K["Vai k:<br/>best = max(best, maxDiff * x)"]
+    K --> J["Vai j:<br/>maxDiff = max(maxDiff, maxI - x)"]
+    J --> I["Vai i:<br/>maxI = max(maxI, x)"]
+```
+
+Lần theo `nums = [12, 6, 1, 2, 7]`:
+
+```mermaid
+flowchart TD
+    A["x = 12: best 0, maxDiff 0, maxI 12"] --> B["x = 6: best 0, maxDiff 6, maxI 12"]
+    B --> C["x = 1: best 6, maxDiff 11, maxI 12"]
+    C --> D["x = 2: best 22, maxDiff 11, maxI 12"]
+    D --> E["x = 7: best 77, maxDiff 11, maxI 12"]
+    E --> R(["Đáp án 77 = (12 - 1) * 7"])
+```
+
+### Các bước giải
+
+1. `best = maxI = maxDiff = 0`.
+2. Với mỗi `x`: cập nhật `best` bằng `maxDiff * x`, rồi `maxDiff` bằng `maxI - x`, rồi `maxI` bằng `x`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt quét.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài nhiều chỉ số có thứ tự `i < j < k` thường giải bằng cách **giữ "tốt nhất của tiền tố" cho từng tầng**, cập nhật từ tầng ngoài vào trong.
+- Thứ tự cập nhật trong vòng lặp chính là cách giữ ràng buộc chỉ số; đảo thứ tự sẽ cho phép `i = j` hoặc `j = k`.
+- Tích có thể tới 10^12 ở bản khó: dùng kiểu `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [2874. Maximum Value of an Ordered Triplet II](#p2874): cùng bài với n lớn, chỉ lời giải O(n) mới qua.
+- [1014. Best Sightseeing Pair](10-quy-hoach-dong.md#p1014): cặp chỉ số, giữ giá trị tốt nhất của tiền tố đã cộng bù chỉ số.
+- [334. Increasing Triplet Subsequence](11-tham-lam.md#p0334): bộ ba có thứ tự, cũng chỉ cần giữ vài giá trị khi quét.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2874"></a>2874. Maximum Value of an Ordered Triplet II
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2874-maximum-value-of-an-ordered-triplet-ii/)
+
+### Bài toán hỏi gì
+
+Giống [2873. Maximum Value of an Ordered Triplet I](#p2873): với `i < j < k`, giá trị bộ ba là `(nums[i] - nums[j]) * nums[k]`, tìm giá trị lớn nhất (hoặc 0). Khác biệt là mảng dài tới 10^5 phần tử, nên lời giải phải gần tuyến tính.
+
+### Cách nghĩ
+
+- **Ngây thơ:** O(n³) là 10^15 phép tính; kể cả O(n²) với cách cố định `j` rồi tìm max hai bên cũng là 10^10. Cả hai đều quá chậm.
+- **Tách ba chỉ số thành các câu hỏi độc lập:** cố định `j` ở giữa. Vì `nums[k] > 0` và ta muốn tích lớn, với `j` cố định cần `nums[i]` **lớn nhất bên trái** và `nums[k]` **lớn nhất bên phải**. Hai giá trị này là max tiền tố và max hậu tố, tính trước được trong O(n). Đây là lời giải O(n) với O(n) bộ nhớ.
+- **Gọn hơn nữa:** cố định `k` thay vì `j`. Khi đó cần `max(nums[i] - nums[j])` trên tiền tố, và đại lượng này tự nó cũng cập nhật được từ max tiền tố. Ta giữ hai biến `maxI`, `maxDiff` khi quét, không cần mảng phụ: O(n) thời gian, O(1) bộ nhớ.
+- Cả hai cách đều dựa trên cùng một ý: **cố định một chỉ số, mọi thứ còn lại là "tốt nhất của tiền tố/hậu tố"**.
+
+### Kiến thức cần có trước
+
+- Lời giải của [2873. Maximum Value of an Ordered Triplet I](#p2873).
+- Mảng max tiền tố / max hậu tố.
+- Tràn số: tích tới 10^12 vượt `int` 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Hai lời giải O(n) đặt cạnh nhau:
+
+```mermaid
+flowchart TD
+    P["Cố định một chỉ số"] --> J["Cố định j ở giữa"]
+    P --> K["Cố định k ở cuối"]
+    J --> J1["Cần max bên trái và max bên phải<br/>mảng prefixMax, suffixMax<br/>O(n) bộ nhớ"]
+    K --> K1["Cần max(nums[i] - nums[j]) bên trái<br/>giữ maxI và maxDiff khi quét<br/>O(1) bộ nhớ"]
+```
+
+Lời giải của repo đi theo nhánh "cố định `k`". Lần theo `nums = [1, 10, 3, 4, 19]`:
+
+```mermaid
+flowchart LR
+    A["x = 1<br/>maxI 1"] --> B["x = 10<br/>maxI 10"]
+    B --> C["x = 3<br/>maxDiff 7"]
+    C --> D["x = 4<br/>best 28"]
+    D --> E["x = 19<br/>best 133"]
+```
+
+Đáp án 133 = (10 - 3) * 19.
+
+### Các bước giải
+
+1. `best = maxI = maxDiff = 0` (dùng số nguyên 64 bit cho `best`).
+2. Với mỗi `x`, theo thứ tự: `best = max(best, maxDiff * x)`, `maxDiff = max(maxDiff, maxI - x)`, `maxI = max(maxI, x)`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài nhiều chỉ số có thứ tự, hãy hỏi: **cố định chỉ số nào** thì phần còn lại tách thành các đại lượng tiền tố/hậu tố đơn giản?
+- Mảng tiền tố/hậu tố là bước trung gian dễ nghĩ; thường có thể nén về vài biến khi chỉ cần một chiều quét.
+- Luôn kiểm tra giới hạn tích; trong C# đây là `long`, trong JS số thực vẫn chính xác tới 2^53.
+
+### Bài nâng cao gợi ý
+
+- [2909. Minimum Sum of Mountain Triplets II](#p2909): cố định đỉnh giữa, dùng min tiền tố và min hậu tố.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): max tiền tố và max hậu tố quyết định lượng nước ở mỗi cột.
+- [1014. Best Sightseeing Pair](10-quy-hoach-dong.md#p1014): phiên bản hai chỉ số của cùng mẫu quét.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2909"></a>2909. Minimum Sum of Mountain Triplets II
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-sum-of-mountain-triplets-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2909-minimum-sum-of-mountain-triplets-ii/)
+
+### Bài toán hỏi gì
+
+Giống bản I: chọn `i < j < k` với giá trị giữa lớn hơn hẳn hai giá trị hai bên, tổng ba giá trị nhỏ nhất, hoặc `-1` nếu không có. Khác biệt là mảng có thể dài tới 10⁵ phần tử, nên cách quét O(n²) không còn đủ nhanh.
+
+### Cách nghĩ
+
+- Ý tưởng từ [2908. Minimum Sum of Mountain Triplets I](01-mang-va-bang-bam.md#p2908) vẫn đúng: **cố định đỉnh `j`**, bên trái lấy min trước `j`, bên phải lấy min sau `j`.
+- Chỗ chậm là mỗi đỉnh lại quét lại hai bên. Nhưng "min của mọi phần tử trước `j`" chỉ là **min tiền tố**: đi từ trái sang, mỗi bước gộp thêm một phần tử. Tương tự "min sau `j`" là **min hậu tố**, tính một lần từ phải sang.
+- Sau khi có hai thông tin này, mỗi đỉnh kiểm tra O(1). Đây là mẫu chung "tiền tố/hậu tố cho mọi điểm chia", giống cách [42. Trapping Rain Water](02-hai-con-tro.md#p0042) dùng max hai phía.
+- Tổng ba số có thể tới 3·10⁸, vẫn vừa `int`, nhưng giữ kiểu `long` cho phép cộng trong C# là thói quen an toàn.
+
+### Kiến thức cần có trước
+
+- Tiền tố/hậu tố cho phép toán min/max (không chỉ tổng).
+- Bài bản dễ [2908. Minimum Sum of Mountain Triplets I](01-mang-va-bang-bam.md#p2908).
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): mỗi vị trí cần thông tin từ cả hai phía.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [5, 4, 8, 7, 10, 2]`:
+
+```mermaid
+flowchart LR
+    subgraph SUF["Min hậu tố (từ phải)"]
+    H["suffixMin = [2, 2, 2, 2, 2, 2]"]
+    end
+    subgraph SWP["Quét đỉnh (từ trái)"]
+    A["j=1, đỉnh 4, trái 5: loại"] --> B["j=2, đỉnh 8, trái 4, phải 2: 14"]
+    B --> C["j=3, đỉnh 7, trái 4, phải 2: 13"]
+    C --> D["j=4, đỉnh 10, trái 4, phải 2: 16"]
+    end
+    H --> A
+    D --> R(["Đáp án 13"])
+```
+
+Luồng xử lý:
+
+```mermaid
+flowchart TD
+    S["Tính suffixMin từ phải sang"] --> I["prefixMin = nums[0], best = vô cùng"]
+    I --> L["j chạy từ 1 đến n-2"]
+    L --> Q{"prefixMin < nums[j] và suffixMin[j+1] < nums[j]?"}
+    Q -- "Có" --> U["best = min(best, tổng ba số)"]
+    Q -- "Không" --> P["giữ nguyên"]
+    U --> M["prefixMin = min(prefixMin, nums[j])"]
+    P --> M
+    M --> L
+```
+
+### Các bước giải
+
+1. Tính `suffixMin[i] = min(nums[i..n-1])` bằng một lượt từ phải sang.
+2. Quét `j` từ 1 đến `n - 2`, giữ `prefixMin = min(nums[0..j-1])`.
+3. Nếu `prefixMin < nums[j]` và `suffixMin[j+1] < nums[j]`, cập nhật đáp án.
+4. Gộp `nums[j]` vào `prefixMin`; cuối cùng trả về đáp án hoặc `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt tuyến tính.
+- **Bộ nhớ:** O(n) cho mảng min hậu tố (min tiền tố chỉ cần một biến).
+
+### Sau bài này bạn nên biết
+
+- Khi bản O(n²) có dạng "với mỗi điểm, tính gì đó trên toàn bộ bên trái/bên phải", hãy nghĩ tới **mảng tiền tố/hậu tố**.
+- Chỉ cần lưu một phía thành mảng; phía còn lại có thể cập nhật bằng một biến chạy.
+- Cập nhật `prefixMin` **sau** khi xét đỉnh `j`, để đỉnh không tự so với chính nó.
+
+### Bài nâng cao gợi ý
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): max tiền tố và hậu tố quyết định lượng nước tại mỗi cột.
+- [1395. Count Number of Teams](#p1395): đếm bộ ba theo thứ tự bằng cách cố định phần tử giữa.
+- [456. 132 Pattern](07-ngan-xep.md#p0456): bộ ba có ràng buộc thứ tự, dùng min tiền tố kết hợp ngăn xếp đơn điệu.
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671): núi trên toàn dãy, LIS từ hai phía.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p2913"></a>2913. Subarrays Distinct Element Sum of Squares I
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-i/) · [Lời giải 4 ngôn ngữ](../../easy/2913-subarrays-distinct-element-sum-of-squares-i/)
+
+### Bài toán hỏi gì
+
+Với mỗi mảng con liên tiếp, đếm số giá trị khác nhau trong nó rồi bình phương lên. Trả về tổng các bình phương đó trên mọi mảng con.
+
+### Cách nghĩ
+
+- Mảng chỉ có tối đa 100 phần tử, tức khoảng 5.000 mảng con: quá ít để phải nghĩ phức tạp.
+- **Ngây thơ thật sự:** với mỗi mảng con, dựng một tập hợp từ đầu để đếm: O(n³). Vẫn chạy, nhưng có một cải tiến miễn phí.
+- **Mở rộng dần:** cố định đầu trái `i`, rồi đẩy đầu phải `j` từng bước. Mảng con `[i..j]` chỉ khác `[i..j-1]` đúng một phần tử, nên ta **giữ nguyên tập hợp** và thêm `nums[j]` vào. Kích thước tập chính là số giá trị khác nhau. Mỗi mảng con giờ tốn O(1).
+- Khi `n` lên tới 10⁵ (bài [2916. Subarrays Distinct Element Sum of Squares II](#p2916)), O(n²) không còn đủ: phải đảo góc nhìn, theo dõi đồng thời mọi đầu trái bằng cây Fenwick.
+
+### Kiến thức cần có trước
+
+- Tập hợp (`set`, `Set`, `HashSet`) để đếm giá trị khác nhau.
+- Duyệt mọi mảng con bằng hai vòng lặp, mở rộng đầu phải.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 1]`:
+
+```mermaid
+flowchart TD
+    I0["i = 0"] --> A["[1]: 1 giá trị, +1"]
+    A --> B["[1,2]: 2 giá trị, +4"]
+    B --> C["[1,2,1]: 2 giá trị, +4"]
+    I1["i = 1"] --> D["[2]: +1"]
+    D --> E["[2,1]: +4"]
+    I2["i = 2"] --> F["[1]: +1"]
+    C --> T(["Tổng 1+4+4+1+4+1 = 15"])
+    E --> T
+    F --> T
+```
+
+### Các bước giải
+
+1. Với mỗi `i` từ 0 tới `n - 1`, tạo tập rỗng.
+2. Với mỗi `j` từ `i` tới `n - 1`: thêm `nums[j]` vào tập, cộng `size²` vào tổng.
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) phép thêm vào tập băm.
+- **Bộ nhớ:** O(n) cho tập hợp.
+
+### Sau bài này bạn nên biết
+
+- Khi duyệt mọi mảng con, hãy **tái sử dụng trạng thái** khi mở rộng đầu phải thay vì tính lại từ đầu: O(n³) thành O(n²).
+- Với giới hạn nhỏ, lời giải đơn giản và đúng có giá trị hơn lời giải thông minh dễ sai.
+- Bài này còn là "máy kiểm chứng" tốt: dùng nó để sinh đáp án cho các test của bản khó.
+
+### Bài nâng cao gợi ý
+
+- [2916. Subarrays Distinct Element Sum of Squares II](#p2916): cùng đại lượng với `n` tới 10⁵, cần cập nhật đoạn và tổng đoạn.
+- [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828): tổng trên mọi chuỗi con, tính theo đóng góp từng vị trí.
+- [2262. Total Appeal of A String](10-quy-hoach-dong.md#p2262): tổng số ký tự khác nhau trên mọi chuỗi con, dùng vị trí xuất hiện trước đó.
+
+### Bài liên quan (cùng tag)
+
+- [2916. Subarrays Distinct Element Sum of Squares II](#p2916) (Array, Binary Indexed Tree, Hash Table, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Segment Tree)
+- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
+
+---
+
+## <a id="p2916"></a>2916. Subarrays Distinct Element Sum of Squares II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2916-subarrays-distinct-element-sum-of-squares-ii/)
+
+### Bài toán hỏi gì
+
+Giống bản I: tính tổng, trên mọi mảng con liên tiếp, của bình phương số giá trị khác nhau trong mảng con đó (lấy modulo `10^9 + 7`). Nhưng mảng dài tới 10⁵, nên duyệt từng mảng con O(n²) không còn khả thi.
+
+### Cách nghĩ
+
+- Có khoảng 5·10⁹ mảng con: không thể đụng vào từng cái. Ta cần **cập nhật hàng loạt**.
+- **Đổi góc nhìn:** quét đầu phải `r` từ trái sang. Với mỗi đầu trái `l ≤ r`, gọi `cnt[l]` là số giá trị khác nhau trong `nums[l..r]`. Đóng góp của mọi mảng con kết thúc tại `r` là `Σ cnt[l]²`.
+- **Khi thêm `nums[r]`, `cnt` thay đổi thế nào?** Gọi `p` là lần xuất hiện trước của cùng giá trị. Với `l ≤ p`, giá trị này đã có trong mảng con: `cnt[l]` không đổi. Với `p < l ≤ r`, nó là giá trị mới: `cnt[l]` tăng 1. Vậy chỉ có **một đoạn liên tiếp** `[p+1, r]` được cộng 1.
+- **Tổng bình phương thay đổi ra sao?** `(c+1)² - c² = 2c + 1`. Cộng trên cả đoạn: tổng bình phương tăng `2 · Σ cnt[p+1..r] + (r - p)`. Như vậy chỉ cần biết **tổng `cnt` trên một đoạn** trước khi cộng.
+- Hai thao tác cần: **cộng 1 trên đoạn** và **tính tổng đoạn**. Cây phân đoạn lười hoặc cặp hai cây Fenwick làm cả hai trong O(log n).
+
+### Kiến thức cần có trước
+
+- Cây Fenwick (BIT), ví dụ [307. Range Sum Query - Mutable](#p0307); mẹo dùng **hai BIT** cho "cộng đoạn, tổng đoạn".
+- Lời giải bản dễ [2913. Subarrays Distinct Element Sum of Squares I](#p2913).
+- Kỹ thuật "lần xuất hiện trước" để tính đóng góp, như [2262. Total Appeal of A String](10-quy-hoach-dong.md#p2262).
+
+### Ý tưởng và sơ đồ
+
+Mỗi bước quét:
+
+```mermaid
+flowchart TD
+    A["Đọc x = nums[r], p = vị trí trước của x (0 nếu chưa có)"] --> B["S = tổng cnt[p+1..r] (trước khi cộng)"]
+    B --> C["squares += 2·S + (r - p)"]
+    C --> D["cộng 1 vào cnt[p+1..r]"]
+    D --> E["ans += squares, last[x] = r"]
+```
+
+Vết chạy với `nums = [1, 2, 1]` (chỉ số từ 1):
+
+```mermaid
+flowchart LR
+    R1["r=1, x=1, p=0<br/>S=0, squares=1<br/>cnt=[1], ans=1"] --> R2["r=2, x=2, p=0<br/>S=1, squares=1+2+2=5<br/>cnt=[2,1], ans=6"]
+    R2 --> R3["r=3, x=1, p=1<br/>S=cnt[2..3]=1, squares=5+2+2=9<br/>cnt=[2,2,1], ans=15"]
+```
+
+Kiểm tra: `2² + 2² + 1² = 9`, khớp với `squares` sau bước 3.
+
+### Các bước giải
+
+1. Chuẩn bị hai cây Fenwick `b1`, `b2` (cộng đoạn, tổng đoạn trên `cnt`, chỉ số từ 1), bảng `last`, `squares = 0`, `ans = 0`.
+2. Với `r = 1..n`, `x = nums[r]`, `p = last[x]` (0 nếu chưa gặp):
+   - `S = prefix(r) - prefix(p)`;
+   - `squares = (squares + 2·S + (r - p)) mod M`;
+   - cộng 1 vào đoạn `[p+1, r]`;
+   - `last[x] = r`, `ans = (ans + squares) mod M`.
+3. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi bước vài thao tác Fenwick.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Bài "tổng trên mọi mảng con" thường giải bằng **quét đầu phải và duy trì thông tin cho mọi đầu trái cùng lúc**.
+- Thêm một phần tử chỉ ảnh hưởng các đầu trái **sau lần xuất hiện trước** của nó: mẫu "previous occurrence" rất hay gặp.
+- Để duy trì tổng bình phương dưới phép cộng đoạn, chỉ cần tổng bậc nhất: `(c+1)² - c² = 2c + 1`.
+- Tràn số: tổng `cnt` trên đoạn có thể tới n²/2 ≈ 5·10⁹; dùng `long` trong C#, còn JS vẫn chính xác vì dưới 2⁵³. Lấy modulo cho `squares` và `ans`.
+
+### Bài nâng cao gợi ý
+
+- [2262. Total Appeal of A String](10-quy-hoach-dong.md#p2262): cùng ý quét đầu phải với lần xuất hiện trước, nhưng chỉ cần tổng bậc nhất.
+- [828. Count Unique Characters of All Substrings of a Given String](10-quy-hoach-dong.md#p0828): tính đóng góp của từng vị trí qua lần xuất hiện trước và sau.
+- [307. Range Sum Query - Mutable](#p0307): nền tảng cây Fenwick/cây phân đoạn.
+- [2763. Sum of Imbalance Numbers of All Subarrays](01-mang-va-bang-bam.md#p2763): một đại lượng khác cộng trên mọi mảng con, cũng xử lý bằng cách mở rộng đầu phải.
+
+### Bài liên quan (cùng tag)
+
+- [2913. Subarrays Distinct Element Sum of Squares I](#p2913) (Array, Binary Indexed Tree, Hash Table, Segment Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Segment Tree)
+- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
+
+---
+
+## <a id="p2926"></a>2926. Maximum Balanced Subsequence Sum
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-balanced-subsequence-sum/) · [Lời giải 4 ngôn ngữ](../../hard/2926-maximum-balanced-subsequence-sum/)
+
+### Bài toán hỏi gì
+
+Chọn một dãy con khác rỗng của mảng. Với mỗi hai phần tử được chọn liền nhau ở chỉ số `i < j`, giá trị phải tăng ít nhất bằng khoảng cách chỉ số: `nums[j] - nums[i] ≥ j - i`. Tìm tổng lớn nhất của dãy con như vậy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** vét mọi dãy con là `2^n`; quy hoạch động `dp[i] = nums[i] + max dp[j]` trên mọi `j < i` thỏa điều kiện là O(n²), vẫn quá chậm với `n = 10^5`.
+- **Bước biến đổi then chốt:** điều kiện trộn lẫn giá trị và chỉ số của hai phần tử. Hãy **gom mỗi phần tử về một phía**: `nums[i] - i ≤ nums[j] - j`. Đặt `key[i] = nums[i] - i`, điều kiện chỉ còn là "khóa không giảm".
+- Vậy bài toán trở thành **dãy con không giảm theo khóa có tổng trọng số lớn nhất**, họ hàng của bài dãy con tăng dài nhất (LIS), chỉ khác là tối đa tổng thay vì độ dài.
+- Truy vấn cần thiết ở mỗi bước: "trong các `j` đã duyệt có `key[j] ≤ key[i]`, `dp[j]` lớn nhất là bao nhiêu?". Đây là **truy vấn max tiền tố** trên trục khóa, cập nhật điểm chỉ làm tăng giá trị: đúng sở trường của cây Fenwick (BIT). Khóa có thể rất lớn hoặc âm, nên cần **nén tọa độ** trước.
+- Thêm `max(0, ...)`: nếu chuỗi phía trước có tổng âm thì bỏ nó, bắt đầu mới từ `nums[i]`.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động dãy con tăng, như [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300).
+- Cây Fenwick cho truy vấn tiền tố (ở đây là max thay vì tổng), như trong [307. Range Sum Query - Mutable](#p0307).
+- Nén tọa độ bằng sắp xếp và tìm kiếm nhị phân.
+
+### Ý tưởng và sơ đồ
+
+Công thức: `dp[i] = nums[i] + max(0, max{ dp[j] : j < i, key[j] ≤ key[i] })`, đáp án là `max dp[i]`.
+
+```mermaid
+flowchart LR
+    A["nums[i] - i ≤ nums[j] - j"] --> B["key[i] = nums[i] - i"]
+    B --> C["dãy con có key không giảm"]
+    C --> D["dp[i] = nums[i] + max(0, max tiền tố theo key)"]
+    D --> E["cây Fenwick lưu max<br/>trên thứ hạng của key"]
+```
+
+Lần theo `nums = [3, 3, 5, 6]`: khóa là `[3, 2, 3, 3]`.
+
+```mermaid
+flowchart TD
+    S0["i=0, key 3: tiền tố trống<br/>dp = 3"] --> S1["i=1, key 2: tiền tố trống<br/>dp = 3"]
+    S1 --> S2["i=2, key 3: max(key ≤ 3) = 3<br/>dp = 5 + 3 = 8"]
+    S2 --> S3["i=3, key 3: max(key ≤ 3) = 8<br/>dp = 6 + 8 = 14"]
+    S3 --> R(["đáp án 14: chọn 3, 5, 6"])
+```
+
+### Các bước giải
+
+1. Tính `key[i] = nums[i] - i`, sắp xếp các khóa khác nhau và gán thứ hạng `1..m`.
+2. Khởi tạo cây Fenwick độ dài `m` với giá trị âm vô cùng.
+3. Duyệt `i` từ trái sang phải: hỏi max tiền tố tới thứ hạng của `key[i]`, tính `cur = nums[i] + max(0, kết quả)`, cập nhật cây tại thứ hạng đó bằng `cur`, cập nhật đáp án.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và `n` lần truy vấn / cập nhật Fenwick.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện dạng `a[j] - a[i] ≥ j - i` gần như luôn biến đổi được thành `a[i] - i ≤ a[j] - j`: **tách biến theo chỉ số** là phản xạ cần có.
+- Cây Fenwick làm được max tiền tố khi giá trị tại mỗi vị trí chỉ tăng; nếu cần giảm hay max trên đoạn bất kỳ thì dùng cây phân đoạn.
+- Khi mọi số đều âm, đáp án là phần tử lớn nhất; `max(0, ...)` cùng với khởi tạo âm vô cùng xử lý tự nhiên trường hợp này, đừng khởi tạo đáp án bằng 0.
+- Tổng có thể tới `10^14`, dùng số nguyên 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): bài gốc, có cả lời giải O(n log n) bằng tìm kiếm nhị phân.
+- [1626. Best Team With No Conflicts](10-quy-hoach-dong.md#p1626): sắp xếp rồi tìm dãy con không xung đột có tổng điểm lớn nhất, cùng khung DP.
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): LIS kèm đếm số cách, có thể làm bằng Fenwick.
+- [2407. Longest Increasing Subsequence II](#p2407): LIS với giới hạn bước nhảy, cần cây phân đoạn truy vấn max trên đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673) (Array, Binary Indexed Tree, Dynamic Programming, Segment Tree)
+- [1157. Online Majority Element In Subarray](#p1157) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [1395. Count Number of Teams](#p1395) (Array, Binary Indexed Tree, Dynamic Programming, Segment Tree)

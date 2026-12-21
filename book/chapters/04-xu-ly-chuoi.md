@@ -223,6 +223,12 @@ flowchart TD
 | 2710 | [Remove Trailing Zeros From a String](#p2710) | Dễ | Scan from the end past the zeros |
 | 2785 | [Sort Vowels in a String](#p2785) | Trung bình | Extract, sort and write back into the vowel slots |
 | 2800 | [Shortest String That Contains Three Strings](#p2800) | Trung bình | Try all 6 orders, merging with maximum overlap |
+| 2810 | [Faulty Keyboard](#p2810) | Dễ | Lazy reversal: double-ended buffer plus a direction flag |
+| 2851 | [String Transformation](#p2851) | Khó | KMP rotation matching plus closed-form rotation counting |
+| 2914 | [Minimum Number of Changes to Make Binary String Beautiful](#p2914) | Trung bình | Count mismatched aligned pairs |
+| 2947 | [Count Beautiful Substrings I](#p2947) | Trung bình | Enumerate substrings with running vowel and consonant counts |
+| 2949 | [Count Beautiful Substrings II](#p2949) | Khó | Prefix balance plus length modulo 2d in a hash map |
+| 2983 | [Palindrome Rearrangement Queries](#p2983) | Khó | Prefix letter counts with interval case analysis |
 
 ---
 
@@ -4255,11 +4261,11 @@ Ví dụ `k = 1`, `s = "cba"`: các phép xoay `cba`, `bac`, `acb`; nhỏ nhất
 ### Bài liên quan (cùng tag)
 
 - [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Math, Sorting, String)
+- [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Math, Sorting, String)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
 - [43. Multiply Strings](#p0043) (Math, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Sorting, String)
-- [67. Add Binary](#p0067) (Math, String)
 
 ---
 
@@ -5737,9 +5743,9 @@ Ví dụ `s1 = "xxxy"`, `s2 = "yyyx"`: `xy = 3`, `yx = 1`. Ghép một cặp `x/
 - [1903. Largest Odd Number in String](#p1903) (Greedy, Math, String)
 - [1927. Sum Game](11-tham-lam.md#p1927) (Greedy, Math, String)
 - [2038. Remove Colored Pieces if Both Neighbors are the Same Color](#p2038) (Greedy, Math, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
-- [43. Multiply Strings](#p0043) (Math, String)
+- [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Greedy, Math, String)
+- [2844. Minimum Operations to Make a Special Number](10-quy-hoach-dong.md#p2844) (Greedy, Math, String)
+- [2864. Maximum Odd Binary Number](05-toan-va-bit.md#p2864) (Greedy, Math, String)
 
 ---
 
@@ -7067,7 +7073,7 @@ flowchart TD
 - [1520. Maximum Number of Non-Overlapping Substrings](#p1520) (Greedy, Sorting, String)
 - [1585. Check If String Is Transformable With Substring Sort Operations](02-hai-con-tro.md#p1585) (Greedy, Sorting, String)
 - [1647. Minimum Deletions to Make Character Frequencies Unique](11-tham-lam.md#p1647) (Greedy, Sorting, String)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Greedy, Sorting, String)
 
 ---
 
@@ -7531,10 +7537,10 @@ flowchart LR
 
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Hash Table, Sorting, String)
 - [1647. Minimum Deletions to Make Character Frequencies Unique](11-tham-lam.md#p1647) (Greedy, Hash Table, Sorting, String)
+- [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Greedy, Hash Table, Sorting, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, Sorting, String)
 - [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Hash Table, Sorting, String)
-- [389. Find the Difference](05-toan-va-bit.md#p0389) (Hash Table, Sorting, String)
 
 ---
 
@@ -8336,10 +8342,10 @@ flowchart TD
 
 - [1397. Find All Good Strings](10-quy-hoach-dong.md#p1397) (Dynamic Programming, String, String Matching)
 - [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Dynamic Programming, String, String Matching)
+- [2851. String Transformation](#p2851) (Dynamic Programming, String, String Matching)
 - [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String)
 - [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (Dynamic Programming, String)
 - [22. Generate Parentheses](09-quay-lui.md#p0022) (Dynamic Programming, String)
-- [28. Find the Index of the First Occurrence in a String](#p0028) (String, String Matching)
 
 ---
 
@@ -9829,9 +9835,9 @@ flowchart TD
 - [1247. Minimum Swaps to Make Strings Equal](#p1247) (Greedy, Math, String)
 - [1927. Sum Game](11-tham-lam.md#p1927) (Greedy, Math, String)
 - [2038. Remove Colored Pieces if Both Neighbors are the Same Color](#p2038) (Greedy, Math, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
-- [43. Multiply Strings](#p0043) (Math, String)
+- [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Greedy, Math, String)
+- [2844. Minimum Operations to Make a Special Number](10-quy-hoach-dong.md#p2844) (Greedy, Math, String)
+- [2864. Maximum Odd Binary Number](05-toan-va-bit.md#p2864) (Greedy, Math, String)
 
 ---
 
@@ -12959,11 +12965,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [2800. Shortest String That Contains Three Strings](#p2800) (Enumeration, Greedy, String)
+- [2844. Minimum Operations to Make a Special Number](10-quy-hoach-dong.md#p2844) (Enumeration, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 - [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
-- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
 
 ---
 
@@ -13441,8 +13447,8 @@ flowchart TD
 - [2014. Longest Subsequence Repeated k Times](#p2014) (Enumeration, Hash Table, String)
 - [2272. Substring With Largest Variance](10-quy-hoach-dong.md#p2272) (Enumeration, Hash Table, String)
 - [2306. Naming a Company](01-mang-va-bang-bam.md#p2306) (Enumeration, Hash Table, String)
+- [2947. Count Beautiful Substrings I](#p2947) (Enumeration, Hash Table, String)
 - [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
 
 ---
 
@@ -14886,10 +14892,10 @@ Nếu thay ô cuối `lcp[3][3]` thành 3, bước dựng vẫn ra `abab`, nhưn
 
 - [1578. Minimum Time to Make Rope Colorful](11-tham-lam.md#p1578) (Array, Dynamic Programming, Greedy, String)
 - [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Dynamic Programming, Matrix, Union-Find)
+- [2900. Longest Unequal Adjacent Groups Subsequence I](01-mang-va-bang-bam.md#p2900) (Array, Dynamic Programming, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
-- [63. Unique Paths II](10-quy-hoach-dong.md#p0063) (Array, Dynamic Programming, Matrix)
 
 ---
 
@@ -15273,8 +15279,503 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [2259. Remove Digit From Number to Maximize Result](#p2259) (Enumeration, Greedy, String)
+- [2844. Minimum Operations to Make a Special Number](10-quy-hoach-dong.md#p2844) (Enumeration, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
 - [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 - [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
-- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
+
+---
+
+## <a id="p2810"></a>2810. Faulty Keyboard
+
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/faulty-keyboard/) · [Lời giải 4 ngôn ngữ](../../easy/2810-faulty-keyboard/)
+
+### Bài toán hỏi gì
+
+Bàn phím hỏng: mỗi khi gõ chữ `i`, toàn bộ văn bản đã gõ bị đảo ngược (và chữ `i` không xuất hiện); các chữ khác được nối vào cuối như bình thường. Cho chuỗi đã gõ, trả về văn bản cuối cùng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ một mảng ký tự và đảo ngược thật mỗi khi gặp `i`. Mỗi lần đảo tốn O(độ dài hiện tại), tổng O(n²). Với n nhỏ vẫn chạy được, nhưng có cách gọn hơn.
+- **Quan sát:** đảo ngược hai lần là như cũ, nên ta chỉ cần nhớ văn bản **đang bị lật hay không** (một cờ `flipped`). Khi văn bản đang lật, "nối vào cuối văn bản hiển thị" tương đương "chèn vào **đầu** văn bản lưu trữ".
+- Vậy cần một cấu trúc chèn được cả hai đầu trong O(1): hàng đợi hai đầu, hoặc hai mảng `front` (lưu ngược) và `back`. Cuối cùng ghép `front` đảo ngược với `back`, và nếu cờ đang bật thì đảo cả chuỗi một lần.
+- Đây là mẹo **đảo ngược lười**: không làm việc tốn kém ngay, chỉ ghi lại trạng thái và xử lý một lần ở cuối.
+
+### Kiến thức cần có trước
+
+- Hàng đợi hai đầu (deque) hoặc mô phỏng bằng hai mảng.
+- Thao tác chuỗi cơ bản và phép đảo ngược, như [344. Reverse String](02-hai-con-tro.md#p0344).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    C["Đọc ký tự ch"] --> Q{"ch = 'i'?"}
+    Q -- "Có" --> F["Đảo cờ flipped"]
+    Q -- "Không" --> R{"flipped?"}
+    R -- "Có" --> A["Thêm vào front<br/>(tức đầu văn bản lưu)"]
+    R -- "Không" --> B["Thêm vào back<br/>(cuối văn bản lưu)"]
+```
+
+Lần theo `"poiinter"`:
+
+```mermaid
+flowchart LR
+    S1["p, o: back = po"] --> S2["i, i: cờ bật rồi tắt"]
+    S2 --> S3["n, t, e, r: back = ponter"]
+    S3 --> S4(["Kết quả: ponter"])
+```
+
+### Các bước giải
+
+1. `front = []`, `back = []`, `flipped = false`.
+2. Với mỗi ký tự: nếu là `i` thì đảo cờ; nếu cờ bật thì thêm vào `front`, ngược lại thêm vào `back`.
+3. Văn bản lưu = `front` đảo ngược nối `back`.
+4. Nếu cờ đang bật, đảo ngược văn bản lưu. Trả về chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được thêm một lần, đảo ngược cuối cùng một lần.
+- **Bộ nhớ:** O(n) cho bộ đệm.
+
+### Sau bài này bạn nên biết
+
+- Thao tác "đảo ngược toàn bộ" lặp lại nhiều lần thường thay được bằng **một cờ hướng** cộng cấu trúc hai đầu.
+- Kỹ thuật làm lười (lazy) là ý tưởng nền của nhiều cấu trúc nâng cao, như cây phân đoạn có lazy propagation.
+- Kiểm tra biên: chuỗi kết thúc khi cờ đang bật, hoặc nhiều chữ `i` liên tiếp.
+
+### Bài nâng cao gợi ý
+
+- [1190. Reverse Substrings Between Each Pair of Parentheses](07-ngan-xep.md#p1190): đảo ngược lồng nhau, có lời giải O(n) cũng dựa trên đổi hướng đọc.
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844): mô phỏng gõ phím với thao tác đặc biệt.
+- [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): mô phỏng văn bản bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Simulation, String)
+- [67. Add Binary](#p0067) (Simulation, String)
+- [68. Text Justification](#p0068) (Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Simulation, String)
+- [415. Add Strings](#p0415) (Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Simulation, String)
+
+---
+
+## <a id="p2851"></a>2851. String Transformation
+
+**Độ khó:** Khó · **Tag:** Math, String, Dynamic Programming, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/string-transformation/) · [Lời giải 4 ngôn ngữ](../../hard/2851-string-transformation/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác cắt một hậu tố khác rỗng (và không phải cả chuỗi) rồi đưa nó lên đầu. Đếm số dãy gồm **đúng** `k` thao tác biến `s` thành `t`, lấy modulo `10⁹ + 7`; `k` có thể lớn tới khoảng 10¹⁵.
+
+### Cách nghĩ
+
+- **Ngây thơ:** QHĐ theo số bước và chuỗi hiện tại. Có tới `n` chuỗi (các phép quay) và `k` bước, `k` cỡ 10¹⁵ thì không thể lặp.
+- **Bước 1, nhận ra cấu trúc:** đưa hậu tố lên đầu là một **phép quay vòng**. Sau nhiều thao tác, chuỗi luôn là `s` quay đi tổng `r` vị trí (mod `n`). Mỗi thao tác cộng vào `r` một lượng **khác 0** bất kỳ trong `1..n-1`. Chuỗi cụ thể không còn quan trọng, chỉ còn bài toán trên nhóm `Z_n`.
+- **Bước 2, những phép quay nào cho ra `t`?** Phép quay `i` của `s` bằng `t` khi và chỉ khi `t` xuất hiện tại vị trí `i` của `s + s`. Dùng KMP (hoặc Z-function) trên `s + s[:-1]` tìm hết trong O(n). Với chuỗi tuần hoàn như `"ababab"` có thể có nhiều vị trí khớp.
+- **Bước 3, đếm số dãy:** gọi `f0(k)` = số dãy `k` bước có tổng quay là 0, `f1(k)` = số dãy kết thúc ở **một** độ quay khác 0 cụ thể (mọi độ quay khác 0 đối xứng nhau nên có cùng giá trị). Mỗi bước phải cộng lượng khác 0:
+  - từ 0 muốn về 0: không thể trong một bước, nên `f0(k+1) = (n-1)·f1(k)`;
+  - đến một độ quay khác 0 cụ thể: từ 0 có 1 cách, từ mỗi độ quay khác 0 còn lại có 1 cách, nên `f1(k+1) = f0(k) + (n-2)·f1(k)`.
+- Giải hệ truy hồi (hoặc nhận xét `f0 + (n-1)·f1 = (n-1)^k` và `f0 - f1` đổi dấu mỗi bước) được công thức đóng:
+  - `f0(k) = ((n-1)^k + (n-1)·(-1)^k) / n`,
+  - `f1(k) = ((n-1)^k - (-1)^k) / n`.
+- Chia cho `n` theo modulo nguyên tố là nhân với nghịch đảo `n^(MOD-2)` (định lý Fermat nhỏ). Lũy thừa nhanh xử lý `k` khổng lồ trong O(log k).
+
+### Kiến thức cần có trước
+
+- Tìm chuỗi con bằng KMP, như [28. Find the Index of the First Occurrence in a String](#p0028); nhận biết phép quay qua `s + s`, như [796. Rotate String](#p0796).
+- Truy hồi tuyến tính và cách giải bằng công thức đóng hoặc lũy thừa ma trận.
+- Lũy thừa nhanh và nghịch đảo modulo, như [50. Pow(x, n)](05-toan-va-bit.md#p0050).
+
+### Ý tưởng và sơ đồ
+
+Máy trạng thái rút gọn chỉ còn hai loại trạng thái: "đang ở độ quay 0" và "đang ở một độ quay khác 0 cụ thể":
+
+```mermaid
+stateDiagram-v2
+    Zero: Độ quay 0
+    NonZero: Độ quay khác 0 cụ thể
+    Zero --> NonZero: 1 cách
+    NonZero --> Zero: 1 cách
+    NonZero --> NonZero: n - 2 cách (sang khác 0 khác)
+```
+
+Toàn bộ lời giải:
+
+```mermaid
+flowchart TD
+    A["KMP: tìm t trong s + s[:-1]"] --> B["zeroOk = khớp tại vị trí 0<br/>others = số vị trí khớp khác 0"]
+    B --> C["pw = (n-1)^k, sign = (-1)^k, inv = n^(MOD-2)"]
+    C --> D["f0 = (pw + (n-1)·sign)·inv<br/>f1 = (pw - sign)·inv"]
+    D --> R(["đáp án = (zeroOk ? f0 : 0) + others·f1"])
+```
+
+Kiểm tra với `s = "abcd"`, `t = "cdab"`, `k = 2`: chỉ độ quay 2 khớp, `n = 4`, `f1(2) = (9 - 1)/4 = 2`. Đúng là có 2 cách: quay 1 rồi 1, hoặc 3 rồi 3.
+
+### Các bước giải
+
+1. Dựng bảng thất bại KMP của `t`, quét `s + s[:-1]`; mỗi lần khớp trọn ở vị trí `i`: nếu `i = 0` đặt `zeroOk`, ngược lại tăng `others`.
+2. Tính `(n-1)^k` bằng lũy thừa nhanh, `sign = (-1)^k`, `inv = n^(MOD-2)`.
+3. Tính `f0`, `f1` theo công thức, chuẩn hóa về số không âm.
+4. Trả về `(zeroOk ? f0 : 0) + others · f1` theo modulo.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + log k).
+- **Bộ nhớ:** O(n) cho bảng thất bại.
+
+### Sau bài này bạn nên biết
+
+- Thao tác "đưa đoạn cuối lên đầu" = phép quay; nhiều phép quay gộp lại = cộng các độ dịch trong `Z_n`.
+- **Đối xứng giảm số trạng thái:** `n` trạng thái rút về 2 lớp, truy hồi 2 × 2 giải được bằng công thức đóng (hoặc lũy thừa ma trận 2 × 2).
+- Kỹ thuật tìm mọi vị trí khớp của `t` trong `s + s` để liệt kê các phép quay hợp lệ.
+- Chú ý dấu khi trừ trong modulo, và `k` vượt 32 bit (C# dùng `long`, JS dùng `BigInt` cho phép nhân).
+
+### Bài nâng cao gợi ý
+
+- [796. Rotate String](#p0796): bài khởi động về nhận diện phép quay qua `s + s`.
+- [459. Repeated Substring Pattern](#p0459): liên hệ giữa chu kỳ của chuỗi và số phép quay trùng nhau.
+- [935. Knight Dialer](10-quy-hoach-dong.md#p0935): đếm số đường đi độ dài `k` trên đồ thị nhỏ, cũng giải bằng truy hồi và lũy thừa.
+
+### Bài liên quan (cùng tag)
+
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Math, String)
+- [902. Numbers At Most N Given Digit Set](05-toan-va-bit.md#p0902) (Dynamic Programming, Math, String)
+- [1397. Find All Good Strings](10-quy-hoach-dong.md#p1397) (Dynamic Programming, String, String Matching)
+- [1668. Maximum Repeating Substring](#p1668) (Dynamic Programming, String, String Matching)
+- [1896. Minimum Cost to Change the Final Value of Expression](07-ngan-xep.md#p1896) (Dynamic Programming, Math, String)
+- [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Dynamic Programming, Math, String)
+
+---
+
+## <a id="p2914"></a>2914. Minimum Number of Changes to Make Binary String Beautiful
+
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-changes-to-make-binary-string-beautiful/) · [Lời giải 4 ngôn ngữ](../../medium/2914-minimum-number-of-changes-to-make-binary-string-beautiful/)
+
+### Bài toán hỏi gì
+
+Một chuỗi nhị phân độ dài chẵn được gọi là "đẹp" nếu cắt được thành các đoạn độ dài chẵn, mỗi đoạn chỉ gồm một loại ký tự. Tìm số lần lật bit ít nhất để chuỗi trở nên đẹp.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách cắt và tính chi phí từng đoạn bằng DP. Được, nhưng thừa.
+- **Câu hỏi then chốt:** một đoạn chẵn toàn `0` (hoặc toàn `1`) có thể cắt nhỏ hơn nữa không? Có: `000000` = `00 | 00 | 00`. Vậy mọi cách cắt hợp lệ đều **tinh chỉnh được thành các khối độ dài 2**.
+- Do mọi đoạn đều dài chẵn và bắt đầu từ vị trí 0, các khối độ dài 2 luôn **thẳng hàng**: `(0,1), (2,3), (4,5), ...`. Chuỗi đẹp khi và chỉ khi **mỗi cặp thẳng hàng gồm hai bit giống nhau**.
+- Các cặp hoàn toàn độc lập: cặp `01` hoặc `10` cần đúng một lần lật, cặp `00` hoặc `11` không cần gì. Đáp án là số cặp lệch.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo bước 2.
+- Ý tưởng "rút gọn cấu trúc lớn thành đơn vị nhỏ nhất" khi điều kiện đóng dưới phép cắt.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A["Đoạn chẵn cùng ký tự"] --> B["luôn cắt được thành các khối '00' hoặc '11'"]
+    B --> C["khối bắt đầu ở vị trí chẵn: (0,1), (2,3), ..."]
+    C --> D{"cặp s[i], s[i+1] giống nhau?"}
+    D -- "Có" --> E["0 lần lật"]
+    D -- "Không" --> F["1 lần lật"]
+```
+
+Ví dụ `"1001"`:
+
+```mermaid
+flowchart LR
+    P1["cặp '10': lệch, +1"] --> P2["cặp '01': lệch, +1"]
+    P2 --> R(["Đáp án 2, ví dụ '1100' hoặc '0000'"])
+```
+
+### Các bước giải
+
+1. Duyệt `i = 0, 2, 4, ...`.
+2. Đếm các vị trí có `s[i] != s[i+1]`.
+3. Trả về số đếm được.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện "đẹp" được giữ nguyên khi cắt nhỏ, hãy tìm **đơn vị nhỏ nhất** thỏa điều kiện; bài toán thường trở nên tầm thường.
+- Tính "thẳng hàng" đến từ việc mọi đoạn đều dài chẵn: nếu đề cho phép đoạn lẻ thì lập luận này không còn đúng.
+- Một cặp lệch lật bit nào cũng được: không cần quan tâm kết quả cuối là `00` hay `11`.
+
+### Bài nâng cao gợi ý
+
+- [1758. Minimum Changes To Make Alternating Binary String](#p1758): đếm số lần đổi để chuỗi xen kẽ, cũng là so từng vị trí với mẫu.
+- [926. Flip String to Monotone Increasing](10-quy-hoach-dong.md#p0926): lật ít nhất để chuỗi không giảm, cần tiền tố/DP.
+- [1529. Minimum Suffix Flips](11-tham-lam.md#p1529): đếm số lần lật theo điểm thay đổi giữa các bit liền kề.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p2947"></a>2947. Count Beautiful Substrings I
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String, Enumeration, Number Theory, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-beautiful-substrings-i/) · [Lời giải 4 ngôn ngữ](../../medium/2947-count-beautiful-substrings-i/)
+
+### Bài toán hỏi gì
+
+Đếm số chuỗi con (liên tiếp, khác rỗng) có số nguyên âm bằng số phụ âm, đồng thời tích của hai số đếm đó chia hết cho `k`. Chuỗi ngắn (tối đa 1000 ký tự).
+
+### Cách nghĩ
+
+- **Ngây thơ nhất:** liệt kê mọi cặp `(i, j)` rồi đếm lại nguyên âm trong `s[i..j]`: O(n³). Với n = 1000 là 10⁹ thao tác, quá chậm.
+- **Bỏ việc đếm lại:** cố định điểm đầu `i`, kéo dài điểm cuối `j` từng ký tự và **cập nhật dần** hai biến đếm `v` (nguyên âm) và `c` (phụ âm). Mỗi chuỗi con giờ chỉ tốn O(1), tổng O(n²) = 10⁶, quá đủ.
+- Đây là kỹ thuật "mở rộng dần" cơ bản: thông tin của `s[i..j]` có được từ `s[i..j-1]` cộng thêm một ký tự.
+- Với chuỗi dài tới 5·10⁴ thì O(n²) không đủ; phiên bản khó [2949. Count Beautiful Substrings II](#p2949) cần thêm tổng tiền tố và một chút lý thuyết số. Bài này là bước đệm để hiểu điều kiện trước khi tối ưu.
+
+### Kiến thức cần có trước
+
+- Vòng lặp lồng nhau liệt kê chuỗi con.
+- Phép chia lấy dư để kiểm tra chia hết.
+- Ý tưởng cập nhật tăng dần thay vì tính lại từ đầu.
+
+### Ý tưởng và sơ đồ
+
+Lần theo `s = "baeyh"`, `k = 2`, chỉ xét các điểm đầu cho ra chuỗi đẹp:
+
+```mermaid
+flowchart LR
+    A["i = 0: 'ba'<br/>v=1, c=1, tích 1"] -- "1 không chia hết 2" --> B["'baey'<br/>v=2, c=2, tích 4"]
+    B -- "đẹp" --> C["i = 1: 'aeyh'<br/>v=2, c=2, tích 4"]
+    C -- "đẹp" --> R(["Tổng = 2"])
+```
+
+Một bước kéo dài điểm cuối:
+
+```mermaid
+flowchart TD
+    J["Thêm s[j]"] --> Q{"Nguyên âm?"}
+    Q -- "Có" --> V["v = v + 1"]
+    Q -- "Không" --> C["c = c + 1"]
+    V --> T{"v == c và v·c chia hết k?"}
+    C --> T
+    T -- "Có" --> P["Đếm thêm 1"]
+    T -- "Không" --> N["j = j + 1"]
+    P --> N
+```
+
+### Các bước giải
+
+1. Với mỗi điểm đầu `i`, đặt `v = c = 0`.
+2. Với `j` chạy từ `i` tới cuối: tăng `v` nếu `s[j]` là nguyên âm, ngược lại tăng `c`.
+3. Nếu `v == c` và `(v·c) mod k == 0` thì tăng đáp án.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), mỗi chuỗi con xử lý trong O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Cố định điểm đầu và mở rộng điểm cuối biến O(n³) thành O(n²) với gần như không tốn công.
+- Khi hai đại lượng phải bằng nhau, hãy nghĩ tới hiệu `v - c` (số dư cân bằng): đó là chìa khóa của bản khó.
+- Đọc ràng buộc để chọn mức tối ưu vừa đủ: n = 1000 thì O(n²) là hợp lý.
+
+### Bài nâng cao gợi ý
+
+- [2949. Count Beautiful Substrings II](#p2949): cùng điều kiện, chuỗi dài, cần tổng tiền tố và số học.
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): mảng con dài nhất có số 0 và số 1 bằng nhau, dùng hiệu cân bằng.
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371): tiền tố theo trạng thái nguyên âm, cùng họ.
+
+### Bài liên quan (cùng tag)
+
+- [2949. Count Beautiful Substrings II](#p2949) (Hash Table, Math, Number Theory, Prefix Sum, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Enumeration, Math, Number Theory)
+- [423. Reconstruct Original Digits from English](01-mang-va-bang-bam.md#p0423) (Hash Table, Math, String)
+
+---
+
+## <a id="p2949"></a>2949. Count Beautiful Substrings II
+
+**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Number Theory, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-beautiful-substrings-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2949-count-beautiful-substrings-ii/)
+
+### Bài toán hỏi gì
+
+Giống bài [2947. Count Beautiful Substrings I](#p2947): đếm chuỗi con có số nguyên âm bằng số phụ âm và tích hai số đó chia hết cho `k`. Khác biệt là chuỗi dài tới 5·10⁴ ký tự, nên O(n²) không còn chạy kịp.
+
+### Cách nghĩ
+
+- **Bước 1, viết lại điều kiện:** nếu nguyên âm bằng phụ âm và bằng `v`, thì tích là `v²`, độ dài là `2v`. Điều kiện thành: cân bằng bằng 0 **và** `v²` chia hết cho `k`.
+- **Bước 2, biến điều kiện chia hết thành điều kiện trên `v`:** gọi `d` là số nguyên dương nhỏ nhất sao cho `d²` chia hết cho `k`. Khi đó `v²` chia hết cho `k` **khi và chỉ khi** `v` là bội của `d`. Lý do: với mỗi thừa số nguyên tố `p` có mũ `e` trong `k`, `v²` chứa `p^e` đúng khi `v` chứa `p` với mũ ít nhất ⌈e/2⌉, và `d` chính là tích các `p^⌈e/2⌉`. Ví dụ `k = 8 = 2³` thì `d = 4`; `k = 12` thì `d = 6`. Tìm `d` đơn giản bằng cách thử `d = 1, 2, ...` (tối đa `k` lần).
+- **Bước 3, chuyển sang tiền tố:** chuỗi con `(i, j]` (giữa hai tiền tố độ dài `i` và `j`) đẹp khi:
+  - cân bằng tiền tố (`+1` cho nguyên âm, `-1` cho phụ âm) tại `i` và `j` bằng nhau, và
+  - độ dài `j - i` là bội của `2d`, tức `i ≡ j (mod 2d)`.
+- Hai điều kiện đều là "hai tiền tố có cùng khóa", với khóa `(cân bằng, chỉ số mod 2d)`. Đếm số cặp cùng khóa bằng bảng băm trong một lượt, y như [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560).
+
+Điểm mấu chốt của bài: một điều kiện trông "phi tuyến" (`v²` chia hết `k`) lại tương đương với một điều kiện **đồng dư** trên độ dài, và đồng dư thì nhét vào khóa băm được.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố kết hợp bảng băm đếm cặp, như [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560) và [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525).
+- Phân tích thừa số nguyên tố, phép đồng dư.
+- Lời giải bản dễ [2947. Count Beautiful Substrings I](#p2947) để hiểu điều kiện.
+
+### Ý tưởng và sơ đồ
+
+Chuỗi suy luận từ điều kiện gốc tới khóa băm:
+
+```mermaid
+flowchart TD
+    A["v nguyên âm = v phụ âm<br/>v·v chia hết k"] --> B["Tìm d nhỏ nhất<br/>d·d chia hết k"]
+    B --> C["v là bội của d<br/>độ dài là bội của 2d"]
+    A --> E["Cân bằng tiền tố bằng nhau"]
+    C --> F["Chỉ số tiền tố đồng dư mod 2d"]
+    E --> G["Khóa = (cân bằng, i mod 2d)"]
+    F --> G
+    G --> H(["Đếm cặp tiền tố cùng khóa"])
+```
+
+Lần theo `s = "abba"`, `k = 1` (nên `d = 1`, bước `2d = 2`). Tiền tố rỗng có khóa `(0, 0)`:
+
+```mermaid
+flowchart LR
+    P0["i=0: khóa (0,0)<br/>đã thấy 0"] --> P1["i=1 'a': (1,1)<br/>+0"]
+    P1 --> P2["i=2 'b': (0,0)<br/>+1"]
+    P2 --> P3["i=3 'b': (-1,1)<br/>+0"]
+    P3 --> P4["i=4 'a': (0,0)<br/>+2"]
+    P4 --> R(["Tổng = 3"])
+```
+
+Ba chuỗi đẹp là `"ab"`, `"ba"` và `"abba"`.
+
+### Các bước giải
+
+1. Tìm `d` nhỏ nhất với `d·d mod k == 0`; đặt `step = 2d`.
+2. Khởi tạo bảng băm với khóa `(0, 0)` đếm 1, `balance = 0`, đáp án 0.
+3. Với mỗi vị trí `i` từ 1 tới `n`: cập nhật `balance`; khóa là `(balance, i mod step)`; cộng số lần đã gặp khóa này vào đáp án, rồi tăng số đếm của khóa.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + k): một lượt qua chuỗi và vòng tìm `d`.
+- **Bộ nhớ:** O(n) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- "Hai đại lượng bằng nhau trên đoạn" nghĩa là hiệu tiền tố bằng nhau: luôn nghĩ tới cân bằng `+1/-1`.
+- Điều kiện chia hết trên độ dài đoạn chuyển thành đồng dư của chỉ số tiền tố.
+- `v²` chia hết `k` không tương đương `v` chia hết `k`; phải dùng `d` với mũ ⌈e/2⌉.
+- Đáp án có thể vượt 2³¹ (cỡ n²/4): dùng kiểu 64 bit trong C#.
+- Khi khóa là cặp số, có thể ghép thành một số nguyên `(balance + n)·step + r` để băm nhanh hơn.
+
+### Bài nâng cao gợi ý
+
+- [974. Subarray Sums Divisible by K](18-mang-cong-don-va-cay-fenwick.md#p0974): đếm cặp tiền tố cùng số dư, nền tảng của bước 3.
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): cân bằng `+1/-1` với bảng băm, bản đơn giản nhất.
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371): khóa tiền tố là trạng thái chẵn lẻ của nguyên âm.
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): mẫu "tiền tố + bảng băm" gốc.
+
+### Bài liên quan (cùng tag)
+
+- [2947. Count Beautiful Substrings I](#p2947) (Hash Table, Math, Number Theory, Prefix Sum, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
+- [423. Reconstruct Original Digits from English](01-mang-va-bang-bam.md#p0423) (Hash Table, Math, String)
+- [523. Continuous Subarray Sum](18-mang-cong-don-va-cay-fenwick.md#p0523) (Hash Table, Math, Prefix Sum)
+
+---
+
+## <a id="p2983"></a>2983. Palindrome Rearrangement Queries
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-rearrangement-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2983-palindrome-rearrangement-queries/)
+
+### Bài toán hỏi gì
+
+Chuỗi `s` có độ dài chẵn. Mỗi truy vấn cho một đoạn ở nửa đầu và một đoạn ở nửa sau; được tùy ý sắp xếp lại ký tự **bên trong** hai đoạn đó. Với từng truy vấn (độc lập nhau), hỏi có thể biến `s` thành chuỗi đối xứng (palindrome) không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, thử sắp xếp lại rồi kiểm tra: số hoán vị bùng nổ. Ngay cả cách đếm ký tự O(n) mỗi truy vấn cũng quá chậm khi có nhiều truy vấn.
+- **Gấp đôi chuỗi:** palindrome nghĩa là `s[i] = s[n-1-i]`. Đặt `s1` = nửa đầu, `s2` = nửa sau **đảo ngược**. Khi đó `s` là palindrome ⇔ `s1 = s2` từng vị trí. Đoạn ở nửa sau `[c, d]` trở thành đoạn `B = [n-1-d, n-1-c]` trên `s2`; đoạn ở nửa đầu là `A = [a, b]` trên `s1`.
+- **Câu hỏi 1: phần cố định có khớp chưa?** Mọi vị trí nằm ngoài `A ∪ B` không thể thay đổi, nên phải đã khớp. Dùng **tổng tiền tố số vị trí lệch** và bao hàm - loại trừ: lệch ngoài = tổng lệch - lệch(A) - lệch(B) + lệch(A ∩ B). Mỗi truy vấn O(1).
+- **Câu hỏi 2: phần tự do có đủ chữ cái không?** So **tập đa phần tử** chữ cái bằng tiền tố đếm 26 chữ cái. Có bốn tình huống hình học:
+  - **Rời nhau:** `s1[A]` phải có cùng bộ chữ cái với `s2[A]` (phần cố định đối diện), và `s2[B]` cùng bộ với `s1[B]`.
+  - **A chứa B:** chỉ cần `s1[A]` và `s2[A]` cùng bộ chữ cái. Phần `s2` trong `A` nhưng ngoài `B` cố định; `s1[A]` đáp ứng nó trước, phần dư khớp với `s2[B]` vốn tự do.
+  - **B chứa A:** đối xứng.
+  - **Chồng một phần** (A bắt đầu trước): `s1[A]` phải trả trước các chữ cái cố định `s2[a .. đầu B - 1]`; `s2[B]` phải trả trước `s1[cuối A + 1 .. cuối B]`. Hai phần dư đều không âm và phải **bằng nhau**, vì chúng cùng lấp phần giao. Trường hợp B bắt đầu trước làm tương tự.
+
+### Kiến thức cần có trước
+
+- Kiểm tra palindrome bằng hai con trỏ ([125. Valid Palindrome](02-hai-con-tro.md#p0125)).
+- Tổng tiền tố cho truy vấn đoạn ([303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303)).
+- Đếm tần suất 26 chữ cái và so sánh hai bộ đếm.
+- Bao hàm - loại trừ trên hai đoạn.
+
+### Ý tưởng và sơ đồ
+
+Gấp chuỗi `s = "abcabc"` (n = 6): `s1 = "abc"`, `s2 = đảo("abc") = "cba"`. Truy vấn `[1, 1, 3, 5]` cho `A = [1, 1]`, `B = [0, 2]`: B chứa A, và `s1`, `s2` trên `[0, 2]` cùng bộ chữ cái → đúng.
+
+```mermaid
+flowchart LR
+    S["s = abc | abc"] --> S1["s1 = abc (nửa đầu)"]
+    S --> S2["s2 = cba (nửa sau đảo ngược)"]
+    S1 --> P["Palindrome ⇔ s1 = s2 từng vị trí"]
+    S2 --> P
+    P --> Q["Đoạn [3, 5] ở nửa sau ↦ B = [0, 2] trên s2"]
+```
+
+Cây quyết định cho một truy vấn:
+
+```mermaid
+flowchart TD
+    A0["Đổi [c, d] thành B = [n-1-d, n-1-c]"] --> Q1{"Còn vị trí lệch ngoài A ∪ B?"}
+    Q1 -- "Có" --> F(["false"])
+    Q1 -- "Không" --> Q2{"A và B quan hệ thế nào?"}
+    Q2 -- "Rời nhau" --> R1["cnt1(A) = cnt2(A) và cnt1(B) = cnt2(B)"]
+    Q2 -- "A chứa B" --> R2["cnt1(A) = cnt2(A)"]
+    Q2 -- "B chứa A" --> R3["cnt1(B) = cnt2(B)"]
+    Q2 -- "Chồng một phần" --> R4["Hai phần dư không âm<br/>và bằng nhau"]
+```
+
+### Các bước giải
+
+1. Dựng `pre1`, `pre2`: tiền tố đếm 26 chữ cái của `s1` và `s2`; `mis`: tiền tố số vị trí `s1[i] ≠ s2[i]`.
+2. Với mỗi truy vấn, đổi đoạn thứ hai sang tọa độ của `s2`.
+3. Kiểm tra lệch ngoài hợp hai đoạn bằng bao hàm - loại trừ.
+4. Phân loại quan hệ hai đoạn và so bộ đếm như trên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26 · (n + q)): dựng tiền tố một lần, mỗi truy vấn vài phép trừ 26 phần tử.
+- **Bộ nhớ:** O(26 · n) cho hai bảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **Gấp chuỗi** biến điều kiện palindrome thành so sánh hai chuỗi từng vị trí; rất hữu ích cho bài truy vấn.
+- Bài nhiều truy vấn đoạn: tiền tố cho đếm, bao hàm - loại trừ cho hợp hai đoạn.
+- Phân tích trường hợp hình học (rời, chứa, chồng một phần) phải đầy đủ; nên kiểm chứng bằng vét cạn trên chuỗi ngắn, như bộ test của bài này đã làm.
+
+### Bài nâng cao gợi ý
+
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177): truy vấn palindrome trên đoạn với tiền tố đếm chữ cái.
+- [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409): điều kiện đếm chữ cái để ghép thành palindrome.
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303): nền tảng tổng tiền tố cho truy vấn đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Hash Table, Prefix Sum, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [336. Palindrome Pairs](#p0336) (Array, Hash Table, String)
+- [500. Keyboard Row](01-mang-va-bang-bam.md#p0500) (Array, Hash Table, String)

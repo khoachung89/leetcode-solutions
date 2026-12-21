@@ -56,6 +56,7 @@ flowchart TD
 | 2227 | [Encrypt and Decrypt Strings](#p2227) | Khó | Encrypt the dictionary up front and count the results |
 | 2261 | [K Divisible Elements Subarrays](#p2261) | Trung bình | Trie of subarrays: count new nodes while extending each start |
 | 2416 | [Sum of Prefix Scores of Strings](#p2416) | Khó | Trie with a pass-through counter on every node |
+| 2935 | [Maximum Strong Pair XOR II](#p2935) | Khó | Sorted sliding window with a binary trie that supports deletion |
 
 ---
 
@@ -492,10 +493,10 @@ flowchart LR
 
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, Trie)
 - [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Hash Table, Trie)
+- [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932) (Array, Bit Manipulation, Hash Table, Trie)
+- [2935. Maximum Strong Pair XOR II](#p2935) (Array, Bit Manipulation, Hash Table, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
-- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, Trie)
 
 ---
 
@@ -1419,7 +1420,7 @@ flowchart LR
 - [421. Maximum XOR of Two Numbers in an Array](#p0421): bài gốc về trie nhị phân và XOR lớn nhất.
 - [1697. Checking Existence of Edge Length Limited Paths](14-do-thi-bfs-dfs.md#p1697): cùng kỹ thuật sắp xếp truy vấn theo ngưỡng, nhưng kết hợp với DSU.
 - [1938. Maximum Genetic Difference Query](#p1938): trie nhị phân có cả thêm và xóa, duyệt DFS trên cây.
-- [2935. Maximum Strong Pair XOR II](https://leetcode.com/problems/maximum-strong-pair-xor-ii/): trie nhị phân kết hợp cửa sổ trượt, cần xóa số khỏi trie.
+- [2935. Maximum Strong Pair XOR II](#p2935): trie nhị phân kết hợp cửa sổ trượt, cần xóa số khỏi trie.
 
 ### Bài liên quan (cùng tag)
 
@@ -1427,8 +1428,8 @@ flowchart LR
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Trie)
 - [1803. Count Pairs With XOR in a Range](#p1803) (Array, Bit Manipulation, Trie)
 - [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Trie)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, Trie)
-- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932) (Array, Bit Manipulation, Trie)
+- [2935. Maximum Strong Pair XOR II](#p2935) (Array, Bit Manipulation, Trie)
 
 ---
 
@@ -1514,8 +1515,8 @@ Kiểm tra lại: `2 ^ 1 = 3 < 4` được đếm, `2 ^ 4 = 6` không. Đúng.
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Trie)
 - [1707. Maximum XOR With an Element From Array](#p1707) (Array, Bit Manipulation, Trie)
 - [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Trie)
-- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, Trie)
-- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
+- [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932) (Array, Bit Manipulation, Trie)
+- [2935. Maximum Strong Pair XOR II](#p2935) (Array, Bit Manipulation, Trie)
 
 ---
 
@@ -1599,9 +1600,9 @@ Nhãn và giá trị đều nhỏ hơn 2^18, nên trie chỉ có 18 tầng. Đ�
 - [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Bit Manipulation, Hash Table, Trie)
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, Trie)
 - [1948. Delete Duplicate Folders in System](#p1948) (Array, Depth-First Search, Hash Table, Trie)
+- [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932) (Array, Bit Manipulation, Hash Table, Trie)
+- [2935. Maximum Strong Pair XOR II](#p2935) (Array, Bit Manipulation, Hash Table, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
 
 ---
 
@@ -1950,3 +1951,86 @@ flowchart LR
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
 - [212. Word Search II](#p0212) (Array, String, Trie)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)
+
+---
+
+## <a id="p2935"></a>2935. Maximum Strong Pair XOR II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Bit Manipulation, Trie, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-strong-pair-xor-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2935-maximum-strong-pair-xor-ii/)
+
+### Bài toán hỏi gì
+
+Giống [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932): hai giá trị là **cặp mạnh** khi khoảng cách giữa chúng không vượt quá số nhỏ hơn, và ta cần XOR lớn nhất trong các cặp mạnh. Khác biệt: mảng có tới hàng chục nghìn phần tử, nên duyệt mọi cặp là quá chậm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** O(n²) cặp, khoảng 10⁹ phép tính. Không được.
+- **Tách hai yêu cầu:** bài có hai thành phần độc lập: (1) tập "bạn hợp lệ" của mỗi số là gì, (2) trong một tập số, ai cho XOR lớn nhất với `y`. Giải riêng từng phần rồi ghép lại.
+- **Phần 1, điều kiện thành cửa sổ:** với `x ≤ y`, điều kiện `y - x ≤ x` chính là `y ≤ 2x`, tức `x ≥ y/2`. Sau khi sắp xếp, các bạn của `y` (không lớn hơn `y`) là một **đoạn liên tiếp** kết thúc ở `y`. Khi `y` tăng, ngưỡng `y/2` tăng, nên đầu trái của đoạn chỉ tiến sang phải: đó là **cửa sổ trượt**.
+- **Phần 2, XOR lớn nhất bằng trie:** chèn các số vào trie nhị phân theo bit từ cao xuống thấp. Để tối đa XOR với `y`, tại mỗi bit ta ưu tiên đi nhánh có bit **ngược** với bit của `y`, vì một bit 1 ở vị trí cao đáng giá hơn mọi bit thấp cộng lại. Đây là kỹ thuật của [421. Maximum XOR of Two Numbers in an Array](#p0421).
+- **Ghép lại cần xóa khỏi trie:** cửa sổ trượt đẩy số cũ ra, nên mỗi nút trie giữ một **bộ đếm** số phần tử đi qua. Xóa là giảm bộ đếm; nhánh có bộ đếm 0 coi như không tồn tại.
+
+### Kiến thức cần có trước
+
+- Trie nhị phân và truy vấn XOR lớn nhất ([421. Maximum XOR of Two Numbers in an Array](#p0421)).
+- Cửa sổ trượt hai con trỏ trên mảng đã sắp xếp.
+- Phép dịch bit và lấy bit thứ `b`: `(v >> b) & 1`.
+
+### Ý tưởng và sơ đồ
+
+Một bước của vòng lặp chính:
+
+```mermaid
+flowchart TD
+    A["Lấy y kế tiếp (mảng đã sắp)"] --> B["Chèn y vào trie<br/>(tăng bộ đếm)"]
+    B --> Q{"2 * nums[left] < y ?"}
+    Q -- "Có" --> D["Xóa nums[left] khỏi trie<br/>left = left + 1"]
+    D --> Q
+    Q -- "Không" --> E["Truy vấn trie: XOR lớn nhất với y"]
+    E --> F["Cập nhật best"]
+```
+
+Truy vấn đi từ bit cao xuống, minh họa với `y = 5 = 101` trong trie chứa `{3, 4}` (`011`, `100`):
+
+```mermaid
+flowchart LR
+    R["Gốc"] -- "bit 2 của y là 1<br/>muốn 0: có (3)" --> A["res = 100"]
+    A -- "bit 1 của y là 0<br/>muốn 1: có" --> B["res = 110"]
+    B -- "bit 0 của y là 1<br/>muốn 0: không có<br/>đi nhánh 1" --> C(["res = 110 = 6 = 5 XOR 3"])
+```
+
+Mảng `[1, 2, 3, 4, 5]`: khi `y = 4`, cửa sổ là `{2, 3, 4}` (vì `1 < 4/2` bị loại), trie cho `4 XOR 3 = 7`, cũng là đáp án.
+
+### Các bước giải
+
+1. Sắp xếp mảng; `left = 0`, `best = 0`.
+2. Với mỗi `y` theo thứ tự: chèn `y`; trong khi `2·nums[left] < y` thì xóa `nums[left]` và tăng `left`.
+3. Truy vấn XOR lớn nhất của `y` với các số trong trie, cập nhật `best`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + n·B) với B = 20 bit (giá trị nhỏ hơn 2²⁰).
+- **Bộ nhớ:** O(n·B) nút trie.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"sắp xếp + cửa sổ trượt + cấu trúc dữ liệu hỗ trợ xóa"**: cửa sổ quyết định tập ứng viên, cấu trúc trả lời truy vấn tối ưu trên tập đó.
+- Trie có **bộ đếm** cho phép xóa mềm, không cần xóa nút thật.
+- Biến đổi đại số điều kiện (`|x - y| ≤ min` thành `y ≤ 2x`) thường mở ra tính đơn điệu.
+- Cài trie bằng mảng phẳng (mảng con 0, mảng con 1) nhanh và ít cấp phát hơn dùng đối tượng.
+
+### Bài nâng cao gợi ý
+
+- [421. Maximum XOR of Two Numbers in an Array](#p0421): nền tảng trie XOR, không có ràng buộc cặp.
+- [1707. Maximize XOR With an Element From Array](#p1707): truy vấn XOR có giới hạn giá trị, sắp xếp truy vấn và chèn dần vào trie.
+- [1803. Count Pairs With XOR in a Range](#p1803): dùng trie có bộ đếm để **đếm** cặp thay vì tìm cực đại.
+
+### Bài liên quan (cùng tag)
+
+- [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932) (Array, Bit Manipulation, Hash Table, Sliding Window, Trie)
+- [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Bit Manipulation, Hash Table, Trie)
+- [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, Trie)
+- [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Hash Table, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)

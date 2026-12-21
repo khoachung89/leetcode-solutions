@@ -112,6 +112,9 @@ flowchart TD
 | 2602 | [Minimum Operations to Make All Array Elements Equal](#p2602) | Trung bình | Sort, prefix sums and binary search per query |
 | 2616 | [Minimize the Maximum Difference of Pairs](#p2616) | Trung bình | Binary search on the answer with greedy adjacent pairing |
 | 2790 | [Maximum Number of Groups With Increasing Length](#p2790) | Khó | Sort and compare prefix sums with triangular numbers |
+| 2812 | [Find the Safest Path in a Grid](#p2812) | Trung bình | Multi-source BFS, then union-find opening cells by decreasing distance |
+| 2861 | [Maximum Number of Alloys](#p2861) | Trung bình | Binary search on the answer for each machine |
+| 2967 | [Minimum Cost to Make Array Equalindromic](#p2967) | Trung bình | Median, then the nearest palindromes on each side |
 
 ---
 
@@ -3122,8 +3125,8 @@ flowchart LR
 - [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631) (Array, Binary Search, Heap (Priority Queue), Matrix)
+- [2812. Find the Safest Path in a Grid](#p2812) (Array, Binary Search, Heap (Priority Queue), Matrix)
 - [74. Search a 2D Matrix](#p0074) (Array, Binary Search, Matrix)
-- [240. Search a 2D Matrix II](#p0240) (Array, Binary Search, Matrix)
 
 ---
 
@@ -3540,9 +3543,9 @@ flowchart LR
 - [1686. Stone Game VI](11-tham-lam.md#p1686) (Array, Greedy, Heap (Priority Queue), Math, Sorting)
 - [2333. Minimum Sum of Squared Difference](11-tham-lam.md#p2333) (Array, Binary Search, Greedy, Heap (Priority Queue), Sorting)
 - [2790. Maximum Number of Groups With Increasing Length](#p2790) (Array, Binary Search, Greedy, Math, Sorting)
+- [2967. Minimum Cost to Make Array Equalindromic](#p2967) (Array, Binary Search, Greedy, Math, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
-- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -3628,10 +3631,10 @@ flowchart TD
 
 - [1488. Avoid Flood in The City](11-tham-lam.md#p1488) (Array, Binary Search, Greedy, Hash Table)
 - [2554. Maximum Number of Integers to Choose From a Range I](11-tham-lam.md#p2554) (Array, Binary Search, Greedy, Hash Table)
+- [2856. Minimum Array Length After Pair Removals](02-hai-con-tro.md#p2856) (Array, Binary Search, Greedy, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
 - [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300) (Array, Binary Search, Longest Increasing Subsequence)
 - [334. Increasing Triplet Subsequence](11-tham-lam.md#p0334) (Array, Greedy, Longest Increasing Subsequence)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
 
 ---
 
@@ -3793,7 +3796,7 @@ flowchart TD
 - [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358) (Binary Search, Greedy, Math)
 - [2601. Prime Subtraction Operation](#p2601) (Binary Search, Greedy, Math)
 - [2790. Maximum Number of Groups With Increasing Length](#p2790) (Binary Search, Greedy, Math)
-- [69. Sqrt(x)](#p0069) (Binary Search, Math)
+- [2967. Minimum Cost to Make Array Equalindromic](#p2967) (Binary Search, Greedy, Math)
 
 ---
 
@@ -5620,10 +5623,10 @@ flowchart TD
 
 - [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Counting)
 - [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Counting)
+- [2856. Minimum Array Length After Pair Removals](02-hai-con-tro.md#p2856) (Array, Binary Search, Counting)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
 - [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
-- [35. Search Insert Position](#p0035) (Array, Binary Search)
 
 ---
 
@@ -5782,7 +5785,7 @@ Tổng hai phần tử có thể tới `2 · 10^9` và số cặp tới khoảng
 
 ### Bài nâng cao gợi ý
 
-- [2824. Count Pairs Whose Sum is Less than Target](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/): phiên bản một phía, đúng hàm `atMost`.
+- [2824. Count Pairs Whose Sum is Less than Target](02-hai-con-tro.md#p2824): phiên bản một phía, đúng hàm `atMost`.
 - [15. 3Sum](02-hai-con-tro.md#p0015): cố định một phần tử rồi dùng hai con trỏ cho phần còn lại.
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327): đếm tổng đoạn con nằm trong `[lower, upper]`, khó hơn hẳn (merge sort hoặc cây chỉ số).
 
@@ -5956,8 +5959,8 @@ Lưu ý: khi đã trừ số nguyên tố lớn nhất `p < x - prev` thì chắ
 - [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358) (Array, Binary Search, Greedy, Math)
 - [2607. Make K-Subarray Sums Equal](11-tham-lam.md#p2607) (Array, Greedy, Math, Number Theory)
 - [2790. Maximum Number of Groups With Increasing Length](#p2790) (Array, Binary Search, Greedy, Math)
-- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math)
+- [2818. Apply Operations to Maximize Score](07-ngan-xep.md#p2818) (Array, Greedy, Math, Number Theory)
+- [2967. Minimum Cost to Make Array Equalindromic](#p2967) (Array, Binary Search, Greedy, Math)
 
 ---
 
@@ -6211,8 +6214,255 @@ Với `[2, 1, 2]` (sắp thành `[1, 2, 2]`): `total` đi 1, 3, 5; lần cuối 
 ### Bài liên quan (cùng tag)
 
 - [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Math, Sorting)
+- [2967. Minimum Cost to Make Array Equalindromic](#p2967) (Array, Binary Search, Greedy, Math, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 - [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Math, Sorting)
 - [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)
-- [910. Smallest Range II](05-toan-va-bit.md#p0910) (Array, Greedy, Math, Sorting)
+
+---
+
+## <a id="p2812"></a>2812. Find the Safest Path in a Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-safest-path-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/2812-find-the-safest-path-in-a-grid/)
+
+### Bài toán hỏi gì
+
+Trên lưới n x n có một số ô chứa kẻ trộm. Độ an toàn của một đường đi (đi bốn hướng) từ góc trên trái tới góc dưới phải là khoảng cách Manhattan nhỏ nhất từ một ô trên đường tới một kẻ trộm bất kỳ. Tìm độ an toàn lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô, tính khoảng cách tới mọi kẻ trộm: O(n² × số kẻ trộm), có thể tới O(n⁴). Rồi còn phải chọn đường đi.
+- **Bước 1, khoảng cách:** "khoảng cách tới nguồn gần nhất" là dấu hiệu của **BFS nhiều nguồn**: đưa mọi kẻ trộm vào hàng đợi cùng lúc với khoảng cách 0, mỗi ô được thăm đúng một lần. Trên lưới không vật cản, khoảng cách BFS bằng khoảng cách Manhattan tới kẻ trộm gần nhất.
+- **Bước 2, đường đi:** giờ mỗi ô có giá trị `dist`, cần đường đi **cực đại hoá giá trị nhỏ nhất** trên đường (bài "nút cổ chai"). Có ba cách quen thuộc: tìm nhị phân trên đáp án rồi BFS, Dijkstra với hàng đợi ưu tiên cực đại, hoặc **mở ô theo thứ tự giảm dần** với union-find.
+- Lời giải dùng cách thứ ba: mở dần các ô an toàn nhất, nối với hàng xóm đã mở. Khoảnh khắc hai góc thuộc cùng một tập, mọi ô trên con đường nối chúng đều có `dist` ít nhất bằng mức đang mở, và không thể tốt hơn vì ở mức cao hơn chúng chưa nối được.
+- Vì `dist < 2n`, ta chia ô vào các **xô** theo khoảng cách, khỏi phải sắp xếp.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới, BFS nhiều nguồn như [994. Rotting Oranges](14-do-thi-bfs-dfs.md#p0994) hay [542. 01 Matrix](14-do-thi-bfs-dfs.md#p0542).
+- Cấu trúc union-find với nén đường đi.
+- Ý tưởng đường đi nút cổ chai như [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631).
+
+### Ý tưởng và sơ đồ
+
+Hai pha của lời giải:
+
+```mermaid
+flowchart TD
+    A["Đưa mọi kẻ trộm vào hàng đợi, dist = 0"] --> B["BFS: dist của mọi ô"]
+    B --> C["Chia ô vào xô theo dist"]
+    C --> D["d từ lớn xuống 0: mở các ô của xô d,<br/>union với hàng xóm đã mở"]
+    D --> E{"Hai góc đã mở<br/>và cùng tập?"}
+    E -- "Có" --> R(["Trả về d"])
+    E -- "Không" --> D
+```
+
+Ví dụ lưới 3 x 3 có kẻ trộm ở góc trên phải, bảng `dist`:
+
+```mermaid
+flowchart LR
+    R0["Hàng 0: 2 1 0"] --> R1["Hàng 1: 3 2 1"] --> R2["Hàng 2: 4 3 2"]
+    R2 --> K["Mở dần từ 4 xuống:<br/>đến d = 2 thì hai góc nối được"]
+    K --> Ans(["Đáp án 2"])
+```
+
+Góc trên trái có `dist = 2`, nên không đường nào an toàn hơn 2; đường đi xuống rồi sang phải dùng các ô 2, 3, 4, 3, 2.
+
+### Các bước giải
+
+1. Nếu một trong hai góc có kẻ trộm, trả về 0.
+2. BFS nhiều nguồn từ mọi kẻ trộm để có `dist` của mọi ô.
+3. Đặt mỗi ô vào xô `dist` của nó.
+4. Với `d` từ lớn xuống 0: mở các ô trong xô `d`, union với hàng xóm đã mở; nếu hai góc đã mở và cùng gốc, trả về `d`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² α(n²)): BFS và union-find mỗi cái chạm mỗi ô một số lần hằng số.
+- **Bộ nhớ:** O(n²).
+
+### Sau bài này bạn nên biết
+
+- "Khoảng cách tới nguồn gần nhất" → BFS nhiều nguồn, không phải BFS từ từng nguồn.
+- Bài "cực đại hoá giá trị nhỏ nhất trên đường đi" có ba lối giải: tìm nhị phân + BFS, Dijkstra biến thể, union-find theo thứ tự giá trị.
+- Khi giá trị có miền nhỏ, sắp xếp đếm (chia xô) thay cho sắp xếp so sánh.
+
+### Bài nâng cao gợi ý
+
+- [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631): đường đi tối thiểu hoá chênh lệch lớn nhất, cùng họ nút cổ chai.
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778): mở ô theo mực nước tăng dần, union-find hoặc Dijkstra.
+- [542. 01 Matrix](14-do-thi-bfs-dfs.md#p0542): BFS nhiều nguồn tính khoảng cách tới số 0 gần nhất.
+
+### Bài liên quan (cùng tag)
+
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
+- [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631) (Array, Binary Search, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
+- [1970. Last Day Where You Can Still Cross](14-do-thi-bfs-dfs.md#p1970) (Array, Binary Search, Breadth-First Search, Matrix, Union-Find)
+- [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
+- [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
+- [130. Surrounded Regions](14-do-thi-bfs-dfs.md#p0130) (Array, Breadth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p2861"></a>2861. Maximum Number of Alloys
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-alloys/) · [Lời giải 4 ngôn ngữ](../../medium/2861-maximum-number-of-alloys/)
+
+### Bài toán hỏi gì
+
+Có nhiều máy, mỗi máy dùng một công thức cố định gồm `n` loại kim loại để tạo một hợp kim. Ta có sẵn một ít mỗi loại kim loại và được mua thêm theo đơn giá trong giới hạn ngân sách. Mọi hợp kim phải làm trên **cùng một máy**. Tìm số hợp kim nhiều nhất có thể tạo ra.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi máy, thử `x = 1, 2, 3, ...` cho tới khi hết tiền. Nhưng `x` có thể lên tới khoảng 2·10⁸: quá chậm.
+- **Quan sát đơn điệu:** nếu làm được `x` hợp kim thì chắc chắn làm được `x - 1`. Câu hỏi "làm được `x` không?" có câu trả lời dạng `đúng, đúng, ..., đúng, sai, sai, ...`. Đó là dấu hiệu của **tìm kiếm nhị phân trên đáp án**.
+- **Kiểm tra một `x` rất dễ:** với từng kim loại, cần `comp[j] · x`, đã có `stock[j]`, phải mua `max(0, comp[j] · x - stock[j])` đơn vị. Cộng chi phí và so với ngân sách. Mất O(n).
+- **Cận trên:** mỗi công thức dùng ít nhất 1 đơn vị mỗi loại, nên `x` không vượt quá `min(stock) + budget`.
+- Ràng buộc "cùng một máy" nghĩa là ta làm nhị phân riêng cho từng máy rồi lấy max. Mẹo nhỏ: bắt đầu nhị phân từ đáp án tốt nhất hiện có, vì chỉ đáp án lớn hơn mới đáng quan tâm.
+- **Cẩn thận tràn số:** `comp · x · cost` có thể lên tới khoảng 10¹⁴. C# dùng `long`; JS/TS dừng cộng ngay khi vượt ngân sách nên số vẫn chính xác.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân cơ bản, xem [35. Search Insert Position](#p0035).
+- Tìm kiếm nhị phân trên đáp án (hàm kiểm tra đơn điệu).
+- Ý thức về tràn số nguyên 32 bit.
+
+### Ý tưởng và sơ đồ
+
+Mô hình "tìm kiếm nhị phân trên đáp án":
+
+```mermaid
+flowchart TD
+    S["lo = best, hi = min(stock) + budget"] --> Q{"lo < hi?"}
+    Q -- "Không" --> E(["Đáp án máy này: lo"])
+    Q -- "Có" --> M["mid = (lo + hi + 1) / 2"]
+    M --> C{"Chi phí mua cho mid hợp kim<br/>không vượt ngân sách?"}
+    C -- "Có" --> L["lo = mid"]
+    C -- "Không" --> H["hi = mid - 1"]
+    L --> Q
+    H --> Q
+```
+
+Ví dụ 3 kim loại, ngân sách 15, kho rỗng, giá `[1, 2, 3]`. Máy 1 dùng `[1, 1, 1]`: mỗi hợp kim tốn 6, nên làm được 2 (tốn 12). Máy 2 dùng `[1, 1, 10]`: mỗi hợp kim tốn 33, không làm được cái nào.
+
+```mermaid
+flowchart LR
+    A["Máy 1: x = 2<br/>chi phí 12 <= 15"] --> B["Máy 1: x = 3<br/>chi phí 18 > 15"]
+    B --> C["Máy 1 cho 2"]
+    D["Máy 2: x = 1<br/>chi phí 33 > 15"] --> F["Máy 2 cho 0"]
+    C --> R(["Đáp án 2"])
+    F --> R
+```
+
+### Các bước giải
+
+1. Đặt `hi = min(stock) + budget`, `best = 0`.
+2. Với mỗi máy, tìm nhị phân `x` lớn nhất trong `[best, hi]` sao cho tổng chi phí mua thêm không vượt `budget`.
+3. Cập nhật `best` và trả về sau khi xét hết các máy.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k · n · log(min(stock) + budget)), với k máy và n loại kim loại.
+- **Bộ nhớ:** O(1) ngoài dữ liệu vào.
+
+### Sau bài này bạn nên biết
+
+- Câu hỏi "tối đa bao nhiêu" mà kiểm tra một con số cụ thể thì dễ: nghĩ ngay tới **nhị phân trên đáp án**.
+- Viết `mid = (lo + hi + 1) / 2` khi tìm giá trị **lớn nhất** thỏa mãn để vòng lặp không kẹt.
+- Luôn ước lượng độ lớn của chi phí: dừng sớm khi vượt ngân sách vừa nhanh vừa tránh tràn số.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): nhị phân trên tốc độ ăn, hàm kiểm tra tương tự.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): nhị phân trên sức chứa.
+- [2226. Maximum Candies Allocated to K Children](#p2226): nhị phân tìm giá trị lớn nhất khả thi.
+- [410. Split Array Largest Sum](#p0410): bài khó hơn cùng khuôn mẫu.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p2967"></a>2967. Minimum Cost to Make Array Equalindromic
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equalindromic/) · [Lời giải 4 ngôn ngữ](../../medium/2967-minimum-cost-to-make-array-equalindromic/)
+
+### Bài toán hỏi gì
+
+Đưa mọi phần tử của mảng về cùng một giá trị `y`, trong đó `y` phải là số nguyên dương đối xứng (palindrome) nhỏ hơn 10^9. Đổi `x` thành `y` tốn `|x - y|`. Tìm tổng chi phí nhỏ nhất.
+
+### Cách nghĩ
+
+- **Bỏ ràng buộc palindrome trước:** bài toán "chọn `y` để tổng `|x - y|` nhỏ nhất" có đáp án kinh điển là **trung vị**. Lý do: dịch `y` sang phải một đơn vị thì mỗi phần tử bên trái tốn thêm 1, mỗi phần tử bên phải bớt 1; tổng giảm khi còn nhiều phần tử bên phải hơn, và dừng giảm đúng ở trung vị.
+- **Tính lồi:** hàm `f(y) = Σ|x - y|` giảm dần đến trung vị rồi tăng dần. Đây là điểm mấu chốt: nếu đáp án bắt buộc thuộc một tập con (các palindrome), thì ứng viên tốt nhất chỉ có thể là **palindrome gần nhất bên trái** hoặc **gần nhất bên phải** trung vị. Mọi palindrome xa hơn về cùng phía đều tốn ít nhất bằng.
+- **Tìm palindrome gần nhất:** có thể dựng bằng cách lật nửa đầu chữ số, nhưng đơn giản hơn là bước từng số từ trung vị và kiểm tra. Các palindrome dưới 10^9 khá dày (khoảng cách giữa hai palindrome liên tiếp cỡ 10^4 trở xuống), nên việc bước là đủ nhanh.
+- Vậy bài toán gồm ba mảnh quen thuộc: trung vị, tính lồi, và kiểm tra palindrome.
+
+### Kiến thức cần có trước
+
+- Trung vị tối thiểu tổng khoảng cách tuyệt đối.
+- Hàm lồi: cực tiểu trên một tập con nằm ở hai phần tử kề cực tiểu toàn cục.
+- [9. Palindrome Number](05-toan-va-bit.md#p0009): kiểm tra một số có đối xứng không.
+
+### Ý tưởng và sơ đồ
+
+Hình dạng của hàm chi phí và vị trí hai ứng viên:
+
+```mermaid
+flowchart LR
+    A["y nhỏ:<br/>chi phí cao"] -- "giảm" --> L["lo = palindrome<br/>≤ trung vị"]
+    L -- "giảm" --> M["trung vị<br/>(cực tiểu không ràng buộc)"]
+    M -- "tăng" --> H["hi = palindrome<br/>≥ trung vị"]
+    H -- "tăng" --> B["y lớn:<br/>chi phí cao"]
+```
+
+Ví dụ với `nums = [10, 12, 13, 14, 15]`: trung vị là 13.
+
+```mermaid
+flowchart TD
+    S["Sắp xếp, trung vị = 13"] --> D["Bước xuống: 13, 12 → 11 là palindrome<br/>lo = 11"]
+    S --> U["Bước lên: 13, ..., 21 → 22 là palindrome<br/>hi = 22"]
+    D --> C1["cost(11) = 1+1+2+3+4 = 11"]
+    U --> C2["cost(22) = 12+10+9+8+7 = 46"]
+    C1 --> R(["Đáp án 11"])
+    C2 --> R
+```
+
+### Các bước giải
+
+1. Sắp xếp và lấy trung vị `m = arr[n / 2]`.
+2. Từ `m` bước xuống đến palindrome đầu tiên `lo`; bước lên đến palindrome đầu tiên `hi`.
+3. Tính `cost(y) = Σ|x - y|` cho `lo` và `hi`, trả về giá trị nhỏ hơn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, cộng O(G · d) để tìm palindrome (G là khoảng cách giữa các palindrome, d là số chữ số), cộng O(n) cho hai lần tính chi phí.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- "Tổng khoảng cách tuyệt đối nhỏ nhất" gần như luôn dẫn tới trung vị.
+- Khi đáp án bị giới hạn trong một tập con, dùng tính lồi để chỉ thử hai ứng viên kề cực tiểu toàn cục.
+- Tổng chi phí có thể vượt 32 bit (n · 10^9), dùng kiểu 64 bit.
+- Với mảng độ dài chẵn, mọi giá trị giữa hai phần tử giữa đều là trung vị; lấy một trong hai là đủ vì hàm phẳng trên đoạn đó.
+
+### Bài nâng cao gợi ý
+
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): phiên bản không ràng buộc, trung vị thuần túy.
+- [2448. Minimum Cost to Make Array Equal](#p2448): có trọng số, dùng trung vị có trọng số hoặc tìm kiếm nhị phân trên hàm lồi.
+- [564. Find the Closest Palindrome](05-toan-va-bit.md#p0564): dựng palindrome gần nhất bằng cách lật nửa đầu, không bước từng số.
+
+### Bài liên quan (cùng tag)
+
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Math, Sorting)
+- [2790. Maximum Number of Groups With Increasing Length](#p2790) (Array, Binary Search, Greedy, Math, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Math, Sorting)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)

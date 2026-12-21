@@ -94,6 +94,7 @@ flowchart TD
 | 2397 | [Maximum Rows Covered by Columns](#p2397) | Trung bình | Enumerate column subsets as bitmasks |
 | 2698 | [Find the Punishment Number of an Integer](#p2698) | Trung bình | Backtracking over digit splits of i squared |
 | 2767 | [Partition String Into Minimum Beautiful Substrings](#p2767) | Trung bình | DP over cut positions with a set of powers |
+| 2850 | [Minimum Moves to Spread Stones Over Grid](#p2850) | Trung bình | Backtracking assignment of surplus stones to empty cells |
 
 ---
 
@@ -2437,11 +2438,11 @@ Cả hai nhánh đều tới đích quá sớm nên đáp án là 0. Ở lưới
 ### Bài liên quan (cùng tag)
 
 - [2397. Maximum Rows Covered by Columns](#p2397) (Array, Backtracking, Bit Manipulation, Matrix)
+- [2850. Minimum Moves to Spread Stones Over Grid](#p2850) (Array, Backtracking, Bit Manipulation, Matrix)
 - [37. Sudoku Solver](#p0037) (Array, Backtracking, Matrix)
 - [78. Subsets](#p0078) (Array, Backtracking, Bit Manipulation)
 - [79. Word Search](#p0079) (Array, Backtracking, Matrix)
 - [90. Subsets II](#p0090) (Array, Backtracking, Bit Manipulation)
-- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, Matrix)
 
 ---
 
@@ -4479,3 +4480,88 @@ flowchart TD
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, Hash Table, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, Dynamic Programming, String)
 - [126. Word Ladder II](14-do-thi-bfs-dfs.md#p0126) (Backtracking, Hash Table, String)
+
+---
+
+## <a id="p2850"></a>2850. Minimum Moves to Spread Stones Over Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Matrix, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/) · [Lời giải 4 ngôn ngữ](../../medium/2850-minimum-moves-to-spread-stones-over-grid/)
+
+### Bài toán hỏi gì
+
+Bàn cờ 3 × 3 có tổng cộng 9 viên đá, có ô chứa nhiều viên, có ô trống. Mỗi nước đi chuyển một viên đá sang ô kề cạnh. Tìm số nước ít nhất để mỗi ô có đúng một viên.
+
+### Cách nghĩ
+
+- **Ngây thơ 1, BFS trên trạng thái bàn cờ:** mỗi trạng thái là cách chia 9 viên vào 9 ô. Số trạng thái `C(17, 8) = 24310` nên BFS vẫn chạy, nhưng phải mã hóa trạng thái, sinh nước đi, khá cồng kềnh.
+- **Câu hỏi mở khóa:** các viên đá có cản đường nhau không? Không: một ô chứa bao nhiêu viên cũng được, nên di chuyển một viên từ ô A đến ô B tốn đúng **khoảng cách Manhattan** giữa A và B, độc lập với các viên khác.
+- Vậy bài toán chỉ còn: mỗi viên **thừa** (ô có `x` viên thừa `x - 1` viên) phải đi đến một ô **trống**, mỗi ô trống nhận đúng một viên. Đó là **bài toán ghép cặp chi phí nhỏ nhất** (assignment).
+- Số ô trống `m ≤ 8`, nên thử mọi cách ghép: tối đa `8! = 40320` hoán vị, quay lui là đủ nhanh. Thêm cắt tỉa "chi phí hiện tại đã ≥ kết quả tốt nhất thì dừng" giúp nhanh hơn nữa.
+- Với `m` lớn hơn (tới khoảng 15–20), thay quay lui bằng **QHĐ bitmask**: `dp[mask]` = chi phí nhỏ nhất khi các ô trống trong `mask` đã được lấp. Đó là lý do bài có thẻ Bitmask.
+
+### Kiến thức cần có trước
+
+- Khoảng cách Manhattan trên lưới.
+- Quay lui sinh hoán vị, như [46. Permutations](#p0046).
+- (Mở rộng) QHĐ bitmask cho bài ghép cặp.
+
+### Ý tưởng và sơ đồ
+
+Quy về danh sách "viên thừa" và "ô trống". Ví dụ lưới `[[1,3,0],[1,0,0],[1,0,3]]`:
+
+```mermaid
+flowchart LR
+    X1["Thừa: (0,1)"] --> Y1["Trống: (0,2)"]
+    X2["Thừa: (0,1)"] --> Y2["Trống: (1,1)"]
+    X3["Thừa: (2,2)"] --> Y3["Trống: (1,2)"]
+    X4["Thừa: (2,2)"] --> Y4["Trống: (2,1)"]
+```
+
+Mỗi mũi tên tốn 1 bước, tổng 4, đúng là tối ưu.
+
+Cây quay lui: viên thừa thứ `i` lần lượt thử mọi ô trống chưa dùng.
+
+```mermaid
+flowchart TD
+    R["i = 0, cost = 0"] --> A["viên 0 → ô trống a"]
+    R --> B["viên 0 → ô trống b"]
+    A --> A1["viên 1 → ô còn lại"]
+    B --> B1["viên 1 → ô còn lại"]
+    A1 --> D1(["Đủ m viên: cập nhật best"])
+    B1 --> P{"cost >= best?"}
+    P -- "có" --> CUT["Cắt tỉa nhánh"]
+    P -- "không" --> D2(["Đi tiếp"])
+```
+
+### Các bước giải
+
+1. Duyệt 9 ô: ô trống đưa vào `empty`; ô có `x > 1` viên đưa `x - 1` bản sao vào `extra`.
+2. Quay lui `dfs(i, cost)`: nếu `cost ≥ best` thì dừng; nếu `i = m` thì cập nhật `best`.
+3. Với mỗi ô trống `j` chưa dùng: đánh dấu, gọi `dfs(i + 1, cost + Manhattan(extra[i], empty[j]))`, bỏ đánh dấu.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m!) với `m ≤ 8`, coi như hằng số.
+- **Bộ nhớ:** O(m) cho đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Khi các vật thể **không tương tác**, chi phí di chuyển tách rời thành tổng khoảng cách, và bài toán mô phỏng trở thành bài **ghép cặp**.
+- Ghép cặp kích thước nhỏ: quay lui hoán vị (≤ 8–10) hoặc QHĐ bitmask (≤ 20); lớn hơn thì cần thuật toán Hungary hoặc luồng chi phí nhỏ nhất.
+- Biểu diễn "ô có nhiều viên" bằng cách lặp lại ô đó nhiều lần trong danh sách là mẹo đơn giản hóa hay.
+
+### Bài nâng cao gợi ý
+
+- [1947. Maximum Compatibility Score Sum](10-quy-hoach-dong.md#p1947): ghép cặp học sinh và người hướng dẫn, quay lui hoặc QHĐ bitmask.
+- [1723. Find Minimum Time to Finish All Jobs](#p1723): phân công có cắt tỉa, mạnh hơn về kỹ thuật quay lui.
+- [2172. Maximum AND Sum of Array](05-toan-va-bit.md#p2172): ghép cặp bằng QHĐ bitmask.
+
+### Bài liên quan (cùng tag)
+
+- [473. Matchsticks to Square](#p0473) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](#p0526) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](#p0698) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)
+- [996. Number of Squareful Arrays](#p0996) (Array, Backtracking, Bit Manipulation, Bitmask, Dynamic Programming)

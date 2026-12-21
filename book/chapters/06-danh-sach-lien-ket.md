@@ -78,6 +78,8 @@ flowchart TD
 | 2130 | [Maximum Twin Sum of a Linked List](#p2130) | Trung bình | Slow/fast pointers, reverse the second half |
 | 2181 | [Merge Nodes in Between Zeros](#p2181) | Trung bình | One pass with a running sum, emit a node at each zero |
 | 2487 | [Remove Nodes From Linked List](#p2487) | Trung bình | Reverse, keep nodes not below the running maximum, reverse back |
+| 2807 | [Insert Greatest Common Divisors in Linked List](#p2807) | Trung bình | Single pass splicing a GCD node between neighbours |
+| 2816 | [Double a Number Represented as a Linked List](#p2816) | Trung bình | Look-ahead carry: next digit >= 5 adds one |
 
 ---
 
@@ -2188,12 +2190,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2816. Double a Number Represented as a Linked List](#p2816) (Linked List, Math, Stack)
 - [2. Add Two Numbers](#p0002) (Linked List, Math)
 - [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114) (Linked List, Stack)
 - [143. Reorder List](#p0143) (Linked List, Stack)
 - [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Math, Stack)
 - [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Stack)
-- [227. Basic Calculator II](07-ngan-xep.md#p0227) (Math, Stack)
 
 ---
 
@@ -2601,9 +2603,9 @@ Hai biểu thức bằng nhau vì khai triển Horner chính là nhóm lại t�
 - [2. Add Two Numbers](#p0002) (Linked List, Math)
 - [382. Linked List Random Node](19-ngau-nhien-va-lay-mau.md#p0382) (Linked List, Math)
 - [445. Add Two Numbers II](#p0445) (Linked List, Math)
+- [2807. Insert Greatest Common Divisors in Linked List](#p2807) (Linked List, Math)
+- [2816. Double a Number Represented as a Linked List](#p2816) (Linked List, Math)
 - [7. Reverse Integer](05-toan-va-bit.md#p0007) (Math)
-- [9. Palindrome Number](05-toan-va-bit.md#p0009) (Math)
-- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
 
 ---
 
@@ -3264,3 +3266,159 @@ Chú ý dùng `≥` chứ không phải `>`: các giá trị **bằng nhau** đ�
 - [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289) (Linked List, Monotonic Stack, Stack)
 - [2. Add Two Numbers](#p0002) (Linked List, Recursion)
 - [21. Merge Two Sorted Lists](#p0021) (Linked List, Recursion)
+
+---
+
+## <a id="p2807"></a>2807. Insert Greatest Common Divisors in Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2807-insert-greatest-common-divisors-in-linked-list/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách liên kết đơn. Giữa mỗi cặp nút kề nhau, chèn thêm một nút mới mang giá trị là ước chung lớn nhất (ƯCLN) của hai nút đó, rồi trả về đầu danh sách.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chép giá trị ra mảng, xây mảng mới có xen ƯCLN, rồi dựng lại danh sách. Đúng nhưng tốn O(n) bộ nhớ phụ và bỏ qua thế mạnh của danh sách liên kết: chèn giữa chỉ tốn O(1).
+- **Quan sát:** mỗi phép chèn chỉ cần hai con trỏ: nút hiện tại `node` và nút kế `nxt`. Tạo nút mới trỏ tới `nxt`, rồi cho `node` trỏ tới nút mới.
+- **Bẫy cần tránh:** sau khi chèn, nếu chỉ đi `node = node.next` thì ta sẽ đứng ở nút vừa chèn và tính tiếp ƯCLN giữa nút mới với `nxt`, sinh ra chèn lặp vô tận hoặc kết quả sai. Cách đúng là **nhảy thẳng tới `nxt`** đã lưu từ trước.
+- ƯCLN tính bằng thuật toán Euclid: `gcd(a, b) = gcd(b, a % b)`, dừng khi `b = 0`.
+
+### Kiến thức cần có trước
+
+- Thao tác con trỏ trên danh sách liên kết, như [2. Add Two Numbers](#p0002) hay [21. Merge Two Sorted Lists](#p0021).
+- Thuật toán Euclid tính ƯCLN.
+
+### Ý tưởng và sơ đồ
+
+Một bước chèn giữa 18 và 6:
+
+```mermaid
+flowchart LR
+    A["node: 18"] -- "trước" --> B["nxt: 6"]
+    A2["node: 18"] -- "sau" --> G["mới: gcd = 6"] --> B2["nxt: 6"]
+```
+
+Lần theo `18 → 6 → 10 → 3`:
+
+```mermaid
+flowchart TD
+    S1["node = 18, nxt = 6<br/>chèn 6"] --> S2["node = 6, nxt = 10<br/>chèn 2"]
+    S2 --> S3["node = 10, nxt = 3<br/>chèn 1"]
+    S3 --> S4["node = 3, không có nxt<br/>dừng"]
+    S4 --> R(["18 → 6 → 6 → 2 → 10 → 1 → 3"])
+```
+
+### Các bước giải
+
+1. Bắt đầu với `node = head`.
+2. Trong khi `node` có nút kế `nxt`: `node.next = ListNode(gcd(node.val, nxt.val), nxt)`, rồi `node = nxt`.
+3. Trả về `head`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log V): mỗi cặp gọi Euclid một lần, mất O(log V) bước với V là giá trị lớn nhất.
+- **Bộ nhớ:** O(1) ngoài n - 1 nút mới thuộc về kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi vừa sửa danh sách trong lúc duyệt, hãy **lưu nút kế tiếp trước** rồi mới nối lại; đó là nguyên tắc chung của mọi bài chèn hoặc xoá nút.
+- Euclid là công cụ số học nền tảng; `gcd(a, a) = a` và `gcd(a, 1) = 1` là hai biên dễ kiểm tra.
+- Một nút duy nhất thì không có cặp nào, trả về nguyên danh sách.
+
+### Bài nâng cao gợi ý
+
+- [24. Swap Nodes in Pairs](#p0024): đổi chỗ từng cặp nút, luyện kỹ năng giữ con trỏ khi sửa danh sách.
+- [1979. Find Greatest Common Divisor of Array](05-toan-va-bit.md#p1979): áp dụng Euclid đơn giản trên mảng.
+- [1071. Greatest Common Divisor of Strings](04-xu-ly-chuoi.md#p1071): mở rộng ý tưởng ƯCLN sang chuỗi.
+- [2654. Minimum Number of Operations to Make All Array Elements Equal to 1](05-toan-va-bit.md#p2654): ƯCLN của các đoạn con kề nhau, khó hơn hẳn.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](#p0002) (Linked List, Math)
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
+- [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
+- [382. Linked List Random Node](19-ngau-nhien-va-lay-mau.md#p0382) (Linked List, Math)
+- [445. Add Two Numbers II](#p0445) (Linked List, Math)
+- [858. Mirror Reflection](05-toan-va-bit.md#p0858) (Math, Number Theory)
+
+---
+
+## <a id="p2816"></a>2816. Double a Number Represented as a Linked List
+
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2816-double-a-number-represented-as-a-linked-list/)
+
+### Bài toán hỏi gì
+
+Một số không âm được lưu trong danh sách liên kết đơn, chữ số hàng cao nhất đứng đầu, không có số 0 thừa ở đầu. Trả về danh sách biểu diễn số gấp đôi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đổi danh sách thành số nguyên rồi nhân 2. Danh sách có thể dài tới 10⁴ chữ số, vượt mọi kiểu số nguyên cố định (trừ số lớn).
+- **Cách quen thuộc:** phép nhân đi từ hàng đơn vị lên, nên đảo danh sách (hoặc đẩy vào ngăn xếp), nhân với nhớ, rồi đảo lại. Đúng, nhưng tốn hai lượt đảo.
+- **Quan sát then chốt:** nhân đôi một chữ số cho tối đa 18, nên số nhớ sang hàng bên trái chỉ là 0 hoặc 1, và bằng 1 **đúng khi chữ số đó >= 5**. Vậy số nhớ mà một chữ số nhận được chỉ phụ thuộc vào **chữ số ngay sau nó**, thứ mà danh sách cho phép nhìn trước.
+- Nhờ đó chỉ cần một lượt từ trái sang phải: mỗi chữ số thành `(2 × chữ số) % 10`, cộng 1 nếu chữ số kế tiếp `>= 5`. Riêng chữ số đầu `>= 5` thì kết quả dài thêm một chữ số, nên thêm nút 0 ở đầu trước khi duyệt.
+
+### Kiến thức cần có trước
+
+- Cộng hai số dạng danh sách liên kết với số nhớ, như [2. Add Two Numbers](#p0002).
+- Bài cộng một vào số dạng mảng [66. Plus One](01-mang-va-bang-bam.md#p0066).
+
+### Ý tưởng và sơ đồ
+
+Quy tắc cho mỗi nút:
+
+```mermaid
+flowchart TD
+    A{"Chữ số đầu >= 5?"} -- "Có" --> P["Thêm nút 0 vào đầu"]
+    A -- "Không" --> L
+    P --> L["Với mỗi nút"]
+    L --> C{"Nút kế tồn tại<br/>và >= 5?"}
+    C -- "Có" --> X["val = 2·val % 10 + 1"]
+    C -- "Không" --> Y["val = 2·val % 10"]
+```
+
+Lần theo `9 → 9 → 9`:
+
+```mermaid
+flowchart LR
+    S0["9 >= 5: thêm 0<br/>0 → 9 → 9 → 9"] --> S1["0: kế là 9, thành 1"]
+    S1 --> S2["9: kế là 9, thành 8 + 1 = 9"]
+    S2 --> S3["9: kế là 9, thành 9"]
+    S3 --> S4["9 cuối: không có kế, thành 8"]
+    S4 --> R(["1 → 9 → 9 → 8"])
+```
+
+### Các bước giải
+
+1. Nếu `head.val >= 5`, tạo nút 0 trỏ tới `head` làm đầu mới.
+2. Với mỗi nút: `val = (2 × val) % 10 + (nút kế tồn tại và nút kế >= 5 ? 1 : 0)`.
+3. Trả về đầu danh sách.
+
+Lưu ý thứ tự: khi sửa nút hiện tại ta đọc giá trị **gốc** của nút kế, vì nút kế chưa bị sửa.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt.
+- **Bộ nhớ:** O(1) phụ (nhiều nhất một nút mới).
+
+### Sau bài này bạn nên biết
+
+- Khi số nhớ bị chặn và xác định được từ một chữ số, có thể xử lý từ hàng cao xuống mà không cần đảo.
+- Nhân với `k` thì nhớ tối đa `k - 1`; với `k = 2` điều kiện nhớ gọn là "chữ số >= 5".
+- Cẩn thận chữ số đầu: quên thêm nút mới sẽ làm mất chữ số hàng cao nhất.
+
+### Bài nâng cao gợi ý
+
+- [445. Add Two Numbers II](#p0445): cộng hai số lưu theo thứ tự hàng cao trước, cần ngăn xếp hoặc đệ quy.
+- [206. Reverse Linked List](#p0206): kỹ thuật đảo danh sách, nền tảng của cách giải thông thường.
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043): nhân hai số lớn dạng chuỗi, tổng quát hoá việc quản lý số nhớ.
+
+### Bài liên quan (cùng tag)
+
+- [445. Add Two Numbers II](#p0445) (Linked List, Math, Stack)
+- [2. Add Two Numbers](#p0002) (Linked List, Math)
+- [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114) (Linked List, Stack)
+- [143. Reorder List](#p0143) (Linked List, Stack)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Math, Stack)
+- [224. Basic Calculator](07-ngan-xep.md#p0224) (Math, Stack)

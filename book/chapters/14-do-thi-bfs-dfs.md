@@ -202,6 +202,19 @@ flowchart TD
 | 2699 | [Modify Graph Edge Weights](#p2699) | Khó | Two Dijkstra passes, raising free edges on the fly |
 | 2713 | [Maximum Strictly Increasing Cells in a Matrix](#p2713) | Khó | Sort values, process equal-value groups with best-per-row and best-per-column |
 | 2791 | [Count Paths That Can Form a Palindrome in a Tree](#p2791) | Khó | Root-to-node parity bitmasks counted in a hash map |
+| 2846 | [Minimum Edge Weight Equilibrium Queries in a Tree](#p2846) | Khó | LCA with binary lifting and prefix weight counts |
+| 2858 | [Minimum Edge Reversals So Every Node Is Reachable](#p2858) | Khó | Rerooting DP on a tree with 0/1 edge costs |
+| 2867 | [Count Valid Paths in a Tree](#p2867) | Khó | Sieve + union-find of non-prime components, count around each prime |
+| 2872 | [Maximum Number of K-Divisible Components](#p2872) | Khó | Post-order subtree sums modulo k, cut when divisible |
+| 2876 | [Count Visited Nodes in a Directed Graph](#p2876) | Khó | Kahn peeling to find cycles, then DP back along the order |
+| 2920 | [Maximum Points After Collecting Coins From All Nodes](#p2920) | Khó | Tree DP over (node, halvings so far), capped at 14 |
+| 2924 | [Find Champion II](#p2924) | Trung bình | Count nodes with in-degree zero |
+| 2925 | [Maximum Score After Applying Operations on a Tree](#p2925) | Trung bình | Tree DP on the cheapest value to leave behind |
+| 2948 | [Make Lexicographically Smallest Array by Swapping Elements](#p2948) | Trung bình | Sort values and group neighbours within the limit, then refill each group's positions |
+| 2959 | [Number of Possible Sets of Closing Branches](#p2959) | Khó | Enumerate subsets with bitmask, Floyd-Warshall on each |
+| 2973 | [Find Number of Coins to Place in Tree Nodes](#p2973) | Khó | Post-order DFS keeping 3 largest and 2 smallest values |
+| 2976 | [Minimum Cost to Convert String I](#p2976) | Trung bình | Floyd-Warshall on the 26 letters |
+| 2977 | [Minimum Cost to Convert String II](#p2977) | Khó | Trie ids + Floyd-Warshall + prefix DP |
 
 ---
 
@@ -2809,10 +2822,10 @@ So sánh ba hướng: tìm kiếm nhị phân hỏi "t này đủ chưa?" nhiề
 
 - [1631. Path With Minimum Effort](#p1631) (Array, Binary Search, Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix, Union-Find)
 - [1970. Last Day Where You Can Still Cross](#p1970) (Array, Binary Search, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [2812. Find the Safest Path in a Grid](08-tim-kiem-nhi-phan.md#p2812) (Array, Binary Search, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -3145,10 +3158,10 @@ flowchart TD
 
 - [2360. Longest Cycle in a Graph](#p2360) (Breadth-First Search, Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [2127. Maximum Employees to Be Invited to a Meeting](#p2127) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
+- [2876. Count Visited Nodes in a Directed Graph](#p2876) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -3474,7 +3487,7 @@ Ví dụ khi sang đỉnh 2: bốn đỉnh `{2, 3, 4, 5}` gần hơn 1, hai đ�
 
 - [310. Minimum Height Trees](#p0310): tìm gốc tốt nhất; giải được bằng bóc lá hoặc đổi gốc.
 - [2581. Count Number of Possible Root Nodes](13-cay-nhi-phan.md#p2581): đổi gốc với số dự đoán đúng thay cho khoảng cách.
-- [2858. Minimum Edge Reversals So Every Node Is Reachable](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/): đổi gốc trên cây có hướng cạnh.
+- [2858. Minimum Edge Reversals So Every Node Is Reachable](#p2858): đổi gốc trên cây có hướng cạnh.
 - [979. Distribute Coins in Binary Tree](13-cay-nhi-phan.md#p0979): DP từ dưới lên, mỗi cạnh đóng góp theo "dòng chảy" qua nó.
 
 ### Bài liên quan (cùng tag)
@@ -7741,7 +7754,7 @@ flowchart LR
 
 ### Bài nâng cao gợi ý
 
-- [2858. Minimum Edge Reversals So Every Node Is Reachable](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/): hỏi cùng câu nhưng cho **mọi** gốc; dùng kỹ thuật đổi gốc (rerooting) từ đáp án của bài này.
+- [2858. Minimum Edge Reversals So Every Node Is Reachable](#p2858): hỏi cùng câu nhưng cho **mọi** gốc; dùng kỹ thuật đổi gốc (rerooting) từ đáp án của bài này.
 - [1376. Time Needed to Inform All Employees](#p1376): duyệt cây từ gốc, cộng dồn trọng số dọc đường.
 - [547. Number of Provinces](#p0547): luyện duyệt đồ thị vô hướng và đếm thành phần liên thông.
 
@@ -8805,10 +8818,10 @@ flowchart LR
 
 - [778. Swim in Rising Water](#p0778) (Array, Binary Search, Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, Heap (Priority Queue), Matrix, Union-Find)
 - [1970. Last Day Where You Can Still Cross](#p1970) (Array, Binary Search, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [2812. Find the Safest Path in a Grid](08-tim-kiem-nhi-phan.md#p2812) (Array, Binary Search, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 - [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
-- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -9497,11 +9510,11 @@ Bậc của bộ ba = `3 + 3 + 3 - 6 = 3`, đúng bằng ba cạnh tới `4`, `5
 ### Bài liên quan (cùng tag)
 
 - [2242. Maximum Score of a Node Sequence](#p2242) (Enumeration, Graph Theory)
+- [2959. Number of Possible Sets of Closing Branches](#p2959) (Enumeration, Graph Theory)
 - [133. Clone Graph](#p0133) (Graph Theory)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Enumeration)
 - [207. Course Schedule](#p0207) (Graph Theory)
 - [210. Course Schedule II](#p0210) (Graph Theory)
-- [310. Minimum Height Trees](#p0310) (Graph Theory)
 
 ---
 
@@ -9672,7 +9685,7 @@ Kiểm tra lại: cặp (1, 2) chỉ chạm 3 cạnh; cặp (1, 3) và (2, 3) c�
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
 - [923. 3Sum With Multiplicity](02-hai-con-tro.md#p0923) (Array, Counting, Hash Table, Sorting, Two Pointers)
 - [1346. Check If N and Its Double Exist](01-mang-va-bang-bam.md#p1346) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
-- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
+- [2856. Minimum Array Length After Pair Removals](02-hai-con-tro.md#p2856) (Array, Binary Search, Counting, Hash Table, Two Pointers)
 
 ---
 
@@ -11332,12 +11345,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2876. Count Visited Nodes in a Directed Graph](#p2876) (Depth-First Search, Dynamic Programming, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Depth-First Search, Dynamic Programming, Graph Theory, Topological Sort)
 - [802. Find Eventual Safe States](#p0802) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Graph Theory, Topological Sort)
 - [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Array, Depth-First Search, Dynamic Programming, Graph Theory, Topological Sort)
 - [2360. Longest Cycle in a Graph](#p2360) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
-- [851. Loud and Rich](#p0851) (Array, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -11760,7 +11773,7 @@ Vì sao "lửa không bao giờ tới đích" nghĩa là an toàn mãi mãi? M�
 ### Bài nâng cao gợi ý
 
 - [1765. Map of Highest Peak](#p1765): BFS đa nguồn để tính khoảng cách từ mọi ô tới nguồn gần nhất.
-- [2812. Find the Safest Path in a Grid](https://leetcode.com/problems/find-the-safest-path-in-a-grid/): BFS đa nguồn từ kẻ trộm rồi tìm đường tối đa hoá khoảng cách nhỏ nhất.
+- [2812. Find the Safest Path in a Grid](08-tim-kiem-nhi-phan.md#p2812): BFS đa nguồn từ kẻ trộm rồi tìm đường tối đa hoá khoảng cách nhỏ nhất.
 - [778. Swim in Rising Water](#p0778): tìm kiếm nhị phân trên thời gian kết hợp BFS, cùng kiểu "chờ bao lâu thì đi được".
 - [1631. Path With Minimum Effort](#p1631): tìm kiếm nhị phân trên đáp án cho đường đi trên lưới.
 
@@ -11769,9 +11782,9 @@ Vì sao "lửa không bao giờ tới đích" nghĩa là an toàn mãi mãi? M�
 - [778. Swim in Rising Water](#p0778) (Array, Binary Search, Breadth-First Search, Matrix)
 - [1631. Path With Minimum Effort](#p1631) (Array, Binary Search, Breadth-First Search, Matrix)
 - [1970. Last Day Where You Can Still Cross](#p1970) (Array, Binary Search, Breadth-First Search, Matrix)
+- [2812. Find the Safest Path in a Grid](08-tim-kiem-nhi-phan.md#p2812) (Array, Binary Search, Breadth-First Search, Matrix)
 - [74. Search a 2D Matrix](08-tim-kiem-nhi-phan.md#p0074) (Array, Binary Search, Matrix)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
-- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
 
 ---
 
@@ -12045,12 +12058,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](#p2846) (Array, Bit Manipulation, Depth-First Search, Tree)
+- [2920. Maximum Points After Collecting Coins From All Nodes](#p2920) (Array, Bit Manipulation, Depth-First Search, Tree)
 - [690. Employee Importance](#p0690) (Array, Depth-First Search, Tree)
 - [1110. Delete Nodes And Return Forest](13-cay-nhi-phan.md#p1110) (Array, Depth-First Search, Tree)
 - [1457. Pseudo-Palindromic Paths in a Binary Tree](13-cay-nhi-phan.md#p1457) (Bit Manipulation, Depth-First Search, Tree)
 - [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Bit Manipulation, Depth-First Search, Tree)
-- [1766. Tree of Coprimes](13-cay-nhi-phan.md#p1766) (Array, Depth-First Search, Tree)
-- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Tree)
 
 ---
 
@@ -12215,10 +12228,10 @@ flowchart TD
 
 - [802. Find Eventual Safe States](#p0802) (Breadth-First Search, Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [2127. Maximum Employees to Be Invited to a Meeting](#p2127) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
+- [2876. Count Visited Nodes in a Directed Graph](#p2876) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 - [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory, Topological Sort)
 
 ---
 
@@ -12647,7 +12660,7 @@ Duyệt **ngược thứ tự BFS** cho ta con trước cha mà không cần đ�
 
 ### Bài nâng cao gợi ý
 
-- [2872. Maximum Number of K-Divisible Components](https://leetcode.com/problems/maximum-number-of-k-divisible-components/): cùng kiểu cắt tham lam trên cây, điều kiện là chia hết cho `k`.
+- [2872. Maximum Number of K-Divisible Components](#p2872): cùng kiểu cắt tham lam trên cây, điều kiện là chia hết cho `k`.
 - [1339. Maximum Product of Splitted Binary Tree](13-cay-nhi-phan.md#p1339): dùng tổng cây con để đánh giá mọi cách cắt một cạnh.
 - [2322. Minimum Score After Removals on a Tree](#p2322): cắt hai cạnh, cần tổng (XOR) cây con và quan hệ tổ tiên.
 - [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698): chia thành các phần tổng bằng nhau nhưng không có cấu trúc cây, phải quay lui.
@@ -13084,8 +13097,8 @@ flowchart TD
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
 - [2146. K Highest Ranked Items Within a Price Range](#p2146) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Sorting)
 - [2617. Minimum Number of Visited Cells in a Grid](#p2617) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
+- [2812. Find the Safest Path in a Grid](08-tim-kiem-nhi-phan.md#p2812) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix, Union-Find)
-- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix, Union-Find)
 
 ---
 
@@ -13694,7 +13707,7 @@ Chú ý: khi thăm `(i, k)` ta xoá nó **cả trong hàng `i` lẫn trong cột
 - [1504. Count Submatrices With All Ones](07-ngan-xep.md#p1504) (Array, Dynamic Programming, Matrix, Monotonic Stack, Stack)
 - [1631. Path With Minimum Effort](#p1631) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
 - [2503. Maximum Number of Points From Grid Queries](#p2503) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [2812. Find the Safest Path in a Grid](08-tim-kiem-nhi-phan.md#p2812) (Array, Breadth-First Search, Heap (Priority Queue), Matrix, Union-Find)
 
 ---
 
@@ -14294,7 +14307,7 @@ flowchart TD
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Dynamic Programming, Ordered Set, Sorting)
 - [2251. Number of Flowers in Full Bloom](18-mang-cong-don-va-cay-fenwick.md#p2251) (Array, Binary Search, Hash Table, Ordered Set, Sorting)
 - [2501. Longest Square Streak in an Array](01-mang-va-bang-bam.md#p2501) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, Hash Table, Memoization)
+- [2830. Maximize the Profit as the Salesman](10-quy-hoach-dong.md#p2830) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
 
 ---
 
@@ -14382,3 +14395,1114 @@ Cặp `(3, 5)` có cùng mặt nạ `{a, c}`, XOR rỗng: đường `a, c, a, c`
 - [690. Employee Importance](#p0690) (Depth-First Search, Hash Table, Tree)
 - [863. All Nodes Distance K in Binary Tree](13-cay-nhi-phan.md#p0863) (Depth-First Search, Hash Table, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Depth-First Search, Hash Table, Tree)
+
+---
+
+## <a id="p2846"></a>2846. Minimum Edge Weight Equilibrium Queries in a Tree
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-edge-weight-equilibrium-queries-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/2846-minimum-edge-weight-equilibrium-queries-in-a-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây có trọng số cạnh từ 1 đến 26. Với mỗi truy vấn `(a, b)`, cần biết phải đổi trọng số ít nhất bao nhiêu cạnh trên đường đi từ `a` đến `b` để mọi cạnh trên đường đó có cùng trọng số. Các truy vấn độc lập với nhau.
+
+### Cách nghĩ
+
+- **Bước 1, quy về đếm:** trên một đường đi gồm `L` cạnh, cách tốt nhất là giữ nguyên trọng số xuất hiện nhiều nhất và đổi mọi cạnh còn lại. Đáp án là `L - (số lần xuất hiện nhiều nhất của một trọng số)`. Vậy với mỗi truy vấn ta cần **bảng tần suất 26 trọng số** trên đường đi.
+- **Ngây thơ:** với mỗi truy vấn, đi theo đường từ `a` đến `b` và đếm. Mỗi truy vấn tốn O(n), tổng O(n·q) cỡ 2·10⁸, quá chậm.
+- **Câu hỏi mở khóa:** có thể biểu diễn "đếm trên đường đi" như hiệu của các tổng tiền tố không? Trên mảng thì có; trên cây, "tiền tố" của nút `v` là **đường từ gốc đến `v`**.
+- Đặt `cnt[v][w]` = số cạnh trọng số `w` trên đường gốc → `v`. Đường `a → b` đi lên từ `a` đến tổ tiên chung thấp nhất `c = LCA(a, b)` rồi đi xuống `b`. Phần từ gốc đến `c` bị tính hai lần trong `cnt[a] + cnt[b]`, nên số cạnh trọng số `w` trên đường là `cnt[a][w] + cnt[b][w] - 2·cnt[c][w]`. Độ dài cũng vậy: `depth[a] + depth[b] - 2·depth[c]`.
+- Việc còn lại là tìm LCA nhanh: **nhảy nhị phân** (binary lifting), mỗi truy vấn O(log n).
+- Nhờ trọng số chỉ có 26 giá trị, mỗi nút lưu được cả mảng 26 ô; đây là chi tiết đề cho để mở đường cho lời giải.
+
+### Kiến thức cần có trước
+
+- Duyệt cây bằng DFS (nên viết dạng lặp để tránh tràn ngăn xếp với `n` tới 10⁴).
+- Tổng tiền tố và ý tưởng "đếm trên đoạn = hiệu hai tiền tố", như [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303).
+- LCA, như [236. Lowest Common Ancestor of a Binary Tree](13-cay-nhi-phan.md#p0236), và nhảy nhị phân, như [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483).
+
+### Ý tưởng và sơ đồ
+
+Phân rã đường đi qua LCA:
+
+```mermaid
+flowchart TD
+    R["Gốc 0"] --> C["c = LCA(a, b)"]
+    C --> A["a"]
+    C --> B["b"]
+    N1["cnt[a] = gốc → a"] -.-> F["đường a → b<br/>= cnt[a] + cnt[b] - 2·cnt[c]"]
+    N2["cnt[b] = gốc → b"] -.-> F
+    N3["cnt[c] bị đếm hai lần"] -.-> F
+```
+
+Ví dụ cây dạng chuỗi `0 -1- 1 -1- 2 -1- 3 -2- 4 -2- 5 -2- 6` (số giữa là trọng số), truy vấn `(2, 6)`:
+
+```mermaid
+flowchart LR
+    Q["Truy vấn (2, 6)"] --> L["LCA = 2<br/>độ dài = 6 - 2 = 4"]
+    L --> W["Tần suất trên đường:<br/>trọng số 1: 1 cạnh, trọng số 2: 3 cạnh"]
+    W --> R(["4 - 3 = 1 thao tác"])
+```
+
+Tìm LCA bằng nhảy nhị phân: đưa nút sâu hơn lên cùng độ sâu bằng các bước nhảy `2^j` theo bit của hiệu độ sâu; nếu trùng thì xong, nếu không thì nhảy cả hai lên với `j` giảm dần miễn là tổ tiên còn khác nhau; cuối cùng cha của chúng là LCA.
+
+### Các bước giải
+
+1. Dựng danh sách kề. DFS lặp từ gốc 0, gán `depth`, cha `up[0]` và hàng `cnt` (con chép hàng của cha rồi cộng 1 vào trọng số cạnh nối).
+2. Dựng bảng nhảy `up[j][v] = up[j-1][up[j-1][v]]`.
+3. Với mỗi truy vấn: tìm `c = LCA(a, b)`, tính độ dài đường đi.
+4. Lấy `max` theo 26 trọng số của `cnt[a][w] + cnt[b][w] - 2·cnt[c][w]`; đáp án là độ dài trừ đi giá trị đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q)·(26 + log n)).
+- **Bộ nhớ:** O(n·(26 + log n)) cho bảng đếm và bảng nhảy.
+
+### Sau bài này bạn nên biết
+
+- **Tiền tố trên cây** = thông tin trên đường gốc → nút; mọi đại lượng cộng được trên đường `a → b` đều tính bằng `f(a) + f(b) - 2·f(LCA)` (cạnh) hoặc trừ thêm `f(parent(LCA))` (nút).
+- Nhảy nhị phân là công cụ chuẩn cho LCA và "tổ tiên thứ k", tiền xử lý O(n log n), truy vấn O(log n).
+- Khi miền giá trị nhỏ (26 trọng số), lưu cả vectơ tần suất ở mỗi nút là cách đơn giản và đủ nhanh.
+- Ghi nhớ: "làm mọi phần tử bằng nhau với ít thay đổi nhất" = tổng số trừ tần suất lớn nhất.
+
+### Bài nâng cao gợi ý
+
+- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483): luyện riêng kỹ thuật nhảy nhị phân.
+- [236. Lowest Common Ancestor of a Binary Tree](13-cay-nhi-phan.md#p0236): LCA cơ bản bằng đệ quy.
+- [2836. Maximize Value of Function in a Ball Passing Game](10-quy-hoach-dong.md#p2836): nhảy nhị phân kèm tổng trên đường đi, trên đồ thị hàm.
+
+### Bài liên quan (cùng tag)
+
+- [2920. Maximum Points After Collecting Coins From All Nodes](#p2920) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2003. Smallest Missing Genetic Value in Each Subtree](13-cay-nhi-phan.md#p2003) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2322. Minimum Score After Removals on a Tree](#p2322) (Array, Bit Manipulation, Depth-First Search, Tree)
+- [2538. Difference Between Maximum and Minimum Price Sum](13-cay-nhi-phan.md#p2538) (Array, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p2858"></a>2858. Minimum Edge Reversals So Every Node Is Reachable
+
+**Độ khó:** Khó · **Tag:** Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/) · [Lời giải 4 ngôn ngữ](../../hard/2858-minimum-edge-reversals-so-every-node-is-reachable/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị có hướng, nếu bỏ chiều đi thì nó là một cây `n` đỉnh. Với **từng** đỉnh `i`, hãy tính số cạnh ít nhất cần đảo chiều để từ `i` đi theo chiều cạnh tới được mọi đỉnh khác.
+
+### Cách nghĩ
+
+- **Với một đỉnh gốc cố định:** để từ gốc `r` đi được tới mọi đỉnh trên cây, mỗi cạnh phải hướng **ra xa** `r`. Vậy chi phí của `r` là số cạnh đang hướng **về phía** `r`. Một lần DFS/BFS từ `r` tính được trong O(n).
+- **Ngây thơ:** làm vậy cho cả `n` gốc, O(n²), quá chậm với n đến 10⁵.
+- **Câu hỏi then chốt:** khi chuyển gốc từ `u` sang đỉnh kề `v`, cái gì thay đổi? Mọi cạnh khác vẫn nằm cùng phía như cũ so với gốc mới, chỉ có **cạnh `u - v`** đổi vai.
+  - Nếu cạnh gốc là `u -> v`: với gốc `u` nó miễn phí, với gốc `v` nó phải đảo. Chi phí tăng 1.
+  - Nếu cạnh gốc là `v -> u`: với gốc `u` nó phải đảo, với gốc `v` nó miễn phí. Chi phí giảm 1.
+- Đây chính là kỹ thuật **đổi gốc (rerooting DP)**: tính đáp án cho một gốc, rồi lan truyền sang các đỉnh kề với chi phí O(1) mỗi cạnh.
+- Mẹo cài đặt: lưu mỗi cạnh hai lần, `u -> v` trọng số 0 và `v -> u` trọng số 1. Khi đó chi phí của gốc là tổng trọng số các cạnh cây đi ra từ gốc.
+
+### Kiến thức cần có trước
+
+- Duyệt cây bằng BFS/DFS, mảng cha.
+- Danh sách kề có trọng số.
+- Ý tưởng DP trên cây: kết quả của nút suy ra từ nút kề.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 4`, cạnh `2 -> 0`, `2 -> 1`, `1 -> 3`. Gốc 0: cạnh `2 -> 0` hướng về 0 nên phải đảo, các cạnh còn lại đã hướng ra xa, chi phí 1.
+
+```mermaid
+flowchart TD
+    N2["2"] --> N0["0"]
+    N2 --> N1["1"]
+    N1 --> N3["3"]
+```
+
+Lan truyền từ gốc 0 (đáp án `[1, 1, 0, 2]`):
+
+```mermaid
+flowchart LR
+    R0["ans[0] = 1"] -- "cạnh 2 -> 0 hướng về 0<br/>sang 2: giảm 1" --> R2["ans[2] = 0"]
+    R2 -- "cạnh 2 -> 1 hướng ra<br/>sang 1: tăng 1" --> R1["ans[1] = 1"]
+    R1 -- "cạnh 1 -> 3 hướng ra<br/>sang 3: tăng 1" --> R3["ans[3] = 2"]
+```
+
+Quy tắc chuyển gốc tổng quát:
+
+```mermaid
+flowchart TD
+    A["Đang có ans[u], đi sang con v"] --> Q{"Cạnh gốc là u -> v?"}
+    Q -- "Có, trọng số 0" --> P["ans[v] = ans[u] + 1"]
+    Q -- "Không, trọng số 1" --> M["ans[v] = ans[u] - 1"]
+```
+
+### Các bước giải
+
+1. Xây danh sách kề: `u -> v` trọng số 0, `v -> u` trọng số 1.
+2. BFS từ đỉnh 0, ghi cha của mỗi đỉnh và cộng trọng số các cạnh cây: đó là `ans[0]`.
+3. Duyệt lại theo thứ tự BFS; với mỗi con `v` của `u`, `ans[v] = ans[u] + 1` nếu trọng số `u -> v` là 0, ngược lại `ans[u] - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt cây.
+- **Bộ nhớ:** O(n). Dùng BFS thay cho đệ quy để tránh tràn ngăn xếp khi cây là một đường thẳng dài.
+
+### Sau bài này bạn nên biết
+
+- Khi đề hỏi "cho **mọi** đỉnh làm gốc", hãy nghĩ tới **đổi gốc**: tính một gốc, rồi xem đáp án thay đổi thế nào khi gốc dịch qua một cạnh.
+- Cạnh có hướng trên cây có thể mã hóa thành trọng số 0/1 theo chiều duyệt.
+- Cây sâu tới 10⁵ đỉnh: ưu tiên duyệt lặp (BFS hoặc ngăn xếp tự quản lý).
+
+### Bài nâng cao gợi ý
+
+- [1466. Reorder Routes to Make All Paths Lead to the City Zero](#p1466): chỉ hỏi cho một gốc, là bước 2 của bài này với chiều ngược lại.
+- [834. Sum of Distances in Tree](#p0834): bài đổi gốc kinh điển, chuyển gốc làm thay đổi kích thước hai phía.
+- [2581. Count Number of Possible Root Nodes](13-cay-nhi-phan.md#p2581): đổi gốc với chi phí là số dự đoán đúng.
+- [310. Minimum Height Trees](#p0310): một câu hỏi khác về việc chọn gốc tốt nhất cho cây.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Dynamic Programming, Graph Theory)
+- [787. Cheapest Flights Within K Stops](#p0787) (Breadth-First Search, Depth-First Search, Dynamic Programming, Graph Theory)
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Breadth-First Search, Depth-First Search, Dynamic Programming, Graph Theory)
+- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p2867"></a>2867. Count Valid Paths in a Tree
+
+**Độ khó:** Khó · **Tag:** Math, Dynamic Programming, Tree, Depth-First Search, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-paths-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/2867-count-valid-paths-in-a-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây `n` đỉnh, đánh nhãn từ 1 đến `n`. Đếm số cặp đỉnh không thứ tự `(a, b)`, `a != b`, mà đường đi giữa chúng chứa **đúng một** đỉnh có nhãn là số nguyên tố.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cặp đỉnh, đi dọc đường và đếm số nguyên tố: O(n²) cặp, còn tệ hơn vì mỗi đường dài O(n).
+- **Đổi góc nhìn: đếm theo đỉnh nguyên tố.** Mỗi đường hợp lệ chứa đúng một đỉnh nguyên tố `p`. Vậy ta có thể "giao" mỗi đường cho `p` của nó và đếm quanh từng `p`, không sợ trùng.
+- **Gỡ các đỉnh nguyên tố ra khỏi cây.** Phần còn lại vỡ thành các **thành phần** chỉ gồm đỉnh không nguyên tố. Một đường hợp lệ đi qua `p` thì phần còn lại của nó phải nằm trọn trong các thành phần kề với `p` (nếu không nó sẽ chạm thêm một số nguyên tố khác).
+- Quanh một đỉnh nguyên tố `p` với các thành phần kề kích thước `s₁, s₂, ...`:
+  - đường từ `p` tới một đỉnh trong thành phần `i`: `sᵢ` đường;
+  - đường từ thành phần `i` sang thành phần `j` qua `p`: `sᵢ · sⱼ` đường.
+- Hai láng giềng khác nhau của `p` luôn thuộc hai thành phần khác nhau (cây không có chu trình), nên không đếm trùng. Duyệt láng giềng lần lượt với biến tích lũy `seen`: mỗi thành phần kích thước `s` cộng thêm `s · (seen + 1)`, rồi `seen += s`.
+- **Công cụ:** sàng Eratosthenes để biết nhãn nào nguyên tố, và **Union-Find** (hoặc DFS) để tính kích thước các thành phần không nguyên tố.
+
+### Kiến thức cần có trước
+
+- Sàng Eratosthenes, xem [204. Count Primes](05-toan-va-bit.md#p0204).
+- Union-Find với nén đường đi và gộp theo kích thước.
+- Đếm cặp giữa các nhóm bằng tổng tích lũy, giống [2316. Count Unreachable Pairs of Nodes in an Undirected Graph](#p2316).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 5`, cạnh `1-2`, `1-3`, `2-4`, `2-5`. Số nguyên tố: 2, 3, 5. Gỡ chúng ra, các thành phần không nguyên tố là `{1}` và `{4}`.
+
+```mermaid
+flowchart TD
+    N1["1"] --- N2(["2 nguyên tố"])
+    N1 --- N3(["3 nguyên tố"])
+    N2 --- N4["4"]
+    N2 --- N5(["5 nguyên tố"])
+```
+
+Đếm quanh từng số nguyên tố:
+
+```mermaid
+flowchart LR
+    P2["p = 2<br/>kề {1} (1), {4} (1)"] --> C2["1 + 1 * (1 + 1) = 3<br/>(2-1, 2-4, 1-4)"]
+    P3["p = 3<br/>kề {1} (1)"] --> C3["1<br/>(3-1)"]
+    P5["p = 5<br/>chỉ kề số nguyên tố 2"] --> C5["0"]
+    C2 --> R(["Tổng 4"])
+    C3 --> R
+    C5 --> R
+```
+
+Công thức cộng dồn quanh một đỉnh nguyên tố:
+
+```mermaid
+flowchart TD
+    A["seen = 0"] --> B["Lấy láng giềng v không nguyên tố"]
+    B --> C["s = kích thước thành phần của v"]
+    C --> D["total += s * (seen + 1)<br/>seen += s"]
+    D --> B
+```
+
+### Các bước giải
+
+1. Sàng Eratosthenes đến `n` (1 không phải số nguyên tố).
+2. Union-Find: với mỗi cạnh có hai đầu đều không nguyên tố, gộp hai đầu và cập nhật kích thước.
+3. Với mỗi đỉnh nguyên tố `p`, duyệt láng giềng không nguyên tố `v`: `s = size[find(v)]`, `total += s · (seen + 1)`, `seen += s`.
+4. Trả về `total` (kiểu 64 bit, có thể tới khoảng `n²/2`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log log n) cho sàng cộng gần O(n) cho Union-Find và duyệt láng giềng.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Đếm đường đi "có đúng một phần tử đặc biệt": **giao mỗi đường cho phần tử đặc biệt** rồi đếm quanh nó.
+- Gỡ các đỉnh đặc biệt để cây vỡ thành thành phần; kích thước thành phần là thứ duy nhất cần biết.
+- Mẫu đếm cặp giữa các nhóm: `total += s · seen` rồi `seen += s` tránh vòng lặp đôi.
+- Kết quả cỡ `n²` vượt 32 bit: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [2421. Number of Good Paths](#p2421): đếm đường trên cây bằng Union-Find, gộp theo thứ tự giá trị.
+- [2316. Count Unreachable Pairs of Nodes in an Undirected Graph](#p2316): đếm cặp giữa các thành phần bằng tổng tích lũy.
+- [204. Count Primes](05-toan-va-bit.md#p0204): luyện sàng Eratosthenes.
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory, Primality Test, Prime Number Sieve, Sieve Theory)
+- [2507. Smallest Value After Replacing With Sum of Prime Factors](05-toan-va-bit.md#p2507) (Math, Number Theory, Primality Test, Prime Number Sieve, Sieve Theory)
+- [2521. Distinct Prime Factors of Product of Array](05-toan-va-bit.md#p2521) (Math, Number Theory, Primality Test, Prime Number Sieve, Sieve Theory)
+- [2523. Closest Prime Numbers in Range](05-toan-va-bit.md#p2523) (Math, Number Theory, Primality Test, Prime Number Sieve, Sieve Theory)
+- [1175. Prime Arrangements](05-toan-va-bit.md#p1175) (Math, Primality Test, Prime Number Sieve, Sieve Theory)
+- [1766. Tree of Coprimes](13-cay-nhi-phan.md#p1766) (Depth-First Search, Math, Number Theory, Tree)
+
+---
+
+## <a id="p2872"></a>2872. Maximum Number of K-Divisible Components
+
+**Độ khó:** Khó · **Tag:** Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-k-divisible-components/) · [Lời giải 4 ngôn ngữ](../../hard/2872-maximum-number-of-k-divisible-components/)
+
+### Bài toán hỏi gì
+
+Cho một cây `n` đỉnh, mỗi đỉnh mang một giá trị, và tổng mọi giá trị chia hết cho `k`. Được xóa một số cạnh để tách cây thành các thành phần liên thông sao cho tổng giá trị của **mỗi** thành phần đều chia hết cho `k`. Hỏi số thành phần nhiều nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập cạnh để xóa, 2^(n-1) khả năng. Không khả thi.
+- **Đổi góc nhìn:** treo cây tại đỉnh 0. Xóa cạnh nối đỉnh `u` với cha nghĩa là tách nguyên **cây con** của `u` ra (cùng những gì còn lại trong nó). Vậy câu hỏi then chốt là: *cạnh nào có thể xóa?*
+- **Quan sát:** nếu tổng cây con của `u` chia hết cho `k`, thì cắt cạnh phía trên `u` là **an toàn**: phần tách ra chia hết cho `k`, và phần còn lại có tổng `tổng toàn cây - tổng cây con`, cũng chia hết cho `k`. Ngược lại, nếu tổng cây con không chia hết cho `k`, thì dù cắt thế nào bên trong, thành phần chứa `u` sau khi cắt cạnh trên sẽ có tổng không chia hết (các phần đã tách bên trong đều chia hết, nên phần còn lại có cùng số dư với cả cây con).
+- Như vậy mỗi cạnh có thể cắt **độc lập**: cạnh trên `u` cắt được khi và chỉ khi tổng cây con của `u` chia hết cho `k`. Cắt tất cả các cạnh đó là tối ưu, và đáp án = 1 + số cạnh cắt được = số đỉnh có tổng cây con chia hết cho `k` (gốc luôn thỏa).
+- Tính tổng cây con là việc của **duyệt hậu thứ tự** (con trước, cha sau). Chỉ cần giữ tổng **theo modulo `k`** để số không phình to.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây bằng danh sách kề từ danh sách cạnh.
+- DFS hậu thứ tự, tính đại lượng của cây con từ các con, như [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) hay [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124).
+- Số học đồng dư: `(a + b) mod k = ((a mod k) + (b mod k)) mod k`.
+- Duyệt BFS rồi đi ngược thứ tự để thay đệ quy (tránh tràn ngăn xếp khi cây sâu).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: cạnh `0-2, 1-2, 1-3, 2-4`, giá trị `[1, 8, 1, 4, 4]`, `k = 6`. Treo tại 0, số trong ngoặc là tổng cây con:
+
+```mermaid
+flowchart TD
+    N0["Đỉnh 0, giá trị 1<br/>tổng cây con 18: chia hết"] --> N2["Đỉnh 2, giá trị 1<br/>tổng cây con 17"]
+    N2 --> N1["Đỉnh 1, giá trị 8<br/>tổng cây con 12: chia hết"]
+    N2 --> N4["Đỉnh 4, giá trị 4<br/>tổng cây con 4"]
+    N1 --> N3["Đỉnh 3, giá trị 4<br/>tổng cây con 4"]
+```
+
+Đỉnh 1 và gốc 0 có tổng chia hết cho 6, nên cắt cạnh 2-1 và được 2 thành phần: `{1, 3}` tổng 12 và `{0, 2, 4}` tổng 6.
+
+Cách xử lý mỗi đỉnh khi đi ngược thứ tự BFS (con luôn được xử lý trước cha):
+
+```mermaid
+flowchart TD
+    U["Đỉnh u, rem[u] đã cộng đủ các con chưa bị cắt"] --> Q{"rem[u] == 0?"}
+    Q -- "Có" --> C["Đếm thêm 1 thành phần<br/>cắt cạnh lên cha"]
+    Q -- "Không" --> P["rem[cha] = (rem[cha] + rem[u]) mod k"]
+```
+
+Khi `rem[u] = 0`, cộng nó vào cha hay không cũng như nhau, nên chỉ cần đếm.
+
+### Các bước giải
+
+1. Dựng danh sách kề; BFS từ đỉnh 0 để có thứ tự duyệt và mảng `parent`.
+2. Khởi tạo `rem[u] = values[u] mod k`.
+3. Đi ngược thứ tự BFS: nếu `rem[u] == 0` thì tăng đếm; ngược lại cộng `rem[u]` vào `rem[parent[u]]` (mod `k`).
+4. Trả về số đếm (gốc luôn được đếm vì tổng cả cây chia hết cho `k`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi đỉnh và mỗi cạnh được xét hằng số lần.
+- **Bộ nhớ:** O(n) cho danh sách kề, thứ tự duyệt và mảng số dư.
+
+### Sau bài này bạn nên biết
+
+- "Xóa cạnh trên cây" = "tách một cây con": hãy nghĩ theo **tổng cây con** và DFS hậu thứ tự.
+- Khi điều kiện cắt của từng cạnh **độc lập** với nhau, tham lam cắt mọi cạnh hợp lệ là tối ưu.
+- Giữ tổng theo modulo để tránh tràn số (giá trị có thể tới 10^9, tổng lên tới 3·10^13).
+- Thay đệ quy bằng BFS + duyệt ngược khi cây có thể là một đường dài.
+
+### Bài nâng cao gợi ý
+
+- [2440. Create Components With Same Value](#p2440): cũng cắt cạnh theo tổng cây con, nhưng phải thử các giá trị mục tiêu là ước của tổng.
+- [1339. Maximum Product of Splitted Binary Tree](13-cay-nhi-phan.md#p1339): cắt một cạnh, cần tổng cây con ở mọi đỉnh.
+- [2322. Minimum Score After Removals on a Tree](#p2322): cắt hai cạnh, dùng XOR cây con và quan hệ tổ tiên.
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](13-cay-nhi-phan.md#p0094) (Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](13-cay-nhi-phan.md#p0098) (Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](13-cay-nhi-phan.md#p0099) (Depth-First Search, Tree)
+- [100. Same Tree](13-cay-nhi-phan.md#p0100) (Depth-First Search, Tree)
+- [101. Symmetric Tree](13-cay-nhi-phan.md#p0101) (Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](13-cay-nhi-phan.md#p0104) (Depth-First Search, Tree)
+
+---
+
+## <a id="p2876"></a>2876. Count Visited Nodes in a Directed Graph
+
+**Độ khó:** Khó · **Tag:** Dynamic Programming, Depth-First Search, Graph Theory, Topological Sort, Memoization, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/) · [Lời giải 4 ngôn ngữ](../../hard/2876-count-visited-nodes-in-a-directed-graph/)
+
+### Bài toán hỏi gì
+
+Mỗi đỉnh của đồ thị có hướng có đúng một cạnh đi ra (không tự trỏ vào mình). Xuất phát từ một đỉnh, đi theo cạnh cho đến khi gặp lại đỉnh đã thăm. Với **mỗi** đỉnh xuất phát, hãy cho biết số đỉnh phân biệt đã thăm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từ từng đỉnh, mỗi lần tối đa `n` bước, tổng O(n²). Với `n = 10^5` là quá chậm.
+- **Hình dạng của đồ thị:** mỗi đỉnh bậc ra 1 là một **đồ thị hàm** (functional graph). Mỗi thành phần liên thông là đúng một chu trình, với các "cây" đổ dồn vào chu trình đó. Đi từ bất kỳ đỉnh nào, ta đi xuống cây rồi rơi vào chu trình và quay vòng.
+- **Đáp án theo hình dạng:**
+  - Đỉnh nằm trên chu trình: thăm đúng các đỉnh của chu trình, đáp án là **độ dài chu trình**.
+  - Đỉnh nằm trên cây: thăm chính nó rồi mọi thứ mà đỉnh kế tiếp thăm, đáp án là `1 + ans[edges[u]]`. Đây là quy hoạch động trên đường đi.
+- **Làm sao biết đỉnh nào trên chu trình?** Bóc dần các đỉnh có bậc vào bằng 0 (thuật toán Kahn). Đỉnh trên cây đều bị bóc hết; đỉnh trên chu trình không bao giờ về bậc vào 0. Thứ tự bóc còn cho thêm một món quà: mỗi đỉnh bị bóc **trước** đỉnh nó trỏ tới, nên đi ngược thứ tự bóc thì `ans[edges[u]]` luôn có sẵn.
+
+### Kiến thức cần có trước
+
+- Sắp xếp tô-pô bằng thuật toán Kahn (bậc vào + hàng đợi), như trong [207. Course Schedule](#p0207).
+- Quy hoạch động / ghi nhớ trên đồ thị không chu trình.
+- Khái niệm đồ thị hàm: bậc ra đúng 1, mỗi thành phần có đúng một chu trình.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `edges = [1, 2, 0, 0]`: chu trình `0 → 1 → 2 → 0`, đỉnh 3 trỏ vào 0.
+
+```mermaid
+flowchart LR
+    N3["3: ans = 1 + ans[0] = 4"] --> N0["0: chu trình, ans = 3"]
+    N0 --> N1["1: chu trình, ans = 3"]
+    N1 --> N2["2: chu trình, ans = 3"]
+    N2 --> N0
+```
+
+Ba pha của thuật toán:
+
+```mermaid
+flowchart TD
+    A["Đếm bậc vào của mọi đỉnh"] --> B["Kahn: bóc đỉnh bậc vào 0,<br/>ghi lại thứ tự bóc"]
+    B --> C["Đỉnh còn bậc vào dương nằm trên chu trình:<br/>đi vòng để đo độ dài, gán cho cả chu trình"]
+    C --> D["Đi ngược thứ tự bóc:<br/>ans[u] = ans[edges[u]] + 1"]
+    D --> R(["Trả về ans"])
+```
+
+Với ví dụ trên: chỉ đỉnh 3 bị bóc; 0, 1, 2 còn bậc vào dương và tạo chu trình dài 3; cuối cùng `ans[3] = 3 + 1 = 4`. Kết quả `[3, 3, 3, 4]`.
+
+### Các bước giải
+
+1. Tính `indeg[v]` cho mọi đỉnh.
+2. Đưa các đỉnh có `indeg = 0` vào danh sách `order`; lần lượt lấy `u`, giảm `indeg[edges[u]]`, nếu về 0 thì thêm vào `order`.
+3. Với mỗi đỉnh còn `indeg > 0` mà chưa có đáp án: đi theo cạnh đến khi quay về, thu được chu trình; gán độ dài cho mọi đỉnh trên đó.
+4. Duyệt `order` từ cuối về đầu, đặt `ans[u] = ans[edges[u]] + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi đỉnh bị bóc tối đa một lần, mỗi chu trình được đi một lần.
+- **Bộ nhớ:** O(n) cho bậc vào, thứ tự bóc và đáp án.
+
+### Sau bài này bạn nên biết
+
+- Nhận ra **đồ thị hàm** (mỗi đỉnh một cạnh ra) là nửa lời giải: "chu trình + cây đổ vào".
+- Kahn không chỉ để sắp xếp tô-pô: phần **không bóc được** chính là các chu trình.
+- Thứ tự bóc của Kahn là thứ tự tô-pô của phần cây, nên đi ngược lại sẽ cho thứ tự đúng để làm DP.
+- Cách khác: DFS với ngăn xếp đường đi và đánh dấu trạng thái; cùng O(n) nhưng dễ sai hơn và có thể tràn đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [2360. Longest Cycle in a Graph](#p2360): cũng là đồ thị bậc ra tối đa 1, tìm chu trình dài nhất.
+- [2127. Maximum Employees to Be Invited to a Meeting](#p2127): đồ thị hàm, kết hợp chu trình và chuỗi dài nhất đổ vào chu trình độ dài 2.
+- [802. Find Eventual Safe States](#p0802): bóc đỉnh theo Kahn trên đồ thị đảo để tách phần có chu trình.
+
+### Bài liên quan (cùng tag)
+
+- [2127. Maximum Employees to Be Invited to a Meeting](#p2127) (Depth-First Search, Dynamic Programming, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Depth-First Search, Dynamic Programming, Graph Theory, Memoization, Topological Sort)
+- [802. Find Eventual Safe States](#p0802) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
+- [2328. Number of Increasing Paths in a Grid](10-quy-hoach-dong.md#p2328) (Depth-First Search, Dynamic Programming, Graph Theory, Memoization, Topological Sort)
+- [2360. Longest Cycle in a Graph](#p2360) (Depth-First Search, Graph Theory, Kosaraju's Algorithm, Tarjan's SCC Algorithm, Topological Sort)
+- [913. Cat and Mouse](10-quy-hoach-dong.md#p0913) (Dynamic Programming, Graph Theory, Memoization, Topological Sort)
+
+---
+
+## <a id="p2920"></a>2920. Maximum Points After Collecting Coins From All Nodes
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Memoization, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-points-after-collecting-coins-from-all-nodes/) · [Lời giải 4 ngôn ngữ](../../hard/2920-maximum-points-after-collecting-coins-from-all-nodes/)
+
+### Bài toán hỏi gì
+
+Một cây gốc 0, mỗi đỉnh có một số xu. Ta phải thu xu ở mọi đỉnh, cha trước con. Ở mỗi đỉnh chọn một trong hai cách: lấy toàn bộ số xu hiện có trừ đi `k` điểm, hoặc lấy một nửa (làm tròn xuống) nhưng đồng thời **chia đôi số xu của toàn bộ cây con** bên dưới. Tìm tổng điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi đỉnh có 2 lựa chọn, tổng cộng `2^n` cách, không thể vét.
+- **Cái gì thực sự ảnh hưởng đến một đỉnh?** Chỉ có **số lần chia đôi** mà các tổ tiên của nó đã áp dụng. Thứ tự hay danh tính của các tổ tiên đó không quan trọng: chia đôi `j` lần với làm tròn xuống chính là `coins >> j`.
+- Vậy trạng thái của một đỉnh là cặp `(u, j)`. Đây là mẫu **DP trên cây có thêm một chiều trạng thái**.
+- **Quan sát quyết định để chặn kích thước trạng thái:** số xu tối đa `10^4 < 2^14`, nên sau 14 lần chia đôi mọi giá trị đều thành 0, chia thêm cũng không đổi gì. Do đó `j` chỉ cần chạy từ 0 đến 14: 15 trạng thái mỗi đỉnh.
+- Với mỗi `(u, j)` ta so hai lựa chọn; các cây con độc lập với nhau khi đã biết `j`, nên cộng kết quả của các con lại.
+
+### Kiến thức cần có trước
+
+- Duyệt cây (DFS/BFS) và tính toán từ lá lên gốc.
+- DP trên cây cơ bản như [337. House Robber III](13-cay-nhi-phan.md#p0337).
+- Phép dịch phải `>>` như phép chia đôi làm tròn xuống.
+
+### Ý tưởng và sơ đồ
+
+Gọi `best[u][j]` là số điểm lớn nhất thu được từ cây con gốc `u` khi đã có `j` lần chia đôi tác động lên nó:
+
+- Cách 1: `(coins[u] >> j) - k + Σ best[c][j]`
+- Cách 2: `(coins[u] >> (j + 1)) + Σ best[c][min(j + 1, 14)]`
+
+```mermaid
+flowchart TD
+    U["best[u][j]"] --> W1["Cách 1: lấy coins >> j, trừ k"]
+    U --> W2["Cách 2: lấy coins >> (j+1)"]
+    W1 --> C1["các con ở trạng thái j"]
+    W2 --> C2["các con ở trạng thái min(j+1, 14)"]
+    C1 --> M(["best[u][j] = max của hai cách"])
+    C2 --> M
+```
+
+Thứ tự tính: lá trước, gốc sau. Để tránh đệ quy quá sâu trên cây dạng đường thẳng (tới `10^5` đỉnh), ta lấy thứ tự BFS từ gốc rồi duyệt ngược, mỗi đỉnh cộng hàng kết quả của mình vào tổng của cha.
+
+```mermaid
+flowchart LR
+    B["BFS từ gốc 0<br/>ghi thứ tự và cha"] --> R["duyệt ngược thứ tự"]
+    R --> C["tính hàng best[u][0..14]<br/>từ tổng các con"]
+    C --> P["cộng hàng vào childSum[cha]"]
+    P --> R
+    C --> A(["đáp án best[0][0]"])
+```
+
+Ví dụ đường `0-1-2-3`, xu `[10, 10, 3, 3]`, `k = 5`: lấy kiểu 1 ở hai đỉnh đầu (5 + 5 điểm), rồi kiểu 2 ở hai đỉnh sau (1 + 0 điểm) cho tổng 11, tốt hơn việc trừ `k` ở các đỉnh nhỏ.
+
+### Các bước giải
+
+1. Dựng danh sách kề, chạy BFS từ đỉnh 0 để có thứ tự và cha của từng đỉnh.
+2. Duyệt các đỉnh theo thứ tự ngược. Với mỗi `j` từ 0 đến 14, tính hai cách từ `childSum[u]` và lấy giá trị lớn hơn.
+3. Cộng hàng vừa tính vào `childSum[cha]`.
+4. Trả về `best[0][0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(15 · n): mỗi đỉnh tính 15 trạng thái, mỗi trạng thái O(1) nhờ tổng con đã cộng sẵn.
+- **Bộ nhớ:** O(15 · n) cho bảng tổng của các con.
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác ảnh hưởng **cả cây con**, hãy tìm đại lượng tối thiểu mô tả ảnh hưởng tích lũy (ở đây là số lần chia đôi) và đưa nó vào trạng thái.
+- Giới hạn giá trị nhỏ (`10^4`) là gợi ý để **chặn trên số trạng thái**: sau `log2(max)` lần chia, mọi thứ bằng 0.
+- Nhớ dùng `min(j + 1, 14)` để không vượt khỏi bảng.
+- Với cây lớn, thay đệ quy bằng thứ tự BFS duyệt ngược để tránh tràn ngăn xếp.
+- Điểm có thể âm (khi `k` lớn hơn số xu), nên đừng khởi tạo giá trị tốt nhất bằng 0 một cách vô tình.
+
+### Bài nâng cao gợi ý
+
+- [337. House Robber III](13-cay-nhi-phan.md#p0337): DP trên cây với trạng thái chọn hoặc không chọn đỉnh, nền tảng của bài này.
+- [2925. Maximum Score After Applying Operations on a Tree](#p2925): DP trên cây, mỗi đỉnh quyết định giữ hay lấy để bảo vệ mọi đường đi tới lá.
+- [968. Binary Tree Cameras](13-cay-nhi-phan.md#p0968): DP trên cây với nhiều trạng thái hơn cho mỗi đỉnh.
+- [2246. Longest Path With Different Adjacent Characters](13-cay-nhi-phan.md#p2246): tính từ lá lên gốc trên cây tổng quát cho bởi mảng cha.
+
+### Bài liên quan (cùng tag)
+
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [2538. Difference Between Maximum and Minimum Price Sum](13-cay-nhi-phan.md#p2538) (Array, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](#p2846) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Depth-First Search, Dynamic Programming, Memoization)
+- [337. House Robber III](13-cay-nhi-phan.md#p0337) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p2924"></a>2924. Find Champion II
+
+**Độ khó:** Trung bình · **Tag:** Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-champion-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2924-find-champion-ii/)
+
+### Bài toán hỏi gì
+
+Có `n` đội, quan hệ "mạnh hơn" cho dưới dạng các cạnh có hướng `u → v` (đội `u` mạnh hơn đội `v`), và đồ thị không có chu trình. Đội vô địch là đội không bị đội nào mạnh hơn. Trả về đội đó nếu nó **duy nhất**, ngược lại trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** từ mỗi đội chạy DFS xem nó có đi tới mọi đội khác không, mất O(n · (n + m)).
+- **Đọc kỹ định nghĩa:** "không bị đội nào mạnh hơn" nghĩa là **không có cạnh nào đi vào** đội đó, tức bậc vào bằng 0. Không cần tìm đường đi.
+- Câu hỏi còn lại: nếu chỉ có một đội bậc vào 0, nó có thực sự mạnh hơn mọi đội không? Có, nhờ tính **không chu trình**: từ bất kỳ đỉnh nào, đi ngược các cạnh mãi thì phải dừng lại ở một đỉnh bậc vào 0 (không thể quay vòng). Nếu đỉnh như vậy là duy nhất, mọi đỉnh đều đi ngược về nó, tức nó đi tới mọi đỉnh.
+- Nếu có từ hai đỉnh bậc vào 0 trở lên, không đỉnh nào trong số đó mạnh hơn đỉnh kia, nên không có nhà vô địch duy nhất.
+
+### Kiến thức cần có trước
+
+- Đồ thị có hướng, bậc vào của một đỉnh.
+- Tính chất của DAG: luôn có ít nhất một đỉnh nguồn (bậc vào 0); nền tảng của sắp xếp topo như trong [207. Course Schedule](#p0207).
+- Bài dễ hơn cùng chủ đề: [2923. Find Champion I](01-mang-va-bang-bam.md#p2923).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 4`, cạnh `0→2`, `1→3`, `1→2`: đỉnh 0 và 1 đều có bậc vào 0, nên đáp án là `-1`.
+
+```mermaid
+flowchart LR
+    N0(("0")) --> N2(("2"))
+    N1(("1")) --> N3(("3"))
+    N1 --> N2
+    N0 -.- X["0 và 1 đều không bị ai thắng<br/>không có vô địch duy nhất"]
+    N1 -.- X
+```
+
+Quy trình quyết định:
+
+```mermaid
+flowchart TD
+    A["đánh dấu mọi đỉnh là đích của một cạnh"] --> B["đếm các đỉnh chưa bị đánh dấu"]
+    B --> Q{"đúng một đỉnh?"}
+    Q -- "Có" --> R1(["trả về đỉnh đó"])
+    Q -- "Không" --> R2(["trả về -1"])
+```
+
+### Các bước giải
+
+1. Tạo mảng `beaten` dài `n`, ban đầu toàn `false`.
+2. Với mỗi cạnh `u → v`, đặt `beaten[v] = true`.
+3. Duyệt các đội: nếu gặp đội chưa bị đánh dấu thứ hai thì trả về `-1` ngay; nếu chỉ có đúng một thì trả về nó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m), một lượt qua các cạnh và một lượt qua các đỉnh.
+- **Bộ nhớ:** O(n) cho mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Trong DAG, "đỉnh nguồn duy nhất" tương đương "đỉnh đi tới được mọi đỉnh". Đây là hệ quả của việc đi ngược cạnh luôn dừng ở một nguồn.
+- Nhiều câu hỏi về đồ thị chỉ cần **bậc vào / bậc ra**, không cần BFS hay DFS. Hãy thử đếm bậc trước khi viết duyệt đồ thị.
+- Trường hợp biên: `n = 1` không có cạnh, đáp án là 0; nhiều đỉnh không có cạnh nào thì là `-1`.
+
+### Bài nâng cao gợi ý
+
+- [1557. Minimum Number of Vertices to Reach All Nodes](01-mang-va-bang-bam.md#p1557): tập nhỏ nhất đi tới mọi đỉnh trong DAG chính là tập các đỉnh bậc vào 0.
+- [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997): xác định người đặc biệt qua bậc vào và bậc ra.
+- [207. Course Schedule](#p0207): sắp xếp topo bằng cách gỡ dần các đỉnh bậc vào 0.
+- [2923. Find Champion I](01-mang-va-bang-bam.md#p2923): cùng bài nhưng quan hệ cho dưới dạng ma trận đầy đủ.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Graph Theory)
+- [207. Course Schedule](#p0207) (Graph Theory)
+- [210. Course Schedule II](#p0210) (Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Graph Theory)
+- [332. Reconstruct Itinerary](#p0332) (Graph Theory)
+
+---
+
+## <a id="p2925"></a>2925. Maximum Score After Applying Operations on a Tree
+
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Tree, Depth-First Search, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-after-applying-operations-on-a-tree/) · [Lời giải 4 ngôn ngữ](../../medium/2925-maximum-score-after-applying-operations-on-a-tree/)
+
+### Bài toán hỏi gì
+
+Một cây gốc 0, mỗi đỉnh có một giá trị dương. Lấy một đỉnh thì cộng giá trị của nó vào điểm và đặt nó về 0. Cây phải luôn "khỏe": mọi đường đi từ gốc xuống một lá vẫn còn ít nhất một đỉnh khác 0. Tìm số điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập đỉnh để lấy, `2^n` khả năng.
+- **Đảo ngược câu hỏi:** điểm = `tổng mọi giá trị - tổng các giá trị để lại`. Tối đa hóa phần lấy chính là **tối thiểu hóa phần để lại**, với điều kiện phần để lại "chặn" được mọi đường từ gốc xuống lá.
+- Giờ nhìn một đỉnh `u` và hỏi: "cần để lại ít nhất bao nhiêu trong cây con của `u` để mọi đường từ `u` xuống lá đều có một đỉnh khác 0?". Có đúng hai cách:
+  - giữ chính `u`: chặn được mọi đường đi qua nó, cả cây con bên dưới lấy hết;
+  - lấy `u`: khi đó **mỗi cây con** của các con phải tự bảo vệ mình.
+- Một lá thì không có lựa chọn: phải giữ lại chính nó.
+- Hai cách này chỉ phụ thuộc vào kết quả của các con, nên đây là **DP trên cây** thuần túy, tính từ lá lên gốc.
+
+### Kiến thức cần có trước
+
+- Duyệt cây và tính từ lá lên gốc (hậu thứ tự).
+- DP trên cây với hai lựa chọn ở mỗi đỉnh, như [337. House Robber III](13-cay-nhi-phan.md#p0337).
+- Kỹ thuật "tối đa phần lấy = tổng - tối thiểu phần bỏ".
+
+### Ý tưởng và sơ đồ
+
+Gọi `keep[u]` là tổng nhỏ nhất phải để lại trong cây con của `u`:
+
+- `u` là lá: `keep[u] = values[u]`
+- ngược lại: `keep[u] = min(values[u], Σ keep[c])`
+
+```mermaid
+flowchart TD
+    U{"u có con?"} -- "Không: lá" --> L["keep[u] = values[u]"]
+    U -- "Có" --> K1["giữ u: để lại values[u]"]
+    U -- "Có" --> K2["lấy u: để lại tổng keep của các con"]
+    K1 --> M(["keep[u] = min của hai cách"])
+    K2 --> M
+```
+
+Ví dụ cây: gốc 0 (giá trị 10) có con 1 (giá trị 1) và 2 (giá trị 50); đỉnh 1 có hai lá 3 (giá trị 2) và 4 (giá trị 3).
+
+```mermaid
+flowchart TD
+    N0["0: v=10<br/>keep = min(10, 1 + 50) = 10"] --> N1["1: v=1<br/>keep = min(1, 2 + 3) = 1"]
+    N0 --> N2["2: lá v=50<br/>keep = 50"]
+    N1 --> N3["3: lá v=2<br/>keep = 2"]
+    N1 --> N4["4: lá v=3<br/>keep = 3"]
+```
+
+Tổng là 66, phải để lại 10 (chính gốc), nên điểm tối đa là 56.
+
+### Các bước giải
+
+1. Dựng danh sách kề, BFS từ gốc để có thứ tự duyệt và cha của từng đỉnh.
+2. Duyệt các đỉnh theo thứ tự BFS ngược: nếu đỉnh chưa có con nào thì `keep = values[u]`, ngược lại `keep = min(values[u], childKeep[u])`.
+3. Cộng `keep[u]` vào `childKeep[cha]` và đánh dấu cha có con.
+4. Trả về `tổng values - keep[0]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi đỉnh và mỗi cạnh xử lý một lần.
+- **Bộ nhớ:** O(n) cho danh sách kề và các mảng phụ.
+
+### Sau bài này bạn nên biết
+
+- Khi đề ràng buộc "phải còn lại ít nhất một thứ trên mỗi đường", hãy chuyển sang **tối thiểu hóa phần để lại**: thường gọn hơn nhiều.
+- Giá trị dương đảm bảo giữ một đỉnh luôn đủ bảo vệ cả cây con; nếu có giá trị 0 thì lập luận phải xem lại.
+- Tổng giá trị có thể tới `10^14`, dùng số nguyên 64 bit.
+- Duyệt BFS ngược thay cho đệ quy để an toàn với cây sâu.
+
+### Bài nâng cao gợi ý
+
+- [2920. Maximum Points After Collecting Coins From All Nodes](#p2920): DP trên cây với thêm một chiều trạng thái (số lần chia đôi).
+- [337. House Robber III](13-cay-nhi-phan.md#p0337): DP trên cây kinh điển với hai trạng thái chọn / không chọn.
+- [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124): tổng hợp kết quả từ các cây con để tối ưu trên đường đi.
+- [979. Distribute Coins in Binary Tree](13-cay-nhi-phan.md#p0979): tính đại lượng dồn từ lá lên gốc để đếm số bước.
+
+### Bài liên quan (cùng tag)
+
+- [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [337. House Robber III](13-cay-nhi-phan.md#p0337) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [834. Sum of Distances in Tree](#p0834) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [968. Binary Tree Cameras](13-cay-nhi-phan.md#p0968) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [1372. Longest ZigZag Path in a Binary Tree](13-cay-nhi-phan.md#p1372) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [1373. Maximum Sum BST in Binary Tree](13-cay-nhi-phan.md#p1373) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p2948"></a>2948. Make Lexicographically Smallest Array by Swapping Elements
+
+**Độ khó:** Trung bình · **Tag:** Array, Union-Find, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/make-lexicographically-smallest-array-by-swapping-elements/) · [Lời giải 4 ngôn ngữ](../../medium/2948-make-lexicographically-smallest-array-by-swapping-elements/)
+
+### Bài toán hỏi gì
+
+Được phép đổi chỗ hai phần tử bất kỳ nếu giá trị của chúng chênh nhau không quá `limit`, và làm bao nhiêu lần cũng được. Tìm mảng nhỏ nhất theo thứ tự từ điển có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đổi chỗ, ví dụ sắp xếp nổi bọt chỉ với các cặp được phép. Vừa chậm (O(n²)) vừa khó chứng minh đúng, vì đôi khi cần đi "đường vòng" qua phần tử trung gian.
+- **Câu hỏi then chốt:** phần tử nào có thể đến được vị trí nào? Nếu `a` đổi được với `b`, `b` đổi được với `c`, thì bằng chuỗi đổi chỗ, ba phần tử có thể xếp theo **bất kỳ hoán vị nào**. Quan hệ "đổi được" sinh ra các **nhóm** (thành phần liên thông), và trong mỗi nhóm thì tự do hoàn toàn.
+- **Tìm nhóm không cần đồ thị:** sắp xếp các giá trị. Hai giá trị kề nhau trong thứ tự đã sắp cùng nhóm khi chênh lệch ≤ `limit`. Một khoảng trống > `limit` giữa hai giá trị kề nhau tách nhóm hoàn toàn, vì không có giá trị nào nằm trong khoảng trống để làm cầu nối. Vậy mỗi nhóm là một **đoạn liên tiếp** trong mảng đã sắp.
+- **Xếp trong nhóm:** để nhỏ nhất theo từ điển, vị trí nào đứng trước phải nhận giá trị nhỏ hơn. Lấy các vị trí của nhóm theo thứ tự tăng dần, đặt các giá trị của nhóm theo thứ tự tăng dần vào.
+
+Không cần Union-Find dù thẻ đề có ghi: sắp xếp đã cho sẵn cấu trúc nhóm.
+
+### Kiến thức cần có trước
+
+- Sắp xếp chỉ số theo giá trị (argsort).
+- Thành phần liên thông và tính bắc cầu, như ý tưởng của Union-Find.
+- Thứ tự từ điển: so sánh từ vị trí đầu tiên khác nhau.
+
+### Ý tưởng và sơ đồ
+
+Lần theo `nums = [1, 7, 6, 18, 2, 1]`, `limit = 3`. Giá trị đã sắp: `1, 1, 2, 6, 7, 18`.
+
+```mermaid
+flowchart LR
+    G1["Nhóm A: 1, 1, 2<br/>vị trí 0, 4, 5"] -- "khoảng 2 → 6 = 4 > 3" --> G2["Nhóm B: 6, 7<br/>vị trí 1, 2"]
+    G2 -- "khoảng 7 → 18 = 11 > 3" --> G3["Nhóm C: 18<br/>vị trí 3"]
+```
+
+Đổ giá trị vào vị trí của từng nhóm:
+
+```mermaid
+flowchart TD
+    A["Nhóm A: vị trí 0, 4, 5 nhận 1, 1, 2"] --> R["Kết quả<br/>[1, 6, 7, 18, 1, 2]"]
+    B["Nhóm B: vị trí 1, 2 nhận 6, 7"] --> R
+    C["Nhóm C: vị trí 3 nhận 18"] --> R
+```
+
+Để ý vị trí 4 vẫn mang số 1 chứ không phải 2: số 2 không thể vượt qua nhóm B để lên đầu, nhưng trong nhóm A các giá trị nhỏ được dồn về vị trí sớm nhất của nhóm.
+
+### Các bước giải
+
+1. Tạo `order` = các chỉ số sắp theo giá trị tăng dần.
+2. Duyệt `order`, cắt nhóm mới mỗi khi hai giá trị liên tiếp chênh hơn `limit`.
+3. Với mỗi nhóm: sắp các chỉ số của nhóm tăng dần, rồi gán lần lượt các giá trị (đã tăng dần) vào các chỉ số đó.
+4. Trả về mảng kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho các lần sắp xếp (tổng kích thước các nhóm là n).
+- **Bộ nhớ:** O(n) cho `order` và mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- "Đổi chỗ được bao nhiêu lần cũng được" gần như luôn có nghĩa: tìm thành phần liên thông, rồi trong mỗi thành phần được tự do sắp xếp.
+- Khi quan hệ dựa trên khoảng cách giá trị, sắp xếp biến thành phần liên thông thành các đoạn liên tiếp.
+- Cẩn thận tràn số khi trừ hai giá trị lớn trong ngôn ngữ dùng `int`.
+
+### Bài nâng cao gợi ý
+
+- [1202. Smallest String With Swaps](#p1202): cùng tư tưởng, nhưng nhóm được cho bởi các cặp chỉ số, cần Union-Find.
+- [1061. Lexicographically Smallest Equivalent String](#p1061): lớp tương đương và chọn đại diện nhỏ nhất.
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): chia giá trị thành các đoạn liên tiếp sau khi "sắp xếp" ngầm.
+
+### Bài liên quan (cùng tag)
+
+- [721. Accounts Merge](#p0721) (Array, Sorting, Union-Find)
+- [1202. Smallest String With Swaps](#p1202) (Array, Sorting, Union-Find)
+- [1632. Rank Transform of a Matrix](#p1632) (Array, Sorting, Union-Find)
+- [1697. Checking Existence of Edge Length Limited Paths](#p1697) (Array, Sorting, Union-Find)
+- [1998. GCD Sort of an Array](05-toan-va-bit.md#p1998) (Array, Sorting, Union-Find)
+- [2421. Number of Good Paths](#p2421) (Array, Sorting, Union-Find)
+
+---
+
+## <a id="p2959"></a>2959. Number of Possible Sets of Closing Branches
+
+**Độ khó:** Khó · **Tag:** Bit Manipulation, Graph Theory, Heap (Priority Queue), Enumeration, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-possible-sets-of-closing-branches/) · [Lời giải 4 ngôn ngữ](../../hard/2959-number-of-possible-sets-of-closing-branches/)
+
+### Bài toán hỏi gì
+
+Có tối đa 10 chi nhánh nối với nhau bằng các con đường có độ dài (đồ thị vô hướng có trọng số, có thể có nhiều đường giữa cùng một cặp). Có thể đóng cửa một số chi nhánh; đường đi chỉ được qua chi nhánh còn mở. Đếm số cách đóng sao cho mọi cặp chi nhánh còn mở đều đi được tới nhau với khoảng cách ngắn nhất không vượt `maxDistance`.
+
+### Cách nghĩ
+
+- **Nhìn ràng buộc trước:** `n ≤ 10`, tức chỉ có 2¹⁰ = 1024 tập chi nhánh còn mở. Đây là tín hiệu rõ ràng của **liệt kê tập con bằng bitmask**.
+- **Kiểm tra một tập:** cần khoảng cách ngắn nhất giữa **mọi cặp** chi nhánh mở, chỉ đi qua chi nhánh mở. Đồ thị tối đa 10 đỉnh nên **Floyd-Warshall** O(n³) = 1000 phép là đơn giản và đủ nhanh: 1024 × 1000 ≈ 10⁶.
+- **Chỉ đi qua chi nhánh mở:** trong Floyd-Warshall, chỉ cho đỉnh trung gian `m` và hai đầu `a`, `b` chạy trên các đỉnh mở. Đỉnh đóng không bao giờ được dùng làm trạm trung chuyển.
+- **Đường song song:** giữa hai chi nhánh có thể có nhiều đường; chỉ giữ đường ngắn nhất khi dựng ma trận ban đầu.
+- **Trường hợp biên:** tập rỗng (đóng hết) và tập một phần tử luôn hợp lệ, vì không có cặp nào để kiểm tra. Hai chi nhánh mở mà không có đường nối thì khoảng cách vô cùng, không hợp lệ.
+
+Thẻ đề có nhắc hàng đợi ưu tiên (Dijkstra từ mọi đỉnh), nhưng với 10 đỉnh thì Floyd-Warshall gọn hơn nhiều.
+
+### Kiến thức cần có trước
+
+- Liệt kê tập con bằng bitmask, như [78. Subsets](09-quay-lui.md#p0078).
+- Thuật toán Floyd-Warshall cho khoảng cách mọi cặp.
+- Biểu diễn đồ thị bằng ma trận kề có trọng số.
+
+### Ý tưởng và sơ đồ
+
+Toàn cảnh thuật toán:
+
+```mermaid
+flowchart TD
+    A["Ma trận gốc: giữ đường ngắn nhất mỗi cặp"] --> B["Duyệt mask = 0 .. 2^n - 1"]
+    B --> C["Chép ma trận, dist[x][x] = 0 với x mở"]
+    C --> D["Floyd-Warshall chỉ trên đỉnh mở"]
+    D --> E{"Mọi cặp mở có dist ≤ maxDistance?"}
+    E -- "Có" --> F["Đếm + 1"]
+    E -- "Không" --> G["Bỏ qua"]
+    F --> B
+    G --> B
+```
+
+Lần theo ví dụ ba chi nhánh: đường 0-1 dài 2, 1-2 dài 10, 0-2 dài 10, `maxDistance = 5`.
+
+```mermaid
+flowchart LR
+    E0["Mở {}: hợp lệ"] --> E1["Mở {0}, {1}, {2}: hợp lệ"]
+    E1 --> E2["Mở {0,1}: 2 ≤ 5, hợp lệ"]
+    E2 --> E3["Mở {0,2}: 10, {1,2}: 10<br/>không hợp lệ"]
+    E3 --> E4["Mở {0,1,2}: 1 tới 2 cần 10<br/>không hợp lệ"]
+    E4 --> R(["Tổng = 5"])
+```
+
+### Các bước giải
+
+1. Dựng ma trận `base` với vô cùng, gán `base[u][v] = base[v][u] = min(hiện tại, w)` cho mỗi đường.
+2. Với mỗi `mask` từ 0 tới 2ⁿ - 1: lấy danh sách đỉnh mở, chép `base`, đặt đường chéo của đỉnh mở bằng 0.
+3. Chạy Floyd-Warshall với `m`, `a`, `b` chỉ trên đỉnh mở.
+4. Nếu mọi `dist[a][b]` giữa các đỉnh mở đều ≤ `maxDistance` thì đếm.
+5. Trả về số đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2ⁿ · n³), khoảng 10⁶ phép với n = 10.
+- **Bộ nhớ:** O(n²) cho ma trận khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- `n ≤ 15` hoặc nhỏ hơn thường gợi ý liệt kê tập con bằng bitmask.
+- Floyd-Warshall dễ "giới hạn" vào một tập đỉnh: chỉ cần lọc đỉnh trung gian.
+- Nhớ xử lý cạnh song song và giá trị vô cùng (tránh tràn số khi cộng hai giá trị vô cùng trong `int`).
+
+### Bài nâng cao gợi ý
+
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334): Floyd-Warshall với ngưỡng khoảng cách.
+- [1617. Count Subtrees With Max Distance Between Cities](#p1617): liệt kê tập con đỉnh và kiểm tra khoảng cách trên cây.
+- [743. Network Delay Time](#p0743): đường đi ngắn nhất từ một nguồn bằng Dijkstra, đối chiếu với cách mọi cặp.
+- [847. Shortest Path Visiting All Nodes](#p0847): kết hợp bitmask và đồ thị.
+
+### Bài liên quan (cùng tag)
+
+- [743. Network Delay Time](#p0743) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p2973"></a>2973. Find Number of Coins to Place in Tree Nodes
+
+**Độ khó:** Khó · **Tag:** Dynamic Programming, Tree, Depth-First Search, Sorting, Heap (Priority Queue), DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/find-number-of-coins-to-place-in-tree-nodes/) · [Lời giải 4 ngôn ngữ](../../hard/2973-find-number-of-coins-to-place-in-tree-nodes/)
+
+### Bài toán hỏi gì
+
+Cây gốc 0, mỗi nút có một giá trị chi phí (có thể âm). Với mỗi nút: nếu cây con của nó có ít hơn 3 nút thì ghi 1; ngược lại ghi tích lớn nhất của ba chi phí khác nhau trong cây con, hoặc 0 nếu tích đó âm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, gom toàn bộ chi phí của cây con rồi sắp xếp: tổng có thể tới O(n²) phần tử (cây dạng chuỗi).
+- **Câu hỏi then chốt:** để biết tích ba số lớn nhất của một tập, ta cần **những phần tử nào**? Trả lời: tích lớn nhất luôn là một trong hai: **ba số lớn nhất** nhân nhau, hoặc **hai số nhỏ nhất** (hai số âm cho tích dương) nhân **số lớn nhất**.
+- Vậy mỗi cây con chỉ cần "báo cáo" lên cha **năm con số**: ba lớn nhất và hai nhỏ nhất. Tập năm số này đóng kín khi gộp: ba lớn nhất của cây cha chắc chắn nằm trong ba lớn nhất của các cây con cộng với giá trị của chính nút cha.
+- Đây là **DP trên cây** dạng hậu thứ tự: xử lý con trước cha, mỗi nút gộp thông tin rút gọn của các con.
+- Cây có thể là chuỗi dài 2·10^4 nút: dùng ngăn xếp tự quản lý thay vì đệ quy để tránh tràn ngăn xếp.
+
+### Kiến thức cần có trước
+
+- Duyệt cây DFS, thứ tự hậu tố (con trước cha).
+- Biểu diễn cây bằng danh sách kề từ danh sách cạnh.
+- [628. Maximum Product of Three Numbers](05-toan-va-bit.md#p0628): tích ba số lớn nhất từ ba lớn nhất hoặc hai nhỏ nhất.
+
+### Ý tưởng và sơ đồ
+
+Mỗi nút gộp giá trị của mình với "bản tóm tắt" của các con:
+
+```mermaid
+flowchart TD
+    C1["Con 1: 3 lớn nhất + 2 nhỏ nhất"] --> U["Nút u: gộp, sắp xếp<br/>giữ lại 3 lớn nhất + 2 nhỏ nhất"]
+    C2["Con 2: 3 lớn nhất + 2 nhỏ nhất"] --> U
+    V["Chi phí của chính u"] --> U
+    U --> Q{"Cây con có ≥ 3 nút?"}
+    Q -- "Không" --> A1(["Ghi 1"])
+    Q -- "Có" --> A2(["max(tích 3 lớn nhất, 2 nhỏ nhất × lớn nhất)<br/>âm thì ghi 0"])
+```
+
+Ví dụ: cạnh `0-1, 1-2, 1-3, 3-4`, chi phí `[-5, -4, 3, -2, 6]`:
+
+```mermaid
+flowchart LR
+    N4["Nút 4: {6}<br/>ghi 1"] --> N3["Nút 3: {-2, 6}<br/>ghi 1"]
+    N2["Nút 2: {3}<br/>ghi 1"] --> N1["Nút 1: {-4, -2, 3, 6}<br/>max(-36, 48) = 48"]
+    N3 --> N1
+    N1 --> N0["Nút 0: {-5, -4, -2, 3, 6}<br/>max(-36, 120) = 120"]
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề; dùng ngăn xếp để lấy thứ tự DFS từ gốc 0 và ghi lại cha của mỗi nút.
+2. Duyệt thứ tự đó **ngược lại** (con luôn xong trước cha).
+3. Tại nút `u`: sắp xếp danh sách giá trị đã gom, cắt còn 2 nhỏ nhất và 3 lớn nhất.
+4. Nếu kích thước cây con dưới 3, ghi 1; ngược lại ghi `max(tích 3 lớn nhất, 2 nhỏ nhất × lớn nhất, 0)`.
+5. Cộng kích thước của `u` vào cha và đẩy năm giá trị của `u` vào danh sách của cha.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi nút sắp xếp tối đa `1 + 5 × số con` phần tử, tổng trên cả cây là O(n) (nhân một thừa số log nhỏ).
+- **Bộ nhớ:** O(n) cho danh sách kề và danh sách tạm.
+
+### Sau bài này bạn nên biết
+
+- DP trên cây thường hỏi: "cha cần biết **tối thiểu** những gì từ con?". Thu gọn thông tin là chìa khóa.
+- Tích lớn nhất của ba số phải tính cả trường hợp hai số âm.
+- Tích có thể tới 10^12: dùng kiểu 64 bit trong C#; trong JS vẫn an toàn vì nhỏ hơn 2^53.
+- Với cây sâu, viết DFS lặp để tránh tràn ngăn xếp (nhất là Python).
+
+### Bài nâng cao gợi ý
+
+- [628. Maximum Product of Three Numbers](05-toan-va-bit.md#p0628): phiên bản trên mảng, nền tảng của quan sát "3 lớn nhất hoặc 2 nhỏ nhất".
+- [1339. Maximum Product of Splitted Binary Tree](13-cay-nhi-phan.md#p1339): lại là thông tin tổng hợp theo cây con.
+- [1519. Number of Nodes in the Sub-Tree With the Same Label](#p1519): gộp thông tin của các con lên cha theo hậu thứ tự.
+- [2003. Smallest Missing Genetic Value in Each Subtree](13-cay-nhi-phan.md#p2003): câu hỏi cho từng cây con, cần cách gộp thông minh hơn.
+
+### Bài liên quan (cùng tag)
+
+- [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [337. House Robber III](13-cay-nhi-phan.md#p0337) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [834. Sum of Distances in Tree](#p0834) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [968. Binary Tree Cameras](13-cay-nhi-phan.md#p0968) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [1372. Longest ZigZag Path in a Binary Tree](13-cay-nhi-phan.md#p1372) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [1373. Maximum Sum BST in Binary Tree](13-cay-nhi-phan.md#p1373) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p2976"></a>2976. Minimum Cost to Convert String I
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Graph Theory, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-i/) · [Lời giải 4 ngôn ngữ](../../medium/2976-minimum-cost-to-convert-string-i/)
+
+### Bài toán hỏi gì
+
+Cần biến chuỗi `source` thành `target` cùng độ dài, từng ký tự một. Mỗi quy tắc cho phép đổi một chữ cái thành chữ cái khác với một chi phí, và có thể đổi nhiều lần liên tiếp. Tìm tổng chi phí nhỏ nhất, hoặc -1 nếu có vị trí không đổi được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí, tìm kiếm xem có chuỗi đổi nào từ `source[i]` sang `target[i]`. Có tới 10^5 vị trí, chạy Dijkstra riêng cho từng vị trí là lãng phí vì các câu hỏi lặp lại.
+- **Quan sát:** chỉ có 26 chữ cái. Coi mỗi chữ cái là một **đỉnh**, mỗi quy tắc là một **cạnh có hướng có trọng số**. Chi phí đổi `a` thành `b` (qua nhiều bước) chính là **đường đi ngắn nhất** từ `a` tới `b`.
+- Có rất nhiều câu hỏi nhưng chỉ 26 · 26 = 676 cặp khác nhau. Đây là dấu hiệu của **mọi cặp đường đi ngắn nhất**: tính trước một lần, rồi tra bảng.
+- Với đồ thị nhỏ như vậy, **Floyd-Warshall** (26³ ≈ 17 000 phép tính) là lựa chọn gọn nhất.
+- Chú ý các quy tắc trùng cặp `(u, v)`: chỉ giữ chi phí nhỏ nhất.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng ma trận kề.
+- Thuật toán Floyd-Warshall: với mỗi đỉnh trung gian `k`, thử `dist[i][k] + dist[k][j]`.
+- Tổng có thể lớn: dùng `long` trong C#.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: đổi `"aaaa"` thành `"bbbb"`, có quy tắc `a → c` giá 1 và `c → b` giá 2. Không có cạnh trực tiếp `a → b`, nhưng đi qua `c` thì được:
+
+```mermaid
+flowchart LR
+    A["a"] -- "1" --> C["c"]
+    C -- "2" --> B["b"]
+    A -. "dist[a][b] = 3" .-> B
+```
+
+Mỗi vị trí tốn 3, tổng 12. Toàn bộ thuật toán gồm hai pha:
+
+```mermaid
+flowchart TD
+    P1["Pha 1: dựng ma trận 26 x 26<br/>0 trên đường chéo, vô cực chỗ khác"] --> P2["Gán cạnh nhỏ nhất cho mỗi quy tắc"]
+    P2 --> P3["Floyd-Warshall:<br/>với k, i, j: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])"]
+    P3 --> P4["Pha 2: duyệt từng vị trí i"]
+    P4 --> Q{"dist[source[i]][target[i]] vô cực?"}
+    Q -- "Có" --> X(["Trả về -1"])
+    Q -- "Không" --> S["Cộng vào tổng"] --> P4
+    P4 -- "Hết chuỗi" --> R(["Trả về tổng"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `dist` 26 x 26: `dist[i][i] = 0`, còn lại vô cực.
+2. Với mỗi quy tắc `(u, v, c)`, đặt `dist[u][v] = min(dist[u][v], c)`.
+3. Chạy Floyd-Warshall với đỉnh trung gian ở vòng ngoài cùng.
+4. Cộng `dist[source[i]][target[i]]` cho mọi `i`; gặp vô cực thì trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26³ + m + n), với m số quy tắc, n độ dài chuỗi.
+- **Bộ nhớ:** O(26²).
+
+### Sau bài này bạn nên biết
+
+- Khi số **loại** đối tượng nhỏ (26 chữ cái) mà số **truy vấn** lớn, hãy tiền xử lý mọi cặp rồi trả lời O(1).
+- Floyd-Warshall phải đặt `k` ở **vòng ngoài cùng**; đặt sai thứ tự vòng lặp là lỗi kinh điển.
+- Nhớ lọc cạnh trùng và dùng kiểu số đủ lớn cho tổng.
+
+### Bài nâng cao gợi ý
+
+- [2977. Minimum Cost to Convert String II](#p2977): cùng ý nhưng đổi cả chuỗi con, phải thêm trie và quy hoạch động.
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334): Floyd-Warshall mẫu mực.
+- [743. Network Delay Time](#p0743): đường đi ngắn nhất từ một nguồn, dùng Dijkstra.
+- [399. Evaluate Division](#p0399): "đi qua đỉnh trung gian" với phép nhân thay cho phép cộng.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Array, Graph Theory, Shortest Path, String)
+- [2977. Minimum Cost to Convert String II](#p2977) (Array, Graph Theory, Shortest Path, String)
+- [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, String)
+- [990. Satisfiability of Equality Equations](#p0990) (Array, Graph Theory, String)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Shortest Path)
+
+---
+
+## <a id="p2977"></a>2977. Minimum Cost to Convert String II
+
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Graph Theory, Trie, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2977-minimum-cost-to-convert-string-ii/)
+
+### Bài toán hỏi gì
+
+Mở rộng của [2976. Minimum Cost to Convert String I](#p2976): mỗi quy tắc giờ đổi cả một **chuỗi con** thành một chuỗi khác cùng độ dài, với chi phí cho trước. Các thao tác được chọn phải hoặc nằm trên những đoạn rời nhau, hoặc trên **đúng cùng một đoạn**. Tìm chi phí nhỏ nhất để biến `source` thành `target`, hoặc -1.
+
+### Cách nghĩ
+
+- **Đọc kỹ ràng buộc về đoạn:** hai thao tác không được chồng lên nhau một phần. Hệ quả: các đoạn được biến đổi chia `source` thành những **khối liên tiếp rời nhau**. Mỗi khối hoặc là một ký tự đã khớp sẵn (chi phí 0), hoặc là một chuỗi được đổi **nguyên khối** qua một dãy quy tắc.
+- **Hai bài con lộ ra:**
+  1. Đổi chuỗi `u` thành chuỗi `v` qua nhiều quy tắc liên tiếp trên cùng một đoạn tốn bao nhiêu? Đó là **đường đi ngắn nhất** giữa hai đỉnh, với đỉnh là các chuỗi xuất hiện trong quy tắc. Có tối đa 200 chuỗi khác nhau, nên Floyd-Warshall (200³ = 8 triệu) là vừa.
+  2. Chia `source` thành các khối thế nào cho rẻ nhất? Đó là **quy hoạch động trên tiền tố**, giống [139. Word Break](10-quy-hoach-dong.md#p0139): `dp[i]` = chi phí nhỏ nhất để xử lý xong `i` ký tự đầu.
+- **Tối ưu chuyển trạng thái:** từ vị trí `i`, cần biết những `j` nào khiến `source[i..j]` và `target[i..j]` đều là chuỗi trong quy tắc. Cắt chuỗi con rồi băm thì tốn O(L) mỗi lần. Thay vào đó, đưa mọi chuỗi quy tắc vào **một trie**, gán mã số cho nút kết thúc, rồi đi song song hai con trỏ trên trie theo `source` và `target` từ `i`. Mỗi bước tiến O(1), và dừng ngay khi một con trỏ rơi khỏi trie.
+
+### Kiến thức cần có trước
+
+- Floyd-Warshall ([2976. Minimum Cost to Convert String I](#p2976)).
+- Quy hoạch động chia chuỗi ([139. Word Break](10-quy-hoach-dong.md#p0139)).
+- Trie: chèn chuỗi, đi theo từng ký tự ([208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `source = "abcd"`, `target = "acde"`, có quy tắc `"bcd" → "cde"` (giá 1). Vị trí 0 khớp sẵn; khối `[1..3]` đổi nguyên khối:
+
+```mermaid
+flowchart LR
+    D0["dp[0] = 0"] -- "'a' = 'a', giá 0" --> D1["dp[1] = 0"]
+    D1 -- "trie: 'bcd' → 'cde', giá 1" --> D4["dp[4] = 1"]
+    D1 -. "'b' khác 'c', không đi từng ký tự" .-> X["dp[2] vô cực"]
+```
+
+Toàn bộ quy trình:
+
+```mermaid
+flowchart TD
+    A["Chèn mọi chuỗi original và changed vào một trie<br/>nút cuối mang mã số"] --> B["Ma trận dist k x k từ chi phí quy tắc"]
+    B --> C["Floyd-Warshall trên k chuỗi"]
+    C --> D["dp[0] = 0, duyệt i từ 0"]
+    D --> E{"source[i] = target[i]?"}
+    E -- "Có" --> F["dp[i+1] = min(dp[i+1], dp[i])"]
+    E -- "Không" --> G
+    F --> G["Đi trie song song từ i theo source và target"]
+    G --> H{"Cả hai nút đều là chuỗi quy tắc u, v?"}
+    H -- "Có" --> I["dp[j+1] = min(dp[j+1], dp[i] + dist[u][v])"]
+    H -- "Một con trỏ rơi khỏi trie" --> D
+    I --> G
+```
+
+### Các bước giải
+
+1. Chèn mọi `original[e]` và `changed[e]` vào một trie; nút kết thúc giữ mã số chuỗi (chuỗi lặp lại dùng chung mã).
+2. Dựng `dist` kích thước k x k, đặt cạnh nhỏ nhất cho từng quy tắc, chạy Floyd-Warshall.
+3. `dp[0] = 0`. Với mỗi `i` có `dp[i]` hữu hạn: nếu ký tự khớp, cập nhật `dp[i+1]`; rồi đi trie theo `source[i..]` và `target[i..]`, cập nhật `dp[j+1]` mỗi khi cả hai con trỏ ở nút có mã.
+4. Trả về `dp[n]`, hoặc -1 nếu vẫn vô cực.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k³ + n · L), k ≤ 200 số chuỗi khác nhau, L độ dài chuỗi quy tắc dài nhất.
+- **Bộ nhớ:** O(k² + tổng độ dài quy tắc + n).
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc "rời nhau hoặc trùng hẳn" là gợi ý mạnh cho **DP chia khối**.
+- Gộp hai kỹ thuật: đường đi ngắn nhất giữa các "trạng thái chuỗi" và DP trên tiền tố.
+- Trie giúp duyệt mọi chuỗi quy tắc bắt đầu tại `i` mà không cắt chuỗi con; đi **song song hai trie** cho hai chuỗi.
+- Chỉ cho phép đi từng ký tự khi ký tự đã khớp; đổi một ký tự đơn lẻ vẫn được, vì quy tắc độ dài 1 cũng nằm trong trie.
+
+### Bài nâng cao gợi ý
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139): DP chia chuỗi theo từ điển, nền tảng cho bước quy hoạch động.
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334): luyện Floyd-Warshall.
+- [208. Implement Trie (Prefix Tree)](16-cay-tien-to-trie.md#p0208): cấu trúc trie cơ bản.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String, Trie)
+- [399. Evaluate Division](#p0399) (Array, Graph Theory, Shortest Path, String)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, String, Trie)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, String, Trie)
+- [2707. Extra Characters in a String](10-quy-hoach-dong.md#p2707) (Array, Dynamic Programming, String, Trie)

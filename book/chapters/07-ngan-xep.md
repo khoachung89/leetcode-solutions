@@ -102,6 +102,11 @@ flowchart TD
 | 2696 | [Minimum String Length After Removing Substrings](#p2696) | Dễ | Stack cancels matching pairs |
 | 2736 | [Maximum Sum Queries](#p2736) | Khó | Offline queries sorted by x with a monotonic stack and binary search |
 | 2751 | [Robot Collisions](#p2751) | Khó | Sort by position, stack of right-moving robots |
+| 2818 | [Apply Operations to Maximize Score](#p2818) | Khó | Prime-factor sieve, monotonic stack for subarray counts, greedy by value with fast power |
+| 2865 | [Beautiful Towers I](#p2865) | Trung bình | Try every peak, spread running minimums outward |
+| 2866 | [Beautiful Towers II](#p2866) | Trung bình | Monotonic stack for prefix and suffix mountain sums |
+| 2940 | [Find Building Where Alice and Bob Can Meet](#p2940) | Khó | Offline queries, right-to-left monotonic stack with binary search |
+| 2945 | [Find Maximum Non-decreasing Array Length](#p2945) | Khó | Prefix-sum DP with a monotonic queue of split points |
 
 ---
 
@@ -618,9 +623,9 @@ Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đú
 - [1776. Car Fleet II](#p1776) (Array, Math, Stack)
 - [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Array, Math, Stack)
 - [2197. Replace Non-Coprime Numbers in Array](#p2197) (Array, Math, Stack)
+- [2818. Apply Operations to Maximize Score](#p2818) (Array, Math, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
-- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
 
 ---
 
@@ -1325,7 +1330,7 @@ flowchart LR
 - [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Binary Search, Monotonic Stack, Stack)
 - [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Monotonic Stack, Stack)
 - [2736. Maximum Sum Queries](#p2736) (Array, Binary Search, Monotonic Stack, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Binary Search, Monotonic Stack, Stack)
 
 ---
 
@@ -1999,9 +2004,9 @@ Hai khúc có cực đại 3 và 5 bị gộp với `x = 2`, vì sau khi sắp 2
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [769. Max Chunks To Make Sorted](#p0769) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [2818. Apply Operations to Maximize Score](#p2818) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
-- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
 
 ---
 
@@ -2077,9 +2082,9 @@ flowchart TD
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [2818. Apply Operations to Maximize Score](#p2818) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [853. Car Fleet](#p0853) (Array, Monotonic Stack, Sorting, Stack)
-- [975. Odd Even Jump](10-quy-hoach-dong.md#p0975) (Array, Monotonic Stack, Sorting, Stack)
 
 ---
 
@@ -4002,10 +4007,10 @@ flowchart LR
 
 - [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Dynamic Programming, Heap (Priority Queue), Monotonic Queue, Queue)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Heap (Priority Queue), Monotonic Queue, Queue)
+- [2944. Minimum Number of Coins for Fruits](10-quy-hoach-dong.md#p2944) (Array, Dynamic Programming, Heap (Priority Queue), Monotonic Queue, Queue)
 - [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 - [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 - [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918) (Array, Dynamic Programming, Monotonic Queue, Queue)
-- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Heap (Priority Queue), Monotonic Queue, Queue)
 
 ---
 
@@ -4091,10 +4096,10 @@ Kết quả `[2, 1, 1.5, -1]`. Ở xe 0, ứng viên đúng là xe 3, đầu đo
 
 - [2454. Next Greater Element IV](#p2454) (Array, Heap (Priority Queue), Monotonic Stack, Stack)
 - [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Heap (Priority Queue), Monotonic Stack, Stack)
+- [2818. Apply Operations to Maximize Score](#p2818) (Array, Math, Monotonic Stack, Stack)
+- [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Heap (Priority Queue), Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
-- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
-- [150. Evaluate Reverse Polish Notation](#p0150) (Array, Math, Stack)
 
 ---
 
@@ -4183,7 +4188,7 @@ Với các giá trị bằng nhau, bản sao đầu tiên bị lấy ra sớm n�
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Cartesian Tree, Monotonic Stack, Stack)
 - [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Cartesian Tree, Monotonic Stack, Stack)
 - [2281. Sum of Total Strength of Wizards](#p2281) (Array, Monotonic Stack, Prefix Sum, Stack)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [2945. Find Maximum Non-decreasing Array Length](#p2945) (Array, Monotonic Stack, Prefix Sum, Stack)
 
 ---
 
@@ -4953,10 +4958,10 @@ Kiểm tra: các mảng con nhận chỉ số 2 làm min là `[0..2], [0..3], [1
 
 - [1124. Longest Well-Performing Interval](18-mang-cong-don-va-cay-fenwick.md#p1124) (Array, Monotonic Stack, Prefix Sum, Stack)
 - [1856. Maximum Subarray Min-Product](#p1856) (Array, Monotonic Stack, Prefix Sum, Stack)
+- [2945. Find Maximum Non-decreasing Array Length](#p2945) (Array, Monotonic Stack, Prefix Sum, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
-- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -5376,11 +5381,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [2736. Maximum Sum Queries](#p2736) (Array, Binary Search, Monotonic Stack, Sorting, Stack)
+- [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Binary Search, Heap (Priority Queue), Monotonic Stack, Stack)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Binary Search, Heap (Priority Queue), Sorting)
 - [456. 132 Pattern](#p0456) (Array, Binary Search, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Monotonic Stack, Sorting, Stack)
 - [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Heap (Priority Queue), Sorting)
-- [768. Max Chunks To Make Sorted II](#p0768) (Array, Monotonic Stack, Sorting, Stack)
 
 ---
 
@@ -5534,16 +5539,16 @@ flowchart TD
 - [2070. Most Beautiful Item for Each Query](08-tim-kiem-nhi-phan.md#p2070): truy vấn ngoại tuyến một điều kiện, bước khởi động tốt.
 - [1847. Closest Room](17-sap-xep-heap-chia-de-tri.md#p1847): sắp truy vấn theo một điều kiện, cấu trúc có thứ tự cho điều kiện còn lại.
 - [1851. Minimum Interval to Include Each Query](17-sap-xep-heap-chia-de-tri.md#p1851): truy vấn ngoại tuyến kết hợp hàng đợi ưu tiên.
-- [2940. Find Building Where Alice and Bob Can Meet](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/): truy vấn ngoại tuyến với ngăn xếp đơn điệu và tìm nhị phân.
+- [2940. Find Building Where Alice and Bob Can Meet](#p2940): truy vấn ngoại tuyến với ngăn xếp đơn điệu và tìm nhị phân.
 
 ### Bài liên quan (cùng tag)
 
+- [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Stack)
 - [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Monotonic Stack, Sorting, Stack)
 - [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Binary Indexed Tree, Binary Search, Segment Tree, Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree, Sorting)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
 - [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
-- [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree, Sorting)
 
 ---
 
@@ -5625,3 +5630,425 @@ flowchart TD
 - [768. Max Chunks To Make Sorted II](#p0768) (Array, Sorting, Stack)
 - [769. Max Chunks To Make Sorted](#p0769) (Array, Sorting, Stack)
 - [853. Car Fleet](#p0853) (Array, Sorting, Stack)
+
+---
+
+## <a id="p2818"></a>2818. Apply Operations to Maximize Score
+
+**Độ khó:** Khó · **Tag:** Array, Math, Stack, Greedy, Sorting, Monotonic Stack, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-operations-to-maximize-score/) · [Lời giải 4 ngôn ngữ](../../hard/2818-apply-operations-to-maximize-score/)
+
+### Bài toán hỏi gì
+
+"Điểm nguyên tố" của một số là số ước nguyên tố phân biệt của nó. Bắt đầu với điểm 1, bạn được tối đa `k` lần chọn một mảng con chưa chọn trước đó và nhân điểm với phần tử có điểm nguyên tố cao nhất trong mảng con (nếu hoà thì lấy phần tử bên trái nhất). Tìm điểm lớn nhất, lấy modulo 1e9+7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê O(n²) mảng con, tìm phần tử được chọn của từng mảng, sắp xếp các hệ số giảm dần và nhân `k` cái lớn nhất. Với n = 10⁵ thì không thể.
+- **Đảo câu hỏi:** thay vì hỏi "mảng con này chọn phần tử nào", hãy hỏi "phần tử `i` được chọn bởi **bao nhiêu** mảng con?". Mọi hệ số đều `>= 1`, nên muốn điểm lớn thì dùng phần tử lớn nhất càng nhiều lần càng tốt, rồi tới phần tử lớn thứ hai, v.v. Chỉ cần biết số lần mỗi phần tử có thể được dùng.
+- **Đếm bằng ngăn xếp đơn điệu:** `i` thắng trên `[l, r]` khi mọi phần tử bên trái trong đoạn có điểm **nhỏ hơn hẳn** (vì hoà thì bên trái thắng) và mọi phần tử bên phải có điểm **không lớn hơn**. Gọi `left[i]` là chỉ số gần nhất bên trái có điểm `>=`, `right[i]` là chỉ số gần nhất bên phải có điểm `>`. Số mảng con là `(i - left[i]) × (right[i] - i)`. Sự bất đối xứng `>=` / `>` chính là cách xử lý hoà để mỗi mảng con được đếm đúng một lần.
+- **Tham lam theo giá trị:** duyệt chỉ số theo `nums` giảm dần, dùng `min(k, số mảng con)` lần, nhân bằng **lũy thừa nhanh** modulo.
+- Điểm nguyên tố cho mọi giá trị đến 10⁵ lấy từ **sàng**: với mỗi số nguyên tố `p`, cộng 1 cho mọi bội của `p`.
+
+### Kiến thức cần có trước
+
+- Sàng Eratosthenes, như [204. Count Primes](05-toan-va-bit.md#p0204).
+- Ngăn xếp đơn điệu tìm phần tử lớn hơn gần nhất, như [739. Daily Temperatures](#p0739) và [907. Sum of Subarray Minimums](#p0907).
+- Lũy thừa nhanh modulo, như [50. Pow(x, n)](05-toan-va-bit.md#p0050).
+
+### Ý tưởng và sơ đồ
+
+Ba pha của lời giải:
+
+```mermaid
+flowchart TD
+    A["Sàng: điểm nguyên tố của mọi giá trị"] --> B["Ngăn xếp đơn điệu:<br/>left (trước, điểm >=), right (sau, điểm >)"]
+    B --> C["count[i] = (i - left[i]) × (right[i] - i)"]
+    C --> D["Duyệt i theo nums giảm dần"]
+    D --> E["take = min(k, count[i])<br/>ans = ans × nums[i]^take mod p<br/>k = k - take"]
+    E --> F{"k = 0?"}
+    F -- "Chưa" --> D
+    F -- "Rồi" --> R(["Trả về ans"])
+```
+
+Ví dụ `[8, 3, 9, 3, 8]`, `k = 2`: điểm nguyên tố đều bằng 1 (8 = 2³, 3, 9 = 3²). Vì hoà thì bên trái thắng, số 9 ở giữa chỉ thắng các mảng con bắt đầu tại chính nó:
+
+```mermaid
+flowchart LR
+    N["9 ở vị trí 2"] --> L["left = 1 (điểm 1 >= 1)"]
+    N --> Rr["right = 5 (không ai có điểm > 1)"]
+    L --> C["count = (2 - 1) × (5 - 2) = 3"]
+    Rr --> C
+    C --> T["k = 2 nên take = 2:<br/>9 × 9 = 81"]
+```
+
+### Các bước giải
+
+1. Sàng đến `max(nums)` để có điểm nguyên tố `s[i]` của mỗi phần tử.
+2. Một lượt ngăn xếp đơn điệu: khi `s[đỉnh] < s[i]` thì `right[đỉnh] = i` và lấy ra; sau đó `left[i]` là đỉnh còn lại (hoặc -1).
+3. Sắp xếp chỉ số theo `nums` giảm dần.
+4. Với mỗi chỉ số khi `k > 0`: `take = min(k, (i - left[i]) × (right[i] - i))`, nhân đáp án với `nums[i]^take`, trừ `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(M log log M + n log n + n log k), với M là giá trị lớn nhất.
+- **Bộ nhớ:** O(M + n).
+
+### Sau bài này bạn nên biết
+
+- Mẫu "mỗi phần tử đóng góp cho bao nhiêu mảng con" bằng ngăn xếp đơn điệu, với một phía so sánh chặt và phía kia không chặt để tránh đếm trùng khi hoà.
+- Số mảng con có thể tới khoảng 2.5 × 10⁹: dùng `long` trong C#; trong JavaScript phép nhân modulo vượt 2⁵³ nên cần `BigInt`.
+- Tham lam "dùng giá trị lớn nhất nhiều nhất có thể" đúng vì mọi hệ số đều `>= 1`.
+
+### Bài nâng cao gợi ý
+
+- [907. Sum of Subarray Minimums](#p0907): bài gốc của kỹ thuật đếm mảng con bằng ngăn xếp đơn điệu và xử lý hoà.
+- [2104. Sum of Subarray Ranges](#p2104): áp dụng hai lần cho cả giá trị lớn nhất và nhỏ nhất.
+- [204. Count Primes](05-toan-va-bit.md#p0204): luyện sàng Eratosthenes.
+- [1856. Maximum Subarray Min-Product](#p1856): ngăn xếp đơn điệu kết hợp tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [769. Max Chunks To Make Sorted](#p0769) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [2607. Make K-Subarray Sums Equal](11-tham-lam.md#p2607) (Array, Greedy, Math, Number Theory, Sorting)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
+
+---
+
+## <a id="p2865"></a>2865. Beautiful Towers I
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/beautiful-towers-i/) · [Lời giải 4 ngôn ngữ](../../medium/2865-beautiful-towers-i/)
+
+### Bài toán hỏi gì
+
+Ta xây một tháp ở mỗi vị trí, cao ít nhất 1 và không quá giới hạn `maxHeights[i]`. Dãy chiều cao phải có dạng "núi": không giảm cho tới một đỉnh, rồi không tăng sau đỉnh. Tìm tổng chiều cao lớn nhất. Ở phiên bản này `n` không quá 1000.
+
+### Cách nghĩ
+
+- **Câu hỏi khó:** chọn chiều cao cho cả dãy cùng lúc thì có quá nhiều khả năng.
+- **Cố định đỉnh:** nếu biết đỉnh ở `p`, mọi thứ trở nên tham lam rõ ràng. Đỉnh lấy trọn giới hạn `maxHeights[p]`.
+- **Đi ra xa đỉnh:** tháp `i` bên trái phải không cao hơn giới hạn của nó và không cao hơn tháp bên phải nó (gần đỉnh hơn). Chọn chiều cao **lớn nhất cho phép** không bao giờ gây hại cho các tháp xa hơn, vì nó chỉ nới lỏng giới hạn của chúng. Vậy chiều cao tốt nhất tại `i` là **giá trị nhỏ nhất** của các giới hạn từ `i` tới đỉnh: một min chạy (running minimum).
+- Bên phải đỉnh làm đối xứng.
+- Thử cả `n` đỉnh, mỗi đỉnh tốn O(n): tổng O(n²), khoảng một triệu phép tính, vừa đủ cho `n <= 1000`. Phiên bản II với `n` tới 10⁵ cần ngăn xếp đơn điệu (xem bài 2866).
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều từ một vị trí.
+- Min chạy (running minimum).
+- Khái niệm mảng hình núi, xem [845. Longest Mountain in Array](02-hai-con-tro.md#p0845).
+
+### Ý tưởng và sơ đồ
+
+Với `maxHeights = [5, 3, 4, 1, 1]`, chọn đỉnh ở chỉ số 0:
+
+```mermaid
+flowchart LR
+    P["đỉnh i = 0<br/>cao 5"] --> A["i = 1: min(5, 3) = 3"]
+    A --> B["i = 2: min(3, 4) = 3"]
+    B --> C["i = 3: min(3, 1) = 1"]
+    C --> D["i = 4: min(1, 1) = 1"]
+    D --> R(["tổng 5 + 3 + 3 + 1 + 1 = 13"])
+```
+
+Ý tưởng tổng quát cho mỗi đỉnh:
+
+```mermaid
+flowchart TD
+    S["Chọn đỉnh p, total = cap = h[p]"] --> L["Đi trái: cap = min(cap, h[i]), cộng cap"]
+    S --> R["Đi phải: cap = min(cap, h[i]), cộng cap"]
+    L --> T["total của đỉnh p"]
+    R --> T
+    T --> M(["Lấy max qua mọi p"])
+```
+
+So sánh các đỉnh trong ví dụ trên: đỉnh 0 cho 13, đỉnh 2 cho `3 + 3 + 4 + 1 + 1 = 12`, nên đáp án là 13.
+
+### Các bước giải
+
+1. Với mỗi đỉnh `p`, đặt `total = cap = maxHeights[p]`.
+2. Đi sang trái từ `p - 1` về 0: `cap = min(cap, maxHeights[i])`, cộng `cap` vào `total`.
+3. Đặt lại `cap` rồi đi sang phải tương tự.
+4. Giữ `total` lớn nhất; dùng số 64 bit vì tổng có thể vượt 2³¹.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Cố định đỉnh** (hoặc một điểm đặc biệt) thường biến bài toán tối ưu toàn cục thành hai bài tham lam một chiều.
+- Ràng buộc "không tăng khi đi xa đỉnh" dẫn tới min chạy.
+- Khi giới hạn `n` nhỏ, lời giải O(n²) gọn gàng là lựa chọn tốt; hiểu nó rồi mới tối ưu.
+
+### Bài nâng cao gợi ý
+
+- [2866. Beautiful Towers II](#p2866): cùng bài với `n` lớn, cần ngăn xếp đơn điệu.
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671): cũng tách núi tại đỉnh, kết hợp tiền tố và hậu tố.
+- [845. Longest Mountain in Array](02-hai-con-tro.md#p0845): tìm dãy con liên tiếp dạng núi dài nhất.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p2866"></a>2866. Beautiful Towers II
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/beautiful-towers-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2866-beautiful-towers-ii/)
+
+### Bài toán hỏi gì
+
+Giống Beautiful Towers I: chọn chiều cao trong khoảng `1..maxHeights[i]` sao cho dãy đi lên tới một đỉnh rồi đi xuống, tối đa hóa tổng. Nhưng giờ `n` lên tới 10⁵, nên cách thử từng đỉnh rồi đi bộ O(n) là quá chậm.
+
+### Cách nghĩ
+
+- **Từ bài 2865:** với đỉnh `i`, đáp án là `left[i] + right[i] - h[i]`, trong đó `left[i]` là tổng tốt nhất của đoạn `0..i` không giảm với tháp `i` cao đúng `h[i]`, và `right[i]` là phần đối xứng. (Đỉnh được tính ở cả hai bên nên trừ đi một lần.)
+- **Câu hỏi then chốt:** tính `left[i]` cho mọi `i` nhanh thế nào? Nhìn vào `j` là chỉ số **gần nhất bên trái** có `h[j] < h[i]`:
+  - Mọi tháp trong `j+1..i` có giới hạn ít nhất `h[i]`, nên bị chặn đúng bằng `h[i]`: đóng góp `h[i] · (i - j)`.
+  - Tháp `j` có giới hạn nhỏ hơn `h[i]`, nên được dựng cao đúng `h[j]`, và đó đúng là bài toán con `left[j]` đã giải.
+  - Vậy `left[i] = left[j] + h[i] · (i - j)`.
+- "Phần tử nhỏ hơn gần nhất bên trái" chính là việc của **ngăn xếp đơn điệu**: giữ các chỉ số có chiều cao tăng dần, gặp `h[i]` thì bật hết những chỉ số cao bằng hoặc hơn. Mỗi chỉ số vào và ra đúng một lần, nên tổng O(n).
+- Đây là cùng một khuôn với [84. Largest Rectangle in Histogram](#p0084) và Sum of Subarray Minimums: ngăn xếp đơn điệu cho biết **mỗi phần tử làm "trần" cho đoạn nào**.
+
+### Kiến thức cần có trước
+
+- Lời giải O(n²) của [2865. Beautiful Towers I](#p2865).
+- Ngăn xếp đơn điệu: phần tử nhỏ hơn gần nhất, xem [84. Largest Rectangle in Histogram](#p0084).
+- Tách bài toán thành tiền tố và hậu tố rồi ghép lại.
+
+### Ý tưởng và sơ đồ
+
+Công thức truy hồi với ngăn xếp:
+
+```mermaid
+flowchart TD
+    A["Xét i, ngăn xếp tăng dần"] --> Q{"h[đỉnh ngăn xếp] >= h[i]?"}
+    Q -- "Có" --> P["Bật ra"] --> Q
+    Q -- "Không" --> J["j = đỉnh ngăn xếp, hoặc -1 nếu rỗng"]
+    J --> F["left[i] = left[j] + h[i] * (i - j)"]
+    F --> U["Đẩy i vào ngăn xếp"]
+```
+
+Lần theo `h = [6, 5, 3, 9, 2, 7]` cho mảng `left`:
+
+```mermaid
+flowchart LR
+    L0["i = 0: j = -1<br/>left = 6"] --> L1["i = 1: bật 0, j = -1<br/>left = 5 * 2 = 10"]
+    L1 --> L2["i = 2: bật 1, j = -1<br/>left = 3 * 3 = 9"]
+    L2 --> L3["i = 3: j = 2<br/>left = 9 + 9 = 18"]
+    L3 --> L4["i = 4: bật 3, 2, j = -1<br/>left = 2 * 5 = 10"]
+    L4 --> L5["i = 5: j = 4<br/>left = 10 + 7 = 17"]
+```
+
+Làm tương tự từ phải được `right = [21, 15, 10, 13, 4, 7]` (với `right[3] = 9 + 2 + 2`). Tại đỉnh `i = 3`: `18 + 13 - 9 = 22`, lớn nhất, chính là đáp án.
+
+### Các bước giải
+
+1. Từ trái sang phải với ngăn xếp: bật khi `h[top] >= h[i]`; `j` là đỉnh hoặc `-1`; `left[i] = left[j] + h[i] · (i - j)` (với `left[-1] = 0`); đẩy `i`.
+2. Từ phải sang trái tương tự cho `right[i]`, dùng `n` làm chỉ số khi ngăn xếp rỗng.
+3. Trả về max của `left[i] + right[i] - h[i]`. Tổng tới khoảng 10¹⁴ nên C# dùng `long`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra mỗi ngăn xếp một lần.
+- **Bộ nhớ:** O(n) cho hai mảng và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi lời giải O(n²) có dạng "min chạy từ mỗi điểm", ngăn xếp đơn điệu thường đưa về O(n).
+- Mẫu truy hồi `f[i] = f[j] + h[i] · (i - j)` với `j` là phần tử nhỏ hơn gần nhất xuất hiện ở rất nhiều bài.
+- Phân biệt `>=` và `>` khi bật ngăn xếp: ở đây bật cả phần tử bằng nhau để `j` là phần tử **nhỏ hơn hẳn**.
+- Tách "núi" tại đỉnh thành tiền tố tăng và hậu tố giảm là kỹ thuật dùng lại được.
+
+### Bài nâng cao gợi ý
+
+- [84. Largest Rectangle in Histogram](#p0084): hình chữ nhật lớn nhất trong biểu đồ cột, bài gốc của ngăn xếp đơn điệu.
+- [907. Sum of Subarray Minimums](#p0907): cùng ý tưởng "mỗi phần tử làm min cho bao nhiêu đoạn".
+- [1856. Maximum Subarray Min-Product](#p1856): ngăn xếp đơn điệu kết hợp tổng tiền tố.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): một bài khác dùng tiền tố/hậu tố hoặc ngăn xếp trên các cột.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p2940"></a>2940. Find Building Where Alice and Bob Can Meet
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/) · [Lời giải 4 ngôn ngữ](../../hard/2940-find-building-where-alice-and-bob-can-meet/)
+
+### Bài toán hỏi gì
+
+Các tòa nhà xếp thành hàng với chiều cao cho trước. Từ tòa `i` có thể nhảy sang tòa `j > i` nếu tòa `j` **cao hơn hẳn**. Mỗi truy vấn cho vị trí của Alice và Bob; tìm chỉ số **nhỏ nhất** của tòa nhà mà cả hai cùng đến được (đứng yên cũng tính), hoặc `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, quét sang phải tìm tòa đầu tiên phù hợp: O(n) mỗi truy vấn, tổng O(n·q) với n, q tới 5·10⁴. Quá chậm.
+- **Rút gọn từng truy vấn:** sắp sao cho `a ≤ b`.
+  - `a = b`: gặp nhau ngay tại `b`.
+  - `heights[a] < heights[b]`: Alice nhảy thẳng tới `b`; Bob không đi lùi được, nên không có tòa nào bên trái `b` mà Bob đến được. Đáp án là `b`.
+  - Còn lại `heights[a] ≥ heights[b]`: điểm gặp phải là một `j > b` cao hơn `heights[a]` (tự động cao hơn `heights[b]`). Câu hỏi trở thành: **tòa đầu tiên sau `b` cao hơn ngưỡng `need`**.
+- **Câu hỏi "phần tử lớn hơn đầu tiên bên phải"** gợi ý **ngăn xếp đơn điệu**. Nhưng ngưỡng ở đây không phải `heights[b]` mà là `heights[a]` bất kỳ, nên cần thêm **tìm kiếm nhị phân** trên ngăn xếp.
+- **Xử lý ngoại tuyến:** gom truy vấn theo `b`, quét `i` từ phải sang trái. Khi đứng ở `i`, ngăn xếp chứa các tòa bên phải `i` không bị một tòa gần hơn và cao bằng hoặc hơn che khuất; chiều cao tăng dần từ đỉnh (gần nhất) xuống đáy (xa nhất). Tòa đầu tiên cao hơn `need` chắc chắn nằm trong ngăn xếp, và các tòa cao hơn `need` tạo thành một khối liền ở phía đáy, nên tìm nhị phân lấy phần tử gần nhất của khối đó.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu cho bài "phần tử lớn hơn kế tiếp" ([739. Daily Temperatures](#p0739)).
+- Tìm kiếm nhị phân trên dãy đơn điệu.
+- Xử lý truy vấn ngoại tuyến: sắp xếp hoặc gom truy vấn theo một khóa.
+
+### Ý tưởng và sơ đồ
+
+Phân loại truy vấn:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn (a, b), sắp a ≤ b"] --> E{"a = b ?"}
+    E -- "Có" --> R1(["Đáp án b"])
+    E -- "Không" --> L{"heights[a] < heights[b] ?"}
+    L -- "Có" --> R2(["Đáp án b"])
+    L -- "Không" --> P["Gửi (need = heights[a]) vào danh sách chờ của b"]
+```
+
+Lần theo `heights = [6, 4, 8, 5, 2, 7]`, truy vấn `(0, 3)` với `need = 6`, xử lý khi quét tới `i = 3`:
+
+```mermaid
+flowchart LR
+    S5["i = 5: đẩy 5<br/>stack = [5]"] --> S4["i = 4: đẩy 4<br/>stack = [5, 4]"]
+    S4 --> S3["i = 3: trả lời need = 6<br/>chiều cao 7, 2: chỉ tòa 5 lớn hơn 6"]
+    S3 --> R(["Đáp án 5"])
+```
+
+Sau khi trả lời, ở `i = 3` ta bỏ tòa 4 (cao 2 ≤ 5) rồi đẩy 3, ngăn xếp thành `[5, 3]` với chiều cao `7, 5`.
+
+### Các bước giải
+
+1. Với mỗi truy vấn: sắp `a ≤ b`, trả lời ngay hai trường hợp dễ, còn lại thêm `(heights[a], chỉ số truy vấn)` vào danh sách chờ của `b`.
+2. Quét `i` từ `n - 1` về `0`:
+   - với mỗi truy vấn chờ ở `i`, tìm nhị phân trên ngăn xếp phần tử gần nhất có chiều cao `> need`, không có thì `-1`;
+   - bỏ khỏi đỉnh các tòa có chiều cao `≤ heights[i]`, rồi đẩy `i`.
+3. Trả về mảng đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q) log n): mỗi tòa vào ra ngăn xếp một lần, mỗi truy vấn một lần tìm nhị phân.
+- **Bộ nhớ:** O(n + q).
+
+### Sau bài này bạn nên biết
+
+- Rút gọn truy vấn bằng phân tích trường hợp trước, rồi mới chọn cấu trúc dữ liệu.
+- Ngăn xếp đơn điệu được duy trì từ phải sang trái là **danh sách mọi ứng viên "lớn hơn kế tiếp"**, và vì nó đơn điệu nên có thể tìm nhị phân với ngưỡng tùy ý.
+- Cách khác: quét trái sang phải với **hàng đợi ưu tiên** theo `need`, hoặc cây phân đoạn lưu giá trị lớn nhất rồi đi xuống tìm vị trí đầu tiên.
+- Cẩn thận "cao hơn hẳn" là `>` chứ không phải `≥`.
+
+### Bài nâng cao gợi ý
+
+- [739. Daily Temperatures](#p0739): ngăn xếp đơn điệu cơ bản cho "lớn hơn kế tiếp".
+- [496. Next Greater Element I](#p0496): biến thể đơn giản với truy vấn trên một tập con.
+- [2736. Maximum Sum Queries](#p2736): truy vấn ngoại tuyến kết hợp ngăn xếp đơn điệu và tìm kiếm nhị phân, mức khó tương tự.
+
+### Bài liên quan (cùng tag)
+
+- [2736. Maximum Sum Queries](#p2736) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Stack)
+- [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Heap (Priority Queue), Monotonic Stack, Stack)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Heap (Priority Queue), Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
+- [456. 132 Pattern](#p0456) (Array, Binary Search, Monotonic Stack, Stack)
+
+---
+
+## <a id="p2945"></a>2945. Find Maximum Non-decreasing Array Length
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Stack, Queue, Monotonic Stack, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/find-maximum-non-decreasing-array-length/) · [Lời giải 4 ngôn ngữ](../../hard/2945-find-maximum-non-decreasing-array-length/)
+
+### Bài toán hỏi gì
+
+Cho mảng số dương. Mỗi thao tác thay một đoạn liên tiếp bằng tổng của nó, làm bao nhiêu lần tùy ý. Tìm độ dài lớn nhất mà mảng có thể có khi nó **không giảm**. Nói cách khác: cắt mảng thành nhiều đoạn liên tiếp nhất sao cho tổng các đoạn không giảm từ trái sang phải.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách cắt, 2ⁿ⁻¹ khả năng. Quy hoạch động O(n²) theo điểm cắt cuối cũng quá chậm với n tới 10⁵.
+- **Tham lam cắt sớm thì sai:** cắt đoạn ngắn nhất có thể từ trái sang không phải lúc nào cũng tốt. Với `[3, 1, 4, 4]`, cắt `[3]` trước buộc đoạn sau là `[1, 4] = 5`, rồi `4` cuối nhỏ hơn 5 nên chỉ được 2 đoạn; trong khi `[3, 1], [4], [4]` cho 3 đoạn. Đoạn đầu dài hơn một chút lại giúp các đoạn sau nhỏ hơn. Cần trạng thái ghi nhớ nhiều hơn.
+- **Trạng thái:** với `pre` là tổng tiền tố, gọi `f[i]` = số đoạn nhiều nhất cho `i` phần tử đầu, `last[i]` = tổng của đoạn cuối trong cách cắt đó.
+- **Quan sát 1 (tham lam trên đoạn cuối):** trong các cách cắt tiền tố, cách tốt nhất là cách có nhiều đoạn nhất, và giữa chúng chọn **đoạn cuối nhỏ nhất**: đoạn cuối nhỏ thì đoạn tiếp theo dễ thỏa điều kiện hơn. Thêm nữa, `f` không giảm theo `i` (gộp phần thừa vào đoạn cuối).
+- **Quan sát 2 (chọn điểm cắt muộn nhất):** điểm cắt `j` nối được đoạn `nums[j..i)` khi `pre[i] - pre[j] ≥ last[j]`, tức `pre[i] ≥ pre[j] + last[j]`. Vì `f` không giảm, `j` **muộn nhất** thỏa điều kiện vừa cho nhiều đoạn nhất vừa cho đoạn mới nhỏ nhất.
+- **Quan sát 3 (hàng đợi đơn điệu):** đặt `key[j] = pre[j] + last[j]`. Nếu `j1 < j2` mà `key[j1] ≥ key[j2]` thì `j1` vô dụng: lúc nào `j1` thỏa thì `j2` cũng thỏa và muộn hơn. Giữ hàng đợi các `j` có `key` tăng dần. Vì `pre[i]` chỉ tăng, điểm nào đã thỏa thì luôn thỏa: đẩy đầu hàng đợi tiến lên khi phần tử **thứ hai** cũng thỏa.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố.
+- Quy hoạch động với tối ưu hóa bằng hàng đợi đơn điệu ([1696. Jump Game VI](#p1696)).
+- Lập luận "trội" (dominance): loại bỏ ứng viên không bao giờ tốt hơn ứng viên khác.
+
+### Ý tưởng và sơ đồ
+
+Một bước tính `f[i]`:
+
+```mermaid
+flowchart TD
+    A["Xét i, biết pre[i]"] --> Q{"Phần tử thứ hai q[1] có<br/>key ≤ pre[i] ?"}
+    Q -- "Có" --> P["Bỏ đầu hàng đợi"] --> Q
+    Q -- "Không" --> J["j = đầu hàng đợi"]
+    J --> F["f[i] = f[j] + 1<br/>last[i] = pre[i] - pre[j]"]
+    F --> T["Bỏ ở đuôi các điểm có key ≥ pre[i] + last[i]"]
+    T --> U["Đẩy i vào đuôi"]
+```
+
+Lần theo `nums = [4, 3, 2, 6]`, `pre = [0, 4, 7, 9, 15]`:
+
+```mermaid
+flowchart LR
+    I1["i=1: j=0<br/>f=1, last=4, key=8"] --> I2["i=2: pre=7 < 8, j=0<br/>f=1, last=7, key=14"]
+    I2 --> I3["i=3: pre=9 ≥ 8, j=1<br/>f=2, last=5, key=14"]
+    I3 --> I4["i=4: pre=15 ≥ 14, j=3<br/>f=3, last=6"]
+    I4 --> R(["Đáp án 3: [4], [3,2], [6]"])
+```
+
+Ở `i = 3`, điểm 2 có `key = 14` không nhỏ hơn `key` mới 14 nên bị loại khỏi đuôi; đến `i = 4` đầu hàng đợi tiến tới điểm 3.
+
+### Các bước giải
+
+1. Tính `pre`; hàng đợi bắt đầu với điểm `0` (`f[0] = last[0] = 0`).
+2. Với `i = 1..n`: tiến đầu hàng đợi khi phần tử thứ hai có `key ≤ pre[i]`; lấy `j` là đầu; `f[i] = f[j] + 1`, `last[i] = pre[i] - pre[j]`; bỏ đuôi có `key ≥ pre[i] + last[i]`; đẩy `i`.
+3. Trả về `f[n]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra hàng đợi một lần.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Kết hợp "số đoạn lớn nhất" với "đoạn cuối nhỏ nhất" là cách chọn trạng thái tham lam bên trong quy hoạch động.
+- Khi điều kiện chuyển có dạng `pre[i] ≥ key[j]` với `pre[i]` tăng dần, nghĩ tới hàng đợi đơn điệu (hoặc tìm kiếm nhị phân trên ngăn xếp đơn điệu).
+- Tổng có thể tới khoảng 10¹⁰: dùng `long` trong C#.
+- Một lời giải O(n log n) bằng tìm kiếm nhị phân cũng được chấp nhận; hàng đợi chỉ là bước tối ưu cuối.
+
+### Bài nâng cao gợi ý
+
+- [1696. Jump Game VI](#p1696): quy hoạch động tối ưu bằng hàng đợi đơn điệu, bước đệm dễ hơn.
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862): tổng tiền tố kết hợp hàng đợi đơn điệu với lập luận trội tương tự.
+- [2289. Steps to Make Array Non-decreasing](#p2289): một bài khác về mảng không giảm, dùng ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Binary Search, Monotonic Queue, Prefix Sum, Queue)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
+- [2398. Maximum Number of Robots Within Budget](03-cua-so-truot.md#p2398) (Array, Binary Search, Monotonic Queue, Prefix Sum, Queue)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Dynamic Programming, Prefix Sum)

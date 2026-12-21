@@ -3097,8 +3097,8 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [236. Lowest Common Ancestor of a Binary Tree](13-cay-nhi-phan.md#p0236): tìm tổ tiên chung; với nhiều truy vấn, nâng nhị phân là cách tăng tốc chuẩn.
-- [2836. Maximize Value of Function in a Ball Passing Game](https://leetcode.com/problems/maximize-value-of-function-in-a-ball-passing-game/): nâng nhị phân trên đồ thị hàm, vừa nhảy vừa cộng dồn giá trị.
-- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](https://leetcode.com/problems/minimum-edge-weight-equilibrium-queries-in-a-tree/): kết hợp LCA bằng nâng nhị phân với đếm tần suất trên đường đi.
+- [2836. Maximize Value of Function in a Ball Passing Game](10-quy-hoach-dong.md#p2836): nâng nhị phân trên đồ thị hàm, vừa nhảy vừa cộng dồn giá trị.
+- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](14-do-thi-bfs-dfs.md#p2846): kết hợp LCA bằng nâng nhị phân với đếm tần suất trên đường đi.
 
 ### Bài liên quan (cùng tag)
 

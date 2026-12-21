@@ -126,6 +126,7 @@ flowchart TD
 | 2660 | [Determine the Winner of a Bowling Game](#p2660) | Dễ | Simulation with a look-back of two turns |
 | 2717 | [Semi-Ordered Permutation](#p2717) | Dễ | Find positions of 1 and n; subtract one swap when they cross |
 | 2739 | [Total Distance Traveled](#p2739) | Dễ | Simulate in steps of five litres |
+| 2906 | [Construct Product Matrix](#p2906) | Trung bình | Prefix and suffix products over the flattened grid |
 
 ---
 
@@ -4006,12 +4007,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [2931. Maximum Spending After Buying Items](11-tham-lam.md#p2931) (Array, Greedy, Matrix, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
 - [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452) (Array, Greedy, Sorting)
-- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
 
 ---
 
@@ -6618,7 +6619,7 @@ flowchart TD
 
 - [56. Merge Intervals](#p0056): bài gộp đoạn gốc, nền tảng của cách đếm khối ở đây.
 - [2406. Divide Intervals Into Minimum Number of Groups](17-sap-xep-heap-chia-de-tri.md#p2406): ngược lại, các đoạn chồng nhau phải **khác** nhóm; cần đếm độ chồng lớn nhất.
-- [2963. Count the Number of Good Partitions](https://leetcode.com/problems/count-the-number-of-good-partitions/): cùng ý tưởng "đếm khối rồi lấy lũy thừa của 2", nhưng khối sinh ra từ vị trí xuất hiện đầu và cuối của mỗi giá trị.
+- [2963. Count the Number of Good Partitions](05-toan-va-bit.md#p2963): cùng ý tưởng "đếm khối rồi lấy lũy thừa của 2", nhưng khối sinh ra từ vị trí xuất hiện đầu và cuối của mỗi giá trị.
 
 ### Bài liên quan (cùng tag)
 
@@ -6850,3 +6851,84 @@ flowchart TD
 - [412. Fizz Buzz](#p0412) (Math, Simulation)
 - [415. Add Strings](04-xu-ly-chuoi.md#p0415) (Math, Simulation)
 - [537. Complex Number Multiplication](04-xu-ly-chuoi.md#p0537) (Math, Simulation)
+
+---
+
+## <a id="p2906"></a>2906. Construct Product Matrix
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-product-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/2906-construct-product-matrix/)
+
+### Bài toán hỏi gì
+
+Cho một ma trận số nguyên, dựng ma trận cùng kích thước mà mỗi ô chứa **tích của tất cả các ô còn lại**, lấy modulo 12345.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi ô nhân lại toàn bộ các ô khác: O((n·m)²), quá chậm khi có tới 10⁵ ô.
+- **Ý tưởng chia:** tính tích toàn bộ rồi chia cho ô hiện tại. Nhưng ta làm việc modulo 12345 = 3 · 5 · 823, **không phải số nguyên tố**: nhiều số không có nghịch đảo, và tích có thể bằng 0 modulo 12345 dù ô đang xét không chia hết. Phép chia bị loại.
+- **Câu hỏi đúng:** "tích mọi ô trừ ô này" = (tích các ô **đứng trước** nó) × (tích các ô **đứng sau** nó). Đây đúng là bài [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238), chỉ khác là phải nhìn ma trận như **một dãy phẳng** theo thứ tự hàng.
+- Hai lượt quét: lượt ngược lưu tích hậu tố vào ô kết quả, lượt xuôi nhân thêm tích tiền tố. Chỉ dùng phép nhân, nên modulo bất kỳ đều an toàn.
+
+### Kiến thức cần có trước
+
+- Tích tiền tố / hậu tố, [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238).
+- Duỗi ma trận thành mảng một chiều: ô `(i, j)` ứng với chỉ số `i·m + j`.
+- Tính chất modulo: `(a·b) mod M = ((a mod M)·(b mod M)) mod M`; phép chia modulo chỉ dùng được khi có nghịch đảo.
+
+### Ý tưởng và sơ đồ
+
+Với `grid = [[1, 2], [3, 4]]`, dãy phẳng là `1, 2, 3, 4`:
+
+```mermaid
+flowchart LR
+    subgraph BW["Lượt ngược: hậu tố"]
+    S4["ô 4: suffix=1"] --> S3["ô 3: suffix=4"] --> S2["ô 2: suffix=12"] --> S1["ô 1: suffix=24"]
+    end
+    subgraph FW["Lượt xuôi: nhân tiền tố"]
+    P1["ô 1: 24·1=24"] --> P2["ô 2: 12·1=12"] --> P3["ô 3: 4·2=8"] --> P4["ô 4: 1·6=6"]
+    end
+    S1 --> P1
+```
+
+Kết quả `[[24, 12], [8, 6]]`.
+
+Vì sao không chia được:
+
+```mermaid
+flowchart TD
+    A["Tích toàn bộ mod 12345"] --> Q{"12345 nguyên tố?"}
+    Q -- "Không: 3·5·823" --> B["Không có nghịch đảo cho bội của 3, 5, 823"]
+    B --> C["Dùng tiền tố × hậu tố, chỉ cần phép nhân"]
+```
+
+### Các bước giải
+
+1. Duyệt các ô từ cuối lên đầu (theo thứ tự hàng), giữ `suffix = 1`: ghi `suffix` vào ô kết quả, rồi `suffix = suffix · grid[i][j] mod 12345`.
+2. Duyệt các ô từ đầu đến cuối, giữ `prefix = 1`: `ans[i][j] = ans[i][j] · prefix mod 12345`, rồi cập nhật `prefix`.
+3. Trả về ma trận kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·m), hai lượt quét.
+- **Bộ nhớ:** O(1) ngoài ma trận kết quả.
+
+### Sau bài này bạn nên biết
+
+- "Mọi phần tử trừ chính nó" là tín hiệu của **tiền tố × hậu tố**, nhất là khi phép ngược (chia) không an toàn.
+- Một ma trận có thể xử lý như mảng phẳng khi bài toán không quan tâm cấu trúc hàng/cột.
+- Giá trị ô có thể tới 10⁹: lấy modulo **trước** khi nhân để tích trung gian nằm trong giới hạn (12344² nhỏ, an toàn cả trong JS).
+
+### Bài nâng cao gợi ý
+
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): bản một chiều của đúng kỹ thuật này.
+- [1352. Product of the Last K Numbers](15-thiet-ke-cau-truc-du-lieu.md#p1352): tích tiền tố với xử lý số 0, thay cho phép chia.
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314): tổng tiền tố hai chiều trên ma trận.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)

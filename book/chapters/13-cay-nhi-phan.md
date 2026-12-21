@@ -9667,10 +9667,10 @@ stateDiagram-v2
 
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Math, Tree)
 - [2440. Create Components With Same Value](14-do-thi-bfs-dfs.md#p2440) (Array, Depth-First Search, Math, Tree)
+- [2867. Count Valid Paths in a Tree](14-do-thi-bfs-dfs.md#p2867) (Depth-First Search, Math, Number Theory, Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
 - [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Tree)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
-- [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Math, Number Theory)
 
 ---
 
@@ -10944,11 +10944,11 @@ Ví dụ đường thẳng `0 - 1 - 2` với giá `[1, 1, 1]`: đường dài nh
 ### Bài liên quan (cùng tag)
 
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [2920. Maximum Points After Collecting Coins From All Nodes](14-do-thi-bfs-dfs.md#p2920) (Array, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [124. Binary Tree Maximum Path Sum](#p0124) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [337. House Robber III](#p0337) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [968. Binary Tree Cameras](#p0968) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
-- [1372. Longest ZigZag Path in a Binary Tree](#p1372) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 
 ---
 
@@ -11028,7 +11028,7 @@ flowchart LR
 ### Bài nâng cao gợi ý
 
 - [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834): bài đổi gốc kinh điển, công thức chuyển phụ thuộc kích thước cây con.
-- [2858. Minimum Edge Reversals So Every Node Is Reachable](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/): gần như cùng mô hình: đếm cạnh ngược chiều cho mọi gốc bằng đổi gốc.
+- [2858. Minimum Edge Reversals So Every Node Is Reachable](14-do-thi-bfs-dfs.md#p2858): gần như cùng mô hình: đếm cạnh ngược chiều cho mọi gốc bằng đổi gốc.
 - [310. Minimum Height Trees](14-do-thi-bfs-dfs.md#p0310): chọn gốc tối ưu cho cả cây, có thể giải bằng đổi gốc hoặc bóc lá.
 - [2246. Longest Path With Different Adjacent Characters](#p2246): luyện DP trên cây, nền tảng trước khi học đổi gốc nâng cao.
 

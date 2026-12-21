@@ -1,6 +1,6 @@
 # Easy problems
 
-527 solved. Back to the [main index](../README.md).
+563 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -531,3 +531,39 @@
 | 2784 | [Check if Array is Good](2784-check-if-array-is-good/solution.md) | Easy | Array, Hash Table, Sorting | Counting with the length fixing the maximum |
 | 2788 | [Split Strings by Separator](2788-split-strings-by-separator/solution.md) | Easy | Array, String | Split each string and drop empty pieces |
 | 2798 | [Number of Employees Who Met the Target](2798-number-of-employees-who-met-the-target/solution.md) | Easy | Array | Single pass count |
+| 2806 | [Account Balance After Rounded Purchase](2806-account-balance-after-rounded-purchase/solution.md) | Easy | Math | Round half up to a multiple of 10 with integer division |
+| 2810 | [Faulty Keyboard](2810-faulty-keyboard/solution.md) | Easy | String, Simulation | Lazy reversal: double-ended buffer plus a direction flag |
+| 2815 | [Max Pair Sum in an Array](2815-max-pair-sum-in-an-array/solution.md) | Easy | Array, Hash Table | Bucket by largest digit, keep the best value per bucket |
+| 2824 | [Count Pairs Whose Sum is Less than Target](2824-count-pairs-whose-sum-is-less-than-target/solution.md) | Easy | Array, Two Pointers, Binary Search, Sorting | Sort, then two pointers counting pairs in bulk |
+| 2828 | [Check if a String Is an Acronym of Words](2828-check-if-a-string-is-an-acronym-of-words/solution.md) | Easy | Array, String | Length check, then compare first letters |
+| 2833 | [Furthest Point From Origin](2833-furthest-point-from-origin/solution.md) | Easy | String, Counting | Count L, R and wildcards; wildcards follow the majority |
+| 2839 | [Check if Strings Can be Made Equal With Operations I](2839-check-if-strings-can-be-made-equal-with-operations-i/solution.md) | Easy | String | Compare the even and odd index pairs |
+| 2843 | [Count Symmetric Integers](2843-count-symmetric-integers/solution.md) | Easy | Math, Enumeration | Enumerate and compare half digit sums |
+| 2848 | [Points That Intersect With Cars](2848-points-that-intersect-with-cars/solution.md) | Easy | Array, Hash Table, Prefix Sum | Difference array over the number line |
+| 2855 | [Minimum Right Shifts to Sort the Array](2855-minimum-right-shifts-to-sort-the-array/solution.md) | Easy | Array | Find the single descent of a rotated sorted array |
+| 2859 | [Sum of Values at Indices With K Set Bits](2859-sum-of-values-at-indices-with-k-set-bits/solution.md) | Easy | Array, Bit Manipulation | Popcount of each index |
+| 2864 | [Maximum Odd Binary Number](2864-maximum-odd-binary-number/solution.md) | Easy | Math, String, Greedy | Greedy: count the ones, keep one for the last bit |
+| 2869 | [Minimum Operations to Collect Elements](2869-minimum-operations-to-collect-elements/solution.md) | Easy | Array, Hash Table, Bit Manipulation | Scan from the end with a set of collected values |
+| 2873 | [Maximum Value of an Ordered Triplet I](2873-maximum-value-of-an-ordered-triplet-i/solution.md) | Easy | Array, Prefix Sum | One pass tracking best prefix max and best difference |
+| 2894 | [Divisible and Non-divisible Sums Difference](2894-divisible-and-non-divisible-sums-difference/solution.md) | Easy | Math | Arithmetic series: total minus twice the multiples |
+| 2899 | [Last Visited Integers](2899-last-visited-integers/solution.md) | Easy | Array, Simulation | Simulation with a run counter |
+| 2900 | [Longest Unequal Adjacent Groups Subsequence I](2900-longest-unequal-adjacent-groups-subsequence-i/solution.md) | Easy | Array, String, Dynamic Programming, Greedy | Greedy: one word per run of equal groups |
+| 2903 | [Find Indices With Index and Value Difference I](2903-find-indices-with-index-and-value-difference-i/solution.md) | Easy | Array, Two Pointers | Sliding gap with running min/max index |
+| 2908 | [Minimum Sum of Mountain Triplets I](2908-minimum-sum-of-mountain-triplets-i/solution.md) | Easy | Array | Fix the peak, take the smallest value on each side |
+| 2913 | [Subarrays Distinct Element Sum of Squares I](2913-subarrays-distinct-element-sum-of-squares-i/solution.md) | Easy | Array, Hash Table, Binary Indexed Tree, Segment Tree | Brute force over all subarrays with a set |
+| 2917 | [Find the K-or of an Array](2917-find-the-k-or-of-an-array/solution.md) | Easy | Array, Bit Manipulation | Count set bits per position |
+| 2923 | [Find Champion I](2923-find-champion-i/solution.md) | Easy | Array, Matrix | Candidate elimination in one pass |
+| 2928 | [Distribute Candies Among Children I](2928-distribute-candies-among-children-i/solution.md) | Easy | Math, Combinatorics, Enumeration | Stars and bars with inclusion-exclusion |
+| 2932 | [Maximum Strong Pair XOR I](2932-maximum-strong-pair-xor-i/solution.md) | Easy | Array, Hash Table, Bit Manipulation, Trie, Sliding Window | Brute force over all pairs |
+| 2937 | [Make Three Strings Equal](2937-make-three-strings-equal/solution.md) | Easy | String | Longest common prefix |
+| 2942 | [Find Words Containing Character](2942-find-words-containing-character/solution.md) | Easy | Array, String | Linear scan |
+| 2946 | [Matrix Similarity After Cyclic Shifts](2946-matrix-similarity-after-cyclic-shifts/solution.md) | Easy | Array, Math, Matrix, Simulation | Compare each element with the one k places ahead, cyclically |
+| 2951 | [Find the Peaks](2951-find-the-peaks/solution.md) | Easy | Array, Enumeration | Single linear scan comparing each element with both neighbours |
+| 2956 | [Find Common Elements Between Two Arrays](2956-find-common-elements-between-two-arrays/solution.md) | Easy | Array, Hash Table | Hash sets for membership counts |
+| 2960 | [Count Tested Devices After Test Operations](2960-count-tested-devices-after-test-operations/solution.md) | Easy | Array, Simulation, Counting | Lazy decrement: compare each value with the tested count |
+| 2965 | [Find Missing and Repeated Values](2965-find-missing-and-repeated-values/solution.md) | Easy | Array, Hash Table, Math, Matrix | Counting array over 1..n^2 |
+| 2970 | [Count the Number of Incremovable Subarrays I](2970-count-the-number-of-incremovable-subarrays-i/solution.md) | Easy | Array, Two Pointers, Binary Search, Enumeration | Increasing prefix and suffix with two pointers |
+| 2974 | [Minimum Number Game](2974-minimum-number-game/solution.md) | Easy | Array, Sorting, Heap (Priority Queue), Simulation | Sort, then swap each adjacent pair |
+| 2980 | [Check if Bitwise OR Has Trailing Zeros](2980-check-if-bitwise-or-has-trailing-zeros/solution.md) | Easy | Array, Bit Manipulation | Count even numbers |
+| 2996 | [Smallest Missing Integer Greater Than Sequential Prefix Sum](2996-smallest-missing-integer-greater-than-sequential-prefix-sum/solution.md) | Easy | Array, Hash Table, Sorting | Scan prefix, then hash set lookup |
+| 3000 | [Maximum Area of Longest Diagonal Rectangle](3000-maximum-area-of-longest-diagonal-rectangle/solution.md) | Easy | Array | Single pass comparing squared diagonals |

@@ -130,6 +130,14 @@ flowchart TD
 | 2565 | [Subsequence With the Minimum Score](#p2565) | Khó | Prefix and suffix greedy matching with two pointers |
 | 2592 | [Maximize Greatness of an Array](#p2592) | Trung bình | Sort + two pointers greedy matching |
 | 2697 | [Lexicographically Smallest Palindrome](#p2697) | Dễ | Two pointers, keep the smaller letter of each pair |
+| 2824 | [Count Pairs Whose Sum is Less than Target](#p2824) | Dễ | Sort, then two pointers counting pairs in bulk |
+| 2825 | [Make String a Subsequence Using Cyclic Increments](#p2825) | Trung bình | Greedy two-pointer subsequence matching |
+| 2856 | [Minimum Array Length After Pair Removals](#p2856) | Trung bình | Majority count decides the leftover |
+| 2903 | [Find Indices With Index and Value Difference I](#p2903) | Dễ | Sliding gap with running min/max index |
+| 2905 | [Find Indices With Index and Value Difference II](#p2905) | Trung bình | Sliding gap with running min/max index |
+| 2938 | [Separate Black and White Balls](#p2938) | Trung bình | Count inversions: ones seen before each zero |
+| 2970 | [Count the Number of Incremovable Subarrays I](#p2970) | Dễ | Increasing prefix and suffix with two pointers |
+| 2972 | [Count the Number of Incremovable Subarrays II](#p2972) | Khó | Increasing prefix and suffix with two pointers |
 
 ---
 
@@ -2744,8 +2752,8 @@ flowchart RL
 - [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [1996. The Number of Weak Characters in the Game](01-mang-va-bang-bam.md#p1996) (Array, Greedy, Monotonic Stack, Sorting, Stack)
+- [2818. Apply Operations to Maximize Score](07-ngan-xep.md#p2818) (Array, Greedy, Monotonic Stack, Sorting, Stack)
 - [42. Trapping Rain Water](#p0042) (Array, Monotonic Stack, Stack, Two Pointers)
-- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -5916,7 +5924,7 @@ Ngược lại với `s = "12345"`, `t = "12435"`: tới `t[2] = 4` (vị trí 3
 - [1433. Check If a String Can Break Another String](04-xu-ly-chuoi.md#p1433) (Greedy, Sorting, String)
 - [1520. Maximum Number of Non-Overlapping Substrings](04-xu-ly-chuoi.md#p1520) (Greedy, Sorting, String)
 - [1647. Minimum Deletions to Make Character Frequencies Unique](11-tham-lam.md#p1647) (Greedy, Sorting, String)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Greedy, Sorting, String)
 
 ---
 
@@ -7136,7 +7144,7 @@ Ví dụ `[1, 2, 3, 6]` và `[2, 3, 4, 5]`: so `1` với `2`, bỏ `1`; so `2` v
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Two Pointers)
 - [1346. Check If N and Its Double Exist](01-mang-va-bang-bam.md#p1346) (Array, Binary Search, Hash Table, Two Pointers)
 - [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Hash Table, Two Pointers)
-- [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
+- [2856. Minimum Array Length After Pair Removals](#p2856) (Array, Binary Search, Hash Table, Two Pointers)
 
 ---
 
@@ -7446,3 +7454,648 @@ flowchart TD
 - [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
 - [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)
 - [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](05-toan-va-bit.md#p1850) (Greedy, String, Two Pointers)
+
+---
+
+## <a id="p2824"></a>2824. Count Pairs Whose Sum is Less than Target
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/) · [Lời giải 4 ngôn ngữ](../../easy/2824-count-pairs-whose-sum-is-less-than-target/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên và một ngưỡng `target`. Đếm số cặp chỉ số `i < j` mà tổng hai phần tử **nhỏ hơn hẳn** `target`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp, O(n²). Với n nhỏ thì đủ, nhưng đây là dịp tốt để luyện một mẫu dùng mãi về sau.
+- **Quan sát 1:** đáp án chỉ phụ thuộc vào **tập giá trị** chứ không phụ thuộc vị trí: cặp `{i, j}` không có thứ tự, nên ta được phép **sắp xếp** mà không làm thay đổi số cặp.
+- **Quan sát 2:** trên mảng đã sắp xếp, đặt `lo` ở đầu nhỏ và `hi` ở đầu lớn.
+  - Nếu `a[lo] + a[hi] < target` thì `a[lo]` cộng với **bất kỳ** phần tử nào nằm giữa `lo` và `hi` cũng nhỏ hơn (vì các phần tử đó ≤ `a[hi]`). Vậy cả `hi - lo` cặp bắt đầu từ `lo` đều hợp lệ, đếm một lần rồi tăng `lo`.
+  - Ngược lại, `a[hi]` quá lớn ngay cả với phần tử nhỏ nhất còn lại, nên nó không ghép được với ai nữa: giảm `hi`.
+- Mỗi bước loại bỏ hẳn một phần tử, nên vòng lặp chạy O(n). Đây là kỹ thuật **đếm theo lô** bằng hai con trỏ: thay vì đếm từng cặp, ta đếm cả một dải cặp trong một bước.
+
+### Kiến thức cần có trước
+
+- Sắp xếp mảng và lý do được phép sắp xếp (bài toán không phụ thuộc thứ tự).
+- Hai con trỏ trên mảng đã sắp xếp, như [1. Two Sum](01-mang-va-bang-bam.md#p0001) (bản dùng con trỏ) và [167. Two Sum II - Input Array Is Sorted](#p0167).
+
+### Ý tưởng và sơ đồ
+
+Quyết định ở mỗi bước:
+
+```mermaid
+flowchart TD
+    S["lo = 0, hi = n - 1, count = 0"] --> Q{"lo < hi?"}
+    Q -- "Không" --> R(["Trả về count"])
+    Q -- "Có" --> C{"a[lo] + a[hi] < target?"}
+    C -- "Có" --> A["count += hi - lo<br/>lo = lo + 1"] --> Q
+    C -- "Không" --> B["hi = hi - 1"] --> Q
+```
+
+Lần theo `nums = [-1, 1, 2, 3, 1]`, `target = 2`, sau khi sắp xếp thành `[-1, 1, 1, 2, 3]`:
+
+```mermaid
+flowchart LR
+    T1["lo=0, hi=4<br/>-1+3=2, không nhỏ hơn<br/>hi=3"] --> T2["lo=0, hi=3<br/>-1+2=1 < 2<br/>count += 3"]
+    T2 --> T3["lo=1, hi=3<br/>1+2=3<br/>hi=2"]
+    T3 --> T4["lo=1, hi=2<br/>1+1=2<br/>hi=1"]
+    T4 --> T5(["lo = hi, dừng<br/>count = 3"])
+```
+
+Ở bước thứ hai, ba cặp `(-1,1)`, `(-1,1)`, `(-1,2)` được đếm cùng lúc.
+
+### Các bước giải
+
+1. Sắp xếp một bản sao của mảng.
+2. Khởi tạo `lo = 0`, `hi = n - 1`, `count = 0`.
+3. Trong khi `lo < hi`: nếu tổng nhỏ hơn `target` thì cộng `hi - lo` và tăng `lo`, ngược lại giảm `hi`.
+4. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp; phần quét chỉ O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp xếp (hoặc O(1) nếu được sắp xếp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Khi bài toán đếm cặp **không phụ thuộc vị trí**, hãy nghĩ ngay đến sắp xếp rồi hai con trỏ.
+- Mẫu "đếm `hi - lo` cặp một lần" là nền tảng cho các bài đếm cặp/bộ ba có tổng nhỏ hơn ngưỡng.
+- Chú ý dấu so sánh: "nhỏ hơn hẳn" (`<`) khác "không lớn hơn" (`<=`); sai dấu sẽ lệch đúng những cặp có tổng bằng `target`.
+- Một cách khác là với mỗi `i`, tìm nhị phân vị trí xa nhất hợp lệ: cũng O(n log n), hữu ích khi cần đếm theo khoảng `[lower, upper]`.
+
+### Bài nâng cao gợi ý
+
+- [2563. Count the Number of Fair Pairs](08-tim-kiem-nhi-phan.md#p2563): đếm cặp có tổng nằm trong một khoảng, dùng hiệu của hai lần đếm "nhỏ hơn ngưỡng".
+- [15. 3Sum](#p0015): mở rộng hai con trỏ lên bộ ba.
+- [16. 3Sum Closest](#p0016): bộ ba có tổng gần nhất, cùng cách di chuyển con trỏ.
+- [881. Boats to Save People](#p0881): ghép cặp nặng nhất với nhẹ nhất bằng hai con trỏ trên mảng đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p2825"></a>2825. Make String a Subsequence Using Cyclic Increments
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/make-string-a-subsequence-using-cyclic-increments/) · [Lời giải 4 ngôn ngữ](../../medium/2825-make-string-a-subsequence-using-cyclic-increments/)
+
+### Bài toán hỏi gì
+
+Có hai chuỗi chữ thường `str1` và `str2`. Được chọn một tập vị trí bất kỳ trong `str1` và tăng mỗi ký tự ở đó lên một nấc theo vòng (`a` thành `b`, ..., `z` thành `a`), **chỉ một lần**. Hỏi có thể khiến `str2` trở thành dãy con của `str1` không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập vị trí để tăng, 2^n khả năng: không thể.
+- **Quan sát 1:** vì được chọn tập vị trí tùy ý, mỗi ký tự `c` của `str1` thực chất là một "lá bài hai mặt": nó có thể đóng vai `c` hoặc `c + 1` (theo vòng), và lựa chọn ở vị trí này không ảnh hưởng vị trí khác. Thao tác chỉ làm một lần nên không có khả năng thứ ba.
+- **Quan sát 2:** bài trở thành kiểm tra dãy con, chỉ khác ở phép "khớp": `c` khớp với `w` nếu `w == c` hoặc `w == c + 1`.
+- Với kiểm tra dãy con, **tham lam** là tối ưu: quét `str1`, hễ ký tự hiện tại khớp được ký tự cần tìm tiếp theo của `str2` thì dùng ngay. Lý do: dùng sớm không bao giờ thiệt, vì mọi ký tự còn lại phía sau vẫn còn nguyên cho các ký tự sau của `str2` (lập luận đổi chỗ).
+- Lời giải chỉ là [392. Is Subsequence](#p0392) với một hàm khớp mới.
+
+### Kiến thức cần có trước
+
+- Kiểm tra dãy con bằng hai con trỏ.
+- Số học vòng trên bảng chữ cái: `(c - 'a' + 1) % 26`.
+
+### Ý tưởng và sơ đồ
+
+Mỗi ký tự của `str1` được xử lý như sau:
+
+```mermaid
+flowchart TD
+    A["Đọc c = str1[i]"] --> D{"j == len(str2)?"}
+    D -- "Có" --> OK(["Đã khớp hết: true"])
+    D -- "Không" --> M{"c == str2[j]<br/>hoặc next(c) == str2[j]?"}
+    M -- "Có" --> J["j = j + 1"] --> N["i = i + 1"]
+    M -- "Không" --> N
+```
+
+Lần theo `str1 = "zc"`, `str2 = "ad"`:
+
+```mermaid
+flowchart LR
+    S0["j=0, cần 'a'"] --> S1["'z': next('z') = 'a'<br/>khớp, j=1"]
+    S1 --> S2["'c': next('c') = 'd'<br/>khớp, j=2"]
+    S2 --> S3(["j = 2 = len(str2)<br/>true"])
+```
+
+Ký tự `z` vòng về `a` là điểm dễ quên nhất; dùng phép modulo 26 xử lý gọn.
+
+### Các bước giải
+
+1. Đặt `j = 0` (vị trí cần khớp trong `str2`).
+2. Duyệt từng ký tự `c` của `str1`; nếu `j` đã bằng độ dài `str2` thì dừng.
+3. Nếu `c` hoặc ký tự kế tiếp của `c` theo vòng bằng `str2[j]`, tăng `j`.
+4. Trả về `j == len(str2)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|str1|), mỗi ký tự xem một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác được áp **độc lập** cho từng vị trí, hãy biến nó thành một "tập giá trị khả dĩ" cho từng vị trí, rồi giải bài gốc với phép so khớp mở rộng.
+- Kiểm tra dãy con: tham lam khớp sớm nhất luôn đúng.
+- Cẩn thận phép vòng `z → a`.
+- Nếu `str2` dài hơn `str1`, đáp án chắc chắn là `false`; vòng lặp tự cho kết quả đó.
+
+### Bài nâng cao gợi ý
+
+- [392. Is Subsequence](#p0392): bài gốc kiểm tra dãy con.
+- [2486. Append Characters to String to Make Subsequence](11-tham-lam.md#p2486): dùng cùng phép khớp tham lam để đếm phần còn thiếu.
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792): kiểm tra dãy con cho nhiều chuỗi cùng lúc.
+- [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898): kết hợp kiểm tra dãy con với tìm kiếm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p2856"></a>2856. Minimum Array Length After Pair Removals
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, Binary Search, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-array-length-after-pair-removals/) · [Lời giải 4 ngôn ngữ](../../medium/2856-minimum-array-length-after-pair-removals/)
+
+### Bài toán hỏi gì
+
+Cho một mảng đã sắp xếp không giảm. Mỗi bước được xóa hai phần tử có giá trị khác nhau. Hỏi sau nhiều bước tùy ý, mảng ngắn nhất còn lại bao nhiêu phần tử.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng việc xóa, chọn cặp nào trước? Thử mọi cách là bùng nổ tổ hợp; tham lam mù quáng (xóa hai phần tử đầu khác nhau) dễ sai.
+- **Đặt câu hỏi đúng:** cái gì **ngăn cản** việc xóa? Chỉ có một thứ: hai phần tử bằng nhau không xóa chung được. Vậy kẻ gây khó là **giá trị xuất hiện nhiều nhất**, gọi số lần là `m`, độ dài mảng là `n`.
+- **Trường hợp 1, `2m > n`:** giá trị ấy chiếm hơn nửa mảng. Mỗi lần xóa lấy đi tối đa một bản sao của nó, và phải ghép với một phần tử khác. Chỉ có `n - m` phần tử khác, nên còn lại ít nhất `m - (n - m) = 2m - n` bản sao, và cách ghép mỗi phần tử khác với một bản sao đạt đúng con số ấy.
+- **Trường hợp 2, `2m <= n`:** không giá trị nào chiếm quá nửa. Ghép phần tử ở vị trí `i` với vị trí `i + n/2` trong mảng đã sắp xếp: nếu hai phần tử này bằng nhau thì giá trị đó phủ hơn nửa mảng, mâu thuẫn. Vậy xóa được hết nếu `n` chẵn, còn đúng 1 nếu `n` lẻ.
+- Đây là bài "tham lam" mà đáp án chỉ là một **công thức**: biết lý do vì sao là quan trọng hơn mô phỏng.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm (như [1. Two Sum](01-mang-va-bang-bam.md#p0001) dùng bảng băm để tra cứu).
+- Phần tử đa số (majority element), xem [169. Majority Element](01-mang-va-bang-bam.md#p0169).
+- Lập luận "đếm cặp": mỗi thao tác tiêu thụ được bao nhiêu của tài nguyên khan hiếm.
+
+### Ý tưởng và sơ đồ
+
+Hai ví dụ cho hai trường hợp:
+
+```mermaid
+flowchart LR
+    A["[1, 1, 1, 1, 2]<br/>n = 5, m = 4"] --> B{"2m > n?"}
+    B -- "8 > 5: có" --> C(["còn 2m - n = 3"])
+    D["[1, 2, 2, 3, 4]<br/>n = 5, m = 2"] --> E{"2m > n?"}
+    E -- "4 > 5: không" --> F(["còn n mod 2 = 1"])
+```
+
+Cách ghép "nửa trên với nửa dưới" khi không có đa số tuyệt đối, ví dụ `[1, 1, 2, 2, 3, 3]`:
+
+```mermaid
+flowchart LR
+    I0["vị trí 0: 1"] --- J0["vị trí 3: 2"]
+    I1["vị trí 1: 1"] --- J1["vị trí 4: 3"]
+    I2["vị trí 2: 2"] --- J2["vị trí 5: 3"]
+```
+
+Mỗi cặp có hai giá trị khác nhau, nên xóa được cả ba cặp.
+
+### Các bước giải
+
+1. Đếm tần suất từng giá trị, lấy `m` là tần suất lớn nhất.
+2. Nếu `2m > n` trả về `2m - n`.
+3. Ngược lại trả về `n % 2`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để đếm.
+- **Bộ nhớ:** O(n) cho bảng đếm; vì mảng đã sắp xếp nên có thể đếm theo từng đoạn liên tiếp với O(1) bộ nhớ.
+
+### Sau bài này bạn nên biết
+
+- Khi bài cho phép "xóa/ghép hai phần tử khác nhau", hãy nhìn vào **phần tử nhiều nhất**: nó quyết định giới hạn dưới.
+- Công thức `max(2m - n, n mod 2)` xuất hiện ở nhiều bài sắp xếp lại, ghép cặp, xếp lịch.
+- Chứng minh bằng cách ghép `i` với `i + n/2` trên mảng đã sắp xếp là một mẹo đẹp, dùng lại được.
+
+### Bài nâng cao gợi ý
+
+- [767. Reorganize String](11-tham-lam.md#p0767): sắp xếp lại chuỗi để không có hai ký tự kề nhau giống nhau; điều kiện khả thi cũng dựa vào ký tự nhiều nhất.
+- [1054. Distant Barcodes](11-tham-lam.md#p1054): cùng ý tưởng trên mảng số.
+- [621. Task Scheduler](11-tham-lam.md#p0621): tác vụ xuất hiện nhiều nhất quyết định thời gian tối thiểu.
+
+### Bài liên quan (cùng tag)
+
+- [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Counting, Hash Table, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Greedy, Two Pointers)
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Greedy, Hash Table)
+
+---
+
+## <a id="p2903"></a>2903. Find Indices With Index and Value Difference I
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/find-indices-with-index-and-value-difference-i/) · [Lời giải 4 ngôn ngữ](../../easy/2903-find-indices-with-index-and-value-difference-i/)
+
+### Bài toán hỏi gì
+
+Tìm hai chỉ số `i`, `j` (được trùng nhau nếu khoảng cách chỉ số yêu cầu là 0) cách nhau ít nhất `indexDifference` vị trí và có giá trị chênh nhau ít nhất `valueDifference`. Trả về một cặp bất kỳ, hoặc `[-1, -1]` nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** hai vòng lặp thử mọi cặp, O(n²). Với n ≤ 100 cách này đã qua, và đó là lời giải hoàn toàn hợp lý cho bài Easy.
+- **Nhưng hãy hỏi thêm:** khi cố định chỉ số sau `j`, ta có thật sự cần xét *mọi* `i` hợp lệ không? Ta chỉ cần biết **có tồn tại** `i` làm `|nums[i] - nums[j]|` đủ lớn. Hiệu tuyệt đối lớn nhất với `nums[j]` luôn đạt tại **giá trị nhỏ nhất hoặc lớn nhất** trong tập ứng viên.
+- Tập ứng viên của `j` là tiền tố `0..j - indexDifference`. Khi `j` tăng một, tiền tố chỉ **thêm đúng một phần tử**. Vậy chỉ cần duy trì chỉ số của min và max tiền tố, mỗi bước O(1): tổng O(n).
+- Cặp có `i > j` chỉ là cặp `(j, i)` viết ngược, nên chỉ xét ứng viên bên trái là đủ.
+- Lời giải O(n) này cũng giải luôn phần II (n tới 10⁵), nên học một lần dùng hai lần.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng với hai chỉ số cách nhau một khoảng cố định.
+- Min/max tiền tố, giống ý của [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121) (giữ giá nhỏ nhất đã gặp).
+- Tính chất: `max |a - x|` trên một tập đạt tại phần tử nhỏ nhất hoặc lớn nhất của tập.
+
+### Ý tưởng và sơ đồ
+
+Hai con trỏ chạy song song, luôn cách nhau đúng `indexDifference`: `i = j - indexDifference` vừa "gia nhập" tiền tố, còn `j` là chỉ số đang thử.
+
+Ví dụ `nums = [5, 1, 4, 1]`, `indexDifference = 2`, `valueDifference = 4`:
+
+```mermaid
+flowchart LR
+    S["j = 2, i = 0 vào tiền tố<br/>tiền tố: 5<br/>lo = hi = 0"] --> C1{"4 - 5 ≥ 4?<br/>5 - 4 ≥ 4?"}
+    C1 -- "Không" --> T["j = 3, i = 1 vào tiền tố<br/>tiền tố: 5, 1<br/>lo = 1, hi = 0"]
+    T --> C2{"1 - 1 ≥ 4? Không<br/>5 - 1 ≥ 4? Có"}
+    C2 --> R(["Trả về [0, 3]"])
+```
+
+Mỗi bước chỉ có hai phép so sánh:
+
+```mermaid
+flowchart TD
+    A["Thêm nums[i] vào tiền tố,<br/>cập nhật lo, hi"] --> B{"nums[j] - nums[lo] ≥ valueDifference?"}
+    B -- "Có" --> R1(["Trả về [lo, j]"])
+    B -- "Không" --> C{"nums[hi] - nums[j] ≥ valueDifference?"}
+    C -- "Có" --> R2(["Trả về [hi, j]"])
+    C -- "Không" --> N["j tăng 1"] --> A
+```
+
+### Các bước giải
+
+1. Đặt `lo = hi = 0`.
+2. Với `j` từ `indexDifference` tới n − 1: đặt `i = j - indexDifference`; nếu `nums[i]` nhỏ hơn `nums[lo]` thì `lo = i`, lớn hơn `nums[hi]` thì `hi = i`.
+3. Nếu `nums[j] - nums[lo] >= valueDifference` trả về `[lo, j]`; nếu `nums[hi] - nums[j] >= valueDifference` trả về `[hi, j]`.
+4. Hết vòng lặp thì trả về `[-1, -1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số được thêm vào tiền tố đúng một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cửa sổ chỉ lớn lên"**: khi tập ứng viên của `j` là tiền tố chỉ thêm phần tử, giữ min/max chạy thay vì quét lại.
+- Hỏi "có tồn tại không" thường chỉ cần **phần tử cực trị**, không cần duyệt hết.
+- Trường hợp `indexDifference = 0`: `i = j` hợp lệ, và với `valueDifference = 0` thì `[0, 0]` đã là đáp án; vòng lặp trên tự xử lý đúng.
+- Trong C#, phép trừ hai `int` có thể tràn khi giá trị lớn; ép sang `long` cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [2905. Find Indices With Index and Value Difference II](#p2905): cùng bài với n tới 10⁵, lúc này O(n²) không còn qua.
+- [2817. Minimum Absolute Difference Between Elements With Constraint](18-mang-cong-don-va-cay-fenwick.md#p2817): cũng ràng buộc khoảng cách chỉ số, nhưng tìm hiệu **nhỏ nhất**, cần tập có thứ tự thay vì min/max.
+- [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): min tiền tố chạy, ý tưởng gốc của bài này.
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220): kết hợp ràng buộc chỉ số và giá trị theo chiều ngược lại (hiệu phải nhỏ).
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p2905"></a>2905. Find Indices With Index and Value Difference II
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/find-indices-with-index-and-value-difference-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2905-find-indices-with-index-and-value-difference-ii/)
+
+### Bài toán hỏi gì
+
+Giống phần I nhưng mảng dài tới 10⁵: tìm hai chỉ số cách nhau ít nhất `indexDifference` và có giá trị chênh ít nhất `valueDifference`, hoặc trả về `[-1, -1]` nếu không tồn tại. Đáp án nào hợp lệ cũng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp như phần I, O(n²) ≈ 10¹⁰ phép: quá chậm. Phải làm trong một lượt.
+- **Đổi góc nhìn:** cố định chỉ số **sau** `j`. Các chỉ số trước hợp lệ là tiền tố `0..j - indexDifference`. Ta không cần biết *tất cả* chúng, chỉ cần biết liệu **một** trong số đó có đủ xa về giá trị.
+- **Quan sát then chốt:** với `x = nums[j]` cố định, `|nums[i] - x|` lớn nhất khi `nums[i]` là **nhỏ nhất** hoặc **lớn nhất** của tiền tố. Nếu cả hai đều không đủ xa thì không phần tử nào trong tiền tố đủ xa.
+- Tiền tố chỉ **thêm một phần tử mỗi bước** (khi `j` tăng, `j - indexDifference` cũng tăng), nên min và max cập nhật O(1). Không cần cấu trúc phức tạp như heap hay deque, vì phần tử không bao giờ rời khỏi tập.
+- Ta lưu **chỉ số** của min/max chứ không chỉ giá trị, vì đề hỏi chỉ số.
+
+### Kiến thức cần có trước
+
+- Phần I: [2903. Find Indices With Index and Value Difference I](#p2903).
+- Min/max tiền tố chạy như ở [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121).
+- Phân biệt cửa sổ **chỉ lớn lên** (đủ dùng biến) với cửa sổ **trượt** (cần deque đơn điệu, xem [239. Sliding Window Maximum](03-cua-so-truot.md#p0239)).
+
+### Ý tưởng và sơ đồ
+
+Hình dung hai con trỏ cách nhau cố định: `i` đi trước "nạp" phần tử vào tiền tố, `j` theo sau `indexDifference` bước và so với hai cực trị.
+
+```mermaid
+flowchart LR
+    P["Tiền tố 0..i<br/>(chỉ lớn lên)"] --> M["lo: chỉ số giá trị nhỏ nhất<br/>hi: chỉ số giá trị lớn nhất"]
+    M --> J["So nums[j] với<br/>nums[lo] và nums[hi]"]
+    J -- "đủ xa" --> R(["Trả về cặp"])
+    J -- "chưa đủ" --> NX["i, j cùng tăng 1"] --> P
+```
+
+Ví dụ `nums = [4, 9, 2, 8, 1]`, `indexDifference = 4`, `valueDifference = 3`: chỉ có một cặp được phép là `(0, 4)`.
+
+```mermaid
+flowchart TD
+    A["j = 4, i = 0 vào tiền tố<br/>lo = hi = 0 (giá trị 4)"] --> B{"nums[4] - nums[lo] = 1 - 4 ≥ 3?"}
+    B -- "Không" --> C{"nums[hi] - nums[4] = 4 - 1 ≥ 3?"}
+    C -- "Có" --> R(["Trả về [0, 4]"])
+```
+
+### Các bước giải
+
+1. `lo = hi = 0`.
+2. Cho `j` chạy từ `indexDifference` tới n − 1, với `i = j - indexDifference`: cập nhật `lo` nếu `nums[i] < nums[lo]`, `hi` nếu `nums[i] > nums[hi]`.
+3. Nếu `nums[j] - nums[lo] >= valueDifference` trả về `[lo, j]`.
+4. Nếu `nums[hi] - nums[j] >= valueDifference` trả về `[hi, j]`.
+5. Hết vòng thì trả về `[-1, -1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử vào tiền tố một lần, mỗi `j` hai phép so sánh.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài toán "tồn tại cặp có hiệu **đủ lớn**" quy về **cực trị**; bài "hiệu **đủ nhỏ**" thì không, khi đó cần tập có thứ tự hoặc chia xô.
+- Khi tập ứng viên chỉ lớn lên, hai biến min/max là đủ; khi phần tử còn bị **loại ra**, mới cần deque đơn điệu.
+- `indexDifference` có thể lớn hơn n: vòng lặp không chạy và đáp án là `[-1, -1]`.
+- Giá trị tới 10⁹: trong C# nên ép `long` trước khi trừ để tránh tràn khi mở rộng đề.
+
+### Bài nâng cao gợi ý
+
+- [2817. Minimum Absolute Difference Between Elements With Constraint](18-mang-cong-don-va-cay-fenwick.md#p2817): cùng ràng buộc chỉ số nhưng tìm hiệu nhỏ nhất, cần tập có thứ tự (tìm phần tử gần nhất).
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438): cửa sổ trượt thật sự, giữ min/max bằng hai deque đơn điệu.
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220): tồn tại cặp gần về chỉ số và gần về giá trị, giải bằng chia xô.
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239): nền tảng deque đơn điệu khi phần tử rời cửa sổ.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p2938"></a>2938. Separate Black and White Balls
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/separate-black-and-white-balls/) · [Lời giải 4 ngôn ngữ](../../medium/2938-separate-black-and-white-balls/)
+
+### Bài toán hỏi gì
+
+Một chuỗi nhị phân mô tả hàng bi: `1` là bi đen, `0` là bi trắng. Mỗi bước đổi chỗ hai bi **kề nhau**. Tìm số bước ít nhất để mọi bi trắng dồn sang trái và mọi bi đen dồn sang phải.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng như sắp xếp nổi bọt, đổi chỗ mỗi khi thấy `10`. Đúng nhưng O(n²) bước với chuỗi dài tới 10⁵.
+- **Đếm thay vì mô phỏng:** trạng thái đích là `00...011...1`. Thứ "sai" duy nhất là một cặp (bi đen ở trước, bi trắng ở sau), gọi là một **nghịch thế**.
+- **Mỗi bước sửa đúng một nghịch thế:** đổi chỗ một cặp kề `10` thành `01` làm giảm số nghịch thế đúng 1, và không bước nào giảm được nhiều hơn 1. Nên số bước tối thiểu **bằng** số nghịch thế.
+- **Đếm nghịch thế trong một lượt:** mỗi bi trắng phải "vượt qua" mọi bi đen đứng trước nó. Đi từ trái sang phải, giữ biến `ones` đếm số bi đen đã gặp; gặp `0` thì cộng `ones` vào đáp án.
+- **Tràn số:** chuỗi `1...10...0` với 5·10⁴ mỗi loại cho 2,5·10⁹ bước, vượt `int`; dùng `long` trong C#.
+
+### Kiến thức cần có trước
+
+- Khái niệm nghịch thế và sắp xếp nổi bọt.
+- Đếm cộng dồn trong một lượt duyệt.
+
+### Ý tưởng và sơ đồ
+
+Mỗi bước của vòng lặp:
+
+```mermaid
+flowchart TD
+    A["Đọc ký tự c"] --> Q{"c = 1 ?"}
+    Q -- "Có" --> O["ones = ones + 1"]
+    Q -- "Không" --> S["steps = steps + ones<br/>(bi trắng vượt qua mọi bi đen trước nó)"]
+    O --> N["Ký tự tiếp theo"]
+    S --> N
+```
+
+Lần theo `"100"`:
+
+```mermaid
+flowchart LR
+    A["'1': ones = 1"] --> B["'0': steps = 1"]
+    B --> C["'0': steps = 2"]
+    C --> R(["Đáp án 2: 100 → 010 → 001"])
+```
+
+### Các bước giải
+
+1. `ones = 0`, `steps = 0`.
+2. Duyệt chuỗi: gặp `1` tăng `ones`; gặp `0` cộng `ones` vào `steps`.
+3. Trả về `steps`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Số lần đổi chỗ kề nhau tối thiểu để sắp xếp = số nghịch thế.** Với mảng nhị phân, đếm nghịch thế chỉ cần một biến đếm; với mảng tổng quát cần merge sort hoặc cây Fenwick.
+- Có thể đếm theo góc nhìn ngược lại: mỗi bi đen phải đi qua mọi bi trắng phía sau nó; hai cách cho cùng kết quả.
+- Luôn ước lượng giá trị lớn nhất của đáp án để chọn kiểu số.
+
+### Bài nâng cao gợi ý
+
+- [75. Sort Colors](#p0075): sắp xếp mảng ba giá trị tại chỗ, cùng chủ đề phân hoạch.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế cho từng phần tử với mảng tổng quát.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp kiểu nghịch thế có điều kiện, dùng merge sort.
+
+### Bài liên quan (cùng tag)
+
+- [680. Valid Palindrome II](#p0680) (Greedy, String, Two Pointers)
+- [763. Partition Labels](11-tham-lam.md#p0763) (Greedy, String, Two Pointers)
+- [942. DI String Match](#p0942) (Greedy, String, Two Pointers)
+- [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Greedy, String, Two Pointers)
+- [1754. Largest Merge Of Two Strings](04-xu-ly-chuoi.md#p1754) (Greedy, String, Two Pointers)
+- [1850. Minimum Adjacent Swaps to Reach the Kth Smallest Number](05-toan-va-bit.md#p1850) (Greedy, String, Two Pointers)
+
+---
+
+## <a id="p2970"></a>2970. Count the Number of Incremovable Subarrays I
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-incremovable-subarrays-i/) · [Lời giải 4 ngôn ngữ](../../easy/2970-count-the-number-of-incremovable-subarrays-i/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con liên tiếp (khác rỗng) mà khi xóa đi, phần còn lại của mảng (có thể rỗng) tăng nghiêm ngặt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mảng ở bài này rất nhỏ, nên thử mọi cặp `(l, r)`, xóa rồi kiểm tra phần còn lại: O(n³), vẫn qua. Đây là lời giải hợp lý cho phiên bản dễ, nhưng hãy dùng bài này để luyện cách nghĩ cho phiên bản khó ([2972. Count the Number of Incremovable Subarrays II](#p2972)).
+- **Mổ xẻ điều kiện:** xóa `nums[l..r]` thì còn lại **tiền tố** `nums[0..l-1]` và **hậu tố** `nums[r+1..]`. Phần còn lại tăng khi và chỉ khi: tiền tố tăng, hậu tố tăng, và phần tử cuối tiền tố nhỏ hơn phần tử đầu hậu tố.
+- Từ đó, chỉ **tiền tố tăng dài nhất** và **hậu tố tăng dài nhất** là quan trọng. Gọi `i` là chỉ số cuối của tiền tố tăng dài nhất.
+- Trường hợp đặc biệt: nếu cả mảng đã tăng (`i = n-1`), xóa bất kỳ mảng con nào cũng được, đáp án là `n(n+1)/2`.
+- Ngược lại, cố định điểm bắt đầu hậu tố `j` (hoặc không giữ hậu tố nào). Các `l` hợp lệ là `0..i'+1` với `i'` là vị trí cuối trong tiền tố có giá trị nhỏ hơn `nums[j]`. Khi `j` lùi sang trái, `nums[j]` nhỏ đi, nên `i'` cũng chỉ lùi: **hai con trỏ** cùng đi một chiều.
+
+### Kiến thức cần có trước
+
+- Tiền tố/hậu tố tăng dài nhất.
+- Kỹ thuật hai con trỏ đơn điệu.
+- Đếm theo một đầu mút cố định (như [2962. Count Subarrays Where Max Element Appears at Least K Times](03-cua-so-truot.md#p2962)).
+
+### Ý tưởng và sơ đồ
+
+Phần bị xóa nằm giữa một tiền tố tăng và một hậu tố tăng:
+
+```mermaid
+flowchart LR
+    P["Tiền tố tăng<br/>nums[0..l-1]"] --> X["Bị xóa<br/>nums[l..r]"] --> S["Hậu tố tăng<br/>nums[r+1..]"]
+    P -. "phần tử cuối < phần tử đầu" .-> S
+```
+
+Lần theo `nums = [6, 5, 7, 8]` (tiền tố tăng chỉ là `[6]`, `i = 0`):
+
+```mermaid
+flowchart TD
+    A["Không giữ hậu tố: l ∈ {0, 1}<br/>+2, tổng 2"] --> B["j=3 (8): 6 < 8, i giữ 0<br/>+2, tổng 4"]
+    B --> C["j=2 (7): 6 < 7<br/>+2, tổng 6"]
+    C --> D["j=1 (5): 6 ≥ 5, i lùi về -1<br/>+1, tổng 7"]
+    D --> R(["nums[0] ≥ nums[1]: dừng, đáp án 7"])
+```
+
+### Các bước giải
+
+1. Tìm `i` là chỉ số cuối của tiền tố tăng dài nhất; nếu `i = n-1` trả về `n(n+1)/2`.
+2. Khởi tạo `total = i + 2` (trường hợp xóa đến hết mảng).
+3. Cho `j` chạy từ `n-1` lùi dần: lùi `i` khi `i ≥ 0` và `nums[i] ≥ nums[j]`; cộng `i + 2`; dừng khi `nums[j-1] ≥ nums[j]`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai con trỏ đều chỉ đi một chiều.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi "xóa một đoạn giữa", hãy nghĩ theo **tiền tố + hậu tố** còn lại.
+- Kể cả với bài dễ cho phép vét cạn, luyện lời giải tuyến tính giúp bạn giải được phiên bản khó gần như miễn phí.
+- Nhớ các trường hợp biên: phần còn lại rỗng vẫn được tính là tăng; cả mảng đã tăng là trường hợp riêng.
+
+### Bài nâng cao gợi ý
+
+- [2972. Count the Number of Incremovable Subarrays II](#p2972): cùng bài với n tới 10^5, bắt buộc O(n) hoặc O(n log n).
+- [1574. Shortest Subarray to be Removed to Make Array Sorted](#p1574): cùng khung tiền tố/hậu tố, nhưng tìm đoạn xóa ngắn nhất.
+- [665. Non-decreasing Array](11-tham-lam.md#p0665): được sửa tối đa một phần tử để mảng không giảm.
+
+### Bài liên quan (cùng tag)
+
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Enumeration, Two Pointers)
+- [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
+- [287. Find the Duplicate Number](#p0287) (Array, Binary Search, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
+
+---
+
+## <a id="p2972"></a>2972. Count the Number of Incremovable Subarrays II
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-incremovable-subarrays-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2972-count-the-number-of-incremovable-subarrays-ii/)
+
+### Bài toán hỏi gì
+
+Giống [2970. Count the Number of Incremovable Subarrays I](#p2970) nhưng mảng lớn hơn nhiều: đếm số mảng con liên tiếp khác rỗng mà khi xóa đi thì phần còn lại (có thể rỗng) tăng nghiêm ngặt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** có O(n²) cách chọn đoạn xóa, với n tới 10^5 là quá nhiều; mỗi cách còn phải kiểm tra O(n).
+- **Câu hỏi then chốt:** phần còn lại gồm những gì? Đúng hai mảnh: tiền tố `nums[0..l-1]` và hậu tố `nums[r+1..]`. Điều kiện tăng tách thành ba ý độc lập: tiền tố tăng, hậu tố tăng, và chỗ nối giữa chúng tăng.
+- Ý thứ nhất nghĩa là `l - 1` không vượt quá cuối tiền tố tăng dài nhất (`l ≤ i + 1`). Ý thứ hai nghĩa là `r + 1` nằm trong hậu tố tăng dài nhất. Bài toán hai chiều `(l, r)` thu về: **chọn điểm đầu hậu tố `j`**, đếm số `l` thỏa chỗ nối.
+- Với `j` cố định, các `l` hợp lệ là `0..p+1`, trong đó `p` là chỉ số cuối của tiền tố có `nums[p] < nums[j]`. Vì tiền tố tăng, `p` tìm được bằng **tìm kiếm nhị phân**: O(n log n).
+- **Tinh chỉnh:** duyệt `j` từ phải sang trái thì `nums[j]` giảm dần, nên `p` chỉ lùi. Thay tìm kiếm nhị phân bằng một con trỏ đi lùi: tổng chỉ O(n).
+- Đáp án có thể tới khoảng 5·10^9, vượt 32 bit.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên dãy tăng.
+- Hai con trỏ đơn điệu (khi một con trỏ chỉ đi một chiều theo con trỏ kia).
+- Lời giải bài [2970. Count the Number of Incremovable Subarrays I](#p2970).
+
+### Ý tưởng và sơ đồ
+
+Từ bài toán hai biến về bài toán một biến:
+
+```mermaid
+flowchart TD
+    A["Chọn đoạn xóa (l, r): O(n²) cặp"] --> B["Phần còn lại = tiền tố + hậu tố"]
+    B --> C["Cố định đầu hậu tố j<br/>(hoặc không có hậu tố)"]
+    C --> D["Đếm l hợp lệ: 0..p+1<br/>p = vị trí cuối có nums[p] < nums[j]"]
+    D --> E{"Tìm p thế nào?"}
+    E -- "Tìm kiếm nhị phân" --> F(["O(n log n)"])
+    E -- "Con trỏ đi lùi theo j" --> G(["O(n)"])
+```
+
+Lần theo `nums = [1, 3, 2, 4, 6, 5, 7]`: tiền tố tăng là `[1, 3]` (`i = 1`), hậu tố tăng là `[5, 7]`.
+
+```mermaid
+flowchart LR
+    S["Không hậu tố<br/>+3"] --> J6["j=6 (7)<br/>p=1, +3"]
+    J6 --> J5["j=5 (5)<br/>p=1, +3"]
+    J5 --> X(["6 ≥ 5: dừng<br/>tổng 9"])
+```
+
+### Các bước giải
+
+1. Tìm `i` cuối tiền tố tăng dài nhất; nếu `i = n-1` trả về `n(n+1)/2` (64 bit).
+2. `total = i + 2` cho các lần xóa đến hết mảng.
+3. Với `j = n-1, n-2, ...`: lùi `i` khi `i ≥ 0` và `nums[i] ≥ nums[j]`; cộng `i + 2`; dừng khi `nums[j-1] ≥ nums[j]`.
+4. Trả về `total`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): `i` và `j` mỗi con trỏ đi tối đa n bước.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đếm cặp `(l, r)` thường quy về "cố định một đầu, đếm đầu kia"; nếu đầu kia đơn điệu theo đầu này thì dùng hai con trỏ.
+- Tìm kiếm nhị phân là bước trung gian tốt; khi thấy truy vấn đơn điệu, thay bằng con trỏ để bỏ thừa số log.
+- Cẩn thận ranh giới: `l ≤ r` luôn đúng vì đoạn giữa hai phần tăng bắt buộc chứa chỗ "gãy" của mảng.
+
+### Bài nâng cao gợi ý
+
+- [1574. Shortest Subarray to be Removed to Make Array Sorted](#p1574): cùng khung tiền tố/hậu tố, tìm đoạn xóa ngắn nhất.
+- [581. Shortest Unsorted Continuous Subarray](#p0581): tìm đoạn ngắn nhất cần sắp xếp lại để cả mảng có thứ tự.
+- [2970. Count the Number of Incremovable Subarrays I](#p2970): phiên bản nhỏ để kiểm chứng bằng vét cạn.
+
+### Bài liên quan (cùng tag)
+
+- [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
+- [287. Find the Duplicate Number](#p0287) (Array, Binary Search, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Two Pointers)
