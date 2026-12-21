@@ -1,0 +1,8 @@
+{
+  "id": 2968,
+  "title": "Apply Operations to Maximize Frequency Score",
+  "slug": "apply-operations-to-maximize-frequency-score",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Sliding Window", "Sorting", "Prefix Sum"],
+  "technique": "Sort, then sliding window with median cost from prefix sums"
+}

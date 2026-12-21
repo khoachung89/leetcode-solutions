@@ -1,0 +1,8 @@
+{
+  "id": 2972,
+  "title": "Count the Number of Incremovable Subarrays II",
+  "slug": "count-the-number-of-incremovable-subarrays-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Two Pointers", "Binary Search"],
+  "technique": "Increasing prefix and suffix with two pointers"
+}

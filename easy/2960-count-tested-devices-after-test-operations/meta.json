@@ -1,0 +1,8 @@
+{
+  "id": 2960,
+  "title": "Count Tested Devices After Test Operations",
+  "slug": "count-tested-devices-after-test-operations",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation", "Counting"],
+  "technique": "Lazy decrement: compare each value with the tested count"
+}

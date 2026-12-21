@@ -1,0 +1,8 @@
+{
+  "id": 2965,
+  "title": "Find Missing and Repeated Values",
+  "slug": "find-missing-and-repeated-values",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Math", "Matrix"],
+  "technique": "Counting array over 1..n^2"
+}

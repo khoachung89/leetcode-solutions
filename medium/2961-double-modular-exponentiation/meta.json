@@ -1,0 +1,8 @@
+{
+  "id": 2961,
+  "title": "Double Modular Exponentiation",
+  "slug": "double-modular-exponentiation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Simulation"],
+  "technique": "Fast modular exponentiation, applied twice"
+}
