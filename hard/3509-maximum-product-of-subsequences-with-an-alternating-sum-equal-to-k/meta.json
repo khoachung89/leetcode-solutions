@@ -1,0 +1,8 @@
+{
+  "id": 3509,
+  "title": "Maximum Product of Subsequences With an Alternating Sum Equal to K",
+  "slug": "maximum-product-of-subsequences-with-an-alternating-sum-equal-to-k",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Dynamic Programming"],
+  "technique": "DP over (alternating sum, parity, capped product) states"
+}

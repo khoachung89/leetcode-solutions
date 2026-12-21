@@ -1,0 +1,8 @@
+{
+  "id": 3508,
+  "title": "Implement Router",
+  "slug": "implement-router",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Design", "Queue", "Ordered Set"],
+  "technique": "Queue + per-destination timestamp lists with binary search"
+}

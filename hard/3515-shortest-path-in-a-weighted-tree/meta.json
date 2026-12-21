@@ -1,0 +1,8 @@
+{
+  "id": 3515,
+  "title": "Shortest Path in a Weighted Tree",
+  "slug": "shortest-path-in-a-weighted-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "Tree", "Depth-First Search", "Binary Indexed Tree", "Segment Tree"],
+  "technique": "Euler tour + Fenwick tree (range add, point query)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3510,
+  "title": "Minimum Pair Removal to Sort Array II",
+  "slug": "minimum-pair-removal-to-sort-array-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Linked List", "Heap (Priority Queue)", "Simulation", "Doubly-Linked List", "Ordered Set"],
+  "technique": "Doubly linked list + lazy min-heap, counting inverted neighbours"
+}

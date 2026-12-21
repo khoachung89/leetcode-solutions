@@ -1,0 +1,8 @@
+{
+  "id": 3517,
+  "title": "Smallest Palindromic Rearrangement I",
+  "slug": "smallest-palindromic-rearrangement-i",
+  "difficulty": "Medium",
+  "tags": ["String", "Sorting", "Counting Sort"],
+  "technique": "Counting sort of the first half"
+}

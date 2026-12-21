@@ -1,0 +1,8 @@
+{
+  "id": 3518,
+  "title": "Smallest Palindromic Rearrangement II",
+  "slug": "smallest-palindromic-rearrangement-ii",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "Math", "String", "Combinatorics", "Counting"],
+  "technique": "Rank unranking with capped multinomial counts"
+}

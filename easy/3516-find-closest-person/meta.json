@@ -1,0 +1,8 @@
+{
+  "id": 3516,
+  "title": "Find Closest Person",
+  "slug": "find-closest-person",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Compare absolute distances"
+}
