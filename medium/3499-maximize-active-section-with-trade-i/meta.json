@@ -1,0 +1,8 @@
+{
+  "id": 3499,
+  "title": "Maximize Active Section with Trade I",
+  "slug": "maximize-active-section-with-trade-i",
+  "difficulty": "Medium",
+  "tags": ["String", "Enumeration"],
+  "technique": "Run-length encoding, best adjacent pair of zero runs"
+}

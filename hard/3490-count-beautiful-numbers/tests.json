@@ -1,0 +1,13 @@
+{
+  "function": "beautifulNumbers",
+  "cases": [
+    {"input": [10, 20], "output": 2},
+    {"input": [1, 15], "output": 10},
+    {"input": [1, 1], "output": 1},
+    {"input": [99, 101], "output": 2},
+    {"input": [1, 1000], "output": 334},
+    {"input": [12345, 67890], "output": 26696},
+    {"input": [1, 999999999], "output": 670349658},
+    {"input": [123456789, 987654321], "output": 581119317}
+  ]
+}

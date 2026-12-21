@@ -1,0 +1,8 @@
+{
+  "id": 3500,
+  "title": "Minimum Cost to Divide Array Into Subarrays",
+  "slug": "minimum-cost-to-divide-array-into-subarrays",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum", "Li Chao Tree"],
+  "technique": "Partition DP with suffix-sum rewrite of the index term"
+}

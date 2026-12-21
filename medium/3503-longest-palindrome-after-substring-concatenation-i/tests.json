@@ -1,0 +1,15 @@
+{
+  "function": "longestPalindrome",
+  "cases": [
+    {"input": ["a", "a"], "output": 2},
+    {"input": ["abc", "def"], "output": 1},
+    {"input": ["b", "aaaa"], "output": 4},
+    {"input": ["abcde", "ecdba"], "output": 5},
+    {"input": ["abba", "x"], "output": 4},
+    {"input": ["x", "racecar"], "output": 7},
+    {"input": ["abcxyz", "zyxcba"], "output": 12},
+    {"input": ["aab", "baa"], "output": 6},
+    {"input": ["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz", "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"], "output": 60},
+    {"input": ["abcdefghijklmnopqrstuvwxyzabcd", "dcbazyxwvutsrqponmlkjihgfedcba"], "output": 60}
+  ]
+}

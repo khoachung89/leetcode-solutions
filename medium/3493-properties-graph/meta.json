@@ -1,0 +1,8 @@
+{
+  "id": 3493,
+  "title": "Properties Graph",
+  "slug": "properties-graph",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Depth-First Search", "Breadth-First Search", "Union-Find", "Graph Theory"],
+  "technique": "Distinct-value sets + union-find"
+}

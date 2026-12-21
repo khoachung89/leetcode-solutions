@@ -1,0 +1,8 @@
+{
+  "id": 3502,
+  "title": "Minimum Cost to Reach Every Position",
+  "slug": "minimum-cost-to-reach-every-position",
+  "difficulty": "Easy",
+  "tags": ["Array"],
+  "technique": "Running prefix minimum"
+}

@@ -1,0 +1,11 @@
+{
+  "function": "reverseDegree",
+  "cases": [
+    {"input": ["abc"], "output": 148},
+    {"input": ["zaza"], "output": 160},
+    {"input": ["a"], "output": 26},
+    {"input": ["z"], "output": 1},
+    {"input": ["zzzz"], "output": 10},
+    {"input": ["mn"], "output": 40}
+  ]
+}
