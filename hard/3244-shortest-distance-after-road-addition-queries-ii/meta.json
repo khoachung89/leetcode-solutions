@@ -1,0 +1,8 @@
+{
+  "id": 3244,
+  "title": "Shortest Distance After Road Addition Queries II",
+  "slug": "shortest-distance-after-road-addition-queries-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Graph Theory", "Ordered Set"],
+  "technique": "Next-pointer chain; each new road deletes the cities it skips"
+}

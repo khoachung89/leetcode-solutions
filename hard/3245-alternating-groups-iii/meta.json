@@ -1,0 +1,8 @@
+{
+  "id": 3245,
+  "title": "Alternating Groups III",
+  "slug": "alternating-groups-iii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Indexed Tree", "Ordered Set"],
+  "technique": "Fenwick trees over break positions and over run lengths"
+}

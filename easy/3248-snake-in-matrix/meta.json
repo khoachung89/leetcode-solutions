@@ -1,0 +1,8 @@
+{
+  "id": 3248,
+  "title": "Snake in Matrix",
+  "slug": "snake-in-matrix",
+  "difficulty": "Easy",
+  "tags": ["Array", "String", "Simulation"],
+  "technique": "Simulate row and column moves"
+}
