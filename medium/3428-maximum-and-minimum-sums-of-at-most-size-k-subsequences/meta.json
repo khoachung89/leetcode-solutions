@@ -1,0 +1,8 @@
+{
+  "id": 3428,
+  "title": "Maximum and Minimum Sums of at Most Size K Subsequences",
+  "slug": "maximum-and-minimum-sums-of-at-most-size-k-subsequences",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Dynamic Programming", "Sorting", "Combinatorics"],
+  "technique": "Sort and count each element's contribution with binomials"
+}

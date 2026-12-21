@@ -1,0 +1,11 @@
+{
+  "function": "maxAdjacentDistance",
+  "cases": [
+    {"input": [[1, 2, 4]], "output": 3},
+    {"input": [[-5, -10, -5]], "output": 5},
+    {"input": [[7, 7]], "output": 0},
+    {"input": [[-100, 100]], "output": 200},
+    {"input": [[1, 2, 3, 4, 10]], "output": 9},
+    {"input": [[3, 3, 3, 3, 3]], "output": 0}
+  ]
+}

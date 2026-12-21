@@ -1,0 +1,12 @@
+{
+  "function": "countMentions",
+  "cases": [
+    {"input": [2, [["MESSAGE", "10", "id1 id0"], ["OFFLINE", "11", "0"], ["MESSAGE", "71", "HERE"]]], "output": [2, 2]},
+    {"input": [2, [["MESSAGE", "10", "id1 id0"], ["OFFLINE", "11", "0"], ["MESSAGE", "12", "ALL"]]], "output": [2, 2]},
+    {"input": [2, [["OFFLINE", "10", "0"], ["MESSAGE", "12", "HERE"]]], "output": [0, 1]},
+    {"input": [1, [["MESSAGE", "5", "id0 id0 id0"]]], "output": [3]},
+    {"input": [3, [["MESSAGE", "20", "HERE"], ["OFFLINE", "20", "1"], ["OFFLINE", "5", "2"]]], "output": [1, 0, 0]},
+    {"input": [2, [["OFFLINE", "1", "1"], ["MESSAGE", "60", "HERE"], ["MESSAGE", "61", "HERE"]]], "output": [2, 1]},
+    {"input": [3, [["OFFLINE", "3", "0"], ["OFFLINE", "3", "1"], ["MESSAGE", "3", "ALL"], ["MESSAGE", "4", "id2"]]], "output": [1, 1, 2]}
+  ]
+}

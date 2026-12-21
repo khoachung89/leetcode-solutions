@@ -1,0 +1,8 @@
+{
+  "id": 3435,
+  "title": "Frequencies of Shortest Supersequences",
+  "slug": "frequencies-of-shortest-supersequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Bit Manipulation", "Graph Theory", "Topological Sort", "Enumeration"],
+  "technique": "Bitmask DP for largest acyclic letter sets"
+}

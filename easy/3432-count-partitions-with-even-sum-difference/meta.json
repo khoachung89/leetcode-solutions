@@ -1,0 +1,8 @@
+{
+  "id": 3432,
+  "title": "Count Partitions with Even Sum Difference",
+  "slug": "count-partitions-with-even-sum-difference",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Prefix Sum"],
+  "technique": "Parity of the total sum"
+}
