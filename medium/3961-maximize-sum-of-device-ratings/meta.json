@@ -1,0 +1,8 @@
+{
+  "id": 3961,
+  "title": "Maximize Sum of Device Ratings",
+  "slug": "maximize-sum-of-device-ratings",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Matrix"],
+  "technique": "Greedy exchange argument with a single sink device"
+}

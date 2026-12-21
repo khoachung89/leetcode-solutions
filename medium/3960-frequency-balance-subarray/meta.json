@@ -1,0 +1,8 @@
+{
+  "id": 3960,
+  "title": "Frequency Balance Subarray",
+  "slug": "frequency-balance-subarray",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Enumerate starts with frequency-of-frequency counts"
+}

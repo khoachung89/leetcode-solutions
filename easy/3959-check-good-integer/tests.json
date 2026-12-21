@@ -1,0 +1,13 @@
+{
+  "function": "checkGoodInteger",
+  "cases": [
+    {"input": [1000], "output": false},
+    {"input": [19], "output": true},
+    {"input": [1], "output": false},
+    {"input": [9], "output": true},
+    {"input": [8], "output": true},
+    {"input": [1000000000], "output": false},
+    {"input": [999999999], "output": true},
+    {"input": [77], "output": true}
+  ]
+}

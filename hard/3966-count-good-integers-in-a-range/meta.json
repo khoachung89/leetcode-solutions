@@ -1,0 +1,8 @@
+{
+  "id": 3966,
+  "title": "Count Good Integers in a Range",
+  "slug": "count-good-integers-in-a-range",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Digit DP"
+}

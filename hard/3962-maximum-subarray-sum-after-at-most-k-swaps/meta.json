@@ -1,0 +1,8 @@
+{
+  "id": 3962,
+  "title": "Maximum Subarray Sum After at Most K Swaps",
+  "slug": "maximum-subarray-sum-after-at-most-k-swaps",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Greedy", "Binary Indexed Tree", "Sorting", "Heap (Priority Queue)", "Ordered Set"],
+  "technique": "Fenwick tree order statistics over value ranks"
+}

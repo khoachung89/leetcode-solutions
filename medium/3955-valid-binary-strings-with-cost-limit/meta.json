@@ -1,0 +1,8 @@
+{
+  "id": 3955,
+  "title": "Valid Binary Strings With Cost Limit",
+  "slug": "valid-binary-strings-with-cost-limit",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking", "Bit Manipulation", "Enumeration"],
+  "technique": "Backtracking with pruning on cost"
+}
