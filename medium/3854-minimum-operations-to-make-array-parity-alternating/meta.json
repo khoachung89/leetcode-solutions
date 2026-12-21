@@ -1,0 +1,8 @@
+{
+  "id": 3854,
+  "title": "Minimum Operations to Make Array Parity Alternating",
+  "slug": "minimum-operations-to-make-array-parity-alternating",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Count mismatches per pattern, then smallest window covering every element's candidates"
+}

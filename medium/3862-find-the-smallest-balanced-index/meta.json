@@ -1,0 +1,8 @@
+{
+  "id": 3862,
+  "title": "Find the Smallest Balanced Index",
+  "slug": "find-the-smallest-balanced-index",
+  "difficulty": "Medium",
+  "tags": ["Array", "Prefix Sum"],
+  "technique": "Prefix sum against a clamped suffix product"
+}

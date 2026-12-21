@@ -1,0 +1,12 @@
+{
+  "function": "trimTrailingVowels",
+  "cases": [
+    {"input": ["idea"], "output": "id"},
+    {"input": ["day"], "output": "day"},
+    {"input": ["aeiou"], "output": ""},
+    {"input": ["b"], "output": "b"},
+    {"input": ["a"], "output": ""},
+    {"input": ["abeba"], "output": "abeb"},
+    {"input": ["queue"], "output": "q"}
+  ]
+}

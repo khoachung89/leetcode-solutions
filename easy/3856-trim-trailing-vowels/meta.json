@@ -1,0 +1,8 @@
+{
+  "id": 3856,
+  "title": "Trim Trailing Vowels",
+  "slug": "trim-trailing-vowels",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Scan back from the end"
+}

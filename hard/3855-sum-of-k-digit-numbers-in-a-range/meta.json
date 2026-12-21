@@ -1,0 +1,8 @@
+{
+  "id": 3855,
+  "title": "Sum of K-Digit Numbers in a Range",
+  "slug": "sum-of-k-digit-numbers-in-a-range",
+  "difficulty": "Hard",
+  "tags": ["Math", "Divide and Conquer", "Combinatorics", "Number Theory"],
+  "technique": "Contribution counting with a modular repunit"
+}

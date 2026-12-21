@@ -1,0 +1,13 @@
+{
+  "function": "mergeCharacters",
+  "cases": [
+    {"input": ["abca", 3], "output": "abc"},
+    {"input": ["aabca", 2], "output": "abca"},
+    {"input": ["yybyzybz", 2], "output": "ybzybz"},
+    {"input": ["a", 1], "output": "a"},
+    {"input": ["aaaaa", 1], "output": "a"},
+    {"input": ["abab", 1], "output": "abab"},
+    {"input": ["abcabc", 6], "output": "abc"},
+    {"input": ["abacbc", 2], "output": "abc"}
+  ]
+}

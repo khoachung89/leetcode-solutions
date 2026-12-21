@@ -1,0 +1,8 @@
+{
+  "id": 3853,
+  "title": "Merge Close Characters",
+  "slug": "merge-close-characters",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Simulation"],
+  "technique": "Direct simulation of the merge rule"
+}

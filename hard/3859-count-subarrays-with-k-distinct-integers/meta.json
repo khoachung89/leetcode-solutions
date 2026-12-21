@@ -1,0 +1,8 @@
+{
+  "id": 3859,
+  "title": "Count Subarrays With K Distinct Integers",
+  "slug": "count-subarrays-with-k-distinct-integers",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Counting"],
+  "technique": "Two sliding windows for exactly k distinct plus a lazy min-heap of m-th-last positions"
+}

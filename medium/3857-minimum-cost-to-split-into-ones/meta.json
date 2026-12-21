@@ -1,0 +1,8 @@
+{
+  "id": 3857,
+  "title": "Minimum Cost to Split into Ones",
+  "slug": "minimum-cost-to-split-into-ones",
+  "difficulty": "Medium",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Pair-counting invariant: the total is always C(n, 2)"
+}

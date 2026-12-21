@@ -1,0 +1,8 @@
+{
+  "id": 3868,
+  "title": "Minimum Cost to Equalize Arrays Using Swaps",
+  "slug": "minimum-cost-to-equalize-arrays-using-swaps",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy", "Counting"],
+  "technique": "Counting surplus copies per value"
+}
