@@ -1,0 +1,8 @@
+{
+  "id": 3567,
+  "title": "Minimum Absolute Difference in Sliding Submatrix",
+  "slug": "minimum-absolute-difference-in-sliding-submatrix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Matrix"],
+  "technique": "Brute force each window, sort and compare neighbours"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3562,
+  "title": "Maximum Profit from Trading Stocks with Discounts",
+  "slug": "maximum-profit-from-trading-stocks-with-discounts",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Tree", "Depth-First Search"],
+  "technique": "Tree knapsack DP with parent-bought state"
+}

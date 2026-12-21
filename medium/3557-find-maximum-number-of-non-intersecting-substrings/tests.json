@@ -1,0 +1,11 @@
+{
+  "function": "maxSubstrings",
+  "cases": [
+    {"input": ["abcdeafdef"], "output": 2},
+    {"input": ["bcdaaaab"], "output": 1},
+    {"input": ["abc"], "output": 0},
+    {"input": ["aaaaaaaa"], "output": 2},
+    {"input": ["abca"], "output": 1},
+    {"input": ["abcabcabc"], "output": 2}
+  ]
+}

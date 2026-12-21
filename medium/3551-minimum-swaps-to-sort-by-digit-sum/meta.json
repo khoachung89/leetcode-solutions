@@ -1,0 +1,8 @@
+{
+  "id": 3551,
+  "title": "Minimum Swaps to Sort by Digit Sum",
+  "slug": "minimum-swaps-to-sort-by-digit-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sorting"],
+  "technique": "Cycle decomposition of the sorting permutation"
+}

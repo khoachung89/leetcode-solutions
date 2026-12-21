@@ -1,0 +1,11 @@
+{
+  "function": "minCuttingCost",
+  "cases": [
+    {"input": [6, 5, 5], "output": 5},
+    {"input": [4, 4, 6], "output": 0},
+    {"input": [10, 1, 5], "output": 25},
+    {"input": [1, 7, 4], "output": 12},
+    {"input": [100000, 1, 50000], "output": 2500000000},
+    {"input": [2, 2, 2], "output": 0}
+  ]
+}

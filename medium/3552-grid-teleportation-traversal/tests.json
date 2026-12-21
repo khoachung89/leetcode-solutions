@@ -1,0 +1,12 @@
+{
+  "function": "minMoves",
+  "cases": [
+    {"input": [["A..", ".A.", "..."]], "output": 2},
+    {"input": [[".#...", ".#.#.", ".#.#.", "...#."]], "output": 13},
+    {"input": [["."]], "output": 0},
+    {"input": [[".#", "#."]], "output": -1},
+    {"input": [["A#", "#A"]], "output": 0},
+    {"input": [["AB.", "##B", "..A"]], "output": 0},
+    {"input": [["A.#.A"]], "output": 0}
+  ]
+}

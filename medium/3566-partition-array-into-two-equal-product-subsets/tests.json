@@ -1,0 +1,11 @@
+{
+  "function": "checkEqualPartitions",
+  "cases": [
+    {"input": [[3, 1, 6, 8, 4], 24], "output": true},
+    {"input": [[2, 5, 3, 7], 15], "output": false},
+    {"input": [[2, 4, 8], 8], "output": true},
+    {"input": [[1, 2, 3], 6], "output": false},
+    {"input": [[100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89], 1000000000000000], "output": false},
+    {"input": [[10, 100, 20, 50], 1000], "output": true}
+  ]
+}

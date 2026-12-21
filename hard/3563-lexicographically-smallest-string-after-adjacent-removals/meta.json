@@ -1,0 +1,8 @@
+{
+  "id": 3563,
+  "title": "Lexicographically Smallest String After Adjacent Removals",
+  "slug": "lexicographically-smallest-string-after-adjacent-removals",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Interval DP for removable blocks plus suffix DP"
+}

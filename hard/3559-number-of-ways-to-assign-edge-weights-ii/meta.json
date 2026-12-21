@@ -1,0 +1,8 @@
+{
+  "id": 3559,
+  "title": "Number of Ways to Assign Edge Weights II",
+  "slug": "number-of-ways-to-assign-edge-weights-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Bit Manipulation", "Tree", "Depth-First Search"],
+  "technique": "Binary lifting LCA, answer 2^(len-1)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3553,
+  "title": "Minimum Weighted Subgraph With the Required Paths II",
+  "slug": "minimum-weighted-subgraph-with-the-required-paths-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Tree", "Depth-First Search"],
+  "technique": "LCA distances, half the sum of the three pairwise paths"
+}
