@@ -1,0 +1,8 @@
+{
+  "id": 3067,
+  "title": "Count Pairs of Connectable Servers in a Weighted Tree Network",
+  "slug": "count-pairs-of-connectable-servers-in-a-weighted-tree-network",
+  "difficulty": "Medium",
+  "tags": ["Array", "Tree", "Depth-First Search"],
+  "technique": "DFS from every node, counting per branch"
+}

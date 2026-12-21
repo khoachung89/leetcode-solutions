@@ -1,0 +1,8 @@
+{
+  "id": 3066,
+  "title": "Minimum Operations to Exceed Threshold Value II",
+  "slug": "minimum-operations-to-exceed-threshold-value-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Heap (Priority Queue)", "Simulation"],
+  "technique": "Min-heap simulation"
+}

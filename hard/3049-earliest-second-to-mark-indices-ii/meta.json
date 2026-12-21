@@ -1,0 +1,8 @@
+{
+  "id": 3049,
+  "title": "Earliest Second to Mark Indices II",
+  "slug": "earliest-second-to-mark-indices-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Greedy", "Heap (Priority Queue)"],
+  "technique": "Binary search on the answer, backward greedy with a min-heap"
+}
