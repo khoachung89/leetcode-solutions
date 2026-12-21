@@ -1,0 +1,8 @@
+{
+  "id": 3651,
+  "title": "Minimum Cost Path with Teleportations",
+  "slug": "minimum-cost-path-with-teleportations",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Layered DP with value-sorted prefix minimum"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3640,
+  "title": "Trionic Array II",
+  "slug": "trionic-array-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Three-phase state DP"
+}

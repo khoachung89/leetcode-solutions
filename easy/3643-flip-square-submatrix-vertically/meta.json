@@ -1,0 +1,8 @@
+{
+  "id": 3643,
+  "title": "Flip Square Submatrix Vertically",
+  "slug": "flip-square-submatrix-vertically",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers", "Matrix"],
+  "technique": "Two pointers on rows"
+}

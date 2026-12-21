@@ -1,0 +1,8 @@
+{
+  "id": 3644,
+  "title": "Maximum K to Sort a Permutation",
+  "slug": "maximum-k-to-sort-a-permutation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "AND of misplaced values"
+}

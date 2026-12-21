@@ -1,0 +1,8 @@
+{
+  "id": 3649,
+  "title": "Number of Perfect Pairs",
+  "slug": "number-of-perfect-pairs",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Two Pointers", "Sorting"],
+  "technique": "Sort absolute values + two pointers"
+}
