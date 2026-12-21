@@ -1,0 +1,8 @@
+{
+  "id": 3298,
+  "title": "Count Substrings That Can Be Rearranged to Contain a String II",
+  "slug": "count-substrings-that-can-be-rearranged-to-contain-a-string-ii",
+  "difficulty": "Hard",
+  "tags": ["Hash Table", "String", "Sliding Window"],
+  "technique": "Sliding window with a missing-letter counter"
+}

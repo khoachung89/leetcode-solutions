@@ -1,0 +1,8 @@
+{
+  "id": 3301,
+  "title": "Maximize the Total Height of Unique Towers",
+  "slug": "maximize-the-total-height-of-unique-towers",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort descending and cap each height"
+}

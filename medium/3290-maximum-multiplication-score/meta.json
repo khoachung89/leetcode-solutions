@@ -1,0 +1,8 @@
+{
+  "id": 3290,
+  "title": "Maximum Multiplication Score",
+  "slug": "maximum-multiplication-score",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Four-state DP over the picked count"
+}

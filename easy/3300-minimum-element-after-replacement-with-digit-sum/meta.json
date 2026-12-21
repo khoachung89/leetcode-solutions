@@ -1,0 +1,8 @@
+{
+  "id": 3300,
+  "title": "Minimum Element After Replacement With Digit Sum",
+  "slug": "minimum-element-after-replacement-with-digit-sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Digit sum by repeated division"
+}

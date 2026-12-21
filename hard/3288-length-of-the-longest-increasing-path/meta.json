@@ -1,0 +1,8 @@
+{
+  "id": 3288,
+  "title": "Length of the Longest Increasing Path",
+  "slug": "length-of-the-longest-increasing-path",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Sorting", "Longest Increasing Subsequence"],
+  "technique": "LIS on the points below and above the fixed point"
+}
