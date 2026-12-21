@@ -1,0 +1,8 @@
+{
+  "id": 3621,
+  "title": "Number of Integers With Popcount-Depth Equal to K I",
+  "slug": "number-of-integers-with-popcount-depth-equal-to-k-i",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Bit Manipulation", "Combinatorics"],
+  "technique": "Popcount of the popcount + combinatorial bit counting"
+}

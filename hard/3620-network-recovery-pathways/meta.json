@@ -1,0 +1,8 @@
+{
+  "id": 3620,
+  "title": "Network Recovery Pathways",
+  "slug": "network-recovery-pathways",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Graph Theory", "Topological Sort", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Binary search on the answer + DAG shortest path in topological order"
+}

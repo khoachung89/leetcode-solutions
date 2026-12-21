@@ -1,0 +1,8 @@
+{
+  "id": 3628,
+  "title": "Maximum Number of Subsequences After One Inserting",
+  "slug": "maximum-number-of-subsequences-after-one-inserting",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Greedy", "Prefix Sum"],
+  "technique": "Prefix/suffix counts for each insertion choice"
+}

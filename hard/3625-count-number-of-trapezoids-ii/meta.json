@@ -1,0 +1,8 @@
+{
+  "id": 3625,
+  "title": "Count Number of Trapezoids II",
+  "slug": "count-number-of-trapezoids-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Geometry"],
+  "technique": "Count parallel segment pairs by slope, subtract parallelograms by midpoint"
+}

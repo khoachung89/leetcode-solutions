@@ -1,0 +1,8 @@
+{
+  "id": 3629,
+  "title": "Minimum Jumps to Reach End via Prime Teleportation",
+  "slug": "minimum-jumps-to-reach-end-via-prime-teleportation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Breadth-First Search", "Number Theory"],
+  "technique": "BFS with prime-to-indices teleport lists used once"
+}
