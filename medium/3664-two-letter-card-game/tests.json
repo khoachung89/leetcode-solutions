@@ -1,0 +1,12 @@
+{
+  "function": "score",
+  "cases": [
+    {"input": [["aa", "ab", "ba", "ac"], "a"], "output": 2},
+    {"input": [["aa", "ab", "ba"], "a"], "output": 1},
+    {"input": [["aa", "ab", "ba", "ac"], "b"], "output": 0},
+    {"input": [["aa", "aa", "aa"], "a"], "output": 0},
+    {"input": [["ab", "ab", "ab"], "a"], "output": 0},
+    {"input": [["zz", "az", "bz", "za", "zb"], "z"], "output": 2},
+    {"input": [["aa", "aa", "aa", "aa", "ab", "ab", "ba", "bc"], "a"], "output": 3}
+  ]
+}

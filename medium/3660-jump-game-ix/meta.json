@@ -1,0 +1,8 @@
+{
+  "id": 3660,
+  "title": "Jump Game IX",
+  "slug": "jump-game-ix",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Prefix max and suffix min"
+}

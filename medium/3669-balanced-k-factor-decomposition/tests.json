@@ -1,0 +1,17 @@
+{
+  "function": "minDifference",
+  "judge": {"mode": "unordered"},
+  "cases": [
+    {"input": [100, 2], "accept": [[10, 10]]},
+    {"input": [44, 3], "accept": [[2, 2, 11]]},
+    {"input": [7, 2], "accept": [[1, 7]]},
+    {"input": [16, 3], "accept": [[2, 2, 4]]},
+    {"input": [64, 5], "accept": [[2, 2, 2, 2, 4]]},
+    {"input": [36, 2], "accept": [[6, 6]]},
+    {"input": [100000, 5], "accept": [[10, 10, 10, 10, 10]]},
+    {"input": [30, 3], "accept": [[2, 3, 5]]},
+    {"input": [48, 4], "accept": [[2, 2, 3, 4]]},
+    {"input": [20, 4], "accept": [[1, 1, 4, 5], [1, 2, 2, 5]]},
+    {"input": [42, 4], "accept": [[1, 1, 6, 7], [1, 2, 3, 7]]}
+  ]
+}

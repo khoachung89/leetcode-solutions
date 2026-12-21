@@ -1,0 +1,8 @@
+{
+  "id": 3658,
+  "title": "GCD of Odd and Even Sums",
+  "slug": "gcd-of-odd-and-even-sums",
+  "difficulty": "Easy",
+  "tags": ["Math", "Number Theory"],
+  "technique": "Closed-form sums"
+}

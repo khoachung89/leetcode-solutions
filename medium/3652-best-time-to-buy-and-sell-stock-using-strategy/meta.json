@@ -1,0 +1,8 @@
+{
+  "id": 3652,
+  "title": "Best Time to Buy and Sell Stock using Strategy",
+  "slug": "best-time-to-buy-and-sell-stock-using-strategy",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sliding Window", "Prefix Sum"],
+  "technique": "Prefix sums over every fixed-size window"
+}

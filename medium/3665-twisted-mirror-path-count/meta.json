@@ -1,0 +1,8 @@
+{
+  "id": 3665,
+  "title": "Twisted Mirror Path Count",
+  "slug": "twisted-mirror-path-count",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Grid DP with direction states"
+}
