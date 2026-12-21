@@ -1,0 +1,15 @@
+{
+  "function": "countNoZeroPairs",
+  "cases": [
+    {"input": [2], "output": 1},
+    {"input": [3], "output": 2},
+    {"input": [11], "output": 8},
+    {"input": [10], "output": 9},
+    {"input": [100], "output": 90},
+    {"input": [1000], "output": 738},
+    {"input": [999], "output": 656},
+    {"input": [1000000000000000], "output": 50891681057058},
+    {"input": [999999999999999], "output": 45237049828496},
+    {"input": [111111111111111], "output": 20334926626632}
+  ]
+}

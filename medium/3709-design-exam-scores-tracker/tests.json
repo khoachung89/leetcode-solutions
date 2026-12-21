@@ -1,0 +1,17 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["ExamTracker", "record", "totalScore", "record", "totalScore", "totalScore", "totalScore", "totalScore"],
+     "args": [[], [1, 98], [1, 1], [5, 99], [1, 3], [1, 5], [3, 4], [2, 5]],
+     "output": [null, null, 98, null, 98, 197, 0, 99]},
+    {"ops": ["ExamTracker", "totalScore", "record", "totalScore", "totalScore"],
+     "args": [[], [1, 1000000000], [7, 3], [8, 9], [7, 7]],
+     "output": [null, 0, null, 0, 3]},
+    {"ops": ["ExamTracker", "record", "record", "record", "totalScore", "totalScore", "totalScore"],
+     "args": [[], [1, 1000000000], [2, 1000000000], [1000000000, 1000000000], [1, 1000000000], [2, 999999999], [3, 999999999]],
+     "output": [null, null, null, null, 3000000000, 1000000000, 0]},
+    {"ops": ["ExamTracker", "record", "record", "record", "totalScore", "totalScore", "totalScore"],
+     "args": [[], [10, 1], [20, 2], [30, 4], [15, 25], [10, 30], [31, 40]],
+     "output": [null, null, null, null, 2, 7, 0]}
+  ]
+}

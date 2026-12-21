@@ -1,0 +1,8 @@
+{
+  "id": 3703,
+  "title": "Remove K-Balanced Substrings",
+  "slug": "remove-k-balanced-substrings",
+  "difficulty": "Medium",
+  "tags": ["String", "Stack", "Simulation"],
+  "technique": "Stack of character runs"
+}

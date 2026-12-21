@@ -1,0 +1,8 @@
+{
+  "id": 3718,
+  "title": "Smallest Missing Multiple of K",
+  "slug": "smallest-missing-multiple-of-k",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Hash set scan of multiples"
+}

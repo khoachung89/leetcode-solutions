@@ -1,0 +1,8 @@
+{
+  "id": 3704,
+  "title": "Count No-Zero Pairs That Sum to N",
+  "slug": "count-no-zero-pairs-that-sum-to-n",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming"],
+  "technique": "Digit DP over fixed lengths with carry"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "longestBalanced",
+  "cases": [
+    {"input": ["abbac"], "output": 4},
+    {"input": ["aabcc"], "output": 3},
+    {"input": ["aba"], "output": 2},
+    {"input": ["c"], "output": 1},
+    {"input": ["ccccbbbb"], "output": 8},
+    {"input": ["abcabcab"], "output": 6},
+    {"input": ["aacbbbcc"], "output": 6},
+    {"input": ["cabbbbac"], "output": 4}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3708,
+  "title": "Longest Fibonacci Subarray",
+  "slug": "longest-fibonacci-subarray",
+  "difficulty": "Medium",
+  "tags": ["Array"],
+  "technique": "Single pass run tracking"
+}

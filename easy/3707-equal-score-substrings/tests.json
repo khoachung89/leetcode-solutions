@@ -1,0 +1,13 @@
+{
+  "function": "scoreBalance",
+  "cases": [
+    {"input": ["adcb"], "output": true},
+    {"input": ["bace"], "output": false},
+    {"input": ["aa"], "output": true},
+    {"input": ["ab"], "output": false},
+    {"input": ["zz"], "output": true},
+    {"input": ["zaay"], "output": false},
+    {"input": ["abc"], "output": true},
+    {"input": ["cba"], "output": true}
+  ]
+}
