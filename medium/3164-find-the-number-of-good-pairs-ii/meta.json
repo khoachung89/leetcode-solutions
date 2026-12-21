@@ -1,0 +1,8 @@
+{
+  "id": 3164,
+  "title": "Find the Number of Good Pairs II",
+  "slug": "find-the-number-of-good-pairs-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Counting with multiples enumeration (harmonic sum)"
+}

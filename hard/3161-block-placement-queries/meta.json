@@ -1,0 +1,8 @@
+{
+  "id": 3161,
+  "title": "Block Placement Queries",
+  "slug": "block-placement-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Binary Indexed Tree", "Segment Tree", "Ordered Set"],
+  "technique": "Offline reverse with max segment tree and union-find"
+}

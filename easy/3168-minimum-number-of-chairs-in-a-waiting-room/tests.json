@@ -1,0 +1,12 @@
+{
+  "function": "minimumChairs",
+  "cases": [
+    {"input": ["EEEEEEE"], "output": 7},
+    {"input": ["ELELEEL"], "output": 2},
+    {"input": ["ELEELEELLL"], "output": 3},
+    {"input": ["E"], "output": 1},
+    {"input": ["EL"], "output": 1},
+    {"input": ["EELLEEELLL"], "output": 3},
+    {"input": ["ELELELEL"], "output": 1}
+  ]
+}

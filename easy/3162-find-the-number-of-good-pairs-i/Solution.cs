@@ -1,0 +1,11 @@
+public class Solution
+{
+    public int NumberOfPairs(int[] nums1, int[] nums2, int k)
+    {
+        int count = 0;
+        foreach (int a in nums1)
+            foreach (int b in nums2)
+                if (a % (b * k) == 0) count++;
+        return count;
+    }
+}

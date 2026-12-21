@@ -1,0 +1,8 @@
+{
+  "id": 3154,
+  "title": "Find Number of Ways to Reach the K-th Stair",
+  "slug": "find-number-of-ways-to-reach-the-k-th-stair",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Bit Manipulation", "Memoization", "Combinatorics"],
+  "technique": "Combinatorics: binomial count of down-step placements"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3168,
+  "title": "Minimum Number of Chairs in a Waiting Room",
+  "slug": "minimum-number-of-chairs-in-a-waiting-room",
+  "difficulty": "Easy",
+  "tags": ["String", "Simulation"],
+  "technique": "Running balance simulation"
+}
