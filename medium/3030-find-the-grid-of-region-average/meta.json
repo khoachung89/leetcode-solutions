@@ -1,0 +1,8 @@
+{
+  "id": 3030,
+  "title": "Find the Grid of Region Average",
+  "slug": "find-the-grid-of-region-average",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix"],
+  "technique": "Check every 3x3 window, accumulate averages per cell"
+}

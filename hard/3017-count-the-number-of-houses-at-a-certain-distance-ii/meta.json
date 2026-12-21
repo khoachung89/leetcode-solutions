@@ -1,0 +1,8 @@
+{
+  "id": 3017,
+  "title": "Count the Number of Houses at a Certain Distance II",
+  "slug": "count-the-number-of-houses-at-a-certain-distance-ii",
+  "difficulty": "Hard",
+  "tags": ["Graph Theory", "Prefix Sum"],
+  "technique": "Distance intervals per source on a cycle with tails, difference array"
+}

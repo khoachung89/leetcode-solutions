@@ -1,0 +1,14 @@
+{
+  "function": "triangleType",
+  "cases": [
+    {"input": [[3, 3, 3]], "output": "equilateral"},
+    {"input": [[3, 4, 5]], "output": "scalene"},
+    {"input": [[1, 1, 2]], "output": "none"},
+    {"input": [[5, 5, 3]], "output": "isosceles"},
+    {"input": [[3, 5, 5]], "output": "isosceles"},
+    {"input": [[1, 2, 10]], "output": "none"},
+    {"input": [[100, 100, 100]], "output": "equilateral"},
+    {"input": [[4, 2, 3]], "output": "scalene"},
+    {"input": [[2, 5, 2]], "output": "none"}
+  ]
+}
