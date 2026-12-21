@@ -1,0 +1,8 @@
+{
+  "id": 2919,
+  "title": "Minimum Increment Operations to Make Array Beautiful",
+  "slug": "minimum-increment-operations-to-make-array-beautiful",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Rolling DP over the last raised index"
+}

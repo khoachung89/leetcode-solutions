@@ -1,0 +1,8 @@
+{
+  "id": 2929,
+  "title": "Distribute Candies Among Children II",
+  "slug": "distribute-candies-among-children-ii",
+  "difficulty": "Medium",
+  "tags": ["Math", "Combinatorics", "Enumeration"],
+  "technique": "Stars and bars with inclusion-exclusion"
+}

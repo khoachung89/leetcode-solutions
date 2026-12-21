@@ -1,0 +1,12 @@
+{
+  "function": "stringCount",
+  "cases": [
+    {"input": [4], "output": 12},
+    {"input": [10], "output": 83943898},
+    {"input": [1], "output": 0},
+    {"input": [3], "output": 0},
+    {"input": [5], "output": 1460},
+    {"input": [6], "output": 106620},
+    {"input": [100000], "output": 778066325}
+  ]
+}

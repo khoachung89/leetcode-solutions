@@ -1,0 +1,8 @@
+{
+  "id": 2924,
+  "title": "Find Champion II",
+  "slug": "find-champion-ii",
+  "difficulty": "Medium",
+  "tags": ["Graph Theory"],
+  "technique": "Count nodes with in-degree zero"
+}

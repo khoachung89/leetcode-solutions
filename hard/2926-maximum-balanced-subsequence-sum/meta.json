@@ -1,0 +1,8 @@
+{
+  "id": 2926,
+  "title": "Maximum Balanced Subsequence Sum",
+  "slug": "maximum-balanced-subsequence-sum",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Dynamic Programming", "Binary Indexed Tree", "Segment Tree"],
+  "technique": "DP on nums[i] - i with a Fenwick tree of prefix maxima"
+}

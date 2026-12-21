@@ -1,0 +1,8 @@
+{
+  "id": 2918,
+  "title": "Minimum Equal Sum of Two Arrays After Replacing Zeros",
+  "slug": "minimum-equal-sum-of-two-arrays-after-replacing-zeros",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Compare minimum sums with zeros set to 1"
+}

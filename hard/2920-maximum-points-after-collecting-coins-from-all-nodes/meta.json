@@ -1,0 +1,8 @@
+{
+  "id": 2920,
+  "title": "Maximum Points After Collecting Coins From All Nodes",
+  "slug": "maximum-points-after-collecting-coins-from-all-nodes",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Bit Manipulation", "Tree", "Depth-First Search", "Memoization", "DP on Trees"],
+  "technique": "Tree DP over (node, halvings so far), capped at 14"
+}
