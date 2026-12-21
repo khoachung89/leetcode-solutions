@@ -1,0 +1,8 @@
+{
+  "id": 3224,
+  "title": "Minimum Array Changes to Make Differences Equal",
+  "slug": "minimum-array-changes-to-make-differences-equal",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Prefix Sum"],
+  "technique": "Difference array over the target difference"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3218,
+  "title": "Minimum Cost for Cutting Cake I",
+  "slug": "minimum-cost-for-cutting-cake-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Dynamic Programming", "Greedy", "Sorting"],
+  "technique": "Greedy: cut the most expensive line first"
+}
