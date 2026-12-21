@@ -1,0 +1,8 @@
+{
+  "id": 4104,
+  "title": "Count Valid Substrings II",
+  "slug": "count-valid-substrings-ii",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Enumeration"],
+  "technique": "Greedy latest a-b-c chain per right end"
+}

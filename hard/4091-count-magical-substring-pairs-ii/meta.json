@@ -1,0 +1,8 @@
+{
+  "id": 4091,
+  "title": "Count Magical Substring Pairs II",
+  "slug": "count-magical-substring-pairs-ii",
+  "difficulty": "Hard",
+  "tags": [],
+  "technique": "Per-split distinct-count histograms from last/next occurrences"
+}

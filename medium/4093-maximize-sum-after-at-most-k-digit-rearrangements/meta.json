@@ -1,0 +1,8 @@
+{
+  "id": 4093,
+  "title": "Maximize Sum After At Most K Digit Rearrangements",
+  "slug": "maximize-sum-after-at-most-k-digit-rearrangements",
+  "difficulty": "Medium",
+  "tags": [],
+  "technique": "Greedy: take the k largest rearrangement gains"
+}

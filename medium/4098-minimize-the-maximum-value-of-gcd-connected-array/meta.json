@@ -1,0 +1,8 @@
+{
+  "id": 4098,
+  "title": "Minimize the Maximum Value of GCD-Connected Array",
+  "slug": "minimize-the-maximum-value-of-gcd-connected-array",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy", "Number Theory"],
+  "technique": "Parity steps and the smallest prime factor"
+}

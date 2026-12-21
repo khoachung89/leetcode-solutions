@@ -1,0 +1,8 @@
+{
+  "id": 4095,
+  "title": "Count Frequency Staircase Subarrays II",
+  "slug": "count-frequency-staircase-subarrays-ii",
+  "difficulty": "Hard",
+  "tags": [],
+  "technique": "Triangular lengths with occurrence-index windows"
+}

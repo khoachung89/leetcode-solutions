@@ -1,0 +1,12 @@
+{
+  "function": "minMergedInteger",
+  "cases": [
+    {"input": [[23, 55, 42, 21]], "output": 2355},
+    {"input": [[34, 7, 11, 11]], "output": 347},
+    {"input": [[9, 20]], "output": 920},
+    {"input": [[1, 1]], "output": 11},
+    {"input": [[1000, 1000]], "output": 10001000},
+    {"input": [[1000, 1, 1, 1000]], "output": 10001},
+    {"input": [[5, 5, 5, 5, 4, 99]], "output": 55}
+  ]
+}

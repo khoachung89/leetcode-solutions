@@ -1,0 +1,8 @@
+{
+  "id": 4094,
+  "title": "Count Frequency Staircase Subarrays I",
+  "slug": "count-frequency-staircase-subarrays-i",
+  "difficulty": "Medium",
+  "tags": [],
+  "technique": "Enumerate starts, track how many values match their rank"
+}

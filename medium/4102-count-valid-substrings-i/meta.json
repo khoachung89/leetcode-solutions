@@ -1,0 +1,8 @@
+{
+  "id": 4102,
+  "title": "Count Valid Substrings I",
+  "slug": "count-valid-substrings-i",
+  "difficulty": "Medium",
+  "tags": ["String", "Enumeration"],
+  "technique": "Count by right end after the last forbidden occurrence"
+}

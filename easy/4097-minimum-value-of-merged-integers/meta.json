@@ -1,0 +1,8 @@
+{
+  "id": 4097,
+  "title": "Minimum Value of Merged Integers",
+  "slug": "minimum-value-of-merged-integers",
+  "difficulty": "Easy",
+  "tags": [],
+  "technique": "Simulation with string concatenation"
+}
