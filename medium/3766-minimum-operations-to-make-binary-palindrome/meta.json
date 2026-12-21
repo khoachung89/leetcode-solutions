@@ -1,0 +1,8 @@
+{
+  "id": 3766,
+  "title": "Minimum Operations to Make Binary Palindrome",
+  "slug": "minimum-operations-to-make-binary-palindrome",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers", "Binary Search", "Bit Manipulation"],
+  "technique": "Precomputed binary palindromes and binary search"
+}

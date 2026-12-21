@@ -1,0 +1,8 @@
+{
+  "id": 3754,
+  "title": "Concatenate Non-Zero Digits and Multiply by Sum I",
+  "slug": "concatenate-non-zero-digits-and-multiply-by-sum-i",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Digit scan"
+}

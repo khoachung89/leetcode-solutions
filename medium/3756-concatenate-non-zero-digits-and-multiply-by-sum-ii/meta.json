@@ -1,0 +1,8 @@
+{
+  "id": 3756,
+  "title": "Concatenate Non-Zero Digits and Multiply by Sum II",
+  "slug": "concatenate-non-zero-digits-and-multiply-by-sum-ii",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Prefix Sum"],
+  "technique": "Prefix sums of digits and concatenated values"
+}

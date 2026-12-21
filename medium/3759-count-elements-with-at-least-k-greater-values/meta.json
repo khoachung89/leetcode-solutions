@@ -1,0 +1,8 @@
+{
+  "id": 3759,
+  "title": "Count Elements With at Least K Greater Values",
+  "slug": "count-elements-with-at-least-k-greater-values",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Divide and Conquer", "Sorting", "Quickselect"],
+  "technique": "Sorting and the k-th largest value"
+}

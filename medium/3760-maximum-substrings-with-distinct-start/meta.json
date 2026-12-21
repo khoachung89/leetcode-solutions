@@ -1,0 +1,8 @@
+{
+  "id": 3760,
+  "title": "Maximum Substrings With Distinct Start",
+  "slug": "maximum-substrings-with-distinct-start",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String"],
+  "technique": "Count distinct characters"
+}

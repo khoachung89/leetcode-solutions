@@ -1,0 +1,18 @@
+{
+  "function": "totalWaviness",
+  "cases": [
+    {"input": [120, 130], "output": 3},
+    {"input": [198, 202], "output": 3},
+    {"input": [1, 1], "output": 0},
+    {"input": [1, 99], "output": 0},
+    {"input": [100, 100], "output": 0},
+    {"input": [101, 101], "output": 1},
+    {"input": [1, 1000], "output": 525},
+    {"input": [4848, 4848], "output": 2},
+    {"input": [909, 919], "output": 9},
+    {"input": [1, 1000000], "output": 2230005},
+    {"input": [999999999999, 1000000000000], "output": 0},
+    {"input": [123456789, 987654321], "output": 3471857951},
+    {"input": [1, 1000000000000], "output": 5650000000005}
+  ]
+}

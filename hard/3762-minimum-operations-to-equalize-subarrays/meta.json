@@ -1,0 +1,8 @@
+{
+  "id": 3762,
+  "title": "Minimum Operations to Equalize Subarrays",
+  "slug": "minimum-operations-to-equalize-subarrays",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Binary Search", "Binary Indexed Tree", "Segment Tree", "Sorting"],
+  "technique": "Persistent segment tree for range median"
+}
