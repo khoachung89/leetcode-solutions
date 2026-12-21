@@ -1,0 +1,16 @@
+{
+  "function": "countKthRoots",
+  "cases": [
+    {"input": [1, 9, 3], "output": 2},
+    {"input": [8, 30, 2], "output": 3},
+    {"input": [0, 0, 1], "output": 1},
+    {"input": [0, 0, 30], "output": 1},
+    {"input": [0, 1000000000, 1], "output": 1000000001},
+    {"input": [0, 1000000000, 30], "output": 2},
+    {"input": [2, 1000000000, 30], "output": 0},
+    {"input": [1000000000, 1000000000, 2], "output": 0},
+    {"input": [0, 1000000000, 2], "output": 31623},
+    {"input": [999999999, 1000000000, 9], "output": 1},
+    {"input": [17, 26, 3], "output": 0}
+  ]
+}

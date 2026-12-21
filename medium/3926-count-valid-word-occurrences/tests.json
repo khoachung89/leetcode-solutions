@@ -1,0 +1,13 @@
+{
+  "function": "countWordOccurrences",
+  "cases": [
+    {"input": [["hello wor", "ld hello"], ["hello", "world", "wor"]], "output": [2, 1, 0]},
+    {"input": [["a-b a--b ", "a-", "b"], ["a-b", "a", "b"]], "output": [2, 1, 1]},
+    {"input": [["-cat dog- mouse"], ["cat", "dog", "mouse", "cat-dog"]], "output": [1, 1, 1, 0]},
+    {"input": [["   "], ["a"]], "output": [0]},
+    {"input": [["-"], ["a"]], "output": [0]},
+    {"input": [["x-y-z"], ["x-y-z", "x-y", "y-z", "x"]], "output": [1, 0, 0, 0]},
+    {"input": [["ab", "-", "cd ab-cd- -ab"], ["ab-cd", "ab", "cd"]], "output": [2, 1, 0]},
+    {"input": [["a", "a", "a"], ["aaa", "a"]], "output": [1, 0]}
+  ]
+}

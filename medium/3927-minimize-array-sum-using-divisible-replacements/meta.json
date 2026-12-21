@@ -1,0 +1,8 @@
+{
+  "id": 3927,
+  "title": "Minimize Array Sum Using Divisible Replacements",
+  "slug": "minimize-array-sum-using-divisible-replacements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Greedy", "Number Theory"],
+  "technique": "Sieve-style smallest present divisor"
+}

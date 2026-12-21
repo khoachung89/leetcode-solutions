@@ -1,0 +1,9 @@
+{
+  "function": "concatWithReverse",
+  "cases": [
+    {"input": [[1, 2, 3]], "output": [1, 2, 3, 3, 2, 1]},
+    {"input": [[1]], "output": [1, 1]},
+    {"input": [[5, 5]], "output": [5, 5, 5, 5]},
+    {"input": [[100, 1, 50, 7]], "output": [100, 1, 50, 7, 7, 50, 1, 100]}
+  ]
+}
