@@ -255,6 +255,14 @@ flowchart TD
 | 3650 | [Minimum Cost Path with Edge Reversals](#p3650) | Trung bình | Dijkstra with doubled reverse edges |
 | 3666 | [Minimum Operations to Equalize Binary String](#p3666) | Khó | Counting argument on flip totals |
 | 3690 | [Split and Merge Array Transformation](#p3690) | Trung bình | BFS over arrangements |
+| 3873 | [Maximum Points Activated with One Addition](#p3873) | Khó | Union-find on rows and columns, join the two largest components |
+| 3887 | [Incremental Even-Weighted Cycle Queries](#p3887) | Khó | Union-Find with parity |
+| 3898 | [Find the Degree of Each Vertex](#p3898) | Dễ | Row sums of the adjacency matrix |
+| 3905 | [Multi Source Flood Fill](#p3905) | Trung bình | Multi-source BFS seeded by decreasing colour |
+| 3910 | [Count Connected Subgraphs with Even Node Sum](#p3910) | Khó | Subset enumeration with bitmask flood fill |
+| 3928 | [Minimum Cost to Buy Apples II](#p3928) | Khó | Per-source Dijkstra on a two-layer state graph |
+| 3970 | [Shortest Path With At Most K Consecutive Identical Characters](#p3970) | Trung bình | Dijkstra on (node, current run length) states |
+| 3977 | [Minimum Time to Reach Target With Limited Power](#p3977) | Khó | DP over (remaining power, node), power strictly decreasing |
 
 ---
 
@@ -9552,9 +9560,9 @@ Bậc của bộ ba = `3 + 3 + 3 - 6 = 3`, đúng bằng ba cạnh tới `4`, `5
 - [2242. Maximum Score of a Node Sequence](#p2242) (Enumeration, Graph Theory)
 - [2959. Number of Possible Sets of Closing Branches](#p2959) (Enumeration, Graph Theory)
 - [3435. Frequencies of Shortest Supersequences](#p3435) (Enumeration, Graph Theory)
+- [3910. Count Connected Subgraphs with Even Node Sum](#p3910) (Enumeration, Graph Theory)
 - [133. Clone Graph](#p0133) (Graph Theory)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Enumeration)
-- [207. Course Schedule](#p0207) (Graph Theory)
 
 ---
 
@@ -16298,7 +16306,7 @@ flowchart TD
 - [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Greedy, Ordered Set)
 - [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Graph Theory, Greedy)
 - [3607. Power Grid Maintenance](#p3607) (Array, Graph Theory, Ordered Set)
-- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [3962. Maximum Subarray Sum After at Most K Swaps](11-tham-lam.md#p3962) (Array, Greedy, Ordered Set)
 
 ---
 
@@ -17633,8 +17641,8 @@ flowchart TD
 - [2246. Longest Path With Different Adjacent Characters](13-cay-nhi-phan.md#p2246) (Array, Graph Theory, String, Topological Sort)
 - [2306. Naming a Company](01-mang-va-bang-bam.md#p2306) (Array, Bit Manipulation, Enumeration, String)
 - [3530. Maximum Profit from Valid Topological Order in DAG](10-quy-hoach-dong.md#p3530) (Array, Bit Manipulation, Graph Theory, Topological Sort)
+- [3910. Count Connected Subgraphs with Even Node Sum](#p3910) (Array, Bit Manipulation, Enumeration, Graph Theory)
 - [318. Maximum Product of Word Lengths](05-toan-va-bit.md#p0318) (Array, Bit Manipulation, String)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Graph Theory, Topological Sort)
 
 ---
 
@@ -18892,3 +18900,653 @@ flowchart TD
 - [815. Bus Routes](#p0815) (Array, Breadth-First Search, Hash Table)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Hash Table)
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Hash Table)
+
+---
+
+## <a id="p3873"></a>3873. Maximum Points Activated with One Addition
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-points-activated-with-one-addition/) · [Lời giải 4 ngôn ngữ](../../hard/3873-maximum-points-activated-with-one-addition/)
+
+### Bài toán hỏi gì
+
+Một điểm được kích hoạt sẽ kích hoạt mọi điểm cùng hoành độ hoặc cùng tung độ với nó, và cứ thế lan rộng. Ta được thêm đúng một điểm mới ở một vị trí nguyên còn trống và kích hoạt nó đầu tiên. Hỏi tối đa bao nhiêu điểm (kể cả điểm mới) được kích hoạt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí đặt điểm mới rồi loang (BFS). Tọa độ tới 10^9 và có 10^5 điểm, không khả thi.
+- **Nhận ra cấu trúc:** "lan cho tới khi không lan được nữa" chính là **thành phần liên thông**. Kích hoạt một điểm bất kỳ của một thành phần thì cả thành phần sáng.
+- Mô hình hóa gọn: mỗi hoành độ là một nút "cột", mỗi tung độ là một nút "hàng", mỗi điểm nối cột của nó với hàng của nó. Dùng **union-find** trên các nút này.
+- **Câu hỏi then chốt:** điểm mới `(x, y)` chạm tới những gì? Chỉ hai thứ: thành phần chứa cột `x` và thành phần chứa hàng `y`. Vậy kết quả tối đa là **hai thành phần lớn nhất cộng 1**.
+- **Có đạt được không?** Lấy `x` từ thành phần lớn nhất, `y` từ thành phần lớn thứ hai. Vị trí `(x, y)` chắc chắn trống, vì nếu có điểm ở đó thì nó đã nối hai thành phần làm một. Nếu chỉ có một thành phần, chọn `y` mới hoàn toàn.
+
+### Kiến thức cần có trước
+
+- Union-find với nén đường đi.
+- Mô hình "điểm là cạnh nối hàng và cột" của [947. Most Stones Removed with Same Row or Column](#p0947).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[[2,3],[2,2],[1,1],[4,5]]`: các nút cột x2, x1, x4 và hàng y3, y2, y1, y5.
+
+```mermaid
+flowchart LR
+    X2["cột x = 2"] --- Y3["hàng y = 3"]
+    X2 --- Y2["hàng y = 2"]
+    X1["cột x = 1"] --- Y1["hàng y = 1"]
+    X4["cột x = 4"] --- Y5["hàng y = 5"]
+```
+
+Ba thành phần với số điểm 2, 1, 1. Đặt điểm mới ở `(2, 1)`: cột 2 thuộc thành phần lớn nhất, hàng 1 thuộc thành phần thứ hai, kết quả 2 + 1 + 1 = 4.
+
+```mermaid
+flowchart TD
+    P["Duyệt các điểm<br/>union(cột x, hàng y)"] --> C["Đếm điểm theo gốc<br/>của cột mỗi điểm"]
+    C --> S["Lấy hai kích thước lớn nhất a >= b<br/>(b = 0 nếu chỉ có một)"]
+    S --> R(["Kết quả a + b + 1"])
+```
+
+### Các bước giải
+
+1. Gán mã cho mỗi hoành độ và tung độ phân biệt (hai bảng băm riêng để không nhầm `x = 5` với `y = 5`).
+2. Với mỗi điểm, hợp nhất nút cột và nút hàng của nó.
+3. Đếm số điểm theo gốc của nút cột.
+4. Trả về tổng hai giá trị lớn nhất (hoặc giá trị duy nhất) cộng 1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · α(n)) cho union-find, cộng sắp xếp các kích thước (có thể thay bằng một lượt tìm hai giá trị lớn nhất).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Quan hệ "cùng hàng hoặc cùng cột" nên được mô hình bằng **đồ thị hai phía hàng - cột**: mỗi điểm là một cạnh, tránh O(n²) cạnh giữa các điểm.
+- Thêm một phần tử để nối các thành phần: chỉ cần biết kích thước các thành phần, như bài biến một ô 0 thành 1 để nối đảo.
+- Luôn kiểm tra "cận trên có đạt được không": ở đây lập luận vị trí `(x, y)` chắc chắn trống là mấu chốt.
+
+### Bài nâng cao gợi ý
+
+- [947. Most Stones Removed with Same Row or Column](#p0947): cùng mô hình union-find trên hàng và cột.
+- [827. Making A Large Island](#p0827): thêm một ô để nối các đảo lân cận, cộng kích thước các thành phần.
+- [200. Number of Islands](#p0200): bài nền về đếm thành phần liên thông trên lưới.
+
+### Bài liên quan (cùng tag)
+
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Array, Hash Table, Union-Find)
+- [721. Accounts Merge](#p0721) (Array, Hash Table, Union-Find)
+- [839. Similar String Groups](#p0839) (Array, Hash Table, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Array, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Hash Table, Union-Find)
+- [952. Largest Component Size by Common Factor](#p0952) (Array, Hash Table, Union-Find)
+
+---
+
+## <a id="p3887"></a>3887. Incremental Even-Weighted Cycle Queries
+
+**Độ khó:** Khó · **Tag:** Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/incremental-even-weighted-cycle-queries/) · [Lời giải 4 ngôn ngữ](../../hard/3887-incremental-even-weighted-cycle-queries/)
+
+### Bài toán hỏi gì
+
+Các cạnh có trọng số 0 hoặc 1 lần lượt được thêm vào một đồ thị vô hướng. Một cạnh chỉ được giữ nếu sau khi thêm, **mọi** chu trình đều có tổng trọng số chẵn. Đếm số cạnh được giữ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi lần thêm cạnh, liệt kê chu trình để kiểm tra: số chu trình có thể mũ, không khả thi.
+- **Đổi góc nhìn:** "mọi chu trình đều chẵn" giống hệt điều kiện **tô hai màu** có trọng số: gán cho mỗi đỉnh một bit `c(v)` sao cho mọi cạnh `(u, v, w)` thỏa `c(u) xor c(v) = w`. Đi quanh một chu trình, xor các trọng số chính là xor các hiệu màu, luôn bằng 0. Ngược lại, nếu mọi chu trình chẵn thì gán màu bằng tính chẵn lẻ của đường đi từ gốc là nhất quán.
+- Khi chỉ **thêm** cạnh, cấu trúc phù hợp là **Union-Find có trọng số (parity)**: mỗi đỉnh lưu tính chẵn lẻ của đường đi tới cha.
+  - Hai đầu khác thành phần: không tạo chu trình mới, luôn nhận và gộp, chọn bit của gốc bị gắn sao cho cạnh mới thỏa.
+  - Cùng thành phần: cạnh đóng chu trình; nhận khi và chỉ khi `parity(u) xor parity(v) = w`. Nếu từ chối, đồ thị không đổi, nên các cạnh sau vẫn xét trên cùng một cách tô màu.
+
+### Kiến thức cần có trước
+
+- Union-Find với nén đường đi và gộp theo kích thước: [684. Redundant Connection](#p0684).
+- Đồ thị hai phía và tô hai màu: [785. Is Graph Bipartite?](#p0785).
+- Phép xor: `a xor a = 0`, tính chẵn lẻ của tổng là xor các bit.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 1: ba cạnh trọng số 1 nối 0-1, 1-2, 0-2.
+
+```mermaid
+flowchart TD
+    E1["Cạnh (0,1,1): khác thành phần<br/>gộp, parity(1) = 1"] --> E2["Cạnh (1,2,1): khác thành phần<br/>gộp, parity(2) = 1 xor 1 = 0"]
+    E2 --> E3{"Cạnh (0,2,1): cùng gốc<br/>parity(0) xor parity(2) = 0 xor 0 = 0<br/>có bằng w = 1?"}
+    E3 -- "Không: chu trình 0-1-2 lẻ" --> R(["Từ chối, đáp án 2"])
+```
+
+Nếu cạnh thứ ba có `w = 0` thì `0 = 0`, cạnh được nhận và đáp án là 3.
+
+Hàm `find` vừa tìm gốc vừa cập nhật parity theo đường đi:
+
+```mermaid
+flowchart LR
+    X["x"] -- "p1" --> A["a"] -- "p2" --> G["gốc"]
+    X -. "sau nén: p1 xor p2" .-> G
+```
+
+### Các bước giải
+
+1. Khởi tạo `parent[i] = i`, `parity[i] = 0`, `size[i] = 1`.
+2. `find(x)`: đi lên tới gốc, rồi từ đỉnh gần gốc nhất trở xuống, cộng dồn xor và nối thẳng vào gốc.
+3. Với mỗi cạnh `(u, v, w)`: tìm gốc `ru`, `rv` và parity `pu`, `pv`.
+4. Cùng gốc: tăng đếm nếu `pu xor pv == w`. Khác gốc: gắn cây nhỏ vào cây lớn với `parity[rv] = pu xor pv xor w`, tăng đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·α(n)), gần như tuyến tính theo số cạnh.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Điều kiện trên **mọi chu trình** thường quy về một **thế vị (potential)** trên đỉnh; với chẵn lẻ, thế vị là một bit.
+- Union-Find có trọng số lưu "quan hệ với cha" và gộp quan hệ khi nén đường đi; cùng khuôn với bài tỉ lệ chia.
+- Khi gộp, công thức `pu xor pv xor w` đến từ yêu cầu `pu xor (parity gốc v mới) xor pv = w`.
+
+### Bài nâng cao gợi ý
+
+- [886. Possible Bipartition](#p0886): tô hai màu với mọi cạnh "khác màu" (tức `w = 1`).
+- [399. Evaluate Division](#p0399): Union-Find có trọng số với phép nhân thay cho xor.
+- [990. Satisfiability of Equality Equations](#p0990): kiểm tra nhất quán của các ràng buộc bằng Union-Find.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Graph Theory, Union-Find)
+- [547. Number of Provinces](#p0547) (Graph Theory, Union-Find)
+- [684. Redundant Connection](#p0684) (Graph Theory, Union-Find)
+- [685. Redundant Connection II](#p0685) (Graph Theory, Union-Find)
+- [765. Couples Holding Hands](11-tham-lam.md#p0765) (Graph Theory, Union-Find)
+- [785. Is Graph Bipartite?](#p0785) (Graph Theory, Union-Find)
+
+---
+
+## <a id="p3898"></a>3898. Find the Degree of Each Vertex
+
+**Độ khó:** Dễ · **Tag:** Array, Graph Theory, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-degree-of-each-vertex/) · [Lời giải 4 ngôn ngữ](../../easy/3898-find-the-degree-of-each-vertex/)
+
+### Bài toán hỏi gì
+
+Cho ma trận kề 0/1 của một đồ thị vô hướng không có khuyên, trả về bậc (số cạnh nối vào) của từng đỉnh.
+
+### Cách nghĩ
+
+- Trong ma trận kề, ô `[i][j] = 1` nghĩa là có cạnh giữa `i` và `j`. Hàng `i` vì thế liệt kê đúng các hàng xóm của `i`.
+- Bậc của đỉnh `i` là **số hàng xóm**, tức **tổng hàng `i`**.
+- Vì đường chéo luôn bằng 0 nên không có cạnh tự nối nào bị đếm nhầm. Vì ma trận đối xứng, dùng tổng cột cũng cho cùng kết quả.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng ma trận kề và danh sách kề.
+- Định nghĩa bậc của đỉnh trong đồ thị vô hướng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ma trận `[[0,1,0],[1,0,0],[0,0,0]]`:
+
+```mermaid
+flowchart LR
+    R0["hàng 0: 0 + 1 + 0"] --> D0(["bậc 1"])
+    R1["hàng 1: 1 + 0 + 0"] --> D1(["bậc 1"])
+    R2["hàng 2: 0 + 0 + 0"] --> D2(["bậc 0"])
+```
+
+Đồ thị tương ứng:
+
+```mermaid
+flowchart LR
+    V0(("0")) --- V1(("1"))
+    V2(("2"))
+```
+
+### Các bước giải
+
+1. Với mỗi hàng của ma trận, cộng các phần tử.
+2. Trả về mảng các tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), phải đọc toàn bộ ma trận.
+- **Bộ nhớ:** O(n) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Ma trận kề: hỏi "có cạnh `i`-`j` không" là O(1), nhưng liệt kê hàng xóm luôn tốn O(n). Danh sách kề thì ngược lại.
+- Định lý bắt tay: tổng các bậc bằng hai lần số cạnh; một cách tự kiểm tra kết quả.
+
+### Bài nâng cao gợi ý
+
+- [1791. Find Center of Star Graph](01-mang-va-bang-bam.md#p1791): tìm đỉnh có bậc đặc biệt.
+- [997. Find the Town Judge](01-mang-va-bang-bam.md#p0997): dùng bậc vào và bậc ra trong đồ thị có hướng.
+- [1615. Maximal Network Rank](#p1615): kết hợp bậc của hai đỉnh và trừ cạnh chung.
+
+### Bài liên quan (cùng tag)
+
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Graph Theory, Matrix)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Matrix)
+- [1591. Strange Printer II](#p1591) (Array, Graph Theory, Matrix)
+- [1632. Rank Transform of a Matrix](#p1632) (Array, Graph Theory, Matrix)
+- [1728. Cat and Mouse II](#p1728) (Array, Graph Theory, Matrix)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Matrix)
+
+---
+
+## <a id="p3905"></a>3905. Multi Source Flood Fill
+
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/multi-source-flood-fill/) · [Lời giải 4 ngôn ngữ](../../medium/3905-multi-source-flood-fill/)
+
+### Bài toán hỏi gì
+
+Một lưới `n x m` có vài ô được tô màu sẵn. Mỗi bước, mọi ô đã có màu đồng thời tô sang các ô kề cạnh còn trống. Nếu cùng một bước có nhiều màu chạm tới một ô, ô đó lấy màu có giá trị lớn nhất. Trả về lưới khi không còn ô nào thay đổi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng bước, mỗi bước quét cả lưới để tìm ô trống có hàng xóm đã tô. Số bước có thể tới cỡ n + m, mỗi bước O(n·m): quá chậm khi lưới dài 10^5 ô và chỉ có một nguồn ở góc.
+- **Nhận ra BFS:** một ô được tô đúng ở bước bằng khoảng cách (theo cạnh) tới nguồn gần nhất. "Lan đều từ nhiều điểm cùng lúc" chính là **BFS đa nguồn**: cho tất cả nguồn vào hàng đợi từ đầu.
+- **Phần khó là luật hòa:** nhiều màu tới cùng lúc thì lấy màu lớn nhất. Có hai cách:
+  - Xử lý theo từng tầng, gom ứng viên rồi mới chốt màu.
+  - Gọn hơn: **sắp xếp nguồn theo màu giảm dần** trước khi cho vào hàng đợi. Con được thêm vào hàng đợi theo thứ tự của cha và thừa hưởng màu cha, nên trong mỗi tầng các ô luôn xếp theo màu giảm dần. Màu đầu tiên chạm tới một ô chính là màu lớn nhất trong tầng đó, có thể tô ngay.
+- Lưu ý: màu tới ở **bước muộn hơn** không bao giờ được thắng, dù lớn hơn. BFS đảm bảo điều này vì ô đã tô thì không bị tô lại.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới, hàng đợi.
+- BFS đa nguồn: [994. Rotting Oranges](#p0994), [542. 01 Matrix](#p0542).
+- Tô màu lưới cơ bản: [733. Flood Fill](12-ma-tran-khoang-mo-phong.md#p0733).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới 3 x 3, nguồn màu 1 ở `(0,0)` và màu 2 ở `(2,2)`. Hàng đợi bắt đầu bằng màu 2 rồi đến màu 1.
+
+```mermaid
+flowchart LR
+    T0["Bước 0<br/>1 . .<br/>. . .<br/>. . 2"] --> T1["Bước 1<br/>1 1 .<br/>1 . 2<br/>. 2 2"]
+    T1 --> T2["Bước 2<br/>1 1 2<br/>1 2 2<br/>2 2 2"]
+```
+
+Ở bước 2, ba ô `(0,2)`, `(1,1)`, `(2,0)` bị cả hai màu chạm tới; nhờ màu 2 đứng trước trong hàng đợi, nó tô trước.
+
+Vì sao thứ tự trong hàng đợi được giữ:
+
+```mermaid
+flowchart TD
+    S["Sắp nguồn theo màu giảm dần"] --> L0["Tầng 0: màu giảm dần"]
+    L0 --> L1["Con được thêm theo thứ tự cha<br/>và mang màu cha"]
+    L1 --> L2["Tầng 1 cũng giảm dần theo màu"]
+    L2 --> Q{"Ô trống bị chạm lần đầu?"}
+    Q -- "Có" --> C["Tô ngay: đây là màu lớn nhất<br/>trong tầng chạm tới nó"]
+    Q -- "Không, đã tô" --> K["Bỏ qua"]
+```
+
+### Các bước giải
+
+1. Sắp nguồn theo màu giảm dần, tô các ô nguồn và đưa vào hàng đợi.
+2. Lấy một ô ra; với mỗi ô kề còn bằng 0, tô bằng màu của ô hiện tại rồi đưa vào hàng đợi.
+3. Hàng đợi rỗng thì trả về lưới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·m + s log s), mỗi ô vào hàng đợi đúng một lần, cộng chi phí sắp `s` nguồn.
+- **Bộ nhớ:** O(n·m) cho lưới và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- "Lan đồng thời từ nhiều điểm" = BFS đa nguồn, không cần mô phỏng từng bước trên cả lưới.
+- Luật phá hòa trong cùng một tầng có thể xử lý bằng **thứ tự khởi tạo hàng đợi**, miễn là thứ tự đó được bảo toàn qua các tầng.
+- Nếu luật phá hòa phức tạp hơn (ví dụ phụ thuộc nhiều yếu tố), hãy xử lý theo tầng: gom ứng viên của cả tầng rồi mới chốt.
+- Với lưới chỉ cho biết `n·m ≤ 10^5`, dùng mảng phẳng chỉ số `r·m + c` để tránh cấp phát nhiều.
+
+### Bài nâng cao gợi ý
+
+- [1765. Map of Highest Peak](#p1765): BFS đa nguồn để gán độ cao theo khoảng cách.
+- [1162. As Far from Land as Possible](#p1162): khoảng cách lớn nhất tới nguồn gần nhất.
+- [2812. Find the Safest Path in a Grid](08-tim-kiem-nhi-phan.md#p2812): BFS đa nguồn rồi tìm đường tối ưu trên kết quả.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
+- [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
+- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
+- [463. Island Perimeter](#p0463) (Array, Breadth-First Search, Matrix)
+
+---
+
+## <a id="p3910"></a>3910. Count Connected Subgraphs with Even Node Sum
+
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-connected-subgraphs-with-even-node-sum/) · [Lời giải 4 ngôn ngữ](../../hard/3910-count-connected-subgraphs-with-even-node-sum/)
+
+### Bài toán hỏi gì
+
+Một đồ thị vô hướng nhỏ (tối đa 13 đỉnh), mỗi đỉnh mang giá trị 0 hoặc 1. Đếm các tập đỉnh khác rỗng sao cho đồ thị con cảm sinh (giữ các đỉnh trong tập và các cạnh có cả hai đầu trong tập) liên thông và tổng giá trị là số chẵn.
+
+### Cách nghĩ
+
+- **Giới hạn là gợi ý lớn nhất:** n ≤ 13 nghĩa là chỉ có 2^13 - 1 = 8191 tập con. Thử hết từng tập là hoàn toàn khả thi, chỉ cần kiểm tra mỗi tập nhanh.
+- **Biểu diễn tập con bằng bitmask:** bit `i` bật nghĩa là đỉnh `i` thuộc tập. Lưu danh sách kề của mỗi đỉnh cũng dưới dạng bitmask `adj[i]`. Khi đó mọi phép toán tập hợp là phép toán bit.
+- **Kiểm tra tính chẵn:** tổng các giá trị 0/1 chẵn khi số đỉnh mang giá trị 1 trong tập là chẵn: `popcount(mask & ones)` chẵn. Phép này rẻ nên làm trước để loại sớm.
+- **Kiểm tra liên thông:** loang (flood fill) chỉ bên trong tập: bắt đầu từ đỉnh có bit thấp nhất, lần lượt thêm `adj[u] & mask` của các đỉnh mới. Tập liên thông khi đã loang tới đúng `mask`.
+- Không cần DSU hay thuật toán phức tạp: đôi khi "vét cạn thông minh" chính là lời giải dự kiến.
+
+### Kiến thức cần có trước
+
+- Duyệt tập con bằng bitmask, phép `mask & -mask` lấy bit thấp nhất.
+- DFS/BFS kiểm tra liên thông.
+- Đếm số bit 1 (popcount).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 0, 1]`, cạnh `0-1`, `1-2`: chỉ có `{1}` (tổng 0) và `{0, 1, 2}` (tổng 2) vừa chẵn vừa liên thông; `{0, 2}` tổng chẵn nhưng không liên thông.
+
+Luồng kiểm tra cho mỗi tập:
+
+```mermaid
+flowchart TD
+    M["mask từ 1 đến 2^n - 1"] --> P{"popcount(mask & ones) chẵn?"}
+    P -- "Không" --> SKIP["Bỏ qua"]
+    P -- "Có" --> F["reached = bit thấp nhất của mask"]
+    F --> L["Lấy u từ frontier<br/>mới = adj[u] & mask & ~reached"]
+    L --> Q{"frontier còn đỉnh?"}
+    Q -- "Có" --> L
+    Q -- "Không" --> C{"reached == mask?"}
+    C -- "Có" --> CNT["Đếm +1"]
+    C -- "Không" --> SKIP
+```
+
+Loang trong tập `{0, 1, 2}` (mask `111`) của ví dụ:
+
+```mermaid
+flowchart LR
+    A["reached = 001<br/>(đỉnh 0)"] --> B["adj[0] = 010<br/>reached = 011"]
+    B --> C["adj[1] = 101<br/>reached = 111"]
+    C --> R(["reached == mask<br/>liên thông"])
+```
+
+### Các bước giải
+
+1. Dựng `adj[i]` dạng bitmask và `ones` = bitmask các đỉnh giá trị 1.
+2. Với mỗi `mask` từ 1 đến `2^n - 1`: bỏ qua nếu `popcount(mask & ones)` lẻ.
+3. Loang trong `mask` từ bit thấp nhất; nếu tới được cả `mask` thì tăng bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^n · n): mỗi lần loang xử lý mỗi đỉnh của tập một lần, mỗi bước là vài phép bit.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Thấy n ≤ 15 hoặc 20, hãy nghĩ tới duyệt tập con bằng bitmask.
+- Danh sách kề dạng bitmask biến BFS/DFS thành vài phép AND/OR.
+- Tính chẵn lẻ của tổng các giá trị 0/1 chỉ phụ thuộc số lượng số 1.
+- Kiểm tra rẻ trước, kiểm tra đắt sau.
+
+### Bài nâng cao gợi ý
+
+- [1617. Count Subtrees With Max Distance Between Cities](#p1617): duyệt tập con, kiểm tra liên thông rồi tính đường kính.
+- [2044. Count Number of Maximum Bitwise-OR Subsets](05-toan-va-bit.md#p2044): duyệt tập con bằng bitmask ở mức nhập môn.
+- [1494. Parallel Courses II](10-quy-hoach-dong.md#p1494): DP trên bitmask khi vét cạn thuần không đủ.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [3493. Properties Graph](#p3493) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [3607. Power Grid Maintenance](#p3607) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+
+---
+
+## <a id="p3928"></a>3928. Minimum Cost to Buy Apples II
+
+**Độ khó:** Khó · **Tag:** Array, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3928-minimum-cost-to-buy-apples-ii/)
+
+### Bài toán hỏi gì
+
+Các cửa hàng nối bằng đường hai chiều. Ở mỗi cửa hàng có thể mua táo tại chỗ, hoặc đi tay không tới cửa hàng khác (trả giá gốc mỗi con đường), mua táo rồi mang về (trả giá gốc nhân hệ số thuế của từng con đường). Đường đi và đường về có thể khác nhau. Với mỗi cửa hàng, tìm chi phí nhỏ nhất để có táo ở nhà.
+
+### Cách nghĩ
+
+- **Công thức thô:** đáp án cho `s` là `min_j (đường_rỗng(s, j) + giá[j] + đường_chở(j, s))`, với hai **độ đo khác nhau** cho đi và về. Tính khoảng cách mọi cặp bằng Floyd tốn O(n³) = 10^9, quá chậm.
+- Bài cũ (Minimum Cost to Buy Apples) dùng cùng một độ đo nhân hệ số chung nên chỉ cần một Dijkstra đa nguồn. Ở đây độ đo khác nhau theo từng cạnh nên mẹo đó không áp dụng được.
+- **Ý tưởng then chốt: đồ thị hai tầng.** Gộp cả hành trình thành **một đường đi**: trạng thái là `(đỉnh, tay không)` hoặc `(đỉnh, đang chở táo)`. Tầng "tay không" dùng giá gốc, tầng "đang chở" dùng giá nhân thuế, và việc mua táo tại `v` là một cạnh chuyển tầng có trọng số `giá[v]`. Đáp án cho `s` là đường ngắn nhất từ `(s, tay không)` tới `(s, đang chở)`.
+- Với `n ≤ 1000` và tối đa 2000 đường, chạy **một Dijkstra cho mỗi cửa hàng** là chấp nhận được. Hai cách cắt tỉa: đáp án không bao giờ vượt `giá[s]` (mua tại chỗ), nên bỏ mọi trạng thái có chi phí từ mức đó trở lên; và dừng ngay khi lấy `(s, đang chở)` ra khỏi hàng đợi.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên: [743. Network Delay Time](#p0743).
+- Kỹ thuật **nhân bản đồ thị theo trạng thái** (thêm một chiều vào đỉnh): [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293), [787. Cheapest Flights Within K Stops](#p0787).
+
+### Ý tưởng và sơ đồ
+
+Đồ thị hai tầng cho ví dụ 2 (`giá = [9, 4, 6]`, đường 0-1 giá 1 thuế 3, đường 1-2 giá 4 thuế 2):
+
+```mermaid
+flowchart LR
+    subgraph E["Tầng tay không (giá gốc)"]
+        E0["0"] --- |"1"| E1["1"]
+        E1 --- |"4"| E2["2"]
+    end
+    subgraph L["Tầng đang chở (giá × thuế)"]
+        L0["0"] --- |"3"| L1["1"]
+        L1 --- |"8"| L2["2"]
+    end
+    E0 -- "mua 9" --> L0
+    E1 -- "mua 4" --> L1
+    E2 -- "mua 6" --> L2
+```
+
+Từ cửa hàng 0: `(0, rỗng) → (1, rỗng)` giá 1, mua ở 1 giá 4, `(1, chở) → (0, chở)` giá 3: tổng 8 < 9.
+
+Một lượt Dijkstra cho nguồn `s`:
+
+```mermaid
+flowchart TD
+    A["limit = giá[s]<br/>đẩy (s, rỗng) với chi phí 0"] --> B["Lấy trạng thái chi phí nhỏ nhất"]
+    B --> C{"Chi phí ≥ limit?"}
+    C -- "Có" --> B
+    C -- "Không" --> D{"Là (s, đang chở)?"}
+    D -- "Có" --> OK(["Đáp án = chi phí này"])
+    D -- "Không" --> E["Nới lỏng: mua tại chỗ (nếu rỗng)<br/>và đi tiếp trong cùng tầng"] --> B
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề, mỗi con đường lưu cả giá gốc và giá nhân thuế.
+2. Với mỗi cửa hàng `s`, chạy Dijkstra trên các trạng thái hai tầng từ `(s, rỗng)`, cận trên `limit = giá[s]`.
+3. Khi lấy được `(s, đang chở)`, chi phí của nó là đáp án; nếu không, đáp án là `giá[s]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · (n + m) log n) trong trường hợp xấu nhất; cắt tỉa theo `limit` thường làm nhanh hơn nhiều.
+- **Bộ nhớ:** O(n + m).
+
+### Sau bài này bạn nên biết
+
+- Khi hành trình gồm nhiều **pha** với luật giá khác nhau, hãy thêm pha vào trạng thái: đồ thị nhiều tầng.
+- Đường đi khứ hồi với hai độ đo vẫn quy được về một bài đường đi ngắn nhất từ `(s, pha 0)` tới `(s, pha 1)`.
+- Một cận trên có sẵn (mua tại chỗ) giúp cắt tỉa Dijkstra rất hiệu quả.
+- Chi phí trung gian có thể tới 10^11: dùng số 64 bit, dù đáp án cuối vừa 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [787. Cheapest Flights Within K Stops](#p0787): thêm số chặng đã đi vào trạng thái.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): BFS trên trạng thái (ô, số lần phá còn lại).
+- [743. Network Delay Time](#p0743): Dijkstra cơ bản để luyện tay.
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2662. Minimum Cost of a Path With Special Roads](#p2662) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [3112. Minimum Time to Visit Disappearing Nodes](#p3112) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p3970"></a>3970. Shortest Path With At Most K Consecutive Identical Characters
+
+**Độ khó:** Trung bình · **Tag:** String, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/) · [Lời giải 4 ngôn ngữ](../../medium/3970-shortest-path-with-at-most-k-consecutive-identical-characters/)
+
+### Bài toán hỏi gì
+
+Mỗi đỉnh của một đồ thị có hướng, có trọng số, mang một chữ cái. Tìm đường đi rẻ nhất từ đỉnh 0 đến đỉnh `n - 1` sao cho khi đọc lần lượt chữ cái của các đỉnh đi qua, không có chữ nào lặp liên tiếp quá `k` lần. Được phép đi lại đỉnh và cạnh cũ; nếu không có đường hợp lệ thì trả về -1.
+
+### Cách nghĩ
+
+- **Thử Dijkstra thường trên đỉnh:** sai. Đến một đỉnh với chi phí nhỏ hơn chưa chắc tốt hơn, vì có thể đang mang một chuỗi chữ giống nhau dài hơn, làm chặn các bước đi sau. Hai lần đến cùng một đỉnh **không so sánh được** chỉ bằng chi phí.
+- **Câu hỏi mở khóa:** tương lai của đường đi phụ thuộc vào những gì? Chỉ hai thứ: đang đứng ở đỉnh nào, và **chuỗi chữ giống nhau hiện tại dài bao nhiêu** (`run`). Chữ cái đang lặp chính là nhãn của đỉnh hiện tại, nên không cần lưu thêm.
+- Vậy **mở rộng trạng thái** thành `(đỉnh, run)` với `1 ≤ run ≤ k`. Trên đồ thị trạng thái mới, hai lần đến cùng trạng thái so sánh được bằng chi phí, nên Dijkstra lại đúng.
+- Chuyển trạng thái qua cạnh `u → v`: nếu `labels[v] == labels[u]` thì `run + 1` (bị cấm nếu vượt `k`), ngược lại `run = 1`.
+- Số trạng thái `n·k ≤ 2.5·10^6`, số cạnh trạng thái `m·k ≤ 2.5·10^6`: Dijkstra với heap chạy tốt. Trọng số dương nên lần đầu đỉnh `n - 1` được lấy ra khỏi heap là tối ưu.
+- Việc "được đi lại đỉnh" chính là lý do bài toán thú vị: đôi khi phải đi vòng qua một đỉnh khác chữ để "ngắt" chuỗi lặp.
+
+### Kiến thức cần có trước
+
+- Dijkstra với hàng đợi ưu tiên.
+- Kỹ thuật **mở rộng trạng thái** (state-space expansion) cho bài đường đi có ràng buộc.
+- [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064) hay các bài quy hoạch động trên lưới giúp quen với "trạng thái = vị trí + thông tin phụ".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cần đi vòng: nhãn `"aaba"`, `k = 2`, cạnh `0→1`, `1→3`, `1→2`, `2→1` (mỗi cạnh 1) và `0→3` (50). Đường thẳng `0→1→3` đọc ra `aaa`, vượt `k`. Đi vòng `0→1→2→1→3` đọc `aabaa`, hợp lệ, chi phí 4.
+
+```mermaid
+flowchart LR
+    S0["(0, run 1)<br/>chi phí 0"] --> S1["(1, run 2)<br/>chi phí 1"]
+    S1 -- "đến 3 sẽ thành run 3 > k" --> X(["Cấm"])
+    S1 --> S2["(2, run 1)<br/>chi phí 2"]
+    S2 --> S3["(1, run 1)<br/>chi phí 3"]
+    S3 --> S4["(3, run 2)<br/>chi phí 4"]
+```
+
+Quy tắc chuyển trạng thái khi xét cạnh `u → v`:
+
+```mermaid
+flowchart TD
+    A["Lấy (u, run) có chi phí nhỏ nhất"] --> B{"labels[v] = labels[u]?"}
+    B -- "Có" --> C["run' = run + 1"]
+    B -- "Không" --> D["run' = 1"]
+    C --> E{"run' ≤ k?"}
+    E -- "Không" --> F(["Bỏ cạnh này"])
+    E -- "Có" --> G["Thử cập nhật dist[v][run']"]
+    D --> G
+```
+
+### Các bước giải
+
+1. Nếu `n == 1`, trả về 0 (đã ở đích).
+2. Dựng danh sách kề. `dist[0][1] = 0`, đẩy `(0, 0, 1)` vào heap.
+3. Lấy trạng thái chi phí nhỏ nhất; bỏ qua nếu đã lỗi thời; nếu là đỉnh `n - 1` thì trả về chi phí.
+4. Duyệt các cạnh ra, tính `run'`, cập nhật và đẩy vào heap nếu tốt hơn.
+5. Heap rỗng mà chưa tới đích: trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k · (n + m) · log(k · m)).
+- **Bộ nhớ:** O(k · n + m).
+
+### Sau bài này bạn nên biết
+
+- Khi Dijkstra thường "sai vì thiếu thông tin", hãy hỏi: *thông tin tối thiểu nào quyết định tương lai?* rồi đưa nó vào trạng thái.
+- Ràng buộc nhỏ (`k ≤ 50`) là gợi ý rằng tham số đó nên trở thành một chiều của trạng thái.
+- Dùng mảng phẳng `node * (k + 1) + run` thay cho mảng hai chiều để tiết kiệm bộ nhớ và mã hóa trạng thái trong heap.
+
+### Bài nâng cao gợi ý
+
+- [743. Network Delay Time](#p0743): Dijkstra cơ bản để nắm vững trước.
+- [787. Cheapest Flights Within K Stops](#p0787): thêm số điểm dừng vào trạng thái.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): trạng thái gồm vị trí và số lần phá tường còn lại.
+- [1928. Minimum Cost to Reach Destination in Time](10-quy-hoach-dong.md#p1928): hai tiêu chí chi phí và thời gian, cũng cần trạng thái mở rộng.
+
+### Bài liên quan (cùng tag)
+
+- [332. Reconstruct Itinerary](#p0332) (Graph Theory, Heap (Priority Queue), String)
+- [399. Evaluate Division](#p0399) (Graph Theory, Shortest Path, String)
+- [743. Network Delay Time](#p0743) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p3977"></a>3977. Minimum Time to Reach Target With Limited Power
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/) · [Lời giải 4 ngôn ngữ](../../hard/3977-minimum-time-to-reach-target-with-limited-power/)
+
+### Bài toán hỏi gì
+
+Một tín hiệu đi trên đồ thị có hướng từ `source` đến `target`. Rời một đỉnh `u` tốn `cost[u]` năng lượng (chỉ được rời nếu còn đủ), mỗi cạnh tốn một khoảng thời gian. Tìm thời gian đến `target` nhỏ nhất, và trong các đường đi đạt thời gian đó, lượng năng lượng còn lại lớn nhất. Không tới được thì trả về `[-1, -1]`.
+
+### Cách nghĩ
+
+- **Dijkstra theo thời gian trên đỉnh:** sai, vì đến một đỉnh nhanh hơn nhưng còn ít năng lượng có thể không đi tiếp được, trong khi đường chậm hơn còn nhiều năng lượng lại tới đích.
+- **Mở rộng trạng thái:** `(p, v)` = đang ở `v` với đúng `p` năng lượng. Có tối đa `(power + 1) · n ≈ 10^6` trạng thái.
+- **Câu hỏi mở khóa:** có cần hàng đợi ưu tiên không? Mỗi bước đi tiêu ít nhất 1 năng lượng (`cost ≥ 1`), nên `p` **giảm nghiêm ngặt** dọc mọi đường đi. Đồ thị trạng thái là một **DAG** sắp theo `p` giảm dần. Trên DAG, chỉ cần xử lý theo thứ tự tô-pô: duyệt `p` từ `power` xuống 1, với mỗi cạnh `(u, v, t)` nới lỏng `dist[p - cost[u]][v]`. Không cần heap, không cần log.
+- **Hai tiêu chí:** sau khi có `dist[p][target]` cho mọi `p`, thời gian nhỏ nhất là min theo `p`. Duyệt `p` từ cao xuống thấp và chỉ thay khi thời gian **nhỏ hơn hẳn**, ta tự động giữ `p` lớn nhất trong các trường hợp hòa.
+- Trường hợp `source == target`: đường rỗng cho `[0, power]`, công thức trên tự xử lý.
+- Thời gian có thể tới khoảng 10^12 (nhiều cạnh 10^9), cần 64 bit.
+
+### Kiến thức cần có trước
+
+- Mở rộng trạng thái cho bài đường đi có tài nguyên giới hạn.
+- Quy hoạch động trên DAG theo thứ tự tô-pô; nhận ra khi nào một đại lượng đơn điệu tạo ra thứ tự đó.
+- Dijkstra (để so sánh và hiểu vì sao ở đây không cần).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: `power = 4`, `cost = [2, 3, 1, 1, 1]`, đường `0→1→4` và `0→2→3→4` (mỗi cạnh 1 giây).
+
+```mermaid
+flowchart LR
+    A["(p=4, đỉnh 0)<br/>t = 0"] -- "tốn 2" --> B["(p=2, đỉnh 1)<br/>t = 1"]
+    A -- "tốn 2" --> C["(p=2, đỉnh 2)<br/>t = 1"]
+    B -- "cần 3 > 2" --> X(["Kẹt"])
+    C -- "tốn 1" --> D["(p=1, đỉnh 3)<br/>t = 2"]
+    D -- "tốn 1" --> E["(p=0, đỉnh 4)<br/>t = 3"]
+```
+
+Kết quả `[3, 0]`. Thứ tự xử lý của DP:
+
+```mermaid
+flowchart TD
+    I["dist[power][source] = 0"] --> L["Với p = power, power-1, ..., 1"]
+    L --> E["Với mỗi cạnh (u, v, t):<br/>nếu dist[p][u] hữu hạn và p ≥ cost[u]"]
+    E --> R["dist[p - cost[u]][v] = min(..., dist[p][u] + t)"]
+    R --> L
+    L -- "xong" --> S["Quét p từ cao xuống thấp,<br/>giữ thời gian nhỏ nhất (thay khi nhỏ hơn hẳn)"]
+    S --> O(["[thời gian, năng lượng còn lại]"])
+```
+
+### Các bước giải
+
+1. Tạo bảng `dist[p][v]` bằng vô cùng, đặt `dist[power][source] = 0`.
+2. Với `p` từ `power` xuống 1, duyệt mọi cạnh và nới lỏng như trên.
+3. Quét `p` từ `power` xuống 0, tìm `dist[p][target]` nhỏ nhất, giữ `p` đầu tiên đạt được.
+4. Trả về `[thời gian, p]` hoặc `[-1, -1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(power · (n + m)), khoảng 2·10^6 phép.
+- **Bộ nhớ:** O(power · n).
+
+### Sau bài này bạn nên biết
+
+- Khi một tài nguyên **giảm nghiêm ngặt** sau mỗi bước, đồ thị trạng thái không có chu trình: thay Dijkstra bằng DP theo thứ tự tài nguyên.
+- Tối ưu hai tiêu chí theo thứ tự ưu tiên có thể xử lý ở bước tổng hợp cuối, thay vì nhồi vào phép so sánh trong heap.
+- Cẩn thận tràn số khi cộng dồn trọng số lớn.
+
+### Bài nâng cao gợi ý
+
+- [787. Cheapest Flights Within K Stops](#p0787): tài nguyên là số chặng, cũng có thể giải bằng Bellman-Ford theo tầng.
+- [1928. Minimum Cost to Reach Destination in Time](10-quy-hoach-dong.md#p1928): hai đại lượng thời gian và phí, trạng thái (đỉnh, thời gian).
+- [1514. Path with Maximum Probability](#p1514): biến thể Dijkstra với tiêu chí nhân xác suất.
+- [743. Network Delay Time](#p0743): Dijkstra nền tảng.
+
+### Bài liên quan (cùng tag)
+
+- [3620. Network Recovery Pathways](10-quy-hoach-dong.md#p3620) (Array, Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)

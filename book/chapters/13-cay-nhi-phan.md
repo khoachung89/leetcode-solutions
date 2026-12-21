@@ -187,6 +187,12 @@ flowchart TD
 | 3715 | [Sum of Perfect Square Ancestors](#p3715) | Khó | Square-free kernel counting during DFS |
 | 3772 | [Maximum Subgraph Score in a Tree](#p3772) | Khó | Tree DP with rerooting |
 | 3786 | [Total Sum of Interaction Cost in Tree Groups](#p3786) | Khó | Edge contribution with per-group subtree counts |
+| 3812 | [Minimum Edge Toggles on a Tree](#p3812) | Khó | Leaves-up parity: a node with odd need takes its parent edge |
+| 3820 | [Pythagorean Distance Nodes in a Tree](#p3820) | Trung bình | Three BFS runs, then check each node |
+| 3841 | [Palindromic Path Queries in a Tree](#p3841) | Khó | Euler tour + XOR Fenwick tree + binary-lifting LCA |
+| 3939 | [Count Non Adjacent Subsets in a Rooted Tree](#p3939) | Khó | Tree DP (take / skip) over sums modulo k |
+| 3965 | [Finish Time of Tasks I](#p3965) | Trung bình | Post-order tree DP |
+| 3997 | [Count Dominant Nodes in a Binary Tree](#p3997) | Trung bình | Post-order DFS returning subtree maximum |
 
 ---
 
@@ -12406,3 +12412,500 @@ Vì ta đi thứ tự DFS từ cuối lên đầu, mọi con đều được x�
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Tree)
 - [1932. Merge BSTs to Create Single BST](#p1932) (Array, Depth-First Search, Tree)
 - [1993. Operations on Tree](15-thiet-ke-cau-truc-du-lieu.md#p1993) (Array, Depth-First Search, Tree)
+
+---
+
+## <a id="p3812"></a>3812. Minimum Edge Toggles on a Tree
+
+**Độ khó:** Khó · **Tag:** Tree, Depth-First Search, Graph Theory, Topological Sort, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-edge-toggles-on-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3812-minimum-edge-toggles-on-a-tree/)
+
+### Bài toán hỏi gì
+
+Mỗi nút của một cây có màu 0 hoặc 1. Bật một cạnh sẽ lật màu cả hai đầu của cạnh đó. Tìm danh sách ngắn nhất các chỉ số cạnh (xếp tăng dần) biến màu ban đầu thành màu đích, hoặc trả về `[-1]` nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên 2ⁿ trạng thái màu, hoặc thử mọi tập cạnh: chỉ khả thi với cây vài nút.
+- **Thứ tự và lặp lại không quan trọng:** các lần lật giao hoán, và bật một cạnh hai lần thì triệt tiêu. Vậy lời giải ngắn nhất dùng mỗi cạnh tối đa một lần: ta đi tìm một **tập** cạnh. Nút `v` có màu đúng khi số cạnh được chọn chạm vào nó có tính chẵn lẻ bằng `need[v] = start[v] xor target[v]`.
+- **Khi nào không thể?** Mỗi lần bật đổi màu đúng hai nút, nên số nút đang sai màu thay đổi một lượng chẵn. Nếu số nút có `need = 1` là lẻ thì không bao giờ về 0: trả `[-1]`.
+- **Câu hỏi then chốt:** trên cây, có bao nhiêu tập cạnh thỏa? Xét một **lá**: nó chỉ có một cạnh, nên cạnh đó *bắt buộc* được chọn khi và chỉ khi lá cần lật. Quyết định xong, ta "gỡ" lá ra và cập nhật nhu cầu của nút cha; cây nhỏ đi và lặp lại. Mọi lựa chọn đều bị ép, nên tập cạnh là **duy nhất**, và vì thế cũng là nhỏ nhất. Không cần tối ưu gì cả, chỉ cần tìm đúng tập đó.
+- Cài đặt "gỡ lá dần" chính là duyệt các nút theo thứ tự **con trước cha** (hậu thứ tự, hoặc tiền thứ tự đảo ngược) từ gốc 0.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây bằng danh sách kề, DFS lặp (không đệ quy để tránh tràn ngăn xếp với n = 10⁵).
+- Tính chẵn lẻ và XOR.
+- Mẫu "xử lý từ lá lên gốc, đẩy phần dư lên cha": [979. Distribute Coins in Binary Tree](#p0979).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 2 của đề: cạnh 0..5 là `0-1, 1-2, 2-3, 3-4, 3-5, 1-6`, nút cần lật là 3 và 6 (`need` = 0001001). Gốc 0, xử lý con trước cha:
+
+```mermaid
+flowchart TD
+    N4["Nút 4: need 0, bỏ qua"] --> N5["Nút 5: need 0, bỏ qua"]
+    N5 --> N3["Nút 3: need 1<br/>chọn cạnh 2 (3-2), need[2] = 1"]
+    N3 --> N2["Nút 2: need 1<br/>chọn cạnh 1 (2-1), need[1] = 1"]
+    N2 --> N6["Nút 6: need 1<br/>chọn cạnh 5 (6-1), need[1] = 0"]
+    N6 --> N1["Nút 1: need 0, bỏ qua"]
+    N1 --> R(["Gốc 0: need 0, xong<br/>kết quả [1, 2, 5]"])
+```
+
+Quy tắc tại mỗi nút không phải gốc:
+
+```mermaid
+flowchart LR
+    U["Nút u (mọi con đã xử lý)"] --> Q{"need[u] = 1?"}
+    Q -- "Có" --> P["Chọn cạnh (u, cha)<br/>need[cha] ^= 1"]
+    Q -- "Không" --> S["Không chọn cạnh lên cha"]
+```
+
+Tại gốc, phần nhu cầu còn lại bằng tính chẵn lẻ của tổng ban đầu, đã kiểm tra là chẵn, nên gốc luôn đúng màu.
+
+### Các bước giải
+
+1. Tính `need[v]`; nếu tổng lẻ, trả `[-1]`.
+2. Dựng danh sách kề kèm chỉ số cạnh; DFS lặp từ nút 0 để ghi cha, cạnh lên cha và thứ tự thăm.
+3. Duyệt thứ tự thăm từ cuối về đầu (con trước cha). Với nút `u` khác gốc có `need[u] = 1`: chọn cạnh lên cha, lật `need[cha]`.
+4. Sắp xếp các chỉ số cạnh đã chọn và trả về (danh sách rỗng nếu không cần bật gì).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp kết quả; phần duyệt cây là O(n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Bài "lật/bật" thường quy về đại số chẵn lẻ: thứ tự không quan trọng, mỗi thao tác dùng tối đa một lần.
+- Trên cây, ràng buộc tại lá ép quyết định cho cạnh duy nhất của nó; gỡ lá dần cho lời giải tham lam đúng và thường là duy nhất.
+- Kiểm tra bất biến (tổng chẵn lẻ) trước để phát hiện trường hợp vô nghiệm.
+- Với cây sâu tới 10⁵ nút, dùng ngăn xếp tường minh thay cho đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [979. Distribute Coins in Binary Tree](#p0979): đẩy phần thừa/thiếu từ lá lên gốc, đếm số lần qua mỗi cạnh.
+- [968. Binary Tree Cameras](#p0968): tham lam từ lá lên với trạng thái tại mỗi nút.
+- [2440. Create Components With Same Value](14-do-thi-bfs-dfs.md#p2440): cắt cạnh dựa trên tổng cây con tính từ lá lên.
+
+### Bài liên quan (cùng tag)
+
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Depth-First Search, Graph Theory, Topological Sort, Tree)
+- [2246. Longest Path With Different Adjacent Characters](#p2246) (Depth-First Search, Graph Theory, Topological Sort, Tree)
+- [207. Course Schedule](14-do-thi-bfs-dfs.md#p0207) (Depth-First Search, Graph Theory, Topological Sort)
+- [210. Course Schedule II](14-do-thi-bfs-dfs.md#p0210) (Depth-First Search, Graph Theory, Topological Sort)
+- [310. Minimum Height Trees](14-do-thi-bfs-dfs.md#p0310) (Depth-First Search, Graph Theory, Topological Sort)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Depth-First Search, Graph Theory, Topological Sort)
+
+---
+
+## <a id="p3820"></a>3820. Pythagorean Distance Nodes in a Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/pythagorean-distance-nodes-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../medium/3820-pythagorean-distance-nodes-in-a-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây và ba đỉnh đánh dấu phân biệt `x`, `y`, `z`. Một đỉnh được gọi là đặc biệt nếu ba khoảng cách từ nó tới ba đỉnh đánh dấu, sau khi sắp xếp tăng dần thành `a ≤ b ≤ c`, thỏa `a² + b² = c²`. Đếm số đỉnh đặc biệt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi đỉnh `u`, chạy BFS để tính ba khoảng cách. Đó là n lần BFS, O(n²), quá chậm với n = 10^5.
+- **Đảo chiều câu hỏi:** thay vì "từ mỗi `u` đi tìm `x`", hãy hỏi "từ `x` đi tới mọi `u`". Khoảng cách là đối xứng, nên **một** BFS từ `x` cho ngay `dist(u, x)` của mọi `u`. Ba nguồn, ba lần BFS, là đủ dữ liệu cho mọi đỉnh.
+- Phần còn lại chỉ là kiểm tra điều kiện Pythagore cho từng đỉnh: sắp xếp ba số rồi so sánh bình phương.
+- Lưu ý: khoảng cách có thể bằng 0 (chính `u` là một đỉnh đánh dấu). Khi đó điều kiện thành `b = c`, nên đỉnh đánh dấu đặc biệt khi nó cách đều hai đỉnh còn lại.
+- Bình phương tới 10^10, vượt `int` 32-bit: dùng số 64-bit trong C#.
+
+### Kiến thức cần có trước
+
+- BFS trên đồ thị không trọng số cho khoảng cách ngắn nhất từ một nguồn.
+- Biểu diễn cây bằng danh sách kề từ danh sách cạnh.
+- Tính đối xứng của khoảng cách trong đồ thị vô hướng.
+
+### Ý tưởng và sơ đồ
+
+Sơ đồ tổng thể: ba BFS độc lập rồi một lượt kiểm tra.
+
+```mermaid
+flowchart LR
+    E["Danh sách cạnh"] --> G["Danh sách kề"]
+    G --> BX["BFS từ x → dx[]"]
+    G --> BY["BFS từ y → dy[]"]
+    G --> BZ["BFS từ z → dz[]"]
+    BX --> C["Với mỗi u:<br/>sắp xếp (dx, dy, dz)<br/>kiểm tra a² + b² = c²"]
+    BY --> C
+    BZ --> C
+    C --> R(["Số đỉnh đặc biệt"])
+```
+
+Ví dụ cây hình sao tâm 0 với ba lá 1, 2, 3 và `x, y, z = 1, 2, 3`:
+
+```mermaid
+flowchart TD
+    N0["Đỉnh 0: (1, 1, 1)<br/>1 + 1 ≠ 1 → không"]
+    N1["Đỉnh 1: (0, 2, 2)<br/>0 + 4 = 4 → có"]
+    N2["Đỉnh 2: (2, 0, 2) → (0, 2, 2) → có"]
+    N3["Đỉnh 3: (2, 2, 0) → (0, 2, 2) → có"]
+    N0 --> T(["Tổng: 3"])
+    N1 --> T
+    N2 --> T
+    N3 --> T
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề từ `edges`.
+2. Viết hàm BFS trả về mảng khoảng cách từ một nguồn.
+3. Gọi BFS từ `x`, `y`, `z`.
+4. Với mỗi đỉnh, sắp xếp ba khoảng cách và đếm nếu `a·a + b·b == c·c`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), ba BFS và kiểm tra hằng số cho mỗi đỉnh.
+- **Bộ nhớ:** O(n) cho danh sách kề và ba mảng khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- "Khoảng cách từ mọi đỉnh tới một vài đỉnh cố định" = **BFS ngược từ các đỉnh cố định**. Số BFS bằng số đỉnh cố định, không phải số đỉnh truy vấn.
+- Sắp xếp ba giá trị trước khi so sánh giúp không phải xét 3! hoán vị.
+- Cảnh giác tràn số khi bình phương khoảng cách.
+
+### Bài nâng cao gợi ý
+
+- [2203. Minimum Weighted Subgraph With the Required Paths](14-do-thi-bfs-dfs.md#p2203): chạy Dijkstra từ ba nguồn (một lần trên đồ thị đảo chiều) rồi kết hợp tại mỗi đỉnh.
+- [863. All Nodes Distance K in Binary Tree](#p0863): BFS từ một đỉnh trong cây để lấy các đỉnh ở khoảng cách cho trước.
+- [310. Minimum Height Trees](14-do-thi-bfs-dfs.md#p0310): suy luận về khoảng cách trong cây để tìm tâm.
+
+### Bài liên quan (cùng tag)
+
+- [100. Same Tree](#p0100) (Breadth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Breadth-First Search, Tree)
+- [102. Binary Tree Level Order Traversal](#p0102) (Breadth-First Search, Tree)
+- [103. Binary Tree Zigzag Level Order Traversal](#p0103) (Breadth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Breadth-First Search, Tree)
+- [107. Binary Tree Level Order Traversal II](#p0107) (Breadth-First Search, Tree)
+
+---
+
+## <a id="p3841"></a>3841. Palindromic Path Queries in a Tree
+
+**Độ khó:** Khó · **Tag:** Array, String, Divide and Conquer, Bit Manipulation, Tree, Depth-First Search, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/palindromic-path-queries-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3841-palindromic-path-queries-in-a-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây, mỗi đỉnh mang một chữ cái thường. Lần lượt xử lý các lệnh: hoặc đổi chữ của một đỉnh, hoặc hỏi các chữ trên đường đi duy nhất giữa hai đỉnh có thể sắp xếp lại thành một xâu đối xứng hay không. Trả về danh sách câu trả lời cho các câu hỏi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi câu hỏi, đi dọc đường đi và đếm chữ: O(n) mỗi câu, tổng 5·10^4 · 5·10^4 = 2,5·10^9, quá chậm.
+- **Bước 1, rút gọn thông tin:** một tập chữ xếp được thành xâu đối xứng khi và chỉ khi **có tối đa một chữ xuất hiện lẻ lần**. Vậy chỉ cần biết **tính chẵn lẻ** của 26 chữ, gói trong một mặt nạ 26 bit. Mặt nạ của hai đoạn ghép lại là **XOR**.
+- **Bước 2, đường đi qua gốc:** gọi `X(v)` là XOR các mặt nạ trên đường từ gốc tới `v`. Với `w = LCA(u, v)`, phần từ gốc tới cha của `w` xuất hiện hai lần nên triệt tiêu; riêng chữ của `w` cũng bị triệt tiêu nên phải thêm lại: `mask = X(u) ^ X(v) ^ bit(w)`.
+- **Bước 3, cập nhật:** đổi chữ ở đỉnh `u` làm thay đổi `X` của **mọi đỉnh trong cây con của `u`**. Với thứ tự Euler (thời điểm vào `tin`, ra `tout`), cây con là một đoạn liên tiếp. Đây là bài "cập nhật đoạn, truy vấn điểm", giải bằng **cây Fenwick trên mảng hiệu**, chỉ cần thay phép cộng bằng XOR (XOR là phép tự nghịch đảo nên mọi thứ vẫn đúng).
+- LCA lấy bằng **binary lifting**. Tất cả thao tác còn O(log n).
+
+### Kiến thức cần có trước
+
+- Mặt nạ chẵn lẻ cho bài xâu đối xứng: [1457. Pseudo-Palindromic Paths in a Binary Tree](#p1457).
+- Tổ tiên chung gần nhất: [236. Lowest Common Ancestor of a Binary Tree](#p0236) và kỹ thuật binary lifting.
+- Cây Fenwick: [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307); mẹo mảng hiệu để cập nhật đoạn.
+- Duyệt Euler (DFS ghi thời điểm vào/ra), viết DFS bằng ngăn xếp để tránh tràn đệ quy.
+
+### Ý tưởng và sơ đồ
+
+Công thức mặt nạ đường đi trên cây `0 - 1 - 2` với chữ `a a c`:
+
+```mermaid
+flowchart TD
+    R["X(0) = {a}"] --> A["X(1) = {a} ^ {a} = {}"]
+    A --> B["X(2) = {} ^ {c} = {c}"]
+    B --> Q["Hỏi (0, 2): LCA = 0<br/>mask = X(0) ^ X(2) ^ bit(a)<br/>= {a} ^ {c} ^ {a} = {c}"]
+    Q --> OK(["Một bit lẻ: đối xứng được"])
+```
+
+Luồng xử lý một lệnh:
+
+```mermaid
+flowchart TD
+    C["Lệnh"] --> T{"update hay query?"}
+    T -- "update u c" --> U["delta = bit(cũ) ^ bit(c)<br/>Fenwick: XOR delta tại tin[u] và tout[u]+1"]
+    T -- "query u v" --> L["w = LCA(u, v)"]
+    L --> M["mask = prefix(tin[u]) ^ prefix(tin[v]) ^ bit(s[w])"]
+    M --> K{"mask & (mask-1) = 0?"}
+    K -- "Có" --> Y(["true"])
+    K -- "Không" --> N(["false"])
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề; DFS lặp từ đỉnh 0 để có cha, độ sâu, `tin`, `tout`.
+2. Xây bảng nhảy `up[j][v]` cho binary lifting.
+3. Với mỗi đỉnh `u`, XOR `bit(s[u])` lên đoạn `[tin[u], tout[u]]` của Fenwick.
+4. Lệnh `update`: nếu chữ thay đổi, XOR `bit(cũ) ^ bit(mới)` lên đoạn cây con và lưu chữ mới.
+5. Lệnh `query`: tính `mask` theo công thức, trả lời `mask & (mask - 1) == 0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q) log n).
+- **Bộ nhớ:** O(n log n) cho bảng binary lifting.
+
+### Sau bài này bạn nên biết
+
+- "Có thể hoán vị thành đối xứng" = "tối đa một bit lẻ trong mặt nạ chẵn lẻ".
+- Truy vấn đường đi trên cây thường quy về "gốc tới đỉnh" cộng với LCA; với XOR, phần chung tự triệt tiêu.
+- Cập nhật một đỉnh ảnh hưởng cả cây con, và thứ tự Euler biến cây con thành đoạn liên tiếp.
+- Fenwick không chỉ dùng cho tổng: mọi phép toán có tính kết hợp và có nghịch đảo (như XOR) đều được.
+- Đừng quên cộng lại chữ của LCA, lỗi hay gặp nhất của công thức.
+
+### Bài nâng cao gợi ý
+
+- [2791. Count Paths That Can Form a Palindrome in a Tree](14-do-thi-bfs-dfs.md#p2791): cùng ý mặt nạ gốc-tới-đỉnh nhưng đếm số cặp, dùng bảng băm.
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177): bản trên mảng, mặt nạ tiền tố và truy vấn đoạn.
+- [1457. Pseudo-Palindromic Paths in a Binary Tree](#p1457): bản dễ, chỉ xét đường từ gốc tới lá.
+
+### Bài liên quan (cùng tag)
+
+- [3515. Shortest Path in a Weighted Tree](18-mang-cong-don-va-cay-fenwick.md#p3515) (Array, Binary Indexed Tree, Depth-First Search, Segment Tree, Tree)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+
+---
+
+## <a id="p3939"></a>3939. Count Non Adjacent Subsets in a Rooted Tree
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/count-non-adjacent-subsets-in-a-rooted-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3939-count-non-adjacent-subsets-in-a-rooted-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây có gốc, mỗi nút có một giá trị. Đếm số tập nút **khác rỗng** sao cho không có cặp cha - con nào cùng được chọn và tổng giá trị chia hết cho `k`. Trả về kết quả modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi tập con, 2^n với `n` tới 1000: bất khả thi.
+- **Phần "không kề nhau"** là bài tập độc lập trên cây quen thuộc (như "ăn trộm nhà" trên cây): mỗi nút có hai trạng thái, **chọn** hoặc **không chọn**; nếu chọn nút thì mọi con phải không được chọn.
+- **Phần "tổng chia hết cho k"**: ta không cần biết tổng chính xác, chỉ cần **số dư modulo `k`**. Vậy thay vì lưu một con số cho mỗi trạng thái, ta lưu cả một **phân bố số dư**: mảng độ dài `k`, ô `r` đếm số tập có tổng đồng dư `r`.
+- **Ghép con vào cha:** hai phần độc lập có tổng cộng lại, nên phân bố số dư được ghép bằng **tích chập vòng** modulo `k`: `(a ⊛ b)[(r + s) % k] += a[r] · b[s]`. Mỗi cạnh tốn O(k²), tổng O(n·k²) = 10^7.
+- **Thứ tự xử lý:** đề cho `parent[i] < i`, nên duyệt `i` từ `n - 1` về 1 thì mọi con luôn được xử lý xong trước khi gộp vào cha. Không cần DFS đệ quy (tránh tràn ngăn xếp với cây dạng đường thẳng).
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên cây với hai trạng thái chọn / không chọn: [337. House Robber III](#p0337).
+- Đếm theo số dư: cộng hai số thì số dư cộng lại modulo `k`.
+- Phép toán modulo 10^9 + 7 và tràn số khi nhân.
+
+### Ý tưởng và sơ đồ
+
+Trạng thái và cách ghép một con `c` vào cha `v`:
+
+```mermaid
+flowchart TD
+    C["Con c đã xong:<br/>out[c], in[c]"] --> E["either = out[c] + in[c]"]
+    C --> O2["out[c]"]
+    E --> V0["out[v] = out[v] ⊛ either<br/>v không chọn: con tùy ý"]
+    O2 --> V1["in[v] = in[v] ⊛ out[c]<br/>v được chọn: con phải bỏ"]
+```
+
+Ví dụ 2: gốc 0 (giá trị 2) có ba con với giá trị 1, 2, 1, `k = 3`. Mỗi lá: `out = [1, 0, 0]`, `in` có số 1 ở ô `giá trị % 3`.
+
+```mermaid
+flowchart LR
+    L["Ba lá: in = [0,1,0], [0,0,1], [0,1,0]"] --> G["out[0] = tích chập các (out + in)<br/>= các tập con bất kỳ của ba lá"]
+    L --> H["in[0] = [0,0,1] ⊛ out của ba lá<br/>= chỉ tập {0}, tổng 2"]
+    G --> R["out[0][0] = 3: rỗng, {1,2}, {2,3}"]
+    H --> R2["in[0][0] = 0"]
+    R --> A(["3 + 0 - 1 = 2"])
+    R2 --> A
+```
+
+Trừ 1 ở cuối vì tập rỗng được tính trong `out[gốc][0]`.
+
+### Các bước giải
+
+1. Khởi tạo cho mỗi nút: `out[v] = [1, 0, ..., 0]`, `in[v]` có 1 ở ô `nums[v] % k`.
+2. Với `c` từ `n - 1` về 1, gọi `p = parent[c]`: `out[p] = out[p] ⊛ (out[c] + in[c])`, `in[p] = in[p] ⊛ out[c]`, mọi phép tính modulo 10^9 + 7.
+3. Trả về `(out[0][0] + in[0][0] - 1) mod 10^9 + 7`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·k²): mỗi cạnh hai phép tích chập kích thước `k`.
+- **Bộ nhớ:** O(n·k) cho các mảng phân bố (có thể giải phóng mảng của con sau khi gộp).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"quy hoạch động + phân bố số dư"**: khi điều kiện là "tổng chia hết cho k", hãy thêm chiều số dư vào trạng thái.
+- Ghép hai phần độc lập theo tổng là **tích chập**; theo modulo `k` thì là tích chập vòng.
+- Khi `parent[i] < i`, thứ tự chỉ số đã là một thứ tự tô-pô ngược: duyệt từ cuối lên thay cho DFS.
+- Tích hai số dưới 10^9 + 7 vượt 2^53, nên trong JavaScript phải dùng BigInt (hoặc nhân tách đôi); trong C# dùng `long`.
+- Nhớ loại tập rỗng nếu đề yêu cầu khác rỗng.
+
+### Bài nâng cao gợi ý
+
+- [337. House Robber III](#p0337): bài gốc về tập độc lập trọng số lớn nhất trên cây.
+- [2435. Paths in Matrix Whose Sum Is Divisible by K](10-quy-hoach-dong.md#p2435): cùng mẹo thêm chiều số dư vào quy hoạch động, trên lưới.
+- [1010. Pairs of Songs With Total Durations Divisible by 60](01-mang-va-bang-bam.md#p1010): đếm theo số dư ở dạng đơn giản nhất.
+- [968. Binary Tree Cameras](#p0968): quy hoạch động trên cây với nhiều trạng thái hơn cho mỗi nút.
+
+### Bài liên quan (cùng tag)
+
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2003. Smallest Missing Genetic Value in Each Subtree](#p2003) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2538. Difference Between Maximum and Minimum Price Sum](#p2538) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2581. Count Number of Possible Root Nodes](#p2581) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2646. Minimize the Total Price of the Trips](14-do-thi-bfs-dfs.md#p2646) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](14-do-thi-bfs-dfs.md#p2846) (Array, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p3965"></a>3965. Finish Time of Tasks I
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/finish-time-of-tasks-i/) · [Lời giải 4 ngôn ngữ](../../medium/3965-finish-time-of-tasks-i/)
+
+### Bài toán hỏi gì
+
+Các công việc tạo thành cây gốc 0. Công việc lá xong ở thời điểm bằng thời gian cơ sở của nó. Công việc khác xong ở `latest + (latest - earliest) + baseTime`, với `earliest`, `latest` là thời điểm xong nhỏ nhất và lớn nhất của các con. Tính thời điểm xong của gốc.
+
+### Cách nghĩ
+
+- Giá trị của một nút chỉ phụ thuộc vào các con: đây đúng là **DP trên cây theo thứ tự hậu tố** (con trước, cha sau).
+- Công thức gọn lại thành `2 · latest - earliest + baseTime`; chỉ cần min và max của các con.
+- **Cạm bẫy:** cây có thể là một đường thẳng `10^5` nút; đệ quy sâu như vậy dễ tràn ngăn xếp (nhất là Python). Thay bằng cách lặp: duyệt BFS từ gốc để có thứ tự "cha trước con", rồi xử lý danh sách **theo chiều ngược lại** là được "con trước cha".
+- Đề cho cạnh có hướng cha → con, nên không cần đánh dấu đã thăm.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây bằng danh sách con.
+- BFS và ý tưởng xử lý ngược thứ tự BFS để mô phỏng hậu tố.
+- Kết quả có thể vượt 32 bit (đề bảo đảm dưới 2^53): dùng `long`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 3: cạnh `0→1, 0→2, 2→3`, `baseTime = [5, 8, 2, 1]`.
+
+```mermaid
+flowchart TD
+    N0["Nút 0, base 5<br/>con xong ở 8 và 3<br/>8 + (8 - 3) + 5 = 18"] --> N1["Nút 1 là lá: 8"]
+    N0 --> N2["Nút 2, base 2<br/>con xong ở 1<br/>1 + 0 + 2 = 3"]
+    N2 --> N3["Nút 3 là lá: 1"]
+```
+
+Thứ tự xử lý lặp:
+
+```mermaid
+flowchart LR
+    A["BFS: 0, 1, 2, 3"] --> B["Đảo: 3, 2, 1, 0"]
+    B --> C["3 lá = 1"] --> D["2 = 3"] --> E["1 lá = 8"] --> F(["0 = 18"])
+```
+
+### Các bước giải
+
+1. Lập danh sách con từ các cạnh.
+2. BFS từ 0 để có thứ tự `order`.
+3. Duyệt `order` ngược: lá nhận `baseTime`; nút trong nhận `2 · max - min + baseTime` từ các con.
+4. Trả về giá trị của nút 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- DP cây hậu tố không cần đệ quy: đảo ngược thứ tự BFS là đủ.
+- Với công thức gộp từ các con, chỉ giữ đại lượng cần thiết (ở đây là min và max) thay vì cả danh sách.
+
+### Bài nâng cao gợi ý
+
+- [104. Maximum Depth of Binary Tree](#p0104): DP cây hậu tố cơ bản nhất (chiều sâu lớn nhất).
+- [1376. Time Needed to Inform All Employees](14-do-thi-bfs-dfs.md#p1376): lan truyền thời gian trên cây công ty.
+- [543. Diameter of Binary Tree](#p0543): gộp thông tin từ các con để tính đại lượng toàn cục.
+- [2246. Longest Path With Different Adjacent Characters](#p2246): DP cây tổng quát với nhiều con, giữ hai giá trị tốt nhất.
+
+### Bài liên quan (cùng tag)
+
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2003. Smallest Missing Genetic Value in Each Subtree](#p2003) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2538. Difference Between Maximum and Minimum Price Sum](#p2538) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2581. Count Number of Possible Root Nodes](#p2581) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2646. Minimize the Total Price of the Trips](14-do-thi-bfs-dfs.md#p2646) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](14-do-thi-bfs-dfs.md#p2846) (Array, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p3997"></a>3997. Count Dominant Nodes in a Binary Tree
+
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-dominant-nodes-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/3997-count-dominant-nodes-in-a-binary-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây nhị phân hoàn chỉnh, đếm số nút có giá trị bằng giá trị lớn nhất trong cây con của chính nó (bằng nhau vẫn tính).
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, duyệt cả cây con để tìm giá trị lớn nhất: O(n²) trên cây suy biến, O(n log n) trên cây hoàn chỉnh. Vẫn làm lặp lại nhiều việc.
+- **Câu hỏi then chốt:** để biết một nút có "thống trị" không, ta cần gì? Chỉ cần **giá trị lớn nhất của hai cây con**. Và giá trị lớn nhất của cây con của cha lại suy ra được từ giá trị của nút và hai con.
+- Thông tin chảy **từ dưới lên**: duyệt hậu thứ tự, mỗi lời gọi trả về giá trị lớn nhất của cây con, đồng thời đếm nút thỏa điều kiện.
+- Cây hoàn chỉnh có chiều cao khoảng log₂ n, nên đệ quy an toàn kể cả với 10^5 nút.
+
+### Kiến thức cần có trước
+
+- Duyệt cây theo chiều sâu, đặc biệt là hậu thứ tự.
+- Mẫu "hàm đệ quy trả về một tóm tắt của cây con".
+
+### Ý tưởng và sơ đồ
+
+Với cây `[5, 3, 8, 2, 4, 7, 1]`:
+
+```mermaid
+flowchart TD
+    N5["5: max con = 8<br/>không thống trị"] --> N3["3: max con = 4<br/>không thống trị"]
+    N5 --> N8["8: max con = 7<br/>thống trị"]
+    N3 --> N2["2: lá, thống trị"]
+    N3 --> N4["4: lá, thống trị"]
+    N8 --> N7["7: lá, thống trị"]
+    N8 --> N1["1: lá, thống trị"]
+```
+
+Tổng cộng 5 nút. Mỗi lời gọi đệ quy làm đúng ba việc:
+
+```mermaid
+flowchart LR
+    A["Gọi cho con trái và con phải"] --> B["below = max hai kết quả<br/>(0 nếu không có con)"]
+    B --> C{"val ≥ below?"}
+    C -- "Có" --> D["Đếm nút này"]
+    C -- "Không" --> E["Không đếm"]
+    D --> F(["Trả về max(val, below)"])
+    E --> F
+```
+
+### Các bước giải
+
+1. Viết `subtreeMax(node)`: nút rỗng trả về 0 (giá trị luôn ít nhất 1).
+2. Tính `below` là max của hai con; nếu `node.val ≥ below` thì tăng biến đếm.
+3. Trả về `max(node.val, below)`.
+4. Gọi hàm từ gốc, trả về biến đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nút thăm một lần.
+- **Bộ nhớ:** O(log n) cho ngăn xếp đệ quy của cây hoàn chỉnh.
+
+### Sau bài này bạn nên biết
+
+- Bài hỏi về "cây con của mỗi nút" gần như luôn giải bằng **hậu thứ tự trả về tóm tắt** (max, tổng, số nút...).
+- Một lần duyệt có thể vừa tính giá trị trả về cho cha vừa cập nhật đáp án toàn cục.
+- Dùng giá trị canh (0) cho nút rỗng khi biết miền giá trị, đỡ phải xử lý `null` riêng.
+
+### Bài nâng cao gợi ý
+
+- [1448. Count Good Nodes in Binary Tree](#p1448): đối xứng với bài này: so với max trên đường từ gốc xuống, thông tin chảy từ trên xuống.
+- [2265. Count Nodes Equal to Average of Subtree](#p2265): cùng mẫu hậu thứ tự, trả về tổng và số nút.
+- [222. Count Complete Tree Nodes](#p0222): khai thác tính hoàn chỉnh của cây để đếm nhanh hơn O(n).
+
+### Bài liên quan (cùng tag)
+
+- [94. Binary Tree Inorder Traversal](#p0094) (Binary Tree, Depth-First Search, Tree)
+- [98. Validate Binary Search Tree](#p0098) (Binary Tree, Depth-First Search, Tree)
+- [99. Recover Binary Search Tree](#p0099) (Binary Tree, Depth-First Search, Tree)
+- [100. Same Tree](#p0100) (Binary Tree, Depth-First Search, Tree)
+- [101. Symmetric Tree](#p0101) (Binary Tree, Depth-First Search, Tree)
+- [104. Maximum Depth of Binary Tree](#p0104) (Binary Tree, Depth-First Search, Tree)

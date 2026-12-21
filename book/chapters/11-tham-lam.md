@@ -230,6 +230,22 @@ flowchart TD
 | 3781 | [Maximum Score After Binary Swaps](#p3781) | Trung bình | Greedy with a max-heap over the prefix |
 | 3788 | [Maximum Score of a Split](#p3788) | Trung bình | Prefix sums with a suffix minimum |
 | 3789 | [Minimum Cost to Acquire Required Items](#p3789) | Trung bình | Try the breakpoints of a piecewise-linear cost |
+| 3854 | [Minimum Operations to Make Array Parity Alternating](#p3854) | Trung bình | Count mismatches per pattern, then smallest window covering every element's candidates |
+| 3868 | [Minimum Cost to Equalize Arrays Using Swaps](#p3868) | Trung bình | Counting surplus copies per value |
+| 3872 | [Longest Arithmetic Sequence After Changing At Most One Element](#p3872) | Trung bình | Prefix and suffix runs, enumerate the changed element |
+| 3897 | [Maximum Value of Concatenated Binary Segments](#p3897) | Khó | Greedy ordering of segments |
+| 3914 | [Minimum Operations to Make Array Non Decreasing](#p3914) | Trung bình | Sum of drops in the difference array |
+| 3919 | [Minimum Cost to Move Between Indices](#p3919) | Trung bình | Per-gap cheapest crossing cost with directional prefix sums |
+| 3937 | [Minimum Operations to Make Array Modulo Alternating I](#p3937) | Trung bình | Per-parity cost table, enumerate remainder pairs |
+| 3942 | [Minimum Operations to Sort a Permutation](#p3942) | Trung bình | BFS over (direction, offset) states |
+| 3947 | [Maximum Number of Items From Sale II](#p3947) | Trung bình | Exchange argument: cheapest doubles, then cheapest singles |
+| 3948 | [Lexicographically Maximum MEX Array](#p3948) | Khó | Greedy: suffix MEX, shortest prefix reaching it |
+| 3951 | [Minimum Energy to Maintain Brightness](#p3951) | Trung bình | Bulbs per unit times merged interval length |
+| 3961 | [Maximize Sum of Device Ratings](#p3961) | Trung bình | Greedy exchange argument with a single sink device |
+| 3962 | [Maximum Subarray Sum After at Most K Swaps](#p3962) | Khó | Fenwick tree order statistics over value ranks |
+| 3974 | [Maximum Total Sum of K Selected Elements](#p3974) | Trung bình | Sort and pair largest values with largest multipliers |
+| 3975 | [Filter Occupied Intervals](#p3975) | Trung bình | Sort and merge intervals, then cut out one window |
+| 3994 | [Minimum Adjacent Swaps to Partition Array](#p3994) | Trung bình | Count inversions of three labels |
 
 ---
 
@@ -2638,12 +2654,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3858. Minimum Bitwise OR From Grid](10-quy-hoach-dong.md#p3858) (Array, Bit Manipulation, Greedy, Matrix)
 - [782. Transform to Chessboard](05-toan-va-bit.md#p0782) (Array, Bit Manipulation, Matrix)
 - [807. Max Increase to Keep City Skyline](12-ma-tran-khoang-mo-phong.md#p0807) (Array, Greedy, Matrix)
 - [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Bit Manipulation, Matrix)
 - [864. Shortest Path to Get All Keys](14-do-thi-bfs-dfs.md#p0864) (Array, Bit Manipulation, Matrix)
 - [980. Unique Paths III](09-quay-lui.md#p0980) (Array, Bit Manipulation, Matrix)
-- [1253. Reconstruct a 2-Row Binary Matrix](#p1253) (Array, Greedy, Matrix)
 
 ---
 
@@ -4744,8 +4760,8 @@ Luôn có ít nhất một chữ số tốn 0 (chữ số đang đứng đầu),
 - [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Binary Indexed Tree, Greedy, Segment Tree)
 - [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Greedy, Segment Tree, String)
 - [3292. Minimum Number of Valid Strings to Form Target II](04-xu-ly-chuoi.md#p3292) (Greedy, Segment Tree, String)
+- [3841. Palindromic Path Queries in a Tree](13-cay-nhi-phan.md#p3841) (Binary Indexed Tree, Segment Tree, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
-- [179. Largest Number](#p0179) (Greedy, String)
 
 ---
 
@@ -5392,8 +5408,8 @@ flowchart TD
 - [2900. Longest Unequal Adjacent Groups Subsequence I](01-mang-va-bang-bam.md#p2900) (Array, Dynamic Programming, Greedy, String)
 - [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Array, Dynamic Programming, Greedy, String)
 - [3292. Minimum Number of Valid Strings to Form Target II](04-xu-ly-chuoi.md#p3292) (Array, Dynamic Programming, Greedy, String)
+- [3952. Maximum Total Value of Covered Indices](10-quy-hoach-dong.md#p3952) (Array, Dynamic Programming, Greedy, String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
-- [45. Jump Game II](#p0045) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -13465,7 +13481,7 @@ flowchart TD
 - [3507. Minimum Pair Removal to Sort Array I](06-danh-sach-lien-ket.md#p3507) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 - [3510. Minimum Pair Removal to Sort Array II](06-danh-sach-lien-ket.md#p3510) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 - [3607. Power Grid Maintenance](14-do-thi-bfs-dfs.md#p3607) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Ordered Set)
+- [3885. Design Event Manager](15-thiet-ke-cau-truc-du-lieu.md#p3885) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -16111,3 +16127,1309 @@ Món đôi rẻ hơn cả hai món lẻ, nên mua toàn món đôi là tối ưu
 - [910. Smallest Range II](05-toan-va-bit.md#p0910) (Greedy, Math)
 - [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Greedy, Math)
 - [991. Broken Calculator](05-toan-va-bit.md#p0991) (Greedy, Math)
+
+---
+
+## <a id="p3854"></a>3854. Minimum Operations to Make Array Parity Alternating
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-parity-alternating/) · [Lời giải 4 ngôn ngữ](../../medium/3854-minimum-operations-to-make-array-parity-alternating/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác cộng hoặc trừ 1 vào một phần tử. Cần làm cho hai phần tử kề nhau luôn khác tính chẵn lẻ với số thao tác ít nhất, và trong mọi mảng đạt được bằng **đúng** số thao tác ít nhất đó, tìm giá trị nhỏ nhất của `max - min`. Trả về cả hai số.
+
+### Cách nghĩ
+
+- **Chỉ có hai khuôn mẫu:** mảng xen kẽ chẵn lẻ hoặc là "chẵn ở chỉ số chẵn", hoặc là "lẻ ở chỉ số chẵn". Chọn khuôn rồi, mỗi phần tử hoặc đã khớp tính chẵn lẻ, hoặc chưa.
+- **Câu hỏi thứ nhất dễ:** phần tử chưa khớp cần ít nhất 1 thao tác, và 1 thao tác (`+1` hoặc `-1`) là đủ. Phần tử đã khớp không cần gì. Vậy số thao tác của một khuôn = số phần tử lệch, đáp án thứ nhất là min của hai khuôn.
+- **"Đúng bằng số thao tác ít nhất" khóa chặt mọi lựa chọn:** không còn thao tác dư nào. Mỗi phần tử lệch dịch đúng một bước, sang `x - 1` hoặc `x + 1`; phần tử khớp đứng yên (dịch nó tốn ít nhất 2 thao tác). Và chỉ những khuôn đạt min mới được xét.
+- **Câu hỏi thứ hai trở thành bài kinh điển:** mỗi phần tử có một tập ứng viên (1 hoặc 2 giá trị), chọn mỗi phần tử một ứng viên sao cho khoảng `max - min` nhỏ nhất. Đây đúng là bài "khoảng nhỏ nhất phủ ít nhất một phần tử từ mỗi danh sách": trộn mọi ứng viên, sắp xếp, rồi trượt cửa sổ.
+- **Vì sao cửa sổ trượt đúng:** một lựa chọn có `max - min = w` tương ứng một đoạn giá trị độ rộng `w` chứa ít nhất một ứng viên của mọi phần tử, và ngược lại. Với mỗi đầu phải, cửa sổ hẹp nhất còn phủ đủ cho ta đầu trái lớn nhất; hai con trỏ chỉ tiến về phía trước.
+
+### Kiến thức cần có trước
+
+- Tính chẵn lẻ của số âm: dùng `x & 1` (đúng cả với số âm trong biểu diễn bù hai).
+- Kỹ thuật cửa sổ trượt với bộ đếm "đã phủ đủ bao nhiêu nhóm", như [76. Minimum Window Substring](03-cua-so-truot.md#p0076).
+- Bài cùng tư tưởng khuôn mẫu xen kẽ: [1758. Minimum Changes To Make Alternating Binary String](04-xu-ly-chuoi.md#p1758).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [-2, -3, 1, 4]`: khuôn "chẵn ở chỉ số chẵn" lệch ở `1` và `4`; khuôn kia lệch ở `-2` và `-3`. Cả hai cần 2 thao tác nên đều được xét.
+
+```mermaid
+flowchart TD
+    N["nums = [-2, -3, 1, 4]"] --> P0["Khuôn chẵn-lẻ-chẵn-lẻ<br/>lệch: 1, 4 → 2 thao tác"]
+    N --> P1["Khuôn lẻ-chẵn-lẻ-chẵn<br/>lệch: -2, -3 → 2 thao tác"]
+    P0 --> C0["Ứng viên: {-2} {-3} {0, 2} {3, 5}<br/>khoảng tốt nhất [-3, 3] = 6"]
+    P1 --> C1["Ứng viên: {-3, -1} {-4, -2} {1} {4}<br/>khoảng tốt nhất [-2, 4] = 6"]
+    C0 --> R(["[2, 6]"])
+    C1 --> R
+```
+
+Cửa sổ trượt trên các ứng viên đã sắp xếp của khuôn đầu (mỗi ứng viên gắn với phần tử chủ của nó):
+
+```mermaid
+flowchart LR
+    A["Sắp xếp: -3(1) -2(0) 0(2) 2(2) 3(3) 5(3)"] --> B["Mở rộng phải đến 3(3):<br/>đã phủ đủ 4 phần tử"]
+    B --> C["Độ rộng 3 - (-3) = 6<br/>bỏ -3(1): mất phần tử 1"]
+    C --> D["Mở rộng đến 5(3): vẫn thiếu phần tử 1"]
+    D --> R(["Kết quả khuôn này: 6"])
+```
+
+### Các bước giải
+
+1. Đếm số phần tử lệch cho hai khuôn; `ops` = số nhỏ hơn.
+2. Với mỗi khuôn có số lệch bằng `ops`: tạo danh sách ứng viên (phần tử khớp: chính nó; phần tử lệch: `x - 1` và `x + 1`), sắp xếp theo giá trị.
+3. Trượt cửa sổ với mảng đếm theo phần tử chủ và biến `covered`; mỗi khi `covered == n`, ghi nhận độ rộng rồi co trái.
+4. Trả về `[ops, độ rộng nhỏ nhất]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp tối đa 2n ứng viên.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi đề yêu cầu tối ưu thứ hai "trong số các cách đạt tối ưu thứ nhất", hãy hỏi: tối ưu thứ nhất còn để lại bao nhiêu tự do? Ở đây gần như không còn: mỗi phần tử chỉ có tối đa hai giá trị.
+- Bài "chọn mỗi nhóm một giá trị để khoảng nhỏ nhất" luôn đưa được về sắp xếp + cửa sổ trượt phủ mọi nhóm.
+- Đừng quên xét **cả hai** khuôn khi chúng hòa về số thao tác.
+- Độ rộng có thể gần 2·10^9: vẫn vừa số nguyên 32-bit có dấu, nhưng nên tính trung gian bằng 64-bit cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632): bài gốc của kỹ thuật cửa sổ phủ mọi nhóm.
+- [910. Smallest Range II](05-toan-va-bit.md#p0910): mỗi phần tử được cộng hoặc trừ `k`, cực tiểu hóa `max - min` bằng sắp xếp và điểm chia.
+- [1758. Minimum Changes To Make Alternating Binary String](04-xu-ly-chuoi.md#p1758): đếm lệch theo hai khuôn xen kẽ.
+- [76. Minimum Window Substring](03-cua-so-truot.md#p0076): cửa sổ trượt nhỏ nhất chứa đủ mọi ký tự cần thiết.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p3868"></a>3868. Minimum Cost to Equalize Arrays Using Swaps
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-equalize-arrays-using-swaps/) · [Lời giải 4 ngôn ngữ](../../medium/3868-minimum-cost-to-equalize-arrays-using-swaps/)
+
+### Bài toán hỏi gì
+
+Cho hai mảng cùng độ dài. Được đổi chỗ tùy ý các phần tử **trong cùng một mảng** miễn phí, và đổi chỗ hai phần tử cùng chỉ số **giữa hai mảng** với giá 1. Tìm chi phí nhỏ nhất để hai mảng giống hệt nhau, hoặc `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Bỏ thứ tự đi:** đổi chỗ trong mảng là miễn phí, nên thứ tự không quan trọng; mỗi mảng chỉ còn là một **đa tập** (multiset). "Giống hệt nhau" trở thành "cùng đa tập".
+- **Phép đổi có phí làm gì?** Nó chuyển một phần tử từ `nums1` sang `nums2` và một phần tử ngược lại. Nhờ đổi chỗ miễn phí, ta có thể đưa bất kỳ phần tử nào của `nums1` và bất kỳ phần tử nào của `nums2` về cùng một chỉ số trước khi đổi.
+- **Khi nào không thể?** Nếu một giá trị có tổng số lần xuất hiện lẻ thì không chia đều cho hai mảng được: trả về `-1`.
+- **Đếm phần dư:** cuối cùng `nums1` phải có đúng một nửa số bản của mỗi giá trị. Với giá trị `v`, phần dư của `nums1` là `count1[v] - total[v] / 2`. Vì hai mảng cùng độ dài, tổng phần dư dương của `nums1` bằng tổng phần dư dương của `nums2`.
+- **Mỗi phép đổi sửa được bao nhiêu?** Một phép đổi gửi một bản dư của `nums1` sang và nhận về một bản dư của `nums2`: sửa đúng một phần dư mỗi bên, không thể hơn. Vậy đáp án là tổng phần dư dương của `nums1`.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm.
+- Lập luận "cận dưới + cách đạt cận" cho bài tối ưu đếm.
+- Bài đổi chỗ để cân bằng hai giỏ: [2561. Rearranging Fruits](#p2561).
+
+### Ý tưởng và sơ đồ
+
+Với `nums1 = [1, 1, 1, 1]`, `nums2 = [2, 2, 2, 2]`: mỗi giá trị có tổng 4, mỗi mảng cần 2 bản.
+
+```mermaid
+flowchart TD
+    T["Tổng: 1 có 4 bản, 2 có 4 bản<br/>mỗi mảng cần 2 bản mỗi loại"] --> D["nums1 dư 2 bản số 1<br/>nums2 dư 2 bản số 2"]
+    D --> S1["Đổi 1: gửi 1 sang, nhận 2 về"]
+    S1 --> S2["Đổi 2: gửi 1 sang, nhận 2 về"]
+    S2 --> R(["Hai mảng đều là {1, 1, 2, 2}: chi phí 2"])
+```
+
+Luồng quyết định:
+
+```mermaid
+flowchart LR
+    C["Đếm total[v] và count1[v]"] --> Q{"Có total[v] lẻ?"}
+    Q -- "Có" --> N(["-1"])
+    Q -- "Không" --> S(["Tổng max(0, count1[v] - total[v]/2)"])
+```
+
+### Các bước giải
+
+1. Đếm `total[v]` trên cả hai mảng và `count1[v]` trên `nums1`.
+2. Nếu có `total[v]` lẻ: trả về `-1`.
+3. Trả về tổng của `max(0, count1[v] - total[v] / 2)` trên mọi giá trị.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho các bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác miễn phí cho phép hoán vị tùy ý, hãy **bỏ thứ tự** và làm việc với đa tập/bộ đếm.
+- Bài tối ưu số thao tác: tìm **cận dưới** (mỗi thao tác sửa tối đa bao nhiêu) rồi chỉ ra cách đạt đúng cận đó.
+- Kiểm tra tính khả thi trước (tổng lẻ) rồi mới tính chi phí.
+
+### Bài nâng cao gợi ý
+
+- [2561. Rearranging Fruits](#p2561): cùng khung đổi chỗ giữa hai giỏ, nhưng chi phí phụ thuộc giá trị, cần thêm mẹo dùng phần tử nhỏ nhất làm trung gian.
+- [1657. Determine if Two Strings Are Close](01-mang-va-bang-bam.md#p1657): biến đổi tự do đưa về so sánh tần suất.
+- [1247. Minimum Swaps to Make Strings Equal](04-xu-ly-chuoi.md#p1247): đếm các loại lệch rồi ghép cặp để có số lần đổi ít nhất.
+- [2541. Minimum Operations to Make Array Equal II](#p2541): kiểm tra khả thi rồi cộng phần dư dương.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Counting, Greedy, Hash Table)
+- [1054. Distant Barcodes](#p1054) (Array, Counting, Greedy, Hash Table)
+- [1090. Largest Values From Labels](01-mang-va-bang-bam.md#p1090) (Array, Counting, Greedy, Hash Table)
+- [1481. Least Number of Unique Integers after K Removals](01-mang-va-bang-bam.md#p1481) (Array, Counting, Greedy, Hash Table)
+- [1775. Equal Sum Arrays With Minimum Number of Operations](#p1775) (Array, Counting, Greedy, Hash Table)
+- [2131. Longest Palindrome by Concatenating Two Letter Words](#p2131) (Array, Counting, Greedy, Hash Table)
+
+---
+
+## <a id="p3872"></a>3872. Longest Arithmetic Sequence After Changing At Most One Element
+
+**Độ khó:** Trung bình · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) · [Lời giải 4 ngôn ngữ](../../medium/3872-longest-arithmetic-sequence-after-changing-at-most-one-element/)
+
+### Bài toán hỏi gì
+
+Được phép sửa tối đa một phần tử của mảng thành một số nguyên bất kỳ. Sau đó chọn một đoạn con liên tiếp mà hiệu giữa các phần tử kề nhau đều bằng nhau (đoạn cấp số cộng). Đoạn đó dài nhất là bao nhiêu?
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử sửa từng vị trí, mà giá trị mới thì vô số; hoặc xét mọi đoạn con rồi kiểm tra "có sửa một chỗ được không": O(n²) trở lên với n tới 10^5, quá chậm.
+- **Câu hỏi then chốt:** trong đoạn tốt nhất, phần tử bị sửa nằm ở đâu? Chỉ có ba khả năng:
+  1. không sửa gì: đoạn là một dãy cấp số cộng sẵn có;
+  2. phần tử sửa nằm **ở mép**: ngay sau một dãy đang có (hoặc ngay trước). Ta luôn đặt được giá trị nối tiếp dãy, nên được thêm 1;
+  3. phần tử sửa nằm **ở giữa**, làm cầu nối hai dãy hai bên.
+- Trường hợp 3 là chỗ cần suy nghĩ: khi sửa `nums[i]`, hai hàng xóm `nums[i-1]` và `nums[i+1]` vẫn giữ nguyên, nên công sai bị **ép** thành `d = (nums[i+1] - nums[i-1]) / 2`, và phải là số nguyên. Biết `d`, bên trái kéo dài được cả dãy kết thúc tại `i-1` nếu dãy đó có đúng công sai `d`; bên phải tương tự.
+- Vậy chỉ cần biết trước, cho mỗi chỉ số, độ dài dãy cấp số cộng dài nhất **kết thúc** tại đó (`left`) và **bắt đầu** tại đó (`right`). Đây là mẫu "tiền tố và hậu tố" giống bài xóa một phần tử để nối hai đoạn.
+
+### Kiến thức cần có trước
+
+- Đếm độ dài dãy liên tiếp thỏa điều kiện như [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413).
+- Mẫu "bỏ/sửa một phần tử để nối hai đoạn" của [1493. Longest Subarray of 1's After Deleting One Element](03-cua-so-truot.md#p1493).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [9, 7, 5, 10, 1]`: `left = [1, 2, 3, 2, 2]`. Thử sửa `i = 3` (giá trị 10):
+
+```mermaid
+flowchart LR
+    A["Hàng xóm: 5 và 1<br/>gap = 1 - 5 = -4, chẵn"] --> B["d = -2"]
+    B --> C{"5 - 7 = -2 = d?"}
+    C -- "Có" --> L["Bên trái góp left[2] = 3"]
+    L --> R{"Còn phần tử sau 1?"}
+    R -- "Không" --> RR["Bên phải góp 1"]
+    RR --> T(["3 + 1 + 1 = 5<br/>mảng 9, 7, 5, 3, 1"])
+```
+
+Ba vị trí có thể của phần tử bị sửa:
+
+```mermaid
+flowchart TD
+    Q{"Phần tử bị sửa nằm đâu?"} -- "Không sửa" --> N["Dãy sẵn có<br/>nằm trong left[i]"]
+    Q -- "Ngay sau / trước một dãy" --> E["left[i] + 1 hoặc right[i] + 1"]
+    Q -- "Ở giữa, vị trí i" --> M["d bị ép bởi hai hàng xóm<br/>left[i-1] nếu khớp d, + 1,<br/>+ right[i+1] nếu khớp d"]
+    N --> R(["Lấy max, chặn bởi n"])
+    E --> R
+    M --> R
+```
+
+### Các bước giải
+
+1. Tính `left[i]`: bằng `left[i-1] + 1` nếu hai hiệu cuối bằng nhau, ngược lại 2 (hai phần tử luôn là cấp số cộng); `left[0] = 1`.
+2. Tính `right[i]` tương tự từ phải sang.
+3. `best = max(left[i] + 1, right[i] + 1)` khi phần tử thêm vào tồn tại.
+4. Với mỗi `i` ở giữa có `nums[i+1] - nums[i-1]` chẵn, tính `d`, độ dài trái, phải như trên và cập nhật `best`.
+5. Trả về `min(best, n)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), ba lượt duyệt.
+- **Bộ nhớ:** O(n) cho `left` và `right`.
+
+### Sau bài này bạn nên biết
+
+- Bài "được sửa/xóa một phần tử" thường giải bằng cách **liệt kê vị trí bị sửa** và ghép thông tin tiền tố với hậu tố.
+- Khi giá trị mới là tự do, hãy để ràng buộc của các phần tử còn lại **ép** ra giá trị duy nhất có ích (ở đây công sai `d`).
+- Bẫy: hiệu lẻ thì không có số nguyên ở giữa; chỉ nối dãy bên trái khi công sai của nó đúng bằng `d`, không phải mọi dãy kết thúc tại `i-1`.
+
+### Bài nâng cao gợi ý
+
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): được đổi tối đa `k` phần tử, chuyển sang cửa sổ trượt.
+- [1027. Longest Arithmetic Subsequence](10-quy-hoach-dong.md#p1027): dãy con không liên tiếp, cần DP theo công sai.
+- [1493. Longest Subarray of 1's After Deleting One Element](03-cua-so-truot.md#p1493): cùng mẫu nối hai đoạn qua một phần tử.
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration)
+- [845. Longest Mountain in Array](02-hai-con-tro.md#p0845) (Array, Enumeration)
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Array, Enumeration)
+- [1534. Count Good Triplets](05-toan-va-bit.md#p1534) (Array, Enumeration)
+- [1566. Detect Pattern of Length M Repeated K or More Times](03-cua-so-truot.md#p1566) (Array, Enumeration)
+- [1601. Maximum Number of Achievable Transfer Requests](09-quay-lui.md#p1601) (Array, Enumeration)
+
+---
+
+## <a id="p3897"></a>3897. Maximum Value of Concatenated Binary Segments
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-concatenated-binary-segments/) · [Lời giải 4 ngôn ngữ](../../hard/3897-maximum-value-of-concatenated-binary-segments/)
+
+### Bài toán hỏi gì
+
+Mỗi đoạn là một dãy bit `1` rồi một dãy bit `0` (số lượng cho trước). Sắp xếp lại thứ tự các đoạn rồi nối lại để số nhị phân thu được lớn nhất; trả về giá trị đó theo modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi hoán vị, n! cách: chỉ dùng được để kiểm chứng.
+- **Mọi cách nối có cùng độ dài**, nên "số lớn nhất" chính là "chuỗi lớn nhất theo thứ tự từ điển". Đây là họ bài [179. Largest Number](#p0179): sắp xếp theo luật "A đứng trước B nếu `AB ≥ BA`".
+- **Biến luật so sánh thành khóa đơn giản.** So sánh `A = 1^a 0^b` với `B = 1^c 0^d`:
+  - Đoạn **toàn bit 1** (`b = 0`) nên đứng đầu: nó chỉ kéo dài dãy 1 ở đầu chuỗi.
+  - Hai đoạn đều có bit 0: đoạn **nhiều bit 1 hơn** đứng trước. Nếu `a > c`, tại vị trí `c` chuỗi `AB` vẫn còn bit 1 trong khi `BA` đã sang bit 0.
+  - Bằng số bit 1: đoạn **ít bit 0 hơn** đứng trước, để dãy 1 kế tiếp bắt đầu sớm hơn.
+- Khóa `(có bit 0, −số bit 1, số bit 0)` khớp với luật `AB ≥ BA` cho mọi cặp, nên sắp theo khóa là tối ưu (lập luận trao đổi hai phần tử kề nhau).
+- Kết quả có tới 2·10^5 bit: tính dần `value = 2·value + bit` theo modulo.
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo luật nối chuỗi: [179. Largest Number](#p0179).
+- Lập luận trao đổi (exchange argument) cho bài tham lam sắp thứ tự.
+- Tính giá trị nhị phân theo modulo bằng phép nhân đôi, như [1680. Concatenation of Consecutive Binary Numbers](05-toan-va-bit.md#p1680).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ đoạn `"111"` và `"1000"`:
+
+```mermaid
+flowchart LR
+    A["111 + 1000<br/>= 1111000 = 120"] --> W(["Thắng"])
+    B["1000 + 111<br/>= 1000111 = 71"] --> L(["Thua"])
+```
+
+Cây quyết định khi so sánh hai đoạn A và B:
+
+```mermaid
+flowchart TD
+    S["So sánh A và B"] --> Q1{"Chỉ một đoạn<br/>toàn bit 1?"}
+    Q1 -- "Có" --> R1(["Đoạn toàn 1 đứng trước"])
+    Q1 -- "Không" --> Q2{"Số bit 1 khác nhau?"}
+    Q2 -- "Có" --> R2(["Nhiều bit 1 hơn đứng trước"])
+    Q2 -- "Không" --> R3(["Ít bit 0 hơn đứng trước"])
+```
+
+### Các bước giải
+
+1. Sắp các chỉ số theo khóa `(nums0[i] > 0, −nums1[i], nums0[i])`.
+2. Duyệt theo thứ tự đó: mỗi bit 1 làm `value = (2·value + 1) mod M`, mỗi bit 0 làm `value = 2·value mod M`.
+3. Trả về `value`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + L), với `L ≤ 2·10^5` là tổng số bit.
+- **Bộ nhớ:** O(n) cho mảng thứ tự.
+
+### Sau bài này bạn nên biết
+
+- Bài "nối các mảnh để được số lớn nhất" luôn bắt đầu từ luật `AB ≥ BA`; khi mảnh có cấu trúc đơn giản, luật này thường rút gọn được thành một khóa sắp xếp.
+- Phải kiểm tra trường hợp biên: đoạn toàn 1 và đoạn toàn 0 nằm đúng chỗ (đầu và cuối).
+- Repo đã so sánh với vét cạn mọi hoán vị trên các bộ nhỏ ngẫu nhiên.
+
+### Bài nâng cao gợi ý
+
+- [179. Largest Number](#p0179): sắp xếp chuỗi số theo luật nối, gốc của mọi bài kiểu này.
+- [2864. Maximum Odd Binary Number](05-toan-va-bit.md#p2864): sắp xếp bit để được số nhị phân lớn nhất có ràng buộc.
+- [1680. Concatenation of Consecutive Binary Numbers](05-toan-va-bit.md#p1680): tính giá trị của chuỗi nhị phân rất dài theo modulo.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p3914"></a>3914. Minimum Operations to Make Array Non Decreasing
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-non-decreasing/) · [Lời giải 4 ngôn ngữ](../../medium/3914-minimum-operations-to-make-array-non-decreasing/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác chọn một đoạn liên tiếp và cộng cùng một số dương `x` vào mọi phần tử của đoạn. Cần làm mảng trở thành không giảm, sao cho tổng các giá trị `x` đã dùng là nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử các chuỗi thao tác khác nhau là bùng nổ tổ hợp. Cần một góc nhìn khác.
+- **Câu hỏi mở khóa:** thao tác "cộng vào một đoạn" làm gì với **hiệu giữa hai phần tử kề nhau**? Đặt `d[i] = nums[i] - nums[i-1]`. Cộng `x` vào `nums[l..r]` chỉ làm `d[l]` tăng `x` và `d[r+1]` giảm `x` (nếu `r + 1 < n`); mọi hiệu khác giữ nguyên. Mảng không giảm ⇔ mọi `d[i] ≥ 0`.
+- **Cận dưới:** mỗi "chỗ tụt" `d[i] < 0` cần được bù đủ `-d[i]`. Một thao tác giá `x` chỉ tăng đúng một hiệu thêm `x`, nên tổng chi phí ít nhất bằng tổng các chỗ tụt.
+- **Đạt được cận dưới:** với mỗi chỗ tụt tại `i`, cộng đúng lượng tụt vào **hậu tố** `nums[i..n-1]`. Hậu tố không có đầu phải, nên không tạo chỗ tụt mới.
+- Kết luận gọn: đáp án là tổng các `max(0, nums[i-1] - nums[i])`. Kiểu lập luận "cận dưới + cách đạt cận" là cách chứng minh tham lam rất hay gặp.
+
+### Kiến thức cần có trước
+
+- Mảng hiệu (difference array): cộng vào một đoạn chỉ thay đổi hai đầu.
+- Bài tương tự về cộng theo đoạn: [1526. Minimum Number of Increments on Subarrays to Form a Target Array](#p1526).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 3, 2, 1]`: các hiệu là `0, -1, -1`.
+
+```mermaid
+flowchart LR
+    A["[3, 3, 2, 1]<br/>hiệu: 0, -1, -1"] --> B["Cộng 1 vào hậu tố từ chỉ số 2<br/>[3, 3, 3, 2]"]
+    B --> C["Cộng 1 vào hậu tố từ chỉ số 3<br/>[3, 3, 3, 3]"]
+    C --> R(["Tổng x = 2"])
+```
+
+Tác động của một thao tác lên mảng hiệu:
+
+```mermaid
+flowchart TD
+    OP["Cộng x vào nums[l..r]"] --> D1["d[l] tăng x"]
+    OP --> D2{"r là phần tử cuối?"}
+    D2 -- "Có" --> OK["Không hiệu nào bị giảm"]
+    D2 -- "Không" --> BAD["d[r+1] giảm x<br/>có thể tạo chỗ tụt mới"]
+    OK --> CON["Chọn r = n - 1 luôn tốt nhất<br/>chi phí = tổng các chỗ tụt"]
+```
+
+### Các bước giải
+
+1. `total = 0`.
+2. Với mỗi `i ≥ 1`, nếu `nums[i-1] > nums[i]` thì cộng `nums[i-1] - nums[i]` vào `total`.
+3. Trả về `total` (số nguyên 64-bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Thao tác trên đoạn liên tiếp gần như luôn nên nhìn qua **mảng hiệu**: đoạn biến thành hai điểm.
+- Chứng minh tham lam bằng cặp "mọi lời giải đều tốn ít nhất A" và "có cách tốn đúng A".
+- Ở bài này, chọn đoạn kéo dài tới cuối mảng là lựa chọn không bao giờ thiệt.
+- Tổng có thể tới cỡ 10^14: dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](#p1526): đếm số thao tác +1 trên đoạn, cũng qua mảng hiệu.
+- [3229. Minimum Operations to Make Array Equal to Target](07-ngan-xep.md#p3229): cộng hoặc trừ trên đoạn, xử lý cả hai dấu.
+- [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289): mục tiêu giống nhưng thao tác là xóa, cần ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)
+
+---
+
+## <a id="p3919"></a>3919. Minimum Cost to Move Between Indices
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-move-between-indices/) · [Lời giải 4 ngôn ngữ](../../medium/3919-minimum-cost-to-move-between-indices/)
+
+### Bài toán hỏi gì
+
+Cho một mảng số nguyên tăng nghiêm ngặt. Từ một chỉ số có thể nhảy tới bất kỳ chỉ số nào với chi phí bằng hiệu hai giá trị, hoặc bước sang "hàng xóm gần nhất" (chỉ số kề có giá trị gần hơn, hòa thì chọn bên trái) với chi phí cố định 1. Với nhiều truy vấn `(l, r)`, tìm chi phí nhỏ nhất để đi từ `l` tới `r`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** coi mỗi chỉ số là một đỉnh, mỗi cặp đỉnh có một cạnh, rồi chạy Dijkstra cho từng truy vấn. Đồ thị có n² cạnh, với n = 10^5 thì không thể.
+- **Câu hỏi then chốt:** một cú nhảy dài từ `a` sang `b` có bao giờ đáng giá không? Chi phí của nó là `nums[b] - nums[a]`, đúng bằng **tổng các khoảng trống** nó bay qua. Đi từng bước một qua cùng đoạn đó, mỗi bước tốn không quá khoảng trống của nó. Vậy nhảy dài không bao giờ rẻ hơn đi từng ô.
+- **Mỗi khoảng trống là độc lập:** muốn đi từ `l` sang `r` (giả sử `l < r`), đường đi nào cũng phải vượt qua mỗi khoảng trống giữa chúng theo chiều sang phải ít nhất một lần, và quay đầu chỉ tốn thêm. Nên đáp án là tổng, trên từng khoảng trống, của **cách rẻ nhất để vượt nó theo đúng chiều**.
+- Vượt khoảng `i → i+1` sang phải: tốn 1 nếu `closest(i) = i+1`, ngược lại tốn đúng khoảng trống. Sang trái (`i+1 → i`): tốn 1 nếu `closest(i+1) = i`. Vì các giá trị là số nguyên phân biệt nên khoảng trống ít nhất là 1, bước "gần nhất" không bao giờ tệ hơn.
+- Tổng trên một đoạn liên tiếp → **tổng tiền tố**, mỗi chiều một mảng. Mỗi truy vấn trả lời O(1).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố cho truy vấn tổng đoạn: [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303).
+- Lập luận "cận dưới đạt được": chứng minh mọi đường đi đều tốn ít nhất X, rồi chỉ ra một đường tốn đúng X.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [0, 2, 3, 9]`: các khoảng trống là 2, 1, 6. `closest = [1, 2, 1, 2]`.
+
+```mermaid
+flowchart LR
+    I0["0<br/>(chỉ số 0)"] -- "phải: 1<br/>trái: 2" --- I1["2<br/>(chỉ số 1)"]
+    I1 -- "phải: 1<br/>trái: 1" --- I2["3<br/>(chỉ số 2)"]
+    I2 -- "phải: 6<br/>trái: 1" --- I3["9<br/>(chỉ số 3)"]
+```
+
+Mỗi cạnh ghi giá vượt khoảng theo từng chiều. Truy vấn `(3, 0)` đi sang trái qua ba khoảng: `1 + 1 + 2 = 4`. Truy vấn `(1, 2)`: sang phải một khoảng, giá 1.
+
+Tổng tiền tố theo hai chiều:
+
+```mermaid
+flowchart TD
+    G["Khoảng i: gap = nums[i+1] - nums[i]"] --> R{"closest(i) = i+1 ?"}
+    R -- "Có" --> R1["right[i+1] = right[i] + 1"]
+    R -- "Không" --> R2["right[i+1] = right[i] + gap"]
+    G --> L{"closest(i+1) = i ?"}
+    L -- "Có" --> L1["left[i+1] = left[i] + 1"]
+    L -- "Không" --> L2["left[i+1] = left[i] + gap"]
+    R1 --> Q(["Truy vấn l ≤ r: right[r] - right[l]<br/>l > r: left[l] - left[r]"])
+    R2 --> Q
+    L1 --> Q
+    L2 --> Q
+```
+
+### Các bước giải
+
+1. Tính `closest(i)` cho mọi chỉ số (hai đầu mảng chỉ có một hàng xóm; hòa thì chọn bên trái).
+2. Dựng `right` và `left` là tổng tiền tố của giá vượt từng khoảng theo mỗi chiều.
+3. Với truy vấn `(l, r)`: nếu `l ≤ r` trả `right[r] - right[l]`, ngược lại trả `left[l] - left[r]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q), dựng hai mảng một lần, mỗi truy vấn O(1).
+- **Bộ nhớ:** O(n) cho hai mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Khi chi phí một bước nhảy bằng tổng các đoạn nhỏ nó đi qua, hãy thử **phân rã đường đi thành từng đoạn** và tối ưu từng đoạn riêng.
+- Bài toán đường đi ngắn nhất trên đường thẳng thường thu gọn thành tổng tiền tố, không cần Dijkstra.
+- Chú ý **hướng**: giá sang phải và sang trái khác nhau, nên cần hai mảng.
+- Đáp án lớn nhất bằng `max - min ≤ 2·10^9`, vừa khít số nguyên có dấu 32 bit; cộng dồn bằng 64 bit cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): luyện tư duy mảng tiền tố và hậu tố.
+- [560. Subarray Sum Equals K](18-mang-cong-don-va-cay-fenwick.md#p0560): tổng tiền tố kết hợp bảng băm.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): biến đổi bài toán trên đoạn thành mảng hiệu và tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
+- [1546. Maximum Number of Non-Overlapping Subarrays With Sum Equals Target](18-mang-cong-don-va-cay-fenwick.md#p1546) (Array, Greedy, Prefix Sum)
+- [1589. Maximum Sum Obtained of Any Permutation](18-mang-cong-don-va-cay-fenwick.md#p1589) (Array, Greedy, Prefix Sum)
+- [1703. Minimum Adjacent Swaps for K Consecutive Ones](03-cua-so-truot.md#p1703) (Array, Greedy, Prefix Sum)
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Greedy, Prefix Sum)
+- [2132. Stamping the Grid](12-ma-tran-khoang-mo-phong.md#p2132) (Array, Greedy, Prefix Sum)
+
+---
+
+## <a id="p3937"></a>3937. Minimum Operations to Make Array Modulo Alternating I
+
+**Độ khó:** Trung bình · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-modulo-alternating-i/) · [Lời giải 4 ngôn ngữ](../../medium/3937-minimum-operations-to-make-array-modulo-alternating-i/)
+
+### Bài toán hỏi gì
+
+Mỗi bước được tăng hoặc giảm một phần tử đi 1. Cần làm cho mọi phần tử ở chỉ số chẵn có cùng số dư `x` khi chia cho `k`, mọi phần tử ở chỉ số lẻ có cùng số dư `y`, với `x` khác `y`. Tìm số bước ít nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(x, y)` và với mỗi cặp duyệt lại cả mảng: O(k² · n) = 10^6 phép tính, thực ra vẫn chạy được. Nhưng có thể gọn hơn và hiểu sâu hơn.
+- **Chi phí của một phần tử:** muốn đưa giá trị có số dư `a` về số dư `r`, ta đi trên **vòng tròn số dư** `0, 1, ..., k-1`: tăng `|a - r|` bước theo một chiều hoặc `k - |a - r|` bước theo chiều kia. Chi phí là số nhỏ hơn. Giá trị thật lớn cỡ nào không quan trọng, chỉ số dư quan trọng.
+- **Tách theo tính chẵn lẻ:** khi đã chọn `x` thì các phần tử chẵn độc lập với các phần tử lẻ. Vậy tính trước `costEven[r]` và `costOdd[r]` là tổng chi phí đưa cả nhóm về số dư `r`.
+- **Ràng buộc duy nhất nối hai nhóm là `x != y`.** Không có nó thì mỗi nhóm tự chọn số dư tốt nhất. Có nó thì thử mọi cặp `x != y` trên bảng đã tính sẵn, chỉ O(k²). (Cũng có thể chỉ giữ hai giá trị tốt nhất mỗi nhóm, giống bài mảng xen kẽ kinh điển.)
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư và khoảng cách trên vòng tròn.
+- Ý tưởng tính trước bảng chi phí rồi liệt kê lựa chọn.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 4, 2, 8]`, `k = 3`: số dư là `[1, 1, 2, 2]`. Nhóm chẵn gồm số dư 1 và 2; nhóm lẻ gồm 1 và 2.
+
+```mermaid
+flowchart TD
+    A["Số dư: chẵn {1, 2}, lẻ {1, 2}"] --> B["costEven = [2, 1, 1]<br/>costOdd = [2, 1, 1]"]
+    B --> C{"Chọn x khác y"}
+    C --> D["x = 1, y = 2: 1 + 1 = 2"]
+    C --> E["x = 2, y = 1: 1 + 1 = 2"]
+    C --> F["x = 0, y = 1: 2 + 1 = 3"]
+    D --> R(["Đáp án 2"])
+    E --> R
+```
+
+Khoảng cách trên vòng tròn số dư (với `k = 3`, từ số dư 2 về 0 chỉ cần 1 bước tăng):
+
+```mermaid
+flowchart LR
+    R0["0"] -- "+1" --> R1["1"]
+    R1 -- "+1" --> R2["2"]
+    R2 -- "+1" --> R0
+```
+
+### Các bước giải
+
+1. Với mỗi chỉ số `i` và mỗi `r` từ 0 đến `k - 1`: lấy `d = |nums[i] % k - r|`, cộng `min(d, k - d)` vào `cost[i % 2][r]`.
+2. Trả về giá trị nhỏ nhất của `cost[0][x] + cost[1][y]` với `x != y`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·k + k²), với `n, k <= 100` là rất nhỏ.
+- **Bộ nhớ:** O(k) cho hai bảng chi phí.
+
+### Sau bài này bạn nên biết
+
+- Bài về số dư thường quy về **khoảng cách trên vòng tròn** `min(d, k - d)`.
+- Khi các nhóm độc lập nhau trừ một ràng buộc nhỏ (ở đây `x != y`), hãy tính chi phí từng nhóm trước, rồi mới xử lý ràng buộc trên bảng tổng hợp.
+- Trường hợp chỉ có một phần tử: nhóm lẻ rỗng có chi phí 0 với mọi `y`, nên đáp án là 0 (vì `k >= 2` luôn có `y` khác `x`).
+
+### Bài nâng cao gợi ý
+
+- [2170. Minimum Operations to Make the Array Alternating](01-mang-va-bang-bam.md#p2170): cùng cấu trúc chẵn / lẻ với ràng buộc hai giá trị khác nhau, giải bằng cách giữ hai lựa chọn tốt nhất mỗi nhóm.
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): tối thiểu tổng khoảng cách khi đưa mọi phần tử về một giá trị.
+- [2033. Minimum Operations to Make a Uni-Value Grid](#p2033): số dư quyết định tính khả thi, trung vị quyết định chi phí.
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration)
+- [845. Longest Mountain in Array](02-hai-con-tro.md#p0845) (Array, Enumeration)
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Array, Enumeration)
+- [1534. Count Good Triplets](05-toan-va-bit.md#p1534) (Array, Enumeration)
+- [1566. Detect Pattern of Length M Repeated K or More Times](03-cua-so-truot.md#p1566) (Array, Enumeration)
+- [1601. Maximum Number of Achievable Transfer Requests](09-quay-lui.md#p1601) (Array, Enumeration)
+
+---
+
+## <a id="p3942"></a>3942. Minimum Operations to Sort a Permutation
+
+**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-a-permutation/) · [Lời giải 4 ngôn ngữ](../../medium/3942-minimum-operations-to-sort-a-permutation/)
+
+### Bài toán hỏi gì
+
+Cho một hoán vị của `0..n-1`. Chỉ được đảo ngược cả mảng hoặc xoay trái một vị trí. Tìm số thao tác ít nhất để mảng tăng dần, hoặc trả về `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên mọi mảng có thể đạt được, mỗi trạng thái là cả mảng: tốn O(n) để so sánh và băm mỗi trạng thái, và chưa rõ có bao nhiêu trạng thái.
+- **Tìm bất biến.** Hãy viết mảng quanh một vòng tròn. Xoay trái không đổi thứ tự vòng tròn; đảo ngược chỉ lật vòng tròn lại. Vậy thứ tự vòng tròn (bỏ qua chiều) là **bất biến**. Mảng đã sắp xếp có thứ tự vòng tròn `0, 1, ..., n-1`, nên mảng ban đầu phải là `0..n-1` viết quanh vòng tròn theo chiều xuôi hoặc chiều ngược. Nếu không, đáp án là `-1`.
+- **Nén trạng thái.** Mảng như vậy được mô tả hoàn toàn bằng hai số: **chiều** `d` (xuôi hay ngược) và **phần tử đầu** `s`. Chỉ có `2n` trạng thái!
+- **Tác động của thao tác trên `(d, s)`:**
+  - xoay trái: `s` tiến một bước theo chiều (`s + 1` nếu xuôi, `s - 1` nếu ngược);
+  - đảo ngược: lật chiều, phần tử đầu mới là phần tử cuối cũ (`s - 1` nếu đang xuôi, `s + 1` nếu đang ngược).
+- Đích là `(xuôi, 0)`. BFS trên `2n` trạng thái, mỗi trạng thái 2 cạnh, chạy O(n). Trường hợp đặc biệt: `n = 1` đáp án 0; `n = 2` thì hai chiều trùng nhau nên `(ngược, 0)` cũng là mảng đã sắp xếp.
+
+### Kiến thức cần có trước
+
+- BFS tìm đường đi ngắn nhất trên đồ thị không trọng số.
+- Phép xoay mảng và chỉ số modulo: [189. Rotate Array](02-hai-con-tro.md#p0189).
+
+### Ý tưởng và sơ đồ
+
+Với `[0, 2, 1]`, `n = 3`: đây là chiều ngược với `s = 0` (vì `0, 2, 1` là `0, 0-1, 0-2` theo modulo 3).
+
+```mermaid
+flowchart LR
+    A["(ngược, 0)<br/>0 2 1"] -- "xoay" --> B["(ngược, 2)<br/>2 1 0"]
+    A -- "đảo" --> C["(xuôi, 1)<br/>1 2 0"]
+    B -- "đảo" --> D(["(xuôi, 0)<br/>0 1 2"])
+    C -- "xoay" --> E["(xuôi, 2)<br/>2 0 1"]
+```
+
+BFS tìm thấy đích sau 2 bước. Quy trình tổng thể:
+
+```mermaid
+flowchart TD
+    S["Mảng đầu vào"] --> Q{"Là vòng xuôi<br/>hoặc vòng ngược?"}
+    Q -- "Không" --> N(["-1"])
+    Q -- "Có" --> B["Trạng thái (d, nums[0])"]
+    B --> F["BFS trên 2n trạng thái<br/>với hai phép chuyển"]
+    F --> R(["Khoảng cách tới (xuôi, 0)"])
+```
+
+### Các bước giải
+
+1. Nếu `n == 1`, trả về 0.
+2. Kiểm tra mọi `i`: phần tử kế tiếp (vòng quanh) có bằng `nums[i] + 1` modulo `n` không (chiều xuôi), hoặc `nums[i] - 1` (chiều ngược). Không thỏa chiều nào thì trả về `-1`.
+3. BFS từ `(d, nums[0])` với hai phép chuyển ở trên đến khi gặp trạng thái đã sắp xếp; trả về khoảng cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho bước kiểm tra và BFS trên `2n` trạng thái.
+- **Bộ nhớ:** O(n) cho bảng khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác là xoay / đảo, hãy tìm **bất biến** (thứ tự vòng tròn) để loại ngay các trường hợp không thể.
+- **Nén trạng thái** là chìa khóa: thay vì cả mảng, chỉ cần vài tham số mô tả nó; BFS trở nên rẻ.
+- Đừng quên các `n` nhỏ (1 và 2), nơi các trạng thái "khác nhau" lại cho cùng một mảng.
+- Cũng có thể suy ra công thức đóng, nhưng BFS trên không gian nhỏ an toàn hơn và dễ chứng minh đúng.
+
+### Bài nâng cao gợi ý
+
+- [189. Rotate Array](02-hai-con-tro.md#p0189): luyện thao tác xoay mảng và chỉ số modulo.
+- [796. Rotate String](04-xu-ly-chuoi.md#p0796): kiểm tra một chuỗi có phải phép xoay của chuỗi khác.
+- [1752. Check if Array Is Sorted and Rotated](05-toan-va-bit.md#p1752): nhận diện mảng là phép xoay của mảng đã sắp xếp.
+- [752. Open the Lock](14-do-thi-bfs-dfs.md#p0752): BFS trên không gian trạng thái nhỏ với các phép chuyển cố định.
+
+### Bài liên quan (cùng tag)
+
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array)
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array)
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array)
+
+---
+
+## <a id="p3947"></a>3947. Maximum Number of Items From Sale II
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3947-maximum-number-of-items-from-sale-ii/)
+
+### Bài toán hỏi gì
+
+Các loại món hàng có hệ số và giá; được mua bao nhiêu bản tùy ý trong ngân sách (tới 10^9). Mỗi bản mua của loại `i` có thể đổi lấy tối đa một bản tặng của một loại `j` khác có hệ số là bội của hệ số `i`, và mỗi cặp có thứ tự `(i, j)` chỉ dùng được một lần. Tìm số bản nhiều nhất mang về.
+
+### Cách nghĩ
+
+- **Viết lại giá trị:** gọi `d_i` là số loại khác có hệ số là bội của hệ số `i`. Mua `c` bản loại `i` mang về `c + min(c, d_i)` bản. Tức là loại `i` có `d_i` bản **"đôi"** (giá `p_i`, đáng giá 2), sau đó là vô hạn bản **"đơn"** (đáng giá 1).
+- **Ba lô không dùng được:** ngân sách 10^9. Phải dùng **lập luận trao đổi** để chứng minh một chiến lược tham lam. Gọi `m` là giá rẻ nhất.
+  1. Bản đơn luôn nên mua ở giá `m` (đổi bản đơn đắt lấy bản giá `m` không giảm giá trị).
+  2. Bản đôi có giá `>= 2m` vô dụng: hai bản đơn giá `2m` cũng đáng giá 2.
+  3. Trong các bản đôi, chọn những bản **rẻ nhất** trước.
+  4. Nếu còn một bản đôi rẻ hơn `2m` chưa mua mà ta lại mua hai bản đơn, đổi hai bản đơn lấy bản đôi đó: cùng giá trị, ít tiền hơn. Vậy có lời giải tối ưu mà **hoặc mua hết mọi bản đôi hữu ích, hoặc mua tối đa một bản đơn**.
+- **Tính cả hai trường hợp trong một lượt:** duyệt các bản đôi hữu ích theo giá tăng dần, lấy nhiều nhất có thể.
+  - Nếu lấy hết: đáp án `2·đôi + phần dư / m`.
+  - Nếu hết tiền giữa chừng: đáp án `2·đôi + (1 nếu phần dư >= m)`. Bớt một bản đôi chỉ giải phóng ít hơn `2m`, mua thêm được tối đa một bản đơn, nên không lợi hơn.
+- Số bản đôi có thể lên tới khoảng 10^10 (mọi hệ số bằng 1), nên phải **nhóm theo loại** và dùng số nguyên 64 bit, không liệt kê từng bản.
+
+### Kiến thức cần có trước
+
+- Tham lam có chứng minh bằng lập luận trao đổi: [1833. Maximum Ice Cream Bars](#p1833).
+- Đếm theo bội số kiểu sàng, tổng điều hòa.
+- Bài phiên bản ngân sách nhỏ: [3946. Maximum Number of Items From Sale I](10-quy-hoach-dong.md#p3946).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 2: hệ số `2, 1, 6, 4, 5, 5`, giá `8, 10, 6, 12, 20, 17`, ngân sách 35. Ta có `m = 6`, `d = [2, 5, 0, 0, 1, 1]`.
+
+```mermaid
+flowchart TD
+    A["Bản đôi: giá 8 x 2, giá 10 x 5,<br/>giá 20 x 1, giá 17 x 1"] --> B["Bỏ bản đôi giá >= 2m = 12<br/>còn: 8, 8, 10, 10, 10, 10, 10"]
+    B --> C["Lấy theo giá tăng dần:<br/>8 + 8 + 10 = 26, thêm 10 thì vượt 35"]
+    C --> D["Hết tiền giữa chừng: 3 bản đôi<br/>dư 9 >= 6 nên thêm 1 bản đơn"]
+    D --> R(["2 x 3 + 1 = 7"])
+```
+
+Sơ đồ quyết định:
+
+```mermaid
+flowchart LR
+    S["Duyệt nhóm đôi hữu ích<br/>theo giá tăng dần"] --> Q{"Lấy được hết<br/>mọi nhóm?"}
+    Q -- "Có" --> A1(["2 x đôi + dư / m"])
+    Q -- "Không" --> A2(["2 x đôi + (dư >= m ? 1 : 0)"])
+```
+
+### Các bước giải
+
+1. Đếm `cnt` theo hệ số; `d_i = tổng cnt trên bội của hệ số i - 1`; `m = giá nhỏ nhất`.
+2. Giữ các cặp `(p_i, d_i)` có `d_i > 0` và `p_i < 2m`, sắp xếp theo giá.
+3. Với từng nhóm, lấy `t = min(d_i, dư / p_i)`; nếu `t < d_i` thì dừng.
+4. Trả về theo một trong hai công thức ở trên.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho tổng điều hòa và sắp xếp.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi ngân sách quá lớn cho ba lô, hãy xem giá trị các vật có **ít loại** không (ở đây chỉ 1 và 2); khi đó lập luận trao đổi thường dẫn tới tham lam.
+- So sánh "vật giá trị 2" với "hai vật giá trị 1 rẻ nhất" là phép thử then chốt (`p < 2m`).
+- Đừng liệt kê từng bản khi số lượng khổng lồ: xử lý theo **nhóm** cùng giá, dùng phép chia.
+- Đáp án tối đa khoảng 2·10^9, vẫn vừa kiểu int 32 bit có dấu, nhưng các bước trung gian cần 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [3946. Maximum Number of Items From Sale I](10-quy-hoach-dong.md#p3946): cùng bối cảnh, ngân sách nhỏ nên giải bằng ba lô 0/1.
+- [1833. Maximum Ice Cream Bars](#p1833): tham lam mua món rẻ nhất trước.
+- [2279. Maximum Bags With Full Capacity of Rocks](#p2279): phân bổ tài nguyên có hạn bằng sắp xếp và tham lam.
+
+### Bài liên quan (cùng tag)
+
+- [502. IPO](#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [621. Task Scheduler](#p0621) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [630. Course Schedule III](#p0630) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [857. Minimum Cost to Hire K Workers](#p0857) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p3948"></a>3948. Lexicographically Maximum MEX Array
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-maximum-mex-array/) · [Lời giải 4 ngôn ngữ](../../hard/3948-lexicographically-maximum-mex-array/)
+
+### Bài toán hỏi gì
+
+Cắt mảng thành các đoạn liên tiếp khác rỗng từ trái sang phải, ghi lại MEX (số nguyên không âm nhỏ nhất không có mặt) của từng đoạn. Trong mọi cách cắt, trả về dãy MEX lớn nhất theo thứ tự từ điển (khi một dãy là tiền tố của dãy kia thì dãy dài hơn lớn hơn).
+
+### Cách nghĩ
+
+- **Ngây thơ:** quy hoạch động trên mọi điểm cắt, so sánh cả dãy kết quả: O(n²) đoạn và so sánh dãy tốn thêm O(n). Quá chậm với 10^5.
+- **Thứ tự từ điển gợi ý tham lam:** làm phần tử đầu lớn nhất có thể, rồi mới tính tiếp.
+- **Phần tử đầu lớn nhất là bao nhiêu?** MEX của một tiền tố chỉ tăng khi tiền tố dài ra, nên lớn nhất là MEX của **toàn bộ phần còn lại**, gọi là `M`.
+- **Nếu `M = 0`** (không còn số 0), mọi đoạn đều có MEX 0; muốn dãy dài nhất thì cắt từng phần tử một.
+- **Nếu `M > 0`, cắt ở đâu?** Nhiều điểm cắt cùng cho MEX `M`. Chọn **đoạn ngắn nhất** chứa đủ `0..M-1`. Lý do: gọi `best(s)` là dãy tốt nhất cho phần còn lại bắt đầu ở `s`. Ta có `best(s) >= best(s + 1)`, vì lấy cách cắt tối ưu từ `s + 1` rồi gắn thêm phần tử `s` vào đoạn đầu thì MEX đầu chỉ có thể tăng, phần sau giữ nguyên. Vậy để lại phần còn lại dài hơn không bao giờ thiệt.
+- **Hiệu năng:** tính trước MEX của mọi hậu tố từ phải sang (nó không giảm, nên một con trỏ đi lên là đủ). Khi quét một đoạn, đánh dấu các giá trị nhỏ hơn `M` đã gặp bằng **mảng tem** (lưu chỉ số bắt đầu đoạn) để khỏi xóa mảng giữa các đoạn. Mỗi phần tử chỉ được quét một lần.
+
+### Kiến thức cần có trước
+
+- Khái niệm MEX và cách tính MEX tăng dần với mảng đánh dấu.
+- Tham lam cho bài lớn nhất theo thứ tự từ điển: [402. Remove K Digits](07-ngan-xep.md#p0402).
+- Lập luận "hậu tố dài hơn không tệ hơn" (tính đơn điệu).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 0, 1, 0, 2, 0]`: MEX hậu tố là `[3, 3, 3, 3, 3, 1]`.
+
+```mermaid
+flowchart TD
+    A["Vị trí 0: M = 3<br/>cần gặp 0, 1, 2"] --> B["Quét 1, 0, 1, 0, 2<br/>đủ ở vị trí 4"]
+    B --> C["Ghi 3, sang vị trí 5"]
+    C --> D["Vị trí 5: M = 1<br/>cần gặp 0"]
+    D --> E["Quét 0: đủ ngay"]
+    E --> R(["Kết quả [3, 1]"])
+```
+
+Quyết định tại mỗi bước:
+
+```mermaid
+flowchart LR
+    S["Vị trí i, M = suf[i]"] --> Q{"M bằng 0?"}
+    Q -- "Có" --> Z["Ghi 0, i tăng 1"]
+    Q -- "Không" --> T["Quét tới khi gặp đủ 0..M-1<br/>ghi M, nhảy qua đoạn"]
+    Z --> S
+    T --> S
+```
+
+### Các bước giải
+
+1. Tính `suf[i]` = MEX của `nums[i..]` từ phải sang (bỏ qua giá trị lớn hơn `n + 1` vì chúng không ảnh hưởng MEX).
+2. Tại vị trí `i`, đặt `M = suf[i]`. Nếu `M == 0`, ghi 0 và sang `i + 1`.
+3. Ngược lại quét tới khi đã gặp đủ `M` giá trị phân biệt nhỏ hơn `M`, ghi `M`, tiếp tục sau đoạn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi phần tử được duyệt một lần khi tính hậu tố và một lần khi cắt.
+- **Bộ nhớ:** O(n) cho mảng MEX hậu tố và mảng tem.
+
+### Sau bài này bạn nên biết
+
+- Với bài "lớn nhất theo thứ tự từ điển", hãy tối đa phần tử đầu rồi chứng minh lựa chọn tiếp theo bằng một **tính đơn điệu** (ở đây: phần còn lại dài hơn không tệ hơn).
+- MEX của tiền tố không giảm theo độ dài, MEX của hậu tố không giảm khi đi sang trái: tính một lượt với con trỏ tăng dần.
+- **Mảng tem** (lưu mã đoạn thay vì true/false) giúp "xóa" mảng đánh dấu trong O(1).
+- MEX của mảng `n` phần tử không vượt `n`, nên các giá trị lớn có thể bỏ qua.
+- Đừng quên quy tắc "dãy dài hơn thắng" khi `M = 0`.
+
+### Bài nâng cao gợi ý
+
+- [2598. Smallest Missing Non-negative Integer After Operations](05-toan-va-bit.md#p2598): tối đa MEX khi được biến đổi phần tử theo modulo.
+- [41. First Missing Positive](01-mang-va-bang-bam.md#p0041): tìm số nguyên dương nhỏ nhất bị thiếu, họ hàng gần của MEX.
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): cắt mảng thành các đoạn theo điều kiện, chọn điểm cắt sớm nhất có thể.
+- [402. Remove K Digits](07-ngan-xep.md#p0402): tham lam cho kết quả tối ưu theo thứ tự từ điển.
+
+### Bài liên quan (cùng tag)
+
+- [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table)
+- [659. Split Array into Consecutive Subsequences](#p0659) (Array, Greedy, Hash Table)
+- [781. Rabbits in Forest](01-mang-va-bang-bam.md#p0781) (Array, Greedy, Hash Table)
+- [846. Hand of Straights](#p0846) (Array, Greedy, Hash Table)
+- [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954) (Array, Greedy, Hash Table)
+
+---
+
+## <a id="p3951"></a>3951. Minimum Energy to Maintain Brightness
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-energy-to-maintain-brightness/) · [Lời giải 4 ngôn ngữ](../../medium/3951-minimum-energy-to-maintain-brightness/)
+
+### Bài toán hỏi gì
+
+Có `n` bóng đèn xếp thành hàng; một bóng bật sẽ chiếu sáng chính vị trí của nó và hai vị trí kề. Trong mỗi đơn vị thời gian thuộc ít nhất một khoảng cho trước (đóng hai đầu), phải có ít nhất `brightness` vị trí được chiếu sáng. Mỗi bóng bật tốn 1 năng lượng mỗi đơn vị thời gian. Tìm tổng năng lượng nhỏ nhất.
+
+### Cách nghĩ
+
+- **Tách bài thành hai phần độc lập.** Các thời điểm không ảnh hưởng nhau, và yêu cầu tại mọi thời điểm hoạt động là như nhau. Vậy đáp án = (số bóng tối thiểu cho một thời điểm) × (số thời điểm hoạt động).
+- **Số bóng cho một thời điểm:** mỗi bóng chiếu tối đa 3 vị trí, nên `b` bóng chiếu tối đa `3b`. Đặt bóng ở các vị trí 1, 4, 7, ... (bóng cuối dời về `n - 1` nếu cần) thì đạt `min(n, 3b)`. Vì `brightness <= n`, số bóng cần là `ceil(brightness / 3)`. Không cần thử bố trí nào khác.
+- **Số thời điểm hoạt động:** các khoảng có thể chồng nhau, mà một thời điểm chỉ tính một lần. Đây là bài **hợp các khoảng**: sắp xếp theo điểm đầu, gộp các khoảng chồng hoặc chạm nhau, cộng độ dài.
+- Tọa độ thời gian tới 10^9 nên không thể đánh dấu từng thời điểm; gộp khoảng là cách đúng. Kết quả có thể vượt 32 bit.
+
+### Kiến thức cần có trước
+
+- Gộp khoảng sau khi sắp xếp: [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056).
+- Làm tròn lên bằng số nguyên: `ceil(a / b) = (a + b - 1) / b`.
+
+### Ý tưởng và sơ đồ
+
+Với `n = 5`, `brightness = 5`, khoảng `[6, 12]`:
+
+```mermaid
+flowchart LR
+    A["brightness = 5"] --> B["cần ceil(5 / 3) = 2 bóng<br/>ví dụ ở vị trí 1 và 4"]
+    C["khoảng [6, 12]"] --> D["7 thời điểm"]
+    B --> E(["2 x 7 = 14"])
+    D --> E
+```
+
+Gộp khoảng với `[[1, 3], [2, 4]]` và `[[0, 0], [2, 2]]`:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp theo điểm đầu"] --> Q{"start > curEnd + 1?"}
+    Q -- "Có: tách rời" --> N["cộng curEnd - curStart + 1<br/>mở khoảng mới"]
+    Q -- "Không: chồng hoặc chạm" --> M["curEnd = max(curEnd, end)"]
+    N --> L["Khoảng tiếp theo"]
+    M --> L
+    L --> Q
+```
+
+`[1, 3]` và `[2, 4]` gộp thành `[1, 4]`, dài 4. `[0, 0]` và `[2, 2]` tách rời, tổng dài 2.
+
+### Các bước giải
+
+1. `bulbs = (brightness + 2) / 3` (chia nguyên).
+2. Sắp xếp các khoảng theo điểm đầu, gộp và cộng độ dài các khoảng sau khi gộp vào `total`.
+3. Trả về `bulbs * total` (kiểu 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log m) với `m` khoảng, chủ yếu do sắp xếp.
+- **Bộ nhớ:** O(m) cho bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi các thời điểm độc lập và yêu cầu giống nhau, hãy **tách bài toán thành tích** của hai đại lượng.
+- Bài "phủ vị trí bằng vật có bán kính 1" trên đường thẳng: mỗi vật phủ 3 ô, số vật tối thiểu là làm tròn lên của tổng chia 3.
+- Hợp các khoảng nguyên đóng: hai khoảng `[a, b]` và `[c, d]` (với `c >= a`) gộp được khi `c <= b + 1`; nếu chỉ đếm số thời điểm thì gộp khi chạm nhau hay không đều cho cùng kết quả.
+- Nhớ dùng `long` cho tích lớn.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): bài gốc về gộp khoảng.
+- [57. Insert Interval](12-ma-tran-khoang-mo-phong.md#p0057): chèn một khoảng mới rồi gộp lại.
+- [1326. Minimum Number of Taps to Open to Water a Garden](#p1326): phủ một đoạn bằng ít vòi nhất, mỗi vòi phủ một khoảng quanh nó.
+- [968. Binary Tree Cameras](13-cay-nhi-phan.md#p0968): mỗi camera phủ chính nút và các nút kề, nhưng trên cây thì cần quy hoạch động tham lam.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p3961"></a>3961. Maximize Sum of Device Ratings
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-sum-of-device-ratings/) · [Lời giải 4 ngôn ngữ](../../medium/3961-maximize-sum-of-device-ratings/)
+
+### Bài toán hỏi gì
+
+Mỗi thiết bị có `n` đơn vị, điểm của thiết bị là đơn vị nhỏ nhất của nó. Mỗi thiết bị được làm "nguồn" tối đa một lần: lấy ra một đơn vị và chuyển sang thiết bị khác. Tìm tổng điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Khó ở đâu?** Các thao tác có thể xâu chuỗi theo nhiều thứ tự; mô phỏng hết là bất khả thi. Ta cần một **cận trên** rồi chỉ ra cách đạt được nó.
+- **Một thiết bị được lợi gì?** Bỏ đi đơn vị nhỏ nhất `a` thì điểm lên thành đơn vị nhỏ thứ hai `b`. Nhưng đơn vị bị bỏ phải đi đâu đó và kéo điểm nơi nhận xuống.
+- **Cận trên:**
+  - thiết bị đã cho đi một đơn vị của chính nó vẫn giữ `n - 1` đơn vị gốc, nên điểm không quá `b`;
+  - thiết bị không cho (hoặc cho đi một đơn vị nhận từ nơi khác) giữ đủ đơn vị gốc, điểm không quá `a <= b`;
+  - đơn vị nhỏ nhất toàn cục `u` cuối cùng nằm ở một thiết bị `h` nào đó, nên điểm của `h` không quá `u`.
+
+  Vậy tổng không quá `u + tổng b của các thiết bị khác h`, lớn nhất khi `h` là thiết bị có `b` nhỏ nhất: `u + tổng(b) - min(b)`.
+- **Đạt được cận:** chọn `h` là thiết bị có `b` nhỏ nhất làm "thùng rác". Mọi thiết bị khác chuyển đơn vị nhỏ nhất của mình vào `h`. Chúng có điểm `b`, còn `h` chứa `u` nên có điểm đúng bằng `u`.
+- **Trường hợp `n == 1`:** thiết bị làm nguồn sẽ rỗng (điểm 0), và tổng điểm không thể vượt tổng mọi đơn vị, nên không làm gì cả là tối ưu.
+
+### Kiến thức cần có trước
+
+- Lập luận tham lam qua **cận trên + cấu trúc đạt cận**.
+- Tìm hai giá trị nhỏ nhất của một mảng trong một lượt duyệt.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[[1, 2, 3], [4, 5, 6]]`: `a = 1, 4`; `b = 2, 5`; `u = 1`; `min(b) = 2` thuộc thiết bị 0.
+
+```mermaid
+flowchart LR
+    D1["Thiết bị 1: 4 5 6"] -- "chuyển 4" --> D0["Thiết bị 0 làm thùng rác: 1 2 3 4"]
+    D1 --> P1["Còn 5 6, điểm 5"]
+    D0 --> P0["Điểm 1 = u"]
+    P0 --> S(["Tổng 1 + 5 = 6"])
+    P1 --> S
+```
+
+Khung suy luận tổng quát:
+
+```mermaid
+flowchart TD
+    A{"n == 1?"} -- "Có" --> B(["Trả về tổng mọi đơn vị"])
+    A -- "Không" --> C["Mỗi thiết bị: a = nhỏ nhất, b = nhỏ nhì"]
+    C --> D["u = min(a), giữ tổng b và min b"]
+    D --> E(["Đáp án u + tổng b - min b"])
+```
+
+### Các bước giải
+
+1. Nếu `n == 1`, trả về tổng mọi đơn vị.
+2. Với mỗi thiết bị, tìm `a` và `b`.
+3. Trả về `min(a) + tổng(b) - min(b)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài thao tác phức tạp, hãy hỏi: **mỗi đối tượng tốt nhất được bao nhiêu**, và cái gì buộc phải "hy sinh"? Cận trên thường lộ ra lời giải.
+- Mẹo "một thùng rác": dồn mọi thứ xấu vào một chỗ để chỉ mất một lần.
+- Luôn kiểm tra trường hợp suy biến (`n == 1`, chỉ một thiết bị).
+
+### Bài nâng cao gợi ý
+
+- [1561. Maximum Number of Coins You Can Get](#p1561): tham lam với lập luận ai phải nhận phần thiệt.
+- [1005. Maximize Sum Of Array After K Negations](#p1005): tham lam trên giá trị nhỏ nhất.
+- [1029. Two City Scheduling](#p1029): chứng minh tham lam bằng lập luận đổi chỗ.
+
+### Bài liên quan (cùng tag)
+
+- [1727. Largest Submatrix With Rearrangements](12-ma-tran-khoang-mo-phong.md#p1727) (Array, Greedy, Matrix, Sorting)
+- [2931. Maximum Spending After Buying Items](#p2931) (Array, Greedy, Matrix, Sorting)
+- [3462. Maximum Sum With at Most K Elements](#p3462) (Array, Greedy, Matrix, Sorting)
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
+
+---
+
+## <a id="p3962"></a>3962. Maximum Subarray Sum After at Most K Swaps
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Binary Indexed Tree, Sorting, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-sum-after-at-most-k-swaps/) · [Lời giải 4 ngôn ngữ](../../hard/3962-maximum-subarray-sum-after-at-most-k-swaps/)
+
+### Bài toán hỏi gì
+
+Được thực hiện tối đa `k` lần hoán đổi hai phần tử bất kỳ của mảng. Sau đó lấy tổng đoạn con lớn nhất; hãy làm tổng này lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Cố định đoạn đích `[i, j]`.** Hoán đổi hai phần tử cùng nằm trong đoạn, hoặc cùng nằm ngoài đoạn, không đổi tổng đoạn. Vậy mỗi lần đổi có ích là **một phần tử trong đổi với một phần tử ngoài**.
+- **Đổi những cặp nào?** Đổi `t` phần tử nhỏ nhất bên trong lấy `t` phần tử lớn nhất bên ngoài, ghép theo thứ tự đã sắp. Lợi ích từng cặp giảm dần, nên chỉ lấy các cặp mà giá trị ngoài không nhỏ hơn giá trị trong, và không quá `k` cặp.
+- **Chi phí:** có O(n²) đoạn. Nếu mỗi đoạn sắp xếp lại thì O(n³ log n), quá chậm với `n = 1500`. Cần đánh giá mỗi đoạn trong O(log n).
+- **Công cụ:** gán cho mỗi phần tử một **hạng** riêng biệt theo giá trị (hòa thì theo chỉ số). Cây Fenwick trên hạng lưu các phần tử *bên trong* (đếm và tổng). Bên ngoài = toàn bộ trừ bên trong, nên đếm/tổng bên ngoài của một khoảng hạng tính được từ tổng tiền tố của mảng đã sắp trừ đi Fenwick.
+- **Số cặp có lợi `t*`, một quan sát đẹp:** `t*` bằng max theo ngưỡng hạng `p` của `min(A(p), B(p))`, với `A(p)` = số phần tử trong có hạng nhỏ hơn `p`, `B(p)` = số phần tử ngoài có hạng từ `p` trở lên. `A` tăng, `B` giảm. So sánh `A(p) <= B(p)` tương đương `p <= n - L` (vì trong + ngoài có hạng nhỏ hơn `p` đúng bằng `p`). Vậy chỉ cần xét `p0 = n - L` và `p0 + 1`: `t* = max(A(p0), B(p0 + 1))`, hai truy vấn Fenwick.
+- Với `t = min(k, t*)`, lợi ích = (tổng `t` lớn nhất bên ngoài) - (tổng `t` nhỏ nhất bên trong), mỗi tổng lấy bằng một lần **đi xuống cây Fenwick**.
+
+### Kiến thức cần có trước
+
+- Bài toán tổng đoạn con lớn nhất [53. Maximum Subarray](10-quy-hoach-dong.md#p0053).
+- Cây Fenwick (BIT): cập nhật, tổng tiền tố, tìm thống kê thứ tự bằng cách đi xuống theo lũy thừa 2.
+- Nén giá trị thành hạng.
+
+### Ý tưởng và sơ đồ
+
+Với một đoạn cố định, ý tưởng hoán đổi:
+
+```mermaid
+flowchart LR
+    IN["Bên trong, sắp tăng<br/>nhỏ nhất trước"] --> PAIR["Ghép cặp thứ 1, 2, ..., t"]
+    OUT["Bên ngoài, sắp giảm<br/>lớn nhất trước"] --> PAIR
+    PAIR --> G{"ngoài lớn hơn hoặc bằng trong<br/>và chưa quá k cặp?"}
+    G -- "Có" --> TAKE["Đổi, tổng tăng thêm ngoài - trong"]
+    G -- "Không" --> STOP(["Dừng: các cặp sau chỉ lỗ"])
+```
+
+Toàn bộ thuật toán:
+
+```mermaid
+flowchart TD
+    A["Sắp chỉ số theo giá trị, ra hạng và tổng tiền tố G"] --> B["Với mỗi đầu i: xóa Fenwick"]
+    B --> C["Kéo đuôi j: thêm nums[j] vào Fenwick, cộng total"]
+    C --> D["L = j - i + 1, p0 = n - L"]
+    D --> E["t = min(k, max(A(p0), B(p0 + 1)))"]
+    E --> F["gain = tổng t lớn nhất ngoài - tổng t nhỏ nhất trong"]
+    F --> H["Cập nhật đáp án với total + gain"]
+    H --> C
+```
+
+Ví dụ `nums = [1, -1, 0, 2]`, `k = 1`: đoạn `[1, -1]` có tổng 0; đổi `-1` (nhỏ nhất trong) với `2` (lớn nhất ngoài) được 3, cũng là đáp án.
+
+### Các bước giải
+
+1. Sắp chỉ số theo `(giá trị, chỉ số)` để có hạng và `G` (tổng tiền tố theo hạng).
+2. Với mỗi `i`: làm rỗng Fenwick; với mỗi `j >= i`: chèn `nums[j]`, cập nhật `total`.
+3. Nếu `k > 0` và đoạn chưa phủ cả mảng: tính `t` và `gain` như trên.
+4. Đáp án là max của `total + gain`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² log n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- "Hoán đổi tối đa k lần" thường quy về: cố định vùng đích, đổi phần tệ nhất bên trong lấy phần tốt nhất bên ngoài.
+- Khi tập "bên ngoài" là phần bù của "bên trong", chỉ cần **một** cấu trúc dữ liệu cộng với tổng tiền tố tĩnh.
+- Lợi ích biên giảm dần giúp biến "chọn bao nhiêu cặp" thành một ngưỡng tìm được nhanh.
+- Hạng phân biệt (phá hòa bằng chỉ số) làm phép đếm theo ngưỡng chính xác khi có giá trị trùng.
+
+### Bài nâng cao gợi ý
+
+- [1186. Maximum Subarray Sum with One Deletion](10-quy-hoach-dong.md#p1186): biến thể khác của tổng đoạn con lớn nhất khi được sửa mảng.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): luyện cây Fenwick trên giá trị đã nén.
+- [2163. Minimum Difference in Sums After Removal of Elements](17-sap-xep-heap-chia-de-tri.md#p2163): duy trì tổng của k phần tử nhỏ nhất/lớn nhất khi tập thay đổi.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Heap (Priority Queue), Ordered Set, Sorting)
+- [621. Task Scheduler](#p0621) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [1054. Distant Barcodes](#p1054) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [1338. Reduce Array Size to The Half](#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
+
+---
+
+## <a id="p3974"></a>3974. Maximum Total Sum of K Selected Elements
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-sum-of-k-selected-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3974-maximum-total-sum-of-k-selected-elements/)
+
+### Bài toán hỏi gì
+
+Chọn đúng `k` số dương trong mảng và một thứ tự xử lý chúng. Có một bộ đếm bắt đầu từ `mul` và giảm 1 sau mỗi số được xử lý. Mỗi số đóng góp hoặc chính nó, hoặc nó nhân với giá trị hiện tại của bộ đếm. Tìm tổng lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chọn tập k số, chọn thứ tự, chọn cộng hay nhân cho từng số: bùng nổ tổ hợp.
+- **Gỡ lựa chọn nhỏ nhất trước:** với một số `x > 0` và bộ đếm `c`, lựa chọn tốt hơn giữa `x` và `x·c` luôn là `x · max(1, c)`. Lựa chọn "cộng hay nhân" biến mất.
+- **Câu hỏi mở khóa:** trọng số của vị trí thứ `j` (đếm từ 0) là `w_j = max(1, mul - j)`, **không phụ thuộc** ta chọn số nào. Vậy bài toán trở thành: ghép k số với k trọng số cố định, không tăng dần, để tổng tích lớn nhất.
+- **Bất đẳng thức hoán vị (rearrangement):** tổng `Σ a_i · b_i` lớn nhất khi hai dãy được sắp cùng chiều. Nên ghép số lớn nhất với trọng số lớn nhất. Và vì mọi trọng số ≥ 1 > 0, lấy k số **lớn nhất** luôn tốt hơn thay bằng số nhỏ hơn.
+- Kết luận: sắp giảm dần, lấy k số đầu, số thứ j nhân `max(1, mul - j)`.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tham lam.
+- Bất đẳng thức hoán vị / lập luận đổi chỗ (exchange argument): nếu số lớn đứng ở vị trí trọng số nhỏ hơn số bé, đổi chỗ chúng không làm tổng giảm.
+- Tổng có thể tới khoảng 10^15, cần số nguyên 64 bit.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [6, 1, 2, 9]`, `k = 3`, `mul = 2`: sắp giảm dần `[9, 6, 2, 1]`, trọng số `max(1,2)=2`, `max(1,1)=1`, `max(1,0)=1`.
+
+```mermaid
+flowchart LR
+    A["9 × 2 = 18"] --> B["6 × 1 = 6"] --> C["2 × 1 = 2"] --> R(["Tổng 26"])
+```
+
+Lập luận đổi chỗ, vì sao số lớn phải đi trước:
+
+```mermaid
+flowchart TD
+    S["Hai số a > b ở hai vị trí<br/>trọng số w1 ≥ w2"] --> Q{"Đặt a ở w1, b ở w2?"}
+    Q -- "Đúng chiều" --> G["a·w1 + b·w2"]
+    Q -- "Ngược chiều" --> H["a·w2 + b·w1"]
+    G --> C["Hiệu = (a - b)(w1 - w2) ≥ 0"]
+    H --> C
+    C --> K(["Sắp cùng chiều không bao giờ tệ hơn"])
+```
+
+### Các bước giải
+
+1. Sắp `nums` giảm dần (hoặc tăng dần rồi đọc từ cuối).
+2. Với `j` từ 0 đến k - 1: cộng `nums[j] · max(1, mul - j)` vào tổng (64 bit).
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp.
+- **Bộ nhớ:** O(n) cho bản sao đã sắp (hoặc O(1) nếu sắp tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Loại bỏ các lựa chọn cục bộ trước (ở đây `max(x, x·c)`), bài toán thường lộ ra cấu trúc đơn giản.
+- Khi trọng số theo vị trí không phụ thuộc phần tử, nghĩ ngay đến **ghép sắp xếp cùng chiều**.
+- Bộ đếm có thể về 0 hoặc âm; `max(1, ·)` xử lý gọn trường hợp đó.
+
+### Bài nâng cao gợi ý
+
+- [1402. Reducing Dishes](#p1402): trọng số theo thứ tự thời gian, nhưng giá trị có thể âm nên phải quyết định bỏ bớt món.
+- [1770. Maximum Score from Performing Multiplication Operations](10-quy-hoach-dong.md#p1770): nhân với hệ số theo thứ tự nhưng chỉ được lấy ở hai đầu mảng, cần quy hoạch động.
+- [1648. Sell Diminishing-Valued Colored Balls](08-tim-kiem-nhi-phan.md#p1648): tham lam lấy giá trị lớn nhất mỗi bước, cần tính tổng theo cấp số cộng.
+
+### Bài liên quan (cùng tag)
+
+- [179. Largest Number](#p0179) (Array, Greedy, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
+- [435. Non-overlapping Intervals](#p0435) (Array, Greedy, Sorting)
+- [452. Minimum Number of Arrows to Burst Balloons](#p0452) (Array, Greedy, Sorting)
+- [455. Assign Cookies](02-hai-con-tro.md#p0455) (Array, Greedy, Sorting)
+- [502. IPO](#p0502) (Array, Greedy, Sorting)
+
+---
+
+## <a id="p3975"></a>3975. Filter Occupied Intervals
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/filter-occupied-intervals/) · [Lời giải 4 ngôn ngữ](../../medium/3975-filter-occupied-intervals/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách khoảng thời gian bận (đóng hai đầu, có thể chồng nhau) và một khoảng rảnh. Gộp các khoảng bận chồng nhau hoặc sát nhau, bỏ đi mọi điểm nguyên nằm trong khoảng rảnh, rồi trả về phần bận còn lại dưới dạng ít khoảng nhất, đã sắp xếp, không chồng nhau.
+
+### Cách nghĩ
+
+- Đây là bài **gộp khoảng** quen thuộc ([56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056)) cộng thêm một phép **cắt bỏ** một khoảng.
+- **Điểm tinh tế thứ nhất:** trên số nguyên, `[1, 1]` và `[2, 2]` không chồng nhau nhưng không có điểm trống nào giữa chúng, nên phải gộp. Điều kiện gộp là `start ≤ lastEnd + 1`, không phải `start ≤ lastEnd`.
+- **Thứ tự thao tác:** gộp trước, cắt sau. Sau khi gộp, hai khối liền kề cách nhau ít nhất một điểm trống, nên ta có thể cắt từng khối độc lập.
+- **Cắt một khối `[a, b]` bởi `[fs, fe]`:** phần còn lại gồm tối đa hai mảnh: mảnh trái `[a, min(b, fs - 1)]` nếu `a < fs`, mảnh phải `[max(a, fe + 1), b]` nếu `b > fe`. Viết như vậy tự động đúng cho mọi vị trí tương đối (khối nằm hẳn bên trái, bên phải, bị nuốt trọn, hoặc bị khoét giữa).
+- **Có cần gộp lại sau khi cắt không?** Không: các mảnh của khối khác nhau vẫn cách nhau như trước, hai mảnh của cùng một khối bị khoảng rảnh ngăn cách. Kết quả đã tối thiểu và đã sắp xếp.
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo đầu mút trái.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp khoảng bằng một lượt quét.
+- Phép trừ hai khoảng (interval difference).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: khoảng bận `[2,6], [4,8], [10,10], [10,12], [14,16]`, khoảng rảnh `[7, 11]`.
+
+```mermaid
+flowchart LR
+    A["Sắp xếp"] --> B["Gộp:<br/>[2,8], [10,12], [14,16]"]
+    B --> C["Cắt [7,11]:<br/>[2,8] → [2,6]<br/>[10,12] → [12,12]<br/>[14,16] giữ nguyên"]
+    C --> R(["[2,6], [12,12], [14,16]"])
+```
+
+Quyết định cho mỗi khối sau khi gộp:
+
+```mermaid
+flowchart TD
+    K["Khối [a, b]"] --> Q1{"a < fs?"}
+    Q1 -- "Có" --> L["Thêm [a, min(b, fs - 1)]"]
+    Q1 -- "Không" --> Q2
+    L --> Q2{"b > fe?"}
+    Q2 -- "Có" --> R["Thêm [max(a, fe + 1), b]"]
+    Q2 -- "Không" --> D(["Xong khối này"])
+    R --> D
+```
+
+### Các bước giải
+
+1. Sắp các khoảng theo đầu trái.
+2. Quét và gộp: nếu `start ≤ lastEnd + 1` thì nới `lastEnd`, ngược lại mở khối mới.
+3. Với từng khối, thêm mảnh trái và/hoặc mảnh phải theo hai điều kiện trên.
+4. Trả về danh sách kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, phần còn lại O(n).
+- **Bộ nhớ:** O(n) cho danh sách đã gộp.
+
+### Sau bài này bạn nên biết
+
+- Khoảng **đóng trên số nguyên** khác khoảng trên số thực: "sát nhau" cũng phải gộp.
+- Trừ khoảng bằng công thức `min`/`max` gọn hơn liệt kê từng trường hợp chồng lấn.
+- Khi tính `lastEnd + 1` với giá trị tới 10^9 trong C#, vẫn an toàn với `int`, nhưng để chắc chắn có thể ép sang `long`.
+
+### Bài nâng cao gợi ý
+
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): nền tảng gộp khoảng.
+- [57. Insert Interval](12-ma-tran-khoang-mo-phong.md#p0057): chèn một khoảng mới vào danh sách đã gộp, cũng xử lý ba vùng trái/giữa/phải.
+- [986. Interval List Intersections](02-hai-con-tro.md#p0986): giao hai danh sách khoảng bằng hai con trỏ.
+- [435. Non-overlapping Intervals](#p0435): tham lam theo đầu mút phải để bỏ ít khoảng nhất.
+
+### Bài liên quan (cùng tag)
+
+- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
+- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
+- [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
+- [47. Permutations II](09-quay-lui.md#p0047) (Array, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting)
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056) (Array, Sorting)
+
+---
+
+## <a id="p3994"></a>3994. Minimum Adjacent Swaps to Partition Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-adjacent-swaps-to-partition-array/) · [Lời giải 4 ngôn ngữ](../../medium/3994-minimum-adjacent-swaps-to-partition-array/)
+
+### Bài toán hỏi gì
+
+Chỉ được đổi chỗ hai phần tử kề nhau. Cần ít nhất bao nhiêu lần đổi để mảng gồm ba khúc liên tiếp: các giá trị nhỏ hơn `a`, rồi các giá trị trong `[a, b]`, rồi các giá trị lớn hơn `b`. Trả về theo modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tìm kiếm theo chiều rộng trên các hoán vị: chỉ khả thi với mảng vài phần tử.
+- **Đơn giản hóa:** giá trị cụ thể không quan trọng, chỉ quan trọng **nhóm** của nó. Gán nhãn 0 (dưới `a`), 1 (trong đoạn), 2 (trên `b`). Mảng "tốt" khi dãy nhãn đã sắp xếp.
+- **Sự thật kinh điển:** số lần đổi chỗ kề nhau ít nhất để sắp xếp một dãy bằng **số cặp nghịch thế** (cặp `i < j` có nhãn `i` lớn hơn nhãn `j`). Mỗi lần đổi chỗ kề nhau giảm nhiều nhất một nghịch thế, và sắp xếp nổi bọt giảm đúng một nghịch thế mỗi lần.
+- Hai phần tử cùng nhãn không bao giờ cần vượt qua nhau, nên đếm nghịch thế trên nhãn là đủ.
+- Chỉ có ba nhãn nên đếm nghịch thế cực dễ: gặp phần tử nhãn `c`, cộng số phần tử đã gặp có nhãn lớn hơn `c`.
+
+### Kiến thức cần có trước
+
+- Khái niệm nghịch thế và mối liên hệ với sắp xếp nổi bọt.
+- Đếm bằng mảng tần suất nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [9, 7, 5, 3]`, `a = 4`, `b = 8`, dãy nhãn là `[2, 1, 1, 0]`:
+
+```mermaid
+flowchart LR
+    A["9: nhãn 2<br/>cộng 0"] --> B["7: nhãn 1<br/>cộng 1 (số nhãn 2)"]
+    B --> C["5: nhãn 1<br/>cộng 1"]
+    C --> D["3: nhãn 0<br/>cộng 3 (nhãn 1 và 2)"]
+    D --> R(["Tổng 5 lần đổi"])
+```
+
+Vì sao nghịch thế là đáp án:
+
+```mermaid
+flowchart TD
+    S["Đổi chỗ hai phần tử kề nhau"] --> Q{"Hai nhãn có thứ tự ngược?"}
+    Q -- "Có" --> M["Số nghịch thế giảm đúng 1"]
+    Q -- "Không" --> P["Số nghịch thế không giảm"]
+    M --> L(["Cần ít nhất bằng số nghịch thế<br/>và nổi bọt đạt đúng con số đó"])
+    P --> L
+```
+
+### Các bước giải
+
+1. Giữ `seen[0..2]` là số phần tử đã gặp theo nhãn.
+2. Với mỗi phần tử, tính nhãn `c`, cộng `seen[c+1] + ... + seen[2]` vào đáp án, rồi tăng `seen[c]`.
+3. Trả về đáp án theo modulo (đáp án tới khoảng 5·10^9 nên dùng 64-bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Số lần đổi chỗ kề nhau tối thiểu = số nghịch thế**: một công cụ dùng rất nhiều.
+- Khi chỉ có ít loại giá trị, đếm nghịch thế bằng mảng tần suất trong O(n·số loại), không cần cây Fenwick hay sắp xếp trộn.
+- Đừng quên modulo và kiểu 64-bit khi số cặp có thể tới n²/2.
+
+### Bài nâng cao gợi ý
+
+- [2938. Separate Black and White Balls](02-hai-con-tro.md#p2938): phiên bản hai nhãn, đếm nghịch thế y hệt.
+- [75. Sort Colors](02-hai-con-tro.md#p0075): sắp xếp ba nhãn, nhưng được đổi chỗ tùy ý nên chỉ cần O(n) thao tác.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế với giá trị tùy ý, cần cây Fenwick hoặc sắp xếp trộn.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): biến thể đếm cặp nghịch thế có điều kiện.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
+- [45. Jump Game II](#p0045) (Array, Greedy)
+- [55. Jump Game](#p0055) (Array, Greedy)
+- [122. Best Time to Buy and Sell Stock II](#p0122) (Array, Greedy)
+- [134. Gas Station](#p0134) (Array, Greedy)
+- [135. Candy](#p0135) (Array, Greedy)

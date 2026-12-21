@@ -139,6 +139,8 @@ flowchart TD
 | 3567 | [Minimum Absolute Difference in Sliding Submatrix](#p3567) | Trung bình | Brute force each window, sort and compare neighbours |
 | 3643 | [Flip Square Submatrix Vertically](#p3643) | Dễ | Two pointers on rows |
 | 3701 | [Compute Alternating Sum](#p3701) | Dễ | Single pass with a sign by index parity |
+| 3933 | [Largest Local Values in a Matrix II](#p3933) | Trung bình | Per-value 2D prefix sums of larger cells |
+| 3964 | [Minimum Lights to Illuminate a Road](#p3964) | Trung bình | Difference array plus greedy covering |
 
 ---
 
@@ -4021,10 +4023,10 @@ flowchart LR
 
 - [2931. Maximum Spending After Buying Items](11-tham-lam.md#p2931) (Array, Greedy, Matrix, Sorting)
 - [3462. Maximum Sum With at Most K Elements](11-tham-lam.md#p3462) (Array, Greedy, Matrix, Sorting)
+- [3961. Maximize Sum of Device Ratings](11-tham-lam.md#p3961) (Array, Greedy, Matrix, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
-- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
 
 ---
 
@@ -7176,12 +7178,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3867. Sum of GCD of Formed Pairs](05-toan-va-bit.md#p3867) (Array, Math, Simulation, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Math, Sorting)
 - [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Math, Sorting)
 - [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462) (Array, Math, Sorting)
 - [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Array, Math, Sorting)
 - [628. Maximum Product of Three Numbers](05-toan-va-bit.md#p0628) (Array, Math, Sorting)
-- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Math, Sorting)
 
 ---
 
@@ -7672,7 +7674,7 @@ Bỏ ô `1` làm phần phải đứt thành `[4]` và `[2]`, nên đáp án là
 - [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Hash Table, Matrix)
 - [3434. Maximum Frequency After Subarray Operation](10-quy-hoach-dong.md#p3434) (Array, Enumeration, Hash Table, Prefix Sum)
 - [3546. Equal Sum Grid Partition I](#p3546) (Array, Enumeration, Matrix, Prefix Sum)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [3969. Valid Subarrays With Matching Sum Digits I](03-cua-so-truot.md#p3969) (Array, Enumeration, Hash Table, Prefix Sum)
 
 ---
 
@@ -7902,3 +7904,169 @@ flowchart TD
 - [289. Game of Life](#p0289) (Array, Simulation)
 - [495. Teemo Attacking](#p0495) (Array, Simulation)
 - [498. Diagonal Traverse](#p0498) (Array, Simulation)
+
+---
+
+## <a id="p3933"></a>3933. Largest Local Values in a Matrix II
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-local-values-in-a-matrix-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3933-largest-local-values-in-a-matrix-ii/)
+
+### Bài toán hỏi gì
+
+Mỗi ô khác 0 có giá trị `x` xét các ô cách nó không quá `x` hàng và `x` cột, trừ bốn ô ở đúng bốn góc của hình vuông đó. Đếm các ô khác 0 mà không ô nào được xét có giá trị lớn hơn nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi ô duyệt cả hình vuông bán kính `x`: có thể tới `401²` ô cho mỗi trong 40 000 ô, khoảng 6·10^9 phép, quá chậm.
+- **Quan sát 1, hình dạng vùng xét:** hình vuông bỏ bốn góc chính là **hợp của hai hình chữ nhật**: một hình cao đủ chiều nhưng hẹp bớt một cột mỗi bên, một hình rộng đủ chiều nhưng thấp bớt một hàng mỗi bên. Cắt hai hình theo biên ma trận là xong.
+- **Quan sát 2, đổi câu hỏi:** "không có ô nào lớn hơn `x`" tương đương "số ô lớn hơn `x` trong vùng bằng 0". Đếm số ô thỏa điều kiện trong hình chữ nhật là việc của **tổng tiền tố 2D**, mỗi truy vấn O(1).
+- **Vướng mắc:** điều kiện "lớn hơn `x`" phụ thuộc `x`. Nhưng giá trị chỉ tới 200, nên **gom các ô theo giá trị** và dựng một bảng tiền tố riêng cho mỗi giá trị khác nhau đang có. Mỗi bảng tốn O(nm), tổng tối đa 200 bảng.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố 2D và công thức bao hàm loại trừ: [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304).
+- Biến điều kiện thành mảng chỉ báo 0/1 rồi lấy tổng.
+- Bài gốc với cửa sổ 3×3 cố định: [2373. Largest Local Values in a Matrix](#p2373).
+
+### Ý tưởng và sơ đồ
+
+Vùng xét với `x = 2` (ô giữa là `C`, dấu `·` là ô được xét, dấu `x` là góc bị bỏ):
+
+```text
+x · · · x
+· · · · ·
+· · C · ·
+· · · · ·
+x · · · x
+```
+
+Hợp của hình chữ nhật dọc (5 hàng × 3 cột ở giữa) và hình chữ nhật ngang (3 hàng ở giữa × 5 cột).
+
+```mermaid
+flowchart TD
+    A["Ô (r, c) có giá trị x"] --> R1["Hình dọc:<br/>hàng r-x..r+x, cột c-x+1..c+x-1"]
+    A --> R2["Hình ngang:<br/>hàng r-x+1..r+x-1, cột c-x..c+x"]
+    R1 --> Q1{"Số ô > x bằng 0?"}
+    R2 --> Q2{"Số ô > x bằng 0?"}
+    Q1 -- "Có" --> AND["Cả hai đều 0"]
+    Q2 -- "Có" --> AND
+    AND --> OK(["Ô là cực đại địa phương"])
+```
+
+Tổ chức tính toán theo giá trị:
+
+```mermaid
+flowchart LR
+    G["Gom ô khác 0 theo giá trị"] --> V["Với mỗi giá trị x đang có"]
+    V --> P["Dựng tiền tố 2D của<br/>chỉ báo (ô > x)"]
+    P --> Q["Mỗi ô giá trị x:<br/>hai truy vấn O(1)"]
+    Q --> V
+```
+
+### Các bước giải
+
+1. Gom các ô khác 0 theo giá trị.
+2. Với mỗi giá trị `x`: dựng `pre[r+1][c+1]` = số ô lớn hơn `x` trong khối trên trái.
+3. Với mỗi ô giá trị `x`, truy vấn hai hình chữ nhật (đã cắt theo biên); nếu cả hai đếm được 0 thì tăng đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(D · n · m) với `D ≤ 200` giá trị khác nhau, cộng O(1) cho mỗi ô.
+- **Bộ nhớ:** O(n · m) cho một bảng tiền tố dùng lại.
+
+### Sau bài này bạn nên biết
+
+- Vùng phức tạp thường phân tích được thành **hợp vài hình chữ nhật**; với câu hỏi "có tồn tại không" thì phần chồng lấn không gây hại.
+- Câu hỏi "có phần tử nào lớn hơn x không" ⇔ "đếm phần tử lớn hơn x có bằng 0 không": chuyển được sang tổng tiền tố.
+- Khi tham số của truy vấn có ít giá trị khác nhau, dựng một cấu trúc cho mỗi giá trị (xử lý ngoại tuyến theo nhóm).
+- Một hướng khác là bảng thưa 2D cho truy vấn max trên hình chữ nhật.
+
+### Bài nâng cao gợi ý
+
+- [2373. Largest Local Values in a Matrix](#p2373): phiên bản cửa sổ cố định 3×3.
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304): nền tảng tổng tiền tố 2D.
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314): tổng trên hình vuông quanh mỗi ô bằng tiền tố 2D.
+
+### Bài liên quan (cùng tag)
+
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p3964"></a>3964. Minimum Lights to Illuminate a Road
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/) · [Lời giải 4 ngôn ngữ](../../medium/3964-minimum-lights-to-illuminate-a-road/)
+
+### Bài toán hỏi gì
+
+Con đường có `n` vị trí; một số bóng đèn có sẵn chiếu sáng một khoảng quanh vị trí của nó. Mỗi bóng mới lắp thêm chiếu sáng chính nó và hai vị trí kề bên. Tìm số bóng mới ít nhất để mọi vị trí đều sáng.
+
+### Cách nghĩ
+
+- **Bước 1, biết chỗ nào đã sáng.** Mỗi bóng sẵn có chiếu sáng một đoạn `[i - v, i + v]` (cắt theo biên). Tô từng đoạn là O(n²) trong trường hợp xấu. Mẹo **mảng hiệu**: cộng 1 ở đầu đoạn, trừ 1 ngay sau cuối đoạn, rồi lấy tổng tiền tố; vị trí nào có tổng dương là đã sáng. Tất cả O(n).
+- **Bước 2, phủ chỗ tối ít bóng nhất.** Nhìn vị trí tối **trái nhất** `p`. Chắc chắn phải có một bóng mới ở `p - 1`, `p` hoặc `p + 1`. Trong ba lựa chọn, bóng ở `p + 1` phủ `p, p + 1, p + 2`, xa nhất về bên phải; bên trái `p` thì đã sáng hết nên phủ thêm bên trái là vô ích. Vậy chọn `p + 1` không bao giờ tệ hơn: đây là tham lam "**phủ điểm trái nhất bằng khoảng vươn xa nhất**".
+- Sau khi đặt bóng, nhảy tới `p + 3` và tiếp tục.
+
+### Kiến thức cần có trước
+
+- Mảng hiệu (difference array) để cộng trên nhiều đoạn rồi đọc kết quả bằng tổng tiền tố.
+- Tham lam phủ đoạn, giống bài nhảy [45. Jump Game II](11-tham-lam.md#p0045).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `lights = [0, 0, 0, 2, 0]`: bóng ở vị trí 3 với tầm 2 chiếu `[1, 4]`.
+
+```mermaid
+flowchart LR
+    A["diff[1] += 1, diff[5] -= 1"] --> B["Tổng tiền tố: 0 1 1 1 1"]
+    B --> C["Vị trí 0 tối"]
+    C --> D["Đặt bóng ở 1: phủ 0, 1, 2"]
+    D --> E(["Cần 1 bóng"])
+```
+
+Vòng tham lam:
+
+```mermaid
+flowchart TD
+    S["i = 0"] --> Q{"i nhỏ hơn n?"}
+    Q -- "Không" --> R(["Trả về số bóng"])
+    Q -- "Có" --> L{"Vị trí i đã sáng?"}
+    L -- "Có" --> N["i += 1"] --> Q
+    L -- "Không" --> B["Thêm bóng ở i + 1<br/>bóng += 1, i += 3"] --> Q
+```
+
+### Các bước giải
+
+1. Dựng mảng hiệu từ các bóng có `v > 0`, lấy tổng tiền tố để biết vị trí sáng.
+2. Duyệt từ trái: gặp vị trí sáng thì đi tiếp; gặp vị trí tối thì đếm thêm một bóng và nhảy 3 ô.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Mảng hiệu biến "cộng trên k đoạn" thành O(n + k).
+- Tham lam phủ điểm: xét điểm chưa phủ trái nhất và chọn cách phủ vươn xa nhất sang phải. Lập luận này dùng lại trong nhiều bài phủ đoạn.
+- Biên: bóng mới ở cuối đường bị cắt, nhưng nhảy `i += 3` vẫn đúng vì vòng lặp dừng ở `n`.
+
+### Bài nâng cao gợi ý
+
+- [1326. Minimum Number of Taps to Open to Water a Garden](11-tham-lam.md#p1326): phủ cả đoạn bằng ít vòi nhất, tham lam tương tự.
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094): mảng hiệu trên các khoảng.
+- [45. Jump Game II](11-tham-lam.md#p0045): nhảy ít bước nhất, cùng tinh thần "vươn xa nhất".
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)

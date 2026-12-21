@@ -139,6 +139,12 @@ flowchart TD
 | 3759 | [Count Elements With at Least K Greater Values](#p3759) | Trung bình | Sorting and the k-th largest value |
 | 3766 | [Minimum Operations to Make Binary Palindrome](#p3766) | Trung bình | Precomputed binary palindromes and binary search |
 | 3771 | [Total Score of Dungeon Runs](#p3771) | Trung bình | Prefix sums and binary search per room |
+| 3824 | [Minimum K to Reduce Array Within Limit](#p3824) | Trung bình | Binary search on the answer |
+| 3825 | [Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND](#p3825) | Trung bình | Per-bit filter plus patience-sorting LIS |
+| 3911 | [K-th Smallest Remaining Even Integer in Subarray Queries](#p3911) | Khó | Prefix counts and binary search on missing count |
+| 3920 | [Maximize Fixed Points After Deletions](#p3920) | Khó | Sort by (index - value) then strictly increasing LIS |
+| 3924 | [Minimum Threshold Path With Limited Heavy Edges](#p3924) | Khó | Binary search on threshold with 0-1 BFS |
+| 3985 | [Palindromic Subarray Sum](#p3985) | Khó | Manacher's algorithm with prefix sums |
 
 ---
 
@@ -5569,7 +5575,7 @@ Ví dụ `stations = [1, 2, 4, 5, 0]`, `r = 1`, `k = 2`: điện năng ban đầ
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](03-cua-so-truot.md#p2398) (Array, Binary Search, Prefix Sum, Queue, Sliding Window)
 - [3413. Maximum Coins From K Consecutive Bags](03-cua-so-truot.md#p3413) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
-- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
+- [3956. Maximum Sum of M Non-Overlapping Subarrays I](10-quy-hoach-dong.md#p3956) (Array, Binary Search, Prefix Sum, Queue, Sliding Window)
 
 ---
 
@@ -7166,9 +7172,9 @@ Ví dụ `s = "000001"`, `numOps = 1`: run `[5, 1]`. Với `m = 1`: lệch so v�
 - [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Enumeration)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Enumeration)
 - [2970. Count the Number of Incremovable Subarrays I](02-hai-con-tro.md#p2970) (Array, Binary Search, Enumeration)
+- [3825. Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND](#p3825) (Array, Binary Search, Enumeration)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
-- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 
 ---
 
@@ -8416,9 +8422,9 @@ flowchart TD
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [3534. Path Existence Queries in a Graph II](#p3534) (Array, Binary Search, Bit Manipulation, Two Pointers)
+- [3801. Minimum Cost to Merge Sorted Lists](10-quy-hoach-dong.md#p3801) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167) (Array, Binary Search, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
 
 ---
 
@@ -8488,6 +8494,512 @@ flowchart LR
 - [2602. Minimum Operations to Make All Array Elements Equal](#p2602): tiền tố kết hợp tìm nhị phân để trả lời nhiều truy vấn.
 - [2563. Count the Number of Fair Pairs](#p2563): đếm cặp thỏa ngưỡng bằng sắp xếp và tìm nhị phân.
 - [174. Dungeon Game](10-quy-hoach-dong.md#p0174): cũng là bài "đi qua hầm ngục với máu", nhưng giải bằng quy hoạch động ngược.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
+- [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713) (Array, Binary Search, Prefix Sum)
+
+---
+
+## <a id="p3824"></a>3824. Minimum K to Reduce Array Within Limit
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-k-to-reduce-array-within-limit/) · [Lời giải 4 ngôn ngữ](../../medium/3824-minimum-k-to-reduce-array-within-limit/)
+
+### Bài toán hỏi gì
+
+Với bước trừ `k`, đưa một số dương `x` về không dương cần `ceil(x / k)` lần trừ. Tìm `k` nhỏ nhất sao cho tổng số lần trừ trên cả mảng không vượt quá `k²`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử `k = 1, 2, 3, ...`, mỗi lần tính tổng `ceil(x / k)` mất O(n). Đáp án có thể vài trăm (hoặc lớn hơn), nên O(n·đáp án) tạm được, nhưng có cách chắc chắn hơn.
+- **Câu hỏi mở khóa:** điều kiện thay đổi thế nào khi `k` tăng? Gọi `ops(k) = Σ ceil(x / k)`.
+  - `ops(k)` **không tăng** khi `k` tăng (bước lớn hơn thì cần ít lần hơn).
+  - `k²` **tăng**.
+  - Vậy `ops(k) ≤ k²` sai với `k` nhỏ và một khi đã đúng thì đúng mãi. Đây là hình dạng "F F F T T T" của **tìm kiếm nhị phân trên đáp án**.
+- **Cận trên:** với `k = 10^5 ≥ max(nums)`, mỗi phần tử cần đúng 1 lần, `ops = n ≤ 10^5 ≤ k²`. Vậy đáp án nằm trong `[1, 10^5]`.
+- Mỗi lần kiểm tra là một lượt O(n), tổng O(n log 10^5).
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên miền đáp án với vị từ đơn điệu: [875. Koko Eating Bananas](#p0875).
+- Chia lấy trần với số nguyên: `ceil(x / k) = (x + k - 1) / k`.
+- Tràn số: `ops(1)` có thể tới 10^10, cần 64-bit.
+
+### Ý tưởng và sơ đồ
+
+Hai đường cong cắt nhau: `ops(k)` đi xuống, `k²` đi lên. Ví dụ `nums = [3, 7, 5]`:
+
+```mermaid
+flowchart LR
+    K1["k = 1<br/>ops = 15 > 1<br/>sai"] --> K2["k = 2<br/>ops = 2 + 4 + 3 = 9 > 4<br/>sai"]
+    K2 --> K3["k = 3<br/>ops = 1 + 3 + 2 = 6 ≤ 9<br/>đúng"]
+    K3 --> K4["k = 4<br/>ops = 5 ≤ 16<br/>đúng"]
+    K3 --> R(["Đáp án: 3"])
+```
+
+Khung tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = 100000"] --> Q{"lo < hi?"}
+    Q -- "Không" --> R(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi) / 2<br/>tính ops(mid)"]
+    M --> C{"ops(mid) ≤ mid²?"}
+    C -- "Đúng" --> H["hi = mid"] --> Q
+    C -- "Sai" --> L["lo = mid + 1"] --> Q
+```
+
+### Các bước giải
+
+1. Viết `ok(k)`: cộng `(x + k - 1) / k` cho mọi `x`, so với `k·k` (dùng 64-bit).
+2. `lo = 1`, `hi = 100000`.
+3. Lặp: `mid = (lo + hi) / 2`; nếu `ok(mid)` thì `hi = mid`, ngược lại `lo = mid + 1`.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log M) với M = 10^5.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi đề hỏi "giá trị nhỏ nhất sao cho điều kiện đúng", hãy kiểm tra điều kiện có **đơn điệu** theo giá trị đó không. Nếu có, tìm kiếm nhị phân trên đáp án.
+- Điều kiện gồm hai vế thay đổi ngược chiều (một vế giảm, một vế tăng) vẫn đơn điệu.
+- Luôn chứng minh một cận trên an toàn trước khi tìm kiếm.
+- Viết `lo + (hi - lo) / 2` để tránh tràn ở các ngôn ngữ số nguyên cố định.
+
+### Bài nâng cao gợi ý
+
+- [875. Koko Eating Bananas](#p0875): gần như cùng hàm `Σ ceil(x / k)` với ngưỡng cố định.
+- [1283. Find the Smallest Divisor Given a Threshold](#p1283): tìm số chia nhỏ nhất để tổng các thương làm tròn lên không vượt ngưỡng.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p3825"></a>3825. Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/) · [Lời giải 4 ngôn ngữ](../../medium/3825-longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài lớn nhất của một dãy con tăng ngặt sao cho phép AND bit của mọi phần tử trong dãy khác 0. Nếu không chọn được phần tử nào (mảng toàn số 0), trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** DP dãy con tăng O(n²) kèm theo giá trị AND hiện tại làm trạng thái. Trạng thái AND có thể rất nhiều, và n = 10^5 thì O(n²) đã quá chậm.
+- **Câu hỏi mở khóa:** khi nào AND của một tập số khác 0? Khi và chỉ khi có **ít nhất một bit được bật ở mọi số** trong tập.
+- Điều kiện "tồn tại một bit chung" gợi ý **liệt kê bit**: chỉ có 30 bit (giá trị < 2^30). Với mỗi bit `b`, giữ lại các phần tử có bit `b`; mọi dãy con tăng của dãy đã lọc đều tự động có AND khác 0 (bit `b` vẫn còn).
+- Ngược lại, dãy tối ưu có một bit chung nào đó, nên nó xuất hiện trong dãy lọc theo bit đó. Vậy đáp án = **max theo b của LIS của dãy lọc theo b**.
+- Mỗi LIS giải bằng mảng `tails` + tìm kiếm nhị phân trong O(m log m).
+
+### Kiến thức cần có trước
+
+- Dãy con tăng dài nhất bằng "patience sorting": [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300).
+- Tính chất bit của phép AND.
+- Phân biệt tăng ngặt (dùng lower bound) và không giảm (dùng upper bound).
+
+### Ý tưởng và sơ đồ
+
+Phân rã bài toán theo bit:
+
+```mermaid
+flowchart TD
+    A["nums"] --> B0["Lọc bit 0"] --> L0["LIS₀"]
+    A --> B1["Lọc bit 1"] --> L1["LIS₁"]
+    A --> BD["..."] --> LD["..."]
+    A --> B29["Lọc bit 29"] --> L29["LIS₂₉"]
+    L0 --> M(["Đáp án = max"])
+    L1 --> M
+    LD --> M
+    L29 --> M
+```
+
+Ví dụ `nums = [2, 3, 6]` (nhị phân 010, 011, 110):
+
+```mermaid
+flowchart LR
+    B0["bit 0: [3]<br/>LIS = 1"] --> R(["max = 3"])
+    B1["bit 1: [2, 3, 6]<br/>LIS = 3"] --> R
+    B2["bit 2: [6]<br/>LIS = 1"] --> R
+```
+
+Cập nhật `tails` cho dãy tăng ngặt: phần tử `x` thay vào vị trí đầu tiên có `tails[i] ≥ x`; nếu không có thì nối vào cuối. Độ dài `tails` là LIS.
+
+### Các bước giải
+
+1. `best = 0`.
+2. Với mỗi bit `b` từ 0 tới 29:
+   1. `tails` rỗng.
+   2. Với mỗi `x` có bit `b`: tìm `i` = vị trí đầu tiên có `tails[i] ≥ x`, đặt `tails[i] = x` (hoặc nối thêm).
+   3. `best = max(best, len(tails))`.
+3. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(30 · n log n).
+- **Bộ nhớ:** O(n) cho `tails`.
+
+### Sau bài này bạn nên biết
+
+- "AND khác 0" ⇔ "có một bit chung". Điều kiện tồn tại trên một miền nhỏ (30 bit) → **liệt kê rồi lấy max**.
+- Tách một ràng buộc phức tạp thành nhiều bài con đơn giản, mỗi bài là một thuật toán quen thuộc.
+- LIS tăng ngặt dùng lower bound; nếu dùng upper bound sẽ cho phép phần tử bằng nhau (sai với đề này).
+- Số 0 không có bit nào nên không bao giờ được chọn: đáp án 0 khi mảng toàn 0.
+
+### Bài nâng cao gợi ý
+
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): bài gốc của kỹ thuật `tails`.
+- [2275. Largest Combination With Bitwise AND Greater Than Zero](05-toan-va-bit.md#p2275): cùng nhận xét "có bit chung", chỉ cần đếm theo từng bit.
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): LIS kết hợp sắp xếp khéo để xử lý hai chiều.
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): mở rộng LIS sang đếm số dãy tối ưu.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Bit Manipulation)
+- [1521. Find a Value of a Mysterious Function Closest to Target](05-toan-va-bit.md#p1521) (Array, Binary Search, Bit Manipulation)
+- [1601. Maximum Number of Achievable Transfer Requests](09-quay-lui.md#p1601) (Array, Bit Manipulation, Enumeration)
+- [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Enumeration)
+- [1863. Sum of All Subset XOR Totals](05-toan-va-bit.md#p1863) (Array, Bit Manipulation, Enumeration)
+
+---
+
+## <a id="p3911"></a>3911. K-th Smallest Remaining Even Integer in Subarray Queries
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-smallest-remaining-even-integer-in-subarray-queries/) · [Lời giải 4 ngôn ngữ](../../hard/3911-k-th-smallest-remaining-even-integer-in-subarray-queries/)
+
+### Bài toán hỏi gì
+
+Mảng `nums` tăng ngặt. Mỗi truy vấn chọn đoạn `nums[l..r]` và số `k`: từ dãy số chẵn dương `2, 4, 6, ...`, xóa những số có mặt trong đoạn, rồi cho biết số nhỏ thứ `k` còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, đi dọc dãy số chẵn và đếm. `k` tới 10^9 và có 10^5 truy vấn: không thể.
+- **Bước 1, đơn giản hóa:** số lẻ trong đoạn không xóa gì cả. Chia đôi mọi số chẵn: `2t` thành `t`. Câu hỏi trở thành "số nguyên dương thứ `k` **không** nằm trong một tập đã bị xóa", tức bài kinh điển *số thiếu thứ k*.
+- **Bước 2, tập bị xóa có dạng đẹp:** vì `nums` tăng ngặt, danh sách nửa của các số chẵn (theo thứ tự chỉ số) cũng tăng ngặt. Các số chẵn của đoạn `nums[l..r]` là một **đoạn liên tiếp** `halves[a..b)` của danh sách này, với `a`, `b` lấy từ mảng đếm tiền tố số chẵn.
+- **Bước 3, đếm số thiếu:** trong dãy tăng ngặt các số nguyên dương, trước phần tử thứ `j` (tính từ 0) có đúng `halves[a + j] - (j + 1)` số bị thiếu. Đại lượng này không giảm theo `j`, nên **tìm nhị phân** được: tìm `j` nhỏ nhất mà số thiếu ≥ `k`. Khi đó đúng `j` phần tử bị xóa nằm dưới đáp án, đáp án (đơn vị nửa) là `k + j`, nhân đôi để ra số chẵn.
+
+### Kiến thức cần có trước
+
+- Số thiếu thứ k trong mảng tăng: [1539. Kth Missing Positive Number](#p1539).
+- Mảng đếm tiền tố để biến "các phần tử thỏa điều kiện trong đoạn" thành một đoạn chỉ số.
+- Tìm nhị phân trên điều kiện đơn điệu (dạng lower bound).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 5, 8]`, truy vấn `[0, 2, 4]`: số chẵn trong đoạn là 2 và 8, nửa của chúng là `[1, 4]`.
+
+```mermaid
+flowchart LR
+    A["Số chẵn bị xóa: 2, 8<br/>nửa: [1, 4]"] --> B["j = 0: trước 1 thiếu 1 - 1 = 0 số"]
+    B --> C["j = 1: trước 4 thiếu 4 - 2 = 2 số"]
+    C --> D["Cả hai đều < k = 4<br/>j = 2 (hết danh sách)"]
+    D --> R(["Đáp án 2 · (4 + 2) = 12"])
+```
+
+Kiểm tra: còn lại `4, 6, 10, 12, ...`, số thứ tư là 12.
+
+Toàn bộ quy trình:
+
+```mermaid
+flowchart TD
+    P["Tiền xử lý: halves = nửa các số chẵn<br/>before[i] = số số chẵn trong nums[0..i-1]"] --> Q["Truy vấn (l, r, k)"]
+    Q --> AB["a = before[l], b = before[r + 1]"]
+    AB --> BS{"Tìm j nhỏ nhất trong [0, b - a]<br/>với halves[a + j] - (j + 1) ≥ k"}
+    BS --> ANS(["Trả về 2 · (k + j)"])
+```
+
+### Các bước giải
+
+1. Duyệt `nums`: mỗi số chẵn thêm `v / 2` vào `halves`; `before[i + 1]` = độ dài hiện tại của `halves`.
+2. Với truy vấn `(l, r, k)`: `a = before[l]`, `b = before[r + 1]`.
+3. Tìm nhị phân `j` trong `[0, b - a]`: nếu `halves[a + mid] - (mid + 1) ≥ k` thì thu hẹp về trái, ngược lại sang phải.
+4. Ghi `2 · (k + j)` vào kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q log n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Biến đổi đề (bỏ số lẻ, chia đôi) để đưa về một bài quen thuộc là kỹ năng quan trọng nhất ở đây.
+- "Phần tử thứ k còn lại sau khi xóa một tập đã sắp xếp" giải bằng tìm nhị phân trên số lượng phần tử thiếu.
+- Mảng tiền tố đếm giúp lấy đúng phần của danh sách thuộc về một đoạn chỉ số trong O(1).
+- Đáp án lớn nhất khoảng 2·(10^9 + 10^5), vẫn vừa số nguyên 32-bit có dấu, nhưng tính trung gian bằng 64-bit cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [1539. Kth Missing Positive Number](#p1539): bài gốc của kỹ thuật số thiếu thứ k.
+- [2861. Maximum Number of Alloys](#p2861): tìm nhị phân trên đáp án với hàm đếm đơn điệu.
+- [2559. Count Vowel Strings in Ranges](18-mang-cong-don-va-cay-fenwick.md#p2559): mảng đếm tiền tố để trả lời truy vấn đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p3920"></a>3920. Maximize Fixed Points After Deletions
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-fixed-points-after-deletions/) · [Lời giải 4 ngôn ngữ](../../hard/3920-maximize-fixed-points-after-deletions/)
+
+### Bài toán hỏi gì
+
+Được xóa tùy ý các phần tử của mảng (phần còn lại dồn sang trái). Một vị trí là "điểm cố định" nếu giá trị bằng chỉ số. Tìm số điểm cố định lớn nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập phần tử giữ lại: 2^n khả năng, chỉ dùng được để kiểm chứng.
+- **Đổi góc nhìn:** thay vì chọn phần tử để xóa, hãy chọn những phần tử **sẽ trở thành điểm cố định**. Phần tử giá trị `v` ở chỉ số gốc `i` phải về đúng chỉ số `v`, tức trước nó còn đúng `v` phần tử. Điều đó cần `v ≤ i`, và ta phải xóa `d = i - v` phần tử đứng trước nó.
+- **Hai phần tử được chọn liên tiếp** `(i1, v1)` rồi `(i2, v2)`:
+  - chỉ số cuối phải tăng nên `v1 < v2`;
+  - giữa chúng phải giữ đúng `v2 - v1 - 1` trong số `i2 - i1 - 1` phần tử có sẵn, làm được khi và chỉ khi `i2 - v2 ≥ i1 - v1`, tức **`d` không giảm**.
+- Các phần tử không được chọn thì giữ hay xóa tùy ý để lấp khoảng. Vậy bài toán trở thành: chọn dãy dài nhất có `d` không giảm và `v` tăng nghiêm ngặt. Đây là **LIS hai chiều**, giống bài xếp phong bì: sắp theo một chiều rồi tìm dãy tăng theo chiều kia.
+- **Điểm tinh tế khi hòa:** hai phần tử cùng `d` và khác `v` ghép được với nhau. Vì thế sắp theo `(d, v)` tăng dần (khác với bài phong bì, nơi phải sắp chiều thứ hai giảm dần), rồi lấy LIS **tăng nghiêm ngặt** theo `v`.
+
+### Kiến thức cần có trước
+
+- Dãy con tăng dài nhất O(n log n) bằng mảng "đuôi nhỏ nhất": [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300).
+- Kỹ thuật sắp xếp một chiều rồi LIS chiều kia: [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 0, 1, 2]`:
+
+```mermaid
+flowchart LR
+    A["i=0, v=1<br/>v > i: loại"] --> B["i=1, v=0<br/>d = 1"]
+    B --> C["i=2, v=1<br/>d = 1"]
+    C --> D["i=3, v=2<br/>d = 1"]
+    D --> S["Sắp theo (d, v):<br/>(1,0) (1,1) (1,2)"]
+    S --> R(["LIS theo v: 0,1,2<br/>đáp án 3"])
+```
+
+Vì sao điều kiện `d` không giảm là đủ:
+
+```mermaid
+flowchart TD
+    P["Chọn (i1, v1) rồi (i2, v2)"] --> Q1{"v1 < v2 ?"}
+    Q1 -- "Không" --> X["Không thể: chỉ số đích phải tăng"]
+    Q1 -- "Có" --> Q2{"Có đủ phần tử để giữ lại giữa chúng?<br/>i2 - i1 - 1 ≥ v2 - v1 - 1"}
+    Q2 -- "Tương đương" --> Q3["i2 - v2 ≥ i1 - v1<br/>(d không giảm)"]
+    Q3 --> OK(["Ghép được"])
+```
+
+### Các bước giải
+
+1. Giữ các chỉ số có `nums[i] ≤ i`, tạo cặp `(d, v) = (i - nums[i], nums[i])`.
+2. Sắp các cặp tăng dần theo `d` rồi theo `v`.
+3. Chạy LIS tăng nghiêm ngặt theo `v` bằng tìm kiếm nhị phân cận dưới.
+4. Độ dài LIS là đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và LIS.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Mẫu "chọn các phần tử giữ vai trò đặc biệt" thay vì "chọn phần tử để xóa" thường làm điều kiện hiện rõ.
+- Ràng buộc giữa hai phần tử liên tiếp thường quy về **hai đại lượng cùng đơn điệu**, tức một bài LIS hai chiều.
+- Cách sắp khi hòa quyết định tính đúng: cùng `d` thì sắp `v` tăng vì chúng được phép đi cùng nhau; nếu không được phép thì phải sắp giảm.
+- Đừng quên lọc `v ≤ i` trước (phần tử có `v > i` không bao giờ thành điểm cố định).
+
+### Bài nâng cao gợi ý
+
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354): LIS hai chiều với cách sắp ngược khi hòa.
+- [1964. Find the Longest Valid Obstacle Course at Each Position](#p1964): LIS không giảm, trả về độ dài tại từng vị trí.
+- [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300): nền tảng của kỹ thuật mảng đuôi.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting)
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Sorting)
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Sorting)
+- [436. Find Right Interval](#p0436) (Array, Binary Search, Sorting)
+
+---
+
+## <a id="p3924"></a>3924. Minimum Threshold Path With Limited Heavy Edges
+
+**Độ khó:** Khó · **Tag:** Binary Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-threshold-path-with-limited-heavy-edges/) · [Lời giải 4 ngôn ngữ](../../hard/3924-minimum-threshold-path-with-limited-heavy-edges/)
+
+### Bài toán hỏi gì
+
+Cho đồ thị vô hướng có trọng số. Một ngưỡng chia cạnh thành "nhẹ" (trọng số không vượt ngưỡng) và "nặng". Tìm ngưỡng nhỏ nhất sao cho có đường đi từ `source` tới `target` dùng không quá `k` cạnh nặng; trả `-1` nếu không thể tới `target`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi ngưỡng có thể (tới 10^9) và kiểm tra từng ngưỡng: quá nhiều.
+- **Tính đơn điệu:** tăng ngưỡng chỉ biến cạnh nặng thành cạnh nhẹ, nên nếu ngưỡng `t` thỏa thì mọi ngưỡng lớn hơn cũng thỏa. Đây là tín hiệu của **tìm kiếm nhị phân trên đáp án**.
+- **Ứng viên rời rạc:** việc thỏa hay không chỉ đổi khi ngưỡng đi qua một trọng số cạnh. Vậy đáp án là 0 hoặc đúng một trọng số nào đó; chỉ cần tìm nhị phân trên tập `{0} ∪ trọng số` đã sắp xếp.
+- **Kiểm tra một ngưỡng:** "ít cạnh nặng nhất trên đường đi" là đường đi ngắn nhất với cạnh nhẹ giá 0 và cạnh nặng giá 1. Trọng số chỉ gồm 0 và 1 thì **BFS 0-1** với hàng đợi hai đầu cho thời gian tuyến tính, khỏi cần Dijkstra.
+- Trường hợp biên: `source == target` thì không cần cạnh nào, đáp án 0. Nếu với ngưỡng lớn nhất (mọi cạnh đều nhẹ) vẫn không tới được thì trả `-1`.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu: [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631).
+- BFS 0-1: cạnh giá 0 đẩy vào đầu hàng đợi, cạnh giá 1 đẩy vào cuối: [2290. Minimum Obstacle Removal to Reach Corner](14-do-thi-bfs-dfs.md#p2290).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 1 (`k = 1`, từ 0 tới 3): các trọng số ứng viên `0, 1, 2, 3, 4, 5`.
+
+```mermaid
+flowchart LR
+    T2["ngưỡng 2:<br/>cần 2 cạnh nặng (5 và 4)<br/>> k"] --> T3["ngưỡng 3:<br/>vẫn cần 2<br/>> k"]
+    T3 --> T4["ngưỡng 4:<br/>0 → 1 → 4 → 3<br/>chỉ cạnh 5 nặng: 1 ≤ k"]
+    T4 --> R(["Đáp án 4"])
+```
+
+Khung tổng thể:
+
+```mermaid
+flowchart TD
+    A{"source = target?"} -- "Có" --> Z(["0"])
+    A -- "Không" --> B["Ứng viên = sắp xếp {0} ∪ trọng số"]
+    B --> C{"BFS 0-1 với ngưỡng lớn nhất<br/>có tới target?"}
+    C -- "Không" --> N(["-1"])
+    C -- "Có" --> D["Tìm nhị phân ứng viên đầu tiên<br/>có số cạnh nặng ≤ k"]
+    D --> OK(["Trả về ứng viên đó"])
+```
+
+### Các bước giải
+
+1. Xử lý `source == target`, dựng danh sách kề.
+2. Viết `heavyNeeded(t)`: BFS 0-1 từ `source`, cạnh có trọng số lớn hơn `t` tốn 1, còn lại tốn 0.
+3. Tạo danh sách ứng viên đã sắp xếp; nếu `heavyNeeded(max) > k` thì trả `-1`.
+4. Tìm nhị phân ứng viên nhỏ nhất có `heavyNeeded ≤ k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log m): mỗi lần kiểm tra tuyến tính, có O(log m) lần.
+- **Bộ nhớ:** O(n + m).
+
+### Sau bài này bạn nên biết
+
+- "Ngưỡng nhỏ nhất sao cho..." + tính đơn điệu ⇒ tìm nhị phân trên đáp án.
+- Thu hẹp miền tìm kiếm về **các giá trị xuất hiện trong dữ liệu** thay vì cả khoảng số.
+- Đồ thị trọng số 0/1 ⇒ BFS 0-1, nhanh hơn Dijkstra.
+- Một cách khác: sắp cạnh giảm dần và nghĩ theo "số cạnh nặng", nhưng tìm nhị phân là gọn nhất.
+
+### Bài nâng cao gợi ý
+
+- [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631): tìm nhị phân ngưỡng chênh lệch độ cao trên lưới.
+- [2290. Minimum Obstacle Removal to Reach Corner](14-do-thi-bfs-dfs.md#p2290): BFS 0-1 kinh điển trên lưới.
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](14-do-thi-bfs-dfs.md#p1368): BFS 0-1 với cạnh "đổi hướng" giá 1.
+- [787. Cheapest Flights Within K Stops](14-do-thi-bfs-dfs.md#p0787): đường đi với giới hạn số bước.
+
+### Bài liên quan (cùng tag)
+
+- [3419. Minimize the Maximum Edge Weight of Graph](14-do-thi-bfs-dfs.md#p3419) (Binary Search, Breadth-First Search, Graph Theory)
+- [3710. Maximum Partition Factor](#p3710) (Binary Search, Breadth-First Search, Graph Theory)
+- [133. Clone Graph](14-do-thi-bfs-dfs.md#p0133) (Breadth-First Search, Graph Theory)
+- [207. Course Schedule](14-do-thi-bfs-dfs.md#p0207) (Breadth-First Search, Graph Theory)
+- [210. Course Schedule II](14-do-thi-bfs-dfs.md#p0210) (Breadth-First Search, Graph Theory)
+- [310. Minimum Height Trees](14-do-thi-bfs-dfs.md#p0310) (Breadth-First Search, Graph Theory)
+
+---
+
+## <a id="p3985"></a>3985. Palindromic Subarray Sum
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Hash Function, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/palindromic-subarray-sum/) · [Lời giải 4 ngôn ngữ](../../hard/3985-palindromic-subarray-sum/)
+
+### Bài toán hỏi gì
+
+Cho mảng số nguyên dương, tìm tổng lớn nhất của một đoạn liên tiếp mà đọc xuôi hay ngược đều giống nhau (đoạn đối xứng).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn và kiểm tra đối xứng: O(n³), hoặc O(n²) nếu mở rộng từ mỗi tâm. Với n = 10^5 vẫn quá chậm.
+- **Quan sát quan trọng:** mọi giá trị đều **dương**. Một đoạn đối xứng có tâm cố định, nếu mở rộng được thêm hai đầu mà vẫn đối xứng thì tổng chỉ tăng. Vậy với mỗi tâm, chỉ cần quan tâm đến **đoạn đối xứng dài nhất** quanh tâm đó.
+- Câu hỏi trở thành: tính bán kính đối xứng lớn nhất tại mọi tâm (2n - 1 tâm, cả độ dài lẻ và chẵn). Đây chính xác là việc thuật toán **Manacher** làm trong O(n).
+- Mẹo chèn phần tử ngăn cách (ở đây là `-1`, không bao giờ trùng giá trị thật) giúp tâm chẵn và tâm lẻ được xử lý chung.
+- Có bán kính rồi, tổng tiền tố cho tổng của đoạn trong O(1).
+
+### Kiến thức cần có trước
+
+- Đoạn đối xứng dài nhất bằng cách mở rộng từ tâm: [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005).
+- Thuật toán Manacher: dùng lại bán kính của điểm đối xứng bên trong đoạn đối xứng xa nhất bên phải.
+- Tổng tiền tố.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 2, 1, 5, 6]`, mảng sau khi chèn ngăn cách là `t = [-1, 1, -1, 2, -1, 3, -1, 2, -1, 1, -1, 5, -1, 6, -1]`. Tâm ở phần tử `3` (chỉ số 5 trong `t`) có bán kính 5:
+
+```mermaid
+flowchart LR
+    C["Tâm t[5] = 3"] --> R1["mở rộng: 2 ... 2"]
+    R1 --> R2["mở rộng: 1 ... 1"]
+    R2 --> STOP["gặp ranh giới mảng<br/>bán kính r = 5"]
+    STOP --> MAP["phần tử gốc từ (5-5)/2 = 0<br/>đến (5+5)/2 - 1 = 4"]
+    MAP --> SUM(["tổng = 1+2+3+2+1 = 9"])
+```
+
+Vòng lặp chính của Manacher:
+
+```mermaid
+flowchart TD
+    I["Xét vị trí i"] --> IN{"i nằm trong đoạn đối xứng<br/>xa nhất [center, right]?"}
+    IN -- "Có" --> M["r[i] = min(right - i, r[đối xứng của i])"]
+    IN -- "Không" --> Z["r[i] = 0"]
+    M --> E["Mở rộng khi hai bên còn bằng nhau"]
+    Z --> E
+    E --> UP{"i + r[i] > right?"}
+    UP -- "Có" --> SET["center = i, right = i + r[i]"]
+    UP -- "Không" --> NEXT["Sang i + 1"]
+    SET --> NEXT
+```
+
+Vì `right` chỉ tăng, tổng số lần mở rộng là O(n).
+
+### Các bước giải
+
+1. Tạo `t` gồm các phần tử xen kẽ với `-1`, hai đầu cũng là `-1`.
+2. Chạy Manacher để có `r[i]` cho mọi vị trí của `t`.
+3. Tính tổng tiền tố `prefix` của `nums`.
+4. Với mỗi `i`, tổng đoạn là `prefix[(i + r)/2] - prefix[(i - r)/2]`; lấy lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), Manacher tuyến tính và mỗi tâm tính tổng O(1).
+- **Bộ nhớ:** O(n) cho mảng `t`, bán kính và tổng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Điều kiện "mọi giá trị dương" biến bài tối ưu thành bài "tìm cấu trúc lớn nhất": hãy luôn để ý dấu của dữ liệu.
+- Manacher không chỉ dành cho chuỗi; nó chạy trên bất kỳ dãy nào có phép so sánh bằng.
+- Công thức đổi chỉ số từ mảng đã chèn ngăn cách về mảng gốc: `(i - r)/2` đến `(i + r)/2 - 1`.
+- Tổng có thể tới 10^14: dùng `long` (hoặc số thực đủ chính xác trong JS).
+
+### Bài nâng cao gợi ý
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005): bài gốc về đoạn đối xứng dài nhất, nơi Manacher được dùng nhiều nhất.
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm mọi đoạn đối xứng, tổng các bán kính của Manacher.
+- [1960. Maximum Product of the Length of Two Palindromic Substrings](04-xu-ly-chuoi.md#p1960): kết hợp Manacher với tiền tố và hậu tố tốt nhất.
+- [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214): một ứng dụng khác của so khớp đối xứng trong thời gian tuyến tính.
 
 ### Bài liên quan (cùng tag)
 

@@ -1,6 +1,6 @@
 # Hard problems
 
-709 solved. Back to the [main index](../README.md).
+756 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -713,3 +713,50 @@
 | 3785 | [Minimum Swaps to Avoid Forbidden Values](3785-minimum-swaps-to-avoid-forbidden-values/solution.md) | Hard | Array, Hash Table, Greedy, Counting | Hall-type feasibility check plus pairing of fixed points |
 | 3786 | [Total Sum of Interaction Cost in Tree Groups](3786-total-sum-of-interaction-cost-in-tree-groups/solution.md) | Hard | Array, Tree, Depth-First Search | Edge contribution with per-group subtree counts |
 | 3791 | [Number of Balanced Integers in a Range](3791-number-of-balanced-integers-in-a-range/solution.md) | Hard | Dynamic Programming | Digit DP on alternating digit sum |
+| 3797 | [Count Routes to Climb a Rectangular Grid](3797-count-routes-to-climb-a-rectangular-grid/solution.md) | Hard | Array, Dynamic Programming, Matrix, Prefix Sum | Row-by-row DP with prefix-sum windows |
+| 3801 | [Minimum Cost to Merge Sorted Lists](3801-minimum-cost-to-merge-sorted-lists/solution.md) | Hard | Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation | Bitmask DP over submasks, medians by binary search on value |
+| 3806 | [Maximum Bitwise AND After Increment Operations](3806-maximum-bitwise-and-after-increment-operations/solution.md) | Hard | Array, Greedy, Bit Manipulation, Sorting | Greedy bit by bit from the top, cheapest raise per number, m smallest costs |
+| 3812 | [Minimum Edge Toggles on a Tree](3812-minimum-edge-toggles-on-a-tree/solution.md) | Hard | Tree, Depth-First Search, Graph Theory, Topological Sort, Sorting | Leaves-up parity: a node with odd need takes its parent edge |
+| 3816 | [Lexicographically Smallest String After Deleting Duplicate Characters](3816-lexicographically-smallest-string-after-deleting-duplicate-characters/solution.md) | Hard | Hash Table, String, Stack, Greedy, Monotonic Stack | Monotonic stack that keeps one copy of each letter, then trims the tail |
+| 3821 | [Find Nth Smallest Integer With K One Bits](3821-find-nth-smallest-integer-with-k-one-bits/solution.md) | Hard | Math, Bit Manipulation, Combinatorics | Build bits from the top by counting with binomials |
+| 3826 | [Minimum Partition Score](3826-minimum-partition-score/solution.md) | Hard | Array, Binary Search, Divide and Conquer, Dynamic Programming, Queue, Prefix Sum, Monotonic Queue | Partition DP with divide-and-conquer optimization |
+| 3830 | [Longest Alternating Subarray After Removing At Most One Element](3830-longest-alternating-subarray-after-removing-at-most-one-element/solution.md) | Hard | Array, Dynamic Programming, Enumeration | Prefix and suffix run lengths, glue across each removed index |
+| 3836 | [Maximum Score Using Exactly K Pairs](3836-maximum-score-using-exactly-k-pairs/solution.md) | Hard | Array, Dynamic Programming | Three-dimensional DP over prefixes and pair count |
+| 3841 | [Palindromic Path Queries in a Tree](3841-palindromic-path-queries-in-a-tree/solution.md) | Hard | Array, String, Divide and Conquer, Bit Manipulation, Tree, Depth-First Search, Binary Indexed Tree, Segment Tree | Euler tour + XOR Fenwick tree + binary-lifting LCA |
+| 3845 | [Maximum Subarray XOR with Bounded Range](3845-maximum-subarray-xor-with-bounded-range/solution.md) | Hard | Array, Bit Manipulation, Trie, Queue, Sliding Window, Prefix Sum, Monotonic Queue | Sliding window with monotonic deques and a counted binary trie |
+| 3850 | [Count Sequences to K](3850-count-sequences-to-k/solution.md) | Hard | Array, Math, Dynamic Programming, Memoization, Number Theory | DP over prime exponent vectors (2, 3, 5) |
+| 3855 | [Sum of K-Digit Numbers in a Range](3855-sum-of-k-digit-numbers-in-a-range/solution.md) | Hard | Math, Divide and Conquer, Combinatorics, Number Theory | Contribution counting with a modular repunit |
+| 3859 | [Count Subarrays With K Distinct Integers](3859-count-subarrays-with-k-distinct-integers/solution.md) | Hard | Array, Hash Table, Sliding Window, Counting | Two sliding windows for exactly k distinct plus a lazy min-heap of m-th-last positions |
+| 3864 | [Minimum Cost to Partition a Binary String](3864-minimum-cost-to-partition-a-binary-string/solution.md) | Hard | String, Divide and Conquer, Prefix Sum | Divide and conquer over halves with prefix counts |
+| 3869 | [Count Fancy Numbers in a Range](3869-count-fancy-numbers-in-a-range/solution.md) | Hard | Math, Dynamic Programming | Digit DP on digit sum plus enumeration of monotone numbers |
+| 3873 | [Maximum Points Activated with One Addition](3873-maximum-points-activated-with-one-addition/solution.md) | Hard | Array, Hash Table, Union-Find | Union-find on rows and columns, join the two largest components |
+| 3878 | [Count Good Subarrays](3878-count-good-subarrays/solution.md) | Hard | Array, Stack, Bit Manipulation, Monotonic Stack | Contribution counting with per-bit nearest blockers |
+| 3883 | [Count Non Decreasing Arrays With Given Digit Sums](3883-count-non-decreasing-arrays-with-given-digit-sums/solution.md) | Hard | Array, Dynamic Programming, Prefix Sum | DP over last value with prefix sums |
+| 3886 | [Sum of Sortable Integers](3886-sum-of-sortable-integers/solution.md) | Hard | Array, Math, Sorting, Enumeration | Divisor enumeration with block rotation check |
+| 3887 | [Incremental Even-Weighted Cycle Queries](3887-incremental-even-weighted-cycle-queries/solution.md) | Hard | Union-Find, Graph Theory | Union-Find with parity |
+| 3892 | [Minimum Operations to Achieve At Least K Peaks](3892-minimum-operations-to-achieve-at-least-k-peaks/solution.md) | Hard | Array, Dynamic Programming | Regret greedy on a circular linked list |
+| 3897 | [Maximum Value of Concatenated Binary Segments](3897-maximum-value-of-concatenated-binary-segments/solution.md) | Hard | Array, Greedy, Sorting | Greedy ordering of segments |
+| 3901 | [Good Subsequence Queries](3901-good-subsequence-queries/solution.md) | Hard | Array, Math, Segment Tree, Number Theory | GCD segment tree with a small-n brute force |
+| 3906 | [Count Good Integers on a Grid Path](3906-count-good-integers-on-a-grid-path/solution.md) | Hard | Dynamic Programming | Digit DP on the last path digit |
+| 3910 | [Count Connected Subgraphs with Even Node Sum](3910-count-connected-subgraphs-with-even-node-sum/solution.md) | Hard | Array, Bit Manipulation, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Enumeration | Subset enumeration with bitmask flood fill |
+| 3911 | [K-th Smallest Remaining Even Integer in Subarray Queries](3911-k-th-smallest-remaining-even-integer-in-subarray-queries/solution.md) | Hard | Array, Binary Search | Prefix counts and binary search on missing count |
+| 3915 | [Maximum Sum of Alternating Subsequence With Distance at Least K](3915-maximum-sum-of-alternating-subsequence-with-distance-at-least-k/solution.md) | Hard | Array, Dynamic Programming, Segment Tree | Up/down DP with Fenwick prefix maximum over values |
+| 3920 | [Maximize Fixed Points After Deletions](3920-maximize-fixed-points-after-deletions/solution.md) | Hard | Array, Binary Search, Sorting | Sort by (index - value) then strictly increasing LIS |
+| 3924 | [Minimum Threshold Path With Limited Heavy Edges](3924-minimum-threshold-path-with-limited-heavy-edges/solution.md) | Hard | Binary Search, Breadth-First Search, Graph Theory | Binary search on threshold with 0-1 BFS |
+| 3928 | [Minimum Cost to Buy Apples II](3928-minimum-cost-to-buy-apples-ii/solution.md) | Hard | Array, Graph Theory, Heap (Priority Queue), Shortest Path | Per-source Dijkstra on a two-layer state graph |
+| 3934 | [Smallest Unique Subarray](3934-smallest-unique-subarray/solution.md) | Hard | Array, Hash Table, Binary Search, Rolling Hash, Suffix Array, Hash Function | Binary search on length with double rolling hash |
+| 3939 | [Count Non Adjacent Subsets in a Rooted Tree](3939-count-non-adjacent-subsets-in-a-rooted-tree/solution.md) | Hard | Array, Dynamic Programming, Tree, Depth-First Search | Tree DP (take / skip) over sums modulo k |
+| 3943 | [Number of Pairs After Increment](3943-number-of-pairs-after-increment/solution.md) | Hard | Array, Hash Table, Divide and Conquer, Counting | Sqrt decomposition with per-block hash counts and lazy add |
+| 3948 | [Lexicographically Maximum MEX Array](3948-lexicographically-maximum-mex-array/solution.md) | Hard | Array, Hash Table, Greedy, Queue | Greedy: suffix MEX, shortest prefix reaching it |
+| 3953 | [Maximum Score with Co-Prime Element](3953-maximum-score-with-co-prime-element/solution.md) | Hard | Array, Hash Table, Math, Combinatorics, Enumeration, Number Theory | Moebius inversion to count coprime elements |
+| 3956 | [Maximum Sum of M Non-Overlapping Subarrays I](3956-maximum-sum-of-m-non-overlapping-subarrays-i/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue | Layered DP with a monotonic deque |
+| 3957 | [Maximum Sum of M Non-Overlapping Subarrays II](3957-maximum-sum-of-m-non-overlapping-subarrays-ii/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue | Aliens trick (Lagrangian relaxation) with a monotonic deque DP |
+| 3962 | [Maximum Subarray Sum After at Most K Swaps](3962-maximum-subarray-sum-after-at-most-k-swaps/solution.md) | Hard | Array, Hash Table, Greedy, Binary Indexed Tree, Sorting, Heap (Priority Queue), Ordered Set | Fenwick tree order statistics over value ranks |
+| 3966 | [Count Good Integers in a Range](3966-count-good-integers-in-a-range/solution.md) | Hard | Math, Dynamic Programming | Digit DP |
+| 3971 | [Maximum Total Value](3971-maximum-total-value/solution.md) | Hard | Array, Math, Binary Search, Greedy | Binary search on the smallest gain taken, arithmetic series sums |
+| 3977 | [Minimum Time to Reach Target With Limited Power](3977-minimum-time-to-reach-target-with-limited-power/solution.md) | Hard | Array, Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path | DP over (remaining power, node), power strictly decreasing |
+| 3981 | [Count Distinct Ways to Form Target from Two Strings](3981-count-distinct-ways-to-form-target-from-two-strings/solution.md) | Hard | String, Dynamic Programming, Prefix Sum | 3D DP with suffix sums, minus single-string counts |
+| 3985 | [Palindromic Subarray Sum](3985-palindromic-subarray-sum/solution.md) | Hard | Array, Binary Search, Hash Function, Prefix Sum | Manacher's algorithm with prefix sums |
+| 3989 | [Maximum Consistent Columns in a Grid](3989-maximum-consistent-columns-in-a-grid/solution.md) | Hard | Array, Dynamic Programming, Matrix | Longest-chain DP over columns |
+| 3995 | [Minimum Cost to Convert String III](3995-minimum-cost-to-convert-string-iii/solution.md) | Hard | Array, String, Dynamic Programming | Prefix DP over non-overlapping rule applications |
+| 3999 | [Minimum Number of String Groups Through Transformations](3999-minimum-number-of-string-groups-through-transformations/solution.md) | Hard | Hash Table, Two Pointers, String | Canonical least rotation of even and odd parts |

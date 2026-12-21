@@ -103,6 +103,9 @@ flowchart TD
 | 3484 | [Design Spreadsheet](#p3484) | Trung bình | Hash map of set cells and formula parsing |
 | 3636 | [Threshold Majority Queries](#p3636) | Khó | Rollback Mo's algorithm |
 | 3709 | [Design Exam Scores Tracker](#p3709) | Trung bình | Prefix sums with binary search |
+| 3815 | [Design Auction System](#p3815) | Trung bình | Per-item max-heap with lazy deletion, checked against a bid map |
+| 3829 | [Design Ride Sharing System](#p3829) | Trung bình | Two FIFO queues with lazy deletion of cancelled riders |
+| 3885 | [Design Event Manager](#p3885) | Trung bình | Max-heap with lazy deletion |
 
 ---
 
@@ -2157,9 +2160,9 @@ flowchart TD
 - [1670. Design Front Middle Back Queue](#p1670) (Data Stream, Design, Queue)
 - [1825. Finding MK Average](#p1825) (Data Stream, Design, Queue)
 - [2526. Find Consecutive Integers from a Data Stream](#p2526) (Data Stream, Design, Queue)
+- [3829. Design Ride Sharing System](#p3829) (Data Stream, Design, Queue)
 - [225. Implement Stack using Queues](#p0225) (Design, Queue)
 - [232. Implement Queue using Stacks](#p0232) (Design, Queue)
-- [295. Find Median from Data Stream](#p0295) (Data Stream, Design)
 
 ---
 
@@ -3365,8 +3368,8 @@ Giá trị "1/2" thực chất là nghịch đảo của 2 theo modulo; nó số
 - [2338. Count the Number of Ideal Arrays](05-toan-va-bit.md#p2338) (Fermat's Little Theorem, Math, Number Theory)
 - [3569. Maximize Count of Distinct Primes After Split](18-mang-cong-don-va-cay-fenwick.md#p3569) (Math, Number Theory, Segment Tree)
 - [3605. Minimum Stability Factor of Array](08-tim-kiem-nhi-phan.md#p3605) (Math, Number Theory, Segment Tree)
+- [3901. Good Subsequence Queries](05-toan-va-bit.md#p3901) (Math, Number Theory, Segment Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
-- [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
 
 ---
 
@@ -3997,11 +4000,11 @@ stateDiagram-v2
 ### Bài liên quan (cùng tag)
 
 - [2353. Design a Food Rating System](#p2353) (Array, Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [3885. Design Event Manager](#p3885) (Array, Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
-- [3092. Most Frequent IDs](11-tham-lam.md#p3092) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -4927,11 +4930,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1912. Design Movie Rental System](#p1912) (Array, Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [3885. Design Event Manager](#p3885) (Array, Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), String)
 - [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table, String)
 - [1348. Tweet Counts Per Frequency](#p1348) (Design, Hash Table, Ordered Set, String)
 - [1418. Display Table of Food Orders in a Restaurant](01-mang-va-bang-bam.md#p1418) (Array, Hash Table, Ordered Set, String)
-- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -5262,11 +5265,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [2013. Detect Squares](#p2013) (Counting, Data Stream, Design, Hash Table)
+- [3829. Design Ride Sharing System](#p3829) (Data Stream, Design, Hash Table, Queue)
 - [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table)
 - [387. First Unique Character in a String](01-mang-va-bang-bam.md#p0387) (Counting, Hash Table, Queue)
 - [933. Number of Recent Calls](#p0933) (Data Stream, Design, Queue)
 - [1656. Design an Ordered Stream](#p1656) (Data Stream, Design, Hash Table)
-- [1670. Design Front Middle Back Queue](#p1670) (Data Stream, Design, Queue)
 
 ---
 
@@ -5852,3 +5855,255 @@ Truy vấn `[3, 4]` cho `lo = hi = 1`: không có bài thi nào, kết quả 0.
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design, Prefix Sum)
 - [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)
+
+---
+
+## <a id="p3815"></a>3815. Design Auction System
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-auction-system/) · [Lời giải 4 ngôn ngữ](../../medium/3815-design-auction-system/)
+
+### Bài toán hỏi gì
+
+Thiết kế một hệ thống đấu giá: mỗi người dùng có tối đa một giá đặt cho mỗi món hàng; hỗ trợ thêm (hoặc thay) giá, sửa giá, xóa giá, và hỏi ai đang trả giá cao nhất cho một món (hòa thì người có mã lớn hơn), trả -1 nếu món đó chưa có ai đặt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu mọi giá trong một bảng băm, mỗi truy vấn quét hết các giá của món đó: O(số giá) cho mỗi truy vấn, có thể tới 5·10⁴ × 5·10⁴ phép.
+- Truy vấn là "lấy cực đại của một tập đang thay đổi", gợi ý **heap cực đại** cho từng món, sắp theo `(giá, mã người dùng)`.
+- **Khó khăn:** heap không xóa hay sửa được một phần tử bất kỳ một cách rẻ. Hai lựa chọn:
+  1. Dùng tập có thứ tự (cây cân bằng, `SortedSet`), xóa/sửa trực tiếp trong O(log m).
+  2. **Xóa lười (lazy deletion):** giữ một bảng băm `bids[(user, item)]` luôn đúng sự thật, còn heap được phép chứa bản ghi cũ. Khi truy vấn, nếu đỉnh heap không khớp với bảng băm thì bỏ đi và xem tiếp.
+- Ta chọn cách 2 vì dễ cài đặt giống nhau ở cả bốn ngôn ngữ. Mỗi bản ghi bị đẩy vào heap một lần và bị lấy ra tối đa một lần, nên tổng chi phí dọn dẹp được "trả trước" bởi các lần thêm: độ phức tạp khấu hao vẫn là O(log m).
+
+### Kiến thức cần có trước
+
+- Heap (hàng đợi ưu tiên) và cách đảo chiều để có heap cực đại.
+- Bảng băm với khóa ghép `(user, item)`.
+- Bài thiết kế cơ bản: [146. LRU Cache](#p0146).
+
+### Ý tưởng và sơ đồ
+
+Mỗi thao tác chạm vào bảng băm (nguồn sự thật) và có thể vào heap của món hàng:
+
+```mermaid
+flowchart LR
+    ADD["addBid / updateBid"] --> M["bids[(u, i)] = amount"]
+    ADD --> H["push (amount, u) vào heap[i]"]
+    REM["removeBid"] --> M2["xóa bids[(u, i)]<br/>heap giữ nguyên"]
+    GET["getHighestBidder(i)"] --> T{"Đỉnh heap[i] khớp bids?"}
+    T -- "Khớp" --> R(["Trả về user"])
+    T -- "Không" --> P["pop bản ghi cũ"] --> T
+```
+
+Truy vết ví dụ của đề với món 7:
+
+```mermaid
+flowchart TD
+    A["add(1, 7, 5), add(2, 7, 6)<br/>heap: (6,2), (5,1)"] --> B["get(7): đỉnh (6,2) khớp, trả 2"]
+    B --> C["update(1, 7, 8): bids[(1,7)] = 8<br/>heap: (8,1), (6,2), (5,1) cũ"]
+    C --> D["get(7): đỉnh (8,1) khớp, trả 1"]
+    D --> E["remove(2, 7): chỉ xóa trong bids"]
+    E --> F["get(7): đỉnh (8,1) vẫn khớp, trả 1"]
+```
+
+Bản ghi `(5, 1)` và `(6, 2)` chỉ bị dọn khi chúng nổi lên đỉnh.
+
+### Các bước giải
+
+1. `addBid` / `updateBid`: ghi `bids[(user, item)] = amount`, đẩy `(amount, user)` vào heap của món.
+2. `removeBid`: xóa `bids[(user, item)]`.
+3. `getHighestBidder(item)`: trong khi heap còn phần tử, nếu đỉnh `(amount, user)` có `bids[(user, item)] == amount` thì trả `user`, ngược lại pop. Hết heap thì trả -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log m) mỗi lần thêm/sửa, O(1) mỗi lần xóa, O(log m) khấu hao mỗi truy vấn (m là số bản ghi đã đẩy).
+- **Bộ nhớ:** O(m).
+
+### Sau bài này bạn nên biết
+
+- Xóa lười là mẹo chuẩn khi cần "heap có xóa": một nguồn sự thật riêng + kiểm tra đỉnh khi truy vấn.
+- Bản ghi trùng (cùng người, cùng giá được đẩy hai lần) vô hại: nó hợp lệ đúng khi bản gốc hợp lệ.
+- Thứ tự hòa phải đưa vào khóa so sánh của heap (`(giá, mã)` cùng chiều giảm), đừng xử lý hòa sau khi lấy đỉnh.
+
+### Bài nâng cao gợi ý
+
+- [2353. Design a Food Rating System](#p2353): cực đại theo nhóm với thay đổi điểm, cùng kỹ thuật heap + xóa lười.
+- [2034. Stock Price Fluctuation](#p2034): giá được sửa lại, truy vấn cực đại và cực tiểu.
+- [355. Design Twitter](#p0355): thiết kế với nhiều bảng băm và heap để trộn dữ liệu.
+
+### Bài liên quan (cùng tag)
+
+- [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2353. Design a Food Rating System](#p2353) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+
+---
+
+## <a id="p3829"></a>3829. Design Ride Sharing System
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Queue, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-ride-sharing-system/) · [Lời giải 4 ngôn ngữ](../../medium/3829-design-ride-sharing-system/)
+
+### Bài toán hỏi gì
+
+Thiết kế một hệ thống ghép xe: tài xế và hành khách lần lượt xuất hiện, lệnh ghép nối tài xế chờ lâu nhất với hành khách chờ lâu nhất (hoặc báo `[-1, -1]` nếu một bên trống), và hành khách đang chờ có thể hủy yêu cầu.
+
+### Cách nghĩ
+
+- "Ai đến trước được phục vụ trước" ở cả hai phía → **hai hàng đợi FIFO**.
+- Thao tác khó là **hủy hành khách ở giữa hàng đợi**. Tìm và xóa trong hàng đợi tốn O(n).
+- **Câu hỏi mở khóa:** có cần xóa ngay không? Không. Chỉ cần biết hành khách đó còn hiệu lực hay không khi tới lượt. Giữ một tập `waiting` các hành khách còn đang chờ; hủy = bỏ khỏi tập. Phần tử "chết" vẫn nằm trong hàng đợi và bị vứt đi khi nó lên đầu hàng: **xóa lười (lazy deletion)**.
+- Hủy một hành khách đã được ghép hoặc chưa từng thêm: không có trong tập, nên không làm gì, đúng yêu cầu.
+- Mỗi id vào và ra hàng đợi tối đa một lần, nên chi phí dọn dẹp tính trung bình là O(1).
+
+### Kiến thức cần có trước
+
+- Hàng đợi FIFO (`deque`, `Queue<T>`).
+- Tập băm để kiểm tra thành viên O(1).
+- Phân tích khấu hao (amortized).
+
+### Ý tưởng và sơ đồ
+
+Các cấu trúc dữ liệu và thao tác:
+
+```mermaid
+flowchart LR
+    AR["addRider(id)"] --> RQ["Hàng đợi hành khách"]
+    AR --> W["Tập waiting"]
+    AD["addDriver(id)"] --> DQ["Hàng đợi tài xế"]
+    CR["cancelRider(id)"] -- "chỉ xóa khỏi tập" --> W
+    M["matchDriverWithRider()"] --> RQ
+    M --> DQ
+    M --> W
+```
+
+Lệnh ghép:
+
+```mermaid
+flowchart TD
+    S["matchDriverWithRider()"] --> C{"Đầu hàng hành khách<br/>còn trong waiting?"}
+    C -- "Không, và hàng chưa rỗng" --> P["Bỏ phần tử đầu"] --> C
+    C -- "Có hoặc hàng rỗng" --> E{"Một trong hai hàng rỗng?"}
+    E -- "Có" --> N(["[-1, -1]"])
+    E -- "Không" --> Y["Lấy đầu cả hai hàng<br/>xóa hành khách khỏi waiting"] --> R(["[driver, rider]"])
+```
+
+Ví dụ: thêm hành khách 3, tài xế 2, hành khách 1, ghép → `[2, 3]`; thêm tài xế 5, hủy 3 (đã ghép, không tác dụng), ghép → `[5, 1]`; ghép lần nữa → `[-1, -1]`.
+
+### Các bước giải
+
+1. `addRider`: đẩy vào hàng hành khách, thêm vào `waiting`.
+2. `addDriver`: đẩy vào hàng tài xế.
+3. `matchDriverWithRider`: bỏ các hành khách đầu hàng không còn trong `waiting`; nếu một hàng rỗng trả `[-1, -1]`; ngược lại lấy hai đầu, xóa hành khách khỏi `waiting`, trả `[driver, rider]`.
+4. `cancelRider`: xóa id khỏi `waiting`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) khấu hao cho mỗi lệnh.
+- **Bộ nhớ:** O(số lệnh).
+
+### Sau bài này bạn nên biết
+
+- **Xóa lười**: khi cấu trúc chỉ hỗ trợ xóa ở đầu (hàng đợi, heap), đánh dấu phần tử là "đã chết" và dọn khi nó lên đầu.
+- Kết hợp một cấu trúc giữ **thứ tự** (hàng đợi) với một cấu trúc giữ **trạng thái** (tập băm) là mẫu thiết kế rất phổ biến.
+- Trong JS/TS, dùng mảng với chỉ số đầu thay vì `shift()` (O(n)).
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): kết hợp bảng băm với danh sách liên kết để vừa tra cứu vừa giữ thứ tự.
+- [933. Number of Recent Calls](#p0933): hàng đợi bỏ phần tử hết hạn ở đầu.
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700): mô phỏng hai hàng chờ ghép với nhau.
+- [2034. Stock Price Fluctuation](#p2034): xóa lười trong heap kết hợp bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [2526. Find Consecutive Integers from a Data Stream](#p2526) (Data Stream, Design, Hash Table, Queue)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Data Stream, Design, Hash Table)
+- [933. Number of Recent Calls](#p0933) (Data Stream, Design, Queue)
+- [1656. Design an Ordered Stream](#p1656) (Data Stream, Design, Hash Table)
+- [1670. Design Front Middle Back Queue](#p1670) (Data Stream, Design, Queue)
+- [1825. Finding MK Average](#p1825) (Data Stream, Design, Queue)
+
+---
+
+## <a id="p3885"></a>3885. Design Event Manager
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-event-manager/) · [Lời giải 4 ngôn ngữ](../../medium/3885-design-event-manager/)
+
+### Bài toán hỏi gì
+
+Thiết kế một hàng đợi sự kiện: ban đầu có một danh sách sự kiện, mỗi sự kiện có mã riêng và một mức ưu tiên. Ta có thể đổi ưu tiên của một sự kiện còn trong hàng, và mỗi lần "lấy ra" phải trả về sự kiện ưu tiên cao nhất (hòa thì mã nhỏ nhất) rồi xóa nó; hàng rỗng thì trả về -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** giữ một danh sách, mỗi lần lấy ra thì duyệt hết để tìm phần tử lớn nhất: O(n) mỗi lần, với 10^5 lệnh là 10^10 bước.
+- "Liên tục lấy phần tử lớn nhất" là tín hiệu của **hàng đợi ưu tiên (heap)**. Vấn đề duy nhất: heap không cho sửa khóa của một phần tử nằm giữa cây.
+- **Câu hỏi mở khóa:** có thật sự cần sửa không? Ta có thể **đẩy thêm một bản ghi mới** với ưu tiên mới, và coi bản ghi cũ là "rác". Chỉ cần một bảng băm `mã → ưu tiên hiện tại` để phân biệt bản ghi thật với rác.
+- Đây là kỹ thuật **xóa lười (lazy deletion)**: không dọn rác ngay, chỉ bỏ qua khi rác nổi lên đỉnh heap. Mỗi bản ghi bị lấy ra tối đa một lần, nên tổng chi phí vẫn là O(log) khấu hao cho mỗi thao tác.
+
+### Kiến thức cần có trước
+
+- Heap nhị phân: thêm và lấy đỉnh O(log n); trong Python là `heapq` (heap nhỏ nhất), C# có `PriorityQueue`, JS/TS phải tự viết.
+- Mẹo đổi heap nhỏ nhất thành heap lớn nhất: lưu `-ưu tiên`; so sánh theo cặp `(-ưu tiên, mã)` để tự xử lý luật hòa.
+- Bảng băm tra cứu O(1), như trong [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: sự kiện `(5, 7), (2, 7), (9, 4)`, rồi lấy ra, đổi ưu tiên của 9 thành 7, lấy ra hai lần.
+
+```mermaid
+flowchart TD
+    S["heap: (-7,2) (-7,5) (-4,9)<br/>map: 5→7, 2→7, 9→4"] --> P1["lấy ra: đỉnh (-7,2) khớp map<br/>trả về 2, xóa 2 khỏi map"]
+    P1 --> U["đổi 9 thành 7: map 9→7<br/>đẩy thêm (-7,9); (-4,9) thành rác"]
+    U --> P2["lấy ra: (-7,5) khớp → trả về 5"]
+    P2 --> P3["lấy ra: (-7,9) khớp → trả về 9"]
+    P3 --> R(["Còn (-4,9) là rác,<br/>lần sau sẽ bị bỏ qua"])
+```
+
+Quy tắc kiểm tra một bản ghi khi nó lên đỉnh:
+
+```mermaid
+flowchart TD
+    T["Lấy đỉnh heap (-p, id)"] --> Q{"id còn trong map<br/>và map[id] == p?"}
+    Q -- "Có" --> OK(["Xóa id khỏi map, trả về id"])
+    Q -- "Không: bản ghi cũ" --> D["Bỏ đi"] --> E{"Heap còn phần tử?"}
+    E -- "Còn" --> T
+    E -- "Hết" --> N(["Trả về -1"])
+```
+
+Chú ý trường hợp đổi ưu tiên A → B → A: trong heap có hai bản ghi cùng `(-A, id)`. Bản đầu tiên lên đỉnh được trả về và xóa id khỏi map, nên bản thứ hai tự động thành rác. Không cần đếm phiên bản.
+
+### Các bước giải
+
+1. Khởi tạo: ghi mọi sự kiện vào map, đưa `(-ưu tiên, mã)` vào heap.
+2. `updatePriority`: ghi đè map và đẩy bản ghi mới vào heap.
+3. `pollHighest`: lấy đỉnh cho tới khi gặp bản ghi khớp map; xóa mã khỏi map và trả về. Heap rỗng thì trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log(n + u)) khấu hao mỗi thao tác, vì mỗi bản ghi được đẩy vào và lấy ra nhiều nhất một lần.
+- **Bộ nhớ:** O(n + u), với `u` là số lần cập nhật.
+
+### Sau bài này bạn nên biết
+
+- **Xóa lười** là cách chuẩn để "sửa khóa" trên heap của thư viện chuẩn: đẩy bản mới, đánh dấu bản cũ là rác bằng một nguồn sự thật riêng (map).
+- Ghép điều kiện hòa vào khóa so sánh (`(-p, id)`) gọn hơn viết bộ so sánh riêng.
+- Một cách khác là cây cân bằng có thứ tự (`SortedSet` trong C#, `SortedList` trong Python) cho phép xóa đúng phần tử cũ; heap + xóa lười thường đơn giản hơn.
+
+### Bài nâng cao gợi ý
+
+- [2349. Design a Number Container System](#p2349): tìm chỉ số nhỏ nhất của một số, dùng heap theo từng số với xóa lười.
+- [2353. Design a Food Rating System](#p2353): đổi điểm món ăn và hỏi món tốt nhất theo loại, cùng kỹ thuật.
+- [703. Kth Largest Element in a Stream](#p0703): bài khởi động về heap trên luồng dữ liệu.
+- [146. LRU Cache](#p0146): một bài thiết kế kinh điển khác, kết hợp bảng băm với danh sách liên kết.
+
+### Bài liên quan (cùng tag)
+
+- [1912. Design Movie Rental System](#p1912) (Array, Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2353. Design a Food Rating System](#p2353) (Array, Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)

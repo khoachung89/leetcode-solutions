@@ -155,6 +155,16 @@ flowchart TD
 | 3752 | [Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) | Trung bình | Greedy: negate the largest values first |
 | 3775 | [Reverse Words With Same Vowel Count](#p3775) | Trung bình | Count vowels and reverse matching words |
 | 3794 | [Reverse String Prefix](#p3794) | Dễ | Two-pointer reversal of a prefix |
+| 3814 | [Maximum Capacity Within Budget](#p3814) | Trung bình | Sort by cost, binary search the partner range, prefix maximum |
+| 3823 | [Reverse Letters Then Special Characters in a String](#p3823) | Dễ | Split by type, refill each slot from the end of its group |
+| 3884 | [First Matching Character From Both Ends](#p3884) | Dễ | Two pointers from both ends |
+| 3896 | [Minimum Operations to Transform Array into Alternating Prime](#p3896) | Trung bình | Sieve with next-prime table |
+| 3936 | [Minimum Swaps to Move Zeros to End](#p3936) | Dễ | Count zeros in the target prefix |
+| 3940 | [Limit Occurrences in Sorted Array](#p3940) | Dễ | Read/write pointers, compare with k-th kept item |
+| 3983 | [Subsequence After One Replacement](#p3983) | Trung bình | Greedy prefix and suffix matching, then try each replaced position |
+| 3992 | [Rearrange String to Avoid Character Pair](#p3992) | Dễ | Counting: y block, others, x block |
+| 3998 | [Transform Binary String Using Subsequence Sort](#p3998) | Trung bình | Prefix-count dominance with late wildcards |
+| 3999 | [Minimum Number of String Groups Through Transformations](#p3999) | Khó | Canonical least rotation of even and odd parts |
 
 ---
 
@@ -1496,8 +1506,8 @@ Khi `k mod n = 0`, lần đảo thứ hai rỗng và lần thứ ba đảo lại
 - [2110. Number of Smooth Descent Periods of a Stock](01-mang-va-bang-bam.md#p2110) (Array, Math, Two Pointers)
 - [3649. Number of Perfect Pairs](#p3649) (Array, Math, Two Pointers)
 - [3752. Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) (Array, Math, Two Pointers)
-- [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [3867. Sum of GCD of Formed Pairs](05-toan-va-bit.md#p3867) (Array, Math, Two Pointers)
+- [3896. Minimum Operations to Transform Array into Alternating Prime](#p3896) (Array, Math, Two Pointers)
 
 ---
 
@@ -1654,9 +1664,9 @@ Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát t�
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [3766. Minimum Operations to Make Binary Palindrome](08-tim-kiem-nhi-phan.md#p3766) (Array, Binary Search, Bit Manipulation, Two Pointers)
+- [3801. Minimum Cost to Merge Sorted Lists](10-quy-hoach-dong.md#p3801) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
 
 ---
 
@@ -2934,11 +2944,11 @@ Vì sao an toàn khi tăng `a` lúc tổng nhỏ? Với `a` hiện tại, `b` đ
 ### Bài liên quan (cùng tag)
 
 - [1237. Find Positive Integer Solution for a Given Equation](#p1237) (Binary Search, Math, Two Pointers)
+- [3896. Minimum Operations to Transform Array into Alternating Prime](#p3896) (Binary Search, Math, Two Pointers)
 - [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069) (Binary Search, Math)
 - [167. Two Sum II - Input Array Is Sorted](#p0167) (Binary Search, Two Pointers)
 - [189. Rotate Array](#p0189) (Math, Two Pointers)
 - [202. Happy Number](05-toan-va-bit.md#p0202) (Math, Two Pointers)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
 
 ---
 
@@ -4865,12 +4875,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3998. Transform Binary String Using Subsequence Sort](#p3998) (Array, Greedy, String, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
 - [455. Assign Cookies](#p0455) (Array, Greedy, Two Pointers)
 - [522. Longest Uncommon Subsequence II](#p0522) (Array, String, Two Pointers)
-- [524. Longest Word in Dictionary through Deleting](#p0524) (Array, String, Two Pointers)
 
 ---
 
@@ -5454,11 +5464,11 @@ Kết quả `[[1,4],[2,3],[3,2],[4,1]]`. Thứ tự các cặp không quan trọ
 ### Bài liên quan (cùng tag)
 
 - [633. Sum of Square Numbers](#p0633) (Binary Search, Math, Two Pointers)
+- [3896. Minimum Operations to Transform Array into Alternating Prime](#p3896) (Binary Search, Math, Two Pointers)
 - [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069) (Binary Search, Math)
 - [167. Two Sum II - Input Array Is Sorted](#p0167) (Binary Search, Two Pointers)
 - [189. Rotate Array](#p0189) (Math, Two Pointers)
 - [202. Happy Number](05-toan-va-bit.md#p0202) (Math, Two Pointers)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Binary Search, Math)
 
 ---
 
@@ -9173,11 +9183,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [3752. Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) (Array, Math, Sorting, Two Pointers)
+- [3867. Sum of GCD of Formed Pairs](05-toan-va-bit.md#p3867) (Array, Math, Sorting, Two Pointers)
+- [3896. Minimum Operations to Transform Array into Alternating Prime](#p3896) (Array, Math, Sorting, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
 - [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
 - [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
-- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
-- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -9416,10 +9426,10 @@ flowchart TD
 
 - [844. Backspace String Compare](#p0844) (Simulation, String, Two Pointers)
 - [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Simulation, String, Two Pointers)
+- [3823. Reverse Letters Then Special Characters in a String](#p3823) (Simulation, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
-- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation, String)
 
 ---
 
@@ -9491,3 +9501,792 @@ flowchart TD
 - [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 - [165. Compare Version Numbers](#p0165) (String, Two Pointers)
 - [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p3814"></a>3814. Maximum Capacity Within Budget
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-capacity-within-budget/) · [Lời giải 4 ngôn ngữ](../../medium/3814-maximum-capacity-within-budget/)
+
+### Bài toán hỏi gì
+
+Mỗi máy có giá mua và công suất. Chọn tối đa hai máy khác nhau với tổng giá **nhỏ hơn hẳn** ngân sách, sao cho tổng công suất lớn nhất; nếu không mua nổi máy nào thì đáp án là 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp, O(n²); với n = 10⁵ là 5·10⁹ cặp, quá chậm.
+- **Câu hỏi then chốt:** cố định một máy `i`, ta cần biết "trong các máy có giá `< budget - cost[i]`, công suất lớn nhất là bao nhiêu?". Nếu sắp xếp theo giá, tập "các máy đủ rẻ" là một **tiền tố**, và công suất lớn nhất của một tiền tố là **cực đại tiền tố**, tính sẵn được.
+- **Tránh chọn trùng một máy:** chỉ ghép máy `i` với các máy đứng *trước* nó trong thứ tự đã sắp xếp. Mỗi cặp được xét đúng một lần, từ máy đứng sau, và hai máy luôn khác nhau. Không mất cặp nào vì máy đứng trước có giá không lớn hơn, nên nếu cặp hợp lệ thì máy trước nằm trong tiền tố tìm được.
+- Ranh giới tiền tố tìm bằng **tìm kiếm nhị phân** trên mảng giá đã sắp xếp. Cũng có thể dùng hai con trỏ, vì khi `cost[i]` tăng thì ranh giới chỉ lùi về trái.
+- Đừng quên trường hợp chỉ mua **một** máy, và dừng sớm khi một máy đã đắt bằng hoặc hơn ngân sách.
+
+### Kiến thức cần có trước
+
+- Sắp xếp theo khóa, tìm kiếm nhị phân cận dưới (`bisect_left`).
+- Mảng cực đại tiền tố.
+- Mẫu ghép cặp trên mảng đã sắp xếp: [167. Two Sum II - Input Array Is Sorted](#p0167).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ giá `[4, 8, 5, 3]`, công suất `[1, 5, 2, 7]`, ngân sách 8. Sau khi sắp xếp theo giá: `(3,7), (4,1), (5,2), (8,5)`.
+
+```mermaid
+flowchart TD
+    A["(3, 7): một mình 7<br/>chưa có máy trước<br/>prefixBest = [7]"] --> B["(4, 1): một mình 1<br/>đối tác cần giá < 4: có (3,7)<br/>1 + 7 = 8, prefixBest = [7, 7]"]
+    B --> C["(5, 2): đối tác cần giá < 3: không có<br/>prefixBest = [7, 7, 7]"]
+    C --> D["(8, 5): giá >= 8, dừng"]
+    D --> R(["Đáp án 8"])
+```
+
+Mỗi máy `i` chỉ nhìn sang trái, vào tiền tố đủ rẻ:
+
+```mermaid
+flowchart LR
+    P["Máy 0 .. j-1<br/>giá < budget - cost[i]<br/>lấy prefixBest[j-1]"] --> X["Máy j .. i-1<br/>quá đắt để ghép với i"]
+    X --> I["Máy i đang xét"]
+```
+
+### Các bước giải
+
+1. Sắp xếp các máy theo giá.
+2. Với từng máy `i` theo thứ tự (dừng khi `cost >= budget`):
+   - cập nhật đáp án bằng công suất của riêng nó;
+   - tìm nhị phân `j` = số máy trong `0..i-1` có giá `< budget - cost[i]`;
+   - nếu `j > 0`, cập nhật đáp án bằng `capacity[i] + prefixBest[j - 1]`;
+   - ghi `prefixBest[i] = max(prefixBest[i - 1], capacity[i])`.
+3. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và các lần tìm nhị phân.
+- **Bộ nhớ:** O(n) cho mảng chỉ số và cực đại tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Mẫu "cố định một phần tử, truy vấn phần tốt nhất trong một tiền tố": sắp xếp + cực đại tiền tố + tìm nhị phân.
+- Ghép mỗi phần tử chỉ với các phần tử đứng trước để không đếm trùng và không tự ghép với chính mình.
+- Chú ý dấu bất đẳng thức: "nhỏ hơn hẳn" ngân sách nghĩa là tìm giá `< budget - cost[i]`, dùng cận dưới chứ không phải cận trên.
+
+### Bài nâng cao gợi ý
+
+- [167. Two Sum II - Input Array Is Sorted](#p0167): ghép cặp trên mảng đã sắp xếp bằng hai con trỏ.
+- [1099. Two Sum Less Than K](https://leetcode.com/problems/two-sum-less-than-k/): tổng lớn nhất nhỏ hơn hẳn một ngưỡng, cùng loại ràng buộc.
+- [2054. Two Best Non-Overlapping Events](17-sap-xep-heap-chia-de-tri.md#p2054): chọn tối đa hai phần tử, dùng sắp xếp và cực đại hậu tố.
+
+### Bài liên quan (cùng tag)
+
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Sorting, Two Pointers)
+- [658. Find K Closest Elements](#p0658) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p3823"></a>3823. Reverse Letters Then Special Characters in a String
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-letters-then-special-characters-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/3823-reverse-letters-then-special-characters-in-a-string/)
+
+### Bài toán hỏi gì
+
+Một chuỗi gồm chữ thường và vài ký tự đặc biệt. Đảo ngược thứ tự các chữ cái trong các vị trí của chữ cái, rồi đảo ngược thứ tự các ký tự đặc biệt trong các vị trí của ký tự đặc biệt. Trả về chuỗi kết quả.
+
+### Cách nghĩ
+
+- **Đọc kỹ "theo thứ tự":** hai lần đảo nghe như phải làm tuần tự, nhưng chúng tác động lên **hai tập vị trí rời nhau**. Lần đảo thứ nhất không di chuyển ký tự đặc biệt nào, nên lần đảo thứ hai thấy đúng các ký tự đặc biệt ban đầu. Vậy có thể làm cả hai cùng lúc.
+- **Cách gọn:** gom chữ cái vào một ngăn xếp, ký tự đặc biệt vào một ngăn xếp khác. Duyệt lại chuỗi: vị trí chữ cái lấy đỉnh ngăn xếp chữ, vị trí đặc biệt lấy đỉnh ngăn xếp đặc biệt. Lấy từ đỉnh tức là lấy theo thứ tự ngược, đúng điều cần.
+- **Cách tại chỗ:** hai con trỏ từ hai đầu, bỏ qua ký tự khác loại, rồi hoán đổi; làm một lần cho chữ, một lần cho ký tự đặc biệt. Cũng O(n), chỉ khác ở bộ nhớ.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: vào sau ra trước, tự nhiên cho phép đảo thứ tự.
+- Hai con trỏ đảo chuỗi: [344. Reverse String](#p0344).
+- Kiểm tra một ký tự có phải chữ thường.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = ")ebc#da@f("`:
+
+```mermaid
+flowchart LR
+    S["s = ) e b c # d a @ f ("] --> L["Ngăn xếp chữ:<br/>e b c d a f (đỉnh f)"]
+    S --> O["Ngăn xếp đặc biệt:<br/>) # @ ( (đỉnh ()"]
+    L --> W["Duyệt lại s,<br/>mỗi vị trí pop đúng ngăn xếp"]
+    O --> W
+    W --> R(["( f a d @ c b # e )"])
+```
+
+Quy tắc cho từng vị trí:
+
+```mermaid
+flowchart TD
+    C["Ký tự s[i]"] --> Q{"Là chữ thường?"}
+    Q -- "Có" --> A["Ghi letters.pop()"]
+    Q -- "Không" --> B["Ghi others.pop()"]
+```
+
+### Các bước giải
+
+1. Duyệt `s`, đẩy chữ thường vào `letters`, ký tự khác vào `others`.
+2. Duyệt `s` lần nữa; với mỗi vị trí, nối `letters.pop()` nếu là chữ, ngược lại `others.pop()`.
+3. Trả về chuỗi đã nối.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho hai ngăn xếp và chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Hai phép biến đổi trên **hai tập vị trí rời nhau** thì độc lập: có thể đổi thứ tự hoặc làm song song.
+- "Đảo các phần tử thuộc một loại, giữ nguyên vị trí loại kia" có hai lời giải chuẩn: ngăn xếp (dễ viết) và hai con trỏ bỏ qua (tại chỗ).
+- Trong C#, dùng `StringBuilder` thay vì cộng chuỗi trong vòng lặp.
+
+### Bài nâng cao gợi ý
+
+- [917. Reverse Only Letters](#p0917): bản gốc của mẫu này, chỉ đảo chữ cái.
+- [345. Reverse Vowels of a String](#p0345): hai con trỏ bỏ qua ký tự không phải nguyên âm.
+- [151. Reverse Words in a String](#p0151): đảo thứ tự các từ, xử lý khoảng trắng cẩn thận.
+
+### Bài liên quan (cùng tag)
+
+- [844. Backspace String Compare](#p0844) (Simulation, String, Two Pointers)
+- [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Simulation, String, Two Pointers)
+- [3775. Reverse Words With Same Vowel Count](#p3775) (Simulation, String, Two Pointers)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
+
+---
+
+## <a id="p3884"></a>3884. First Matching Character From Both Ends
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/first-matching-character-from-both-ends/) · [Lời giải 4 ngôn ngữ](../../easy/3884-first-matching-character-from-both-ends/)
+
+### Bài toán hỏi gì
+
+Ghép vị trí `i` của chuỗi với vị trí đối xứng `n - 1 - i`. Tìm `i` nhỏ nhất mà hai ký tự ở hai vị trí này giống nhau, hoặc trả về `-1` nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi `i` từ 0 đến `n - 1` và so sánh: O(n), đã đủ tốt.
+- **Tinh chỉnh bằng tính đối xứng:** cặp (`i`, `n - 1 - i`) và cặp (`n - 1 - i`, `i`) là một. Nên nếu nửa đầu không có cặp nào khớp thì nửa sau cũng không, chỉ cần duyệt tới giữa chuỗi. Đây chính là hai con trỏ đi từ hai đầu vào giữa.
+- **Một nhận xét thú vị:** khi `n` lẻ, vị trí chính giữa ghép với chính nó nên luôn khớp. Vậy với chuỗi độ dài lẻ, đáp án không bao giờ là `-1`.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ từ hai đầu như khi kiểm tra chuỗi đối xứng: [125. Valid Palindrome](#p0125).
+- Chỉ số đối xứng `n - 1 - i`.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abcacbd"` (n = 7):
+
+```mermaid
+flowchart LR
+    A["i = 0: 'a' và 'd'<br/>khác"] --> B["i = 1: 'b' và 'b'<br/>giống"]
+    B --> R(["Trả về 1"])
+```
+
+```mermaid
+flowchart TD
+    S["i = 0"] --> C{"i <= giữa chuỗi?"}
+    C -- "Không" --> F(["Trả về -1"])
+    C -- "Có" --> Q{"s[i] == s[n - 1 - i]?"}
+    Q -- "Có" --> R(["Trả về i"])
+    Q -- "Không" --> N["i = i + 1"] --> C
+```
+
+### Các bước giải
+
+1. Với `i` từ 0 đến `ceil(n / 2) - 1`: nếu `s[i] == s[n - 1 - i]` thì trả về `i`.
+2. Trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài về vị trí đối xứng thường chỉ cần duyệt nửa chuỗi.
+- Với chuỗi độ dài lẻ, phần tử giữa tự ghép với chính nó: đừng quên trường hợp này khi đặt điều kiện dừng.
+- Hai con trỏ từ hai đầu là nền tảng cho các bài palindrome và đảo chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [125. Valid Palindrome](#p0125): kiểm tra palindrome bằng hai con trỏ, bỏ qua ký tự không phải chữ số hay chữ cái.
+- [680. Valid Palindrome II](#p0680): được xóa tối đa một ký tự, hai con trỏ kèm một lần rẽ nhánh.
+- [344. Reverse String](#p0344): hai con trỏ hoán đổi từ hai đầu.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p3896"></a>3896. Minimum Operations to Transform Array into Alternating Prime
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Binary Search, Sorting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-array-into-alternating-prime/) · [Lời giải 4 ngôn ngữ](../../medium/3896-minimum-operations-to-transform-array-into-alternating-prime/)
+
+### Bài toán hỏi gì
+
+Chỉ được tăng phần tử (mỗi lần +1). Cần làm cho mọi phần tử ở chỉ số chẵn là số nguyên tố và mọi phần tử ở chỉ số lẻ **không** là số nguyên tố. Tìm số lần tăng ít nhất.
+
+### Cách nghĩ
+
+- Các vị trí **độc lập** với nhau, nên đáp án là tổng chi phí từng vị trí.
+- **Chỉ số chẵn:** cần tăng tới số nguyên tố nhỏ nhất `≥ x`. Kiểm tra nguyên tố từng số bằng thử chia là O(√x) mỗi lần và phải lặp nhiều lần; với 10^5 phần tử nên dùng **sàng Eratosthenes** một lần, rồi lập bảng `nextPrime[x]` từ trên xuống.
+- **Chỉ số lẻ:** nếu `x` không nguyên tố thì không tốn gì. Nếu `x` nguyên tố:
+  - `x` lẻ (≥ 3): `x + 1` chẵn và lớn hơn 2, chắc chắn hợp số, tốn 1.
+  - `x = 2`: `3` vẫn là nguyên tố, phải lên `4`, tốn 2.
+- Sàng tới đâu? Khoảng cách giữa các số nguyên tố dưới 10^5 rất nhỏ (dưới 100), nên `max + 200` là đủ an toàn; số nguyên tố kế tiếp sau 10^5 là 100003.
+
+### Kiến thức cần có trước
+
+- Sàng Eratosthenes: [204. Count Primes](05-toan-va-bit.md#p0204).
+- Mảng "phần tử kế tiếp thỏa điều kiện" tính từ phải sang trái.
+- Số 1 không phải nguyên tố; 2 là số nguyên tố chẵn duy nhất.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[1, 2, 3, 4]`:
+
+```mermaid
+flowchart LR
+    A["i=0 (chẵn), 1 → 2<br/>tốn 1"] --> T(["Tổng 3"])
+    B["i=1 (lẻ), 2 nguyên tố<br/>2 → 4, tốn 2"] --> T
+    C["i=2 (chẵn), 3 nguyên tố<br/>tốn 0"] --> T
+    D["i=3 (lẻ), 4 hợp số<br/>tốn 0"] --> T
+```
+
+Quyết định cho một vị trí:
+
+```mermaid
+flowchart TD
+    X["phần tử x tại chỉ số i"] --> Q{"i chẵn?"}
+    Q -- "Có" --> P["chi phí = nextPrime[x] − x"]
+    Q -- "Không" --> R{"x nguyên tố?"}
+    R -- "Không" --> Z["chi phí 0"]
+    R -- "Có" --> S{"x == 2?"}
+    S -- "Có" --> T2["chi phí 2 (lên 4)"]
+    S -- "Không" --> T1["chi phí 1 (x + 1 chẵn)"]
+```
+
+### Các bước giải
+
+1. Sàng nguyên tố tới `limit = max(nums) + 200`.
+2. Lập `nextPrime[x]` từ `limit` xuống 0.
+3. Cộng chi phí từng vị trí theo sơ đồ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(V log log V + n), với `V` là giá trị lớn nhất.
+- **Bộ nhớ:** O(V) cho sàng và bảng.
+
+### Sau bài này bạn nên biết
+
+- Khi nhiều truy vấn cùng hỏi về tính nguyên tố trong một miền nhỏ, sàng một lần rồi tra bảng.
+- Bảng "kế tiếp" (`nextPrime`) biến câu hỏi "tăng tới đâu" thành O(1).
+- Trường hợp đặc biệt của số 2 là bẫy kinh điển: nó là số nguyên tố duy nhất mà cộng 1 vẫn ra nguyên tố.
+
+### Bài nâng cao gợi ý
+
+- [2523. Closest Prime Numbers in Range](05-toan-va-bit.md#p2523): sàng rồi quét các số nguyên tố liên tiếp.
+- [2601. Prime Subtraction Operation](08-tim-kiem-nhi-phan.md#p2601): kết hợp sàng với tham lam trên mảng.
+- [866. Prime Palindrome](05-toan-va-bit.md#p0866): tìm số nguyên tố kế tiếp có thêm điều kiện đối xứng.
+
+### Bài liên quan (cùng tag)
+
+- [3867. Sum of GCD of Formed Pairs](05-toan-va-bit.md#p3867) (Array, Math, Number Theory, Sorting, Two Pointers)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
+- [475. Heaters](#p0475) (Array, Binary Search, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Sorting, Two Pointers)
+
+---
+
+## <a id="p3936"></a>3936. Minimum Swaps to Move Zeros to End
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-swaps-to-move-zeros-to-end/) · [Lời giải 4 ngôn ngữ](../../easy/3936-minimum-swaps-to-move-zeros-to-end/)
+
+### Bài toán hỏi gì
+
+Mỗi bước được đổi chỗ hai phần tử bất kỳ của mảng. Hỏi cần ít nhất bao nhiêu bước để mọi số 0 nằm sau mọi số khác 0 (thứ tự các số khác 0 không quan trọng).
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng như bài "dồn số 0 về cuối" bằng hai con trỏ và đếm mỗi lần hoán đổi. Cách này dễ đếm thừa: thuật toán hai con trỏ kinh điển giữ thứ tự các số khác 0 nên đổi chỗ nhiều hơn mức cần.
+- **Đổi góc nhìn: nhìn trạng thái cuối, không nhìn quá trình.** Nếu mảng có `z` số 0 thì sau cùng `n - z` ô đầu phải là số khác 0, `z` ô cuối phải là số 0. Ranh giới này cố định, không phụ thuộc cách làm.
+- **Đếm ô sai chỗ:** số 0 nằm trong phần đầu là sai chỗ; số khác 0 nằm trong phần cuối cũng sai chỗ. Hai loại này luôn **bằng nhau** (phần đầu thiếu bao nhiêu số khác 0 thì phần cuối thừa bấy nhiêu).
+- **Cận dưới và đạt được:** một lần đổi chỗ chỉ đưa được tối đa một số 0 ra khỏi phần đầu, nên cần ít nhất bằng số số 0 sai chỗ. Và đổi mỗi số 0 sai chỗ với một số khác 0 sai chỗ sửa được cả hai cùng lúc, nên con số đó là đủ.
+
+Đây là kiểu lập luận "cận dưới + cách đạt cận" rất hay gặp trong các bài đếm số thao tác tối thiểu.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và đếm.
+- Ý tưởng chia mảng theo vị trí đích cuối cùng, như ở [27. Remove Element](#p0027) và [26. Remove Duplicates from Sorted Array](#p0026).
+
+### Ý tưởng và sơ đồ
+
+Với `[0, 1, 0, 3, 12]`: có `z = 2` số 0, phần đầu là 3 ô đầu tiên `[0, 1, 0]` chứa 2 số 0, nên đáp án là 2.
+
+```mermaid
+flowchart LR
+    A["Mảng: 0 1 0 | 3 12<br/>z = 2, phần đầu dài 3"] --> B["Số 0 trong phần đầu:<br/>chỉ số 0 và 2"]
+    B --> C["Số khác 0 trong phần cuối:<br/>3 và 12"]
+    C --> D["Ghép cặp và đổi chỗ:<br/>(0 với 3), (2 với 4)"]
+    D --> E(["2 lần đổi chỗ"])
+```
+
+Sơ đồ lập luận tối ưu:
+
+```mermaid
+flowchart TD
+    P["Mỗi lần đổi chỗ"] --> Q{"Có đưa một số 0<br/>ra khỏi phần đầu không?"}
+    Q -- "Có, tối đa một số" --> R["Số 0 sai chỗ giảm 1"]
+    Q -- "Không" --> S["Lãng phí một bước"]
+    R --> T(["Cần ít nhất bằng số 0 sai chỗ,<br/>và ghép cặp thì đủ"])
+```
+
+### Các bước giải
+
+1. Đếm số lượng số 0, gọi là `z`.
+2. Đếm số số 0 trong các chỉ số `0 .. n - z - 1`.
+3. Trả về con số đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt mảng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài "số thao tác ít nhất", hãy hình dung **trạng thái đích** trước, rồi đếm số phần tử đang sai chỗ so với nó.
+- Khi được đổi chỗ **bất kỳ hai vị trí** (không chỉ kề nhau), đáp án thường chỉ là số phần tử sai chỗ (hoặc một nửa số đó), không cần mô phỏng.
+- Phân biệt với bài đổi chỗ kề nhau: khi đó chi phí là tổng khoảng cách phải di chuyển, cách tính hoàn toàn khác.
+
+### Bài nâng cao gợi ý
+
+- [283. Move Zeroes](#p0283): cùng đích đến nhưng phải giữ thứ tự số khác 0 và làm tại chỗ.
+- [1151. Minimum Swaps to Group All 1's Together](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together/): đếm phần tử sai chỗ trong một cửa sổ trượt có độ dài cố định.
+- [905. Sort Array By Parity](#p0905): chia mảng thành hai nhóm bằng hai con trỏ, cùng tư duy "phần đầu / phần cuối".
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p3940"></a>3940. Limit Occurrences in Sorted Array
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/limit-occurrences-in-sorted-array/) · [Lời giải 4 ngôn ngữ](../../easy/3940-limit-occurrences-in-sorted-array/)
+
+### Bài toán hỏi gì
+
+Cho một mảng đã sắp xếp, giữ lại mỗi giá trị tối đa `k` lần (giá trị nào xuất hiện nhiều hơn thì giữ đúng `k` lần), vẫn theo thứ tự cũ, và trả về mảng kết quả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dùng bảng băm đếm số lần đã giữ của từng giá trị, rồi lọc. Đúng, nhưng tốn bộ nhớ O(n) và bỏ phí thông tin "mảng đã sắp xếp".
+- **Mảng đã sắp xếp nghĩa là các giá trị bằng nhau nằm liền nhau.** Vậy không cần đếm riêng từng giá trị: chỉ cần biết trong phần đã giữ, giá trị hiện tại đã chiếm đủ `k` ô cuối chưa.
+- **Mẹo so với phần tử cách `k` ô:** gọi `w` là độ dài phần đã giữ. Nếu `nums[w - k]` bằng `x` thì `k` ô cuối của phần đã giữ đều là `x` (vì sắp xếp), tức `x` đã đủ `k` lần, bỏ qua. Ngược lại thì ghi `x` vào vị trí `w`.
+- Đây đúng là tổng quát hóa của bài xóa trùng giữ tối đa 2 lần, và làm được **tại chỗ** với hai con trỏ đọc / ghi, đáp ứng yêu cầu bộ nhớ O(1).
+
+### Kiến thức cần có trước
+
+- Hai con trỏ đọc / ghi trên cùng một mảng: [26. Remove Duplicates from Sorted Array](#p0026), [27. Remove Element](#p0027).
+- Biến thể giữ tối đa hai lần: [80. Remove Duplicates from Sorted Array II](#p0080).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 1, 1, 2, 2, 3]`, `k = 2`:
+
+```mermaid
+flowchart TD
+    A["x = 1, w = 0: w < k, ghi<br/>giữ: 1"] --> B["x = 1, w = 1: w < k, ghi<br/>giữ: 1 1"]
+    B --> C["x = 1, w = 2: nums[0] = 1 bằng x<br/>bỏ qua"]
+    C --> D["x = 2, w = 2: nums[0] = 1 khác x, ghi<br/>giữ: 1 1 2"]
+    D --> E["x = 2, w = 3: nums[1] = 1 khác x, ghi<br/>giữ: 1 1 2 2"]
+    E --> F["x = 3, w = 4: nums[2] = 2 khác x, ghi<br/>giữ: 1 1 2 2 3"]
+```
+
+Quyết định cho mỗi phần tử:
+
+```mermaid
+flowchart LR
+    X["Đọc x"] --> Q{"w < k hoặc<br/>nums[w - k] khác x?"}
+    Q -- "Đúng" --> G["nums[w] = x, w tăng 1"]
+    Q -- "Sai" --> H["Bỏ qua x"]
+```
+
+Lưu ý: việc ghi đè `nums[w]` không làm hỏng phép so sánh sau này, vì ta luôn so sánh với phần **đã giữ** (chỉ số nhỏ hơn `w`), không phải với mảng gốc.
+
+### Các bước giải
+
+1. Đặt `w = 0`.
+2. Với mỗi `x` trong mảng: nếu `w < k` hoặc `nums[w - k] != x` thì gán `nums[w] = x` và tăng `w`.
+3. Trả về `w` phần tử đầu.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử được đọc một lần.
+- **Bộ nhớ:** O(1) ngoài mảng trả về.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **con trỏ ghi** dùng được cho mọi bài "lọc tại chỗ" trên mảng: đọc tuần tự, chỉ ghi phần tử được giữ.
+- Khi dữ liệu đã sắp xếp, câu hỏi "giá trị này đã xuất hiện bao nhiêu lần" thường trả lời được bằng cách nhìn **ngược lại một khoảng cố định**, không cần bảng băm.
+- Cẩn thận chỉ số âm: kiểm tra `w < k` trước khi đọc `nums[w - k]`.
+
+### Bài nâng cao gợi ý
+
+- [80. Remove Duplicates from Sorted Array II](#p0080): trường hợp riêng `k = 2`, nền tảng của mẹo so với phần tử cách `k` ô.
+- [283. Move Zeroes](#p0283): cùng kỹ thuật con trỏ ghi, giữ thứ tự phần tử.
+- [1089. Duplicate Zeros](#p1089): thao tác tại chỗ trên mảng nhưng phải ghi từ phải sang trái.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p3983"></a>3983. Subsequence After One Replacement
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/subsequence-after-one-replacement/) · [Lời giải 4 ngôn ngữ](../../medium/3983-subsequence-after-one-replacement/)
+
+### Bài toán hỏi gì
+
+Được đổi tối đa một ký tự của `s` thành chữ cái bất kỳ. Hỏi có thể làm cho `s` trở thành dãy con của `t` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử đổi từng vị trí thành từng chữ cái rồi kiểm tra dãy con: O(26 · m · (m + n)), quá chậm.
+- **Quan sát 1:** ký tự bị đổi khớp được với **bất kỳ** ký tự nào, nên chọn chữ cái nào không quan trọng. Câu hỏi chỉ là: đổi ở vị trí `i` thì có còn một ô trống trong `t` để đặt nó không?
+- **Quan sát 2:** đổi `s[i]` nghĩa là `s[:i]` phải khớp được ở một đoạn đầu của `t`, `s[i+1:]` khớp được ở một đoạn cuối, và giữa hai đoạn còn ít nhất một ô. Muốn khoảng giữa rộng nhất, hãy khớp `s[:i]` **sớm nhất có thể** (tham lam từ trái) và `s[i+1:]` **muộn nhất có thể** (tham lam từ phải).
+- **Câu hỏi mở khóa:** tính sẵn hai mảng một lần: `pre[i]` là ô trống đầu tiên sau khi khớp tham lam `s[:i]` từ trái; `suf[i]` là vị trí bắt đầu khi khớp tham lam `s[i:]` từ phải. Khi đó vị trí `i` dùng được khi và chỉ khi `pre[i] < suf[i + 1]` và `pre[i]` là ô có thật. Kiểm tra mọi `i` trong O(m).
+- Nếu `s` đã là dãy con của `t` thì không cần đổi. Nếu `s` dài hơn `t` thì không bao giờ được.
+- Đây là mẫu **tiền tố/hậu tố tham lam** rất hay gặp khi được "sửa một chỗ".
+
+### Kiến thức cần có trước
+
+- [392. Is Subsequence](#p0392): kiểm tra dãy con bằng hai con trỏ.
+- Tính chất của khớp tham lam: khớp sớm nhất từ trái (muộn nhất từ phải) để lại nhiều chỗ nhất cho phần còn lại.
+- Mẫu mảng tiền tố + hậu tố để "bỏ một phần tử".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "cat"`, `t = "chat"`: thử đổi `s[1]`.
+
+```mermaid
+flowchart LR
+    P["pre[1] = 1<br/>'c' khớp t[0]"] --> G["Khoảng trống:<br/>các ô 1..2 ('h', 'a')"]
+    S["suf[2] = 3<br/>'t' khớp t[3]"] --> G
+    G --> C{"pre[1] < suf[2]?<br/>1 < 3"}
+    C -- "Đúng" --> OK(["true: đổi 'a' thành 'h'"])
+```
+
+Toàn bộ thuật toán:
+
+```mermaid
+flowchart TD
+    A{"len(s) > len(t)?"} -- "Có" --> F(["false"])
+    A -- "Không" --> B["Tính pre bằng hai con trỏ từ trái"]
+    B --> C{"pre[m] hợp lệ?"}
+    C -- "Có" --> T(["true, không cần đổi"])
+    C -- "Không" --> D["Tính suf bằng hai con trỏ từ phải"]
+    D --> E{"Có i với pre[i] < n<br/>và suf[i+1] > pre[i]?"}
+    E -- "Có" --> T2(["true"])
+    E -- "Không" --> F2(["false"])
+```
+
+### Các bước giải
+
+1. Nếu `len(s) > len(t)`, trả về false.
+2. Tính `pre` (giá trị `n + 1` cho tiền tố không khớp được); nếu `pre[m] ≤ n`, trả về true.
+3. Tính `suf` với `suf[m] = n` (giá trị -1 cho hậu tố không khớp được).
+4. Với mỗi `i`, nếu `pre[i] < n` và `suf[i + 1] > pre[i]`, trả về true; hết vòng trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m + n), mỗi lượt quét đi qua `t` một lần.
+- **Bộ nhớ:** O(m) cho hai mảng.
+
+### Sau bài này bạn nên biết
+
+- "Được sửa/bỏ đúng một phần tử" → tính sẵn kết quả cho mọi tiền tố và mọi hậu tố, rồi ghép tại điểm sửa.
+- Khớp tham lam sớm nhất (trái) và muộn nhất (phải) cho khoảng trống lớn nhất ở giữa.
+- Cẩn thận dùng giá trị canh (`n + 1`, `-1`) để biểu diễn "không khớp được" và tránh truy cập ngoài mảng.
+
+### Bài nâng cao gợi ý
+
+- [392. Is Subsequence](#p0392): nền tảng hai con trỏ.
+- [2565. Subsequence With the Minimum Score](#p2565): xóa một đoạn của `t` để thành dãy con, dùng đúng cặp mảng tiền tố/hậu tố.
+- [3302. Find the Lexicographically Smallest Valid Sequence](#p3302): cho phép sai khác tối đa một ký tự, thêm yêu cầu nhỏ nhất theo thứ tự từ điển.
+- [2825. Make String a Subsequence Using Cyclic Increments](#p2825): biến thể dãy con với phép biến đổi ký tự.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
+
+---
+
+## <a id="p3992"></a>3992. Rearrange String to Avoid Character Pair
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-string-to-avoid-character-pair/) · [Lời giải 4 ngôn ngữ](../../easy/3992-rearrange-string-to-avoid-character-pair/)
+
+### Bài toán hỏi gì
+
+Sắp xếp lại các chữ cái của chuỗi `s` sao cho mọi chữ `y` đứng trước mọi chữ `x`. Trả về một cách sắp xếp hợp lệ bất kỳ.
+
+### Cách nghĩ
+
+- Không cần thử hoán vị nào cả: điều kiện chỉ ràng buộc vị trí tương đối giữa hai loại chữ cái.
+- Cách đơn giản nhất để chắc chắn "mọi `y` trước mọi `x`": dồn **tất cả `y` lên đầu**, **tất cả `x` xuống cuối**, các chữ còn lại ở giữa theo thứ tự cũ.
+- Nếu `x` hoặc `y` không có trong chuỗi, điều kiện tự thỏa; cách làm trên vẫn đúng.
+- Vì có nhiều đáp án, bộ test kiểm tra **tính chất** (bằng bộ kiểm tra `respectsOrder` với thứ tự `y` rồi `x`) chứ không so với một chuỗi cố định.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi và nối chuỗi.
+- Ý tưởng phân loại thành ba nhóm như bài [75. Sort Colors](#p0075).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "dcab"`, `x = 'd'`, `y = 'b'`:
+
+```mermaid
+flowchart LR
+    S["s = d c a b"] --> Y["nhóm y: b"]
+    S --> M["nhóm giữa: c a"]
+    S --> X["nhóm x: d"]
+    Y --> R(["b + ca + d = bcad"])
+    M --> R
+    X --> R
+```
+
+### Các bước giải
+
+1. Duyệt `s`, đưa mỗi chữ vào một trong ba nhóm: bằng `y`, bằng `x`, hoặc còn lại.
+2. Nối ba nhóm theo thứ tự `y`, còn lại, `x`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc "mọi A trước mọi B" được thỏa ngay khi đặt A ở đầu và B ở cuối; phần còn lại tự do.
+- Khi đề chấp nhận nhiều đáp án, hãy nghĩ cách xây dựng đơn giản nhất thay vì tìm "đáp án đẹp".
+
+### Bài nâng cao gợi ý
+
+- [791. Custom Sort String](01-mang-va-bang-bam.md#p0791): tổng quát hơn, cả một thứ tự ưu tiên cho nhiều chữ cái.
+- [75. Sort Colors](#p0075): phân hoạch ba nhóm tại chỗ bằng ba con trỏ.
+- [2938. Separate Black and White Balls](#p2938): cùng ý "dồn một loại về một phía", nhưng đếm số lần đổi chỗ kề nhau.
+
+### Bài liên quan (cùng tag)
+
+- [522. Longest Uncommon Subsequence II](#p0522) (Sorting, String, Two Pointers)
+- [524. Longest Word in Dictionary through Deleting](#p0524) (Sorting, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Sorting, String, Two Pointers)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [15. 3Sum](#p0015) (Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Sorting, Two Pointers)
+
+---
+
+## <a id="p3998"></a>3998. Transform Binary String Using Subsequence Sort
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/transform-binary-string-using-subsequence-sort/) · [Lời giải 4 ngôn ngữ](../../medium/3998-transform-binary-string-using-subsequence-sort/)
+
+### Bài toán hỏi gì
+
+Từ chuỗi nhị phân `s`, ta được chọn một dãy con bất kỳ và sắp xếp nó tăng dần, lặp lại tùy ý. Với mỗi mẫu gồm `0`, `1` và `?` (mỗi `?` thay được bằng `0` hoặc `1`), hỏi có cách điền nào để chuỗi thu được đạt tới được từ `s` hay không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách điền `?` và tìm kiếm mọi chuỗi đạt được: hàm mũ.
+- **Hiểu thao tác:** sắp xếp một dãy con bit chỉ đẩy các bit `1` sang **phải** qua các bit `0`. Ngược lại, đổi một `1` với một `0` nằm sau nó chính là sắp xếp dãy con gồm hai vị trí đó. Vậy tập chuỗi đạt được là: **cùng số bit 1**, và mỗi bit 1 chỉ dịch sang phải.
+- **Phát biểu bằng tiền tố:** ghép các bit 1 theo thứ tự, điều kiện trên tương đương "với mọi độ dài tiền tố, chuỗi đích có số bit 1 **không nhiều hơn** `s`".
+- **Xử lý `?`:** tổng số bit 1 cố định nên số `?` phải thành `1` cũng cố định (`need`). Đặt chúng vào đâu? Đặt vào **các `?` cuối cùng** làm số bit 1 của mọi tiền tố nhỏ nhất **cùng lúc**. Nếu cách này còn vi phạm thì mọi cách khác cũng vi phạm.
+- Mỗi mẫu kiểm tra trong O(n), tổng 2000 x 2000 = 4·10^6 bước.
+
+### Kiến thức cần có trước
+
+- Mô tả tập trạng thái đạt được qua một **bất biến** và một **thứ tự trội** (dominance) trên tiền tố.
+- Lập luận tham lam "đặt muộn nhất" để thỏa đồng thời mọi ràng buộc tiền tố.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "1100"` và mẫu `"1?1?"`: `s` có 2 bit 1, mẫu đã có 2 bit 1 cố định nên cả hai `?` thành 0, được `"1010"`:
+
+```mermaid
+flowchart LR
+    P1["tiền tố 1: đích 1, s 1<br/>được"] --> P2["tiền tố 2: đích 1, s 2<br/>được"]
+    P2 --> P3["tiền tố 3: đích 2, s 2<br/>được"]
+    P3 --> P4["tiền tố 4: đích 2, s 2<br/>được"]
+    P4 --> R(["true"])
+```
+
+Quy trình kiểm tra một mẫu:
+
+```mermaid
+flowchart TD
+    A["Đếm bit 1 cố định và số dấu ?"] --> B["need = (số 1 của s) - (số 1 cố định)"]
+    B --> Q{"0 ≤ need ≤ số dấu ?"}
+    Q -- "Không" --> F(["false"])
+    Q -- "Có" --> C["Các ? đầu thành 0,<br/>need dấu ? cuối thành 1"]
+    C --> D{"Mọi tiền tố: số 1 của đích ≤ số 1 của s?"}
+    D -- "Có" --> T(["true"])
+    D -- "Không" --> F
+```
+
+### Các bước giải
+
+1. Tính số bit 1 theo tiền tố của `s` và tổng `ones`.
+2. Với mỗi mẫu, tính `need = ones - (số 1 cố định)`; loại nếu âm hoặc lớn hơn số `?`.
+3. Duyệt mẫu: `free - need` dấu `?` đầu tiên thành 0, các `?` còn lại thành 1, giữ số bit 1 đã gặp.
+4. Nếu tại vị trí nào số bit 1 vượt tiền tố tương ứng của `s` thì trả `false`, ngược lại `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·|strs|).
+- **Bộ nhớ:** O(n) cho mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Nhiều thao tác "sắp xếp đoạn/dãy con" quy về **di chuyển phần tử theo một chiều**; hãy mô tả trạng thái đạt được bằng điều kiện trên tiền tố.
+- Khi có nhiều ràng buộc tiền tố cùng hướng, một lựa chọn tham lam (đặt `1` muộn nhất) có thể tối ưu tất cả cùng lúc.
+- Đừng quên kiểm tra bất biến tổng (số bit 1) trước.
+
+### Bài nâng cao gợi ý
+
+- [1585. Check If String Is Transformable With Substring Sort Operations](#p1585): cùng ý tưởng với chữ số 0-9, cần hàng đợi theo từng chữ số.
+- [2337. Move Pieces to Obtain a String](#p2337): quân chỉ dịch một chiều, kiểm tra bằng ghép cặp theo thứ tự.
+- [777. Swap Adjacent in LR String](#p0777): phiên bản tương tự với hai loại quân di chuyển ngược chiều.
+
+### Bài liên quan (cùng tag)
+
+- [942. DI String Match](#p0942) (Array, Greedy, String, Two Pointers)
+- [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
+- [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, String)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Two Pointers)
+- [455. Assign Cookies](#p0455) (Array, Greedy, Two Pointers)
+- [522. Longest Uncommon Subsequence II](#p0522) (Array, String, Two Pointers)
+
+---
+
+## <a id="p3999"></a>3999. Minimum Number of String Groups Through Transformations
+
+**Độ khó:** Khó · **Tag:** Hash Table, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-string-groups-through-transformations/) · [Lời giải 4 ngôn ngữ](../../hard/3999-minimum-number-of-string-groups-through-transformations/)
+
+### Bài toán hỏi gì
+
+Một phép biến đổi xoay vòng các ký tự ở vị trí chẵn với nhau và, độc lập, các ký tự ở vị trí lẻ với nhau. Hai chuỗi tương đương nếu một phép biến đổi đưa chuỗi này thành chuỗi kia. Chia danh sách từ thành ít nhóm nhất sao cho trong mỗi nhóm mọi cặp đều tương đương.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so từng cặp từ, mỗi lần thử mọi độ xoay: quá chậm với 10^5 từ.
+- **Câu hỏi then chốt:** "tương đương" có phải quan hệ tương đương (phản xạ, đối xứng, bắc cầu) không? Các phép xoay vòng tạo thành một **nhóm**: xoay 0 là giữ nguyên, xoay ngược lại được, và hai lần xoay gộp thành một lần xoay. Vậy có, và số nhóm ít nhất chính là **số lớp tương đương**.
+- **Đặt tên cho mỗi lớp:** chuẩn hóa mỗi từ về một khóa duy nhất. Với phần chẵn và phần lẻ, lấy **phép xoay nhỏ nhất theo thứ tự từ điển**. Hai từ tương đương khi và chỉ khi cả hai khóa con trùng nhau. Ghép `chẵn | lẻ` và đếm số khóa khác nhau bằng tập băm.
+- Tìm phép xoay nhỏ nhất trong O(n) bằng thuật toán **hai ứng viên**: so hai điểm bắt đầu `i`, `j` từng ký tự; khi khác nhau sau `k` ký tự bằng nhau, ứng viên lớn hơn cùng `k` điểm sau nó bị loại.
+
+### Kiến thức cần có trước
+
+- Gom nhóm bằng khóa chuẩn hóa: [49. Group Anagrams](01-mang-va-bang-bam.md#p0049).
+- Xoay chuỗi và kiểm tra một chuỗi là phép xoay của chuỗi khác.
+- Tách chỉ số chẵn/lẻ của chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Với `"ntgwz"` và `"zwntg"`:
+
+```mermaid
+flowchart LR
+    W1["ntgwz"] --> E1["chẵn: ngz → xoay nhỏ nhất gzn"]
+    W1 --> O1["lẻ: tw → tw"]
+    W2["zwntg"] --> E2["chẵn: zng → gzn"]
+    W2 --> O2["lẻ: wt → tw"]
+    E1 --> K(["Cùng khóa gzn|tw: một nhóm"])
+    O1 --> K
+    E2 --> K
+    O2 --> K
+```
+
+Thuật toán xoay nhỏ nhất (hai ứng viên):
+
+```mermaid
+flowchart TD
+    S["i = 0, j = 1, k = 0"] --> C{"s[i+k] so với s[j+k]"}
+    C -- "bằng" --> INC["k = k + 1"]
+    INC --> C
+    C -- "s[i+k] lớn hơn" --> MI["i = i + k + 1, k = 0"]
+    C -- "s[j+k] lớn hơn" --> MJ["j = j + k + 1, k = 0"]
+    MI --> EQ{"i = j?"}
+    MJ --> EQ
+    EQ -- "Có" --> BUMP["j = j + 1"]
+    EQ -- "Không" --> C
+    BUMP --> C
+```
+
+Dừng khi `i`, `j` hoặc `k` chạm độ dài; điểm bắt đầu tốt nhất là `min(i, j)`.
+
+### Các bước giải
+
+1. Với mỗi từ, tách thành phần ở chỉ số chẵn và phần ở chỉ số lẻ.
+2. Đổi mỗi phần thành phép xoay nhỏ nhất của nó.
+3. Thêm khóa `chẵn + "|" + lẻ` vào một tập băm.
+4. Trả về kích thước tập.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài), mỗi từ xử lý tuyến tính.
+- **Bộ nhớ:** O(tổng độ dài) cho các khóa.
+
+### Sau bài này bạn nên biết
+
+- Bài "chia thành ít nhóm nhất mà trong nhóm tương đương đôi một": trước tiên kiểm tra quan hệ có bắc cầu không; nếu có, chỉ cần đếm lớp.
+- **Chuẩn hóa về dạng chính tắc** (sắp xếp, xoay nhỏ nhất, đảo nhỏ nhất...) biến so sánh cặp thành tra cứu băm.
+- Phép xoay nhỏ nhất tìm được trong O(n), không cần thử mọi phép xoay O(n²).
+- Ký tự ngăn cách trong khóa giúp phân biệt độ dài các phần.
+
+### Bài nâng cao gợi ý
+
+- [893. Groups of Special-Equivalent Strings](01-mang-va-bang-bam.md#p0893): rất gần: chẵn/lẻ được hoán vị tùy ý, khóa là hai phần đã sắp xếp.
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049): khuôn gom nhóm bằng khóa chuẩn hóa.
+- [796. Rotate String](04-xu-ly-chuoi.md#p0796): kiểm tra hai chuỗi có là phép xoay của nhau.
+- [899. Orderly Queue](04-xu-ly-chuoi.md#p0899): khi chỉ được xoay, đáp án là phép xoay nhỏ nhất.
+
+### Bài liên quan (cùng tag)
+
+- [522. Longest Uncommon Subsequence II](#p0522) (Hash Table, String, Two Pointers)
+- [567. Permutation in String](03-cua-so-truot.md#p0567) (Hash Table, String, Two Pointers)
+- [763. Partition Labels](11-tham-lam.md#p0763) (Hash Table, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Hash Table, String, Two Pointers)
+- [2014. Longest Subsequence Repeated k Times](04-xu-ly-chuoi.md#p2014) (Hash Table, String, Two Pointers)
+- [3316. Find Maximum Removals From Source String](#p3316) (Hash Table, String, Two Pointers)

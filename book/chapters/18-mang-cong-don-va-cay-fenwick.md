@@ -160,6 +160,10 @@ flowchart TD
 | 3762 | [Minimum Operations to Equalize Subarrays](#p3762) | Khó | Persistent segment tree for range median |
 | 3768 | [Minimum Inversion Count in Subarrays of Fixed Length](#p3768) | Khó | Sliding window with a Fenwick tree over value ranks |
 | 3777 | [Minimum Deletions to Make Alternating Substring](#p3777) | Khó | Fenwick tree over equal adjacent pairs |
+| 3862 | [Find the Smallest Balanced Index](#p3862) | Trung bình | Prefix sum against a clamped suffix product |
+| 3903 | [Smallest Stable Index I](#p3903) | Dễ | Prefix maximum and suffix minimum |
+| 3904 | [Smallest Stable Index II](#p3904) | Trung bình | Prefix maximum and suffix minimum |
+| 3943 | [Number of Pairs After Increment](#p3943) | Khó | Sqrt decomposition with per-block hash counts and lazy add |
 
 ---
 
@@ -5511,10 +5515,10 @@ Chú ý bước `8`: phần tử trước nó phải trong `[5, 7]`, nên chỉ 
 
 - [918. Maximum Sum Circular Subarray](10-quy-hoach-dong.md#p0918) (Array, Divide and Conquer, Dynamic Programming, Monotonic Queue, Queue)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Monotonic Queue, Queue, Segment Tree)
+- [3826. Minimum Partition Score](10-quy-hoach-dong.md#p3826) (Array, Divide and Conquer, Dynamic Programming, Monotonic Queue, Queue)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
-- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
 
 ---
 
@@ -9015,12 +9019,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3841. Palindromic Path Queries in a Tree](13-cay-nhi-phan.md#p3841) (Array, Binary Indexed Tree, Depth-First Search, Segment Tree, Tree)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree)
 - [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Segment Tree)
 - [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Segment Tree)
 - [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Segment Tree)
 - [406. Queue Reconstruction by Height](11-tham-lam.md#p0406) (Array, Binary Indexed Tree, Segment Tree)
-- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Segment Tree)
 
 ---
 
@@ -9101,7 +9105,7 @@ flowchart LR
 - [3569. Maximize Count of Distinct Primes After Split](#p3569) (Array, Math, Segment Tree)
 - [3605. Minimum Stability Factor of Array](08-tim-kiem-nhi-phan.md#p3605) (Array, Math, Segment Tree)
 - [3762. Minimum Operations to Equalize Subarrays](#p3762) (Array, Math, Segment Tree)
-- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [3901. Good Subsequence Queries](05-toan-va-bit.md#p3901) (Array, Math, Segment Tree)
 
 ---
 
@@ -10338,4 +10342,330 @@ flowchart TD
 - [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Segment Tree, String)
 - [3292. Minimum Number of Valid Strings to Form Target II](04-xu-ly-chuoi.md#p3292) (Segment Tree, String)
 - [3501. Maximize Active Section with Trade II](#p3501) (Segment Tree, String)
-- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [3841. Palindromic Path Queries in a Tree](13-cay-nhi-phan.md#p3841) (Segment Tree, String)
+
+---
+
+## <a id="p3862"></a>3862. Find the Smallest Balanced Index
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-smallest-balanced-index/) · [Lời giải 4 ngôn ngữ](../../medium/3862-find-the-smallest-balanced-index/)
+
+### Bài toán hỏi gì
+
+Một chỉ số là "cân bằng" khi tổng các phần tử bên trái nó bằng tích các phần tử bên phải nó (bên trái rỗng có tổng 0, bên phải rỗng có tích 1). Trả về chỉ số cân bằng nhỏ nhất, hoặc `-1`. Mọi phần tử đều dương.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi chỉ số, tính lại tổng trái và tích phải: O(n²).
+- **Mẫu quen thuộc:** đại lượng "bên trái" và "bên phải" của mỗi chỉ số được tính trước bằng **tiền tố** và **hậu tố**. Tổng trái tăng dần khi đi từ trái; tích phải tính trước từ phải sang.
+- **Vấn đề thật sự là độ lớn:** tích của tới 10^5 số cỡ 10^9 là một số khổng lồ, tràn mọi kiểu số nguyên.
+- **Câu hỏi mở khóa:** ta có cần biết tích chính xác không? Tổng trái không bao giờ vượt `10^5 · 10^9 = 10^14`. Một tích lớn hơn ngưỡng đó **không thể** bằng tổng trái. Vậy chỉ cần biết tích chính xác khi nó nhỏ, còn lớn thì chỉ cần biết "lớn quá".
+- **Kẹp giá trị (clamp):** chọn `CAP = 10^15`; khi tích sắp vượt `CAP` thì lưu `CAP + 1`. Vì mọi phần tử ≥ 1, tích hậu tố chỉ tăng khi đi sang trái, nên một khi đã "quá lớn" thì mọi chỉ số bên trái cũng vậy. Kiểm tra `suffix > CAP / nums[i]` **trước khi nhân** để tránh tràn số (C#) và mất chính xác (JavaScript, giới hạn 2^53).
+
+### Kiến thức cần có trước
+
+- Mảng tiền tố và hậu tố, như [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238).
+- Bài chỉ số cân bằng theo tổng: [724. Find Pivot Index](#p0724).
+- Giới hạn số nguyên: 64-bit trong C#, số an toàn 2^53 trong JavaScript.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 8, 2, 2, 5]`: tích hậu tố `suffix[i+1]` (tích các phần tử sau `i`) và tổng trái tại mỗi chỉ số.
+
+```mermaid
+flowchart LR
+    I0["i = 0<br/>trái 0, phải 160"] --> I1["i = 1<br/>trái 2, phải 20"]
+    I1 --> I2["i = 2<br/>trái 10, phải 10"]
+    I2 --> R(["Bằng nhau: trả về 2"])
+```
+
+Cách tính tích hậu tố có kẹp:
+
+```mermaid
+flowchart TD
+    S["suffix[n] = 1, i = n - 1"] --> Q{"suffix[i+1] > CAP / nums[i]?"}
+    Q -- "Có" --> C["suffix[i] = CAP + 1<br/>(quá lớn, không thể khớp)"]
+    Q -- "Không" --> M["suffix[i] = suffix[i+1] · nums[i]"]
+    C --> N["i = i - 1"]
+    M --> N
+    N --> S2{"i >= 0?"}
+    S2 -- "Có" --> Q
+    S2 -- "Không" --> D(["Xong, quét tổng trái từ đầu"])
+```
+
+### Các bước giải
+
+1. Tính `suffix[i]` từ phải sang trái, kẹp ở `CAP + 1` khi sắp vượt `CAP`.
+2. `left = 0`; duyệt `i` từ 0: nếu `left == suffix[i + 1]` thì trả về `i`; ngược lại `left += nums[i]`.
+3. Không tìm thấy thì trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt duyệt.
+- **Bộ nhớ:** O(n) cho mảng hậu tố.
+
+### Sau bài này bạn nên biết
+
+- Khi một đại lượng có thể bùng nổ, hỏi "ta có cần giá trị chính xác không?". Thường chỉ cần biết nó vượt một ngưỡng nào đó.
+- Kẹp giá trị chỉ đúng khi đại lượng **đơn điệu** theo hướng duyệt; ở đây nhờ mọi phần tử ≥ 1.
+- Luôn kiểm tra tràn số **trước** phép nhân bằng phép chia ngược, không phải sau.
+- Chú ý quy ước rỗng: tổng rỗng là 0, tích rỗng là 1; mảng một phần tử cho `0 ≠ 1` nên trả về `-1`.
+
+### Bài nâng cao gợi ý
+
+- [724. Find Pivot Index](#p0724): chỉ số cân bằng với tổng hai phía, bản cơ bản của bài này.
+- [1991. Find the Middle Index in Array](#p1991): cùng ý tưởng tổng trái bằng tổng phải.
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238): kết hợp tích tiền tố và tích hậu tố.
+- [2270. Number of Ways to Split Array](#p2270): so sánh tổng tiền tố với tổng hậu tố, chú ý tràn số.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p3903"></a>3903. Smallest Stable Index I
+
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-stable-index-i/) · [Lời giải 4 ngôn ngữ](../../easy/3903-smallest-stable-index-i/)
+
+### Bài toán hỏi gì
+
+Với mỗi chỉ số `i`, lấy giá trị lớn nhất của đoạn từ đầu mảng đến `i` trừ đi giá trị nhỏ nhất của đoạn từ `i` đến cuối mảng. Tìm chỉ số đầu tiên mà hiệu này không vượt quá `k`, nếu không có thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `i`, quét lại cả phần bên trái để tìm max và cả phần bên phải để tìm min. Mỗi chỉ số tốn O(n), tổng O(n²). Với n ≤ 100 thì vẫn chạy được, nhưng đây là dịp tốt để học cách làm chuẩn.
+- **Câu hỏi mở khóa:** khi `i` dịch sang phải một bước, max của tiền tố thay đổi thế nào? Nó chỉ có thể giữ nguyên hoặc tăng lên bằng `nums[i]`. Vậy ta **mang theo** max khi đi, không cần quét lại.
+- Min của hậu tố thì "đi ngược chiều": nó dễ tính khi đi từ phải sang trái. Ta tính trước toàn bộ `suffixMin[i]` bằng một lượt quét ngược, rồi lượt quét xuôi chỉ việc tra.
+- Đây là mẫu **tiền tố / hậu tố**: mọi đại lượng kiểu "max/min/tổng của mọi thứ bên trái (hoặc bên phải)" đều tính được trong O(n) cho tất cả các vị trí.
+
+### Kiến thức cần có trước
+
+- Mảng, vòng lặp xuôi và ngược.
+- Ý tưởng mảng tiền tố (prefix): [42. Trapping Rain Water](02-hai-con-tro.md#p0042) dùng đúng cặp "max bên trái, max bên phải".
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [5, 0, 1, 4]`, `k = 3`:
+
+```mermaid
+flowchart LR
+    A["i = 0<br/>max trái 5, min phải 0<br/>hiệu 5 > 3"] --> B["i = 1<br/>5 - 0 = 5 > 3"]
+    B --> C["i = 2<br/>5 - 1 = 4 > 3"]
+    C --> D["i = 3<br/>5 - 4 = 1 ≤ 3"]
+    D --> R(["Trả về 3"])
+```
+
+Hai lượt quét chạy theo hai chiều ngược nhau:
+
+```mermaid
+flowchart TD
+    S["Mảng nums"] --> P1["Lượt 1: phải → trái<br/>suffixMin[i] = min(nums[i], suffixMin[i+1])"]
+    P1 --> P2["Lượt 2: trái → phải<br/>prefixMax = max(prefixMax, nums[i])"]
+    P2 --> Q{"prefixMax - suffixMin[i] ≤ k?"}
+    Q -- "Có" --> R(["Trả về i"])
+    Q -- "Không" --> P2
+```
+
+### Các bước giải
+
+1. Quét từ phải sang trái, lưu `suffixMin[i]` là giá trị nhỏ nhất của `nums[i..n-1]`.
+2. Quét từ trái sang phải, giữ `prefixMax` là giá trị lớn nhất của `nums[0..i]`.
+3. Gặp chỉ số đầu tiên có `prefixMax - suffixMin[i] ≤ k` thì trả về nó.
+4. Hết vòng lặp mà không gặp thì trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), hai lượt quét.
+- **Bộ nhớ:** O(n) cho mảng `suffixMin`.
+
+### Sau bài này bạn nên biết
+
+- Max/min của tiền tố và hậu tố là công cụ cơ bản để trả lời "so với mọi thứ bên trái/bên phải" trong O(1) mỗi vị trí.
+- Đại lượng tiền tố tính "trong lúc đi", đại lượng hậu tố tính trước bằng lượt ngược.
+- Chú ý cả hai đoạn đều **chứa** `nums[i]`, nên hiệu luôn ≥ 0.
+- Bài phiên bản lớn hơn [3904. Smallest Stable Index II](#p3904) dùng y hệt lời giải này, vì nó vốn đã O(n).
+
+### Bài nâng cao gợi ý
+
+- [3904. Smallest Stable Index II](#p3904): cùng bài với n tới 10^5, buộc phải dùng cách O(n).
+- [915. Partition Array into Disjoint Intervals](#p0915): so max bên trái với min bên phải để tìm điểm cắt.
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): đếm các điểm cắt mà max bên trái không vượt min bên phải.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): kết hợp max tiền tố và max hậu tố để tính lượng nước.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p3904"></a>3904. Smallest Stable Index II
+
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-stable-index-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3904-smallest-stable-index-ii/)
+
+### Bài toán hỏi gì
+
+Giống hệt [3903. Smallest Stable Index I](#p3903) nhưng mảng dài tới 10^5 phần tử: với mỗi chỉ số `i`, lấy max của `nums[0..i]` trừ min của `nums[i..n-1]`, tìm chỉ số nhỏ nhất có hiệu không vượt quá `k`, hoặc `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ O(n²)** (quét lại hai phía cho mỗi `i`) giờ cần khoảng 10^10 phép tính, quá chậm.
+- **Quan sát:** khi đi từ trái sang phải, max của tiền tố chỉ tăng hoặc giữ nguyên, nên cập nhật được trong O(1). Min của hậu tố thì dễ cập nhật khi đi từ phải sang trái, nên ta tính trước cho mọi vị trí.
+- Vậy chỉ cần hai lượt quét, mỗi lượt O(n). Đây là ví dụ điển hình cho việc "phiên bản II" của một bài Easy chỉ khác ở giới hạn, và lời giải tiền tố/hậu tố đã đủ cho cả hai.
+- Một câu hỏi tự nhiên: có thể dừng sớm hoặc tìm nhị phân không? Hiệu `prefixMax - suffixMin[i]` **không đơn điệu** theo `i` (max trái tăng, min phải cũng tăng), nên không tìm nhị phân được; nhưng quét tuyến tính đã là tối ưu.
+
+### Kiến thức cần có trước
+
+- Mảng max tiền tố, min hậu tố: [3903. Smallest Stable Index I](#p3903).
+- Kỹ năng ước lượng độ phức tạp theo giới hạn đầu vào (n = 10^5 thì cần O(n) hoặc O(n log n)).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [3, 2, 1]`, `k = 1`: min hậu tố là `[1, 1, 1]`, max tiền tố là `[3, 3, 3]`, hiệu luôn là 2.
+
+```mermaid
+flowchart LR
+    A["suffixMin = [1, 1, 1]"] --> B["i = 0: 3 - 1 = 2"]
+    B --> C["i = 1: 3 - 1 = 2"]
+    C --> D["i = 2: 3 - 1 = 2"]
+    D --> R(["Không có chỉ số nào ≤ 1<br/>trả về -1"])
+```
+
+Vì sao không tìm nhị phân được: cả hai đại lượng cùng tăng theo `i`, hiệu của chúng có thể lên xuống tùy ý.
+
+```mermaid
+flowchart TD
+    I["i tăng"] --> M["prefixMax không giảm"]
+    I --> N["suffixMin không giảm"]
+    M --> H{"Hiệu = prefixMax - suffixMin"}
+    N --> H
+    H --> X["Có thể tăng hoặc giảm<br/>không đơn điệu"]
+    X --> L["Quét tuyến tính O(n)"]
+```
+
+### Các bước giải
+
+1. Lượt ngược: `suffixMin[i] = min(nums[i], suffixMin[i+1])`.
+2. Lượt xuôi: cập nhật `prefixMax`, kiểm tra `prefixMax - suffixMin[i] ≤ k`.
+3. Trả về chỉ số đầu tiên thỏa, hoặc `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho `suffixMin` (có thể bỏ nếu chấp nhận dùng thêm cấu trúc khác, nhưng không cần).
+
+### Sau bài này bạn nên biết
+
+- Đọc giới hạn trước khi chọn thuật toán: cùng một đề, n = 100 cho phép O(n²), n = 10^5 thì không.
+- Trước khi nghĩ tới tìm nhị phân, hãy kiểm tra đại lượng có đơn điệu không.
+- Giá trị tới 10^9 nên hiệu vẫn nằm trong `int`, nhưng trong C# so sánh qua `long` cho an toàn là thói quen tốt.
+
+### Bài nâng cao gợi ý
+
+- [768. Max Chunks To Make Sorted II](07-ngan-xep.md#p0768): max tiền tố so với min hậu tố khi có giá trị trùng.
+- [2909. Minimum Sum of Mountain Triplets II](#p2909): min tiền tố và min hậu tố để chọn bộ ba tốt nhất.
+- [2420. Find All Good Indices](10-quy-hoach-dong.md#p2420): tiền tố/hậu tố của độ dài đoạn đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
+- [303. Range Sum Query - Immutable](#p0303) (Array, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](#p0304) (Array, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Prefix Sum)
+
+---
+
+## <a id="p3943"></a>3943. Number of Pairs After Increment
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Divide and Conquer, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-pairs-after-increment/) · [Lời giải 4 ngôn ngữ](../../hard/3943-number-of-pairs-after-increment/)
+
+### Bài toán hỏi gì
+
+Có mảng `nums1` rất ngắn (tối đa 5 phần tử) và mảng `nums2` dài. Xử lý lần lượt hai loại truy vấn: cộng một giá trị vào mọi phần tử của một đoạn trong `nums2`, hoặc đếm số cặp chỉ số `(j, k)` với `nums1[j] + nums2[k]` bằng một tổng cho trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** cập nhật từng phần tử và đếm bằng cách duyệt cả `nums2` mỗi truy vấn: O(n·q) = 2.5·10^9, quá chậm.
+- **Tận dụng `nums1` nhỏ:** truy vấn đếm chỉ là hỏi "trong `nums2` có bao nhiêu phần tử bằng `tot - a`?" cho tối đa 5 giá trị `a` (nhân với số lần `a` xuất hiện). Vậy cần một cấu trúc trên `nums2` hỗ trợ: **cộng trên đoạn** và **đếm số phần tử bằng một giá trị**.
+- **Cây phân đoạn không hợp:** thông tin "đếm phần tử bằng x" không gộp được khi cả đoạn bị cộng thêm (mọi khóa đều dịch chuyển).
+- **Chia căn (sqrt decomposition):** chia mảng thành các khối khoảng `sqrt(n)` phần tử. Mỗi khối giữ một **giá trị cộng dồn lười** `lazy` và một **bảng băm đếm** các giá trị đã lưu (giá trị thật = giá trị lưu + `lazy`).
+  - Cập nhật: khối nằm trọn trong đoạn chỉ cần `lazy += val`, O(1). Tối đa hai khối bị cắt dở thì sửa từng phần tử, chuyển nó từ khóa cũ sang khóa mới trong bảng băm.
+  - Đếm giá trị `v`: ở khối `b` tra `v - lazy[b]` trong bảng băm, O(1).
+- Giá trị chỉ tăng và có thể vượt 2^31 sau nhiều lần cộng, nên C# dùng `long`.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất, và mẹo "đếm cặp có tổng cho trước": [1. Two Sum](01-mang-va-bang-bam.md#p0001).
+- Ý tưởng cập nhật lười (lazy) trên đoạn.
+- Chia căn: chia dữ liệu thành khối để cân bằng chi phí cập nhật và truy vấn.
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc khối và cách xử lý một truy vấn cộng:
+
+```mermaid
+flowchart LR
+    U["Cộng val vào đoạn x..y"] --> P1["Khối chứa x<br/>(cắt dở): sửa từng phần tử"]
+    U --> W["Các khối nằm trọn<br/>bên trong: lazy += val"]
+    U --> P2["Khối chứa y<br/>(cắt dở): sửa từng phần tử"]
+```
+
+Truy vấn đếm:
+
+```mermaid
+flowchart TD
+    Q["Đếm với tổng tot"] --> L["Duyệt từng khối b"]
+    L --> A["Với mỗi giá trị a khác nhau của nums1<br/>(trọng số w)"]
+    A --> F["cộng w x cnt_b[tot - a - lazy_b]"]
+    F --> L
+    L --> R(["Tổng là đáp án"])
+```
+
+Ví dụ 1: `nums1 = [1, 2]`, `nums2 = [3, 4]`. Truy vấn đếm 5: cần phần tử bằng 4 (cho `a = 1`) và bằng 3 (cho `a = 2`), mỗi loại một phần tử, được 2. Sau khi cộng 2 vào `nums2[0]` thì `nums2 = [5, 4]`, chỉ còn phần tử 4 khớp, được 1.
+
+### Các bước giải
+
+1. Chọn kích thước khối `size = max(1, floor(sqrt(n)))`, dựng bảng băm cho từng khối, `lazy = 0`.
+2. Gom `nums1` thành các cặp (giá trị, số lần).
+3. Truy vấn `[1, x, y, val]`: sửa từng phần tử ở hai khối biên, cộng `lazy` cho các khối ở giữa (nếu `x` và `y` cùng khối thì chỉ sửa từng phần tử).
+4. Truy vấn `[2, tot]`: tổng trên các khối và các giá trị `a` của `w(a) · cnt_b(tot - a - lazy_b)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q·sqrt(n)·d) với `d <= 5` số giá trị khác nhau của `nums1`.
+- **Bộ nhớ:** O(n) cho các bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Khi một mảng rất nhỏ, hãy **lặp trên mảng nhỏ** và đặt cấu trúc dữ liệu lên mảng lớn.
+- **Chia căn** là lựa chọn tự nhiên cho "cập nhật đoạn + hỏi đếm theo giá trị", những thứ cây phân đoạn khó gộp.
+- Mẹo `lazy` của khối: lưu giá trị "tương đối" và dịch khóa tra cứu thay vì dịch toàn bộ dữ liệu.
+- Khi xóa khóa có đếm bằng 0 khỏi bảng băm, bảng không phình to vô ích.
+- Chú ý tràn số: giá trị có thể tăng tới khoảng 5·10^9.
+
+### Bài nâng cao gợi ý
+
+- [1865. Finding Pairs With a Certain Sum](15-thiet-ke-cau-truc-du-lieu.md#p1865): phiên bản đơn giản hơn (cập nhật từng phần tử), cùng ý tưởng lặp trên mảng nhỏ và tra bảng băm của mảng lớn.
+- [307. Range Sum Query - Mutable](#p0307): cấu trúc dữ liệu cho cập nhật và truy vấn, có thể giải bằng chia căn.
+- [1. Two Sum](01-mang-va-bang-bam.md#p0001): nền tảng của việc đếm cặp có tổng cho trước bằng bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Divide and Conquer, Hash Table)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Divide and Conquer, Hash Table)
+- [3636. Threshold Majority Queries](15-thiet-ke-cau-truc-du-lieu.md#p3636) (Array, Counting, Divide and Conquer, Hash Table)
+- [3737. Count Subarrays With Majority Element I](#p3737) (Array, Counting, Divide and Conquer, Hash Table)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Divide and Conquer, Hash Table)
+- [106. Construct Binary Tree from Inorder and Postorder Traversal](13-cay-nhi-phan.md#p0106) (Array, Divide and Conquer, Hash Table)

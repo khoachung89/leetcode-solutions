@@ -271,6 +271,26 @@ flowchart TD
 | 3784 | [Minimum Deletion Cost to Make All Characters Equal](#p3784) | Trung bình | Total cost minus the largest per-character cost sum |
 | 3798 | [Largest Even Number](#p3798) | Dễ | Cut after the last even digit |
 | 3800 | [Minimum Cost to Make Two Binary Strings Equal](#p3800) | Trung bình | Greedy pairing of mismatch types |
+| 3813 | [Vowel-Consonant Score](#p3813) | Dễ | Count vowels and consonants, skipping digits and spaces |
+| 3816 | [Lexicographically Smallest String After Deleting Duplicate Characters](#p3816) | Khó | Monotonic stack that keeps one copy of each letter, then trims the tail |
+| 3838 | [Weighted Word Mapping](#p3838) | Dễ | Direct simulation with modular mapping |
+| 3844 | [Longest Almost-Palindromic Substring](#p3844) | Trung bình | Center expansion with one skip |
+| 3849 | [Maximum Bitwise XOR After Rearrangement](#p3849) | Trung bình | Greedy from the most significant bit |
+| 3853 | [Merge Close Characters](#p3853) | Trung bình | Direct simulation of the merge rule |
+| 3856 | [Trim Trailing Vowels](#p3856) | Dễ | Scan back from the end |
+| 3863 | [Minimum Operations to Sort a String](#p3863) | Trung bình | Case analysis on where the minimum and maximum characters sit |
+| 3864 | [Minimum Cost to Partition a Binary String](#p3864) | Khó | Divide and conquer over halves with prefix counts |
+| 3894 | [Traffic Signal Color](#p3894) | Dễ | Simple conditionals |
+| 3900 | [Longest Balanced Substring After One Swap](#p3900) | Trung bình | Prefix balance with position lists and binary search |
+| 3913 | [Sort Vowels by Frequency](#p3913) | Trung bình | Count, sort five keys, refill vowel slots |
+| 3921 | [Score Validator](#p3921) | Dễ | Direct simulation |
+| 3922 | [Minimum Flips to Make Binary String Coherent](#p3922) | Trung bình | Classify coherent strings into three shapes |
+| 3931 | [Check Adjacent Digit Differences](#p3931) | Dễ | Single pass over neighbours |
+| 3934 | [Smallest Unique Subarray](#p3934) | Khó | Binary search on length with double rolling hash |
+| 3955 | [Valid Binary Strings With Cost Limit](#p3955) | Trung bình | Backtracking with pruning on cost |
+| 3968 | [Maximum Manhattan Distance After All Moves](#p3968) | Trung bình | Count moves; every wildcard adds one unit |
+| 3986 | [Number of Elapsed Seconds Between Two Times](#p3986) | Dễ | Convert to seconds since midnight |
+| 3995 | [Minimum Cost to Convert String III](#p3995) | Khó | Prefix DP over non-overlapping rule applications |
 
 ---
 
@@ -3547,8 +3567,8 @@ Tổng cộng 6 tọa độ.
 - [1849. Splitting a String Into Descending Consecutive Values](09-quay-lui.md#p1849) (Backtracking, Enumeration, String)
 - [2014. Longest Subsequence Repeated k Times](#p2014) (Backtracking, Enumeration, String)
 - [3799. Word Squares II](09-quay-lui.md#p3799) (Backtracking, Enumeration, String)
+- [3955. Valid Binary Strings With Cost Limit](#p3955) (Backtracking, Enumeration, String)
 - [17. Letter Combinations of a Phone Number](09-quay-lui.md#p0017) (Backtracking, String)
-- [22. Generate Parentheses](09-quay-lui.md#p0022) (Backtracking, String)
 
 ---
 
@@ -11121,9 +11141,9 @@ Với `"leetcode"`, `k = 4`, cần 2 chữ `e`: khi gặp `'c'`, ta không đư�
 - [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Monotonic Stack, Stack, String)
 - [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, Monotonic Stack, Stack, String)
 - [1081. Smallest Subsequence of Distinct Characters](07-ngan-xep.md#p1081) (Greedy, Monotonic Stack, Stack, String)
+- [3816. Lexicographically Smallest String After Deleting Duplicate Characters](#p3816) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
-- [678. Valid Parenthesis String](07-ngan-xep.md#p0678) (Greedy, Stack, String)
 
 ---
 
@@ -14937,7 +14957,7 @@ Nếu thay ô cuối `lcp[3][3]` thành 3, bước dựng vẫn ra `abab`, nhưn
 - [2900. Longest Unequal Adjacent Groups Subsequence I](01-mang-va-bang-bam.md#p2900) (Array, Dynamic Programming, Greedy, String)
 - [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Array, Dynamic Programming, Greedy, String)
 - [3292. Minimum Number of Valid Strings to Form Target II](#p3292) (Array, Dynamic Programming, Greedy, String)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
+- [3952. Maximum Total Value of Covered Indices](10-quy-hoach-dong.md#p3952) (Array, Dynamic Programming, Greedy, String)
 
 ---
 
@@ -15641,8 +15661,8 @@ flowchart TD
 - [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Enumeration, Hash Table, Math, Number Theory)
 - [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Hash Table, Math, Number Theory, Prefix Sum)
 - [3556. Sum of Largest Prime Substrings](#p3556) (Hash Table, Math, Number Theory, String)
+- [3953. Maximum Score with Co-Prime Element](05-toan-va-bit.md#p3953) (Enumeration, Hash Table, Math, Number Theory)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
-- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math, String)
 
 ---
 
@@ -19196,3 +19216,1573 @@ flowchart TD
 - [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, String)
 - [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, String)
 - [420. Strong Password Checker](#p0420) (Greedy, String)
+
+---
+
+## <a id="p3813"></a>3813. Vowel-Consonant Score
+
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/vowel-consonant-score/) · [Lời giải 4 ngôn ngữ](../../easy/3813-vowel-consonant-score/)
+
+### Bài toán hỏi gì
+
+Chuỗi gồm chữ thường, chữ số và khoảng trắng. Đếm số nguyên âm `v` và số phụ âm `c`; điểm của chuỗi là `v` chia `c` lấy phần nguyên, hoặc 0 nếu không có phụ âm nào.
+
+### Cách nghĩ
+
+- Bài thuần mô phỏng: chỉ cần đếm hai loại rồi chia. Không có thuật toán "khó", nhưng có hai cái bẫy nhỏ.
+- **Bẫy 1, phân loại:** "phụ âm" là *chữ cái* không phải nguyên âm. Chữ số và khoảng trắng không phải phụ âm. Nếu viết `if ch in "aeiou" ... else consonants += 1` thì `"au 123"` sẽ bị tính có 4 phụ âm, sai.
+- **Bẫy 2, chia cho 0:** khi không có phụ âm, đề quy định điểm là 0; phải kiểm tra trước khi chia.
+- Phép chia lấy phần nguyên với số không âm: `//` trong Python, `Math.floor(v / c)` trong JS/TS, `/` giữa hai `int` trong C#.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi và so sánh ký tự (`'a' <= ch <= 'z'`).
+- Phép chia nguyên trong từng ngôn ngữ.
+
+### Ý tưởng và sơ đồ
+
+Mỗi ký tự đi qua một cây quyết định nhỏ:
+
+```mermaid
+flowchart TD
+    C["Ký tự ch"] --> L{"ch là chữ cái a..z?"}
+    L -- "Không (số, khoảng trắng)" --> S["Bỏ qua"]
+    L -- "Có" --> V{"ch thuộc a, e, i, o, u?"}
+    V -- "Có" --> VV["vowels += 1"]
+    V -- "Không" --> CC["consonants += 1"]
+```
+
+Ví dụ `"axeyizou"`: nguyên âm a, e, i, o, u (5), phụ âm x, y, z (3), điểm là 5 // 3 = 1.
+
+```mermaid
+flowchart LR
+    A["Đếm xong:<br/>v = 5, c = 3"] --> Q{"c > 0?"}
+    Q -- "Có" --> R(["5 // 3 = 1"])
+    Q -- "Không" --> Z(["0"])
+```
+
+### Các bước giải
+
+1. Đặt `vowels = consonants = 0`.
+2. Duyệt chuỗi; bỏ qua ký tự không phải chữ cái thường.
+3. Chữ cái thuộc `aeiou` thì tăng `vowels`, ngược lại tăng `consonants`.
+4. Trả về `vowels // consonants` nếu `consonants > 0`, ngược lại 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đọc định nghĩa "phần còn lại" cẩn thận: "không phải nguyên âm" khác với "phụ âm" khi chuỗi có ký tự lạ.
+- Luôn kiểm tra mẫu số bằng 0 trước khi chia.
+- Phép chia nguyên khác nhau giữa các ngôn ngữ; với số âm thì `//` của Python làm tròn xuống, còn C# và `Math.trunc` làm tròn về 0.
+
+### Bài nâng cao gợi ý
+
+- [1704. Determine if String Halves Are Alike](#p1704): đếm nguyên âm trên hai nửa chuỗi.
+- [2062. Count Vowel Substrings of a String](03-cua-so-truot.md#p2062): đếm chuỗi con chỉ gồm nguyên âm và chứa đủ cả năm.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Simulation, String)
+- [67. Add Binary](#p0067) (Simulation, String)
+- [68. Text Justification](#p0068) (Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Simulation, String)
+- [415. Add Strings](#p0415) (Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Simulation, String)
+
+---
+
+## <a id="p3816"></a>3816. Lexicographically Smallest String After Deleting Duplicate Characters
+
+**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-deleting-duplicate-characters/) · [Lời giải 4 ngôn ngữ](../../hard/3816-lexicographically-smallest-string-after-deleting-duplicate-characters/)
+
+### Bài toán hỏi gì
+
+Được phép xóa nhiều lần, mỗi lần xóa một lần xuất hiện của một chữ cái đang có ít nhất hai bản trong chuỗi. Tìm chuỗi nhỏ nhất theo thứ tự từ điển có thể thu được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS/DFS trên mọi chuỗi đạt được: số chuỗi con tăng theo lũy thừa, chỉ dùng để kiểm tra với chuỗi rất ngắn (repo đã đối chiếu như vậy).
+- **Diễn đạt lại luật xóa:** chữ cái nào có mặt thì phải **giữ lại ít nhất một** lần xuất hiện, các bản còn lại xóa tùy ý. Vậy ta chọn một dãy con giữ mỗi chữ cái ít nhất một lần, và muốn nó nhỏ nhất.
+- Đây là họ hàng của [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (giữ mỗi chữ *đúng* một lần), giải bằng **ngăn xếp đơn điệu**: đọc ký tự `c`, nếu đỉnh ngăn xếp lớn hơn `c` và còn có thể bỏ đi thì bỏ, vì đưa `c` lên trước làm chuỗi nhỏ hơn.
+- **Khác biệt 1, điều kiện được bỏ đỉnh:** chữ ở đỉnh còn một bản khác sống sót, hoặc đang nằm trong ngăn xếp, hoặc còn ở phía sau trong chuỗi đầu vào: `inStack[t] - 1 + remaining[t] >= 1`.
+- **Khác biệt 2, luôn đẩy `c` vào:** khác 316, giữ thêm bản sao của chữ nhỏ có thể có lợi. Với `"aaccb"`, giữ cả hai chữ `a` cho `"aacb"`, nhỏ hơn `"acb"` vì ở vị trí thứ hai `a < c`.
+- **Khác biệt 3, cắt đuôi:** tiền tố thật sự của một chuỗi luôn nhỏ hơn chuỗi đó. Sau khi đọc hết, chữ ở cuối mà vẫn còn bản khác trong ngăn xếp thì nên xóa; lặp lại với đỉnh mới. Ví dụ `"baa"`: ngăn xếp `"baa"`, cắt chữ `a` cuối được `"ba"`.
+
+### Kiến thức cần có trước
+
+- Thứ tự từ điển: so từ trái sang, và tiền tố thật nhỏ hơn chuỗi dài hơn.
+- Ngăn xếp đơn điệu cho bài "chuỗi con nhỏ nhất": [316. Remove Duplicate Letters](07-ngan-xep.md#p0316), [402. Remove K Digits](07-ngan-xep.md#p0402).
+- Đếm tần suất bằng mảng 26 phần tử.
+
+### Ý tưởng và sơ đồ
+
+Truy vết `s = "aaccb"`:
+
+```mermaid
+flowchart TD
+    A["đọc a: đẩy, stack = a"] --> B["đọc a: đỉnh a không lớn hơn a, đẩy, stack = aa"]
+    B --> C["đọc c: đẩy, stack = aac"]
+    C --> D["đọc c: đẩy, stack = aacc"]
+    D --> E["đọc b: đỉnh c > b, còn c khác trong stack: bỏ, stack = aac<br/>đỉnh c > b nhưng là c cuối cùng: dừng, đẩy b"]
+    E --> F["stack = aacb, đuôi b chỉ có một bản: không cắt"]
+    F --> R(["aacb"])
+```
+
+Quy tắc tại mỗi bước:
+
+```mermaid
+flowchart LR
+    R["Đọc c, remaining[c] -= 1"] --> Q{"Đỉnh t > c và t còn bản khác<br/>(trong stack hoặc phía sau)?"}
+    Q -- "Có" --> P["pop t"] --> Q
+    Q -- "Không" --> PU["push c"]
+    PU --> FIN{"Hết chuỗi?"}
+    FIN -- "Có" --> T["Cắt đuôi khi inStack[đỉnh] > 1"]
+```
+
+### Các bước giải
+
+1. Đếm `remaining` cho mỗi chữ; `inStack` ban đầu toàn 0.
+2. Với mỗi ký tự `c`: giảm `remaining[c]`; trong khi đỉnh `t > c` và `inStack[t] - 1 + remaining[t] >= 1` thì pop; rồi push `c`.
+3. Sau vòng lặp, trong khi chữ ở đỉnh có `inStack > 1` thì pop.
+4. Ghép ngăn xếp thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đẩy và lấy ra tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Bài "dãy con nhỏ nhất theo từ điển với ràng buộc giữ lại" gần như luôn là ngăn xếp đơn điệu; chỉ cần viết đúng **điều kiện được bỏ** đỉnh.
+- Đừng quên quy tắc "tiền tố nhỏ hơn": khi được phép rút ngắn ở cuối, rút ngắn luôn có lợi.
+- So lời giải tham lam với vét cạn trên dữ liệu nhỏ là cách tốt nhất để tin vào các điều kiện tinh tế như trên.
+
+### Bài nâng cao gợi ý
+
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316): giữ mỗi chữ đúng một lần, bài gốc của kỹ thuật.
+- [1081. Smallest Subsequence of Distinct Characters](07-ngan-xep.md#p1081): cùng bài với 316, phát biểu khác.
+- [402. Remove K Digits](07-ngan-xep.md#p0402): ngăn xếp đơn điệu với giới hạn số lần xóa.
+- [321. Create Maximum Number](11-tham-lam.md#p0321): ngăn xếp đơn điệu kết hợp trộn hai dãy.
+
+### Bài liên quan (cùng tag)
+
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, Monotonic Stack, Stack, String)
+- [402. Remove K Digits](07-ngan-xep.md#p0402) (Greedy, Monotonic Stack, Stack, String)
+- [1081. Smallest Subsequence of Distinct Characters](07-ngan-xep.md#p1081) (Greedy, Monotonic Stack, Stack, String)
+- [2030. Smallest K-Length Subsequence With Occurrences of a Letter](#p2030) (Greedy, Monotonic Stack, Stack, String)
+- [2434. Using a Robot to Print the Lexicographically Smallest String](07-ngan-xep.md#p2434) (Greedy, Hash Table, Stack, String)
+- [3170. Lexicographically Minimum String After Removing Stars](07-ngan-xep.md#p3170) (Greedy, Hash Table, Stack, String)
+
+---
+
+## <a id="p3838"></a>3838. Weighted Word Mapping
+
+**Độ khó:** Dễ · **Tag:** Array, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/weighted-word-mapping/) · [Lời giải 4 ngôn ngữ](../../easy/3838-weighted-word-mapping/)
+
+### Bài toán hỏi gì
+
+Mỗi chữ cái thường có một trọng số. Trọng số của một từ là tổng trọng số các chữ của nó; lấy số dư khi chia cho 26 rồi đổi thành chữ cái theo thứ tự **ngược** (dư 0 thành `z`, dư 1 thành `y`, ..., dư 25 thành `a`). Ghép các chữ thu được của mọi từ thành chuỗi kết quả.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng** thuần: làm đúng từng bước đề mô tả là xong, không có cách nào nhanh hơn việc đọc mỗi ký tự một lần.
+- Chỗ dễ sai duy nhất là phép đổi số dư sang chữ theo chiều ngược. Thay vì lập bảng, hãy viết thành công thức: chữ có mã `'z' - r`. Kiểm tra hai đầu: r = 0 cho `z`, r = 25 cho `'z' - 25 = 'a'`.
+- Chỉ số của chữ `c` trong mảng trọng số là `c - 'a'`.
+
+### Kiến thức cần có trước
+
+- Mã ký tự (ASCII) và phép trừ ký tự để ra chỉ số.
+- Phép chia lấy dư.
+
+### Ý tưởng và sơ đồ
+
+Với từ `abcd` và trọng số `a=5, b=3, c=12, d=14`:
+
+```mermaid
+flowchart LR
+    W["Từ 'abcd'"] --> S["Tổng = 5 + 3 + 12 + 14 = 34"]
+    S --> M["34 mod 26 = 8"]
+    M --> C["'z' - 8 = 'r'"]
+```
+
+Phép đổi số dư sang chữ chỉ là đọc bảng chữ cái từ cuối lên:
+
+```mermaid
+flowchart LR
+    R0["dư 0"] --> Z["z"]
+    R1["dư 1"] --> Y["y"]
+    R8["dư 8"] --> RR["r"]
+    R25["dư 25"] --> A["a"]
+```
+
+### Các bước giải
+
+1. Tạo chuỗi kết quả rỗng (hoặc `StringBuilder`).
+2. Với mỗi từ, cộng `weights[c - 'a']` cho mọi chữ `c`.
+3. Thêm ký tự `'z' - (tổng mod 26)` vào kết quả.
+4. Trả về chuỗi đã ghép.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), L là tổng độ dài các từ.
+- **Bộ nhớ:** O(số từ) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Biến một bảng ánh xạ đều đặn thành công thức (`'z' - r`) giúp code ngắn và ít lỗi.
+- Luôn thử hai giá trị biên (0 và 25) khi viết công thức đổi chỉ số.
+- Trong C#, ghép chuỗi trong vòng lặp nên dùng `StringBuilder`.
+
+### Bài nâng cao gợi ý
+
+- [1880. Check if Word Equals Summation of Two Words](#p1880): đổi chữ cái sang số theo vị trí rồi so sánh, cùng kỹ năng ánh xạ ký tự.
+- [2325. Decode the Message](#p2325): xây bảng ánh xạ chữ cái theo thứ tự xuất hiện, một mức khó hơn một chút.
+
+### Bài liên quan (cùng tag)
+
+- [68. Text Justification](#p0068) (Array, Simulation, String)
+- [1324. Print Words Vertically](#p1324) (Array, Simulation, String)
+- [2011. Final Value of Variable After Performing Operations](01-mang-va-bang-bam.md#p2011) (Array, Simulation, String)
+- [2056. Number of Valid Move Combinations On Chessboard](09-quay-lui.md#p2056) (Array, Simulation, String)
+- [2109. Adding Spaces to a String](#p2109) (Array, Simulation, String)
+- [2744. Find Maximum Number of String Pairs](01-mang-va-bang-bam.md#p2744) (Array, Simulation, String)
+
+---
+
+## <a id="p3844"></a>3844. Longest Almost-Palindromic Substring
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-almost-palindromic-substring/) · [Lời giải 4 ngôn ngữ](../../medium/3844-longest-almost-palindromic-substring/)
+
+### Bài toán hỏi gì
+
+Cho một xâu chữ thường. Một xâu con được gọi là "gần đối xứng" nếu xóa **đúng một** ký tự trong nó thì được xâu đối xứng. Tìm độ dài lớn nhất của một xâu con gần đối xứng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi xâu con (O(n²)), với mỗi xâu thử mọi ký tự để xóa và kiểm tra (O(n²)): O(n⁴), quá chậm với n = 2500.
+- **Đổi góc nhìn:** sau khi xóa, phần còn lại là một xâu đối xứng có **tâm**. Hãy quay lại kỹ thuật **mở rộng từ tâm** của bài xâu con đối xứng dài nhất, và cho phép "bỏ qua" đúng một ký tự trong lúc mở rộng.
+- **Bỏ qua ở đâu?** Mở rộng từ tâm tới khi gặp cặp lệch đầu tiên `(l, r)`. Ký tự bị xóa phải là `s[l]` hoặc `s[r]`, nên chỉ có hai nhánh: bỏ `s[l]` rồi tiếp tục so `(l-1, r)`, hoặc bỏ `s[r]` rồi so `(l, r+1)`. Xâu con thu được trải từ ngay trong cặp lệch cuối cùng bên trái tới ngay trong cặp lệch cuối cùng bên phải, và **bao gồm** ký tự đã xóa.
+- **Trường hợp cả xâu đối xứng:** nếu mở rộng chạm cả hai đầu mà không lệch, xâu đã đối xứng; xóa ký tự giữa (hoặc một trong hai ký tự giữa) vẫn đối xứng, nên đáp án là `n`.
+- Mọi xâu con độ dài 2 đều gần đối xứng (xóa một ký tự còn một ký tự), nên đáp án tối thiểu là 2.
+- Chỉ rẽ nhánh ở chỗ lệch đầu tiên là đủ; điều này đã được đối chiếu với lời giải vét cạn trên nhiều xâu ngẫu nhiên.
+
+### Kiến thức cần có trước
+
+- Mở rộng từ tâm: [5. Longest Palindromic Substring](#p0005) và [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (2n - 1 tâm, gồm tâm lẻ và tâm chẵn).
+- Ý tưởng "được bỏ một ký tự ở chỗ lệch đầu tiên" của [680. Valid Palindrome II](02-hai-con-tro.md#p0680).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abca"`, tâm tại `b` (chỉ số 1):
+
+```mermaid
+flowchart LR
+    A["Tâm l=r=1 ('b')"] --> B["So s[0]='a' với s[2]='c': lệch"]
+    B --> C["Nhánh bỏ s[2]:<br/>so s[0] với s[3]: 'a'='a'"]
+    C --> D["Chạm biên: l=-1, r=4<br/>độ dài 4 - (-1) - 1 = 4"]
+    B --> E["Nhánh bỏ s[0]:<br/>l=-1 ngay, r=2<br/>độ dài 2"]
+```
+
+Luồng xử lý cho mỗi tâm:
+
+```mermaid
+flowchart TD
+    S["Mở rộng từ tâm tới cặp lệch (l, r)"] --> Q{"l < 0 và r ≥ n?"}
+    Q -- "Có" --> W(["Ứng viên n: cả xâu đối xứng"])
+    Q -- "Không" --> L{"l ≥ 0?"}
+    L -- "Có" --> L2["Mở rộng tiếp từ (l-1, r)<br/>ứng viên r2 - l2 - 1"]
+    L -- "Không" --> R{"r < n?"}
+    L2 --> R
+    R -- "Có" --> R2["Mở rộng tiếp từ (l, r+1)<br/>ứng viên r2 - l2 - 1"]
+    R -- "Không" --> K(["Xong tâm này"])
+    R2 --> K
+```
+
+### Các bước giải
+
+1. Với mỗi tâm `c` trong `0..2n-2`, đặt `l = c / 2`, `r = (c + 1) / 2` và mở rộng khi `s[l] == s[r]`.
+2. Nếu ra ngoài cả hai đầu, cập nhật đáp án bằng `n`.
+3. Nếu còn `l ≥ 0`: mở rộng từ `(l - 1, r)`, cập nhật đáp án bằng `r2 - l2 - 1`.
+4. Nếu còn `r < n`: mở rộng từ `(l, r + 1)`, cập nhật tương tự.
+5. Trả về giá trị lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi tâm mở rộng tối đa ba lần, mỗi lần O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Xóa đúng một ký tự để đối xứng" gợi ý: mở rộng/so hai đầu, và khi lệch lần đầu thì rẽ hai nhánh.
+- Độ dài xâu con sau khi dừng ở cặp lệch `(l, r)` là `r - l - 1`; ghi nhớ để tránh lệch một.
+- Đừng quên trường hợp cả xâu đối xứng và trường hợp tâm chẵn.
+- Khi không chắc một lựa chọn tham lam có đúng, hãy viết vét cạn nhỏ để đối chiếu.
+
+### Bài nâng cao gợi ý
+
+- [680. Valid Palindrome II](02-hai-con-tro.md#p0680): phiên bản kiểm tra cả xâu, nền tảng của ý "bỏ một ký tự".
+- [5. Longest Palindromic Substring](#p0005): xâu con đối xứng dài nhất, cùng kỹ thuật mở rộng từ tâm.
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647): đếm xâu con đối xứng, luyện duyệt 2n - 1 tâm.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String, Two Pointers)
+- [392. Is Subsequence](02-hai-con-tro.md#p0392) (Dynamic Programming, String, Two Pointers)
+- [466. Count The Repetitions](02-hai-con-tro.md#p0466) (Dynamic Programming, String, Two Pointers)
+- [647. Palindromic Substrings](10-quy-hoach-dong.md#p0647) (Dynamic Programming, String, Two Pointers)
+- [838. Push Dominoes](#p0838) (Dynamic Programming, String, Two Pointers)
+- [1048. Longest String Chain](10-quy-hoach-dong.md#p1048) (Dynamic Programming, String, Two Pointers)
+
+---
+
+## <a id="p3849"></a>3849. Maximum Bitwise XOR After Rearrangement
+
+**Độ khó:** Trung bình · **Tag:** String, Greedy, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-bitwise-xor-after-rearrangement/) · [Lời giải 4 ngôn ngữ](../../medium/3849-maximum-bitwise-xor-after-rearrangement/)
+
+### Bài toán hỏi gì
+
+Cho hai xâu nhị phân `s` và `t` cùng độ dài. Được tùy ý sắp xếp lại các ký tự của `t` (giữ nguyên `s`). Trả về xâu nhị phân biểu diễn giá trị lớn nhất của `s XOR t`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách sắp xếp `t`: bùng nổ tổ hợp.
+- **Quan sát 1:** sắp xếp lại `t` chỉ giữ lại một thông tin là **số chữ 1 và số chữ 0** của `t`. Ta có một "kho" chữ 1 và chữ 0 để đặt vào từng vị trí.
+- **Quan sát 2:** trong số nhị phân, bit cao nhất nặng hơn tổng tất cả các bit thấp hơn cộng lại. Vậy cách so sánh là đi từ trái sang và cố làm từng bit bằng 1: đây là **tham lam theo bit có trọng số cao nhất**.
+- Bit kết quả bằng 1 khi đặt chữ **ngược** với `s[i]`: dưới `0` đặt `1`, dưới `1` đặt `0`. Nếu chữ cần dùng đã hết, bit này buộc bằng 0 và ta tiêu chữ còn lại.
+- Tham lam đúng vì hy sinh một bit cao để "để dành" chữ cho bit thấp không bao giờ có lợi.
+
+### Kiến thức cần có trước
+
+- Phép XOR theo bit và giá trị của số nhị phân theo vị trí.
+- Tham lam theo bit cao nhất, như trong [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421).
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi vị trí:
+
+```mermaid
+flowchart TD
+    I["Vị trí i, kho: ones, zeros"] --> Q{"s[i] = '0'?"}
+    Q -- "Có" --> A{"ones > 0?"}
+    A -- "Có" --> A1["Dùng 1, bit kết quả 1"]
+    A -- "Không" --> A2["Dùng 0, bit kết quả 0"]
+    Q -- "Không" --> B{"zeros > 0?"}
+    B -- "Có" --> B1["Dùng 0, bit kết quả 1"]
+    B -- "Không" --> B2["Dùng 1, bit kết quả 0"]
+```
+
+Lần theo `s = "0110"`, `t = "1110"` (kho: 3 chữ 1, 1 chữ 0):
+
+```mermaid
+flowchart LR
+    P0["s[0]=0: dùng 1<br/>bit 1, còn 2 chữ 1"] --> P1["s[1]=1: dùng 0<br/>bit 1, hết chữ 0"]
+    P1 --> P2["s[2]=1: hết 0, dùng 1<br/>bit 0"]
+    P2 --> P3["s[3]=0: dùng 1<br/>bit 1"]
+    P3 --> R(["'1101'"])
+```
+
+### Các bước giải
+
+1. Đếm `ones` và `zeros` trong `t`.
+2. Duyệt `s` từ trái sang; tại mỗi vị trí dùng chữ ngược với `s[i]` nếu còn (ghi `1`), nếu không dùng chữ còn lại (ghi `0`).
+3. Trả về xâu đã ghép.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- "Được sắp xếp lại tùy ý" thường nghĩa là chỉ còn **số lượng** mỗi loại phần tử là quan trọng.
+- Để cực đại một số nhị phân, xử lý tham lam từ bit cao xuống bit thấp.
+- Với chuỗi dài, xây kết quả bằng mảng ký tự rồi ghép một lần.
+
+### Bài nâng cao gợi ý
+
+- [2429. Minimize XOR](11-tham-lam.md#p2429): ngược lại, đặt một số bit 1 cố định để XOR nhỏ nhất, cũng tham lam theo bit cao.
+- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421): tham lam theo bit cao kết hợp trie.
+
+### Bài liên quan (cùng tag)
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [67. Add Binary](#p0067) (Bit Manipulation, String)
+- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Bit Manipulation, String)
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
+- [318. Maximum Product of Word Lengths](05-toan-va-bit.md#p0318) (Bit Manipulation, String)
+
+---
+
+## <a id="p3853"></a>3853. Merge Close Characters
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-close-characters/) · [Lời giải 4 ngôn ngữ](../../medium/3853-merge-close-characters/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường và số `k`. Hai ký tự **giống nhau** trong chuỗi hiện tại được gọi là "gần" nếu chỉ số của chúng cách nhau không quá `k`. Mỗi lần, ta xóa ký tự bên phải của cặp gần (nó "nhập" vào ký tự bên trái), luôn chọn cặp có chỉ số trái nhỏ nhất, hòa thì chỉ số phải nhỏ nhất. Lặp đến khi không còn cặp gần nào, trả về chuỗi cuối cùng.
+
+### Cách nghĩ
+
+- **Đọc ràng buộc trước khi nghĩ thuật toán:** chuỗi dài tối đa 100. Mỗi lần nhập xóa đúng một ký tự, nên có tối đa 99 lần nhập. Với kích thước này, mô phỏng đúng từng bước là đủ nhanh; không cần cấu trúc dữ liệu thông minh.
+- **Cái bẫy là "chuỗi hiện tại":** sau mỗi lần xóa, mọi ký tự phía sau dịch sang trái một ô, nên hai ký tự trước đó cách nhau `k + 1` có thể trở thành "gần". Vì vậy không thể tính trước một lần rồi xóa hết; phải xét lại sau từng lần xóa.
+- **Thứ tự duyệt chính là luật chọn cặp:** nếu ta duyệt `i` từ trái sang phải, và với mỗi `i` duyệt `j = i+1 .. i+k` tăng dần, thì cặp giống nhau **đầu tiên** gặp được chính là cặp có trái nhỏ nhất, rồi phải nhỏ nhất. Không cần so sánh các ứng viên với nhau.
+- Bài học: khi đề mô tả một quá trình với luật ưu tiên rõ ràng và dữ liệu nhỏ, hãy mô phỏng trung thực, và để thứ tự vòng lặp tự hiện thực luật ưu tiên.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi bằng hai vòng lặp lồng nhau và xóa phần tử khỏi danh sách.
+- Mô phỏng theo luật: lặp "tìm một bước hợp lệ, thực hiện, lặp lại" cho đến khi không còn bước nào.
+- Bài xóa ký tự theo luật lặp lại: [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047).
+
+### Ý tưởng và sơ đồ
+
+Theo dõi `s = "yybyzybz"`, `k = 2`:
+
+```mermaid
+flowchart LR
+    S0["yybyzybz"] -- "cặp (0,1): y" --> S1["ybyzybz"]
+    S1 -- "cặp (0,2): y" --> S2["ybzybz"]
+    S2 -- "mọi cặp giống nhau<br/>cách nhau 3 > k" --> R(["ybzybz"])
+```
+
+Lần nhập đầu tiên làm chữ `y` ở chỉ số 3 dịch về chỉ số 2, và chính nó trở thành cặp gần với `y` đầu chuỗi. Đây là lý do phải quét lại từ đầu sau mỗi lần xóa.
+
+Vòng lặp mô phỏng:
+
+```mermaid
+flowchart TD
+    A["Quét i từ trái sang phải"] --> B["Quét j = i+1 .. i+k"]
+    B --> Q{"chars[j] == chars[i]?"}
+    Q -- "Có" --> D["Xóa chars[j]"] --> A
+    Q -- "Không, còn j" --> B
+    Q -- "Hết mọi i, j" --> R(["Ghép danh sách thành chuỗi"])
+```
+
+### Các bước giải
+
+1. Chuyển chuỗi thành danh sách ký tự có thể sửa.
+2. Duyệt `i` tăng dần, với mỗi `i` duyệt `j` từ `i + 1` đến `min(n - 1, i + k)`.
+3. Gặp `chars[j] == chars[i]` đầu tiên: xóa `chars[j]`, quay lại bước 2 từ đầu.
+4. Khi một lượt quét trọn vẹn không xóa được gì, ghép danh sách và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²·k) ≤ O(n³): tối đa n lần xóa, mỗi lần quét O(n·k); khoảng 10^6 phép so sánh với n = 100.
+- **Bộ nhớ:** O(n) cho danh sách ký tự.
+
+### Sau bài này bạn nên biết
+
+- Luôn nhìn ràng buộc trước: n = 100 cho phép O(n³), và mô phỏng thẳng là lời giải hợp lý nhất, dễ đúng nhất.
+- Luật "chọn nhỏ nhất theo thứ tự từ điển (trái, rồi phải)" thường được hiện thực miễn phí bằng thứ tự hai vòng lặp lồng nhau và dừng ở lần gặp đầu tiên.
+- Khi thao tác làm **dịch chỉ số** (xóa phần tử), mọi khoảng cách đã tính trước đều có thể sai; phải tính lại trên trạng thái mới.
+- Cẩn thận biên: `j` không vượt quá `n - 1`, và `n` thay đổi sau mỗi lần xóa.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](07-ngan-xep.md#p1047): xóa cặp kề nhau lặp lại; ở đó có lời giải O(n) bằng ngăn xếp.
+- [1209. Remove All Adjacent Duplicates in String II](07-ngan-xep.md#p1209): xóa nhóm `k` ký tự giống nhau liền nhau, ngăn xếp lưu cả số lần đếm.
+- [2390. Removing Stars From a String](#p2390): mô phỏng xóa theo luật, đưa về ngăn xếp để đạt O(n).
+- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316): chọn giữ hay bỏ ký tự trùng để được chuỗi nhỏ nhất, dùng ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [2744. Find Maximum Number of String Pairs](01-mang-va-bang-bam.md#p2744) (Hash Table, Simulation, String)
+- [3412. Find Mirror Score of a String](07-ngan-xep.md#p3412) (Hash Table, Simulation, String)
+- [3522. Calculate Score After Performing Instructions](12-ma-tran-khoang-mo-phong.md#p3522) (Hash Table, Simulation, String)
+- [3597. Partition String](16-cay-tien-to-trie.md#p3597) (Hash Table, Simulation, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (Hash Table, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, String)
+
+---
+
+## <a id="p3856"></a>3856. Trim Trailing Vowels
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/trim-trailing-vowels/) · [Lời giải 4 ngôn ngữ](../../easy/3856-trim-trailing-vowels/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi chữ thường, bỏ đi mọi nguyên âm (`a`, `e`, `i`, `o`, `u`) nằm liền nhau ở **cuối** chuỗi, dừng lại ở phụ âm cuối cùng. Kết quả có thể là chuỗi rỗng.
+
+### Cách nghĩ
+
+- **Chỉ phần đuôi quan trọng:** nguyên âm ở giữa chuỗi không bị ảnh hưởng, nên không cần duyệt từ đầu.
+- **Câu hỏi đúng:** "phụ âm cuối cùng nằm ở đâu?". Đi lùi từ cuối, bỏ qua nguyên âm; vị trí dừng chính là điểm cắt.
+- Thay vì xóa từng ký tự (mỗi lần tạo chuỗi mới tốn O(n)), chỉ dịch một chỉ số `end` rồi cắt chuỗi một lần.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi ngược và cắt chuỗi con (`slice`, `Substring`).
+- Kiểm tra một ký tự có thuộc tập nhỏ hay không.
+
+### Ý tưởng và sơ đồ
+
+Với `s = "idea"`: con trỏ `end` lùi qua `a`, `e` và dừng ở `d`.
+
+```mermaid
+flowchart LR
+    A["end = 4<br/>s[3] = a: nguyên âm"] --> B["end = 3<br/>s[2] = e: nguyên âm"]
+    B --> C["end = 2<br/>s[1] = d: phụ âm, dừng"]
+    C --> R(["Trả về s[0:2] = id"])
+```
+
+```mermaid
+flowchart TD
+    S["end = len(s)"] --> Q{"end > 0 và s[end-1] là nguyên âm?"}
+    Q -- "Có" --> D["end = end - 1"] --> Q
+    Q -- "Không" --> R(["Trả về s[0:end]"])
+```
+
+### Các bước giải
+
+1. Đặt `end = len(s)`.
+2. Trong khi `end > 0` và `s[end - 1]` là nguyên âm, giảm `end`.
+3. Trả về `s[0:end]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trong trường hợp xấu nhất (toàn nguyên âm).
+- **Bộ nhớ:** O(1) ngoài chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cắt đuôi"**: đi lùi bằng một chỉ số rồi cắt một lần, thay vì xóa từng ký tự.
+- Luôn kiểm tra `end > 0` trước khi đọc `s[end - 1]`, nếu không chuỗi toàn nguyên âm sẽ gây lỗi chỉ số.
+- Cùng mẫu áp dụng cho việc bỏ khoảng trắng hay số 0 ở cuối.
+
+### Bài nâng cao gợi ý
+
+- [58. Length of Last Word](#p0058): bỏ khoảng trắng cuối rồi đo từ cuối cùng, cùng kỹ thuật đi lùi.
+- [2710. Remove Trailing Zeros From a String](#p2710): cắt các số 0 ở cuối, gần như cùng một bài.
+- [345. Reverse Vowels of a String](02-hai-con-tro.md#p0345): làm việc với nguyên âm bằng hai con trỏ từ hai đầu.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p3863"></a>3863. Minimum Operations to Sort a String
+
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/3863-minimum-operations-to-sort-a-string/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác chọn một đoạn liên tiếp của chuỗi (không được là cả chuỗi) và sắp xếp nó tăng dần. Tìm số thao tác ít nhất để cả chuỗi được sắp xếp, hoặc `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên mọi chuỗi có thể tạo ra. Số trạng thái bùng nổ; chỉ dùng để kiểm chứng với chuỗi rất ngắn. Nhưng chạy BFS cho chuỗi ngắn cho thấy đáp án luôn thuộc {0, 1, 2, 3, -1}. Khi đáp án nhỏ như vậy, bài toán là **phân tích trường hợp**, không phải tìm kiếm.
+- **Một thao tác đủ khi nào?** Đoạn được chọn không phải cả chuỗi, nên nó chừa ra ít nhất ký tự đầu hoặc ký tự cuối. Ký tự đầu không được đụng tới thì phải sẵn là ký tự nhỏ nhất; ký tự cuối không được đụng tới thì phải sẵn là ký tự lớn nhất. Ngược lại, nếu `s[0]` là nhỏ nhất thì sắp `s[1:]` là xong; nếu `s[-1]` là lớn nhất thì sắp `s[:-1]` là xong.
+- **Hai thao tác đủ khi nào?** Nếu ký tự nhỏ nhất xuất hiện ở đâu đó trước vị trí cuối, sắp `s[:-1]` đưa nó lên đầu, rồi sắp `s[1:]`. Đối xứng với ký tự lớn nhất xuất hiện sau vị trí đầu.
+- **Còn lại gì?** Ký tự lớn nhất **chỉ** ở đầu và ký tự nhỏ nhất **chỉ** ở cuối (như `"cba"`). Thao tác đầu tiên hoặc chừa ký tự cuối (nhỏ nhất vẫn kẹt ở cuối) hoặc chừa ký tự đầu (lớn nhất vẫn kẹt ở đầu), nên sau một bước vẫn chưa thỏa điều kiện "một bước là xong". Vậy cần 3, và 3 luôn đủ: sắp `s[1:]`, sắp `s[:-1]`, sắp `s[1:]`.
+- **Không thể:** chuỗi dài 2 chưa sắp xếp, vì đoạn hợp lệ duy nhất là một ký tự, không thay đổi gì.
+
+### Kiến thức cần có trước
+
+- Kiểm tra chuỗi đã sắp xếp.
+- Lập luận "điều kiện cần và đủ" cho số bước nhỏ, và kiểm chứng bằng BFS vét cạn với dữ liệu nhỏ.
+- Bài liên quan đến sắp xếp đoạn con: [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581).
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định cho đáp án:
+
+```mermaid
+flowchart TD
+    A{"Đã sắp xếp?"} -- "Có" --> Z0(["0"])
+    A -- "Không" --> B{"Độ dài 2?"}
+    B -- "Có" --> ZN(["-1"])
+    B -- "Không" --> C{"s[0] là min<br/>hoặc s[-1] là max?"}
+    C -- "Có" --> Z1(["1"])
+    C -- "Không" --> D{"min xuất hiện trước cuối<br/>hoặc max xuất hiện sau đầu?"}
+    D -- "Có" --> Z2(["2"])
+    D -- "Không" --> Z3(["3"])
+```
+
+Ví dụ trường hợp 3 với `"cba"`:
+
+```mermaid
+flowchart LR
+    S0["cba"] -- "sắp s[1:]" --> S1["cab"]
+    S1 -- "sắp s[:-1]" --> S2["acb"]
+    S2 -- "sắp s[1:]" --> S3(["abc"])
+```
+
+### Các bước giải
+
+1. Nếu chuỗi đã sắp xếp: trả về 0. Nếu độ dài 2: trả về -1.
+2. Tìm ký tự nhỏ nhất `lo` và lớn nhất `hi`.
+3. Nếu `s[0] == lo` hoặc `s[-1] == hi`: trả về 1.
+4. Nếu `lo` có trong `s[:-1]` hoặc `hi` có trong `s[1:]`: trả về 2.
+5. Ngược lại trả về 3.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho vài lượt quét.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác rất mạnh (sắp xếp cả một đoạn), đáp án thường rất nhỏ; hãy chuyển sang **phân tích trường hợp** và tìm điều kiện cần và đủ cho từng giá trị.
+- Lập luận "phần không bị đụng tới phải đã đúng chỗ" là cách chứng minh điều kiện cần cho một bước.
+- Dùng BFS vét cạn trên chuỗi ngắn để kiểm chứng phân tích trường hợp; đây là thói quen rất đáng giá.
+- Đừng quên các trường hợp biên: độ dài 1 (luôn sắp xếp) và độ dài 2 (không thể).
+
+### Bài nâng cao gợi ý
+
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581): tìm đoạn ngắn nhất cần sắp để cả mảng sắp xếp.
+- [769. Max Chunks To Make Sorted](07-ngan-xep.md#p0769): chia mảng thành các khúc sắp riêng; suy luận về min và max của tiền tố.
+- [1585. Check If String Is Transformable With Substring Sort Operations](02-hai-con-tro.md#p1585): sắp xếp đoạn con tùy ý, hỏi có biến được thành chuỗi đích không.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p3864"></a>3864. Minimum Cost to Partition a Binary String
+
+**Độ khó:** Khó · **Tag:** String, Divide and Conquer, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-partition-a-binary-string/) · [Lời giải 4 ngôn ngữ](../../hard/3864-minimum-cost-to-partition-a-binary-string/)
+
+### Bài toán hỏi gì
+
+Một chuỗi nhị phân ban đầu là một đoạn. Đoạn không chứa số `1` tốn `flatCost`; đoạn dài `L` chứa `X > 0` số `1` tốn `L · X · encCost`. Đoạn có độ dài chẵn được phép cắt thành hai nửa bằng nhau, và có thể tiếp tục cắt các nửa. Tìm tổng chi phí nhỏ nhất của các đoạn cuối cùng.
+
+### Cách nghĩ
+
+- **Phép cắt rất cứng nhắc:** chỉ được cắt đôi chính giữa. Vậy mọi đoạn có thể xuất hiện đều là một nút của **một cây chia đôi cố định** có gốc là cả chuỗi. Không có lựa chọn "cắt ở đâu", chỉ có "cắt hay không".
+- **Lựa chọn tại mỗi nút là cục bộ:** giữ nguyên đoạn (trả chi phí của nó), hoặc cắt và giải hai nửa. Hai nửa độc lập vì chi phí mỗi đoạn chỉ phụ thuộc nội dung của chính nó. Đó là **chia để trị** chính xác:
+  `best(đoạn) = cost(đoạn)` nếu độ dài lẻ, ngược lại `min(cost(đoạn), best(nửa trái) + best(nửa phải))`.
+- **Tính `cost` nhanh:** cần số lượng `1` trong đoạn; mảng đếm tiền tố trả lời trong O(1).
+- **Vì sao không bùng nổ:** cây chia đôi có tối đa `2n - 1` nút, mỗi nút xử lý O(1), nên tổng là O(n). Độ sâu đệ quy chỉ `log2 n`.
+- **Độ lớn:** chi phí có thể tới `10^5 · 10^5 · 10^5 = 10^15`, cần số 64-bit.
+
+### Kiến thức cần có trước
+
+- Đệ quy chia để trị trên đoạn.
+- Mảng tiền tố để đếm số phần tử thỏa điều kiện trong một đoạn.
+- Cây chia đôi kiểu cây phân đoạn (segment tree) hoặc [427. Construct Quad Tree](13-cay-nhi-phan.md#p0427).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "1010"`, `encCost = 2`, `flatCost = 1`, cây chia đôi và giá trị `best` tại mỗi nút:
+
+```mermaid
+flowchart TD
+    R["1010: giữ = 4·2·2 = 16<br/>cắt = 3 + 3 = 6 → best 6"] --> A["10: giữ = 2·1·2 = 4<br/>cắt = 2 + 1 = 3 → best 3"]
+    R --> B["10: giữ 4, cắt 3 → best 3"]
+    A --> A1["1: 1·1·2 = 2"]
+    A --> A2["0: flat = 1"]
+    B --> B1["1: 2"]
+    B --> B2["0: 1"]
+```
+
+Quyết định tại một nút:
+
+```mermaid
+flowchart LR
+    N["Đoạn [lo, lo+len)"] --> X["x = số 1 (tiền tố)"]
+    X --> K["keep = flat nếu x = 0<br/>ngược lại len · x · enc"]
+    K --> Q{"len lẻ?"}
+    Q -- "Có" --> R1(["best = keep"])
+    Q -- "Không" --> R2(["best = min(keep, best trái + best phải)"])
+```
+
+### Các bước giải
+
+1. Tạo `ones[i]` = số `1` trong `s[0:i]`.
+2. Viết hàm `best(lo, len)`: `x = ones[lo+len] - ones[lo]`, `keep = flatCost` nếu `x = 0`, ngược lại `len · x · encCost`.
+3. Nếu `len` lẻ trả về `keep`; ngược lại trả về `min(keep, best(lo, len/2) + best(lo + len/2, len/2))`.
+4. Đáp án là `best(0, n)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi nút của cây chia đôi được thăm một lần.
+- **Bộ nhớ:** O(n) cho mảng tiền tố, O(log n) cho ngăn xếp đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Khi các phép tách bị ràng buộc chặt (chỉ chia đôi), không gian lựa chọn là một **cây cố định**; chia để trị trên cây đó cho lời giải tối ưu.
+- Bài tối ưu trên cây có tính "con độc lập" thì `best(nút) = min(giữ nút, tổng best của các con)`.
+- Kết hợp chia để trị với **mảng tiền tố** để mỗi nút chỉ tốn O(1).
+- Cẩn thận tràn số: tích ba số cỡ 10^5.
+
+### Bài nâng cao gợi ý
+
+- [427. Construct Quad Tree](13-cay-nhi-phan.md#p0427): chia đôi theo hai chiều, gộp nút khi các con đồng nhất.
+- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241): chia để trị với mọi điểm chia, kết hợp kết quả hai phía.
+- [932. Beautiful Array](05-toan-va-bit.md#p0932): chia để trị theo cấu trúc chẵn lẻ.
+- [1547. Minimum Cost to Cut a Stick](10-quy-hoach-dong.md#p1547): khi được cắt ở vị trí tùy ý, chia để trị cần quy hoạch động trên đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Divide and Conquer, String)
+- [761. Special Binary String](#p0761) (Divide and Conquer, String)
+- [848. Shifting Letters](18-mang-cong-don-va-cay-fenwick.md#p0848) (Prefix Sum, String)
+- [903. Valid Permutations for DI Sequence](10-quy-hoach-dong.md#p0903) (Prefix Sum, String)
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Prefix Sum, String)
+- [1208. Get Equal Substrings Within Budget](03-cua-so-truot.md#p1208) (Prefix Sum, String)
+
+---
+
+## <a id="p3894"></a>3894. Traffic Signal Color
+
+**Độ khó:** Dễ · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/traffic-signal-color/) · [Lời giải 4 ngôn ngữ](../../easy/3894-traffic-signal-color/)
+
+### Bài toán hỏi gì
+
+Cho số giây còn lại trên đèn giao thông, trả về màu đèn theo vài quy tắc cố định (đúng 0, đúng 30, hoặc nằm trong khoảng trên 30 tới 90); giá trị khác thì trả về "Invalid".
+
+### Cách nghĩ
+
+- Các quy tắc không chồng lên nhau, nên chỉ cần kiểm tra lần lượt.
+- Điểm dễ sai duy nhất là **biên**: 30 thuộc "Orange", không thuộc "Red"; 90 thuộc "Red"; 91 và mọi giá trị từ 1 tới 29 là "Invalid".
+- Viết điều kiện đúng như phát biểu (`30 < t ≤ 90`) thay vì tự suy ra phần bù, để tránh nhầm.
+
+### Kiến thức cần có trước
+
+- Câu lệnh rẽ nhánh `if / else if`.
+- So sánh với biên mở và biên đóng.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    T["timer"] --> A{"timer == 0?"}
+    A -- "Có" --> G(["Green"])
+    A -- "Không" --> B{"timer == 30?"}
+    B -- "Có" --> O(["Orange"])
+    B -- "Không" --> C{"30 < timer ≤ 90?"}
+    C -- "Có" --> R(["Red"])
+    C -- "Không" --> I(["Invalid"])
+```
+
+Trên trục số, chỉ có hai điểm lẻ và một đoạn hợp lệ:
+
+```mermaid
+flowchart LR
+    Z["0: Green"] --- N1["1..29: Invalid"] --- H["30: Orange"] --- RR["31..90: Red"] --- N2["91..: Invalid"]
+```
+
+### Các bước giải
+
+1. Nếu `timer == 0`, trả về "Green".
+2. Nếu `timer == 30`, trả về "Orange".
+3. Nếu `30 < timer ≤ 90`, trả về "Red".
+4. Còn lại trả về "Invalid".
+
+### Độ phức tạp
+
+- **Thời gian:** O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài "phân loại theo khoảng", hãy vẽ trục số và kiểm thử đúng các điểm biên (0, 29, 30, 31, 90, 91).
+- Giữ nguyên dạng điều kiện của đề giúp đọc lại code dễ đối chiếu.
+
+### Bài nâng cao gợi ý
+
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412): rẽ nhánh theo điều kiện, chú ý thứ tự kiểm tra.
+- [3895. Count Digit Appearances](01-mang-va-bang-bam.md#p3895): một bài khởi động khác trong cùng đợt, về tách chữ số.
+- [2469. Convert the Temperature](05-toan-va-bit.md#p2469): bài mô phỏng công thức đơn giản.
+
+### Bài liên quan (cùng tag)
+
+- [43. Multiply Strings](#p0043) (Math, Simulation, String)
+- [67. Add Binary](#p0067) (Math, Simulation, String)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
+- [415. Add Strings](#p0415) (Math, Simulation, String)
+- [537. Complex Number Multiplication](#p0537) (Math, Simulation, String)
+- [592. Fraction Addition and Subtraction](05-toan-va-bit.md#p0592) (Math, Simulation, String)
+
+---
+
+## <a id="p3900"></a>3900. Longest Balanced Substring After One Swap
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-substring-after-one-swap/) · [Lời giải 4 ngôn ngữ](../../medium/3900-longest-balanced-substring-after-one-swap/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi nhị phân, được đổi chỗ hai ký tự bất kỳ nhiều nhất một lần. Sau đó chọn một chuỗi con có số bit 0 bằng số bit 1. Tìm độ dài lớn nhất có thể của chuỗi con đó (chuỗi rỗng cho đáp án 0).
+
+### Cách nghĩ
+
+- **Không đổi chỗ:** bài quen thuộc [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): coi `1` là +1, `0` là −1, chuỗi con cân bằng khi hai tổng tiền tố bằng nhau; lấy vị trí xuất hiện sớm nhất của mỗi giá trị.
+- **Một lần đổi chỗ thay đổi được gì?** Xét cửa sổ `[l, r)`. Đổi hai ký tự cùng nằm trong hoặc cùng nằm ngoài cửa sổ không đổi số 0/1 trong cửa sổ. Đổi một ký tự trong với một ký tự ngoài (khác nhau) làm hiệu "số 1 − số 0" của cửa sổ thay đổi **đúng 2**.
+- Vậy cửa sổ dùng được khi hiệu bằng 0; hoặc hiệu +2 **và còn một bit 0 ở ngoài** để đổi vào; hoặc hiệu −2 và còn một bit 1 ở ngoài.
+- **Biến "còn ở ngoài" thành giới hạn độ dài:** với `Z` bit 0 trong cả chuỗi, cửa sổ hiệu +2 dài `L` chứa `(L − 2)/2` bit 0; còn bit 0 ở ngoài khi và chỉ khi `L ≤ 2Z`. Tương tự hiệu −2 cần `L ≤ 2O`.
+- Vì có giới hạn độ dài, không thể chỉ lấy vị trí sớm nhất. Ta lưu **danh sách mọi vị trí** của từng giá trị tiền tố (tự nhiên đã sắp tăng), và tìm nhị phân vị trí sớm nhất `≥ r − giới hạn`.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố với ±1 cho bài cân bằng 0/1: [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525).
+- Tìm kiếm nhị phân cận dưới trên danh sách đã sắp: [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+- Phân tích tác động của một thao tác "đổi chỗ" lên một đoạn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"100001"`: `Z = 4`, `O = 2`. Cả chuỗi có hiệu −2 nhưng không còn bit 1 nào ở ngoài, nên không dùng được. Cửa sổ `"1000"` có hiệu −2, độ dài 4 ≤ 2·O = 4: bit 1 cuối chuỗi đổi vào được, đáp án 4.
+
+```mermaid
+flowchart TD
+    W["Cửa sổ [l, r)<br/>d = P[r] − P[l]"] --> Q0{"d == 0?"}
+    Q0 -- "Có" --> OK(["Dùng được"])
+    Q0 -- "Không" --> Q1{"d == +2?"}
+    Q1 -- "Có" --> C1{"độ dài ≤ 2·Z?"}
+    C1 -- "Có" --> OK
+    Q1 -- "Không" --> Q2{"d == −2?"}
+    Q2 -- "Có" --> C2{"độ dài ≤ 2·O?"}
+    C2 -- "Có" --> OK
+    Q2 -- "Không, |d| ≥ 4" --> NO(["Một lần đổi không đủ"])
+    C1 -- "Không" --> NO
+    C2 -- "Không" --> NO
+```
+
+Truy vấn cho mỗi điểm kết thúc `r`:
+
+```mermaid
+flowchart LR
+    R["điểm cuối r"] --> A["giá trị P[r], không giới hạn"]
+    R --> B["giá trị P[r] − 2, giới hạn 2Z"]
+    R --> C["giá trị P[r] + 2, giới hạn 2O"]
+    A --> S["tìm nhị phân l đầu tiên<br/>≥ r − giới hạn, cần l < r"]
+    B --> S
+    C --> S
+```
+
+### Các bước giải
+
+1. Đếm `Z`, `O`; tính tiền tố `P` và danh sách vị trí cho mỗi giá trị `P` (dịch chỉ số thêm `n`).
+2. Với mỗi `r` từ 1 tới `n`, thực hiện ba truy vấn như sơ đồ, cập nhật đáp án bằng `r − l`.
+3. Trả về đáp án lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n), ba lần tìm nhị phân cho mỗi vị trí.
+- **Bộ nhớ:** O(n) cho các danh sách vị trí.
+
+### Sau bài này bạn nên biết
+
+- Phân tích **một thao tác ảnh hưởng thế nào tới đại lượng của đoạn** (ở đây là hiệu ±2) để biến bài "có thao tác" về bài tiền tố quen thuộc.
+- Khi điều kiện phụ thuộc vào độ dài, "vị trí sớm nhất" không còn đủ; hãy lưu cả danh sách và tìm nhị phân.
+- Repo đã kiểm chứng lời giải với vét cạn mọi phép đổi chỗ trên các chuỗi ngắn.
+
+### Bài nâng cao gợi ý
+
+- [525. Contiguous Array](18-mang-cong-don-va-cay-fenwick.md#p0525): bài gốc không có phép đổi chỗ.
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): thao tác hạn chế rồi tìm đoạn dài nhất, giải bằng cửa sổ trượt.
+- [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424): cùng kiểu "được sửa một ít, tìm đoạn dài nhất".
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371): tiền tố với trạng thái và vị trí xuất hiện sớm nhất.
+
+### Bài liên quan (cùng tag)
+
+- [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Hash Table, Prefix Sum, String)
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371) (Hash Table, Prefix Sum, String)
+- [1525. Number of Good Ways to Split a String](01-mang-va-bang-bam.md#p1525) (Hash Table, Prefix Sum, String)
+- [1737. Change Minimum Characters to Satisfy One of Three Conditions](18-mang-cong-don-va-cay-fenwick.md#p1737) (Hash Table, Prefix Sum, String)
+- [1915. Number of Wonderful Substrings](05-toan-va-bit.md#p1915) (Hash Table, Prefix Sum, String)
+- [1930. Unique Length-3 Palindromic Subsequences](02-hai-con-tro.md#p1930) (Hash Table, Prefix Sum, String)
+
+---
+
+## <a id="p3913"></a>3913. Sort Vowels by Frequency
+
+**Độ khó:** Trung bình · **Tag:** String, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-vowels-by-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/3913-sort-vowels-by-frequency/)
+
+### Bài toán hỏi gì
+
+Giữ nguyên các phụ âm, chỉ viết lại các vị trí nguyên âm sao cho khi đọc các nguyên âm từ trái sang phải, nguyên âm xuất hiện nhiều nhất đứng trước (tất cả các bản sao của nó), rồi đến nguyên âm kế tiếp... Nếu hai nguyên âm có cùng tần suất, nguyên âm xuất hiện sớm hơn trong chuỗi đứng trước.
+
+### Cách nghĩ
+
+- **Ngây thơ:** gom mọi nguyên âm thành danh sách rồi sắp xếp với khóa (tần suất, vị trí đầu): O(V log V) với V nguyên âm. Đúng và đủ nhanh, nhưng còn gọn hơn được.
+- **Quan sát:** sau khi sắp xếp, các bản sao của cùng một nguyên âm đứng liền nhau. Vậy dãy kết quả hoàn toàn xác định bởi **thứ tự của tối đa 5 nguyên âm khác nhau**. Chỉ cần sắp 5 khóa, rồi lặp mỗi nguyên âm đúng số lần của nó.
+- Đây là mẫu "đếm rồi dựng lại" (counting sort): khi số giá trị khác nhau rất nhỏ, đếm thay vì sắp từng phần tử.
+- Các vị trí nguyên âm trong chuỗi gốc là các "khe"; ta đổ dãy mới vào các khe theo thứ tự.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng hoặc bảng băm.
+- Sắp xếp với khóa nhiều thành phần.
+- Thay nguyên âm tại chỗ: [345. Reverse Vowels of a String](02-hai-con-tro.md#p0345), [2785. Sort Vowels in a String](#p2785).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "aeiaaioooa"`: tần suất a = 4, o = 3, i = 2, e = 1.
+
+```mermaid
+flowchart LR
+    A["Đếm: a=4, e=1, i=2, o=3<br/>vị trí đầu: a0, e1, i2, o6"] --> B["Sắp theo (tần suất giảm, vị trí đầu tăng)<br/>a, o, i, e"]
+    B --> C["Dãy đổ vào: aaaa ooo ii e"]
+    C --> D["Đổ vào 10 khe nguyên âm"]
+    D --> R(["aaaaoooiie"])
+```
+
+Hai lượt duyệt và một lần sắp hằng số:
+
+```mermaid
+flowchart TD
+    S["Chuỗi s"] --> P1["Lượt 1: đếm tần suất<br/>và vị trí đầu của mỗi nguyên âm"]
+    P1 --> SORT["Sắp tối đa 5 nguyên âm"]
+    SORT --> FILL["Dãy đổ = mỗi nguyên âm lặp đúng tần suất"]
+    FILL --> P2["Lượt 2: khe nguyên âm thứ j nhận ký tự thứ j"]
+    P2 --> OUT(["Chuỗi kết quả"])
+```
+
+### Các bước giải
+
+1. Duyệt `s`, đếm mỗi nguyên âm và ghi lại chỉ số xuất hiện đầu tiên.
+2. Sắp các nguyên âm có mặt theo `(-tần suất, vị trí đầu)`.
+3. Dựng dãy đổ: nối mỗi nguyên âm lặp đúng tần suất của nó.
+4. Duyệt `s` lần nữa, thay nguyên âm thứ `j` bằng ký tự thứ `j` của dãy đổ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), phần sắp xếp chỉ có 5 phần tử.
+- **Bộ nhớ:** O(n) cho chuỗi kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi số giá trị khác nhau nhỏ (5 nguyên âm, 26 chữ cái), đếm rồi dựng lại nhanh và gọn hơn sắp xếp từng phần tử.
+- Luật phá hòa "theo lần xuất hiện đầu" cần lưu thêm một mảng vị trí đầu.
+- Mẫu "trích các phần tử đặc biệt, biến đổi, đổ lại vào đúng khe" dùng rất nhiều trong bài chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [2785. Sort Vowels in a String](#p2785): cùng mẫu đổ lại khe, sắp theo mã ký tự.
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451): sắp ký tự theo tần suất trên cả chuỗi.
+- [1636. Sort Array by Increasing Frequency](01-mang-va-bang-bam.md#p1636): sắp theo tần suất với luật phá hòa khác.
+
+### Bài liên quan (cùng tag)
+
+- [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Sorting, String)
+- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Counting, Sorting, String)
+- [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Sorting, String)
+- [1366. Rank Teams by Votes](01-mang-va-bang-bam.md#p1366) (Counting, Sorting, String)
+- [1657. Determine if Two Strings Are Close](01-mang-va-bang-bam.md#p1657) (Counting, Sorting, String)
+- [3016. Minimum Number of Pushes to Type Word II](01-mang-va-bang-bam.md#p3016) (Counting, Sorting, String)
+
+---
+
+## <a id="p3921"></a>3921. Score Validator
+
+**Độ khó:** Dễ · **Tag:** Array, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/score-validator/) · [Lời giải 4 ngôn ngữ](../../easy/3921-score-validator/)
+
+### Bài toán hỏi gì
+
+Đọc lần lượt một danh sách sự kiện ghi điểm: số điểm, sự kiện `"W"` làm tăng bộ đếm, và hai loại sự kiện thêm mỗi loại một điểm. Dừng sớm khi bộ đếm chạm 10. Trả về điểm và bộ đếm cuối cùng.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng trực tiếp**: không có mẹo thuật toán, chỉ cần làm đúng từng quy tắc.
+- Mỗi sự kiện thuộc một trong ba nhóm: tăng bộ đếm (`"W"`), cộng 1 (`"WD"`, `"NB"`), hoặc cộng giá trị của chữ số.
+- Chi tiết dễ sai: phải dừng **ngay sau** lần `"W"` thứ mười, nên các sự kiện phía sau (kể cả cộng điểm) bị bỏ qua.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng và rẽ nhánh theo giá trị chuỗi.
+- Chuyển chuỗi chữ số thành số nguyên.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Lấy sự kiện e tiếp theo"] --> W{"e = 'W' ?"}
+    W -- "Có" --> C["counter += 1"] --> T{"counter = 10 ?"}
+    T -- "Có" --> R(["Dừng, trả [score, counter]"])
+    T -- "Không" --> S
+    W -- "Không" --> X{"e = 'WD' hoặc 'NB' ?"}
+    X -- "Có" --> P1["score += 1"] --> S
+    X -- "Không" --> P2["score += số trong e"] --> S
+```
+
+Ví dụ `["1", "4", "W", "6", "WD"]`: điểm lần lượt 1, 5, 5, 11, 12; bộ đếm lên 1 ở sự kiện thứ ba. Kết quả `[12, 1]`.
+
+### Các bước giải
+
+1. Khởi tạo `score = 0`, `counter = 0`.
+2. Duyệt từng sự kiện theo ba nhóm ở trên.
+3. Ngay khi `counter` bằng 10 thì thoát vòng lặp.
+4. Trả về `[score, counter]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi sự kiện xử lý một lần.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài mô phỏng, hãy liệt kê đủ các loại đầu vào trước khi viết code.
+- Điều kiện dừng sớm phải kiểm tra **đúng thời điểm** (sau khi cập nhật bộ đếm).
+- So sánh chuỗi bằng `==` trong C# và `===` trong JS là so theo nội dung.
+
+### Bài nâng cao gợi ý
+
+- [682. Baseball Game](07-ngan-xep.md#p0682): mô phỏng ghi điểm với ngăn xếp.
+- [1598. Crawler Log Folder](01-mang-va-bang-bam.md#p1598): mô phỏng theo danh sách thao tác dạng chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [68. Text Justification](#p0068) (Array, Simulation, String)
+- [1324. Print Words Vertically](#p1324) (Array, Simulation, String)
+- [2011. Final Value of Variable After Performing Operations](01-mang-va-bang-bam.md#p2011) (Array, Simulation, String)
+- [2056. Number of Valid Move Combinations On Chessboard](09-quay-lui.md#p2056) (Array, Simulation, String)
+- [2109. Adding Spaces to a String](#p2109) (Array, Simulation, String)
+- [2744. Find Maximum Number of String Pairs](01-mang-va-bang-bam.md#p2744) (Array, Simulation, String)
+
+---
+
+## <a id="p3922"></a>3922. Minimum Flips to Make Binary String Coherent
+
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-flips-to-make-binary-string-coherent/) · [Lời giải 4 ngôn ngữ](../../medium/3922-minimum-flips-to-make-binary-string-coherent/)
+
+### Bài toán hỏi gì
+
+Lật ít bit nhất của một chuỗi nhị phân để trong chuỗi không còn `011` hay `110` dưới dạng **dãy con** (không cần liền nhau).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chuỗi đích rồi so: 2^n chuỗi, không khả thi. Quy hoạch động theo trạng thái "đã thấy bao nhiêu ký tự của mẫu" làm được nhưng rườm rà.
+- **Câu hỏi then chốt:** chuỗi "gắn kết" trông như thế nào? Nếu mô tả được toàn bộ chúng, chỉ cần tính chi phí biến `s` thành từng dạng.
+- Ít hơn hai số `1` thì chắc chắn không có mẫu nào. Có từ hai số `1` trở lên: mỗi số `0` phải có **nhiều nhất một** số `1` phía trước (nếu không sẽ có `110`) và **nhiều nhất một** phía sau (nếu không sẽ có `011`). Vậy nếu có số `0` thì tổng số `1` đúng bằng 2 và mọi số `0` nằm giữa chúng.
+- Chỉ còn **ba dạng**: toàn `1`; nhiều nhất một số `1`; và `1 0...0 1` (số `1` đúng ở hai đầu). Chi phí mỗi dạng là một phép đếm.
+- Repo đã kiểm chứng bằng vét cạn mọi chuỗi độ dài tới 9.
+
+### Kiến thức cần có trước
+
+- Khái niệm dãy con (subsequence) khác chuỗi con.
+- Đếm ký tự trong chuỗi.
+- Tư duy "mô tả tập nghiệm rồi tối ưu trên từng dạng", giống [926. Flip String to Monotone Increasing](10-quy-hoach-dong.md#p0926).
+
+### Ý tưởng và sơ đồ
+
+Phân tích một số `0` khi chuỗi có ít nhất hai số `1`:
+
+```mermaid
+flowchart TD
+    Z["Có một số 0 tại vị trí p"] --> A{"Có ≥ 2 số 1 trước p?"}
+    A -- "Có" --> B1["Xuất hiện 110: loại"]
+    A -- "Không" --> C{"Có ≥ 2 số 1 sau p?"}
+    C -- "Có" --> B2["Xuất hiện 011: loại"]
+    C -- "Không" --> D["Đúng 1 số 1 mỗi bên<br/>⇒ dạng 1 0...0 1"]
+```
+
+Ba dạng đích và chi phí với `s = "1010"` (`ones = 2`, `zeros = 2`):
+
+```mermaid
+flowchart LR
+    S["s = 1010"] --> T1["Toàn 1:<br/>lật 2 số 0 → 2"]
+    S --> T2["≤ một số 1:<br/>lật ones - 1 → 1"]
+    S --> T3["1 0...0 1:<br/>đầu đúng, cuối sai (1)<br/>+ số 1 bên trong (1) → 2"]
+    T1 --> M(["min = 1"])
+    T2 --> M
+    T3 --> M
+```
+
+### Các bước giải
+
+1. Đếm `ones` và `zeros`.
+2. `best = min(zeros, max(ones - 1, 0))`.
+3. Nếu `n ≥ 2`, thử thêm dạng thứ ba: số đầu mút không phải `1` cộng số `1` nằm bên trong.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) cho một lần đếm.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với ràng buộc "cấm dãy con", hãy hỏi mỗi vị trí cần thỏa gì với **số lượng** ký tự trước và sau nó.
+- Khi tập chuỗi hợp lệ có ít dạng, đáp án là min chi phí qua từng dạng: nhanh và dễ chứng minh.
+- Cẩn thận các trường hợp biên: chuỗi độ dài 1, chuỗi toàn `0` (dạng thứ hai cần `ones - 1` nhưng không âm).
+
+### Bài nâng cao gợi ý
+
+- [926. Flip String to Monotone Increasing](10-quy-hoach-dong.md#p0926): lật ít nhất để chuỗi có dạng `0...01...1`.
+- [1653. Minimum Deletions to Make String Balanced](11-tham-lam.md#p1653): cùng ý tưởng nhưng xóa thay vì lật.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p3931"></a>3931. Check Adjacent Digit Differences
+
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-adjacent-digit-differences/) · [Lời giải 4 ngôn ngữ](../../easy/3931-check-adjacent-digit-differences/)
+
+### Bài toán hỏi gì
+
+Kiểm tra xem mọi cặp chữ số đứng cạnh nhau trong một chuỗi chữ số có chênh lệch không quá 2 hay không.
+
+### Cách nghĩ
+
+- Điều kiện "mọi cặp kề nhau" chỉ cần duyệt một lượt, so sánh mỗi chữ số với chữ số kế tiếp.
+- Chỉ một cặp vi phạm là đủ kết luận `false`, nên có thể dừng sớm.
+- Mã ký tự của các chữ số `'0'..'9'` liên tiếp nhau, nên hiệu mã ký tự bằng hiệu chữ số, khỏi cần đổi sang số.
+
+### Kiến thức cần có trước
+
+- Duyệt chuỗi theo cặp kề nhau `(s[i], s[i+1])`.
+- Giá trị tuyệt đối.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart LR
+    S["s = 129"] --> P1["|1 - 2| = 1 ≤ 2"]
+    P1 --> P2["|2 - 9| = 7 > 2"]
+    P2 --> R(["false"])
+```
+
+```mermaid
+flowchart TD
+    I["i = 0"] --> Q{"i + 1 < n ?"}
+    Q -- "Không" --> T(["true"])
+    Q -- "Có" --> D{"|s[i] - s[i+1]| > 2 ?"}
+    D -- "Có" --> F(["false"])
+    D -- "Không" --> N["i += 1"] --> Q
+```
+
+### Các bước giải
+
+1. Duyệt `i` từ 0 tới `n - 2`.
+2. Nếu `|s[i] - s[i+1]| > 2` thì trả `false`.
+3. Hết vòng lặp thì trả `true`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu "duyệt cặp kề" là nền của nhiều bài kiểm tra tính chất cục bộ của dãy.
+- Dừng sớm khi gặp phản ví dụ.
+- Trừ mã ký tự chữ số cho ngay hiệu chữ số.
+
+### Bài nâng cao gợi ý
+
+- [1446. Consecutive Characters](#p1446): duyệt cặp kề để đếm đoạn ký tự giống nhau.
+- [1784. Check if Binary String Has at Most One Segment of Ones](#p1784): kiểm tra tính chất cục bộ trên chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)
+- [5. Longest Palindromic Substring](#p0005) (String)
+- [6. Zigzag Conversion](#p0006) (String)
+- [8. String to Integer (atoi)](#p0008) (String)
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010) (String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (String)
+
+---
+
+## <a id="p3934"></a>3934. Smallest Unique Subarray
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Rolling Hash, Suffix Array, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-unique-subarray/) · [Lời giải 4 ngôn ngữ](../../hard/3934-smallest-unique-subarray/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài nhỏ nhất `L` sao cho có một đoạn con liên tiếp dài `L` chỉ xuất hiện đúng một lần trong mảng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi độ dài, so mọi cặp đoạn con: O(n³), không khả thi với n = 10^5.
+- **Đáp án luôn tồn tại:** cả mảng chỉ xuất hiện một lần.
+- **Tính đơn điệu:** nếu một đoạn dài `L` là duy nhất thì nối dài nó thêm một phần tử (khi còn chỗ) vẫn duy nhất, vì một bản sao thứ hai của đoạn dài sẽ chứa một bản sao thứ hai của đoạn ngắn. Vậy "có đoạn duy nhất dài `L`" đúng từ một ngưỡng trở đi ⇒ **tìm nhị phân theo `L`**.
+- **Kiểm tra một `L`:** cần đếm số lần xuất hiện của mọi cửa sổ dài `L`. So sánh trực tiếp tốn O(L) mỗi cửa sổ; **băm lăn** (rolling hash) cho băm mỗi cửa sổ trong O(1) từ băm tiền tố, rồi đếm bằng bảng băm.
+- **Va chạm băm** chỉ có thể làm hai cửa sổ khác nhau "trông giống nhau", tức làm đáp án lớn hơn. Dùng **hai modulo độc lập** khiến xác suất này gần như bằng 0. Cách tất định là mảng hậu tố + LCP: đoạn duy nhất ngắn nhất bắt đầu tại `i` dài `max(lcp với hai hàng xóm) + 1`.
+
+### Kiến thức cần có trước
+
+- Tìm nhị phân trên đáp án với hàm kiểm tra đơn điệu.
+- Băm đa thức và công thức băm đoạn `h[i+L] - h[i]·B^L`: [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187).
+- Bài cùng khuôn "tìm nhị phân + băm lăn": [1044. Longest Duplicate Substring](#p1044).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 1, 2, 2, 1]`:
+
+```mermaid
+flowchart LR
+    L1["L = 1:<br/>[1]×3, [2]×2<br/>không có đoạn duy nhất"] --> L2["L = 2:<br/>[1,1] [1,2] [2,2] [2,1]<br/>mỗi đoạn 1 lần"]
+    L2 --> R(["Đáp án 2"])
+```
+
+Vì sao tìm nhị phân đúng:
+
+```mermaid
+flowchart TD
+    U["Đoạn A dài L xuất hiện đúng 1 lần, tại p"] --> E["Nối thêm 1 phần tử: đoạn A' dài L+1"]
+    E --> Q{"A' xuất hiện ở vị trí q ≠ p?"}
+    Q -- "Nếu có" --> C["Thì A cũng xuất hiện ở q (hoặc q+1) ≠ p<br/>mâu thuẫn"]
+    Q -- "Không" --> OK(["A' cũng duy nhất ⇒ tính chất đơn điệu"])
+```
+
+### Các bước giải
+
+1. Tính băm tiền tố và lũy thừa cơ số cho hai modulo.
+2. `hasUnique(L)`: băm mọi cửa sổ dài `L` thành cặp `(a, b)`, đếm bằng bảng băm, trả về có cặp nào xuất hiện đúng 1 lần không.
+3. Tìm nhị phân `L` nhỏ nhất trong `[1, n]` có `hasUnique(L)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) kỳ vọng: O(log n) lần kiểm tra, mỗi lần O(n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- "Độ dài nhỏ nhất/lớn nhất sao cho tồn tại đoạn ..." thường đơn điệu ⇒ tìm nhị phân + kiểm tra tuyến tính.
+- Băm lăn biến so sánh đoạn con thành so sánh số; dùng hai modulo để giảm va chạm.
+- Trong JS, tích hai số cỡ 10^9 vượt độ chính xác của số thực: phải tách phép nhân (hoặc dùng BigInt).
+- Mảng hậu tố + LCP là công cụ tất định cho mọi câu hỏi "đoạn lặp/duy nhất".
+
+### Bài nâng cao gợi ý
+
+- [1044. Longest Duplicate Substring](#p1044): bài đối ngẫu, đoạn lặp dài nhất, cùng kỹ thuật.
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718): tìm nhị phân + băm trên hai mảng.
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187): băm cửa sổ độ dài cố định.
+
+### Bài liên quan (cùng tag)
+
+- [1923. Longest Common Subpath](05-toan-va-bit.md#p1923) (Array, Binary Search, Hash Function, Rolling Hash, Suffix Array)
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Array, Binary Search, Hash Function, Rolling Hash)
+- [1044. Longest Duplicate Substring](#p1044) (Binary Search, Hash Function, Rolling Hash, Suffix Array)
+- [2223. Sum of Scores of Built Strings](#p2223) (Binary Search, Hash Function, Rolling Hash, Suffix Array)
+- [2261. K Divisible Elements Subarrays](16-cay-tien-to-trie.md#p2261) (Array, Hash Function, Hash Table, Rolling Hash)
+- [3291. Minimum Number of Valid Strings to Form Target I](#p3291) (Array, Binary Search, Hash Function, Rolling Hash)
+
+---
+
+## <a id="p3955"></a>3955. Valid Binary Strings With Cost Limit
+
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-binary-strings-with-cost-limit/) · [Lời giải 4 ngôn ngữ](../../medium/3955-valid-binary-strings-with-cost-limit/)
+
+### Bài toán hỏi gì
+
+Liệt kê mọi xâu nhị phân độ dài `n` không có hai ký tự `'1'` đứng cạnh nhau, đồng thời tổng các chỉ số chứa `'1'` (gọi là chi phí) không vượt quá `k`. Thứ tự kết quả tùy ý.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh cả 2^n xâu rồi lọc. Với `n <= 12` thì vẫn chạy được, nhưng phần lớn công sức đổ vào xâu sai.
+- **Tốt hơn:** dựng xâu từ trái sang phải bằng **quay lui**, và chỉ đi vào nhánh còn hợp lệ:
+  - ghi `'0'` luôn được;
+  - ghi `'1'` ở vị trí `i` chỉ khi ký tự trước không phải `'1'` **và** `cost + i <= k`.
+- Chi phí chỉ tăng khi ta đi tiếp, nên nhánh nào vượt `k` thì cắt ngay; mọi lá của cây tìm kiếm đều là một đáp án. Đây là ý tưởng "**cắt tỉa sớm**": kiểm tra ràng buộc ngay khi đặt ký tự, không đợi tới cuối.
+
+### Kiến thức cần có trước
+
+- Quay lui (backtracking) với một bộ đệm dùng chung: thêm ký tự, đệ quy, gỡ ký tự.
+- Bài [22. Generate Parentheses](09-quay-lui.md#p0022) (sinh dấu ngoặc hợp lệ) có cùng khuôn mẫu "chỉ đặt ký tự khi còn hợp lệ".
+
+### Ý tưởng và sơ đồ
+
+Cây quay lui cho `n = 3`, `k = 1` (mỗi nút ghi tiền tố và chi phí):
+
+```mermaid
+flowchart TD
+    R["'' chi phí 0"] --> A["'0' chi phí 0"]
+    R --> B["'1' chi phí 0"]
+    A --> A0["'00' chi phí 0"]
+    A --> A1["'01' chi phí 1"]
+    B --> B0["'10' chi phí 0"]
+    A0 --> L1(["'000'"])
+    A0 --> X1["'001' cần 2, vượt k: cắt"]
+    A1 --> L2(["'010'"])
+    B0 --> L3(["'100'"])
+    B0 --> X2["'101' cần 2, vượt k: cắt"]
+```
+
+Quy tắc quyết định tại mỗi vị trí:
+
+```mermaid
+flowchart LR
+    S["Vị trí i"] --> Z["Ghi '0', đi tiếp"]
+    S --> Q{"Trước đó là '1'?"}
+    Q -- "Có" --> N["Không ghi '1'"]
+    Q -- "Không" --> C{"cost + i <= k?"}
+    C -- "Có" --> O["Ghi '1', cost += i"]
+    C -- "Không" --> N
+```
+
+### Các bước giải
+
+1. Đệ quy với tham số `(i, cost, trướcLà1)` và bộ đệm ký tự.
+2. Khi `i == n`, lưu xâu hiện tại.
+3. Thử `'0'`; sau đó thử `'1'` nếu thỏa cả hai điều kiện.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · F), với F là số xâu hợp lệ (không quá số Fibonacci, khoảng 377 khi `n = 12`).
+- **Bộ nhớ:** O(n) cho độ sâu đệ quy, chưa kể kết quả.
+
+### Sau bài này bạn nên biết
+
+- Kiểm tra ràng buộc **ngay khi đặt** phần tử thay vì lọc ở cuối giúp quay lui chỉ đi trên nhánh có ích.
+- Số xâu không có hai `'1'` liền nhau tăng theo dãy Fibonacci; đây là nền cho các bài đếm bằng DP.
+- Khi đề cho phép "thứ tự tùy ý", bộ kiểm thử phải so sánh không theo thứ tự.
+
+### Bài nâng cao gợi ý
+
+- [22. Generate Parentheses](09-quay-lui.md#p0022): sinh mọi xâu ngoặc hợp lệ bằng quay lui có điều kiện.
+- [600. Non-negative Integers without Consecutive Ones](10-quy-hoach-dong.md#p0600): đếm (không liệt kê) số không có hai bit 1 liền nhau, cần DP theo chữ số.
+- [1415. The k-th Lexicographical String of All Happy Strings of Length n](#p1415): liệt kê xâu có ràng buộc hàng xóm theo thứ tự từ điển.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Backtracking, Bit Manipulation, String)
+- [756. Pyramid Transition Matrix](09-quay-lui.md#p0756) (Backtracking, Bit Manipulation, String)
+- [784. Letter Case Permutation](09-quay-lui.md#p0784) (Backtracking, Bit Manipulation, String)
+- [816. Ambiguous Coordinates](#p0816) (Backtracking, Enumeration, String)
+- [949. Largest Time for Given Digits](09-quay-lui.md#p0949) (Backtracking, Enumeration, String)
+- [1239. Maximum Length of a Concatenated String with Unique Characters](09-quay-lui.md#p1239) (Backtracking, Bit Manipulation, String)
+
+---
+
+## <a id="p3968"></a>3968. Maximum Manhattan Distance After All Moves
+
+**Độ khó:** Trung bình · **Tag:** Math, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-manhattan-distance-after-all-moves/) · [Lời giải 4 ngôn ngữ](../../medium/3968-maximum-manhattan-distance-after-all-moves/)
+
+### Bài toán hỏi gì
+
+Một chuỗi các bước đi đơn vị trên mặt phẳng, xuất phát từ gốc tọa độ. Một số bước là ký tự đại diện `_`, ta được tự chọn hướng cho từng bước đó. Hỏi khoảng cách Manhattan từ gốc tới điểm cuối lớn nhất có thể là bao nhiêu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách gán hướng cho các ký tự `_`: 4^c khả năng với c ký tự đại diện, không khả thi khi chuỗi dài tới 10^5.
+- **Câu hỏi mở khóa:** điểm cuối có phụ thuộc vào **thứ tự** các bước không? Không. Tọa độ cuối chỉ là tổng các vectơ, nên chỉ cần **đếm** số bước mỗi hướng.
+- Các bước cố định đưa ta tới `(R - L, U - D)`, khoảng cách `|R - L| + |U - D|`.
+- Mỗi bước, dù hướng nào, chỉ thay đổi đúng một tọa độ một đơn vị, nên khoảng cách Manhattan tăng **nhiều nhất 1**. Và ta luôn đạt được mức tăng đó: chọn trục mà tọa độ đang lệch về một phía rồi đi tiếp về phía đó (nếu tọa độ bằng 0 thì đi hướng nào cũng được).
+- Vậy cận trên và cách đạt cận trên trùng nhau: đáp án là `|R - L| + |U - D| + số ký tự '_'`.
+
+Đây là kiểu lập luận "cận trên + xây dựng": chứng minh không thể tốt hơn X, rồi chỉ ra một cách đạt đúng X.
+
+### Kiến thức cần có trước
+
+- Khoảng cách Manhattan `|x| + |y|`.
+- Đếm tần suất ký tự trong chuỗi.
+- Bất đẳng thức tam giác cho giá trị tuyệt đối: `|a + 1| ≤ |a| + 1`.
+
+### Ý tưởng và sơ đồ
+
+Với `moves = "L_D_"`: các bước cố định là một `L` và một `D`, nên điểm tạm là `(-1, -1)`, khoảng cách 2. Hai ký tự `_` mỗi cái cộng thêm 1, ví dụ chọn `D` rồi `L`, điểm cuối `(-2, -2)`, khoảng cách 4.
+
+```mermaid
+flowchart LR
+    A["Chuỗi bước đi"] --> B["Đếm U, D, L, R, _"]
+    B --> C["Vectơ cố định<br/>(R - L, U - D)"]
+    C --> D["Khoảng cách cố định<br/>|R - L| + |U - D|"]
+    D --> E["Cộng thêm số '_'<br/>(mỗi bước +1)"]
+    E --> F(["Đáp án"])
+```
+
+Vì sao mỗi `_` luôn cộng được đúng 1:
+
+```mermaid
+flowchart TD
+    S["Đang ở (x, y), gặp '_'"] --> Q{"x khác 0?"}
+    Q -- "Có" --> X["Đi theo dấu của x<br/>|x| tăng 1"]
+    Q -- "Không" --> Y["Đi theo dấu của y,<br/>hoặc hướng tùy ý nếu y = 0"]
+    X --> R(["Khoảng cách tăng đúng 1"])
+    Y --> R
+```
+
+### Các bước giải
+
+1. Đếm số ký tự `U`, `D`, `L`, `R`, `_`.
+2. Tính `|U - D| + |L - R|`.
+3. Cộng thêm số ký tự `_` và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt đếm.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi kết quả chỉ phụ thuộc **tổng** các bước, bỏ qua thứ tự và chỉ đếm.
+- Mẫu chứng minh tham lam gọn: "mỗi thao tác tăng nhiều nhất 1" + "luôn có cách tăng đúng 1" ⇒ đáp án = giá trị ban đầu + số thao tác.
+- Cẩn thận đừng mô phỏng từng bước rồi chọn hướng cục bộ một cách phức tạp; công thức đóng đã đủ.
+
+### Bài nâng cao gợi ý
+
+- [657. Robot Return to Origin](#p0657): phiên bản đơn giản nhất, chỉ cần đếm để biết có về gốc không.
+- [2833. Furthest Point From Origin](01-mang-va-bang-bam.md#p2833): cùng ý tưởng trên một trục, ký tự `_` cộng thẳng vào độ lệch.
+- [3443. Maximum Manhattan Distance After K Changes](05-toan-va-bit.md#p3443): được đổi tối đa k bước và hỏi khoảng cách lớn nhất tại mọi thời điểm, cần xét theo tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [1830. Minimum Number of Operations to Make String Sorted](05-toan-va-bit.md#p1830) (Counting, Math, String)
+- [2514. Count Anagrams](05-toan-va-bit.md#p2514) (Counting, Math, String)
+- [3084. Count Substrings Starting and Ending with Given Character](01-mang-va-bang-bam.md#p3084) (Counting, Math, String)
+- [3335. Total Characters in String After Transformations I](10-quy-hoach-dong.md#p3335) (Counting, Math, String)
+- [3337. Total Characters in String After Transformations II](10-quy-hoach-dong.md#p3337) (Counting, Math, String)
+- [3443. Maximum Manhattan Distance After K Changes](05-toan-va-bit.md#p3443) (Counting, Math, String)
+
+---
+
+## <a id="p3986"></a>3986. Number of Elapsed Seconds Between Two Times
+
+**Độ khó:** Dễ · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-elapsed-seconds-between-two-times/) · [Lời giải 4 ngôn ngữ](../../easy/3986-number-of-elapsed-seconds-between-two-times/)
+
+### Bài toán hỏi gì
+
+Cho hai mốc giờ dạng `HH:MM:SS` trong cùng một ngày, mốc sau không sớm hơn mốc trước. Hỏi giữa chúng có bao nhiêu giây.
+
+### Cách nghĩ
+
+- Trừ trực tiếp từng phần (giờ, phút, giây) sẽ phải xử lý "mượn" khi phút hoặc giây của mốc sau nhỏ hơn, dễ sai.
+- Cách gọn hơn: đổi cả hai mốc về **cùng một đơn vị**, số giây tính từ nửa đêm: `HH·3600 + MM·60 + SS`. Sau đó chỉ còn một phép trừ.
+- Đề bảo đảm mốc sau không sớm hơn, nên không cần xử lý qua ngày.
+
+### Kiến thức cần có trước
+
+- Tách chuỗi theo ký tự `:` và đổi sang số.
+- Đổi đơn vị thời gian.
+
+### Ý tưởng và sơ đồ
+
+Với `12:34:56` và `13:00:00`:
+
+```mermaid
+flowchart LR
+    A["12:34:56"] --> SA["12·3600 + 34·60 + 56<br/>= 45296"]
+    B["13:00:00"] --> SB["13·3600<br/>= 46800"]
+    SA --> D(["46800 - 45296 = 1504"])
+    SB --> D
+```
+
+### Các bước giải
+
+1. Viết hàm đổi chuỗi `HH:MM:SS` thành số giây từ nửa đêm.
+2. Trả về hiệu của hai giá trị.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1), chuỗi có độ dài cố định.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **chuẩn hóa về một đơn vị** rồi mới tính toán giúp tránh các trường hợp "mượn/nhớ" rối rắm.
+- Nếu đề cho phép qua nửa đêm, chỉ cần cộng thêm 86400 khi hiệu âm.
+
+### Bài nâng cao gợi ý
+
+- [539. Minimum Time Difference](05-toan-va-bit.md#p0539): cũng đổi giờ thành phút, nhưng phải tính cả vòng qua nửa đêm.
+- [2224. Minimum Number of Operations to Convert Time](11-tham-lam.md#p2224): đổi về phút rồi tham lam với các bước 60, 15, 5, 1.
+- [1736. Latest Time by Replacing Hidden Digits](#p1736): làm việc với từng chữ số của định dạng giờ.
+
+### Bài liên quan (cùng tag)
+
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math, String)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math, String)
+- [43. Multiply Strings](#p0043) (Math, String)
+- [67. Add Binary](#p0067) (Math, String)
+- [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Math, String)
+- [168. Excel Sheet Column Title](05-toan-va-bit.md#p0168) (Math, String)
+
+---
+
+## <a id="p3995"></a>3995. Minimum Cost to Convert String III
+
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-iii/) · [Lời giải 4 ngôn ngữ](../../hard/3995-minimum-cost-to-convert-string-iii/)
+
+### Bài toán hỏi gì
+
+Cần biến `source` thành `target` (cùng độ dài) bằng các luật viết lại. Mỗi luật thay một cửa sổ khớp với mẫu (dấu `*` khớp chữ bất kỳ) bằng một chuỗi thay thế cố định, với chi phí bằng chi phí gốc cộng số dấu `*` trong mẫu. Mỗi vị trí chỉ được nằm trong tối đa một lần áp dụng. Tìm tổng chi phí nhỏ nhất hoặc -1.
+
+### Cách nghĩ
+
+- **Thoạt nhìn** bài có vẻ phức tạp: luật áp dụng theo thứ tự nào, chuỗi thay đổi dần ra sao?
+- **Câu hỏi then chốt:** ràng buộc "mỗi vị trí dùng tối đa một lần" nói gì? Nó nghĩa là khi một luật được áp dụng, các ký tự nó đọc **vẫn là ký tự gốc** của `source`, và ký tự cuối cùng tại các vị trí đó **chính là chuỗi thay thế**. Thứ tự áp dụng không còn quan trọng.
+- Vậy một lời giải chỉ là một tập các **cửa sổ rời nhau**, mỗi cửa sổ phải hợp lệ độc lập (mẫu khớp `source`, thay thế bằng `target`), còn các vị trí không bị phủ phải sẵn bằng nhau.
+- Đây là bài **chia đoạn chuỗi** quen thuộc như Word Break: `dp[i]` là chi phí nhỏ nhất để xử lý xong `i` vị trí đầu, và mỗi bước hoặc để nguyên một vị trí, hoặc phủ một cửa sổ bằng một luật.
+- Kích thước: 5000 vị trí, 200 luật, mẫu dài tối đa 20: khoảng 2·10^7 phép so ký tự, đủ nhanh.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động chia đoạn chuỗi: [139. Word Break](10-quy-hoach-dong.md#p0139).
+- So khớp với ký tự đại diện `*` cho đúng một ký tự (đơn giản hơn nhiều so với [44. Wildcard Matching](10-quy-hoach-dong.md#p0044)).
+
+### Ý tưởng và sơ đồ
+
+Với `source = "hello"`, `target = "world"`, luật `he → wo` (giá 3) và `llo → rld` (giá 4):
+
+```mermaid
+flowchart LR
+    D0["dp[0] = 0"] -- "luật he→wo, giá 3" --> D2["dp[2] = 3"]
+    D2 -- "luật llo→rld, giá 4" --> D5["dp[5] = 7"]
+    D0 -. "h ≠ w: không để nguyên được" .-> X["dp[1] = ∞"]
+    D5 --> R(["Đáp án 7"])
+```
+
+Các chuyển trạng thái từ một vị trí `i`:
+
+```mermaid
+flowchart TD
+    I["dp[i] hữu hạn"] --> Q1{"source[i] = target[i]?"}
+    Q1 -- "Có" --> K["dp[i+1] = min(dp[i+1], dp[i])"]
+    I --> R["Với mỗi luật độ dài L"]
+    R --> Q2{"Mẫu khớp source[i..i+L)<br/>và thay thế = target[i..i+L)?"}
+    Q2 -- "Có" --> U["dp[i+L] = min(dp[i+L], dp[i] + giá)"]
+    Q2 -- "Không" --> SKIP["Bỏ qua luật"]
+```
+
+Giá của luật được tính sẵn: chi phí gốc cộng số dấu `*`. Trước khi so ký tự, kiểm tra `dp[i] + giá < dp[i+L]`; nếu không thì khỏi so.
+
+### Các bước giải
+
+1. Tính trước giá đầy đủ của mỗi luật.
+2. `dp[0] = 0`, các ô khác vô cùng.
+3. Duyệt `i` từ 0; với `dp[i]` hữu hạn, thử để nguyên vị trí `i` và thử mọi luật đặt tại `i`.
+4. Trả về `dp[n]`, hoặc -1 nếu vẫn vô cùng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·R·L), với R luật dài tối đa L.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ ràng buộc "không dùng lại": nó thường biến một quá trình động thành một bài **chọn các đoạn rời nhau**.
+- Mẫu quy hoạch động "phủ chuỗi bằng các mảnh" (Word Break) áp dụng được cả khi mảnh có ký tự đại diện và có giá.
+- Kiểm tra rẻ (so sánh chi phí) đặt trước kiểm tra đắt (so chuỗi) để cắt bớt việc.
+
+### Bài nâng cao gợi ý
+
+- [2976. Minimum Cost to Convert String I](14-do-thi-bfs-dfs.md#p2976): đổi từng ký tự, chi phí qua đường đi ngắn nhất giữa các chữ cái.
+- [2977. Minimum Cost to Convert String II](14-do-thi-bfs-dfs.md#p2977): đổi chuỗi con, kết hợp đường đi ngắn nhất và quy hoạch động chia đoạn.
+- [139. Word Break](10-quy-hoach-dong.md#p0139): khuôn quy hoạch động chia đoạn cơ bản.
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044): so khớp ký tự đại diện tổng quát hơn với `*` khớp chuỗi tùy ý.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Dynamic Programming, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Dynamic Programming, String)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, String)
+- [474. Ones and Zeroes](10-quy-hoach-dong.md#p0474) (Array, Dynamic Programming, String)
+- [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Dynamic Programming, String)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, String)

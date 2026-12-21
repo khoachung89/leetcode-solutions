@@ -119,6 +119,8 @@ flowchart TD
 | 3676 | [Count Bowl Subarrays](#p3676) | Trung bình | Monotonic decreasing stack (pairs that see each other) |
 | 3703 | [Remove K-Balanced Substrings](#p3703) | Trung bình | Stack of character runs |
 | 3746 | [Minimum String Length After Balanced Removals](#p3746) | Trung bình | Counting: balanced removals cancel a/b pairs |
+| 3834 | [Merge Adjacent Equal Elements](#p3834) | Trung bình | Stack that merges the top pair while equal |
+| 3878 | [Count Good Subarrays](#p3878) | Khó | Contribution counting with per-bit nearest blockers |
 
 ---
 
@@ -901,9 +903,9 @@ flowchart LR
 - [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
 - [1081. Smallest Subsequence of Distinct Characters](#p1081) (Greedy, Monotonic Stack, Stack, String)
 - [2030. Smallest K-Length Subsequence With Occurrences of a Letter](04-xu-ly-chuoi.md#p2030) (Greedy, Monotonic Stack, Stack, String)
+- [3816. Lexicographically Smallest String After Deleting Duplicate Characters](04-xu-ly-chuoi.md#p3816) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
-- [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 
 ---
 
@@ -1257,9 +1259,9 @@ flowchart TD
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
 - [1081. Smallest Subsequence of Distinct Characters](#p1081) (Greedy, Monotonic Stack, Stack, String)
 - [2030. Smallest K-Length Subsequence With Occurrences of a Letter](04-xu-ly-chuoi.md#p2030) (Greedy, Monotonic Stack, Stack, String)
+- [3816. Lexicographically Smallest String After Deleting Duplicate Characters](04-xu-ly-chuoi.md#p3816) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
-- [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 
 ---
 
@@ -2996,9 +2998,9 @@ Tại bước gặp `b` thứ hai, `d > b` nhưng `d` không xuất hiện nữa
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Monotonic Stack, Stack, String)
 - [402. Remove K Digits](#p0402) (Greedy, Monotonic Stack, Stack, String)
 - [2030. Smallest K-Length Subsequence With Occurrences of a Letter](04-xu-ly-chuoi.md#p2030) (Greedy, Monotonic Stack, Stack, String)
+- [3816. Lexicographically Smallest String After Deleting Duplicate Characters](04-xu-ly-chuoi.md#p3816) (Greedy, Monotonic Stack, Stack, String)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Greedy, Monotonic Stack, Stack)
-- [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 
 ---
 
@@ -5305,11 +5307,11 @@ Ba ký tự đầu đều phải chờ, vì chữ `a` ở cuối nhỏ hơn tấ
 ### Bài liên quan (cùng tag)
 
 - [3170. Lexicographically Minimum String After Removing Stars](#p3170) (Greedy, Hash Table, Stack, String)
+- [3816. Lexicographically Smallest String After Deleting Duplicate Characters](04-xu-ly-chuoi.md#p3816) (Greedy, Hash Table, Stack, String)
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
 - [402. Remove K Digits](#p0402) (Greedy, Stack, String)
 - [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, Hash Table, String)
 - [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
-- [726. Number of Atoms](04-xu-ly-chuoi.md#p0726) (Hash Table, Stack, String)
 
 ---
 
@@ -6058,12 +6060,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3826. Minimum Partition Score](10-quy-hoach-dong.md#p3826) (Array, Binary Search, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
+- [3956. Maximum Sum of M Non-Overlapping Subarrays I](10-quy-hoach-dong.md#p3956) (Array, Binary Search, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
+- [3957. Maximum Sum of M Non-Overlapping Subarrays II](10-quy-hoach-dong.md#p3957) (Array, Binary Search, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
 - [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Binary Search, Monotonic Queue, Prefix Sum, Queue)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
 - [2398. Maximum Number of Robots Within Budget](03-cua-so-truot.md#p2398) (Array, Binary Search, Monotonic Queue, Prefix Sum, Queue)
-- [3420. Count Non-Decreasing Subarrays After K Operations](#p3420) (Array, Monotonic Queue, Monotonic Stack, Queue, Stack)
-- [3578. Count Partitions With Max-Min Difference at Most K](03-cua-so-truot.md#p3578) (Array, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
-- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 
 ---
 
@@ -6226,7 +6228,7 @@ flowchart TD
 - [2434. Using a Robot to Print the Lexicographically Smallest String](#p2434) (Greedy, Hash Table, Stack, String)
 - [2813. Maximum Elegance of a K-Length Subsequence](11-tham-lam.md#p2813) (Greedy, Hash Table, Heap (Priority Queue), Stack)
 - [3081. Replace Question Marks in String to Minimize Its Value](11-tham-lam.md#p3081) (Greedy, Hash Table, Heap (Priority Queue), String)
-- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
+- [3816. Lexicographically Smallest String After Deleting Duplicate Characters](04-xu-ly-chuoi.md#p3816) (Greedy, Hash Table, Stack, String)
 
 ---
 
@@ -7032,3 +7034,170 @@ flowchart TD
 - [224. Basic Calculator](#p0224) (Stack, String)
 - [227. Basic Calculator II](#p0227) (Stack, String)
 - [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, String)
+
+---
+
+## <a id="p3834"></a>3834. Merge Adjacent Equal Elements
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-adjacent-equal-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3834-merge-adjacent-equal-elements/)
+
+### Bài toán hỏi gì
+
+Lặp lại thao tác: tìm cặp hai phần tử kề nhau bằng nhau nằm bên trái nhất, thay cả cặp bằng tổng của chúng. Dừng khi không còn cặp nào; trả về mảng cuối cùng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đúng như đề, mỗi lần quét từ đầu để tìm cặp bên trái nhất. Mỗi lần gộp mất O(n), có tới n - 1 lần gộp: O(n²).
+- **Câu hỏi mở khóa:** sau một lần gộp, cặp bằng nhau mới có thể xuất hiện ở đâu? Chỉ ở **ngay cạnh phần tử vừa gộp**. Phần bên trái của nó đã "sạch" (không có cặp nào), vì nếu có thì cặp đó đã bị gộp trước.
+- Điều này gợi ý **ngăn xếp**: giữ phần đầu mảng đã xử lý trên ngăn xếp, luôn ở trạng thái không có hai phần tử kề nhau bằng nhau. Khi một phần tử mới vào:
+  - nếu nó bằng đỉnh, cặp (đỉnh, mới) chính là cặp bên trái nhất của cả mảng → gộp;
+  - giá trị gấp đôi có thể lại bằng đỉnh mới → tiếp tục gộp;
+  - khi khác nhau, phần ngăn xếp lại "sạch", nhận phần tử tiếp theo.
+- Giá trị có thể nhân đôi nhiều lần: `10^5 · 2^16` đã vượt 32 bit, nên dùng số 64-bit.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp để xử lý tương tác giữa các phần tử kề nhau: [20. Valid Parentheses](#p0020).
+- Bài gộp/xóa cặp kề nhau: [1047. Remove All Adjacent Duplicates In String](#p1047).
+- Phân tích khấu hao: mỗi lần gộp làm giảm số phần tử đi 1.
+
+### Ý tưởng và sơ đồ
+
+Lần theo `nums = [3, 1, 1, 2]`:
+
+```mermaid
+flowchart LR
+    A["đẩy 3<br/>[3]"] --> B["đẩy 1<br/>[3, 1]"]
+    B --> C["đẩy 1<br/>[3, 1, 1] → gộp<br/>[3, 2]"]
+    C --> D["đẩy 2<br/>[3, 2, 2] → gộp<br/>[3, 4]"]
+    D --> R(["[3, 4]"])
+```
+
+Vòng xử lý mỗi phần tử:
+
+```mermaid
+flowchart TD
+    X["Đẩy x vào ngăn xếp"] --> Q{"Có ít nhất 2 phần tử<br/>và hai đỉnh bằng nhau?"}
+    Q -- "Có" --> M["Bỏ đỉnh, nhân đôi đỉnh mới"] --> Q
+    Q -- "Không" --> N["Sang phần tử tiếp theo"]
+```
+
+Ví dụ dây chuyền `[2, 2, 4]`: `2, 2` gộp thành 4, lại bằng 4 kế tiếp khi nó vào, gộp thành 8.
+
+### Các bước giải
+
+1. Ngăn xếp rỗng.
+2. Với mỗi `x`: đẩy vào; trong khi hai đỉnh bằng nhau, bỏ một và nhân đôi cái còn lại.
+3. Trả về ngăn xếp (từ đáy lên đỉnh) làm mảng kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi lần gộp giảm một phần tử, nên tổng số lần gộp không quá n - 1.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác chỉ tạo ra thay đổi **cục bộ** (ngay cạnh chỗ vừa sửa), hãy nghĩ tới ngăn xếp thay vì quét lại từ đầu.
+- Bất biến "phần trên ngăn xếp không còn cặp vi phạm" là chìa khóa để chứng minh thứ tự gộp đúng với luật "trái nhất trước".
+- Chú ý tràn số khi giá trị có thể nhân đôi liên tục.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](#p1047): cùng khung ngăn xếp, xóa thay vì gộp.
+- [1209. Remove All Adjacent Duplicates in String II](#p1209): ngăn xếp lưu thêm số lần lặp.
+- [735. Asteroid Collision](#p0735): tương tác giữa phần tử mới và đỉnh ngăn xếp, có thể lan dây chuyền.
+- [2197. Replace Non-Coprime Numbers in Array](#p2197): gộp dây chuyền theo điều kiện ƯCLN, cùng lập luận "trái nhất".
+
+### Bài liên quan (cùng tag)
+
+- [682. Baseball Game](#p0682) (Array, Simulation, Stack)
+- [735. Asteroid Collision](#p0735) (Array, Simulation, Stack)
+- [946. Validate Stack Sequences](#p0946) (Array, Simulation, Stack)
+- [1441. Build an Array With Stack Operations](#p1441) (Array, Simulation, Stack)
+- [1700. Number of Students Unable to Eat Lunch](01-mang-va-bang-bam.md#p1700) (Array, Simulation, Stack)
+- [2289. Steps to Make Array Non-decreasing](#p2289) (Array, Simulation, Stack)
+
+---
+
+## <a id="p3878"></a>3878. Count Good Subarrays
+
+**Độ khó:** Khó · **Tag:** Array, Stack, Bit Manipulation, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3878-count-good-subarrays/)
+
+### Bài toán hỏi gì
+
+Một mảng con được gọi là tốt nếu OR theo bit của mọi phần tử trong nó bằng chính một phần tử nào đó của mảng con. Đếm số mảng con tốt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi mảng con, tính OR và kiểm tra có phần tử nào bằng OR: O(n²) trở lên với n tới 10^5, quá chậm.
+- **Diễn đạt lại điều kiện:** OR bằng phần tử `e` khi và chỉ khi mọi phần tử khác đều là **mặt nạ con** của `e` (không có bit nào mà `e` không có). Vậy mảng con tốt là mảng con có một phần tử "bao" tất cả.
+- **Đếm theo đóng góp:** thay vì duyệt mảng con, gán mỗi mảng con tốt cho một "chủ" và đếm, với mỗi chỉ số `i`, số mảng con mà `i` làm chủ. Đây là đúng mẫu của bài tổng các min trên mọi mảng con.
+- **Tránh đếm trùng:** nếu có nhiều phần tử bằng nhau cùng bằng OR, quy ước chủ là phần tử **bên trái nhất**. Khi đó mảng con `[a, b]` thuộc về `i` khi `L < a <= i <= b < R`, trong đó:
+  - `R`: chỉ số gần nhất bên phải có bit mà `nums[i]` không có;
+  - `L`: chỉ số gần nhất bên trái có bit mà `nums[i]` không có, **hoặc** có cùng giá trị với `nums[i]` (vì bản sao đó mới là chủ).
+- **Tìm chặn nhanh:** với mỗi bit (31 bit), nhớ vị trí gần nhất có bit đó. Chặn của `i` là vị trí gần nhất trong các bit mà `nums[i]` **thiếu**. Thẻ bài gợi ý ngăn xếp đơn điệu, nhưng cách theo từng bit này gọn và cũng tuyến tính.
+
+### Kiến thức cần có trước
+
+- Đếm đóng góp với biên trái phải: [907. Sum of Subarray Minimums](#p0907).
+- Thao tác bit, khái niệm mặt nạ con (`a & ~b == 0`).
+- Tính chất OR chỉ bật thêm bit: [898. Bitwise ORs of Subarrays](05-toan-va-bit.md#p0898).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 2, 3]` (nhị phân 100, 010, 011):
+
+```mermaid
+flowchart LR
+    A["i = 0, giá trị 4<br/>L = -1, R = 1 (2 có bit 1)<br/>đóng góp 1 · 1 = 1"] --> B["i = 1, giá trị 2<br/>L = 0 (4 có bit 2)<br/>R = 2 (3 có bit 0)<br/>đóng góp 1 · 1 = 1"]
+    B --> C["i = 2, giá trị 3<br/>L = 0, R = 3<br/>đóng góp 2 · 1 = 2"]
+    C --> T(["Tổng 4"])
+```
+
+Quy tắc chọn biên cho chủ `i`:
+
+```mermaid
+flowchart TD
+    I["Chủ i, giá trị v"] --> LQ{"Bên trái: phần tử j"}
+    LQ -- "có bit ngoài v" --> LB["Dừng: L = j"]
+    LQ -- "bằng v" --> LB
+    LQ -- "là mặt nạ con thực sự" --> LC["Đi tiếp sang trái"]
+    I --> RQ{"Bên phải: phần tử j"}
+    RQ -- "có bit ngoài v" --> RB["Dừng: R = j"]
+    RQ -- "là mặt nạ con (kể cả bằng v)" --> RC["Đi tiếp sang phải"]
+    LB --> S(["Đóng góp (i - L) · (R - i)"])
+    RB --> S
+```
+
+### Các bước giải
+
+1. Duyệt trái sang phải: `L[i] = max(vị trí trước đó của cùng giá trị, lastBit[k] với mọi bit k không có trong nums[i])`; rồi cập nhật bảng giá trị và `lastBit` cho các bit của `nums[i]`.
+2. Duyệt phải sang trái: `R = min(nextBit[k] với mọi bit k không có trong nums[i])`; cộng `(i - L[i]) · (R - i)`; cập nhật `nextBit`.
+3. Trả về tổng (kiểu 64-bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(31 · n).
+- **Bộ nhớ:** O(n) cho mảng `L` và bảng băm giá trị.
+
+### Sau bài này bạn nên biết
+
+- "Kết quả bằng một phần tử của mảng con" gợi ý **đếm theo phần tử chủ** và tìm biên trái, phải.
+- Khi có giá trị bằng nhau, phá hòa bằng cách cho một phía chặn ở giá trị bằng và phía kia không chặn: mỗi mảng con được đếm đúng một lần.
+- Các truy vấn "phần tử gần nhất có bit ngoài tập S" tách được theo từng bit, chỉ 31 bit.
+- Số mảng con có thể tới khoảng 5 · 10^9, cần `long`.
+
+### Bài nâng cao gợi ý
+
+- [907. Sum of Subarray Minimums](#p0907): mẫu đóng góp với biên trái phải và quy tắc phá hòa.
+- [2104. Sum of Subarray Ranges](#p2104): áp dụng cùng kỹ thuật cho cả min và max.
+- [3097. Shortest Subarray With OR at Least K II](03-cua-so-truot.md#p3097): theo dõi số lần xuất hiện từng bit trong cửa sổ trượt.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)

@@ -99,6 +99,7 @@ flowchart TD
 | 3483 | [Unique 3-Digit Even Numbers](#p3483) | Dễ | Enumerate candidates against digit counts |
 | 3646 | [Next Special Palindrome Number](#p3646) | Khó | Precompute all candidates + binary search |
 | 3669 | [Balanced K-Factor Decomposition](#p3669) | Trung bình | Backtracking over divisors |
+| 3680 | [Generate Schedule](#p3680) | Trung bình | Construction by circular gap, with the gap-1 pairs reordered |
 | 3799 | [Word Squares II](#p3799) | Trung bình | Enumerate ordered quadruples of distinct words |
 
 ---
@@ -3704,8 +3705,8 @@ flowchart TD
 - [949. Largest Time for Given Digits](#p0949) (Backtracking, Enumeration, String)
 - [2014. Longest Subsequence Repeated k Times](04-xu-ly-chuoi.md#p2014) (Backtracking, Enumeration, String)
 - [3799. Word Squares II](#p3799) (Backtracking, Enumeration, String)
+- [3955. Valid Binary Strings With Cost Limit](04-xu-ly-chuoi.md#p3955) (Backtracking, Enumeration, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
-- [22. Generate Parentheses](#p0022) (Backtracking, String)
 
 ---
 
@@ -3872,7 +3873,7 @@ flowchart LR
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle)
 - [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Dynamic Programming, Ordered Set, Sorting)
 - [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Dynamic Programming, Sorting, Two Pointers)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation, Sorting)
+- [3801. Minimum Cost to Merge Sorted Lists](10-quy-hoach-dong.md#p3801) (Array, Binary Search, Bit Manipulation, Dynamic Programming, Two Pointers)
 
 ---
 
@@ -4909,6 +4910,85 @@ flowchart LR
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
 - [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
 - [282. Expression Add Operators](#p0282) (Backtracking, Math)
+
+---
+
+## <a id="p3680"></a>3680. Generate Schedule
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-schedule/) · [Lời giải 4 ngôn ngữ](../../medium/3680-generate-schedule/)
+
+### Bài toán hỏi gì
+
+Có `n` đội bóng; mỗi cặp đội gặp nhau hai lần (một trận sân nhà, một trận sân khách). Mỗi ngày đá đúng một trận và không đội nào được đá hai ngày liền. Hãy xếp một lịch như vậy (dạng danh sách `[đội nhà, đội khách]`), hoặc trả về danh sách rỗng nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** quay lui, thử xếp từng trận vào từng ngày. Có `n(n-1)` trận nên không gian tìm kiếm khổng lồ; quay lui có thể "kẹt" ở cuối lịch và phải lùi rất xa.
+- **Bước 1, khi nào không thể?** Hai trận ở hai ngày liền nhau cần 4 đội khác nhau. Với `n <= 3` thì không đủ đội. Với `n = 4`, trận ngày mai bị ép là hai đội vừa nghỉ, ngày kia lại bị ép về cặp ban đầu, nên chỉ có hai cặp đấu được lặp đi lặp lại. Từ `n = 5` trở đi thì xếp được, và cách dựng dưới đây là bằng chứng.
+- **Bước 2, đổi câu hỏi:** thay vì tìm kiếm, hãy **dựng** lịch theo một quy luật. Xếp các đội trên một vòng tròn và gọi *khoảng cách* của trận `(nhà, khách)` là `d = (khách - nhà) mod n`. Mỗi cặp có thứ tự có đúng một `d` trong `1..n-1`, và mỗi `d` ứng với đúng `n` trận `(i, i + d)`.
+- **Bước 3, khoảng cách "an toàn":** với `2 <= d <= n - 2`, liệt kê `(0, d), (1, 1+d), ...`: hai trận liên tiếp `(i, i+d)` và `(i+1, i+1+d)` chỉ chung đội khi `d = 1` hoặc `d = n - 1`. Chỗ nối giữa hai khối `d` và `d + 1` là `(n-1, d-1)` rồi `(0, d+1)`, cũng không chung đội.
+- **Bước 4, khoảng cách khó:** `d = 1` và `d = n - 1` chính là các cạnh kề trên vòng tròn `{e, e+1}`, mỗi cạnh hai chiều. Hai cạnh chỉ xung đột khi chúng kề nhau, nên ta đi theo **bước nhảy 2**. Với `n` lẻ, dãy `0, 2, 4, ...` (mod `n`) đi qua hết mọi cạnh, đi hai vòng: vòng đầu chiều `(e, e+1)`, vòng sau chiều `(e+1, e)`. Với `n` chẵn, cạnh chẵn và cạnh lẻ là hai vòng riêng, nên đi chẵn rồi lẻ, sau đó chẵn và lẻ mỗi dãy xoay đi một bước để các chỗ nối luôn cách nhau ít nhất 2.
+
+### Kiến thức cần có trước
+
+- Số học modulo trên vòng tròn.
+- Tư duy "dựng" (constructive): chứng minh tồn tại bằng cách đưa ra quy luật, rồi kiểm tra quy luật.
+- Bài xếp phần tử sao cho hai phần tử kề nhau không xung đột: [767. Reorganize String](11-tham-lam.md#p0767).
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc lịch gồm các khối nối tiếp nhau:
+
+```mermaid
+flowchart LR
+    A["Khối d = 2<br/>(i, i+2), i = 0..n-1"] --> B["Khối d = 3"] --> C["..."] --> D["Khối d = n-2"]
+    D --> E["Cạnh kề chiều thuận<br/>(e, e+1), bước nhảy 2"]
+    E --> F["Cạnh kề chiều ngược<br/>(e+1, e), bước nhảy 2"]
+```
+
+Với `n = 5` (lẻ), thứ tự các cạnh kề là `0, 2, 4, 1, 3`; hai cạnh liên tiếp luôn cách nhau 2 trên vòng tròn nên không chung đội:
+
+```mermaid
+flowchart LR
+    E0["{0,1}"] --> E2["{2,3}"] --> E4["{4,0}"] --> E1["{1,2}"] --> E3["{3,4}"] --> L(["lặp lại, đổi chiều"])
+```
+
+Với `n = 6` (chẵn): chiều thuận đi `0, 2, 4, 1, 3, 5`, chiều ngược đi `2, 4, 0, 3, 5, 1`. Chỗ nối `5 → 2` (cạnh `{5,0}` và `{2,3}`) không chung đội.
+
+Repo kiểm tra lịch bằng một bộ kiểm định chạy lại toàn bộ lịch (mỗi cặp có thứ tự đúng một lần, không đội nào đá hai ngày liền), và cách dựng đã được kiểm với mọi `n` từ 5 đến 50.
+
+### Các bước giải
+
+1. Nếu `n < 5`, trả về `[]`.
+2. Với `d = 2 .. n-2` và `i = 0 .. n-1`, thêm `[i, (i + d) mod n]`.
+3. Dựng thứ tự cạnh: `n` lẻ thì `2k mod n` cho `k = 0..n-1`, dùng cho cả hai chiều; `n` chẵn thì chẵn + lẻ cho chiều thuận, chẵn xoay một bước + lẻ xoay một bước cho chiều ngược.
+4. Thêm `[e, e+1]` theo thứ tự thứ nhất rồi `[e+1, e]` theo thứ tự thứ hai (mod `n`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), mỗi trận sinh ra trong O(1).
+- **Bộ nhớ:** O(n²) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Bài "trả về một cấu hình bất kỳ thỏa mãn" thường có lời giải **dựng** gọn hơn nhiều so với tìm kiếm.
+- Phân loại đối tượng theo một đại lượng bất biến (ở đây là khoảng cách trên vòng tròn) giúp xử lý từng nhóm riêng và chỉ lo các chỗ nối.
+- Trường hợp nhỏ (`n <= 4`) phải lập luận riêng; hãy chứng minh vì sao không thể thay vì đoán.
+
+### Bài nâng cao gợi ý
+
+- [767. Reorganize String](11-tham-lam.md#p0767): xếp ký tự sao cho hai ký tự kề nhau khác nhau.
+- [1054. Distant Barcodes](11-tham-lam.md#p1054): cùng ý, trên mảng số, với cách điền vị trí chẵn trước.
+- [621. Task Scheduler](11-tham-lam.md#p0621): xếp lịch với khoảng nghỉ bắt buộc giữa hai lần làm cùng một việc.
+
+### Bài liên quan (cùng tag)
+
+- [781. Rabbits in Forest](01-mang-va-bang-bam.md#p0781) (Array, Greedy, Math)
+- [910. Smallest Range II](05-toan-va-bit.md#p0910) (Array, Greedy, Math)
+- [976. Largest Perimeter Triangle](05-toan-va-bit.md#p0976) (Array, Greedy, Math)
+- [1217. Minimum Cost to Move Chips to The Same Position](05-toan-va-bit.md#p1217) (Array, Greedy, Math)
+- [1330. Reverse Subarray To Maximize Array Value](05-toan-va-bit.md#p1330) (Array, Greedy, Math)
+- [1363. Largest Multiple of Three](05-toan-va-bit.md#p1363) (Array, Greedy, Math)
 
 ---
 

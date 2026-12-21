@@ -1,6 +1,6 @@
 # Easy problems
 
-695 solved. Back to the [main index](../README.md).
+731 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -699,3 +699,39 @@
 | 3783 | [Mirror Distance of an Integer](3783-mirror-distance-of-an-integer/solution.md) | Easy | Math | Reverse the digits |
 | 3794 | [Reverse String Prefix](3794-reverse-string-prefix/solution.md) | Easy | Two Pointers, String | Two-pointer reversal of a prefix |
 | 3798 | [Largest Even Number](3798-largest-even-number/solution.md) | Easy | String | Cut after the last even digit |
+| 3803 | [Count Residue Prefixes](3803-count-residue-prefixes/solution.md) | Easy | Hash Table, String | One pass with a set of seen letters |
+| 3813 | [Vowel-Consonant Score](3813-vowel-consonant-score/solution.md) | Easy | String, Simulation | Count vowels and consonants, skipping digits and spaces |
+| 3823 | [Reverse Letters Then Special Characters in a String](3823-reverse-letters-then-special-characters-in-a-string/solution.md) | Easy | Two Pointers, String, Simulation | Split by type, refill each slot from the end of its group |
+| 3827 | [Count Monobit Integers](3827-count-monobit-integers/solution.md) | Easy | Bit Manipulation, Enumeration | Enumerate the all-ones numbers 2^b - 1 |
+| 3833 | [Count Dominant Indices](3833-count-dominant-indices/solution.md) | Easy | Array, Enumeration | Right-to-left running suffix sum |
+| 3838 | [Weighted Word Mapping](3838-weighted-word-mapping/solution.md) | Easy | Array, String, Simulation | Direct simulation with modular mapping |
+| 3842 | [Toggle Light Bulbs](3842-toggle-light-bulbs/solution.md) | Easy | Array, Hash Table, Sorting, Simulation | Parity toggling in a fixed-size array |
+| 3852 | [Smallest Pair With Different Frequencies](3852-smallest-pair-with-different-frequencies/solution.md) | Easy | Array, Hash Table, Counting | Frequency count and sorted scan |
+| 3856 | [Trim Trailing Vowels](3856-trim-trailing-vowels/solution.md) | Easy | String | Scan back from the end |
+| 3861 | [Minimum Capacity Box](3861-minimum-capacity-box/solution.md) | Easy | Array | Single scan keeping the best fitting index |
+| 3866 | [First Unique Even Element](3866-first-unique-even-element/solution.md) | Easy | Array, Hash Table, Counting | Count frequencies, then scan in order |
+| 3870 | [Count Commas in Range](3870-count-commas-in-range/solution.md) | Easy | Math | Count per comma position |
+| 3875 | [Construct Uniform Parity Array I](3875-construct-uniform-parity-array-i/solution.md) | Easy | Array, Math | Parity case analysis |
+| 3880 | [Minimum Absolute Difference Between Two Values](3880-minimum-absolute-difference-between-two-values/solution.md) | Easy | Array, Enumeration | One pass tracking the last position of each value |
+| 3884 | [First Matching Character From Both Ends](3884-first-matching-character-from-both-ends/solution.md) | Easy | Two Pointers, String | Two pointers from both ends |
+| 3894 | [Traffic Signal Color](3894-traffic-signal-color/solution.md) | Easy | Math, String, Simulation | Simple conditionals |
+| 3898 | [Find the Degree of Each Vertex](3898-find-the-degree-of-each-vertex/solution.md) | Easy | Array, Graph Theory, Matrix | Row sums of the adjacency matrix |
+| 3903 | [Smallest Stable Index I](3903-smallest-stable-index-i/solution.md) | Easy | Array, Prefix Sum | Prefix maximum and suffix minimum |
+| 3908 | [Valid Digit Number](3908-valid-digit-number/solution.md) | Easy | Math | Check the decimal string |
+| 3912 | [Valid Elements in an Array](3912-valid-elements-in-an-array/solution.md) | Easy | Array | Prefix and suffix maximum |
+| 3917 | [Count Indices With Opposite Parity](3917-count-indices-with-opposite-parity/solution.md) | Easy | Array | Suffix parity counts |
+| 3921 | [Score Validator](3921-score-validator/solution.md) | Easy | Array, String, Simulation | Direct simulation |
+| 3925 | [Concatenate Array With Reverse](3925-concatenate-array-with-reverse/solution.md) | Easy | Array, Simulation | Array construction |
+| 3931 | [Check Adjacent Digit Differences](3931-check-adjacent-digit-differences/solution.md) | Easy | String | Single pass over neighbours |
+| 3936 | [Minimum Swaps to Move Zeros to End](3936-minimum-swaps-to-move-zeros-to-end/solution.md) | Easy | Array, Two Pointers | Count zeros in the target prefix |
+| 3940 | [Limit Occurrences in Sorted Array](3940-limit-occurrences-in-sorted-array/solution.md) | Easy | Array, Two Pointers | Read/write pointers, compare with k-th kept item |
+| 3945 | [Digit Frequency Score](3945-digit-frequency-score/solution.md) | Easy | Hash Table, Math | Digit sum |
+| 3950 | [Exactly One Consecutive Set Bits Pair](3950-exactly-one-consecutive-set-bits-pair/solution.md) | Easy | Bit Manipulation | n & (n >> 1), then power-of-two test |
+| 3954 | [Sum of Compatible Numbers in Range I](3954-sum-of-compatible-numbers-in-range-i/solution.md) | Easy | Dynamic Programming, Bit Manipulation, Enumeration | Brute force over the range with bitwise AND |
+| 3959 | [Check Good Integer](3959-check-good-integer/solution.md) | Easy | Math, Simulation | Digit extraction |
+| 3978 | [Unique Middle Element](3978-unique-middle-element/solution.md) | Easy | Array, Counting | Count occurrences of the middle value |
+| 3982 | [Sum of Integers with Maximum Digit Range](3982-sum-of-integers-with-maximum-digit-range/solution.md) | Easy | Array, Math | Digit extraction with a running maximum and sum |
+| 3986 | [Number of Elapsed Seconds Between Two Times](3986-number-of-elapsed-seconds-between-two-times/solution.md) | Easy | Math, String | Convert to seconds since midnight |
+| 3992 | [Rearrange String to Avoid Character Pair](3992-rearrange-string-to-avoid-character-pair/solution.md) | Easy | Two Pointers, String, Sorting | Counting: y block, others, x block |
+| 3996 | [Even Number of Knight Moves](3996-even-number-of-knight-moves/solution.md) | Easy | Array, Math | Board colouring parity |
+| 4000 | [Largest Integer With Given Digit Sum](4000-largest-integer-with-given-digit-sum/solution.md) | Easy | Math, Greedy | Greedy: nines first |

@@ -1730,12 +1730,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3962. Maximum Subarray Sum After at Most K Swaps](11-tham-lam.md#p3962) (Array, Greedy, Heap (Priority Queue), Ordered Set)
 - [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue), Ordered Set)
 - [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
 - [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
-- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
 
 ---
 

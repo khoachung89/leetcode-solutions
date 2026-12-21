@@ -62,6 +62,7 @@ flowchart TD
 | 3093 | [Longest Common Suffix Queries](#p3093) | Khó | Trie of reversed words storing the best index per node |
 | 3485 | [Longest Common Prefix of K Strings After Removal](#p3485) | Khó | Trie with prefix counts per depth |
 | 3597 | [Partition String](#p3597) | Trung bình | Trie walk, cut when a new node is created |
+| 3845 | [Maximum Subarray XOR with Bounded Range](#p3845) | Khó | Sliding window with monotonic deques and a counted binary trie |
 
 ---
 
@@ -1871,7 +1872,7 @@ flowchart TD
 - [3042. Count Prefix and Suffix Pairs I](#p3042) (Array, Hash Function, Rolling Hash, Trie)
 - [3045. Count Prefix and Suffix Pairs II](#p3045) (Array, Hash Function, Rolling Hash, Trie)
 - [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Array, Hash Function, Rolling Hash, Trie)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
+- [3934. Smallest Unique Subarray](04-xu-ly-chuoi.md#p3934) (Array, Hash Function, Hash Table, Rolling Hash)
 
 ---
 
@@ -2037,8 +2038,8 @@ Mảng `[1, 2, 3, 4, 5]`: khi `y = 4`, cửa sổ là `{2, 3, 4}` (vì `1 < 4/2`
 - [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Bit Manipulation, Hash Table, Trie)
 - [1178. Number of Valid Words for Each Puzzle](05-toan-va-bit.md#p1178) (Array, Bit Manipulation, Hash Table, Trie)
 - [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Hash Table, Trie)
+- [3845. Maximum Subarray XOR with Bounded Range](#p3845) (Array, Bit Manipulation, Sliding Window, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
-- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
 
 ---
 
@@ -2441,3 +2442,87 @@ flowchart TD
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Table, String, Trie)
 - [648. Replace Words](#p0648) (Hash Table, String, Trie)
 - [676. Implement Magic Dictionary](#p0676) (Hash Table, String, Trie)
+
+---
+
+## <a id="p3845"></a>3845. Maximum Subarray XOR with Bounded Range
+
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Trie, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-xor-with-bounded-range/) · [Lời giải 4 ngôn ngữ](../../hard/3845-maximum-subarray-xor-with-bounded-range/)
+
+### Bài toán hỏi gì
+
+Cho mảng số nguyên không âm và số `k`. Chỉ xét các mảng con mà chênh lệch giữa phần tử lớn nhất và nhỏ nhất không vượt quá `k`; giá trị của mảng con là XOR của mọi phần tử. Tìm giá trị lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi mảng con, cập nhật max, min và XOR khi kéo dài: O(n²) = 1,6·10^9 với n = 4·10^4, quá chậm.
+- **Tách bài thành hai phần quen thuộc:**
+  1. *Mảng con hợp lệ:* nếu một mảng con hợp lệ thì mọi mảng con nằm trong nó cũng hợp lệ (max giảm, min tăng). Vì thế với mỗi đầu phải `r` có một đầu trái nhỏ nhất `L(r)`, và `L(r)` không bao giờ lùi. Đây là **cửa sổ trượt** với hai **hàng đợi đơn điệu** giữ max và min, như bài 1438.
+  2. *XOR lớn nhất:* dùng XOR tiền tố `P`, mảng con `[l..r]` có XOR `P[r+1] ^ P[l]`. Với `r` cố định cần `P[l]` tốt nhất trong các `l` thuộc `[L(r), r]`: đúng bài "cặp có XOR lớn nhất" giải bằng **trie nhị phân**, như bài 421.
+- **Ghép hai phần:** tập các `l` được phép là một cửa sổ trượt, nên trie phải hỗ trợ cả **xóa**. Mỗi nút trie lưu một bộ đếm số giá trị đi qua; khi tìm đường, chỉ đi vào nút có bộ đếm dương.
+- Giá trị < 2^15 nên trie chỉ sâu 15 tầng.
+
+### Kiến thức cần có trước
+
+- XOR tiền tố: [1310. XOR Queries of a Subarray](18-mang-cong-don-va-cay-fenwick.md#p1310).
+- Trie nhị phân cho XOR lớn nhất: [421. Maximum XOR of Two Numbers in an Array](#p0421).
+- Cửa sổ trượt với hàng đợi đơn điệu: [239. Sliding Window Maximum](03-cua-so-truot.md#p0239), [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438).
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp chính cho mỗi đầu phải `r`:
+
+```mermaid
+flowchart TD
+    A["Đưa r vào hai hàng đợi max/min"] --> B["Chèn P[r] vào trie<br/>(đầu trái r trở nên khả dụng)"]
+    B --> Q{"max - min > k?"}
+    Q -- "Có" --> D["Xóa P[left] khỏi trie<br/>left += 1<br/>bỏ đầu hàng đợi đã cũ"]
+    D --> Q
+    Q -- "Không" --> E["Tìm trong trie giá trị<br/>cho XOR lớn nhất với P[r+1]"]
+    E --> F["Cập nhật đáp án"]
+```
+
+Đi trong trie: ở mỗi bit, ưu tiên nhánh có bit **ngược** với bit của `x`, nếu nhánh đó còn giá trị (bộ đếm > 0):
+
+```mermaid
+flowchart LR
+    X["x = P[r+1], bit b"] --> Q{"Nhánh bit ngược<br/>có cnt > 0?"}
+    Q -- "Có" --> G["Đi nhánh ngược<br/>bit b của kết quả = 1"]
+    Q -- "Không" --> H["Đi nhánh cùng bit<br/>bit b của kết quả = 0"]
+```
+
+Ví dụ `nums = [5, 4, 5, 6]`, `k = 2`: cả mảng hợp lệ (6 - 4 = 2), và mảng con `[4, 5, 6]` cho `4 ^ 5 ^ 6 = 7`, là đáp án.
+
+### Các bước giải
+
+1. Tính `P[0..n]` với `P[i+1] = P[i] ^ nums[i]`.
+2. Với `r = 0..n-1`: cập nhật hai hàng đợi đơn điệu, chèn `P[r]` vào trie.
+3. Khi `max - min > k`: xóa `P[left]` (giảm bộ đếm dọc đường), tăng `left`, bỏ đầu hàng đợi có chỉ số < `left`.
+4. Truy vấn trie với `P[r+1]` và cập nhật đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 15): mỗi chỉ số được chèn và xóa khỏi trie đúng một lần, các hàng đợi khấu hao O(1).
+- **Bộ nhớ:** O(n · 15) nút trie.
+
+### Sau bài này bạn nên biết
+
+- Bài khó thường là hai mẫu quen ghép lại; hãy tách điều kiện (cửa sổ hợp lệ) khỏi mục tiêu (XOR lớn nhất).
+- Tính "đơn điệu khi thu hẹp" là điều kiện để dùng cửa sổ trượt.
+- Trie có bộ đếm ở mỗi nút cho phép xóa, biến nó thành cấu trúc cho cửa sổ trượt.
+- Chú ý chỉ số: mảng con `[l..r]` dùng `P[l]` và `P[r+1]`; chèn `P[r]` trước khi truy vấn để có cả mảng con một phần tử.
+
+### Bài nâng cao gợi ý
+
+- [421. Maximum XOR of Two Numbers in an Array](#p0421): nền tảng trie nhị phân.
+- [1707. Maximum XOR With an Element From Array](#p1707): trie với ràng buộc giới hạn giá trị, xử lý truy vấn ngoại tuyến.
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438): đúng phần cửa sổ max - min ≤ giới hạn.
+
+### Bài liên quan (cùng tag)
+
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Monotonic Queue, Prefix Sum, Queue, Sliding Window)
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995) (Array, Bit Manipulation, Prefix Sum, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](03-cua-so-truot.md#p2398) (Array, Monotonic Queue, Prefix Sum, Queue, Sliding Window)
+- [3191. Minimum Operations to Make Binary Array Elements Equal to One I](10-quy-hoach-dong.md#p3191) (Array, Bit Manipulation, Prefix Sum, Queue, Sliding Window)
+- [3578. Count Partitions With Max-Min Difference at Most K](03-cua-so-truot.md#p3578) (Array, Monotonic Queue, Prefix Sum, Queue, Sliding Window)
+- [3956. Maximum Sum of M Non-Overlapping Subarrays I](10-quy-hoach-dong.md#p3956) (Array, Monotonic Queue, Prefix Sum, Queue, Sliding Window)
