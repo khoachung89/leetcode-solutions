@@ -1,0 +1,8 @@
+{
+  "id": 3709,
+  "title": "Design Exam Scores Tracker",
+  "slug": "design-exam-scores-tracker",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Design", "Prefix Sum"],
+  "technique": "Prefix sums with binary search"
+}

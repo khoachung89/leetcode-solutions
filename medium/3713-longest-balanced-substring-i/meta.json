@@ -1,0 +1,8 @@
+{
+  "id": 3713,
+  "title": "Longest Balanced Substring I",
+  "slug": "longest-balanced-substring-i",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting", "Enumeration"],
+  "technique": "Enumerate start, extend end with counts"
+}

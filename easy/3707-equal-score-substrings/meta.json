@@ -1,0 +1,8 @@
+{
+  "id": 3707,
+  "title": "Equal Score Substrings",
+  "slug": "equal-score-substrings",
+  "difficulty": "Easy",
+  "tags": ["String", "Prefix Sum"],
+  "technique": "Prefix sum split"
+}

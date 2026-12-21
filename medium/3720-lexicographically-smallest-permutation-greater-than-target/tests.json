@@ -1,0 +1,14 @@
+{
+  "function": "lexGreaterPermutation",
+  "cases": [
+    {"input": ["abc", "bba"], "output": "bca"},
+    {"input": ["leet", "code"], "output": "eelt"},
+    {"input": ["baba", "bbaa"], "output": ""},
+    {"input": ["a", "a"], "output": ""},
+    {"input": ["b", "a"], "output": "b"},
+    {"input": ["ab", "ab"], "output": "ba"},
+    {"input": ["ab", "ba"], "output": ""},
+    {"input": ["aab", "aba"], "output": "baa"},
+    {"input": ["zz", "az"], "output": "zz"}
+  ]
+}

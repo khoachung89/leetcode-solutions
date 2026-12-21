@@ -1,0 +1,8 @@
+{
+  "id": 3714,
+  "title": "Longest Balanced Substring II",
+  "slug": "longest-balanced-substring-ii",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Prefix Sum"],
+  "technique": "Prefix count differences in a hash map"
+}

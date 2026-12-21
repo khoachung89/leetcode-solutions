@@ -1,0 +1,8 @@
+{
+  "id": 3719,
+  "title": "Longest Balanced Subarray I",
+  "slug": "longest-balanced-subarray-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Divide and Conquer", "Segment Tree", "Prefix Sum"],
+  "technique": "Enumerate start with distinct-value sets"
+}

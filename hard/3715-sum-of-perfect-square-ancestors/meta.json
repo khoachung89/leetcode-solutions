@@ -1,0 +1,8 @@
+{
+  "id": 3715,
+  "title": "Sum of Perfect Square Ancestors",
+  "slug": "sum-of-perfect-square-ancestors",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Math", "Tree", "Depth-First Search", "Counting", "Number Theory"],
+  "technique": "Square-free kernel counting during DFS"
+}

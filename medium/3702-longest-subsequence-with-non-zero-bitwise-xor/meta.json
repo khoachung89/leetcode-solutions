@@ -1,0 +1,8 @@
+{
+  "id": 3702,
+  "title": "Longest Subsequence With Non-Zero Bitwise XOR",
+  "slug": "longest-subsequence-with-non-zero-bitwise-xor",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation"],
+  "technique": "Total XOR case analysis"
+}
