@@ -1,0 +1,8 @@
+{
+  "id": 3825,
+  "title": "Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND",
+  "slug": "longest-strictly-increasing-subsequence-with-non-zero-bitwise-and",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Bit Manipulation", "Enumeration"],
+  "technique": "Per-bit filter plus patience-sorting LIS"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "nthSmallest",
+  "cases": [
+    {"input": [4, 2], "output": 9},
+    {"input": [3, 1], "output": 4},
+    {"input": [1, 1], "output": 1},
+    {"input": [50, 1], "output": 562949953421312},
+    {"input": [1, 50], "output": 1125899906842623},
+    {"input": [126410606437752, 25], "output": 1125899873288192},
+    {"input": [1000000, 20], "output": 165314427},
+    {"input": [49, 48], "output": 562949953421310}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3828,
+  "title": "Final Element After Subarray Deletions",
+  "slug": "final-element-after-subarray-deletions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Brainteaser", "Game Theory"],
+  "technique": "Game reasoning: the answer is the larger end"
+}

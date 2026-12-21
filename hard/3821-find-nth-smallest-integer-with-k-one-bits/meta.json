@@ -1,0 +1,8 @@
+{
+  "id": 3821,
+  "title": "Find Nth Smallest Integer With K One Bits",
+  "slug": "find-nth-smallest-integer-with-k-one-bits",
+  "difficulty": "Hard",
+  "tags": ["Math", "Bit Manipulation", "Combinatorics"],
+  "technique": "Build bits from the top by counting with binomials"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3827,
+  "title": "Count Monobit Integers",
+  "slug": "count-monobit-integers",
+  "difficulty": "Easy",
+  "tags": ["Bit Manipulation", "Enumeration"],
+  "technique": "Enumerate the all-ones numbers 2^b - 1"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3819,
+  "title": "Rotate Non Negative Elements",
+  "slug": "rotate-non-negative-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Simulation"],
+  "technique": "Extract, rotate by k mod count, write back"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3824,
+  "title": "Minimum K to Reduce Array Within Limit",
+  "slug": "minimum-k-to-reduce-array-within-limit",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer"
+}
